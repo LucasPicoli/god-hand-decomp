@@ -1,10 +1,10 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 /* MPEG-2 sequence_extension() -- Sony libmpeg ext.c::_sequenceExtension */
 
 extern int func_0039EAA8(void *v, int n);		/* getBits */
-extern void _sceMpegError(void *v, char *msg);
 
 #define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 

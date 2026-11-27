@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sceMpeg.h"
 
 extern int SifGetReg(int reg);
 extern void Obj0000_Set_D_003FAE30_Field_10_Zero(void);
@@ -16,13 +17,14 @@ int sceSifSyncIop(void) {
 }
 
 __attribute__((section(".text._sceMpegError")))
-int _sceMpegError(int a0, int a1) {
+void _sceMpegError(void *m, const char *msg) {
     int local[2];
-    int v1 = *(int *)(a0 + 0x868);
-    if (v1 != 0 && a0 != 0 && *(int *)(a0 + 0xC) != 0) {
-        local[1] = a1;
+    void *cb = *(void **)((char *)m + 0x868);
+    if (cb != 0 && m != 0 && *(int *)((char *)m + 0xC) != 0) {
+        local[1] = (int)msg;
         local[0] = 0;
-        return func_0039AB20(v1, local);
+        func_0039AB20(cb, local);
+        return;
     }
-    return func_0039C218(a1);
+    func_0039C218(msg);
 }

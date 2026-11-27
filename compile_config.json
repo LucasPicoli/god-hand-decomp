@@ -11672,6 +11672,19 @@
       "compiler": "ee-2.9-991111"
     },
     {
+      "path": "src/cod/003b0ef8.c",
+      "compiler": "ee-2.9-991111",
+      "extern_double": [
+        "D_0045FE78",
+        "-",
+        "D_0045FE80",
+        "-",
+        "-",
+        "-",
+        "D_0045FE88"
+      ]
+    },
+    {
       "path": "src/cod/003b60e8.c",
       "compiler": "ee-2.9-991111"
     },
@@ -38139,7 +38152,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x003B0EF8",
       "size": 472,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/003b0ef8.c"
     },
     {
       "name": "_sceSnprintf_pf",

@@ -35,10 +35,14 @@ typedef struct MpegCbData {
     char unk04[0x20 - 0x04];
 } MpegCbData;
 
-/* _sceMpegError: report msg through the decoder's callback. */
-int _sceMpegError(int m, int msg);
+/* _sceMpegError: report msg through the decoder's callback, or print it when m has none. */
+void _sceMpegError(void *m, const char *msg);
+/* _sceMpegError1: format fmt with a into a 0x100-byte buffer and report it through _sceMpegError. */
+void func_0039C3E8(void *m, const char *fmt, int a);
 /* _sceMpegDispatchMpegCallback: cb points at the callback data's type word. */
 int func_0039AB20(void *m, int *cb);
+/* _initSeq: set up the sequence defaults in the decoder at mp's 0x40. */
+void _initSeq(void *mp);
 /* Channel 4 handler: send the next 0xFFFF-quadword piece of rest. */
 int func_0039C140(int chan, MpegDmaRest *rest);
 int _ch3dmaCSC(int chan, MpegCscWork *w);

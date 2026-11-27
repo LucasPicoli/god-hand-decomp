@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 typedef struct Blk {
     int f00, f04, f08, f0C, f10, f14, f18, f1C;
@@ -23,8 +24,6 @@ extern void func_003A0F80(Ctx *s);
 
 
 
-extern void func_0039C3E8(Ctx *s, char *msg, int a);
-extern void _sceMpegError(Ctx *s, char *msg);
 
 __attribute__((section(".text.func_0039FE78")))
 int func_0039FE78(Ctx *s, int unused, int *p3, int *p4, Blk *b)

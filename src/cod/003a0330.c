@@ -1,15 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
-
-extern void _initSeq(int h);
+#include "godhand/sceMpeg.h"
 
 /* MPEG-2 sequence_header() -- Sony libmpeg ext.c::_sequenceHeader */
 
 extern int func_0039EAA8(void *v, int n);	/* getBits */
-extern void _sceMpegError(void *v, char *msg);
 extern void func_003A0DE8(void *v);		/* _waitIpuIdle */
-extern void func_0039AB20(int h, void *req);	/* _sceMpegDispatchMpegCallback */
 extern void func_003A0C18(void *v);		/* _extensionAndUserData */
 
 
@@ -42,7 +39,7 @@ typedef struct {
 	int load_intra_quantiser_matrix;	/* 0x850 */
 	int load_non_intra_quantiser_matrix;	/* 0x854 */
 	char _pad5[0x10];
-	int cb;					/* 0x868 */
+	void *cb;				/* 0x868 */
 } Mpeg;
 
 __attribute__((section(".text.func_003A0330")))
@@ -76,7 +73,7 @@ void func_003A0330(Mpeg *v)
 		unsigned int p = (unsigned int)D_003FA280;
 		unsigned int cmd = 0x50000000;
 		req.cmd = 2;
-		func_0039AB20(v->cb, &req);
+		func_0039AB20(v->cb, &req.cmd);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -91,7 +88,7 @@ void func_003A0330(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 		req.cmd = 3;
-		func_0039AB20(v->cb, &req);
+		func_0039AB20(v->cb, &req.cmd);
 	}
 
 	v->load_non_intra_quantiser_matrix = func_0039EAA8(v, 1);
@@ -105,7 +102,7 @@ void func_003A0330(Mpeg *v)
 		unsigned int p = (unsigned int)D_003FA2C0;
 		unsigned int cmd = 0x58000000;
 		req.cmd = 2;
-		func_0039AB20(v->cb, &req);
+		func_0039AB20(v->cb, &req.cmd);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -120,7 +117,7 @@ void func_003A0330(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 		req.cmd = 3;
-		func_0039AB20(v->cb, &req);
+		func_0039AB20(v->cb, &req.cmd);
 	}
 
 	func_003A0C18(v);

@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 extern void sceIpuSync(int, int);
-extern void _sceMpegError(void *, void *);
 
 __attribute__((section(".text._clearEach")))
 void _clearEach(void *m) {
