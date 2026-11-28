@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cEmSetParam.h"
+#include "godhand/criStm.h"
 #include "godhand/cScenario.h"
 #include "godhand/cSnd.h"
 #include "godhand/Slot2.h"

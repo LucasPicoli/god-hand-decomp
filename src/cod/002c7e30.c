@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_003A5148(void *dst, void *src, int n);
+#include "godhand/criStm.h"
 
 typedef struct MotionQuad {
     unsigned short a;

@@ -1,6 +1,7 @@
 /* cygnus-2.96: SFD stream-joint write: copy data into the current channel's SJ (wrapping once), call
  * its callback, and on channel 3 write the header. */
 #include "godhand/mwsfd.h"
+#include "godhand/criStm.h"
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
 #include "godhand/MpvHandle.h"
@@ -15,7 +16,6 @@ typedef struct {
     int cur;
 } SfdSjHdrWriter;
 
-extern void *func_003A5148(void *d, const void *s, unsigned int n);
 extern void appendUd(SfdSjHdrWriter *s, char *data, int n);
 
 __attribute__((section(".text.m2vhdec_AnalyUd")))

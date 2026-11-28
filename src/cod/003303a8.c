@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criStm.h"
 
 extern void toUpperStr(char *s);
 extern char *getDevice(char *name);

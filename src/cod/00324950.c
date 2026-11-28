@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/criSj.h"
+#include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 
@@ -18,7 +19,6 @@ extern void Obj3260_Tramp_00337728_D288(void);
 extern void LSC_Init(void);
 extern void Obj3260_NoOp_D2B8(void *fn, int arg);
 extern void func_00335D18(void *fn, int arg);
-extern void func_003A52F0(void *dst, int val, int len);
 extern void ADXT_SetDefSvrFreq(int a0);
 extern void Forward33B670_33E690(void);
 extern void Forward33F130_3248C0(void);

@@ -3,6 +3,7 @@
 /* sn-2.95.3-136: libstdc++ basic_string<char>::Rep::clone, from std/bastring.h. */
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/criStm.h"
 
 typedef struct Rep {
     size_t len;                 /* 0x0 */
@@ -13,7 +14,6 @@ typedef struct Rep {
 
 extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
 extern void *func_0031D928(size_t);                           /* _S_refill */
-extern void func_003A5148(char *, const char *, size_t);      /* memcpy */
 
 /* Rep::copy: copy n characters to data() + pos. */
 static __inline__ void Rep_copy(Rep *self, size_t pos, const char *s, size_t n)

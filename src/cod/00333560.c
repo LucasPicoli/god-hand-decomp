@@ -1,5 +1,8 @@
 /* cygnus-2.96: split a text buffer into fixed-width line slots after the nmax-entry header (LF/NUL-
  * terminated, CR/LF stripped) and convert them; the first table built is remembered. */
+
+#include "godhand/criStm.h"
+
 typedef struct LineTable {
     char *out;                          /* 0x0 */
     int count;                          /* 0x4 */
@@ -9,7 +12,6 @@ typedef struct LineTable {
 
 extern LineTable D_003D9DC0;
 
-extern void *func_003A5148(void *d, const void *s, unsigned int n);
 extern void dvci_to_large_to_yen(char *s);
 
 __attribute__((section(".text.analysis_flist")))

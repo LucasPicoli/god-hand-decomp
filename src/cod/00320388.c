@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/eh.h"
+#include "godhand/criStm.h"
 
 extern int D_007588C0[2];
 extern int D_003DECFC;
@@ -120,9 +121,9 @@ void func_00340450(int a0) {
 }
 
 __attribute__((section(".text.MWSPR_RestoreSprByCpu")))
-int MWSPR_RestoreSprByCpu(int a0, int a1, int a2)
+int MWSPR_RestoreSprByCpu(void *source, int byteCount, int scratchpadOffset)
 {
-    func_003A5148((void *)(0x70000000 + a2), a0, a1);
+    func_003A5148((void *)(0x70000000 + scratchpadOffset), source, byteCount);
     return 0;
 }
 
@@ -195,8 +196,8 @@ int mwsfcre_OrgMalloc(int *a0, unsigned int a1) {
 }
 
 __attribute__((section(".text.MWSPR_SaveSprByCpu")))
-int MWSPR_SaveSprByCpu(int a0, int a1, int a2) {
-    func_003A5148(a2, a0 + 0x70000000, a1);
+int MWSPR_SaveSprByCpu(int scratchpadOffset, int byteCount, void *destination) {
+    func_003A5148(destination, (void *)(scratchpadOffset + 0x70000000), byteCount);
     return 0;
 }
 
