@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMalloc.h"
 
 extern void func_002E0DE8(int, int, int, const char *, ...);
 
 /* sn-2.95.3-136 matched TU. */
-
-typedef unsigned int size_t;
 
 typedef struct Rep {
     size_t len;
@@ -27,7 +26,6 @@ typedef struct SimpleString {
 extern char D_0045C208[];   /* "" */
 
 extern char *func_003BB058(void *);                    /* Rep::clone */
-extern void UpdateGlobalPtrWithParam_3A7CC0(void *);   /* free */
 
 
 __attribute__((section(".text.func_00380280")))

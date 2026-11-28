@@ -1,4 +1,6 @@
 #include "godhand/cGameObj.h"
+#include "godhand/newlibMalloc.h"
+#include "godhand/newlibStdio.h"
 #include "godhand/globals.h"
 
 /* sn-2.95.3-136 matched TU. */
@@ -9,11 +11,7 @@ extern void ADXT_Stop(int a0);
 extern void func_0032B300(int a0, int a1);
 extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
-extern void func_003A6290(void);
 extern void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(int a0, int a1, int a2, int a3);
-extern int D_003FA62C;
-extern void __malloc_lock(int a0);
-extern void __malloc_unlock(int a0);
 extern int D_003C2388;
 extern int D_00583F20[];
 extern int D_00754230[];
@@ -78,11 +76,11 @@ void func_003A61F0(int a0)
 }
 
 __attribute__((section(".text.func_003A7C70")))
-int func_003A7C70(int a0)
+void *func_003A7C70(unsigned int n)
 {
-    int r;
+    void *r;
     __malloc_lock(D_003FA62C);
-    r = func_003AC2F8(D_003FA62C, a0);
+    r = func_003AC2F8(D_003FA62C, n);
     __malloc_unlock(D_003FA62C);
     return r;
 }

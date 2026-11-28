@@ -2,8 +2,7 @@
 
 /* sn-2.95.3-136: libstdc++ basic_string<char>::Rep::clone, from std/bastring.h. */
 #include "godhand/globals.h"
-
-typedef unsigned int size_t;
+#include "godhand/newlibMalloc.h"
 
 typedef struct Rep {
     size_t len;                 /* 0x0 */
@@ -12,7 +11,6 @@ typedef struct Rep {
     int selfish;                /* 0xC */
 } Rep;
 
-extern void *func_003A7C70(size_t);                           /* malloc */
 extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
 extern void *func_0031D928(size_t);                           /* _S_refill */
 extern void func_003A5148(char *, const char *, size_t);      /* memcpy */

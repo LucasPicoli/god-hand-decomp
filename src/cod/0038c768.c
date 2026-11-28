@@ -1,8 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceDma.h"
+#include "godhand/newlibMalloc.h"
 
 extern void _IO_free_backup_area(int *);
-extern void UpdateGlobalPtrWithParam_3A7CC0(int);
 
 __attribute__((section(".text.sceDmaRecvN")))
 void sceDmaRecvN(sceDmaChan *chan, void *addr, int qwc) {
@@ -30,7 +30,7 @@ __attribute__((section(".text.func_0038C768")))
 void func_0038C768(int *o, int a1, int a2, int a3) {
     int f;
     if (o[7] != 0 && (o[0] & 1) == 0)
-        UpdateGlobalPtrWithParam_3A7CC0(o[7]);
+        UpdateGlobalPtrWithParam_3A7CC0((void *)o[7]);
     f = o[0];
     o[7] = a1;
     o[8] = a2;

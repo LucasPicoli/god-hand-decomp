@@ -1,0 +1,7 @@
+/* include/godhand/newlibStddef.h - newlib's size_t, for the headers and units that use it. */
+#ifndef GODHAND_NEWLIBSTDDEF_H
+#define GODHAND_NEWLIBSTDDEF_H
+
+typedef unsigned int size_t;
+
+#endif /* GODHAND_NEWLIBSTDDEF_H */

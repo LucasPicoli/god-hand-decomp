@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: __malloc_alloc_template<0>::_S_oom_malloc (0x31D6E8). */
 
 #include "godhand/stlAlloc.h"
+#include "godhand/newlibMalloc.h"
 #include "godhand/globals.h"
 
 static inline void *ostream_manip(void *os, void *(*manip)(void *))

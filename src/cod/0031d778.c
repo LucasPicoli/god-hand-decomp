@@ -1,13 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-typedef unsigned int size_t;
+#include "godhand/newlibMalloc.h"
 
 typedef struct Obj {
     struct Obj *free_list_link;
 } Obj;
 
-extern void *func_003A7C70(size_t);   /* malloc */
 extern void *func_0031D6E8(size_t);   /* _S_oom_malloc */
 extern size_t D_003C407C;             /* _S_heap_size */
 

@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
 #include "godhand/eh.h"
+#include "godhand/newlibMalloc.h"
 
 __attribute__((section(".text.func_003202A8")))
 void *func_003202A8(void *catch_type, void *throw_type, void *obj)

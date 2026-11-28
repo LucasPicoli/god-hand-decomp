@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libio.h"
+#include "godhand/newlibMalloc.h"
 
-extern void UpdateGlobalPtrWithParam_3A7CC0(int a0);
 extern int read__7istreamPci(void);
 extern void get__7istreamRc(void);
 extern void __ls__7ostreamd(void);
@@ -80,8 +80,8 @@ void func_00320240(void) {
 }
 
 __attribute__((section(".text.Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8")))
-void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8(int a0) {
-    UpdateGlobalPtrWithParam_3A7CC0(a0);
+void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8(void *p) {
+    UpdateGlobalPtrWithParam_3A7CC0(p);
 }
 
 __attribute__((section(".text.func_00389DA0")))

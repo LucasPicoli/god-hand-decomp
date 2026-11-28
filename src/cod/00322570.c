@@ -1,7 +1,7 @@
 /* ee-2.9-991111 */
 #include "godhand/ehFrameObj.h"
+#include "godhand/criStm.h"
 
-extern void *func_003A52F0(void *dst, int c, int n);     /* memset */
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 #define get_cie(f) ((DwarfFde *)((char *)&(f)->CIE_delta - (f)->CIE_delta))
@@ -38,7 +38,7 @@ FrameState *__frame_state_for(void *pc_target, FrameState *state_in)
     insn = f + 1;
 
     if (info.augmentation[0] == 'z') {
-        int i;
+        unsigned int i;
 
         insn = decode_uleb128(insn, &i);
         insn += i;
