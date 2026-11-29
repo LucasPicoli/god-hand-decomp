@@ -2,7 +2,6 @@
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
-#include "godhand/criStm.h"
 
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */

@@ -2,7 +2,6 @@
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
-#include "godhand/criStm.h"
 
 extern void _IO_switch_to_main_get_area(struct _IO_FILE *fp);
 extern void _IO_switch_to_backup_area(struct _IO_FILE *fp);

@@ -19,7 +19,8 @@ extern int _sceSnprintf_pf(SceSnprintfPut put, void *arg, int *pn, const char *f
 extern int ftoi(unsigned long d);
 /* snprintf: format fmt into buf, writing at most n bytes with the terminator. */
 extern int func_003B1EE0(char *buf, int n, const char *fmt, ...);
-/* Print d as 0.dddddd followed by its decimal exponent. */
+/* Print d as "0." and ftoi's digits, then "e" and the decimal exponent. ftoi
+ * reads the integer d * 1e6 as double bits, so the digits print as 0. */
 extern int printfloat(SceSnprintfPut put, void *arg, int *pn, double d);
 /* printfloat's formats: the mantissa, a positive exponent, a negative one. */
 extern const char D_0045FE60[]; /* "0.%d" */

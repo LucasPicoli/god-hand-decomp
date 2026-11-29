@@ -4,7 +4,6 @@
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
-#include "godhand/criStm.h"
 #include "godhand/globals.h"
 
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
