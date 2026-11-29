@@ -46,7 +46,7 @@ void _doMC(MpegMcState *s, int f)
         }
     }
     if (s->mc[f].intra && s->mc[f].skipped) {
-        _sceMpegError((int)s, (int)D_0045E6C8);
+        _sceMpegError(s, D_0045E6C8);
     }
     if (s->mc[f].intra) {
         func_0039EEA8(s->mc[f].dst, s->mc[f].residual);

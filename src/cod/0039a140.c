@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
-extern void func_0039C3E8(int a0, int a1, int a2);
 extern void func_003B1F28(char *fmt, ...);
 
 /* ee-2.9-991111 matched TU. */
@@ -29,7 +29,7 @@ int func_0039A140(char *a0)
     s0 = *(char **)(s1 + 0x40);
     *(int *)(s0 + 0x0) = 0;
     if ((*(int *)(s0 + 0xEC) & 0x3F) != 0) {
-        func_0039C3E8((int)s0, (int)&D_0045E490, *(int *)(s0 + 0xEC));
+        func_0039C3E8(s0, D_0045E490, *(int *)(s0 + 0xEC));
         return -1;
     }
     if (*(int *)(s0 + 0x878) != 0) {

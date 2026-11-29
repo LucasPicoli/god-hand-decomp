@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _decMB0 */
 
@@ -8,7 +9,6 @@
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
 
-extern void _sceMpegError(void *s, char *msg);
 extern void func_0039ECF0(void *s, int n);
 extern void receiveDataFromIPU(int a, int b);
 extern void func_0039DF50(void *s, int *PMV, int *dmv, int *mvfs, int idx,

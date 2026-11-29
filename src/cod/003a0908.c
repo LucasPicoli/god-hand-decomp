@@ -1,11 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 /* MPEG-2 quant_matrix_extension() -- Sony libmpeg ext.c::_quantMatrixExtension */
 
 extern int func_0039EAA8(void *v, int n);		/* getBits */
 extern void func_003A0DE8(void *v);			/* _waitIpuIdle */
-extern void _sceMpegError(void *v, char *msg);
 
 #define IPU_CMD (*(volatile unsigned int *)0x10002000)
 

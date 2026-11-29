@@ -1,12 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
-extern void _sceMpegError(void *s, char *msg);
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
 extern unsigned int func_0039EB90(void *s, int n);
 extern void func_0039ECF0(void *s, int n);
-extern void func_0039C3E8(void *s, char *msg, int a);
 
 /* ee-2.9-991111 matched TU.
  * func_0039ECF8 @ 0x0039ECF8, 188 B. sce302_libmpeg/mpc.o :: _skipMB0

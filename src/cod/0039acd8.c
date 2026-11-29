@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 typedef struct Pic {
     char pad_00[0x28];
@@ -19,7 +20,6 @@ typedef struct Ctx {
     Pic *f1F0;
 } Ctx;
 
-extern void _sceMpegError(Ctx *c, char *msg);
 
 
 __attribute__((section(".text.func_0039ACD8")))

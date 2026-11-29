@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _slice0 */
 
@@ -19,7 +20,6 @@ extern void func_0039AB98(int h);
 extern void _sceMpegStopIpuDma(void);
 extern void _sceMpegErrorBdec(void *s);
 extern void _doMC(void *s, int f);
-extern void _sceMpegError(void *s, char *msg);
 
 
 

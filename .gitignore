@@ -2587,6 +2587,7 @@
 !src/cod/003b5120.c
 !src/cod/003b6738.c
 !src/cod/003b0e68.c
+!src/cod/003b0ef8.c
 !src/cod/003b60e8.c
 !src/cod/0035a128.c
 !src/cod/0035d828.c
@@ -4241,6 +4242,7 @@
 !include/godhand/objFactory.h
 !include/godhand/objField.h
 !include/godhand/emPhaseTable.h
+!include/godhand/sceSnprintf.h
 !include/godhand/sceVu0.h
 !include/godhand/pathRec.h
 !include/godhand/reachObj.h
