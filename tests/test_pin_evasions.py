@@ -62,11 +62,11 @@ def test_hand_written_asm_cannot_own_a_carve(tmp_path, monkeypatch):
     (tmp_path / "src" / "a.c").write_text(
         '/* INCLUDE_ASM("tools", x) in a comment is fine */\n'
         'INCLUDE_ASM("nonmatching", f);\nINCLUDE_ASM("tools", g);\n'
-        '#define D "nonmatching"\nINCLUDE_ASM(D, h);\n')
+        '#define D "nonmatching"\nINCLUDE_ASM(D, h);\nINCLUDE_A\\\nSM("tools", k);\n')
     (tmp_path / "compile_config.json").write_text(
         '{"carved_funcs": [{"name": "g", "tu": "src/g.s"}, {"name": "f", "tu": "src/a.c"}]}')
     monkeypatch.setattr(registers, "ROOT", tmp_path)
     folders = registers.include_asm_folders()
-    assert len(folders) == 2 and '"tools"' in folders[0] and "D" in folders[1]
+    assert len(folders) == 3 and '"tools"' in folders[0] and "D" in folders[1]
     assert len(registers.asm_owned_carves(set())) == 1
     assert registers.asm_owned_carves({"src/g.s"}) == []

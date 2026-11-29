@@ -60,7 +60,7 @@ SRC = ROOT / "src"
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts.denylist import strip_c_comments_and_strings  # noqa: E402
+from scripts.denylist import join_line_splices, strip_c_comments_and_strings  # noqa: E402
 SCRIPTS = ROOT / "scripts"
 
 ASM_REQUIRED = ("id", "unit", "representation", "functions", "bytes", "percent",
@@ -160,7 +160,8 @@ def include_asm_folders() -> list[str]:
             rel = p.relative_to(ROOT).as_posix()
             if rel == "include/include_asm.h":
                 continue
-            code = strip_c_comments_and_strings(p.read_text(errors="replace"), keep_strings=True)
+            code = strip_c_comments_and_strings(
+                join_line_splices(p.read_text(errors="replace")), keep_strings=True)
             for m in _INCLUDE_ASM_CALL.finditer(code):
                 folder = m.group(1).strip()
                 if folder.strip('"') not in _INCLUDE_ASM_FOLDERS or not folder.startswith('"'):
