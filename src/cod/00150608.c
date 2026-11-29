@@ -41,7 +41,6 @@ extern void func_0031C900(int);
 extern void SetFields_4_And_8_1FE6B8(void *, void *, int);
 extern char D_005864E0[];
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern struct Table_00171200 D_003BD9F0;
 extern struct Table_0017BA28 D_003BDA40;
@@ -486,7 +485,7 @@ struct Table_00171200 { struct Entry_00171200 e[1]; };
 __attribute__((section(".text.func_00171200")))
 void func_00171200(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -525,7 +524,7 @@ struct Table_0017BA28 { struct Entry_0017BA28 e[1]; };
 __attribute__((section(".text.func_0017BA28")))
 void func_0017BA28(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -564,7 +563,7 @@ struct Table_0017ED00 { struct Entry_0017ED00 e[1]; };
 __attribute__((section(".text.func_0017ED00")))
 void func_0017ED00(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -603,7 +602,7 @@ struct Table_00182A18 { struct Entry_00182A18 e[1]; };
 __attribute__((section(".text.func_00182A18")))
 void func_00182A18(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -642,7 +641,7 @@ struct Table_001841E8 { struct Entry_001841E8 e[1]; };
 __attribute__((section(".text.func_001841E8")))
 void func_001841E8(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -681,7 +680,7 @@ struct Table_00195F18 { struct Entry_00195F18 e[1]; };
 __attribute__((section(".text.func_00195F18")))
 void func_00195F18(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -720,7 +719,7 @@ struct Table_001A85B8 { struct Entry_001A85B8 e[1]; };
 __attribute__((section(".text.func_001A85B8")))
 void func_001A85B8(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -759,7 +758,7 @@ struct Table_001A8A70 { struct Entry_001A8A70 e[1]; };
 __attribute__((section(".text.func_001A8A70")))
 void func_001A8A70(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -798,7 +797,7 @@ struct Table_001B3800 { struct Entry_001B3800 e[1]; };
 __attribute__((section(".text.func_001B3800")))
 void func_001B3800(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -837,7 +836,7 @@ struct Table_001B6968 { struct Entry_001B6968 e[1]; };
 __attribute__((section(".text.func_001B6968")))
 void func_001B6968(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -876,7 +875,7 @@ struct Table_001BD6B0 { struct Entry_001BD6B0 e[1]; };
 __attribute__((section(".text.func_001BD6B0")))
 void func_001BD6B0(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -915,7 +914,7 @@ struct Table_001BE950 { struct Entry_001BE950 e[1]; };
 __attribute__((section(".text.func_001BE950")))
 void func_001BE950(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -954,7 +953,7 @@ struct Table_001BF518 { struct Entry_001BF518 e[1]; };
 __attribute__((section(".text.func_001BF518")))
 void func_001BF518(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;

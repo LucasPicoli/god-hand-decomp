@@ -9,7 +9,6 @@
 
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
-extern void func_002A87E8(void *obj, int arg);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
@@ -61,7 +60,7 @@ void cOmBase_dropTestB(cOmBase *self)
 /* Tick: dispatch the current action: pick the table entry for state byte +0x2F5 (reset to 0 when out of range) and call its handler, then sync. */
 __attribute__((section(".text.ActionTable_tickDispatch")))
 void ActionTable_tickDispatch(void *a0) {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;

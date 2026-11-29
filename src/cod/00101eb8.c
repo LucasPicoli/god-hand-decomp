@@ -17,7 +17,6 @@ extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
-extern void func_002A87E8(void *a0, int a1);
 extern int cSnd_SeEndCk(void *a0, int a1);
 extern int func_00291010(void *a0, void *a1, int a2, int a3, float f12, float f13, float f14, int t0);
 extern char D_005864F0[];

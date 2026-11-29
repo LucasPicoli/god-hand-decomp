@@ -5,6 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cCamManager.h"
 
 extern void *Getplayer(void);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
@@ -18,7 +19,6 @@ extern void ReleaseObj(void *a0);
 extern void func_00275DA8(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
-extern int D_00463050;
 
 
 /* Phase machine on the step byte, 4 case labels. Calls Getplayer,

@@ -4,13 +4,13 @@
 
 extern void func_001038E0(char *a0, char *a1, char *a2, float f12, float f13);
 extern float fRand1_1(void);
-extern char D_00463050[];
 extern void *Getplayer(void);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cCamManager.h"
 extern void Obj1D00_SetState_7_1C(int a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
@@ -211,7 +211,7 @@ void func_00247588(cGameObj *p)
     void *ptr;
     int b, o1, o2, i1, i2, r;
     char *q;
-    char *cam;
+    cCamManager *cam;
     char *parts;
     unsigned char st;
 
@@ -233,9 +233,9 @@ blockA:
         p->step = p->step + 1;
     }
 common:
-    cam = D_00463050;
+    cam = &D_00463050;
     cCamManager_setPartsCamera(cam, 0);
-    parts = cam + 0x920;
+    parts = cam->partsCam;
     i1 = 0x1B;
     if (((*(int *)frame = b = p->partNum), (i1 < b)))
         o1 = *(int *)(*(int *)((char *)p + 0x278) + i1 * 4);

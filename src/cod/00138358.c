@@ -18,7 +18,6 @@ extern void sceVu0ApplyMatrix(cVec *out, float *mtx, cVec *in);
 extern void cOmBase_setMeshDispFromLayer(void *self, int layer, int on);
 extern void SetField380Bit2000ForTag_1B7300(void *self, int tag, int on);
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern void func_002A87E8(void *self, int arg);
 extern void func_001B76D8(void *self);
 extern void func_001DEDA8(void *);
 extern void func_001DD180(void *);
@@ -162,7 +161,7 @@ void cOmBase_tickModeTableSkip381(cOmBase *self) {
         arg = f0;
     fp((int)((char *)self + arg));
     if (self->actorId != ACTOR_NO_POST) {
-        func_002A87E8(self, 0);
+        func_002A87E8((cGameObj *)self, 0);
     }
     func_001B76D8(self);
 }

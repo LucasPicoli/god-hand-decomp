@@ -23,12 +23,16 @@
 
 typedef struct cCamManager {
     struct cPlCamera player;            /* 0x000 */
-    char unk530[0xFF0 - 0x530];
+    char motionCam[0x920 - 0x530];      /* 0x530 the motion camera */
+    char partsCam[0xC90 - 0x920];       /* 0x920 the parts camera; setPartsCamera makes it current */
+    struct cCamera subScr;              /* 0xC90 the sub-screen camera; setSubScrCamera makes it current */
     void *prevCamera;                   /* 0xFF0 camera that was current before the switch */
     cAreaCamManager areaCam;            /* 0xFF4 the area camera; SetData__15cAreaCamManagerUi writes it */
     int mode;                           /* 0x1028 CAMMGR_MODE_* */
     int prevMode;                       /* 0x102C */
 } cCamManager;
+
+extern cCamManager D_00463050;         /* the game's camera manager */
 
 struct cCamera;
 extern struct cCamera *D_005CAFF0;     /* the current camera */

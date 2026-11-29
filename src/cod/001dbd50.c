@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cArea.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/cCamManager.h"
 
 extern int __builtin_delete();
-extern char D_00463050[];
 extern int cCamManager_setSubScrCamera();
 
 /* clone */
@@ -55,9 +55,9 @@ void Poker_SetPokerCamera(int a0, float *a1, float *a2) {
     float *dst1;
     float *dst2;
 
-    cCamManager_setSubScrCamera(D_00463050, 0);
-    *(int *)(a0 + 0x304C) = (int)(D_00463050 + 0xC90);
-    dst1 = (float *)(D_00463050 + 0xEA0);
+    cCamManager_setSubScrCamera(&D_00463050, 0);
+    *(int *)(a0 + 0x304C) = (int)&D_00463050.subScr;
+    dst1 = &D_00463050.subScr.eye.x;
     if (a1 != dst1) {
         dst1[0] = a1[0];
         dst1[1] = a1[1];

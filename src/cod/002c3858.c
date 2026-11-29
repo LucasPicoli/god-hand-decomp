@@ -1,10 +1,10 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cScenario.h"
+#include "godhand/cCamManager.h"
 
 extern void cTaskPool_killAll(cTaskManager *task);
 extern void cTaskWork_sleep(cTaskWork *work, int a1);
 extern unsigned int D_00747A78;
-extern char D_00463050[];
 extern void cCamManager_setMotCamera(void *a0, int a1);
 extern void cMotCamera_setMotion(void *a0, int a1, int a2, int a3, float f12, int t0, int t1);
 extern void cCamera_move(void *a0);
@@ -32,9 +32,8 @@ int cScenario_startCamMotion(cScenario *self, int camData) {
         return 0;
     }
     D_00747A78 = D_00747A78 | 0x200000;
-    s0 = D_00463050;
-    cCamManager_setMotCamera(s0, 0);
-    s0 = D_00463050 + 0x530;
+    cCamManager_setMotCamera(&D_00463050, 0);
+    s0 = D_00463050.motionCam;
     cMotCamera_setMotion(s0, camData, 0, 0, 0.0f, 0, 0);
     *(float *)(s0 + 0x3A8) = 0.0f;
     cCamera_move(s0);
@@ -45,9 +44,9 @@ int cScenario_startCamMotion(cScenario *self, int camData) {
 __attribute__((section(".text.cScenario_resetCam")))
 /* Give the camera back to the player. */
 void cScenario_resetCam(cScenario *self) {
-    char *s0;
+    cCamManager *s0;
     D_00747A78 = D_00747A78 & 0xFFDFFFFF;
-    s0 = D_00463050;
+    s0 = &D_00463050;
     if (s0) {
         cPlCamera_setCamUpdate(s0, 0);
     }

@@ -5,7 +5,6 @@
 #include "godhand/cDamageManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *obj);
-extern void func_002A87E8(void *obj, int arg);
 extern void func_001B76D8(void *obj);
 extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
@@ -59,7 +58,7 @@ void cOmBase_tickModeTableC(cOmBase *self) {
     else
         arg = f0;
     fp((int)((char *)self + arg));
-    func_002A87E8(self, 0);
+    func_002A87E8((cGameObj *)self, 0);
     func_001B76D8(self);
 }
 

@@ -9,6 +9,7 @@
 #include "godhand/DispMgr.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cCamManager.h"
 
 #define T0_COUNT (*(volatile int *)0x10000800)
 
@@ -18,7 +19,6 @@ extern void *D_003C23A4;
 extern char D_005CAE50[];
 extern char D_0061A990[];
 extern char D_00586AF0[];
-extern char D_00463050[];
 extern char D_00604700[];
 extern char D_00583EC0[];
 extern int *D_00754C50[];
@@ -53,7 +53,7 @@ void Move(void)
     func_002D9BE0(D_0061A990);
     func_00296530(D_00586AF0);
     cScenario_moveFrame(D_003C2F84);
-    func_00138F98(D_00463050);
+    func_00138F98(&D_00463050);
     cEmManage_Main(&D_005864F0);
     cWorldLight_Move(D_00604700);
     func_001FDFD8(&D_00574380);
@@ -64,7 +64,7 @@ void Move(void)
     MoveEffect();
     func_001FFE10(D_00583EC0);
     cScenario_move(D_003C2F84);
-    cCamManager_update(D_00463050);
+    cCamManager_update(&D_00463050);
     if (!(D_00747A78 & 0x20000))
         ForwardListEntries_2C5470(D_00754C50);
     func_00307B28(D_00747B20);
