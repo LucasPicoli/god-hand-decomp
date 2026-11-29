@@ -57,6 +57,10 @@ ASM_REGISTER = ROOT / "config" / "retail_authored_asm.txt"
 PERM_REGISTER = ROOT / "config" / "permanent_exceptions.txt"
 REPORT = ROOT / "progress" / "report.json"
 SRC = ROOT / "src"
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.denylist import strip_c_comments_and_strings  # noqa: E402
 SCRIPTS = ROOT / "scripts"
 
 ASM_REQUIRED = ("id", "unit", "representation", "functions", "bytes", "percent",
@@ -120,6 +124,51 @@ def report_units() -> dict[str, tuple[int, int]] | None:
     return out
 
 
+# The two include files the INCLUDE_ASM machinery itself pulls in.
+_MACHINERY_ASM = {"include/labels.inc", "include/macro.inc"}
+_INCLUDE_ASM_FOLDERS = {"nonmatching", "permanent"}
+_INCLUDE_ASM_CALL = re.compile(r"\bINCLUDE_(?:ASM|RODATA)\s*\(\s*([^,]*),")
+
+
+def tracked_asm_outside_split() -> set[str]:
+    try:
+        import subprocess
+        out = subprocess.run(["git", "ls-files", "--", "*.s", "*.S", "*.inc", "*.vsm"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    return {f for f in out.split() if not f.startswith("asm/") and f not in _MACHINERY_ASM}
+
+
+def asm_owned_carves(registered: set[str]) -> list[str]:
+    """A carve whose `tu` is assembly scores as matched C unless registered."""
+    cfg = json.loads((ROOT / "compile_config.json").read_text())
+    bad = sorted({c["tu"] for c in cfg.get("carved_funcs", [])
+                  if c.get("tu", "").endswith((".s", ".S", ".vsm")) and c["tu"] not in registered})
+    return [f"UNREGISTERED ASSEMBLY CARVE OWNER: {t}\n"
+            f"    carved_funcs gives this assembly file a function. Register it or write C."
+            for t in bad]
+
+
+def include_asm_folders() -> list[str]:
+    """INCLUDE_ASM's folder must name the split, not a hand-written tree."""
+    bad = []
+    for root in (ROOT / "src", ROOT / "include"):
+        for p in sorted(root.rglob("*")):
+            if p.suffix not in (".c", ".cc", ".cpp", ".h", ".hh", ".hpp") or not p.is_file():
+                continue
+            rel = p.relative_to(ROOT).as_posix()
+            if rel == "include/include_asm.h":
+                continue
+            code = strip_c_comments_and_strings(p.read_text(errors="replace"), keep_strings=True)
+            for m in _INCLUDE_ASM_CALL.finditer(code):
+                folder = m.group(1).strip()
+                if folder.strip('"') not in _INCLUDE_ASM_FOLDERS or not folder.startswith('"'):
+                    bad.append(f"INCLUDE_ASM FOLDER: {rel} uses {folder}; "
+                               f"only \"nonmatching\" or \"permanent\" reach the split.")
+    return bad
+
+
 def main(argv: list[str]) -> int:
     if "--fix" in argv[1:]:
         print("registers: there is no --fix.")
@@ -146,8 +195,13 @@ def main(argv: list[str]) -> int:
     note: list[str] = []
 
     # -- A. the `.s` set and the register must be in bijection ---------------
-    on_disk = sorted(str(p.relative_to(ROOT)) for p in SRC.rglob("*.s"))
+    # `.vsm` and a tracked `.s` / `.S` / `.inc` outside asm/ assemble just as
+    # surely: an INCLUDE_ASM folder resolves through `-I .` and `-I include`.
+    on_disk = sorted({str(p.relative_to(ROOT)) for ext in ("*.s", "*.vsm")
+                      for p in SRC.rglob(ext)} | tracked_asm_outside_split())
     registered = {e.get("representation", "") for e in asm_entries}
+    fail.extend(asm_owned_carves(registered))
+    fail.extend(include_asm_folders())
     for p in on_disk:
         if p not in registered:
             fail.append(

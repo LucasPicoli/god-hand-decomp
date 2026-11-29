@@ -1058,7 +1058,24 @@ _JTBL_BLOCK_RE = re.compile(
     r"\t\.(?:text\n|section \.text[^\n]*\n)")
 
 
-def _externalize_jump_tables(text: str, syms: list[str]) -> str:
+# The compiler's own table or constant is deleted above and retail's is linked
+# instead, so the .text alone would match a body whose case labels or constant
+# differ from retail. Twin of ee-cc-wrap.py. Keep the compiler's copy in a non-loaded section: ld
+# relocates it, compile.py compares it with the retail bytes at SYM, and
+# elf_postprocess drops it with everything past the LOAD segment.
+RETAIL_CHECK_SECTION = ".gh_retail_check"
+
+
+def _retail_check_record(sym: str, items: list[str], directive: str = ".word") -> str:
+    size = {".word": 4, ".double": 8}[directive] * len(items)
+    body = "".join(f"\t{directive}\t{x}\n" for x in items)
+    # `,""`: with no flag string ps2eeas makes the section ALLOC. `.align 3`:
+    # a `.double` aligns to 8, so align the header too and keep the payload whole.
+    return (f"\n\t.section\t{RETAIL_CHECK_SECTION},\"\"\n\t.align\t3\n"
+            f"\t.word\t{sym}\n\t.word\t{size}\n{body}")
+
+
+def _externalize_jump_tables(text: str, syms: list[str]) -> tuple[str, list[str]]:
     """Replace cc1-emitted switch jump tables with the split rodata blob's
     retail symbols (``--extern-jtbl``, in table-emission order).
 
@@ -1072,6 +1089,7 @@ def _externalize_jump_tables(text: str, syms: list[str]) -> str:
     ``.text`` bytes are exactly what the scorer already byte-verified.
     """
     idx = 0
+    checks: list[str] = []
     while True:
         m = _JTBL_BLOCK_RE.search(text)
         if not m:
@@ -1079,6 +1097,8 @@ def _externalize_jump_tables(text: str, syms: list[str]) -> str:
         if idx >= len(syms):
             die(f"--extern-jtbl: cc1 emitted more jump tables than symbols "
                 f"given (table {idx + 1} has no mapping)")
+        checks.append(_retail_check_record(
+            syms[idx], re.findall(r"\t\.word\t(\$L\d+)", m.group(0))))
         label = re.escape(m.group(1))
         text = text[:m.start()] + "\n" + text[m.end():]
         text = re.sub(r"(%(?:hi|lo)\()" + label + r"(\))",
@@ -1101,7 +1121,7 @@ def _externalize_jump_tables(text: str, syms: list[str]) -> str:
         die("--extern-jtbl: a `.word $L` jump-table entry survived externalization "
             "(the switch-table regex missed a block — likely a new switch-back / "
             "section format); refusing to emit a TU that would relink its own table")
-    return text
+    return text, checks
 
 
 def die(msg: str, code: int = 1) -> None:
@@ -1399,8 +1419,9 @@ def main(argv: list[str]) -> int:
         # rodata blob's symbols (the blob already carries the retail table
         # bytes as raw words; a duplicate TU copy would shift .rodata).
         s_text = s_path.read_text()
+        retail_checks: list[str] = []
         if args.extern_jtbl:
-            s_text = _externalize_jump_tables(s_text, args.extern_jtbl)
+            s_text, retail_checks = _externalize_jump_tables(s_text, args.extern_jtbl)
         s_text = _materialize_hazard_nops(
             s_text, fp_hazard_rules if args.fp_hazard_nops else None)
         # Opt-in FP hazard-nop INSERTER, after materialize so an already-
@@ -1414,6 +1435,8 @@ def main(argv: list[str]) -> int:
         # (it inspects only mnemonics and labels).
         if args.call_loop_pad:
             s_text = _insert_call_loop_pads(s_text)
+        # Last, so no pass above reads the check records as code.
+        s_text += "".join(retail_checks)
         s_num_path.write_text(_numerize(s_text))
 
         # Stage 4: assemble via Cygnus ee-as (same backend ee-cc-wrap.py

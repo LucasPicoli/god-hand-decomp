@@ -1231,8 +1231,10 @@
 !tests/test_gen_unit_names.py
 !tests/test_link_symbols.py
 !tests/test_mark_complete.py
+!tests/test_pin_evasions.py
 !tests/test_report_categories.py
 !tests/test_report_lint.py
+!tests/test_retail_checks.py
 !tests/test_session_finalize.py
 !tests/test_verify_rel_splat_roundtrip.py
 !tools/splat_ext/sndata.py

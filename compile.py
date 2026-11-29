@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -1776,8 +1777,64 @@ def link(
     # plus a ``--defsym`` synthesis) now live directly in the .lcf;
     # see config/SLUS_215.03.lcf.
     run(argv, log, stage="ld")
+    expected = sum(len(e["extern_jtbl"]) + sum(1 for x in e["extern_double"] if x != "-")
+                   for e in cfg.compile_units.values())
+    _verify_retail_checks(cfg.output_elf, log, expected)
     _postprocess_elf(cfg, log)
     return cfg.output_elf
+
+
+def _verify_retail_checks(elf: Path, log: Logger, expected: Optional[int] = None) -> None:
+    """Compare each deleted compiler table or constant with the retail bytes.
+
+    ``--extern-jtbl`` / ``--extern-double`` link retail's copy in place of the
+    compiler's, so the ELF sha cannot see a case label or constant that differs.
+    The wrappers keep the compiler's copy in the non-loaded
+    ``.gh_retail_check`` section as 8-aligned records ``[sym, nbytes, payload]``; ld has
+    resolved them by now. Runs before elf_postprocess, which drops the section.
+    ``expected`` is the record count the config asks for: a linker script that
+    discards the section, or a wrapper that skips a table, must not pass.
+    """
+    data = elf.read_bytes()
+    e_phoff, e_shoff = struct.unpack_from("<II", data, 28)
+    e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHHHH", data, 42)
+    loads = []
+    for i in range(e_phnum):
+        p_type, p_off, p_vaddr, _pa, p_filesz = struct.unpack_from("<IIIII", data, e_phoff + i * e_phentsize)
+        if p_type == 1:
+            loads.append((p_vaddr, p_off, p_filesz))
+    shstr_off = struct.unpack_from("<I", data, e_shoff + e_shstrndx * e_shentsize + 16)[0]
+    payload = None
+    for i in range(e_shnum):
+        name, _t, _f, _a, off, size = struct.unpack_from("<IIIIII", data, e_shoff + i * e_shentsize)
+        end = data.index(b"\0", shstr_off + name)
+        if data[shstr_off + name:end] == b".gh_retail_check":
+            payload = data[off:off + size]
+    if payload is None:
+        payload = b""
+    bad, n, pos = [], 0, 0
+    while pos + 8 <= len(payload):
+        addr, size = struct.unpack_from("<II", payload, pos)
+        if addr == 0:  # alignment pad between records; no record names address 0
+            pos += 4
+            continue
+        want = payload[pos + 8:pos + 8 + size]
+        pos += 8 + size
+        n += 1
+        got = None
+        for vaddr, off, filesz in loads:
+            if vaddr <= addr and addr + size <= vaddr + filesz:
+                got = data[off + addr - vaddr:off + addr - vaddr + size]
+        if got != want:
+            bad.append(f"0x{addr:08X} ({size} B): compiler {want.hex()} retail "
+                       f"{got.hex() if got is not None else 'outside LOAD'}")
+    if expected is not None and n != expected:
+        bad.append(f"{n} record(s) reached the link, config asks for {expected}")
+    if bad:
+        raise BuildError(
+            f"{len(bad)} of {n} externalized table(s)/constant(s) differ from the "
+            f"retail bytes they replace:\n  " + "\n  ".join(bad[:20]))
+    log.info(f"  {n} externalized table(s)/constant(s) equal retail")
 
 
 def _postprocess_elf(cfg: Config, log: Logger) -> None:

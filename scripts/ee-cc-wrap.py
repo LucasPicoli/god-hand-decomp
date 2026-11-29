@@ -1105,7 +1105,24 @@ _JTBL_BLOCK_RE = re.compile(
     r"\t\.(?:text\n|section \.text[^\n]*\n)")
 
 
-def _externalize_jump_tables(s_path: Path, syms: list[str]) -> None:
+# The compiler's own table or constant is deleted above and retail's is linked
+# instead, so the .text alone would match a body whose case labels or constant
+# differ from retail. Keep the compiler's copy in a non-loaded section: ld
+# relocates it, compile.py compares it with the retail bytes at SYM, and
+# elf_postprocess drops it with everything past the LOAD segment.
+RETAIL_CHECK_SECTION = ".gh_retail_check"
+
+
+def _retail_check_record(sym: str, items: list[str], directive: str = ".word") -> str:
+    size = {".word": 4, ".double": 8}[directive] * len(items)
+    body = "".join(f"\t{directive}\t{x}\n" for x in items)
+    # `,""`: with no flag string ps2eeas makes the section ALLOC. `.align 3`:
+    # a `.double` aligns to 8, so align the header too and keep the payload whole.
+    return (f"\n\t.section\t{RETAIL_CHECK_SECTION},\"\"\n\t.align\t3\n"
+            f"\t.word\t{sym}\n\t.word\t{size}\n{body}")
+
+
+def _externalize_jump_tables(s_path: Path, syms: list[str]) -> list[str]:
     """Replace cc1-emitted switch jump tables with the split rodata blob's
     retail symbols (``--extern-jtbl``, in table-emission order).
 
@@ -1121,6 +1138,7 @@ def _externalize_jump_tables(s_path: Path, syms: list[str]) -> None:
     """
     text = s_path.read_text()
     idx = 0
+    checks: list[str] = []
     while True:
         m = _JTBL_BLOCK_RE.search(text)
         if not m:
@@ -1128,6 +1146,8 @@ def _externalize_jump_tables(s_path: Path, syms: list[str]) -> None:
         if idx >= len(syms):
             die(f"--extern-jtbl: cc1 emitted more jump tables than symbols "
                 f"given (table {idx + 1} has no mapping)")
+        checks.append(_retail_check_record(
+            syms[idx], re.findall(r"\t\.word\t(\$L\d+)", m.group(0))))
         label = re.escape(m.group(1))
         text = text[:m.start()] + "\n" + text[m.end():]
         text = re.sub(r"(%(?:hi|lo)\()" + label + r"(\))",
@@ -1152,6 +1172,7 @@ def _externalize_jump_tables(s_path: Path, syms: list[str]) -> None:
             "(the switch-table regex missed a block — likely a new switch-back / "
             "section format); refusing to emit a TU that would relink its own table")
     s_path.write_text(text)
+    return checks
 
 
 # One cc1-emitted `li.d` double-immediate load.  In this toolchain doubles
@@ -1159,10 +1180,10 @@ def _externalize_jump_tables(s_path: Path, syms: list[str]) -> None:
 # into a TU-local `.rodata` copy of the 8-byte constant plus
 # `lui $at,%hi(.rodata); ld $rt,%lo(.rodata)($at)`.  cc1 (cygnus and SN
 # alike) emits the pseudo-op as a single `\tli.d\t$rt,<value>` line.
-_LID_RE = re.compile(r"^\tli\.d\t(\$\w+),[^\n]*$", re.M)
+_LID_RE = re.compile(r"^\tli\.d\t(\$\w+),([^\n]*)$", re.M)
 
 
-def _externalize_fp_literals(s_path: Path, syms: list[str]) -> None:
+def _externalize_fp_literals(s_path: Path, syms: list[str]) -> list[str]:
     """Redirect each cc1-emitted ``li.d`` double-immediate load to a symbol
     in the split rodata blob (``--extern-double``, in emission order).
 
@@ -1201,6 +1222,8 @@ def _externalize_fp_literals(s_path: Path, syms: list[str]) -> None:
             f"{len(matches)} `li.d` double-immediate load(s) — give exactly "
             f"one blob symbol per li.d, in emission order (`-` leaves one "
             f"alone)")
+    checks = [_retail_check_record(sym, [m.group(2).strip()], ".double")
+              for m, sym in zip(matches, syms) if sym != "-"]
     # Splice right-to-left so earlier match spans stay valid as we edit.
     for m, sym in reversed(list(zip(matches, syms))):
         if sym == "-":
@@ -1212,6 +1235,7 @@ def _externalize_fp_literals(s_path: Path, syms: list[str]) -> None:
                 f"\t.set\tat")
         text = text[:m.start()] + repl + text[m.end():]
     s_path.write_text(text)
+    return checks
 
 
 def _strip_eh_table_from_s(s_path: Path) -> None:
@@ -1734,10 +1758,11 @@ def main(argv: list[str]) -> int:
                 cc1_cmd.append("-gstabs")
             cc1_cmd += [i_name, "-o", s_name]
             run(cc1_cmd, "cc1", cwd=td_path)
+            retail_checks: list[str] = []
             if args.extern_jtbl:
-                _externalize_jump_tables(s_path, args.extern_jtbl)
+                retail_checks += _externalize_jump_tables(s_path, args.extern_jtbl)
             if args.extern_double:
-                _externalize_fp_literals(s_path, args.extern_double)
+                retail_checks += _externalize_fp_literals(s_path, args.extern_double)
             _materialize_hazard_nops(
                 s_path, fp_hazard_rules if args.fp_hazard_nops else None)
             # Opt-in FP hazard-nop INSERTER, after materialize so an
@@ -1766,6 +1791,9 @@ def main(argv: list[str]) -> int:
                 _strip_cxx_frame_from_s(s_path)
             if language == "c++" and args.strip_eh_table:
                 _strip_eh_table_from_s(s_path)
+            # Last, so no pass above reads the check records as code.
+            if retail_checks:
+                s_path.write_text(s_path.read_text() + "".join(retail_checks))
         else:
             shutil.copy2(args.input, s_path)
 

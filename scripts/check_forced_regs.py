@@ -32,7 +32,6 @@ Exit codes: 0 = clean, 1 = violation, 77 = skip (no src/ tree).
 """
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 
@@ -49,18 +48,15 @@ SCAN_EXTS = (".c", ".cc", ".cpp", ".cxx", ".c++", ".h", ".hpp", ".hh")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.denylist import FORCED_REG_RE as PIN_RE
-
-_BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
-_LINE_COMMENT = re.compile(r"//[^\n]*")
+from scripts.denylist import join_line_splices, strip_c_comments_and_strings
 
 
 def strip_comments(text: str) -> str:
-    """Remove C block + line comments so prose that mentions the pin
-    idiom (common in this repo's matched-function headers) never counts
-    as a real declaration."""
-    text = _BLOCK_COMMENT.sub(" ", text)
-    text = _LINE_COMMENT.sub("", text)
-    return text
+    """Remove C comments so prose that mentions the pin idiom (common in this
+    repo's matched-function headers) never counts as a real declaration.
+    Splices are joined and literals lexed in the same pass, so `regis\\<nl>ter`
+    and a `//` inside a string cannot hide a pin."""
+    return strip_c_comments_and_strings(join_line_splices(text))
 
 
 def iter_source_files() -> list[Path]:

@@ -404,6 +404,11 @@ SECTIONS
      * ------------------------------------------------------------------ */
     _gp = cod_SBSS_START + 0x7FF0;
 
+    /* The compiler's copies of the jump tables and double constants that
+     * extern_jtbl / extern_double replace with retail's. Not loaded: compile.py
+     * compares them with the retail bytes, and elf_postprocess drops them. */
+    .gh_retail_check 0 : { *(.gh_retail_check) } :NONE
+
     /DISCARD/ :
     {
         /* Suppress ld's auto-synthesised reginfo — see idx-2 note above. */
