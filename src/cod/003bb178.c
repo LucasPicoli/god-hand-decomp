@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-typedef unsigned int size_t;
+#include "godhand/newlibMalloc.h"
 
 typedef struct Rep {
     size_t len;
@@ -15,12 +14,10 @@ typedef struct String {
 } String;
 
 extern void func_003A7B58(const char *, int, const char *);   /* __assert */
-extern void *func_003A7C70(size_t);                           /* malloc */
 extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
 extern void *func_0031D928(size_t);                           /* _S_refill */
 extern void func_003A5148(char *, const char *, size_t);      /* memcpy */
 extern void func_003A51F4(char *, const char *, size_t);      /* memmove */
-extern void UpdateGlobalPtrWithParam_3A7CC0(void *);          /* free */
 
 
 

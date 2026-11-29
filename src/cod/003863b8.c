@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMalloc.h"
 
 extern unsigned int strlen(const char *);
-
-typedef unsigned int size_t;
 
 typedef struct Rep {
     size_t len;
@@ -19,7 +18,6 @@ typedef struct String {
 extern char *func_003BB058(void *);                                            /* void *::clone */
 extern void *func_003BB178(void *, unsigned int, unsigned int, const char *, unsigned int); /* replace */
 extern unsigned int func_003BBEC0(void *, char, unsigned int);                          /* rfind(c,pos) */
-extern void UpdateGlobalPtrWithParam_3A7CC0(void *);                          /* free */
 
 
 

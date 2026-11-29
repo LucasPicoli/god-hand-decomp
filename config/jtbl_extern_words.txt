@@ -605,3 +605,4 @@ asm/data/cod/31B580.rodata.s 0026ADB0
 asm/data/cod/31B580.rodata.s 0028D190
 asm/data/cod/31B580.rodata.s 001DAD40
 asm/data/cod/31B580.rodata.s 0026E300
+asm/data/cod/31B580.rodata.s 003224B4

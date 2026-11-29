@@ -8,14 +8,14 @@
  * the offset retail's allocation size implies (maxwds*4 + 0x14 header).
  */
 
+#include "godhand/newlibMalloc.h"
+
 typedef struct _Bigint {
     struct _Bigint *_next;
     int _k, _maxwds;
     short _sign, _wds;
     unsigned int _x[1];
 } _Bigint;
-
-extern void *func_003A7C70(unsigned int);   /* malloc */
 
 __attribute__((section(".text.Balloc")))
 _Bigint * Balloc(int k) {

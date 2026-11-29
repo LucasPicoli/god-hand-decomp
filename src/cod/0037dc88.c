@@ -1,13 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMalloc.h"
 
 extern void InitObjectFull_3806D8(void *);
 
 /* sn-2.95.3-136 matched TU. */
 
 
-
-typedef unsigned int size_t;
 
 typedef struct Rep {
     size_t len;
@@ -45,7 +44,6 @@ typedef struct Sub {
 } Sub;
 
 
-extern void UpdateGlobalPtrWithParam_3A7CC0(void *);                /* free */
 extern void __builtin_delete(void *);              /* operator delete */
 
 

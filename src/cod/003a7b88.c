@@ -2,7 +2,7 @@
 
 /* newlib libc/stdio -- transcribed. */
 
-extern void *func_003A7C70(unsigned int);	/* malloc */
+#include "godhand/newlibMalloc.h"
 
 struct _reent;
 

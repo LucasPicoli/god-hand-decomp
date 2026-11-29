@@ -5,7 +5,7 @@
 #ifndef GODHAND_NEWLIBSTDIO_H
 #define GODHAND_NEWLIBSTDIO_H
 
-typedef unsigned int size_t;
+#include "godhand/newlibStddef.h"
 
 struct _reent;
 

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMalloc.h"
 
 extern unsigned int strlen(const char *);
 extern const char D_0045C210[] __attribute__((aligned(8)));
@@ -7,7 +8,6 @@ extern char D_0077BE80[] __attribute__((aligned(8)));
 extern const char D_0045C208[];
 extern void func_003A53A8(char *, const char *);
 extern void func_0032D9B8(void *, char *, int);
-extern void UpdateGlobalPtrWithParam_3A7CC0(void *);
 extern void func_002E0DE8(int, int, int, const char *, ...);
 extern char D_0076E910[];
 extern char D_0076B340[];
@@ -18,7 +18,6 @@ extern void func_00151CC0(char *w, unsigned int name, char *pa, char *pb, int ty
 extern void func_00151688(char *w, unsigned int name, char *pa, char *pb, int type);
 extern void func_00151FA0(char *w, unsigned int name, char *pa, char *pb, int type);
 
-typedef unsigned int size_t;
 typedef char achar __attribute__((aligned(8)));
 
 typedef struct Rep {

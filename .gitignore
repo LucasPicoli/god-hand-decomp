@@ -3827,6 +3827,7 @@
 !src/cod/00320800.c
 !src/cod/00321e08.c
 !src/cod/00322030.c
+!src/cod/00322138.c
 !src/cod/00322f80.c
 !src/cod/00323840.c
 !src/cod/00323aa0.c
@@ -4452,6 +4453,7 @@
 !include/godhand/libio.h
 !include/godhand/libpad.h
 !include/godhand/newlibStdio.h
+!include/godhand/newlibStddef.h
 !include/godhand/newlibStdlib.h
 !include/godhand/sceDma.h
 !include/godhand/sceMpeg.h

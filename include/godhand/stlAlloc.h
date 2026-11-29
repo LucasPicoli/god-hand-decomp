@@ -2,13 +2,12 @@
 #ifndef GODHAND_STLALLOC_H
 #define GODHAND_STLALLOC_H
 
-typedef unsigned int size_t;
+#include "godhand/newlibStddef.h"
 
 extern char D_003F3D60[];               /* cerr */
 extern void (*D_003C4070)(void);        /* __malloc_alloc_oom_handler */
 extern void *__ls__7ostreamPCc(void *os, const char *s);
 extern void *endl__FR7ostream(void *os);
 extern void func_0031DB70(int status) __attribute__((noreturn));  /* exit */
-extern void *func_003A7C70(size_t n);   /* malloc */
 
 #endif
