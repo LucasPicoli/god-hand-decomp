@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCamManager.h"
 
-
 typedef unsigned char unsigned char;
 
 typedef struct Sub {

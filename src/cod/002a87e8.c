@@ -16,11 +16,12 @@ static __inline__ void drawSolid(cGameObj *self)
 /* See-through fade for an object that stands between the camera and the player in the ground plane:
  * tint.w becomes the cube of how far past 2.0 it is from the camera, and GAMEOBJ_OBJ_SEE_THROUGH
  * marks it. Objects 0x200-0x2FF stay solid when the camera looks down on ref or isn't the
- * player camera. ref is the point to test, the object's position when 0. */
+ * player camera. Past the player it stays solid; below 0.15 it goes fully clear (tint.w 0) with
+ * the bit cleared. ref is the point to test, the object's position when 0. */
 __attribute__((section(".text.func_002A87E8")))
 void func_002A87E8(cGameObj *self, cVec *ref)
 {
-    unsigned long sys = D_007474A0.flags5E4;
+    unsigned long sys = D_007474A0.flags5E4; /* unsigned long: lw + dsrl, as 001810a0.c */
     cVec eye;
     struct cCamera *playerCam;
     cGameObj *player;
@@ -32,6 +33,7 @@ void func_002A87E8(cGameObj *self, cVec *ref)
         drawSolid(self);
         return;
     }
+    /* the == 1 keeps retail's dsrl/andi/bnel shape */
     if ((sys & SYSFLAG_SOFT_EVENT) || ((sys >> SYSFLAG_SOFT_EVENT_BIT) & 1) == 1) {
         drawSolid(self);
     } else {

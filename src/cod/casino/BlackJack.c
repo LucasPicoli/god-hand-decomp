@@ -15,8 +15,6 @@ void BlackJack_Release(void) {
     func_001D4F48();
 }
 
-
-
 typedef struct BlackJackStateEnt {
     short delta;
     short pad;
