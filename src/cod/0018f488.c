@@ -17,7 +17,6 @@ extern void cEmWrap_StartAction(void *a0);
 extern char D_00586AB0[];
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void cOmBase_updateWithHitRecord(void *a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern unsigned short D_003F2060[];
 extern void ADXT_SetOutVol(int a0, int a1);
@@ -160,7 +159,7 @@ void UpdatePhaseWithFlagGate(void *a0)
         fp((int)((char *)s0 + arg));
         flags = (unsigned int)s0->flags0;
         if (((flags >> 1) & 1) == 0)
-            func_002A87E8(s0, 0);
+            func_002A87E8((cGameObj *)s0, 0);
         func_001B76D8(s0);
     } else {
         cOmBase_updateWithHitRecord(s0);

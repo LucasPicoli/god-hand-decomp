@@ -1,6 +1,5 @@
 #include "godhand/cCollisionSolid.h"
-extern int D_005CAFF0;
-extern int D_00463050;
+#include "godhand/cCamManager.h"
 
 __attribute__((section(".text.func_001352F8")))
 void func_001352F8(int a0, int a1) {

@@ -7,7 +7,6 @@
 #include "godhand/cEmManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern void func_002A87E8(void *self, int arg);
 extern void func_001B76D8(void *self);
 extern void LayerScreen_hideLayers(Slot2 *self, int a1);
 extern void Slot2_selectMark(Slot2 *self, int a1, int a2, int a3);
@@ -110,7 +109,7 @@ void cOmBase_tickModeTable(cOmBase *self) {
     else
         arg = f0;
     fp((int)((char *)self + arg));
-    func_002A87E8(self, 0);
+    func_002A87E8((cGameObj *)self, 0);
     func_001B76D8(self);
 }
 

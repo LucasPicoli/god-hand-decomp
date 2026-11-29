@@ -5,6 +5,7 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cCamManager.h"
 
 extern void *Getplayer(void);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
@@ -14,7 +15,6 @@ extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
-extern int D_00463050;
 
 
 /* Phase machine on the step byte, 15 case labels. Calls Getplayer, VU0_SQC2_VF0,

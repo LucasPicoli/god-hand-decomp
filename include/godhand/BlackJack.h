@@ -82,7 +82,7 @@ typedef struct BlackJack {
     int betMax;                         /* 0x1810 top bet for this level */
     int bet;                            /* 0x1814 */
     int payout;                         /* 0x1818 winnings being paid out, in gold */
-    char *camera;                       /* 0x181C */
+    struct cCamera *camera;             /* 0x181C the table camera, the camera manager's subScr */
     char unk1820[2];
     short cardIdA[BLACKJACK_HAND_NUM];  /* 0x1822 card ids dealt to hand A */
     short cardIdB[BLACKJACK_HAND_NUM];  /* 0x182C card ids dealt to hand B */

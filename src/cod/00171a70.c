@@ -3,11 +3,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cObj.h"
+#include "godhand/cCamManager.h"
 
-extern char D_00463050[];
 extern int D_003C2F84;
 extern int D_00747A78;
-extern void cCamManager_setPlCamera(char *a0, int a1);
+extern void cCamManager_setPlCamera(void *a0, int a1);
 extern void cScenario__endSoftEvent(int a0);
 extern void func_003201F0();
 extern void func_0031F4A0();
@@ -51,7 +51,7 @@ int func_001832A8(char *a0, char *a1)
 __attribute__((section(".text.func_001A4CF8")))
 void func_001A4CF8(char *a0) {
     if (*(unsigned char *)(a0 + 0x763)) {
-        cCamManager_setPlCamera(D_00463050, 0);
+        cCamManager_setPlCamera(&D_00463050, 0);
         cScenario__endSoftEvent(D_003C2F84);
         D_00747A78 &= 0xFFFEFFFF;
     }

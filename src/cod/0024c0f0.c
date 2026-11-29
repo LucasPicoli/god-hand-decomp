@@ -11,7 +11,6 @@ extern void func_001D0408(void *a0);
 extern void KillEffect(void *a0, int a1, int a2);
 extern int cEm00_stepFadeIn(void *a0);
 extern void func_00276478(void *a0);
-extern void func_002A87E8(void *a0, int a1);
 
 __attribute__((section(".text.func_0024C0F0")))
 void func_0024C0F0(cEm00 *self)
@@ -104,7 +103,7 @@ void func_0024C0F0(cEm00 *self)
         if (self->emNo == 0x26A) {
             func_00276478(self);
         } else {
-            func_002A87E8(self, 0);
+            func_002A87E8((cGameObj *)self, 0);
         }
     }
 }

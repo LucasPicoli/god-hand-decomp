@@ -9,7 +9,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *src);
-extern void func_002A87E8(void *self, int arg);
 extern void func_001B76D8(void *self);
 extern void func_001DF528(void *p, int a1, int a2);
 extern void cSnd_SetBgmState(void *snd, int state);
@@ -82,7 +81,7 @@ void cOmOffsetObj_updateWorldOffset(cOmOffsetObj *self)
     VU0_SQC2(4, frame, 0);
     cVec_copy3(&self->worldOffset, (cVec *)frame);
     self->worldOffset.y = self->worldOffset.y - 1.0f;
-    func_002A87E8(self, 0);
+    func_002A87E8((cGameObj *)self, 0);
     func_001B76D8(self);
 }
 

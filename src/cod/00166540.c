@@ -3,12 +3,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cScenario.h"
 #include "godhand/vu0.h"
+#include "godhand/cCamManager.h"
 
 extern void cHeap_free(int heap, int *block);
 extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, char *heap, int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWait(char *dvd, int id);
 extern unsigned int D_00747A78;
-extern char D_00463050[];
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 extern void cCamManager_setSubScrCamera(void *cam, int mode);
 
@@ -91,8 +91,8 @@ void cGameObjCam_startSubCamera(cGameObjCam *self)
             *(float *)(buf + 0x14) = y;
             *(float *)(buf + 0x18) = z;
         }
-        cCamManager_setSubScrCamera(D_00463050, 0);
-        cVec_copy3((cVec *)(D_00463050 + 0xE90), (cVec *)buf);
-        cVec_copy3((cVec *)(D_00463050 + 0xEA0), (cVec *)(buf + 0x10));
+        cCamManager_setSubScrCamera(&D_00463050, 0);
+        cVec_copy3(&D_00463050.subScr.target, (cVec *)buf);
+        cVec_copy3(&D_00463050.subScr.eye, (cVec *)(buf + 0x10));
     }
 }

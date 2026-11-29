@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/Slot2.h"
+#include "godhand/cCamManager.h"
 
 extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetNumber();
 extern int CustomIDWork_ResetColorAnim();
 extern int CustomIDWork_SetColorAnimSin();
-extern char D_00463050[];
 extern int cCamManager_setSubScrCamera();
 extern int cCamManager_setPlCamera();
 extern int CustomIDWork_SetDisp();
@@ -65,9 +65,9 @@ void func_001E32E8(int a0, float *a1, float *a2) {
     float *dst1;
     float *dst2;
 
-    cCamManager_setSubScrCamera(D_00463050, 0);
-    *(int *)(a0 + 0x498) = (int)(D_00463050 + 0xC90);
-    dst1 = (float *)(D_00463050 + 0xEA0);
+    cCamManager_setSubScrCamera(&D_00463050, 0);
+    *(int *)(a0 + 0x498) = (int)&D_00463050.subScr;
+    dst1 = &D_00463050.subScr.eye.x;
     if (a1 != dst1) {
         dst1[0] = a1[0];
         dst1[1] = a1[1];
@@ -87,7 +87,7 @@ void func_001E32E8(int a0, float *a1, float *a2) {
 
 __attribute__((section(".text.func_001E3388")))
 void func_001E3388(void) {
-    cCamManager_setPlCamera(D_00463050, 0);
+    cCamManager_setPlCamera(&D_00463050, 0);
 }
 
 /* clone */
@@ -101,9 +101,9 @@ void func_001E6870(Slot2 *self, float *a1, float *a2) {
     float *dst1;
     float *dst2;
 
-    cCamManager_setSubScrCamera(D_00463050, 0);
-    self->camera = (int)(D_00463050 + 0xC90);
-    dst1 = (float *)(D_00463050 + 0xEA0);
+    cCamManager_setSubScrCamera(&D_00463050, 0);
+    self->camera = (int)&D_00463050.subScr;
+    dst1 = &D_00463050.subScr.eye.x;
     if (a1 != dst1) {
         dst1[0] = a1[0];
         dst1[1] = a1[1];
@@ -123,7 +123,7 @@ void func_001E6870(Slot2 *self, float *a1, float *a2) {
 
 __attribute__((section(".text.func_001E6910")))
 void func_001E6910(void) {
-    cCamManager_setPlCamera(D_00463050, 0);
+    cCamManager_setPlCamera(&D_00463050, 0);
 }
 
 /* clone */

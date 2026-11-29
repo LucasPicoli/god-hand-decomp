@@ -5,6 +5,7 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cCamManager.h"
 extern char D_00568240[];
 extern void cWorldTime_gameInit(void *w);
 extern void cCamManager_setPlCamera(void *cam, int on);
@@ -12,7 +13,6 @@ extern void cEmManage_reset(void *m);
 extern void func_001FDEA8(void *p);
 extern void cHeatSys_Initialize(void *h);
 extern void Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(void *p);
-extern void func_002A87E8(void *self, int arg);
 
 extern char D_005864F0[];               /* enemy manager */
 
@@ -36,7 +36,6 @@ int cOmBase_countGroupsInAction211(cOmBase *self)
 }
 
 extern char D_0061A990[];               /* cWorldTime */
-extern char D_00463050[];               /* cCamManager */
 extern char D_005864F0[];               /* cEmManage */
 
 extern char D_005CB000[];               /* cHeatSys */
@@ -64,7 +63,7 @@ void GameInitObj_start(GameInitObj *self)
 {
     cWorldTime_gameInit(D_0061A990);
     D_00747A24 |= SYS_FLAG_NEW_GAME;
-    cCamManager_setPlCamera(D_00463050, 0);
+    cCamManager_setPlCamera(&D_00463050, 0);
     self->started = 1;
     cEmManage_reset(D_005864F0);
     func_001FDEA8(&D_00574380);
@@ -180,5 +179,5 @@ void cOmBase_tickPhaseTable288570(cOmBase *self)
     else
         arg = f0;
     fp((int)((char *)self + arg));
-    func_002A87E8(self, 0);
+    func_002A87E8((cGameObj *)self, 0);
 }

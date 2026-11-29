@@ -2,6 +2,7 @@
 
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cObj.h"
+#include "godhand/cGameObj.h"
 
 extern char D_00747470[];
 extern void classFADE_kill(void *p);
@@ -11,7 +12,6 @@ extern void Esp_killByGroupPair(int a0, int a1);
 extern void Slots_runHandlerForAll(int a0, int a1);
 extern void func_002FBA60(int a0, int a1, int a2);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern void cOmShake_updateHeight(void *);
 extern void cOmBase_shakeHeight(void *);
@@ -108,7 +108,7 @@ extern struct Table_func_001AC838 D_003BDC18;
 __attribute__((section(".text.UpdatePhaseWithPostStepA")))
 void UpdatePhaseWithPostStepA(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -148,7 +148,7 @@ extern struct Table_func_00180FD0 D_003BDAF8;
 __attribute__((section(".text.UpdatePhaseWithPostStepB")))
 void UpdatePhaseWithPostStepB(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -189,7 +189,7 @@ extern struct Table_func_001B5A58 D_003BDD60;
 __attribute__((section(".text.UpdatePhaseThenCalcParts")))
 void UpdatePhaseThenCalcParts(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;

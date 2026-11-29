@@ -3,7 +3,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void cOmBase_updateWithHitRecord(void *a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern struct Table_func_0018DF18 D_00423A98;
 
@@ -39,7 +38,7 @@ void func_0018DF18(void *a0)
         else
             arg = f0;
         fp((int)((char *)s0 + arg));
-        func_002A87E8(s0, 0);
+        func_002A87E8((cGameObj *)s0, 0);
         func_001B76D8(s0);
     } else {
         cOmBase_updateWithHitRecord(s0);

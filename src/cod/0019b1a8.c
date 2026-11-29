@@ -6,7 +6,6 @@
 #include "godhand/globals.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
@@ -17,6 +16,7 @@ extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
 extern int MtxCopy();
 #include "godhand/objField.h"
 #include "godhand/cObj.h"
+#include "godhand/cGameObj.h"
 extern char D_005864F0[];
 
 struct Pmf { short delta; short index; union { void *fn; short vo; } u; };
@@ -26,7 +26,7 @@ __attribute__((section(".text.UpdatePartsScrollAndRetire")))
 void UpdatePartsScrollAndRetire(void *a0)
 {
     char frame[0x80] __attribute__((aligned(16)));
-    cObj *s2 = a0;
+    cGameObj *s2 = a0;
     struct Pmf *pm;
     cVtEnt *vt;
     void *fn;

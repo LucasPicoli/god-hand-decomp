@@ -1,5 +1,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cCamManager.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,7 +11,6 @@ extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern int D_00463050;
 
 /* Phase machine on the step byte, 19 case labels. Calls Getplayer, func_002A8578, func_0025FE30,
  * cDamageUnit_SetDamageCollActive, moveMotion, cObjBase_addNullSpeed_Rotation and 4 more. */

@@ -6,7 +6,6 @@
 #include "godhand/cGameObj.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
-extern void func_002A87E8(void *a0, int a1);
 extern void func_001B76D8(void *a0);
 extern void cModel_calcParts(void *);
 extern void cModel_calcWorldParts(void *);
@@ -32,7 +31,7 @@ extern struct Table_func_001788A0 D_003BDA08;
 __attribute__((section(".text.UpdatePhaseThenCalcPartsB")))
 void UpdatePhaseThenCalcPartsB(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -74,7 +73,7 @@ extern struct Table_func_001B0468 D_003BDC98;
 __attribute__((section(".text.UpdatePhaseWithHitCheck")))
 void UpdatePhaseWithHitCheck(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -114,7 +113,7 @@ extern struct Table_func_001C0378 D_003BDE40;
 __attribute__((section(".text.UpdatePhaseConditionalSync")))
 void UpdatePhaseConditionalSync(void *a0)
 {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
@@ -197,7 +196,7 @@ void UpdatePhaseWithScroll(void *a0)
 
 __attribute__((section(".text.UpdateActionTable")))
 void UpdateActionTable(void *a0) {
-    cObj *s0 = a0;
+    cGameObj *s0 = a0;
     char *e;
     int i8;
     int f0;
