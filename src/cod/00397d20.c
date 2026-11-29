@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/criStm.h"
 
 /* ee-2.9-991111 */
 
@@ -12,7 +13,6 @@ extern PadInfoT D_0077C110[2][4];
 
 
 
-extern void func_003A5148(unsigned char *d, unsigned char *s, int n);
 
 __attribute__((section(".text.func_00397D20")))
 int func_00397D20(int port, int slot, unsigned char *data)

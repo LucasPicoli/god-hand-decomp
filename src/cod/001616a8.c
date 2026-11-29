@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/criStm.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
@@ -93,8 +94,6 @@ void Slot2_updateMarkAt4C0(Slot2Mark *self) {
 }
 
 /* sn-2.95.3-136 */
-extern void *func_003A52F0(void *d, int c, unsigned int n);   /* memset */
-extern void *func_003A5148(void *d, const void *s, unsigned int n);   /* memcpy */
 
 /* Read a 12 byte effect record: zeroed unless `valid` is 1, in which case it is copied from `src`. Returned by value. */
 typedef struct MotionEffectData {

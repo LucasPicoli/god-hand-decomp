@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/criStm.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cMc.h"
 #include "godhand/cEvent.h"

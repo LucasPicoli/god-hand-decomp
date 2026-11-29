@@ -18,7 +18,6 @@ typedef struct SjRing {
     int want;                   /* 0x34 payload bytes still to read */
 } SjRing;
 
-extern void *func_003A5148(void *dst, const void *src, int len);
 extern void func_003B9DE0(const char *msg);
 extern void *func_003A52F0(void *dst, int c, int n);
 

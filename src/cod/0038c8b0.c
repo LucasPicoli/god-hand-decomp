@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
 #include "godhand/libio.h"
-extern void *func_003A5148(void *dst, const void *src, _IO_size_t n); /* memcpy */
+#include "godhand/criStm.h"
 
 /* libio genops.c :: _IO_default_xsputn */
 __attribute__((section(".text._IO_default_xsputn")))

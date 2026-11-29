@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criStm.h"
 
 extern void Tramp_003302B0_003302E0(void *a0);
 extern void func_00330910(void *a0);
@@ -15,7 +16,6 @@ extern unsigned int strlen(const char *a0);
 extern void toUpperStr(char *a0);
 extern int isExistDev(char *a0, int a1);
 extern char D_00756080[];
-extern void func_003A5148(char *a0, char *a1, int a2);
 
 __attribute__((section(".text.func_00330AD0")))
 void func_00330AD0(void *a0) {

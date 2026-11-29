@@ -2,6 +2,10 @@
 
 /* ee-2.9-991111 matched TU. */
 
+extern "C" {
+#include "godhand/criStm.h"
+}
+
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */
 /* LANE LB2 — a stand-in for the generated _G_config.h.
    Every macro and typedef here is transcribed from the generated copy the SCE
@@ -1254,11 +1258,10 @@ extern void _IO_flush_all_linebuffered __P ((void));
 
 /* ---- body ---- */
 /* --- gcc-2.95.2 libio/isgetline.cc, _sb_readline, verbatim.  memcpy is retail's
-   func_003A5148 (the landed C TUs declare it under that name). --- */
+   func_003A5148, declared in criStm.h. --- */
 #define CHUNK_SIZE 512
 /* libioP.h */
 extern "C" _IO_size_t _IO_getline_info (_IO_FILE *, char *, _IO_size_t, int, int, int *);
-extern "C" void *func_003A5148(void *d, const void *s, unsigned int n); /* memcpy */
 #define memcpy func_003A5148
 
 __attribute__((section(".text._sb_readline__FP9streambufRlc")))

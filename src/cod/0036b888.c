@@ -1,8 +1,7 @@
 /* cygnus-2.96: SFD stream-joint write up to the next start code after the header, with the video
  * header hook on channel 1 and a capture copy on channel 3; -1 when no start code is found. */
 #include "godhand/MpvHandle.h"
-
-extern void *func_003A5148(void *d, const void *s, unsigned int n);
+#include "godhand/criStm.h"
 
 __attribute__((section(".text.mpvhdec_AnalyUd")))
 int mpvhdec_AnalyUd(MpvHandle *hn, char *data, int n)

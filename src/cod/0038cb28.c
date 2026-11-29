@@ -2,6 +2,7 @@
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/criStm.h"
 
 extern void _IO_switch_to_main_get_area(struct _IO_FILE *fp);
 extern void _IO_switch_to_backup_area(struct _IO_FILE *fp);
@@ -10,7 +11,6 @@ extern int _IO_least_marker(struct _IO_FILE *fp);
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */
 
-extern void *func_003A5148(void *d, const void *s, unsigned int n); /* memcpy */
 extern void *func_003A51F4(void *d, const void *s, unsigned int n); /* memmove */
 
 /* libio genops.c :: _IO_default_setbuf */

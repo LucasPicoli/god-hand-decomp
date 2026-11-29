@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/criStm.h"
 extern int D_0044F078;
 extern int D_0044F1C8;
 extern int D_0044FCF8;
@@ -190,10 +191,9 @@ void SetupFields10And14_13D3C0(void *a0)
 }
 
 __attribute__((section(".text.SetFlagAfterCopy_145160")))
-void SetFlagAfterCopy_145160(void *a0, int a1)
+void SetFlagAfterCopy_145160(void *a0, void *src)
 {
-    int r;
-    r = func_003A5148((char *)a0 + 0x3B4, a1, *(short *)((char *)a0 + 0x3B2) << 1);
+    func_003A5148((char *)a0 + 0x3B4, src, *(short *)((char *)a0 + 0x3B2) << 1);
     *(int *)((char *)a0 + 0x90) |= 0x40000000;
 }
 

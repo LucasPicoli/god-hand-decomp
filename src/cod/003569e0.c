@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criStm.h"
 
 /* cygnus-2.96 matched TU. */
-
-extern void *func_003A5148(void *d, const void *s, int n);   /* memcpy */
 
 __attribute__((section(".text.copy2area")))
 int copy2area(char *d0, int n0, char *d1, int n1,
