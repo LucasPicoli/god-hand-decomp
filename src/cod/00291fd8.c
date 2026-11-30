@@ -1,4 +1,4 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
 
 /* 1 while the unk530 wait runs. */

@@ -1,9 +1,9 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 
 extern int D_00586AF0;
 
-/* cygnus-2.96 --drop-freorder-blocks — byte_match: true (36 B) */
+/* sn-2.95.3-136 — byte_match: true (36 B) */
 
 #include "godhand/vu0.h"
 
@@ -16,7 +16,7 @@ void func_00298000(int a0, int a1) {
     }
 }
 
-/* cygnus-2.96 --drop-freorder-blocks — byte_match: true (72 B)
+/* sn-2.95.3-136 — byte_match: true (72 B)
  *
  * Both base addresses MUST be bound to locals before the lqc2 run: with the
  * symbols spelled inline in the macro operands gcc materialises each %hi/%lo

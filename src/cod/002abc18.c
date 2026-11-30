@@ -1,4 +1,4 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDBase.h"
 
 /* Clear an entry's first jitter value and its ANIM_ON flag. */

@@ -120,6 +120,34 @@
   ],
   "compile_units": [
     {
+      "path": "src/cod/object/cOm53.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/cParts.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/camera/cCamera.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/casino/cCockGetPoint.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/enemy/cEm00.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/enemy/cEm30.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/object/cOm5e.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "_comment": "SQ-family migration TU.  See src/cod/001b0b70.c header."
     },
     {
@@ -405,7 +433,7 @@
     },
     {
       "path": "src/cod/00288da0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0014d700.c",
@@ -697,7 +725,7 @@
     },
     {
       "path": "src/cod/0012cd70.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0012ce20.c",
@@ -737,7 +765,7 @@
     },
     {
       "path": "src/cod/0013c930.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00146748.c",
@@ -769,7 +797,7 @@
     },
     {
       "path": "src/cod/00147c40.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0014a2b0.c",
@@ -801,7 +829,7 @@
     },
     {
       "path": "src/cod/00292030.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00292ef0.c",
@@ -813,7 +841,7 @@
     },
     {
       "path": "src/cod/00292f50.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002b62e0.c",
@@ -1062,7 +1090,7 @@
     },
     {
       "path": "src/cod/0038f0.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038f4.c",
@@ -1146,7 +1174,7 @@
     },
     {
       "path": "src/cod/0028fe28.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001506f0.c",
@@ -1154,7 +1182,7 @@
     },
     {
       "path": "src/cod/00291fd8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0019aba8.c",
@@ -1162,7 +1190,7 @@
     },
     {
       "path": "src/cod/002af638.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0019edc0.c",
@@ -1328,11 +1356,11 @@
     },
     {
       "path": "src/cod/003b2b90.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038bd60.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/00201f48.c",
@@ -1344,7 +1372,7 @@
     },
     {
       "path": "src/cod/001ada70.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0032f4a8.c",
@@ -1368,15 +1396,15 @@
     },
     {
       "path": "src/cod/001fbeb8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002376c0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0026e7a0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00289038.c",
@@ -1388,11 +1416,11 @@
     },
     {
       "path": "src/cod/00294968.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00298028.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00299320.c",
@@ -1400,15 +1428,15 @@
     },
     {
       "path": "src/cod/002a5b00.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002a9790.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002a9c90.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002b22e0.c",
@@ -1416,11 +1444,11 @@
     },
     {
       "path": "src/cod/002b4518.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002ba1b0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002ba570.c",
@@ -1432,7 +1460,7 @@
     },
     {
       "path": "src/cod/002babc8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002bb010.c",
@@ -1440,15 +1468,15 @@
     },
     {
       "path": "src/cod/002bf170.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002bf700.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002cb070.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d5768.c",
@@ -1460,7 +1488,7 @@
     },
     {
       "path": "src/cod/002d8ff8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d9d48.c",
@@ -1468,7 +1496,7 @@
     },
     {
       "path": "src/cod/002e0ad8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002e13d8.c",
@@ -1476,11 +1504,11 @@
     },
     {
       "path": "src/cod/002efb40.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002fbec8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002febe0.c",
@@ -1492,7 +1520,7 @@
     },
     {
       "path": "src/cod/00303a20.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00305c10.c",
@@ -1508,7 +1536,7 @@
     },
     {
       "path": "src/cod/0031be78.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0031f480.c",
@@ -1756,7 +1784,7 @@
     },
     {
       "path": "src/cod/00377520.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00389e20.c",
@@ -1764,23 +1792,23 @@
     },
     {
       "path": "src/cod/00389f30.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038a438.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b0d8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b100.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b438.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b568.c",
@@ -1816,7 +1844,7 @@
     },
     {
       "path": "src/cod/0039a998.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0039ada8.c",
@@ -1864,7 +1892,7 @@
     },
     {
       "path": "src/cod/002955f0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d8de0.c",
@@ -1880,7 +1908,7 @@
     },
     {
       "path": "src/cod/00159490.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001d0ad0.c",
@@ -1888,7 +1916,7 @@
     },
     {
       "path": "src/cod/001d0b30.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001fc090.c",
@@ -1912,7 +1940,7 @@
     },
     {
       "path": "src/cod/001fc5e8.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "cygnus-2.96"
     },
     {
       "path": "src/cod/001fc618.c",
@@ -1924,7 +1952,7 @@
     },
     {
       "path": "src/cod/00289028.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00292018.c",
@@ -1932,7 +1960,7 @@
     },
     {
       "path": "src/cod/00297660.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00297c88.c",
@@ -1964,11 +1992,11 @@
     },
     {
       "path": "src/cod/002af720.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002b2580.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002b3000.c",
@@ -1988,7 +2016,7 @@
     },
     {
       "path": "src/cod/002b3230.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002b45c8.c",
@@ -2012,7 +2040,7 @@
     },
     {
       "path": "src/cod/002b5f18.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002ba458.c",
@@ -2044,27 +2072,27 @@
     },
     {
       "path": "src/cod/002bd7e8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002bda10.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002bf380.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002c0e20.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002c0e60.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002c2070.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002c23f0.c",
@@ -2100,27 +2128,27 @@
     },
     {
       "path": "src/cod/002c2ef8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002c3818.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002cabe0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002cb200.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002cff30.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d3200.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d42e0.c",
@@ -2128,7 +2156,7 @@
     },
     {
       "path": "src/cod/002d5070.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002d50c0.c",
@@ -2148,7 +2176,7 @@
     },
     {
       "path": "src/cod/002f0058.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002f1750.c",
@@ -2156,11 +2184,11 @@
     },
     {
       "path": "src/cod/002f4230.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002f4b28.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002fbe08.c",
@@ -2184,11 +2212,11 @@
     },
     {
       "path": "src/cod/002fec30.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00304938.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00305a18.c",
@@ -2196,7 +2224,7 @@
     },
     {
       "path": "src/cod/00306d10.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00324858.c",
@@ -2268,7 +2296,7 @@
     },
     {
       "path": "src/cod/0031bd78.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0032f4e0.c",
@@ -2320,11 +2348,11 @@
     },
     {
       "path": "src/cod/0031f188.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/00308ee8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0030ac38.c",
@@ -2352,11 +2380,11 @@
     },
     {
       "path": "src/cod/0031c348.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0031ce90.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00320260.c",
@@ -2368,11 +2396,11 @@
     },
     {
       "path": "src/cod/003202d8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/00320ae0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/00328c70.c",
@@ -2615,15 +2643,15 @@
     },
     {
       "path": "src/cod/00376508.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/003775e8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0037a810.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00389470.c",
@@ -2643,15 +2671,15 @@
     },
     {
       "path": "src/cod/00389fd8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b1f0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b4e0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038b558.c",
@@ -2675,7 +2703,7 @@
     },
     {
       "path": "src/cod/003a6cd8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/003b0450.c",
@@ -2699,7 +2727,7 @@
     },
     {
       "path": "src/cod/001fa820.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001fac98.c",
@@ -2743,15 +2771,15 @@
     },
     {
       "path": "src/cod/00147a08.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001f8350.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00133948.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0030a4a0.c",
@@ -2783,11 +2811,11 @@
     },
     {
       "path": "src/cod/00134430.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00133988.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001fc7c8.c",
@@ -2807,7 +2835,7 @@
     },
     {
       "path": "src/cod/002baa90.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002ba488.c",
@@ -2867,7 +2895,7 @@
     },
     {
       "path": "src/cod/00148250.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001503b8.c",
@@ -3631,7 +3659,7 @@
     },
     {
       "path": "src/cod/00321268.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0031eab0.c",
@@ -3663,7 +3691,7 @@
     },
     {
       "path": "src/cod/0039ac58.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "_comment": "Game-logic class TUs: retail compiled these with SN ProDG (sq callee-saved-register saves); pinned for the recovered C bodies."
@@ -3832,7 +3860,7 @@
     },
     {
       "path": "src/cod/0038b9f0.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038bf18.c",
@@ -4246,7 +4274,7 @@
     },
     {
       "path": "src/cod/0039c390.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/00325240.c",
@@ -4312,7 +4340,7 @@
     },
     {
       "path": "src/cod/003950f8.c",
-      "compiler": "ee-2.9-991111"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0031de10.c",
@@ -4523,7 +4551,7 @@
     },
     {
       "path": "src/cod/002abc18.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00343ad0.c",
@@ -4563,7 +4591,7 @@
     },
     {
       "path": "src/cod/002b8820.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/003302b0.c",
@@ -4595,7 +4623,7 @@
     },
     {
       "path": "src/cod/002b3b40.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002bb068.c",
@@ -4646,10 +4674,7 @@
     },
     {
       "path": "src/cod/0031d9f0.c",
-      "compiler": "cygnus-2.96",
-      "c_flags_drop": [
-        "-f=-freorder-blocks"
-      ]
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00338e38.c",
@@ -6353,7 +6378,7 @@
     },
     {
       "path": "src/cod/0038b460.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0038c128.c",
@@ -6381,11 +6406,11 @@
     },
     {
       "path": "src/cod/00396560.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/003b66c0.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0031f2c0.c",
@@ -6401,7 +6426,7 @@
     },
     {
       "path": "src/cod/001fa6f8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/002cc4c8.c",
@@ -6409,7 +6434,7 @@
     },
     {
       "path": "src/cod/001a80f8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00174208.c",
@@ -6455,10 +6480,7 @@
     },
     {
       "path": "src/cod/001574f0.c",
-      "compiler": "cygnus-2.96",
-      "c_flags_drop": [
-        "-f=-freorder-blocks"
-      ]
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/003079c8.c",
@@ -7933,7 +7955,7 @@
     },
     {
       "path": "src/cod/002009b0.c",
-      "compiler": "cygnus-2.96",
+      "compiler": "sn-2.95.3-136",
       "as": "sn"
     },
     {
@@ -8011,7 +8033,7 @@
     },
     {
       "path": "src/cod/003b2de8.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/0035ae18.c",
@@ -8123,7 +8145,7 @@
     },
     {
       "path": "src/cod/003af118.c",
-      "compiler": "ee-2.9-991111"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00201098.c",
@@ -8529,7 +8551,7 @@
     },
     {
       "path": "src/cod/0036ccc8.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "cygnus-2.96"
     },
     {
       "path": "src/cod/00333fa0.c",
@@ -8584,10 +8606,7 @@
     },
     {
       "path": "src/cod/002751c8.c",
-      "compiler": "cygnus-2.96",
-      "c_flags_drop": [
-        "-f=-freorder-blocks"
-      ]
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00335d18.c",
@@ -9670,7 +9689,7 @@
     },
     {
       "path": "src/cod/003999a8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/003a4af0.c",
@@ -10652,11 +10671,11 @@
     },
     {
       "path": "src/cod/003b2450.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/003b2aa0.c",
-      "compiler": "sn-2.95.3-136"
+      "compiler": "ee-2.9-991111"
     },
     {
       "path": "src/cod/002b16f0.c",
@@ -11846,7 +11865,7 @@
     },
     {
       "path": "src/cod/00309d40.c",
-      "compiler": "ee-2.9-991111"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/00388e30.cc",
@@ -12022,7 +12041,7 @@
     },
     {
       "path": "src/cod/001551c0.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001f0778.c",
@@ -19804,7 +19823,7 @@
     },
     {
       "path": "src/cod/002beaa8.c",
-      "compiler": "ee-2.9-991111"
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/001aa510.c",

@@ -1,4 +1,4 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 
 __attribute__((section(".text.cSceAtManager_SetDoorFunc")))
 void cSceAtManager_SetDoorFunc(int u, unsigned char *p, int a, int b) {

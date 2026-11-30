@@ -1,4 +1,4 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/sndTiming.h"
 
 extern char D_00747A78[];
@@ -12,7 +12,7 @@ void SetField_1C_2009B0(char *dst, char *src) {
     *(T24 *)(dst + 0x1C) = *(T24 *)src;
 }
 
-/* cygnus-2.96 | as sn */
+/* sn-2.95.3-136 | as sn */
 typedef struct {
     char b[8];
 } T8;

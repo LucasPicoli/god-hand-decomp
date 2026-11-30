@@ -1,7 +1,8 @@
-/* Thin forwarding wrappers in the newlib/stdio region (SN ProDG cc 2.95.3
- * build 136).  Each tail-forwards to its target; gcc 2.9x performs no
- * sibling-call optimisation, so the `return inner()` retains the
- * jal + ra-save shape rather than collapsing to a `j`.
+/* Thin forwarding wrappers in the newlib/stdio region (ee-2.9-991111, the
+ * neighbours' compiler; SN ProDG 2.95.3 build 136 gives the same bytes).
+ * Each tail-forwards to its target; gcc 2.9x performs no sibling-call
+ * optimisation, so the `return inner()` retains the jal + ra-save shape
+ * rather than collapsing to a `j`.
  * Byte-match retail 0x0038F000..0x0038F138 (the ra-only-save wrappers;
  * the 0x0038F020 / 0x0038F0F0 neighbours remain INCLUDE_ASM).
  */

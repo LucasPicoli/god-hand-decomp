@@ -1,4 +1,4 @@
-/* cygnus-2.96 matched TU. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 
 __attribute__((section(".text.func_0031D9F0")))
