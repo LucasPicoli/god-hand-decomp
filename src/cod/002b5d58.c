@@ -1,9 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cNode.h"
 
-extern void func_002B6080(void *dst, void *self);
-extern void func_002B60D0(void *dst, void *self);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void func_002B5EC0(void *self);
 extern void cNode_setLocalScale(void *self, void *v);
 extern void func_002B6230(void *self, void *v);
 extern void cNode_setLocalTranslation(void *self, void *v);

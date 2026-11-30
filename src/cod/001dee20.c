@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/Slot2.h"
 #include "godhand/cCamManager.h"
+#include "godhand/PanelObj.h"
 
 extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetNumber();

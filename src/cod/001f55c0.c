@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/ColiseumEmSelect.h"
 
 extern void func_002D65D0(void *a0, float *a1);
 extern void CustomIDWork_SetOffsetPosY(void *a0, int a1);

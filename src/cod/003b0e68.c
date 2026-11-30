@@ -1,11 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 
-extern int iSignalSema(int semid);
 extern void func_003B2B70(int a0);
 
 /* ee-2.9-991111 */
 #include "godhand/gp.h"
 #include "godhand/sceSnprintf.h"
+#include "godhand/eeKernel.h"
 
 typedef struct client {
     int f0;

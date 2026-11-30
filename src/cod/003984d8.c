@@ -6,7 +6,6 @@ extern int  sceSifCheckStatRpc(void *cd);
 extern void _sceCd_Poff_Intr(void *a, void *b);
 extern int SignalSema(int sema);
 extern int DeleteSema(int sema);
-extern int iSignalSema(int sema);
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdSyncS */
 

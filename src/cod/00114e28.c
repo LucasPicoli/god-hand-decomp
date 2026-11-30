@@ -4,6 +4,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/effectPos.h"
 #include "godhand/globals.h"
+#include "godhand/cOmWeapon.h"
 
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
@@ -40,7 +41,6 @@ extern int *D_003C2384;
 extern void SetMotionStep(void *a0, float f12);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
-extern void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
 
 /* sn-2.95.3-136 matched TU. */
 

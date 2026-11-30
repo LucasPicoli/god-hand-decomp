@@ -53,10 +53,8 @@ extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
-extern void func_002B5D58(void *arg, void *parent);
 extern void MtxMultiply(void *dst, void *a, void *b);
 extern void func_002B6350(void *node, void *m);
-extern void *func_002B6080(void *a0, void *a1);
 extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
 extern void cNode_setLocalScale(void *self, void *v);
 

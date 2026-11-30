@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern int cIDBase_release();
 extern void cIDBase_trans(void *self);

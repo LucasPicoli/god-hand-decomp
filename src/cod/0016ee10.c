@@ -1,4 +1,6 @@
 #include "godhand/cObjBase.h"
+#include "godhand/ColiseumEmSelect.h"
+#include "godhand/cCamera.h"
 /* sn-2.95.3-136 matched TU. */
 
 typedef struct {

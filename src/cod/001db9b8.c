@@ -1,11 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/PanelObj.h"
 
 extern void cSnd_SetBgmState(void *a0, int a1);
-extern void CustomIDOwner_setSlideStateB(void *a0, int a1);
-extern void PokerUi_slidePanel(void *a0, int a1);
-extern void Panel_slideSidePanelArrows(void *a0, int a1);
-extern void UiPanel_setSlideMode(void *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(void *a0, int a1, int a2);
 extern void func_001DD5A0(void *a0, int a1);
 extern void func_001DE088(void *a0, int a1);

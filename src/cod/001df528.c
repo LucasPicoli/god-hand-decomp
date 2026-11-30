@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/PanelObj.h"
 
 extern void CustomIDWork_SetOffsetPosX(void *a0, int a1);
 extern void CustomIDWork_SetMoveOffsetPosX(void *a0, int a1, int a2, int a3);

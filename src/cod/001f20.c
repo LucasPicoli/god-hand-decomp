@@ -1,5 +1,6 @@
 
 #include "godhand/cIDBase.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void cIDBase(void *);
 extern void CustomIDWork(void *);

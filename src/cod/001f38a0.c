@@ -5,7 +5,6 @@
 #include "godhand/cSceAtManager.h"
 
 extern ColiseumHost **D_003C2384;
-extern void func_001F46E0(void *idBase);
 extern void cHeap_free(int heap, int *node);
 
 /* Set the radius of the hit volume with the given id (first match only). */

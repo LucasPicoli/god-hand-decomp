@@ -4,6 +4,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/PanelObj.h"
 
 extern float fRand1_1(void);
 extern void func_001DEE60(void *ui, int sub, int on);

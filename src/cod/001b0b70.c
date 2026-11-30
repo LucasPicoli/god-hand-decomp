@@ -3,6 +3,7 @@
 #include "godhand/objFactory.h"
 #include "godhand/objCtor.h"
 #include "godhand/globals.h"
+#include "godhand/ColiseumEmSelect.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -130,11 +131,8 @@ extern void cDvd_CheckWait();
 extern void cIDManager_setIDData();
 extern void InitUiIdWorksAndShowAll();
 extern void func_001F4B78();
-extern void DispMenu_open();
 extern void func_001F4068();
 extern void func_001F4248();
-extern void CustomIDWork_placeByIndex();
-extern void func_001F5510();
 extern void MarkObj_setPulse();
 
 extern short D_00568240[];

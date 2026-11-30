@@ -1,8 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeKernel.h"
 
 extern int iWakeupThread(int id);
-extern int iSignalSema(int id);
 extern char D_0077DF98[];
 
 #include "godhand/sync.h"

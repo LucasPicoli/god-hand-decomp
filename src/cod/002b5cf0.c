@@ -1,7 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_002B5D58(void *a0, void *a1);
-extern void func_002B5EC0(void *a0);
+#include "godhand/cNode.h"
 
 __attribute__((section(".text.func_002B5CF0")))
 void func_002B5CF0(void *a0, void *a1) {

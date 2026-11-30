@@ -35,4 +35,7 @@ int ReferThreadStatus(int tid, struct ThreadParam *info);
 /* Returns the thread's previous priority. */
 int ChangeThreadPriority(int tid, int prio);
 
+/* Signal a semaphore from an interrupt handler. */
+int iSignalSema(int sema);
+
 #endif

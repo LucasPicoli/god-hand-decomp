@@ -8,9 +8,9 @@
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
+#include "godhand/cOmWeapon.h"
 
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern void Obj1D00_SetState_7_16(void *a0);
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);

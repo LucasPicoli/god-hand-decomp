@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/ColiseumEmSelect.h"
 
 extern void CustomIDWork_Main(void *a0);
 extern void cIDBase_move(void *a0);
