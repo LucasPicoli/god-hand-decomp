@@ -4,7 +4,6 @@
 #include "godhand/cCoreSave.h"
 
 extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_initIDWork(void *p, int i);
 extern void cIDBase_restartAnim(void *p);
 
 /* Set up the screen: build the four displays, collect the entry pointers of the first three,

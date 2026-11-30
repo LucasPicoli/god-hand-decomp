@@ -1,4 +1,5 @@
 #include "godhand/cCamera.h"
+#include "godhand/cIDBase.h"
 
 struct vtbl {
     char pad[0x10];

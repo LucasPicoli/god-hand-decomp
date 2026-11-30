@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/pl00.h"
 
 extern float SetMotionStep(void *a0, float f12);
 #include "godhand/motion.h"

@@ -15,7 +15,6 @@ extern int cEmManage_CkPlCatched(void *a0);
 extern int func_00275888(void *a0, float f);
 extern void func_00262750(void *a0, int a1);
 extern void func_00274FE8(void *a0);
-extern int GetSeqSEBase(void *a0);
 extern unsigned char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"

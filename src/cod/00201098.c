@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDvd.h"
 #include "godhand/cWorldLight.h"
+#include "godhand/cIDBase.h"
 
 
 extern char D_00580D40[];

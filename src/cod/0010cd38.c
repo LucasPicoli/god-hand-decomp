@@ -9,11 +9,9 @@
 #include "godhand/motion.h"
 
 extern void cSnd_SeStop(cSnd *self, int handle);
-extern int func_00124540(void *a0, int a1);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void func_001268F0(int *p);
-extern int func_00123938(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);

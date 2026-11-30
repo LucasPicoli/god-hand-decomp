@@ -110,7 +110,7 @@ void Obj0000_Set_Field_424_1595E8(int *arg0, int arg1) {
 }
 
 __attribute__((section(".text.GetSeqSEBase")))
-int GetSeqSEBase(int *arg0) {
+int GetSeqSEBase(void *arg0) {
     return *((int *)((char *)arg0 + 0x424));
 }
 
@@ -1168,15 +1168,15 @@ __attribute__((section(".text.Tramp_001F7DF8_00101E28"))) void Tramp_001F7DF8_00
  do { capVu0Length(); } while (0);
 }
 
-__attribute__((section(".text.Tramp_cObjBase_R0_scenario_10B760"))) void Tramp_cObjBase_R0_scenario_10B760(void)
+__attribute__((section(".text.Tramp_cObjBase_R0_scenario_10B760"))) void Tramp_cObjBase_R0_scenario_10B760(cObjBase *self)
 {
- do { cObjBase_R0_scenario(); } while (0);
+ do { cObjBase_R0_scenario(self); } while (0);
 }
 
 __attribute__((section(".text.Tramp_func_0014EFA8_0012BBE0")))
-void Tramp_func_0014EFA8_0012BBE0(void)
+void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
 {
- do { cObjBase_KageDraw(); } while (0);
+ do { cObjBase_KageDraw(self); } while (0);
 }
 
 __attribute__((section(".text.Tramp_func_002AAC28_0013C508"))) void Tramp_func_002AAC28_0013C508(void)
@@ -1556,20 +1556,20 @@ void pl00_setEventWait(pl00 *a0) {
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_15F4_Bit_1000_12C530")))
-int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(char *a0) {
-    int v = *(int*)(a0 + 0x15F4) & 0x1000;
+int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self) {
+    int v = self->unk15F4 & 0x1000;
     return v != 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_15F4_Bit_100000_12CA48")))
-int Obj0000_IsSet_Field_15F4_Bit_100000_12CA48(char *a0) {
-    int v = *(int*)(a0 + 0x15F4) & 0x100000;
+int Obj0000_IsSet_Field_15F4_Bit_100000_12CA48(pl00 *self) {
+    int v = self->unk15F4 & 0x100000;
     return v != 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8")))
-int Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8(char *a0) {
-    int v = *(int*)(a0 + 0x15F4) & 0x1000000;
+int Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8(pl00 *self) {
+    int v = self->unk15F4 & 0x1000000;
     return v != 0;
 }
 

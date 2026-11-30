@@ -1,6 +1,5 @@
 #include "godhand/cCockGameOver.h"
 
-extern void cIDBase_initIDWork(void *self, int idx);
 extern void cIDBase_restartAnim(void *self);
 extern void func_002AC9B8(void *self, cIDBaseEnt *w, int a2);
 extern void CustomIDWork_Initialize(CustomIDWork *cw, cIDBaseEnt *w);

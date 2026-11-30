@@ -2,7 +2,6 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 
-extern int GetSeqSEBase(void *a0);
 extern void func_0026EE40(void *a0, int a1, int a2);
 extern unsigned short D_00747A50;
 

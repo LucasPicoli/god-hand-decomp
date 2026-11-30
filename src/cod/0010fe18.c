@@ -16,7 +16,6 @@ extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_00126770(void *a0);
 extern void func_0010A438(void *a0);
 extern void func_00129EB0(void *a0);
-extern void func_00123938(void *a0, int a1);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);

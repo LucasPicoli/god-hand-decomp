@@ -3,8 +3,8 @@
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
+#include "godhand/pl00.h"
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
-extern void func_00123938(void *a0, int a1);
 
 __attribute__((section(".text.UpdateStatePhase2F6_10CC58")))
 void UpdateStatePhase2F6_10CC58(void *a0) {

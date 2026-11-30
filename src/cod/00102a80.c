@@ -5,6 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObj.h"
 #include "godhand/cObjBase.h"
+#include "godhand/pl00.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern int func_002DDAB0(void *a0, int a1, float f);
@@ -17,7 +18,6 @@ extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
 extern void func_00260438(void *a0);
 extern unsigned short D_00747A50;
-extern void func_00124540(void *a0, int a1);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_0012B618(void *a0);

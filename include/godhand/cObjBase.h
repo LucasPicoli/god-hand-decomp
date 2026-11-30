@@ -172,4 +172,11 @@ void cObjBase__dtor(struct cObjBase *self, int flags);
  * start, otherwise 1. */
 int SetEffect(int kind, int id, cObj *owner, cEffectParam *param, int handle, cObj *follow);
 
+/* Run the object's scenario step. */
+void cObjBase_R0_scenario(struct cObjBase *self);
+/* Draw the object's shadow. */
+void cObjBase_KageDraw(struct cObjBase *self);
+/* The base sequence SE id, the word at 0x424. */
+int GetSeqSEBase(void *arg0);
+
 #endif

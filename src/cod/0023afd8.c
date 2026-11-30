@@ -8,7 +8,6 @@
 
 extern unsigned int irand(void);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern int GetSeqSEBase(void *a0);
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
 extern void ReleaseField6ECByTag564_26B1E8(void *a0);

@@ -24,7 +24,6 @@ extern void cModel_calcParts(void *self);
 extern void cSnd_BgmEventStart(void *snd, int event, int a2, int a3);
 extern void func_001DF528(void *p, int a1, int a2);
 extern void func_001DEE40(void *p, int a1);
-extern void cIDBase_initIDWork(cNowLoading *self, int idx);
 extern void cIDBase_restartAnim(cNowLoading *self);
 
 /* Copies the wave settings from the parameter block, clamps the entry count
