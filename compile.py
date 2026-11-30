@@ -1772,7 +1772,10 @@ def link(
         for ls in cfg.linker_scripts:
             argv += ["-T", str(ROOT / ls)]
     argv += list(cfg.linker_flags)
-    argv += ["-Map", str(cfg.output_map)]
+    # ld rewrites the map in place, and checks read it: write a temporary one
+    # and rename it once the link succeeds, so no reader sees half a map.
+    map_tmp = cfg.output_map.with_name(cfg.output_map.name + ".tmp")
+    argv += ["-Map", str(map_tmp)]
     argv += ["-o", str(cfg.output_elf)]
     # Object inputs are referenced *inside* the hand-written linker script
     # (``build/asm/<...>.o(.text*)`` etc.), so we don't add them to argv —
@@ -1783,6 +1786,7 @@ def link(
     # see config/SLUS_215.03.lcf.
     argv += ["--orphan-handling=error"]   # an unplaced input section must not vanish
     run(argv, log, stage="ld")
+    os.replace(map_tmp, cfg.output_map)
     _verify_no_discarded_text(cfg.output_map)
     expected = sum(len(e["extern_jtbl"]) + sum(1 for x in e["extern_double"] if x != "-")
                    for e in cfg.compile_units.values())
@@ -2730,6 +2734,11 @@ def do_reseed_paths(unit_names: Sequence[str], cfg: Config, log: Logger) -> None
             "one objdiff unit name."
         )
     carve = maybe_carve(cfg, log)
+    unit_entries = _objdiff_units(cfg, carve)
+    # Resolve EVERY name before the build and before ANY mirror is written: a
+    # typo fails at once, and a half-applied reseed is worse than a refused
+    # one, because the tree then looks repaired.
+    resolved = [_resolve_unit_entry(n, unit_entries) for n in names]
     units = discover(cfg, carve)
     log.info(
         f"reseed-path: rebuilding {len(units)} compile units so the "
@@ -2738,10 +2747,6 @@ def do_reseed_paths(unit_names: Sequence[str], cfg: Config, log: Logger) -> None
     _compile_many(units, cfg, log, jobs=DEFAULT_PARALLELISM)
     _require_retail_elf(units, cfg, log, carve)
 
-    unit_entries = _objdiff_units(cfg, carve)
-    # Resolve EVERY name before writing ANY mirror: a half-applied reseed is
-    # worse than a refused one, because the tree then looks repaired.
-    resolved = [_resolve_unit_entry(n, unit_entries) for n in names]
     entries = list({e["base_path"]: e for e in resolved}.values())
     force = {e["base_path"] for e in entries}
     _, _, forced = _mirror_expected(unit_entries, log, force=force)
@@ -2779,11 +2784,10 @@ def do_reseed_path(unit_name: str, cfg: Config, log: Logger) -> None:
     ``asm/cod/31B580.rodata``), its repo-relative ``build/<rel>.o`` /
     ``expected/build/<rel>.o`` path, or the bare ``<rel>.o`` / ``<rel>`` tail.
 
-    Compile-only (no link): the mirror is a per-`.o` freeze, so refreshing it
-    needs a fresh ``build/<rel>.o`` but not the linked ELF — and skipping the
-    link keeps this escape hatch usable even when an unrelated link stage is
-    mid-repair.  Only the one named mirror is overwritten; every other
-    ``expected/build/*.o`` keeps its pin.
+    It links and checks the ELF against retail before it copies anything: a
+    mirror is the reference the report scores against, so it is refreshed only
+    from a build that equals retail. Only the one named mirror is overwritten;
+    every other ``expected/build/*.o`` keeps its pin.
 
     Reseeding several mirrors?  Call ``do_reseed_paths`` (or pass
     ``--reseed-paths``) instead of looping here: one build serves any number

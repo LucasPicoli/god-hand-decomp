@@ -69,7 +69,7 @@
         ".set pop\n"                                                   \
         :                                                              \
         : "i"((int)(num))                                              \
-        : "memory")
+        : "$2", "$3", "memory")
 
 /* EE_SYSCALL_R(num, ret): the same trap, for a service that RETURNS a value.
  *

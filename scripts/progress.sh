@@ -59,8 +59,12 @@ if lost:
              f"first {lost[0]}; run compile.py, or drop the unit")
 PY
     mkdir -p "$(dirname "$REPORT")"
-    "$OBJDIFF_CLI" report generate -o "$REPORT" -f json-pretty >/dev/null 2>&1 \
-        || { echo "objdiff-cli report generate failed" >&2; exit 1; }
+    # Keep objdiff's stderr: on a failure it is the only account of the cause.
+    if ! err=$("$OBJDIFF_CLI" report generate -o "$REPORT" -f json-pretty 2>&1 >/dev/null); then
+        echo "objdiff-cli report generate failed:" >&2
+        printf '%s\n' "$err" | tail -20 >&2
+        exit 1
+    fi
     # Derive the "fully linked" (objdiff complete) axis into the report.
     python3 "$ROOT/scripts/mark_complete.py" >/dev/null \
         || { echo "mark_complete failed" >&2; exit 1; }

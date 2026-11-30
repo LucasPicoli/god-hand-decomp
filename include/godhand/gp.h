@@ -136,12 +136,14 @@ extern __inline__ void *SetModuleGp(void)
     __asm__ __volatile__("move           %0, $28\n"                            \
                          "\tlw            $28, %1"                             \
                          : "=&r"(old)                                          \
-                         : "m"(sym))
+                         : "m"(sym)                                            \
+                         : "$28")
 
 /* Restore `$gp` from a value already in a register. */
 #define GH_PUTGP(v)                                                            \
     __asm__ __volatile__("move           $28, %0"                              \
                          :                                                     \
-                         : "r"(v))
+                         : "r"(v)                                              \
+                         : "$28")
 
 #endif /* GODHAND_GP_H */
