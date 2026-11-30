@@ -25,6 +25,9 @@ matching `.rel` overlays, using the original PS2 toolchain (ee-gcc 2.96 + the
 SN linker + dvp-as). The sole aim of this project is to decompile the game;
 there is no port.
 
+Today the build rebuilds one of the 81 overlays, `r207.rel`, and checks it against
+the disc. The other 80 are extracted from the disc and are not rebuilt yet.
+
 ## How it works
 
 This is a **matching** decompilation: the bar is reproducing the *exact bytes*

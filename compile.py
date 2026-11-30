@@ -1776,12 +1776,32 @@ def link(
     # External symbol bindings (previously config/undefined_*_auto.txt
     # plus a ``--defsym`` synthesis) now live directly in the .lcf;
     # see config/SLUS_215.03.lcf.
+    argv += ["--orphan-handling=error"]   # an unplaced input section must not vanish
     run(argv, log, stage="ld")
+    _verify_no_discarded_text(cfg.output_map)
     expected = sum(len(e["extern_jtbl"]) + sum(1 for x in e["extern_double"] if x != "-")
                    for e in cfg.compile_units.values())
     _verify_retail_checks(cfg.output_elf, log, expected)
     _postprocess_elf(cfg, log)
     return cfg.output_elf
+
+
+def _verify_no_discarded_text(map_path: Path) -> None:
+    """Fail when the lcf's ``/DISCARD/ { *(.text) }`` drops real code.
+
+    The rule exists for C++ carve TUs that emit class siblings into plain
+    ``.text``. Today every discarded ``.text`` is empty; a non-empty one is code
+    that compiled but never reached the ELF, and must not count as matched.
+    ``.rel.dyn`` is discarded only so orphan handling can be strict; it is empty.
+    """
+    text = map_path.read_text(errors="replace")
+    disc = text.split("Discarded input sections", 1)[-1].split("Memory Configuration", 1)[0]
+    hits = [ln.split()[-1] for ln in disc.splitlines()
+            if ln.startswith((" .text ", " .rel.dyn ")) and int(ln.split()[2], 16)]
+    if hits:
+        raise BuildError(
+            f"the link discarded non-empty plain .text from {len(hits)} object(s), "
+            f"first {hits[0]}; give the code a .text.<name> section")
 
 
 def _verify_retail_checks(elf: Path, log: Logger, expected: Optional[int] = None) -> None:
@@ -2064,14 +2084,20 @@ def _verify_rel_sha256(rel: RelDescriptor, log: Logger) -> None:
     """
     data = rel.output_rel.read_bytes()
     got = hashlib.sha256(data).hexdigest()
+    # The config sha is editable in the same change as the bytes, so the disc
+    # file is the reference whenever it is present.
+    ref_path = ROOT / "disc_extract" / "rel" / f"{rel.name}.rel"
+    if ref_path.is_file():
+        want = hashlib.sha256(ref_path.read_bytes()).hexdigest()
+        if want != rel.sha256_expected:
+            raise BuildError(
+                f"rel {rel.name!r}: sha256_expected {rel.sha256_expected} is not "
+                f"the sha256 of {ref_path.relative_to(ROOT)} ({want})")
     if got == rel.sha256_expected:
         log.info(
             f"  rel {rel.name}: sha256 {got[:16]}… matches retail"
         )
         return
-    # Mismatch: try to find the first byte that differs, comparing
-    # against the AFS-extracted reference if it's available.
-    ref_path = ROOT / "disc_extract" / "rel" / f"{rel.name}.rel"
     diag = ""
     if ref_path.is_file():
         ref = ref_path.read_bytes()

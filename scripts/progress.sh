@@ -47,6 +47,17 @@ if [[ $REGEN -eq 1 ]]; then
         echo "  run: python compile.py --setup" >&2
         exit 1
     fi
+    # A unit scores from its own .o, so that .o must be in the ELF's link.
+    python3 - <<'PY' || exit 1
+import json, re, sys
+units = json.load(open("objdiff.json"))["units"]
+linked = set(re.findall(r"build/\S+?\.o\b", open("build/SLUS_215.03.map").read()))
+lost = [u["base_path"] for u in units if u.get("base_path")
+        and not u["base_path"].startswith("build/rel/") and u["base_path"] not in linked]
+if lost:
+    sys.exit(f"error: {len(lost)} objdiff unit(s) score an object the link never used, "
+             f"first {lost[0]}; run compile.py, or drop the unit")
+PY
     mkdir -p "$(dirname "$REPORT")"
     "$OBJDIFF_CLI" report generate -o "$REPORT" -f json-pretty >/dev/null 2>&1 \
         || { echo "objdiff-cli report generate failed" >&2; exit 1; }

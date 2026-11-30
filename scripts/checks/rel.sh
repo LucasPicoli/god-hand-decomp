@@ -90,6 +90,16 @@ for line in "${entries[@]}"; do
         continue
     fi
     present=$((present + 1))
+    # The disc file is the reference; the config sha is editable with the bytes.
+    disc="$ROOT/disc_extract/rel/${name}.rel"
+    if [[ -f "$disc" ]]; then
+        disc_sha=$(sha256sum "$disc" | awk '{print $1}')
+        if [[ "$disc_sha" != "$want" ]]; then
+            echo "rel $name: sha256_expected $want is not the disc file's $disc_sha"
+            failed=$((failed + 1))
+            continue
+        fi
+    fi
     got=$(sha256sum "$rel_path" | awk '{print $1}')
     got_size=$(stat -c%s "$rel_path")
     if [[ "$got" != "$want" ]]; then

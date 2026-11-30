@@ -91,3 +91,14 @@ def test_a_discarded_section_fails(tmp_path):
     cm._verify_retail_checks(elf, _Log(), 0)
     with pytest.raises(cm.BuildError, match="config asks for 2"):
         cm._verify_retail_checks(elf, _Log(), 2)
+
+
+def test_discarded_plain_text_fails(tmp_path):
+    head = "Archive member included\n\nDiscarded input sections\n\n"
+    tail = "\nMemory Configuration\n\n .text          0x00100000      0x40 build/src/b.o\n"
+    m = tmp_path / "a.map"
+    m.write_text(head + " .text          0x00000000        0x0 build/src/a.o\n" + tail)
+    cm._verify_no_discarded_text(m)
+    m.write_text(head + " .text          0x00000000       0x20 build/src/a.o\n" + tail)
+    with pytest.raises(cm.BuildError, match="build/src/a.o"):
+        cm._verify_no_discarded_text(m)

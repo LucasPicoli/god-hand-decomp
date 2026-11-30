@@ -423,5 +423,9 @@ SECTIONS
         *(.mdebug)
         *(.options)
         *(.gnu.attributes)
+        /* Empty in every object: gcc's ABI marker, and ld's own dynamic-reloc
+         * section. Listed so --orphan-handling=error can refuse the rest. */
+        *(.mdebug.eabi64)
+        *(.rel.dyn)
     }
 }

@@ -230,6 +230,13 @@ def _patch_phdr(data: bytearray, retail_load: dict, verbose: bool) -> dict:
         ent  = struct.unpack_from(PHENT_FMT, data, base)
         if ent[0] != 1:        # only patch PT_LOAD
             continue
+        # Stage 3 cuts the file at retail's LOAD end, so a longer segment from
+        # ld (an orphan section, an extra object) would be dropped unseen.
+        # p_memsz is patched on purpose (retail's .bss tail); p_filesz is not.
+        got = ent[PHDR_FIELDS.index("p_filesz")]
+        if got != retail_load["p_filesz"]:
+            raise ValueError(f"ld's PT_LOAD p_filesz 0x{got:x} is not retail's "
+                             f"0x{retail_load['p_filesz']:x}")
         for fi, key in enumerate(PHDR_FIELDS):
             want = retail_load[key]
             if ent[fi] != want:

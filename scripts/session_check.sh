@@ -36,6 +36,8 @@
 #          set, so it examined nothing.  FATAL, and reported as a failure.
 #     77   skipped (missing prerequisite, e.g. a downstream artifact not
 #          yet built); always non-fatal and reported with a yellow `∼`
+#          unless SESSION_CHECK_REQUIRE names the check: then a skip fails
+#          (pre-push sets it to "build rel", so a push always proves the bytes)
 #     78   pass-with-warnings (only meaningful for `social`); output is
 #          shown verbatim
 #     *    failure
@@ -168,6 +170,12 @@ for c in "${selected[@]}"; do
             printf "%b %-7s  %2ds  pass\n" "$OK_MARK" "$c" "$elapsed"
             ;;
         77)
+            if [[ " ${SESSION_CHECK_REQUIRE:-} " == *" $c "* ]]; then
+                FAILED+=1
+                printf "%b %-7s  %2ds  FAILED (skipped, but SESSION_CHECK_REQUIRE lists it)\n" "$FAIL_MARK" "$c" "$elapsed"
+                printf "%s\n" "$out" | sed 's/^/        /'
+                continue
+            fi
             SKIPPED+=1
             printf "%b %-7s  %2ds  skipped\n" "$SKIP_MARK" "$c" "$elapsed"
             printf "%s\n" "$out" | sed 's/^/        /'
