@@ -21,7 +21,8 @@ Checks:
     with its underlying byte/count integers.
   - ``total_units == len(units)``.
   - ``total_functions`` / ``matched_functions`` equal the count / the
-    100%-matched count re-derived from the per-function detail.
+    100%-matched count re-derived from the per-function detail, and
+    ``total_code`` / ``matched_code`` equal the summed function sizes.
   - no function name appears in two units. Retail places each function
     once, so a repeat is a copy the link never uses (a C++ header-inline
     member left in an unplaced section) and inflates both counts.
@@ -144,6 +145,8 @@ def lint_report(report) -> list[str]:
     # Re-derive function totals from the per-function detail.
     detail_total = 0
     detail_matched = 0
+    detail_bytes = 0
+    detail_matched_bytes = 0
     first_unit = {}
     for unit in units:
         if not isinstance(unit, dict):
@@ -173,6 +176,8 @@ def lint_report(report) -> list[str]:
             # objdiff records an unmatched function with a null percent;
             # that counts toward the total but is not a match and is not
             # an error.
+            size = _to_int(fn.get("size")) or 0
+            detail_bytes += size
             fv = fn.get("fuzzy_match_percent")
             if fv is None:
                 continue
@@ -184,6 +189,13 @@ def lint_report(report) -> list[str]:
                 continue
             if fv == 100.0:
                 detail_matched += 1
+                detail_matched_bytes += size
+
+    # The headline bytes are the sums of the function sizes: a hand-edited
+    # figure that leaves the detail alone fails here.
+    for key, want in (("total_code", detail_bytes), ("matched_code", detail_matched_bytes)):
+        if key in ints and units and ints[key] != want:
+            problems.append(f"measures.{key} ({ints[key]}) != function sizes in detail ({want})")
 
     if "total_functions" in ints and ints["total_functions"] != detail_total:
         problems.append(

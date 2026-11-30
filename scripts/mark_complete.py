@@ -62,15 +62,15 @@ def _num(value) -> float:
 def is_complete_tu(name: str, root: Path = ROOT) -> bool:
     """True iff ``name`` is a source TU built entirely from source.
 
-    Predicate: the unit name is under ``src/`` and a ``<name>.c`` or
-    ``<name>.s`` source exists that contains no ``INCLUDE_ASM(`` line.
+    Predicate: the unit name is under ``src/`` and a ``<name>.c``, ``.cc``,
+    ``.cpp`` or ``.s`` source exists that contains no ``INCLUDE_ASM(`` line.
 
     NOTE: kept in sync with compile.py ``_objdiff_units`` (which sets the same
     flag when it regenerates objdiff.json from scratch via ``--setup``).
     """
     if not name.startswith("src/"):
         return False
-    for ext in (".c", ".s"):
+    for ext in (".c", ".cc", ".cpp", ".s"):
         src = root / (name + ext)
         if src.is_file():
             return "INCLUDE_ASM(" not in src.read_text(

@@ -137,6 +137,8 @@
 !scripts/checks/score.sh
 !scripts/checks/social.sh
 !scripts/checks/splat.sh
+!scripts/checks/text_coverage.py
+!scripts/checks/text_coverage.sh
 !scripts/checks/tu_complete.sh
 !scripts/checks/units.sh
 !scripts/checks/verify_expected_vs_retail.py

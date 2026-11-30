@@ -2033,7 +2033,7 @@ def _concat_rel(rel: RelDescriptor, log: Logger) -> Path:
     return rel.output_rel
 
 
-def _verify_main_elf_sha256(out: Path, log: Logger) -> None:
+def _verify_main_elf_sha256(out: Path, log: Logger, *, strict: bool = False) -> None:
     """Assert the linked main ELF is byte-identical to the retail image.
 
     Without this, ``compile.py`` exit 0 asserted only the REL sha256 — a linked
@@ -2048,10 +2048,13 @@ def _verify_main_elf_sha256(out: Path, log: Logger) -> None:
     silently passing. Set ``GODHAND_SKIP_ELF_VERIFY=1`` to bypass (only for an
     intentional work-in-progress build).
     """
+    retail = ROOT / "disc_extract" / "SLUS_215.03"
+    if strict and (os.environ.get("GODHAND_SKIP_ELF_VERIFY") or not retail.exists()):
+        raise BuildError("the expected/ mirror copies built objects as targets, so it "
+                         "needs the linked ELF verified against disc_extract/SLUS_215.03")
     if os.environ.get("GODHAND_SKIP_ELF_VERIFY"):
         log.warn("main-ELF sha256 verify bypassed (GODHAND_SKIP_ELF_VERIFY set)")
         return
-    retail = ROOT / "disc_extract" / "SLUS_215.03"
     if not retail.exists():
         log.warn(
             f"main-ELF sha256 verify SKIPPED: retail image not found at "
@@ -2337,6 +2340,15 @@ def _objdiff_units(cfg: Config, carve: Optional[CarveState] = None) -> list[dict
     return _sorted_units(units)
 
 
+def _require_retail_elf(units, cfg: Config, log: Logger, carve) -> None:
+    """Link and prove the ELF is retail before built objects become targets.
+
+    A mirrored target is a copy of our own build, so a wrong object mirrored
+    here would then score 100% against itself.
+    """
+    _verify_main_elf_sha256(link(units, cfg, log, carve), log, strict=True)
+
+
 def _mirror_expected(
     units: list[dict], log: Logger, *, force: Optional[set[str]] = None
 ) -> tuple[int, int, int]:
@@ -2423,6 +2435,7 @@ def do_objdiff_setup(cfg: Config, log: Logger) -> Path:
         build_rel(rel_desc, cfg, log)
 
     # 2 & 3. Mirror expected, then write objdiff.json.
+    _require_retail_elf(units, cfg, log, carve)
     objdiff_cfg = cfg.objdiff_cfg
     unit_entries = _objdiff_units(cfg, carve)
     _mirror_expected(unit_entries, log)
@@ -2516,7 +2529,7 @@ def do_reseed_expected(name: str, cfg: Config, log: Logger) -> None:
     units = discover(cfg, carve)
     log.info(f"reseed: rebuilding {len(units)} compile units")
     _compile_many(units, cfg, log, jobs=DEFAULT_PARALLELISM)
-    link(units, cfg, log, carve)
+    _require_retail_elf(units, cfg, log, carve)
 
     # Identify the carve pair: all fragment .o + this carve's link-time .o
     # (the C TU's .o when the carve has `tu` set, the standalone carved .o
@@ -2718,6 +2731,7 @@ def do_reseed_paths(unit_names: Sequence[str], cfg: Config, log: Logger) -> None
         f"{len(names)} target mirror(s) are fresh"
     )
     _compile_many(units, cfg, log, jobs=DEFAULT_PARALLELISM)
+    _require_retail_elf(units, cfg, log, carve)
 
     unit_entries = _objdiff_units(cfg, carve)
     # Resolve EVERY name before writing ANY mirror: a half-applied reseed is

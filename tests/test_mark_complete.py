@@ -63,6 +63,13 @@ def test_hand_written_asm_source_is_complete(mc, tmp_path):
     assert mc.is_complete_tu("src/cod/dd", tmp_path) is True
 
 
+def test_cxx_source_is_read(mc, tmp_path):
+    _write(tmp_path, "src/cod/ee.cc", "void f() {}\n")
+    _write(tmp_path, "src/cod/ff.cc", 'INCLUDE_ASM("nonmatching", g);\n')
+    assert mc.is_complete_tu("src/cod/ee", tmp_path) is True
+    assert mc.is_complete_tu("src/cod/ff", tmp_path) is False
+
+
 def test_asm_unit_is_never_complete(mc, tmp_path):
     # The undecompiled asm/ remainder is not a source TU.
     _write(tmp_path, "asm/cod/000000.part0.c", "whatever")  # should be ignored

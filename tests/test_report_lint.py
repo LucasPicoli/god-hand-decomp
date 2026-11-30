@@ -147,7 +147,16 @@ def test_unmatched_function_null_percent_is_valid(lint):
     # so this test isolates the null-percent handling.
     r["measures"]["total_functions"] = 3
     r["measures"]["matched_functions_percent"] = 100.0 / 3
+    r["measures"]["total_code"] = "240"
+    r["measures"]["matched_code_percent"] = 100.0 * 100 / 240
     assert lint.lint_report(r) == []
+
+
+def test_headline_bytes_must_equal_function_sizes(lint):
+    r = _good_report()
+    r["measures"]["matched_code"] = "104"
+    r["measures"]["matched_code_percent"] = 52.0
+    assert any("matched_code (104)" in p for p in lint.lint_report(r))
 
 
 def test_function_percent_out_of_range_is_flagged(lint):
