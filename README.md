@@ -1,7 +1,7 @@
 # god-hand-decomp
 
-[![Code](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://decomp.dev/LucasPicoli/god-hand-decomp)
-[![Functions](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://decomp.dev/LucasPicoli/god-hand-decomp)
+[![Code (boot ELF)](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Code%20%28boot%20ELF%29&measure=matched_code_percent)](https://decomp.dev/LucasPicoli/god-hand-decomp)
+[![Functions (boot ELF)](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Functions%20%28boot%20ELF%29&measure=matched_functions)](https://decomp.dev/LucasPicoli/god-hand-decomp)
 
 Matching decompilation of **God Hand** (PS2, 2006, Clover Studio / Capcom). The
 goal is to rewrite the game's machine code as C/C++ that, compiled with the
@@ -27,6 +27,9 @@ there is no port.
 
 Today the build rebuilds one of the 81 overlays, `r207.rel`, and checks it against
 the disc. The other 80 are extracted from the disc and are not rebuilt yet.
+Both progress badges count the boot ELF's `.text` plus the 884 B of code in
+`r207.rel`. The other 80 overlays hold roughly 0.5 MB more code, about a sixth of
+the game's total, so whole-game progress is lower than the badges show.
 
 ## How it works
 

@@ -20,7 +20,7 @@ You are not "porting" or "rewriting" the game in the loose sense. You are
 everything:
 
 - **The ratchet.** There is one number that only ever goes up:
-  `matched_code_percent` — the fraction of `.text` bytes that compile
+  `matched_code_percent` — the fraction of the boot ELF's `.text` bytes that compile
   *byte-identical* to retail. Every commit must keep the build reproducing
   retail (`scripts/session_check.sh` enforces this). You never land a change
   that lowers the number or breaks the build.
@@ -39,7 +39,7 @@ You'll see two related metrics:
 
 | Metric | What it means |
 |---|---|
-| `matched_code_percent` | % of `.text` bytes byte-identical to retail (the ratchet) |
+| `matched_code_percent` | % of the boot ELF's `.text` bytes byte-identical to retail (the ratchet); overlays are not counted |
 | `matched_functions` | count of functions that match |
 | full-ELF sha256 gate | pass/fail: does the whole built ELF still equal retail? |
 
