@@ -7,10 +7,8 @@
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int irand(void);
 extern int moveMotion(void *a0);
-extern void Obj2810_SetState_D_a1(void *a0, int a1);
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern void func_0027D670(void *a0, int a1, int a2);

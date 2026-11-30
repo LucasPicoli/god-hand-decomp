@@ -9,9 +9,7 @@
 #include "godhand/motion.h"
 
 extern unsigned int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
@@ -759,7 +757,7 @@ void cEm00_hitReaction(void *a0)
                 && self->unk17BB != 0 && self->unk1740 <= 0.0f) {
                 func_00274238(self, 0);
             } else if (EM_AT(unsigned char, self, EM_UNK17B9_OFFSET) != 0 && !(irand() & 3)
-                       && func_00273C38(self) != 0) {
+                       && func_00273C38((cGameObj *)self) != 0) {
                 self->mode = 0;
                 self->step = 0;
                 self->phase = 0xA;

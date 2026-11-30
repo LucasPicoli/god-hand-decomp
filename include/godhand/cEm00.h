@@ -427,4 +427,32 @@ void func_0028D138(cEm00 *self, struct cOmWeapon *weapon, int kind);
 /* Offer the player's action button on the enemy when it stands close behind the player. */
 void func_00271148(cEm00 *self);
 
+/* 1 after putting the enemy in phase 0x46, else 0; a1 == 1 skips the
+ * game-level dice. */
+long func_0020CAC8(void *a0, int a1);
+/* 1 after restoring hp from counterVital and starting func_00274238's kind 1,
+ * else 0. */
+int func_0020D140(void *a0);
+int func_00268068(cEm00 *self, int force);
+/* Release the weapon in unk6EC: break it for enemy 0x279, drop it otherwise. */
+void ReleaseField6ECByTag564_26B1E8(void *a0);
+/* Nonzero for enemy 0x211 with emFlags2 bit 0x20 set. */
+int func_002744B8(unsigned char *p);
+/* 1 after putting enemy 0x21C in phase 0x7A, when D_00747A50 is 0x403, the
+ * float at 0x1748 is not positive and the objects at 0x568 and 0x56C of
+ * D_005864F0 have hp left; else 0. */
+int func_00274F50(struct cGameObj *a0);
+/* Return 2 when byte 0x17C3 is nonzero, else 0. */
+int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
+/* Raise the float at 0x15B4 to at least f12. */
+void func_0027DD10(void *a0, float f12);
+int func_0028C400(void *a0);
+/* Swing child part 0x1D of the hanging-accessory enemies. */
+void func_0028CB90(cEm00 *self);
+void func_0028CDD0(char *arg);
+void func_0028CED8(void *a0);
+/* Create weapon object a1 at a0's position with its rotation cleared; 0 for a
+ * type not listed or when it can't. */
+char *func_0028D048(char *a0, int a1);
+
 #endif

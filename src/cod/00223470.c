@@ -5,7 +5,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_0026EE40(void *a0, int a1, int a2);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);

@@ -3,7 +3,6 @@
 #include "godhand/cOmWeapon.h"
 typedef void (*Pfn)(void *self);
 
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern void ClearField630_SetField2F6_1C2318(void *a0);
 extern void func_001D0108(void *a0);
 extern void cEm_breakHeldWeapons(void *a0);

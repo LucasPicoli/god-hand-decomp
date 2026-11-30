@@ -3,13 +3,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
-extern void Obj2810_SetState_2_a1(char *a0, int a1);
-extern void SetBytes2F4Mode2_2831B0(char *a0, char a1);
-extern void ClearBytes2F4To2F7_283170(char *a0);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,

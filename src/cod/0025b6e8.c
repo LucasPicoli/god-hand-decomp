@@ -3,13 +3,10 @@
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern float capVu0Atan2(float y, float x);
 extern float Turn_dest_dir(float f12, float f13, float f14);
 extern int moveMotion(void *a0);
-extern void Obj2810_SetState_E_a1(void *a0, int a1);
 extern void SetBytes2F4Mode11_283360(void *a0, int a1);
-extern void ClearBytes2F4To2F7_283170(void *a0);
 
 /* Phase machine on the step byte, 8 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468, VU0_LQC2,
  * VU0_SQC2, capVu0Atan2, Turn_dest_dir, func_002A8578 and 8 more. */

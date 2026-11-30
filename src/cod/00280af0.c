@@ -1,6 +1,7 @@
 #include "godhand/adxm.h"
 #include "godhand/adxmThread.h"
 #include "godhand/globals.h"
+#include "godhand/cGameObj.h"
 extern int SleepThread(void);
 extern int Obj33C8_GetShort_24(int a0);
 extern int Obj33C8_GetField_28(int a0);

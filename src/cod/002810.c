@@ -39,14 +39,6 @@ void Obj2810_SetState_2_a1(char *a0, int a1) {
 
 /* ee-2.9-991111 (the owner TU src/cod/002810.c key; sn-2.95.3-136 also matches): the same body as its twin func_002831C8 in src/cod/002831c8.c. */
 
-static inline void cGameObj_setState(cGameObj *self, unsigned char phase, unsigned char step, unsigned char arg)
-{
-    self->stepArg = arg;
-    self->phase = phase;
-    self->step = step;
-    self->mode = 0;
-}
-
 /* Starts phase 3 at the step for `kind`: 0, 2, 4 or 6 for kinds 0 to 3. */
 __attribute__((section(".text.cGameObj_startPhase3")))
 void cGameObj_startPhase3(cGameObj *self, unsigned int kind, unsigned char arg)

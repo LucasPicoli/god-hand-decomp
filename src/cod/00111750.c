@@ -8,7 +8,6 @@
 #include "godhand/pl00.h"
 #include "godhand/player.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int irand(void);
 extern void cEm00_armAttackVolume(void *a0);
 extern int moveMotion(void *a0);
@@ -29,7 +28,6 @@ extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
 extern void cSnd_SeStop(void *a0, int a1);
 extern char D_005864F0[];
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern void func_00274FE8(void *a0);
 extern void func_00262750(void *a0, int a1);
 

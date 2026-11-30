@@ -7,7 +7,6 @@
 /* func_0022ACE0 — 0x0022ACE0, 688 B — sn-2.95.3-136.
  * Template src/cod/00225e30.c (func_00225E30, jaccard 0.67). */
 
-extern int  Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern unsigned int irand(void);
 extern int  Getplayer(void);
 extern int  moveMotion(void *a0);

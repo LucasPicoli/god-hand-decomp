@@ -7,7 +7,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_0026ECD0(void *a0, int a1);
 extern float fRand1_1(void);
 extern int moveMotion(void *a0);

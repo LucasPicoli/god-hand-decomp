@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cEm00.h"
 
 __attribute__((section(".text.SetEventFrame")))
 void SetEventFrame(int n) {

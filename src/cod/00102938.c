@@ -20,9 +20,6 @@ extern unsigned int irand(void);
 extern void *Getplayer(void);
 extern float Adjust_theta(float f12);
 extern void func_001034E0(void *a0);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern void Obj2810_ClearState_5(void *a0);
-extern void ClearBytes2F4To2F7_283170(void *a0);
 
 /* Phase 2: start the stored motion and play it while turning the model toward
  * its turn target, then keep moving it by its null-part speed. */

@@ -7,9 +7,7 @@
 
 extern int moveMotion(void *a0);
 extern void *Getplayer(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_00281470(int a0, unsigned char a1);
-extern void func_00283378(int a0, unsigned char a1);
 
 
 
