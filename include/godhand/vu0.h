@@ -476,7 +476,12 @@ typedef struct { int w[4]; } vu0_q128_t;
 
 /* VU0_LOAD_SCALAR(dst, fval): move a float scalar into $vf<dst> via the
  * mfc1/qmtc2 path (broadcast source for vmulx/vdiv).  Uses $8 as the scratch
- * GPR to match retail's hand-written intrinsics. */
+ * GPR to match retail's hand-written intrinsics.
+ *
+ * The fixed $8 here and in VU0_VSCALE_XYZ_MEM / VU0_VADDX_XYZ_MEM is the
+ * source's own text, not a register pin on a C variable. Tested 2026-11-29:
+ * with an "=&r" scratch operand instead, cc1 picks $2 in all 77 objects that
+ * use the three macros, and retail has $8 in every one. */
 #define VU0_LOAD_SCALAR(dst, fval)                                     \
     __asm__ __volatile__ (".set push\n.set noreorder\n"               \
         "mfc1 $8, %0\n"                                                \
