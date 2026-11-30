@@ -5,7 +5,6 @@
 extern unsigned short D_003F2060[];
 extern void func_001B6FB8(void *);
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern char D_00747B00[];
 
 /* sn-2.95.3-136: a list control stepping its per-slot values from pad flags. */

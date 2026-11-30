@@ -5,7 +5,6 @@
 /* sn-2.95.3-136, -f=-fno-gcse */
 
 extern void func_001B6FB8(void *a0);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_00179E40")))
 int func_00179E40(char *p)

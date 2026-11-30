@@ -8,7 +8,6 @@
 #include "godhand/cModel.h"
 
 extern cOmBase *CreateObj(int id, int a1);
-extern void cOmBase_setMeshDispFromLayer(void *model, int layer, int show);
 
 __attribute__((section(".text.cOmTwin_setup")))
 int cOmTwin_setup(cOmTwin *self)

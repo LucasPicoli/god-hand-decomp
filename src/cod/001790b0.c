@@ -5,7 +5,6 @@
 /* sn-2.95.3-136 */
 
 extern void func_001B6FB8(void *a0);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 
 #define SPHERE_RADIUS    0.5f
 #define CHILD_FIRST      1

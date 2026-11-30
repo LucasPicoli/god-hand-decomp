@@ -52,7 +52,6 @@ void func_001889C8(cObj *a0)
     }
 }
 
-extern long cOmBase_canItemDrop(cOmBase *self);
 /* True when the object can be picked up: alive, not flagged unpickable, and either it drops an item for an ordinary actor type or flags2 bit 8 allows it. */
 __attribute__((section(".text.func_001B79E0")))
 long func_001B79E0(cOmBase *self)

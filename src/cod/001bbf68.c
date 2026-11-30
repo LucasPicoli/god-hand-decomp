@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
+#include "godhand/cOmBase.h"
 #include "godhand/globals.h"
-
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_001BBF68")))
 int func_001BBF68(char *p)

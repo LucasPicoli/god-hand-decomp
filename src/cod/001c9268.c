@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 extern int espSys_effDataRegist(void *a0, int a1, void *a2);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern int D_00747B00;
 extern int D_007419A0;
 

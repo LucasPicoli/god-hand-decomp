@@ -8,7 +8,6 @@ extern void func_002D4C20(void *a0, int a1, int a2, int a3);
 extern void func_001E87E0(void *dst, void *a, void *b, int n);
 extern void InitClearStructAndSet_1E79A8(int *a0, int a1);
 extern void Slot2_showMarkLayers(void *a0, int a1);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern void func_00186038(char *a0, int a1);
 extern void func_0012F600(void *this, void *p, int arg);
 extern int cSnd_GetBgmData(int a0, int a1);

@@ -3,7 +3,6 @@
 #include "godhand/cDamageManage.h"
 
 extern void func_001B6FB8(void *a0);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136, -f=-fno-gcse */
 

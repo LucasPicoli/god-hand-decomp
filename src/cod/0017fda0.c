@@ -4,7 +4,6 @@
 #include "godhand/cSnd.h"
 
 extern void func_001B6FB8(void *a0);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern float D_00567FF0[];
 extern int cOmSub_move(void *a0);
 
