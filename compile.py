@@ -56,6 +56,7 @@ from scripts.carver import (
     CarveState,
     _carve_unit_size_bytes,
     _eeas_compat_registers,
+    _eeas_compat_vu0,
     _EEAS_GPR_NAME_MAP,
     _EEAS_GPR_RE,
     _index_functions,
@@ -877,7 +878,11 @@ def maybe_carve(cfg: "Config", log: Logger) -> Optional[CarveState]:
     carve_dir = build_root / "asm" / "nonmatching"
     carve_dir.mkdir(parents=True, exist_ok=True)
     carved_sources: dict[str, Path] = {}
+    tu_owned = {e.name for e in entries if e.tu}
     for n, ctext in carved.items():
+        if n in tu_owned:
+            # ee-as reads this file through the TU's INCLUDE_ASM.
+            ctext = _eeas_compat_vu0(ctext)
         cp = carve_dir / f"{n}.s"
         cp.write_text(ctext)
         carved_sources[n] = cp

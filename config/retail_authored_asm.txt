@@ -137,6 +137,10 @@ falsifier:
 # in C. RE-TESTED 2026-09-01 against every copy of the SDK library on disk; the
 # refusal stands and is now stronger. See the RE-TEST block below.
 #
+#   SCORED AS UNMATCHED 2026-11-29. Until then the `mmi.h` block bodies still
+#   counted as 232 B of matched code. The default build now takes all three
+#   from INCLUDE_ASM, and the `mmi.h` bodies sit behind `#ifdef NON_MATCHING`.
+#
 #   The public Sony PS2 SDK ships `libvu0.a`, whose single member `libvu0.o`
 #   carries `__gnu_compiled_c` and `gcc2_compiled.` and names one source file,
 #   `libvu0.c`. Of its 17 routines that retail also carries, 13 hold the

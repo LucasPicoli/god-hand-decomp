@@ -175,6 +175,26 @@ def _eeas_compat_registers(text: str) -> str:
     )
 
 
+# A VU0 broadcast op (`vmulax.xyz $ACC, $vf6, $vf5x`) as splat writes it. ee-as
+# 2.10 refuses `$ACC` and a field suffix on the broadcast operand, and wants
+# `vmulax.xyz ACC, $vf6, $vf5`, as vu0.h spells it. The field already sits in
+# the mnemonic, so dropping the operand's copy loses nothing. Modern GNU as
+# refuses the ee-as form, so this applies only to TU-owned carves.
+_EEAS_VU0_BCAST_RE = re.compile(
+    r"(\s(?:v(?:add|sub|mul|madd|msub|max|mini)a?)([xyzw])\.[xyzw]+\s+)"
+    r"(\S+),(\s*\$vf\d+),(\s*\$vf\d+)\2\s*$",
+    re.M,
+)
+
+
+def _eeas_compat_vu0(text: str) -> str:
+    """Rewrite VU0 broadcast ops into the spelling ee-as 2.10 accepts."""
+    def fix(m: re.Match) -> str:
+        dst = "ACC" if m.group(3) == "$ACC" else m.group(3)
+        return f"{m.group(1)}{dst},{m.group(4)},{m.group(5)}"
+    return _EEAS_VU0_BCAST_RE.sub(fix, text)
+
+
 # --------------------------------------------------------------------------- #
 # Value types — moved from compile.py
 # --------------------------------------------------------------------------- #

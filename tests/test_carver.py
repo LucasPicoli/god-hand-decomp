@@ -550,3 +550,15 @@ class TestCarveSessionAtomicSmoke:
         }
         with pytest.raises(CarveError, match="TU file not found"):
             s.carve_one("func_smoke", candidate, config_path=cfg)
+
+
+def test_eeas_compat_vu0_rewrites_broadcast_ops():
+    from scripts.carver import _eeas_compat_vu0
+    src = ("    /* x */  vmulax.xyz $ACC, $vf6, $vf5x\n"
+           "    /* x */  vmaddz.xyz $vf4, $vf8, $vf5z\n"
+           "    /* x */  vsub.xyz   $vf4, $vf9, $vf4\n"
+           "    /* x */  vaddx.xyz  $vf1, $vf2, $vf3y\n")
+    out = _eeas_compat_vu0(src).splitlines()
+    assert out[0].endswith("vmulax.xyz ACC, $vf6, $vf5")
+    assert out[1].endswith("vmaddz.xyz $vf4, $vf8, $vf5")
+    assert out[2:] == src.splitlines()[2:]  # no broadcast, or a field that disagrees
