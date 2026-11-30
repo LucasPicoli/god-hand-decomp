@@ -1,6 +1,5 @@
 /* cygnus-2.96 matched TU. */
-
-/* cygnus-2.96 matched TU. */
+#include "godhand/MpsDec.h"
 
 typedef struct {
     unsigned char pad0[0x28];
@@ -8,7 +7,6 @@ typedef struct {
 } SfMps;
 
 extern int sfmps_IsZero(const unsigned char *p, int n);   /* sfmps_IsZero */
-extern int MPS_CheckDelim(const unsigned char *p);          /* MPS_CheckDelim */
 extern int sfmps_IsEndOfRingBuf(SfMps *mps, const unsigned char *p);
 
 __attribute__((section(".text.sfmps_SkipNext")))

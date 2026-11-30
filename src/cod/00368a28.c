@@ -1,7 +1,4 @@
-#define MPS_DELIM_PACK    0x10000
-#define MPS_DELIM_SYSHDR  0x20000
-#define MPS_DELIM_PES     0x40000
-#define MPS_DELIM_END     0x80000
+#include "godhand/MpsDec.h"
 
 __attribute__((section(".text.MPS_CheckDelim")))
 int MPS_CheckDelim(const unsigned char *p)

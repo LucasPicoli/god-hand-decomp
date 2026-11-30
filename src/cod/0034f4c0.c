@@ -1,5 +1,7 @@
 /* cygnus-2.96: Sofdec end-code check: latch the end flag and offset on an end code, finish the stream
  * on an effective end code, and say whether more data is needed. */
+#include "godhand/MpsDec.h"
+
 typedef struct {
     char pad0[0x3C];
     int ended;            /* 0x3C */
@@ -19,7 +21,6 @@ typedef struct {
     SfdEndSub sub;        /* 0x1F74 */
 } SfdEndView;
 
-extern int MPS_CheckDelim(unsigned char *buf);
 extern int SFBUF_GetRTot(SfdEndView *w, int arg);
 extern int sfmps_IsEffectiveEndcode(SfdEndView *w, int code);
 extern void sfmps_SetTermDst(SfdEndView *w, int flag);
@@ -36,7 +37,7 @@ int sfmps_ChkSupply(SfdEndView *w, unsigned char *buf, int len, int len2)
 
     if (len >= 4) {
         code = MPS_CheckDelim(buf);
-        if (code == 0x80000) {
+        if (code == MPS_DELIM_END) {
             if (s->ofs < 0)
                 s->ofs = SFBUF_GetRTot(w, arg) + 4;
             c->ended = 1;
@@ -57,7 +58,7 @@ int sfmps_ChkSupply(SfdEndView *w, unsigned char *buf, int len, int len2)
     }
     if (len >= 0x40)
         return 1;
-    if (code != 0x10000 && code != 0x40000)
+    if (code != MPS_DELIM_PACK && code != MPS_DELIM_PES)
         return 1;
     sfmps_ShortSupply(w, 0);
     return 0;

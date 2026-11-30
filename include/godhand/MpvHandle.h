@@ -128,6 +128,10 @@ extern Sint8 *MPV_SearchDelim(Sint8 *buf, int len, int mask);
 extern int MPV_CheckDelim(unsigned char *b);
 extern unsigned int MPV_GoNextDelimSj(SjObj *sj);
 
+/* macroblock_address_increment codes, (code << 8) | length, read by the
+ * empty P-picture checks (func_00369478, MPV_IsEmptyPpic). */
+extern short D_0045A378[];
+
 /* The header decoder. */
 extern int mpvhdec_GetCodec(MpvHandle *hn, SjChunk *ck);
 extern int mpvhdec_GetCurDelim(SjObj *sj);
