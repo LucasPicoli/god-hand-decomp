@@ -13,7 +13,6 @@ typedef struct {
 
 extern int func_00393F80(IopModule *m);
 extern void func_003951C0(void);
-extern int func_00394828(IopModule *m, IopModule *m2);
 extern void func_003951D0(void);
 extern int func_00394C18(int arg, IopModule *m);
 extern void func_003951B0(void);
@@ -31,7 +30,7 @@ int snDllLoaded(IopModule *m, int *res)
     if (r != 0)
         return r;
     func_003951C0();
-    r = func_00394828(m, m);
+    r = func_00394828((RegTbl *)m, (int)m);
     if (r != 0) {
         func_003951D0();
         return r;
