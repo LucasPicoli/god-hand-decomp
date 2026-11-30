@@ -1297,6 +1297,13 @@
       ]
     },
     {
+      "path": "src/cod/003284b8.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/001f83e8.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -2263,6 +2270,13 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/0032f580.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/00346c48.c",
       "compiler": "cygnus-2.96"
     },
@@ -2545,6 +2559,13 @@
     {
       "path": "src/cod/00358930.c",
       "compiler": "cygnus-2.96"
+    },
+    {
+      "path": "src/cod/00358aa8.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
     },
     {
       "path": "src/cod/0035a2a8.c",
@@ -8651,6 +8672,13 @@
       ]
     },
     {
+      "path": "src/cod/00337728.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/00194cb0.c",
       "compiler": "sn-2.95.3-136",
       "as": "sn"
@@ -11316,6 +11344,13 @@
       ]
     },
     {
+      "path": "src/cod/00343340.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/00344e18.c",
       "compiler": "cygnus-2.96"
     },
@@ -12916,6 +12951,13 @@
     },
     {
       "path": "src/cod/00337c88.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
+      "path": "src/cod/00337de0.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
         "-f=-freorder-blocks"
@@ -15429,6 +15471,13 @@
       ]
     },
     {
+      "path": "src/cod/003542b8.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/001594a0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -15556,6 +15605,13 @@
     },
     {
       "path": "src/cod/0032fa68.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
+      "path": "src/cod/0032fc38.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
         "-f=-freorder-blocks"
@@ -15906,6 +15962,13 @@
     },
     {
       "path": "src/cod/00345250.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
+      "path": "src/cod/003452d8.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
         "-f=-freorder-blocks"
@@ -16506,6 +16569,20 @@
       ]
     },
     {
+      "path": "src/cod/00360950.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
+      "path": "src/cod/00360b18.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/0036c6c8.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -17041,6 +17118,26 @@
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
         "-f=-freorder-blocks"
+      ]
+    },
+    {
+      "path": "src/cod/00331718.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ],
+      "extern_jtbl": [
+        "D_00453F40"
+      ]
+    },
+    {
+      "path": "src/cod/00331900.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ],
+      "extern_jtbl": [
+        "D_00453F70"
       ]
     },
     {
@@ -25095,6 +25192,13 @@
       "tu": "src/cod/000000.c"
     },
     {
+      "name": "adxstmf_stat_exec",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x003284B8",
+      "size": 1060,
+      "tu": "src/cod/003284b8.c"
+    },
+    {
       "name": "Obj0000_PostInc_D_003D1428_32A148",
       "unit": "asm/cod/000000",
       "vaddr": "0x0032A148",
@@ -27694,6 +27798,13 @@
       "vaddr": "0x003452C0",
       "size": 24,
       "tu": "src/cod/000000.c"
+    },
+    {
+      "name": "func_003452D8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x003452D8",
+      "size": 436,
+      "tu": "src/cod/003452d8.c"
     },
     {
       "name": "Forward345D58_345D40",
@@ -41995,6 +42106,13 @@
       "tu": "src/cod/00297fb8.c"
     },
     {
+      "name": "func_00360950",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00360950",
+      "size": 340,
+      "tu": "src/cod/00360950.c"
+    },
+    {
       "name": "Tramp_func_001B79B0_001A6EE0",
       "unit": "asm/cod/000000",
       "vaddr": "0x001A6EE0",
@@ -42821,6 +42939,20 @@
       "tu": "src/cod/00328300.c"
     },
     {
+      "name": "func_00331718",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00331718",
+      "size": 488,
+      "tu": "src/cod/00331718.c"
+    },
+    {
+      "name": "srd_exec_hst",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00331900",
+      "size": 460,
+      "tu": "src/cod/00331900.c"
+    },
+    {
       "name": "func_00331BF0",
       "unit": "asm/cod/000000",
       "vaddr": "0x00331BF0",
@@ -43330,6 +43462,13 @@
       "vaddr": "0x0032F570",
       "size": 8,
       "tu": "src/cod/002af628.c"
+    },
+    {
+      "name": "func_0032F580",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0032F580",
+      "size": 948,
+      "tu": "src/cod/0032f580.c"
     },
     {
       "name": "func_0035AEC8",
@@ -51352,6 +51491,13 @@
       "vaddr": "0x00358A48",
       "size": 92,
       "tu": "src/cod/00323a00.c"
+    },
+    {
+      "name": "sfply_ResetHn",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00358AA8",
+      "size": 972,
+      "tu": "src/cod/00358aa8.c"
     },
     {
       "name": "func_00323B80",
@@ -64458,6 +64604,13 @@
       "tu": "src/cod/00306fc0.c"
     },
     {
+      "name": "func_00343340",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00343340",
+      "size": 1876,
+      "tu": "src/cod/00343340.c"
+    },
+    {
       "name": "SFMPVF_EndRefFrm",
       "unit": "asm/cod/000000",
       "vaddr": "0x003556A0",
@@ -66481,6 +66634,13 @@
       "tu": "src/cod/003373a0.c"
     },
     {
+      "name": "func_00337728",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00337728",
+      "size": 716,
+      "tu": "src/cod/00337728.c"
+    },
+    {
       "name": "func_00194CB0",
       "unit": "asm/cod/000000",
       "vaddr": "0x00194CB0",
@@ -66801,6 +66961,13 @@
       "vaddr": "0x00337D20",
       "size": 188,
       "tu": "src/cod/00331ce0.c"
+    },
+    {
+      "name": "func_00337DE0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00337DE0",
+      "size": 976,
+      "tu": "src/cod/00337de0.c"
     },
     {
       "name": "ADXMNG_CallMainServerFunctions",
@@ -80901,6 +81068,13 @@
       "tu": "src/cod/00353928.c"
     },
     {
+      "name": "sfmpv_PeekNextPicUd",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x003542B8",
+      "size": 372,
+      "tu": "src/cod/003542b8.c"
+    },
+    {
       "name": "cHookList_callAll",
       "unit": "asm/cod/000000",
       "vaddr": "0x00140DE0",
@@ -84009,6 +84183,13 @@
       "tu": "src/cod/0032fa68.c"
     },
     {
+      "name": "func_0032FC38",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0032FC38",
+      "size": 1096,
+      "tu": "src/cod/0032fc38.c"
+    },
+    {
       "name": "func_00330080",
       "unit": "asm/cod/000000",
       "vaddr": "0x00330080",
@@ -86730,6 +86911,13 @@
       "vaddr": "0x00360AA8",
       "size": 112,
       "tu": "src/cod/0032afb0.c"
+    },
+    {
+      "name": "func_00360B18",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00360B18",
+      "size": 292,
+      "tu": "src/cod/00360b18.c"
     },
     {
       "name": "MwsfdSvr_leaveServer",

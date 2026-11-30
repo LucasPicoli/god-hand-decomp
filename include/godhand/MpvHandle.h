@@ -26,6 +26,7 @@
 /* MPV_CheckDelim results: the start code at the pointer. */
 #define MPV_DLM_SLICE       0x03    /* slice of row 1; a slice of any row tests (r & MPV_DLM_SLICE) */
 #define MPV_DLM_SLICE_NEXT  0x01    /* slice of a later row */
+#define MPV_DLM_SLICE_TOP   0x02    /* slice of row 1 only */
 #define MPV_DLM_PSC         0x04    /* picture */
 #define MPV_DLM_GSC         0x08    /* group of pictures */
 #define MPV_DLM_ESC         0x10    /* extension */

@@ -241,7 +241,7 @@ extern volatile int D_003D8448;
 extern int D_003D844C;
 extern int D_003D8450;
 extern volatile unsigned D_003D8460;
-extern int D_003D846C;
+extern volatile int D_003D846C; /* SRD reads finished; the file-system server thread writes it too (iopReq.h); plain: 120 vs 122 words in func_00331718 */
 extern volatile int D_003D8478;
 extern volatile int D_003D847C;
 extern int D_003D8480;

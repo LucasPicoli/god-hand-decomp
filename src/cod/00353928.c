@@ -10,7 +10,7 @@ void sfmpv_CalcFrmTime(SftimHn *hn, SfdFrm *ft);
 extern SfdFrm *SFMPVF_AllocFrm(SftimHn *hn);
 extern void SFMPVF_EndRefFrm(SfdFrm *frm);
 extern void sfmpv_CopyPicUsrInf(SfdUsrBuf *dst, SfdUsrBuf *src);
-void sfmpv_PeekNextPicUd(SjObj *sj, int *type, unsigned char **ext, int *extLen);
+void sfmpv_PeekNextPicUd(SjObj *sj, int *type, Sint8 **ext, int *extLen);
 int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm);
 void SfdWork_getPicOffset(SftimHn *hn, SfdWork *work, int *x, int *y);
 void sfmpv_SetStartTtu(SftimHn *hn);
@@ -175,7 +175,7 @@ void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj)
 {
     SfdWork *work = hn->work;
     int type;
-    unsigned char *ext;
+    Sint8 *ext;
     int extLen;
 
     if (ft->pic.picType == 1 || ft->pic.picType == 2) {
