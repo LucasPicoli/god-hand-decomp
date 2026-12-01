@@ -6507,6 +6507,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00115310.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/00372590.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -14000,6 +14004,15 @@
       ]
     },
     {
+      "path": "src/cod/001191a0.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041C470",
+        "D_0041C490",
+        "D_0041C4B0"
+      ]
+    },
+    {
       "path": "src/cod/00118158.c",
       "compiler": "sn-2.95.3-136",
       "extern_jtbl": [
@@ -14297,6 +14310,14 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00112cb8.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041C1D0",
+        "D_0041C1F0"
+      ]
+    },
+    {
       "path": "src/cod/0022c1a8.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -14353,6 +14374,11 @@
       "fp_hazard_rules": "mtc1"
     },
     {
+      "path": "src/cod/0010c5a8.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "sqrt"
+    },
+    {
       "path": "src/cod/001027d8.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
@@ -14381,6 +14407,21 @@
       "path": "src/cod/0010ff80.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
+    },
+    {
+      "path": "src/cod/001101a8.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041BDE0",
+        "D_0041BF40"
+      ]
+    },
+    {
+      "path": "src/cod/00110b20.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041C0A0"
+      ]
     },
     {
       "path": "src/cod/00102de8.c",
@@ -14566,6 +14607,17 @@
       "path": "src/cod/0010f4b8.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
+    },
+    {
+      "path": "src/cod/0010f720.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041BD40",
+        "D_0041BD60",
+        "D_0041BD80",
+        "D_0041BDA0",
+        "D_0041BDC0"
+      ]
     },
     {
       "path": "src/cod/00287090.c",
@@ -61056,6 +61108,13 @@
       "tu": "src/cod/00115030.c"
     },
     {
+      "name": "func_00115310",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00115310",
+      "size": 968,
+      "tu": "src/cod/00115310.c"
+    },
+    {
       "name": "parsePsc",
       "unit": "asm/cod/000000",
       "vaddr": "0x00372590",
@@ -71864,6 +71923,13 @@
       "tu": "src/cod/00118b68.c"
     },
     {
+      "name": "func_001191A0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001191A0",
+      "size": 1452,
+      "tu": "src/cod/001191a0.c"
+    },
+    {
       "name": "func_00118158",
       "unit": "asm/cod/000000",
       "vaddr": "0x00118158",
@@ -72704,6 +72770,13 @@
       "tu": "src/cod/0010c300.c"
     },
     {
+      "name": "func_0010C5A8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0010C5A8",
+      "size": 904,
+      "tu": "src/cod/0010c5a8.c"
+    },
+    {
       "name": "func_0014ED60",
       "unit": "asm/cod/000000",
       "vaddr": "0x0014ED60",
@@ -72809,6 +72882,20 @@
       "tu": "src/cod/0010ff80.c"
     },
     {
+      "name": "func_001101A8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001101A8",
+      "size": 2424,
+      "tu": "src/cod/001101a8.c"
+    },
+    {
+      "name": "func_00110B20",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00110B20",
+      "size": 888,
+      "tu": "src/cod/00110b20.c"
+    },
+    {
       "name": "func_00102DE8",
       "unit": "asm/cod/000000",
       "vaddr": "0x00102DE8",
@@ -72905,6 +72992,13 @@
       "vaddr": "0x00112A48",
       "size": 620,
       "tu": "src/cod/00111a20.c"
+    },
+    {
+      "name": "func_00112CB8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00112CB8",
+      "size": 1392,
+      "tu": "src/cod/00112cb8.c"
     },
     {
       "name": "func_00111A20",
@@ -73283,6 +73377,13 @@
       "vaddr": "0x0010F4B8",
       "size": 616,
       "tu": "src/cod/0010f4b8.c"
+    },
+    {
+      "name": "func_0010F720",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0010F720",
+      "size": 1780,
+      "tu": "src/cod/0010f720.c"
     },
     {
       "name": "func_00287E50",

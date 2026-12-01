@@ -207,7 +207,8 @@ typedef struct cEm00 {
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
     char unk649[0x2F];
     void *unk678;                           /* 0x678 link record of the enemy it works with, its 0x34 field is the target object */
-    char unk67C[0x1C];
+    char unk67C[0x18];
+    struct pl00 *catchPl;                   /* 0x694 the player this enemy has caught */
     void *unk698;                           /* 0x698 link record, its 0x34 field is the enemy being watched */
     char unk69C[4];
     int unk6A0;                             /* 0x6A0 nonzero: func_0012A108 skips its burning-bomb check */
@@ -263,7 +264,7 @@ typedef struct cEm00 {
         float time;                         /* a timer, counted down by frames */
         float angle;                        /* a wobble phase in radians */
     } stepVar;                              /* 0x15B4 the current step's counter: an int in some steps, a float in others */
-    char unk15B8[0x4];
+    int unk15B8;                            /* 0x15B8 frames counted down in a step; func_001191A0 restarts it on each press */
     float unk15BC;                          /* 0x15BC countdown, restarts at a random 90 to 180 frames */
     float stepScale;                        /* 0x15C0 scale on stepVec x and z while a knockdown motion runs */
     int unk15C4;                            /* 0x15C4 handle of the item this enemy dropped, 0 while none */
