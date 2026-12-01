@@ -3,9 +3,9 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cDvd.h"
+#include "godhand/cOmWeapon.h"
 
 extern void CustomIDWork_SetMessNo(void *work, int messNo);
-extern void cOmWeapon_SetBreak(int weapon);
 
 /* The rectangular box: the shape, then its size. */
 typedef struct cCollisionShapeRectbox {
@@ -35,7 +35,6 @@ typedef struct UiPanel {
     UiPanelWork work[2];                /* 0x580 the two display elements */
 } UiPanel;
 
-
 extern void func_001E7538(UiPanel *self, int no, int on);   /* show or hide element no, 2 = both */
 
 __attribute__((section(".text.UiPanel_setMessAndShow")))
@@ -47,14 +46,11 @@ void UiPanel_setMessAndShow(UiPanel *self, int messNo, int on) {
 
 /* Park both damage gives: clear their attack kind and power and deactivate every node. */
 
-
 typedef struct DamagePairObj {
     char unk000[0x66C];
     cDamageGive *unitA;                 /* 0x66C */
     cDamageGive *unitB;                 /* 0x670 */
 } DamagePairObj;
-
-
 
 __attribute__((section(".text.DamagePairObj_clearHits")))
 void DamagePairObj_clearHits(DamagePairObj *self) {
@@ -67,7 +63,6 @@ void DamagePairObj_clearHits(DamagePairObj *self) {
 }
 
 /* cDvd: give all 32 jobs back, then reset the running job, the id counter and the queue length. */
-
 
 __attribute__((section(".text.cDvd_init")))
 void cDvd_init(cDvd *self) {
@@ -86,15 +81,13 @@ void cDvd_init(cDvd *self) {
 #define EM_NO_WEAPON_HOLDER  0x211      /* emNo of the enemy that holds the weapons */
 #define EM_WEAPON_NUM        8
 
-/* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
+/* The enemy record: the number at 0x564 and the held weapons at 0x710. */
 typedef struct EmWeaponHolder {
     char unk000[0x564];
     int emNo;                           /* 0x564 */
     char unk568[0x1A8];
-    int weapon[EM_WEAPON_NUM];          /* 0x710 weapon handles, 0 = empty slot */
+    cOmWeapon *weapon[EM_WEAPON_NUM];   /* 0x710 held weapons, 0 = empty slot */
 } EmWeaponHolder;
-
-
 
 __attribute__((section(".text.cEm_breakHeldWeapons")))
 void cEm_breakHeldWeapons(EmWeaponHolder *self) {

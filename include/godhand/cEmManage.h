@@ -184,6 +184,10 @@ void cEmManage_setBigHitEff(cEmManage *self);
 void cEmManage_SetBigHitEffWait(cEmManage *self, int wait);
 int cEmManage_CkBigHitEffWait(cEmManage *self);
 int func_00292F18(cEmManage *self);
+/* When pos is 1.8 to 5 units from the player in the ground plane, sets
+ * turnBehind (more than 135 degrees off the player's heading) or turnPlus or
+ * turnMinus (more than 45 degrees to that side); otherwise it sets nothing. */
+void func_00292F70(cEmManage *self, cVec *pos);
 void cEmManage_SetSpeedRate(cEmManage *self, float rate);
 float cEmManage_GetSpeedRate(cEmManage *self);
 int cEmManage_getNextNo(cEmManage *self);

@@ -3,11 +3,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cRecordIndex.h"
 #include "godhand/cMessage.h"
-
-struct cOmWeapon;
+#include "godhand/cOmWeapon.h"
 
 extern int cOmWeapon_SetDamage(struct cOmWeapon *self, int dt);
-extern void cOmWeapon_SetBreak(void *weapon);
 extern void func_002B2400(cMessageWin *win);
 extern void BufHolder_deletingDtor(void *entry, int mode);
 extern void __builtin_delete(void *p);

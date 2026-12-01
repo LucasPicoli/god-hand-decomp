@@ -269,6 +269,9 @@ void func_001FD988(cDamageUnit *self, int kind);
 /* Turns every node of the unit on or off. */
 void cDamageUnit_SetDamageCollActive(cDamageUnit *self, int active);
 
+/* Sets the radius of collision node id. */
+void cDamageUnit_SetDamageCollRadius(cDamageUnit *self, int id, float radius);
+
 /* The three volume adders. Each takes a new node from the unit's vtable,
  * attaches it to mtx at ofs and links it at the end of nodes. They return
  * the node's id, or -1 when the unit has no type, no node is free or the
