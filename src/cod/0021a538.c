@@ -125,9 +125,9 @@ void func_0021A538(void *arg0) {
     s32 temp_v1_101;
     s32 temp_v1_104;
     s32 temp_v1_13;
-    s32 temp_v1_15;
+    u32 temp_v1_15;
     s32 temp_v1_19;
-    s32 temp_v1_27;
+    u32 temp_v1_27;
     s32 temp_v1_32;
     s32 temp_v1_35;
     s32 temp_v1_48;
