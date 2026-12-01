@@ -215,6 +215,11 @@ int cCollisionSolidManage_pushBoxBox(cCollisionSolidManage *self, cCollisionSoli
 
 /* Nonzero when the bounds amin..amax and bmin..bmax overlap; self isn't read. */
 int func_00135250(cCollisionSolidManage *self, float *amin, float *amax, float *bmin, float *bmax);
+/* Closest point on triangle a, b, c to center, written to *out (assembly). */
+void func_00135348(cVec *out, cVec *center, cVec *a, cVec *b, cVec *c);
+/* Nonzero when the sphere at center with radius touches triangle a, b, c; on a
+ * hit, copies the closest point on the triangle into hit if hit is non-null. */
+int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *hit);
 /* Nonzero when sphere a of unit ua touches sphere b of unit ub (assembly). */
 int func_00134CB0(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cCollisionSolidObj *a,
                   cCollisionSolidManageUnit *ub, cCollisionSolidObj *b);
