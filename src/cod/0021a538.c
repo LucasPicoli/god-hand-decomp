@@ -1304,6 +1304,7 @@ block_172:
                         var_s1 = (*(s32 *)((u8 *)(base) + 0x253C)) + base;
                     }
                 }
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                 break;
             case 1:                             /* switch 11 */
                 sp[1] = (*(s32 *)((u8 *)(arg0) + 0x734));
@@ -1322,6 +1323,7 @@ block_172:
                         var_s1 = (*(s32 *)((u8 *)(base) + 0x2548)) + base;
                     }
                 }
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                 break;
             case 2:                             /* switch 11 */
                 StoreMotionParams_2609E0(arg0, 0x14, 0, 0x37, -1, 0);
@@ -1335,6 +1337,7 @@ block_172:
                         var_s1 = (*(s32 *)((u8 *)(base) + 0x2578)) + base;
                     }
                 }
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                 break;
             case 3:                             /* switch 11 */
                 StoreMotionParams_2609E0(arg0, 0x14, 0, 0x37, -1, 0);
@@ -1348,9 +1351,9 @@ block_172:
                         var_s1 = (*(s32 *)((u8 *)(base) + 0x256C)) + base;
                     }
                 }
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                 break;
             }
-            (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
             if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(temp_fp) != 0) {
                 if (irand() & 1) {
                     StoreMotionParamsBoth_2609A8(arg0, 5, 3, 0x37, -1, 0);
