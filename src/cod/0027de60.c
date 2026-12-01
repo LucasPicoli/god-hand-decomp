@@ -6,7 +6,6 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 
-extern void func_0028EBF0(char *a0, void *a1, int a2);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
@@ -33,7 +32,7 @@ int func_0027DE60(char *a0)
     if (func_0027E638(s1) == 0) {
         return 0;
     }
-    func_0028EBF0(s1, buf, 0);
+    func_0028EBF0(s1, (struct SET_EM_DATA *)buf, 0);
     func_0027EDC8(s1);
     v0 = *(int *)((char *)s1 + 0x304);
     s1->mode = 0;

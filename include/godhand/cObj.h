@@ -22,6 +22,9 @@
 #define COBJ_GROUP_4        0x10000000  /* ids 0x500..0x5FF */
 #define COBJ_GROUP_5        0x00800000  /* ids 0x600..0x6FF */
 
+/* cObj.actorId (0x2FE) of the player. */
+#define ACTOR_PLAYER        0x100
+
 /* Bits of cModel.objFlags (0x250) that cObj itself sets. */
 #define COBJ_F_SUSPEND      0x8000      /* the actor is suspended */
 #define COBJ_F_PACK_LOADED  0x2000000   /* the factory loaded the pack itself instead of finding it cached */

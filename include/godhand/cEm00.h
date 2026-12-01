@@ -25,6 +25,10 @@
 #include "godhand/cGameObj.h"
 
 struct cOmWeapon;
+struct cDamageTake;
+
+#define EM_NO_WEAPON_HOLDER  0x211    /* emNo of the enemy that holds heldWeapon[] */
+#define EM_WEAPON_NUM        8
 
 /* The address of a record in the resource blob. The blob starts with a
  * table of offsets from its own start; res is the blob's address as an int
@@ -215,7 +219,9 @@ typedef struct cEm00 {
     unsigned short entryNo;                 /* 0x640 the room table's number for it */
     char unk642[0x6];
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
-    char unk649[0x2F];
+    char unk649[0x27];
+    struct cDamageTake *damageTake;         /* 0x670 the take record the enemy's hits arrive in */
+    char unk674[0x4];
     void *unk678;                           /* 0x678 link record of the enemy it works with, its 0x34 field is the target object */
     char unk67C[0x18];
     struct pl00 *catchPl;                   /* 0x694 the player this enemy has caught */
@@ -237,7 +243,7 @@ typedef struct cEm00 {
     struct cOmWeapon *weapon375;            /* 0x704 weapon of kind 0x375, 0x377 or 0x378 (func_0026AB20) */
     int fx6;                                /* 0x708 object address: Obj1D00_ClearState_7 (0023afd8.c and others), Obj1D00_SetState_7_16 (00138240.c) */
     int unk70C;                             /* 0x70C attached object, updated with func_001C2378 */
-    char unk710[0x20];
+    struct cOmWeapon *heldWeapon[EM_WEAPON_NUM]; /* 0x710 enemy 0x211's weapons, 0 = empty slot */
     int unk730;                             /* 0x730 effect handle, released when moveFlags bit 0 is set */
     struct cOmWeapon *weapon369;            /* 0x734 weapon of kind 0x369 (func_0026AB20) */
     void *gotoEffect;                       /* 0x738 effect a goto drops (func_001D0408) */
@@ -471,7 +477,11 @@ long func_0020CAC8(void *a0, int a1);
 /* 1 after restoring hp from counterVital and starting func_00274238's kind 1,
  * else 0. */
 int func_0020D140(void *a0);
+/* Enemy 0x278: sets unk1728 to 1800 and, if no enemy 0x20F is listed, spawns another of its actor. */
+void func_00260438(cEm00 *self);
 int func_00268068(cEm00 *self, int force);
+/* 1 when the enemy can reach the player (alive, catchable, inside its box, line clear); it then flashes for 30 frames and stops being solid. */
+int func_00270DB0(cEm00 *self);
 /* Release the weapon in unk6EC: break it for enemy 0x279, drop it otherwise. */
 void ReleaseField6ECByTag564_26B1E8(void *a0);
 /* Nonzero for enemy 0x211 with emFlags2 bit 0x20 set. */

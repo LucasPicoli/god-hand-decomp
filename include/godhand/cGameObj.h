@@ -20,6 +20,8 @@
 
 #include "godhand/cObjBase.h"
 
+struct SET_EM_DATA;
+
 /* Bits of cGameObj.scrFlags (0x5A0). */
 #define GAMEOBJ_SCR_CLIP     0x01       /* cut off by the screen frustum */
 #define GAMEOBJ_SCR_BEHIND   0x02       /* behind the camera */
@@ -215,7 +217,6 @@ static __inline__ unsigned char cGameObjSortEnt_less(const cGameObjSortEnt *a, c
     return a->key < b->key;
 }
 
-
 extern void func_002831C8(struct cGameObj *self, unsigned int kind, unsigned char arg);
 /* See-through fade: while self stands between the camera and the player, draw it see-through. ref is the
  * point to test, self's position when 0. */
@@ -223,7 +224,8 @@ void func_002A87E8(struct cGameObj *self, cVec *ref);
 
 #define FX_KIND_NONE 0x4E2
 
-/* 1 when kind names a valid effect slot (not FX_KIND_NONE). */
+/* 1 when kind names a valid effect slot (not FX_KIND_NONE). Load-bearing: its 3 callers in 0021fd50.c
+ * get retail's xori 0x4E2 + beqz (0x221720, 0x222424, 0x222B68); a plain != gives li 1250 + beq, 6 words off. */
 static __inline__ int fxKind_isSet(int kind)
 {
     return kind != FX_KIND_NONE;
@@ -287,6 +289,13 @@ void SetBytes2F4Mode7_283270(char *a0, char a1);
 void SetBytes2F4Mode8_283288(char *a0, char a1);
 /* Phase 0xC at step 2 when a1 is 1, else step 0. */
 void func_00283378(int a0, unsigned char a1);
+/* Put a newly entered enemy at data's position (also its home position posA)
+ * and heading, keep parent at 0x628, set unk531 to 3, clear its state fields,
+ * set the floats at 0x630, 0x644 and 0x3A8 to 1.0, restart its HUD bar
+ * animation (the record picked by actor id 0x2A0 to 0x2FF), set texFlags bit
+ * 0x08000000 and give it the default effect handle (effNo -1, effArg 2).
+ * Returns 1. */
+int func_0028EBF0(struct cGameObj *self, struct SET_EM_DATA *data, void *parent);
 /* Kill the effects of self's sequence data and the one in effNo; effNo goes
  * back to -1 and effArg to 2. */
 void func_002A8718(struct cGameObj *self);

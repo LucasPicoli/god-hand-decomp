@@ -4,12 +4,12 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-
 extern void func_002799B8(char *a0);
 
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
@@ -18,7 +18,7 @@ extern void cParts_setRotationOrder(void *a0, int a1);
 struct sph { int a; float b; int c; float d; };
 
 __attribute__((section(".text.func_00278110")))
-int func_00278110(char *a0, char *a1, void *a2)
+int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
 {
     char buf[0x20];
     cGameObj *s1 = a0;
@@ -28,7 +28,7 @@ int func_00278110(char *a0, char *a1, void *a2)
     struct sph *q;
     char *p;
 
-    s1->emNo = *(int *)(a1 + 0x28);
+    s1->emNo = a1->seBank; /* 0x28 holds the emNo; renaming seBank is its own change */
     if (func_00279938(s1) == 0) {
         return 0;
     }
