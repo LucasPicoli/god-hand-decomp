@@ -265,3 +265,9 @@ def test_main_returns_1_on_broken_file(lint, tmp_path):
 
 def test_main_skips_when_file_missing(lint, tmp_path):
     assert lint.main([str(tmp_path / "nope.json")]) == 77
+
+
+def test_part_manifest_drift(lint):
+    report = {"units": [{"name": "asm/cod/000000.part1"}, {"name": "src/cod/0033f5b8"}]}
+    assert lint.lint_part_manifest(report, {"asm/cod/000000.part1": []}) == []
+    assert lint.lint_part_manifest(report, {"asm/cod/000000.part2": []})

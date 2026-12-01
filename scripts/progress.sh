@@ -71,6 +71,9 @@ PY
     # Score the progress categories per function (library vs engine).
     python3 "$ROOT/scripts/report_categories.py" >/dev/null \
         || { echo "report_categories failed" >&2; exit 1; }
+    # decomp.dev labels each asm part unit from this manifest; carves renumber the parts.
+    python3 "$ROOT/scripts/gen_part_funcs.py" >/dev/null \
+        || { echo "gen_part_funcs failed" >&2; exit 1; }
     # The lint also runs in CI; run it here so a bad report is never committed.
     python3 "$ROOT/scripts/checks/report_lint.py" "$REPORT" >&2 \
         || { echo "report_lint failed" >&2; exit 1; }
