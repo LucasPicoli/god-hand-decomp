@@ -136,7 +136,6 @@ void func_0021A538(void *arg0) {
     s32 var_s0;
     s32 var_s6;
     s32 var_v0_18;
-    s32 var_v0_24;
     s32 var_v0_5;
     s32 var_v1;
     s32 var_v1_2;
@@ -3111,7 +3110,6 @@ block_414:
         (*(s32 *)((u8 *)(arg0) + 0x5F0)) = (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x5F0)) * var_f20);
         func_002A8578(arg0, var_s3, var_s1, 0xA, 0.0f, temp_v0_2, 0);
         temp_v1_102 = (*(s32 *)((u8 *)(arg0) + 0x304));
-        var_v0_24 = var_s6 ^ 0x4E2;
         if (var_s3 == ((*(s32 *)((u8 *)(temp_v1_102) + 0x2218)) + temp_v1_102)) {
             if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                 switch ((*(s32 *)((u8 *)(arg0) + 0x564))) {
@@ -3150,9 +3148,8 @@ block_414:
                     break;
                 }
             }
-            var_v0_24 = var_s6 ^ 0x4E2;
         }
-        if (var_v0_24 != 0) {
+        if ((var_s6 ^ 0x4E2) != 0) {
             InitRenderStruct_2A8608(arg0, var_s6, var_s5, 0, sp[0], sp[1]);
         }
         (*(f32 *)((u8 *)(arg0) + 0x600)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x104));
