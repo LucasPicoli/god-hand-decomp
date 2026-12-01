@@ -124,8 +124,9 @@ int func_00123938(void *a0, int a1);
 /* Pick the enemy the player (a0) catches; returns 1 and sets unk648 when one
  * is found. */
 int func_00124540(void *a0, int a1);
-/* 1 when one of the five slots at 0x5B0 of the player (a0) is in a busy
- * motion, else 0. */
+/* Scan the five slots at 0x5B0 of the player (a0). With a1 set, 1 when any
+ * slot holds an object. Otherwise 0 at the first slot in motion 0x2A2 or
+ * 0x2A5, 1 at the first slot in a busy motion, else 0. */
 int func_0010B2E8(void *a0, int a1);
 
 #endif

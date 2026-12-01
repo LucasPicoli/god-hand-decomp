@@ -5,8 +5,8 @@
 #define REL_WORD(p)  ((p)[0] | (p)[1] << 8 | (p)[2] << 16 | (p)[3] << 24)
 
 /* Relocate a loaded table by base: move its pointers, resolve its entries,
- * apply the packed local relocations and the symbol relocations, then link
- * it at the end of the table list. Returns 0, or the step that failed. */
+ * apply the packed local relocations and the symbol relocations, add base to
+ * each nonzero word of ptrs, then link it at the end of the table list. Returns 0, or the step that failed. */
 __attribute__((section(".text.func_00394828")))
 int func_00394828(RegTbl *tbl, int base)
 {

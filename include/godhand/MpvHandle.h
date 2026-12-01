@@ -130,7 +130,7 @@ extern int MPV_CheckDelim(unsigned char *b);
 extern unsigned int MPV_GoNextDelimSj(SjObj *sj);
 
 /* macroblock_address_increment codes, (code << 8) | length, read by the
- * empty P-picture checks (func_00369478, MPV_IsEmptyPpic). */
+ * empty B- and P-picture checks (MPV_IsEmptyBpic, MPV_IsEmptyPpic). */
 extern short D_0045A378[];
 
 /* The header decoder. */

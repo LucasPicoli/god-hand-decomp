@@ -66,7 +66,12 @@
             cur <<= (n); \
         }
 
-/* Returns 1 if an MPEG-1 P-picture bitstream contains an empty P-slice followed by a valid terminating delimiter. */
+/* Returns 1 if an MPEG-1 P-picture bitstream contains an empty P-slice followed
+ * by a valid terminating delimiter. The delimiter walk: a picture start code
+ * continues only when that picture's coding type is 3 (B), else 0; a sequence
+ * header continues; a sequence end returns 1 when its 4 bytes lie in the
+ * buffer; a GOP header returns 1 only with closed_gop set (byte 7, bit 0x40)
+ * and within the buffer. */
 __attribute__((section(".text.MPV_IsEmptyPpic")))
 int MPV_IsEmptyPpic(char *buf, int bufLen, int mbWidth)
 {

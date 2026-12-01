@@ -56,7 +56,8 @@ extern void *DTR_Create(RnaSj *sj, StmObj *obj, StmEnt *ent);
 extern void DTR_Destroy(void *dtr);
 
 /* Allocates and initializes a PS2RNA channel handle, binding per-channel stream
- * entries, URPC voice ID, and DTR transfer handles, rolling back on failure. */
+ * entries, URPC voice ID, and DTR transfer handles, rolling back on failure.
+ * The rollback sends URPC command 9 for urpcId once per channel, as retail does. */
 __attribute__((section(".text.func_00337DE0")))
 RnaObj *func_00337DE0(RnaSj **sj, int nch)
 {

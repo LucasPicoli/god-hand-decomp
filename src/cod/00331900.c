@@ -8,7 +8,9 @@ extern long long func_00331DB8(int fd, long long pos, int whence);
 extern long long func_00331FA8(int fd, void *buf, int size);
 extern int func_00331E70(int fd, int mode, int *res);
 
-/* Step the SRD host read state machine: cancel, seek and read, then poll for completion. */
+/* Step the SRD host read state machine: cancel, seek and read, then poll for
+ * completion. A failed seek still issues the read, and the read's result then
+ * overwrites state. */
 __attribute__((section(".text.srd_exec_hst")))
 void srd_exec_hst(IopReq *hst)
 {
@@ -22,6 +24,7 @@ void srd_exec_hst(IopReq *hst)
             srd_wait_hst(hst);
             hst->state = SRD_STAT_IDLE;
             D_003D846C++;
+            /* falls through */
         case SRD_STAT_REQ:
         case SRD_STAT_DONE:
         case SRD_STAT_ERR:

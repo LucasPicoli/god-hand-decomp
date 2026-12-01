@@ -50,7 +50,7 @@
         cur <<= (n); \
     }
 
-/* Parses an MPEG system header into obj->sysHdr, collects P-STD buffer entries, and invokes obj->cb if registered. */
+/* Parses an MPEG system header into obj->sysHd, collects P-STD buffer entries, and invokes obj->sysHdCb if registered. */
 __attribute__((section(".text.mpsdec_DecSysHd")))
 void mpsdec_DecSysHd(MpsDec *obj, unsigned char *buf, int *outLen)
 {

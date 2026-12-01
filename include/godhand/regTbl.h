@@ -11,13 +11,13 @@ typedef struct RegEnt {
     int name;                   /* 0x00 */
     int value;                  /* 0x04 */
     unsigned short id;          /* 0x08 */
-    unsigned char kind;         /* 0x0A 1..4 */
+    unsigned char kind;         /* 0x0A 0..4 */
     unsigned char active;       /* 0x0B */
 } RegEnt;
 
-/* One relocation record in the table's relocation stream. */
+/* One symbol relocation record; handleA points at handleB of them. */
 typedef struct RegReloc {
-    int where;                  /* 0x00 */
+    int where;                  /* 0x00 an address; int keeps base + where in retail's operand order */
     unsigned int info;          /* 0x04 */
     int addend;                 /* 0x08 */
 } RegReloc;

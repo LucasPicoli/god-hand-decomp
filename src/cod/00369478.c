@@ -66,9 +66,10 @@
             cur <<= (n); \
         }
 
-/* Checks whether an MPEG-1 P-picture slice contains only skipped macroblocks across mbWidth. */
-__attribute__((section(".text.func_00369478")))
-int func_00369478(char *buf, int bufLen, int mbWidth)
+/* Returns 1 when the slice's only coded macroblock is a forward-only or
+ * backward-only B macroblock with zero vectors at the end of the row. */
+__attribute__((section(".text.MPV_IsEmptyBpic")))
+int MPV_IsEmptyBpic(char *buf, int bufLen, int mbWidth)
 {
     char *ptr;
     int bitpos;

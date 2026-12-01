@@ -4,12 +4,13 @@
 
 typedef struct TriFrame {
     cVec near;                  /* 0x00 */
-    cVec mid;                   /* 0x10 */
+    cVec centroid;              /* 0x10 */
     cVec sum;                   /* 0x20 */
     cVec ret;                   /* 0x30 */
     cVec tmp;                   /* 0x40 */
 } TriFrame;
 
+/* Argument order sets the c.lt.s operand order (maxf(db, da) at 0x00135C48). */
 static __inline__ float maxf(float a, float b)
 {
     return a < b ? b : a;
@@ -22,7 +23,7 @@ static __inline__ float maxf(float a, float b)
 __attribute__((section(".text.SphereTriangle")))
 int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *hit)
 {
-    TriFrame f __attribute__((aligned(16)));
+    TriFrame f __attribute__((aligned(16))); /* sqc2 writes f; no byte effect */
     cVec *tmp;
     float da;
     float db;
@@ -44,15 +45,15 @@ int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *
 
     VU0_LQC2_SQC2_MEM(4, &f.tmp, &f.sum);
     VU0_VSCALE_XYZ_MEM(&f.tmp, 0, 0.333333343f);
-    VU0_LQC2_SQC2_MEM(4, &f.mid, tmp);
+    VU0_LQC2_SQC2_MEM(4, &f.centroid, tmp);
 
-    da = cVec_distSq(&f.mid, a);
-    db = cVec_distSq(&f.mid, b);
-    dc = cVec_distSq(&f.mid, c);
+    da = cVec_distSq(&f.centroid, a);
+    db = cVec_distSq(&f.centroid, b);
+    dc = cVec_distSq(&f.centroid, c);
     m = maxf(db, da);
     m = maxf(m, dc);
     rr = radius * radius;
-    if (m + rr < cVec_distSq(center, &f.mid)) {
+    if (m + rr < cVec_distSq(center, &f.centroid)) {
         return 0;
     }
     func_00135348(&f.near, center, a, b, c);
