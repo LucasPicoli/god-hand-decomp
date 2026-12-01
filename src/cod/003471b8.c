@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 extern void SetField_1_35FC58(int, int);
-extern void SFTRN_CallTrSetup(int, int);
+extern int SFTRN_CallTrSetup(int, int);
 
 __attribute__((section(".text.MWSFSFX_SetCompoMode")))
 void MWSFSFX_SetCompoMode(int a0, int a1) {
@@ -10,8 +10,8 @@ void MWSFSFX_SetCompoMode(int a0, int a1) {
 }
 
 __attribute__((section(".text.sfply_TrDestroy")))
-void sfply_TrDestroy(int a0) {
+int sfply_TrDestroy(int a0) {
     *(int *)(a0 + 0x48) = 0;
     *(int *)(a0 + 0x4C) = 0;
-    SFTRN_CallTrSetup(a0, 4);
+    return SFTRN_CallTrSetup(a0, 4);
 }

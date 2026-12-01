@@ -16,11 +16,46 @@ typedef struct AixHdr {
     int fC;                     /* 0x0C */
 } AixHdr;
 
+/* One output track of an AIX file. */
+typedef struct AixTrack {
+    unsigned char f00;          /* 0x00 */
+    char pad01[3];
+    int f04;                    /* 0x04 */
+    char pad08[8];
+} AixTrack;
+
+/* One phrase entry of an AIX file. */
+typedef struct AixPhrase {
+    int f00;
+    int f04;
+    int f08;
+    int f0C;
+} AixPhrase;
+
+/* One loop entry of an AIX file. */
+typedef struct AixLoop {
+    short f00;
+    short f02;
+    short f04;
+    short f06;
+} AixLoop;
+
+/* The parsed 'AIXF' header (func_0032F580; func_0032F938 clears all 0x18B8 bytes). */
 typedef struct AixInfo {
-    char unk00[0x0C];
-    char nOut;                  /* 0x0C */
-    char unk0D[0x10 - 0x0D];
+    unsigned char f00;          /* 0x0000 */
+    unsigned char f01;          /* 0x0001 */
+    char pad02[2];
+    int f04;                    /* 0x0004 */
+    float f08;                  /* 0x0008 */
+    signed char nOut;           /* 0x000C output tracks */
+    char pad0D[3];
+    AixTrack tracks[32];        /* 0x0010 */
+    int nPhrases;               /* 0x0210 */
+    AixPhrase phrases[360];     /* 0x0214 */
+    int nLoop;                  /* 0x1894 */
+    AixLoop loops[4];           /* 0x1898 */
 } AixInfo;
+typedef char AixInfo_size_check[(sizeof(AixInfo) == 0x18B8) ? 1 : -1];
 
 typedef struct AixDmx {
     char unk00;
@@ -35,7 +70,6 @@ typedef struct AixDmx {
     SjObj *out[4];              /* 0x20 */
     char unk30[0xA0 - 0x30];
     AixInfo info;               /* 0xA0 */
-    char unkB0[0x1958 - 0xB0];
     int noHdr;                  /* 0x1958 */
     void (*hdrCb)(void *arg, AixInfo *info);    /* 0x195C */
     void *hdrCbArg;             /* 0x1960 */
