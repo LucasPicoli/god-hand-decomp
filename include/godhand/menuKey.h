@@ -13,6 +13,8 @@
 #define MENU_KEY_LEFT       0x0004000008000000L
 #define MENU_KEY_RIGHT      0x0008000004000000L
 #define MENU_KEY_LEFTRIGHT  (MENU_KEY_LEFT | MENU_KEY_RIGHT)
+/* LEFT and RIGHT plus one more source each (bits 46 and 47); the poker double-up choice moves on these. */
+#define MENU_KEY_LEFTRIGHT_ALL 0x000CC0000C000000L
 #define MENU_KEY_OK         0x10000000L
 #define MENU_KEY_BACK       0x20000000L
 #define MENU_KEY_CLOSE      0x200000L

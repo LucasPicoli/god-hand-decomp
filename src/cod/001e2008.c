@@ -13,7 +13,6 @@ extern void func_001E8E48(void *a0, void *a1);
 extern int cSnd_SeCall(void *a0, int a1, short a2, int a3, int a4, int a5);
 extern void cSnd_SeStop(void *a0, int a1);
 extern void Slot2_setMarkLayersAt464(Slot1 *a0, int a1, int a2);
-extern void cSnd_BgmEventStart(void *a0, int a1, int a2, int a3);
 extern void Slot2_setMarkLayersAt46C(Slot1 *a0, int a1, int a2);
 extern void func_001E7470(int a0, int a1, int a2);
 

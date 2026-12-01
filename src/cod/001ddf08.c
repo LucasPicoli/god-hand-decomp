@@ -6,6 +6,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cOmBase.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/rand.h"
 
 extern unsigned short D_00747A50;
 extern cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
@@ -20,7 +21,6 @@ extern void cSndSeVoice_Stop(cSndSeVoice *voice);
 extern void cSndBgmNode_FadeOut(cSndBgmNode *node, float time);
 extern void cSndBgmNode_SetFlagsFadeOut(cSndBgmNode *node, int flags, float time);
 extern void func_002CB070(cSnd *self);
-extern float frand(float lo, float hi);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
 extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
 extern void CustomIDWork_SetOffsetPosX(CustomIDWork *work, int x);

@@ -3,7 +3,7 @@
  * DogRace runs five racing dogs. Each dog is a 0x40-byte DogRaceDog that
  * holds the spawned object, its stat record (copied from a table row) and
  * the rolled race values. The scene state machine and its UI sit behind
- * the dogs: a cIDWork at 0x210 and two sub-objects after it.
+ * the dogs: the result screen at 0x210 and two more displays after it.
  *
  * Offsets are exact: every body that uses this header builds byte-identical
  * to retail. Fields nobody has named stay as unkNN padding.
@@ -11,9 +11,16 @@
 #ifndef GODHAND_DOGRACE_H
 #define GODHAND_DOGRACE_H
 
+#include "godhand/cIDBase.h"
+#include "godhand/CustomIDWork.h"
+#include "godhand/cVecType.h"
+
 #define DOGRACE_DOG_NUM     5
 #define DOGRACE_ODDS_BASE   0x3E8   /* payout base, 0x7D0 after the game was cleared */
 #define DOGRACE_ODDS_CLEAR  0x7D0
+
+struct cOm71;
+struct cCamera;
 
 /* A dog's stat record, one row of the 0x24-byte table entry it spawns from. */
 typedef struct DogRaceStats {
@@ -29,7 +36,7 @@ typedef struct DogRaceStats {
 } DogRaceStats;                 /* 0x24 */
 
 typedef struct DogRaceDog {
-    void *obj;                  /* 0x00 spawned object, 0 if the spawn failed */
+    struct cOm71 *obj;          /* 0x00 spawned object, 0 if the spawn failed */
     unsigned char no;           /* 0x04 index of the dog */
     char pad05[3];
     DogRaceStats stats;         /* 0x08 */
@@ -40,27 +47,119 @@ typedef struct DogRaceDog {
     float speedRate;            /* 0x3C */
 } DogRaceDog;                   /* 0x40 */
 
+#define DOGRACE_UI_ELEM_NUM     6
+#define DOGRACE_LIST_ELEM_NUM   0x1D
+#define DOGRACE_RESULT_ELEM_NUM 0x2D
+
+/* The three displays behind the dogs: a cIDBase at 0x10 and the CustomIDWork
+ * elements it animates from 0x60. */
+
+/* The race's start panel at 0x1840. */
+typedef struct DogRaceUi {
+    char unk000[0x10];
+    cIDBaseObj id;                      /* 0x010 the elements' display */
+    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
+    CustomIDWork elem[DOGRACE_UI_ELEM_NUM]; /* 0x060 */
+    char unk348[0x350 - 0x348];
+} DogRaceUi;                            /* 0x350 */
+
+typedef char DogRaceUi_size_check[sizeof(DogRaceUi) == 0x350 ? 1 : -1];
+
+/* The race's list screen at 0x1B90. */
+typedef struct DogRaceList {
+    char unk000[0x10];
+    cIDBaseObj id;                      /* 0x010 the elements' display */
+    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
+    CustomIDWork elem[DOGRACE_LIST_ELEM_NUM]; /* 0x060 */
+    char unkE6C[0xE7C - 0xE6C];
+} DogRaceList;                          /* 0xE7C */
+
+typedef char DogRaceList_size_check[sizeof(DogRaceList) == 0xE7C ? 1 : -1];
+
+/* The race's result screen at 0x210. */
+typedef struct DogRaceResult {
+    char unk000[0x10];
+    cIDBaseObj id;                      /* 0x010 the elements' display */
+    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
+    CustomIDWork elem[DOGRACE_RESULT_ELEM_NUM]; /* 0x060 */
+    int count;                          /* 0x162C the number CustomID_setArrowDisp shows, capped at its limit */
+} DogRaceResult;                        /* 0x1630 */
+
+typedef char DogRaceResult_size_check[sizeof(DogRaceResult) == 0x1630 ? 1 : -1];
+
 typedef struct DogRace {
     char unk00[4];
-    int unk04;                  /* 0x004 */
-    int unk08;                  /* 0x008 */
+    int step;                   /* 0x004 index into the race's step table */
+    int phase;                  /* 0x008 position inside the current step */
     int unk0C;                  /* 0x00C */
-    char unk10[0x44];
+    int timer;                  /* 0x010 frames to wait before the payout starts */
+    char unk14[0x54 - 0x14];
     int unk54;                  /* 0x054 */
-    char unk58[4];
+    int payoutSteps;            /* 0x058 10-gold steps of the payout still to add */
     DogRaceDog dog[DOGRACE_DOG_NUM];    /* 0x05C */
-    int rank[DOGRACE_DOG_NUM];  /* 0x19C */
+    DogRaceDog *rank[DOGRACE_DOG_NUM];  /* 0x19C finishing order, winner first */
     char unk1B0[4];
-    int unk1B4;                 /* 0x1B4 */
-    int unk1B8;                 /* 0x1B8 */
+    int sel;                    /* 0x1B4 the dog the cursor is on, 0..4 */
+    int bet;                    /* 0x1B8 gold staked */
     int odds;                   /* 0x1BC */
-    char unk1C0[4];
+    int payout;                 /* 0x1C0 gold won, counted down as it is paid */
     int scroll[15];             /* 0x1C4 scroll layer ids, set by DogRace_Initialize */
-    char unk200[0x10];
-    char idWork[0x1630];        /* 0x210 cIDWork */
-    char ui1[0x350];            /* 0x1840 */
-    char ui2[0xE7C];            /* 0x1B90 */
-    int fileData;               /* 0x2A0C loaded data file */
+    struct cCamera *cam;        /* 0x200 the sub-screen camera func_001EB718 sets up */
+    char unk204[0xC];
+    DogRaceResult result;       /* 0x210 */
+    DogRaceUi ui1;              /* 0x1840 */
+    DogRaceList ui2;            /* 0x1B90 */
+    void *fileData;             /* 0x2A0C loaded data file, a heap block */
 } DogRace;
+
+/* Spawn dog n from a copy of stats: create its object, colour it and roll its speed and power; 0 if the object could not be made. */
+int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats);
+/* Roll the five dogs, rank them, load the race data and set up the screens and camera. */
+void DogRace_Load(DogRace *self);
+/* The result step: the picked dog wins or loses, the payout is counted into the gold total, then the race fades back to the menu. */
+void func_001EB030(DogRace *self);
+/* Switch to the sub-screen camera, keep it in self->cam and aim it from eye at target. */
+void func_001EB718(DogRace *self, cVec *eye, cVec *target);
+
+/* DogRaceUi, DogRaceList and DogRaceResult set-up: set up the ID base (set 0x14, entry 2, 1 or 0) and the elements. */
+void InitDogRaceUiIdWorks(DogRaceUi *self);
+void InitDogRaceListIdWorks(DogRaceList *self);
+void InitDogRaceResultIdWorks(DogRaceResult *self);
+
+/* DogRaceList methods; the char * and void * ones are not typed yet. */
+/* Run the elements, then move the ID base. */
+void func_001EDF80(void *a0);
+/* Draw the background quad, then the ID base. */
+void func_001EDFD8(DogRaceList *self);
+/* Set element 0x12's (func_001EE2A8) or element 0x14's (func_001EE2C8) number. */
+void func_001EE2A8(DogRaceList *self, int number);
+void func_001EE2C8(DogRaceList *self, int number);
+/* Show (a1 set) or hide elements 1..0x14 and 0x17..0x1C, then start the colour pulse of element 0x15 (a2 set) or 0x16 and show or hide it. */
+void func_001EE2E8(void *a0, int a1, int a2);
+/* Set element 28's local Y to row a1's (a1 below 5). */
+void func_001EE6C8(char *a0, unsigned short a1);
+/* Start (enabled set) or stop the sideways bob of element 28. */
+void func_001EE730(DogRaceList *self, int enabled);
+/* Set message messNo on elements 12+msgSlot and 23+msgSlot and move element 6+ySlot to row msgSlot's Y (both below 5). */
+void CustomIDWork_setSlotMessAndPosY(char *self, unsigned char msgSlot, unsigned char ySlot, int messNo);
+
+/* DogRaceResult methods; the char * ones are not typed yet. */
+/* Set slot 0..4's two number elements to n / 10 and n % 10 (n capped at 999). */
+void func_001ED050(char *self, unsigned short slot, int n);
+/* Hide every element, then show those of result layout mode (0 or 1). */
+void func_001ED178(char *self, unsigned char mode);
+/* Set element 37's number. */
+void func_001ED490(DogRaceResult *self, int number);
+/* Set message messNo on elements 9+slot and 38+slot (slot below 5). */
+void CustomIDWork_setSlotMessNo(char *self, unsigned short slot, int messNo);
+/* Show min(count, limit) in element 32 and switch the arrows 0x22 and 0x23 by where it stands. */
+void CustomID_setArrowDisp(DogRaceResult *self, int limit);
+/* Store a1 in the result screen's count (0x162C). */
+void SetField_162C_1ED488(char *a0, int a1);
+
+/* With flag set, set bits idx+1 and idx+6 of word 0x54; otherwise, when both of entry idx's
+ * objects in the table at 0x1C4 exist, clear their word 0x104, recalculate their parts and clear
+ * the two bits (idx below 5). */
+void func_001EBF50(char *p, unsigned short idx, void *flag);
 
 #endif

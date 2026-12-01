@@ -6,6 +6,7 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cGameObj.h"
+#include "godhand/scrollLayer.h"
 
 extern int CreateThread(void *param);
 extern void StartThread_3B0BA8(int tid, cTaskWork *self);
@@ -22,7 +23,6 @@ extern void CustomIDWork_SetMoveOffsetPosY(CustomIDWork *self, int from, int to,
 extern void SetCustomIDDispOneOrAll_1DD258(void *self, int sel, int on);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int IsEntryActive_1C2490(int entry);
-extern void displayScrollLayer(int id, int on);
 
 /* The sleep counter at 0xE sits in cTaskWork's unnamed span; the thread parameters start at 0x20. */
 #define TASKWORK_COUNT(self)   (*(unsigned short *)((char *)(self) + 0xE))

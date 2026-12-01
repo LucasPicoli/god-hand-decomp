@@ -4,7 +4,6 @@
 #include "godhand/DispMgr.h"
 #include "godhand/cObjBase.h"
 
-extern void cSnd_BgmEventStart(void *a0, int a1, int a2, int a3);
 extern void Slot2_setMarkLayers(void *a0, int a1, int a2);
 extern void Slot2_selectMark(void *a0, int a1, int a2, int a3);
 extern void UiPanel_setMessAndShow(void *a0, int a1, int a2);

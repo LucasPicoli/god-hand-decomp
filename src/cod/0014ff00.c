@@ -7,6 +7,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/Poker.h"
 
 extern unsigned char D_005864F0[];
 extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
@@ -186,57 +187,57 @@ void func_001D0D90(int a0, int a1)
 }
 
 __attribute__((section(".text.func_001D6DD0")))
-void func_001D6DD0(unsigned char *a0, int a1)
+void func_001D6DD0(BlackJackCard *card, int animate)
 {
-    long v0 = *(unsigned int *)(a0 + 0x4);
+    long v0 = (unsigned int)card->flags;
 
     if (((v0 >> 3) & 1) == 0 && ((v0 >> 4) & 1) == 0) {
-        if (a1 != 0) {
-            *(int *)(a0 + 0x4) |= 0x10;
+        if (animate != 0) {
+            card->flags |= 0x10;
         } else {
-            *(int *)(*(int *)a0 + 0x104) = 0;
-            *(int *)(a0 + 0x4) |= 8;
+            card->obj->heading = 0;
+            card->flags |= 8;
         }
     }
 }
 
 __attribute__((section(".text.func_001D6EC8")))
-void func_001D6EC8(char *a0, int a1) {
+void func_001D6EC8(BlackJackCard *card, int animate) {
     long v;
 
-    v = *(unsigned int *)(a0 + 4);
+    v = (unsigned int)card->flags;
     if (((v >> 3) & 1) == 0) {
         return;
     }
     if (((v >> 4) & 1) == 0) {
-        if (a1 != 0) {
-            *(int *)(a0 + 4) = *(int *)(a0 + 4) | 0x10;
+        if (animate != 0) {
+            card->flags = card->flags | 0x10;
         } else {
-            *(float *)(*(int *)(a0 + 0) + 0x104) = 3.14159265358979f;
-            *(int *)(a0 + 4) = *(int *)(a0 + 4) & ~8;
+            card->obj->heading = 3.14159265358979f;
+            card->flags = card->flags & ~8;
         }
     }
 }
 
 __attribute__((section(".text.func_001DBE18")))
-void func_001DBE18(int a0, int a1)
+void func_001DBE18(Poker *self, BlackJackCard **slot)
 {
-    int list[0x34];
+    BlackJackCard *list[POKER_DECK_NUM];
     int n;
     int i;
-    int p;
-    int q;
-    int *c;
+    BlackJackCard *p;
+    int *q;
+    BlackJackCard **c;
     long v;
-    int r;
+    BlackJackCard *r;
 
     n = 0;
     i = 0;
-    p = a0 + 0x2E64;
-    q = a0 + 0x2E68;
+    p = self->deck;
+    q = &self->deck[0].flags;
     c = list;
-    for (; i < 0x34; i += 2, i -= 1, p += 8, q += 8) {
-        v = *(unsigned int *)q;
+    for (; i < POKER_DECK_NUM; i += 2, i -= 1, p++, q += 2) {
+        v = (unsigned int)*q;
         if ((v & 1) == 0) {
             continue;
         }
@@ -245,9 +246,9 @@ void func_001DBE18(int a0, int a1)
         c++;
     }
     if (n != 0) {
-        r = list[Casino_randRange(a0, 0, n - 1)];
-        *(int *)a1 = r;
-        *(int *)(r + 4) &= ~1;
+        r = list[Casino_randRange(self, 0, n - 1)];
+        *slot = r;
+        r->flags &= ~1;
     }
 }
 

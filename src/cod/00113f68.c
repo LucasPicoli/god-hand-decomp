@@ -4,6 +4,7 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/DogRace.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -33,7 +34,6 @@ extern void cTaskWork_exit(int a0);
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
 extern void cTaskWork_sleep(void *p, int a);
-extern void DogRace_Load(void *p);
 extern void Slot2_dispatchStep(void *p);
 extern void DogRace_Release(void *p);
 extern void cSnd_BgmFlaggedNodeKick(void *p, float f);
@@ -215,7 +215,7 @@ void func_001E9F68(char *p)
     while (!FadeIsEnd(D_00747470)) {
         cTaskWork_sleep(*(void **)(D_003C2F84 + 0x20), 1);
     }
-    DogRace_Load(p);
+    DogRace_Load((DogRace *)p);
     D_00747A80 |= 0x4000000;
     D_00747A80 |= 0x2000000;
     D_00747A80 |= 0x40000000;

@@ -4,8 +4,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/scrollLayer.h"
 
-extern void displayScrollLayer(int id, int on);
 extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 

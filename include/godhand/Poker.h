@@ -11,6 +11,7 @@
 #define GODHAND_POKER_H
 
 #include "godhand/BlackJack.h"   /* BlackJackCard, BlackJackCardObj, BlackJackVtEnt */
+#include "godhand/cVecType.h"
 
 #define POKER_ELEM_NUM   0x4D   /* CustomIDWork elements of the display */
 #define POKER_DECK_NUM   52
@@ -74,6 +75,12 @@ typedef struct PokerStraightTbl10 {
 
 extern PokerStraightTbl10 D_0042B4D0;
 
+/* Card positions, set up by func_001DCEF0: the origin, the deck, the five hand slots and the two-card row. */
+extern cVec D_00568150;
+extern cVec D_00568160;
+extern cVec D_00568170[POKER_HAND_NUM];
+extern cVec D_005681C0[2];
+
 /* The hand as the hand-ranking helpers (0x1DC980..) see it, with the slot flags as an int. */
 #define POKER_HAND_F_MARK   0x4         /* PokerHandSlot.flags: card belongs to the scored group */
 
@@ -93,5 +100,42 @@ typedef struct PokerHandView {
 } PokerHandView;
 
 extern int D_0042B270[POKER_SUIT_NUM];
+
+#define POKER_DEAL_FRAMES 10
+#define POKER_THROW_FRAMES 15          /* frames the thrown-away cards take to leave */
+
+static __inline__ void Poker_placeCard(BlackJackCardObj *obj, cVec *pos)
+{
+    obj->vtbl[14].pfn((char *)obj + obj->vtbl[14].delta, &pos->x);
+}
+
+static __inline__ void Poker_moveCard(Poker *self, int i)
+{
+    float t = (POKER_DEAL_FRAMES - (float)self->unk302C) / POKER_DEAL_FRAMES;
+    float x = t * (D_00568170[i].x - D_00568160.x) + D_00568160.x;
+    float y = t * (D_00568170[i].y - D_00568160.y) + D_00568160.y;
+    self->hand[i]->obj->pos[0] = x;
+    self->hand[i]->obj->pos[1] = y;
+}
+
+static __inline__ unsigned char Poker_tick(int *timer)
+{
+    if (*timer == 0) {
+        return 1;
+    }
+    *timer = *timer - 1;
+    return 0;
+}
+
+/* Set the display's draw mode (cIDBaseObj.mode at 0x56; the definition still takes the table as char *). */
+void SetField_56_1DEBE8(char *a0, int a1);
+/* Put all 52 cards back in the deck face down and empty the hand. */
+void Poker_resetDeck(Poker *self);
+/* Draw a random card still in the deck into *slot and mark it taken. */
+void func_001DBE18(Poker *self, BlackJackCard **slot);
+/* The deal, draw and win stages of the table's state machine. */
+void func_001D8480(Poker *self);
+void func_001D94D0(Poker *self);
+void func_001DAEC0(Poker *self);
 
 #endif

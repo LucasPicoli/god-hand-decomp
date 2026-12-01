@@ -39,7 +39,6 @@ typedef struct SavePointWork {
 extern int D_00747A2C[];
 extern int D_00747A24;
 extern unsigned int D_00747A84;         /* D_007474A0.flags5E4 under its own symbol */
-extern void cSnd_SetBgmState(void *snd, int state);
 
 __attribute__((section(".text.func_002006B8")))
 int func_002006B8(SavePointWork *self)

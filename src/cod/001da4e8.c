@@ -8,7 +8,6 @@ extern void func_001DE258(char *a0, unsigned char a1);
 extern void func_001DE340(char *a0, unsigned char a1);
 extern void CustomIDOwner_setSlideState(void *a0, unsigned char a1);
 extern void PanelWork_setModeB(char *a0, unsigned char a1);
-extern void func_001DEE40(void *a0, int a1);
 
 static inline unsigned char DecCount(int *p)
 {
@@ -55,7 +54,7 @@ void func_001DA4E8(Poker *self)
         Panel_slideSidePanelArrows(ui, 2);
         v = self->payout;
         self->bet = v;
-        func_001DEE40(ui, v);
+        func_001DEE40((PanelObj *)ui, v);
         UiPanel_setSlideMode(ui, 2);
         self->phase = 0;
         self->state = 0xD;

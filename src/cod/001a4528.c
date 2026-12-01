@@ -11,7 +11,6 @@
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *src);
 extern void func_001B76D8(void *self);
-extern void cSnd_SetBgmState(void *snd, int state);
 extern long D_00747640;
 extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
 extern void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *work, int from, int to, int frames);

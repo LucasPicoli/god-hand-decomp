@@ -8,6 +8,7 @@
 #include "godhand/Poker.h"
 #include "godhand/cNowLoading.h"
 #include "godhand/PanelObj.h"
+#include "godhand/scrollLayer.h"
 
 extern void func_002E8038(WaveObj *self, float width);
 extern void WaveObj_fillWaveTable(WaveObj *self, float step);
@@ -19,11 +20,8 @@ extern void cSndBgmNode_FadeIn(cSndBgmNode *node, float time);
 extern void cSndBgmNode_Release(cSndBgmNode *node);
 extern char D_006036A0[];
 extern char D_00603310[];
-extern void displayScrollLayer(int layer, int on);
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void cModel_calcParts(void *self);
-extern void cSnd_BgmEventStart(void *snd, int event, int a2, int a3);
-extern void func_001DEE40(void *p, int a1);
 extern void cIDBase_restartAnim(cNowLoading *self);
 
 /* Copies the wave settings from the parameter block, clamps the entry count
@@ -214,7 +212,7 @@ void Poker_updateResultWait(Poker *self)
         if (Poker_timerDone(self)) {
             char *ui = POKER_UI(self);
             self->bet = 0;
-            func_001DEE40(ui, 0);
+            func_001DEE40((PanelObj *)ui, 0);
             func_001DF528(ui, 1, 3);
             self->phase = 0;
             self->state = POKER_STATE_IDLE;

@@ -1464,6 +1464,7 @@
 !src/cod/002b5d58.c
 !src/cod/001fc278.c
 !src/cod/001e90f8.c
+!src/cod/001e97b0.c
 !src/cod/001dd1a0.c
 !src/cod/002aec88.c
 !src/cod/002cbe18.c
@@ -1490,6 +1491,7 @@
 !src/cod/001e73c0.c
 !src/cod/001e7118.c
 !src/cod/001e9e40.c
+!src/cod/001eb030.c
 !src/cod/001fe428.c
 !src/cod/002908c0.c
 !src/cod/002c9c88.c
@@ -3056,6 +3058,8 @@
 !include/godhand/cWorldLight.h
 !include/godhand/cWorldTime.h
 !include/godhand/DogRace.h
+!include/godhand/cOm71.h
+!include/godhand/scrollLayer.h
 !include/godhand/JukeBox.h
 !include/godhand/Poker.h
 !include/godhand/PanelObj.h
@@ -3298,6 +3302,8 @@
 !src/cod/0018a680.c
 !src/cod/0019b1a8.c
 !src/cod/001d8120.c
+!src/cod/001d8480.c
+!src/cod/001d94d0.c
 !src/cod/00254450.c
 !src/cod/00138240.c
 !src/cod/001678b8.c
@@ -4551,6 +4557,7 @@
 !src/cod/001be498.c
 !src/cod/00159da0.c
 !src/cod/001dab00.c
+!src/cod/001daec0.c
 !src/cod/0026e258.c
 !src/cod/00299de0.c
 !src/cod/0029ac10.c

@@ -5,6 +5,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/globals.h"
+#include "godhand/DogRace.h"
 
 extern cModelNode *cModel_getMeshPtr_14B730(void *self, void *name);
 extern void *SearchData(void *pack, void *name, int which);
@@ -77,25 +78,17 @@ void cMessage_initWinList(MsgMgr *self) {
     self->winOpen = 1;
 }
 
-/* An ID screen with a number element at 0xFE0 and a count at 0x162C. */
-typedef struct IdCountScreen {
-    char unk000[0xFE0];
-    CustomIDWork number;                /* 0xFE0 */
-    char unk105C[0x5D0];
-    int count;                          /* 0x162C */
-} IdCountScreen;
-
 #define ARROW_PREV  0x22
 #define ARROW_NEXT  0x23
 
 /* Show min(count, limit) in the number element and switch the two arrow displays by whether it is empty, at the limit, or in between. */
 __attribute__((section(".text.CustomID_setArrowDisp")))
-void CustomID_setArrowDisp(IdCountScreen *self, int limit) {
+void CustomID_setArrowDisp(DogRaceResult *self, int limit) {
     int n = self->count;
     if (n >= limit) {
         n = limit;
     }
-    CustomIDWork_SetNumber(&self->number, n);
+    CustomIDWork_SetNumber(&self->elem[32], n);
     if (n <= 0) {
         CustomIDWork_setDispAllButEight(self, ARROW_PREV, 1);
         CustomIDWork_setDispAllButEight(self, ARROW_NEXT, 0);
