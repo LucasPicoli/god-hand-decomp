@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/Slot2.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/cRecordIndex.h"
 #include "godhand/cObjBase.h"
 
 extern void func_002D4C20(void *a0, int a1, int a2, int a3);
@@ -16,8 +17,6 @@ extern int cSnd_BgmEvSet(int a0, int a1, int a2);
 extern int cSnd_BgmEvStart(int a0, int a1, int a2, int a3);
 
 /* sn-2.95.3-136 */
-
-
 
 __attribute__((section(".text.func_002D4B08")))
 void func_002D4B08(void *a0, int a1, int a2, int a3, int t0, int t1)
@@ -45,10 +44,6 @@ void func_002D4B08(void *a0, int a1, int a2, int a3, int t0, int t1)
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
 
 /* Slot2 setup: hand the three reels their strips, the prize board its
  * layout and the machine its slot id. Bail out if any argument is missing. */
@@ -81,12 +76,6 @@ void Slot2_Initialize(Slot2 *self, unsigned short id, void *p0, void *p1,
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
 __attribute__((section(".text.func_001851C0")))
 void func_001851C0(void *arg0, unsigned int arg1)
 {
@@ -111,31 +100,26 @@ void func_001851C0(void *arg0, unsigned int arg1)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
 __attribute__((section(".text.func_002C9818")))
-void func_002C9818(char *a0, int a1, int *a2, int a3, unsigned char t0)
+void func_002C9818(cRecordIndex *self, int id, int *num, int mask, unsigned char set)
 {
-    if ((*(int *)(*(int *)a0 + a1 * 0x24 + 0xC) & 1) != 0) {
-        if (cCoreSave_getSkill(&D_00569B70, a1) == -1) {
-            cCoreSave_setSkill(&D_00569B70, a1, 0);
+    if (self->table[id].u.flags & 1) {
+        if (cCoreSave_getSkill(&D_00569B70, id) == -1) {
+            cCoreSave_setSkill(&D_00569B70, id, 0);
         }
     }
-    if (t0 == 1) {
-        if (cCoreSave_getSkill(&D_00569B70, a1) < 0) return;
-        if ((*(int *)(*(int *)a0 + a1 * 0x24 + 0xC) & a3) == 0) return;
+    if (set == 1) {
+        if (cCoreSave_getSkill(&D_00569B70, id) < 0) return;
+        if ((self->table[id].u.flags & mask) == 0) return;
     } else {
-        if (cCoreSave_getSkill(&D_00569B70, a1) < 0) return;
-        if ((*(int *)(*(int *)a0 + a1 * 0x24 + 0xC) & a3) != 0) return;
+        if (cCoreSave_getSkill(&D_00569B70, id) < 0) return;
+        if ((self->table[id].u.flags & mask) != 0) return;
     }
-    do { *(char *)(a0 + *a2 + 0x14) = a1; *a2 = *a2 + 1; } while (0);
+    /* do { } while (0) as main's body has it; without it 15 words off */
+    do { self->index[*num] = id; *num = *num + 1; } while (0);
 }
 
 /* sn-2.95.3-136 */
-
-
 
 __attribute__((section(".text.func_0012F4C8")))
 void func_0012F4C8(char *this, unsigned int y0, unsigned int y1,
@@ -163,13 +147,6 @@ void func_0012F4C8(char *this, unsigned int y0, unsigned int y1,
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
-
 
 __attribute__((section(".text.cSnd_BgmEvCutSet")))
 void cSnd_BgmEvCutSet(int a0, int a1)

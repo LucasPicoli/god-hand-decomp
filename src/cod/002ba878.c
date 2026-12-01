@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cCollisionSolid.h"
 
 extern float capVu0LengthSq(void *a0);
 extern float sqrtf(float x);
-extern void func_002BCF28(void *a0, float f12, float f13, void *a1, float f14, float f15);
 extern void cNode_clearActiveRecursive(void *self);
 extern void cHeap_free(void *heap, void *p);
 
@@ -61,9 +61,6 @@ void func_002BAE20(int unused, char *allocation)
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
 __attribute__((section(".text.func_002BA878")))
 void func_002BA878(void *a0) {
     *(float *)((char *)a0 + 0xE4) =
@@ -71,9 +68,6 @@ void func_002BA878(void *a0) {
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
 
 __attribute__((section(".text.func_002BA998")))
 void func_002BA998(void *a0) {
@@ -92,9 +86,6 @@ void func_002BA998(void *a0) {
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
 
 typedef void (*vfn)(void *, void *);
 
@@ -115,8 +106,6 @@ void func_002BAB30(void *a0) {
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
 extern int HitCheck_capsulePairFromMtxInset(void *a0, float f0, float f1, void *a1, float f2,
                          float f3);
 
@@ -128,10 +117,6 @@ int func_002BCCC0(void *a0, void *a1, void *a2, float f0, float f1) {
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
 
 __attribute__((section(".text.func_002BD340")))
 void func_002BD340(void *a0, void *a1, void *a2, float f12, float f13) {

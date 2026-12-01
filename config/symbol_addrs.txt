@@ -5210,6 +5210,7 @@ func_002DA7A8 = 0x002DA7A8; // type:func
 Ang_mult_late = 0x002DA8D8; // type:func reflection
 Add_nullspeed = 0x002DA9B8; // type:func
 Add_nullspeedDir = 0x002DA9E0; // type:func
+func_002DAA40 = 0x002DAA40; // type:func
 func_002DACE8 = 0x002DACE8; // type:func
 func_002DAF68 = 0x002DAF68; // type:func
 func_002DB008 = 0x002DB008; // type:func

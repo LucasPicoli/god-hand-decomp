@@ -33,4 +33,8 @@ typedef struct HitNode {
 typedef char HitNodeCorner_size_check[sizeof(HitNodeCorner) == 0x8 ? 1 : -1];
 typedef char HitNode_size_check[sizeof(HitNode) == 0x38 ? 1 : -1];
 
+/* Kind 2: 1 when pt lies in the node's height band and within its XZ
+ * cylinder (centre corner[0], radius corner[1].x), else 0. */
+int func_002C0C28(HitNode *node, float *pt);
+
 #endif

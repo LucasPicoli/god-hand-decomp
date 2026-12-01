@@ -1,4 +1,5 @@
-/* include/godhand/drawPrim.h - the screen-space primitive drawers (sn code at 0x15B880..0x15F2D8). */
+/* include/godhand/drawPrim.h - the screen-space primitive drawers (sn code at 0x15B880..0x15F2D8),
+ * and drawCircleLine after them (0x15F2E0). */
 #ifndef GODHAND_DRAWPRIM_H
 #define GODHAND_DRAWPRIM_H
 
@@ -46,6 +47,10 @@ extern void Draw_Line2(void *pts, int n, unsigned int color, int flag);
 
 /* Draw one flat quad from four screen-space vertices. */
 extern void Draw_Poly_sc(void *v, int color);
+
+/* Draw the segment p0..p1 with radius r in colour col (assembly; the
+ * parameters as func_002DAA40 passes them). */
+void drawCircleLine(const void *p0, const void *p1, float r, unsigned int col);
 
 /* A textured four-point polygon into the packet (assembly); returns the next packet position. */
 void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,

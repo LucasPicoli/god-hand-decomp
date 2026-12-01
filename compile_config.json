@@ -1165,6 +1165,16 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/002ce588.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "mtc1"
+    },
+    {
+      "path": "src/cod/002cea00.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "mtc1"
+    },
+    {
       "path": "src/cod/001dd218.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -8178,6 +8188,13 @@
       "compiler": "ee-2.9-991111"
     },
     {
+      "path": "src/cod/002c90a0.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0044CC50"
+      ]
+    },
+    {
       "path": "src/cod/002cbdc0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -8808,6 +8825,16 @@
     {
       "path": "src/cod/002da940.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/002daa40.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "sqrt"
+    },
+    {
+      "path": "src/cod/002dace8.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "sqrt"
     },
     {
       "path": "src/cod/001d0090.c",
@@ -13979,6 +14006,10 @@
       "fp_hazard_rules": "fdiv"
     },
     {
+      "path": "src/cod/002bcf28.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/002b0208.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
@@ -14010,6 +14041,11 @@
     {
       "path": "src/cod/002c0840.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/002c0c28.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "sqrt"
     },
     {
       "path": "src/cod/002c12c8.c",
@@ -20059,6 +20095,13 @@
         "switchdataD_0044dc70",
         "switchdataD_0044dd00",
         "switchdataD_0044dda0"
+      ]
+    },
+    {
+      "path": "src/cod/002de980.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0044DDE0"
       ]
     },
     {
@@ -62553,6 +62596,13 @@
       "tu": "src/cod/002bb488.c"
     },
     {
+      "name": "func_002BCF28",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002BCF28",
+      "size": 328,
+      "tu": "src/cod/002bcf28.c"
+    },
+    {
       "name": "func_002BB488",
       "unit": "asm/cod/000000",
       "vaddr": "0x002BB488",
@@ -65505,6 +65555,13 @@
       "vaddr": "0x002C9060",
       "size": 64,
       "tu": "src/cod/001fe1e0.c"
+    },
+    {
+      "name": "func_002C90A0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002C90A0",
+      "size": 1832,
+      "tu": "src/cod/002c90a0.c"
     },
     {
       "name": "cSndMemHeap_FindBlk",
@@ -74684,6 +74741,20 @@
       "tu": "src/cod/002cb5b8.c"
     },
     {
+      "name": "cSndSeVoice_Play",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002CE588",
+      "size": 1144,
+      "tu": "src/cod/002ce588.c"
+    },
+    {
+      "name": "func_002CEA00",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002CEA00",
+      "size": 1624,
+      "tu": "src/cod/002cea00.c"
+    },
+    {
       "name": "cSnd_FindFreeSe",
       "unit": "asm/cod/000000",
       "vaddr": "0x002CB5B8",
@@ -81122,6 +81193,20 @@
       "vaddr": "0x002DA9E0",
       "size": 88,
       "tu": "src/cod/0013e908.c"
+    },
+    {
+      "name": "func_002DAA40",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002DAA40",
+      "size": 680,
+      "tu": "src/cod/002daa40.c"
+    },
+    {
+      "name": "func_002DACE8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002DACE8",
+      "size": 636,
+      "tu": "src/cod/002dace8.c"
     },
     {
       "name": "ObjList_queueObj",
@@ -88159,6 +88244,13 @@
       "tu": "src/cod/002ddea0.c"
     },
     {
+      "name": "EmClothInit",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002DE980",
+      "size": 3804,
+      "tu": "src/cod/002de980.c"
+    },
+    {
       "name": "func_001B8030",
       "unit": "asm/cod/000000",
       "vaddr": "0x001B8030",
@@ -88479,6 +88571,13 @@
       "vaddr": "0x002C0B38",
       "size": 240,
       "tu": "src/cod/0015fcb8.c"
+    },
+    {
+      "name": "func_002C0C28",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002C0C28",
+      "size": 132,
+      "tu": "src/cod/002c0c28.c"
     },
     {
       "name": "cCollisionScroll_SetCollEnableByName",

@@ -4,6 +4,7 @@
 #include "godhand/cArea.h"
 #include "godhand/vu0.h"
 #include "godhand/cObjSimple.h"
+#include "godhand/cloth.h"
 
 extern cHeatSys D_005CB000;
 extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float range);
@@ -13,7 +14,6 @@ extern int func_001573C8(float *pt, cAreaVec4 *a, cAreaVec4 *b, cAreaVec4 *c, cA
 extern void cModel_ScrollTexture(cObjSimple *self, float dt);
 extern void cObjSimple_FollowParent(cObjSimple *self);
 extern void cModel_calcParts(cObjSimple *self);
-extern void EmClothMove(int cloth, cObjSimple *self, void *data, void *anchor);
 extern void cObjSimple_MoveBust(cObjSimple *self);
 extern void cObjSimple_MoveRing(cObjSimple *self);
 extern void cObjSimple_UpdateHandMesh(cObjSimple *self);
@@ -76,7 +76,7 @@ void cObjSimple_Update(cObjSimple *self)
     if (self->kageObj)
         cObjBase_KageDraw((cObjBase *)self);
     if (self->pendulumOn)
-        EmClothMove(self->pendulumId, self, self->pendulumData, self->clothAnchor);
+        EmClothMove(self->pendulumId, (cObj *)self, (PEN_INFO *)self->pendulumData, (CLOTH_INFO *)self->clothAnchor);
     if (self->bustFlag)
         cObjSimple_MoveBust(self);
     if (self->ringFlag)

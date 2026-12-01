@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sceVu0.h"
 
 extern void func_0030A650(void *dst, void *src, float a);
-extern void sceVu0RotMatrixY(void *dst, void *src, float a);
-extern void func_0030A700(void *dst, void *src, float a);
 
 __attribute__((section(".text.sceVu0RotMatrix")))
 void sceVu0RotMatrix(void *dst, void *src, float *ang) {

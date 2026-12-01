@@ -1,10 +1,9 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 /* MtxInitRotY — build an identity matrix in mtx, then apply a Y-axis rotation by
  * `angle` (delegated to sceVu0RotMatrixY).  sn-2.95.3-136. */
-
-extern void sceVu0RotMatrixY(void *, void *, float);
 
 __attribute__((section(".text.MtxInitRotY")))
 void MtxInitRotY(float *mtx, float angle) {

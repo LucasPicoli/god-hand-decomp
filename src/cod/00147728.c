@@ -1,16 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_0030A700(void *, void *, float);
-extern void sceVu0RotMatrixY(void *, void *, float);
 extern void func_0030A650(void *, void *, float);
 extern void sceVu0RotMatrix(void *, void *, void *);
 
 #include "godhand/vu0.h"
-
-
-
-
-
+#include "godhand/sceVu0.h"
 
 __attribute__((section(".text.MtxInitRotVec")))
 void MtxInitRotVec(void *a0, float *a1, unsigned char order) {

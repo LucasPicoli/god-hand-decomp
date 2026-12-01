@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0CopyVector(void);
 extern void cOmBase_dieCommon(void);
 extern void StateObj_runHandler(void);
 
 __attribute__((section(".text.func_001506F0")))
-void func_001506F0(void) { sceVu0CopyVector(); }
+void func_001506F0(cVec *pos, cVec *v) { sceVu0CopyVector(pos, v); }
 
 __attribute__((section(".text.func_001933F8")))
 void func_001933F8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }

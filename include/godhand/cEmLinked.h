@@ -20,5 +20,8 @@ typedef struct cEmLinked {
 
 /* Runs the push step: the step work and the model it moves. */
 void func_00104010(void *self, void *work, void *model);
+/* Set up the push step: its work and the pendulum record it moves (EmClothInit
+ * passes its PEN_INFO). */
+void func_001038E0(void *self, void *work, void *pen, float a3, float a4);
 
 #endif
