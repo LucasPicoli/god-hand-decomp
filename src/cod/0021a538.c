@@ -725,6 +725,12 @@ void func_0021A538(void *arg0) {
                         (*(f32 *)((u8 *)(arg0) + 0x608)) = 2.0f;
                     }
                     break;
+                case 0x228:
+                    temp_v1_100 = 0;
+                    break;
+                case 0x229:
+                default:
+                    break;
                 }
             } else {
             }
@@ -3281,9 +3287,9 @@ block_761:
                 if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(temp_fp) != 0) {
 block_799:
                     (*(u8 *)((u8 *)(arg0) + 0x2F7)) = 0U;
-                    (*(u8 *)((u8 *)(arg0) + 0x2F5)) = 0x6C;
-                    (*(u8 *)((u8 *)(arg0) + 0x2F6)) = 0U;
                     (*(u8 *)((u8 *)(arg0) + 0x2F4)) = 0;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F6)) = 0U;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F5)) = 0x6C;
                     break;
                 }
                 if ((*(s32 *)((u8 *)(arg0) + 0x564)) == 0x25B) {
