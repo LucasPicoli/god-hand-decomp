@@ -88,7 +88,6 @@ void func_0021A538(void *arg0) {
     s32 sp[2];
     s32 var_a1_5;
     s32 var_a1_6;
-    s32 var_a2;
     s32 var_a2_2;
     s32 var_a2_3;
     s32 var_a2_4;
@@ -132,7 +131,7 @@ void func_0021A538(void *arg0) {
     s32 temp_v1_35;
     s32 temp_v1_48;
     s32 temp_v1_50;
-    s32 temp_v1_58;
+    u32 temp_v1_58;
     s32 var_a0_3;
     s32 var_a0_4;
     s32 var_a1_3;
@@ -736,11 +735,12 @@ void func_0021A538(void *arg0) {
             break;
         case 0x23B:                             /* switch 2 */
             StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
-            temp_v0_4 = (*(s32 *)((u8 *)(arg0) + 0x304));
             if (irand() & 1) {
+                temp_v0_4 = (*(s32 *)((u8 *)(arg0) + 0x304));
                 var_v1 = (*(s32 *)((u8 *)(temp_v0_4) + 0x1AC));
                 var_a0 = (*(s32 *)((u8 *)(temp_v0_4) + 0x1B0));
             } else {
+                temp_v0_4 = (*(s32 *)((u8 *)(arg0) + 0x304));
                 var_v1 = (*(s32 *)((u8 *)(temp_v0_4) + 0x150));
                 var_a0 = (*(s32 *)((u8 *)(temp_v0_4) + 0x154));
             }
@@ -1992,7 +1992,7 @@ block_347:
                         temp_v1_39 = (*(s32 *)((u8 *)(arg0) + 0x304));
                         var_s1 = (*(s32 *)((u8 *)(temp_v1_39) + 0xCD0)) + temp_v1_39;
                     }
-                    var_a2 = 0;
+                    StoreMotionParamsBoth_2609A8(arg0, 0x1E, 0, 0x3E, -1, 0);
                     break;
                 case 2:                         /* switch 16 */
                     temp_v1_36 = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -2003,10 +2003,9 @@ block_347:
                         temp_v1_37 = (*(s32 *)((u8 *)(arg0) + 0x304));
                         var_s1 = (*(s32 *)((u8 *)(temp_v1_37) + 0x3B5C)) + temp_v1_37;
                     }
-                    var_a2 = 3;
+                    StoreMotionParamsBoth_2609A8(arg0, 0x1E, 3, 0x3E, -1, 0);
                     break;
                 }
-                StoreMotionParamsBoth_2609A8(arg0, 0x1E, var_a2, 0x3E, -1, 0);
             } else {
                 StoreMotionParamsBoth_2609A8(arg0, 0x28, 0, 0x3E, -1, 0);
                 temp_v0_90 = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -2333,30 +2332,30 @@ block_414:
             StoreMotionParamsBoth_2609A8(arg0, 0x28, 0, 0x37, 1, 0x28);
             temp_v1_58 = irand() & 3;
             switch (temp_v1_58) {               /* switch 21; irregular */
-            case 1:                             /* switch 21 */
-                StoreMotionParamsBoth_2609A8(arg0, 0x3C, 0, 0x3E, 1, 0x28);
-                temp_v0_108 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_108) + 0x19D0)) + temp_v0_108;
-                temp_v1_60 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                if (irand() & 1) {
-                    var_v0_18 = (*(s32 *)((u8 *)(temp_v1_60) + 0x19D4));
-                } else {
-                    var_v0_18 = (*(s32 *)((u8 *)(temp_v1_60) + 0x19DC));
-                }
-                goto block_509;
             default:                            /* switch 21 */
             case 0:                             /* switch 21 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x3C, 0, 0x3E, 1, 0x28);
                 temp_v0_107 = (*(s32 *)((u8 *)(arg0) + 0x304));
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_107) + 0x1974)) + temp_v0_107;
-                temp_v1_59 = (*(s32 *)((u8 *)(arg0) + 0x304));
                 if (irand() & 1) {
-                    var_v0_18 = (*(s32 *)((u8 *)(temp_v1_59) + 0x197C));
+                    temp_v1_59 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                    var_s1 = (*(s32 *)((u8 *)(temp_v1_59) + 0x197C)) + temp_v1_59;
                 } else {
-                    var_v0_18 = (*(s32 *)((u8 *)(temp_v1_59) + 0x1980));
+                    temp_v1_59 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                    var_s1 = (*(s32 *)((u8 *)(temp_v1_59) + 0x1980)) + temp_v1_59;
                 }
-block_509:
-                var_s1 = var_v0_18 + (*(s32 *)((u8 *)(arg0) + 0x304));
+                break;
+            case 1:                             /* switch 21 */
+                StoreMotionParamsBoth_2609A8(arg0, 0x3C, 0, 0x3E, 1, 0x28);
+                temp_v0_108 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_108) + 0x19D0)) + temp_v0_108;
+                if (irand() & 1) {
+                    temp_v1_60 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                    var_s1 = (*(s32 *)((u8 *)(temp_v1_60) + 0x19D4)) + temp_v1_60;
+                } else {
+                    temp_v1_60 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                    var_s1 = (*(s32 *)((u8 *)(temp_v1_60) + 0x19DC)) + temp_v1_60;
+                }
                 break;
             case 2:                             /* switch 21 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x3C, 0, 0x3E, 1, 0x28);
