@@ -5,7 +5,6 @@
 #include "godhand/cDamageManage.h"
 
 extern int func_001B6FB8(cOmDamageBox *self);    /* cOmBase constructor step */
-extern void cOmBase_setMeshDispFromLayer(cOmDamageBox *self, int a, int b);
 
 /* Set up a 0.872 x 1.34 damage-take cylinder and a radius 2.5 damage-give sphere sized by the player's power, 50 hit points, and flag every piece. */
 __attribute__((section(".text.cOmDamageBox_setupGuard")))

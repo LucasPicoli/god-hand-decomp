@@ -2,8 +2,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
-
 __attribute__((section(".text.func_00185910")))
 void func_00185910(void *arg0, int arg1)
 {

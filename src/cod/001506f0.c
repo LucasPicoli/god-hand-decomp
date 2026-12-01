@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmBase.h"
 
 extern void sceVu0CopyVector(void);
-extern void cOmBase_tickModeTableSkip381(void);
 extern void cOmBase_dieCommon(void);
 extern void StateObj_runHandler(void);
 
@@ -9,19 +9,19 @@ __attribute__((section(".text.func_001506F0")))
 void func_001506F0(void) { sceVu0CopyVector(); }
 
 __attribute__((section(".text.func_001933F8")))
-void func_001933F8(void) { cOmBase_tickModeTableSkip381(); }
+void func_001933F8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_001936A8")))
-void func_001936A8(void) { cOmBase_tickModeTableSkip381(); }
+void func_001936A8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_00193928")))
-void func_00193928(void) { cOmBase_tickModeTableSkip381(); }
+void func_00193928(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_00193BB0")))
-void func_00193BB0(void) { cOmBase_tickModeTableSkip381(); }
+void func_00193BB0(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_00193E38")))
-void func_00193E38(void) { cOmBase_tickModeTableSkip381(); }
+void func_00193E38(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001953C8")))
 void Tramp_func_001B79B0_001953C8(void) {
@@ -29,8 +29,8 @@ void Tramp_func_001B79B0_001953C8(void) {
 }
 
 __attribute__((section(".text.func_00195E58")))
-void func_00195E58(void) {
-    cOmBase_tickModeTableSkip381();
+void func_00195E58(cOmBase *self) {
+    cOmBase_tickModeTableSkip381(self);
 }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00195FE8")))
@@ -60,13 +60,13 @@ __attribute__((section(".text.func_00199F60")))
 void func_00199F60(void) { StateObj_runHandler(); }
 
 __attribute__((section(".text.func_0019A1D0")))
-void func_0019A1D0(void) { cOmBase_tickModeTableSkip381(); }
+void func_0019A1D0(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_0019A438")))
-void func_0019A438(void) { cOmBase_tickModeTableSkip381(); }
+void func_0019A438(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_0019A6B0")))
-void func_0019A6B0(void) { cOmBase_tickModeTableSkip381(); }
+void func_0019A6B0(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.func_0019A928")))
-void func_0019A928(void) { cOmBase_tickModeTableSkip381(); }
+void func_0019A928(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }

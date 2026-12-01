@@ -7,7 +7,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern void func_001B6FB8(void *a0);
 extern void func_001BFB28(void *a0);
 

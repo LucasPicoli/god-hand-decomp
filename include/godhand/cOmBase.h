@@ -46,6 +46,16 @@ typedef struct cOmBase {
 
 typedef char cOmBase_size_check[(sizeof(cOmBase) == 0x5E0) ? 1 : -1];
 
+/* Show (show 1) or hide (any other value) every mesh node on the given layer. */
+void cOmBase_setMeshDispFromLayer(void *model, int layer, int show);
+/* 1 when the object drops an item: not gone, not marked no-drop (0x9C3), and
+ * either an explicit item or one of the actor types that drop one by default. */
+long cOmBase_canItemDrop(cOmBase *self);
+/* Mode tick: count the 0x610 timer down to 0, call the current mode's handler
+ * from the table at 0x429C60, then func_002A87E8 (not for actor 0x381) and
+ * func_001B76D8. Does nothing when ClearField5B4IfFlagUnset_1B76B0 returns 0. */
+void cOmBase_tickModeTableSkip381(cOmBase *self);
+
 /* Child number idx of an object, or 0 when idx is out of range. Writes the
  * child count to *frame, a dead store that retail keeps at the bottom of the
  * stack frame. */

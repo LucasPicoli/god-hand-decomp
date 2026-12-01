@@ -5,7 +5,6 @@
 #include "godhand/vu0.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
-extern void cOmBase_setMeshDispFromLayer(cOmBase *self, int layer, int on);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);

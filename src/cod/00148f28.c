@@ -20,7 +20,6 @@ extern void func_001F8A88(void *a0, float x0, float x1, float y0, float y1, floa
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cModel_setLayerDisplay(int a0, int a1, int a2);
 extern int D_003BD880;
-extern void cOmBase_setMeshDispFromLayer(void *a0, int a1, int a2);
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 extern void PartFx_initSlotJitter(char *a0, int a1, float *a2, float *a3);
 extern int D_00747A78;
