@@ -2,10 +2,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 
 extern void cOmBase_dieCommon(void);
-extern void func_001FDEA8(void *);
 extern void KeyStop(void);
 extern void func_0028CE70(void);
 extern void func_00297660(void);

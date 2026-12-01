@@ -10,7 +10,6 @@ extern char D_00568240[];
 extern void cWorldTime_gameInit(void *w);
 extern void cCamManager_setPlCamera(void *cam, int on);
 extern void cEmManage_reset(void *m);
-extern void func_001FDEA8(void *p);
 extern void cHeatSys_Initialize(void *h);
 extern void Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(void *p);
 

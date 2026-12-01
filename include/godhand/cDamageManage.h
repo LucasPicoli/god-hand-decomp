@@ -47,6 +47,10 @@ cDamageGive *func_001FE1E0(cDamageManage *self);
 cDamageTake *cDamageManage_CreateDamageTake(cDamageManage *self, struct cGameObj *owner, int kind);
 /* The first take that is not live, or the spare. */
 cDamageTake *func_001FE310(cDamageManage *self);
+/* Resets every give and take, sets both spares' type to CDAMAGE_TYPE_SPARE
+ * and clears the 160 nodes at D_00569B80 and the 512 at D_0056C380, numbering
+ * each. */
+void func_001FDEA8(cDamageManage *pool);
 /* InitEntryPool_1FE188 releases every give, InitNodePool_1FE2B8 every take;
  * InitPools_1FDFA8 runs both. */
 void InitPools_1FDFA8(cDamageManage *self);
