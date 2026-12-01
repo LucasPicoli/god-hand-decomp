@@ -1022,6 +1022,26 @@ block_147:
                 break;
             }
             break;
+        case 0x213:                             /* switch 2 */
+        case 0x217:                             /* switch 2 */
+            StoreMotionParamsBoth_2609A8(arg0, 0x14, 2, 0x3E, -1, 0);
+            temp_v0_28 = (*(s32 *)((u8 *)(arg0) + 0x304));
+            var_s3 = (*(s32 *)((u8 *)(temp_v0_28) + 0x2F60)) + temp_v0_28;
+            var_s1 = (*(s32 *)((u8 *)(temp_v0_28) + 0x2F64)) + temp_v0_28;
+            if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
+                temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x708));
+                temp_v1_9 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                var_s1 = (*(s32 *)((u8 *)(temp_v1_9) + 0x2F68)) + temp_v1_9;
+                if (temp_a0_2 != 0) {
+                    Obj1D00_SetState_7_C_a1(temp_a0_2, 1);
+                }
+            } else {
+                temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x708));
+                if (temp_a0_2 != 0) {
+                    Obj1D00_SetState_7_C_a1(temp_a0_2, 0);
+                }
+            }
+            break;
         case 0x242:                             /* switch 2 */
             if (!(irand() & 1)) {
                 goto block_172;
@@ -3039,24 +3059,9 @@ block_509:
                 break;
             }
             if ((*(u8 *)((u8 *)(arg0) + 0x17C3)) == 0) {
-
-            }
-            break;
-        case 0x213:                             /* switch 2 */
-        case 0x217:                             /* switch 2 */
-            StoreMotionParamsBoth_2609A8(arg0, 0x14, 2, 0x3E, -1, 0);
-            temp_v0_28 = (*(s32 *)((u8 *)(arg0) + 0x304));
-            var_s3 = (*(s32 *)((u8 *)(temp_v0_28) + 0x2F60)) + temp_v0_28;
-            var_s1 = (*(s32 *)((u8 *)(temp_v0_28) + 0x2F64)) + temp_v0_28;
-            temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x708));
-            if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                temp_v1_9 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s1 = (*(s32 *)((u8 *)(temp_v1_9) + 0x2F68)) + temp_v1_9;
-                if (temp_a0_2 != 0) {
-                    Obj1D00_SetState_7_C_a1(temp_a0_2, 1);
-                }
-            } else if (temp_a0_2 != 0) {
-                Obj1D00_SetState_7_C_a1(temp_a0_2, 0);
+                temp_v0_2 |= 2;
+            } else {
+                temp_v0_2 &= ~2;
             }
             break;
         }
@@ -3078,50 +3083,49 @@ block_509:
             break;
         }
         temp_v1_101 = (*(s32 *)((u8 *)(arg0) + 0x564));
-        if ((temp_v1_101 < 0x245) && (temp_v1_101 >= 0x242)) {
-            var_f20 = 1.0f;
+        if (temp_v1_101 < 0x245) {
+            if (temp_v1_101 >= 0x242) {
+                var_f20 = 1.0f;
+            }
         }
         (*(s32 *)((u8 *)(arg0) + 0x5F0)) = (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x5F0)) * var_f20);
         func_002A8578(arg0, var_s3, var_s1, 0xA, 0.0f, temp_v0_2, 0);
         temp_v1_102 = (*(s32 *)((u8 *)(arg0) + 0x304));
         var_v0_24 = var_s6 ^ 0x4E2;
         if (var_s3 == ((*(s32 *)((u8 *)(temp_v1_102) + 0x2218)) + temp_v1_102)) {
-            temp_v0_167 = (*(s32 *)((u8 *)(arg0) + 0x564));
             if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                switch (temp_v0_167) {              /* switch 31 */
-                case 0x270:                         /* switch 31 */
-                    var_a2_5 = 0x10;
-                    goto block_740;
-                case 0x271:                         /* switch 31 */
-                    var_a2_5 = 0x12;
-                    goto block_740;
-                case 0x272:                         /* switch 31 */
-                    var_a2_5 = 0x16;
-                    goto block_740;
-                case 0x273:                         /* switch 31 */
-                    var_a2_5 = 0x14;
-                    goto block_740;
-                case 0x274:                         /* switch 31 */
-                    var_a2_5 = 0xE;
-                    goto block_740;
+                switch ((*(s32 *)((u8 *)(arg0) + 0x564))) {
+                case 0x270:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x10, 0, 2, 0);
+                    break;
+                case 0x271:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x12, 0, 2, 0);
+                    break;
+                case 0x272:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x16, 0, 2, 0);
+                    break;
+                case 0x273:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x14, 0, 2, 0);
+                    break;
+                case 0x274:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0xE, 0, 2, 0);
+                    break;
                 }
             } else {
-                switch (temp_v0_167) {              /* switch 32 */
-                case 0x271:                         /* switch 32 */
-                    var_a2_5 = 0x11;
-                    goto block_740;
-                case 0x272:                         /* switch 32 */
-                    var_a2_5 = 0x15;
-                    goto block_740;
-                case 0x273:                         /* switch 32 */
-                    var_a2_5 = 0x13;
-                    goto block_740;
-                case 0x270:                         /* switch 32 */
-                    var_a2_5 = 0xF;
-block_740:
-                    InitRenderStruct_2A8608(arg0, 0xC8, var_a2_5, 0, 2, 0);
+                switch ((*(s32 *)((u8 *)(arg0) + 0x564))) {
+                case 0x270:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0xF, 0, 2, 0);
                     break;
-                case 0x274:                         /* switch 32 */
+                case 0x271:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x11, 0, 2, 0);
+                    break;
+                case 0x272:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x15, 0, 2, 0);
+                    break;
+                case 0x273:
+                    InitRenderStruct_2A8608(arg0, 0xC8, 0x13, 0, 2, 0);
+                    break;
+                case 0x274:
                     InitRenderStruct_2A8608(arg0, 0xC8, 0xD, 0, 2, 0);
                     break;
                 }
