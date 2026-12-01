@@ -2,8 +2,7 @@
 
 /* ee-2.9-991111 */
 #include "godhand/sync.h"
-
-extern int iSignalSema(int semid);
+#include "godhand/eeKernel.h"
 
 __attribute__((section(".text.func_003B0D20")))
 int func_003B0D20(int a0, int a1, int a2, int semid)

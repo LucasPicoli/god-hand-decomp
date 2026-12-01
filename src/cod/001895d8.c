@@ -8,6 +8,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/vu0.h"
 #include "godhand/cObj.h"
+#include "godhand/PanelObj.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);

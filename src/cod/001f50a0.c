@@ -2,6 +2,7 @@
 
 #include "godhand/CustomIDWork.h"
 #include "godhand/DispMgr.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern void SetCustomIDDispOneOrAll_1F4778(void *self, int entry, int on);
 extern void CustomIDWork_SetNumber(CustomIDWork *work, int n);

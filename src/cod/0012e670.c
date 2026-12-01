@@ -2,6 +2,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
+#include "godhand/cOmWeapon.h"
 
 extern void *SearchData(void *a, void *b, int c);
 extern void ClearLinkedNodeList_12ECF0(void *p);
@@ -28,7 +29,6 @@ extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern float fRand1_1(void);
-extern void Obj1D00_SetState_6_E_a1(void *a0, int a1);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 

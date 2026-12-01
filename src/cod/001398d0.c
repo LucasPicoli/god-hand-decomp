@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/Slot2.h"
 extern int D_007474A0[];
 extern int D_0044CEE8;
 extern int D_007419A0;

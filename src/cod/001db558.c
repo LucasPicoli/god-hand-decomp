@@ -4,8 +4,6 @@
 #include "godhand/PanelObj.h"
 
 extern void func_001DEE40(void *p, int a1);
-extern void func_001DF528(void *p, int a1, int a2);
-extern void UiRecord_setDispSubs6to10(void *p, int a1);
 extern void func_001DF820(void *p, int a1);
 extern char D_005681C0[];
 extern long D_007474A0[];

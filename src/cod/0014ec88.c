@@ -1,6 +1,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cObjBase.h"
 #include "godhand/motion.h"
+#include "godhand/cOmWeapon.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,7 +11,6 @@ float step, float start, int flags);
 
 extern unsigned int func_0031ED08(float f);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void Obj1D00_SetState_6_A(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 
 /* Phase 3: start the stored motion, play it until it ends and keep moving the

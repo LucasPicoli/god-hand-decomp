@@ -6,12 +6,10 @@
 
 
 extern void func_002B62F8(void *a0, char *a1);
-extern void func_002B60D0(void *dst, void *src);
 extern void MtxCopy(void *dst, void *src);
 extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_002B6230(char *a0, float *a1);
-extern void func_002B5D58(void *arg, void *parent);
 
 /* When the countdown has run out, moves the node's position and velocity
  * through the parent's world matrix, then detaches it from the parent. */

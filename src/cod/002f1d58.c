@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
+#include "godhand/cNode.h"
 
 extern int D_00741DC8;
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void CopyVec16From20_B62E0(void *dst, void *self);
 extern void cNode_setLocalScale(void *self, void *v);
-extern void func_002B60D0(void *dst, void *self);
 extern void ForwardToAllNodes_14D700(void *a0, long a1, int a2);
 extern void cObj_setMeshValue(void *a0, long a1);
 extern void func_002D9F68(void *, int, ...);

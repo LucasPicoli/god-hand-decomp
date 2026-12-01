@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/ColiseumEmSelect.h"
 
 extern void func_002D65D0(void *a0, void *a1);
 extern void func_002D65A0(void *a0, int a1);

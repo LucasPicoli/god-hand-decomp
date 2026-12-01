@@ -2,6 +2,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/ColiseumEmSelect.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -11,12 +12,8 @@ extern void ColiseumUi_StartFade(void *a0, int a1);
 extern void func_001F44E0(void *a0);
 extern void func_001F4068(void *a0, unsigned short a1, void *a2, int a3);
 extern void func_001F4248(void *a0, int a1);
-extern void CustomIDWork_placeByIndex(void *a0, int a1, int a2);
-extern void func_001F55C0(void *a0, int a1, int a2, int a3);
 
 extern void MarkObj_setPulse(void *a0, int a1);
-extern void func_001F4700(void *a0);
-extern void func_001F4758(void *a0);
 extern int D_007474A0;
 extern char D_003BE8B0[];
 

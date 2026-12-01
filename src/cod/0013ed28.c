@@ -7,6 +7,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/Poker.h"
 #include "godhand/cNowLoading.h"
+#include "godhand/PanelObj.h"
 
 extern void func_002E8038(WaveObj *self, float width);
 extern void WaveObj_fillWaveTable(WaveObj *self, float step);
@@ -22,7 +23,6 @@ extern void displayScrollLayer(int layer, int on);
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void cModel_calcParts(void *self);
 extern void cSnd_BgmEventStart(void *snd, int event, int a2, int a3);
-extern void func_001DF528(void *p, int a1, int a2);
 extern void func_001DEE40(void *p, int a1);
 extern void cIDBase_initIDWork(cNowLoading *self, int idx);
 extern void cIDBase_restartAnim(cNowLoading *self);

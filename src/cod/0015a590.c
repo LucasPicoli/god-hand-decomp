@@ -2,9 +2,9 @@
 
 #include "godhand/cObjBase.h"
 #include "godhand/vu0.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern void SetCustomIDDispOneOrAll_1F4778(void *self, int id, int on);
-extern void CustomIDOwner_setAllShown(void *self, int on);
 extern void func_001F4928(void *self, int on);
 extern void Effect_killByModeB(int a0, int a1);
 extern int EffEventIsCutDataExist(unsigned int id);

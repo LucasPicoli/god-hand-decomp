@@ -4,6 +4,7 @@
  * motion node's texture motion at that blend, then syncs the node position, scale and colour (the
  * same tail as func_002E6868). */
 #include "godhand/cObjSimple.h"
+#include "godhand/cNode.h"
 
 #define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
 

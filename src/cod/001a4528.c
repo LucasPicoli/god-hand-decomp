@@ -6,11 +6,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/Poker.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/PanelObj.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *src);
 extern void func_001B76D8(void *self);
-extern void func_001DF528(void *p, int a1, int a2);
 extern void cSnd_SetBgmState(void *snd, int state);
 extern long D_00747640;
 extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cNode.h"
 
 extern void func_003182D8(int a, int b);
 extern void func_0031CE90(int a, int b);

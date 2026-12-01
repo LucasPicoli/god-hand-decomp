@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: func_001DA4E8, poker panel slide-in sequence. */
 #include "godhand/Poker.h"
+#include "godhand/PanelObj.h"
 extern void Panel_slide(void *a0, int a1);
 extern void func_001DE088(char *a0, unsigned char a1);
 extern void func_001DE170(char *a0, unsigned char a1);
@@ -7,11 +8,7 @@ extern void func_001DE258(char *a0, unsigned char a1);
 extern void func_001DE340(char *a0, unsigned char a1);
 extern void CustomIDOwner_setSlideState(void *a0, unsigned char a1);
 extern void PanelWork_setModeB(char *a0, unsigned char a1);
-extern void CustomIDOwner_setSlideStateB(void *a0, unsigned char a1);
-extern void PokerUi_slidePanel(void *a0, int a1);
-extern void Panel_slideSidePanelArrows(void *a0, int a1);
 extern void func_001DEE40(void *a0, int a1);
-extern void UiPanel_setSlideMode(char *a0, unsigned char a1);
 
 static inline unsigned char DecCount(int *p)
 {

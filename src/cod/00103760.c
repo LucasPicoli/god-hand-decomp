@@ -5,6 +5,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/rollObj.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern void CustomIDWork_SetLocalPosY(char *work, int y);
 extern void SetCustomIDDispOneOrAll_1F4778(char *self, int id, int on);

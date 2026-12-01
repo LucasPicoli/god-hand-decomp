@@ -5,9 +5,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void func_003A52F0(void *, int, int);
-extern void func_001F2708(void *);
 
 __attribute__((section(".text.func_00134650")))
 void *func_00134650(void *this) {

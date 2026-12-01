@@ -63,4 +63,7 @@ float Turn_dest(const float *from, float cur, const float *to, float max);
 /* The signed step from now toward dest: at most spd, the shorter way round. */
 float Turn_dest_dir(float now, float dest, float spd);
 
+/* cCamera_reset, then clear 0x1C0. */
+void func_00139090(char *self);
+
 #endif

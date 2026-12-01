@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/PanelObj.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0();
 extern int CustomIDWork_SetNumber();

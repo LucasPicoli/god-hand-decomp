@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: func_002E6868, object ground-mode step, then sync the node position and scale. */
 #include "godhand/cObjSimple.h"
+#include "godhand/cNode.h"
 
 #define GROUND_FADE_DEFAULT  0x1E       /* fade length when fadeInit is 0 */
 #define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
@@ -43,7 +44,6 @@ extern void func_002FBED0(void *self);
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void *CopyVec16From20_B62E0(void *dst, char *self);
 extern void cNode_setLocalScale(void *self, void *v);
-extern void *func_002B60D0(void *dst, void *self);
 extern int func_00307118(void *p);
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);

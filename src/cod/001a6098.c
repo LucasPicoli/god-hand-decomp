@@ -6,6 +6,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/capVu0.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/PanelObj.h"
 
 extern void func_001B6FB8(void *self);
 extern float fRand1_1(void);

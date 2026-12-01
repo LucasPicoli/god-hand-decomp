@@ -4,6 +4,7 @@
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cNode.h"
 
 extern int SearchData(int a0, void *a1, int a2);
 extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int a4);

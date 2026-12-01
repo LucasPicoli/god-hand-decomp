@@ -2,6 +2,7 @@
 
 #include "godhand/cEm00.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
 extern void SetCustomIDDispOneOrAll_1F4778(void *self, int sel, int on);

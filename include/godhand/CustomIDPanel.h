@@ -37,4 +37,7 @@ extern CustomIDSlotTbl8 D_0042B678;
 extern CustomIDSlotTbl8 D_0042B698;
 extern CustomIDDigitTbl D_0042BD70;
 
+/* Constructor of the coliseum battle's panel; returns a0. */
+void *func_001F2708(void *a0);
+
 #endif

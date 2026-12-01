@@ -2,6 +2,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cModel.h"
 #include "godhand/cCamera.h"
+#include "godhand/cNode.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern void func_002FBED0(int a0);
@@ -9,7 +10,6 @@ extern int func_002FB060(char *a0);
 extern void *CopyVec16From20_B62E0(void *a0, char *a1);
 extern void cNode_setLocalScale(int a0, int a1);
 extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
-extern void *func_002B60D0(void *a0, void *a1);
 extern int func_00307118(void *p);
 extern int cModel_getMeshNum(cModel *self);
 extern float capVu0Sin(float f12);

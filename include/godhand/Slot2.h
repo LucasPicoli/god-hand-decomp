@@ -79,4 +79,7 @@ typedef char Slot2_layer_check[(int)&((Slot2 *)0)->layer == 0x400 ? 1 : -1];
 typedef char Slot2_seId_check[(int)&((Slot2 *)0)->seId == 0x3EC ? 1 : -1];
 typedef char Slot2_menuSel_check[(int)&((Slot2 *)0)->menuSel == 0xA80 ? 1 : -1];
 
+/* Clear a prize board's first 0x54 bytes and store a1 in its first word. */
+void InitClearStructAndSet_1E79A8(int *a0, int a1);
+
 #endif

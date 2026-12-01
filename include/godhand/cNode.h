@@ -40,4 +40,21 @@ typedef struct cNode {
 /* Sets the node's local translation to pos minus its parent's world position. */
 void cNode_setTranslationFromParent(void *self, cVec *pos);
 
+/* Unlink the node from its parent's child list and clear its links. */
+void func_002B5EC0(char *n);
+/* Attach a node that has no parent as parent's last child. With parent 0,
+ * detach the node and keep its world scale, rotation and translation as its
+ * local ones. A node that already has a parent is left where it is. */
+void func_002B5D58(void *arg, void *parent);
+/* Child n, counted from the first. */
+void *func_002B5E90(void *obj, int n);
+/* *a0 = node a1's world scale (func_002B6080) or rotation (func_002B60D0),
+ * read from its updated world matrix. Both return a0. */
+void *func_002B6080(void *a0, void *a1);
+void *func_002B60D0(void *a0, void *a1);
+/* cNode's destructor: put back cNode's method table, then free the node
+ * when bit 0 of a1 is set. Retail has two more copies of it, func_002FBDD8
+ * and func_003028E8. */
+void func_002B6568(void *a0, int a1);
+
 #endif

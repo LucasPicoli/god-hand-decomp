@@ -5,6 +5,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/FileLoadRec.h"
 #include "godhand/globals.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern void SetCustomIDDispOneOrAll_1F4778(void *self, int no, int show);
 extern void *InitFields_1B6E90(void *self);
