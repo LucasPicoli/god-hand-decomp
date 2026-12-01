@@ -7,7 +7,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern int GetSeqSEBase(void *a0);
 extern int irand(void);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);

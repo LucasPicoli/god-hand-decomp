@@ -10,7 +10,6 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern unsigned int irand(void);
-extern int GetSeqSEBase(void *a0);
 extern char *Getplayer(void);
 extern int cEmManage_CkPlCatched(void *a0);
 extern unsigned char D_005864F0[];

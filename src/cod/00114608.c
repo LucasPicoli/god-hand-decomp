@@ -4,6 +4,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);

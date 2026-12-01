@@ -14,7 +14,6 @@ extern void Obj2810_SetState_D_a1(void *a0, int a1);
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern void func_0027D670(void *a0, int a1, int a2);
-extern void func_00124540(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_0010A438(void *a0);
 extern void func_00124EC0(void *a0);

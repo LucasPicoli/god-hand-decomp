@@ -24,7 +24,6 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int D_00747A24;
 extern void func_0012C540(void *a0, int a1);
-extern int GetSeqSEBase(void *a0);
 extern void func_00102418(void *a0);
 extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);

@@ -11,7 +11,6 @@ extern unsigned short D_00747A50;
 extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
 extern void cHeap_free(int heap, int *block);
-extern void cIDBase_initIDWork(void *part, int idx);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern float capVu0Length(void *a0);
 extern char *D_005CAFF0;

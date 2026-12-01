@@ -21,6 +21,7 @@ extern int D_00747A24;
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 
 

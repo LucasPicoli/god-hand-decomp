@@ -45,6 +45,7 @@ extern void func_0012C348(void *a0, int a1);
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 __attribute__((section(".text.func_0011BAF8")))
 void func_0011BAF8(void *a0)

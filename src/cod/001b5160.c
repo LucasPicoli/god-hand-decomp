@@ -292,7 +292,6 @@ int func_0031FFA0(void)
 extern void ClearFields_1614D0(void);
 extern void PostInc_D_00566E10_0015B0F0_15B0F0(void);
 extern void cIDBase_trans(void);
-extern void cObjBase_KageDraw(void);
 extern void func_0015FF10(void);
 extern void func_001BC0A0(void);
 extern void func_001BD6B0(void);
@@ -476,7 +475,7 @@ __attribute__((section(".text.Tramp_func_001B79B0_00184A20")))
 void Tramp_func_001B79B0_00184A20(void) { cOmBase_dieCommon(); }
 
 __attribute__((section(".text.Tramp_func_0014EFA8_001866A0")))
-void Tramp_func_0014EFA8_001866A0(void) { cObjBase_KageDraw(); }
+void Tramp_func_0014EFA8_001866A0(cObjBase *self) { cObjBase_KageDraw(self); }
 
 __attribute__((section(".text.Tramp_func_001BC0A0_00186928")))
 void Tramp_func_001BC0A0_00186928(void) { func_001BC0A0(); }

@@ -9,7 +9,6 @@ extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 extern unsigned int irand(void);
-extern int GetSeqSEBase(void *a0);
 
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, moveMotion, cModel_calcNullPart, Add_nullspeed, func_0028FB08 and 2 more. */

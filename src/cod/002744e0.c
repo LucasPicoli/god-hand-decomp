@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 
-extern int GetSeqSEBase(void *a0);
 extern int irand(void);
 
 /* sn-2.95.3-136 matched TU. */

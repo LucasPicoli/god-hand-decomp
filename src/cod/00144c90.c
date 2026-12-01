@@ -5,7 +5,6 @@
 #define IDWORK_F1C(self, j) (*((unsigned char *)(self) + (j) * 0x50 + 0x11C))
 
 extern cObjSimpleVec3 D_003BD880;
-extern void cIDBase_initIDWork(void *w, int id);
 extern void cIDBase_restartAnim(void *w);
 
 static inline void vcpy(cObjSimpleVec3 *d, cObjSimpleVec3 *s)

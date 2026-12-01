@@ -4,6 +4,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);

@@ -44,6 +44,7 @@ extern char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 __attribute__((section(".text.func_00121AC0")))
 void func_00121AC0(void *a0)

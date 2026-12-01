@@ -13,7 +13,6 @@ extern int func_001573C8(float *pt, cAreaVec4 *a, cAreaVec4 *b, cAreaVec4 *c, cA
 extern void cModel_ScrollTexture(cObjSimple *self, float dt);
 extern void cObjSimple_FollowParent(cObjSimple *self);
 extern void cModel_calcParts(cObjSimple *self);
-extern void cObjBase_KageDraw(cObjSimple *self);
 extern void EmClothMove(int cloth, cObjSimple *self, void *data, void *anchor);
 extern void cObjSimple_MoveBust(cObjSimple *self);
 extern void cObjSimple_MoveRing(cObjSimple *self);
@@ -75,7 +74,7 @@ void cObjSimple_Update(cObjSimple *self)
         cObjSimple_FollowParent(self);
     cModel_calcParts(self);
     if (self->kageObj)
-        cObjBase_KageDraw(self);
+        cObjBase_KageDraw((cObjBase *)self);
     if (self->pendulumOn)
         EmClothMove(self->pendulumId, self, self->pendulumData, self->clothAnchor);
     if (self->bustFlag)

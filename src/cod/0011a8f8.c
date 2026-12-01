@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 extern void *cSnd_GetSeData(void *a0, int a1);
 extern int cSeData_IsAlive(void *p);

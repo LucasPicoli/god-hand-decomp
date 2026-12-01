@@ -6,6 +6,7 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBase.h"
+#include "godhand/pl00.h"
 
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);

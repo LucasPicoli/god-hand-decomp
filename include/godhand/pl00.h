@@ -112,4 +112,20 @@ int ComboObj_startNext(pl00 *self);
  * reached the set's size. */
 int func_0012C000(pl00 *self, unsigned int set);
 
+/* 1 when bit 0x1000 of the flag word at 0x15F4 is set, else 0. */
+int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self);
+/* 1 when bit 0x100000 of the flag word at 0x15F4 is set, else 0. */
+int Obj0000_IsSet_Field_15F4_Bit_100000_12CA48(pl00 *self);
+/* 1 when bit 0x1000000 of the flag word at 0x15F4 is set, else 0. */
+int Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8(pl00 *self);
+/* Spend heat gauge through cHeatSys and switch to heat mode when the flags
+ * allow; nonzero when it switched. a0 is the player. */
+int func_00123938(void *a0, int a1);
+/* Pick the enemy the player (a0) catches; returns 1 and sets unk648 when one
+ * is found. */
+int func_00124540(void *a0, int a1);
+/* 1 when one of the five slots at 0x5B0 of the player (a0) is in a busy
+ * motion, else 0. */
+int func_0010B2E8(void *a0, int a1);
+
 #endif

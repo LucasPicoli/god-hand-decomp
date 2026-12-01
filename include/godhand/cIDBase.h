@@ -188,4 +188,9 @@ typedef char cIDBaseEnt_size_check[sizeof(cIDBaseEnt) == IDBASE_ENT_SIZE ? 1 : -
 typedef char cIDBaseSrc_size_check[sizeof(cIDBaseSrc) == IDBASE_SRC_SIZE ? 1 : -1];
 typedef char cIDBaseDraw_size_check[sizeof(cIDBaseDraw) == 0x40 ? 1 : -1];
 
+/* Re-initialise entry idx of an ID work (the record type is not known yet). */
+void cIDBase_initIDWork(void *a0, int idx);
+/* Step the jitter counters of every entry while the display plays. */
+void cIDBase_stepJitter(char *a0);
+
 #endif

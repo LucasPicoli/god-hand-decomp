@@ -9,7 +9,6 @@
 #include "godhand/cDamageUnit.h"
 
 extern void func_001268F0(void *a0);
-extern void func_00124540(void *a0, int a1);
 extern void cSnd_SeStop(void *a0, int a1);
 extern unsigned int irand(void);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);

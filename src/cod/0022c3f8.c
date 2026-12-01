@@ -8,7 +8,6 @@
 #include "godhand/motion.h"
 
 extern int irand(void);
-extern int GetSeqSEBase(void *a0);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);

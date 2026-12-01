@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);

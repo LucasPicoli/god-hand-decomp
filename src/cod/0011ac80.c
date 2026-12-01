@@ -4,6 +4,7 @@ extern void *Getplayer(void);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/pl00.h"
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
