@@ -1,24 +1,9 @@
-/* cygnus-2.96: mpsdec_DecOneHd, dispatches one decoded MPEG start-code unit by kind (sequence, picture or
- * user data); returns 1 for the two header kinds, 0 otherwise. */
-typedef struct MpvHdrDec {
-    char unk0[0x10];
-    int arg10;                          /* 0x10 */
-    char unk14[0x94];
-    long udata;                         /* 0xA8 */
-    char unkB0[8];
-    unsigned char ukind;                /* 0xB8 */
-    char unkB9[0x3B];
-    void (*ucb)(int obj, int kind, long data);  /* 0xF4 */
-    int uobj;                           /* 0xF8 */
-} MpvHdrDec;
-
-extern int MPS_CheckDelim(unsigned char *p);
-extern void func_003670E8(MpvHdrDec *d, unsigned char *p, int *len);
-extern void mpsdec_DecSysHd(MpvHdrDec *d, unsigned char *p, int *len);
-extern void func_00367DC0(MpvHdrDec *d, unsigned char *p, int *len, int arg);
+/* cygnus-2.96: mpsdec_DecOneHd, hands the program stream header under p to its parser by start code
+ * (pack, system or packet header) and stores the start code kind; returns 1 for pack and system headers. */
+#include "godhand/MpsDec.h"
 
 __attribute__((section(".text.mpsdec_DecOneHd")))
-int mpsdec_DecOneHd(MpvHdrDec *d, unsigned char *p, int unused, int *len, int *kind)
+int mpsdec_DecOneHd(MpsDec *d, unsigned char *p, int unused, int *len, int *kind)
 {
     int ret;
     int k;
@@ -28,18 +13,19 @@ int mpsdec_DecOneHd(MpvHdrDec *d, unsigned char *p, int unused, int *len, int *k
     *kind = k;
     ret = 0;
     switch (k) {
-    case 0x10000:
+    case MPS_DELIM_PACK:
         ret = 1;
         func_003670E8(d, p, len);
         break;
-    case 0x20000:
+    case MPS_DELIM_SYSHDR:
         ret = 1;
         mpsdec_DecSysHd(d, p, len);
         break;
-    case 0x40000:
-        func_00367DC0(d, p, len, d->arg10);
-        if (d->ucb != 0)
-            d->ucb(d->uobj, d->ukind, d->udata);
+    case MPS_DELIM_PES:
+        func_00367DC0(d, p, len, d->pktLenBytes);
+        /* Retail reads the stream id's low byte (lbu at 0x3670C4); the int read: 1 instruction differs. */
+        if (d->pktCb != 0)
+            d->pktCb(d->pktCbObj, (unsigned char)d->pkt.streamId, d->pkt.pts);
         break;
     }
     return ret;

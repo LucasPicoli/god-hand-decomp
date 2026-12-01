@@ -2598,6 +2598,8 @@
 !src/cod/0035a128.c
 !src/cod/0035d828.c
 !src/cod/00369270.c
+!src/cod/00369478.c
+!src/cod/00369920.c
 !src/cod/00333e88.c
 !src/cod/00341900.c
 !src/cod/0033f240.c
@@ -3525,6 +3527,8 @@
 !src/cod/00355408.c
 !src/cod/0035fea8.c
 !src/cod/0036f008.c
+!src/cod/0036f048.c
+!src/cod/00372028.c
 !src/cod/0036cc08.c
 !src/cod/00356988.c
 !src/cod/0035f900.c
@@ -3998,6 +4002,9 @@
 !src/cod/00360520.c
 !src/cod/00360878.c
 !src/cod/00366fe0.c
+!src/cod/003670e8.c
+!src/cod/00367550.c
+!src/cod/00367dc0.c
 !src/cod/00368a28.c
 !src/cod/0036b798.c
 !src/cod/0036ba50.c
@@ -4237,6 +4244,7 @@
 !include/godhand/sndBank.h
 !include/godhand/regTbl.h
 !include/godhand/iopReq.h
+!include/godhand/MpsDec.h
 !include/godhand/MpvHandle.h
 !include/godhand/MpvPicAtr.h
 !include/godhand/criSjIf.h
