@@ -38,6 +38,15 @@
      ((unsigned long)(afail) << 12) | ((unsigned long)(date) << 14) | ((unsigned long)(datm) << 15) | \
      ((unsigned long)(zte) << 16) | ((unsigned long)(ztst) << 17))
 
+#define GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \
+    ((unsigned long)(wms) | ((unsigned long)(wmt) << 2) | ((unsigned long)(minu) << 4) | \
+     ((unsigned long)(maxu) << 14) | ((unsigned long)(minv) << 24) | ((unsigned long)(maxv) << 34))
+#define GS_SET_XYOFFSET(ofx, ofy) ((unsigned long)(ofx) | ((unsigned long)(ofy) << 32))
+#define GS_SET_ZBUF(zbp, psm, zmsk) \
+    ((unsigned long)(zbp) | ((unsigned long)(psm) << 24) | ((unsigned long)(zmsk) << 32))
+#define GS_SET_TEXA(ta0, aem, ta1) \
+    ((unsigned long)(ta0) | ((unsigned long)(aem) << 15) | ((unsigned long)(ta1) << 32))
+
 #define GS_ZTST_ALWAYS  1               /* TEST's ZTST: every pixel passes */
 #define GS_ZTST_GEQUAL  2               /* TEST's ZTST: pixels with Z >= the buffer's pass */
 
