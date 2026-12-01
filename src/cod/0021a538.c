@@ -1350,17 +1350,19 @@ block_172:
                 if (irand() & 1) {
                     StoreMotionParamsBoth_2609A8(arg0, 5, 3, 0x37, -1, 0);
                     temp_v0_49 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                    var_a0_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x2580));
+                    var_a1_5 = 0x32;
                     var_v1_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x257C));
+                    var_a0_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x2580));
                 } else {
                     StoreMotionParamsBoth_2609A8(arg0, 5, 3, 0x37, -1, 0);
-                    temp_v0_50 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                    var_v1_4 = (*(s32 *)((u8 *)(temp_v0_50) + 0x2584));
-                    var_a0_4 = (*(s32 *)((u8 *)(temp_v0_50) + 0x2588));
+                    temp_v0_49 = (*(s32 *)((u8 *)(arg0) + 0x304));
+                    var_a1_5 = 0x32;
+                    var_v1_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x2584));
+                    var_a0_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x2588));
                 }
-                var_s3 = var_v1_4 + (*(s32 *)((u8 *)(arg0) + 0x304));
-                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
-                var_s1 = var_a0_4 + (*(s32 *)((u8 *)(arg0) + 0x304));
+                var_s3 = var_v1_4 + temp_v0_49;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = var_a1_5;
+                var_s1 = var_a0_4 + temp_v0_49;
                 (*(s32 *)((u8 *)(arg0) + 0x5F4)) = 0;
             }
             break;
