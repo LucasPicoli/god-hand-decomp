@@ -740,8 +740,8 @@ void func_0021A538(void *arg0) {
                 var_v1 = (*(s32 *)((u8 *)(temp_v0_4) + 0x150));
                 var_a0 = (*(s32 *)((u8 *)(temp_v0_4) + 0x154));
             }
-            var_s3 = var_v1 + temp_v0_4;
             var_s1 = var_a0 + temp_v0_4;
+            var_s3 = var_v1 + temp_v0_4;
             if ((*(f32 *)((u8 *)(arg0) + 0x618)) > 2.89f) {
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 1, 0x37, -1, 0);
                 temp_v0_5 = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -1150,8 +1150,8 @@ block_172:
             case 0:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_36 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s1 = (*(s32 *)((u8 *)(temp_v0_36) + 0x1150)) + temp_v0_36;
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_36) + 0x114C)) + temp_v0_36;
+                var_s1 = (*(s32 *)((u8 *)(temp_v0_36) + 0x1150)) + temp_v0_36;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
                         s32 base = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -1164,8 +1164,8 @@ block_172:
             case 1:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_37 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s1 = (*(s32 *)((u8 *)(temp_v0_37) + 0x115C)) + temp_v0_37;
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_37) + 0x1158)) + temp_v0_37;
+                var_s1 = (*(s32 *)((u8 *)(temp_v0_37) + 0x115C)) + temp_v0_37;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
                         s32 base = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -1178,8 +1178,8 @@ block_172:
             case 2:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_38 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s1 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1168)) + temp_v0_38;
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1164)) + temp_v0_38;
+                var_s1 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1168)) + temp_v0_38;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
                         s32 base = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -2235,8 +2235,8 @@ block_414:
             case 0:                             /* switch 19 */
                 StoreMotionParamsBoth_2609A8(arg0, 0xA, 0, 0x3D, 0, 0xf0);
                 temp_v0_101 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s1 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F04)) + temp_v0_101;
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F00)) + temp_v0_101;
+                var_s1 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F04)) + temp_v0_101;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
                         s32 base = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -2608,14 +2608,14 @@ block_414:
             }
             StoreMotionParamsBoth_2609A8(arg0, 0x28, 0, 0x3E, -1, 0);
             temp_v0_124 = (*(s32 *)((u8 *)(arg0) + 0x304));
-            var_s3 = (*(s32 *)((u8 *)(temp_v0_124) + 0x1C30)) + temp_v0_124;
             var_s1 = (*(s32 *)((u8 *)(temp_v0_124) + 0x1C34)) + temp_v0_124;
+            var_s3 = (*(s32 *)((u8 *)(temp_v0_124) + 0x1C30)) + temp_v0_124;
             var_s6 = 0x58;
             if (cCoreSave_getGameLevel(&D_00569B70) != 5) {
                 var_s5 = 0x4C;
             } else {
-                var_s5 = 0x4D;
                 var_s1 = (*(s32 *)((u8 *)((*(s32 *)((u8 *)(arg0) + 0x304))) + 0x1C38)) + (*(s32 *)((u8 *)(arg0) + 0x304));
+                var_s5 = 0x4D;
             }
             break;
         case 0x221:                             /* switch 2 */
@@ -3282,8 +3282,8 @@ block_761:
 block_799:
                     (*(u8 *)((u8 *)(arg0) + 0x2F7)) = 0U;
                     (*(u8 *)((u8 *)(arg0) + 0x2F5)) = 0x6C;
-                    (*(u8 *)((u8 *)(arg0) + 0x2F4)) = 0;
                     (*(u8 *)((u8 *)(arg0) + 0x2F6)) = 0U;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F4)) = 0;
                     break;
                 }
                 if ((*(s32 *)((u8 *)(arg0) + 0x564)) == 0x25B) {
