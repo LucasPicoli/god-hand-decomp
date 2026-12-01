@@ -194,7 +194,6 @@ void func_0021A538(void *arg0) {
     u32 var_a0_2;
     u32 var_a1;
     u32 var_a1_2;
-    u32 var_s0_2;
     u32 var_s0_3;
     u8 temp_v0;
     s32 temp_a1_108;
@@ -2760,12 +2759,20 @@ block_509:
         case 0x275:                             /* switch 2 */
         case 0x276:                             /* switch 2 */
             if ((*(f32 *)((u8 *)(arg0) + 0x618)) < 9.0f) {
-                var_s0_2 = irand() % 3U;
+                var_s0_3 = irand() % 3U;
                 if ((*(s32 *)((u8 *)(arg0) + 0x16D4)) & 0x80) {
-                    var_s0_2 = (irand() & 1) ? 3U : 1U;
+                    var_s0_3 = 1;
+                    if (irand() & 1) {
+                        var_s0_3 = 3;
+                    }
                 }
                 temp_a2_2 = (*(s32 *)((u8 *)(arg0) + 0x16D4));
-                var_s0_3 = (temp_a2_2 & 0x10000) ? 1U : ((temp_a2_2 & 0x100) ? 1U : var_s0_2);
+                if (temp_a2_2 & 0x100) {
+                    var_s0_3 = 1;
+                }
+                if (temp_a2_2 & 0x10000) {
+                    var_s0_3 = 1;
+                }
                 if (temp_a2_2 & 0x200) {
                     var_s0_3 = (temp_a2_2 & 0x80) ? 3U : 1U;
                 }
