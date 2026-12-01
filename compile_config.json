@@ -20049,6 +20049,11 @@
       "path": "src/cod/00299de0.c",
       "compiler": "sn-2.95.3-136",
       "as": "sn"
+    },
+    {
+      "path": "src/cod/0029ac10.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn"
     }
   ],
   "_carved_funcs_doc": [
@@ -88083,6 +88088,13 @@
       "vaddr": "0x00299DE0",
       "size": 3628,
       "tu": "src/cod/00299de0.c"
+    },
+    {
+      "name": "func_0029AC10",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0029AC10",
+      "size": 3752,
+      "tu": "src/cod/0029ac10.c"
     }
   ],
   "build_dir": "build",
