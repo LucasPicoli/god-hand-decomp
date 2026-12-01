@@ -221,6 +221,14 @@ extern void func_002831C8(struct cGameObj *self, unsigned int kind, unsigned cha
  * point to test, self's position when 0. */
 void func_002A87E8(struct cGameObj *self, cVec *ref);
 
+#define FX_KIND_NONE 0x4E2
+
+/* 1 when kind names a valid effect slot (not FX_KIND_NONE). */
+static __inline__ int fxKind_isSet(int kind)
+{
+    return kind != FX_KIND_NONE;
+}
+
 /* cGameObj::SetTgtTurn: turn rot.y toward target by at most rate (scaled by
  * D_007479FC), through Turn_dest and Adjust_theta. */
 void cGameObj_SetTgtTurn(struct cGameObj *self, const cVec *target, float rate);
