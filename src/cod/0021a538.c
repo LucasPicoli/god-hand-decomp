@@ -766,8 +766,8 @@ void func_0021A538(void *arg0) {
                     StoreMotionParamsBoth_2609A8(arg0, 0xF, 0, 0x37, -1, 0);
                     temp_v0_6 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s3 = (*(s32 *)((u8 *)(temp_v0_6) + 0x19C)) + temp_v0_6;
-                    (*(s32 *)((u8 *)(arg0) + 0x5F4)) = 1;
                     var_s1 = (*(s32 *)((u8 *)(temp_v0_6) + 0x1A0)) + temp_v0_6;
+                    (*(s32 *)((u8 *)(arg0) + 0x5F4)) = 1;
                 }
             }
             break;
@@ -919,8 +919,8 @@ block_125:
                         StoreMotionParamsBoth_2609A8(arg0, 0x1E, 0, 0x3E, -1, 0);
                         temp_v0_21 = (*(s32 *)((u8 *)(arg0) + 0x304));
                         var_s3 = (*(s32 *)((u8 *)(temp_v0_21) + 0x69C)) + temp_v0_21;
-                        (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                         var_s1 = (*(s32 *)((u8 *)(temp_v0_21) + 0x6A0)) + temp_v0_21;
+                        (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
                         break;
                     case 2:
                     case 3:
@@ -979,8 +979,8 @@ block_125:
                 StoreMotionParamsBoth_2609A8(arg0, 0x1E, 0, 0x3E, -1, 0);
                 temp_v0_52 = (*(s32 *)((u8 *)(arg0) + 0x304));
                 var_a1_3 = 0x32;
-                var_v1_3 = (*(s32 *)((u8 *)(temp_v0_52) + 0x69C));
                 var_a0_3 = (*(s32 *)((u8 *)(temp_v0_52) + 0x6A0));
+                var_v1_3 = (*(s32 *)((u8 *)(temp_v0_52) + 0x69C));
                 goto block_234;
             }
             break;
@@ -1150,8 +1150,8 @@ block_172:
             case 0:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_36 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_36) + 0x114C)) + temp_v0_36;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_36) + 0x1150)) + temp_v0_36;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_36) + 0x114C)) + temp_v0_36;
                 var_v0_5 = 0x32;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
@@ -1164,8 +1164,8 @@ block_172:
             case 1:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_37 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_37) + 0x1158)) + temp_v0_37;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_37) + 0x115C)) + temp_v0_37;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_37) + 0x1158)) + temp_v0_37;
                 var_v0_5 = 0x32;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
@@ -1177,8 +1177,8 @@ block_172:
             case 2:                             /* switch 9 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, -1, 0);
                 temp_v0_38 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1164)) + temp_v0_38;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1168)) + temp_v0_38;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_38) + 0x1164)) + temp_v0_38;
                 var_v0_5 = 0x32;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
@@ -1350,8 +1350,8 @@ block_172:
                 if (irand() & 1) {
                     StoreMotionParamsBoth_2609A8(arg0, 5, 3, 0x37, -1, 0);
                     temp_v0_49 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                    var_v1_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x257C));
                     var_a0_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x2580));
+                    var_v1_4 = (*(s32 *)((u8 *)(temp_v0_49) + 0x257C));
                 } else {
                     StoreMotionParamsBoth_2609A8(arg0, 5, 3, 0x37, -1, 0);
                     temp_v0_50 = (*(s32 *)((u8 *)(arg0) + 0x304));
@@ -1386,9 +1386,9 @@ block_172:
             var_v1_3 = (*(s32 *)((u8 *)(temp_v0_52) + 0x15DC));
             var_a0_3 = (*(s32 *)((u8 *)(temp_v0_52) + 0x15E0));
 block_234:
-            var_s3 = var_v1_3 + temp_v0_52;
             (*(s32 *)((u8 *)(arg0) + 0x5F0)) = var_a1_3;
             var_s1 = var_a0_3 + temp_v0_52;
+            var_s3 = var_v1_3 + temp_v0_52;
             break;
         case 0x241:                             /* switch 2 */
             temp_s0 = irand() % 3U;
@@ -1538,8 +1538,8 @@ block_234:
             case 0:                             /* switch 13 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x16, 0x37, 0, 0xf0);
                 temp_v0_64 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_64) + 0x347C)) + temp_v0_64;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_64) + 0x3480)) + temp_v0_64;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_64) + 0x347C)) + temp_v0_64;
                 var_s5 = 1;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 2;
@@ -1553,8 +1553,8 @@ block_234:
             case 1:                             /* switch 13 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x16, 0x37, 0, 0xf0);
                 temp_v0_65 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_65) + 0x3488)) + temp_v0_65;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_65) + 0x348C)) + temp_v0_65;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_65) + 0x3488)) + temp_v0_65;
                 var_s5 = 3;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 4;
@@ -1568,8 +1568,8 @@ block_234:
             case 2:                             /* switch 13 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x16, 0x44, 0, 0xf0);
                 temp_v0_66 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_66) + 0x3494)) + temp_v0_66;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_66) + 0x3498)) + temp_v0_66;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_66) + 0x3494)) + temp_v0_66;
                 var_s5 = 5;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 6;
@@ -1583,8 +1583,8 @@ block_234:
             case 3:                             /* switch 13 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x17, 0x44, 0, 0xf0);
                 temp_v0_67 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_67) + 0x34AC)) + temp_v0_67;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_67) + 0x34B0)) + temp_v0_67;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_67) + 0x34AC)) + temp_v0_67;
                 var_s5 = 9;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 0xA;
@@ -1620,8 +1620,8 @@ block_234:
             if ((*(s32 *)((u8 *)(arg0) + 0x16D4)) & 0x100000) {
                 StoreMotionParamsBoth_2609A8(arg0, 0x14, 0x1A, 0x37, 0, 0xf0);
                 temp_v0_69 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_69) + 0x35AC)) + temp_v0_69;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_69) + 0x35B0)) + temp_v0_69;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_69) + 0x35AC)) + temp_v0_69;
                 var_s5 = 0x19;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 0x1A;
@@ -1638,8 +1638,8 @@ block_234:
             case 1:
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x16, 0x37, 0, 0xf0);
                 temp_v0_73 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_73) + 0x3520)) + temp_v0_73;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_73) + 0x3524)) + temp_v0_73;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_73) + 0x3520)) + temp_v0_73;
                 var_s5 = 4;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     var_s5 = 5;
@@ -1705,8 +1705,8 @@ block_234:
             temp_v0_74 = (*(s32 *)((u8 *)(arg0) + 0x304));
             temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x700));
             var_s3 = (*(s32 *)((u8 *)(temp_v0_74) + 0x15DC)) + temp_v0_74;
-            (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0xF;
             var_s1 = (*(s32 *)((u8 *)(temp_v0_74) + 0x15E0)) + temp_v0_74;
+            (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0xF;
             if (temp_a2 != 0) {
                 if (Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(temp_a2) == 0) {
                     StoreMotionParamsBoth_2609A8(arg0, 0x14, 0, 0x37, 0, 0xf0);
@@ -2233,8 +2233,8 @@ block_414:
             case 0:                             /* switch 19 */
                 StoreMotionParamsBoth_2609A8(arg0, 0xA, 0, 0x3D, 0, 0xf0);
                 temp_v0_101 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                var_s3 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F00)) + temp_v0_101;
                 var_s1 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F04)) + temp_v0_101;
+                var_s3 = (*(s32 *)((u8 *)(temp_v0_101) + 0x1F00)) + temp_v0_101;
                 var_v0_5 = 0x32;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
                     {
@@ -2371,8 +2371,8 @@ block_509:
                 StoreMotionParamsBoth_2609A8(arg0, 0x32, 0x1B, 0x45, 1, 0x28);
                 var_s6 = 0x4E2;
                 temp_v0_111 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                temp_a1_96 = (*(s32 *)((u8 *)(temp_v0_111) + 0x19EC));
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_111) + 0x19E8)) + temp_v0_111;
+                temp_a1_96 = (*(s32 *)((u8 *)(temp_v0_111) + 0x19EC));
                 (*(f32 *)((u8 *)(arg0) + 0x604)) = 35.0f;
                 var_s1 = temp_a1_96 + temp_v0_111;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
@@ -2453,8 +2453,8 @@ block_509:
                 StoreMotionParamsBoth_2609A8(arg0, 0x46, 0x1B, 0x45, 1, 0x28);
                 var_s6 = 0x4E2;
                 temp_v0_117 = (*(s32 *)((u8 *)(arg0) + 0x304));
-                temp_a1_102 = (*(s32 *)((u8 *)(temp_v0_117) + 0x30DC));
                 var_s3 = (*(s32 *)((u8 *)(temp_v0_117) + 0x30D8)) + temp_v0_117;
+                temp_a1_102 = (*(s32 *)((u8 *)(temp_v0_117) + 0x30DC));
                 (*(f32 *)((u8 *)(arg0) + 0x604)) = 35.0f;
                 var_s1 = temp_a1_102 + temp_v0_117;
                 if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
