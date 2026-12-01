@@ -139,7 +139,6 @@ void func_0021A538(void *arg0) {
     s32 var_s0;
     s32 var_s6;
     s32 var_v0_18;
-    s32 var_v0_19;
     s32 var_v0_24;
     s32 var_v0_5;
     s32 var_v1;
@@ -1392,7 +1391,11 @@ block_234:
             break;
         case 0x241:                             /* switch 2 */
             temp_s0 = irand() % 3U;
-            temp_a0_3 = (func_0012C4F0(temp_fp) == 0) ? temp_s0 : 2U;
+            if (func_0012C4F0(temp_fp) != 0) {
+                temp_a0_3 = 2;
+            } else {
+                temp_a0_3 = temp_s0;
+            }
             switch (temp_a0_3) {                /* switch 12; irregular */
             default:                            /* switch 12 */
             case 0:                             /* switch 12 */
@@ -2396,7 +2399,8 @@ block_509:
                     temp_v1_62 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s1 = (*(s32 *)((u8 *)(temp_v1_62) + 0x3088)) + temp_v1_62;
                 }
-                var_v0_19 = 0x28;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x28;
+                (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
                 break;
             case 1:                             /* switch 22 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x46, 0x31, 0x3E, 1, 0x28);
@@ -2408,7 +2412,8 @@ block_509:
                     temp_v1_63 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s1 = (*(s32 *)((u8 *)(temp_v1_63) + 0x30D4)) + temp_v1_63;
                 }
-                var_v0_19 = 0xF;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0xF;
+                (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
                 break;
             case 2:                             /* switch 22 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x46, 0x30, 0x3E, 1, 0x28);
@@ -2420,7 +2425,8 @@ block_509:
                     temp_v1_64 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s1 = (*(s32 *)((u8 *)(temp_v1_64) + 0x3094)) + temp_v1_64;
                 }
-                var_v0_19 = 0x1E;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x1E;
+                (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
                 break;
             case 3:                             /* switch 22 */
                 StoreMotionParamsBoth_2609A8(arg0, 0x46, 0x31, 0x3E, 1, 0x28);
@@ -2432,7 +2438,8 @@ block_509:
                     temp_v1_65 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s1 = (*(s32 *)((u8 *)(temp_v1_65) + 0x30AC)) + temp_v1_65;
                 }
-                var_v0_19 = 0x1E;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x1E;
+                (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
                 break;
             case 4:                             /* switch 22 */
                 StoreMotionParams_2609E0(arg0, 0x46, 0x30, 0x37, 1, 0x28);
@@ -2444,11 +2451,10 @@ block_509:
                     temp_v1_66 = (*(s32 *)((u8 *)(arg0) + 0x304));
                     var_s1 = (*(s32 *)((u8 *)(temp_v1_66) + 0x30B8)) + temp_v1_66;
                 }
-                var_v0_19 = 0x32;
+                (*(s32 *)((u8 *)(arg0) + 0x5F0)) = 0x32;
+                (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
                 break;
             }
-            (*(s32 *)((u8 *)(arg0) + 0x5F0)) = var_v0_19;
-            (*(f32 *)((u8 *)(arg0) + 0x604)) = 30.0f;
             if ((cCoreSave_getGameLevel(&D_00569B70) >= 2) && !(irand() & 3) && ((*(f32 *)((u8 *)(arg0) + 0x618)) < 4.84f)) {
                 StoreMotionParamsBoth_2609A8(arg0, 0x46, 0x1B, 0x45, 1, 0x28);
                 var_s6 = 0x4E2;
@@ -3058,10 +3064,10 @@ block_509:
                 }
                 break;
             }
-            if ((*(u8 *)((u8 *)(arg0) + 0x17C3)) == 0) {
-                temp_v0_2 |= 2;
-            } else {
+            if ((*(u8 *)((u8 *)(arg0) + 0x17C3)) != 0) {
                 temp_v0_2 &= ~2;
+            } else {
+                temp_v0_2 |= 2;
             }
             break;
         }
@@ -3295,9 +3301,11 @@ block_804:
                 }
                 temp_v1_104 = (*(s32 *)((u8 *)(arg0) + 0x564));
                 if (temp_v1_104 != 0x260) {
-                    if ((temp_v1_104 >= 0x260) && (temp_v1_104 < 0x266)) {
-                        if (temp_v1_104 >= 0x264) {
-                            goto block_810;
+                    if (temp_v1_104 >= 0x260) {
+                        if (temp_v1_104 < 0x266) {
+                            if (temp_v1_104 >= 0x264) {
+                                goto block_810;
+                            }
                         }
                     }
                 } else {
