@@ -3156,7 +3156,15 @@ block_509:
             (*(f32 *)((u8 *)(arg0) + 0x104)) = temp_f1_3;
             (*(f32 *)((u8 *)(arg0) + 0x104)) = Adjust_theta(temp_f1_3);
         }
-        if (moveMotion(arg0) == 0) {
+        if (moveMotion(arg0) != 0) {
+            cObjBase_addNullSpeed_Rotation(arg0, 1.0f);
+            cObjBase_addNullSpeed(arg0, 1.0f);
+            if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(temp_fp) == 0) {
+                func_002705D8(arg0);
+            } else {
+                goto block_799;
+            }
+        } else {
             (*(f32 *)((u8 *)(arg0) + 0x338)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x338)) * (*(f32 *)((u8 *)(arg0) + 0x608)));
             cObjBase_addNullSpeed_Rotation(arg0, 1.0f);
             cObjBase_addNullSpeed(arg0, 1.0f);
@@ -3267,12 +3275,17 @@ block_778:
             func_00260B30(arg0);
             if ((cCoreSave_getGameLevel(&D_00569B70) >= 3) && ((*(u16 *)((u8 *)(arg0) + 0x3AC)) & 0x10)) {
                 if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(temp_fp) != 0) {
-                    goto block_799;
+block_799:
+                    (*(u8 *)((u8 *)(arg0) + 0x2F7)) = 0U;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F5)) = 0x6C;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F4)) = 0;
+                    (*(u8 *)((u8 *)(arg0) + 0x2F6)) = 0U;
+                    break;
                 }
                 if ((*(s32 *)((u8 *)(arg0) + 0x564)) == 0x25B) {
-                    (*(s32 *)((u8 *)(arg0) + 0x1864)) = 0U;
+                    (*(u8 *)((u8 *)(arg0) + 0x1864)) = 0U;
                 }
-                if (((*(s32 *)((u8 *)(arg0) + 0x1864)) != 0) || (func_00262AA8(arg0) == 0)) {
+                if (((*(u8 *)((u8 *)(arg0) + 0x1864)) != 0) || (func_00262AA8(arg0) == 0)) {
                     goto block_804;
                 }
             } else {
@@ -3291,18 +3304,6 @@ block_804:
 block_810:
                     (*(u16 *)((u8 *)(arg0) + 0x3AC)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x3AC)) & 0xFEFF);
                 }
-            }
-        } else {
-            cObjBase_addNullSpeed_Rotation(arg0, 1.0f);
-            cObjBase_addNullSpeed(arg0, 1.0f);
-            if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(temp_fp) == 0) {
-                func_002705D8(arg0);
-            } else {
-block_799:
-                (*(u8 *)((u8 *)(arg0) + 0x2F7)) = 0U;
-                (*(u8 *)((u8 *)(arg0) + 0x2F5)) = 0x6C;
-                (*(u8 *)((u8 *)(arg0) + 0x2F4)) = 0;
-                (*(u8 *)((u8 *)(arg0) + 0x2F6)) = 0U;
             }
         }
         break;
