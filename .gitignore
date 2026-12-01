@@ -1779,6 +1779,7 @@
 !src/cod/00373ff0.c
 !src/cod/00213ea8.c
 !src/cod/00172570.c
+!src/cod/00172850.cc
 !src/cod/002ac5b0.c
 !src/cod/002a48a8.c
 !src/cod/00138470.c
@@ -1981,6 +1982,7 @@
 !src/cod/0037d680.c
 !src/cod/00100378.c
 !src/cod/001bbf68.c
+!src/cod/001bc748.cc
 !src/cod/00174890.c
 !src/cod/00280be0.c
 !src/cod/0017fda0.c
@@ -2232,6 +2234,7 @@
 !src/cod/0027b810.c
 !src/cod/0036d6b0.c
 !src/cod/001a34c0.c
+!src/cod/001a3860.c
 !src/cod/0024ae50.c
 !src/cod/003999a8.c
 !src/cod/003a4af0.c
@@ -2935,13 +2938,20 @@
 !src/cod/001994a0.c
 !src/cod/0019f588.c
 !src/cod/00175b58.c
+!src/cod/00175f38.cc
 !src/cod/001771e0.c
+!src/cod/001775c0.cc
 !src/cod/00190948.c
+!src/cod/00190d28.cc
 !src/cod/001965f8.c
+!src/cod/001969d8.cc
 !src/cod/00197c20.c
+!src/cod/00198000.cc
 !src/cod/001a13e8.c
+!src/cod/001a17c8.cc
 !src/cod/0017caf0.c
 !src/cod/001a2aa8.c
+!src/cod/001a2e88.cc
 !src/cod/00181cf8.c
 !src/cod/0018d370.c
 !src/cod/00179470.c
@@ -3038,6 +3048,7 @@
 !include/godhand/cObjSimple.h
 !include/godhand/cOl21.h
 !include/godhand/cOl40.h
+!include/godhand/cOmBreak.h
 !include/godhand/ColiseumBattle.h
 !include/godhand/ColiseumEmSelect.h
 !include/godhand/cOm4f.h
@@ -3293,6 +3304,7 @@
 !src/cod/002ae4a8.c
 !src/cod/0010d0e0.c
 !src/cod/001be068.c
+!src/cod/001be198.c
 !src/cod/0011b3e8.c
 !src/cod/001b1760.c
 !src/cod/0018a680.c
@@ -3357,6 +3369,8 @@
 !src/cod/0017c3a0.c
 !src/cod/00146f18.c
 !src/cod/001c2c40.c
+!src/cod/001c2da0.c
+!src/cod/001c3090.cc
 !src/cod/001df890.c
 !src/cod/0014e5d0.c
 !src/cod/0014e690.c
@@ -3421,6 +3435,7 @@
 !src/cod/0013c298.c
 !src/cod/00150538.c
 !src/cod/001895d8.c
+!src/cod/00189818.cc
 !src/cod/001aa058.c
 !src/cod/0017d488.c
 !src/cod/001816e8.c
@@ -4139,6 +4154,7 @@
 !src/cod/00187a78.c
 !src/cod/00188b50.c
 !src/cod/0018f618.c
+!src/cod/0018f858.c
 !src/cod/00192d20.c
 !src/cod/00193550.c
 !src/cod/00194558.c
@@ -4457,6 +4473,7 @@
 !src/cod/0015ddf8.c
 !src/cod/0015e708.c
 !src/cod/001b48e0.c
+!src/cod/001b4a18.c
 !src/cod/001b8030.c
 !src/cod/001d4720.c
 !src/cod/001d47e8.c

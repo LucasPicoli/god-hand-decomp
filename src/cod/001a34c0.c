@@ -21,8 +21,9 @@ extern void func_00147C88(void *a0, void *a1, int a2);
 
 
 
+/* groupIdx isn't read; func_001A3860 passes it (in $t0). */
 __attribute__((section(".text.func_001A34C0")))
-void func_001A34C0(char *a0, int a1, float *a2, float *a3)
+void func_001A34C0(char *a0, int a1, float *a2, float *a3, int groupIdx)
 {
     unsigned char frame[0x40] __attribute__((aligned(16)));
     int obj1,obj2,obj3,obj4;
