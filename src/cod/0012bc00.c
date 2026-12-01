@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 */
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
+#include "godhand/cOmbe.h"
 #include "godhand/mtx.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vecInline.h"
@@ -113,5 +114,6 @@ void func_0012BC00(cGameObj *self, int type, unsigned int side)
     cVec_copy3(obj->pos, &pos);
     cVec_copy3(&obj->posA, obj->pos);
     vec3_set(&obj->rot.x, 0.0f, 0.0f, 0.0f);
-    cOmbe_SetSpeed(obj, self, &speed, type);
+    /* (cOmbe *): CreateObj returns cGameObj *, and kind PL_THROWN_KIND is a cOmbe */
+    cOmbe_SetSpeed((cOmbe *)obj, self, &speed, type);
 }

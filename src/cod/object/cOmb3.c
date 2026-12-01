@@ -1,7 +1,8 @@
 /* TU: cOmb3 [object] - recovered C++ class. */
+#include "godhand/cOmb3.h"
 
 __attribute__((section(".text.cOmb3_SetPointTbl")))
-void cOmb3_SetPointTbl(void *a0, int a1, short a2) {
-    *(int *)((char *)a0 + 0x604) = a1;
-    *(short *)((char *)a0 + 0x608) = a2;
+void cOmb3_SetPointTbl(cOmb3 *self, cVec *tbl, unsigned short num) {
+    self->nodes = tbl;
+    self->nodeNum = num;
 }

@@ -9,6 +9,8 @@
  */
 #ifndef GODHAND_CRECORDINDEX_H
 #define GODHAND_CRECORDINDEX_H
+/* The object the header comment describes; the record is defined below. */
+extern struct cRecordIndex D_005FEC58;
 
 #define RECORDINDEX_RECORD_SIZE 0x24
 

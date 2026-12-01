@@ -1,12 +1,12 @@
 /* sn-2.95.3-136: func_00181118, enemy phase update: run the handler of the current phase entry, regenerate one guard point every 4 frames, and on a new hit take its damage from the guard (breaking it at zero) with a hit sound. */
-extern void func_00180CD8(char *self);
-
 #include "godhand/cOmBase.h"
 #include "godhand/cModel.h"
 #include "godhand/cSnd.h"
 #include "godhand/emPhaseTable.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cGameObj.h"
+
+extern void func_00180CD8(cGameObj *self);
 
 __attribute__((section(".text.func_00181118")))
 void func_00181118(cGameObj *self)

@@ -18,6 +18,7 @@
 #include "godhand/cCockItem.h"
 #include "godhand/cCockPrintData.h"
 #include "godhand/cCockTutorial.h"
+#include "godhand/cCockScroll.h"
 #include "godhand/TrackSet.h"
 
 #define DISPMGR_SLOT_NUM  0x11          /* FindFreeSlotIndex_140C58 stops at 0x11 */
@@ -75,7 +76,8 @@ typedef struct DispMgr {
     cCockTutorial tutorial;             /* 0x1A20 */
     char unk1ADC[0x1AE0 - 0x1A20 - sizeof(cCockTutorial)];
     cCockPrintData gold;                /* 0x1AE0 the gold display, registered as kind 17 */
-    char unk1CB0[0x1E90 - 0x1CB0];
+    cCockScroll scroll;                 /* 0x1CB0 the message banner */
+    char unk1DC0[0x1E90 - 0x1DC0];
     TrackSet track;                     /* 0x1E90 */
     char unk2200[DISPMGR_SLOT_OFS - 0x1E90 - sizeof(TrackSet)];
     DispMgrSlot slot[DISPMGR_SLOT_NUM]; /* 0x22F0 */
@@ -92,6 +94,7 @@ typedef char DispMgr_getPoint_check[((int)&((DispMgr *)0)->getPoint == 0x15C0) ?
 typedef char DispMgr_item_check[((int)&((DispMgr *)0)->item == 0x1910) ? 1 : -1];
 typedef char DispMgr_tutorial_check[((int)&((DispMgr *)0)->tutorial == 0x1A20) ? 1 : -1];
 typedef char DispMgr_gold_check[((int)&((DispMgr *)0)->gold == 0x1AE0) ? 1 : -1];
+typedef char DispMgr_scroll_check[((int)&((DispMgr *)0)->scroll == 0x1CB0) ? 1 : -1];
 typedef char DispMgr_track_check[((int)&((DispMgr *)0)->track == 0x1E90) ? 1 : -1];
 typedef char DispMgr_slot_check[((int)&((DispMgr *)0)->slot == DISPMGR_SLOT_OFS) ? 1 : -1];
 typedef char DispMgr_ready_check[((int)&((DispMgr *)0)->ready == 0x23BC) ? 1 : -1];

@@ -1,3 +1,4 @@
+#include "godhand/cRecordIndex.h"
 #include "godhand/cObjBase.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cCamera.h"
@@ -18,7 +19,6 @@ typedef struct {
 } Tbl;
 
 
-extern char D_005FEC58[];
 extern Tbl D_0041F250;
 extern int D_00747A0C;
 extern void cCamera_reset(void *self);
@@ -248,7 +248,7 @@ void func_0016EE10(Owner *s, unsigned short a1)
     unsigned char n = 0;
     char *t;
 
-    t = func_002C9060(D_005FEC58, a1);
+    t = func_002C9060(&D_005FEC58, a1);
     if (t == 0)
         return;
     PART(0x10, 0x30C7, 1)

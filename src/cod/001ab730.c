@@ -5,24 +5,11 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/motion.h"
+#include "godhand/cOmOpenClose.h"
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cDamageUnit_SetDamageCollFlashActiveById(char *unit, int id, int on, short time);
-
-/* A gimmick that opens with a motion, flashes its damage volume and closes again. */
-typedef struct cOmOpenClose {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x608 - 0x5E0];
-    cDamageGive *give;                  /* 0x608 */
-    char unk60C[0x620 - 0x60C];
-    int giveId;                         /* 0x620 id of the volume to flash */
-    char unk624[0x9D0 - 0x624];
-    int flags;                          /* 0x9D0 bit 30 set while the open motion plays */
-    int timer;                          /* 0x9D4 set to 30 when it has closed */
-} cOmOpenClose;
-
-#define OPENCLOSE_OPENING  0x40000000
 
 __attribute__((section(".text.func_001AB730")))
 void func_001AB730(cOmOpenClose *self)

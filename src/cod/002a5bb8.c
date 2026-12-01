@@ -3,6 +3,7 @@
 #include "godhand/cSubScr.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/cRecordIndex.h"
 extern char D_004664A0[];
 extern void **D_003C2384;
 extern void *D_003C2388;
@@ -15,7 +16,6 @@ extern void *D_003C2648;
 extern char D_00580D20[];
 extern char D_005864E0[];
 extern char D_00754220[];
-extern char D_005FEC58[];
 
 extern int func_00150C10(void *a0, void *blk, int a2);
 extern void *SearchData(void *data, char *name, int a2);
@@ -54,6 +54,6 @@ void func_002A5BB8(unsigned char *step)
     func_002BF130(D_003C2648);
     ResetSlotArray_1FE6C8(D_00580D20, 0);
     ResetSlotArray_1FE6C8(D_005864E0, D_00754220);
-    func_002C8EF8(D_005FEC58);
+    func_002C8EF8(&D_005FEC58);
     *step = 2;
 }

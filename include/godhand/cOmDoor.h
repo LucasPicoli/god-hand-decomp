@@ -37,11 +37,21 @@ typedef struct cOmDoor {
     float size[3];                      /* 0x610 width, height, depth of the collision box */
     char unk61C[4];
     unsigned int flags620;              /* 0x620 */
-    char unk624[0x638 - 0x624];
+    char unk624[0x630 - 0x624];
+    short touchTime;                    /* 0x630 frames an actor (kind 0x100..0x1FE or 0x200..0x2FF) has touched it */
+    char unk632[2];
+    cGameObj *toucher;                  /* 0x634 that actor; both are cleared when the collision is gone or touches nothing */
     float closedHeading;                /* 0x638 heading while closed */
     char unk63C[4];
     float openHeading;                  /* 0x640 heading when swung open */
     void *collision;                    /* 0x644 solid collision object, 0 once released */
 } cOmDoor;
+
+/* Start the door swinging open, the way kind (DOOR_OPEN_*) names; nothing
+ * happens when it is open, locked or busy. */
+void cOmDoor_setOpen(cOmDoor *self, long kind, int instant);
+/* Swing the door shut, only while it is open and not already closing.
+ * arg1 is retail's unread bool (setClose__7cOmDoorb); func_001BC300 passes 0. */
+void cOmDoor_setClose(cOmDoor *self, int arg1);
 
 #endif

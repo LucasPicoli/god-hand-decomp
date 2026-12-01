@@ -7,15 +7,6 @@ extern void cModel_setTextureExchange(void *self, void *tex, int tbl, int n);
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-/* Address of the texture table at `off` in the data pack: the entry holds its offset from the pack. */
-#define COBJSIMPLE_MODEL_TBL(self, off) \
-    (*(int *)((self)->pack + (off)) + (int)(self)->pack)
-
 /* Find a texture-change mesh in the model (the second name if the first is missing) and,
  * for the object ids that have a table, start the texture exchange with `n`. */
 __attribute__((section(".text.cObjSimple__SetTexChange")))
@@ -36,51 +27,51 @@ void cObjSimple__SetTexChange(cObjSimple *self, int n) {
     }
     switch (self->actorId) {
     case 0x227:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x44);
+        val = COBJ_PACK_ENTRY(self, 0x44);
         break;
     case 0x228:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x48);
+        val = COBJ_PACK_ENTRY(self, 0x48);
         break;
     case 0x229:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x4C);
+        val = COBJ_PACK_ENTRY(self, 0x4C);
         break;
     case 0x22A:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x50);
+        val = COBJ_PACK_ENTRY(self, 0x50);
         break;
     case 0x22B:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x54);
+        val = COBJ_PACK_ENTRY(self, 0x54);
         break;
     case 0x22C:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x58);
+        val = COBJ_PACK_ENTRY(self, 0x58);
         break;
     case 0x22D:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x78);
+        val = COBJ_PACK_ENTRY(self, 0x78);
         break;
     case 0x22E:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x70);
+        val = COBJ_PACK_ENTRY(self, 0x70);
         break;
     case 0x243:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x80);
+        val = COBJ_PACK_ENTRY(self, 0x80);
         break;
     case 0x24A:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x64);
+        val = COBJ_PACK_ENTRY(self, 0x64);
         break;
     case 0x24B:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x6C);
+        val = COBJ_PACK_ENTRY(self, 0x6C);
         break;
     case 0x24C:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x74);
+        val = COBJ_PACK_ENTRY(self, 0x74);
         break;
     case 0x24D:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x7C);
+        val = COBJ_PACK_ENTRY(self, 0x7C);
         break;
     case 0x24E:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x88);
+        val = COBJ_PACK_ENTRY(self, 0x88);
         break;
     case 0x271:
     case 0x272:
     case 0x273:
-        val = COBJSIMPLE_MODEL_TBL(self, 0x5C);
+        val = COBJ_PACK_ENTRY(self, 0x5C);
         break;
     default:
         val = 0;

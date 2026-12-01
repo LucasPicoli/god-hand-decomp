@@ -15,7 +15,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 
-#define COL0E_FLAG2_FAKE    0x100       /* flags2: the object is in the fake state */
+#define COL0E_FLAG2_REAL    0x100       /* flags2: set while not in the fake state; cOl0e_setFake clears it going fake (0x173884..0x173890) and sets it leaving (0x1738C8) */
 #define COL0E_HIT_ACTIVE    0x1         /* cOl0eHit.flags: the hit entry is live */
 
 /* The hit entry the object registered: its flags are at 0x8. */

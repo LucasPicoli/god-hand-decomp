@@ -31,9 +31,6 @@ extern int func_0012BAF0(pl00 *pl);
 extern cGameObj *Getplayer(void);
 extern cGameObj *CreateObj(int kind, int dataId);
 extern void ReleaseObj(char *obj);
-/* Start the thrown object obj for move type `type`, moving along speed. owner
- * is the thrower, kept at obj+0x62C. */
-extern void cOmbe_SetSpeed(cGameObj *obj, cGameObj *owner, cVec *speed, int type);
 extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float max);
 extern void cHeatSys_SetHeatGage(cHeatSys *self, float heat);
 
