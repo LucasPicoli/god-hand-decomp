@@ -3,7 +3,7 @@
 #include "godhand/regTbl.h"
 extern int func_003A5678(int a0, int a1);
 extern int func_003943D0(RegEnt *elem);
-extern int func_00394348(int tbl, int count, int idx);
+extern int func_00394348(RegReloc *rel, int count, int idx);
 
 
 __attribute__((section(".text.func_00394668")))

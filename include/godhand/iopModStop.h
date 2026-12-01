@@ -12,7 +12,7 @@
 #define IOPMOD_ERR_UNKNOWN   5      /* the record is not in the list */
 #define IOPMOD_ERR_UNLINK    0xB    /* unlinking its symbols failed */
 
-/* The stop hook, stored in what regTbl.h calls unk14 (bytes 0x14..0x2F). */
+/* The stop hook at 0x1C, what regTbl.h calls fini. */
 typedef struct IopModStop {
     char unk00[0x1C];
     void (*stop)(void);                 /* 0x1C */
