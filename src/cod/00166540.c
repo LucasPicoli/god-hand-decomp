@@ -4,6 +4,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/vu0.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cSubScrMenu.h"
 
 extern void cHeap_free(int heap, int *block);
 extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, char *heap, int a4, int a5, int a6, int a7);
@@ -12,22 +13,12 @@ extern unsigned int D_00747A78;
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 extern void cCamManager_setSubScrCamera(void *cam, int mode);
 
-/* A holder that keeps one file read in memory: the block at 0x298 and the disc job id at 0x29C. */
-typedef struct FileHolder {
-    char unk000[0x298];
-    int *data;                          /* 0x298 loaded block, 0 when empty */
-    int jobId;                          /* 0x29C disc job that filled it */
-} FileHolder;
-
 extern char D_00583F20[];               /* cDvd */
 extern char D_00754230[];               /* heap the file is read into */
 
-
-
-
 /* Frees the held block, reads the named file into it again and waits for the read. */
 __attribute__((section(".text.FileHolder_reload")))
-void FileHolder_reload(FileHolder *self, const char *name) {
+void FileHolder_reload(cSubScrMenu *self, const char *name) {
     if (self->data != 0) {
         cHeap_free(self->data[-8], self->data);
     }
@@ -41,11 +32,6 @@ typedef struct cGameObjCam {
     char unk5B0[0x763 - sizeof(cGameObj)];
     unsigned char camOn;                /* 0x763 */
 } cGameObjCam;
-
-
-
-
-
 
 #define SYSFLAG_CAMHOLD  0x10000        /* bit of D_00747A78 */
 
