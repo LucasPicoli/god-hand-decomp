@@ -26,25 +26,13 @@ extern int irand(void);
 static inline void Em_endFlinchDown(cEm00 *self)
 {
     if (self->emFlags2 & EMFLAG2_GET_UP) {
-        self->mode = 2;
-        self->phase = 2;
-        self->step = 0;
-        self->stepArg = 0;
+        cEm00_setState(self, 2, 2, 0);
     } else if (self->flags1644 & EMFLAG1644_STAY_DOWN) {
-        self->mode = 2;
-        self->phase = 3;
-        self->step = 0;
-        self->stepArg = 0;
+        cEm00_setState(self, 2, 3, 0);
     } else if (func_0025FE30(self, 0x1000000, 0) != 0) {
-        self->mode = 2;
-        self->phase = 2;
-        self->step = 0;
-        self->stepArg = 0;
+        cEm00_setState(self, 2, 2, 0);
     } else {
-        self->mode = 2;
-        self->phase = 1;
-        self->step = 0;
-        self->stepArg = 0;
+        cEm00_setState(self, 2, 1, 0);
     }
 }
 
@@ -336,6 +324,7 @@ void func_00253DE8(cEm00 *self)
                     break;
                 }
             }
+            /* redundant after the hp > 0 guard; without it the body is 5 words short */
             if (self->hp <= 0) {
                 counter = 0;
             }

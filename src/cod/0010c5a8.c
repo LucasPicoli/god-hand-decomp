@@ -20,7 +20,7 @@ extern void cModel_calcNullPart(cModel *self);
  * 0.04 times the XZ distance to the point at unk630. Step 0 starts the run
  * motion (the 0x6B4 pair, with stepArg set to 1, while D_005CB010 or stepArg
  * is set; the 0x4AC pair, with the partner in sub6A0 on its 0x4B4 pair, while
- * there is one) and falls into step 1, which runs at speed 1.6 or 1.3 in
+ * there is one; otherwise the 0x68 pair) and falls into step 1, which runs at speed 1.6 or 1.3 in
  * those cases. With unk5D8 other than 4 it turns by up to D_003BD478 toward
  * the side unk604 gives while unk61F is set, and moves on the motion's null
  * speed; with unk5D8 at 4 it turns toward unk15FC by up to pi/8 and moves
@@ -33,7 +33,6 @@ void func_0010C5A8(pl00 *self)
     cVec d;
     CVEC_TEMPS;
     float dist;
-    unsigned char st;
 
     CVEC_ZERO(d);
     if (self->base.hp <= 0)
@@ -45,8 +44,7 @@ void func_0010C5A8(pl00 *self)
     FPU_SQRT_S(dist, d.x * d.x + d.z * d.z);
     self->unk674 = dist * 0.04f;
 
-    st = self->base.step;
-    switch (st) {
+    switch (self->base.step) {
     case 0: {
         int motA, motB;
 

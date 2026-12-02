@@ -46,10 +46,10 @@ static __inline__ int DogRaceDog_msgNo(DogRaceDog *dog)
     return dog->stats.unk00;
 }
 
-/* The dog's finish value. */
-static __inline__ int DogRaceDog_raceTime(DogRaceDog *dog)
+/* The dog's odds times 10. */
+static __inline__ int DogRaceDog_odds10(DogRaceDog *dog)
 {
-    return dog->raceTime;
+    return dog->odds10;
 }
 
 /* Starts a race: rolls the five dogs from their stat tables, ranks them by
@@ -103,32 +103,33 @@ void DogRace_Load(DogRace *self)
             }
         }
         times = D_0042BC88;
+        /* unsigned: retail divides with divu */
         t = (unsigned int)irand() % (times.place[0].max - times.place[0].min) + times.place[0].min;
-        order[0]->raceTime = t;
+        order[0]->odds10 = t;
         if (t >= times.place[1].min) {
             t += (unsigned int)irand() % (times.place[1].max - t);
         } else {
             t = (unsigned int)irand() % (times.place[1].max - times.place[1].min) + times.place[1].min;
         }
-        order[1]->raceTime = t;
+        order[1]->odds10 = t;
         if (t >= times.place[2].min) {
             t += (unsigned int)irand() % (times.place[2].max - t);
         } else {
             t = (unsigned int)irand() % (times.place[2].max - times.place[2].min) + times.place[2].min;
         }
-        order[2]->raceTime = t;
+        order[2]->odds10 = t;
         if (t >= times.place[3].min) {
             t += (unsigned int)irand() % (times.place[3].max - t);
         } else {
             t = (unsigned int)irand() % (times.place[3].max - times.place[3].min) + times.place[3].min;
         }
-        order[3]->raceTime = t;
+        order[3]->odds10 = t;
         if (t >= times.place[4].min) {
             t += (unsigned int)irand() % (times.place[4].max - t);
         } else {
             t = (unsigned int)irand() % (times.place[4].max - times.place[4].min) + times.place[4].min;
         }
-        order[4]->raceTime = t;
+        order[4]->odds10 = t;
     }
     func_001EBF50((char *)self, 0, 0);
     func_001EBF50((char *)self, 1, 0);
@@ -174,9 +175,9 @@ void DogRace_Load(DogRace *self)
     CustomIDWork_setSlotMessNo((char *)&self->result, 2, DogRaceDog_msgNo(&self->dog[2]));
     CustomIDWork_setSlotMessNo((char *)&self->result, 3, DogRaceDog_msgNo(&self->dog[3]));
     CustomIDWork_setSlotMessNo((char *)&self->result, 4, DogRaceDog_msgNo(&self->dog[4]));
-    func_001ED050((char *)&self->result, 0, DogRaceDog_raceTime(&self->dog[0]));
-    func_001ED050((char *)&self->result, 1, DogRaceDog_raceTime(&self->dog[1]));
-    func_001ED050((char *)&self->result, 2, DogRaceDog_raceTime(&self->dog[2]));
-    func_001ED050((char *)&self->result, 3, DogRaceDog_raceTime(&self->dog[3]));
-    func_001ED050((char *)&self->result, 4, DogRaceDog_raceTime(&self->dog[4]));
+    func_001ED050((char *)&self->result, 0, DogRaceDog_odds10(&self->dog[0]));
+    func_001ED050((char *)&self->result, 1, DogRaceDog_odds10(&self->dog[1]));
+    func_001ED050((char *)&self->result, 2, DogRaceDog_odds10(&self->dog[2]));
+    func_001ED050((char *)&self->result, 3, DogRaceDog_odds10(&self->dog[3]));
+    func_001ED050((char *)&self->result, 4, DogRaceDog_odds10(&self->dog[4]));
 }

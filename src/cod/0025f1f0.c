@@ -60,6 +60,7 @@ void func_0025F1F0(cEm00 *self)
                 self->timer = 15.0f;
                 self->timer2 = 18.0f;
             }
+            /* the bit test repeats the enclosing one; without it the body is 4 words short */
             if ((self->emFlags2 & 0x100000) && (self->emNo == 0x249 || self->emNo == 0x24E)) {
                 cSnd_SeCall_2CBA48(&D_005FEE00, 0, 2, (cObj *)self, 0, 0, 0, 0);
                 KillEffect((int)self, 0xB, 2);
@@ -86,6 +87,7 @@ void func_0025F1F0(cEm00 *self)
                 cOmWeapon_setFall(self->weapon36D);
                 self->weapon36D = 0;
             }
+            /* the XOR compare is retail's: emNo != 0x21F is 1 word off */
             if ((self->emNo ^ 0x21F) != 0 && self->weapon375) {
                 cOmWeapon_setFall(self->weapon375);
                 self->weapon375 = 0;

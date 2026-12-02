@@ -50,7 +50,7 @@ static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
 
 /* Launches one debris slot from a child matrix with initial linear/angular
  * velocity and gravity. */
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, cVec *spin, float gravity)
+static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec scale;
 
@@ -58,7 +58,7 @@ static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos,
     Obj0000_Set_Field_50_173998(rec, mtx);
     ForwardVec3At30_147C60(rec, mtx);
     func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &pos->x);
+    CopyVec3ToField20_173908((char *)rec, &vel->x);
     CopyVec3ToField30_173938((char *)rec, &spin->x);
     cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
     CopyVec3ToField40_173968((char *)rec, &scale.x);

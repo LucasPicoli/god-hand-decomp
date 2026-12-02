@@ -63,8 +63,8 @@ static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel,
 
 /* Single-part breakable object phase machine (phases 0..5): break the hit part,
  * return to mode 0 if no broken bit is set; otherwise launch unbroken part and
- * core as debris, trigger break effect/sound, wait 18 frames (phase 1), sync
- * layer-3 matrices to the core and break the core (phase 2), wait 25 frames
+ * core as debris, trigger break effect/sound, wait 18 frames (phase 1), break each part
+ * still whole, sync layer-3 matrices to the core and break the core (phase 2), wait 25 frames
  * then disable bodyHit (phase 3), fade tint.w over 15 frames (phase 4), and
  * enter mode 3 (phase 5). */
 __attribute__((section(".text.func_001969D8")))

@@ -73,6 +73,7 @@ void func_001EB030(DogRace *self)
             VU0_LQC2_SQC2_MEM(4, &target, &D_00568210);
             func_001EB718(self, eyeArg, atArg);
         }
+        /* (self->dog + i)-> is retail's address form; self->dog[i]. is 42 words off */
         for (i = 0; i < DOGRACE_DOG_NUM; i++) {
             if (i == self->sel) {
                 CVEC_COPY(eye, &D_005681E0);
@@ -94,7 +95,7 @@ void func_001EB030(DogRace *self)
                         if ((self->dog + self->sel)->obj != 0) {
                             cOm71_SetMotion100((self->dog + self->sel)->obj);
                         }
-                        self->payout = (self->dog + self->sel)->raceTime * self->bet / 10;
+                        self->payout = (self->dog + self->sel)->odds10 * self->bet / 10;
                         func_001EE2A8(&self->ui2, self->payout);
                         func_001EE2C8(&self->ui2, cCoreSave_getGold(&D_00569B70));
                         func_001EE2E8(&self->ui2, 1, 1);
@@ -110,7 +111,7 @@ void func_001EB030(DogRace *self)
                 }
             } else {
                 if ((self->dog + i)->obj != 0) {
-                    (self->dog + i)->obj->base.objFlags |= CMODEL_F_SHOWN;
+                    (self->dog + i)->obj->base.objFlags |= 2; /* hide: DogRaceDog_show clears this bit */
                 }
             }
         }

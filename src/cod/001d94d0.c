@@ -6,7 +6,7 @@
 
 /* Draw stage: the cards not held (BlackJackCard.flags bit 1 clear) slide
  * off, new cards are drawn into their slots and fly in one after another,
- * then all five turn over and the table goes on to the result once every
+ * then the new cards turn over and the table goes on to the result once every
  * card is shown. */
 __attribute__((section(".text.func_001D94D0")))
 void func_001D94D0(Poker *self)

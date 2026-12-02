@@ -17,6 +17,8 @@ extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern void Adjust_theta_vec(cVec *v);
 
+/* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
+ * Adjust_theta_vec is 2 words off. */
 #define DEBRIS_ROT_OFF ((int)&((cOmBreakDebris *)0)->rot)
 
 extern char D_005CAE50[];
@@ -25,6 +27,7 @@ extern void func_0012EC58(void *pool, void *handle);
 extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern unsigned char GetField_54_173900(unsigned char *a0);
 
+/* long f2 from an unsigned read: int f2 = self->flags2 is 2 words off. */
 static __inline__ long omBase_flag2Bit(cOmBase *self, int bit)
 {
     long f2 = (unsigned int)self->flags2;
@@ -102,6 +105,7 @@ void func_001BC748(cOmPartsBox *self)
         }
         VU0_SQC2_VF0_MEM(&pos, 0);
         p = CVCALL_FN(&self->base, 16, cVec *(*)(void *))(CVCALL_THIS(&self->base, 16));
+        /* the inlined operator= self check; if (1) is 11 words off */
         if (&pos != p) {
             pos.x = p->x;
             pos.y = p->y;

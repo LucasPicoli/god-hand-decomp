@@ -186,7 +186,8 @@ typedef struct cDamageNode {
     cCollisionUnit *unit;           /* 0x28 */
     short id;                       /* 0x2C */
     unsigned char ready;            /* 0x2E set once the unit is attached */
-} cDamageNode;                      /* 0x30 up to ready; the real size isn't known */
+} cDamageNode;                      /* 0x30 up to ready; the node pools at D_00569B80 and
+                                       D_0056C380 have a 0x40 stride (func_001FDEA8) */
 
 typedef char cDamageNode_size_check[(sizeof(cDamageNode) == 0x30) ? 1 : -1];
 

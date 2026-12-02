@@ -2,6 +2,8 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 
+/* A slot of the node pools at D_00569B80 and D_0056C380 (0x40 stride); the
+ * globals stay char[] in globals.h. */
 typedef struct DmgNodePoolSlot {
     cDamageNode node;
     char pad30[0x10];

@@ -135,6 +135,7 @@ struct cOmWeapon;
 
 /* Bit 31 of emFlags2: set by cEm00::setNeckMoveOff, cleared by setNeckMoveOn.
  * While it is set, func_00269B50 holds neckYaw at 0. */
+#define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
 #define CEM00_FLAG2_NECK_OFF 0x80000000
 
 /* The method table at 0x214. Each method is a short delta, added to this
@@ -355,7 +356,7 @@ typedef struct cEm00 {
     char unk17B0[0x1];
     unsigned char unk17B1;                  /* 0x17B1 index passed to func_002948C8 */
     char unk17B2[0x6];
-    unsigned char counterChance;            /* 0x17B8 on game level 2 and up: 1 counters half the time, 2 two times in three */
+    unsigned char counterChance;            /* 0x17B8 on game level 2 and up; func_00253DE8: 1 counters half the time, 2 two times in three; func_0020DA18: 1 gives 1 in 6, 2 gives 1 in 4 */
     unsigned char counterReady;             /* 0x17B9 nonzero lets the enemy start a counter attack */
     char unk17BA[0x1];
     unsigned char unk17BB;                  /* 0x17BB */

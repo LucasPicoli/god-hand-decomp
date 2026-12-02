@@ -39,7 +39,7 @@ void func_00112CB8(pl00 *self)
     self->unk15F4 |= 0x200;
     if (self->base.step != 0 && self->unk649 == 0 && func_0010B2E8(self, 1) != 0) {
         self->unk649 = 1;
-        switch (self->base.stepArg) { /* one arm per stepArg, as in retail's table */
+        switch (self->base.stepArg) { /* five identical one-call arms: cross-jumping merges 1 to 4 and keeps 5 apart, which is retail's table */
         case 0: default:
             cCoreSave_useGodItem(&D_00569B70);
             cCoreSave_useGodItem(&D_00569B70);

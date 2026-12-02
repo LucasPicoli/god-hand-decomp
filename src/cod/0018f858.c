@@ -89,6 +89,7 @@ void func_0018F858(cOmBreakSlide *self)
 
         VU0_SQC2_VF0_MEM(&pos, 0);
         p = CVCALL_FN(&self->base, 16, cVec *(*)(void *))(CVCALL_THIS(&self->base, 16));
+        /* the inlined operator= self check; if (1) is 11 words off */
         if (&pos != p) {
             pos.x = p->x;
             pos.y = p->y;

@@ -29,7 +29,7 @@ void func_002269F0(cEm00 *self)
     cVec *from;
 
     self->unk186A = 2;
-    self->emFlags2 |= 0x400;
+    self->emFlags2 |= CEM00_FLAG2_ATTACKING;
     switch (self->step) {
     case 0:
         self->unk1864 = 0;
@@ -229,7 +229,7 @@ void func_002269F0(cEm00 *self)
         }
         if (self->timerB != 0) {
             self->timerB--;
-            self->emFlags |= 0x800000;
+            self->emFlags |= EMFLAG_RUSH;
         }
         if (moveMotion(self) != 0) {
             /* retail asks for the game level here and drops it */
@@ -352,6 +352,6 @@ void func_002269F0(cEm00 *self)
         self->timerC = 1;
     }
     if (self->timerC != 0) {
-        self->emFlags2 &= 0xFFFFFBFF;
+        self->emFlags2 &= ~CEM00_FLAG2_ATTACKING;
     }
 }

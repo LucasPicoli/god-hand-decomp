@@ -425,7 +425,7 @@ void func_0024DA80(cEm00 *self)
                         }
                         if (go != 0 && func_00262AA8(self) != 0) {
                             self->unk17C0 = 0;
-                            self->emFlags |= 0x800000;
+                            self->emFlags |= EMFLAG_RUSH;
                         }
                     }
                     break;
@@ -675,7 +675,7 @@ void func_0024DA80(cEm00 *self)
                             }
                             if (go != 0 && func_00262AA8(self) != 0) {
                                 self->unk17C0 = 0;
-                                self->emFlags |= 0x800000;
+                                self->emFlags |= EMFLAG_RUSH;
                             }
                         }
                         break;
@@ -697,7 +697,7 @@ void func_0024DA80(cEm00 *self)
         /* fallthrough */
     case 5:
         if (self->timer != 0.0f) {
-            self->emFlags |= 0x800000;
+            self->emFlags |= EMFLAG_RUSH;
             self->timer -= self->speedRate;
         }
         if (self->timerA != 0) {

@@ -156,6 +156,7 @@ static __inline__ int Em_rollCounter(cEm00 *self, int kind)
     case 0x36:
     case 0x52:
     case 0x55:
+        /* unreachable from the only caller's kind list; retail's table D_00432010 lists them */
         ok = 0;
         break;
     }
@@ -173,8 +174,10 @@ static __inline__ void Em_restoreCounterVital(cEm00 *self)
 }
 
 /* Check whether the enemy counters the current hit: returns 0 if blocked by
- * state, flags, distance or random roll, otherwise restores counter HP,
- * switches to the counter phase and returns 1. */
+ * state, flags, the turn angle (unk760 above COUNTER_TURN_MAX) or a random
+ * roll, otherwise restores counter HP, switches to the counter phase and
+ * returns 1. Enemies 0x220 to 0x222 instead roll 1 in 8 and take phase 0x12
+ * with stepArg 1. */
 __attribute__((section(".text.func_0020CD00")))
 int func_0020CD00(cEm00 *self)
 {

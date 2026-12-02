@@ -25,8 +25,9 @@ typedef struct ChargeFrame {
 /* The enemy's charge: steps 0-1 start the charge motion, sounds and trails
  * and run along home (scaled by the speed rate) until the charge hits or the
  * motion ends; steps 2-3 play the stop motion, slowing down, then pick the
- * next state; steps 4-5 keep charging for up to 60 frames. Steps 4 and up
- * need emFlags bit 0x4000000, and step 2 skips to 4 without it. */
+ * next state; steps 4-5 keep charging for up to 60 frames. Step 2 skips to 4
+ * while emFlags bit 0x4000000 is clear, and steps 4 and up go back to 2 once
+ * it is set. */
 __attribute__((section(".text.func_0025D0B8")))
 void func_0025D0B8(cEm00 *self)
 {
@@ -34,7 +35,7 @@ void func_0025D0B8(cEm00 *self)
     unsigned short sel;
     unsigned int hit;
 
-    self->emFlags |= 0x1000;
+    self->emFlags |= EMFLAG_ARMOR;
     if (self->step == 2 && !(self->emFlags & 0x4000000))
         self->step = 4;
     if (self->step >= 4 && (self->emFlags & 0x4000000))

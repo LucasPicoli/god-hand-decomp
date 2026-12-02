@@ -77,7 +77,7 @@ static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
     return 0;
 }
 
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, cVec *spin, float gravity)
+static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec scale;
 
@@ -85,7 +85,7 @@ static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos,
     Obj0000_Set_Field_50_173998(rec, mtx);
     ForwardVec3At30_147C60(rec, mtx);
     func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &pos->x);
+    CopyVec3ToField20_173908((char *)rec, &vel->x);
     CopyVec3ToField30_173938((char *)rec, &spin->x);
     cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
     CopyVec3ToField40_173968((char *)rec, &scale.x);
@@ -116,16 +116,19 @@ static __inline__ void debris_setSpin(cOmBreakDebris *rec, const cVec *v)
     debris_copyVec(&rec->spin, v);
 }
 
-static __inline__ long isBelowFloor(float y, float floorY)
+/* A helper, not pos.y < self->floorY at the call: the plain compare is 9 words off. */
+static __inline__ int isBelowFloor(float y, float floorY)
 {
     return (y < floorY) ? 1 : 0;
 }
 
 /* Breakable object with floor bounce and collision handle (phases 0..6): break the hit part,
  * release collision and launch remaining parts + core as debris (phase 0), wait for the core
- * to drop below floorY and bounce its velocity/spin (phase 1), count down timer (phase 2),
- * sync layer-3 child matrices and break layer 1 (phase 3), wait 25 frames and disable body
- * hit (phase 4), fade tint.w over 15 frames (phase 5), and enter mode 3 (phase 6). */
+ * to drop below floorY and bounce its velocity/spin while counting timer down (phase 1), count down timer (phase 2),
+ * break each part still whole, sync layer-3 child matrices and break layer 1 (phase 3), wait 25 frames and disable body
+ * hit (phase 4), fade tint.w over 15 frames (phase 5), and enter mode 3 (phase 6).
+ * The one-iteration loops and the one-case switch on lastPart are the one-part form of
+ * the sibling units' two-part loops. */
 __attribute__((section(".text.func_00172850")))
 void func_00172850(cOmBreakColl *self)
 {

@@ -20,7 +20,6 @@ typedef struct { int a[9]; } T36;
 * and rolls its speed and power. 0 if the object could not be made. */
 __attribute__((section(".text.func_001EE780")))
 int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
-    void *made;
     char *obj;
     char *vt;
     int (*fp)();
@@ -29,9 +28,8 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
     cOm71 *p;
     unsigned int m;
 
-    made = CreateObj(0x371, 0xFFFF);
-    obj = made;
-    dog->obj = made;
+    obj = (char *)CreateObj(0x371, 0xFFFF);
+    dog->obj = (cOm71 *)obj;
     if (obj == 0) {
         return 0;
     }
@@ -78,7 +76,7 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
     if (dog->stats.burstChance >= rem) {
         dog->stats.unk14 = frand(-43.0f, -25.0f);
     }
-    dog->raceTime = 11;
+    dog->odds10 = 11;
     dog->unk30 = 0;
     dog->power = (int)(dog->stats.speed * 100.0f)
                - dog->stats.grade * 10

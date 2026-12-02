@@ -38,7 +38,7 @@ static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
     return 0;
 }
 
-static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, cVec *vel, float gravity)
+static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec one;
 
@@ -46,8 +46,8 @@ static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, 
     Obj0000_Set_Field_50_173998(rec, mtx);
     ForwardVec3At30_147C60(rec, mtx);
     func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &pos->x);
-    CopyVec3ToField30_173938((char *)rec, &vel->x);
+    CopyVec3ToField20_173908((char *)rec, &vel->x);
+    CopyVec3ToField30_173938((char *)rec, &spin->x);
     vec4_set_point(&one.x, 1.0f, 1.0f, 1.0f);
     CopyVec3ToField40_173968((char *)rec, &one.x);
     rec->gravity = gravity;
@@ -57,7 +57,7 @@ static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, 
  * returns early when no is out of range or the child pointer is null. Actor 800 uses tighter
  * horizontal jitter, and actors 0x403..0x405 damp launch speed by height above the lock-on point. */
 __attribute__((section(".text.func_001C3090")))
-void func_001C3090(cOmShatter *self, unsigned int no, cVec *pos, cVec *vel)
+void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
 {
     /* childAtRange's dead count store at sp+0 (sw at 0x1C30C8 and six more);
      * frame[1]: 164 words off. */
@@ -71,8 +71,8 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *pos, cVec *vel)
         return;
     childAtRange(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_LOCAL;
     childAtRange(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_PARENT;
-    CVEC_COPY(p, pos);
-    CVEC_COPY(v, vel);
+    CVEC_COPY(p, vel);
+    CVEC_COPY(v, spin);
     switch (self->base.actorId) {
     case 800:
         p.x += fRand1_1() * 0.05f;
@@ -98,6 +98,7 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *pos, cVec *vel)
             d = at.y - lock.y - 2.0f;
             if (d < 0.0f)
                 s = 1.0f;
+            /* d >= 0.0f is redundant but retail tests it: 15 words off without */
             else if (d >= 0.0f && d < 2.0f)
                 s = (2.0f - d) * 0.5f;
             else

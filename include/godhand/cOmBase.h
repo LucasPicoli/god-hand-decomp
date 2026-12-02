@@ -80,6 +80,7 @@ typedef struct cOmPartGroup {
 /* 1 when lo <= v < hi. Retail's SN C++ objects build this as a flag (slt,
  * then andi 0xFF where it is tested) from reference parameters, which is
  * why the bounds are const int &. */
+/* long: a 64-bit flag puts the andi at the test, not at the slt; int is 18 to 32 words off. */
 static __inline__ long cOmBase_inRange(const int &v, const int &lo, const int &hi)
 {
     long in = 0;

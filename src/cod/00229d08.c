@@ -28,8 +28,9 @@ extern int func_00275888(cGameObj *self, float dist);
     }
 
 /* Rush attack phase machine: wind up turning to the player, rush up to four
- * motions long while still far away, then one of three finishers chosen by
- * how the rush ended, each going back to idle when its motion ends. */
+ * motions long while still far away, then, if it got close, a three-motion
+ * finisher (steps 4 to 9), else one closing motion (steps 10 and 11), going
+ * back to idle when the last motion ends. */
 __attribute__((section(".text.func_00229D08")))
 void func_00229D08(cEm00 *self)
 {

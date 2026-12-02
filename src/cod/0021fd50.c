@@ -40,7 +40,7 @@ void func_0021FD50(cEm00 *self)
     float angle;
 
     self->unk186A = 2;
-    self->emFlags2 |= 0x400;
+    self->emFlags2 |= CEM00_FLAG2_ATTACKING;
     switch (self->emNo) {
     case 0x20B:
     case 0x220:
@@ -714,7 +714,7 @@ void func_0021FD50(cEm00 *self)
         /* fallthrough */
     case 1:
         if (0.0f < self->timer2) {
-            self->emFlags |= 0x800000;
+            self->emFlags |= EMFLAG_RUSH;
             self->timer2 -= self->speedRate;
         }
         if (self->emNo == 0x208 && self->fx4 != 0
@@ -930,7 +930,7 @@ void func_0021FD50(cEm00 *self)
         self->rot.y = Adjust_theta(self->rot.y);
     }
         if (0.0f < self->timer2) {
-            self->emFlags |= 0x800000;
+            self->emFlags |= EMFLAG_RUSH;
             self->timer2 -= self->speedRate;
         }
         if (moveMotion(self) != 0) {
@@ -1557,6 +1557,6 @@ void func_0021FD50(cEm00 *self)
         self->timerC = 1;
     }
     if (self->timerC != 0) {
-        self->emFlags2 &= 0xFFFFFBFF;
+        self->emFlags2 &= ~CEM00_FLAG2_ATTACKING;
     }
 }

@@ -25,7 +25,9 @@ extern int Rnd(void);
 
 /* The enemy's step after a guard or a dodge: start the recovery motion for
  * its number, then, once it ends, pick the next attack from the distance to
- * the player and a few random rolls. */
+ * the player and a few random rolls. Every frame, enemy 0x20F throws its
+ * held object on the throw frame while unk1714 is 0 or less, and enemies
+ * 0x256 and 0x27E call func_00260B30. */
 __attribute__((section(".text.func_00214DE0")))
 void func_00214DE0(cEm00 *self)
 {

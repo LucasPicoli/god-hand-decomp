@@ -87,20 +87,16 @@ extern f32 capVu0Atan2(f32 y, f32 x);
 extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern s32 ObjList_findActor3D1(void *a0);
 extern s32 Obj2810_GetField1560_Bit0(void *a0);
-extern void Obj2810_ClearState_5(void *a0);
 extern s32 func_00294488(void *self);
 extern s32 func_00293C40(void *self, s32 a1);
 extern s32 func_002937C0(void *self, void *a1);
 extern s32 func_00293138(void *self);
-extern s32 func_00274F50(void *a0);
 extern s32 func_00274150(void *a0);
-extern s32 func_00273C38(void *a0);
 extern s32 func_00272588(void *a0);
 extern s32 func_0026F1D8(void *a0);
 extern s32 func_0026E7D8(void *a0);
 extern s32 func_0026E588(void *a0);
 extern s32 func_00268408(void *a0);
-extern s32 func_00268068(void *a0, s32 a1);
 extern s32 cOmBase_countGroupsInAction211(void *a0);
 extern s32 cEm00_startIdleApproach(void *a0);
 extern s32 cEm00_startGotoToNearEma2(void *a0);
@@ -200,7 +196,7 @@ s32 func_00262AA8(cEm00 *self) {
         self->stepArg = 0;
         return 1;
     }
-    if (func_00274F50(self) != 0) {
+    if (func_00274F50((struct cGameObj *)self) != 0) {
         return 1;
     }
     if (cEm00_startIdleApproach(self) != 0) {
@@ -1818,7 +1814,7 @@ block_388:
                 func_0026EE40(self, 0x64, 0x1E);
                 return 1;
             }
-            if (func_00273C38(self) != 0) {
+            if (func_00273C38((struct cGameObj *)self) != 0) {
                 s32 one = 1;
                 self->stepArg = 1;
                 self->phase = 0xA;
@@ -3236,7 +3232,7 @@ block_745:
             break;
         }
         if ((self->playerDist > 36.0f) && ((irand() % 3U) == 0) && (self->sub0 != NULL)) {
-            Obj2810_ClearState_5(self->sub0);
+            Obj2810_ClearState_5((char *)self->sub0);
             goto ret0;
         }
         if ((self->idleTimer <= 0.0f) && !(getItemNumInRoom() >= 5U)) {
@@ -3275,7 +3271,7 @@ block_745:
 block_776:
         if (self->playerDist < 36.0f) {
             if (!(irand() & 7) && (self->sub0 != NULL)) {
-                Obj2810_ClearState_5(self->sub0);
+                Obj2810_ClearState_5((char *)self->sub0);
                 return 0;
             }
             switch (irand() % 5U) { /* jump table D_00444BB0 */

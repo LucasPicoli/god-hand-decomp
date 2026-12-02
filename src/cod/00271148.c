@@ -4,19 +4,7 @@
 #include "godhand/player.h"
 #include "godhand/cCamera.h"
 #include "godhand/cActionButton.h"
-
-/* Magnitude of x. */
-static inline float absf(float x)
-{
-    float r;
-
-    if (x < 0.0f) {
-        r = -x;
-    } else {
-        r = x;
-    }
-    return r;
-}
+#include "godhand/angle.h"
 
 /* Sets the player's action button on the enemy (func_002DC5E0 for enemy
  * 0x20F, func_002DC260 otherwise) when it stands behind the player: the

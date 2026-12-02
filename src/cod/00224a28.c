@@ -16,7 +16,6 @@ extern void func_00262750(void *a0, int a1);
 extern int func_00270DB0(cEm00 *self);
 extern int func_00275888(cGameObj *self, float dist);
 
-#define EMFLAG2_ATTACKING   0x400u     /* unsigned: the clear needs the lui/ori mask */
 #define FACING_MAX          0.5235988f  /* 30 degrees */
 #define FX_KIND_ENEMY       0x58
 #define FX_GRAB_MISS        0x1C
@@ -41,7 +40,7 @@ void func_00224A28(cEm00 *self)
     cEffectParam_init(&prm);
     self->unk186A = 2;
     prm.size = self->scale.y;
-    self->emFlags2 |= EMFLAG2_ATTACKING;
+    self->emFlags2 |= CEM00_FLAG2_ATTACKING;
     prm.unk70 = 0;
     prm.unk72 = 0;
     prm.unk74 = 0;
@@ -195,6 +194,6 @@ void func_00224A28(cEm00 *self)
         self->emFlags |= EMFLAG_ARMOR;
     }
     if (self->timerC != 0) {
-        self->emFlags2 &= ~EMFLAG2_ATTACKING;
+        self->emFlags2 &= ~CEM00_FLAG2_ATTACKING;
     }
 }

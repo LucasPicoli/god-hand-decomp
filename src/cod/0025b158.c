@@ -92,6 +92,7 @@ void func_0025B158(cEm00 *self)
     case 3:
         if (self->hitFlash > 0.0f) {
             self->unk617 = 1;
+            /* reloaded through t_; reading &tmp_ by name here is 3 words off */
             { float s_ = self->speedRate; cVec *a_ = &self->unk580; cVec *t_ = &tmp_; VU0_LQC2(4, a_, 0); VU0_SQC2_MEM(4, &tmp_, 0); VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_); VU0_LQC2(4, t_, 0); VU0_SQC2_MEM(4, &ret_, 0); }
             CVEC_ADD_TO(*self->pos, &ret_);
         }

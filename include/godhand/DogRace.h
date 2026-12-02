@@ -40,7 +40,7 @@ typedef struct DogRaceDog {
     unsigned char no;           /* 0x04 index of the dog */
     char pad05[3];
     DogRaceStats stats;         /* 0x08 */
-    int raceTime;               /* 0x2C rolled finish value */
+    int odds10;                 /* 0x2C payout odds times 10 (pays odds10 * bet / 10) */
     int unk30;
     int unk34;
     int power;                  /* 0x38 sort key, strongest first */

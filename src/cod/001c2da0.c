@@ -11,6 +11,8 @@ extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern void Adjust_theta_vec(cVec *v);
 extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
+/* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
+ * Adjust_theta_vec is 2 words off. */
 #define DEBRIS_ROT_OFF ((int)&((cOmBreakDebris *)0)->rot)
 
 typedef struct cOmBreakDyn {

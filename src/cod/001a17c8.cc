@@ -68,7 +68,7 @@ static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
     return 0;
 }
 
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos, cVec *spin, float gravity)
+static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec scale;
 
@@ -76,7 +76,7 @@ static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos,
     Obj0000_Set_Field_50_173998(rec, mtx);
     ForwardVec3At30_147C60(rec, mtx);
     func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &pos->x);
+    CopyVec3ToField20_173908((char *)rec, &vel->x);
     CopyVec3ToField30_173938((char *)rec, &spin->x);
     cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
     CopyVec3ToField40_173968((char *)rec, &scale.x);
@@ -86,7 +86,7 @@ static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *pos,
 /* Breakable object phase machine (phases 0..5): break the hit part, spawn its impact effect
  * and sound, and return to mode 0 if no parts are marked broken; otherwise launch remaining
  * parts and the core as debris, trigger the break effect and sound, wait 19 frames (phase 1),
- * sync layer-5 child matrices and break the core (phase 2), wait 25 frames then disable body
+ * break each part still whole, sync layer-5 child matrices and break the core (phase 2), wait 25 frames then disable body
  * hit (phase 3), fade tint.w over 15 frames (phase 4), and enter mode 3 (phase 5). */
 __attribute__((section(".text.func_001A17C8")))
 void func_001A17C8(cOmBreakPart20 *self)
