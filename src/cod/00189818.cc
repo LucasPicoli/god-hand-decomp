@@ -2,6 +2,7 @@
 extern "C" {
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmBreak.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEmManage.h"
@@ -16,24 +17,6 @@ extern void MtxCopy(void *dst, void *src);
 extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern void Adjust_theta_vec(cVec *v);
-
-typedef struct cOmBreakTwo {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0xC];
-    int fxId;                           /* 0x5EC */
-    int fxKind;                         /* 0x5F0 */
-    char unk5F4[0x14];
-    cDamageGive *bodyHit;               /* 0x608 */
-    char unk60C[0x4];
-    cOmBreakDebris debris[18];          /* 0x610..0xCD0 */
-    short timer;                        /* 0xCD0 */
-    char unkCD2[4];
-    signed char lastPart;               /* 0xCD6 */
-    char unkCD7[9];
-} cOmBreakTwo;                          /* 0xCE0 */
-
-/* const: a .rodata table; SN keeps its byte pairs out of reload paths (non-const: 64 words off). */
-extern const cOmPartGroup D_004236C0[];
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_0018A3B8(char *self, int index);

@@ -6,6 +6,7 @@ extern "C" {
  * by-value test: 85 words off. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmBreak.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cModel.h"
 #include "godhand/effectPos.h"
@@ -15,27 +16,6 @@ extern "C" {
 #include "godhand/vu0.h"
 
 extern void MtxMultiply(void *dst, void *a, void *b);
-
-typedef struct cOmBreakPart20 {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0xC];
-    int fxId;                           /* 0x5EC */
-    int fxKind;                         /* 0x5F0 */
-    char unk5F4[0xC];
-    cDamageUnit *partHit[2];            /* 0x600 */
-    cDamageUnit *bodyHit;               /* 0x608 */
-    char unk60C[0x4];
-    cOmBreakDebris debris[20];          /* 0x610..0xD90 */
-    unsigned int broken[1];             /* 0xD90 */
-    short timer;                        /* 0xD94 */
-    char unkD96[2];
-    short partHp[2];                    /* 0xD98 */
-    signed char lastPart;               /* 0xD9C */
-    char unkD9D[3];
-} cOmBreakPart20;                         /* 0xDA0 */
-
-/* const: a .rodata table; SN keeps its byte pairs out of reload paths (non-const: 63 words off). */
-extern const cOmPartGroup D_00426F30[];
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_001A2350(void *a0, int a1);
