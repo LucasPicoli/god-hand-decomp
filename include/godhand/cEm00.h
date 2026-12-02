@@ -318,19 +318,30 @@ typedef struct cEm00 {
     float pitch;                            /* 0x1708 body pitch toward the ground slope */
     float unk170C;                          /* 0x170C scaled by 10.0 into unk1710 on a hard hit */
     int unk1710;                            /* 0x1710 cleared at the start of a step */
-    char unk1714[0xC];
+    float unk1714;                          /* 0x1714 */
+    int unk1718;                            /* 0x1718 */
+    float unk171C;                          /* 0x171C countdown by speedRate; func_00262AA8 refills it with 600 below level 3, else 300 */
     float unk1720;                          /* 0x1720 */
-    char unk1724[0xC];
+    char unk1724[0x4];
+    float unk1728;                          /* 0x1728 */
+    char unk172C[0x4];
     float unk1730;                          /* 0x1730 */
-    char unk1734[0xC];
+    float unk1734;                          /* 0x1734 while positive, func_00262AA8 moves the enemy to phase 0x89 */
+    char unk1738[0x8];
     float unk1740;                          /* 0x1740 */
-    char unk1744[0x24];
+    char unk1744[0x8];
+    float unk174C;                          /* 0x174C set by game level (1500 down to 600) when emFlags2 bit 0x04000000 clears */
+    float unk1750;                          /* 0x1750 set to 450 when emFlags2 bit 0x04000000 is set */
+    char unk1754[0x10];
+    float unk1764;                          /* 0x1764 */
     float unk1768;                          /* 0x1768 */
     char unk176C[0x4];
     float unk1770;                          /* 0x1770 set to 15.0 by two of enemy 0x25B's attacks (func_0021A538) */
     char unk1774[0x2C];
     int unk17A0;                            /* 0x17A0 the object this enemy turns toward, cleared when its motion ends */
-    char unk17A4[0xD];
+    char unk17A4[0x4];
+    int unk17A8;                            /* 0x17A8 */
+    char unk17AC[0x5];
     unsigned char unk17B1;                  /* 0x17B1 index passed to func_002948C8 */
     char unk17B2[0x7];
     unsigned char counterReady;             /* 0x17B9 nonzero lets the enemy start a counter attack */
@@ -343,7 +354,7 @@ typedef struct cEm00 {
     char unk17C4[0x6];
     unsigned short unk17CA;                 /* 0x17CA 30 before a motion ends */
     float unk17CC;                          /* 0x17CC set to 150.0 by func_0026F120, tested positive by func_0026F1D8 */
-    char unk17D0[0x4];
+    int unk17D0;                            /* 0x17D0 its low 3 bits pick the frame (D_007476B0 & 7) on which func_00272588 is tried */
     float unk17D4;                          /* 0x17D4 set to 6.0 with unk1865 = 2 when enemy 0x222's motion flag 2 fires */
     char unk17D8[0x8C];
     unsigned char unk1864;                  /* 0x1864 */

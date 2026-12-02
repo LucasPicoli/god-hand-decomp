@@ -47,7 +47,8 @@ typedef struct pl00 {
     unsigned char unk649;               /* 0x649 */
     char unk64A[0x674 - 0x64A];
     float unk674;                       /* 0x674 */
-    char unk678[0x694 - 0x678];
+    char unk678[0x690 - 0x678];
+    struct cEm00 *unk690;               /* 0x690 an enemy; func_00262AA8 compares it with the enemy it runs for */
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
     cGameObj *sub698;                   /* 0x698 */
     cGameObj *unk69C;                   /* 0x69C copied into sub698 */
