@@ -126,6 +126,13 @@ struct cOmWeapon;
         }                                \
     }
 
+/* Bits of emFlags (0x16D0). */
+#define EMFLAG_ARMOR         0x1000      /* while set, a hit that leaves hp above 0 gets no hit reaction (func_0020A178, 0x20A3E8) */
+#define EMFLAG_RUSH          0x800000    /* set every frame of an attack's approach steps; func_00208BE0 and func_0020A178 test it */
+
+/* An enemy's turn toward the player per frame at speed rate 1: pi/32. */
+#define EM_TURN_RATE         0.09817477f
+
 /* Bit 31 of emFlags2: set by cEm00::setNeckMoveOff, cleared by setNeckMoveOn.
  * While it is set, func_00269B50 holds neckYaw at 0. */
 #define CEM00_FLAG2_NECK_OFF 0x80000000
@@ -321,7 +328,9 @@ typedef struct cEm00 {
     int unk1710;                            /* 0x1710 cleared at the start of a step */
     char unk1714[0xC];
     float unk1720;                          /* 0x1720 */
-    char unk1724[0xC];
+    char unk1724[0x4];
+    float unk1728;                          /* 0x1728 func_00260438 sets it to 1800.0 on enemy 0x278 */
+    char unk172C[0x4];
     float unk1730;                          /* 0x1730 */
     char unk1734[0xC];
     float unk1740;                          /* 0x1740 */
@@ -331,20 +340,29 @@ typedef struct cEm00 {
     float unk1770;                          /* 0x1770 set to 15.0 by two of enemy 0x25B's attacks (func_0021A538) */
     char unk1774[0x2C];
     int unk17A0;                            /* 0x17A0 the object this enemy turns toward, cleared when its motion ends */
-    char unk17A4[0xD];
+    char unk17A4[4];
+    int unk17A8;                            /* 0x17A8 */
+    int counterVital;                       /* 0x17AC hp a counter attack restores, capped at hpMax (func_0020A178 saves hp here before kind 0x54 zeroes it); 0 or less: no counter */
+    char unk17B0[0x1];
     unsigned char unk17B1;                  /* 0x17B1 index passed to func_002948C8 */
-    char unk17B2[0x7];
+    char unk17B2[0x6];
+    unsigned char counterChance;            /* 0x17B8 on game level 2 and up: 1 counters half the time, 2 two times in three */
     unsigned char counterReady;             /* 0x17B9 nonzero lets the enemy start a counter attack */
     char unk17BA[0x1];
     unsigned char unk17BB;                  /* 0x17BB */
-    char unk17BC[0x5];
+    unsigned char unk17BC;                  /* 0x17BC 0, 1 or 2 by enemy number (func_002022D0): func_0020CAC8 starts phase 0x46 never, half the time, or always */
+    char unk17BD;
+    unsigned char unk17BE;                  /* 0x17BE */
+    unsigned char unk17BF;                  /* 0x17BF counted up to 100 by func_0020D140, which acts once it passes a random limit and then sets it to 0..2 */
+    unsigned char unk17C0;                  /* 0x17C0 */
     unsigned char slowFlinch;               /* 0x17C1 nonzero keeps the slow flinch speed of stepArg 3 */
     char unk17C2[0x1];
     unsigned char unk17C3;                  /* 0x17C3 */
-    char unk17C4[0x6];
+    int hitSeSlot;                          /* 0x17C4 sound-effect slot func_00208BE0 plays when a hit lands, -1 for none */
+    short hitSeKey;                         /* 0x17C8 its key */
     unsigned short unk17CA;                 /* 0x17CA 30 before a motion ends */
     float unk17CC;                          /* 0x17CC set to 150.0 by func_0026F120, tested positive by func_0026F1D8 */
-    char unk17D0[0x4];
+    int unk17D0;                            /* 0x17D0 random; its low bits pick the frames the periodic checks run on */
     float unk17D4;                          /* 0x17D4 set to 6.0 with unk1865 = 2 when enemy 0x222's motion flag 2 fires */
     char unk17D8[0x8C];
     unsigned char unk1864;                  /* 0x1864 */
@@ -409,6 +427,15 @@ void EmThrower_throwHeld(cEm00 *self, int no, int keepTime);
 
 /* Lets go of held object no and throws it forward, faster the farther away the player is. */
 void func_0026A838(cEm00 *self, int no);
+
+/* The given mode, phase and step argument, at step 0. */
+static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int stepArg)
+{
+    self->mode = mode;
+    self->phase = phase;
+    self->step = 0;
+    self->stepArg = stepArg;
+}
 
 typedef char cEm00_size_check[(sizeof(cEm00) == 0x1870) ? 1 : -1];
 
