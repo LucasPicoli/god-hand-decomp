@@ -3,7 +3,6 @@
 #include "godhand/cDamageManage.h"
 
 extern unsigned short D_003F2060[];
-extern void func_001B6FB8(void *);
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 extern char D_00747B00[];
 
@@ -311,7 +310,7 @@ int cOmGiveTake_initSphere(char *p)
     int flag;
     char *vt;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     *(cDamageGive **)(p + OBJ_GIVE) = cDamageManage_CreateDamageGive(&D_00574380, 2, (cGameObj *)p);
     if (*(int *)(p + OBJ_GIVE) != 0) {
         flag = *(unsigned char *)(p + OBJ_MTX_FLAG);

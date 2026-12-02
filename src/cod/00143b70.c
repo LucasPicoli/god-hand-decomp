@@ -58,7 +58,7 @@ void FadeStep_fadeOutAndAdvance(FadeStep *self)
 __attribute__((section(".text.cOl2b_startOpening")))
 int cOl2b_startOpening(cOl2b *self)
 {
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     self->base.flags2 |= COL2B_FLAG2_FIXED;
     self->base.objFlags |= COL2B_OBJ_OPEN;
     self->stateA29 = 0;

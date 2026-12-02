@@ -103,7 +103,7 @@ int cOmGiveTake_init(cOmGiveTake *self)
 {
     cVec v __attribute__((aligned(16)));
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     self->give = cDamageManage_CreateDamageGive(&D_00574380, GIVE_KIND, (cGameObj *)self);
     if (self->give != 0) {
         v.x = 0.0f;

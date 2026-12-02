@@ -4,7 +4,6 @@ extern void MtxInitRotY(void *a0, float angle);
 extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern void MtxInverse(void *a0, void *a1);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
-extern void func_001B6FB8(void *);
 extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
 extern char D_005CAE50[];
 extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int t0);
@@ -70,7 +69,7 @@ int func_001B0340(char *p)
     char *n;
     int flag;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     buf[0] = 0.0f;
     buf[1] = 0.0f;
     buf[2] = 0.0f;

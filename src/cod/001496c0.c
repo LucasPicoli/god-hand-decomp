@@ -14,7 +14,6 @@ extern void cModel_removeMesh(cModel *self);
 extern void func_00149E60(cModel *self);
 extern void cBoundingBox__dtor(cBox *box, int flags);
 extern void func_00150048(cModel *self, int flags);
-extern void func_001B6FB8(cOmSized *self);
 extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
 extern void SetFlagBit_1BD698(cOmSized *self);
 extern void *cCamera_getScreenPos(cVec *out, void *camera, cVec *world);
@@ -46,7 +45,7 @@ __attribute__((section(".text.cOmSized_start")))
 int cOmSized_start(cOmSized *self) {
     cVec ext;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     ext.x = 1.5f;
     ext.y = 2.4f;
     ext.z = 0.1f;
@@ -65,7 +64,7 @@ int cOmSized_startLarge(cOmSized *self) {
     cVec ext;
     float size = 3.2f;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     ext.x = size;
     ext.y = 3.1f;
     ext.z = 0.2f;

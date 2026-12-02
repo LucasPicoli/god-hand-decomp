@@ -1,11 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmBase.h"
 
 extern void cOmBase_setTexChange(char *obj, int mode);
 
 __attribute__((section(".text.cOmTrump_Initialize")))
 int cOmTrump_Initialize(char *obj, int arg1)
 {
-    func_001B6FB8(obj);
+    func_001B6FB8((cOmBase *)obj);
     switch (*(unsigned short *)(obj + 0x2FE)) {
     case 0x3E4:
         *(int *)(obj + 0x600) = 4;

@@ -20,7 +20,7 @@ int func_001B67D0(cOmGiveSpheres *self)
     void *give;
     cDamageGive *u;
 
-    func_001B6FB8((cOmHitVolume *)self);
+    func_001B6FB8(&self->base);
     f[0] = 0.0f;
     f[1] = 0.0f;
     f[2] = 0.5f;

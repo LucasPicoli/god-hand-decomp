@@ -6,7 +6,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *obj);
 extern void func_001B76D8(void *obj);
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* sn-2.95.3-136 */
@@ -102,7 +101,7 @@ int DoorBox_initWithBoxB(DoorLikeObj *self) {
     char *rec;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 1.5f;
     cb = 2.4f;

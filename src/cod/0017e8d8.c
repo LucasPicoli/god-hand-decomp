@@ -5,7 +5,6 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Set up a door-like object: 1 life, a 2.13 by 3.78 by 0.2 hit box through the damage manager, the box size kept at 0x610, its collision object and the second body at 0x650. */
@@ -36,7 +35,7 @@ int DoorBoxObj_constructWide(DoorBoxObj *self)
     float one, ca, cb, cc;
     int hp;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 2.13f;
     cb = 3.78f;

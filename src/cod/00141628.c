@@ -2,7 +2,6 @@
 
 #include "godhand/cOmBase.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 extern void ClearField90_13E400(void *);
 extern void ResetBlendFields_13C930(void *);
@@ -44,7 +43,7 @@ int DoorObj_construct(DoorObj *self) {
     float *t;
     int hp;
     float one, ca, cb, cc, cd;
-    func_001B6FB8(self);
+    func_001B6FB8((cOmBase *)self);
     hp = 1;
     one = 1.0f;
     ca = 2.5f;

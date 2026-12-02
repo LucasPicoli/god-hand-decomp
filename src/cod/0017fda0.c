@@ -3,7 +3,6 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cSnd.h"
 
-extern void func_001B6FB8(void *a0);
 extern float D_00567FF0[];
 extern int cOmSub_move(void *a0);
 
@@ -28,7 +27,7 @@ int func_00181920(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     cb = 1.29999995f;
     m = &f[8];

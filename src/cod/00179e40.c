@@ -4,8 +4,6 @@
 
 /* sn-2.95.3-136, -f=-fno-gcse */
 
-extern void func_001B6FB8(void *a0);
-
 __attribute__((section(".text.func_00179E40")))
 int func_00179E40(char *p)
 {
@@ -17,7 +15,7 @@ int func_00179E40(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     f[0] = 0.0f;
     f[1] = 0.0f;

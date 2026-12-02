@@ -14,7 +14,7 @@ int func_00188B50(cOmHitVolume *em)
     float *rt;
     void *slot;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     base[0] = 4.4f;
     base[1] = 1.234f;
     base[2] = 0.3f;

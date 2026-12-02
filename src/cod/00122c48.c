@@ -19,7 +19,6 @@ extern int cBgmData_IsReady(void *bgm);
 extern void cScenario_sleepFrames(int frames);
 extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollisionCenterOnly(void *self);
 extern void SetFlagBit_1BD698(void *self);
 extern void func_001BDD88(void *self, float f);

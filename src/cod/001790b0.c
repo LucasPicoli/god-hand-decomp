@@ -4,8 +4,6 @@
 
 /* sn-2.95.3-136 */
 
-extern void func_001B6FB8(void *a0);
-
 #define SPHERE_RADIUS    0.5f
 #define CHILD_FIRST      1
 #define CHILD_END        6          /* children below this index get their flags set */
@@ -22,7 +20,7 @@ int cOmBase_setupSphereVolume(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     f[0] = 0.0f;
     f[3] = one;

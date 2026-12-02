@@ -15,7 +15,7 @@ int func_00193550(cOmHitVolume *self) {
     float *nv;
     void *slot;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     t = &sizeVec[0];
     m = &originVec[0];
     v[0].x = 1.18f;

@@ -2,7 +2,6 @@
 
 #include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageManage.h"
-extern void func_001B6FB8(void *self);
 
 
 /* Init: registers the object's damage-take volume (size 4 x 1 x 2) and sets its hit state fields; returns 1. */
@@ -16,7 +15,7 @@ int cOmHitVolume_setupLongBox(cOmHitVolume *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8(&p->base);
     one = 1.0f;
     ca = 4.0f;
     cb = one;

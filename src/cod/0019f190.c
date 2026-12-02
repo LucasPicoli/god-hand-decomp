@@ -7,7 +7,6 @@
 extern float D_00567FC0[];
 extern int cOmSub_move(void *a0);
 extern float D_00568020[];
-extern void func_001B6FB8(void *a0);
 extern int cModel_getMeshPtr(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
@@ -27,7 +26,7 @@ int func_0019F190(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.05680001f;
     cb = 2.11739993f;

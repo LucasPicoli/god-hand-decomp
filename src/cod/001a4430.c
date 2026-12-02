@@ -8,7 +8,6 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOm4f_setOpenCloseRot(void *self, float a, float b);
 extern void cOm4f_setCloseFix(void *self);
 extern void cOm4f_setEventMode(void *self, int mode);
@@ -49,7 +48,7 @@ int cOm4f_construct(Om4fObj *self)
 {
     cVec c;
     void *dmg;
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     c.x = 0.0f;
     c.y = 0.0f;
     c.z = 0.7f;

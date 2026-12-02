@@ -23,7 +23,7 @@ int cOmTwin_setup(cOmTwin *self)
     unsigned char ok1, ok2;
     cOmTwinPart *obj1, *obj2;
 
-    func_001B6FB8((cOmHitVolume *)self);
+    func_001B6FB8(&self->base);
     self->partA = CreateObj(COMTWIN_KIND, 0xFFFF);
     self->partB = CreateObj(COMTWIN_KIND, 0xFFFF);
     /* One vt local per arm: a shared function-scope local changes the bytes. */

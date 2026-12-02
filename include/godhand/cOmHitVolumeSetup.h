@@ -8,7 +8,6 @@
 #include "godhand/cDamageManage.h"
 
 /* The setup steps the family shares. */
-extern int func_001B6FB8(cOmHitVolume *self);    /* cOmBase constructor step */
 extern int func_001C28A0(cOmHitVolume *self);    /* enemy work defaults */
 
 /* The work defaults the effect-registering setups write: hit points, the entry table,

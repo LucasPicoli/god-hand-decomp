@@ -3,7 +3,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001B6FB8(void *a0);
 extern char D_005CAE50[];
 
 typedef struct Blob {
@@ -24,7 +23,7 @@ int func_001A83E0(void *a0)
     cCollisionScrollSolid *r;
     char *p80;
 
-    func_001B6FB8(s0);
+    func_001B6FB8((cOmBase *)s0);
     pa = &f[0];
     pb = &f[4];
     pc = &f[8];

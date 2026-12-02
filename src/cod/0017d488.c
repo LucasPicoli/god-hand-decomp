@@ -5,7 +5,6 @@
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 extern void CustomIDWork_SetOffsetPosY(void *work, int y);
@@ -42,7 +41,7 @@ int DoorObj_construct1B(DoorObj *self) {
     float *t;
     int hp;
     float one, ca, cb, cc, cd;
-    func_001B6FB8(self);
+    func_001B6FB8((cOmBase *)self);
     hp = 1;
     one = 1.0f;
     ca = 1.75f;

@@ -22,7 +22,7 @@ int func_0016FA80(cOmHitVolume *em)
     void *slot;
     char *res;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     size = &v[1];
     ofs = &v[2];
     v[0].x = 2.6f;

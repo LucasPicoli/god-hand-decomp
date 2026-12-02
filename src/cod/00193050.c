@@ -6,7 +6,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *self);
 extern void cHeap_free(int heap, int *node);
 extern void cSnd_CheckSeEnd(cSnd *snd, int handle);
 
@@ -63,7 +62,7 @@ int cOmHitVolume_setupBox08x17x08(cOmHitVolume *self)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = VOL_SIZE_X;
     cb = VOL_SIZE_Y;
@@ -129,7 +128,7 @@ int cOmHitVolume_setupBox15x11x12(cOmHitVolume *self)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = VOL_SIZE_X;
     cb = VOL_SIZE_Y;
@@ -195,7 +194,7 @@ int cOmHitVolume_setupBox13x19x08(cOmHitVolume *self)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = VOL_SIZE_X;
     cb = VOL_SIZE_Y;

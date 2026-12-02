@@ -2,7 +2,6 @@
 
 #include "godhand/cOmBase.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 /* func_001BBF68 stays undeclared on purpose: an implicit int declaration keeps retail's jal slot store. */
 
@@ -34,7 +33,7 @@ int DoorObj_construct2(DoorObj *self) {
     float *t;
     int hp;
     float one, ca, cb, cc, cd;
-    func_001B6FB8(self);
+    func_001B6FB8((cOmBase *)self);
     hp = 1;
     one = 1.0f;
     ca = 1.66f;

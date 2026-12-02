@@ -10,7 +10,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/scrollLayer.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 extern void SlotList_selectPrev(void *self);
 extern void func_001F6AF8(void *self);
@@ -51,7 +50,7 @@ int cOmDoor_initWithBox(DoorLikeObj *self) {
     char *rec;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 1.449f;
     cb = 2.4318f;

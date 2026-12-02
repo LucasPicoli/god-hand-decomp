@@ -17,7 +17,7 @@ int func_001C0128(void *a0)
     char *vt;
     cCoreSave *lvl;
 
-    func_001B6FB8(s3);
+    func_001B6FB8((cOmBase *)s3);
     *(float *)(s3 + 0x600) = 0.02f;
     *(float *)(s3 + 0x614) = 0.19999999f;
     *(int *)(s3 + 0x670) = 0x31;

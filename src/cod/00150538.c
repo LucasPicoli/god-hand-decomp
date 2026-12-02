@@ -12,7 +12,6 @@ extern void func_00300C00(int a0, int a1);
 extern void cHeap_free(void *heap, void *p);
 extern void BlockOwner_dtor(void *self, int flags);
 extern char D_0044F7D0[];
-extern void func_001B6FB8(cOmSized *self);
 extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
 extern void SetFlagBit_1BD698(cOmSized *self);
 extern void func_001BDD88(cOmSized *self, float f);
@@ -121,7 +120,7 @@ int cOmSized_startC(cOmSized *self)
 {
     cVec ext;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     ext.x = 4.0f;
     ext.y = 4.1f;
     ext.z = 0.2f;
@@ -138,7 +137,7 @@ __attribute__((section(".text.cOmSized_startB")))
 int cOmSized_startB(cOmSized *self) {
     cVec ext;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     ext.x = 4.22f;
     ext.y = 3.812f;
     ext.z = 0.2f;
