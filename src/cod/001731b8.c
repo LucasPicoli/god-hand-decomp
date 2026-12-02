@@ -6,10 +6,10 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cOmBase.h"
+#include "godhand/rand.h"
 
 extern char D_00586AA5;
 extern void cEmWrap_StartAction(void *act);
-extern float frand(float lo, float hi);
 
 /* Start the 6 frame stagger: remember the enemy's scale height, then play the two start sounds. */
 

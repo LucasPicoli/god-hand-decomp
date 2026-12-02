@@ -6,6 +6,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/DogRace.h"
 
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
 extern void cSndSeVoice_CheckEnd(cSnd *self, int slot);
@@ -16,7 +17,6 @@ extern float capVu0Cos(float rad);
 extern void *SearchData(void *pack, void *name, int c);
 extern int cModel_setupModel(void *self, void *a, void *b, int c, int d);
 extern int D_00747A2C;
-extern void func_001ED490(void *display, int gold);
 
 /* An ID owner: a flag word at 0 and two counters at 0x918 and 0x91C. */
 typedef struct IdOwnerB {
@@ -100,23 +100,17 @@ int cModel_setupFromPack(struct cObj *self) {
     return 0;
 }
 
-/* A gold screen with a display element at 0x210. */
-typedef struct GoldScreen {
-    char unk000[0x210];
-    char display[1];                    /* 0x210 */
-} GoldScreen;
-
 #define PAD_PRESS_ANY  0x33000000000L   /* button bits of the pad word 0x3DC bytes before D_00747A2C */
 #define SYS_PAY_GOLD   0x200            /* bit of D_00747A2C: the pay prompt is on */
 #define GOLD_PAYOUT    1000
 
-/* On a pad press while the pay prompt is on, pay 1000 gold and show the new total in the display. */
+/* On a pad press while the pay prompt is on, pay 1000 gold and show the new total on the result screen. */
 __attribute__((section(".text.cCoreSave_payGoldOnPress")))
-void cCoreSave_payGoldOnPress(GoldScreen *self) {
+void cCoreSave_payGoldOnPress(DogRace *self) {
     if ((D_00747A2C & SYS_PAY_GOLD) != 0) {
         if ((*(long *)((char *)&D_00747A2C - 0x3DC) & PAD_PRESS_ANY) != 0) {
             cCoreSave_addGold(&D_00569B70, GOLD_PAYOUT, 0);
-            func_001ED490(self->display, cCoreSave_getGold(&D_00569B70));
+            func_001ED490(&self->result, cCoreSave_getGold(&D_00569B70));
         }
     }
 }

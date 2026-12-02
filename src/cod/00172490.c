@@ -6,8 +6,8 @@
 #include "godhand/cMessCommon.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/PanelObj.h"
+#include "godhand/scrollLayer.h"
 
-extern void displayScrollLayer(int id, int on);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);

@@ -8,7 +8,6 @@
 #include "godhand/cCamManager.h"
 
 extern void *Getplayer(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
 extern void cEm00_attachToTarget(void *a0, void *a1);
 

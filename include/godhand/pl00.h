@@ -28,7 +28,9 @@ typedef struct pl00VtEnt {
 
 typedef struct pl00 {
     cGameObj base;
-    char unk5B0[0x5E0 - 0x5B0];
+    char unk5B0[0x5D8 - 0x5B0];
+    int unk5D8;                         /* 0x5D8 4: turn toward unk15FC instead of running on */
+    float unk5DC;                       /* 0x5DC the catch sets it to 1.25 with speedRate */
     unsigned short comboSlot;           /* 0x5E0 slot of the combo being run */
     unsigned short comboSet;            /* 0x5E2 combo set */
     unsigned short comboTicks;          /* 0x5E4 cleared when a combo starts */
@@ -37,7 +39,10 @@ typedef struct pl00 {
     unsigned short unk5F2;              /* 0x5F2 style: func_001269E0 picks each motion's records by it */
     char unk5F4[0x600 - 0x5F4];
     float unk600;                       /* 0x600 */
-    char unk604[0x61F - 0x604];
+    float unk604;                       /* 0x604 its sign picks the side the run step turns to */
+    float unk608;                       /* 0x608 how far the run step turns (past pi/6); past pi/2 the rush punch takes its 0x254 motions */
+    float unk60C;                       /* 0x60C at 10000 or more the run step sets unk1602 to 2 */
+    char unk610[0x61F - 0x610];
     unsigned char unk61F;               /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
     char unk620[0x630 - 0x620];
     cVec unk630;                        /* 0x630 func_0012A578 scales the player's offset from this point */
@@ -61,12 +66,16 @@ typedef struct pl00 {
     int unk15B0;                        /* 0x15B0 pl00_stepCountedAttack: 1 once a unit is near, 2 once the hit is counted */
     int stepCount;                      /* 0x15B4 frames left of the current step's count */
     int unk15B8;                        /* 0x15B8 */
-    char unk15BC[0x15C0 - 0x15BC];
+    int unk15BC;                        /* 0x15BC frames to the rush punch's shout, 0 while none */
     float stepScale;                    /* 0x15C0 scale on nullSpeed x and z while a knockdown motion runs */
     float unk15C4;                      /* 0x15C4 */
-    char unk15C8[0x15F4 - 0x15C8];
+    char unk15C8[0x15F0 - 0x15C8];
+    float unk15F0;                      /* 0x15F0 the run step sets it from D_003BD484 */
     int unk15F4;                        /* 0x15F4 flag word */
-    char unk15F8[0x1603 - 0x15F8];
+    char unk15F8[0x15FC - 0x15F8];
+    float unk15FC;                      /* 0x15FC heading turned toward while unk5D8 is 4 */
+    char unk1600[2];
+    char unk1602;                       /* 0x1602 set to 2 by the run step (see unk60C) */
     char unk1603;                       /* 0x1603 */
     char unk1604[0x1614 - 0x1604];
     unsigned char unk1614;              /* 0x1614 which of three counter motions runs next, 0 to 2 */

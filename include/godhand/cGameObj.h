@@ -221,8 +221,74 @@ extern void func_002831C8(struct cGameObj *self, unsigned int kind, unsigned cha
  * point to test, self's position when 0. */
 void func_002A87E8(struct cGameObj *self, cVec *ref);
 
+#define FX_KIND_NONE 0x4E2
+
+/* 1 when kind names a valid effect slot (not FX_KIND_NONE). */
+static __inline__ int fxKind_isSet(int kind)
+{
+    return kind != FX_KIND_NONE;
+}
+
 /* cGameObj::SetTgtTurn: turn rot.y toward target by at most rate (scaled by
  * D_007479FC), through Turn_dest and Adjust_theta. */
 void cGameObj_SetTgtTurn(struct cGameObj *self, const cVec *target, float rate);
+
+/* Mode 0 and the given phase, step and step argument. */
+static __inline__ void cGameObj_setState(struct cGameObj *self, unsigned char phase, unsigned char step, unsigned char arg)
+{
+    self->stepArg = arg;
+    self->phase = phase;
+    self->step = step;
+    self->mode = 0;
+}
+
+/* 1 when nothing blocks the line from the enemy's eye to a point ahead of it;
+ * 0 when something does, or for enemy numbers 0x220 to 0x222. */
+int func_00273C38(struct cGameObj *self);
+/* Clear mode, phase, step and the step argument (0x2F4..0x2F7). */
+void func_00281260(unsigned char *p);
+/* Mode 0, phase 2, step 0, step argument a1. */
+void Obj2810_SetState_2_a1(char *a0, int a1);
+/* Phase 3 at step 0, 2, 4 or 6 for kind 0 to 3 (an unknown kind gives step 0). */
+void cGameObj_startPhase3(struct cGameObj *self, unsigned int kind, unsigned char arg);
+/* Mode 0, phase 4, step 0, step argument 0. */
+void Obj2810_ClearState_4(char *a0);
+/* Mode 0, phase 5, step 0, step argument 0. */
+void Obj2810_ClearState_5(char *a0);
+/* Mode 0, phase 6, step 0, step argument 0. */
+void Obj2810_ClearState_6(char *a0);
+/* Phase 7 at step 0, 2 or 4 for mode 0 to 2 (another mode gives step 0). */
+void func_00281368(unsigned char *p, int mode);
+/* Mode 0, phase 8, step 0, step argument a1. */
+void Obj2810_SetState_8_a1(char *a0, int a1);
+/* Mode 0, phase 9, step 0, step argument a1. */
+void Obj2810_SetState_9_a1(char *a0, int a1);
+/* Phase 0xA at step 0, 2, 4 or 6 for mode 0 to 3 (another mode gives step 0). */
+void func_002813F0(unsigned char *p, int mode);
+/* Mode 0, phase 0xE, step 0, step argument a1. */
+void Obj2810_SetState_E_a1(char *a0, int a1);
+/* Mode 0, phase 0xB, step 0, step argument 0. */
+void Obj2810_ClearState_B(char *a0);
+/* Mode 0, phase 0xC, step 0, step argument 0. */
+void Obj2810_ClearState_C(char *a0);
+/* Mode 0, phase 0xD, step 0, step argument a1. */
+void Obj2810_SetState_D_a1(char *a0, int a1);
+/* Clear mode, phase, step and the step argument (0x2F4..0x2F7). */
+void ClearBytes2F4To2F7_283170(char *a0);
+/* Mode 0, phase 2, step 0, step argument a1. */
+void SetBytes2F4Mode2_2831B0(char *a0, char a1);
+/* Mode 0, phase 4, step 0, step argument 0. */
+void SetBytes2F4Mode4_283240(char *a0);
+/* Mode 0, phase 5, step 0, step argument 0. */
+void SetBytes2F4Mode5_283258(char *a0);
+/* Mode 0, phase 7, step 0, step argument a1. */
+void SetBytes2F4Mode7_283270(char *a0, char a1);
+/* Mode 0, phase 8, step 0, step argument a1. */
+void SetBytes2F4Mode8_283288(char *a0, char a1);
+/* Phase 0xC at step 2 when a1 is 1, else step 0. */
+void func_00283378(int a0, unsigned char a1);
+/* Kill the effects of self's sequence data and the one in effNo; effNo goes
+ * back to -1 and effArg to 2. */
+void func_002A8718(struct cGameObj *self);
 
 #endif /* GODHAND_CGAMEOBJ_H */

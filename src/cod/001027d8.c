@@ -21,7 +21,6 @@ extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern int D_00747A78;
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 
 /* Phase 4: start the stored motion, play it until it ends and keep moving and
  * turning the model by its null-part speeds. */

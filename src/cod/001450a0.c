@@ -4,6 +4,7 @@
 #include "godhand/criStm.h"
 #include "godhand/cEvent.h"
 #include "godhand/Slot2.h"
+#include "godhand/scrollLayer.h"
 
 extern void func_0();
 extern cMc D_005E6900;
@@ -15,7 +16,6 @@ extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern void cIDBase_release(int a0);
 extern void func_00161590(int a0);
 extern char **D_003C2384;
-extern void displayScrollLayer(int layer, int show);
 
 /* sn-2.95.3-136 */
 /* Motion blend record: a table of up to 0x23 halfwords copied in from a source table. */

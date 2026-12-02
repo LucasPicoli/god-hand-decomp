@@ -5,8 +5,8 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 
-extern void displayScrollLayer(int layer, int on);
 extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
 extern void cIDManager_setIDData(void *mgr, int kind, int res);
 extern void cIDBase_initialize(void *self, int kind, int arg);

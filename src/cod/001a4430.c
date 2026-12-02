@@ -6,12 +6,12 @@
 #include "godhand/cMovie.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 
 extern void func_001B6FB8(void *self);
 extern void cOm4f_setOpenCloseRot(void *self, float a, float b);
 extern void cOm4f_setCloseFix(void *self);
 extern void cOm4f_setEventMode(void *self, int mode);
-extern void displayScrollLayer(int layer, int show);
 extern void cHeap_free(void *heap, void *p);
 extern void Forward342910_342888(int handle);
 extern void Obj3260_Tramp_00337C88_D208(void);

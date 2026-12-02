@@ -1,4 +1,4 @@
-extern void displayScrollLayer(int, int);
+#include "godhand/scrollLayer.h"
 
 __attribute__((section(".text.func_00298C18")))
 void func_00298C18(int mode)

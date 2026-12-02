@@ -2,7 +2,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/PanelObj.h"
 
-extern void cSnd_SetBgmState(void *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(void *a0, int a1, int a2);
 extern void func_001DD5A0(void *a0, int a1);
 extern void func_001DE088(void *a0, int a1);

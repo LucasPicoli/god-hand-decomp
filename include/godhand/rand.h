@@ -9,4 +9,7 @@ float func_0030F518(void);
 float fRand0_1(void);
 float fRand1_1(void);
 
+/* A random float between minimum and maximum. */
+float frand(float minimum, float maximum);
+
 #endif /* GODHAND_RAND_H */

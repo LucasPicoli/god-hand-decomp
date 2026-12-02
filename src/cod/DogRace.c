@@ -1,11 +1,11 @@
 /* TU: DogRace - recovered C++ class. */
 #include "godhand/DogRace.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 extern char D_00754C38[];
 extern int cScrArray_SearchScroll(char *arr, long mask);
-extern void displayScrollLayer(int a0, int a1);
 
 /* The name string is packed into a 64-bit key one byte at a time, then looked
    up.  Each call site inlines this helper; the argument copy it emits is what

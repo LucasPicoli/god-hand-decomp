@@ -70,6 +70,29 @@ static __inline__ cOmBase *cOmBase_childAt(cOmBase *b, int *frame, int idx)
     return 0;
 }
 
+/* One group of consecutive parts of the model; objects keep a table of them. */
+typedef struct cOmPartGroup {
+    unsigned char first;                /* 0x00 first part */
+    unsigned char num;                  /* 0x01 part count */
+} cOmPartGroup;
+
+#ifdef __cplusplus
+/* 1 when lo <= v < hi. Retail's SN C++ objects build this as a flag (slt,
+ * then andi 0xFF where it is tested) from reference parameters, which is
+ * why the bounds are const int &. */
+static __inline__ long cOmBase_inRange(const int &v, const int &lo, const int &hi)
+{
+    long in = 0;
+
+    if (v >= lo) {
+        int below = v < hi;
+
+        in = below;
+    }
+    return in;
+}
+#endif
+
 /* The anchor point objects are placed and turned around (func_00249770, cGameObj_placeBeforeAnchor). */
 extern cVec D_005850B0;
 

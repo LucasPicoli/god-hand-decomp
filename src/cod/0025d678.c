@@ -3,7 +3,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void SetMotionStep(void *a0, float f);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"

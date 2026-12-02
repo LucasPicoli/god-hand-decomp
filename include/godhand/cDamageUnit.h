@@ -252,6 +252,10 @@ int SetTarget_1FD530(cDamageTake *self, struct cGameObj *owner, int kind);
 void ActorRec_reset(cDamageUnit *self);
 /* Resets a take: the head, attacker, type 2 and hitFlags. */
 void ResetObjectFields_1FCDE8(cDamageTake *self);
+/* Clears the words at 0x20, 0x24 and 0x28 and the short at 0x30 of a list
+ * node: the damage manager's pool nodes (func_001FDEA8) and the nodes
+ * cDvd_releaseAll unlinks. */
+void ClearFields_20_24_28_30_1FC7F8(void *node);
 
 /* The collision group of the unit: 1 to 8 by unitKind 0-3, the odd one for a
  * give, the even one otherwise; 0 for any other unit kind. */

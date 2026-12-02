@@ -3,8 +3,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/scrollLayer.h"
 
-extern void displayScrollLayer(int a0, int a1);
 extern void InitAllocBuffer_14FE08(void *a0, int a1);
 extern void func_003A52F0(void *d, int c, int n);
 extern void func_0031A300(void *a0, int a1, void *a2);

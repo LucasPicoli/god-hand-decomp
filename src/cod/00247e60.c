@@ -6,7 +6,6 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
 extern void ReleaseObj(void *a0);
 extern void func_00275DA8(void *a0);

@@ -7,7 +7,6 @@
 /* sn-2.95.3-136 */
 
 extern float fRand0_1(void);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 
 __attribute__((section(".text.func_00274238")))
 void func_00274238(cEm00 *self, unsigned char kind) {

@@ -3168,6 +3168,7 @@ func_001FD9D8 = 0x001FD9D8; // type:func
 cDamageUnit_AddDamageCollSphere = 0x001FDAF0; // type:func
 cDamageUnit_AddDamageCollCylinder = 0x001FDC00; // type:func
 func_001FDE00 = 0x001FDE00; // type:func
+func_001FDEA8 = 0x001FDEA8; // type:func
 func_001FDF88 = 0x001FDF88; // type:func
 InitPools_1FDFA8 = 0x001FDFA8; // type:func
 func_001FDFD8 = 0x001FDFD8; // type:func

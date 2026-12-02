@@ -11,7 +11,6 @@ extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern int cIDBase_release(int a0);
 extern void func_00161590(int a0);
 extern char **D_003C2384;
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern float fRand1_1(void);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int moveMotion(void *a0);

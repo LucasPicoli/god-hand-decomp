@@ -46,7 +46,7 @@ typedef struct BlackJackCardObj {
     char unk000[0xF0];
     float *pos;                         /* 0x0F0 -> x of the card position */
     char unk0F4[0x10];
-    int unk104;                         /* 0x104 cleared by Poker_resetDeck */
+    float heading;                      /* 0x104 the card's turn: 0 face up, pi face down */
     char unk108[8];
     float scale[3];                     /* 0x110 */
     char unk11C[0xF8];
@@ -60,7 +60,11 @@ typedef struct BlackJackCardObj {
 
 typedef struct BlackJackCard {
     BlackJackCardObj *obj;              /* 0x0 cOmTrump object */
-    unsigned int flags;                 /* 0x4 bit 0 = card is out of the deck, bit 1 = card is on screen */
+    /* 0x4 bit 0 = still in the deck (func_001DBE18 draws one and clears it), bit 1 = on
+     * screen (Poker's draw stage keeps those), bit 3 = face up, bit 4 = turning. int:
+     * retail clears bits with a sign-extended mask (addiu -9 at 0x1D6F04, -2 at
+     * 0x1DBE80); 64-bit tests read it through (unsigned int) for retail's lwu. */
+    int flags;
 } BlackJackCard;                        /* 0x8 */
 
 typedef struct BlackJack {
@@ -94,5 +98,10 @@ extern int D_0042AFE0[BLACKJACK_SUIT_NUM];
 
 /* Set the number the bet element (BLACKJACK_ELEM_NUMBER) shows. */
 void CustomIDWork_SetNumber_1D5760(BlackJack *self, int number);
+
+/* Turns the card face up (heading 0, bit 3), or with animate set starts the turn (bit 4); nothing while either bit is set. */
+void func_001D6DD0(BlackJackCard *card, int animate);
+/* Turns a face-up card face down (heading pi, clears bit 3), or with animate set marks it turning (bit 4); nothing unless bit 3 is set and bit 4 clear. */
+void func_001D6EC8(BlackJackCard *card, int animate);
 
 #endif

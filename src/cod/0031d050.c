@@ -1,4 +1,4 @@
-extern float fRand1_1(void);
+#include "godhand/rand.h"
 
 __attribute__((section(".text.frand")))
 float frand(float minimum, float maximum)

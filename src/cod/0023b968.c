@@ -7,7 +7,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern unsigned int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
 extern void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(int a0);

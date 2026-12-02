@@ -19,7 +19,6 @@ extern char D_005864F0[];
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern void func_00274FE8(void *a0);
 extern void func_00262750(void *a0, int a1);
 extern int irand(void);

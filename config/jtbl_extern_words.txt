@@ -93,6 +93,8 @@ asm/data/cod/31B580.rodata.s 0x001D649C
 asm/data/cod/31B580.rodata.s 0x001D65EC
 asm/data/cod/31B580.rodata.s 0x001D673C
 asm/data/cod/31B580.rodata.s 0x001D688C
+asm/data/cod/31B580.rodata.s 001D84C4
+asm/data/cod/31B580.rodata.s 001D9518
 asm/data/cod/31B580.rodata.s 0x0026E698
 asm/data/cod/31B580.rodata.s 0x002807B0
 asm/data/cod/31B580.rodata.s 0x00281F80
@@ -129,6 +131,8 @@ asm/data/cod/31B580.rodata.s 0x00229344
 asm/data/cod/31B580.rodata.s 0x0022935C
 asm/data/cod/31B580.rodata.s 0x00229378
 asm/data/cod/31B580.rodata.s 0x0022939C
+asm/data/cod/31B580.rodata.s 00229D58
+asm/data/cod/31B580.rodata.s 0022A030
 asm/data/cod/31B580.rodata.s 0x0027C570
 asm/data/cod/31B580.rodata.s 0x0027C588
 asm/data/cod/31B580.rodata.s 0x0027C5A0
@@ -187,6 +191,23 @@ asm/data/cod/31B580.rodata.s 0022772C
 asm/data/cod/31B580.rodata.s 00227910
 asm/data/cod/31B580.rodata.s 0024B6C8
 asm/data/cod/31B580.rodata.s 0024B8A0
+asm/data/cod/31B580.rodata.s 0024C4E4
+asm/data/cod/31B580.rodata.s 0024C534
+asm/data/cod/31B580.rodata.s 0024C574
+asm/data/cod/31B580.rodata.s 0024CC24
+asm/data/cod/31B580.rodata.s 0024D080
+asm/data/cod/31B580.rodata.s 0024D12C
+asm/data/cod/31B580.rodata.s 0024D470
+asm/data/cod/31B580.rodata.s 0024D81C
+asm/data/cod/31B580.rodata.s 0024DB98
+asm/data/cod/31B580.rodata.s 0024DBEC
+asm/data/cod/31B580.rodata.s 0024DC38
+asm/data/cod/31B580.rodata.s 0024E09C
+asm/data/cod/31B580.rodata.s 0024E684
+asm/data/cod/31B580.rodata.s 0024E72C
+asm/data/cod/31B580.rodata.s 0024E9F4
+asm/data/cod/31B580.rodata.s 0024EAB4
+asm/data/cod/31B580.rodata.s 0024EDF0
 asm/data/cod/31B580.rodata.s 00228530
 asm/data/cod/31B580.rodata.s 00228680
 asm/data/cod/31B580.rodata.s 002287FC
@@ -199,9 +220,11 @@ asm/data/cod/31B580.rodata.s 00245388
 asm/data/cod/31B580.rodata.s 002454A4
 asm/data/cod/31B580.rodata.s 0022518C
 asm/data/cod/31B580.rodata.s 0025AEA4
+asm/data/cod/31B580.rodata.s 0025B1B0
 asm/data/cod/31B580.rodata.s 002576C8
 asm/data/cod/31B580.rodata.s 00258F44
 asm/data/cod/31B580.rodata.s 0025EF9C
+asm/data/cod/31B580.rodata.s 0025F29C
 asm/data/cod/31B580.rodata.s 002082EC
 asm/data/cod/31B580.rodata.s 002467C4
 asm/data/cod/31B580.rodata.s 002468B0
@@ -235,6 +258,8 @@ asm/data/cod/31B580.rodata.s 0023B094
 asm/data/cod/31B580.rodata.s 0023B524
 asm/data/cod/31B580.rodata.s 002148A4
 asm/data/cod/31B580.rodata.s 00214DC0
+asm/data/cod/31B580.rodata.s 00215124
+asm/data/cod/31B580.rodata.s 00215330
 asm/data/cod/31B580.rodata.s 00214CCC
 asm/data/cod/31B580.rodata.s 002137A4
 asm/data/cod/31B580.rodata.s 00213B90
@@ -249,6 +274,9 @@ asm/data/cod/31B580.rodata.s 002134F4
 asm/data/cod/31B580.rodata.s 00213F7C
 asm/data/cod/31B580.rodata.s 00214230
 asm/data/cod/31B580.rodata.s 001726C4
+asm/data/cod/31B580.rodata.s 001728B0
+asm/data/cod/31B580.rodata.s 00175F9C
+asm/data/cod/31B580.rodata.s 00177624
 asm/data/cod/31B580.rodata.s 003491A8
 asm/data/cod/31B580.rodata.s 00318634
 asm/data/cod/31B580.rodata.s 002C8BCC
@@ -274,6 +302,8 @@ asm/data/cod/31B580.rodata.s 0012C160
 asm/data/cod/31B580.rodata.s 0024ACB4
 asm/data/cod/31B580.rodata.s 00238E10
 asm/data/cod/31B580.rodata.s 00111F9C
+asm/data/cod/31B580.rodata.s 00112D6C
+asm/data/cod/31B580.rodata.s 00112DF8
 asm/data/cod/31B580.rodata.s 001FA33C
 asm/data/cod/31B580.rodata.s 001FA3D8
 asm/data/cod/31B580.rodata.s 00260954
@@ -300,6 +330,8 @@ asm/data/cod/31B580.rodata.s 002686D0
 asm/data/cod/31B580.rodata.s 0020D1DC
 asm/data/cod/31B580.rodata.s 001C01B8
 asm/data/cod/31B580.rodata.s 0020CC5C
+asm/data/cod/31B580.rodata.s 0020CE34
+asm/data/cod/31B580.rodata.s 0020CF04
 asm/data/cod/31B580.rodata.s 00122F70
 asm/data/cod/31B580.rodata.s 0023AB0C
 asm/data/cod/31B580.rodata.s 001008B4
@@ -311,6 +343,14 @@ asm/data/cod/31B580.rodata.s 00122FB0
 asm/data/cod/31B580.rodata.s 00163710
 asm/data/cod/31B580.rodata.s 00163894
 asm/data/cod/31B580.rodata.s 0010BA40
+asm/data/cod/31B580.rodata.s 0010F764
+asm/data/cod/31B580.rodata.s 0010FA44
+asm/data/cod/31B580.rodata.s 0010FAA8
+asm/data/cod/31B580.rodata.s 0010FB10
+asm/data/cod/31B580.rodata.s 0010FCDC
+asm/data/cod/31B580.rodata.s 00110358
+asm/data/cod/31B580.rodata.s 001106CC
+asm/data/cod/31B580.rodata.s 00110BF8
 asm/data/cod/31B580.rodata.s 00118734
 asm/data/cod/31B580.rodata.s 001188D0
 asm/data/cod/31B580.rodata.s 001189B0
@@ -325,6 +365,10 @@ asm/data/cod/31B580.rodata.s 0011C688
 asm/data/cod/31B580.rodata.s 00120E80
 asm/data/cod/31B580.rodata.s 001812F4
 asm/data/cod/31B580.rodata.s 00194D4C
+asm/data/cod/31B580.rodata.s 00196A3C
+asm/data/cod/31B580.rodata.s 00198064
+asm/data/cod/31B580.rodata.s 001A182C
+asm/data/cod/31B580.rodata.s 001A2EDC
 asm/data/cod/31B580.rodata.s 001A7A78
 asm/data/cod/31B580.rodata.s 00215D88
 asm/data/cod/31B580.rodata.s 00216BA4
@@ -332,6 +376,8 @@ asm/data/cod/31B580.rodata.s 00216C84
 asm/data/cod/31B580.rodata.s 00225FB8
 asm/data/cod/31B580.rodata.s 00226114
 asm/data/cod/31B580.rodata.s 00226884
+asm/data/cod/31B580.rodata.s 00226F34
+asm/data/cod/31B580.rodata.s 00227130
 asm/data/cod/31B580.rodata.s 00228AF4
 asm/data/cod/31B580.rodata.s 00228CD8
 asm/data/cod/31B580.rodata.s 00228F50
@@ -373,6 +419,7 @@ asm/data/cod/31B580.rodata.s 00166A68
 asm/data/cod/31B580.rodata.s 001DB9F4
 asm/data/cod/31B580.rodata.s 001E5F6C
 asm/data/cod/31B580.rodata.s 001E7A30
+asm/data/cod/31B580.rodata.s 001EB088
 asm/data/cod/31B580.rodata.s 001ED8A4
 asm/data/cod/31B580.rodata.s 002080A0
 asm/data/cod/31B580.rodata.s 0022A928
@@ -466,7 +513,11 @@ asm/data/cod/31B580.rodata.s 001B6A98
 asm/data/cod/31B580.rodata.s 00236444
 asm/data/cod/31B580.rodata.s 002364A8
 asm/data/cod/31B580.rodata.s 0025CD74
+asm/data/cod/31B580.rodata.s 0025D150
 asm/data/cod/31B580.rodata.s 00186088
+asm/data/cod/31B580.rodata.s 00189878
+asm/data/cod/31B580.rodata.s 0018F8B8
+asm/data/cod/31B580.rodata.s 00190D8C
 asm/data/cod/31B580.rodata.s 0027EA80
 
 # EH-region boundary, not a jump table. stdiobuf::stdiobuf(__sFILE *) at
@@ -509,6 +560,9 @@ asm/data/cod/31B580.rodata.s 00237160
 asm/data/cod/31B580.rodata.s 00118C0C
 asm/data/cod/31B580.rodata.s 00118DFC
 asm/data/cod/31B580.rodata.s 00118EDC
+asm/data/cod/31B580.rodata.s 0011924C
+asm/data/cod/31B580.rodata.s 001194EC
+asm/data/cod/31B580.rodata.s 001195CC
 asm/data/cod/31B580.rodata.s 001181FC
 asm/data/cod/31B580.rodata.s 00118394
 asm/data/cod/31B580.rodata.s 00118474
@@ -535,6 +589,9 @@ asm/data/cod/31B580.rodata.s 00223820
 asm/data/cod/31B580.rodata.s 002238A0
 asm/data/cod/31B580.rodata.s 00223988
 asm/data/cod/31B580.rodata.s 00223A1C
+asm/data/cod/31B580.rodata.s 00224B00
+asm/data/cod/31B580.rodata.s 00224BAC
+asm/data/cod/31B580.rodata.s 00224DB4
 asm/data/cod/31B580.rodata.s 0022BA3C
 asm/data/cod/31B580.rodata.s 00237BB0
 asm/data/cod/31B580.rodata.s 00249B18
@@ -561,6 +618,9 @@ asm/data/cod/31B580.rodata.s 00252414
 asm/data/cod/31B580.rodata.s 0025273C
 asm/data/cod/31B580.rodata.s 002527CC
 asm/data/cod/31B580.rodata.s 0025285C
+asm/data/cod/31B580.rodata.s 00253E88
+asm/data/cod/31B580.rodata.s 00253FBC
+asm/data/cod/31B580.rodata.s 00254138
 asm/data/cod/31B580.rodata.s 00239BC8
 asm/data/cod/31B580.rodata.s 00278E84
 asm/data/cod/31B580.rodata.s 002792B8
@@ -608,6 +668,7 @@ asm/data/cod/31B580.rodata.s 0026AB78
 asm/data/cod/31B580.rodata.s 0026ADB0
 asm/data/cod/31B580.rodata.s 0028D190
 asm/data/cod/31B580.rodata.s 001DAD40
+asm/data/cod/31B580.rodata.s 001DAEFC
 asm/data/cod/31B580.rodata.s 0026E300
 asm/data/cod/31B580.rodata.s 003224B4
 asm/data/cod/31B580.rodata.s 0021B1C8
@@ -623,6 +684,15 @@ asm/data/cod/31B580.rodata.s 0021F5DC
 asm/data/cod/31B580.rodata.s 0021F6B4
 asm/data/cod/31B580.rodata.s 0021F72C
 asm/data/cod/31B580.rodata.s 0021F9D8
+asm/data/cod/31B580.rodata.s 0021FE38
+asm/data/cod/31B580.rodata.s 0021FEF8
+asm/data/cod/31B580.rodata.s 0021FF40
+asm/data/cod/31B580.rodata.s 00220864
+asm/data/cod/31B580.rodata.s 00221C04
+asm/data/cod/31B580.rodata.s 00222350
+asm/data/cod/31B580.rodata.s 002224A8
+asm/data/cod/31B580.rodata.s 00222AA0
+asm/data/cod/31B580.rodata.s 002232B4
 asm/data/cod/31B580.rodata.s 00262E7C
 asm/data/cod/31B580.rodata.s 00262FBC
 asm/data/cod/31B580.rodata.s 00263214

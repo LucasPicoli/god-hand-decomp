@@ -44,7 +44,6 @@ extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, in
 extern void *Getplayer(void);
 extern int irand(void);
 extern int Rnd(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int func_0012C4F0(void *a0);
 extern void Obj1D00_SetState_7_C_a1(void *self, int arg);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);

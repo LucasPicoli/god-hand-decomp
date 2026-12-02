@@ -21,7 +21,6 @@ typedef struct PokerInitFrame {
     float pos[4];                       /* sp+0x10 */
 } PokerInitFrame;
 
-extern float D_00568150[4];
 extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void IdScreen_loadIdData(Poker *self);
 
@@ -67,7 +66,7 @@ void Poker_Initialize(Poker *self, int level)
     for (suit = 0; suit < POKER_SUIT_NUM; suit++) {
         for (rank = 0; rank < POKER_RANK_NUM; rank++) {
             BlackJackCardObj *obj = (BlackJackCardObj *)CreateObj(f.suitId[suit], 0xFFFF);
-            float *src = D_00568150;
+            float *src = &D_00568150.x;
 
             if (obj != 0) {
                 unsigned int *fl;

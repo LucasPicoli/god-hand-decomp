@@ -4,7 +4,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
 extern void *Getplayer(void);
 extern void func_002A74E0(void *a0, int a1, int a2);

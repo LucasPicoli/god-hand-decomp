@@ -2,6 +2,7 @@
 #include "godhand/cOm5a.h"
 #include "godhand/cCockTutorial.h"
 #include "godhand/globals.h"
+#include "godhand/cDamageUnit.h"
 
 __attribute__((section(".text.ClearBytesAt74And79To7C_13C618")))
 void ClearBytesAt74And79To7C_13C618(char *a0) {
@@ -156,11 +157,11 @@ int InitNode_1D0C78(int a0) {
 }
 
 __attribute__((section(".text.ClearFields_20_24_28_30_1FC7F8")))
-void ClearFields_20_24_28_30_1FC7F8(int a0) {
-    *(int*)((char*)a0 + 0x28) = 0;
-    *(short*)((char*)a0 + 0x30) = 0;
-    *(int*)((char*)a0 + 0x20) = 0;
-    *(int*)((char*)a0 + 0x24) = 0;
+void ClearFields_20_24_28_30_1FC7F8(void *node) {
+    *(int*)((char*)node + 0x28) = 0;
+    *(short*)((char*)node + 0x30) = 0;
+    *(int*)((char*)node + 0x20) = 0;
+    *(int*)((char*)node + 0x24) = 0;
 }
 
 __attribute__((section(".text.NoOp_1FD528")))

@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/player.h"
+#include "godhand/cEm00.h"
 
 __attribute__((section(".text.func_0028D048")))
 char *func_0028D048(char *a0, int a1) {
