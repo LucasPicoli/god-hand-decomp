@@ -3,7 +3,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/Poker.h"
 #include "godhand/gameWork.h"
-extern void cSnd_SetBgmState(void *a0, int a1);
 extern void PanelObj_setCursorMode(void *self, unsigned char mode);
 extern void PanelObj_setArrowMode(void *self, unsigned char mode);
 extern void func_001DF048(void *self, int a1);

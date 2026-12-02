@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/cSnd.h"
 
 __attribute__((section(".text.cCoreSave_setGold")))
 void cCoreSave_setGold(cCoreSave *self, int gold) {
@@ -22,4 +23,4 @@ __attribute__((section(".text.cRoomJump_setTblAddr")))
 void cRoomJump_setTblAddr(int *arg0, int arg1) { *((int *)((char *)arg0 + 0x0)) = arg1; }
 
 __attribute__((section(".text.cSnd_SetBgmState")))
-void cSnd_SetBgmState(int *arg0, int arg1) { *((int *)((char *)arg0 + 0x13C)) = arg1; }
+void cSnd_SetBgmState(cSnd *self, int state) { self->bgmState = state; }

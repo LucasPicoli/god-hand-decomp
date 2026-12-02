@@ -2,11 +2,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/cGameObj.h"
+#include "godhand/scrollLayer.h"
 
 extern void LayerScreen_hideLayers(char *a0, int a1);
 extern void Slot2_selectMark(char *a0, int a1, int a2, int a3);
 extern void MarkObj_setMarkFlag(char *a0, int a1, int a2);
-extern void displayScrollLayer(int a0, int a1);
 
 __attribute__((section(".text.func_001E2EB8")))
 void func_001E2EB8(char *a0)

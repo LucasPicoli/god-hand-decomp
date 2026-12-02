@@ -8,6 +8,7 @@
 #include "godhand/Slot2.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 
 extern void func_002CAF28(cSnd *self);
 extern void cSnd_BgmControl(cSnd *self);
@@ -28,7 +29,6 @@ extern void BlendWork_copyTable(void *self, void *src, short num);
 extern void func_001451A0(void *self, void *src, short num);
 extern void SetFlagAfterCopy_145160(void *self, void *src);
 extern void cSnd_BgmEventFade(void *snd, int reqNo, float time, float level, float weight);
-extern void displayScrollLayer(int id, int on);
 
 #define SE_STOP_FADE  5
 

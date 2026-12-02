@@ -2,10 +2,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/PanelObj.h"
+#include "godhand/Poker.h"
 
-extern void func_001DEE40(void *p, int a1);
-extern void func_001DF820(void *p, int a1);
-extern char D_005681C0[];
 extern long D_007474A0[];
 extern long D_00747640;
 
@@ -114,7 +112,7 @@ void func_001DB558(void *arg)
                     *(int *)(s1 + 0x302C) = q;
                 }
                 UiRecord_setDispSubs6to10(p, 0);
-                func_001DF820(p, 0);
+                func_001DF820((PanelObj *)p, 0);
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x15E, -1, -1, 0, 0);
             }
         }
@@ -133,9 +131,9 @@ void func_001DB558(void *arg)
     case 6:
         d = -((15.0f - (float)*(int *)(s1 + 0x302C)) / 15.0f);
         **(float **)(*(char **)*(char **)(s1 + 0x3004) + 0xF0) =
-            d + *(float *)D_005681C0;
+            d + D_005681C0[0].x;
         **(float **)(*(char **)*(char **)(s1 + 0x3008) + 0xF0) =
-            d + *(float *)(D_005681C0 + 0x10);
+            d + D_005681C0[1].x;
         if (*(int *)(s1 + 0x302C) == 0) {
             *(unsigned char *)(s1 + 0x3025) = 0;
             *(unsigned char *)(s1 + 0x3024) = 0xD;
@@ -149,7 +147,7 @@ void func_001DB558(void *arg)
 
             cCoreSave_addGold(&D_00569B70, *(int *)(s1 + 0x302C) * 10, 0);
             *(int *)(s1 + 0x3034) = 0;
-            func_001DEE40(p, 0);
+            func_001DEE40((PanelObj *)p, 0);
             func_001DF528(p, 2, 3);
             *(int *)(s1 + 0x3028) = 0x1E;
             *(unsigned char *)(s1 + 0x3025) = *(unsigned char *)(s1 + 0x3025) + 1;
@@ -157,7 +155,7 @@ void func_001DB558(void *arg)
             *(int *)(s1 + 0x302C) = *(int *)(s1 + 0x302C) - 1;
             cCoreSave_addGold(&D_00569B70, 10, 0);
             *(int *)(s1 + 0x3034) = *(int *)(s1 + 0x3034) - 10;
-            func_001DEE40(s1 + 0x25B0, *(int *)(s1 + 0x3034));
+            func_001DEE40((PanelObj *)(s1 + 0x25B0), *(int *)(s1 + 0x3034));
         }
         break;
     case 8:

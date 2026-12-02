@@ -3,11 +3,11 @@
 #include "godhand/JukeBox.h"
 #include "godhand/cCockActButton.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 
 extern void cIDBase_trans(void *);
 extern void CustomIDWork_SetMessNo(void *work, int messNo);
 extern void func_001415E8(void *self, int arg);
-extern void displayScrollLayer(int layer, int on);
 extern long D_007474A0[];
 extern void cIDBase_restartAnim(void *self);
 

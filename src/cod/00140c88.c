@@ -7,11 +7,11 @@
 #include "godhand/cModel.h"
 #include "godhand/fileBuf.h"
 #include "godhand/globals.h"
+#include "godhand/scrollLayer.h"
 
 extern unsigned int D_00747A34;
 extern void *_MemoryAlloc(int size, int align, void *heap);
 extern int LoadEntryByValue_1FFD00(char *table, char *name, void *dest);
-extern void displayScrollLayer(int id, int on);
 extern void func_0013ECF0(void *p);
 extern void Obj0000_Clear_Fields_94_9C_13C808(void *p);
 extern void ClearFields_A0_250_358_13F2F8(void *p);

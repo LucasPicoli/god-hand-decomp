@@ -10,7 +10,7 @@
 /* Put all 52 cards back in the deck face down and empty the hand. */
 __attribute__((section(".text.Poker_resetDeck")))
 void Poker_resetDeck(Poker *self) {
-    unsigned int *flags = &self->deck[0].flags;
+    int *flags = &self->deck[0].flags;
     int i;
     int j;
     i = POKER_DECK_NUM - 1;
@@ -21,7 +21,7 @@ loop:
     } while (0);
     CARD_OF_FLAGS(flags)->obj->flags |= BLACKJACK_CARD_FACE_DOWN;
     *flags = POKER_CARD_RESET;
-    CARD_OF_FLAGS(flags)->obj->unk104 = 0;
+    CARD_OF_FLAGS(flags)->obj->heading = 0;
     flags += sizeof(BlackJackCard) / sizeof(*flags);
     if (--i >= 0) goto loop;
     for (j = POKER_HAND_NUM - 1; j >= 0; j--) {

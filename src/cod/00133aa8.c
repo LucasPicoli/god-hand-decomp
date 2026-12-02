@@ -3,11 +3,11 @@
 #include "godhand/Slot2.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/scrollLayer.h"
 
 extern void ModeObj_pollInputBits(void *self);
 extern void func_00164238(void *self);
 extern void func_001643F8(void *self);
-extern void displayScrollLayer(int layer, int on);
 extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *vec);
 extern int irand(void);
 

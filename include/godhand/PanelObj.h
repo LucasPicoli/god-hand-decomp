@@ -35,6 +35,10 @@ void PanelObj_setCursorMode(PanelObj *self, unsigned char mode);
 void PanelObj_setArrowMode(PanelObj *self, unsigned char mode);
 /* Set element 8's local x to its left (left != 0) or right x for the language. */
 void func_001DF7D0(PanelObj *self, int left);
+/* Set the number shown by element 15. */
+void func_001DEE40(PanelObj *self, int number);
+/* Start (enabled != 0) or stop element 8's sideways sway. */
+void func_001DF820(PanelObj *self, int enabled);
 
 void UiRecord_setDispSubs6to10(void *ui, int on);
 /* Release the ID base. */

@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/DogRace.h"
 
 extern int cIDBase_release();
 extern void cIDBase_trans(void *self);
@@ -61,13 +62,13 @@ void func_001EDF60(void *a0) { cIDBase_release((char *)a0 + 0x10); }
 
 
 __attribute__((section(".text.func_001EE2A8")))
-void func_001EE2A8(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x918); }
+void func_001EE2A8(DogRaceList *self, int number) { CustomIDWork_SetNumber(&self->elem[0x12], number); }
 
 /* clone */
 
 
 __attribute__((section(".text.func_001EE2C8")))
-void func_001EE2C8(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0xA10); }
+void func_001EE2C8(DogRaceList *self, int number) { CustomIDWork_SetNumber(&self->elem[0x14], number); }
 
 /* clone */
 

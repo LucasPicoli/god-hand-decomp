@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/Slot2.h"
 #include "godhand/cSnd.h"
+#include "godhand/scrollLayer.h"
 
-extern void displayScrollLayer(int a0, int a1);
 extern void func_003735E0(void *a0, int a1, float f12, float f13);
 
 __attribute__((section(".text.func_001E3D78")))

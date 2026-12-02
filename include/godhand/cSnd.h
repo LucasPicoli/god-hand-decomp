@@ -209,6 +209,10 @@ void cSnd_SeFadeVoicesByKey(cSnd *self, short key, short fade);
 void cSnd_SeDetachObj(cSnd *self, void *obj);
 /* Calls Forward325C98_325DC0(0); self is unused. */
 void func_002CA690(cSnd *self);
+/* Set the BGM state word (bgmState, an eBgmState). */
+void cSnd_SetBgmState(cSnd *self, int state);
+/* Start BGM request reqNo: reuse its live node or claim a free one, then fade the rest. */
+void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3);
 
 /* The game's one sound manager. */
 extern cSnd D_005FEE00;

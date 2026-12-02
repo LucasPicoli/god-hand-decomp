@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
-
-extern void displayScrollLayer(int, int);
+#include "godhand/scrollLayer.h"
 
 __attribute__((section(".text.func_002987F8")))
 void func_002987F8(int idx, float val) {

@@ -21,7 +21,7 @@ void func_001DEE20(void *a0) { cIDBase_trans((char *)a0 + 0x10); }
 
 
 __attribute__((section(".text.func_001DEE40")))
-void func_001DEE40(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x7A4); }
+void func_001DEE40(PanelObj *self, int number) { CustomIDWork_SetNumber(&self->elem[15], number); }
 
 /* clone */
 
