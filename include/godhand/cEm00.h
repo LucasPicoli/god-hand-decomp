@@ -208,7 +208,9 @@ typedef struct cEm00 {
     float playerDist;                       /* 0x618 squared distance to the player, ground plane */
     char unk61C[0x3];
     unsigned char unk61F;                   /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
-    char unk620[0x20];
+    char unk620[0xC];
+    unsigned short unk62C;                  /* 0x62C */
+    char unk62E[0x12];
     unsigned short entryNo;                 /* 0x640 the room table's number for it */
     char unk642[0x6];
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
