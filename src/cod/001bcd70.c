@@ -2,6 +2,7 @@
 
 /* sn-2.95.3-136 -fno-gcse */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmBreak.h"
 #include "godhand/vu0.h"
 
 extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
@@ -10,15 +11,6 @@ extern void cModel_calcParts(void *a0);
 extern void func_001BCB38(char *a0, int a1, float *a2, float *a3);
 
 #define PARTSBOX_MESH_LATE  0x2000      /* cModelNode.dispFlags bit set on both meshes */
-
-/* A cOmBase object with a damage unit and its own count of placed parts. */
-typedef struct cOmPartsBox {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x600 - 0x5E0];
-    void *damage;                       /* 0x600 damage unit, 0 when none */
-    char unk604[0x624 - 0x604];
-    signed char partCount;              /* 0x624 parts placed by func_001BCB38 */
-} cOmPartsBox;
 
 /* Switches the damage unit off, shows mesh 0 and hides mesh 1, hides the model,
  * clears the skip-local and skip-parent bits of parts 1.., then places each
