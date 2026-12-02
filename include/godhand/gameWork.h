@@ -62,7 +62,11 @@ typedef struct GameWork {
     int unk57C;                 /* 0x57C */
     int unk580;                 /* 0x580 */
     int flags;                  /* 0x584 GAMEWORK_* */
-    char pad588[0x594 - 0x588];
+    char pad588[0x590 - 0x588];
+    /* 0x590, also read as D_00747A30: 0x2 mutes cSnd_SeCallGlobal, 0x800 turns off
+     * the big hit effects (cEmManage_setBigHitEff, func_00271810), and 0x400 is
+     * tested in 00296458.c, 00297450.c, 002ae4a8.c and 002be708.c. */
+    int unk590;
     int debugFlags;             /* 0x594 */
     int flags598;               /* 0x598 */
     int flags59C;               /* 0x59C */
