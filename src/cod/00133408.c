@@ -3,6 +3,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGrid.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEm00.h"
 
 extern int D_00747A78;
 extern char D_00747A50[];

@@ -5,7 +5,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern char *Getplayer(void);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern int moveMotion(void *a0);

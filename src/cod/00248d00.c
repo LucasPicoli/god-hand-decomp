@@ -13,7 +13,6 @@ extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, void 
                    int a7, int a8, int a9, int a10, int a11, int a12);
 extern int Rnd(void);
 extern int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);

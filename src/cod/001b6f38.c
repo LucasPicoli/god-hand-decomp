@@ -4,6 +4,7 @@
 #include "godhand/cActionButton.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cEm00.h"
 
 extern char D_005CAE50[];
 extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);

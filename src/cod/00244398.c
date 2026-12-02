@@ -6,7 +6,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void KillEffect(int a0, int a1, int a2);
 extern void func_00262750(void *a0, int a1);
 extern int moveMotion(void *a0);

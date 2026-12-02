@@ -5,12 +5,12 @@
 extern void func_001038E0(char *a0, char *a1, char *a2, float f12, float f13);
 extern float fRand1_1(void);
 extern void *Getplayer(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cEm00.h"
 extern void Obj1D00_SetState_7_1C(int a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);

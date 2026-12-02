@@ -6,7 +6,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cEmLinked.h"
 
-extern int func_002744B8(unsigned char *obj);
 extern void MtxInitRotY(void *mtx, float angle);
 
 /* Take the push direction from the link's heading when it can push, then run the step. */

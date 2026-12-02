@@ -7,7 +7,6 @@
 #include "godhand/player.h"
 
 extern void SetMotionStep(void *a0, float f12);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern int moveMotion(void *a0);
 
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);

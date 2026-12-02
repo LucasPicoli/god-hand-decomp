@@ -3,6 +3,7 @@
 extern void EmClothInit(int, char *, char *, char *);
 
 #include "godhand/vu0.h"
+#include "godhand/cEm00.h"
 
 
 

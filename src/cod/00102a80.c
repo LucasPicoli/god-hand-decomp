@@ -13,7 +13,6 @@ extern int moveMotion(void *a0);
 extern void cOmBase_dieCommon(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
 extern void func_00260438(void *a0);

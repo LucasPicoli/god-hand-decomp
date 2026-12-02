@@ -8,7 +8,6 @@
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern char *func_002DDAB0(int a0, float f, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);

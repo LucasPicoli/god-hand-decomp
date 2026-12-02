@@ -7,7 +7,6 @@
 
 extern void *Getplayer(void);
 extern void func_001D0408(void *a0);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern int irand(void);
 extern int getItemNumInRoom(void);
 extern char D_005864F0[];

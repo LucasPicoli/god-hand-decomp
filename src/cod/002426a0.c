@@ -5,13 +5,10 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
-extern void func_00281260(void *a0);
-extern void ClearBytes2F4To2F7_283170(void *a0);
 extern void cEm00_orbitAnchorBlend(void *a0, float f);
 extern char D_005CB000[];
 
