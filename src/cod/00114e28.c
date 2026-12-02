@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cSnd.h"
 #include "godhand/cIDBase.h"
 #include "godhand/effectPos.h"
@@ -28,38 +29,17 @@ extern void func_00126770(void *a0);
 #include "godhand/player.h"
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_0012A8D8(void *a0);
-extern void cIDManager_getLocalFileName();
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDManager_setIDData();
 extern void cIDBase_initialize();
 extern void cIDBase_resetAnim();
-extern int D_003C2388;
 extern char D_00583F20[];
 extern char D_00754220[];
-extern int *D_003C2384;
 extern void SetMotionStep(void *a0, float f12);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -125,14 +105,6 @@ void func_001215C8(void *a0)
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cGameObj.h"
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_001AA6C0")))
 void func_001AA6C0(void *a0)
@@ -211,21 +183,6 @@ void func_001AA6C0(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_00114E28")))
 void func_00114E28(void *a0)
@@ -306,19 +263,6 @@ void func_00114E28(void *a0)
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct {
     cIDBaseObj id;
     char pad48[0x50 - sizeof(cIDBaseObj)];
@@ -329,7 +273,7 @@ typedef struct {
     char pad48[0x90 - sizeof(cIDBaseObj)];
     int f90;             /* 0x90 */
     char pad94[0xC];
-    int fA0;             /* 0xA0 */
+    void *fA0;           /* 0xA0 */
     int fA4;             /* 0xA4 */
     int fA8[5];          /* 0xA8 */
     char padBC[4];
@@ -380,15 +324,6 @@ void cCockMiddleBoss_roomInit(MiddleBoss *a0) {
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_001C8020")))
 void func_001C8020(char *s0)
@@ -458,10 +393,6 @@ void func_001C8020(char *s0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
 
 __attribute__((section(".text.func_00273748")))
 void func_00273748(char *s0)

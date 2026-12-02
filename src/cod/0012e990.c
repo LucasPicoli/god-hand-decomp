@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cWorldLight.h"
 #include "godhand/globals.h"
 
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void func_002D9458(void *dst, void *src);
 extern void func_003A52F0(void *d, int c, int n);
@@ -16,7 +15,6 @@ extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
 typedef struct Node {
     struct Node *next;
 } Node;
-
 
 extern Node *func_0012CF70(void *mem, void *obj, int flags, float *v1, float *v2,
                            float f12, float f13, char *blob);
@@ -53,8 +51,6 @@ Node *func_0012E990(char *self, void *obj, int flags, float *v1, float *v2,
 }
 
 /* sn-2.95.3-136 candidate. */
-
-
 
 extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                              int t0, int t1, void *cfg, int t3, int extra);
@@ -291,13 +287,6 @@ void cWorldLight_Del_LightData(cWorldLight *self, unsigned short id, int key)
 
 /* sn-2.95.3-136 candidate. */
 
-
-
-
-
-
-
-
 __attribute__((section(".text.func_00150AA8")))
 void func_00150AA8(char *self)
 {
@@ -361,8 +350,6 @@ typedef struct {
     int   f6C;
 } LightData;   /* 0x70 */
 
-
-
 extern int cWorldLight_Set_LightData(void *a0, LightData *d);
 
 /* Resets the world light: saves the settings to the backup copy, clears all
@@ -415,9 +402,6 @@ void func_002D9778(cWorldLight *self)
 }
 
 /* sn-2.95.3-136 candidate. */
-
-
-
 
 __attribute__((section(".text.func_002D3388")))
 void func_002D3388(char *self)

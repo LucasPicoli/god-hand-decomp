@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cDamageUnit.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
@@ -8,11 +9,9 @@
 #include "godhand/globals.h"
 
 extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
-extern void cIDManager_setIDData(void *mgr, int kind, int res);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
-extern void **D_003C2384;
 extern cTaskManager D_00752C00;
 extern void cTaskWork_sleep(cTaskWork *task, int frames);
 extern float capVu0Sin(float rad);
@@ -25,14 +24,13 @@ extern cVec D_00747B00;                 /* the zero vector */
 
 /* Constructor of the 6-part display object: base setup, then (when its data table matches) the ID data, initial animation and message, and the 27 display works. */
 
-
 #define IDOBJ_WORK_NUM  0x1B
 #define IDOBJ_KIND      6
 
 typedef struct IdDispObj {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[8];
-    int resHandle;                      /* 0x50 */
+    void *resHandle;                    /* 0x50 */
     char unk54[6];
     unsigned char b5A;                  /* 0x5A */
     unsigned char b5B;                  /* 0x5B */
@@ -47,16 +45,6 @@ typedef struct IdDispObj {
     unsigned char bEE;                  /* 0xEE */
     unsigned char bEF;                  /* 0xEF */
 } IdDispObj;
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.IdDispObj_construct")))
 void IdDispObj_construct(IdDispObj *self)
@@ -86,16 +74,12 @@ void IdDispObj_construct(IdDispObj *self)
 
 /* Visit every task record as cTaskManager_runAllMatching does, but a step may ask to wait: when it leaves a frame count in the wait field, sleep the running task that long and visit the same record again. */
 
-
-
 #define TASKMGR_NUM_OFFSET   0xC        /* an unsigned short the header leaves in unk0C */
 #define TASKMGR_NUM(self)    (*(unsigned short *)((char *)(self) + TASKMGR_NUM_OFFSET))
 #define TASKMGR_WAIT_OFFSET  0x34       /* an unsigned short just past the header's last field */
 #define TASKMGR_WAIT(self)   (*(unsigned short *)((char *)(self) + TASKMGR_WAIT_OFFSET))
 
-
 extern void cTaskWork_step(cTaskWork *work);     /* run one task's step */
-
 
 __attribute__((section(".text.cTaskManager_runTasksWithWait")))
 void cTaskManager_runTasksWithWait(cTaskManager *self)
@@ -193,10 +177,6 @@ int SlotObj_markIfBothKinds(SlotObj *self)
 
 /* Rotate quaternion q by angle about the unit axis: q' = (axis * sin(angle/2), cos(angle/2)) * q. */
 
-
-
-
-
 __attribute__((section(".text.Quaternion_AddRotationAxis")))
 void Quaternion_AddRotationAxis(cVec *q, cVec *axis, float angle)
 {
@@ -224,11 +204,6 @@ typedef struct MarkObj {
     char colorWork[0x7C];               /* 0x4BC CustomIDWork of the mark colour */
 } MarkObj;
 
-
-
-
-
-
 __attribute__((section(".text.MarkObj_setPulse")))
 void MarkObj_setPulse(MarkObj *self, int on)
 {
@@ -246,7 +221,6 @@ void MarkObj_setPulse(MarkObj *self, int on)
         CustomIDWork_ResetColorAnim(self->colorWork);
     }
 }
-
 
 /* Take a free unit from the pool and build a sphere in it: the group, the shape (no rotation; vtable D_0044BD60), state 0, then the radius through the shape's method 3. A unit that isn't free goes back through the pool's method 6. Returns the unit, or 0. */
 __attribute__((section(".text.Pool_createObjWithScale")))

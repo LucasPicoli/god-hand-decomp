@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/ColiseumBattle.h"
+#include "godhand/cIDManager.h"
 #include "godhand/Poker.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
@@ -14,13 +15,9 @@ extern void ColiseumUi_StartFade(void *self, int mode);
 extern void func_001F44E0(void *self);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int IsEntryActive_1C2490(int entry);
-extern int cIDManager_getLocalFileName();
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDManager_setIDData();
 extern void func_001DECE0(void *work);
-extern int D_003C2388;
-extern int *D_003C2384;
 extern char D_00583F20[];
 extern char D_00754220[];
 extern unsigned short D_00747A50;
@@ -93,14 +90,14 @@ __attribute__((section(".text.IdScreen_loadIdData")))
 void IdScreen_loadIdData(Poker *self)
 {
     char name[0x40];
-    int size;
+    void *data;
     int r;
 
     cIDManager_getLocalFileName(D_003C2388, name, D_0042B6E8, -1);
-    r = cDvd_ReadAlloc(D_00583F20, name, &size, D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(D_00583F20, name, &data, D_00754220, 0, 0, 0, 0);
     if (r != 0) {
         cDvd_CheckWait(D_00583F20, r);
-        cIDManager_setIDData(*D_003C2384, 0x12, size);
+        cIDManager_setIDData(*D_003C2384, 0x12, data);
         func_001DD0D8(self);
         func_001DECE0(POKER_UI(self));
     }

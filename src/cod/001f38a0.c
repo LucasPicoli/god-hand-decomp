@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cDamageUnit.h"
+#include "godhand/cIDManager.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cSceAtManager.h"
 
-extern ColiseumHost **D_003C2384;
 extern void cHeap_free(int heap, int *node);
 
 /* Set the radius of the hit volume with the given id (first match only). */
@@ -24,22 +24,21 @@ void cDamageUnit_SetDamageCollRadius(cDamageUnit *self, int id, float radius)
     } while (node != 0);
 }
 
-/* Close the screen: release its id, clear the two scenario words and free the card node. */
+/* Close the screen: release its id, clear the manager's pair 0x15 and free the card node. */
 __attribute__((section(".text.ColiseumEmSelect_close")))
 void ColiseumEmSelect_close(ColiseumEmSelect *self)
 {
-    ColiseumHost *host;
+    cIDManager *mgr;
     func_001F46E0(self->idBase);
-    host = *D_003C2384;
-    host->pickB = 0;
-    host->pickA = 0;
+    mgr = *D_003C2384;
+    mgr->pair[0x15].tex = 0;
+    mgr->pair[0x15].data = 0;
     if (self->cardNode != 0) {
         cHeap_free(self->cardNode[-8], self->cardNode);
     }
 }
 
 /* cSceAtManager_AtDataSetExec: set hit kind, data and frame count on one unit. */
-
 
 __attribute__((section(".text.cSceAtManager_AtDataSetExec")))
 void cSceAtManager_AtDataSetExec(cSceAtManager *self, cSceAtUnit *unit, int a2, int a3, int a4, int a5) {

@@ -1,9 +1,7 @@
 /* sn-2.95.3-136: espSys effect resource offset tables (0x306030..). */
 
 #include "godhand/espSys.h"
-
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(void *mgr, int type, int idx);
+#include "godhand/cIDManager.h"
 
 __attribute__((section(".text.func_00306030")))
 void *func_00306030(void *sys, int kind, int idx)

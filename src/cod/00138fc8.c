@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCamManager.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cEm00.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/cScenario.h"
@@ -13,7 +14,6 @@
 extern void cCamera_move(void *cam);
 extern void cEmSetParam_updateSetDataFlag(cEmSetParam *self, int id, unsigned int flags);
 extern void cTaskWork_sleep(cTaskWork *work, int frames);
-extern SlotUiHost **D_003C2384;
 extern int cIDBase_release(void *idBase);
 extern void cHeap_free(int heap, int *node);
 
@@ -92,17 +92,17 @@ float cGameObj_getLevelSpeedScale(cGameObj *self)
     return D_00428000[level] * self->speedRate;
 }
 
-/* Releases both id bases of the panel, clears the host's two pick words and
+/* Releases both id bases of the panel, clears the manager's pair 0x11 and
  * frees the panel's heap node. */
 __attribute__((section(".text.SlotUi_release")))
 void SlotUi_release(SlotUi *self)
 {
-    SlotUiHost *host;
+    cIDManager *mgr;
     cIDBase_release(&self->id2);
     cIDBase_release(self);
-    host = *D_003C2384;
-    host->pickB = 0;
-    host->pickA = 0;
+    mgr = *D_003C2384;
+    mgr->pair[0x11].tex = 0;
+    mgr->pair[0x11].data = 0;
     if (self->node != 0) {
         cHeap_free(self->node[-8], self->node);
     }

@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cIDManager.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cCamManager.h"
 
@@ -11,7 +12,6 @@ extern void Forward2D9458_2D98A0(void *p);
 extern int cIDBase_release(void *idBase);
 extern void func_00161590(void *self);
 extern char D_00604700[];
-extern char **D_003C2384;
 
 typedef struct PlayerRef {
     char unk000[0x100];
@@ -34,7 +34,7 @@ typedef struct Screen1689E8 {
 __attribute__((section(".text.Screen_closeCasino")))
 void Screen_closeCasino(Screen1689E8 *self)
 {
-    char *host;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(self);
     func_00143A90(&Cockpit->gold);
     cCockPlBar_initData(&Cockpit->plBar);
@@ -45,8 +45,8 @@ void Screen_closeCasino(Screen1689E8 *self)
     cIDBase_release(self->idBaseC);
     cIDBase_release(self->idBaseB);
     cIDBase_release(self);
-    host = *D_003C2384;
-    *(int *)(host + 0x54) = 0;
-    *(int *)(host + 0x50) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[0xA].tex = 0;
+    mgr->pair[0xA].data = 0;
     func_00161590(self);
 }

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
 extern int cSceAtManager_SetDisableById(int a0, int a1);
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
@@ -14,14 +15,8 @@ extern void GetOrInitGlobal785878_1B8058(void);
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern void cIDBase_release(int a0);
 extern void func_00161590(int a0);
-extern char **D_003C2384;
 
 /* Disable the scenario object tied to this machine's slot id, then queue its step task. */
-
-
-
-
-
 
 __attribute__((section(".text.ActBtnHandler_Variant2")))
 void ActBtnHandler_Variant2(char *self) {
@@ -30,11 +25,6 @@ void ActBtnHandler_Variant2(char *self) {
 }
 
 /* Return the shared singleton at D_00785BD8, building it on first use. */
-
-
-
-
-
 
 __attribute__((section(".text.GetSingletonA")))
 void *GetSingletonA(void) {
@@ -48,11 +38,6 @@ void *GetSingletonA(void) {
 
 /* Return the shared singleton at D_00785F88, building it on first use. */
 
-
-
-
-
-
 __attribute__((section(".text.GetSingletonB")))
 void *GetSingletonB(void) {
     void *p = &D_00785F88;
@@ -65,11 +50,6 @@ void *GetSingletonB(void) {
 
 /* Return the shared singleton at D_007860B8, building it on first use. */
 
-
-
-
-
-
 __attribute__((section(".text.GetSingletonC")))
 void *GetSingletonC(void) {
     void *p = &D_007860B8;
@@ -80,38 +60,30 @@ void *GetSingletonC(void) {
     return p;
 }
 
-/* Reset an object: run the base reset, release both id slots, clear two counters on the shared record. */
-
-
-
-
+/* Reset an object: run the base reset, release both id slots, clear the manager's pair 8. */
 
 __attribute__((section(".text.ResetObjAndReleaseIdsA")))
 void ResetObjAndReleaseIdsA(int a0) {
-    char *p;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(a0);
     cIDBase_release(a0 + 0xE0);
     cIDBase_release(a0);
-    p = *D_003C2384;
-    *(int *)(p + 0x44) = 0;
-    *(int *)(p + 0x40) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[8].tex = 0;
+    mgr->pair[8].data = 0;
     func_00161590(a0);
 }
 
-/* Reset an object: run the base reset, release both id slots, clear two counters on the shared record. */
-
-
-
-
+/* Reset an object: run the base reset, release both id slots, clear the manager's pair 8. */
 
 __attribute__((section(".text.ResetObjAndReleaseIdsB")))
 void ResetObjAndReleaseIdsB(int a0) {
-    char *p;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(a0);
     cIDBase_release(a0 + 0xC0);
     cIDBase_release(a0);
-    p = *D_003C2384;
-    *(int *)(p + 0x44) = 0;
-    *(int *)(p + 0x40) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[8].tex = 0;
+    mgr->pair[8].data = 0;
     func_00161590(a0);
 }

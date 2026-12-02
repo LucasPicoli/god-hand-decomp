@@ -7,7 +7,6 @@ extern char D_005864F0[];
 extern char D_00747470[];
 extern int D_00747A24[];
 extern int D_00747A78;
-extern char **D_003C2384;
 extern void KeyStop(void);
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
@@ -20,10 +19,6 @@ extern void func_001F3260(void *ui);
 extern void NoOp_1F0490(ColiseumBattle *self);
 
 /* sn-2.95.3-136 */
-
-
-
-
 
 /* Calls the defeat handler (vtable slot 27) on every regular enemy that is
  * still alive, then clears the arena's fight flag. */
@@ -63,10 +58,6 @@ void ColiseumBattle_DefeatAllEnemies(void)
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
 
 /* Counts the regular enemies (kind 0x200..0x29F) that are still alive. The
  * argument is unused; retail callers pass the battle object. */
@@ -109,23 +100,6 @@ int ColiseumBattle_CountLiveEnemies(ColiseumBattle *self)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.ColiseumBattle_PlCtrlOff")))
 void ColiseumBattle_PlCtrlOff(ColiseumBattle *self, int off)
 {
@@ -142,23 +116,6 @@ void ColiseumBattle_PlCtrlOff(ColiseumBattle *self, int off)
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.ColiseumBattle_StartFade")))
 void ColiseumBattle_StartFade(ColiseumBattle *self, unsigned char mode)

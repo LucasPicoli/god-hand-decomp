@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cPlCamera.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cCamera.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
@@ -81,8 +82,6 @@ cVec *cCamera__calcRotation(cVec *out, struct cCamera *self, cVec *a, cVec *b) {
 
 /* Switch the object off: hit volumes inactive, both mesh layers and tag bits cleared, flag 0x10000 set. */
 
-
-
 #define OBJ_FLAG_OFF  0x10000           /* objFlags: the object is switched off */
 
 /* A map object with a damage unit past the base record. */
@@ -91,10 +90,6 @@ typedef struct cOmDamaged {
     char unk5E0[0x24];
     cDamageUnit *damage;                /* 0x604 */
 } cOmDamaged;
-
-
-
-
 
 __attribute__((section(".text.cOmDamaged_switchOff")))
 void cOmDamaged_switchOff(cOmDamaged *self) {
@@ -111,7 +106,6 @@ void cOmDamaged_switchOff(cOmDamaged *self) {
 /* Mode tick: if the object is active, count the 0x610 timer down, call the handler the current mode's table entry names
  * (a method table entry, or an inline handler for a negative index), then run the post steps (the first one not for actor 0x381). */
 
-
 #define MODE_NUM  4
 #define ACTOR_NO_POST  0x381            /* this actor skips the first post step */
 
@@ -125,10 +119,6 @@ typedef struct ModeEnt {
 
 typedef struct { char b[0x20]; } ModeTbl;
 extern ModeTbl D_00429C60;              /* the four entries */
-
-
-
-
 
 __attribute__((section(".text.cOmBase_tickModeTableSkip381")))
 void cOmBase_tickModeTableSkip381(cOmBase *self) {
@@ -165,34 +155,22 @@ void cOmBase_tickModeTableSkip381(cOmBase *self) {
     func_001B76D8(self);
 }
 
-/* Close the poker table: release the display ids, then clear two words of the host record. */
-
+/* Close the poker table: release the display ids, then clear the manager's pair 0x12. */
 
 #define POKER_OFFSET_DISP_ID  0x25B0
-
-typedef struct PokerHost {
-    char unk00[0x90];
-    int clear90;                        /* 0x90 */
-    int clear94;                        /* 0x94 */
-} PokerHost;
-
-extern PokerHost **D_003C2384;
-
-
 
 __attribute__((section(".text.Poker_releaseIds")))
 void Poker_releaseIds(Poker *self)
 {
-    PokerHost *host;
+    cIDManager *mgr;
     func_001DEDA8((char *)self + POKER_OFFSET_DISP_ID);
     func_001DD180(self);
-    host = *D_003C2384;
-    host->clear94 = 0;
-    host->clear90 = 0;
+    mgr = *D_003C2384;
+    mgr->pair[0x12].tex = 0;
+    mgr->pair[0x12].data = 0;
 }
 
 /* Draw an id-base panel: run its extra draw step when both state bytes are 1, then draw the entries. */
-
 
 typedef struct cIDPanel {
     cIDBaseObj idBase;
@@ -202,10 +180,7 @@ typedef struct cIDPanel {
     unsigned char state;                /* 0x64 */
 } cIDPanel;
 
-
 extern void func_00163C58(cIDPanel *self);
-
-
 
 __attribute__((section(".text.cIDPanel_trans")))
 void cIDPanel_trans(cIDPanel *self)

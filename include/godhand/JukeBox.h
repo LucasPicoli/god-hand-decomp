@@ -36,7 +36,7 @@ typedef struct JukeBoxObj {
     char unk28[8];
     cIDBaseObj idBase;          /* 0x30 */
     char unk78[8];
-    int dataFile;               /* 0x80 loaded file, 0 if none */
+    void *dataFile;             /* 0x80 loaded file, 0 if none */
 } JukeBoxObj;
 
 /* One frame: run the step hook for `type`, then move and draw the ID object. */

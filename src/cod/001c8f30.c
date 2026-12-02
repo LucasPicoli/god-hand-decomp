@@ -60,9 +60,10 @@ void *func_001C8F30(void)
 
 extern int D_007479F4;           /* address of the default id table */
 /* Address of entry idx in the data table of a slot. Falls back to the default table's
-   first entry when the slot is 0x21, idx is 0, or the table is missing or too short. */
+   first entry when the slot is 0x21, idx is 0, or the table is missing or too short;
+   0 when the entry is empty. */
 __attribute__((section(".text.cIDManager_getTexAddr")))
-int cIDManager_getTexAddr(cIDManager *self, int slot, unsigned int idx)
+void *cIDManager_getTexAddr(cIDManager *self, int slot, unsigned int idx)
 {
 	int *tbl;
 	int off, r;
@@ -70,7 +71,7 @@ int cIDManager_getTexAddr(cIDManager *self, int slot, unsigned int idx)
 	if (slot != 0x21)
 		goto work;
 common:
-	return *(int *)((char *)D_007479F4 + 0x8) + D_007479F4;
+	return (void *)(*(int *)((char *)D_007479F4 + 0x8) + D_007479F4);
 work:
 	if (idx == 0)
 		goto common;
@@ -80,8 +81,9 @@ work:
 	if ((unsigned int)tbl[0] < idx)
 		goto common;
 	off = tbl[idx];
+	/* Summed as ints: (char *)tbl + off swaps the addu's operands (1 word off). */
 	r = off + (int)tbl;
 	if (off == 0)
 		r = 0;
-	return r;
+	return (void *)r;
 }

@@ -1,19 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern int cIDManager_getTexAddr_2ACE28(int a0, int a1);
-extern int D_003C2388;
 extern int D_00747A0C;
 
 /* sn-2.95.3-136 */
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 
-
-extern void Gp_draw_polyFT4(void *a0, int a1, int a2, int a3, int a4, int a5,
+extern void Gp_draw_polyFT4(void *a0, int a1, int a2, void *tex, int a4, int a5,
                             void *a6, int a7, int a8);
-
-
-
-
 
 static __inline__ void setv4(float *v, float x, float y, float z, float w) {
     v[0] = x;
@@ -35,7 +29,7 @@ void func_002B1300(void *a0, float px, float py, float sc) {
     float va[4];
     float vb[4];
     float vc[4];
-    int tex;
+    void *tex;
 #define FRAME ((char *)uv - 0x10)
     int i;
     float *p;

@@ -1,14 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cIDManager.h"
 
 __attribute__((section(".text.func_002ACD78")))
-void *func_002ACD78(char *a0, int idx, unsigned int n) {
+void *func_002ACD78(cIDManager *self, int slot, unsigned int n) {
     char *p;
     int off;
-    int sc;
-    if (idx == 0x21) return 0;
+    if (slot == 0x21) return 0;
     if (n == 0) return 0;
-    sc = idx * 8;
-    p = *(char **)(a0 + sc);
+    p = self->pair[slot].data;
     if (p == 0) return 0;
     if (*(unsigned int *)p < n) return 0;
     off = *(int *)(p + n * 4);

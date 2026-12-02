@@ -1,4 +1,5 @@
 #include "godhand/cModel.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cObjBase.h"
 #include "godhand/Slot2.h"
 
@@ -11,8 +12,6 @@ extern void func_0037C5C8(void *slot, void *obj, int bit);
 extern void func_0037C6A0(void *slot);
 extern void func_0037C5F8(void *slot, void *obj, int bit);
 extern void cmdParaPch(void *slot, void *obj, int bit);
-extern int *D_003C2384;
-extern int D_003C2388;
 extern void cIDBase_buildEntries(int a0, int a1, int a2);
 extern void cIDBase_linkParents(int a0);
 extern void ColiseumBattle_DefeatAllEnemies(void *a0);
@@ -26,8 +25,6 @@ extern void func_0031A600(void *queue, int kind, int id, void *start);
 extern void func_0031A650(void *queue, int kind, int id, void *start, void *end);
 
 /* sn-2.95.3-136 */
-
-
 
 __attribute__((section(".text.func_0012CC70")))
 void func_0012CC70(void *this)
@@ -63,10 +60,6 @@ void func_0012CC70(void *this)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
 __attribute__((section(".text.Slot1_Initialize")))
 void Slot1_Initialize(void *this, unsigned short id, void *p0, void *p1,
                       void *p2, void *p3, void *p4, void *p5,
@@ -89,12 +82,6 @@ void Slot1_Initialize(void *this, unsigned short id, void *p0, void *p1,
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
 
 __attribute__((section(".text.func_0037C4C0")))
 void func_0037C4C0(void *obj)
@@ -131,18 +118,12 @@ void func_0037C4C0(void *obj)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
 __attribute__((section(".text.cIDBase_setWorkFromData")))
 int cIDBase_setWorkFromData(int a0, int a1)
 {
     unsigned int i;
     int q;
-    int r;
+    void *r;
 
     if (*(int *)a1 != 0x504449) {
         goto ng;
@@ -164,7 +145,7 @@ int cIDBase_setWorkFromData(int a0, int a1)
     if (*(int *)(a0 + 4) == 0) {
         r = cIDManager_allocBufRun(*D_003C2384, *(int *)(a0 + 0xC), *(int *)(a0 + 0x14),
                           *(int *)(a0 + 0x10));
-        *(int *)(a0 + 4) = r;
+        *(void **)(a0 + 4) = r;
         if (r == 0) {
             goto ng;
         }
@@ -177,12 +158,6 @@ ng:
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
 
 __attribute__((section(".text.func_001F2428")))
 void func_001F2428(void *a0) {
@@ -224,12 +199,6 @@ void func_001F2428(void *a0) {
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
 
 /* Queue the model's own packet for this frame's parity. The first mesh's
  * flags pick the kind for a per-node model. */

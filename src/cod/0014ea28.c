@@ -1,4 +1,5 @@
 #include "godhand/cGameObj.h"
+#include "godhand/cIDManager.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/globals.h"
@@ -12,10 +13,8 @@ extern void func_0032B300(int a0, int a1);
 extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
 extern void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(int a0, int a1, int a2, int a3);
-extern int D_003C2388;
 extern int D_00583F20[];
 extern int D_00754230[];
-extern void cIDManager_getLocalFileName(int a0, void *a1, int a2, int a3);
 extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
 extern int cDvd_CheckWait(void *a0, int a1);
 extern void func_0015EAC8(char *work);
@@ -86,13 +85,13 @@ void *func_003A7C70(unsigned int n)
 }
 
 __attribute__((section(".text.func_00161500")))
-int func_00161500(int a0, int a1)
+int func_00161500(int a0, void *a1)
 {
-    int local[16];
+    char local[0x40];
     if (*(int*)((char*)a0+0x50) == 0) {
         int r;
-        cIDManager_getLocalFileName(D_003C2388, &local, a1, -1);
-        r = cDvd_ReadAlloc(D_00583F20, &local, (void*)((char*)a0+0x50), D_00754230, 0, 0, 0, 0);
+        cIDManager_getLocalFileName(D_003C2388, local, a1, -1);
+        r = cDvd_ReadAlloc(D_00583F20, local, (void*)((char*)a0+0x50), D_00754230, 0, 0, 0, 0);
         *(int*)((char*)a0+0x54) = r;
         cDvd_CheckWait(D_00583F20, r);
     }

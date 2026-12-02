@@ -7,8 +7,6 @@
 extern unsigned int func_0031ED08(float f12);
 extern void *Gp_draw_polyG4(void *verts, unsigned int *colors, int n, int colorNo, int fontNo);
 
-
-
 /* Draw a flat quad at (x, y) of size (w, h) in the packed colour, with the
  * draw state's shift, scales and per-channel colour scales applied. */
 __attribute__((section(".text.cScrSpriteDraw_drawPolyF")))
@@ -41,18 +39,15 @@ void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, unsigned int color,
     if (pkt != 0) *(long *)((char *)pkt + 0x40) = SCR_PKT_TAG;
 }
 
-
-
-
 #define SCR_TIM2_MAGIC  0x324D4954      /* "TIM2" */
 
 /* Draw texture `tex` into the rectangle at (x, y) of size (w, h), tinted by
  * the packed colour. TIM2 textures go through one builder, the rest through
  * the other. */
 __attribute__((section(".text.cScrSpriteDraw_drawTex")))
-void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex, unsigned int color,
+void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
                             float x, float y, float w, float h,
-                            float u0, float v0, float u1, float v1) {
+                            float u0, float v0, float u1, float v1, unsigned int color) {
     cScrVtx v[2];
     cScrTexCfg cfg;
     unsigned int a, b, g, r;

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/eh.h"
+#include "godhand/cIDManager.h"
 
 extern void *D_003C3CF0;
 extern int _MemoryAlloc(void *, int, void *);
@@ -11,8 +12,8 @@ cp_eh_info **__get_eh_info(void) {
 }
 
 __attribute__((section(".text.cIDManager_getTexAddr_2ACE28")))
-int cIDManager_getTexAddr_2ACE28(void *a0, void *a1) {
-    return cIDManager_getTexAddr(a0, 1, a1);
+void *cIDManager_getTexAddr_2ACE28(cIDManager *self, unsigned int idx) {
+    return cIDManager_getTexAddr(self, 1, idx);
 }
 
 __attribute__((section(".text.func_0030F550")))

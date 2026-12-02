@@ -19,13 +19,6 @@
 #define SLOTUI_BET_NUM       2          /* entries in bet */
 #define SLOTUI_ENTRY_SIZE    0x7C       /* sizeof(CustomIDWork) */
 
-/* The global record at **D_003C2384; only the two words cleared at release are named. */
-typedef struct SlotUiHost {
-    char unk00[0x88];
-    int pickA;                          /* 0x88 */
-    int pickB;                          /* 0x8C */
-} SlotUiHost;
-
 typedef struct SlotUi {
     cIDBaseObj id;                      /* 0x000 the marks' display */
     char unk048[0x50 - sizeof(cIDBaseObj)];

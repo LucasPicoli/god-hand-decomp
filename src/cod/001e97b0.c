@@ -18,14 +18,10 @@ typedef struct DogRaceTimes {
 extern DogRaceStats D_003BE1A0[DOGRACE_DOG_NUM][DOGRACE_STATS_NUM];
 extern DogRaceTimes D_0042BC88;
 extern char D_0042BCB0[];               /* name of the race data file */
-extern cIDManager *D_003C2388;
-extern cIDManager **D_003C2384;
 extern cDvd D_00583F20;                 /* the disc read queue */
 
 /* Kept local, with their definitions' types, as their other callers declare them. */
 extern int irand(void);
-extern int cIDManager_getLocalFileName(void *a0, void *a1, void *a2, signed char a3);
-extern void cIDManager_setIDData(cIDManager *self, int slot, void *name);
 extern int cDvd_ReadAlloc(cDvd *self, char *name, int *outBuf, int a3, int id, int t1, int arg70, int arg6C);
 extern void cDvd_CheckWait(cDvd *self, int id);
 

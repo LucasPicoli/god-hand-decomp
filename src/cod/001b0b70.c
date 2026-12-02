@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/objFactory.h"
 #include "godhand/objCtor.h"
@@ -97,7 +98,6 @@ void *AllocZeroedBlock_313E50(void) {
     return func_0018B290(p);
 }
 
-
 /* BuildObjEntry_387160: jal SdeStrExeOpen ; conditional ldl/ldr/sdl/sdr 0x20-byte
  *                memcpy loop; multiple sb/sh writes to allocated struct
  *                @ a2+0x10; 66 insns, 264 B. */
@@ -125,10 +125,8 @@ int BuildObjEntry_387160(short arg1, const void *src) {
 /* ColiseumEmSelect__Initialize: 183 insns, 732 B — sq-prologue, saves $s0..$s4,$ra. */
 typedef struct { char b[0x28]; } EmEntry;
 
-extern void cIDManager_getLocalFileName();
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDManager_setIDData();
 extern void InitUiIdWorksAndShowAll();
 extern void func_001F4B78();
 extern void func_001F4068();
@@ -137,10 +135,8 @@ extern void MarkObj_setPulse();
 
 extern short D_00568240[];
 extern EmEntry D_003BE8B0[];
-extern int D_003C2388;
 extern char D_00583F20[];
 extern char D_00754220[];
-extern int *D_003C2384;
 extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
@@ -163,7 +159,7 @@ void ColiseumEmSelect__Initialize(char *a0)
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BF40, -1);
     r = cDvd_ReadAlloc(D_00583F20, buf, a0 + 0x37D8, D_00754220, 0, 0, 0, 0);
     cDvd_CheckWait(D_00583F20, r);
-    cIDManager_setIDData(*D_003C2384, 0x15, *(int *)(a0 + 0x37D8));
+    cIDManager_setIDData(*D_003C2384, 0x15, *(void **)(a0 + 0x37D8));
     InitUiIdWorksAndShowAll(a0 + 0x60);
     func_001F4B78(a0 + 0x60, cCoreSave_getGold(&D_00569B70));
     DispMenu_open(a0 + 0x60);

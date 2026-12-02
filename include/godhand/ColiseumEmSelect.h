@@ -9,13 +9,6 @@
 #ifndef GODHAND_COLISEUMEMSELECT_H
 #define GODHAND_COLISEUMEMSELECT_H
 
-/* The global record at **D_003C2384; only the two words cleared at close are named. */
-typedef struct ColiseumHost {
-    char unk00[0xA8];
-    int pickA;                  /* 0xA8 */
-    int pickB;                  /* 0xAC */
-} ColiseumHost;
-
 typedef struct ColiseumEmSelect {
     char unk000[0x04];
     int vtIndex;                /* 0x04 index into the D_003BF0A8 dispatch table */

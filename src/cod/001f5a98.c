@@ -1,19 +1,16 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/JukeBox.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 
-extern int D_003C2388;
-extern int *D_003C2384;
 extern char D_00583F20[];
 extern char D_00754220[];
 extern char D_007474A0[];
 extern int D_00747A24[];
-extern void cIDManager_getLocalFileName(int a0, void *a1, void *a2, int a3);
 extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
 extern void cDvd_CheckWait(void *a0, int a1);
-extern void cIDManager_setIDData(int a0, int a1, int a2);
 extern int cIDBase_initialize(void *id, int no, int flag);
 extern int cIDBase_setPackedMessData(void *id, int no, int flag);
 extern void SlotList_selectPrev(JukeBoxObj *self);
@@ -26,22 +23,6 @@ extern void cSndBgmNode_Unlink(cSndBgmNode *node);
 extern void cSndBgmNode_FadeIn(cSndBgmNode *node, float time);
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.JukeBox_Load")))
 int JukeBox_Load(JukeBoxObj *self)

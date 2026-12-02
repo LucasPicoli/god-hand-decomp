@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/BlackJack.h"
+#include "godhand/cIDManager.h"
 #include "godhand/player.h"
 #include "godhand/vu0.h"
 #include "godhand/cIDBase.h"
@@ -13,12 +14,10 @@ extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void func_001D4DF0(BlackJack *self);
 extern void BlackJackId_SetDefaultDisp(BlackJack *self);
 extern void func_001D5780(BlackJack *self, int gold);
-extern int *D_003C2384;
 extern void *D_003C2380;
 extern unsigned char *D_003C23A4;
 extern int D_005E7510;
 extern int D_007474A0;
-extern void *SearchData(void *a, void *b, int c);
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);
@@ -101,17 +100,6 @@ typedef struct BlackJackInitFrame {
     int suitId[BLACKJACK_SUIT_NUM];     /* sp+0x00 model id per suit */
     float pos[4];                       /* sp+0x10 */
 } BlackJackInitFrame;
-
-
-
-
-
-
-
-
-
-
-
 
 /* Flag-word address of a deck card. A helper so the +0x1638 stays out of the lw/sw displacement, as retail has it. */
 static __inline__ unsigned int *CardFlagAddr(char *p)

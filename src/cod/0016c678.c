@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cCamManager.h"
 
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(void *self);
@@ -10,7 +11,6 @@ extern int cIDBase_release(void *idBase);
 extern void func_00161590(void *self);
 extern void Forward2D9458_2D98A0(void *p);
 extern char D_00604700[];
-extern char **D_003C2384;
 
 #define PLAYER_STATE_FREE  10           /* player state set while the screen closes */
 
@@ -37,7 +37,7 @@ typedef struct Screen16C678 {
 __attribute__((section(".text.Screen_closeAndRestorePlayer")))
 void Screen_closeAndRestorePlayer(Screen16C678 *self)
 {
-    char *host;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(self);
     AddToActiveList_138F40(&D_00463050, 0);
     cVec_copy3(&self->player->turnTo, &self->target);
@@ -46,9 +46,9 @@ void Screen_closeAndRestorePlayer(Screen16C678 *self)
     cIDBase_release(self->idBaseC);
     cIDBase_release(self->idBaseB);
     cIDBase_release(self);
-    host = *D_003C2384;
-    *(int *)(host + 0x2C) = 0;
-    *(int *)(host + 0x28) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[5].tex = 0;
+    mgr->pair[5].data = 0;
     func_00161590(self);
     Forward2D9458_2D98A0(D_00604700);
 }
