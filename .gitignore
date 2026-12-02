@@ -1581,6 +1581,7 @@
 !src/cod/0038c0d8.c
 !src/cod/00393ab8.c
 !src/cod/00115030.c
+!src/cod/00115310.c
 !src/cod/00372590.c
 !src/cod/0025fa18.c
 !src/cod/00129578.c
@@ -2851,6 +2852,7 @@
 !src/cod/0011cee8.c
 !src/cod/00237078.c
 !src/cod/00118b68.c
+!src/cod/001191a0.c
 !src/cod/00118158.c
 !src/cod/002380d0.c
 !src/cod/002373b0.c
@@ -2909,6 +2911,7 @@
 !src/cod/0022a258.c
 !src/cod/00236d98.c
 !src/cod/001120a8.c
+!src/cod/00112cb8.c
 !src/cod/0022c1a8.c
 !src/cod/001aafc8.c
 !src/cod/00236c60.c
@@ -2918,12 +2921,15 @@
 !src/cod/002236e8.c
 !src/cod/00223470.c
 !src/cod/0010c300.c
+!src/cod/0010c5a8.c
 !src/cod/001027d8.c
 !src/cod/002426a0.c
 !src/cod/0024b218.c
 !src/cod/001114b0.c
 !src/cod/0011a2c0.c
 !src/cod/0010ff80.c
+!src/cod/001101a8.c
+!src/cod/00110b20.c
 !src/cod/00102de8.c
 !src/cod/00103170.c
 !src/cod/0011b280.c
@@ -2961,6 +2967,7 @@
 !src/cod/00282460.c
 !src/cod/00280000.c
 !src/cod/0010f4b8.c
+!src/cod/0010f720.c
 !src/cod/00287090.c
 !src/cod/0027ef10.c
 !src/cod/0027de60.c
@@ -3215,6 +3222,7 @@
 !include/godhand/cDamageGive.h
 !include/godhand/cCockTutorial.h
 !include/godhand/cCamera.h
+!include/godhand/angle.h
 !include/godhand/cActionButton.h
 !include/godhand/Slot1.h
 !include/godhand/cScrSpriteDraw.h

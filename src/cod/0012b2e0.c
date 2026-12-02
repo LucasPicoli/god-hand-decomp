@@ -4,7 +4,9 @@
 #include "godhand/cRecordIndex.h"
 #include "godhand/cMessage.h"
 
-extern int cOmWeapon_SetDamage(void *weapon);
+struct cOmWeapon;
+
+extern int cOmWeapon_SetDamage(struct cOmWeapon *self, int dt);
 extern void cOmWeapon_SetBreak(void *weapon);
 extern void func_002B2400(cMessageWin *win);
 extern void BufHolder_deletingDtor(void *entry, int mode);
@@ -26,22 +28,17 @@ typedef struct WeaponCarrier {
     void *weapon;                       /* 0x698 carried weapon, 0 = none */
 } WeaponCarrier;
 
-
-
-
-/* Apply damage to the carried weapon; when that wrecks it, break it and let go. */
+/* Take damage off the carried weapon; when that wrecks it, break it and let go. */
 __attribute__((section(".text.WeaponCarrier_damageHeldWeapon")))
-void WeaponCarrier_damageHeldWeapon(WeaponCarrier *self)
+void WeaponCarrier_damageHeldWeapon(WeaponCarrier *self, int damage)
 {
-    if (self->weapon != 0 && cOmWeapon_SetDamage(self->weapon) != 0) {
+    if (self->weapon != 0 && cOmWeapon_SetDamage(self->weapon, damage) != 0) {
         cOmWeapon_SetBreak(self->weapon);
         self->weapon = 0;
     }
 }
 
 #define CMESSAGEWIN_MESSNO_OFFSET 0x2C  /* byte: message number shown in the window */
-
-
 
 /* Close every open window that shows message messNo. */
 __attribute__((section(".text.cMessage_closeMessNo8")))
@@ -61,7 +58,6 @@ typedef struct EntCounter {
     char unk00[0x1C];
     int released;                       /* 0x1C */
 } EntCounter;
-
 
 extern void func_002A9800(EntCounter *list, void *entry);
 
@@ -83,8 +79,6 @@ typedef struct SlotOwner {
     char unk00[0x74];
     void *slot[SLOT_NUM];               /* 0x74 */
 } SlotOwner;
-
-
 
 /* Free each of the eight objects and clear its handle. */
 __attribute__((section(".text.SlotOwner_freeSlots")))
