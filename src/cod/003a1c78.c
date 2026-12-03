@@ -1,3 +1,18 @@
+/* wf_exp.c -- float version of w_exp.c.
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice 
+ * is preserved.
+ * ====================================================
+ */
+
 /* LANE X1 repair, wave 18.
  * CAUSE 1: the merged TU holds three fdlibm wrappers that each define
  *          `struct exception`, which is a REDEFINITION and gives cc1 exit 33.

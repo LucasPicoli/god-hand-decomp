@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 1990 Regents of the University of California.
+ * All rights reserved.
+ *
+ * %sccs.include.redist.c%
+ */
+
 /* sn-2.95.3-136 matched TU. */
 
 /* newlib libc/stdio -- transcribed. */
