@@ -2,6 +2,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/globals.h"
+#include "godhand/cRecordIndex.h"
 #include "godhand/cObj.h"
 
 extern void SetFlagOnEntries7C_1D51B8(void *a0, int a1, int a2);
@@ -26,7 +27,6 @@ extern void func_002AE3D0(void *);
 extern int D_005E75B0;
 extern void cCamera(void *);
 extern void InitVtableEntry_2B8AE0(void *);
-extern int D_005FEC58;
 extern void ClearHeadAndSubblocksReturnSelf(void *);
 extern int D_00603A40;
 extern void func_002D2DC8(void *);

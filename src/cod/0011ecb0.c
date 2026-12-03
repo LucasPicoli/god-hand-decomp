@@ -2,6 +2,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/cRecordIndex.h"
 
 extern void cEmManage_SetPlCatched(void *a0);
 extern void CallWithAndClearField698_12AC28(void *a0);
@@ -24,7 +25,6 @@ extern unsigned short D_00747A50;
 extern char D_005864F0[];
 extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
 extern int cOmSub_move(void *a0);
-extern char D_005FEC58[];
 extern int D_00747A0C;
 
 typedef struct { int w[25]; } B100;
@@ -418,7 +418,7 @@ void func_0016BCE0(Owner *s, unsigned short a1)
     unsigned char n = 0;
     char *t;
 
-    t = func_002C9008(D_005FEC58, a1);
+    t = func_002C9008(&D_005FEC58, a1);
     if (t == 0)
         return;
     PART(0x10, 0x30C7, D_0041F250.a[D_00747A0C].f[1])

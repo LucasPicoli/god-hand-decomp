@@ -1,7 +1,6 @@
 /* sn-2.95.3-136: func_001AC980, breakable gimmick phase update: run the handler of the current
  * phase entry, regenerate one guard point every 5 frames, and on a new hit (when not locked)
  * take its damage from the guard, breaking it at zero, with a hit sound. */
-extern void func_001AC370(char *self);
 extern void func_001B7EE0(void *self, float f);
 
 #include "godhand/cOmBase.h"
@@ -10,6 +9,7 @@ extern void func_001B7EE0(void *self, float f);
 #include "godhand/emPhaseTable.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmFadeProp.h"
 
 __attribute__((section(".text.func_001AC980")))
 void func_001AC980(cGameObj *self)
@@ -60,7 +60,8 @@ void func_001AC980(cGameObj *self)
             }
         }
     }
-    func_001AC370(self);
+    /* (cOmFadeProp *): the phase table hands this update a cGameObj * */
+    func_001AC370((cOmFadeProp *)self);
     if (*(unsigned char *)((char *)self + 0x60C) == 1)
         func_001B7EE0(self, 2.0f);
 }

@@ -4,6 +4,7 @@
 #include "godhand/sideCounter.h"
 #include "godhand/cSnd.h"
 #include "godhand/cOm1f.h"
+#include "godhand/cOmb3.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/globals.h"
 
@@ -71,10 +72,10 @@ void cOm1f_setMoveRange(cOm1f *self, float x, float y, float z, float w)
 
 /* cygnus-2.96 */
 __attribute__((section(".text.cOmb3_SetNextPoint")))
-void cOmb3_SetNextPoint(char *p, unsigned short n)
+void cOmb3_SetNextPoint(cOmb3 *self, unsigned short n)
 {
-    if (n < *(unsigned short *)(p + 0x608)) {
-        *(unsigned short *)(p + 0x60A) = n;
+    if (n < self->nodeNum) {
+        self->node = n;
     }
 }
 

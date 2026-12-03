@@ -1354,6 +1354,7 @@
 !src/cod/002c3678.c
 !src/cod/001b7ee0.c
 !src/cod/001bea40.c
+!src/cod/001beba0.c
 !src/cod/001bd120.c
 !src/cod/001d45a0.c
 !src/cod/00173cb0.c
@@ -1460,6 +1461,7 @@
 !src/cod/002a9df8.c
 !src/cod/001d4670.c
 !src/cod/001808e8.c
+!src/cod/00180cd8.c
 !src/cod/001a42e8.c
 !src/cod/002c9f58.c
 !src/cod/00149ad8.c
@@ -1899,6 +1901,7 @@
 !src/cod/001799f8.c
 !src/cod/001abd40.c
 !src/cod/001abe80.cc
+!src/cod/001ac370.c
 !src/cod/0036d8e8.c
 !src/cod/00173e60.c
 !src/cod/00173ad8.c
@@ -1911,6 +1914,7 @@
 !src/cod/00175220.c
 !src/cod/001d5c38.c
 !src/cod/001736a8.c
+!src/cod/00173820.c
 !src/cod/00155138.c
 !src/cod/003b59d8.c
 !src/cod/0012ca60.c
@@ -2007,6 +2011,7 @@
 !src/cod/00100378.c
 !src/cod/001bbf68.c
 !src/cod/001bc748.cc
+!src/cod/001bc300.c
 !src/cod/00174890.c
 !src/cod/00280be0.c
 !src/cod/0017fda0.c
@@ -2949,6 +2954,7 @@
 !src/cod/00112cb8.c
 !src/cod/0022c1a8.c
 !src/cod/001aafc8.c
+!src/cod/001ab168.c
 !src/cod/00236c60.c
 !src/cod/0010fe18.c
 !src/cod/002112f0.c
@@ -3534,6 +3540,7 @@
 !src/cod/001a4430.c
 !src/cod/001bd780.c
 !src/cod/001b92f0.c
+!src/cod/001bb548.c
 !src/cod/0027e0b0.c
 !src/cod/002b0908.c
 !src/cod/0016fd68.c
@@ -3823,6 +3830,7 @@
 !src/cod/001a3b80.c
 !src/cod/001b19e0.c
 !src/cod/001b4460.c
+!src/cod/001b4528.c
 !src/cod/001cd7a8.c
 !src/cod/001d9ca0.c
 !src/cod/001dbf18.c
@@ -4598,6 +4606,11 @@
 !include/godhand/cCockAlert.h
 !include/godhand/cCockPrintData.h
 !include/godhand/cCockGameOver.h
+!include/godhand/cOmb3.h
+!include/godhand/cOmbe.h
+!include/godhand/cOmea.h
+!include/godhand/cOmFadeProp.h
+!include/godhand/cOmOpenClose.h
 !src/cod/0012bab8.c
 !src/cod/00332508.c
 !src/cod/0036cb98.c

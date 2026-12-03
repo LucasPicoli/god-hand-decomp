@@ -34,7 +34,9 @@ typedef struct ColiseumVtEnt {
 #define COLISEUM_EM_VSLOT_DEFEAT 27     /* vtable slot at +0xD8 */
 
 typedef struct ColiseumEm {
-    char unk00[0x214];
+    char unk00[0xF0];
+    struct cVec *pos;           /* 0x0F0 */
+    char unkF4[0x214 - 0xF4];
     ColiseumVtEnt *vt;          /* 0x214 */
     char unk218[0xE6];
     unsigned short kind;        /* 0x2FE */

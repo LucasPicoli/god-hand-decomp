@@ -58,6 +58,12 @@ typedef struct cObj cObj;
 
 typedef char cObj_size_check[(sizeof(struct cObj) == 0x310) ? 1 : -1];
 
+/* The address an offset word of the data pack points at: the word at
+ * pack + off holds its offset from the pack. obj is any record with the cObj
+ * fields. */
+#define COBJ_PACK_ENTRY(obj, off) \
+    (*(int *)((obj)->pack + (off)) + (int)(obj)->pack)
+
 extern void cObj_setId(struct cObj *self, int id);
 extern void delObj(void *a0);
 
