@@ -7,8 +7,6 @@ typedef float Vec4[4];
 extern float D_003C3C40[4][4];
 extern float capVu0Atan2(float y, float x);
 extern void func_0030A650(void *dst, void *src, float rx);
-extern void sceVu0RotMatrixY(void *dst, void *src, float ry);
-extern void func_0030A700(void *dst, void *src, float rz);
 extern void sceVu0MulMatrix(void *dst, void *a, void *b);
 extern void sceVu0TransposeMatrix(void *dst, void *src);
 

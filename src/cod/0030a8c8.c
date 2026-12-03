@@ -3,7 +3,6 @@
 
 extern void sceVu0OuterProduct(void *d, void *a, void *b);
 extern void sceVu0TransMatrix(void *d, void *a, void *b);
-extern void sceVu0InversMatrix(void *d, void *s);
 
 __attribute__((section(".text.sceVu0CameraMatrix")))
 void sceVu0CameraMatrix(void *dst, void *a1, void *a2, void *a3) {

@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/cEmLinked.h"
 
-extern void func_001038E0(char *a0, char *a1, char *a2, float f12, float f13);
 extern float fRand1_1(void);
 extern void *Getplayer(void);
 #include "godhand/motion.h"

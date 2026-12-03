@@ -1,4 +1,5 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/SndEntry.h"
 
 extern unsigned short D_0076A7D4[];
 extern void *memcpy(void *dst, const void *src, unsigned int n);
@@ -38,14 +39,14 @@ void InitSoundBlock_374D98(short a0, short a1, short *a2)
 }
 
 __attribute__((section(".text.BuildSoundNode_374DF8")))
-int BuildSoundNode_374DF8(void *a0, int a1) {
-    char *s2 = (char *)a0;
+int BuildSoundNode_374DF8(SndEntryParam *e, int id) {
+    char *s2 = (char *)e;
     char *p;
     if (*(unsigned short *)(s2 + 0xE) & 0x8000) return 0;
     p = func_0037D170();
     if (p == 0) return 0;
     *(short *)(p + 0x0) = 3;
-    if (a1 != 0) *(int *)(p + 0x4) = a1;
+    if (id != 0) *(int *)(p + 0x4) = id;
     else *(int *)(p + 0x4) = SdeSndIdNew();
     *(char *)(p + 0xC) = 2;
     *(char *)(p + 0xD) = 1;
@@ -67,13 +68,13 @@ int BuildSoundNode_374DF8(void *a0, int a1) {
 }
 
 __attribute__((section(".text.AddSoundEntry_374F30")))
-int AddSoundEntry_374F30(int a0, void *a1) {
+int AddSoundEntry_374F30(int id, SndEntryParam *e) {
     char *p = func_0037D170();
     if (p == 0) return -1;
     *(short *)(p + 0x0) = 1;
     *(char *)(p + 0xD) = 1;
     *(short *)(p + 0xE) = 1;
-    *(int *)(p + 0x4) = a0;
+    *(int *)(p + 0x4) = id;
     *(char *)(p + 0xC) = 0x10;
     *(short *)(p + 0x12) = -1;
     *(int *)(p + 0x8) = 0;
@@ -84,7 +85,7 @@ int AddSoundEntry_374F30(int a0, void *a1) {
     *(short *)(p + 0x1A) = 0;
     *(short *)(p + 0x1C) = 0;
     *(short *)(p + 0x1E) = 0;
-    memcpy(p + 0x20, a1, 0x30);
+    memcpy(p + 0x20, e, 0x30);
     if (D_00773250[*(short *)(p + 0x20)] != 0 && *(unsigned short *)(p + 0x48) != 0xFFFF) {
         *(char *)(p + 0xD) = *(unsigned char *)(p + 0xD) | 8;
     }
@@ -106,10 +107,10 @@ int func_00375128(short a0) {
 }
 
 __attribute__((section(".text.UpdateEntryVolume_3751B8")))
-int UpdateEntryVolume_3751B8(void *a0, short a1) {
+int UpdateEntryVolume_3751B8(SndEntryParam *e, short dist) {
     unsigned short local;
-    char *s0 = (char *)a0;
-    int s1 = a1;
+    char *s0 = (char *)e;
+    int s1 = dist;
     int idx = *(short *)(s0 + 0);
     int *ent;
     int r;
@@ -133,18 +134,18 @@ int UpdateEntryVolume_3751B8(void *a0, short a1) {
 }
 
 __attribute__((section(".text.UpdateEntryParams_3752A0")))
-int UpdateEntryParams_3752A0(void *a0, int a1) {
+int UpdateEntryParams_3752A0(SndEntryParam *e, int pan) {
     int v1 = 0;
-    short s1 = (short)a1;
+    short s1 = (short)pan;
     unsigned char buf[0x10];
-    if (((*(unsigned short *)((char *)a0 + 0xE)) & 2) == 0) {
+    if (((*(unsigned short *)((char *)e + 0xE)) & 2) == 0) {
         v1 = func_00378180(s1, buf);
         if (v1 == 0) {
-            *(unsigned short *)((char *)a0 + 0x14) = *(unsigned short *)buf;
+            *(unsigned short *)((char *)e + 0x14) = *(unsigned short *)buf;
         }
     }
-    if (((*(unsigned short *)((char *)a0 + 0xE)) & 4) == 0) {
-        *(short *)((char *)a0 + 0x16) = s1;
+    if (((*(unsigned short *)((char *)e + 0xE)) & 4) == 0) {
+        *(short *)((char *)e + 0x16) = s1;
     }
     return v1;
 }
@@ -159,9 +160,6 @@ void InitSoundEntry_375B90(short a0, short a1, void *a2)
 }
 
 struct s_data { char d[0x30]; };
-
-
-
 
 __attribute__((section(".text.BuildSoundEvent_375BF0")))
 int BuildSoundEvent_375BF0(void *a0)
@@ -184,8 +182,6 @@ int BuildSoundEvent_375BF0(void *a0)
 }
 
 struct s_data_cd0 { char d[0x30]; };
-
-
 
 __attribute__((section(".text.BuildSoundEventCd0_375CD0")))
 int BuildSoundEventCd0_375CD0(int a0, void *a1)

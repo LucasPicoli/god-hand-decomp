@@ -7,12 +7,12 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cOmBase.h"
 #include "godhand/rand.h"
+#include "godhand/HitNode.h"
 
 extern char D_00586AA5;
 extern void cEmWrap_StartAction(void *act);
 
 /* Start the 6 frame stagger: remember the enemy's scale height, then play the two start sounds. */
-
 
 #define EM_STAGGER_FRAMES   6
 #define EM_SE_STAGGER_A     0x2D        /* sound 2/0x2D */
@@ -28,9 +28,6 @@ typedef struct EmStagger {
     float staggerHeight;                /* 0xDA4 scale y when the stagger began */
 } EmStagger;
 
-
-
-
 __attribute__((section(".text.cEm00_startStagger")))
 void cEm00_startStagger(EmStagger *self) {
     self->staggerHeight = CEM00_VCALL0(self, getScale)->y;
@@ -40,17 +37,9 @@ void cEm00_startStagger(EmStagger *self) {
 }
 
 /* Run the handler for the unit's kind (flags bits 1-2: 0, 2 or 4). Mode 1 only runs for a unit with bit 0 set. */
-#define HITNODE_ACTIVE     0x1      /* flags bit 0 */
-#define HITNODE_KIND_MASK  0x6      /* flags bits 1-2 */
 #define HITNODE_MODE_LIVE  1
 
-typedef struct HitNode {
-    char unk00[0x29];
-    unsigned char flags;                /* 0x29 */
-} HitNode;
-
 extern int HitNode_containsQuadPoint(HitNode *node, void *arg);   /* kind 0 */
-extern int func_002C0C28(HitNode *node, void *arg);   /* kind 2 */
 extern int func_002C0CB0(HitNode *node, void *arg);   /* kind 4 */
 
 __attribute__((section(".text.HitNode_dispatchByKind")))
@@ -75,11 +64,7 @@ int HitNode_dispatchByKind(HitNode *node, void *arg, int mode) {
 
 /* Coliseum wave spawner: phase 0 starts the first two actions, phase 1 waits for the second enemy group and starts three more. */
 
-
 #define COLI_ACT_SIZE  0x10             /* one action record: byte 0 is the action number */
-
-
-
 
 __attribute__((section(".text.ColiseumBattle_spawnWave")))
 void ColiseumBattle_spawnWave(ColiseumBattle *self) {
@@ -108,8 +93,6 @@ void ColiseumBattle_spawnWave(ColiseumBattle *self) {
 }
 
 /* Visit every task record: make it the current one and run the step for each whose attr bits cover the manager's flags. */
-
-
 
 #define TASKMGR_NUM_OFFSET  0xC         /* an unsigned short the header leaves in unk0C */
 #define TASKMGR_NUM(self)   (*(unsigned short *)((char *)(self) + TASKMGR_NUM_OFFSET))
@@ -151,12 +134,10 @@ void cTaskManager_runAllMatching(cTaskManager *self) {
 
 /* Coliseum result confetti: throw 20 pieces (object 0x380) from random spots in a 20 by 20 square, each with a random spin. */
 
-
 #define CONFETTI_NUM    20
 #define CONFETTI_OBJ    0x380
 #define CONFETTI_SPREAD 10.0f           /* half the square */
 #define CONFETTI_SPIN   3.14f           /* spin range is plus or minus this */
-
 
 extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);     /* create one piece */
 
@@ -177,7 +158,6 @@ void ColiseumBattle_throwConfetti(void *self) {
 
 /* Phase tick: wrap the phase byte to 0..1, then call the handler the phase's table entry names. An entry with a
  * non-negative index takes the handler from a method table found through the object; a negative one holds it inline. */
-
 
 #define PHASE_NUM  2
 

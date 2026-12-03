@@ -3,18 +3,14 @@
 #include "godhand/cModel.h"
 #include "godhand/cOmBase.h"
 #include "godhand/capVu0.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0InversMatrix(float *dst, float *src);
 extern void func_001501D0(cParts *part, int objFlags);
 extern unsigned int D_00747A34;
 
 /* Aim one IK link: put the part on the model's matrix, pull its position onto `target`, then rebuild its local matrix from the parent's inverse. */
 
-
 extern void sceVu0MulMatrix(float *dst, float *a, float *b);              /* dst = a * b */
-
-
-
 
 __attribute__((section(".text.cModel_aimIkPart")))
 void cModel_aimIkPart(cOmBase *model, cParts *part, cVec *target) {
@@ -56,7 +52,6 @@ typedef struct HeapBlk {
 typedef struct Heap {
     HeapBlk *head;                      /* 0x00 */
 } Heap;
-
 
 extern void func_002A9620(Heap *heap, HeapBlk *blk, HeapBlk *after);      /* link blk after `after` */
 

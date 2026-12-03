@@ -15,6 +15,7 @@
 #define GODHAND_CSND_H
 
 #include "godhand/cOmBase.h"
+#include "godhand/vu0.h"
 
 /* A cVec on a quadword boundary: a struct assignment copies it with lq/sq. */
 typedef struct cVec cVecQuad __attribute__((aligned(16)));
@@ -45,7 +46,7 @@ typedef struct cSndSeVoice {
     short key0;                 /* 0x08 */
     short key1;                 /* 0x0A */
     unsigned int flags;         /* 0x0C bit 0: handle is live */
-    int kind;                   /* 0x10 0 = global, 2 = follows an object */
+    int kind;                   /* 0x10 0 = global (volume idA, pitch idB), 1 = listener distance only, 2 = distance and pan, 3 = pan with the fixed dist */
     int handle;                 /* 0x14 sound-driver handle */
     unsigned int stateFlags;    /* 0x18 bit 0x10000: quiet, bit 0x10: tracks a ratio */
     unsigned int optFlags;      /* 0x1C */
@@ -53,7 +54,12 @@ typedef struct cSndSeVoice {
     int pri;                    /* 0x24 */
     short idA;                  /* 0x28 -1 when unused */
     short idB;                  /* 0x2A -1 when unused */
-    char unk2C[0xC];
+    short curVolL;              /* 0x2C volume L last sent to the driver */
+    short curVolR;              /* 0x2E volume R last sent to the driver */
+    short curPitch;             /* 0x30 pitch last sent to the driver */
+    short curPan;               /* 0x32 pan last sent to the driver */
+    short dist;                 /* 0x34 fixed listener distance for kind 3 */
+    char unk36[2];
     void *obj;                  /* 0x38 object the sound follows */
     void *part;                 /* 0x3C part of that object */
     float pos[3];               /* 0x40 */
@@ -142,9 +148,13 @@ typedef struct cSnd {
     char unk40[4];
     int f44;                    /* 0x44 */
     int f48;                    /* 0x48 */
-    char unk4C[0x20];
+    char unk4C[0x14];
+    float f60;                  /* 0x60 volume scale of a voice with stateFlags bit 0x2 */
+    float f64;                  /* 0x64 volume scale of a voice with stateFlags bit 0x4 (and not 0x80000) */
+    float f68;                  /* 0x68 volume scale of an object's voice while flags5E4 bit 0x8000000 is set */
     float f6C;                  /* 0x6C weight BGM nodes are blended with */
-    char unk70[0x2C];
+    float f70;                  /* 0x70 volume scale of a voice with stateFlags bit 0x20 */
+    char unk74[0x28];
     float f9C;                  /* 0x9C fade ratio, 0..1 */
     char unkA0[4];
     int fA4;                    /* 0xA4 cleared on resume */
@@ -190,6 +200,7 @@ typedef char cSndSeVoice_size_check[sizeof(cSndSeVoice) == 0x50 ? 1 : -1];
 typedef char cSndBgmNode_size_check[sizeof(cSndBgmNode) == 0xDC ? 1 : -1];
 typedef char cSndKindEnt_size_check[sizeof(cSndKindEnt) == 0x18 ? 1 : -1];
 typedef char cSndMemHeap_size_check[sizeof(cSndMemHeap) == 0x390 ? 1 : -1];
+typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 
 cSndKindEnt *func_002D0B88(unsigned short id);
 int cSnd_BgmReqFromEnemies(void *self);
@@ -217,5 +228,30 @@ void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3);
 /* The game's one sound manager. */
 extern cSnd D_005FEE00;
 extern cSndKindEnt D_003C3120; /* fallback entry, just before the table */
+
+/* The sound system object. A helper, not &D_005FEE00 at each use: the plain
+ * spelling is 13 words off in cSndSeVoice_Play,
+ * 3 in func_002CEA00 and 6 in
+ * cSnd_CalcListenerPanDist. */
+static __inline__ cSnd *sndSys(void)
+{
+    return &D_005FEE00;
+}
+
+/* *dst = the quadword at src; returns dst: the copy SN makes of a cVec passed
+ * by value. Copied with CVEC_COPY before the call instead:
+ * 12 words off in cSndSeVoice_Play and
+ * 8 in func_002CEA00. */
+static __inline__ cVec *copyVecArg(cVec *dst, const void *src)
+{
+    VU0_LQC2_SQC2_MEM(4, dst, src);
+    return dst;
+}
+
+/* Pan angle and distance of a sound at pos as the listener hears it. *pan
+ * gets the angle in degrees (0..359); *dist the distance, made up to 2.04
+ * times longer for sounds behind the listener, clamped to 0..32000. Either
+ * output may be 0. self, the sound's owner, is not read. */
+void cSnd_CalcListenerPanDist(void *self, cVec *pos, short *dist, short *pan);
 
 #endif /* GODHAND_CSND_H */

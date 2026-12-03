@@ -2,8 +2,8 @@
 
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0CopyVector(float *pos, int mtx);
 extern void cSndSeVoice_Unlink(cSndSeVoice *v);
 extern cSndSeEntry *cSnd_GetSeData(cSnd *self, int idx);
 
@@ -27,8 +27,6 @@ int cSndSeVoice_StartAtOrigin(cSndSeVoice *v, short key0, short key1, short idA,
 
 #define OBJ_MTX_OFFSET 0xF0
 
-
-
 /* Detaches a voice from the object it follows, first copying the object's position unless the voice is live (flag 1).
    The flag byte is read as ((unsigned char)flags ^ 1) & 1; the plain !(flags & 1) gives different bytes. */
 __attribute__((section(".text.cSndSeVoice_Detach")))
@@ -40,9 +38,9 @@ void cSndSeVoice_Detach(cSndSeVoice *v, char *obj)
         return;
     if (((unsigned char)v->flags ^ 1) & 1) {
         if (v->part == 0)
-            sceVu0CopyVector(v->pos, *(int *)(obj + OBJ_MTX_OFFSET));
+            sceVu0CopyVector(v->pos, *(void **)(obj + OBJ_MTX_OFFSET));
         else
-            sceVu0CopyVector(v->pos, *(int *)((char *)v->part + OBJ_MTX_OFFSET));
+            sceVu0CopyVector(v->pos, *(void **)((char *)v->part + OBJ_MTX_OFFSET));
     }
     v->obj = 0;
     v->part = 0;

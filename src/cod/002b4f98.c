@@ -2,6 +2,7 @@
 #include "godhand/sideCounter.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/criStm.h"
+#include "godhand/cRecordIndex.h"
 #include "godhand/globals.h"
 
 __attribute__((section(".text.func_002B4F98")))
@@ -28,8 +29,8 @@ cSceAtUnit *cSceAtManager_getNextUnit(cSceAtManager *self, cSceAtUnit *e) {
 }
 
 __attribute__((section(".text.func_002C97C8")))
-int func_002C97C8(void *a0, int x) {
-    switch (x) {
+int func_002C97C8(cRecordIndex *self, int id) {
+    switch (id) {
     case 0x1A:
     case 0x20:
     case 0x5C:

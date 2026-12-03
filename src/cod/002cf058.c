@@ -5,12 +5,6 @@
 extern float capVu0Atan2(float y, float x);
 extern float capVu0LengthAB(void *a0, void *a1);
 
-/* The sound system object. */
-static __inline__ cSnd *sndSys(void)
-{
-    return &D_005FEE00;
-}
-
 /* Pan angle and distance of a sound at `pos` as the listener hears it. *pan
  * gets the angle in degrees (0..359); *dist the distance, made up to 2.04
  * times longer for sounds behind the listener, clamped to 0..32000. Either

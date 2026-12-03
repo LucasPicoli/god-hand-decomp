@@ -1,7 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cRecordIndex.h"
+
 extern char D_007474A0[];
-extern void func_002C90A0(void *self, int a);
 extern void func_002C9950(void *self);
 extern void ClearStructFields_2C8EB0(void *self);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
@@ -37,7 +38,7 @@ int func_002C8EF8(void *self) {
             } else {
                 *(char **)d = p + 0xC;
             }
-            func_002C90A0(d, 0);
+            func_002C90A0((cRecordIndex *)d, 0);
             func_002C9950(d);
             return 1;
         }

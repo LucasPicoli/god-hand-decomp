@@ -12,15 +12,50 @@
 /* The object the header comment describes; the record is defined below. */
 extern struct cRecordIndex D_005FEC58;
 
+#include "godhand/cCoreSave.h"
+
 #define RECORDINDEX_RECORD_SIZE 0x24
+#define RECORDINDEX_INDEX_NUM   0x80
+
+/* One skill-table record, 0x24 bytes. */
+typedef struct cRecordEntry {
+    char unk00[0xC];
+    union {
+        unsigned int flags;         /* 0x0C bit 0: owned from the start */
+        unsigned char flagByte;     /* 0x0C byte view: func_002C90A0 reads it with lbu (the word: 2 words off) */
+    } u;
+    char unk10[2];
+    unsigned short stage;           /* 0x12 stage required to unlock, 0 = none */
+    char unk14[6];
+    short needSkill;                /* 0x1A prerequisite skill id, -1 = none */
+    char unk1C[8];
+} cRecordEntry;
+
+typedef char cRecordEntry_size_check[sizeof(cRecordEntry) == RECORDINDEX_RECORD_SIZE ? 1 : -1];
 
 typedef struct cRecordIndex {
-    void *table;                    /* 0x00 first record, null while unloaded */
-    int unk04;                      /* 0x04 */
-    int unk08;                      /* 0x08 */
-    unsigned int count;             /* 0x0C number of valid indexes */
-    int limit;                      /* 0x10 highest index the caller may ask for */
-    signed char index[1];           /* 0x14 index -> record number (or skill id) */
-} cRecordIndex;
+    cRecordEntry *table;                    /* 0x00 first record, null while unloaded */
+    int unk04;                              /* 0x04 */
+    int unk08;                              /* 0x08 */
+    unsigned int count;                     /* 0x0C number of valid indexes */
+    int limit;                              /* 0x10 highest index the caller may ask for */
+    signed char index[RECORDINDEX_INDEX_NUM]; /* 0x14 index -> record number (or skill id) */
+    cCoreSaveCombo combo[CORESAVE_COMBO_SETS]; /* 0x94 combo copy saved during list modes 3/4 */
+} cRecordIndex;                         /* 0x16C: combo ends at 0x94 + 6 * 0x24 */
+
+typedef char cRecordIndex_chk_combo[(int)&((cRecordIndex *)0)->combo == 0x94 ? 1 : -1];
+typedef char cRecordIndex_size_check[sizeof(cRecordIndex) == 0x16C ? 1 : -1];
+
+/* Rebuild the index of the skills list mode `mode` (0 to 16) shows and set
+ * limit to their count; modes 3 and 4 also copy the combos from and back to
+ * the save record. With no table loaded it only clears the index. */
+void func_002C90A0(cRecordIndex *self, unsigned char mode);
+/* 1 for record numbers 0x1A, 0x20, 0x5C and 0x5D, else 0; self isn't read. */
+int func_002C97C8(cRecordIndex *self, int id);
+/* List mode 5 to 16's step for record id: give a record owned from the start
+ * level 0 if it has none, then add id to the index at *num (and count *num up)
+ * when the player has its skill and the record's flag word has mask set (set 1)
+ * or clear (set 0). */
+void func_002C9818(cRecordIndex *self, int id, int *num, int mask, unsigned char set);
 
 #endif

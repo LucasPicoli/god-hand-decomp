@@ -31,6 +31,14 @@ void sceVu0UnitMatrix(void *m);
 void sceVu0CameraMatrix(void *out, void *p, void *zd, void *yd);
 /* dst = the matrix src (sceVu0CopyMatrix). */
 void func_0030A548(void *dst, void *src);
+/* v0 = v1 (all four components). */
+void sceVu0CopyVector(void *v0, void *v1);
+/* m0 = m1 turned by ry about the y axis. */
+void sceVu0RotMatrixY(void *m0, void *m1, float ry);
+/* m0 = m1 turned by rx; sceVu0RotMatrix applies rot[0] with it (0x30A870). */
+void func_0030A700(void *m0, void *m1, float rx);
+/* m0 = the inverse of the rigid-body matrix m1. */
+void sceVu0InversMatrix(void *m0, void *m1);
 
 /* v = m * v, in place. */
 static __inline__ void cVec_applyMatrix(cVec *v, void *m) {

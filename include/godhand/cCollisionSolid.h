@@ -220,6 +220,13 @@ void func_00135348(cVec *out, cVec *center, cVec *a, cVec *b, cVec *c);
 /* Nonzero when the sphere at center with radius touches triangle a, b, c; on a
  * hit, copies the closest point on the triangle into hit if hit is non-null. */
 int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *hit);
+/* 1 when the capsule a0..a1 (radius r0, length len0) and the capsule b0..b1
+ * (radius r1, length len1) touch, else 0 (assembly; the parameters as its
+ * callers pass them). */
+int func_002BC0F8(void *a0, void *a1, float r0, float len0, void *b0, void *b1, float r1, float len1);
+/* func_002BC0F8 for two capsules that run from the origins of mtxA and mtxB
+ * along their local y axes, highA and highB long, with radii rA and rB. */
+int func_002BCF28(void *mtxA, float rA, float highA, void *mtxB, float rB, float highB);
 /* Nonzero when sphere a of unit ua touches sphere b of unit ub (assembly). */
 int func_00134CB0(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cCollisionSolidObj *a,
                   cCollisionSolidManageUnit *ub, cCollisionSolidObj *b);

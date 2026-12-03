@@ -2,8 +2,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cloth.h"
 #include "godhand/globals.h"
-
-extern void func_001038E0(char *a0, char *a1, char *a2, float f12, float f13);
+#include "godhand/cEmLinked.h"
 
 #define BODY(k, a2054, a2058, a205C, a2068, a206C, a2078, a207C, a2080, a2084, f2090, f209C) \
     *(int *)(p + 0x2050) = (k);                                             \
