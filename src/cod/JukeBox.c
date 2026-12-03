@@ -1,9 +1,9 @@
 /* TU: JukeBox - recovered C++ class. */
 #include "godhand/cSnd.h"
 #include "godhand/JukeBox.h"
+#include "godhand/gameWork.h"
 #include "include_asm.h"
 
-extern unsigned int D_00747A78;
 extern void *D_003C2F84;
 typedef struct { char pad[0x1B0]; short f; } CacT;
 extern CacT D_005CAC90;              /* struct base; sh @0x1B0 */
@@ -11,7 +11,6 @@ extern int D_00747470;               /* fade obj base */
 extern void Set_bg_mode(int a, int b, int c, int d);
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
-extern void cTaskWork_sleep(void *p, int a);
 extern void *Getplayer(void);
 extern void pl00_reset(void *p);
 extern void func_001F6B78(void *p, int a);
@@ -38,8 +37,8 @@ void JukeBox_Execute(JukeBoxObj *self)
 {
     unsigned int color;
 
-    D_00747A78 = D_00747A78 | 0x4000;
-    color = *(int *)((char *)&D_00747A78 + 0x34);
+    GAMEWORK_AT(flags5D8) = GAMEWORK_AT(flags5D8) | 0x4000;
+    color = GAMEWORK_AT(bgColor);
 
     Set_bg_mode(1, 0, 0, 0);
 

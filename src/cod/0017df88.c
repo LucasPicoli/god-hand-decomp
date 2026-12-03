@@ -4,12 +4,11 @@
 #include "godhand/cIDManager.h"
 #include "godhand/ColiseumBattle.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void func_0012EC58(char *a0, void *a1);
 extern char D_005CAE50[];
 extern char D_00747470[];
-extern int D_00747A24[];
-extern int D_00747A78;
 extern void KeyStop(void);
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
@@ -63,7 +62,7 @@ void ColiseumBattle_StepUiIntro(ColiseumBattle *self)
         if ((done & 0xFF) == 0) {
             break;
         }
-        D_00747A24[0] = D_00747A24[0] | 8;
+        GAMEWORK_AT(flags) = GAMEWORK_AT(flags) | 8;
         self->state = self->state + 1;
         break;
     }

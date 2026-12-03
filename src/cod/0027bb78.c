@@ -10,10 +10,8 @@
 #include "godhand/vecInline.h"
 #include "godhand/cCamera.h"
 
-#define SYS_FLAG_FREEZE   0x40000000    /* D_00747A78: enemies skip their update */
 #define TURN_SPEED        0.049087387f  /* pi/64 a frame, scaled by speedRate */
 
-extern unsigned int D_00747A78;         /* system flags */
 extern void SetMotionStep(void *a0, float f12);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_0027BDD8(char *self);
@@ -25,6 +23,7 @@ extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(cModel *a0);
 
 #include "godhand/emPhaseTable.h"
+#include "godhand/gameWork.h"
 
 static inline cOmBase *getPart0(cEm00 *self)
 {
@@ -41,7 +40,7 @@ void func_0027BB78(cEm00 *self)
     float t;
     float ang;
 
-    if (D_00747A78 & SYS_FLAG_FREEZE)
+    if (D_00747A78 & GAMEFLAG_FREEZE)
         return;
     if (parent != 0)
         self->speedRate = parent->speedRate;

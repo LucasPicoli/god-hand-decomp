@@ -4,13 +4,6 @@
 #include "godhand/player.h"
 #include "godhand/cSubScr.h"
 
-
-/* A GameWork field read through its constant address. Retail addresses the
- * flag words from &D_007474A0.flags5E4 and &D_007474A0.flags5D8; a plain
- * D_007474A0.field access addresses them from D_007474A0 and changes the code. */
-#define GAMEWORK_AT(field) \
-    (*(__typeof__(D_007474A0.field) *)((char *)&D_007474A0 + (int)&((GameWork *)0)->field))
-
 /* Open sub screen `kind` unless the game flags block it or one is open: save the game flag words, preset the screen's selection, flash the player, set the sub-screen flags and push the kind. */
 __attribute__((section(".text.cSubScr_SubScrOn")))
 void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char arg)

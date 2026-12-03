@@ -81,7 +81,7 @@ typedef struct GameWork {
     char pad5CC[4];
     float startAngle;           /* 0x5D0 */
     char pad5D4[0x5D8 - 0x5D4];
-    unsigned int flags5D8;      /* 0x5D8 */
+    int flags5D8;               /* 0x5D8 signed: FlashDriver_resetFlash tests it with bltz (0x1FD4C4) */
     char pad5DC[0x5E0 - 0x5DC];
     unsigned int flags5E0;      /* 0x5E0 */
     int flags5E4;               /* 0x5E4 */
@@ -95,6 +95,14 @@ typedef struct GameWork {
 } GameWork;                     /* 0x620 */
 
 extern GameWork D_007474A0;
+
+/* A GameWork field read through its constant address, the way retail reaches
+ * the words it also names with their own symbols (D_00747A24 is flags,
+ * D_00747A78 flags5D8, D_00747A84 flags5E4): code addresses them from the
+ * field's address. A plain D_007474A0.field access addresses them from
+ * D_007474A0 and changes the code. */
+#define GAMEWORK_AT(field) \
+    (*(__typeof__(D_007474A0.field) *)((char *)&D_007474A0 + (int)&((GameWork *)0)->field))
 
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 
@@ -114,11 +122,16 @@ typedef struct GameSys {
     char unk10[0x25 - 0x10];
     unsigned char unk25;        /* 0x25 */
     char unk26[0x4C - 0x26];
-    unsigned int unk4C;         /* 0x4C bit 0x04000000 pauses pad vibration */
+    int unk4C;                  /* 0x4C bit 0x04000000 pauses pad vibration */
 } GameSys;
 
 extern GameSys D_00747A2C;
 extern int D_00747A24;          /* D_007474A0.flags under its own symbol */
+extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
+
+/* Bits of flags5D8 (D_00747A78). */
+#define GAMEFLAG_HOLD           0x08000000  /* set with the lock bits by SysFlags_saveAndFreeze, the sub screen, cutscenes and events */
+#define GAMEFLAG_FREEZE         0x40000000  /* the game is frozen: enemies skip their update */
 
 /* One 0x80-byte DMA packet; the chain has 11, each double-buffered. */
 typedef struct DmaPkt {

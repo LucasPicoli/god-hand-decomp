@@ -1,7 +1,7 @@
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 extern void MoveEmitter(void);
 extern void MoveEsp(void);
-extern int D_00747A78;
 
 __attribute__((section(".text.MoveEffect")))
 void MoveEffect(void)

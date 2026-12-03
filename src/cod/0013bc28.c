@@ -4,16 +4,14 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cCockActButton.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A78;
 extern cOmBase *Getplayer(void);
 extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int id, int on);
 extern void CustomIDWork_SetNumber(void *work, int value);
 extern int cIDBase_initialize(void *self, int a1, int a2);
 extern int ChkLine(cVec *from, cVec *to, cVec *hit, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-
-#define SYSFLAG_FREEZE  0x40000000      /* bit of D_00747A78: the game is frozen */
 
 /* A cOmBase-derived enemy that keeps its squared distance to the player at 0x618. */
 typedef struct cEmNear {
@@ -31,7 +29,7 @@ extern void cModel_calcParts(cEmNear *self);
 /* Per-frame update unless the game is frozen: measure the distance to the player, update the AI, rebuild the parts, copy the position. */
 __attribute__((section(".text.cEmNear_updateNearPlayer")))
 void cEmNear_updateNearPlayer(cEmNear *self) {
-    if ((D_00747A78 & SYSFLAG_FREEZE) == 0) {
+    if ((D_00747A78 & GAMEFLAG_FREEZE) == 0) {
         self->playerDistSq = capVu0MagnitudeSqXZ(Getplayer()->pos, self->base.pos);
         func_00279FF0(self);
         cModel_calcParts(self);

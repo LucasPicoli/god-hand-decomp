@@ -6,8 +6,8 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cMessCommon.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
-extern unsigned int D_00747A78;
 extern void func_002B2438(cMessageWin *win);
 extern unsigned short D_003BD70C;
 extern void cIDBase_resetAnim(void *id);

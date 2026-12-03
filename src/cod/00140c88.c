@@ -8,6 +8,7 @@
 #include "godhand/fileBuf.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/gameWork.h"
 
 extern unsigned int D_00747A34;
 extern void *_MemoryAlloc(int size, int align, void *heap);
@@ -36,14 +37,6 @@ typedef struct FlashDriver {
     int flags;                          /* 0x60 */
 } FlashDriver;
 
-typedef struct SysFlags {
-    int flags;                          /* system flags */
-} SysFlags;
-
-extern SysFlags D_00747A78;
-/* The frame rate scale D_00747A14 sits 0x64 bytes below the flags; retail reaches it from the flags address. */
-#define SYS_FRAME_RATE  (*(float *)((char *)&D_00747A78 - 0x64))
-
 __attribute__((section(".text.FlashDriver_resetFlash")))
 void FlashDriver_resetFlash(FlashDriver *self)
 {
@@ -64,12 +57,12 @@ void FlashDriver_resetFlash(FlashDriver *self)
     floor->x = 0;
     floor->y = 0;
     floor->z = 0;
-    if (D_00747A78.flags >= 0) {
+    if (GAMEWORK_AT(flags5D8) >= 0) {
         cEm00 *t = self->target;
         if (t != 0) {
             float lowest = floor->y;
             if (t->hitFlash != lowest) {
-                t->hitFlash = t->hitFlash - t->speedRate * SYS_FRAME_RATE;
+                t->hitFlash = t->hitFlash - t->speedRate * GAMEWORK_AT(timeScale);
                 if (self->target->hitFlash < lowest) {
                     self->target->hitFlash = lowest;
                 }

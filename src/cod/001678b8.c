@@ -6,11 +6,11 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/cGrid.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void *D_003C264C;
 extern void cSaveManager_stageClear(void *self);
 extern void func_002CABE0(void *bus);
-extern unsigned int D_00747A78;
 extern void cIDBase_trans(void *self);
 
 extern char D_005CAE50[];           /* collision list */

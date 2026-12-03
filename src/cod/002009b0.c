@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/sndTiming.h"
-
-extern char D_00747A78[];
+#include "godhand/gameWork.h"
 
 typedef struct {
     char b[24];
@@ -22,7 +21,7 @@ typedef struct {
 __attribute__((section(".text.func_002BF800")))
 void func_002BF800(char *p)
 {
-    *(T8 *)D_00747A78 = *(T8 *)(p + 0x74);
+    *(T8 *)&D_00747A78 = *(T8 *)(p + 0x74);
 }
 
 __attribute__((section(".text.SdeSystemVolGet")))

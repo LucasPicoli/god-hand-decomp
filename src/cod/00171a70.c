@@ -4,9 +4,9 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cObj.h"
 #include "godhand/cCamManager.h"
+#include "godhand/gameWork.h"
 
 extern int D_003C2F84;
-extern int D_00747A78;
 extern void cCamManager_setPlCamera(void *a0, int a1);
 extern void cScenario__endSoftEvent(int a0);
 extern void func_003201F0();

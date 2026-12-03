@@ -8,8 +8,8 @@
 #include "godhand/emPhaseTable.h"
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
+#include "godhand/gameWork.h"
 
-#define SYS_FLAG_FREEZE   0x40000000    /* D_00747A78: enemies skip their update */
 #define MOVE_F_PART_B     0x8000        /* moveFlags: show part B rather than part A */
 #define PART_F_HIDE       1             /* bit of a part's flag word at 0x380 */
 
@@ -19,7 +19,6 @@
 #define EM_PART_B(self)     (*(char **)((char *)(self) + 0x1570))
 #define PART_FLAGS(part)    (*(unsigned int *)((part) + 0x380))
 
-extern unsigned int D_00747A78;         /* system flags */
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_00278570(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
@@ -31,7 +30,7 @@ extern void cModel_calcWorldParts(cModel *a0);
 __attribute__((section(".text.func_00278390")))
 void func_00278390(cEm00 *self)
 {
-    if (D_00747A78 & SYS_FLAG_FREEZE)
+    if (D_00747A78 & GAMEFLAG_FREEZE)
         return;
     self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
     func_00278570((char *)self);

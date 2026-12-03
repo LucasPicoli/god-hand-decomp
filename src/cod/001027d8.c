@@ -8,6 +8,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObj.h"
+#include "godhand/gameWork.h"
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
@@ -18,7 +19,6 @@ extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern char *func_002DDAB0(void *a0, int a1, float f);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
-extern int D_00747A78;
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
 

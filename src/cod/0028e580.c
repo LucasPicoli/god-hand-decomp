@@ -4,6 +4,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cVec.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/gameWork.h"
 
 extern void func_0031B410(void *ctx, void *out);
 extern void *_MemoryAlloc(int size, int align, int heap);
@@ -26,9 +27,8 @@ void Forward3A7B48_320270(void)
 
 /* Pad input: stop key handling. */
 #define KEY_F_STOP  0x2000000      /* key input stopped */
-#define KEY_WORK_FLAGS_OFFSET 0x460 /* D_00747A78 is the flags word at +0x460 of the key work */
+#define KEY_WORK_FLAGS_OFFSET 0x460 /* the key work is GameWork+0x178, so D_00747A78 (GameWork.flags5D8) is its +0x460 */
 
-extern int D_00747A78;             /* key work flags */
 extern int D_005E8140;             /* classPAD_WORK */
 
 

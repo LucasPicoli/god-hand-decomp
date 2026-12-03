@@ -7,6 +7,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/espSys.h"
+#include "godhand/gameWork.h"
 
 extern char D_0041EA90[];
 extern void cHeap_free(int, void *);
@@ -103,19 +104,6 @@ void ScreenMarker_moveToWorldPos(char *self, cVec *world, int arg) {
     }
 }
 
-/* The system flag words from D_00747A78 on: the third one is at +8. */
-typedef struct SysFlagWords {
-    unsigned int f78;                   /* 0x747A78 */
-    unsigned int f7C;
-    unsigned int f80;                   /* 0x747A80 */
-} SysFlagWords;
-
-extern SysFlagWords D_00747A78;
-
-
-
-
-
 /* Enter the cut: next phase, freeze the game flags and the pad, run the cut task for this object and mark both the task and the scenario as soft events. */
 __attribute__((section(".text.cOmBase_startCutTask")))
 void cOmBase_startCutTask(cOmBase *self) {
@@ -124,11 +112,11 @@ void cOmBase_startCutTask(cOmBase *self) {
     char *works;
 
     self->phase = self->phase + 1;
-    flags = D_00747A78.f78;
+    flags = GAMEWORK_AT(flags5D8);
     flags |= 0x80000000; flags |= 0x40000000; flags |= 0x20000000; flags |= 0x10000000; flags |= 0x8000000;
     flags |= 0x4000000; flags |= 0x800000; flags |= 0x400000; flags |= 0x100000;
-    D_00747A78.f78 = flags;
-    D_00747A78.f80 = D_00747A78.f80 | 0x100000;
+    GAMEWORK_AT(flags5D8) = flags;
+    GAMEWORK_AT(flags5E0) = GAMEWORK_AT(flags5E0) | 0x100000;
     KeyStop();
     no = cScenario_taskExec(D_003C2F84, (void *)func_001BF8C8, self, 1);
     works = D_003C2F84->task.works;     /* dead store: the unused read changes retail's register choice */

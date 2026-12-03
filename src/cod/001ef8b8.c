@@ -2,11 +2,10 @@
 
 #include "godhand/ColiseumBattle.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern char D_005864F0[];
 extern char D_00747470[];
-extern int D_00747A24[];
-extern int D_00747A78;
 extern void KeyStop(void);
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);

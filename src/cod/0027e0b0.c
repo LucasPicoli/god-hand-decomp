@@ -2,6 +2,7 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
+#include "godhand/gameWork.h"
 
 extern float cEmManage_GetSpeedRate(void *mgr);
 extern void SetMotionStep(void *self, float step);
@@ -15,10 +16,8 @@ extern void cModel_calcParts(void *self);
 extern void IK_InverseKinematics(void *ik, void *self);
 extern void cModel_calcWorldParts(void *self);
 extern void func_0027EDF0(void *self);
-extern int D_00747A78;
 extern char D_005864F0[];
 
-#define SYSFLAG_FREEZE   0x40000000     /* bit of D_00747A78: the game is frozen */
 #define PHASE_OBJ_STATE  0x2F4
 #define PHASE_OBJ_RATE   0x5A8         /* speed rate float, past what cOmBase names */
 
@@ -50,7 +49,7 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     int f0;
     float rate;
     int type; int arg; int (*fp)(int); long entry;
-    if ((D_00747A78 & SYSFLAG_FREEZE) != 0) {
+    if ((D_00747A78 & GAMEFLAG_FREEZE) != 0) {
         return;
     }
     rate = cEmManage_GetSpeedRate(D_005864F0);

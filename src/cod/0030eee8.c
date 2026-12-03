@@ -10,10 +10,10 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cCamManager.h"
+#include "godhand/gameWork.h"
 
 #define T0_COUNT (*(volatile int *)0x10000800)
 
-extern int D_00747A78;
 extern void *D_003C2648;
 extern void *D_003C23A4;
 extern char D_005CAE50[];
