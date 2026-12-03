@@ -14,7 +14,7 @@ int func_0019AA80(cOmHitVolume *em)
     cVec ofs;
     cVec rot;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     hit.x = 2.8f; hit.y = 0.6f; hit.z = 1.6f;
     cVec_setW(&hit, 1.0f);
     size.x = 2.8f; size.y = 1.0f; size.z = 1.6f;

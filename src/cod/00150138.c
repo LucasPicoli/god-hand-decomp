@@ -7,7 +7,6 @@
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *a0);
 extern void func_001BFB28(void *a0);
 extern int D_0071B7C0[];
 extern int D_0071B840[];
@@ -42,7 +41,7 @@ int SpawnDamageTakeVolumeF(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.0f;
     cb = 1.36f;
@@ -94,7 +93,7 @@ int SpawnDamageTakeVolumeG(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 2.0f;
     cb = 2.0f;

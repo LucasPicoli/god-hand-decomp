@@ -6,7 +6,6 @@
 extern void func_00383708(void *self);
 extern void func_003837E8(void *self);
 extern void func_00383848(void *self);
-extern void func_001B6FB8(void *self);
 
 /* Phases of the object: 0, 1 and 2 each run their own update. */
 #define OBJ_PHASE_A 0
@@ -53,7 +52,7 @@ int cOmHitVolume_setupCylinderH3(cOmHitVolume *self)
     void *slot;
     float one;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     f[0] = 0.0f;
     f[1] = 0.0f;
@@ -101,7 +100,7 @@ int cOmHitVolume_setupCylinderH4(cOmHitVolume *self)
     void *slot;
     float one;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     f[0] = 0.0f;
     f[1] = 0.0f;
@@ -146,7 +145,7 @@ int cOmHitVolume_setupBox_20(cOmHitVolume *self)
     void *slot;
     float one, ca;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     ca = 2.0f;
     f[1] = ca;
     f[5] = ca;

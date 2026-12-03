@@ -42,7 +42,7 @@ int func_001B90D0(cEmTwoGive *self)
     cOmBase *part;
     int n;
 
-    func_001B6FB8((cOmHitVolume *)self);
+    func_001B6FB8(&self->base);
     for (i = 0; i < cModel_getMeshNum(self); i++)
         cModel_getMeshPtr(self, i)->dispFlags |= 1;
     self->base.unk580.x = 0;

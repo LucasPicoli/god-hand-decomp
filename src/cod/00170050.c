@@ -15,7 +15,6 @@ extern void KillEffect(void *a0, int a1, int a2);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern float D_00747B00[];
 extern void cDamageUnit_SetDamageCollRadius(void *unit, int id, float radius);
-extern void func_001B6FB8(void *self);
 
 /* True when the distance from the line, taken from the matrix position along its turned offset vector, is at most k. */
 __attribute__((section(".text.LengthFromLineAtTurnedOffset")))
@@ -139,7 +138,7 @@ int cOmHitVolume_setupCylinder(cOmHitVolume *self)
     void *slot;
     float one;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     f[0] = 0.0f;
     f[1] = 0.0f;
@@ -186,7 +185,7 @@ int cOmHitVolume_setupThinBox(cOmHitVolume *self)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = VOL_HALF_X;
     cb = VOL_HALF_Y;
@@ -239,7 +238,7 @@ __attribute__((section(".text.cOmHitVolume_setupBox"))) int cOmHitVolume_setupBo
   float one;
   float ca;
   float cb;
-  func_001B6FB8(self);
+  func_001B6FB8(&self->base);
   one = 1.0f;
   ca = 1.2f;
   cb = 1.5f;

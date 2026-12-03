@@ -6,7 +6,6 @@
 #include "godhand/vu0.h"
 #include "godhand/cFont.h"
 
-extern void func_001B6FB8(cOm53 *self);
 extern void cOm53_setRiseWaitTime(cOm53 *self, int frames);
 extern void cOm53_setDownPos(cOm53 *self, float x);
 extern int cOmBase_checkDamage(cOmScripted *self, int record);
@@ -27,7 +26,7 @@ extern void func_002A58D8(cFont *self, unsigned int v);
 /* Starts the lift: base init, waits COM53_RISE_WAIT frames, sets the down position to 0. */
 __attribute__((section(".text.cOm53_start")))
 int cOm53_start(cOm53 *self) {
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     COM53_SCRFLAGS(self) |= 1;
     cOm53_setRiseWaitTime(self, COM53_RISE_WAIT);
     cOm53_setDownPos(self, 0.0f);

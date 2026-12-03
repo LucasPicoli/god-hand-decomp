@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/cOmBase.h"
 extern char D_00421F20[];
 extern char D_00428778[];
 extern char D_00429420[];
@@ -12,7 +13,7 @@ void InitField214AndSubfields_17D638(int a0, int a1) {
 
 __attribute__((section(".text.SetFlagsAndClearState_17E1E8")))
 int SetFlagsAndClearState_17E1E8(int a0) {
-    func_001B6FB8(a0);
+    func_001B6FB8((cOmBase *)a0);
     *(int *)((char *)a0 + 0x250) = *(int *)((char *)a0 + 0x250) | 0x10000;
     *(char *)((char *)a0 + 0x600) = 0;
     *(int *)((char *)a0 + 0x5B8) = *(int *)((char *)a0 + 0x5B8) | 0x8;

@@ -19,7 +19,7 @@ __attribute__((section(".text.cObj_hideAndFlagMesh")))
 int cObj_hideAndFlagMesh(cOmbb *self) {
     cModelNode *mesh;
     int flags;
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     flags = self->base.objFlags;
     self->fireLit = 0;
     self->bombKind = 0;

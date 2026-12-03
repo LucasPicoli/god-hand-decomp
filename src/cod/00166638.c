@@ -13,7 +13,6 @@ extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
 extern void **D_003C2384;
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
@@ -244,7 +243,7 @@ int DoorBox_initWithBoxC(DoorLikeObj *self) {
     char *rec;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 1.5f;
     cb = 2.4f;

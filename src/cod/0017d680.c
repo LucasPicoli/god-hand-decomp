@@ -1,4 +1,4 @@
-extern void func_001B6FB8(void*);
+#include "godhand/cOmBase.h"
 extern void cOl21_createShapes(void*);
 /* func_0017D680 — init (func_001B6FB8), forward to cOl21_createShapes, return 1. sn-2.95.3-136. */
 __attribute__((section(".text.func_0017D680")))

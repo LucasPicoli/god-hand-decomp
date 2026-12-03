@@ -3,8 +3,6 @@
 #include "godhand/cOmBreakable.h"
 #include "godhand/cDamageManage.h"
 
-extern int func_001B6FB8(cOmBreakable *self);    /* cOmBase constructor step */
-
 extern cModelNode *cModel_getMeshPtr(cOmBreakable *self, int idx);
 
 /* Set up a breakable with a 0.6 x 1.5 x 0.6 damage-take box and a radius 1 damage-give sphere, one hit point, and hide its first mesh while it is whole. */
@@ -23,7 +21,7 @@ int cOmBreakable_setupSmallBox(cOmBreakable *em)
     cOmBreakPiece *pieceA;
     cOmBreakPiece *pieceB;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     size = &v[1];
     ofs = &v[2];
     v[0].x = 0.6f;

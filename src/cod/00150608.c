@@ -33,7 +33,6 @@ extern void func_002D2DC8(void *);
 extern int D_00604700;
 extern void *func_002D6D80(void *);
 extern void Obj0000_Set_Vtbl_D_0044D388_2D9E18(void *);
-extern void func_001B6FB8(void *);
 extern void func_0032DB70(int);
 extern void func_0032E040(int, int);
 extern void func_0032D6F0(int);

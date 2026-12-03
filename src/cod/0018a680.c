@@ -2,7 +2,6 @@
 #include "godhand/cModel.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *a0);
 extern int cModel_getMeshPtr(void *a0, int a1);
 
 /* Spawn the damage-take volume of a multi-part object, show the second mesh and hide the first, then flag every other part with 0x8 and 0x10. */
@@ -27,7 +26,7 @@ int SpawnDamageVolumeAndFlagParts_A(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.05680001f;
     cb = 1.05869997f;
@@ -103,7 +102,7 @@ int SpawnDamageVolumeAndFlagParts_B(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.05680001f;
     cb = 1.05869997f;
@@ -178,7 +177,7 @@ int SpawnCylinderDamageAndFlagPartsB(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -252,7 +251,7 @@ int SpawnCylinderDamageAndFlagPartsA(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;

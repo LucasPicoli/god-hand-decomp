@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
+#include "godhand/cOmBase.h"
 
-extern void func_001B6FB8(void *a0);
 extern int cOl30_SetInitialPosition(char *a0, int a1, char *a2);
 
 __attribute__((section(".text.func_00171140")))
@@ -12,7 +12,7 @@ int func_00171140(char *p)
     int i, j, jn, k, b, obj, lo;
     unsigned char ok;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     func_001717C0(p, *(int *)(p + 0xF0), p + 0x100);
     lo = 0;
     j = 0;
@@ -37,7 +37,7 @@ int func_00182958(char *p)
     int i, j, jn, k, b, obj, lo;
     unsigned char ok;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     cOl30_SetInitialPosition(p, *(int *)(p + 0xF0), p + 0x100);
     lo = 0;
     j = 0;

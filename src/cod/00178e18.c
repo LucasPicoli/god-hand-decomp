@@ -90,7 +90,7 @@ int cOmHitVolume_initTakeBox(cOmHitVolume *em)
     void *slot;
     int stage;             /* 0x5F6 value; a local so its store follows 0x5F4's, as retail */
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     size = &v[1];
     ofs = &v[2];
     v[0].x = 4.8f;

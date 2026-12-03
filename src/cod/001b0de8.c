@@ -34,8 +34,6 @@ typedef struct cOmTwoVol {
     int sphereB;                        /* 0x678 */
 } cOmTwoVol;
 
-extern void func_001B6FB8(void *self);
-
 __attribute__((section(".text.cOmTwoVol_init")))
 int cOmTwoVol_init(cOmTwoVol *self)
 {
@@ -45,7 +43,7 @@ int cOmTwoVol_init(cOmTwoVol *self)
     float *pa;
     cOmBase *child2;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     self->field600 = 0;
     self->field604 = 0;
     self->radius = OMGIVE_RADIUS;

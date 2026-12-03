@@ -9,7 +9,6 @@ extern unsigned int cMessCommon_getCodeSize(unsigned int code);
 extern void func_002B04C0(cMessDrawFont *self, unsigned short *text, void *arg);
 extern float cMessDrawFont_measureCode(cMessDrawFont *self, unsigned short *text, void *arg);
 extern float func_002B0A58(cMessDrawFont *self, unsigned short *text, void *arg);
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Decode one record header: store the kind (bits 12..15 of the first word); kinds 1, 3 and 5 point the output at the record's table in the blob, reset it when the record has fewer than 2 entries, otherwise step to the first entry, read its first value and let QuantBox_decodeBounds start the decode; any other kind keeps the record's float. */
@@ -199,7 +198,7 @@ int DoorBoxObj_construct(DoorBoxObj *self)
     float one, ca, cb, cc;
     int hp;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 1.45f;
     cb = 3.0f;

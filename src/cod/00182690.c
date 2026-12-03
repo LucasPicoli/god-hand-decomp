@@ -11,7 +11,7 @@ int func_00182690(cOmHitVolume *em)
     void *take;
     void *give;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     t = &v[1];
     m = &v[2];
     v[0].x = 3.24f;

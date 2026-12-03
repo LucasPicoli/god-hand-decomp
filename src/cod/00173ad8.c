@@ -2,8 +2,6 @@
 #include "godhand/cModel.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *a0);
-
 /* sn-2.95.3-136, -f=-fno-gcse */
 
 
@@ -24,7 +22,7 @@ int func_00173AD8(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -94,7 +92,7 @@ int func_0017C708(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -164,7 +162,7 @@ int func_00186A80(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -234,7 +232,7 @@ int func_0018CF88(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -304,7 +302,7 @@ int func_0018DD40(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;
@@ -374,7 +372,7 @@ int func_0019C670(char *p)
     unsigned char ok1, ok2;
     int obj1, obj2;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.02f;
     cb = 1.288f;

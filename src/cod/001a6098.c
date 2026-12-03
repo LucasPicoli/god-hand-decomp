@@ -8,7 +8,6 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/PanelObj.h"
 
-extern void func_001B6FB8(void *self);
 extern float fRand1_1(void);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
@@ -41,7 +40,7 @@ int DamagedObj_setupHitCylinder(DamagedObj *self) {
     void *slot;
     float one, ca, cb;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 1.6f;
     cb = 2.24f;

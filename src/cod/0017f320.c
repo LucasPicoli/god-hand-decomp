@@ -6,7 +6,6 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/scrollLayer.h"
 
-extern void func_001B6FB8(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* sn-2.95.3-136 */
@@ -155,7 +154,7 @@ int DoorBoxObj_constructWideB(DoorBoxObj *self)
     float one, ca, cb, cc;
     int hp;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 2.13f;
     cb = 3.78f;

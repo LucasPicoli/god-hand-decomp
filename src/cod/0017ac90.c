@@ -31,7 +31,7 @@ int func_0017AC90(cOmSphereTake *self)
 {
     int bits;
 
-    func_001B6FB8((cOmHitVolume *)self);
+    func_001B6FB8(&self->base);
     {
         float ofs[4];
         void *slot;

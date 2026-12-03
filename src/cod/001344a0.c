@@ -11,7 +11,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void cModel_calcParts(void *self);
-extern void func_001B6FB8(cOmBase *self);
 extern int espSys_effDataRegist(void *table, int id, void *data);
 extern char D_007419A0[];
 extern cTaskManager D_00752C00;

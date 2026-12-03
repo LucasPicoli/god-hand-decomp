@@ -12,9 +12,6 @@ typedef struct cOm5aBoxFaces {
     cVec v[6];
 } cOm5aBoxFaces;
 
-/* As its definition takes it (src/cod/001b6fb8.c). cOmHitVolumeSetup.h
- * declares it for cOmHitVolume. */
-extern int func_001B6FB8(void *self);
 /* Read here as bytes ([1] picks the hit-point factor); other files declare
  * it as unsigned short. */
 extern unsigned char D_00747A50[];

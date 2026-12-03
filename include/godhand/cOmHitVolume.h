@@ -1,7 +1,7 @@
 /* include/godhand/cOmHitVolume.h - a cOmBase object that owns a damage-take volume.
  *
- * The setup routines of this family (SpawnDamageTakeVolume* and their siblings) run the cOmBase
- * constructor step, build two or three float vectors on the stack, ask the damage manager for a
+ * The setup routines of this family (SpawnDamageTakeVolume* and their siblings) run cOmBase's
+ * initial method (func_001B6FB8), build two or three float vectors on the stack, ask the damage manager for a
  * damage-take unit, register the box with it, then fill the tail of the record that follows the
  * cOmBase part: five cleared or constant words, an entry table at 0x620 and its count.
  *

@@ -13,7 +13,7 @@ int func_0019DFB8(cOmHitVolume *em)
     cVec *ov;
     cVec *t;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     t = &v[1];
     m = &v[2];
     v[0].x = 0.6f;

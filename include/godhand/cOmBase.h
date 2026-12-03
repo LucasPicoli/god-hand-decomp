@@ -51,6 +51,14 @@ void cOmBase_setMeshDispFromLayer(void *model, int layer, int show);
 /* 1 when the object drops an item: not gone, not marked no-drop (0x9C3), and
  * either an explicit item or one of the actor types that drop one by default. */
 long cOmBase_canItemDrop(cOmBase *self);
+/* cOmBase's initial method (slot 0x44 of its vtable at 0x428A20), which the
+ * derived classes' own initial methods call first. It builds the model from
+ * the pack; when that fails it releases the object and returns 0. Otherwise it
+ * applies the set data's texture change and rotation order 0, sets flag bits
+ * in the words at 0x254 and 0x4A8 and in flags2 (COMBASE_FLAG_HIDDEN), stores
+ * effNo -1, effArg 2 and 1.0 at 0x3A8, adds actor 0x359 to the cockpit's
+ * track set, and returns 1. */
+int func_001B6FB8(cOmBase *self);
 /* Mode tick: count the 0x610 timer down to 0, call the current mode's handler
  * from the table at 0x429C60, then func_002A87E8 (not for actor 0x381) and
  * func_001B76D8. Does nothing when ClearField5B4IfFlagUnset_1B76B0 returns 0. */

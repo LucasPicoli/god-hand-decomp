@@ -3,7 +3,6 @@
 #include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *a0);
 
 
 #define BOX_HALF_XY 2.0f                /* half extent along x and y */
@@ -20,7 +19,7 @@ int cOmHitVolume_setupBox_20_16(cOmHitVolume *self)
     void *slot;
     float one, c, w;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     c = BOX_HALF_XY;
     one = 1.0f;
     w = BOX_HALF_Z;

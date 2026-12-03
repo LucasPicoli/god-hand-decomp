@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
+#include "godhand/cOmBase.h"
 
 extern void func_0017C028(void *a0, int a1, void *a2);
 extern void func_001A9210(void *a0, int a1, void *a2);
@@ -21,7 +22,7 @@ int func_0017B940(char *p)
     unsigned char ok;
     int tbl;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     func_0017C028(p, *(int *)(p + 0xF0), p + 0x100);
     tbl = (int)D_00421AD0;
     lo = 0;
@@ -60,7 +61,7 @@ int func_001A8980(char *p)
     unsigned char ok;
     int tbl;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     func_001A9210(p, *(int *)(p + 0xF0), p + 0x100);
     tbl = (int)D_00427948;
     lo = 0;

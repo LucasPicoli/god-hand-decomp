@@ -7,7 +7,6 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
-extern void func_001B6FB8(void *a0);
 extern void func_001BFB28(void *a0);
 
 /* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
@@ -130,7 +129,7 @@ int SpawnDamageTakeVolumeC(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 0.90639997f;
     cb = 2.0f;
@@ -182,7 +181,7 @@ int SpawnDamageTakeVolumeD(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 1.6f;
     cb = 1.5f;
@@ -234,7 +233,7 @@ int SpawnDamageTakeVolumeE(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 0.84f;
     cb = 1.356f;

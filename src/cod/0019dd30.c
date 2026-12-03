@@ -3,7 +3,6 @@
 #include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *self);
 
 
 /* Set the object up: a damage-take unit with a 0.8 x 4.6 x 0.8 volume whose origin sits at half the box depth, one hit point, a six entry table at 0x620 and the state words set; returns 1. */
@@ -19,7 +18,7 @@ int cOmHitVolume_setupBox08x46x08(cOmHitVolume *self) {
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     one = 1.0f;
     ca = 0.8f;
     cb = 4.6f;

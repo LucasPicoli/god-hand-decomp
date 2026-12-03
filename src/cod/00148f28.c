@@ -378,7 +378,7 @@ int func_001B2548(cGameObj *p)
     cDamageTake *dg;
     unsigned char *sph;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     dg = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)p, 1);
     *(cDamageTake **)((char *)p + 0x600) = dg;
     if (dg != 0) {

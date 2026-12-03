@@ -15,7 +15,7 @@ int func_00192D20(cOmHitVolume *em)
     float *mtx;
     void *slot;
 
-    func_001B6FB8(em);
+    func_001B6FB8(&em->base);
     dimB = &v[1];
     sizeA = &v[2];
     sizeB = &v[3];

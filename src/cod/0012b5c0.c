@@ -8,7 +8,6 @@
 #include "godhand/globals.h"
 
 extern void *InitFields_1B6E90(void *self);
-extern void func_001B6FB8(void *self);
 extern int cMessCommon_isPageEndCode(int code);
 extern void cOmThrow_SetParent(void *thrown, void *owner);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
@@ -49,7 +48,7 @@ typedef struct HideObj {
 /* Hide the actor, clear the state word and drop the hidden bit of flags2. Returns 1. */
 __attribute__((section(".text.cModel_hideAndClearState")))
 int cModel_hideAndClearState(HideObj *self) {
-    func_001B6FB8(self);
+    func_001B6FB8(&self->base);
     self->base.objFlags = self->base.objFlags | CMODEL_F_HIDDEN;
     self->state = 0;
     self->base.flags2 = self->base.flags2 & ~COMBASE_FLAG_HIDDEN;

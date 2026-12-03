@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 
-extern void func_001B6FB8(void *a0);
 extern void func_001BFB28(void *a0);
 
 __attribute__((section(".text.func_001705D0")))
@@ -14,7 +13,7 @@ int func_001705D0(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 3.1f;
     cb = 2.91f;
@@ -59,7 +58,7 @@ int func_00170860(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 3.076f;
     cb = 0.774f;
@@ -104,7 +103,7 @@ int func_00170AF0(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 2.766f;
     cb = 0.774f;
@@ -149,7 +148,7 @@ int func_00170D80(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 3.292f;
     cb = 0.774f;
@@ -194,7 +193,7 @@ int func_001833E0(char *p)
     void *slot;
     float one, ca, cb, cc;
 
-    func_001B6FB8(p);
+    func_001B6FB8((cOmBase *)p);
     one = 1.0f;
     ca = 2.7f;
     cb = 1.7f;

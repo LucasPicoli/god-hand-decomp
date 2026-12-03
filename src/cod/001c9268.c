@@ -34,7 +34,7 @@ int func_001C9268(cObj *p)
     int flag;
     float *sph;
 
-    if (func_001B6FB8(p) == 0) {
+    if (func_001B6FB8((cOmBase *)p) == 0) {
         return 0;
     }
     *(int *)((char *)p + 0x600) = 0;

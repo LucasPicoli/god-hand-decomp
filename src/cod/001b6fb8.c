@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cEm00.h"
+#include "godhand/cOmBase.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
@@ -15,9 +16,9 @@ extern void cNode_updateWorldMatrix(void *a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
 
 __attribute__((section(".text.func_001B6FB8")))
-int func_001B6FB8(void *a0)
+int func_001B6FB8(cOmBase *self)
 {
-    void *s0 = a0;
+    void *s0 = self;
     int s1;
     int t0;
     int v0;

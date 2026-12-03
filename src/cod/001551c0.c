@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_001B6FB8(void *a0);
+#include "godhand/cOmBase.h"
 
 __attribute__((section(".text.func_001551C0")))
 int func_001551C0(void *a0, int a1)
