@@ -34,7 +34,9 @@ typedef struct cOmWeapon {
     float fallSpeed;                        /* 0x630 */
     char unk634[0xC];
     cVec vel;                               /* 0x640 launch velocity */
-    char unk650[0x10];
+    struct cDamageGive *give;               /* 0x650 the thrown weapon's hit volume */
+    int giveNode;                           /* 0x654 its collision node id */
+    char unk658[0x8];
     float life;                             /* 0x660 frames left before a dropped weapon breaks */
     unsigned char unk664;                   /* 0x664 */
     unsigned char unk665;                   /* 0x665 */
@@ -68,6 +70,8 @@ void Obj1D00_ClearState_9(cOmBase *self);
 void func_001CFB28(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void func_001D0140(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void func_001D0240(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
+/* Break the weapon into its debris pieces. */
+void cOmWeapon_SetBreak(cOmWeapon *self);
 
 typedef char cOmWeapon_size_check[(sizeof(cOmWeapon) == 0x790) ? 1 : -1];
 

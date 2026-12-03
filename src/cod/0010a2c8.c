@@ -13,7 +13,6 @@ extern void func_0012EC58(void *pool, void *handle);
 
 /* Arena wave step: step 0 defeats every enemy and starts a 300 frame timer; step 1 waits until the ring is clear or the timer runs out, then sets the next enemy up and starts its action. */
 
-
 #define ARENA_WAIT_FRAMES  0x12C
 
 typedef struct ArenaEm {
@@ -27,8 +26,6 @@ typedef struct ArenaEm {
 
 extern void ColiseumBattle_DefeatAllEnemies(ArenaEm *self);
 extern int ColiseumBattle_CountLiveEnemies(ArenaEm *self);
-
-
 
 __attribute__((section(".text.ArenaEm_stepWave")))
 void ArenaEm_stepWave(ArenaEm *self)
@@ -66,7 +63,6 @@ typedef struct DmgObj {
     char unk000[0x5B0];
     DmgPair pair[DMG_PAIR_NUM];         /* 0x5B0 */
 } DmgObj;
-extern void cDamageUnit_SetDamageCollRadius(cDamageUnit *self, int id, float radius);
 
 __attribute__((section(".text.DmgObj_stopDamageVolumes")))
 void DmgObj_stopDamageVolumes(DmgObj *self)
@@ -99,7 +95,6 @@ void DmgObj_stopDamageVolumes(DmgObj *self)
     cDamageUnit_SetDamageCollRadius(self->pair[4].unit, self->pair[4].radiusId, zero);
     self->pair[4].unit->power = 0;
 }
-
 
 /* Take a free unit from the pool and build a cylinder in it: the group, the shape (vtable D_0044BCA0), state 2, then the radius and the height through the shape's methods 3 and 5. A unit that isn't free goes back through the pool's method 6. Returns the unit, or 0. */
 __attribute__((section(".text.Pool_createObjWithTable")))

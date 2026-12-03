@@ -20,8 +20,8 @@ typedef struct cOmFallGimmick {
     char unk5E0[0x600 - 0x5E0];
     int unk600;                         /* 0x600 0 lets the object die when it falls below y -1000 */
     char unk604[0x650 - 0x604];
-    cDamageGive *give0;                 /* 0x650 */
-    char unk654[0x4];
+    cDamageGive *give;                  /* 0x650 */
+    int giveNode;                       /* 0x654 its collision node id */
     cDamageGive *give1;                 /* 0x658 */
     char unk65C[0x664 - 0x65C];
     char unk664;                        /* 0x664 cleared every frame */
@@ -38,10 +38,10 @@ void func_001C9860(cOmFallGimmick *self)
 
     if (ClearField5B4IfFlagUnset_1B76B0(self) == 0)
         return;
-    if (self->give0 != 0) {
-        self->give0->kind = 0;
-        self->give0->power = 0;
-        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give0, 0);
+    if (self->give != 0) {
+        self->give->kind = 0;
+        self->give->power = 0;
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give, 0);
     }
     if (self->give1 != 0) {
         self->give1->kind = 0;

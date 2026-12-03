@@ -12,7 +12,6 @@
 
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-extern void cOmWeapon_SetBreak(cOmWeapon *self);
 
 /* Drops the weapon straight down; it breaks when it hits the ground or its time runs out. */
 __attribute__((section(".text.func_001CD800")))

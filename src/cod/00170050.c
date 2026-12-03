@@ -14,7 +14,6 @@ extern void func_0012EC58(void *a, int b);
 extern void KillEffect(void *a0, int a1, int a2);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern float D_00747B00[];
-extern void cDamageUnit_SetDamageCollRadius(void *unit, int id, float radius);
 
 /* True when the distance from the line, taken from the matrix position along its turned offset vector, is at most k. */
 __attribute__((section(".text.LengthFromLineAtTurnedOffset")))
@@ -93,11 +92,6 @@ void EffectOwner_destruct(EffectOwner *self, void *flag)
 #define EM_ATK_REC(self)  (*(cDamageGive **)((char *)(self) + 0x680))
 #define EM_ATK_NEXT(self) (*(int *)((char *)(self) + 0x684))
 
-
-
-
-
-
 /* cEm00_armAttackVolume: arm the enemy's attack volume: radius 3.0 for enemy 0x260 else 2.0, active, hit vector
  * D_00747B00, then reset its counters. */
 __attribute__((section(".text.cEm00_armAttackVolume")))
@@ -113,7 +107,7 @@ void cEm00_armAttackVolume(cEm00 *self)
         EM_ATK_REC(self)->kind = 0x49;
         radius = 3.0f;
     }
-    cDamageUnit_SetDamageCollRadius(EM_ATK_REC(self), EM_ATK_NEXT(self), radius);
+    cDamageUnit_SetDamageCollRadius((cDamageUnit *)EM_ATK_REC(self), EM_ATK_NEXT(self), radius);
     EM_ATK_REC(self)->power = 0;
     cDamageUnit_SetDamageCollActive((cDamageUnit *)EM_ATK_REC(self), 1);
     dir = D_00747B00;
@@ -124,10 +118,8 @@ void cEm00_armAttackVolume(cEm00 *self)
     rec->unk44 = 0;
 }
 
-
 #define CYL_HEIGHT  4.0f
 #define CYL_RADIUS  0.8f
-
 
 /* Set up a hit-volume object: a damage-take unit with a cylinder at its matrix, a hit point of 1, cleared state words and an eight entry table. */
 __attribute__((section(".text.cOmHitVolume_setupCylinder")))
@@ -168,11 +160,9 @@ int cOmHitVolume_setupCylinder(cOmHitVolume *self)
     return 1;
 }
 
-
 #define VOL_HALF_X  2.4f
 #define VOL_HALF_Y  1.1f
 #define VOL_HALF_Z  0.2f
-
 
 /* Set the object up: one hit point, a damage-take unit with a 2.4 x 1.1 x 0.2 volume at its position, cleared state words and a four entry table at 0x620. */
 __attribute__((section(".text.cOmHitVolume_setupThinBox")))

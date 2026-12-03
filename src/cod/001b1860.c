@@ -4,9 +4,9 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cDvd.h"
 #include "godhand/cEm00.h"
+#include "godhand/cOmWeapon.h"
 
 extern void CustomIDWork_SetMessNo(void *work, int messNo);
-extern void cOmWeapon_SetBreak(int weapon);
 
 /* The rectangular box: the shape, then its size. */
 typedef struct cCollisionShapeRectbox {
@@ -78,12 +78,12 @@ void cDvd_init(cDvd *self) {
     self->cur = 0;
 }
 
-/* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
+/* The enemy record: the number at 0x564 and the held weapons at 0x710. */
 typedef struct EmWeaponHolder {
     char unk000[0x564];
     int emNo;                           /* 0x564 */
     char unk568[0x1A8];
-    int weapon[EM_WEAPON_NUM];          /* 0x710 weapon handles, 0 = empty slot */
+    cOmWeapon *weapon[EM_WEAPON_NUM];   /* 0x710 held weapons, 0 = empty slot */
 } EmWeaponHolder;
 
 /* Enemy 0x211: break each of its 8 held weapons and forget the handles. */
