@@ -2,7 +2,7 @@
 # score_nm.sh — regenerate the NON_MATCHING *scored* report (two-build).
 #
 # The default `us` build keeps each unmatched function's `#else INCLUDE_ASM`
-# fallback, so its linked ELF is byte-identical to retail (the sha256 ratchet).
+# fallback, so its linked ELF is byte-identical to retail (the sha256 retail gate).
 # This scored build defines NON_MATCHING, so `#ifdef NON_MATCHING` clean-C bodies
 # compile instead, letting objdiff bank their fuzzy %% into progress/report.nm.json.
 # It NEVER touches the matching build/, the canonical progress/report.json, or the

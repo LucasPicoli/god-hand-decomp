@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gap B: verify the `expected/build/` ratchet baseline really
+"""Gap B: verify the `expected/build/` score baseline really
 *is* the retail-equal build.
 
 The task as originally drafted asked us to confirm that the section bytes
@@ -15,7 +15,7 @@ in total).
 
 The *meaningful* invariant — what the task was really pointing at — is:
 
-  the ratchet baseline is exactly the byte-identical build.
+  the score baseline is exactly the byte-identical build.
 
 That decomposes into two equivalent gates:
 

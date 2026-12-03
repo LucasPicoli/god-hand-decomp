@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # pre-commit hook for god-hand-decomp — a reference implementation of the
-# commit-time ratchet.
+# commit-time retail gate.
 #
 # NOTE: this file is NOT the active hook. The active hook is selected by git's
 # core.hooksPath, which does not point at scripts/hooks/. This copy is kept
 # only as a version-tracked reference; nothing installs it automatically. To
-# enforce the ratchet yourself, run scripts/session_check.sh before committing
+# enforce the retail gate yourself, run scripts/session_check.sh before committing
 # (or install this file as your own pre-commit hook).
 #
 # Escape hatches (honored only if you install this file as your hook):
@@ -13,7 +13,7 @@
 #   GODHAND_PRECOMMIT_CHECKS=…  run a fast subset, e.g. "build,score,state"
 #                               (default: the full session_check.sh suite)
 #   git commit --no-verify      bypass once (only for an explicit
-#                               ratchet-loosening change)
+#                               change that loosens the gate)
 set -euo pipefail
 
 if [[ -n "${GODHAND_NO_HOOK:-}" ]]; then
@@ -41,11 +41,11 @@ if ! "$HARNESS" "${HARNESS_ARGS[@]}"; then
 
 pre-commit: session_check.sh failed.
 
-Refusing the commit because the ratchet has regressed.  See output
+Refusing the commit because the retail gate failed.  See output
 above for which sub-check failed.  Fix, re-run scripts/session_check.sh
 to confirm green, then commit again.
 
-To bypass (only for an explicit ratchet-loosening change):
+To bypass (only for an explicit change that loosens the gate):
 git commit --no-verify
 EOF
     exit 1

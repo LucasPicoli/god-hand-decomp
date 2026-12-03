@@ -1,4 +1,4 @@
-"""Unit tests for scripts/check_forced_regs.py (forced-register ratchet).
+"""Unit tests for scripts/check_forced_regs.py (forced-register check).
 
 Offline; exercises the pure detection helpers (``strip_comments``,
 ``count_pins``, ``PIN_RE``) against synthetic source files in tmp_path.

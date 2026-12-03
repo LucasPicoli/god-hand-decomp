@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # rel sub-check.
 #
-# Per-REL build ratchet: for every REL configured in
+# Per-REL build check: for every REL configured in
 # compile_config.json::rels, build/rel/<name>.rel must exist on disk
 # and its sha256 must equal the on-disc retail bytes' sha256
 # (compile_config.json::rels[].sha256_expected, also pinned in
@@ -10,7 +10,7 @@
 # (compile.py) already runs sha256_expected through
 # scripts/checks/build.sh, but this sub-check decouples that
 # verification from the build so a regression that lands without
-# breaking the main-ELF sha256 still fails the ratchet.
+# breaking the main-ELF sha256 still fails the retail gate.
 #
 # Skip semantics (per session_check.sh exit-77 convention):
 #   - if compile.py is missing, exit 77 (compile path not landed)
@@ -128,7 +128,7 @@ fi
 
 if (( ${#missing[@]} > 0 )); then
     # Some RELs declared but not built — partial state. Treat as a
-    # skip so a partial build doesn't fail the ratchet, but list
+    # skip so a partial build doesn't fail the retail gate, but list
     # them for the operator.
     echo "rel: $declared declared / $present matched / ${#missing[@]} not yet built (${missing[*]})."
     exit 77

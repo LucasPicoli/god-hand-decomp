@@ -10,7 +10,7 @@
 # session_check.sh as "skipped, non-fatal") when no REL has been split
 # yet.  That lets this check land before any REL config exists (e.g.
 # on a fresh clone, before this config is applied) without breaking the
-# 8-of-8 ratchet.
+# 8-of-8 retail gate.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

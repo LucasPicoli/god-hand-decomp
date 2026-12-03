@@ -1416,7 +1416,7 @@ def _foreign_version_roots(cfg: Config) -> set[Path]:
     that would otherwise sweep any per-version source root into the US unit
     list. Those belong to the per-version builds (whose configs use scoped
     ``src/<ver>/**`` globs and link their own ELF); the US main-ELF lcf never
-    references them, so discovering them would produce a ``units`` ratchet
+    references them, so discovering them would make the ``units`` check
     drift *and* make every US build wastefully recompile foreign objects into
     colliding ``build/src/<ver>/*.o`` paths.
 
@@ -1461,7 +1461,7 @@ def discover(cfg: Config, carve: Optional[CarveState] = None) -> list[CompileUni
     # Per-version source trees (``src/<ver>/``, ``asm/<ver>/`` …) that this
     # config's globs don't target — owned by the per-version builds, never
     # by this lcf. Pruned here (not in the units check) so the recursive US
-    # globs neither drift the units ratchet nor wastefully recompile them.
+    # globs neither drift the units check nor wastefully recompile them.
     foreign_roots = _foreign_version_roots(cfg)
 
     def _is_foreign(src: Path) -> bool:

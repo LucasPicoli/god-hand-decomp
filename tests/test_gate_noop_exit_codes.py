@@ -358,7 +358,7 @@ class TestMetadata:
 
 
 # =========================================================================== #
-# score.sh — a ratchet with no baseline compares nothing
+# score.sh: a floor with no baseline compares nothing
 # =========================================================================== #
 class TestScoreNoBaseline:
     SCRIPT = "scripts/checks/score.sh"
@@ -428,7 +428,7 @@ class TestReportGates:
 
 
 # =========================================================================== #
-# naming_debt.py — a ratchet with no HEAD baseline
+# naming_debt.py: a check with no HEAD baseline
 # =========================================================================== #
 class TestNamingDebt:
     def test_no_head_baseline_is_a_skip(self, tmp_path):
@@ -441,7 +441,7 @@ class TestNamingDebt:
             {"name": "func_00100000"}, {"name": "Named"},
         ]}))
         # No git repo -> `git show HEAD:compile_config.json` fails -> no
-        # baseline -> the ratchet compares nothing.
+        # baseline -> the check compares nothing.
         r = _py(root / "scripts" / "checks" / "naming_debt.py", root)
         assert r.returncode == 77, r.stdout + r.stderr
 

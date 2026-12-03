@@ -8,10 +8,10 @@
 # with a pin, it stays `INCLUDE_ASM("nonmatching", ...)` until an
 # authentic (pin-free) match is found.  The 9 originally-grandfathered
 # constructors were regressed to nonmatching on 2026-05-30; the allowlist
-# is intentionally empty and the ratchet now enforces ZERO pins.
+# is intentionally empty and the check now enforces ZERO pins.
 #
 # Format:  <path>  <max-allowed-count>
-# The ratchet (scripts/check_forced_regs.py, run by session_check.sh)
+# The check (scripts/check_forced_regs.py, run by session_check.sh)
 # FAILS if any file has pins while absent from this list.  Adding an
 # entry resurrects a banned pattern — don't, unless a future policy
 # amendment explicitly reopens the exception.

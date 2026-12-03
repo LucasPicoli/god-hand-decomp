@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_forced_regs.py — ratchet gate on forced-register variables.
+"""check_forced_regs.py: gate on forced-register variables.
 
 A "forced register" is a GCC explicit-register local variable used to
 pin a value to a specific hardware register, e.g.:
@@ -13,12 +13,12 @@ and they are fragile under any nearby change.  A pin is NOT a real C
 match: a function that only matches with one stays
 ``INCLUDE_ASM("nonmatching", ...)``.  The allowlist
 (``config/forced_regs_allowlist.txt``) is therefore kept EMPTY and the
-ratchet enforces zero pins.
+check enforces zero pins.
 
-This script is the mechanical ratchet.  It scans ``src/`` + ``include/``
+This script is the mechanical check.  It scans ``src/`` + ``include/``
 for forced-register declarations and fails if a file has MORE than its
 allowlisted count, or has any while not being allowlisted at all.
-Counts may only ratchet DOWN.
+Counts may only go DOWN.
 
 Usage:
     python3 scripts/check_forced_regs.py           # check; exit 1 on violation
@@ -116,11 +116,11 @@ HEADER = """\
 # real C match.  If a function only matches with a pin, it stays
 # `INCLUDE_ASM("nonmatching", ...)` until an authentic (pin-free) match
 # is found.  The 9 originally-grandfathered constructors were regressed
-# to nonmatching; the allowlist is intentionally empty and the ratchet
+# to nonmatching; the allowlist is intentionally empty and the check
 # now enforces ZERO pins.
 #
 # Format:  <path>  <max-allowed-count>
-# The ratchet (scripts/check_forced_regs.py) FAILS if any file has pins
+# The check (scripts/check_forced_regs.py) FAILS if any file has pins
 # while absent from this list.  Adding an entry resurrects a banned
 # pattern — don't, unless a future policy amendment explicitly reopens
 # the exception.
@@ -171,14 +171,14 @@ def main(argv: list[str]) -> int:
     if not new_files and not increases:
         total = sum(inv.values())
         reductions = [p for p, cap in allowed.items() if inv.get(p, 0) < cap]
-        msg = f"forced-register ratchet OK ({total} pins, all allowlisted)."
+        msg = f"forced-register check OK ({total} pins, all allowlisted)."
         if reductions:
             msg += (f"  {len(reductions)} file(s) below cap — run "
                     f"`python3 scripts/check_forced_regs.py --update` to lock in.")
         print(msg)
         return 0
 
-    print("FORCED-REGISTER RATCHET VIOLATION", file=sys.stderr)
+    print("FORCED-REGISTER CHECK FAILED", file=sys.stderr)
     print("", file=sys.stderr)
     if new_files:
         print("New file(s) with forced-register pins not in the allowlist:",

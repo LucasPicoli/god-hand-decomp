@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_naming_sync.py — naming-propagation consistency ratchet.
+"""check_naming_sync.py: naming-propagation consistency check.
 
 CONTRIBUTING rule 3 requires a function's canonical name to land in THREE places in the
 same commit:
@@ -30,7 +30,7 @@ For every ``carved_funcs[]`` entry that has a ``name`` and a ``vaddr``:
     NOT include the carve name, that is a true divergence -> FAIL.  The
     carve and the symbol table disagree about what lives at one address.
 
-  * **symbol_addrs absence (ratcheted).**  If the carve's ``vaddr`` is ABSENT
+  * **symbol_addrs absence (allowlisted).**  If the carve's ``vaddr`` is ABSENT
     from symbol_addrs entirely, the name is unverifiable there.  On the
     current tree this is a pre-existing, build-passing state for two
     categories (see ALLOWLIST below): library-transplant symbols whose
@@ -212,7 +212,7 @@ ALLOWLIST_HEADER = """\
 #
 # Carve names (compile_config.json::carved_funcs[].name) whose `vaddr` is
 # legitimately ABSENT from config/symbol_addrs.txt when the check was introduced.
-# Consumed by scripts/check_naming_sync.py (the naming-propagation ratchet).
+# Consumed by scripts/check_naming_sync.py (the naming-propagation check).
 #
 # This allowlist ONLY excuses symbol_addrs *absence*.  It NEVER excuses a name
 # *mismatch* at a shared address, nor a carve whose C TU disagrees with its

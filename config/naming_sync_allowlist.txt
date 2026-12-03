@@ -2,7 +2,7 @@
 #
 # Carve names (compile_config.json::carved_funcs[].name) whose `vaddr` is
 # legitimately ABSENT from config/symbol_addrs.txt when the check was introduced.
-# Consumed by scripts/check_naming_sync.py (the naming-propagation ratchet).
+# Consumed by scripts/check_naming_sync.py (the naming-propagation check).
 #
 # This allowlist ONLY excuses symbol_addrs *absence*.  It NEVER excuses a name
 # *mismatch* at a shared address, nor a carve whose C TU disagrees with its

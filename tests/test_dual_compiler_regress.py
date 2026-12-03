@@ -2,7 +2,7 @@
 
 Scope: lock in the pure-Python pieces of
 ``scripts/checks/dual_compiler_regress.py`` so the harness's
-ratchet semantics don't silently regress at refactor time. The
+gate semantics don't silently regress at refactor time. The
 slow end-to-end sweep (compile every src/cod/*.c through both
 wrappers, ~2-3 s wall) runs via ``scripts/session_check.sh``;
 here we exercise the small pure helpers and run a single-TU

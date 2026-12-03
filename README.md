@@ -3,27 +3,25 @@
 [![Code (boot ELF)](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Code%20%28boot%20ELF%29&measure=matched_code_percent)](https://decomp.dev/LucasPicoli/god-hand-decomp)
 [![Functions (boot ELF)](https://decomp.dev/LucasPicoli/god-hand-decomp.svg?mode=shield&label=Functions%20%28boot%20ELF%29&measure=matched_functions)](https://decomp.dev/LucasPicoli/god-hand-decomp)
 
-Matching decompilation of **God Hand** (PS2, 2006, Clover Studio / Capcom). The
-goal is to rewrite the game's machine code as C/C++ that, compiled with the
-original toolchain, reproduces the NTSC-U retail master (`SLUS-21503`)
-**byte-for-byte** from a single source tree.
+Matching decompilation of *God Hand* (PS2, 2006, Clover Studio / Capcom). The
+goal is C/C++ source that the original toolchain compiles back into the NTSC-U
+retail master (`SLUS-21503`), byte for byte, from one source tree.
 
 | key | serial | region | disc | boot ELF | status |
 |-----|--------|--------|------|----------|--------|
 | `us` | SLUS-21503 | NTSC-U | 1.00 | `SLUS_215.03` | matching (primary) |
 
-The build is **byte-identical to the retail boot ELF** (`elf_sha256` in
-[`config/versions.json`](./config/versions.json)) and carries the active C
-decompilation. An empty carve already reproduces retail; as functions are
-decompiled it stays byte-identical, so 100% matched code means a byte-identical
-ELF.
+The build is byte-identical to the retail boot ELF (`elf_sha256` in
+[`config/versions.json`](./config/versions.json)), and every matched function in
+it comes from C. The build matched retail before the first function was carved,
+and each carve must keep it matching. At 100% matched code, the whole boot ELF
+will come from C.
 
 ## Goal
 
 Produce C/C++ that compiles back into a byte-identical `SLUS_215.03` plus
 matching `.rel` overlays, using the original PS2 toolchain (ee-gcc 2.96 + the
-SN linker + dvp-as). The sole aim of this project is to decompile the game;
-there is no port.
+SN linker + dvp-as). The project only decompiles the game. There is no port.
 
 ### Scope
 
@@ -44,20 +42,20 @@ decompile them. Everything else in `_DATA.AFS` is assets.
 
 ## How it works
 
-This is a **matching** decompilation: the bar is reproducing the *exact bytes*
-the original compiler emitted, not writing equivalent code.
+This is a matching decompilation. The C must reproduce the exact bytes the
+original compiler emitted. Equivalent code does not count.
 
-- **splat** disassembles the retail boot ELF into one monolithic assembly file
-  (`asm/cod/000000.s`), with the retail bytes embedded in each instruction
-  comment.
-- Every function starts as raw assembly `#include`d from C via `INCLUDE_ASM(...)`.
-  Functions are rewritten to C one at a time — **carving** — and the
-  `INCLUDE_ASM` line is replaced by real C once it matches.
-- **objdiff** scores each compiled unit against the retail disassembly. A
-  function is *matched* when its compiled `.text` is identical down to register
-  allocation and instruction order.
-- One ratchet drives everything: every commit keeps the full ELF byte-identical
-  to retail, and `matched_code_percent` only ever goes up.
+- splat disassembles the retail boot ELF into one monolithic assembly file,
+  `asm/cod/000000.s`. Each instruction's comment holds its retail bytes.
+- Every function starts as raw assembly that C pulls in with `INCLUDE_ASM(...)`.
+  Contributors rewrite functions in C one at a time, and real C replaces the
+  `INCLUDE_ASM` line once it matches. This step is called carving.
+- objdiff scores each compiled unit against the retail disassembly. A function
+  matches when its compiled `.text` is identical, down to register allocation
+  and instruction order.
+- Every commit keeps the full ELF byte-identical to retail, and
+  `matched_code_percent` never goes down. The project calls this rule the
+  retail gate.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -67,9 +65,9 @@ the original compiler emitted, not writing equivalent code.
 ```
 
 Inspirations:
-- [decomp.me](https://decomp.me) — the collaborative matching-scratch model
-- [recvx-decomp](https://github.com/fmil95/recvx-decomp) — a PS2 matching-decomp
-  template from the same era and publisher
+- [decomp.me](https://decomp.me), for its shared scratches for matching work
+- [recvx-decomp](https://github.com/fmil95/recvx-decomp), a PS2 matching decomp
+  from the same era and publisher, used as a template
 
 ## Layout
 
@@ -97,8 +95,8 @@ Inspirations:
 
 ## Setup
 
-You need your own legally-dumped NTSC-U disc. **No game data ships in this
-repo** and none should ever be committed.
+You need your own legally dumped NTSC-U disc. This repo ships no game data.
+Never commit any.
 
 ```bash
 # 1. Place your own dumped ISO at the repo root as 'God Hand (USA).iso',
@@ -123,11 +121,11 @@ mipsel-linux-gnu-objcopy -O binary disc_extract/SLUS_215.03 build/SLUS_215.03.ro
 .venv/bin/python scripts/extract_elf_metadata.py
 .venv/bin/python compile.py --setup
 
-# 5. Build (an empty matching link to start — every byte comes from re-assembled asm):
+# 5. Build and link. compile.py checks the ELF's sha256 against retail:
 .venv/bin/python compile.py          # default version is 'us'
 
 # 6. Sanity-check the tooling:
-.venv/bin/python -m pytest tests/    # parsers, carve splitter, mappers — wall < 1 s
+.venv/bin/python -m pytest tests/    # parsers, carve splitter, mappers
 ```
 
 After step 5 you should have a `build/SLUS_215.03.elf` whose sha256 equals the
@@ -135,69 +133,69 @@ retail boot ELF. If that holds, your environment is correct.
 
 ## Nix dev environment
 
-`nix develop` provisions a sealed toolchain (compiler, wibo, objdiff,
-cross-binutils, python, node). It is **additive** to `scripts/setup_toolchain.sh`:
-the shellHook symlinks the pinned blobs into the exact gitignored paths the
-script already guards, so the script skips the blob fetches and only sets up the
-venv, the Python tools, the assembler patches, and the git hooks.
+`nix develop` gives you a pinned toolchain: the compiler, wibo, objdiff,
+cross-binutils, python and node. It works with `scripts/setup_toolchain.sh`, not
+instead of it. The shellHook symlinks the pinned blobs into the gitignored paths
+the script checks. The script then skips the downloads and only sets up the
+venv, the Python tools, the assembler patches and the git hooks.
 
-- **Linux (x86_64 or ARM):** `nix develop`, then `./scripts/setup_toolchain.sh`
-  (the blobs are already provisioned), then Setup steps 4 and 5. On x86_64 the
-  i386 compiler blobs run natively; on ARM they run transparently under
-  `qemu-i386` (wired into the shell).
-- **Without Nix:** install the host prerequisites and run
-  `./scripts/setup_toolchain.sh` as before, then Setup steps 4 and 5.
-- **macOS:** the compiler is an i386-Linux binary, so run the Linux flow inside a
-  `linux/amd64` container:
+- **Linux (x86_64 or ARM).** Run `nix develop`, then
+  `./scripts/setup_toolchain.sh`, then Setup steps 4 and 5. On x86_64 the i386
+  compiler blobs run natively. On ARM they run under `qemu-i386`, which the
+  shell sets up.
+- **Without Nix.** Install the host prerequisites, run
+  `./scripts/setup_toolchain.sh`, then Setup steps 4 and 5.
+- **macOS.** The compiler is an i386 Linux binary, so run the Linux steps inside
+  a `linux/amd64` container:
 
   ```bash
   docker run --platform linux/amd64 -v "$PWD":/src -w /src nixos/nix \
     nix develop --extra-experimental-features 'nix-command flakes' --command bash
   ```
 
-- **Windows:** use WSL2, not WSL1 (WSL1 cannot run the 32-bit compiler). Clone
-  inside the WSL filesystem (e.g. `~/`), not under `/mnt/c`, then follow the
-  Linux flow.
+- **Windows.** Use WSL2. WSL1 cannot run the 32-bit compiler. Clone inside the
+  WSL filesystem, for example `~/`, not under `/mnt/c`, then follow the Linux
+  steps.
 
 ## Measuring progress
 
-Progress is measured two complementary ways:
+Two measures track progress.
 
-- **`matched_code_percent` / `matched_functions`** — the fine-grained metric.
-  [objdiff](https://github.com/encounter/objdiff) diffs every compiled unit
-  against the frozen retail-disassembly target and counts the `.text` bytes (in
-  real C units) that compile byte-identical to retail:
+- `matched_code_percent` and `matched_functions` count matched bytes and
+  matched functions. [objdiff](https://github.com/encounter/objdiff) diffs every
+  compiled unit against the frozen retail disassembly and counts the `.text`
+  bytes in C units that compile byte-identical to retail:
 
   ```bash
   python compile.py --setup     # build units + write objdiff.json
   scripts/progress.sh           # -> progress/report.json + headline
   ```
 
-- **Full-ELF byte identity** — the binary pass/fail gate. The build checks the
-  built ELF's sha256 against the retail boot ELF: it stays green only while every
-  carved function reproduces retail exactly, so 100% matched code ⇒ a
-  byte-identical ELF.
+- Full-ELF byte identity is a pass or fail gate. The build compares the linked
+  ELF's sha256 with the retail boot ELF. It passes only while every carved
+  function reproduces retail exactly.
 
-The two are complementary: objdiff shows *how far in* the decomp is; the sha256
-gate shows whether the binary still reproduces.
+objdiff shows how much of the game is in C. The sha256 gate shows whether the
+build still equals retail.
 
-Live progress is also tracked at [decomp.dev/LucasPicoli/god-hand-decomp](https://decomp.dev/LucasPicoli/god-hand-decomp).
+[decomp.dev/LucasPicoli/god-hand-decomp](https://decomp.dev/LucasPicoli/god-hand-decomp)
+shows live progress.
 
 ## Contributing
 
-Contributions are welcome. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for how the
-matching loop works, how to set up locally, and how to take a function from raw
-asm to a byte-identical match. Good first targets are small leaf functions; open
-an issue if you'd like to coordinate on something larger or have a question.
+Contributions are welcome. [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers setup
+and the steps that take one function from raw asm to a byte-identical match.
+Small leaf functions make good first targets. Open an issue to coordinate on
+something larger or to ask a question.
 
 ## Legal
 
 This repository contains no copyrighted Capcom or Sony assets. The boot ELF hash
 recorded in [`config/versions.json`](./config/versions.json) identifies the
-legitimately-dumped NTSC-U retail disc, but no game data is distributed here. The
-original PS2 SDK binaries used for matching builds are not redistributed; the
-setup script downloads them from public archives maintained by the PS2 decomp
-community.
+legitimately dumped NTSC-U retail disc. The repository distributes no game data.
+It does not redistribute the original PS2 SDK binaries that matching builds use
+either. The setup script downloads them from public archives that the PS2
+decomp community maintains.
 
 Trademarks of *God Hand*, *Clover Studio*, and *Capcom* belong to their
 respective holders. This project is for preservation, education, and

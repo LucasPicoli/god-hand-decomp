@@ -87,7 +87,7 @@ argument:
   instruction of that sequence has a C form. Nothing here lacks a capability.
   What C cannot do is NAME `$gp`, and naming a register is steering, not
   capability. The project already outlawed steering: the forced-register pin
-  `register T x __asm__("$N")` is ratcheted to zero with an empty allowlist and
+  `register T x __asm__("$N")` is held at zero with an empty allowlist and
   zero occurrences in `src/`. A `gp.h` header would be that same pin wearing a
   header. It is refused on the project's own existing rule.
   The switch takes two shapes, and the earlier one-shape description was wrong:

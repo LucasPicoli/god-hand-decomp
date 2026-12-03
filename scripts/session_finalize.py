@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """session_finalize.py — the ONE canonical end-of-session repair (Fix 1).
 
-The session-end ratchet (scripts/session_check.sh) *checks* that the derived
+The session-end retail gate (scripts/session_check.sh) *checks* that the derived
 artifacts a matching session produces are fresh; it does not *fix* them. The fix
 used to live scattered across each integrate path, so whenever a path forgot a
-regen the ratchet caught the drift at session end and a human ran the repair by
+regen the gate caught the drift at session end and a human ran the repair by
 hand — the recurring friction behind a long tail of one-off script patches.
 
 This module is the single place that repair lives now. Run it directly, or via
@@ -154,7 +154,7 @@ def regen_report(root=ROOT, commit=True, revert_on_noncanonical=True) -> bool:
     config is flagged at generate time. So a single pass over a freshly-integrated
     objdiff.json is NOT byte-identical to what a later regen produces — iterate to
     the byte-stable fixed point (converges in 2; cap at 4) or session_check's own
-    regen dirties the tree and breaks the ratchet.
+    regen dirties the tree and fails the retail gate.
 
     commit=True  → commit report.json + objdiff.json (batch-integrate end).
     commit=False → leave the regenerated report on disk for the human to review

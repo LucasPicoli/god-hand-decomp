@@ -1185,7 +1185,7 @@ class TestForeignVersionExclusion:
 
     The US (default) config uses recursive globs (``src/**/*.c`` /
     ``asm/**/*.s``) that would otherwise sweep any per-version source root into
-    the US unit list — drifting the ``units`` ratchet and wastefully
+    the US unit list — drifting the ``units`` check and wastefully
     recompiling foreign objects. A version root is pruned only when the
     config's own globs don't target it (a scoped ``src/<ver>/**`` keeps its own
     root but still prunes the others). Mirrors the REL-part skip.

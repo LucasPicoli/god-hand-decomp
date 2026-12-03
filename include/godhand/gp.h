@@ -39,7 +39,7 @@
  *     emitted 0380102d  move v0,gp     retail 0x0039AB7C  2D108003   same word
  *     emitted 0200e02d  move gp,s0     retail 0x0039AB80  2DE00002   same word
  *
- * `scripts/check_forced_regs.py` has nothing to refuse and the zero-pin ratchet
+ * `scripts/check_forced_regs.py` has nothing to refuse and the zero-pin check
  * stays intact.  D-031 §3 refused an earlier `$gp` proposal on the premise that
  * "reaching `$gp` needs either inline assembly or a forced-register pin".  The
  * premise was wrong about the choice: the vendor reached it with a constraint.

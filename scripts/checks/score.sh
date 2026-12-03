@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# objdiff ratchet sub-check.
+# objdiff score-floor sub-check.
 #
 # Regenerates progress/report.json (via scripts/progress.sh) and fails if
 # matched_code / matched_data *byte counts* regressed.
 #
-# Floor (the real ratchet): the matched bytes COMMITTED at HEAD
+# Floor (the real check): the matched bytes COMMITTED at HEAD
 # (git show HEAD:progress/report.json). That baseline lives in git history, so
 # it is identical across clones and cannot be silently lowered. A 2026-06 audit
 # found the prior baseline was ONLY the gitignored progress/report.prev.json —
@@ -13,14 +13,14 @@
 # kept as a secondary intra-session high-water mark, but HEAD is the authority.
 #
 # Why bytes and not percent: byte counts are exact integers; percent carries
-# rounding error.  The ratchet must never trip on rounding.
+# rounding error.  The floor must never trip on rounding.
 #
 # Skip semantics:
 #   - if tools/objdiff-cli or objdiff.json is missing → exit 77.
 #   - if HEAD has no committed report.json yet, the cross-clone floor is
 #     skipped and only the local high-water mark applies.
 #   - if NEITHER floor exists (no committed HEAD report AND no
-#     report.prev.json) there is no baseline at all, so the ratchet compares
+#     report.prev.json) there is no baseline at all, so the floor compares
 #     nothing.  That is not a pass: exit 77.  Before this guard the script
 #     printed "cross-clone floor skipped" and exited 0 having compared zero
 #     numbers, which is the no-op-reported-as-pass defect.
@@ -85,7 +85,7 @@ cur_data_pct=$(pct "$cur_data" "$cur_tot_data")
 # --- Authoritative cross-clone floor: matched bytes committed at HEAD. ---
 # Unlike report.prev.json (gitignored, auto-seeded, resettable with `rm`),
 # HEAD's report.json is in git history: identical across clones, cannot be
-# silently lowered. This is the real ratchet.
+# silently lowered. This is the real check.
 floor_code=""
 floor_data=""
 HEAD_REPORT="$(mktemp)"
@@ -130,11 +130,11 @@ if [[ $fail -ne 0 ]]; then
     exit 1
 fi
 
-# No baseline on either side → the ratchet compared nothing. Report a skip so
+# No baseline on either side means the floor compared nothing. Report a skip so
 # the operator sees it, rather than a pass that proves nothing.
 if [[ -z "$floor_code" && ! -f "$PREV" ]]; then
     echo "no committed HEAD report.json AND no progress/report.prev.json —"
-    echo "  the ratchet has no baseline and compared nothing."
+    echo "  the score floor has no baseline and compared nothing."
     echo "  Seeding the local high-water mark now; commit a report.json to set"
     echo "  the cross-clone floor."
     cp "$REPORT" "$PREV"

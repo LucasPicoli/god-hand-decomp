@@ -1,131 +1,129 @@
-# Contributing — a guide to god-hand-decomp
+# Contributing to god-hand-decomp
 
-This is a **matching decompilation** of *God Hand* (PS2, 2006, Clover Studio /
-Capcom). The job is to rewrite the game's machine code as C/C++ that, when
-compiled with the original toolchain, produces **byte-for-byte the same** boot
-ELF and `.rel` overlays as the retail disc.
+This is a matching decompilation of *God Hand* (PS2, 2006, Clover Studio /
+Capcom). The goal is C/C++ source that the original toolchain compiles into
+the same boot ELF and `.rel` overlays as the retail disc, byte for byte.
 
-> **Contributions welcome.** This guide walks through setup and the per-function
-> matching loop end to end. Good first contributions are small leaf functions
-> (see §4); open an issue if you'd like to coordinate on something larger or have
-> a question. By submitting a contribution you agree it is licensed under the
-> project's [MIT License](./LICENSE).
+> Contributions are welcome. This guide covers setup and the matching loop for
+> one function. Small leaf functions make good first contributions (see §4).
+> Open an issue to coordinate on something larger or to ask a question. By
+> submitting a contribution you agree to license it under the project's
+> [MIT License](./LICENSE).
 
 ---
 
-## 1. The mental model (read this before anything else)
+## 1. How matching works
 
-You are not "porting" or "rewriting" the game in the loose sense. You are
-**reproducing the exact bytes** the original compiler emitted. Two ideas drive
-everything:
+Read this section first.
 
-- **The ratchet.** There is one number that only ever goes up:
-  `matched_code_percent` — the fraction of the boot ELF's `.text` bytes that compile
-  *byte-identical* to retail. Every commit must keep the build reproducing
-  retail (`scripts/session_check.sh` enforces this). You never land a change
-  that lowers the number or breaks the build.
+You are not porting the game, and you are not rewriting it loosely. You are
+reproducing the exact bytes the original compiler emitted. Two ideas drive the
+project.
 
-- **Carving.** The whole game starts as one giant disassembly
-  (`asm/cod/000000.s`, the "monolithic"). Functions are pulled out one at a
-  time. Until a function is matched, the C source `#include`s its raw assembly
-  via `INCLUDE_ASM(...)`. When you match it, the `INCLUDE_ASM` line is replaced
-  by real C. This is called **carving** a function.
+- **The retail gate.** Every commit must keep the build byte-identical to
+  retail, and `matched_code_percent` may only go up. That number is the share
+  of the boot ELF's `.text` bytes that compile byte-identical to retail.
+  `scripts/session_check.sh` checks both. A change that fails either check
+  does not land.
 
-A function is **matched** when the compiler, fed your C with the project's
-exact flags, emits the identical machine code. Not "equivalent" — *identical*,
-down to register allocation and instruction order. That's the bar.
+- **Carving.** The game starts as one large disassembly, `asm/cod/000000.s`
+  (the "monolithic"). Functions come out of it one at a time. Until a function
+  matches, its C source pulls in the raw assembly with `INCLUDE_ASM(...)`. When
+  you match it, real C replaces the `INCLUDE_ASM` line. That replacement is
+  called carving the function.
 
-You'll see two related metrics:
+A function matches when the compiler, given your C and the project's exact
+flags, emits identical machine code. Equivalent code is not enough. Register
+allocation and instruction order must be identical too.
+
+The project reports three figures:
 
 | Metric | What it means |
 |---|---|
-| `matched_code_percent` | % of the boot ELF's `.text` bytes byte-identical to retail (the ratchet); overlays are not counted |
+| `matched_code_percent` | % of the boot ELF's `.text` bytes byte-identical to retail. Overlays do not count. |
 | `matched_functions` | count of functions that match |
-| full-ELF sha256 gate | pass/fail: does the whole built ELF still equal retail? |
+| full-ELF sha256 gate | pass or fail: does the whole built ELF still equal retail? |
 
-Regenerate the current numbers with `scripts/progress.sh` — never hand-type them.
+Run `scripts/progress.sh` to regenerate the current numbers. Never type them by
+hand.
 
 ---
 
 ## 2. One-time setup
 
-See the [README → Setup](./README.md#setup) section. In short: supply your own
-legally-dumped NTSC-U disc, extract it, provision the toolchain with
-`./scripts/setup_toolchain.sh` (or `nix develop` first), split the ELF and the
-r207 overlay, then build. A fresh "empty" build already reproduces
-the retail boot ELF byte-for-byte; that's how you confirm your environment is
-correct.
+Follow [README → Setup](./README.md#setup). In short: supply your own legally
+dumped NTSC-U disc, extract it, set up the toolchain with
+`./scripts/setup_toolchain.sh` (or run `nix develop` first), split the ELF and
+the r207 overlay, then build. A fresh build already reproduces the retail boot
+ELF byte for byte. If yours does, your environment is correct.
 
-**A note on `.venv`.** All Python tooling runs under the repo's virtualenv.
-Prefix Python commands with `.venv/bin/python` (the examples below sometimes
-drop it for brevity).
+All Python tooling runs under the repo's virtualenv. Prefix Python commands
+with `.venv/bin/python`. Some examples below leave it out to stay short.
 
 ---
 
-## 3. The lay of the land
+## 3. Repository layout
 
-You'll touch these constantly:
+You will use these paths often:
 
 | Path | What it is |
 |---|---|
-| `asm/cod/000000.s` | the **monolithic** — raw disassembly of the whole game, with retail bytes embedded in each instruction comment |
+| `asm/cod/000000.s` | the monolithic: raw disassembly of the whole game, with the retail bytes in each instruction's comment |
 | `src/cod/*.c` | decompiled C. Each file is a translation unit (TU) holding one or more functions. |
 | `include/` | shared headers: `sce/` (SDK), `cri/`, `capcom/`, `gh/` (game) |
-| `compile_config.json` | the build manifest: which functions are carved, which compiler each TU uses, per-TU flags |
-| `config/symbol_addrs.txt` | name → address map (seeded from Ghidra); where you record names you learn |
-| `expected/build/*.o` | the objdiff *target* — disassembled-from-retail object files |
+| `compile_config.json` | the build manifest: which functions are carved, which compiler each TU uses, flags per TU |
+| `config/symbol_addrs.txt` | name-to-address map, seeded from Ghidra. Record the names you learn here. |
+| `expected/build/*.o` | the objdiff target: object files disassembled from retail |
 | `compile.py` | the build entry point |
-| `objdiff.json` | objdiff scoring project (per-`.o` byte diff) |
+| `objdiff.json` | the objdiff scoring project (byte diff per `.o`) |
 
-**Search hygiene — important.** The repo root holds multi-GB artefacts (the
-ISO, `tools/`, `build/`, `asm/`). **Never** run `find /`, `find ~`, or
-`grep -r` above the project. Use `git grep` / `rg` from the project root (both
-respect `.gitignore` and skip the heavy trees), or `scripts/proj-find.sh` if
-you need `find`.
+The repo root holds multi-GB files and trees: the ISO, `tools/`, `build/` and
+`asm/`. Never run `find /`, `find ~`, or `grep -r` above the project. Use
+`git grep` or `rg` from the project root. Both respect `.gitignore` and skip
+the large trees. If you need `find`, use `scripts/proj-find.sh`.
 
 ---
 
 ## 4. The per-function workflow
 
-This is the core loop. The goal: take one function from `INCLUDE_ASM` to a
-byte-identical C match.
+This loop takes one function from `INCLUDE_ASM` to a byte-identical C match.
 
-### Step 0 — pick a target
+### Step 0. Pick a target
 
-Good first targets are **small leaf functions** (no calls, simple control
-flow): getters/setters, small constructors, math helpers. Avoid huge
-dispatchers and anything with VU0 microcode or 64-bit runtime shifts until
-you're comfortable — those hit toolchain-fidelity walls.
+Start with small leaf functions: no calls, simple control flow. Getters,
+setters, small constructors and math helpers are good examples. Leave large
+dispatchers, VU0 microcode and 64-bit runtime shifts until later. Those often
+hit cases the toolchain cannot reproduce.
 
-Browse the worklist by scanning the `glabel func_*` entries in
-`asm/cod/000000.s`, or the named entries in `config/symbol_addrs.txt`. Pick a
-`func_XXXXXXXX` (the address-based default name) or a name you recognise.
+To find a target, scan the `glabel func_*` entries in `asm/cod/000000.s` or the
+named entries in `config/symbol_addrs.txt`. Pick a `func_XXXXXXXX` (the default
+name, built from the address) or a name you recognise.
 
-### Step 1 — look at what you're matching
+### Step 1. Read the target
 
-The retail bytes and disassembly for any function come straight out of the
-monolithic. In `asm/cod/000000.s` the function lives between
-`glabel func_002772A8` and `endlabel func_002772A8`; the 3rd field of each
-`/* ... */` comment is the raw retail bytes. That is your target.
+The monolithic holds the retail bytes and disassembly of every function. In
+`asm/cod/000000.s`, a function sits between `glabel func_002772A8` and
+`endlabel func_002772A8`. The third field of each `/* ... */` comment holds the
+raw retail bytes. Those bytes are your target.
 
-### Step 2 — first-pass C with m2c
+### Step 2. Write first-pass C with m2c
 
-`m2c` turns MIPS back into rough C. It won't match, but it gives you the
-shape — control flow, struct offsets, call signatures:
+`m2c` turns MIPS back into rough C. Its output will not match, but it gives you
+the control flow, the struct offsets and the call signatures:
 
 ```bash
 .venv/bin/python tools/m2c/m2c.py --target mipsee-gcc-c <asm-for-the-function>
 ```
 
-Clean it up: name the locals, replace raw offsets with struct field accesses
-(Ghidra helps here), declare the externs it references. Large, jump-table-heavy
-functions are harder — you may need to reassemble the jump tables and inject the
-labels splat omits by hand.
+Then clean it up. Name the locals, replace raw offsets with struct field
+accesses (Ghidra helps here), and declare the externs it uses. Large functions
+with many jump tables take more work. You may need to reassemble the jump
+tables and add by hand the labels that splat leaves out.
 
-### Step 3 — compile just that unit and diff it
+### Step 3. Compile one unit and diff it
 
-Build the single TU and diff its compiled `.o` against the retail target with
-objdiff. This is the inner loop — no full relink needed:
+Build the single TU and diff its `.o` against the retail target with objdiff.
+This loop needs no full relink:
 
 ```bash
 # compile one TU (no link)
@@ -135,85 +133,91 @@ objdiff. This is the inner loop — no full relink needed:
 tools/objdiff-cli diff -p . -u src/cod/002772 func_002772A8
 ```
 
-`asm-differ` (in `tools/asm-differ/`) is the interactive sibling if you prefer
-a scrolling side-by-side.
+`asm-differ` (in `tools/asm-differ/`) does the same job in an interactive
+side-by-side view.
 
-Read the diff structurally. A different register or a reordered load almost
-always means the **C structure** is wrong, not that you need to fight the
-compiler. Common fixes: reorder local declarations, store an address directly
-instead of through a temp, fix a return-value's liveness, get a cast right.
+Read the diff for structure. A different register or a reordered load almost
+always means the C structure is wrong. It rarely means you must fight the
+compiler. Common fixes: reorder the local declarations, store an address
+directly instead of through a temp, change how long a return value stays live,
+or correct a cast.
 
-Some functions were built with a different compiler in the SDK. The per-TU
-compiler is recorded in `compile_config.json`; if a function won't match under
-the default (`cygnus-2.96`), try an alternate. The SN compiler
-(`sn-2.95.3-136`) reproduces `sq`-prologue functions; the older
-`ee-2.9-991111` cc1 reproduces the statically-linked newlib (mprec/dtoa, and
-much of the libc/libm region) whose prologues use 64-bit `sd` callee-saves in
-16-byte stack slots — a shape neither of the other two emits. The same
-`ee-2.9-991111` toolchain ships a `cc1plus`, selected automatically for C++
-TUs (`.cc`/`.cpp`), for the C++ iostream/streambuf/filebuf runtime, which uses
-that same `sd`-in-16-byte-slot prologue.
+Some functions came from a different compiler in the SDK. `compile_config.json`
+records the compiler for each TU. If a function will not match under the
+default (`cygnus-2.96`), try another one:
 
-### Step 4 — brute-force the last mile with decomp-permuter
+- `sn-2.95.3-136`, the SN compiler, reproduces functions with an `sq`
+  prologue.
+- `ee-2.9-991111`, an older cc1, reproduces the statically linked newlib:
+  mprec/dtoa and much of the libc/libm region. Those prologues save
+  callee-saved registers with 64-bit `sd` into 16-byte stack slots. Neither
+  other compiler emits that.
+- The same `ee-2.9-991111` toolchain ships a `cc1plus`. The build selects it
+  for C++ TUs (`.cc`/`.cpp`). It covers the C++ iostream/streambuf/filebuf
+  runtime, which uses the same `sd` prologue.
 
-When you're *close* (right instructions, wrong order/registers), let the
-permuter mutate your C looking for a byte-identical arrangement:
+### Step 4. Close a near match with decomp-permuter
+
+When you have the right instructions in the wrong order or with the wrong
+registers, the permuter mutates your C until it finds a byte-identical
+version:
 
 ```bash
 tools/decomp-permuter/import.py ...        # uses permuter_settings.toml
 tools/decomp-permuter/permuter.py <workdir>
 ```
 
-`permuter_settings.toml` is already wired to the project's `ee-gcc 2.96` flags.
-The permuter is for closing gaps, not for generating matches from scratch.
+`permuter_settings.toml` already holds the project's `ee-gcc 2.96` flags. Use
+the permuter to close small gaps. It will not produce a match from scratch.
 
-### Step 5 — carve it in and verify
+### Step 5. Carve it in and verify
 
-When the unit matches, carve the function: replace its `INCLUDE_ASM(...)` line
-with your C in `src/cod/`, add its `carved_funcs` entry in `compile_config.json`,
-then rebuild and confirm the full ELF still equals retail:
+When the unit matches, carve the function. Replace its `INCLUDE_ASM(...)` line
+in `src/cod/` with your C, add its `carved_funcs` entry to
+`compile_config.json`, then rebuild and confirm the full ELF still equals
+retail:
 
 ```bash
-.venv/bin/python compile.py            # rebuild + main-ELF sha256 gate (must == retail)
-scripts/session_check.sh               # full ratchet — must exit clean
+.venv/bin/python compile.py            # rebuild + main-ELF sha256 gate (must equal retail)
+scripts/session_check.sh               # full retail gate check, must pass
 ```
 
-`session_check.sh` builds the ELF, verifies the sha256 ratchet, checks the
-objdiff score didn't drop, validates the carve, and runs the forced-register
-guard.
+`session_check.sh` builds the ELF, checks its sha256 against retail, confirms
+the objdiff score did not drop, validates the carve, and runs the
+forced-register check.
 
 ---
 
-## 5. The rules (these are non-negotiable)
+## 5. Rules
 
-1. **Honor the ratchet.** Never commit something that lowers
-   `matched_code_percent` or breaks the build. `scripts/session_check.sh` is
-   the gate.
+1. **Pass the retail gate.** Never commit a change that lowers
+   `matched_code_percent` or breaks the build. `scripts/session_check.sh`
+   checks both.
 
-2. **No forced registers.** Do **not** use
-   `register T x __asm__("$N");` to force the compiler's hand. A register-only
-   diff means your C structure is wrong — fix the structure, run the permuter,
-   and if it still won't match, ship an honest `INCLUDE_ASM("nonmatching", ...)`.
-   A pinned pseudo-match is *not* a match, and `scripts/check_forced_regs.py`
-   hard-fails any pin (the allowlist is kept empty).
+2. **No forced registers.** Do not write `register T x __asm__("$N");` to force
+   a register. A diff in registers alone means your C structure is wrong. Fix
+   the structure and run the permuter. If the function still will not match,
+   submit an honest `INCLUDE_ASM("nonmatching", ...)`. A pinned register is
+   not a match. `scripts/check_forced_regs.py` fails on any pin, and its
+   allowlist stays empty.
 
-3. **Name what you understand, in the same commit.** Names don't affect the
-   ratchet but they *are* most of the deliverable (and what makes the
-   decompilation legible). If you figure out what a function, global, or struct is, propagate
-   the name into `config/symbol_addrs.txt`, the C source, `carved_funcs`, and
-   Ghidra — together, in the commit that matched it. A new carve needs its
-   `config/symbol_addrs.txt` line even while it keeps its `func_` name:
-   `scripts/check_naming_sync.py` fails when the three disagree, and the PR
-   checks run it.
+3. **Name what you understand, in the same commit.** Names do not change the
+   matched percentage, but they are most of what the project delivers, and
+   they make the code readable. When you work out what a function, global or
+   struct is, put the name in `config/symbol_addrs.txt`, the C source,
+   `carved_funcs` and Ghidra, all in the commit that matched it. A new carve
+   needs its `config/symbol_addrs.txt` line even if it keeps its `func_` name.
+   `scripts/check_naming_sync.py` fails when the source, `carved_funcs` and
+   `symbol_addrs.txt` disagree, and the PR checks run it.
 
-4. **One focused change per commit.** Prefix the commit subject with a short
-   context tag in brackets, e.g. `[func-match] func_002772A8: …`. Don't sneak
-   unrelated "small fixes" into a match commit.
+4. **One focused change per commit.** Start the commit subject with a short
+   context tag in brackets, for example `[func-match] func_002772A8: ...`.
+   Keep unrelated small fixes out of a match commit.
 
-5. **A non-matching decomp is still progress.** If a function resists matching,
-   landing readable `INCLUDE_ASM("nonmatching", name)` C with the structure and
-   names figured out is valuable — it can be ratcheted to matching later, and
-   it feeds the port. Honest beats fake.
+5. **A non-matching decomp still counts.** If a function will not match, land
+   readable C with its structure and names worked out, under
+   `INCLUDE_ASM("nonmatching", name)`. Someone can bring it to a match later.
+   An honest non-match beats a faked match.
 
 6. **`goto` is allowed only when nothing else matches.** Try the clean forms
    first (if/else, loops, early return, a single exit). Keep a `goto` only if
@@ -238,15 +242,15 @@ guard.
 
 ### Fork and pull request
 
-Work in a branch on your fork, then open a pull request against `main` on the upstream repo. That is how commits get reviewed, discussed, and merged with your authorship intact.
+Work in a branch on your fork, then open a pull request against `main` on the upstream repo. Review and merge happen on the pull request, and your commits keep your authorship.
 
-A few things that make PRs easy to merge:
+These make a PR easier to merge:
 
-- **One focused change per PR.** A single matched function, a batch of names, or a single new tool. Smaller PRs land faster and are easier to review.
-- **Open an issue first for tooling or workflow changes.** New scripts, build system changes, and workflow additions should be discussed in an issue before you put the work in, so nothing gets wasted if the direction needs adjusting.
-- **If you are unsure whether something is worth pursuing,** open an issue to ask before investing time in it.
+- **One focused change per PR.** A single matched function, a batch of names, or a single new tool. Smaller PRs get reviewed and merged sooner.
+- **Open an issue first for tooling or workflow changes.** Discuss new scripts, build system changes and workflow additions in an issue before you write them, so no work is lost if the direction changes.
+- **Ask when unsure.** If you do not know whether something is worth doing, open an issue before you spend time on it.
 
-Function matches and naming fixes are always welcome directly as PRs; no prior issue needed.
+Function matches and naming fixes need no issue. Open the PR directly.
 
 ### Using AI tools
 
@@ -268,22 +272,22 @@ You may use AI tools (code assistants, chat models, agents) to help with a contr
 scripts/progress.sh                      # regenerate report + print headline
 ```
 
-Never hand-type the matched percentage anywhere — regenerate it.
+Never type the matched percentage by hand. Regenerate it.
 
 ---
 
 ## 8. Quick reference
 
-| You want to… | Command |
+| Task | Command |
 |---|---|
-| See a function's retail bytes/disasm | read `asm/cod/000000.s` between its `glabel`/`endlabel` |
+| See a function's retail bytes and disassembly | read `asm/cod/000000.s` between its `glabel` and `endlabel` |
 | First-pass C from asm | `tools/m2c/m2c.py --target mipsee-gcc-c <asm>` |
 | Compile one TU only | `compile.py --single-file src/cod/<x>.c` |
-| See *where* the bytes differ | `tools/objdiff-cli diff -p . -u <tu> <name>` |
-| Close the last mile | `tools/decomp-permuter/permuter.py <workdir>` |
+| See where the bytes differ | `tools/objdiff-cli diff -p . -u <tu> <name>` |
+| Close a near match | `tools/decomp-permuter/permuter.py <workdir>` |
 | Build the ELF + sha256 gate | `compile.py` |
-| Full ratchet check | `scripts/session_check.sh` |
+| Full retail gate check | `scripts/session_check.sh` |
 | Progress headline | `scripts/progress.sh` |
 
-Welcome aboard. Match one small function end-to-end first — it teaches the
-whole loop in an afternoon.
+Start by matching one small function end to end. It covers the whole loop in
+an afternoon.

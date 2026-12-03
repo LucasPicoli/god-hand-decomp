@@ -227,7 +227,7 @@ class TestCcForwardsCompilerFlag:
     """``_cc`` is the seam where the per-TU override turns into a CLI
     flag.  We intercept ``compile.run`` to capture argv without touching
     the real toolchain — the actual compilation behaviour is locked in
-    by ``scripts/session_check.sh build`` (the full-build sha256 ratchet)
+    by ``scripts/session_check.sh build`` (the full-build sha256 retail gate)
     and the ``sq`` probe.
     """
 

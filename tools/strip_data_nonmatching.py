@@ -28,7 +28,7 @@ It is a post-`splat split` pass.  Today zero data symbols
 have C decls, so this pass is a no-op and `matched_data_percent` stays
 at the 83 % floor.  As decomp lands typed externs in `include/`, those
 symbols' shadows drop and they begin scoring by byte-equality —
-`matched_data_percent` ratchets continuously toward 100 %.
+`matched_data_percent` rises toward 100 %.
 
 What this pass does NOT touch
 -----------------------------

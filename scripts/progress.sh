@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generate progress/report.json via objdiff-cli, then print a one-screen
 # headline summary suitable for commit messages or the session-end
-# ratchet harness.
+# retail gate check.
 #
 # Usage:
 #     scripts/progress.sh           # regenerate + print summary

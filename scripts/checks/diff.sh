@@ -32,7 +32,7 @@
 # about the CLI surface, not coverage.  If the first carve diffs
 # cleanly, the invocation shape is intact; iterating all 19 carves
 # would add wall time without proportional value (the bytes are
-# already in the `score` ratchet).
+# already in the `score` floor).
 #
 # Skip semantics (exit 77):
 #   - tools/objdiff-cli missing            (fresh clone, pre-toolchain)

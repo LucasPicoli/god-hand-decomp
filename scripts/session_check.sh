@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# session_check.sh — end-of-session ratchet harness.
+# session_check.sh: end-of-session retail gate.
 #
 # Run this before finishing up.  It fails loudly if the project's
 # invariants have regressed: splat round-trip, build succeeds, final
@@ -14,14 +14,14 @@
 #     scripts/session_check.sh rel-splat       # per-REL splat round-trip
 #     scripts/session_check.sh metadata        # bin/elf_metadata/ manifest sha256s
 #     scripts/session_check.sh build           # compile.py + ELF sha256
-#     scripts/session_check.sh rel             # per-REL build sha256 ratchet
+#     scripts/session_check.sh rel             # per-REL build sha256 check
 #     scripts/session_check.sh expected        # expected/build baseline ≡ retail
 #     scripts/session_check.sh expected_stale  # expected/build mirror not drifted from build/
 #     scripts/session_check.sh dual_compiler_regress  # per-section dual-compiler
 #     scripts/session_check.sh c_flags_necessary      # every per-TU flag key moves a byte
-#     scripts/session_check.sh score           # objdiff ratchet
+#     scripts/session_check.sh score           # objdiff score floor
 #     scripts/session_check.sh data_decls      # data .s sync with include/ extern decls
-#     scripts/session_check.sh forced_regs     # forced-register pin ratchet
+#     scripts/session_check.sh forced_regs     # forced-register pin check
 #     scripts/session_check.sh naming_debt     # carved func_XXXX count must not grow
 #     scripts/session_check.sh naming_sync     # carve name agrees across symbol_addrs + C TU
 #     scripts/session_check.sh tu_complete     # in-progress TU is complete
@@ -90,7 +90,7 @@ usage() {
     cat <<EOF
 Usage: scripts/session_check.sh [CHECK]
 
-Run end-of-session ratchet checks.  No argument runs the full suite:
+Run the end-of-session retail gate checks.  No argument runs the full suite:
 ${DEFAULT_CHECKS[*]}.
 
 CHECK may be any single sub-check name, or a comma-separated list
@@ -98,7 +98,7 @@ CHECK may be any single sub-check name, or a comma-separated list
 
 Each sub-check is also independently runnable as scripts/checks/<name>.sh.
 
-  scripts/session_check.sh --fix   repair the derived artifacts the ratchet
+  scripts/session_check.sh --fix   repair the derived artifacts the gate
                                    checks (reseed stale expected mirrors, regen
                                    report.json to its fixed point, regen the
                                    struct atlas), then re-run the gate to verify.
@@ -120,7 +120,7 @@ if [[ $# -eq 1 ]]; then
     case "$1" in
         -h|--help) usage; exit 0 ;;
         --fix)
-            # Repair the derived artifacts the ratchet checks (reseed stale
+            # Repair the derived artifacts the gate checks (reseed stale
             # expected mirrors, regen report.json to its fixed point, regen the
             # struct atlas) instead of just reporting the drift. Leaves the
             # regenerated report uncommitted for review; re-run the gate to verify.
@@ -198,7 +198,7 @@ printf "\nsession_check: %d passed, %d warned, %d skipped, %d failed in %ds\n" \
     "$PASSED" "$WARNED" "$SKIPPED" "$FAILED" "$TOTAL"
 
 if (( FAILED > 0 )); then
-    echo "session_check: RATCHET BROKEN — do not commit until resolved." >&2
+    echo "session_check: RETAIL GATE FAILED. Do not commit until resolved." >&2
     exit 1
 fi
 exit 0
