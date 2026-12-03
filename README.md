@@ -215,5 +215,18 @@ reverse-engineering project, and it is not affiliated with, authorized by, or
 endorsed by Capcom or Clover Studio. See [Legal](#legal) for what is and is not
 distributed here.
 
+### Third-party code
+
+Some units transcribe library code that retail links in. Those units are not
+the project's own work. Each one keeps its upstream copyright notice at the top
+of the file, and that notice sets its terms, not the MIT License.
+
+- newlib libc, from the stdio and stdlib directories: University of
+  California notices (1990).
+- newlib's `mprec.c`: David M. Gay's notice (AT&T, 1991).
+- fdlibm in newlib's libm: Sun Microsystems notice (1993).
+- libio from gcc 2.95: GNU General Public License with the libio linking
+  exception, plus the University of California notice for `iovfscanf.c`.
+
 By contributing, you agree that your contributions are licensed under the same
 MIT License.

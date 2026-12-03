@@ -224,6 +224,14 @@ guard.
    `#ifdef NON_MATCHING`, with `INCLUDE_ASM("nonmatching", name)` in the
    `#else`.
 
+   One exception: a unit that transcribes one named upstream file (newlib,
+   fdlibm, libio) keeps that file's gotos and labels, backward jumps
+   included. Every goto and label must exist upstream under the same name.
+   One comment at the top of the unit names the source file and release,
+   says the control flow is upstream's, and lists each difference from
+   upstream. The labels then need no comment of their own. Keep the
+   upstream copyright notice verbatim at the top of the unit.
+
 ---
 
 ## 6. Submitting work
