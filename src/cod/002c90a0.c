@@ -12,8 +12,10 @@ static __inline__ void cRecordIndex_grantInitial(cRecordIndex *self, int id)
     }
 }
 
-/* A helper, not the flag test at its two calls: that is 18 words off. */
-static __inline__ int cRecordIndex_isBought(cRecordIndex *self, int id)
+/* 1 when record id isn't owned from the start (flags bit 0 clear). List mode 1,
+ * which the buy step rebuilds after func_002C9BB0 (0x16B72C), keeps only these.
+ * A helper, not the flag test at its two calls: that is 18 words off. */
+static __inline__ int cRecordIndex_isForSale(cRecordIndex *self, int id)
 {
     return (self->table[id].u.flagByte & 1) == 0;
 }
@@ -43,7 +45,7 @@ void func_002C90A0(cRecordIndex *self, unsigned char mode)
             cRecordIndex_grantInitial(self, i);
             if (func_002C97C8(self, i))
                 break;
-            if (!cRecordIndex_isBought(self, i))
+            if (!cRecordIndex_isForSale(self, i))
                 break;
             if (cCoreSave_ckClearStage(&D_00569B70, self->table[i].stage) || cCoreSave_getClearNum(&D_00569B70)
                 || self->table[i].stage == 0) {
@@ -57,7 +59,7 @@ void func_002C90A0(cRecordIndex *self, unsigned char mode)
             cRecordIndex_grantInitial(self, i);
             if (func_002C97C8(self, i))
                 break;
-            if (!cRecordIndex_isBought(self, i) && cCoreSave_getSkill(&D_00569B70, i) != -1)
+            if (!cRecordIndex_isForSale(self, i) && cCoreSave_getSkill(&D_00569B70, i) != -1)
                 break;
             if (cCoreSave_getSkill(&D_00569B70, i) == 1 || cCoreSave_getSkill(&D_00569B70, i) == 0)
                 self->index[num++] = i;
