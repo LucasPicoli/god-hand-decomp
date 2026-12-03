@@ -417,6 +417,8 @@ int func_00262AA8(cEm00 *self);
 int func_0026F120(cEm00 *self);
 /* Picks the next action once the enemy's motion ends. */
 void func_00270C78(cEm00 *self);
+/* Writes the point self's hit effects start from to *pos. */
+void func_00271518(cEm00 *self, cVec *pos);
 /* Empty in retail; self is not read. */
 void func_00273630(cEm00 *self);
 /* Sets bit 1 of emFlags2 once and drops the enemy's item. */
