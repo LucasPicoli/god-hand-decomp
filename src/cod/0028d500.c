@@ -6,14 +6,14 @@
 
 
 /* Weapon-effect parameter loader, same shape as SetOrientByType_26AF20: a type (a2) picks six or fewer
- * floats, a count and zeroed slots in a 7 word stack vector, then cOmWeapon_setParent runs. No-op when a1 is 0.
+ * floats, a count and zeroed slots in a 7 word stack vector, then cOmWeapon_setParent runs. No-op when weapon is 0.
  * The floats are block-local per case, which is what gives retail's $f0 to $f5 order. */
 __attribute__((section(".text.cOmWeapon_loadEffectParamsByType")))
-void cOmWeapon_loadEffectParamsByType(void *a0, int a1, unsigned int a2) {
+void cOmWeapon_loadEffectParamsByType(void *a0, cOmWeapon *weapon, unsigned int a2) {
     void *a3 = a0;
     cVec buf[2];   /* sp[0..0x1F] */
     int count;
-    if (a1 == 0) {
+    if (weapon == 0) {
         return;
     }
     VU0_SQC2_VF0(buf, 0x0);
@@ -148,5 +148,5 @@ void cOmWeapon_loadEffectParamsByType(void *a0, int a1, unsigned int a2) {
             break;
         }
     }
-    cOmWeapon_setParent((cOmWeapon *)a1, a3, count, &buf[0], &buf[1]);
+    cOmWeapon_setParent(weapon, a3, count, &buf[0], &buf[1]);
 }

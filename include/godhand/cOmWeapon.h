@@ -93,7 +93,8 @@ int Obj1D00_GetField_665(cOmWeapon *self);
 void func_001CFD60(cOmWeapon *self, int target);
 /* Hand weapon a1 to parent a0 with the hold offsets of type a2 (two loaders with the same table). */
 void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
-void cOmWeapon_loadEffectParamsByType(void *a0, int a1, unsigned int a2);
+/* Attach weapon to parent a0 with the part and hold offsets type a2 picks; nothing when weapon is 0. */
+void cOmWeapon_loadEffectParamsByType(void *a0, cOmWeapon *weapon, unsigned int a2);
 /* Hand weapon to self's right or left hand with self's kind's grip. */
 void cOmBase_attachWeaponGrip(cOmBase *self, void *weapon, int left);
 
