@@ -10,9 +10,6 @@ extern unsigned short D_00747A50;
 extern char D_005FEA60[];
 extern int FindEntityAtPosition_2C2638(void *mgr, cVec *pos, cVec *center, float *extent);
 
-#define EM_NO_WEAPON_HOLDER  0x211      /* emNo of the enemy that holds the weapons */
-#define EM_WEAPON_NUM        8
-
 /* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
 typedef struct EmWeaponHolder {
     char unk000[0x564];
@@ -20,8 +17,6 @@ typedef struct EmWeaponHolder {
     char unk568[0x1A8];
     void *weapon[EM_WEAPON_NUM];        /* 0x710 weapon handles, 0 = empty slot */
 } EmWeaponHolder;
-
-
 
 /* Enemy 0x211: drop up to `count` of its held weapons, in slot order, and forget their handles. */
 __attribute__((section(".text.EmWeaponHolder_dropWeapons")))
@@ -112,13 +107,8 @@ enum PartKind {
 
 extern int PartHolder_markIfSequence(PartHolder *self);
 
-
 extern int SlotObj_markIfBothKinds(PartHolder *self);
 extern int PartHolder_markIfFound(PartHolder *self);
-
-
-
-
 
 /* Classify the holder: the first test that accepts it names its kind;
  * PART_KIND_NONE when none does. Each test marks the holder as a side effect. */
@@ -148,11 +138,6 @@ int PartHolder_classify(PartHolder *self)
 
 #define EM_MODE_ROOM_HIT  0x700         /* D_00747A50 value this probe runs in */
 #define EM_PHASE_HIT_AIM  0x37
-
-
-
-
-
 
 /* In room mode 0x700, look for a hit unit at the enemy's position unless
  * the lock byte is set; when found, aim at its centre (unk580) and extent
@@ -199,7 +184,6 @@ typedef struct ScriptRun {
 #define STEP_DONE     2
 
 extern void *D_003C23A4;                /* script manager */
-
 
 extern void func_002B4768(ScriptRun *run, int *time, ScriptCmd **cmd);
 

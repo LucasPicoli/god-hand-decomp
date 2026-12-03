@@ -18,7 +18,6 @@ typedef struct EmPlace {
 } EmPlace;
 
 extern int func_00279F68(char *a0);
-extern int func_0028EBF0(void *self, void *src, int arg);
 extern void cModel_calcParts(cModel *self);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(cModel *self);
@@ -38,7 +37,7 @@ int func_00279D88(cEm00 *self)
     place.pos.z = 0.0f;
     place.rot = 0.0f;
     if (func_00279F68((char *)self) != 0) {
-        func_0028EBF0(self, &place, 0);
+        func_0028EBF0((cGameObj *)self, (struct SET_EM_DATA *)&place, 0);
         self->target = 0;
         self->watchArg = 0;
         cModel_calcParts(self);

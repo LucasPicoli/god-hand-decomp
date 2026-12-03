@@ -85,6 +85,8 @@ void Obj1D00_SetState_7_1A_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_A(cOmBase *self);
 void Obj1D00_SetState_7_16(cOmBase *self);
 int Obj1D00_GetField_665(cOmWeapon *self);
+/* Throw a weapon at target with a random arc and spin and enter state 0xC. */
+void func_001CFD60(cOmWeapon *self, int target);
 /* Hand weapon a1 to parent a0 with the hold offsets of type a2 (two loaders with the same table). */
 void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
 void cOmWeapon_loadEffectParamsByType(void *a0, int a1, unsigned int a2);

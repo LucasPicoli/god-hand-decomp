@@ -7,7 +7,6 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 
-#define ACTOR_PLAYER     0x100      /* actorId of the player */
 #define ACTOR_PARTNER    0x101      /* actorId of the object this function moves */
 #define PARTNER_F_HOVER  0x400      /* flags: the hover offset below is valid */
 #define SEQ_F_HOVER      0x800      /* player seqFlags bit that asks for the hover */

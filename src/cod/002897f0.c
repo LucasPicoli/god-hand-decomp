@@ -7,7 +7,6 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 
-extern void func_0028EBF0(cEma2 *self, SET_EM_DATA *data, void *arg);
 extern int func_0028AC58(cEma2 *self);
 extern cModelNode *cModel_getMeshPtr_14B730(void *model, char *name);
 
@@ -66,7 +65,7 @@ int func_002897F0(cEma2 *self, SET_EM_DATA *data, void *arg)
     if (func_0028AC58(self) == 0) {
         return 0;
     }
-    func_0028EBF0(self, data, arg);
+    func_0028EBF0(&self->base, data, arg);
     {
         float one_one = 1.1f;
         self->unk616 = 1;

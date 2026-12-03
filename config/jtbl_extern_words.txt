@@ -14,6 +14,7 @@
 # own emitted .gcc_except_table, added when the iostream cluster lands.)
 asm/data/cod/31B580.rodata.s 00296584
 asm/data/cod/31B580.rodata.s 0026AF5C
+asm/data/cod/31B580.rodata.s 0026B714
 asm/data/cod/31B580.rodata.s 00293794
 asm/data/cod/31B580.rodata.s 0012C388
 asm/data/cod/31B580.rodata.s 0026EE98
@@ -153,6 +154,7 @@ asm/data/cod/31B580.rodata.s 0027FEEC
 asm/data/cod/31B580.rodata.s 0028222C
 asm/data/cod/31B580.rodata.s 00282A54
 asm/data/cod/31B580.rodata.s 00282C08
+asm/data/cod/31B580.rodata.s 00285D08
 asm/data/cod/31B580.rodata.s 00296888
 asm/data/cod/31B580.rodata.s 0028D030
 asm/data/cod/31B580.rodata.s 00100F9C
@@ -234,6 +236,7 @@ asm/data/cod/31B580.rodata.s 002082EC
 asm/data/cod/31B580.rodata.s 002467C4
 asm/data/cod/31B580.rodata.s 002468B0
 asm/data/cod/31B580.rodata.s 00270A74
+asm/data/cod/31B580.rodata.s 00270E84
 asm/data/cod/31B580.rodata.s 00255954
 asm/data/cod/31B580.rodata.s 00255D50
 asm/data/cod/31B580.rodata.s 00259B14
@@ -312,6 +315,7 @@ asm/data/cod/31B580.rodata.s 00112DF8
 asm/data/cod/31B580.rodata.s 001FA33C
 asm/data/cod/31B580.rodata.s 001FA3D8
 asm/data/cod/31B580.rodata.s 00260954
+asm/data/cod/31B580.rodata.s 002683B0
 asm/data/cod/31B580.rodata.s 002FA51C
 asm/data/cod/31B580.rodata.s 00163170
 asm/data/cod/31B580.rodata.s 003002E8
@@ -475,6 +479,7 @@ asm/data/cod/31B580.rodata.s 00117C54
 asm/data/cod/31B580.rodata.s 00117D34
 asm/data/cod/31B580.rodata.s 0028C444
 asm/data/cod/31B580.rodata.s 0028C6D4
+asm/data/cod/31B580.rodata.s 0028CBE0
 asm/data/cod/31B580.rodata.s 002F1FF8
 asm/data/cod/31B580.rodata.s 0027326C
 asm/data/cod/31B580.rodata.s 002732A0

@@ -15,7 +15,6 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
-extern void func_00260438(void *a0);
 extern unsigned short D_00747A50;
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
@@ -200,7 +199,7 @@ void func_00246088(void *a0)
             }
         }
         if (flag != 0) {
-            func_00260438(p);
+            func_00260438((cEm00 *)p);
         }
         v = p->pack;
         s0v = *(int *)(v + 0xBCC) + (int)v;

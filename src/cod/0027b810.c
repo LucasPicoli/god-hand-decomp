@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_0028EBF0(char *a0, void *a1, int a2);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
@@ -38,27 +37,6 @@ extern char D_005864E0[];
 #include "godhand/cOmWeapon.h"
 #include "godhand/cGameObj.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 struct sph { int a; float b; int c; float d; };
 
 __attribute__((section(".text.func_0027B810")))
@@ -81,7 +59,7 @@ int func_0027B810(char *a0)
     if (func_0027D150(s1) == 0) {
         return 0;
     }
-    func_0028EBF0(s1, buf, 0);
+    func_0028EBF0(s1, (struct SET_EM_DATA *)buf, 0);
     v0 = *(int *)((char *)s1 + 0x304);
     s1->mode = 0;
     s1->phase = 0;
