@@ -3133,6 +3133,9 @@
 !include/godhand/Slot2.h
 !include/godhand/cModel.h
 !include/godhand/cEmSetParam.h
+!include/godhand/cObj30E0.h
+!include/godhand/cMotCamera.h
+!include/godhand/SndSeParam.h
 !include/godhand/cPlObj14C0.h
 !include/godhand/cObj20E0.h
 !include/godhand/ActorMove.h
