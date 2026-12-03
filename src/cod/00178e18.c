@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmHitVolumeSetup.h"
+#include "godhand/newlibStdio.h"
 
 /*
  * Copyright (c) 1990 The Regents of the University of California.

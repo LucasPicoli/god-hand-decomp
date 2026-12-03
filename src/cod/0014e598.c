@@ -3,6 +3,8 @@
 #include "godhand/cObjBase.h"
 #include "godhand/objFactory.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/newlibStdlib.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -22,7 +24,6 @@ extern void func_001BFAC8(void *);
 extern int D_00422B48;
 extern int D_00423C70;
 extern int D_00425AC0;
-extern int D_003FA62C;
 
 __attribute__((section(".text.Tramp_flush__7ostream_3892C0")))
 void Tramp_flush__7ostream_3892C0(void *a0) {
@@ -120,13 +121,13 @@ void *func_003184E0(void *a0){
 }
 
 __attribute__((section(".text.func_003A9228")))
-int func_003A9228(int a0, int a1, int a2) {
-    return func_003A9018(D_003FA62C, a0, a1, a2);
+unsigned long func_003A9228(const char *nptr, char **endptr, int base) {
+    return func_003A9018(_REENT, nptr, endptr, base);
 }
 
 __attribute__((section(".text.func_003AD0C0")))
-int func_003AD0C0(int a0, int a1, int a2) {
-    return _strtol_r(D_003FA62C, a0, a1, a2);
+long func_003AD0C0(const char *nptr, char **endptr, int base) {
+    return _strtol_r(_REENT, nptr, endptr, base);
 }
 
 __attribute__((section(".text.UnlinkAlarm")))

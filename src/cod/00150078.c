@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/newlibStdlib.h"
 
 extern int read__7istreamPci(void);
 extern void get__7istreamRc(void);
@@ -236,11 +237,9 @@ int func_003A6A88(int a0, int a1, int a2, int a3) {
     return fflush(a0, a1, a2, a3);
 }
 
-int func_003A8FE0(int a0, int a1);
-
 __attribute__((section(".text.func_003A7C28")))
-int func_003A7C28(int a0) {
-    return func_003A8FE0(a0, 0);
+double func_003A7C28(const char *s) {
+    return func_003A8FE0(s, 0);
 }
 
 int _sceSifLoadModuleBuffer(int a0, int a1, int a2, void *a3);
