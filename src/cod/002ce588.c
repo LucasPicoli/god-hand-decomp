@@ -5,8 +5,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 
-struct HitHost;
-extern int cSndSeVoice_ckHitSet(struct HitHost *self, float *pos);
 extern unsigned int D_00747A84;         /* system state word */
 extern int func_00308DA8(void *ignore, cVec *from, cVec *to);
 
@@ -37,7 +35,7 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
         }
     }
     if ((v->stateFlags & 1) && !(D_00747A84 & 0x8000000)) {
-        if (cSndSeVoice_ckHitSet((struct HitHost *)sndSys(), v->pos) == 1) {
+        if (cSndSeVoice_ckHitSet(sndSys(), v->pos) == 1) {
             e->unk0C |= 1;
             if (e->unk28 != 0xFFFF) {
                 e->unk28++;

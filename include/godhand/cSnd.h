@@ -139,9 +139,10 @@ typedef struct cSnd {
     float unk0C[3];             /* 0x0C sub volumes, set by func_002C9E78 */
     cSndBgmNode *bgmHead;       /* 0x18 first BGM node */
     cSndSeVoice *voiceHead;     /* 0x1C first playing voice */
-    char unk20[4];
+    struct HitSet *hitSet;      /* 0x20 shapes cSndSeVoice_ckHitSet tests a point against (HitNode.h) */
     struct cBgmHit *hit;        /* 0x24 BGM hit table */
-    char unk28[0xC];
+    int unk28;                  /* 0x28 cleared by func_002CB070 */
+    char unk2C[8];
     cSndSeVoice *voicePool;     /* 0x34 CSND_VOICE_NUM voices */
     cSndBgmNode *bgmPool;       /* 0x38 CSND_BGM_NODE_NUM nodes */
     cSndSeEntry *seEntry;       /* 0x3C sound-effect slot table */
@@ -224,6 +225,14 @@ void func_002CA690(cSnd *self);
 void cSnd_SetBgmState(cSnd *self, int state);
 /* Start BGM request reqNo: reuse its live node or claim a free one, then fade the rest. */
 void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3);
+/* Hit test of pos against the shapes of hitSet: 0 when there is no set (or it
+ * has the wrong version, which drops it). Otherwise it walks the shapes from
+ * node[num - 1] down to node[0], and the first live one that contains the
+ * point decides (1 when its result word is set); with none, the set's default
+ * answer. */
+int cSndSeVoice_ckHitSet(cSnd *self, float *pos);
+/* Clear hit (0x24), hitSet (0x20) and the word at 0x28, in that order. */
+void func_002CB070(cSnd *self);
 
 /* The game's one sound manager. */
 extern cSnd D_005FEE00;

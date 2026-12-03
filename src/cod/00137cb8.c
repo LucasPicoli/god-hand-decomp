@@ -2,6 +2,7 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
+#include "godhand/HitNode.h"
 #include "godhand/Slot2.h"
 #include "godhand/pathRec.h"
 #include "godhand/vu0.h"
@@ -268,40 +269,12 @@ void Slot2_blinkMarkSet(Slot2 *self)
     }
 }
 
-/* Hit test of a point against the shapes of the object's hit set: 0 when there is no set (or it has the wrong version, which drops it), else the first live shape that contains the point decides (1 when its 0x2C word is set), else the set's default answer. */
-#define HITSET_VERSION  1.1f
-#define HITSET_OFFSET_NODE  0x20        /* first shape; the last one is node[num - 1] */
-
-typedef struct HitNode {
-    char unk00[0x28];
-    unsigned char unk28;
-    unsigned char flags;                /* 0x29 */
-    char unk2A[2];
-    int result;                         /* 0x2C answer when the point is inside */
-    char unk30[4];
-    int disabled;                       /* 0x34 nonzero: skip this shape */
-} HitNode;                              /* 0x38 */
-
-typedef struct HitSet {
-    char unk00[4];
-    float version;                      /* 0x04 */
-    unsigned char num;                  /* 0x08 shapes */
-    signed char deflt;                  /* 0x09 default answer */
-    char unk0A[0x16];
-    HitNode node[1];                    /* 0x20 */
-} HitSet;
-
-typedef struct HitHost {
-    char unk00[0x20];
-    HitSet *set;                        /* 0x20 */
-} HitHost;
-
-
+/* Hit test of pos against the shapes of the sound manager's hitSet: 0 when there is no set (or it has the wrong version, which drops it). Otherwise it walks the shapes from node[num - 1] down, and the first live one that contains the point decides (1 when its result word is set); with none, the set's default answer. */
 __attribute__((section(".text.cSndSeVoice_ckHitSet")))
-int cSndSeVoice_ckHitSet(HitHost *self, float *pos)
+int cSndSeVoice_ckHitSet(cSnd *self, float *pos)
 {
     float vec[4];
-    HitSet *set = self->set;
+    HitSet *set = self->hitSet;
     HitNode *node;
     char *end;
     int dflt;
@@ -310,7 +283,7 @@ int cSndSeVoice_ckHitSet(HitHost *self, float *pos)
     if (set == 0)
         return 0;
     if (set->version != HITSET_VERSION) {
-        self->set = 0;
+        self->hitSet = 0;
         return 0;
     }
     dflt = set->deflt != 0;
@@ -326,12 +299,12 @@ int cSndSeVoice_ckHitSet(HitHost *self, float *pos)
     if (i < set->num) {
         do {
             if (node->disabled == 0) {
-                if (HitNode_dispatchByKind(node, vec, 1) != 0)
+                if (HitNode_dispatchByKind(node, vec, HITNODE_MODE_LIVE) != 0)
                     return node->result != 0;
             }
             i++;
             node--;
-        } while (i < self->set->num);
+        } while (i < self->hitSet->num);
     }
     return dflt;
 }

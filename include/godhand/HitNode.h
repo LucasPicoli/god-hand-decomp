@@ -1,6 +1,6 @@
 /* include/godhand/HitNode.h - one shape of a hit set.
  *
- * A hit set (src/cod/00137cb8.c) holds an array of 0x38-byte nodes from
+ * A hit set (HitSet, below) holds an array of 0x38-byte nodes from
  * HITSET_OFFSET_NODE on. HitNode_dispatchByKind picks the point test by the
  * kind bits of flags: kind 0 is a prism over a quad on the XZ plane
  * (HitNode_containsQuadPoint), kinds 2 and 4 are tested by func_002C0C28 and
@@ -32,6 +32,27 @@ typedef struct HitNode {
 
 typedef char HitNodeCorner_size_check[sizeof(HitNodeCorner) == 0x8 ? 1 : -1];
 typedef char HitNode_size_check[sizeof(HitNode) == 0x38 ? 1 : -1];
+
+#define HITSET_VERSION      1.1f        /* HitSet.version a set must carry */
+#define HITSET_OFFSET_NODE  0x20        /* first shape; the last one is node[num - 1] */
+
+/* A hit set: a header and num shapes (cSnd.hitSet, cSndSeVoice_ckHitSet). */
+typedef struct HitSet {
+    char unk00[4];
+    float version;                      /* 0x04 HITSET_VERSION */
+    unsigned char num;                  /* 0x08 shapes */
+    signed char deflt;                  /* 0x09 default answer */
+    char unk0A[0x16];
+    HitNode node[1];                    /* 0x20 */
+} HitSet;
+
+typedef char HitSet_node_check[(int)&((HitSet *)0)->node == HITSET_OFFSET_NODE ? 1 : -1];
+
+#define HITNODE_MODE_LIVE   1           /* HitNode_dispatchByKind mode: test only a node with HITNODE_ACTIVE set */
+
+/* Run the point test for node's kind (flags bits 1-2: 0, 2 or 4) on arg; in
+ * mode HITNODE_MODE_LIVE a node without HITNODE_ACTIVE answers 0. */
+int HitNode_dispatchByKind(HitNode *node, void *arg, int mode);
 
 /* Kind 2: 1 when pt lies in the node's height band and within its XZ
  * cylinder (centre corner[0], radius corner[1].x), else 0. */
