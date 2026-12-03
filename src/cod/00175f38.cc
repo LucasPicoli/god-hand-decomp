@@ -17,9 +17,6 @@ extern "C" {
 
 extern void MtxMultiply(void *dst, void *a, void *b);
 
-/* const: a .rodata table; SN keeps its byte pairs out of reload paths (non-const: 57 words off). */
-extern const cOmPartGroup D_00421290[];
-
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_001769E0(void *a0, int a1);
 extern void func_00176A50(char *p, unsigned int layer, int idx);

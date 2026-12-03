@@ -7,16 +7,11 @@ extern "C" {
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/cGrid.h"
 
-/* The six face records func_0012EAD8 copies into the box (u.box.face[0..5]). */
-typedef struct cOm5aBoxFaces {
-    cVec v[6];
-} cOm5aBoxFaces;
-
 /* Read here as bytes ([1] picks the hit-point factor); other files declare
  * it as unsigned short. */
 extern unsigned char D_00747A50[];
 extern char D_005CAE50[];
-extern cOm5aBoxFaces D_00427DC0;
+extern cCollBoxFaces D_00427DC0;
 
 /* Sets all four components of v. */
 static __inline__ void om5a_vec(cVec *v, float x, float y, float z, float w)
@@ -93,7 +88,7 @@ int func_001ABE80(cOm5a *self)
     {
         cVec half;
         cVec zero;
-        cOm5aBoxFaces faces;
+        cCollBoxFaces faces;
 
         om5a_vec(&center, size.x, size.y, size.z, 1.0f);
         VU0_VADDX_XYZ_MEM(&center, 0, 0.1f);
@@ -102,7 +97,7 @@ int func_001ABE80(cOm5a *self)
         faces = D_00427DC0;
         mtx = self->base.mtx;
         func_0012EAD8(D_005CAE50, self, mtx, &half, &zero, &center,
-                      &faces.v[0], &faces.v[1], &faces.v[2], &faces.v[3], &faces.v[4], &faces.v[5]);
+                      &faces.face[0], &faces.face[1], &faces.face[2], &faces.face[3], &faces.face[4], &faces.face[5]);
     }
     self->base.flags2 |= 0x188;
     func_001ADA70(self, 3.1f);

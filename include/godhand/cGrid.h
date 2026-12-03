@@ -34,6 +34,12 @@ typedef struct cCollFace {
 
 typedef char cCollFace_size_check[(sizeof(cCollFace) == 0x10) ? 1 : -1];
 
+/* The six faces func_0012EAD8 copies into a box body (face[0..5] at 0xB0);
+ * the box objects' setups copy them from a 0x60-byte table first. */
+typedef struct cCollBoxFaces {
+    cCollFace face[6];
+} cCollBoxFaces;
+
 /* A collision body in the grid's list. The ELF's type names call the base
  * cCollisionScrollSolid, with cCollisionScrollBoard and cCollisionScrollBox
  * derived from it. Retail allocates a board with 0x100 bytes

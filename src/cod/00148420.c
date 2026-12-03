@@ -136,14 +136,7 @@ typedef struct cOmBoxObj {
     unsigned char unk771;               /* 0x771 */
 } cOmBoxObj;
 
-/* The six face records func_0012EAD8 copies into the box. */
-typedef struct cOmBoxFaces {
-    cVec v[6];
-} cOmBoxFaces;
-
-
-
-extern cOmBoxFaces D_00422630;
+extern cCollBoxFaces D_00422630;
 
 static __inline__ void ombox_vec(cVec *v, float x, float y, float z, float w)
 {
@@ -164,7 +157,7 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     cVec half;
     cOmBoxObj *owner;
     cVec zero;
-    cOmBoxFaces faces;
+    cCollBoxFaces faces;
     float *mtx;
     /* Steering found by the permuter: a copy of self, a second pointer for
      * the mtx read and one store through (*&box). The plain spelling builds
@@ -192,7 +185,7 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     faces = D_00422630;
     mtx = owner->base.mtx;
     func_0012EAD8(D_005CAE50, box, mtx, &half, &zero, &center,
-                  &faces.v[0], &faces.v[1], &faces.v[2], &faces.v[3], &faces.v[4], &faces.v[5]);
+                  &faces.face[0], &faces.face[1], &faces.face[2], &faces.face[3], &faces.face[4], &faces.face[5]);
     box->base.flags2 |= 0x188;
     box->base.scrFlags |= 0x10;
     box->unk770 = 0;
