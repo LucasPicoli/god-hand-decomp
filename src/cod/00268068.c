@@ -9,7 +9,7 @@ extern int irand(void);
 /* Picks a reaction for an alerted enemy. Enemy 0x26A returns 0 at once, and
  * so does, unless forced, an enemy with unk760 below 75 degrees, and any enemy
  * without emFlags 0x200000 or without emFlags2 0x8000000. Below level 5, with
- * unk760 over 75 degrees, phase 8 may start (setting emFlags2 bit 1): on a coin
+ * unk760 over 75 degrees, phase 8 may start (setting emFlags2 bit 0x1): on a coin
  * flip, or for enemy 0x264 when playerDist is over 49; enemy 0x265 returns 0
  * while emFlags2 bit 0x20000000 is set, and 0x220..0x222 return 0 on a coin
  * flip. With counterReady 2 or 3 and playerDist under 6.25 a counter attack

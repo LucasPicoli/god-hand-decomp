@@ -19,7 +19,9 @@ static __inline__ int cRecordIndex_isBought(cRecordIndex *self, int id)
 }
 
 /* Rebuild the index of the skills list mode `mode` (0 to 16) shows and set limit to their count; modes 3 and 4
- * also copy the combos from and back to the save record. With no table loaded it only clears the index. */
+ * also copy the combos from and back to the save record. With no table loaded it only clears the index.
+ * Mode 3 also gives level 2 to each record with no level whose stage is cleared (or that has no stage,
+ * or any clear); mode 4 builds no index and resets every level-2 record to -1. */
 __attribute__((section(".text.func_002C90A0")))
 void func_002C90A0(cRecordIndex *self, unsigned char mode)
 {

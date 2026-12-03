@@ -59,8 +59,8 @@ void *func_001C8F30(void)
 }
 
 extern int D_007479F4;           /* address of the default id table */
-/* Address of entry idx in the data table of a slot. Falls back to the default table's
-   first entry when the slot is 0x21, idx is 0, or the table is missing or too short;
+/* Address of entry idx in the tex table of a slot. Falls back to entry 2 of the
+   default table when the slot is 0x21, idx is 0, or the table is missing or too short;
    0 when the entry is empty. */
 __attribute__((section(".text.cIDManager_getTexAddr")))
 void *cIDManager_getTexAddr(cIDManager *self, int slot, unsigned int idx)

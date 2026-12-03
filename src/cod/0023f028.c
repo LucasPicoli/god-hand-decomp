@@ -32,7 +32,9 @@ static inline void Em_leaveGuard(cEm00 *self)
  * when the raise motion ends with no cEma2 within 4, the enemy goes to phase 3
  * and the function returns. While stepArg is 0 the
  * guard drops when, on the enemy's frame of 8, the player is closer than 8
- * (playerDist under 64) and unk510 is under 8; when the player is closer than 3
+ * (playerDist under 64) and unk510 is under 8 (on that frame with playerDist
+ * under 64 it also clears CEM00_FLAG2_STORED_WAIT, turns toward the player with
+ * func_002A74E0 and sets the bit again when func_002A7CA0 returns nonzero); when the player is closer than 3
  * (playerDist under 9); or, on that frame, when an active enemy is within 4 or
  * another enemy within 3. It also drops while the enemy slides (slideTime above
  * 0) or unk16EC is positive. A dropped guard goes to step 2 (the lowering

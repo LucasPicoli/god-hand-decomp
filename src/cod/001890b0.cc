@@ -100,7 +100,7 @@ int func_001890B0(cOmBreakTwo *self)
     {
         cVec base;
 
-        /* The count read once: re-read in the loop test it is 20 words off. */
+        /* The count read once: re-read in the loop test it is 15 words off. */
         n = D_004236C0[5].num;
         VU0_SQC2_VF0_MEM(&base, 0);
         ForwardVec3At30_147C60(&base, childAtRange(&self->base, D_004236C0[2].first, 0)->mtxLocal);

@@ -230,8 +230,7 @@ extern cSnd D_005FEE00;
 extern cSndKindEnt D_003C3120; /* fallback entry, just before the table */
 
 /* The sound system object. A helper, not &D_005FEE00 at each use: the plain
- * spelling is 13 words off in cSndSeVoice_Play,
- * 3 in func_002CEA00 and 6 in
+ * spelling is 11 words off in cSndSeVoice_Play, 3 in func_002CEA00 and 6 in
  * cSnd_CalcListenerPanDist. */
 static __inline__ cSnd *sndSys(void)
 {

@@ -17,8 +17,8 @@ typedef struct cOl40 {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x600 - 0x5E0];
     struct cDamageTake *take[7];        /* 0x600 one per part */
-    short partHpMax[7];                 /* 0x61C from D_00422F70 */
-    short partHp[7];                    /* 0x62A from D_00422F70 */
+    short partHp[7];                    /* 0x61C current, from D_00422F70 */
+    short partHpMax[7];                 /* 0x62A maximum, from D_00422F70 */
     char unk638[0x654 - 0x638];
     unsigned char unk654[7];            /* 0x654 cleared by func_00183980 */
     unsigned char unk65B[7];            /* 0x65B cleared by func_00183980 */

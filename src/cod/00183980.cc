@@ -46,8 +46,8 @@ static __inline__ void setVital(cOmBase *b, int n)
 static __inline__ void setPartHp(cOl40 *self, unsigned int idx, short hp)
 {
     if (idx < 7) {
-        self->partHp[idx] = hp;
         self->partHpMax[idx] = hp;
+        self->partHp[idx] = hp;
     }
 }
 

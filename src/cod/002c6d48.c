@@ -2,6 +2,8 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cScrSpriteDraw.h"
 
+/* Draw sprite-sheet cell `cell` of texture `no` (pair `slot`, falling back to pair 1
+ * entry 0x1C) centred at (x, y). */
 __attribute__((section(".text.func_002C6D48")))
 void func_002C6D48(cScrSpriteDraw *draw, int cell, unsigned int color, short no, float x, float y, float w, float h, int slot) {
     unsigned int tex;

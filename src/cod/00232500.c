@@ -28,7 +28,7 @@ extern int irand(void);
  * up, when func_0026F1D8 is 0, seqFlags bit 0x10 is set and unk1864 is 0,
  * func_00262AA8 may switch to another action, and the function returns if it
  * does; enemy 0x264 starts its hit volume once, on seqFlags bit 1; and while
- * timerC is set CEM00_FLAG2_ATTACKING is cleared. */
+ * timerC is set (elsewhere) CEM00_FLAG2_ATTACKING is cleared. */
 __attribute__((section(".text.func_00232500")))
 void func_00232500(cEm00 *self)
 {
@@ -157,6 +157,7 @@ void func_00232500(cEm00 *self)
             recB = EM_RES_REC(EM_RES(self), 0x15E0);
             /* stored twice, as retail does: without this store 20 words off, without the one below 23 */
             self->timerA = 0xF;
+            /* fx4 is an int on main; it holds a cOmBase here */
             if (self->fx4 != 0 && Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08((cOmBase *)self->fx4) == 0) {
                 StoreMotionParamsBoth_2609A8(self, 0x14, 0, 0x37, -1, 0);
                 recA = EM_RES_REC(EM_RES(self), 0x1E70);
@@ -261,6 +262,7 @@ void func_00232500(cEm00 *self)
             self->timer2 = 32.0f;
             self->timerA = 0x14;
             if (self->subA != 0) {
+                /* subA is an int on main; it holds a cEm00 here */
                 func_0027DD10((cEm00 *)self->subA, 60.0f);
             }
             break;
@@ -274,7 +276,7 @@ void func_00232500(cEm00 *self)
             break;
         case 0x221:
             StoreMotionParamsBoth_2609A8(self, 0x32, 0, 0x3E, 0, 0xF0);
-            if (self->emFlags & 0x10000000) {
+            if (self->emFlags & 0x10000000) { /* raw bit: stays a number until a reader shows its meaning */
                 self->unk17C3 = 1;
             } else {
                 self->unk17C3 = 0;
@@ -386,11 +388,11 @@ void func_00232500(cEm00 *self)
     }
     if (self->emNo == 0x208 && self->fx4 != 0
         && Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08((cOmBase *)self->fx4) == 0) {
-        self->emFlags |= 0x80000000;
+        self->emFlags |= 0x80000000; /* raw bit: stays a number until a reader shows its meaning */
     }
     func_00260B30(self);
     if (cCoreSave_getGameLevel(&D_00569B70) >= 3 && func_0026F1D8(self) == 0
-        && (self->seqFlags & 0x10) && self->unk1864 == 0 && func_00262AA8(self) != 0) {
+        && (self->seqFlags & 0x10) /* raw bit, unnamed */ && self->unk1864 == 0 && func_00262AA8(self) != 0) {
         return;
     }
     if (self->emNo == 0x264 && (self->seqFlags & GAMEOBJ_MOTION_END) && self->unk5F8 != 0) {

@@ -29,7 +29,9 @@ extern int func_001AE700(void *a0);
  * new stepArg from func_001AE700 when unk9A0 is set), and otherwise the last
  * motion starts (4). The damage units are on from the middle or last motion;
  * 4 turns them off after 61 frames or when the motion ends, then sets timer
- * to 60 and goes back to mode 0. */
+ * to 60 and goes back to mode 0. Step 1 also flashes the attack volume at
+ * power 40 while seqFlags bit 0 is set, and the repeat path sets
+ * OPENCLOSE_NO_CHANCE and clears OPENCLOSE_OPENING. */
 __attribute__((section(".text.func_001AB168")))
 void func_001AB168(cOmOpenClose *self)
 {

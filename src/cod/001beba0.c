@@ -42,10 +42,13 @@ static __inline__ unsigned char cOmea_tick(int *timer)
  * of D_00747A28 is clear), else entry 8; on 5..9 entry 8, 4 or 5. Items below 0x900 drop at
  * once; an owned reel or skill drops item 0x3D7 instead; a new one is shown
  * over the box, granted after 30 frames and released 120 frames later.
+ * Prize 0x3E9 is raised 0.3, scaled 2x, swollen through cOme9_setSwell and
+ * waits 90 frames instead of 60.
  * Ends in mode 3. */
 __attribute__((section(".text.func_001BEBA0")))
 void func_001BEBA0(cOmea *self)
 {
+    /* retail's dead count store at sp+0, as in 001b4528.c */
     int frame[3];
     int table[9];
 
@@ -115,8 +118,8 @@ void func_001BEBA0(cOmea *self)
                 item->rot.y = self->base.rot.y;
                 vec3_set(&item->scale.x, 2.0f, 2.0f, 2.0f);
                 /* (int): main defines cOme9_setSwell on an int (0013c618.c);
-             * retail's setSwell__5cOme9 takes the cOme9 */
-            cOme9_setSwell((int)item);
+                 * retail's setSwell__5cOme9 takes the cOme9 */
+                cOme9_setSwell((int)item);
                 self->timer = 90;
             } else {
                 self->timer = 60;

@@ -56,8 +56,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
         }
     }
     if ((D_00747A84 & 0x8000000) && v->obj != 0) {
-        e->volL = (int)(e->volL * sndSys()->f68);
-        e->volR = (int)(e->volR * sndSys()->f68);
+        e->volL = (e->volL * sndSys()->f68);
+        e->volR = (e->volR * sndSys()->f68);
         if (e->volL > 0x80) {
             e->volL = 0x80;
         }
@@ -67,8 +67,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
         v->stateFlags |= 0x80000;
     }
     if (v->stateFlags & 2) {
-        e->volL = (int)(e->volL * sndSys()->f60);
-        e->volR = (int)(e->volR * sndSys()->f60);
+        e->volL = (e->volL * sndSys()->f60);
+        e->volR = (e->volR * sndSys()->f60);
         if (e->volL > 0x80) {
             e->volL = 0x80;
         }
@@ -79,8 +79,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
     if (v->stateFlags & 0x200) {
         if (func_00308DA8(D_00747B20, copyVecArg(&from, v->pos),
                           copyVecArg(&to, &sndSys()->listenPos)) != 0) {
-            e->volL = (int)(e->volL * 0.3f);
-            e->volR = (int)(e->volR * 0.3f);
+            e->volL = (e->volL * 0.3f);
+            e->volR = (e->volR * 0.3f);
         }
     }
     if (D_00747A2C.unk00 >= 0) {
@@ -90,8 +90,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
         if (v->stateFlags & 0x10000) {
             e->unk1C -= 0xF00;
             if (v->optFlags & 2) {
-                e->volL = (int)(e->volL * 1.4f);
-                e->volR = (int)(e->volR * 1.4f);
+                e->volL = (e->volL * 1.4f);
+                e->volR = (e->volR * 1.4f);
                 if (e->volL > 0x80) {
                     e->volL = 0x80;
                 }

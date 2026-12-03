@@ -10,7 +10,7 @@ extern void cModel_calcParts(cModel *self);
 
 /* cOmBase_childAt with the range test built as a flag and masked with 0xFF
  * where it is tested, as retail's andi does. A helper, not cOmBase_childAt:
- * that is 20 words off, and dropping the & 0xFF is 2 words off. */
+ * that is 37 words off, and dropping the & 0xFF is 4 words off. */
 static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
 {
     int n = b->partNum;
@@ -29,7 +29,7 @@ static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
  * 0xB, its layer 0 meshes are hidden and the broken layer 0x40 shown, it plays
  * the break sound for its actor kind (0x3AF plays two), and each debris child
  * from 1 on gets a random launch velocity and spin, up to the first missing
- * child. */
+ * child, at most 7 pieces (COMWEAPON_PIECE_NUM). */
 __attribute__((section(".text.cOmWeapon_SetBreak")))
 void cOmWeapon_SetBreak(cOmWeapon *self)
 {
@@ -42,7 +42,7 @@ void cOmWeapon_SetBreak(cOmWeapon *self)
         cVec_copy3(&self->base.posA, self->parent->pos);
     self->base.tint.w = 1.0f;
     self->base.objFlags &= ~GAMEOBJ_OBJ_SEE_THROUGH;
-    self->fallSpeed = 0.091000006f; /* retail's word 0x3DBA5E36, one ulp above 0.091f; 0.091f is 1 words off */
+    self->fallSpeed = 0.091000006f; /* retail's word 0x3DBA5E36, one ulp above 0.091f; 0.091f is 1 word off */
     self->parent = 0;
     body = cOmBase_childAt(&self->base, frame, 0);
     if (body == 0)

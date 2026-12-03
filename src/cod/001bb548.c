@@ -31,6 +31,7 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
 
     self->base.rot.y = capVu0Atan2(speed->x, speed->z);
     self->owner = owner;
+    /* (cModel *): the record starts with the cModel fields */
     cModel_calcParts((cModel *)self);
 
     self->kind = type;

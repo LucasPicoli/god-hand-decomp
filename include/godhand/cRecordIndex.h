@@ -48,7 +48,10 @@ typedef char cRecordIndex_size_check[sizeof(cRecordIndex) == 0x16C ? 1 : -1];
 
 /* Rebuild the index of the skills list mode `mode` (0 to 16) shows and set
  * limit to their count; modes 3 and 4 also copy the combos from and back to
- * the save record. With no table loaded it only clears the index. */
+ * the save record. With no table loaded it only clears the index. Mode 3 also
+ * gives level 2 to each record with no level whose stage is cleared (or that
+ * has no stage, or any clear); mode 4 builds no index and resets every level-2
+ * record to -1. */
 void func_002C90A0(cRecordIndex *self, unsigned char mode);
 /* 1 for record numbers 0x1A, 0x20, 0x5C and 0x5D, else 0; self isn't read. */
 int func_002C97C8(cRecordIndex *self, int id);

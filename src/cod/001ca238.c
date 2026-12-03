@@ -19,18 +19,12 @@ extern void KillEffect(const cObj *owner, int id, int mode);
 #define THROW_HIT_POWER    10
 #define THROW_HIT_RADIUS   0.3f
 
-/* Retail stores the pair through one load of the give pointer, as an inline setter does;
- * two plain stores at the call are 5 words off (3 the other way round). */
-static inline void cDamageGive_setParam(cDamageGive *give, int unk40, int unk44)
-{
-    give->unk44 = unk44;
-    give->unk40 = unk40;
-}
-
-/* Thrown weapon steps. 0: start the trail effects and face along vel.
+/* Thrown weapon steps. 0: start the trail effects (one, 0xBD/0x1F, for actor
+ * 0x37E, two, 0x58/0x51 and 0x58/0x53, otherwise), set unk531 to 2 and face along vel.
  * 1: move by vel each frame, arm the hit volume and let the enemy manager
  * note where it is around the player (func_00292F70); a wall (the weapon
- * stops on it) or the end of its 90-frame life goes to 2. 2: drop the trail
+ * stops on it) or the end of its 90-frame life goes to 2; on a wall hit the
+ * hit volume is still armed and life counts down that frame. 2: drop the trail
  * (but for actor 0x3AE), burst and play the sound. 3: after 30 frames, leave
  * the steps for mode 1. Other steps do nothing. */
 __attribute__((section(".text.func_001CA238")))
@@ -86,7 +80,12 @@ void func_001CA238(cOmWeapon *self)
         self->give->power = THROW_HIT_POWER;
         cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give, 1);
         cDamageUnit_SetDamageCollRadius((cDamageUnit *)self->give, self->giveNode, THROW_HIT_RADIUS);
-        cDamageGive_setParam(self->give, 0, 0xFF);
+        {
+            /* one load of the give pointer, as retail */
+            cDamageGive *give = self->give;
+            give->unk44 = 0xFF;
+            give->unk40 = 0;
+        }
         cDamageGive_SetDmgGiveHitVec(self->give, &self->vel);
         func_00292F70(&D_005864F0, self->base.pos);
         self->life -= rate;

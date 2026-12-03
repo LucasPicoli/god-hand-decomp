@@ -10,8 +10,8 @@
  * frames, 15 for a hit kind outside 0x01-0x36 (or 0x24, 0x28); a hit of those kinds, or from the player, sets
  * gotoFlags bit 0x40 when stepScale is 0 or less. It takes five times the hit's power off hp, plays the hit
  * sound and the effect on child 4, and an attacker with id 0x200-0x2FF makes the flash 8 frames. Then it goes
- * to mode 2 (down) when hp runs out, mode 1 (hurt) otherwise, at step 0 and phase 1 when seqFlags bit 2 is set
- * (for mode 1 also gotoFlags bit 2), else phase 0. Retail reads the attacker's actorId for the 8-frame test
+ * to mode 2 (down) when hp runs out, mode 1 (hurt) otherwise, at step 0 and phase 1 when seqFlags GAMEOBJ_MOTION_LOOP (0x2) is set
+ * (for mode 1 also gotoFlags 0x2), else phase 0. Retail reads the attacker's actorId for the 8-frame test
  * without a null test (0x285DFC), so a hit with no attacker reads through a null pointer there.
  * self is the enemy whose vtable is D_00448CA0; it has no record of its own yet, and the fields read here
  * sit where cEm00 has them. */

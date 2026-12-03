@@ -138,6 +138,7 @@ struct cDamageTake;
 /* An enemy's turn toward the player per frame at speed rate 1: pi/32. */
 #define EM_TURN_RATE         0.09817477f
 
+/* Bits of emFlags2 (0x16D4). */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
 /* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
  * (func_0023F028, func_0023AAD0, func_0020F3C0, func_0020FBB8, func_002112F0, func_00244CF8). */

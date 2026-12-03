@@ -19,6 +19,7 @@
 #define CIDMGR_BUF_SIZE    0xAC         /* bytes per buffer */
 #define CIDMGR_JOB_MAX     100
 
+/* Callers clear a pair tex first, then data: gcc emits the two stores reversed, data (+0) first as retail. */
 typedef struct cIDPair {
     void *data;                         /* 0x0 first lookup result */
     void *tex;                          /* 0x4 second lookup result */

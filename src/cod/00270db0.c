@@ -28,7 +28,7 @@ __attribute__((section(".text.func_00270DB0")))
 int func_00270DB0(cEm00 *self)
 {
     cGameObj *pl;
-    unsigned long gameFlags;
+    unsigned long gameFlags;            /* unsigned long: retail shifts with dsrl */
     unsigned long noHit;
     Frame270 f;
     cVec *p1;

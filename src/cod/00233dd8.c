@@ -153,7 +153,7 @@ void func_00233DD8(cEm00 *self)
         break;
     }
     func_00260B30(self);
-    if (cCoreSave_getGameLevel(&D_00569B70) >= 3 && func_0026F1D8(self) == 0 && (self->seqFlags & 0x10)
+    if (cCoreSave_getGameLevel(&D_00569B70) >= 3 && func_0026F1D8(self) == 0 && (self->seqFlags & 0x10) /* raw bit, unnamed */
         && self->unk1864 == 0 && func_00262AA8(self) != 0) {
         return;
     }

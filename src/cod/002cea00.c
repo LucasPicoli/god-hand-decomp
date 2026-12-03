@@ -11,7 +11,7 @@ extern int func_00308DA8(void *ignore, cVec *from, cVec *to);
 /* Turns the voice's state into driver parameters for this frame: follows its
  * object, sets volume and pan from the listener, applies the quiet and
  * occlusion scales, then eases the values towards the ones last sent and
- * queues the entry. Returns 0 when the driver refuses a value, else 1 (also
+ * queues the entry. Returns 0 when the driver refuses a value or no driver node is free, else 1 (also
  * when nothing changed). */
 __attribute__((section(".text.func_002CEA00")))
 int func_002CEA00(cSndSeVoice *v, SndEntryParam *e)
@@ -72,22 +72,22 @@ int func_002CEA00(cSndSeVoice *v, SndEntryParam *e)
      * elsewhere (lw 0x18, lw 0x1C), so both fields stay words. A word read
      * here: 4 words off; v->optFlags & 6 below: 404 words against 406, 9 off. */
     if ((*(unsigned long *)&v->stateFlags & 0x80004L) == 4) {
-        e->volL = (int)(e->volL * sndSys()->f64);
-        e->volR = (int)(e->volR * sndSys()->f64);
+        e->volL = (e->volL * sndSys()->f64);
+        e->volR = (e->volR * sndSys()->f64);
         e->dirty |= 0xB;
         v->flags |= 2;
     }
     if (v->stateFlags & 0x20) {
-        e->volL = (int)(e->volL * sndSys()->f70);
-        e->volR = (int)(e->volR * sndSys()->f70);
+        e->volL = (e->volL * sndSys()->f70);
+        e->volR = (e->volR * sndSys()->f70);
         e->dirty |= 0xB;
         v->flags |= 2;
     }
     if (v->stateFlags & 0x10000) {
         e->unk1C -= 0xF00;
         if (v->optFlags & 2) {
-            e->volL = (int)(e->volL * 1.4f);
-            e->volR = (int)(e->volR * 1.4f);
+            e->volL = (e->volL * 1.4f);
+            e->volR = (e->volR * 1.4f);
         }
         if (v->optFlags & 4) {
             e->volL = 0;
@@ -109,9 +109,9 @@ int func_002CEA00(cSndSeVoice *v, SndEntryParam *e)
 
         if (func_00308DA8(D_00747B20, copyVecArg(&from, v->pos),
                           copyVecArg(&to, &sndSys()->listenPos)) != 0) {
-            e->volL = (int)(e->volL * 0.3f);
+            e->volL = (e->volL * 0.3f);
             v->curVolL = e->volL;
-            e->volR = (int)(e->volR * 0.3f);
+            e->volR = (e->volR * 0.3f);
             v->curVolR = e->volR;
             e->dirty |= 0xB;
             v->flags |= 2;

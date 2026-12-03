@@ -199,7 +199,7 @@ void func_0022FAE0(cEm00 *self)
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0, 0x3E, -1, 0);
                 recA = EM_RES_REC(EM_RES(self), 0x2A3C);
                 recB = EM_RES_REC(EM_RES(self), 0x2A40);
-                if (self->emFlags2 & 0x04000000) {
+                if (self->emFlags2 & 0x04000000) { /* the bit cEm00.h's unk174C/unk1750 notes describe */
                     recB = EM_RES_REC(EM_RES(self), 0x2A44);
                 }
                 self->timerA = 0x14;
@@ -208,7 +208,7 @@ void func_0022FAE0(cEm00 *self)
                 StoreMotionParamsBoth_2609A8(self, 0x1E, 0, 0x3E, -1, 0);
                 recA = EM_RES_REC(EM_RES(self), 0x2A30);
                 recB = EM_RES_REC(EM_RES(self), 0x2A34);
-                if (self->emFlags2 & 0x04000000) {
+                if (self->emFlags2 & 0x04000000) { /* the bit cEm00.h's unk174C/unk1750 notes describe */
                     recB = EM_RES_REC(EM_RES(self), 0x2A38);
                 }
                 self->timerA = 0xA;
@@ -235,7 +235,7 @@ void func_0022FAE0(cEm00 *self)
                 StoreMotionParamsBoth_2609A8(self, 0x1E, 0, 0x3E, -1, 0);
                 recA = EM_RES_REC(EM_RES(self), 0x2A30);
                 recB = EM_RES_REC(EM_RES(self), 0x2A34);
-                if (self->emFlags2 & 0x04000000) {
+                if (self->emFlags2 & 0x04000000) { /* the bit cEm00.h's unk174C/unk1750 notes describe */
                     recB = EM_RES_REC(EM_RES(self), 0x2A38);
                 }
                 self->timerA = 0xA;
@@ -250,7 +250,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x275:
         case 0x276:
-            if (self->emFlags2 & 0x80) {
+            if (self->emFlags2 & 0x80) { /* raw bit: stays a number until a reader shows its meaning */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 3, 0x3E, -1, 0);
                 recA = EM_RES_REC(EM_RES(self), 0x22EC);
                 recB = EM_RES_REC(EM_RES(self), 0x22F0);
@@ -482,7 +482,7 @@ void func_0022FAE0(cEm00 *self)
             self->timerA = 0x32;
             break;
         case 0x265:
-            if (self->emFlags2 & 0x20000000) {
+            if (self->emFlags2 & 0x20000000) { /* raw bit: stays a number until a reader shows its meaning */
                 StoreMotionParamsBoth_2609A8(self, 0x50, 0x38, 0x3E, 0, 0x123);
                 recA = EM_RES_REC(EM_RES(self), 0x3908);
                 recB = EM_RES_REC(EM_RES(self), 0x390C);

@@ -27,12 +27,12 @@ void func_00165EB8(cSubScrMenu *self)
     }
     if ((D_007474A0.rep & MENU_KEY_PAGE_NEXT) && !(self->flags & SUBSCR_MENU_NOPAGE)) {
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_PAGE, -1, -1, 0, 0);
-        self->flags &= ~SUBSCR_MENU_NOPAGE;     /* already clear; retail clears it again (0x165FF4): 10 words off without */
+        self->flags &= ~SUBSCR_MENU_NOPAGE;     /* already clear; retail clears it again (0x165FF4): 9 words off without */
         self->wait = SUBSCR_MENU_PAGE_WAIT;
         self->stageSel++;
     } else if ((D_007474A0.rep & MENU_KEY_PAGE_PREV) && !(self->flags & SUBSCR_MENU_NOPAGE)) {
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_PAGE, -1, -1, 0, 0);
-        self->flags &= ~SUBSCR_MENU_NOPAGE;     /* the same (0x16605C): 10 words off without */
+        self->flags &= ~SUBSCR_MENU_NOPAGE;     /* the same (0x16605C): 13 words off without */
         self->wait = SUBSCR_MENU_PAGE_WAIT;
         self->stageSel--;
     }
