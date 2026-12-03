@@ -2,13 +2,11 @@
 
 #include "godhand/cSceAtManager.h"
 #include "godhand/cIDManager.h"
+#include "godhand/criStm.h"
 
 extern void func_002C0E20(cSceAtUnit *unit);
 
 /* cSceAtManager_refreshUnit: poke an active unit that is flagged for refresh. */
-
-
-
 
 __attribute__((section(".text.cSceAtManager_refreshUnit")))
 void cSceAtManager_refreshUnit(cSceAtManager *self, cSceAtUnit *unit) {
@@ -18,7 +16,6 @@ void cSceAtManager_refreshUnit(cSceAtManager *self, cSceAtUnit *unit) {
 }
 
 /* cIDManager_allocBufRun: take a run of n pool buffers, clear it, and queue a job that owns it. */
-
 
 __attribute__((section(".text.cIDManager_allocBufRun")))
 void *cIDManager_allocBufRun(cIDManager *self, int n, int tag, int arg) {

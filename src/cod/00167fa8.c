@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cMessDrawFont.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
 #include "godhand/globals.h"
 
@@ -9,10 +10,8 @@ extern int cMessCommon_isHighCodeEnd(unsigned short code);
 extern int func_002B04C0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
-extern void cIDManager_setIDData(void *mgr, int kind, int res);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_restartAnim(void *self);
-extern void **D_003C2384;
 extern float Curve_sample(void *a0, int a1, int a2, int a3);
 
 /* Find the tallest glyph on a line: walk the codes until an end code, ask func_002B0BE0 for each code's height, and keep the largest in the running maximum; each new maximum also stores arg[0] scaled by charH and zoomY to *out. Returns the end-code position. */
@@ -54,7 +53,7 @@ typedef struct IdDispLink {
 typedef struct IdDispObj16 {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[8];
-    int resHandle;                      /* 0x50 */
+    void *resHandle;                    /* 0x50 */
     char unk54[6];
     unsigned char variantCopy;          /* 0x5A */
     char unk5B[5];

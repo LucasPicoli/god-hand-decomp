@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
 #include "godhand/cRoomSave.h"
@@ -10,7 +11,6 @@
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern int cIDBase_release(int a0);
 extern void func_00161590(int a0);
-extern char **D_003C2384;
 extern float fRand1_1(void);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int moveMotion(void *a0);
@@ -18,8 +18,6 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 
 /* Fill the 11 trail-sprite records of the table at D_00585240: each is a 0x30-byte record holding two kind bytes, a position pair and two vectors with the same Y. */
-
-
 
 #define SET_ENT(e, a, b, x, y, vy)                  \
     {                                               \
@@ -78,8 +76,6 @@ void InitTrailSpriteTableA(void *a0, int a1)
 
 /* Fill the 11 trail-sprite records of the table at D_00585450: each is a 0x30-byte record holding two kind bytes, a position pair and two vectors with the same Y. */
 
-
-
 #define SET_ENT(e, a, b, x, y, vy)                  \
     {                                               \
         float *v;                                   \
@@ -135,23 +131,19 @@ void InitTrailSpriteTableB(void *a0, int a1)
     SET_ENT(e, 0x17, 0x18, 0.33f, 0.11f, 0.0f)
 }
 
-/* Reset an object: base reset, clear the flag byte when the mode byte is 1, release its id, clear two counters on the shared record. */
-
-
-
-
+/* Reset an object: base reset, clear the flag byte when the mode byte is 1, release its id, clear the manager's pair 0x16. */
 
 __attribute__((section(".text.ResetObjModeAndReleaseId")))
 void ResetObjModeAndReleaseId(int a0) {
-    char *p;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(a0);
     if (*(unsigned char *)(a0 + 0x64) == 1) {
         *(char *)(a0 + 0x90) = 0;
     }
     cIDBase_release(a0);
-    p = *D_003C2384;
-    *(int *)(p + 0xB4) = 0;
-    *(int *)(p + 0xB0) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[0x16].tex = 0;
+    mgr->pair[0x16].data = 0;
     func_00161590(a0);
 }
 

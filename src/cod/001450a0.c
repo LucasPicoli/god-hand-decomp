@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cMc.h"
+#include "godhand/cIDManager.h"
 #include "godhand/criStm.h"
 #include "godhand/cEvent.h"
 #include "godhand/Slot2.h"
@@ -15,7 +16,6 @@ extern void cTaskWork_exit(void *task);
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern void cIDBase_release(int a0);
 extern void func_00161590(int a0);
-extern char **D_003C2384;
 
 /* sn-2.95.3-136 */
 /* Motion blend record: a table of up to 0x23 halfwords copied in from a source table. */
@@ -44,15 +44,6 @@ void BlendWork_copyShortTable(BlendWork *self, void *src, short num) {
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
-
-
-
 /* Load the memory card module, run its two stripped log hooks, release it and end the calling task. */
 __attribute__((section(".text.cMc_loadRunReleaseB")))
 void cMc_loadRunReleaseB(void) {
@@ -65,29 +56,22 @@ void cMc_loadRunReleaseB(void) {
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-/* Reset an object: run the base reset, release its four id slots, clear two counters on the shared record. */
+/* Reset an object: run the base reset, release its four id slots, clear the manager's pair 4. */
 __attribute__((section(".text.IdObj_resetAndReleaseIds4")))
 void IdObj_resetAndReleaseIds4(int a0) {
-    char *p;
+    cIDManager *mgr;
     Obj0000_Set_D_007474A0_Fields_5D8_5E0(a0);
     cIDBase_release(a0 + 0x230);
     cIDBase_release(a0 + 0x100);
     cIDBase_release(a0);
     cIDBase_release(a0 + 0x180);
-    p = *D_003C2384;
-    *(int *)(p + 0x24) = 0;
-    *(int *)(p + 0x20) = 0;
+    mgr = *D_003C2384;
+    mgr->pair[4].tex = 0;
+    mgr->pair[4].data = 0;
     func_00161590(a0);
 }
 
 /* sn-2.95.3-136 */
-
-
-
 
 /* Slot2 line mark 2, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
 #define MARK_BLINK   0x8000     /* markFlag: start lit, counting */
@@ -116,9 +100,6 @@ void Slot2_updateLineMark2(Slot2 *self) {
 
 /* sn-2.95.3-136 */
 
-
-
-
 /* Slot2 line mark 3, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
 #define MARK_BLINK   0x8000     /* markFlag: start lit, counting */
 #define MARK_ON      0x4000     /* markFlag: line shown */
@@ -145,7 +126,6 @@ void Slot2_updateLineMark3(Slot2 *self) {
 }
 
 /* sn-2.95.3-136 */
-
 
 /* The scroll-layer mark at 0x4A8 of the Slot2 object; the fields are not in Slot2.h yet. */
 typedef struct Slot2Mark {

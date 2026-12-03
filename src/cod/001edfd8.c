@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cScrSpriteDraw.h"
+#include "godhand/cIDManager.h"
 #include "godhand/DogRace.h"
 
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
 extern void cIDBase_trans(void *p);
 extern void func_002BB760(void *a0, void *a1, void *pts);
 extern void func_002BD4B0(void *a0, void *a1, void *a2, void *pts);
@@ -11,12 +10,8 @@ extern void func_002BD4B0(void *a0, void *a1, void *a2, void *pts);
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-
-
-
 extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                              int t0, int t1, void *cfg, int t3, int extra);
-
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -82,8 +77,6 @@ void func_001EDFD8(DogRaceList *self)
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
-
-
 
 __attribute__((section(".text.func_002BBBA0")))
 void func_002BBBA0(void *a0, void *a1, float *ext)
@@ -183,8 +176,6 @@ void func_002BBBA0(void *a0, void *a1, float *ext)
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
-
-
 
 __attribute__((section(".text.func_002BD6A8")))
 void func_002BD6A8(void *a0, void *a1, void *a2, float *ext)

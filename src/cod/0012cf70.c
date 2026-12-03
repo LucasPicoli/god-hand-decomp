@@ -1,20 +1,15 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cScrSpriteDraw.h"
+#include "godhand/cIDManager.h"
 #include "godhand/globals.h"
 
 extern void func_0032A6D0(void *x, int mode, short v);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C58;
 extern int D_0041D5A8;
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
 extern void cIDBase_trans(void *p);
 
 /* sn-2.95.3-136 candidate. */
-
-
-
-
 
 __attribute__((section(".text.func_00383C70")))
 void func_00383C70(void *a0, char *p, unsigned char flag)
@@ -75,9 +70,6 @@ void func_00383C70(void *a0, char *p, unsigned char flag)
 
 /* sn-2.95.3-136 candidate. */
 
-
-
-
 static __inline__ long inrange(unsigned short k, int lo, int hi)
 {
     long c;
@@ -131,10 +123,6 @@ void func_00308BC0(char *a0)
 #include "godhand/vu0.h"
 
 typedef struct { char b[0x10]; } Blob16;
-
-
-
-
 
 __attribute__((section(".text.func_0012CF70")))
 void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
@@ -206,12 +194,8 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-
-
-
 extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                              int t0, int t1, void *cfg, int t3, int extra);
-
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {

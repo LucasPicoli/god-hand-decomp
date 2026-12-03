@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/cIDManager.h"
 #include "godhand/motion.h"
 #include "godhand/SlotUi.h"
 #include "godhand/globals.h"
@@ -13,20 +14,16 @@ extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int cEmManage_ChkActiveEm(void *a0, void *a1);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern char D_005864F0[];
-extern int cIDManager_getLocalFileName();
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDManager_setIDData();
 extern void cIDBase_initialize();
 extern void cIDBase_restartAnim();
 extern void CustomIDWork_Initialize();
 extern void CustomIDWork_SetMessNo();
 extern void CustomIDWork_SetNumber();
 extern void SlotUi_showEndMarks();
-extern int D_003C2388;
 extern char D_00583F20[];
 extern char D_00754220[];
-extern int *D_003C2384;
 extern int D_007474A0;
 extern void func_00381D38(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);
@@ -42,13 +39,6 @@ extern void func_0032DA28(int a0, int a1, int a2);
 extern void func_0032BB48(int a0, int a1, int a2);
 
 /* PARKED 100/118 exact, insn delta +1, sn-2.95.3-136 + -f=-fno-gcse (w/7f970_b3.c). Residue: retail's dead 'daddu $s1,$zero,$zero' is reproduced only when z feeds the two level-arm calls, which then emit 'move t0,s1'; level-arm base lands in v1 where retail ties it to a2; 0x568/0x5F0 share one 'li v1,1' in retail. 7 bodies. */
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_0027F970")))
 void func_0027F970(void *a0)
@@ -223,23 +213,6 @@ __attribute__((section(".text.func_00124C30"))) void func_00124C30(char *s1, int
 
 /* func_001E71B8 sn-2.95.3-136: EXACT 105/107, length-exact, REG 2 only: hi(D_00583F20) in v1 (retail) vs v0 (mine) plus the paired addiu; permuter 7 min, no improvement. 8 bodies + permuter. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_001E71B8")))
 void func_001E71B8(SlotUi *self, int a1)
 {
@@ -282,19 +255,6 @@ typedef struct
 {
   int w[4];
 } Word4;
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_00382F40"))) int func_00382F40(char *a0, char *a1)
 {

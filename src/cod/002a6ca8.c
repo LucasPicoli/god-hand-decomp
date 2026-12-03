@@ -3,6 +3,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/gameWork.h"
 #include "godhand/cIDManager.h"
+#include "godhand/criStm.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 

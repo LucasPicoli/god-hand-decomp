@@ -1,18 +1,15 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/ColiseumBattle.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
 
 extern int D_00568240;
-extern int D_003C2388;
-extern int *D_003C2384;
 extern char D_005864F0[];
 extern char D_00583F20[];
 extern char D_00754220[];
 extern char D_007474A0[];
-extern void cIDManager_getLocalFileName(int a, void *b, void *c, int d);
 extern void cDvd_CheckWait(void *a, void *b);
-extern void cIDManager_setIDData(int a, int b, int c);
 extern void IdUi_initWorks(void *a);
 extern void CustomID_showDisplays(void *a, int b);
 extern void CustomID_setNumberAndShow(void *a, short b, int c);
@@ -27,31 +24,10 @@ extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
 
 typedef struct { char b[0x28]; } Blob28;
 
-
-
 extern Blob28 D_003BE8B0[];
-
-
-
-
-
-
-
-
 
 extern void *cDvd_ReadAlloc(void *a, void *b, void *c, void *d,
                             int t0, int t1, int t2, int t3);
-
-
-
-
-
-
-
-
-
-
-
 
 /* Loads the ring's rules record and the result UI data, then sets up the
 * player and the clock for the fight. */
@@ -59,7 +35,7 @@ __attribute__((section(".text.ColiseumBattle_Initialize")))
 void ColiseumBattle_Initialize(ColiseumBattle *self)
 {
     char name[0x40];
-    int info[4];
+    void *info[4];
     int *q;
     void *h;
     int n;
@@ -103,7 +79,6 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
 typedef struct { int w[10]; } Blob;
 
 extern Blob D_0042B600;
-
 
 __attribute__((section(".text.func_001DDDB0")))
 void func_001DDDB0(int a0, unsigned char a1, unsigned char a2)

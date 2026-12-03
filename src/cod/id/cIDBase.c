@@ -1,13 +1,12 @@
 /* TU: cIDBase [id] - recovered C++ class. */
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
 #include "godhand/globals.h"
-extern int *D_003C2384;
 
 /* The stores go through a raw byte offset: through the struct fields the
  * scheduler floats the D_003C2384 load above them and the bytes change. */
 extern void cIDBase_clear(cIDBaseObj *self);
-extern void *func_002ACD78(int a0, int a1, int a2);
 extern int cIDBase_setWorkFromData(cIDBaseObj *self, void *data);
 extern void cIDBase_resetAnim(cIDBaseObj *self);
 /* Load resource `resNo` and build the entry table from it. 1 on success. */
@@ -60,7 +59,6 @@ void cIDBase_setDispFamily(cIDBaseObj *self, int id, int show)
     cIDBase_setDispChildren(self, ent, show);
 }
 
-
 extern void cIDBase_calcEntries(cIDBaseObj *self);
 extern void func_002ABDC0(cIDBaseObj *self, cIDBaseEnt *ent);
 extern void cIDBase_stepMoveAnim(cIDBaseObj *self, cIDBaseEnt *ent);
@@ -109,7 +107,6 @@ void cIDBase_move(cIDBaseObj *self)
 extern void *D_003C2380;
 extern int D_005E7510;
 extern int D_007474A0;
-extern void *SearchData(void *a, void *b, int c);
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cScrSpriteDraw_drawInit(void *p);
 extern void cMessDrawFont_setEnvInit(void *a0);

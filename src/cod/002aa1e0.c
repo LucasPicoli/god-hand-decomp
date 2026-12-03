@@ -1,9 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cIDBase.h"
-
-extern int *D_003C2384;
-extern int D_003C2388;
+#include "godhand/cIDManager.h"
 
 /* Hide or show an entry and, recursively, its parent chain. */
 __attribute__((section(".text.cIDBase_setDispParent")))

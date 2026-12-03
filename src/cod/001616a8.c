@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 #include "godhand/criStm.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cEm00.h"
@@ -9,16 +10,13 @@
 #include "godhand/scrollLayer.h"
 
 extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
-extern void cIDManager_setIDData(void *mgr, int kind, int res);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
-extern void **D_003C2384;
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
-
 
 #define EM_AIM_FREE       0xFF          /* aim.target: no target */
 
@@ -58,7 +56,6 @@ EnemyRec *EnemyBase_constructAimQuad(EnemyRec *self)
 }
 
 /* sn-2.95.3-136 */
-
 
 /* The scroll-layer mark at 0x4C0 of the Slot2 object; the fields are not in Slot2.h yet. */
 typedef struct Slot2Mark {
@@ -113,16 +110,6 @@ MotionEffectData Motion_seq_readEffectData(const void *src, unsigned char valid)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
-
-
-
-
 /* Constructor of the 9-part display object: base setup, then (when its data table matches) the ID data and initial animation, and the 15 display works. */
 #define IDOBJ_WORK_NUM  0xF
 #define IDOBJ_KIND      9
@@ -130,7 +117,7 @@ MotionEffectData Motion_seq_readEffectData(const void *src, unsigned char valid)
 typedef struct IdDispObj {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[8];
-    int resHandle;                      /* 0x50 */
+    void *resHandle;                    /* 0x50 */
     char unk54[6];
     unsigned char b5A;                  /* 0x5A */
     unsigned char b5B;                  /* 0x5B */
@@ -166,7 +153,6 @@ void IdDispObj_constructKind9(IdDispObj *self)
 }
 
 /* sn-2.95.3-136 */
-
 
 /* Phase tick: wrap the phase byte to 0..1, then call the handler the phase's table entry names. An entry with a
  * non-negative index takes the handler from a method table found through the object; a negative one holds it inline. */
@@ -214,9 +200,6 @@ void cEm00_tickPhaseDispatchC(cEm00 *self) {
 }
 
 /* sn-2.95.3-136 */
-
-
-
 
 /* Slide a side panel: 0 snaps it off screen, 1 snaps it on, 2 slides it off, 3 slides it on (10 frames); the two arrow sub panels are shown for modes 1 and 2. */
 

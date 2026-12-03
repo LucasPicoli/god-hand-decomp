@@ -93,9 +93,15 @@ unsigned int func_0031ED08(float f12);
 
 typedef char cScrSpriteDraw_size_check[(sizeof(cScrSpriteDraw) == 0x34) ? 1 : -1];
 
-extern void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex, unsigned int color,
-                                   float x, float y, float w, float h,
-                                   float u0, float v0, float u1, float v1);
+/* drawTex__14cScrSpriteDrawUiffffffffUi: tex, the eight floats, then color. */
+void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
+                            float x, float y, float w, float h,
+                            float u0, float v0, float u1, float v1, unsigned int color);
+/* cScrSpriteDraw_drawTex centred on (x, y), with drawTex's parameter order;
+ * with color third, func_002C6D48's calls are 35 words off. */
+void cScrSpriteDraw_drawTexCentered(cScrSpriteDraw *self, unsigned int tex,
+                                    float x, float y, float w, float h,
+                                    float u0, float v0, float u1, float v1, unsigned int color);
 
 /* cScrSheet and its two functions are project names: the ELF names no such class.
  * One cell of a sprite sheet: its texture (-1 = the sheet's default) and its UV rectangle. */

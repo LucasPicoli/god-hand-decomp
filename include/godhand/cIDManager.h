@@ -43,6 +43,35 @@ typedef struct cIDManager {
 
 extern char D_0044AF70[];               /* name table SearchData looks in */
 extern void *SearchData(void *name, void *table, int which);
-extern void *func_003A52F0(void *dst, int val, int len);  /* memset */
+
+/* The manager the id displays work through: D_003C2384 points at the word
+ * that holds it (0x5E68F8); func_002A5BB8 and func_0030D358 store
+ * D_003C2388 there (0x2A5C68, 0x30D510). */
+extern cIDManager **D_003C2384;
+/* The system's own manager, the object at 0x5CB3B0. */
+extern cIDManager *D_003C2388;
+
+/* Look the resource name up twice and keep both results in pair[slot]. */
+void cIDManager_setIDData(cIDManager *self, int slot, unsigned int *name);
+/* Write the file name for language lang (-1: the current one) into out:
+ * name formatted with that language's pattern if the file exists on the
+ * disc, else with language 0's; 1 if the localised file exists. self is
+ * not read. */
+int cIDManager_getLocalFileName(cIDManager *self, char *out, char *name, signed char lang);
+/* Address of entry idx in pair[slot].tex; entry 2 of the default table
+ * (D_007479F4) for slot 0x21, idx 0, or a missing or short table, and 0 for
+ * an empty entry. */
+void *cIDManager_getTexAddr(cIDManager *self, int slot, unsigned int idx);
+/* cIDManager_getTexAddr of pair 1. */
+void *cIDManager_getTexAddr_2ACE28(cIDManager *self, unsigned int idx);
+/* Take a run of n pool buffers, clear it, and queue a job that owns it;
+ * 0 when n is 0 or fewer than n buffers are left. */
+void *cIDManager_allocBufRun(cIDManager *self, int n, int tag, int arg);
+/* Empty the job queue and the buffer pool, clear the pairs
+ * (func_002ACCD8) and look data up into pair 1. */
+void cIDManager_systemInit(cIDManager *self, unsigned int *data);
+/* Address of entry n in pair[slot].data; 0 for slot 0x21,
+ * n 0, a missing or short table, or an empty entry. */
+void *func_002ACD78(cIDManager *self, int slot, unsigned int n);
 
 #endif

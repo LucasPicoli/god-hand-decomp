@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cScrSpriteDraw.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cCollisionSolid.h"
 
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
 extern void cIDBase_trans(void *p);
 extern void func_002BC6C8(void *a0, void *a1, void *pts);
 extern void func_002BB760(void *a0, void *a1, void *pts, float h);
@@ -17,12 +16,8 @@ extern unsigned char D_00424B68[];
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-
-
-
 extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                              int t0, int t1, void *cfg, int t3, int extra);
-
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -88,8 +83,6 @@ void BlackJackId__Trans(char *self)
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
-
-
 
 __attribute__((section(".text.func_002BCB80")))
 void func_002BCB80(void *a0, void *a1, float *ext)
@@ -190,8 +183,6 @@ void func_002BCB80(void *a0, void *a1, float *ext)
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-
-
 __attribute__((section(".text.cCollisionUtils_checkRectboxPoint")))
 void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
 {
@@ -290,10 +281,6 @@ void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
 
 /* sn-2.95.3-136 candidate. */
 
-
-
-
-
 static __inline__ long inrange(unsigned short k, int lo, int hi)
 {
     long c;
@@ -340,10 +327,6 @@ void HideModelMgr_ResetHiddenModels(void)
 }
 
 /* sn-2.95.3-136 candidate. */
-
-
-
-
 
 #include "godhand/vu0.h"
 

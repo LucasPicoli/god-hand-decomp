@@ -1,23 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cScrSpriteDraw.h"
+#include "godhand/cIDManager.h"
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
 
-extern int D_003C2388;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
 extern void func_001DD1F8(void *p);
 extern int InitFields_1B6E90(void *);
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-
-
-
 extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                              int t0, int t1, void *cfg, int t3, int extra);
-
-
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -85,13 +79,7 @@ void PokerId__Trans(char *self)
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
 #include "godhand/vu0.h"
-
-
-
 
 __attribute__((section(".text.func_001B36E0")))
 void *func_001B36E0(void *arg) {
@@ -144,9 +132,6 @@ void *func_001B36E0(void *arg) {
 }
 
 /* sn-2.95.3-136 candidate. */
-
-
-
 
 #include "godhand/vu0.h"
 

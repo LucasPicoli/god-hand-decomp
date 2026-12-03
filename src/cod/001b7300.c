@@ -8,7 +8,6 @@ extern char D_005CAE50[];
 extern void func_002BECB0(void *a0, long a1);
 extern void cCollisionScroll_SetCollEnableByName(void *a0, long a1, int a2);
 extern void func_001B7BB8(void *a0);
-extern int *D_003C2384;
 extern void cIDBase_clear(int a0);
 extern void cIDBase_resetAnim(int a0);
 

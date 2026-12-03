@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
@@ -8,15 +9,12 @@
 #include "godhand/scrollLayer.h"
 
 extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
-extern void cIDManager_setIDData(void *mgr, int kind, int res);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
-extern void **D_003C2384;
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
-
 
 #define EM_AIM_FREE       0xFF          /* aim.target: no target */
 
@@ -58,7 +56,6 @@ EnemyRec *EnemyBase_constructAimQuad5(EnemyRec *self)
 
 /* sn-2.95.3-136 */
 
-
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
 #define SLOT2MARK_F_START_LIT  0x8000
 #define SLOT2MARK_F_ON         0x4000
@@ -97,7 +94,6 @@ void Slot2_setMarkLayersAt464(Slot2Marks *self, int show, int startLit)
 }
 
 /* sn-2.95.3-136 */
-
 
 /* Slot2 blink step, once a frame: while armed (bit 15), count 8 frames, then flip the shown bit (14) and show or hide the four mark layers. */
 #define SLOT2_OFFSET_BLINK    0x4A2     /* blink word, not named in Slot2.h */
@@ -144,17 +140,6 @@ void Slot2_blinkMarksAt4A2(Slot2Blink *self)
 
 /* sn-2.95.3-136 */
 
-
-
-
-
-
-
-
-
-
-
-
 /* Constructor of a 8-part display object with a second part record: base setup, then (when its data table matches) the ID data, initial animation and message of both records, and the 0x18 display works. */
 #define IDOBJ_WORK_NUM  0x18
 #define IDOBJ_KIND      8
@@ -162,7 +147,7 @@ void Slot2_blinkMarksAt4A2(Slot2Blink *self)
 typedef struct IdDispObj {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[8];
-    int resHandle;                      /* 0x50 */
+    void *resHandle;                    /* 0x50 */
     char unk54[6];
     unsigned char b5A;                  /* 0x5A */
     unsigned char b5B;                  /* 0x5B */
@@ -204,14 +189,6 @@ void IdDispObj_constructKind8(IdDispObj *self)
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
-
-
 
 /* Set up the door-like object: 1 life, a hit cylinder through the damage manager, the collision box copied from the
  * stack record, solid collision and the hit sub-record. */

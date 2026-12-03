@@ -1,6 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/cIDManager.h"
 
-extern int *D_003C2384;
 extern void CustomIDWork_SetDisp(char *p, int v);
 
 __attribute__((section(".text.Add_nullspeed")))

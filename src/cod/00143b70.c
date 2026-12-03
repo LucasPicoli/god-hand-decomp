@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/classFADE.h"
+#include "godhand/cIDManager.h"
 #include "godhand/cScenario.h"
 #include "godhand/cOl2b.h"
 #include "godhand/cCoreSave.h"
@@ -11,9 +12,7 @@
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void cTaskWork_sleep(void *work, int frames);
 extern void cOl2b_setOpenFix(cOl2b *self);
-extern int D_003C2388;
 extern int cIDBase_initialize(void *part, int a1, int id);
-extern void *cIDManager_getTexAddr_2ACE28(int mgr, int id);
 
 /* Debug overlay owner: the value shown on screen sits at 0x2A08C. */
 typedef struct DebugView {
@@ -21,10 +20,7 @@ typedef struct DebugView {
     int shown;                          /* 0x2A08C */
 } DebugView;
 
-
 extern void func_002A4ED8(DebugView *self);
-
-
 
 /* Refresh the view, reset the text size and print the shown value at (0x28, 0x12C). */
 __attribute__((section(".text.DebugView_printShown")))
@@ -127,10 +123,6 @@ typedef struct IdScreen {
     int count;                          /* 0x90 */
     void *tex;                          /* 0x94 */
 } IdScreen;
-
-
-
-
 
 /* Initialise the four id parts and fetch the screen texture. */
 __attribute__((section(".text.IdScreen_init")))
