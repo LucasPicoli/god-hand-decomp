@@ -3,13 +3,12 @@
 #include "godhand/vu0.h"
 #include "godhand/cIDManager.h"
 #include "godhand/criStm.h"
-#include "godhand/cIDBase.h"
+#include "godhand/cIDObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
 
-extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
@@ -110,44 +109,35 @@ MotionEffectData Motion_seq_readEffectData(const void *src, unsigned char valid)
 
 /* sn-2.95.3-136 */
 
-/* Constructor of the 9-part display object: base setup, then (when its data table matches) the ID data and initial animation, and the 15 display works. */
+/* The open method of cSubScrBonus (retail's name, "12cSubScrBonus"; vtable D_0041F200, slot +0x14): keeps the GameWork flags, loads "idsubscrbonus" the first time (ID data and first animation), then caches the 15 entries. */
 #define IDOBJ_WORK_NUM  0xF
 #define IDOBJ_KIND      9
 
-typedef struct IdDispObj {
-    cIDBaseObj base;                    /* 0x00 */
-    char unk48[8];
-    void *resHandle;                    /* 0x50 */
-    char unk54[6];
-    unsigned char b5A;                  /* 0x5A */
-    unsigned char b5B;                  /* 0x5B */
-    unsigned char b5C;                  /* 0x5C */
-    unsigned char b5D;                  /* 0x5D */
-    char unk5E[2];
-    int state;                          /* 0x60 */
-    char unk64[0x1C];
+typedef struct cSubScrBonus {
+    cIDObj obj;                         /* 0x00 */
+    char unk74[0x80 - sizeof(cIDObj)];
     void *work[IDOBJ_WORK_NUM];         /* 0x80 */
     unsigned char bBC;                  /* 0xBC */
-} IdDispObj;
+} cSubScrBonus;
 
 __attribute__((section(".text.IdDispObj_constructKind9")))
-void IdDispObj_constructKind9(IdDispObj *self)
+void IdDispObj_constructKind9(cSubScrBonus *self)
 {
     unsigned short i;
-    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(self);
+    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(self, D_0041F1F0) != 0) {
-        cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->resHandle);
+        cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(self, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);
-        self->base.playing = 1;
-        self->state = 6;
-        self->b5A = 0;
-        self->b5B = 0;
-        self->b5C = 0;
-        self->b5D = 0;
+        self->obj.base.playing = 1;
+        self->obj.result = 6;
+        self->obj.state = 0;
+        self->obj.step = 0;
+        self->obj.unk5C = 0;
+        self->obj.unk5D = 0;
     }
     for (i = 0; i < IDOBJ_WORK_NUM; i++) {
-        self->work[i] = cIDBase_getIDWork(&self->base, i);
+        self->work[i] = cIDBase_getIDWork(&self->obj.base, i);
     }
     self->bBC = 0;
 }

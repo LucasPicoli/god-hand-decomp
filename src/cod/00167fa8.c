@@ -2,14 +2,13 @@
 
 #include "godhand/cMessDrawFont.h"
 #include "godhand/cIDManager.h"
-#include "godhand/cIDBase.h"
+#include "godhand/cIDObj.h"
 #include "godhand/globals.h"
 
 extern unsigned int cMessCommon_getCodeSize(unsigned int code);
 extern int cMessCommon_isHighCodeEnd(unsigned short code);
 extern int func_002B04C0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *arg);
-extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_restartAnim(void *self);
 extern float Curve_sample(void *a0, int a1, int a2, int a3);
@@ -50,39 +49,32 @@ typedef struct IdDispLink {
     unsigned int flags;                 /* 0x2C */
 } IdDispLink;
 
-typedef struct IdDispObj16 {
-    cIDBaseObj base;                    /* 0x00 */
-    char unk48[8];
-    void *resHandle;                    /* 0x50 */
-    char unk54[6];
-    unsigned char variantCopy;          /* 0x5A */
-    char unk5B[5];
-    int state;                          /* 0x60 */
-    unsigned char variant;              /* 0x64 */
-    char unk65[0x1B];
+typedef struct cSubScrShopEntrance {
+    cIDObj obj;                         /* 0x00 obj.sel is the variant, obj.state its copy */
+    char unk74[0x80 - sizeof(cIDObj)];
     void *work[IDOBJ16_WORK_NUM];       /* 0x80 */
     char unk90;
     unsigned char clearByte;            /* 0x91 */
-} IdDispObj16;
+} cSubScrShopEntrance;
 
-/* Constructor of the kind 0x16 display object: base setup, then (when its data table matches) the ID data and first animation, the four display works, and for variant 1 the copied variant byte and the hide flag cleared on the last work. */
+/* The open method of cSubScrShopEntrance (retail's name, "19cSubScrShopEntrance"; vtable D_0041FC60, slot +0x14): keeps the GameWork flags, loads "idskillshopIn" the first time (ID data and first animation), caches the four entries, and for variant 1 copies the variant byte and clears the hide flag on the last entry. */
 __attribute__((section(".text.IdDispObj16_construct")))
-void IdDispObj16_construct(IdDispObj16 *self)
+void IdDispObj16_construct(cSubScrShopEntrance *self)
 {
     int i;
-    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(self);
+    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(self, D_0041FC50) != 0) {
-        cIDManager_setIDData(*D_003C2384, IDOBJ16_KIND, self->resHandle);
+        cIDManager_setIDData(*D_003C2384, IDOBJ16_KIND, self->obj.resHandle);
         cIDBase_initialize(self, IDOBJ16_KIND, 0);
         cIDBase_restartAnim(self);
-        self->state = IDOBJ16_PLAYING;
+        self->obj.result = IDOBJ16_PLAYING;
     }
     for (i = 0; i < IDOBJ16_WORK_NUM; i++) {
-        self->work[i] = cIDBase_getIDWork(&self->base, i);
+        self->work[i] = cIDBase_getIDWork(&self->obj.base, i);
     }
-    if (self->variant == 1) {
+    if (self->obj.sel == 1) {
         IdDispLink *link;
-        self->variantCopy = self->variant;
+        self->obj.state = self->obj.sel;
         link = (IdDispLink *)self->work[3];
         link->flags &= ~IDOBJ16_LINK_HIDE;
     }
