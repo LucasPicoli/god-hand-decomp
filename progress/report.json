@@ -1,19 +1,19 @@
 {
   "measures": {
-    "fuzzy_match_percent": 66.789505,
+    "fuzzy_match_percent": 66.79444,
     "total_code": "2836320",
-    "matched_code": "1894364",
-    "matched_code_percent": 66.789505,
+    "matched_code": "1894504",
+    "matched_code_percent": 66.79443,
     "total_data": "3975100",
     "matched_data": "3299928",
     "matched_data_percent": 83.01497,
     "total_functions": 10573,
-    "matched_functions": 9702,
-    "matched_functions_percent": 91.76204,
-    "complete_code": 1877176,
-    "complete_code_percent": 66.18350538726237,
+    "matched_functions": 9703,
+    "matched_functions_percent": 91.77149,
+    "complete_code": 1877328,
+    "complete_code_percent": 66.18886444406837,
     "total_units": 13897,
-    "complete_units": 4102
+    "complete_units": 4103
   },
   "units": [
     {
@@ -615531,16 +615531,19 @@
     {
       "name": "src/cod/event/cSceAtUnit",
       "measures": {
-        "fuzzy_match_percent": 7.894737,
+        "fuzzy_match_percent": 100.0,
         "total_code": "152",
-        "matched_code": "12",
-        "matched_code_percent": 7.8947363,
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 1,
-        "matched_functions_percent": 50.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "152",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 1
+        "total_units": 1,
+        "complete_units": 1
       },
       "sections": [
         {
@@ -615556,7 +615559,7 @@
         {
           "name": ".text",
           "size": "160",
-          "fuzzy_match_percent": 7.894737,
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
@@ -615576,11 +615579,13 @@
         {
           "name": "cSceAtUnit_AtInit",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "16"
         }
       ],
       "metadata": {
+        "complete": true,
         "progress_categories": [
           "engine",
           "engine.event"
@@ -619624,20 +619629,20 @@
       "id": "engine",
       "name": "Game engine",
       "measures": {
-        "fuzzy_match_percent": 66.06316,
+        "fuzzy_match_percent": 66.06836,
         "total_code": "2697600",
-        "matched_code": "1782120",
-        "matched_code_percent": 66.06316,
+        "matched_code": "1782260",
+        "matched_code_percent": 66.06836,
         "total_data": "3975100",
         "matched_data": "3299928",
         "matched_data_percent": 83.01497,
         "total_functions": 9731,
-        "matched_functions": 8911,
-        "matched_functions_percent": 91.57332,
-        "complete_code": "1766604",
-        "complete_code_percent": 65.48798,
+        "matched_functions": 8912,
+        "matched_functions_percent": 91.583595,
+        "complete_code": "1766756",
+        "complete_code_percent": 65.49362,
         "total_units": 13385,
-        "complete_units": 3618
+        "complete_units": 3619
       }
     },
     {
@@ -619682,19 +619687,19 @@
       "id": "engine.event",
       "name": "Event",
       "measures": {
-        "fuzzy_match_percent": 94.88304,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2736",
-        "matched_code": "2596",
-        "matched_code_percent": 94.88304,
+        "matched_code": "2736",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 26,
-        "matched_functions": 25,
-        "matched_functions_percent": 96.15385,
-        "complete_code": "2584",
-        "complete_code_percent": 94.44444,
+        "matched_functions": 26,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2736",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 4,
-        "complete_units": 3
+        "complete_units": 4
       }
     },
     {
