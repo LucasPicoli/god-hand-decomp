@@ -50715,3 +50715,4 @@ pl00_CkSubScreenOrForced = 0x0012BAF0; // type:func
 cObj_isStepActive = 0x001C2328; // type:func
 SfdHn_acceptsRequest = 0x00353348; // type:func
 cRoomJump_findRecord = 0x002BEAA8; // type:func
+func_00349590 = 0x00349590; // type:func
