@@ -3296,6 +3296,8 @@
 !include/godhand/cObjBase.h
 !include/godhand/cGameObj.h
 !include/godhand/cEma2.h
+!include/godhand/cEma5.h
+!include/godhand/cEma6.h
 !include/godhand/cEm00.h cEma2.h cGameObj.h cObjBase.h cObj.h
 !include/godhand/Sfd.h
 !include/godhand/SmoData.h
