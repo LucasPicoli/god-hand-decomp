@@ -32,7 +32,7 @@ void func_001627D8(cSubScrMap *a0) {
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&a0->obj);
     *(short *)(s1 + 0x134) = 0;
     *(short *)(s1 + 0x136) = 0;
-    if (func_00161500(s1, &D_0041F430) != 0) {
+    if (func_00161500(&a0->obj, D_0041F430) != 0) {
         cIDManager_setIDData(*D_003C2384, 7, a0->obj.resHandle);
         cIDBase_initialize(s1, 7, 0);
         cIDBase_restartAnim(s1);
