@@ -43,8 +43,7 @@
  *   - a block-local `one` where retail returns the register it stored;
  *   - one local for every distance limit (distLimit) and one for every angle
  *     limit (angLimit);
- *   - EM_VEC_SUB and cEffectParam_initB, local variants of two header
- *     inlines.
+ *   - EM_VEC_SUB, a local variant of a header inline.
  * Renaming a local is safe. Moving a declaration or a statement is not.
  */
 #include "include_asm.h"
@@ -121,26 +120,6 @@ extern s32 cEm00_startGotoToFire(void *a0);
             (d).z = ret_.z;                                     \
         }                                                       \
     }
-
-/* cEffectParam_init of cObjBase.h with the byte fields stored in ascending
- * order, which is the order retail has here. Four matched functions take the
- * header's order, so the header stays as it is. */
-static __inline__ void cEffectParam_initB(cEffectParam *p)
-{
-    cVec_set4(&p->color, 1.0f, 1.0f, 1.0f, 1.0f);
-    cEffectParam_zero(&p->unk10);
-    cEffectParam_zero(&p->unk20);
-    cVec_set4(&p->scale, 1.0f, 1.0f, 1.0f, 1.0f);
-    p->size = 1.0f;
-    p->unk44 = 0;
-    p->flags = 0;
-    p->unk4C = -1;
-    p->unk4D = 0;
-    p->unk4E = 0;
-    p->unk4F = 0xFF;
-    p->unk50 = 0;
-    cEffectParam_zero(&p->unk60);
-}
 
 __attribute__((section(".text.func_00262AA8")))
 s32 func_00262AA8(cEm00 *self) {
@@ -4204,7 +4183,7 @@ block_1056:
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        cEffectParam_initB(&param);
+        cEffectParam_init(&param);
         param.unk70 = 0;
         param.size = self->scale.y;
         param.unk72 = 0;
