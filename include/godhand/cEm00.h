@@ -128,14 +128,18 @@ struct cOmWeapon;
 
 /* Bits of emFlags (0x16D0). */
 #define EMFLAG_ARMOR         0x1000      /* while set, a hit that leaves hp above 0 gets no hit reaction (func_0020A178, 0x20A3E8) */
+#define EMFLAG_NO_SOLID      0x10000     /* set with the solid collision turned off (func_00243408 every frame, func_00210EE8) */
 #define EMFLAG_RUSH          0x800000    /* set every frame of an attack's approach steps; func_00208BE0 and func_0020A178 test it */
 
 /* An enemy's turn toward the player per frame at speed rate 1: pi/32. */
 #define EM_TURN_RATE         0.09817477f
 
+#define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
+/* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
+ * (func_0023F028, func_0023AAD0, func_0020F3C0, func_0020FBB8, func_002112F0, func_00244CF8). */
+#define CEM00_FLAG2_STORED_WAIT 0x08000000
 /* Bit 31 of emFlags2: set by cEm00::setNeckMoveOff, cleared by setNeckMoveOn.
  * While it is set, func_00269B50 holds neckYaw at 0. */
-#define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
 #define CEM00_FLAG2_NECK_OFF 0x80000000
 
 /* The method table at 0x214. Each method is a short delta, added to this
@@ -224,7 +228,8 @@ typedef struct cEm00 {
     int unk6A0;                             /* 0x6A0 nonzero: func_0012A108 skips its burning-bomb check */
     char unk6A4[0x10];
     struct cEm00 *foe;                      /* 0x6B4 the other enemy this one works with */
-    char unk6B8[0x18];
+    char unk6B8[0x8];
+    cVec walkGoal;                          /* 0x6C0 the point the enemy walks to (func_00245538 fills it from FindNodeByHit_2C2490) */
     cVec unk6D0;                            /* 0x6D0 */
     float unk6E0;                           /* 0x6E0 copied to the facing angle (rot.y) at the start of a step */
     struct cOm60 *held[2];                  /* 0x6E4 objects held in the hands, made by func_0026A638 */
@@ -247,7 +252,8 @@ typedef struct cEm00 {
     int sub0;                               /* 0x748 child object, its own state bytes follow the enemy's */
     int sub1;                               /* 0x74C */
     int sub2;                               /* 0x750 */
-    char unk754[0xC];
+    char unk754[0x8];
+    float unk75C;                           /* 0x75C */
     float unk760;                           /* 0x760 */
     char unk764[0x4];
     float unk768;                           /* 0x768 angle tested against pi/4 before the attack */
