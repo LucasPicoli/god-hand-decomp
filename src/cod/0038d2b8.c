@@ -56,6 +56,7 @@ the executable file might be covered by the GNU General Public License. */
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/newlibStdlib.h"
 
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */
@@ -99,8 +100,6 @@ extern double func_003903E8(const char *, char **);        /* _IO_strtod */
 #define _IO_strtod func_003903E8
 extern const unsigned char *func_0038E030(char *tab, const unsigned char *fmt);
 #define __sccl func_0038E030
-extern unsigned long func_003A9228(const char *, char **, int);  /* strtoul */
-extern long func_003AD0C0(const char *, char **, int);           /* strtol  */
 #define strtoul func_003A9228
 #define strtol  func_003AD0C0
 
