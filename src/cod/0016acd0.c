@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/cIDMenuPanel.h"
+#include "godhand/cSubScrShopMain.h"
 
 extern void cIDBase_trans(void *a0);
 extern unsigned char D_005864F0[];
@@ -19,35 +19,12 @@ extern void func_0032DF70(void *a0, int a1, int a2);
 extern void func_0032DA28(void *a0, int a1, int a2);
 extern void func_00374958(void *a0, float f);
 
-#define SHOP_INPUTS  5                  /* combo inputs shown at once */
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-/* cSubScrShopMain, retail's name (its type-info function func_0016C1E8
- * registers "15cSubScrShopMain"): the shop's main sub-screen, with a second
- * display at 0xD0 and the combo input display at 0x210. */
-typedef struct cSubScrShopMain {
-    cIDPanelHead head;                  /* 0x000 */
-    char unk064[0xD0 - 0x64];
-    cIDBaseObj subBase;                 /* 0x0D0 */
-    char unk118[0x210 - 0x118];
-    cIDBaseObj inputBase;               /* 0x210 entry 0 drawn once per shown input */
-    char unk258[0x260 - 0x258];
-    short inputTimer[SHOP_INPUTS];      /* 0x260 frames each shown input stays up */
-    char unk26A[2];
-    int input[SHOP_INPUTS];             /* 0x26C input shown in each slot */
-} cSubScrShopMain;
-
 __attribute__((section(".text.func_0016ACD0")))
 void func_0016ACD0(cSubScrShopMain *self)
 {
     unsigned short i;
 
-    if (self->head.state == 3) {
+    if (self->obj.state == 3) {
         for (i = 0; i < SHOP_INPUTS; i++) {
             short *tbl = self->inputTimer;
             short *q = tbl + i;
@@ -67,22 +44,13 @@ void func_0016ACD0(cSubScrShopMain *self)
         }
     }
     cIDBase_trans(&self->subBase);
-    cIDBase_trans(&self->head.base);
+    cIDBase_trans(&self->obj.base);
 }
 
-/* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_0019B580")))
 void func_0019B580(void *a0)
@@ -153,15 +121,9 @@ void func_0019B580(void *a0)
     }
 }
 
-/* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBase.h"
-
-
-
-
-
 
 typedef struct Vec4 {
     float x;
@@ -169,7 +131,6 @@ typedef struct Vec4 {
     float z;
     float w;
 } Vec4;
-
 
 typedef struct Frame {
     Vec4 a;               /* 0x00 */
@@ -271,15 +232,6 @@ void func_001BFD28(void *a0)
     }
 }
 
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_00373D90")))
 int func_00373D90(void *a0, int a1, void *a2, int a3)
 {
@@ -327,16 +279,6 @@ int func_00373D90(void *a0, int a1, void *a2, int a3)
     func_003741B0(o, 2.0f);
     return 1;
 }
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_00374360")))
 int func_00374360(void *a0, int a1, void *a2)

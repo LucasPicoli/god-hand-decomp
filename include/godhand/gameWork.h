@@ -104,6 +104,18 @@ extern GameWork D_007474A0;
 #define GAMEWORK_AT(field) \
     (*(__typeof__(D_007474A0.field) *)((char *)&D_007474A0 + (int)&((GameWork *)0)->field))
 
+/* GameWork 0x5D8..0x5E3 seen from D_00747A78, its flags5D8 under its own
+ * symbol. Some code takes D_00747A78's address once (0x16892C) and reads
+ * flags5E0 at +8 from it (0x16893C); it reads the words through this view. */
+typedef struct GameFlagWords {
+    int flags5D8;               /* 0x5D8 */
+    char pad5DC[4];
+    unsigned int flags5E0;      /* 0x5E0 */
+} GameFlagWords;
+typedef char GameFlagWords_size_check[sizeof(GameFlagWords) == 0xC ? 1 : -1];
+
+#define GAME_FLAG_WORDS (*(GameFlagWords *)&D_00747A78)
+
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 
 /* 1 when the game runs in PAL mode. */

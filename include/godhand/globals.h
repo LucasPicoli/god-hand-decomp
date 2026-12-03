@@ -567,6 +567,7 @@ extern int D_0041FC28;
 extern char D_0041FC50[];
 extern char D_0041FC60[];
 extern int D_0041FCA0;
+extern char D_0041FCD0[];
 extern char D_0041FDF8[];
 extern int D_0041FE38;
 extern float D_0041FE60[];
