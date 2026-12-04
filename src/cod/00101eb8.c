@@ -6,11 +6,11 @@
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
+#include "godhand/gameWork.h"
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
-extern unsigned int D_00747A78;
 extern void cEmBase_setTalkButton(void);
 extern int Getplayer(void);
 extern void cObjBase_SetSeqEffect(void *a0);

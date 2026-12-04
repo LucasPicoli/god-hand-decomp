@@ -1,8 +1,8 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cScenario.h"
+#include "godhand/gameWork.h"
 
 extern char D_00754C58[];
-extern int D_00747A78;
 extern void func_00319520(int);
 extern void *cObjBaseArray_SearchOM(char *arr, long mask);
 

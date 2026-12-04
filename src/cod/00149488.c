@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/gameWork.h"
 
 extern float cEmManage_GetSpeedRate(void *manager);
 extern unsigned short GetField_BEE_2B1290(void);
@@ -127,8 +128,6 @@ void *EntPool_allocClear(EntPool *self)
     func_003A52F0((void *)ent, 0, POOLENT_SIZE);
     return func_00148358((void *)ent);
 }
-
-extern unsigned int D_00747A78;         /* system flags */
 
 typedef struct { char b[8]; } SysFlags8;
 

@@ -2,10 +2,10 @@
 
 #include "godhand/PadRec.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern int D_00747A0C;
 extern unsigned int D_00747A34;
-extern int D_00747A78;
 extern void func_0031B410(void *ctx, void *out);
 extern void func_0031B4B8(void *ctx, void *out);
 extern void func_0031B2E0(void *ctx, void *out);

@@ -1,11 +1,11 @@
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/gameWork.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern char *D_00754C38;
 extern char *D_00754C30;
 extern char D_0061B644;
-extern unsigned int D_00747A78;
 extern unsigned short D_00747A50;
 
 __attribute__((section(".text.setColorScrollLayer")))

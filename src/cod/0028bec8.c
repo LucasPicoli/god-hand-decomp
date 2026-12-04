@@ -1,9 +1,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int D_00747A78;
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);

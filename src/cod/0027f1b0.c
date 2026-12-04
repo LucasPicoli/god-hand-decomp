@@ -8,13 +8,11 @@
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
 
-#define SYS_FLAG_FREEZE   0x40000000    /* D_00747A78: enemies skip their update */
 #define DEG_TO_RAD        0.017453292f
 
 /* This enemy keeps its wobble angle at 0x15B0, where cEm00.h has cEma2's gotoFlags. */
 #define EM_WOBBLE(self)   (*(float *)((char *)(self) + 0x15B0))
 
-extern unsigned int D_00747A78;         /* system flags */
 extern void SetMotionStep(void *a0, float f12);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_0027F3A0(char *self);
@@ -28,6 +26,7 @@ extern float Adjust_theta(float angle);
 extern void cModel_ScrollTexture(cModel *a0, float f);
 
 #include "godhand/emPhaseTable.h"
+#include "godhand/gameWork.h"
 
 __attribute__((section(".text.func_0027F1B0")))
 void func_0027F1B0(cEm00 *self)
@@ -35,7 +34,7 @@ void func_0027F1B0(cEm00 *self)
     float rate;
     float scroll;
 
-    if (D_00747A78 & SYS_FLAG_FREEZE)
+    if (D_00747A78 & GAMEFLAG_FREEZE)
         return;
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     self->speedRate = rate;

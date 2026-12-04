@@ -1,10 +1,10 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern int D_00754200;
 extern int D_00580D40;
-extern int D_00747A78[];
 
 __attribute__((section(".text.IsSlotArrayValid_1FF540")))
 int IsSlotArrayValid_1FF540(int *a0) {
@@ -80,7 +80,7 @@ void SetColorRgba_1FFE60(int a0, int a1, int a2, int a3, int t0) {
 
 __attribute__((section(".text.InitSlotParams_200658")))
 void InitSlotParams_200658(void) {
-    func_003A52F0(&D_00747A78, 0, 8);
-    D_00747A78[2] = D_00747A78[2] & ~0x100000;
+    func_003A52F0(&GAMEWORK_AT(flags5D8), 0, 8);
+    GAMEWORK_AT(flags5E0) = GAMEWORK_AT(flags5E0) & ~0x100000;
     *(float*)((char*)Getplayer() + 0x54C) = 30.0f;
 }

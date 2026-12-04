@@ -5,11 +5,11 @@
 #include "godhand/vu0.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cSubScrMenu.h"
+#include "godhand/gameWork.h"
 
 extern void cHeap_free(int heap, int *block);
 extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, char *heap, int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWait(char *dvd, int id);
-extern unsigned int D_00747A78;
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 extern void cCamManager_setSubScrCamera(void *cam, int mode);
 

@@ -3,12 +3,12 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/gameWork.h"
 
 extern void *cSnd_GetSeData(void *a0, int a1);
 extern int cSeData_IsAlive(void *p);
 extern void cSndSeVoice_Unlink(void *a0);
 extern unsigned int D_00747A84;
-extern int D_00747A78;
 extern unsigned int irand(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0012C348(void *a0, int a1);

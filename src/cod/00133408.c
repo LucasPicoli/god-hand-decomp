@@ -4,8 +4,8 @@
 #include "godhand/cGrid.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A78;
 extern char D_00747A50[];
 extern char D_005864F0[];
 

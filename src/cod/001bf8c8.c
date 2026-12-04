@@ -5,7 +5,6 @@
 #include "godhand/criStm.h"
 #include "godhand/DispMgr.h"
 extern void cTaskWork_exit(cTaskWork *self);
-extern unsigned int D_00747A78;         /* system flags */
 
 /* A gimmick that shows a tutorial page. */
 typedef struct cOmTutorial {
@@ -35,8 +34,8 @@ void func_001BF8C8(cOmTutorial *self)
         cTaskWork_sleep(D_003C2F84->task.cur, 1);
         state = Cockpit->tutorial.unkB8;
     } while (state != 0);
-    func_003A52F0(&D_00747A78, 0, 8);
-    func_003A52F0((char *)&D_00747A78 + 8, 0, 4);
+    func_003A52F0(&GAMEWORK_AT(flags5D8), 0, 8);
+    func_003A52F0(&GAMEWORK_AT(flags5E0), 0, 4);
     sc = D_003C2F84;
     idx = sc->task.curNo;
     if (idx >= 0)
