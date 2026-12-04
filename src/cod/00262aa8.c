@@ -75,7 +75,6 @@ extern s32 IsByte2F5Eq7_WhenByte2F4Zero_10B670(void *a0);
 extern s32 func_0012C4F0(void *a0);
 extern void func_0026EE40(void *a0, s32 a1, s32 a2);
 extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
-extern void *func_00291010(void *a0, void *a1, void *a2, s32 a3, s32 t0, f32 f12, f32 f13, f32 f14);
 extern f32 Turn_dest(void *from, f32 cur, void *to, f32 max);
 extern s32 Obj0000_Get_Field_1560_Bit0_27DD00(void *a0);
 extern s32 getItemNumInRoom(void);
@@ -918,7 +917,7 @@ block_160:
         }
         VU0_LQC2(4, (cVec *)self->pos, 0);
         VU0_SQC2_MEM(4, &d, 0);
-        if (func_00291010(&D_005864F0, &d, self, 0, 0, self->rot.y, 8.0f, 3.1415927f) != NULL) {
+        if (func_00291010(&D_005864F0, &d, self->rot.y, 8.0f, 3.1415927f, (struct cObj *)self, 0, 0) != NULL) {
             break;
         }
         self->mode = 0;
@@ -1097,7 +1096,7 @@ block_197:
                             f32 yaw = capVu0Atan2(dx, dz);
                             VU0_LQC2(4, (cVec *)self->pos, 0);
                             VU0_SQC2_MEM(4, &ret_, 0);
-                            ally = func_00291010(&D_005864F0, &ret_, self, 0, 0, yaw, 1.5f, 0.5235988f);
+                            ally = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f, (struct cObj *)self, 0, 0);
                         }
                         self->unk17A0 = ally;
                         if ((ally != NULL) && (ally->mode == 0) && (ally->actorId == self->actorId)) {
@@ -1625,7 +1624,7 @@ block_331:
                             f32 yaw = capVu0Atan2(dx, dz);
                             VU0_LQC2(4, (cVec *)self->pos, 0);
                             VU0_SQC2_MEM(4, &ret_, 0);
-                            ally2 = func_00291010(&D_005864F0, &ret_, self, 0, 0, yaw, 1.5f, 0.5235988f);
+                            ally2 = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f, (struct cObj *)self, 0, 0);
                         }
                         self->unk17A0 = ally2;
                         if ((ally2 != NULL) && (ally2->mode == 0) && (ally2->actorId == self->actorId)) {

@@ -19,7 +19,6 @@ extern void cOm_attachThrown(struct ThrowerObj *self);
 extern void cCollisionScroll_SetCollEnableByName(cCollisionScroll *self, long name, int on);
 extern void func_00124EC0(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern struct cGameObj *func_00291010(cEmManage *self, cVec *pos, float dir, float range, float angle, void *skip, int mode, int arg4);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void SetMotionStep(void *a0, float f12);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
