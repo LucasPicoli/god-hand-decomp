@@ -1,19 +1,19 @@
 {
   "measures": {
-    "fuzzy_match_percent": 67.15857,
+    "fuzzy_match_percent": 67.93239,
     "total_code": "2836320",
-    "matched_code": "1904832",
-    "matched_code_percent": 67.15858,
+    "matched_code": "1926780",
+    "matched_code_percent": 67.93239,
     "total_data": "3975100",
     "matched_data": "3299928",
     "matched_data_percent": 83.01497,
     "total_functions": 10573,
-    "matched_functions": 9715,
-    "matched_functions_percent": 91.88499,
-    "complete_code": 1887656,
-    "complete_code_percent": 66.55299825125515,
+    "matched_functions": 9716,
+    "matched_functions_percent": 91.89445,
+    "complete_code": 1909604,
+    "complete_code_percent": 67.32681784847972,
     "total_units": 13917,
-    "complete_units": 4113
+    "complete_units": 4114
   },
   "units": [
     {
@@ -450283,30 +450283,24 @@
     {
       "name": "src/cod/00262aa8",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "21948",
+        "matched_code": "21948",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "21948",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 1
+        "total_units": 1,
+        "complete_units": 1
       },
       "sections": [
         {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "size": "21952",
-          "metadata": {}
-        },
-        {
           "name": ".text.func_00262AA8",
+          "size": "21952",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -450315,11 +450309,13 @@
         {
           "name": "func_00262AA8",
           "size": "21948",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
+        "complete": true,
         "progress_categories": [
           "engine"
         ],
@@ -620462,20 +620458,20 @@
       "id": "engine",
       "name": "Game engine",
       "measures": {
-        "fuzzy_match_percent": 66.44795,
+        "fuzzy_match_percent": 67.261566,
         "total_code": "2697600",
-        "matched_code": "1792500",
-        "matched_code_percent": 66.44795,
+        "matched_code": "1814448",
+        "matched_code_percent": 67.261566,
         "total_data": "3975100",
         "matched_data": "3299928",
         "matched_data_percent": 83.01497,
         "total_functions": 9731,
-        "matched_functions": 8923,
-        "matched_functions_percent": 91.69664,
-        "complete_code": "1776996",
-        "complete_code_percent": 65.87322,
+        "matched_functions": 8924,
+        "matched_functions_percent": 91.70692,
+        "complete_code": "1798944",
+        "complete_code_percent": 66.68684,
         "total_units": 13405,
-        "complete_units": 3628
+        "complete_units": 3629
       }
     },
     {

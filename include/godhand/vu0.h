@@ -300,6 +300,24 @@ typedef struct { int w[4]; } vu0_q128_t;
           "r"((void *)(a)), "r"((void *)(b))                           \
         : "memory")
 
+/* VU0_VSUB_XYZ_MEM(v, off, a, b): (v+off).xyz = a.xyz - b.xyz, the last
+ * four instructions of VU0_ZERO_VSUB_XYZ_MEM: lqc2 vf4, lqc2 vf5, vsub.xyz,
+ * sqc2 vf4. It writes the quadword at v+off (the "memory" clobber). Use it
+ * after a separate VU0_SQC2_VF0_MEM where retail keeps a and b live one
+ * instruction longer than the one-statement form does (func_00262AA8). */
+#define VU0_VSUB_XYZ_MEM(v, off, a, b)                                 \
+    __asm__ __volatile__ (                                             \
+        ".set push\n.set noreorder\n"                                  \
+        "lqc2  $vf4, 0(%1)\n"                                          \
+        "lqc2  $vf5, 0(%2)\n"                                          \
+        "vsub.xyz $vf4, $vf4, $vf5\n"                                  \
+        "sqc2  $vf4, %0\n"                                             \
+        ".set pop\n"                                                   \
+        :                                                              \
+        : "m"(*(vu0_q128_t *)((char *)(v) + (off))),                   \
+          "r"((void *)(a)), "r"((void *)(b))                           \
+        : "memory")
+
 /* VU0_ZERO_VSUB_XYZ_TO(v, off, a, b): the same five instructions as
  * VU0_ZERO_VSUB_XYZ_MEM, with (v+off) as an output operand. It is the one
  * asm in this file that isn't volatile: in func_00249770, retail forms the

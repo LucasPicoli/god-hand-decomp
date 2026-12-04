@@ -1,4 +1,4 @@
-/* SN ProDG ee-gcc 2.95.3 TU. The C body is a near match behind NON_MATCHING. */
+/* SN ProDG ee-gcc 2.95.3 matched TU. */
 /* src/cod/00262aa8.c - func_00262AA8, the next action of a cEm00 enemy.
  *
  * The enemy step functions call it while the enemy is free to act. It returns
@@ -20,22 +20,23 @@
  *      the player and to the wall point, the game level and irand(). Most
  *      arms end in the same four byte stores and return 1.
  *
- * Status: 5,452 of retail's 5,487 instruction words (99.4 %) when the body is
- * assembled by the SN assembler, which adds the 30 nops retail has after
- * mtc1. 22 of the 35 differing words are the %lo halves of the 24 jump tables
- * this TU emits; they go away once the tables come from the rodata blob. The
- * other 13 words are at two places:
- *   - the switch at 0x002663B4 (and its twin at 0x0026781C): retail computes
- *     the table index before it copies emNo to a second register, this body
- *     copies first;
- *   - the two EM_VEC_SUB sites (0x00263B00, 0x00264478): retail stores the
- *     difference through 0x20($sp) and loads the address late, this body
- *     loads the address first. The registers agree.
- * The default build takes the retail bytes through INCLUDE_ASM.
+ * Byte-exact under sn-2.95.3-136 with the SN assembler (as: "sn"), which adds
+ * the nop retail has after each mtc1. The 24 jump tables stay in the split
+ * rodata blob (D_00444100..D_00444E00): compile_units[].extern_jtbl deletes
+ * the tables this TU emits and points each %hi/%lo at the blob symbol, and
+ * config/jtbl_extern_words.txt keeps the 24 labelled head entries as raw
+ * words.
  *
  * What the body keeps on purpose, because each one moved bytes:
  *   - `goto ret0` for every return 0 and `goto ret1` for the 22-arm join, in
- *     place of a return statement at the site;
+ *     place of a return statement at the site. One site is the other way
+ *     round: the emNo 0x23B test near the top ends in a plain `return 0`.
+ *     With `goto ret0` there the compiler carries that emNo load down to the
+ *     0x26A test in its own register; retail reads it through the register
+ *     the other emNo tests share;
+ *   - every emNo test reads self->emNo directly. The compiler then keeps one
+ *     register for the value across the tests near the top and the switch at
+ *     0x002663B4. A local for emNo splits that register in two;
  *   - the four byte stores written out at every arm, in the order each site
  *     needs, so the compiler merges them into retail's shared tails;
  *   - the gotos that remain go to tails the compiler shares only in that
@@ -46,9 +47,6 @@
  *   - EM_VEC_SUB, a local variant of a header inline.
  * Renaming a local is safe. Moving a declaration or a statement is not.
  */
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "godhand/vu0.h"
 #include "godhand/cVec.h"
 #include "godhand/cObjBase.h"
@@ -101,18 +99,18 @@ extern s32 cEm00_startIdleApproach(void *a0);
 extern s32 cEm00_startGotoToNearEma2(void *a0);
 extern s32 cEm00_startGotoToFire(void *a0);
 
-/* CVEC_SET_SUB of cVec.h with the temporaries declared in another order and
- * tmp_ reached through a pointer. This order gives retail's registers at
- * both sites; the header's order does not. */
+/* CVEC_SET_SUB of cVec.h with tmp_ zeroed in its own statement. The pointers
+ * a_ and b_ then live one instruction longer, which gives retail's registers
+ * at both sites ($a0, $v1, and $v0 for the address of tmp_). */
 #define EM_VEC_SUB(d, a, b)                                     \
     {                                                           \
         cVec *a_ = (a);                                         \
-        cVec *r_ = &ret_;                                       \
         cVec *b_ = (b);                                         \
-        cVec *t_ = &tmp_;                                       \
+        cVec *r_ = &ret_;                                       \
                                                                 \
-        VU0_ZERO_VSUB_XYZ_MEM(t_, 0, a_, b_);                   \
-        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2(4, &tmp_, 0);                                  \
         VU0_SQC2_MEM(4, &ret_, 0);                              \
         if (&(d) != r_) {                                       \
             (d).x = ret_.x;                                     \
@@ -133,7 +131,6 @@ s32 func_00262AA8(cEm00 *self) {
     f32 angLimit;
     f32 wallTurn;
     f32 plTurn;
-    s32 emNo;
     s32 count;
     s32 level;
     s32 level2;
@@ -275,8 +272,7 @@ s32 func_00262AA8(cEm00 *self) {
             return 1;
         }
     }
-    emNo = self->emNo;
-    if ((emNo == 0x256) || (emNo == 0x27E)) {
+    if ((self->emNo == 0x256) || (self->emNo == 0x27E)) {
         if (self->unk186B != 4) {
             if (self->emFlags2 & 0x04000000) {
                 if (!(self->unk1750 <= 0.0f)) {
@@ -315,7 +311,7 @@ s32 func_00262AA8(cEm00 *self) {
             if (!(self->unk174C <= 0.0f)) {
                 goto block_70;
             }
-            if (!((self->hpMax / 2) >= self->hp) && (emNo != 0x27E)) {
+            if (!((self->hpMax / 2) >= self->hp) && (self->emNo != 0x27E)) {
                 goto block_70;
             }
             if ((D_005CB010 != 0) && (self->playerDist < 16.0f)) {
@@ -351,7 +347,7 @@ s32 func_00262AA8(cEm00 *self) {
 block_69:;
     }
 block_70:
-    if (emNo == 0x265) {
+    if (self->emNo == 0x265) {
         if (!((self->hpMax / 2) < self->hp) && (self->unk744 == 0) && !(self->emFlags2 & 0x20000000) && (self->unk1764 <= 0.0f)) {
             self->mode = 0;
             self->phase = 0x9B;
@@ -373,9 +369,8 @@ block_70:
         self->stepArg = 0;
         return 1;
     }
-    emNo = self->emNo;
-    if ((emNo == 0x23B) && (self->idleTimer > 0.0f)) {
-        goto ret0;
+    if ((self->emNo == 0x23B) && (self->idleTimer > 0.0f)) {
+        return 0;
     }
     if (self->unk1864 != 0) {
         goto ret0;
@@ -392,7 +387,7 @@ block_70:
     if (!(self->emFlags & 0x200000)) {
         goto ret0;
     }
-    if ((emNo ^ 0x26A) != 0) {
+    if ((self->emNo ^ 0x26A) != 0) {
         diff = self->pos->y - Getplayer()->pos->y;
         absDy = (diff < 0.0f) ? -diff : diff;
         if (absDy > 1.5f) {
@@ -4490,6 +4485,3 @@ ret0:
         return 0;
     }
 }
-#else
-INCLUDE_ASM("nonmatching", func_00262AA8);
-#endif
