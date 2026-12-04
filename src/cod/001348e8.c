@@ -72,7 +72,7 @@ int cCollisionSolidManage_ChkHit(cCollisionSolidManage *self, struct cGameObj *o
                 hit = 0;
                 if (a->state == CSOLID_STATE_SPHERE) {
                     if (b->state == CSOLID_STATE_SPHERE) {
-                        if (func_00134CB0(self, unit, a, other, b) != 0)
+                        if (cCollisionSolidManage_pushSphereSphere(self, unit, a, other, b) != 0)
                             hit = 1;
                     } else if (b->state == CSOLID_STATE_BOX) {
                         if (func_00134E18(self, unit, a, other, (cCollisionSolidBox *)b, 0) != 0)

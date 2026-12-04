@@ -227,9 +227,12 @@ int func_002BC0F8(void *a0, void *a1, float r0, float len0, void *b0, void *b1, 
 /* func_002BC0F8 for two capsules that run from the origins of mtxA and mtxB
  * along their local y axes, highA and highB long, with radii rA and rB. */
 int func_002BCF28(void *mtxA, float rA, float highA, void *mtxB, float rB, float highB);
-/* Nonzero when sphere a of unit ua touches sphere b of unit ub (assembly). */
-int func_00134CB0(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cCollisionSolidObj *a,
-                  cCollisionSolidManageUnit *ub, cCollisionSolidObj *b);
+/* Nonzero when sphere a of unit ua touches sphere b of unit ub in the ground
+ * plane, pushing ua's owner out by a share of the depth (ub's share at equal
+ * priority, all of it below ub's, none above) unless ua's priority is 0. */
+int cCollisionSolidManage_pushSphereSphere(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua,
+                                           cCollisionSolidObj *a, cCollisionSolidManageUnit *ub,
+                                           cCollisionSolidObj *b);
 /* Nonzero when sphere a of unit ua touches box b of unit ub, pushing ua's
  * owner out (ub's when swapped); swapped is 1 when the box is the solid being checked. */
 int func_00134E18(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cCollisionSolidObj *a,
