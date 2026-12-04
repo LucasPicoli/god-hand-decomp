@@ -21,7 +21,7 @@ extern void CustomIDWork_SetColorAnimSin(void *work, int from, int to, int frame
 extern void CustomIDWork_ResetColorAnim(void *work);
 extern cVec D_00747B00;                 /* the zero vector */
 
-/* The open method of cSubScrGodReel (retail's name, "14cSubScrGodReel"; vtable D_0041F388, slot +0x14): keeps the GameWork flags, loads "idsubscrgodreel" the first time (ID data, first animation and message), then caches the 27 entries. */
+/* The open method of cSubScrGodReel (retail's name, "14cSubScrGodReel"; vtable D_0041F388, slot +0x14): keeps the GameWork flags, loads "idsubscrgodreel" if it is not loaded yet, then, once it is loaded, sets the ID data, first animation and message; caches the 27 entries and clears bEC..bEF. */
 
 #define IDOBJ_WORK_NUM  0x1B
 #define IDOBJ_KIND      6

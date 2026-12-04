@@ -109,7 +109,7 @@ MotionEffectData Motion_seq_readEffectData(const void *src, unsigned char valid)
 
 /* sn-2.95.3-136 */
 
-/* The open method of cSubScrBonus (retail's name, "12cSubScrBonus"; vtable D_0041F200, slot +0x14): keeps the GameWork flags, loads "idsubscrbonus" the first time (ID data and first animation), then caches the 15 entries. */
+/* The open method of cSubScrBonus (retail's name, "12cSubScrBonus"; vtable D_0041F200, slot +0x14): keeps the GameWork flags, loads "idsubscrbonus" if it is not loaded yet, then, once it is loaded, sets the ID data and first animation; caches the 15 entries and clears bBC. */
 #define IDOBJ_WORK_NUM  0xF
 #define IDOBJ_KIND      9
 

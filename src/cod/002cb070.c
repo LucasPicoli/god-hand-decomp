@@ -1,4 +1,4 @@
-/* Clears hit, hitSet and the word at 0x28 of the sound manager. */
+/* Clears hit, hitSet and the word at 0x28 of the sound manager (store-rotation order). */
 #include "godhand/cSnd.h"
 
 __attribute__((section(".text.func_002CB070")))

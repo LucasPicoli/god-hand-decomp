@@ -41,7 +41,8 @@ typedef char cIDObj_size_check[sizeof(cIDObj) == 0x74 ? 1 : -1];
  * flags5D8 and flags5E0. */
 void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(cIDObj *self);
 /* Load the id resource name (in the current language) into resHandle unless
- * it is loaded already, and wait for the read; return resHandle. */
+ * it is loaded already, keep the read job in readId and wait for it; return
+ * resHandle. */
 void *func_00161500(cIDObj *self, char *name);
 
 #endif

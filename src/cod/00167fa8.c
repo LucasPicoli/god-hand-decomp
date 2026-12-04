@@ -57,7 +57,7 @@ typedef struct cSubScrShopEntrance {
     unsigned char clearByte;            /* 0x91 */
 } cSubScrShopEntrance;
 
-/* The open method of cSubScrShopEntrance (retail's name, "19cSubScrShopEntrance"; vtable D_0041FC60, slot +0x14): keeps the GameWork flags, loads "idskillshopIn" the first time (ID data and first animation), caches the four entries, and for variant 1 copies the variant byte and clears the hide flag on the last entry. */
+/* The open method of cSubScrShopEntrance (retail's name, "19cSubScrShopEntrance"; vtable D_0041FC60, slot +0x14): keeps the GameWork flags, loads "idskillshopIn" if it is not loaded yet, then, once it is loaded, sets the ID data and first animation; caches the four entries, and for variant 1 copies the variant byte and clears the hide flag on the last entry. */
 __attribute__((section(".text.IdDispObj16_construct")))
 void IdDispObj16_construct(cSubScrShopEntrance *self)
 {

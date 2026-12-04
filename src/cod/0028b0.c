@@ -15,6 +15,7 @@ cEma6 *cEma6_construct(cEma6 *self)
     SET_EM_DATA *set;
     func_0028EB00(self);
     self->base.vtable = D_0044A408;
+    /* retail keeps the record's address in a register (0x28B108); a direct field store folds to one sb */
     set = &self->setData;
     VU0_SQC2_VF0(self, EMA6_OFFSET(setData.pos));
     set->entryNo = CEMA6_ENTRY_NONE;

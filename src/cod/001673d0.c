@@ -99,7 +99,7 @@ void Slot2_blinkMarksAt4A6(Slot2Blink *self)
 
 /* sn-2.95.3-136 */
 
-/* The open method of cSubScrOptionT (vtable D_0041FBE8, slot +0x14): keeps the GameWork flags, loads "idsubscroptionT" the first time (ID data, the first animation and message of both displays), then caches the 0x10 entries and clears the row and the byte after it. */
+/* The open method of cSubScrOptionT (vtable D_0041FBE8, slot +0x14): keeps the GameWork flags, loads "idsubscroptionT" if it is not loaded yet, then, once it is loaded, sets the ID data and the first animation and message of both displays; caches the 0x10 entries and clears the row and the byte after it. */
 #define IDOBJ_KIND      0x1B
 
 __attribute__((section(".text.IdDispObj_constructKind1B")))

@@ -36,8 +36,7 @@ void cEm00_startStagger(EmStagger *self) {
     cSnd_SeCall_2CBA48(&D_005FEE00, 0, EM_SE_STAGGER_B, (cObj *)self, 0, 0, 0, 0);
 }
 
-/* Run the handler for the unit's kind (flags bits 1-2: 0, 2 or 4). Mode 1 only runs for a unit with bit 0 set. */
-
+/* Run the handler for the unit's kind (flags bits 1-2: 0, 2 or 4). HITNODE_MODE_LIVE only runs for a unit with bit 0 set. */
 extern int HitNode_containsQuadPoint(HitNode *node, void *arg);   /* kind 0 */
 extern int func_002C0CB0(HitNode *node, void *arg);   /* kind 4 */
 

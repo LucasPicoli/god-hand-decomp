@@ -44,13 +44,16 @@ extern char D_00448A60[];               /* "LH_03" */
  * appearance picks
  * (appearance 9 also gets a weapon in its hand), builds the damage spheres
  * and the solid collision, looks up the hand meshes and rolls the item it
- * drops. Returns 0 if the model can't be loaded. */
+ * drops. Appearance 8 sets hp to 200 and hides z_mask00/z_mask01;
+ * appearance 14, or setData.flags bit 0x10000000, sets flags bit 0x40. It
+ * hides all eight hand meshes, then shows RH_00 and LH_00 again, and sets
+ * unk15B4..unk15C0 and unk1604. Returns 0 if the model can't be loaded. */
 __attribute__((section(".text.func_00284AF8")))
 int func_00284AF8(cEma2 *self, SET_EM_DATA *data, void *arg)
 {
     /* held's first word also takes cOmBase_childAt's dead count, retail's sw
      * at sp+0 (0x28525C), the slot the sphere's offset then fills; a
-     * separate int count is 88 words off. */
+     * separate int count is 4 instructions short (732 for 736). */
     cVec held __attribute__((aligned(16)));
     cVec ofs __attribute__((aligned(16)));
     cOmBase *child;
@@ -95,7 +98,7 @@ int func_00284AF8(cEma2 *self, SET_EM_DATA *data, void *arg)
             break;
         }
         /* The hp clamp of 0028a2e8.c, which folds away here (retail has two
-         * plain stores, 0x284C1C/0x284C24); the two plain stores are 170 words off. */
+         * plain stores, 0x284C1C/0x284C24); the two plain stores are one instruction short (735 for 736). */
         self->base.hpMax = hp;
         if (hp >= self->base.hpMax) {
             self->base.hp = self->base.hpMax;

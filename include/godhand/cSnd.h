@@ -231,7 +231,8 @@ void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3);
  * point decides (1 when its result word is set); with none, the set's default
  * answer. */
 int cSndSeVoice_ckHitSet(cSnd *self, float *pos);
-/* Clear hit (0x24), hitSet (0x20) and the word at 0x28, in that order. */
+/* Clear hit (0x24), hitSet (0x20) and the word at 0x28. Retail stores 0x28,
+ * 0x24, 0x20; SN rotates the source order into that. */
 void func_002CB070(cSnd *self);
 
 /* The game's one sound manager. */

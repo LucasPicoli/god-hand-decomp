@@ -47,7 +47,10 @@ extern char D_00449008[];               /* "z_hana" */
 /* Sets up an enemy from its room entry: copies the entry, loads the model,
  * sets the model scale for the enemy number, starts the appearance's
  * motion, looks up and hides the meshes, creates the weapons and the child
- * objects some enemies carry. Returns 0 if the model can't be loaded. */
+ * objects some enemies carry. setData.flags bit 0x100 puts weapon kind 0x37F
+ * in weapon[2]; bit 0x200 hands kind 0x369 to func_0028D138. Enemy 0x21C's
+ * scale depends on D_00747A50[1] == 8. Returns 0 if the model can't be
+ * loaded. */
 __attribute__((section(".text.func_0028B190")))
 int func_0028B190(cEma6 *self, SET_EM_DATA *data, void *arg)
 {

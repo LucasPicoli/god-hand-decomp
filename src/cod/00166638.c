@@ -139,7 +139,7 @@ void Slot2_blinkMarksAt4A2(Slot2Blink *self)
 
 /* sn-2.95.3-136 */
 
-/* The open method of cSubScrOption (vtable D_0041FB20, slot +0x14): keeps the GameWork flags, loads "idsubscroption" the first time (ID data, the first animation and message of both displays), then caches the 0x18 entries and clears the row and the answer. */
+/* The open method of cSubScrOption (vtable D_0041FB20, slot +0x14): keeps the GameWork flags, loads "idsubscroption" if it is not loaded yet, then, once it is loaded, sets the ID data and the first animation and message of both displays; caches the 0x18 entries and clears the row and the answer. */
 #define IDOBJ_KIND      8
 
 __attribute__((section(".text.IdDispObj_constructKind8")))
