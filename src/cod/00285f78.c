@@ -3,6 +3,7 @@
 /* cEm00_stepPatrolAttackDrop: a patrolling enemy. It walks to the player (steps 0 to 5),
  * then picks one of three attack motions (steps 6 and 7), and on the drop
  * steps (8 to 13) it spawns its drop item once and winds down. */
+#include "godhand/cEmManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
@@ -10,7 +11,6 @@
 #include "godhand/motion.h"
 
 extern int moveMotion(void *a0);
-extern int func_00291010(void *a0, void *a1, void *a2, int a3, int t0, float f12, float f13, float f14);
 extern int IsEntryActive_1C2490(int a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
@@ -18,13 +18,12 @@ extern void *Getplayer(void);
 extern int irand(void);
 extern int cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
-extern unsigned char D_005864F0[];
 extern int D_007476B0;
 
 __attribute__((section(".text.cEm00_stepPatrolAttackDrop")))
 void cEm00_stepPatrolAttackDrop(cEm00 *self)
 {
-    unsigned char fr[0x20] __attribute__((aligned(16)));
+    cVec fr[2] __attribute__((aligned(16)));
     int next;
     int item;
     cEm00 *player;
@@ -34,7 +33,7 @@ void cEm00_stepPatrolAttackDrop(cEm00 *self)
 
         VU0_LQC2(4, q, 0);
         VU0_SQC2(4, fr, 0);
-        if (func_00291010(D_005864F0, fr, 0, 1, 0, self->rot.y, 10.0f, 3.14159274f) == 0) {
+        if (func_00291010(&D_005864F0, fr, self->rot.y, 10.0f, 3.14159274f, 0, 1, 0) == 0) {
             if ((self->gotoFlags & 4) == 0) {
                 self->step = 8;
             } else {
@@ -88,7 +87,7 @@ void cEm00_stepPatrolAttackDrop(cEm00 *self)
             VU0_LQC2(4, q, 0);
             VU0_SQC2(4, fr, 0);
         }
-        if (func_00291010(D_005864F0, fr, 0, 1, 0, self->rot.y, 10.0f, 3.14159274f) == 0) {
+        if (func_00291010(&D_005864F0, fr, self->rot.y, 10.0f, 3.14159274f, 0, 1, 0) == 0) {
             self->step = self->step + 1;
         }
         break;
@@ -183,18 +182,18 @@ void cEm00_stepPatrolAttackDrop(cEm00 *self)
         if (self->unk15C4 != 0) {
             return;
         }
-        item = cEmManage_CreateItem(D_005864F0, (int)self->pos, self->dropItem, 0);
+        item = cEmManage_CreateItem(&D_005864F0, (int)self->pos, self->dropItem, 0);
         self->unk15C4 = item;
         if (item != 0) {
             VU0_SQC2_VF0(fr, 0x0);
             VU0_SQC2_VF0(fr, 0x10);
-            *(int *)(fr + 0x0) = 0;
-            *(int *)(fr + 0x4) = 0;
-            *(int *)(fr + 0x8) = 0;
-            *(int *)(fr + 0x10) = 0;
-            *(int *)(fr + 0x14) = 0;
-            *(int *)(fr + 0x18) = 0;
-            cObj_setupAimStep2((void *)item, self, 10, fr, fr + 0x10);
+            fr[0].x = 0.0f;
+            fr[0].y = 0.0f;
+            fr[0].z = 0.0f;
+            fr[1].x = 0.0f;
+            fr[1].y = 0.0f;
+            fr[1].z = 0.0f;
+            cObj_setupAimStep2((void *)item, self, 10, fr, &fr[1]);
         }
         self->gotoFlags = self->gotoFlags | 4;
         func_0028FB08(self);

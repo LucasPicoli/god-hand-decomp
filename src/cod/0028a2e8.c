@@ -8,8 +8,6 @@
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 
-extern struct cGameObj *func_00291010(cEmManage *self, cVec *pos, float dir, float range, float angle, void *skip, int mode, int arg4);
-
 /* Takes the hit in damageTake. It returns at once when hp is 0 or less, when
  * there is no take record, when the take's hitFlags bit 0 is clear, or while
  * the enemy still flashes. A hit from the player sets bit 0x40 in the

@@ -813,13 +813,6 @@ int *Obj0000_Set_Fields_00_01_D_00451038_31F488(int *a0, int a1) {
     return a0;
 }
 
-extern int D_003EB308[];
-
-__attribute__((section(".text.Obj0000_Get_D_003EB308_Plus10_By_Index_324808")))
-int Obj0000_Get_D_003EB308_Plus10_By_Index_324808(int a0) {
-    return D_003EB308[a0] + 0x10;
-}
-
 __attribute__((section(".text.Obj0000_Increment_D_003C8100_324E98")))
 void Obj0000_Increment_D_003C8100_324E98(void) {
     D_003C8100 += 1;

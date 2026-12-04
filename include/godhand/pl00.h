@@ -109,6 +109,16 @@ typedef char pl00_chk_15C4[((int)&((pl00 *)0)->unk15C4 == 0x15C4) ? 1 : -1];
 typedef char pl00_chk_161C[((int)&((pl00 *)0)->unk161C == 0x161C) ? 1 : -1];
 typedef char pl00_chk_1684[((int)&((pl00 *)0)->unk1684 == 0x1684) ? 1 : -1];
 
+/* Release the object the player holds (held, 0x640) when the hold count at
+ * 0x648 has run out, or by the object's actorId (0x2FE): for ids 0x200..0x2FF
+ * when cEmManage_ChkActiveEm says it is not active, its byte 0x617 is set, or
+ * its hp (0x54A) is 0 or less and its vtable call at 0xE4 returns 0; for ids
+ * 0x300..0x4FF when objFlags (0x250) has 0x80008000 set or func_001B79E0
+ * returns 0. With flag set, also when the object is more than 6 away on the
+ * ground plane, or more than 0.5 away and over 90 degrees off the player's
+ * facing. s1 is the player; it stays char * as the definition in 00124c30.c
+ * takes it until that is typed. */
+void func_00124C30(char *s1, int flag);
 /* Set blend record 0: moveA and the [0] words of 0x1660, 0x1670, 0x1678, 0x1680. */
 void Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(pl00 *self, int move, int a2, int a3, int a4, short a5);
 /* Set blend record 1: moveB and the [1] words of 0x1660, 0x1670, 0x1678, 0x1680. */

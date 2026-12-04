@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cEmManage.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cCoreSave.h"
@@ -18,8 +19,6 @@ extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
 extern int cSnd_SeEndCk(void *a0, int a1);
-extern int func_00291010(void *a0, void *a1, int a2, int a3, float f12, float f13, float f14, int t0);
-extern char D_005864F0[];
 extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int a4);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cObjBase_KageInit(void *a0, void *a1, void *a2);
@@ -179,7 +178,7 @@ __attribute__((section(".text.func_00288350")))
 void func_00288350(void *a0)
 {
     cObj *s0 = a0;
-    float buf[4];
+    cVec buf __attribute__((aligned(16))); /* sqc2 writes buf; no byte effect */
 
     switch (s0->step) {
     case 0: {
@@ -193,8 +192,8 @@ void func_00288350(void *a0)
         cModel_calcNullPart(s0);
         Add_nullspeed(s0);
         VU0_LQC2(4, *(char **)((char *)s0 + 0xF0), 0);
-        VU0_SQC2(4, buf, 0);
-        if (func_00291010(D_005864F0, buf, 0, 1, s0->rot.y, 10.0f, 3.14159274f, 0) != 0) {
+        VU0_SQC2(4, &buf, 0);
+        if (func_00291010(&D_005864F0, &buf, s0->rot.y, 10.0f, 3.14159274f, 0, 1, 0) != 0) {
             s0->step = s0->step + 1;
         }
         break;
