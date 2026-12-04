@@ -1,36 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cGame.h"
 
 extern unsigned int D_00747A24;
-extern unsigned char D_005CAC90;
 extern int D_00752C00[];
-extern void func_002A5B00(void *a0);
-extern void func_002A6CA8(void *a0);
-extern void func_002A6DA8(void *a0);
-extern void GameInitObj_start(void *a0);
-extern void func_002A5BB8(void *a0);
-extern void GameLoop_stageClearToState3(void *a0);
-extern void func_002A5EC0(void *a0);
-extern void cGame_gameLoop(void *a0);
-extern void func_002A67D0(void *a0);
 extern void cTaskWork_sleep(int a0, int a1);
 extern void cTaskWork_exit(int a0);
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_002A5998")))
 void func_002A5998(void) {
@@ -39,7 +13,7 @@ void func_002A5998(void) {
     while (D_00747A24 & 0x80000000) {
         func_002A6CA8(&D_005CAC90);
         func_002A6DA8(&D_005CAC90);
-        switch (D_005CAC90) {
+        switch (D_005CAC90.state) {
         case 0: GameInitObj_start(&D_005CAC90); break;
         case 1: func_002A5BB8(&D_005CAC90); break;
         case 2: GameLoop_stageClearToState3(&D_005CAC90); break;

@@ -6,6 +6,7 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cGame.h"
 extern char D_00568240[];
 extern void cWorldTime_gameInit(void *w);
 extern void cCamManager_setPlCamera(void *cam, int on);
@@ -50,20 +51,14 @@ extern int D_00747A24;                  /* system state flags */
 
 #define SYS_FLAG_NEW_GAME  0x10
 
-typedef struct GameInitObj {
-    char started;                       /* 0x00 */
-    char unk01[0x1AB];
-    float rate;                         /* 0x1AC */
-} GameInitObj;
-
-/* Start a new game: initialise every manager, set the system flag, mark the object started and set its rate to 0.5. */
+/* Start a new game: initialise every manager, set the system flag, go to state 1 and set the rate to 0.5. */
 __attribute__((section(".text.GameInitObj_start")))
-void GameInitObj_start(GameInitObj *self)
+void GameInitObj_start(cGame *self)
 {
     cWorldTime_gameInit(D_0061A990);
     D_00747A24 |= SYS_FLAG_NEW_GAME;
     cCamManager_setPlCamera(&D_00463050, 0);
-    self->started = 1;
+    self->state = 1;
     cEmManage_reset(D_005864F0);
     func_001FDEA8(&D_00574380);
     cHeatSys_Initialize(D_005CB000);

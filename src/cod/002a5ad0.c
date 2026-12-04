@@ -1,9 +1,10 @@
+#include "godhand/cGame.h"
+
 extern void *PathFinding(void *);
-extern void *func_002A5AD0(char *);
 
 __attribute__((section(".text.func_002A5AD0")))
-void *func_002A5AD0(char *p)
+void *func_002A5AD0(cGame *self)
 {
-    PathFinding(p + 0x18C);
-    return p;
+    PathFinding(self->path);
+    return self;
 }

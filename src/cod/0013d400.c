@@ -12,7 +12,7 @@ void func_0013D400(cCockGameOver *obj)
     unsigned short i;
     int j, k;
 
-    obj->unk92 = 0;
+    obj->step = 0;
     for (i = 0; i < COCKGAMEOVER_ENT_NUM; i++) {
         cIDBase_initIDWork(obj, i);
         obj->ent[i] = cIDBase_getIDWork(&obj->base, i);
@@ -31,5 +31,5 @@ void func_0013D400(cCockGameOver *obj)
     for (k = 0; k < COCKGAMEOVER_CW_NUM; k++)
         CustomIDWork_Main(&obj->cw[k]);
     cIDBase_move(&obj->base2);
-    obj->unk38C = 0;
+    obj->flashStep = 0;
 }

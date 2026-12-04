@@ -7,6 +7,7 @@
 #include "godhand/cGrid.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/cGame.h"
 
 extern void *D_003C264C;
 extern void cSaveManager_stageClear(void *self);
@@ -58,10 +59,10 @@ void cOmDoor_setObjCollision(cOmDoor *self) {
 
 
 __attribute__((section(".text.GameLoop_stageClearToState3")))
-void GameLoop_stageClearToState3(char *state) {
+void GameLoop_stageClearToState3(cGame *self) {
     cSaveManager_stageClear(D_003C264C);
     func_002CABE0(&D_005FEE00);
-    *state = 3;
+    self->state = 3;
 }
 
 /* cSceAtManager: drop the selected unit and its cursor while the lock bit is clear. */
