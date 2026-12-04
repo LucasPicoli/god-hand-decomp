@@ -1,19 +1,19 @@
 {
   "measures": {
-    "fuzzy_match_percent": 66.80121,
+    "fuzzy_match_percent": 66.81841,
     "total_code": "2836320",
-    "matched_code": "1894696",
-    "matched_code_percent": 66.80121,
+    "matched_code": "1895184",
+    "matched_code_percent": 66.81841,
     "total_data": "3975100",
     "matched_data": "3299928",
     "matched_data_percent": 83.01497,
     "total_functions": 10573,
-    "matched_functions": 9704,
-    "matched_functions_percent": 91.780945,
-    "complete_code": 1877520,
-    "complete_code_percent": 66.19563377898122,
-    "total_units": 13899,
-    "complete_units": 4104
+    "matched_functions": 9705,
+    "matched_functions_percent": 91.790405,
+    "complete_code": 1878008,
+    "complete_code_percent": 66.2128391718847,
+    "total_units": 13901,
+    "complete_units": 4105
   },
   "units": [
     {
@@ -303524,9 +303524,11 @@
     {
       "name": "asm/cod/000000.part8677",
       "measures": {
-        "total_code": "488",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -303543,16 +303545,8 @@
         },
         {
           "name": ".text",
-          "size": "488",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_00383F50",
-          "size": "488",
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -304370,9 +304364,11 @@
     {
       "name": "asm/cod/000000.part8699",
       "measures": {
-        "total_code": "2384",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -304389,22 +304385,8 @@
         },
         {
           "name": ".text",
-          "size": "2384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_00385A68",
-          "size": "1072",
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "func_00385E98",
-          "size": "1312",
-          "metadata": {},
-          "address": "1072"
         }
       ],
       "metadata": {
@@ -304487,11 +304469,9 @@
     {
       "name": "asm/cod/000000.part8700",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "2384",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -304508,8 +304488,22 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "2384",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_00385A68",
+          "size": "1072",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "func_00385E98",
+          "size": "1312",
+          "metadata": {},
+          "address": "1072"
         }
       ],
       "metadata": {
@@ -304592,6 +304586,41 @@
     {
       "name": "asm/cod/000000.part8703",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part8704",
+      "measures": {
         "total_code": "1604",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -304631,7 +304660,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part8704",
+      "name": "asm/cod/000000.part8705",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -304666,7 +304695,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part8705",
+      "name": "asm/cod/000000.part8706",
       "measures": {
         "total_code": "344",
         "matched_data_percent": 100.0,
@@ -304707,42 +304736,6 @@
       }
     },
     {
-      "name": "asm/cod/000000.part8706",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "size": "8",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
       "name": "asm/cod/000000.part8707",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -304766,6 +304759,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -304836,7 +304830,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -304907,6 +304900,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -304977,7 +304971,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -305013,6 +305006,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -316921,7 +316915,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -316998,6 +316991,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -318132,6 +318126,41 @@
     {
       "name": "asm/cod/000000.part9050",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9051",
+      "measures": {
         "total_code": "468",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -318161,41 +318190,6 @@
           "size": "468",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9051",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -319104,7 +319098,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -319140,6 +319133,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -321184,9 +321178,11 @@
     {
       "name": "asm/cod/000000.part9129",
       "measures": {
-        "total_code": "448",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -321203,22 +321199,8 @@
         },
         {
           "name": ".text",
-          "size": "472",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_00394F20",
-          "size": "288",
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "func_00395058",
-          "size": "160",
-          "metadata": {},
-          "address": "312"
         }
       ],
       "metadata": {
@@ -321266,11 +321248,9 @@
     {
       "name": "asm/cod/000000.part9130",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "448",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -321287,8 +321267,22 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "472",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_00394F20",
+          "size": "288",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "func_00395058",
+          "size": "160",
+          "metadata": {},
+          "address": "312"
         }
       ],
       "metadata": {
@@ -321322,7 +321316,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -321358,6 +321351,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -321428,7 +321422,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -321464,6 +321457,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322038,6 +322032,41 @@
     {
       "name": "asm/cod/000000.part9150",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9151",
+      "measures": {
         "total_code": "884",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -322067,41 +322096,6 @@
           "size": "884",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9151",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -322310,7 +322304,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322346,6 +322339,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322521,7 +322515,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322557,6 +322550,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322592,7 +322586,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322628,6 +322621,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322663,7 +322657,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322735,6 +322728,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -322749,9 +322743,11 @@
     {
       "name": "asm/cod/000000.part9169",
       "measures": {
-        "total_code": "244",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -322768,16 +322764,8 @@
         },
         {
           "name": ".text",
-          "size": "256",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_003977C8",
-          "size": "244",
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -322825,11 +322813,9 @@
     {
       "name": "asm/cod/000000.part9170",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "244",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -322846,8 +322832,16 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "256",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_003977C8",
+          "size": "244",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -322986,7 +322980,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323022,6 +323015,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323057,7 +323051,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323093,6 +323086,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323338,7 +323332,6 @@
         },
         {
           "name": ".text",
-          "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323374,7 +323367,7 @@
         },
         {
           "name": ".text",
-          "size": "8",
+          "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -323388,6 +323381,42 @@
     },
     {
       "name": "asm/cod/000000.part9185",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9186",
       "measures": {
         "total_code": "192",
         "matched_data_percent": 100.0,
@@ -323418,41 +323447,6 @@
           "size": "192",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9186",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -323815,6 +323809,41 @@
     {
       "name": "asm/cod/000000.part9196",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9197",
+      "measures": {
         "total_code": "744",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -323844,41 +323873,6 @@
           "size": "744",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9197",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -323947,7 +323941,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324053,6 +324046,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324228,7 +324222,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324264,6 +324257,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324614,7 +324608,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324650,6 +324643,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324755,7 +324749,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324862,6 +324855,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -324967,7 +324961,6 @@
         },
         {
           "name": ".text",
-          "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -325003,6 +324996,7 @@
         },
         {
           "name": ".text",
+          "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -325297,6 +325291,41 @@
     {
       "name": "asm/cod/000000.part9233",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9234",
+      "measures": {
         "total_code": "1056",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -325336,7 +325365,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9234",
+      "name": "asm/cod/000000.part9235",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -325371,7 +325400,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9235",
+      "name": "asm/cod/000000.part9236",
       "measures": {
         "total_code": "448",
         "matched_data_percent": 100.0,
@@ -325402,41 +325431,6 @@
           "size": "448",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9236",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -325729,6 +325723,41 @@
     {
       "name": "asm/cod/000000.part9244",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9245",
+      "measures": {
         "total_code": "3548",
         "matched_data_percent": 100.0,
         "total_functions": 3,
@@ -325776,41 +325805,6 @@
         "progress_categories": [
           "engine",
           "sce-runtime"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9245",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
         ],
         "auto_generated": true
       }
@@ -326308,9 +326302,11 @@
     {
       "name": "asm/cod/000000.part9259",
       "measures": {
-        "total_code": "428",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -326327,22 +326323,8 @@
         },
         {
           "name": ".text",
-          "size": "432",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_0039EDB8",
-          "size": "236",
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "func_0039EEA8",
-          "size": "192",
-          "metadata": {},
-          "address": "240"
         }
       ],
       "metadata": {
@@ -326389,6 +326371,53 @@
     },
     {
       "name": "asm/cod/000000.part9260",
+      "measures": {
+        "total_code": "428",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "432",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_0039EDB8",
+          "size": "236",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "func_0039EEA8",
+          "size": "192",
+          "metadata": {},
+          "address": "240"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9261",
       "measures": {
         "total_code": "3264",
         "matched_data_percent": 100.0,
@@ -326519,7 +326548,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9261",
+      "name": "asm/cod/000000.part9262",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -326554,7 +326583,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9262",
+      "name": "asm/cod/000000.part9263",
       "measures": {
         "total_code": "788",
         "matched_data_percent": 100.0,
@@ -326590,41 +326619,6 @@
       "metadata": {
         "progress_categories": [
           "sce-runtime"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9263",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
         ],
         "auto_generated": true
       }
@@ -327353,7 +327347,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -327389,7 +327382,7 @@
         },
         {
           "name": ".text",
-          "size": "8",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -327425,6 +327418,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -327565,7 +327559,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -327601,6 +327594,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -328490,6 +328484,41 @@
     {
       "name": "asm/cod/000000.part9311",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9312",
+      "measures": {
         "total_code": "3996",
         "matched_data_percent": 100.0,
         "total_functions": 13,
@@ -328601,41 +328630,6 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9312",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
       "name": "asm/cod/000000.part9313",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -328729,7 +328723,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -328801,6 +328794,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -329081,7 +329075,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -329117,6 +329110,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -329607,7 +329601,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -329643,6 +329636,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -329972,6 +329966,41 @@
     {
       "name": "asm/cod/000000.part9348",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9349",
+      "measures": {
         "total_code": "3832",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -330001,42 +330030,6 @@
           "size": "3832",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9349",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "size": "8",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -330105,6 +330098,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -330294,6 +330288,41 @@
     {
       "name": "asm/cod/000000.part9356",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9357",
+      "measures": {
         "total_code": "156",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -330323,41 +330352,6 @@
           "size": "156",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9357",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -330405,9 +330399,11 @@
     {
       "name": "asm/cod/000000.part9359",
       "measures": {
-        "total_code": "1468",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -330424,16 +330420,8 @@
         },
         {
           "name": ".text",
-          "size": "1472",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "func_003A96C0",
-          "size": "1468",
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -330481,6 +330469,47 @@
     {
       "name": "asm/cod/000000.part9360",
       "measures": {
+        "total_code": "1468",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "1472",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_003A96C0",
+          "size": "1468",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9361",
+      "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
@@ -330514,7 +330543,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9361",
+      "name": "asm/cod/000000.part9362",
       "measures": {
         "total_code": "4164",
         "matched_data_percent": 100.0,
@@ -330545,41 +330574,6 @@
           "size": "4164",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9362",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -330627,6 +330621,41 @@
     {
       "name": "asm/cod/000000.part9364",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9365",
+      "measures": {
         "total_code": "3844",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -330656,41 +330685,6 @@
           "size": "3844",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9365",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -330969,7 +330963,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -331005,6 +330998,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -331018,6 +331012,41 @@
     },
     {
       "name": "asm/cod/000000.part9374",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9375",
       "measures": {
         "total_code": "1092",
         "matched_data_percent": 100.0,
@@ -331048,41 +331077,6 @@
           "size": "1092",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9375",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -332166,7 +332160,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -332202,6 +332195,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338047,7 +338041,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338083,6 +338076,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338118,7 +338112,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338154,6 +338147,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338434,7 +338428,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -338448,6 +338441,42 @@
     },
     {
       "name": "asm/cod/000000.part9565",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9566",
       "measures": {
         "total_code": "376",
         "matched_data_percent": 100.0,
@@ -338483,41 +338512,6 @@
       "metadata": {
         "progress_categories": [
           "sce-runtime"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9566",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
         ],
         "auto_generated": true
       }
@@ -338700,6 +338694,41 @@
     {
       "name": "asm/cod/000000.part9571",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9572",
+      "measures": {
         "total_code": "3348",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -338729,41 +338758,6 @@
           "size": "3348",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9572",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -339091,6 +339085,41 @@
     {
       "name": "asm/cod/000000.part9581",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9582",
+      "measures": {
         "total_code": "200",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -339130,7 +339159,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9582",
+      "name": "asm/cod/000000.part9583",
       "measures": {
         "total_code": "640",
         "matched_data_percent": 100.0,
@@ -339161,41 +339190,6 @@
           "size": "640",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9583",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -339348,6 +339342,41 @@
     {
       "name": "asm/cod/000000.part9588",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9589",
+      "measures": {
         "total_code": "504",
         "matched_data_percent": 100.0,
         "total_functions": 3,
@@ -339395,41 +339424,6 @@
         "progress_categories": [
           "engine",
           "sce-runtime"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9589",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
         ],
         "auto_generated": true
       }
@@ -339738,7 +339732,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -339774,6 +339767,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -340208,9 +340202,11 @@
     {
       "name": "asm/cod/000000.part9609",
       "measures": {
-        "total_code": "452",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -340227,16 +340223,8 @@
         },
         {
           "name": ".text",
-          "size": "456",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "sceSifExecRequest",
-          "size": "452",
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -340284,11 +340272,9 @@
     {
       "name": "asm/cod/000000.part9610",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "452",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -340305,8 +340291,16 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "456",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sceSifExecRequest",
+          "size": "452",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -340340,7 +340334,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -340376,6 +340369,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -340425,6 +340419,41 @@
     {
       "name": "asm/cod/000000.part9614",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9615",
+      "measures": {
         "total_code": "948",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -340459,41 +340488,6 @@
       "metadata": {
         "progress_categories": [
           "sce-runtime"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9615",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
         ],
         "auto_generated": true
       }
@@ -340571,6 +340565,41 @@
     {
       "name": "asm/cod/000000.part9618",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9619",
+      "measures": {
         "total_code": "520",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -340600,41 +340629,6 @@
           "size": "520",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9619",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -340752,6 +340746,41 @@
     {
       "name": "asm/cod/000000.part9622",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9623",
+      "measures": {
         "total_code": "2800",
         "matched_data_percent": 100.0,
         "total_functions": 4,
@@ -340810,42 +340839,6 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9623",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "size": "32",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
       "name": "asm/cod/000000.part9624",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -340869,6 +340862,7 @@
         },
         {
           "name": ".text",
+          "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -340918,6 +340912,41 @@
     {
       "name": "asm/cod/000000.part9626",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9627",
+      "measures": {
         "total_code": "572",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -340947,41 +340976,6 @@
           "size": "572",
           "metadata": {},
           "address": "40"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9627",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -341120,7 +341114,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341156,6 +341149,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341296,7 +341290,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341332,6 +341325,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341367,7 +341361,6 @@
         },
         {
           "name": ".text",
-          "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341403,6 +341396,7 @@
         },
         {
           "name": ".text",
+          "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341417,9 +341411,11 @@
     {
       "name": "asm/cod/000000.part9639",
       "measures": {
-        "total_code": "352",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -341436,22 +341432,8 @@
         },
         {
           "name": ".text",
-          "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "sceSifRebootIop",
-          "size": "272",
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "DIntr",
-          "size": "80",
-          "metadata": {},
-          "address": "272"
         }
       ],
       "metadata": {
@@ -341499,11 +341481,9 @@
     {
       "name": "asm/cod/000000.part9640",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "352",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -341520,8 +341500,22 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "352",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sceSifRebootIop",
+          "size": "272",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "DIntr",
+          "size": "80",
+          "metadata": {},
+          "address": "272"
         }
       ],
       "metadata": {
@@ -341555,7 +341549,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341591,6 +341584,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341661,7 +341655,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -341697,6 +341690,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342117,7 +342111,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342153,6 +342146,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342307,6 +342301,41 @@
     {
       "name": "asm/cod/000000.part9661",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9662",
+      "measures": {
         "total_code": "112",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -342336,41 +342365,6 @@
           "size": "112",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9662",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -342474,7 +342468,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342546,6 +342539,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342595,9 +342589,11 @@
     {
       "name": "asm/cod/000000.part9669",
       "measures": {
-        "total_code": "692",
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -342614,16 +342610,8 @@
         },
         {
           "name": ".text",
-          "size": "696",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "cbTimerHandler",
-          "size": "692",
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -342671,11 +342659,9 @@
     {
       "name": "asm/cod/000000.part9670",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
+        "total_code": "692",
         "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -342692,8 +342678,16 @@
         },
         {
           "name": ".text",
-          "fuzzy_match_percent": 100.0,
+          "size": "696",
           "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "cbTimerHandler",
+          "size": "692",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -342797,7 +342791,6 @@
         },
         {
           "name": ".text",
-          "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342833,6 +342826,7 @@
         },
         {
           "name": ".text",
+          "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -342846,6 +342840,41 @@
     },
     {
       "name": "asm/cod/000000.part9675",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9676",
       "measures": {
         "total_code": "268",
         "matched_data_percent": 100.0,
@@ -342876,41 +342905,6 @@
           "size": "268",
           "metadata": {},
           "address": "48"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9676",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -342979,7 +342973,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343015,6 +343008,7 @@
         },
         {
           "name": ".text",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343190,7 +343184,6 @@
         },
         {
           "name": ".text",
-          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343226,7 +343219,7 @@
         },
         {
           "name": ".text",
-          "size": "64",
+          "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343262,7 +343255,7 @@
         },
         {
           "name": ".text",
-          "size": "8",
+          "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343298,6 +343291,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -343522,6 +343516,41 @@
     {
       "name": "asm/cod/000000.part9692",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9693",
+      "measures": {
         "total_code": "848",
         "matched_data_percent": 100.0,
         "total_functions": 2,
@@ -343557,41 +343586,6 @@
           "size": "348",
           "metadata": {},
           "address": "552"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9693",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -344374,6 +344368,41 @@
     {
       "name": "asm/cod/000000.part9713",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9714",
+      "measures": {
         "total_code": "76",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -344403,41 +344432,6 @@
           "size": "76",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9714",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -344716,7 +344710,6 @@
         },
         {
           "name": ".text",
-          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -344752,6 +344745,7 @@
         },
         {
           "name": ".text",
+          "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -344801,6 +344795,41 @@
     {
       "name": "asm/cod/000000.part9724",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9725",
+      "measures": {
         "total_code": "284",
         "matched_data_percent": 100.0,
         "total_functions": 1,
@@ -344830,41 +344859,6 @@
           "size": "284",
           "metadata": {},
           "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "engine"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
-      "name": "asm/cod/000000.part9725",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "matched_functions_percent": 100.0,
-        "complete_code_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
         }
       ],
       "metadata": {
@@ -345507,6 +345501,41 @@
     {
       "name": "asm/cod/000000.part9742",
       "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/cod/000000.part9743",
+      "measures": {
         "total_code": "32",
         "matched_data_percent": 100.0,
         "total_functions": 2,
@@ -345552,7 +345581,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9743",
+      "name": "asm/cod/000000.part9744",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -345588,7 +345617,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9744",
+      "name": "asm/cod/000000.part9745",
       "measures": {
         "total_code": "8",
         "matched_data_percent": 100.0,
@@ -345629,7 +345658,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9745",
+      "name": "asm/cod/000000.part9746",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -345664,7 +345693,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9746",
+      "name": "asm/cod/000000.part9747",
       "measures": {
         "total_code": "1164",
         "matched_data_percent": 100.0,
@@ -345705,7 +345734,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9747",
+      "name": "asm/cod/000000.part9748",
       "measures": {
         "total_code": "1200",
         "matched_data_percent": 100.0,
@@ -345746,7 +345775,7 @@
       }
     },
     {
-      "name": "asm/cod/000000.part9748",
+      "name": "asm/cod/000000.part9749",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
@@ -576843,6 +576872,63 @@
       }
     },
     {
+      "name": "src/cod/00383f50",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "488",
+        "matched_code": "488",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "488",
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "488",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text.func_00383F50",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "func_00383F50",
+          "size": "488",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
       "name": "src/cod/00384828",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -619710,20 +619796,20 @@
       "id": "engine",
       "name": "Game engine",
       "measures": {
-        "fuzzy_match_percent": 66.07548,
+        "fuzzy_match_percent": 66.09357,
         "total_code": "2697600",
-        "matched_code": "1782452",
-        "matched_code_percent": 66.07548,
+        "matched_code": "1782940",
+        "matched_code_percent": 66.09357,
         "total_data": "3975100",
         "matched_data": "3299928",
         "matched_data_percent": 83.01497,
         "total_functions": 9731,
-        "matched_functions": 8913,
-        "matched_functions_percent": 91.59387,
-        "complete_code": "1766948",
-        "complete_code_percent": 65.50074,
-        "total_units": 13387,
-        "complete_units": 3620
+        "matched_functions": 8914,
+        "matched_functions_percent": 91.60415,
+        "complete_code": "1767436",
+        "complete_code_percent": 65.51883,
+        "total_units": 13389,
+        "complete_units": 3621
       }
     },
     {
