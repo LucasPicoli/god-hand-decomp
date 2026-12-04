@@ -15,18 +15,6 @@ static __inline__ int motionBlock_at(char *block, int ofs) {
     return *(int *)(block + ofs) + (int)block;
 }
 
-/* Hides a mesh node, if the model has it. */
-static __inline__ void cModelNode_hide(cModelNode *node) {
-    if (node != 0)
-        node->dispFlags |= 1;
-}
-
-/* Shows a mesh node again, if the model has it. */
-static __inline__ void cModelNode_show(cModelNode *node) {
-    if (node != 0)
-        node->dispFlags &= ~1;
-}
-
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
@@ -46,20 +34,12 @@ int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
     cVec centre;
     cVec first;
     cVec *offset;
-    SET_EM_DATA *set = &self->setData;
     char *motion;
     cOmBase *child;
     int n;
     unsigned int roll;
 
-    set->objId = data->objId;
-    cVec_copy3(&set->pos, &data->pos);
-    set->rot = data->rot;
-    set->flags = data->flags;
-    set->seBank = data->seBank;
-    set->seNo = data->seNo;
-    set->appPattern = data->appPattern;
-    set->entryNo = data->entryNo;
+    SET_EM_DATA_copy(&self->setData, data);
     /* The room entry's number is also the enemy number. */
     self->base.emNo = data->seBank;
     if (func_0028AC58(self) == 0) {

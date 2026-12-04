@@ -121,6 +121,20 @@ typedef struct cModelNode {
     cMeshInfo *info;                    /* 0x414 */
 } cModelNode;
 
+/* Hide a mesh node; node is 0 when the model has no mesh of that name. */
+static __inline__ void cModelNode_hide(cModelNode *node)
+{
+    if (node != 0)
+        node->dispFlags |= CMODEL_NODE_HIDE;
+}
+
+/* Show a mesh node again; node is 0 when the model has no mesh of that name. */
+static __inline__ void cModelNode_show(cModelNode *node)
+{
+    if (node != 0)
+        node->dispFlags &= ~CMODEL_NODE_HIDE;
+}
+
 /* The display-list header that opens each of the model's draw packets. The
  * DMA tags chain into the tail buffer and, on a model with a part packet,
  * into the part matrices. */

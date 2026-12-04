@@ -93,6 +93,11 @@ typedef char cEma2_chk_pitch[EMA2_OFFSET(pitchRate) == 0x1600 ? 1 : -1];
 typedef char cEma2_chk_1604[EMA2_OFFSET(unk1604) == 0x1604 ? 1 : -1];
 typedef char cEma2_chk_size[sizeof(cEma2) == 0x1610 ? 1 : -1];
 
+/* Loads the model and texture its actor id and enemy number pick from the
+ * data pack, swapping textures for enemy 0x2A7 when bit 0 of setData.seNo is
+ * set; the model setup's result, or 0 when the texture is missing. */
+int func_00288DA8(cEma2 *self);
+
 /* One of retail's three "cEma2" strings: the constructor stores D_00448A00,
  * cEmManage compares kindName with this one (0x292D60, 0x292E10), and
  * cEmWrap_StartEscape and cEmWrap_SetEscPos with D_0044A878 (0x2961A4,

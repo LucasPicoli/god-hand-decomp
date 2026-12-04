@@ -59,6 +59,21 @@ typedef struct SET_EM_DATA {
     unsigned char entryNo;          /* 0x31 copied to cEmActor.entryNo */
 } SET_EM_DATA;
 
+/* Copy a room record into an enemy's own copy, field by field (unk04 is not
+ * copied, and pos only x, y and z). The enemy inits func_00284AF8,
+ * func_002897F0 and func_0028B190 start with it. */
+static __inline__ void SET_EM_DATA_copy(SET_EM_DATA *dst, const SET_EM_DATA *src)
+{
+    dst->objId = src->objId;
+    cVec_copy3(&dst->pos, &src->pos);
+    dst->rot = src->rot;
+    dst->flags = src->flags;
+    dst->seBank = src->seBank;
+    dst->seNo = src->seNo;
+    dst->appPattern = src->appPattern;
+    dst->entryNo = src->entryNo;
+}
+
 /* One enemy slot. A used slot sits in the manager's list. */
 typedef struct cEmSlot {
     struct cEmSlot *prev;           /* 0x00 */
