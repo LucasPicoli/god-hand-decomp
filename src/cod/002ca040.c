@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSnd.h"
 
 extern void cSndSeVoice_Stop(void *node);
 extern void cSndBgmNode_Release(void *node);
-extern void func_002CB070(void *this);
 extern void func_00375050(int a, int b);
 extern void cSnd_update(void *this);
 extern void sceGsSyncV(int a);

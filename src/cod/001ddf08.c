@@ -20,7 +20,6 @@ extern void *func_002FACA8(int slot, int a1);
 extern void cSndSeVoice_Stop(cSndSeVoice *voice);
 extern void cSndBgmNode_FadeOut(cSndBgmNode *node, float time);
 extern void cSndBgmNode_SetFlagsFadeOut(cSndBgmNode *node, int flags, float time);
-extern void func_002CB070(cSnd *self);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
 extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
 extern void CustomIDWork_SetOffsetPosX(CustomIDWork *work, int x);

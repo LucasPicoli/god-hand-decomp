@@ -1,4 +1,5 @@
-/* Trivial field setter (store-rotation order). */
+/* Clears hit, hitSet and the word at 0x28 of the sound manager. */
+#include "godhand/cSnd.h"
 
 __attribute__((section(".text.func_002CB070")))
-void func_002CB070(void *a0) { *(int *)((char *)a0 + 0x24) = 0; *(int *)((char *)a0 + 0x20) = 0; *(int *)((char *)a0 + 0x28) = 0; }
+void func_002CB070(cSnd *self) { self->hit = 0; self->hitSet = 0; self->unk28 = 0; }

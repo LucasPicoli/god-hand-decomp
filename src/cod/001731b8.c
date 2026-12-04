@@ -37,7 +37,6 @@ void cEm00_startStagger(EmStagger *self) {
 }
 
 /* Run the handler for the unit's kind (flags bits 1-2: 0, 2 or 4). Mode 1 only runs for a unit with bit 0 set. */
-#define HITNODE_MODE_LIVE  1
 
 extern int HitNode_containsQuadPoint(HitNode *node, void *arg);   /* kind 0 */
 extern int func_002C0CB0(HitNode *node, void *arg);   /* kind 4 */
