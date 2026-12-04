@@ -1812,7 +1812,7 @@ cObj *func_0030FE68(int id, int dataId)
         obj = ForwardInitBuffer_314390();
         break;
     case 0x600:
-        obj = func_00317D50();
+        obj = ObjFactory_create600();
         break;
     case 0x1100:
         obj = CreateObjectWithVtableB();

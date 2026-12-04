@@ -28,8 +28,8 @@ extern int MixChannel_isUniformC(void *owner, void *mix);
 /* Sound test of a two-track list: on a button press flip the mute flag of the
  * picked channel in both tracks (channel 0 is the master and sets all four),
  * then send track 0's player the mute volume or the channel's level. */
-__attribute__((section(".text.func_00383F50")))
-void func_00383F50(MenuCtl2 *self, MenuPad *pad)
+__attribute__((section(".text.MenuCtl2_toggleSndMute")))
+void MenuCtl2_toggleSndMute(MenuCtl2 *self, MenuPad *pad)
 {
     MenuSnd2 *snd = &self->snd;
     MenuSndInfo *info = &self->trk[0];

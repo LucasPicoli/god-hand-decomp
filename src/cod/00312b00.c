@@ -44,7 +44,7 @@ cObj *func_00312B00(int id, int dataId)
         obj = func_00318138();
         break;
     default:
-        obj = func_003181A8();
+        obj = ObjFactory_create30E0Default();
         break;
     }
     if (!obj)

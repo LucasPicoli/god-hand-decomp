@@ -270,7 +270,7 @@ int Forward349480_349468(int a0, int a1, int a2, int a3) {
 
 __attribute__((section(".text.Forward349590_349578")))
 int Forward349590_349578(int a0, int a1, int a2, int a3) {
-    return func_00349590(a0, a1, a2, a3);
+    return MWSFSVR_TakeFreeHn(a0, a1, a2, a3);
 }
 
 __attribute__((section(".text.Forward349988_349960")))

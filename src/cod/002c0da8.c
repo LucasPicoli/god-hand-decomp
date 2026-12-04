@@ -37,8 +37,8 @@ extern char *D_003F2600[];              /* SRD_TYPE names */
 
 /* Print the debug page of the sound effect parameters at owner + 0x9C, one
  * line per field, then the two pages after it. */
-__attribute__((section(".text.func_00378D18")))
-void func_00378D18(char *owner)
+__attribute__((section(".text.SndSeParam_drawDebugPage")))
+void SndSeParam_drawDebugPage(char *owner)
 {
     SndSeParam *p = (SndSeParam *)(owner + 0x9C);
     int x = SNDSE_PAGE_X;

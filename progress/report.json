@@ -347136,7 +347136,7 @@
         {
           "name": ".rodata",
           "size": "284288",
-          "fuzzy_match_percent": 1.8656437,
+          "fuzzy_match_percent": 99.92622,
           "metadata": {}
         },
         {
@@ -369858,32 +369858,32 @@
           "metadata": {}
         },
         {
-          "name": ".text.cScenario_execUpCutData",
+          "name": ".text.IconSlots_initialize",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "cScenario_execUpCutData",
-          "size": "120",
+          "name": "IconSlots_initialize",
+          "size": "156",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         },
         {
-          "name": "func_0013DF70",
-          "size": "156",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "120"
-        },
-        {
-          "name": "func_001F75D0",
+          "name": "cActionButton_updateEntries",
           "size": "172",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "280"
+          "address": "160"
+        },
+        {
+          "name": "cScenario_execUpCutData",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "336"
         }
       ],
       "metadata": {
@@ -386716,14 +386716,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0016DC18",
+          "name": ".text.GaugeScreen_draw",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0016DC18",
+          "name": "GaugeScreen_draw",
           "size": "796",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -427415,14 +427415,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_001DEB08",
+          "name": ".text.CustomIDPanel_pulseSlotColor",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_001DEB08",
+          "name": "CustomIDPanel_pulseSlotColor",
           "size": "224",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -433411,14 +433411,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_001F3DF0",
+          "name": ".text.ColiseumEmSelect_startRoomJump",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_001F3DF0",
+          "name": "ColiseumEmSelect_startRoomJump",
           "size": "628",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -455597,14 +455597,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0027D400",
+          "name": ".text.cEm00_swingTipPart",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0027D400",
+          "name": "cEm00_swingTipPart",
           "size": "624",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -471539,14 +471539,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_002B3190",
+          "name": ".text.EaseStep_advance",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_002B3190",
+          "name": "EaseStep_advance",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -471979,7 +471979,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_002B4028",
+          "name": ".text.ScriptRun_choiceWrap",
           "size": "352",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -471987,7 +471987,7 @@
       ],
       "functions": [
         {
-          "name": "func_002B4028",
+          "name": "ScriptRun_choiceWrap",
           "size": "348",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -478142,25 +478142,25 @@
           "metadata": {}
         },
         {
-          "name": ".text.cSceAtUnit_AreaSet",
+          "name": ".text.SndSeParam_drawDebugPage",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "cSceAtUnit_AreaSet",
-          "size": "40",
+          "name": "SndSeParam_drawDebugPage",
+          "size": "1144",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         },
         {
-          "name": "func_00378D18",
-          "size": "1144",
+          "name": "cSceAtUnit_AreaSet",
+          "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "40"
+          "address": "1144"
         }
       ],
       "metadata": {
@@ -501539,21 +501539,21 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00317D50",
+          "name": ".text.ObjFactory_create30E0Default",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00317D50",
+          "name": "ObjFactory_create30E0Default",
           "size": "300",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         },
         {
-          "name": "func_003181A8",
+          "name": "ObjFactory_create600",
           "size": "300",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -525236,25 +525236,25 @@
           "metadata": {}
         },
         {
-          "name": ".text.SRD_Create",
+          "name": ".text.MWSFSVR_TakeFreeHn",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "SRD_Create",
-          "size": "132",
+          "name": "MWSFSVR_TakeFreeHn",
+          "size": "156",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         },
         {
-          "name": "func_00349590",
-          "size": "156",
+          "name": "SRD_Create",
+          "size": "132",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "136"
+          "address": "160"
         }
       ],
       "metadata": {
@@ -577400,14 +577400,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00383F50",
+          "name": ".text.MenuCtl2_toggleSndMute",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00383F50",
+          "name": "MenuCtl2_toggleSndMute",
           "size": "488",
           "fuzzy_match_percent": 100.0,
           "metadata": {},

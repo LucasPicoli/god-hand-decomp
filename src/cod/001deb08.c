@@ -11,8 +11,8 @@ extern CustomIDSlotTbl D_0042B5D0;      /* element number for each of the five s
 
 /* Starts (on) or resets (off) the sine colour pulse of the element slot maps
  * to, from mid-grey to white, both at half alpha; slots above 4 do nothing. */
-__attribute__((section(".text.func_001DEB08")))
-void func_001DEB08(char *self, unsigned char slot, int on, int base)
+__attribute__((section(".text.CustomIDPanel_pulseSlotColor")))
+void CustomIDPanel_pulseSlotColor(char *self, unsigned char slot, int on, int base)
 {
     CustomIDSlotTbl tbl;
     union { unsigned int w; CustomIDColor c; } from;

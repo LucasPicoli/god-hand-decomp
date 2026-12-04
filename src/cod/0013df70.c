@@ -43,8 +43,8 @@ void cScenario_execUpCutData(cScenario *self, int no, int camData, int asTask,
 
 
 /* Initialise the eight icon slots: cIDBase_initialize(slot, 1, 0x12), scale 0.00724635, shown. */
-__attribute__((section(".text.func_0013DF70")))
-void func_0013DF70(char *self) {
+__attribute__((section(".text.IconSlots_initialize")))
+void IconSlots_initialize(char *self) {
     unsigned short i;
     int off;
 
@@ -72,8 +72,8 @@ static __inline__ unsigned char ActBtnEnt_isLive(cActionButtonEnt *e)
 }
 
 /* Walk the eight prompt entries: tick a live entry of the default kind, reset any other live one. */
-__attribute__((section(".text.func_001F75D0")))
-void func_001F75D0(cActionButton *self)
+__attribute__((section(".text.cActionButton_updateEntries")))
+void cActionButton_updateEntries(cActionButton *self)
 {
     unsigned int i;
 

@@ -38,8 +38,8 @@ static __inline__ void CopyVec3(float *d, float *s)
 
 /* Lay out the visible gauge rows (y offset, alpha from the level, shown number),
  * draw the three displays, then the backdrop quad. */
-__attribute__((section(".text.func_0016DC18")))
-void func_0016DC18(char *self)
+__attribute__((section(".text.GaugeScreen_draw")))
+void GaugeScreen_draw(char *self)
 {
     char cfg[0x50];
     float v[4][4];

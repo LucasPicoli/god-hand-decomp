@@ -88,8 +88,8 @@ static __inline__ int HandleId(volatile int *hn)
 
 /* With the server running, hands a live handle to func_00349630 unless one
  * of the two server owners already holds its id. Returns 0 otherwise. */
-__attribute__((section(".text.func_00349590")))
-int func_00349590(int *hn)
+__attribute__((section(".text.MWSFSVR_TakeFreeHn")))
+int MWSFSVR_TakeFreeHn(int *hn)
 {
     int on = D_003EC7DC;
     int id;

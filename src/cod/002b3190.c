@@ -14,8 +14,8 @@ typedef struct EaseStep {
 
 /* Advance one frame: easeIn = t*t, easeOut = 2t - t*t with t = frame / 6.
    Returns 1 on the last frame. */
-__attribute__((section(".text.func_002B3190")))
-int func_002B3190(EaseStep *self) {
+__attribute__((section(".text.EaseStep_advance")))
+int EaseStep_advance(EaseStep *self) {
     int frame;
     float easeOut;
     frame = self->frame + 1;

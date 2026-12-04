@@ -14,7 +14,7 @@ typedef struct {
 } MenuStep;
 
 extern void func_00383EB0(MenuStep *self, char *ctrl);
-extern void func_00383F50(MenuStep *self, char *ctrl);
+extern void MenuCtl2_toggleSndMute(MenuStep *self, char *ctrl);
 
 __attribute__((section(".text.func_00383E40")))
 void func_00383E40(MenuStep *self, char *ctrl)
@@ -23,7 +23,7 @@ void func_00383E40(MenuStep *self, char *ctrl)
 
     if (st->mode & 1) {
         if (self->pendingA != 0) {
-            func_00383F50(self, ctrl);
+            MenuCtl2_toggleSndMute(self, ctrl);
             return;
         }
     } else if (self->pendingB != 0) {
@@ -31,7 +31,7 @@ void func_00383E40(MenuStep *self, char *ctrl)
         return;
     }
     if (st->mode & 2)
-        func_00383F50(self, ctrl);
+        MenuCtl2_toggleSndMute(self, ctrl);
     else
         func_00383EB0(self, ctrl);
 }

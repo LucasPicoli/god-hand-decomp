@@ -31,8 +31,8 @@ extern void *func_003A52F0(void *d, int c, int n);  /* memset */
  * sets its method table, zeroes the vectors of its 44 records, its grid and
  * its loose vectors, and clears its flags. 0 when the allocator is locked or
  * full. */
-__attribute__((section(".text.func_00317D50")))
-void *func_00317D50(void)
+__attribute__((section(".text.ObjFactory_create600")))
+void *ObjFactory_create600(void)
 {
     cObj30E0 *obj;
     cObj30E0 *self;
@@ -119,8 +119,8 @@ extern void *func_003A52F0(void *d, int c, int n);  /* memset */
  * sets its method table, zeroes the vectors of its 44 records, its grid and
  * its loose vectors, and clears its flags. 0 when the allocator is locked or
  * full. */
-__attribute__((section(".text.func_003181A8")))
-void *func_003181A8(void)
+__attribute__((section(".text.ObjFactory_create30E0Default")))
+void *ObjFactory_create30E0Default(void)
 {
     cObj30E0 *obj;
     cObj30E0 *self;

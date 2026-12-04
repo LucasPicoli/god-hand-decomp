@@ -36,8 +36,8 @@ extern void func_002B4768(ScriptChoice *run, int *time, ScriptCmd **cmd);
 /* Choice with wrap-around: the pad moves the cursor through the entries,
  * wrapping at both ends, with a sound when it moves; the confirm edge hands the
  * choice to the script manager and ends the command. */
-__attribute__((section(".text.func_002B4028")))
-void func_002B4028(ScriptChoice *run)
+__attribute__((section(".text.ScriptRun_choiceWrap")))
+void ScriptRun_choiceWrap(ScriptChoice *run)
 {
     char *g;
     char *g2;

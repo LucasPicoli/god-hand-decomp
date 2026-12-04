@@ -25,7 +25,7 @@ void func_002B3078(char *a0) {
         }
         /* fallthrough */
     case 1:
-        if (func_002B3190(s0) == 0) {
+        if (EaseStep_advance(s0) == 0) {
             break;
         }
         *(char *)(s0 + 0xD) = *(unsigned char *)(s0 + 0xD) + 1;

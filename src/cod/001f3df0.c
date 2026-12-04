@@ -37,8 +37,8 @@ extern ArenaResult D_00568240;
 
 /* Once the menu is open: hand the pick to the scenario, close the arena select and
  * jump to the picked room at its own arrival point. */
-__attribute__((section(".text.func_001F3DF0")))
-void func_001F3DF0(ColiseumEmSelect *self)
+__attribute__((section(".text.ColiseumEmSelect_startRoomJump")))
+void ColiseumEmSelect_startRoomJump(ColiseumEmSelect *self)
 {
     cVec pos;
     int rank;

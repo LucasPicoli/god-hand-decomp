@@ -33,8 +33,8 @@ static __inline__ void cVec_load4(const cVec *a)
 /* Swing child part 0x13 toward the enemy's own motion: the tip vector gains
  * the XZ step since last frame, is taken into the part's space, and its pitch
  * drives the part's rot.x with a damped angular speed. */
-__attribute__((section(".text.func_0027D400")))
-void func_0027D400(cEm00 *self)
+__attribute__((section(".text.cEm00_swingTipPart")))
+void cEm00_swingTipPart(cEm00 *self)
 {
     SwingFrame f;
     cOmBase *part;
