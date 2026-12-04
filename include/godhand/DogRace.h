@@ -22,10 +22,16 @@
 struct cOm71;
 struct cCamera;
 
+/* Bits of DogRaceDog.flags (0x30). */
+#define DOGRACE_DOG_F_RUNNING 0x2   /* the dog has started running */
+
 /* A dog's stat record, one row of the 0x24-byte table entry it spawns from. */
 typedef struct DogRaceStats {
     int unk00;
-    int grade;                  /* 0x04 below 16 it can be bumped to 30 */
+    int grade;                  /* 0x04 the start delay in frames, counted down when the race
+                                 * starts (DogRace_startDogs); when the dog is rolled, 16 or more
+                                 * becomes 30, and below 16 it becomes 30 with a chance of
+                                 * 2 * grade in 100; each point takes 10 off the dog's power */
     float speed;                /* 0x08 scaled by speedRate at spawn */
     float stamina;              /* 0x0C */
     float luck;                 /* 0x10 scaled by speedRate at spawn */
@@ -41,11 +47,13 @@ typedef struct DogRaceDog {
     char pad05[3];
     DogRaceStats stats;         /* 0x08 */
     int odds10;                 /* 0x2C payout odds times 10 (pays odds10 * bet / 10) */
-    int unk30;
+    int flags;                  /* 0x30 DOGRACE_DOG_F_* */
     int unk34;
     int power;                  /* 0x38 sort key, strongest first */
     float speedRate;            /* 0x3C */
 } DogRaceDog;                   /* 0x40 */
+
+typedef char DogRaceDog_size_check[sizeof(DogRaceDog) == 0x40 ? 1 : -1];
 
 #define DOGRACE_UI_ELEM_NUM     6
 #define DOGRACE_LIST_ELEM_NUM   0x1D
@@ -118,6 +126,8 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats);
 void DogRace_Load(DogRace *self);
 /* The result step: the picked dog wins or loses, the payout is counted into the gold total, then the race fades back to the menu. */
 void func_001EB030(DogRace *self);
+/* Start the dogs: each not yet running counts its start delay down, then runs. */
+void DogRace_startDogs(DogRace *self);
 /* Switch to the sub-screen camera, keep it in self->cam and aim it from eye at target. */
 void func_001EB718(DogRace *self, cVec *eye, cVec *target);
 
