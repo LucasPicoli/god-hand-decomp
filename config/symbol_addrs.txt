@@ -50033,6 +50033,7 @@ func_002832F8 = 0x002832F8; // type:func
 func_003AF118 = 0x003AF118; // type:func
 func_0037AD08 = 0x0037AD08; // type:func
 cWorldLight_startFade = 0x002D8E18; // type:func
+cWorldLight_getAreaFog = 0x002D8EB0; // type:func
 func_002A9708 = 0x002A9708; // type:func
 cIDBase_stepJitter = 0x002AABA0; // type:func
 func_0013D200 = 0x0013D200; // type:func
