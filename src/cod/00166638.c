@@ -147,7 +147,7 @@ void IdDispObj_constructKind8(cSubScrOption *self)
 {
     unsigned short i;
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
-    if (func_00161500(self, D_0041FA90) != 0) {
+    if (func_00161500(&self->obj, D_0041FA90) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(self, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);

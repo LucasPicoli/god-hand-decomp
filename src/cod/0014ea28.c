@@ -1,5 +1,6 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cIDManager.h"
+#include "godhand/cIDObj.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/globals.h"
@@ -85,17 +86,17 @@ void *func_003A7C70(unsigned int n)
 }
 
 __attribute__((section(".text.func_00161500")))
-int func_00161500(int a0, void *a1)
+void *func_00161500(cIDObj *self, char *name)
 {
     char local[0x40];
-    if (*(int*)((char*)a0+0x50) == 0) {
+    if (self->resHandle == 0) {
         int r;
-        cIDManager_getLocalFileName(D_003C2388, local, a1, -1);
-        r = cDvd_ReadAlloc(D_00583F20, local, (void*)((char*)a0+0x50), D_00754230, 0, 0, 0, 0);
-        *(int*)((char*)a0+0x54) = r;
+        cIDManager_getLocalFileName(D_003C2388, local, name, -1);
+        r = cDvd_ReadAlloc(D_00583F20, local, &self->resHandle, D_00754230, 0, 0, 0, 0);
+        self->readId = r;
         cDvd_CheckWait(D_00583F20, r);
     }
-    return *(int*)((char*)a0+0x50);
+    return self->resHandle;
 }
 
 /* Remember the shadow data and its two work areas, and initialise each work

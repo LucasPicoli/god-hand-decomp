@@ -553,7 +553,7 @@ extern int D_0041F240;
 extern char D_0041F378[];
 extern char D_0041F388[];
 extern int D_0041F3C8;
-extern int D_0041F430;
+extern char D_0041F430[];
 extern char D_0041F5E0[];
 extern int D_0041F620;
 extern char D_0041F6C8[];

@@ -63,7 +63,7 @@ void IdDispObj16_construct(cSubScrShopEntrance *self)
 {
     int i;
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
-    if (func_00161500(self, D_0041FC50) != 0) {
+    if (func_00161500(&self->obj, D_0041FC50) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ16_KIND, self->obj.resHandle);
         cIDBase_initialize(self, IDOBJ16_KIND, 0);
         cIDBase_restartAnim(self);
