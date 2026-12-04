@@ -42,6 +42,7 @@ typedef struct cSubScrOptionT {
     cIDBaseObj sub;                                 /* 0x0C0 second display */
     char unk108[0x110 - 0x108];
     signed char row;                                /* 0x110 row under the cursor */
+    signed char unk111;                             /* 0x111 cleared by the open */
 } cSubScrOptionT;
 
 typedef char cSubScrOptionT_sub_check[(int)&((cSubScrOptionT *)0)->sub == 0xC0 ? 1 : -1];

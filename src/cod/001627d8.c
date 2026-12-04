@@ -2,10 +2,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cIDManager.h"
 #include "godhand/DispMgr.h"
-#include "godhand/cIDBase.h"
+#include "godhand/cIDObj.h"
 #include "godhand/globals.h"
 
-extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0();
 extern void cIDBase_initialize();
 extern void cIDBase_restartAnim();
 extern int cIDBase_setPackedMessData();
@@ -14,14 +13,12 @@ extern void func_00162C98();
 extern void func_001630E8();
 extern int D_00747A24;
 
-/* sn-2.95.3-136 matched TU. */
-
 /* cSubScrMap, retail's name (its type-info function func_00164E88 registers
  * "10cSubScrMap"): a display (ID set 7) with its 0x1C entries cached at 0x80;
- * the rest is read at offsets. */
+ * the fields past them are read at offsets. */
 typedef struct cSubScrMap {
-    cIDBaseObj base;
-    char unk48[0x80 - sizeof(cIDBaseObj)];
+    cIDObj obj;
+    char unk74[0x80 - sizeof(cIDObj)];
     cIDBaseEnt *ent[0x1C];
 } cSubScrMap;
 
@@ -32,19 +29,19 @@ void func_001627D8(cSubScrMap *a0) {
     int i;
     unsigned long t;
 
-    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(s1);
+    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&a0->obj);
     *(short *)(s1 + 0x134) = 0;
     *(short *)(s1 + 0x136) = 0;
     if (func_00161500(s1, &D_0041F430) != 0) {
-        cIDManager_setIDData(*D_003C2384, 7, *(void **)(s1 + 0x50));
+        cIDManager_setIDData(*D_003C2384, 7, a0->obj.resHandle);
         cIDBase_initialize(s1, 7, 0);
         cIDBase_restartAnim(s1);
         cIDBase_setPackedMessData(s1, 7, 1);
-        *(int *)(s1 + 0x60) = 3;
+        a0->obj.result = 3;
     }
     p = a0->ent;
     for (i = 0; i < 0x1C; i++) {
-        p[i] = cIDBase_getIDWork(&a0->base, i);
+        p[i] = cIDBase_getIDWork(&a0->obj.base, i);
     }
     for (i = 1; i < 9; i++) {
         int k = i + 8;
@@ -90,7 +87,7 @@ void func_001627D8(cSubScrMap *a0) {
             break;
         }
     }
-    switch (*(unsigned char *)(s1 + 0x64)) {
+    switch (a0->obj.sel) {
     case 0:
         *(short *)(s1 + 0x130) = 0;
         func_00162B18(s1);

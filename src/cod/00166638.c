@@ -2,13 +2,12 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cIDManager.h"
-#include "godhand/cIDBase.h"
+#include "godhand/cSubScrOption.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 
-extern void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(void *self);
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
@@ -140,52 +139,32 @@ void Slot2_blinkMarksAt4A2(Slot2Blink *self)
 
 /* sn-2.95.3-136 */
 
-/* Constructor of a 8-part display object with a second part record: base setup, then (when its data table matches) the ID data, initial animation and message of both records, and the 0x18 display works. */
-#define IDOBJ_WORK_NUM  0x18
+/* The open method of cSubScrOption (vtable D_0041FB20, slot +0x14): keeps the GameWork flags, loads "idsubscroption" the first time (ID data, the first animation and message of both displays), then caches the 0x18 entries and clears the row and the answer. */
 #define IDOBJ_KIND      8
 
-typedef struct IdDispObj {
-    cIDBaseObj base;                    /* 0x00 */
-    char unk48[8];
-    void *resHandle;                    /* 0x50 */
-    char unk54[6];
-    unsigned char b5A;                  /* 0x5A */
-    unsigned char b5B;                  /* 0x5B */
-    unsigned char b5C;                  /* 0x5C */
-    unsigned char b5D;                  /* 0x5D */
-    char unk5E[2];
-    int state;                          /* 0x60 */
-    char unk64[0x1C];
-    void *work[IDOBJ_WORK_NUM];         /* 0x80 */
-    char sub[0x50];                     /* 0xE0 second part record */
-    char unkSubEnd[0x0];
-    unsigned char b130;                  /* 0x130 */
-    unsigned char b131;                  /* 0x131 */
-} IdDispObj;
-
 __attribute__((section(".text.IdDispObj_constructKind8")))
-void IdDispObj_constructKind8(IdDispObj *self)
+void IdDispObj_constructKind8(cSubScrOption *self)
 {
     unsigned short i;
-    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(self);
+    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(self, D_0041FA90) != 0) {
-        cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->resHandle);
+        cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(self, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);
         cIDBase_setPackedMessData(self, IDOBJ_KIND, 2);
-        cIDBase_initialize(self->sub, IDOBJ_KIND, 1);
-        cIDBase_resetAnim(self->sub);
-        self->b5A = 0;
-        self->state = 4;
-        self->b5B = 0;
-        self->b5C = 0;
-        self->b5D = 0;
+        cIDBase_initialize(&self->sub, IDOBJ_KIND, 1);
+        cIDBase_resetAnim(&self->sub);
+        self->obj.state = 0;
+        self->obj.result = 4;
+        self->obj.step = 0;
+        self->obj.unk5C = 0;
+        self->obj.unk5D = 0;
     }
-    for (i = 0; i < IDOBJ_WORK_NUM; i++) {
-        self->work[i] = cIDBase_getIDWork(&self->base, i);
+    for (i = 0; i < SUBSCR_OPTION_ENT_NUM; i++) {
+        self->ent[i] = cIDBase_getIDWork(&self->obj.base, i);
     }
-    self->b130 = 0;
-    self->b131 = 0;
+    self->row = 0;
+    self->answer = 0;
 }
 
 /* sn-2.95.3-136 */

@@ -12,6 +12,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/cObj.h"
+#include "godhand/cIDObj.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -899,9 +900,9 @@ typedef struct {
 extern CGUnk_007474A0_t D_007474A0;
 
 __attribute__((section(".text.Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0")))
-void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(unsigned char *a0) {
-    *(int *)(a0 + 0x68) = D_007474A0.field_5D8;
-    *(int *)(a0 + 0x6C) = D_007474A0.field_5E0;
+void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(cIDObj *self) {
+    self->flags5D8 = D_007474A0.field_5D8;
+    self->flags5E0 = D_007474A0.field_5E0;
 }
 
 __attribute__((section(".text.Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0")))
