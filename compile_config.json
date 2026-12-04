@@ -20845,6 +20845,10 @@
       "c_flags_add": [
         "-f=-fno-exceptions"
       ]
+    },
+    {
+      "path": "src/cod/00349ce0.c",
+      "compiler": "cygnus-2.96"
     }
   ],
   "_carved_funcs_doc": [
@@ -36729,7 +36733,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x00349CE0",
       "size": 88,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/00349ce0.c"
     },
     {
       "name": "SFADXT_Init",

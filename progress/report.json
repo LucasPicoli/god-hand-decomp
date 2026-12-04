@@ -1,19 +1,19 @@
 {
   "measures": {
-    "fuzzy_match_percent": 66.8658,
+    "fuzzy_match_percent": 66.868904,
     "total_code": "2836320",
-    "matched_code": "1896528",
-    "matched_code_percent": 66.8658,
+    "matched_code": "1896616",
+    "matched_code_percent": 66.868904,
     "total_data": "3975100",
     "matched_data": "3299928",
     "matched_data_percent": 83.01497,
     "total_functions": 10573,
-    "matched_functions": 9707,
-    "matched_functions_percent": 91.809326,
-    "complete_code": 1879352,
-    "complete_code_percent": 66.2602245162746,
+    "matched_functions": 9708,
+    "matched_functions_percent": 91.81879,
+    "complete_code": 1879440,
+    "complete_code_percent": 66.26332712810967,
     "total_units": 13905,
-    "complete_units": 4107
+    "complete_units": 4108
   },
   "units": [
     {
@@ -347276,52 +347276,6 @@
       }
     },
     {
-      "name": "asm/nonmatching/SFD_SetAdxtPara",
-      "measures": {
-        "total_code": "88",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "size": "88",
-          "metadata": {}
-        },
-        {
-          "name": ".text.SFD_SetAdxtPara",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "SFD_SetAdxtPara",
-          "size": "88",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "progress_categories": [
-          "cri-middleware"
-        ],
-        "auto_generated": true
-      }
-    },
-    {
       "name": "asm/nonmatching/SFSEE_InitHn",
       "measures": {
         "total_code": "32",
@@ -543922,6 +543876,63 @@
       }
     },
     {
+      "name": "src/cod/00349ce0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "88",
+        "complete_code_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text.SFD_SetAdxtPara",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SFD_SetAdxtPara",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "cri-middleware"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
       "name": "src/cod/00349d38",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -620063,19 +620074,19 @@
       "id": "cri-middleware",
       "name": "CRI middleware (ADX / AFS)",
       "measures": {
-        "fuzzy_match_percent": 71.91091,
+        "fuzzy_match_percent": 72.067955,
         "total_code": "56036",
-        "matched_code": "40296",
-        "matched_code_percent": 71.91091,
+        "matched_code": "40384",
+        "matched_code_percent": 72.067955,
         "matched_data_percent": 100.0,
         "total_functions": 368,
-        "matched_functions": 348,
-        "matched_functions_percent": 94.565216,
-        "complete_code": "38712",
-        "complete_code_percent": 69.08416,
+        "matched_functions": 349,
+        "matched_functions_percent": 94.83696,
+        "complete_code": "38800",
+        "complete_code_percent": 69.2412,
         "complete_data_percent": 100.0,
         "total_units": 244,
-        "complete_units": 220
+        "complete_units": 221
       }
     },
     {
