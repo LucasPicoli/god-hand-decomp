@@ -18,14 +18,53 @@
 #define FXTRAIL_FLIP_A       0x10000000   /* flags: first end weight is -1 */
 #define FXTRAIL_FLIP_B       0x08000000   /* flags: second end weight is +1 */
 #define FXTRAIL_LIFE_SET     0x2          /* flags2: the trail has a fixed life */
+#define FXTRAIL_HIDDEN       0x00800000   /* flags: do not draw */
+#define FXTRAIL_USE_CAMERA   0x01000000   /* flags: project through the camera matrix */
+#define FXTRAIL_NO_ZTEST     0x00080000   /* flags: draw with the depth test off */
+#define FXTRAIL_TWO_ROWS     0x4          /* flags2: the second edge comes from pts2 */
+#define FXTRAIL_TEXTURED     0x1          /* flags2: write texture coordinates */
+#define FXTRAIL_WIDE         0x8          /* flags2: 0x60-byte vertex records (wideA, wideB) */
 
 /* The shared trail parameters, seen from the trail node. */
 typedef struct FxTrailParam {
-    char unk00[0x18C];
+    char unk00[4];
+    int flags;                          /* 0x004 bit 0x1000: no alpha in the frame test */
+    char unk08[0x184];
     unsigned char life;                 /* 0x18C */
     unsigned char segNum;               /* 0x18D */
     signed char fixedLife;              /* 0x18E */
 } FxTrailParam;
+
+typedef struct FxTrailColor {
+    float r, g, b, a;
+} FxTrailColor;
+
+/* The node a trail follows, seen from the trail's draw. */
+typedef struct FxTrailOwner {
+    char unk000[0x24C];
+    float alpha;                        /* 0x24C */
+    int flags;                          /* 0x250 bit 2: hidden */
+    char unk254[0x62];
+    unsigned char fadeA;                /* 0x2B6 three 0..255 fade factors */
+    unsigned char fadeB;                /* 0x2B7 */
+    char unk2B8[4];
+    unsigned char fadeC;                /* 0x2BC */
+} FxTrailOwner;
+
+/* A link to a second node whose state scales the trail's alpha. */
+typedef struct FxTrailLink {
+    char unk00[8];
+    float factor;                       /* 0x08 */
+    FxTrailOwner *owner;                /* 0x0C */
+    int flags;                          /* 0x10 bit 2: factor applies */
+} FxTrailLink;
+
+/* cFxTrail.flags as bit fields, for the one test retail makes with a shift. */
+typedef struct FxTrailFlagBits {
+    unsigned int b0_6 : 7;
+    unsigned int noOwnerAlpha : 1;      /* 0x80 use the trail's own fade, not the owner's alpha */
+    unsigned int pad : 24;
+} FxTrailFlagBits;
 
 /* One segment record. */
 typedef struct FxTrailSeg {
@@ -45,25 +84,48 @@ typedef struct FxTrailSeg {
 
 typedef struct cFxTrail {
     cNode base;                         /* 0x000 */
-    char unkF4[0x1C];
+    char unkF4[0xD];
+    signed char lod;                    /* 0x101 */
+    char unk102[0xE];
     FxTrailParam *param;                /* 0x110 */
-    char unk114[8];
+    FxTrailOwner *owner;                /* 0x114 */
+    int texArg;                         /* 0x118 texture request passed to func_00151398 */
     unsigned int flags;                 /* 0x11C */
-    char unk120[0x129];
+    FxTrailLink *link;                  /* 0x120 */
+    char unk124[0x64];
+    FxTrailColor color;                 /* 0x188 1.0 is full */
+    char unk198[0xAC];
+    signed char frame;                  /* 0x244 current cell of the texture sheet */
+    unsigned char cols;                 /* 0x245 cells per row */
+    unsigned char rows;                 /* 0x246 */
+    char unk247[2];
     signed char segNum;                 /* 0x249 */
-    char unk24A[0x72];
+    char unk24A[2];
+    unsigned char fadeLen;              /* 0x24C */
+    unsigned char fadePos;              /* 0x24D */
+    char unk24E[6];
+    float lift;                         /* 0x254 moves the first point toward the camera */
+    char unk258[0x64];
     cVec *pts;                          /* 0x2BC one point per segment */
-    char unk2C0[4];
+    cVec *pts2;                         /* 0x2C0 second edge, with FXTRAIL_TWO_ROWS */
     char *segA;                         /* 0x2C4 first segment array, 0x40 apart */
     char *segB;                         /* 0x2C8 second segment array */
-    char unk2CC[8];
+    char *wideA;                        /* 0x2CC first array of 0x60-byte records */
+    char *wideB;                        /* 0x2D0 */
     float width;                        /* 0x2D4 */
-    char unk2D8[8];
+    float vOfs;                         /* 0x2D8 */
+    char unk2DC[4];
     unsigned int flags2;                /* 0x2E0 */
     int life;                           /* 0x2E4 */
 } cFxTrail;
 
 typedef char cFxTrail_chk_pts[((int)&((cFxTrail *)0)->pts == 0x2BC) ? 1 : -1];
 typedef char cFxTrail_chk_flags[((int)&((cFxTrail *)0)->flags == 0x11C) ? 1 : -1];
+typedef char cFxTrail_chk_lod[((int)&((cFxTrail *)0)->lod == 0x101) ? 1 : -1];
+typedef char cFxTrail_chk_color[((int)&((cFxTrail *)0)->color == 0x188) ? 1 : -1];
+typedef char cFxTrail_chk_frame[((int)&((cFxTrail *)0)->frame == 0x244) ? 1 : -1];
+typedef char cFxTrail_chk_lift[((int)&((cFxTrail *)0)->lift == 0x254) ? 1 : -1];
+typedef char cFxTrail_chk_life[((int)&((cFxTrail *)0)->life == 0x2E4) ? 1 : -1];
+typedef char cFxTrailOwner_chk_fadeC[((int)&((FxTrailOwner *)0)->fadeC == 0x2BC) ? 1 : -1];
 
 #endif
