@@ -2,12 +2,12 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
-#include "godhand/cEma2.h"
+#include "godhand/cEma5.h"
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 
-extern int func_0028AC58(cEma2 *self);
+extern int func_0028AC58(cEma5 *self);
 extern cModelNode *cModel_getMeshPtr_14B730(void *model, char *name);
 
 /* The int stored at byte ofs of the motion block, plus the block address. */
@@ -41,7 +41,7 @@ struct sph { int a; float b; int c; float d; };
  * collision, looks up the eight meshes and rolls the item it drops.
  * Returns 0 if the model can't be loaded. */
 __attribute__((section(".text.func_002897F0")))
-int func_002897F0(cEma2 *self, SET_EM_DATA *data, void *arg)
+int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
 {
     cVec centre;
     cVec first;
@@ -170,10 +170,9 @@ int func_002897F0(cEma2 *self, SET_EM_DATA *data, void *arg)
     centre.z = 0;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, &self->base, (const struct cMatrix *)self->base.mtx, &centre, 0.5f);
 
-    /* The goal's first word holds flags, its w the random wait. */
-    *(int *)&self->goal.z = 0;
-    self->goal.y = 0.02f;
-    self->goal.w = fRand0_1() * 90.0f + 90.0f;
+    self->unk15A8 = 0.0f;
+    self->unk15A4 = 0.02f;
+    self->unk15AC = fRand0_1() * 90.0f + 90.0f;
     self->mesh[0] = cModel_getMeshPtr_14B730(self, D_00448DB8);
     self->mesh[1] = cModel_getMeshPtr_14B730(self, D_00448DC0);
     self->mesh[2] = cModel_getMeshPtr_14B730(self, D_00448DC8);
@@ -192,7 +191,7 @@ int func_002897F0(cEma2 *self, SET_EM_DATA *data, void *arg)
     cModelNode_hide(self->mesh[7]);
     cModelNode_show(self->mesh[0]);
     cModelNode_show(self->mesh[4]);
-    *(unsigned char *)&self->aim.y = 1;
+    self->unk15F4 = 1;
     roll = Rnd() & 0xF;
     self->base.dropItem = 0x3C1;
     if (roll >= 7) self->base.dropItem = 0x3C8;
@@ -200,6 +199,6 @@ int func_002897F0(cEma2 *self, SET_EM_DATA *data, void *arg)
     if (roll >= 15) self->base.dropItem = 0x3D0;
     if ((Rnd() & 7) == 0) self->base.dropItem = 0x3D8;
     if (self->setData.flags & 0x10000000)
-        *(int *)&self->goal.x |= 0x40;
+        self->flags |= 0x40;   /* unnamed bit, see cEma5.flags */
     return 1;
 }
