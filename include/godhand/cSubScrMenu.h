@@ -22,9 +22,23 @@
 #define SUBSCR_MENU_LEVEL_NUM    6
 #define SUBSCR_MENU_ROWS         5      /* rows the cursor moves through */
 #define SUBSCR_MENU_PAGE_WAIT    10     /* frames a page key holds the picture change */
+#define SUBSCR_MENU_PHOTO_NUM    0x18   /* records in D_0041F718, 4 per stage (sltiu 0x18 at 0x165A74) */
 
 #define SUBSCR_MENU_NOPAGE  0x02        /* flags: the page keys are ignored (picture being read) */
 #define SUBSCR_MENU_NOOK    0x01        /* flags: OK is ignored (picture changing) */
+
+/* One record of the photo table D_0041F718: the photo file, the stage it
+ * belongs to and the stage time in minutes after which it shows even if the
+ * stage isn't cleared. For a stage after the first it shows only once the
+ * stage before is cleared (bnel at 0x165A0C). The loop at 0x1659F0 steps 0x24 bytes a record, passes
+ * stage - 1 to cCoreSave_ckClearStage (lhu 0x20) and compares minutes
+ * (lhu 0x22) with the minutes cWorldTime_getStageHMS returns (0x165A2C). */
+typedef struct cSubScrMenuPhoto {
+    char file[0x20];                    /* 0x00 photo file, id/photo/orivia_texNNN.tm2 */
+    unsigned short stage;               /* 0x20 stage number, 1 to 6 */
+    unsigned short minutes;             /* 0x22 0, 15, 30 or 45 */
+} cSubScrMenuPhoto;                     /* 0x24 */
+typedef char cSubScrMenuPhoto_size_check[sizeof(cSubScrMenuPhoto) == 0x24 ? 1 : -1];
 
 typedef struct cSubScrMenu {
     cIDObj obj;                                     /* 0x000 obj.state is the picked row */
@@ -52,6 +66,10 @@ typedef struct cSubScrMenu {
 
 typedef char cSubScrMenu_data_check[(int)&((cSubScrMenu *)0)->data == 0x298 ? 1 : -1];
 typedef char cSubScrMenu_stageNum_check[(int)&((cSubScrMenu *)0)->stageNum == 0x2A4 ? 1 : -1];
+
+/* The photo table: 24 photos, four per stage for stages 1 to 6, at 0, 15,
+ * 30 and 45 minutes. */
+extern cSubScrMenuPhoto D_0041F718[SUBSCR_MENU_PHOTO_NUM];
 
 /* Free the kept file, read `name` into it again and wait for the read. */
 void FileHolder_reload(cSubScrMenu *self, const char *name);
