@@ -34,6 +34,7 @@
 #include "godhand/cCamManager.h"
 #include "godhand/gsPacket.h"
 #include "godhand/cFxTrail.h"
+#include "godhand/sceVu0.h"
 
 #ifdef NON_MATCHING
 #define PK64(p, off)  (*(long *)((char *)(p) + (off)))
@@ -58,12 +59,7 @@ extern long func_00151368(void *mgr, int id);
 extern void MtxCopy(void *dst, void *src);
 extern void *CopyVec16From20_B62E0(void *dst, void *self);
 extern float Tramp_001F7DF8_00101E28(void *v);
-extern void sceVu0ApplyMatrix(void *v0, void *m, void *v1);
-extern void sceVu0DivVector(void *v0, void *v1, float q);
 extern void sceVu0FTOI4Vector(void *v0, void *v1);
-extern void sceVu0OuterProduct(void *v0, void *v1, void *v2);
-extern void sceVu0Normalize(void *v0, void *v1);
-extern void sceVu0ScaleVector(void *v0, void *v1, float s);
 extern void func_002D5080(void *tex, int *w, int *h);
 extern void func_002FF748(cFxTrail *self, int depth, void *pk, int arg);
 

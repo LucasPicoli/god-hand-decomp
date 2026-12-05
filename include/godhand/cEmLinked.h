@@ -18,8 +18,31 @@ typedef struct cEmLinked {
     cGameObj *link;                     /* 0x21B0 */
 } cEmLinked;
 
+/* One sphere the push step keeps a point out of: a 0xC0-byte record with its
+ * centre at 0x90 and its radius at 0xB0. */
+typedef struct PushSphere {
+    char unk00[0x90];
+    float center[3];                    /* 0x90 */
+    char unk9C[0xB0 - 0x9C];
+    float radius;                       /* 0xB0 */
+    char unkB4[0xC0 - 0xB4];
+} PushSphere;                           /* 0xC0 */
+typedef char PushSphere_size_check[sizeof(PushSphere) == 0xC0 ? 1 : -1];
+
+/* The spheres: a count, then the records (0x10593C and 0x105DC8 pass it).
+ * 0x08 bytes as far as PushStep_keepOutOfSpheres reads. */
+typedef struct PushSphereList {
+    unsigned int num;                   /* 0x00 */
+    PushSphere *sphere;                 /* 0x04 */
+} PushSphereList;
+
 /* Runs the push step: the step work and the model it moves. */
 void func_00104010(void *self, void *work, void *model);
+/* Push pos out of every sphere in list that it is inside: swing it around
+ * center at the same distance onto the sphere's surface when the turn is
+ * between 0.01 and pi - 0.01, else straight out from the sphere's centre to 1
+ * past its radius. Returns 1 if pos moved, 0 if not or when there is no list. */
+int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list);
 /* Set up the push step: its work and the pendulum record it moves (EmClothInit
  * passes its PEN_INFO). */
 void func_001038E0(void *self, void *work, void *pen, float a3, float a4);

@@ -1,3 +1,4 @@
+#include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
 /* sceVu0OuterProduct — VU0 cross product: *a0 = (*a1) x (*a2) (with w cleared),

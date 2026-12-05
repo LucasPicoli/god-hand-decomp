@@ -21,6 +21,11 @@ void sceVu0AddVector(void *out, void *a, void *b);
 void sceVu0ScaleVectorXYZ(void *out, void *in, float s);
 /* a0 = a1 - a2 (all four components). */
 void sceVu0SubVector(void *a0, void *a1, void *a2);
+/* a0 = a1 x a2 in x, y and z; w cleared. */
+void sceVu0OuterProduct(void *a0, void *a1, void *a2);
+/* out = the matrix that turns the z axis onto dir, rolled by roll and placed
+ * at pos (0015af30.c). */
+void func_0015AF30(float out[4][4], float *dir, float *pos, float roll);
 /* a0 = a1 * s (all four components). */
 void sceVu0ScaleVector(void *a0, void *a1, float s);
 /* a0 = a1 scaled to length 1 in x, y and z; w zeroed. */

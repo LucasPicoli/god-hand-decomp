@@ -19,7 +19,7 @@ static inline void setTrans(float (*out)[4], float *pos)
 }
 
 __attribute__((section(".text.func_0015AF30")))
-void func_0015AF30(Mtx44 out, float *dir, float *pos, float roll)
+void func_0015AF30(float out[4][4], float *dir, float *pos, float roll)
 {
     Mtx44 m;
     Mtx44 inv;
