@@ -82,8 +82,8 @@ typedef struct cWorldLightTbl {
 } cWorldLightTbl;
 
 /* A slot table: the count of entries, then one 0x10-byte entry per area: the
- * fog colour and range for that area, and the area id compared against
- * cWorldLight.areaId. The caller (the jal at 0x2D76B8) moves fogNear, fogFar
+ * fog colour and range for that area, and the area id, compared against the
+ * matching areaTbl entry's id. The caller (the jal at 0x2D76B8) moves fogNear, fogFar
  * and fogColor 4% of the way toward the entry on each call. */
 typedef struct cWorldLightSlotEnt {
     unsigned char color[3];             /* 0x00 r, g, b */
