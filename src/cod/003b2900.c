@@ -2,8 +2,6 @@
 #include "godhand/eeKernel.h"
 #include "godhand/sif.h"
 
-#define UNCACHED(p) ((void *)((unsigned int)(p) | 0x20000000))
-
 /* Set up the RPC layer once: the packet tables, the four RPC command
  * handlers, and on first boot the init command to the IOP. mode is not read. */
 __attribute__((section(".text.sceSifInitRpc")))
