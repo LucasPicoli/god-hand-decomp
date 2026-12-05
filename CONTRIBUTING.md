@@ -252,6 +252,33 @@ These make a PR easier to merge:
 
 Function matches and naming fixes need no issue. Open the PR directly.
 
+### Figures in a PR
+
+A PR often says why the C has its shape: "`a || b` is 2 instructions short",
+"without the local, 2 words differ". Measure each of those figures with
+`scripts/count_diff.py`, and quote the command, so a reviewer can rerun it:
+
+```bash
+# compile a variant with the unit's own settings and compare one function
+.venv/bin/python scripts/count_diff.py src/cod/001ebb78.c DogRace_startDogs \
+    --variant /tmp/nolocal.c
+DogRace_startDogs: 2 words differ (of 55)
+  at 0x1EBC28 0x1EBC30
+```
+
+Run `compile.py` once first. Leave out `--variant` to measure the unit itself.
+The script prints one of three results:
+
+- `matches retail`.
+- `N words differ (of M)`. The variant has retail's length, and word i is
+  compared with word i.
+- `N for M instructions`. The lengths differ. The script gives no word count,
+  because one missing instruction shifts every word after it.
+
+A relocated word is compared with only the relocation's bits masked: the low
+16 for `%hi`/`%lo`, the low 26 for `jal`. A `%lo` load into the wrong register
+still counts as a differing word. Main-ELF functions only.
+
 ### Using AI tools
 
 You may use AI tools (code assistants, chat models, agents) to help with a contribution. The rules below apply to every PR, whatever produced the code.
@@ -285,6 +312,7 @@ Never type the matched percentage by hand. Regenerate it.
 | Compile one TU only | `compile.py --single-file src/cod/<x>.c` |
 | See where the bytes differ | `tools/objdiff-cli diff -p . -u <tu> <name>` |
 | Close a near match | `tools/decomp-permuter/permuter.py <workdir>` |
+| Measure a variant for a PR figure | `scripts/count_diff.py <unit.c> <name> --variant <file>` |
 | Build the ELF + sha256 gate | `compile.py` |
 | Full retail gate check | `scripts/session_check.sh` |
 | Progress headline | `scripts/progress.sh` |

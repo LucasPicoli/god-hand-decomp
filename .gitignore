@@ -119,6 +119,7 @@
 !scripts/check_forced_regs.py
 !scripts/check_naming_sync.py
 !scripts/check_tu_complete.py
+!scripts/count_diff.py
 !scripts/checks/build.sh
 !scripts/checks/ci_no_game_data.sh
 !scripts/checks/data_decls.sh
@@ -1239,6 +1240,7 @@
 !tests/test_afs.py
 !tests/test_assembler_route_sn.py
 !tests/test_c_flags_add_key.py
+!tests/test_count_diff.py
 !tests/test_c_flags_drop_key.py
 !tests/test_carve_doc_record_predicate.py
 !tests/test_carver.py
