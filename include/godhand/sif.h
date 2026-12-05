@@ -2,6 +2,9 @@
 #ifndef GODHAND_SIF_H
 #define GODHAND_SIF_H
 
+/* The uncached alias of an EE address (bit 29 set). */
+#define UNCACHED(p) ((void *)((unsigned int)(p) | 0x20000000))
+
 /* One SIF DMA transfer: size bytes from data (EE) to addr (IOP). */
 typedef struct sceSifDmaData {
     void *data;                         /* 0x0 */
