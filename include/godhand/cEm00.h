@@ -417,8 +417,8 @@ void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DB08(void *self);
 /* Restarts the enemy in phase 9 with stepArg as its step argument. */
 void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *self, char stepArg);
 /* 1 when mode is 1 or 2, when self is within 10 units of the camera eye in
- * the ground plane, in front of the camera, or moving; else 0 (then
- * func_00208BE0 sets bit 31 of unk258). */
+ * the ground plane, in front of the camera, or moving; else 0 (at
+ * 0x20987C func_00208BE0 then sets bit 31 of unk258). */
 int cEm00_ckInView(cGameObj *self);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);

@@ -28,11 +28,13 @@
 #define SUBSCR_MENU_NOOK    0x01        /* flags: OK is ignored (picture changing) */
 
 /* One record of the photo table D_0041F718: the photo file, the stage it
- * belongs to and the stage time in minutes after which it shows even if the
- * stage isn't cleared. For a stage after the first it shows only once the
- * stage before is cleared (bnel at 0x165A0C). The loop at 0x1659F0 steps 0x24 bytes a record, passes
- * stage - 1 to cCoreSave_ckClearStage (lhu 0x20) and compares minutes
- * (lhu 0x22) with the minutes cWorldTime_getStageHMS returns (0x165A2C). */
+ * belongs to, and the stage time in minutes after which it shows even if
+ * the stage isn't cleared (or once the stage clock passes an hour). For a
+ * stage after the first it shows only once the stage before is cleared
+ * (bnel at 0x165A0C). The loop at 0x1659F0 steps 0x24 bytes a record,
+ * passes stage - 1 to cCoreSave_ckClearStage (lhu 0x20) and compares
+ * minutes (lhu 0x22) with the minutes cWorldTime_getStageHMS returns
+ * (0x165A2C). */
 typedef struct cSubScrMenuPhoto {
     char file[0x20];                    /* 0x00 photo file, id/photo/orivia_texNNN.tm2 */
     unsigned short stage;               /* 0x20 stage number, 1 to 6 */

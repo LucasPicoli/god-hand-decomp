@@ -38,10 +38,11 @@ typedef struct PushSphereList {
 
 /* Runs the push step: the step work and the model it moves. */
 void func_00104010(void *self, void *work, void *model);
-/* Push pos out of every sphere in list that it is inside: swing it around
- * center at the same distance onto the sphere's surface when the turn is
- * between 0.01 and pi - 0.01, else straight out from the sphere's centre to 1
- * past its radius. Returns 1 if pos moved, 0 if not or when there is no list. */
+/* Push pos out of every sphere in list that it is inside: when the turn is
+ * between 0.01 and pi - 0.01, put it at the same distance from center, turned
+ * by that angle from the line to the sphere's centre; else put it on the line
+ * from center through the sphere's centre, radius + 1 past the sphere's
+ * centre. Returns 1 if pos moved, 0 if not or when there is no list. */
 int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list);
 /* Set up the push step: its work and the pendulum record it moves (EmClothInit
  * passes its PEN_INFO). */

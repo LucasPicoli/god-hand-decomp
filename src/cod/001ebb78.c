@@ -46,7 +46,7 @@ void DogRace_startDogs(DogRace *self)
             speed = stats.speed;                /* loaded before dog->obj, as retail (lwc1 $f12,
                                                  * then lw $a0 in the delay slot);
                                                  * SetMotionStep(dog->obj, stats.speed) is the
-                                                 * same size (55), 4 instructions differ */
+                                                 * same size (55), 2 words differ */
             SetMotionStep(dog->obj, speed);
         }
     }

@@ -11,9 +11,12 @@ extern float D_003BD880[];
 
 /* Pushes pos out of every sphere in list that it is inside. When the turn
  * angle (law of cosines: pos stays len from center and lands on the sphere's
- * surface) is between 0.01 and pi - 0.01, swings pos around center by that
- * angle; else moves it straight out from the sphere's centre to 1 past its
- * radius. Returns 1 if pos moved, 0 if not or when there is no list. */
+ * surface) is between 0.01 and pi - 0.01, puts pos at distance len from
+ * center, turned by that angle from the line to the sphere's centre about
+ * axis (the normal of the plane through center, pos and the sphere's centre);
+ * else puts it on the line from center through the sphere's centre, radius + 1
+ * past the sphere's centre. Returns 1 if pos moved, 0 if not or when there is
+ * no list. */
 __attribute__((section(".text.PushStep_keepOutOfSpheres")))
 int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list)
 {

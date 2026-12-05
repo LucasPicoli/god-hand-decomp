@@ -22,8 +22,10 @@ typedef struct cGame {
                                          * (lbu at 0x2A5A08): 0 GameInitObj_start, 1
                                          * func_002A5BB8, 2 GameLoop_stageClearToState3,
                                          * 3 starts a room, 4 runs gameLoop, 5 leaves the
-                                         * scene; each state stores the next */
-    char unk001[0x4 - 0x1];             /* 0x001 cleared with state by func_002A5B00 */
+                                         * scene; states 0 to 3 each store the next,
+                                         * state 5 goes back to 3 or 2 */
+    char unk001[0x4 - 0x1];             /* 0x001 cleared with state by func_002A5B00;
+                                         * byte 3 also by func_002A67D0 */
     int unk004;                         /* 0x004 one more each time the player continues at
                                          * the game-over panel (lw at 0x13D968); cleared
                                          * when a room starts (sw $zero at 0x2A5F70) */

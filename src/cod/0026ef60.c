@@ -26,8 +26,8 @@ typedef struct ViewFrame {
 #define VIEWFRAME_OFFSET(field) ((int)&((ViewFrame *)0)->field)
 
 /* 1 when mode is 1 or 2, when the object is within 10 units of the camera
- * eye in the ground plane, in front of the camera, or moving; else 0 (then
- * func_00208BE0 sets bit 31 of unk258). */
+ * eye in the ground plane, in front of the camera, or moving; else 0 (at
+ * 0x20987C func_00208BE0 then sets bit 31 of unk258). */
 __attribute__((section(".text.cEm00_ckInView")))
 int cEm00_ckInView(cGameObj *self)
 {
@@ -45,7 +45,7 @@ int cEm00_ckInView(cGameObj *self)
     f.dir.z = f.diff.z;
     angle = capVu0Atan2(f.diff.x, f.diff.z);
     if (self->mode == 2) {      /* two tests, as retail; mode == 2 || mode == 1
-                                 * is 1 instruction short (94 for 95) */
+                                 * is 2 instructions short (93 for 95) */
         return 1;
     }
     if (self->mode == 1) {
