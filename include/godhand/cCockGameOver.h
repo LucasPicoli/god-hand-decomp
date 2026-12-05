@@ -22,16 +22,38 @@ typedef struct cCockGameOver {
     char unk084[0x90 - 0x84];
     unsigned char on;                       /* 0x090 */
     char unk091;
-    short unk92;                            /* 0x092 */
+    unsigned short step;                    /* 0x092 func_0013D540's step (lhu at 0x13D590): 0
+                                             * IconScreen_stepGrow, 1 func_0013D7B0, 2
+                                             * IconScreen_waitChildDone; each counts it up */
     cIDBaseEnt *ent[COCKGAMEOVER_ENT_NUM];  /* 0x094 */
     char unk0C0[0xD0 - 0xC0];
     cIDBaseObj base2;                       /* 0x0D0 */
     char unk118[0x120 - 0x118];
     CustomIDWork cw[COCKGAMEOVER_CW_NUM];   /* 0x120 */
-    char unk38C;                            /* 0x38C */
-} cCockGameOver;
+    signed char flashStep;                  /* 0x38C step of the intro flash (func_0013DB50), 7 when
+                                             * done (lb at 0x13DB80) */
+    char unk38D[0x390 - 0x38D];
+    int flashTimer;                         /* 0x390 frames left in the flash step */
+    char unk394[0x3A0 - 0x394];
+} cCockGameOver;                            /* 0x3A0: func_00141678 builds the next display at
+                                             * +0x3A0 (addiu $s0, $s5, 0x3A0 at 0x1416F4) */
 
 typedef char cCockGameOver_vtable_check[((int)&((cCockGameOver *)0)->vtable == 0x80) ? 1 : -1];
 typedef char cCockGameOver_cw_check[((int)&((cCockGameOver *)0)->cw == 0x120) ? 1 : -1];
+typedef char cCockGameOver_flash_check[((int)&((cCockGameOver *)0)->flashTimer == 0x390) ? 1 : -1];
+typedef char cCockGameOver_size_check[sizeof(cCockGameOver) == 0x3A0 ? 1 : -1];
+
+/* Step 0 of the game-over panel: grow ent[4]'s scale and spin until the scale
+ * reaches 1.0, then show ent[7], ent[1] and ent[2] and go to step 1. */
+void IconScreen_stepGrow(cCockGameOver *self);
+/* Step 2: go on once ent[0]'s animation has finished (its flag 0x400). */
+void IconScreen_waitChildDone(cCockGameOver *self);
+/* Step 1 of the game-over panel: move the continue/quit choice with left and
+ * right, commit it on OK, and show ent[8] once ent[1]'s animation reaches
+ * frame 16 (assembly). */
+void func_0013D7B0(cCockGameOver *self);
+/* The intro flash of the second display's five CustomIDWorks, one step per
+ * call while the save flag is set (assembly). */
+void func_0013DB50(cCockGameOver *self);
 
 #endif /* GODHAND_CCOCKGAMEOVER_H */

@@ -35,6 +35,7 @@
 #define IDENT_FLAG_RAND_BIT  6           /* bit number of IDENT_FLAG_RAND */
 #define IDENT_FLAG_ANIM_ON   0x00004000  /* cleared when the animation restarts */
 #define IDENT_FLAG_SRC_SKIP  0x00000200  /* source record is not used (src flags) */
+#define IDENT_FLAG_ANIM_DONE 0x00000400  /* the frame counter passed the last key: set by func_002AC378 (ori at 0x2AC3F0), and which returns early once it is set (andi at 0x2AC3A8) */
 #define IDENT_FLAG_OFF_PAR   0x04000000  /* offset is scaled by the accumulated parent scale */
 #define IDENT_FLAG_NO_TINT   0x10000000  /* skip the parent colour tint */
 #define IDENT_FLAG_NO_DRAW   0x08000000

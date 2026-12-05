@@ -5,6 +5,7 @@
 #include "godhand/Slot2.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cCockGameOver.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
@@ -30,18 +31,11 @@ extern int func_002AC878(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEn
 #define ICON_ENT_B       2
 #define ICON_ENT_C       7
 
-typedef struct IconScreen {
-    cIDBaseObj base;                    /* 0x00 */
-    char unk48[0x4A];
-    unsigned short step;                /* 0x92 */
-    cIDBaseEnt *ent[11];                /* 0x94 entries from getIDWork */
-} IconScreen;
-
-extern void func_002AC9B8(IconScreen *self, cIDBaseEnt *ent, int arg);   /* refresh one entry */
+extern void func_002AC9B8(cIDBaseObj *self, cIDBaseEnt *ent, int arg);   /* refresh one entry */
 
 
 __attribute__((section(".text.IconScreen_stepGrow")))
-void IconScreen_stepGrow(IconScreen *self) {
+void IconScreen_stepGrow(cCockGameOver *self) {
     self->ent[ICON_ENT_MAIN]->sclX += ICON_SCALE_STEP;
     self->ent[ICON_ENT_MAIN]->f70[2] += ICON_SPIN_STEP;
     if (self->ent[ICON_ENT_MAIN]->sclX >= ICON_SCALE_DONE) {
@@ -49,11 +43,11 @@ void IconScreen_stepGrow(IconScreen *self) {
         self->ent[ICON_ENT_MAIN]->f70[2] = self->ent[ICON_ENT_MAIN]->src->f40[2];
         self->base.playing = 1;
         self->ent[ICON_ENT_C]->flags &= ~IDENT_FLAG_NO_DRAW;
-        func_002AC9B8(self, self->ent[ICON_ENT_C], 0);
+        func_002AC9B8(&self->base, self->ent[ICON_ENT_C], 0);
         self->ent[ICON_ENT_A]->flags &= ~IDENT_FLAG_NO_DRAW;
-        func_002AC9B8(self, self->ent[ICON_ENT_A], 0);
+        func_002AC9B8(&self->base, self->ent[ICON_ENT_A], 0);
         self->ent[ICON_ENT_B]->flags &= ~IDENT_FLAG_NO_DRAW;
-        func_002AC9B8(self, self->ent[ICON_ENT_B], 0);
+        func_002AC9B8(&self->base, self->ent[ICON_ENT_B], 0);
         self->step = self->step + 1;
         cIDBase_move(&self->base);
     }
