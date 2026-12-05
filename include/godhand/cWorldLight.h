@@ -66,7 +66,7 @@ typedef struct cWorldLightOwner {
     unsigned char listNum;              /* 0x2B4 */
 } cWorldLightOwner;
 
-/* Table behind cWorldLight.unk16130: a count, then 0x50-byte entries. */
+/* Table behind cWorldLight.areaTbl and tbl: a count, then 0x50-byte entries. */
 typedef struct cWorldLightTblEnt {
     char unk00[2];
     unsigned char id;                   /* 0x02 */
@@ -81,15 +81,24 @@ typedef struct cWorldLightTbl {
     cWorldLightTblEnt ent[1];           /* 0x10 */
 } cWorldLightTbl;
 
-/* A slot table: 16-byte rows. Row 0 word 0 is the row count; the lookup
- * compares row k + 1 word 0 and returns row k word 1. */
-typedef struct cWorldLightRow {
-    int w[4];
-} cWorldLightRow;
+/* A slot table: the count of entries, then one 0x10-byte entry per area: the
+ * fog colour and range for that area, and the area id compared against
+ * cWorldLight.areaId. The caller (the jal at 0x2D76B8) moves fogNear, fogFar
+ * and fogColor 4% of the way toward the entry on each call. */
+typedef struct cWorldLightSlotEnt {
+    unsigned char color[3];             /* 0x00 r, g, b */
+    char unk03;
+    float fogNear;                      /* 0x04 */
+    float fogFar;                       /* 0x08 */
+    int id;                             /* 0x0C */
+} cWorldLightSlotEnt;                   /* 0x10 */
+typedef char cWorldLightSlotEnt_size_check[sizeof(cWorldLightSlotEnt) == 0x10 ? 1 : -1];
 
 typedef struct cWorldLightSlot {
-    cWorldLightRow row[1];
+    unsigned int num;                   /* 0x00 */
+    cWorldLightSlotEnt ent[1];          /* 0x04 */
 } cWorldLightSlot;
+typedef char cWorldLightSlot_ent_check[(int)&((cWorldLightSlot *)0)->ent == 0x04 ? 1 : -1];
 
 typedef struct cWorldLightExtra {
     int w[4];
@@ -194,5 +203,8 @@ typedef char cWorldLight_lightDir_check[WORLDLIGHT_OFFSET(lightDir) == 0x161A0 ?
     (*(T *)((char *)(self) + WORLDLIGHT_OFFSET(field)))
 
 void cWorldLight_savePreset(cWorldLight *self, cWorldLightPreset *dst, cWorldLight *src);
+/* The current slot's fog entry for self->areaId (see 002d8eb0.c); 0 when
+ * there is none. */
+cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self);
 
 #endif
