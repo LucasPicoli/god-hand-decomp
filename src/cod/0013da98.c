@@ -3,10 +3,10 @@
 #include "godhand/Slot2.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cCockGameOver.h"
 
 extern void MtxInitRotY(void *a0);
 extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
-extern void cIDBase_move(void *p);
 extern void func_001EC088(void *self);
 extern void cTaskWork_exit(void *work);
 
@@ -21,25 +21,12 @@ void VecRotY(int a0, int angle)
     Tramp_func_0030A2B0_001508D8(a0, &buf, angle);
 }
 
-#define ICONSCREEN_SUB_FLAG_DONE 0x400  /* the child object finished its animation */
-
-typedef struct IconScreenSub {
-    char unk00[0x2C];
-    unsigned int flags;                 /* 0x2C */
-} IconScreenSub;
-
-typedef struct IconScreen {
-    char unk00[0x92];
-    unsigned short step;                /* 0x92 */
-    IconScreenSub *child;               /* 0x94 */
-} IconScreen;
-
-/* Advance to the next step once the child object has finished animating. */
+/* Advance to the next step once ent[0]'s animation has finished (IDENT_FLAG_ANIM_DONE). */
 __attribute__((section(".text.IconScreen_waitChildDone")))
-void IconScreen_waitChildDone(IconScreen *self)
+void IconScreen_waitChildDone(cCockGameOver *self)
 {
-    if (self->child->flags & ICONSCREEN_SUB_FLAG_DONE) {
-        cIDBase_move(self);
+    if (self->ent[0]->flags & IDENT_FLAG_ANIM_DONE) {
+        cIDBase_move(&self->base);
         self->step++;
     }
 }

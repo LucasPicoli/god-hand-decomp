@@ -1,12 +1,11 @@
 /* TU: JukeBox - recovered C++ class. */
 #include "godhand/cSnd.h"
 #include "godhand/JukeBox.h"
+#include "godhand/cGame.h"
 #include "godhand/gameWork.h"
 #include "include_asm.h"
 
 extern void *D_003C2F84;
-typedef struct { char pad[0x1B0]; short f; } CacT;
-extern CacT D_005CAC90;              /* struct base; sh @0x1B0 */
 extern int D_00747470;               /* fade obj base */
 extern void Set_bg_mode(int a, int b, int c, int d);
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
@@ -42,7 +41,7 @@ void JukeBox_Execute(JukeBoxObj *self)
 
     Set_bg_mode(1, 0, 0, 0);
 
-    D_005CAC90.f = 0x1E;
+    D_005CAC90.subScrWait = 0x1E;
     classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000U, 0xF);
     cTaskWork_sleep(*(void **)((char *)D_003C2F84 + 0x20), 0xF);
 
@@ -61,7 +60,7 @@ void JukeBox_Execute(JukeBoxObj *self)
 
     JukeBox_Release(self);
 
-    D_005CAC90.f = 0x1E;
+    D_005CAC90.subScrWait = 0x1E;
     cSnd_BgmFlaggedNodeKick(&D_005FEE00, 20.0f);
     func_001F6B78(self, 0);
 

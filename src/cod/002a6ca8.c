@@ -6,6 +6,7 @@
 #include "godhand/criStm.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
+#include "godhand/cGame.h"
 
 /* The draw context Gp_draw_poly4 takes. */
 typedef struct PolyCtx {
@@ -22,9 +23,9 @@ extern unsigned char cDvd_stepState(struct cDvdState *self);
 extern void *Gp_draw_poly4(cVec *v, int color, int count, PolyCtx *ctx, int a5, int a6);
 
 /* While the disc state is counting down, draw a black full-screen quad each frame.
- * The caller passes a pointer; it is not read. */
+ * The caller passes the game object; it is not read. */
 __attribute__((section(".text.func_002A6CA8")))
-void func_002A6CA8(void *arg)
+void func_002A6CA8(cGame *self)
 {
     cVec vt[4];
     PolyCtx ctx;

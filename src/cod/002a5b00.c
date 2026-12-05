@@ -1,4 +1,6 @@
-/* Trivial field setter (store-rotation order). */
+#include "godhand/cGame.h"
+
+/* Clear the game state and the three bytes after it (store-rotation order). */
 
 __attribute__((section(".text.func_002A5B00")))
-void func_002A5B00(void *a0) { *(signed char *)((char *)a0 + 0x0) = 0; *(signed char *)((char *)a0 + 0x1) = 0; *(signed char *)((char *)a0 + 0x2) = 0; *(signed char *)((char *)a0 + 0x3) = 0; }
+void func_002A5B00(cGame *self) { self->state = 0; self->unk001[0] = 0; self->unk001[1] = 0; self->unk001[2] = 0; }

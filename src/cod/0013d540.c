@@ -2,25 +2,11 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cCockGameOver.h"
 
-extern void IconScreen_stepGrow(void *this);
-extern void func_0013D7B0(void *this);
-extern void IconScreen_waitChildDone(void *this);
-extern void func_0013DB50(void *this);
 extern void CustomIDWork_Main(void *p);
 
 /* func_0013D540 — sn-2.95.3-136, --call-loop-pad.
    The CustomIDWork_Main sweep (for j=4; j>=0; j--) is the padded call-loop
    (bgez close). */
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_0013D540")))
 void func_0013D540(void *this) {
@@ -35,23 +21,23 @@ void func_0013D540(void *this) {
         o->ent[i] = cIDBase_getIDWork(&o->base, i);
     }
 
-    switch (*(unsigned short *)(base + 0x92)) {
+    switch (o->step) {
     case 0:
-        IconScreen_stepGrow(this);
+        IconScreen_stepGrow(o);
         break;
     case 1:
-        func_0013D7B0(this);
+        func_0013D7B0(o);
         break;
     case 2:
-        IconScreen_waitChildDone(this);
+        IconScreen_waitChildDone(o);
         break;
     }
 
     if ((D_00569B70.data->flags & 0x04000000) != 0) {
-        *(int *)(*(char **)(base + 0x98) + 0x2C) |= 0x08000000;
-        *(int *)(*(char **)(base + 0xA4) + 0x2C) |= 0x08000000;
-        *(int *)(*(char **)(base + 0x94) + 0x2C) |= 0x08000000;
-        func_0013DB50(this);
+        o->ent[1]->flags |= IDENT_FLAG_NO_DRAW;
+        o->ent[4]->flags |= IDENT_FLAG_NO_DRAW;
+        o->ent[0]->flags |= IDENT_FLAG_NO_DRAW;
+        func_0013DB50(o);
     }
 
     pD0 = &o->base2;
