@@ -56,6 +56,7 @@
 !/.gitattributes
 !.github/workflows/pr.yml
 !.github/workflows/progress.yml
+!.github/workflows/assign-owner.yml
 !/.gitignore
 !/CONTRIBUTING.md
 !/LICENSE
