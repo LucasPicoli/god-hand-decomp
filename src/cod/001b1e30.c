@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/Poker.h"
+#include "godhand/cOm71.h"
+#include "godhand/motion.h"
 
 extern float Adjust_theta(float);
-extern int moveMotion(int *);
-extern void cOm71_SetMotionRun(int *);
-extern void cObjBase_addNullSpeed_Rotation(int *, float);
-extern void cObjBase_addNullSpeed(int *, float);
+extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
+extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void func_001DD340(char *a0);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void func_001DD238(char *a0, int a1);
@@ -102,22 +102,22 @@ void func_001D6F30(int *a0) {
 }
 
 __attribute__((section(".text.func_001B1E30")))
-void func_001B1E30(int *a0) {
-    int *s0 = a0;
+void func_001B1E30(cOm71 *a0) {
+    cOm71 *s0 = a0;
     long m;
-    *(int *)((char *)s0 + 0x600) &= -0x101;
+    s0->flags &= -0x101;
     if (moveMotion(s0) != 0) {
-        m = *(unsigned int *)((char *)s0 + 0x600);
+        m = (unsigned int)s0->flags;
         if (((m >> 3) & 1) == 0) goto L88;
-        *(int *)((char *)s0 + 0x600) &= -9;
+        s0->flags &= -9;
         cOm71_SetMotionRun(s0);
     L88:
-        *(int *)((char *)s0 + 0x600) |= 0x100;
+        s0->flags |= 0x100;
     }
-    cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-    m = *(unsigned int *)((char *)s0 + 0x600);
+    cObjBase_addNullSpeed_Rotation((cObjBase *)&s0->base, 1.0f);
+    m = (unsigned int)s0->flags;
     if (((m >> 7) & 1) == 0) {
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)&s0->base, 1.0f);
     }
 }
 

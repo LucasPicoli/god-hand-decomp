@@ -20,5 +20,8 @@ typedef struct cOm71 {
 void cOm71_SetMotion100(void *a0);
 /* Start motion table entry 0x54 (the lose motion on the result screen). */
 void cOm71_SetMotion102(void *a0);
+/* Start motion table entry 0x14, running through entry 0x18 unless
+ * D_00747A50 is 0x305. */
+void cOm71_SetMotionRun(cOm71 *self);
 
 #endif
