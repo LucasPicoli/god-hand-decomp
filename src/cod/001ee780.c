@@ -77,7 +77,7 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
         dog->stats.unk14 = frand(-43.0f, -25.0f);
     }
     dog->odds10 = 11;
-    dog->unk30 = 0;
+    dog->flags = 0;
     dog->power = (int)(dog->stats.speed * 100.0f)
                - dog->stats.grade * 10
                + (int)(dog->stats.stamina * 10.0f)
