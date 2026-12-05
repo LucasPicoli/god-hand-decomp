@@ -1,29 +1,19 @@
+/* sn-2.95.3-136 matched TU. */
+#include "godhand/cEmManage.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 
-/* sn-2.95.3-136 matched TU. */
-
-extern unsigned char D_005864F0[];
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 
 #include "godhand/vu0.h"
 
-
-
-
-
-
-
-extern int func_00291010(void *a0, void *a1, void *a2, int a3, int t0,
-                         float f12, float f13, float f14);
-
 /* Phase machine on the step byte, 4 case labels. Calls aligned, func_002A8578, moveMotion,
  * cObjBase_addNullSpeed_Rotation, cObjBase_addNullSpeed, VU0_LQC2 and 2 more. */
 __attribute__((section(".text.func_002412A8"))) void func_002412A8(cEm00 *self)
 {
-    float buf[4] __attribute__((aligned(16)));
+    cVec buf __attribute__((aligned(16)));
 
     switch (self->step) {
         case 0: {
@@ -67,9 +57,8 @@ __attribute__((section(".text.func_002412A8"))) void func_002412A8(cEm00 *self)
                 int n;
                 float *q = *(float **)((char *)self + 0xF0);
                 VU0_LQC2(4, q, 0);
-                VU0_SQC2(4, buf, 0);
-                if (func_00291010(&D_005864F0, buf, self, 2, 0, self->rot.y, 100.0f, 3.14159274f) !=
-                    0)
+                VU0_SQC2(4, &buf, 0);
+                if (func_00291010(&D_005864F0, &buf, self->rot.y, 100.0f, 3.14159274f, (struct cObj *)self, 2, 0) != 0)
                     break;
                 n = *(unsigned short *)((char *)self + 0x568) - 1;
                 self->unk568 = n;

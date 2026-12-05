@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cEmManage.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
@@ -11,13 +12,11 @@
 #include "godhand/cCamera.h"
 
 extern int moveMotion(void *a0);
-extern int func_00291010(void *a0, void *a1, void *a2, int a3, int t0, float f12, float f13, float f14);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 extern void func_002A74E0(void *a0, void *a1, int a2);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern float fRand0_1(void);
-extern unsigned char D_005864F0[];
 extern void *Getplayer(void);
 extern int cCoreSave_getGameLevel(void *a0);
 extern float capVu0Atan2(float y, float x);
@@ -52,7 +51,7 @@ extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int 
 __attribute__((section(".text.cEm00_updateKnockDrift")))
 void cEm00_updateKnockDrift(cEm00 *self)
 {
-    float buf[4] __attribute__((aligned(16)));
+    cVec buf __attribute__((aligned(16)));
     int inFront = 1;
     float *p;
     cVec *dst;
@@ -61,9 +60,9 @@ void cEm00_updateKnockDrift(cEm00 *self)
     {
         float *q = (float *)self->pos;
         VU0_LQC2(4, q, 0);
-        VU0_SQC2(4, buf, 0);
+        VU0_SQC2(4, &buf, 0);
     }
-    if (func_00291010(D_005864F0, buf, 0, 1, 0, self->rot.y, 10.0f, 3.14159274f) == 0) {
+    if (func_00291010(&D_005864F0, &buf, self->rot.y, 10.0f, 3.14159274f, 0, 1, 0) == 0) {
         inFront = 0;
     }
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);

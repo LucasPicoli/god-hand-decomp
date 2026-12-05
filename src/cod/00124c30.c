@@ -6,6 +6,7 @@
 #include "godhand/globals.h"
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
