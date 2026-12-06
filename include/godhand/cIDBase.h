@@ -149,7 +149,7 @@ struct cIDBaseEnt {
     float rotX;                 /* 0x94 */
     float rotY;                 /* 0x98 */
     char unk9C[4];
-    short jit[5];               /* 0xA0 random jitter, see resetAnim */
+    unsigned short jit[5];      /* 0xA0 random jitter (resetAnim); read unsigned, lhu at 0x13DA3C */
     char unkAA[2];
 };                              /* 0xAC */
 
