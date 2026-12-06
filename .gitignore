@@ -122,6 +122,8 @@
 !scripts/count_diff.py
 !scripts/checks/build.sh
 !scripts/checks/ci_no_game_data.sh
+!scripts/checks/column_limit.py
+!scripts/checks/column_limit.sh
 !scripts/checks/data_decls.sh
 !scripts/checks/diff.sh
 !scripts/checks/doc_figures.py
@@ -1247,6 +1249,7 @@
 !tests/test_carver.py
 !tests/test_check_forced_regs.py
 !tests/test_check_tu_complete.py
+!tests/test_column_limit.py
 !tests/test_compile.py
 !tests/test_compiler_for_function.py
 !tests/test_compiler_override.py
