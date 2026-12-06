@@ -31,9 +31,6 @@ extern int func_002AC878(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEn
 #define ICON_ENT_B       2
 #define ICON_ENT_C       7
 
-extern void func_002AC9B8(cIDBaseObj *self, cIDBaseEnt *ent, int arg);   /* refresh one entry */
-
-
 __attribute__((section(".text.IconScreen_stepGrow")))
 void IconScreen_stepGrow(cCockGameOver *self) {
     self->ent[ICON_ENT_MAIN]->sclX += ICON_SCALE_STEP;

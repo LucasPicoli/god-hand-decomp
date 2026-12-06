@@ -149,7 +149,7 @@ struct cIDBaseEnt {
     float rotX;                 /* 0x94 */
     float rotY;                 /* 0x98 */
     char unk9C[4];
-    short jit[5];               /* 0xA0 random jitter, see resetAnim */
+    unsigned short jit[5];      /* 0xA0 random jitter (resetAnim); read unsigned, lhu at 0x13DA3C */
     char unkAA[2];
 };                              /* 0xAC */
 
@@ -184,6 +184,12 @@ cIDBaseEnt *cIDBase_getIDWork(cIDBaseObj *self, int id);
 
 /* Fill display entry `ent` from source record `src`. */
 void cIDBase_initEntry(cIDBaseObj *self, cIDBaseSrc *src, cIDBaseEnt *ent);
+
+/* Restart entry `ent`: clear the display's frame counter and the entry's
+ * jitter, step each of its animators once, then set (setBits nonzero) or
+ * clear its flag bits 0x0400-0x4000. Every entry whose parent is `ent` is
+ * restarted the same way, with those bits cleared. */
+void func_002AC9B8(cIDBaseObj *self, cIDBaseEnt *ent, unsigned short setBits);
 
 typedef char cIDBaseEnt_size_check[sizeof(cIDBaseEnt) == IDBASE_ENT_SIZE ? 1 : -1];
 typedef char cIDBaseSrc_size_check[sizeof(cIDBaseSrc) == IDBASE_SRC_SIZE ? 1 : -1];
