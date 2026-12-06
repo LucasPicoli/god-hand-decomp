@@ -33,7 +33,7 @@ __attribute__((section(".text.pl00_stepCountedAttack"))) void pl00_stepCountedAt
             self->comboSlot = 0;
             self->comboSet = 0;
             func_001268F0(self);
-            func_00124540(self, 5);
+            pl00_catchTarget(self, 5);
             cSnd_SeStop(&D_005FEE00, self->unk1620);
             self->unk1620 = 0;
             switch (self->unk1614) {

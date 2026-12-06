@@ -54,7 +54,7 @@ void func_001101A8(pl00 *self)
     case 0:
         self->comboSlot = 0;
         self->comboSet = 0;
-        func_00124540(self, 0);
+        pl00_catchTarget(self, 0);
         switch (self->base.stepArg) {
         case 0:
         default:

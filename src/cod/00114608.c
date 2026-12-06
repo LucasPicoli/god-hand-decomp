@@ -35,7 +35,7 @@ void func_00114608(void *a0)
         *(short *)((char *)s1 + 0x5E0) = 0;
         *(short *)((char *)s1 + 0x5E2) = 0;
         Obj0000_Clear_Fields_640_648_124E58(s1);
-        func_00124540(s1, 3);
+        pl00_catchTarget(s1, 3);
         if (*(int *)((char *)s1 + 0x640) != 0)
             func_00124EC0(s1);
         e = *(char **)((char *)s1 + 0x640);

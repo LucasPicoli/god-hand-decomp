@@ -50,7 +50,7 @@ void func_0010EE80(void *a0)
         func_00129578(s1);
         *(short *)((char *)s1 + 0x5E0) = 0;
         *(short *)((char *)s1 + 0x5E2) = 0;
-        func_00124540(s1, 1);
+        pl00_catchTarget(s1, 1);
         if (s1->stepArg != 0) {
             if (D_00747A0C != 0) {
                 Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(a0, 0xE6, 0xD, 0x1D, 0, 0x123);

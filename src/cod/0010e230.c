@@ -4,7 +4,10 @@
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
 
-/* L1 w34 parked: 216/225 EXACT, insn delta -1, needs --assembler sn (ps2eeas supplies the mtc1 nop at .L0010E2EC). Residue: flag copy daddu $a0,$v0 (R allocated $v0 here), beqzl for beqz at 0x0010E334 (follows the flag register), mov.s $f12 placement before the func_002A8578 call. Edits this wave: int one = 1 hoisted, extern int func_00124540, stores 15C4/15B0 first. */
+/* L1 w34 parked: 216/225 EXACT, insn delta -1, needs --assembler sn (ps2eeas supplies the mtc1 nop
+ * at .L0010E2EC). Residue: flag copy daddu $a0,$v0 (R allocated $v0 here), beqzl for beqz at
+ * 0x0010E334 (follows the flag register), mov.s $f12 placement before the func_002A8578 call.
+ * Edits this wave: int one = 1 hoisted, extern int pl00_catchTarget, stores 15C4/15B0 first. */
 /* func_0010E230 — 0x0010E230, 900 B — sn-2.95.3-136. */
 
 extern float capVu0MagnitudeXZ(void *a0, void *a1);
@@ -72,7 +75,7 @@ void func_0010E230(void *a0)
                 cCoreSave_addGameLevelPoint(&D_00569B70, 0x14);
         }
         }
-        func_00124540(s1, 0);
+        pl00_catchTarget(s1, 0);
         *(short *)((char *)s1 + 0x5E0) = 0;
         *(short *)((char *)s1 + 0x5E2) = 0;
         if (*(char *)((char *)s1 + 0x648) > 0)

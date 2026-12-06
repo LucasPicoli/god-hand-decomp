@@ -50,7 +50,7 @@ void func_0010EBF8(void *a0)
         cGameObj *e;
         int t;
 
-        func_00124540(s1, 0);
+        pl00_catchTarget(s1, 0);
         s1->comboSlot = 0;
         s1->comboSet = 0;
         if (s1->unk648 > 0)

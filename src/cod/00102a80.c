@@ -234,7 +234,7 @@ void func_00110E98(void *a0)
     case 0:
         *(short *)((char *)s0 + 0x5E0) = 0;
         *(short *)((char *)s0 + 0x5E2) = 0;
-        func_00124540(s0, 4);
+        pl00_catchTarget(s0, 4);
         if (*(int *)((char *)s0 + 0x6A0) != 0) {
             v = s0->pack;
             func_002A8578(*(void **)((char *)s0 + 0x6A0), *(int *)(v + 0x37C) + (int)v, *(int *)(v + 0x398) + (int)v, 3, 0.0f, 0, 0);
