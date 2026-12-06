@@ -59,7 +59,8 @@ __attribute__((section(".text.func_002412A8"))) void func_002412A8(cEm00 *self)
                 VU0_LQC2(4, q, 0);
                 VU0_SQC2(4, &buf, 0);
                 /* upcast: cEm00 derives from cObj through cEmBase; skip takes the base. */
-                if (func_00291010(&D_005864F0, &buf, self->rot.y, 100.0f, 3.14159274f, (struct cObj *)self, 2, 0) != 0)
+                if (func_00291010(&D_005864F0, &buf, self->rot.y, 100.0f, 3.14159274f,
+                                  (struct cObj *)self, 2, 0) != 0)
                     break;
                 n = *(unsigned short *)((char *)self + 0x568) - 1;
                 self->unk568 = n;

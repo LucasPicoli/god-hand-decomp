@@ -918,7 +918,8 @@ block_160:
         VU0_LQC2(4, (cVec *)self->pos, 0);
         VU0_SQC2_MEM(4, &d, 0);
         /* upcast: cEm00 derives from cObj through cEmBase; skip takes the base. */
-        if (func_00291010(&D_005864F0, &d, self->rot.y, 8.0f, 3.1415927f, (struct cObj *)self, 0, 0) != NULL) {
+        if (func_00291010(&D_005864F0, &d, self->rot.y, 8.0f, 3.1415927f, (struct cObj *)self,
+                          0, 0) != NULL) {
             break;
         }
         self->mode = 0;
@@ -1097,8 +1098,9 @@ block_197:
                             f32 yaw = capVu0Atan2(dx, dz);
                             VU0_LQC2(4, (cVec *)self->pos, 0);
                             VU0_SQC2_MEM(4, &ret_, 0);
-                            /* upcast: cEm00 derives from cObj through cEmBase; skip takes the base. */
-                            ally = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f, (struct cObj *)self, 0, 0);
+                            /* upcast: cEm00 derives from cObj via cEmBase; skip takes the base. */
+                            ally = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f,
+                                                 (struct cObj *)self, 0, 0);
                         }
                         self->unk17A0 = ally;
                         if ((ally != NULL) && (ally->mode == 0) && (ally->actorId == self->actorId)) {
@@ -1626,8 +1628,9 @@ block_331:
                             f32 yaw = capVu0Atan2(dx, dz);
                             VU0_LQC2(4, (cVec *)self->pos, 0);
                             VU0_SQC2_MEM(4, &ret_, 0);
-                            /* upcast: cEm00 derives from cObj through cEmBase; skip takes the base. */
-                            ally2 = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f, (struct cObj *)self, 0, 0);
+                            /* upcast: cEm00 derives from cObj via cEmBase; skip takes the base. */
+                            ally2 = func_00291010(&D_005864F0, &ret_, yaw, 1.5f, 0.5235988f,
+                                                  (struct cObj *)self, 0, 0);
                         }
                         self->unk17A0 = ally2;
                         if ((ally2 != NULL) && (ally2->mode == 0) && (ally2->actorId == self->actorId)) {

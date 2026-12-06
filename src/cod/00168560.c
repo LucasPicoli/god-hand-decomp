@@ -81,6 +81,7 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
     self->unk282 = 0;
     self->player = Getplayer();
     self->jacket = GetJacket();
+    /* char *: the parameter type in cod/camera/cCamManager.c; the cast changes no bytes. */
     cCamManager_setSubScrCamera((char *)&D_00463050, 0);
     self->camera = &D_00463050.subScr;
     cVec_copy3(&self->savedRot, &self->player->rot);

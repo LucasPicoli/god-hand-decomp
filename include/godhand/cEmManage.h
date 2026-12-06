@@ -193,16 +193,16 @@ int cEmManage_countKind(cEmManage *self, int kind);
 int cEmManage_ChkActiveEm(cEmManage *self, cEmActor *em);
 int func_002919C0(cEmManage *self, int unused, int emNo);
 /* Search for a target in front of pos within range and angle, skipping skip
- * (0, the calling enemy, or the player's enemy at pl00 0x690): the object found (callers use it as a
- * cGameObj or a cEm00), or 0 (assembly). skip is a cObj as in
- * cEmManage_GetTargetNear; only bit 0 of flag is kept (andi at 0x2910D4). */
-void *func_00291010(cEmManage *self, cVec *pos, float dir, float range, float angle, struct cObj *skip, int mode,
-                    int flag);
+ * (0, the calling enemy, or the player's enemy at pl00 0x690): the object found (callers use it as
+ * a cGameObj or a cEm00), or 0 (assembly). skip is a cObj as in cEmManage_GetTargetNear; only bit 0
+ * of flag is kept (andi at 0x2910D4). */
+void *func_00291010(cEmManage *self, cVec *pos, float dir, float range, float angle,
+                    struct cObj *skip, int mode, int flag);
 /* The nearest target to pos within range and angle of dir, skipping skip (0, or
  * the previous result), or 0 (assembly). Retail:
  * GetTargetNear__9cEmManageG4cVecfffP4cObjUi. */
-struct cGameObj *cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range, float angle,
-                                         struct cObj *skip, unsigned int flag);
+struct cGameObj *cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range,
+                                         float angle, struct cObj *skip, unsigned int flag);
 int cEmManage_DarkWorldCk(cEmManage *self);
 int func_00291FD8(cEmManage *self);
 void func_00291FE8(cEmManage *self, cVec *pos, int wait);
