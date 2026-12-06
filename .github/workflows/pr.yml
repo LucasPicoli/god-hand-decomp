@@ -112,6 +112,14 @@ jobs:
       - name: Check naming propagation
         run: python3 scripts/check_naming_sync.py
 
+      # Lines the change adds to .c, .cc and .h files stay within
+      # .clang-format's ColumnLimit.  Same base as the game-data guard; main's
+      # existing long lines are outside the diff.  No code is translated.
+      - name: Check the column limit of changed lines
+        env:
+          DIFF_BASE: ${{ steps.diff_base.outputs.sha }}
+        run: python3 scripts/checks/column_limit.py
+
       - name: Lint progress report consistency
         run: |
           set -uo pipefail
