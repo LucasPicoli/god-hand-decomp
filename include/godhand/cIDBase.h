@@ -185,10 +185,11 @@ cIDBaseEnt *cIDBase_getIDWork(cIDBaseObj *self, int id);
 /* Fill display entry `ent` from source record `src`. */
 void cIDBase_initEntry(cIDBaseObj *self, cIDBaseSrc *src, cIDBaseEnt *ent);
 
-/* Restart entry `ent`: clear the display's frame counter and the entry's
- * jitter, step each of its animators once, then set (setBits nonzero) or
- * clear its flag bits 0x0400-0x4000. Every entry whose parent is `ent` is
- * restarted the same way, with those bits cleared. */
+/* Restart entry `ent`: clear the display's frame counter, b1D and b1E, then
+ * return if `ent` is 0. Otherwise clear the entry's jitter, step each of its
+ * animators once, and set (setBits nonzero) or clear its flag bits
+ * 0x0400-0x4000. Every entry whose parent is `ent` is restarted the same way,
+ * with those bits cleared. */
 void func_002AC9B8(cIDBaseObj *self, cIDBaseEnt *ent, unsigned short setBits);
 
 typedef char cIDBaseEnt_size_check[sizeof(cIDBaseEnt) == IDBASE_ENT_SIZE ? 1 : -1];

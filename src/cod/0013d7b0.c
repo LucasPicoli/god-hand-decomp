@@ -7,8 +7,8 @@
 #include "godhand/menuKey.h"
 
 /* Step 1 of the game-over panel: move the continue/quit choice with left and
- * right, commit it on OK, and show ent[8] once ent[1]'s jitter counter reaches
- * 0x10. */
+ * right, commit it on OK and re-run cIDBase_move. Once ent[1] is drawn and its
+ * jit[4] counter reaches 0x10, show ent[8] and re-run cIDBase_move. */
 __attribute__((section(".text.func_0013D7B0")))
 void func_0013D7B0(cCockGameOver *self)
 {

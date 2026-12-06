@@ -49,8 +49,8 @@ void IconScreen_stepGrow(cCockGameOver *self);
 /* Step 2: go on once ent[0]'s animation has finished (its flag 0x400). */
 void IconScreen_waitChildDone(cCockGameOver *self);
 /* Step 1 of the game-over panel: move the continue/quit choice with left and
- * right, commit it on OK, and show ent[8] once ent[1]'s animation reaches
- * frame 16 (assembly). */
+ * right, commit it on OK, and show ent[8] once ent[1] is drawn and its jit[4]
+ * counter reaches 0x10. */
 void func_0013D7B0(cCockGameOver *self);
 /* The intro flash of the second display's five CustomIDWorks, one step per
  * call while the save flag is set (assembly). */
