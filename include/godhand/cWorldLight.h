@@ -206,5 +206,8 @@ void cWorldLight_savePreset(cWorldLight *self, cWorldLightPreset *dst, cWorldLig
 /* The current slot's fog entry for self->areaId (see 002d8eb0.c); 0 when
  * there is none. */
 cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self);
+/* Reset the world light: save the settings to the backup copy, clear all
+ * lights, set the ambient colour and add one default light. */
+void func_002D9778(cWorldLight *self);
 
 #endif
