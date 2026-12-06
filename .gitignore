@@ -57,6 +57,7 @@
 !.github/workflows/pr.yml
 !.github/workflows/progress.yml
 !.github/workflows/assign-owner.yml
+!.github/CODEOWNERS
 !/.gitignore
 !/CONTRIBUTING.md
 !/LICENSE

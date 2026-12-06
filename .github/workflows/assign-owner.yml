@@ -2,16 +2,27 @@ name: assign-owner
 on:
   issues:
     types: [opened]
-  pull_request_target:   # runs for fork PRs too; safe here because it never checks out PR code
-    types: [opened]
+  # pull_request_target is blocked on public repos by default; workflow_run gets a
+  # write token for fork PRs and never touches PR code here.
+  workflow_run:
+    workflows: ["PR checks"]
+    types: [completed]
 permissions:
   issues: write
   pull-requests: write
 jobs:
   assign:
+    if: github.event_name == 'issues' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$NUM/assignees" -f 'assignees[]=LucasPicoli'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NUM: ${{ github.event.issue.number || github.event.pull_request.number }}
+      - run: |
+          # workflow_run.pull_requests is empty for fork PRs, so find the PR by head SHA.
+          nums=${ISSUE:-$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            -q ".[] | select(.head.sha == \"$SHA\") | .number")}
+          for n in $nums; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$n/assignees" -f 'assignees[]=LucasPicoli'
+          done
