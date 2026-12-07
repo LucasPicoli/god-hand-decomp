@@ -29,7 +29,7 @@ void func_0010DE70(void *a0)
         int p, q;
         float f;
 
-        func_00124540(s1, 1);
+        pl00_catchTarget(s1, 1);
         *(short *)((char *)s1 + 0x5E0) = 0;
         *(short *)((char *)s1 + 0x5E2) = 0;
         if (*(signed char *)((char *)s1 + 0x648) > 0)

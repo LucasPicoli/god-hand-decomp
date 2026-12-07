@@ -37,7 +37,7 @@ void func_00110B20(pl00 *self)
 
         self->comboSlot = 0;
         self->comboSet = 0;
-        func_00124540(self, 4);
+        pl00_catchTarget(self, 4);
         if (self->sub698 != 0 && self->sub698->actorId == 0x3AF)
             Obj0000_Clear_Fields_640_648_124E58((char *)self);
         /* retail sets the default pair before the switch and again in its default arm */

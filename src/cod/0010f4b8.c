@@ -86,7 +86,7 @@ void func_0010F4B8(void *a0)
         int p1, p2;
         *(short *)((char *)s0 + 0x5E0) = 0;
         *(short *)((char *)s0 + 0x5E2) = 0;
-        func_00124540(s0, 0);
+        pl00_catchTarget(s0, 0);
         if (*(int *)((char *)s0 + 0x640) != 0) {
             if (inr(*(unsigned short *)(*(int *)((char *)s0 + 0x640) + 0x2FE), 0x200, 0x300) & 0xFF)
                 cCoreSave_addGameLevelPoint(&D_00569B70, 0x14);

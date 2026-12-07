@@ -51,7 +51,7 @@ void func_0010E5B8(void *a0)
         char *e2;
         int t;
 
-        func_00124540(s1, 0);
+        pl00_catchTarget(s1, 0);
         *(short *)((char *)s1 + 0x5E0) = 0;
         *(short *)((char *)s1 + 0x5E2) = 0;
         if (*(signed char *)((char *)s1 + 0x648) > 0)

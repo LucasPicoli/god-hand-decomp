@@ -58,7 +58,7 @@ void func_0010CD38(pl00 *self)
             break;
         case 2:
             self->base.hitFlash = 5.0f;
-            func_00124540(self, 5);
+            pl00_catchTarget(self, 5);
             p1 = EM_RES_REC(EM_RES(&self->base), 0x40);
             p2 = EM_RES_REC(EM_RES(&self->base), 0x44);
             SetEffect(0, 0x16, (cObj *)self, 0, -1, EFFECT_FOLLOW_OWNER);
@@ -67,7 +67,7 @@ void func_0010CD38(pl00 *self)
             break;
         case 3:
             self->base.hitFlash = 5.0f;
-            func_00124540(self, 5);
+            pl00_catchTarget(self, 5);
             p1 = EM_RES_REC(EM_RES(&self->base), 0x38);
             p2 = EM_RES_REC(EM_RES(&self->base), 0x3C);
             SetEffect(0, 0x15, (cObj *)self, 0, -1, EFFECT_FOLLOW_OWNER);
@@ -91,7 +91,7 @@ void func_0010CD38(pl00 *self)
         case 2:
         case 3:
             if (self->held == 0) {
-                func_00124540(self, 5);
+                pl00_catchTarget(self, 5);
             }
             break;
         }
