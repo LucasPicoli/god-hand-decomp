@@ -7,9 +7,10 @@
 /* Picks the enemy the player catches (held). Unless kind is 2, func_00124C30
  * (with flag 1) first releases the held object when it should let go, and one
  * still held counts as found. Then kind selects the ranges and angles tried in
- * order; kind 2 takes the nearest enemy, or another one in a wider arc when
- * there is one. When one is found, sets unk648 to 20 and returns 1; otherwise
- * returns 0. */
+ * order. Kind 0, and any kind outside 0..5, tries a narrower set of
+ * cEmManage_GetTargetNear ranges while unk5D8 is 4. Kind 2 takes the nearest
+ * enemy, or another one in a wider arc when there is one. When one is found,
+ * sets unk648 to 20 and returns 1; otherwise returns 0. */
 __attribute__((section(".text.pl00_catchTarget")))
 int pl00_catchTarget(void *obj, int kind)
 {
