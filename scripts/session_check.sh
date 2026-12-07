@@ -25,6 +25,7 @@
 #     scripts/session_check.sh naming_debt     # carved func_XXXX count must not grow
 #     scripts/session_check.sh naming_sync     # carve name agrees across symbol_addrs + C TU
 #     scripts/session_check.sh tu_complete     # in-progress TU is complete
+#     scripts/session_check.sh column_limit    # changed C lines within .clang-format's ColumnLimit
 #     scripts/session_check.sh state           # local state-doc consistency
 #     scripts/session_check.sh social          # advisory checks (never fails)
 #
@@ -76,7 +77,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 CHECKS_DIR="$ROOT/scripts/checks"
-DEFAULT_CHECKS=(splat rel-splat metadata build rel expected expected_stale dual_compiler_regress c_flags_necessary units score diff data_decls forced_regs inline_asm_tree naming_debt naming_sync monolith_sync jtbl_words carve_allowlist compile_units_tracked section_owner registers text_coverage tu_complete atlas social)
+DEFAULT_CHECKS=(splat rel-splat metadata build rel expected expected_stale dual_compiler_regress c_flags_necessary units score diff data_decls forced_regs inline_asm_tree naming_debt naming_sync monolith_sync jtbl_words carve_allowlist compile_units_tracked column_limit section_owner registers text_coverage tu_complete atlas social)
 
 # Optional checks read local-only working files (running notes, the in-progress
 # struct atlas, naming bookkeeping) that aren't tracked in the repo, so their
