@@ -129,3 +129,14 @@ def test_non_ascii_path(repo: Path) -> None:
     r = run(repo)
     assert r.returncode == 1
     assert "é.c:1: 113 columns" in r.stdout
+
+
+def test_fix_wraps_only_the_added_long_line(repo: Path) -> None:
+    if shutil.which("clang-format") is None:
+        pytest.skip("clang-format not installed")
+    call = "    f(" + ", ".join(f"arg{i}" for i in range(20)) + ");\n"   # 140 columns
+    commit(repo, "b.c", "void g(void) {\n" + call + "}\n")
+    r = run(repo, "--fix")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert max(len(l) for l in (repo / "b.c").read_text().splitlines()) <= 100
+    assert (repo / "a.c").read_text() == LONG + SHORT          # old long line untouched

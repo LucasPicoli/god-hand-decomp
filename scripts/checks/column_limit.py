@@ -15,6 +15,7 @@ in characters, with tabs expanded to .clang-format's TabWidth (4 if unset).
 Usage:
     scripts/checks/column_limit.py          # lines changed since DIFF_BASE
     scripts/checks/column_limit.py --all    # count every line over the limit at HEAD
+    scripts/checks/column_limit.py --fix    # clang-format the changed lines that are over
 
 Exit 0 = pass, 1 = a changed line is over the limit, 2 = examined nothing
 (the base or the limit could not be determined, or the range is degenerate
@@ -24,6 +25,7 @@ HEAD is the default base itself).
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -72,6 +74,53 @@ def count_all(limit, tab):
     return 0
 
 
+def scan(revs, limit, tab):
+    """(added lines, [(path, line, width) over the limit]) of `git diff -U0 <revs>`.
+    revs (mb, HEAD) is `BASE...HEAD`; (mb,) is the merge base against the working tree."""
+    rc, diff = git("-c", "core.quotepath=off", "diff", "-U0", "--no-color", "--no-ext-diff",
+                   "--diff-filter=ACMR", *revs, "--", *(f"*{e}" for e in EXTS))
+    if rc:
+        raise RuntimeError("git diff failed")
+    over, nadded, path, ln, prev = [], 0, None, 0, ""
+    for l in diff.split("\n"):
+        # a file header is "--- a/..." then "+++ b/..."; an added line that starts
+        # with "++ " also reads "+++ ", so only the line after "--- " is a header
+        header, prev = prev.startswith("--- ") and l.startswith("+++ "), l
+        if header:
+            path = l[6:] if l.startswith("+++ b/") else None
+            continue
+        m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)", l)
+        if m:
+            ln = int(m.group(1))
+            continue
+        if path and l.startswith("+"):
+            nadded += 1
+            w = width(l[1:], tab)
+            if w > limit:
+                over.append((path, ln, w))
+            ln += 1
+    return nadded, over
+
+
+def wrap(over, mb, limit, tab):
+    """--fix: clang-format only the over-long lines, then rescan the working tree.
+
+    Wrapping changes whitespace only, so the bytes stay retail; the caller still
+    rebuilds before committing to prove it."""
+    files = {}
+    for path, ln, _ in over:
+        files.setdefault(path, []).append(ln)
+    for path, lns in files.items():
+        r = subprocess.run(["clang-format", "-i", *(f"--lines={n}:{n}" for n in lns), path],
+                           cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            print(f"column_limit: clang-format failed on {path}: {r.stderr.strip()}",
+                  file=sys.stderr)
+    print(f"column_limit: --fix wrapped {len(over)} line(s) in {len(files)} file(s); "
+          "rebuild, then commit them")
+    return scan((mb,), limit, tab)
+
+
 def main(argv):
     limit, tab = style()
     if limit is None:
@@ -83,7 +132,11 @@ def main(argv):
         return 77
     if argv[1:] == ["--all"]:
         return count_all(limit, tab)
-    if argv[1:]:
+    fix = argv[1:] == ["--fix"]
+    if fix and shutil.which("clang-format") is None:
+        print("column_limit: --fix needs clang-format on PATH.", file=sys.stderr)
+        return 2
+    if argv[1:] and not fix:
         print(__doc__, file=sys.stderr)
         return 2
 
@@ -112,37 +165,20 @@ def main(argv):
         print(f"column_limit: HEAD is on {base}; no change to check — skip.")
         return 77
 
-    rc, diff = git("-c", "core.quotepath=off", "diff", "-U0", "--no-color", "--no-ext-diff",
-                   "--diff-filter=ACMR", f"{base_sha}...{head_sha}", "--",
-                   *(f"*{e}" for e in EXTS))
-    if rc:
+    mb = mb.strip()
+    try:
+        nadded, over = scan((mb, head_sha), limit, tab)
+    except RuntimeError:
         print(f"column_limit: 'git diff {base}...HEAD' failed — verdict void.",
               file=sys.stderr)
         return 2
-
-    over, nadded, path, ln, prev = [], 0, None, 0, ""
-    for l in diff.split("\n"):
-        # a file header is "--- a/..." then "+++ b/..."; an added line that starts
-        # with "++ " also reads "+++ ", so only the line after "--- " is a header
-        header, prev = prev.startswith("--- ") and l.startswith("+++ "), l
-        if header:
-            path = l[6:] if l.startswith("+++ b/") else None
-            continue
-        m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)", l)
-        if m:
-            ln = int(m.group(1))
-            continue
-        if path and l.startswith("+"):
-            nadded += 1
-            w = width(l[1:], tab)
-            if w > limit:
-                over.append(f"  {path}:{ln}: {w} columns")
-            ln += 1
+    if fix and over:
+        nadded, over = wrap(over, mb, limit, tab)
 
     print(f"column_limit: {nadded} added line(s) in .c/.cc/.h files since "
           f"{base} ({base_sha[:12]}), limit {limit}")
-    for o in over:
-        print(o)
+    for path, ln, w in over:
+        print(f"  {path}:{ln}: {w} columns")
     if over:
         sys.stdout.flush()
         print(f"\n{len(over)} added line(s) over .clang-format's ColumnLimit ({limit}); "
