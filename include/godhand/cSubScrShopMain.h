@@ -56,8 +56,10 @@ typedef struct cSubScrShopMain {
 } cSubScrShopMain;
 
 typedef char cSubScrShopMain_subBase_check[(int)&((cSubScrShopMain *)0)->subBase == 0xD0 ? 1 : -1];
-typedef char cSubScrShopMain_savedRot_check[(int)&((cSubScrShopMain *)0)->savedRot == 0x1F0 ? 1 : -1];
-typedef char cSubScrShopMain_inputBase_check[(int)&((cSubScrShopMain *)0)->inputBase == 0x210 ? 1 : -1];
+typedef char
+    cSubScrShopMain_savedRot_check[(int)&((cSubScrShopMain *)0)->savedRot == 0x1F0 ? 1 : -1];
+typedef char
+    cSubScrShopMain_inputBase_check[(int)&((cSubScrShopMain *)0)->inputBase == 0x210 ? 1 : -1];
 typedef char cSubScrShopMain_input_check[(int)&((cSubScrShopMain *)0)->input == 0x26C ? 1 : -1];
 typedef char cSubScrShopMain_unk286_check[(int)&((cSubScrShopMain *)0)->unk286 == 0x286 ? 1 : -1];
 
