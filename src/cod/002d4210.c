@@ -1,13 +1,15 @@
-extern int mwPlyGetStat(void *);
+#include "godhand/cMovie.h"
+#include "godhand/mwsfHn.h"
 
+/* The player's mwPlyGetStat status, kept in status too; 0 when the track holds no player. */
 __attribute__((section(".text.func_002D4210")))
-int func_002D4210(char *self)
+int func_002D4210(cMovieTrack *track)
 {
-    void *object = *(void **)self;
     int result = 0;
-    if (object != 0) {
-        result = mwPlyGetStat(object);
-        *(int *)(self + 0xA4) = result;
+    if (track->handle != 0) {
+        /* cMovieTrack.handle holds the player's MwsfHn pointer as an int. */
+        result = mwPlyGetStat((MwsfHn *)track->handle);
+        track->status = result;
     }
     return result;
 }

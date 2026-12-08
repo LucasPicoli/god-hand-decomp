@@ -16,7 +16,6 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void pl00_addComboHit(void *a0);
-extern void func_002D42E0(cMovieTrack *track);
 extern int D_00747A84;
 
 /* Counted attack step of the player (a state of the pl00 table D_003BD0F0): step 1 counts
@@ -119,12 +118,6 @@ __attribute__((section(".text.pl00_stepCountedAttack"))) void pl00_stepCountedAt
             pl00_addComboHit(self);
         }
     }
-}
-
-/* 1 while the track holds a player (a branch-built 0/1, as in retail). */
-static __inline__ unsigned char cMovieTrack_inUse(cMovieTrack *t) {
-    if (t->handle != 0) return 1;
-    return 0;
 }
 
 /* Stop every track that holds a player, then clear the "movie playing" bit.

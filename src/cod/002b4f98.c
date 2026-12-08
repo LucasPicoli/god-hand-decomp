@@ -4,14 +4,15 @@
 #include "godhand/criStm.h"
 #include "godhand/cRecordIndex.h"
 #include "godhand/globals.h"
+#include "godhand/cMovie.h"
 
+/* The track playing handle: 0 when handle is 0, or when no player slot holds it. */
 __attribute__((section(".text.func_002B4F98")))
-int func_002B4F98(void *a0, int key) {
-    char *p = (char *)a0;
+cMovieTrack *func_002B4F98(cMovie *self, unsigned int handle) {
     int i;
-    if (key == 0) return 0;
-    for (i = 0; i < 3; i++) {
-        if (*(int *)(p + 4 + i * 4) == key) return *(int *)p + i * 0xAC;
+    if (handle == 0) return 0;
+    for (i = 0; i < MOVIE_TRACK_NUM; i++) {
+        if (self->player[i] == handle) return &self->track[i];
     }
     return 0;
 }
