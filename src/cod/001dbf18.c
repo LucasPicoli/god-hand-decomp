@@ -1,13 +1,7 @@
-/* sn-2.95.3-136: poker hand checks (0x1DBF18..). */
-
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/Poker.h"
 
-extern void func_001DBFB8(Poker *work, unsigned short *rank0, unsigned short *num0,
-                          unsigned short *rank1, unsigned short *num1,
-                          unsigned short *rank2, unsigned short *num2,
-                          unsigned short *rank3, unsigned short *num3,
-                          unsigned short *rank4, unsigned short *num4);
-
+/* Count the hand's cards of each suit (a card of any other suit counts as suit 0). */
 __attribute__((section(".text.func_001DBF18")))
 void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
                    unsigned short *nSuit2, unsigned short *nSuit3)
@@ -37,6 +31,8 @@ void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
     }
 }
 
+/* Straight flush: when all five cards share a suit and the sorted ranks are one of the nine
+ * non-royal straights, mark all five and return 1; otherwise return 0. */
 __attribute__((section(".text.func_001DC2B8")))
 int func_001DC2B8(Poker *work)
 {

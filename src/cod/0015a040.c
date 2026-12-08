@@ -7,6 +7,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
+#include "godhand/Poker.h"
 
 extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
@@ -112,28 +113,10 @@ void cTaskManager_runTasksWithWait(cTaskManager *self)
     self->curNo = TASKMGR_NONE;
 }
 
-/* Read the five (x, y) slots; when the y values hold both a 3 and a 2, set bit 2 in each of the five slot records and return 1. */
-#define SLOT_NUM     5
-#define SLOT_KIND_A  3
-#define SLOT_KIND_B  2
-#define SLOT_F_MARK  0x4
-
-typedef struct SlotRec {
-    int unk00;
-    unsigned int flags;                 /* 0x04 */
-} SlotRec;
-
-typedef struct SlotObj {
-    char unk0000[0x3004];
-    SlotRec *slot[SLOT_NUM];            /* 0x3004 */
-} SlotObj;
-
-extern void func_001DBFB8(SlotObj *self, unsigned short *x0, unsigned short *y0, unsigned short *x1, unsigned short *y1,
-                          unsigned short *x2, unsigned short *y2, unsigned short *x3, unsigned short *y3,
-                          unsigned short *x4, unsigned short *y4);
-
+/* Full house: when the rank counts hold both a 3 and a 2, mark all five cards and return 1;
+ * otherwise return 0. */
 __attribute__((section(".text.SlotObj_markIfBothKinds")))
-int SlotObj_markIfBothKinds(SlotObj *self)
+int SlotObj_markIfBothKinds(Poker *self)
 {
     unsigned short x[8];
     unsigned short y[8];
@@ -142,22 +125,22 @@ int SlotObj_markIfBothKinds(SlotObj *self)
     int k;
     func_001DBFB8(self, &x[0], &y[0], &x[1], &y[1], &x[2], &y[2], &x[3], &y[3], &x[4], &y[4]);
     n = 0;
-    for (j = 0; j < SLOT_NUM; j++) {
-        if (y[j] == SLOT_KIND_A) {
+    for (j = 0; j < POKER_HAND_NUM; j++) {
+        if (y[j] == 3) {
             n++;
             break;
         }
     }
-    for (j = 0; j < SLOT_NUM; j++) {
-        if (y[j] == SLOT_KIND_B) {
+    for (j = 0; j < POKER_HAND_NUM; j++) {
+        if (y[j] == 2) {
             n++;
             break;
         }
     }
     if (n == 2) {
-        SlotRec **p = self->slot;
-        for (k = SLOT_NUM - 1; k >= 0; k--) {
-            (*p)->flags |= SLOT_F_MARK;
+        BlackJackCard **p = self->hand;
+        for (k = POKER_HAND_NUM - 1; k >= 0; k--) {
+            (*p)->flags |= POKER_HAND_F_MARK;
             p++;
         }
         return 1;
