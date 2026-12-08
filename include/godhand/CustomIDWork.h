@@ -5,7 +5,7 @@
  *
  *   local position  flags 0x08, frames 0x24/0x26   obj->localPos[2]
  *   offset position flags 0x28, frames 0x44/0x46   obj->offsetPos[2]
- *   colour          flags 0x48, frames 0x58/0x5A   obj->color[4]
+ *   colour          flags 0x48, frames 0x58/0x5A   obj->color
  *   scale           flags 0x5C, frames 0x74/0x76   obj->scale[2]
  *
  * Flag bit 0 = running, bit 1 = linear blend, bit 2 = sine blend; the offset
@@ -30,6 +30,19 @@
 #define CIDW_OBJ_HIDE_CHILD  0x00000008  /* flags: children hidden */
 #define CIDW_OBJ_HIDE        0x20000000  /* flags: element hidden */
 
+/* Retail's COL (SetColorAnimNormal__12CustomIDWorkG3COLT1Us): an RGBA colour passed by
+ * value. aligned(4) because retail moves it as one word (lw/sw) and passes it in one register. */
+typedef struct COL {
+    unsigned char r, g, b, a;
+} __attribute__((aligned(4))) COL;
+
+/* A colour built as one RGBA word, r in the low byte. */
+typedef union COLWord {
+    unsigned int word;
+    COL col;
+} COLWord;
+#define COL_FROM_WORD(w) (((COLWord){ (w) }).col)
+
 typedef struct CustomIDObj {
     char unk00[0x2B];
     unsigned char unk2B;
@@ -38,7 +51,7 @@ typedef struct CustomIDObj {
     float localPos[2];          /* 0x38 */
     float scale[2];             /* 0x40 */
     char unk48[4];
-    unsigned char color[4];     /* 0x4C */
+    COL color;                  /* 0x4C */
     char unk50[0x34];
     int number;                 /* 0x84 */
     char unk88[8];
@@ -61,9 +74,9 @@ typedef struct CustomIDWork {
     unsigned short offsTotal;   /* 0x44 */
     unsigned short offsCount;   /* 0x46 */
     unsigned int colorFlags;    /* 0x48 */
-    unsigned char restColor[4]; /* 0x4C */
-    unsigned char colorFrom[4]; /* 0x50 */
-    unsigned char colorTo[4];   /* 0x54 */
+    COL restColor;              /* 0x4C */
+    COL colorFrom;              /* 0x50 */
+    COL colorTo;                /* 0x54 */
     unsigned short colorTotal;  /* 0x58 */
     unsigned short colorCount;  /* 0x5A */
     unsigned int scaleFlags;    /* 0x5C */
@@ -75,7 +88,20 @@ typedef struct CustomIDWork {
     unsigned char unk78;        /* 0x78 */
 } CustomIDWork;
 
+typedef char CustomIDWork_size_check[(sizeof(CustomIDWork) == 0x7C) ? 1 : -1];
+
+/* Constructor: clears unk00 and the animation flags, and detaches the object. */
+CustomIDWork *CustomIDWork__ctor(CustomIDWork *self);
 /* Set the element's local X and stop its position animation. */
 void CustomIDWork_SetLocalPosX(CustomIDWork *self, int v);
+/* Blend the colour from its current value to `color`. */
+void CustomIDWork_SetColorAnimNormal_2D6898(CustomIDWork *self, COL color, unsigned short frames);
+/* Blend the colour from `from` to `to`. */
+void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *self, COL from, COL to,
+                                            unsigned short frames);
+/* Blend the colour back and forth between `from` and `to`. */
+void CustomIDWork_SetColorAnimSin(CustomIDWork *self, COL from, COL to, unsigned short frames);
+/* Blend the scale's X from `from` to `to`; Y holds the object's current scale. */
+void func_002D69A8(CustomIDWork *self, float from, float to, unsigned short frames);
 
 #endif

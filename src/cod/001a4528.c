@@ -13,8 +13,6 @@ extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *src);
 extern void func_001B76D8(void *self);
 extern long D_00747640;
 extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
-extern void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *work, int from, int to, int frames);
-extern void CustomIDWork_SetColorAnimNormal_2D6898(CustomIDWork *work, int color, int frames);
 extern void func_001E7470(void *self, int entry, int on);
 
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
@@ -144,8 +142,8 @@ void Poker_updateIntro(Poker *self)
 #define SCREEN_ENTRY        1
 
 /* Sets the colour of the screen's element: mode 0 clears it, mode 1 fades
- * between two grey tints, mode 2 sets one tint. The colour words are built
- * byte by byte from uninitialised ints, as retail does. */
+ * between two grey tints, mode 2 sets one tint; other modes do nothing. The colour
+ * words are built byte by byte from uninitialised ints, as retail does. */
 __attribute__((section(".text.CustomIDOwner_setColorMode")))
 void CustomIDOwner_setColorMode(void *self, unsigned char mode)
 {
@@ -159,14 +157,16 @@ void CustomIDOwner_setColorMode(void *self, unsigned char mode)
         int c;
         int from = ((((((c & ~0xFF0000) | 0x800000) & ~0xFF00) | 0x8000) & ~0xFF) | 0x80) & 0xFFFFFF;
         int to = (((((((b & ~0xFF0000) | 0x800000) & ~0xFF00) | 0x8000) & ~0xFF) | 0x80) & 0xFFFFFF) | 0x48000000;
-        CustomIDWork_SetColorAnimNormal_2D68D8(SCREEN_WORK(self), from, to, SCREEN_FADE_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D68D8(SCREEN_WORK(self), COL_FROM_WORD(from),
+                                               COL_FROM_WORD(to), SCREEN_FADE_FRAMES);
         func_001E7470(self, SCREEN_ENTRY, 1);
         break;
     }
     case 2: {
         int d;
         int color = ((((((d & ~0xFF0000) | 0x800000) & ~0xFF00) | 0x8000) & ~0xFF) | 0x80) & 0xFFFFFF;
-        CustomIDWork_SetColorAnimNormal_2D6898(SCREEN_WORK(self), color, SCREEN_FADE_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898(SCREEN_WORK(self), COL_FROM_WORD(color),
+                                               SCREEN_FADE_FRAMES);
         func_001E7470(self, SCREEN_ENTRY, 1);
         break;
     }

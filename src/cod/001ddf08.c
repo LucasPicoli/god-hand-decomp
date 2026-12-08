@@ -27,7 +27,6 @@ extern void CustomIDWork_SetMoveOffsetPosX(CustomIDWork *work, int from, int to,
 extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
 extern void CustomIDWork_SetNoDisp(CustomIDWork *work, int hide);
 extern void CustomIDWork_SetChildNoDisp(CustomIDWork *work, int hide);
-extern void CustomIDWork_SetColorAnimNormal_2D6898(CustomIDWork *work, int color, unsigned short frames);
 
 #define ROOM_ARENA        0x501       /* D_00747A50 value of the room where this applies */
 #define EM_FLAG_16D8_ANY  0           /* unk16D8 must be nonzero */
@@ -258,7 +257,8 @@ void CustomIDOwner_setPanelState(void *self, unsigned short mode)
         break;
     case 3:
         work = PANEL_WORK(self);
-        CustomIDWork_SetColorAnimNormal_2D6898(work, PANEL_COLOR_NORMAL, PANEL_COLOR_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898(work, COL_FROM_WORD(PANEL_COLOR_NORMAL),
+                                              PANEL_COLOR_FRAMES);
         CustomIDWork_SetNoDisp(work, 0);
         CustomIDWork_SetChildNoDisp(work, 0);
         break;

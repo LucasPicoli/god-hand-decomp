@@ -2,6 +2,7 @@
 
 #include "godhand/cOmb2.h"
 #include "godhand/cSnd.h"
+#include "godhand/CustomIDWork.h"
 
 extern void cOmSub_initMove1_pos(void *move, void *obj, int idx, int frames, cVec *pos, float a, float b);
 extern void cOmSub_initMove3_y(void *move, void *obj, int idx, cVec *dir, float a, float b, float c);
@@ -10,8 +11,6 @@ extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *obj, int entry, int on);
 extern void CustomIDWork_ResetColorAnim(void *work);
-extern void CustomIDWork_SetColorAnimNormal_2D68D8(void *work, int from, int to, int frames);
-extern void CustomIDWork_SetColorAnimNormal_2D6898(void *work, int color, int frames);
 extern void CustomIDWork_SetNumber(void *work, int n);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *obj, int entry, int show);
 
@@ -125,10 +124,15 @@ c3:
 #define GLOW_WORK     0xEE8             /* the glow's CustomIDWork inside the object */
 #define GLOW_ENTRY    0x1E              /* entry group the glow switches */
 
-/* Set the three colour bytes of c to 0x80 one at a time. Retail keeps every step, so the result does not depend on c. */
-#define GREY(c) (((((((c) & ~0x00FF0000) | 0x00800000) & ~0x0000FF00) | 0x00008000) & ~0x000000FF) | 0x00000080)
+/* Set the three colour bytes of c to 0x80 one at a time. Retail keeps every step, so the
+ * result does not depend on c. */
+#define GREY(c) \
+    (((((((c) & ~0x00FF0000) | 0x00800000) & ~0x0000FF00) | 0x00008000) & ~0x000000FF) | 0x00000080)
 
-/* Set the glow state: 0 stops the colour animation and hides the entry group; 1 fades from the grey built from c2 to the grey built from c1 (flagged 0x40) over 2 frames and shows the group; 2 sets the grey built from c3 over 2 frames and shows it; any other mode does nothing. */
+/* Set the glow state: 0 stops the colour animation and hides the entry group; 1 fades from
+ * the grey built from c2 to the grey built from c1 (flagged 0x40) over 2 frames and shows the
+ * group; 2 sets the grey built from c3 over 2 frames and shows it; any other mode does
+ * nothing. The object has no record type yet; its glow CustomIDWork sits at GLOW_WORK. */
 __attribute__((section(".text.IdGlow_setState")))
 void IdGlow_setState(char *p, unsigned char mode, int c1, int c2, int c3)
 {
@@ -138,14 +142,15 @@ void IdGlow_setState(char *p, unsigned char mode, int c1, int c2, int c3)
         SetFlagOnEntries7C_1D51B8(p, GLOW_ENTRY, 0);
         break;
     case 1:
-        CustomIDWork_SetColorAnimNormal_2D68D8(p + GLOW_WORK,
-            GREY(c2) & ~0xFF000000,
-            (GREY(c1) & ~0xFF000000) | 0x40000000,
+        CustomIDWork_SetColorAnimNormal_2D68D8((CustomIDWork *)(p + GLOW_WORK),
+            COL_FROM_WORD(GREY(c2) & ~0xFF000000),
+            COL_FROM_WORD((GREY(c1) & ~0xFF000000) | 0x40000000),
             2);
         SetFlagOnEntries7C_1D51B8(p, GLOW_ENTRY, 1);
         break;
     case 2:
-        CustomIDWork_SetColorAnimNormal_2D6898(p + GLOW_WORK, GREY(c3) & ~0xFF000000, 2);
+        CustomIDWork_SetColorAnimNormal_2D6898((CustomIDWork *)(p + GLOW_WORK),
+                                               COL_FROM_WORD(GREY(c3) & ~0xFF000000), 2);
         SetFlagOnEntries7C_1D51B8(p, GLOW_ENTRY, 1);
         break;
     }
@@ -164,13 +169,14 @@ void IdNumbers_setAndTint(char *p, int show, int n0, int n1, int n2, int flag)
 {
     int cbuf[1];
     int color;
-    char *wa = p + NUM_WORK_A;
-    char *wb;
-    char *wc;
+    /* the object has no record type yet; its number CustomIDWorks sit at NUM_WORK_* */
+    CustomIDWork *wa = (CustomIDWork *)(p + NUM_WORK_A);
+    CustomIDWork *wb;
+    CustomIDWork *wc;
     CustomIDWork_SetNumber(wa, n0);
-    wb = p + NUM_WORK_B;
+    wb = (CustomIDWork *)(p + NUM_WORK_B);
     CustomIDWork_SetNumber(wb, n1);
-    wc = p + NUM_WORK_C;
+    wc = (CustomIDWork *)(p + NUM_WORK_C);
     CustomIDWork_SetNumber(wc, n2);
     SetCustomIDDispOneOrAll_1F29C0(p, 7, show);
     SetCustomIDDispOneOrAll_1F29C0(p, 8, show);
@@ -180,9 +186,10 @@ void IdNumbers_setAndTint(char *p, int show, int n0, int n1, int n2, int flag)
         color = (((((cbuf[0] & -0x100) | 0x8A) & ~0xFF00) | 0x2600) & 0x268A);
         color |= 0x410000;
         color |= 0x80000000;
-        CustomIDWork_SetColorAnimNormal_2D6898(wa, color, COLOR_FRAMES);
-        CustomIDWork_SetColorAnimNormal_2D6898(wb, color, COLOR_FRAMES);
-        CustomIDWork_SetColorAnimNormal_2D6898(wc, color, COLOR_FRAMES);
-        CustomIDWork_SetColorAnimNormal_2D6898(p + LABEL_WORK, color, COLOR_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898(wa, COL_FROM_WORD(color), COLOR_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898(wb, COL_FROM_WORD(color), COLOR_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898(wc, COL_FROM_WORD(color), COLOR_FRAMES);
+        CustomIDWork_SetColorAnimNormal_2D6898((CustomIDWork *)(p + LABEL_WORK),
+                                               COL_FROM_WORD(color), COLOR_FRAMES);
     }
 }

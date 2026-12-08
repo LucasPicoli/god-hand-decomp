@@ -165,7 +165,7 @@ void CustomIDWork_Initialize(CustomIDWork *self, CustomIDObj *obj) {
         self->obj = obj;
         self->restPos[0] = obj->localPos[0];
         self->restPos[1] = obj->localPos[1];
-        *(int *)self->restColor = *(int *)obj->color;
+        self->restColor = obj->color;
         self->unk78 = *(unsigned char *)((char *)obj + 0x2B);
     }
 }
@@ -183,15 +183,16 @@ void CustomIDWork_ResetScaleAnim(CustomIDWork *self)
     }
 }
 
-/* Blends the colour from its current value to `color` over `frames` frames. */
+/* Blends the colour from its current value to `color` over `frames` frames (0 counts as 1);
+ * nothing when no object is attached. */
 __attribute__((section(".text.CustomIDWork_SetColorAnimNormal_2D6898")))
-void CustomIDWork_SetColorAnimNormal_2D6898(CustomIDWork *self, int color, unsigned short frames) {
+void CustomIDWork_SetColorAnimNormal_2D6898(CustomIDWork *self, COL color, unsigned short frames) {
     CustomIDObj *obj = self->obj;
 
     if (obj != 0) {
         self->colorFlags = CIDW_ANIM_ON | CIDW_ANIM_LINEAR;
-        *(int *)self->colorFrom = *(int *)obj->color;
-        *(int *)self->colorTo = color;
+        self->colorFrom = obj->color;
+        self->colorTo = color;
         self->colorTotal = frames;
         if (frames == 0) {
             self->colorTotal = 1;

@@ -7,6 +7,7 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/player.h"
+#include "godhand/CustomIDWork.h"
 
 extern int irand(void);
 extern void cEm00_armAttackVolume(void *a0);
@@ -14,7 +15,6 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int SetCustomIDDispOneOrAll_1EE1C0();
-extern int CustomIDWork_SetColorAnimSin();
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
@@ -174,7 +174,9 @@ void func_001EE2E8(void *a0, int a1, int a2)
         int c;
         int x = ((((((((b & m24) | hi) & m16) | 0x800000) & m8) | 0x8000) & mff) | 0x80);
         int y = ((((((((c & mff) | 0xD0) & m8) | 0xD000) & m16) | 0xD00000) & m24) | hi);
-        CustomIDWork_SetColorAnimSin(s1 + 0xA8C, x, y, 6);
+        /* s1 has no record type yet; its CustomIDWork sits at 0xA8C */
+        CustomIDWork_SetColorAnimSin((CustomIDWork *)(s1 + 0xA8C), COL_FROM_WORD(x),
+                                     COL_FROM_WORD(y), 6);
         SetCustomIDDispOneOrAll_1EE1C0(s1, 0x15, a1);
     } else {
         int mff = ~0xFF;
@@ -186,7 +188,9 @@ void func_001EE2E8(void *a0, int a1, int a2)
         int c;
         int x = ((((((((b & m24) | hi) & m16) | 0x800000) & m8) | 0x8000) & mff) | 0x80);
         int y = ((((((((c & mff) | 0xD0) & m8) | 0xD000) & m16) | 0xD00000) & m24) | hi);
-        CustomIDWork_SetColorAnimSin(s1 + 0xB08, x, y, 6);
+        /* s1 has no record type yet; its CustomIDWork sits at 0xB08 */
+        CustomIDWork_SetColorAnimSin((CustomIDWork *)(s1 + 0xB08), COL_FROM_WORD(x),
+                                     COL_FROM_WORD(y), 6);
         SetCustomIDDispOneOrAll_1EE1C0(s1, 0x16, a1);
     }
 }

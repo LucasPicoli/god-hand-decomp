@@ -25,15 +25,15 @@ int func_00373A50(void *a0) {
 __attribute__((section(".text.CustomIDWork_ResetColorAnim")))
 void CustomIDWork_ResetColorAnim(CustomIDWork *self) {
     CustomIDObj *obj;
-    int rest;
+    COL rest;
 
     obj = self->obj;
     if (obj == 0) {
         return;
     }
-    rest = *(int *)self->restColor;
+    rest = self->restColor;
     self->colorFlags = 0;
-    *(int *)obj->color = rest;
+    obj->color = rest;
 }
 
 __attribute__((section(".text.ADXSTM_SetEos")))

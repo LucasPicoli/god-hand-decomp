@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/CustomIDWork.h"
 
 extern void cIDBase(void *a0);
-extern void CustomIDWork(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -11,18 +11,19 @@ extern void CustomIDWork(void *a0);
 __attribute__((section(".text.func_001D4D80")))
 void *func_001D4D80(void *a0) {
     char *p = (char *)a0;
-    char *q;
+    CustomIDWork *q;
     int i;
 
     *(int *)p = 0;
     cIDBase(p + 0x10);
 
-    q = p + 0x60;
+    /* the CustomIDWork records start at 0x60; the owner has no record type yet */
+    q = (CustomIDWork *)(p + 0x60);
     /* `i != -1`, not `i >= 0`: retail materialises -1 in a register and closes
        this call-loop with `bne`. The idiom picks the branch instruction. */
     for (i = 0x2C; i != -1; i--) {
-        CustomIDWork(q);
-        q += 0x7C;
+        CustomIDWork__ctor(q);
+        q++;
     }
     return p;
 }

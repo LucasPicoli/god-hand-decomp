@@ -22,7 +22,6 @@ typedef struct CustomIDOwner {
 } CustomIDOwner;
 
 extern void SetCustomIDDispOneOrAll_1F4778(char *self, int id, int on);
-extern void func_002D69A8(CustomIDWork *work, unsigned short frames, float from, float to);
 extern void func_002D65F8(char *work, float x, float y, float z, float w);
 
 /* Rebuild the status panel: hide it, then show only the frame, or set the four gauges (percent) and light the first `lit` of `num` pips. */
@@ -58,10 +57,10 @@ void func_001F5650(CustomIDOwner *self, unsigned char mode, short gauge0, short 
         SetCustomIDDispOneOrAll_1F4778(self, STAT_DISP_FRAME, 1);
         break;
     case STAT_MODE_FULL:
-        func_002D69A8(&self->ent[STAT_DISP_GAUGE0], 1, gauge0 / 100.0f, gauge0 / 100.0f);
-        func_002D69A8(&self->ent[STAT_DISP_GAUGE1], 1, gauge1 / 100.0f, gauge1 / 100.0f);
-        func_002D69A8(&self->ent[STAT_DISP_GAUGE2], 1, gauge2 / 100.0f, gauge2 / 100.0f);
-        func_002D69A8(&self->ent[STAT_DISP_GAUGE3], 1, gauge3 / 100.0f, gauge3 / 100.0f);
+        func_002D69A8(&self->ent[STAT_DISP_GAUGE0], gauge0 / 100.0f, gauge0 / 100.0f, 1);
+        func_002D69A8(&self->ent[STAT_DISP_GAUGE1], gauge1 / 100.0f, gauge1 / 100.0f, 1);
+        func_002D69A8(&self->ent[STAT_DISP_GAUGE2], gauge2 / 100.0f, gauge2 / 100.0f, 1);
+        func_002D69A8(&self->ent[STAT_DISP_GAUGE3], gauge3 / 100.0f, gauge3 / 100.0f, 1);
         SetCustomIDDispOneOrAll_1F4778(self, 0x56, 1);
         SetCustomIDDispOneOrAll_1F4778(self, 0x57, 1);
         SetCustomIDDispOneOrAll_1F4778(self, 0x58, 1);
@@ -74,10 +73,10 @@ void func_001F5650(CustomIDOwner *self, unsigned char mode, short gauge0, short 
             id = STAT_DISP_PIP + i;
             work = &self->ent[id];
             if (i < lit) {
-                CustomIDWork_SetColorAnimNormal_2D6898(work, PIP_LIT_COLOR, 1);
+                CustomIDWork_SetColorAnimNormal_2D6898(work, COL_FROM_WORD(PIP_LIT_COLOR), 1);
                 func_002D65F8(work, 0.0f, 0.0f, 0.57f, 0.56f);
             } else {
-                CustomIDWork_SetColorAnimNormal_2D6898(work, PIP_DIM_COLOR, 1);
+                CustomIDWork_SetColorAnimNormal_2D6898(work, COL_FROM_WORD(PIP_DIM_COLOR), 1);
                 func_002D65F8(work, 0.49f, 0.5f, 1.0f, 1.0f);
             }
             SetCustomIDDispOneOrAll_1F4778(self, id, 1);
