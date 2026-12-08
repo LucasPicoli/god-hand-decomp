@@ -37,7 +37,7 @@ void func_0013D540(void *this) {
         o->ent[1]->flags |= IDENT_FLAG_NO_DRAW;
         o->ent[4]->flags |= IDENT_FLAG_NO_DRAW;
         o->ent[0]->flags |= IDENT_FLAG_NO_DRAW;
-        func_0013DB50(o);
+        cCockGameOver_flashIntro(o);
     }
 
     pD0 = &o->base2;

@@ -25,7 +25,7 @@ extern void CustomIDWork_SetMoveOffsetPosY(void *work, int from, int to, int fra
 extern void CustomIDWork_SetScaleAnimSin(void *work, int frames, float from, float to);
 extern void CustomIDWork_ResetScaleAnim(void *work);
 extern void CustomIDWork_ResetColorAnim(void *work);
-extern void CustomIDWork_SetDisp(char *work, int disp);
+extern void CustomIDWork_SetDisp(CustomIDWork *work, int disp);
 extern void CustomIDWork_SetLocalPosY(void *work, int y);
 extern void CustomIDWork_SetMessNo(void *work, int no);
 extern void CustomIDWork_SetNumber(void *work, int n);
