@@ -12,7 +12,7 @@ int func_001DC798(Poker *work)
     int i;
     int k;
 
-    func_001DBFB8(work, &rank[0], &num[0], &rank[1], &num[1], &rank[2], &num[2],
+    Poker_groupRanks(work, &rank[0], &num[0], &rank[1], &num[1], &rank[2], &num[2],
                   &rank[3], &num[3], &rank[4], &num[4]);
     func_001DBF18(work, &nSuit[0], &nSuit[1], &nSuit[2], &nSuit[3]);
     if (nSuit[0] == 5 || nSuit[1] == 5 || nSuit[2] == 5 || nSuit[3] == 5) {

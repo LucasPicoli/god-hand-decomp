@@ -91,7 +91,7 @@ extern cVec D_005681C0[2];
 void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
                    unsigned short *nSuit2, unsigned short *nSuit3);
 /* The hand's (rank, count) pairs, sorted by rank; repeated ranks read 14, count 0. */
-void func_001DBFB8(Poker *work, unsigned short *rank0, unsigned short *num0,
+void Poker_groupRanks(Poker *work, unsigned short *rank0, unsigned short *num0,
                    unsigned short *rank1, unsigned short *num1,
                    unsigned short *rank2, unsigned short *num2,
                    unsigned short *rank3, unsigned short *num3,

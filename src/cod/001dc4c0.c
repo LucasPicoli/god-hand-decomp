@@ -12,7 +12,7 @@ int func_001DC4C0(Poker *self)
     int i;
     int k;
 
-    func_001DBFB8(self, &x[0], &y[0], &x[1], &y[1], &x[2], &y[2], &x[3], &y[3], &x[4], &y[4]);
+    Poker_groupRanks(self, &x[0], &y[0], &x[1], &y[1], &x[2], &y[2], &x[3], &y[3], &x[4], &y[4]);
     if (y[0] == 4 || y[1] == 4) {
         for (i = 0; i < POKER_HAND_NUM - 1; i++) {
             int l;
