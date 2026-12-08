@@ -4,6 +4,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/Poker.h"
 #include "godhand/cObj.h"
+#include "godhand/heapArena.h"
 
 extern void func_003057D0(void *a, int b, int c);
 extern void espSys_effDataRelease(void *a, int b);
@@ -11,7 +12,6 @@ extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_00422EB8[];
 extern char D_007419A0[];
 extern int cSeData_IsAlive(void *p);
-extern int _MemoryAlloc(int a, int b, int c);
 extern int FindEntryValue_1FF9C0(void *a, void *b, int c, int d);
 extern void cSeData_AddLoadBits(void *a, int b);
 extern char D_00580D40[];
@@ -102,10 +102,9 @@ int cSeData_PrepareDecode(char *p)
 
     if (cSeData_IsAlive(p) == 1) return 0;
 
-    *(int *)(p + 0x24) = _MemoryAlloc(
-        ((**(unsigned int **)(p + 0x20) + 0x8E) >> 1) * 4,
-        0x10,
-        *(int *)(p + 0x8));
+    /* p's record has no type yet: its heap at 0x8, its buffer at 0x24 */
+    *(void **)(p + 0x24) = _MemoryAlloc(((**(unsigned int **)(p + 0x20) + 0x8E) >> 1) * 4,
+                                        0x10, *(cHeap **)(p + 0x8));
 
     x = *(char **)(p + 0x10);
     r = FindEntryValue_1FF9C0((void *)D_00580D40, x + *(int *)(x + 0x30), 0, 0);

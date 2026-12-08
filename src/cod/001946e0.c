@@ -2,16 +2,15 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern void func_002FBED0(void *self);
 extern void Pos_followGround(void *self);
 extern void cOmBase_dropTestB(void *self);
 extern void func_002E2E00(void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void func_002D5768(void *entry, int src, int id, void *owner);
 extern int CreateSema(void *param);
-extern char D_00754200[];
 extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
 extern void func_00194558(void *self);
@@ -93,7 +92,7 @@ void EntTable_init(EntTable *self, int num, int src, int firstId)
 
     self->firstId = firstId;
     self->num = num;
-    self->entry = _MemoryAlloc(num * ENTRY_SIZE, 0x10, D_00754200);
+    self->entry = _MemoryAlloc(num * ENTRY_SIZE, 0x10, &D_00754200);
     func_003A52F0(self->entry, 0, num * ENTRY_SIZE);
     for (i = 0; i < self->num; i++) {
         func_002D5768(self->entry + i * ENTRY_SIZE, src, (unsigned short)(self->firstId + i), self);

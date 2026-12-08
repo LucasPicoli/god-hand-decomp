@@ -2,10 +2,9 @@
 
 #include "godhand/cPlObj14C0.h"
 #include "godhand/vu0.h"
+#include "godhand/heapArena.h"
 
 extern int D_00747A34;
-extern char D_00754C10[];
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void cPlBase(void *self);
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
@@ -33,7 +32,7 @@ void *ObjFactory_create103(void)
 
     if (D_00747A34 & CPLOBJ14C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(CPLOBJ14C0_SIZE, CPLOBJ14C0_ALIGN, D_00754C10);
+    obj = _MemoryAlloc(CPLOBJ14C0_SIZE, CPLOBJ14C0_ALIGN, &D_00754C10);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, CPLOBJ14C0_SIZE);

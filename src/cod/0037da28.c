@@ -18,7 +18,7 @@ typedef struct String {
 
 extern char *func_003BB058(void *);            /* Rep::clone */
 extern void *func_003A52F0(void *, int, int);   /* memset */
-extern void *func_0030F550(int);               /* operator new */
+extern void *func_0030F550(unsigned int size);  /* operator new */
 
 
 __attribute__((section(".text.func_0037DA28")))

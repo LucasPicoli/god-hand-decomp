@@ -2,12 +2,10 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cObj30E0.h"
+#include "godhand/heapArena.h"
 
 extern int D_00747A34;
-extern char D_00754C10[];
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void *cObjBase(void *self);
-extern char D_00754220[];
 
 /* sn-2.95.3-136 with -fno-gcse (gcse hoists obj + 0x3000 above the first
  * loop and shares one -1 between the loops; retail does neither). Cloned
@@ -45,7 +43,7 @@ void *ObjFactory_create600(void)
 
     if (D_00747A34 & COBJ30E0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ30E0_SIZE, COBJ30E0_ALIGN, D_00754C10);
+    obj = _MemoryAlloc(COBJ30E0_SIZE, COBJ30E0_ALIGN, &D_00754C10);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ30E0_SIZE);
@@ -133,7 +131,7 @@ void *ObjFactory_create30E0Default(void)
 
     if (D_00747A34 & COBJ30E0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ30E0_SIZE, COBJ30E0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ30E0_SIZE, COBJ30E0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ30E0_SIZE);

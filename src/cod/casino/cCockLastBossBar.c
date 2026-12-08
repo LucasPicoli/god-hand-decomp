@@ -1,9 +1,9 @@
 #include "godhand/cCockLastBossBar.h"
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern char D_00583F20[];
-extern char D_00754220[];
 extern int cDvd_ReadAlloc(void *dvd, char *name, void **out, void *heap, int a, int b, int c, int d);
 extern void cDvd_CheckWait(void *dvd, int id);
 extern void cIDBase_initialize(cCockLastBossBar *self, int pack, int a);
@@ -17,7 +17,7 @@ void cCockLastBossBar_roomInit(cCockLastBossBar *self)
     unsigned short i;
     if (self->data == 0) {
         cIDManager_getLocalFileName(D_003C2388, name, D_0041E090, -1);
-        self->readId = cDvd_ReadAlloc(D_00583F20, name, &self->data, D_00754220, 0, 0, 0, 0);
+        self->readId = cDvd_ReadAlloc(D_00583F20, name, &self->data, &D_00754220, 0, 0, 0, 0);
         cDvd_CheckWait(D_00583F20, self->readId);
         cIDManager_setIDData(*D_003C2384, COCKLASTBOSSBAR_MSG_PACK, self->data);
         cIDBase_initialize(self, COCKLASTBOSSBAR_MSG_PACK, 0);

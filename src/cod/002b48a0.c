@@ -1,8 +1,8 @@
 #include "godhand/cMovie.h"
-extern int func_002B5AF8(void *, int, void *);
+extern void *func_002B5AF8(void *a0, int a1, unsigned int size);
 
 __attribute__((section(".text.func_002B48A0")))
-int func_002B48A0(int a0, void *a1)
+void *func_002B48A0(int a0, unsigned int size)
 {
-    return func_002B5AF8(&D_005E79D0, a0, a1);
+    return func_002B5AF8(&D_005E79D0, a0, size);
 }

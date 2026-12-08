@@ -3,11 +3,10 @@
 #include "godhand/cObj21C0.h"
 #include "godhand/vu0.h"
 #include "godhand/cObj20E0.h"
+#include "godhand/heapArena.h"
 
 extern void cGameObj(void *self);
 extern int D_00747A34;
-extern char D_00754C10[];
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void cObjBase(void *self);
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
@@ -35,7 +34,7 @@ void *ObjFactory_create27A(void)
 
     if (D_00747A34 & COBJ21C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
@@ -87,7 +86,7 @@ void *ObjFactory_create212(void)
 
     if (D_00747A34 & COBJ21C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
@@ -139,7 +138,7 @@ void *ObjFactory_create253(void)
 
     if (D_00747A34 & COBJ21C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
@@ -191,7 +190,7 @@ void *ObjFactory_create257(void)
 
     if (D_00747A34 & COBJ21C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
@@ -243,7 +242,7 @@ void *ObjFactory_create27F(void)
 
     if (D_00747A34 & COBJ21C0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, D_00754220);
+    obj = _MemoryAlloc(COBJ21C0_SIZE, COBJ21C0_ALIGN, &D_00754220);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
@@ -299,7 +298,7 @@ void *ObjFactory_create101(void)
 
     if (D_00747A34 & COBJ20E0_NO_NEW)
         goto none;
-    obj = _MemoryAlloc(COBJ20E0_SIZE, COBJ20E0_ALIGN, D_00754C10);
+    obj = _MemoryAlloc(COBJ20E0_SIZE, COBJ20E0_ALIGN, &D_00754C10);
     if (obj == 0)
         goto none;
     func_003A52F0(obj, 0, COBJ20E0_SIZE);

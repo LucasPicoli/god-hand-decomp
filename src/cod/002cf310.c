@@ -2,6 +2,7 @@
 
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
+#include "godhand/heapArena.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -93,7 +94,7 @@ void cSeData_Release(cSeData *d)
     if (d->buf != 0) {
         if (cSeData_HasLoadBits(d, 0x100) == 0) {
             void *b = d->buf;
-            void *pool = d->pool;
+            cHeap *pool = d->pool;
             if (b != 0)
                 cHeap_free((int)pool, b);
         }

@@ -4,9 +4,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
 #include "godhand/player.h"
+#include "godhand/heapArena.h"
 
 extern char D_00583F20[];
-extern int D_003C3CF0;
 extern int cDvd_ReadAlloc(void *, void *, void *, void *, int, int, int, int);
 extern int D_003C2F84;
 extern int D_003C2558;

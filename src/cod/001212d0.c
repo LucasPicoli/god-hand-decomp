@@ -19,12 +19,11 @@ extern unsigned short D_003F2060[];
 extern void ADXT_SetOutVol(int a0, int a1);
 extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 extern void func_002BB868(void *a0, void *a1, float f);
-extern int _MemoryAlloc(int a0, int a1, void *a2);
-extern char D_00754240[];
 
 /* func_001212D0 — 0x001212D0, 760 B — sn-2.95.3-136.
  * +0x2F6 phase machine, 0x694 object family; template src/cod/0011c348.c. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/heapArena.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -353,40 +352,41 @@ int func_002EBD10(void *a0, int a1, int n)
     char *s1 = (char *)a0;
     int sz;
     int sz2;
-    int p;
+    void *p;
     unsigned int i;
     char *q;
 
+    /* s1's record has no type yet: 0x2BC to 0x2D0 hold the buffers below */
     if (*(int *)(s1 + 0x2E0) & 8) {
-        char *d = D_00754240;
+        cHeap *d = &D_00754240;
 
         sz = n * 0x60 + 0xF0;
         p = _MemoryAlloc(sz, 0x10, d);
-        *(int *)(s1 + 0x2CC) = p;
+        *(void **)(s1 + 0x2CC) = p;
         if (p == 0) {
             return 0;
         }
         p = _MemoryAlloc(sz, 0x10, d);
-        *(int *)(s1 + 0x2D0) = p;
+        *(void **)(s1 + 0x2D0) = p;
     } else {
-        char *d = D_00754240;
+        cHeap *d = &D_00754240;
 
         sz = n * 0x40 + 0xF0;
         sz2 = sz;
         p = _MemoryAlloc(sz2, 0x10, d);
-        *(int *)(s1 + 0x2C4) = p;
+        *(void **)(s1 + 0x2C4) = p;
         if (p == 0) {
             return 0;
         }
         p = _MemoryAlloc(sz, 0x10, d);
-        *(int *)(s1 + 0x2C8) = p;
+        *(void **)(s1 + 0x2C8) = p;
     }
     if (p == 0) {
         return 0;
     }
     sz2 = n * 0x10;
-    p = _MemoryAlloc(sz2, 0x10, D_00754240);
-    *(int *)(s1 + 0x2BC) = p;
+    p = _MemoryAlloc(sz2, 0x10, &D_00754240);
+    *(void **)(s1 + 0x2BC) = p;
     if (p == 0) {
         return 0;
     }
@@ -398,8 +398,8 @@ int func_002EBD10(void *a0, int a1, int n)
         *(float *)(q + 0xC) = 1.0f;
     }
     if (*(int *)(s1 + 0x2E0) & 4) {
-        p = _MemoryAlloc(n * 0x10, 0x10, D_00754240);
-        *(int *)(s1 + 0x2C0) = p;
+        p = _MemoryAlloc(n * 0x10, 0x10, &D_00754240);
+        *(void **)(s1 + 0x2C0) = p;
         if (p == 0) {
             return 0;
         }
