@@ -5,8 +5,8 @@
 #include "godhand/cDataManager.h"
 #include "godhand/cSnd.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/heapArena.h"
 
-extern void cHeap_free(int heap, int *node);
 extern void cSnd_CheckSeEnd(cSnd *snd, int handle);
 
 /* The jump table: groups of 0x30-byte records, found through a header at the table address. */
@@ -265,7 +265,7 @@ void cDataSlot_resetSeHandles(cDataSlotSe *self)
     self->useCount = 0;
     self->flags = 0;
     if (self->data != 0) {
-        cHeap_free(self->data[-8], self->data);
+        cHeap_free(cHeap_ownerOf(self->data), self->data);
     }
     self->data = 0;
     self->unk0C = -1;

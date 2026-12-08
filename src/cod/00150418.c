@@ -2,7 +2,6 @@
 #include "godhand/heapArena.h"
 #include "godhand/heapList.h"
 
-extern void cHeap_free(int heap, int *node);
 extern void func_002B2080(void *node);
 extern void func_002B22E8(void *node, void *prev, void *next, int key, unsigned short serial);
 
@@ -38,7 +37,7 @@ void List_destroyChildren(HeapList *self)
     block = self->block;
     func_002A9790(self);
     if (block != 0) {
-        cHeap_free(block[-8], block);
+        cHeap_free(cHeap_ownerOf(block), block);
     }
 }
 

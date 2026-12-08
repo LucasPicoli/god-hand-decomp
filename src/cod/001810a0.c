@@ -4,11 +4,11 @@
 #include "godhand/cEvent.h"
 #include "godhand/cDataManager.h"
 #include "godhand/cDvd.h"
+#include "godhand/heapArena.h"
 
 extern int cOmBase_checkDamage(cOmBase *self, int take);
 extern unsigned char D_005E8640[];
 extern void cRelSys_unlinkNoFree(void *a0, int a1);
-extern void cHeap_free(int heap, int *node);
 extern void func_00297660(cEvent *self);
 extern void cDataSlot_resetSeHandles(cDataSlot *slot);
 extern float fRand1_1(void);
@@ -54,7 +54,7 @@ void cEvent_freeData(cEvent *self)
         cRelSys_unlinkNoFree(D_005E8640, 2);
     node = (int *)self->resData;
     if (node != 0)
-        cHeap_free(node[-8], node);
+        cHeap_free(cHeap_ownerOf(node), node);
     self->resData = 0;
     func_00297660(self);
 }

@@ -15,7 +15,6 @@ extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
 extern int cDvd_ReadAlloc(void *dvd, const char *name, void *outBuf, void *heap, int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWaitFrame(void *dvd, int id);
-extern void cHeap_free(int heap, int *node);
 extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
 extern void cSndSeVoice_CheckEnd(void *snd, int handle);
@@ -112,7 +111,7 @@ unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
     if (slot->ok == 0) {
         int *node = (int *)slot->data;
         if (node != 0)
-            cHeap_free(node[-8], node);
+            cHeap_free(cHeap_ownerOf(node), node);
         slot->data = 0;
     }
     return slot->ok;

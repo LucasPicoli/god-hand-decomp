@@ -15,7 +15,6 @@ extern unsigned int D_00747A84;
 extern void func_0();
 extern char cEvent_nullStr00[];
 extern void func_00394F20(void *dll);
-extern void cHeap_free(void *heap, void *block);
 
 /* 1 when no track holds a player. */
 __attribute__((section(".text.cMovie_isIdle")))

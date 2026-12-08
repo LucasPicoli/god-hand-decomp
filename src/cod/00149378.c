@@ -16,7 +16,6 @@ extern void cSeData_Update(void *se);
 extern void cBgmData_UpdateLoad(cBgmData *bgm);
 extern void func_002FBED0(void *self);
 extern void BufHolder_deletingDtor(int entry, int mode);
-extern void cHeap_free(int heap, int *node);
 extern void func_001DBF18(void *self, unsigned short *a, unsigned short *b, unsigned short *c, unsigned short *d);
 
 #define MESH_DISP_HIDE      0x0001      /* node is not drawn */
@@ -126,7 +125,7 @@ void EntList_destroy(HeapList *self)
     block = self->block;
     func_002A9790(self);
     if (block != 0) {
-        cHeap_free(block[-8], block);
+        cHeap_free(cHeap_ownerOf(block), block);
     }
 }
 

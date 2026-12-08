@@ -7,10 +7,10 @@
 #include "godhand/cObj.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void cDvd_pollJob(cDvd *self);
 extern void func_00201250(cDvd *self);
-extern void cHeap_free(void *heap, void *p);
 extern void BlockOwner_dtor(void *self, int flags);
 extern int func_001717C0(cOmBase *self, void *target, cVec *pos);
 extern void *InitFields_1B6E90(void *self);
@@ -51,7 +51,7 @@ void cHeapOwner_deletingDtor(HeapOwner *self, int flags) {
     self->vt = &D_0044F448;
     buf = self->buf;
     if (buf != 0) {
-        cHeap_free(*(void **)(buf - 0x20), buf);
+        cHeap_free(cHeap_ownerOf(buf), buf);
     }
     BlockOwner_dtor(self, flags);
 }

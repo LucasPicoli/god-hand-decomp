@@ -10,12 +10,12 @@
 #include "godhand/SlotUi.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void cCamera_move(void *cam);
 extern void cEmSetParam_updateSetDataFlag(cEmSetParam *self, int id, unsigned int flags);
 extern void cTaskWork_sleep(cTaskWork *work, int frames);
 extern int cIDBase_release(void *idBase);
-extern void cHeap_free(int heap, int *node);
 
 /* Calls the object's own method at vtable slot 0x10, unless the object
  * has the 0x10000 flag set. */
@@ -104,6 +104,6 @@ void SlotUi_release(SlotUi *self)
     mgr->pair[0x11].tex = 0;
     mgr->pair[0x11].data = 0;
     if (self->node != 0) {
-        cHeap_free(self->node[-8], self->node);
+        cHeap_free(cHeap_ownerOf(self->node), self->node);
     }
 }

@@ -8,7 +8,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 
-extern void cHeap_free(int heap, int *block);
 extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, cHeap *heap,
                           int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWait(char *dvd, int id);
@@ -21,7 +20,7 @@ extern char D_00583F20[];               /* cDvd */
 __attribute__((section(".text.FileHolder_reload")))
 void FileHolder_reload(cSubScrMenu *self, const char *name) {
     if (self->data != 0) {
-        cHeap_free(self->data[-8], self->data);
+        cHeap_free(cHeap_ownerOf(self->data), self->data);
     }
     self->jobId = cDvd_ReadAlloc(D_00583F20, name, &self->data, &D_00754230, 0, 0, 0, 0);
     cDvd_CheckWait(D_00583F20, self->jobId);

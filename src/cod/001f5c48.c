@@ -2,9 +2,9 @@
 #include "godhand/cIDManager.h"
 #include "godhand/JukeBox.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 extern void cSnd_BgmEventFade(void *snd, int a1, float f12, float f13, float f14);
 extern int cIDBase_release(void *p);
-extern void cHeap_free(void *heap, void *block);
 
 __attribute__((section(".text.JukeBox_Release")))
 void JukeBox_Release(char *self)
@@ -20,5 +20,5 @@ void JukeBox_Release(char *self)
     mgr->pair[JUKEBOX_ID_NO].data = 0;
     block = *(void **)(self + 0x80);
     if (block != 0)
-        cHeap_free(*(void **)((char *)block - 0x20), block);
+        cHeap_free(cHeap_ownerOf(block), block);
 }
