@@ -6,6 +6,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cMovie.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
@@ -28,7 +29,6 @@ extern void sceGsResetGraph(int mode, int inter, int omode, int ffmode);
 extern void sceGsSyncV(int mode);
 extern void cDvd_init(void *dvd);
 extern void func_002C9D20(void *snd);
-extern void MoviePool_init(void *res);
 extern void SlotIds_sendSetup(void *card);
 extern void func_0031A718(void *arg);
 extern void func_002BE4E8(void *arg);
@@ -265,7 +265,7 @@ void System_bringUp(void *arg) {
     sceGsSyncV(0);
     cDvd_init(D_00583F20);
     func_002C9D20(&D_005FEE00);
-    MoviePool_init(D_005E79D0);
+    MoviePool_init(&D_005E79D0);
     SlotIds_sendSetup(D_005E6900);
     func_0031A718(arg);
     func_002BE4E8(arg);

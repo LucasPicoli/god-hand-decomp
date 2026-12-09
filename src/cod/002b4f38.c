@@ -1,25 +1,18 @@
-#include "godhand/cCoreSave.h"
+#include "godhand/cMovie.h"
 
-static inline unsigned char slotUsed(char *p)
-{
-    if (*(int *)p != 0)
-        return 1;
-    return 0;
-}
-
+/* The first free track (no player), or -1 when all MOVIE_TRACK_NUM are in use. */
 __attribute__((section(".text.func_002B4F38")))
-int func_002B4F38(int **a0)
+int func_002B4F38(cMovie *self)
 {
-    char *p = (char *)*a0;
+    cMovieTrack *t = self->track;
     int count = 0;
 
     for (;;) {
-        if (!slotUsed(p))
+        if (!cMovieTrack_inUse(t))
             return count;
         count++;
-        if (count >= 3)
+        if (count >= MOVIE_TRACK_NUM)
             return -1;
-        p += 0xAC;
+        t++;
     }
 }
-

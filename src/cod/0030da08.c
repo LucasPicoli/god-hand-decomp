@@ -15,11 +15,11 @@ extern void func_0030D5C8(int a0, int a1);
 __attribute__((section(".text.func_0030DA08")))
 void func_0030DA08(void)
 {
-    int id = cMovie_Start(D_005E79D0, 0, 1);
+    int id = cMovie_Start(&D_005E79D0, 0, 1);
 
-    while (cMovie_GetStatus(D_005E79D0, id) != 0)
+    while (cMovie_GetStatus(&D_005E79D0, id) != 0)
         cTaskWork_sleep(D_00752C00.cur, 1);
-    cMovie_Stop(D_005E79D0, id);
+    cMovie_Stop(&D_005E79D0, id);
     cTaskManager_execute(&D_00752C00, func_002A5998, 0);
     cTaskManager_execute(&D_00752C00, func_0030D5C8, 3);
     cTaskWork_exit(D_00752C00.cur);

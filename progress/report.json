@@ -10,10 +10,10 @@
     "total_functions": 10573,
     "matched_functions": 9725,
     "matched_functions_percent": 91.97957,
-    "complete_code": 1916620,
-    "complete_code_percent": 67.57418062841992,
+    "complete_code": 1916936,
+    "complete_code_percent": 67.58532182546398,
     "total_units": 13938,
-    "complete_units": 4124
+    "complete_units": 4125
   },
   "units": [
     {
@@ -612282,7 +612282,8 @@
         "progress_categories": [
           "engine"
         ],
-        "auto_generated": true
+        "auto_generated": true,
+        "complete": true
       }
     },
     {
@@ -621353,8 +621354,8 @@
         "total_functions": 9731,
         "matched_functions": 8932,
         "matched_functions_percent": 91.78912,
-        "complete_code": "1805012",
-        "complete_code_percent": 66.91177,
+        "complete_code": "1805328",
+        "complete_code_percent": 66.923485,
         "total_units": 13426,
         "complete_units": 3638
       }

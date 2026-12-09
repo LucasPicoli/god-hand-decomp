@@ -1,5 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/Slot2.h"
+#include "godhand/cMovie.h"
 extern int D_007474A0[];
 extern int D_0044CEE8;
 extern int D_007419A0;
@@ -140,12 +141,11 @@ void *cSndBgmNode_Ctor(void *a0)
 }
 
 __attribute__((section(".text.FreeResourceNode_2D3710")))
-void FreeResourceNode_2D3710(int *a0)
+void FreeResourceNode_2D3710(cMovieTrack *track)
 {
-	int x = *a0;
-	if (x != 0)
-		Forward345EE0_345EC8(x);
-	ResHolder_release(a0);
+	if (track->handle != 0)
+		Forward345EE0_345EC8(track->handle);
+	ResHolder_release(track);
 }
 
 __attribute__((section(".text.EffectEventEndProc")))

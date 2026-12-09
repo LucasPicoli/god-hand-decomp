@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/globals.h"
+#include "godhand/cMovie.h"
 
 extern void func_002B5AE8(void *a0);
 

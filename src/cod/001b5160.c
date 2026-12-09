@@ -4,6 +4,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cMovie.h"
 
 extern void cOmBase_dieCommon(void);
 extern void KeyStop(void);
@@ -99,8 +100,9 @@ void func_002B4390(void)
 	func_002B4560();
 }
 
+/* Finish the movie library's effect pass (mwPlyFinishSfdFx). self is not read. */
 __attribute__((section(".text.func_002B4A30")))
-void func_002B4A30(void)
+void func_002B4A30(cMovie *self)
 {
 	mwPlyFinishSfdFx();
 }

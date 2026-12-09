@@ -15,7 +15,6 @@ extern unsigned int D_00747A84;
 extern void func_002FA350(float *frame);
 extern char D_00580D40[];
 extern void func_003A57C4(void *dst, const void *src);
-extern void FreeResourceNode_2D3710(cMovieTrack *track);
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
 extern void mwPlyStartAfsLp(int handle, int a1, int found);
 extern void mwPlyStartAfs(int handle, int a1, int found);
@@ -118,13 +117,6 @@ int EspAnim_step(EspAnim *self) {
 
 
 
-
-/* 1 while the track holds a player. The unsigned char result is what makes
- * the compiler build the 0/1 with a branch, as retail does. */
-static __inline__ unsigned char cMovieTrack_inUse(cMovieTrack *t) {
-    if (t->handle != 0) return 1;
-    return 0;
-}
 
 /* Starts a clip on a free track: copies its name, loads it, looks the entry up and starts (or loops) the stream. Returns 1 on success. */
 __attribute__((section(".text.cMovieTrack_start")))

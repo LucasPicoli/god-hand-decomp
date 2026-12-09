@@ -1,15 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cMovie.h"
 
+/* The state of the clip playing handle: 0 when no track plays it, else from the player's
+ * status: 1 for 1, 2 for 2, 3 for 0 and 3-5, and 0 for any other value. */
 __attribute__((section(".text.cMovie_GetStatus")))
-int cMovie_GetStatus(void *mgr, int handle) {  /* callers pass the movie manager and handle; neither is read */
-    int h;
+int cMovie_GetStatus(cMovie *self, unsigned int handle) {
+    cMovieTrack *track;
 
-    h = func_002B4F98();
-    if (h == 0) {
+    track = func_002B4F98(self, handle);
+    if (track == 0) {
         return 0;
     }
-    switch (func_002D4210(h)) {
+    switch (func_002D4210(track)) {
     case 1:
         return 1;
     case 2:

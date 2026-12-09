@@ -2169,8 +2169,6 @@ extern char D_005CB020[];
 extern char D_005CB300[];
 extern char D_005CB3B0[];
 extern char D_005E7910[];
-extern char D_005E79D0[]; /* the movie manager */
-extern char D_005E7E30[];
 extern char D_005E80E0[];
 extern int D_005E8600;
 extern char D_005F38F0[];
