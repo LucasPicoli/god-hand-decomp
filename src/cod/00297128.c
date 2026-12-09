@@ -17,7 +17,6 @@ extern char D_00586AB0[];
 extern unsigned char D_00604700[];
 extern char D_00747470[];
 extern void cEvent_releaseWork(cEvent *);
-extern void cHeap_free(int, void *);
 extern void cScenario_moveObjPos(int, char *, float, float, float, float);
 extern void func_0();
 extern void ClearDisplayText_2974F0(cEvent *);
@@ -66,7 +65,7 @@ void cEvent_endPlay(cEvent *self) {
     cEvent_releaseWork(self);
     text = self->textData;
     if (text != 0) {
-        cHeap_free(((int *)text)[-8], text);
+        cHeap_free(cHeap_ownerOf(text), text);
     }
     D_00569B70.data->flags &= ~0x40000000;
     player = (pl00 *)Getplayer();
@@ -93,7 +92,7 @@ void cEvent_endPlay(cEvent *self) {
         ClearDisplayText_2974F0(self);
         res = (char *)self->resData;
         if (res != 0) {
-            cHeap_free(((int *)res)[-8], res);
+            cHeap_free(cHeap_ownerOf(res), res);
         }
         self->resData = 0;
     }

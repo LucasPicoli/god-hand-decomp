@@ -3,8 +3,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cModel.h"
 #include "godhand/DispMgr.h"
+#include "godhand/heapArena.h"
 
-extern void cHeap_free(void *a0, void *a1);
 extern void __builtin_delete(void *a0);
 extern void func_00375050(void *, int);
 extern void cSndSeVoice_Unlink(void *);
@@ -29,7 +29,7 @@ void func_003128B0(char *a0) {
     char *n = *(char **)a0;
     if (n != 0) {
         char *q = *(char **)(n + 0x4);
-        if (q != 0) cHeap_free(*(void **)(q - 0x20), q);
+        if (q != 0) cHeap_free(cHeap_ownerOf(q), q);
         __builtin_delete(n);
     }
     *(int *)a0 = 0;

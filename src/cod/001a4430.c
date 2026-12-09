@@ -7,11 +7,11 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/heapArena.h"
 
 extern void cOm4f_setOpenCloseRot(void *self, float a, float b);
 extern void cOm4f_setCloseFix(void *self);
 extern void cOm4f_setEventMode(void *self, int mode);
-extern void cHeap_free(void *heap, void *p);
 extern void Forward342910_342888(int handle);
 extern void Obj3260_Tramp_00337C88_D208(void);
 extern void Forward3443E0_3443C8(int handle);
@@ -118,7 +118,7 @@ void Slot2_selectMark(Slot2Marks *self, unsigned int sel, int showAll, int armFl
     }
 }
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(*(void **)((char *)(p) - 0x20), (p))
+#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
 
 #define RES_SIZE        0xAC            /* bytes cleared at the end */
 #define RES_NONE        (-1)

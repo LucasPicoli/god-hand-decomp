@@ -1,4 +1,5 @@
 #include "godhand/cSnd.h"
+#include "godhand/heapArena.h"
 __attribute__((section(".text.FreeEntrySlot_2B5BB8")))
 void FreeEntrySlot_2B5BB8(int a0, int a1, int a2)
 {
@@ -9,7 +10,8 @@ void FreeEntrySlot_2B5BB8(int a0, int a1, int a2)
     v0 = s0[0];
     v1 = s0[1];
     if (v0 != 0) {
-        cHeap_free(v1, v0);
+        /* s0 is a cMovieAlloc slot read as two words: the block, then its heap */
+        cHeap_free((cHeap *)v1, (void *)v0);
     }
     s0[0] = 0;
     s0[1] = 0;

@@ -3,7 +3,6 @@
 #include "godhand/heapArena.h"
 
 extern void func_003A52F0(void *dst, int val, int len);
-extern void cHeap_free(void *list, int node);
 
 /* Clears every light and frees the lights each preset still owns. The far
  * fields are reached through one 0x10000 base, as retail does. */
@@ -13,7 +12,7 @@ void func_002D73E0(cWorldLight *self)
     char *far;
     int *slot;
     int i;
-    int node;
+    void *node;
 
     func_003A52F0(self->light, 0, sizeof(self->light));
 
@@ -26,10 +25,11 @@ void func_002D73E0(cWorldLight *self)
     slot = (int *)self->slot;
     far = (char *)self + WORLDLIGHT_FAR_BASE;
     for (i = 0; i < WORLDLIGHT_PRESET_NUM; i++) {
-        node = *(int *)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE));
+        /* preset[i].lights (cWorldLightRec *), read through the far base */
+        node = *(void **)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE));
         if (node != 0) {
             cHeap_free(&D_00754220, node);
-            *(int *)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE)) = 0;
+            *(void **)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE)) = 0;
         }
         *slot = 0;
         far += sizeof(cWorldLightPreset);

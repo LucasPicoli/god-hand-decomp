@@ -5,6 +5,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cEm00.h"
+#include "godhand/heapArena.h"
 
 extern char D_005CAE50[];
 extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
@@ -12,7 +13,6 @@ extern void ReleaseObj(char *a0);
 extern void func_001FE370(cDamageManage *a0, char *a1);
 extern cActionButtonEnt *func_001F7798(cActionButton *self);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
-extern void cHeap_free(int, int *);
 extern int D_00747A34;
 
 __attribute__((section(".text.SetField214PtrThenInit_1B6F38")))
@@ -62,7 +62,7 @@ void cActionButton_set(cActionButton *self, int priority, int life, int a3, int 
 __attribute__((section(".text.__builtin_delete")))
 void __builtin_delete(int *a0) {
     if (a0) {
-        cHeap_free(*(int*)((char*)a0 - 0x20), a0);
+        cHeap_free(cHeap_ownerOf(a0), a0);
     }
 }
 

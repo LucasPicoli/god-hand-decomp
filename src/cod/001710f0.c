@@ -2,9 +2,9 @@
 
 #include "godhand/cMovie.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/heapArena.h"
 
 extern void func_00345F48(int handle, int mode);
-extern void cHeap_free(int, int *);
 extern char D_00420CA0[];
 extern void func_002AD288(void *sub, int mode);
 extern void func_003A52F0(void *dst, int value, int size);
@@ -53,7 +53,7 @@ __attribute__((section(".text.HeapBuf_release")))
 void HeapBuf_release(HeapBuf *self) {
     func_002BE6C8(self);
     if (self->buf != 0) {
-        cHeap_free(self->buf[-8], self->buf);
+        cHeap_free(cHeap_ownerOf(self->buf), self->buf);
     }
     self->flag = 0;
     self->buf = 0;

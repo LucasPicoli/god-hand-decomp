@@ -5,11 +5,11 @@
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmSized.h"
+#include "godhand/heapArena.h"
 
 extern void func_003A52F0(void *dst, int val, int len);
 extern void Esp_killByGroup(int a0);
 extern void func_00300C00(int a0, int a1);
-extern void cHeap_free(void *heap, void *p);
 extern void BlockOwner_dtor(void *self, int flags);
 extern char D_0044F7D0[];
 extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
@@ -99,7 +99,7 @@ typedef struct BufOwner2 {
     void *buf370;                       /* 0x370 */
 } BufOwner2;
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(*(void **)((char *)(p) - 0x20), (p))
+#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
 
 /* Deleting destructor: reset the vtable, free the five buffers held at 0x364,
  * 0x368, 0x36C, 0x370 and 0x360, then run the base destructor. */

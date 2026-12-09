@@ -6,11 +6,11 @@
 #include "godhand/cCockScroll.h"
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
+#include "godhand/heapArena.h"
 
 extern unsigned short D_00747A50;
 extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
-extern void cHeap_free(int heap, int *block);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern float capVu0Length(void *a0);
 extern char *D_005CAFF0;
@@ -75,10 +75,6 @@ typedef struct BlockOwner {
     int *blockD0;                       /* 0x2D0 */
 } BlockOwner;
 
-#define BLOCK_HEAP(b)  ((b)[-8])        /* heap handle kept in front of the block */
-
-
-
 extern void func_002FBE28(BlockOwner *self, int flags);
 
 /* Destructor: reset the method table, free the six blocks, then run the base destructor. */
@@ -87,17 +83,17 @@ void BlockOwner_dtor(BlockOwner *self, int flags)
 {
     self->vt = D_0044E960;
     if (self->blockCC != 0)
-        cHeap_free(BLOCK_HEAP(self->blockCC), self->blockCC);
+        cHeap_free(cHeap_ownerOf(self->blockCC), self->blockCC);
     if (self->blockD0 != 0)
-        cHeap_free(BLOCK_HEAP(self->blockD0), self->blockD0);
+        cHeap_free(cHeap_ownerOf(self->blockD0), self->blockD0);
     if (self->blockC4 != 0)
-        cHeap_free(BLOCK_HEAP(self->blockC4), self->blockC4);
+        cHeap_free(cHeap_ownerOf(self->blockC4), self->blockC4);
     if (self->blockC8 != 0)
-        cHeap_free(BLOCK_HEAP(self->blockC8), self->blockC8);
+        cHeap_free(cHeap_ownerOf(self->blockC8), self->blockC8);
     if (self->blockBC != 0)
-        cHeap_free(BLOCK_HEAP(self->blockBC), self->blockBC);
+        cHeap_free(cHeap_ownerOf(self->blockBC), self->blockBC);
     if (self->blockC0 != 0)
-        cHeap_free(BLOCK_HEAP(self->blockC0), self->blockC0);
+        cHeap_free(cHeap_ownerOf(self->blockC0), self->blockC0);
     func_002FBE28(self, flags);
 }
 

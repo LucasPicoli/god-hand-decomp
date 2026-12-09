@@ -8,9 +8,9 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern char D_0041EA90[];
-extern void cHeap_free(int, void *);
 extern void cModel_removeMesh(cModel *self);
 extern void func_00149E60(cModel *self);
 extern void cBoundingBox__dtor(cBox *box, int flags);
@@ -31,7 +31,7 @@ __attribute__((section(".text.cModel_destroy")))
 void cModel_destroy(cModel *self, int flags) {
     self->vtable = (void *)D_0041EA90;
     if (self->alloc != 0) {
-        cHeap_free(((int *)self->alloc)[-8], self->alloc);
+        cHeap_free(cHeap_ownerOf(self->alloc), self->alloc);
     }
     cModel_removeMesh(self);
     func_00149E60(self);

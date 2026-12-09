@@ -4,9 +4,9 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void cOmBase_setMeshColorFromLayer(void *a0, int a1, float r, float g, float b);
-extern void cHeap_free(void *heap, void *p);
 extern void BlockOwner_dtor(void *self, int flags);
 extern unsigned short D_003BD70C;
 extern int cIDBase_initialize(void *self, int pack, int type);
@@ -149,7 +149,7 @@ typedef struct BufOwner {
     void *buf33C;                       /* 0x33C */
 } BufOwner;
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(*(void **)((char *)(p) - 0x20), (p))
+#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
 
 __attribute__((section(".text.BufOwner_deletingDtor")))
 void BufOwner_deletingDtor(BufOwner *self, int flags) {

@@ -4,8 +4,8 @@
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
 #include "godhand/player.h"
+#include "godhand/heapArena.h"
 
-extern void cHeap_free(void *heap, void *p);
 extern void __builtin_delete(void *p);
 extern char D_0044E538[];
 extern void func_002FBE28(void *self, int flags);
@@ -51,7 +51,6 @@ typedef struct BufHolder {
     char *buf;                          /* 0x408 heap block, 0 when none */
 } BufHolder;
 
-#define HEAP_OF_BLOCK(p)  (*(void **)((p) - 0x20))     /* the heap a block came from sits in front of it */
 #define DELETE_SELF       0x1
 
 
@@ -61,7 +60,7 @@ __attribute__((section(".text.BufHolder_deletingDtor")))
 void BufHolder_deletingDtor(BufHolder *self, int flags) {
     char *buf = self->buf;
     if (buf != 0)
-        cHeap_free(HEAP_OF_BLOCK(buf), buf);
+        cHeap_free(cHeap_ownerOf(buf), buf);
     if ((flags & DELETE_SELF) != 0)
         __builtin_delete(self);
 }

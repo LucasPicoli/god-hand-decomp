@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/heapArena.h"
 
 extern float capVu0LengthSq(void *a0);
 extern float sqrtf(float x);
 extern void cNode_clearActiveRecursive(void *self);
-extern void cHeap_free(void *heap, void *p);
 
 typedef void (*UpdateFn)(void *self);
 
@@ -55,7 +55,7 @@ __attribute__((section(".text.func_002BAE20")))
 void func_002BAE20(int unused, char *allocation)
 {
     if (allocation != 0) {
-        cHeap_free(*(void **)(allocation - 0x20), allocation);
+        cHeap_free(cHeap_ownerOf(allocation), allocation);
     }
 }
 
