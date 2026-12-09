@@ -13,7 +13,6 @@ extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqDat
 float step, float start, int flags);
 
 extern unsigned int func_0031ED08(float f);
-extern void func_0014E818(cObjBase *self, float maxTurn, cVec *target);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern unsigned int irand(void);
@@ -37,13 +36,13 @@ void func_0014EB90(cObjBase *self)
         if (moveMotion(self) != 0) {
             self->step = self->step + 1;
         }
-        func_0014E818(self, self->turnRate, &self->turnTarget);
+        cObjBase_turnToward(self, self->turnRate, &self->turnTarget);
         one = 1.0f;
         cObjBase_addNullSpeed(self, one);
         break;
     case 2:
         moveMotion(self);
-        func_0014E818(self, self->turnRate, &self->turnTarget);
+        cObjBase_turnToward(self, self->turnRate, &self->turnTarget);
         one = 1.0f;
         cObjBase_addNullSpeed(self, one);
         break;
