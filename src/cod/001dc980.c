@@ -1,12 +1,10 @@
-/* sn-2.95.3-136: func_001DC980, when a slot shows kind 3, mark the first card pair group (two matches of one rank) and report it. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/Poker.h"
 
-extern void func_001DBFB8(PokerHandView *self, unsigned short *x0, unsigned short *y0, unsigned short *x1, unsigned short *y1,
-                          unsigned short *x2, unsigned short *y2, unsigned short *x3, unsigned short *y3,
-                          unsigned short *x4, unsigned short *y4);
-
+/* Three of a kind: when a rank group has three cards, mark the first card with two matches
+ * of its rank and those matches, and return 1; otherwise return 0. */
 __attribute__((section(".text.func_001DC980")))
-int func_001DC980(PokerHandView *self)
+int func_001DC980(Poker *self)
 {
     unsigned short x[8];
     unsigned short y[8];
@@ -22,13 +20,13 @@ int func_001DC980(PokerHandView *self)
                 int l;
 
                 for (l = 0; l < POKER_HAND_NUM; l++)
-                    self->slot[l]->flags &= ~POKER_HAND_F_MARK;
+                    self->hand[l]->flags &= ~POKER_HAND_F_MARK;
                 n = 0;
                 for (k = i + 1; k < POKER_HAND_NUM; k++) {
-                    if (self->slot[i]->card->rank == self->slot[k]->card->rank) {
+                    if (self->hand[i]->obj->rank == self->hand[k]->obj->rank) {
                         n++;
-                        self->slot[i]->flags |= POKER_HAND_F_MARK;
-                        self->slot[k]->flags |= POKER_HAND_F_MARK;
+                        self->hand[i]->flags |= POKER_HAND_F_MARK;
+                        self->hand[k]->flags |= POKER_HAND_F_MARK;
                     }
                 }
                 if (n == 2)

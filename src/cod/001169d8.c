@@ -4,6 +4,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
+#include "godhand/Poker.h"
 
 extern void func_001CFE88(void *weapon, int arg);
 extern unsigned short D_00747A50;
@@ -87,53 +88,30 @@ void cActionButton_resetEntries(ActionButtonMgr *self)
     }
 }
 
-/* The holder being classified; its layout is not needed here. */
-typedef struct PartHolder {
-    char unk00[4];
-} PartHolder;
-
-enum PartKind {
-    PART_KIND_SEQUENCE,
-    PART_KIND_2B8,
-    PART_KIND_4C0,
-    PART_KIND_BOTH,
-    PART_KIND_FOUND,
-    PART_KIND_798,
-    PART_KIND_980,
-    PART_KIND_AD8,
-    PART_KIND_C30,
-    PART_KIND_NONE
-};
-
-extern int PartHolder_markIfSequence(PartHolder *self);
-
-extern int SlotObj_markIfBothKinds(PartHolder *self);
-extern int PartHolder_markIfFound(PartHolder *self);
-
-/* Classify the holder: the first test that accepts it names its kind;
- * PART_KIND_NONE when none does. Each test marks the holder as a side effect. */
+/* Rank the poker hand: the first test that accepts it, best first, names its PokerHand;
+ * POKER_NO_HAND when none does. Each test marks the cards it scores. */
 __attribute__((section(".text.PartHolder_classify")))
-int PartHolder_classify(PartHolder *self)
+int PartHolder_classify(Poker *self)
 {
     if (PartHolder_markIfSequence(self))
-        return PART_KIND_SEQUENCE;
+        return POKER_ROYAL_FLUSH;
     if (func_001DC2B8(self))
-        return PART_KIND_2B8;
+        return POKER_STRAIGHT_FLUSH;
     if (func_001DC4C0(self))
-        return PART_KIND_4C0;
+        return POKER_FOUR_KIND;
     if (SlotObj_markIfBothKinds(self))
-        return PART_KIND_BOTH;
+        return POKER_FULL_HOUSE;
     if (PartHolder_markIfFound(self))
-        return PART_KIND_FOUND;
+        return POKER_FLUSH;
     if (func_001DC798(self))
-        return PART_KIND_798;
+        return POKER_STRAIGHT;
     if (func_001DC980(self))
-        return PART_KIND_980;
+        return POKER_THREE_KIND;
     if (func_001DCAD8(self))
-        return PART_KIND_AD8;
+        return POKER_TWO_PAIR;
     if (func_001DCC30(self))
-        return PART_KIND_C30;
-    return PART_KIND_NONE;
+        return POKER_ONE_PAIR;
+    return POKER_NO_HAND;
 }
 
 #define EM_MODE_ROOM_HIT  0x700         /* D_00747A50 value this probe runs in */

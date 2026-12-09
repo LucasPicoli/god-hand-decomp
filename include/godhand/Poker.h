@@ -81,23 +81,46 @@ extern cVec D_00568160;
 extern cVec D_00568170[POKER_HAND_NUM];
 extern cVec D_005681C0[2];
 
-/* The hand as the hand-ranking helpers (0x1DC980..) see it, with the slot flags as an int. */
-#define POKER_HAND_F_MARK   0x4         /* PokerHandSlot.flags: card belongs to the scored group */
+#define POKER_HAND_F_MARK   0x4         /* BlackJackCard.flags: card belongs to the scored group */
 
-typedef struct PokerHandCard {
-    char unk000[0x604];
-    int rank;                           /* 0x604 as BlackJackCardObj.rank */
-} PokerHandCard;
+/* The hand-ranking helpers (0x1DBF18..0x1DCDA8). Each test marks the cards
+ * it scores with POKER_HAND_F_MARK. */
 
-typedef struct PokerHandSlot {
-    PokerHandCard *card;                /* 0x00 */
-    int flags;                          /* 0x04 */
-} PokerHandSlot;
+/* Count the hand's cards of each suit into the four outputs (a card of any other suit
+ * counts as suit 0). */
+void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
+                   unsigned short *nSuit2, unsigned short *nSuit3);
+/* The hand's (rank, count) pairs, sorted by rank; repeated ranks read 14, count 0. */
+void func_001DBFB8(Poker *work, unsigned short *rank0, unsigned short *num0,
+                   unsigned short *rank1, unsigned short *num1,
+                   unsigned short *rank2, unsigned short *num2,
+                   unsigned short *rank3, unsigned short *num3,
+                   unsigned short *rank4, unsigned short *num4);
+int PartHolder_markIfSequence(Poker *self);
+int func_001DC2B8(Poker *work);
+int func_001DC4C0(Poker *self);
+int SlotObj_markIfBothKinds(Poker *self);
+int PartHolder_markIfFound(Poker *self);
+int func_001DC798(Poker *work);
+int func_001DC980(Poker *self);
+int func_001DCAD8(Poker *self);
+int func_001DCC30(Poker *self);
+/* PartHolder_classify's result, best hand first. */
+enum PokerHand {
+    POKER_ROYAL_FLUSH,                  /* PartHolder_markIfSequence */
+    POKER_STRAIGHT_FLUSH,               /* func_001DC2B8 */
+    POKER_FOUR_KIND,                    /* func_001DC4C0 */
+    POKER_FULL_HOUSE,                   /* SlotObj_markIfBothKinds */
+    POKER_FLUSH,                        /* PartHolder_markIfFound */
+    POKER_STRAIGHT,                     /* func_001DC798 */
+    POKER_THREE_KIND,                   /* func_001DC980 */
+    POKER_TWO_PAIR,                     /* func_001DCAD8 */
+    POKER_ONE_PAIR,                     /* func_001DCC30 */
+    POKER_NO_HAND
+};
 
-typedef struct PokerHandView {
-    char unk0000[0x3004];
-    PokerHandSlot *slot[POKER_HAND_NUM]; /* 0x3004 Poker.hand */
-} PokerHandView;
+/* The hand's PokerHand: the first test above that accepts it, best first. */
+int PartHolder_classify(Poker *self);
 
 extern int D_0042B270[POKER_SUIT_NUM];
 

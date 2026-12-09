@@ -1,13 +1,10 @@
-/* sn-2.95.3-136: func_001DCC30, when exactly one slot shows kind 2, mark a pair of cards with one
- * rank and report it. The outer loop doesn't stop at a match, so the last pair found wins. */
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/Poker.h"
 
-extern void func_001DBFB8(PokerHandView *self, unsigned short *x0, unsigned short *y0, unsigned short *x1, unsigned short *y1,
-                          unsigned short *x2, unsigned short *y2, unsigned short *x3, unsigned short *y3,
-                          unsigned short *x4, unsigned short *y4);
-
+/* One pair: when exactly one rank group has two cards, mark that pair alone and return 1;
+ * otherwise return 0. The outer loop doesn't stop at a match, so the last pair found wins. */
 __attribute__((section(".text.func_001DCC30")))
-int func_001DCC30(PokerHandView *self)
+int func_001DCC30(Poker *self)
 {
     unsigned short x[8];
     unsigned short y[8];
@@ -30,7 +27,7 @@ int func_001DCC30(PokerHandView *self)
         k = i + 1;
         if (k < POKER_HAND_NUM) {
             do {
-                if (self->slot[i]->card->rank == self->slot[k]->card->rank) {
+                if (self->hand[i]->obj->rank == self->hand[k]->obj->rank) {
                     pair[0] = i;
                     pair[1] = k;
                     break;
@@ -39,8 +36,8 @@ int func_001DCC30(PokerHandView *self)
         }
     }
     for (l = 0; l < POKER_HAND_NUM; l++)
-        self->slot[l]->flags &= ~POKER_HAND_F_MARK;
-    self->slot[pair[0]]->flags |= POKER_HAND_F_MARK;
-    self->slot[pair[1]]->flags |= POKER_HAND_F_MARK;
+        self->hand[l]->flags &= ~POKER_HAND_F_MARK;
+    self->hand[pair[0]]->flags |= POKER_HAND_F_MARK;
+    self->hand[pair[1]]->flags |= POKER_HAND_F_MARK;
     return 1;
 }

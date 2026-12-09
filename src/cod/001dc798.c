@@ -1,15 +1,7 @@
-/* sn-2.95.3-136: plain straight check; a flush is left to the straight-flush checks. */
-
+/* sn-2.95.3-136 matched TU. */
 #include "godhand/Poker.h"
 
-extern void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
-                          unsigned short *nSuit2, unsigned short *nSuit3);
-extern void func_001DBFB8(Poker *work, unsigned short *rank0, unsigned short *num0,
-                          unsigned short *rank1, unsigned short *num1,
-                          unsigned short *rank2, unsigned short *num2,
-                          unsigned short *rank3, unsigned short *num3,
-                          unsigned short *rank4, unsigned short *num4);
-
+/* Straight, the plain check; a flush is left to the straight-flush checks. */
 __attribute__((section(".text.func_001DC798")))
 int func_001DC798(Poker *work)
 {

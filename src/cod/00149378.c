@@ -7,6 +7,7 @@
 #include "godhand/vu0.h"
 #include "godhand/heapArena.h"
 #include "godhand/heapList.h"
+#include "godhand/Poker.h"
 
 extern int cDamageUnit_SetDamageCollActive(void *unit, int on);
 extern cModelNode *cModel_getMeshPtr(void *model, int idx);
@@ -18,7 +19,6 @@ extern void func_002FBED0(void *self);
 extern void BufHolder_deletingDtor(int entry, int mode);
 extern void cHeap_free(int heap, int *node);
 extern void *_MemoryAlloc(int a0, int a1, int a2);
-extern void func_001DBF18(void *self, unsigned short *a, unsigned short *b, unsigned short *c, unsigned short *d);
 
 #define MESH_DISP_HIDE      0x0001      /* node is not drawn */
 #define MESH_DISP_TAGGED    0x2000
@@ -147,34 +147,20 @@ void func_00149400(HeapList *self, int num)
     self->size = size;
 }
 
-#define PART_NUM         5          /* parts held in the table */
-#define PART_KIND_FOUND  5          /* kind value the check looks for */
-#define PART_FLAG_MARK   0x4
-
-typedef struct Part {
-    int unk00;
-    unsigned int flags;                 /* 0x04 */
-} Part;
-
-typedef struct PartHolder {
-    char unk0000[0x3004];
-    Part *part[PART_NUM];               /* 0x3004 */
-} PartHolder;
-
-/* Mark every part when any of the four kinds the lookup returns is PART_KIND_FOUND. Returns 1 when it marked them. */
+/* Flush: when all five cards share a suit, mark all five and return 1; otherwise return 0. */
 __attribute__((section(".text.PartHolder_markIfFound")))
-int PartHolder_markIfFound(PartHolder *self)
+int PartHolder_markIfFound(Poker *self)
 {
-    unsigned short kind[4];
-    Part **p;
+    unsigned short nSuit[4];
+    BlackJackCard **p;
     int i;
 
-    func_001DBF18(self, &kind[0], &kind[1], &kind[2], &kind[3]);
-    if (kind[0] == PART_KIND_FOUND || kind[1] == PART_KIND_FOUND ||
-        kind[2] == PART_KIND_FOUND || kind[3] == PART_KIND_FOUND) {
-        p = self->part;
-        for (i = PART_NUM - 1; i >= 0; i--) {
-            (*p++)->flags |= PART_FLAG_MARK;
+    func_001DBF18(self, &nSuit[0], &nSuit[1], &nSuit[2], &nSuit[3]);
+    if (nSuit[0] == POKER_HAND_NUM || nSuit[1] == POKER_HAND_NUM ||
+        nSuit[2] == POKER_HAND_NUM || nSuit[3] == POKER_HAND_NUM) {
+        p = self->hand;
+        for (i = POKER_HAND_NUM - 1; i >= 0; i--) {
+            (*p++)->flags |= POKER_HAND_F_MARK;
         }
         return 1;
     }
