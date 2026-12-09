@@ -30,8 +30,9 @@ typedef struct cCockGameOver {
     cIDBaseObj base2;                       /* 0x0D0 */
     char unk118[0x120 - 0x118];
     CustomIDWork cw[COCKGAMEOVER_CW_NUM];   /* 0x120 */
-    signed char flashStep;                  /* 0x38C step of the intro flash (func_0013DB50), 7 when
-                                             * done (lb at 0x13DB80) */
+    signed char flashStep;                  /* 0x38C step of the intro flash
+                                             * (cCockGameOver_flashIntro), 7 when done
+                                             * (lb at 0x13DB80) */
     char unk38D[0x390 - 0x38D];
     int flashTimer;                         /* 0x390 frames left in the flash step */
     char unk394[0x3A0 - 0x394];
@@ -53,7 +54,10 @@ void IconScreen_waitChildDone(cCockGameOver *self);
  * counter reaches 0x10. */
 void func_0013D7B0(cCockGameOver *self);
 /* The intro flash of the second display's five CustomIDWorks, one step per
- * call while the save flag is set (assembly). */
-void func_0013DB50(cCockGameOver *self);
+ * call while the save flag is set: 0 sets an 8-frame wait; 1 after it sets
+ * cw[4]'s colour to 0x80 grey; 2 shows cw[0] and cw[2] and squashes cw[2]'s width to 0 over 20
+ * frames; 3 after it fades cw[4] out and cw[1] in; 4 after that pulses cw[1];
+ * 5 waits for step to reach 2; 6 fades cw[3] in; 7 is done. */
+void cCockGameOver_flashIntro(cCockGameOver *self);
 
 #endif /* GODHAND_CCOCKGAMEOVER_H */
