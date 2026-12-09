@@ -13,6 +13,8 @@
 #ifndef GODHAND_CBGMDATA_H
 #define GODHAND_CBGMDATA_H
 
+#include "godhand/heapArena.h"
+
 #define CSEDATA_STATE_FREE    0
 #define CSEDATA_STATE_LOADING 1
 #define CSEDATA_STATE_ALIVE   2
@@ -44,7 +46,7 @@ typedef struct cSeBuf {
 typedef struct cSeData {
     int state;                  /* 0x00 CSEDATA_STATE_* */
     unsigned int flags;         /* 0x04 load progress bits */
-    void *pool;                 /* 0x08 allocator the bank is read into */
+    cHeap *pool;                /* 0x08 allocator the bank is read into */
     cSeBuf *head;               /* 0x0C */
     cSeBuf *buf;                /* 0x10 the bank image */
     int f14;                    /* 0x14 */
@@ -86,7 +88,7 @@ typedef struct cBgmData {
     signed char f01;            /* 0x01 */
     char unk02[2];
     int state;                  /* 0x04 bit flags, CBGMDATA_STATE_READY when loaded */
-    void *pool;                 /* 0x08 allocator the data is read into */
+    cHeap *pool;                /* 0x08 allocator the data is read into */
     cBgmHead *head;             /* 0x0C */
     void *tbl;                  /* 0x10 */
     void *f14;                  /* 0x14 */

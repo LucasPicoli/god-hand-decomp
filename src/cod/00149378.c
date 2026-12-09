@@ -18,7 +18,6 @@ extern void cBgmData_UpdateLoad(cBgmData *bgm);
 extern void func_002FBED0(void *self);
 extern void BufHolder_deletingDtor(int entry, int mode);
 extern void cHeap_free(int heap, int *node);
-extern void *_MemoryAlloc(int a0, int a1, int a2);
 
 #define MESH_DISP_HIDE      0x0001      /* node is not drawn */
 #define MESH_DISP_TAGGED    0x2000
@@ -139,7 +138,7 @@ void func_00149400(HeapList *self, int num)
 
     EntList_destroy(self);
     size = func_002A96C0(ENTLIST_ENTRY_SIZE, num, ENTLIST_ALIGN);
-    func_002A96D8((int *)self, (int)_MemoryAlloc(size, ENTLIST_ALIGN, (int)D_003C3CF0),
+    func_002A96D8((int *)self, (int)_MemoryAlloc(size, ENTLIST_ALIGN, D_003C3CF0),
                   ENTLIST_ENTRY_SIZE, num, ENTLIST_ALIGN);
     self->unk18 = num;
     self->unk1C = num;

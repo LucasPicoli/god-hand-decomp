@@ -6,15 +6,16 @@
 #include "godhand/cCamManager.h"
 #include "godhand/cSubScrMenu.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern void cHeap_free(int heap, int *block);
-extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, char *heap, int a4, int a5, int a6, int a7);
+extern int cDvd_ReadAlloc(char *dvd, const char *name, void *outBuf, cHeap *heap,
+                          int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWait(char *dvd, int id);
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 extern void cCamManager_setSubScrCamera(void *cam, int mode);
 
 extern char D_00583F20[];               /* cDvd */
-extern char D_00754230[];               /* heap the file is read into */
 
 /* Frees the held block, reads the named file into it again and waits for the read. */
 __attribute__((section(".text.FileHolder_reload")))
@@ -22,7 +23,7 @@ void FileHolder_reload(cSubScrMenu *self, const char *name) {
     if (self->data != 0) {
         cHeap_free(self->data[-8], self->data);
     }
-    self->jobId = cDvd_ReadAlloc(D_00583F20, name, &self->data, D_00754230, 0, 0, 0, 0);
+    self->jobId = cDvd_ReadAlloc(D_00583F20, name, &self->data, &D_00754230, 0, 0, 0, 0);
     cDvd_CheckWait(D_00583F20, self->jobId);
 }
 

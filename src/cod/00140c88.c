@@ -9,9 +9,9 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern unsigned int D_00747A34;
-extern void *_MemoryAlloc(int size, int align, void *heap);
 extern int LoadEntryByValue_1FFD00(char *table, char *name, void *dest);
 extern void func_0013ECF0(void *p);
 extern void Obj0000_Clear_Fields_94_9C_13C808(void *p);
@@ -74,7 +74,6 @@ void FlashDriver_resetFlash(FlashDriver *self)
 /* Set up the file-list buffer record: two 8s, an empty counter, a 0x1000 byte buffer, then load the entry table into that buffer (a second table when system flag 0x4000 is set). */
 #define FILEBUF_SYS_ALT  0x4000         /* D_00747A34 bit 14 */
 
-extern int D_00754200;                  /* heap */
 extern char D_00580D40[];               /* entry table */
 
 

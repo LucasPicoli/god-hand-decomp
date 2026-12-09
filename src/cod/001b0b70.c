@@ -5,6 +5,7 @@
 #include "godhand/objCtor.h"
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/heapArena.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -80,8 +81,6 @@ void ResetAnimState_1F5EF8(unsigned char *this) {
 
 /* AllocZeroedBlock_313E50: 28 insns, 112 B — sq-prologue, no VU0, no jumptable. */
 extern int D_00747A34;
-extern int D_00754C10;
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void func_003A52F0(void *p, int v, int size);
 
 __attribute__((section(".text.AllocZeroedBlock_313E50")))
@@ -136,7 +135,6 @@ extern void MarkObj_setPulse();
 extern short D_00568240[];
 extern EmEntry D_003BE8B0[];
 extern char D_00583F20[];
-extern char D_00754220[];
 extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
@@ -157,7 +155,7 @@ void ColiseumEmSelect__Initialize(char *a0)
     *(short *)(a0 + 0x37D2) = a - b;
     *(EmEntry *)(a0 + 0x37A8) = D_003BE8B0[a];
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BF40, -1);
-    r = cDvd_ReadAlloc(D_00583F20, buf, a0 + 0x37D8, D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(D_00583F20, buf, a0 + 0x37D8, &D_00754220, 0, 0, 0, 0);
     cDvd_CheckWait(D_00583F20, r);
     cIDManager_setIDData(*D_003C2384, 0x15, *(void **)(a0 + 0x37D8));
     InitUiIdWorksAndShowAll(a0 + 0x60);

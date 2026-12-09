@@ -5,9 +5,9 @@
 #include "godhand/cVec.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern void func_0031B410(void *ctx, void *out);
-extern void *_MemoryAlloc(int size, int align, int heap);
 extern void cHeap_free(int heap, void *p);
 extern void *Getplayer(void);
 extern int cEmBase_checkDeadFlag(void *em);
@@ -46,8 +46,6 @@ void KeyStop(void)
 #define PTRVEC_ALIGN 0x10
 #define HEAP_BLOCK_OWNER_OFFSET 0x20 /* each heap block keeps its heap pointer 0x20 B before the data */
 #define PTRVEC_ALLOC(v) (*(unsigned char *)&(v)->unk00) /* the g++ empty allocator object */
-
-extern int D_003C3CF0;  /* default heap */
 
 extern void *func_003A51F4(void *dst, const void *src, unsigned int n); /* memmove */
 

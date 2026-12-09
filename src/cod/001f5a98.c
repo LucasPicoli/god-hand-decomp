@@ -4,9 +4,9 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern char D_00583F20[];
-extern char D_00754220[];
 extern char D_007474A0[];
 extern int D_00747A24[];
 extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
@@ -34,7 +34,7 @@ int JukeBox_Load(JukeBoxObj *self)
 
     cIDManager_getLocalFileName(D_003C2388, name, D_0042C000, -1);
     id = &self->idBase;
-    h = cDvd_ReadAlloc(D_00583F20, name, &self->dataFile, D_00754220, 0, 0, 0, 0);
+    h = cDvd_ReadAlloc(D_00583F20, name, &self->dataFile, &D_00754220, 0, 0, 0, 0);
     cDvd_CheckWait(D_00583F20, h);
     cIDManager_setIDData(*D_003C2384, JUKEBOX_ID_NO, self->dataFile);
     if (cIDBase_initialize(id, JUKEBOX_ID_NO, 0) == 0

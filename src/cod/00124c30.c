@@ -7,6 +7,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/heapArena.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
@@ -24,7 +25,6 @@ extern void CustomIDWork_SetMessNo();
 extern void CustomIDWork_SetNumber();
 extern void SlotUi_showEndMarks();
 extern char D_00583F20[];
-extern char D_00754220[];
 extern int D_007474A0;
 extern void func_00381D38(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);
@@ -225,7 +225,7 @@ void func_001E71B8(SlotUi *self, int a1)
     char *g;
 
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BB20, -1);
-    r = cDvd_ReadAlloc(D_00583F20, buf, &self->node, D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(D_00583F20, buf, &self->node, &D_00754220, 0, 0, 0, 0);
     if (r != 0) {
         cDvd_CheckWait(D_00583F20, r);
         cIDManager_setIDData(*D_003C2384, 0x11, self->node);

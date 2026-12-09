@@ -6,6 +6,7 @@
 #include "godhand/globals.h"
 #include "godhand/cRecordIndex.h"
 #include "godhand/cGame.h"
+#include "godhand/heapArena.h"
 extern char D_004664A0[];
 extern void *D_003C264C;
 extern void *D_003C2380;
@@ -15,7 +16,6 @@ extern char D_00583EC0[];
 extern void *D_003C2648;
 extern char D_00580D20[];
 extern char D_005864E0[];
-extern char D_00754220[];
 
 extern int func_00150C10(void *a0, void *blk, int a2);
 extern void WorkArea_clear(void *p);
@@ -51,7 +51,7 @@ void func_002A5BB8(cGame *self)
     NoOp_1FFE00(D_00583EC0);
     func_002BF130(D_003C2648);
     ResetSlotArray_1FE6C8(D_00580D20, 0);
-    ResetSlotArray_1FE6C8(D_005864E0, D_00754220);
+    ResetSlotArray_1FE6C8(D_005864E0, &D_00754220);
     func_002C8EF8(&D_005FEC58);
     self->state = 2;
 }

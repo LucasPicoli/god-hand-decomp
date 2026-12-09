@@ -34,7 +34,6 @@ extern void cDvd_CheckWait();
 extern void cIDBase_initialize();
 extern void cIDBase_resetAnim();
 extern char D_00583F20[];
-extern char D_00754220[];
 extern void SetMotionStep(void *a0, float f12);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
@@ -105,6 +104,7 @@ void func_001215C8(void *a0)
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cGameObj.h"
+#include "godhand/heapArena.h"
 
 __attribute__((section(".text.func_001AA6C0")))
 void func_001AA6C0(void *a0)
@@ -296,7 +296,7 @@ void cCockMiddleBoss_roomInit(MiddleBoss *a0) {
     do {
         if (a0->fA0 == 0) {
             cIDManager_getLocalFileName(D_003C2388, buf, D_0041E190, -1);
-            r = cDvd_ReadAlloc(D_00583F20, buf, &a0->fA0, D_00754220, 0, 0, 0, 0);
+            r = cDvd_ReadAlloc(D_00583F20, buf, &a0->fA0, &D_00754220, 0, 0, 0, 0);
             a0->fA4 = r;
             cDvd_CheckWait(D_00583F20, r);
             cIDManager_setIDData(*D_003C2384, 0xD, a0->fA0);

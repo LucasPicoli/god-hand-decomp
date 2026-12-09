@@ -4,13 +4,12 @@
 #include "godhand/objFactory.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void cIDBase_initialize(void *a0, int a1, int a2);
 extern void func_002B2580(char *self);
 extern void cSndSeTrack_switchSoundData(char *self);
 extern int D_00747A34;
-extern char D_00754C10[];
-extern void *_MemoryAlloc(int size, int align, void *region);
 extern void func_003A52F0(void *dst, int val, int len);
 
 /* Slot1 end-of-game stage: on the first call run the end hook, then flag the game as over. */
@@ -87,7 +86,7 @@ __attribute__((section(".text.CreateObjectWithVtableA")))
 void *CreateObjectWithVtableA(void) {
     struct cObjBase *s0;
     if (D_00747A34 & 0x10000) return 0;
-    s0 = _MemoryAlloc(0x4E0, 0x10, D_00754C10);
+    s0 = _MemoryAlloc(0x4E0, 0x10, &D_00754C10);
     if (s0 == 0) return 0;
     func_003A52F0(s0, 0, 0x4E0);
     cObjBase(s0);
@@ -107,7 +106,7 @@ __attribute__((section(".text.CreateObjectWithVtableB")))
 void *CreateObjectWithVtableB(void) {
     struct cObjBase *s0;
     if (D_00747A34 & 0x10000) return 0;
-    s0 = _MemoryAlloc(0x4D0, 0x10, D_00754C10);
+    s0 = _MemoryAlloc(0x4D0, 0x10, &D_00754C10);
     if (s0 == 0) return 0;
     func_003A52F0(s0, 0, 0x4D0);
     cObjBase(s0);

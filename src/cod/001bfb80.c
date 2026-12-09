@@ -8,6 +8,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cMovie.h"
+#include "godhand/heapArena.h"
 
 extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
@@ -16,14 +17,8 @@ extern char D_00754C30[];
 extern char D_00754C38[];
 extern char D_00754C50[];
 extern char D_00754C58[];
-extern char D_00754C20[];
-extern char D_00754240[];
-extern char D_00754C10[];
-extern int D_003C3CF0;
 extern void *SearchData(void *a, void *b, int c);
 extern void PtrVec_create(void *counter, int value);
-extern void *_MemoryAlloc(int size, int align, int heap);
-extern void Arena_init(void *arena, void *mem, int size, int flags);
 extern void func_00150098(int step);
 extern void Forward149400_1492E8(int step);
 extern void func_003A52F0(void *dst, int val, int n);
@@ -184,9 +179,9 @@ void System_initPools(void) {
     PtrVec_create(D_00754C50, SIZE_BUF);
     PtrVec_create(D_00754C58, info->extra);
     n = info->count * ENTRY_SIZE + ENTRY_HEADER;
-    Arena_init(D_00754C20, _MemoryAlloc(n, POOL_ALIGN, D_003C3CF0), n, 0);
-    Arena_init(D_00754240, _MemoryAlloc(info->sizeA, POOL_ALIGN, D_003C3CF0), info->sizeA, 0);
-    Arena_init(D_00754C10, _MemoryAlloc(info->sizeB, POOL_ALIGN, D_003C3CF0), info->sizeB, 0);
+    Arena_init(&D_00754C20, _MemoryAlloc(n, POOL_ALIGN, D_003C3CF0), n, 0);
+    Arena_init(&D_00754240, _MemoryAlloc(info->sizeA, POOL_ALIGN, D_003C3CF0), info->sizeA, 0);
+    Arena_init(&D_00754C10, _MemoryAlloc(info->sizeB, POOL_ALIGN, D_003C3CF0), info->sizeB, 0);
     func_00150098(info->stepA);
     Forward149400_1492E8(info->stepB);
 }

@@ -1,6 +1,6 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
-extern int D_00754200;
+#include "godhand/heapArena.h"
 
 __attribute__((section(".text.InitAllocBuffer_14FE08")))
 void InitAllocBuffer_14FE08(unsigned char *a0, int a1) {

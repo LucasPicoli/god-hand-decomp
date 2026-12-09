@@ -1,16 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObj.h"
+#include "godhand/heapArena.h"
 
 extern char D_005864F0[];
 extern char *Getplayer();
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
 extern void func_00129718(void *a, void *b, int c);
-extern void *D_003C3CF0;
-extern int _MemoryAlloc(void *, int, void *);
 extern int D_00747A34;
-extern char D_00754220[];
 extern void func_003A52F0(void *, int, int);
 
 __attribute__((section(".text.func_002DD480")))
@@ -78,8 +76,8 @@ void func_002DD600(cGameObj *a0) {
 
 
 __attribute__((section(".text.__builtin_vec_new")))
-int __builtin_vec_new(void *a0) {
-    return _MemoryAlloc(a0, 0x10, D_003C3CF0);
+void *__builtin_vec_new(unsigned int size) {
+    return _MemoryAlloc(size, 0x10, D_003C3CF0);
 }
 
 /* clone */
@@ -95,7 +93,7 @@ void *func_00318138(void)
     void *p;
     if (!(D_00747A34 & 0x100000))
     {
-        p = _MemoryAlloc(0x790, 0x10, D_00754220);
+        p = _MemoryAlloc(0x790, 0x10, &D_00754220);
         if (p != 0)
         {
             func_003A52F0(p, 0, 0x790);
@@ -110,6 +108,6 @@ void *func_00318138(void)
 
 
 __attribute__((section(".text.func_0031C890")))
-int func_0031C890(void *a0) {
-    return _MemoryAlloc(a0, 0x10, D_003C3CF0);
+void *func_0031C890(unsigned int size) {
+    return _MemoryAlloc(size, 0x10, D_003C3CF0);
 }

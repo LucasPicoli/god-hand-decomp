@@ -6,6 +6,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -14,8 +15,6 @@ extern void *cObj__ctor(void *self);
 extern void func_003A52F0(void *dst, int val, int n);
 extern void cObj__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
-extern int D_00754230;
-extern void func_002A94F0(void *a0);
 extern int D_004292F0;
 extern void *InitFields_1B6E90(void *a0);
 extern int D_007859B8;

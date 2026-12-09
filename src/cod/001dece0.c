@@ -3,8 +3,8 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/PanelObj.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
-extern int _MemoryAlloc(void *ctx, int k, int v);
 extern void cIDBase_initialize(void *p, int a, int b);
 extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
@@ -19,25 +19,28 @@ extern char D_00754C38[];
 extern void func_003A52F0(void *d, int c, int n);
 extern void func_001FC810(void *n, void *buf, int cnt);
 
-typedef struct { int w[2]; } Blob8;
+/* The two heaps a buffer may come from, tried in order (rodata D_0044B288 and D_0044B28C). */
+typedef struct { cHeap *heap[2]; } HeapPair;
 
 __attribute__((section(".text.func_002B5AF8")))
-int func_002B5AF8(void *a0, int a1, void *ctx)
+void *func_002B5AF8(void *a0, int a1, unsigned int size)
 {
-    Blob8 buf;
+    HeapPair heaps;
     char *res;
     int i;
-    int v;
+    void *v;
 
-    buf = *(Blob8 *)D_0044B288;
+    /* globals.h declares the table D_0044B288 as char[] */
+    heaps = *(HeapPair *)D_0044B288;
     res = func_002B4FE8(a0, 0);
     if (res == 0) return 0;
 
     for (i = 0; i < 2; i++) {
-        v = _MemoryAlloc(ctx, 0x80, buf.w[i]);
+        v = _MemoryAlloc(size, 0x80, heaps.heap[i]);
         if (v != 0) {
-            *(int *)(res + 0x0) = v;
-            *(int *)(res + 0x4) = buf.w[i];
+            /* res is the caller's two-word slot: the block, then its heap */
+            *(void **)(res + 0x0) = v;
+            *(cHeap **)(res + 0x4) = heaps.heap[i];
             return v;
         }
     }

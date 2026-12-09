@@ -4,6 +4,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/capVu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/heapArena.h"
 
 extern void func_001501D0(cParts *part, int objFlags);
 extern unsigned int D_00747A34;
@@ -38,27 +39,13 @@ void cModel_aimIkPart(cOmBase *model, cParts *part, cVec *target) {
 
 /* Heap: first fit. Walk the block list for a block whose free tail holds `size` plus a 0x20 byte header after aligning
  * the user address to `align`; link a new header after it, hand the rest of the free space to the new block, return the user address. */
-#define HEAP_HDR_SIZE  0x20
+#define HEAP_HDR_SIZE  sizeof(cHeapBlk)
 #define HEAP_LOCK      0x80000          /* D_00747A34 bit: allocation refused */
 
-/* One block header: a used part, then free space up to the next block. */
-typedef struct HeapBlk {
-    char unk00[8];
-    struct HeapBlk *next;               /* 0x08 */
-    unsigned int freeSize;              /* 0x0C free bytes after the used part */
-    unsigned int usedSize;              /* 0x10 header plus user bytes */
-} HeapBlk;
-
-typedef struct Heap {
-    HeapBlk *head;                      /* 0x00 */
-} Heap;
-
-extern void func_002A9620(Heap *heap, HeapBlk *blk, HeapBlk *after);      /* link blk after `after` */
-
 __attribute__((section(".text.cHeap_allocFirstFit")))
-void *cHeap_allocFirstFit(Heap *heap, unsigned int size, unsigned int align) {
-    HeapBlk *blk;
-    HeapBlk *fresh;
+void *cHeap_allocFirstFit(cHeap *heap, unsigned int size, unsigned int align) {
+    cHeapBlk *blk;
+    cHeapBlk *fresh;
     unsigned int need;
     unsigned int end;
     unsigned int user;
@@ -78,7 +65,7 @@ void *cHeap_allocFirstFit(Heap *heap, unsigned int size, unsigned int align) {
             end = (unsigned int)blk + blk->usedSize;
             raw = end + (HEAP_HDR_SIZE - 1);
             user = (raw + align) & -align;
-            fresh = (HeapBlk *)(user - HEAP_HDR_SIZE);
+            fresh = (cHeapBlk *)(user - HEAP_HDR_SIZE);
             pad = (unsigned int)fresh - end;
             total = need + pad;
             if (blk->freeSize >= total) {

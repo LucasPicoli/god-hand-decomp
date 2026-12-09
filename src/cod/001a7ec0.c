@@ -4,6 +4,7 @@
 #include "godhand/cE3.h"
 #include "godhand/cOm53.h"
 #include "godhand/cMc.h"
+#include "godhand/heapArena.h"
 
 extern void func_002B4A50(cMovie *self);
 extern void cE3_stepMenuClock(cE3 *self);
@@ -15,7 +16,6 @@ extern void func_0();
 extern char cEvent_nullStr00[];
 extern void func_00394F20(void *dll);
 extern void cHeap_free(void *heap, void *block);
-extern char D_00754230[];
 
 /* 1 when no track holds a player. */
 __attribute__((section(".text.cMovie_isIdle")))
@@ -119,7 +119,7 @@ void cMc_DllRelease(cMc *self) {
         self->loaded = 0;
     }
     if (self->dll != 0) {
-        cHeap_free(D_00754230, self->dll);
+        cHeap_free(&D_00754230, self->dll);
         self->dll = 0;
     }
 }

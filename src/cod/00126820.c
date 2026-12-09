@@ -7,12 +7,12 @@
 #include "godhand/cMessCommon.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/heapArena.h"
 
 extern void func_002B2438(cMessageWin *win);
 extern unsigned short D_003BD70C;
 extern void cIDBase_resetAnim(void *id);
 extern unsigned int D_007474A8;
-extern void *_MemoryAlloc(int size, int align, int heap);
 extern int cMessCommon_getCodeSize(int code);
 
 /* Update every open message window unless the lock bit is set; a window of kind 7 is deleted. */
@@ -181,7 +181,6 @@ typedef struct FileLoader {
     void *buf;                          /* 0x4C0 the file's contents */
 } FileLoader;
 
-extern int D_003C3CF0;                  /* heap the buffer comes from */
 extern int func_00398B90(CdFile *file, const char *path);       /* sceCdSearchFile */
 extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, CdRMode *mode);
 extern int func_00398DA0(int mode);                             /* sceCdSync */

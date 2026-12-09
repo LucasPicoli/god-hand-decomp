@@ -2,12 +2,12 @@
 
 #include "godhand/cMc.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void func_0();
 extern char cEvent_nullStr00[];
 extern unsigned int D_00747A30;
 extern char D_00583F20[];
-extern char D_00754230[];
 extern cMcTaskRef D_00752C00;
 extern void func_003A6C58(char *dst, char *src);
 extern int cDvd_ReadAlloc(void *dvd, char *name, void **out, void *heap, int a, int b, int c, int d);
@@ -32,7 +32,7 @@ void cMc_DllLoad(cMc *self, int pump) {
     } else {
         func_003A6C58(name, D_0044B0E8);
     }
-    req = cDvd_ReadAlloc(D_00583F20, name, &self->dll, D_00754230, 0, 0, 0, 0);
+    req = cDvd_ReadAlloc(D_00583F20, name, &self->dll, &D_00754230, 0, 0, 0, 0);
     if (req == 0) return;
     while (cDvd_Check(D_00583F20, req) != 0) {
         if (pump == 1) {

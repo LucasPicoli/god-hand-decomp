@@ -3,8 +3,8 @@
 #include "godhand/player.h"
 
 void func_0031C5C0(void);
-int func_0030F550(int size);
-void *func_00107E40(int arg);
+void *func_0030F550(unsigned int size);
+void *func_00107E40(void *obj);
 
 __attribute__((section(".text.func_0031C4E0")))
 void func_0031C4E0(void)

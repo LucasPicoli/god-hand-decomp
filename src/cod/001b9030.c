@@ -9,6 +9,7 @@
 #include "godhand/cMessage.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/heapArena.h"
 
 extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
@@ -97,7 +98,6 @@ typedef struct cRelSlot {
 } cRelSlot;                             /* 0x08 */
 
 extern char D_00583F20[];               /* the disc reader */
-extern char D_00754220[];               /* heap the file is read into */
 
 
 
@@ -106,7 +106,7 @@ extern char D_00754220[];               /* heap the file is read into */
 __attribute__((section(".text.cRelSys_loadSlot")))
 unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
 {
-    int id = cDvd_ReadAlloc(D_00583F20, name, slot, D_00754220, 0, 0, 0, 0);
+    int id = cDvd_ReadAlloc(D_00583F20, name, slot, &D_00754220, 0, 0, 0, 0);
     cDvd_CheckWaitFrame(D_00583F20, id);
     slot->ok = func_002BE6A0(slot);
     if (slot->ok == 0) {
