@@ -7,6 +7,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
+#include "godhand/CustomIDWork.h"
 #include "godhand/Poker.h"
 
 extern void cIDBase_initialize(void *self, int kind, int arg);
@@ -18,7 +19,6 @@ extern float capVu0Sin(float rad);
 extern float capVu0Cos(float rad);
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);
 extern void CustomIDWork_ResetMoveOffsetPos(void *work);
-extern void CustomIDWork_SetColorAnimSin(void *work, int from, int to, int frames);
 extern void CustomIDWork_ResetColorAnim(void *work);
 extern cVec D_00747B00;                 /* the zero vector */
 
@@ -174,8 +174,8 @@ void Quaternion_AddRotationAxis(cVec *q, cVec *axis, float angle)
 /* Turn the pulsing selection mark on or off: on starts the sine move of the offset work and the sine colour fade between a grey 0x80 and a grey 0xC0 colour, off resets both. */
 typedef struct MarkObj {
     char unk000[0x440];
-    char moveWork[0x7C];                /* 0x440 CustomIDWork of the mark offset */
-    char colorWork[0x7C];               /* 0x4BC CustomIDWork of the mark colour */
+    CustomIDWork moveWork;              /* 0x440 the mark offset */
+    CustomIDWork colorWork;             /* 0x4BC the mark colour */
 } MarkObj;
 
 __attribute__((section(".text.MarkObj_setPulse")))
@@ -186,13 +186,13 @@ void MarkObj_setPulse(MarkObj *self, int on)
     int from;
     int to;
     if (on) {
-        CustomIDWork_SetMoveOffsetPosXSin(self->moveWork, 3, 0x10);
+        CustomIDWork_SetMoveOffsetPosXSin(&self->moveWork, 3, 0x10);
         from = (((((((base & ~0xFF) | 0x80) & ~0xFF00) | 0x8000) & ~0xFF0000) | 0x800000) & ~0xFF000000) | 0x80000000;
         to = (((((((peak & ~0xFF) | 0xC0) & ~0xFF00) | 0xC000) & ~0xFF0000) | 0xC00000) & ~0xFF000000) | 0x80000000;
-        CustomIDWork_SetColorAnimSin(self->colorWork, from, to, 4);
+        CustomIDWork_SetColorAnimSin(&self->colorWork, COL_FROM_WORD(from), COL_FROM_WORD(to), 4);
     } else {
-        CustomIDWork_ResetMoveOffsetPos(self->moveWork);
-        CustomIDWork_ResetColorAnim(self->colorWork);
+        CustomIDWork_ResetMoveOffsetPos(&self->moveWork);
+        CustomIDWork_ResetColorAnim(&self->colorWork);
     }
 }
 

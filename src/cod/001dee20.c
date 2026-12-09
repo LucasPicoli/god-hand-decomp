@@ -2,11 +2,11 @@
 #include "godhand/Slot2.h"
 #include "godhand/cCamManager.h"
 #include "godhand/PanelObj.h"
+#include "godhand/CustomIDWork.h"
 
 extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetNumber();
 extern int CustomIDWork_ResetColorAnim();
-extern int CustomIDWork_SetColorAnimSin();
 extern int cCamManager_setSubScrCamera();
 extern int cCamManager_setPlCamera();
 extern int CustomIDWork_SetDisp();
@@ -34,7 +34,9 @@ void func_001DF048(void *a0, int a1, int a2)
         int b;
         int x = (((((((b & ~0xFF) | 0x60) & ~0xFF00) | 0x6000) & ~0xFF0000) | 0x600000) & ~0xFF000000) | 0x50000000;
         int y = (((((((a2 & ~0xFF) | 0xA0) & ~0xFF00) | 0xA000) & ~0xFF0000) | 0xA00000) & ~0xFF000000) | 0x80000000;
-        CustomIDWork_SetColorAnimSin((char *)a0 + 0x158, x, y, 3);
+        /* a0 has no record type yet; its CustomIDWork sits at 0x158 */
+        CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x158), COL_FROM_WORD(x),
+                                     COL_FROM_WORD(y), 3);
     } else {
         CustomIDWork_ResetColorAnim((char *)a0 + 0x158);
     }
@@ -51,7 +53,9 @@ void func_001DF0F0(void *a0, int a1, int a2)
         int b;
         int x = (((((((b & ~0xFF) | 0x60) & ~0xFF00) | 0x6000) & ~0xFF0000) | 0x600000) & ~0xFF000000) | 0x50000000;
         int y = (((((((a2 & ~0xFF) | 0xA0) & ~0xFF00) | 0xA000) & ~0xFF0000) | 0xA00000) & ~0xFF000000) | 0x80000000;
-        CustomIDWork_SetColorAnimSin((char *)a0 + 0x250, x, y, 3);
+        /* a0 has no record type yet; its CustomIDWork sits at 0x250 */
+        CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x250), COL_FROM_WORD(x),
+                                     COL_FROM_WORD(y), 3);
     } else {
         CustomIDWork_ResetColorAnim((char *)a0 + 0x250);
     }

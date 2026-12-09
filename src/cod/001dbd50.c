@@ -2,37 +2,41 @@
 #include "godhand/cArea.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cCamManager.h"
+#include "godhand/CustomIDWork.h"
 
 extern int __builtin_delete();
 extern int cCamManager_setSubScrCamera();
 
 /* clone */
 
-__attribute__((section(".text.CustomIDWork")))
-int CustomIDWork(int a0) {
-    *(int*)((char*)a0 + 0x0) = 0;
-    *(int*)((char*)a0 + 0x8) = 0;
-    *(int*)((char*)a0 + 0x28) = 0;
-    *(int*)((char*)a0 + 0x48) = 0;
-    *(int*)((char*)a0 + 0x5C) = 0;
-    *(int*)((char*)a0 + 0x4) = 0;
-    return a0;
+/* Constructor: clears the first word and the four animation flag words, and detaches the object. */
+__attribute__((section(".text.CustomIDWork__ctor")))
+CustomIDWork *CustomIDWork__ctor(CustomIDWork *self) {
+    self->unk00 = 0;
+    self->localFlags = 0;
+    self->offsFlags = 0;
+    self->colorFlags = 0;
+    self->scaleFlags = 0;
+    self->obj = 0;
+    return self;
 }
 
 /* clone */
 
+/* Blends the colour from `from` to `to` over `frames` frames (0 counts as 1); nothing when
+ * no object is attached. */
 __attribute__((section(".text.CustomIDWork_SetColorAnimNormal_2D68D8")))
-void CustomIDWork_SetColorAnimNormal_2D68D8(int a0, int a1, int a2, int a3) {
-    if (*(int*)((char*)a0 + 0x4) != 0) {
-        a3 = a3 & 0xFFFF;
-        *(int*)((char*)a0 + 0x50) = a1;
-        *(int*)((char*)a0 + 0x48) = 3;
-        *(int*)((char*)a0 + 0x54) = a2;
-        *(short*)((char*)a0 + 0x58) = a3;
-        if (a3 == 0) {
-            *(short*)((char*)a0 + 0x58) = 1;
+void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *self, COL from, COL to,
+                                            unsigned short frames) {
+    if (self->obj != 0) {
+        self->colorFrom = from;
+        self->colorFlags = CIDW_ANIM_ON | CIDW_ANIM_LINEAR;
+        self->colorTo = to;
+        self->colorTotal = frames;
+        if (frames == 0) {
+            self->colorTotal = 1;
         }
-        *(short*)((char*)a0 + 0x5A) = 0;
+        self->colorCount = 0;
     }
 }
 

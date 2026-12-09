@@ -46,14 +46,14 @@ void func_002DB7A8(void) {
     cActionButton_set(&D_00568288, 0xB, 0x14, 0x11, 0, 0, 0);
 }
 
-/* Blends the colour back and forth between `from` and `to` over `frames` frames. */
+/* Blends the colour back and forth between `from` and `to` over `frames` frames (0 counts
+ * as 1); nothing when no object is attached. */
 __attribute__((section(".text.CustomIDWork_SetColorAnimSin")))
-void CustomIDWork_SetColorAnimSin(CustomIDWork *self, int from, int to, int frames) {
+void CustomIDWork_SetColorAnimSin(CustomIDWork *self, COL from, COL to, unsigned short frames) {
     if (self->obj != 0) {
-        frames = frames & 0xFFFF;
-        *(int *)self->colorFrom = from;
+        self->colorFrom = from;
         self->colorFlags = CIDW_ANIM_ON | CIDW_ANIM_SINE;
-        *(int *)self->colorTo = to;
+        self->colorTo = to;
         self->colorTotal = frames;
         if (frames == 0) {
             self->colorTotal = 1;
