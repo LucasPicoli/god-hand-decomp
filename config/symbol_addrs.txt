@@ -50473,6 +50473,7 @@ func_001B4460 = 0x001B4460; // type:func
 func_001BFCE8 = 0x001BFCE8; // type:func
 func_001CD7A8 = 0x001CD7A8; // type:func
 func_001DBF18 = 0x001DBF18; // type:func
+Poker_groupRanks = 0x001DBFB8; // type:func
 func_001E7E68 = 0x001E7E68; // type:func
 func_001E87E0 = 0x001E87E0; // type:func
 func_001EC928 = 0x001EC928; // type:func

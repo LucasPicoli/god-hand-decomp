@@ -24,7 +24,8 @@ int PartHolder_markIfSequence(Poker *self)
     func_001DBF18(self, &nSuit[0], &nSuit[1], &nSuit[2], &nSuit[3]);
     if (nSuit[0] == POKER_HAND_NUM || nSuit[1] == POKER_HAND_NUM ||
         nSuit[2] == POKER_HAND_NUM || nSuit[3] == POKER_HAND_NUM) {
-        func_001DBFB8(self, &x[0], &y[0], &x[1], &y[1], &x[2], &y[2], &x[3], &y[3], &x[4], &y[4]);
+        Poker_groupRanks(self, &x[0], &y[0], &x[1], &y[1], &x[2], &y[2], &x[3], &y[3],
+                         &x[4], &y[4]);
         if (x[0] == 0 && x[1] == 9 && x[2] == 10 && x[3] == 11 && x[4] == 12) {
             p = self->hand;
             for (i = POKER_HAND_NUM - 1; i >= 0; i--) {
