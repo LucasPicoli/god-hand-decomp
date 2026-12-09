@@ -35,7 +35,7 @@ void cEvent_startLoadText(cEvent *self) {
     func_003A6C58(name, fmt, func_00297B80(self));
     /* raw store: the typed member lets the D_003C3CF0 load float above it */
     *(int *)((char *)self + CEVENT_OFFSET(textData)) = 0;
-    self->loadHandle = cDvd_ReadAlloc(D_00583F20, name, &self->textData, (void *)D_003C3CF0, 0, 0, 0, 0);
+    self->loadHandle = cDvd_ReadAlloc(D_00583F20, name, &self->textData, D_003C3CF0, 0, 0, 0, 0);
     if (self->textData != 0) {
         self->flags |= CEVENT_F_TEXT_DATA;
     }

@@ -14,10 +14,10 @@ static __inline__ int BlackJackCardObj_getRank(BlackJackCardObj *obj)
  * writes them to the five output pairs. */
 __attribute__((section(".text.Poker_groupRanks")))
 void Poker_groupRanks(Poker *work, unsigned short *rank0, unsigned short *num0,
-                   unsigned short *rank1, unsigned short *num1,
-                   unsigned short *rank2, unsigned short *num2,
-                   unsigned short *rank3, unsigned short *num3,
-                   unsigned short *rank4, unsigned short *num4)
+                      unsigned short *rank1, unsigned short *num1,
+                      unsigned short *rank2, unsigned short *num2,
+                      unsigned short *rank3, unsigned short *num3,
+                      unsigned short *rank4, unsigned short *num4)
 {
     unsigned short rank[5];
     unsigned short num[5];

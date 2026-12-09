@@ -46,9 +46,9 @@ void func_002D65F8(char *a0, float x, float y, float z, float w) {
     }
 }
 
-__attribute__((section(".text.func_002D69A8")))
 /* Blends the scale's X from `from` to `to` over `frames` frames (0 counts as 1), Y held at
  * the object's current Y scale; nothing when no object is attached. */
+__attribute__((section(".text.func_002D69A8")))
 void func_002D69A8(CustomIDWork *self, float from, float to, unsigned short frames) {
     CustomIDObj *obj = self->obj;
 

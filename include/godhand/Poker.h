@@ -92,10 +92,10 @@ void func_001DBF18(Poker *work, unsigned short *nSuit0, unsigned short *nSuit1,
                    unsigned short *nSuit2, unsigned short *nSuit3);
 /* The hand's (rank, count) pairs, sorted by rank; repeated ranks read 14, count 0. */
 void Poker_groupRanks(Poker *work, unsigned short *rank0, unsigned short *num0,
-                   unsigned short *rank1, unsigned short *num1,
-                   unsigned short *rank2, unsigned short *num2,
-                   unsigned short *rank3, unsigned short *num3,
-                   unsigned short *rank4, unsigned short *num4);
+                      unsigned short *rank1, unsigned short *num1,
+                      unsigned short *rank2, unsigned short *num2,
+                      unsigned short *rank3, unsigned short *num3,
+                      unsigned short *rank4, unsigned short *num4);
 int PartHolder_markIfSequence(Poker *self);
 int func_001DC2B8(Poker *work);
 int func_001DC4C0(Poker *self);
@@ -105,6 +105,7 @@ int func_001DC798(Poker *work);
 int func_001DC980(Poker *self);
 int func_001DCAD8(Poker *self);
 int func_001DCC30(Poker *self);
+
 /* PartHolder_classify's result, best hand first. */
 enum PokerHand {
     POKER_ROYAL_FLUSH,                  /* PartHolder_markIfSequence */

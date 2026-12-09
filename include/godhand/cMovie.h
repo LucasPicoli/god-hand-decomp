@@ -2,7 +2,7 @@
  *
  * cMovie drives the full motion video. The movie object holds a pointer to
  * a table of MOVIE_TRACK_NUM tracks (0xAC bytes each) and, per track, the
- * handle of the stream player that func_002D3BA8 set up. Starting a movie
+ * handle cMovie_Start gave the clip playing on it. Starting a movie
  * takes a free track, picks the clip description (D_005E7BF0, or D_005E7D10
  * when D_00747A0C is set), queues it, and sets the "movie playing" bit
  * (0x2000) in the system state word D_00747A84. Stopping clears that bit.

@@ -28,8 +28,8 @@ void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self) {
     self->flags0 = (self->flags0 | COMBASE_F0_GONE) & ~8;
 }
 
-/* Unlink p's block and give its bytes to the block before it. self is not read: the header
- * names the list. */
+/* Unlink p's block and add its bytes to the block before it; nothing when p is 0. self is
+ * not read: the links in p's header name the neighbours. */
 __attribute__((section(".text.cHeap_free")))
 void cHeap_free(cHeap *self, void *p) {
     cHeapBlk *blk;

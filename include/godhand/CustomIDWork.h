@@ -36,7 +36,8 @@ typedef struct COL {
     unsigned char r, g, b, a;
 } __attribute__((aligned(4))) COL;
 
-/* A colour built as one RGBA word, r in the low byte. */
+/* A colour built as one RGBA word, r in the low byte. Callers build each colour as one
+ * word, as retail does; passing a COL local instead costs 20 words on func_001EDC28. */
 typedef union COLWord {
     unsigned int word;
     COL col;
