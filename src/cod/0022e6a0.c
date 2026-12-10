@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 */
-/* func_0022E6A0: cEm00_stepFollowTurn with steps 0 and 1 only. Step 0 starts
+/* cEm00_stepFollowTurnPhase38: cEm00_stepFollowTurn with steps 0 and 1 only. Step 0 starts
  * motion 0x215C/0x2160 and sets unk590 to 0.04 of (unk580 - pos); step 1 turns
  * toward unk580 and adds the scaled unk590 to pos while seqFlags bit 2 is set,
  * else turns toward a point beside the player picked by emNo. When the motion
@@ -25,8 +25,8 @@ extern char D_00462FC0[];
 #define EM_F1724(self) (*(float *)((char *)(self) + 0x1724))
 /* turn rate: speedRate radians times 30 degrees */
 #define TURN_30DEG 0.5235988f
-__attribute__((section(".text.func_0022E6A0")))
-void func_0022E6A0(cEm00 *self)
+__attribute__((section(".text.cEm00_stepFollowTurnPhase38")))
+void cEm00_stepFollowTurnPhase38(cEm00 *self)
 {
     char *myPos;
     char buf[0x70] __attribute__((aligned(16)));

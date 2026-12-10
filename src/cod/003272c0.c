@@ -50,7 +50,7 @@ extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
 extern void adxsjd_insert_proc(void *a);
 extern void adxsjd_decode_exec(void *a);
-extern void func_00326890(void *a);
+extern void adxsjd_decexec_hdr(void *a);
 extern void adxsjd_discard_proc(void *a);
 extern void Obj0000_PostInc_D_003E3A80_338960(void);
 extern void PS2RNA_ExecHndl(char *p);
@@ -540,7 +540,7 @@ void ADXSJD_ExecHndl(void *a0) {
     if (v1 == 2) {
         adxsjd_decode_exec(s0);
     } else if (v1 == 1) {
-        func_00326890(s0);
+        adxsjd_decexec_hdr(s0);
     }
     v0 = *(int *)((char *)s0 + 0xA4);
     if (v0 <= 0) {

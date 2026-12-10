@@ -348268,7 +348268,7 @@
         {
           "name": ".rodata",
           "size": "284288",
-          "fuzzy_match_percent": 1.8757485,
+          "fuzzy_match_percent": 99.92622,
           "metadata": {}
         },
         {
@@ -354905,7 +354905,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_0010D3A8",
+          "name": ".text.pl00_stepChargePunch",
           "size": "2760",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -354913,7 +354913,7 @@
       ],
       "functions": [
         {
-          "name": "func_0010D3A8",
+          "name": "pl00_stepChargePunch",
           "size": "2760",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -414676,7 +414676,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_001AF230",
+          "name": ".text.cOmAttacker_moveCharge",
           "size": "1024",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -414684,7 +414684,7 @@
       ],
       "functions": [
         {
-          "name": "func_001AF230",
+          "name": "cOmAttacker_moveCharge",
           "size": "1024",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -423491,14 +423491,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_001CC668",
+          "name": ".text.cOmFall_stepFall",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_001CC668",
+          "name": "cOmFall_stepFall",
           "size": "924",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -443770,14 +443770,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00216078",
+          "name": ".text.cEm00_moveFallSlide",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00216078",
+          "name": "cEm00_moveFallSlide",
           "size": "1764",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -446148,14 +446148,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0022E6A0",
+          "name": ".text.cEm00_stepFollowTurnPhase38",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0022E6A0",
+          "name": "cEm00_stepFollowTurnPhase38",
           "size": "836",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -463487,14 +463487,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0028E0E0",
+          "name": ".text.cEma6_setupFromRoomEntry",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0028E0E0",
+          "name": "cEma6_setupFromRoomEntry",
           "size": "824",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -494197,7 +494197,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_002F7240",
+          "name": ".text.cFxPartTrail_setupWide",
           "size": "1752",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -494205,7 +494205,7 @@
       ],
       "functions": [
         {
-          "name": "func_002F7240",
+          "name": "cFxPartTrail_setupWide",
           "size": "1752",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -519173,14 +519173,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00326890",
+          "name": ".text.adxsjd_decexec_hdr",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00326890",
+          "name": "adxsjd_decexec_hdr",
           "size": "776",
           "fuzzy_match_percent": 100.0,
           "metadata": {},

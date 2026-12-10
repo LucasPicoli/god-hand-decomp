@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_001AF230: an object that waits for the player to step close, rolls
+/* cOmAttacker_moveCharge: an object that waits for the player to step close, rolls
  * a random charge length, then swings, pulses its sub-object and cools down.
  * It shares the actor base (method table at 0x214) with the enemies. */
 #include "godhand/cEm00.h"
@@ -54,8 +54,8 @@ typedef struct cOmAttacker {
     int seHandle;                       /* 0xAF4 */
 } cOmAttacker;
 
-__attribute__((section(".text.func_001AF230")))
-void func_001AF230(cOmAttacker *self)
+__attribute__((section(".text.cOmAttacker_moveCharge")))
+void cOmAttacker_moveCharge(cOmAttacker *self)
 {
     unsigned char fr[0x20] __attribute__((aligned(16)));
     cVec *p;

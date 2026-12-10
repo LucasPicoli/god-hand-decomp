@@ -78,8 +78,8 @@ static __inline__ FallPart *partAtK(cOmFall *self, int *frame, int idx)
 /* The breaking object's fall step: once, kill effect 8; then by actor id
  * spin parts 1 and 2 apart, fling parts 1..7 by their spin records, or spin
  * part 0, and drop the body; fade tint.w and end in mode 1 at zero. */
-__attribute__((section(".text.func_001CC668")))
-void func_001CC668(cOmFall *self)
+__attribute__((section(".text.cOmFall_stepFall")))
+void cOmFall_stepFall(cOmFall *self)
 {
     char buf[0x30] __attribute__((aligned(16)));    /* the frame word at 0x00, then two vector temporaries */
     float speed;

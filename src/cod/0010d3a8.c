@@ -40,8 +40,8 @@ struct VtEnt { short delta; short index; void *pfn; };
  * its glow, then while the button is held it slows the motion, charges
  * stepScale and plays the charge sound; on release it fires the charged effect.
  * Every frame it slides the player forward and keeps the hit level set. */
-__attribute__((section(".text.func_0010D3A8")))
-void func_0010D3A8(void *a0)
+__attribute__((section(".text.pl00_stepChargePunch")))
+void pl00_stepChargePunch(void *a0)
 {
     cGameObj *s1 = a0;
     pl00 *pl = a0;

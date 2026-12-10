@@ -44,8 +44,8 @@ extern char D_00451EA8[];
  * keep its first 0x40 bytes for format 2, and pass the header on (or put
  * it back for formats 10..12, 15 and 20). An odd padding length or a bad
  * header with no default parameters is an error (step 4). */
-__attribute__((section(".text.func_00326890")))
-void func_00326890(AdxSjdHdrHn *hn)
+__attribute__((section(".text.adxsjd_decexec_hdr")))
+void adxsjd_decexec_hdr(AdxSjdHdrHn *hn)
 {
     SjChunk ck;
     SjChunk head;

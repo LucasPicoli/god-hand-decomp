@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00216078: enemy phase machine (steps 0 to 7: fall, land, get-up turn, slide). Raw offsets into the enemy record; typed rewrite pending. */
+/* cEm00_moveFallSlide: enemy phase machine (steps 0 to 7: fall, land, get-up turn, slide). Raw offsets into the enemy record; typed rewrite pending. */
 #include "godhand/vu0.h"
 
 extern int irand(void);
@@ -19,8 +19,8 @@ extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
 
 #define FRAME ((char *)va - 0x30)
 
-__attribute__((section(".text.func_00216078")))
-void func_00216078(void *a0)
+__attribute__((section(".text.cEm00_moveFallSlide")))
+void cEm00_moveFallSlide(void *a0)
 {
     float va[4], vb[4], vc[4], vd[4];
     char *s1 = (char *)a0;

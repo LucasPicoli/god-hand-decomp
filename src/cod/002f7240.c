@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_002F7240: cFxPartTrail setup for the two-row wide trail: colour, part lookup, segment buffers and per-segment weights. */
+/* cFxPartTrail_setupWide: cFxPartTrail setup for the two-row wide trail: colour, part lookup, segment buffers and per-segment weights. */
 /* sn-2.95.3-136 candidate. */
 #include "godhand/cFxTrail.h"
 #include "godhand/cOmBase.h"
@@ -75,8 +75,8 @@ static __inline__ cOmBase *childAt(cOmBase *b, int *frame, int idx)
    0..255 channels, copy the part binding from the parameters and resolve it on
    the owner, then build the wide segments with two point rows, fading the
    alpha to 0 along the trail, and set the life. */
-__attribute__((section(".text.func_002F7240")))
-int func_002F7240(cFxTrail *self, void *arg)
+__attribute__((section(".text.cFxPartTrail_setupWide")))
+int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
 {
     FxTrailColor cl;
     union {                             /* retail reuses one 16-byte slot for these three */

@@ -38,8 +38,8 @@ extern void cObjBase_KageInit(void *a, void *b, void *c);
  * its effect data, and refuses (returning 0) when its clear flag for the
  * current mode is already set. Otherwise loads the model, runs the first
  * motion frame, sets the shadow and the start effect and returns 1. */
-__attribute__((section(".text.func_0028E0E0")))
-int func_0028E0E0(char *self, SET_EM_DATA *data, int arg)
+__attribute__((section(".text.cEma6_setupFromRoomEntry")))
+int cEma6_setupFromRoomEntry(char *self, SET_EM_DATA *data, int arg)
 {
     SET_EM_DATA *copy;
     char *m;
