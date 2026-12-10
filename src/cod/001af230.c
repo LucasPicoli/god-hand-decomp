@@ -14,7 +14,8 @@ extern float fRand0_1(void);
 extern float capVu0LengthSq(void *a0);
 extern float Turn_dest(void *a0, void *a1, float f12, float f13);
 extern float Adjust_theta(float f12);
-extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0, float f12, float f13);
+extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0, float f12,
+                                 float f13);
 extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
 extern int cOmSub_move(void *a0);
 extern int cSnd_SeCall_2CBA48(void *a, int b, int c, void *d, int e, int f, int g, int h);

@@ -9,7 +9,7 @@ typedef struct AdxbHdr {
     char unk00[0x14];
     int cbArg;                          /* 0x14 */
     char unk18[0x9A - 0x18];
-    short hasDefPrm;                    /* 0x9A nonzero: a headerless stream plays with the default parameters */
+    short hasDefPrm; /* 0x9A nonzero: a headerless stream plays with the default parameters */
     char unk9C[0xE8 - 0x9C];
     int cbOn;                           /* 0xE8 */
 } AdxbHdr;

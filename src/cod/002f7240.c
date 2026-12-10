@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* cFxPartTrail_setupWide: cFxPartTrail setup for the two-row wide trail: colour, part lookup, segment buffers and per-segment weights. */
+/* cFxPartTrail_setupWide: cFxPartTrail setup for the two-row wide trail: colour, part lookup,
+ * segment buffers and per-segment weights. */
 /* sn-2.95.3-136 candidate. */
 #include "godhand/cFxTrail.h"
 #include "godhand/cOmBase.h"
@@ -131,7 +132,8 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
         if (childAt(owner, u.frame, FXPT_PART_IDX(self)) == 0) return 0;
         if (FXPT_NODE_FLAGS(self) & FXPT_NODE_LINKED) {
             if (CHILD_LINK(childAt(FXPT_OWNER(self), u.frame, FXPT_PART_IDX(self))) != 0) {
-                FxPartLink *link = CHILD_LINK(childAt(FXPT_OWNER(self), u.frame, FXPT_PART_IDX(self)));
+                FxPartLink *link =
+                    CHILD_LINK(childAt(FXPT_OWNER(self), u.frame, FXPT_PART_IDX(self)));
                 FXPT_PART_IDX(self) = link - (FxPartLink *)childAt(FXPT_OWNER(self), u.frame, 0);
             }
         }
@@ -167,7 +169,8 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
             ((FxTrailWideSeg *)self->wideB)->k60 = FXTRAIL_K60;
             ((FxTrailWideSeg *)self->wideB)->k68 = FXTRAIL_K68;
             {
-                int flipA = FXTRAIL_FLIP_A; /* in a local: the inline mask ties the and result to a0 */
+                int flipA =
+                    FXTRAIL_FLIP_A; /* in a local: the inline mask ties the and result to a0 */
                 wA = 1.0f;
                 if (self->flags & flipA) {
                     wA = -1.0f;

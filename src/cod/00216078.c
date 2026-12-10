@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* cEm00_moveFallSlide: enemy phase machine (steps 0 to 7: fall, land, get-up turn, slide). Raw offsets into the enemy record; typed rewrite pending. */
+/* cEm00_moveFallSlide: enemy phase machine (steps 0 to 7: fall, land, get-up turn, slide). Raw
+ * offsets into the enemy record; typed rewrite pending. */
 #include "godhand/vu0.h"
 
 extern int irand(void);
@@ -50,7 +51,8 @@ void cEm00_moveFallSlide(void *a0)
         *(int *)(s1 + 0x5FC) = 0;
         *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
     case 1:
-        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0), *(float *)(s1 + 0x5A8) * 0.0981747732f);
+        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+                            *(float *)(s1 + 0x5A8) * 0.0981747732f);
         if (moveMotion(s1) != 0) {
             *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
         }
@@ -101,7 +103,8 @@ void cEm00_moveFallSlide(void *a0)
         }
         one = 1.0f;
         *(int *)(s1 + 0x16D0) |= 0x10000;
-        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0), *(float *)(s1 + 0x5A8) * 0.19634955f);
+        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+                            *(float *)(s1 + 0x5A8) * 0.19634955f);
         *(unsigned short *)(s1 + 0x434) |= 8;
         moveMotion(s1);
         cObjBase_addNullSpeed_Rotation(s1, one);
@@ -138,9 +141,11 @@ void cEm00_moveFallSlide(void *a0)
             q = *(char **)(s1 + 0xF0);
             *(float *)(q + 4) = *(float *)(q + 4) + *(float *)(s1 + 0x5C4) * *(float *)(s1 + 0x5A8);
             if (*(float *)(s1 + 0x5C4) <= 0.0f) {
-                *(float *)(s1 + 0x5C4) = *(float *)(s1 + 0x5C4) - *(float *)(s1 + 0x5A8) * 0.00700000022f;
+                *(float *)(s1 + 0x5C4) =
+                    *(float *)(s1 + 0x5C4) - *(float *)(s1 + 0x5A8) * 0.00700000022f;
             } else {
-                *(float *)(s1 + 0x5C4) = *(float *)(s1 + 0x5C4) - *(float *)(s1 + 0x5A8) * 0.00700000022f;
+                *(float *)(s1 + 0x5C4) =
+                    *(float *)(s1 + 0x5C4) - *(float *)(s1 + 0x5A8) * 0.00700000022f;
             }
             {
             float c = *(float *)(s1 + 0x5C4);

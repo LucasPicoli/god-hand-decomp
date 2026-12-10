@@ -31,8 +31,9 @@ struct VtEnt { short delta; short index; void *pfn; };
 #define F(o, T) (*(T *)((char *)s1 + (o)))
 /* pl00 fields the header does not name yet (inside its unk5E8 pad and past 0x1590). */
 #define MOVE        F(0x5E8, unsigned int)   /* the combo move being run */
-#define PREV_MOVE   F(0x5EC, int)            /* the move before it, 0x72 when no combo slot was set */
-#define COMBO_WINDOW F(0x5F0, short)         /* frames left to chain the next hit; 0 clears the combo slot */
+#define PREV_MOVE F(0x5EC, int) /* the move before it, 0x72 when no combo slot was set */
+#define COMBO_WINDOW                                                                               \
+    F(0x5F0, short) /* frames left to chain the next hit; 0 clears the combo slot */
 #define SLIDE_EXTRA F(0x1598, float)         /* extra forward slide of move 0x63, decays by 0.9 */
 #define CHARGE_OUT  F(0x1610, float)         /* copy of stepScale read by the hit code */
 
@@ -282,8 +283,10 @@ void pl00_stepChargePunch(void *a0)
     case 0x2E:
     case 0x63:
         if (pl->stepScale >= 2.5f) {
-            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, pl->unk1660[0], 0xD, 0, 0x123);
-            Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, pl->unk1660[1], 0xD, 0, 0x123);
+            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA,
+                                                               pl->unk1660[0], 0xD, 0, 0x123);
+            Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, pl->unk1660[1],
+                                                                     0xD, 0, 0x123);
         }
         break;
     case 0x55:
@@ -291,15 +294,19 @@ void pl00_stepChargePunch(void *a0)
     case 0x6F:
     case 0x70:
     case 0x71:
-        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 0xA, 0, 0x123);
+        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 0xA, 0,
+                                                           0x123);
         Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, 0xA, 0xA, 0, 0x123);
         if (CHARGE_OUT < 1.5f) {
-            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 8, 0, 0xA);
+            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 8, 0,
+                                                               0xA);
             Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, 0xA, 8, 0, 0xA);
         }
         if (2.5f < CHARGE_OUT) {
-            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 9, 0, 0x123);
-            Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, 0xA, 9, 0, 0x123);
+            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408((pl00 *)s1, pl->moveA, 0xA, 9, 0,
+                                                               0x123);
+            Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, pl->moveB, 0xA, 9, 0,
+                                                                     0x123);
         }
         break;
     }

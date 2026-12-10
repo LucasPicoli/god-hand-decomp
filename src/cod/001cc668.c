@@ -81,7 +81,8 @@ static __inline__ FallPart *partAtK(cOmFall *self, int *frame, int idx)
 __attribute__((section(".text.cOmFall_stepFall")))
 void cOmFall_stepFall(cOmFall *self)
 {
-    char buf[0x30] __attribute__((aligned(16)));    /* the frame word at 0x00, then two vector temporaries */
+    char buf[0x30]
+        __attribute__((aligned(16))); /* the frame word at 0x00, then two vector temporaries */
     float speed;
     unsigned int i;
     int idx;

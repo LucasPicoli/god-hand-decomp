@@ -1,6 +1,9 @@
 /* cygnus-2.96 matched TU. */
 
-/* parked 497/502 (99.0%), cygnus-2.96 drop -freorder-blocks, insn delta +2. Residue: the beqz that skips the non-intra matrix loop keeps an empty delay slot; retail fills it with the loop count li 0x3F, and the loop label then needs no alignment nop. Loop spellings (raw, countdown, function-scope k, barrier) and the permuter did not move it. */
+/* parked 497/502 (99.0%), cygnus-2.96 drop -freorder-blocks, insn delta +2. Residue: the beqz that
+ * skips the non-intra matrix loop keeps an empty delay slot; retail fills it with the loop count li
+ * 0x3F, and the loop label then needs no alignment nop. Loop spellings (raw, countdown,
+ * function-scope k, barrier) and the permuter did not move it. */
 /* cygnus-2.96, -freorder-blocks dropped (sibling parseEsc / func_00372028). */
 #include "godhand/M2vHn.h"
 
