@@ -29,8 +29,8 @@ extern int Obj2B28_ReturnZero_FF0(void *);
 extern int Obj2B28_ReturnZero_FF8(void *);
 
 /* Run the handler for the current command's opcode and return its status. */
-__attribute__((section(".text.func_002B34D8")))
-int func_002B34D8(ScrCmdObj *self) {
+__attribute__((section(".text.ScrCmdObj_dispatchOpcode")))
+int ScrCmdObj_dispatchOpcode(ScrCmdObj *self) {
     switch (*self->rec & SCRCMD_OP_MASK) {
     default:     return 0;
     case 0x8000: return func_002B3B70(self);

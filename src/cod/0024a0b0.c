@@ -39,8 +39,8 @@ typedef struct JumpFrame {
  * most 5. Step 1 moves the position by that speed, lets it decay by a tenth a
  * frame, sets the wait by game level and, at the motion end, switches to state
  * (0, 0xA5, 0, 0). A move flag 1 then calls func_0026DB00. */
-__attribute__((section(".text.func_0024A0B0")))
-void func_0024A0B0(cEm00 *self)
+__attribute__((section(".text.cEm00_moveJumpToPlayer")))
+void cEm00_moveJumpToPlayer(cEm00 *self)
 {
     cVec *sc;
     JumpFrame fr __attribute__((aligned(16)));

@@ -34,8 +34,8 @@ static __inline__ void cpv(float *d, float *s)
     }
 }
 
-__attribute__((section(".text.func_002F43E8")))
-int func_002F43E8(void *arg, char *m)
+__attribute__((section(".text.cFxModel_setup")))
+int cFxModel_setup(void *arg, char *m)
 {
     Vec4 a;
     Vec4 b;

@@ -14,8 +14,8 @@ void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
  * part of the object it holds (0.5 up) or that object's position (1.6 up),
  * at speed 0.7; holding nothing, straight ahead along its own matrix. Puts
  * the weapon at the start point and plays the two throw sounds. */
-__attribute__((section(".text.func_0012AFE8")))
-void func_0012AFE8(pl00 *self, cOmWeapon *weapon)
+__attribute__((section(".text.pl00_throwWeapon")))
+void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon)
 {
     int frame[4];   /* the child accessor's copy of partNum lands here */
     cVec vel;

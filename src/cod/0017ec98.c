@@ -90,7 +90,7 @@ void ScriptRun_runDueCommands(ScriptRun *run)
             func_002B33D8(run);
             continue;
         }
-        if (func_002B34D8(run) != 0) {
+        if (ScrCmdObj_dispatchOpcode(run) != 0) {
             run->clock = run->cmdTime;
             break;
         }

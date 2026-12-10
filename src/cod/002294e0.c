@@ -26,8 +26,8 @@ extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
  * until the player is hit, breaks free, or stays still for two frames, and
  * steps 6 and 7 play the release. Every step then starts the hit volume and,
  * on a motion end, latches timerC and sets emFlags 0x1000. */
-__attribute__((section(".text.func_002294E0")))
-void func_002294E0(cEm00 *self)
+__attribute__((section(".text.cEm00_moveGrab")))
+void cEm00_moveGrab(cEm00 *self)
 {
     unsigned char buf[0x20] __attribute__((aligned(16)));
     unsigned char *tmp;

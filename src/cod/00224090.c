@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00224090: an enemy attack step machine. Step 0 picks the attack motion by emNo
+/* cEm00_stepLevelAttack: an enemy attack step machine. Step 0 picks the attack motion by emNo
  * and fires its effect, step 2 picks the motion record by game level (0x95C plus
  * 0x960, 0x964 or 0x968) and arms the 0x5D0..0x5D8 limits, step 3 turns to the
  * player. The motion records stay raw reads off the 0x304 pack, as in the
@@ -54,8 +54,8 @@ typedef struct {
     int i78;            /* 0x78 */
 } S;
 
-__attribute__((section(".text.func_00224090")))
-void func_00224090(cEm00 *self)
+__attribute__((section(".text.cEm00_stepLevelAttack")))
+void cEm00_stepLevelAttack(cEm00 *self)
 {
     char *s1 = (char *)self;
     S s;

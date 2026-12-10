@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_0022F698: an enemy step machine. Step 0 starts motion 0x215C/0x2160 and sets
+/* cEm00_stepFollowTurn: an enemy step machine. Step 0 starts motion 0x215C/0x2160 and sets
  * unk590 to 0.04 of (unk580 - pos); step 1 turns toward unk580, adds the scaled unk590
  * to pos while seqFlags bit 2 is set, else turns toward a point 4 or 2 units beside
  * the player picked by emNo; step 2 starts motion 0x2154/0x2158 and arms timerB at
@@ -25,8 +25,8 @@ extern char D_00462FC0[];
 /* turn rate: speedRate radians times 30 degrees */
 #define TURN_30DEG 0.5235988f
 
-__attribute__((section(".text.func_0022F698")))
-void func_0022F698(cEm00 *self)
+__attribute__((section(".text.cEm00_stepFollowTurn")))
+void cEm00_stepFollowTurn(cEm00 *self)
 {
     char *myPos;
     char buf[0x70] __attribute__((aligned(16)));

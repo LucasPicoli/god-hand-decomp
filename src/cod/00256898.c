@@ -23,8 +23,8 @@ extern char D_005864F0[];
 
 #include "godhand/vu0.h"
 
-__attribute__((section(".text.func_00256898")))
-void func_00256898(void *a0)
+__attribute__((section(".text.cEm00_stepBlowDownLand")))
+void cEm00_stepBlowDownLand(void *a0)
 {
     unsigned char frame[0x20] __attribute__((aligned(16)));
     char *s2 = (char *)a0;

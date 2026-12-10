@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_0022D938: an enemy that circles toward a goal vector while a second
+/* cEm00_stepCircleFoe: an enemy that circles toward a goal vector while a second
  * enemy (foe) is in reach, turns to face it, and after a growl pulls back
  * (steps 0 to 3), then shuffles for a timed burst before ending (steps 4 to
  * 9). Every step runs the motion update at the bottom. */
@@ -22,8 +22,8 @@ extern void func_00274FE8(void *a0);
 extern unsigned char D_00462FC0[];
 extern char D_00569B70[];
 
-__attribute__((section(".text.func_0022D938")))
-void func_0022D938(cEm00 *self)
+__attribute__((section(".text.cEm00_stepCircleFoe")))
+void cEm00_stepCircleFoe(cEm00 *self)
 {
     float b[0x1C] __attribute__((aligned(16)));
     cEm00 *foe;

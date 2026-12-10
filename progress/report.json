@@ -347978,7 +347978,7 @@
         {
           "name": ".rodata",
           "size": "284288",
-          "fuzzy_match_percent": 1.8757485,
+          "fuzzy_match_percent": 99.92622,
           "metadata": {}
         },
         {
@@ -361191,14 +361191,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0012AFE8",
+          "name": ".text.pl00_throwWeapon",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0012AFE8",
+          "name": "pl00_throwWeapon",
           "size": "760",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -423117,14 +423117,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_001CCDE0",
+          "name": ".text.cOmWeapon_moveSpinThrow",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_001CCDE0",
+          "name": "cOmWeapon_moveSpinThrow",
           "size": "960",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -443779,7 +443779,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_00224090",
+          "name": ".text.cEm00_stepLevelAttack",
           "size": "2456",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -443787,7 +443787,7 @@
       ],
       "functions": [
         {
-          "name": "func_00224090",
+          "name": "cEm00_stepLevelAttack",
           "size": "2452",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -444791,14 +444791,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_002294E0",
+          "name": ".text.cEm00_moveGrab",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_002294E0",
+          "name": "cEm00_moveGrab",
           "size": "1244",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -445546,14 +445546,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0022D938",
+          "name": ".text.cEm00_stepCircleFoe",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0022D938",
+          "name": "cEm00_stepCircleFoe",
           "size": "1720",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -445603,14 +445603,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0022DFF0",
+          "name": ".text.cEm00_stepFollowFoe",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0022DFF0",
+          "name": "cEm00_stepFollowFoe",
           "size": "1708",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -445660,14 +445660,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0022F698",
+          "name": ".text.cEm00_stepFollowTurn",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0022F698",
+          "name": "cEm00_stepFollowTurn",
           "size": "1096",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -449512,14 +449512,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0024A0B0",
+          "name": ".text.cEm00_moveJumpToPlayer",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0024A0B0",
+          "name": "cEm00_moveJumpToPlayer",
           "size": "1124",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -450378,14 +450378,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00256898",
+          "name": ".text.cEm00_stepBlowDownLand",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00256898",
+          "name": "cEm00_stepBlowDownLand",
           "size": "3272",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -467605,7 +467605,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_0029CE70",
+          "name": ".text.cFILTER_remapChannels",
           "size": "3072",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -467613,7 +467613,7 @@
       ],
       "functions": [
         {
-          "name": "func_0029CE70",
+          "name": "cFILTER_remapChannels",
           "size": "3072",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -473864,14 +473864,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_002B34D8",
+          "name": ".text.ScrCmdObj_dispatchOpcode",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_002B34D8",
+          "name": "ScrCmdObj_dispatchOpcode",
           "size": "1240",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -493147,7 +493147,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_002F43E8",
+          "name": ".text.cFxModel_setup",
           "size": "1216",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -493155,7 +493155,7 @@
       ],
       "functions": [
         {
-          "name": "func_002F43E8",
+          "name": "cFxModel_setup",
           "size": "1212",
           "fuzzy_match_percent": 100.0,
           "metadata": {},

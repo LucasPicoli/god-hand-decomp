@@ -18,8 +18,8 @@ extern int D_005A0780[];
  * the work buffer at block 0xE00, then draws the frame back through the
  * palette three times (modes 0, 1 and 2), each pass writing one colour
  * channel through the frame mask. */
-__attribute__((section(".text.func_0029CE70")))
-void func_0029CE70(char *ctx)
+__attribute__((section(".text.cFILTER_remapChannels")))
+void cFILTER_remapChannels(char *ctx)
 {
     unsigned int fbp;
     int n0;

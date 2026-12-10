@@ -10,7 +10,7 @@
 
 extern int GetField_68C_1D0C10(char *a0);
 extern void Obj0000_Set_Field_68C_Zero_1D0C18(int *a0);
-extern void func_0012AFE8(pl00 *self, cOmWeapon *weapon);
+extern void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon);
 extern void func_0012AC98(pl00 *self);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
@@ -116,11 +116,11 @@ void func_00110B20(pl00 *self)
                     vec3_set(&heldPos.x, 0, 0, 0);
                     vec3_set(&heldRot.x, 0, 0, 0);
                     cOmWeapon_setParent((cOmWeapon *)w, self->sub698, 2, &heldPos, &heldRot);
-                    func_0012AFE8(self, (cOmWeapon *)w);
+                    pl00_throwWeapon(self, (cOmWeapon *)w);
                     SetEffect(0, 0x67, (cObj *)self->sub698, 0, -1, EFFECT_FOLLOW_OWNER);
                 }
             } else {
-                func_0012AFE8(self, (cOmWeapon *)weapon);
+                pl00_throwWeapon(self, (cOmWeapon *)weapon);
                 Obj0000_Set_Field_68C_Zero_1D0C18((int *)self->sub698);
                 SetEffect(0, 0x67, (cObj *)self->sub698, 0, -1, EFFECT_FOLLOW_OWNER);
             }

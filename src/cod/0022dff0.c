@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_0022DFF0: the other half of func_0022D938's pair: the enemy that
+/* cEm00_stepFollowFoe: the other half of cEm00_stepCircleFoe's pair: the enemy that
  * follows a foe, keeps its position glued to the foe in the later steps and
  * ends at step 8 when the foe's mode changes. */
 #include "godhand/cEm00.h"
@@ -19,8 +19,8 @@ extern void func_00274FE8(void *a0);
 extern unsigned char D_00462FC0[];
 extern char D_00569B70[];
 
-__attribute__((section(".text.func_0022DFF0")))
-void func_0022DFF0(cEm00 *self)
+__attribute__((section(".text.cEm00_stepFollowFoe")))
+void cEm00_stepFollowFoe(cEm00 *self)
 {
     float b[0x1C] __attribute__((aligned(16)));
     cEm00 *foe;
