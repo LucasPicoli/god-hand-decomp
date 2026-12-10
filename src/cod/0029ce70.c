@@ -32,7 +32,8 @@ void cFILTER_remapChannels(char *ctx)
     BUF(ctx) = 0;
     PushEntryAtField10000_299868(ctx, 0x3F, 0xFF);
     PushEntryAtField10000_299868(ctx, 0, 0x316);
-    PushEntryAtField10000_299868(ctx, 0x4D, GS_SET_FRAME(D_003C11AC >> 5, D_003C1180 / 64, 2, 0x3FFF));
+    PushEntryAtField10000_299868(ctx, 0x4D,
+                                 GS_SET_FRAME(D_003C11AC >> 5, D_003C1180 / 64, 2, 0x3FFF));
     PushEntryAtField10000_299868(ctx, 0x19,
         GS_SET_XYOFFSET((0x800 - D_003C1180 / 2) << 4, (0x800 - D_003C118C / 2) << 4));
     PushEntryAtField10000_299868(ctx, 9, GS_SET_CLAMP(2, 2, 0, D_003C1180 - 1, 0, D_003C118C * 2));

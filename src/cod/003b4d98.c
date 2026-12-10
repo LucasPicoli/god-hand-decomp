@@ -57,7 +57,7 @@ int sceIoctl(int fd, int req, void *arg)
     int sid;
     int r;
     int i;
-    int busy;       /* 1: retail holds it in a saved register from the entry and compares req with it */
+    int busy; /* 1: retail holds it in a saved register from the entry and compares req with it */
 
     IoctlPkt *q = &D_0077FFC0;
 
@@ -77,7 +77,8 @@ int sceIoctl(int fd, int req, void *arg)
     case 1:
         WaitSema(D_003FAEEC);
         for (i = 0; i < 0x20; i++) {
-            if (D_003FAE58[i] != -busy)     /* -1, a free slot; spelled through busy to keep retail's register */
+            if (D_003FAE58[i] !=
+                -busy) /* -1, a free slot; spelled through busy to keep retail's register */
                 break;
         }
         if (i == 0x20)
@@ -92,7 +93,8 @@ int sceIoctl(int fd, int req, void *arg)
         SignalSema_3B3EF8();
         return 0;
     case 3:
-        *(long long *)arg = *(long long *)((unsigned int)(D_00780C50 + D_003FAED8 * 0x440) | 0x20000000);
+        *(long long *)arg =
+            *(long long *)((unsigned int)(D_00780C50 + D_003FAED8 * 0x440) | 0x20000000);
         SignalSema_3B3EF8();
         return 0;
     default:

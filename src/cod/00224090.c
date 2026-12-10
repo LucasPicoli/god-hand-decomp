@@ -116,7 +116,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
         case 0x260:
             StoreMotionParamsBoth_2609A8(self, 0x3C, 0x32, 0x43, 0, 0xF5);
             b2 = *(char **)(s1 + 0x304);
-            func_002A8578(self, *(int *)(b2 + 0x3104) + (int)b2, *(int *)(b2 + 0x3108) + (int)b2, 0xA, 0.0f, gb, 0);
+            func_002A8578(self, *(int *)(b2 + 0x3104) + (int)b2, *(int *)(b2 + 0x3108) + (int)b2,
+                          0xA, 0.0f, gb, 0);
             break;
         case 0x264:
             StoreMotionParamsBoth_2609A8(self, 0x6E, 0x33, 0x43, 0, 0xF5);
@@ -232,7 +233,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
                         t = 0.0981747732f;
                         break;
                     }
-                    cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0), t * self->speedRate);
+                    cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+                                        t * self->speedRate);
                 }
             }
         } else {
@@ -252,7 +254,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
                         t = 0.196349546f;
                         break;
                     }
-                    cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0), t * self->speedRate);
+                    cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+                                        t * self->speedRate);
                 }
             }
         }

@@ -25,7 +25,7 @@ extern void func_0026DB00(void *a0, int a1, int a2);
 /* The frame: a rotation matrix and four quadword temporaries. */
 typedef struct JumpFrame {
     float rot[16];                  /* 0x00 */
-    cVec ofs;                       /* 0x40 the jump offset in the enemy's frame, then in the world */
+    cVec ofs; /* 0x40 the jump offset in the enemy's frame, then in the world */
     cVec vel;                       /* 0x50 */
     cVec tmp;                       /* 0x60 */
     cVec dir;                       /* 0x70 */

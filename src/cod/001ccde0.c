@@ -12,7 +12,8 @@
 #include "godhand/fpu.h"
 #include "godhand/effectPos.h"
 
-/* 0x658: the second hit volume; cOmWeapon.h names 0x658 unk658, the field goes in when the header is next edited */
+/* 0x658: the second hit volume; cOmWeapon.h names 0x658 unk658, the field goes in when the header
+ * is next edited */
 #define COMWEAPON_GIVE2(self) (*(cDamageGive **)((char *)(self) + 0x658))
 
 #define SPIN_KIND_A        0x3B9
@@ -108,7 +109,8 @@ void cOmWeapon_moveSpinThrow(cOmWeapon *self)
             COMWEAPON_GIVE2(self)->kind = 0x2F;
             COMWEAPON_GIVE2(self)->power = 0x64;
             cDamageUnit_SetDamageCollActive((cDamageUnit *)COMWEAPON_GIVE2(self), 1);
-            cDamageUnit_SetDamageCollRadius((cDamageUnit *)COMWEAPON_GIVE2(self), self->giveNode, 0.5f);
+            cDamageUnit_SetDamageCollRadius((cDamageUnit *)COMWEAPON_GIVE2(self), self->giveNode,
+                                            0.5f);
             {
                 cDamageGive *give = COMWEAPON_GIVE2(self);
                 give->unk40 = -1;
