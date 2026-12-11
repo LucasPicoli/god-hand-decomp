@@ -1,3 +1,4 @@
+#include "godhand/capVu0.h"
 #include "godhand/vu0.h"
 
 /* capVu0MagnitudeXZ — XZ-plane distance between a0 and a1: sqrt of the squared
@@ -6,7 +7,7 @@
  * its exact .word. */
 
 __attribute__((section(".text.capVu0MagnitudeXZ")))
-float capVu0MagnitudeXZ(void *a0, void *a1) {
+float capVu0MagnitudeXZ(const float *a0, const float *a1) {
     float r;
     int t;
     VU0_LQC2(4, a0, 0);
