@@ -66,6 +66,13 @@ typedef char cObj_size_check[(sizeof(struct cObj) == 0x310) ? 1 : -1];
 
 extern void cObj_setId(struct cObj *self, int id);
 extern void delObj(void *a0);
+/* Methods on records with the cObj fields, typed as they are defined (00319cc0.c,
+ * 00319e00.c, 0031d2f8.c, 0031a0b8.c, 0015b0c0.c). */
+void func_00319CC0(void *self, int value);
+void func_00319E00(void *a0);
+void func_0031D2F8(char *model, int idx);
+void func_0031A0B8(void *a0, unsigned int a1);
+void func_0031A088(char *a0, unsigned int a1);
 
 /* Whether the actor id of obj lies in [lo, hi), as a long flag. The retail
  * range tests build the flag with a branch and a copy, then mask it with 0xFF

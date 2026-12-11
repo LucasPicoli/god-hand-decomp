@@ -3,6 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/vu0.h"
+#include "godhand/cObj.h"
 
 extern void func_002B6310(cVec *out, void *node);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *node);
@@ -11,8 +12,6 @@ extern void cNode_setLocalTranslation(void *node, cVec *v);
 extern void LinkObj_callLockOn(void *node);
 extern void *D_005CAFF0;
 extern float cEmManage_GetSpeedRate(void *manager);
-extern void func_0031A0B8(void *obj, int a);
-extern void func_0031A088(void *obj, int a);
 extern void sceVu0ApplyMatrix(cVec *dst, void *mtx, cVec *src);
 
 #define NODE_LOCKED     0x01000000      /* LockNode.flags: the node is locked on */
@@ -114,7 +113,7 @@ void cObj_setFloatAndVec(SteerCtl *self, float x) {
     cVec_copy3(&target->dir, &v);
     func_0031A0B8(target, 3);
     if (v.x != 0.0f || v.y != 0.0f || v.z != 0.0f) {
-        func_0031A088(target, 3);
+        func_0031A088((char *)target, 3); /* defined on char * */
     }
 }
 
