@@ -1,5 +1,4 @@
 /* Struct: CGObj3260_t — dispatch/trampoline object; byte flag +0x1, indirect target +0xC (mostly tail-call trampolines). */
-#include "include_asm.h"
 #include "godhand/adxsjd.h"
 #include "godhand/globals.h"
 
@@ -17,7 +16,7 @@ extern void PS2RNA_SetTransSw(int, int);  /* K&R: accepts any args */
 extern void PS2RNA_Destroy();  /* K&R: accepts any args */
 extern void PS2RNA_SetPlaySw(int, int);  /* K&R: accepts any args */
 extern int PS2RNA_GetNumData(int);
-extern void PS2RNA_GetNumRoom(void);
+extern int PS2RNA_GetNumRoom(int *a0);
 extern void PS2RNA_ExecServer(void);
 extern void PS2RNA_SetNumChan(void);
 extern void func_00338710(void);
@@ -301,10 +300,11 @@ int Obj3260_Tramp_003383B0_D358(int a0) {
     return PS2RNA_GetNumData(a0);
 }
 
-/* func_00326370 → j PS2RNA_GetNumRoom */
-/* NOTE: 3 trailing nops after endlabel (0xC extra bytes); ALIGN(8) only       */
-/* adds 4 bytes → 8-byte deficit shifts all subsequent VMAs. Use INCLUDE_ASM.  */
-INCLUDE_ASM("nonmatching", func_00326370);
+/* Returns PS2RNA_GetNumRoom(rna): a tail call (j PS2RNA_GetNumRoom). */
+__attribute__((section(".text.ADXRNA_GetNumRoom")))
+int ADXRNA_GetNumRoom(int *rna) {
+    return PS2RNA_GetNumRoom(rna);
+}
 
 /* Obj3260_Tramp_00338638_D390 → j PS2RNA_ExecServer */
 __attribute__((section(".text.Obj3260_Tramp_00338638_D390")))
