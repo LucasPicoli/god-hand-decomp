@@ -8052,6 +8052,7 @@ calcHvSize = 0x0036E208; // type:func
 calcPictureCodingExt = 0x0036E308; // type:func
 func_0036E378 = 0x0036E378; // type:func
 parseShc = 0x0036E380; // type:func
+parseSec = 0x0036EB58; // type:func
 MpvBits_searchStartCode = 0x0036EC78; // type:func
 m2vhdec_AnalyUd = 0x0036EE90; // type:func
 appendUd = 0x0036F008; // type:func
