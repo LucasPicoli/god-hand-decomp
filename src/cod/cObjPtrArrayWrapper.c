@@ -20,7 +20,7 @@ void **cObjPtrArrayWrapper_insert(PtrVecRef *self, void **position, void *value)
             *position = local;
         v->end = v->end + 1;
     } else {
-        func_00317FF0(v, position, vp);
+        PtrVec_insertAux(v, position, vp);
     }
     return v->begin + index;
 }

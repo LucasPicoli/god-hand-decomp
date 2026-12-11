@@ -43,7 +43,7 @@ void **cObjPtrArrayWrapper_pushBack(PtrVecRef *self, void *value)
             *v->end = local;
         v->end = v->end + 1;
     } else {
-        func_00317FF0(v, v->end, vp);
+        PtrVec_insertAux(v, v->end, vp);
     }
     return self->v->end - 1;
 }
