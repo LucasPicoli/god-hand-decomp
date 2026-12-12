@@ -150,4 +150,13 @@ int pl00_catchTarget(void *obj, int kind);
  * 0x2A5, 1 at the first slot in a busy motion, else 0. */
 int func_0010B2E8(void *a0, int a1);
 
+struct cOmWeapon;
+
+/* The player throws weapon from its first part toward the object it holds, or
+ * straight ahead (0012afe8.c). */
+void pl00_throwWeapon(pl00 *self, struct cOmWeapon *weapon);
+/* The player throws the weapon in sub698 from its child part 10 toward the held
+ * object, or ahead along its matrix, and clears sub698. */
+void func_0012AC98(pl00 *self);
+
 #endif
