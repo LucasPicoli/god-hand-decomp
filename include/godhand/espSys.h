@@ -128,7 +128,7 @@ typedef struct LinkRec {
 } LinkRec;
 
 /* A link object: an effect node tied to a partner object. LinkObj_callLockOn
- * (001810a0.c) calls its lock-on hook; func_002F5588 takes half the vector
+ * (001810a0.c) calls its lock-on hook; LinkObj_halfSpan takes half the vector
  * between two of the partner's parts. */
 typedef struct LinkObj {
     char unk00[0xF0];
@@ -147,5 +147,9 @@ typedef struct LinkObj {
 #define LINKOBJ_F_VISIBLE_BIT 7
 #define LINKPARTNER_F_HIDE    0x2       /* partner objFlags bit 1 */
 #define LINKVT_HOOK           16        /* vtable entry 16, byte offset 0x80 */
+
+/* *dst = half the vector from the partner part rec->part names to the partner part
+ * self->part names (world positions); returns dst. */
+cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self);
 
 #endif
