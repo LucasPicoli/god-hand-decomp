@@ -13,6 +13,6 @@ void **cObjPtrArrayWrapper_pushBack(PtrVecRef *self, void *value);
 void **cObjPtrArrayWrapper_insert(PtrVecRef *self, void **position, void *value);
 
 /* The vector's insert with reallocation (g++ 2.x vector<T *>::insert_aux). */
-extern void func_00317FF0(PtrVec *vec, void **pos, void **val);
+extern void PtrVec_insertAux(PtrVec *vec, void **pos, void **val);
 
 #endif

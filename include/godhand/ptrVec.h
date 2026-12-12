@@ -6,6 +6,9 @@
 #ifndef GODHAND_PTRVEC_H
 #define GODHAND_PTRVEC_H
 
+/* The alignment the vectors and their storage are allocated with. */
+#define PTRVEC_ALIGN 0x10
+
 typedef struct PtrVec {
     int unk00;
     void **begin;                       /* 0x04 */
