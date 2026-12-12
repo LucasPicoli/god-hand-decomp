@@ -1856,6 +1856,7 @@
 !src/cod/002bb488.c
 !src/cod/00349158.c
 !src/cod/00318570.c
+!src/cod/003187d8.c
 !src/cod/002c8b68.c
 !src/cod/002b6768.c
 !src/cod/0039a140.c
@@ -4391,6 +4392,7 @@
 !include/godhand/objCtor.h
 !include/godhand/objFactory.h
 !include/godhand/objField.h
+!include/godhand/objScroll.h
 !include/godhand/emPhaseTable.h
 !include/godhand/sceSnprintf.h
 !include/godhand/sceVu0.h

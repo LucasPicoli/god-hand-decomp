@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/cObj.h"
 
-extern void func_0031A0B8(char *a0, int a1);
-extern void func_0031A088(char *a0, int a1);
 extern int cSnd_SeCall(void *a0, int a1, short a2, int a3, int a4, int a5);
 
 /* sn-2.95.3-136 matched TU. */
