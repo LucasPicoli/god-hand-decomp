@@ -14,7 +14,6 @@
 #define EM_WOBBLE(self)   (*(float *)((char *)(self) + 0x15B0))
 
 extern void SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_0027F3A0(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00280DB8(char *self);
@@ -27,6 +26,7 @@ extern void cModel_ScrollTexture(cModel *a0, float f);
 
 #include "godhand/emPhaseTable.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.func_0027F1B0")))
 void func_0027F1B0(cEm00 *self)
@@ -39,7 +39,7 @@ void func_0027F1B0(cEm00 *self)
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     self->speedRate = rate;
     SetMotionStep(self, rate);
-    self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
+    self->playerDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->pos->x);
     func_0027F3A0((char *)self);
     self->unk1560 &= 0xFFFFFFFC;
     EM_PHASE_RUN(&D_003BFE98, self, self->mode);

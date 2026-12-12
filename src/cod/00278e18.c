@@ -6,7 +6,6 @@
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
@@ -14,6 +13,7 @@ extern float fRand1_1(void);
 extern unsigned int Rnd(void);
 
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 /* Phase machine of the enemy that circles the player: it turns toward the player, drifts its height
  * toward the player's, and steps along the 0x580 vector scaled by speedRate until the countdown

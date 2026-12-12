@@ -6,6 +6,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 /* The derived enemy's fall state, laid over cEm00.unk1560. */
 typedef struct cEmFallWork {
@@ -20,7 +21,6 @@ typedef struct cEmFallWork {
 #define EMFALL_WALL_RADIUS 0.4f
 #define EMFALL_FLOOR_RANGE 10.0f
 
-extern float capVu0MagnitudeSqXZ(void *a, void *b);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void cModel_calcParts(cModel *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
@@ -42,7 +42,7 @@ void func_00277568(cEm00 *self)
     if (D_00747A78 & 0x40000000) {
         return;
     }
-    self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
+    self->playerDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->pos->x);
     EMFALL(self)->flags &= ~EMFALL_GROUNDED;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     idx = D_003BFAC0[self->mode].index;

@@ -1,9 +1,9 @@
 #include "godhand/cGameObj.h"
+#include "godhand/capVu0.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern void *func_002DDAB0(void *a0, int a1, float f);
 extern void *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_001D0AD0(void *a0);
 extern void cEm00_setGoto(void *a0, int a1, int a2, int a3, float f);
 

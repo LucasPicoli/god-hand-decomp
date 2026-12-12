@@ -4,7 +4,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern float capVu0Atan2(float x, float z);
 extern void func_002832A0(void *a0, int a1);
 extern void cGameObj_placeBeforeAnchor(void *a0, float a1);
@@ -15,6 +14,7 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 
 

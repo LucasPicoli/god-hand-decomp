@@ -3,12 +3,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEma2.h"
 #include "godhand/cEmSetParam.h"
+#include "godhand/capVu0.h"
 
 extern void cGameObjSortEnt_makeHeap(cGameObjSortEnt *first, cGameObjSortEnt *last, void *tag, void *tagB, void *tagC);
 extern void cGameObjSortEnt_adjustHeap(cGameObjSortEnt *first, int holeIndex, int len, long val, void *tag);
 extern void cGameObjSortEnt_sortHeap(cGameObjSortEnt *first, cGameObjSortEnt *last, void *tag);
 extern int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(cGameObj *obj);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern void func_002956F0(cEmSetParam *setParam, cEmActor *em);
 extern void cEmSetParam_storeVital(cEmSetParam *setParam, cEmActor *em);
 extern void ReleaseObj(cEmActor *em);
@@ -65,7 +65,7 @@ int cEmManage_ckEmNear(cEmManage *self, cVec *pos, cEmActor *skip, float radius)
             continue;
         if (Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(em) == 0)
             continue;
-        dist = capVu0MagnitudeSqXZ(em->pos, pos);
+        dist = capVu0MagnitudeSqXZ(&em->pos->x, &pos->x);
         range = radius * radius;
         if (dist < range)
             return 1;

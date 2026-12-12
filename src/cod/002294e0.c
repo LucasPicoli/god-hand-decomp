@@ -146,7 +146,7 @@ void cEm00_moveGrab(cEm00 *self)
         if (cEmManage_CkPlSorry(&D_005864F0) != 0 || cEmManage_CkPlCatched(&D_005864F0) != 0) {
             self->step = 6;
         }
-        dist = capVu0MagnitudeSqXZ(&self->posB, &self->posA);
+        dist = capVu0MagnitudeSqXZ(&self->posB.x, &self->posA.x);
         reach = self->home.z * 0.5f;
         if (dist < reach * reach) {
             self->timerB = self->timerB + 1;

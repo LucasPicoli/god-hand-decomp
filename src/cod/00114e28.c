@@ -36,7 +36,6 @@ extern void cIDBase_resetAnim();
 extern char D_00583F20[];
 extern void SetMotionStep(void *a0, float f12);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -105,6 +104,7 @@ void func_001215C8(void *a0)
 #include "godhand/cOmBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/heapArena.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.func_001AA6C0")))
 void func_001AA6C0(void *a0)
@@ -412,7 +412,10 @@ void func_00273748(char *s0)
     case 0x208:
         if (Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(o)) {
             if ((*(long *)(s0 + 0x2F0) & 0xFFFF00000000) == 0xE0000000000) return;
-            if (!(capVu0MagnitudeSqXZ(*(char **)(*(char **)(s0 + 0x700) + 0xF0), *(char **)(s0 + 0xF0)) < 0.360000014f)) return;
+            /* the positions of the object at 0x700 and of s0, both at 0xF0 */
+            if (!(capVu0MagnitudeSqXZ(*(float **)(*(char **)(s0 + 0x700) + 0xF0),
+                                      /* s0's position */
+                                      *(float **)(s0 + 0xF0)) < 0.360000014f)) return;
             SetOrientByType_26AF20(s0, *(int *)(s0 + 0x700), 0);
         } else if (*(int *)(s0 + 0x16D0) < 0) {
             SetOrientByType_26AF20(s0, *(int *)(s0 + 0x700), 1);
@@ -424,7 +427,10 @@ void func_00273748(char *s0)
         big = 1;
         if (Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(o)) {
             if ((*(long *)(s0 + 0x2F0) & 0xFFFF00000000) != 0xE0000000000) {
-                if (capVu0MagnitudeSqXZ(*(char **)(*(char **)(s0 + 0x700) + 0xF0), *(char **)(s0 + 0xF0)) < 0.360000014f) {
+                /* the positions of the object at 0x700 and of s0, both at 0xF0 */
+                if (capVu0MagnitudeSqXZ(*(float **)(*(char **)(s0 + 0x700) + 0xF0),
+                                        /* s0's position */
+                                        *(float **)(s0 + 0xF0)) < 0.360000014f) {
                     SetOrientByType_26AF20(s0, *(int *)(s0 + 0x700), 2);
                 }
             }

@@ -5,6 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/capVu0.h"
 
 extern unsigned int irand(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
@@ -28,7 +29,6 @@ extern void func_0012BC00(void *a0, int a1, int a2);
 extern char D_005864F0[];
 extern void cSnd_SeStop(void *a0, int a1);
 extern int D_00747A0C;
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 
 __attribute__((section(".text.func_0011B900")))
 void func_0011B900(void *a0)

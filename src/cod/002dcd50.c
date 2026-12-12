@@ -4,7 +4,6 @@
 extern void *Getplayer(void);
 extern int cEmManage_CkPlCatched(void *a0);
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *a0);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern char D_005864F0[];
 extern char D_00568288;
 extern void func_002DD270();
@@ -46,6 +45,7 @@ extern void cActionButton_set(void *a0, int a1, int a2,
 
 
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 typedef void *(*vfn)(void *);
 

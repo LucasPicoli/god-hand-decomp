@@ -6,11 +6,11 @@
  * COP2->GPR->FPU move chain). */
 
 __attribute__((section(".text.capVu0MagnitudeSqXZ")))
-float capVu0MagnitudeSqXZ(cVec *a, cVec *b) {
+float capVu0MagnitudeSqXZ(const float *a0, const float *a1) {
     float r;
     int t;
-    VU0_LQC2(4, a, 0);
-    VU0_LQC2(5, b, 0);
+    VU0_LQC2(4, a0, 0);
+    VU0_LQC2(5, a1, 0);
     VU0_VSUB_XZ(4, 4, 5);
     VU0_VMUL_XZ(4, 4, 4);
     VU0_VADDZ_X(4, 4, 4);

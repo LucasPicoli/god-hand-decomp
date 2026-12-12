@@ -2,6 +2,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,7 +11,6 @@ extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 extern void func_002A74E0(void *a0, void *a1, int a2);
 extern void func_002A7CA0(void *a0, void *a1);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern int irand(void);
 extern int D_007476B0;
 /* Phase machine on the step byte, 8 case labels. Calls capVu0MagnitudeSqXZ, func_002A74E0,
@@ -20,7 +20,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEm00 *self)
     char *s1 = &self->unk1590;
     float f20;
     int v0;
-    f20 = capVu0MagnitudeSqXZ(s1, *((void **)(((char *)self + 0xF0))));
+    f20 = capVu0MagnitudeSqXZ((float *)s1, *((void **)(((char *)self + 0xF0))));
     *((int *)(((char *)self + 0x15B0))) = (*((int *)(((char *)self + 0x15B0)))) & 0xFFFFFFFE;
     if ((D_007476B0 & 7) == ((*((unsigned char *)(((char *)self + 0x2FC)))) & 7)) {
         func_002A74E0(self, s1, 1);

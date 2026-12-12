@@ -4,12 +4,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/capVu0.h"
 
 extern float cEmManage_GetSpeedRate(void *manager);
 extern int D_00586AF0;
 extern void func_002987F8(void);
 extern void func_002988A8(void);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern char D_007419A0[];
 extern void espSys_effDataRelease(void *sys, int effNo);
 extern void SetField214PtrThenInit_1B6F38(cGameObj *self, int flag);
@@ -90,7 +90,7 @@ __attribute__((section(".text.cGameObj_isWithinRangeXZ")))
 int cGameObj_isWithinRangeXZ(cGameObj *self, cVec *target, float range) {
     int in = 0;
     cVec *pos = self->pos;
-    if (capVu0MagnitudeSqXZ(target, pos) <= range) {
+    if (capVu0MagnitudeSqXZ(&target->x, &pos->x) <= range) {
         in = 1;
     }
     return in;

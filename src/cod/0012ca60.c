@@ -17,7 +17,6 @@ extern cSceAtManager D_005FEA60;
 extern int D_00568288;
 extern void func_002DCA58(void);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, void *t0, int t1, int t2);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_002DC898(void *arg);
 
 /* sn-2.95.3-136 matched TU. */
@@ -201,6 +200,7 @@ void func_002DD6C0(void *arg)
 }
 
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.SetActionJumpUp")))
 void SetActionJumpUp(void)

@@ -12,7 +12,6 @@
 #define DEG_TO_RAD        0.017453292f
 
 extern void SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_00281B40(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00283070(char *self);
@@ -25,6 +24,7 @@ extern void cModel_ScrollTexture(cModel *a0, float f);
 
 #include "godhand/emPhaseTable.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.func_00281968")))
 void func_00281968(cEm00 *self)
@@ -37,7 +37,7 @@ void func_00281968(cEm00 *self)
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     self->speedRate = rate;
     SetMotionStep(self, rate);
-    self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
+    self->playerDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->pos->x);
     func_00281B40((char *)self);
     EM_PHASE_RUN(&D_003BFF40, self, self->mode);
 

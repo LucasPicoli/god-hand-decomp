@@ -9,13 +9,13 @@ extern void func_0012B928(void *a0);
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
+#include "godhand/capVu0.h"
 extern int moveMotion(void *a0);
 extern void func_00124EC0(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void func_002DB7A8(void);
 extern float SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cSnd_DieDemoStart(void *a0);
 extern void func_0012C348(void *a0, int a1);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
@@ -160,7 +160,7 @@ void func_001162C0(void *a0) {
         }
         SetMotionStep(s1, s1->speedRate);
         rate = (s1->speedRate - 1.5f) * 0.1f;
-        mag = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (char *)s1 + 0x580);
+        mag = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (float *)((char *)s1 + 0x580));
         if (mag < 0.09f) {
             if (rate < 0.0f) {
                 rate = 0.0f;
@@ -180,7 +180,7 @@ void func_001162C0(void *a0) {
             *(float *)((char *)s1 + 0x15C0) =
                 *(float *)((char *)s1 + 0x15C0) - s1->speedRate;
         }
-        mag2 = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (char *)s1 + 0x580);
+        mag2 = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (float *)((char *)s1 + 0x580));
         if (mag2 < 0.25f) {
             if (*(float *)((char *)s1 + 0x15C0) <= 0.0f) {
                 s1->step = 4;

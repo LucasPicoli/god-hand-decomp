@@ -254,7 +254,7 @@ void pl00_stepChargePunch(void *a0)
                 struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
                 cVec *pos = *(cVec **)((char *)s1 + 0xF0); /* the position pointer at 0xF0 */
                 void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
-                if (capVu0MagnitudeSqXZ(pos, r) < 1.21000004f) {
+                if (capVu0MagnitudeSqXZ(&pos->x, r) < 1.21000004f) {
                     *(int *)&s1->nullSpeed.x = 0;
                     *(int *)&s1->nullSpeed.z = 0;
                 }

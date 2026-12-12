@@ -1,6 +1,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -8,7 +9,6 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cEm00_orbitAnchorBlend(void *a0, float f);
 extern char D_005CB000[];
 
@@ -77,7 +77,7 @@ __attribute__((section(".text.func_00249960"))) void func_00249960(cEm00 *self)
     int t0;
     float one;
     unsigned char *hs;
-    capVu0MagnitudeSqXZ(*((void **)(((char *)Getplayer()) + 0xF0)), &D_005850B0);
+    capVu0MagnitudeSqXZ(*((void **)(((char *)Getplayer()) + 0xF0)), &D_005850B0.x);
     *((int *)(((char *)self + 0x16D0))) = (*((int *)(((char *)self + 0x16D0)))) | 0x30400;
     switch (*((unsigned char *)(((char *)self + 0x2F6)))) {
         do {

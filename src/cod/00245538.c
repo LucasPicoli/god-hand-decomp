@@ -83,7 +83,7 @@ void func_00245538(cEm00 *self)
         self->step++;
         /* fallthrough */
     case 3:
-        if (capVu0MagnitudeSqXZ(&self->walkGoal, self->pos) > 0.25f && self->timerA != 0) {
+        if (capVu0MagnitudeSqXZ(&self->walkGoal.x, &self->pos->x) > 0.25f && self->timerA != 0) {
             cGameObj_SetTgtTurn((cGameObj *)self, &self->walkGoal, self->speedRate * 0.3926991f);
         } else {
             self->timerA = 0;

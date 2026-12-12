@@ -79,7 +79,9 @@ void func_0010F720(pl00 *self)
         if (target != 0) {
             cVec *pos = self->base.pos;
 
-            if (capVu0MagnitudeSqXZ(pos, cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta)) < 0.64000005f)
+            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getPos(
+                    /* getPos takes the object, offset by getPosDelta */
+                    (char *)target + cGameObj_vt(target)->getPosDelta)->x) < 0.64000005f)
                 self->base.nullSpeed.z = 0.0f;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);

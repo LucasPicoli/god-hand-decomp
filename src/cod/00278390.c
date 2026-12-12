@@ -9,6 +9,7 @@
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 #define MOVE_F_PART_B     0x8000        /* moveFlags: show part B rather than part A */
 #define PART_F_HIDE       1             /* bit of a part's flag word at 0x380 */
@@ -19,7 +20,6 @@
 #define EM_PART_B(self)     (*(char **)((char *)(self) + 0x1570))
 #define PART_FLAGS(part)    (*(unsigned int *)((part) + 0x380))
 
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_00278570(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00279B20(char *self);
@@ -32,7 +32,7 @@ void func_00278390(cEm00 *self)
 {
     if (D_00747A78 & GAMEFLAG_FREEZE)
         return;
-    self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
+    self->playerDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->pos->x);
     func_00278570((char *)self);
     self->unk1560 &= ~2u;
     EM_PHASE_RUN(&D_003BFB00, self, self->mode);

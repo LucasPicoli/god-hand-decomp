@@ -2,9 +2,9 @@
 
 #include "godhand/cGameObj.h"
 #include "godhand/cCamera.h"
+#include "godhand/capVu0.h"
 
 extern cGameObj *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 
 #define NEAR_SQ   0.5f        /* closer than this (squared): counts as in front */
 #define FAR_SQ    2.0f        /* farther than this: not in front */
@@ -16,7 +16,7 @@ __attribute__((section(".text.cGameObj_isFacedByPlayer")))
 int cGameObj_isFacedByPlayer(cGameObj *self)
 {
     cGameObj *player = Getplayer();
-    float dist = capVu0MagnitudeSqXZ(player->pos, self->pos);
+    float dist = capVu0MagnitudeSqXZ(&player->pos->x, &self->pos->x);
     float a;
     float t;
 

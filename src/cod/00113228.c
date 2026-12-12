@@ -3,6 +3,7 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/capVu0.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -14,7 +15,6 @@ extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0010A438(void *a0);
@@ -66,7 +66,7 @@ void func_00113228(void *a0)
         e = *(char **)((char *)s1 + 0x640);
         if (e != 0) {
             char *vt = *(char **)(e + 0x214);
-            char *p = *(char **)((char *)s1 + 0xF0);
+            float *p = *(float **)((char *)s1 + 0xF0);    /* s1's position */
             int off = *(short *)(vt + 0x68);
             int (*fp)() = *(int (**)())(vt + 0x6C);
             int r = fp(e + off);

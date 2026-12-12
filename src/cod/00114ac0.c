@@ -5,9 +5,9 @@
 #include "godhand/vecInline.h"
 #include "godhand/cObjBase.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 extern int moveMotion(void *a0);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 
@@ -33,7 +33,7 @@ void func_00114AC0(cEm00 *self)
     case 1:
         self->motionFlags |= 8;
         moveMotion(self);
-        d = capVu0MagnitudeSqXZ(&self->unk1590, &self->posA);
+        d = capVu0MagnitudeSqXZ(&self->unk1590.x, &self->posA.x);
         r = self->unk1588 * 0.5f;
         if (d < r * r) {
             if (++self->stepVar.count >= WALK_STALL_FRAMES) {
@@ -46,7 +46,7 @@ void func_00114AC0(cEm00 *self)
             self->stepVar.count = 0;
         }
         vec3_copy(&self->unk1590.x, &self->posA.x);
-        d = capVu0MagnitudeSqXZ(self->pos, &self->unk580);
+        d = capVu0MagnitudeSqXZ(&self->pos->x, &self->unk580.x);
         if (d < 4.0f) {
             self->mode = 0;
             self->phase = 0;
