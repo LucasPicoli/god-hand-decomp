@@ -5,15 +5,6 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
 
-/* *r = a x b, with w = 1. A file-local inline: no header has a cross product helper. */
-static __inline__ void cVec_cross(cVec *r, cVec *a, cVec *b)
-{
-    r->x = a->y * b->z - a->z * b->y;
-    r->y = a->z * b->x - a->x * b->z;
-    r->z = a->x * b->y - a->y * b->x;
-    r->w = 1.0f;
-}
-
 /* Quaternion::SetCoordinateRotationZ(const cVec &z, const cVec &up): q = the rotation of
  * the frame whose z axis is z, x = unit(up x z) and y = unit(z x x). */
 __attribute__((section(".text.Quaternion_SetCoordinateRotationZ")))

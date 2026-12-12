@@ -3,7 +3,6 @@
 extern float capVu0Length(void *a0);
 extern float capVu0LengthSq(void *a0);
 extern float Tramp_001F7DF8_00101E28(void *a0);
-extern void func_001565A0(void *a0, void *a1, void *a2, void *a3);
 extern float sqrtf(float x);
 
 /* sn-2.95.3-136 matched TU. */
@@ -14,10 +13,12 @@ extern float sqrtf(float x);
 
 
 
+#include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.LengthPositionToGivenLine")))
-float LengthPositionToGivenLine(void *a0, void *a1, void *a2, int *a3) {
+float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
+                                LenPosLineReslt *a3) {
     char buf[0x30] __attribute__((aligned(16)));
     float d1;
     float d2;
@@ -63,7 +64,7 @@ float LengthPositionToGivenLine(void *a0, void *a1, void *a2, int *a3) {
     }
     r = __builtin_sqrtf(capVu0LengthSq(buf) + mx * mx);
 
-    func_001565A0(buf, a1, a2, a0);
+    func_001565A0((cVec *)buf, a1, a2, a0);
 
     VU0_SQC2_VF0(buf, 0x20);
     len = Tramp_001F7DF8_00101E28(buf);

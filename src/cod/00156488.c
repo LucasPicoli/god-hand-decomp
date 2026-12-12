@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/lineGeom.h"
 #include "godhand/globals.h"
 
 extern void func_00305A18(void *);

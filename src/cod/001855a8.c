@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
@@ -8,7 +9,6 @@ extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
-extern float LengthPositionToGivenLine(void *line, void *pos, void *dir, int *flag);
 extern void func_003039E8(void *slot, int a0, int a1);
 
 /* sn-2.95.3-136 */
@@ -174,7 +174,7 @@ int Mtx_checkLineDistanceSum(void *line, void *mtx, float k0, float k1, float h)
         *(float *)(buf + 0x14) = y;
         *(float *)(buf + 0x18) = z;
     }
-    return LengthPositionToGivenLine(line, buf, v, 0) <= k0 + k1;
+    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k0 + k1;
 }
 
 /* sn-2.95.3-136 */
