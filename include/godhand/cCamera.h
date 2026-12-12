@@ -60,6 +60,10 @@ struct cCamera {
 extern float Adjust_theta(float angle);
 /* The signed yaw step from cur toward the XZ direction from -> to, at most max. */
 float Turn_dest(const float *from, float cur, const float *to, float max);
+/* The yaw and pitch steps from (curYaw, curPitch) toward from -> to, at most maxYaw and
+ * maxPitch. */
+void Turn_dest_Y(const float *from, float curYaw, float curPitch, const float *to,
+                 float maxYaw, float maxPitch, float *outYaw, float *outPitch);
 /* The signed step from now toward dest: at most spd, the shorter way round. */
 float Turn_dest_dir(float now, float dest, float spd);
 

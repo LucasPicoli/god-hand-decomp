@@ -8,7 +8,6 @@
 #include "godhand/capVu0.h"
 
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern float capVu0MagnitudeXZ(void *a0, void *a1);
 extern void func_0010A438(void *a0);
 extern void func_00124EC0(void *a0);
 extern void func_002DB7A8(void);
@@ -51,7 +50,9 @@ void func_0010F720(pl00 *self)
         target = self->held;
         if (target != 0) {
             cVec *pos = self->base.pos;
-            float dist = capVu0MagnitudeXZ(pos, cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta)) - 0.5f;
+            cVec *tpos = /* getPos takes the object, offset by getPosDelta */
+                cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta);
+            float dist = capVu0MagnitudeXZ(&pos->x, &tpos->x) - 0.5f;
 
             if (dist > 0.0f && dist < 2.5f)
                 self->unk1588 = dist * 0.15f;
