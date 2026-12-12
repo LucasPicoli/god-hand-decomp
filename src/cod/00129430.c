@@ -11,7 +11,6 @@
 extern int cOmSub_move(void *move);
 extern void cOmSub_initMove3_y(void *dst, void *obj, int idx, int a3, float f12, float f13, float f14);
 extern void cOmSub_initMove1_pos(void *dst, void *obj, int idx, int a3, void *t0, float f12, float f13);
-extern char D_00747B00[];
 extern int cOmBase_checkDamage(void *self, int damage);
 extern void cHeatSys_AddHeatGage(void *heat, int a1, float amount);
 extern int D_005CB000;
@@ -46,7 +45,9 @@ void cOmb2_stepMove(MoveObj *self)
             goto reset;
         }
         if (self->pos == 0) {
-            cOmSub_initMove3_y(self->base.move, self, -1, (int)D_00747B00, MOVE_RISE_RATE, -self->height, MOVE_DROP_SPEED);
+            /* initMove3_y takes the vector's address as an int */
+            cOmSub_initMove3_y(self->base.move, self, -1, (int)&D_00747B00, MOVE_RISE_RATE,
+                               -self->height, MOVE_DROP_SPEED);
         } else {
             float vec[4];
 

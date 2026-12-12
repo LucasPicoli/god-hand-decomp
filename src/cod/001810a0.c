@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/espSys.h"
 #include "godhand/cEvent.h"
 #include "godhand/cDataManager.h"
 #include "godhand/cDvd.h"
@@ -87,37 +88,12 @@ int cDataManager_retireSlot(cDataSlot *slot)
 }
 
 /* Call virtual method 16 (the lock-on hook) of an object that has a linked partner, unless it is hidden. */
-typedef struct LinkVtEnt {
-    short delta;                        /* this adjust */
-    short index;
-    void *pfn;
-} LinkVtEnt;
-
-typedef struct LinkPartner {
-    char unk00[0x250];
-    unsigned int objFlags;              /* 0x250 */
-} LinkPartner;
-
-typedef struct LinkObj {
-    char unk00[0xF0];
-    LinkVtEnt *vt;                      /* 0xF0 */
-    char unkF4[0x20];
-    LinkPartner *partner;               /* 0x114 */
-    char unk118[4];
-    int flags;                          /* 0x11C */
-} LinkObj;
-
-#define LINKOBJ_F_SKIP      0x800000    /* flags bit 23: no hook call */
-#define LINKOBJ_F_VISIBLE_BIT 7         /* flags bit 7 */
-#define LINKPARTNER_F_HIDE  0x2         /* objFlags bit 1 */
-#define LINKVT_HOOK         16          /* vtable entry 16, byte offset 0x80 */
-
 __attribute__((section(".text.LinkObj_callLockOn")))
 void LinkObj_callLockOn(LinkObj *self)
 {
     unsigned long f = self->flags;
     unsigned long bit;
-    LinkVtEnt *vt;
+    cVtEnt *vt;
     if (f & LINKOBJ_F_SKIP)
         return;
     if (self->partner != 0) {

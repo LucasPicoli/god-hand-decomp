@@ -20,7 +20,6 @@ typedef struct cOmGimmickMove {
     float dist;                         /* 0x790 how far it rises or slides */
 } cOmGimmickMove;
 
-extern char D_00747B00[];
 extern void cOmSub_initMove3_y(char *mv, unsigned char *p, int a2, void *a3, float f12, float f13, float f14);
 extern void cOmSub_initMove1_pos(char *mv, char *p, int a2, int a3, void *pos, float f12, float f13);
 extern void cOmSub_setVibration(void *mv, int a1, int a2, float f12, float f13, float f14);
@@ -66,7 +65,8 @@ void func_001AD5C8(cOmGimmickMove *self)
         }
         self->moving = 1;
         if (self->slide == 0) {
-            cOmSub_initMove3_y(self->move, (unsigned char *)self, -1, D_00747B00, -0.02f, -self->dist, 0.2f);
+            cOmSub_initMove3_y(self->move, (unsigned char *)self, -1, &D_00747B00, -0.02f,
+                               -self->dist, 0.2f);
         } else {
             movePart(self);
         }

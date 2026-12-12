@@ -3,7 +3,6 @@
 extern int D_007474A0;
 extern int D_00747AC0;
 extern int D_003C3C40;
-extern int D_00747B00;
 
 /* sn-2.95.3-136 — byte_match: true (120 B)
  *
@@ -23,6 +22,7 @@ extern int D_00747B00;
  */
 
 #include "godhand/vu0.h"
+#include "godhand/cVecType.h"
 
 
 
@@ -46,9 +46,9 @@ void func_003079C8(int a0, int a1) {
             VU0_SQC2(7, dst, 0x30);
         }
         {
-            float *p = (float *)&D_00747B00;
-            p[0] = p[1] = p[2] = 0.0f;
-            p[3] = 1.0f;
+            cVec *p = &D_00747B00;
+            p->x = p->y = p->z = 0.0f;
+            p->w = 1.0f;
         }
     }
 }

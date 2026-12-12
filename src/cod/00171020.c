@@ -1,6 +1,5 @@
 #include "godhand/globals.h"
 extern unsigned char D_005864F0[];
-extern int D_00747B00[];
 extern int *D_003C2F84;
 
 __attribute__((section(".text.GetOrInitSingleton785848_171020")))

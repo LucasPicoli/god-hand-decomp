@@ -9,7 +9,6 @@
 extern float fRand1_1(void);
 extern float fRand0_1(void);
 extern void func_00147C88(void *a0, void *a1, int a2);
-extern char D_00747B00[];
 
 __attribute__((section(".text.func_00186038")))
 void func_00186038(char *a0, int a1)
@@ -62,9 +61,9 @@ void func_00186038(char *a0, int a1)
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + n * 4); else obj3 = 0;
     *(int *)(obj3 + 0x154) |= CPARTS_NO_PARENT;
 
-    VU0_LQC2(4, D_00747B00, 0);
+    VU0_LQC2(4, &D_00747B00, 0);
     VU0_SQC2(4, frame, 0x10);
-    VU0_LQC2(4, D_00747B00, 0);
+    VU0_LQC2(4, &D_00747B00, 0);
     VU0_SQC2(4, frame, 0x20);
 
     *(float *)(frame + 0x10) += fRand1_1() * 0.05f;

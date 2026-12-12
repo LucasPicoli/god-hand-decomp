@@ -27,7 +27,6 @@ typedef struct cEmTwoGive {
 extern cModelNode *cModel_getMeshPtr(void *p, unsigned int i);
 extern unsigned int cModel_getMeshNum(void *p);
 extern float fRand1_1(void);
-extern char D_00747B00[];
 
 __attribute__((section(".text.func_001B90D0")))
 int func_001B90D0(cEmTwoGive *self)
@@ -70,7 +69,7 @@ int func_001B90D0(cEmTwoGive *self)
         cDamageUnit_SetDamageCollActive((cDamageUnit *)self->box, 0);
         self->box->kind = GIVE_BOX_KIND;
         self->box->power = GIVE_POWER;
-        cDamageGive_SetDmgGiveHitVec(self->box, (const cVec *)D_00747B00);
+        cDamageGive_SetDmgGiveHitVec(self->box, &D_00747B00);
         q = self->box;
         q->unk40 = -1;
         q->unk44 = 0;
@@ -92,7 +91,7 @@ int func_001B90D0(cEmTwoGive *self)
         cDamageUnit_SetDamageCollActive((cDamageUnit *)self->sphere, 0);
         self->sphere->kind = GIVE_SPHERE_KIND;
         self->sphere->power = GIVE_POWER;
-        cDamageGive_SetDmgGiveHitVec(self->sphere, (const cVec *)D_00747B00);
+        cDamageGive_SetDmgGiveHitVec(self->sphere, &D_00747B00);
         q = self->sphere;
         q->unk40 = -1;
         q->unk44 = 0;

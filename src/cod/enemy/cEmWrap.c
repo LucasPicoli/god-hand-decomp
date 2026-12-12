@@ -3,7 +3,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 struct vec4 { int a; float b; int c; float d; };
-extern int D_00747B00[];
 extern unsigned char D_005864F0[];
 extern void func_0026E7A8(int a0, int a1);
 extern void func_0026E7A0(int a0, float f);
@@ -50,7 +49,7 @@ void cEmWrap_setPos_295A08(int *a0, int a1, float f12)
 __attribute__((section(".text.cEmWrap_getRot")))
 int *cEmWrap_getRot(cEmWrap *self)
 {
-    return FindResolveActor_295978(self) ? (int *)self->actor->rot : D_00747B00;
+    return FindResolveActor_295978(self) ? (int *)self->actor->rot : (int *)&D_00747B00;
 }
 
 extern int cEmManage_ReleaseEm();
