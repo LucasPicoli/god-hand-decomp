@@ -357,6 +357,8 @@ extern int D_003EE2E8;
 extern int D_003EE2EC;
 extern int D_003EE2F4;
 extern int D_003EE304;
+extern long D_003EE308;                 /* the last PTS SFTIM_GetAudioStartSample converted */
+extern int D_003EE310;                  /* its sample offset */
 extern int D_003EE314;
 extern int D_003EE318;
 extern int D_003EE31C;
