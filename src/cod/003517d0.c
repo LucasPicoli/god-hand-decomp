@@ -5,11 +5,11 @@ __attribute__((section(".text.sfmpv_FixedForSeek")))
 void sfmpv_FixedForSeek(SfdHn *hn)
 {
     SfdSeek *seek = &hn->seek;
-    SfdTimPrm *cur = &hn->cur;
+    SftimRec *cur = &hn->tim.rec[2];
     int index = seek->index;
 
     if (seek->hdrOfs < 0)
         seek->hdrOfs = SFBUF_GetRTot(hn, index) + 4;
-    if (cur->valid < 0)
-        *cur = hn->init;
+    if (cur->time < 0)
+        *cur = hn->tim.rec[1];
 }

@@ -66,7 +66,8 @@ typedef struct SftimWork {
     char unk000[0x1C];
     SftimTc tc;                 /* 0x1C current timecode */
     SftimRec rec[6];            /* 0x3C start, 0x68 longest, 0x94, 0xC0 last, 0xEC, 0x118 */
-    char unk144[0x160 - 0x144];
+    char unk144[0x158 - 0x144];
+    long audioPts;              /* 0x158 audio start PTS in 90 kHz ticks, < 0 until set */
     int f160;                   /* 0x160 */
     int f164;                   /* 0x164 */
     char unk168[0x284 - 0x168];
@@ -74,7 +75,9 @@ typedef struct SftimWork {
     int f288;                   /* 0x288 its unit */
     char unk28C[0x4B0 - 0x28C];
     SftimFld fld[1];            /* 0x4B0, indexed by channel */
+    char unk4B4[0x4B8 - 0x4B4]; /* audioPts makes the record 8-aligned */
 } SftimWork;
+typedef char SftimWork_size_check[(sizeof(SftimWork) == 0x4B8) ? 1 : -1];
 
 /* The movie info: picture size and rates from the first picture header. */
 typedef struct SfdMvInf {
@@ -114,7 +117,7 @@ typedef struct SftimHn {
     struct SfdCnt cnt;          /* 0x9F8 */
     char unkA0C[0xD30 - 0xA0C];
     SftimWork tim;              /* 0xD30 */
-    char unk11E4[0x1310 - 0x11E4];
+    char unk11E8[0x1310 - 0x11E8];
     SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
     char unk16B0[0x1FC0 - 0x16B0];
     struct SfdWork *work;       /* 0x1FC0 */
@@ -297,6 +300,9 @@ extern SftimDf D_00459710;      /* 59.94 */
 extern long long UTY_MulDivRound64(long long a, long long b, long long c);    /* a * b / c */
 
 extern void SFTIM_Tc2Time(SftimTc *tc, int *time, int *unit);
+/* The audio start PTS as a sample offset at sample rate sfreq, or -1 while it
+ * is unset; caches the last PTS and result. */
+int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);      /* SFSET_GetCond */
 extern int func_0034DD70(SftimHn *hn, int code);
 extern int Obj34D8_GetTri78_Times100(void *hn);
