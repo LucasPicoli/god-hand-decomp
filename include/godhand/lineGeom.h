@@ -36,8 +36,8 @@ float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
 int chack_point_line(const cVec *a, const cVec *b, const cVec *c);
 /* *out = e1 x (e1 x e2), e1 = b - a, e2 = c - a: the in-plane direction across
  * the edge a-b of triangle a, b, c; returns out. */
-cVec *func_001569A0(cVec *out, cVec *a, cVec *b, cVec *c);
-/* The dot product of a0 - a2 with func_001569A0's direction, made unit. */
+cVec *Triangle_edgePerp(cVec *out, cVec *a, cVec *b, cVec *c);
+/* The dot product of a0 - a2 with Triangle_edgePerp's direction, made unit. */
 float func_00156AC0(cVec *a0, cVec *a1, cVec *a2);
 /* *a0 = a3 + unit(a4 - a3) * func_00156AC0(a1, a2, a3); returns a0. */
 cVec *func_00156BE8(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *a4);
