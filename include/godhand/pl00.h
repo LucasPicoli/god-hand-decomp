@@ -157,6 +157,6 @@ struct cOmWeapon;
 void pl00_throwWeapon(pl00 *self, struct cOmWeapon *weapon);
 /* The player throws the weapon in sub698 from its child part 10 toward the held
  * object, or ahead along its matrix, and clears sub698. */
-void func_0012AC98(pl00 *self);
+void pl00_throwHeldWeapon(pl00 *self);
 
 #endif

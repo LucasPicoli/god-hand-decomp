@@ -195,6 +195,20 @@ static __inline__ long cGameObj_idInRange(const struct cGameObj *obj, int lo, in
     return in;
 }
 
+/* cOmBase_childAt for any game object: child number idx, or 0 when idx is out
+ * of range. Writes the child count to *frame, a dead store that retail keeps
+ * at the bottom of the stack frame. */
+static __inline__ struct cOmBase *cGameObj_childAt(struct cGameObj *b, int *frame, int idx)
+{
+    int n;
+
+    *frame = n = b->partNum;
+    if (idx >= 0 && idx < n) {
+        return b->children[idx];
+    }
+    return 0;
+}
+
 /* One entry of the sorted target list: an id and the key it is ordered by. */
 typedef struct cGameObjSortEnt {
     int id;                             /* 0x0 */

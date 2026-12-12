@@ -22,7 +22,7 @@ extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
  * held target, and clears it and goes back to mode 0 when the motion ends.
  * On the take frame (seqFlags bit 1, once) it takes the partner's weapon (a
  * 0x390 partner keeps its own, and a new 0x37C is made and handed over), or
- * calls func_0012AC98 when there is none. stepArg sets bit 0x1000000 of
+ * calls pl00_throwHeldWeapon when there is none. stepArg sets bit 0x1000000 of
  * unk15F4, and the heat switch (func_00123938) clears the catch target. */
 __attribute__((section(".text.func_00110B20")))
 void func_00110B20(pl00 *self)
@@ -123,7 +123,7 @@ void func_00110B20(pl00 *self)
                 SetEffect(0, 0x67, (cObj *)self->sub698, 0, -1, EFFECT_FOLLOW_OWNER);
             }
         } else {
-            func_0012AC98(self);
+            pl00_throwHeldWeapon(self);
         }
     }
     if (self->base.stepArg != 0)
