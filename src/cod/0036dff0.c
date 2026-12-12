@@ -2,6 +2,7 @@
  * pass the parsed bytes on, and stop once a picture is ready or a parser needs more data. */
 #include "godhand/criSj.h"
 #include "godhand/MpvHandle.h"
+#include "godhand/M2vHn.h"
 typedef struct SfdCounters {
     char pad000[0x308];
     int f308;                           /* 0x308 */
@@ -14,7 +15,6 @@ typedef struct SfdCounters {
 } SfdCounters;
 
 extern char *parseShc(char *dec, char *p);
-extern char *func_0036EB58(char *dec, char *p);
 extern char *MpvBits_searchStartCode(char *dec, char *p);
 extern char *parseEsc(char *dec, char *p);
 extern char *func_00372028(char *dec, char *p);
@@ -45,7 +45,7 @@ int m2vhdec_ParseSj(char *dec, SjObj *sj)
             end = parseShc(dec, ck.data);
             break;
         case 0x80:
-            end = func_0036EB58(dec, ck.data);
+            end = parseSec(dec, ck.data);
             break;
         case 0x20:
             end = MpvBits_searchStartCode(dec, ck.data);
