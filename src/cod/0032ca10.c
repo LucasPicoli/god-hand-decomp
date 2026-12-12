@@ -152,7 +152,7 @@ void AdxSjd_stepFill(AdxPly *adxt)
     void *rna = adxt->rna;
     void *sjd = adxt->sjd;
     int have = Obj3260_Tramp_003383B0_D358(rna);
-    int need = func_00326370(rna);
+    int need = ADXRNA_GetNumRoom(rna);
     int lim = adxt->flush;
     int nsj;
     int bytes;
