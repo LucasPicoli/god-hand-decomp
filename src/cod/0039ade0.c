@@ -2,25 +2,18 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 
-typedef struct {
-    unsigned int f0;
-    unsigned int f4;
-    unsigned int f8;
-} S0039;
-
-
-
-
+/* Takes size bytes aligned to align from pool and returns their address; when
+ * they don't fit, reports D_0045E588 through m and returns 0. */
 __attribute__((section(".text.func_0039ADE0")))
-int func_0039ADE0(void *a0, S0039 *a1, unsigned int a2, unsigned int a3) {
+int func_0039ADE0(void *m, MpegPool *pool, unsigned int size, unsigned int align) {
     unsigned int q, sz;
-    q = (a1->f8 + a3 - 1) / a3;
-    sz = q * a3;
-    if (a1->f0 + a1->f4 < sz + a2) {
-        _sceMpegError(a0, D_0045E588);
+    q = (pool->cur + align - 1) / align;
+    sz = q * align;
+    if (pool->base + pool->size < sz + size) {
+        _sceMpegError(m, D_0045E588);
         return 0;
     }
-    a1->f8 = sz + a2;
+    pool->cur = sz + size;
     return sz;
 }
 
