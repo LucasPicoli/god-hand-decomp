@@ -133,13 +133,6 @@ typedef struct SfdBufCfg {
     int maxFill;                /* 0x58 */
 } SfdBufCfg;
 
-/* Time parameters (initial and current). */
-typedef struct SfdTimPrm {
-    int unk00[9];
-    int valid;                  /* 0x24 negative until set */
-    int unk28;                  /* 0x28 */
-} SfdTimPrm;
-
 typedef struct SfdSeek {
     char unk00[0x10];
     int index;                  /* 0x10 */
@@ -170,10 +163,8 @@ typedef struct SfdHn {
     char unk09D0[0xA0C - 0x9D0];
     SfdBufCfg cfg;              /* 0x0A0C */
     char unk0A68[0xD30 - 0xA68];
-    char tim[0xD98 - 0xD30];    /* 0x0D30 the timing work, SftimHn.tim */
-    SfdTimPrm init;             /* 0x0D98 */
-    SfdTimPrm cur;              /* 0x0DC4 */
-    char unk0DF0[0x1F74 - 0xDF0];
+    SftimWork tim;              /* 0x0D30 the timing work, as SftimHn.tim */
+    char unk11E8[0x1F74 - 0x11E8];
     SfdChSet ch;                /* 0x1F74 */
     char unk1F94[0x1FB8 - 0x1F94];
     SfdSeek seek;               /* 0x1FB8 */

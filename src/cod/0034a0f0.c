@@ -3,7 +3,6 @@
  * to the handle's total. */
 #include "godhand/mwsfd.h"
 extern int sfadxt_GetNchSfreq(int a0, int *a1, int *a2);
-extern int SFTIM_GetAudioStartSample(void *buf, int ntr);
 extern void func_0035AA40(void *a0, int a1, int a2);
 extern int SFTIM_GetVideoStartSample(int a0, int a1, int *a2);
 extern Sint32 sfadxt_AdjDiscard(Sint8 *buf, Sint32 size, Sint32 *pFound);
@@ -14,7 +13,7 @@ extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 __attribute__((section(".text.sfadxt_AdjustSync")))
 void sfadxt_AdjustSync(SfdHn *sf, void *data, int len, int *out)
 {
-    char *buf = sf->tim;
+    SftimWork *buf = &sf->tim;
     SfdAdxt *ax = (SfdAdxt *)sf->adxt;
     int nch, ntr, flag, end, tmp;
     int pos0, pos1, d, n, rem, done;
