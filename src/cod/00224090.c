@@ -16,7 +16,6 @@ extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
 extern unsigned int irand(void);
 extern void func_002705D8(void *a0);
-extern void func_00262750(void *a0, int a1);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int D_00569B70;
@@ -311,7 +310,7 @@ void cEm00_stepLevelAttack(cEm00 *self)
         if (func_00275888(self, fa) != 0) {
             self->step = 4;
         }
-        func_00262750(self, 1);
+        cEm00_armAttackGive(self, 1);
         break;
     case 4:
         gb = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;

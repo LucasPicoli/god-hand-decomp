@@ -12,7 +12,6 @@ extern float fRand1_1(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_00262750(void *a0, int a1);
 extern void *Getplayer(void);
 
 /* sn-2.95.3-136 matched TU. */
@@ -250,7 +249,8 @@ __attribute__((section(".text.func_002557F8"))) void func_002557F8(cEm00 *self)
             *(float *)(s1 + 0x338) = *(float *)(s1 + 0x5A8) * -0.159999996f;
             cObjBase_addNullSpeed_Rotation(s1, one);
             cObjBase_addNullSpeed(s1, one);
-            func_00262750(s1, 4);
+            /* s1 is self, kept as a char * */
+            cEm00_armAttackGive((cEm00 *)s1, 4);
             break;
         }
         case 2: {

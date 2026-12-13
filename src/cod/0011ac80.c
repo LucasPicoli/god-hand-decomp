@@ -13,7 +13,6 @@ extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0012C348(void *a0, int a1);
 extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
-extern void func_00262750(void *a0, int a1);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
@@ -158,6 +157,7 @@ void func_0023A950(void *a0)
         break;
     }
     if (s0->seqFlags & 1) {
-        func_00262750(s0, 0);
+        /* s0 is the enemy, typed cGameObj here */
+        cEm00_armAttackGive((cEm00 *)s0, 0);
     }
 }

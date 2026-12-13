@@ -7,7 +7,6 @@
 #include "godhand/motion.h"
 
 extern void KillEffect(int a0, int a1, int a2);
-extern void func_00262750(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
@@ -37,7 +36,7 @@ void func_00244398(cEm00 *self)
         self->step++;
     case 1:
         self->emFlags |= 0x1000;
-        func_00262750(self, 2);
+        cEm00_armAttackGive(self, 2);
         self->emFlags |= 0x10000;
         if (moveMotion(self) != 0) {
             self->hp = 0;

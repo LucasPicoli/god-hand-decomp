@@ -20,7 +20,6 @@ extern char D_005864F0[];
 #include "godhand/motion.h"
 #include "godhand/player.h"
 extern void func_00274FE8(void *a0);
-extern void func_00262750(void *a0, int a1);
 extern int irand(void);
 extern void func_00129718(void *a0, void *a1, int a2);
 

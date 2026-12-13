@@ -10,7 +10,6 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
-extern void func_00262750(void *a0, int a1);
 extern unsigned char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
@@ -175,7 +174,8 @@ __attribute__((section(".text.func_00225110"))) void func_00225110(cEm00 *self)
             if (*(unsigned char *)(s1 + 0x1864) != 0) {
                 *(int *)(s1 + 0x5F0) = 0;
             }
-            func_00262750(s1, 1);
+            /* s1 is self, kept as a char * */
+            cEm00_armAttackGive((cEm00 *)s1, 1);
             break;
         }
         case 4: {

@@ -12,7 +12,6 @@
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void func_00129718(void *a0, void *a1, int a2);
-extern void func_00262750(void *a0, int a1);
 extern int func_00275888(cGameObj *self, float dist);
 
 #define FACING_MAX          0.5235988f  /* 30 degrees */
@@ -142,7 +141,7 @@ void func_00224A28(cEm00 *self)
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-        func_00262750(self, 1);
+        cEm00_armAttackGive(self, 1);
         if ((self->seqFlags & 1) && func_00270DB0(self) != 0) {
             player = Getplayer();
             self->step = 6;

@@ -12,7 +12,6 @@
 
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern void func_00262750(void *a0, int a1);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 
@@ -167,7 +166,7 @@ void cEm00_moveGrab(cEm00 *self)
                 dst[2] = src[2];
             }
         }
-        func_00262750(self, 1);
+        cEm00_armAttackGive(self, 1);
         break;
     case 6:
         sel = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
