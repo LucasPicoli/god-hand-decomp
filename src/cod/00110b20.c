@@ -10,8 +10,6 @@
 
 extern int GetField_68C_1D0C10(char *a0);
 extern void Obj0000_Set_Field_68C_Zero_1D0C18(int *a0);
-extern void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon);
-extern void func_0012AC98(pl00 *self);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);

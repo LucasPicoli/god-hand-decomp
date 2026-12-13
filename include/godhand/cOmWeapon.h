@@ -72,6 +72,9 @@ void func_001D0140(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void func_001D0240(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 /* Break the weapon into its debris pieces. */
 void cOmWeapon_SetBreak(cOmWeapon *self);
+/* Throw the weapon with velocity v, as the player throws it: like setThrow, with a random
+ * spin on the collision body and state 5 (retail setThrowPL__9cOmWeaponRC4cVec). */
+void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
 
 typedef char cOmWeapon_size_check[(sizeof(cOmWeapon) == 0x790) ? 1 : -1];
 

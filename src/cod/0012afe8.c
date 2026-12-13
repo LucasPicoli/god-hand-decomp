@@ -8,8 +8,6 @@
 #include "godhand/cVec.h"
 #include "godhand/sceVu0.h"
 
-void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
-
 /* The player throws weapon: from the weapon's first part toward the first
  * part of the object it holds (0.5 up) or that object's position (1.6 up),
  * at speed 0.7; holding nothing, straight ahead along its own matrix. Puts
