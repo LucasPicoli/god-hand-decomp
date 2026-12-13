@@ -17,7 +17,7 @@ float func_00156AC0(cVec *a0, cVec *a1, cVec *a2) {
     float dp;
     float *s;
 
-    func_001569A0((cVec *)buf, a0, a1, a2);
+    Triangle_edgePerp((cVec *)buf, a0, a1, a2);
     s = (float *)(buf + 0x10);
     VU0_SQC2_VF0(buf, 0x20);
     len = Tramp_001F7DF8_00101E28(buf);
