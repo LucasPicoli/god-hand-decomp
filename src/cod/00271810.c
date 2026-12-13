@@ -45,12 +45,12 @@ void func_00271810(cEm00 *self)
     param.unk72 = 0;
     param.unk74 = 0;
     param.unk78 = 0;
-    if (self->unk698 != 0 && ((cDamageTake *)self->unk698)->kind == 0x55)
+    if (self->take != 0 && self->take->kind == 0x55)
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x12B, (cObj *)self, 0, 0, 0, 0);
     switch (self->emNo) {
     default:
-        if (self->unk698 != 0) {
-            switch (((cDamageTake *)self->unk698)->kind) {
+        if (self->take != 0) {
+            switch (self->take->kind) {
             case 0x34:
             case 0x35:
                 SetEffect(0x58, 0x9E, (cObj *)self, &param, -1, EFFECT_FOLLOW_OWNER);
@@ -73,7 +73,7 @@ void func_00271810(cEm00 *self)
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x12B, (cObj *)self, 0, 0, 0, 0);
         break;
     }
-    if (((cDamageTake *)self->unk698)->kind == 0x23) {
+    if (self->take->kind == 0x23) {
         switch (self->emNo) {
         default:
             switch (irand() & 7) {

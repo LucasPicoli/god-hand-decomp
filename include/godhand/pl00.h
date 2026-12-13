@@ -57,7 +57,7 @@ typedef struct pl00 {
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
     cGameObj *sub698;                   /* 0x698 */
     cGameObj *unk69C;                   /* 0x69C copied into sub698 */
-    cGameObj *sub6A0;                   /* 0x6A0 */
+    cGameObj *sub6A0;                   /* 0x6A0 while set, func_0012A108 offers no bomb */
     char unk6A4[4];
     cGameObj *sub6A8;                   /* 0x6A8 */
     char unk6AC[0x1588 - 0x6AC];

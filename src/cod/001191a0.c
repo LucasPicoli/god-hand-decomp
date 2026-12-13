@@ -26,41 +26,42 @@ extern void SetMotionStep(void *a0, float f12);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
-/* A catch of the player: step 0 puts the player at the catch point (the
- * enemy's position, or a fixed point in two rooms), the enemy beside it
- * turned to face it, and starts the player's caught motion; steps 1 and 3
- * carry the enemy along with the player's velocity, and step 5 for 15 frames
- * with its own. Step 3 is the struggle:
- * the face buttons pressed in each 10-frame window set the pace (0.7 to 2.0)
- * and it ends with the motion once the 90-frame minimum has run out. Steps
- * 0, 2 and 4 start the caught motions 0x49, 0x4A and 0x4B and fall into the
- * step after them; step 5 ends the state with the motion. */
+/* The player's caught state, a pl00 state (entry 0x3BD2F4 of the state table
+ * D_003BD0F0). em is the enemy that caught the player (unk694). Step 0 puts
+ * em at the catch point (the player's position, or a fixed point in two
+ * rooms), the player beside it, em turned to face the player, and starts
+ * em's motion 0x49 through cEm00_GetPlMotion; steps 1 and 3 carry the player
+ * along with em's velocity, and step 5 for 15 frames with its own. Step 3 is
+ * the struggle: the face buttons pressed in each 10-frame window set the pace
+ * (0.7 to 2.0) and it ends with the motion once the 90-frame minimum has run
+ * out. Steps 0, 2 and 4 start em's motions 0x49, 0x4A and 0x4B and fall into
+ * the step after them; step 5 ends the state with the motion. */
 __attribute__((section(".text.func_001191A0")))
-void func_001191A0(cEm00 *self)
+void func_001191A0(pl00 *self)
 {
     float mtx[16];
     cVec pos;
     cVec ofs;
     CVEC_TEMPS;
-    pl00 *pl;
+    cEm00 *em;
     int goal;
 
-    pl = self->catchPl;
+    em = self->unk694;
     CVEC_ZERO(pos);
     CVEC_ZERO(ofs);
-    self->objFlags |= 0x10000;
-    self->hitFlash = 5.0f;
-    cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
+    self->base.objFlags |= 0x10000;
+    self->base.hitFlash = 5.0f;
+    cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     cEmManage_SetSlotWait(&D_005864F0, 2);
     self->unk15F4 |= 0x80000;
-    switch (self->step) {
+    switch (self->base.step) {
     case 0:
         CallWithAndClearField698_12AC28((char *)self);
         func_0012B928((char *)self);
         switch (D_007474A0.room) {
         default:
-            CVEC_ASSIGN(pos, self->pos);
+            CVEC_ASSIGN(pos, self->base.pos);
             break;
         case ROOM_CATCH_AT_ORIGIN:
             pos.x = 0.0f;
@@ -73,17 +74,17 @@ void func_001191A0(cEm00 *self)
             pos.x = 0.0f;
             break;
         }
-        CVEC_PUT(pl->base.pos, pos);
-        MtxInitRotY(mtx, self->rot.y);
+        CVEC_PUT(em->pos, pos);
+        MtxInitRotY(mtx, self->base.rot.y);
         ofs.x = 1.8033f;
         ofs.z = -4.3902f;
         ofs.y = 0.0f;
         cVec_applyMatrix(&ofs, mtx);
-        /* *self->pos = *pl->base.pos + ofs: CVEC_ADD, but with the temporary
+        /* *self->base.pos = *em->pos + ofs: CVEC_ADD, but with the temporary
          * bound as t_ before the copy into the return slot (CVEC_ADD reads
          * &tmp_ by name). */
         {
-            cVec *a_ = pl->base.pos;
+            cVec *a_ = em->pos;
             cVec *b_ = &ofs;
             cVec *t_ = &tmp_;
 
@@ -92,49 +93,49 @@ void func_001191A0(cEm00 *self)
             VU0_VADD_XYZ_IP(&tmp_, 0, b_);
             VU0_LQC2(4, t_, 0);
             VU0_SQC2_MEM(4, &ret_, 0);
-            CVEC_PUT(self->pos, ret_);
+            CVEC_PUT(self->base.pos, ret_);
         }
-        pl->base.rot.y = self->rot.y + 3.1415927f;
-        pl->base.rot.y = Adjust_theta(pl->base.rot.y);
-        cEm00_GetPlMotion(pl, 0x49, 0.0f, 0.0f);
+        em->rot.y = self->base.rot.y + 3.1415927f;
+        em->rot.y = Adjust_theta(em->rot.y);
+        cEm00_GetPlMotion(em, 0x49, 0.0f, 0.0f);
         cCoreSave_addGameLevelPoint(&D_00569B70, 100);
-        self->unk56A = 1;
-        self->step++;
+        self->base.unk56A = 1;
+        self->base.step++;
         /* fall through */
     case 1:
         func_002DB7A8();
-        if (pl != 0) {
-            CVEC_ADD_TO(*self->pos, &pl->base.vel);
+        if (em != 0) {
+            CVEC_ADD_TO(*self->base.pos, &em->vel);
         }
         func_00124EC0(self);
         if (moveMotion(self) != 0) {
-            self->step++;
+            self->base.step++;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     case 2:
-        cEm00_GetPlMotion(pl, 0x4A, 0.0f, 0.0f);
-        self->unk568 = 90;
-        self->gotoFlags = 0;
-        self->step++;
-        self->stepVar.count = 0;
+        cEm00_GetPlMotion(em, 0x4A, 0.0f, 0.0f);
+        self->base.unk568 = 90;
+        self->unk15B0 = 0;
+        self->base.step++;
+        self->stepCount = 0;
         self->unk15B8 = 0;
         /* fall through */
     case 3:
         func_002DB7A8();
-        if (pl != 0) {
-            CVEC_ADD_TO(*self->pos, &pl->base.vel);
+        if (em != 0) {
+            CVEC_ADD_TO(*self->base.pos, &em->vel);
         }
-        if (self->unk568 != 0) {
-            self->unk568--;
+        if (self->base.unk568 != 0) {
+            self->base.unk568--;
         }
         if (self->unk15B8 != 0) {
             self->unk15B8--;
         }
-        self->gotoFlags++;
+        self->unk15B0++;
         if (D_007474A0.padBtn & 0xF0) {
-            switch (self->stepVar.count) {
+            switch (self->stepCount) {
             case 0:
             default:
                 goal = 999;
@@ -155,71 +156,71 @@ void func_001191A0(cEm00 *self)
                 goal = 2;
                 break;
             }
-            if (self->gotoFlags < goal) {
-                self->stepVar.count++;
+            if (self->unk15B0 < goal) {
+                self->stepCount++;
             }
-            if (goal < self->gotoFlags) {
-                self->stepVar.count--;
+            if (goal < self->unk15B0) {
+                self->stepCount--;
             }
-            if (self->stepVar.count < 0) {
-                self->stepVar.count = 0;
+            if (self->stepCount < 0) {
+                self->stepCount = 0;
             }
-            if (self->stepVar.count >= 5) {
-                self->stepVar.count = 4;
+            if (self->stepCount >= 5) {
+                self->stepCount = 4;
             }
-            self->gotoFlags = 0;
+            self->unk15B0 = 0;
             self->unk15B8 = 10;
         } else if (self->unk15B8 <= 0) {
             self->unk15B8 = 5;
-            self->stepVar.count--;
-            if (self->stepVar.count < 0) {
-                self->stepVar.count = 0;
+            self->stepCount--;
+            if (self->stepCount < 0) {
+                self->stepCount = 0;
             }
         }
-        switch (self->stepVar.count) {
+        switch (self->stepCount) {
         case 0:
         default:
-            self->speedRate = 0.7f;
+            self->base.speedRate = 0.7f;
             break;
         case 1:
-            self->speedRate = 1.0f;
+            self->base.speedRate = 1.0f;
             break;
         case 2:
-            self->speedRate = 1.3f;
+            self->base.speedRate = 1.3f;
             break;
         case 3:
-            self->speedRate = 1.6f;
+            self->base.speedRate = 1.6f;
             break;
         case 4:
-            self->speedRate = 2.0f;
+            self->base.speedRate = 2.0f;
             break;
         }
-        SetMotionStep(self, self->speedRate);
+        SetMotionStep(self, self->base.speedRate);
         func_00124EC0(self);
-        if (moveMotion(self) != 0 && self->unk568 <= 0) {
-            self->step = 4;
+        if (moveMotion(self) != 0 && self->base.unk568 <= 0) {
+            self->base.step = 4;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     case 4:
-        cEm00_GetPlMotion(pl, 0x4B, 0.0f, 0.0f);
-        self->unk56E = 15;
-        self->step++;
+        cEm00_GetPlMotion(em, 0x4B, 0.0f, 0.0f);
+        self->base.unk56E = 15;
+        self->base.step++;
         /* fall through */
     case 5:
-        /* retail checks the player here but adds the enemy's own velocity */
-        if (self->unk56E != 0 && pl != 0) {
-            self->unk56E--;
-            CVEC_ADD_TO(*self->pos, &self->vel);
+        /* retail checks em here but adds the player's own velocity */
+        if (self->base.unk56E != 0 && em != 0) {
+            self->base.unk56E--;
+            CVEC_ADD_TO(*self->base.pos, &self->base.vel);
         }
         func_00124EC0(self);
         if (moveMotion(self) != 0) {
             pl00_clearMotionCam(self, 0, 0);
-            self->mode = 0;
-            self->phase = 0;
-            self->step = 0;
-            self->stepArg = 0;
+            self->base.mode = 0;
+            self->base.phase = 0;
+            self->base.step = 0;
+            self->base.stepArg = 0;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);

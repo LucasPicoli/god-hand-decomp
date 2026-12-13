@@ -3,6 +3,7 @@
 /* sn-2.95.3-136, fp_hazard_rules mtc1 */
 #include "godhand/cEm00.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cDamageGive.h"
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
@@ -137,7 +138,7 @@ void cEm00_moveGrab(cEm00 *self)
         one = 1.0f;
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
         cObjBase_addNullSpeed((cObjBase *)self, one);
-        if (self->damageTake->attacker != 0) {
+        if (self->give[0].give->attacker != 0) {
             self->step = 6;
         }
         if (self->unk1864 != 0) {

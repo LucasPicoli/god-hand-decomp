@@ -60,7 +60,7 @@ typedef struct cEma2 {
     float unk15B4;                      /* 0x15B4 0.02 from func_00284AF8, read by func_002856C0 */
     float unk15B8;                      /* 0x15B8 zeroed by func_00284AF8, read and written by func_002856C0 */
     float unk15BC;                      /* 0x15BC a random 90 to 180 from func_00284AF8 */
-    float unk15C0;                      /* 0x15C0 150.0 from func_00284AF8 */
+    float unk15C0;                      /* 0x15C0 150.0 from func_00284AF8, read by func_00285C58 */
     int unk15C4;                        /* 0x15C4 handle the destructor and func_00288930 release with SetField_630_1C2370 */
     char unk15C8[0x15CC - 0x15C8];
     cModelNode *mesh[EMA2_MESH_NUM];    /* 0x15CC mesh nodes it hides and shows */
