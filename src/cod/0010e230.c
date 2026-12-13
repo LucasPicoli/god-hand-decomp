@@ -124,7 +124,7 @@ void func_0010E230(void *a0)
             vt = *(char **)(o + 0x214);
             p = *(cVec **)((char *)s1 + 0xF0); /* the position pointer at 0xF0 */
             fp = *(int (**)())(vt + 0x6C);
-            if (capVu0MagnitudeSqXZ(p, (void *)fp(o + *(short *)(vt + 0x68))) < 1.21f) {
+            if (capVu0MagnitudeSqXZ(&p->x, (void *)fp(o + *(short *)(vt + 0x68))) < 1.21f) {
                 *(int *)((char *)s1 + 0x330) = 0;
                 *(int *)((char *)s1 + 0x338) = 0;
             }

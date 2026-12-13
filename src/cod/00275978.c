@@ -4,6 +4,7 @@
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 typedef struct EmAimFrame {
     cVec ofs;
@@ -26,8 +27,6 @@ static __inline__ cOmBase *em_child(cOmBase *b, int *frame, int idx)
     return c;
 }
 
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
-
 /* The point the player aims at on a multi-part enemy: the body, or the nearest marked part. */
 __attribute__((section(".text.func_00275978")))
 cVec *func_00275978(cEm00 *self)
@@ -44,12 +43,12 @@ cVec *func_00275978(cEm00 *self)
         part = em_child((cOmBase *)self, &f.childNum, 4);
         best = self->playerDist;
         if (part != 0) {
-            best = capVu0MagnitudeSqXZ(pl->pos, part->pos);
+            best = capVu0MagnitudeSqXZ(&pl->pos->x, &part->pos->x);
             cVec_copy3(&self->aimPos, part->pos);
             self->aimPos.y = self->pos->y;
         }
         part = em_child((cOmBase *)self, &f.childNum, 0x25);
-        if (part != 0 && capVu0MagnitudeSqXZ(pl->pos, part->pos) < best) {
+        if (part != 0 && capVu0MagnitudeSqXZ(&pl->pos->x, &part->pos->x) < best) {
             cVec_copy3(&self->aimPos, part->pos);
             self->aimPos.y = self->pos->y;
         }
@@ -62,7 +61,7 @@ cVec *func_00275978(cEm00 *self)
         }
         if (self->unk744 != 0) {
             part = em_child((cOmBase *)self->unk744, &f.childNum, 3);
-            if (part != 0 && capVu0MagnitudeSqXZ(pl->pos, part->pos) < self->playerDist) {
+            if (part != 0 && capVu0MagnitudeSqXZ(&pl->pos->x, &part->pos->x) < self->playerDist) {
                 cVec_copy3(&self->aimPos, part->pos);
                 self->aimPos.y = self->pos->y;
             }
@@ -77,7 +76,7 @@ cVec *func_00275978(cEm00 *self)
             sceVu0ApplyMatrix(&f.ofs, part->mtx, &f.ofs);
             f.ofs.y = pl->pos->y;
             cVec_copy3(&self->aimPos, &f.ofs);
-            capVu0MagnitudeSqXZ(pl->pos, &f.ofs);
+            capVu0MagnitudeSqXZ(&pl->pos->x, &f.ofs.x);
         }
         if (self->emFlags & 0x1000000) {
             part = em_child((cOmBase *)self, &f.childNum, 9);

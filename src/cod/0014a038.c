@@ -6,6 +6,7 @@
 #include "godhand/cEmSetParam.h"
 #include "godhand/cEma2.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
@@ -24,7 +25,6 @@ extern void MtxMultiply(float *dst, float *a, cParts *b);
 extern void func_002BEDC8(cEmSetTable *table, int arg);
 extern void func_002BEDE8(cEmSetTable *table, int entryNum, cEmSetEntry *entry);
 extern void cEmSetParam_resetRoom(cEmSetParam *self);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern void cEma2_setDamage(cEma2 *self);
 
 /* cEm00_stepCircleTargetTurn: an enemy that circles the player, turning its aim toward
@@ -259,7 +259,7 @@ void cEmManage_damageEma2Near(cEmManage *self, cVec *pos)
             continue;
         if (em->base.hp <= 0)
             continue;
-        if (4.0f < capVu0MagnitudeSqXZ(em->base.pos, pos))
+        if (4.0f < capVu0MagnitudeSqXZ(&em->base.pos->x, &pos->x))
             continue;
         cEma2_setDamage(em);
     }
@@ -283,7 +283,7 @@ cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius)
             continue;
         if (em->base.hp <= 0)
             continue;
-        dist = capVu0MagnitudeSqXZ(em->base.pos, pos);
+        dist = capVu0MagnitudeSqXZ(&em->base.pos->x, &pos->x);
         range = radius * radius;
         if (range < dist)
             continue;

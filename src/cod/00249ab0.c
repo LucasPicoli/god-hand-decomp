@@ -1,12 +1,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cEm00_orbitAnchorBlend(void *a0, float f12);
 extern float fRand0_1(void);
 extern int moveMotion(void *a0);
@@ -18,7 +18,7 @@ extern void cObjBase_addNullSpeed(void *a0, float f);
  * more. */
 __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
 {
-    capVu0MagnitudeSqXZ(*(void **)(Getplayer() + 0xF0), &D_005850B0);
+    capVu0MagnitudeSqXZ(*(void **)(Getplayer() + 0xF0), &D_005850B0.x);
     self->emFlags = self->emFlags | 0x30400;
     switch (self->step) {
         case 0: {

@@ -51,7 +51,7 @@ int cEm00_ckInView(cGameObj *self)
     if (self->mode == 1) {
         return 1;
     }
-    if (capVu0MagnitudeSqXZ(self->pos, &f.eye) < VIEW_NEAR_SQ) {
+    if (capVu0MagnitudeSqXZ(&self->pos->x, &f.eye.x) < VIEW_NEAR_SQ) {
         return 1;
     }
     angle = Turn_dest(&f.eye.x, angle, &self->pos->x, VIEW_TURN_LIMIT);
@@ -59,7 +59,7 @@ int cEm00_ckInView(cGameObj *self)
     if (angle < VIEW_HALF_ANGLE) {
         return 1;
     }
-    if (VIEW_MOVED_SQ < capVu0MagnitudeSqXZ(self->pos, &self->posA)) {
+    if (VIEW_MOVED_SQ < capVu0MagnitudeSqXZ(&self->pos->x, &self->posA.x)) {
         return 1;
     }
     return 0;

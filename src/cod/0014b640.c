@@ -10,12 +10,12 @@
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
+#include "godhand/capVu0.h"
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 extern void func_002A74E0(void *a0, void *a1, int a2);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern float fRand0_1(void);
 extern void *Getplayer(void);
 extern int cCoreSave_getGameLevel(void *a0);
@@ -124,7 +124,7 @@ void cEm00_updateKnockDrift(cEm00 *self)
     }
     case 3:
         if (moveMotion(self) != 0) {
-            if (capVu0MagnitudeSqXZ(&self->unk1590, self->pos) < 1.0f) {
+            if (capVu0MagnitudeSqXZ(&self->unk1590.x, &self->pos->x) < 1.0f) {
                 float dy;
                 float ady;
 

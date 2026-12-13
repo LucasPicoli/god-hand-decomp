@@ -6,13 +6,13 @@
 #include "godhand/cSnd.h"
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
+#include "godhand/capVu0.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern char *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern float SetMotionStep(void *a0, float f12);
 extern void Obj293_OrByte_5A3(void *a0, int a1);
 extern void Obj293_OrByte_5A4(void *a0, int a1);
@@ -101,7 +101,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             moveMotion(s1);
             cObjBase_addNullSpeed_Rotation(s1, 1.0f);
             cObjBase_addNullSpeed(s1, 1.0f);
-            if (capVu0MagnitudeSqXZ(m, *(void **)(s1 + 0xF0)) < 1.0f) {
+            if (capVu0MagnitudeSqXZ((float *)m, *(void **)(s1 + 0xF0)) < 1.0f) {
                 *(unsigned char *)(s1 + 0x2F6) += 1;
             }
             *(float *)(s1 + 0x600) = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);

@@ -55,6 +55,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/pl00.h"
 #include "godhand/player.h"
+#include "godhand/capVu0.h"
 typedef signed char        s8;
 typedef unsigned char      u8;
 typedef signed short       s16;
@@ -78,7 +79,6 @@ extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern f32 Turn_dest(void *from, f32 cur, void *to, f32 max);
 extern s32 Obj0000_Get_Field_1560_Bit0_27DD00(void *a0);
 extern s32 getItemNumInRoom(void);
-extern f32 capVu0MagnitudeSqXZ(void *a, void *b);
 extern f32 capVu0Atan2(f32 y, f32 x);
 extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern s32 ObjList_findActor3D1(void *a0);
@@ -240,7 +240,10 @@ s32 func_00262AA8(cEm00 *self) {
         return 1;
     }
     if ((self->emNo == 0x208) || (self->emNo == 0x22F)) {
-        if ((self->fx4 != NULL) && (Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(self->fx4) != 0) && (capVu0MagnitudeSqXZ(((cGameObj *)self->fx4)->pos, self->pos) < 0.64000005f)) {
+        if ((self->fx4 != NULL) &&
+            (Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(self->fx4) != 0) &&
+            /* fx4 is typed int in cEm00.h; this test reads it as an object */
+            (capVu0MagnitudeSqXZ(&((cGameObj *)self->fx4)->pos->x, &self->pos->x) < 0.64000005f)) {
             self->phase = 0xE;
             self->step = 4;
             self->mode = 0;
@@ -3228,7 +3231,7 @@ block_745:
                 }
             }
         }
-        anchorDist = capVu0MagnitudeSqXZ(Getplayer()->pos, &D_005850B0);
+        anchorDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &D_005850B0.x);
         if (!(self->unk16E0 > 0)) {
             if (!(anchorDist > 64.0f)) {
                 goto block_776;

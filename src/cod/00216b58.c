@@ -4,13 +4,13 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/capVu0.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 extern unsigned int irand(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_0026B4E8(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

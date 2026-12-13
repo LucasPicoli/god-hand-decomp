@@ -246,7 +246,9 @@ void func_001101A8(pl00 *self)
             cGameObj *target = self->held;
             cVec *pos = self->base.pos;
 
-            if (capVu0MagnitudeSqXZ(pos, cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta)) < 1.21f) {
+            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getPos(
+                    /* getPos takes the object, offset by getPosDelta */
+                    (char *)target + cGameObj_vt(target)->getPosDelta)->x) < 1.21f) {
                 self->base.nullSpeed.x = 0.0f;
                 self->base.nullSpeed.z = 0.0f;
             }

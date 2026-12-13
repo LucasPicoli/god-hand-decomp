@@ -33,7 +33,7 @@ int cEm00_startIdleApproach(cEm00 *self)
     }
     g = (cVec *)(D_005864F0 + 0x520);
     CVEC_COPY(v, g);
-    mag = capVu0MagnitudeSqXZ(&v, self->pos);
+    mag = capVu0MagnitudeSqXZ(&v.x, &self->pos->x);
     if (25.0f < mag) {
         return 0;
     }

@@ -3,10 +3,10 @@
 #include "godhand/cEma2.h"
 #include "godhand/cSnd.h"
 #include "godhand/cCamera.h"
+#include "godhand/capVu0.h"
 
 extern cGameObj *Getplayer(void);
 extern unsigned short D_00747A50;
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 
 /* 65/73 words exact (89.0%), sn-2.95.3-136 with fp_hazard_rules mtc1, insn delta +3. Shape aligned; retail cross-jumps the mode/phase/step tail of the two no-flag arms (mode constant set in the branch delay slot), this body keeps them apart. A local mode variable made it worse (54/73). */
 
@@ -85,7 +85,7 @@ void func_00292F70(cEmManage *self, cVec *pos)
     float side;
     float *sideCopy;
 
-    dist = capVu0MagnitudeSqXZ(Getplayer()->pos, pos);
+    dist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &pos->x);
     if (dist < EM_TURN_NEAR_SQ)
         return;
     if (EM_TURN_FAR_SQ < dist)

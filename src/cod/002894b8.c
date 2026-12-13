@@ -3,10 +3,10 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEma2.h"
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 extern cGameObj *Getplayer(void);
 extern int D_00747A2C;
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 
 
 
@@ -78,7 +78,7 @@ int cEmManage_countEmNearerPlayer(cEmManage *self, cEmActor *skip)
     int id;
     int tooHigh;
 
-    refDist = capVu0MagnitudeSqXZ(Getplayer()->pos, ((cGameObj *)skip)->pos);
+    refDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &((cGameObj *)skip)->pos->x);
     refHeight = Getplayer()->pos->y - ((cGameObj *)skip)->pos->y;
     if (refHeight < 0.0f)
         refHeight = -refHeight;
@@ -96,7 +96,7 @@ int cEmManage_countEmNearerPlayer(cEmManage *self, cEmActor *skip)
             continue;
         if (EM_NO_TARGET(em) != 0)
             continue;
-        dist = capVu0MagnitudeSqXZ(Getplayer()->pos, em->pos);
+        dist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &em->pos->x);
         height = Getplayer()->pos->y - em->pos->y;
         if (height < 0.0f)
             height = -height;

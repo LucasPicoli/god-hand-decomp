@@ -2,12 +2,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
 extern float SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern int irand(void);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
@@ -167,7 +167,7 @@ __attribute__((section(".text.func_00244FC8"))) void func_00244FC8(cEm00 *self)
             cObjBase_addNullSpeed_Rotation(s1, 1.0f);
             *(float *)(s1 + 0x338) = *(float *)(s1 + 0x600) * *(float *)(s1 + 0x5A8);
             cObjBase_addNullSpeed(s1, 1.0f);
-            mag = capVu0MagnitudeSqXZ(*(void **)(s1 + 0xF0), v580);
+            mag = capVu0MagnitudeSqXZ(*(void **)(s1 + 0xF0), (float *)v580);
             if (mag < 4.0f) {
                 *(unsigned char *)(s1 + 0x2F6) = 4;
             } else if (*(float *)(s1 + 0x598) * *(float *)(s1 + 0x598) < mag) {

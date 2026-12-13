@@ -1,7 +1,7 @@
 #include "godhand/cCamera.h"
+#include "godhand/capVu0.h"
 
 extern char *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 
 __attribute__((section(".text.func_002DB7E0")))
 int func_002DB7E0(void *pos)

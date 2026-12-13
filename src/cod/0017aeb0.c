@@ -11,6 +11,7 @@ extern void *Getplayer(void);
 #include "godhand/cGameObj.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cEm00.h"
+#include "godhand/capVu0.h"
 extern void Obj1D00_SetState_7_1C(int a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
@@ -18,7 +19,6 @@ extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_002DC390(void *a0);
 
 __attribute__((section(".text.func_0027A600")))
@@ -292,7 +292,7 @@ void func_00271298(char *p)
     dy = m;
     if (dy < z) u = -dy; else u = dy;
     if (u > 0.5f) return;
-    m = capVu0MagnitudeSqXZ(*(char **)((char *)Getplayer() + 0xF0),
-                            *(char **)(o + 0xF0));
+    m = capVu0MagnitudeSqXZ(*(float **)((char *)Getplayer() + 0xF0),
+                            *(float **)(o + 0xF0));
     if (m < 9.0f) func_002DC390(p);
 }

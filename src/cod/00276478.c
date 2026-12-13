@@ -49,12 +49,14 @@ void func_00276478(cEm00 *self)
                 cVec_copy3(&eye, &D_005CAFF0->eye);
                 near = 0;
                 child = cOmBase_childAt((cOmBase *)self, frame, 16);
-                if (child != 0 && capVu0MagnitudeSqXZ(child->pos, &eye) < GHOST_HEAD_NEAR_SQ) {
+                if (child != 0 && capVu0MagnitudeSqXZ(&child->pos->x,
+                                                      &eye.x) < GHOST_HEAD_NEAR_SQ) {
                     near = 1;
                 }
                 if (self->emFlags & EMFLAG_SECOND_PART) {
                     child = cOmBase_childAt((cOmBase *)self, frame, 9);
-                    if (child != 0 && capVu0MagnitudeSqXZ(child->pos, &eye) < GHOST_PART_NEAR_SQ) {
+                    if (child != 0 && capVu0MagnitudeSqXZ(&child->pos->x,
+                                                          &eye.x) < GHOST_PART_NEAR_SQ) {
                         near = 1;
                     }
                 }

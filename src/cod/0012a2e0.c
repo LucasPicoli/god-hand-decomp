@@ -4,9 +4,9 @@
 #include "godhand/cNode.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
+#include "godhand/capVu0.h"
 
 extern int D_0044B310;
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 
 /* Construct a node: set its name and method table, clear its links, scale it to 1, give both matrices the identity and attach it to parent. */
 __attribute__((section(".text.cNode_construct")))
@@ -72,7 +72,7 @@ cVec *cGameObj_findBurningPos(cGameObj *self) {
         if (bomb != 0) {
             if (cOmbb_ckFire(bomb) != 0) {
                 cVec_copy3(&pos, func_001B8720(bomb));
-                if (!(FIRE_RANGE_SQ < capVu0MagnitudeSqXZ(&pos, self->pos))) {
+                if (!(FIRE_RANGE_SQ < capVu0MagnitudeSqXZ(&pos.x, &self->pos->x))) {
                     return func_001B8720(bomb);
                 }
             }

@@ -5,11 +5,11 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/capVu0.h"
 
 extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00124EC0(void *a0);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void func_0012CC70(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
@@ -42,7 +42,7 @@ void func_00114608(void *a0)
         s2 = 0;
         if (e != 0) {
             char *vt = *(char **)(e + 0x214);
-            char *p = *(char **)((char *)s1 + 0xF0);
+            float *p = *(float **)((char *)s1 + 0xF0);    /* s1's position */
             int off = *(short *)(vt + 0x68);
             int (*fp)() = *(int (**)())(vt + 0x6C);
             int r = fp(e + off);

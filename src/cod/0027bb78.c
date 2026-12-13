@@ -13,7 +13,6 @@
 #define TURN_SPEED        0.049087387f  /* pi/64 a frame, scaled by speedRate */
 
 extern void SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void func_0027BDD8(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_0027D300(char *self);
@@ -24,6 +23,7 @@ extern void cModel_calcWorldParts(cModel *a0);
 
 #include "godhand/emPhaseTable.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 static inline cOmBase *getPart0(cEm00 *self)
 {
@@ -47,7 +47,7 @@ void func_0027BB78(cEm00 *self)
     else
         self->speedRate = cEmManage_GetSpeedRate(&D_005864F0);
     SetMotionStep(self, self->speedRate);
-    self->playerDist = capVu0MagnitudeSqXZ(Getplayer()->pos, self->pos);
+    self->playerDist = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->pos->x);
     func_0027BDD8((char *)self);
     t = self->stepVar.time;
     self->unk1560 &= 0xFFFFFFFC;

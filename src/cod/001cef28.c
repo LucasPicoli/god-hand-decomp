@@ -12,9 +12,9 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 extern float SetMotionStep(void *a0, float f12);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 /* Phase machine on the step byte, 2 case labels. Calls func_002948C8, VU0_SQC2_VF0,
  * cCollisionSolidManage_SetActive, Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578,
  * cSnd_SeCall_2CBA48 and 9 more. */

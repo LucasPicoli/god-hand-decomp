@@ -10,8 +10,9 @@
 /* The XZ-plane distance between the points a0 and a1 (001f7e80.c); retail's
  * capVu0MagnitudeXZ__FPCfT0. */
 float capVu0MagnitudeXZ(const float *a0, const float *a1);
-/* Squared distance between a and b in the ground plane (x and z). */
-float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
+/* The squared XZ-plane distance between the points a0 and a1 (001f7eb0.c);
+ * retail's capVu0MagnitudeSqXZ__FPCfT0. */
+float capVu0MagnitudeSqXZ(const float *a0, const float *a1);
 
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);

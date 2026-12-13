@@ -8,13 +8,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/heapArena.h"
+#include "godhand/capVu0.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
 extern void func_00280EB8(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int cEmManage_ChkActiveEm(void *a0, void *a1);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern char D_005864F0[];
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
@@ -178,7 +178,8 @@ __attribute__((section(".text.func_00124C30"))) void func_00124C30(char *s1, int
     char *vt = *((char **) (o3 + 0x214));
     char *self = *((char **) (s1 + 0xF0));
     pos = (char *) (*((vfn *) (vt + 0x6C)))(o3 + (*((short *) (vt + 0x68))));
-    d = capVu0MagnitudeSqXZ(self, pos);
+    /* self and pos are both positions, read as char * */
+    d = capVu0MagnitudeSqXZ((float *)self, (float *)pos);
   }
   if (0.25f < d)
   {

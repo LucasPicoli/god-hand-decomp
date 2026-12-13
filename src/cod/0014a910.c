@@ -6,6 +6,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cEma2.h"
+#include "godhand/capVu0.h"
 
 extern int D_007476B0;
 extern char D_00754C80[];
@@ -18,7 +19,6 @@ extern void func_0014C5A0(cModel *self, short id);
 extern void func_0031A600(void *queue, int kind, int id, void *packet);
 extern void KillEffect(void *owner, int handle, int arg);
 extern char D_005864E0[];
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 
 typedef int (*cModelVoidFn)(void *self);
 typedef void (*cModelDrawFn)(void *self, int id, int arg);
@@ -207,7 +207,7 @@ int cEmManage_ckEnemyActiveNear(cEmManage *self, cVec *pos, float radius)
             continue;
         if (em->mode != 1 && em->phase != 2)
             continue;
-        dist = capVu0MagnitudeSqXZ(em->pos, pos);
+        dist = capVu0MagnitudeSqXZ(&em->pos->x, &pos->x);
         range = radius * radius;
         if (dist < range)
             return 1;

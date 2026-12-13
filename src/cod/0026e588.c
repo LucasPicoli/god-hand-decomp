@@ -1,8 +1,8 @@
 #include "godhand/cGameObj.h"
+#include "godhand/capVu0.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern char *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void cEm00_setGoto(void *a0, int a1, int a2, int a3, float f);
 
 /* sn-2.95.3-136 matched TU. */
@@ -31,7 +31,7 @@ int func_0026E588(void *a0) {
     {
         char *vec = (char *)s0 + 0x1660;
         char *r = Getplayer();
-        float mag = capVu0MagnitudeSqXZ(vec, *(void **)(r + 0xF0));
+        float mag = capVu0MagnitudeSqXZ((float *)vec, *(void **)(r + 0xF0));
         float sq = *(float *)((char *)s0 + 0x16C8);
         if (mag < sq * sq) return 0;
         *(int *)((char *)s0 + 0x16D0) &= 0xFFFFFFFD;

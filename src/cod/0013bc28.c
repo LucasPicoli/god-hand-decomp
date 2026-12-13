@@ -5,9 +5,9 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cCockActButton.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 extern cOmBase *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int id, int on);
 extern void CustomIDWork_SetNumber(void *work, int value);
 extern int cIDBase_initialize(void *self, int a1, int a2);
@@ -30,7 +30,7 @@ extern void cModel_calcParts(cEmNear *self);
 __attribute__((section(".text.cEmNear_updateNearPlayer")))
 void cEmNear_updateNearPlayer(cEmNear *self) {
     if ((D_00747A78 & GAMEFLAG_FREEZE) == 0) {
-        self->playerDistSq = capVu0MagnitudeSqXZ(Getplayer()->pos, self->base.pos);
+        self->playerDistSq = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->base.pos->x);
         func_00279FF0(self);
         cModel_calcParts(self);
         cVec_copy3(&self->base.posA, self->base.pos);

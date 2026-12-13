@@ -3,11 +3,11 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
+#include "godhand/capVu0.h"
 
 extern float cEmManage_GetSpeedRate(void *mgr);
 extern void SetMotionStep(void *self, float step);
 extern cOmBase *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(cVec *a, cVec *b);
 extern void func_0027E228(void *self);
 extern void cModel_ScrollTexture(void *self, float f);
 extern void cObjBase_SetSeqEffect(void *self);
@@ -55,7 +55,7 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     rate = cEmManage_GetSpeedRate(D_005864F0);
     *(float *)(s0 + PHASE_OBJ_RATE) = rate;
     SetMotionStep(self, rate);
-    self->playerDistSq = capVu0MagnitudeSqXZ(Getplayer()->pos, self->base.pos);
+    self->playerDistSq = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->base.pos->x);
     func_0027E228(self);
     cModel_ScrollTexture(self, *(float *)(s0 + PHASE_OBJ_RATE));
     i8 = *(unsigned char *)(s0 + PHASE_OBJ_STATE) * 8;
