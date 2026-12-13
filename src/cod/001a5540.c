@@ -7,7 +7,6 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
-extern char D_00747B00[];
 extern void SetMotionStep(void *a0, float f12);
 extern int moveMotion(void *a0);
 extern void VecRotVec(float *out, float *in, float *rot, int order);
@@ -56,8 +55,8 @@ void func_001A5540(cOmStrike *self)
     SetMotionStep(self, rate);
     switch (self->base.phase) {
     case 0:
-        VCall(self, 14, D_00747B00);
-        VCall(self, 15, D_00747B00);
+        VCall(self, 14, &D_00747B00);
+        VCall(self, 15, &D_00747B00);
         mot = self->base.pack;
         func_002A8578(self, *(int *)(mot + 0xC) + (int)mot, *(int *)(mot + 0x10) + (int)mot, 0, 0.0f, 0, 0);
         SetEffect(1, 2, (cObj *)self, 0, -1, EFFECT_FOLLOW_OWNER);

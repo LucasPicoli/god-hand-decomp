@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 extern int espSys_effDataRegist(void *a0, int a1, void *a2);
-extern int D_00747B00;
 extern int D_007419A0;
 
 /* sn-2.95.3-136 matched TU. */
@@ -145,7 +144,7 @@ int func_001C9268(cObj *p)
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char *)p + 0x658), 0);
         *(short *)(*(int *)((char *)p + 0x658) + 0x46) = 0x2F;
         *(int *)(*(int *)((char *)p + 0x658) + 0x4C) = 0x32;
-        cDamageGive_SetDmgGiveHitVec(*(cDamageGive **)((char *)p + 0x658), (const cVec *)&D_00747B00);
+        cDamageGive_SetDmgGiveHitVec(*(cDamageGive **)((char *)p + 0x658), &D_00747B00);
         {
             char *dg = *(char **)((char *)p + 0x658);
             *(int *)(dg + 0x40) = -1;

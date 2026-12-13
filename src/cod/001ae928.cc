@@ -28,7 +28,6 @@ typedef struct cOm5d {
 /* Read here as bytes ([1] picks the hit-point factor); other files declare
  * it as unsigned short. */
 extern unsigned char D_00747A50[];
-extern cVec D_00747B00;
 
 static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
 {

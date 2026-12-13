@@ -1,5 +1,6 @@
 /* cSnd_SetBgmTblNo: `func_002D0658(0.0f)` — forwarding call with a float arg. */
 #include "godhand/globals.h"
+#include "godhand/cVecType.h"
 extern void func_002D0658(float);
 __attribute__((section(".text.cSnd_SetBgmTblNo")))
 void cSnd_SetBgmTblNo(void) { func_002D0658(0.0f); }
@@ -23,7 +24,6 @@ int cEvent__isPlaying(signed char *a0) {
 
 /* cEmWrap_getPos: getter with a guard call.  If FindResolveActor_295978(a0) is 0,
  * return &D_00747B00; else return obj->field_4->field_F0. */
-extern int D_00747B00;
 extern int FindResolveActor_295978(void *a0);
 __attribute__((section(".text.cEmWrap_getPos")))
 void *cEmWrap_getPos(void *a0) {

@@ -4,7 +4,6 @@
 
 extern unsigned short D_003F2060[];
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
-extern char D_00747B00[];
 
 /* sn-2.95.3-136: a list control stepping its per-slot values from pad flags. */
 typedef struct ListSub {
@@ -367,8 +366,8 @@ int cOmGiveTake_initSphere(char *p)
     cOmBase_setMeshDispFromLayer(p, 0x40, 0);
     *(int *)(p + 0x5B8) |= 8;
     vt = *(char **)(p + 0x214);
-    (*(void (**)(char *, char *))(vt + 0x74))(p + *(short *)(vt + 0x70), D_00747B00);
+    (*(void (**)(char *, cVec *))(vt + 0x74))(p + *(short *)(vt + 0x70), &D_00747B00);
     vt = *(char **)(p + 0x214);
-    (*(void (**)(char *, char *))(vt + 0x7C))(p + *(short *)(vt + 0x78), D_00747B00);
+    (*(void (**)(char *, cVec *))(vt + 0x7C))(p + *(short *)(vt + 0x78), &D_00747B00);
     return 1;
 }
