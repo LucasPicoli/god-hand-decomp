@@ -49,6 +49,7 @@ void cEmWrap_setPos_295A08(int *a0, int a1, float f12)
 __attribute__((section(".text.cEmWrap_getRot")))
 int *cEmWrap_getRot(cEmWrap *self)
 {
+    /* the other arm is an int *, so the vector goes through one too */
     return FindResolveActor_295978(self) ? (int *)self->actor->rot : (int *)&D_00747B00;
 }
 

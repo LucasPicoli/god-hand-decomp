@@ -23,7 +23,9 @@ typedef enum LenPosLineReslt {
 unsigned short F32toF16(float f);
 /* The half float half as a float. */
 float F16toF32(unsigned short half);
-/* *out = (b - a) x (c - a), w = 1: the normal of triangle a, b, c; returns out. */
+/* *out = e1 x (e1 x e2), e1 = b - a, e2 = c - a: the in-plane direction across
+ * the edge a-b of triangle a, b, c; returns out. Byte for byte the same body as
+ * Triangle_edgePerp (0x1569A0). */
 cVec *func_001565A0(cVec *out, const cVec *a, const cVec *b, const cVec *c);
 /* The distance from a0 to the segment a1-a2: the nearer endpoint's distance d
  * (*a3 LENPOS_NEAR_A or LENPOS_NEAR_B) when sqrt(|a2 - a1|^2 + d^2) is at most

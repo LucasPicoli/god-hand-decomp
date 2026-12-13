@@ -14,6 +14,7 @@
 __attribute__((section(".text.pl00_throwHeldWeapon")))
 void pl00_throwHeldWeapon(pl00 *self)
 {
+    /* the child accessor's copy of partNum lands at $sp+0; size > 4 places dir at $sp+0x10 */
     int frame[3];
     cVec dir;
     cVec from;
@@ -33,6 +34,7 @@ void pl00_throwHeldWeapon(pl00 *self)
     CVEC_ASSIGN(from, part->pos);
     if (self->held != 0) {
         CVEC_ZERO(aim);
+        /* retail masks the 0/1 result (andi at 0x12AD3C) */
         if (!(cGameObj_idInRange(self->held, 0x200, 0x300) & 0xFF)) {
             cGameObj *h = self->held;
             cGameObjVt *vt = cGameObj_vt(h);
@@ -61,6 +63,7 @@ void pl00_throwHeldWeapon(pl00 *self)
             }
         }
         {
+            /* binding &tmp_ first orders the vsub loads as retail (0x12AE18) */
             cVec *t_ = &tmp_;
 
             VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, &aim, &from);

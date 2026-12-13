@@ -101,6 +101,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             moveMotion(s1);
             cObjBase_addNullSpeed_Rotation(s1, 1.0f);
             cObjBase_addNullSpeed(s1, 1.0f);
+            /* m is s1 + 0x580, held as char * */
             if (capVu0MagnitudeSqXZ((float *)m, *(void **)(s1 + 0xF0)) < 1.0f) {
                 *(unsigned char *)(s1 + 0x2F6) += 1;
             }

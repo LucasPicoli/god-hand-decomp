@@ -414,7 +414,6 @@ void func_00273748(char *s0)
             if ((*(long *)(s0 + 0x2F0) & 0xFFFF00000000) == 0xE0000000000) return;
             /* the positions of the object at 0x700 and of s0, both at 0xF0 */
             if (!(capVu0MagnitudeSqXZ(*(float **)(*(char **)(s0 + 0x700) + 0xF0),
-                                      /* s0's position */
                                       *(float **)(s0 + 0xF0)) < 0.360000014f)) return;
             SetOrientByType_26AF20(s0, *(int *)(s0 + 0x700), 0);
         } else if (*(int *)(s0 + 0x16D0) < 0) {
@@ -429,7 +428,6 @@ void func_00273748(char *s0)
             if ((*(long *)(s0 + 0x2F0) & 0xFFFF00000000) != 0xE0000000000) {
                 /* the positions of the object at 0x700 and of s0, both at 0xF0 */
                 if (capVu0MagnitudeSqXZ(*(float **)(*(char **)(s0 + 0x700) + 0xF0),
-                                        /* s0's position */
                                         *(float **)(s0 + 0xF0)) < 0.360000014f) {
                     SetOrientByType_26AF20(s0, *(int *)(s0 + 0x700), 2);
                 }

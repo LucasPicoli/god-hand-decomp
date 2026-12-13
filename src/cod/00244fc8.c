@@ -167,6 +167,7 @@ __attribute__((section(".text.func_00244FC8"))) void func_00244FC8(cEm00 *self)
             cObjBase_addNullSpeed_Rotation(s1, 1.0f);
             *(float *)(s1 + 0x338) = *(float *)(s1 + 0x600) * *(float *)(s1 + 0x5A8);
             cObjBase_addNullSpeed(s1, 1.0f);
+            /* v580 is s1 + 0x580, held as char * */
             mag = capVu0MagnitudeSqXZ(*(void **)(s1 + 0xF0), (float *)v580);
             if (mag < 4.0f) {
                 *(unsigned char *)(s1 + 0x2F6) = 4;

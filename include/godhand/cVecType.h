@@ -39,7 +39,7 @@ extern cVec D_00568220;
 extern cVec D_00568230;
 extern cVec D_00583F00[2];
 /* (0, 0, 0, 1) once func_003079C8 has run; zero before (.bss). Used as the
- * zero vector. */
+ * origin point (0, 0, 0, 1). */
 extern cVec D_00747B00;
 
 #endif

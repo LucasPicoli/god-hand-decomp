@@ -152,11 +152,12 @@ int func_0010B2E8(void *a0, int a1);
 
 struct cOmWeapon;
 
-/* The player throws weapon from its first part toward the object it holds, or
- * straight ahead (0012afe8.c). */
+/* The player throws weapon from the weapon's first part toward the object it
+ * holds, or straight ahead (0012afe8.c). */
 void pl00_throwWeapon(pl00 *self, struct cOmWeapon *weapon);
-/* The player throws the weapon in sub698 from its child part 10 toward the held
- * object, or ahead along its matrix, and clears sub698. */
+/* The player throws the weapon in sub698 from its child part 10 at speed 0.7,
+ * toward the held object or ahead along its matrix, and clears sub698. Actor
+ * 0x3AF always goes ahead. No weapon or no part 10: returns (0012ac98.c). */
 void pl00_throwHeldWeapon(pl00 *self);
 
 #endif

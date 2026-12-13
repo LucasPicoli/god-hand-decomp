@@ -300,9 +300,10 @@ extern SftimDf D_00459710;      /* 59.94 */
 extern long long UTY_MulDivRound64(long long a, long long b, long long c);    /* a * b / c */
 
 extern void SFTIM_Tc2Time(SftimTc *tc, int *time, int *unit);
-/* The audio start PTS as a sample offset at sample rate sfreq, or -1 while it
- * is unset; caches the last PTS and result. */
-int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
+/* The audio start PTS as a sample offset at sample rate sfreq, pts * sfreq /
+ * 90000, or -1 while it is unset; stores the last PTS and result in D_003EE308
+ * and D_003EE310 and never reads them back. */
+extern int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);      /* SFSET_GetCond */
 extern int func_0034DD70(SftimHn *hn, int code);
 extern int Obj34D8_GetTri78_Times100(void *hn);

@@ -83,7 +83,9 @@ static __inline__ cOmBase *cOmBase_childAt(cOmBase *b, int *frame, int idx)
 
 /* cOmBase_childAt for an index that may be out of range either way. Retail
  * builds the range test as a flag and masks it with 0xFF where it tests it,
- * as cGameObj_idInRange does. */
+ * as cGameObj_idInRange does. The flag is long because under SN a 64-bit flag
+ * keeps the store a plain move and puts the andi 0xFF at the test; an int flag
+ * costs 2 instructions. */
 static __inline__ cOmBase *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
 {
     int n;

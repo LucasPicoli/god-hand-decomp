@@ -160,6 +160,7 @@ void func_001162C0(void *a0) {
         }
         SetMotionStep(s1, s1->speedRate);
         rate = (s1->speedRate - 1.5f) * 0.1f;
+        /* the cVec at s1 + 0x580 */
         mag = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (float *)((char *)s1 + 0x580));
         if (mag < 0.09f) {
             if (rate < 0.0f) {
@@ -180,6 +181,7 @@ void func_001162C0(void *a0) {
             *(float *)((char *)s1 + 0x15C0) =
                 *(float *)((char *)s1 + 0x15C0) - s1->speedRate;
         }
+        /* the cVec at s1 + 0x580 */
         mag2 = capVu0MagnitudeSqXZ(*(void **)((char *)s1 + 0xF0), (float *)((char *)s1 + 0x580));
         if (mag2 < 0.25f) {
             if (*(float *)((char *)s1 + 0x15C0) <= 0.0f) {

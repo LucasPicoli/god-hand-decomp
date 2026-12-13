@@ -20,6 +20,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEm00 *self)
     char *s1 = &self->unk1590;
     float f20;
     int v0;
+    /* s1 is &self->unk1590, held as char * */
     f20 = capVu0MagnitudeSqXZ((float *)s1, *((void **)(((char *)self + 0xF0))));
     *((int *)(((char *)self + 0x15B0))) = (*((int *)(((char *)self + 0x15B0)))) & 0xFFFFFFFE;
     if ((D_007476B0 & 7) == ((*((unsigned char *)(((char *)self + 0x2FC)))) & 7)) {

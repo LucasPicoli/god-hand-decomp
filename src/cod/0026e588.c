@@ -31,6 +31,7 @@ int func_0026E588(void *a0) {
     {
         char *vec = (char *)s0 + 0x1660;
         char *r = Getplayer();
+        /* vec is s0 + 0x1660, held as char * */
         float mag = capVu0MagnitudeSqXZ((float *)vec, *(void **)(r + 0xF0));
         float sq = *(float *)((char *)s0 + 0x16C8);
         if (mag < sq * sq) return 0;
