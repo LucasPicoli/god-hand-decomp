@@ -9,6 +9,7 @@
 #include "godhand/cObj.h"
 #include "godhand/cMovie.h"
 #include "godhand/heapArena.h"
+#include "godhand/espSys.h"
 
 extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
@@ -29,7 +30,6 @@ extern void func_002B48C8(void);
 extern void func_002D34A8(char *rec);
 extern int func_002D3210(char *rec);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void func_002F5588(void *dst, void *self);
 extern void cNode_setTranslationFromWorld(void *self, void *v);
 extern void LinkObj_callLockOn(void *self);
 
@@ -284,7 +284,7 @@ again:
 }
 
 /* Aim at the lock-on target: read three vectors of the object (base, offset
- * from func_002F5588, field B0), add the offset and the third into one
+ * from LinkObj_halfSpan, field B0), add the offset and the third into one
  * point, pass the point to cNode_setTranslationFromWorld, run the lock-on call, then pass
  * the base vector to cNode_setTranslationFromWorld. */
 
@@ -309,7 +309,7 @@ void LockOn_aimAtTarget(void *self)
     AimFrame fr;
     cVec *sum;
     StoreVecFromFieldB0_2B6160(&fr.base, self);
-    func_002F5588(&fr.offset, self);
+    LinkObj_halfSpan(&fr.offset, self);
     StoreVecFromFieldB0_2B6160(&fr.third, self);
     sum = &fr.sum;
     VU0_LQC2(4, &fr.offset, 0);

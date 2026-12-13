@@ -81,6 +81,26 @@ static __inline__ cOmBase *cOmBase_childAt(cOmBase *b, int *frame, int idx)
     return 0;
 }
 
+/* cOmBase_childAt for an index that may be out of range either way. Retail
+ * builds the range test as a flag and masks it with 0xFF where it tests it,
+ * as cGameObj_idInRange does. */
+static __inline__ cOmBase *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
+{
+    int n;
+    long in = 0;
+
+    *frame = n = b->partNum;
+    if (idx >= 0) {
+        int below = idx < n;
+
+        in = below;
+    }
+    if (in & 0xFF) {
+        return b->children[idx];
+    }
+    return 0;
+}
+
 /* One group of consecutive parts of the model; objects keep a table of them. */
 typedef struct cOmPartGroup {
     unsigned char first;                /* 0x00 first part */
