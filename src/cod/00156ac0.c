@@ -1,23 +1,23 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float Tramp_001F7DF8_00101E28(void *a0);
-extern void func_001569A0(void *a0, void *a1, void *a2, void *a3);
 
 /* sn-2.95.3-136 matched TU. */
 
 
 
 
+#include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.func_00156AC0")))
-float func_00156AC0(void *a0, void *a1, void *a2) {
+float func_00156AC0(cVec *a0, cVec *a1, cVec *a2) {
     char buf[0x30] __attribute__((aligned(16)));
     float len;
     float dp;
     float *s;
 
-    func_001569A0(buf, a0, a1, a2);
+    func_001569A0((cVec *)buf, a0, a1, a2);
     s = (float *)(buf + 0x10);
     VU0_SQC2_VF0(buf, 0x20);
     len = Tramp_001F7DF8_00101E28(buf);

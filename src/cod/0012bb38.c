@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cEmManage.h"
 #include "godhand/BlackJack.h"
@@ -19,7 +20,6 @@ extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int fra
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 #include "godhand/objField.h"
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
-extern float LengthPositionToGivenLine(void *line, void *pos, void *dir, int *flag);
 
 /* Keep effect 4 running while the object is in mode 1, phase 6 (read as one 64-bit state word); kill it when it leaves that state. */
 #define FX_STATE_MASK    0xFFFF00000000L    /* mode (0x2F4) and phase (0x2F5) */
@@ -214,7 +214,7 @@ int Mtx_checkLineDistance(void *mtx, void *line, float k, float h)
         *(float *)(buf + 0x14) = y;
         *(float *)(buf + 0x18) = z;
     }
-    return LengthPositionToGivenLine(line, buf, v, 0) <= k;
+    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k;
 }
 
 /* Drop a probe line from half a unit above the point to 20 units below it; if it hits ground, return the hit height, else the point's own height. */

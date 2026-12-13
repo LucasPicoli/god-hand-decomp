@@ -4616,6 +4616,7 @@
 !include/godhand/gsPacket.h
 !include/godhand/libio.h
 !include/godhand/libpad.h
+!include/godhand/lineGeom.h
 !include/godhand/newlibStdio.h
 !include/godhand/newlibStddef.h
 !include/godhand/newlibStdlib.h

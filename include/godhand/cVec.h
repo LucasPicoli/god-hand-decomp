@@ -191,4 +191,13 @@
         VU0_SQC2_MEM(4, &(d), 0);                               \
     }
 
+/* *d = a x b, with w = 1. */
+static __inline__ void cVec_cross(cVec *d, cVec *a, cVec *b)
+{
+    d->x = a->y * b->z - a->z * b->y;
+    d->y = a->z * b->x - a->x * b->z;
+    d->z = a->x * b->y - a->y * b->x;
+    d->w = 1.0f;
+}
+
 #endif /* GODHAND_CVEC_H */

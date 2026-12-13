@@ -4,14 +4,11 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/objScroll.h"
+#include "godhand/lineGeom.h"
 
 /* As gfx/cModel.c defines it. No header declares it: main has 23 local declarations in
  * several shapes, so it stays local here as there. */
 extern cModelNode *cModel_getMeshPtr(cModel *self, int n);
-
-/* The half-float conversion, as 00156488.c defines it. No header declares it; nothing
- * else on main calls it. */
-extern float F16toF32(unsigned short half);
 
 /* The copy of D_003BD890 goes through an inline, as the cVec copy does in retail; three
  * assignments in place give 223 for 224 instructions. */

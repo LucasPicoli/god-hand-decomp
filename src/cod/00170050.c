@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
 #include "godhand/cOmHitVolume.h"
@@ -7,7 +8,6 @@
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
 extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
-extern float LengthPositionToGivenLine(void *line, void *pos, void *dir, int *flag);
 extern int D_00427CF0;
 extern int D_005CAE50;
 extern void func_0012EC58(void *a, int b);
@@ -49,7 +49,7 @@ int LengthFromLineAtTurnedOffset(void *line, void *mtx, void *offset, float k)
         *(float *)(buf + 0x14) = y;
         *zp = z;
     }
-    return LengthPositionToGivenLine(line, buf, v, 0) <= k;
+    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k;
 }
 
 /* An object that owns a slot (0x604), a damage give (0x608) and three effect handles from 0x60C. */

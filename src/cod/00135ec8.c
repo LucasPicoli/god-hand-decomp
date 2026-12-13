@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/lineGeom.h"
 #include "godhand/sceVu0.h"
 
 extern float sceVu0InnerProduct(void *a0, void *a1);
-extern float func_00156AC0(void *a0, void *a1, void *a2);
 
 
 
@@ -74,7 +74,7 @@ int func_00135EC8(void *a0, void *a1, void *a2, void *a3, void *a4) {
 
 
 __attribute__((section(".text.func_00156BE8")))
-void *func_00156BE8(void *a0, void *a1, void *a2, void *a3, void *a4) {
+cVec *func_00156BE8(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *a4) {
     char buf[0x40] __attribute__((aligned(16)));
     char *s2 = (char *)a3;
     char *p1;
@@ -84,7 +84,7 @@ void *func_00156BE8(void *a0, void *a1, void *a2, void *a3, void *a4) {
     float len;
 
     VU0_SQC2_VF0(buf, 0x0);
-    k = func_00156AC0(a1, a2, s2);
+    k = func_00156AC0(a1, a2, a3);
     p1 = buf + 0x10;
     VU0_SQC2_VF0(buf, 0x20);
     VU0_LQC2(4, a4, 0x0);
