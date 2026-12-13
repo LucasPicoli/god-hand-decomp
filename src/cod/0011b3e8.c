@@ -14,9 +14,9 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 #include "godhand/vu0.h"
-/* Phase machine of the enemy that turns toward the target of its link record: step 0 starts the
- * motion and sets the facing angle from the vector to the target, step 1 waits for the motion to
- * end. */
+/* Phase machine of the enemy that turns toward the object its give 1 last hit
+ * (the give's attacker): step 0 starts the motion and sets the facing angle from
+ * the vector to that object, step 1 waits for the motion to end. */
 __attribute__((section(".text.cEm00_stepFaceLinkTarget"))) void cEm00_stepFaceLinkTarget(cEm00 *self)
 {
     char buf[0x30] __attribute__((aligned(16)));
@@ -38,7 +38,8 @@ __attribute__((section(".text.cEm00_stepFaceLinkTarget"))) void cEm00_stepFaceLi
             CallWithAndClearField698_12AC28(self);
             func_0012B928(self);
             func_002A8578(self, s2v, s1v, 2, 15.0f, 0, 0);
-            p = self->unk678;
+            /* p walks give 1, its attacker (0x34) and the attacker's pos (0xF0) by offset */
+            p = (char *)self->give[1].give;
             if (p != 0) {
                 p = *(char **)(p + 0x34);
                 if (p != 0) {

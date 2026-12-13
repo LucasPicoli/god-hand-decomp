@@ -68,7 +68,7 @@ void func_00271518(cEm00 *self, cVec *pos)
         lift = EM_HIT_LIFT_HIGH;
         break;
     }
-    take = (cDamageTake *)self->unk698;
+    take = self->take;
     if (take != 0) {
         VU0_SQC2_VF0(&fr, 0x40);
         VU0_LQC2_SQC2_MEM(4, &fr.tmp, &take->unk20);
@@ -127,7 +127,7 @@ void func_00271518(cEm00 *self, cVec *pos)
         }
     }
     {
-        short kind = ((cDamageTake *)self->unk698)->kind;
+        short kind = self->take->kind;
 
         if (kind == TAKE_KIND_THROW_A || kind == TAKE_KIND_THROW_B) {
             cVec *at = HitPoint_child((cOmBase *)pl, PL_CHILD_HAND, (int *)&fr)->pos;

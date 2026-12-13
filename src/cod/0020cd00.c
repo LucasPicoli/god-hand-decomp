@@ -220,7 +220,7 @@ int func_0020CD00(cEm00 *self)
     if (move & 0x4) {
         return 0;
     }
-    switch (cDamageTake_getKind((cDamageTake *)self->unk698)) {
+    switch (cDamageTake_getKind(self->take)) {
     case 0x01: case 0x02: case 0x03: case 0x04:
     case 0x07: case 0x08: case 0x09:
     case 0x0C: case 0x0D: case 0x0E: case 0x0F:
@@ -229,7 +229,7 @@ int func_0020CD00(cEm00 *self)
     case 0x2B: case 0x2D:
         switch (self->emNo) {
         default:
-            if (!Em_rollCounter(self, cDamageTake_getKind((cDamageTake *)self->unk698))) {
+            if (!Em_rollCounter(self, cDamageTake_getKind(self->take))) {
                 return 0;
             }
             Em_restoreCounterVital(self);

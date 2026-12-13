@@ -26,6 +26,14 @@
 
 struct cOmWeapon;
 struct cDamageTake;
+struct cDamageGive;
+
+/* One of the enemy's five attack volumes: the give record and its collision
+ * index, -1 when none. */
+typedef struct cEm00Give {
+    struct cDamageGive *give;
+    int colIdx;
+} cEm00Give;
 
 #define EM_NO_WEAPON_HOLDER  0x211    /* emNo of the enemy that holds heldWeapon[] */
 #define EM_WEAPON_NUM        8
@@ -225,15 +233,10 @@ typedef struct cEm00 {
     char unk642[0x6];
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
     char unk649[0x27];
-    struct cDamageTake *damageTake;         /* 0x670 the take record the enemy's hits arrive in */
-    char unk674[0x4];
-    void *unk678;                           /* 0x678 link record of the enemy it works with, its 0x34 field is the target object */
-    char unk67C[0x18];
-    struct pl00 *catchPl;                   /* 0x694 the player this enemy has caught */
-    void *unk698;                           /* 0x698 link record, its 0x34 field is the enemy being watched */
-    char unk69C[4];
-    int unk6A0;                             /* 0x6A0 nonzero: func_0012A108 skips its burning-bomb check */
-    char unk6A4[0x10];
+    cEm00Give give[5];                      /* 0x670 the attack volumes, set up by func_002022D0 */
+    struct cDamageTake *take;               /* 0x698 the take record the enemy's hits arrive in */
+    int sphereId[5];                        /* 0x69C sphere ids, -1 once the take is released */
+    char unk6B0[0x4];
     struct cEm00 *foe;                      /* 0x6B4 the other enemy this one works with */
     char unk6B8[0x8];
     cVec walkGoal;                          /* 0x6C0 the point the enemy walks to (func_00245538 fills it from FindNodeByHit_2C2490) */
@@ -287,7 +290,7 @@ typedef struct cEm00 {
         float time;                         /* a timer, counted down by frames */
         float angle;                        /* a wobble phase in radians */
     } stepVar;                              /* 0x15B4 the current step's counter: an int in some steps, a float in others */
-    int unk15B8;                            /* 0x15B8 frames counted down in a step; func_001191A0 restarts it on each press */
+    int unk15B8;                            /* 0x15B8 */
     float unk15BC;                          /* 0x15BC countdown, restarts at a random 90 to 180 frames */
     float stepScale;                        /* 0x15C0 scale on stepVec x and z while a knockdown motion runs */
     int unk15C4;                            /* 0x15C4 handle of the item this enemy dropped, 0 while none */
@@ -467,6 +470,10 @@ static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int step
 }
 
 typedef char cEm00_size_check[(sizeof(cEm00) == 0x1870) ? 1 : -1];
+typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
+typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
+typedef char cEm00_chk_sphereId[((int)&((cEm00 *)0)->sphereId == 0x69C) ? 1 : -1];
+typedef char cEm00_chk_foe[((int)&((cEm00 *)0)->foe == 0x6B4) ? 1 : -1];
 
 /* Nonzero holds back the enemies' catch moves. */
 extern unsigned char D_005CB010;

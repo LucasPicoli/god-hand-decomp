@@ -77,7 +77,7 @@ void func_00253DE8(cEm00 *self)
             }
         }
         self->unk1710 = 0;
-        hit = self->unk698;
+        hit = self->take;
         if (hit != 0 && hit->attacker != 0) {
             cGameObj_SetTgtTurn((cGameObj *)self, ((cGameObj *)hit->attacker)->pos, 3.1415927f);
         }
