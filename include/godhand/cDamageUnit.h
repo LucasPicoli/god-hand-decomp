@@ -269,6 +269,13 @@ void func_001FD988(cDamageUnit *self, int kind);
 /* Turns every node of the unit on or off. */
 void cDamageUnit_SetDamageCollActive(cDamageUnit *self, int active);
 
+/* Moves the hit volume of every node of the unit by offset. */
+void cDamageUnit_SetDamageCollOffset(cDamageUnit *self, const cVec *offset);
+
+/* Calls the method at offset 0x38 of the table at 0x100 of every node's shape
+ * with arg (001fd530.c); cEm00_armAttackGive passes the volume's scale. */
+void ForwardEventToList_1FD820(void *self, void *arg);
+
 /* Sets the radius of collision node id. */
 void cDamageUnit_SetDamageCollRadius(cDamageUnit *self, int id, float radius);
 

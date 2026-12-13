@@ -457,6 +457,9 @@ void EmThrower_throwHeld(cEm00 *self, int no, int keepTime);
 #define THROW_SIDE         0.02f        /* random scale, x and z */
 #define THROW_UP_RAND      0.01f        /* random scale, y */
 
+/* Arms give 4 for attack kind 0 to 4 (00262750.c). */
+void cEm00_armAttackGive(cEm00 *self, unsigned int kind);
+
 /* Lets go of held object no and throws it forward, faster the farther away the player is. */
 void func_0026A838(cEm00 *self, int no);
 

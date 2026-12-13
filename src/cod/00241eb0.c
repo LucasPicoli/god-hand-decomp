@@ -8,7 +8,6 @@
 
 extern unsigned char D_005864F0[];
 
-extern void func_00262750(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
@@ -25,8 +24,8 @@ extern void SetField_2F6_1C2308(void *a0);
 #define FRAME ((char *)va - 0x30)
 
 /* Phase machine on the step byte, 10 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
- * func_002A8578, func_00262750, moveMotion, cObjBase_addNullSpeed_Rotation, cObjBase_addNullSpeed
- * and 8 more. */
+ * func_002A8578, cEm00_armAttackGive, moveMotion, cObjBase_addNullSpeed_Rotation,
+ * cObjBase_addNullSpeed and 8 more. */
 __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
 {
     float va[4], vb[4], vc[4];
@@ -58,7 +57,8 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             /* fallthrough */
         case 1:
             *(int *)(s3 + 0x16D0) |= 0x1000;
-            func_00262750(s3, 2);
+            /* s3 is self, kept as a char * */
+            cEm00_armAttackGive((cEm00 *)s3, 2);
             *(int *)(s3 + 0x16D0) |= 0x10000;
             *(int *)(s3 + 0x16D0) |= 0x20000;
             if (moveMotion(s3) != 0) {

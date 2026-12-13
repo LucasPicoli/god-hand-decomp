@@ -7,7 +7,6 @@
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_00262750(void *a0, int a1);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 extern void SetField_2F6_1C2308(void *a0);
 extern void cOmBase_dieCommon(void *a0);
@@ -108,7 +107,7 @@ __attribute__((section(".text.func_002258C0"))) void func_002258C0(cEm00 *self)
             moveMotion(self);
             cObjBase_addNullSpeed_Rotation(self, 1.0f);
             cObjBase_addNullSpeed(self, 1.0f);
-            func_00262750(self, 3);
+            cEm00_armAttackGive(self, 3);
             func_00260B30(self);
             break;
         }
@@ -169,7 +168,7 @@ __attribute__((section(".text.func_002258C0"))) void func_002258C0(cEm00 *self)
                     cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(s3 + 0xF0), dt * 0.19634955f);
                 }
             }
-            func_00262750(self, 3);
+            cEm00_armAttackGive(self, 3);
             if (moveMotion(self) != 0) {
                 *(char *)((char *)self + 0x2F4) = 0;
                 self->phase = 0x6C;

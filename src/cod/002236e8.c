@@ -12,7 +12,6 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
 extern int func_00275888(void *a0, float f);
-extern void func_00262750(void *a0, int a1);
 extern void func_00274FE8(void *a0);
 extern unsigned char D_005864F0[];
 #include "godhand/vu0.h"
@@ -251,7 +250,8 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
                     }
                 }
             }
-            func_00262750(s1, 1);
+            /* s1 is self, kept as a char * */
+            cEm00_armAttackGive((cEm00 *)s1, 1);
             break;
         case 4:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;

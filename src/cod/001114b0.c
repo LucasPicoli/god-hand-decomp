@@ -11,7 +11,6 @@ extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_00262750(void *a0, int a1);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
@@ -79,7 +78,8 @@ void func_002256C8(void *a0)
     }
     func_00260B30(a0);
     if (s1->seqFlags & 1) {
-        func_00262750(s1, 0);
+        /* s1 is the enemy, typed cGameObj here */
+        cEm00_armAttackGive((cEm00 *)s1, 0);
     }
     if (s1->seqFlags & 3) {
         *(int *)((char *)s1 + 0x5FC) = 1;

@@ -19,7 +19,6 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-extern void func_00262750(void *a0, int a1);
 
 /* Fields cEm00.h does not name yet. Offsets are from the record start. */
 #define EM_AT(T, self, off) (*(T *)((char *)(self) + (off)))
@@ -474,7 +473,7 @@ void func_00252070(void *a0)
             SetEffectPos(0, 0x10, 0, &hitPos, 1.0f, -1);
         }
         self->hitFlash = 3.0f;
-        func_00262750(self, 1);
+        cEm00_armAttackGive(self, 1);
         break;
     case 2:
         self->timer = 30.0f;

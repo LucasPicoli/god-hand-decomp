@@ -4,7 +4,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_00262750(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
@@ -26,7 +25,7 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* Phase machine on the step byte, 53 case labels. Calls VU0_SQC2_VF0,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, cCollisionSolidManage_SetPriority, func_002A8578,
- * func_00262750, VU0_LQC2 and 9 more. */
+ * cEm00_armAttackGive, VU0_LQC2 and 9 more. */
 __attribute__((section(".text.func_0025ADC0"))) void func_0025ADC0(cEm00 *self)
 {
     float va[4], vb[4], vc[4], vd[4];
@@ -135,7 +134,8 @@ __attribute__((section(".text.func_0025ADC0"))) void func_0025ADC0(cEm00 *self)
 
             *(float *)(s1 + 0x54C) = 3.0f;
             *(int *)(s1 + 0x16D0) |= 0x1000;
-            func_00262750(s1, 4);
+            /* s1 is self, kept as a char * */
+            cEm00_armAttackGive((cEm00 *)s1, 4);
             f = *(int *)(s1 + 0x16D0);
             f |= 0x10000;
             f |= 0x20000;

@@ -13,7 +13,6 @@ extern int D_0071B840[];
 extern int D_0071B8C0[];
 extern unsigned char D_0061B7C0[];
 extern void func_002FEB80(char *p, int a0, int a1);
-extern void func_00262750(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
@@ -192,7 +191,7 @@ void cEm00_stepDropToFloor(cEm00 *self)
         /* fallthrough */
     case 1:
         self->emFlags |= 0x1000;
-        func_00262750(self, 2);
+        cEm00_armAttackGive(self, 2);
         self->emFlags |= 0x10000;
         self->emFlags |= 0x20000;
         if (moveMotion(self) != 0) {

@@ -29,7 +29,6 @@ extern void func_0010A438(void *a0);
 extern void cSnd_SeStop(void *a0, int a1);
 extern char D_005864F0[];
 extern void func_00274FE8(void *a0);
-extern void func_00262750(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -390,5 +389,5 @@ void func_0025C5D8(void *a0)
         break;
     }
     if ((s0->seqFlags & 1) != 0)
-        func_00262750(s0, 0);
+        cEm00_armAttackGive(s0, 0);
 }

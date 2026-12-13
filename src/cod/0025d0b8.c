@@ -9,7 +9,6 @@ extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0
 extern int cEm00_startHitUnitAim(cEm00 *self);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void func_00262750(void *a0, int a1);
 extern unsigned int func_00271EB0(cEm00 *self);
 extern int func_002740D8(char *a0);
 extern void func_00274FE8(void *a0);
@@ -89,7 +88,7 @@ void func_0025D0B8(cEm00 *self)
         cObjBase_addNullSpeed_Rotation((struct cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((struct cObjBase *)self, 1.0f);
         self->hitFlash = 15.0f;
-        func_00262750(self, 0);
+        cEm00_armAttackGive(self, 0);
         func_00271EB0(self);
         break;
     case 2:
@@ -149,7 +148,7 @@ void func_0025D0B8(cEm00 *self)
         cObjBase_addNullSpeed((struct cObjBase *)self, 1.0f);
         if (self->stepArg == 0) {
             self->hitFlash = 15.0f;
-            func_00262750(self, 0);
+            cEm00_armAttackGive(self, 0);
         }
         hit = func_00271EB0(self);
         if (hit != 0) {
