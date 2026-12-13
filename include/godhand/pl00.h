@@ -63,6 +63,9 @@ typedef struct pl00 {
     char unk6AC[0x1588 - 0x6AC];
     float unk1588;                      /* 0x1588 */
     char unk158C[0x15B0 - 0x158C];
+    /* func_001191A0, the struggle while caught, uses the next three: unk15B0 counts frames since
+     * the last press, stepCount is the pace (0 to 4), and unk15B8 counts frames until the pace
+     * drops one level (10 after a press, then 5 per drop). */
     int unk15B0;                        /* 0x15B0 pl00_stepCountedAttack: 1 once a unit is near, 2 once the hit is counted */
     int stepCount;                      /* 0x15B4 frames left of the current step's count */
     int unk15B8;                        /* 0x15B8 */

@@ -7982,7 +7982,6 @@
     {
       "path": "src/cod/00262750.c",
       "compiler": "sn-2.95.3-136",
-      "as": "sn",
       "extern_jtbl": [
         "D_004440E0"
       ]

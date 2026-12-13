@@ -14,8 +14,8 @@
  * mode 1 (hurt) otherwise, at step 0 and phase 1 when seqFlags GAMEOBJ_MOTION_LOOP (0x2) is set
  * (for mode 1 also EMA2_F_SELF_HIT), else phase 0. Retail reads the attacker's actorId for the
  * 8-frame test without a null test (0x285DFC), so a hit with no attacker reads through a null
- * pointer there. self is a cEma2: its method table is D_00448CA0, which cEma2's constructor stores
- * (0x284A48). */
+ * pointer there. self is a cEma2: func_002856C0, slot 0x448CF4 of cEma2's table D_00448CA0 (stored
+ * by the constructor at 0x284A48), calls it at 0x285710 with its own self. */
 __attribute__((section(".text.func_00285C58")))
 void func_00285C58(cEma2 *self)
 {
