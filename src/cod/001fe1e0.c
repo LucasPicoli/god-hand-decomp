@@ -3,6 +3,7 @@
 #include "godhand/FileLoadRec.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/espSys.h"
 
 __attribute__((section(".text.func_001FE1E0")))
 cDamageGive *func_001FE1E0(cDamageManage *self) {
@@ -138,16 +139,16 @@ cSndMemBlk *cSndMemHeap_FindUnusedBlk(cSndMemHeap *heap) {
 }
 
 __attribute__((section(".text.func_00306F88")))
-char *func_00306F88(char *base) {
-    char *p = base;
-    char *end = base + 0x300;
+espMemNode *func_00306F88(espMemPool *self) {
+    espMemNode *p = self->nodes;
+    espMemNode *end = self->nodes + ESP_MEM_NODE_NUM;
 
     for (;;) {
-        if (*(unsigned char *)(p + 0x8) == 0) {
-            *(unsigned char *)(p + 0x8) = 1;
+        if (p->used == 0) {
+            p->used = 1;
             return p;
         }
-        p += 0x18;
+        p++;
         if (!(p < end)) {
             return 0;
         }

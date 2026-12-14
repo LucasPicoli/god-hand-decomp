@@ -1,5 +1,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/espSys.h"
 typedef struct EspSys {
     char pad000[0x41C];
     unsigned char active;
@@ -15,7 +16,6 @@ extern void espSys_effDataRegist(EspSys *self, int id, void *data);
 extern void *SearchData(void *name, void *table, int which);
 extern void func_00305C10(EspSys *self, void *data);
 extern void func_00305C18(EspSys *self, void *data);
-extern void func_00306D18(void *p);
 
 __attribute__((section(".text.func_00305A68")))
 void func_00305A68(EspSys *self)
@@ -43,5 +43,7 @@ void func_00305A68(EspSys *self)
     if (p != 0) {
         func_00305C18(self, p);
     }
-    func_00306D18(D_00743250);
+    /* (espMemPool *): D_00743250 is still globals.h's char[] (00156488.c reads
+     * it by offset, and 002fb0e8.c passes it to func_00306E38 as char *) */
+    func_00306D18((espMemPool *)D_00743250);
 }
