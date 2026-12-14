@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/mwsfHn.h"
 
 extern void func_0032E770(void *a0);
-extern void MWSFTAG_UpdateTagInf(void *a0);
 extern void Forward33B658_3389F8(void);
 extern void func_00338FD8(int a0, int a1, int a2, int a3);
 extern void Forward33B670_338A10(void);
@@ -34,7 +34,8 @@ __attribute__((section(".text.mwsffrm_CheckAinf")))
 void mwsffrm_CheckAinf(int *a0, int *a1)
 {
     if (a0[0x64] < a1[0xC]) {
-        MWSFTAG_UpdateTagInf(a0);
+        /* a0 is the play handle, read as words here */
+        MWSFTAG_UpdateTagInf((MwsfHn *)a0);
     }
     a0[0x64] = a1[0xC];
 }

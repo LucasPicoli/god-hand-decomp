@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/mwsfHn.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
@@ -16,7 +17,6 @@ extern void SFTIM_GetTimeOneFrmVideo(void *, int *, int *);
 extern void sftim_AddHnVbIn(void *, int, int);
 extern void sftim_AddExtClock(void *, int, int);
 extern int Obj0000_Set_D_003EE2BC_358A28(int a0);
-extern int MWSFSVM_Error(char *msg);
 extern int MWSTM_IsFsStatErr(void *a0);
 extern int Obj35C0_GetIndexed_1F30_C338(void *a, int b);
 extern void Obj35C0_SetIndexed_1F30_C320(void *a, int b, int c);
@@ -180,50 +180,46 @@ void func_00335A40(void) {
     } while (s1 >= 0);
 }
 
+/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+ * otherwise SFD's answer to taking tagSj as user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_SetAinfSj")))
-int MWSFTAG_SetAinfSj(int a0) {
-    int s0;
-    int v1;
-    int v0;
+int MWSFTAG_SetAinfSj(MwsfHn *mw) {
+    SjObj *sj;
+    int rc;
+    int ret;
 
-    s0 = a0;
-    v0 = func_003472D8(a0);
-    if (v0 == 1) {
+    if (func_003472D8(mw) == 1) {
         return 0;
     }
-    v1 = *(int *)((char *)s0 + 0x17C);
-    if (v1 == 0) {
+    sj = mw->tagSj;
+    if (sj == 0) {
         return 0;
     }
-    v0 = SFD_SetUsrSj(*(int *)((char *)s0 + 0x3C), 2, v1, 0);
-    v1 = -1;
-    if (v0 == 0) {
-        v1 = 0;
+    rc = SFD_SetUsrSj(mw->sfd, 2, sj, 0);
+    ret = -1;
+    if (rc == 0) {
+        ret = 0;
     }
-    return v1;
+    return ret;
 }
 
+/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+ * otherwise SFD's answer to clearing user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_ClearUsrSj")))
-int MWSFTAG_ClearUsrSj(int a0) {
-    int s0;
-    int v1;
-    int v0;
+int MWSFTAG_ClearUsrSj(MwsfHn *mw) {
+    int ret;
 
-    s0 = a0;
-    v0 = func_003472D8(a0);
-    if (v0 == 1) {
+    if (func_003472D8(mw) == 1) {
         return 0;
     }
-    v1 = *(int *)((char *)s0 + 0x17C);
-    if (v1 == 0) {
+    if (mw->tagSj == 0) {
         return 0;
     }
-    v0 = SFD_SetUsrSj(*(int *)((char *)s0 + 0x3C), 2, 0, 0);
-    v1 = -1;
-    if (v0 == 0) {
-        v1 = 0;
+    ret = -1;
+    if (SFD_SetUsrSj(mw->sfd, 2, 0, 0) == 0) {
+        ret = 0;
     }
-    return v1;
+    return ret;
 }
 
 __attribute__((section(".text.SFTIM_Pause")))

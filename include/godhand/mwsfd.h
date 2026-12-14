@@ -32,6 +32,21 @@ struct MwsfSubObj {
     MwsfSubVtbl *vt;
 };
 
+/* Most buffers func_00344568 records on one handle. */
+#define MWSFD_BUF_NUM   0x20
+
+/* The creation parameters func_00343340 builds a handle from. */
+typedef struct MwsfdCrePrm {
+    int ftype;                  /* 0x00 file type: 1, 2 or 3 */
+    int unk04;                  /* 0x04 */
+    int w;                      /* 0x08 frame width */
+    int h;                      /* 0x0C frame height */
+    int nfrm;                   /* 0x10 frame buffers */
+    int unk14[4];               /* 0x14 */
+    int fmt;                    /* 0x24 buffer format, as mwsfcre_ConvBufFmtFromMwsfd takes it */
+} MwsfdCrePrm;
+typedef char MwsfdCrePrm_chk_fmt[((int)&((MwsfdCrePrm *)0)->fmt == 0x24) ? 1 : -1];
+
 /* One of the handle's two stream slots (0x20 bytes). */
 typedef struct MwsfdSlot {
     int flag;                   /* 0x00 1 = open */
@@ -67,15 +82,25 @@ typedef struct MwsfdHn {
     void *unkA8;                /* 0x0A8 */
     char unkAC[0xB8 - 0xAC];
     int fileType;               /* 0x0B8 */
-    char unkBC[0x1C0 - 0xBC];
+    char unkBC[0x1A4 - 0xBC];
+    char *fname;                /* 0x1A4 the file-name buffer (MWSFPLY_RecordFname) */
+    int fnameSize;              /* 0x1A8 longest name it holds */
+    char unk1AC[0x1C0 - 0x1AC];
     MwsfSubObj *sub1C0;         /* 0x1C0 */
-    char unk1C4[0x1E0 - 0x1C4];
+    void *stmBuf;               /* 0x1C4 stream buffer */
+    int stmBufSize;             /* 0x1C8 stream buffer size less stmExtra */
+    int stmExtra;               /* 0x1CC SjRbf.extra of the ring buffer: 0x800 or D_003EC7CC */
+    char unk1D0[0x1E0 - 0x1D0];
     MwsfSubObj *sub1E0;         /* 0x1E0 */
-    char unk1E4[0x284 - 0x1E4];
+    char unk1E4[0x1EC - 0x1E4];
+    int pool;                   /* 0x1EC nonzero: func_00344568 takes buffers from the own pool */
+    char unk1F0[0x200 - 0x1F0];
+    int nbuf;                   /* 0x200 buffers func_00344568 has handed out */
+    void *buf[MWSFD_BUF_NUM];   /* 0x204 */
     MwsfdSlot slot[2];          /* 0x284 */
     char unk2C4[0x2CC - 0x2C4];
     int unk2CC;                 /* 0x2CC */
-    void *unk2D0;               /* 0x2D0 */
+    void *kg;                   /* 0x2D0 the MWSKG_Create handle */
     int latch;                  /* 0x2D4 status, set once */
     char unk2D8[4];
     int unk2DC;                 /* 0x2DC */
@@ -86,6 +111,21 @@ typedef struct MwsfdHn {
     int unk2FC;                 /* 0x2FC */
     int unk300;                 /* 0x300 */
 } MwsfdHn;
+
+/* Offsets of the fields named here and of the first field after each named range. */
+typedef char MwsfdHn_chk_fname[((int)&((MwsfdHn *)0)->fname == 0x1A4) ? 1 : -1];
+typedef char MwsfdHn_chk_fnameSize[((int)&((MwsfdHn *)0)->fnameSize == 0x1A8) ? 1 : -1];
+typedef char MwsfdHn_chk_sub1C0[((int)&((MwsfdHn *)0)->sub1C0 == 0x1C0) ? 1 : -1];
+typedef char MwsfdHn_chk_stmBuf[((int)&((MwsfdHn *)0)->stmBuf == 0x1C4) ? 1 : -1];
+typedef char MwsfdHn_chk_stmBufSize[((int)&((MwsfdHn *)0)->stmBufSize == 0x1C8) ? 1 : -1];
+typedef char MwsfdHn_chk_stmExtra[((int)&((MwsfdHn *)0)->stmExtra == 0x1CC) ? 1 : -1];
+typedef char MwsfdHn_chk_sub1E0[((int)&((MwsfdHn *)0)->sub1E0 == 0x1E0) ? 1 : -1];
+typedef char MwsfdHn_chk_pool[((int)&((MwsfdHn *)0)->pool == 0x1EC) ? 1 : -1];
+typedef char MwsfdHn_chk_nbuf[((int)&((MwsfdHn *)0)->nbuf == 0x200) ? 1 : -1];
+typedef char MwsfdHn_chk_buf[((int)&((MwsfdHn *)0)->buf == 0x204) ? 1 : -1];
+typedef char MwsfdHn_chk_slot[((int)&((MwsfdHn *)0)->slot == 0x284) ? 1 : -1];
+typedef char MwsfdHn_chk_kg[((int)&((MwsfdHn *)0)->kg == 0x2D0) ? 1 : -1];
+typedef char MwsfdHn_size_check[(sizeof(MwsfdHn) == 0x304) ? 1 : -1];
 
 typedef enum { MWSFSFX_VAL_0 } MwsfsfxVal;
 
@@ -182,5 +222,15 @@ extern int SFBUF_GetPrepFlg(SfdHn *hn, int ch);
 extern void SFBUF_SetPrepFlg(SfdHn *hn, int ch, int arg);
 extern SfdBufInf *sfmps_GetSupSj(SfdHn *hn);
 extern int SFBUF_GetWTot(SfdHn *hn, int arg);
+
+/* The buffer format for an MWSFD format: 0 and 2 give 2, 1 gives 1, 3 gives 3; any
+ * other is an error and gives 3. */
+extern int mwsfcre_ConvBufFmtFromMwsfd(int fmt);
+/* Allocate size bytes for hn, from its own pool when hn->pool is set, and
+ * record the buffer; 0 when MWSFD_BUF_NUM are out or size is negative. */
+extern void *func_00344568(MwsfdHn *hn, int size);
+/* Fill tab with prm->nfrm frame buffers, from D_00758A38 when D_003EC7D0 is set
+ * or func_00344568 otherwise; -1 when one is missing or too small. */
+extern int mwsfcre_MallocTab(MwsfdHn *hn, MwsfdCrePrm *prm, void **tab);
 
 #endif
