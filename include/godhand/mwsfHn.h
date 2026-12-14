@@ -74,9 +74,9 @@ extern void mwPlyStartFnameRangeLp(MwsfHn *mw, int a1, int a2, int a3);
 extern void CheckReleasLpTiming(MwsfHn *mw);
 extern void MWSST_SetLnkSw(void *sub, int on);
 extern int Obj0000_Call_0035A128_Field_3C(MwsfHn *mw, int id, int *out);
-/* Record the AINF tag of mw->tagSj in mw->ainf, copied to mw->usr when it has
- * a buffer (then tagSj is drained and reset), else in place (then the user SJ
- * is cleared). */
+/* Record the AINF tag of mw->tagSj in mw->ainf: set and empty when tagSj has
+ * no data or no tag; else copied to mw->usr when it has a buffer (then tagSj is
+ * drained and reset), or in place (then the user SJ is cleared). */
 extern void mwsftag_GetAinfFromSj(MwsfHn *mw);
 /* Hand mw's SFD handle tagSj as user SJ 2; 0, or -1 when SFD refuses. */
 extern int MWSFTAG_SetAinfSj(MwsfHn *mw);
