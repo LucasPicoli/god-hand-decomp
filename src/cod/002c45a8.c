@@ -30,8 +30,8 @@ typedef cVec *(*PosFn)(void *);
 static __inline__ cVec *objPos(cGameObj *o) { return CVCALL_FN(o, 16, PosFn)(CVCALL_THIS(o, 16)); }
 static __inline__ cVec *objRot(cGameObj *o) { return CVCALL_FN(o, 17, PosFn)(CVCALL_THIS(o, 17)); }
 
-__attribute__((section(".text.func_002C45A8")))
-void func_002C45A8(RoomJumpTarget *self, unsigned short no, cVec *pos, float angle)
+__attribute__((section(".text.cScenario_beginExtraGame")))
+void cScenario_beginExtraGame(RoomJumpTarget *self, unsigned short no, cVec *pos, float angle)
 {
     float v[4];
     GameWork *g;

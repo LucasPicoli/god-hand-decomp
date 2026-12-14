@@ -25,8 +25,8 @@ extern int D_00569B70;
  * away from or toward the player, moves along it while the 0x600 timer runs,
  * then halves it, sets the timer by game level and moves along it again.
  * Raw offsets: the cEm00 header has no names for most of these fields yet. */
-__attribute__((section(".text.func_00248738")))
-void func_00248738(void *a0)
+__attribute__((section(".text.cEm00_stepPush")))
+void cEm00_stepPush(void *a0)
 {
     char buf[0x70] __attribute__((aligned(16)));
     char *s0 = (char *)a0;

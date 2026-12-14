@@ -29,8 +29,8 @@ extern void func_00274FE8(void *a0);
  * plays it with a sound, then waits for the motion or the 0x600 timer and
  * moves to the down or the up step. Raw offsets as in the sibling
  * func_00258D80 (src/cod/00258d80.c). */
-__attribute__((section(".text.func_00259548")))
-void func_00259548(char *s1)
+__attribute__((section(".text.cEm00_stepDownRecover")))
+void cEm00_stepDownRecover(char *s1)
 {
     int b;
     int s2, s3, s4;

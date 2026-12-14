@@ -21,7 +21,7 @@ extern void cFILTER_gif_tag_start(char *ctx, int a1, long a2);
 extern void cFILTER_gif_tag_end(char *ctx);
 extern void GifPacket_closeAndQueue(char *ctx);
 extern void func_00299DE0(char *ctx);
-extern void func_0029F7D8(char *ctx);
+extern void cFILTER_drawOverlayStrips(char *ctx);
 extern void func_0029AC10(char *ctx);
 extern void func_0029BAB8(char *ctx);
 extern void cFILTER_remapChannels(char *ctx);
@@ -72,7 +72,7 @@ void classCFILTER_TAG_Filter_main(char *ctx)
             func_00299DE0(ctx);
         }
     }
-    if (FILTER_PASSES(ctx) & 0x100) func_0029F7D8(ctx);
+    if (FILTER_PASSES(ctx) & 0x100) cFILTER_drawOverlayStrips(ctx);
     if (FILTER_PASSES(ctx) & 0x2) func_0029AC10(ctx);
     if (FILTER_PASSES(ctx) & 0x20) func_0029BAB8(ctx);
     if ((FILTER_PASSES(ctx) & 0x1040) == 0x40) cFILTER_remapChannels(ctx);

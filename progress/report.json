@@ -349024,7 +349024,7 @@
         {
           "name": ".rodata",
           "size": "284288",
-          "fuzzy_match_percent": 1.8757485,
+          "fuzzy_match_percent": 99.92622,
           "metadata": {}
         },
         {
@@ -353427,14 +353427,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00100530",
+          "name": ".text.cGameObj_followTarget",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00100530",
+          "name": "cGameObj_followTarget",
           "size": "828",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -428107,7 +428107,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_001D8B98",
+          "name": ".text.Poker_updateHold",
           "size": "2360",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -428115,7 +428115,7 @@
       ],
       "functions": [
         {
-          "name": "func_001D8B98",
+          "name": "Poker_updateHold",
           "size": "2360",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -444157,14 +444157,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0020DA18",
+          "name": ".text.cEm00_rollCounterOnHit",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_0020DA18",
+          "name": "cEm00_rollCounterOnHit",
           "size": "724",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -449844,14 +449844,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00242B68",
+          "name": ".text.cEm00_stepPickAction",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00242B68",
+          "name": "cEm00_stepPickAction",
           "size": "2208",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -450912,14 +450912,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00248738",
+          "name": ".text.cEm00_stepPush",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00248738",
+          "name": "cEm00_stepPush",
           "size": "1480",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -452462,14 +452462,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00259548",
+          "name": ".text.cEm00_stepDownRecover",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00259548",
+          "name": "cEm00_stepDownRecover",
           "size": "1340",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -462706,25 +462706,25 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00283688",
+          "name": ".text.cEffEmitter_spawnEffect",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00283688",
-          "size": "736",
+          "name": "cEffEmitter_spawnEffect",
+          "size": "820",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         },
         {
-          "name": "func_002EFD20",
-          "size": "820",
+          "name": "cEmLinked_followLink",
+          "size": "736",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "736"
+          "address": "824"
         }
       ],
       "metadata": {
@@ -469738,7 +469738,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_0029F7D8",
+          "name": ".text.cFILTER_drawOverlayStrips",
           "size": "760",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -469746,7 +469746,7 @@
       ],
       "functions": [
         {
-          "name": "func_0029F7D8",
+          "name": "cFILTER_drawOverlayStrips",
           "size": "760",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -484621,14 +484621,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_002C45A8",
+          "name": ".text.cScenario_beginExtraGame",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_002C45A8",
+          "name": "cScenario_beginExtraGame",
           "size": "704",
           "fuzzy_match_percent": 100.0,
           "metadata": {},

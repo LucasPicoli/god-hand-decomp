@@ -83,8 +83,8 @@ static __inline__ void Poker_unmarkAll(Poker *self)
 
 /* The hold step of the draw: the player moves the cursor over the hand with
  * left and right, toggles a card's hold flag, and confirms or backs out. */
-__attribute__((section(".text.func_001D8B98")))
-void func_001D8B98(Poker *self)
+__attribute__((section(".text.Poker_updateHold")))
+void Poker_updateHold(Poker *self)
 {
     int i;
     int k;

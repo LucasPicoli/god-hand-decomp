@@ -26,8 +26,8 @@ extern char D_00747A2C[];               /* the game state block (cSaveLoadGlobal
  * chance and the hits taken in a row decides. A counter restores the counter
  * vital (capped at hpMax), flashes, resets the hit count and starts the
  * counter phase. Returns 1 on a counter. */
-__attribute__((section(".text.func_0020DA18")))
-int func_0020DA18(cEm00 *self)
+__attribute__((section(".text.cEm00_rollCounterOnHit")))
+int cEm00_rollCounterOnHit(cEm00 *self)
 {
     struct cGameObj *player;
     int ok;

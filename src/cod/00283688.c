@@ -62,8 +62,8 @@ static __inline__ cParts *partAt(cOmBase *b, int *frame, int idx)
  * by the offset between its first part and the link's part, or copies the
  * link's position, rotation, alpha and draw flags; then it rebuilds the parts
  * and runs the push step. */
-__attribute__((section(".text.func_00283688")))
-void func_00283688(cEmLinked *self)
+__attribute__((section(".text.cEmLinked_followLink")))
+void cEmLinked_followLink(cEmLinked *self)
 {
     struct {
         float d[4];
@@ -199,8 +199,8 @@ extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
 
 /* Every period-th tick, start the emitter's effect at its position, its screen
  * position or the floor below it, then run the object's per-tick update. */
-__attribute__((section(".text.func_002EFD20")))
-void func_002EFD20(cEffEmitter *self)
+__attribute__((section(".text.cEffEmitter_spawnEffect")))
+void cEffEmitter_spawnEffect(cEffEmitter *self)
 {
     Frame f;
     cEffectParam *e;

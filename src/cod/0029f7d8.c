@@ -23,8 +23,8 @@ extern int D_003C11C0;                  /* log2 of the overlay texture height, T
 /* Filter pass: draw the overlay texture over the work buffer as a full-screen
  * sprite, one 32-pixel column at a time, alpha-blended with the context's
  * alpha byte at 0x140D8. */
-__attribute__((section(".text.func_0029F7D8")))
-void func_0029F7D8(char *ctx)
+__attribute__((section(".text.cFILTER_drawOverlayStrips")))
+void cFILTER_drawOverlayStrips(char *ctx)
 {
     int col;
     unsigned int fbp;

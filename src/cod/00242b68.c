@@ -32,8 +32,8 @@ extern float Adjust_theta(float f12);
  * pushes along 0x590 while the 0x600 timer runs, and on low hp (0x172C)
  * goes to phase 0x83. Raw offsets: most of these fields have no name in
  * cEm00.h yet. */
-__attribute__((section(".text.func_00242B68")))
-void func_00242B68(void *arg0)
+__attribute__((section(".text.cEm00_stepPickAction")))
+void cEm00_stepPickAction(void *arg0)
 {
     char buf[0x30] __attribute__((aligned(16)));
     char *s1 = (char *)arg0;

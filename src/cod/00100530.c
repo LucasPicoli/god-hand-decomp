@@ -2,7 +2,7 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00100530 - per-frame parent/attach fix-up for a cModel-ish object.
+/* cGameObj_followTarget - per-frame parent/attach fix-up for a cModel-ish object.
  * Byte-matched with sn-2.95.3-136 (project c_flags, -f=-freorder-blocks on). */
 
 extern int D_00747A78;
@@ -13,8 +13,8 @@ extern void *Getplayer(void);
 
 #include "godhand/vu0.h"
 
-__attribute__((section(".text.func_00100530")))
-void func_00100530(void *a0)
+__attribute__((section(".text.cGameObj_followTarget")))
+void cGameObj_followTarget(void *a0)
 {
     unsigned char frame[0x40] __attribute__((aligned(16)));
     char *s0 = (char *)a0;

@@ -15,7 +15,7 @@ extern char *D_003C23A4;
 
 extern int cSnd_SeFadeOut(void *a0, int a1, short a2);
 extern void cTaskWork_exit(cTaskWork *task);
-extern void func_002C45A8(cScenario *self, int no, cVec *pos, float arg);
+extern void cScenario_beginExtraGame(cScenario *self, int no, cVec *pos, float arg);
 
 __attribute__((section(".text.func_0028E858")))
 void func_0028E858(cGameObj *self)
@@ -39,7 +39,7 @@ void func_0028E858(cGameObj *self)
         v.z = 0.0f;
         v.w = 1.0f;
         /* the heading is passed as an int */
-        func_002C45A8(D_003C2F84, 0x43, &v, (int)v.z);
+        cScenario_beginExtraGame(D_003C2F84, 0x43, &v, (int)v.z);
     } else {
         cScenario__endSoftEvent(D_003C2F84);
     }
