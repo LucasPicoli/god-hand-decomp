@@ -70,7 +70,8 @@ extern Sint8 D_003D849C;
 int Obj0000_PostInc_D_003D04CC_3284A0(void);
 
 /* Set stm up to read size bytes of fd from sector ofst into sj, inside the CRI
- * lock pair. */
+ * lock pair: stat 1, nsct and nsct2 the size in sectors rounded up, cursct 0,
+ * the three fill levels from sj only when sj is set, then used = 1 and unk44 0. */
 void ADXSTMF_SetupHandleMember(ADXStm *stm, int *fd, int ofst, int size, SjObj *sj);
 
 /* Take the first free stream of the D_003D04B8 entries from D_003D04B4 on, set
