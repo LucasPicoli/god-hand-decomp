@@ -49,11 +49,12 @@ void func_00278390(cEm00 *self)
             PART_FLAGS(EM_PART_B(self)) &= ~PART_F_HIDE;
     }
 
-    cObjBase_SetSeqEffect(self);
+    /* (cObjBase *), (cModel *): cEm00 starts with the cGameObj fields */
+    cObjBase_SetSeqEffect((cObjBase *)self);
     func_00279B20((char *)self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(self->ik, self);
-    cModel_calcWorldParts(self);
+    cModel_calcWorldParts((cModel *)self);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     vec3_copy(&self->posA.x, &self->pos->x);
 }

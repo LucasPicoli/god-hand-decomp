@@ -40,9 +40,10 @@ int func_00279D88(cEm00 *self)
         func_0028EBF0((cGameObj *)self, (struct SET_EM_DATA *)&place, 0);
         self->target = 0;
         self->watchArg = 0;
-        cModel_calcParts(self);
+        /* (cModel *): cEm00 starts with the cGameObj fields */
+        cModel_calcParts((cModel *)self);
         IK_InverseKinematics(self->ik, self);
-        cModel_calcWorldParts(self);
+        cModel_calcWorldParts((cModel *)self);
         self->active = 1;
         self->unk531 = -1;
         cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
