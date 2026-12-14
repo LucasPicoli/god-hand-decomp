@@ -3,29 +3,32 @@
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cCockItem.h"
 
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDBase_initialize();
-extern void cIDBase_restartAnim();
 extern char D_00583F20[];
 
+/* Load the ticket's message pack, unless ticket already holds one: read the
+ * file cIDManager_getLocalFileName names from D_0041E030 into ticket, wait for
+ * the read, register it as id resource 0x19, build the ticket display from it
+ * and start it playing (playing is set again after cIDBase_restartAnim). */
 __attribute__((section(".text.cCockItem_LoadTicket")))
-void cCockItem_LoadTicket(char *a0) {
+void cCockItem_LoadTicket(cCockItem *self) {
     char buf[0x40];
-    char *id;
+    cIDBaseObj *id;
     int r;
 
-    if (*(int *)(a0 + 0x90) != 0) {
+    if (self->ticket != 0) {
         return;
     }
     cIDManager_getLocalFileName(D_003C2388, buf, D_0041E030, -1);
-    id = a0 + 0xB0;
-    r = cDvd_ReadAlloc(D_00583F20, buf, a0 + 0x90, &D_00754220, 0, 0, 0, 0);
-    *(int *)(a0 + 0x94) = r;
+    id = &self->ticketBase;
+    r = cDvd_ReadAlloc(D_00583F20, buf, &self->ticket, &D_00754220, 0, 0, 0, 0);
+    self->readId = r;
     cDvd_CheckWait(D_00583F20, r);
-    cIDManager_setIDData(*D_003C2384, 0x19, *(void **)(a0 + 0x90));
+    cIDManager_setIDData(*D_003C2384, 0x19, self->ticket);
     cIDBase_initialize(id, 0x19, 0);
     cIDBase_restartAnim(id);
-    *(char *)(id + 0x1C) = 1;
+    id->playing = 1;
 }

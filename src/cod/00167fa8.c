@@ -4,13 +4,12 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cIDObj.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 
 extern unsigned int cMessCommon_getCodeSize(unsigned int code);
 extern int cMessCommon_isHighCodeEnd(unsigned short code);
 extern int func_002B04C0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *arg);
-extern void cIDBase_initialize(void *self, int kind, int arg);
-extern void cIDBase_restartAnim(void *self);
 extern float Curve_sample(void *a0, int a1, int a2, int a3);
 
 /* Find the tallest glyph on a line: walk the codes until an end code, ask func_002B0BE0 for each code's height, and keep the largest in the running maximum; each new maximum also stores arg[0] scaled by charH and zoomY to *out. Returns the end-code position. */
@@ -65,8 +64,8 @@ void IdDispObj16_construct(cSubScrShopEntrance *self)
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(&self->obj, D_0041FC50) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ16_KIND, self->obj.resHandle);
-        cIDBase_initialize(self, IDOBJ16_KIND, 0);
-        cIDBase_restartAnim(self);
+        cIDBase_initialize(&self->obj.base, IDOBJ16_KIND, 0);
+        cIDBase_restartAnim(&self->obj.base);
         self->obj.result = IDOBJ16_PLAYING;
     }
     for (i = 0; i < IDOBJ16_WORK_NUM; i++) {

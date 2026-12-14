@@ -2,7 +2,11 @@
  * three more cIDBase displays at 0x4B0, 0x500 and 0x550 (0x50 bytes apart).
  * Setup restarts every display's animation, and keeps pointers to the first
  * display entry of each part. Offsets are exact; fields nobody has named stay
- * as unkNN padding. */
+ * as unkNN padding.
+ *
+ * Retail's class name is cCockRader: IdScreen_init is slot 0x14 (0x41E6DC)
+ * of the method table at 0x41E6C8, right before the "10cCockRader" type
+ * string (0x41E700). Renaming the record and its users is a separate change. */
 #ifndef GODHAND_CIDSCREEN3_H
 #define GODHAND_CIDSCREEN3_H
 
@@ -23,7 +27,7 @@ typedef struct cIDScreen3 {
     cIDBaseObj base;                    /* 0x000 */
     char unk48[0x90 - 0x48];
     int f90;                            /* 0x090 */
-    char unk94[4];
+    void *tex;                          /* 0x094 id texture 0x36, fetched by IdScreen_init */
     void *player;                       /* 0x098 */
     char unk9C[0x4A0 - 0x9C];
     cIDBaseEnt *ent[IDSCREEN3_ENT_NUM]; /* 0x4A0 entries 0 and 1 of the main display */
@@ -42,8 +46,14 @@ typedef struct cIDScreen3 {
     unsigned char flag5DD;              /* 0x5DD */
 } cIDScreen3;
 
+typedef char cIDScreen3_chk_tex[((int)&((cIDScreen3 *)0)->tex == 0x94) ? 1 : -1];
+typedef char cIDScreen3_chk_player[((int)&((cIDScreen3 *)0)->player == 0x98) ? 1 : -1];
 typedef char cIDScreen3_chk_ent[((int)&((cIDScreen3 *)0)->ent == 0x4A0) ? 1 : -1];
 typedef char cIDScreen3_chk_partB[((int)&((cIDScreen3 *)0)->partB == 0x550) ? 1 : -1];
 typedef char cIDScreen3_chk_color[((int)&((cIDScreen3 *)0)->color == 0x5D8) ? 1 : -1];
+
+/* Clear f90, load the four displays (main, partA, partB, partC) and fetch
+ * the texture. Slot 0x14 of the method table at 0x41E6C8. */
+void IdScreen_init(cIDScreen3 *self);
 
 #endif

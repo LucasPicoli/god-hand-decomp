@@ -2,6 +2,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern char D_00428090[];
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
@@ -51,10 +52,6 @@ void func_001B02C8(void *a0, void *a1) {
 
 /* clone */
 
-
-
-
-
 __attribute__((section(".text.func_001B1B78")))
 void func_001B1B78(void *a0, void *a1) {
     *(int **)((char*)a0 + 0x214) = &D_004283D8;
@@ -63,7 +60,6 @@ void func_001B1B78(void *a0, void *a1) {
 }
 
 /* clone */
-
 
 __attribute__((section(".text.func_001B1E00")))
 void func_001B1E00(void *a0) {
@@ -111,7 +107,7 @@ __attribute__((section(".text.func_002684A0")))
 int func_002684A0(void *a0) {
     char *s0 = (char *)&D_00747A80;
     int v;
-    if (D_00747A80 & 0x40000000) return 1;
+    if (D_00747A80 & FLAGS5E0_ENEMY_CLIP) return 1;
     if (cGameObj_isClip(a0) != 0) return 1;
     v = *(int *)(s0 - 0x54) & 0x400000;
     return v != 0;
@@ -119,11 +115,9 @@ int func_002684A0(void *a0) {
 
 /* clone */
 
-
-
 __attribute__((section(".text.func_00276940")))
 int func_00276940(int a0) {
-    if (D_00747A80 & 0x40000000) {
+    if (D_00747A80 & FLAGS5E0_ENEMY_CLIP) {
         return 1;
     }
     return cModel_isClip(a0) != 0;
@@ -133,7 +127,7 @@ __attribute__((section(".text.func_00277F18")))
 int func_00277F18(void *a0) {
     char *s0 = (char *)&D_00747A80;
     int v;
-    if (D_00747A80 & 0x40000000) return 1;
+    if (D_00747A80 & FLAGS5E0_ENEMY_CLIP) return 1;
     if (cGameObj_isClip(a0) != 0) return 1;
     v = *(int *)(s0 - 0x54) & 0x400000;
     return v != 0;
@@ -143,7 +137,7 @@ __attribute__((section(".text.func_002798D0")))
 int func_002798D0(void *a0) {
     char *s0 = (char *)&D_00747A80;
     int v;
-    if (D_00747A80 & 0x40000000) return 1;
+    if (D_00747A80 & FLAGS5E0_ENEMY_CLIP) return 1;
     if (cGameObj_isClip(a0) != 0) return 1;
     v = *(int *)(s0 - 0x54) & 0x400000;
     return v != 0;

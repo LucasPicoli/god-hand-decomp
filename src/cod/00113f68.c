@@ -40,25 +40,6 @@ extern void cSceAtManager_SetEnable_2C2950(void *p, int a);
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_00113F68")))
 void func_00113F68(void *a0)
 {
@@ -116,20 +97,6 @@ void func_00113F68(void *a0)
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_00114460")))
 void func_00114460(void *a0)
 {
@@ -182,24 +149,6 @@ void func_00114460(void *a0)
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 static __inline__ int FadeIsEnd(char *f)
 {
     return (*(unsigned char *)(f + 0x1C) >> 2) & 1;
@@ -217,7 +166,7 @@ void func_001E9F68(char *p)
     DogRace_Load((DogRace *)p);
     D_00747A80 |= 0x4000000;
     D_00747A80 |= 0x2000000;
-    D_00747A80 |= 0x40000000;
+    D_00747A80 |= FLAGS5E0_ENEMY_CLIP;
     D_00747A80 |= 0x80000000;
     D_00747A80 |= 0x200000;
     D_00747A80 |= 0x10000000;
@@ -235,7 +184,7 @@ void func_001E9F68(char *p)
     }
     D_00747A80 &= 0xFBFFFFFF;
     D_00747A80 &= 0xFDFFFFFF;
-    D_00747A80 &= 0xBFFFFFFF;
+    D_00747A80 &= ~FLAGS5E0_ENEMY_CLIP;
     D_00747A80 &= 0x7FFFFFFF;
     D_00747A80 &= 0xFFDFFFFF;
     D_00747A80 &= 0xDFFFFFFF;

@@ -4,8 +4,6 @@
 #include "godhand/cIDBase.h"
 #include "godhand/DispMgr.h"
 
-extern void cIDBase_restartAnim(cIDBaseObj *self);
-
 /* This unit's view of the entered enemy's 0x5AC to 0x664 fields (no class name in retail). */
 typedef struct EmInitView {
     CGAMEOBJ_FIELDS                     /* 0x000..0x5AC */

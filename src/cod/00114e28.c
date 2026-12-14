@@ -31,7 +31,6 @@ extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_0012A8D8(void *a0);
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDBase_initialize();
 extern void cIDBase_resetAnim();
 extern char D_00583F20[];
 extern void SetMotionStep(void *a0, float f12);

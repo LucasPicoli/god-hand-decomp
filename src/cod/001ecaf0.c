@@ -6,8 +6,6 @@
 #include "godhand/DogRace.h"
 #include "godhand/ColiseumEmDisp.h"
 
-extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
 extern void Panel_hideIcons(void *p);
@@ -20,12 +18,6 @@ extern void func_003A52F0(void *dst, int val, int n);
 extern cRoomSaveData D_005E9CB8[ROOMSAVE_PAGE_NUM];
 
 /* Build the 0x6F custom-ID works of a UI object, then show all of them. */
-
-
-
-
-
-
 
 __attribute__((section(".text.InitUiIdWorksAndShowAll")))
 void InitUiIdWorksAndShowAll(ColiseumEmDisp *self)
@@ -41,14 +33,6 @@ void InitUiIdWorksAndShowAll(ColiseumEmDisp *self)
 }
 
 /* Build the 6 custom-ID works of a UI object, then run its three setup steps. */
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.InitDogRaceUiIdWorks")))
 void InitDogRaceUiIdWorks(DogRaceUi *self)
@@ -67,14 +51,6 @@ void InitDogRaceUiIdWorks(DogRaceUi *self)
 
 /* Build the 0x1D custom-ID works of a UI object, run its setup steps, then show all of them. */
 
-
-
-
-
-
-
-
-
 __attribute__((section(".text.InitDogRaceListIdWorks")))
 void InitDogRaceListIdWorks(DogRaceList *self)
 {
@@ -92,14 +68,6 @@ void InitDogRaceListIdWorks(DogRaceList *self)
 }
 
 /* Build the 0x2D custom-ID works of a UI object, set four message numbers, hide the first work and run two setup steps. */
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.InitDogRaceResultIdWorks")))
 void InitDogRaceResultIdWorks(DogRaceResult *self)

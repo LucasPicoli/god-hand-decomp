@@ -26,12 +26,17 @@ typedef struct cRecordEntry {
     } u;
     char unk10[2];
     unsigned short stage;           /* 0x12 stage required to unlock, 0 = none */
-    char unk14[6];
+    unsigned short unk14;           /* 0x14 func_002C8EF8 copies unk18 here (first record) */
+    char unk16[2];
+    unsigned short unk18;           /* 0x18 */
     short needSkill;                /* 0x1A prerequisite skill id, -1 = none */
     char unk1C[8];
 } cRecordEntry;
 
 typedef char cRecordEntry_size_check[sizeof(cRecordEntry) == RECORDINDEX_RECORD_SIZE ? 1 : -1];
+typedef char cRecordEntry_chk_unk14[(int)&((cRecordEntry *)0)->unk14 == 0x14 ? 1 : -1];
+typedef char cRecordEntry_chk_unk18[(int)&((cRecordEntry *)0)->unk18 == 0x18 ? 1 : -1];
+typedef char cRecordEntry_chk_needSkill[(int)&((cRecordEntry *)0)->needSkill == 0x1A ? 1 : -1];
 
 typedef struct cRecordIndex {
     cRecordEntry *table;                    /* 0x00 first record, null while unloaded */
@@ -45,6 +50,13 @@ typedef struct cRecordIndex {
 
 typedef char cRecordIndex_chk_combo[(int)&((cRecordIndex *)0)->combo == 0x94 ? 1 : -1];
 typedef char cRecordIndex_size_check[sizeof(cRecordIndex) == 0x16C ? 1 : -1];
+
+/* Load the skill table from the system data file (the header's table at 0x14,
+ * or at 0x18 when debugFlags has 0x800 or the language isn't 0). When its
+ * 12-byte head is "SLD", keep the head, point table at the records, copy the
+ * first record's unk18 to unk14 when unk08 is 1, rebuild the index
+ * in mode 0, sort it and return 1. Otherwise clear the index and return 0. */
+int func_002C8EF8(cRecordIndex *self);
 
 /* Rebuild the index of the skills list mode `mode` (0 to 16) shows and set
  * limit to their count; modes 3 and 4 also copy the combos from and back to

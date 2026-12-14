@@ -14,14 +14,12 @@ extern void cModel_calcParts(void *self);
 extern int espSys_effDataRegist(void *table, int id, void *data);
 extern char D_007419A0[];
 extern cTaskManager D_00752C00;
-extern void cNowLoading_setup(void *screen);
 extern void func_0013EE58(void *screen);
 extern void Forward2AAC28_13F070(void *screen);
 extern void cTaskWork_exit(cTaskWork *task);
 extern void cTaskWork_sleep(cTaskWork *task, int frames);
 
 /* Per-frame update of an object with a hit record: clear the record and its collision, run the handler picked by the mode byte (one pointer-to-member record), rebuild the model parts and copy the live positions to the saved ones. */
-
 
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
 #define OM_MODE(s)      (*(unsigned char *)((s) + OM_OFFSET_MODE))
@@ -43,9 +41,6 @@ typedef struct cOmHitHolder {
 } cOmHitHolder;
 
 extern PhaseTbl D_00429DD0;
-
-
-
 
 __attribute__((section(".text.cOmBase_updateWithHitRecord")))
 void cOmBase_updateWithHitRecord(cOmHitHolder *self)
@@ -130,11 +125,6 @@ int cEmBase_checkDeadFlag(cEm00 *self)
 
 #define COMBASE_F2_BIT3  0x8            /* flags2 bit 3 */
 
-
-
-
-
-
 /* Init of an object that owns effect data 0x241: base init, show layer 0, hide layer 0x40, register the data record. */
 __attribute__((section(".text.cOmBase_initEffData241")))
 int cOmBase_initEffData241(cOmBase *self)
@@ -152,20 +142,14 @@ int cOmBase_initEffData241(cOmBase *self)
 extern unsigned char D_003C2554;        /* the loading task is running */
 extern unsigned char D_003C2555;        /* the loading is finished */
 
-
-
-
-
-
-
 /* Task body of the now-loading screen: set it up, then update and draw it every frame until the loading is finished, when the task exits. */
 __attribute__((section(".text.cNowLoading_taskBody")))
 void cNowLoading_taskBody(void)
 {
-    cNowLoading_setup(Cockpit->nowLoading);
+    cCockLoading_setup(&Cockpit->nowLoading);
     for (;;) {
-        func_0013EE58(Cockpit->nowLoading);
-        Forward2AAC28_13F070(Cockpit->nowLoading);
+        func_0013EE58(&Cockpit->nowLoading);
+        Forward2AAC28_13F070(&Cockpit->nowLoading);
         if (D_003C2555 != 0 && D_003C2554 != 0) {
             D_003C2554 = 0;
             D_003C2555 = 0;

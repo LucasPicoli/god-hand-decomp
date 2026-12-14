@@ -116,6 +116,11 @@ typedef char GameFlagWords_size_check[sizeof(GameFlagWords) == 0xC ? 1 : -1];
 
 #define GAME_FLAG_WORDS (*(GameFlagWords *)&D_00747A78)
 
+/* GameWork.flags5E0 (D_00747A80): while set, the 17 enemy clip tests from
+ * 0x2684A0 to 0x28E9D0 (the first is slot 0x34 of D_004479C8) return 1
+ * before testing anything else. */
+#define FLAGS5E0_ENEMY_CLIP 0x40000000
+
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 
 /* 1 when the game runs in PAL mode. */

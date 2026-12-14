@@ -1,6 +1,6 @@
 #include "godhand/cCockGameOver.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_restartAnim(void *self);
 extern void CustomIDWork_Initialize(CustomIDWork *cw, cIDBaseEnt *w);
 extern void CustomIDWork_SetDisp(CustomIDWork *cw, int on);
 extern void CustomIDWork_Main(CustomIDWork *cw);
@@ -17,7 +17,7 @@ void func_0013D400(cCockGameOver *obj)
         obj->ent[i] = cIDBase_getIDWork(&obj->base, i);
         func_002AC9B8(&obj->base, obj->ent[i], 0);
     }
-    cIDBase_restartAnim(obj);
+    cIDBase_restartAnim(&obj->base);
     obj->on = 1;
     obj->ent[4]->f70[2] = 0.0f;
     obj->ent[4]->sclX = 0.0f;

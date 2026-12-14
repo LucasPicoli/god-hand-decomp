@@ -1,5 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
+#include "godhand/cIDBase.h"
 extern int D_0044F078;
 extern int D_0044F1C8;
 extern int D_0044FCF8;
@@ -186,7 +187,8 @@ __attribute__((section(".text.SetupFields10And14_13D3C0")))
 void SetupFields10And14_13D3C0(void *a0)
 {
     cIDBase_initialize(a0, 1, 3);
-    cIDBase_initialize((char *)a0 + 0xD0, 1, 0x20);
+    /* a0's record isn't typed yet: a second cIDBase display sits at 0xD0 */
+    cIDBase_initialize((cIDBaseObj *)((char *)a0 + 0xD0), 1, 0x20);
     *(short *)((char *)a0 + 0x92) = 0;
 }
 

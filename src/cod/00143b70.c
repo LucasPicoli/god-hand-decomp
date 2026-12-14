@@ -8,11 +8,11 @@
 #include "godhand/cRecordIndex.h"
 #include "godhand/fileBuf.h"
 #include "godhand/globals.h"
+#include "godhand/cIDScreen3.h"
 
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void cTaskWork_sleep(void *work, int frames);
 extern void cOl2b_setOpenFix(cOl2b *self);
-extern int cIDBase_initialize(void *part, int a1, int id);
 
 /* Debug overlay owner: the value shown on screen sits at 0x2A08C. */
 typedef struct DebugView {
@@ -116,22 +116,14 @@ void PhaseJob_step(PhaseJob *job)
 #define SCREEN_PART_ID_D 0xD
 #define SCREEN_TEX_ID    0x36
 
-/* A screen made of four cIDBase parts: the first at 0, the others at 0x500,
- * 0x550 and 0x4B0; the counter at 0x90 and the texture address at 0x94. */
-typedef struct IdScreen {
-    char unk00[0x90];
-    int count;                          /* 0x90 */
-    void *tex;                          /* 0x94 */
-} IdScreen;
-
-/* Initialise the four id parts and fetch the screen texture. */
+/* Clear f90, initialise the four id parts and fetch the screen texture. */
 __attribute__((section(".text.IdScreen_init")))
-void IdScreen_init(IdScreen *self)
+void IdScreen_init(cIDScreen3 *self)
 {
-    self->count = 0;
-    cIDBase_initialize(self, 1, SCREEN_PART_ID_A);
-    cIDBase_initialize((char *)self + 0x500, 1, SCREEN_PART_ID_B);
-    cIDBase_initialize((char *)self + 0x550, 1, SCREEN_PART_ID_C);
-    cIDBase_initialize((char *)self + 0x4B0, 1, SCREEN_PART_ID_D);
+    self->f90 = 0;
+    cIDBase_initialize(&self->base, 1, SCREEN_PART_ID_A);
+    cIDBase_initialize(&self->partA.base, 1, SCREEN_PART_ID_B);
+    cIDBase_initialize(&self->partB.base, 1, SCREEN_PART_ID_C);
+    cIDBase_initialize(&self->partC.base, 1, SCREEN_PART_ID_D);
     self->tex = cIDManager_getTexAddr_2ACE28(D_003C2388, SCREEN_TEX_ID);
 }

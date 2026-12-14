@@ -38,4 +38,8 @@ typedef char cCockPrintData_vtable_check[((int)&((cCockPrintData *)0)->vtable ==
 typedef char cCockPrintData_on_check[((int)&((cCockPrintData *)0)->on == 0x1B0) ? 1 : -1];
 typedef char cCockPrintData_size_check[(sizeof(cCockPrintData) == 0x1D0) ? 1 : -1];
 
+/* Load both displays from id resource 1: the main one (item 0x13) and base2
+ * (0x18). Slot 0x14 of D_0041E668 (0x41E67C). */
+void func_00143558(cCockPrintData *self);
+
 #endif /* GODHAND_CCOCKPRINTDATA_H */

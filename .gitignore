@@ -3276,7 +3276,6 @@
 !include/godhand/ADXStm.h
 !include/godhand/pl00.h
 !include/godhand/cOl0e.h
-!include/godhand/cNowLoading.h
 !include/godhand/cIDScreen3.h
 !include/godhand/cFontTex.h
 !include/godhand/cFlagList.h
@@ -4666,6 +4665,9 @@
 !include/godhand/cCockAlert.h
 !include/godhand/cCockPrintData.h
 !include/godhand/cCockGameOver.h
+!include/godhand/cCockLoading.h
+!include/godhand/cCockMess.h
+!include/godhand/cCockEmBar.h
 !include/godhand/cOmb3.h
 !include/godhand/cOmbe.h
 !include/godhand/cOmea.h

@@ -174,13 +174,13 @@ void BlackJack_Initialize(BlackJack *self, int level)
 /* Bind a packed message resource: look up its font textures and the cursor
  * sprite, then reset the shared message-draw environment. 1 on success. */
 __attribute__((section(".text.cIDBase_setPackedMessData")))
-int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int arg)
+int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int id)
 {
     void *packed;
     char *g;
     int mode;
 
-    packed = func_002ACD78(*D_003C2384, resNo, arg + 1);
+    packed = func_002ACD78(*D_003C2384, resNo, id + 1);
     if (packed == 0) return 0;
     self->packed = packed;
     g = (char *)&D_007474A0;
