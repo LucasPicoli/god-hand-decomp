@@ -6,6 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
+#include "godhand/cTaskWork.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -64,7 +66,6 @@ void *GetPilotClassDesc2_2BA948(void) {
  *                29 insns, 116 B. */
 extern void cIDBase_restartAnim(void *);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f, int g);
-extern void cTaskWork_sleep(void *p, int a);
 extern int D_00747470;
 extern void *D_003C2F84;
 
@@ -124,8 +125,6 @@ int BuildObjEntry_387160(short arg1, const void *src) {
 /* ColiseumEmSelect__Initialize: 183 insns, 732 B — sq-prologue, saves $s0..$s4,$ra. */
 typedef struct { char b[0x28]; } EmEntry;
 
-extern int cDvd_ReadAlloc();
-extern void cDvd_CheckWait();
 extern void InitUiIdWorksAndShowAll();
 extern void func_001F4B78();
 extern void func_001F4068();
@@ -134,7 +133,6 @@ extern void MarkObj_setPulse();
 
 extern short D_00568240[];
 extern EmEntry D_003BE8B0[];
-extern char D_00583F20[];
 extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
@@ -155,8 +153,9 @@ void ColiseumEmSelect__Initialize(char *a0)
     *(short *)(a0 + 0x37D2) = a - b;
     *(EmEntry *)(a0 + 0x37A8) = D_003BE8B0[a];
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BF40, -1);
-    r = cDvd_ReadAlloc(D_00583F20, buf, a0 + 0x37D8, &D_00754220, 0, 0, 0, 0);
-    cDvd_CheckWait(D_00583F20, r);
+    /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); a0 is untyped bytes */
+    r = cDvd_ReadAlloc(&D_00583F20, buf, (void **)(a0 + 0x37D8), &D_00754220, 0, 0, 0, 0);
+    cDvd_CheckWait(&D_00583F20, r);
     cIDManager_setIDData(*D_003C2384, 0x15, *(void **)(a0 + 0x37D8));
     InitUiIdWorksAndShowAll(a0 + 0x60);
     func_001F4B78(a0 + 0x60, cCoreSave_getGold(&D_00569B70));

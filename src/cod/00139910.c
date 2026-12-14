@@ -33,21 +33,13 @@ int cSif_allocAndForward(int a, int b, void **out, int size) {
     return 0;
 }
 
-/* The disc queue plus the state machine that follows it. */
-typedef struct cDvdState {
-    cDvd dvd;                           /* 0x0000 */
-    unsigned char state;                /* 0x110C 0 idle, 1 counting down */
-    char unk110D[3];
-    int timer;                          /* 0x1110 */
-} cDvdState;
-
 #define DVD_STATE_COUNT   1
 #define DVD_TIMER_START   0x5A          /* frames before the state drops back */
 
 /* Step the disc state: a hit sets state 1 with a 90 frame timer; state 1 counts the timer down once the disc is ready
  * and drops to 0. Returns the state. */
 __attribute__((section(".text.cDvd_stepState")))
-unsigned char cDvd_stepState(cDvdState *self) {
+unsigned char cDvd_stepState(cDvd *self) {
     unsigned char st;
     if (Obj3290_Tramp_003313E0_9298(self) == 1) {
         self->state = DVD_STATE_COUNT;
@@ -56,7 +48,7 @@ unsigned char cDvd_stepState(cDvdState *self) {
         st = self->state;
         if (st == DVD_STATE_COUNT) {
             if (func_00201A50(self) == st) {
-                if (self->dvd.cur == 0) {
+                if (self->cur == 0) {
                     if (Entry_releaseIfReady(self) == 0) {
                         int n = self->timer;
                         if (n == 0) {

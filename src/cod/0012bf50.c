@@ -9,15 +9,15 @@
 
 extern cGameObj *InitFields_1B6E90(cGameObj *self);
 #include "godhand/objField.h"
+#include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 extern int D_00427400;
 extern int D_005864F0;
 extern int cEmManage_CkPlCatched(void *p);
 extern void func_0();
 extern cMc D_005E6900;
-extern cMcTaskRef D_00752C00;
 extern void cMc_DllLoad(cMc *self, int pump);
 extern void cMc_DllRelease(cMc *self);
-extern void cTaskWork_exit(void *task);
 
 /* Constructor of a game object subclass: base init, method table, seven cleared quadwords at 0x610, tag the block at 0x630. */
 __attribute__((section(".text.cGameObj_constructSubclassA")))
@@ -49,8 +49,6 @@ typedef struct BlendWork {
 #define BLENDWORK_TABLE_READY 0x40000000        /* flags: the table holds fresh data */
 #define BLENDWORK_TABLE_MAX   0x23
 
-
-
 /* Copy num words from src into the table (clamped to the table size) and mark the table ready. */
 __attribute__((section(".text.BlendWork_copyTable")))
 void BlendWork_copyTable(BlendWork *self, void *src, short num) {
@@ -74,9 +72,7 @@ typedef struct Pl00 {
     unsigned char btnFlags;             /* 0x15F5 bit 0: the attack button is enabled (bit 8 of the 0x15F4 word) */
 } Pl00;
 
-
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(Pl00 *p);
-
 
 /* Nonzero if the player may start an attack action: alive, free, not caught, and the button flag is on. */
 __attribute__((section(".text.pl00_ckAtkActBtnEnable")))
@@ -103,12 +99,8 @@ void cMc_loadRunRelease(void) {
     func_0(cEvent_nullStr00);
     func_0(cEvent_nullStr00);
     cMc_DllRelease(&D_005E6900);
-    cTaskWork_exit(D_00752C00.task);
+    cTaskWork_exit(D_00752C00.cur);
 }
-
-
-
-
 
 /* Store value under key: replace the value of an existing key, else take a free slot. 1 on success, 0 if full. */
 __attribute__((section(".text.KeySlotTable_set")))

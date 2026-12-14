@@ -1,10 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void cDvd_step(void *a0);
+#include "godhand/cDvd.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-
 
 __attribute__((section(".text.func_002011B0")))
 void func_002011B0(void *a0) {

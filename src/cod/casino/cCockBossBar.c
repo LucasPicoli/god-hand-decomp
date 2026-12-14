@@ -3,10 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
-
-extern char D_00583F20[];
-extern int cDvd_ReadAlloc(void *dvd, char *name, void **out, void *heap, int a, int b, int c, int d);
-extern void cDvd_CheckWait(void *dvd, int id);
+#include "godhand/cDvd.h"
 
 /* Prepare the boss bar for the room: load the message pack once, initialise the display and look the five entries up by id. */
 __attribute__((section(".text.cCockBossBar_roomInit")))
@@ -16,8 +13,8 @@ void cCockBossBar_roomInit(cCockBossBar *self)
     unsigned short i;
     if (self->data == 0) {
         cIDManager_getLocalFileName(D_003C2388, name, D_0041DD20, -1);
-        self->readId = cDvd_ReadAlloc(D_00583F20, name, &self->data, &D_00754220, 0, 0, 0, 0);
-        cDvd_CheckWait(D_00583F20, self->readId);
+        self->readId = cDvd_ReadAlloc(&D_00583F20, name, &self->data, &D_00754220, 0, 0, 0, 0);
+        cDvd_CheckWait(&D_00583F20, self->readId);
         cIDManager_setIDData(*D_003C2384, COCKBOSSBAR_MSG_PACK, self->data);
         cIDBase_initialize(&self->base, COCKBOSSBAR_MSG_PACK, 0);
     }

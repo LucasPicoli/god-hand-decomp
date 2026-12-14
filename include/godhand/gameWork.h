@@ -159,12 +159,7 @@ typedef struct DmaPktSet {
     DmaPkt pkt[11][2];
 } DmaPktSet;
 
-typedef struct cTaskWorkRef {
-    int unk0;
-    struct cTaskWork *task;     /* 0x4 */
-} cTaskWorkRef;
-
-extern cTaskWorkRef D_00752C00;
+#include "godhand/cTaskWork.h"
 
 /* The constructor D_00752C00 and D_005FEB00's part share: clears the head and sets the vtable D_0044D1C8. */
 extern void *func_002D50C0(void *self);
@@ -174,6 +169,5 @@ extern void SetPackedFields10And18_14FF60(int pkt, int *next);
 extern int sceGsSyncPath(int mode, int timeout);   /* GS path sync */
 extern void FlushCache(int op);
 extern void iFlushCache(int op);
-extern void cTaskWork_sleep(struct cTaskWork *task, int frames);
 
 #endif

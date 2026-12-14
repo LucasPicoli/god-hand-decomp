@@ -2,19 +2,17 @@
 
 #include "godhand/cMc.h"
 #include "godhand/globals.h"
+#include "godhand/cTaskWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
+#include "godhand/cTaskManager.h"
 
 extern void func_0();
 extern char cEvent_nullStr00[];
 extern unsigned int D_00747A30;
-extern char D_00583F20[];
-extern cMcTaskRef D_00752C00;
 extern void func_003A6C58(char *dst, char *src);
-extern int cDvd_ReadAlloc(void *dvd, char *name, void **out, void *heap, int a, int b, int c, int d);
-extern int cDvd_Check(void *dvd, int id);
 extern void cMc_Move(cMc *self);
 extern void cMc_Trans(cMc *self);
-extern void cTaskWork_sleep(void *task, int frames);
 
 extern void cMc_DllRelease(cMc *self);
 
@@ -32,14 +30,14 @@ void cMc_DllLoad(cMc *self, int pump) {
     } else {
         func_003A6C58(name, D_0044B0E8);
     }
-    req = cDvd_ReadAlloc(D_00583F20, name, &self->dll, &D_00754230, 0, 0, 0, 0);
+    req = cDvd_ReadAlloc(&D_00583F20, name, &self->dll, &D_00754230, 0, 0, 0, 0);
     if (req == 0) return;
-    while (cDvd_Check(D_00583F20, req) != 0) {
+    while (cDvd_Check(&D_00583F20, req) != 0) {
         if (pump == 1) {
             cMc_Move(self);
             cMc_Trans(self);
         }
-        cTaskWork_sleep(D_00752C00.task, 1);
+        cTaskWork_sleep(D_00752C00.cur, 1);
     }
     if (snDllLoaded(self->dll, 0) != 0) {
         cMc_DllRelease(self);

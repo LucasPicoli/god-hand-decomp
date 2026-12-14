@@ -7,6 +7,8 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 #include "godhand/cGame.h"
+#include "godhand/cDvd.h"
+#include "godhand/cTaskManager.h"
 
 /* The draw context Gp_draw_poly4 takes. */
 typedef struct PolyCtx {
@@ -16,10 +18,6 @@ typedef struct PolyCtx {
     char pad38[0x48 - 0x38];
 } PolyCtx;
 
-struct cDvdState;
-
-extern char D_00583F20[];               /* cDvd state */
-extern unsigned char cDvd_stepState(struct cDvdState *self);
 extern void *Gp_draw_poly4(cVec *v, int color, int count, PolyCtx *ctx, int a5, int a6);
 
 /* While the disc state is counting down, draw a black full-screen quad each frame.
@@ -30,7 +28,7 @@ void func_002A6CA8(cGame *self)
     cVec vt[4];
     PolyCtx ctx;
 
-    while (cDvd_stepState((struct cDvdState *)D_00583F20) == 1) {
+    while (cDvd_stepState(&D_00583F20) == 1) {
         ctx.mode = 0;
         func_003A52F0(&ctx, 0, sizeof(ctx));
         ctx.mode |= 0x20;
@@ -41,6 +39,6 @@ void func_002A6CA8(cGame *self)
         vt[0].z = vt[1].z = vt[2].z = vt[3].z = 65535.0f;
         vt[0].w = vt[1].w = vt[2].w = vt[3].w = 1.0f;
         Gp_draw_poly4(vt, 0x80000000, 1, &ctx, 6, 5);
-        cTaskWork_sleep(D_00752C00.task, 1);
+        cTaskWork_sleep(D_00752C00.cur, 1);
     }
 }

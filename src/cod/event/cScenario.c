@@ -1,8 +1,8 @@
 /* TU: cScenario [event] - recovered C++ class. */
 #include "godhand/cScenario.h"
+#include "godhand/cTaskWork.h"
 
 extern int func_002D5580(cTaskManager *task, void *entry, void *arg, int slot);
-extern void cTaskWork_sleep(cTaskWork *work, int a1);
 extern int SearchCameraData(const char *name);
 
 extern void *cObjBaseArray_SearchOM(char *arr, long mask);

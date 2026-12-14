@@ -1,9 +1,9 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cDataManager.h"
 #include "godhand/globals.h"
+#include "godhand/cDvd.h"
 
 extern char D_0042C4F8[];
-extern int D_00583F20;
 
 __attribute__((section(".text.GetSlotInstance_1FE530")))
 void *GetSlotInstance_1FE530(void) {

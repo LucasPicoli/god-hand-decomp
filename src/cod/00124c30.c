@@ -10,6 +10,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/capVu0.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cDvd.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
@@ -17,13 +18,10 @@ extern void func_00280EB8(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int cEmManage_ChkActiveEm(void *a0, void *a1);
 extern char D_005864F0[];
-extern int cDvd_ReadAlloc();
-extern void cDvd_CheckWait();
 extern void CustomIDWork_Initialize();
 extern void CustomIDWork_SetMessNo();
 extern void CustomIDWork_SetNumber();
 extern void SlotUi_showEndMarks();
-extern char D_00583F20[];
 extern int D_007474A0;
 extern void func_00381D38(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);
@@ -225,9 +223,9 @@ void func_001E71B8(SlotUi *self, int a1)
     char *g;
 
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BB20, -1);
-    r = cDvd_ReadAlloc(D_00583F20, buf, &self->node, &D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(&D_00583F20, buf, &self->node, &D_00754220, 0, 0, 0, 0);
     if (r != 0) {
-        cDvd_CheckWait(D_00583F20, r);
+        cDvd_CheckWait(&D_00583F20, r);
         cIDManager_setIDData(*D_003C2384, 0x11, self->node);
         cIDBase_initialize(&self->id, 0x11, a1);
         cIDBase_restartAnim(&self->id);

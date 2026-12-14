@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
+#include "godhand/cDvd.h"
 #define CSND_ATTR(s)     (*(int *)((char *)(s) + 0x50))
 #define CSND_DEF_ATTR(s) (*(int *)((char *)(s) + 0x58))
 
 extern int SdeSystemOutModeGet(int);
-extern int cDvd_Check();
-extern char D_00583F20[];
 
 __attribute__((section(".text.func_002CF258")))
 short func_002CF258(int a0, short *obj)
@@ -115,7 +114,7 @@ __attribute__((section(".text.cSeData_IsReadDone")))
 int cSeData_IsReadDone(cSeData *d) {
     int req = d->f38;
     if (req == 0) return 1;
-    return cDvd_Check(D_00583F20, req) == 0;
+    return cDvd_Check(&D_00583F20, req) == 0;
 }
 
 /* Is the bgm data's disc request finished (or absent)? */
@@ -123,7 +122,7 @@ __attribute__((section(".text.cBgmData_IsReadDone")))
 int cBgmData_IsReadDone(cBgmData *d) {
     int req = d->f1C;
     if (req == 0) return 1;
-    return cDvd_Check(D_00583F20, req) == 0;
+    return cDvd_Check(&D_00583F20, req) == 0;
 }
 
 /* Set the default attribute word and make it current. */

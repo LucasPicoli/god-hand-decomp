@@ -7,9 +7,9 @@
 #include "godhand/cOmb3.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/globals.h"
+#include "godhand/cTaskWork.h"
 
 extern int D_00747A0C;
-extern void TaskFnWork_runAndExit(void);
 extern char D_00468CF0[];
 
 /* cygnus-2.96 */

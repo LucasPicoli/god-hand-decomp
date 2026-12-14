@@ -4,7 +4,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/criStm.h"
 #include "godhand/DispMgr.h"
-extern void cTaskWork_exit(cTaskWork *self);
+#include "godhand/cTaskWork.h"
 
 /* A gimmick that shows a tutorial page. */
 typedef struct cOmTutorial {

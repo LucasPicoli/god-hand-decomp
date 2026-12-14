@@ -12,8 +12,6 @@
 #include "godhand/cIDBase.h"
 
 extern void cIDBase_resetAnim(void *self);
-extern cTaskManager D_00752C00;
-extern void cTaskWork_sleep(cTaskWork *task, int frames);
 extern float capVu0Sin(float rad);
 extern float capVu0Cos(float rad);
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);

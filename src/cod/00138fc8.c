@@ -14,7 +14,6 @@
 
 extern void cCamera_move(void *cam);
 extern void cEmSetParam_updateSetDataFlag(cEmSetParam *self, int id, unsigned int flags);
-extern void cTaskWork_sleep(cTaskWork *work, int frames);
 extern int cIDBase_release(void *idBase);
 
 /* Calls the object's own method at vtable slot 0x10, unless the object
@@ -66,8 +65,8 @@ void cEm00_clearSetFlags(cEm00 *self)
 #define TASK_AFTER_WORD(task) (*(unsigned short *)((char *)(task) + sizeof(cTaskManager)))
 
 /* Sleeps the running script task for one step and leaves the frame count
- * at cScenario 0x50; with no script task running, sleeps the main task
- * for `frames` instead. */
+ * at cScenario 0x50; with no script task running, sleeps the game task
+ * manager's running task (D_00752C00.cur) for `frames` instead. */
 __attribute__((section(".text.cScenario_sleepFrames")))
 void cScenario_sleepFrames(unsigned short frames)
 {
@@ -77,7 +76,7 @@ void cScenario_sleepFrames(unsigned short frames)
         TASK_AFTER_WORD(task) = frames;
         cTaskWork_sleep(cur, 1);
     } else {
-        cTaskWork_sleep(D_00752C04, frames);
+        cTaskWork_sleep(D_00752C00.cur, frames);
     }
 }
 

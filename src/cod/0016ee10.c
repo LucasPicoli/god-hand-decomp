@@ -3,6 +3,7 @@
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cCamera.h"
 #include "godhand/cloth.h"
+#include "godhand/cTaskWork.h"
 /* sn-2.95.3-136 matched TU. */
 
 typedef struct {
@@ -133,10 +134,10 @@ void func_001F5278(void *self, unsigned short value, int on)
 }
 
 __attribute__((section(".text.func_002D5890")))
-void func_002D5890(char *self, int value)
+void func_002D5890(cTaskWork *self, void (*fn)(void))
 {
-    *(int *)(self + 0x14) = value;
-    *(short *)(self + 0x1E) = 0;
+    self->fn = fn;
+    self->kind = 0;
     func_002D5918(self);
 }
 

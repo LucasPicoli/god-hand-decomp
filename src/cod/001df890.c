@@ -9,6 +9,7 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
 extern short D_00568240[];
 extern void ColiseumEmSelect_close(void);
@@ -16,10 +17,7 @@ extern void ColiseumUi_StartFade(void *self, int mode);
 extern void func_001F44E0(void *self);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int IsEntryActive_1C2490(int entry);
-extern int cDvd_ReadAlloc();
-extern void cDvd_CheckWait();
 extern void func_001DECE0(void *work);
-extern char D_00583F20[];
 extern unsigned short D_00747A50;
 extern unsigned char D_005FEA60[];
 extern int FindEntityAtPosition_2C2638(void *mgr, void *shape, void *centerOut, float *extentOut);
@@ -94,9 +92,9 @@ void IdScreen_loadIdData(Poker *self)
     int r;
 
     cIDManager_getLocalFileName(D_003C2388, name, D_0042B6E8, -1);
-    r = cDvd_ReadAlloc(D_00583F20, name, &data, &D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(&D_00583F20, name, &data, &D_00754220, 0, 0, 0, 0);
     if (r != 0) {
-        cDvd_CheckWait(D_00583F20, r);
+        cDvd_CheckWait(&D_00583F20, r);
         cIDManager_setIDData(*D_003C2384, 0x12, data);
         func_001DD0D8(self);
         func_001DECE0(POKER_UI(self));

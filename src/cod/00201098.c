@@ -6,7 +6,6 @@
 
 extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
-extern void cDvd_step(cDvd *self);
 /* 2 if id is the running job, 1 if it is queued, 0 if unknown. */
 __attribute__((section(".text.cDvd_Check")))
 int cDvd_Check(cDvd *self, int id)

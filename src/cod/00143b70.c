@@ -9,9 +9,9 @@
 #include "godhand/fileBuf.h"
 #include "godhand/globals.h"
 #include "godhand/cIDScreen3.h"
+#include "godhand/cTaskWork.h"
 
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
-extern void cTaskWork_sleep(void *work, int frames);
 extern void cOl2b_setOpenFix(cOl2b *self);
 
 /* Debug overlay owner: the value shown on screen sits at 0x2A08C. */

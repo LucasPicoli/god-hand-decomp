@@ -28,4 +28,14 @@ typedef struct cTaskManager {
     cTaskManagerVt *vt;         /* 0x30 */
 } cTaskManager;                 /* 0x34 */
 
+extern cTaskManager D_00752C00;  /* the game's task manager */
+
+/* Start fn in a free record of self (retail execute__12cTaskManagerRFv_vi); pri goes to the
+ * allocator. Returns the record's index, TASKMGR_NONE when the pool is full. */
+int cTaskManager_execute(cTaskManager *self, void (*fn)(void), int pri);
+
+/* Copy the running task's attr into record index's attr; nothing when no
+ * task runs or index is TASKMGR_NONE. */
+void func_002D5440(cTaskManager *self, int index);
+
 #endif

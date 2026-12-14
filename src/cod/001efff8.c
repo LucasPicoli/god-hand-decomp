@@ -7,6 +7,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cMovie.h"
+#include "godhand/cDvd.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
@@ -19,7 +20,6 @@ extern void cParts_setRotationOrder(void *self, int order);
 extern void cModel_calcParts(void *self);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
-extern char D_00583F20[];
 extern char D_005E6900[];
 extern void FileLoader_readWholeFile(void *self);
 extern void func_00397128(int a0);
@@ -263,7 +263,7 @@ void System_bringUp(void *arg) {
     else
         sceGsResetGraph(0, 1, 2, 0);
     sceGsSyncV(0);
-    cDvd_init(D_00583F20);
+    cDvd_init(&D_00583F20);
     func_002C9D20(&D_005FEE00);
     MoviePool_init(&D_005E79D0);
     SlotIds_sendSetup(D_005E6900);

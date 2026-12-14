@@ -3,14 +3,14 @@
 #include "godhand/cMc.h"
 #include "godhand/cEvent.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 
 extern unsigned int D_00747A84[];
 extern cMc D_005E6900;
-extern cMcTaskRef D_00752C00;
 extern void func_0();
 extern void cMc_DllLoad(cMc *self, int pump);
 extern void cMc_DllRelease(cMc *self);
-extern void cTaskWork_exit(void *task);
 extern void func_002D5958(void *task, void *fn);
 extern void func_0030DA08(void);
 extern int D_00747A78;
@@ -22,18 +22,6 @@ extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *self);
  * module, run its stripped log hook, release it, clear the busy bit, hand the
  * task the cleanup callback func_0030DA08 and end the task. */
 
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.cMc_taskBody")))
 void cMc_taskBody(void) {
     D_00747A84[1] |= 0x80000000;
@@ -41,8 +29,8 @@ void cMc_taskBody(void) {
     func_0(cEvent_nullStr00);
     cMc_DllRelease(&D_005E6900);
     D_00747A84[1] &= 0x7FFFFFFF;
-    func_002D5958(D_00752C00.task, (void *)func_0030DA08);
-    cTaskWork_exit(D_00752C00.task);
+    func_002D5958(D_00752C00.cur, (void *)func_0030DA08);
+    cTaskWork_exit(D_00752C00.cur);
 }
 
 /* Per-frame camera step: unless the system word D_00747A78 has bit 31 or bit
@@ -50,7 +38,6 @@ void cMc_taskBody(void) {
  * copy of the 2-entry table D_0041D970 (entry layout as in the object state
  * tables: adjustment, selector, table offset), then compute the view rotation
  * into a vector and copy it to 0x220. */
-
 
 typedef struct StateEntry {
     short adjust;                       /* 0x0 */
@@ -66,8 +53,6 @@ typedef struct StateTable {
 #define SYS_NO_CAMERA  0x800000
 
 extern StateTable D_0041D970;
-
-
 
 __attribute__((section(".text.cCamera_stepState")))
 void cCamera_stepState(char *s1)
@@ -110,7 +95,6 @@ void cCamera_stepState(char *s1)
  * position (field B0) in slot 0 and, unless bit 24 of the flags (0x11C) is set,
  * park the height (z) of every point but the last at 65520. */
 
-
 typedef struct TrailObj {
     char unk000[0x11C];
     unsigned int flags;                 /* 0x11C */
@@ -122,9 +106,6 @@ typedef struct TrailObj {
 
 #define TRAIL_HIDE_FLAG  0x1000000
 #define TRAIL_FAR        65520.0f
-
-
-
 
 __attribute__((section(".text.Trail_pushPosition")))
 void Trail_pushPosition(TrailObj *self)

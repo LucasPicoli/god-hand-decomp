@@ -4,10 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cCockItem.h"
-
-extern int cDvd_ReadAlloc();
-extern void cDvd_CheckWait();
-extern char D_00583F20[];
+#include "godhand/cDvd.h"
 
 /* Load the ticket's message pack, unless ticket already holds one: read the
  * file cIDManager_getLocalFileName names from D_0041E030 into ticket, wait for
@@ -24,9 +21,9 @@ void cCockItem_LoadTicket(cCockItem *self) {
     }
     cIDManager_getLocalFileName(D_003C2388, buf, D_0041E030, -1);
     id = &self->ticketBase;
-    r = cDvd_ReadAlloc(D_00583F20, buf, &self->ticket, &D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(&D_00583F20, buf, &self->ticket, &D_00754220, 0, 0, 0, 0);
     self->readId = r;
-    cDvd_CheckWait(D_00583F20, r);
+    cDvd_CheckWait(&D_00583F20, r);
     cIDManager_setIDData(*D_003C2384, 0x19, self->ticket);
     cIDBase_initialize(id, 0x19, 0);
     cIDBase_restartAnim(id);

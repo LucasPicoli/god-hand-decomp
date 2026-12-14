@@ -4,7 +4,6 @@
 #include "godhand/gameWork.h"
 
 extern void cTaskPool_killAll(cTaskManager *task);
-extern void cTaskWork_sleep(cTaskWork *work, int a1);
 extern void cCamManager_setMotCamera(void *a0, int a1);
 extern void cMotCamera_setMotion(void *a0, int a1, int a2, int a3, float f12, int t0, int t1);
 extern void cCamera_move(void *a0);

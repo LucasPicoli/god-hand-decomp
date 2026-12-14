@@ -2,12 +2,13 @@
 #include "godhand/cDvd.h"
 #include "godhand/heapArena.h"
 extern char D_00580D40[];
-extern int cDvd_Check(int a0, int a1);
+extern int FindEntryValue_1FF9C0(char *table, const char *name, int *size, char *key);
 
-/* Queue a read of a named file. Returns the job id, 0 on failure. t1 overrides the size in bytes. */
+/* Queue a read of a named file. Returns the job id, 0 on failure. size overrides the file's size
+ * in bytes. */
 __attribute__((section(".text.cDvd_ReadAlloc")))
-int cDvd_ReadAlloc(cDvd *self, char *name, int *outBuf, cHeap *heap, int id, int t1,
-                   int arg70, int arg6C)
+int cDvd_ReadAlloc(cDvd *self, const char *name, void **outBuf, cHeap *heap, int id,
+                   unsigned int size, unsigned int arg70, unsigned int arg6C)
 {
     cDvdJob *job;
 
@@ -35,8 +36,8 @@ int cDvd_ReadAlloc(cDvd *self, char *name, int *outBuf, cHeap *heap, int id, int
     job->arg6C = arg6C;
     job->arg70 = arg70;
     job->buf = 0;
-    if (t1 != 0)
-        job->blockNum = (unsigned int)(t1 + 0x7FF) >> 11;
+    if (size != 0)
+        job->blockNum = (size + 0x7FF) >> 11;
 
     {
         void *r = _MemoryAlloc(job->blockNum << 11, 0x80, heap);
@@ -45,15 +46,13 @@ int cDvd_ReadAlloc(cDvd *self, char *name, int *outBuf, cHeap *heap, int id, int
             func_00201228(self, job);
             return 0;
         }
-        *outBuf = (int)r;
+        *outBuf = r;
     }
 
     if (self->cur == 0)
         func_00201290(self);
     return job->id;
 }
-extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
-extern void cDvd_step(cDvd *self);
 /* Wait until the job with the given id is no longer pending. */
 __attribute__((section(".text.cDvd_CheckWait")))
 void cDvd_CheckWait(cDvd *self, int id)

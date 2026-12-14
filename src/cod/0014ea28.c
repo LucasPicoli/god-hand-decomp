@@ -5,6 +5,9 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
+#include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -15,12 +18,7 @@ extern void func_0032B300(int a0, int a1);
 extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
 extern void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(int a0, int a1, int a2, int a3);
-extern int D_00583F20[];
-extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
-extern int cDvd_CheckWait(void *a0, int a1);
 extern void func_0015EAC8(char *work);
-extern void func_002D5890(int a0, int a1);
-extern void func_002D5440(int a0, int a1);
 
 /* The cObjBase part of the destructor: put this class's vtable back, then run
  * the cObj destructor. */
@@ -37,8 +35,8 @@ void cGameObj__dtor(struct cGameObj *self, int flags) {
 }
 
 __attribute__((section(".text.func_00201228")))
-int func_00201228(int a0, int a1) {
-    return func_003A52F0(a1, 0, 0x88);
+void func_00201228(cDvd *self, cDvdJob *job) {
+    func_003A52F0(job, 0, sizeof(cDvdJob));
 }
 
 __attribute__((section(".text.func_00320280")))
@@ -92,9 +90,9 @@ void *func_00161500(cIDObj *self, char *name)
     if (self->resHandle == 0) {
         int r;
         cIDManager_getLocalFileName(D_003C2388, local, name, -1);
-        r = cDvd_ReadAlloc(D_00583F20, local, &self->resHandle, &D_00754230, 0, 0, 0, 0);
+        r = cDvd_ReadAlloc(&D_00583F20, local, &self->resHandle, &D_00754230, 0, 0, 0, 0);
         self->readId = r;
-        cDvd_CheckWait(D_00583F20, r);
+        cDvd_CheckWait(&D_00583F20, r);
     }
     return self->resHandle;
 }
@@ -116,14 +114,16 @@ void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData)
 }
 
 __attribute__((section(".text.cTaskManager_execute")))
-int cTaskManager_execute(int a0, int a1, int a2)
+int cTaskManager_execute(cTaskManager *self, void (*fn)(void), int pri)
 {
-    int *v1 = *(int**)((char*)a0+0x30);
-    int (*fp)(int, int) = (int (*)(int, int))v1[5];
-    int s0 = fp(a0 + *(short*)((char*)v1+0x10), a2);
-    if (s0 != -1) {
-        func_002D5890(*(int*)((char*)a0+0x0) + s0 * 0x58, a1);
+    cTaskManagerVt *vt = self->vt;
+    /* (char *): allocSlot's this is self moved by the entry's delta */
+    int no = vt->allocSlot((char *)self + vt->allocDelta, pri);
+
+    if (no != TASKMGR_NONE) {
+        /* (cTaskWork *): works is the record array as bytes */
+        func_002D5890((cTaskWork *)(self->works + no * TASKMGR_WORK_SIZE), fn);
     }
-    func_002D5440(a0, s0);
-    return s0;
+    func_002D5440(self, no);
+    return no;
 }

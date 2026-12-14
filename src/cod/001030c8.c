@@ -11,7 +11,6 @@
 extern int D_00747A34;
 extern void func_003A52F0(void *dst, int val, int len);
 extern void func_002D58E8(void *work, void *entry, int arg);
-extern void func_002D5440(cTaskManager *self, int index);
 extern void InitFields_1B6E90(void *);
 #include "godhand/objField.h"
 #include "godhand/cObj.h"

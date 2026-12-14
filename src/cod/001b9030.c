@@ -10,19 +10,16 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
 extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
-extern int cDvd_ReadAlloc(void *dvd, const char *name, void *outBuf, void *heap, int a4, int a5, int a6, int a7);
-extern void cDvd_CheckWaitFrame(void *dvd, int id);
 extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
 extern void cSndSeVoice_CheckEnd(void *snd, int handle);
 extern void func_002AEF98(void *pool);
 
 /* Room init of the placement list: unless the scenario is in its fixed mode, clear the 0x30 byte scratch area and reset the room number. */
-
-
 
 #define SCENARIO_OFFSET_MODE   0x14     /* cScenario byte not yet named in the header */
 #define SYSFLAG_NO_ROOM_RESET  0x1000000
@@ -32,9 +29,6 @@ typedef struct cEmSetParamRoom {
     cEmSetParam head;
     char scratch[0x30];                 /* 0x10 */
 } cEmSetParamRoom;
-
-
-
 
 __attribute__((section(".text.cEmSetParam_resetRoom")))
 void cEmSetParam_resetRoom(cEmSetParamRoom *self)
@@ -49,13 +43,9 @@ void cEmSetParam_resetRoom(cEmSetParamRoom *self)
 
 /* Show or hide the payline mark layers: refresh the marks, then switch four of the five layer ids on, or only the middle one when `all` is 0. */
 
-
 /* Five layer ids at 0x3A0, not named in Slot2.h. Retail re-reads each from self, so no pointer local. */
 #define SLOT2_OFFSET_MARK_LAYER  0x3A0
 #define SLOT2_MARK_LAYER(self, n) (*(int *)((char *)(self) + SLOT2_OFFSET_MARK_LAYER + 4 * (n)))
-
-
-
 
 __attribute__((section(".text.Slot2_showMarkLayers")))
 void Slot2_showMarkLayers(Slot2 *self, int all)
@@ -76,9 +66,6 @@ typedef struct MotionSeData {
     char b[12];
 } MotionSeData;
 
-
-
-
 __attribute__((section(".text.Motion_seq_readSeData")))
 MotionSeData Motion_seq_readSeData(const void *src, unsigned char valid)
 {
@@ -96,17 +83,12 @@ typedef struct cRelSlot {
     char pad05[3];
 } cRelSlot;                             /* 0x08 */
 
-extern char D_00583F20[];               /* the disc reader */
-
-
-
-
 
 __attribute__((section(".text.cRelSys_loadSlot")))
 unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
 {
-    int id = cDvd_ReadAlloc(D_00583F20, name, slot, &D_00754220, 0, 0, 0, 0);
-    cDvd_CheckWaitFrame(D_00583F20, id);
+    int id = cDvd_ReadAlloc(&D_00583F20, name, &slot->data, &D_00754220, 0, 0, 0, 0);
+    cDvd_CheckWaitFrame(&D_00583F20, id);
     slot->ok = func_002BE6A0(slot);
     if (slot->ok == 0) {
         int *node = (int *)slot->data;
@@ -118,7 +100,6 @@ unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
 }
 
 /* Tear down an object with two damage-give records: install the class vtable, release both records, kill its effects and run the common init. */
-
 
 #define OM_OFFSET_VTABLE  0x214         /* vtable pointer, not named in cOmBase.h */
 
@@ -134,9 +115,6 @@ typedef struct cOmTwoGive {
 } cOmTwoGive;
 
 extern char D_004290C8[];               /* this class's vtable */
-
-
-
 
 __attribute__((section(".text.cOmTwoGive_destroy")))
 void cOmTwoGive_destroy(cOmTwoGive *self, void *arg)
@@ -156,7 +134,6 @@ void cOmTwoGive_destroy(cOmTwoGive *self, void *arg)
 
 /* Close a message window that is open: stop its voice, give the window's slot back, reset it to state 7 and clear the open flag. Does nothing when the window is not open. */
 
-
 #define MWIN_FLAG_OPEN   0x1000         /* flags bit 12: window is open */
 #define MWIN_STATE_IDLE  7
 
@@ -174,10 +151,7 @@ typedef struct MessWin {
     int voiceId;                        /* 0x20 handle of that voice, -1 when none */
 } MessWin;
 
-
 extern char *D_003C23A4;                /* window slot pool */
-
-
 
 extern void func_002B4428(MessWin *self, int a1, int a2);
 extern void func_002B45E8(MessWin *self);

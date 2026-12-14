@@ -4,6 +4,7 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -13,9 +14,6 @@ extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *, char *, int, int);
 extern void cBgmData_AddLoadBits(cBgmData *, int);
 extern int cBgmData_LoadNumbered(cBgmData *, int, int);
-extern char D_00583F20[];
-extern int cDvd_FileExist(char *, char *);
-extern int cDvd_ReadAlloc(char *, char *, void *, void *, int, int, int, int);
 
 /* Is the request reqNo of bgm part 0 playing? */
 __attribute__((section(".text.cSnd_BgmEvIsPlaying")))
@@ -69,9 +67,10 @@ int cBgmData_LoadNamed(cBgmData *d, int kind, int req)
         func_003A6C58(name, D_0044D0A0, req);
         break;
     }
-    if (cDvd_FileExist(D_00583F20, name) == 0)
+    if (cDvd_FileExist(&D_00583F20, name) == 0)
         return 0;
-    d->f1C = cDvd_ReadAlloc(D_00583F20, name, &d->head, d->pool, 0, 0, 0, 0);
+    /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); head is a cBgmHead * */
+    d->f1C = cDvd_ReadAlloc(&D_00583F20, name, (void **)&d->head, d->pool, 0, 0, 0, 0);
     if (d->f1C == 0 || d->head == 0) {
         cBgmData_Reset(d);
         return 0;

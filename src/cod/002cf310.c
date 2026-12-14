@@ -3,15 +3,14 @@
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
 extern cBgmTbl *cBgmData_GetTblPtr(cBgmData *, int);
 extern void cBgmData_Reset(cBgmData *);
 extern void cSndBgmNode_FadeOut(cSndBgmNode *, float);
-extern char D_00583F20[];
 extern void cSnd_SeVoiceCallAll(cSnd *, int, int);
-extern void cDvd_cancel(char *, int);
 extern void func_00322F58(void);
 extern void func_00375A78(int);
 extern void Tramp_sceSifFreeSysMemory_3B5A50(int);
@@ -87,7 +86,7 @@ void cSeData_Release(cSeData *d)
 {
     cSnd_SeVoiceCallAll(&D_005FEE00, d->bankId, 0);
     if (cSeData_IsReadDone(d) == 0)
-        cDvd_cancel(D_00583F20, d->f38);
+        cDvd_cancel(&D_00583F20, d->f38);
     if (cSeData_HasLoadBits(d, 4) == 1 && cSeData_HasLoadBits(d, 8) == 0 && func_00323000(d->f28) == 2)
         func_00322F58();
     if (d->buf != 0) {

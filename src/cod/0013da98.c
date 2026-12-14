@@ -4,11 +4,11 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cCockGameOver.h"
+#include "godhand/cTaskWork.h"
 
 extern void MtxInitRotY(void *a0);
 extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
 extern void func_001EC088(void *self);
-extern void cTaskWork_exit(void *work);
 
 struct buf_00150888 { char b[0x40]; };
 
@@ -62,22 +62,9 @@ void Slot2_dispatchStep(StepObj *self)
     func_001EC088(self);
 }
 
-#define TASKFN_ARG1  1      /* call the function with the argument word */
-
-/* The work record of a task that just runs one function and ends. */
-typedef struct TaskFnWork {
-    char unk00[0x14];
-    void (*fn)();                       /* 0x14 */
-    int arg;                            /* 0x18 */
-    char unk1C[2];
-    unsigned short kind;                /* 0x1E TASKFN_ARG1, anything else: no argument */
-} TaskFnWork;
-
-
-
 /* Task body: call the stored function (with its argument when kind is 1), then end the task. */
 __attribute__((section(".text.TaskFnWork_runAndExit")))
-void TaskFnWork_runAndExit(TaskFnWork *self)
+void TaskFnWork_runAndExit(cTaskWork *self)
 {
     switch (self->kind) {
     default:

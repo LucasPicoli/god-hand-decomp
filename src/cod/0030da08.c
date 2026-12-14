@@ -4,13 +4,8 @@
 #include "godhand/cMovie.h"
 #include "godhand/globals.h"
 
-extern void cTaskWork_exit(cTaskWork *self);
-extern cTaskManager D_00752C00;
-
-extern void cTaskWork_sleep(char *w, int n);
-extern int cTaskManager_execute(cTaskManager *mgr, void (*fn)(void), int pri);
 extern void func_002A5998(void);
-extern void func_0030D5C8(int a0, int a1);
+extern void func_0030D5C8(void);
 
 __attribute__((section(".text.func_0030DA08")))
 void func_0030DA08(void)

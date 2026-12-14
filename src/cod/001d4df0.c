@@ -4,10 +4,8 @@
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
-extern char D_00583F20[];
+#include "godhand/cDvd.h"
 
-extern int cDvd_ReadAlloc(char *dvd, char *name, void *out, void *heap, int a4, int a5, int a6, int a7);
-extern void cDvd_CheckWait(char *dvd, int req);
 extern void CustomIDWork_Initialize(void *w, void *id);
 extern void CustomIDWork_SetDisp(void *w, int show);
 extern void func_001D5780(void *self, int n);
@@ -24,9 +22,9 @@ void func_001D4DF0(BlackJack *self)
     int i;
 
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042B190, -1);
-    r = cDvd_ReadAlloc(D_00583F20, buf, &res, &D_00754220, 0, 0, 0, 0);
+    r = cDvd_ReadAlloc(&D_00583F20, buf, &res, &D_00754220, 0, 0, 0, 0);
     if (r != 0) {
-        cDvd_CheckWait(D_00583F20, r);
+        cDvd_CheckWait(&D_00583F20, r);
         cIDManager_setIDData(*D_003C2384, 0x13, res);
         cIDBase_initialize(&self->id, 0x13, 0);
         cIDBase_restartAnim(&self->id);
