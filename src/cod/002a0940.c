@@ -5,7 +5,8 @@
 
 /* The draw context's filter words. Both are 64-bit flag sets. */
 #define FILTER_PASSES(ctx)  (*(unsigned long *)((ctx) + 0x140C8))  /* which passes run */
-#define FILTER_EXTRA(ctx)   (*(unsigned long *)((ctx) + 0x14098))  /* extra passes, bit 1 also gates the first */
+#define FILTER_EXTRA(ctx)                                                                          \
+    (*(unsigned long *)((ctx) + 0x14098)) /* extra passes, bit 1 also gates the first */
 #define FILTER_FADE_A(ctx)  (*(char *)((ctx) + 0x19AD8))
 #define FILTER_FADE_B(ctx)  (*(short *)((ctx) + 0x19ADA))
 
@@ -68,7 +69,8 @@ void classCFILTER_TAG_Filter_main(char *ctx)
     cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, GS_REG_3B, 0x8000L << 24);
     if (!(FILTER_PASSES(ctx) & 0x1000)) {
-        if ((FILTER_PASSES(ctx) & 0x80) || (FILTER_EXTRA(ctx) & 2) || (FILTER_PASSES(ctx) & 0x4018)) {
+        if ((FILTER_PASSES(ctx) & 0x80) || (FILTER_EXTRA(ctx) & 2) ||
+            (FILTER_PASSES(ctx) & 0x4018)) {
             func_00299DE0(ctx);
         }
     }
@@ -101,7 +103,8 @@ void classCFILTER_TAG_Filter_main(char *ctx)
     PushEntryAtField10000_299868(ctx, GS_XYOFFSET_2, *(long *)((char *)gw + 0x490));
     PushEntryAtField10000_299868(ctx, GS_ZBUF_2, 0xA0000F8);
     PushEntryAtField10000_299868(ctx, GS_TEST_2, 0x50000);
-    PushEntryAtField10000_299868(ctx, GS_SCISSOR_2, GS_SET_SCISSOR(0, D_003C1180 - 1, 0, D_003C118C - 1));
+    PushEntryAtField10000_299868(ctx, GS_SCISSOR_2,
+                                 GS_SET_SCISSOR(0, D_003C1180 - 1, 0, D_003C118C - 1));
     PushEntryAtField10000_299868(ctx, GS_FRAME_2, GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0));
     cFILTER_gif_tag_end(ctx);
     GifPacket_closeAndQueue(ctx);

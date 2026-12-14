@@ -12,7 +12,7 @@ extern unsigned char D_005CB010;        /* nonzero: counters off */
 extern char D_00747A2C[];               /* the game state block (cSaveLoadGlobals) */
 
 /* Words of the game state block this check reads; cSaveLoad.h does not name them yet. */
-#define GAMESTATE_MODE(g)   (*(int *)((g) + 0x10))              /* bit 0x8000 or 0x4000: a special battle */
+#define GAMESTATE_MODE(g) (*(int *)((g) + 0x10)) /* bit 0x8000 or 0x4000: a special battle */
 #define GAMESTATE_ROOM(g)   (*(unsigned short *)((g) + 0x24))
 
 #define EMMOVE_NO_COUNTER   0x100

@@ -33,8 +33,10 @@ void cFILTER_drawOverlayStrips(char *ctx)
      * stays a separate constant from FRAME's mask, as retail builds it. */
     fbp = (((unsigned int)ctx & 0xFF) >> 8) + FILTER_WORK_FBP;
     PushEntryAtField10000_299868(ctx, GS_PRIM, 0x356);
-    PushEntryAtField10000_299868(ctx, GS_FRAME_2, GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFF000000));
-    PushEntryAtField10000_299868(ctx, GS_ALPHA_2, (unsigned long)*(unsigned char *)(ctx + 0x140D8) << 32 | 0x64);
+    PushEntryAtField10000_299868(ctx, GS_FRAME_2,
+                                 GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFF000000));
+    PushEntryAtField10000_299868(ctx, GS_ALPHA_2,
+                                 (unsigned long)*(unsigned char *)(ctx + 0x140D8) << 32 | 0x64);
     PushEntryAtField10000_299868(ctx, GS_TEX0_2,
         GS_SET_TEX0(D_003C3CC8, D_003C1188 / 64, D_003C3CC9, 9, D_003C11C0, 0, 1, 0, 0, 1, 0, 2));
     PushEntryAtField10000_299868(ctx, GS_TEX1_2, 0x60);

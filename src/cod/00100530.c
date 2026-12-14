@@ -61,7 +61,8 @@ joined:
         if (ok1) part0 = *(char **)(*(int *)(s0 + 0x278) + 0 * 4); else part0 = 0;
         o1 = *(char **)(s0 + 0x20D0);
         i1 = *(int *)(s0 + 0x20D4);
-        ok2 = ((*(int *)(frame + 0x10) = n2 = *(unsigned char *)(o1 + 0x2B4)), (i1 >= 0 && i1 < n2));
+        ok2 =
+            ((*(int *)(frame + 0x10) = n2 = *(unsigned char *)(o1 + 0x2B4)), (i1 >= 0 && i1 < n2));
         if (ok2) partN = *(char **)(*(int *)(o1 + 0x278) + i1 * 4); else partN = 0;
         if (part0 != 0) {
             /* o1/i1/n2 are deliberately re-used below for the vector-temp
@@ -113,7 +114,8 @@ joined:
             *(float *)(d1 + 8) = *(float *)(s1 + 8);
         }
         if (partNb != 0) {
-            ok4 = ((*(int *)(frame + 0x0) = n4 = *(unsigned char *)(s0 + 0x2B4)), (0 >= 0 && 0 < n4));
+            ok4 =
+                ((*(int *)(frame + 0x0) = n4 = *(unsigned char *)(s0 + 0x2B4)), (0 >= 0 && 0 < n4));
             if (ok4) part0b = *(char **)(*(int *)(s0 + 0x278) + 0 * 4); else part0b = 0;
             d2 = *(char **)(part0b + 0xF0);
             s2 = *(char **)(partNb + 0xF0);

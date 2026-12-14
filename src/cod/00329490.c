@@ -120,8 +120,9 @@ AdxtHn *adxt_Create(int maxnch, char *work, int worksize)
         return 0;
     }
     for (i = 0; i < maxnch; i++) {
-        adxt->sjo[i] = (void *)func_003395A0((int)&adxt->obuf[adxt->obufdist * i], adxt->obufsize * 2,
-                                     (adxt->obufdist - adxt->obufsize) * 2);
+        adxt->sjo[i] =
+            (void *)func_003395A0((int)&adxt->obuf[adxt->obufdist * i], adxt->obufsize * 2,
+                                  (adxt->obufdist - adxt->obufsize) * 2);
         if (adxt->sjo[i] == 0) {
             adxPly_destroy(adxt);
             return 0;

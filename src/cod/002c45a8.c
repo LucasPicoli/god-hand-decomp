@@ -1,6 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* sn-2.95.3-136: starts an extra-game room jump (0x2C45A8). Remembers where the player stands and faces so the jump can come back (pending flag, room, position, heading), sets a checkpoint and the extra-game flag, then jumps to room `no` at `pos`. The entry room of the jump picks its own arrival room, position and heading. */
+/* sn-2.95.3-136: starts an extra-game room jump (0x2C45A8). Remembers where the player stands and
+ * faces so the jump can come back (pending flag, room, position, heading), sets a checkpoint and
+ * the extra-game flag, then jumps to room `no` at `pos`. The entry room of the jump picks its own
+ * arrival room, position and heading. */
 #include "godhand/gameWork.h"
 #include "godhand/cModel.h"
 #include "godhand/player.h"
@@ -22,7 +25,8 @@ extern char D_005864F0[];
 extern void cEmManage_ReleaseEmAll(void *mgr);
 extern void cScenario_runRoomExitFunc(RoomJumpTarget *self);
 extern void cSaveManager_setCheckPoint(int mgr, int a1, int a2, int a3);
-extern void cScenario_beginRoomJump_2C4548(RoomJumpTarget *self, int room, float angle, void *pos, int a3, unsigned int t0, int t1);
+extern void cScenario_beginRoomJump_2C4548(RoomJumpTarget *self, int room, float angle, void *pos,
+                                           int a3, unsigned int t0, int t1);
 
 typedef cVec *(*PosFn)(void *);
 
@@ -41,7 +45,8 @@ void cScenario_beginExtraGame(RoomJumpTarget *self, unsigned short no, cVec *pos
     self->pending = 1;
     g = &D_007474A0;
     self->roomNo = g->room;
-    /* The do-while(0) block gives the room number one more reference so it takes $s0 ahead of self, as in retail. */
+    /* The do-while(0) block gives the room number one more reference so it takes $s0 ahead of self,
+     * as in retail. */
     do {
         cVec_copy3(&self->pos, objPos(Getplayer()));
         self->angle = objRot(Getplayer())->y;

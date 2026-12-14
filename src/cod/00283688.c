@@ -40,7 +40,8 @@ extern void func_00147C88(void *a0, void *a1, int a2);
 #define EMLINK_F_ATTACHED   0x2         /* flag word bit: the parts follow the link */
 #define EMLINK_STATE(s)     (*(unsigned char *)((char *)(s) + 0x2F4))
 #define EMLINK_FLAGS(s)     (*(int *)((char *)(s) + 0x2F0))
-#define EMLINK_PART_IDX(s)  (*(int *)((char *)(s) + 0x21B4))  /* which child of the link it rides on */
+#define EMLINK_PART_IDX(s)                                                                         \
+    (*(int *)((char *)(s) + 0x21B4)) /* which child of the link it rides on */
 #define EMLINK_VCALL_HELD   11
 
 typedef void (*EmLinkFn)(void *);
@@ -84,7 +85,8 @@ void cEmLinked_followLink(cEmLinked *self)
     case 3:
         break;
     case EMLINK_STATE_HELD:
-        CVCALL_FN((cParts *)self, EMLINK_VCALL_HELD, EmLinkFn)(CVCALL_THIS((cParts *)self, EMLINK_VCALL_HELD));
+        CVCALL_FN((cParts *)self, EMLINK_VCALL_HELD,
+                  EmLinkFn)(CVCALL_THIS((cParts *)self, EMLINK_VCALL_HELD));
         break;
     }
     if (EMLINK_FLAGS(self) & EMLINK_F_ATTACHED) {
@@ -184,15 +186,8 @@ typedef struct Frame {
     float m[16];        /* 0xE0 */
 } Frame;
 
-
-/* Declared void here: the void* the definition returns would hold $v0 across the 0x2C0 test (198/205). */
-
-
-
-
-
-
-
+/* Declared void here: the void* the definition returns would hold $v0 across the 0x2C0 test
+ * (198/205). */
 
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
