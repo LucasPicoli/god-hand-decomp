@@ -782,3 +782,5 @@ asm/data/cod/31B580.rodata.s 001CC708
 asm/data/cod/31B580.rodata.s 0022E8DC
 asm/data/cod/31B580.rodata.s 0010DA34
 asm/data/cod/31B580.rodata.s 002627AC
+asm/data/cod/31B580.rodata.s 0020DB14
+asm/data/cod/31B580.rodata.s 0020DBD8
