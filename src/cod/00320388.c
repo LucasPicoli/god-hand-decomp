@@ -2,6 +2,7 @@
 
 #include "godhand/eh.h"
 #include "godhand/criStm.h"
+#include "godhand/Obj3290Pool.h"
 
 extern int D_007588C0[2];
 extern int D_003DECFC;
@@ -45,9 +46,7 @@ extern int D_003EB834;
 extern int D_003C529C;
 extern int GetArrayElemA0C_35A1C8(void *a0, int a1);
 extern void func_0034B8C8(void *a0);
-extern void Obj3290_Tramp_0033E678_9028();
 extern void adxstm_start_sub(void *a0);
-extern void Obj3290_Tramp_0033E690_9040(void);
 
 __attribute__((section(".text.eh_context_initialize")))
 struct eh_context *eh_context_initialize(void)
@@ -504,7 +503,7 @@ int SFAOAP_Create(void *a0)
 __attribute__((section(".text.func_00328200")))
 int func_00328200(void *a0)
 {
-	Obj3290_Tramp_0033E678_9028(a0);
+	Obj3290_Tramp_0033E678_9028();
 	adxstm_start_sub(a0);
 	*(int *)((char *)a0 + 0x5C) = 0xFFFFF;
 	Obj3290_Tramp_0033E690_9040();

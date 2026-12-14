@@ -1,6 +1,5 @@
 /* cygnus-2.96: sets the stream parameters between the lock/unlock trampolines. */
-extern void Obj3290_Tramp_0033E678_9028(void);
-extern void Obj3290_Tramp_0033E690_9040(void);
+#include "godhand/Obj3290Pool.h"
 
 __attribute__((section(".text.func_00327E88")))
 void func_00327E88(char *a0, int a1, int a2, int a3, int a4)

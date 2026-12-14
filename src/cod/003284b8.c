@@ -2,10 +2,9 @@
 #include "godhand/ADXStm.h"
 #include "godhand/criAix.h"
 #include "godhand/globals.h"
+#include "godhand/Obj3290Pool.h"
 
 extern int func_00330CF0(int *fp);
-extern void Obj3290_Tramp_0033E678_9028(void);
-extern void Obj3290_Tramp_0033E690_9040(void);
 extern int func_00330BB0(int *fp, int sct, int mode);
 extern int func_00330C18(int *fp, int nsct, Sint8 *buf);
 
@@ -115,7 +114,7 @@ void adxstmf_stat_exec(ADXStm *stm)
     func_00330BB0(stm->fd, stm->ofst + stm->cursct, 0);
     if (D_003D1400 == 1) {
         D_003D8498 = 1;
-        if (stm->unk03 == 1) {
+        if (stm->rt == 1) {
             D_003D849C = 0;
         } else {
             D_003D849C = 1;

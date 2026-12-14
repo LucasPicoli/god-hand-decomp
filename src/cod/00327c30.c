@@ -1,21 +1,23 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/ADXStm.h"
 
-extern char D_003D04D0[];
 extern void SFTIM_Tc2Time(int, int *, int *);
 
+/* Take the first free stream of the D_003D04C0 entries from D_003D04BC on and set it
+ * up on fd, not rt; 0 when none is free. */
 __attribute__((section(".text.ADXSTMF_CreateCvfs")))
-int ADXSTMF_CreateCvfs(int a0, int a1, int a2, int a3) {
+ADXStm *ADXSTMF_CreateCvfs(int *fd, int ofst, int size, SjObj *sj) {
     int i;
-    char *e = 0;
+    ADXStm *e = 0;
     for (i = 0; i < D_003D04C0; i++) {
-        e = &D_003D04D0[(D_003D04BC + i) * 0x60];
-        if (e[0] == 0) break;
+        e = &D_003D04D0[D_003D04BC + i];
+        if (e->used == ADXSTM_FREE) break;
     }
     if (i == D_003D04C0) return 0;
-    ADXSTMF_SetupHandleMember(e, a0, a1, a2, a3);
-    e[3] = 0;
-    return (int)e;
+    ADXSTMF_SetupHandleMember(e, fd, ofst, size, sj);
+    e->rt = 0;
+    return e;
 }
 
 struct blk44 { int w[11]; };
