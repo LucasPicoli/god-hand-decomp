@@ -13,13 +13,13 @@ extern void cModel_calcParts(void *a0);
 extern void cModel_calcWorldParts(void *a0);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void Adjust_theta_vec(float *p);
 extern void MtxInitRotVec(void *a0, void *a1, int a2);
 extern void CopyVec3ToField30_147C40(void *a0, void *a1);
 extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
 extern int MtxCopy();
 #include "godhand/objField.h"
 #include "godhand/cGameObj.h"
+#include "godhand/angle.h"
 extern char D_005864F0[];
 
 struct Pmf { short delta; short index; union { void *fn; short vo; } u; };

@@ -6,6 +6,7 @@
 #include "godhand/cOm1f.h"
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/angle.h"
 
 extern void func_001BFB28(void *a0);
 extern int D_0071B7C0[];
@@ -18,17 +19,11 @@ extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0026E7A8(void *a0, int a1);
 extern float fRand0_1(void);
-extern void Adjust_theta_vec(cVec *v);
 extern void MtxInitTransVec(cParts *part, cVec *trans);
 extern void MtxMulRotVec(cParts *dst, cParts *src, cVec *rot, int order);
 extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
 
 /* Spawn the damage-take volume of an object: build the three float vectors and register them, then set the two shorts at +0x548 and +0x54A. */
-
-
-
-
-
 
 __attribute__((section(".text.SpawnDamageTakeVolumeF")))
 int SpawnDamageTakeVolumeF(char *p)
@@ -76,11 +71,6 @@ int SpawnDamageTakeVolumeF(char *p)
 }
 
 /* Spawn the damage-take volume of an object: build the three float vectors and register them, then set the two shorts at +0x548 and +0x54A. */
-
-
-
-
-
 
 __attribute__((section(".text.SpawnDamageTakeVolumeG")))
 int SpawnDamageTakeVolumeG(char *p)
@@ -130,11 +120,6 @@ int SpawnDamageTakeVolumeG(char *p)
 
 /* Walk the 0x400 object slots; for each live, non-paused slot whose id pair equals (a0, a1) run its handler. */
 
-
-
-
-
-
 __attribute__((section(".text.ForEachSlotRunHandler")))
 void ForEachSlotRunHandler(int a0, int a1)
 {
@@ -159,18 +144,8 @@ next: ;
 
 /* cEm00_stepDropToFloor: 190/194 exact (97.9%), insn delta 0, REG 4: in case 2 the vector-sub block, retail holds the *(F0) pointer in a0 and the s0+0x6D0 pointer in v1, ours v1 and v0. Bodies 3 (see w/), permuter run ~9k iters no better. */
 
-
-
-
-
-
-
-
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-
-
-
 
 #define FRAME ((char *)va - 0x30)
 __attribute__((section(".text.cEm00_stepDropToFloor")))
@@ -286,7 +261,7 @@ void cParts_calcLocal(cParts *part) {
     rot.y = part->rot.y + part->rotAdd.y;
     rot.z = part->rot.z + part->rotAdd.z;
     rot.w = 1.0f;
-    Adjust_theta_vec(&rot);
+    Adjust_theta_vec(&rot.x);
     MtxInitTransVec(part, part->anchor);
     MtxMulRotVec(part, part, &rot, 0);
     MtxMulScaleVec(part, part, &part->scale);

@@ -7,6 +7,7 @@
 #include "godhand/cEma2.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
+#include "godhand/angle.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
@@ -17,7 +18,6 @@ extern void MtxInverse(float *dst, float *src);
 extern void sceVu0MulMatrix(float *dst, float *a, float *b);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
 extern void func_001501D0(cParts *part, int flags);
-extern void Adjust_theta_vec(cVec *v);
 extern void MtxInitTransVec(cParts *part, cVec *trans);
 extern void MtxMulRotVec(cParts *dst, cParts *src, cVec *rot, int order);
 extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
@@ -30,17 +30,6 @@ extern void cEma2_setDamage(cEma2 *self);
 /* cEm00_stepCircleTargetTurn: an enemy that circles the player, turning its aim toward
  * the player each frame, and spawns an effect each time a motion contact
  * flag rises. */
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.cEm00_stepCircleTargetTurn")))
 void cEm00_stepCircleTargetTurn(cEm00 *self)
@@ -189,7 +178,7 @@ void cModel_calcPartsInline(cModel *self) {
     part = self->next;
     if (self->partNum != 0) {
         do {
-            Adjust_theta_vec(&part->rot);
+            Adjust_theta_vec(&part->rot.x);
             x = part->rot.x + part->rotAdd.x;
             y = part->rot.y + part->rotAdd.y;
             z = part->rot.z + part->rotAdd.z;
@@ -197,7 +186,7 @@ void cModel_calcPartsInline(cModel *self) {
             rot.y = y;
             rot.z = z;
             rot.w = 1.0f;
-            Adjust_theta_vec(&rot);
+            Adjust_theta_vec(&rot.x);
             flags = part->partFlags;
             if (((flags >> 3) & 1) == 0) {
                 MtxInitTransVec(part, part->anchor);

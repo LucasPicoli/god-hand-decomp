@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 */
 #include "godhand/cModel.h"
+#include "godhand/angle.h"
 
 extern void MtxInitCoord(void *a0, int a1, int a2, int a3, int t0);
-extern void Adjust_theta_vec(cVec *v);
 extern void cParts_calcLocal(cParts *part);
 extern void func_00156D70(cParts *dst, cParts *src, float *mtx, float blend);
 extern void func_001501D0(cParts *part, int objFlags);
@@ -27,7 +27,7 @@ void cModel_calcParts(cModel *self)
     for (i = 0; i < self->partNum; i++) {
         unsigned long f;
 
-        Adjust_theta_vec(&part->rot);
+        Adjust_theta_vec(&part->rot.x);
         f = part->partFlags;
         if (((f >> 3) & 1) == 0)
             cParts_calcLocal(part);

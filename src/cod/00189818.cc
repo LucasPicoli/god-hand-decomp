@@ -12,11 +12,11 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
+#include "godhand/angle.h"
 
 extern void MtxCopy(void *dst, void *src);
 extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
-extern void Adjust_theta_vec(cVec *v);
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_0018A3B8(char *self, int index);
@@ -82,7 +82,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
         vec_scale_to(&step, &rec->spin, rate);
         vec_add_ip(&rec->rot, &step);
 
-        Adjust_theta_vec(&rec->rot);
+        Adjust_theta_vec(&rec->rot.x);
         float mtx[16] __attribute__((aligned(16)));
         MtxInitRotVec(mtx, &rec->rot.x, 0);
         CopyVec3ToField30_147C40(mtx, &rec->pos.x);

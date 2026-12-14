@@ -4,11 +4,11 @@
 #include "godhand/cEmManage.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
+#include "godhand/angle.h"
 
 extern void MtxCopy(void *dst, void *src);
 extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
-extern void Adjust_theta_vec(cVec *v);
 extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
 /* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
@@ -58,7 +58,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
             cVec *rot = &rec->rot;
 
             VU0_VADD_XYZ_IP(rec, DEBRIS_ROT_OFF, &step);
-            Adjust_theta_vec(rot);
+            Adjust_theta_vec(&rot->x);
         }
         {
             float mtx[16] __attribute__((aligned(16)));

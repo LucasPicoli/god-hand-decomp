@@ -6,13 +6,10 @@
 
 extern unsigned int D_00747A84;
 extern void VecRotVec(float *out, float *in, cVec *rot, int order);
-extern void Adjust_theta_vec(cVec *v);
 
 #include "godhand/vu0.h"
 #include "godhand/cCamera.h"
-
-
-
+#include "godhand/angle.h"
 
 /* Move the model by its null-part speed, scaled by its own scale and by
  * scale, and turned by its rotation. Does nothing while the game is frozen. */
@@ -39,7 +36,7 @@ void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale) {
         self->rot.x += self->nullRotSpeed.x * scale;
         self->rot.y += self->nullRotSpeed.y * scale;
         self->rot.z += self->nullRotSpeed.z * scale;
-        Adjust_theta_vec(&self->rot);
+        Adjust_theta_vec(&self->rot.x);
     }
 }
 
