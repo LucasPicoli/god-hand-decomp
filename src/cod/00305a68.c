@@ -45,5 +45,5 @@ void func_00305A68(EspSys *self)
     }
     /* (espMemPool *): D_00743250 is still globals.h's char[] (00156488.c reads
      * it by offset, and 002fb0e8.c passes it to func_00306E38 as char *) */
-    func_00306D18((espMemPool *)D_00743250);
+    espMemPool_reset((espMemPool *)D_00743250);
 }

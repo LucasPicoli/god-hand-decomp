@@ -49,7 +49,7 @@ typedef char espMemPool_size_check[sizeof(espMemPool) == 0x4218 ? 1 : -1];
 /* Reset the pool: each block's x, y and z set to 0 (w is left as it is), words
  * 0x00-0x13 of every node and the slots cleared, and one node holding all the
  * blocks linked after the head. */
-extern void func_00306D18(espMemPool *self);
+extern void espMemPool_reset(espMemPool *self);
 /* The first node whose used byte is 0, now marked used; 0 when all are. */
 extern espMemNode *func_00306F88(espMemPool *self);
 
