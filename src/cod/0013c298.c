@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/ScenarioCursor.h"
+#include "godhand/cObj.h"
 #include "godhand/cCockAlert.h"
 
 extern void func_002BF708(ScenarioCursor *self);
@@ -8,7 +9,6 @@ extern void SysFlags_saveAndFreeze(ScenarioCursor *self);
 extern void func_002C09E8(void *p);
 extern void *D_003C264C;
 extern char D_0044F1C8[];
-extern void ReleaseObj(void *obj);
 extern void func_002FBE28(void *self, int flags);
 extern void func_002D5790(void *work);
 extern void cIDBase_restartAnim(void *self);

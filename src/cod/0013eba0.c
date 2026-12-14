@@ -2,12 +2,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cOmBase.h"
 
 extern void cIDBase_trans(void *p);
 extern char D_00747A24[];
 extern void KillEffect(void *p, int a, int b);
 extern void espSys_effDataRelease(void *a, int b);
-extern void cOmBase_dieCommon(void *p);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_0042AA98[];
 extern char D_007419A0[];

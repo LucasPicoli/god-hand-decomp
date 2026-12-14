@@ -4,17 +4,13 @@
 #include "godhand/globals.h"
 
 extern void cOmWeapon_setFall(int arg);
-extern void ReleaseObj(int);
 extern int D_00785878;
 extern void cGameObj__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
 
 #include "godhand/vu0.h"
-
-
-
-
-
+#include "godhand/cObj.h"
+#include "godhand/cOmBase.h"
 
 __attribute__((section(".text.InitFields_1B6E90")))
 char *InitFields_1B6E90(char *a0) {
@@ -58,8 +54,8 @@ void CallWithAndClearField698_12AC28(char *a0) {
 }
 
 __attribute__((section(".text.cOmBase_dieCommon")))
-void cOmBase_dieCommon(int a0) {
-    ReleaseObj(a0);
+void cOmBase_dieCommon(cOmBase *self) {
+    ReleaseObj((cObj *)self);
 }
 
 __attribute__((section(".text.GetOrInitGlobal785878_1B8058")))

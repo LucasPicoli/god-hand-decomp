@@ -6,8 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/cMovie.h"
 #include "godhand/heapArena.h"
+#include "godhand/cOmBase.h"
 
-extern void cOmBase_dieCommon(void);
 extern void KeyStop(void);
 extern void func_0028CE70(void);
 extern void func_00297660(void);
@@ -23,43 +23,43 @@ __attribute__((section(".text.func_003B2058")))
 int func_003B2058(int a0) { return D_0077E6C0[a0]; }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001B5160")))
-void Tramp_func_001B79B0_001B5160(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001B5160(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001B6660")))
-void Tramp_func_001B79B0_001B6660(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001B6660(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001B6E10")))
-void Tramp_func_001B79B0_001B6E10(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001B6E10(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001B8F88")))
-void Tramp_func_001B79B0_001B8F88(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001B8F88(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BBE48")))
-void Tramp_func_001B79B0_001BBE48(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BBE48(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BCB18")))
-void Tramp_func_001B79B0_001BCB18(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BCB18(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BD9E0")))
-void Tramp_func_001B79B0_001BD9E0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BD9E0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BE478")))
-void Tramp_func_001B79B0_001BE478(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BE478(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BEA20")))
-void Tramp_func_001B79B0_001BEA20(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BEA20(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BFA58")))
-void Tramp_func_001B79B0_001BFA58(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BFA58(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001BFF48")))
-void Tramp_func_001B79B0_001BFF48(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001BFF48(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001C2260")))
-void Tramp_func_001B79B0_001C2260(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001C2260(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001C3070")))
-void Tramp_func_001B79B0_001C3070(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001C3070(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.cCoreSave_setGameLevel1_1F9AD0")))
 void cCoreSave_setGameLevel1_1F9AD0(cCoreSave *self) { cCoreSave_setGameLevel(self, 1); }
@@ -368,25 +368,25 @@ __attribute__((section(".text.Tramp_func_001BFB80_00171000")))
 void Tramp_func_001BFB80_00171000(void) { func_001BD6B0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001717A0")))
-void Tramp_func_001B79B0_001717A0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001717A0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BD6B0_00171C20")))
 void Tramp_func_001BD6B0_00171C20(void) { func_001BD6B0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00173198")))
-void Tramp_func_001B79B0_00173198(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00173198(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001741E8")))
-void Tramp_func_001B79B0_001741E8(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001741E8(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00174FB0")))
-void Tramp_func_001B79B0_00174FB0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00174FB0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00176738")))
-void Tramp_func_001B79B0_00176738(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00176738(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00177DC0")))
-void Tramp_func_001B79B0_00177DC0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00177DC0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_001784F8")))
 void Tramp_func_001C29D0_001784F8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -395,7 +395,7 @@ __attribute__((section(".text.Tramp_func_001C29D0_001787A0")))
 void Tramp_func_001C29D0_001787A0(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001789F8")))
-void Tramp_func_001B79B0_001789F8(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001789F8(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00178CC0")))
 void Tramp_func_001C29D0_00178CC0(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -404,31 +404,31 @@ __attribute__((section(".text.Tramp_func_001C29D0_00178F58")))
 void Tramp_func_001C29D0_00178F58(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00179798")))
-void Tramp_func_001B79B0_00179798(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00179798(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017A508")))
-void Tramp_func_001B79B0_0017A508(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017A508(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017B548")))
-void Tramp_func_001B79B0_0017B548(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017B548(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017C008")))
-void Tramp_func_001B79B0_0017C008(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017C008(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BD6B0_0017C5B0")))
 void Tramp_func_001BD6B0_0017C5B0(void) { func_001BD6B0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017CE18")))
-void Tramp_func_001B79B0_0017CE18(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017CE18(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BC0A0_0017D560")))
 void Tramp_func_001BC0A0_0017D560(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017DB40")))
-void Tramp_func_001B79B0_0017DB40(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017DB40(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017E658")))
-void Tramp_func_001B79B0_0017E658(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017E658(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BC0A0_0017EA28")))
 void Tramp_func_001BC0A0_0017EA28(void) { func_001BC0A0(); }
@@ -437,34 +437,34 @@ __attribute__((section(".text.Tramp_func_001BD6B0_0017EB98")))
 void Tramp_func_001BD6B0_0017EB98(void) { func_001BD6B0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017EDD0")))
-void Tramp_func_001B79B0_0017EDD0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017EDD0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017F1D0")))
-void Tramp_func_001B79B0_0017F1D0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017F1D0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BC0A0_0017F470")))
 void Tramp_func_001BC0A0_0017F470(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017F990")))
-void Tramp_func_001B79B0_0017F990(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017F990(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0017FD80")))
-void Tramp_func_001B79B0_0017FD80(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0017FD80(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001815B0")))
-void Tramp_func_001B79B0_001815B0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001815B0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BC0A0_001817C8")))
 void Tramp_func_001BC0A0_001817C8(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00182020")))
-void Tramp_func_001B79B0_00182020(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00182020(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00182818")))
 void Tramp_func_001C29D0_00182818(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00182FD8")))
-void Tramp_func_001B79B0_00182FD8(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00182FD8(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001BFB80_001834F0")))
 void Tramp_func_001BFB80_001834F0(void) { StateObj_runHandler(); }
@@ -473,7 +473,7 @@ __attribute__((section(".text.Tramp_func_001C29D0_001837D8")))
 void Tramp_func_001C29D0_001837D8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00184A20")))
-void Tramp_func_001B79B0_00184A20(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00184A20(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_0014EFA8_001866A0")))
 void Tramp_func_0014EFA8_001866A0(cObjBase *self) { cObjBase_KageDraw(self); }
@@ -482,7 +482,7 @@ __attribute__((section(".text.Tramp_func_001BC0A0_00186928")))
 void Tramp_func_001BC0A0_00186928(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00187190")))
-void Tramp_func_001B79B0_00187190(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00187190(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00187958")))
 void Tramp_func_001C29D0_00187958(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -491,7 +491,7 @@ __attribute__((section(".text.Tramp_func_001C29D0_00187C18")))
 void Tramp_func_001C29D0_00187C18(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_00188528")))
-void Tramp_func_001B79B0_00188528(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_00188528(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00188C88")))
 void Tramp_func_001C29D0_00188C88(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -500,22 +500,22 @@ __attribute__((section(".text.Tramp_func_001C29D0_00188F10")))
 void Tramp_func_001C29D0_00188F10(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018A110")))
-void Tramp_func_001B79B0_0018A110(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018A110(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018AD88")))
-void Tramp_func_001B79B0_0018AD88(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018AD88(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018BAA0")))
-void Tramp_func_001B79B0_0018BAA0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018BAA0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018C8A8")))
-void Tramp_func_001B79B0_0018C8A8(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018C8A8(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018D698")))
-void Tramp_func_001B79B0_0018D698(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018D698(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018E450")))
-void Tramp_func_001B79B0_0018E450(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018E450(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_0018EC28")))
 void Tramp_func_001C29D0_0018EC28(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -527,10 +527,10 @@ __attribute__((section(".text.Tramp_func_001BC0A0_0018F0A0")))
 void Tramp_func_001BC0A0_0018F0A0(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0018FBF0")))
-void Tramp_func_001B79B0_0018FBF0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0018FBF0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001915B8")))
-void Tramp_func_001B79B0_001915B8(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001915B8(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00191CC8")))
 void Tramp_func_001C29D0_00191CC8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }
@@ -542,7 +542,7 @@ __attribute__((section(".text.Tramp_func_001BC0A0_00192198")))
 void Tramp_func_001BC0A0_00192198(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_001928B0")))
-void Tramp_func_001B79B0_001928B0(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_001928B0(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.Tramp_func_001C29D0_00192BC8")))
 void Tramp_func_001C29D0_00192BC8(cOmBase *self) { cOmBase_tickModeTableSkip381(self); }

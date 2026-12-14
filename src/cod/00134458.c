@@ -2,8 +2,9 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cSnd.h"
+#include "godhand/cObj.h"
+#include "godhand/cOmBase.h"
 
-extern void cOmBase_dieCommon(void *obj);
 extern void __builtin_delete(void *p);
 extern cSndSeEntry *cSnd_GetSeData(cSnd *self, int idx);
 extern int cSndSeVoice_CheckEnd(cSnd *self, int idx);
@@ -16,10 +17,6 @@ typedef struct EnemyOwner {
     char unk5B0[0x15B0 - 0x5B0];
     void *child;                        /* 0x15B0 owned object, dies with its owner */
 } EnemyOwner;
-
-
-
-
 
 __attribute__((section(".text.EnemyOwner_releaseChild")))
 void EnemyOwner_releaseChild(EnemyOwner *self)
@@ -54,22 +51,15 @@ void cSnd_CheckSeEnd(cSnd *self, int slot)
 }
 
 /* Destroy hook of the object with vtable D_0044EE38: hide and release the owned object, then run the base destroy. */
-typedef struct OwnedObj {
-    char unk000[0x250];
-    unsigned int objFlags;              /* 0x250 */
-} OwnedObj;
-
 typedef struct HolderObj {
     char unk000[0xF0];
     void *vt;                           /* 0xF0 */
     char unkF4[0x1BC];
-    OwnedObj *owned;                    /* 0x2B0 */
+    cObj *owned;                        /* 0x2B0 */
 } HolderObj;
 
 #define OBJ_F_HIDE  0x2                 /* objFlags bit 1 */
 
-
-extern void ReleaseObj(OwnedObj *obj);
 extern void func_002FBE28(HolderObj *self, int flag);
 
 __attribute__((section(".text.HolderObj_destroyOwned")))
@@ -88,7 +78,6 @@ void HolderObj_destroyOwned(HolderObj *self, int flag)
 #define MESS_BREAK_LIST_NUM  10
 
 extern void *D_003C23A4;                /* message table */
-
 
 __attribute__((section(".text.cMessDrawFont_isListedCode")))
 int cMessDrawFont_isListedCode(void *unused, unsigned short *code)

@@ -6,11 +6,11 @@
 #include "godhand/cObj.h"
 #include "godhand/cObjBase.h"
 #include "godhand/pl00.h"
+#include "godhand/cOmBase.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern int func_002DDAB0(void *a0, int a1, float f);
 extern int moveMotion(void *a0);
-extern void cOmBase_dieCommon(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);

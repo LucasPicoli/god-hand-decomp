@@ -3134,6 +3134,7 @@
 !include/godhand/cOm4f.h
 !include/godhand/cOmb0.h
 !include/godhand/cOmBase.h
+!include/godhand/cOmThrow.h
 !include/godhand/cOmbb.h
 !include/godhand/cOmWeapon.h
 !include/godhand/cSaveLoad.h
