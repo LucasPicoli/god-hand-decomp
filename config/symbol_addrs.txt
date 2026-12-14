@@ -50720,3 +50720,4 @@ SfdHn_acceptsRequest = 0x00353348; // type:func
 cRoomJump_findRecord = 0x002BEAA8; // type:func
 MWSFSVR_TakeFreeHn = 0x00349590; // type:func
 EaseStep_advance = 0x002B3190; // type:func
+func_0029F7D8 = 0x0029F7D8; // type:func
