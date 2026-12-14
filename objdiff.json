@@ -107745,6 +107745,17 @@
       }
     },
     {
+      "name": "asm/cod/000000.part9809",
+      "target_path": "expected/build/asm/cod/000000.part9809.o",
+      "base_path": "build/asm/cod/000000.part9809.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
       "name": "asm/cod/000000.part981",
       "target_path": "expected/build/asm/cod/000000.part981.o",
       "base_path": "build/asm/cod/000000.part981.o",
@@ -131581,6 +131592,18 @@
       "name": "src/cod/002c4350",
       "target_path": "expected/build/src/cod/002c4350.o",
       "base_path": "build/src/cod/002c4350.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/002c45a8",
+      "target_path": "expected/build/src/cod/002c45a8.o",
+      "base_path": "build/src/cod/002c45a8.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
