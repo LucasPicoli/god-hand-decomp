@@ -1,29 +1,25 @@
 /* sn-2.95.3-136: func_001F4CA8, set one of the seven custom ID item boxes: its UV rectangle,
  * the value func_002D6578 takes and its x position, by box mode and by D_00747A0C. */
 #include "godhand/CustomIDWork.h"
+#include "godhand/ColiseumEmDisp.h"
 
 extern int D_00747A0C;
-extern void func_002D65F8(char *w, float a, float b, float c, float d);
 extern void func_002D6578(char *w, int v);
-extern void SetCustomIDDispOneOrAll_1F4778(char *self, int id, int on);
 
-/* The custom ID screen, as far as the item boxes go. */
-typedef struct cIDItemScreen {
-    char unk000[0xF64];
-    CustomIDWork item[7];               /* 0xF64 */
-} cIDItemScreen;
+#define ITEM_FIRST  0x1F                /* the seven item boxes are elements 0x1F..0x25 */
 
-static inline void setItem(cIDItemScreen *self, int idx, float a, float b, float c, float d, int v, int x)
+static inline void setItem(ColiseumEmDisp *self, int idx, float a, float b, float c, float d,
+                           int v, int x)
 {
-    char *w = (char *)&self->item[idx];
+    CustomIDWork *item = &self->elem[ITEM_FIRST + idx];
 
-    func_002D65F8(w, a, b, c, d);
-    func_002D6578(w, v);
-    CustomIDWork_SetLocalPosX(&self->item[idx], x);
+    func_002D65F8(item, a, b, c, d);
+    func_002D6578((char *)item, v);     /* func_002D6578 still takes char * */
+    CustomIDWork_SetLocalPosX(item, x);
 }
 
 __attribute__((section(".text.func_001F4CA8")))
-void func_001F4CA8(cIDItemScreen *self, unsigned short idx, int mode, int on)
+void func_001F4CA8(ColiseumEmDisp *self, unsigned short idx, int mode, int on)
 {
 
     if (idx >= 7)
@@ -61,5 +57,5 @@ void func_001F4CA8(cIDItemScreen *self, unsigned short idx, int mode, int on)
             break;
         }
     }
-    SetCustomIDDispOneOrAll_1F4778((char *)self, idx + 0x1F, on);
+    SetCustomIDDispOneOrAll_1F4778(self, idx + ITEM_FIRST, on);
 }

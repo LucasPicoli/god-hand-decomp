@@ -4,12 +4,12 @@
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/DogRace.h"
+#include "godhand/ColiseumEmDisp.h"
 
 extern void cIDBase_initialize(void *p, int a, int b);
 extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
-extern void SetCustomIDDispOneOrAll_1F4778(void *p, int n, int f);
 extern void Panel_hideIcons(void *p);
 extern void func_001EDC28(void *p, int n);
 extern void func_001ED700(void *p, int n, int f);
@@ -18,17 +18,6 @@ extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void CustomIDWork_setDispAllButEight(void *p, int a, int b);
 extern void func_003A52F0(void *dst, int val, int n);
 extern cRoomSaveData D_005E9CB8[ROOMSAVE_PAGE_NUM];
-
-#define COLISEUMEM_ELEM_NUM       0x6F
-
-/* The coliseum display InitUiIdWorksAndShowAll builds: a cIDBase at 0x10 and
- * the CustomIDWork elements it animates from 0x60. (DogRace.h has the other three.) */
-typedef struct ColiseumEmDisp {
-    char unk000[0x10];
-    cIDBaseObj id;                      /* 0x010 */
-    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
-    CustomIDWork elem[COLISEUMEM_ELEM_NUM];     /* 0x060 */
-} ColiseumEmDisp;                       /* 0x3624 as far as it is known */
 
 /* Build the 0x6F custom-ID works of a UI object, then show all of them. */
 

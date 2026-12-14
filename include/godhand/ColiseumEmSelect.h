@@ -2,12 +2,18 @@
  *
  * The screen is a large object (more than 0x37E0 bytes). The fields below
  * are the ones the recovered methods touch; the rest stays unkNNN.
- * func_001F46E0 releases the sub-object at 0x60 (a cIDBase). cardNode at
- * 0x37D8 is a heap node owned by the screen; the node's word at -0x20 is its
- * heap. Offsets are exact.
+ * idBase at 0x60 is the display (ColiseumEmDisp.h); func_001F46E0 releases
+ * the cIDBase at display+0x10 (it passes a0 + 0x10 to cIDBase_release,
+ * 0x1F46EC). cardNode at 0x37D8 is a heap node owned by the screen; the
+ * node's word at -0x20 is its heap. Offsets are exact.
  */
 #ifndef GODHAND_COLISEUMEMSELECT_H
 #define GODHAND_COLISEUMEMSELECT_H
+
+#define COLISEUMEM_ELEM_NUM 0x6F    /* CustomIDWork elements of the display */
+
+/* The display at idBase (0x60); its layout is in ColiseumEmDisp.h. */
+typedef struct ColiseumEmDisp ColiseumEmDisp;
 
 typedef struct ColiseumEmSelect {
     char unk000[0x04];
@@ -23,6 +29,17 @@ typedef struct ColiseumEmSelect {
 void func_001F46E0(void *a0);
 void func_001F4700(void *a0);
 void func_001F4758(void *a0);
+/* Show (on != 0) or hide element id, or every element when id is COLISEUMEM_ELEM_NUM. */
+void SetCustomIDDispOneOrAll_1F4778(ColiseumEmDisp *self, int id, int on);
+/* Hide the gauge block 0x50..0x60, then show it again when on != 0. */
+void func_001F4928(ColiseumEmDisp *self, int on);
+/* Set item box idx (0..6, element 0x1F + idx): its texture rectangle, value and X by mode and
+ * D_00747A0C, then show or hide it. Nothing when idx >= 7. */
+void func_001F4CA8(ColiseumEmDisp *self, unsigned short idx, int mode, int on);
+/* Rebuild the status panel: hide it, then show only the frame, or set the four gauges (percent)
+ * and light the first lit of num pips. */
+void func_001F5650(ColiseumEmDisp *self, unsigned char mode, short gauge0, short gauge1,
+                   short gauge2, short gauge3, short num, short lit);
 /* Hide everything, show elements 0..9, elements 0x61..0x67 and the gauge block 0x50..0x60. */
 void DispMenu_open(void *self);
 /* Hide both marks of slot no and, if lit, show the left (right 0) or the right one. */
@@ -34,7 +51,7 @@ void CustomIDOwner_setTimeRow(void *self, unsigned short idx, int val, int show)
 /* Show or hide element 0x49 + value (value 0..6). */
 void func_001F5278(void *self, unsigned short value, int on);
 /* Place elements 8 and 9 at the Y of position idx (0..6) and show or hide them. */
-void CustomIDWork_placeByIndex(char *self, unsigned short idx, int on);
+void CustomIDWork_placeByIndex(ColiseumEmDisp *self, unsigned short idx, int on);
 /* Show or hide elements 0x61..0x67. */
 void CustomIDOwner_setAllShown(void *self, int on);
 /* Scale bar element 102 to b / a (at most 1) of element 100's f6C and start the arrows 97 and 98 bobbing. */

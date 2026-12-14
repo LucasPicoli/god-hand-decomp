@@ -3131,6 +3131,7 @@
 !include/godhand/cOmBreak.h
 !include/godhand/ColiseumBattle.h
 !include/godhand/ColiseumEmSelect.h
+!include/godhand/ColiseumEmDisp.h
 !include/godhand/cOm4f.h
 !include/godhand/cOmb0.h
 !include/godhand/cOmBase.h
