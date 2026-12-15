@@ -53,11 +53,15 @@ typedef struct CustomIDObj {
     float scale[2];             /* 0x40 */
     char unk48[4];
     COL color;                  /* 0x4C */
-    char unk50[0x34];
+    char unk50[0x20];
+    float uv[4];                /* 0x70 texture rectangle: u0, v0, u1, v1 */
+    char unk80[4];
     int number;                 /* 0x84 */
     char unk88[8];
     short messNo;               /* 0x90 */
 } CustomIDObj;
+
+typedef char CustomIDObj_chk_number[(int)&((CustomIDObj *)0)->number == 0x84 ? 1 : -1];
 
 typedef struct CustomIDWork {
     int unk00;
@@ -104,5 +108,7 @@ void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *self, COL from, COL to
 void CustomIDWork_SetColorAnimSin(CustomIDWork *self, COL from, COL to, unsigned short frames);
 /* Blend the scale's X from `from` to `to`; Y holds the object's current scale. */
 void func_002D69A8(CustomIDWork *self, float from, float to, unsigned short frames);
+/* Set the object's texture rectangle; nothing when no object is attached. */
+void func_002D65F8(CustomIDWork *self, float u0, float v0, float u1, float v1);
 
 #endif

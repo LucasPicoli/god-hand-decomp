@@ -37,12 +37,12 @@ int func_002D42B0(char *p)
 }
 
 __attribute__((section(".text.func_002D65F8")))
-void func_002D65F8(char *a0, float x, float y, float z, float w) {
-    if (*(int *)(a0 + 0x4) != 0) {
-        *(float *)(*(int *)(a0 + 0x4) + 0x70) = x;
-        *(float *)(*(int *)(a0 + 0x4) + 0x74) = y;
-        *(float *)(*(int *)(a0 + 0x4) + 0x78) = z;
-        *(float *)(*(int *)(a0 + 0x4) + 0x7C) = w;
+void func_002D65F8(CustomIDWork *self, float u0, float v0, float u1, float v1) {
+    if (self->obj != 0) {
+        self->obj->uv[0] = u0;
+        self->obj->uv[1] = v0;
+        self->obj->uv[2] = u1;
+        self->obj->uv[3] = v1;
     }
 }
 

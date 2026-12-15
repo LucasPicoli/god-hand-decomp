@@ -89,7 +89,9 @@ void func_001F3930(void *a0)
             *(T28 *)(s1 + 0x37A8) =
                 *(T28 *)&D_003BE8B0[*(short *)(s1 + 0x37D0) * 0x28];
             func_001F4248(s1, 1);
-            CustomIDWork_placeByIndex(s1 + 0x60, *(unsigned short *)(s1 + 0x37D2), 1);
+            /* s1 is the screen, still untyped here; its display is the object at idBase. */
+            CustomIDWork_placeByIndex((ColiseumEmDisp *)(s1 + 0x60),
+                                      *(unsigned short *)(s1 + 0x37D2), 1);
             func_001F55C0(s1 + 0x60, *(short *)(s1 + 0x37D6), 7,
                           *(short *)(s1 + 0x37D4));
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x15F, -1, -1, 0, 0);

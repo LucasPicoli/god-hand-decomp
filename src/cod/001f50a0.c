@@ -4,7 +4,6 @@
 #include "godhand/DispMgr.h"
 #include "godhand/ColiseumEmSelect.h"
 
-extern void SetCustomIDDispOneOrAll_1F4778(void *self, int entry, int on);
 extern void CustomIDWork_SetNumber(CustomIDWork *work, int n);
 extern void CustomIDWork_SetMessNo(CustomIDWork *work, int messNo);
 extern int ReturnOne_1F6FA0(void *self);

@@ -5,10 +5,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/rollObj.h"
-#include "godhand/ColiseumEmSelect.h"
+#include "godhand/ColiseumEmDisp.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetLocalPosY(char *work, int y);
-extern void SetCustomIDDispOneOrAll_1F4778(char *self, int id, int on);
 extern void StoreVecFromFieldB0_2B6160(float *out, void *obj);
 extern void cNode_setTranslationFromWorld(void *self, float *pos);
 extern void func_002FBED0(void *self);
@@ -27,16 +26,16 @@ extern PosTbl D_0042BFD0;               /* local Y of the second work entry per 
 
 /* Place the two work entries at the Y values of position `idx` (0..6) and set the visibility of ids 8 and 9. */
 __attribute__((section(".text.CustomIDWork_placeByIndex")))
-void CustomIDWork_placeByIndex(char *self, unsigned short idx, int on)
+void CustomIDWork_placeByIndex(ColiseumEmDisp *self, unsigned short idx, int on)
 {
     PosTbl a;
     PosTbl b;
 
     if (idx < POS_NUM) {
         a = D_0042BFB0;
-        CustomIDWork_SetLocalPosY(self + 0x440, a.w[idx]);
+        CustomIDWork_SetLocalPosY(&self->elem[8], a.w[idx]);
         b = D_0042BFD0;
-        CustomIDWork_SetLocalPosY(self + 0x4BC, b.w[idx]);
+        CustomIDWork_SetLocalPosY(&self->elem[9], b.w[idx]);
         SetCustomIDDispOneOrAll_1F4778(self, 8, on);
         SetCustomIDDispOneOrAll_1F4778(self, 9, on);
     }
