@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfHn.h"
 
-extern void mwsftag_GetAinfFromSj(void);
 extern void mwsftag_GetSFXinfFromAinf(void *a0);
 extern void sfsee_ExecHeadAnaly(void);
 extern void sfsee_ExecFinAnaly(void *a0);
@@ -13,11 +13,12 @@ extern void Obj33F8_Tramp_0033B658_FC70(void *obj);
 extern void func_003A52F0(void *obj, int a1, int a2);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 
+/* When mw has a tag joint, record its AINF tag, then the SFX info from it. */
 __attribute__((section(".text.MWSFTAG_UpdateTagInf")))
-void MWSFTAG_UpdateTagInf(void *obj) {
-    if (*(int *)((char*)obj + 0x17C) != 0) {
-        mwsftag_GetAinfFromSj();
-        mwsftag_GetSFXinfFromAinf(obj);
+void MWSFTAG_UpdateTagInf(MwsfHn *mw) {
+    if (mw->tagSj != 0) {
+        mwsftag_GetAinfFromSj(mw);
+        mwsftag_GetSFXinfFromAinf(mw);
     }
 }
 

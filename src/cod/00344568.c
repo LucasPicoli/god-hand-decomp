@@ -1,37 +1,30 @@
 /* cygnus-2.96: func_00344568, allocates a buffer for a creator handle (own pool or user malloc) and records it. */
 #include "godhand/globals.h"
-typedef struct {
-    char pad0[0x1EC];
-    int pool;          /* 0x1EC */
-    char pad1F0[0x200 - 0x1F0];
-    int nbuf;          /* 0x200 */
-    void *buf[0x20];   /* 0x204 */
-} MwsfCre;
+#include "godhand/mwsfd.h"
 
-extern void MWSFSVM_Error(char *msg);
-extern void *mwsfcre_OrgMalloc(MwsfCre *c, int size);
+extern void *mwsfcre_OrgMalloc(MwsfdHn *hn, int size);
 extern void *mwsfcre_UsrMalloc(int size);
-extern int mwsfcre_IncMallocCnt(MwsfCre *c);
+extern int mwsfcre_IncMallocCnt(void *a0);
 
 __attribute__((section(".text.func_00344568")))
-void *func_00344568(MwsfCre *c, int size)
+void *func_00344568(MwsfdHn *hn, int size)
 {
-    int *pool = &c->pool;
+    int *pool = &hn->pool;
     void *p;
 
-    if (c->nbuf >= 0x20) {
+    if (hn->nbuf >= MWSFD_BUF_NUM) {
         MWSFSVM_Error(D_00457748);
         return 0;
     }
     if (size < 0)
         return 0;
     if (*pool != 0)
-        p = mwsfcre_OrgMalloc(c, size);
+        p = mwsfcre_OrgMalloc(hn, size);
     else
         p = mwsfcre_UsrMalloc(size);
     if (p != 0) {
-        c->buf[c->nbuf] = p;
-        mwsfcre_IncMallocCnt(c);
+        hn->buf[hn->nbuf] = p;
+        mwsfcre_IncMallocCnt(hn);
     }
     return p;
 }

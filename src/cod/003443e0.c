@@ -11,7 +11,7 @@ extern int Forward327D90_349AB8(void *p);
 extern void func_00342B98(void *p);
 extern void MWSFCRE_DestroySfd(void *sfd);
 extern void MWSST_Destroy(MwsfdSlot *slot);
-extern void mwsfcre_AllFree(MwsfdHn *self);
+extern void mwsfcre_AllFree(void *a0);
 extern int func_00344790(MwsfdHn *self);
 extern void *func_003A52F0(void *p, int c, int n);
 
@@ -41,8 +41,8 @@ void func_003443E0(MwsfdHn *self)
     if (self->sub1E0 != 0) {
         self->sub1E0->vt->destroy(self->sub1E0);
     }
-    if (self->unk2D0 != 0) {
-        func_00342B98(self->unk2D0);
+    if (self->kg != 0) {
+        func_00342B98(self->kg);
     }
     if (self->sfd != 0) {
         MWSFCRE_DestroySfd(self->sfd);

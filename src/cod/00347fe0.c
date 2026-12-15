@@ -14,13 +14,13 @@ void RestartSingleLoop(MwsfHn *mw)
     mw->busy = 1;
     switch (mode) {
     case 1:
-        mwPlyStartFnameLp(mw, mw->f1A4);
+        mwPlyStartFnameLp(mw, mw->fname);
         break;
     case 2:
         mwPlyStartAfsLp(mw, mw->f2EC, mw->f2F0);
         break;
     case 3:
-        mwPlyStartFnameRangeLp(mw, mw->f1A4, mw->f2F4, mw->f2F8);
+        mwPlyStartFnameRangeLp(mw, mw->fname, mw->f2F4, mw->f2F8);
         break;
     }
     mw->busy = 0;

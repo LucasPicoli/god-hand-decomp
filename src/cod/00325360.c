@@ -225,7 +225,7 @@ void sfmpv_UpdateFlowCnt(int *a0) {
 }
 
 __attribute__((section(".text.mwsfcre_AllFree")))
-void mwsfcre_AllFree(int *a0) {
+void mwsfcre_AllFree(void *a0) {
     int i;
     int *p;
     i = 0x1F;
