@@ -14,7 +14,6 @@ extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void Adjust_theta_vec(float *p);
 extern void MtxInitRotVec(void *a0, void *a1, int a2);
 extern void CopyVec3ToField30_147C40(void *a0, void *a1);
 extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
@@ -83,6 +82,7 @@ void func_00278C30(void *a0)
 
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
+#include "godhand/angle.h"
 
 __attribute__((section(".text.func_001881F0")))
 void func_001881F0(void *a0)

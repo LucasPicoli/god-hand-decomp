@@ -3,10 +3,10 @@
 /* sn-2.95.3-136 */
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
+#include "godhand/angle.h"
 
 extern void KillEffect(int a0, int a1, int a2);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void Adjust_theta_vec(float *p);
 extern char D_005864F0[];
 
 #define FALL_SPIN       0.87266463f     /* 50 degrees, the spin step of parts 0..2 */
