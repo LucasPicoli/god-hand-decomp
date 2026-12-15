@@ -1,13 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/Obj3290Pool.h"
 
-extern void Obj3290_Tramp_0033E678_9028();
-extern void Obj3290_Tramp_0033E690_9040(void);
 extern void func_00330AD0(int a0);
 extern void func_0033F1A8(int a0, int a1);
 extern void func_00330BB0(int a0, int a1, int a2);
 extern void func_003280D8(int a0, int a1);
-extern void adxstmf_stat_exec(void *a0);
 
 __attribute__((section(".text.func_003288E0")))
 void func_003288E0(void *a0)
@@ -109,7 +107,8 @@ void func_003288E0(void *a0)
     if (*(char *)(s0 + 0x1) == 2) {
         if (*(char *)(s0 + 0x49) == 1) {
             if (*(char *)(s0 + 0x45) == 0) {
-                return adxstmf_stat_exec(s0);
+                /* s0 is the stream read through raw offsets above */
+                return adxstmf_stat_exec((ADXStm *)s0);
             }
         }
     }

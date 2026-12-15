@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/Obj3290Pool.h"
 
-extern void Obj3290_Tramp_0033E678_9028(void *a0);
-extern int Obj3290_Tramp_0033E690_9040(void);
 extern int Obj3270_GetVia4_0033CE98_77A0(int a0);
 extern void Tramp_003302B0_003302E0(int *a0);
 extern int Forward33B568_33B688(void);
@@ -10,8 +9,8 @@ extern int Forward33B5C8_33B6B8(void);
 extern void func_003B1F28(int *a0);
 
 __attribute__((section(".text.func_00328300")))
-int func_00328300(void *a0) {
-    Obj3290_Tramp_0033E678_9028(a0);
+void func_00328300(void *a0) {
+    Obj3290_Tramp_0033E678_9028();
     if ((*(int*)a0 & 0xFFFF00) == 0x10200) {
         *(char*)((char*)a0 + 0x48) = 1;
         if (*(signed char*)((char*)a0 + 0x47) == 1) {
@@ -20,7 +19,7 @@ int func_00328300(void *a0) {
     } else {
         *(char*)((char*)a0 + 1) = 1;
     }
-    return Obj3290_Tramp_0033E690_9040();
+    Obj3290_Tramp_0033E690_9040();
 }
 
 __attribute__((section(".text.adxt_set_outpan")))

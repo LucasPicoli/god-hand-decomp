@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/ADXStm.h"
 #include "godhand/adxsjd.h"
 
-extern char D_003D04D0[];
 extern int Obj3270_GetVia4_0033CE98_77A0(void *a0);
 extern int GetVia4_Obj33C8_GetByte_D_327950(char *a0);
 extern void func_00332808(char *a, char *b);
@@ -22,7 +22,7 @@ void ADXSTM_Finish(void) {
     v0 = *p - 1;
     *p = v0;
     if (v0) return;
-    func_003A52F0(D_003D04D0, 0, 0xF00);
+    func_003A52F0(D_003D04D0, 0, sizeof D_003D04D0);
 }
 
 __attribute__((section(".text.func_0032A4E0")))

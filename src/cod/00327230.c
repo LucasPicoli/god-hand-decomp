@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/Obj3290Pool.h"
 
-extern void Obj3290_Tramp_0033E678_9028(void);
-extern void Obj3290_Tramp_0033E690_9040(void);
 extern int Obj33C8_GetField_18(void *sj);
 
 typedef struct SJ SJ;

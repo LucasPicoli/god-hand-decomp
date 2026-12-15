@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/ADXStm.h"
 
 extern void sfmps_ShortSupply(void *hn, int *out);
 extern int (*D_00459680[])(void *hn, int a1, void *dst, int n, long long first);
@@ -70,16 +71,17 @@ int StreamReadBlock(char *hn, void *dst, int max, int *outLen, int *outStatus)
     return ret;
 }
 
-/* Forwards x to the small-size or the large-size allocator by n (threshold 0x100), zero for the other three arguments.
+/* Creates a stream on sj from the pool with no file (fd, ofst and size 0): by
+   ADXSTMF_CreateCvfsRt when n < 0x100, else by ADXSTMF_CreateCvfs.
    The long return type is what keeps the two calls non-tail under cygnus-2.96 (void and int both sibcall). */
 
 
 
 __attribute__((section(".text.AdxAlloc_Forward")))
-long AdxAlloc_Forward(int x, int n)
+long AdxAlloc_Forward(SjObj *sj, int n)
 {
     if (n < 0x100)
-        ADXSTMF_CreateCvfsRt(0, 0, 0, x);
+        ADXSTMF_CreateCvfsRt(0, 0, 0, sj);
     else
-        ADXSTMF_CreateCvfs(0, 0, 0, x);
+        ADXSTMF_CreateCvfs(0, 0, 0, sj);
 }

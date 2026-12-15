@@ -13,6 +13,10 @@
 #define ADXSTM_SECTOR_SIZE  0x800
 #define ADXSTM_SECTOR_SHIFT 11
 
+/* ADXStm.used */
+#define ADXSTM_FREE         0
+#define ADXSTM_USED         1   /* set by ADXSTMF_SetupHandleMember */
+
 /* ADXStm.stat */
 #define ADXSTM_STAT_EOF     3
 #define ADXSTM_STAT_ERR     4
@@ -20,12 +24,14 @@
 /* ADXStm.limit when no sector limit is set. */
 #define ADXSTM_NO_LIMIT     0xFFFFF
 
+#define ADXSTM_POOL_NUM     40
+
 /* One of the pool of ADX streams (0x60 bytes each, from D_003D04D0). */
 typedef struct ADXStm {
     Sint8 used;                 /* 0x00 */
     Sint8 stat;                 /* 0x01 */
     Sint8 reading;              /* 0x02 1 while a read request is out */
-    Sint8 unk03;
+    Sint8 rt;                   /* 0x03 1 when made by ADXSTMF_CreateCvfsRt */
     SjObj *sj;                  /* 0x04 */
     int *fd;                    /* 0x08 the cvFs handle */
     int ofst;                   /* 0x0C first sector of the source in the file */
@@ -52,11 +58,31 @@ typedef struct ADXStm {
 } ADXStm;
 typedef char ADXStm_size_check[(sizeof(ADXStm) == 0x60) ? 1 : -1];
 
+/* The stream pool: ADXSTMF_CreateCvfs takes from entries D_003D04BC on,
+ * ADXSTMF_CreateCvfsRt from D_003D04B4 on. */
+extern ADXStm D_003D04D0[ADXSTM_POOL_NUM];
+
 extern int D_003D04C8;          /* read errors before a stream gives up; negative retries forever */
 extern int D_003D8498;
 extern Sint8 D_003D849C;
 
 /* Count a read that found no SJ to read into (adds one to D_003D04CC). */
 int Obj0000_PostInc_D_003D04CC_3284A0(void);
+
+/* Set stm up to read size bytes of fd from sector ofst into sj, inside the CRI
+ * lock pair. */
+void ADXSTMF_SetupHandleMember(ADXStm *stm, int *fd, int ofst, int size, SjObj *sj);
+
+/* Take the first free stream of the D_003D04B8 entries from D_003D04B4 on, set
+ * it up on fd and mark it rt; 0 when none is free. */
+ADXStm *ADXSTMF_CreateCvfsRt(int *fd, int ofst, int size, SjObj *sj);
+
+/* Take the first free stream of the D_003D04C0 entries from D_003D04BC on and
+ * set it up on fd, not rt; 0 when none is free. */
+ADXStm *ADXSTMF_CreateCvfs(int *fd, int ofst, int size, SjObj *sj);
+
+/* Step stm: retire a finished or failed read into the SJ, or start the next
+ * sector read (003284b8.c). */
+void adxstmf_stat_exec(ADXStm *stm);
 
 #endif /* GODHAND_ADXSTM_H */
