@@ -3,23 +3,18 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
+#include "godhand/cOmBase.h"
 
 extern int D_00586AF0;
 extern void func_00297B20(void *a, void *b);
 extern void func_00297B40(void *a, void *b);
 extern void ScrollLayer_hideAtEnd(void);
 extern void func_00298460(void);
-extern void cOmBase_dieCommon(void *obj);
 extern char D_007419A0[];
 extern void espSys_effDataRelease(void *sys, int effNo);
 extern void SetField214PtrThenInit_1B6F38(cGameObj *self, int flag);
 
 /* Register the pair of hook callbacks at D_00586AF0. */
-
-
-
-
-
 
 __attribute__((section(".text.RegisterCostumeHookPair")))
 void RegisterCostumeHookPair(void)
@@ -95,12 +90,6 @@ void StateObj_runStep(StateObj *self)
 }
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
 
 /* Destructor of a game object subclass: set its method table, release effect data 0x241, run the base destructor. */
 __attribute__((section(".text.cGameObj_destructSubclassB")))

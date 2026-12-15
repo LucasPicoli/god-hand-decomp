@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
 
-extern void cOmBase_dieCommon(void);
 extern void StateObj_runHandler(void);
 extern void func_001BC0A0(void);
 
@@ -16,8 +15,8 @@ void func_0019AE28(cOmBase *self) {
 }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0019B760")))
-void Tramp_func_001B79B0_0019B760(void) {
-    cOmBase_dieCommon();
+void Tramp_func_001B79B0_0019B760(cOmBase *self) {
+    cOmBase_dieCommon(self);
 }
 
 __attribute__((section(".text.func_0019BDB8")))
@@ -39,7 +38,7 @@ __attribute__((section(".text.func_0019C518")))
 void func_0019C518(void) { func_001BC0A0(); }
 
 __attribute__((section(".text.Tramp_func_001B79B0_0019CD80")))
-void Tramp_func_001B79B0_0019CD80(void) { cOmBase_dieCommon(); }
+void Tramp_func_001B79B0_0019CD80(cOmBase *self) { cOmBase_dieCommon(self); }
 
 __attribute__((section(".text.func_0019D538")))
 void func_0019D538(void) { func_001BC0A0(); }

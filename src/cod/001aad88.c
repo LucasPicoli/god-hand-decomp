@@ -10,7 +10,6 @@ extern char D_0071B7C0[];
 extern char D_0071B840[];
 extern char D_0071B8C0[];
 extern void func_00307060(char *a0);
-extern void cOmBase_dieCommon(void *self);
 
 __attribute__((section(".text.setAlphaScrollLayer")))
 void setAlphaScrollLayer(int a0, float f12) {
@@ -120,17 +119,21 @@ void func_001B15C8(void *a0, int a1, int a2, float *a3, float *t0) {
     }
 }
 
+/* Phase 11 of D_003BDC80, the cOmHitStagger phase table func_001AF098 runs:
+ * set unk531 to -1 and release the object. */
 __attribute__((section(".text.func_001B15A8")))
-void func_001B15A8(char *self)
+void func_001B15A8(cOmBase *self)
 {
-    self[0x531] = -1;
+    self->unk531 = -1;
     cOmBase_dieCommon(self);
 }
 
+/* Mode 1 of D_003BDE88, the cOmFallGimmick mode table func_001C9860 runs:
+ * set unk531 to -1 and release the object. */
 __attribute__((section(".text.func_001CF140")))
-void func_001CF140(char *self)
+void func_001CF140(cOmBase *self)
 {
-    self[0x531] = -1;
+    self->unk531 = -1;
     cOmBase_dieCommon(self);
 }
 

@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/cOmBase.h"
+#include "godhand/cOmThrow.h"
 #include "godhand/cSnd.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
@@ -11,12 +11,9 @@ extern void cSndMemHeap_ResetFirstBlk(void *);
 extern void MessWin_closeIfNoEndCode(void *);
 extern void func_002B45E8(void *);
 extern char *D_003C23A4;
-extern void cOmBase_dieCommon(void *a0);
 extern void SdeStrPlay(int);
 
 /* cOmBase_setTexChange — sn-2.95.3-136 */
-
-
 
 /* Start a texture exchange on this object's model: the new texture is looked up by texKey. */
 __attribute__((section(".text.cOmBase_setTexChange")))
@@ -27,7 +24,6 @@ void cOmBase_setTexChange(cOmBase *self, int arg) {
 }
 
 /* cSndMemHeap_OpenRoot — sn-2.95.3-136 */
-
 
 /* Sets up a sound heap that starts at an address and spans a size. Its parent is itself. */
 __attribute__((section(".text.cSndMemHeap_OpenRoot")))
@@ -43,10 +39,6 @@ void cSndMemHeap_OpenRoot(cSndMemHeap *heap, int start, int size) {
 
 /* func_002B3B70 — sn-2.95.3-136 */
 
-
-
-
-
 __attribute__((section(".text.func_002B3B70")))
 int func_002B3B70(char *a0) {
     if (func_002AEF90(D_003C23A4) == 0 ||
@@ -60,31 +52,24 @@ int func_002B3B70(char *a0) {
     return 2;
 }
 
-/* func_001C8DD8 — sn-2.95.3-136 */
-struct VtEnt { short delta; short index; void *pfn; };
-
-
-
+/* End a throw: release give if it has one; then die when unk640 is set,
+ * otherwise call vtable entry 20. */
 __attribute__((section(".text.func_001C8DD8")))
-void func_001C8DD8(char *a0) {
-    struct VtEnt *vt;
-    if (*(int *)(a0 + 0x600) != 0) {
-        if (cDamageManage_ReleaseDamageGive(&D_00574380, *(void **)(a0 + 0x600)) != 0) {
-            *(int *)(a0 + 0x600) = 0;
-            *(int *)(a0 + 0x604) = -1;
+void func_001C8DD8(cOmThrow *self) {
+    if (self->give != 0) {
+        if (cDamageManage_ReleaseDamageGive(&D_00574380, self->give) != 0) {
+            self->give = 0;
+            self->sphereId = -1;
         }
     }
-    if (*(unsigned char *)(a0 + 0x640) != 0) {
-        cOmBase_dieCommon(a0);
+    if (self->unk640 != 0) {
+        cOmBase_dieCommon(&self->base);
         return;
     }
-    vt = *(struct VtEnt **)(a0 + 0x214);
-    ((void (*)(void *))vt[20].pfn)(a0 + vt[20].delta);
+    CVCALL_FN(&self->base, 20, void (*)(void *))(CVCALL_THIS(&self->base, 20));
 }
 
 /* func_0037A5F0 — sn-2.95.3-136 */
-
-
 
 __attribute__((section(".text.func_0037A5F0")))
 void func_0037A5F0(char *a0) {

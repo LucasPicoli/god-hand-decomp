@@ -9,7 +9,6 @@
 
 extern int SearchData(int a0, void *a1, int a2);
 extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int a4);
-extern void ReleaseObj(void *a0);
 extern void cOmBase_setTexChange(void *a0, int a1);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cNode_updateWorldMatrix(void *a0);
@@ -87,9 +86,7 @@ void func_00270C78(cEm00 *self) {
 }
 
 #include "godhand/vu0.h"
-
-
-
+#include "godhand/cObj.h"
 
 __attribute__((section(".text.func_002B60D0")))
 void *func_002B60D0(void *a0, void *a1) {

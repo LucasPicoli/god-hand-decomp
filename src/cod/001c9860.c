@@ -6,13 +6,13 @@ extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void cModel_ScrollTexture(void *a0, float f);
 extern void func_001CF3A8(char *self);
 extern void cModel_calcParts(void *a0);
-extern void cOmBase_dieCommon(void *a0);
 
 #include "godhand/cModel.h"
 #include "godhand/emPhaseTable.h"
 #include "godhand/cDamageGive.h"
 #include "godhand/cOmHitVolumeSetup.h"
 #include "godhand/vecInline.h"
+#include "godhand/cOmBase.h"
 
 /* A gimmick with two damage-give volumes that are parked every frame before its phase runs. */
 typedef struct cOmFallGimmick {
@@ -62,7 +62,7 @@ void func_001C9860(cOmFallGimmick *self)
     vec3_copy(&self->base.posA.x, &self->base.pos->x);
     vec3_copy(&self->base.posB.x, &self->base.rot.x);
     if (self->unk600 == 0 && self->base.pos->y < -1000.0f)
-        cOmBase_dieCommon(self);
+        cOmBase_dieCommon(&self->base);
     if (self->base.actorId == 0x390)
         self->unk668 = 0x3E7;
 }

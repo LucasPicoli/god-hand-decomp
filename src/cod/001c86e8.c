@@ -3,25 +3,12 @@
 #include "godhand/fpu.h"
 #include "godhand/capVu0.h"
 #include "godhand/cCollisionSolid.h"
-#include "godhand/cOmBase.h"
+#include "godhand/cOmThrow.h"
 #include "godhand/cModel.h"
 #include "godhand/cEmManage.h"
 
-/* The thrown object these phases run (phase table D_003BDE50); no header type
- * yet. It is a cOmBase: func_001C8DD8 releases its give at 0x600, then ends it
- * through cOmBase_dieCommon when the byte at 0x640 is set and calls its method
- * 20 otherwise. */
-typedef struct ThrownObj {
-    cOmBase base;
-    char unk5E0[0x610 - 0x5E0];
-    cVec vel;                           /* 0x610 */
-    float life;                         /* 0x620 frames left in flight */
-} ThrownObj;
-
 typedef struct LineObjB LineObjB;
 
-/* Defined on char * in 001b7de8.c; the (char *) casts go when that definition is typed. */
-extern void func_001C8DD8(char *a0);
 /* Defined on 0017d488.c's own LineObjB view; the (LineObjB *) cast goes when that record is typed. */
 extern void LineObjB_checkWaterHit(LineObjB *self);
 
@@ -31,7 +18,7 @@ extern void LineObjB_checkWaterHit(LineObjB *self);
  * method 20). Otherwise it counts its life down, is handed over the same way
  * at 0 and checks for water, on that last frame too. Other steps do nothing. */
 __attribute__((section(".text.func_001C86E8")))
-void func_001C86E8(ThrownObj *self)
+void func_001C86E8(cOmThrow *self)
 {
     cVec to;
     cVec from;
@@ -78,11 +65,11 @@ void func_001C86E8(ThrownObj *self)
         if (ChkLine(&from, &to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, 1) != 0) {
             cVec_copy3(self->base.pos, &hit);
             self->base.pos->y += 0.3f;
-            func_001C8DD8((char *)self);
+            func_001C8DD8(self);
         } else {
             self->life -= rate;
             if (self->life <= 0.0f)
-                func_001C8DD8((char *)self);
+                func_001C8DD8(self);
             LineObjB_checkWaterHit((LineObjB *)self);
         }
         break;

@@ -32,25 +32,25 @@ int func_002F1B60(EffModelObj *self)
     }
     if (cGameObj_vt(self->model)->initial((char *)self->model + cGameObj_vt(self->model)->initialDelta) == 0) {
         func_002D9F68(self, (int)D_0044ED48);
-        ReleaseObj((char *)self->model);
+        ReleaseObj((cObj *)self->model);
         return 0;
     }
     if (self->mode >= EFFOBJ_MODE_MAX) {
         func_002D9F68(self, (int)D_0044ED68);
-        ReleaseObj((char *)self->model);
+        ReleaseObj((cObj *)self->model);
         return 0;
     }
     if (self->mode & EFFOBJ_MODE_T32) {
         tex = espSys_getEffT32Addr(D_007419A0, self->rec->t32Kind, self->t32Idx);
         if (tex == 0) {
             func_002D9F68(self, (int)D_0044ED80);
-            ReleaseObj((char *)self->model);
+            ReleaseObj((cObj *)self->model);
             return 0;
         }
     }
     if (cModel_setupModel(self->model, mdl, tex, 0, 0) == 0) {
         func_002D9F68(self, (int)D_0044EDA0);
-        ReleaseObj((char *)self->model);
+        ReleaseObj((cObj *)self->model);
         return 0;
     }
     if (self->effGroup != 0) {
