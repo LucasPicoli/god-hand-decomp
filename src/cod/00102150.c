@@ -248,7 +248,7 @@ void func_00102150(void *a0)
 {
     cVec buf;
     struct AK_HIT_INFO *w;
-    unsigned short *hit;
+    struct AK_HIT_INFO *hit;
     cGameObj *s1 = a0;
     cGameObj *s3;
 
@@ -299,7 +299,9 @@ void func_00102150(void *a0)
         VU0_SQC2_VF0(&buf, 0);
         if (func_001329C0(a0, &buf, 0, &hit, 20.0f) != 0) {
             y = buf.y;
-            s1->groundKind = *hit;
+            /* (unsigned short *): AK_HIT_INFO's layout isn't known; retail reads its first halfword
+             * (lhu at 0x102300). */
+            s1->groundKind = *(unsigned short *)hit;
         }
         *(float *)((char *)s1 + 0x5BC) = *(float *)((char *)s1 + 0x5BC) - *(float *)((char *)s1 + 0x5B8);
         s1->pos->y = s1->pos->y + *(float *)((char *)s1 + 0x5BC);
