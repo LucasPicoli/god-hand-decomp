@@ -16,12 +16,42 @@
 typedef struct espMemNode {
     struct espMemNode *prev;    /* 0x00 */
     struct espMemNode *next;    /* 0x04 */
-    char unk08[4];
+    unsigned char used;         /* 0x08 set when func_00306F88 hands the node out */
+    unsigned char unk09;        /* 0x09 */
+    short refs;                 /* 0x0A references: func_00306ED8 adds one, func_00306F10
+                                 * frees the node at 0 */
     char *base;                 /* 0x0C */
     unsigned short size;        /* 0x10 in 16-byte units */
+    unsigned short age;         /* 0x12 frames; func_00306E38 frees the entry at 900 */
+    char pad14[4];              /* 0x14 never read or written */
 } espMemNode;
 
+typedef char espMemNode_chk_base[(int)&((espMemNode *)0)->base == 0x0C ? 1 : -1];
+typedef char espMemNode_size_check[sizeof(espMemNode) == 0x18 ? 1 : -1];
+
 #define ESP_MEM_HEAD_OFS 0x4200
+#define ESP_MEM_NODE_NUM 32
+#define ESP_MEM_BLOCK_NUM 1000
+
+/* The effect memory pool (D_00743250): its nodes, a slot table, the 16-byte
+ * blocks the nodes hand out, and the free-list head. */
+typedef struct espMemPool {
+    espMemNode nodes[ESP_MEM_NODE_NUM];         /* 0x0000 */
+    espMemNode *slots[ESP_MEM_NODE_NUM];        /* 0x0300 */
+    cVec blocks[ESP_MEM_BLOCK_NUM];             /* 0x0380 */
+    espMemNode head;                            /* 0x4200 */
+} espMemPool;
+
+typedef char espMemPool_head_check[(int)&((espMemPool *)0)->head == ESP_MEM_HEAD_OFS ? 1 : -1];
+/* 0x4218: the bss runs from D_00743250 to the next aligned label, D_00747470. */
+typedef char espMemPool_size_check[sizeof(espMemPool) == 0x4218 ? 1 : -1];
+
+/* Reset the pool: each block's x, y and z set to 0 (w is left as it is), words
+ * 0x00-0x13 of every node and the slots cleared, and one node holding all the
+ * blocks linked after the head. */
+extern void func_00306D18(espMemPool *self);
+/* The first node whose used byte is 0, now marked used; 0 when all are. */
+extern espMemNode *func_00306F88(espMemPool *self);
 
 extern int func_00305858(int *entry, int force);
 extern int *func_003058D8(void *sys, int kind);
