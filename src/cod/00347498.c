@@ -6,10 +6,10 @@
 extern Sint8 D_00458C98[];      /* "CRITAGS" */
 extern Sint8 D_00458CA0[];      /* "CRITAGE" */
 
-/* Search tagSj's data for the tag between "CRITAGS" and "CRITAGE" (the AINF
- * tag). No data on tagSj, or no tag in it: ainf is set and empty. A user
- * buffer: the tag is copied there and tagSj's data is moved back to its free
- * side and the joint reset. No user buffer: ainf points into tagSj and the
+/* Search tagSj's data for the "CRITAGS" tag (the AINF tag); a "CRITAGE" tag
+ * ends the search. No data on tagSj, or no tag in it: ainf is set and empty. A
+ * user buffer: the tag is copied there and tagSj's data is moved back to its
+ * free side and the joint reset. No user buffer: ainf points into tagSj and the
  * user SJ is cleared. */
 __attribute__((section(".text.mwsftag_GetAinfFromSj")))
 void mwsftag_GetAinfFromSj(MwsfHn *mw)
@@ -22,6 +22,7 @@ void mwsftag_GetAinfFromSj(MwsfHn *mw)
     SjObj *sj;
     int n;
 
+    /* ainf and usr: going through mw instead comes out 3 and 5 instructions short */
     ainf = &mw->ainf;
     sj = mw->tagSj;
     n = sj->vt->getNumData(sj, 1);

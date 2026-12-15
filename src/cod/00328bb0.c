@@ -5,7 +5,7 @@
 
 extern void func_00352AA0(SftimTc *src, SftimTc *dst);
 
-/* With the lock held, step every stream in use in the pool, then release the lock. */
+/* If the pool lock is free, take it, step every stream in use, then release it. */
 __attribute__((section(".text.func_00328BB0")))
 void func_00328BB0(void) {
     int i;

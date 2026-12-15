@@ -9,6 +9,7 @@ extern int mwsfcre_IncMallocCnt(void *a0);
 __attribute__((section(".text.func_00344568")))
 void *func_00344568(MwsfdHn *hn, int size)
 {
+    /* a pointer: reading hn->pool directly comes out 2 instructions short */
     int *pool = &hn->pool;
     void *p;
 

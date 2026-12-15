@@ -22,7 +22,8 @@ typedef struct espMemNode {
                                  * frees the node at 0 */
     char *base;                 /* 0x0C */
     unsigned short size;        /* 0x10 in 16-byte units */
-    unsigned short age;         /* 0x12 frames; func_00306E38 frees the entry at 900 */
+    unsigned short age;         /* 0x12 frames; at 900 func_00306E38 frees the entry if
+                                 * refs is 0 */
     char pad14[4];              /* 0x14 never read or written */
 } espMemNode;
 
@@ -43,12 +44,12 @@ typedef struct espMemPool {
 } espMemPool;
 
 typedef char espMemPool_head_check[(int)&((espMemPool *)0)->head == ESP_MEM_HEAD_OFS ? 1 : -1];
-/* 0x4218: the bss runs from D_00743250 to the next aligned label, D_00747470. */
+/* 0x4218, then 8 bytes of padding up to the next bss object, D_00747470. */
 typedef char espMemPool_size_check[sizeof(espMemPool) == 0x4218 ? 1 : -1];
 
 /* Reset the pool: each block's x, y and z set to 0 (w is left as it is), words
- * 0x00-0x13 of every node and the slots cleared, and one node holding all the
- * blocks linked after the head. */
+ * 0x00-0x13 of every node and of the head, and the slots, cleared, and one node
+ * holding all the blocks linked after the head. */
 extern void espMemPool_reset(espMemPool *self);
 /* The first node whose used byte is 0, now marked used; 0 when all are. */
 extern espMemNode *func_00306F88(espMemPool *self);

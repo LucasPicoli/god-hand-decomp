@@ -1,5 +1,5 @@
 /* SN ProDG ee-gcc 2.95.3: func_00306E38, ages the 32 pool entries; an entry that reaches 900 frames
- * is released and freed. */
+ * is freed if it has no references. */
 extern int func_00306ED8(char *pool, unsigned int i);
 extern int func_00306F10(char *pool, unsigned int i);
 

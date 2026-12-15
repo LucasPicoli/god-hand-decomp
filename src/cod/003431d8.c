@@ -26,6 +26,7 @@ int mwsfcre_MallocTab(MwsfdHn *hn, MwsfdCrePrm *prm, void **tab)
     h = prm->h;
     nfrm = prm->nfrm;
     fmt = mwsfcre_ConvBufFmtFromMwsfd(prm->fmt);
+    /* bw and bh: dividing inside each product comes out 8 instructions long */
     bw = w / 16;
     bh = h / 16;
     if (fmt == 2) {

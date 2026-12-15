@@ -71,7 +71,8 @@ int Obj0000_PostInc_D_003D04CC_3284A0(void);
 
 /* Set stm up to read size bytes of fd from sector ofst into sj, inside the CRI
  * lock pair: stat 1, nsct and nsct2 the size in sectors rounded up, cursct 0,
- * the three fill levels from sj only when sj is set, then used = 1 and unk44 0. */
+ * ndata0 to ndata2 sj's free plus data bytes only when sj is set, then used = 1
+ * and unk44 0. */
 void ADXSTMF_SetupHandleMember(ADXStm *stm, int *fd, int ofst, int size, SjObj *sj);
 
 /* Take the first free stream of the D_003D04B8 entries from D_003D04B4 on, set
@@ -82,8 +83,8 @@ ADXStm *ADXSTMF_CreateCvfsRt(int *fd, int ofst, int size, SjObj *sj);
  * set it up on fd, not rt; 0 when none is free. */
 ADXStm *ADXSTMF_CreateCvfs(int *fd, int ofst, int size, SjObj *sj);
 
-/* Step stm: retire a finished or failed read into the SJ, or start the next
- * sector read (003284b8.c). */
+/* Step stm: retire a finished or failed read into the SJ, then start the next
+ * sector read unless one is out or the stream can't take one (003284b8.c). */
 void adxstmf_stat_exec(ADXStm *stm);
 
 #endif /* GODHAND_ADXSTM_H */

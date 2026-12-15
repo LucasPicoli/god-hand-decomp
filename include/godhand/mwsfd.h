@@ -95,7 +95,7 @@ typedef struct MwsfdHn {
     char unk1E4[0x1EC - 0x1E4];
     int pool;                   /* 0x1EC nonzero: func_00344568 takes buffers from the own pool */
     char unk1F0[0x200 - 0x1F0];
-    int nbuf;                   /* 0x200 buffers func_00344568 has handed out */
+    int nbuf;                   /* 0x200 buffers out: func_00344568 adds, MWSFD_Free subtracts */
     void *buf[MWSFD_BUF_NUM];   /* 0x204 */
     MwsfdSlot slot[2];          /* 0x284 */
     char unk2C4[0x2CC - 0x2C4];
@@ -227,10 +227,12 @@ extern int SFBUF_GetWTot(SfdHn *hn, int arg);
  * other is an error and gives 3. */
 extern int mwsfcre_ConvBufFmtFromMwsfd(int fmt);
 /* Allocate size bytes for hn, from its own pool when hn->pool is set, and
- * record the buffer; 0 when MWSFD_BUF_NUM are out or size is negative. */
+ * record the buffer; 0 when MWSFD_BUF_NUM are out, size is negative or the
+ * allocation fails. */
 extern void *func_00344568(MwsfdHn *hn, int size);
 /* Fill tab with prm->nfrm frame buffers, from D_00758A38 when D_003EC7D0 is set
- * or func_00344568 otherwise; -1 when one is missing or too small. */
+ * or func_00344568 otherwise; -1 when D_003EC7D0 is set but below nfrm + 2, or a
+ * buffer is missing or too small. */
 extern int mwsfcre_MallocTab(MwsfdHn *hn, MwsfdCrePrm *prm, void **tab);
 
 #endif

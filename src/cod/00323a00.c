@@ -195,6 +195,7 @@ int MWSFTAG_SetAinfSj(MwsfHn *mw) {
     if (sj == 0) {
         return 0;
     }
+    /* rc: testing the call directly changes 6 words */
     rc = SFD_SetUsrSj(mw->sfd, 2, sj, 0);
     ret = -1;
     if (rc == 0) {

@@ -23,7 +23,8 @@ typedef struct cOmThrow {
     float life;                         /* 0x620 frames left: 90 or 15 */
     char unk624[0x630 - 0x624];
     cVec bodyAnchor;                    /* 0x630 x, y, z copied to the body's anchor */
-    unsigned char unk640;               /* 0x640 cleared by SetThrow */
+    unsigned char unk640;               /* 0x640 1 once LineObjB_checkWaterHit finds water;
+                                         * cleared by SetParent and SetThrow */
     char unk641[3];
     struct cGameObj *parent;            /* 0x644 SetParent's parent; cleared by SetThrow and
                                          * SetFall */
@@ -37,8 +38,8 @@ typedef char cOmThrow_chk_anchor[((int)&((cOmThrow *)0)->bodyAnchor == 0x630) ? 
 typedef char cOmThrow_chk_parent[((int)&((cOmThrow *)0)->parent == 0x644) ? 1 : -1];
 
 /* End a throw (func_001C8288, func_001C86E8 and func_001C8930 call it): release give, then
- * die through cOmBase_dieCommon when unk640 is set, or call vtable entry 20 (func_0031DE70
- * in cOmThrow's table) otherwise. */
+ * die through cOmBase_dieCommon when unk640 is set, or call vtable entry 20 otherwise.
+ * cOmThrow's own table holds the pure-virtual stub func_0031DE70 there. */
 void func_001C8DD8(cOmThrow *self);
 
 #endif /* GODHAND_COMTHROW_H */

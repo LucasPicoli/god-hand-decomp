@@ -72,16 +72,17 @@ int StreamReadBlock(char *hn, void *dst, int max, int *outLen, int *outStatus)
 }
 
 /* Creates a stream on sj from the pool with no file (fd, ofst and size 0): by
-   ADXSTMF_CreateCvfsRt when n < 0x100, else by ADXSTMF_CreateCvfs.
-   The long return type is what keeps the two calls non-tail under cygnus-2.96 (void and int both sibcall). */
-
-
-
+   ADXSTMF_CreateCvfsRt when n < 0x100, else by ADXSTMF_CreateCvfs. Returns it, or 0
+   when none is free. One return after both calls; a return in each arm gives 18
+   instructions for 17. */
 __attribute__((section(".text.AdxAlloc_Forward")))
-long AdxAlloc_Forward(SjObj *sj, int n)
+ADXStm *AdxAlloc_Forward(SjObj *sj, int n)
 {
+    ADXStm *stm;
+
     if (n < 0x100)
-        ADXSTMF_CreateCvfsRt(0, 0, 0, sj);
+        stm = ADXSTMF_CreateCvfsRt(0, 0, 0, sj);
     else
-        ADXSTMF_CreateCvfs(0, 0, 0, sj);
+        stm = ADXSTMF_CreateCvfs(0, 0, 0, sj);
+    return stm;
 }

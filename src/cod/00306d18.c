@@ -2,27 +2,19 @@
 #include "godhand/cVec.h"
 #include "godhand/espSys.h"
 
-/* *dst = cVec(0, 0, 0, 1): retail's inlined operator=, with its self-check
- * against the temporary, copying xyz only. CVEC_PUT on a local temporary
- * gives 70 for 72 instructions. */
+/* *dst = cVec(0, 0, 0, 1), xyz only. A helper because the same two macros
+ * written in the loop give 70 for 72 instructions. */
 static __inline__ void cVec_setZero(cVec *dst)
 {
     cVec tmp;
 
-    tmp.x = 0.0f;
-    tmp.y = 0.0f;
-    tmp.z = 0.0f;
-    tmp.w = 1.0f;
-    if (dst != &tmp) {
-        dst->x = tmp.x;
-        dst->y = tmp.y;
-        dst->z = tmp.z;
-    }
+    CVEC_INIT_XYZ(tmp, 0.0f, 0.0f, 0.0f);
+    CVEC_PUT(dst, tmp);
 }
 
 /* Reset the pool: each block's x, y and z set to 0, words 0x00-0x13 of every
- * node and the slots cleared, and one node holding all 1000 blocks linked
- * after the head. */
+ * node and of the head, and the slots, cleared, and one node holding all 1000
+ * blocks linked after the head. */
 __attribute__((section(".text.espMemPool_reset")))
 void espMemPool_reset(espMemPool *self)
 {

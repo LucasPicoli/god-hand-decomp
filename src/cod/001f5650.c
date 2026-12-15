@@ -15,7 +15,9 @@
 #define PIP_LIT_COLOR      0x80808080
 #define PIP_DIM_COLOR      0x626C6C6C
 
-/* Rebuild the status panel: hide it, then show only the frame, or set the four gauges (percent) and light the first `lit` of `num` pips. */
+/* Hide the status panel, then by mode: STAT_MODE_FRAME shows only the frame, STAT_MODE_FULL sets
+ * the four gauges (percent) and lights the first `lit` of `num` pips, any other leaves it
+ * hidden. */
 __attribute__((section(".text.func_001F5650")))
 void func_001F5650(ColiseumEmDisp *self, unsigned char mode, short gauge0, short gauge1,
                    short gauge2, short gauge3, short num, short lit)

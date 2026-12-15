@@ -19,13 +19,14 @@ static __inline__ float cVec_length(cVec *v)
     return __builtin_sqrtf(capVu0LengthSq(v));
 }
 
-/* Test the line from 1.0 above the object's position to drop below it. When the object moved 1.5
- * or more across the ground since posA, walk the floor from posA toward pos in 1.5 steps: the
- * line starts 1.0 above posA, raised to 1.0 above each floor func_0012ED60 finds under a step.
- * ChkLine writes the hit point to hit and, when out is set, the hit record to *out. Returns 1
- * on a hit, else 0. */
+/* Test the vertical line at the object's position, from 1.0 above it to drop below it. When the
+ * object moved 1.5 or more across the ground since posA, the line's top comes from a floor walk
+ * from posA toward pos in 1.5 steps: it starts 1.0 above posA, and each floor func_0012ED60
+ * finds under a step sets it to 1.0 above that floor. On a hit ChkLine writes the hit point to
+ * hit, the unit surface normal to normal when it is set, and the hit record to *out when out is
+ * set. Returns 1 on a hit, else 0. */
 __attribute__((section(".text.func_001329C0")))
-int func_001329C0(cGameObj *self, cVec *hit, int a2, struct AK_HIT_INFO **out, float drop)
+int func_001329C0(cGameObj *self, cVec *hit, cVec *normal, struct AK_HIT_INFO **out, float drop)
 {
     cVec from;
     cVec to;
@@ -42,9 +43,9 @@ int func_001329C0(cGameObj *self, cVec *hit, int a2, struct AK_HIT_INFO **out, f
     cVec_zero(&to);
     cVec_zero(&dir);
     /* pos - posA: cVec.h's CVEC_SUB written out, the operands bound before the zero store, as
-     * EM_VEC_SUB (0014e818.c, #156) and cEm00_turnHeadToPlayer (0026a018.c, #162, #177) bind
-     * them: retail keeps pos in v1 and &tmp in v0 (0x132A2C, 0x132A44). CVEC_SUB itself gives 5
-     * words differ (of 247), unbound operands 7. */
+     * EM_VEC_SUB (0014e818.c) and cEm00_turnHeadToPlayer (0026a018.c) bind them: retail keeps
+     * pos in v1 and &tmp in v0 (0x132A2C, 0x132A44). CVEC_SUB itself gives 5 words differ (of
+     * 247), unbound operands 7. */
     {
         cVec *a_ = self->pos;
         cVec *b_ = &self->posA;
@@ -82,8 +83,8 @@ int func_001329C0(cGameObj *self, cVec *hit, int a2, struct AK_HIT_INFO **out, f
                 break;
         }
         cVec_copy3(&to, self->pos);
-        /* from = to: cVec_copy3's body with both pointers bound in the function body, as #156,
-         * #162 and #177 bind operands; retail reads to.y and to.z through &to and stores through
+        /* from = to: cVec_copy3's body with both pointers bound in the function body, as the
+         * operands above are; retail reads to.y and to.z through &to and stores through
          * &from (0x132C84-0x132C90). CVEC_ASSIGN_ARG gives 8 words differ (of 247), a plain
          * copy 8. */
         {
@@ -118,7 +119,7 @@ int func_001329C0(cGameObj *self, cVec *hit, int a2, struct AK_HIT_INFO **out, f
     useOut = 0;
     if (out != 0)
         useOut = 1;
-    if (ChkLine(&from, &to, hit, a2, 2, 0x400, out, useOut, 0, 0, 0, 0, 1) != 0)
+    if (ChkLine(&from, &to, hit, normal, 2, 0x400, out, useOut, 0, 0, 0, 0, 1) != 0)
         return 1;
     return 0;
 }

@@ -251,26 +251,30 @@ int cCollisionSolidManage_ChkHit(cCollisionSolidManage *self, struct cGameObj *o
 struct AK_HIT_INFO;
 struct cCollisionScroll;
 
-/* The line test between two points (assembly); the hit record goes to *info (callers that read
- * it pass 1 as a7); the other parameters as its callers pass them. */
-int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, struct AK_HIT_INFO **info,
+/* The line test between two points (assembly); on a hit the unit surface normal goes to normal
+ * when it is set, and the hit record to *info (callers that read it pass 1 as a7); the other
+ * parameters as its callers pass them. */
+int ChkLine(void *a0, void *a1, void *a2, cVec *normal, int a4, int a5, struct AK_HIT_INFO **info,
             int a7, int a8, int a9, int a10, int a11, int a12);
 /* The record search between from and to in the collision set db (D_005CAE50; assembly): the
- * hit point goes to hit, up to max records to recs and their number to *count; the others as
+ * hit point goes to hit, the unit surface normal to normal, up to max records to recs (one when
+ * a13 is set) and their number to *count, each skipped when its pointer is 0; the others as
  * its callers pass them. Nonzero when it finds one. */
-int func_0012ED60(struct cCollisionScroll *db, cVec *from, cVec *to, cVec *hit, int a4, int a5,
-                  int a6, void *recs, int max, unsigned int *count, int a10, int a11, int a12,
-                  int a13);
+int func_0012ED60(struct cCollisionScroll *db, cVec *from, cVec *to, cVec *hit, cVec *normal,
+                  int a5, int a6, void *recs, int max, unsigned int *count, int a10, int a11,
+                  int a12, int a13);
 
 /* Wall test of obj (its posA to pos) within radius; the hit point goes to hit
  * and the record of the wall hit to *info (assembly, typed from retail's
  * ChkCollScrWall__FR8cGameObjfP4cVecUiPP11AK_HIT_INFOUiPUi). */
 int ChkCollScrWall(struct cGameObj *obj, float radius, cVec *hit, unsigned int a2, struct AK_HIT_INFO **info,
                    unsigned int a4, unsigned int *a5);
-/* Line test from 1.0 above obj's position to drop below it. When obj moved 1.5 or more across
- * the ground since posA, the line starts instead 1.0 above the last floor found walking from
- * posA in 1.5 steps (1.0 above posA when none). The hit point goes to hit and, when out is
- * set, the hit record to *out. 1 on a hit. */
-int func_001329C0(struct cGameObj *self, cVec *hit, int a2, struct AK_HIT_INFO **out, float drop);
+/* Vertical line test at self's position, from 1.0 above it to drop below it. When self moved 1.5
+ * or more across the ground since posA, the line starts at another height: 1.0 above the last
+ * floor found walking from posA in 1.5 steps (1.0 above posA when none). The hit point goes to
+ * hit, the unit surface normal to normal when it is set, and the hit record to *out when out is
+ * set. 1 on a hit, else 0. */
+int func_001329C0(struct cGameObj *self, cVec *hit, cVec *normal, struct AK_HIT_INFO **out,
+                  float drop);
 
 #endif

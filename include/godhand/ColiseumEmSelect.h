@@ -36,8 +36,8 @@ void func_001F4928(ColiseumEmDisp *self, int on);
 /* Set item box idx (0..6, element 0x1F + idx): its texture rectangle, value and X by mode and
  * D_00747A0C, then show or hide it. Nothing when idx >= 7. */
 void func_001F4CA8(ColiseumEmDisp *self, unsigned short idx, int mode, int on);
-/* Rebuild the status panel: hide it, then show only the frame, or set the four gauges (percent)
- * and light the first lit of num pips. */
+/* Hide the status panel, then by mode: 1 shows only the frame, 2 sets the four gauges (percent)
+ * and lights the first lit of num pips, any other leaves it hidden. */
 void func_001F5650(ColiseumEmDisp *self, unsigned char mode, short gauge0, short gauge1,
                    short gauge2, short gauge3, short num, short lit);
 /* Hide everything, show elements 0..9, elements 0x61..0x67 and the gauge block 0x50..0x60. */

@@ -4,7 +4,7 @@
 /* Inside the CRI lock pair, set stm up to read size bytes of fd from sector ofst
  * into sj: the source, stat 1, not reading, at most 0x200 sectors a read and no
  * limit; nsct and nsct2 the size in sectors rounded up, cursct 0; when sj is set,
- * the three fill levels (ndata0, ndata1, ndata2) the data on both its lanes, and
+ * ndata0, ndata1 and ndata2 its free bytes (lane 0) plus its data (lane 1), and
  * when sj is 0 none of them; then used = ADXSTM_USED and unk44 = 0. */
 __attribute__((section(".text.ADXSTMF_SetupHandleMember")))
 void ADXSTMF_SetupHandleMember(ADXStm *stm, int *fd, int ofst, int size, SjObj *sj)
@@ -29,6 +29,7 @@ void ADXSTMF_SetupHandleMember(ADXStm *stm, int *fd, int ofst, int size, SjObj *
     if (sj != 0) {
         n = sj->vt->getNumData(sj, 0);
         n += sj->vt->getNumData(sj, 1);
+        /* Retail's store order; field order makes 3 words differ. */
         stm->ndata2 = n;
         stm->ndata0 = n;
         stm->ndata1 = n;
