@@ -41,11 +41,12 @@ void func_00281968(cEm00 *self)
     func_00281B40((char *)self);
     EM_PHASE_RUN(&D_003BFF40, self, self->mode);
 
-    cObjBase_SetSeqEffect(self);
+    /* (cObjBase *), (cModel *): cEm00 starts with the cGameObj fields */
+    cObjBase_SetSeqEffect((cObjBase *)self);
     func_00283070((char *)self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(self->ik, self);
-    cModel_calcWorldParts(self);
+    cModel_calcWorldParts((cModel *)self);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
 
     scroll = capVu0Sin(self->stepVar.angle) * 0.5f;
@@ -54,6 +55,7 @@ void func_00281968(cEm00 *self)
     scroll *= self->speedRate;
     self->stepVar.angle += self->speedRate * 10.0f * DEG_TO_RAD;
     self->stepVar.angle = Adjust_theta(self->stepVar.angle);
-    cModel_ScrollTexture(self, scroll);
+    /* (cModel *): cEm00 starts with the cGameObj fields, which start with cModel's */
+    cModel_ScrollTexture((cModel *)self, scroll);
     vec3_copy(&self->posA.x, &self->pos->x);
 }

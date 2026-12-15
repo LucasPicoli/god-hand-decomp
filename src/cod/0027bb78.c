@@ -55,7 +55,8 @@ void func_0027BB78(cEm00 *self)
         self->stepVar.time = t - self->speedRate;
     EM_PHASE_RUN(&D_003BFE00, self, self->mode);
 
-    cObjBase_SetSeqEffect(self);
+    /* (cObjBase *), (cModel *): cEm00 starts with the cGameObj fields */
+    cObjBase_SetSeqEffect((cObjBase *)self);
     part = getPart0(self);
     if (part != 0 && parent != 0) {
         if (self->unk1560 & 2u) {
@@ -70,9 +71,9 @@ void func_0027BB78(cEm00 *self)
         part->rot.y = self->partYaw;    /* 0x104: the part's heading */
     }
     func_0027D300((char *)self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(self->ik, self);
-    cModel_calcWorldParts(self);
+    cModel_calcWorldParts((cModel *)self);
     cEm00_swingTipPart((char *)self);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     vec3_copy(&self->posA.x, &self->pos->x);

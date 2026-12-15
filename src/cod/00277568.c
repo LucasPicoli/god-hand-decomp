@@ -58,10 +58,11 @@ void func_00277568(cEm00 *self)
 
         fn((char *)self + off);
     }
-    cObjBase_SetSeqEffect(self);
-    cModel_calcParts(self);
+    /* (cObjBase *), (cModel *): cEm00 starts with the cGameObj fields */
+    cObjBase_SetSeqEffect((cObjBase *)self);
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(self->ik, self);
-    cModel_calcWorldParts(self);
+    cModel_calcWorldParts((cModel *)self);
     cCollisionSolidManage_ChkHit(&D_00462FC0, (cGameObj *)self);
     if (!(EMFALL(self)->flags & EMFALL_GROUNDED)) {
         VU0_SQC2_VF0(&wall, 0);
