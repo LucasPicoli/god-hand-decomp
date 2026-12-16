@@ -148,8 +148,16 @@ typedef struct cEm00Give {
 /* An enemy's turn toward the player per frame at speed rate 1: pi/32. */
 #define EM_TURN_RATE         0.09817477f
 
+/* The counter attack's phase in the enemy phase table D_003BF738. */
+#define CEM00_PHASE_COUNTER     0x14
+
+/* Bits of flags1644 (0x1644). */
+#define CEM00_FLAG1644_STAY_DOWN 0x800000 /* keeps the body down: Em_endFlinchDown picks phase 3 */
+
 /* Bits of emFlags2 (0x16D4). */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
+/* With no hp left, Em_endFlinchDown gets the enemy up (phase 2) instead of down. */
+#define CEM00_FLAG2_GET_UP   0x100000
 /* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
  * (func_0023F028, func_0023AAD0, func_0020F3C0, func_0020FBB8, func_002112F0, func_00244CF8). */
 #define CEM00_FLAG2_STORED_WAIT 0x08000000
@@ -312,7 +320,7 @@ typedef struct cEm00 {
     char unk1624[0x10];
     struct cOmWeapon *unk1634;              /* 0x1634 weapon of any kind but 0x369 (func_0028D138) */
     char unk1638[0xC];
-    int flags1644;                          /* 0x1644 flag word, bit 0x800000 keeps the body down */
+    int flags1644;                          /* 0x1644 flag word, CEM00_FLAG1644_* */
     struct cOmWeapon *unk1648;              /* 0x1648 weapon of kind 0x369 (func_0028D138) */
     char unk164C[0x4];
     unsigned char unk1650;                  /* 0x1650 set to 4 when a knockdown ends in a stand-up */
@@ -468,6 +476,9 @@ void EmThrower_throwHeld(cEm00 *self, int no, int keepTime);
 #define THROW_SIDE         0.02f        /* random scale, x and z */
 #define THROW_UP_RAND      0.01f        /* random scale, y */
 
+/* Phase 4 of the enemy phase table D_003BF738: the knock-back hit reaction (002508d8.cc). */
+void cEm00_stepKnockBack(cEm00 *self);
+
 /* Arms give 4 for attack kind 0 to 4 (00262750.c). */
 void cEm00_armAttackGive(cEm00 *self, unsigned int kind);
 
@@ -481,6 +492,22 @@ static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int step
     self->phase = phase;
     self->step = 0;
     self->stepArg = stepArg;
+}
+
+/* Ends the flinch of an enemy with no hit points left: get up (phase 2),
+ * stay down (phase 3) or, when func_0025FE30 doesn't take over, fall (phase 1).
+ * func_00253DE8 and cEm00_stepKnockBack use it. */
+static __inline__ void Em_endFlinchDown(cEm00 *self)
+{
+    if (self->emFlags2 & CEM00_FLAG2_GET_UP) {
+        cEm00_setState(self, 2, 2, 0);
+    } else if (self->flags1644 & CEM00_FLAG1644_STAY_DOWN) {
+        cEm00_setState(self, 2, 3, 0);
+    } else if (func_0025FE30(self, 0x1000000, 0) != 0) {
+        cEm00_setState(self, 2, 2, 0);
+    } else {
+        cEm00_setState(self, 2, 1, 0);
+    }
 }
 
 typedef char cEm00_size_check[(sizeof(cEm00) == 0x1980) ? 1 : -1];
