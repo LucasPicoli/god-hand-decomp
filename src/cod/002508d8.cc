@@ -50,29 +50,37 @@ typedef struct StepFrame {
 
 /* Phase 4 of the enemy phase table D_003BF738 (its pointer at 0x3BF75C): the
  * knock-back hit reaction. The timers count speedRate a frame.
- * Step 0 starts the hit. Most enemies drop the held weapon one time in four.
+ * Step 0 starts the hit. Most enemies drop the held weapon one time in four
+ * (enemy 0x279 breaks it).
  * With a take and stepArg 0, the enemy turns to face the attacker, against
  * the push (the push angle + pi); when it already faces within 90 degrees of
  * the push (hit from behind), it faces along the push and stepArg becomes 1.
  * stepArg 2 doesn't turn. With a take the knock-back lasts 30 at speed 1.5;
  * without one, or with stepArg 1, it lasts 5 at speed 0.3 and stepArg
- * becomes 1. Then the motion for the enemy number and stepArg, and the hit
- * sounds and effects.
+ * becomes 1. With stepArg 0 or 2 the speed is negated. When
+ * func_002740D8 returns nonzero, unk17C3 is set to 0 or 1 at random, and the
+ * motion calls take it as 0 or 2. Then the motion for the enemy number and
+ * stepArg (stepArg 2 keeps the motion it has), and the hit sounds and effects.
  * Step 1 runs the knock-back (with stepArg 2 it turns toward the player and
  * spins child part 0). A frame where func_00271EB0 returns 1 or 2 ends there.
  * It goes to step 2 once the enemy moved less than speedRate from posA on six
  * frames (timerB), to step 6 once the knock-back time is up with emFlags bit
- * 0x4000000 set, and gets up (cEm00_setState(2, 2, 1)) after 90.
+ * 0x4000000 set, and dies (cEm00_setState(2, 2, 1): func_0025F1F0 clears hp,
+ * fades the body out and releases the enemy) after 90.
  * Steps 2-3 play the stop motion; at half hp or less step 2 drops weapon36D
  * one time in two. Step 3 goes to step 4 once the motion ends or sequence
- * flag 0x10 is set, with emFlags bit 0x4000000 set, and gets up after 60.
+ * flag 0x10 is set, with emFlags bit 0x4000000 set, and dies the same way
+ * after 60.
  * Steps 4-5 play the recovery motion. When it ends, an enemy with no hp falls
  * (cEm00_setState(2, 0, 0) for enemies 0x264 and 0x265, Em_endFlinchDown for
  * the others); otherwise it picks the next action by enemy number
- * (func_002705D8, func_00274FE8 or cEm00_startHitUnitAim). Most enemies, all
- * but eleven numbers, also counter attack (phase 0x14) from closer than 4
- * when slowFlinch and unk56E are set, func_0026F1D8 returns 0, and either
- * irand() & 3 or the game level is 3 or more.
+ * (func_002705D8, func_00274FE8 or cEm00_startHitUnitAim). Before that, on a
+ * frame with sequence flag 0x10 set, any enemy with no hp falls
+ * (Em_endFlinchDown), and all but eleven enemy numbers may counter attack
+ * (phase 0x14): when slowFlinch and unk56E are set, func_0026F1D8 returns 0,
+ * the player is closer than 2 (playerDist is squared), and either irand() & 3
+ * is nonzero or the game level is 3 or more. The try
+ * clears unk56E.
  * Steps 6-7 play the slide-out motion (step 7 slows it by 0.95 a frame); when it
  * ends, an enemy with no hp falls (Em_endFlinchDown, already at sequence
  * flag 0x10), and the others aim a hit unit (cEm00_startHitUnitAim) or go on
@@ -313,7 +321,9 @@ void cEm00_stepKnockBack(cEm00 *self)
         if (self->stepArg == 2) /* (cGameObj *): the enemy starts with cGameObj's fields. */
             cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, 0.39269909f);
         if (self->stepArg == 2) {
-            int frame[3];   /* cGameObj_childAt's count; retail stores it at sp+0, unread */
+            /* cGameObj_childAt's count; retail stores it at sp+0, unread. frame[1]
+             * is 1508 for 1510 instructions; 2, 3 and 4 match. */
+            int frame[3];
             /* (cGameObj *): the enemy starts with cGameObj's fields. */
             struct cOmBase *part = cGameObj_childAt((cGameObj *)self, frame, 0);
 
@@ -752,7 +762,7 @@ void cEm00_stepKnockBack(cEm00 *self)
         /* (cObjBase *): the enemy starts with cObjBase's fields. */
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-        if (!(self->seqFlags & GAMEOBJ_SEQ_FALL_FRAME))
+        if (!(self->seqFlags & CEM00_SEQ_FALL_FRAME))
             break;
         if (self->hp <= 0) {
             Em_endFlinchDown(self);
@@ -914,7 +924,7 @@ void cEm00_stepKnockBack(cEm00 *self)
         /* (cObjBase *): the enemy starts with cObjBase's fields. */
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-        if ((self->seqFlags & GAMEOBJ_SEQ_FALL_FRAME) && self->hp <= 0)
+        if ((self->seqFlags & CEM00_SEQ_FALL_FRAME) && self->hp <= 0)
             Em_endFlinchDown(self);
         break;
     }

@@ -38,7 +38,7 @@ int func_00160FF0(cEvMovie *self)
         cSnd_BattleBgmAllPause(&D_005FEE00, 1.0f);
         GW_LOCKFLAGS |= 0x4000000;
         GW_LOCKFLAGS |= 0x2000000;
-        GW_LOCKFLAGS |= 0x40000000;
+        GW_LOCKFLAGS |= FLAGS5E0_ENEMY_CLIP;
         GW_LOCKFLAGS |= 0x80000000;
         GW_LOCKFLAGS |= 0x200000;
         GW_LOCKFLAGS |= 0x20000000;
@@ -66,7 +66,7 @@ int func_00160FF0(cEvMovie *self)
         cSnd_BgmFlaggedNodeKick(&D_005FEE00, 20.0f);
         GW_LOCKFLAGS &= ~0x4000000;
         GW_LOCKFLAGS &= ~0x2000000;
-        GW_LOCKFLAGS &= ~0x40000000;
+        GW_LOCKFLAGS &= ~FLAGS5E0_ENEMY_CLIP;
         GW_LOCKFLAGS &= ~0x80000000;
         GW_LOCKFLAGS &= ~0x200000;
         GW_LOCKFLAGS &= ~0x20000000;

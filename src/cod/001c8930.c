@@ -12,9 +12,10 @@
 
 /* Phase 3 of cOmThrow's phase table D_003BDE50 (run by PhaseDispatch_callRow).
  * Step 0 faces the object along vel, gives it 15 frames and goes on to step 1
- * in the same frame. Step 1 spins child 0, moves by vel under gravity and,
- * when life runs out, ends the throw (func_001C8DD8) and dies. Other steps do
- * nothing. */
+ * in the same frame. Step 1 spins child 0 if there is one, moves by vel under
+ * gravity and, when life runs out, ends the throw (func_001C8DD8) and dies.
+ * The spin, the move, gravity and life all scale with the enemy manager's speed
+ * rate. Other steps do nothing. */
 __attribute__((section(".text.func_001C8930")))
 void func_001C8930(cOmThrow *self)
 {
@@ -39,13 +40,13 @@ void func_001C8930(cOmThrow *self)
             child->rot.x += rate * FLY_SPIN_STEP;
         }
         /* Binding t_ before the copy keeps &tmp_ in a0 across the VU0 scale;
-         * plain &tmp_ gives 10 words differ (of 95). */
+         * plain &tmp_ gives 10 words differ (of 95). CVEC_COPY(ret_, t_) for the
+         * last copy gives 2. */
         {
             cVec *t_ = &tmp_;
 
-            VU0_LQC2(4, &self->vel, 0);
-            VU0_SQC2_MEM(4, &tmp_, 0);
-            VU0_VSCALE_XYZ_MEM(&tmp_, 0, rate);
+            CVEC_COPY(tmp_, &self->vel);
+            CVEC_MUL_SCALAR(tmp_, rate);
             VU0_LQC2_SQC2_MEM(4, &ret_, t_);
         }
         CVEC_ADD_TO(*self->base.pos, &ret_);

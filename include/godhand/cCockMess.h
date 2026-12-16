@@ -4,8 +4,7 @@
  * cCockMess_refillEntries (slot 0x1C) sit in the method table at 0x41E138,
  * right before the "9cCockMess" type string (0x41E170), as
  * cCockBossBar_roomInit (0x13C818) sits in the table right before
- * "12cCockBossBar". The field names are ours; offsets are exact. The
- * record's size is not known: offset checks only.
+ * "12cCockBossBar". The field names are ours; offsets are exact.
  */
 #ifndef GODHAND_CCOCKMESS_H
 #define GODHAND_CCOCKMESS_H
@@ -22,10 +21,12 @@ typedef struct cCockMess {
     /* cCockMess_SetMessNo (0x13F238) stores a number only while this is
      * COCKMESS_MESS_NONE. */
     int messNo;                         /* 0x9C */
-} cCockMess;
+} cCockMess;                            /* 0xA0: func_00141678 builds it at DispMgr+0x1520 and the
+                                         * next display at +0x15C0 (0x141758, 0x141768) */
 
 typedef char cCockMess_ent_check[((int)&((cCockMess *)0)->ent == 0x90) ? 1 : -1];
 typedef char cCockMess_messNo_check[((int)&((cCockMess *)0)->messNo == 0x9C) ? 1 : -1];
+typedef char cCockMess_size_check[(sizeof(cCockMess) == 0xA0) ? 1 : -1];
 
 /* Load the display (id resource 1, item 0x11), then set messNo to
  * COCKMESS_MESS_NONE. Slot 0x14 of the method table at 0x41E138. */

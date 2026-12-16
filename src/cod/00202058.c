@@ -143,6 +143,6 @@ void func_00202058(char *s1, void *s2) {
     }
 tail:
     /* (cEm00 *): this unit reads the enemy through raw offsets. */
-    cEm00_releaseAll((cEm00 *)s1);
+    cEm00_Release((cEm00 *)s1);
     func_0028EB88(s1, s2);
 }

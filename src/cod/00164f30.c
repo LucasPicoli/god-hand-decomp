@@ -148,10 +148,12 @@ void cSubScrMenu_open(cSubScrMenu *self)
     /* Readers of these flags5E0 bits. Each of these makes a clip test return
      * 1 (clipped) before it tests anything: 0x80000000 at 0x1020F0 and
      * 0x107F20, 0x20000000 at 0x1B80C0, 0x08000000 at 0x319848, 0x00200000
-     * at 0x1004C8, and FLAGS5E0_ENEMY_CLIP in its 17 tests. 0x10000000 is
-     * read by the bit getter Obj0000_IsSet_D_00747A80_Bit_10000000_2B8978.
-     * classCFILTER_TAG_Filter_main reads 0x04000000; cEvent_endPlay clears
-     * 0x02000000. */
+     * at 0x1004C8, and FLAGS5E0_ENEMY_CLIP in its 17 tests. 0x10000000
+     * makes TransEsp return without drawing (0x2FB350); the getter
+     * Obj0000_IsSet_D_00747A80_Bit_10000000_2B8978 reads it too. 0x04000000
+     * makes classCFILTER_TAG_Filter_main return at once (0x2A0948). 0x02000000
+     * makes func_001410A8 (the Cockpit draw) skip its usual displays and draw
+     * only the one at +0x1520 (0x14152C). */
     GAMEWORK_AT(flags5E0) |= 0x04000000;
     GAMEWORK_AT(flags5E0) |= 0x02000000;
     GAMEWORK_AT(flags5E0) |= FLAGS5E0_ENEMY_CLIP;

@@ -44,6 +44,9 @@ typedef char cCockGameOver_cw_check[((int)&((cCockGameOver *)0)->cw == 0x120) ? 
 typedef char cCockGameOver_flash_check[((int)&((cCockGameOver *)0)->flashTimer == 0x390) ? 1 : -1];
 typedef char cCockGameOver_size_check[sizeof(cCockGameOver) == 0x3A0 ? 1 : -1];
 
+/* Load both displays from id resource 1 (items 3 and 0x20) and go to step 0.
+ * Slot 0x14 of D_0041DF60 (0x41DF74). */
+void SetupFields10And14_13D3C0(cCockGameOver *self);
 /* Step 0 of the game-over panel: grow ent[4]'s scale and spin until the scale
  * reaches 1.0, then show ent[7], ent[1] and ent[2] and go to step 1. */
 void IconScreen_stepGrow(cCockGameOver *self);

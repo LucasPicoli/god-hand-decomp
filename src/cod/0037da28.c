@@ -20,7 +20,6 @@ typedef struct String {
 extern char *func_003BB058(void *);            /* Rep::clone */
 extern void *func_003A52F0(void *, int, int);   /* memset */
 
-
 __attribute__((section(".text.func_0037DA28")))
 char *func_0037DA28(char *self)
 {

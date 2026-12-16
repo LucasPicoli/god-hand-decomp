@@ -1,6 +1,7 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cCockGameOver.h"
 extern int D_0044F078;
 extern int D_0044F1C8;
 extern int D_0044FCF8;
@@ -183,13 +184,13 @@ int *GetOrInitSingletonC_13C758(void)
     return &D_00460D28;
 }
 
+/* Load both displays from id resource 1 (items 3 and 0x20) and go to step 0. */
 __attribute__((section(".text.SetupFields10And14_13D3C0")))
-void SetupFields10And14_13D3C0(void *a0)
+void SetupFields10And14_13D3C0(cCockGameOver *self)
 {
-    cIDBase_initialize(a0, 1, 3);
-    /* a0's record isn't typed yet: a second cIDBase display sits at 0xD0 */
-    cIDBase_initialize((cIDBaseObj *)((char *)a0 + 0xD0), 1, 0x20);
-    *(short *)((char *)a0 + 0x92) = 0;
+    cIDBase_initialize(&self->base, 1, 3);
+    cIDBase_initialize(&self->base2, 1, 0x20);
+    self->step = 0;
 }
 
 __attribute__((section(".text.SetFlagAfterCopy_145160")))

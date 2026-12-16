@@ -5,18 +5,20 @@
 #include "godhand/cObj.h"
 #include "godhand/cOmWeapon.h"
 
-/* Releases what the enemy owns, in this order: the cloth's pendulum records
- * (func_002714B0); the take, whose pointer and sphere ids (-1) are cleared
- * only when ClearAndResetFields_1FE278 returns nonzero; each of the five
- * gives the same way, through cDamageManage_ReleaseDamageGive; the weapons
- * and objects at 0x6EC..0x738 (cOmBase_dieCommon); the companion objects at
- * 0x1964..0x1974 and the child objects at 0x73C..0x758 (ReleaseObj); then
- * its collision unit. Slot 0x4C of the method table at D_004479C8; the
- * destructor func_00202058 calls it too. The (cOmBase *) and (struct cObj *)
+/* cEm00's Release (retail Release__4cObj is cObj's; this is entry 9, 0x48, of
+ * the method table D_004479C8): ReleaseObj calls it on an enemy, and the
+ * destructor func_00202058 calls it too. Releases what the enemy owns, in this
+ * order: the cloth's pendulum records (func_002714B0); the take, whose pointer
+ * and sphere ids (-1) are cleared only when ClearAndResetFields_1FE278 returns
+ * nonzero; each of the five gives the same way, through
+ * cDamageManage_ReleaseDamageGive; the weapons and objects at 0x6EC..0x70C and
+ * 0x730..0x738 (cOmBase_dieCommon), not held or heldWeapon; the companion
+ * objects at 0x1964..0x1974 and the child objects at 0x73C..0x758
+ * (ReleaseObj); then its collision unit. The (cOmBase *) and (struct cObj *)
  * casts are on fields cEm00.h types as int, as main's other readers of them
  * do; the weapons pass their base. */
-__attribute__((section(".text.cEm00_releaseAll")))
-void cEm00_releaseAll(cEm00 *self)
+__attribute__((section(".text.cEm00_Release")))
+void cEm00_Release(cEm00 *self)
 {
     int i;
 
@@ -109,8 +111,8 @@ void cEm00_releaseAll(cEm00 *self)
         self->obj253 = 0;
     }
     /* As retail: releasing obj257 or obj27F clears obj253, not the field
-     * released, so those two keep their pointers, and obj253, already 0,
-     * is never released here. */
+     * released, so those two keep their pointers. obj253 is 0 since the block
+     * above, so the second obj253 block never runs. */
     if (self->obj257 != 0) {
         ReleaseObj(self->obj257);
         self->obj253 = 0;

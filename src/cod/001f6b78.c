@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/gameWork.h"
 
 extern unsigned int D_00747A80;
 extern char D_0076CF20[];
@@ -47,7 +48,7 @@ void func_001F6B78(int a0, int on) {
         unsigned int v = D_00747A80;
         v |= 0x04000000;
         v |= 0x02000000;
-        v |= 0x40000000;
+        v |= FLAGS5E0_ENEMY_CLIP;
         v |= 0x80000000;
         v |= 0x00200000;
         v |= 0x20000000;
@@ -58,7 +59,7 @@ void func_001F6B78(int a0, int on) {
         unsigned int v = D_00747A80;
         v &= ~0x04000000;
         v &= ~0x02000000;
-        v &= ~0x40000000;
+        v &= ~FLAGS5E0_ENEMY_CLIP;
         v &= ~0x80000000;
         v &= ~0x00200000;
         v &= ~0x20000000;

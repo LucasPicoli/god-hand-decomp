@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 
 /* Finds the voice that holds this sound-driver handle. */
 __attribute__((section(".text.cSnd_FindVoiceByHandle")))
@@ -19,14 +20,11 @@ cSndSeVoice *cSnd_FindVoiceByHandle(cSnd *self, int handle) {
  * task runs or index is TASKMGR_NONE. */
 __attribute__((section(".text.func_002D5440")))
 void func_002D5440(cTaskManager *self, int index) {
-    char *v1 = *(char**)((char*)self + 4);
-    char *base;
-    unsigned char val;
-    if (v1 == 0) return;
-    if (index == -1) return;
-    base = *(char**)self;
-    val = *(unsigned char*)(v1 + 0x50);
-    *(unsigned char*)(base + index * 0x58 + 0x50) = val;
+    cTaskWork *cur = self->cur;
+    if (cur == 0) return;
+    if (index == TASKMGR_NONE) return;
+    /* (cTaskWork *): works is the record array as bytes */
+    ((cTaskWork *)(self->works + index * TASKMGR_WORK_SIZE))->attr = cur->attr;
 }
 
 __attribute__((section(".text.func_003057A0")))

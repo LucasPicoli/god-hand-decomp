@@ -154,10 +154,16 @@ typedef struct cEm00Give {
 /* Bits of flags1644 (0x1644). */
 #define CEM00_FLAG1644_STAY_DOWN 0x800000 /* keeps the body down: Em_endFlinchDown picks phase 3 */
 
+/* Bits of seqFlags (0x3AC) in the hit reactions func_00253DE8 and cEm00_stepKnockBack.
+ * Other units read the same bits for other things (00214de0.c, 0010d3a8.c). */
+#define CEM00_SEQ_COUNTER_FRAME 0x08    /* func_00253DE8 may start a counter attack */
+#define CEM00_SEQ_FALL_FRAME    0x10    /* an enemy with no hp dies from here; in
+                                         * cEm00_stepKnockBack the others may counter attack */
+
 /* Bits of emFlags2 (0x16D4). */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
-/* With no hp left, Em_endFlinchDown gets the enemy up (phase 2) instead of down. */
-#define CEM00_FLAG2_GET_UP   0x100000
+/* The enemy dies with the dark fade and its death effect (func_0025F1F0), without a fall first. */
+#define CEM00_FLAG2_DEATH_EFFECT 0x100000
 /* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
  * (func_0023F028, func_0023AAD0, func_0020F3C0, func_0020FBB8, func_002112F0, func_00244CF8). */
 #define CEM00_FLAG2_STORED_WAIT 0x08000000
@@ -258,7 +264,7 @@ typedef struct cEm00 {
     struct cOmWeapon *weapon36D;            /* 0x6F4 weapon of kind 0x36D (func_0026AB20; 00212c08.c passes it to Obj1D00_ClearState_9) */
     int fx2;                                /* 0x6F8 object, released with cOmBase_dieCommon */
     int fx3;                                /* 0x6FC object, released with cOmBase_dieCommon */
-    int fx4;                                /* 0x700 effect handle */
+    int fx4;                                /* 0x700 object, released with cOmBase_dieCommon */
     struct cOmWeapon *weapon375;            /* 0x704 weapon of kind 0x375, 0x377 or 0x378 (func_0026AB20) */
     int fx6;                                /* 0x708 object address: Obj1D00_ClearState_7 (0023afd8.c and others), Obj1D00_SetState_7_16 (00138240.c) */
     int unk70C;                             /* 0x70C attached object, updated with func_001C2378 */
@@ -266,13 +272,13 @@ typedef struct cEm00 {
     int unk730;                             /* 0x730 object, released when moveFlags bit 0 is set */
     struct cOmWeapon *weapon369;            /* 0x734 weapon of kind 0x369 (func_0026AB20) */
     void *gotoEffect;                       /* 0x738 effect a goto drops (func_001D0408) */
-    struct cObj *unk73C;                    /* 0x73C kind 0x103, for enemy 0x252 */
+    struct cObj *unk73C;                    /* 0x73C kind 0x103 (a pl03), for enemy 0x252 */
     int subA;                               /* 0x740 child object started with a variant number */
     void *unk744;                           /* 0x744 child enemy whose motion pairs follow this one's (a cEm66 for kind 0x264) */
     int sub0;                               /* 0x748 child object, its own state bytes follow the enemy's */
     int sub1;                               /* 0x74C */
     int sub2;                               /* 0x750 */
-    struct cObj *unk754[2];                 /* 0x754 children; zeroed before Spawner_spawnChild */
+    struct cObj *unk754[2];                 /* 0x754 objects cEm00_Release releases */
     float unk75C;                           /* 0x75C */
     float unk760;                           /* 0x760 */
     char unk764[0x4];
@@ -413,12 +419,12 @@ typedef struct cEm00 {
     char unk186C[0x4];
     char unk1870[0xF4];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
-     * kinds and cEm00_releaseAll releases with ReleaseObj; 0 for other enemies. */
+     * kinds and cEm00_Release releases with ReleaseObj; 0 for other enemies. */
     struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */
-    struct cObj *obj27A;                    /* 0x1968 kind 0x27A, for enemy 0x279 */
+    struct cObj *obj27A;                    /* 0x1968 kind 0x27A (a cEm7a), for enemy 0x279 */
     struct cObj *obj253;                    /* 0x196C kind 0x253 (a cEm53), for enemy 0x252 */
-    struct cObj *obj257;                    /* 0x1970 kind 0x257 or 0x259, for enemy 0x256 */
-    struct cObj *obj27F;                    /* 0x1974 kind 0x27F, for enemy 0x27E */
+    struct cObj *obj257;                    /* 0x1970 kind 0x257/0x259 (a cEm57), for enemy 0x256 */
+    struct cObj *obj27F;                    /* 0x1974 kind 0x27F (a cEm7f), for enemy 0x27E */
     char unk1978[0x8];
 } cEm00;
 
@@ -446,11 +452,12 @@ int cEm00_ckInView(cGameObj *self);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);
 int func_00273960(cEm00 *self, float reach);
-/* Releases what the enemy owns: its take and gives, weapons and effect
- * objects, companion and child objects, and collision unit (method table
- * slot 0x4C; the destructor func_00202058 calls it too). */
-void cEm00_releaseAll(cEm00 *self);
-/* Empty in retail; self is not read. cEm00_releaseAll calls it first. */
+/* Overrides cObj's Release, which ReleaseObj calls; the destructor
+ * func_00202058 calls it too. Releases what the enemy owns: its cloth records,
+ * take and gives, weapons and other objects, companion and child objects, and
+ * collision unit. */
+void cEm00_Release(cEm00 *self);
+/* Empty in retail; self is not read. cEm00_Release calls it first. */
 void NoOp_208260(cEm00 *self);
 /* Frees the cloth's pendulum records (clothPen) and clears the word. */
 void func_002714B0(cEm00 *self);
@@ -503,12 +510,14 @@ static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int step
     self->stepArg = stepArg;
 }
 
-/* Ends the flinch of an enemy with no hit points left: get up (phase 2),
- * stay down (phase 3) or, when func_0025FE30 doesn't take over, fall (phase 1).
+/* Ends the flinch of an enemy with no hit points left, in the death mode (2, table
+ * D_003BF878): phase 2 fades the body out and releases the enemy (func_0025F1F0),
+ * phase 3 keeps it down first, phase 1 falls first. Phase 2 also follows when
+ * func_0025FE30 enters another enemy in its place.
  * func_00253DE8 and cEm00_stepKnockBack use it. */
 static __inline__ void Em_endFlinchDown(cEm00 *self)
 {
-    if (self->emFlags2 & CEM00_FLAG2_GET_UP) {
+    if (self->emFlags2 & CEM00_FLAG2_DEATH_EFFECT) {
         cEm00_setState(self, 2, 2, 0);
     } else if (self->flags1644 & CEM00_FLAG1644_STAY_DOWN) {
         cEm00_setState(self, 2, 3, 0);

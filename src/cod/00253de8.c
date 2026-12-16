@@ -279,11 +279,11 @@ void func_00253DE8(cEm00 *self)
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-        if ((self->seqFlags & GAMEOBJ_SEQ_FALL_FRAME) && self->hp <= 0) {
+        if ((self->seqFlags & CEM00_SEQ_FALL_FRAME) && self->hp <= 0) {
             Em_endFlinchDown(self);
             break;
         }
-        if ((self->seqFlags & GAMEOBJ_SEQ_COUNTER_FRAME) && self->timerA != 0
+        if ((self->seqFlags & CEM00_SEQ_COUNTER_FRAME) && self->timerA != 0
             && func_0026F1D8(self) == 0 && self->hp > 0) {
             self->timerA = 0;
             counter = 0;

@@ -32,8 +32,6 @@ struct SET_EM_DATA;
  * nothing yet shows what bits 1 and 2 mean. */
 #define GAMEOBJ_MOTION_END   0x01
 #define GAMEOBJ_MOTION_LOOP  0x02
-#define GAMEOBJ_SEQ_COUNTER_FRAME 0x08  /* the enemy hit reactions may start a counter attack */
-#define GAMEOBJ_SEQ_FALL_FRAME    0x10  /* an enemy with no hp falls (00253de8.c, 002508d8.cc) */
 
 /* Bits of cGameObj.objFlags (0x250). */
 #define GAMEOBJ_OBJ_SEE_THROUGH 0x10u   /* drawn see-through, tint.w as its alpha, while it hides the player */

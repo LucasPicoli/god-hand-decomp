@@ -56,7 +56,7 @@ void func_001EB030(DogRace *self)
         flags = D_00747A80;
         flags |= 0x04000000;
         flags |= 0x02000000;
-        flags |= 0x40000000;
+        flags |= FLAGS5E0_ENEMY_CLIP;
         flags |= 0x80000000;
         flags |= 0x200000;
         flags |= 0x10000000;

@@ -57,7 +57,7 @@ typedef struct cSubScrMenu {
     cIDBaseObj level;                               /* 0x230 */
     char unk278[0x280 - 0x278];
     cIDBaseEnt *levelEnt[SUBSCR_MENU_LEVEL_NUM];    /* 0x280 */
-    /* 0x298 the file FileHolder_reload keeps (the stage picture), 0 when none */
+    /* the file FileHolder_reload keeps (the stage picture), 0 when none */
     void *data;                                     /* 0x298 */
     int jobId;                                      /* 0x29C disc job that read it */
     signed char stageSel;                           /* 0x2A0 stage picked, 0 = none, up to stageNum */

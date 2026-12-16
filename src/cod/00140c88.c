@@ -136,11 +136,9 @@ void Slot2_showLayersForMode(Slot2 *self)
 }
 
 extern void DispMgr_registerSub(DispMgr *mgr, void *sub, int kind);
-extern void SetupFields10And14_13D3C0(DispMgr *mgr);
 
 #define MGR_SUB(m, ofs)  ((char *)(m) + (ofs))
-/* (DispMgrSubMethod **): each registered object keeps its table at 0x80 (DispMgrSub.vt) */
-#define OBJ_VT(o)        (*(DispMgrSubMethod **)((char *)(o) + 0x80))
+#define OBJ_VT(o)        (((DispMgrSub *)(o))->vt)
 #define VT_RESET         2              /* vtable entry called on every registered object */
 
 /* Reset the manager: clear the slot table, set up the eleven sub-records, then call the reset method of every registered object. */
@@ -163,7 +161,7 @@ void DispMgr_reset(DispMgr *self)
     DispMgr_registerSub(self, MGR_SUB(self, 0x1CB0), 15);
     DispMgr_registerSub(self, MGR_SUB(self, 0x1910), 16);
     DispMgr_registerSub(self, MGR_SUB(self, 0x1AE0), 17);
-    SetupFields10And14_13D3C0(self);
+    SetupFields10And14_13D3C0(&self->gameOver);
     func_0013ECF0(&self->nowLoading);
     Obj0000_Clear_Fields_94_9C_13C808(MGR_SUB(self, 0x1DC0));
     ClearFields_A0_250_358_13F2F8(MGR_SUB(self, 0x1E90));

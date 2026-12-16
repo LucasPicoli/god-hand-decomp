@@ -83,7 +83,6 @@ typedef struct cRelSlot {
     char pad05[3];
 } cRelSlot;                             /* 0x08 */
 
-
 __attribute__((section(".text.cRelSys_loadSlot")))
 unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
 {

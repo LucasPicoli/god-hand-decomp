@@ -175,5 +175,5 @@ void cIDBaseScreen_init(cIDBaseScreen *self) {
     SCR_STORE(short, self->phase, 0);
     SCR_STORE(short, self->step, 0);
     SCR_STORE(unsigned int, self->flags, 0);
-    SCR_STORE(unsigned short, self->timer, D_003BD70C);
+    self->timer = D_003BD70C;
 }

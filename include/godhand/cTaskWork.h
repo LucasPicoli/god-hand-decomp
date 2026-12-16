@@ -32,6 +32,7 @@ typedef struct cTaskWork {
 
 typedef char cTaskWork_chk_sleep[(int)&((cTaskWork *)0)->sleep == 0x0E ? 1 : -1];
 typedef char cTaskWork_chk_fn[(int)&((cTaskWork *)0)->fn == 0x14 ? 1 : -1];
+typedef char cTaskWork_chk_arg[(int)&((cTaskWork *)0)->arg == 0x18 ? 1 : -1];
 typedef char cTaskWork_chk_kind[(int)&((cTaskWork *)0)->kind == 0x1E ? 1 : -1];
 typedef char cTaskWork_chk_attr[(int)&((cTaskWork *)0)->attr == 0x50 ? 1 : -1];
 
@@ -41,7 +42,8 @@ void cTaskWork_sleep(cTaskWork *self, unsigned short frames);
 /* Called by the task itself: mark it stopped; when it has a thread, also
  * wake the manager and leave the thread. With tid -1 it only clears running. */
 void cTaskWork_exit(cTaskWork *self);
-/* Set self's body to fn, called with no argument, and start it. */
+/* Set self's body to fn, called with no argument, and mark it ready (running = 2);
+ * the manager's next cTaskWork_step creates its thread. */
 void func_002D5890(cTaskWork *self, void (*fn)(void));
 /* Task body: call fn (with arg when kind is TASKFN_ARG1), then end the task. */
 void TaskFnWork_runAndExit(cTaskWork *self);

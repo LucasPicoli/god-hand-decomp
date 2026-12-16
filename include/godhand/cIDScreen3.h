@@ -44,13 +44,15 @@ typedef struct cIDScreen3 {
     unsigned int color;                 /* 0x5D8 */
     unsigned char flag5DC;              /* 0x5DC */
     unsigned char flag5DD;              /* 0x5DD */
-} cIDScreen3;
+} cIDScreen3;                           /* 0x5E0: func_00141678 builds it at DispMgr+0x6E0 and the
+                                         * next display at +0xCC0 (0x141708, 0x141710) */
 
 typedef char cIDScreen3_chk_tex[((int)&((cIDScreen3 *)0)->tex == 0x94) ? 1 : -1];
 typedef char cIDScreen3_chk_player[((int)&((cIDScreen3 *)0)->player == 0x98) ? 1 : -1];
 typedef char cIDScreen3_chk_ent[((int)&((cIDScreen3 *)0)->ent == 0x4A0) ? 1 : -1];
 typedef char cIDScreen3_chk_partB[((int)&((cIDScreen3 *)0)->partB == 0x550) ? 1 : -1];
 typedef char cIDScreen3_chk_color[((int)&((cIDScreen3 *)0)->color == 0x5D8) ? 1 : -1];
+typedef char cIDScreen3_size_check[(sizeof(cIDScreen3) == 0x5E0) ? 1 : -1];
 
 /* Clear f90, load the four displays (main, partA, partB, partC) and fetch
  * the texture. Slot 0x14 of the method table at 0x41E6C8. */

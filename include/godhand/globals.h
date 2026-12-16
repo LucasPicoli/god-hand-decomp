@@ -160,7 +160,8 @@ extern int D_003C3BB4;
 extern int D_003C3BB8;
 extern int D_003C3BC0;
 /* Data file names: [0] null, [1] etc/core.dat, [2] etc/core.bin (system),
- * [3..9] one per language, [10] etc/debugres/RoomJmpTbl.dat. */
+ * [3..9] one per language, [10] etc/debugres/RoomJmpTbl.dat,
+ * [11] null. */
 extern char *D_003C3BC8[];
 extern char*D_003C3BF8[];
 extern char D_003C3C18[];
