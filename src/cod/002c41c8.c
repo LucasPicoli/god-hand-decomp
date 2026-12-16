@@ -1,6 +1,5 @@
 #include "godhand/cScenario.h"
-
-extern void cTaskWork_exit(struct cTaskWork *w);
+#include "godhand/cTaskWork.h"
 
 __attribute__((section(".text.cScenario_upCutTask")))
 void cScenario_upCutTask(void)

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSceAtManager.h"
+#include "godhand/heapArena.h"
 
 /* sn-2.95.3-136 candidate. */
 

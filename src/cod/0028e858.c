@@ -8,13 +8,13 @@
 #include "godhand/cSnd.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
+#include "godhand/cTaskWork.h"
 
 #define EVENT_FADE_TIME  15
 
 extern char *D_003C23A4;
 
 extern int cSnd_SeFadeOut(void *a0, int a1, short a2);
-extern void cTaskWork_exit(cTaskWork *task);
 extern void cScenario_beginExtraGame(cScenario *self, int no, cVec *pos, float arg);
 
 __attribute__((section(".text.func_0028E858")))

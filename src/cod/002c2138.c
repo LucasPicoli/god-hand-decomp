@@ -1,10 +1,10 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cSceAtManager.h"
 #include "godhand/cScenario.h"
+#include "godhand/cTaskWork.h"
 #define SCEAT_TYPE_HIT     0xB          /* units with the enable flag that FindNodeByHit looks at */
 
 extern char *D_003C23A4;
-extern void cTaskWork_exit(cTaskWork *work);
 extern void cTaskPool_killAll(void *a0);
 extern char D_007474A0[];
 extern char D_0061A990[];

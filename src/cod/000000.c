@@ -13,6 +13,7 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/cObj.h"
 #include "godhand/cIDObj.h"
+#include "godhand/cDvd.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -1496,7 +1497,7 @@ __attribute__((section(".text.GetSelf_200AB0")))
 int GetSelf_200AB0(int a0) { return a0; }
 
 __attribute__((section(".text.GetField_110C_2019F8")))
-int GetField_110C_2019F8(char *a0) { return *(unsigned char *)(a0 + 0x110C); }
+int GetField_110C_2019F8(cDvd *self) { return self->state; }
 
 __attribute__((section(".text.ReturnZero_20D138")))
 int ReturnZero_20D138(void) { return 0; }

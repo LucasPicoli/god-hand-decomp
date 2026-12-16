@@ -5,9 +5,8 @@
 #include "godhand/globals.h"
 #include "godhand/player.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
-extern char D_00583F20[];
-extern int cDvd_ReadAlloc(void *, void *, void *, void *, int, int, int, int);
 extern int D_003C2F84;
 extern int D_003C2558;
 extern unsigned int D_00747A84[];
@@ -30,12 +29,14 @@ extern void cNowLoading_exitTask(int);
  * pointer has been filled in. */
 __attribute__((section(".text.cEvent_startLoadText")))
 void cEvent_startLoadText(cEvent *self) {
-    int name[8];
+    char name[0x20];
     char *fmt = D_0044A960;
     func_003A6C58(name, fmt, func_00297B80(self));
     /* raw store: the typed member lets the D_003C3CF0 load float above it */
     *(int *)((char *)self + CEVENT_OFFSET(textData)) = 0;
-    self->loadHandle = cDvd_ReadAlloc(D_00583F20, name, &self->textData, D_003C3CF0, 0, 0, 0, 0);
+    /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); textData is typed */
+    self->loadHandle =
+        cDvd_ReadAlloc(&D_00583F20, name, (void **)&self->textData, D_003C3CF0, 0, 0, 0, 0);
     if (self->textData != 0) {
         self->flags |= CEVENT_F_TEXT_DATA;
     }

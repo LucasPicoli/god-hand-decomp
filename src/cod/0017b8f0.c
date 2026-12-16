@@ -6,11 +6,10 @@
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cTaskManager.h"
 
 extern unsigned int D_00747A84[];
-extern char D_00752C00;
 extern void cMc_loadRunReleaseB(void);
-extern void cTaskManager_execute(void *, void *, int);
 extern void cScenarioCursor_reinit(ScenarioCursor *self);
 extern void func_002BF420(ScenarioCursor *self);
 extern void func_002AD288(void *sub, int mode);
@@ -21,7 +20,7 @@ extern void SetField214PtrThenInit_1B6F38(cGameObj *self, int flags);
 __attribute__((section(".text.cMc_startLoadRunReleaseB")))
 void cMc_startLoadRunReleaseB(int mode) {
     D_00747A84[1] |= 0x80000000;
-    cTaskManager_execute(&D_00752C00, (void *)&cMc_loadRunReleaseB, mode);
+    cTaskManager_execute(&D_00752C00, cMc_loadRunReleaseB, mode);
 }
 
 /* A cOmBase object whose damage record sits after the base at 0x654. */

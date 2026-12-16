@@ -14,12 +14,10 @@ extern void SetField_630_1C2370(int a0);
 extern char D_00747470[];
 extern char *D_003C23A4;
 extern int D_00747A84;
-extern void cTaskWork_sleep(void *p, int a);
 extern void cMessage_deleteAll(void *p);
 extern void cSnd_SeFadeOutHeldVoices(void *p);
 extern void func_00306140(void);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f, int g);
-extern void cTaskWork_exit(void *a0);
 extern void func_001D0C98(void *a0, int a1);
 extern void *cIDBase(void *a0);
 extern void cRoomJump(void *a0);
@@ -27,12 +25,6 @@ extern void AIXP_SetTrackVol(int a0, int a1, int a2);
 extern void ADXT_SetOutVol(int a0, int a1);
 
 /* sn-2.95.3-136 */
-
-
-
-
-
-
 
 __attribute__((section(".text.func_00300C00")))
 void func_00300C00(int a0, int a1)
@@ -177,19 +169,7 @@ void BlackJack_UpdateRevealDealerHand(char *s1)
 }
 
 #include "godhand/vu0.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "godhand/cTaskWork.h"
 
 static __inline__ void Ctor_0041F6C8(char *o)
 {
@@ -284,9 +264,6 @@ void *func_001612C8(char *p)
 }
 
 /* sn-2.95.3-136 */
-
-
-
 
 __attribute__((section(".text.func_00383A20")))
 void func_00383A20(int a0, unsigned char *p)

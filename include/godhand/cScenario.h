@@ -21,6 +21,8 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 
+struct cOmBase;
+
 /* task.flags bits. */
 #define SCENARIO_F_SOFT_EVENT  0x1   /* a soft event is running */
 #define SCENARIO_F_PL_DEAD     0x2   /* the player's vitality reached 0 */

@@ -23,7 +23,6 @@ extern void GetOrInitGlobal785878_1B8058(void);
 extern void func_002B64C0(int a0);
 extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
 extern void cScenario_sleepFrames(int a0);
-extern int cDvd_Check(int a0, int a1);
 extern void func_001FE370(cDamageManage *a0, int a1);
 extern void *D_005CAFF0;
 extern void func_00138CA8(void *a0, void *a1, void *a2, int a3);
@@ -50,9 +49,6 @@ void func_002D5080(long long *a0, int *a1, int *a2) {
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
-
-
-
 
 /* Construct the actor: run the cObj constructor, set this class's vtable and
  * zero its 16-byte vectors: unk310, unk320, nullSpeed, nullRotSpeed, the three
@@ -104,8 +100,7 @@ void func_00161590(char *a0)
 }
 
 #include "godhand/vu0.h"
-
-
+#include "godhand/cDvd.h"
 
 __attribute__((section(".text.func_001BBEB8")))
 void *func_001BBEB8(char *a0)
@@ -222,8 +217,8 @@ void func_001DD5A0(int a0, int a1) {
 }
 
 __attribute__((section(".text.cDvd_CheckWaitFrame")))
-void cDvd_CheckWaitFrame(int a0, int a1) {
-    while (cDvd_Check(a0, a1) != 0) {
+void cDvd_CheckWaitFrame(cDvd *self, int id) {
+    while (cDvd_Check(self, id) != 0) {
         cScenario_sleepFrames(1);
     }
     cScenario_sleepFrames(1);

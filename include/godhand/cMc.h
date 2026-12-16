@@ -20,13 +20,6 @@ typedef struct cMc {
     void *dll;                          /* 0x04 heap block that holds the module */
 } cMc;
 
-/* The task reference block D_00752C00: the loader sleeps on its task
- * while the disc read is pending. */
-typedef struct cMcTaskRef {
-    int unk0;
-    void *task;                         /* 0x4 */
-} cMcTaskRef;
-
 /* What the per-frame move loop reads of a game object: its method table
  * (g++ 2.x delta and function pointer at 0x50 and 0x54) and its flag word. */
 #define MCOBJ_FLAG_SUSPEND  0x8000

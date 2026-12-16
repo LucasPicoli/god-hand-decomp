@@ -13,11 +13,8 @@ extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void cModel_calcParts(void *self);
 extern int espSys_effDataRegist(void *table, int id, void *data);
 extern char D_007419A0[];
-extern cTaskManager D_00752C00;
 extern void func_0013EE58(void *screen);
 extern void Forward2AAC28_13F070(void *screen);
-extern void cTaskWork_exit(cTaskWork *task);
-extern void cTaskWork_sleep(cTaskWork *task, int frames);
 
 /* Per-frame update of an object with a hit record: clear the record and its collision, run the handler picked by the mode byte (one pointer-to-member record), rebuild the model parts and copy the live positions to the saved ones. */
 

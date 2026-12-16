@@ -4,12 +4,11 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
 extern int D_00568240;
 extern char D_005864F0[];
-extern char D_00583F20[];
 extern char D_007474A0[];
-extern void cDvd_CheckWait(void *a, void *b);
 extern void IdUi_initWorks(void *a);
 extern void CustomID_showDisplays(void *a, int b);
 extern void CustomID_setNumberAndShow(void *a, short b, int c);
@@ -26,9 +25,6 @@ typedef struct { char b[0x28]; } Blob28;
 
 extern Blob28 D_003BE8B0[];
 
-extern void *cDvd_ReadAlloc(void *a, void *b, void *c, void *d,
-                            int t0, int t1, int t2, int t3);
-
 /* Loads the ring's rules record and the result UI data, then sets up the
 * player and the clock for the fight. */
 __attribute__((section(".text.ColiseumBattle_Initialize")))
@@ -37,7 +33,7 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     char name[0x40];
     void *info[4];
     int *q;
-    void *h;
+    int h;
     int n;
     int t;
     char *g;
@@ -51,8 +47,8 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     for (n = 0x1D; n >= 0; n--) q[n] = 0;
     D_005864F0[0x5B5] = 1;
     cIDManager_getLocalFileName(D_003C2388, name, D_0042BE30, -1);
-    h = cDvd_ReadAlloc(D_00583F20, name, info, &D_00754220, 0, 0, 0, 0);
-    cDvd_CheckWait(D_00583F20, h);
+    h = cDvd_ReadAlloc(&D_00583F20, name, info, &D_00754220, 0, 0, 0, 0);
+    cDvd_CheckWait(&D_00583F20, h);
     cIDManager_setIDData(*D_003C2384, 0x15, info[0]);
     IdUi_initWorks(self->ui);
     CustomID_showDisplays(self->ui, self->ring.timeLimit != 0);

@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/messPanel.h"
 #include "godhand/globals.h"
+#include "godhand/cTaskManager.h"
 
 extern unsigned int D_00747A84[];
-extern char D_00752C00;
 extern void cMc_loadRunRelease(void);
-extern void cTaskManager_execute(void *, void *, int);
 extern int func_003999A8(void);
 extern void ADXF_Close(void *);
 extern void func_002BF708(void *);
@@ -18,22 +17,14 @@ extern void cTaskWork_kill(void *work);
 /* Start the memory card load/run/release task: set the pending flag
  * (bit 31) in the system flags, then register the task with the caller's arg. */
 
-
-
-
-
 __attribute__((section(".text.cMc_startLoadRunRelease")))
 void cMc_startLoadRunRelease(int mode) {
     D_00747A84[1] |= 0x80000000;
-    cTaskManager_execute(&D_00752C00, (void *)&cMc_loadRunRelease, mode);
+    cTaskManager_execute(&D_00752C00, cMc_loadRunRelease, mode);
 }
 
 /* If func_003999A8 reports 0x14 and the entry for D_0042C780 exists, release it.
  * Returns 1 unless an entry was released. */
-
-
-
-
 
 __attribute__((section(".text.Entry_releaseIfReady")))
 int Entry_releaseIfReady(void) {
@@ -49,10 +40,6 @@ int Entry_releaseIfReady(void) {
 
 /* Re-initialise a scenario cursor: run the two reset steps, tell the manager,
  * then set its four state bytes (0x1 = 1, 0x0 = old 0x0 value, rest 0). */
-
-
-
-
 
 __attribute__((section(".text.cScenarioCursor_reinit")))
 void cScenarioCursor_reinit(char *self) {
@@ -71,7 +58,6 @@ void cScenarioCursor_reinit(char *self) {
 /* Blend two angles: wrap b, wrap the wrapped difference a - b, scale it by
  * the factor c and add it back onto b, wrapping each step. */
 
-
 __attribute__((section(".text.Ang_mult_late")))
 float Ang_mult_late(float a, float b, float c) {
     float base = Adjust_theta(b);
@@ -87,8 +73,6 @@ typedef struct TaskPool {
     char unk04[8];
     unsigned short count;               /* 0x0C */
 } TaskPool;
-
-
 
 __attribute__((section(".text.cTaskPool_killAll")))
 void cTaskPool_killAll(TaskPool *self) {

@@ -1,8 +1,7 @@
 /* sn-2.95.3-136. The do-while(0) block boundary pins the s0/s1 allocation
  * to retail (found via decomp-permuter). */
 #include "godhand/cScenario.h"
-
-extern int cTaskManager_execute(cTaskManager *task, void *entry, int slot);
+#include "godhand/cTaskManager.h"
 
 __attribute__((section(".text.cScenario_taskExec_2C3890")))
 /* Start entry as a script task in `slot`; returns its index or -1. */

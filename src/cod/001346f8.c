@@ -2,6 +2,7 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/heapArena.h"
 
 extern void cIDBase_trans(void *p);
 extern void func_002BC6C8(void *a0, void *a1, void *pts);

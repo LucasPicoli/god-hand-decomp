@@ -27,7 +27,7 @@ typedef struct SlotUi {
     cIDBaseObj id2;                     /* 0x530 the bet marks' display */
     char unk578[0x580 - 0x530 - sizeof(cIDBaseObj)];
     CustomIDWork bet[SLOTUI_BET_NUM];   /* 0x580 the bet marks */
-    int *node;                          /* 0x678 heap node, 0 when none; word -8 is its heap */
+    void *node;                         /* 0x678 heap node, 0 when none; word -8 is its heap */
 } SlotUi;                               /* 0x67C */
 
 typedef char SlotUi_node_check[((int)&((SlotUi *)0)->node == 0x678) ? 1 : -1];

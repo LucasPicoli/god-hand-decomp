@@ -6,7 +6,6 @@
 extern int TerminateThread(int tid);
 extern int DeleteThread(int tid);
 extern void func_002D58B8(void *work, void *entry, int arg);
-extern void func_002D5440(cTaskManager *self, int index);
 
 /* Stop the task: clear running, then terminate and delete its thread. */
 __attribute__((section(".text.cTaskWork_kill")))

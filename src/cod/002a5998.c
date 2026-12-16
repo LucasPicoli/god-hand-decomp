@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cGame.h"
+#include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 
 extern unsigned int D_00747A24;
-extern int D_00752C00[];
-extern void cTaskWork_sleep(int a0, int a1);
-extern void cTaskWork_exit(int a0);
 
 __attribute__((section(".text.func_002A5998")))
 void func_002A5998(void) {
@@ -22,7 +21,7 @@ void func_002A5998(void) {
         case 5: func_002A67D0(&D_005CAC90); break;
         default: break;
         }
-        cTaskWork_sleep(D_00752C00[1], 1);
+        cTaskWork_sleep(D_00752C00.cur, 1);
     }
-    cTaskWork_exit(D_00752C00[1]);
+    cTaskWork_exit(D_00752C00.cur);
 }

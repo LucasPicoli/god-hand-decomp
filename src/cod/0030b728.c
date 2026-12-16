@@ -2,7 +2,7 @@
 #include "godhand/classFADE.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
-extern int cTaskManager_execute(void *task, void *entry, int slot);
+#include "godhand/cTaskManager.h"
 extern char D_00586C00[];
 extern char D_00754C80[];
 extern void *D_003BD930;
@@ -24,7 +24,7 @@ extern void func_0031C348(void);
 extern void ClearWordPair_201AD0(void *p);
 extern void func_0030D358(void);
 extern void func_002A5998(void);
-extern void func_0030D5C8(int a0, int a1);
+extern void func_0030D5C8(void);
 extern void Obj0000_Clear_Bytes_D_003C2554_D_003C2555_2B6598(void *p);
 
 __attribute__((section(".text.func_0030B728")))

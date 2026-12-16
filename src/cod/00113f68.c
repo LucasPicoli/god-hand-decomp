@@ -6,6 +6,7 @@
 #include "godhand/pl00.h"
 #include "godhand/DogRace.h"
 #include "godhand/gameWork.h"
+#include "godhand/cScenario.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -25,12 +26,8 @@ extern int cEmManage_SetEmAnger(void *a0, void *a1, float f12, float f13, float 
 extern void cHeatSys_AddHeatGage(void *a0, int a1, float heat);
 extern int D_005CB000;
 extern unsigned int D_00747A80;
-extern int D_003C2F84;
 extern char D_00747470[];
 extern int D_005FEA60;
-extern void cScenario_startSoftEvent(int a0, int a1);
-extern void cScenario__endSoftEvent(int a0);
-extern void cTaskWork_exit(int a0);
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
 extern void Slot2_dispatchStep(void *p);
@@ -161,7 +158,7 @@ void func_001E9F68(char *p)
     D_00747A78 = D_00747A78 & 0xFDFFFFFF;
     classFADE_start(D_00747470, 0, 0xA, 0, 0, 0xFF000000, 0xF);
     while (!FadeIsEnd(D_00747470)) {
-        cTaskWork_sleep(*(void **)(D_003C2F84 + 0x20), 1);
+        cTaskWork_sleep(D_003C2F84->task.cur, 1);
     }
     DogRace_Load((DogRace *)p);
     D_00747A80 |= 0x4000000;
@@ -177,7 +174,7 @@ void func_001E9F68(char *p)
             long w;
             do {
                 Slot2_dispatchStep(p);
-                cTaskWork_sleep(*(void **)(D_003C2F84 + 0x20), 1);
+                cTaskWork_sleep(D_003C2F84->task.cur, 1);
                 w = *(unsigned int *)(p + 0x54);
             } while ((w & 1) == 0);
         }
@@ -193,11 +190,11 @@ void func_001E9F68(char *p)
     DogRace_Release(p);
     classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000, 0, 0xF);
     while (!FadeIsEnd(D_00747470)) {
-        cTaskWork_sleep(*(void **)(D_003C2F84 + 0x20), 1);
+        cTaskWork_sleep(D_003C2F84->task.cur, 1);
     }
     cSnd_BgmFlaggedNodeKick(&D_005FEE00, 20.0f);
     classFADE_kill(D_00747470);
     cSceAtManager_SetEnable_2C2950(&D_005FEA60, *(unsigned short *)(p + 0x1B0));
     cScenario__endSoftEvent(D_003C2F84);
-    cTaskWork_exit(*(int *)(D_003C2F84 + 0x20));
+    cTaskWork_exit(D_003C2F84->task.cur);
 }

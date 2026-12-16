@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cGrid.h"
+#include "godhand/heapArena.h"
 
 extern cCoreSaveData D_005686D0;   /* the record itself */
 

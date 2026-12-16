@@ -2,6 +2,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cTaskWork.h"
 
 extern char D_00429C80[];
 extern void SetField214PtrThenInit_1B6F38(int *, int);
@@ -51,11 +52,11 @@ void *GetOrInitGlobal7863C8_300148(void)
 }
 
 __attribute__((section(".text.cTaskWork_sleep")))
-void cTaskWork_sleep(char *a0, int a1)
+void cTaskWork_sleep(cTaskWork *self, unsigned short frames)
 {
-    *(short *)(a0 + 0xC) = 1;
-    *(short *)(a0 + 0xE) = (short)a1;
-    SignalSema(*(int *)(*(int *)(a0 + 0x0) + 0x28));
+    self->running = 1;
+    self->sleep = frames;
+    SignalSema(self->owner[TASKWORK_SEMA_WORD]);
     SleepThread();
 }
 

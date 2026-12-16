@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/heapArena.h"
 
 extern void ResetChannelPairFields_37B5E0(void *a0);
 extern void func_00378868(void *a0);

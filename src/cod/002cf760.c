@@ -4,9 +4,8 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
 
-extern char D_00583F20[];
-extern void cDvd_cancel(char *, int);
 extern void func_00322F58(void);
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -27,7 +26,7 @@ __attribute__((section(".text.cBgmData_Reset")))
 void cBgmData_Reset(cBgmData *d)
 {
     if (cBgmData_IsReadDone(d) == 0)
-        cDvd_cancel(D_00583F20, d->f1C);
+        cDvd_cancel(&D_00583F20, d->f1C);
     if (cBgmData_HasLoadBits(d, 4) == 1 && cBgmData_HasLoadBits(d, 8) == 0 && func_00323000(d->f18) == 2)
         func_00322F58();
     if (d->head != 0)

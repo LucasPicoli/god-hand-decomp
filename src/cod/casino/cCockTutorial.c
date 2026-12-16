@@ -4,10 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
-
-extern char D_00583F20[];
-extern int cDvd_ReadAlloc(void *dvd, char *name, void **out, void *heap, int a, int b, int c, int d);
-extern void cDvd_CheckWait(void *dvd, int id);
+#include "godhand/cDvd.h"
 
 /* Prepare the tutorial display for the room: load the message pack once,
  * initialise the display and look the seven entries up by id. */
@@ -17,8 +14,8 @@ void cCockTutorial_roomInit(cCockTutorial *self) {
     unsigned int i;
     if (self->data == 0) {
         cIDManager_getLocalFileName(D_003C2388, name, D_0041E970, -1);
-        self->readId = cDvd_ReadAlloc(D_00583F20, name, &self->data, &D_00754220, 0, 0, 0, 0);
-        cDvd_CheckWait(D_00583F20, self->readId);
+        self->readId = cDvd_ReadAlloc(&D_00583F20, name, &self->data, &D_00754220, 0, 0, 0, 0);
+        cDvd_CheckWait(&D_00583F20, self->readId);
         cIDManager_setIDData(*D_003C2384, COCKTUT_MSG_PACK, self->data);
         cIDBase_initialize(&self->base, COCKTUT_MSG_PACK, 0);
         cIDBase_setPackedMessData(&self->base, COCKTUT_MSG_PACK, 1);

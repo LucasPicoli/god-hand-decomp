@@ -3,6 +3,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cWorldLight.h"
 #include "godhand/globals.h"
+#include "godhand/heapArena.h"
 
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void func_002D9458(void *dst, void *src);

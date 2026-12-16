@@ -18,12 +18,9 @@ typedef struct DogRaceTimes {
 extern DogRaceStats D_003BE1A0[DOGRACE_DOG_NUM][DOGRACE_STATS_NUM];
 extern DogRaceTimes D_0042BC88;
 extern char D_0042BCB0[];               /* name of the race data file */
-extern cDvd D_00583F20;                 /* the disc read queue */
 
 /* Kept local, with their definitions' types, as their other callers declare them. */
 extern int irand(void);
-extern int cDvd_ReadAlloc(cDvd *self, char *name, int *outBuf, int a3, int id, int t1, int arg70, int arg6C);
-extern void cDvd_CheckWait(cDvd *self, int id);
 
 /* Rolls dog n from one of its stat records and spawns it. */
 static __inline__ void DogRace_rollDog(DogRace *self, int n)
@@ -139,7 +136,7 @@ void DogRace_Load(DogRace *self)
 
         *data = 0;
         cIDManager_getLocalFileName(D_003C2388, name, D_0042BCB0, -1);
-        job = cDvd_ReadAlloc(&D_00583F20, name, (int *)data, (int)&D_00754220, 0, 0, 0, 0);
+        job = cDvd_ReadAlloc(&D_00583F20, name, data, &D_00754220, 0, 0, 0, 0);
     }
     if (job == 0) {
         return;

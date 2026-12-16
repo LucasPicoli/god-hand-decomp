@@ -1,5 +1,6 @@
 #include "godhand/cScenario.h"
 #include "godhand/gameWork.h"
+#include "godhand/cTaskManager.h"
 extern void func_0031A0E8(void *p);
 extern void InitSubBufferPool_2C3280(cScenario *sc);
 extern void EntTable_init(void *p, int a1, int a2, int a3);

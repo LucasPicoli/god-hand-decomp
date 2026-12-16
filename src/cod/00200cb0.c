@@ -1,8 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 extern char D_00580D40[];
-extern void func_00201228(char *a0, char *a1);
-extern void func_00201290(char *a0);
 
 __attribute__((section(".text.PushEntryAtField10000_299868")))
 void PushEntryAtField10000_299868(char *a0, long a1, long a2) {

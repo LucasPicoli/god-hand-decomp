@@ -3,38 +3,16 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDvd.h"
+#include "godhand/cTaskManager.h"
+#include "godhand/cTaskWork.h"
 
-extern void cSnd_LoadStartupBanks(void *a0);
-extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
-extern void cDvd_CheckWaitFrame(void *a0, int a1);
 extern void FileNameFromObjId(char *buf, int id);
 extern void func_0030D8E0(int a0);
-extern void cTaskWork_exit(int a0);
 extern int D_00747A24;
-extern char D_00583F20[];
 extern char D_00752C38[];
-extern char D_00752C00[];
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.func_0030D5C8")))
 void func_0030D5C8(void) {
@@ -57,12 +35,14 @@ void func_0030D5C8(void) {
         D_00747A24 = b & 0xFFFBFFFF;
         h = 0;
         if ((b & 0x2000) == 0) {
-        h = cDvd_ReadAlloc(D_00583F20, (void *)D_003C3BC8[1],
-                           (char *)&D_00747A24 - 0x34, &D_00754200, 0, 0, 0, 0);
-        cDvd_CheckWaitFrame(D_00583F20, h);
-        cDvd_CheckWaitFrame(D_00583F20, h);
-        h = cDvd_ReadAlloc(D_00583F20, (void *)D_003C3BC8[10],
-                           (char *)&D_00747A24 + 0x20, &D_00754200, h, 0, 0, 0);
+        /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); the destinations are
+         * GameWork's effData (0x550) and word 0x5A4, reached from flags (D_00747A24, 0x584) */
+        h = cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[1],
+                           (void **)((char *)&D_00747A24 - 0x34), &D_00754200, 0, 0, 0, 0);
+        cDvd_CheckWaitFrame(&D_00583F20, h);
+        cDvd_CheckWaitFrame(&D_00583F20, h);
+        h = cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[10],
+                           (void **)((char *)&D_00747A24 + 0x20), &D_00754200, h, 0, 0, 0);
         }
     }
     {
@@ -74,15 +54,16 @@ void func_0030D5C8(void) {
         i = 0;
         if (p[0] != 0xFFFF) {
             do {
-                cDvd_CheckWaitFrame(D_00583F20, h);
+                cDvd_CheckWaitFrame(&D_00583F20, h);
                 i++;
                 FileNameFromObjId(buf, p[0]);
-                h = cDvd_ReadAlloc(D_00583F20, buf, D_00752C38 + (p[1] << 2),
+                /* (void **): ReadAlloc's out-parameter; D_00752C38 is declared as bytes */
+                h = cDvd_ReadAlloc(&D_00583F20, buf, (void **)(D_00752C38 + (p[1] << 2)),
                                    &D_00754200, h, 0, 0, 0);
                 p = D_003C3CC4 + i * 2;
             } while (p[0] != 0xFFFF);
         }
-        cDvd_CheckWaitFrame(D_00583F20, h);
+        cDvd_CheckWaitFrame(&D_00583F20, h);
         }
     }
     if ((D_00747A24 & 0x10000) == 0) {
@@ -121,8 +102,5 @@ void func_0030D5C8(void) {
     v |= 0x10400;
     v &= ~0x4000;
     D_00747A24 = v;
-    {
-        int *r = (int *)D_00752C00;
-        cTaskWork_exit(r[1]);
-    }
+    cTaskWork_exit(D_00752C00.cur);
 }
