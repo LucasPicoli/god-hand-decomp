@@ -15,27 +15,6 @@ extern int func_0026F1D8(void *a0);
 extern void func_00274FE8(void *a0);
 extern int irand(void);
 
-#define EMFLAG2_GET_UP          0x100000
-#define EMFLAG1644_STAY_DOWN    0x800000
-#define EMMOVE_COUNTER_FRAME    0x8
-#define EMMOVE_FALL_FRAME       0x10
-#define EM_PHASE_COUNTER        0x14
-
-/* Ends the flinch of an enemy with no hit points left: get up (phase 2),
- * stay down (phase 3) or, when func_0025FE30 doesn't take over, fall (phase 1). */
-static inline void Em_endFlinchDown(cEm00 *self)
-{
-    if (self->emFlags2 & EMFLAG2_GET_UP) {
-        cEm00_setState(self, 2, 2, 0);
-    } else if (self->flags1644 & EMFLAG1644_STAY_DOWN) {
-        cEm00_setState(self, 2, 3, 0);
-    } else if (func_0025FE30(self, 0x1000000, 0) != 0) {
-        cEm00_setState(self, 2, 2, 0);
-    } else {
-        cEm00_setState(self, 2, 1, 0);
-    }
-}
-
 /* Flinch phase machine: now and then release the unk6EC handle, face the attacker,
  * play the enemy's flinch motion for the side it was hit on, then on the
  * counter frame maybe start a counter attack (from game level 2 up), or end
@@ -300,12 +279,12 @@ void func_00253DE8(cEm00 *self)
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-        if ((self->seqFlags & EMMOVE_FALL_FRAME) && self->hp <= 0) {
+        if ((self->seqFlags & GAMEOBJ_SEQ_FALL_FRAME) && self->hp <= 0) {
             Em_endFlinchDown(self);
             break;
         }
-        if ((self->seqFlags & EMMOVE_COUNTER_FRAME) && self->timerA != 0 && func_0026F1D8(self) == 0
-            && self->hp > 0) {
+        if ((self->seqFlags & GAMEOBJ_SEQ_COUNTER_FRAME) && self->timerA != 0
+            && func_0026F1D8(self) == 0 && self->hp > 0) {
             self->timerA = 0;
             counter = 0;
             if (cCoreSave_getGameLevel(&D_00569B70) >= 2) {
@@ -331,7 +310,7 @@ void func_00253DE8(cEm00 *self)
             if (counter != 0) {
                 self->mode = 1;
                 self->hitFlash = 5.0f;
-                self->phase = EM_PHASE_COUNTER;
+                self->phase = CEM00_PHASE_COUNTER;
                 self->stepArg = 0;
                 self->step = 0;
             }
