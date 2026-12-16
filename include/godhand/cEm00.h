@@ -248,14 +248,14 @@ typedef struct cEm00 {
     struct cOmWeapon *unk6EC;               /* 0x6EC weapon released by ReleaseField6ECByTag564_26B1E8; any kind func_0026AB20 doesn't slot */
     struct cOmWeapon *weapon366;            /* 0x6F0 weapon of kind 0x366 (func_0026AB20) */
     struct cOmWeapon *weapon36D;            /* 0x6F4 weapon of kind 0x36D (func_0026AB20; 00212c08.c passes it to Obj1D00_ClearState_9) */
-    int fx2;                                /* 0x6F8 effect handle */
-    int fx3;                                /* 0x6FC effect handle */
+    int fx2;                                /* 0x6F8 object, released with cOmBase_dieCommon */
+    int fx3;                                /* 0x6FC object, released with cOmBase_dieCommon */
     int fx4;                                /* 0x700 effect handle */
     struct cOmWeapon *weapon375;            /* 0x704 weapon of kind 0x375, 0x377 or 0x378 (func_0026AB20) */
     int fx6;                                /* 0x708 object address: Obj1D00_ClearState_7 (0023afd8.c and others), Obj1D00_SetState_7_16 (00138240.c) */
     int unk70C;                             /* 0x70C attached object, updated with func_001C2378 */
     struct cOmWeapon *heldWeapon[EM_WEAPON_NUM]; /* 0x710 enemy 0x211's weapons, 0 = empty slot */
-    int unk730;                             /* 0x730 effect handle, released when moveFlags bit 0 is set */
+    int unk730;                             /* 0x730 object, released when moveFlags bit 0 is set */
     struct cOmWeapon *weapon369;            /* 0x734 weapon of kind 0x369 (func_0026AB20) */
     void *gotoEffect;                       /* 0x738 effect a goto drops (func_001D0408) */
     struct cObj *unk73C;                    /* 0x73C kind 0x103, for enemy 0x252 */
@@ -392,7 +392,8 @@ typedef struct cEm00 {
     float unk17CC;                          /* 0x17CC set to 150.0 by func_0026F120, tested positive by func_0026F1D8 */
     int unk17D0;                            /* 0x17D0 random; its low 3 bits pick the frames periodic checks run on (D_007476B0 & 7 for func_00272588) */
     float unk17D4;                          /* 0x17D4 set to 6.0 with unk1865 = 2 when enemy 0x222's motion flag 2 fires */
-    char unk17D8[0x8C];
+    char unk17D8[0x88];
+    struct PEN_INFO *clothPen;              /* 0x1860 cloth pendulum records (func_00271410) */
     unsigned char unk1864;                  /* 0x1864 */
     unsigned char unk1865;                  /* 0x1865 */
     char unk1866[0x1];
@@ -404,7 +405,7 @@ typedef struct cEm00 {
     char unk186C[0x4];
     char unk1870[0xF4];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
-     * kinds and func_00208858 releases with ReleaseObj; 0 for other enemies. */
+     * kinds and cEm00_releaseAll releases with ReleaseObj; 0 for other enemies. */
     struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */
     struct cObj *obj27A;                    /* 0x1968 kind 0x27A, for enemy 0x279 */
     struct cObj *obj253;                    /* 0x196C kind 0x253 (a cEm53), for enemy 0x252 */
@@ -437,6 +438,14 @@ int cEm00_ckInView(cGameObj *self);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);
 int func_00273960(cEm00 *self, float reach);
+/* Releases what the enemy owns: its take and gives, weapons and effect
+ * objects, companion and child objects, and collision unit (method table
+ * slot 0x4C; the destructor func_00202058 calls it too). */
+void cEm00_releaseAll(cEm00 *self);
+/* Empty in retail; self is not read. cEm00_releaseAll calls it first. */
+void NoOp_208260(cEm00 *self);
+/* Frees the cloth's pendulum records (clothPen) and clears the word. */
+void func_002714B0(cEm00 *self);
 /* Creates the object held in hand slot no. */
 void func_0026A638(cEm00 *self, int no);
 int func_0025FE30(cEm00 *self, int flags, int force);
@@ -494,6 +503,8 @@ typedef char cEm00_chk_unk754[((int)&((cEm00 *)0)->unk754 == 0x754) ? 1 : -1];
 typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
 typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
 typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
+typedef char cEm00_chk_clothPen[((int)&((cEm00 *)0)->clothPen == 0x1860) ? 1 : -1];
+typedef char cEm00_chk_unk1864[((int)&((cEm00 *)0)->unk1864 == 0x1864) ? 1 : -1];
 
 /* Nonzero holds back the enemies' catch moves. */
 extern unsigned char D_005CB010;

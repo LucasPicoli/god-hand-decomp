@@ -10,7 +10,7 @@ void ClearWordPair_201AD0(char *a0)
 }
 
 __attribute__((section(".text.NoOp_208260")))
-void NoOp_208260(void)
+void NoOp_208260(cEm00 *self)
 {
 }
 

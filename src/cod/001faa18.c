@@ -2,6 +2,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cObj21C0.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEm00.h"
 #include "godhand/globals.h"
 
 extern char D_00447E68[];
@@ -38,11 +39,11 @@ void func_0026E7A8(char *a0, float *a1) {
 
 
 __attribute__((section(".text.func_002714B0")))
-void func_002714B0(char *a0) {
-    int v = *(int*)(a0 + 0x1860);
+void func_002714B0(cEm00 *self) {
+    struct PEN_INFO *v = self->clothPen;
     if (v) {
         __builtin_vec_delete(v);
-        *(int*)(a0 + 0x1860) = 0;
+        self->clothPen = 0;
     }
 }
 

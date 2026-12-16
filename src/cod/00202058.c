@@ -1,8 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cEm00.h"
+
 extern void func_002A84A8(void *a0);
 extern void espSys_effDataRelease(void *a0, int a1);
-extern void func_00208858(void *a0);
 extern void func_0028EB88(void *a0, void *a1);
 extern char D_007419A0[];
 extern char D_004479C8[];
@@ -141,6 +142,7 @@ void func_00202058(char *s1, void *s2) {
         }
     }
 tail:
-    func_00208858(s1);
+    /* (cEm00 *): this unit reads the enemy through raw offsets. */
+    cEm00_releaseAll((cEm00 *)s1);
     func_0028EB88(s1, s2);
 }
