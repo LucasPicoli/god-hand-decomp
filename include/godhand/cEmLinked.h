@@ -10,13 +10,15 @@
 
 typedef struct cEmLinked {
     cEm00 base;                         /* 0x0000 */
-    char unk1870[0x2130 - 0x1870];
+    char unk1980[0x2130 - 0x1980];
     char work[0x5C];                    /* 0x2130 step work */
     int mode;                           /* 0x218C EMLINK_MODE_* */
     cVec push;                          /* 0x2190 */
     char unk21A0[0x10];
     cGameObj *link;                     /* 0x21B0 */
 } cEmLinked;
+typedef char cEmLinked_chk_work[((int)&((cEmLinked *)0)->work == 0x2130) ? 1 : -1];
+typedef char cEmLinked_chk_link[((int)&((cEmLinked *)0)->link == 0x21B0) ? 1 : -1];
 
 /* One sphere the push step keeps a point out of: a 0xC0-byte record with its
  * centre at 0x90 and its radius at 0xB0. */

@@ -3,10 +3,12 @@
  * cEm00 is one enemy class. Retail's type info gives it the base cEmBase,
  * whose base is cGameObj, and cEm63, cEm66 and the other enemies derive from
  * cEmBase as well. So they share the start of this record, but they are not
- * cEm00s (a cEm63 is only 0x15E0 bytes). The record is at least 0x1870
- * bytes. Most of an enemy's behaviour is a phase machine: an AI function
- * reads the speed rate, calls the motion code and switches on the step byte
- * (0x2F6), moving to the next step when a motion ends.
+ * cEm00s (a cEm63 is only 0x15E0 bytes). The record is 0x1980 bytes:
+ * AllocZeroedAndInit_3130E0 allocates and zeroes that much (0x313104) before
+ * the constructor func_00201FA0 runs. Most of an enemy's behaviour is a
+ * phase machine: an AI function reads the speed rate, calls the motion code
+ * and switches on the step byte (0x2F6), moving to the next step when a
+ * motion ends.
  *
  * The record starts with cGameObj's fields (CGAMEOBJ_FIELDS, 0x000..0x5AC);
  * no cEmBase field before 0x5AC is known. The method table at 0x214 is
@@ -256,13 +258,13 @@ typedef struct cEm00 {
     int unk730;                             /* 0x730 effect handle, released when moveFlags bit 0 is set */
     struct cOmWeapon *weapon369;            /* 0x734 weapon of kind 0x369 (func_0026AB20) */
     void *gotoEffect;                       /* 0x738 effect a goto drops (func_001D0408) */
-    char unk73C[0x4];
+    struct cObj *unk73C;                    /* 0x73C kind 0x103, for enemy 0x252 */
     int subA;                               /* 0x740 child object started with a variant number */
     void *unk744;                           /* 0x744 child enemy whose motion pairs follow this one's (a cEm66 for kind 0x264) */
     int sub0;                               /* 0x748 child object, its own state bytes follow the enemy's */
     int sub1;                               /* 0x74C */
     int sub2;                               /* 0x750 */
-    char unk754[0x8];
+    struct cObj *unk754[2];                 /* 0x754 children; zeroed before Spawner_spawnChild */
     float unk75C;                           /* 0x75C */
     float unk760;                           /* 0x760 */
     char unk764[0x4];
@@ -400,6 +402,15 @@ typedef struct cEm00 {
     unsigned char unk186A;                  /* 0x186A */
     unsigned char unk186B;                  /* 0x186B a scalar byte */
     char unk186C[0x4];
+    char unk1870[0xF4];
+    /* The companion objects func_002022D0 makes with CreateObj for five enemy
+     * kinds and func_00208858 releases with ReleaseObj; 0 for other enemies. */
+    struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */
+    struct cObj *obj27A;                    /* 0x1968 kind 0x27A, for enemy 0x279 */
+    struct cObj *obj253;                    /* 0x196C kind 0x253 (a cEm53), for enemy 0x252 */
+    struct cObj *obj257;                    /* 0x1970 kind 0x257 or 0x259, for enemy 0x256 */
+    struct cObj *obj27F;                    /* 0x1974 kind 0x27F, for enemy 0x27E */
+    char unk1978[0x8];
 } cEm00;
 
 /* Starts the hit volume of the current attack; the kind word at 0x1870 picks the setup. */
@@ -472,11 +483,17 @@ static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int step
     self->stepArg = stepArg;
 }
 
-typedef char cEm00_size_check[(sizeof(cEm00) == 0x1870) ? 1 : -1];
+typedef char cEm00_size_check[(sizeof(cEm00) == 0x1980) ? 1 : -1];
 typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
 typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
 typedef char cEm00_chk_sphereId[((int)&((cEm00 *)0)->sphereId == 0x69C) ? 1 : -1];
 typedef char cEm00_chk_foe[((int)&((cEm00 *)0)->foe == 0x6B4) ? 1 : -1];
+typedef char cEm00_chk_unk73C[((int)&((cEm00 *)0)->unk73C == 0x73C) ? 1 : -1];
+typedef char cEm00_chk_subA[((int)&((cEm00 *)0)->subA == 0x740) ? 1 : -1];
+typedef char cEm00_chk_unk754[((int)&((cEm00 *)0)->unk754 == 0x754) ? 1 : -1];
+typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
+typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
+typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
 
 /* Nonzero holds back the enemies' catch moves. */
 extern unsigned char D_005CB010;
