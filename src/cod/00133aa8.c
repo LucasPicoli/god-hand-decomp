@@ -4,6 +4,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/gameWork.h"
 
 extern void ModeObj_pollInputBits(void *self);
 extern void func_00164238(void *self);
@@ -80,7 +81,7 @@ void func_002BF708(Obj2BF708 *self)
 {
     SAVED_LOCK(self) = D_00747A80;
     D_00747A80 |= 0x80000000;
-    D_00747A80 |= 0x40000000;
+    D_00747A80 |= FLAGS5E0_ENEMY_CLIP;
     D_00747A80 |= 0x20000000;
     D_00747A80 |= 0x10000000;
     D_00747A80 |= 0x8000000;
@@ -113,7 +114,6 @@ void cCollisionSolid_updateBounds(cCollisionSolidObj *self)
 }
 
 extern int D_0061A990;                  /* a counter that changes every frame */
-
 
 /* A pseudo-random number in lo..hi, mixed from the frame counter, the gold
  * and a random draw. */

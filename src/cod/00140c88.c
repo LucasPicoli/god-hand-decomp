@@ -10,10 +10,10 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/DispMgr.h"
 
 extern unsigned int D_00747A34;
 extern int LoadEntryByValue_1FFD00(char *table, char *name, void *dest);
-extern void func_0013ECF0(void *p);
 extern void Obj0000_Clear_Fields_94_9C_13C808(void *p);
 extern void ClearFields_A0_250_358_13F2F8(void *p);
 extern void ClearFields94And9C_13E7D8(void *p);
@@ -22,7 +22,6 @@ extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *vec);
 extern void *cModel_getMeshPtr_14B730(void *obj, char *name);
 
 /* Reset a hit-flash driver: drop its nine state flags, clear its fields, and (unless bit 31 of the system flags is set) fade its target's hit flash down by speed * frame rate, not below the driver's floor. */
-
 
 typedef struct FlashDriver {
     char unk00[0x10];
@@ -75,11 +74,6 @@ void FlashDriver_resetFlash(FlashDriver *self)
 #define FILEBUF_SYS_ALT  0x4000         /* D_00747A34 bit 14 */
 
 extern char D_00580D40[];               /* entry table */
-
-
-
-
-
 
 __attribute__((section(".text.FileBuf_init")))
 void FileBuf_init(void)
@@ -141,40 +135,12 @@ void Slot2_showLayersForMode(Slot2 *self)
     }
 }
 
-#define MGR_SLOT_NUM  17
-
-/* One registered object: the manager keeps its pointer at +4. */
-typedef struct MgrSlot {
-    int unk0;
-    void *obj;                          /* 0x4 */
-    int unk8;
-} MgrSlot;
-
-/* A g++ 2.x virtual table entry. */
-typedef struct VtEnt {
-    short delta;
-    short index;
-    void (*pfn)(void *self);
-} VtEnt;
-
-/* The manager: eleven sub-records at fixed offsets, then the slot table at 0x22F0. */
-typedef struct DispMgr {
-    char unk0000[0x22F0];
-    MgrSlot slot[MGR_SLOT_NUM];         /* 0x22F0 */
-    unsigned char ready;                /* 0x23BC */
-} DispMgr;
-
-
 extern void DispMgr_registerSub(DispMgr *mgr, void *sub, int kind);
 extern void SetupFields10And14_13D3C0(DispMgr *mgr);
 
-
-
-
-
-
 #define MGR_SUB(m, ofs)  ((char *)(m) + (ofs))
-#define OBJ_VT(o)        (*(VtEnt **)((char *)(o) + 0x80))
+/* (DispMgrSubMethod **): each registered object keeps its table at 0x80 (DispMgrSub.vt) */
+#define OBJ_VT(o)        (*(DispMgrSubMethod **)((char *)(o) + 0x80))
 #define VT_RESET         2              /* vtable entry called on every registered object */
 
 /* Reset the manager: clear the slot table, set up the eleven sub-records, then call the reset method of every registered object. */
@@ -184,7 +150,7 @@ void DispMgr_reset(DispMgr *self)
     int i;
     void **po;
 
-    func_003A52F0(MGR_SUB(self, 0x22F0), 0, MGR_SLOT_NUM * 12);
+    func_003A52F0(MGR_SUB(self, 0x22F0), 0, DISPMGR_SLOT_NUM * 12);
     po = &self->slot[0].obj;
     DispMgr_registerSub(self, MGR_SUB(self, 0x6E0), 1);
     DispMgr_registerSub(self, MGR_SUB(self, 0x460), 3);
@@ -198,17 +164,17 @@ void DispMgr_reset(DispMgr *self)
     DispMgr_registerSub(self, MGR_SUB(self, 0x1910), 16);
     DispMgr_registerSub(self, MGR_SUB(self, 0x1AE0), 17);
     SetupFields10And14_13D3C0(self);
-    func_0013ECF0(MGR_SUB(self, 0x3A0));
+    func_0013ECF0(&self->nowLoading);
     Obj0000_Clear_Fields_94_9C_13C808(MGR_SUB(self, 0x1DC0));
     ClearFields_A0_250_358_13F2F8(MGR_SUB(self, 0x1E90));
     ClearFields94And9C_13E7D8(MGR_SUB(self, 0x2220));
     ClearFields_B0_AC_147018(MGR_SUB(self, 0x1A20));
-    for (i = MGR_SLOT_NUM - 1; i >= 0; i--) {
+    for (i = DISPMGR_SLOT_NUM - 1; i >= 0; i--) {
         void *o = *po;
         if (o != 0) {
             OBJ_VT(o)[VT_RESET].pfn((char *)o + OBJ_VT(o)[VT_RESET].delta);
         }
-        po = (void **)((char *)po + sizeof(MgrSlot));
+        po = (void **)((char *)po + sizeof(DispMgrSlot));
     }
     self->ready = 0;
 }

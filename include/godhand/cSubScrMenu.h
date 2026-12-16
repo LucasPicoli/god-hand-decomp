@@ -73,6 +73,9 @@ typedef char cSubScrMenu_stageNum_check[(int)&((cSubScrMenu *)0)->stageNum == 0x
  * 30 and 45 minutes. */
 extern cSubScrMenuPhoto D_0041F718[SUBSCR_MENU_PHOTO_NUM];
 
+/* "idsubscrmenu": the name of the menu's id resource. */
+extern char D_0041F6A0[];
+
 /* Free the kept file, read `name` into it again and wait for the read. */
 void FileHolder_reload(cSubScrMenu *self, const char *name);
 

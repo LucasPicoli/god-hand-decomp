@@ -1,11 +1,11 @@
 /* sn-2.95.3-136: func_00144C90, set up the 5 x 5 table of ID works and place each entry on its column and row. */
 #include "godhand/cIDBaseScreen.h"
+#include "godhand/cIDBase.h"
 
 /* row[j].id.playing, spelled as raw bytes: the typed self->row[j].id.playing changes the address arithmetic. */
 #define IDWORK_F1C(self, j) (*((unsigned char *)(self) + (j) * 0x50 + 0x11C))
 
 extern cObjSimpleVec3 D_003BD880;
-extern void cIDBase_restartAnim(void *w);
 
 static inline void vcpy(cObjSimpleVec3 *d, cObjSimpleVec3 *s)
 {

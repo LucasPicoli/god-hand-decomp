@@ -5,8 +5,6 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 
-extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
 extern void CustomIDWork_SetMessNo(void *p, int n);

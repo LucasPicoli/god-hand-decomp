@@ -7,10 +7,9 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
-extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
@@ -149,9 +148,9 @@ void IdDispObj_constructKind8(cSubScrOption *self)
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(&self->obj, D_0041FA90) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
-        cIDBase_initialize(self, IDOBJ_KIND, 0);
+        cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);
-        cIDBase_setPackedMessData(self, IDOBJ_KIND, 2);
+        cIDBase_setPackedMessData(&self->obj.base, IDOBJ_KIND, 2);
         cIDBase_initialize(&self->sub, IDOBJ_KIND, 1);
         cIDBase_resetAnim(&self->sub);
         self->obj.state = 0;

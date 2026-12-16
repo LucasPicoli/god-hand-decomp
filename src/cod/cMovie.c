@@ -29,7 +29,7 @@ int cMovie_Start(cMovie *self, int id, int arg)
         self->busyMask |= 1 << no;
         GAMEWORK_AT(flags5E0) |= 0x800000;
         GAMEWORK_AT(flags5E0) |= 0x80000000;
-        GAMEWORK_AT(flags5E0) |= 0x40000000;
+        GAMEWORK_AT(flags5E0) |= FLAGS5E0_ENEMY_CLIP;
         GAMEWORK_AT(flags5E0) |= 0x20000000;
         GAMEWORK_AT(flags5E0) |= 0x10000000;
         GAMEWORK_AT(flags5E0) |= 0x01000000;

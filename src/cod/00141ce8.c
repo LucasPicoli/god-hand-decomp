@@ -4,8 +4,6 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cIDBase.h"
 
-extern void cIDBase_restartAnim(cIDBaseObj *self);
-
 #define HUD_GOD_ITEM_NUM  6             /* god-item marks */
 #define HUD_LEVEL_ENT     12            /* ent[] index of the first game-level mark */
 #define IDENT_FLAG_400    0x00000400

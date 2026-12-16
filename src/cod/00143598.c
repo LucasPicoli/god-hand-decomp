@@ -2,7 +2,6 @@
 
 extern int D_00421FE8;
 extern int InitFields_1B6E90(void *self);
-extern void cIDBase_restartAnim(void *self);
 extern void *D_003C23A4;
 extern void *cMessage_getMessageAddr(void *mgr, int id);
 extern void *cMessage_getRubyAddr(void *mgr, int id);
@@ -10,9 +9,7 @@ extern void *cMessage_getRubyAddr(void *mgr, int id);
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cCockPrintData.h"
-
-
-
+#include "godhand/cIDBase.h"
 
 __attribute__((section(".text.func_0017E0F8")))
 void *func_0017E0F8(void *a0) {
@@ -61,19 +58,11 @@ void *func_0017E0F8(void *a0) {
     return a0;
 }
 
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_00143598")))
 void func_00143598(cCockPrintData *self) {
     unsigned short i;
 
-    cIDBase_restartAnim(self);
+    cIDBase_restartAnim(&self->base);
     self->base.playing = 1;
     self->gold = cCoreSave_getGold(&D_00569B70);
 
@@ -94,11 +83,6 @@ typedef struct S2B21F0 {
     char pad00[0x24];
     unsigned short arr[3];
 } S2B21F0;
-
-
-
-
-
 
 __attribute__((section(".text.func_002B21F0")))
 void func_002B21F0(void *self, unsigned short id) {

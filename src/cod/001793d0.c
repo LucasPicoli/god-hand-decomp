@@ -5,6 +5,7 @@
 #include "godhand/Poker.h"
 #include "godhand/cObj.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDBase.h"
 
 extern void func_003057D0(void *a, int b, int c);
 extern void espSys_effDataRelease(void *a, int b);
@@ -15,8 +16,6 @@ extern int cSeData_IsAlive(void *p);
 extern int FindEntryValue_1FF9C0(void *a, void *b, int c, int d);
 extern void cSeData_AddLoadBits(void *a, int b);
 extern char D_00580D40[];
-extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
 extern void CustomIDWork_SetNumber_1DD218(void *p, int n);

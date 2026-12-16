@@ -8,8 +8,8 @@
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
@@ -127,7 +127,7 @@ void IdDispObj_constructKind9(cSubScrBonus *self)
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(&self->obj, D_0041F1F0) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
-        cIDBase_initialize(self, IDOBJ_KIND, 0);
+        cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);
         self->obj.base.playing = 1;
         self->obj.result = 6;

@@ -27,7 +27,6 @@ extern void ResetObjectState_2962B0(void *p);
 extern void NoOp_1FFE00(void *p);
 extern void func_002BF130(void *p);
 extern void ResetSlotArray_1FE6C8(void *p, void *slots);
-extern int func_002C8EF8(void *p);
 
 __attribute__((section(".text.func_002A5BB8")))
 void func_002A5BB8(cGame *self)

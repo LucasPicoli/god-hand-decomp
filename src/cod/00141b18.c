@@ -2,9 +2,7 @@
 
 #include "godhand/cIDScreen4.h"
 #include "godhand/cCoreSave.h"
-
-extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_restartAnim(void *p);
+#include "godhand/cIDBase.h"
 
 /* Set up the screen: build the four displays, collect the entry pointers of the first three,
  * restart the animation of the main one and of the last, mark four entries and store the game level. */
@@ -14,7 +12,7 @@ void cIDScreen4_initialize(cIDScreen4 *self)
     unsigned short i;
     cIDBaseObj *pc;
 
-    cIDBase_initialize(self, 1, 0);
+    cIDBase_initialize(&self->base, 1, 0);
     cIDBase_initialize(&self->partA, 1, 0xC);
     cIDBase_initialize(&self->partB, 1, 1);
     cIDBase_initialize(&self->partC, 1, 0x14);
@@ -30,7 +28,7 @@ void cIDScreen4_initialize(cIDScreen4 *self)
         cIDBase_initIDWork(&self->partB, i);
         self->bEnt[i] = cIDBase_getIDWork(&self->partB, i);
     }
-    cIDBase_restartAnim(self);
+    cIDBase_restartAnim(&self->base);
     self->base.playing = 1;
     pc = &self->partC;
     cIDBase_restartAnim(pc);

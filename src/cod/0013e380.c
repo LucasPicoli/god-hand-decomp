@@ -5,8 +5,8 @@
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_initialize(void *a0, int a1, int a2);
 extern void func_002B2580(char *self);
 extern void cSndSeTrack_switchSoundData(char *self);
 extern int D_00747A34;
@@ -15,9 +15,6 @@ extern void func_003A52F0(void *dst, int val, int len);
 /* Slot1 end-of-game stage: on the first call run the end hook, then flag the game as over. */
 #define SLOT_STEP(s)     (*(int *)((s) + 0x08))
 #define SLOT_END_FLAG(s) (*(unsigned int *)((s) + 0x54))
-
-
-
 
 __attribute__((section(".text.Slot1_endGameStep")))
 void Slot1_endGameStep(char *self) {
@@ -34,12 +31,10 @@ void Slot1_endGameStep(char *self) {
 
 /* Set up the count display, cache its two entries in ent and forget the ticket. */
 
-
-
 __attribute__((section(".text.InitTwoIdWorks")))
 void InitTwoIdWorks(cCockItem *self) {
     unsigned short i;
-    cIDBase_initialize(self, 1, 0x1F);
+    cIDBase_initialize(&self->base, 1, 0x1F);
     i = 0;
     do {
         self->ent[i] = cIDBase_getIDWork(&self->base, i);
@@ -49,9 +44,6 @@ void InitTwoIdWorks(cCockItem *self) {
 }
 
 /* PLAY stage of a two-phase scene: start it on phase 0, step it until it ends, then fall back to the next stage. */
-
-
-
 
 __attribute__((section(".text.UpdatePlayStage")))
 int UpdatePlayStage(char *self) {
@@ -76,12 +68,6 @@ int UpdatePlayStage(char *self) {
 
 /* Allocate and zero a 0x4E0-byte object, run the base constructor and set its vtable pointer; 0 if the allocator is locked or full. */
 
-
-
-
-
-
-
 __attribute__((section(".text.CreateObjectWithVtableA")))
 void *CreateObjectWithVtableA(void) {
     struct cObjBase *s0;
@@ -95,12 +81,6 @@ void *CreateObjectWithVtableA(void) {
 }
 
 /* Allocate and zero a 0x4D0-byte object, run the base constructor and set its vtable pointer; 0 if the allocator is locked or full. */
-
-
-
-
-
-
 
 __attribute__((section(".text.CreateObjectWithVtableB")))
 void *CreateObjectWithVtableB(void) {

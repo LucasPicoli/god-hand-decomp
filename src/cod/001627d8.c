@@ -4,10 +4,8 @@
 #include "godhand/DispMgr.h"
 #include "godhand/cIDObj.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_initialize();
-extern void cIDBase_restartAnim();
-extern int cIDBase_setPackedMessData();
 extern void func_00162B18();
 extern void func_00162C98();
 extern void func_001630E8();
@@ -34,9 +32,9 @@ void func_001627D8(cSubScrMap *a0) {
     *(short *)(s1 + 0x136) = 0;
     if (func_00161500(&a0->obj, D_0041F430) != 0) {
         cIDManager_setIDData(*D_003C2384, 7, a0->obj.resHandle);
-        cIDBase_initialize(s1, 7, 0);
-        cIDBase_restartAnim(s1);
-        cIDBase_setPackedMessData(s1, 7, 1);
+        cIDBase_initialize(&a0->obj.base, 7, 0);
+        cIDBase_restartAnim(&a0->obj.base);
+        cIDBase_setPackedMessData(&a0->obj.base, 7, 1);
         a0->obj.result = 3;
     }
     p = a0->ent;

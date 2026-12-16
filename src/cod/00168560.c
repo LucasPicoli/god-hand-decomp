@@ -8,10 +8,8 @@
 #include "godhand/cWorldLight.h"
 #include "godhand/cVec.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 
-extern int cIDBase_initialize(cIDBaseObj *self, int resNo, int id);
-extern int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int arg);
-extern void cIDBase_restartAnim(cIDBaseObj *self);
 extern void cIDBase_resetAnim(cIDBaseObj *self);
 extern void cCamManager_setSubScrCamera(char *a0, unsigned char a1);
 extern cWorldLight D_00604700;
@@ -132,11 +130,11 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
      * instructions for retail's 290. */
     GAME_FLAG_WORDS.flags5E0 |= 0x08000000;
     GAME_FLAG_WORDS.flags5E0 |= 0x04000000;
-    GAME_FLAG_WORDS.flags5E0 |= 0x40000000;
+    GAME_FLAG_WORDS.flags5E0 |= FLAGS5E0_ENEMY_CLIP;
     GAME_FLAG_WORDS.flags5E0 |= 0x10000000;
     GAME_FLAG_WORDS.flags5E0 |= 0x02000000;
     GAME_FLAG_WORDS.flags5D8 &= 0x7FFFFFFF;
-    GAME_FLAG_WORDS.flags5E0 |= 0x40000000;
+    GAME_FLAG_WORDS.flags5E0 |= FLAGS5E0_ENEMY_CLIP;
     GAME_FLAG_WORDS.flags5E0 |= 0x20000000;
     GAME_FLAG_WORDS.flags5E0 |= 0x10000000;
     GAME_FLAG_WORDS.flags5E0 |= 0x00800000;

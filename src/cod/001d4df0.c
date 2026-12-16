@@ -3,12 +3,11 @@
 #include "godhand/cIDManager.h"
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 extern char D_00583F20[];
 
 extern int cDvd_ReadAlloc(char *dvd, char *name, void *out, void *heap, int a4, int a5, int a6, int a7);
 extern void cDvd_CheckWait(char *dvd, int req);
-extern int cIDBase_initialize(void *self, int kind, int a2);
-extern void cIDBase_restartAnim(void *self);
 extern void CustomIDWork_Initialize(void *w, void *id);
 extern void CustomIDWork_SetDisp(void *w, int show);
 extern void func_001D5780(void *self, int n);

@@ -4,12 +4,12 @@
 #include "godhand/cCockActButton.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cIDBase.h"
 
 extern void cIDBase_trans(void *);
 extern void CustomIDWork_SetMessNo(void *work, int messNo);
 extern void func_001415E8(void *self, int arg);
 extern long D_007474A0[];
-extern void cIDBase_restartAnim(void *self);
 
 /* Run an entry's update hook from the type table D_003BF0E0 (g++ 2.x
  * delta/index/pfn entries, indexed by the type byte at +0), set the screen
@@ -21,9 +21,6 @@ typedef struct HookEnt {
 } HookEnt;
 
 extern HookEnt D_003BF0E0[];
-
-
-
 
 #define SCREEN_STATE_ENTRY_RUN 10
 
@@ -44,8 +41,6 @@ void Entry_runHookAndDraw(JukeBoxObj *self) {
 #define WORK_SIZE       0x7C            /* sizeof(CustomIDWork) */
 #define BANK_A_OFFSET   0x4BC
 #define BANK_B_OFFSET   0x12C8
-
-
 
 __attribute__((section(".text.CustomIDWork_setSlotMessNo")))
 void CustomIDWork_setSlotMessNo(char *self, unsigned short slot, int messNo) {
@@ -76,8 +71,6 @@ typedef struct ListRec {
     int unk4, unk8;
 } ListRec;                              /* 0xC */
 
-
-
 __attribute__((section(".text.cHookList_callAll")))
 void cHookList_callAll(char *self) {
     ListRec *rec = (ListRec *)(self + 0x22F4);
@@ -100,8 +93,6 @@ typedef struct MarkObj {
     char unk484[0x3C];
     unsigned short markFlag;            /* 0x4C0 */
 } MarkObj;
-
-
 
 __attribute__((section(".text.MarkObj_setMarkFlag")))
 void MarkObj_setMarkFlag(MarkObj *self, unsigned short mark, int lit) {
@@ -129,10 +120,6 @@ typedef struct ModeObj {
     int mode;                           /* 0x60 */
 } ModeObj;
 
-
-
-
-
 #define INPUT_WORD(base)   (((long *)((char *)(base) + 0x1A0))[0])
 #define INPUT_BIT_MODE     0x20000000
 #define INPUT_BIT_SOUND    0x200000
@@ -154,7 +141,7 @@ __attribute__((section(".text.cCockActButton_refillEntries")))
 void cCockActButton_refillEntries(cCockActButton *self) {
     unsigned short i = 0;
     self->unk90 = 0;
-    cIDBase_restartAnim(self);
+    cIDBase_restartAnim(&self->base);
     self->base.playing = 1;
     do {
         self->work[i] = cIDBase_getIDWork(&self->base, i);

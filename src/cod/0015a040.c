@@ -9,10 +9,9 @@
 #include "godhand/globals.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/Poker.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_initialize(void *self, int kind, int arg);
 extern void cIDBase_resetAnim(void *self);
-extern int cIDBase_setPackedMessData(void *self, int kind, int arg);
 extern cTaskManager D_00752C00;
 extern void cTaskWork_sleep(cTaskWork *task, int frames);
 extern float capVu0Sin(float rad);
@@ -43,10 +42,10 @@ void IdDispObj_construct(cSubScrGodReel *self)
     Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
     if (func_00161500(&self->obj, D_0041F378) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
-        cIDBase_initialize(self, IDOBJ_KIND, 0);
+        cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
         cIDBase_resetAnim(self);
         self->obj.base.playing = 1;
-        cIDBase_setPackedMessData(self, IDOBJ_KIND, 1);
+        cIDBase_setPackedMessData(&self->obj.base, IDOBJ_KIND, 1);
         self->obj.state = 0;
         self->obj.result = 2;
         self->obj.step = 0;

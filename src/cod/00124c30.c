@@ -9,6 +9,7 @@
 #include "godhand/pl00.h"
 #include "godhand/heapArena.h"
 #include "godhand/capVu0.h"
+#include "godhand/cIDBase.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
@@ -18,8 +19,6 @@ extern int cEmManage_ChkActiveEm(void *a0, void *a1);
 extern char D_005864F0[];
 extern int cDvd_ReadAlloc();
 extern void cDvd_CheckWait();
-extern void cIDBase_initialize();
-extern void cIDBase_restartAnim();
 extern void CustomIDWork_Initialize();
 extern void CustomIDWork_SetMessNo();
 extern void CustomIDWork_SetNumber();

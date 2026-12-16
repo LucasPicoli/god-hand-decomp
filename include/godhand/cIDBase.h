@@ -175,6 +175,22 @@ typedef struct cIDBase {
     unsigned char mode;         /* 0x46 starts at 6: draw with the entry's own colour number */
 } cIDBaseObj;
 
+/* Load id resource `resNo`, item `id`, and build the entry table from it.
+ * 0 when the resource is missing, 1 otherwise. Retail types resNo and id
+ * as the enums eIdData and eIdNo (initialize__7cIDBase7eIdData5eIdNo). */
+int cIDBase_initialize(cIDBaseObj *self, int resNo, int id);
+
+/* Bind packed message resource `resNo`, item `id`. Font textures come from
+ * the packed resource when GameWork.language is 0, and the first of them
+ * from langData for languages 1 to 6 (none is set for any other value).
+ * Then look up the cursor sprite and reset the message-draw environment
+ * D_005E7510. 0 when the resource is missing, 1 otherwise. Retail types
+ * resNo and id as eIdData and eIdNo (setPackedMessData__7cIDBase7eIdData5eIdNo). */
+int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int id);
+
+/* Reset every entry's animation and set `playing`. */
+void cIDBase_restartAnim(cIDBaseObj *self);
+
 /* Advance every entry of the display one frame. */
 void cIDBase_move(cIDBaseObj *self);
 

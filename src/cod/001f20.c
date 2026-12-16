@@ -84,8 +84,6 @@ void *func_001F2708(void *a0) {
     return this;
 }
 
-extern void cIDBase_initialize(void *p, int a, int b);
-extern void cIDBase_restartAnim(void *p);
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *p, int n, int f);

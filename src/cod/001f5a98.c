@@ -5,14 +5,13 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDBase.h"
 
 extern char D_00583F20[];
 extern char D_007474A0[];
 extern int D_00747A24[];
 extern int cDvd_ReadAlloc(void *a0, void *a1, void *a2, void *a3, int t0, int t1, int t2, int t3);
 extern void cDvd_CheckWait(void *a0, int a1);
-extern int cIDBase_initialize(void *id, int no, int flag);
-extern int cIDBase_setPackedMessData(void *id, int no, int flag);
 extern void SlotList_selectPrev(JukeBoxObj *self);
 extern void SetSequenceFlags_373810(cSndBgmNode *node, int bits);
 extern void ClearFlagBits_373858(cSndBgmNode *node, int bits);

@@ -2,14 +2,13 @@
 
 #include "godhand/cSceAtManager.h"
 #include "godhand/cCockScroll.h"
-
-extern int cIDBase_initialize();
+#include "godhand/cIDBase.h"
 
 /* Set up both parts (ids 0x1D and 0x1E), keep the first part's four entries and clear the queue. */
 __attribute__((section(".text.func_001467E8")))
 void func_001467E8(cCockScroll *self) {
     unsigned short i;
-    cIDBase_initialize(self, 1, 0x1D);
+    cIDBase_initialize(&self->base, 1, 0x1D);
     cIDBase_initialize(&self->part2, 1, 0x1E);
     i = 0;
     do {
@@ -22,10 +21,6 @@ void func_001467E8(cCockScroll *self) {
 
 /* SN ProDG ee-gcc 2.95.3. House style inherited from the matched
    src/cod/002c2138.c, which calls all three of these callees. */
-
-
-
-
 
 __attribute__((section(".text.cSceAtManager_AtHitCheckNo")))
 int cSceAtManager_AtHitCheckNo(cSceAtManager *self, float *pt, int id) {

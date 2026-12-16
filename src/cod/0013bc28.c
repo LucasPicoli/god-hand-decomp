@@ -6,11 +6,11 @@
 #include "godhand/cCockActButton.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/cIDBase.h"
 
 extern cOmBase *Getplayer(void);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int id, int on);
 extern void CustomIDWork_SetNumber(void *work, int value);
-extern int cIDBase_initialize(void *self, int a1, int a2);
 extern int ChkLine(cVec *from, cVec *to, cVec *hit, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* A cOmBase-derived enemy that keeps its squared distance to the player at 0x618. */
@@ -19,9 +19,6 @@ typedef struct cEmNear {
     char unk5E0[0x38];
     float playerDistSq;                 /* 0x618 */
 } cEmNear;
-
-
-
 
 extern void func_00279FF0(cEmNear *self);
 extern void cModel_calcParts(cEmNear *self);
@@ -54,7 +51,7 @@ void func_0013BC28(cCockActButton *self) {
     unsigned short i;
 
     self->unk90 = 0;
-    cIDBase_initialize(self, 1, 4);
+    cIDBase_initialize(&self->base, 1, 4);
     i = 0;
     do {
         self->work[i] = cIDBase_getIDWork(&self->base, i);
