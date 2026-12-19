@@ -58,8 +58,23 @@ extern int func_00305858(int *entry, int force);
 extern int *func_003058D8(void *sys, int kind);
 extern int FindAndForwardEntry_3059A8(void *sys, int kind, void *arg);
 extern void *func_00305FB0(void *sys, int idx);
+
+/* Effect kinds, as getEffTypeString names them (0x3053C0). */
+#define EFFKIND_SST   3                 /* "EFF_SST" (0x44FED8) */
+#define EFFKIND_EVENT 6                 /* "EFF_EVENT" (0x44FF00) */
+
+#define EST_MAGIC 0x545345              /* "EST", the first word of an effect's data */
+
+/* The EST data of effect idx of the kind, 0 when there is none. idx counts from 1,
+ * except for EFFKIND_SST, where it is an id to look up (func_00305FB0). */
+extern void *func_00306030(void *sys, int kind, int idx);
+/* 1 when the event cut effects (EFFKIND_EVENT) have data for id, which counts from 0. */
+extern int EffEventIsCutDataExist(unsigned int id);
 extern void *espSys_getEffT32Addr(void *sys, int kind, int idx);
 extern char D_007419A0[];               /* the effect system */
+
+/* Write the name of effect kind type to dst. */
+extern void getEffTypeString(char *dst, int type);
 
 /* Print an effect error: the message at msg with the effect's kind and number
  * (the extra arguments are not read). */

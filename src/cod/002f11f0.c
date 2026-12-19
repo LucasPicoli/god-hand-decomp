@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/espSys.h"
 #include "godhand/globals.h"
 
-extern char D_007419A0[];
-extern void func_002D9F68(void *, int, ...);
 extern void MtxCopy(void *mtx, void *src);
 extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
 extern char *D_005CAFF0;
@@ -36,7 +35,7 @@ int func_002F11F0(char *p)
         func_002D9F68(p, (int)&D_0044EC08, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
         return 0;
     }
-    if (*r != 0x545345) {
+    if (*r != EST_MAGIC) {
         func_002D9F68(p, (int)&D_0044EC28, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
         return 0;
     }
