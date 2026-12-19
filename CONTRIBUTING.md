@@ -301,6 +301,25 @@ scripts/progress.sh                      # regenerate report + print headline
 
 Never type the matched percentage by hand. Regenerate it.
 
+### Browsing the code
+
+`scripts/code_views.py` builds HTML pages for looking around the boot ELF: a
+call graph explorer, functions by call-graph height, calls between subsystems
+and headers, size against callers, and a treemap of what isn't matched yet.
+
+```bash
+python3 scripts/code_views.py            # writes build/code_views/index.html
+```
+
+It needs the split in `asm/` (setup step 4) and no build. The pages are
+self-contained and hold names, addresses and sizes, no game data. Most
+subsystems are inferred from a function's neighbours in the ELF, and each
+function says what its subsystem rests on.
+
+If you keep notes on your drafts, `--notes FILE` adds two pages: unmatched bytes
+by blocker, and size against `count_diff.py` distance. The script's docstring
+gives the file's format.
+
 ---
 
 ## 8. Quick reference
@@ -316,6 +335,7 @@ Never type the matched percentage by hand. Regenerate it.
 | Build the ELF + sha256 gate | `compile.py` |
 | Full retail gate check | `scripts/session_check.sh` |
 | Progress headline | `scripts/progress.sh` |
+| Browse the call graph and what's left | `scripts/code_views.py` |
 
 Start by matching one small function end to end. It covers the whole loop in
 an afternoon.

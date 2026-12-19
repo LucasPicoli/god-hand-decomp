@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --raised: #262626;
+  --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+nav {
+  display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 20px;
+  border-bottom: 1px solid var(--grid);
+}
+nav a { color: var(--muted); text-decoration: none; }
+nav a.on, nav a:hover { color: var(--ink); }
+main { padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 4px 0; }
+h2 { font-size: 16px; margin: 0 0 4px; }
+a { color: var(--ink); }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.note { color: var(--muted); font-size: 13px; }
+.card { background: var(--surface); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+.card p { margin: 4px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+.half { flex: 1; min-width: min(420px, 100%); }
+label { color: var(--muted); }
+input, select {
+  background: var(--raised); color: var(--ink); border: 1px solid var(--axis);
+  border-radius: 6px; padding: 5px 8px; font: inherit;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 13px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+canvas, svg { display: block; }
+svg { width: 100%; }
+svg text { fill: var(--muted); font-size: 11px; }
+svg .strong { fill: var(--ink); }
+.scroll { overflow: auto; max-height: 520px; }
+table { border-collapse: collapse; font-size: 12.5px; }
+td, th { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--grid); }
+th { color: var(--muted); font-weight: 500; }
+td:first-child, th:first-child, td.text, th.text { text-align: left; }
+#tip {
+  position: fixed; z-index: 9; display: none; pointer-events: none; max-width: 380px;
+  background: var(--raised); border: 1px solid var(--axis); border-radius: 6px;
+  padding: 7px 9px; font-size: 12.5px; line-height: 1.4;
+}
+#tip i { color: var(--muted); font-style: normal; }

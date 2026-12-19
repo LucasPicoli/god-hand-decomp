@@ -1,0 +1,176 @@
+<p class="sub">One circle per header, for the functions it declares or whose class it is named
+after. Functions that no header covers are grouped by subsystem and 64 KB of addresses. Lines are
+direct calls, thicker for more of them. Hover a circle to see what it calls and what calls it.</p>
+<div class="card">
+  <div class="row">
+    <label>Show <select id="mode"><option>headers<option>subsystems</select></label>
+    <label>Hide lines under
+      <select id="least"><option>1<option>3<option>10<option selected>30<option>100</select>
+      calls</label>
+    <label><input type="checkbox" id="between" checked> Only between subsystems</label>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="row" style="align-items:flex-start">
+  <div class="card" style="flex:3;min-width:min(600px,100%)"><canvas id="map"></canvas></div>
+  <div class="card" style="flex:1;min-width:280px" id="side">
+    <div class="note">Hover a circle for its calls.</div></div>
+</div>
+<div class="card">
+  <p class="note">Calls from each subsystem (row) into each subsystem (column), counting each caller
+  and callee pair once.</p>
+  <div id="matrix" class="scroll"></div>
+</div>
+<script>
+$('legend').innerHTML = legend(D.groups, GROUP_COLORS) + '<span>Circle area: bytes of code</span>';
+
+// Nodes and the calls between them, when function i belongs to node of(i).
+function graphOf(labels, of) {
+  const nodes = labels.map(([label, group], id) => ({id, label, group, members: []}));
+  ALL.forEach(i => nodes[of(i)].members.push(i));
+  for (const node of nodes) {
+    node.bytes = bytesOf(node.members);
+    node.matched = bytesOf(node.members.filter(i => D.status[i] === MATCHED));
+  }
+  const weights = new Map();
+  ALL.forEach(i => D.calls[i].forEach(j => {
+    const key = of(i) * nodes.length + of(j);
+    weights.set(key, (weights.get(key) ?? 0) + 1);
+  }));
+  const edges = [...weights].map(([key, calls]) =>
+    ({from: Math.floor(key / nodes.length), to: key % nodes.length, calls}));
+  return {nodes: nodes.filter(node => node.members.length), all: nodes, edges};
+}
+const GRAPHS = {
+  headers: graphOf(D.nodes, i => D.node[i]),
+  subsystems: graphOf(D.groups.map((label, k) => [label, k]), i => D.group[i]),
+};
+let shown, hover = null;
+
+// Pack each subsystem's circles in a spiral, biggest first, then set the subsystems on a ring.
+function layOut(width, height) {
+  const clusters = D.groups.map((_, group) => {
+    const members = shown.nodes.filter(node => node.group === group)
+      .sort((a, b) => b.bytes - a.bytes);
+    const placed = [];
+    for (const node of members) {
+      node.r = 2 + Math.sqrt(node.bytes) / 20;
+      for (let step = 0; ; step++) {
+        const reach = 2.6 * Math.sqrt(step), angle = step * 2.4;
+        node.x = reach * Math.cos(angle);
+        node.y = reach * Math.sin(angle);
+        if (placed.every(other => Math.hypot(other.x - node.x, other.y - node.y) >=
+            other.r + node.r + 1.5)) break;
+      }
+      placed.push(node);
+    }
+    return {group, members, r: Math.max(0, ...members.map(n => Math.hypot(n.x, n.y) + n.r))};
+  }).filter(cluster => cluster.members.length);
+
+  const gap = 40, ring = sum(clusters.map(c => 2 * c.r + gap)) / (2 * Math.PI);
+  let angle = -Math.PI / 2;
+  for (const cluster of clusters) {
+    const half = (cluster.r + gap / 2) / ring;
+    angle += half;
+    cluster.x = ring * Math.cos(angle);
+    cluster.y = ring * Math.sin(angle);
+    angle += half;
+  }
+  const low = axis => Math.min(...clusters.map(c => c[axis] - c.r));
+  const high = axis => Math.max(...clusters.map(c => c[axis] + c.r));
+  const scale = Math.min((width - 20) / (high('x') - low('x')),
+    (height - 70) / (high('y') - low('y')));
+  const toX = x => width / 2 + scale * (x - (low('x') + high('x')) / 2);
+  const toY = y => height / 2 + scale * (y - (low('y') + high('y')) / 2);
+  const placed = clusters.map(c => ({group: c.group, x: toX(c.x), y: toY(c.y), r: scale * c.r}));
+  clusters.forEach(cluster => cluster.members.forEach(node => {
+    node.x = toX(cluster.x + node.x);
+    node.y = toY(cluster.y + node.y);
+    node.r *= scale;
+  }));
+  return placed;
+}
+let clusters = [];
+function resize() {
+  shown = GRAPHS[$('mode').value];
+  hover = null;
+  const width = innerWidthOf($('map')), height = width * 0.7;
+  sizeCanvas($('map'), width, height);
+  clusters = layOut(width, height);
+  draw();
+}
+function drawEdge(ctx, {from, to, calls}, most) {
+  const a = shown.all[from], b = shown.all[to], share = Math.log1p(calls) / Math.log1p(most);
+  const touched = hover && (from === hover.id || to === hover.id);
+  ctx.strokeStyle = !touched ? `rgba(156, 156, 156, ${0.05 + 0.35 * share})`
+    : from === hover.id ? '#efefef' : '#e76624';
+  ctx.lineWidth = 0.4 + (shown === GRAPHS.subsystems ? 10 : 2.5) * share;
+  const middleX = $('map').clientWidth / 2, middleY = $('map').clientHeight / 2;
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.quadraticCurveTo((a.x + b.x + middleX) / 3, (a.y + b.y + middleY) / 3, b.x, b.y);
+  ctx.stroke();
+}
+function draw() {
+  const canvas = $('map'), ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  const least = +$('least').value, most = Math.max(...shown.edges.map(edge => edge.calls));
+  for (const edge of shown.edges) {
+    if (edge.from === edge.to) continue;
+    const between = shown.all[edge.from].group !== shown.all[edge.to].group;
+    const visible = hover ? edge.from === hover.id || edge.to === hover.id
+      : edge.calls >= least && (between || !$('between').checked);
+    if (visible) drawEdge(ctx, edge, most);
+  }
+  for (const node of shown.nodes) {
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, node.r, 0, 2 * Math.PI);
+    ctx.fillStyle = GROUP_COLORS[node.group];
+    ctx.fill();
+    ctx.lineWidth = node === hover ? 2.5 : 1;
+    ctx.strokeStyle = node === hover ? '#efefef' : '#191919';
+    ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#efefef';
+  for (const {group, x, y, r} of clusters) {
+    const above = y < canvas.clientHeight / 2;
+    ctx.fillText(D.groups[group], x, above ? y - r - 8 : y + r + 16);
+  }
+}
+function showSide(node) {
+  const list = (end, other) => {
+    const edges = shown.edges.filter(edge => edge[end] === node.id && edge[other] !== node.id)
+      .sort((a, b) => b.calls - a.calls);
+    return table([`${edges.length} in all`, 'Calls'], edges.slice(0, 12).map(edge =>
+      [esc(shown.all[edge[other]].label), number(edge.calls)]));
+  };
+  $('side').innerHTML = `<b>${esc(node.label)}</b>
+    <p class="note">${plural(node.members.length, 'function')}, ${shortBytes(node.bytes)},
+    ${percent(node.matched, node.bytes)} matched by bytes</p>
+    <p class="note">Calls into (white lines)</p>${list('from', 'to')}
+    <p class="note">Called from (orange lines)</p>${list('to', 'from')}`;
+}
+$('map').addEventListener('mousemove', event => {
+  const box = $('map').getBoundingClientRect();
+  const x = event.clientX - box.left, y = event.clientY - box.top;
+  const found = shown.nodes.find(n => Math.hypot(n.x - x, n.y - y) < n.r + 2) ?? null;
+  if (found !== hover) {
+    hover = found;
+    draw();
+    if (hover) showSide(hover);
+  }
+  if (hover) showTip(esc(hover.label), event); else hideTip();
+});
+$('map').addEventListener('mouseleave', () => { hover = null; hideTip(); draw(); });
+
+const calls = D.groups.map(() => D.groups.map(() => 0));
+for (const edge of GRAPHS.subsystems.edges) calls[edge.from][edge.to] = edge.calls;
+$('matrix').innerHTML = table(['From \\ into', ...D.groups],
+  calls.map((row, k) => [D.groups[k], ...row.map(number)]));
+
+$('mode').onchange = resize;
+$('least').onchange = $('between').onchange = draw;
+addEventListener('resize', resize);
+resize();
+</script>

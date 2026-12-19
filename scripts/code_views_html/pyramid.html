@@ -1,0 +1,48 @@
+<p class="sub">Every function by call-graph height: 0 calls no other function, and each other
+function sits one above its highest callee. Heights come from direct calls only, and functions
+that call each other in a loop share a height.</p>
+<div class="card">
+  <div class="row">
+    <label><input type="checkbox" id="libraries" checked>
+      Include CRI middleware and SDK and C runtime</label>
+    <span class="legend" id="legend"></span>
+  </div>
+  <div class="row">
+    <div class="half"><div class="note">Bytes of code</div><svg id="bytes"></svg></div>
+    <div class="half"><div class="note">Functions</div><svg id="counts"></svg></div>
+  </div>
+</div>
+<div class="card">
+  <details><summary>Table</summary><div id="table" class="scroll"></div></details>
+</div>
+<script>
+$('legend').innerHTML = statusLegend(STATUSES);
+const LIBRARIES = ['CRI middleware', 'SDK and C runtime'];
+
+function draw() {
+  const kept = $('libraries').checked ? ALL
+    : ALL.filter(i => !LIBRARIES.includes(D.groups[D.group[i]]));
+  const levels = Array.from({length: Math.max(...D.height) + 1}, () => STATUSES.map(() => []));
+  for (const i of kept) levels[D.height[i]][D.status[i]].push(i);
+
+  const rows = measure => levels.map((parts, height) => ({
+    label: height,
+    note: percent(measure(parts[MATCHED]), measure(parts.flat())) + ' matched',
+    parts: parts.map((list, status) => ({
+      value: measure(list), color: STATUS_COLORS[status],
+      tip: `<b>Height ${height}</b><br>${STATUS_LABELS[status]}: ` +
+        `${plural(list.length, 'function')}, ${plural(bytesOf(list), 'byte')}`,
+    })),
+  })).reverse();
+  const layout = {rowHeight: 14, left: 30, right: 100};
+  stackedBars($('bytes'), rows(bytesOf), {...layout, format: shortBytes});
+  stackedBars($('counts'), rows(list => list.length), {...layout, format: number});
+  $('table').innerHTML = table(
+    ['Height', 'Functions', 'Bytes', ...STATUSES.map(s => STATUS_LABELS[s] + ' (bytes)')],
+    levels.map((parts, height) => [height, number(parts.flat().length),
+      number(bytesOf(parts.flat())), ...parts.map(list => number(bytesOf(list)))]));
+}
+$('libraries').onchange = draw;
+addEventListener('resize', draw);
+draw();
+</script>
