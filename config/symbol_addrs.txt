@@ -5693,6 +5693,7 @@ func_0030CF10 = 0x0030CF10; // type:func
 SetEventFrame = 0x0030D168; // type:func
 func_0030D1F8 = 0x0030D1F8; // type:func
 func_0030D258 = 0x0030D258; // type:func
+func_0030D358 = 0x0030D358; // type:func
 func_0030D5C8 = 0x0030D5C8; // type:func
 func_0030D8E0 = 0x0030D8E0; // type:func
 func_0030DA08 = 0x0030DA08; // type:func

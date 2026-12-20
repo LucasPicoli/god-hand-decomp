@@ -1248,6 +1248,7 @@ extern int D_004501D0[];
 extern char D_004504D8[];
 extern char D_00450518[];
 extern char D_00450530[];
+extern char D_00450540[];
 extern char D_00450808[];
 extern char D_00450840[];
 extern char D_00450870[];
