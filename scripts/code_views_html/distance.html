@@ -1,0 +1,61 @@
+<p class="sub">Every draft in the notes file: bytes of code up, distance from retail across, both
+on log scales. The distance is count_diff.py's: words that differ when the lengths agree (filled),
+and only the difference in length when they don't (hollow), so a hollow point is at least that far
+off. Drafts that match retail are on the strip at the left.</p>
+<div class="card"><div class="legend" id="legend"></div><canvas id="plot"></canvas></div>
+<div class="card"><div id="table" class="scroll"></div></div>
+<script>
+const DRAFTS = OPEN.filter(i => D.status[i] === DRAFT);
+const LEFT = 62, STRIP = 70, RIGHT = 20, TOP = 14, BOTTOM = 42, MIN_SIZE = 8;
+const maxSize = 1.25 * Math.max(MIN_SIZE * 2, ...DRAFTS.map(i => D.size[i]));
+const maxDistance = Math.max(10, ...DRAFTS.map(i => D.distance[i]));
+let points = [];
+$('legend').innerHTML = legend(D.blockers, D.blockers.map((_, k) => blockerColor(k)));
+
+function draw() {
+  const width = innerWidthOf($('plot')), height = Math.min(680, width * 0.55);
+  const ctx = sizeCanvas($('plot'), width, height);
+  const xOf = distance => LEFT + STRIP + (width - LEFT - STRIP - RIGHT) *
+    Math.log(distance) / Math.log(maxDistance);
+  const yOf = size => height - BOTTOM - (height - TOP - BOTTOM) *
+    Math.log(size / MIN_SIZE) / Math.log(maxSize / MIN_SIZE);
+  ctx.strokeStyle = '#303030';
+  ctx.fillStyle = '#9c9c9c';
+  ctx.textAlign = 'center';
+  for (const distance of [1, 3, 10, 30, 100, 300, 1000]) {
+    if (distance > maxDistance) break;
+    ctx.strokeRect(xOf(distance), TOP, 0, height - TOP - BOTTOM);
+    ctx.fillText(distance, xOf(distance), height - BOTTOM + 16);
+  }
+  ctx.fillText('matches', LEFT + STRIP / 2 - 4, height - BOTTOM + 16);
+  ctx.fillText('distance from retail', (LEFT + width) / 2, height - 6);
+  ctx.textAlign = 'right';
+  for (let size = 16; size <= maxSize; size *= 4) {
+    ctx.strokeRect(LEFT, yOf(size), width - LEFT - RIGHT, 0);
+    ctx.fillText(number(size), LEFT - 8, yOf(size) + 4);
+  }
+  ctx.textAlign = 'left';
+  ctx.fillText('bytes', 4, TOP + 4);
+
+  points = DRAFTS.map(i => {
+    const matches = D.distance[i] === 0;
+    const x = matches ? LEFT + STRIP / 2 + 24 * jitter(i) : xOf(D.distance[i]) + 5 * jitter(i);
+    return [x, yOf(D.size[i]), i];
+  });
+  for (const [x, y, i] of points) {
+    ctx.beginPath();
+    ctx.arc(x, y, 4.2, 0, 2 * Math.PI);
+    ctx.fillStyle = ctx.strokeStyle = blockerColor(D.blocker[i]);
+    if (D.sameLength[i]) ctx.fill(); else ctx.stroke();
+  }
+}
+hoverFunctions($('plot'), (x, y) => nearest(points, x, y, 12));
+
+const ranked = [...DRAFTS].sort((a, b) =>
+  D.distance[a] / D.size[a] - D.distance[b] / D.size[b] || D.size[b] - D.size[a]);
+$('table').innerHTML = table(['Function', 'Bytes', 'count_diff.py', 'Blocker', 'Note'],
+  ranked.map(i => [funcLink(i), number(D.size[i]), esc(D.countDiff[i]),
+    esc(D.blockers[D.blocker[i]]), esc(D.note[i])]), ['count_diff.py', 'Blocker', 'Note']);
+addEventListener('resize', draw);
+draw();
+</script>

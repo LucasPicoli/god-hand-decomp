@@ -1,0 +1,53 @@
+<p class="sub">What the notes file says holds back each unmatched function. "No recorded blocker"
+only means the file names none: it doesn't mean the function is easy.</p>
+<div class="card"><div class="legend" id="legend"></div><svg id="bars"></svg></div>
+<div class="card">
+  <div class="row">
+    <label>Blocker <select id="blocker"></select></label>
+    <label>Status <select id="status"></select></label>
+    <label>Subsystem <select id="group"></select></label>
+    <span class="note" id="total"></span>
+  </div>
+  <div id="table" class="scroll"></div>
+</div>
+<script>
+$('legend').innerHTML = statusLegend(OPEN_STATUSES);
+const option = (value, label) => `<option value="${value}">${esc(label)}</option>`;
+$('blocker').innerHTML = D.blockers.map((label, k) => option(k, label)).join('');
+$('status').innerHTML = option('', 'any') +
+  OPEN_STATUSES.map(s => option(s, STATUS_LABELS[s])).join('');
+$('group').innerHTML = option('', 'any') + D.groups.map((label, k) => option(k, label)).join('');
+
+function drawBars() {
+  const rows = D.blockers.map((label, k) => {
+    const held = OPEN.filter(i => D.blocker[i] === k);
+    return {
+      label: label.length > 30 ? label.slice(0, 29) + '…' : label,
+      note: `${number(bytesOf(held))} bytes, ${plural(held.length, 'function')}`,
+      parts: OPEN_STATUSES.map(status => {
+        const list = held.filter(i => D.status[i] === status);
+        return {
+          value: bytesOf(list), color: STATUS_COLORS[status],
+          tip: `<b>${esc(label)}</b><br>${STATUS_LABELS[status]}: ` +
+            `${plural(list.length, 'function')}, ${plural(bytesOf(list), 'byte')}`,
+          click: () => { $('blocker').value = k; $('status').value = status; showList(); },
+        };
+      }),
+    };
+  });
+  stackedBars($('bars'), rows, {rowHeight: 28, left: 190, right: 190, format: shortBytes});
+}
+function showList() {
+  const fits = (id, value) => $(id).value === '' || +$(id).value === value;
+  const found = OPEN.filter(i => fits('blocker', D.blocker[i]) && fits('status', D.status[i]) &&
+    fits('group', D.group[i])).sort((a, b) => D.size[b] - D.size[a]);
+  $('total').textContent = `${plural(found.length, 'function')}, ${number(bytesOf(found))} bytes`;
+  $('table').innerHTML = table(['Function', 'Address', 'Bytes', 'Status', 'Subsystem', 'Note'],
+    found.map(i => [funcLink(i), hex(D.addr[i]), number(D.size[i]), STATUS_LABELS[D.status[i]],
+      esc(groupText(i)), esc(D.note[i])]), ['Status', 'Subsystem', 'Note']);
+}
+for (const id of ['blocker', 'status', 'group']) $(id).onchange = showList;
+addEventListener('resize', drawBars);
+drawBars();
+showList();
+</script>

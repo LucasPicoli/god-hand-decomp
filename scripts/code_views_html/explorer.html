@@ -1,0 +1,130 @@
+<p class="sub">Callers to the left, callees to the right. Click a function to centre on it. Solid
+lines are direct calls. Dashed lines mean one function names the other without calling it: by a
+pointer it loads, or in a function table it reads. Only lines that run left to right are drawn, so
+a call between two functions in one column isn't. The split can't say which function an indirect
+call (jalr) reaches, or which entry of a table is used. Calls to address 0 (jal func_0) are left
+out.</p>
+<div class="card">
+  <div class="row">
+    <input id="search" list="hits" size="36" placeholder="Name or address" autocomplete="off">
+    <datalist id="hits"></datalist>
+    <label>Levels <select id="depth"><option>1<option selected>2<option>3</select></label>
+    <label>Per column
+      <select id="cap"><option>15<option selected>30<option>60</select></label>
+    <label><input type="checkbox" id="links" checked> Table and pointer links</label>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="card"><div id="about" class="note"></div><svg id="graph"></svg></div>
+<script>
+const graph = $('graph');
+const byAddr = new Map(ALL.map(i => [D.addr[i], i]));
+const byName = new Map(ALL.map(i => [D.name[i].toLowerCase(), i]));
+let centre = OPEN.reduce((a, b) => D.size[b] > D.size[a] ? b : a, OPEN[0] ?? 0);
+
+$('legend').innerHTML = statusLegend(STATUSES) +
+  '<span>Circle area: bytes of code, between 44 B and 1.9 kB</span>';
+
+function lookUp(text) {
+  const key = text.trim().toLowerCase();
+  return byName.get(key) ?? byAddr.get(parseInt(key, 16));
+}
+$('search').addEventListener('input', () => {
+  const text = $('search').value.trim().toLowerCase().replace(/^0x/, '');
+  const hits = text.length < 2 ? [] : ALL.filter(i => D.name[i].toLowerCase().includes(text) ||
+    D.addr[i].toString(16).padStart(8, '0').includes(text));
+  hits.sort((a, b) => CALLERS[b].length - CALLERS[a].length);
+  $('hits').innerHTML = hits.slice(0, 25).map(i =>
+    `<option value="${esc(D.name[i])}">${hex(D.addr[i])}</option>`).join('');
+});
+$('search').addEventListener('change', () => {
+  const found = lookUp($('search').value);
+  if (found !== undefined) goTo(found);
+});
+function goTo(i) { location.hash = D.addr[i].toString(16); }
+function fromHash() {
+  centre = byAddr.get(parseInt(location.hash.slice(1), 16)) ?? centre;
+  draw();
+}
+
+// direction 1 follows calls, -1 follows callers
+function next(i, direction) {
+  const [calls, links] = direction > 0 ? [D.calls, D.links] : [CALLERS, LINKED_FROM];
+  return $('links').checked ? [...calls[i], ...links[i]] : calls[i];
+}
+// Functions per column: 0 is the centre, 1 its callees, -1 its callers, and so on.
+function columns(depth, cap) {
+  const shown = new Map([[0, [centre]]]), hidden = new Map(), seen = new Set([centre]);
+  for (const direction of [-1, 1]) {
+    for (let level = 1; level <= depth; level++) {
+      const from = shown.get(direction * (level - 1));
+      const found = [...new Set(from.flatMap(i => next(i, direction)))].filter(i => !seen.has(i));
+      found.sort((a, b) => CALLERS[b].length - CALLERS[a].length || D.size[b] - D.size[a]);
+      const kept = found.slice(0, cap);
+      kept.forEach(i => seen.add(i));
+      shown.set(direction * level, kept);
+      hidden.set(direction * level, found.length - kept.length);
+    }
+  }
+  return [shown, hidden];
+}
+const radius = i => Math.max(3, Math.min(20, Math.sqrt(D.size[i]) / 2.2));
+
+function draw() {
+  graph.innerHTML = '';
+  hideTip();
+  const depth = +$('depth').value;
+  const [shown, hidden] = columns(depth, +$('cap').value);
+  const rows = Math.max(...[...shown.values()].map(list => list.length)) + 2;
+  const height = Math.max(400, rows * 24), columnWidth = graph.clientWidth / (2 * depth + 1);
+  graph.setAttribute('height', height);
+
+  const place = new Map();
+  for (const [level, list] of shown) {
+    const x = (level + depth + 0.3) * columnWidth;
+    const step = Math.min(40, (height - 60) / Math.max(1, list.length));
+    list.forEach((i, row) => place.set(i, [x, height / 2 + step * (row - (list.length - 1) / 2)]));
+    const side = level < 0 ? 'callers' : 'callees';
+    const away = Math.abs(level) > 1 ? ` ×${Math.abs(level)}` : '';
+    const title = level === 0 ? 'centre' : side + away;
+    const more = hidden.get(level) ? `, ${hidden.get(level)} more not shown` : '';
+    svgNode(graph, 'text', {x, y: 14}, title + more);
+  }
+  const lines = drawLines(place);
+  for (const [i, [x, y]] of place) drawFunction(i, x, y, lines);
+  $('about').innerHTML = `<b class="strong">${esc(D.name[centre])}</b><br>` +
+    describe(centre).join('<br>');
+}
+function drawLines(place) {
+  const lines = [];
+  for (const [i, [x1, y1]] of place) {
+    for (const j of next(i, 1)) {
+      if (!place.has(j)) continue;
+      const [x2, y2] = place.get(j), middle = (x1 + x2) / 2;
+      if (x2 <= x1) continue;
+      const path = svgNode(graph, 'path', {fill: 'none', stroke: '#474747',
+        d: `M${x1},${y1} C${middle},${y1} ${middle},${y2} ${x2},${y2}`,
+        'stroke-dasharray': D.calls[i].includes(j) ? 'none' : '4 4'});
+      lines.push({path, ends: [i, j]});
+    }
+  }
+  return lines;
+}
+function drawFunction(i, x, y, lines) {
+  const node = svgNode(graph, 'g', {transform: `translate(${x},${y})`, style: 'cursor:pointer'});
+  svgNode(node, 'circle', {r: radius(i), fill: STATUS_COLORS[D.status[i]],
+    stroke: i === centre ? '#efefef' : '#191919', 'stroke-width': 2});
+  const name = D.name[i].length > 28 ? D.name[i].slice(0, 27) + '…' : D.name[i];
+  svgNode(node, 'text', {x: radius(i) + 5, y: 4, class: 'strong'}, name);
+  const highlight = on => lines.forEach(({path, ends}) =>
+    path.setAttribute('stroke', on && ends.includes(i) ? '#efefef' : '#474747'));
+  node.addEventListener('mouseenter', () => highlight(true));
+  node.addEventListener('mousemove', event => showTip(funcTip(i), event));
+  node.addEventListener('mouseleave', () => { highlight(false); hideTip(); });
+  node.addEventListener('click', () => goTo(i));
+}
+for (const id of ['depth', 'cap', 'links']) $(id).onchange = draw;
+addEventListener('hashchange', fromHash);
+addEventListener('resize', draw);
+fromHash();
+</script>

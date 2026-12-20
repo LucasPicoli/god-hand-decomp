@@ -1,0 +1,138 @@
+<p class="sub">Every function that isn't matched, sized by its bytes of code. Click one to open it
+in the explorer.</p>
+<div class="card">
+  <div class="row">
+    <label>Group by <select id="outer"></select></label>
+    <label>then by <select id="inner"></select></label>
+    <label>Colour by <select id="color"></select></label>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="card"><canvas id="map"></canvas></div>
+<div class="card">
+  <details><summary>Table</summary><div id="table" class="scroll"></div></details>
+</div>
+<script>
+// Height bands, light to dark. The last one is open-ended.
+const BANDS = [0, 1, 2, 4, 8, 16];
+const bandOf = height => BANDS.findLastIndex(low => height >= low);
+const bandLabel = (low, k) => {
+  const high = (BANDS[k + 1] ?? Infinity) - 1;
+  return `Height ${low}` + (high === Infinity ? ' and up' : high > low ? ` to ${high}` : '');
+};
+// What the menus offer: how to classify a function, and each class's label and colour.
+const BY = {
+  Subsystem: {of: i => D.group[i], labels: D.groups, colors: GROUP_COLORS},
+  Status: {of: i => D.status[i], labels: STATUS_LABELS, colors: STATUS_COLORS},
+  Height: {of: i => bandOf(D.height[i]), labels: BANDS.map(bandLabel),
+    colors: ['#c3ddfb', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac']},
+};
+if (HAS_NOTES) {
+  BY.Blocker = {of: i => D.blocker[i], labels: D.blockers,
+    colors: D.blockers.map((_, k) => blockerColor(k))};
+}
+const choices = {outer: 'Subsystem', inner: 'Height', color: 'Height'};
+for (const id in choices) {
+  $(id).innerHTML = Object.keys(BY).map(key => `<option>${key}</option>`).join('');
+  $(id).value = choices[id];
+  $(id).onchange = draw;
+}
+let leaves = [];
+
+// Squarified treemap (Bruls, Huizing, van Wijk): fill the short side row by row, adding items to a
+// row while that keeps its worst aspect ratio from growing. Items are sorted, biggest first.
+function squarify(items, box, place) {
+  let {x, y, w, h} = box, start = 0;
+  const scale = w * h / sum(items.map(item => item.bytes));
+  while (start < items.length && w > 0 && h > 0) {
+    const side = Math.min(w, h);
+    let end = start, area = 0, worst = Infinity;
+    for (; end < items.length; end++) {
+      const grown = area + items[end].bytes * scale;
+      const ratio = Math.max(side ** 2 * items[start].bytes * scale / grown ** 2,
+        grown ** 2 / (side ** 2 * items[end].bytes * scale));
+      if (end > start && ratio > worst) break;
+      area = grown;
+      worst = ratio;
+    }
+    const depth = area / side;
+    let along = 0;
+    for (const item of items.slice(start, end)) {
+      const length = item.bytes * scale / depth;
+      place(item, w >= h ? {x, y: y + along, w: depth, h: length}
+        : {x: x + along, y, w: length, h: depth});
+      along += length;
+    }
+    if (w >= h) { x += depth; w -= depth; } else { y += depth; h -= depth; }
+    start = end;
+  }
+}
+// The functions of `list` per class of `by`, biggest class first.
+function split(list, by) {
+  const classes = new Map();
+  for (const i of list) {
+    if (!classes.has(by.of(i))) classes.set(by.of(i), []);
+    classes.get(by.of(i)).push(i);
+  }
+  return [...classes]
+    .map(([k, members]) => ({label: by.labels[k], members, bytes: bytesOf(members)}))
+    .sort((a, b) => b.bytes - a.bytes);
+}
+function drawLabel(ctx, text, box, x, y) {
+  if (ctx.measureText(text).width > box.w - 10) return;
+  ctx.fillStyle = 'rgba(11, 11, 11, 0.8)';
+  ctx.fillRect(x, y, ctx.measureText(text).width + 8, 16);
+  ctx.fillStyle = '#efefef';
+  ctx.fillText(text, x + 4, y + 12);
+}
+function draw() {
+  const outer = BY[$('outer').value], inner = BY[$('inner').value], color = BY[$('color').value];
+  const width = innerWidthOf($('map')), height = width * 0.6;
+  const ctx = sizeCanvas($('map'), width, height);
+  const groups = split(OPEN, outer), borders = [], labels = [], rows = [];
+  leaves = [];
+  squarify(groups, {x: 0, y: 0, w: width, h: height}, (group, box) => {
+    const head = box.h > 40 ? 18 : 0;
+    const body = {x: box.x + 1, y: box.y + 1 + head, w: box.w - 2, h: box.h - 2 - head};
+    borders.push([box, 3]);
+    labels.push([`${group.label}, ${shortBytes(group.bytes)}`, box, box.x + 2, box.y + 1]);
+    squarify(split(group.members, inner), body, (part, partBox) => {
+      borders.push([partBox, 1.5]);
+      if (partBox.h > 34) {
+        labels.push([`${part.label}, ${shortBytes(part.bytes)}`, partBox, partBox.x + 3,
+          partBox.y + 3]);
+      }
+      const items = part.members.map(i => ({i, bytes: D.size[i]}))
+        .sort((a, b) => b.bytes - a.bytes);
+      squarify(items, partBox, (item, leaf) => leaves.push({...leaf, i: item.i}));
+    });
+  });
+  for (const {x, y, w, h, i} of leaves) {
+    ctx.fillStyle = color.colors[color.of(i)];
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = 'rgba(11, 11, 11, 0.6)';
+    if (w > 3 && h > 3) ctx.strokeRect(x, y, w, h);
+  }
+  ctx.strokeStyle = '#0b0b0b';
+  for (const [box, line] of borders) {
+    ctx.lineWidth = line;
+    ctx.strokeRect(box.x, box.y, box.w, box.h);
+  }
+  for (const label of labels) drawLabel(ctx, ...label);
+
+  const used = new Set(OPEN.map(color.of));
+  const keys = color.labels.map((_, k) => k).filter(k => used.has(k));
+  $('legend').innerHTML = legend(keys.map(k => color.labels[k]), keys.map(k => color.colors[k]));
+  const row = (label, part) => [label, number(part.members.length), number(part.bytes),
+    percent(part.bytes, bytesOf(OPEN))];
+  for (const group of groups) {
+    rows.push(row(`<b>${esc(group.label)}</b>`, group));
+    for (const part of split(group.members, inner)) rows.push(row(esc(part.label), part));
+  }
+  $('table').innerHTML = table(['Group', 'Functions', 'Bytes', 'Share'], rows);
+}
+hoverFunctions($('map'), (x, y) => leaves.find(leaf => x >= leaf.x && x < leaf.x + leaf.w &&
+  y >= leaf.y && y < leaf.y + leaf.h)?.i ?? -1);
+addEventListener('resize', draw);
+draw();
+</script>

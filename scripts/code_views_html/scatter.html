@@ -1,0 +1,79 @@
+<p class="sub">Every function: bytes of code across, callers up, both on log scales. Functions with
+no direct caller are on the bottom line. The dashed box holds small, widely called functions. Click
+a point to open it in the explorer.</p>
+<div class="card">
+  <div class="row"><span class="legend" id="toggles"></span></div>
+  <canvas id="plot"></canvas>
+</div>
+<div class="card">
+  <p>Unmatched functions in the box, without hand-written assembly. A high caller count doesn't make
+  a function easy.</p>
+  <div id="table" class="scroll"></div>
+</div>
+<script>
+const LEFT = 56, RIGHT = 16, TOP = 12, BOTTOM = 40, MIN_SIZE = 4;
+const maxSize = Math.max(...D.size), maxCallers = Math.max(...CALLERS.map(list => list.length));
+const hiddenStatuses = new Set();
+let width, height, points = [];
+
+const xOf = size => LEFT + (width - LEFT - RIGHT) *
+  Math.log(Math.max(size, MIN_SIZE) / MIN_SIZE) / Math.log(maxSize / MIN_SIZE);
+const yOf = callers => height - BOTTOM - (height - TOP - BOTTOM) *
+  Math.log1p(callers) / Math.log1p(maxCallers);
+
+$('toggles').innerHTML = STATUSES.map(s => `<label><input type="checkbox" value="${s}" checked>
+  ${swatch(STATUS_COLORS[s])}${STATUS_LABELS[s]}
+  (${number(D.status.filter(status => status === s).length)})</label>`).join('');
+$('toggles').onchange = event => {
+  const status = +event.target.value;
+  if (event.target.checked) hiddenStatuses.delete(status); else hiddenStatuses.add(status);
+  draw();
+};
+
+function drawAxes(ctx) {
+  ctx.fillStyle = '#9c9c9c';
+  ctx.strokeStyle = '#303030';
+  ctx.textAlign = 'center';
+  for (let size = MIN_SIZE; size <= maxSize; size *= 4) {
+    ctx.strokeRect(xOf(size), TOP, 0, height - TOP - BOTTOM);
+    ctx.fillText(number(size), xOf(size), height - BOTTOM + 16);
+  }
+  ctx.fillText('bytes of code', (LEFT + width) / 2, height - 6);
+  ctx.textAlign = 'right';
+  for (const callers of [0, 1, 3, 10, 30, 100, 300, 1000]) {
+    if (callers > maxCallers) break;
+    ctx.strokeRect(LEFT, yOf(callers), width - LEFT - RIGHT, 0);
+    ctx.fillText(callers, LEFT - 8, yOf(callers) + 4);
+  }
+  ctx.textAlign = 'left';
+  ctx.fillText('callers', 4, TOP + 4);
+  ctx.strokeStyle = '#9c9c9c';
+  ctx.setLineDash([4, 4]);
+  ctx.strokeRect(LEFT, TOP, xOf(D.smallBytes) - LEFT, yOf(D.wideCallers) - TOP);
+  ctx.setLineDash([]);
+}
+function draw() {
+  width = innerWidthOf($('plot'));
+  height = Math.min(760, width * 0.6);
+  const ctx = sizeCanvas($('plot'), width, height);
+  drawAxes(ctx);
+  points = ALL.filter(i => !hiddenStatuses.has(D.status[i])).map(i =>
+    [xOf(D.size[i]) + 3 * jitter(i), yOf(CALLERS[i].length) + 6 * jitter(i), i]);
+  for (const status of STATUSES) {        // matched first, so the rest lies on top
+    ctx.fillStyle = STATUS_COLORS[status];
+    ctx.globalAlpha = status === MATCHED ? 0.4 : 0.9;
+    for (const [x, y, i] of points) if (D.status[i] === status) ctx.fillRect(x - 2, y - 2, 4, 4);
+  }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#efefef';
+  for (const [x, y, i] of points) if (smallAndWide(i)) ctx.strokeRect(x - 4, y - 4, 8, 8);
+}
+hoverFunctions($('plot'), (x, y) => nearest(points, x, y, 7));
+
+const small = OPEN.filter(smallAndWide).sort((a, b) => CALLERS[b].length - CALLERS[a].length);
+$('table').innerHTML = table(['Function', 'Address', 'Bytes', 'Callers', 'Height', 'Subsystem'],
+  small.map(i => [funcLink(i), hex(D.addr[i]), number(D.size[i]), number(CALLERS[i].length),
+    D.height[i], esc(groupText(i))]), ['Subsystem']);
+addEventListener('resize', draw);
+draw();
+</script>
