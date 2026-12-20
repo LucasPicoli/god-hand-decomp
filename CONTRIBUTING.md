@@ -313,9 +313,15 @@ python3 scripts/code_views.py            # writes build/code_views/index.html
 
 It needs the split in `asm/` (README setup step 4) and no build. The pages are
 self-contained and hold names, addresses and sizes, no game data. A clean build
-removes the pages; run the script again. Most
-subsystems are inferred from a function's neighbours in the ELF, and each
-function says what its subsystem rests on.
+removes the pages; run the script again. Most subsystems are inferred from a
+function's neighbours in the ELF, and each function says what its subsystem
+rests on.
+
+The same pages are online at
+<https://lucaspicoli.github.io/god-hand-decomp/code_views/>. CI has no `asm/`,
+so it renders them from `progress/code_views.json`, which `scripts/progress.sh`
+writes next to `report.json`. Commit the two together; a test fails when they
+disagree.
 
 If you keep notes on your drafts, `--notes FILE` adds two pages: unmatched bytes
 by blocker, and size against `count_diff.py` distance. The script's docstring

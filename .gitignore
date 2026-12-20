@@ -57,6 +57,7 @@
 !/.gitattributes
 !.github/workflows/pr.yml
 !.github/workflows/progress.yml
+!.github/workflows/pages.yml
 !.github/workflows/assign-owner.yml
 !.github/CODEOWNERS
 !/.gitignore
@@ -112,6 +113,7 @@
 # Nothing reads a committed copy, and committing it drifted stale on every
 # match/rename commit (turned CI red for no functional reason).
 !progress/unit_part_funcs.json
+!progress/code_views.json
 !progress/unit_subsystems.json
 !scripts/afs.py
 !scripts/afs_extract.py

@@ -2,6 +2,8 @@
 """Build browsable views of the boot ELF's code: call graph, heights, sizes, what's left.
 
     python3 scripts/code_views.py [--notes FILE] [--out DIR]
+    python3 scripts/code_views.py --save-data progress/code_views.json
+    python3 scripts/code_views.py --from-data progress/code_views.json --out DIR
 
 Writes self-contained HTML pages to build/code_views/ (open index.html) and
 prints the figures the pages quote. Standard library only. Run it after
@@ -28,6 +30,10 @@ Every field is optional:
 
 "count_diff" is what scripts/count_diff.py printed for your draft, without the
 name. Two more pages then appear: bytes by blocker, and size against distance.
+
+--save-data writes the pages' data to a JSON file and renders nothing.
+scripts/progress.sh keeps progress/code_views.json current this way, and CI
+renders the public pages with --from-data, because CI has no asm/.
 """
 from __future__ import annotations
 
@@ -641,12 +647,28 @@ def main() -> None:
     parser.add_argument("--notes", type=Path, help="JSON file of your own working notes")
     parser.add_argument("--out", type=Path, default=ROOT / "build/code_views",
                         help="where to write the pages (default: build/code_views)")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--save-data", type=Path, metavar="FILE",
+                        help="write the data to FILE and render nothing")
+    source.add_argument("--from-data", type=Path, metavar="FILE",
+                        help="render from a file --save-data wrote, without asm/")
     args = parser.parse_args()
+    if args.save_data:
+        if args.notes:      # the saved file is published; notes are private
+            sys.exit("code_views: --save-data does not take --notes")
+        args.save_data.write_text(json.dumps(collect(None), separators=(",", ":")) + "\n")
+        print(f"wrote {args.save_data}")
+        return
     out = args.out.resolve()
     # render() deletes pages in --out, so keep it away from tracked files
     if out.is_relative_to(ROOT) and not out.is_relative_to(ROOT / "build"):
         sys.exit("code_views: --out must be under build/ or outside the repo")
-    data = collect(args.notes)
+    if args.from_data:
+        if args.notes:
+            sys.exit("code_views: --from-data does not take --notes")
+        data = json.loads(args.from_data.read_text())
+    else:
+        data = collect(args.notes)
     notes = noticed(data)
     written = render(data, notes, args.out)
     for name, text in notes.items():

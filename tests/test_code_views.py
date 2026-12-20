@@ -152,7 +152,16 @@ def test_every_page_has_its_source():
 
 @pytest.mark.requires_monolith
 def test_pages_agree_with_the_report_and_hold_no_retail_words(tmp_path):
-    data = code_views.collect(None)
+    check_pages(code_views.collect(None), tmp_path)
+
+
+def test_saved_data_is_current_and_renders_without_the_split(tmp_path):
+    """CI publishes the pages from this file; progress.sh writes it with report.json."""
+    saved = code_views.ROOT / "progress/code_views.json"
+    check_pages(code_views.json.loads(saved.read_text()), tmp_path)
+
+
+def check_pages(data, tmp_path):
     scores = code_views.read_scores(code_views.read_json("progress/report.json"))
     matched = sum(score.matched for score in scores.values())
     assert data["status"].count(code_views.MATCHED) == matched

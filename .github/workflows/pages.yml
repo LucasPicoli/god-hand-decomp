@@ -1,0 +1,58 @@
+# GitHub Pages: docs/ through Jekyll, as before, plus the code views at
+# /code_views/. CI has no asm/, so the views render from
+# progress/code_views.json, which scripts/progress.sh writes locally.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - progress/code_views.json
+      - scripts/code_views.py
+      - scripts/code_views_html/**
+      - docs/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/configure-pages@v5
+
+      # Under build/, because code_views.py refuses any other --out in the repo.
+      - name: Render the code views
+        run: |
+          mkdir -p build/site
+          cp -r docs/. build/site/
+          python3 scripts/code_views.py --from-data progress/code_views.json \
+            --out build/site/code_views
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./build/site
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

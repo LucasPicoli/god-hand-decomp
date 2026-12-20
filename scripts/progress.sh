@@ -9,7 +9,8 @@
 #     scripts/progress.sh --no-regen   # use existing progress/report.json
 #
 # Wraps `tools/objdiff-cli report generate`.  No other state mutated; the
-# only output on disk is progress/report.json.  All scoring conventions
+# outputs on disk are progress/report.json, unit_part_funcs.json and
+# code_views.json.  All scoring conventions
 # (NON_MATCHING markers, byte-level invariant elsewhere) are stable.
 set -euo pipefail
 
@@ -74,6 +75,9 @@ PY
     # decomp.dev labels each asm part unit from this manifest; carves renumber the parts.
     python3 "$ROOT/scripts/gen_part_funcs.py" >/dev/null \
         || { echo "gen_part_funcs failed" >&2; exit 1; }
+    # The public code views render in CI from this file, since CI has no asm/.
+    python3 "$ROOT/scripts/code_views.py" --save-data "$ROOT/progress/code_views.json" >/dev/null \
+        || { echo "code_views failed" >&2; exit 1; }
     # The lint also runs in CI; run it here so a bad report is never committed.
     python3 "$ROOT/scripts/checks/report_lint.py" "$REPORT" >&2 \
         || { echo "report_lint failed" >&2; exit 1; }
