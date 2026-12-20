@@ -320,8 +320,9 @@ rests on.
 The same pages are online at
 <https://lucaspicoli.github.io/god-hand-decomp/code_views/>. CI has no `asm/`,
 so it renders them from `progress/code_views.json`, which `scripts/progress.sh`
-writes next to `report.json`. Commit the two together; a test fails when they
-disagree.
+writes next to `report.json`. You don't need to commit either one: the
+maintainer regenerates both after a merge. If your PR does commit `report.json`,
+commit `code_views.json` with it, because a test fails when the two disagree.
 
 If you keep notes on your drafts, `--notes FILE` adds two pages: unmatched bytes
 by blocker, and size against `count_diff.py` distance. The script's docstring
