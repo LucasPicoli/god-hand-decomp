@@ -69,7 +69,7 @@ typedef struct cEffectParam {
 } cEffectParam;                         /* 0x80 */
 
 /* Bits of cEffectParam.flags. */
-#define EFFECT_PARAM_EVENT_OWNER 0x8    /* the owner is the record's event object (0x306758) */
+#define EFFECT_PARAM_EVENT_OWNER 0x8    /* the owner is the record's event object (0x30675C) */
 #define EFFECT_PARAM_LOOP 0x80          /* the effect repeats */
 
 /* Zero all four components; the same store as cVec_zero in sceVu0.h, which this header

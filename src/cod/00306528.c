@@ -9,7 +9,7 @@
  * parameters, follow EFFECT_FOLLOW_OWNER means owner. While SYSFLAG_SOFT_EVENT_BIT
  * is set, any kind but EFFKIND_SST also gets flag 0x2 in param, the caller's own
  * when it passed one. Returns 1 when effects are off or id is 0 (but not for EFFKIND_SST),
- * 0 when there is no EST data, otherwise func_003066D0's result. */
+ * 0 when there is no data or it does not start with EST, otherwise func_003066D0's result. */
 __attribute__((section(".text.SetEffect")))
 int SetEffect(int kind, int id, cObj *owner, cEffectParam *param, int handle, cObj *follow)
 {

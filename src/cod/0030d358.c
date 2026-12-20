@@ -27,11 +27,12 @@ static __inline__ GameWork *game(void)
 
 /* Boot step: set flags 0x44000 (0x30D378) and load sound banks 0 and 3 and the first BGM
  * (0x30D3A8). Read the system data file (0x30D3D8), wait for it, then read the data file for
- * language (0x30D4C0) and wait again; a language outside 0 to 6 reads nothing (0x30D3F8). Set up
- * the font (0x30D4E4) and the menu tables (0x30D4F0), point *D_003C2384 at the system's id manager
- * (0x30D510), initialise it from the language file's "IDD" entry (0x30D514, 0x30D520) and set flag
- * 0x80000 (0x30D53C). Start cMc_taskBody (0x30D550), or func_002A5998 and func_0030D5C8 when
- * flags598 is negative (0x30D538), and end this task (0x30D598). */
+ * language (0x30D4C0) and wait again; a language outside 0 to 6 reads nothing (0x30D3F8) and the
+ * second wait is on the system file's handle again. Set up the font (0x30D4E4) and the menu
+ * tables (0x30D4F0), point *D_003C2384 at the system's id manager (0x30D510), initialise it
+ * from the language file's "IDD" entry (0x30D514, 0x30D520) and set flag 0x80000 (0x30D53C).
+ * Start cMc_taskBody (0x30D550), or func_002A5998 and func_0030D5C8 when flags598 is negative
+ * (0x30D538), and end this task (0x30D598). */
 __attribute__((section(".text.func_0030D358")))
 void func_0030D358(void)
 {

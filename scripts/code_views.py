@@ -581,8 +581,8 @@ def noticed(data: dict) -> dict[str, str]:
         none = [i for i in left if data["blocker"][i] == len(data["blockers"]) - 1]
         drafts = [i for i in left if data["distance"][i] >= 0]
         exact = [i for i in drafts if data["distance"][i] == 0 and data["sameLength"][i]]
-        out["blockers"] = (f"{share(none, left)} of the unmatched bytes have no blocker in the "
-                           f"notes file.")
+        out["blockers"] = (f"{total(none):,} of the {total(left):,} unmatched bytes have no "
+                           f"blocker in the notes file.")
         out["distance"] = (f"Drafts with a distance in the notes file: {len(drafts)}. Matching "
                            f"retail: {len(exact)}.")
     return out
@@ -642,6 +642,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "build/code_views",
                         help="where to write the pages (default: build/code_views)")
     args = parser.parse_args()
+    out = args.out.resolve()
+    # render() deletes pages in --out, so keep it away from tracked files
+    if out.is_relative_to(ROOT) and not out.is_relative_to(ROOT / "build"):
+        sys.exit("code_views: --out must be under build/ or outside the repo")
     data = collect(args.notes)
     notes = noticed(data)
     written = render(data, notes, args.out)
