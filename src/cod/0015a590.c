@@ -3,9 +3,9 @@
 #include "godhand/cObjBase.h"
 #include "godhand/vu0.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/espSys.h"
 
 extern void Effect_killByModeB(int a0, int a1);
-extern int EffEventIsCutDataExist(unsigned int id);
 
 /* Opens the display: hides everything, shows elements 0..9 one by one, then starts the two animations. */
 __attribute__((section(".text.DispMenu_open")))
@@ -25,7 +25,6 @@ void DispMenu_open(void *self) {
     func_001F4928(self, 1);
 }
 
-#define EFFECT_CUT_KIND     6
 #define EFFECT_CUT_HANDLE   0x2500
 #define EFFECT_PARAM_CUT    0xE         /* flags bits the cut effect asks for */
 
@@ -62,7 +61,7 @@ void SetEventCutEffect(unsigned int id) {
         param.unk72 = 0;
         param.unk74 = 0;
         param.unk78 = 0;
-        SetEffect(EFFECT_CUT_KIND, id + 1, 0, &param, id + EFFECT_CUT_HANDLE, EFFECT_FOLLOW_OWNER);
+        SetEffect(EFFKIND_EVENT, id + 1, 0, &param, id + EFFECT_CUT_HANDLE, EFFECT_FOLLOW_OWNER);
     }
 }
 

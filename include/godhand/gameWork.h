@@ -148,6 +148,9 @@ extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 
 /* Bits of flags5D8 (D_00747A78). */
 #define GAMEFLAG_HOLD           0x08000000  /* set with the lock bits by SysFlags_saveAndFreeze, the sub screen, cutscenes and events */
+/* While set, SetEffect starts nothing (0x30656C), MoveEffect skips MoveEmitter and MoveEsp
+ * (0x30F25C) and PartObj_refresh does nothing (0x2B886C). */
+#define GAMEFLAG_EFFECT_OFF     0x10000000
 #define GAMEFLAG_FREEZE         0x40000000  /* the game is frozen: enemies skip their update */
 
 /* One 0x80-byte DMA packet; the chain has 11, each double-buffered. */

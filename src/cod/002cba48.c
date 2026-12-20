@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/espSys.h"
 #include "godhand/globals.h"
 
 extern void *cSnd_GetSeData(void *a0, int a1);
 extern void func_002FBFB0(int a0);
 extern void UpdateObjByIndexedOp_2FBE50(int a0);
-extern void getEffTypeString(void *a0, int a1);
 extern void func_003A6C58(void *a0, void *a1, void *a2, int a3, int t0);
 
 __attribute__((section(".text.cSnd_SeCall_2CBA48")))

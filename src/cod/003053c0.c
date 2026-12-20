@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/espSys.h"
 #include "godhand/globals.h"
 
 extern void func_003A6C58(void *a0, void *a1, ...);
