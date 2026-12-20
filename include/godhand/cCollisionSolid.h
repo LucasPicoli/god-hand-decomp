@@ -256,13 +256,16 @@ struct cCollisionScroll;
  * parameters as its callers pass them. */
 int ChkLine(void *a0, void *a1, void *a2, cVec *normal, int a4, int a5, struct AK_HIT_INFO **info,
             int a7, int a8, int a9, int a10, int a11, int a12);
-/* The record search between from and to in the collision set db (D_005CAE50; assembly): the
- * hit point goes to hit, the unit surface normal to normal, up to max records to recs (one when
- * a13 is set) and their number to *count, each skipped when its pointer is 0; the others as
- * its callers pass them. Nonzero when it finds one. */
+/* The segment search from `from` to `to` in the collision set db (D_005CAE50): 0 when db->data
+ * is 0 (0x12EDB0) or the segment's box covers no cell (0x12EF60). Otherwise func_0012F4C8
+ * clears the covered triangles' tested bit (0x12EF88), each covered cell that isn't empty
+ * (0x12F01C) has the triangle runs mask picks tested (0x12F030..0x12F110), and func_00130700
+ * gets ids, idMax and idCount (0x12F160). On a hit, hit gets the hit point, normal the unit
+ * surface normal and *count the number of hitFaces entries, each skipped when its pointer is 0
+ * (0x12F174..0x12F24C). Returns the hit flag (0x12F250). */
 int func_0012ED60(struct cCollisionScroll *db, cVec *from, cVec *to, cVec *hit, cVec *normal,
-                  int a5, int a6, void *recs, int max, unsigned int *count, int a10, int a11,
-                  int a12, int a13);
+                  int mask, int exclude, void *hitFaces, int room, unsigned int *count, int *ids,
+                  unsigned int idMax, unsigned int *idCount, unsigned char single);
 
 /* Wall test of obj (its posA to pos) within radius; the hit point goes to hit
  * and the record of the wall hit to *info (assembly, typed from retail's
