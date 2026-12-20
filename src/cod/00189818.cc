@@ -9,13 +9,13 @@ extern "C" {
 #include "godhand/cModel.h"
 #include "godhand/effectPos.h"
 #include "godhand/cSnd.h"
+#include "godhand/mtx.h"
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 
 extern void MtxCopy(void *dst, void *src);
-extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
@@ -84,7 +84,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
 
         Adjust_theta_vec(&rec->rot.x);
         float mtx[16] __attribute__((aligned(16)));
-        MtxInitRotVec(mtx, &rec->rot.x, 0);
+        MtxInitRotVec(mtx, &rec->rot, 0);
         CopyVec3ToField30_147C40(mtx, &rec->pos.x);
         MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
         MtxCopy(rec->mtx, mtx);

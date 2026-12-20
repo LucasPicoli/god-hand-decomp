@@ -5,6 +5,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cPlCamera.h"
 #include "godhand/cCamera.h"
+#include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
@@ -17,7 +18,6 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0026EC60(void *a0);
 extern void cCamera_resetVib(struct cCamera *self);
 extern void cCamera__calcRotation(cVec *out, struct cCamera *self, cVec *a, cVec *b);
-extern void MtxInitRotVec(void *mtx, cVec *dir, int roll);
 
 /* Phase machine of the enemy that turns toward its target: it starts the motion, turns toward the
  * 0x17A0 object while the motion runs, then runs the end-of-motion bookkeeping. */

@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 */
 #include "godhand/cGameObj.h"
 #include "godhand/cNode.h"
+#include "godhand/mtx.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/espSys.h"
@@ -32,7 +33,6 @@ typedef struct espEmitVt {
 extern void func_00302918(int *a0);
 extern void MtxCopy(void *dst, void *src);
 extern void MtxMultiply(void *dst, void *a, void *b);
-extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxInitTransVec(float *a0, float *a1);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
@@ -96,7 +96,7 @@ void func_003029C0(espEmitter *self)
                 } else {
                     MtxCopy(m, self->parent->mtx);
                 }
-                MtxInitRotVec(rm, &self->rot.x, 0);
+                MtxInitRotVec(rm[0], &self->rot, 0);
                 MtxInitTransVec(tm[0], &self->trans.x);
                 MtxMultiply(rm, tm, rm);
                 MtxMultiply(m, m, rm);

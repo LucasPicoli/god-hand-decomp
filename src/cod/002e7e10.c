@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/mtx.h"
 #include "godhand/vu0.h"
 
 extern void func_002FBED0(void *self);
@@ -8,7 +9,6 @@ extern char *cWorldLight_Get_LightData2(void *a0, int a1, int a2);
 extern void cWorldLight_Del_LightData(void *a0, int a1, int a2);
 extern void cWorldLight_Set_LightData(void *a0, void *a1);
 extern float Adjust_theta(float f12);
-extern void MtxInitRotVec(void *a0, void *a1, int a2);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cNode_setLocalTranslation(void *self, void *v);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
@@ -35,7 +35,9 @@ void func_002E7E10(char *p)
         if (l == 0) return;
         m = p + 0x310;
         *(float *)(p + 0x304) = Adjust_theta(*(float *)(p + 0x304) + (float)*(unsigned char *)(p + 0x2CC) * 0.0174532924f);
-        MtxInitRotVec(m, p + 0x300, 0);
+        /* (float *), (const cVec *): p is an untyped char *; its rotation is at 0x300 and the
+         * matrix m at 0x310. */
+        MtxInitRotVec((float *)m, (const cVec *)(p + 0x300), 0);
         sceVu0ApplyMatrix(buf, m, buf);
         q = *(char **)(p + 0x350);
         x = &buf[8];

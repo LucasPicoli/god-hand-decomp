@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/mtx.h"
 
 extern char D_00583EC0[];
 extern void cDoor_aimJump();
@@ -10,7 +11,6 @@ extern void cRelSys_loadSlot(void *, int);
 extern void *D_003FA62C;
 extern void func_003A9498(void *, int, void *);
 extern void func_003B5E78(int, int, int, void *, int);
-extern void MtxInitRotVec(void *, int, int);
 extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
 
 __attribute__((section(".text.cScenario_beginRoomJump_2C4548")))
@@ -55,11 +55,11 @@ void sceSifLoadModule(int a0, int a1, int a2)
     func_003B5E78(a0, a1, a2, buf, 0);
 }
 
-struct buf_00147B60 { char b[0x40]; };
 __attribute__((section(".text.VecRotVec")))
 void VecRotVec(int a0, int a1, int a2, int a3)
 {
-    struct buf_00147B60 buf;
-    MtxInitRotVec(&buf, a2, a3 & 0xFF);
-    Tramp_func_0030A2B0_001508D8(a0, &buf, a1);
+    float buf[16];
+    /* (const cVec *): this wrapper still takes its rotation as an int. */
+    MtxInitRotVec(buf, (const cVec *)a2, a3 & 0xFF);
+    Tramp_func_0030A2B0_001508D8(a0, buf, a1);
 }

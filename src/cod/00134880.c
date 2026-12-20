@@ -3,6 +3,7 @@
 #include "godhand/motion.h"
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
+#include "godhand/mtx.h"
 
 extern void func_002A84A8(void *a0, int a1, int a2, int a3, float f12);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
@@ -13,7 +14,6 @@ extern char *InitFields_1B6E90(char *a0);
 extern int func_00305908(void *self, int id, void *data);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int a4, int a5, int a6);
 extern char D_00568288;
-extern void MtxInitRotVec(void *a0, int a1, int a2);
 extern void MtxMultiply(int a0, int a1, void *a2);
 
 __attribute__((section(".text.func_002A8578")))
@@ -121,12 +121,11 @@ void func_002DB770(void)
     cActionButton_set(&D_00568288, 0xB, 0x13, 0x10, 0, 0, 0);
 }
 
-struct buf_00147B60 { char b[0x40]; };
-
 __attribute__((section(".text.MtxMulRotVec")))
 void MtxMulRotVec(int a0, int a1, int a2, int a3)
 {
-    struct buf_00147B60 buf;
-    MtxInitRotVec(&buf, a2, a3 & 0xFF);
-    MtxMultiply(a0, a1, &buf);
+    float buf[16];
+    /* (const cVec *): this wrapper still takes its rotation as an int. */
+    MtxInitRotVec(buf, (const cVec *)a2, a3 & 0xFF);
+    MtxMultiply(a0, a1, buf);
 }
