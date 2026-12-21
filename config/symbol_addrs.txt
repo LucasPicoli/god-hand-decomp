@@ -2341,6 +2341,7 @@ func_001C6A60 = 0x001C6A60; // type:func
 cOmSub_initMove3_y = 0x001C6B68; // type:func
 SubRec_initCenter = 0x001C6C30; // type:func
 func_001C6CB8 = 0x001C6CB8; // type:func
+func_001C7138 = 0x001C7138; // type:func
 func_001C7310 = 0x001C7310; // type:func
 cOmSub_setEndPos = 0x001C77D8; // type:func
 cOmSub_setReverse = 0x001C7CA0; // type:func

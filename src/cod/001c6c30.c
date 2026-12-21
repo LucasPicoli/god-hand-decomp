@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmSub.h"
 
 typedef struct Vec3 {
     float x, y, z;
@@ -23,7 +24,6 @@ typedef struct SubRec {
 #define SUBREC_TYPE_DEFAULT 2
 #define SUBREC_ARG_DEFAULT  0x10
 
-extern void func_001C7138(SubRec *self);
 extern void func_001C7310(SubRec *self);
 
 /* Initialise the record: default type and argument, zero the two offset
@@ -53,6 +53,6 @@ void SubRec_initCenter(SubRec *self, Vec3 *center, float highY, float lowY, floa
         dst->z = center->z;
     }
     self->extra = extra;
-    func_001C7138(self);
+    func_001C7138((cOmSub *)self); /* a cOmSub with more after it (extra, 0x154) */
     func_001C7310(self);
 }
