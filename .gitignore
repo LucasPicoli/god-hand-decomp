@@ -438,6 +438,7 @@
 !src/cod/001cb828.c
 !src/cod/001cb8c0.c
 !src/cod/001cb990.c
+!src/cod/001cba28.c
 !src/cod/001d00.c
 !src/cod/001d0ad0.c
 !src/cod/001d0ae0.c
@@ -3718,6 +3719,7 @@
 !src/cod/001bfce8.c
 !src/cod/001ca1f8.c
 !src/cod/001ca238.c
+!src/cod/001ca5c8.cc
 !src/cod/001d4f48.c
 !src/cod/001de050.c
 !src/cod/001df820.c
