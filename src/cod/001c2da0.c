@@ -2,12 +2,12 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEmManage.h"
+#include "godhand/mtx.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 
 extern void MtxCopy(void *dst, void *src);
-extern void MtxInitRotVec(void *a0, float *a1, unsigned char order);
 extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
@@ -63,7 +63,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
         {
             float mtx[16] __attribute__((aligned(16)));
 
-            MtxInitRotVec(mtx, &rec->rot.x, 0);
+            MtxInitRotVec(mtx, &rec->rot, 0);
             CopyVec3ToField30_147C40(mtx, &rec->pos.x);
             MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
             MtxCopy(rec->mtx, mtx);

@@ -3,6 +3,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cSnd.h"
+#include "godhand/mtx.h"
 #include "godhand/vu0.h"
 extern void func_00188798(void *a0);
 extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
@@ -15,7 +16,6 @@ extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void MtxInitRotVec(void *a0, void *a1, int a2);
 extern void CopyVec3ToField30_147C40(void *a0, void *a1);
 extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
 extern int MtxCopy();
@@ -140,7 +140,9 @@ void cOmBreakable_stepBreak(void *a0)
             VU0_VADD_XYZ_IP(e10, 0, q10v);
             Adjust_theta_vec((float *)e10);
             m1 = buf + 0x40;
-            MtxInitRotVec(m1, e10, 0);
+            /* (float *), (const cVec *): m1 and e10 are char *; they point at the matrix in the
+             * frame and at this debris record's rot. */
+            MtxInitRotVec((float *)m1, (const cVec *)e10, 0);
             m1 = 0;
             m2 = buf + 0x40;
             CopyVec3ToField30_147C40(m2, e);

@@ -3,7 +3,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void KillEffect(void *a0, int a1, int a2);
-extern void MtxInitRotVec(void *a0, void *a1, int a2);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cDamageUnit_SetDamageCollActive(int a0, int a1);
 extern void cDamageGive_SetDmgGiveHitVecDir(int a0, void *a1);
@@ -14,6 +13,7 @@ extern char D_005864F0[];
 
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
+#include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
@@ -51,7 +51,7 @@ void func_001B6A30(void *a0)
     case 1:
     {
         char *v0;
-        char *v2;
+        cVec *v2;
         int d;
 
         unsigned long fl = *(unsigned int *)((char *)s1 + 0x5B8);
@@ -64,13 +64,13 @@ void func_001B6A30(void *a0)
         if (*(short *)((char *)s1 + 0x628) <= 0) {
         SetEffectPos(1, 1, 0, (cVec *)((char *)s1 + 0x600), 1.0f, -1);
         v0 = (char *)s1 + 0x610;
-        v2 = (char *)s1 + 0x100;
+        v2 = &s1->rot;
         SetEffect(1, 2, a0, 0, 1, EFFECT_FOLLOW_OWNER);
         *(int *)((char *)s1 + 0x610) = 0;
         *(int *)(v0 + 0x4) = 0;
         *(float *)(v0 + 0x8) = 1.0f;
         *(float *)(v0 + 0xC) = 1.0f;
-        MtxInitRotVec(mtx, v2, 0);
+        MtxInitRotVec(&mtx[0].x, v2, 0);
         sceVu0ApplyMatrix(v0, mtx, v0);
         d = *(int *)((char *)s1 + 0x620);
         if (d != 0) {
