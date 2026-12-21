@@ -130,6 +130,11 @@ void func_001EB030(DogRace *self);
 void DogRace_startDogs(DogRace *self);
 /* Switch to the sub-screen camera, keep it in self->cam and aim it from eye at target. */
 void func_001EB718(DogRace *self, cVec *eye, cVec *target);
+/* Move the race camera after the leading dog. */
+void func_001EB7B8(DogRace *self);
+/* The n-th of the five dogs sorted by the z of their position, smallest first (0x1EC4EC; a dog
+ * with no object counts as the origin, 0x1EC460); 0 when n is 5 or more (0x1EC38C). */
+DogRaceDog *func_001EC388(DogRace *self, unsigned char n);
 
 /* DogRaceUi, DogRaceList and DogRaceResult set-up: set up the ID base (set 0x14, entry 2, 1 or 0) and the elements. */
 void InitDogRaceUiIdWorks(DogRaceUi *self);
