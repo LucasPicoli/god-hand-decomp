@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+/* SN C++: compiled as plain C, 110 of retail's 144 words differ. */
 extern "C" {
 
 #include "godhand/DogRace.h"

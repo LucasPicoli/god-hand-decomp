@@ -1,4 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+/* SN C++: compiled as plain C, the body is 331 instructions against retail's 329, also with each
+ * loop counter scoped to its own block. */
 extern "C" {
 
 #include "godhand/cVec.h"

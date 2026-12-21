@@ -149,6 +149,8 @@ declare -i FAILED=0 SKIPPED=0 PASSED=0 WARNED=0
 printf "session_check: running %d sub-check(s) [%s]\n" \
     "${#selected[@]}" "${selected[*]}"
 
+# nix develop exports `out`; unexported, one check's output stays out of the next one's environment.
+declare +x out
 for c in "${selected[@]}"; do
     SCRIPT="$CHECKS_DIR/$c.sh"
     if [[ ! -x "$SCRIPT" ]]; then
