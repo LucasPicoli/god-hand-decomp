@@ -8,8 +8,22 @@
 
 #include "godhand/cOmBase.h"
 
+/* One grid cell: its triangles are index[first..] in three runs of count[0], count[1] and
+ * count[2] entries, tested for the mask bits 1, 2 and 4 (func_0012ED60 at 0x12F01C..0x12F110). */
+typedef struct cGridCell {
+    unsigned int first;                 /* 0x0 0xFFFFFFFF when the cell is empty (0x12F01C) */
+    unsigned char count[3];             /* 0x4 */
+    char unk7;
+} cGridCell;
+
+typedef char cGridCell_size_check[(sizeof(cGridCell) == 8) ? 1 : -1];
+
 typedef struct cGrid {
-    char unk00[0x30];
+    char unk00[0x18];
+    cGridCell *cells;                   /* 0x18 cell (y, z, x) is cells[(y * num[1] + z) * num[2]
+                                         * + x] (0x12EFB0..0x12F014) */
+    unsigned short *index;              /* 0x1C entries passed to func_0012F750 (0x12F024) */
+    char unk20[0x10];
     cVec min;                           /* 0x30 */
     cVec max;                           /* 0x40 */
     cVec cell;                          /* 0x50 cell size */
@@ -19,7 +33,49 @@ typedef struct cGrid {
     char unk84[0xC];
     cVec boxMin;                        /* 0x90 query box */
     cVec boxMax;                        /* 0xA0 */
+    cVec segFrom;                       /* 0xB0 copies of from and to, func_0012F288's box
+                                         * (0x12EF58) */
+    cVec segTo;                         /* 0xC0 */
+    cVec dir;                           /* 0xD0 unit vector from segFrom to segTo (0x12EEE0) */
+    cVec from;                          /* 0xE0 segment start (0x12EDC8) */
+    cVec to;                            /* 0xF0 segment end (0x12EE0C) */
+    char unk100[0x20];
+    cVec hitPos;                        /* 0x120 copied to hit (0x12F184) */
+    cVec hitNormal;                     /* 0x130 its unit vector goes to normal (0x12F1A4) */
+    int room;                           /* 0x140 entries hitFaces can still take, counted
+                                         * down (0x12FB20); the caller passes its array's
+                                         * size (00308da8.c:27, 33) */
+    char unk144[0x30];
+    int mask;                           /* 0x174 triangle runs tested (0x12F030..0x12F0C4) */
+    int exclude;                        /* 0x178 */
+    unsigned int hitCount;              /* 0x17C copied to *count (0x12F248) */
+    unsigned char hit;                  /* 0x180 nonzero after a hit (0x12F168) */
+    unsigned char single;               /* 0x181 */
+    char unk182[2];
+    float dist;                         /* 0x184 */
+    float best;                         /* 0x188 */
+    void *hitFaces;                     /* 0x18C */
 } cGrid;
+
+typedef char cGrid_chk_cells[((int)&((cGrid *)0)->cells == 0x18) ? 1 : -1];
+typedef char cGrid_chk_index[((int)&((cGrid *)0)->index == 0x1C) ? 1 : -1];
+typedef char cGrid_chk_min[((int)&((cGrid *)0)->min == 0x30) ? 1 : -1];
+typedef char cGrid_chk_segFrom[((int)&((cGrid *)0)->segFrom == 0xB0) ? 1 : -1];
+typedef char cGrid_chk_segTo[((int)&((cGrid *)0)->segTo == 0xC0) ? 1 : -1];
+typedef char cGrid_chk_dir[((int)&((cGrid *)0)->dir == 0xD0) ? 1 : -1];
+typedef char cGrid_chk_from[((int)&((cGrid *)0)->from == 0xE0) ? 1 : -1];
+typedef char cGrid_chk_to[((int)&((cGrid *)0)->to == 0xF0) ? 1 : -1];
+typedef char cGrid_chk_hitPos[((int)&((cGrid *)0)->hitPos == 0x120) ? 1 : -1];
+typedef char cGrid_chk_hitNormal[((int)&((cGrid *)0)->hitNormal == 0x130) ? 1 : -1];
+typedef char cGrid_chk_room[((int)&((cGrid *)0)->room == 0x140) ? 1 : -1];
+typedef char cGrid_chk_mask[((int)&((cGrid *)0)->mask == 0x174) ? 1 : -1];
+typedef char cGrid_chk_exclude[((int)&((cGrid *)0)->exclude == 0x178) ? 1 : -1];
+typedef char cGrid_chk_hitCount[((int)&((cGrid *)0)->hitCount == 0x17C) ? 1 : -1];
+typedef char cGrid_chk_hit[((int)&((cGrid *)0)->hit == 0x180) ? 1 : -1];
+typedef char cGrid_chk_single[((int)&((cGrid *)0)->single == 0x181) ? 1 : -1];
+typedef char cGrid_chk_dist[((int)&((cGrid *)0)->dist == 0x184) ? 1 : -1];
+typedef char cGrid_chk_best[((int)&((cGrid *)0)->best == 0x188) ? 1 : -1];
+typedef char cGrid_chk_hitFaces[((int)&((cGrid *)0)->hitFaces == 0x18C) ? 1 : -1];
 
 /* One face of a collision body. */
 typedef struct cCollFace {
@@ -99,5 +155,16 @@ cCollisionScrollSolid *func_0012EAD8(char *self, void *obj, void *mtx, void *v70
 extern void func_00133948(void *self, void *boxMin, void *boxMax);
 /* Nonzero when the bounds amin..amax and bmin..bmax overlap; self isn't read. */
 int func_00133408(cGrid *self, float *amin, float *amax, float *bmin, float *bmax);
+
+/* Set the query box and find the range of cells it covers; 0 if none (src/cod/0012f288.c:6). */
+int func_0012F288(cGrid *self, cVec *boxMin, cVec *boxMax);
+/* Defined at src/cod/0012f4c8.c:125, which reads self through raw offsets. */
+void func_0012F4C8(char *self, unsigned int y0, unsigned int y1, unsigned int z0,
+                   unsigned int z1, unsigned int x0, unsigned int x1, int arg);
+/* Assembly; reads a0 and a1. func_0012ED60 passes each index entry of a cell's run
+ * (0x12F054..0x12F068). */
+void func_0012F750(cGrid *self, unsigned short tri);
+/* Assembly; reads a0..a3. */
+void func_00130700(cGrid *self, int *ids, unsigned int max, unsigned int *count);
 
 #endif /* GODHAND_CGRID_H */
