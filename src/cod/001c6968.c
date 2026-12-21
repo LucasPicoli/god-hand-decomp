@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmThrow.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjSimple.h"
 
@@ -119,50 +120,51 @@ void cOmSub_initMove3_y(char *a, unsigned char *obj, int idx, void *v, float hig
 
 
 
+/* Throw it with velocity v: phase 1; with a body, put it back at bodyAnchor with a random
+ * z spin and clear unk640. */
 __attribute__((section(".text.cOmThrow_SetThrow")))
-void cOmThrow_SetThrow(unsigned char *p, float *v)
+void cOmThrow_SetThrow(cOmThrow *self, const cVec *v)
 {
     char hold[16];
-    char *e;
+    cOmBase *body;
     int cnt;
-    float *d;
-    float *s;
+    cVec *d;
+    const cVec *s;
 
-    p[0x2F4] = 0;
-    p[0x2F5] = 1;
-    p[0x2F6] = 0;
-    p[0x2F7] = 0;
-    d = (float *) (p + 0x610);
+    self->base.mode = 0;
+    self->base.phase = 1;
+    self->base.step = 0;
+    self->base.stepArg = 0;
+    d = &self->vel;
     s = v;
     if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
+        d->x = s->x;
+        d->y = s->y;
+        d->z = s->z;
     }
-    *((int *) (p + 0x644)) = 0;
-    cnt = *((unsigned char *) (p + 0x2B4));
+    self->parent = 0;
+    cnt = self->base.partNum;
     *((int *) hold) = cnt;
     if (cnt != 0) {
-        e = *((char **) *((char **) (p + 0x278)));
+        body = self->base.children[0];
     } else {
-        e = 0;
+        body = 0;
     }
-    if (e != 0) {
-        float *dd;
-        float *ss;
+    if (body != 0) {
+        cVec *dd;
+        cVec *ss;
 
-        dd = *((float **) (e + 0xD0));
-        ss = (float *) (p + 0x630);
+        dd = body->anchor;
+        ss = &self->bodyAnchor;
         if (dd != ss) {
-            dd[0] = ss[0];
-            dd[1] = ss[1];
-            dd[2] = ss[2];
+            dd->x = ss->x;
+            dd->y = ss->y;
+            dd->z = ss->z;
         }
-        *((int *) (e + 0x100)) = 0;
-        *((int *) (e + 0x104)) = 0;
-        *((float *) (e + 0x108)) =
-            fRand1_1() * 0.5235987901687622f + 0.5235987901687622f;
-        p[0x640] = 0;
+        body->rot.x = 0.0f;
+        body->rot.y = 0.0f;
+        body->rot.z = fRand1_1() * 0.5235987901687622f + 0.5235987901687622f;
+        self->unk640 = 0;
     }
 }
 

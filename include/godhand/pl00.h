@@ -57,7 +57,7 @@ typedef struct pl00 {
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
     cGameObj *sub698;                   /* 0x698 */
     cGameObj *unk69C;                   /* 0x69C copied into sub698 */
-    cGameObj *sub6A0;                   /* 0x6A0 while set, func_0012A108 offers no bomb */
+    struct cOmThrow *sub6A0;            /* 0x6A0 while set, func_0012A108 offers no bomb */
     char unk6A4[4];
     cGameObj *sub6A8;                   /* 0x6A8 */
     char unk6AC[0x1588 - 0x6AC];
@@ -162,5 +162,8 @@ void pl00_throwWeapon(pl00 *self, struct cOmWeapon *weapon);
  * toward the held object or ahead along its matrix, and clears sub698. Actor
  * 0x3AF always goes ahead. No weapon or no part 10: returns (0012ac98.c). */
 void pl00_throwHeldWeapon(pl00 *self);
+/* Throw sub6A0 at the held object, or along the player's matrix when it holds
+ * nothing, then clear sub6A0 (0012b618.c). */
+void func_0012B618(pl00 *self);
 
 #endif

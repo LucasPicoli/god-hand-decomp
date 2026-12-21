@@ -37,6 +37,10 @@ typedef char cOmThrow_chk_life[((int)&((cOmThrow *)0)->life == 0x620) ? 1 : -1];
 typedef char cOmThrow_chk_anchor[((int)&((cOmThrow *)0)->bodyAnchor == 0x630) ? 1 : -1];
 typedef char cOmThrow_chk_parent[((int)&((cOmThrow *)0)->parent == 0x644) ? 1 : -1];
 
+/* Throw it with velocity v: enter phase 1, put the body back at bodyAnchor
+ * with no rotation but a random 0 to 60 degree z spin. */
+void cOmThrow_SetThrow(cOmThrow *self, const cVec *v);
+
 /* End a throw (func_001C8288, func_001C86E8 and func_001C8930 call it): release give, then
  * die through cOmBase_dieCommon when unk640 is set, or call vtable entry 20 otherwise.
  * cOmThrow's own table holds the pure-virtual stub func_0031DE70 there. */
