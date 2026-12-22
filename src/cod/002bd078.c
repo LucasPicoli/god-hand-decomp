@@ -2,8 +2,8 @@
 
 extern void func_0032A6D0(void *x, int mode, short v);
 #include "godhand/objField.h"
+#include "godhand/cCollisionSolid.h"
 extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
-extern void func_002BC950(void *a, void *b, float f12, float f13, void *c);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -127,5 +127,6 @@ void func_002BD078(void *obj, void *mtx, char *src, float f12, float f13)
         VU0_SQC2(4, f, 0x20);
         CopyVec3(v[i], (float *)(f + 0x20));
     }
-    func_002BC950(f, f + 0x10, f12, f13, v);
+    /* (cVec *): the points at f and f + 0x10 and the eight in v are 16-byte rows */
+    func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
 }

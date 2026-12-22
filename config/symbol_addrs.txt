@@ -4681,6 +4681,7 @@ func_002BB2D8 = 0x002BB2D8; // type:func
 func_002BB488 = 0x002BB488; // type:func
 func_002BBBA0 = 0x002BBBA0; // type:func
 HitCheck_capsulePairFromMtx = 0x002BC470; // type:func
+func_002BC950 = 0x002BC950; // type:func
 func_002BCB80 = 0x002BCB80; // type:func
 func_002BCF28 = 0x002BCF28; // type:func
 func_002BD4B0 = 0x002BD4B0; // type:func

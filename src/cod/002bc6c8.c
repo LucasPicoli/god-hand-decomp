@@ -4,9 +4,9 @@
 #include "godhand/vu0.h"
 
 #include "godhand/objField.h"
+#include "godhand/cCollisionSolid.h"
 extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 extern float Tramp_001F7DF8_00101E28(void *v);
-extern void func_002BC950(void *a, void *b, float f12, float f13, void *c);
 
 static __inline__ void CopyVec3(float *d, float *s)
 {
@@ -100,6 +100,7 @@ void func_002BC6C8(void *obj, void *mtx, char *src, float f12, float f13)
             VU0_SQC2(4, f, 0x20);
             CopyVec3(v[i], (float *)(f + 0x20));
         }
-        func_002BC950(f, f + 0x10, f12, f13, v);
+        /* (cVec *): the points at f and f + 0x10 and the eight in v are 16-byte rows */
+        func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
     } while (0);
 }
