@@ -114,7 +114,8 @@ void func_001CA5C8(cOmWeapon *self)
         func_001FD988((cDamageUnit *)self->give, 1);
         self->give->kind = 0x3E;
         /* both arms store 20 (0x1CA7CC), but retail keeps the tests for 0x36C and 0x370
-         * (0x1CA7B4..0x1CA7C4); with one arm they fold away */
+         * (0x1CA7B4..0x1CA7C4); with one arm they fold away. case 0x367 gives retail's
+         * slti 0x36D (0x1CA7BC): 659 for 665 instructions without the three labels */
         switch (self->base.actorId) {
         case 0x36C:
         case 0x370:

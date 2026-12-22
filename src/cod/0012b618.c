@@ -7,9 +7,8 @@
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
 
-
 /* The held object's position, through its getPos method. */
-#define LOCKON_POS(self) \
+#define HELD_POS(self) \
     /* getPos takes the object, offset by getPosDelta (as 0010f720.c:53-55) */ \
     cGameObj_vt((self)->held)->getPos((char *)(self)->held + cGameObj_vt((self)->held)->getPosDelta)
 
@@ -38,7 +37,7 @@ void func_0012B618(pl00 *self)
 
         VU0_SQC2_VF0_MEM(&aim, 0);
         if (!(cGameObj_idInRange(self->held, 0x200, 0x300) & 0xFF)) {
-            p = LOCKON_POS(self);
+            p = HELD_POS(self);
             aim.x = p->x;
             aim.y = p->y;
             aim.z = p->z;
@@ -61,7 +60,7 @@ void func_0012B618(pl00 *self)
                 CVEC_ASSIGN(aim, body->pos);
                 aim.y += 0.5f;
             } else {
-                p = LOCKON_POS(self);
+                p = HELD_POS(self);
                 aim.x = p->x;
                 aim.y = p->y;
                 aim.z = p->z;

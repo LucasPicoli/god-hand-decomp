@@ -120,8 +120,8 @@ void cOmSub_initMove3_y(char *a, unsigned char *obj, int idx, void *v, float hig
 
 
 
-/* Throw it with velocity v: phase 1; with a body, put it back at bodyAnchor with a random
- * z spin and clear unk640. */
+/* Throw it with velocity v: phase 1, parent cleared; with a body, put it back at bodyAnchor at
+ * a random 0 to 60 degree z angle and clear unk640. */
 __attribute__((section(".text.cOmThrow_SetThrow")))
 void cOmThrow_SetThrow(cOmThrow *self, const cVec *v)
 {
@@ -144,6 +144,8 @@ void cOmThrow_SetThrow(cOmThrow *self, const cVec *v)
     }
     self->parent = 0;
     cnt = self->base.partNum;
+    /* retail stores the part count at $sp+0 (0x1C8C34) and never reads it; without this, 52 for
+     * 53 instructions */
     *((int *) hold) = cnt;
     if (cnt != 0) {
         body = self->base.children[0];
