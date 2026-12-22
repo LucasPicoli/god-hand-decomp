@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmSub.h"
 
-extern void func_001C7138(void *self);
 extern void func_001C7310(void *self);
 extern void cOmSub_setReverse(void *self, int on);
 
@@ -52,7 +52,7 @@ void SubInit_init(SubInit *self, unsigned int count, Vec3 *a, Vec3 *b, float w, 
     self->sizeD = h;
     self->sizeA = w;
     self->sizeB = h;
-    func_001C7138(self);
+    func_001C7138((cOmSub *)self); /* SubInit is a cOmSub: sizeA..sizeD are curA..endB */
     func_001C7310(self);
     cOmSub_setReverse(self, 0);
 }
