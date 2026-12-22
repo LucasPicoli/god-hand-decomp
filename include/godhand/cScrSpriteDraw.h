@@ -102,6 +102,11 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
 void cScrSpriteDraw_drawTexCentered(cScrSpriteDraw *self, unsigned int tex,
                                     float x, float y, float w, float h,
                                     float u0, float v0, float u1, float v1, unsigned int color);
+/* drawRectLine__14cScrSpriteDrawfffffUif10eSpriteRot: x, y, w, h, angle, color, scale, then
+ * the anchor (retail's eSpriteRot; 0 centres the rectangle, 1 to 4 pick a corner). The outline of
+ * a w x h rectangle rotated by angle. */
+void cScrSpriteDraw_drawRectLine(cScrSpriteDraw *self, float x, float y, float w, float h,
+                                 float angle, unsigned int color, float scale, int mode);
 
 /* cScrSheet and its two functions are project names: the ELF names no such class.
  * One cell of a sprite sheet: its texture (-1 = the sheet's default) and its UV rectangle. */
