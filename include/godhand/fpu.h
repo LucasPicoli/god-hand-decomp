@@ -1,4 +1,5 @@
-/* include/godhand/fpu.h - single FPU instructions that have to stay where retail has them. */
+/* include/godhand/fpu.h - single FPU instructions that have to stay where retail has them, and
+ * fpu_truncNonNeg, built from two of them. */
 #ifndef GODHAND_FPU_H
 #define GODHAND_FPU_H
 
@@ -16,5 +17,20 @@
 /* mfc1 dst, src: the raw bits of an FPU register into an integer register (0x2953C0 in
  * cEmSetParam_updateSetDataPos). */
 #define FPU_MFC1(dst, src) __asm__ volatile("mfc1 %0, %1" : "=r"(dst) : "f"(src))
+
+/* f truncated to an integer, 0 when f is negative. Retail converts in place, then moves the bits
+ * out (cvt.w.s $f1, $f1 at 0x2D8094 in func_002D8070, then mfc1). Each caller's comment gives
+ * its figure with another form at the call. */
+static __inline__ unsigned int fpu_truncNonNeg(float f)
+{
+    unsigned int r;
+
+    if (f < 0.0f) {
+        return 0;
+    }
+    FPU_CVT_W_S(f, f);
+    FPU_MFC1(r, f);
+    return r;
+}
 
 #endif
