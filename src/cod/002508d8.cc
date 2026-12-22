@@ -26,7 +26,6 @@ extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0
 extern int cEm00_startHitUnitAim(cEm00 *self);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cOmWeapon_setFall(cOmWeapon *self);
 extern void KillEffect(int a0, int a1, int a2);
 extern void func_002717D0(void *a0);
 extern unsigned int func_00271EB0(cEm00 *self);

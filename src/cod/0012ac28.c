@@ -2,8 +2,8 @@
 #define CGAMEOBJ_NO_TYPEDEF
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
+#include "godhand/cOmWeapon.h"
 
-extern void cOmWeapon_setFall(int arg);
 extern int D_00785878;
 extern void cGameObj__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
@@ -48,7 +48,7 @@ __attribute__((section(".text.CallWithAndClearField698_12AC28")))
 void CallWithAndClearField698_12AC28(char *a0) {
     int v = *(int*)(a0 + 0x698);
     if (v) {
-        cOmWeapon_setFall(v);
+        cOmWeapon_setFall((cOmWeapon *)v); /* the weapon pointer at 0x698, read as an int */
         *(int*)(a0 + 0x698) = 0;
     }
 }

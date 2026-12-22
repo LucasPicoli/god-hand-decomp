@@ -9,8 +9,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/ColiseumBattle.h"
 
-extern void cOmWeapon_setFall(cOmWeapon *self);
-
 extern void KillEffect(int a0, int a1, int a2);
 
 /* Death phase machine: switches the body's collision off; step 0 kills the

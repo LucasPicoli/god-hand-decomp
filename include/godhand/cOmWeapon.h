@@ -45,7 +45,14 @@ typedef struct cOmWeapon {
     float unk66C;                           /* 0x66C */
     struct cGameObj *thrower;               /* 0x670 the fighter that threw it (setThrow's cGameObj argument) */
     float fallVel;                          /* 0x674 vertical speed while dropping; func_001C9AF0 uses it as a frame countdown */
-    char unk678[0x10];
+    /* func_001CCA08 adds it to pos.y (0x1CCAD0); func_001CA5C8 uses it as a sound countdown:
+     * 1.0 at the start (0x1CA688), lowered each frame, back to 4.0 when it runs out (0x1CAF74) */
+    float speed;                            /* 0x678 */
+    char unk67C[0x4];
+    /* the XZ distance from the thrower (0x1CA8EC); func_001CA5C8 keeps the weapon that far out
+     * toward the player (0x1CAA24) */
+    float throwerDist;                      /* 0x680 */
+    char unk684[0x4];
     unsigned char waterHit;                 /* 0x688 set once LineObj_checkWaterHit finds water */
     char unk689[0x7];
     int target;                             /* 0x690 object the weapon was thrown at */
@@ -72,11 +79,16 @@ void func_001D0140(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void func_001D0240(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 /* Break the weapon into its debris pieces. */
 void cOmWeapon_SetBreak(cOmWeapon *self);
+/* Let the weapon drop (001cf340.c). */
+void cOmWeapon_setFall(cOmWeapon *self);
 /* Throw the weapon with velocity v, as the player throws it: like setThrow, with a random
  * spin on the collision body and state 5 (retail setThrowPL__9cOmWeaponRC4cVec). */
 void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
 
 typedef char cOmWeapon_size_check[(sizeof(cOmWeapon) == 0x790) ? 1 : -1];
+typedef char cOmWeapon_chk_speed[(int)&((cOmWeapon *)0)->speed == 0x678 ? 1 : -1];
+typedef char cOmWeapon_chk_throwerDist[(int)&((cOmWeapon *)0)->throwerDist == 0x680 ? 1 : -1];
+typedef char cOmWeapon_chk_waterHit[(int)&((cOmWeapon *)0)->waterHit == 0x688 ? 1 : -1];
 
 /* Once per weapon: cast a line from posA to pos and, on a water surface,
  * splash and play the splash sound. */
