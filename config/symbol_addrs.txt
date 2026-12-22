@@ -781,6 +781,7 @@ Gp_draw_poly3 = 0x0015B4D8; // type:func reflection
 Gp_draw_poly4 = 0x0015B880; // type:func
 Gp_draw_polyFT4 = 0x0015BCF0; // type:func
 func_0015C410 = 0x0015C410; // type:func
+func_0015C928 = 0x0015C928; // type:func
 Gp_draw_polyG4 = 0x0015CD20; // type:func
 func_0015D168 = 0x0015D168; // type:func
 func_0015D6E8 = 0x0015D6E8; // type:func
