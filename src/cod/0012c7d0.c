@@ -5,6 +5,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/pl00.h"
+#include "godhand/cOmThrow.h"
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
@@ -88,7 +89,7 @@ void pl00_setSuspend(pl00 *self, int on)
     if (self->sub698 != 0)
         PL00_FORWARD_SUSPEND(self->sub698, on);
     if (self->sub6A0 != 0)
-        PL00_FORWARD_SUSPEND(self->sub6A0, on);
+        PL00_FORWARD_SUSPEND(&self->sub6A0->base, on);
     if (self->sub6A8 != 0)
         PL00_FORWARD_SUSPEND(self->sub6A8, on);
 }

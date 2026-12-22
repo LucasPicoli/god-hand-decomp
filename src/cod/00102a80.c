@@ -18,7 +18,6 @@ extern void func_001034E0(void *a0);
 extern unsigned short D_00747A50;
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_0012B618(void *a0);
 
 __attribute__((section(".text.func_00277C48")))
 void func_00277C48(void *a0)
@@ -261,7 +260,7 @@ void func_00110E98(void *a0)
         break;
     }
     if (s0->seqFlags & 1) {
-        func_0012B618(s0);
+        func_0012B618((pl00 *)s0); /* s0 is the player; this function still takes void * */
     }
     if (func_00123938(s0, 1) != 0) {
         Obj0000_Clear_Fields_640_648_124E58(s0);
