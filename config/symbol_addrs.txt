@@ -6195,6 +6195,7 @@ func_00325578 = 0x00325578; // type:func
 GetD003C80A8_325610 = 0x00325610; // type:func
 Obj0000_Get_D_003C80A4_NE_0_325620 = 0x00325620; // type:func
 func_00325638 = 0x00325638; // type:func
+func_003257C8 = 0x003257C8; // type:func
 ADXM_ShutdownThrd = 0x00325818; // type:func
 func_00325988 = 0x00325988; // type:func
 func_00325A58 = 0x00325A58; // type:func
