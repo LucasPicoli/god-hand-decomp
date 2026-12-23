@@ -32,11 +32,12 @@ typedef struct EaseNode {
     } while (0); } while (0); } while (0)
 
 extern void func_002F4DC8(EaseNode *self, cVec *target);
-/* Declared void here: an int return occupies $v0 at the call and moves the next address temporary
- * to $v1 (2 words). */
+/* Declared void here, so this file can't include cNode.h: with the header's cVec * return, $v0 is
+ * taken at the call, the next address temporary moves to $v1 and 2 words differ (of 193). */
 extern void func_002B6310(cVec *out, EaseNode *self);
 extern void func_002FBED0(EaseNode *self);
 extern float capVu0Length(cVec *v);
+/* Local because of func_002B6310 above. */
 extern void cNode_setLocalTranslation(EaseNode *self, cVec *v);
 
 /* Eases the node toward its target: on the start frame it records the

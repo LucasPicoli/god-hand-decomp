@@ -37,15 +37,14 @@ int MWSFLIB_SetErrCode(int a0) {
     return a0;
 }
 
+#include "godhand/cNode.h"
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002B6310")))
-int func_002B6310(int a0, int a1) {
-    int v0 = a0;
-    a1 = a1 + 0x40;
-    VU0_LQC2(4, a1, 0x0);
-    VU0_SQC2(4, v0, 0x0);
-    return v0;
+cVec *func_002B6310(cVec *out, cNode *self) {
+    VU0_LQC2(4, &self->trans, 0x0);
+    VU0_SQC2(4, out, 0x0);
+    return out;
 }
 
 __attribute__((section(".text.func_00328098")))

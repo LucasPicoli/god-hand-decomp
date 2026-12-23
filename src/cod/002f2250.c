@@ -7,8 +7,6 @@
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern void func_002FBED0(int a0);
 extern int func_002FB060(char *a0);
-extern void *CopyVec16From20_B62E0(void *a0, char *a1);
-extern void cNode_setLocalScale(int a0, int a1);
 extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
 extern int func_00307118(void *p);
 extern int cModel_getMeshNum(cModel *self);
@@ -36,7 +34,8 @@ typedef struct espModelLink {
 
 /* An effect drawn with a model: a texture that scrolls, waves and turns. */
 typedef struct espModel {
-    char unk000[0x120];
+    cNode base;                         /* 0x000 */
+    char unk0F4[0x120 - 0xF4];
     espModelLink *link;                 /* 0x120 */
     char unk124[0x188 - 0x124];
     float color[4];                     /* 0x188 */
@@ -97,9 +96,9 @@ void func_002F2250(espModel *self)
     }
     func_002FBED0((int)self);
     if (func_002FB060((char *)self) != 0) {
-        CopyVec16From20_B62E0(&scale, (char *)self);
+        CopyVec16From20_B62E0(&scale, &self->base);
         scale.z = scale.x;
-        cNode_setLocalScale((int)self, (int)&scale);
+        cNode_setLocalScale(&self->base, &scale);
         {
             cModel *model = self->model;
 

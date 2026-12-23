@@ -4,11 +4,10 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/vu0.h"
 #include "godhand/cObj.h"
+#include "godhand/cNode.h"
 
-extern void func_002B6310(cVec *out, void *node);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *node);
 extern void cCamera_getScreenPos(cVec *out, void *camera, cVec *pos);
-extern void cNode_setLocalTranslation(void *node, cVec *v);
 extern void LinkObj_callLockOn(void *node);
 extern void *D_005CAFF0;
 extern float cEmManage_GetSpeedRate(void *manager);
@@ -18,7 +17,8 @@ extern void sceVu0ApplyMatrix(cVec *dst, void *mtx, cVec *src);
 
 /* A scene node with a flag word at 0x11C. */
 typedef struct LockNode {
-    char unk000[0x11C];
+    cNode base;                         /* 0x000 */
+    char unk0F4[0x11C - 0xF4];
     unsigned int flags;                 /* 0x11C */
 } LockNode;
 
@@ -30,15 +30,15 @@ void cNode_lockOnScreen(LockNode *node) {
     cVec field;
     cVec screen;
 
-    func_002B6310(&orig, node);
+    func_002B6310(&orig, &node->base);
     StoreVecFromFieldB0_2B6160(&field, node);
     cCamera_getScreenPos(&screen, D_005CAFF0, &field);
     if (0.0f < screen.z) {
         node->flags &= ~NODE_LOCKED;
-        cNode_setLocalTranslation(node, &screen);
+        cNode_setLocalTranslation(&node->base, &screen);
         LinkObj_callLockOn(node);
         node->flags |= NODE_LOCKED;
-        cNode_setLocalTranslation(node, &orig);
+        cNode_setLocalTranslation(&node->base, &orig);
     }
 }
 

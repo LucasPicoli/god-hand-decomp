@@ -1,12 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-#include "godhand/cObj.h"
-#include "godhand/cNode.h"
+#include "godhand/effModelObj.h"
 
 extern int D_00741DC8;
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void CopyVec16From20_B62E0(void *dst, void *self);
-extern void cNode_setLocalScale(void *self, void *v);
 extern void ForwardToAllNodes_14D700(void *a0, long a1, int a2);
 extern void cObj_setMeshValue(void *a0, long a1);
 extern void func_002D9F68(void *, int, ...);
@@ -14,37 +11,23 @@ extern void func_0014D7D0(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_002F1D58")))
-int func_002F1D58(cObj *o, char *src) {
-    float v[4];
-    float v2[4];
+int func_002F1D58(EffModelObj *o, char *src) {
+    cVec v;
+    cVec v2;
     int res;
     char *q;
     long mask;
     unsigned int t;
 
     q = *(char **)((char *)o + 0x110);
-    *(float *)((char *)o + 0x300) = *(float *)(src + 0x40);
-    *(int *)((char *)o + 0x2B4) = *(unsigned char *)(q + 0x12E);
-    *(int *)((char *)o + 0x2DC) = *(signed char *)(q + 0x18C);
-    *(int *)((char *)o + 0x2E0) = *(unsigned char *)(q + 0x18D);
+    /* The casts below: src and q are untyped char *, read one field at a time by offset. */
+    o->size = *(float *)(src + 0x40);
+    o->modelNo = *(unsigned char *)(q + 0x12E);     /* unsigned byte: lbu at 0x2F1D98 */
+    o->mode = *(signed char *)(q + 0x18C);          /* signed byte: lb at 0x2F1DB0 */
+    o->t32Idx = *(unsigned char *)(q + 0x18D);      /* unsigned byte: lbu at 0x2F1DC4 */
     *(int *)((char *)o + 0x2B8) = *(signed char *)(q + 0x18E);
-    o->unk2E4[4] = *(unsigned char *)(q + 0x18F);
+    o->effGroup = *(unsigned char *)(q + 0x18F);
     *(float *)((char *)o + 0x2EC) = (float)*(signed char *)(q + 0x190) * 0.1f + 1.0f;
     *(float *)((char *)o + 0x2F0) = (float)*(signed char *)(q + 0x191) * 0.1f + 1.0f;
     *(float *)((char *)o + 0x2F4) = (float)*(signed char *)(q + 0x192) * 0.03141593f;
@@ -75,38 +58,24 @@ int func_002F1D58(cObj *o, char *src) {
         *(short *)(*(char **)((char *)o + 0x2B0) + 0x2AE) = 0x1770;
     }
     {
-        char *d = *(char **)((char *)o + 0x2B0);
-        float *dst;
+        cGameObj *d = o->model;
+        cVec *dst;
         *(int *)((char *)o + 0x11C) &= 0xBFFFFFFF;
-        StoreVecFromFieldB0_2B6160(v, o);
-        dst = (float *)*(char **)(d + 0xF0);
-        if (dst != v) {
-            dst[0] = v[0];
-            dst[1] = v[1];
-            dst[2] = v[2];
-        }
+        StoreVecFromFieldB0_2B6160(&v, o);
+        dst = d->pos;
+        cVec_copy3(dst, &v);
     }
-    CopyVec16From20_B62E0(v, o);
-    v[2] = v[0];
-    cNode_setLocalScale(o, v);
+    CopyVec16From20_B62E0(&v, &o->base);
+    v.z = v.x;
+    cNode_setLocalScale(&o->base, &v);
     {
-        char *d = *(char **)((char *)o + 0x2B0);
-        float *dst = (float *)(d + 0x110);
-        if (dst != v) {
-            dst[0] = v[0];
-            dst[1] = v[1];
-            dst[2] = v[2];
-        }
+        cGameObj *d = o->model;
+        cVec_copy3(&d->scale, &v);
     }
-    func_002B60D0(v2, o);
+    func_002B60D0(&v2, o);
     {
-        char *d = *(char **)((char *)o + 0x2B0);
-        float *dst = (float *)(d + 0x100);
-        if (dst != v2) {
-            dst[0] = v2[0];
-            dst[1] = v2[1];
-            dst[2] = v2[2];
-        }
+        cGameObj *d = o->model;
+        cVec_copy3(&d->rot, &v2);
     }
     *(float *)(*(char **)((char *)o + 0x2B0) + 0x240) = *(float *)((char *)o + 0x188);
     *(float *)(*(char **)((char *)o + 0x2B0) + 0x244) = *(float *)((char *)o + 0x18C);
@@ -173,7 +142,7 @@ go:
     {
         int n = *(int *)((char *)o + 0x2B8);
         if (n != 0) {
-            if (func_00306CC8(&D_00741DC8, *(int *)((char *)o + 0x2B4), n - 1, &res) == 0) {
+            if (func_00306CC8(&D_00741DC8, o->modelNo, n - 1, &res) == 0) {
                 func_002D9F68(o, (int)&D_0044EDE8);
             }
             *(int *)(*(char **)((char *)o + 0x2B0) + 0x4D0) = res;
@@ -182,7 +151,8 @@ go:
     if (*(float *)((char *)o + 0x2EC) != 1.0f || *(float *)((char *)o + 0x2F0) != 1.0f ||
         *(float *)((char *)o + 0x2F4) != 0.0f || *(float *)((char *)o + 0x2F8) != 0.0f) {
         func_0014D7D0(*(char **)((char *)o + 0x2B0));
-        o->unk2E4[5] = 1;
+        /* (char *): 0x2E9 has no field yet. */
+        *(char *)((char *)o + 0x2E9) = 1;
     }
     {
         char *d = *(char **)((char *)o + 0x2B0);

@@ -4,7 +4,6 @@ extern float capVu0LengthSq(void *a0);
 extern float capVu0Atan2(float y, float x);
 extern float sqrtf(float x);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void *CopyVec16From20_B62E0(void *dst, char *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void cNode_setTranslationFromWorld(void *self, void *v);
 
@@ -12,6 +11,7 @@ extern void cNode_setTranslationFromWorld(void *self, void *v);
 
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cNode.h"
 
 
 
@@ -20,22 +20,14 @@ extern void cNode_setTranslationFromWorld(void *self, void *v);
 
 
 
-
-
-typedef struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
 
 
 typedef struct Frame {
-    Vec4 a;               /* 0x00 */
-    Vec4 b;               /* 0x10 */
-    Vec4 c;               /* 0x20 */
+    cVec a;               /* 0x00 */
+    cVec b;               /* 0x10 */
+    cVec c;               /* 0x20 */
     cEffectParam s;       /* 0x30 */
-    Vec4 d;               /* 0xB0 */
+    cVec d;               /* 0xB0 */
 } Frame;
 
 __attribute__((section(".text.func_002E28F0")))
@@ -55,7 +47,7 @@ void func_002E28F0(void *arg, float thr) {
         fr.a.y = fr.c.y;
         fr.a.z = fr.c.z;
     }
-    CopyVec16From20_B62E0(&fr.c, self);
+    CopyVec16From20_B62E0(&fr.c, arg);
     h = fr.c.y * 0.5f;
     fr.b.x = fr.c.x;
     fr.b.z = fr.c.z;
@@ -133,7 +125,7 @@ void func_002E28F0(void *arg, float thr) {
             return;
         }
         {
-            Vec4 *pw = &fr.c;
+            cVec *pw = &fr.c;
             float x = *(float *)(self + 0x124) * *(float *)(self + 0x2B0);
             float y = *(float *)(self + 0x128) * -*(float *)(self + 0x2B4);
             float z = *(float *)(self + 0x12C) * *(float *)(self + 0x2B0);

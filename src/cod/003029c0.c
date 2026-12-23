@@ -37,7 +37,6 @@ extern void MtxInitTransVec(float *a0, float *a1);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
-extern void cNode_setLocalTranslation(int a0, int a1);
 extern void func_002FA350(float *time);
 extern void *PullEsp(int a0);
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
@@ -83,7 +82,7 @@ void func_003029C0(espEmitter *self)
         } else {
             float m[4][4];
             cVec v;
-            float rm[4][4];
+            cVec rm[4]; /* a matrix, row by row; row 0 then takes the position */
             float tm[4][4];
 
             if (self->parent != 0) {
@@ -96,7 +95,7 @@ void func_003029C0(espEmitter *self)
                 } else {
                     MtxCopy(m, self->parent->mtx);
                 }
-                MtxInitRotVec(rm[0], &self->rot, 0);
+                MtxInitRotVec(&rm[0].x, &self->rot, 0);
                 MtxInitTransVec(tm[0], &self->trans.x);
                 MtxMultiply(rm, tm, rm);
                 MtxMultiply(m, m, rm);
@@ -108,7 +107,7 @@ void func_003029C0(espEmitter *self)
             func_002B6230((char *)self, &v.x);
             VU0_SQC2_VF0_MEM(rm, 0);
             ForwardVec3At30_147C60(rm, m[0]);
-            cNode_setLocalTranslation((int)self, (int)rm);
+            cNode_setLocalTranslation(&self->base, rm);
         }
         self->flags |= 0x800000;
     }

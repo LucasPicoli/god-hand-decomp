@@ -30,7 +30,8 @@ typedef struct cObjBlendMot {
 
 /* The object this steps: a blend value, its rate and the motion node it syncs. */
 typedef struct cObjBlend {
-    char unk000[0x120];
+    cNode base;                         /* 0x000 */
+    char unk0F4[0x120 - 0xF4];
     cObjLink *link;                     /* 0x120 0 when none */
     char unk124[0x188 - 0x124];
     float color[4];                     /* 0x188 copied to the motion node's vec240 and f24C */
@@ -48,10 +49,6 @@ typedef struct cObjBlend {
 
 extern void func_002FBED0(void *self);
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void *CopyVec16From20_B62E0(void *dst, char *self);
-extern void cNode_setLocalScale(void *self, void *v);
-
-
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
 extern int moveMotion(void *self);
@@ -73,8 +70,8 @@ static inline int linkOn(cObjBlend *self)
 __attribute__((section(".text.cObjBlend_stepBlendAndSync")))
 void cObjBlend_stepBlendAndSync(cObjBlend *self)
 {
-    cObjSimpleVec3 v;
-    cObjSimpleVec3 w;
+    cVec v;
+    cVec w;
     cObjSimple *o;
     cObjTexMotion *tex;
     int last;
@@ -101,9 +98,9 @@ void cObjBlend_stepBlendAndSync(cObjBlend *self)
     o = self->mot;
     StoreVecFromFieldB0_2B6160(&v, self);
     cVec_copy3(o->pos, &v);
-    CopyVec16From20_B62E0(&v, (char *)self);
+    CopyVec16From20_B62E0(&v, &self->base);
     v.z = v.x;
-    cNode_setLocalScale(self, &v);
+    cNode_setLocalScale(&self->base, &v);
     func_002B60D0(&w, self);
     cVec_copy3(&self->mot->rot, &w);
     cVec_copy3(&self->mot->scale, &v);

@@ -2,9 +2,9 @@
 #include "godhand/cModel.h"
 #include "godhand/EspDataBank.h"
 #include "godhand/globals.h"
+#include "godhand/cNode.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
-extern void cNode_setLocalTranslation(void *self, void *v);
 extern void func_002FBED0(void *self);
 extern void MtxCopy(void *a, void *b);
 
@@ -17,13 +17,13 @@ extern void MtxCopy(void *a, void *b);
 __attribute__((section(".text.func_002F9DC8")))
 void func_002F9DC8(char *p)
 {
-    unsigned char frame[0x20] __attribute__((aligned(16)));
+    cVec frame[2] __attribute__((aligned(16)));
     char *o;
     int idx;
     int b;
     int obj;
     unsigned char ok;
-    float *v;
+    cVec *v;
     float fa;
 
     o = *(char **)(p + 0x114);
@@ -32,19 +32,21 @@ void func_002F9DC8(char *p)
         return;
     }
     idx = *(int *)(p + 0x2B4);
+    /* (int *): the first 0x10 bytes of the frame hold only the child count. */
     ok = ((*(int *)frame = b = *(unsigned char *)(o + 0x2B4)), (idx >= 0 && idx < b));
     if (ok) obj = *(int *)(*(int *)(o + 0x278) + idx * 4); else obj = 0;
     if (obj == 0) {
         UpdateObjByIndexedOp_2FBE50(p);
         return;
     }
-    v = (float *)(frame + 0x10);
-    *(float *)(frame + 0x10) = 0.0f;
-    *(float *)(frame + 0x14) = 0.0f;
-    *(float *)(frame + 0x18) = 0.0f;
+    v = &frame[1];
+    frame[1].x = 0.0f;
+    frame[1].y = 0.0f;
+    frame[1].z = 0.0f;
     fa = 1.0f;
-    v[3] = fa;
-    cNode_setLocalTranslation(p, v);
+    v->w = fa;
+    /* (cNode *): p is an untyped char *; its record starts with a node. */
+    cNode_setLocalTranslation((cNode *)p, v);
     func_002FBED0(p);
 }
 

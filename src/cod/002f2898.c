@@ -1,4 +1,5 @@
 /* sn-2.95.3-136: func_002F2898, enemy action setup from its parameter block: copies counts, range and offsets, resolves the start position. */
+#include "godhand/cNode.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
@@ -16,7 +17,8 @@ typedef struct {
 } EmActPrm;
 
 typedef struct {
-    char pad0[0x103];
+    cNode base;           /* 0x000 */
+    char padF4[0xF];
     signed char node;     /* 0x103 */
     char pad104[0xC];
     EmActPrm *prm;       /* 0x110 */
@@ -26,8 +28,7 @@ typedef struct {
     int arg;              /* 0x2B4 */
     int count;            /* 0x2B8 */
     char pad2BC[0x4];
-    cObjSimpleVec3 pos;        /* 0x2C0 */
-    char pad2CC[0x4];
+    cVec pos;             /* 0x2C0 */
     unsigned char track;  /* 0x2D0 */
     char pad2D1[0x3];
     int handle;           /* 0x2D4 */
@@ -37,8 +38,7 @@ typedef struct {
 } EmAct;
 
 extern void func_002D9F68(EmAct *a, char *msg, int v);
-extern void *func_002B6310(cObjSimpleVec3 *out, EmAct *a);
-extern void *StoreVecFromFieldB0_2B6160(cObjSimpleVec3 *out, EmAct *a);
+extern void *StoreVecFromFieldB0_2B6160(cVec *out, EmAct *a);
 extern int func_0031D098(void *work);
 
 static inline void setVec4(cVec *d, float x, float y, float z)
@@ -49,20 +49,11 @@ static inline void setVec4(cVec *d, float x, float y, float z)
     d->w = 1.0f;
 }
 
-static inline void copyVec3(cObjSimpleVec3 *d, cObjSimpleVec3 *s)
-{
-    if (d != s) {
-        d->x = s->x;
-        d->y = s->y;
-        d->z = s->z;
-    }
-}
-
 __attribute__((section(".text.func_002F2898")))
 int func_002F2898(EmAct *a)
 {
     EmActPrm *p = a->prm;
-    cObjSimpleVec3 v;
+    cVec v;
     int kind;
 
     a->range = p->range;
@@ -81,10 +72,10 @@ int func_002F2898(EmAct *a)
     setVec4(&a->ofs, a->prm->ofs.x, a->prm->ofs.y, a->prm->ofs.z);
 
     if (a->node == -1)
-        func_002B6310(&v, a);
+        func_002B6310(&v, &a->base);
     else
         StoreVecFromFieldB0_2B6160(&v, a);
-    copyVec3(&a->pos, &v);
+    cVec_copy3(&a->pos, &v);
 
     if (a->track)
         a->handle = func_0031D098(a->work);

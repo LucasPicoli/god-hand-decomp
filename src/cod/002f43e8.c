@@ -2,17 +2,9 @@
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
-typedef struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
-
+#include "godhand/cNode.h"
 
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void *CopyVec16From20_B62E0(void *dst, char *self);
-extern void cNode_setLocalScale(void *self, void *v);
 
 extern void func_002D9F68(void *, int, ...);
 extern void ForwardToAllNodes_14D700(void *self, long mask, int flag);
@@ -25,20 +17,11 @@ extern int D_0044F150[];
 extern int D_0044F178[];
 extern int D_00741DC8[];
 
-static __inline__ void cpv(float *d, float *s)
-{
-    if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
-    }
-}
-
 __attribute__((section(".text.cFxModel_setup")))
 int cFxModel_setup(void *arg, char *m)
 {
-    Vec4 a;
-    Vec4 b;
+    cVec a;
+    cVec b;
     int c;
     char *s1 = (char *)arg;
     int x;
@@ -60,14 +43,18 @@ int cFxModel_setup(void *arg, char *m)
     {
     char *q0 = *(char **)(s1 + 0x2B0);
     StoreVecFromFieldB0_2B6160(&a, s1);
-    cpv(*(float **)(q0 + 0xF0), &a.x);
+    /* The casts to cVec: q0 is the model as a char *; 0xF0 is its pos, 0x110 and 0x100 below are
+     * its scale and rot (cModel.h:246-249). */
+    cVec_copy3(*(cVec **)(q0 + 0xF0), &a);
     }
-    CopyVec16From20_B62E0(&a, s1);
+    CopyVec16From20_B62E0(&a, arg);
     a.z = a.x;
-    cNode_setLocalScale(s1, &a);
-    cpv((float *)(*(char **)(s1 + 0x2B0) + 0x110), &a.x);
+    cNode_setLocalScale(arg, &a);
+    /* (cVec *): the model's scale. */
+    cVec_copy3((cVec *)(*(char **)(s1 + 0x2B0) + 0x110), &a);
     func_002B60D0(&b, s1);
-    cpv((float *)(*(char **)(s1 + 0x2B0) + 0x100), &b.x);
+    /* (cVec *): the model's rot. */
+    cVec_copy3((cVec *)(*(char **)(s1 + 0x2B0) + 0x100), &b);
     *(float *)(*(char **)(s1 + 0x2B0) + 0x240) = *(float *)(s1 + 0x188);
     *(float *)(*(char **)(s1 + 0x2B0) + 0x244) = *(float *)(s1 + 0x18C);
     *(float *)(*(char **)(s1 + 0x2B0) + 0x248) = *(float *)(s1 + 0x190);

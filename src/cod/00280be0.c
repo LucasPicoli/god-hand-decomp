@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cNode_setLocalTranslation(void *self, void *v);
 extern void LinkObj_callLockOn(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cNode.h"
 
 
 
@@ -93,7 +93,7 @@ void func_002F9E80(char *this)
 {
     float v[4];
     unsigned char hold[0x10];
-    float vc[4];
+    cVec vc;
     float p60[4];
     float p70[4];
     char *o;
@@ -126,12 +126,13 @@ void func_002F9E80(char *this)
     n = 1;
     p60[1] = p60[1] + one;
     p70[1] = p70[1] - h;
-    if (ChkLine(p60, p70, vc, 0, 2, 0, 0, 0, 0, 0, 0, 0, n) == n) {
+    if (ChkLine(p60, p70, &vc, 0, 2, 0, 0, 0, 0, 0, 0, 0, n) == n) {
         char *r = *(char **)(this + 0x110);
-        vc[1] = vc[1] + *(float *)(r + 0x140);
+        vc.y = vc.y + *(float *)(r + 0x140);
     }
-    cNode_setLocalTranslation(this, vc);
-    d = v[1] - vc[1];
+    /* (cNode *): this is an untyped char *; its record starts with a node. */
+    cNode_setLocalTranslation((cNode *)this, &vc);
+    d = v[1] - vc.y;
     lim = *(float *)(this + 0x2B8);
     sv = *(float *)(this + 0x194);
     if (d < lim) {
