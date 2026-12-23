@@ -37,7 +37,7 @@ void func_0031A808(char *p) {
                 *(int *)(p + 0x154) = 0;
                 *(unsigned short *)(p + 0x148) = 0;
             }
-            func_00397D20(0, 0, (unsigned char *)(p + 0x100));
+            scePadRead(0, 0, (unsigned char *)(p + 0x100));
             goto tail0;
         }
         switch (*(unsigned short *)(p + 0x148)) {
@@ -158,7 +158,7 @@ tail0:
                 *(int *)(p + 0x4AC) = 0;
                 *(unsigned short *)(p + 0x4A0) = 0;
             }
-            func_00397D20(1, 0, (unsigned char *)(p + 0x480));
+            scePadRead(1, 0, (unsigned char *)(p + 0x480));
             goto tail1;
         }
         switch (*(unsigned short *)(p + 0x4A0)) {
@@ -263,7 +263,7 @@ tail1:
         *(unsigned int *)(p + 0x484) = 0x80808080;
     }
     q = (unsigned char *)(p + 0x480);
-    func_00397D20(1, 0, q);
+    scePadRead(1, 0, q);
     {
         unsigned int v = *(unsigned short *)(p + 0x482);
         unsigned int w = *(unsigned int *)(p + 0x484);

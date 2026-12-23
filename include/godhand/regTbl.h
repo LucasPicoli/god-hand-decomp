@@ -63,13 +63,13 @@ int patch(unsigned char *where, unsigned int type, unsigned int value);
 /* The value of the active entry with name and id in the registered tables; 0 if absent. */
 int func_00393FD8(int name, unsigned short id);
 /* 1 when the active entry with ent's name and id has kind 2 or 4; a match of
- * another kind is marked inactive. Otherwise the result of func_003943D0(ent). */
-int func_003944E8(RegEnt *ent);
+ * another kind is marked inactive. Otherwise the result of define_symbol(ent). */
+int define_symbol_global(RegEnt *ent);
 /* 1 when an active entry with ent's name and id is registered; otherwise the
- * result of func_003943D0(ent). */
-int func_003945C0(RegEnt *ent);
+ * result of define_symbol(ent). */
+int define_symbol_weak(RegEnt *ent);
 /* Relocate tbl by base, resolve its entries and link it at the end of the
  * table list. 0, or the step that failed (7 to 10). */
-int func_00394828(RegTbl *tbl, int base);
+int relocate_dll(RegTbl *tbl, int base);
 
 #endif /* GODHAND_REGTBL_H */

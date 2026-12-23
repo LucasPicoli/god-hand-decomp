@@ -31,8 +31,8 @@ typedef struct {
 	int stop;			/* 0x878 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A0E28")))
-int func_003A0E28(Mpeg *v)
+__attribute__((section(".text._sceMpegNextHeader")))
+int _sceMpegNextHeader(Mpeg *v)
 {
 	MpegCb req;
 	unsigned int code;

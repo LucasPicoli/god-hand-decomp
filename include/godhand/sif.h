@@ -81,7 +81,7 @@ void sceSifInitRpc(int mode);
 unsigned int sceSifSendCmd(unsigned int fid, void *pkt, int pktsize, void *src, void *dest, int size);
 
 /* The next receive-data slot of the RPC tables, cycling through rdataTableLen slots. */
-void *func_003B2B90(sceSifRpcState *s);
-void *func_003B2DE8(int key, char *a1);
+void *_sceRpcGetFPacket(sceSifRpcState *s);
+void *_search_svdata(int key, char *a1);
 
 #endif

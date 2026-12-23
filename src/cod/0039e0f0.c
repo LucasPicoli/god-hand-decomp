@@ -11,9 +11,9 @@ extern long long _sceMpegWaitIpuIdle64(void *s);
 
 extern void func_0039ECF0(void *s, int n);
 extern void receiveDataFromIPU(int a, int b);
-extern void func_0039DF50(void *s, int *PMV, int *dmv, int *mvfs, int idx,
-                          int mvcount, int mvformat, int hr, int vr,
-                          int dmvf, int mvscale);
+extern void _motionVectors(void *s, int *PMV, int *dmv, int *mvfs, int idx,
+                           int mvcount, int mvformat, int hr, int vr,
+                           int dmvf, int mvscale);
 extern void _motionVector(void *s, int *PMV, int *dmv, int hr, int vr,
                           int dmvf, int mvscale, int fullpel);
 
@@ -93,9 +93,9 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
     if ((*mbtypep & 8) != 0
         || ((*mbtypep & 1) != 0 && *(int *)(s + 0x190) != 0)) {
         if (*(int *)(s + 0x858) != 0)
-            func_0039DF50(s, PMV, dmvector, mvfs, 0, mvcount, mvformat,
-                          *(int *)(s + 0x174) - 1, *(int *)(s + 0x178) - 1,
-                          dmv, mvscale);
+            _motionVectors(s, PMV, dmvector, mvfs, 0, mvcount, mvformat,
+                           *(int *)(s + 0x174) - 1, *(int *)(s + 0x178) - 1,
+                           dmv, mvscale);
         else
             _motionVector(s, PMV, dmvector, *(int *)(s + 0x168) - 1,
                           *(int *)(s + 0x168) - 1, 0, 0, *(int *)(s + 0x164));
@@ -104,9 +104,9 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
         return 0;
     if ((*mbtypep & 4) != 0) {
         if (*(int *)(s + 0x858) != 0)
-            func_0039DF50(s, PMV, dmvector, mvfs, 1, mvcount, mvformat,
-                          *(int *)(s + 0x17C) - 1, *(int *)(s + 0x180) - 1,
-                          0, mvscale);
+            _motionVectors(s, PMV, dmvector, mvfs, 1, mvcount, mvformat,
+                           *(int *)(s + 0x17C) - 1, *(int *)(s + 0x180) - 1,
+                           0, mvscale);
         else
             _motionVector(s, PMV + 2, dmvector, *(int *)(s + 0x170) - 1,
                           *(int *)(s + 0x170) - 1, 0, 0, *(int *)(s + 0x16C));

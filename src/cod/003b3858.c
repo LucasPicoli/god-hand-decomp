@@ -14,8 +14,8 @@ typedef struct _ee_sema {
 
 extern int  CreateSema(sceFsSemaParam *sp);
 
-__attribute__((section(".text.func_003B3858")))
-void func_003B3858(void)
+__attribute__((section(".text._sceFsIobSemaMK")))
+void _sceFsIobSemaMK(void)
 {
     sceFsSemaParam sp;
 

@@ -4,8 +4,8 @@
 
 /* Takes size bytes aligned to align from pool and returns their address; when
  * they don't fit, reports D_0045E588 through m and returns 0. */
-__attribute__((section(".text.func_0039ADE0")))
-int func_0039ADE0(void *m, MpegPool *pool, unsigned int size, unsigned int align) {
+__attribute__((section(".text._sceMpegAlalcAlloc")))
+int _sceMpegAlalcAlloc(void *m, MpegPool *pool, unsigned int size, unsigned int align) {
     unsigned int q, sz;
     q = (pool->cur + align - 1) / align;
     sz = q * align;

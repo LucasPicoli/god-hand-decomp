@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
-__attribute__((section(".text.func_003B2DE8")))
-void *func_003B2DE8(int key, char *a1) {
+__attribute__((section(".text._search_svdata")))
+void *_search_svdata(int key, char *a1) {
     char *outer = *(char **)(a1 + 0x28);
     while (outer != 0) {
         char *inner = *(char **)(outer + 8);

@@ -93,9 +93,9 @@ void _initSeq(sceMpeg *mp)
     mp->width = w;
     mp->height = h;
     func_0039ADD0(&dec->pool);
-    dec->buf[0] = func_0039ADE0(dec, &dec->pool, size, 0x40);
-    dec->buf[1] = func_0039ADE0(dec, &dec->pool, size, 0x40);
-    dec->buf[2] = func_0039ADE0(dec, &dec->pool, size, 0x40);
+    dec->buf[0] = _sceMpegAlalcAlloc(dec, &dec->pool, size, 0x40);
+    dec->buf[1] = _sceMpegAlalcAlloc(dec, &dec->pool, size, 0x40);
+    dec->buf[2] = _sceMpegAlalcAlloc(dec, &dec->pool, size, 0x40);
 
     if (dec->uncached_mode == 0) {
         unsigned int a0 = (dec->buf[0] & 0x0FFFFFFF) | 0x20000000;

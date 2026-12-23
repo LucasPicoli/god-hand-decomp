@@ -1,6 +1,6 @@
 /* ee-2.9-991111: sceOpen-style open(name, flags, mode) over the SIF RPC packet at D_0077FFC0 (0x3B4220). */
 #include "godhand/globals.h"
-extern int func_003B3EC8(int cmd);
+extern int _sceFsWaitS(int cmd);
 
 typedef struct { int f0; int f4; int f8; int fC; } Iob;
 typedef struct {
@@ -50,7 +50,7 @@ int sceOpen(const char *name, int flags, ...)
 
     OpenPkt *q = &D_0077FFC0;
 
-    func_003B3EC8(0);
+    _sceFsWaitS(0);
     if (!D_003FAEDC)
         sceFsInit();
     if (func_003B4158()) {

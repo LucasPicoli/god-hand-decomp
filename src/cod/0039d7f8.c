@@ -16,7 +16,7 @@ typedef struct Blk {
 } Blk;
 
 extern void _waitIpuIdle(void *s);
-extern void func_0039AB98(int h);
+extern void _sceMpegDispatchMpegCbNodata(int h);
 extern void _sceMpegStopIpuDma(void);
 extern void _sceMpegErrorBdec(void *s);
 extern void _doMC(void *s, int f);
@@ -49,7 +49,7 @@ int _slice0(char *s, int nmb)
 
     mba = 0;
     ninc = 0;
-    r = func_0039FE78(s, nmb, &mba, &ninc, &b);
+    r = _sceMpegSliceA0(s, nmb, &mba, &ninc, &b);
     if (r != 0)
         return r;
     *(int *)(s + 0x12C) = 0;
@@ -62,7 +62,7 @@ int _slice0(char *s, int nmb)
         while (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0) {
 
                 if (D4_QWC == 0 && (D4_CHCR & 0x100) == 0)
-                    func_0039AB98(*(int *)(s + 0x868));
+                    _sceMpegDispatchMpegCbNodata(*(int *)(s + 0x868));
                 if (*(int *)(s + 0x878) != 0) {
                     _sceMpegStopIpuDma();
                     res = 0;
@@ -101,7 +101,7 @@ int _slice0(char *s, int nmb)
                 *(int *)(s + 0x12C) = 0;
                 return 3;
             }
-            ninc = func_0039E648(s);
+            ninc = _sceMpegMbAddressIncrement(s);
             if (*(int *)(s + 0x12C) != 0) {
                 *(int *)(s + 0x12C) = 0;
                 return 1;
@@ -122,7 +122,7 @@ int _slice0(char *s, int nmb)
                 return 2;
             }
         }
-        if (func_0039CCC0(s, mba, ninc, v48, v4C, &b, p1, p2) == 0) {
+        if (_motionComp0(s, mba, ninc, v48, v4C, &b, p1, p2) == 0) {
             *(int *)(s + 0x12C) = 0;
             return 2;
         }

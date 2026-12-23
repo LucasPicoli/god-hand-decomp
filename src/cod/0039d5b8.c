@@ -13,13 +13,13 @@
 #define IPU_TOP  (*(volatile long long *)0x10002030)
 
 extern void _waitIpuIdle(void *s);
-extern void func_0039AB98(int h);
+extern void _sceMpegDispatchMpegCbNodata(int h);
 extern void _sceMpegStopIpuDma(void);
 extern void _sceMpegErrorBdec(void *s);
 extern void _doMC(void *s, int f);
 
-__attribute__((section(".text.func_0039D5B8")))
-int func_0039D5B8(char *s)
+__attribute__((section(".text._sceMpegPictureData0")))
+int _sceMpegPictureData0(char *s)
 {
     long long top;
     unsigned int bp;
@@ -44,7 +44,7 @@ int func_0039D5B8(char *s)
     if (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0) {
         do {
             if (D4_QWC == 0 && (D4_CHCR & 0x100) == 0)
-                func_0039AB98(*(int *)(s + 0x868));
+                _sceMpegDispatchMpegCbNodata(*(int *)(s + 0x868));
             if (*(int *)(s + 0x878) != 0) {
                 _sceMpegStopIpuDma();
                 res = 0;

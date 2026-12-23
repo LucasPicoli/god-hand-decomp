@@ -14,8 +14,8 @@ typedef struct {
 extern NotifyHandler D_00784048[];
 extern NotifyHandler *D_003FBEB8;
 
-__attribute__((section(".text.func_003B79C0")))
-void func_003B79C0(int sys, void *arg)
+__attribute__((section(".text.sceSifExecNotifyHandler")))
+void sceSifExecNotifyHandler(int sys, void *arg)
 {
     NotifyHandler *h;
     int n;

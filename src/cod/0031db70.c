@@ -13,8 +13,8 @@ void *func_0038B578(void *obj) {
     return obj;
 }
 
-__attribute__((section(".text.func_003B6820")))
-void func_003B6820(void *obj) {
+__attribute__((section(".text.Exit")))
+void Exit(void *obj) {
     func_003B6818(obj);
     KExit(obj);
 }

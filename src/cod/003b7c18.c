@@ -8,7 +8,7 @@ __attribute__((section(".text.func_003B7C18")))
 int func_003B7C18(void)
 {
     if (GetMemorySize() == 0x2000000) {
-        return func_003B7C58();
+        return InitTLB32MB();
     }
     return InitTLB();
 }

@@ -13,7 +13,7 @@ typedef struct sceMpeg {
     void *sys;                  /* 0x40 decoder state */
 } sceMpeg;
 
-/* The decoder's frame-buffer pool: func_0039ADE0 hands out aligned pieces
+/* The decoder's frame-buffer pool: _sceMpegAlalcAlloc hands out aligned pieces
  * of [base, base + size) from cur, and func_0039ADD0 sets cur back to start. */
 typedef struct MpegPool {
     unsigned int base;          /* 0x00 */
@@ -66,11 +66,11 @@ void _initSeq(sceMpeg *mp);
 /* Set pool->cur back to pool->start; returns it. */
 int func_0039ADD0(MpegPool *pool);
 /* Take size bytes aligned to align from pool, or report an error through m and return 0. */
-int func_0039ADE0(void *m, MpegPool *pool, unsigned int size, unsigned int align);
+int _sceMpegAlalcAlloc(void *m, MpegPool *pool, unsigned int size, unsigned int align);
 /* Channel 4 handler: send the next 0xFFFF-quadword piece of rest. */
-int func_0039C140(int chan, MpegDmaRest *rest);
+int _ch4dma(int chan, MpegDmaRest *rest);
 int _ch3dmaCSC(int chan, MpegCscWork *w);
 /* Colour-convert mbCount macroblocks into buf in 1023-macroblock commands. */
-void func_0039B960(MpegCscDec *dec, unsigned int buf, int mbCount);
+void _doCSC2(MpegCscDec *dec, unsigned int buf, int mbCount);
 
 #endif /* GODHAND_SCEMPEG_H */

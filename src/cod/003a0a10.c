@@ -22,8 +22,8 @@ typedef struct {
 	int progressive_frame;		/* 0x198 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A0A10")))
-int func_003A0A10(Mpeg *v)
+__attribute__((section(".text._pictureCodingExtension")))
+int _pictureCodingExtension(Mpeg *v)
 {
 	int t;
 

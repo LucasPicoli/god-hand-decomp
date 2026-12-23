@@ -10,7 +10,7 @@ typedef struct {
     int fC;
 } Iob;
 
-extern void func_003B3858(void);
+extern void _sceFsIobSemaMK(void);
 extern int WaitSema(int semid);
 extern int SignalSema(int semid);
 extern Iob D_007814C0[32];
@@ -20,7 +20,7 @@ Iob *new_iob(void)
 {
     Iob *p;
 
-    func_003B3858();
+    _sceFsIobSemaMK();
     WaitSema(D_003FAEE8);
     for (p = D_007814C0; p < D_007814C0 + 32; p++) {
         if (p->f4 == 0) {

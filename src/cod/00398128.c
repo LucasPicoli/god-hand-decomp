@@ -20,7 +20,7 @@ int scePadSetActDirect(int port, int slot, const unsigned char *data)
     p->unk04 = 1;
     p->len = 6;
     ret = 1;
-    if (func_003978C8(port, slot) != 1)
+    if (_send_to_iop(port, slot) != 1)
         ret = 0;
     return ret;
 }

@@ -10,8 +10,8 @@
 #define D4_MADR  (*(volatile unsigned int *)0x1000B410)
 #define D4_QWC   (*(volatile unsigned int *)0x1000B420)
 
-__attribute__((section(".text.func_0039C140")))
-int func_0039C140(int chan, MpegDmaRest *p)
+__attribute__((section(".text._ch4dma")))
+int _ch4dma(int chan, MpegDmaRest *p)
 {
     D_STAT = 0x10;
     if (p->qwc == 0) {

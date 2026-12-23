@@ -39,7 +39,7 @@ int func_003B53B8(int fd)
     Pkt *q = &D_0077FFC0;
 
     p = get_iob(fd);
-    func_003B3EC8(10);
+    _sceFsWaitS(10);
     if (!D_003FAEDC || !p || !p->f4) {
         SignalSema_3B3EF8();
         return -9;

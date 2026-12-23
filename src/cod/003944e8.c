@@ -1,11 +1,11 @@
 /* sn-2.95.3-136: is the element registered with kind 2 or 4? Stale entries of other kinds are deactivated
- * and the lookup falls back to func_003943D0. */
+ * and the lookup falls back to define_symbol. */
 #include "godhand/regTbl.h"
 extern int func_003A5678(int a0, int a1);
-extern int func_003943D0(RegEnt *a0);
+extern int define_symbol(RegEnt *a0);
 
-__attribute__((section(".text.func_003944E8")))
-int func_003944E8(RegEnt *a0) {
+__attribute__((section(".text.define_symbol_global")))
+int define_symbol_global(RegEnt *a0) {
     RegTbl *node;
     RegEnt *elem;
     int cnt;
@@ -31,5 +31,5 @@ int func_003944E8(RegEnt *a0) {
         } while (node != 0);
     }
 fallback:
-    return func_003943D0(a0);
+    return define_symbol(a0);
 }

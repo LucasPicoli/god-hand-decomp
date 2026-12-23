@@ -21,8 +21,8 @@ typedef struct {
 
 extern RpcData D_0077FF40;
 
-__attribute__((section(".text.func_003B3368")))
-void func_003B3368(RpcQ *q, void *thread)
+__attribute__((section(".text.sceSifSetRpcQueue")))
+void sceSifSetRpcQueue(RpcQ *q, void *thread)
 {
     DIntr();
     q->f0 = thread;

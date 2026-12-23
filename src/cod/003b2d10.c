@@ -19,8 +19,8 @@ extern void *_sceRpcGetFPacket2(void *q, int i);
 
 extern int   isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
                             void *src, void *dst, void *size);
-extern void  func_003B7898(int usec, void *handler, void *arg);
-extern unsigned int func_003B2CD0(int id, int t, int c, void *rd);
+extern void  iSetTimerAlarm(int usec, void *handler, void *arg);
+extern unsigned int _alarm_rdata(int id, int t, int c, void *rd);
 
 __attribute__((section(".text._request_rdata")))
 void _request_rdata(void *packet, void *q)
@@ -35,7 +35,7 @@ void _request_rdata(void *packet, void *q)
     if (mode & 4) {
         p = _sceRpcGetFPacket2(q, mode >> 16);
     } else {
-        p = func_003B2B90(q);
+        p = _sceRpcGetFPacket(q);
     }
     rbuff  = rq->rbuff;
     client = rq->client;
@@ -46,6 +46,6 @@ void _request_rdata(void *packet, void *q)
     p->rsize   = rq->receive;
     p->w2c     = rq->rsize;
     if (isceSifSendCmd(0x80000008, p, 64, rq->paddr, rq->receive, rq->rsize) == 0) {
-        func_003B7898(0x800, (void *)func_003B2CD0, p);
+        iSetTimerAlarm(0x800, (void *)_alarm_rdata, p);
     }
 }

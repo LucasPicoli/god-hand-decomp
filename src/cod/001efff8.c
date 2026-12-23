@@ -22,9 +22,9 @@ extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern char D_005E6900[];
 extern void FileLoader_readWholeFile(void *self);
-extern void func_00397128(int a0);
+extern void sceDmaReset(int a0);
 extern void func_0030ABD8(void);
-extern void func_00395058(void);
+extern void sceGsResetPath(void);
 extern void sceGsResetGraph(int mode, int inter, int omode, int ffmode);
 extern void sceGsSyncV(int mode);
 extern void cDvd_init(void *dvd);
@@ -254,9 +254,9 @@ void System_bringUp(void *arg) {
     do {
         r = func_002BE240(arg, D_0044C068, 0, 0);
     } while (r < 0);
-    func_00397128(1);
+    sceDmaReset(1);
     func_0030ABD8();
-    func_00395058();
+    sceGsResetPath();
     sys = D_007474A0;
     if ((*(int *)(sys + 0x578) ^ 1) == 0)
         sceGsResetGraph(0, 1, 3, 0);

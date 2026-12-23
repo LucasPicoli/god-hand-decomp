@@ -38,8 +38,8 @@ void sceDmaSend(sceDmaChan *chan, void *tag)
 
 
 
-__attribute__((section(".text.func_003B35F8")))
-int func_003B35F8(int *a0)
+__attribute__((section(".text.sceSifGetNextRequest")))
+int sceSifGetNextRequest(int *a0)
 {
     int p;
     DIntr();

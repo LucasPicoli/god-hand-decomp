@@ -3,14 +3,14 @@
 
 extern int SifGetReg(int reg);
 extern void Obj0000_Set_D_003FAE30_Field_10_Zero(void);
-extern void func_003B79C0(int a0, int a1);
+extern void sceSifExecNotifyHandler(int a0, int a1);
 
 __attribute__((section(".text.sceSifSyncIop")))
 int sceSifSyncIop(void) {
     if (SifGetReg(4) & 0x40000) {
         Obj0000_Set_D_003FAE30_Field_10_Zero();
-        func_003B79C0(1, 1);
-        func_003B79C0(0, 1);
+        sceSifExecNotifyHandler(1, 1);
+        sceSifExecNotifyHandler(0, 1);
         return 1;
     }
     return 0;

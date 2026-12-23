@@ -63,7 +63,7 @@ int sceIoctl(int fd, int req, void *arg)
 
     p = get_iob(fd);
     busy = 1;
-    func_003B3EC8(5);
+    _sceFsWaitS(5);
     D_0077FF88 = arg;
     if (!D_003FAEDC)
         sceFsInit();

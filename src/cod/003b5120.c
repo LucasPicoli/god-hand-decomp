@@ -34,7 +34,7 @@ int func_003B5120(const char *name, int cmd)
     int i;
     Pkt *q = &D_0077FFC0;
 
-    func_003B3EC8(cmd);
+    _sceFsWaitS(cmd);
     if (D_003FAEDC == 0)
         sceFsInit();
     for (i = 0; i < 0x400; i++) {

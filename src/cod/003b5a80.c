@@ -11,8 +11,8 @@ typedef struct { char b[4]; } T4;
 extern Cd D_00781B80;
 extern char D_00781980[];
 
-__attribute__((section(".text.func_003B5A80")))
-int func_003B5A80(void)
+__attribute__((section(".text._lf_bind")))
+int _lf_bind(void)
 {
     Cd *cd;
     int i;

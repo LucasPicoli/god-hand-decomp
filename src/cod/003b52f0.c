@@ -20,7 +20,7 @@ int sceDopen(const char *name)
     Iob *p;
     int fd;
 
-    func_003B3EC8(9);
+    _sceFsWaitS(9);
     if (D_003FAEDC == 0)
         sceFsInit();
     SignalSema_3B3EF8();

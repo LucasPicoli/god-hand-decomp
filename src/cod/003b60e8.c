@@ -21,7 +21,7 @@ typedef struct resetpkt {
 } __attribute__((aligned(16))) ResetPkt;
 
 extern ResetPkt D_00781BC0;
-extern void func_003B79C0(int a, int b);
+extern void sceSifExecNotifyHandler(int a, int b);
 extern void SifStopDma(void);
 extern unsigned int SifGetReg(unsigned int reg);
 extern void SifSetReg(unsigned int reg, unsigned int val);
@@ -35,8 +35,8 @@ int sceSifResetIop(char *arg, int mode)
     unsigned int iopaddr;
     int i;
 
-    func_003B79C0(0, 0);
-    func_003B79C0(1, 0);
+    sceSifExecNotifyHandler(0, 0);
+    sceSifExecNotifyHandler(1, 0);
     SifStopDma();
     iopaddr = SifGetReg(0x80000000);
     D_00781BC0.mode = mode;

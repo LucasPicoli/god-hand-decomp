@@ -6,8 +6,8 @@
 struct cbp { int reason; int pad[7]; };
 typedef int (*cbfn)();
 
-__attribute__((section(".text.func_0039AB98")))
-int func_0039AB98(void *m)
+__attribute__((section(".text._sceMpegDispatchMpegCbNodata")))
+int _sceMpegDispatchMpegCbNodata(void *m)
 {
     struct cbp cb;
 

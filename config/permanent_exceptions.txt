@@ -70,13 +70,13 @@ tested-by: instruction-word census of all 11,188 monolith blocks
 stale-after-days: 180
 members:
   func_003A12B8 0x003A12B8 904
-  func_0039A720 0x0039A720 452
-  func_0039A5B0 0x0039A5B0 368
-  func_003B2708 0x003B2708 328
+  _decodeOrSkipField 0x0039A720 452
+  _decodeOrSkipFrame 0x0039A5B0 368
+  _sceSifCmdIntrHdlr 0x003B2708 328
   _request_end 0x003B2C00 204
-  func_003B79C0 0x003B79C0 168
+  sceSifExecNotifyHandler 0x003B79C0 168
   _sceMpegDispatchMpegCallback 0x0039AB20 120
-  func_0039AB98 0x0039AB98 116
+  _sceMpegDispatchMpegCbNodata 0x0039AB98 116
   _sceCd_Poff_Intr 0x003987C0 84
   _pad_intr_hdr 0x00397780 72
   _sceFs_Poff_Intr 0x003B3F08 68

@@ -11,8 +11,8 @@ typedef struct {
 	int display_vertical_size;	/* 0x15C */
 } SeqDisp;
 
-__attribute__((section(".text.func_003A0FD8")))
-void func_003A0FD8(SeqDisp *v)
+__attribute__((section(".text._sequenceDisplayExtension")))
+void _sequenceDisplayExtension(SeqDisp *v)
 {
 	_sceMpegNextBit(v, 3);				/* video_format */
 	if (_sceMpegNextBit(v, 1)) {			/* colour_description */
