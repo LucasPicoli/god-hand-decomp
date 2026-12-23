@@ -89,7 +89,8 @@ void func_0026B600(cEm00 *self)
             rock->pos->y -= 6.0f;
             cVec_copy3(&rock->posA, rock->pos);
             vec3_set(&rock->rot.x, 0.0f, 0.0f, 0.0f);
-            func_001CFD60((cOmWeapon *)rock, (int)self);
+            /* cEm00 begins with cGameObj's fields (CGAMEOBJ_FIELDS), so self is one too. */
+            func_001CFD60((cOmWeapon *)rock, (cGameObj *)self);
             self->heldWeapon[i] = (struct cOmWeapon *)rock;
         }
     }
