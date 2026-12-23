@@ -1725,6 +1725,7 @@
 !src/cod/00346d08.c
 !src/cod/00348938.c
 !src/cod/00357350.c
+!src/cod/00357598.c
 !src/cod/0035a4d0.c
 !src/cod/003748a8.c
 !src/cod/00378760.c
@@ -2510,6 +2511,7 @@
 !src/cod/003b6db8.c
 !src/cod/002e7fa8.c
 !src/cod/00353500.c
+!src/cod/00353630.c
 !src/cod/00355818.c
 !src/cod/0034f0e0.c
 !src/cod/0034f188.c
@@ -3264,6 +3266,7 @@
 !include/godhand/ehFrameObj.h
 !include/godhand/cloth.h
 !include/godhand/criCbTbl.h
+!include/godhand/criDtr.h
 !include/godhand/cftRaw.h
 !include/godhand/cSlotObj.h
 !include/godhand/cObjPtrArrayWrapper.h
@@ -4075,6 +4078,7 @@
 !src/cod/0033f4c8.c
 !src/cod/0033f5b8.c
 !src/cod/00340130.c
+!src/cod/003401f0.c
 !src/cod/00340970.c
 !src/cod/00340a60.c
 !src/cod/003427f0.c

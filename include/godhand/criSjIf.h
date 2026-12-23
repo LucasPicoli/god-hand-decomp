@@ -12,6 +12,10 @@ typedef unsigned char Uint8;
 typedef int Sint32;
 typedef unsigned int Uint32;
 
+/* A stream joint's two lanes: free space and data. */
+#define SJ_LANE_FREE        0
+#define SJ_LANE_FULL        1
+
 /* A chunk of stream data (CRI's SJCK). */
 typedef struct SjChunk {
     Sint8 *data;                /* 0x00 */

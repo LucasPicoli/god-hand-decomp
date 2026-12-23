@@ -1,23 +1,15 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criDtr.h"
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
-
-typedef struct RnaSjVtbl {
-    void *pad[9];
-    int (*getNumData)(void *sj, int id);    /* 0x24 */
-} RnaSjVtbl;
-
-typedef struct RnaSj {
-    RnaSjVtbl *vt;
-} RnaSj;
 
 typedef struct RnaObj {
     signed char used;                       /* 0x00 */
     char pad01[3];
     int nch;                                /* 0x04 */
     StmEnt *ent[2];                         /* 0x08 */
-    void *dtr[2];                           /* 0x10 */
-    RnaSj *sj[2];                           /* 0x18 */
+    DtrObj *dtr[2];                         /* 0x10 */
+    SjObj *sj[2];                           /* 0x18 */
     int urpcId;                             /* 0x20 */
     int f24;                                /* 0x24 */
     int f28;                                /* 0x28 */
@@ -52,14 +44,12 @@ extern char D_004556C8[];
 extern StmEnt *CriStm_allocEntry(void);
 extern void func_00337398(void *a0);
 extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);
-extern void *DTR_Create(RnaSj *sj, StmObj *obj, StmEnt *ent);
-extern void DTR_Destroy(void *dtr);
 
 /* Allocates and initializes a PS2RNA channel handle, binding per-channel stream
  * entries, URPC voice ID, and DTR transfer handles, rolling back on failure.
  * The rollback sends URPC command 9 for urpcId once per channel, as retail does. */
 __attribute__((section(".text.func_00337DE0")))
-RnaObj *func_00337DE0(RnaSj **sj, int nch)
+RnaObj *func_00337DE0(SjObj **sj, int nch)
 {
     int arg[4];
     int retbuf[4];
@@ -121,7 +111,8 @@ RnaObj *func_00337DE0(RnaSj **sj, int nch)
     }
 
     for (i = 0; i < nch; i++) {
-        rna->dtr[i] = DTR_Create(sj[i], rna->ent[i]->obj, rna->ent[i]);
+        /* (SjObj *): StmObj is criStm.h's own view of a stream joint. */
+        rna->dtr[i] = DTR_Create(sj[i], (SjObj *)rna->ent[i]->obj);
         if (rna->dtr[i] == 0) {
             func_003260C8(D_004556C8);
             for (k = 0; k < nch; k++) {

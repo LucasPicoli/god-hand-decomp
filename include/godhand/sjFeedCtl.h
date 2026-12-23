@@ -22,9 +22,6 @@
 #define SJFEED_DRAINED      3
 #define SJFEED_ERROR        4
 
-#define SJ_LANE_FREE        0
-#define SJ_LANE_FULL        1
-
 typedef struct SjFeedCtl {
     char unk00[4];
     int state;                          /* 0x04 SJFEED_* */

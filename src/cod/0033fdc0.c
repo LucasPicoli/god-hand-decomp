@@ -1,28 +1,14 @@
 /* cygnus-2.96: CRI stream DMA transfer kick. */
+#include "godhand/criDtr.h"
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
-typedef struct {
-    signed char f0;
-    signed char active;
-    signed char busy;
-    char pad3;
-    SjObj *src;
-    SjObj *dst;
-    SjChunk cur0;
-    SjChunk cur1;
-    int dma[5];
-    char pad30[8];
-    int unit;
-    int total;
-} SjDmaXfer;
-
 extern void func_003260C8(const char *fmt, ...);
 extern void SJ_SplitChunk(SjChunk *in, int n, SjChunk *out, SjChunk *rest);
 extern void SyncDCache(void *start, void *end);
-extern int func_003B2148(int *dma, int ch);
+extern int func_003B2148(IopXferDma *dma, int ch);
 
 __attribute__((section(".text.func_0033FDC0")))
-void func_0033FDC0(SjDmaXfer *x)
+void func_0033FDC0(DtrObj *x)
 {
     SjChunk b0;
     SjChunk t0;
@@ -30,25 +16,25 @@ void func_0033FDC0(SjDmaXfer *x)
     SjChunk t1;
     int n;
 
-    if (x->active != 1)
+    if (x->stat != 1)
         return;
-    if (x->busy == 1) {
-        x->src->vt->putChunk(x->src, 0, &x->cur0);
-        x->cur0.data = 0;
-        x->cur0.len = 0;
-        x->dst->vt->putChunk(x->dst, 1, &x->cur1);
-        x->cur1.data = 0;
-        x->cur1.len = 0;
+    if (x->trnflg == 1) {
+        x->src->vt->putChunk(x->src, 0, &x->srcCk);
+        x->srcCk.data = 0;
+        x->srcCk.len = 0;
+        x->dst->vt->putChunk(x->dst, 1, &x->dstCk);
+        x->dstCk.data = 0;
+        x->dstCk.len = 0;
         /* Retail reads len after clearing it: total gains 0 and the check below never fires. */
-        x->total += x->cur0.len;
-        x->busy = 0;
-        if (x->cur0.len != 0) {
+        x->total += x->srcCk.len;
+        x->trnflg = 0;
+        if (x->srcCk.len != 0) {
             func_003260C8(D_00456A10);
             for (;;)
                 ;
         }
     }
-    if (x->busy != 0)
+    if (x->trnflg != 0)
         return;
     x->src->vt->getChunk(x->src, 1, 0x7FFFFFFF, &b0);
     x->dst->vt->getChunk(x->dst, 0, 0x7FFFFFFF, &b1);
@@ -81,17 +67,18 @@ void func_0033FDC0(SjDmaXfer *x)
             ;
     }
     SyncDCache(b0.data, b0.data + b0.len - 1);
-    x->dma[0] = (int)b0.data & 0x0FFFFFFF;
-    x->dma[1] = (int)b1.data;
-    x->dma[2] = b0.len;
-    x->dma[3] = 0;
-    x->dma[4] = func_003B2148(x->dma, 1);
-    if (x->dma[4] == 0) {
+    /* (int): the DMA packet holds both addresses as words. */
+    x->dma.data = (int)b0.data & 0x0FFFFFFF;
+    x->dma.addr = (int)b1.data;     /* (int): as above */
+    x->dma.size = b0.len;
+    x->dma.mode = 0;
+    x->dmaId = func_003B2148(&x->dma, 1);
+    if (x->dmaId == 0) {
         x->src->vt->ungetChunk(x->src, 1, &b0);
         x->dst->vt->ungetChunk(x->dst, 0, &b1);
         return;
     }
-    x->cur0 = b0;
-    x->cur1 = b1;
-    x->busy = 1;
+    x->srcCk = b0;
+    x->dstCk = b1;
+    x->trnflg = 1;
 }

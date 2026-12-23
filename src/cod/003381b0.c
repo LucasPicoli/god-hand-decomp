@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criDtr.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
-extern void DTR_Destroy(int);
 extern void func_00337398(int);
 extern int DTX_CallUrpc(int, int *, int, int, int);
 extern int SFCON_IsEndcodeSkip();
@@ -22,7 +22,8 @@ void PS2RNA_Destroy(int a0) {
         }
     }
     for (i = 0; i < *(int *)(a0 + 4); i++) {
-        int x = ((int *)(a0 + 0x10))[i];
+        /* (DtrObj **): what DTR_Create returned, stored at 0x10 by func_00337DE0. */
+        DtrObj *x = ((DtrObj **)(a0 + 0x10))[i];
         if (x) DTR_Destroy(x);
     }
     local = *(int *)(a0 + 0x20);

@@ -61,9 +61,14 @@ typedef struct SftimFld {
     short fieldB;
 } SftimFld;
 
+struct SftimHn;
+
 /* The timing work area of the Sofdec handle, at +0xD30. */
 typedef struct SftimWork {
-    char unk000[0x1C];
+    char unk000[0x18];
+    /* 0x18 the user's skip test, set by SFD_SetUsrIsSkipFn (hn+0xD48, 0x35AEB0); sfmpv_IsLate
+     * returns its answer when it is set (0x353688) */
+    int (*usrIsSkipFn)(struct SftimHn *hn, int picType, int time, int unit);
     SftimTc tc;                 /* 0x1C current timecode */
     SftimRec rec[6];            /* 0x3C start, 0x68 longest, 0x94, 0xC0 last, 0xEC, 0x118 */
     char unk144[0x158 - 0x144];
@@ -115,7 +120,7 @@ typedef struct SftimHn {
     long rtotSj;                /* 0x9A8 bytes read from the stream joint */
     char unk9B0[0x9F8 - 0x9B0];
     struct SfdCnt cnt;          /* 0x9F8 */
-    char unkA0C[0xD30 - 0xA0C];
+    int cond[0xC9];             /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
     SftimWork tim;              /* 0xD30 */
     char unk11E8[0x1310 - 0x11E8];
     SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
@@ -128,6 +133,8 @@ typedef struct SftimHn {
     char unk36B4[0x36C0 - 0x36B4];
     struct SfdPrf prf[4];       /* 0x36C0 decode time by picture type */
 } SftimHn;
+typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
+typedef char SftimHn_tim_check[((int)&((SftimHn *)0)->tim == 0xD30) ? 1 : -1];
 typedef char SftimHn_size_check[(sizeof(SftimHn) == 0x3740) ? 1 : -1];
 
 /* User data buffer: pointer and length. */
