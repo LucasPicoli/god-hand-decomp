@@ -8,20 +8,18 @@
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 #include "godhand/angle.h"
+#include "godhand/mtx.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void func_0026B240(void *a0, int a1, int a2, int a3);
 extern unsigned char D_00747A50[];
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
-extern void MtxInverse(float *dst, float *src);
-extern void sceVu0MulMatrix(float *dst, float *a, float *b);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
 extern void func_001501D0(cParts *part, int flags);
 extern void MtxInitTransVec(cParts *part, cVec *trans);
 extern void MtxMulRotVec(cParts *dst, cParts *src, cVec *rot, int order);
 extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
-extern void MtxMultiply(float *dst, float *a, cParts *b);
 extern void func_002BEDC8(cEmSetTable *table, int arg);
 extern void func_002BEDE8(cEmSetTable *table, int entryNum, cEmSetEntry *entry);
 extern void cEmSetParam_resetRoom(cEmSetParam *self);
@@ -195,7 +193,7 @@ void cModel_calcPartsInline(cModel *self) {
             }
             flags = part->partFlags;
             if (((flags >> 4) & 1) == 0) {
-                MtxMultiply(part->mtx, part->parent->mtx, part);
+                MtxMultiply(part->mtx, part->parent->mtx, part->mtxLocal);
             }
             i++;
             part = part->next;

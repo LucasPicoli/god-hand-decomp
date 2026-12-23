@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 #define CSND_HIT(s) (*(cBgmHit **)((char *)(s) + 0x24))
 extern int cSnd_getEmSeGroupOwner(void *a0, int a1);
 extern void *cSnd_GetSeData(void *a0, int a1);
@@ -325,8 +326,6 @@ extern int cSnd_BgmEvIsReady(cSnd *, int, int);
 extern void cBgmData_Reset(cBgmData *);
 extern int cBgmData_LoadNumbered(cBgmData *, int, int);
 
-extern int func_003A5678(cBgmHit *, char *);
-
 /* Set or clear the hit flag of the hit table entries whose id matches. */
 __attribute__((section(".text.cSnd_BgmHitBeSet")))
 void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id)
@@ -336,7 +335,8 @@ void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id)
 
     if (CSND_HIT(self) == 0)
         return;
-    if (func_003A5678(CSND_HIT(self), D_0044D100) != 0)
+    /* cast: the table starts with its tag, unk00 */
+    if (func_003A5678((const char *)CSND_HIT(self), D_0044D100) != 0)
         return;
     if (CSND_HIT(self)->version != 1.3f)
         return;

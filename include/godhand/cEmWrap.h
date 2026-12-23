@@ -48,7 +48,7 @@ typedef struct cEmActor {
     char unk254[0x2FE - 0x254];
     unsigned short actorId;     /* 0x2FE */
     char unk300[0x4AC - 0x300];
-    int kind;                   /* 0x4AC */
+    const char *kind;           /* 0x4AC */
     char unk4B0[0x548 - 0x4B0];
     short vitalMax;             /* 0x548 */
     short vital;                /* 0x54A */

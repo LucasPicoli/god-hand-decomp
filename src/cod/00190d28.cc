@@ -14,8 +14,7 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
-
-extern void MtxMultiply(void *dst, void *a, void *b);
+#include "godhand/mtx.h"
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void SetSlotEntryBitFlag_191860(void *a0, int a1);
@@ -190,7 +189,7 @@ void func_00190D28(cOmBreakFour *self)
                 float *dstMtx = childAtRange(&self->base, j, 0)->mtx;
                 cOmBase *src = childAtRange(&self->base, j, 0);
 
-                MtxMultiply(dstMtx, coreMtx, src);
+                MtxMultiply(dstMtx, coreMtx, src->mtxLocal);
             }
         }
         func_001918D0((char *)self, 4, 9);

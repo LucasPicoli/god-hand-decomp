@@ -30,5 +30,5 @@ void EmClothMove(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
             cVec_copy3(&cloth->drift, &drift);
         }
     }
-    func_00104010(self, cloth, pen);
+    PenClothMove(self, cloth, pen);
 }

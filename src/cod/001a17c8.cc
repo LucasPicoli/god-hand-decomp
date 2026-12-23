@@ -14,8 +14,7 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
-
-extern void MtxMultiply(void *dst, void *a, void *b);
+#include "godhand/mtx.h"
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_001A2350(void *a0, int a1);

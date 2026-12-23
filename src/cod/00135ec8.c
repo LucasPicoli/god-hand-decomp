@@ -2,8 +2,6 @@
 #include "godhand/lineGeom.h"
 #include "godhand/sceVu0.h"
 
-extern float sceVu0InnerProduct(void *a0, void *a1);
-
 
 
 

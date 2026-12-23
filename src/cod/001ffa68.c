@@ -19,7 +19,6 @@ typedef struct PathTable {
 #define isupper(c) (D_0045F039[(c)] & _U)
 
 extern char *func_003A57C4(char *d, const char *s);
-extern int func_003A5678(const char *a, const char *b);
 extern char *func_003A9470(char *s, const char *delim);
 
 __attribute__((section(".text.func_001FFA68")))

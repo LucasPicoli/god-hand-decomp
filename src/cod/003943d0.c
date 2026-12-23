@@ -1,5 +1,5 @@
 #include "godhand/regTbl.h"
-extern int func_003A5678(int a0, int a1);
+#include "godhand/newlibStdlib.h"
 
 extern int patch_sym_uses(RegReloc *rel, int count, int idx, int base);
 
@@ -8,7 +8,7 @@ int define_symbol(RegEnt *a0) {
     RegTbl *node;
     RegEnt *elem;
     int cnt;
-    int name;
+    const char *name;
     int val;
     unsigned short id;
 

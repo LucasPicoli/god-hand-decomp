@@ -293,7 +293,7 @@ void func_00111750(void *a0)
         pl00_clearMotionCam(s1, 0, 0);
     } else {
         s1->base.seqFlags |= 0x800;
-        s1->unk674 = 0.05f;
+        s1->clothPush = 0.05f;
     }
 }
 

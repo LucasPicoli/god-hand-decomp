@@ -1,13 +1,13 @@
 /* sn-2.95.3-136: func_0015AF30, build a matrix that turns the z axis onto dir, rolls it by roll
  * and places it at pos. */
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 typedef float Mtx44[4][4];
 typedef float Vec4[4];
 
 extern float D_003C3C40[4][4];
 extern float capVu0Atan2(float y, float x);
 extern void func_0030A650(void *dst, void *src, float rx);
-extern void sceVu0MulMatrix(void *dst, void *a, void *b);
 extern void sceVu0TransposeMatrix(void *dst, void *src);
 
 static inline void setTrans(float (*out)[4], float *pos)

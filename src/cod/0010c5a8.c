@@ -16,7 +16,7 @@ extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cModel_calcNullPart(cModel *self);
 
-/* The player's run step. Every frame hp is kept at 1 or more and unk674 is
+/* The player's run step. Every frame hp is kept at 1 or more and clothPush is
  * 0.04 times the XZ distance to the point at unk630. Step 0 starts the run
  * motion (the 0x6B4 pair, with stepArg set to 1, while D_005CB010 or stepArg
  * is set; the 0x4AC pair, with the partner in sub6A0 on its 0x4B4 pair, while
@@ -42,7 +42,7 @@ void func_0010C5A8(pl00 *self)
 
     /* FPU_SQRT_S: __builtin_sqrtf schedules the sqrt.s differently */
     FPU_SQRT_S(dist, d.x * d.x + d.z * d.z);
-    self->unk674 = dist * 0.04f;
+    self->clothPush = dist * 0.04f;
 
     switch (self->base.step) {
     case 0: {
