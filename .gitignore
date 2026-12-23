@@ -3510,7 +3510,11 @@
 !src/cod/001269e0.c
 !src/cod/001946e0.c
 !src/cod/00103760.c
+!src/cod/001038e0.cc
+!src/cod/00106218.cc
 !src/cod/001067b8.c
+!src/cod/00106bf8.c
+!src/cod/00107360.cc
 !src/cod/0026b9e8.c
 !src/cod/0026bbd0.c
 !src/cod/001fcae8.c
@@ -4587,6 +4591,7 @@
 !src/cod/003b9f60.c
 !src/cod/003bbec0.c
 !include/godhand/newlibMalloc.h
+!include/godhand/newlibMath.h
 !include/godhand/sndStream.h
 !src/cod/0012cae0.c
 !src/cod/00352c78.c

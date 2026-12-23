@@ -1,10 +1,9 @@
-/* include/godhand/cloth.h - the cloth collision spheres.
+/* include/godhand/cloth.h - the cloth: its state, its joints and its collision volumes.
  *
  * A cloth's spheres keep it off the body: a sphere sits between boneA's point
  * (ofsA through boneA's matrix) and boneB's point (ofsB through boneB's), at
- * blend (1.0 is on boneB's point; func_00106218). The player's
- * costumes fill four tables of them (func_00100FB8). Field names are ours;
- * offsets are exact.
+ * blend (1.0 is on boneB's point; penClothAtMake). The player's
+ * costumes fill four tables of them (func_00100FB8). Offsets are exact.
  */
 #ifndef GODHAND_CLOTH_H
 #define GODHAND_CLOTH_H
@@ -13,7 +12,8 @@
 #include "godhand/criStm.h"          /* memset (func_003A52F0) */
 
 typedef struct ClothSphere {
-    unsigned short unk00;               /* 0x00 1: boneA's point only, no blend */
+    unsigned short type;                /* 0x00 1: a cylinder from boneA's point to boneB's, else a
+                                         * sphere at blend between them (0x1063DC) */
     unsigned char boneA;                /* 0x02 */
     unsigned char boneB;                /* 0x03 */
     float blend;                        /* 0x04 */
@@ -45,46 +45,158 @@ extern ClothSphere D_004613A0[12];
         CVEC_INIT_XYZ((s)->ofsB, ux, uy, uz)                    \
     }
 
+/* One collision volume in world space, built each step from a ClothSphere
+ * (penClothAtMake). */
+typedef struct CLOTH_AT_DATA {
+    int type;                           /* 0x00 0: sphere, 1: cylinder */
+    char unk04[0x0C];
+    float m[4][4];                      /* 0x10 cylinder: its frame, y along pos to pos2 */
+    float im[4][4];                     /* 0x50 the inverse of m (0x106748) */
+    cVec pos;                           /* 0x90 centre, or the cylinder's foot */
+    cVec pos2;                          /* 0xA0 the cylinder's other end */
+    float r;                            /* 0xB0 radius */
+    float len;                          /* 0xB4 cylinder: pos to pos2 */
+    char unkB8[0x08];
+} CLOTH_AT_DATA;
+
+typedef char CLOTH_AT_DATA_chk_size[sizeof(CLOTH_AT_DATA) == 0xC0 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_type[(int)&((CLOTH_AT_DATA *)0)->type == 0x00 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_m[(int)&((CLOTH_AT_DATA *)0)->m == 0x10 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_im[(int)&((CLOTH_AT_DATA *)0)->im == 0x50 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_pos[(int)&((CLOTH_AT_DATA *)0)->pos == 0x90 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_pos2[(int)&((CLOTH_AT_DATA *)0)->pos2 == 0xA0 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_r[(int)&((CLOTH_AT_DATA *)0)->r == 0xB0 ? 1 : -1];
+typedef char CLOTH_AT_DATA_chk_len[(int)&((CLOTH_AT_DATA *)0)->len == 0xB4 ? 1 : -1];
+
+/* The volumes of one step: a count, then the records. */
+typedef struct CLOTH_AT_INFO {
+    unsigned int num;                   /* 0x00 */
+    CLOTH_AT_DATA *data;                /* 0x04 */
+} CLOTH_AT_INFO;
+
+typedef char CLOTH_AT_INFO_chk_size[sizeof(CLOTH_AT_INFO) == 0x08 ? 1 : -1];
+typedef char CLOTH_AT_INFO_chk_data[(int)&((CLOTH_AT_INFO *)0)->data == 0x04 ? 1 : -1];
+
 struct cObj;
 
-/* The pendulum record the cloth step moves. Retail's name, from EmClothInit's
- * and EmClothMove's mangled names (0x40FE6E, 0x40FEA1); its layout isn't named
- * here. cObjSimple keeps one at 0x13A0 (pendulumData). */
-typedef struct PEN_INFO PEN_INFO;
+/* One joint's pendulum record. Retail's name, from EmClothInit's and
+ * EmClothMove's mangled names (0x40FE6E, 0x40FEA1). The cloth keeps an array of
+ * them indexed by joint number (0x1039B4); cObjSimple's is at 0x13A0
+ * (pendulumData). */
+typedef struct PEN_INFO {
+    cVec offset;                /* 0x00 to the child joint, or minLen down */
+    cVec normal;                /* 0x10 offset's direction */
+    float lengthL;              /* 0x20 half the distance to the left joint */
+    float lengthR;              /* 0x24 to the right joint */
+    float lengthLu;             /* 0x28 to the upper left joint */
+    float lengthRu;             /* 0x2C to the upper right joint */
+    cVec speed;                 /* 0x30 */
+    cVec pos;                   /* 0x40 the link's end */
+    cVec posOld;                /* 0x50 pos before the step, after the owner's
+                                 * carry is added (0x10449C) */
+    float length;               /* 0x60 offset's length */
+    float unk64[5];             /* 0x64 only cleared, 0x1039CC to 0x1039DC */
+    float floorOfs;             /* 0x78 kept this far above the floor, times scale.y (0x104868) */
+    char unk7C[4];
+    cVec fixPos;                /* 0x80 where a fixed joint stays (0x104930) */
+    unsigned char atCk;         /* 0x90 1: penClothAtCk or penClothAtCkBorder moved it
+                                 * this step (0x105950); the parallel push leaves it */
+    unsigned char flag;         /* 0x91 1: fixed at fixPos (0x104924) */
+    char unk92[0x0E];
+} PEN_INFO;
 
-/* Per-enemy cloth state (0x80 bytes; retail's CLOTH_INFO): the step work
- * func_001038E0 sets up, then the mode, the drift and the angle limit. */
+typedef char PEN_INFO_chk_size[sizeof(PEN_INFO) == 0xA0 ? 1 : -1];
+typedef char PEN_INFO_chk_offset[(int)&((PEN_INFO *)0)->offset == 0x00 ? 1 : -1];
+typedef char PEN_INFO_chk_normal[(int)&((PEN_INFO *)0)->normal == 0x10 ? 1 : -1];
+typedef char PEN_INFO_chk_lengthL[(int)&((PEN_INFO *)0)->lengthL == 0x20 ? 1 : -1];
+typedef char PEN_INFO_chk_lengthR[(int)&((PEN_INFO *)0)->lengthR == 0x24 ? 1 : -1];
+typedef char PEN_INFO_chk_lengthLu[(int)&((PEN_INFO *)0)->lengthLu == 0x28 ? 1 : -1];
+typedef char PEN_INFO_chk_lengthRu[(int)&((PEN_INFO *)0)->lengthRu == 0x2C ? 1 : -1];
+typedef char PEN_INFO_chk_speed[(int)&((PEN_INFO *)0)->speed == 0x30 ? 1 : -1];
+typedef char PEN_INFO_chk_pos[(int)&((PEN_INFO *)0)->pos == 0x40 ? 1 : -1];
+typedef char PEN_INFO_chk_posOld[(int)&((PEN_INFO *)0)->posOld == 0x50 ? 1 : -1];
+typedef char PEN_INFO_chk_length[(int)&((PEN_INFO *)0)->length == 0x60 ? 1 : -1];
+typedef char PEN_INFO_chk_floorOfs[(int)&((PEN_INFO *)0)->floorOfs == 0x78 ? 1 : -1];
+typedef char PEN_INFO_chk_fixPos[(int)&((PEN_INFO *)0)->fixPos == 0x80 ? 1 : -1];
+typedef char PEN_INFO_chk_atCk[(int)&((PEN_INFO *)0)->atCk == 0x90 ? 1 : -1];
+typedef char PEN_INFO_chk_flag[(int)&((PEN_INFO *)0)->flag == 0x91 ? 1 : -1];
+
+/* Per-enemy cloth state (0x80 bytes; retail's CLOTH_INFO). PenClothSet reads 0x00
+ * to 0x1C; the step, func_00104010, reads the rest except unk50 and unk74. */
 typedef struct CLOTH_INFO {
     unsigned int numJoints;     /* 0x00 */
-    unsigned char *joint;       /* 0x04 */
-    unsigned char *unk08;       /* 0x08 */
-    unsigned char *unk0C;       /* 0x0C */
-    unsigned char *unk10;       /* 0x10 */
-    unsigned char *unk14;       /* 0x14 */
+    unsigned char *joint;       /* 0x04 joint numbers; the tables below run beside it, 0xFF none */
+    unsigned char *pLeft;       /* 0x08 the joint to the left, or no table */
+    unsigned char *pRight;      /* 0x0C to the right */
+    unsigned char *pUpLeft;     /* 0x10 upper left */
+    unsigned char *pUpRight;    /* 0x14 upper right */
     unsigned char *parent;      /* 0x18 */
     unsigned char *child;       /* 0x1C */
-    void *unk20;                /* 0x20 */
-    void *unk24;                /* 0x24 */
-    float *unk28;               /* 0x28 */
-    float *unk2C;               /* 0x2C */
-    float *unk30;               /* 0x30 */
+    float *pGravity;            /* 0x20 per joint, instead of gravity (0x1044C8) */
+    float *pRate;               /* 0x24 per joint, instead of rate (0x105EA0) */
+    float *pMax;                /* 0x28 per joint, the angle it may make with its parent's
+                                 * link, or with normal when it has no parent, before it is
+                                 * eased back (0x104DC4, 0x104E14) */
+    float *pWindSin;            /* 0x2C per joint, added to windSin */
+    float *pWindRate;           /* 0x30 per joint, scales the wind */
     ClothSphere *spheres;       /* 0x34 */
-    int unk38;                  /* 0x38 sphere count */
-    float unk3C;                /* 0x3C */
-    float unk40;                /* 0x40 */
-    int unk44;                  /* 0x44 */
-    float unk48;                /* 0x48 */
-    float unk4C;                /* 0x4C */
+    int atNum;                  /* 0x38 sphere count */
+    float gravity;              /* 0x3C taken off speed.y each step */
+    float rate;                 /* 0x40 the speed kept from one step to the next
+                                 * (0x105EBC), times 0.3 when atCk is set (0x105EC0) */
+    int bundleNum;              /* 0x44 times the lengths are corrected each step (0x105A7C) */
+    float windSin;              /* 0x48 the wind's phase, radians */
+    float stretchy;             /* 0x4C share of a length error corrected at once (0x105374) */
     float unk50;                /* 0x50 */
-    void *unk54;                /* 0x54 */
+    struct cOmBase **pPtbl;     /* 0x54 parts by joint number, instead of the children of
+                                 * the object being stepped (0x1049F8) */
     struct cObj *owner;         /* 0x58 */
-    int unk5C;                  /* 0x5C EMLINK_MODE_* flags */
+    int flag;                   /* 0x5C EMLINK_MODE_* flags */
     cVec drift;                 /* 0x60 sideways push, turned with the enemy */
-    float unk70;                /* 0x70 angle limit (1.0471976f = pi/3) */
+    float unk70;                /* 0x70 with flag 0x400, windSin steps by up to this (0x104250) */
     char unk74[0x0C];           /* 0x74 */
 } CLOTH_INFO;
 
 typedef char CLOTH_INFO_chk_size[sizeof(CLOTH_INFO) == 0x80 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pLeft[(int)&((CLOTH_INFO *)0)->pLeft == 0x08 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pRight[(int)&((CLOTH_INFO *)0)->pRight == 0x0C ? 1 : -1];
+typedef char CLOTH_INFO_chk_pUpLeft[(int)&((CLOTH_INFO *)0)->pUpLeft == 0x10 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pUpRight[(int)&((CLOTH_INFO *)0)->pUpRight == 0x14 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pGravity[(int)&((CLOTH_INFO *)0)->pGravity == 0x20 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pRate[(int)&((CLOTH_INFO *)0)->pRate == 0x24 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pMax[(int)&((CLOTH_INFO *)0)->pMax == 0x28 ? 1 : -1];
+typedef char CLOTH_INFO_chk_pWindSin[(int)&((CLOTH_INFO *)0)->pWindSin == 0x2C ? 1 : -1];
+typedef char CLOTH_INFO_chk_pWindRate[(int)&((CLOTH_INFO *)0)->pWindRate == 0x30 ? 1 : -1];
+typedef char CLOTH_INFO_chk_atNum[(int)&((CLOTH_INFO *)0)->atNum == 0x38 ? 1 : -1];
+typedef char CLOTH_INFO_chk_gravity[(int)&((CLOTH_INFO *)0)->gravity == 0x3C ? 1 : -1];
+typedef char CLOTH_INFO_chk_rate[(int)&((CLOTH_INFO *)0)->rate == 0x40 ? 1 : -1];
+typedef char CLOTH_INFO_chk_bundleNum[(int)&((CLOTH_INFO *)0)->bundleNum == 0x44 ? 1 : -1];
+typedef char CLOTH_INFO_chk_windSin[(int)&((CLOTH_INFO *)0)->windSin == 0x48 ? 1 : -1];
+typedef char CLOTH_INFO_chk_stretchy[(int)&((CLOTH_INFO *)0)->stretchy == 0x4C ? 1 : -1];
+typedef char CLOTH_INFO_chk_pPtbl[(int)&((CLOTH_INFO *)0)->pPtbl == 0x54 ? 1 : -1];
+typedef char CLOTH_INFO_chk_flag[(int)&((CLOTH_INFO *)0)->flag == 0x5C ? 1 : -1];
+
+/* Set up pen from self's parts: links without a child or parent are minLen long, and floorOfs is
+ * kept in each record (001038e0.cc). */
+void PenClothSet(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen,
+                 float floorOfs);
+/* The volumes penClothAtMake builds: the count and data pointer, then the records from 0x461608. */
+extern CLOTH_AT_INFO D_00461600;
+/* Build the n spheres at sph in world space from owner's parts, in D_00461600; 0 for a null sph,
+ * a count of 0 or a null owner (00106218.cc). */
+CLOTH_AT_INFO *penClothAtMake(struct cObj *owner, ClothSphere *sph, unsigned int n);
+/* Push pos out of every sphere in list that it is inside: when the turn is between 0.01 and
+ * pi - 0.01, put it at the same distance from center, turned by that angle from the line to the
+ * sphere's centre; else put it on the line from center through the sphere's centre, radius + 1
+ * past the sphere's centre. Returns 1 if pos moved, 0 if not or when there is no list
+ * (001067b8.c). It doesn't check the type: a cylinder counts as a sphere at pos. */
+int penClothAtCk(cVec *pos, cVec *center, CLOTH_AT_INFO *list);
+/* Push pos out of the spheres in at that it or the line from up goes through. It keeps its distance
+ * from up, except when the turn that would do that is out of range (0x107128): then it goes just
+ * past the sphere. 1 if it moved (00106bf8.c). */
+int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
+/* Push the segment from up to pos out of every volume in at, both ends alike (00107360.cc). */
+void penClothAtCkParallel(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
 
 /* Retail types emNo as eObjId (EmClothInit__F6eObjIdP4cObjP8PEN_INFOP10CLOTH_INFO);
  * main has no eObjId, so it is an int here. */

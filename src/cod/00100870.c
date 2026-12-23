@@ -4,6 +4,9 @@
 #include "godhand/globals.h"
 #include "godhand/cEmLinked.h"
 
+/* Fills the CLOTH_INFO at 0x2050 and sets up the PEN_INFO records at 0x4D0. The casts on the
+ * PenClothSet call are there because p is char *, read by raw offset; the actor starts with
+ * cObj's fields. */
 #define BODY(k, a2054, a2058, a205C, a2068, a206C, a2078, a207C, a2080, a2084, f2090, f209C) \
     *(int *)(p + 0x2050) = (k);                                             \
     *(char **)(p + 0x2054) = (a2054);                                       \
@@ -40,7 +43,7 @@
         dst[2] = *(float *)&v[2];                                  \
     }                                                                       \
     *(float *)(p + 0x20C0) = 1.0471976f;                                    \
-    func_001038E0(p, p + 0x2050, p + 0x4D0, 0.1f, 0.0f);
+    PenClothSet((cObj *)p, (CLOTH_INFO *)(p + 0x2050), (PEN_INFO *)(p + 0x4D0), 0.1f, 0.0f);
 
 __attribute__((section(".text.func_00100870")))
 void func_00100870(char *p)
