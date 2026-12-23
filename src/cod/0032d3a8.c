@@ -24,7 +24,7 @@ extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(void *);
 extern void M2VERR_SetCode(int, unsigned int);
 extern void func_00368E80(void *a);
 extern void mpslib_InitPack(void *a);
-extern void func_00369130(void *a);
+extern void mpslib_InitSys(void *a);
 extern void mpslib_InitPket(void *a);
 extern void sfhdr_ScanChunks(void);
 extern void SfdTrack_getObj(char *a0, int a1, int *a2);
@@ -197,7 +197,7 @@ int sfmpv_CheckViBufSiz(void *a0) {
     s0 = a0;
     s2 = *(int *)((char *)s0 + 0x1FC8);
     s1 = SFBUF_GetRingBufSiz(s0, s2);
-    v0 = func_0034CAD0(s0, s2);
+    v0 = SFBUF_RingGetDataSiz(s0, s2);
     v1 = *(int *)((char *)s0 + 0x28);
     s1 -= v0;
     if (s1 < v1) {
@@ -347,10 +347,10 @@ void *mpslib_InitHn(void *a0) {
     func_00368E80((char *)s0 + 4);
     *(int *)((char *)s0 + 0x10) = s1;
     mpslib_InitPack((char *)s0 + 0x18);
-    func_00369130((char *)s0 + 0x28);
-    func_00369130((char *)s0 + 0x48);
-    func_00369130((char *)s0 + 0x68);
-    func_00369130((char *)s0 + 0x88);
+    mpslib_InitSys((char *)s0 + 0x28);
+    mpslib_InitSys((char *)s0 + 0x48);
+    mpslib_InitSys((char *)s0 + 0x68);
+    mpslib_InitSys((char *)s0 + 0x88);
     mpslib_InitPket((char *)s0 + 0xA8);
     *(int *)((char *)s0 + 0xD0) = 0;
     *(int *)((char *)s0 + 0xD4) = (int)sfhdr_ScanChunks;

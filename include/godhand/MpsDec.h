@@ -2,8 +2,8 @@
  * libmps (MPS).
  *
  * mpsdec_DecOneHd looks at the start code under the read pointer and hands
- * the header to its parser: func_003670E8 (pack header), mpsdec_DecSysHd
- * (system header) or func_00367DC0 (packet header). Each parser writes its
+ * the header to its parser: mpsdec_DecPackHd (pack header), mpsdec_DecSysHd
+ * (system header) or mpsdec_DecPketHd (packet header). Each parser writes its
  * own block of the decoder record.
  *
  * Field names are ours; offsets are exact.
@@ -17,7 +17,7 @@
 #define MPS_DELIM_PES     0x40000   /* 00 00 01 BC..FF */
 #define MPS_DELIM_END     0x80000   /* 00 00 01 B9 */
 
-/* pack_header (func_003670E8). */
+/* pack_header (mpsdec_DecPackHd). */
 typedef struct MpsPackHd {
     long scr;                           /* 0x00 system_clock_reference */
     int isMpeg1;                        /* 0x08 1 when the two bits after the start code are 00 */
@@ -58,7 +58,7 @@ typedef struct MpsSysHdCbInfo {
     MpsSysBufEnt ent[48];
 } MpsSysHdCbInfo;
 
-/* PES packet header (func_00367DC0). */
+/* PES packet header (mpsdec_DecPketHd). */
 typedef struct MpsPktHd {
     long pts;                           /* 0x00 -1 when absent */
     long dts;                           /* 0x08 -1 when absent */
@@ -88,8 +88,8 @@ typedef struct MpsDec {
 
 extern int MPS_CheckDelim(const unsigned char *p);
 extern int mpsdec_DecOneHd(MpsDec *d, unsigned char *p, int unused, int *len, int *kind);
-extern void func_003670E8(MpsDec *obj, unsigned char *buf, int *outLen);
+extern void mpsdec_DecPackHd(MpsDec *obj, unsigned char *buf, int *outLen);
 extern void mpsdec_DecSysHd(MpsDec *obj, unsigned char *buf, int *outLen);
-extern void func_00367DC0(MpsDec *obj, unsigned char *buf, int *outHdrLen, int lenBytes);
+extern void mpsdec_DecPketHd(MpsDec *obj, unsigned char *buf, int *outHdrLen, int lenBytes);
 
 #endif /* GODHAND_MPSDEC_H */

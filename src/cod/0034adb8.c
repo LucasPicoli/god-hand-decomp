@@ -30,7 +30,7 @@ extern void Obj35C0_CopyPair_148_C4E0(void *tm, long long *p);
 extern void Obj35C0_CopyPair_158_C4F8(void *tm, long long *p);
 extern void Obj35C0_CopyPair_168_C510(void *tm, long long *p);
 extern void Obj35C0_SetField10_IfPositive_C528(void *tm, int v);
-extern void func_00360950(int v);
+extern void UTY_InitTmr(int v);
 extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 
 __attribute__((section(".text.func_0034ADB8")))
@@ -69,6 +69,6 @@ int func_0034ADB8(char *hn, StmReq *req)
     Obj35C0_CopyPair_158_C4F8(hn + 0x1020, t[2]);
     Obj35C0_CopyPair_168_C510(hn + 0x1020, t[3]);
     Obj35C0_SetField10_IfPositive_C528(hn + 0x1020, GetArrayElemA0C_35A1C8(hn, 0x3E));
-    func_00360950(GetArrayElemA0C_35A1C8(hn, 0x3D));
+    UTY_InitTmr(GetArrayElemA0C_35A1C8(hn, 0x3D));
     return 0;
 }

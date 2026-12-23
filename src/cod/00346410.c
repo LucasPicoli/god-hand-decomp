@@ -52,11 +52,11 @@ void MWSFSVM_EntryIdVfunc(int a0, int a1, int a2, int a3) {
 /* MATCH via cygnus-2.96. */
 
 
-__attribute__((section(".text.func_0034D2D8")))
-void func_0034D2D8(SftimHn *hn) {
+__attribute__((section(".text.sfhds_SetHdrSeek")))
+void sfhds_SetHdrSeek(SftimHn *hn) {
     SfdHdInf *p = (SfdHdInf *)sfhds_GetHd(hn);
     if (p != 0) {
-        func_0034D318(p, &hn->hdr);
+        sfhds_CopyFhd(p, &hn->hdr);
     }
 }
 

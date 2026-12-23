@@ -397,7 +397,7 @@ int MPV_GetCond(MpvHandle *hn, int id, int *val) {
         base = D_00766CE8;
     } else {
         if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn) != 0) {
-            return func_00369F20(0, 0xFF030210);
+            return MPVERR_SetCode(0, 0xFF030210);
         }
         base = hn->cond;
     }

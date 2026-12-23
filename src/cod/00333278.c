@@ -19,8 +19,8 @@ void sfmpv_SetMvInf(SfdMvInf *mv, int bitRate, MpvPicAtr *pic, int vbv) {
 }
 
 struct S_35BB60 { long f0; long f8; long f10; int f18; };
-__attribute__((section(".text.func_0035BB60")))
-void func_0035BB60(struct S_35BB60 *a0, long a1) {
+__attribute__((section(".text.SFTMR_AddTsum")))
+void SFTMR_AddTsum(struct S_35BB60 *a0, long a1) {
     a0->f0 += a1;
     a0->f8 = (a1 < a0->f8) ? a1 : a0->f8;
     a0->f10 = (a0->f10 < a1) ? a1 : a0->f10;

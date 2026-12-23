@@ -2,7 +2,7 @@
 
 extern long long func_0035BA58(void);
 extern void func_00357468(void *a0);
-extern void func_0035BB60(void *a0, long long a1);
+extern void SFTMR_AddTsum(void *a0, long long a1);
 
 /* matched TU. */
 
@@ -36,5 +36,5 @@ void sfply_ExecOne(void *a0) {
     case 6: state = func_00357980(s1); break;
     }
     *(int *)(s1 + 0x48) = state;
-    func_0035BB60(s1 + 0x3760, func_0035BA58() - t2);
+    SFTMR_AddTsum(s1 + 0x3760, func_0035BA58() - t2);
 }

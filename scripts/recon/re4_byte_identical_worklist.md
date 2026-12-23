@@ -8,7 +8,7 @@ they are shared engine/runtime code. Regenerate the source list with
 Match approach: write C, compile with the project flags, compare .text bytes.
 ~30%% match first-try (clean compute-and-return); the rest need register/
 schedule tweaks (permuter) or canonical library source. Matched so far:
-ADXB_SetAc3DecSmpl, ADXF_CALC_BYTE2SCT, SFTIM_InitTcode, func_00369130, sfmpv_InitComplementPts, mpslib_InitPket, sfxalp_InitHn, sfmps_InitInf, sftrn_InitTrData, func_003B67E8, kputchar, func_003B2B90, func_003217F0, dvci_getnumtr_lower, htci_getnumtr_lower, sfadxt_GetFreeChunk, SFTIM_GetNextItime, func_003A93A8, decode_uleb128, func_002B9DB8, func_002BA3F0.
+ADXB_SetAc3DecSmpl, ADXF_CALC_BYTE2SCT, SFTIM_InitTcode, mpslib_InitSys, sfmpv_InitComplementPts, mpslib_InitPket, sfxalp_InitHn, sfmps_InitInf, sftrn_InitTrData, func_003B67E8, kputchar, func_003B2B90, func_003217F0, dvci_getnumtr_lower, htci_getnumtr_lower, sfadxt_GetFreeChunk, SFTIM_GetNextItime, func_003A93A8, decode_uleb128, func_002B9DB8, func_002BA3F0.
 
 NEWLIB COMPILER (ee-2.9-991111): the 0x003Bxxxx library region is newlib code,
 NOT cygnus. Functions there that look 1 insn short under the default compiler
@@ -17,7 +17,7 @@ carved with `{"path":..., "compiler":"ee-2.9-991111"}` in compile_units. Matched
 func_003B67E8 (byte memcpy) and kputchar (EE I/O poll) this way. Try this
 compiler FIRST for any 0x3Bxxxx near-miss.
 
-Store-order trick (SFTIM_InitTcode/func_00369130): when retail stores struct
+Store-order trick (SFTIM_InitTcode/mpslib_InitSys): when retail stores struct
 fields in an unusual order with one field in the jr delay slot, the ee-gcc
 scheduler ROTATES the trailing source store to the front. Write the field that
 must land FIRST as the LAST store in source and the rest match byte-for-byte —
@@ -125,7 +125,7 @@ ATTEMPTED, RESISTANT (2026-06-21 — logic understood, exact match not yet found
 - func_003B6468 (word memcpy): opens with a DEAD `lw v0,0x1C(v1)` off an
   uninitialised v1 — can't reproduce without knowing what emits it.
 - kFindAddress (word find/memchr): convoluted movz control flow.
-- func_0035BB60 (min/max/sum/count accumulator): diff=2, a daddu/movn scheduler
+- SFTMR_AddTsum (min/max/sum/count accumulator): diff=2, a daddu/movn scheduler
   tie; func_00368EE0 (cond vcall): retail emits a redundant move all compilers
   drop. Both genuine near-misses.
 Large libgcc/libm still untouched: __divdi3 (0x3A region), 0x3A54D8 (104),

@@ -8,8 +8,8 @@ extern int M2vDec_init(int, char *);
 extern int func_0034DD70(int, int);
 extern void *func_003A52F0(void *, int, int);
 
-__attribute__((section(".text.func_003505F8")))
-int func_003505F8(void)
+__attribute__((section(".text.SFMPV_Init")))
+int SFMPV_Init(void)
 {
     int r;
 

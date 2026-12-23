@@ -11,7 +11,7 @@ extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 __attribute__((section(".text.func_003492A0")))
 int func_003492A0(int a0) {
     int r = 0;
-    if (func_003492E8(a0) != 1) {
+    if (MWSFSVR_GetDecSvrFromIprm(a0) != 1) {
         r = Forward349480_349468(a0);
     }
     return r;

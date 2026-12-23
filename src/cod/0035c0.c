@@ -248,7 +248,7 @@ void SftrnHn_init(SftrnHn *hn)
     hn->unk08 = 0;
     hn->one0C = 1;
     hn->cnt10 = 10;
-    func_0035C480((char *)hn);
+    sftst_ResetHist((char *)hn);
     hn->pos108 = 0;
     hn->unk110 = 1;
     hn->unk118 = 0;
@@ -281,8 +281,8 @@ void SftrnHn_init(SftrnHn *hn)
 }
 extern void func_003A52F0(void *a0, int a1, int a2);
 
-__attribute__((section(".text.func_0035C480")))
-void func_0035C480(char *a0) {
+__attribute__((section(".text.sftst_ResetHist")))
+void sftst_ResetHist(char *a0) {
     func_003A52F0(a0 + 0x18, 0, 0xF0);
     *(int *)(a0 + 0x14) = 0;
     *(int *)(a0 + 0x19C) += 1;

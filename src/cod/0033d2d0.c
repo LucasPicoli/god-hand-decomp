@@ -24,7 +24,7 @@ extern void func_0035FE20(int a0, int a1, int a2);
 __attribute__((section(".text.CFTPS2_InitMaxAlpha")))
 int CFTPS2_InitMaxAlpha(void) {
     *GetD003EEA90_360D18() = 0;
-    return func_00360D28(0x80);
+    return CFT_SetMaxAlpha(0x80);
 }
 
 /* ADXB_EvokeExpandMono -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).

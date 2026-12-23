@@ -12,7 +12,7 @@ extern void func_0036BF50(void);
 extern void mpvlib_InitWork(int a0, int a1);
 extern void func_00369E60();
 extern void func_0036A378(void);
-extern void func_0036BF60(int a0);
+extern void mpvlib_InitClip(int a0);
 extern void mpvlib_InitObjTbl(void);
 extern void func_0036C0A8(void);
 extern void MPVM2V_Init(void);
@@ -78,7 +78,7 @@ int M2vDec_init(int a0, int a1)
     work = D_00766D38;
     func_00369E60();
     func_0036A378();
-    func_0036BF60((int)work + 0x17E0);
+    mpvlib_InitClip((int)work + 0x17E0);
     mpvlib_InitObjTbl();
     func_0036C0A8();
     MPVM2V_Init();

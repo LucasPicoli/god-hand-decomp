@@ -202,7 +202,7 @@ typedef struct MovieSetup {
 
 
 
-extern void func_003452D8(MovieSetup *setup);
+extern void mwPlyInitSfdFx(MovieSetup *setup);
 
 
 
@@ -226,7 +226,7 @@ void MoviePool_init(cMovie *self) {
     setup.a = 1;
     setup.b = 1;
     setup.c = 0;
-    func_003452D8(&setup);
+    mwPlyInitSfdFx(&setup);
     mwPlySetTimerCh(-1);
     mwPlySetMallocFn((void *)func_002B48A0, (void *)func_002B48C8, 0);
     node = self->track;

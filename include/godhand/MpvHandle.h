@@ -106,7 +106,7 @@ extern MpvHandle *D_00766D44;
 
 /* Handle checks and errors. */
 extern int Obj0000_Set_D_00766D44_Check_Field_188_NE_2(MpvHandle *hn);    /* CRI CheckHn */
-extern int func_00369F20(MpvHandle *hn, int code);                         /* CRI ERR_SetCode */
+extern int MPVERR_SetCode(MpvHandle *hn, int code);
 extern int func_00369F70(MpvErr *err, int code);
 extern void func_00369E80(MpvErr *err);
 extern void Obj0000_Get_Field_3B4_Via_func_0036CD98(MpvHandle *hn, int id, int val);

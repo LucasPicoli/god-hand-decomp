@@ -119,7 +119,7 @@ int sfdmpv_DecodePicture(void *obj, void *a1, SfdOutBuf *out, SftimHn *hn)
     else
         sceMpegGetPictureRAW8((char *)w + SFD_MPEG_OFS, out->addr, nmb);
     ctl->pending = 0;
-    func_00355E88(SFD_VIDCTL_VIBUF(ctl));
+    viBufStopDMA(SFD_VIDCTL_VIBUF(ctl));
     sfmpvp_ConsumePsc((char *)hn);
     if (ctl->busy != 0)
         return SFD_ERR_BUSY;

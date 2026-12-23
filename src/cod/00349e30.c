@@ -1,17 +1,17 @@
 /* cygnus-2.96 matched TU. */
 
-extern void func_00349E48(void);
+extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
-extern void func_0034E1F0(void);
+extern void sfmps_ExecServerSub(void);
 extern void func_0034DD70(void);
 extern void MPS_Destroy(void);
-extern void func_00350718(void);
+extern void sfmpv_ExecServerSub(void);
 extern void MPV_Destroy(void);
 extern void SFTIM_VbIn(void);
 extern void SFTIM_GetTime(void);
 extern void SUD_Init(void);
 extern void SUD_Finish(void);
-extern void func_0035FEA8(void);
+extern void sfxzmv_InitLibWork(void);
 extern void sfxzmv_MakeOrgZ32TblByDirect(void);
 extern void func_00368E80(void);
 extern void func_0036CCF0(void);
@@ -27,13 +27,13 @@ extern void SFD_SetOutVol(int a0, int a1);
 extern void func_0033F130(void *a0);
 
 __attribute__((section(".text.func_00349E30")))
-void func_00349E30(void) { func_00349E48(); }
+void func_00349E30(void) { sfadxt_ExecServerSub(); }
 
 __attribute__((section(".text.func_0034BA68")))
 void func_0034BA68(void) { sfbuf_InitSjUuid(); }
 
 __attribute__((section(".text.func_0034E1D8")))
-void func_0034E1D8(void) { func_0034E1F0(); }
+void func_0034E1D8(void) { sfmps_ExecServerSub(); }
 
 __attribute__((section(".text.func_0034FE78")))
 void func_0034FE78(void) { func_0034DD70(); }
@@ -42,7 +42,7 @@ __attribute__((section(".text.Tramp_MPS_Destroy_34FEE0")))
 void Tramp_MPS_Destroy_34FEE0(void) { MPS_Destroy(); }
 
 __attribute__((section(".text.func_00350700")))
-void func_00350700(void) { func_00350718(); }
+void func_00350700(void) { sfmpv_ExecServerSub(); }
 
 __attribute__((section(".text.func_00354D68")))
 void func_00354D68(void) { MPV_Destroy(); }
@@ -60,7 +60,7 @@ __attribute__((section(".text.func_0035FE78")))
 void func_0035FE78(void) { SUD_Finish(); }
 
 __attribute__((section(".text.SFXZ_Init")))
-void SFXZ_Init(void) { func_0035FEA8(); }
+void SFXZ_Init(void) { sfxzmv_InitLibWork(); }
 
 __attribute__((section(".text.func_00360280")))
 void func_00360280(void) { sfxzmv_MakeOrgZ32TblByDirect(); }

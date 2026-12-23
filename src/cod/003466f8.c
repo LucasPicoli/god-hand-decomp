@@ -41,7 +41,7 @@ int MWSFSVR_MainThrdProc(int a0) {
     int r;
     int c;
     mwPlyExecInfiniteLoopServer(a0);
-    c = func_003492E8();
+    c = MWSFSVR_GetDecSvrFromIprm();
     r = 0;
     if (c == 1) {
         r = Forward349480_349468(a0);

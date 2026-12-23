@@ -78,7 +78,7 @@ extern void mwsfcre_CalcFrmRes(MwsfdCrePrm *prm, int *w, int *h, int *dw, int *d
 extern void SFD_SetMpvParaTbl(SfdMpvPara *mpv, int *rfb, void **tab);
 extern void SFD_SetAdxtPara(SfdAdxtPara *adxt);
 extern void Obj0000_Set_D_003EE2F4_356348(int v);
-extern void *func_00358228(SfdCrePrm *prm, int a1);
+extern void *SFD_Create(SfdCrePrm *prm, int a1);
 extern int func_0034DE20(void *sfd, void (*cb)(int, int), MwsfdHn *hn);
 extern void func_00345848(int obj, int err);
 extern void *MWSKG_Create(void *buf, int size);
@@ -222,7 +222,7 @@ void *func_00343340(MwsfdHn *hn, MwsfdCrePrm *prm)
     }
 
     Obj0000_Set_D_003EE2F4_356348(1);
-    sfd = func_00358228(&sfdPrm, 0);
+    sfd = SFD_Create(&sfdPrm, 0);
     if (sfd == 0) {
         MWSFLIB_SetErrCode(-0x131);
         MWSFSVM_Error(D_00457270);

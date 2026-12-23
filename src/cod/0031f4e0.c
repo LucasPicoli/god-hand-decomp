@@ -17,7 +17,7 @@ extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
 extern long long func_00334310(void);
 extern void ADXT_Stop(int a);
-extern void func_00355E88(int a);
+extern void viBufStopDMA(int a);
 extern void (*D_003D1418)(void);
 extern void (*D_003D141C)(void);
 extern void (*D_003D1424)(void);
@@ -73,8 +73,8 @@ int func_00345828(void) {
     return 0;
 }
 
-__attribute__((section(".text.func_003492E8")))
-int func_003492E8(int a0) {
+__attribute__((section(".text.MWSFSVR_GetDecSvrFromIprm")))
+int MWSFSVR_GetDecSvrFromIprm(int a0) {
     int *p = GetD003EC7E0_3452B0(a0);
     return *(int *)((char *)p + 0x10);
 }
@@ -97,8 +97,8 @@ int func_0034B270(void) {
     return 0;
 }
 
-__attribute__((section(".text.func_0034B2A8")))
-int func_0034B2A8(int a0) {
+__attribute__((section(".text.SFADXT_Start")))
+int SFADXT_Start(int a0) {
     sfadxt_WaitStart(a0, 0);
     return 0;
 }
@@ -149,7 +149,7 @@ int SFADXT_Stop(char *a0) {
 
 __attribute__((section(".text.func_00356790")))
 int func_00356790(int a0, int a1, char *a2) {
-    func_00355E88(*(int *)(a2 + 0x1FC0) + 0x1198);
+    viBufStopDMA(*(int *)(a2 + 0x1FC0) + 0x1198);
     return 1;
 }
 
@@ -212,15 +212,15 @@ int sfadxt_IsPrepEnd(char *a0) {
     return GuardedCall_00329FD0_329F98(*p) == 3;
 }
 
-__attribute__((section(".text.func_0034CAD0")))
-int func_0034CAD0(int a0, int a1) {
+__attribute__((section(".text.SFBUF_RingGetDataSiz")))
+int SFBUF_RingGetDataSiz(int a0, int a1) {
     int buf[8];
     SFBUF_RingGetRead(a0, a1, buf);
     return buf[1] + buf[3];
 }
 
-__attribute__((section(".text.func_00360D28")))
-void func_00360D28(int a0) {
+__attribute__((section(".text.CFT_SetMaxAlpha")))
+void CFT_SetMaxAlpha(int a0) {
     int *p = GetD003EEA90_360D18();
     *p = a0;
 }

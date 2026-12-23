@@ -53,7 +53,7 @@ int SFPTS_WritePtsQue(char *base, int idx, long long *pval, int *out) {
     if (*pval < 0) return 0;
     entry = (int *)(base + idx * 116 + 0x1348);
     if (*entry == 0) return 0;
-    if (func_00359480(entry, pval, out) == -1) {
+    if (sfpts_WritePtsQueSub(entry, pval, out) == -1) {
         return func_0034DD70(base, 0xFF000421);
     }
     return 0;
