@@ -1,7 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float sqrtf(float x);
-
 /* sn-2.95.3-136 matched TU. */
 
 

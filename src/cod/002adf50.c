@@ -3,7 +3,6 @@
 extern float capVu0LengthSq(void *a0);
 extern float Tramp_001F7DF8_00101E28(void *a0);
 extern int func_001377E8(void *a0, void *a1, void *a2, float a3, void *a4);
-extern float sqrtf(float x);
 
 /* sn-2.95.3-136 matched TU. */
 
