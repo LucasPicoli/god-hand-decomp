@@ -7,7 +7,6 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
-extern void SetMotionStep(void *a0, float f12);
 extern int moveMotion(void *a0);
 extern void VecRotVec(float *out, float *in, float *rot, int order);
 extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *take);

@@ -8,10 +8,10 @@
 #include "godhand/cModel.h"
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
+#include "godhand/motion.h"
 
 #define DEG_TO_RAD        0.017453292f
 
-extern void SetMotionStep(void *a0, float f12);
 extern void func_00281B40(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00283070(char *self);

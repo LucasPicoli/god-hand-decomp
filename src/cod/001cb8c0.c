@@ -7,7 +7,6 @@
  * and the moveMotion-done reset re-arms 0x2F5=1.  sn-2.95.3-136. */
 extern int moveMotion(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern float SetMotionStep(void *a0, float f);
 extern int D_005864F0;
 /* Phase machine on the step byte, 2 case labels. Calls cEmManage_GetSpeedRate, SetMotionStep,
  * func_002A8578, SetEffect, moveMotion. */

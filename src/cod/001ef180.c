@@ -4,9 +4,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/cCamManager.h"
+#include "godhand/cCamera.h"
 
 
-extern int cSnd_SeCall(void *a0, int a1, short a2, int a3, int a4, int a5);
 extern void CustomIDOwner_setShown(char *a0, int a1);
 extern void DigitDisplay_setNumber(char *a0, int a1, int a2);
 extern void CustomIDOwner_setPanelState(char *a0, int a1);
@@ -17,7 +18,6 @@ extern void NoOp_1F0490(char *a0);
 extern void func_001F28F0(char *a0);
 extern void func_001F2990(char *a0);
 extern char D_00747470[];
-extern int D_005CAFF0;
 extern int D_00747A24[];
 extern long D_00747640;
 extern char *D_003C2F84;
@@ -34,7 +34,7 @@ void ColiseumBattle_StepResult(ColiseumBattle *self)
 
     switch (self->state) {
     case 0:
-        cSnd_SeCall(&D_005FEE00, 0, 0x35, D_005CAFF0 + 0x210, 0, 0);
+        cSnd_SeCall(&D_005FEE00, 0, 0x35, &D_005CAFF0->eye.x, 0, 0);
         CustomIDOwner_setShown(self->ui, 1);
         self->timer = 0x3C;
         self->state = self->state + 1;

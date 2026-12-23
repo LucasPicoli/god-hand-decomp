@@ -2,8 +2,6 @@
 #include "include_asm.h"
 #include "godhand/motion.h"
 
-extern float SetMotionStep(void *a0, float f);
-
 __attribute__((section(".text.cOm71_SetMotionWait")))
 void cOm71_SetMotionWait(void *a0) {
     int base = *(int *)((char *)a0 + 0x304);

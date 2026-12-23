@@ -27,7 +27,6 @@ extern void func_00129630(void *a0);
 extern void func_0010A438(void *a0);
 extern void func_0012BC00(void *a0, int a1, int a2);
 extern char D_005864F0[];
-extern void cSnd_SeStop(void *a0, int a1);
 extern int D_00747A0C;
 
 __attribute__((section(".text.func_0011B900")))

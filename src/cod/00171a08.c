@@ -16,7 +16,6 @@ extern int func_001717C0(cOmBase *self, void *target, cVec *pos);
 extern void *InitFields_1B6E90(void *self);
 extern int D_00429B88;
 extern void KillEffect(void *obj, int a, int b);
-extern void cSnd_SeStop(void *snd, int handle);
 extern void SetField214PtrThenInit_1B6F38(void *obj, int flag);
 
 /* Run one step of the disc queue: start the next job, poll the running one, or idle, by the state at +0x1108. */

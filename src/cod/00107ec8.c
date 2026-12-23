@@ -2,7 +2,6 @@
 
 extern int D_0041D220[];
 extern void cPlBase__dtor(void *a0, int flags);
-extern float SetMotionStep(void *a0, float f);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"

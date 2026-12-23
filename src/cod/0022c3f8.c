@@ -13,7 +13,6 @@ extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern char *Getplayer(void);
-extern float SetMotionStep(void *a0, float f12);
 extern void Obj293_OrByte_5A3(void *a0, int a1);
 extern void Obj293_OrByte_5A4(void *a0, int a1);
 extern void Obj293_OrByte_5A5_1(void *a0);

@@ -6,7 +6,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void SetMotionStep(void *a0, float f);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int moveMotion(void *a0);
 extern int D_005864F0;

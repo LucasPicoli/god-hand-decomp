@@ -11,7 +11,6 @@ extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
-extern float SetMotionStep(void *a0, float f12);
 
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"

@@ -4,9 +4,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/motion.h"
 
 extern float cEmManage_GetSpeedRate(void *mgr);
-extern void SetMotionStep(void *self, float step);
 extern cOmBase *Getplayer(void);
 extern void func_0027E228(void *self);
 extern void cModel_ScrollTexture(void *self, float f);

@@ -13,7 +13,6 @@ extern void func_00124EC0(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void func_0012CC70(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern void SetMotionStep(void *a0, float f12);
 extern void func_00126770(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void FreeFieldObject_1267F8(void *a0);

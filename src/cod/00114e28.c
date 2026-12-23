@@ -30,7 +30,6 @@ extern void func_00126770(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_0012A8D8(void *a0);
 extern void cIDBase_resetAnim();
-extern void SetMotionStep(void *a0, float f12);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

@@ -4,7 +4,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float cEmManage_GetSpeedRate(void *a0);
-extern float SetMotionStep(void *a0, float f);
 extern int moveMotion(void *a0);
 extern int D_005864F0;
 

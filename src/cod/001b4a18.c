@@ -24,7 +24,6 @@ typedef struct cOmPathBlade {
     short timer;                        /* 0x960 */
 } cOmPathBlade;
 
-extern void cSnd_SeStop(cSnd *self, int handle);
 extern void func_001B4F48(char *p);
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void CopyVec3ToField30_147C40(float *a0, float *a1);

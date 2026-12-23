@@ -6,7 +6,6 @@
 #include "godhand/vu0.h"
 
 extern void cOmDoor_setObjCollision(void *self);
-extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 extern void CustomIDWork_SetOffsetPosY(void *work, int y);
 extern void CustomIDWork_SetMoveOffsetPosY(void *work, int from, int to, int frames);
 extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
