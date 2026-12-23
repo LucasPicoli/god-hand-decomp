@@ -30,7 +30,20 @@ extern CriCbPair D_00758860[8]; /* set by SVM_SetCbBdr, run by SVM_GotoSvrBorder
 extern CriCbPair D_007588A0;    /* lock, called by svm_lock */
 extern CriCbPair D_007588A8;    /* unlock, called by svm_unlock */
 
-/* First call only: clear the callback tables. */
+/* The error callback and the argument it is called with. */
+typedef struct CriErrCb {
+    void (*fn)(int arg, const char *msg);   /* 0x00 0 when unset */
+    int arg;                                /* 0x04 */
+} CriErrCb;                                 /* 0x08 */
+
+typedef char CriErrCb_size_check[sizeof(CriErrCb) == 0x08 ? 1 : -1];
+
+extern CriErrCb D_007588B0;
+
+/* Drop the init count; the last call clears what func_0033BE80 does, and the error callback. */
+extern void SVM_Finish(void);
+/* Raise the init count; the first call clears the lock, unlock and other single callbacks and the
+ * groups' flags and counters (func_0033BDD8), not the tables D_00758620 and D_00758860. */
 extern void func_0033BE80(void);
 /* Set callback `i` of D_00758860, the ones SVM_GotoSvrBorder runs. */
 extern void SVM_SetCbBdr(int i, void (*fn)(int), int arg);

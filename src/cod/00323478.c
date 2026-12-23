@@ -1,11 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/IopXfer.h"
 
 extern void MWSFSVM_Error();
 extern signed char D_003EAEC8[];
 extern signed char D_003DED70[];
-extern signed char D_003D84C0[];
-extern void DTX_Destroy(void *);
 
 typedef struct {
     char pad[0x1A4];
@@ -85,7 +84,7 @@ signed char *mfci_alloc(void) {
 
 __attribute__((section(".text.DTX_Finish")))
 void DTX_Finish(void) {
-    signed char *p;
+    IopXfer *p;
     int i;
     int one;
     if (--D_003D84BC == 0) {
@@ -93,11 +92,11 @@ void DTX_Finish(void) {
         p = D_003D84C0;
         i = 15;
         do {
-            if (*p == one) {
+            if (p->used == one) {
                 DTX_Destroy(p);
             }
             i--;
-            p += 0x44;
+            p++;
         } while (i >= 0);
     }
 }

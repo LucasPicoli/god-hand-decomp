@@ -49,5 +49,10 @@ typedef struct IopXfer {
 } IopXfer;
 
 extern IopXfer D_003D84C0[IOPXFER_SLOTS];
+extern IopXfer *D_003E31A8;             /* PS2RNA's slot */
+extern IopXfer *D_003E9068;             /* SJX's slot */
+
+/* Waits for the slot's send to finish, destroys its remote object and clears the slot. */
+extern void DTX_Destroy(IopXfer *x);
 
 #endif

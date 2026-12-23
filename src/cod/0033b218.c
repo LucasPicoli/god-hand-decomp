@@ -1,14 +1,14 @@
 /* cygnus-2.96: DTX init (reference counted): clear the EE work area, start the RPC client, allocate
  * the IOP buffer, open remote slot 0 and install its callbacks. */
 #include "godhand/globals.h"
-extern void *D_003E9068;
+#include "godhand/IopXfer.h"
 extern void *func_003A52F0(void *dst, int c, int n);
 extern void DTX_Init(void);
 extern int sceSifAllocIopHeap(int size);
 extern void func_003260C8(const char *fmt, ...);
-extern void *func_00332178(int id, int buf, int arg2, int bufsize);
-extern void func_00332378(void *rmt, void (*fn)(void *obj, void *data), int arg);
-extern void func_00332388(void *rmt, void (*fn)(void *obj, void *data), int arg);
+extern IopXfer *func_00332178(int id, int buf, int arg2, int bufsize);
+extern void func_00332378(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
+extern void func_00332388(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
 extern void sjx_rcvcbf(void *unused, void *p);
 extern void func_0033B0F0(void *unused, void *out);
 extern int DTX_CallUrpc(int fno, int a1, int a2, int a3, int a4);

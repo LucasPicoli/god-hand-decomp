@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/IopXfer.h"
 
 extern volatile int D_003D8454;
 extern void func_003B1F28(char *a0);
@@ -11,7 +12,6 @@ extern void initLibWork(int a0, int a1);
 extern void Obj35D0_SetFields_a1_Clear4_a2_D718(int *a0, int a1, int a2);
 extern int *Obj0000_Get_D_0045A1B0_360790(void);
 extern void Tramp_sceSifFreeSysMemory_3B5A50(int a0);
-extern void DTX_Destroy(int a0);
 extern void ps2rna_finish_psj(void);
 extern void PS2RNA_FinishIopSnd(void);
 extern void DTX_Finish(void);
