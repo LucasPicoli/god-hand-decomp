@@ -6,9 +6,8 @@
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
+#include "godhand/mtx.h"
 
-extern void MtxInitRotY(void *a0, float angle);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, void *a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 extern int Rnd(void);
@@ -34,7 +33,7 @@ void func_00248D00(cEm00 *self)
         cVec_zero(&from);
         cVec_zero(&to);
         MtxInitRotY(mtx, self->rot.y);
-        CopyVec3ToField30_147C40(mtx, (float *)self->pos);
+        CopyVec3ToField30_147C40(mtx, self->pos);
         from.x = 0.0f;
         from.y = 0.5f;
         from.z = 0.0f;
