@@ -7,7 +7,7 @@ typedef struct XformNode {
     float (*parent)[4];         /* 0x08 */
     char unk0C[4];
     float local[4][4];          /* 0x10 */
-    float ofs[4];               /* 0x50 */
+    cVec ofs;                   /* 0x50 */
     cVec rot;                   /* 0x60 */
     float (*mtx)[4];            /* 0x70 */
     char unk74[0xC];
@@ -16,14 +16,13 @@ typedef struct XformNode {
 } XformNode;
 
 extern float capVu0LengthSq(float *v);
-extern void CopyVec3ToField30_147C40(void *m, float *v);
 
 __attribute__((section(".text.func_002BB2D8")))
 void func_002BB2D8(XformNode *n)
 {
     long t;
 
-    if (capVu0LengthSq(n->ofs) != 0.0f || capVu0LengthSq(&n->rot.x) != 0.0f) {
+    if (capVu0LengthSq(&n->ofs.x) != 0.0f || capVu0LengthSq(&n->rot.x) != 0.0f) {
         n->flags |= 1;
         t = n->flags;
         if ((t >> 1) % 2UL == 1) {
@@ -39,5 +38,5 @@ void func_002BB2D8(XformNode *n)
         n->mtx = n->parent;
     }
     MtxInitRotVec(n->local[0], &n->rot, 0);
-    CopyVec3ToField30_147C40(n->local, n->ofs);
+    CopyVec3ToField30_147C40(n->local[0], &n->ofs);
 }
