@@ -1418,6 +1418,7 @@
 !src/cod/0038a628.c
 !src/cod/00328dd8.c
 !src/cod/00396008.c
+!src/cod/00396048.c
 !src/cod/0032af40.c
 !src/cod/0032def8.c
 !src/cod/0032ddf8.c
@@ -2859,6 +2860,7 @@
 !src/cod/003b0468.c
 !src/cod/0031dd30.c
 !src/cod/00397780.c
+!src/cod/003979e0.c
 !src/cod/003592e8.c
 !src/cod/003353f8.c
 !src/cod/00368df0.c
@@ -4422,6 +4424,7 @@
 !include/godhand/sndBank.h
 !include/godhand/regTbl.h
 !include/godhand/iopReq.h
+!include/godhand/libgraph.h
 !include/godhand/MpsDec.h
 !include/godhand/MpvHandle.h
 !include/godhand/MpvPicAtr.h

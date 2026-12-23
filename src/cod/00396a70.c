@@ -1,27 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 
+#include "godhand/libgraph.h"
 #include "godhand/sync.h"
 typedef unsigned int  u_int;
 typedef unsigned long u_long;
-
-typedef struct {
-    u_long frame1;          /* 0x00 */
-    u_long frame1addr;      /* 0x08 */
-    u_long zbuf1;           /* 0x10 */
-    long   zbuf1addr;       /* 0x18 */
-    u_long xyoffset1;       /* 0x20 */
-    long   xyoffset1addr;   /* 0x28 */
-    u_long scissor1;        /* 0x30 */
-    long   scissor1addr;    /* 0x38 */
-    u_long prmodecont;      /* 0x40 */
-    long   prmodecontaddr;  /* 0x48 */
-    u_long colclamp;        /* 0x50 */
-    long   colclampaddr;    /* 0x58 */
-    u_long dthe;            /* 0x60 */
-    long   dtheaddr;        /* 0x68 */
-    u_long test1;           /* 0x70 */
-    long   test1addr;       /* 0x78 */
-} sceGsDrawEnv1;
 
 extern int sceGszbufaddr(short psm, short w, short h);
 
