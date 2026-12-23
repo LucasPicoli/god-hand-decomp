@@ -47,7 +47,7 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern _Bigint *func_003AE818(void *ptr, int k);           /* _Balloc */
+extern _Bigint *_Balloc(void *ptr, int k);
 extern int func_003AF118(_Bigint *a, _Bigint *b);          /* __mcmp  */
 
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)(b), \
@@ -64,7 +64,7 @@ _Bigint *__mdiff(void *ptr, _Bigint *a, _Bigint *b)
 
     i = func_003AF118(a, b);
     if (!i) {
-        c = func_003AE818(ptr, 0);
+        c = _Balloc(ptr, 0);
         c->_wds = 1;
         c->_x[0] = 0;
         return c;
@@ -77,7 +77,7 @@ _Bigint *__mdiff(void *ptr, _Bigint *a, _Bigint *b)
     } else {
         i = 0;
     }
-    c = func_003AE818(ptr, a->_k);
+    c = _Balloc(ptr, a->_k);
     c->_sign = i;
     wa = a->_wds;
     xa = a->_x;

@@ -20,7 +20,7 @@ extern void func_00335D18(int, int);
 extern int Obj35C0_IsIndexedSet_1F3C_C380(int, int);
 extern int GetArrayElemA0C_35A1C8(int, int);
 extern void *getElemInfPtr(void *, int);
-extern void func_00335D40(void *);
+extern void LSC_CallErrFunc(void *);
 extern void ADXSTM_Stop(void *);
 extern void func_00335848(void *);
 extern int D_00454CD8;
@@ -61,7 +61,7 @@ extern int D_003E0710;
 extern int D_003E0708;
 extern char D_003E2B68[];
 extern int GuardedCall_00329FD0_329F98();
-extern long long func_0031DE10(long long a, long long b);
+extern long long __muldi3(long long a, long long b);
 extern long long func_003B7FE0(long long a, long long b);
 extern void adxsjd_decexec_start(void *a0);
 extern void ADXB_ExecHndl(int a0);
@@ -189,7 +189,7 @@ void func_00335980(void *a0) {
     int v1;
     s0 = a0;
     if (!s0) {
-        func_00335D40(&D_00454CD8);
+        LSC_CallErrFunc(&D_00454CD8);
         return;
     }
     if (!(v0 = *(signed char *)((char *)s0 + 1))) {
@@ -626,7 +626,7 @@ nonzero:
         s0 = -s0;
         s1 = -s1;
     }
-    v0 = func_0031DE10(a0, a1);
+    v0 = __muldi3(a0, a1);
     v0 = func_003B7FE0(v0 + s0 / 2, s0);
     if (s1 < 0) v0 = -v0;
     return v0;

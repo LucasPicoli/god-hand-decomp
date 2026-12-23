@@ -34,7 +34,7 @@ extern void func_003A52F0(int, int, int);
 extern void func_00338EC8(int);
 extern void func_0033A300(int);
 extern void PushGlobalD8478History_331C78(int);
-extern void func_00398DA0(int);
+extern void sceCdSync(int);
 extern void func_00328FA0(int);
 extern void Tramp_Obj3270_Tramp_0033D040_7728_32BB20(int);
 extern void ResetBufferOnFirstEnterC(void);
@@ -183,7 +183,7 @@ void SJUNI_Destroy(int a0) {
 __attribute__((section(".text.srd_wait_dvd")))
 void srd_wait_dvd(void) {
     PushGlobalD8478History_331C78(0x1300);
-    func_00398DA0(0);
+    sceCdSync(0);
     PushGlobalD8478History_331C78(0x1301);
 }
 

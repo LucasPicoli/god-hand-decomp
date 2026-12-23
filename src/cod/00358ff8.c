@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 extern long long SFTMR_GetTmrUnit(void);
-extern long long func_0031DE10(long long, long long);
+extern long long __muldi3(long long, long long);
 
 /* cygnus-2.96 matched TU. */
 
@@ -21,6 +21,6 @@ void SFPLY_MeasureFps(void *a0) {
     delta = *(long long *)(s0 + 0x3788) - *(long long *)(s0 + 0x3780);
     *(long long *)(s0 + 0x3790) = b;
     if (delta != 0) {
-        *(float *)(s0 + 0x379C) = (float)func_0031DE10(*(int *)(s0 + 0x968), b) / (float)delta;
+        *(float *)(s0 + 0x379C) = (float)__muldi3(*(int *)(s0 + 0x968), b) / (float)delta;
     }
 }

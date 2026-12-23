@@ -13,7 +13,7 @@ typedef struct _Bigint {
 
 typedef union { double d; unsigned int i[2]; } U;
 
-extern double func_003AF3D8(_Bigint *a, int *e);   /* _b2d */
+extern double _b2d(_Bigint *a, int *e);
 extern double dpdiv(double a, double b);   /* __divdf3 */
 
 __attribute__((section(".text.func_003AF6F0")))
@@ -22,8 +22,8 @@ double func_003AF6F0(_Bigint *a, _Bigint *b)
     U da, db;
     int k, ka, kb;
 
-    da.d = func_003AF3D8(a, &ka);
-    db.d = func_003AF3D8(b, &kb);
+    da.d = _b2d(a, &ka);
+    db.d = _b2d(b, &kb);
     k = ka - kb + 32 * (a->_wds - b->_wds);
     if (k > 0) {
         da.i[1] += k << 20;

@@ -70,8 +70,8 @@ struct _reent {
 };
 
 
-__attribute__((section(".text.func_003A6830")))
-int func_003A6830(struct _reent *ptr, register int (*function)(FILE *))
+__attribute__((section(".text._fwalk")))
+int _fwalk(struct _reent *ptr, register int (*function)(FILE *))
 {
   register FILE *fp;
   register int n, ret = 0;

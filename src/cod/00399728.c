@@ -32,7 +32,7 @@ extern volatile int D_003F8668;          /* _sceCd_ncmd_semid */
 extern char  _sceCd_cd_read_intr[];
 
 extern int  func_00398D08(void);            /* sceCdNcmdDiskReady */
-extern int  func_00398BB0(int cmd);         /* _sceCd_ncmd_prechk */
+extern int  _sceCd_ncmd_prechk(int cmd);
 extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
 extern void func_003B1F28();                /* scePrintf */
 
@@ -48,7 +48,7 @@ int sceCdRead(u_int lbn, u_int sectors, void *buf, struct rmode *mode)
         if (func_00398D08() == 6)
             return 0;
     }
-    if (!func_00398BB0(4))
+    if (!_sceCd_ncmd_prechk(4))
         return 0;
 
     p->lbn = lbn;

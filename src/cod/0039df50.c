@@ -14,7 +14,7 @@ void func_0039DF50(void *pic, char *mv, int p3, int *tbl, int idx,
     if (mtype == 1) {
         if (p7 == 0 && p10 == 0) {
             int *q;
-            r = func_0039EAA8(pic, 1);
+            r = _sceMpegNextBit(pic, 1);
             q = (int *)(idx * 4 + (unsigned int)tbl);
             q[0] = r;
             q[2] = r;
@@ -26,12 +26,12 @@ void func_0039DF50(void *pic, char *mv, int p3, int *tbl, int idx,
     } else {
         int *w;
         int off;
-        r = func_0039EAA8(pic, 1);
+        r = _sceMpegNextBit(pic, 1);
         w = (int *)(idx * 4 + (unsigned int)tbl);
         off = idx * 8;
         w[0] = r;
         _motionVector(pic, (int *)(mv + off), p3, p8, p9, p10, p11, 0);
-        r = func_0039EAA8(pic, 1);
+        r = _sceMpegNextBit(pic, 1);
         off = off + 0x10;
         w[2] = r;
         _motionVector(pic, (int *)(mv + off), p3, p8, p9, p10, p11, 0);

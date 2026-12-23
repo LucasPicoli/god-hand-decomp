@@ -18,12 +18,12 @@
 /* ee-2.9-991111 matched TU.  fp_hazard_rules: "libm,cmpfull".
  * newlib libm ef_asin.c -- __ieee754_asinf.  Donor: sce_crt_libm/ef_asin.o.
  * MATCH (exact), 924 B.  Emitted symbol: __ieee754_asinf.
- * Callees: func_003A19D8 (fabsf), func_003A3B48 (__ieee754_sqrtf) -- both landed.
+ * Callees: func_003A19D8 (fabsf), __ieee754_sqrtf -- both landed.
  */
 /* newlib libm ef_asin.c -- __ieee754_asinf */
 
 extern float func_003A19D8(float);	/* fabsf */
-extern float func_003A3B48(float);	/* __ieee754_sqrtf */
+extern float __ieee754_sqrtf(float);
 
 typedef union
 {
@@ -88,7 +88,7 @@ float __ieee754_asinf(float x)
 	t = w*(float)0.5;
 	p = t*(pS0+t*(pS1+t*(pS2+t*(pS3+t*(pS4+t*pS5)))));
 	q = one+t*(qS1+t*(qS2+t*(qS3+t*qS4)));
-	s = func_003A3B48(t);
+	s = __ieee754_sqrtf(t);
 	if(ix>=0x3F79999A) { 	/* if |x| > 0.975 */
 	    w = p/q;
 	    t = pio2_hi-((float)2.0*(s+s*w)-pio2_lo);

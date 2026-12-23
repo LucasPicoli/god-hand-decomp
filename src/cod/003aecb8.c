@@ -30,7 +30,7 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern _Bigint *func_003AE818(void *ptr, int k);   /* _Balloc */
+extern _Bigint *_Balloc(void *ptr, int k);
 
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)(b), \
                          ((unsigned short *)a)[0] = (unsigned short)(c), a++)
@@ -55,7 +55,7 @@ _Bigint *func_003AECB8(void *ptr, _Bigint *a, _Bigint *b)
     wc = wa + wb;
     if (wc > a->_maxwds)
         k++;
-    c = func_003AE818(ptr, k);
+    c = _Balloc(ptr, k);
     for (x = c->_x, xa = x + wc; x < xa; x++)
         *x = 0;
     xa = a->_x;

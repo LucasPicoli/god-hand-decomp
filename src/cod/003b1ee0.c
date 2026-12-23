@@ -10,8 +10,8 @@ typedef void *va_list;
 
 
 /* snprintf: format fmt into buf, writing at most n bytes with the terminator. */
-__attribute__((section(".text.func_003B1EE0")))
-int func_003B1EE0(char *buf, int n, const char *fmt, ...) {
+__attribute__((section(".text.sceSnprintf")))
+int sceSnprintf(char *buf, int n, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     return _sceSnprintf(snprintf_char, &buf, n, fmt, ap);

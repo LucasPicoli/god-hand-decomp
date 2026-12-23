@@ -22,7 +22,7 @@ int dvCi_getFileSizeUnchecked(char *name)
     if (info.found == 0) {
         func_00333390(name, D_003D9C90);
         PushGlobalD8478History_331C78(0x8400);
-        func_00398DA0(0);
+        sceCdSync(0);
         PushGlobalD8478History_331C78(0x8401);
         if (dvCiCdSearchFile(&info, D_003D9C90) == 0) {
             func_003260C8(D_00454328, D_003D9C90);

@@ -23,8 +23,8 @@ extern JIS_STATE D_003FA630[][JIS_C_NUM];    /* JIS_state_table */
 extern JIS_ACTION D_003FA7E0[][JIS_C_NUM];   /* JIS_action_table */
 
 /* Convert the multibyte character at s (at most n bytes) to a wide character in the current locale. */
-__attribute__((section(".text.func_003A7D08")))
-int func_003A7D08(struct _reent *r, wchar_t *pwc, const char *s, size_t n, int *state)
+__attribute__((section(".text._mbtowc_r")))
+int _mbtowc_r(struct _reent *r, wchar_t *pwc, const char *s, size_t n, int *state)
 {
     int dummy;
     unsigned char *t = (unsigned char *)s;

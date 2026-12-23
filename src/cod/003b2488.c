@@ -19,8 +19,8 @@ typedef struct {
 
 extern SifCmdData D_0077E518;
 
-__attribute__((section(".text.func_003B2488")))
-void func_003B2488(unsigned int fid, void *func, void *data)
+__attribute__((section(".text.sceSifAddCmdHandler")))
+void sceSifAddCmdHandler(unsigned int fid, void *func, void *data)
 {
     if (fid & 0x80000000) {
         D_0077E518.sys_cmd_handlers[fid & 0x7FFFFFFF].func = func;

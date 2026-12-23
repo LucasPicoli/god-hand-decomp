@@ -28,8 +28,8 @@ do {								\
 #define C5 ((float)(2.0875723372e-09))
 #define C6 ((float)(-1.1359647598e-11)) /* 0xad47d74e */
 
-__attribute__((section(".text.func_003A3C80")))
-float func_003A3C80(float x, float y)
+__attribute__((section(".text.__kernel_cosf")))
+float __kernel_cosf(float x, float y)
 {
 	float a,hz,z,r,qx;
 	int ix;

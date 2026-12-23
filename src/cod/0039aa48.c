@@ -7,8 +7,8 @@ extern int CreateSema();
 extern void _clearEach();
 
 /* iStartTimerCounter(a0) with interrupts disabled; its result. */
-__attribute__((section(".text.func_003B7380")))
-int func_003B7380(int a0) {
+__attribute__((section(".text.StartTimerCounter")))
+int StartTimerCounter(int a0) {
     int r1, r2;
     r1 = DIntr();
     r2 = iStartTimerCounter(a0);

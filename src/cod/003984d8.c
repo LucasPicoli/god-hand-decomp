@@ -39,8 +39,8 @@ extern void func_003B1F28(const char *fmt);      /* scePrintf */
 extern void DelayThread(int usec);             /* DelayThread */
 
 
-__attribute__((section(".text.func_00398DA0")))
-int func_00398DA0(int mode)
+__attribute__((section(".text.sceCdSync")))
+int sceCdSync(int mode)
 {
     if (mode == 0) {
         if (D_003F8640[4] > 0)
@@ -57,7 +57,7 @@ int func_00398DA0(int mode)
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: PowerOffCB */
 
 
-extern int  func_003B2488(int fid, void (*fn)(void *, void *), void *data); /* sceSifAddCmdHandler */
+extern int  sceSifAddCmdHandler(int fid, void (*fn)(void *, void *), void *data);
 
 __attribute__((section(".text.PowerOffCB")))
 int PowerOffCB(void)
@@ -66,7 +66,7 @@ int PowerOffCB(void)
 
     D_003F8664 = 1;
     oldstat = DIntr();
-    func_003B2488(0x80000012, _sceCd_Poff_Intr, 0);
+    sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
     if (oldstat)
         EIntr();
     D_003F8664 = 0;

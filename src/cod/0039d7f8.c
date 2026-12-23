@@ -97,7 +97,7 @@ int _slice0(char *s, int nmb)
             return rc;
         }
         if (ninc == 0) {
-            if (func_0039EB90(s, 0x17) == 0 || *(int *)(s + 0x12C) != 0) {
+            if (_sceMpegPeepBit(s, 0x17) == 0 || *(int *)(s + 0x12C) != 0) {
                 *(int *)(s + 0x12C) = 0;
                 return 3;
             }
@@ -117,7 +117,7 @@ int _slice0(char *s, int nmb)
                 return 1;
             }
         } else {
-            if (func_0039ECF8(s, &b, &v4C, p1, &v48) == 0) {
+            if (_skipMB0(s, &b, &v4C, p1, &v48) == 0) {
                 *(int *)(s + 0x12C) = 0;
                 return 2;
             }

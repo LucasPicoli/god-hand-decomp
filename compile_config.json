@@ -39437,7 +39437,7 @@
       "tu": "src/cod/003984d8.c"
     },
     {
-      "name": "func_00398DA0",
+      "name": "sceCdSync",
       "unit": "asm/cod/000000",
       "vaddr": "0x00398DA0",
       "size": 160,
@@ -39524,7 +39524,7 @@
       "tu": "src/cod/0039aad8.c"
     },
     {
-      "name": "func_0039AB20",
+      "name": "_sceMpegDispatchMpegCallback",
       "unit": "asm/cod/000000",
       "vaddr": "0x0039AB20",
       "size": 120,
@@ -39659,7 +39659,7 @@
       "tu": "src/cod/003a0330.c"
     },
     {
-      "name": "func_003A05E0",
+      "name": "_groupOfPicturesHeader",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A05E0",
       "size": 160,
@@ -39691,7 +39691,7 @@
       "tu": "src/cod/003a0a10.c"
     },
     {
-      "name": "func_003A0C18",
+      "name": "_extensionAndUserData",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A0C18",
       "size": 460,
@@ -39747,7 +39747,7 @@
       "tu": "src/cod/00150048.c"
     },
     {
-      "name": "func_003A7C48",
+      "name": "atoi",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A7C48",
       "size": 40,
@@ -39915,7 +39915,7 @@
       "tu": "src/cod/003b0268.c"
     },
     {
-      "name": "func_003B1EE0",
+      "name": "sceSnprintf",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B1EE0",
       "size": 72,
@@ -39955,7 +39955,7 @@
       "tu": "src/cod/003b2450.c"
     },
     {
-      "name": "func_003B2488",
+      "name": "sceSifAddCmdHandler",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B2488",
       "size": 120,
@@ -40027,7 +40027,7 @@
       "tu": "src/cod/003b2cd0.c"
     },
     {
-      "name": "func_003B2D10",
+      "name": "_request_rdata",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B2D10",
       "size": 208,
@@ -40272,7 +40272,7 @@
       "tu": "src/cod/003b7270.c"
     },
     {
-      "name": "func_003B7380",
+      "name": "StartTimerCounter",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B7380",
       "size": 76,
@@ -45045,7 +45045,7 @@
       "tu": "src/cod/0014ea28.c"
     },
     {
-      "name": "func_003A61F0",
+      "name": "__sinit",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A61F0",
       "size": 140,
@@ -49294,7 +49294,7 @@
       "tu": "src/cod/003202a8.c"
     },
     {
-      "name": "func_003212C0",
+      "name": "__eh_alloc",
       "unit": "asm/cod/000000",
       "vaddr": "0x003212C0",
       "size": 40,
@@ -49336,7 +49336,7 @@
       "tu": "src/cod/003224d0.c"
     },
     {
-      "name": "func_003A6EC8",
+      "name": "__sclose",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A6EC8",
       "size": 32,
@@ -51240,7 +51240,7 @@
       "tu": "src/cod/0031f4e0.c"
     },
     {
-      "name": "func_003A8FE0",
+      "name": "strtod",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A8FE0",
       "size": 44,
@@ -51898,7 +51898,7 @@
       "tu": "src/cod/0031edd0.c"
     },
     {
-      "name": "func_0039C3E8",
+      "name": "_sceMpegError1",
       "unit": "asm/cod/000000",
       "vaddr": "0x0039C3E8",
       "size": 64,
@@ -54439,7 +54439,7 @@
       "tu": "src/cod/00333b40.c"
     },
     {
-      "name": "func_003AE818",
+      "name": "_Balloc",
       "unit": "asm/cod/000000",
       "vaddr": "0x003AE818",
       "size": 168,
@@ -54565,14 +54565,14 @@
       "tu": "src/cod/0032f068.c"
     },
     {
-      "name": "func_003ADFA8",
+      "name": "_fstat_r",
       "unit": "asm/cod/000000",
       "vaddr": "0x003ADFA8",
       "size": 92,
       "tu": "src/cod/002a7280.c"
     },
     {
-      "name": "func_003AE0C8",
+      "name": "_sbrk_r",
       "unit": "asm/cod/000000",
       "vaddr": "0x003AE0C8",
       "size": 92,
@@ -54796,7 +54796,7 @@
       "tu": "src/cod/00325468.c"
     },
     {
-      "name": "func_0039EB90",
+      "name": "_sceMpegPeepBit",
       "unit": "asm/cod/000000",
       "vaddr": "0x0039EB90",
       "size": 140,
@@ -54817,7 +54817,7 @@
       "tu": "src/cod/00325468.c"
     },
     {
-      "name": "func_00335D40",
+      "name": "LSC_CallErrFunc",
       "unit": "asm/cod/000000",
       "vaddr": "0x00335D40",
       "size": 140,
@@ -54929,7 +54929,7 @@
       "tu": "src/cod/00394290.c"
     },
     {
-      "name": "func_003B2AC8",
+      "name": "_sceRpcGetPacket",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B2AC8",
       "size": 168,
@@ -56175,7 +56175,7 @@
       "tu": "src/cod/003950f8.c"
     },
     {
-      "name": "func_0031DE10",
+      "name": "__muldi3",
       "unit": "asm/cod/000000",
       "vaddr": "0x0031DE10",
       "size": 96,
@@ -63847,7 +63847,7 @@
       "tu": "src/cod/0032b340.c"
     },
     {
-      "name": "func_003A3B48",
+      "name": "__ieee754_sqrtf",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A3B48",
       "size": 312,
@@ -64050,14 +64050,14 @@
       "tu": "src/cod/00184fe0.c"
     },
     {
-      "name": "func_003A3C80",
+      "name": "__kernel_cosf",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A3C80",
       "size": 344,
       "tu": "src/cod/003a3c80.c"
     },
     {
-      "name": "func_003A4728",
+      "name": "__kernel_sinf",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A4728",
       "size": 260,
@@ -66794,7 +66794,7 @@
       "tu": "src/cod/00366918.c"
     },
     {
-      "name": "func_003AE8C0",
+      "name": "_Bfree",
       "unit": "asm/cod/000000",
       "vaddr": "0x003AE8C0",
       "size": 52,
@@ -68159,7 +68159,7 @@
       "tu": "src/cod/003a68c8.c"
     },
     {
-      "name": "func_003A6830",
+      "name": "_fwalk",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A6830",
       "size": 148,
@@ -69160,7 +69160,7 @@
       "tu": "src/cod/003a1100.c"
     },
     {
-      "name": "func_003A0680",
+      "name": "_pictureHeader",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A0680",
       "size": 324,
@@ -69349,7 +69349,7 @@
       "tu": "src/cod/003af310.c"
     },
     {
-      "name": "func_003AF3D8",
+      "name": "_b2d",
       "unit": "asm/cod/000000",
       "vaddr": "0x003AF3D8",
       "size": 408,
@@ -71358,14 +71358,14 @@
       "tu": "src/cod/003984d8.c"
     },
     {
-      "name": "func_00398BB0",
+      "name": "_sceCd_ncmd_prechk",
       "unit": "asm/cod/000000",
       "vaddr": "0x00398BB0",
       "size": 344,
       "tu": "src/cod/00398bb0.c"
     },
     {
-      "name": "func_00398EB0",
+      "name": "_sceCd_scmd_prechk",
       "unit": "asm/cod/000000",
       "vaddr": "0x00398EB0",
       "size": 344,
@@ -71526,7 +71526,7 @@
       "tu": "src/cod/00352e10.c"
     },
     {
-      "name": "func_0039ECF8",
+      "name": "_skipMB0",
       "unit": "asm/cod/000000",
       "vaddr": "0x0039ECF8",
       "size": 188,
@@ -71680,14 +71680,14 @@
       "tu": "src/cod/00341d18.c"
     },
     {
-      "name": "func_00341480",
+      "name": "AU_GetInfo",
       "unit": "asm/cod/000000",
       "vaddr": "0x00341480",
       "size": 792,
       "tu": "src/cod/00340b00.c"
     },
     {
-      "name": "func_00340B00",
+      "name": "AIFF_GetInfo",
       "unit": "asm/cod/000000",
       "vaddr": "0x00340B00",
       "size": 908,
@@ -79751,7 +79751,7 @@
       "tu": "src/cod/00384b98.c"
     },
     {
-      "name": "func_003A7B58",
+      "name": "__assert",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A7B58",
       "size": 48,
@@ -81375,7 +81375,7 @@
       "tu": "src/cod/002f2898.c"
     },
     {
-      "name": "func_00320800",
+      "name": "find_exception_handler",
       "unit": "asm/cod/000000",
       "vaddr": "0x00320800",
       "size": 324,
@@ -86205,7 +86205,7 @@
       "tu": "src/cod/00394c18.c"
     },
     {
-      "name": "func_0039EAA8",
+      "name": "_sceMpegNextBit",
       "unit": "asm/cod/000000",
       "vaddr": "0x0039EAA8",
       "size": 232,
@@ -89110,21 +89110,21 @@
       "tu": "src/cod/00321288.c"
     },
     {
-      "name": "func_003A9018",
+      "name": "_strtoul_r",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A9018",
       "size": 528,
       "tu": "src/cod/003a9018.c"
     },
     {
-      "name": "func_003B4220",
+      "name": "sceOpen",
       "unit": "asm/cod/000000",
       "vaddr": "0x003B4220",
       "size": 656,
       "tu": "src/cod/003b4220.c"
     },
     {
-      "name": "func_003ACD20",
+      "name": "_malloc_trim_r",
       "unit": "asm/cod/000000",
       "vaddr": "0x003ACD20",
       "size": 364,
@@ -89271,7 +89271,7 @@
       "tu": "src/cod/0037c720.c"
     },
     {
-      "name": "func_003A7D08",
+      "name": "_mbtowc_r",
       "unit": "asm/cod/000000",
       "vaddr": "0x003A7D08",
       "size": 828,
@@ -90069,7 +90069,7 @@
       "tu": "src/cod/00347c80.c"
     },
     {
-      "name": "func_00322748",
+      "name": "fde_split",
       "unit": "asm/cod/000000",
       "vaddr": "0x00322748",
       "size": 372,

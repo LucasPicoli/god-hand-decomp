@@ -1324,7 +1324,7 @@ int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(ObjVT *obj, int a1, int a2) {
 void __sread(void);
 void __swrite(void);
 void __sseek(void);
-void func_003A6EC8(void);
+void __sclose(void);
 
 typedef struct {
     int unk_00;      /* 0x00 */
@@ -1357,7 +1357,7 @@ void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(CGUnk_3A6188_t 
     a0->fn_20 = __sread;
     a0->fn_24 = __swrite;
     a0->fn_28 = __sseek;
-    a0->fn_2C = func_003A6EC8;
+    a0->fn_2C = __sclose;
     a0->unk_54 = a3;
 }
 

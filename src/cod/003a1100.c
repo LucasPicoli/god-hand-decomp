@@ -2,7 +2,7 @@
 
 /* MPEG-2 picture_display_extension() -- Sony libmpeg ext.c::_pictureDisplayExtension */
 
-extern int func_0039EAA8(void *v, int n);		/* getBits */
+extern int _sceMpegNextBit(void *v, int n);		/* getBits */
 
 typedef struct {
 	char _pad0[0x14C];
@@ -34,9 +34,9 @@ void func_003A1100(Mpeg *v)
 		n = v->repeat_first_field ? 3 : 2;
 	}
 	for (i = 0; i < n; i++) {
-		v->frame_centre_horizontal_offset[i] = func_0039EAA8(v, 16);
-		func_0039EAA8(v, 1);	/* marker_bit */
-		v->frame_centre_vertical_offset[i] = func_0039EAA8(v, 16);
-		func_0039EAA8(v, 1);	/* marker_bit */
+		v->frame_centre_horizontal_offset[i] = _sceMpegNextBit(v, 16);
+		_sceMpegNextBit(v, 1);	/* marker_bit */
+		v->frame_centre_vertical_offset[i] = _sceMpegNextBit(v, 16);
+		_sceMpegNextBit(v, 1);	/* marker_bit */
 	}
 }

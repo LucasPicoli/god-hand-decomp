@@ -1,7 +1,7 @@
-/* include/godhand/MpsList.h - the MPS sort lists (sn code at 0x322748).
+/* include/godhand/MpsList.h - the frame-table sort lists of libgcc's fde_split (0x322748).
  *
  * An MpsList is a counted array of pointers to records that carry a signed
- * sort key. func_00322748 takes the records of one list that sort below a
+ * sort key. fde_split takes the records of one list that sort below a
  * later neighbour and moves them to the end of a second list, keeping the
  * rest in order.
  *

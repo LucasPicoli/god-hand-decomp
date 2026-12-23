@@ -21,8 +21,8 @@ do {								\
 #define S5 ((float)(-2.5050759689e-08))
 #define S6 ((float)(1.5896910177e-10)) /* 0x2f2ec9d3 */
 
-__attribute__((section(".text.func_003A4728")))
-float func_003A4728(float x, float y, int iy)
+__attribute__((section(".text.__kernel_sinf")))
+float __kernel_sinf(float x, float y, int iy)
 {
 	float z,r,v;
 	int ix;

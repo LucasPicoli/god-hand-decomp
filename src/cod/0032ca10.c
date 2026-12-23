@@ -225,7 +225,7 @@ int FileList_resolveAll(char *tbl, int num)
             continue;
         func_00333390(name, D_003D9EE8);
         PushGlobalD8478History_331C78(0x9400);
-        while (func_00398DA0(1) == 1)
+        while (sceCdSync(1) == 1)
             ;
         PushGlobalD8478History_331C78(0x9401);
         PushGlobalD8478History_331C78(0x9500);

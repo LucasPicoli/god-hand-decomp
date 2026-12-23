@@ -122,7 +122,7 @@ void *func_003184E0(void *a0){
 
 __attribute__((section(".text.func_003A9228")))
 unsigned long func_003A9228(const char *nptr, char **endptr, int base) {
-    return func_003A9018(_REENT, nptr, endptr, base);
+    return _strtoul_r(_REENT, nptr, endptr, base);
 }
 
 __attribute__((section(".text.func_003AD0C0")))

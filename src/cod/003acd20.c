@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 TU. */
 #include "godhand/globals.h"
 
-/* newlib mallocr.c :: _malloc_trim_r -> func_003ACD20 */
+/* newlib mallocr.c :: _malloc_trim_r */
 
 #include "godhand/newlibMalloc.h"
 struct mallinfo {
@@ -19,7 +19,7 @@ struct mallinfo {
 
 extern struct mallinfo D_003FAE00; /* __malloc_current_mallinfo */
 
-extern void *func_003AE0C8(void **reent, int size); /* _sbrk_r */
+extern void *_sbrk_r(void **reent, int size);
 
 #define MINSIZE 16
 #define PREV_INUSE 0x1
@@ -32,11 +32,11 @@ extern void *func_003AE0C8(void **reent, int size); /* _sbrk_r */
 #define sbrked_mem (D_003FAE00.arena)
 #define chunksize(p) ((p)->size & ~(SIZE_BITS))
 #define set_head(p, s) ((p)->size = (s))
-#define MORECORE(size) func_003AE0C8(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE ((void *)-1)
 
-__attribute__((section(".text.func_003ACD20")))
-int func_003ACD20(void *reent_ptr, unsigned int pad)
+__attribute__((section(".text._malloc_trim_r")))
+int _malloc_trim_r(void *reent_ptr, unsigned int pad)
 {
     long top_size;
     long extra;

@@ -23,7 +23,7 @@ void _sceMpegError(void *m, const char *msg) {
     if (cb != 0 && m != 0 && *(int *)((char *)m + 0xC) != 0) {
         local[1] = (int)msg;
         local[0] = 0;
-        func_0039AB20(cb, local);
+        _sceMpegDispatchMpegCallback(cb, local);
         return;
     }
     func_0039C218(msg);

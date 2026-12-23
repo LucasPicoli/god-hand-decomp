@@ -18,12 +18,12 @@ extern int  D_003F9810[];    /* _sceCd_cd_ncmd (sceSifClientData) */
 
 
 extern void func_003B1F28();                /* scePrintf */
-extern int  func_00398DA0(int mode);        /* sceCdSync */
+extern int  sceCdSync(int mode);
 
 extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 
-__attribute__((section(".text.func_00398BB0")))
-int func_00398BB0(int cmd)
+__attribute__((section(".text._sceCd_ncmd_prechk")))
+int _sceCd_ncmd_prechk(int cmd)
 {
     int i;
     int r;
@@ -36,7 +36,7 @@ int func_00398BB0(int cmd)
         return 0;
     }
     D_003F865C = cmd;
-    if (func_00398DA0(1)) {
+    if (sceCdSync(1)) {
         SignalSema(D_003F8668);
         return 0;
     }
@@ -76,8 +76,8 @@ extern int  sceCdSyncS(int mode);           /* sceCdSyncS */
 
 extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 
-__attribute__((section(".text.func_00398EB0")))
-int func_00398EB0(int cmd)
+__attribute__((section(".text._sceCd_scmd_prechk")))
+int _sceCd_scmd_prechk(int cmd)
 {
     int i;
     int r;

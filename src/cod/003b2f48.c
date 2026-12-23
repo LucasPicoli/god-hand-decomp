@@ -48,7 +48,7 @@ int sceSifBindRpc(sceSifClientData *cd, int sid, unsigned int mode)
 
     cd->command = 0;
     cd->server = 0;
-    p = func_003B2AC8(&D_0077FF40);
+    p = _sceRpcGetPacket(&D_0077FF40);
     if (p == 0)
         return -1;
     cd->paddr = p;

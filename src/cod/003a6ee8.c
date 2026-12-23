@@ -127,7 +127,7 @@ __svfscanf (FILE *fp, const char *fmt0, char *ap)
   nread = 0;
   for (;;)
     {
-      nbytes = func_003A7D08 (_REENT, &wc, fmt, D_003FAE28, &state);
+      nbytes = _mbtowc_r (_REENT, &wc, fmt, D_003FAE28, &state);
       fmt += nbytes;
       if (wc == 0)
 	return nassigned;

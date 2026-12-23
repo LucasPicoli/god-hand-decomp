@@ -65,7 +65,7 @@ typedef struct {
     LSC_SINFO sinfo[16];
 } LSC_OBJ;
 
-extern void func_00335D40(char *msg);
+extern void LSC_CallErrFunc(char *msg);
 
 extern void Forward33B658_335CE8(Sint32 *crs);
 extern void Forward33B670_335D00(Sint32 *crs);
@@ -78,13 +78,13 @@ LSC_OBJ *func_003353F8(SJ_OBJ *sj)
     Sint32 i;
 
     if (sj == 0) {
-        func_00335D40(D_00454BB8);
+        LSC_CallErrFunc(D_00454BB8);
         return 0;
     }
     Forward33B658_335CE8(&crs);
     lsc = (LSC_OBJ *)lsc_Alloc();
     if (lsc == 0) {
-        func_00335D40(D_00454BE8);
+        LSC_CallErrFunc(D_00454BE8);
         goto unlock;
     }
     lsc->stat = 0;

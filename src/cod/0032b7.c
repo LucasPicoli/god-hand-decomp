@@ -19,7 +19,7 @@ Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz) {
 }
 
 extern void Obj33F8_Tramp_0033F130_FCB0(int);
-extern void func_00335D40(int);
+extern void LSC_CallErrFunc(int);
 extern void func_003412D8(int);
 extern void AdxDecodeSwapCopy(int);
 extern void func_0033F130(int);
@@ -48,7 +48,7 @@ void func_0032DF38(int a0, int a1) {
 __attribute__((section(".text.func_00335CA8")))
 void func_00335CA8(int a0, int a1) {
     if (a0 == 0) {
-        func_00335D40((int)D_00454FA0);
+        LSC_CallErrFunc((int)D_00454FA0);
     } else {
         *(unsigned char *)((char *)a0 + 0x3) = a1;
     }

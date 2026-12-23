@@ -9,7 +9,7 @@ typedef struct { char b[8]; } T8;
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
-extern int func_00398EB0(int cmd);   /* _sceCd_scmd_prechk */
+extern int _sceCd_scmd_prechk(int cmd);
 extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize,
                          void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
@@ -19,7 +19,7 @@ int sceCdReadClock(void *rtc)
 {
     int r;
 
-    if (!func_00398EB0(15))
+    if (!_sceCd_scmd_prechk(15))
         return 0;
     if (func_003B3128(&D_003FA1C0, 1, 0, 0, 0, D_003F9840, 16, 0, 0) < 0) {
         SignalSema(D_003F866C);

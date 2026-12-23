@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 
-extern void func_00335D40();
+extern void LSC_CallErrFunc();
 extern void func_00335950();
 extern void sfadxt_WtPause(void *, void *, int);
 
@@ -13,7 +13,7 @@ void func_003358E8(void *a0) {
 
     s0 = a0;
     if (s0 == 0) {
-        func_00335D40(D_00454CA8);
+        LSC_CallErrFunc(D_00454CA8);
         return;
     }
     if (*(signed char *)((char *)s0 + 1) != 0) {

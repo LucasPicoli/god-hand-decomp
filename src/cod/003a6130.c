@@ -2,7 +2,7 @@
 
 /* newlib libc/stdio -- transcribed. */
 
-extern void func_003A61F0(void *);	/* __sinit */
+extern void __sinit(void *);
 
 struct _reent;
 
@@ -56,7 +56,7 @@ extern struct _reent *D_003FA62C;	/* _impure_ptr */
       if ((fp)->_data == 0)					\
 	(fp)->_data = _REENT;					\
       if (!(fp)->_data->__sdidinit)				\
-	func_003A61F0 ((fp)->_data);				\
+	__sinit ((fp)->_data);				\
     }								\
   while (0)
 

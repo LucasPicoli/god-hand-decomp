@@ -9,7 +9,7 @@ extern unsigned long D_003FADF0;  /* __malloc_max_sbrked_mem */
 extern unsigned long D_003FADF8;  /* __malloc_max_total_mem */
 extern int D_003FAE00;            /* __malloc_current_mallinfo.arena */
 
-extern void *func_003AE0C8(void *reent, int size); /* _sbrk_r */
+extern void *_sbrk_r(void *reent, int size);
 
 #define SIZE_SZ 4
 #define MALLOC_ALIGNMENT 16
@@ -35,7 +35,7 @@ extern void *func_003AE0C8(void *reent, int size); /* _sbrk_r */
 #define set_head(p, s) ((p)->size = (s))
 #define set_head_size(p, s) ((p)->size = (((p)->size & PREV_INUSE) | (s)))
 
-#define MORECORE(x) func_003AE0C8(RARG, (x))
+#define MORECORE(x) _sbrk_r(RARG, (x))
 #define MORECORE_FAILURE (-1)
 
 __attribute__((section(".text.malloc_extend_top")))

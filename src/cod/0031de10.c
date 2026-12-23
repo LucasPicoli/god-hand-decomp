@@ -15,8 +15,8 @@ typedef union { struct DIstruct s; DItype ll; } DIunion;
     umul_ppmm (__w.s.high, __w.s.low, u, v);				\
     __w.ll; })
 
-__attribute__((section(".text.func_0031DE10")))
-DItype func_0031DE10(DItype u, DItype v)
+__attribute__((section(".text.__muldi3")))
+DItype __muldi3(DItype u, DItype v)
 {
   DIunion w;
   DIunion uu, vv;

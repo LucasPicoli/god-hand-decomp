@@ -5,7 +5,7 @@
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, output.o :: _dispRefImage */
 
-extern long long func_0031DE10(long long a, long long b);
+extern long long __muldi3(long long a, long long b);
 extern void func_0039BB20(char *c, char *pic);
 extern void _cpr8(char *c, char *pic);
 
@@ -31,7 +31,7 @@ void _dispRefImage(char *c, char *pic, int n)
         long long a = *(long long *)(c + 0x90);
         int b1 = b & 1;
         int s = (b & 1) & ((*(int *)(c + 0x9C) & 1) & (a & 1));
-        int r = (int)(func_0031DE10(a, (long long)b) >> 1);
+        int r = (int)(__muldi3(a, (long long)b) >> 1);
         *(long long *)(g + 0x10) = *(int *)(c + 0x98) + (r + s);
         if ((b1 & *(long long *)(c + 0x90)) != 0)
             *(int *)(c + 0x9C) = *(int *)(c + 0x9C) + 1;
@@ -68,8 +68,8 @@ void _dispRefImage(char *c, char *pic, int n)
     else
         ok = *(int *)(c + 0xF8) >= *(int *)(pic + 0xC) * *(int *)(pic + 0x10);
     if (ok == 0) {
-        func_003B1EE0(buf, 0x100, D_0045E5A8, *(int *)(pic + 0x4),
-                      *(int *)(pic + 0x8));
+        sceSnprintf(buf, 0x100, D_0045E5A8, *(int *)(pic + 0x4),
+                    *(int *)(pic + 0x8));
         _sceMpegError(c, buf);
     }
     ok2 = ok;

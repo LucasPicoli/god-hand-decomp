@@ -36,8 +36,8 @@
 
 struct _reent { int _errno; };
 
-__attribute__((section(".text.func_003A9018")))
-unsigned long func_003A9018(struct _reent *rptr, const char *nptr, char **endptr, int base)
+__attribute__((section(".text._strtoul_r")))
+unsigned long _strtoul_r(struct _reent *rptr, const char *nptr, char **endptr, int base)
 {
     const char *s = nptr;
     unsigned long acc;

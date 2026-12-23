@@ -44,8 +44,8 @@ int arrayFree(ArrayObj *a0) {
 
 int func_003B0450(int, int);
 
-__attribute__((section(".text.func_003ADFA8")))
-int func_003ADFA8(int *out, int a1, int a2) {
+__attribute__((section(".text._fstat_r")))
+int _fstat_r(int *out, int a1, int a2) {
     int result;
     D_0077DB88 = 0;
     result = func_003B0450(a1, a2);
@@ -59,8 +59,8 @@ int func_003ADFA8(int *out, int a1, int a2) {
 
 void *sbrk(int);
 
-__attribute__((section(".text.func_003AE0C8")))
-void *func_003AE0C8(void **out, int size) {
+__attribute__((section(".text._sbrk_r")))
+void *_sbrk_r(void **out, int size) {
     void *result;
     D_0077DB88 = 0;
     result = sbrk(size);

@@ -36,8 +36,8 @@ extern int SignalSema(int id);
 extern Iob D_007814C0[32];
 extern OpenPkt D_0077FFC0;
 
-__attribute__((section(".text.func_003B4220")))
-int func_003B4220(const char *name, int flags, ...)
+__attribute__((section(".text.sceOpen")))
+int sceOpen(const char *name, int flags, ...)
 {
     struct SemaParam sp;
     int result;

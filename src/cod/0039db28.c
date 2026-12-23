@@ -36,7 +36,7 @@ void _motionVector(char *s, int *PMV, int *dmvector, int h_r_size, int v_r_size,
 
     VDEC(0x38000000, motion_code)
     if (h_r_size != 0 && motion_code != 0)
-        motion_residual = func_0039EAA8(s, h_r_size);
+        motion_residual = _sceMpegNextBit(s, h_r_size);
     else
         motion_residual = 0;
     {
@@ -62,7 +62,7 @@ void _motionVector(char *s, int *PMV, int *dmvector, int h_r_size, int v_r_size,
 
     VDEC(0x38000000, motion_code)
     if (v_r_size != 0 && motion_code != 0)
-        motion_residual = func_0039EAA8(s, v_r_size);
+        motion_residual = _sceMpegNextBit(s, v_r_size);
     else
         motion_residual = 0;
     if (mvscale)

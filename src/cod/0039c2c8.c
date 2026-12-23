@@ -15,10 +15,10 @@ void _sceMpegErrorBdec(void *m)
 
     _sceMpegError(m, D_0045E610);
     cb.type = 2;
-    func_0039AB20(*(void **)((char *)m + 0x868), &cb.type);
+    _sceMpegDispatchMpegCallback(*(void **)((char *)m + 0x868), &cb.type);
     *(volatile u_int *)0x10002010 = 0x40000000;
     cb.type = 3;
-    func_0039AB20(*(void **)((char *)m + 0x868), &cb.type);
+    _sceMpegDispatchMpegCallback(*(void **)((char *)m + 0x868), &cb.type);
     oldstat = DIntr();
     *(volatile u_int *)0x1000F590 = *(volatile u_int *)0x1000F520 | 0x10000;
     *(volatile u_int *)0x1000B000 = 0;

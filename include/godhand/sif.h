@@ -69,12 +69,12 @@ void SifSetReg(unsigned int reg, unsigned int val);
 void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
 void func_003B21D0(void);               /* sceSifInitCmd */
 int func_003B2058(int reg);             /* sceSifGetSreg */
-void func_003B2488(unsigned int fid, void *func, void *data);   /* sceSifAddCmdHandler */
+void sceSifAddCmdHandler(unsigned int fid, void *func, void *data);
 /* RPC command handlers, as sceSifAddCmdHandler calls them: the packet, then the handler's data. */
 void _request_end(void *pkt, void *data);
 void _request_bind(void *pkt, void *data);
 void _request_call(void *pkt, void *data);
-void func_003B2D10(void *pkt, void *data);  /* _request_rdata */
+void _request_rdata(void *pkt, void *data);
 
 unsigned int _sceSifSendCmd(unsigned int fid, int mode, void *pkt, int pktsize, void *src, void *dest, int size);
 void sceSifInitRpc(int mode);

@@ -11,7 +11,7 @@ __attribute__((section(".text.LSC_ResetEntry")))
 void LSC_ResetEntry(struct LSC *p)
 {
     if (p == 0) {
-        func_00335D40(D_00454C78);
+        LSC_CallErrFunc(D_00454C78);
         return;
     }
     if (p->f1 != 0) return;

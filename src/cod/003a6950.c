@@ -21,7 +21,7 @@ extern long __sseek(void *, long, int);
 
 /* newlib libc/stdio/makebuf.c -- __smakebuf. */
 
-extern int func_003ADFA8(void *, int, void *);	/* _fstat_r */
+extern int _fstat_r(void *, int, void *);
 
 
 struct _reent;
@@ -88,7 +88,7 @@ void __smakebuf(register FILE *fp)
       fp->_bf._size = 1;
       return;
     }
-  if (fp->_file < 0 || func_003ADFA8 (fp->_data, fp->_file, &st) < 0)
+  if (fp->_file < 0 || _fstat_r (fp->_data, fp->_file, &st) < 0)
     {
       /* do not try to optimise fseek() */
       fp->_flags |= __SNPT;

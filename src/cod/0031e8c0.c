@@ -83,7 +83,7 @@ int func_00398D08(void) {
     int s0;
     int v0;
 
-    v0 = func_00398BB0(2);
+    v0 = _sceCd_ncmd_prechk(2);
     if (v0 == 0) {
         return 0;
     }

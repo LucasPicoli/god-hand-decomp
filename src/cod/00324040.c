@@ -158,7 +158,7 @@ int mwsfcre_MallocCompoWork(char *s0) {
 __attribute__((section(".text.lsc_StatRead")))
 void lsc_StatRead(char *s0) {
     if (*(int*)(s0 + 0x28) == 0) {
-        func_00335D40(&D_00455040);
+        LSC_CallErrFunc(&D_00455040);
         return;
     }
     {

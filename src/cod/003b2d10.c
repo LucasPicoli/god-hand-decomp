@@ -22,8 +22,8 @@ extern int   isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
 extern void  func_003B7898(int usec, void *handler, void *arg);
 extern unsigned int func_003B2CD0(int id, int t, int c, void *rd);
 
-__attribute__((section(".text.func_003B2D10")))
-void func_003B2D10(void *packet, void *q)
+__attribute__((section(".text._request_rdata")))
+void _request_rdata(void *packet, void *q)
 {
     sceSifRpcPkt *rq = packet;
     sceSifRpcPkt *p;

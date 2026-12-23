@@ -29,8 +29,8 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern _Bigint *func_003AE818(void *ptr, int k);   /* _Balloc */
-extern void func_003AE8C0(void *ptr, _Bigint *v);  /* _Bfree  */
+extern _Bigint *_Balloc(void *ptr, int k);
+extern void _Bfree(void *ptr, _Bigint *v);
 
 __attribute__((section(".text.func_003AEFC0")))
 _Bigint *func_003AEFC0(void *ptr, _Bigint *b, int k)
@@ -45,7 +45,7 @@ _Bigint *func_003AEFC0(void *ptr, _Bigint *b, int k)
     for (i = b->_maxwds; n1 > i; i <<= 1) {
         k1++;
     }
-    b1 = func_003AE818(ptr, k1);
+    b1 = _Balloc(ptr, k1);
     x1 = b1->_x;
     for (i = 0; i < n; i++) {
         *x1++ = 0;
@@ -68,6 +68,6 @@ _Bigint *func_003AEFC0(void *ptr, _Bigint *b, int k)
         } while (x < xe);
     }
     b1->_wds = n1 - 1;
-    func_003AE8C0(ptr, b);
+    _Bfree(ptr, b);
     return b1;
 }

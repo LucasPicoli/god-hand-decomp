@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 
 /* ee-2.9-991111; libgcc fp-bit.c :: multiply (double variant, gofast dpmul), _fpmul_parts inlined as upstream.
-   The four 64-bit partial products are the compiler's own __muldi3 libcalls (func_0031DE10). */
+   The four 64-bit partial products are the compiler's own __muldi3 libcalls. */
 
 typedef unsigned long fractype;
 typedef unsigned long long UDItype;

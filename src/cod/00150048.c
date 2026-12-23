@@ -66,11 +66,11 @@ int func_00375840(void) {
 }
 
 int fflush(int a0, int a1, int a2, int a3);
-int func_003A6830(int a0, void *a1);
+int _fwalk(int a0, void *a1);
 
 __attribute__((section(".text.func_003A6290")))
 int func_003A6290(int a0) {
-    return func_003A6830(a0, fflush);
+    return _fwalk(a0, fflush);
 }
 
 __attribute__((section(".text.func_003AD0F8")))
@@ -298,9 +298,10 @@ void func_002D9BE0(void *a0) {
     func_002D9CA8(a0);
 }
 
-__attribute__((section(".text.func_003A8FE0")))
-double func_003A8FE0(const char *s, char **endptr) {
-    return func_003A80E8((struct _reent *)D_003FA62C, s, endptr); /* D_003FA62C is an int here, as _cleanup_r and the 3AD118 call take it */
+__attribute__((section(".text.strtod")))
+double strtod(const char *s, char **endptr) {
+    /* D_003FA62C is an int here, as _cleanup_r and the 3AD118 call take it */
+    return _strtod_r((struct _reent *)D_003FA62C, s, endptr);
 }
 
 __attribute__((section(".text.func_00150048")))

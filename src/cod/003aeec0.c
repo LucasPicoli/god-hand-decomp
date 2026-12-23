@@ -30,7 +30,7 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern void func_003AE8C0(void *ptr, _Bigint *v);                    /* _Bfree     */
+extern void _Bfree(void *ptr, _Bigint *v);
 extern _Bigint *func_003AE8F8(void *ptr, _Bigint *b, int m, int a);  /* __multadd  */
 extern _Bigint *func_003AEC80(void *ptr, int i);                     /* __i2b      */
 extern _Bigint *func_003AECB8(void *ptr, _Bigint *a, _Bigint *b);    /* __multiply */
@@ -56,7 +56,7 @@ _Bigint *func_003AEEC0(void *ptr, _Bigint *b, int k)
     for (;;) {
         if (k & 1) {
             b1 = func_003AECB8(ptr, b, p5);
-            func_003AE8C0(ptr, b);
+            _Bfree(ptr, b);
             b = b1;
         }
         if (!(k >>= 1)) {

@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-__attribute__((section(".text.func_003AE818")))
-void *func_003AE818(void *a0, int a1)
+__attribute__((section(".text._Balloc")))
+void *_Balloc(void *a0, int a1)
 {
     void *s0;
     int s1;

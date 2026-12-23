@@ -7,8 +7,8 @@ typedef int (*cbfn)();
 typedef struct { cbfn func; void *data; void *gp; } Cb;
 typedef struct { int pad[3]; Cb cb[1]; } Ctx;
 
-__attribute__((section(".text.func_0039AB20")))
-int func_0039AB20(void *m, int *cb)
+__attribute__((section(".text._sceMpegDispatchMpegCallback")))
+int _sceMpegDispatchMpegCallback(void *m, int *cb)
 {
     int ret = 0;
 
