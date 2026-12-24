@@ -8370,6 +8370,7 @@ func_003866B8 = 0x003866B8; // type:func
 func_00386700 = 0x00386700; // type:func
 func_00386D48 = 0x00386D48; // type:func
 sdeIssLumpProcess = 0x00386D70; // type:func
+SdeStrTblGet = 0x00386DE0; // type:func
 strTblSetError = 0x00386F38; // type:func
 SdeStrPlay = 0x003870E0; // type:func
 BuildObjEntry_387160 = 0x00387160; // type:func

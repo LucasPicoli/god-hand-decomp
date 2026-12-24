@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sndBank.h"
 
 extern int a1();
 extern int buffered__8stdiobufi();
@@ -7,12 +8,12 @@ extern int buffered__8stdiobufi();
 
 
 __attribute__((section(".text.strTblSetError")))
-void strTblSetError(short a0, short a1, short *a2)
+void strTblSetError(short blkNo, short reqNo, SndStrRow *row)
 {
-    func_003A52F0(a2, 0, 0x60);
-    a2[1] = a1;
-    a2[0] = a0;
-    *(unsigned short *)((char *)a2 + 0xE) = 0x8000;
+    func_003A52F0(row, 0, sizeof(*row));
+    row->reqNo = reqNo;
+    row->blkNo = blkNo;
+    row->bitFlag = SNDSTR_ROW_OFF;
 }
 
 /* clone */
