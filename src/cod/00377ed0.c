@@ -22,7 +22,7 @@ void func_00377ED0(void)
         D_0076CF20[i].id = i;
         D_0076C8C0[i].unk04 = 0;
         D_0076C8C0[i].kind = 0;
-        D_0076C8C0[i].unk1E = 0;
+        D_0076C8C0[i].prio = 0;
         D_0076CF20[i].unk04 = 0;
         D_0076CF20[i].kind = 0;
     }

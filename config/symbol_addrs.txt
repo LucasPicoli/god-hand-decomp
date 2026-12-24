@@ -8198,6 +8198,7 @@ sdeIssWorkClear = 0x00377D58; // type:func
 sdeStrWorkClear = 0x00377D80; // type:func
 func_00377E28 = 0x00377E28; // type:func
 func_00377ED0 = 0x00377ED0; // type:func
+SdeRndGet = 0x00377FA0; // type:func
 func_00378398 = 0x00378398; // type:func
 func_00378760 = 0x00378760; // type:func
 func_00378868 = 0x00378868; // type:func

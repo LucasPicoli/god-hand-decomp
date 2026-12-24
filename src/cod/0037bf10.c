@@ -3,7 +3,6 @@
 #include "godhand/seqNode.h"
 
 extern int D_00773250[];
-extern char *SdeVmngOpenForIss(void *a0);
 extern char *SdeVmngOpenNml(void *a0);
 extern void func_0037C160(SeqLink *a0, SeqCmd *a1);
 extern void vregInit(SeqNode *a0, SeqCmd *a1);
@@ -30,12 +29,12 @@ int func_0037BF10(SeqCmd *h)
 
     i = 0;
     if (h->mask & SEQCMD_M_ALT)
-        a = (SeqLink *)SdeVmngOpenForIss(&h->req);
+        a = SdeVmngOpenForIss(&h->tbl);
     else
-        a = (SeqLink *)SdeVmngOpenNml(&h->req);
+        a = (SeqLink *)SdeVmngOpenNml(&h->tbl);
     if (a == 0)
         return -1;
-    b = SdeVregOpen(h->voice);
+    b = SdeVregOpen(h->tbl.chNo);
     if (b == 0)
         return -1;
     func_0037C160(a, h);
@@ -55,13 +54,13 @@ int func_0037BF10(SeqCmd *h)
         }
         a->id = i;
         b->id = i;
-        idx = h->req;
+        idx = h->tbl.bank;
         ent = &D_00773250[idx];
         if (*ent == 0)
             return 0;
         seq = &D_0076A600[(short)i];
         if (func_00373118(seq, idx + 0x82, *ent, func_0037C630(h)) == 0 ||
-            UpdateSequenceEntry_373298(&D_0076A600[b->id], h->seqArg) == 0) {
+            UpdateSequenceEntry_373298(&D_0076A600[b->id], h->tbl.bankEnt) == 0) {
             SdeVmngClose(b);
             SdeVregClose(b);
             return -1;

@@ -1,8 +1,8 @@
 /* sn-2.95.3-136: sequence node random range / state (0x37D760..). */
 
 #include "godhand/seqNode.h"
+#include "godhand/sndTiming.h"
 
-extern int func_00377FA0(void);
 extern void UpdateSequenceNode_373430(void *node);
 extern void ResetNodeData_3733C8(void *node);
 
@@ -18,9 +18,9 @@ short SdeVregRndPchGet(SeqRange *r)
     }
     d = hi - lo;
     if (d <= 16) {
-        v = func_00377FA0() % (d + 1);
+        v = SdeRndGet() % (d + 1);
     } else {
-        v = (func_00377FA0() % 17U) * (d / 16);
+        v = (SdeRndGet() % 17U) * (d / 16);
     }
     return v + lo;
 }

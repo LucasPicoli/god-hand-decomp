@@ -13,6 +13,13 @@ typedef struct SndSystemVol {
     short sub[5];               /* 0x6 0..0x7F, sub[i] is scaled by master[(i + 1) & 1] */
 } SndSystemVol;                 /* 0x10 */
 
+/* Bits of SndTiming.lumpFlag. The two names are ours, and are for the nodes of kind 4 only:
+ * ClearEventFlagsPending_375FA0 clears each and calls SeqNode_setSubByKind with kind 4 and
+ * its mode.
+ * Kind 1 has 0x1 and 0x2 (0x386D88, 0x386DA8), kind 2 has 0x4 and 0x8 (0x376E50, 0x376E70). */
+#define SNDSYS_LUMP_KIND4_MODE1  0x10   /* 0x375FB8 */
+#define SNDSYS_LUMP_KIND4_MODE2  0x20   /* 0x375FD8 */
+
 typedef struct SndTiming {
     char name[14];              /* 0x00 */
     char unk0E[2];
@@ -20,8 +27,8 @@ typedef struct SndTiming {
     int unk14;                  /* 0x14 */
     char unk18[4];
     int unk1C;                  /* 0x1C */
-    short unk20;                /* 0x20 */
-    char unk22[2];
+    unsigned short random;      /* 0x20 SdeRndGet's state, 0xD37 at reset */
+    unsigned short lumpFlag;    /* 0x22 SNDSYS_LUMP_*; name from Viewtiful Joe 2's debug info */
     unsigned char nKind1;       /* 0x24 live voices of kind 1 */
     unsigned char nKind2;       /* 0x25 kind 2 */
     unsigned char nKind4;       /* 0x26 kind 4 */
@@ -42,10 +49,22 @@ typedef struct SndTiming {
     char unkAC[0x18];
 } SndTiming;                    /* 0xC4 */
 
+typedef char SndTiming_lumpFlag_check[((int)&((SndTiming *)0)->lumpFlag == 0x22) ? 1 : -1];
 typedef char SndTiming_size_check[(sizeof(SndTiming) == 0xC4) ? 1 : -1];
 
 extern SndTiming D_0076A790;
 
+/* A halfword and its two bytes, the driver's SND_LH_W (Viewtiful Joe 2's debug info). */
+typedef union SndHalf {
+    short w;
+    struct {
+        unsigned char l;
+        unsigned char h;
+    } u;
+} SndHalf;
+
+/* Step the driver's random word; returns a random byte (00377fa0.c). */
+int SdeRndGet(void);
 /* Copy out the system volumes. */
 void SdeSystemVolGet(SndSystemVol *dst);
 /* Set the system volumes and each sub-volume's level, scaled by its master. */

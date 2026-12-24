@@ -1,6 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/sndTiming.h"
 
-extern unsigned char D_0076A790[];
 extern unsigned char D_0076F050[];
 extern unsigned char D_00770850[];
 extern unsigned char D_0076CF20[];
@@ -19,17 +19,16 @@ int GetSoundEntryStatus_375EF8(void *a0) {
 
 __attribute__((section(".text.ClearEventFlagsPending_375FA0")))
 void ClearEventFlagsPending_375FA0(void) {
-    unsigned char *base = D_0076A790;
-    unsigned short *p = (unsigned short *)(base + 0x22);
+    SndTiming *sys = &D_0076A790;
     unsigned short v;
-    v = *p;
-    if (v & 0x10) {
-        *(unsigned short *)(base + 0x22) = v & 0xFFEF;
+    v = sys->lumpFlag;
+    if (v & SNDSYS_LUMP_KIND4_MODE1) {
+        sys->lumpFlag = v & ~SNDSYS_LUMP_KIND4_MODE1;
         SeqNode_setSubByKind(4, 1);
-        v = *(unsigned short *)(base + 0x22);
+        v = sys->lumpFlag;
     }
-    if (v & 0x20) {
-        *(unsigned short *)(base + 0x22) = v & 0xFFDF;
+    if (v & SNDSYS_LUMP_KIND4_MODE2) {
+        sys->lumpFlag = v & ~SNDSYS_LUMP_KIND4_MODE2;
         SeqNode_setSubByKind(4, 2);
     }
 }
@@ -166,9 +165,9 @@ void InitRandFields_3768B0(void *a0, void *a1) {
     {
         short result;
         if (s0 < 0x11) {
-            result = (short)(func_00377FA0() % (s0 + 1));
+            result = (short)(SdeRndGet() % (s0 + 1));
         } else {
-            unsigned int x = (unsigned int)func_00377FA0();
+            unsigned int x = (unsigned int)SdeRndGet();
             int q = s0 / 16;
             result = (short)((int)(x % 0x11u) * q);
         }

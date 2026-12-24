@@ -20,7 +20,7 @@ void func_00377BC8(void)
     __builtin_memcpy(&D_0076A790, D_0045A600, 14);
     D_0076A790.unkA8 = 0xFFFFFFFF;
     D_0076A790.unk1C = 1;
-    D_0076A790.unk20 = 0xD37;
+    D_0076A790.random = 0xD37;
     sdeEfxWorkClear();
     func_003A52F0(&D_0076A880, 0, 0x104);
     func_003A52F0(D_0076A9C0, 0, sizeof(D_0076A9C0));
