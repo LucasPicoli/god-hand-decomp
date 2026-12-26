@@ -1,19 +1,20 @@
+#include "godhand/IopXfer.h"
+
 extern void Forward33B658_3389F8(void);
-extern void DTX_ExecHndl(void *);
+extern void DTX_ExecHndl(IopXfer *x);
 extern void Forward33B670_338A10(void);
-extern signed char D_003D84C0[];
 
 __attribute__((section(".text.func_00332778")))
 void func_00332778(void)
 {
-    signed char *entry;
+    IopXfer *entry;
     int remaining;
     Forward33B658_3389F8();
     entry = D_003D84C0;
     for (remaining = 15; remaining >= 0; remaining--) {
-        if (*entry == 1)
+        if (entry->used == 1)
             DTX_ExecHndl(entry);
-        entry += 0x44;
+        entry++;
     }
     Forward33B670_338A10();
 }

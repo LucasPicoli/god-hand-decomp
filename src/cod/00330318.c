@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/devPath.h"
 
 extern void Tramp_003302B0_003302E0(const char *msg);
 extern void func_003302B0(void);
-extern void getDevName(char *path, char *dev, char *fname);
 extern void func_00330910(int *hn);
-extern char *variousProc(char *path, char *dev, char *fname);
+extern char *variousProc(char *path, char *out, char *src);
 extern void func_00334008(void *hn, const char *msg);
 extern void *SRD_Create(void);
 extern void htci_zero_padding(void *hn);
@@ -46,8 +46,8 @@ void func_00330318(char *name, void *openfn)
 __attribute__((section(".text.cvFsOpen")))
 int *cvFsOpen(char *fname, int mode, int arg)
 {
-    char path[304];
     char dev[304];
+    char name[304];
     int *hn;
     int *dv;
     int (*openfn)(char *, int, int);
@@ -56,8 +56,8 @@ int *cvFsOpen(char *fname, int mode, int arg)
         Tramp_003302B0_003302E0(D_00453218);
         return 0;
     }
-    getDevName(path, dev, fname);
-    if (dev[0] == 0) {
+    getDevName(dev, name, fname);
+    if (name[0] == 0) {
         Tramp_003302B0_003302E0(D_00453218);
         return 0;
     }
@@ -66,7 +66,7 @@ int *cvFsOpen(char *fname, int mode, int arg)
         Tramp_003302B0_003302E0(D_00453238);
         return 0;
     }
-    dv = (int *)variousProc(path, dev, fname);
+    dv = (int *)variousProc(dev, name, fname);
     hn[0] = (int)dv;
     if (dv == 0) {
         func_00330910(hn);
@@ -75,7 +75,7 @@ int *cvFsOpen(char *fname, int mode, int arg)
     }
     openfn = (int (*)(char *, int, int))dv[4];
     if (openfn != 0) {
-        hn[1] = openfn(dev, mode, arg);
+        hn[1] = openfn(name, mode, arg);
     } else {
         func_00330910(hn);
         Tramp_003302B0_003302E0(D_004532A0);

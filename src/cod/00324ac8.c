@@ -1,3 +1,4 @@
+#include "godhand/criCbTbl.h"
 #include "godhand/globals.h"
 extern void ADXT_DestroyAll(void);
 extern void Obj3260_Tramp_00337D20_D2A0(void);
@@ -7,14 +8,12 @@ extern void LSC_Finish(void);
 extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
 extern void SVM_DelCbSvr(int a0, int a1);
-extern void SVM_Finish(void);
 extern void ADXSJD_Finish(void);
 extern void func_0033F0F0(void);
 extern void SJMEM_Finish(void);
 extern void SJRBF_Finish(void);
 extern void SJUNI_Finish(void);
 extern void ADXCRS_Finish(void);
-extern void SVM_CallErr1(void *p);
 extern void ADXT_Destroy(char *p);
 extern char D_003C7420[];
 

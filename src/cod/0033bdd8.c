@@ -22,3 +22,17 @@ void func_0033BDD8(void)
     }
     D_007588B8 = 0;
 }
+
+/* Undoes one func_0033BE80: the last call clears the lock, unlock and other single callbacks, the
+ * groups' flags and counters (func_0033BDD8), and the error callback.
+ * func_0033BDD8 has to be defined above: with only its declaration, the branch at 0x33BEE0 comes
+ * out as bnel, 1 word differs (of 22). D_003E9944 is volatile because retail loads it again right
+ * after storing it (0x33BEDC); as a plain int it's 21 for 22 instructions. */
+__attribute__((section(".text.SVM_Finish")))
+void SVM_Finish(void)
+{
+    if (--D_003E9944 == 0) {
+        func_0033BDD8();
+        func_003A52F0(&D_007588B0, 0, sizeof(D_007588B0));
+    }
+}

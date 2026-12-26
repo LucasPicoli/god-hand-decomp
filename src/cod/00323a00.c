@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/IopXfer.h"
 #include "godhand/globals.h"
 #include "godhand/mwsfHn.h"
 
@@ -34,8 +35,6 @@ extern void dvCiExecHndl(char *a0);
 extern char D_003D9FE0[];
 extern void htCiExecHndl(char *a0);
 extern void LogPrintf(char *a0);
-extern int D_003E9068;
-extern void DTX_Destroy(int a0);
 extern void Tramp_sceSifFreeSysMemory_3B5A50(int a0);
 extern void DTX_Finish(void);
 
@@ -694,8 +693,7 @@ void SJX_Finish(void) {
     if (v0 != 0) {
         return;
     }
-    s0 = D_003E9068;
-    DTX_Destroy(s0);
+    DTX_Destroy(D_003E9068);
     D_003E9068 = 0;
     s0 = D_003E8DDC;
     if (s0 != 0) {

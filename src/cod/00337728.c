@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/IopXfer.h"
 
 extern const char *volatile D_003DF760;    /* "PS2RNA Ver.1.35 Build:..." banner pointer */
 extern int D_003E0720;
@@ -21,9 +22,9 @@ extern void DTX_Init(void);
 extern void func_00337A00(void);
 extern void func_00336F48(void);
 extern int sceSifAllocIopHeap(int size);
-extern int func_00332178(int a0, int a1, int a2, int a3);
-extern void func_00332378(int a0, void *cb, int a2);
-extern void func_00332388(int a0, void *cb, int a2);
+extern IopXfer *func_00332178(int a0, int a1, int a2, int a3);
+extern void func_00332378(IopXfer *x, void *cb, int a2);
+extern void func_00332388(IopXfer *x, void *cb, int a2);
 extern void ps2rna_rcvcbf(int a, int *p);
 extern void ps2rna_sndcbf(void);
 extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);

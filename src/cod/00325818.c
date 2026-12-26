@@ -7,7 +7,6 @@ extern void func_003258B8(void);
 extern void func_00325A58(void);
 extern void func_00325988(void);
 extern void func_00325B90(void);
-extern void SVM_Finish(void);
 
 __attribute__((section(".text.ADXM_ShutdownThrd")))
 void ADXM_ShutdownThrd(void)
