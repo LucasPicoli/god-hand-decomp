@@ -45,8 +45,6 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
 }
 
 extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
-extern void *func_002B6310(void *dst, void *node);
-extern void cNode_setLocalTranslation(void *self, void *v);
 extern void MtxCopy(void *dst, void *src);
 extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern void *func_002B62F8(void *a0, char *a1);
@@ -56,7 +54,6 @@ extern void func_002B6230(char *a0, float *a1);
 extern void MtxMultiply(void *dst, void *a, void *b);
 extern void func_002B6350(void *node, void *m);
 extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
-extern void cNode_setLocalScale(void *self, void *v);
 
 /* Push the position away from the origin, drop it, and add it to the velocity. */
 __attribute__((section(".text.func_003033A8")))
@@ -143,7 +140,7 @@ void func_00304940(cFxDrift *self)
     p.z = self->pos[2];
     p.w = 1.0f;
     VU0_SQC2_VF0_MEM(&v, 0);
-    func_002B6310(&d, self);
+    func_002B6310(&d, &self->base);
     v.x = d.x;
     v.y = d.y;
     v.z = d.z;
@@ -159,7 +156,7 @@ void func_00304940(cFxDrift *self)
     self->pos[0] = p.x;
     self->pos[1] = p.y;
     self->pos[2] = p.z;
-    cNode_setLocalTranslation(self, &v);
+    cNode_setLocalTranslation(&self->base, &v);
 }
 
 /* Count the release delay down; when it runs out, take the node out of the holder's frame into its own. */
@@ -191,9 +188,9 @@ void func_00304A48(cFxDrift *self)
     VU0_SQC2_VF0_MEM(&work[1], 0);
     func_00147C88(&work[1], m, 0);
     StoreVecFromFieldB0_2B6160(&work[2], self);
-    cNode_setLocalScale(self, &work[0]);
+    cNode_setLocalScale(&self->base, &work[0]);
     func_002B6230((char *)self, (float *)&work[1]);
-    cNode_setLocalTranslation(self, &work[2]);
+    cNode_setLocalTranslation(&self->base, &work[2]);
     vecSet(&work[3], self->pos[0], self->pos[1], self->pos[2]);
     VU0_SQC2_VF0_MEM(&z, 0);
     CopyVec3ToField30_147C40((float *)m, (float *)&z);

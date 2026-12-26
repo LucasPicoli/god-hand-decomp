@@ -23,7 +23,8 @@ typedef struct cObjLink {
 
 /* The object this steps: its ground mode, a fade counter and the motion node it syncs. */
 typedef struct cObjGround {
-    char unk000[0x120];
+    cNode base;                         /* 0x000 */
+    char unk0F4[0x120 - 0xF4];
     cObjLink *link;                     /* 0x120 0 when none */
     char unk124[0x188 - 0x124];
     float color[4];                     /* 0x188 copied to the motion node's tint */
@@ -42,8 +43,6 @@ typedef struct cObjGround {
 
 extern void func_002FBED0(void *self);
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void *CopyVec16From20_B62E0(void *dst, char *self);
-extern void cNode_setLocalScale(void *self, void *v);
 extern int func_00307118(void *p);
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);
@@ -106,9 +105,9 @@ void func_002E6868(cObjGround *self)
         o = self->mot;
         StoreVecFromFieldB0_2B6160(&v, self);
         cVec_copy3(o->pos, &v);
-        CopyVec16From20_B62E0(&v, (char *)self);
+        CopyVec16From20_B62E0(&v, &self->base);
         v.z = v.x;
-        cNode_setLocalScale(self, &v);
+        cNode_setLocalScale(&self->base, &v);
         func_002B60D0(&w, self);
         cVec_copy3(&self->mot->rot, &w);
         cVec_copy3(&self->mot->scale, &v);

@@ -13,6 +13,8 @@ extern void cModel_calcParts(void *model);
 extern void func_00107C68(void *self, void *work, void *model);
 extern void func_00283AA8(cEmLinked *self);
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
+/* Declared void here, so this file can't include cNode.h: with the header's cVec * return,
+ * cEffEmitter_spawnEffect has 7 words that differ (of 205). */
 extern void CopyVec16From20_B62E0(void *dst, void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void func_002FBED0(void *self);

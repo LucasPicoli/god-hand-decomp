@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/pl00.h"
+#include "godhand/cNode.h"
 #include "godhand/cSnd.h"
 #include "godhand/sndTiming.h"
 #include "godhand/vu0.h"
@@ -22,7 +23,6 @@ extern void cNode_clearActiveRecursive(void *self);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(void *parent);
 extern void MtxInverse(void *dst, void *src);
 extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *vec);
-extern void cNode_setLocalTranslation(void *self, void *v);
 extern int strlen(const char *s);
 extern void BlendWork_copyShortTable(void *self, void *src, short num);
 extern void BlendWork_copyTable(void *self, void *src, short num);
@@ -61,15 +61,16 @@ void cSnd_update(cSnd *self)
 __attribute__((section(".text.cNode_setTranslationFromWorld")))
 void cNode_setTranslationFromWorld(void *self, float *pos)
 {
-    char frame[0x60] __attribute__((aligned(16)));
-    char *vec;
+    /* The matrix in 0..3, the local translation in 4, the point in 5. */
+    cVec frame[6] __attribute__((aligned(16)));
+    cVec *vec;
     void *parent;
 
     cNode_clearActiveRecursive(self);
     parent = func_002B5E50(self);
     if (parent != 0) {
         MtxInverse(frame, (void *)CallThenReturnPlusB0_002B6420_2B61B0(parent));
-        vec = frame + 0x50;
+        vec = &frame[5];
     } else {
         VU0_VMOVE_XYZW(4, 0);
         VU0_VMR32_XYZW(5, 4);
@@ -79,14 +80,14 @@ void cNode_setTranslationFromWorld(void *self, float *pos)
         VU0_SQC2(5, frame, 0x20);
         VU0_SQC2(6, frame, 0x10);
         VU0_SQC2(7, frame, 0x0);
-        vec = frame + 0x50;
+        vec = &frame[5];
     }
     VU0_LQC2(4, pos, 0);
     VU0_SQC2(4, frame, 0x50);
     sceVu0ApplyMatrix(vec, frame, vec);
     VU0_LQC2(4, vec, 0);
     VU0_SQC2(4, frame, 0x40);
-    cNode_setLocalTranslation(self, frame + 0x40);
+    cNode_setLocalTranslation(self, &frame[4]);
 }
 
 extern char D_005E8140[];               /* request queue */

@@ -28,7 +28,8 @@ typedef struct cNode {
     unsigned char flagC;                /* 0x16 */
     char unk17[9];
     cVec scale;                         /* 0x20 local scale, 1.0 at construction */
-    char unk30[0x20];                   /* 0x30 local translation and rotation, cleared at construction */
+    cVec rot;                           /* 0x30 local rotation, cleared at construction */
+    cVec trans;                         /* 0x40 local translation, cleared at construction */
     char matLocal[0x40];                /* 0x50 local matrix */
     int unk90;                          /* 0x90 cleared at construction */
     char unk94[0xC];
@@ -36,6 +37,21 @@ typedef struct cNode {
     char matWorld[0x40];                /* 0xB0 world matrix */
     void *vt;                           /* 0xF0 method table */
 } cNode;
+typedef char cNode_scale_check[(int)&((cNode *)0)->scale == 0x20 ? 1 : -1];
+typedef char cNode_rot_check[(int)&((cNode *)0)->rot == 0x30 ? 1 : -1];
+typedef char cNode_trans_check[(int)&((cNode *)0)->trans == 0x40 ? 1 : -1];
+typedef char cNode_vt_check[(int)&((cNode *)0)->vt == 0xF0 ? 1 : -1];
+
+/* Set the node's local scale or translation to v's x, y and z; w is left alone. Nothing is copied
+ * when v is the node's own field. Both first clear flagC and run cNode_clearActiveRecursive
+ * (func_002B6400). Retail names them setLocalScale__5cNodeRC4cVec and
+ * setLocalTranslation__5cNodeRC4cVec. */
+void cNode_setLocalScale(cNode *self, const cVec *v);
+void cNode_setLocalTranslation(cNode *self, const cVec *v);
+/* *out = the node's local translation (func_002B6310) or local scale (CopyVec16From20_B62E0),
+ * all four components. Both return out. */
+cVec *func_002B6310(cVec *out, cNode *self);
+cVec *CopyVec16From20_B62E0(cVec *out, cNode *self);
 
 /* Sets the node's local translation to pos minus its parent's world position. */
 void cNode_setTranslationFromParent(void *self, cVec *pos);

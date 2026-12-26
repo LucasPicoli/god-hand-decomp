@@ -57,7 +57,6 @@ extern void func_003002B0(cFxTrail *self, void *pk);
 extern int func_00151398(void *mgr, int arg, int lod);
 extern long func_00151368(void *mgr, int id);
 extern void MtxCopy(void *dst, void *src);
-extern void *CopyVec16From20_B62E0(void *dst, void *self);
 extern float Tramp_001F7DF8_00101E28(void *v);
 extern void sceVu0FTOI4Vector(void *v0, void *v1);
 extern void func_002D5080(void *tex, int *w, int *h);
@@ -201,7 +200,7 @@ static inline void drawA(cFxTrail *self, float fade)
             m[3][1] = (float)(0x800 - D_003C118C / 2);
         }
     }
-    CopyVec16From20_B62E0(&scl, self);
+    CopyVec16From20_B62E0(&scl, &self->base);
     VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0->eye);
     CVEC_ZERO(side);
     CVEC_ZERO(up);
@@ -507,7 +506,7 @@ static inline void drawB(cFxTrail *self, float fade)
             m[3][1] = (float)(0x800 - D_003C118C / 2);
         }
     }
-    CopyVec16From20_B62E0(&scl, self);
+    CopyVec16From20_B62E0(&scl, &self->base);
     VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0->eye);
     CVEC_ZERO(side);
     CVEC_ZERO(up);

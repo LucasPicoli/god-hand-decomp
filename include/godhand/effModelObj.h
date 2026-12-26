@@ -13,6 +13,7 @@
 
 #include "godhand/cGameObj.h"
 #include "godhand/cModel.h"           /* cVtEnt */
+#include "godhand/cNode.h"
 
 #define EFFOBJ_MODEL_KIND   0x500     /* CreateObj kind of the model object */
 #define EFFOBJ_MODEL_ID     0xFFFF
@@ -26,7 +27,8 @@ typedef struct EffObjRec {
 } EffObjRec;
 
 typedef struct EffModelObj {
-    char unk000[0x104];
+    cNode base;                         /* 0x000 */
+    char unk0F4[0x104 - 0xF4];
     unsigned int effFlags;              /* 0x104 copied into the effect parameter */
     char unk108[0x110 - 0x108];
     EffObjRec *rec;                     /* 0x110 */
@@ -44,5 +46,7 @@ typedef struct EffModelObj {
     char unk2E9[0x300 - 0x2E9];
     float size;                         /* 0x300 */
 } EffModelObj;
+typedef char EffModelObj_rec_check[(int)&((EffModelObj *)0)->rec == 0x110 ? 1 : -1];
+typedef char EffModelObj_model_check[(int)&((EffModelObj *)0)->model == 0x2B0 ? 1 : -1];
 
 #endif

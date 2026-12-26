@@ -5,7 +5,6 @@
 extern void MtxCopy(void *mtx, void *src);
 extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
 extern char *D_005CAFF0;
-extern void cNode_setLocalTranslation(void *this, void *v);
 extern void func_002FBED0(void *this);
 
 /* sn-2.95.3-136 */
@@ -122,26 +121,26 @@ void func_002F4DC8(char *p, float *dst)
 #include "godhand/vu0.h"
 __attribute__((section(".text.func_002F6BB8")))
 void func_002F6BB8(char *this) {
-    char frame[0x50];
+    cVec frame[5];
     char *p;
-    char *q;
-    char *s;
-    char *u;
+    cVec *q;
+    cVec *s;
+    cVec *u;
     float t;
 
     VU0_LQC2(4, D_005CAFF0 + 0x210, 0);
     VU0_SQC2(4, frame, 0x0);
     p = this + 0x2B0;
-    q = frame + 0x10;
+    q = &frame[1];
     VU0_SQC2_VF0(frame, 0x20);
     VU0_LQC2(4, frame, 0x0);
     VU0_LQC2(5, p, 0);
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, frame, 0x20);
-    VU0_LQC2(4, frame + 0x20, 0);
+    VU0_LQC2(4, &frame[2], 0);
     VU0_SQC2(4, frame, 0x10);
     t = *(float *)(this + 0x2C0);
-    s = frame + 0x40;
+    s = &frame[4];
     VU0_LQC2(4, q, 0);
     VU0_SQC2(4, frame, 0x40);
     VU0_LQC2(4, frame, 0x40);
@@ -150,14 +149,16 @@ void func_002F6BB8(char *this) {
     VU0_SQC2(4, frame, 0x40);
     VU0_LQC2(4, s, 0);
     VU0_SQC2(4, frame, 0x30);
-    u = frame + 0x30;
+    u = &frame[3];
     VU0_LQC2(4, p, 0);
     VU0_SQC2(4, frame, 0x40);
     VU0_VADD_XYZ_IP(frame, 0x40, u);
     VU0_LQC2(4, s, 0);
     VU0_SQC2(4, frame, 0x20);
-    *(float *)(frame + 0x24) = *(float *)(this + 0x2B4);
-    cNode_setLocalTranslation(this, frame + 0x20);
+    /* (float *): a field of the untyped this. */
+    frame[2].y = *(float *)(this + 0x2B4);
+    /* (cNode *): this is an untyped char *; its record starts with a node. */
+    cNode_setLocalTranslation((cNode *)this, &frame[2]);
     func_002FBED0(this);
 }
 

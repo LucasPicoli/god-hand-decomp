@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cNode.h"
+#include "godhand/cVec.h"
 #include "godhand/motion.h"
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
@@ -7,7 +9,7 @@
 
 extern void func_002A84A8(void *a0, int a1, int a2, int a3, float f12);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
-extern void func_002B6400(int a0);
+extern void func_002B6400(void *a0);
 extern void CustomIDWork_SetNumber(void *self, int number);
 extern int SetField214PtrThenInit_1B6F38(void *obj);
 extern char *InitFields_1B6E90(char *a0);
@@ -27,16 +29,10 @@ void func_002A8578(void *obj, int motA, int motB, int mode, float start, int sel
 }
 
 __attribute__((section(".text.cNode_setLocalTranslation")))
-void cNode_setLocalTranslation(int a0, int a1)
+void cNode_setLocalTranslation(cNode *self, const cVec *v)
 {
-    char *d;
-    func_002B6400(a0);
-    d = (char*)a0 + 0x40;
-    if (d != (char*)a1) {
-        *(float*)((char*)a0 + 0x40) = *(float*)((char*)a1 + 0x0);
-        *(float*)(d + 0x4) = *(float*)((char*)a1 + 0x4);
-        *(float*)(d + 0x8) = *(float*)((char*)a1 + 0x8);
-    }
+    func_002B6400(self);
+    CVEC_ASSIGN_VEC(self->trans, *v);
 }
 
 __attribute__((section(".text.cCollisionSolidManage_CreateSphere")))
@@ -77,16 +73,10 @@ void cFILTER_gif_tag_end(int a0) {
 }
 
 __attribute__((section(".text.cNode_setLocalScale")))
-void cNode_setLocalScale(int a0, int a1)
+void cNode_setLocalScale(cNode *self, const cVec *v)
 {
-    char *d;
-    func_002B6400(a0);
-    d = (char*)a0 + 0x20;
-    if (d != (char*)a1) {
-        *(float*)((char*)a0 + 0x20) = *(float*)((char*)a1 + 0x0);
-        *(float*)(d + 0x4) = *(float*)((char*)a1 + 0x4);
-        *(float*)(d + 0x8) = *(float*)((char*)a1 + 0x8);
-    }
+    func_002B6400(self);
+    CVEC_ASSIGN_VEC(self->scale, *v);
 }
 
 __attribute__((section(".text.func_001C7DE0")))
