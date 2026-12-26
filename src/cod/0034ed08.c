@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 typedef struct Mv {
     char pad0[0x24];
@@ -18,15 +19,12 @@ typedef struct Sub {
     int f14;
 } Sub;
 
-extern int GetArrayElemA0C_35A1C8(void *hn, int id);
 extern int sfmps_AutoVchPlay(void *hn, int t);
-
-
 extern void SFMPVP_Unput(void *hn, int n);
 extern void SFMPVP_SearchPsc(void *hn, char *data, int n);
 
 __attribute__((section(".text.sfmps_CopyVideo")))
-int sfmps_CopyVideo(void *hn, int t, char *data, int len, void *ctx)
+int sfmps_CopyVideo(void *hn, int t, char *data, int len, long pts)
 {
     Sub *sub;
     Mv *mv;
@@ -66,7 +64,7 @@ store:
     if (cur != t) return 1;
     len = SFMPVP_Put(hn, data, len);
     if (len <= 0) return 0;
-    r = sfmps_CopyDstBuft(hn, sub->f14, data, len, ctx);
+    r = sfmps_CopyDstBuft(hn, sub->f14, data, len, pts);
     if (r != 1) {
         SFMPVP_Unput(hn, len);
     } else {

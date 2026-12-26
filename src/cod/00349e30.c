@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/Sfd.h"
 
 extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
@@ -20,7 +21,7 @@ extern void sfxalp_InitLibWork(void);
 extern void AC3CNV_TermSupply(void);
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
-extern int func_0034C2D0(int a0, int a1, int a2, int a3);
+extern int func_0034C2D0(void *a0, int a1, void *a2, int a3);
 extern int sfbuf_RingAddSub(int a0, int a1, int a2, int a3);
 extern void func_0036CD48(void *a0);
 extern void SFD_SetOutVol(int a0, int a1);
@@ -95,10 +96,18 @@ __attribute__((section(".text.sfadxt_GetTermDst")))
 int sfadxt_GetTermDst(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x2010)); }
 
 __attribute__((section(".text.func_0034C2A0")))
-int func_0034C2A0(int a0, int a1, int a2) { return func_0034C2D0(a0, a1, a2, 0); }
+int func_0034C2A0(struct SftimHn *hn, int ch, SfdRbSpan *span)
+{
+    return func_0034C2D0(hn, ch, span, 0);
+}
 
 __attribute__((section(".text.func_0034C378")))
-int func_0034C378(int a0, int a1, int a2) { return sfbuf_RingAddSub(a0, a1, a2, 0); }
+int func_0034C378(struct SftimHn *hn, int ch, int len, int tag)
+{
+    /* tag isn't read: 0x34C37C puts 0 in its register. (int): sfbuf_RingAddSub is
+     * declared with an int */
+    return sfbuf_RingAddSub((int)hn, ch, len, 0);
+}
 
 __attribute__((section(".text.SFBUF_RingAddRead")))
 void SFBUF_RingAddRead(int a0, int a1, int a2) { sfbuf_RingAddSub(a0, a1, a2, 1); }

@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
+#include "godhand/sftim.h"
 
 extern void MWSFSVM_Error();
 extern signed char D_003EAEC8[];

@@ -1,6 +1,7 @@
 /* cygnus-2.96: Sofdec end-code check: latch the end flag and offset on an end code, finish the stream
  * on an effective end code, and say whether more data is needed. */
 #include "godhand/MpsDec.h"
+#include "godhand/sftim.h"
 
 typedef struct {
     char pad0[0x3C];
@@ -23,7 +24,6 @@ typedef struct {
 
 extern int SFBUF_GetRTot(SfdEndView *w, int arg);
 extern int sfmps_IsEffectiveEndcode(SfdEndView *w, int code);
-extern void sfmps_SetTermDst(SfdEndView *w, int flag);
 extern void sfmps_ShortSupply(SfdEndView *w, int *out);
 
 __attribute__((section(".text.sfmps_ChkSupply")))
@@ -48,7 +48,8 @@ int sfmps_ChkSupply(SfdEndView *w, unsigned char *buf, int len, int len2)
         code = 0;
     }
     if (sfmps_IsEffectiveEndcode(w, code)) {
-        sfmps_SetTermDst(w, 1);
+        /* (SftimHn *): SfdEndView is this file's view of the handle */
+        sfmps_SetTermDst((SftimHn *)w, 1);
         return 0;
     }
     if (len2 < 4) {

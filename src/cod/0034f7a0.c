@@ -4,17 +4,17 @@
 __attribute__((section(".text.sfmps_GetPrepDst")))
 int sfmps_GetPrepDst(SfdHn *hn)
 {
-    SfdChSet *set = &hn->ch;
+    SfdChIds *set = &hn->ch;
     int ret = 0;
 
-    if (set->chA != SFD_CH_NONE) {
-        ret = SFBUF_GetPrepFlg(hn, set->chA);
+    if (set->audio != SFD_CH_NONE) {
+        ret = SFBUF_GetPrepFlg(hn, set->audio);
     }
-    if (set->chB != SFD_CH_NONE) {
-        ret |= SFBUF_GetPrepFlg(hn, set->chB);
+    if (set->video != SFD_CH_NONE) {
+        ret |= SFBUF_GetPrepFlg(hn, set->video);
     }
-    if (set->chC != SFD_CH_NONE) {
-        ret |= SFBUF_GetPrepFlg(hn, set->chC);
+    if (set->other != SFD_CH_NONE) {
+        ret |= SFBUF_GetPrepFlg(hn, set->other);
     }
     return ret;
 }
@@ -22,15 +22,15 @@ int sfmps_GetPrepDst(SfdHn *hn)
 __attribute__((section(".text.sfmps_SetPrepDst")))
 void sfmps_SetPrepDst(SfdHn *hn, int arg)
 {
-    SfdChSet *set = &hn->ch;
+    SfdChIds *set = &hn->ch;
 
-    if (set->chA != SFD_CH_NONE) {
-        SFBUF_SetPrepFlg(hn, set->chA, arg);
+    if (set->audio != SFD_CH_NONE) {
+        SFBUF_SetPrepFlg(hn, set->audio, arg);
     }
-    if (set->chB != SFD_CH_NONE) {
-        SFBUF_SetPrepFlg(hn, set->chB, arg);
+    if (set->video != SFD_CH_NONE) {
+        SFBUF_SetPrepFlg(hn, set->video, arg);
     }
-    if (set->chC != SFD_CH_NONE) {
-        SFBUF_SetPrepFlg(hn, set->chC, arg);
+    if (set->other != SFD_CH_NONE) {
+        SFBUF_SetPrepFlg(hn, set->other, arg);
     }
 }

@@ -31,9 +31,40 @@ typedef struct SfdTrack {
 } SfdTrack;
 typedef char SfdTrack_size_check[(sizeof(SfdTrack) == 0x74) ? 1 : -1];
 
+/* The user data callback's record, in the handle at 0x12E0 (0x358DC0-0x358DC8). The function at
+ * D_003EE2FC gets its address (0x34F2DC); the one at D_003EE2F8, that of a copy (0x358DD4). */
+typedef struct SfdUsrCb {
+    int fn;
+    int a1;
+    int a2;
+} SfdUsrCb;
+
+/* The free or filled part of a track's ring buffer, as two runs, because it may wrap: ptr1 and len1
+ * are the part after the wrap. func_0034C2D0 zeroes the words up to 0x18 (0x34C30C), so the record
+ * is at least 0x1C bytes. The word at 0x1C isn't proven: 0x20 is the room the record has on
+ * sfmps_CopyDstBuft's stack (0x34F20C, 0x34F2A4). */
+typedef struct SfdRbSpan {
+    char *ptr0;                         /* 0x00 */
+    int len0;                           /* 0x04 */
+    char *ptr1;                         /* 0x08 */
+    int len1;                           /* 0x0C */
+    int unk10;
+    int tag;                            /* 0x14 */
+    int unk18;
+    int unk1C;
+} SfdRbSpan;
+typedef char SfdRbSpan_size_check[(sizeof(SfdRbSpan) == 0x20) ? 1 : -1];
+
 typedef struct SfdHandle {
     char unk0000[0x1310];
     SfdTrack track[1];                  /* 0x1310 indexed by track number */
 } SfdHandle;
+
+struct SftimHn;
+
+/* The ring buffer of track ch: func_0034C2D0 (0x34C2B0) and sfbuf_RingAddSub (0x34C388) with a last
+ * argument of 0. tag isn't read: 0x34F354 passes it, and 0x34C37C puts 0 in its register. */
+extern int func_0034C2A0(struct SftimHn *hn, int ch, SfdRbSpan *span);
+extern int func_0034C378(struct SftimHn *hn, int ch, int len, int tag);
 
 #endif

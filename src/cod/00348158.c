@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern void sfmps_SetOption(void *a0);
 extern void sfmps_ProcPrep(void *a0);
@@ -6,7 +7,6 @@ extern void func_00346968(void *a0, int *a1, int *a2);
 extern void mwPlyReleaseLp(void *a0);
 extern void SFPLY_MeasureFps(int *a0);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int *a0);
-extern int GetArrayElemA0C_35A1C8(int *a0, int a1);
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
 
@@ -16,7 +16,8 @@ extern int GetArrayElemA0C_35A1C8(int *a0, int a1);
 __attribute__((section(".text.sfmps_ExecServerSub")))
 int sfmps_ExecServerSub(char *a0) {
     int r;
-    if (sfmps_GetTermDst(a0) == 1)
+    /* (SftimHn *): this function has the handle as a char * */
+    if (sfmps_GetTermDst((SftimHn *)a0) == 1)
         return 0;
     sfmps_SetOption(a0);
     r = sfmps_DecodeSomeUnit(a0);
