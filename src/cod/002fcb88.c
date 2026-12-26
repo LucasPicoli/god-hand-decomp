@@ -3,11 +3,11 @@
 #include "godhand/cFxBurst.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 
 extern void func_002B62F8(void *a0, char *a1);
 extern void MtxCopy(void *dst, void *src);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_002B6230(char *a0, float *a1);
 
@@ -47,7 +47,7 @@ void cFxBurst_releaseFromParent(cFxBurst *self)
         MtxCopy(pm, CallThenReturnPlusB0_002B6420_2B61B0((void *)func_002B5E50(self)));
         VU0_SQC2_VF0_MEM(&t, 0);
         pt = &t;
-        CopyVec3ToField30_147C40((float *)pm, (float *)pt);
+        CopyVec3ToField30_147C40(pm[0], pt);
         sceVu0ApplyMatrix(pv, pm, pv);
         self->pos[0] = v.x;
         self->pos[1] = v.y;

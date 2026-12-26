@@ -45,8 +45,9 @@ typedef struct cOmWeapon {
     float unk66C;                           /* 0x66C */
     struct cGameObj *thrower;               /* 0x670 the fighter that threw it (setThrow's cGameObj argument) */
     float fallVel;                          /* 0x674 vertical speed while dropping; func_001C9AF0 uses it as a frame countdown */
-    /* func_001CCA08 adds it to pos.y (0x1CCAD0); func_001CA5C8 uses it as a sound countdown:
-     * 1.0 at the start (0x1CA688), lowered each frame, back to 4.0 when it runs out (0x1CAF74) */
+    /* func_001CCA08 adds it to pos.y (0x1CCAD0), then to spin (0x1CCCD4); func_001CA5C8 uses it
+     * as a sound countdown: 1.0 at the start (0x1CA688), lowered each frame, back to 4.0 when it
+     * runs out (0x1CAF74) */
     float speed;                            /* 0x678 */
     char unk67C[0x4];
     /* the XZ distance from the thrower (0x1CA8EC); func_001CA5C8 keeps the weapon that far out
@@ -55,13 +56,12 @@ typedef struct cOmWeapon {
     char unk684[0x4];
     unsigned char waterHit;                 /* 0x688 set once LineObj_checkWaterHit finds water */
     char unk689[0x7];
-    int target;                             /* 0x690 object the weapon was thrown at */
+    struct cGameObj *target;                /* 0x690 object the weapon was thrown at */
     float spin;                             /* 0x694 */
     char unk698[0x8];
-    int unk6A0;                             /* 0x6A0 */
-    float unk6A4;                           /* 0x6A4 */
-    float unk6A8;                           /* 0x6A8 */
-    char unk6AC[0x4];
+    /* the offset from the target that func_001CCA08 turns by spin (0x1CCC9C); func_001CFD60
+     * sets its x, y and z to 0, 2..4 and 7..9 */
+    cVec orbit;                             /* 0x6A0 */
     cOmWeaponPiece piece[COMWEAPON_PIECE_NUM];/* 0x6B0 debris pieces spawned when it breaks */
 } cOmWeapon;
 
@@ -89,6 +89,8 @@ typedef char cOmWeapon_size_check[(sizeof(cOmWeapon) == 0x790) ? 1 : -1];
 typedef char cOmWeapon_chk_speed[(int)&((cOmWeapon *)0)->speed == 0x678 ? 1 : -1];
 typedef char cOmWeapon_chk_throwerDist[(int)&((cOmWeapon *)0)->throwerDist == 0x680 ? 1 : -1];
 typedef char cOmWeapon_chk_waterHit[(int)&((cOmWeapon *)0)->waterHit == 0x688 ? 1 : -1];
+typedef char cOmWeapon_chk_orbit[(int)&((cOmWeapon *)0)->orbit == 0x6A0 ? 1 : -1];
+typedef char cOmWeapon_chk_piece[(int)&((cOmWeapon *)0)->piece == 0x6B0 ? 1 : -1];
 
 /* Once per weapon: cast a line from posA to pos and, on a water surface,
  * splash and play the splash sound. */
@@ -104,8 +106,11 @@ void Obj1D00_SetState_7_1A_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_A(cOmBase *self);
 void Obj1D00_SetState_7_16(cOmBase *self);
 int Obj1D00_GetField_665(cOmWeapon *self);
+/* Circle the thrown weapon round its target, state 0xC: row 12 of D_003BDE98 (0x3BDEFC),
+ * 001cca08.cc. */
+void func_001CCA08(cOmWeapon *self);
 /* Throw a weapon at target with a random arc and spin and enter state 0xC. */
-void func_001CFD60(cOmWeapon *self, int target);
+void func_001CFD60(cOmWeapon *self, struct cGameObj *target);
 /* Hand weapon a1 to parent a0 with the hold offsets of type a2 (two loaders with the same table). */
 void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
 /* Attach weapon to parent a0 with the part and hold offsets type a2 picks; nothing when weapon is 0. */

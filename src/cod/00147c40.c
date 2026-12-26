@@ -1,10 +1,11 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/mtx.h"
 
 __attribute__((section(".text.CopyVec3ToField30_147C40")))
-void CopyVec3ToField30_147C40(float *a0, float *a1) {
-    a0[12] = a1[0];
-    a0[13] = a1[1];
-    a0[14] = a1[2];
+void CopyVec3ToField30_147C40(float *mtx, const cVec *pos) {
+    mtx[12] = pos->x;
+    mtx[13] = pos->y;
+    mtx[14] = pos->z;
 }
 
 __attribute__((section(".text.SetMotionStep")))

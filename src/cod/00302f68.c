@@ -1,13 +1,13 @@
 /* sn-2.95.3-136 */
 #include "godhand/cOmBase.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
 extern void sceVu0MulVector(void *a0, void *a1, void *a2);
 extern int func_002B6328(int a0);
 extern void cNode_setTranslationFromWorld(void *self, float *pos);
 extern void MtxCopy(void *dst, void *src);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 
 /* The particle's resource record: the phases of its life, as fractions of it. */
 typedef struct espPtclData {
@@ -92,7 +92,7 @@ void func_00302F68(espPtcl *self)
     }
     MtxCopy(mtx, (void *)func_002B6328((int)self));
     cVec_zero(&a);
-    CopyVec3ToField30_147C40(mtx, (float *)&a);
+    CopyVec3ToField30_147C40(mtx, &a);
     cVec_set4(&a, self->vel[0], self->vel[1], self->vel[2], 1.0f);
     sceVu0MulVector(&tmp, &a, &self->scale);
     sceVu0ApplyMatrix(&move, mtx, &tmp);
