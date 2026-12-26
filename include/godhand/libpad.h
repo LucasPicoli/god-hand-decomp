@@ -34,7 +34,7 @@ typedef struct PadCmd {
 typedef struct {
     PadData *buf;                       /* 0x00 the two DMA frames */
     PadCmd *cmd;                        /* 0x04 */
-    unsigned int iopCmd;                /* 0x08 IOP address of the two command buffers */
+    PadCmd *iopCmd;                     /* 0x08 the two command buffers, an IOP address */
     int dmaid;                          /* 0x0C last command DMA */
     int open;                           /* 0x10 */
     int unk14;
@@ -70,6 +70,7 @@ typedef struct {
 } PadSifAlign;
 
 extern PadInfoT D_0077C110[2][4];
+extern PadCmd D_0077C200[2][4];         /* each slot's command block */
 extern PadSif D_0077C300;
 extern SifRpcClientData D_0077C0C0[2];  /* the pad RPC clients, bound to servers 0x80000100 and 0x80000101 */
 

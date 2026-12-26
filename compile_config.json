@@ -5351,6 +5351,10 @@
       "compiler": "ee-2.9-991111"
     },
     {
+      "path": "src/cod/00396048.c",
+      "compiler": "ee-2.9-991111"
+    },
+    {
       "path": "src/cod/0032af40.c",
       "compiler": "cygnus-2.96"
     },
@@ -13384,6 +13388,10 @@
     },
     {
       "path": "src/cod/00397780.c",
+      "compiler": "ee-2.9-991111"
+    },
+    {
+      "path": "src/cod/003979e0.c",
       "compiler": "ee-2.9-991111"
     },
     {
@@ -39239,7 +39247,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x00396048",
       "size": 136,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/00396048.c"
     },
     {
       "name": "func_003960D0",
@@ -39340,7 +39349,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x003979E0",
       "size": 484,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/003979e0.c"
     },
     {
       "name": "scePadGetDmaStr",

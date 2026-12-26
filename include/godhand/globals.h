@@ -1967,6 +1967,8 @@ extern char D_0045DFC8[];
 extern int D_0045DFE0[10];
 extern char D_0045E038[];
 extern char D_0045E060[];
+extern char D_0045E0A8[];
+extern char D_0045E0D8[];
 extern char D_0045E1A8[];
 extern char D_0045E1B8[];
 extern char D_0045E1C8[];
