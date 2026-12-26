@@ -5,8 +5,8 @@
 
 #include "godhand/sif.h"
 
-__attribute__((section(".text.func_003B2B90")))
-void *func_003B2B90(sceSifRpcState *s) {
+__attribute__((section(".text._sceRpcGetFPacket")))
+void *_sceRpcGetFPacket(sceSifRpcState *s) {
     int mod = s->rdataTableIdx % s->rdataTableLen;
     char *r = (char *)s->rdataTable + (mod << 6);
     s->rdataTableIdx = mod + 1;

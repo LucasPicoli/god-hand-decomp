@@ -12,7 +12,7 @@ __attribute__((section(".text._sceRpcGetFPacket2")))
 void *_sceRpcGetFPacket2(sceSifRpcServerData *q, int i)
 {
     if (i < 0 || i >= q->fpacket_max) {
-        return func_003B2B90(q);
+        return _sceRpcGetFPacket(q);
     }
     return q->fpacket + i * 64;
 }

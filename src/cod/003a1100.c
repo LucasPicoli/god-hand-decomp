@@ -17,8 +17,8 @@ typedef struct {
 	int frame_centre_vertical_offset[3];	/* 0x1A8 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A1100")))
-void func_003A1100(Mpeg *v)
+__attribute__((section(".text._pictureDisplayExtension")))
+void _pictureDisplayExtension(Mpeg *v)
 {
 	int n;
 	int i;

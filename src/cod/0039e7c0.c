@@ -17,14 +17,14 @@ void _sceMpegWaitIpuIdle(void *m) {
             if (cmd == 0x20000000 || cmd == 0x30000000 || cmd == 0x40000000) {
                 if ((unsigned int)v < 0x20) {
                     if (*(volatile int *)0x1000B420 == 0) {
-                        func_0039AB98(*(int *)((char *)m + 0x868));
+                        _sceMpegDispatchMpegCbNodata(*(int *)((char *)m + 0x868));
                         cnt = 0;
                         if (*(int *)((char *)m + 0x878) != 0) goto stop;
                     }
                 }
             }
             if (cnt++ >= 0x1389) {
-                func_0039AB98(*(int *)((char *)m + 0x868));
+                _sceMpegDispatchMpegCbNodata(*(int *)((char *)m + 0x868));
                 cnt = 0;
                 if (*(int *)((char *)m + 0x878) != 0) {
                 stop:

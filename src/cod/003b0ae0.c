@@ -19,7 +19,7 @@ extern int DeleteSema(int semid);
 extern int WaitSema(int semid);
 extern unsigned int TimerUSec2BusClock(unsigned int sec, unsigned int usec);
 
-extern int func_003B0D20(int a0, int a1, int a2, int semid);
+extern int _DelayThreadHandler(int a0, int a1, int a2, int semid);
 
 __attribute__((section(".text.DelayThread")))
 int DelayThread(unsigned int usec)
@@ -40,7 +40,7 @@ int DelayThread(unsigned int usec)
     if (semid < 0) {
         return 0x80008003;
     }
-    alid = func_003B7768(TimerUSec2BusClock(0, usec), (void *)func_003B0D20,
+    alid = SetTimerAlarm(TimerUSec2BusClock(0, usec), (void *)_DelayThreadHandler,
                          (void *)semid);
     if (alid < 0) {
         DeleteSema(semid);

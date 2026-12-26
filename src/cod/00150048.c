@@ -136,8 +136,8 @@ void func_00386D48(void) {
     SdeVoiceExecute();
 }
 
-__attribute__((section(".text.func_00395180")))
-void func_00395180(void) {
+__attribute__((section(".text.snDllCacheFlush")))
+void snDllCacheFlush(void) {
     FlushCache(0);
     FlushCache(2);
 }
@@ -164,8 +164,8 @@ void func_003AD130(void) {
     Obj0000_Get_D_0045FB80_3AD118(D_003FA62C);
 }
 
-__attribute__((section(".text.func_003B7AA8")))
-void func_003B7AA8(int a0) {
+__attribute__((section(".text.kputs")))
+void kputs(int a0) {
     int local;
     local = a0;
     Deci2Call(0x10, &local);

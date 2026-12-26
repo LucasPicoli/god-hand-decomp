@@ -40,7 +40,7 @@ int func_0039A140(char *a0)
     do {
         if (s3 != -1) {
             do {
-                s2 = func_003A0E28(s0);
+                s2 = _sceMpegNextHeader(s0);
                 if (s2 < 0) return -1;
                 if (s2 == 0) break;
                 if (*(int *)(s0 + 0x184) == *(int *)(s0 + 0xE8)) break;
@@ -48,23 +48,23 @@ int func_0039A140(char *a0)
         }
         switch (s2) {
         case 0:
-            func_0039B810(s1);
+            _sceMpegFlush(s1);
             *(int *)(s0 + 0x0) = 1;
             break;
         case 1:
             *(int *)(s0 + 0xBC) = 0;
             *(int *)(s0 + 0xB8) = 0;
             *(int *)(s0 + 0xB4) = 0;
-            s3 = func_0039AC10(s1, 0, *(int *)(s0 + 0xA8));
+            s3 = _decodeOrSkip(s1, 0, *(int *)(s0 + 0xA8));
             *(int *)(s0 + 0xB4) = *(int *)(s0 + 0xB4) + 1;
             break;
         case 2:
-            s3 = func_0039AC10(s1, *(int *)(s0 + 0xB8), *(int *)(s0 + 0xAC));
+            s3 = _decodeOrSkip(s1, *(int *)(s0 + 0xB8), *(int *)(s0 + 0xAC));
             *(int *)(s0 + 0xB8) = *(int *)(s0 + 0xB8) + 1;
             break;
         case 3:
         case 4:
-            s3 = func_0039AC10(s1, *(int *)(s0 + 0xBC), *(int *)(s0 + 0xB0));
+            s3 = _decodeOrSkip(s1, *(int *)(s0 + 0xBC), *(int *)(s0 + 0xB0));
             *(int *)(s0 + 0xBC) = *(int *)(s0 + 0xBC) + 1;
             break;
         }

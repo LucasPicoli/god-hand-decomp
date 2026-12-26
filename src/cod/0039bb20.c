@@ -61,8 +61,8 @@ static __inline__ void MpegCsc_run(MpegCscDec *dec, unsigned int buf, int mbCoun
 /* Send the decoded picture to the IPU (in 0xFFFF-quadword pieces through the
  * channel 4 handler when it is larger) and colour-convert it into the output
  * buffer, in one command when it has fewer than 0x400 macroblocks. */
-__attribute__((section(".text.func_0039BB20")))
-void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
+__attribute__((section(".text._sceMpegCscStoreRefImage")))
+void _sceMpegCscStoreRefImage(MpegCscDec *dec, MpegCscPic *pic)
 {
     MpegCbData cb;
     MpegDmaRest rest;
@@ -87,7 +87,7 @@ void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
     rest.qwc = mbCount * 0x18;
     rest.madr = pic->data & 0x0FFFFFFF;
     if (rest.qwc > 0xFFFF) {
-        hid = AddDmacHandler2(DMA_CH_IPU_TO, (int (*)(int, void *))func_0039C140, 0, &rest);
+        hid = AddDmacHandler2(DMA_CH_IPU_TO, (int (*)(int, void *))_ch4dma, 0, &rest);
         D_STAT = 0x10;
         func_003B0810(DMA_CH_IPU_TO);
         oldstat = DIntr();
@@ -101,7 +101,7 @@ void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
         if (oneCmd)
             MpegCsc_run(dec, dec->outBuf, mbCount);
         else
-            func_0039B960(dec, dec->outBuf, mbCount);
+            _doCSC2(dec, dec->outBuf, mbCount);
         func_003B07A8(DMA_CH_IPU_TO);
         RemoveDmacHandler(DMA_CH_IPU_TO, hid);
     } else {
@@ -115,7 +115,7 @@ void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
         if (oneCmd)
             MpegCsc_run(dec, dec->outBuf, mbCount);
         else
-            func_0039B960(dec, dec->outBuf, mbCount);
+            _doCSC2(dec, dec->outBuf, mbCount);
     }
     cb.type = 3;
     _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);

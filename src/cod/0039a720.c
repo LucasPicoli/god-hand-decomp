@@ -33,12 +33,12 @@ typedef int (*cbfn)();
 
 
 
-extern void func_0039B810(Mpeg *m);
-extern void func_0039B8D0(Ctx *c, int a, int b);
+extern void _sceMpegFlush(Mpeg *m);
+extern void _sceMpegOutputFrame(Ctx *c, int a, int b);
 
 
-__attribute__((section(".text.func_0039A720")))
-int func_0039A720(Mpeg *m, int p2, int p3)
+__attribute__((section(".text._decodeOrSkipField")))
+int _decodeOrSkipField(Mpeg *m, int p2, int p3)
 {
     Ctx *c;
     int first;
@@ -56,27 +56,27 @@ int func_0039A720(Mpeg *m, int p2, int p3)
         m->f008 = 0;
         c->f008 = 1;
     }
-    if (func_0039A2F8(c, 0) != 0 && first != 0)
-        func_0039ACD8(c);
+    if (_updateRefImage(c, 0) != 0 && first != 0)
+        _decPicture(c);
     if (c->f878 != 0) return 0;
     c->f130 = 1;
-    if (func_003A0E28(c) == 0) {
-        func_0039B810(m);
+    if (_sceMpegNextHeader(c) == 0) {
+        _sceMpegFlush(m);
         c->f000 = 1;
         return 0;
     }
     want = (c->f0E8 == 1) ? 2 : 1;
     if (c->f184 != want) return -1;
     r = 0;
-    if (func_0039A2F8(c, 1) != 0)
+    if (_updateRefImage(c, 1) != 0)
         r = 1;
     ret = 0;
     if (r != 0 && first != 0) {
-        if (func_0039ACD8(c) != 0)
+        if (_decPicture(c) != 0)
             ret = 1;
     }
     if (c->f878 != 0) return 0;
-    func_0039B8D0(c, c->f128, c->f004);
+    _sceMpegOutputFrame(c, c->f128, c->f004);
     c->f130 = 0;
     m->f008 = c->f128 - c->f0C0;
     c->f128 = c->f128 + 1;

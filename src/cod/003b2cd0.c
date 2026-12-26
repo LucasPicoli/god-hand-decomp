@@ -51,8 +51,8 @@ typedef struct _sif_rpc_rpkt {
 extern int isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
                           void *src, void *dst, int size);
 
-__attribute__((section(".text.func_003B2CD0")))
-unsigned int func_003B2CD0(int id, int t, int c, sceSifRpcRpkt *p)
+__attribute__((section(".text._alarm_rdata")))
+unsigned int _alarm_rdata(int id, int t, int c, sceSifRpcRpkt *p)
 {
     return isceSifSendCmd(0x80000008, p, 64, p->src, p->dst, p->size) ? 0 : 0x800;
 }
@@ -60,8 +60,8 @@ unsigned int func_003B2CD0(int id, int t, int c, sceSifRpcRpkt *p)
 extern int isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
                           void *src, void *dst, int size);
 
-__attribute__((section(".text.func_003B2E38")))
-unsigned int func_003B2E38(int id, int t, int c, void *rd)
+__attribute__((section(".text._alarm_bind")))
+unsigned int _alarm_bind(int id, int t, int c, void *rd)
 {
     return isceSifSendCmd(0x80000008, rd, 64, 0, 0, 0) ? 0 : 0x800;
 }
@@ -72,7 +72,7 @@ void sceSifRpcLoop(void *qd)
     void *sd;
 
     for (;;) {
-        while ((sd = func_003B35F8(qd)) != 0) {
+        while ((sd = sceSifGetNextRequest(qd)) != 0) {
             sceSifExecRequest(sd);
         }
         SleepThread();

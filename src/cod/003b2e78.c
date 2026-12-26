@@ -1,8 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sif.h"
 
-extern void func_003B2E38(void *p);
-extern void func_003B7898(int a, void (*f)(void *), void *p);
+extern void _alarm_bind(void *p);
+extern void iSetTimerAlarm(int a, void (*f)(void *), void *p);
 
 typedef struct {
     int pad00[2];
@@ -33,7 +33,7 @@ void _request_bind(void *packet, void *q)
     sceSifRpcPkt *p;
     sceSifServeHdr *sd;
 
-    p = func_003B2B90(q);
+    p = _sceRpcGetFPacket(q);
     {
         int t1 = cd->f14;
         int t2 = cd->f1C;
@@ -41,7 +41,7 @@ void _request_bind(void *packet, void *q)
         p->f1C = t2;
     }
     p->f20 = 0x80000009;
-    sd = func_003B2DE8(cd->f20, q);
+    sd = _search_svdata(cd->f20, q);
     if (sd == 0) {
         p->f24 = 0;
         p->f28 = 0;
@@ -50,6 +50,6 @@ void _request_bind(void *packet, void *q)
         p->f28 = sd->f08;
     }
     if (isceSifSendCmd(0x80000008, p, 0x40, 0, 0, 0) == 0) {
-        func_003B7898(0x800, func_003B2E38, p);
+        iSetTimerAlarm(0x800, _alarm_bind, p);
     }
 }

@@ -8,7 +8,7 @@ they are shared engine/runtime code. Regenerate the source list with
 Match approach: write C, compile with the project flags, compare .text bytes.
 ~30%% match first-try (clean compute-and-return); the rest need register/
 schedule tweaks (permuter) or canonical library source. Matched so far:
-ADXB_SetAc3DecSmpl, ADXF_CALC_BYTE2SCT, SFTIM_InitTcode, mpslib_InitSys, sfmpv_InitComplementPts, mpslib_InitPket, sfxalp_InitHn, sfmps_InitInf, sftrn_InitTrData, func_003B67E8, kputchar, func_003B2B90, func_003217F0, dvci_getnumtr_lower, htci_getnumtr_lower, sfadxt_GetFreeChunk, SFTIM_GetNextItime, func_003A93A8, decode_uleb128, func_002B9DB8, func_002BA3F0.
+ADXB_SetAc3DecSmpl, ADXF_CALC_BYTE2SCT, SFTIM_InitTcode, mpslib_InitSys, sfmpv_InitComplementPts, mpslib_InitPket, sfxalp_InitHn, sfmps_InitInf, sftrn_InitTrData, func_003B67E8, kputchar, _sceRpcGetFPacket, func_003217F0, dvci_getnumtr_lower, htci_getnumtr_lower, sfadxt_GetFreeChunk, SFTIM_GetNextItime, func_003A93A8, decode_uleb128, func_002B9DB8, func_002BA3F0.
 
 NEWLIB COMPILER (ee-2.9-991111): the 0x003Bxxxx library region is newlib code,
 NOT cygnus. Functions there that look 1 insn short under the default compiler

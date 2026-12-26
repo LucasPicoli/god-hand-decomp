@@ -21,8 +21,8 @@ typedef struct {
 	int is_mpeg2;			/* 0x858 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A07C8")))
-void func_003A07C8(Mpeg *v)
+__attribute__((section(".text._sequenceExtension")))
+void _sequenceExtension(Mpeg *v)
 {
 	unsigned int n;
 	unsigned int m;

@@ -29,8 +29,8 @@ typedef struct MpegMcState {
     void *pred;                         /* 0x830 prediction buffer */
 } MpegMcState;
 
-void func_0039EEA8(void *dst, void *src);
-void func_0039EDB8(void *dst, void *pred, void *residual);
+void _copyRefImage(void *dst, void *src);
+void _copyAddRefImage(void *dst, void *pred, void *residual);
 
 /* Run motion compensation for set f: the prediction steps, then the copy or
  * add of residual and prediction into the destination. */
@@ -49,10 +49,10 @@ void _doMC(MpegMcState *s, int f)
         _sceMpegError(s, D_0045E6C8);
     }
     if (s->mc[f].intra) {
-        func_0039EEA8(s->mc[f].dst, s->mc[f].residual);
+        _copyRefImage(s->mc[f].dst, s->mc[f].residual);
     } else if (s->mc[f].skipped) {
-        func_0039EEA8(s->mc[f].dst, s->pred);
+        _copyRefImage(s->mc[f].dst, s->pred);
     } else {
-        func_0039EDB8(s->mc[f].dst, s->pred, s->mc[f].residual);
+        _copyAddRefImage(s->mc[f].dst, s->pred, s->mc[f].residual);
     }
 }

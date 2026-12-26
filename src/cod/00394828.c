@@ -7,8 +7,8 @@
 /* Relocate a loaded table by base: move its pointers, resolve its entries,
  * apply the packed local relocations and the symbol relocations, add base to
  * each nonzero word of ptrs, then link it at the end of the table list. Returns 0, or the step that failed. */
-__attribute__((section(".text.func_00394828")))
-int func_00394828(RegTbl *tbl, int base)
+__attribute__((section(".text.relocate_dll")))
+int relocate_dll(RegTbl *tbl, int base)
 {
     RegEnt *ent;
     RegReloc *rel;
@@ -57,7 +57,7 @@ int func_00394828(RegTbl *tbl, int base)
             break;
         case 2:
             ent->value += base;
-            if (func_003944E8(ent) == 0)
+            if (define_symbol_global(ent) == 0)
                 return 8;
             break;
         case 1:
@@ -65,10 +65,10 @@ int func_00394828(RegTbl *tbl, int base)
             break;
         case 3:
             ent->value += base;
-            func_003945C0(ent);
+            define_symbol_weak(ent);
             break;
         case 4:
-            if (func_003944E8(ent) == 0)
+            if (define_symbol_global(ent) == 0)
                 return 9;
             break;
         }
@@ -152,6 +152,6 @@ int func_00394828(RegTbl *tbl, int base)
     for (t = D_003F852C; t->next != 0; t = t->next)
         ;
     t->next = tbl;
-    func_00395180();
+    snDllCacheFlush();
     return 0;
 }

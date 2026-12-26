@@ -22,8 +22,8 @@ typedef struct Ctx {
 
 
 
-__attribute__((section(".text.func_0039ACD8")))
-int func_0039ACD8(Ctx *c)
+__attribute__((section(".text._decPicture")))
+int _decPicture(Ctx *c)
 {
     Pic *p;
     int r;
@@ -47,7 +47,7 @@ int func_0039ACD8(Ctx *c)
         _sceMpegError(c, D_0045E568);
         break;
     }
-    r = func_0039D5B8(c);
+    r = _sceMpegPictureData0(c);
     if (r != 0)
         p->f028 = 1;
     return r;

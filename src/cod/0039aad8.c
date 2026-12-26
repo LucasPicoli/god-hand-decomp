@@ -7,8 +7,8 @@ typedef int (*cbfn)();
 typedef struct { cbfn func; void *data; void *gp; } Cb;
 typedef struct { int pad[3]; Cb cb[1]; } Ctx;
 
-__attribute__((section(".text.func_0039AAD8")))
-cbfn func_0039AAD8(void *m, int cbid, cbfn func, void *data)
+__attribute__((section(".text.sceMpegAddCallback")))
+cbfn sceMpegAddCallback(void *m, int cbid, cbfn func, void *data)
 {
     Ctx *c = *(Ctx **)((char *)m + 0x40);
     cbfn old;
@@ -24,12 +24,12 @@ cbfn func_0039AAD8(void *m, int cbid, cbfn func, void *data)
 
 
 
-__attribute__((section(".text.func_0039AC10")))
-int func_0039AC10(void *m, int p2, int p3)
+__attribute__((section(".text._decodeOrSkip")))
+int _decodeOrSkip(void *m, int p2, int p3)
 {
     char *ctx = *(char **)((char *)m + 0x40);
 
     if (*(int *)(ctx + 0x184) != 3)
-        return func_0039A720(m, p2, p3);
-    return func_0039A5B0(m, p2, p3);
+        return _decodeOrSkipField(m, p2, p3);
+    return _decodeOrSkipFrame(m, p2, p3);
 }

@@ -4,8 +4,8 @@
 
 extern int _sceMpegNextBit(void *v, int n);	/* getBits */
 
-__attribute__((section(".text.func_003A1068")))
-int func_003A1068(void *v)
+__attribute__((section(".text._copyrightExtension")))
+int _copyrightExtension(void *v)
 {
 	_sceMpegNextBit(v, 1);	/* copyright_flag       */
 	_sceMpegNextBit(v, 8);	/* copyright_identifier */

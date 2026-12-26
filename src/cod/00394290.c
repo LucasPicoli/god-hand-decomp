@@ -8,8 +8,8 @@ extern void *D_003FA62C;
 extern void *D_003F852C;
 
 struct E { int f0; unsigned int f4; int f8; };
-__attribute__((section(".text.func_00394290")))
-int func_00394290(struct E *e, int count, int key, int base) {
+__attribute__((section(".text.patch_sym_uses")))
+int patch_sym_uses(struct E *e, int count, int key, int base) {
     unsigned int i; unsigned int f4;
     i = count - 1;
     if (count != 0) {
@@ -95,8 +95,8 @@ struct Node_00394290 {
 
 
 
-__attribute__((section(".text.func_003945C0")))
-int func_003945C0(struct Elem *a0) {
+__attribute__((section(".text.define_symbol_weak")))
+int define_symbol_weak(struct Elem *a0) {
     struct Node_00394290 *node;
     struct Elem *elem;
     int cnt;
@@ -117,5 +117,5 @@ int func_003945C0(struct Elem *a0) {
             node = node->field_30;
         } while (node != 0);
     }
-    return func_003943D0(a0);
+    return define_symbol(a0);
 }

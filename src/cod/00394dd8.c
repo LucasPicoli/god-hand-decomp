@@ -30,7 +30,7 @@ int snDllLoaded(IopModule *m, int *res)
     if (r != 0)
         return r;
     func_003951C0();
-    r = func_00394828((RegTbl *)m, (int)m);
+    r = relocate_dll((RegTbl *)m, (int)m);
     if (r != 0) {
         func_003951D0();
         return r;

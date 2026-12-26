@@ -30,8 +30,8 @@ typedef struct {
 
 
 
-__attribute__((section(".text.func_003B3E70")))
-void func_003B3E70(void) {
+__attribute__((section(".text._sceFsSemInit")))
+void _sceFsSemInit(void) {
     SemaParam s;
     if (D_003FAEE4 == -1) {
         s.max_count = s.init_count = 1;
@@ -62,8 +62,8 @@ void func_003BAD08(int a0) {
     }
 }
 
-__attribute__((section(".text.func_0039AA48")))
-int func_0039AA48(int a0) {
+__attribute__((section(".text.sceMpegReset")))
+int sceMpegReset(int a0) {
     int *s0 = *(int **)(a0 + 0x40);
     int v1;
     *(int *)((char *)s0 + 0x878) = 0;

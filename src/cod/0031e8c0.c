@@ -44,8 +44,8 @@ FrameState *func_00320A50(void *a0, FrameState *a1, FrameState *a2)
     return s0;
 }
 
-__attribute__((section(".text.func_0039B8D0")))
-void func_0039B8D0(void *a0, int a1, int a2, int a3)
+__attribute__((section(".text._sceMpegOutputFrame")))
+void _sceMpegOutputFrame(void *a0, int a1, int a2, int a3)
 {
     void *s0;
     int v0, v1, sa1, sa2;

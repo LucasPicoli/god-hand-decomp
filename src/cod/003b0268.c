@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/sceSnprintf.h"
 
-extern void func_003B7AA8(char *s);
+extern void kputs(char *s);
 extern int Tramp_003B4AD8_1F6E98(void *buf, int n);
 extern int NoOp_1F6ED8(void *buf, int n);
 extern int CreateSema(struct SemaParam *p);
@@ -61,14 +61,14 @@ void deci2Putchar(int c)
     if (D_003FAE4C >= 0x7E) {
         D_003FAE4C = 0;
         D_0077E3A0[0x7F] = 0;
-        func_003B7AA8(D_0077E3A0);
+        kputs(D_0077E3A0);
     }
     n = D_003FAE4C;
     if (c == 0xA) {
         D_003FAE4C = 0;
         D_0077E3A0[n] = c;
         D_0077E3A0[n + 1] = 0;
-        func_003B7AA8(D_0077E3A0);
+        kputs(D_0077E3A0);
         return;
     }
     D_003FAE4C = n + 1;

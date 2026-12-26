@@ -10,11 +10,11 @@ typedef struct {
 #define D_CTRL (*(volatile unsigned int *)0x1000E000)
 #define D_STAT (*(volatile unsigned int *)0x1000E010)
 
-extern void func_003970C8(sceDmaEnv *env, int size);
+extern void memclr(sceDmaEnv *env, int size);
 extern int  sceDmaPutEnv(sceDmaEnv *env);
 
-__attribute__((section(".text.func_00397128")))
-int func_00397128(int mode)
+__attribute__((section(".text.sceDmaReset")))
+int sceDmaReset(int mode)
 {
     sceDmaEnv env;
     int i;
@@ -35,7 +35,7 @@ int func_00397128(int mode)
     }
     D_STAT = 0xFF1F;
     D_STAT = D_STAT & 0xFF1F0000;
-    func_003970C8(&env, 0x14);
+    memclr(&env, 0x14);
     sceDmaPutEnv(&env);
     if (mode == 1)
         D_CTRL = D_CTRL | 1;

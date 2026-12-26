@@ -22,7 +22,7 @@ extern char    D_00781B80[];
 __attribute__((section(".text._sceSifLoadModuleBuffer")))
 int _sceSifLoadModuleBuffer(void *ptr, int arglen, char *args, int *modres)
 {
-    if (func_003B5A80() < 0) {
+    if (_lf_bind() < 0) {
         return 0xFFFF0000;
     }
     if (func_003B5B80() != 0) {

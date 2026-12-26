@@ -31,10 +31,10 @@ typedef int (*cbfn)();
 
 
 
-extern void func_0039B8D0(Ctx *c, int a, int b);
+extern void _sceMpegOutputFrame(Ctx *c, int a, int b);
 
-__attribute__((section(".text.func_0039A5B0")))
-int func_0039A5B0(Mpeg *m, int p2, int p3)
+__attribute__((section(".text._decodeOrSkipFrame")))
+int _decodeOrSkipFrame(Mpeg *m, int p2, int p3)
 {
     Ctx *c;
     int ret;
@@ -50,13 +50,13 @@ int func_0039A5B0(Mpeg *m, int p2, int p3)
             m->f008 = 0;
             c->f008 = 1;
         }
-        q = func_0039A2F8(c, 0);
+        q = _updateRefImage(c, 0);
         t = 0;
         if (q != 0)
-            t = (func_0039ACD8(c) != 0);
+            t = (_decPicture(c) != 0);
         ret = t;
     } else {
-        ret = func_0039A2F8(c, 0);
+        ret = _updateRefImage(c, 0);
         cb.reason = 1;
         if (m != 0) {
             char *base = *(char **)((char *)m + 0x40);
@@ -72,7 +72,7 @@ int func_0039A5B0(Mpeg *m, int p2, int p3)
         skipped = 1;
     }
     if (c->f878 != 0) return 0;
-    func_0039B8D0(c, c->f128, c->f004);
+    _sceMpegOutputFrame(c, c->f128, c->f004);
     if (c->f184 != 3 && skipped == 0)
         c->f130 = (c->f130 == 0);
     m->f008 = c->f128 - c->f0C0;

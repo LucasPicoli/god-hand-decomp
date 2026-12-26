@@ -25,8 +25,8 @@ extern void func_003A0F80(Ctx *s);
 
 
 
-__attribute__((section(".text.func_0039FE78")))
-int func_0039FE78(Ctx *s, int unused, int *p3, int *p4, Blk *b)
+__attribute__((section(".text._sceMpegSliceA0")))
+int _sceMpegSliceA0(Ctx *s, int unused, int *p3, int *p4, Blk *b)
 {
     int code;
     int mb;
@@ -51,7 +51,7 @@ int func_0039FE78(Ctx *s, int unused, int *p3, int *p4, Blk *b)
         while (_sceMpegNextBit(s, 1) != 0)
             func_003A0E20(s, 8);
     }
-    mb = func_0039E648(s);
+    mb = _sceMpegMbAddressIncrement(s);
     *p4 = mb;
     if (s->f12C != 0) {
         _sceMpegError(s, D_0045E7D0);

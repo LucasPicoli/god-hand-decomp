@@ -2,10 +2,10 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 
-extern void func_003B6820(int);
+extern void Exit(int);
 extern void func_00320280(void);
 extern void func_003B1F28(char *fmt, ...);
-extern void func_0039EC20(char *a0, unsigned int a1);
+extern void _sceMpegFlushBuf(char *a0, unsigned int a1);
 extern void func_003A0E20(char *a0, unsigned int a1);
 extern void func_003B7C18(void);
 extern void SetT2(unsigned int a0, void *a1);
@@ -13,7 +13,7 @@ extern void func_003224D0(void *a0, void *a1);
 
 __attribute__((section(".text._exit")))
 void _exit(int a0) {
-    func_003B6820(a0);
+    Exit(a0);
 }
 
 __attribute__((section(".text.func_0031DE70")))
@@ -23,7 +23,7 @@ __attribute__((section(".text.func_0039C218")))
 void func_0039C218(void *a0) { func_003B1F28(D_0045E630, a0); }
 
 __attribute__((section(".text.func_0039ECF0")))
-void func_0039ECF0(char *a0, unsigned int a1) { func_0039EC20(a0, a1); }
+void func_0039ECF0(char *a0, unsigned int a1) { _sceMpegFlushBuf(a0, a1); }
 
 __attribute__((section(".text.func_003A09F0")))
 void func_003A09F0(void *a0) { _sceMpegError(a0, s__sequenceScalableExtension___is_n_0045e8b0); }
@@ -38,7 +38,7 @@ __attribute__((section(".text.func_003A0C08")))
 void func_003A0C08(void *a0) { _sceMpegError(a0, s__pictureTemporalScalableExtensio_0045e930); }
 
 __attribute__((section(".text.func_003A0E20")))
-void func_003A0E20(char *a0, unsigned int a1) { func_0039EC20(a0, a1); }
+void func_003A0E20(char *a0, unsigned int a1) { _sceMpegFlushBuf(a0, a1); }
 
 __attribute__((section(".text.func_003A0F80")))
 void func_003A0F80(char *a0) { func_003A0E20(a0, 0x20); }

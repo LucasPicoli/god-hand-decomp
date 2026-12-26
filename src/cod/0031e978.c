@@ -25,8 +25,8 @@ normal:
     return r.sign ? -v0 : v0;
 }
 
-__attribute__((section(".text.func_0039EC20")))
-void func_0039EC20(char *a0, unsigned int a1) {
+__attribute__((section(".text._sceMpegFlushBuf")))
+void _sceMpegFlushBuf(char *a0, unsigned int a1) {
     unsigned int v;
     _waitIpuIdle();
     v = a1 | 0x40000000;

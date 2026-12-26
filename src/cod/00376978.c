@@ -69,8 +69,8 @@ char *func_0037D2D8(void) {
     }
 }
 
-__attribute__((section(".text.func_003970C8")))
-void func_003970C8(char *p, int n) {
+__attribute__((section(".text.memclr")))
+void memclr(char *p, int n) {
     int i;
 
     for (i = n - 1; i != -1; i--) {

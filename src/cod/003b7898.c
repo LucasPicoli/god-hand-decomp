@@ -37,8 +37,8 @@ static __inline__ void FreeAlarm(volatile Alarm *p)
     p->id = 0;
 }
 
-__attribute__((section(".text.func_003B7898")))
-int func_003B7898(int time, void *fn, void *common)
+__attribute__((section(".text.iSetTimerAlarm")))
+int iSetTimerAlarm(int time, void *fn, void *common)
 {
     Alarm *p;
     int id;

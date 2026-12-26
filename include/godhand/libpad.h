@@ -78,7 +78,7 @@ extern SifRpcClientData D_0077C0C0[2];  /* the pad RPC clients, bound to servers
 PadData *scePadGetDmaStr(int port, int slot, PadData *buf);
 int scePadInit(int mode);
 int scePadPortOpen(int port, int slot, void *data);
-int func_00397D20(int port, int slot, unsigned char *data);
+int scePadRead(int port, int slot, unsigned char *data);
 int scePadGetState(int port, int slot);
 int scePadGetReqState(int port, int slot);
 int scePadInfoMode(int port, int slot, int term, int offs);
@@ -90,7 +90,7 @@ int scePadEnterPressMode(int port, int slot);
 int scePadSetReqState(int port, int slot, int state);
 int scePadSetActDirect(int port, int slot, const unsigned char *data);
 /* Send the slot's command block to the IOP. */
-int func_003978C8(int port, int slot);
+int _send_to_iop(int port, int slot);
 int scePadSetButtonInfo(int port, int slot, int mask);
 
 #endif

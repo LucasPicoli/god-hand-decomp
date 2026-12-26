@@ -67,8 +67,8 @@ typedef struct Ctx {
     long long f840;
 } Ctx;
 
-__attribute__((section(".text.func_0039A2F8")))
-int func_0039A2F8(Ctx *c, int p2)
+__attribute__((section(".text._updateRefImage")))
+int _updateRefImage(Ctx *c, int p2)
 {
     Pic *p;
     Pic *t;

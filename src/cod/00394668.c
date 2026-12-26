@@ -2,12 +2,12 @@
  * definitions (kinds 2 and 4) over the first weak one (kind 3); otherwise run the fallback pass. */
 #include "godhand/regTbl.h"
 extern int func_003A5678(int a0, int a1);
-extern int func_003943D0(RegEnt *elem);
-extern int func_00394348(RegReloc *rel, int count, int idx);
+extern int define_symbol(RegEnt *elem);
+extern int unpatch_sym_uses(RegReloc *rel, int count, int idx);
 
 
-__attribute__((section(".text.func_00394668")))
-int func_00394668(int name, unsigned short id)
+__attribute__((section(".text.undefine_symbol")))
+int undefine_symbol(int name, unsigned short id)
 {
     RegTbl *node;
     RegEnt *elem;
@@ -26,7 +26,7 @@ int func_00394668(int name, unsigned short id)
                         switch (elem->kind) {
                         case 2:
                         case 4:
-                            return func_003943D0(elem);
+                            return define_symbol(elem);
                         case 3:
                             if (weak == 0)
                                 weak = elem;
@@ -40,7 +40,7 @@ int func_00394668(int name, unsigned short id)
         } while (node != 0);
     }
     if (weak != 0)
-        return func_003943D0(weak);
+        return define_symbol(weak);
     node = D_003F852C;
     if (node != 0) {
         do {
@@ -50,7 +50,7 @@ int func_00394668(int name, unsigned short id)
                 do {
                     if (elem->id == id && func_003A5678(elem->name, name) == 0
                         && (elem->kind == 1 || elem->kind == 3)) {
-                        if (func_00394348(node->handleA, node->handleB, elem - node->ents) == 0)
+                        if (unpatch_sym_uses(node->handleA, node->handleB, elem - node->ents) == 0)
                             return 0;
                         break;
                     }

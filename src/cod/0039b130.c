@@ -6,7 +6,7 @@
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, output.o :: _dispRefImage */
 
 extern long long __muldi3(long long a, long long b);
-extern void func_0039BB20(char *c, char *pic);
+extern void _sceMpegCscStoreRefImage(char *c, char *pic);
 extern void _cpr8(char *c, char *pic);
 
 __attribute__((section(".text._dispRefImage")))
@@ -76,7 +76,7 @@ void _dispRefImage(char *c, char *pic, int n)
     if (ok2 != 0) {
         if (*(int *)(pic + 0x28) == 1) {
             if (*(int *)(c + 0xC4) != 0)
-                func_0039BB20(c, pic);
+                _sceMpegCscStoreRefImage(c, pic);
             else
                 _cpr8(c, pic);
             if (*(int *)(c + 0x8) != 2) {

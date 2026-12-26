@@ -52,7 +52,7 @@ int _skipMB0(void *s, int *b, int *p2, int *p3, int *p4)
 }
 
 /* ee-2.9-991111 matched TU.
- * func_0039E648 @ 0x0039E648, 376 B
+ * _sceMpegMbAddressIncrement @ 0x0039E648, 376 B
  * sce302_libmpeg/mpc.o :: _sceMpegMbAddressIncrement (GLOBAL symbol).
  * Donor base: .o .text offset 0x2218 + 0x0039C430 = 0x0039E648.
  *
@@ -79,8 +79,8 @@ int _skipMB0(void *s, int *b, int *p2, int *p3, int *p4)
 
 
 
-__attribute__((section(".text.func_0039E648")))
-int func_0039E648(void *s)
+__attribute__((section(".text._sceMpegMbAddressIncrement")))
+int _sceMpegMbAddressIncrement(void *s)
 {
     long long v;
     long long top;

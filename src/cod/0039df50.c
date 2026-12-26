@@ -3,10 +3,10 @@
 extern void _motionVector(void *pic, int *mv, int p3, int p8,
                           int p9, int p10, int p11, int z);
 
-__attribute__((section(".text.func_0039DF50")))
-void func_0039DF50(void *pic, char *mv, int p3, int *tbl, int idx,
-                   int mtype, int p7, int p8,
-                   int p9, int p10, int p11)
+__attribute__((section(".text._motionVectors")))
+void _motionVectors(void *pic, char *mv, int p3, int *tbl, int idx,
+                    int mtype, int p7, int p8,
+                    int p9, int p10, int p11)
 {
     int r;
     int *m;

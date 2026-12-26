@@ -32,8 +32,8 @@ typedef struct Mpeg {
 extern void _dispRefImage(Ctx *c, int a, int b);
 extern void _dispRefImageField(Ctx *c, int a, int b, int d);
 
-__attribute__((section(".text.func_0039B810")))
-int func_0039B810(Mpeg *m)
+__attribute__((section(".text._sceMpegFlush")))
+int _sceMpegFlush(Mpeg *m)
 {
     Ctx *c = m->ctx;
     int ret = 0;

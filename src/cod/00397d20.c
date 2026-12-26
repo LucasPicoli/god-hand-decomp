@@ -14,8 +14,8 @@ extern PadInfoT D_0077C110[2][4];
 
 
 
-__attribute__((section(".text.func_00397D20")))
-int func_00397D20(int port, int slot, unsigned char *data)
+__attribute__((section(".text.scePadRead")))
+int scePadRead(int port, int slot, unsigned char *data)
 {
     unsigned char buf[0x80];
 

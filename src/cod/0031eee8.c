@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 
-extern void func_003B3E70(void);
+extern void _sceFsSemInit(void);
 extern int WaitSema(int sema);
 extern void func_0033F130();
 
@@ -24,9 +24,9 @@ void *func_0031EEE8(void *a0, void *a1, void *a2, void *a3) {
     return p;
 }
 
-__attribute__((section(".text.func_003B3EC8")))
-int func_003B3EC8(void) {
-    func_003B3E70();
+__attribute__((section(".text._sceFsWaitS")))
+int _sceFsWaitS(void) {
+    _sceFsSemInit();
     WaitSema(D_003FAEE4);
     return 0;
 }
