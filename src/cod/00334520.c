@@ -1,5 +1,6 @@
 /* cygnus-2.96: open a file handle on dev: look the file up, open it, read its size when unknown, and
  * reset the read state. */
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 #define SECTOR_SHIFT  11
 #define SECTOR_MASK   0x7FF
@@ -12,6 +13,7 @@ typedef struct HostFileInfo {
 typedef union HostFileStat {
     long all;
     HostFileInfo f;
+    int words[2];                       /* f as the two ints htci_get_finf stores */
 } HostFileStat;
 
 typedef struct HostFileHn {
@@ -28,12 +30,8 @@ typedef struct HostFileHn {
     int unk24;
 } HostFileHn;
 
-extern char D_003DA250[];
-
 extern void func_00334008(void *dev, char *msg);
 extern HostFileHn *htci_alloc(void);
-extern void htci_get_finf(void *dev, HostFileInfo *info);
-extern void htci_conv_fname(void *dev, char *name);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
 extern long htCiGetFileSize64(void *dev);
 extern void SRD_SetHistory(int tag);
@@ -60,7 +58,7 @@ HostFileHn *htCiOpen(void *dev, void *arg, int mode)
         func_00334008(0, D_004548C8);
         return 0;
     }
-    htci_get_finf(dev, &info.f);
+    htci_get_finf(dev, info.words);
     if (info.f.size == 0) {
         htci_conv_fname(dev, D_003DA250);
         ADXPS2_PrintfWarn(D_004548F8, dev);
