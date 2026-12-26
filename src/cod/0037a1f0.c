@@ -1,5 +1,7 @@
 /* sn-2.95.3-136: func_0037A1F0, applies the per-mode position to the active sub-object and latches the
  * mode's flag byte. */
+#include "godhand/sndBank.h"
+
 typedef struct {
     char pad0[7];
     signed char mode; /* 0x07 */
@@ -10,11 +12,10 @@ typedef struct {
     unsigned char curflag; /* 0x25 */
     char pad26[0x9C - 0x26];
     char obj0[0xCC - 0x9C]; /* 0x9C */
-    char obj1[0x12C - 0xCC]; /* 0xCC */
+    SndStrRow obj1; /* 0xCC */
     char obj2[4]; /* 0x12C */
 } ModeSel;
 extern int SdeIssTblGet(int x, int y, void *obj);
-extern void func_00386DE0(int x, int y, void *obj);
 extern int SdeSsqTblGet(int x, int y, void *obj);
 
 __attribute__((section(".text.func_0037A1F0")))
@@ -29,7 +30,7 @@ void func_0037A1F0(ModeSel *m)
         SdeIssTblGet(x, y, m->obj0);
         break;
     case 1:
-        func_00386DE0(x, y, m->obj1);
+        SdeStrTblGet(x, y, &m->obj1);
         break;
     case 2:
         SdeSsqTblGet(x, y, m->obj2);

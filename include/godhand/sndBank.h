@@ -1,6 +1,6 @@
 /* include/godhand/sndBank.h - sound bank registration (sn code at 0x374B70 and 0x375988).
  *
- * Field names are ours; offsets are exact.
+ * Field names are ours, except those of the stream bank records (below); offsets are exact.
  */
 #ifndef GODHAND_SNDBANK_H
 #define GODHAND_SNDBANK_H
@@ -29,10 +29,69 @@ typedef struct SndBank {
     char *tbl3;                 /* 0x1C */
 } SndBank;
 
-/* The bank tables: two bank sets with 48 slots, and a third set read the same way. */
+/* Two of the bank tables; the third, of stream banks, is D_0076E510 below. */
 extern SndBank D_0076DF10[];
-extern SndBank D_0076E510[];
 extern SndBank D_0076EA50[];
+
+/* One row of a stream bank (0x60 bytes). The field names of SndStrRow, SndStrTag and SndStrBank are
+ * those of SND_STR_TBL, SND_STR_TAG and SND_STR_HED in the debug info of Viewtiful Joe 2 (PS2,
+ * 6 Aug 2004). */
+typedef struct SndStrRow {
+    short blkNo;                /* 0x00 */
+    short reqNo;                /* 0x02 */
+    short strNo;                /* 0x04 the row's file, an index into SndStrBank.tag */
+    char unk06[8];
+    unsigned short bitFlag;     /* 0x0E SNDSTR_ROW_OFF */
+    char unk10[0x30];
+    int trkMax;                 /* 0x40 copied from the file's tag, up to loopEndAdrs */
+    int smpRate;                /* 0x44 */
+    int fileOfst;               /* 0x48 */
+    int fileSize;               /* 0x4C */
+    int loopTopAdrs;            /* 0x50 */
+    int loopEndAdrs;            /* 0x54 */
+    char unk58[8];
+} SndStrRow;
+
+#define SNDSTR_ROW_OFF  0x8000  /* SndStrRow.bitFlag: the row holds no sound */
+
+typedef char SndStrRow_size_check[sizeof(SndStrRow) == 0x60 ? 1 : -1];
+typedef char SndStrRow_bitFlag_check[((int)&((SndStrRow *)0)->bitFlag == 0x0E) ? 1 : -1];
+typedef char SndStrRow_trkMax_check[((int)&((SndStrRow *)0)->trkMax == 0x40) ? 1 : -1];
+typedef char SndStrRow_loopEndAdrs_check[((int)&((SndStrRow *)0)->loopEndAdrs == 0x54) ? 1 : -1];
+
+/* One file of a stream bank. */
+typedef struct SndStrTag {
+    int trkMax;                 /* 0x00 */
+    int smpRate;                /* 0x04 */
+    int fileOfst;               /* 0x08 */
+    int fileSize;               /* 0x0C */
+    int loopTopAdrs;            /* 0x10 */
+    int loopEndAdrs;            /* 0x14 */
+    char unk18[8];
+} SndStrTag;
+
+typedef char SndStrTag_size_check[sizeof(SndStrTag) == 0x20 ? 1 : -1];
+
+/* A registered stream bank. */
+typedef struct SndStrBank {
+    int strNum;                 /* 0x00 rows; retail reads its low half (0x386E08) */
+    SndStrRow *str;             /* 0x04 */
+    int unk08;
+    SndStrTag *tag;             /* 0x0C */
+    char unk10[0x10];
+} SndStrBank;
+
+typedef char SndStrBank_size_check[sizeof(SndStrBank) == 0x20 ? 1 : -1];
+typedef char SndStrBank_tag_check[((int)&((SndStrBank *)0)->tag == 0x0C) ? 1 : -1];
+
+/* Four banks: sdeStrWorkClear clears 0x80 bytes here (0x377D9C). */
+extern SndStrBank D_0076E510[4];
+
+/* Copy row reqNo of stream bank blkNo to row, with its file's tag; 0, or -1 with an empty row
+ * (strTblSetError) when the bank has no such row or the row is off. */
+int SdeStrTblGet(short blkNo, short reqNo, SndStrRow *row);
+/* Clear row, set its two numbers and turn it off. */
+void strTblSetError(short blkNo, short reqNo, SndStrRow *row);
 
 /* The command record posted to the sound driver for a bank (D_0076A880). */
 typedef struct SndBankCmd {
