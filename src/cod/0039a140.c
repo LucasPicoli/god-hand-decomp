@@ -29,7 +29,7 @@ int func_0039A140(char *a0)
     s0 = *(char **)(s1 + 0x40);
     *(int *)(s0 + 0x0) = 0;
     if ((*(int *)(s0 + 0xEC) & 0x3F) != 0) {
-        func_0039C3E8(s0, D_0045E490, *(int *)(s0 + 0xEC));
+        _sceMpegError1(s0, D_0045E490, *(int *)(s0 + 0xEC));
         return -1;
     }
     if (*(int *)(s0 + 0x878) != 0) {

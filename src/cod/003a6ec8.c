@@ -7,8 +7,8 @@ struct __sfile {
   void *_data;
 };
 
-__attribute__((section(".text.func_003A6EC8")))
-int func_003A6EC8(void *cookie)
+__attribute__((section(".text.__sclose")))
+int __sclose(void *cookie)
 {
   struct __sfile *fp = (struct __sfile *)cookie;
   return func_003ADF50(fp->_data, fp->_file);

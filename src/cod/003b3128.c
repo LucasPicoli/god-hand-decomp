@@ -44,7 +44,7 @@ struct SemaParam {
 
 extern unsigned char D_0077FF40;
 
-extern sceSifRpcPkt *func_003B2AC8(void *rd);      /* _sceRpcGetPacket */
+extern sceSifRpcPkt *_sceRpcGetPacket(void *rd);
 extern void  func_003B2B70(sceSifRpcPkt *p);       /* _sceRpcFreePacket */
 extern void  func_003B2850(void *p, int size);     /* sceSifWriteBackDCache */
 extern int   sceSifSendCmd(u_int fno, void *pkt, int pktsize, void *src, void *dst, int size);
@@ -60,7 +60,7 @@ int func_003B3128(sceSifClientData *cd, u_int fno, u_int mode, void *send, int s
     struct SemaParam sp;
     int srv;
 
-    p = func_003B2AC8(&D_0077FF40);
+    p = _sceRpcGetPacket(&D_0077FF40);
     if (p == 0)
         return -1;
     cd->epara = epara;

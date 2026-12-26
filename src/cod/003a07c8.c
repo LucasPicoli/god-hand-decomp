@@ -4,7 +4,7 @@
 
 /* MPEG-2 sequence_extension() -- Sony libmpeg ext.c::_sequenceExtension */
 
-extern int func_0039EAA8(void *v, int n);		/* getBits */
+extern int _sceMpegNextBit(void *v, int n);		/* getBits */
 
 #define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 
@@ -35,7 +35,7 @@ void func_003A07C8(Mpeg *v)
 
 	v->is_mpeg2 = 1;
 	IPU_CTRL = IPU_CTRL & 0xFF7FFFFF;
-	n = func_0039EAA8(v, 28);
+	n = _sceMpegNextBit(v, 28);
 	bit_rate_extension = (n >> 1) & 0xFFF;
 	vertical_size_extension = (n >> 13) & 3;
 	horizontal_size_extension = (n >> 15) & 3;
@@ -45,7 +45,7 @@ void func_003A07C8(Mpeg *v)
 		_sceMpegError(v, D_0045E810);
 	v->progressive_sequence = (n >> 19) & 1;
 	profile_and_level_indication = n >> 20;
-	m = func_0039EAA8(v, 16);
+	m = _sceMpegNextBit(v, 16);
 	vbv_buffer_size_extension = m >> 8;
 	if (profile_and_level_indication != 0x48 &&
 	    profile_and_level_indication != 0x58 &&

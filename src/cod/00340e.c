@@ -3,14 +3,14 @@
 typedef signed char  Sint8;
 typedef signed short Sint16;
 typedef signed int   Sint32;
-extern Sint8 *func_00340B00(Sint8 *ibuf, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl);  /* AIFF_GetInfo */
+extern Sint8 *AIFF_GetInfo(Sint8 *ibuf, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl);
 
 __attribute__((section(".text.ADX_DecodeInfoAiff")))
 Sint32 ADX_DecodeInfoAiff(Sint8 *ibuf, Sint32 ibuflen, Sint16 *dlen, Sint8 *code, Sint8 *bps, Sint8 *blksize, Sint8 *nch, Sint32 *sfreq, Sint32 *total_nsmpl, Sint32 *nsmpl_blk) {
     Sint8 *dt;
     Sint32 lsfreq, lnch, lbps, lnsmpl;
     if (ibuflen < 4096) { *dlen = 0; return -1; }
-    dt = func_00340B00(ibuf, &lsfreq, &lnch, &lbps, &lnsmpl);
+    dt = AIFF_GetInfo(ibuf, &lsfreq, &lnch, &lbps, &lnsmpl);
     if (dt == 0) { return -1; }
     *dlen = dt - ibuf;
     if ((*dlen * 1024) <= 0) { return -1; }

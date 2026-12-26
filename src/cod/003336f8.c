@@ -25,7 +25,7 @@ extern int htci_load_flist(char *path, void *buf);
 extern void *func_003A52F0(void *dst, int c, int n);
 extern void func_00333390(char *path, char *out);
 extern void PushGlobalD8478History_331C78(int code);
-extern int func_00398DA0(int mode);
+extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdlFile *file, char *name);
 extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, CdRMode *mode);
 
@@ -43,7 +43,7 @@ int load_flist(char *path, void *buf)
     func_003A52F0(D_003D9EE8, 0, 0x80);
     func_00333390(path, D_003D9EE8);
     PushGlobalD8478History_331C78(0x9000);
-    while (func_00398DA0(1) == 1)
+    while (sceCdSync(1) == 1)
         ;
     PushGlobalD8478History_331C78(0x9001);
     PushGlobalD8478History_331C78(0x9100);
@@ -63,7 +63,7 @@ int load_flist(char *path, void *buf)
     }
     PushGlobalD8478History_331C78(0x9202);
     PushGlobalD8478History_331C78(0x9300);
-    while (func_00398DA0(1) == 1)
+    while (sceCdSync(1) == 1)
         ;
     PushGlobalD8478History_331C78(0x9301);
     return 1;

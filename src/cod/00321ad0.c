@@ -5,7 +5,7 @@
 #include "godhand/newlibMalloc.h"
 #include "godhand/newlibStdlib.h"
 
-extern void func_00322748(fde_vector *linear, fde_vector *erratic);   /* fde_split */
+extern void fde_split(fde_vector *linear, fde_vector *erratic);
 extern void fde_merge(fde_vector *v1, fde_vector *v2);            /* fde_merge */
 
 /* gcc frame.c end_fde_sort, with frame_heapsort inlined. */
@@ -14,7 +14,7 @@ fde **end_fde_sort(fde_accumulator *accu, unsigned int count)
 {
     if (accu->linear.count != count)
         func_003A7B48();
-    func_00322748(&accu->linear, &accu->erratic);
+    fde_split(&accu->linear, &accu->erratic);
     if (accu->linear.count + accu->erratic.count != count)
         func_003A7B48();
     {

@@ -26,7 +26,7 @@ do {								\
 } while (0)
 
 extern float func_003A19D8(float);		/* fabsf           */
-extern float func_003A3B48(float);		/* __ieee754_sqrtf */
+extern float __ieee754_sqrtf(float);
 
 
 #define bp   D_0045EB48
@@ -111,7 +111,7 @@ float func_003A2ED8(float x, float y)		/* __ieee754_powf */
 	if(hy==0x40000000) return x*x; /* y is  2 */
 	if(hy==0x3f000000) {	/* y is  0.5 */
 	    if(hx>=0)	/* x >= +0 */
-	    return func_003A3B48(x);
+	    return __ieee754_sqrtf(x);
 	}
 
 	ax   = func_003A19D8(x);

@@ -13,21 +13,21 @@ typedef struct MpegState {
 } MpegState;
 
 
-extern void func_003A0C18(MpegState *s);
+extern void _extensionAndUserData(MpegState *s);
 
-__attribute__((section(".text.func_003A05E0")))
-void func_003A05E0(MpegState *s)
+__attribute__((section(".text._groupOfPicturesHeader")))
+void _groupOfPicturesHeader(MpegState *s)
 {
     s->f0xFC  = 0;
     s->f0x864 = 1;
     s->f0x85C = s->f0x860 + 1;
-    func_0039EAA8(s, 1);
-    func_0039EAA8(s, 5);
-    func_0039EAA8(s, 6);
-    func_0039EAA8(s, 1);
-    func_0039EAA8(s, 6);
-    func_0039EAA8(s, 6);
-    s->closed_gop  = func_0039EAA8(s, 1);
-    s->broken_link = func_0039EAA8(s, 1);
-    func_003A0C18(s);
+    _sceMpegNextBit(s, 1);
+    _sceMpegNextBit(s, 5);
+    _sceMpegNextBit(s, 6);
+    _sceMpegNextBit(s, 1);
+    _sceMpegNextBit(s, 6);
+    _sceMpegNextBit(s, 6);
+    s->closed_gop  = _sceMpegNextBit(s, 1);
+    s->broken_link = _sceMpegNextBit(s, 1);
+    _extensionAndUserData(s);
 }

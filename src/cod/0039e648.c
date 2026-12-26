@@ -4,11 +4,11 @@
 
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
-extern unsigned int func_0039EB90(void *s, int n);
+extern unsigned int _sceMpegPeepBit(void *s, int n);
 extern void func_0039ECF0(void *s, int n);
 
 /* ee-2.9-991111 matched TU.
- * func_0039ECF8 @ 0x0039ECF8, 188 B. sce302_libmpeg/mpc.o :: _skipMB0
+ * _skipMB0 @ 0x0039ECF8, 188 B. sce302_libmpeg/mpc.o :: _skipMB0
  * (LOCAL symbol in the donor object, so the retail definition is static).
  * Donor base: .o .text offset 0x28C8 + 0x0039C430 = 0x0039ECF8.
  *
@@ -20,8 +20,8 @@ extern void func_0039ECF0(void *s, int n);
 
 
 
-__attribute__((section(".text.func_0039ECF8")))
-int func_0039ECF8(void *s, int *b, int *p2, int *p3, int *p4)
+__attribute__((section(".text._skipMB0")))
+int _skipMB0(void *s, int *b, int *p2, int *p3, int *p4)
 {
     int ret;
     int flag;
@@ -56,8 +56,7 @@ int func_0039ECF8(void *s, int *b, int *p2, int *p3, int *p4)
  * sce302_libmpeg/mpc.o :: _sceMpegMbAddressIncrement (GLOBAL symbol).
  * Donor base: .o .text offset 0x2218 + 0x0039C430 = 0x0039E648.
  *
- * func_0039EB90 is _sceMpegPeepBit, func_0039ECF0 is _flushBuf
- * (a j to _sceMpegFlushBuf), func_0039C3E8 is _sceMpegError1.
+ * func_0039ECF0 is _flushBuf (a j to _sceMpegFlushBuf).
  * D_0045E770 is the asciz message.
  *
  * Three source decisions are load-bearing and each was measured:
@@ -119,13 +118,13 @@ int func_0039E648(void *s)
             total += 0x21;
             break;
         case 0:
-            r = func_0039EB90(s, 0xB);
+            r = _sceMpegPeepBit(s, 0xB);
             if (*(int *)((char *)s + 0x858) != 0 && r == 0xF) {
                 func_0039ECF0(s, 0xB);
                 again = 1;
                 break;
             }
-            func_0039C3E8(s, D_0045E770, code);
+            _sceMpegError1(s, D_0045E770, code);
             *(int *)((char *)s + 0x12C) = 1;
             return 1;
         default:

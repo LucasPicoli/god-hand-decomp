@@ -59,8 +59,8 @@ void func_00380EB0(int a0, int a1, int a2)
     func_0031C900(t);
 }
 
-__attribute__((section(".text.func_003A61F0")))
-void func_003A61F0(int a0)
+__attribute__((section(".text.__sinit")))
+void __sinit(int a0)
 {
     int s1 = a0 + 0x1E4;
     *(int*)((char*)a0+0x3C) = (int)&func_003A6290;

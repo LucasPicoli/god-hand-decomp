@@ -22,7 +22,7 @@ extern void *SRD_Create(void);
 extern void func_003B0640(void *start, void *end);
 extern int SRD_ReqRdDvd(void *srd, int lsn, int nsct, void *buf, void *mode);
 extern void func_00331070(void *srd);
-extern int func_00398DA0(int mode);
+extern int sceCdSync(int mode);
 extern void func_00331BF0(void);
 extern void CdSrd_finishRead(void);
 extern void SRD_WaitComplete(void *srd);
@@ -68,7 +68,7 @@ int func_00332EA0(CdReadHn *hn, int nsct, void *buf)
         return 0;
     }
     if (D_003D9DD4 == 1) {
-        func_00398DA0(0);
+        sceCdSync(0);
         func_00331BF0();
         CdSrd_finishRead();
         SRD_WaitComplete(hn->srd);

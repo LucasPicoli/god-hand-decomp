@@ -183,7 +183,7 @@ typedef struct FileLoader {
 
 extern int func_00398B90(CdFile *file, const char *path);       /* sceCdSearchFile */
 extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, CdRMode *mode);
-extern int func_00398DA0(int mode);                             /* sceCdSync */
+extern int sceCdSync(int mode);
 
 extern void *func_003A52F0(void *dst, int val, int n);          /* memset */
 
@@ -198,7 +198,7 @@ void FileLoader_readWholeFile(FileLoader *self) {
     sectors = (file.size + CD_SECTOR_MASK) >> CD_SECTOR_SHIFT;
     self->buf = _MemoryAlloc(sectors << CD_SECTOR_SHIFT, CD_BUF_ALIGN, D_003C3CF0);
     sceCdRead(file.lsn, sectors, self->buf, &mode);
-    func_00398DA0(0);
+    sceCdSync(0);
 }
 
 /* Message window: take one printable code at the read cursor, advance the pen and the cursor, drop two flags, redraw. */

@@ -12,8 +12,8 @@ static __inline__ int *MpsList_items(MpsList *l)
 
 /* Walk the list once with a stack of indices. Each record that sorts below the one on top of the stack
  * is popped to the end of out and cleared in the list; then the cleared slots are squeezed out. */
-__attribute__((section(".text.func_00322748")))
-void func_00322748(MpsList *list, MpsList *out)
+__attribute__((section(".text.fde_split")))
+void fde_split(MpsList *list, MpsList *out)
 {
     unsigned int n = list->count;
     unsigned int links[n];

@@ -3,7 +3,7 @@
 extern int dvci_get_fstate(char *name, CriFileStat *info);
 extern int func_00333390(char *name, char *dir);
 extern void PushGlobalD8478History_331C78(int id);
-extern int func_00398DA0(int a);
+extern int sceCdSync(int a);
 extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
 extern void func_003260C8(char *fmt, char *dir);
 extern void func_00332808(void *obj, char *msg);
@@ -21,7 +21,7 @@ int dvCiGetFileSize(char *name)
     if (info.found == 0) {
         func_00333390(name, D_003D9C90);
         PushGlobalD8478History_331C78(0x8200);
-        func_00398DA0(0);
+        sceCdSync(0);
         PushGlobalD8478History_331C78(0x8201);
         if (dvCiCdSearchFile(&info, D_003D9C90) == 0) {
             func_003260C8(D_00454328, D_003D9C90);

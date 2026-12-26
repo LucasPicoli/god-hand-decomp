@@ -128,7 +128,7 @@ struct __suio {
     int uio_resid;
 };
 
-void func_003A61F0(int a0);                                          /* __sinit, as defined in 0014ea28.c */
+void __sinit(int a0);                                                /* as defined in 0014ea28.c */
 int func_003A6290(int a0);                                           /* _cleanup_r, as defined in 00150048.c */
 
 /* Run __sinit on the stream's reent block the first time it is used. */
@@ -138,13 +138,13 @@ int func_003A6290(int a0);                                           /* _cleanup
       if ((fp)->_data == 0)             \
         (fp)->_data = _REENT;           \
       if (!(fp)->_data->__sdidinit)     \
-        func_003A61F0 ((fp)->_data);    \
+        __sinit ((fp)->_data);    \
     }                                   \
   while (0)
 
 int fflush(FILE *fp);
 int func_003A6A88(int a0, int a1, int a2, int a3);                   /* lflush, as defined in 00150078.c */
-int func_003A6830(struct _reent *ptr, int (*function)(FILE *));     /* _fwalk */
+int _fwalk(struct _reent *ptr, int (*function)(FILE *));
 void __smakebuf(FILE *fp);
 int __srefill(FILE *fp);
 int func_003A6C10(FILE *fp);
@@ -153,7 +153,7 @@ int __sfvwrite(FILE *fp, struct __suio *uio);
 int __sread(void *cookie, char *buf, int n);
 int __swrite(void *cookie, const char *buf, int n);
 long __sseek(void *cookie, long offset, int whence);
-int func_003A6EC8(void *cookie);                                    /* __sclose */
+int __sclose(void *cookie);
 size_t fread_3A6308(void *buf, size_t size, size_t count, FILE *fp);   /* fread */
 int ungetc(int c, FILE *fp);                                 /* ungetc */
 int __svfscanf(FILE *fp, const char *fmt0, char *ap);              /* ap: the caller's va_list */

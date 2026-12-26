@@ -91,8 +91,8 @@ int SFH_AnlyFtrGopN(void *arg0, int arg1, int *arg2) {
     return 1;
 }
 
-__attribute__((section(".text.func_00335D40")))
-void func_00335D40(void *fmt, ...) {
+__attribute__((section(".text.LSC_CallErrFunc")))
+void LSC_CallErrFunc(void *fmt, ...) {
     func_003A7AE8(D_003DA4D8, fmt, (char *)__builtin_next_arg(fmt) - 0x38);
     if (D_003DA4D0)
         D_003DA4D0(D_003DA4D4, D_003DA4D8);

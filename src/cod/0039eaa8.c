@@ -3,8 +3,8 @@
 extern void _waitIpuIdle(void *);
 extern long long _sceMpegWaitIpuIdle64(void *);
 
-__attribute__((section(".text.func_0039EAA8")))
-unsigned int func_0039EAA8(void *a0, int n)
+__attribute__((section(".text._sceMpegNextBit")))
+unsigned int _sceMpegNextBit(void *a0, int n)
 {
     unsigned int bits;
     unsigned int cmd;

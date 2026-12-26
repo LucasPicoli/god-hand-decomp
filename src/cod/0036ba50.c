@@ -2,7 +2,7 @@
 #include "godhand/MpvHandle.h"
 
 extern int func_003A5BD8(char *a, char *b, int n);
-extern int func_003A7C48(char *s);
+extern int atoi(char *s);
 
 __attribute__((section(".text.mpvhdec_DecSeqUdsc")))
 int mpvhdec_DecSeqUdsc(MpvHandle *hn, char *buf, int size)
@@ -19,11 +19,11 @@ int mpvhdec_DecSeqUdsc(MpvHandle *hn, char *buf, int size)
         p = base + i;
         i++;
         if (func_003A5BD8(p, D_0045A3C0, 7) == 0)
-            hn->unk398 = func_003A7C48(p + 0x10) != 0 ? 3 : 0;
+            hn->unk398 = atoi(p + 0x10) != 0 ? 3 : 0;
         if (func_003A5BD8(p, D_0045A3C8, 7) == 0) {
-            hn->unk360 = func_003A7C48(p + 0x10);
-            hn->unk364 = func_003A7C48(p + 0x18);
-            hn->unk368 = func_003A7C48(p + 0x20);
+            hn->unk360 = atoi(p + 0x10);
+            hn->unk364 = atoi(p + 0x18);
+            hn->unk368 = atoi(p + 0x20);
         }
         if (MPV_CheckDelim(p) != 0)
             break;

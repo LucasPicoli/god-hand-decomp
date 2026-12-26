@@ -10,9 +10,9 @@ typedef unsigned int  Uint32;
 #define RD32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
 #define SWP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-__attribute__((section(".text.func_00341480")))
-void *func_00341480(void *hdr, Sint32 hdrlen, Sint32 *sfreq, Sint32 *nch,
-                    Sint32 *bps, Sint32 *nsmpl, Sint32 *cdc)
+__attribute__((section(".text.AU_GetInfo")))
+void *AU_GetInfo(void *hdr, Sint32 hdrlen, Sint32 *sfreq, Sint32 *nch,
+                 Sint32 *bps, Sint32 *nsmpl, Sint32 *cdc)
 {
     Uint32 magic, hdr_size, data_size, encoding;
     Uint8 *pdw;
@@ -80,8 +80,8 @@ typedef unsigned int  Uint32;
 #define SWP16W(x) ((((x) >> 8) & 0xFF) | (((x) << 8) & ~0xFF))
 #define SWP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-__attribute__((section(".text.func_00340B00")))
-void *func_00340B00(void *hdr, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl)
+__attribute__((section(".text.AIFF_GetInfo")))
+void *AIFF_GetInfo(void *hdr, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl)
 {
     Uint8 *pdw;
     Uint8 *pdwEnd;

@@ -23,7 +23,7 @@
  * sqrtf emits no .rodata; the tag rename is its whole repair. */
 /* ee-2.9-991111 matched TU. */
 
-extern float func_003A3B48(float);		/* __ieee754_sqrtf */
+extern float __ieee754_sqrtf(float);
 
 struct exc_sqrtf {
 	int type;
@@ -62,7 +62,7 @@ float sqrtf(float x)			/* wrapper sqrtf */
 {
 	float z;
 	struct exc_sqrtf exc;
-	z = func_003A3B48(x);
+	z = __ieee754_sqrtf(x);
 	if(_LIB_VERSION == _IEEE_ || isnanf(x)) return z;
 	if(x<(float)0.0) {
 	    /* sqrtf(negative) */

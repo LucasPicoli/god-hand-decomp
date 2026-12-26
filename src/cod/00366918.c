@@ -61,8 +61,8 @@ void func_0037C5F8(char *p, char *q)
     *(unsigned short *)(p + 0x6) |= 0xA;
 }
 
-__attribute__((section(".text.func_003AE8C0")))
-void func_003AE8C0(char *self, char *node) {
+__attribute__((section(".text._Bfree")))
+void _Bfree(char *self, char *node) {
     int i;
 
     if (node != 0) {

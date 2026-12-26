@@ -5,9 +5,9 @@
 
 /* MPEG-2 sequence_header() -- Sony libmpeg ext.c::_sequenceHeader */
 
-extern int func_0039EAA8(void *v, int n);	/* getBits */
+extern int _sceMpegNextBit(void *v, int n);	/* getBits */
 extern void func_003A0DE8(void *v);		/* _waitIpuIdle */
-extern void func_003A0C18(void *v);		/* _extensionAndUserData */
+extern void _extensionAndUserData(void *v);
 
 
 
@@ -51,18 +51,18 @@ void func_003A0330(Mpeg *v)
 	int r;
 
 	v->first_picture_structure = 0;
-	n = func_0039EAA8(v, 32);
+	n = _sceMpegNextBit(v, 32);
 	vsize = (n >> 8) & 0xFFF;
 	v->horizontal_size = n >> 20;
 	v->vertical_size = vsize;
 	if (vsize > 2800)
 		_sceMpegError(v, D_0045E7F8);
 
-	n = func_0039EAA8(v, 30);
+	n = _sceMpegNextBit(v, 30);
 	v->bit_rate = n >> 12;
 	v->vbv_buffer_size = (n >> 1) & 0x3FF;
 
-	v->load_intra_quantiser_matrix = func_0039EAA8(v, 1);
+	v->load_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x50000000;
@@ -73,7 +73,7 @@ void func_003A0330(Mpeg *v)
 		unsigned int p = (unsigned int)D_003FA280;
 		unsigned int cmd = 0x50000000;
 		req.cmd = 2;
-		func_0039AB20(v->cb, &req.cmd);
+		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -88,10 +88,10 @@ void func_003A0330(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 		req.cmd = 3;
-		func_0039AB20(v->cb, &req.cmd);
+		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
 	}
 
-	v->load_non_intra_quantiser_matrix = func_0039EAA8(v, 1);
+	v->load_non_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_non_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x58000000;
@@ -102,7 +102,7 @@ void func_003A0330(Mpeg *v)
 		unsigned int p = (unsigned int)D_003FA2C0;
 		unsigned int cmd = 0x58000000;
 		req.cmd = 2;
-		func_0039AB20(v->cb, &req.cmd);
+		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -117,9 +117,9 @@ void func_003A0330(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 		req.cmd = 3;
-		func_0039AB20(v->cb, &req.cmd);
+		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
 	}
 
-	func_003A0C18(v);
+	_extensionAndUserData(v);
 	_initSeq(v->cb);
 }

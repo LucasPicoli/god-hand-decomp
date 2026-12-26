@@ -66,7 +66,7 @@ __attribute__((section(".text.SRD_SceOpen")))
 int SRD_SceOpen(int a0, int a1) {
     int s0;
     func_00331D40();
-    s0 = func_003B4220(a0, a1);
+    s0 = sceOpen(a0, a1);
     if (s0 < 0) {
         func_003B1F28(&D_00454130, s0);
     }

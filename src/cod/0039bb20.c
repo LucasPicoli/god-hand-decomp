@@ -51,7 +51,7 @@ static __inline__ void MpegCsc_run(MpegCscDec *dec, unsigned int buf, int mbCoun
     else
         dec->cmdIdle = 1;
     cb.type = 4;
-    func_0039AB20(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
     while (D3_CHCR >> 8 & 1)
         ;
     while (IPU_CTRL < 0)
@@ -72,7 +72,7 @@ void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
     int oldstat;
 
     cb.type = 2;
-    func_0039AB20(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
     if (IPU_CTRL & IPU_CTRL_ECD)
         IPU_CTRL = IPU_CTRL_RST;
     oneCmd = mbCount < 0x400;
@@ -118,5 +118,5 @@ void func_0039BB20(MpegCscDec *dec, MpegCscPic *pic)
             func_0039B960(dec, dec->outBuf, mbCount);
     }
     cb.type = 3;
-    func_0039AB20(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
 }

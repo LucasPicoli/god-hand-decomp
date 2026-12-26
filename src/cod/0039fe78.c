@@ -33,22 +33,22 @@ int func_0039FE78(Ctx *s, int unused, int *p3, int *p4, Blk *b)
 
     s->f12C = 0;
     flushByteBoundary(s);
-    while (func_0039EB90(s, 24) != 1) {
+    while (_sceMpegPeepBit(s, 24) != 1) {
         if (s->f878 != 0)
             break;
         func_003A0E20(s, 8);
     }
-    code = func_0039EB90(s, 32);
+    code = _sceMpegPeepBit(s, 32);
     if (code < 0x101 || code > 0x1AF) {
-        func_0039C3E8(s, D_0045E7A8, code);
+        _sceMpegError1(s, D_0045E7A8, code);
         return 2;
     }
     func_003A0F80(s);
-    s->f1C4 = func_0039EAA8(s, 5);
-    if (func_0039EAA8(s, 1) != 0) {
-        func_0039EAA8(s, 1);
+    s->f1C4 = _sceMpegNextBit(s, 5);
+    if (_sceMpegNextBit(s, 1) != 0) {
+        _sceMpegNextBit(s, 1);
         func_003A0E20(s, 7);
-        while (func_0039EAA8(s, 1) != 0)
+        while (_sceMpegNextBit(s, 1) != 0)
             func_003A0E20(s, 8);
     }
     mb = func_0039E648(s);

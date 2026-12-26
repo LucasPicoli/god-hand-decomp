@@ -192,7 +192,7 @@ void func_0037F4F8(char *self)
             ed[((Rep *)(ed - 16))->len] = 0;
             cs = T.dat;
         }
-        fd = func_003B4220(cs, 1);
+        fd = sceOpen(cs, 1);
     }
     if (fd < 0) {
         const char *fmt = D_0045C258;

@@ -45,7 +45,7 @@ int func_00335B40(int *a0) {
     if (a0) {
         return *(int *)((char *)a0 + 36);
     }
-    func_00335D40(&D_00454D68);
+    LSC_CallErrFunc(&D_00454D68);
     return -1;
 }
 

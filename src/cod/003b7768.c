@@ -13,7 +13,7 @@ typedef struct alarm {
 extern Alarm *volatile D_00784040;   /* g_pFreeAlarm */
 extern int AllocTimerCounter(void);      /* AllocTimerCounter */
 extern int SetTimerHandler(int id, int time, void *handler, void *arg);   /* SetTimerHandler */
-extern int func_003B7380(int id);    /* StartTimerCounter */
+extern int StartTimerCounter(int id);
 extern int AlarmHandler(int id, int time, void *common, void *arg);
 
 static __inline__ Alarm *AllocAlarm(void)
@@ -63,7 +63,7 @@ int func_003B7768(int time, void *fn, void *common)
     p->arg = common;
     p->id = id;
     SetTimerHandler(id, time, AlarmHandler, p);
-    func_003B7380(id);
+    StartTimerCounter(id);
     if (intr) EIntr();
     return (((u_int)p << 4) | (id & 0xFE)) | 1;
 }

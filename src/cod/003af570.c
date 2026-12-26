@@ -31,7 +31,7 @@ typedef struct _Bigint {
 
 typedef union { double d; unsigned int i[2]; } U;
 
-extern _Bigint *func_003AE818(void *ptr, int k);  /* _Balloc   */
+extern _Bigint *_Balloc(void *ptr, int k);
 extern int func_003AEBC0(unsigned int *y);        /* __lo0bits */
 extern int func_003AEB38(unsigned int x);         /* __hi0bits */
 
@@ -50,7 +50,7 @@ _Bigint *func_003AF570(void *ptr, double _d, int *e, int *bits)
     U d;
 
     d.d = _d;
-    b = func_003AE818(ptr, 1);
+    b = _Balloc(ptr, 1);
     x = b->_x;
     z = d.i[1] & Frac_mask;
     d.i[1] &= 0x7fffffff;

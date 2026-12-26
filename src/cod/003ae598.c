@@ -27,7 +27,7 @@ extern int write(int fd, const void *buf, int n);
  * This build replaces __submore with a diagnostic write(); the static
  * ungetc buffer is never grown. */
 
-extern void func_003A61F0(void *ptr);		/* __sinit */
+extern void __sinit(void *ptr);
 extern int fflush(void *fp);		/* fflush */
 
 struct _reent;
@@ -81,7 +81,7 @@ extern struct _reent *D_003FA62C;	/* _impure_ptr */
       if ((fp)->_data == 0)					\
 	(fp)->_data = _REENT;					\
       if (!(fp)->_data->__sdidinit)				\
-	func_003A61F0 ((fp)->_data);				\
+	__sinit ((fp)->_data);				\
     }								\
   while (0)
 
@@ -175,8 +175,8 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern _Bigint *func_003AE818(void *ptr, int k);            /* _Balloc */
-extern void func_003AE8C0(void *ptr, _Bigint *v);           /* _Bfree  */
+extern _Bigint *_Balloc(void *ptr, int k);
+extern void _Bfree(void *ptr, _Bigint *v);
 
 __attribute__((section(".text.func_003AE8F8")))
 _Bigint *func_003AE8F8(void *ptr, _Bigint *b, int m, int a)
@@ -198,10 +198,10 @@ _Bigint *func_003AE8F8(void *ptr, _Bigint *b, int m, int a)
     } while (++i < wds);
     if (a) {
         if (wds >= b->_maxwds) {
-            b1 = func_003AE818(ptr, b->_k + 1);
+            b1 = _Balloc(ptr, b->_k + 1);
             func_003A5148((char *)&b1->_sign, (char *)&b->_sign,
                           b->_wds * sizeof(unsigned int) + 2 * sizeof(int));
-            func_003AE8C0(ptr, b);
+            _Bfree(ptr, b);
             b = b1;
         }
         b->_x[wds++] = a;

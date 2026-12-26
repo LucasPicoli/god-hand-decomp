@@ -11,8 +11,8 @@ void *func_003202A8(void *catch_type, void *throw_type, void *obj)
   return 0;
 }
 
-__attribute__((section(".text.func_003212C0")))
-void *func_003212C0(unsigned int size)
+__attribute__((section(".text.__eh_alloc")))
+void *__eh_alloc(unsigned int size)
 {
   void *p = func_003A7C70(size);
   if (p == 0)

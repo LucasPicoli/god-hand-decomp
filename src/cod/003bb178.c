@@ -14,7 +14,7 @@ typedef struct String {
     char *dat;
 } String;
 
-extern void func_003A7B58(const char *, int, const char *);   /* __assert */
+extern void __assert(const char *, int, const char *);
 extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
 extern void *func_0031D928(size_t);                           /* _S_refill */
 extern void func_003A51F4(char *, const char *, size_t);      /* memmove */
@@ -32,11 +32,11 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
 
     len = ((Rep *)(self->dat - 16))->len;
     if (pos > len)
-        func_003A7B58(D_0045C3F8, 156, D_0045C430);
+        __assert(D_0045C3F8, 156, D_0045C430);
     if (n1 > len - pos)
         n1 = len - pos;
     if (len - n1 > 0xFFFFFFFEU - n2)
-        func_003A7B58(D_0045C3F8, 159, D_0045C440);
+        __assert(D_0045C3F8, 159, D_0045C440);
     newlen = len - n1 + n2;
 
     sz = newlen + 1;

@@ -26,7 +26,7 @@ typedef struct FsCacheCtl {
 } FsCacheCtl;
 
 extern unsigned int strlen(const char *s);
-extern void func_00335D40(char *fmt, ...);
+extern void LSC_CallErrFunc(char *fmt, ...);
 extern int ADXSTM_StopNw(void *h);
 extern int ADXSTM_ReleaseFileNw(void *h);
 extern int ADXSTM_BindFileNw(void *h, char *name, int a, int b, int c);
@@ -54,7 +54,7 @@ void lsc_StatWait(FsCacheCtl *self)
             sum += (unsigned char)name[i];
         }
         if (sum != e->sum) {
-            func_00335D40(D_00455000, e->name, len, sum);
+            LSC_CallErrFunc(D_00455000, e->name, len, sum);
             return;
         }
         ADXSTM_BindFileNw(self->handle, e->name, e->unk0C, e->unk10, e->unk14);

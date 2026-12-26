@@ -75,7 +75,7 @@ members:
   func_003B2708 0x003B2708 328
   _request_end 0x003B2C00 204
   func_003B79C0 0x003B79C0 168
-  func_0039AB20 0x0039AB20 120
+  _sceMpegDispatchMpegCallback 0x0039AB20 120
   func_0039AB98 0x0039AB98 116
   _sceCd_Poff_Intr 0x003987C0 84
   _pad_intr_hdr 0x00397780 72

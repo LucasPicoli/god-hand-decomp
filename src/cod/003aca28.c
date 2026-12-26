@@ -6,7 +6,7 @@
 extern unsigned long D_003FADD8;  /* __malloc_trim_threshold */
 extern unsigned long D_003FADE0;  /* __malloc_top_pad */
 
-extern int func_003ACD20(void *reent, unsigned int pad); /* _malloc_trim_r */
+extern int _malloc_trim_r(void *reent, unsigned int pad);
 
 #define SIZE_SZ 4
 #define MALLOC_ALIGNMENT 16
@@ -135,7 +135,7 @@ void func_003ACA28(void *RARG, void *mem)
         set_head(p, sz | PREV_INUSE);
         top = p;
         if ((unsigned long)(sz) >= (unsigned long)*(volatile unsigned long *)&trim_threshold)
-            func_003ACD20(RARG, top_pad);
+            _malloc_trim_r(RARG, top_pad);
         __malloc_unlock(RARG);
         return;
     }

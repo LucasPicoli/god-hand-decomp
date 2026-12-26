@@ -22,7 +22,7 @@ extern int  PollSema(int sema);
 extern int  SignalSema(int sema);
 extern void sceSifInitRpc(int mode);
 extern void func_003B1F28();          /* scePrintf */
-extern int  func_00398DA0(int mode);  /* sceCdSync */
+extern int  sceCdSync(int mode);
 extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
 
@@ -40,7 +40,7 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     if (D_003F8668 != r)
         return 0;
     D_003F865C = 1;
-    if (func_00398DA0(1)) {
+    if (sceCdSync(1)) {
         SignalSema(D_003F8668);
         return 0;
     }

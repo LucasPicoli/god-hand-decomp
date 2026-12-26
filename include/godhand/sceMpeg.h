@@ -49,7 +49,7 @@ typedef struct MpegCscDec {
     void *cbList;               /* 0x868 */
 } MpegCscDec;
 
-/* Callback data passed to func_0039AB20. */
+/* Callback data passed to _sceMpegDispatchMpegCallback. */
 typedef struct MpegCbData {
     int type;                   /* 0x00 */
     char unk04[0x20 - 0x04];
@@ -58,9 +58,9 @@ typedef struct MpegCbData {
 /* _sceMpegError: report msg through the decoder's callback, or print it when m has none. */
 void _sceMpegError(void *m, const char *msg);
 /* _sceMpegError1: format fmt with a into a 0x100-byte buffer and report it through _sceMpegError. */
-void func_0039C3E8(void *m, const char *fmt, int a);
+void _sceMpegError1(void *m, const char *fmt, int a);
 /* _sceMpegDispatchMpegCallback: cb points at the callback data's type word. */
-int func_0039AB20(void *m, int *cb);
+int _sceMpegDispatchMpegCallback(void *m, int *cb);
 /* _initSeq: set up the sequence defaults in the decoder at mp->sys. */
 void _initSeq(sceMpeg *mp);
 /* Set pool->cur back to pool->start; returns it. */

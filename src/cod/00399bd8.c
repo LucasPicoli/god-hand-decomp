@@ -8,7 +8,7 @@ typedef unsigned int u_int;
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
-extern int func_00398EB0(int cmd);   /* _sceCd_scmd_prechk */
+extern int _sceCd_scmd_prechk(int cmd);
 extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
 extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize,
                          void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
@@ -21,7 +21,7 @@ int func_00399BD8(int media)
 
     int r;
 
-    if (!func_00398EB0(0x22))
+    if (!_sceCd_scmd_prechk(0x22))
         return 0;
     D_003F9C80[0] = media;
     func_003B2850(sd, 4);

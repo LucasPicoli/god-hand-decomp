@@ -39,8 +39,8 @@ typedef union {
         (d) = sf_u.value;                                                      \
     } while (0)
 
-__attribute__((section(".text.func_003A3B48")))
-float func_003A3B48(float x)
+__attribute__((section(".text.__ieee754_sqrtf")))
+float __ieee754_sqrtf(float x)
 {
     float z;
     __uint32_t r;

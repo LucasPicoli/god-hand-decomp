@@ -28,10 +28,10 @@ void sceSifInitRpc(int mode)
     D_0077FF40.clientTableLen = SIF_RPC_TABLE_LEN;
     D_0077FF40.rdataTableIdx = 0;
     D_0077FF40.pid = 1;
-    func_003B2488(SIF_CMD_RPC_END, _request_end, &D_0077FF40);
-    func_003B2488(SIF_CMD_RPC_BIND, _request_bind, &D_0077FF40);
-    func_003B2488(SIF_CMD_RPC_CALL, _request_call, &D_0077FF40);
-    func_003B2488(SIF_CMD_RPC_RDATA, func_003B2D10, &D_0077FF40);
+    sceSifAddCmdHandler(SIF_CMD_RPC_END, _request_end, &D_0077FF40);
+    sceSifAddCmdHandler(SIF_CMD_RPC_BIND, _request_bind, &D_0077FF40);
+    sceSifAddCmdHandler(SIF_CMD_RPC_CALL, _request_call, &D_0077FF40);
+    sceSifAddCmdHandler(SIF_CMD_RPC_RDATA, _request_rdata, &D_0077FF40);
     EIntr();
     if (SifGetReg(SIF_SYSREG_RPCINIT) != 0) {
         return;

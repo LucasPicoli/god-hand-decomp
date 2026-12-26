@@ -310,8 +310,8 @@ void func_0036CF08(void) {
 }
 
 long long func_003AD0C0(int a0, int b, int c);
-__attribute__((section(".text.func_003A7C48")))
-int func_003A7C48(int a0) {
+__attribute__((section(".text.atoi")))
+int atoi(int a0) {
 	return func_003AD0C0(a0, 0, 0xA);
 }
 

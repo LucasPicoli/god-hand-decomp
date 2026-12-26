@@ -46,8 +46,8 @@ void func_0039EC20(char *a0, unsigned int a1) {
     *(int *)(a0 + 0x84C) = 0x20;
 }
 
-__attribute__((section(".text.func_003B2AC8")))
-int func_003B2AC8(int a0) {
+__attribute__((section(".text._sceRpcGetPacket")))
+int _sceRpcGetPacket(int a0) {
     int *s1;
     int count;
     int i;

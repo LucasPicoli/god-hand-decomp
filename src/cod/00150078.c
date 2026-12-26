@@ -239,7 +239,7 @@ int func_003A6A88(int a0, int a1, int a2, int a3) {
 
 __attribute__((section(".text.func_003A7C28")))
 double func_003A7C28(const char *s) {
-    return func_003A8FE0(s, 0);
+    return strtod(s, 0);
 }
 
 int _sceSifLoadModuleBuffer(int a0, int a1, int a2, void *a3);

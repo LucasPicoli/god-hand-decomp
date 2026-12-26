@@ -29,14 +29,14 @@ typedef struct _Bigint {
     unsigned int _x[1];
 } _Bigint;
 
-extern _Bigint *func_003AE818(void *ptr, int k);   /* _Balloc */
+extern _Bigint *_Balloc(void *ptr, int k);
 
 __attribute__((section(".text.func_003AEC80")))
 _Bigint *func_003AEC80(void *ptr, int i)
 {
     _Bigint *b;
 
-    b = func_003AE818(ptr, 1);
+    b = _Balloc(ptr, 1);
     b->_x[0] = i;
     b->_wds = 1;
     return b;

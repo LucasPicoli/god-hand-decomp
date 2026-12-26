@@ -30,7 +30,7 @@ extern int dvci_get_fstate(void *dev, CdFileInfo *info);
 extern void func_00333390(void *dev, char *name);
 extern void func_003260C8(const char *fmt, ...);
 extern void PushGlobalD8478History_331C78(int tag);
-extern int func_00398DA0(int mode);
+extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdFileInfo *info, char *name);
 extern void Forward3A52F0_332BE0(CdFileHn *f);
 
@@ -59,7 +59,7 @@ CdFileHn *func_00332C00(void *dev, void *arg, int mode)
         func_00333390(dev, D_003D9C90);
         func_003260C8(D_00454400, D_003D9C90);
         PushGlobalD8478History_331C78(0x8300);
-        func_00398DA0(0);
+        sceCdSync(0);
         PushGlobalD8478History_331C78(0x8301);
         if (dvCiCdSearchFile(&f->info, D_003D9C90) == 0) {
             func_00332808(0, D_00454428);

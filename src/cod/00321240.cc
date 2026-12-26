@@ -33,9 +33,9 @@ typedef void (*cleanup_fn)(void *, int);
 #define CATCH_ALL_TYPE ((void *) -1)
 
 extern "C" cp_eh_info **__get_eh_info ();
-extern "C" void *func_003212C0 (unsigned int);	/* __eh_alloc */
+extern "C" void *__eh_alloc (unsigned int);
 extern "C" void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (void *);	/* __eh_free */
-extern "C" void *func_0031F508 (void *, void *, void *);	/* __throw_type_match_rtti */
+extern "C" void *__throw_type_match_rtti (const void *, const void *, void *);
 extern "C" int func_0031F9D0 (void *);	/* __is_pointer */
 extern void terminate (void) __attribute__ ((__noreturn__));
 
@@ -69,7 +69,7 @@ __cplus_type_matcher (__eh_info *info_, void *match_info,
     return info->value;
 
   void *match_type = ((void *(*)()) match_info) ();
-  void *ret = func_0031F508 (match_type, info->type, info->original_value);
+  void *ret = __throw_type_match_rtti (match_type, info->type, info->original_value);
   if (ret)
     info->value = ret;
 
@@ -79,7 +79,7 @@ __cplus_type_matcher (__eh_info *info_, void *match_info,
 extern "C" void
 __cp_push_exception (void *value, void *type, void (*cleanup) (void *, int))
 {
-  cp_eh_info *p = (cp_eh_info *) func_003212C0 (sizeof (cp_eh_info));
+  cp_eh_info *p = (cp_eh_info *) __eh_alloc (sizeof (cp_eh_info));
 
   p->value = value;
   p->type = type;

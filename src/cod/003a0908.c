@@ -4,7 +4,7 @@
 
 /* MPEG-2 quant_matrix_extension() -- Sony libmpeg ext.c::_quantMatrixExtension */
 
-extern int func_0039EAA8(void *v, int n);		/* getBits */
+extern int _sceMpegNextBit(void *v, int n);		/* getBits */
 extern void func_003A0DE8(void *v);			/* _waitIpuIdle */
 
 #define IPU_CMD (*(volatile unsigned int *)0x10002000)
@@ -21,7 +21,7 @@ typedef struct {
 __attribute__((section(".text.func_003A0908")))
 void func_003A0908(Mpeg *v)
 {
-	v->load_intra_quantiser_matrix = func_0039EAA8(v, 1);
+	v->load_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x50000000;
@@ -29,7 +29,7 @@ void func_003A0908(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 	}
-	v->load_non_intra_quantiser_matrix = func_0039EAA8(v, 1);
+	v->load_non_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_non_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x58000000;
@@ -37,8 +37,8 @@ void func_003A0908(Mpeg *v)
 		v->ipu_busy = 1;
 		func_003A0DE8(v);
 	}
-	if (func_0039EAA8(v, 1))
+	if (_sceMpegNextBit(v, 1))
 		_sceMpegError(v, D_0045E858);
-	if (func_0039EAA8(v, 1))
+	if (_sceMpegNextBit(v, 1))
 		_sceMpegError(v, D_0045E880);
 }

@@ -19,8 +19,8 @@ extern int __ieee754_rem_pio2f(float x, float *y);
 
 /* newlib fdlibm sf_cos.c -- cosf */
 
-extern float func_003A3C80(float x, float y);			/* __kernel_cosf */
-extern float func_003A4728(float x, float y, int iy);		/* __kernel_sinf */
+extern float __kernel_cosf(float x, float y);
+extern float __kernel_sinf(float x, float y, int iy);
 
 
 typedef union {
@@ -45,20 +45,20 @@ float func_003A18F0(float x)
 
 	ix &= 0x7fffffff;
 	if (ix <= 0x3f490fd8)
-		return func_003A3C80(x, z);
+		return __kernel_cosf(x, z);
 	else if (ix >= 0x7f800000)
 		return x - x;
 	else {
 		n = __ieee754_rem_pio2f(x, y);
 		switch (n & 3) {
 		case 0:
-			return func_003A3C80(y[0], y[1]);
+			return __kernel_cosf(y[0], y[1]);
 		case 1:
-			return -func_003A4728(y[0], y[1], 1);
+			return -__kernel_sinf(y[0], y[1], 1);
 		case 2:
-			return -func_003A3C80(y[0], y[1]);
+			return -__kernel_cosf(y[0], y[1]);
 		default:
-			return func_003A4728(y[0], y[1], 1);
+			return __kernel_sinf(y[0], y[1], 1);
 		}
 	}
 }

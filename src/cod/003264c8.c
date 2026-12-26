@@ -5,7 +5,7 @@ extern volatile int D_003CF9E8;
 extern char D_003CF9F0;
 extern void func_003A52F0(void *, int, int);
 extern void ADXB_Init(void);
-extern long long func_0031DE10(long long, long long);
+extern long long __muldi3(long long, long long);
 extern long long func_003B7FE0(long long, long long);
 extern void SfErrSlot_report(int);
 extern int Obj35C0_GetIndexed_1F30_C338(int, int);
@@ -57,7 +57,7 @@ __attribute__((section(".text.SFTST_GoNextFrame")))
 void SFTST_GoNextFrame(char *a0, char *a1) {
     long long r, r2;
     if (*(int *)(a0 + 0xC) == 0) {
-        r = func_0031DE10(*(long long *)(a0 + 0x130), *(long long *)(a1));
+        r = __muldi3(*(long long *)(a0 + 0x130), *(long long *)(a1));
         r2 = func_003B7FE0(r, *(long long *)(a1 + 8));
         *(long long *)(a0 + 0x128) += r2;
     }

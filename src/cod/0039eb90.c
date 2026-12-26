@@ -17,8 +17,8 @@ int sceSifInitIopHeap(void) {
     return 0;
 }
 
-__attribute__((section(".text.func_0039EB90")))
-unsigned int func_0039EB90(void *a0, int n) {
+__attribute__((section(".text._sceMpegPeepBit")))
+unsigned int _sceMpegPeepBit(void *a0, int n) {
     if (*(int *)((char *)a0 + 0x828) != 0 || *(int *)((char *)a0 + 0x84C) < n) {
         _waitIpuIdle(a0);
         *(volatile int *)0x10002000 = 0x40000000;

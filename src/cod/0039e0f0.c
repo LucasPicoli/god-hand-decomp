@@ -61,7 +61,7 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
         if (*(int *)(s + 0x184) == 3 && *(int *)(s + 0x18C) != 0)
             *motion_typep = 2;
         else
-            *motion_typep = func_0039EAA8(s, 2);
+            *motion_typep = _sceMpegNextBit(s, 2);
     } else if ((mbtype & 1) != 0) {
         if (*(int *)(s + 0x190) != 0)
             do { *motion_typep = (*(int *)(s + 0x184) == 3) ? 2 : 1; } while (0);
@@ -84,12 +84,12 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
     dmv = (mt == 3);
     mvscale = (mvformat == 0 && ps == 3);
     if (ps == 3 && *(int *)(s + 0x18C) == 0 && (*mbtypep & 3) != 0)
-        dct_type = func_0039EAA8(s, 1);
+        dct_type = _sceMpegNextBit(s, 1);
     else
         dct_type = 0;
     *dct_typep = dct_type;
     if ((*mbtypep & 0x10) != 0)
-        *(int *)(s + 0x1C4) = func_0039EAA8(s, 5);
+        *(int *)(s + 0x1C4) = _sceMpegNextBit(s, 5);
     if ((*mbtypep & 8) != 0
         || ((*mbtypep & 1) != 0 && *(int *)(s + 0x190) != 0)) {
         if (*(int *)(s + 0x858) != 0)

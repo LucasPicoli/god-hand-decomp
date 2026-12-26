@@ -20,7 +20,7 @@ int func_0032DC90(char *a0) {
 __attribute__((section(".text.func_00335AD8")))
 int func_00335AD8(char *a0) {
     if (a0 == 0) {
-        func_00335D40(&D_00454D38);
+        LSC_CallErrFunc(&D_00454D38);
         return -1;
     }
     return *(char *)(a0 + 1);
@@ -57,10 +57,10 @@ void *func_0038C168(void)
     return &D_00460DB0;
 }
 
-__attribute__((section(".text.func_0039C3E8")))
-void func_0039C3E8(void *m, const char *fmt, int a)
+__attribute__((section(".text._sceMpegError1")))
+void _sceMpegError1(void *m, const char *fmt, int a)
 {
     char buf[0x100];
-    func_003B1EE0(buf, 0x100, fmt, a);
+    sceSnprintf(buf, 0x100, fmt, a);
     _sceMpegError(m, buf);
 }

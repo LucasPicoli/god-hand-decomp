@@ -37,8 +37,8 @@ extern int func_003AEB38(unsigned int);   /* __hi0bits */
 #define Ebits 11
 #define Exp_1 0x3ff00000
 
-__attribute__((section(".text.func_003AF3D8")))
-double func_003AF3D8(_Bigint *a, int *e)
+__attribute__((section(".text._b2d")))
+double _b2d(_Bigint *a, int *e)
 {
     unsigned int *xa, *xa0, w, y, z;
     int k;

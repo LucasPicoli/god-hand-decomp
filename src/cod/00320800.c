@@ -1,4 +1,5 @@
-/* ee-2.9-991111: func_00320800, libgcc2 find_exception_handler: scans the inner-to-outer region table for a handler covering pc. */
+/* ee-2.9-991111: libgcc2 find_exception_handler: scans the inner-to-outer region
+ * table for a handler covering pc. */
 #include "godhand/eh.h"
 
 typedef struct exception_table {
@@ -14,9 +15,9 @@ typedef struct exception_descriptor {
     exception_table table[1];
 } exception_descriptor;
 
-__attribute__((section(".text.func_00320800")))
-void *func_00320800(void *pc, exception_descriptor *table, __eh_info *eh_info,
-                    int rethrow, int *cleanup)
+__attribute__((section(".text.find_exception_handler")))
+void *find_exception_handler(void *pc, exception_descriptor *table, __eh_info *eh_info,
+                             int rethrow, int *cleanup)
 {
     void *retval = 0;
     *cleanup = 1;

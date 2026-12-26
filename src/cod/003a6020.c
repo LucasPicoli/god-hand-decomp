@@ -19,8 +19,8 @@
 
 /* newlib libc/stdio/fflush.c -- fflush. */
 
-extern int func_003A6830(void *ptr, int (*function)(void *));	/* _fwalk */
-extern void func_003A61F0(void *ptr);				/* __sinit */
+extern int _fwalk(void *ptr, int (*function)(void *));
+extern void __sinit(void *ptr);
 struct _reent;
 
 struct __sbuf {
@@ -72,7 +72,7 @@ extern struct _reent *D_003FA62C;	/* _impure_ptr */
       if ((fp)->_data == 0)					\
 	(fp)->_data = _REENT;					\
       if (!(fp)->_data->__sdidinit)				\
-	func_003A61F0 ((fp)->_data);				\
+	__sinit ((fp)->_data);				\
     }								\
   while (0)
 
@@ -89,7 +89,7 @@ int fflush(register FILE *fp)
   register int n, t;
 
   if (fp == 0)
-    return func_003A6830 (_REENT, (int (*)(void *)) fflush);
+    return _fwalk (_REENT, (int (*)(void *)) fflush);
 
   CHECK_INIT (fp);
 
