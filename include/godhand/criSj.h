@@ -75,6 +75,9 @@ extern int sjuni_GetNumData(SjUni *sj, int id);
 extern void sjuni_GetChunk(SjUni *sj, int id, int len, SjChunk *ck);
 extern void sjuni_PutChunk(SjUni *sj, int id, SjChunk *ck);
 extern void sjuni_UngetChunk(SjUni *sj, int id, SjChunk *ck);
+/* Empties the lanes and puts every chunk node on the free list. A null or unused e is only reported
+ * (0x33A518, 0x33A540). */
+extern void sjuni_Reset(SjUni *e);
 
 extern int SJRBF_GetFlowCnt(SjObj *sj, int lane, int kind);
 extern Sint8 *SJ_SearchTag(SjChunk *ck, Sint8 *tag, Sint8 *endtag, SjChunk *tagck);
