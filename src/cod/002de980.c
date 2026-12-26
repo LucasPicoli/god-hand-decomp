@@ -90,36 +90,36 @@ extern float D_003C3B40[];
 
 /* Bare-block macros rather than an inline function so SN keeps retail's
  * immediate/constant load order (EM_CLOTH_BODY as an inline function: 40
- * words off). The simple variant stores owner before unk38, as cases 0x223
- * and 0x266 do in retail; EM_CLOTH_BODY (case 0x244 among them) stores unk38
+ * words off). The simple variant stores owner before atNum, as cases 0x223
+ * and 0x266 do in retail; EM_CLOTH_BODY (case 0x244 among them) stores atNum
  * first. The simple variant in EM_CLOTH_BODY's order: 4 words off. */
 #define EM_CLOTH_BODY(c, tmp, n, jnt, par, chd, t28, t2C, t30, sph, nsph, \
                       f3C, f40, own, fl, dy, dz)                          \
     {                                                                     \
         (c)->numJoints = (n);                                             \
         (c)->joint = (jnt);                                               \
-        (c)->unk08 = 0;                                                   \
-        (c)->unk0C = 0;                                                   \
-        (c)->unk10 = 0;                                                   \
-        (c)->unk14 = 0;                                                   \
+        (c)->pLeft = 0;                                                   \
+        (c)->pRight = 0;                                                  \
+        (c)->pUpLeft = 0;                                                 \
+        (c)->pUpRight = 0;                                                \
         (c)->parent = (par);                                              \
         (c)->child = (chd);                                               \
-        (c)->unk28 = (t28);                                               \
-        (c)->unk2C = (t2C);                                               \
-        (c)->unk30 = (t30);                                               \
+        (c)->pMax = (t28);                                                \
+        (c)->pWindSin = (t2C);                                            \
+        (c)->pWindRate = (t30);                                           \
         (c)->spheres = (sph);                                             \
-        (c)->unk20 = 0;                                                   \
-        (c)->unk24 = 0;                                                   \
-        (c)->unk38 = (nsph);                                              \
+        (c)->pGravity = 0;                                                \
+        (c)->pRate = 0;                                                   \
+        (c)->atNum = (nsph);                                              \
         (c)->owner = (own);                                               \
-        (c)->unk3C = (f3C);                                               \
-        (c)->unk40 = (f40);                                               \
-        (c)->unk44 = 1;                                                   \
-        (c)->unk48 = 0.0f;                                                \
-        (c)->unk4C = 0.1f;                                                \
+        (c)->gravity = (f3C);                                             \
+        (c)->rate = (f40);                                                \
+        (c)->bundleNum = 1;                                               \
+        (c)->windSin = 0.0f;                                              \
+        (c)->stretchy = 0.1f;                                             \
         (c)->unk50 = 0.5f;                                                \
-        (c)->unk5C = (fl);                                                \
-        (c)->unk54 = 0;                                                   \
+        (c)->flag = (fl);                                                 \
+        (c)->pPtbl = 0;                                                   \
         cVec_set4((tmp), 0.0f, (dy), (dz), 1.0f);                         \
         cVec_copy3(&(c)->drift, (tmp));                                   \
     }
@@ -130,43 +130,43 @@ extern float D_003C3B40[];
         EM_CLOTH_BODY(c, tmp, n, jnt, par, chd, t28, t2C, t30, sph, nsph, \
                       f3C, f40, own, fl, dy, dz)                          \
         (c)->unk70 = 1.0471976f;                                          \
-        func_001038E0((obj), (c), (mdl), (a3), (a4));                     \
+        PenClothSet((obj), (c), (mdl), (a3), (a4));                       \
     }
 
 #define EM_CLOTH_SET_SIMPLE(c, tmp, obj, mdl, n, jnt, par, chd, t28, a4)  \
     {                                                                     \
         (c)->numJoints = (n);                                             \
         (c)->joint = (jnt);                                               \
-        (c)->unk08 = 0;                                                   \
-        (c)->unk0C = 0;                                                   \
-        (c)->unk10 = 0;                                                   \
-        (c)->unk14 = 0;                                                   \
+        (c)->pLeft = 0;                                                   \
+        (c)->pRight = 0;                                                  \
+        (c)->pUpLeft = 0;                                                 \
+        (c)->pUpRight = 0;                                                \
         (c)->parent = (par);                                              \
         (c)->child = (chd);                                               \
-        (c)->unk28 = (t28);                                               \
-        (c)->unk2C = 0;                                                   \
-        (c)->unk30 = 0;                                                   \
+        (c)->pMax = (t28);                                                \
+        (c)->pWindSin = 0;                                                \
+        (c)->pWindRate = 0;                                               \
         (c)->spheres = 0;                                                 \
-        (c)->unk20 = 0;                                                   \
-        (c)->unk24 = 0;                                                   \
+        (c)->pGravity = 0;                                                \
+        (c)->pRate = 0;                                                   \
         (c)->owner = 0;                                                   \
-        (c)->unk38 = 0;                                                   \
-        (c)->unk3C = 0.015f;                                              \
-        (c)->unk40 = 0.8f;                                                \
-        (c)->unk44 = 1;                                                   \
-        (c)->unk48 = 0.0f;                                                \
-        (c)->unk4C = 0.1f;                                                \
+        (c)->atNum = 0;                                                   \
+        (c)->gravity = 0.015f;                                            \
+        (c)->rate = 0.8f;                                                 \
+        (c)->bundleNum = 1;                                               \
+        (c)->windSin = 0.0f;                                              \
+        (c)->stretchy = 0.1f;                                             \
         (c)->unk50 = 0.5f;                                                \
-        (c)->unk5C = 0;                                                   \
-        (c)->unk54 = 0;                                                   \
+        (c)->flag = 0;                                                    \
+        (c)->pPtbl = 0;                                                   \
         cVec_set4((tmp), 0.0f, 0.0f, 0.0f, 1.0f);                         \
         cVec_copy3(&(c)->drift, (tmp));                                   \
         (c)->unk70 = 1.0471976f;                                          \
-        func_001038E0((obj), (c), (mdl), 0.1f, (a4));                     \
+        PenClothSet((obj), (c), (mdl), 0.1f, (a4));                       \
     }
 
-/* Populate cloth's tables, collision spheres, drift and angle limit for enemy
- * number emNo and initialise the step via func_001038E0. Returns immediately
+/* Populate cloth's tables, collision spheres, drift and wind step for enemy
+ * number emNo and initialise the step via PenClothSet. Returns immediately
  * when self, pen or cloth is null, and does nothing for an unhandled emNo;
  * cases 0x252 and 0x256 pick between two tables using self->actorId. */
 __attribute__((section(".text.EmClothInit")))
@@ -253,7 +253,7 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
                           0.005f, 0.5f, self, EMLINK_MODE_FREE, 0.0f, 0.0f)
             cloth->unk70 = 1.0471976f;
         }
-        func_001038E0(self, cloth, pen, 0.06f, 0.0f);
+        PenClothSet(self, cloth, pen, 0.06f, 0.0f);
         break;
     case 0x266:
         EM_CLOTH_SET_SIMPLE(cloth, &drift, self, pen, 3, D_003C3868,

@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMath.h"
 
 extern float __ieee754_asinf(float);
 

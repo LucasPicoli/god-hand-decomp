@@ -2,7 +2,7 @@
  * +-pi/2 pitch singularity the roll is folded into x and z is zero. */
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
-extern float func_003A1B78(float s);
+#include "godhand/newlibMath.h"
 extern float capVu0Atan2(float y, float x);
 
 #define HALF_PI 1.5707964f

@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/cEmLinked.h"
+#include "godhand/cloth.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cVec.h"
 #include "godhand/capVu0.h"
 #include "godhand/fpu.h"
 #include "godhand/sceVu0.h"
 
-/* No header declares D_003BD880; ten units declare it locally in six types. */
+/* No header declares D_003BD880; other units declare it locally too, in several types. */
 extern float D_003BD880[];
 
 /* Pushes pos out of every sphere in list that it is inside. When the turn
@@ -16,16 +16,16 @@ extern float D_003BD880[];
  * axis (the normal of the plane through center, pos and the sphere's centre);
  * else puts it on the line from center through the sphere's centre, radius + 1
  * past the sphere's centre. Returns 1 if pos moved, 0 if not or when there is
- * no list. */
-__attribute__((section(".text.PushStep_keepOutOfSpheres")))
-int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list)
+ * no list. It doesn't check the type: a cylinder counts as a sphere at pos. */
+__attribute__((section(".text.penClothAtCk")))
+int penClothAtCk(cVec *pos, cVec *center, CLOTH_AT_INFO *list)
 {
     float mtx[4][4];
     cVec d __attribute__((aligned(16)));    /* sqc2 writes d, e and axis; no byte effect */
     cVec e __attribute__((aligned(16)));
     cVec axis __attribute__((aligned(16)));
     CVEC_TEMPS;
-    PushSphere *s;
+    CLOTH_AT_DATA *s;
     unsigned int i;
     int moved;
     float len;
@@ -50,17 +50,17 @@ int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list)
          * 9 instructions short (262 for 271) */
         len = __builtin_sqrtf(capVu0LengthSq(pRet));
     }
-    s = list->sphere;
+    s = list->data;
     moved = 0;
     for (i = 0; i < list->num; i++, s++) {
-        d.x = pos->x - s->center[0];
-        d.y = pos->y - s->center[1];
-        d.z = pos->z - s->center[2];
-        r2 = s->radius * s->radius;
+        d.x = pos->x - s->pos.x;
+        d.y = pos->y - s->pos.y;
+        d.z = pos->z - s->pos.z;
+        r2 = s->r * s->r;
         if (d.x * d.x + d.y * d.y + d.z * d.z < r2) {
-            d.x = s->center[0] - center->x;
-            d.y = s->center[1] - center->y;
-            d.z = s->center[2] - center->z;
+            d.x = s->pos.x - center->x;
+            d.y = s->pos.y - center->y;
+            d.z = s->pos.z - center->z;
             /* a bare sqrt.s here (0x106948); __builtin_sqrtf is 6 instructions
              * long (277 for 271) */
             FPU_SQRT_S(dist, d.x * d.x + d.y * d.y + d.z * d.z);
@@ -85,10 +85,10 @@ int PushStep_keepOutOfSpheres(cVec *pos, cVec *center, PushSphereList *list)
                 cVec_unitOf(&tmp_, &d);
                 VU0_LQC2_SQC2_MEM(4, &ret_, &tmp_);
                 cVec_copy3(&d, &ret_);
-                VU0_VSCALE_XYZ_MEM(&d, 0, s->radius + 1.0f);
-                pos->x = s->center[0] + d.x;
-                pos->y = s->center[1] + d.y;
-                pos->z = s->center[2] + d.z;
+                VU0_VSCALE_XYZ_MEM(&d, 0, s->r + 1.0f);
+                pos->x = s->pos.x + d.x;
+                pos->y = s->pos.y + d.y;
+                pos->z = s->pos.z + d.z;
             }
             moved = 1;
         }

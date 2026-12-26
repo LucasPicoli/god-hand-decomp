@@ -62,7 +62,10 @@ void func_0027A600(char *p)
         dst[2] = *(volatile float *)&v[2];
     }
     *(float *)(p + 0x21A0) = 1.0471976f;
-    func_001038E0(p, p + 0x2130, p + 0x5B0, 0.1f, 0.0f);
+    /* p is char * and reads this enemy by raw offset: its CLOTH_INFO is at 0x2130 and its
+     * PEN_INFO records are at 0x5B0. The enemy starts with cObj's fields (cObjBase.h). */
+    PenClothSet((cObj *)p, (CLOTH_INFO *)(p + 0x2130), (PEN_INFO *)(p + 0x5B0), 0.1f,
+                0.0f);
 }
 
 __attribute__((section(".text.func_0027B0F8")))
@@ -106,7 +109,10 @@ void func_0027B0F8(char *p)
         dst[2] = *(volatile float *)&v[2];
     }
     *(float *)(p + 0x21A0) = 1.0471976f;
-    func_001038E0(p, p + 0x2130, p + 0x5B0, 0.1f, 0.0f);
+    /* p is char * and reads this enemy by raw offset: its CLOTH_INFO is at 0x2130 and its
+     * PEN_INFO records are at 0x5B0. The enemy starts with cObj's fields (cObjBase.h). */
+    PenClothSet((cObj *)p, (CLOTH_INFO *)(p + 0x2130), (PEN_INFO *)(p + 0x5B0), 0.1f,
+                0.0f);
 }
 
 __attribute__((section(".text.func_00284350")))
@@ -150,7 +156,10 @@ void func_00284350(char *p)
         dst[2] = *(volatile float *)&v[2];
     }
     *(float *)(p + 0x21A0) = 1.0471976f;
-    func_001038E0(p, p + 0x2130, p + 0x5B0, 0.1f, 0.0f);
+    /* p is char * and reads this enemy by raw offset: its CLOTH_INFO is at 0x2130 and its
+     * PEN_INFO records are at 0x5B0. The enemy starts with cObj's fields (cObjBase.h). */
+    PenClothSet((cObj *)p, (CLOTH_INFO *)(p + 0x2130), (PEN_INFO *)(p + 0x5B0), 0.1f,
+                0.0f);
 }
 
 __attribute__((section(".text.func_0017AEB0")))

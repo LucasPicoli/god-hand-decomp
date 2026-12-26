@@ -9,6 +9,24 @@
  * order. Use it per function, only where __builtin_sqrtf doesn't match. */
 #define FPU_SQRT_S(dst, src) __asm__ volatile("sqrt.s %0, %1" : "=f"(dst) : "f"(src))
 
+/* abs.s x, x: the absolute value in x's own register (0x106534 in penClothAtMake).
+ * __builtin_fabsf puts the result in a second register. */
+#define FPU_ABS_S(x) __asm__ volatile("abs.s %0, %0" : "+f"(x))
+
+/* |x| through FPU_ABS_S, for a value the caller still needs. */
+static __inline__ float fpu_absInPlace(float x)
+{
+    FPU_ABS_S(x);
+    return x;
+}
+
+/* dst = a / b with one nop before the div.s, for a unit whose fp_hazard_rules put two before every
+ * other divide (0x106CD0 and 0x1071E4 in penClothAtCkBorder have one). The nop is in the asm
+ * because no rule pads single divides, and noreorder keeps the rules from adding theirs. */
+#define FPU_DIV_S(dst, a, b)                                    \
+    __asm__ volatile(".set push\n.set noreorder\nnop\ndiv.s %0, %1, %2\n.set pop" \
+                     : "=f"(dst) : "f"(a), "f"(b))
+
 /* cvt.w.s dst, src, with the int bits left in an FPU register. Retail converts in place and
  * then moves the bits out (cvt.w.s $f0, $f0 at 0x2953BC in cEmSetParam_updateSetDataPos);
  * (int)f converts into a second register. Move the bits out with FPU_MFC1. */
