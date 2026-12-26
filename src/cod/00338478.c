@@ -1,5 +1,6 @@
 /* cygnus-2.96: once every channel's stream holds a full block, drain one block from each channel and
- * restart its decoder. */
+ * restart its transfer. */
+#include "godhand/criDtr.h"
 #include "godhand/criSj.h"
 typedef struct {
     char pad0[8];
@@ -8,7 +9,7 @@ typedef struct {
 typedef struct {
     char pad00[8];
     AdxSjCh *ch[2];               /* 0x08 */
-    void *dec[2];               /* 0x10 */
+    DtrObj *dtr[2];             /* 0x10 */
     char pad18[0x2C - 0x18];
     int blk;                    /* 0x2C */
     char pad30[0x52 - 0x30];
@@ -18,9 +19,6 @@ typedef struct {
     char pad59[2];
     char f5B;                   /* 0x5B */
 } AdxSjdView;
-
-extern int func_00340128(void *dec);
-extern void DTR_Start(void *dec);
 
 __attribute__((section(".text.PS2RNA_ExecHndl")))
 void PS2RNA_ExecHndl(AdxSjdView *o)
@@ -34,7 +32,7 @@ void PS2RNA_ExecHndl(AdxSjdView *o)
         return;
     cnt = 0;
     for (i = 0; i < o->nch; i++) {
-        if (func_00340128(o->dec[i]) != 1) {
+        if (func_00340128(o->dtr[i]) != 1) {
             sj = o->ch[i]->sj;
             if (sj->vt->getNumData(sj, 0) == o->blk)
                 cnt++;
@@ -54,6 +52,6 @@ void PS2RNA_ExecHndl(AdxSjdView *o)
         sj = o->ch[i]->sj;
         sj->vt->putChunk(sj, 0, &ck);
         o->f5B = 0;
-        DTR_Start(o->dec[i]);
+        DTR_Start(o->dtr[i]);
     }
 }

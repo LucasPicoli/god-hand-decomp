@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criDtr.h"
 
 extern int D_00758400;
 extern int DTX_CallUrpc(int, int *, int, int, int);
@@ -12,8 +13,9 @@ void SJRMT_Destroy(int a0) {
 }
 
 __attribute__((section(".text.DTR_Destroy")))
-void DTR_Destroy(int a0) {
+void DTR_Destroy(DtrObj *dtr)
+{
     Forward33B658_3389F8();
-    *(char *)a0 = 0;
+    dtr->used = 0;
     Forward33B670_338A10();
 }
