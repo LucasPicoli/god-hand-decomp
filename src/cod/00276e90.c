@@ -1,23 +1,27 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_00104010(void *self, void *work, void *model);
+#include "godhand/cloth.h"
+#include "godhand/cObj.h"
 
 __attribute__((section(".text.func_0027A748")))
 void func_0027A748(char *self)
 {
-    func_00104010(self, self + 0x2130, self + 0x5B0);
+    /* casts: self is char * here; its CLOTH_INFO is at 0x2130 and its PEN_INFO records at 0x5B0 */
+    PenClothMove((cObj *)self, (CLOTH_INFO *)(self + 0x2130), (PEN_INFO *)(self + 0x5B0));
 }
 
 __attribute__((section(".text.func_0027B240")))
 void func_0027B240(char *self)
 {
-    func_00104010(self, self + 0x2130, self + 0x5B0);
+    /* casts: self is char * here; its CLOTH_INFO is at 0x2130 and its PEN_INFO records at 0x5B0 */
+    PenClothMove((cObj *)self, (CLOTH_INFO *)(self + 0x2130), (PEN_INFO *)(self + 0x5B0));
 }
 
 __attribute__((section(".text.func_002844A0")))
 void func_002844A0(char *self)
 {
-    func_00104010(self, self + 0x2130, self + 0x5B0);
+    /* casts: self is char * here; its CLOTH_INFO is at 0x2130 and its PEN_INFO records at 0x5B0 */
+    PenClothMove((cObj *)self, (CLOTH_INFO *)(self + 0x2130), (PEN_INFO *)(self + 0x5B0));
 }
 
 __attribute__((section(".text.cEm12_SetParent")))

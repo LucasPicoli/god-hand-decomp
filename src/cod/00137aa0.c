@@ -1,6 +1,6 @@
 #include "godhand/sndTiming.h"
 #include "godhand/globals.h"
-extern void MtxMultiply(int a, int b, void *buf);
+#include "godhand/mtx.h"
 
 __attribute__((section(".text.SdeSystemOutModeSet")))
 void SdeSystemOutModeSet(int mode) {
@@ -30,7 +30,8 @@ void InitStructDefaults_137AA0(char *a0) {
 
 __attribute__((section(".text.MtxMulTransVec")))
 void MtxMulTransVec(int a0, int a1, int a2) {
-    int buf[16];
+    float buf[16];
     MtxInitTransVec(buf, a2);
-    MtxMultiply(a0, a1, buf);
+    /* casts: this wrapper takes its matrices as ints */
+    MtxMultiply((float *)a0, (const float *)a1, buf);
 }

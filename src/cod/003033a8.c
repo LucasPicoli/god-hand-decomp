@@ -2,6 +2,7 @@
 #include "godhand/cNode.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 /* Shared spin settings of an effect node. */
 typedef struct FxParam {
@@ -51,7 +52,6 @@ extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
-extern void MtxMultiply(void *dst, void *a, void *b);
 extern void func_002B6350(void *node, void *m);
 extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
 
@@ -181,7 +181,7 @@ void func_00304A48(cFxDrift *self)
     MtxCopy(m, CallThenReturnPlusB0_002B6420_2B61B0(self));
     if (self->holder != 0) {
         MtxCopy(work, self->holder->mtx);
-        MtxMultiply(m, work, m);
+        MtxMultiply(m[0], &work[0].x, m[0]);
         func_002B6350(self, m);
     }
     func_002B6080(&work[0], self);

@@ -23,6 +23,8 @@ void sceVu0ScaleVectorXYZ(void *out, void *in, float s);
 void sceVu0SubVector(void *a0, void *a1, void *a2);
 /* a0 = a1 x a2 in x, y and z; w cleared. */
 void sceVu0OuterProduct(void *a0, void *a1, void *a2);
+/* The dot product of a0 and a1 in x, y and z (0030a348.c). */
+float sceVu0InnerProduct(void *a0, void *a1);
 /* out = the matrix that turns the z axis onto dir, rolled by roll and placed
  * at pos (0015af30.c). */
 void func_0015AF30(float out[4][4], float *dir, float *pos, float roll);

@@ -1,5 +1,5 @@
+#include "godhand/newlibStdlib.h"
 extern char *func_003A93A8(void *, int);
-extern int func_003A5678(void *, void *);
 
 __attribute__((section(".text.func_003866B8")))
 int func_003866B8(void *unused, void *name, void *context)

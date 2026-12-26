@@ -32,7 +32,6 @@ typedef struct espEmitVt {
 
 extern void func_00302918(int *a0);
 extern void MtxCopy(void *dst, void *src);
-extern void MtxMultiply(void *dst, void *a, void *b);
 extern void MtxInitTransVec(float *a0, float *a1);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
@@ -97,8 +96,8 @@ void func_003029C0(espEmitter *self)
                 }
                 MtxInitRotVec(&rm[0].x, &self->rot, 0);
                 MtxInitTransVec(tm[0], &self->trans.x);
-                MtxMultiply(rm, tm, rm);
-                MtxMultiply(m, m, rm);
+                MtxMultiply(&rm[0].x, tm[0], &rm[0].x);
+                MtxMultiply(m[0], m[0], &rm[0].x);
             } else {
                 MtxCopy(m, (void *)CallThenReturnPlusB0_002B6420_2B61B0((int)self));
             }

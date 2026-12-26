@@ -2,6 +2,7 @@
 #include "godhand/cEmWrap.h"
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 struct vec4 { int a; float b; int c; float d; };
 extern unsigned char D_005864F0[];
 extern void func_0026E7A8(int a0, int a1);
@@ -82,13 +83,12 @@ void cEmWrap_setSuspend(cEmWrap *self, int flag)
     }
 }
 
-extern int func_003A5678();
 extern void func_00276090();
 /* Set the lock-off flag unless the actor's kind is in the no-lock list. */
 __attribute__((section(".text.cEmWrap_setLockOff")))
 void cEmWrap_setLockOff(cEmWrap *self, int flag)
 {
-    extern unsigned char D_0044A870[];
+    extern const char D_0044A870[];
     if (FindResolveActor_295978(self)) {
         cEmActor *actor = self->actor;
         if (func_003A5678(D_0044A870, actor->kind) == 0) {
@@ -171,7 +171,7 @@ extern int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0();
 /* Whether the actor is active; kinds in the no-lock list are never active. */
 __attribute__((section(".text.cEmWrap_CkActive")))
 int cEmWrap_CkActive(cEmWrap *self){
-    extern unsigned char D_0044A870[];
+    extern const char D_0044A870[];
     cEmActor *actor;
     if (!FindResolveActor_295978(self)) return 0;
     actor = self->actor;
@@ -182,7 +182,7 @@ extern int func_0026EA28();
 /* Whether the actor is heading for a goto point; kinds in the no-lock list never are. */
 __attribute__((section(".text.cEmWrap_ckGoto")))
 int cEmWrap_ckGoto(cEmWrap *self){
-    extern unsigned char D_0044A870[];
+    extern const char D_0044A870[];
     cEmActor *actor;
     if (!FindResolveActor_295978(self)) return 0;
     actor = self->actor;
@@ -191,12 +191,12 @@ int cEmWrap_ckGoto(cEmWrap *self){
 
 __attribute__((section(".text.cEmWrap_SetKeepPos")))
 void cEmWrap_SetKeepPos(void *a0, int a1) {
-    extern unsigned char D_0044A870[];
+    extern const char D_0044A870[];
     void *s0 = a0;
     int s1 = a1;
     if (FindResolveActor_295978(s0)) {
-        int *v0 = *(int**)((char*)s0 + 4);
-        if (func_003A5678(&D_0044A870, *(int*)((char*)v0 + 0x4AC)) == 0)
+        cEmActor *actor = *(cEmActor **)((char *)s0 + 4);   /* cEmWrap.actor */
+        if (func_003A5678(D_0044A870, actor->kind) == 0)
             func_0026E7A8(*(int*)((char*)s0 + 4), s1);
     }
 }
@@ -204,10 +204,10 @@ void cEmWrap_SetKeepPos(void *a0, int a1) {
 __attribute__((section(".text.cEmWrap_SetKeepLength")))
 void cEmWrap_SetKeepLength(void *a0, float f) {
     extern int FindResolveActor_295978(void *a0, float f);
-    extern int D_0044A870;
+    extern const char D_0044A870[];
     if (FindResolveActor_295978(a0, f)) {
-        int *p = *(int **)((char *)a0 + 4);
-        if (func_003A5678(&D_0044A870, p[0x4AC / 4]) == 0) {
+        cEmActor *actor = *(cEmActor **)((char *)a0 + 4);   /* cEmWrap.actor */
+        if (func_003A5678(D_0044A870, actor->kind) == 0) {
             func_0026E7A0(*(int *)((char *)a0 + 4), f);
         }
     }
@@ -216,10 +216,10 @@ void cEmWrap_SetKeepLength(void *a0, float f) {
 __attribute__((section(".text.cEmWrap_clearNoMove")))
 void cEmWrap_clearNoMove(void *a0, float f) {
     extern int FindResolveActor_295978(void *a0, float f);
-    extern int D_0044A870;
+    extern const char D_0044A870[];
     if (FindResolveActor_295978(a0, f)) {
-        int *p = *(int **)((char *)a0 + 4);
-        if (func_003A5678(&D_0044A870, p[0x4AC / 4]) == 0) {
+        cEmActor *actor = *(cEmActor **)((char *)a0 + 4);   /* cEmWrap.actor */
+        if (func_003A5678(D_0044A870, actor->kind) == 0) {
             cEm00_clearSetFlags(*(int *)((char *)a0 + 4));
         }
     }
@@ -229,8 +229,9 @@ __attribute__((section(".text.cEmWrap_SetEscPos")))
 void cEmWrap_SetEscPos(void *a0, int a1, float f) {
     extern int FindResolveActor_295978(void *a0, float f);
     if (FindResolveActor_295978(a0, f)) {
-        int *p = *(int **)((char *)a0 + 4);
-        if (func_003A5678(&D_0044A878, p[0x4AC / 4]) == 0) {
+        cEmActor *actor = *(cEmActor **)((char *)a0 + 4);   /* cEmWrap.actor */
+        /* cast: globals.h has the class name as an int */
+        if (func_003A5678((const char *)&D_0044A878, actor->kind) == 0) {
             cEma2_SetEscPos(*(int *)((char *)a0 + 4), a1);
         }
     }

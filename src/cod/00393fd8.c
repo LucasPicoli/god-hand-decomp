@@ -1,9 +1,9 @@
 /* sn-2.95.3-136: look up an entry by name and id across the registered tables; 0 if absent. */
 #include "godhand/regTbl.h"
-extern int func_003A5678(int a0, int a1);
+#include "godhand/newlibStdlib.h"
 
 __attribute__((section(".text.lookup_symbol")))
-int lookup_symbol(int name, unsigned short id) {
+int lookup_symbol(const char *name, unsigned short id) {
     RegTbl *node;
     RegEnt *elem;
     int cnt;

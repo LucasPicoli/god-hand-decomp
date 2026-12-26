@@ -1,4 +1,5 @@
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 /* sceVu0InnerProduct — VU0 3D dot product: returns dot(*a0, *a1) as a float
  * (vmul.xyz then horizontal add via vaddy/vaddz, result moved out through

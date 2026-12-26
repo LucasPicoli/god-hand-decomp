@@ -3,6 +3,7 @@
 #include "godhand/cPlObj14C0.h"
 #include "godhand/vu0.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibStdlib.h"
 
 extern int D_00747A34;
 extern void cPlBase(void *self);
@@ -54,8 +55,6 @@ none:
 }
 
 /* sn-2.95.3-136. */
-
-extern int func_003A5678(const char *a, const char *b);   /* strcmp */
 
 /* The table: a count, `count` offset words, then `count` 4-byte tags.
  * Finds the nth entry (0-based) whose tag equals key and returns the data

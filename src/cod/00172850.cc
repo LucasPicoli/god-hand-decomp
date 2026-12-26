@@ -14,8 +14,8 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
-extern void MtxMultiply(void *dst, void *a, void *b);
 extern int irand(void);
 
 #define VT_LOCKON_POS 16

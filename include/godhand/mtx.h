@@ -17,6 +17,12 @@ void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order);
 /* dst = the inverse of src. */
 void MtxInverse(float *dst, float *src);
 
+/* m0 = m1 * m2 (m0 may be m1 or m2). */
+void sceVu0MulMatrix(void *m0, const void *m1, const void *m2);
+/* dst = a * b, through sceVu0MulMatrix; dst may be a or b (001b5160.c). Retail's
+ * MtxMultiply__FR7cMatrixRC7cMatrixT1. */
+void MtxMultiply(float *dst, const float *a, const float *b);
+
 /* q (x, y, z, w) = the rotation of the 4x4 matrix m. */
 void func_0015A190(float *q, void *m);
 

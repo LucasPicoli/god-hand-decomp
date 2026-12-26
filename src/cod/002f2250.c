@@ -3,6 +3,7 @@
 #include "godhand/cModel.h"
 #include "godhand/cCamera.h"
 #include "godhand/cNode.h"
+#include "godhand/mtx.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern void func_002FBED0(int a0);
@@ -15,7 +16,6 @@ extern float capVu0Cos(float f12);
 extern void func_00148200(void *a0, float x, float y);
 extern void func_00148250(void *a0, float a, float b);
 extern void Mtx4_setRotZ(float *m, float a);
-extern void MtxMultiply(void *dst, void *a, void *b);
 extern void func_001491D0(void *a0, void *a1);
 
 /* The object an effect follows. */
