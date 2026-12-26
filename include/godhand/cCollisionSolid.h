@@ -196,7 +196,7 @@ void func_00134520(cCollisionSolidManageUnit *self, const struct cMatrix *body, 
 void cCollisionSolidManageUnit_setActive(cCollisionSolidManageUnit *self, int active);
 /* Set the unit's priority. */
 void cCollisionSolidManageUnit_setPriority(cCollisionSolidManageUnit *self, int priority);
-/* The unit of owner, or 0 (assembly). */
+/* The unit of owner, or 0. */
 cCollisionSolidManageUnit *func_001346C8(cCollisionSolidManage *self, struct cGameObj *owner);
 /* Give owner a unit at the end of the list, unless it has one. */
 void cCollisionSolidManage_CreateUnit(cCollisionSolidManage *self, struct cGameObj *owner, int priority,

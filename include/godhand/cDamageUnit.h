@@ -104,7 +104,7 @@ int func_002BB138(KeySlot *tbl, int key);
 typedef struct cCollisionUnit {
     unsigned int flags;             /* 0x00 bit 1 = active */
     struct cCollisionUnit *next;    /* 0x04 the manager's list */
-    const void *vt;                 /* 0x08 */
+    const cDamageVtEnt *vt;         /* 0x08 */
     unsigned char kind;             /* 0x0C the group's kind (func_002B8A70) */
     char unk0D[3];
     int group;                      /* 0x10 layer bit number */
@@ -128,10 +128,15 @@ typedef char cCollisionUnit_size_check[(sizeof(cCollisionUnit) == 0x26C) ? 1 : -
 /* What a creator needs from the unit create hands it: bit 0 set, bit 9 clear. */
 #define COLL_UNIT_FLAGS_READY_MASK    0x201
 #define COLL_UNIT_FLAGS_READY         0x1
+/* What cCollisionManager_release sets: bit 9 in both marking modes, bit 10 in mode 1. */
+#define COLL_UNIT_FLAG_RELEASED       0x200
+#define COLL_UNIT_FLAG_RELEASED_MODE1 0x400
 
 /* The collision manager: the live units and, per layer, the groups that count. */
 typedef struct cCollisionManager {
-    char unk00[0x10];
+    char unk00[0xC];
+    unsigned char releaseMode;      /* 0x0C CCOLLISION_RELEASE_* */
+    char unk0D[3];
     cCollisionUnit *head;           /* 0x10 the live units */
     char unk14[4];
     const cDamageVtEnt *vt;         /* 0x18 */
@@ -140,9 +145,78 @@ typedef struct cCollisionManager {
 
 typedef char cCollisionManager_size_check[(sizeof(cCollisionManager) == 0x5C) ? 1 : -1];
 
-#define CCOLLISION_MANAGER_RELEASE  6   /* vt[6] gives a unit back */
+typedef char cCollisionManager_releaseMode_check[
+    ((int)&((cCollisionManager *)0)->releaseMode == 0x0C) ? 1 : -1];
+
+#define CCOLLISION_MANAGER_RELEASE  6   /* vt[6] gives a unit back (func_002BAE98) */
+
+/* cCollisionManager.releaseMode: how a unit is given back (0x2BAF04-0x2BAF80). */
+#define CCOLLISION_RELEASE_DESTROY  0   /* run its destructor and clear its flags */
+#define CCOLLISION_RELEASE_MARK1    1   /* set bits 9 and 10 of its flags */
+#define CCOLLISION_RELEASE_MARK2    2   /* set bit 9 */
+
+#define CCOLLISION_UNIT_DTOR        1   /* slot of the unit's destructor in its vtable */
 
 extern cCollisionManager D_005E8040;
+
+/* Bit 0 set and bit 9 clear: the unit is taken and not given back. */
+static __inline__ int cCollisionUnit_isTaken(const cCollisionUnit *self)
+{
+    return (self->flags & COLL_UNIT_FLAGS_READY_MASK) == COLL_UNIT_FLAGS_READY;
+}
+
+/* Take unit off the live list. */
+static __inline__ void cCollisionManager_unlink(cCollisionManager *self, cCollisionUnit *unit)
+{
+    cCollisionUnit *prev = self->head;
+
+    if (prev == unit) {
+        self->head = unit->next;
+        unit->next = 0;
+        return;
+    }
+    while (prev->next != 0) {
+        if (prev->next == unit) {
+            prev->next = unit->next;
+            unit->next = 0;
+            return;
+        }
+        prev = prev->next;
+    }
+}
+
+/* Give unit back: take it off the list, then destroy it or mark it, by releaseMode. Retail has it
+ * inline in func_001FCBA0 too (0x1FCBC4-0x1FCC98). */
+static __inline__ void cCollisionManager_release(cCollisionManager *self, cCollisionUnit *unit)
+{
+    if (cCollisionUnit_isTaken(unit)) {
+        cCollisionManager_unlink(self, unit);
+    }
+    switch (self->releaseMode) {
+    case CCOLLISION_RELEASE_DESTROY:
+        if (cCollisionUnit_isTaken(unit)) {
+            /* steering: unit isn't 0 here, but retail tests it (0x1FCC68), as delete does; without
+             * the test func_001FCBA0 is 70 for 71 instructions */
+            if (unit != 0) {
+                /* cast: pfn is a void * */
+                ((void (*)(void *, int))unit->vt[CCOLLISION_UNIT_DTOR].pfn)(
+                    /* cast: delta counts bytes */
+                    (char *)unit + unit->vt[CCOLLISION_UNIT_DTOR].delta, 3);
+            }
+            unit->flags = 0;
+        }
+        break;
+    case CCOLLISION_RELEASE_MARK1:
+        unit->flags |= COLL_UNIT_FLAG_RELEASED | COLL_UNIT_FLAG_RELEASED_MODE1;
+        break;
+    case CCOLLISION_RELEASE_MARK2:
+        unit->flags |= COLL_UNIT_FLAG_RELEASED;
+        break;
+    }
+}
+
+/* cCollisionManager_release as the manager's virtual method; nothing when unit is 0. */
+void func_002BAE98(cCollisionManager *self, cCollisionUnit *unit);
 
 /* Take the first unused unit of the manager's array, set it up for kind and
  * put it on the live list; 0 when every unit is in use. */
@@ -307,6 +381,9 @@ int cDamageNode_attachSphere(cDamageNode *self, int group, const struct cMatrix 
                              float radius, cDamageUnit *owner);
 int cDamageNode_attachCylinder(cDamageNode *self, int group, const struct cMatrix *mtx, const cVec *ofs,
                                const cVec *rot, float height, float radius, cDamageUnit *owner);
+
+/* Give the node's collision unit back and clear unit and ready. Returns 1. */
+int func_001FCBA0(cDamageNode *self);
 
 #define CDAMAGE_TYPE_SPARE       0      /* type of a unit that isn't set up */
 #define CDAMAGE_TYPE_GIVE        1
