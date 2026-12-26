@@ -3,7 +3,7 @@
 #include "godhand/globals.h"
 
 extern char D_003EADC0[];
-extern void PrintfErrorReport(char *fmt, ...);
+extern void SVM_CallErr(char *fmt, ...);
 extern void (*D_003EADB8)(void *arg, char *p);
 extern int strncat(char *dst, int src, int n);
 extern void func_003B9DE0(void *a0);
@@ -22,14 +22,14 @@ void SVM_CallErr1(const char *msg) {
 __attribute__((section(".text.func_0033F1A8")))
 void func_0033F1A8(int a0, int a1) {
     if (a0 == 0 || a1 == 0) {
-        PrintfErrorReport(D_00456930);
+        SVM_CallErr(D_00456930);
         return;
     }
     func_003A5DA0(D_003EADC0, a0, 0xFF);
     strncat(D_003EADC0, a1, 0xFF);
     if (D_003EADB8 != 0)
         D_003EADB8(D_003EADBC, D_003EADC0);
-    PrintfErrorReport(D_003EADC0);
+    SVM_CallErr(D_003EADC0);
 }
 
 __attribute__((section(".text.AC3CNV_Stop")))

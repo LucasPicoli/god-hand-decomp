@@ -65,5 +65,5 @@ int sceMpegGetPicture(void *m, unsigned int addr, int mode) {
     *(int *)(q + 0xF8) = mode;
     *(int *)(q + 0xF4) = 0;
     *(int *)(q + 0xF0) = 0;
-    return func_0039A140(m);
+    return _getpic(m);
 }

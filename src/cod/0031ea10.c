@@ -32,7 +32,7 @@ typedef struct
 #define NGARDS 8L
 #define MAX_USI_INT  ((unsigned int) ~0)
 
-extern void func_0031DFA8 (long long *, fp_number_type *);   /* unpack_d */
+extern void __unpack_d (long long *, fp_number_type *);   /* unpack_d */
 
 __attribute__((section(".text.dptoul")))
 unsigned int
@@ -40,7 +40,7 @@ dptoul (long long arg_a)
 {
   fp_number_type a;
 
-  func_0031DFA8 (&arg_a, &a);
+  __unpack_d (&arg_a, &a);
   if (iszero (&a))
     return 0;
   if (isnan (&a))

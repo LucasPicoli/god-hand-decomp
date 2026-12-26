@@ -5,9 +5,9 @@ __attribute__((section(".text.ADX_InitHandlers")))
 void ADX_InitHandlers(AdxInitCfg *cfg)
 {
     func_00330E70(Forward33F130_3292C0, 0);
-    func_00330318(D_00451F50, mfCiGetInterface, 0);
+    cvFsAddDev(D_00451F50, mfCiGetInterface, 0);
     func_00330E70(Forward33F130_3292C0, 0);
-    func_00330318(D_00451F58, htCiGetInterface, 0);
+    cvFsAddDev(D_00451F58, htCiGetInterface, 0);
     cvFsSetDefDev(D_00451F58);
     if (cfg != 0) {
         htCiSetOpenMode(cfg->mode);

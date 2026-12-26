@@ -2,7 +2,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
 
-extern void func_0031EC48(float *, int *);
+extern void __unpack_f(float *, int *);
 extern int D_007476B0;
 extern void func_0014FF00(int a0, int a1, int a2, int a3);
 extern void func_002B6400(void *a0);
@@ -12,11 +12,11 @@ extern void GetOrInitGlobal785878_1B8058(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
 extern int D_007479F4;
 
-__attribute__((section(".text.func_0031ED08")))
-unsigned int func_0031ED08(float f12) {
+__attribute__((section(".text.fptoui")))
+unsigned int fptoui(float f12) {
     float fv; int s[4]; int tag; int a0;
     fv = f12;
-    func_0031EC48(&fv, s);
+    __unpack_f(&fv, s);
     tag = s[0];
     if ((tag ^ 2) == 0) return 0;
     if ((unsigned int)tag < 2) return 0;

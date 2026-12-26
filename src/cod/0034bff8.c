@@ -15,7 +15,7 @@ int SFBUF_SetSupplySj(void *hn, SupInfo *q)
     int no;
 
     if (sfbuf_ChkSupSj(q) != 0) {
-        return func_0034DD70(hn, 0xFF000408U);
+        return SFLIB_SetErr(hn, 0xFF000408U);
     }
     if (Obj35C0_IsIndexedSet_1F3C_C380(hn, 1) != 0) {
         no = 0;

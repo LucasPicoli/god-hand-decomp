@@ -16,7 +16,7 @@ extern void Forward33BC48_33BD78(void);
 extern void Forward33BC48_33BD90(void);
 extern void Forward33BC48_33BDA8(void);
 extern void Forward33BC48_33BDC0(void);
-extern void SfdTrack_getObj(int, int, int *);
+extern void SFBUF_RingGetSj(int, int, int *);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
 extern long long SFBUF_UpdateFlowCnt(long long, int);
 extern void MWSFD_Free(int *a0, int a1);
@@ -182,7 +182,7 @@ __attribute__((section(".text.func_0033A190")))
 int func_0033A190(int a0, int a1, int a2) {
     int r;
     Forward33B658_3389F8();
-    r = SJUNI_Create(a0, a1, a2);
+    r = sjuni_Create(a0, a1, a2);
     Forward33B670_338A10();
     return r;
 }
@@ -216,7 +216,7 @@ __attribute__((section(".text.sfmpv_UpdateFlowCnt")))
 void sfmpv_UpdateFlowCnt(int *a0) {
     int buf[3];
     int v0;
-    SfdTrack_getObj((int)a0, *(int *)((char *)a0 + 0x1FC8), buf);
+    SFBUF_RingGetSj((int)a0, *(int *)((char *)a0 + 0x1FC8), buf);
     v0 = buf[0];
     if (v0 != 0) {
         SFBUF_GetFlowCnt(v0, &buf[1], &buf[2]);
@@ -330,7 +330,7 @@ void SFD_SetSeekPos(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0, a1) != 0) {
-        func_0034DD70(0, (int)0xFF00015C);
+        SFLIB_SetErr(0, (int)0xFF00015C);
         return;
     }
     p = *(int *)((char *)s0 + 0x36B0);
@@ -480,7 +480,7 @@ int SFD_SetFileSize(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     if (Obj34D8_SetGlobalEE0B8_IfField48(s0)) {
-        return func_0034DD70(0, 0xFF000159U);
+        return SFLIB_SetErr(0, 0xFF000159U);
     }
     v0 = 0;
     v1 = *(int *)((char *)s0 + 0x36B0);
@@ -502,7 +502,7 @@ int SFD_SetByteRate(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     if (Obj34D8_SetGlobalEE0B8_IfField48(s0)) {
-        return func_0034DD70(0, 0xFF00015BU);
+        return SFLIB_SetErr(0, 0xFF00015BU);
     }
     v0 = 0;
     v1 = *(int *)((char *)s0 + 0x36B0);
@@ -568,8 +568,8 @@ int SFH_AnlyFtrFixFlg(int a0, int a1, int *a2) {
     return 1;
 }
 
-__attribute__((section(".text.func_0032EE88")))
-void func_0032EE88(char *a0)
+__attribute__((section(".text.aixp_destroy_track")))
+void aixp_destroy_track(char *a0)
 {
     char *s1;
     int s2;
@@ -597,7 +597,7 @@ int SFD_GetFps(int a0, int *a1) {
     int v1;
     *a1 = -1;
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0, (int)a1)) {
-        return func_0034DD70(0, 0xFF00011Bu);
+        return SFLIB_SetErr(0, 0xFF00011Bu);
     }
     v1 = *(int *)((char *)a0 + 0x920);
     if (v1 != 0) {

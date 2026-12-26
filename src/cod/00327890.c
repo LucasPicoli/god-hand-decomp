@@ -21,8 +21,8 @@ int ADXSJD_GetDefOutVol(char *a0) {
     return 0;
 }
 
-__attribute__((section(".text.func_0032F230")))
-int func_0032F230(void) {
+__attribute__((section(".text.AIXSJD_Init")))
+int AIXSJD_Init(void) {
     int v;
     Obj33F8_Tramp_0033B658_FC70();
     v = D_003D1E68;

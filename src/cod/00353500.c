@@ -10,14 +10,14 @@ extern int SignalSema(int sid);
 
 /* cygnus-2.96 matched TU. */
 
-extern void Obj0000_Memset_Backward_366B80(void *p, int c, int n);   /* UTY_MemsetByte */
+extern void UTY_MemsetByte(void *p, int c, int n);
 
 __attribute__((section(".text.SFMPVP_Init")))
 void SFMPVP_Init(void)
 {
     if (D_003EE2F4 != 0) {
         sceMpegInit();
-        Obj0000_Memset_Backward_366B80(D_00766C28, 0, 0x48);
+        UTY_MemsetByte(D_00766C28, 0, 0x48);
     }
 }
 

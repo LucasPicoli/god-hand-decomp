@@ -6,7 +6,7 @@
 extern char D_004530A0[];
 extern char D_004530C8[];
 extern int func_0032FA68(unsigned char *p);
-extern int func_0032F988(Sint8 *p, int len, AixHdr *hdr);
+extern int aixsjd_parse_packet_header(Sint8 *p, int len, AixHdr *hdr);
 
 /* Demultiplexes up to info.nOut AIX packets from the input stream journal into
  * the per-track output stream journals, handling end-of-phrase ('AIXE') markers. */
@@ -51,7 +51,7 @@ int func_0032FC38(AixDmx *dmx)
             sj->vt->ungetChunk(sj, 1, &ck);
             return ret;
         }
-        if (func_0032F988(ck.data, ck.len, &hdr) == 0) {
+        if (aixsjd_parse_packet_header(ck.data, ck.len, &hdr) == 0) {
             sj->vt->ungetChunk(sj, 1, &ck);
             return ret;
         }

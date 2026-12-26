@@ -3,8 +3,8 @@
 #include "godhand/sceMpeg.h"
 #include "godhand/sceSnprintf.h"
 
-extern void func_0031EC48(float *, void *);
-extern double func_0031EAB0(int, unsigned int, int, unsigned long long);
+extern void __unpack_f(float *, void *);
+extern double __make_dp(int, unsigned int, int, unsigned long long);
 extern void func_0031EEC8(void *a, void *b);
 extern int D_00460DB0;
 
@@ -44,8 +44,9 @@ __attribute__((section(".text.fptodp")))
 double fptodp(float arg_a)
 {
   fp_number_type_sf in;
-  func_0031EC48(&arg_a, &in);
-  return func_0031EAB0(in.class, in.sign, in.normal_exp, (unsigned long long)(unsigned int)in.fraction.ll << 30);
+  __unpack_f(&arg_a, &in);
+  return __make_dp(in.class, in.sign, in.normal_exp,
+                   (unsigned long long)(unsigned int)in.fraction.ll << 30);
 }
 
 __attribute__((section(".text.func_0038C168")))

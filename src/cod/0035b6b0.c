@@ -7,7 +7,7 @@ typedef struct Tim {
     int fB0;
 } Tim;
 
-extern void func_0035B6F8(void *p, int a1, int a2, int *out, int tunit);
+extern void SFTIM_IsExecTime(void *p, int a1, int a2, int *out, int tunit);
 
 __attribute__((section(".text.SFTIM_IsGetFrmTimeTunit")))
 int SFTIM_IsGetFrmTimeTunit(char *p, int a1, int a2)
@@ -17,6 +17,6 @@ int SFTIM_IsGetFrmTimeTunit(char *p, int a1, int a2)
 
     t = (Tim *)(p + 0xA0C);
     if (t->f38 != 0) return 1;
-    func_0035B6F8(p, a1, a2, &out, t->fB0);
+    SFTIM_IsExecTime(p, a1, a2, &out, t->fB0);
     return out;
 }

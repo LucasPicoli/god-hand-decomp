@@ -3,7 +3,7 @@
 
 extern int func_002E0AD8(int);
 extern int func_002E0AE0(int);
-extern int func_003A7AE8(char *buf, const char *fmt, char *args);
+extern int vsprintf(char *buf, const char *fmt, char *args);
 extern int func_002E0B18(int, int);
 
 __attribute__((section(".text.func_002E0B78")))
@@ -18,7 +18,7 @@ void func_002E0B78(int w, int h, int a0, int a1, int a2, int a3, int a4, const c
         return;
     }
     Moji_size_set(w & 0xFF, h & 0xFF);
-    n = func_003A7AE8(D_0061B298, fmt, args);
+    n = vsprintf(D_0061B298, fmt, args);
     if (n + 1 >= 0x200) {
         *(int *)0x11111111 = 0;
     }

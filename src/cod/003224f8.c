@@ -15,7 +15,7 @@ void *__deregister_frame_info(void *begin)
             struct object *ob = *p;
             *p = (*p)->next;
             if (ob->pc_begin)
-                UpdateGlobalPtrWithParam_3A7CC0(ob->fde_array);
+                free(ob->fde_array);
             return (void *)ob;
         }
         p = &((*p)->next);

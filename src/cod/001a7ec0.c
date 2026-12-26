@@ -14,7 +14,7 @@ extern void *Getplayer(void);
 extern unsigned int D_00747A84;
 extern void func_0();
 extern char cEvent_nullStr00[];
-extern void func_00394F20(void *dll);
+extern void snDllUnload(void *dll);
 
 /* 1 when no track holds a player. */
 __attribute__((section(".text.cMovie_isIdle")))
@@ -114,7 +114,7 @@ __attribute__((section(".text.cMc_DllRelease")))
 void cMc_DllRelease(cMc *self) {
     if (self->loaded == 1) {
         func_0(cEvent_nullStr00);
-        func_00394F20(self->dll);
+        snDllUnload(self->dll);
         self->loaded = 0;
     }
     if (self->dll != 0) {

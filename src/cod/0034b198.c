@@ -29,7 +29,7 @@ extern int ReturnK_003EE2BC_00358A38_358A38(void);
 extern int func_0034B270(int);
 extern int SFADXT_Stop(SfdIfObj *);
 extern int Obj0000_Set_D_003EE2C0_34B290(int);
-extern void IntrNest_leave(void);
+extern void UTY_FinishTmr(void);
 
 __attribute__((section(".text.SFADXT_Destroy")))
 int SFADXT_Destroy(SfdIfObj *o)
@@ -49,6 +49,6 @@ int SFADXT_Destroy(SfdIfObj *o)
         h = Obj0000_Set_D_003EE2C0_34B290(h);
     }
     iface->vt->fC(iface);
-    IntrNest_leave();
+    UTY_FinishTmr();
     return h;
 }

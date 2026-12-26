@@ -4,11 +4,11 @@
 
 extern void SFTIM_GetTime(int a0, int *t0, int *t1);
 extern void sftim_IsTakeOffExecTime(int a0, int a1, int a2, int *a3);
-extern void func_0035B8C0(int a0, int *out, float cur, float t);
+extern void sftim_IsGrExecTime(int a0, int *out, float cur, float t);
 extern int D_003EE270;
 
-__attribute__((section(".text.func_0035B6F8")))
-void func_0035B6F8(int a0, int a1, int a2, int *a3, int scale)
+__attribute__((section(".text.SFTIM_IsExecTime")))
+void SFTIM_IsExecTime(int a0, int a1, int a2, int *a3, int scale)
 {
     int t[2];
     int *w = &D_003EE270;
@@ -34,7 +34,7 @@ void func_0035B6F8(int a0, int a1, int a2, int *a3, int scale)
     vt2 = (float)nt * 10000.0f / (float)m;
     t[0] = nt;
     if (mode != 1) {
-        func_0035B8C0(a0, a3, vt, vt2);
+        sftim_IsGrExecTime(a0, a3, vt, vt2);
         return;
     }
     if (vt <= vt2) {

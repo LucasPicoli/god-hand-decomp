@@ -65,10 +65,10 @@ extern void *AdxSjd_create(void *sjf, int maxnch, void **sjo);
 extern void *Obj3260_Tramp_00337DE0_D2C0(void **sjo, int maxnch);
 
 extern void func_00335580(void *lsc, void *stm);
-extern void adxPly_destroy(AdxtHn *adxt);
+extern void adxt_Destroy(AdxtHn *adxt);
 extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
-extern void func_0032B6A0(AdxtHn *adxt, int a);
+extern void adxt_SetLnkSw(AdxtHn *adxt, int a);
 extern void func_0032AB20(AdxtHn *adxt, int a);
 
 /* Take a free ADXT handle, carve the 64-byte-aligned work area into the
@@ -111,12 +111,12 @@ AdxtHn *adxt_Create(int maxnch, char *work, int worksize)
     adxt->sji = 0;
     adxt->sjf = (void *)func_003395A0((int)adxt->ibuf, adxt->ibuflen, ADXT_IBUF_XLEN);
     if (adxt->sjf == 0) {
-        adxPly_destroy(adxt);
+        adxt_Destroy(adxt);
         return 0;
     }
     adxt->stm = (void *)func_00327D00((int)adxt->sjf, 0);
     if (adxt->stm == 0) {
-        adxPly_destroy(adxt);
+        adxt_Destroy(adxt);
         return 0;
     }
     for (i = 0; i < maxnch; i++) {
@@ -124,23 +124,23 @@ AdxtHn *adxt_Create(int maxnch, char *work, int worksize)
             (void *)func_003395A0((int)&adxt->obuf[adxt->obufdist * i], adxt->obufsize * 2,
                                   (adxt->obufdist - adxt->obufsize) * 2);
         if (adxt->sjo[i] == 0) {
-            adxPly_destroy(adxt);
+            adxt_Destroy(adxt);
             return 0;
         }
     }
     adxt->sjd = AdxSjd_create(adxt->sjf, maxnch, adxt->sjo);
     if (adxt->sjd == 0) {
-        adxPly_destroy(adxt);
+        adxt_Destroy(adxt);
         return 0;
     }
     adxt->rna = Obj3260_Tramp_00337DE0_D2C0(adxt->sjo, maxnch);
     if (adxt->rna == 0) {
-        adxPly_destroy(adxt);
+        adxt_Destroy(adxt);
         return 0;
     }
     adxt->lsc = (void *)func_003353C0((int)adxt->sjf);
     if (adxt->lsc == 0) {
-        adxPly_destroy(adxt);
+        adxt_Destroy(adxt);
         return 0;
     }
     func_00335580(adxt->lsc, adxt->stm);
@@ -164,7 +164,7 @@ AdxtHn *adxt_Create(int maxnch, char *work, int worksize)
     adxt->autorcvr = 1;
     adxt->pause = 0;
     adxt->timeOfst = 0;
-    func_0032B6A0(adxt, 0);
+    adxt_SetLnkSw(adxt, 0);
     func_0032AB20(adxt, 1);
     adxt->used = 1;
     Forward33B670_33E690();

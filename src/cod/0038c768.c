@@ -30,7 +30,7 @@ __attribute__((section(".text.func_0038C768")))
 void func_0038C768(int *o, int a1, int a2, int a3) {
     int f;
     if (o[7] != 0 && (o[0] & 1) == 0)
-        UpdateGlobalPtrWithParam_3A7CC0((void *)o[7]);
+        free((void *)o[7]);
     f = o[0];
     o[7] = a1;
     o[8] = a2;

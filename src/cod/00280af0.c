@@ -107,8 +107,8 @@ __attribute__((section(".text.Forward335A18_324C78")))
 int Forward335A18_324C78(int a0) { return func_00335A18(a0); }
 
 /* SVM callback slot 6; arg is the callback argument, unused. */
-__attribute__((section(".text.Forward324D88_324E70")))
-void Forward324D88_324E70(int arg) { adxm_goto_svr_border(D_003C814C, D_003C80B0.g); }
+__attribute__((section(".text.adxm_goto_mwidle_border")))
+void adxm_goto_mwidle_border(int arg) { adxm_goto_svr_border(D_003C814C, D_003C80B0.g); }
 
 __attribute__((section(".text.SleepThread_3252E0")))
 void SleepThread_3252E0(void) { SleepThread(); }
@@ -128,8 +128,8 @@ int Forward325C98_325DC0(int a0) { return func_00325C98(a0); }
 __attribute__((section(".text.Forward33F690_325DD8")))
 int Forward33F690_325DD8(int a0) { return ADXMNG_CallMainServerFunctions(a0); }
 
-__attribute__((section(".text.SetFlagAndForward_325EF8")))
-void SetFlagAndForward_325EF8(void) {
+__attribute__((section(".text.ADXPS2_SleepMainThrd")))
+void ADXPS2_SleepMainThrd(void) {
   D_003C80FC = 1;
   SleepThread_3252E0();
 }
@@ -152,10 +152,10 @@ int GetVia4_Obj33C8_GetByte_D_327950(char *a0) { return Obj33C8_GetByte_D(*(int*
 __attribute__((section(".text.Forward33CFB8_327970")))
 int Forward33CFB8_327970(int *a0) { return ADXB_TakeSnapshot(a0[1]); }
 
-extern void AdxbLoop_storeLoopInfo(int a0);
+extern void ADXB_RestoreSnapshot(int a0);
 
 __attribute__((section(".text.Forward33CFF8_327988")))
-void Forward33CFF8_327988(int *a0) { AdxbLoop_storeLoopInfo(a0[1]); }
+void Forward33CFF8_327988(int *a0) { ADXB_RestoreSnapshot(a0[1]); }
 
 __attribute__((section(".text.Forward330C88_328C58")))
 int Forward330C88_328C58(void) { return cvFsExecServer(); }
@@ -167,10 +167,10 @@ __attribute__((section(".text.Tramp_Obj3270_Tramp_0033D040_7728_32BB20")))
 int Tramp_Obj3270_Tramp_0033D040_7728_32BB20(void) { return Obj3270_Tramp_0033D040_7728(); }
 
 __attribute__((section(".text.Forward32BC98_32BD90")))
-int Forward32BC98_32BD90(int a0, int a1) { return func_0032BC98(a0, a1, 0, 0xFFFFF); }
+int Forward32BC98_32BD90(int a0, int a1) { return adxt_StartFnameRange(a0, a1, 0, 0xFFFFF); }
 
-__attribute__((section(".text.Forward32D868_32DA08")))
-int Forward32D868_32DA08(int a0, int a1, int a2) { return MwPly_openByName(a0, a1, a2, 0, 0xFFFFF); }
+__attribute__((section(".text.AIXP_StartFname")))
+int AIXP_StartFname(int a0, int a1, int a2) { return MwPly_openByName(a0, a1, a2, 0, 0xFFFFF); }
 
-__attribute__((section(".text.ForwardField3ByOffset_32ED48")))
-int ForwardField3ByOffset_32ED48(int *a0, int a1, int a2) { a0 += a1; return ADXT_SetOutVol(a0[3], a2); }
+__attribute__((section(".text.aixp_set_hardware_vol")))
+int aixp_set_hardware_vol(int *a0, int a1, int a2) { a0 += a1; return ADXT_SetOutVol(a0[3], a2); }

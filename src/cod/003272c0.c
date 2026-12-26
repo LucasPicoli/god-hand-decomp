@@ -41,7 +41,7 @@ extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
 extern void MPS_GetSysHd(int a0, int *a1, int a2);
-extern void PushGlobalD8478History_331C78(int);
+extern void SRD_SetHistory(int);
 extern void Forward3A52F0_334500(void *);
 extern int D_00454948[];
 extern void Thunk_func_0033B658(void *sp);
@@ -50,7 +50,7 @@ extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
 extern void adxsjd_insert_proc(void *a);
 extern void adxsjd_decode_exec(void *a);
-extern void adxsjd_decexec_hdr(void *a);
+extern void adxsjd_decode_prep(void *a);
 extern void adxsjd_discard_proc(void *a);
 extern void Obj0000_PostInc_D_003E3A80_338960(void);
 extern void PS2RNA_ExecHndl(char *p);
@@ -62,11 +62,11 @@ extern int D_003E0708;
 extern char D_003E2B68[];
 extern int GuardedCall_00329FD0_329F98();
 extern long long __muldi3(long long a, long long b);
-extern long long func_003B7FE0(long long a, long long b);
+extern long long __divdi3(long long a, long long b);
 extern void adxsjd_decexec_start(void *a0);
 extern void ADXB_ExecHndl(int a0);
 extern void adxsjd_decexec_end(void *a0);
-extern void func_00327230(void *a0);
+extern void adxsjd_decexec_extra(void *a0);
 extern void sfset_SetCondAll(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
 extern void SFSET_SetCond(void *a0, int a1, int a2);
@@ -182,8 +182,8 @@ int SFH_AnlyElemLayer(void *a0, int a1, int *a2) {
     return 1;
 }
 
-__attribute__((section(".text.func_00335980")))
-void func_00335980(void *a0) {
+__attribute__((section(".text.LSC_Stop")))
+void LSC_Stop(void *a0) {
     void *s0;
     int v0;
     int v1;
@@ -454,11 +454,11 @@ void htCiClose(void *a0) {
     }
 
     if (s1[1] == 0) {
-        PushGlobalD8478History_331C78(0x5000);
+        SRD_SetHistory(0x5000);
         s0 = SRD_SceClose(*(int *)(s1 + 0x18));
-        PushGlobalD8478History_331C78(0x5001);
+        SRD_SetHistory(0x5001);
         if (s0 < 0) {
-            LogPrintf(D_00454948);
+            ADXPS2_PrintfWarn(D_00454948);
         }
     }
     s1[0] = 0;
@@ -540,7 +540,7 @@ void ADXSJD_ExecHndl(void *a0) {
     if (v1 == 2) {
         adxsjd_decode_exec(s0);
     } else if (v1 == 1) {
-        adxsjd_decexec_hdr(s0);
+        adxsjd_decode_prep(s0);
     }
     v0 = *(int *)((char *)s0 + 0xA4);
     if (v0 <= 0) {
@@ -576,8 +576,8 @@ void PS2RNA_ExecServer(void) {
     Forward332778_33B200();
 }
 
-__attribute__((section(".text.func_0032F0D0")))
-int func_0032F0D0(int *a0) {
+__attribute__((section(".text.aixp_is_track_playing")))
+int aixp_is_track_playing(int *a0) {
     int *ptr;
     int i;
     int n;
@@ -627,7 +627,7 @@ nonzero:
         s1 = -s1;
     }
     v0 = __muldi3(a0, a1);
-    v0 = func_003B7FE0(v0 + s0 / 2, s0);
+    v0 = __divdi3(v0 + s0 / 2, s0);
     if (s1 < 0) v0 = -v0;
     return v0;
 }
@@ -640,7 +640,7 @@ int sfply_ChkBpa(char *a0) {
     int s2 = 0;
     Thunk_func_0033B658(local);
     if (s1[0x20/4] == 0) {
-        if (sfply_CanStart(s0) != 0) {
+        if (sfply_IsBpaOn(s0) != 0) {
             s1[0x20/4] = 1;
             s1[0x24/4] = s1[0x24/4] + 1;
             s2 = SFPL2_Pause(s0, 1);
@@ -673,7 +673,7 @@ void adxsjd_decode_exec(void *a0) {
 
     val = *(short *)((char *)s0 + 0x98);
     if (val == 0xA || val == 0x14 || val == 0xB || val == 0xC || val == 0xF) {
-        func_00327230(s1);
+        adxsjd_decexec_extra(s1);
     }
 }
 
@@ -713,7 +713,7 @@ int SFD_SetCond(void *a0, int a1, int a2)
         sfset_SetCondAll(a1, a2);
         D_003EE0C0[a1] = a2;
     } else if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) {
-        return func_0034DD70(0, 0xFF000112U);
+        return SFLIB_SetErr(0, 0xFF000112U);
     } else {
         SFSET_SetCond(a0, a1, a2);
         sfset_SetUsrCond(a0, a1, a2);

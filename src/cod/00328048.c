@@ -36,8 +36,8 @@ void sfxcnv_ExecFullAlphaByCbFunc(void *obj, int a1, int a2) {
     Sfx_buildFrameRecord(obj, a1, a2);
 }
 
-__attribute__((section(".text.func_00328048")))
-void func_00328048(void *obj) {
+__attribute__((section(".text.adxstm_ReleaseFile")))
+void adxstm_ReleaseFile(void *obj) {
     ADXSTM_Stop(obj);
     ADXSTM_ReleaseFileNw(obj);
     while (*(signed char *)((char*)obj + 0x49) != 0) {

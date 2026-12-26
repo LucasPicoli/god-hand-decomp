@@ -159,8 +159,8 @@ void Forward33E6A8_324880(void) { NoOp_33E6A8(); }
 __attribute__((section(".text.Forward33E6B0_324898")))
 void Forward33E6B0_324898(void) { NoOp_33E6B0(); }
 
-__attribute__((section(".text.Forward33D4D8_33D578")))
-void Forward33D4D8_33D578(short *a0, int a1, int a2, int a3) {
+__attribute__((section(".text.ADXB_CopyExtraBufMono")))
+void ADXB_CopyExtraBufMono(short *a0, int a1, int a2, int a3) {
     memcpy2(a0, a0 + a1, a3);
 }
 

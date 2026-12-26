@@ -14,7 +14,7 @@
  * - The x of v[0] to v[3], not v[4], is scaled by scale about half of D_003C1184
  *   (0x2C6B78..0x2C6BB8), so with a scale other than 1 the last segment ends at v[0]'s
  *   unscaled x.
- * - The four channels of color are scaled (func_0031ED08 at 0x2C6BF8..0x2C6CCC) and packed
+ * - The four channels of color are scaled (fptoui at 0x2C6BF8..0x2C6CCC) and packed
  *   for Draw_Line_sc (0x2C6CF4). */
 __attribute__((section(".text.cScrSpriteDraw_drawRectLine")))
 void cScrSpriteDraw_drawRectLine(cScrSpriteDraw *self, float x, float y, float w, float h,

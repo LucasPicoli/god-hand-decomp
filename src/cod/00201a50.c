@@ -5,7 +5,7 @@ extern int GuardedCall_00329FD0_329F98(void *hn);
 extern void func_0032A160(void *hn, int *ntime, int *tunit);
 extern int Obj0000_Get_D_003EEA70_360C58(void);
 extern void SFTST_Calc(void *tst, long long *a, long long *b, long long *c);
-extern void func_0034BD98(void *sj, int kind);
+extern void sfbuf_DestroySjSub(void *sj, int kind);
 extern void sfply_ChkCondDfl(void);
 extern void sfply_FixAvPlay(void *p);
 extern void sfply_AdjustSyncMode(void *p);
@@ -24,7 +24,7 @@ void sfadxt_GetTimeTst(void *tst, void *hn, int *ptmr, int *ptunit)
     func_0032A160(hn, &ntime, &tunit);
     a[0] = ntime;
     a[1] = tunit;
-    b[0] = func_00360B18();
+    b[0] = UTY_GetTmr();
     b[1] = Obj0000_Get_D_003EEA70_360C58();
     SFTST_Calc(tst, a, b, c);
     *ptmr = (int)c[0];
@@ -34,9 +34,9 @@ void sfadxt_GetTimeTst(void *tst, void *hn, int *ptmr, int *ptunit)
 __attribute__((section(".text.SFBUF_DestroySj")))
 void SFBUF_DestroySj(void *sj)
 {
-    func_0034BD98(sj, 0);
-    func_0034BD98(sj, 1);
-    func_0034BD98(sj, 2);
+    sfbuf_DestroySjSub(sj, 0);
+    sfbuf_DestroySjSub(sj, 1);
+    sfbuf_DestroySjSub(sj, 2);
 }
 
 __attribute__((section(".text.func_00201A50")))

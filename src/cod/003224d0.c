@@ -12,8 +12,8 @@ struct object {
   struct object *next;
 };
 
-__attribute__((section(".text.func_003224D0")))
-void func_003224D0(void *begin, struct object *ob)
+__attribute__((section(".text.__register_frame_info_table")))
+void __register_frame_info_table(void *begin, struct object *ob)
 {
   ob->fde_begin = begin;
   ob->fde_array = begin;

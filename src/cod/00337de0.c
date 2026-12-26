@@ -41,7 +41,7 @@ extern char D_00455678[];
 extern char D_004556A0[];
 extern char D_004556C8[];
 
-extern StmEnt *CriStm_allocEntry(void);
+extern StmEnt *ps2rna_get_psj(void);
 extern void func_00337398(void *a0);
 extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);
 
@@ -77,9 +77,9 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
     rna->nch = nch;
 
     for (i = 0; i < nch; i++) {
-        rna->ent[i] = CriStm_allocEntry();
+        rna->ent[i] = ps2rna_get_psj();
         if (rna->ent[i] == 0) {
-            func_003260C8(D_00455678);
+            ADXPS2_PrintfErr(D_00455678);
             for (j = 0; j < nch; j++) {
                 if (rna->ent[j] != 0) {
                     func_00337398(rna->ent[j]);
@@ -106,7 +106,7 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
 
     rna->urpcId = DTX_CallUrpc(8, arg, 4, retbuf, 1);
     if (rna->urpcId == 0) {
-        func_003260C8(D_004556A0);
+        ADXPS2_PrintfErr(D_004556A0);
         return 0;
     }
 
@@ -114,7 +114,7 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
         /* (SjObj *): StmObj is criStm.h's own view of a stream joint. */
         rna->dtr[i] = DTR_Create(sj[i], (SjObj *)rna->ent[i]->obj);
         if (rna->dtr[i] == 0) {
-            func_003260C8(D_004556C8);
+            ADXPS2_PrintfErr(D_004556C8);
             for (k = 0; k < nch; k++) {
                 if (rna->dtr[k] != 0) {
                     DTR_Destroy(rna->dtr[k]);

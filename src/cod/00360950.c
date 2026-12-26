@@ -10,7 +10,7 @@ typedef struct Timer360 {
 extern char D_0045A280[];
 extern char D_0045A288[];
 extern volatile unsigned int *D_0045A270[];
-/* The tick state is volatile: func_00360B18 can run inside another call of itself (D_00766CCC counts
+/* The tick state is volatile: UTY_GetTmr can run inside another call of itself (D_00766CCC counts
  * the nesting and a nested call reads the copy at D_00766CB8), so it changes under a reader.
  * plain D_00766CA8: 84 vs 85 words; CB8: 15 differ; CC8: 84 vs 85; CCC: 84 vs 85. */
 extern volatile Timer360 D_00766CA8;
@@ -18,7 +18,7 @@ extern volatile Timer360 D_00766CB8;
 extern volatile Timer360 *volatile D_00766CC8;
 extern volatile int D_00766CCC;
 
-extern int NameTable_getValue(const char *name, int *out);
+extern int CRICFG_Read(const char *name, int *out);
 extern void Obj0000_Set_D_003EEA70_360C80(long long v);
 
 /* Initialize the EE hardware timer channel and double-buffered 64-bit tick state. */
@@ -27,7 +27,7 @@ void UTY_InitTmr(int id)
 {
     int val;
 
-    if (NameTable_getValue(D_0045A280, &val) == 0) {
+    if (CRICFG_Read(D_0045A280, &val) == 0) {
         id = val;
     }
 
@@ -42,7 +42,8 @@ void UTY_InitTmr(int id)
         return;
     }
 
-    Obj0000_Set_D_003EEA70_360C80((NameTable_getValue(D_0045A288, &val) == 0) ? (long long)(unsigned int)val : 0x8CA00LL);
+    Obj0000_Set_D_003EEA70_360C80(
+        (CRICFG_Read(D_0045A288, &val) == 0) ? (long long)(unsigned int)val : 0x8CA00LL);
 
     D_003EEA80 = *D_0045A260[id];
     if ((D_003EEA80 & 0xC7) != 0x82) {

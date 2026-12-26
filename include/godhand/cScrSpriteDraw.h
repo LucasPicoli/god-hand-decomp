@@ -84,12 +84,12 @@ extern float D_003C1184;                /* screen width (512.0) */
 extern int D_003C11B0;                  /* draw mode word passed to the packet builders */
 
 /* Float to unsigned int (definition in 001c8f30.c). */
-unsigned int func_0031ED08(float f12);
+unsigned int fptoui(float f12);
 
 /* One colour channel of the packed colour, scaled and clamped back to a byte
- * (func_0031ED08 does the clamp). */
+ * (fptoui does the clamp). */
 #define SCR_CHAN(color, shift, scale) \
-    func_0031ED08((float)(unsigned int)(((color) >> (shift)) & 0xFF) * (scale))
+    fptoui((float)(unsigned int)(((color) >> (shift)) & 0xFF) * (scale))
 
 typedef char cScrSpriteDraw_size_check[(sizeof(cScrSpriteDraw) == 0x34) ? 1 : -1];
 

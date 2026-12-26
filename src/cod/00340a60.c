@@ -1,8 +1,8 @@
 #include "godhand/globals.h"
 extern void func_00340450(int msg);
 
-__attribute__((section(".text.func_00340A60")))
-void func_00340A60(char *obj, int rate)
+__attribute__((section(".text.pl2enc_SetFrequency")))
+void pl2enc_SetFrequency(char *obj, int rate)
 {
     int q, n;
 

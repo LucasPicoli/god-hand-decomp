@@ -13,7 +13,7 @@ int scePadSetMainMode(int port, int slot, int offs, int lock)
     D_0077C300.slot = slot;
     D_0077C300.a    = offs;
     D_0077C300.b    = lock;
-    if (func_003B3128(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
+    if (sceSifCallRpc(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
         return 0;
     r = D_0077C300.c;
     if (r == 1) {

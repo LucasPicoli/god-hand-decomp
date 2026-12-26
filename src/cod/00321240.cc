@@ -36,7 +36,7 @@ extern "C" cp_eh_info **__get_eh_info ();
 extern "C" void *__eh_alloc (unsigned int);
 extern "C" void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (void *);	/* __eh_free */
 extern "C" void *__throw_type_match_rtti (const void *, const void *, void *);
-extern "C" int func_0031F9D0 (void *);	/* __is_pointer */
+extern "C" int __is_pointer__FPv (void *);	/* __is_pointer */
 extern void terminate (void) __attribute__ ((__noreturn__));
 
 extern "C" void *__cp_exception_info (void)
@@ -121,7 +121,7 @@ __cp_pop_exception (cp_eh_info *p)
   if (p->cleanup)
     p->cleanup (p->value, 2);
 
-  if (! func_0031F9D0 (p->type))
+  if (! __is_pointer__FPv (p->type))
     Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (p->original_value);
 
   Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (p);

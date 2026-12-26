@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float func_001E9078(void *self);
-extern unsigned int func_0031ED08(float f);
+extern unsigned int fptoui(float f);
 
 #define FULL_TURN  360.0f
 
@@ -21,7 +21,7 @@ void Ring_pickByAngle(Ring1E8EB8 *self)
 {
     unsigned int idx;
     float angle = func_001E9078(self);
-    idx = func_0031ED08(angle / (FULL_TURN / self->num));
+    idx = fptoui(angle / (FULL_TURN / self->num));
     if (idx == self->num - 1) {
         self->next = self->slot[0];
     } else {

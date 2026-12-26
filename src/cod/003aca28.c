@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/newlibMalloc.h"
 
-/* newlib freer.c :: _free_r  -> func_003ACA28 */
+/* newlib freer.c */
 
 extern unsigned long D_003FADD8;  /* __malloc_trim_threshold */
 extern unsigned long D_003FADE0;  /* __malloc_top_pad */
@@ -96,8 +96,8 @@ extern int _malloc_trim_r(void *reent, unsigned int pad);
   }                                                                            \
 }
 
-__attribute__((section(".text.func_003ACA28")))
-void func_003ACA28(void *RARG, void *mem)
+__attribute__((section(".text._free_r")))
+void _free_r(void *RARG, void *mem)
 {
     mchunkptr p;
     INTERNAL_SIZE_T hd;

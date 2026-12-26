@@ -23,8 +23,8 @@ void ADXB_Reset(int *a0)
 /* MATCH via cygnus-2.96 +drop-freorder. */
 
 
-__attribute__((section(".text.func_00333B00")))
-int func_00333B00(char *a0)
+__attribute__((section(".text.dvci_is_lsn_access_fname")))
+int dvci_is_lsn_access_fname(char *a0)
 {
     if (strlen(a0) != 0x11) {
         return 0;

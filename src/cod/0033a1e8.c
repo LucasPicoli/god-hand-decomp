@@ -5,10 +5,10 @@ struct SJUNI { void *f0; signed char f4; signed char f5; char pad6[2]; void *f8;
                int fC; int f10; char pad14[0x14]; void *f28; void *f2C; };
 extern struct SJUNI D_003E7FF0[0x40];
 extern void Forward340AE8_33A028(void);
-extern void func_0033A4F8(struct SJUNI *e);
+extern void sjuni_Reset(struct SJUNI *e);
 
-__attribute__((section(".text.SJUNI_Create")))
-struct SJUNI *SJUNI_Create(int a, int b, int c)
+__attribute__((section(".text.sjuni_Create")))
+struct SJUNI *sjuni_Create(int a, int b, int c)
 {
     int i;
     struct SJUNI *e;
@@ -23,6 +23,6 @@ struct SJUNI *SJUNI_Create(int a, int b, int c)
     e->f10 = c / 16;
     e->f28 = (void *)Forward340AE8_33A028;
     e->f2C = e;
-    func_0033A4F8(e);
+    sjuni_Reset(e);
     return e;
 }

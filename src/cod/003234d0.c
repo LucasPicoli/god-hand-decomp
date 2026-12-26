@@ -5,27 +5,27 @@
 #include "godhand/adxfObj.h"
 
 extern int dvci_get_fstate(char *name, CriFileStat *info);
-extern void PushGlobalD8478History_331C78(int id);
+extern void SRD_SetHistory(int id);
 extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
-extern void func_003260C8(char *fmt, char *dir);
+extern void ADXPS2_PrintfErr(char *fmt, char *dir);
 extern char D_003D9C90[];
 extern char D_00454328[];
 
 /* Returns the found flag of the named file, searching the disc for it once when
  * the cached state has not located it; 0 when the search fails. */
-__attribute__((section(".text.dvCi_getFileSizeUnchecked")))
-int dvCi_getFileSizeUnchecked(char *name)
+__attribute__((section(".text.dvci_getfilesize32")))
+int dvci_getfilesize32(char *name)
 {
     CriFileStat info;
 
     dvci_get_fstate(name, &info);
     if (info.found == 0) {
-        func_00333390(name, D_003D9C90);
-        PushGlobalD8478History_331C78(0x8400);
+        dvci_conv_fname(name, D_003D9C90);
+        SRD_SetHistory(0x8400);
         sceCdSync(0);
-        PushGlobalD8478History_331C78(0x8401);
+        SRD_SetHistory(0x8401);
         if (dvCiCdSearchFile(&info, D_003D9C90) == 0) {
-            func_003260C8(D_00454328, D_003D9C90);
+            ADXPS2_PrintfErr(D_00454328, D_003D9C90);
             return 0;
         }
     }

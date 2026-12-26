@@ -3,9 +3,9 @@
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
 extern void func_00335CD8(int a0);
-extern void func_00335980(int a0);
+extern void LSC_Stop(int a0);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
-extern void func_0034DD70(int a0, int a1);
+extern void SFLIB_SetErr(int a0, int a1);
 extern void Forward33E6A8_324880(int a0);
 extern int Forward323050_323038(int a0);
 extern void Forward33E6B0_324898(void);
@@ -20,21 +20,21 @@ extern void Obj33F8_Tramp_0033B670_FC88(void);
 __attribute__((section(".text.ADXT_SetLnkSw")))
 void ADXT_SetLnkSw(int a0, int a1) {
     NoOp_33E6A8();
-    func_0032B6A0(a0, a1);
+    adxt_SetLnkSw(a0, a1);
     NoOp_33E6B0();
 }
 
 __attribute__((section(".text.func_00335950")))
 int func_00335950(int a0) {
     func_00335CD8(a0);
-    func_00335980(a0);
+    LSC_Stop(a0);
     return func_00335CE0();
 }
 
 __attribute__((section(".text.SFD_GetHnStat")))
 int SFD_GetHnStat(int a0) {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) {
-        func_0034DD70(0, 0xFF000111);
+        SFLIB_SetErr(0, 0xFF000111);
     }
     return *(int*)((char*)a0 + 0x48);
 }
@@ -79,7 +79,7 @@ __attribute__((section(".text.func_0032B0B0")))
 int func_0032B0B0(int a0) {
     int r;
     NoOp_33E6A8();
-    r = func_0032B0E8(a0);
+    r = adxt_GetErrCode(a0);
     NoOp_33E6B0();
     return r;
 }
@@ -97,7 +97,7 @@ __attribute__((section(".text.func_0032DCD0")))
 int func_0032DCD0(int a0, int a1) {
     int r;
     Obj33F8_NoOp_FCA0();
-    r = func_0032DD18(a0, a1);
+    r = AIXP_GetAdxt(a0, a1);
     Obj33F8_NoOp_FCA8();
     return r;
 }
@@ -122,7 +122,7 @@ __attribute__((section(".text.func_0032E040")))
 int func_0032E040(int a0, int a1) {
     Obj33F8_NoOp_FCA0();
     Obj33F8_Tramp_0033B658_FC70();
-    func_0032E090(a0, a1);
+    aixp_Pause(a0, a1);
     Obj33F8_Tramp_0033B670_FC88();
     return Obj33F8_NoOp_FCA8();
 }
@@ -131,7 +131,7 @@ __attribute__((section(".text.AIXP_SetTrackVol")))
 void AIXP_SetTrackVol(int a0, int a1, int a2) {
     Obj33F8_NoOp_FCA0();
     Obj33F8_Tramp_0033B658_FC70();
-    CriTrackSet_setTrackLevel(a0, a1, a2);
+    aixp_SetTrackVol(a0, a1, a2);
     Obj33F8_Tramp_0033B670_FC88();
     Obj33F8_NoOp_FCA8();
 }

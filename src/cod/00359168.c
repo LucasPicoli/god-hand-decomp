@@ -14,7 +14,7 @@ int SFD_RelIdFrm(int *a0, int a1)
 {
     int r;
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0)
-        return func_0034DD70(0, 0xFF00013B);
+        return SFLIB_SetErr(0, 0xFF00013B);
     r = SetFieldIfUnset_359218(a0, 2);
     if (r == 0) {
         a0[0x25B]++;

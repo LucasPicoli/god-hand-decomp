@@ -8,7 +8,7 @@ __attribute__((section(".text.SFD_SetSpeed")))
 int SFD_SetSpeed(void *h, int n)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(h) != 0) {
-        return func_0034DD70(0, 0xFF000144);
+        return SFLIB_SetErr(0, 0xFF000144);
     }
     func_0035BA48(h, n);
     SFAOAP_SetSpeed(h, n);
@@ -19,7 +19,7 @@ __attribute__((section(".text.SFD_Standby")))
 int SFD_Standby(void *h)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(h) != 0) {
-        return func_0034DD70(0, 0xFF000143);
+        return SFLIB_SetErr(0, 0xFF000143);
     }
     return SFPL2_Standby(h);
 }

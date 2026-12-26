@@ -2,9 +2,9 @@
 #include "godhand/globals.h"
 
 extern signed char D_003C7420[];
-extern int ADXT_GetOutPan(signed char *, int);
-extern void func_0032A720(signed char *, int, int);
-extern void func_0032A900(signed char *, int);
+extern int adxt_GetOutPan(signed char *, int);
+extern void adxt_SetOutPan(signed char *, int, int);
+extern void adxt_SetOutBalance(signed char *, int);
 extern void mwsfcre_AllFree(void *);
 extern void MWSFSVM_Error(void *);
 
@@ -17,10 +17,10 @@ void ADXT_SetOutputMono(int a0) {
         if (p[0] == 1) {
             int j;
             for (j = 0; j < p[3]; j++) {
-                int pan = ADXT_GetOutPan(p, j);
-                func_0032A720(p, j, pan);
+                int pan = adxt_GetOutPan(p, j);
+                adxt_SetOutPan(p, j, pan);
             }
-            func_0032A900(p, func_0032A9C0(p));
+            adxt_SetOutBalance(p, func_0032A9C0(p));
         }
     }
 }
@@ -100,8 +100,8 @@ int adxf_SetCmdHstry(int, int, void*, int, int);
 int func_0033F130(void*);
 int ADXSTM_StopNw(int);
 
-__attribute__((section(".text.func_00324040")))
-int func_00324040(int *a0) {
+__attribute__((section(".text.adxf_StopNw")))
+int adxf_StopNw(int *a0) {
     adxf_SetCmdHstry(7, 0, a0, -1, -1);
     if (a0 == 0) {
         func_0033F130(&D_00451858);

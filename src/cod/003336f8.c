@@ -23,8 +23,8 @@ typedef struct DrvName {
 extern int strcasecmp(const char *a, const char *b);
 extern int htci_load_flist(char *path, void *buf);
 extern void *func_003A52F0(void *dst, int c, int n);
-extern void func_00333390(char *path, char *out);
-extern void PushGlobalD8478History_331C78(int code);
+extern void dvci_conv_fname(char *path, char *out);
+extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdlFile *file, char *name);
 extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, CdRMode *mode);
@@ -41,30 +41,30 @@ int load_flist(char *path, void *buf)
     if (strcasecmp(drv, D_004544F0) == 0)
         return htci_load_flist(path + 4, buf);
     func_003A52F0(D_003D9EE8, 0, 0x80);
-    func_00333390(path, D_003D9EE8);
-    PushGlobalD8478History_331C78(0x9000);
+    dvci_conv_fname(path, D_003D9EE8);
+    SRD_SetHistory(0x9000);
     while (sceCdSync(1) == 1)
         ;
-    PushGlobalD8478History_331C78(0x9001);
-    PushGlobalD8478History_331C78(0x9100);
+    SRD_SetHistory(0x9001);
+    SRD_SetHistory(0x9100);
     if (dvCiCdSearchFile(&file, D_003D9EE8) == 0) {
-        PushGlobalD8478History_331C78(0x9101);
+        SRD_SetHistory(0x9101);
         return 0;
     }
-    PushGlobalD8478History_331C78(0x9102);
+    SRD_SetHistory(0x9102);
     mode.trycount = 0;
     mode.spindlctrl = 1;
     mode.datapattern = 0;
     mode.pad = 0;
-    PushGlobalD8478History_331C78(0x9200);
+    SRD_SetHistory(0x9200);
     if (sceCdRead(file.lsn, 2, buf, &mode) == 0) {
-        PushGlobalD8478History_331C78(0x9201);
+        SRD_SetHistory(0x9201);
         return 0;
     }
-    PushGlobalD8478History_331C78(0x9202);
-    PushGlobalD8478History_331C78(0x9300);
+    SRD_SetHistory(0x9202);
+    SRD_SetHistory(0x9300);
     while (sceCdSync(1) == 1)
         ;
-    PushGlobalD8478History_331C78(0x9301);
+    SRD_SetHistory(0x9301);
     return 1;
 }

@@ -32,8 +32,8 @@ typedef unsigned int Uint32;
 #define GET16(p)  (GB(p, 1) | (GB(p, 0) << 8))
 #define GET32(p)  ((GB(p, 0) << 24) | (GB(p, 1) << 16) | (GB(p, 2) << 8) | GB(p, 3))
 
-__attribute__((section(".text.func_0033E8A0")))
-Sint32 func_0033E8A0(Sint8 *ibuf, Sint32 hdlen, Sint16 *dlen, Sint8 *code,
+__attribute__((section(".text.ADX_DecodeInfo")))
+Sint32 ADX_DecodeInfo(Sint8 *ibuf, Sint32 hdlen, Sint16 *dlen, Sint8 *code,
                       Sint8 *bps, Sint8 *blksize, Sint8 *nch, Sint32 *sfreq,
                       Sint32 *total_nsmpl, Sint32 *nsmpl_blk)
 {

@@ -580,6 +580,6 @@ void func_001269E0(pl00 *self, int motion, int now)
         if (now != 0) {
             blend = 0.0f;
         }
-        func_002A8578(self, motA, motB, func_0031ED08(blend), start, 0x40, 0);
+        func_002A8578(self, motA, motB, fptoui(blend), start, 0x40, 0);
     }
 }

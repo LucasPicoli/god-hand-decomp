@@ -47,7 +47,7 @@ void ADXB_EndDecode(AdxbSte *adx)
         if (work->nch == 2 || adx->unkE8 != 0) {
             ADXB_CopyExtraBufSte(obuf, ringLen, ringDist, wpos);
         } else {
-            Forward33D4D8_33D578(obuf, ringLen, ringDist, wpos);
+            ADXB_CopyExtraBufMono(obuf, ringLen, ringDist, wpos);
         }
     }
 }

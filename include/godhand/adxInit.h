@@ -16,7 +16,7 @@ extern int Forward33F130_3292C0(int a0, int a1);
 extern char D_00451F50[];
 extern char D_00451F58[];
 extern void func_00330E70(void *fn, int arg);
-extern void func_00330318(char *name, void *fn, int arg);
+extern void cvFsAddDev(char *name, void *fn, int arg);
 extern void cvFsSetDefDev(char *name);
 extern void htCiSetOpenMode(int mode);
 extern void htCiSetRootDir(int fmt);

@@ -4,8 +4,8 @@ extern char D_00455BD8[];
 extern char D_00455C08[];
 extern void func_0033A048(char *a, char *b);
 
-__attribute__((section(".text.func_0033A4F8")))
-void func_0033A4F8(SjUni *e)
+__attribute__((section(".text.sjuni_Reset")))
+void sjuni_Reset(SjUni *e)
 {
     SjUniChunk *buf;
     SjUniChunk *c;

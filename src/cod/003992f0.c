@@ -62,7 +62,7 @@ int sceCdDiskReady_old(int mode)
     }
     D_0077C650[0] = mode;
     func_003B2850(D_0077C650, 4);
-    if (func_003B3128(D_0077C610, 0, 0, D_0077C650, 4, D_003F9840, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_0077C610, 0, 0, D_0077C650, 4, D_003F9840, 4, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return (mode != 8) ? 6 : -1;
     }

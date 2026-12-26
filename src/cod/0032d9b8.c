@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 extern void Forward33B658_3403C8(void);
-extern void func_00340A60(int a0, int a1);
+extern void pl2enc_SetFrequency(int a0, int a1);
 extern void Forward33B670_3403E0(void);
 extern void ADXT_SetSvrFreq(void *a0, int a1);
 extern void func_00329D38(void *a0, int a1);
@@ -13,13 +13,13 @@ extern void func_003355C0(void *a0, int a1);
 extern void func_00335CE0(void);
 extern void func_00335CA8(int a0, int a1);
 extern void Obj33F8_NoOp_FCA0(void);
-extern void Forward32D868_32DA08(void *a0, int a1, int a2);
+extern void AIXP_StartFname(void *a0, int a1, int a2);
 extern void Obj33F8_NoOp_FCA8(void);
 
 __attribute__((section(".text.PL2ENC_SetFrequency")))
 void PL2ENC_SetFrequency(int a0, int a1) {
     Forward33B658_3403C8();
-    func_00340A60(a0, a1);
+    pl2enc_SetFrequency(a0, a1);
     Forward33B670_3403E0();
 }
 
@@ -52,6 +52,6 @@ void func_00335C68(int a0, int a1) {
 __attribute__((section(".text.func_0032D9B8")))
 void func_0032D9B8(void *a0, int a1, int a2) {
     Obj33F8_NoOp_FCA0();
-    Forward32D868_32DA08(a0, a1, a2);
+    AIXP_StartFname(a0, a1, a2);
     Obj33F8_NoOp_FCA8();
 }

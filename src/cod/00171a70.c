@@ -106,8 +106,8 @@ int func_00304BF8(char *a0) {
     return 0;
 }
 
-__attribute__((section(".text.func_0031F9D0")))
-int func_0031F9D0(char *a0) {
+__attribute__((section(".text.__is_pointer__FPv")))
+int __is_pointer__FPv(char *a0) {
     int v0 = 0;
     if (a0 != 0) {
         char *p = *(char **)(a0 + 4);

@@ -1,4 +1,4 @@
-/* cygnus-2.96: func_0033BA80, register a callback in the [8][6] callback table; a null name
+/* cygnus-2.96: svm_SetCbSvrId, register a callback in the [8][6] callback table; a null name
  * falls back to the default label. */
 typedef struct {
     void *func;
@@ -13,8 +13,8 @@ extern char D_00455FC0[];
 extern char D_00455EF0[];
 extern void SVM_CallErr1(const char *msg);
 
-__attribute__((section(".text.func_0033BA80")))
-void func_0033BA80(unsigned int grp, unsigned int no, void *func, void *obj, void *name)
+__attribute__((section(".text.svm_SetCbSvrId")))
+void svm_SetCbSvrId(unsigned int grp, unsigned int no, void *func, void *obj, void *name)
 {
     CallbackEnt *cb;
 

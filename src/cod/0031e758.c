@@ -29,9 +29,9 @@ typedef struct
 #define isinf(x)  (((x)->class ^ CLASS_INFINITY) == 0)
 #define iszero(x) (((x)->class ^ CLASS_ZERO) == 0)
 
-__attribute__((section(".text.func_0031E758")))
+__attribute__((section(".text.__fpcmp_parts_d")))
 int
-func_0031E758 (fp_number_type * a, fp_number_type * b)
+__fpcmp_parts_d (fp_number_type * a, fp_number_type * b)
 {
   if (isnan (a) || isnan (b))
     {

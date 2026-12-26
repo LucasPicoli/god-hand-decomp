@@ -101,7 +101,7 @@ void sfxzmv_MakeCnvZTbl(int a0, int a1, int a2, int a3) {
     func_00360280(a0, a1, a2, s3);
     if (*(int*)(a0 + 0x44) == 0) {
         if (*(int*)(a0 + 4) == 0x10) {
-            func_00360520(a0, s3, a3);
+            sfxzmv_MakeZ16TblFromOrgZ32(a0, s3, a3);
         } else {
             sfxzmv_MakeZ32TblFromOrgZ32(a0, s3, a3);
         }
@@ -137,7 +137,7 @@ int sfmpv_IsSkip(int a0, int a1) {
     if (sfmpv_IsSeekSkip(a0) != 0) r = 1;
     else if (sfmpv_IsPtypeSkip(a0, p2) != 0) r = 1;
     else if (sfmpv_IsEmptyBpic(a0, p2, a1) != 0) r = 1;
-    else if (SfdHn_acceptsRequest(a0, p2) != 0) r = 1;
+    else if (sfmpv_IsDefect(a0, p2) != 0) r = 1;
     else r = (sfmpv_IsLate(a0, p2) != 0);
     sfmpv_UpdateDefect(a0, q, r);
     return r;

@@ -16,7 +16,7 @@ void sceSifInitRpc(int mode)
     }
     D_003FAE54 = 1;
     EIntr();
-    func_003B21D0();
+    sceSifInitCmd();
     DIntr();
     D_0077FF40.pktTable = UNCACHED(D_0077E740);
     D_0077FF40.pktTableLen = SIF_RPC_TABLE_LEN;

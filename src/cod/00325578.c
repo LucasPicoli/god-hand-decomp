@@ -9,8 +9,8 @@ extern void adxm_mwidle_proc(void);
 extern int D_00468CF0;
 
 
-__attribute__((section(".text.func_00325578")))
-void func_00325578(void) {
+__attribute__((section(".text.adxm_SetupMwIdleThrd")))
+void adxm_SetupMwIdleThrd(void) {
     struct ThreadParam param;
     param.entry = adxm_mwidle_proc;
     param.stack = D_003CB9D0;

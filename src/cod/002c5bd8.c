@@ -4,7 +4,7 @@
 #include "godhand/drawPrim.h"
 #include "godhand/gsPacket.h"
 
-extern unsigned int func_0031ED08(float f12);
+extern unsigned int fptoui(float f12);
 extern void *Gp_draw_polyG4(void *verts, unsigned int *colors, int n, int colorNo, int fontNo);
 
 /* Draw a flat quad at (x, y) of size (w, h) in the packed colour, with the

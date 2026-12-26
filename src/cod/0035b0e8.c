@@ -19,7 +19,7 @@ void SFTIM_Tc2Time(Tc *tc, int *sec, int *flag)
     arg = D_00459920[tc->idx];
     fn = D_00459948[tc->idx][tc->fps];
     if (fn == 0) {
-        func_0034DD70(0, 0xFF000221U);
+        SFLIB_SetErr(0, 0xFF000221U);
         *sec = 0;
         *flag = 1;
         return;

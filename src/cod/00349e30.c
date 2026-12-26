@@ -3,7 +3,7 @@
 extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
 extern void sfmps_ExecServerSub(void);
-extern void func_0034DD70(void);
+extern void SFLIB_SetErr(void);
 extern void MPS_Destroy(void);
 extern void sfmpv_ExecServerSub(void);
 extern void MPV_Destroy(void);
@@ -16,12 +16,12 @@ extern void sfxzmv_MakeOrgZ32TblByDirect(void);
 extern void func_00368E80(void);
 extern void func_0036CCF0(void);
 extern int func_0036CD18(int);
-extern void func_0036CA68(void);
+extern void sfxalp_InitLibWork(void);
 extern void AC3CNV_TermSupply(void);
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
 extern int func_0034C2D0(int a0, int a1, int a2, int a3);
-extern int func_0034C3A8(int a0, int a1, int a2, int a3);
+extern int sfbuf_RingAddSub(int a0, int a1, int a2, int a3);
 extern void func_0036CD48(void *a0);
 extern void SFD_SetOutVol(int a0, int a1);
 extern void func_0033F130(void *a0);
@@ -36,7 +36,7 @@ __attribute__((section(".text.func_0034E1D8")))
 void func_0034E1D8(void) { sfmps_ExecServerSub(); }
 
 __attribute__((section(".text.func_0034FE78")))
-void func_0034FE78(void) { func_0034DD70(); }
+void func_0034FE78(void) { SFLIB_SetErr(); }
 
 __attribute__((section(".text.Tramp_MPS_Destroy_34FEE0")))
 void Tramp_MPS_Destroy_34FEE0(void) { MPS_Destroy(); }
@@ -77,7 +77,7 @@ int func_0036C670(int a0) {
 }
 
 __attribute__((section(".text.SFXA_Init")))
-void SFXA_Init(void) { func_0036CA68(); }
+void SFXA_Init(void) { sfxalp_InitLibWork(); }
 
 __attribute__((section(".text.func_003B9D30")))
 void func_003B9D30(void) { AC3CNV_TermSupply(); }
@@ -98,10 +98,10 @@ __attribute__((section(".text.func_0034C2A0")))
 int func_0034C2A0(int a0, int a1, int a2) { return func_0034C2D0(a0, a1, a2, 0); }
 
 __attribute__((section(".text.func_0034C378")))
-int func_0034C378(int a0, int a1, int a2) { return func_0034C3A8(a0, a1, a2, 0); }
+int func_0034C378(int a0, int a1, int a2) { return sfbuf_RingAddSub(a0, a1, a2, 0); }
 
 __attribute__((section(".text.SFBUF_RingAddRead")))
-void SFBUF_RingAddRead(int a0, int a1, int a2) { func_0034C3A8(a0, a1, a2, 1); }
+void SFBUF_RingAddRead(int a0, int a1, int a2) { sfbuf_RingAddSub(a0, a1, a2, 1); }
 
 __attribute__((section(".text.sfmpv_GetTermDst")))
 int sfmpv_GetTermDst(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x1FCC)); }

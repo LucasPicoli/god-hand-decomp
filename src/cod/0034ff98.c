@@ -18,7 +18,7 @@ int sfmps_ReprocessHdr(void *hn, void **pp, void *ctx)
     r1 = MPS_DecHd(st, sub, *(int *)(sub + 0x160), &a, &b);
     r2 = MPS_DecHd(st, (char *)ctx + 0xE0, *(int *)(sub + 0x164), &a, &b);
     if (r1 != 0 || r2 != 0) {
-        return func_0034DD70(hn, 0xFF000D0DU);
+        return SFLIB_SetErr(hn, 0xFF000D0DU);
     }
     return 0;
 }

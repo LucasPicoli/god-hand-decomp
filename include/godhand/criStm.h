@@ -121,7 +121,7 @@ extern StmEnt D_003E0768[];
 extern int PS2RNA_SetBitPerSmpl(long handle, long bitsPerSample);
 
 /* printf-style logger. */
-extern void func_003260C8(const char *fmt, ...);
+extern void ADXPS2_PrintfErr(const char *fmt, ...);
 /* memset; callers depend on the void * return. */
 extern void *func_003A52F0(void *dst, int c, int n);
 /* memcpy. */

@@ -173,8 +173,8 @@ void mwsfsvr_ExecCbFnRestDecSvr(void)
     if (fp) fp(arg);
 }
 
-__attribute__((section(".text.func_00335C30")))
-void func_00335C30(void) {
+__attribute__((section(".text.LSC_CallStatFunc")))
+void LSC_CallStatFunc(void) {
     if (D_003DA4C4) {
         D_003DA4C4(D_003DA4C8, D_003DA4CC);
     }
@@ -242,7 +242,7 @@ __attribute__((section(".text.func_00324008")))
 int func_00324008(int a0) {
     int r;
     Forward33E6A8_324880(a0);
-    r = func_00324040(a0);
+    r = adxf_StopNw(a0);
     Forward33E6B0_324898();
     return r;
 }
@@ -251,7 +251,7 @@ __attribute__((section(".text.func_003243C8")))
 int func_003243C8(int a0) {
     int r;
     Forward33E6A8_324880(a0);
-    r = func_00324400(a0);
+    r = adxf_GetFsizeSct(a0);
     Forward33E6B0_324898();
     return r;
 }
@@ -287,7 +287,7 @@ __attribute__((section(".text.func_003281C8")))
 int func_003281C8(int a0) {
     int r;
     Obj3290_Tramp_0033E6A8_9070(a0);
-    r = func_00328200(a0);
+    r = adxstm_Start(a0);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
@@ -410,7 +410,7 @@ __attribute__((section(".text.func_003353C0")))
 int func_003353C0(int a0) {
     int r;
     func_00335CD8(a0);
-    r = func_003353F8(a0);
+    r = LSC_Create(a0);
     func_00335CE0();
     return r;
 }
@@ -481,7 +481,7 @@ int func_00345B38(int *a0) {
 
 __attribute__((section(".text.adxf_CloseLdptnwHn")))
 void adxf_CloseLdptnwHn(void) {
-    func_00323AA0(D_003EB838);
+    adxf_Close(D_003EB838);
     D_003EB838 = 0;
     D_003EB834 = 0;
     D_003C529C = 0;
@@ -500,8 +500,8 @@ int SFAOAP_Create(void *a0)
 	return r;
 }
 
-__attribute__((section(".text.func_00328200")))
-int func_00328200(void *a0)
+__attribute__((section(".text.adxstm_Start")))
+int adxstm_Start(void *a0)
 {
 	Obj3290_Tramp_0033E678_9028();
 	adxstm_start_sub(a0);
@@ -517,11 +517,11 @@ int sfmpv_ErrFn(int a0, int a1)
         if (a1 < -1) return;
         if (a1 == 0) return;
     }
-    return func_0034DD70(a0, a1);
+    return SFLIB_SetErr(a0, a1);
 }
 
-__attribute__((section(".text.func_00328288")))
-int func_00328288(int a0, int a1)
+__attribute__((section(".text.adxstm_Start2")))
+int adxstm_Start2(int a0, int a1)
 {
     Obj3290_Tramp_0033E678_9028();
     adxstm_start_sub(a0);

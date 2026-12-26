@@ -12,8 +12,8 @@ struct STM { char pad0[4]; SJ *f4; char pad8[0x10]; int f18; int f1C;
 
 
 
-__attribute__((section(".text.ADXSTM_SetSj")))
-void ADXSTM_SetSj(struct STM *stm, SJ *sj)
+__attribute__((section(".text.adxstm_SetSj")))
+void adxstm_SetSj(struct STM *stm, SJ *sj)
 {
     int n;
     stm->f4 = sj;
@@ -31,8 +31,8 @@ struct SJD { char pad0[4]; void *f4; char pad8[0x24]; int f2C; int f30; int f34;
 
 
 
-__attribute__((section(".text.func_00327230")))
-void func_00327230(struct SJD *hn)
+__attribute__((section(".text.adxsjd_decexec_extra")))
+void adxsjd_decexec_extra(struct SJD *hn)
 {
     void *sj;
     int a, b, c, n;

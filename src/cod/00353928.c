@@ -12,11 +12,11 @@ extern void SFMPVF_EndRefFrm(SfdFrm *frm);
 extern void sfmpv_CopyPicUsrInf(SfdUsrBuf *dst, SfdUsrBuf *src);
 void sfmpv_PeekNextPicUd(SjObj *sj, int *type, Sint8 **ext, int *extLen);
 int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm);
-void SfdWork_getPicOffset(SftimHn *hn, SfdWork *work, int *x, int *y);
+void sfmpv_ReadRefErrCnt(SftimHn *hn, SfdWork *work, int *x, int *y);
 void sfmpv_SetStartTtu(SftimHn *hn);
 void sfmpv_SetFrmTime(SftimHn *hn, SfdFrm *ft);
 void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj);
-extern int SfdHn_acceptsRequest(SftimHn *hn, int ptype);
+extern int sfmpv_IsDefect(SftimHn *hn, int ptype);
 extern int sfmpv_IsPtypeSkip(SftimHn *hn, unsigned int ptype);
 
 __attribute__((section(".text.sfmpv_SetFrmPara")))
@@ -97,8 +97,8 @@ int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm)
 
 /* Write the picture offset to *x, *y for picture types 2 and 3 while the
    handle is in mode 3; 0, 0 otherwise. */
-__attribute__((section(".text.SfdWork_getPicOffset")))
-void SfdWork_getPicOffset(SftimHn *hn, SfdWork *work, int *x, int *y)
+__attribute__((section(".text.sfmpv_ReadRefErrCnt")))
+void sfmpv_ReadRefErrCnt(SftimHn *hn, SfdWork *work, int *x, int *y)
 {
     if (hn->mode == 3) {
         switch (work->pic.picType) {
@@ -129,7 +129,7 @@ void sfmpv_SetStartTtu(SftimHn *hn)
         int time;
         int unit;
 
-        if (SfdHn_acceptsRequest(hn, 3) == 0 && sfmpv_IsPtypeSkip(hn, 3) == 0) {
+        if (sfmpv_IsDefect(hn, 3) == 0 && sfmpv_IsPtypeSkip(hn, 3) == 0) {
             tc.frameAdd = 0;
         }
         SFTIM_Tc2Time(&tc, &time, &unit);

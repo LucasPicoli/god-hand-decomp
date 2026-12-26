@@ -312,8 +312,8 @@ extern void SFTIM_Tc2Time(SftimTc *tc, int *time, int *unit);
  * and D_003EE310 and never reads them back. */
 extern int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);      /* SFSET_GetCond */
-extern int func_0034DD70(SftimHn *hn, int code);
-extern int Obj34D8_GetTri78_Times100(void *hn);
+extern int SFLIB_SetErr(SftimHn *hn, int code);
+extern int SFHDS_GetMuxVerNum(void *hn);
 extern void SFSET_SetCond(void *hn, int idx, int val);      /* SFSET_SetCond */
 
 /* Picture header decode. */
@@ -322,10 +322,10 @@ extern void sfmpv_ReadPtsQue(SftimHn *hn, MpvPicAtr *pic, Sint8 *psc, long *pts,
 extern void sfmpv_CalcRepeatField(SftimHn *hn, MpvPicAtr *pic, int update);
 extern void sfmpv_ReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update);
 extern int sfmpv_DetectTcErr(SftimHn *hn, MpvPicAtr *info);
-extern void Sftim_setTimecode(SftimHn *hn, MpvPicAtr *info, long time, int update);
+extern void sfmpv_DoReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update);
 extern void sfmpv_Pts2Tc(long time, int rate, int drop, int ofs, SftimTc *tc);
 extern void sfmpv_SetHeadTtu(SftimHn *hn, MpvPicAtr *pic);
-extern void SftimHn_recordLastFrame(SftimHn *hn, MpvPicAtr *pic);
+extern void sfmpv_SetDecTtu(SftimHn *hn, MpvPicAtr *pic);
 extern int sfmpv_FirstPicAtr(SftimHn *hn, struct MpvHandle *mpv, MpvPicAtr *pic, SjChunk *ck);
 extern void sfmpv_SetMvInf(SfdMvInf *mv, int bitRate, MpvPicAtr *pic, int vbv);
 extern int sfmpv_ChkBufSiz(SftimHn *hn, SfdMvInf *mv);

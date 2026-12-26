@@ -79,7 +79,7 @@ extern void SFD_SetMpvParaTbl(SfdMpvPara *mpv, int *rfb, void **tab);
 extern void SFD_SetAdxtPara(SfdAdxtPara *adxt);
 extern void Obj0000_Set_D_003EE2F4_356348(int v);
 extern void *SFD_Create(SfdCrePrm *prm, int a1);
-extern int func_0034DE20(void *sfd, void (*cb)(int, int), MwsfdHn *hn);
+extern int SFD_SetErrFn(void *sfd, void (*cb)(int, int), MwsfdHn *hn);
 extern void func_00345848(int obj, int err);
 extern void *MWSKG_Create(void *buf, int size);
 extern void mwsfcre_SetupInnerPicUsrBuf(MwsfdHn *hn, void *buf, int size, int align);
@@ -229,7 +229,7 @@ void *func_00343340(MwsfdHn *hn, MwsfdCrePrm *prm)
         return 0;
     }
 
-    if (func_0034DE20(sfd, func_00345848, hn) != 0) {
+    if (SFD_SetErrFn(sfd, func_00345848, hn) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error(D_004572A0);
         return 0;

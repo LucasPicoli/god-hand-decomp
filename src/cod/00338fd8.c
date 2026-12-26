@@ -5,8 +5,8 @@ extern char D_00455920[];
 extern char D_00455950[];
 extern int func_00338A48(char *, char *);
 
-__attribute__((section(".text.func_00338FD8")))
-void func_00338FD8(SjMem *s, int mode, int size, SjChunk *res)
+__attribute__((section(".text.sjmem_GetChunk")))
+void sjmem_GetChunk(SjMem *s, int mode, int size, SjChunk *res)
 {
     int n;
     int pos;

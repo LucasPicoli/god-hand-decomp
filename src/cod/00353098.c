@@ -29,13 +29,13 @@ int sfmpv_ChkBufSiz(SftimHn *hn, SfdMvInf *mv)
     int i;
 
     if (cfg->maxW * cfg->maxH < mv->width * mv->height)
-        return func_0034DD70(hn, 0xFF000F17);
+        return SFLIB_SetErr(hn, 0xFF000F17);
     size = frmBufSize(mode, mv->width, mv->height);
     /* frmBufSize() here instead changes the register allocation */
     mbw = cfg->bufW / 16;
     mbh = cfg->bufH / 16;
     if ((mode == 2 ? mbw * mbh * 1024 : mbw * mbh * 384) + 64 < size)
-        return func_0034DD70(hn, 0xFF000F18);
+        return SFLIB_SetErr(hn, 0xFF000F18);
     buf = cfg->buf;
     if (buf != 0) {
         for (i = 0; i < n; i++)

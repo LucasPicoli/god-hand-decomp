@@ -27,7 +27,7 @@
  * - MAXEXP and MAXFRACT from floatio.h given here;
  * - a typed conversion-function pointer in place of u_long (*)();
  * - basefix is the retail table D_0045F150, not a static local;
- * - __sccl is not in this unit; it is func_003A79F8;
+ * - __sccl is not in this unit;
  * - a hand va_arg for the EE's 8-byte argument slots;
  * - the retail names of _mbtowc_r, MB_CUR_MAX, fread, strtol, strtoul and atof;
  * - isspace and isupper as _ctype_ lookups. */
@@ -260,7 +260,7 @@ __svfscanf (FILE *fp, const char *fmt0, char *ap)
 	  break;
 
 	case '[':
-	  fmt = func_003A79F8 (ccltab, fmt);
+	  fmt = __sccl (ccltab, fmt);
 	  flags |= NOSKIP;
 	  c = CT_CCL;
 	  break;

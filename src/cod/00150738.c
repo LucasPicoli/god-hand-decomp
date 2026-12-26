@@ -314,8 +314,8 @@ int AIXSJD_GetTotalNumSmpl(char *p) {
     return sum;
 }
 
-__attribute__((section(".text.func_00333438")))
-int func_00333438(char c) {
+__attribute__((section(".text.conv_cmp")))
+int conv_cmp(char c) {
     char r = c;
 
     if ((unsigned int)(c - 0x61) < 0x1A) {
@@ -350,8 +350,17 @@ int htci_getnumtr_upper(char *p)
     return (long)a >> 32;
 }
 
-__attribute__((section(".text.func_00340700")))
-void func_00340700(int a0){int i;int *p=*(int**)(a0+8);int *q=*(int**)(a0+0xC);for(i=0;i<0x60;i++){p[i]=0;q[i]=0;}*(int*)(a0+0x14)=0;*(int*)(a0+0x18)=0x40;}
+__attribute__((section(".text.pl2enc_Reset"))) void pl2enc_Reset(int a0) {
+    int i;
+    int *p = *(int **)(a0 + 8);
+    int *q = *(int **)(a0 + 0xC);
+    for (i = 0; i < 0x60; i++) {
+        p[i] = 0;
+        q[i] = 0;
+    }
+    *(int *)(a0 + 0x14) = 0;
+    *(int *)(a0 + 0x18) = 0x40;
+}
 
 __attribute__((section(".text.func_00342958")))
 int func_00342958(int *a, int *b, int *c) {

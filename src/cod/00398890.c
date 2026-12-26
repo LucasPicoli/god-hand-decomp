@@ -75,7 +75,7 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     D_0077C440.layer = layer;
     D_0077C440.addr = &D_0077C440;
     func_003B2850(&D_0077C440, 0x12C);
-    if (func_003B3128(D_0077C5C0, 0, 0, &D_0077C440, 0x12C, D_0077C580, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_0077C5C0, 0, 0, &D_0077C440, 0x12C, D_0077C580, 4, 0, 0) < 0) {
         SignalSema(D_003F8668);
         return 0;
     }

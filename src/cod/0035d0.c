@@ -12,7 +12,7 @@ extern int SFTIM_IsVideoTerm(int);
 extern int isEffectiveObj(char *o);
 
 /* ── External functions ─────────────────────────────────────────────────── */
-extern int  func_0034DD70(char *a0, unsigned int a1);
+extern int  SFLIB_SetErr(char *a0, unsigned int a1);
 extern void SFBUF_VfrmAddRead(char *a0, int a1, int a2, int a3);
 
 /* ── External globals ───────────────────────────────────────────────────── */
@@ -151,40 +151,40 @@ int Obj35D0_ReturnZero_D1E8(void)
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D1F0 — tail-call func_0034DD70(a0, 0xFF000601)                    */
-/* lui+ori 0xFF000601 → j func_0034DD70                                    */
+/* 0x0035D1F0 — tail-call SFLIB_SetErr(a0, 0xFF000601)                    */
+/* lui+ori 0xFF000601 → j SFLIB_SetErr                                    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D1F0")))
 void Obj35D0_SendEvent_FF000601_D1F0(char *a0)
 {
-    func_0034DD70(a0, 0xFF000601U);
+    SFLIB_SetErr(a0, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D210 — tail-call func_0034DD70(a0, 0xFF000601) [same as D1F0]    */
+/* 0x0035D210 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D210")))
 void Obj35D0_SendEvent_FF000601_D210(char *a0)
 {
-    func_0034DD70(a0, 0xFF000601U);
+    SFLIB_SetErr(a0, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D230 — tail-call func_0034DD70(a0, 0xFF000601) [same as D1F0]    */
+/* 0x0035D230 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D230")))
 void Obj35D0_SendEvent_FF000601_D230(char *a0)
 {
-    func_0034DD70(a0, 0xFF000601U);
+    SFLIB_SetErr(a0, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D250 — tail-call func_0034DD70(a0, 0xFF000601) [same as D1F0]    */
+/* 0x0035D250 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D250")))
 void Obj35D0_SendEvent_FF000601_D250(char *a0)
 {
-    func_0034DD70(a0, 0xFF000601U);
+    SFLIB_SetErr(a0, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
@@ -324,22 +324,22 @@ int Obj35D0_ReturnZero_D460(void)
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D468 — tail-call func_0034DD70(a0, 0xFF000701)                    */
-/* lui+ori 0xFF000701 → j func_0034DD70                                    */
+/* 0x0035D468 — tail-call SFLIB_SetErr(a0, 0xFF000701)                    */
+/* lui+ori 0xFF000701 → j SFLIB_SetErr                                    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000701_D468")))
 void Obj35D0_SendEvent_FF000701_D468(char *a0)
 {
-    func_0034DD70(a0, 0xFF000701U);
+    SFLIB_SetErr(a0, 0xFF000701U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
-/* 0x0035D488 — tail-call func_0034DD70(a0, 0xFF000701) [same as D468]    */
+/* 0x0035D488 — tail-call SFLIB_SetErr(a0, 0xFF000701) [same as D468]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000701_D488")))
 void Obj35D0_SendEvent_FF000701_D488(char *a0)
 {
-    func_0034DD70(a0, 0xFF000701U);
+    SFLIB_SetErr(a0, 0xFF000701U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */

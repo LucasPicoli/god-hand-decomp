@@ -11,8 +11,8 @@ extern int Obj33F8_Tramp_0033B670_FC88(void);
 
 
 
-__attribute__((section(".text.func_00327F70")))
-void func_00327F70(void *a0)
+__attribute__((section(".text.adxstm_BindFile")))
+void adxstm_BindFile(void *a0)
 {
     ADXSTM_BindFileNw(a0);
     do {
@@ -25,8 +25,8 @@ void func_00327F70(void *a0)
 
 
 
-__attribute__((section(".text.func_00327FD8")))
-void func_00327FD8(char *a0)
+__attribute__((section(".text.adxstm_ReleaseFileNw")))
+void adxstm_ReleaseFileNw(char *a0)
 {
     char v;
     ADXSTM_StopNw(a0);

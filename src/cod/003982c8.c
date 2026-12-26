@@ -12,7 +12,7 @@ int scePadSetButtonInfo(int port, int slot, int mask)
     D_0077C300.port = port;
     D_0077C300.slot = slot;
     D_0077C300.a    = mask;
-    if (func_003B3128(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
+    if (sceSifCallRpc(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
         return 0;
     r = D_0077C300.b;
     if (r == 1) {

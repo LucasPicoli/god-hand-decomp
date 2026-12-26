@@ -9,8 +9,8 @@ typedef struct {
 extern int func_0032F468(void *dec);
 extern int GuardedCall_00329FD0_329F98(void *s);
 
-__attribute__((section(".text.func_0032F178")))
-int func_0032F178(StmSet *p)
+__attribute__((section(".text.aixp_is_track_playend")))
+int aixp_is_track_playend(StmSet *p)
 {
     int i;
     int r;

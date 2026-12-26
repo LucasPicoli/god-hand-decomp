@@ -6,8 +6,8 @@
 extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
 
 /* If the pool lock is free, take it, step every stream in use, then release it. */
-__attribute__((section(".text.func_00328BB0")))
-void func_00328BB0(void) {
+__attribute__((section(".text.adxstm_ExecServer")))
+void adxstm_ExecServer(void) {
     int i;
     int inuse;
     ADXStm *ent;
@@ -25,8 +25,8 @@ void func_00328BB0(void) {
 }
 
 /* Set the handle's current timecode: from a time value when given, else from the start record or a cleared one. */
-__attribute__((section(".text.Sftim_setTimecode")))
-void Sftim_setTimecode(SftimHn *hn, MpvPicAtr *info, long time, int update)
+__attribute__((section(".text.sfmpv_DoReformTc")))
+void sfmpv_DoReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update)
 {
     SftimWork *tim = &hn->tim;
     int drop = info->drop;

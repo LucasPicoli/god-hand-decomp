@@ -3,7 +3,7 @@
 #include "godhand/criDtr.h"
 
 extern int SifDmaStat(int id);
-extern void func_0033FDC0(DtrObj *slot);
+extern void DTR_ExecHndl(DtrObj *slot);
 extern void func_00332778(void);
 
 __attribute__((section(".text.DTR_ExecServer")))
@@ -22,7 +22,7 @@ void DTR_ExecServer(void)
     slot = D_003EBC20;
     for (i = 0; i < DTR_MAX_OBJ; i++, slot++) {
         if (slot->used == 1)
-            func_0033FDC0(slot);
+            DTR_ExecHndl(slot);
     }
     func_00332778();
 }

@@ -9,8 +9,8 @@ typedef struct D {
 extern void sceDmaSendN(D *d, void *p, int n);
 
 /* Copy size bytes from src into scratchpad over DMA channel 9 (toSPR). */
-__attribute__((section(".text.MWSPR_RestoreSprMem")))
-int MWSPR_RestoreSprMem(void *src, int size, void *sprAddr)
+__attribute__((section(".text.MWSPR_RestoreSprByDma")))
+int MWSPR_RestoreSprByDma(void *src, int size, void *sprAddr)
 {
     D *d;
 

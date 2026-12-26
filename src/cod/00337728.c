@@ -17,10 +17,10 @@ extern char D_00455600[];
 extern char D_00455628[];
 
 extern void SJRMT_Init(void);
-extern void func_0033B218(void);
+extern void SJX_Init(void);
 extern void DTX_Init(void);
 extern void func_00337A00(void);
-extern void func_00336F48(void);
+extern void ps2rna_init_psj(void);
 extern int sceSifAllocIopHeap(int size);
 extern IopXfer *func_00332178(int a0, int a1, int a2, int a3);
 extern void func_00332378(IopXfer *x, void *cb, int a2);
@@ -31,8 +31,8 @@ extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);
 
 /* Initializes the PS2RNA sound-stream subsystem on first call, allocating the
  * IOP transfer buffers and registering the URPC channel, then bumps the refcount. */
-__attribute__((section(".text.func_00337728")))
-void func_00337728(void)
+__attribute__((section(".text.PS2RNA_Init")))
+void PS2RNA_Init(void)
 {
     int arg[4];
 
@@ -43,10 +43,10 @@ void func_00337728(void)
 
     if (D_003E0754 == 0) {
         SJRMT_Init();
-        func_0033B218();
+        SJX_Init();
         DTX_Init();
         func_00337A00();
-        func_00336F48();
+        ps2rna_init_psj();
 
         func_003A52F0(D_003E31B0, 0, 0x8D0);
         D_003E31AC = 0x880;
@@ -55,17 +55,17 @@ void func_00337728(void)
         if (D_003E075C == 0) {
             D_003E075C = sceSifAllocIopHeap(0x8D0);
             if (D_003E075C == 0) {
-                func_003260C8(D_004555B8, 0x8D0);
+                ADXPS2_PrintfErr(D_004555B8, 0x8D0);
                 for (;;)
                     ;
             }
         }
-        func_003260C8(D_00455480, 0x8D0, D_003E075C);
+        ADXPS2_PrintfErr(D_00455480, 0x8D0, D_003E075C);
 
         D_003E0760 = (D_003E075C + 0x40) & -0x40;
         D_003E31A8 = func_00332178(1, D_003E0758, D_003E0760, D_003E31AC);
         if (D_003E31A8 == 0) {
-            func_003260C8(D_00455600);
+            ADXPS2_PrintfErr(D_00455600);
             for (;;)
                 ;
         }
@@ -77,11 +77,11 @@ void func_00337728(void)
             D_003E0720 = (D_003E0708 << 10) + 0x40;
             D_003E0724 = sceSifAllocIopHeap(D_003E0720);
             if (D_003E0724 == 0) {
-                func_003260C8(D_00455628, D_003E0720);
+                ADXPS2_PrintfErr(D_00455628, D_003E0720);
                 for (;;)
                     ;
             }
-            func_003260C8(D_00455480, D_003E0720, D_003E0724);
+            ADXPS2_PrintfErr(D_00455480, D_003E0720, D_003E0724);
         }
 
         D_003E0728 = (D_003E0724 + 0x3F) & -0x40;

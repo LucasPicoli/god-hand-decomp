@@ -15,7 +15,7 @@ typedef struct SfdCounters {
 } SfdCounters;
 
 extern char *parseShc(char *dec, char *p);
-extern char *MpvBits_searchStartCode(char *dec, char *p);
+extern char *parseUdsc(char *dec, char *p);
 extern char *parseEsc(char *dec, char *p);
 extern char *func_00372028(char *dec, char *p);
 extern char *parsePsc(char *dec, char *p);
@@ -48,7 +48,7 @@ int m2vhdec_ParseSj(char *dec, SjObj *sj)
             end = parseSec(dec, ck.data);
             break;
         case 0x20:
-            end = MpvBits_searchStartCode(dec, ck.data);
+            end = parseUdsc(dec, ck.data);
             break;
         case 0x10:
             end = parseEsc(dec, ck.data);

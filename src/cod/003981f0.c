@@ -16,7 +16,7 @@ int scePadSetActAlign(int port, int slot, const unsigned char *align)
     p->slot = slot;
     for (i = 0; i < 6; i++)
         p->align[i] = align[i];
-    if (func_003B3128(D_0077C0C0, 1, 0, p, 128, p, 128, 0, 0) < 0)
+    if (sceSifCallRpc(D_0077C0C0, 1, 0, p, 128, p, 128, 0, 0) < 0)
         return 0;
     r = p->result;
     if (r == 1) {

@@ -82,7 +82,7 @@ void func_00320240(void) {
 
 __attribute__((section(".text.Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8")))
 void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8(void *p) {
-    UpdateGlobalPtrWithParam_3A7CC0(p);
+    free(p);
 }
 
 __attribute__((section(".text.func_00389DA0")))

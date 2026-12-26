@@ -17,7 +17,7 @@ extern void ADXT_Stop(int a0);
 extern void func_0032B300(int a0, int a1);
 extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
-extern void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(int a0, int a1, int a2, int a3);
+extern void std(int a0, int a1, int a2, int a3);
 extern void func_0015EAC8(char *work);
 
 /* The cObjBase part of the destructor: put this class's vtable back, then run
@@ -39,8 +39,8 @@ void func_00201228(cDvd *self, cDvdJob *job) {
     func_003A52F0(job, 0, sizeof(cDvdJob));
 }
 
-__attribute__((section(".text.func_00320280")))
-void func_00320280(void) {
+__attribute__((section(".text.__terminate")))
+void __terminate(void) {
     D_003C4908();
 }
 
@@ -65,9 +65,9 @@ void __sinit(int a0)
     int s1 = a0 + 0x1E4;
     *(int*)((char*)a0+0x3C) = (int)&func_003A6290;
     *(int*)((char*)a0+0x38) = 1;
-    Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(s1, 4, 0, a0);
-    Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(a0 + 0x23C, 9, 1, a0);
-    Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(a0 + 0x294, 0xA, 2, a0);
+    std(s1, 4, 0, a0);
+    std(a0 + 0x23C, 9, 1, a0);
+    std(a0 + 0x294, 0xA, 2, a0);
     *(int*)((char*)a0+0x1E0) = s1;
     *(int*)((char*)a0+0x1DC) = 3;
     *(int*)((char*)a0+0x1D8) = 0;
@@ -78,7 +78,7 @@ void *func_003A7C70(unsigned int n)
 {
     void *r;
     __malloc_lock(D_003FA62C);
-    r = func_003AC2F8(D_003FA62C, n);
+    r = _malloc_r(D_003FA62C, n);
     __malloc_unlock(D_003FA62C);
     return r;
 }

@@ -31,7 +31,7 @@ int SFD_Pause(SfdPauseHn *hn, int sw)
 
     ret = Obj34D8_SetGlobalEE0B8_IfField48(hn);
     if (ret != 0) {
-        return func_0034DD70(0, SFD_ERR_PAUSE);
+        return SFLIB_SetErr(0, SFD_ERR_PAUSE);
     }
     /* The 2 in its own local: as a literal, the mode-1 load is scheduled
      * ahead of the error-code ori and reorg puts the ori in the beqz slot. */

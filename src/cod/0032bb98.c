@@ -1,5 +1,5 @@
-/* cygnus-2.96: func_0032BB98, ADX stream start by file id: look the file up in the AFS partition and
- * begin playback, or report the missing id and enter the error state. */
+/* cygnus-2.96: adxt_StartAfs, ADX stream start by file id: look the file up in the AFS partition
+ * and begin playback, or report the missing id and enter the error state. */
 #include "godhand/globals.h"
 typedef struct AdxFileHn {
     char unk00;
@@ -26,8 +26,8 @@ extern void ADXERR_ItoA2(int a, int b, char *buf, int n);
 extern void func_0033F1A8(char *msg, char *arg);
 extern void ADXT_SetLnkSw(AdxFileHn *adxt, int a1);
 
-__attribute__((section(".text.func_0032BB98")))
-void func_0032BB98(AdxFileHn *adxt, int patid, int fid)
+__attribute__((section(".text.adxt_StartAfs")))
+void adxt_StartAfs(AdxFileHn *adxt, int patid, int fid)
 {
     char buf[0x10];
     int ofst, nsct, c0;

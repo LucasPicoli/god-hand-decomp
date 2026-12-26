@@ -33,8 +33,8 @@ static __inline__ int isnan(fp_number_type *x) { return x->class == CLASS_SNAN |
 static __inline__ int isinf(fp_number_type *x) { return x->class == CLASS_INFINITY; }
 static __inline__ int iszero(fp_number_type *x) { return x->class == CLASS_ZERO; }
 
-__attribute__((section(".text.func_0031DE78")))
-double func_0031DE78(fp_number_type *src) {
+__attribute__((section(".text.__pack_d")))
+double __pack_d(fp_number_type *src) {
     FLO_union_type dst;
     fractype fraction = src->fraction.ll;
     int sign = src->sign;

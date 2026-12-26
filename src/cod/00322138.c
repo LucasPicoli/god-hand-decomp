@@ -124,7 +124,7 @@ void *execute_cfa_insn(void *p, FrameStateInternal *state, CieInfo *info, void *
         case DW_CFA_restore_state: {
             FrameStateInternal *save = state->saved_state;
             *state = *save;
-            UpdateGlobalPtrWithParam_3A7CC0(save);
+            free(save);
         } break;
 
         case DW_CFA_GNU_window_save:

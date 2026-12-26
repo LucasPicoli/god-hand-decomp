@@ -6,8 +6,8 @@ extern void m2vlib_SetCondAll(int n, void *fn);
 extern void func_0036CD70(void);
 extern void *D_0076A590[];
 
-__attribute__((section(".text.M2V_SetCond")))
-void M2V_SetCond(char *h, int n, void *fn)
+__attribute__((section(".text.m2v_SetCond")))
+void m2v_SetCond(char *h, int n, void *fn)
 {
     void **p;
 

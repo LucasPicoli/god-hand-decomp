@@ -1,5 +1,6 @@
 /* cygnus-2.96: func_003B9998, set up the ADX decoder for the handle (same shape as
- * func_00336BA8): reset and configure, create the decoder under the lock, then install the five callbacks. */
+ * ADXT_AttachDolbyProLogicII): reset and configure, create the decoder under the lock, then install
+ * the five callbacks. */
 #include "godhand/CriServer.h"
 #include "godhand/globals.h"
 

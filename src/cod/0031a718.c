@@ -53,6 +53,6 @@ int func_003758E8(int arg0) {
         }
     }
 
-    func_003B3128(cd, arg0, 1, base, 0x40, base + 0x40, 0x40, 0, 0);
+    sceSifCallRpc(cd, arg0, 1, base, 0x40, base + 0x40, 0x40, 0, 0);
     return *(int *)(base + 0x40);
 }

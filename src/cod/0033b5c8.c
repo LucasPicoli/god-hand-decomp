@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 
-extern void PrintfErrorReport(char *fmt, ...);
+extern void SVM_CallErr(char *fmt, ...);
 extern void func_0036D7C0(void);
 extern void M2VHDEC_Init(void);
 extern void m2vlib_InitObjTbl(void);
@@ -20,7 +20,7 @@ void svm_unlock(int owner)
         D_003E9948--;
         if (D_003E9948 == 0) {
             if (D_003E994C != owner)
-                PrintfErrorReport(D_00455E78, D_003E994C, owner);
+                SVM_CallErr(D_00455E78, D_003E994C, owner);
             D_003E994C = 0;
         }
         D_007588A8.fn(D_007588A8.arg);
@@ -28,8 +28,8 @@ void svm_unlock(int owner)
 }
 
 /* Set up the entry pool of the decoder: hang the table pointer, run both init steps, size the pool, then mark the entries. */
-__attribute__((section(".text.cri_InitEntryPool")))
-void cri_InitEntryPool(int n, int work, unsigned int size)
+__attribute__((section(".text.m2v_Init")))
+void m2v_Init(int n, int work, unsigned int size)
 {
     /* barrier: keeps the tag load after the prologue saves, as retail has it */
     do { } while (0);
@@ -49,8 +49,8 @@ extern int mpslib_InitLibWork(int a, int b);         /* pool setup: entry count,
 
 /* Select the mode table, then run the pool setup; spin on a bad jump if the build tag is not 4.
    The two arguments only pass through to the setup, which is why retail keeps $a0/$a1 untouched. */
-__attribute__((section(".text.sfd_InitPool")))
-int sfd_InitPool(int a, int b)
+__attribute__((section(".text.MPS_Init")))
+int MPS_Init(int a, int b)
 {
     int r;
 

@@ -30,10 +30,10 @@ typedef struct _Bigint {
 } _Bigint;
 
 extern _Bigint *_Balloc(void *ptr, int k);
-extern _Bigint *func_003AE8F8(void *ptr, _Bigint *b, int m, int a);     /* __multadd */
+extern _Bigint *_multadd(void *ptr, _Bigint *b, int m, int a);     /* __multadd */
 
-__attribute__((section(".text.func_003AEA00")))
-_Bigint *func_003AEA00(void *ptr, const char *s, int nd0, int nd, unsigned int y9)
+__attribute__((section(".text._s2b")))
+_Bigint *_s2b(void *ptr, const char *s, int nd0, int nd, unsigned int y9)
 {
     _Bigint *b;
     int i, k;
@@ -48,14 +48,14 @@ _Bigint *func_003AEA00(void *ptr, const char *s, int nd0, int nd, unsigned int y
     if (9 < nd0) {
         s += 9;
         do {
-            b = func_003AE8F8(ptr, b, 10, *s++ - '0');
+            b = _multadd(ptr, b, 10, *s++ - '0');
         } while (++i < nd0);
         s++;
     } else {
         s += 10;
     }
     for (; i < nd; i++) {
-        b = func_003AE8F8(ptr, b, 10, *s++ - '0');
+        b = _multadd(ptr, b, 10, *s++ - '0');
     }
     return b;
 }

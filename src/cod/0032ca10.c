@@ -10,10 +10,10 @@ extern int Obj3260_Tramp_003383B0_D358(void *rna);
 extern int Obj3270_GetVia4_Obj33C8_10_77D0(void *sjd);
 extern int Obj3260_GetByte_1_D778(void *sjd);
 extern void Obj3260_Tramp_00338338_D338(void *rna, int a);
-extern void LogPrintf(char *fmt, ...);
-extern void func_00333390(char *name, char *dir);
-extern void PushGlobalD8478History_331C78(int id);
-extern void func_003260C8(char *fmt, int a);
+extern void ADXPS2_PrintfWarn(char *fmt, ...);
+extern void dvci_conv_fname(char *name, char *dir);
+extern void SRD_SetHistory(int id);
+extern void ADXPS2_PrintfErr(char *fmt, int a);
 
 /* cygnus-2.96: Sfx_buildFrameRecord, builds the frame info block and the output frame record for a picture
  * source, then calls the stream's frame callback. */
@@ -185,7 +185,7 @@ next:
     }
 }
 
-/* cygnus-2.96: FileList_resolveAll, resolves every file named in a file-list table on the disc. Each hit
+/* cygnus-2.96: search_fstate, resolves every file named in a file-list table on the disc. Each hit
  * overwrites the entry's (lsn, size) pair; the history ring gets a progress code per step. Returns
  * the number resolved and reports the failures through the log. */
 
@@ -210,8 +210,8 @@ extern FlLayout D_003D9DC0;
 
 
 
-__attribute__((section(".text.FileList_resolveAll")))
-int FileList_resolveAll(char *tbl, int num)
+__attribute__((section(".text.search_fstate")))
+int search_fstate(char *tbl, int num)
 {
     CriFileStat info;
     int fail = 0;
@@ -223,26 +223,26 @@ int FileList_resolveAll(char *tbl, int num)
         name = tbl + ((D_003D9DC0.nameBase << 3) + (D_003D9DC0.nameStride * i + i));
         if (name[0] == 0)
             continue;
-        func_00333390(name, D_003D9EE8);
-        PushGlobalD8478History_331C78(0x9400);
+        dvci_conv_fname(name, D_003D9EE8);
+        SRD_SetHistory(0x9400);
         while (sceCdSync(1) == 1)
             ;
-        PushGlobalD8478History_331C78(0x9401);
-        PushGlobalD8478History_331C78(0x9500);
+        SRD_SetHistory(0x9401);
+        SRD_SetHistory(0x9500);
         if (dvCiCdSearchFile(&info, D_003D9EE8) == 1) {
-            PushGlobalD8478History_331C78(0x9501);
+            SRD_SetHistory(0x9501);
             ok++;
             ((int *)tbl)[i * 2] = info.unk00;
             ((int *)tbl)[i * 2 + 1] = info.found;
-            LogPrintf(D_004544F8, name);
+            ADXPS2_PrintfWarn(D_004544F8, name);
         } else {
-            PushGlobalD8478History_331C78(0x9502);
+            SRD_SetHistory(0x9502);
             fail++;
-            LogPrintf(D_00454510, name);
+            ADXPS2_PrintfWarn(D_00454510, name);
         }
     }
-    LogPrintf(D_00454528, ok);
+    ADXPS2_PrintfWarn(D_00454528, ok);
     if (fail > 0)
-        func_003260C8(D_00454540, 10);
+        ADXPS2_PrintfErr(D_00454540, 10);
     return ok;
 }

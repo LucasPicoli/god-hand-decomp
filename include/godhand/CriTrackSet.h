@@ -17,7 +17,7 @@ typedef struct CriTrackSet {
     int trackLevel[CRI_TRNO_MAX + 1];   /* 0x1EC */
 } CriTrackSet;
 
-/* CriTrackSet_setTrackLevel on the set ply, under the middleware lock. */
+/* aixp_SetTrackVol on the set ply, under the middleware lock. */
 extern void AIXP_SetTrackVol(int ply, int trno, int level);
 
 #endif

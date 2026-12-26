@@ -17,16 +17,16 @@ void PS2RNA_SetupVoice(int a, int b)
     int n;
 
     if (a < 0) {
-        func_003260C8(D_00455398, a);
+        ADXPS2_PrintfErr(D_00455398, a);
         return;
     }
     if (b < 0) {
-        func_003260C8(D_004553C8, b);
+        ADXPS2_PrintfErr(D_004553C8, b);
         return;
     }
     n = a * 2 + b;
     if (n > 32) {
-        func_003260C8(D_004553F8, 32);
+        ADXPS2_PrintfErr(D_004553F8, 32);
         return;
     }
     D_003E0708 = n;
@@ -36,8 +36,8 @@ void PS2RNA_SetupVoice(int a, int b)
     D_003E0710 = 1;
 }
 
-__attribute__((section(".text.func_00336F48")))
-void func_00336F48(void)
+__attribute__((section(".text.ps2rna_init_psj")))
+void ps2rna_init_psj(void)
 {
     StmEnt *e;
     char *buf;
@@ -50,10 +50,10 @@ void func_00336F48(void)
     if (D_003E0714 == 0) {
         D_003E0714 = sceSifAllocIopHeap(D_003E070C + 0x40);
         if (D_003E0714 == 0) {
-            func_003260C8(D_00455438, D_003E070C + 0x40);
+            ADXPS2_PrintfErr(D_00455438, D_003E070C + 0x40);
             for (;;);
         }
-        func_003260C8(D_00455480, D_003E070C + 0x40, D_003E0714);
+        ADXPS2_PrintfErr(D_00455480, D_003E070C + 0x40, D_003E0714);
         D_003E0718 = (char *)(((int)D_003E0714 + 0x40) & ~0x3F);
         D_003E071C = 1;
     }
@@ -63,22 +63,22 @@ void func_00336F48(void)
         e = &D_003E0768[i];
         e->used = 0;
         if ((int)buf & 0x3F) {
-            func_003260C8(D_004554B0);
+            ADXPS2_PrintfErr(D_004554B0);
             for (;;);
         }
         e->f4 = SJUNI_CreateRmt(1, buf, 0x100);
         buf += 0x100;
         if (e->f4 == 0) {
-            func_003260C8(D_004554E0);
+            ADXPS2_PrintfErr(D_004554E0);
             for (;;);
         }
         if ((int)buf & 0x3F) {
-            func_003260C8(D_00455518);
+            ADXPS2_PrintfErr(D_00455518);
             for (;;);
         }
         e->obj = func_0033A190(1, D_003E0A68 + i * 0x100, 0x100);
         if (e->obj == 0) {
-            func_003260C8(D_00455548);
+            ADXPS2_PrintfErr(D_00455548);
             for (;;);
         }
         e->buf = buf;
@@ -87,7 +87,7 @@ void func_00336F48(void)
         buf += 0x4000;
         e->sjx = SJX_Create(e->obj, e->f4, 1);
         if (e->sjx == 0) {
-            func_003260C8(D_00455580);
+            ADXPS2_PrintfErr(D_00455580);
             for (;;);
         }
     }
@@ -122,8 +122,8 @@ void ps2rna_finish_psj(void)
 }
 
 /* Claim the first free stream pool entry and return it, or 0 when the pool is full. */
-__attribute__((section(".text.CriStm_allocEntry")))
-StmEnt *CriStm_allocEntry(void)
+__attribute__((section(".text.ps2rna_get_psj")))
+StmEnt *ps2rna_get_psj(void)
 {
     StmEnt *e = 0;
     int i;

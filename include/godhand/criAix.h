@@ -40,7 +40,8 @@ typedef struct AixLoop {
     short f06;
 } AixLoop;
 
-/* The parsed 'AIXF' header (func_0032F580; func_0032F938 clears all 0x18B8 bytes). */
+/* The parsed 'AIXF' header (aixsjd_parse_file_header; aixsjd_create_dummy_header clears all 0x18B8
+ * bytes). */
 typedef struct AixInfo {
     unsigned char f00;          /* 0x0000 */
     unsigned char f01;          /* 0x0001 */
@@ -75,7 +76,7 @@ typedef struct AixDmx {
     void *hdrCbArg;             /* 0x1960 */
 } AixDmx;
 
-extern int func_0032F580(unsigned char *ptr, int len, AixInfo *info);
+extern int aixsjd_parse_file_header(unsigned char *ptr, int len, AixInfo *info);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 #endif /* GODHAND_CRIAIX_H */

@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
 
-extern void Tramp_003302B0_003302E0(void *a0);
+extern void cvFsError(void *a0);
 extern void func_00330910(void *a0);
 extern void ADXSTM_BindFile(int a0, int a1, int a2, int a3, int t0);
 extern void ADXSTM_ReleaseFile(int a0);
@@ -11,17 +11,17 @@ extern int D_003D1420;
 extern void ADXSJD_Stop(int *a0);
 extern void ADXSTM_ReleaseFileNw(int a0);
 extern void func_00335950(int a0);
-extern void func_00329E08(void *a0);
+extern void adxt_StopWithoutLsc(void *a0);
 extern unsigned int strlen(const char *a0);
 extern void toUpperStr(char *a0);
 extern int isExistDev(char *a0, int a1);
 extern char D_00756080[];
 
-__attribute__((section(".text.func_00330AD0")))
-void func_00330AD0(void *a0) {
+__attribute__((section(".text.cvFsClose")))
+void cvFsClose(void *a0) {
     void (*fn)(int);
     if (a0 == 0) {
-        Tramp_003302B0_003302E0(D_004532D8);
+        cvFsError(D_004532D8);
         return;
     }
     fn = (void (*)(int))(*(int **)a0)[5];
@@ -30,7 +30,7 @@ void func_00330AD0(void *a0) {
         func_00330910(a0);
         return;
     }
-    Tramp_003302B0_003302E0(D_004532F8);
+    cvFsError(D_004532F8);
 }
 
 __attribute__((section(".text.adxf_SetFileInfoRange")))
@@ -77,8 +77,8 @@ int func_00323568(void *a0, int a1, int a2) {
     }
 }
 
-__attribute__((section(".text.func_00329ED8")))
-void func_00329ED8(void *a0) {
+__attribute__((section(".text.adxt_Stop")))
+void adxt_Stop(void *a0) {
     if (a0 == 0) {
         func_0033F130((int)D_00452060);
         return;
@@ -97,14 +97,14 @@ void func_00329ED8(void *a0) {
                 (*(void (**)(void *))(*(char **)o + 0x14))(o);
         }
     }
-    func_00329E08(a0);
+    adxt_StopWithoutLsc(a0);
 }
 
 __attribute__((section(".text.cvFsSetDefDev")))
 void cvFsSetDefDev(char *a0) {
     int len;
     if (a0 == 0) {
-        Tramp_003302B0_003302E0(D_004531C8);
+        cvFsError(D_004531C8);
         return;
     }
     len = strlen(a0);
@@ -117,5 +117,5 @@ void cvFsSetDefDev(char *a0) {
         func_003A5148(D_00756080, a0, len + 1);
         return;
     }
-    Tramp_003302B0_003302E0(D_004531F0);
+    cvFsError(D_004531F0);
 }

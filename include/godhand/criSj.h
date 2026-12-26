@@ -72,9 +72,9 @@ typedef struct SjUni {
 typedef char SjUni_size_check[(sizeof(SjUni) == 0x30) ? 1 : -1];
 
 extern int sjuni_GetNumData(SjUni *sj, int id);
-extern void func_0033A730(SjUni *sj, int id, int len, SjChunk *ck);
-extern void func_0033A8D0(SjUni *sj, int id, SjChunk *ck);
-extern void func_0033AA48(SjUni *sj, int id, SjChunk *ck);
+extern void sjuni_GetChunk(SjUni *sj, int id, int len, SjChunk *ck);
+extern void sjuni_PutChunk(SjUni *sj, int id, SjChunk *ck);
+extern void sjuni_UngetChunk(SjUni *sj, int id, SjChunk *ck);
 
 extern int SJRBF_GetFlowCnt(SjObj *sj, int lane, int kind);
 extern Sint8 *SJ_SearchTag(SjChunk *ck, Sint8 *tag, Sint8 *endtag, SjChunk *tagck);

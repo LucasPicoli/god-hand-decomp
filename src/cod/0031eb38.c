@@ -55,9 +55,9 @@ typedef union
   bits;
 } FLO_union_type;
 
-__attribute__((section(".text.func_0031EB38")))
+__attribute__((section(".text.__pack_f")))
 FLO_type
-func_0031EB38 ( fp_number_type *  src)
+__pack_f ( fp_number_type *  src)
 {
   FLO_union_type dst;
   fractype fraction = src->fraction.ll;	/* wasn't unsigned before? */

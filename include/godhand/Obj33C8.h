@@ -24,9 +24,9 @@ typedef struct Obj33C8 {
     char unkB4[0x50];
 } Obj33C8;                              /* 0x104 */
 
-extern void Obj33F8_LoadPair_28_2C_F9D8(Obj33F8 *rec, unsigned short *a, unsigned short *b);
+extern void ADXPD_GetDly(Obj33F8 *rec, unsigned short *a, unsigned short *b);
 extern void Obj33F8_LoadU16Trio_34_FA10(Obj33F8 *rec, unsigned short *a, unsigned short *b, unsigned short *c);
-extern void Obj33F8_InitIfNonNull_FA30(Obj33F8 *rec);
+extern void ADXPD_Destroy(Obj33F8 *rec);
 extern void *func_003A52F0(void *dst, int c, int n); /* memset */
 
 #endif

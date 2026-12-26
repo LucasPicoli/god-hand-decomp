@@ -16,7 +16,7 @@ int sceFsSifCallRpc(void *sd, int cmd, int mode, void *send, int ssize,
     d = 1;
     i = 0;
     do {
-        err = (unsigned int)func_003B3128(sd, cmd, mode, send, ssize, recv,
+        err = (unsigned int)sceSifCallRpc(sd, cmd, mode, send, ssize, recv,
                                           rsize, endfunc, efarg) >> 31;
         if (err == 0)
             break;

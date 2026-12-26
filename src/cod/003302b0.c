@@ -5,8 +5,8 @@ extern int D_003D8408;
 extern int D_003E0710;
 extern int D_003E0708;
 
-__attribute__((section(".text.func_003302B0")))
-void func_003302B0(void) {
+__attribute__((section(".text.cvFsCallUsrErrFn")))
+void cvFsCallUsrErrFn(void) {
     if (D_003D8404 != 0) {
         D_003D8404(D_003D8408);
     }

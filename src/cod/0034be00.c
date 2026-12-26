@@ -73,6 +73,6 @@ int SFTRN_InitHn(void *a0, char *a1, int **a2) {
         q++;
     }
     if (sftrn_BuildAll(a0, s3))
-        return func_0034DD70(a0, 0xFF000302);
+        return SFLIB_SetErr(a0, 0xFF000302);
     return 0;
 }

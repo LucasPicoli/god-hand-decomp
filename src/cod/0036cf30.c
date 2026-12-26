@@ -18,14 +18,14 @@ extern M2vIfFn D_003F2044;
 
 extern void Obj0000_Get_D_0045A478_36D0E8(void);
 extern void m2v_IsConformable(unsigned char *buf, int len);
-extern void cri_InitEntryPool(int a0, int a1, int a2);
+extern void m2v_Init(int a0, int a1, int a2);
 extern void func_0036D3D0(void);
 extern void func_0036D3D8(void);
 extern void M2V_Destroy(void *a0);
-extern void M2V_SetCond(char *h, int n, void *fn);
+extern void m2v_SetCond(char *h, int n, void *fn);
 extern void func_0036D578(void);
 extern void M2V_SetErrFunc(void *h, void *fn, void *arg);
-extern void M2V_GetErrInf(void *h, void *out);
+extern void m2v_GetErrInf(void *h, void *out);
 extern void func_0036DA28(void);
 extern void func_0036D970(void *hn, void *mpv);
 extern void Obj0000_Set_Field_11C_Triple(unsigned char *a0, int a1, int a2, int a3, int a4);
@@ -43,14 +43,14 @@ void M2V_Setup(void)
 {
     D_003F1FF4 = (M2vIfFn)Obj0000_Get_D_0045A478_36D0E8;
     D_003F1FF8 = (M2vIfFn)m2v_IsConformable;
-    D_003F1FFC = (M2vIfFn)cri_InitEntryPool;
+    D_003F1FFC = (M2vIfFn)m2v_Init;
     D_003F2000 = (M2vIfFn)func_0036D3D0;
     D_003F2004 = (M2vIfFn)func_0036D3D8;
     D_003F2008 = (M2vIfFn)M2V_Destroy;
-    D_003F200C = (MpvM2vSetCondFn)M2V_SetCond;
+    D_003F200C = (MpvM2vSetCondFn)m2v_SetCond;
     D_003F2010 = (M2vIfFn)func_0036D578;
     D_003F2014 = (M2vIfFn)M2V_SetErrFunc;
-    D_003F2018 = (M2vIfFn)M2V_GetErrInf;
+    D_003F2018 = (M2vIfFn)m2v_GetErrInf;
     D_003F201C = (M2vIfFn)func_0036DA28;
     D_003F2020 = (M2vIfFn)func_0036D970;
     D_003F2024 = (MpvM2vSetUsrSjFn)Obj0000_Set_Field_11C_Triple;

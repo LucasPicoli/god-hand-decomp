@@ -1,4 +1,5 @@
-/* cygnus-2.96: func_00329E08, stops a stream player: halts the SJ, releases the reader and clears the state. */
+/* cygnus-2.96: adxt_StopWithoutLsc, stops a stream player: halts the SJ, releases the reader and
+ * clears the state. */
 #include "godhand/criStm.h"
 
 extern void Forward33B658_33E678(void);
@@ -9,8 +10,8 @@ extern void PS2RNA_SetDiscardSw(void *sj, int id);
 extern void ADXSJD_Stop(void *dec);
 extern void func_0033C228(void *buf);
 
-__attribute__((section(".text.func_00329E08")))
-void func_00329E08(StmPly *p)
+__attribute__((section(".text.adxt_StopWithoutLsc")))
+void adxt_StopWithoutLsc(StmPly *p)
 {
     StmRd *rd;
 

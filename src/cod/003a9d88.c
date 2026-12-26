@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_003A9E58(int a0, void *a1, void *a2, int a3);
-extern void func_003AB188(int a0, void *a1, void *a2, int a3);
+extern void _vfprintf_r(int a0, void *a1, void *a2, int a3);
+extern void _vfiprintf_r(int a0, void *a1, void *a2, int a3);
 
 __attribute__((section(".text.vfprintf")))
 void vfprintf(char *a0, char *a1, int a2) {
@@ -21,7 +21,7 @@ void vfprintf(char *a0, char *a1, int a2) {
                     case 32:
                     case 33:
                     case 34:
-                        func_003A9E58(*(int *)(a0 + 0x54), a0, a1, a2);
+                        _vfprintf_r(*(int *)(a0 + 0x54), a0, a1, a2);
                         return;
                     default:
                         break;
@@ -31,5 +31,5 @@ void vfprintf(char *a0, char *a1, int a2) {
             p++;
         } while (*p != 0);
     }
-    func_003AB188(*(int *)(a0 + 0x54), a0, a1, a2);
+    _vfiprintf_r(*(int *)(a0 + 0x54), a0, a1, a2);
 }

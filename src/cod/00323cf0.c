@@ -20,8 +20,8 @@ extern void Forward33B670_33E690(void);
 extern void Forward3B0640_33F3D0(void *buf, int size);
 extern int adxf_read_sj32(CdReadReq *h, int nsct, SjObj *sj);
 
-__attribute__((section(".text.func_00323CF0")))
-int func_00323CF0(CdReadReq *h, int nsct, void *buf)
+__attribute__((section(".text.adxf_ReadNw32")))
+int adxf_ReadNw32(CdReadReq *h, int nsct, void *buf)
 {
     SjObj *sj;
     int size;

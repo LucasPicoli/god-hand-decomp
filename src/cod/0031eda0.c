@@ -3,7 +3,7 @@
 #include "godhand/eh.h"
 
 extern int type_info___eq(void *self, void *arg);
-extern float func_0031EB38(void *);
+extern float __pack_f(void *);
 
 __attribute__((section(".text.__get_eh_context")))
 struct eh_context *__get_eh_context(void)
@@ -11,8 +11,8 @@ struct eh_context *__get_eh_context(void)
   return (*get_eh_context)();
 }
 
-__attribute__((section(".text.func_0031F460")))
-int func_0031F460(void *self, void *arg)
+__attribute__((section(".text.__ne__C9type_infoRC9type_info")))
+int __ne__C9type_infoRC9type_info(void *self, void *arg)
 {
   return type_info___eq(self, arg) ^ 1;
 }
@@ -28,13 +28,13 @@ typedef struct {
   union { SItype ll; HItype l[2]; } fraction;
 } fp_number_type;
 
-__attribute__((section(".text.func_0031EDA0")))
-float func_0031EDA0(fp_class_type class, unsigned int sign, int exp, USItype frac)
+__attribute__((section(".text.__make_fp")))
+float __make_fp(fp_class_type class, unsigned int sign, int exp, USItype frac)
 {
   fp_number_type in;
   in.class = class;
   in.sign = sign;
   in.normal_exp = exp;
   in.fraction.ll = frac;
-  return func_0031EB38(&in);
+  return __pack_f(&in);
 }

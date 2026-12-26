@@ -26,8 +26,8 @@ extern void func_00368E80(void *a);
 extern void mpslib_InitPack(void *a);
 extern void mpslib_InitSys(void *a);
 extern void mpslib_InitPket(void *a);
-extern void sfhdr_ScanChunks(void);
-extern void SfdTrack_getObj(char *a0, int a1, int *a2);
+extern void MPSDEC_DecHdMpeg1(void);
+extern void SFBUF_RingGetSj(char *a0, int a1, int *a2);
 extern void SFBUF_GetFlowCnt(int a0, int *a1, int *a2);
 extern long long SFBUF_UpdateFlowCnt(long long a0, int a1);
 extern void MPS_GetSysHd(char *a0, char *a1, int a2);
@@ -35,8 +35,8 @@ extern void sfadxt_GetFreeChunk(void *a0, int a1, int *out);
 extern void MEM_Copy(int a0, int a1, int a2);
 extern void sfadxt_PutDataChunk(void *a0, int a1, int *out);
 
-__attribute__((section(".text.func_0032EFE8")))
-void func_0032EFE8(int *a0) {
+__attribute__((section(".text.aixp_start_track")))
+void aixp_start_track(int *a0) {
     int s2, s3;
     int *s1, *s0;
     s0 = a0;
@@ -62,7 +62,7 @@ void SFD_SetOutVol(int a0, int a1) {
     v0 = Obj34D8_SetGlobalEE0B8_IfField48(a0, a1);
     s1 = a1;
     if (v0) {
-        func_0034DD70(0, 0xFF0001A3);
+        SFLIB_SetErr(0, 0xFF0001A3);
         return;
     }
     v0 = GetArrayElemA0C_35A1C8(s0, 6);
@@ -109,8 +109,8 @@ int MPS_GetPketHd(int a0, int a1) {
     return MPSLIB_SetErr(0, 0xFF020203);
 }
 
-__attribute__((section(".text.func_0032D3A8")))
-int func_0032D3A8(int a0, int a1, int a2, int a3) {
+__attribute__((section(".text.AIXP_Create")))
+int AIXP_Create(int a0, int a1, int a2, int a3) {
     int s1;
     int s0;
     int s3;
@@ -201,7 +201,7 @@ int sfmpv_CheckViBufSiz(void *a0) {
     v1 = *(int *)((char *)s0 + 0x28);
     s1 -= v0;
     if (s1 < v1) {
-        return func_0034DD70(s0, 0xFF000F1C);
+        return SFLIB_SetErr(s0, 0xFF000F1C);
     }
     return 0;
 }
@@ -228,8 +228,8 @@ void SFMPVP_Destroy(void *a0) {
     func_0039A998((void *)((char *)s0 + 0x1150));
 }
 
-__attribute__((section(".text.func_0036BFB0")))
-void func_0036BFB0(void)
+__attribute__((section(".text.mpvlib_InitClip0255")))
+void mpvlib_InitClip0255(void)
 {
     unsigned char *p;
     int i;
@@ -353,7 +353,7 @@ void *mpslib_InitHn(void *a0) {
     mpslib_InitSys((char *)s0 + 0x88);
     mpslib_InitPket((char *)s0 + 0xA8);
     *(int *)((char *)s0 + 0xD0) = 0;
-    *(int *)((char *)s0 + 0xD4) = (int)sfhdr_ScanChunks;
+    *(int *)((char *)s0 + 0xD4) = (int)MPSDEC_DecHdMpeg1;
     *(int *)((char *)s0 + 0xD8) = 0;
     *(int *)((char *)s0 + 0xDC) = 0;
     *(int *)((char *)s0 + 0xE0) = 0;
@@ -372,7 +372,7 @@ void sfadxt_UpdateFlowCnt(char *a0) {
 
     base = (int *)((int)a0 + 0x1FFC);
     s1 = base[2];
-    SfdTrack_getObj(a0, base[4], &local);
+    SFBUF_RingGetSj(a0, base[4], &local);
 
     if (!local) return;
 

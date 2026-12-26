@@ -23,7 +23,7 @@ void adxt_GetTime(AdxPly *adxt, int *ncount, int *tscale)
         return;
     }
     if (D_003D1408 == 0) {
-        func_0032A018(adxt, ncount, tscale);
+        adxt_GetTimeSfreq2(adxt, ncount, tscale);
         return;
     }
     D_003D1458 = 0.0f;
@@ -33,7 +33,7 @@ void adxt_GetTime(AdxPly *adxt, int *ncount, int *tscale)
         } else {
             *ncount = adxt->baseCount;
         }
-        func_0032A018(adxt, &nsmpl, &sfreq);
+        adxt_GetTimeSfreq2(adxt, &nsmpl, &sfreq);
         D_003D1458 = ((float)nsmpl / sfreq - (float)*ncount / D_003D1454) * 1000.0f;
         if (D_003D1458 > ADXT_SYNC_LIMIT_MS || D_003D1458 < -ADXT_SYNC_LIMIT_MS) {
             if (D_003D142C == 1) {

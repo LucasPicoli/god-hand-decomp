@@ -9,7 +9,7 @@ extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqDat
 
 float step, float start, int flags);
 
-extern unsigned int func_0031ED08(float f);
+extern unsigned int fptoui(float f);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 
@@ -20,7 +20,7 @@ void func_0014EC88(cObjBase *self) {
     float one;
     switch (self->step) {
     case 0:
-        setMotionInfo(self, self->motion, self->seqData, func_0031ED08(self->blendLeft),
+        setMotionInfo(self, self->motion, self->seqData, fptoui(self->blendLeft),
                       self->motionRate, self->motionFrame, self->motionFlags);
         self->step = self->step + 1;
     case 1:

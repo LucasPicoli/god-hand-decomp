@@ -7,7 +7,7 @@ extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
 extern void sfply_ExecOne(int a0);
 extern void Forward33E6A8_324880(void);
-extern int ADXF_ReadNw(int a0, int a1, int a2);
+extern int adxf_ReadNw(int a0, int a1, int a2);
 extern int Forward33E6B0_324898(void);
 extern void ADXSTM_Stop(void);
 extern void ADXSTM_ReleaseFile(char *a0);
@@ -18,7 +18,7 @@ extern void NoOp_33E6A8(void);
 extern void NoOp_33E6B0(void);
 extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
-extern void PushGlobalD8478History_331C78(int a0);
+extern void SRD_SetHistory(int a0);
 extern void dvCiStopTr(void);
 extern void Forward3A52F0_332BE0(void *a0);
 extern void Forward33B658_3389F8(void);
@@ -59,7 +59,7 @@ void SFAOAP_SetSpeed(int a0, int a1) {
 __attribute__((section(".text.SFD_ExecOne")))
 int SFD_ExecOne(int a0) {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
-        return func_0034DD70(0, 0xFF000138);
+        return SFLIB_SetErr(0, 0xFF000138);
     }
     sfply_ExecOne(a0);
     return 0;
@@ -69,7 +69,7 @@ __attribute__((section(".text.func_00323E80")))
 int func_00323E80(int a0, int a1, int a2) {
     int r;
     Forward33E6A8_324880();
-    r = ADXF_ReadNw(a0, a1, a2);
+    r = adxf_ReadNw(a0, a1, a2);
     Forward33E6B0_324898();
     return r;
 }
@@ -78,13 +78,13 @@ __attribute__((section(".text.func_00324258")))
 int func_00324258(int a0, int a1, int a2) {
     int r;
     Forward33E6A8_324880();
-    r = func_003242B0(a0, a1, a2);
+    r = adxf_Seek(a0, a1, a2);
     Forward33E6B0_324898();
     return r;
 }
 
-__attribute__((section(".text.func_00327DC0")))
-void func_00327DC0(char *a0) {
+__attribute__((section(".text.adxstm_Destroy")))
+void adxstm_Destroy(char *a0) {
     if (a0 == 0) return;
     ADXSTM_Stop();
     ADXSTM_ReleaseFile(a0);
@@ -105,7 +105,7 @@ __attribute__((section(".text.func_0032B830")))
 int func_0032B830(int a0, int a1, int a2) {
     int r;
     NoOp_33E6A8();
-    r = func_0032B888(a0, a1, a2);
+    r = adxt_InsertSilence(a0, a1, a2);
     NoOp_33E6B0();
     return r;
 }
@@ -122,9 +122,9 @@ int func_0032F2D8(int a0, int a1, int a2) {
 __attribute__((section(".text.dvCiCdSearchFile")))
 int dvCiCdSearchFile(int a0, int a1) {
     int r;
-    PushGlobalD8478History_331C78(0x8000);
+    SRD_SetHistory(0x8000);
     r = sceCdLayerSearchFile(a0, a1, D_003D90DC);
-    PushGlobalD8478History_331C78(0x8001);
+    SRD_SetHistory(0x8001);
     return r;
 }
 

@@ -19,8 +19,8 @@ void sftim_AddHnVbIn(char *a0) {
     Thunk_func_0033B670(local);
 }
 
-__attribute__((section(".text.func_0032F068")))
-void func_0032F068(int *a0, int a1) {
+__attribute__((section(".text.aixp_set_track_lnk_sw")))
+void aixp_set_track_lnk_sw(int *a0, int a1) {
     int *s0;
     int *s1;
     int s2;

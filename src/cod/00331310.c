@@ -1,7 +1,7 @@
 /* cygnus-2.96: srd_wait_hst, polls an IOP request until it completes, with an error state and a spin timeout. */
 #include "godhand/iopReq.h"
 #include "godhand/globals.h"
-extern void PushGlobalD8478History_331C78(int tag);
+extern void SRD_SetHistory(int tag);
 extern int func_00331E70(int handle, int mode, int *busy);
 extern void func_003312B8(void);
 extern void func_003B1F28(char *msg);
@@ -16,9 +16,9 @@ void srd_wait_hst(IopReq *req)
     for (;;) {
         if (busy != 1)
             return;
-        PushGlobalD8478History_331C78(0x1100);
+        SRD_SetHistory(0x1100);
         r = func_00331E70(req->handle, 1, &busy);
-        PushGlobalD8478History_331C78(0x1101);
+        SRD_SetHistory(0x1101);
         if (r < 0) {
             req->state = 9;
             req->err = r;

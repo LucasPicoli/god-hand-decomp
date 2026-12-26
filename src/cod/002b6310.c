@@ -3,7 +3,7 @@
 extern void (*D_003FC7AC)(int, int);
 extern int D_003FC7B0;
 extern void NoOp_33E6A8(int a0);
-extern void func_00329ED8(int a0);
+extern void adxt_Stop(int a0);
 extern int NoOp_33E6B0(void);
 extern int *GetD003EC7E0_3452B0(int a0);
 extern void Obj3290_Tramp_0033E6A8_9070(int a0);
@@ -26,7 +26,7 @@ void func_00335CE0(void) {}
 __attribute__((section(".text.ADXT_Stop")))
 void ADXT_Stop(int a0) {
     NoOp_33E6A8(a0);
-    func_00329ED8(a0);
+    adxt_Stop(a0);
     NoOp_33E6B0();
 }
 

@@ -52,7 +52,7 @@ extern void *func_003BB178(void *, unsigned int, unsigned int, const char *, uns
         if (--orep->ref == 0) {                          \
             size_t dn = orep->res + 16;                  \
             if (dn > 128) {                              \
-                UpdateGlobalPtrWithParam_3A7CC0(orep);   \
+                free(orep);   \
             } else {                                     \
                 size_t di;                               \
                 void **dfl;                              \
@@ -116,7 +116,7 @@ void func_0037F4F8(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;
@@ -212,12 +212,12 @@ void func_0037F4F8(char *self)
         return;
     }
 
-    sz = func_003B4628(fd, 0, 2);
-    func_003B4628(fd, 0, 0);
+    sz = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
     buf = func_0031C890(sz);
     *(void **)(s3 + 0x84) = buf;
     if (buf == 0) {
-        func_003B44B0(fd);
+        sceClose(fd);
         func_003A6A20(D_0045C220);
         *(char *)(s3 + 1) = 1;
         *(char *)(self + 2) = 11;
@@ -226,8 +226,8 @@ void func_0037F4F8(char *self)
         return;
     }
 
-    func_003B4868(fd, buf, sz);
-    func_003B44B0(fd);
+    sceRead(fd, buf, sz);
+    sceClose(fd);
     rc = func_00380AE8(self, s4, s3);
     if (rc != 0) {
         *(char *)(s3 + 1) = rc;

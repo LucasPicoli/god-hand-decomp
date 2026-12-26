@@ -3,7 +3,7 @@
 #include "godhand/globals.h"
 
 extern void NoOp_33E6A8(void);
-extern void func_0032A720(int a0, int a1, int a2);
+extern void adxt_SetOutPan(int a0, int a1, int a2);
 extern int NoOp_33E6B0(void);
 
 __attribute__((section(".text.func_0031EEC8")))
@@ -23,6 +23,6 @@ __attribute__((section(".text.func_0032A6D0")))
 void func_0032A6D0(int a0, int a1, int a2)
 {
     NoOp_33E6A8();
-    func_0032A720(a0, a1, a2);
+    adxt_SetOutPan(a0, a1, a2);
     NoOp_33E6B0();
 }

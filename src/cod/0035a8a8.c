@@ -13,7 +13,7 @@ int SFTIM_IsStagnant(void *h)
     int ret = sftim_IsAudioStagnant(h);
 
     if (ret != 0) {
-        func_0034DD70(h, SFTIM_ERR_STAGNANT);
+        SFLIB_SetErr(h, SFTIM_ERR_STAGNANT);
         return 1;
     }
     return ret;

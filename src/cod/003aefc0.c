@@ -32,8 +32,8 @@ typedef struct _Bigint {
 extern _Bigint *_Balloc(void *ptr, int k);
 extern void _Bfree(void *ptr, _Bigint *v);
 
-__attribute__((section(".text.func_003AEFC0")))
-_Bigint *func_003AEFC0(void *ptr, _Bigint *b, int k)
+__attribute__((section(".text._lshift")))
+_Bigint *_lshift(void *ptr, _Bigint *b, int k)
 {
     int i, k1, n, n1;
     _Bigint *b1;

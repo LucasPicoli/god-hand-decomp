@@ -15,14 +15,14 @@ extern DevTblEnt D_003D9DC0;            /* the open table; Tramp_003A52F0_00333A
 
 extern void *func_003A52F0(void *dst, int c, int n);
 extern void Tramp_003A52F0_00333AD8(void);
-extern void LogPrintf(char *fmt, ...);
+extern void ADXPS2_PrintfWarn(char *fmt, ...);
 extern int load_flist(char *name, char *work);
 extern void func_00332808(void *dev, char *msg);
 extern int analysis_flist(void *buf, char *work, int size, unsigned int num, int unit);
-extern int FileList_resolveAll(void *buf, int n);
+extern int search_fstate(void *buf, int n);
 
-__attribute__((section(".text.func_00333CE0")))
-unsigned int func_00333CE0(char *name, void *buf, unsigned int size, int unit)
+__attribute__((section(".text.dvCiLoadFcache")))
+unsigned int dvCiLoadFcache(char *name, void *buf, unsigned int size, int unit)
 {
     unsigned int per;
 
@@ -34,20 +34,21 @@ unsigned int func_00333CE0(char *name, void *buf, unsigned int size, int unit)
     if (name == 0)
         return 0;
     if (buf == 0) {
-        LogPrintf(D_004545E0, 0);
+        ADXPS2_PrintfWarn(D_004545E0, 0);
         return 0;
     }
     if (size == 0) {
-        LogPrintf(D_00454610, 0);
+        ADXPS2_PrintfWarn(D_00454610, 0);
         return 0;
     }
     func_003A52F0(buf, 0, size);
     if (load_flist(name, D_007563C0) == 0) {
-        LogPrintf(D_00454640, name);
+        ADXPS2_PrintfWarn(D_00454640, name);
         func_00332808(0, D_00454668);
         return 0;
     }
     per = unit + 9;
-    return (size / per) * 8
-         + FileList_resolveAll(buf, analysis_flist(buf, D_007563C0, WORK_SIZE, size / per, unit)) * (unit + 1);
+    return (size / per) * 8 +
+           search_fstate(buf, analysis_flist(buf, D_007563C0, WORK_SIZE, size / per, unit)) *
+               (unit + 1);
 }

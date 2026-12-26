@@ -125,7 +125,7 @@ void func_002BA4B0(void) {
 
 __attribute__((section(".text.func_002BE6C8")))
 int func_002BE6C8(int *a0) {
-    return func_00394F20(*a0);
+    return snDllUnload(*a0);
 }
 
 __attribute__((section(".text.func_002BE6E8")))

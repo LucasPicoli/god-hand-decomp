@@ -3,8 +3,8 @@
 #include "godhand/eh.h"
 #include "godhand/newlibMalloc.h"
 
-__attribute__((section(".text.func_003202A8")))
-void *func_003202A8(void *catch_type, void *throw_type, void *obj)
+__attribute__((section(".text.__throw_type_match")))
+void *__throw_type_match(void *catch_type, void *throw_type, void *obj)
 {
   if (func_003A5678((const char *)catch_type, (const char *)throw_type) == 0)
     return obj;

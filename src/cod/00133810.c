@@ -7,8 +7,8 @@ extern void SetField_0_4_8_31EEA8(void *a, void *b, void *c);
 extern int D_007859B8;
 extern void func_0031EEC8(void *a, void *b);
 
-__attribute__((section(".text.func_003A7AE8")))
-void func_003A7AE8(void *a0, void *a1, void *a2)
+__attribute__((section(".text.vsprintf")))
+void vsprintf(void *a0, void *a1, void *a2)
 {
     char buf[0x60];
     char *p;

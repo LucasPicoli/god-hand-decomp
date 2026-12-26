@@ -15,7 +15,7 @@ void sfmpv_ReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update)
         }
     }
     if (cond == 1) {
-        Sftim_setTimecode(hn, info, time, update);
+        sfmpv_DoReformTc(hn, info, time, update);
     }
 }
 

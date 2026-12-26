@@ -45,8 +45,8 @@ void PollUrpcOnce(void) {
 
 
 
-__attribute__((section(".text.LatchDmaModeAndQueueTransfers")))
-void LatchDmaModeAndQueueTransfers(void)
+__attribute__((section(".text.MWRSC_SaveRsc")))
+void MWRSC_SaveRsc(void)
 {
     int s0;
     int *s1;
@@ -76,8 +76,8 @@ void LatchDmaModeAndQueueTransfers(void)
 
 
 
-__attribute__((section(".text.OpenStreamHandle")))
-int OpenStreamHandle(int *a0) {
+__attribute__((section(".text.adxf_Stop")))
+int adxf_Stop(int *a0) {
     adxf_SetCmdHstry(5, 0, a0, -1, -1);
     if (a0 == 0) {
         func_0033F130(&D_00451800);

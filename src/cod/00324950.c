@@ -32,8 +32,8 @@ extern void func_00339458(const char *msg, const char *fn);
 extern void m2vhdec_AnalyUd(void *hn, char *start, int skipped);
 
 /* Reference-counted start of the stream manager: the first caller sets up the module and registers the handlers. */
-__attribute__((section(".text.StmMgr_start")))
-void StmMgr_start(void)
+__attribute__((section(".text.ADXT_Init")))
+void ADXT_Init(void)
 {
     int *count = &D_003C7400;
     int h;
@@ -53,7 +53,7 @@ void StmMgr_start(void)
         func_0033F3F0();
         Obj3260_Tramp_00337728_D288();
         LSC_Init();
-        func_0033BE80();
+        SVM_Init();
         Obj3260_NoOp_D2B8(Forward33F130_3248C0, 0);
         func_00335D18(Forward33F130_3248D8, 0);
         func_003A52F0(D_003C7420, 0, 0xC80);
@@ -72,8 +72,8 @@ void StmMgr_start(void)
 
 /* SJ ring buffer UngetChunk: take back the last chunk handed out from lane 0 (free) or lane 1 (data)
  * when it ends where that lane's position stands; a mismatch or any other lane reports -3. */
-__attribute__((section(".text.SjRbf_ungetChunk")))
-void SjRbf_ungetChunk(SjRbf *sj, int id, SjChunk *ck)
+__attribute__((section(".text.sjrbf_UngetChunk")))
+void sjrbf_UngetChunk(SjRbf *sj, int id, SjChunk *ck)
 {
     int size;
     int len;
@@ -129,8 +129,8 @@ void SjRbf_ungetChunk(SjRbf *sj, int id, SjChunk *ck)
 
 /* SJ ring buffer PutChunk: give back a chunk that lies inside the ring buffer to lane 1 (data) or
  * lane 0 (free), mirroring bytes across the wrap area; other lanes clear the chunk and report -3. */
-__attribute__((section(".text.SjRbf_putChunk")))
-void SjRbf_putChunk(SjRbf *sj, int id, SjChunk *ck)
+__attribute__((section(".text.sjrbf_PutChunk")))
+void sjrbf_PutChunk(SjRbf *sj, int id, SjChunk *ck)
 {
     int off;
     int end;
@@ -214,8 +214,8 @@ typedef struct MpvBits {
 } MpvBits;
 
 /* Searches the stream from `start` for the next start code and returns a pointer just past its prefix. */
-__attribute__((section(".text.MpvBits_searchStartCode")))
-char *MpvBits_searchStartCode(char *hn, char *start)
+__attribute__((section(".text.parseUdsc")))
+char *parseUdsc(char *hn, char *start)
 {
     MpvBits *d = (MpvBits *)(hn + 0x160);
     char *p;

@@ -19,8 +19,8 @@ extern int D_003C7418;
 
 
 
-__attribute__((section(".text.func_0032B340")))
-void func_0032B340(AdxPly *adxt, int mode)
+__attribute__((section(".text.adxt_Pause")))
+void adxt_Pause(AdxPly *adxt, int mode)
 {
     int x;
     int y;

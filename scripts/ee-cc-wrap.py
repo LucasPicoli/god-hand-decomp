@@ -274,7 +274,7 @@ def _compare_slot_is_full(lines, i) -> bool:
     mixes the two forms:
 
         func_0032A1B0 2  func_0032DD70 1  ADX_GetCoefficient 3  func_00343C18 1
-        func_0035B6F8 1  func_0035B8C0 4  CFT_MakeArgb8888Alp3110Tbl 4  CFT_MakeArgb8888Alp3211Tbl 4
+        SFTIM_IsExecTime 1  sftim_IsGrExecTime 4  CFT_MakeArgb8888Alp3110Tbl 4  CFT_MakeArgb8888Alp3211Tbl 4
 
     Census: `.scratch/decomp-velocity/findings/wave-2026-08-31/cmpfull_census.py`.
     """

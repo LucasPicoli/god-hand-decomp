@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/Obj3290Pool.h"
 
-extern void func_00330AD0(int a0);
+extern void cvFsClose(int a0);
 extern void func_0033F1A8(int a0, int a1);
 extern void func_00330BB0(int a0, int a1, int a2);
 extern void func_003280D8(int a0, int a1);
@@ -25,7 +25,7 @@ void func_003288E0(void *a0)
             int t = *(int *)(s0 + 0x8);
             if (t != 0) {
                 *(int *)(s0 + 0x8) = 0;
-                func_00330AD0(t);
+                cvFsClose(t);
             }
             Obj3290_Tramp_0033E678_9028();
             *(char *)(s0 + 0x46) = 0;
@@ -64,7 +64,7 @@ void func_003288E0(void *a0)
                     s1 = func_00330B48(*(int *)(s0 + 0x8));
                     s2 = s1 << 11;
                     if (*(int *)(s0 + 0x54) == 0) {
-                        s2 = func_00330D58(*(int *)(s0 + 0x50));
+                        s2 = cvFsGetFileSize(*(int *)(s0 + 0x50));
                     }
                     func_00330BB0(*(int *)(s0 + 0x8), 0, 0);
                     if (*(int *)(s0 + 0x10) == 0x7FFFF800) {
@@ -82,13 +82,13 @@ void func_003288E0(void *a0)
                     }
                     func_003280D8((int)s0, 0);
                     *(char *)(s0 + 0x45) = 0;
-                    if (func_00330CF0(*(int *)(s0 + 0x8)) == 3) {
+                    if (cvFsGetStat(*(int *)(s0 + 0x8)) == 3) {
                         int t2;
                         func_0033F1A8((int)&D_00451F00, *(int *)(s0 + 0x50));
                         t2 = *(int *)(s0 + 0x8);
                         if (t2 != 0) {
                             *(int *)(s0 + 0x8) = 0;
-                            func_00330AD0(t2);
+                            cvFsClose(t2);
                         }
                         *(char *)(s0 + 0x49) = 0;
                         *(char *)(s0 + 0x1) = 4;

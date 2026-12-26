@@ -24,8 +24,8 @@ typedef struct SjSlot {
     Sj *sj;
 } SjSlot;
 
-__attribute__((section(".text.func_0034BD98")))
-void func_0034BD98(char *p, int no)
+__attribute__((section(".text.sfbuf_DestroySjSub")))
+void sfbuf_DestroySjSub(char *p, int no)
 {
     SjBuf *e = (SjBuf *)(p + 0x1310);
     char *b = (char *)&e[no];

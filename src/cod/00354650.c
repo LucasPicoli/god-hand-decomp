@@ -11,7 +11,7 @@ typedef struct SfdDecView {
     int mpv;                /* 0x23A8 */
 } SfdDecView;
 
-extern int SfdDec_init(SfdDecView *sf, int *dec);
+extern int sfmpv_InitInf(SfdDecView *sf, int *dec);
 extern void func_003563B8(SfdDecView *sf);
 extern int MPV_Create(void);
 extern int MPV_SetErrFunc(int mpv, int (*cb)(int a0, int a1), SfdDecView *sf);
@@ -21,8 +21,8 @@ extern int ReturnK_003EE2BC_00358A38_358A38(void);
 extern void func_00350528(SfdDecView *sf, int a, int b, int c);
 extern int sfmpv_ErrFn(int a0, int a1);
 
-__attribute__((section(".text.func_00354650")))
-int func_00354650(SfdDecView *sf)
+__attribute__((section(".text.SFMPV_Create")))
+int SFMPV_Create(SfdDecView *sf)
 {
     int *dec = &sf->mpv;
     int r;
@@ -32,16 +32,16 @@ int func_00354650(SfdDecView *sf)
     if (r == 0)
         return r;
     sf->dec = dec;
-    r = SfdDec_init(sf, dec);
+    r = sfmpv_InitInf(sf, dec);
     if (r != 0)
         return r;
     func_003563B8(sf);
     mpv = MPV_Create();
     if (mpv == 0)
-        return func_0034DD70(0, 0xFF000F0A);
+        return SFLIB_SetErr(0, 0xFF000F0A);
     if (MPV_SetErrFunc(mpv, sfmpv_ErrFn, sf) != 0) {
         func_00354D68(mpv);
-        return func_0034DD70(0, 0xFF000F0B);
+        return SFLIB_SetErr(0, 0xFF000F0B);
     }
     MPV_SetCond(mpv, 1, GetArrayElemA0C_35A1C8(sf, 0));
     MPV_SetCond(mpv, 2, GetArrayElemA0C_35A1C8(sf, 1));

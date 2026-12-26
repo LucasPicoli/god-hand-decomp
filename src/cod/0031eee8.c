@@ -15,8 +15,8 @@ int matherr(void *a0) {
 
 int type_info___eq(void *a0, void *a1);
 
-__attribute__((section(".text.func_0031EEE8")))
-void *func_0031EEE8(void *a0, void *a1, void *a2, void *a3) {
+__attribute__((section(".text.dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3"))) void *
+dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3(void *a0, void *a1, void *a2, void *a3) {
     void *p = a3;
     if (!type_info___eq(a0, a1)) {
         p = 0;
@@ -68,8 +68,8 @@ int func_0032AAD8(short *a0) {
     return *(short *)((char *)a0 + 0x40);
 }
 
-__attribute__((section(".text.func_0032B0E8")))
-int func_0032B0E8(short *a0) {
+__attribute__((section(".text.adxt_GetErrCode")))
+int adxt_GetErrCode(short *a0) {
     if (a0 == 0) {
         func_0033F130(D_004524D0);
         return -1;

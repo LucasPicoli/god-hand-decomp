@@ -23,7 +23,7 @@ typedef struct StmReqRing {
     StmReq req[16];  /* 0x38 */
 } StmReqRing;
 
-extern void func_00335C30(void);
+extern void LSC_CallStatFunc(void);
 extern int func_00335638(StmReqRing *r, int a, int b, int c, int d);
 
 __attribute__((section(".text.lsc_StatEnd")))
@@ -42,7 +42,7 @@ void lsc_StatEnd(StmReqRing *r)
     }
     r->idx = (r->idx + 1) % 16;
     if (--r->count <= 0) {
-        func_00335C30();
+        LSC_CallStatFunc();
         r->done = 1;
     }
     if (r->mode == 1)

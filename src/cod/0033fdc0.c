@@ -3,13 +3,13 @@
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
 
-extern void func_003260C8(const char *fmt, ...);
+extern void ADXPS2_PrintfErr(const char *fmt, ...);
 extern void SJ_SplitChunk(SjChunk *in, int n, SjChunk *out, SjChunk *rest);
 extern void SyncDCache(void *start, void *end);
 extern int func_003B2148(IopXferDma *dma, int ch);
 
-__attribute__((section(".text.func_0033FDC0")))
-void func_0033FDC0(DtrObj *x)
+__attribute__((section(".text.DTR_ExecHndl")))
+void DTR_ExecHndl(DtrObj *x)
 {
     SjChunk b0;
     SjChunk t0;
@@ -30,7 +30,7 @@ void func_0033FDC0(DtrObj *x)
         x->total += x->srcCk.len;
         x->trnflg = 0;
         if (x->srcCk.len != 0) {
-            func_003260C8(D_00456A10);
+            ADXPS2_PrintfErr(D_00456A10);
             for (;;)
                 ;
         }
@@ -50,20 +50,20 @@ void func_0033FDC0(DtrObj *x)
     if (n <= 0)
         return;
     if (b0.len & 0x3F) {
-        func_003260C8(D_00456A30);
-        func_003260C8(D_00456A58, b0.data, b1.data, b0.len);
+        ADXPS2_PrintfErr(D_00456A30);
+        ADXPS2_PrintfErr(D_00456A58, b0.data, b1.data, b0.len);
         for (;;)
             ;
     }
     if ((int)b0.data & 0x3F) {
-        func_003260C8(D_00456A88);
-        func_003260C8(D_00456A58, b0.data, b1.data, b0.len);
+        ADXPS2_PrintfErr(D_00456A88);
+        ADXPS2_PrintfErr(D_00456A58, b0.data, b1.data, b0.len);
         for (;;)
             ;
     }
     if ((int)b1.data & 0x3F) {
-        func_003260C8(D_00456AB0);
-        func_003260C8(D_00456A58, b0.data, b1.data, b0.len);
+        ADXPS2_PrintfErr(D_00456AB0);
+        ADXPS2_PrintfErr(D_00456A58, b0.data, b1.data, b0.len);
         for (;;)
             ;
     }

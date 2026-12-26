@@ -22,7 +22,7 @@ __attribute__((section(".text.func_0038CC88")))
 void func_0038CC88(struct _IO_FILE *fp, int dummy) {
     struct _IO_marker *mark;
     if (fp->_IO_buf_base && !(fp->_flags & 1)) {
-        UpdateGlobalPtrWithParam_3A7CC0(fp->_IO_buf_base);
+        free(fp->_IO_buf_base);
         fp->_IO_buf_base = fp->_IO_buf_end = 0;
     }
 
@@ -30,7 +30,7 @@ void func_0038CC88(struct _IO_FILE *fp, int dummy) {
         mark->_sbuf = 0;
 
     if (fp->_IO_save_base) {
-        UpdateGlobalPtrWithParam_3A7CC0(fp->_IO_save_base);
+        free(fp->_IO_save_base);
         fp->_IO_save_base = 0;
     }
 

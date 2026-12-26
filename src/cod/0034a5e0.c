@@ -28,7 +28,7 @@ void sfadxt_ExcludeSilence(SfdPosView *o, char *p, int len, int *out)
 
     *out = 0;
     h = o->hdr;
-    if (Obj34D8_GetTri78_Times100(o) >= 0x6C) {
+    if (SFHDS_GetMuxVerNum(o) >= 0x6C) {
         h->cb = func_0034A400;
         return;
     }

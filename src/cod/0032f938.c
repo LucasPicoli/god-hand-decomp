@@ -8,7 +8,7 @@ extern void ADXPS2_ResumeIdleThrd(void);
 extern void func_00325FA8(void);
 extern void func_0033BFB8(void);
 extern void func_0033BFE8(void);
-extern void SetFlagAndForward_325EF8(void);
+extern void ADXPS2_SleepMainThrd(void);
 extern int func_00348210(int *a, int *b, int *c);
 extern int func_0033B810(int type, int arg0, int arg1, int arg2);
 extern void sfxzmv_InitHn(int);
@@ -65,7 +65,7 @@ void ADXM_WaitVsync(void)
     func_0033BFB8();
     ADXPS2_ResumeIdleThrd();
     func_00325FA8();
-    SetFlagAndForward_325EF8();
+    ADXPS2_SleepMainThrd();
     func_0033BFE8();
 }
 
@@ -120,8 +120,8 @@ void *sfmpv_GetHd(char *self)
     return 0;
 }
 
-__attribute__((section(".text.func_0032F938")))
-void func_0032F938(unsigned char *a0) {
+__attribute__((section(".text.aixsjd_create_dummy_header")))
+void aixsjd_create_dummy_header(unsigned char *a0) {
     func_003A52F0(a0, 0, 0x18B8);
     *(int *)(a0 + 0x210) = 1;
     *(int *)(a0 + 0x1894) = 1;

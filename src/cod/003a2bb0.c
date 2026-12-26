@@ -65,8 +65,8 @@ typedef union {
         (d) = sf_u.value;           \
     } while (0)
 
-__attribute__((section(".text.func_003A2BB0")))
-float func_003A2BB0(float x) {
+__attribute__((section(".text.__ieee754_logf")))
+float __ieee754_logf(float x) {
     float hfsq, f, s, z, R, w, t1, t2, dk;
     int k, ix, i, j;
 

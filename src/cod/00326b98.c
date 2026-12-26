@@ -20,8 +20,8 @@ struct ENT { char f0; char f1; short f2; int f4; char f8[8]; };
 
 
 
-__attribute__((section(".text.func_0033B0F0")))
-void func_0033B0F0(void *unused, int *out)
+__attribute__((section(".text.sjx_sndcbf")))
+void sjx_sndcbf(void *unused, int *out)
 {
     char buf[0x10];
     struct SJXE *e;
@@ -65,7 +65,7 @@ int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout)
 
     Forward33B568_33B658();
     for (i = 0; i < nin; i++) D_007561C0[i] = in[i];
-    func_003B3128(D_003D8D40, cmd + 0x400, 0, D_007561C0, nin * 4,
+    sceSifCallRpc(D_003D8D40, cmd + 0x400, 0, D_007561C0, nin * 4,
                   D_007562C0, nout * 4, 0, 0);
     for (i = 0; i < nout; i++) out[i] = D_007562C0[i];
     Forward33B5C8_33B670();

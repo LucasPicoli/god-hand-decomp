@@ -8,8 +8,8 @@ extern void func_00339458(const char *msg, const char *fn);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-__attribute__((section(".text.func_003398F8")))
-void func_003398F8(SjRbf *sj, int id, int nbyte, SjChunk *ck)
+__attribute__((section(".text.sjrbf_GetChunk")))
+void sjrbf_GetChunk(SjRbf *sj, int id, int nbyte, SjChunk *ck)
 {
     if (sj == 0) {
         func_00339458(D_00455AF0, D_00455A80);

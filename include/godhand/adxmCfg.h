@@ -5,8 +5,8 @@
  * to 2 of the caller's record go to fields a, b and d; the block holds a
  * word c that the init never writes. `a` is the lock priority; the init
  * sets the thread that called it to `prio`; the four server threads run at
- * `b` (func_003253C0), `d` (func_00325468), `e` (func_003254F0) and `g`
- * (func_00325578, and the SVM server step).
+ * `b` (adxm_SetupSafeThrd), `d` (func_00325468), `e` (func_003254F0) and `g`
+ * (adxm_SetupMwIdleThrd, and the SVM server step).
  *
  * Field names are ours; offsets are exact.
  */

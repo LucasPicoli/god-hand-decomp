@@ -4,7 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/Obj3290Pool.h"
 
-extern int func_00330CF0(int *fp);
+extern int cvFsGetStat(int *fp);
 extern int func_00330BB0(int *fp, int sct, int mode);
 extern int func_00330C18(int *fp, int nsct, Sint8 *buf);
 
@@ -22,7 +22,7 @@ void adxstmf_stat_exec(ADXStm *stm)
     int r;
 
     sj = stm->sj;
-    fstat = func_00330CF0(stm->fd);
+    fstat = cvFsGetStat(stm->fd);
     Obj3290_Tramp_0033E678_9028();
 
     if (stm->reading == 1) {
@@ -135,7 +135,7 @@ void adxstmf_stat_exec(ADXStm *stm)
         stm->ck.data = 0;
         stm->ck.len = 0;
         stm->reading = 0;
-        if (func_00330CF0(stm->fd) == 3) {
+        if (cvFsGetStat(stm->fd) == 3) {
             if (D_003D04C8 >= 0 && stm->retry >= D_003D04C8) {
                 stm->stat = ADXSTM_STAT_ERR;
             } else if (stm->retry <= 0x7FFFFFFE) {

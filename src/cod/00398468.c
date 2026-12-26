@@ -8,7 +8,7 @@ __attribute__((section(".text.scePadGetModVersion")))
 int scePadGetModVersion(void)
 {
     D_0077C300[0] = 0x12;
-    if (func_003B3128(D_0077C0C0, 1, 0, D_0077C300, 0x80, D_0077C300, 0x80, 0, 0) < 0) {
+    if (sceSifCallRpc(D_0077C0C0, 1, 0, D_0077C300, 0x80, D_0077C300, 0x80, 0, 0) < 0) {
         return 0;
     }
     return D_0077C300[3];
@@ -21,7 +21,7 @@ int sceSifAllocIopHeap(int size)
         return 0;
     }
     D_00781840 = size;
-    if (func_003B3128(D_007817C0, 1, 0, &D_00781840, 4, &D_00781800, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_007817C0, 1, 0, &D_00781840, 4, &D_00781800, 4, 0, 0) < 0) {
         return 0;
     }
     return D_00781800;

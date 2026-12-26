@@ -105,7 +105,7 @@ void malloc_extend_top(void *RARG, INTERNAL_SIZE_T nb)
             chunk_at_offset(old_top, old_top_size + SIZE_SZ)->size = SIZE_SZ | PREV_INUSE;
 
             if (old_top_size >= MINSIZE)
-                func_003ACA28(RARG, chunk2mem(old_top));
+                _free_r(RARG, chunk2mem(old_top));
         }
     }
 

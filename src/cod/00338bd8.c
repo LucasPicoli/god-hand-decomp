@@ -5,10 +5,10 @@ struct SJMEM { void *f0; int f4; void *f8; char padC[8]; int f14; int f18;
                void *f1C; void *f20; };
 extern struct SJMEM D_003E3AD0[0x20];
 extern void Forward340AE8_338A28(void);
-extern void func_00338EC8(struct SJMEM *e);
+extern void sjmem_Reset(struct SJMEM *e);
 
-__attribute__((section(".text.SJMEM_Create")))
-struct SJMEM *SJMEM_Create(int a, int b)
+__attribute__((section(".text.sjmem_Create")))
+struct SJMEM *sjmem_Create(int a, int b)
 {
     int i;
     struct SJMEM *e;
@@ -22,6 +22,6 @@ struct SJMEM *SJMEM_Create(int a, int b)
     e->f8 = D_004558F0;
     e->f1C = (void *)Forward340AE8_338A28;
     e->f20 = e;
-    func_00338EC8(e);
+    sjmem_Reset(e);
     return e;
 }

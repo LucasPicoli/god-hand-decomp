@@ -15,8 +15,8 @@ extern void func_003B1F28(char *fmt, ...);
 
 
 
-__attribute__((section(".text.func_0039A140")))
-int func_0039A140(char *a0)
+__attribute__((section(".text._getpic")))
+int _getpic(char *a0)
 {
     char *s1;
     char *s0;

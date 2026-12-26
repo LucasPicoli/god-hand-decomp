@@ -2,12 +2,12 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 
-extern void func_0033BDD8(void);
+extern void svm_reset_variable(void);
 
-__attribute__((section(".text.func_0033BE80")))
-void func_0033BE80(void)
+__attribute__((section(".text.SVM_Init")))
+void SVM_Init(void)
 {
     if (D_003E9944 == 0)
-        func_0033BDD8();
+        svm_reset_variable();
     D_003E9944++;
 }

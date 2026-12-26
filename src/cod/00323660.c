@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 
 extern void adxf_SetCmdHstry(int a, int b, void *c, void *d, int e);
-extern void func_00323AA0(void *a);
+extern void adxf_Close(void *a);
 extern void Forward33BC48_33BD18(void);
 extern void Forward33BC48_33BD30(void);
 extern void Forward33BC48_33BD48(void);
@@ -10,8 +10,8 @@ extern void Forward33BC48_33BD60(void);
 extern void Forward33BC48_33BD90(void);
 extern int MWSFD_GetUsePicUsr(void);
 extern void htci_get_finf(int a0, int *out);
-extern void func_00334D68(int a0, int *p);
-extern void PushGlobalD8478History_331C78(int);
+extern void htci_conv_fname(int a0, int *p);
+extern void SRD_SetHistory(int);
 extern void SRD_SceClose(int);
 extern int D_003DA250;
 
@@ -22,7 +22,7 @@ void *func_00323660(void *a0, void *a1) {
     p = adxf_CreateAdxFs();
     if (p != 0) {
         if (func_00323568(p, a0, a1) < 0) {
-            func_00323AA0(p);
+            adxf_Close(p);
             p = 0;
         }
     }
@@ -37,7 +37,7 @@ void *func_00323960(void *a0, void *a1) {
     s0 = adxf_CreateAdxFs();
     if (s0 != 0) {
         if (adxf_SetAfsFileInfo(s0, a0, a1) < 0) {
-            func_00323AA0(s0);
+            adxf_Close(s0);
             s0 = 0;
         }
     }
@@ -99,14 +99,14 @@ int sfbuf_CreateSj(int *d, int a1, int a2, int a3) {
     d[2] = a1;
     d[3] = diff;
     if (diff <= 0) {
-        return func_0034DD70(0, 0xFF00040C);
+        return SFLIB_SetErr(0, 0xFF00040C);
     }
     d[4] = a3;
     d[5] = 0;
     r = func_003395A0(a1, diff, a3);
     d[1] = r;
     if (r == 0) {
-        return func_0034DD70(0, 0xFF00040A);
+        return SFLIB_SetErr(0, 0xFF00040A);
     }
     return 0;
 }
@@ -119,14 +119,14 @@ int htCiIsExistFile(int a0) {
     if (a0 == 0) return 0;
     htci_get_finf(a0, local);
     if (local[1] == 0) {
-        func_00334D68(a0, &D_003DA250);
-        PushGlobalD8478History_331C78(0x4200);
+        htci_conv_fname(a0, &D_003DA250);
+        SRD_SetHistory(0x4200);
         r = SRD_SceOpen(&D_003DA250, 1);
-        PushGlobalD8478History_331C78(0x4201);
+        SRD_SetHistory(0x4201);
         if (r < 0) return 0;
-        PushGlobalD8478History_331C78(0x4300);
+        SRD_SetHistory(0x4300);
         SRD_SceClose(r);
-        PushGlobalD8478History_331C78(0x4301);
+        SRD_SetHistory(0x4301);
     }
         return 1;
 }

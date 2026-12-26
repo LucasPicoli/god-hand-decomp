@@ -1,9 +1,9 @@
 /* include/godhand/StageBuf.h - a 0x94-byte staging record over a caller-supplied buffer (src/cod/0035f*).
  *
  * The init routine aligns the buffer start up to 32 bytes and carves three
- * 0x400-byte windows behind the aligned start. func_0035F970 sets one up
+ * 0x400-byte windows behind the aligned start. SFX_Create sets one up
  * as an SFX handle and stores its Z and A handles at 0x24 and 0x30. Field
- * names are ours, taken from the init routine and func_0035F970; offsets
+ * names are ours, taken from the init routine and SFX_Create; offsets
  * are exact. A field nobody has named yet stays as unkNNN padding.
  */
 #ifndef GODHAND_STAGEBUF_H
@@ -48,7 +48,7 @@ int func_0035FB78(int size, int a1, int a2);
 /* Create the Z and the A handle. */
 void *func_0035FEF0(void);
 void *func_0036CAB0(void);
-/* Close a handle opened by func_0035F970. */
+/* Close a handle opened by SFX_Create. */
 void SFX_Destroy(int a0);
 
 #endif

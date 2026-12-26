@@ -10,8 +10,8 @@ extern int Obj35C0_IsIndexedSet_1F3C_C380(SftimHn *, int);
 extern void func_00329848(void);
 extern void func_00329870(AdxPly *ply);
 extern void func_00329898(AdxPly *ply);
-extern void func_00329ED8(AdxPly *ply);
-extern void Obj3260_TrampChain_D2D8(void *p);
+extern void adxt_Stop(AdxPly *ply);
+extern void ADXRNA_Destroy(void *p);
 extern void ADXSJD_Destroy(void *p);
 extern void ADXSTM_EntryEosFunc(int stm, int a, int b);
 extern void ADXSTM_Destroy(int stm);
@@ -41,8 +41,8 @@ extern void sfmpv_InitPicUsr(void *work);
 
 
 /* Say whether the player may start: every gate must pass, then the elapsed time must still be positive. */
-__attribute__((section(".text.sfply_CanStart")))
-int sfply_CanStart(SftimHn *hn)
+__attribute__((section(".text.sfply_IsBpaOn")))
+int sfply_IsBpaOn(SftimHn *hn)
 {
     int t[2];
     SfdErr *err = &hn->errInf;
@@ -89,8 +89,8 @@ int sfply_CanStart(SftimHn *hn)
 }
 
 /* Release everything the player handle owns, in order, and clear the handle. */
-__attribute__((section(".text.adxPly_destroy")))
-void adxPly_destroy(AdxPly *ply)
+__attribute__((section(".text.adxt_Destroy")))
+void adxt_Destroy(AdxPly *ply)
 {
     int i;
     int stm;
@@ -105,12 +105,12 @@ void adxPly_destroy(AdxPly *ply)
     func_00329870(ply);
     func_00329898(ply);
     if (ply->used == ADXPLY_USED) {
-        func_00329ED8(ply);
+        adxt_Stop(ply);
     }
     p = ply->rna;
     if (p != 0) {
         ply->rna = 0;
-        Obj3260_TrampChain_D2D8(p);
+        ADXRNA_Destroy(p);
     }
     p = ply->sjd;
     if (p != 0) {
@@ -165,13 +165,13 @@ void adxPly_destroy(AdxPly *ply)
 }
 
 /* Set up the decoder manager: check the configuration, copy it in, clear the counters and timing window, and give each of the 16 slots its id and entry. */
-__attribute__((section(".text.SfdDec_init")))
-int SfdDec_init(void *hn, SfdDecMgr *mgr)
+__attribute__((section(".text.sfmpv_InitInf")))
+int sfmpv_InitInf(void *hn, SfdDecMgr *mgr)
 {
     int i;
 
     if (sfmpv_CheckMpvPara() != 0) {
-        return func_0034DD70(0, 0xFF000F15);
+        return SFLIB_SetErr(0, 0xFF000F15);
     }
     mgr->cfgA = D_00766BA8;
     mgr->cfgB = D_00766BD0;

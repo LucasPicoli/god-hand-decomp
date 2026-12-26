@@ -6,7 +6,7 @@
 
 extern SjRbf D_003E3FB8[SJRBF_POOL_NUM];
 extern int Forward340AE8_339438(void);
-extern void func_003397C8(SjRbf *e);
+extern void sjrbf_Reset(SjRbf *e);
 
 __attribute__((section(".text.sjrbf_Create")))
 SjRbf *sjrbf_Create(int a, int b, int c)
@@ -25,7 +25,7 @@ SjRbf *sjrbf_Create(int a, int b, int c)
         e->uuid = D_00455A50;
         e->err = (void (*)(void *, int))Forward340AE8_339438;
         e->errObj = e;
-        func_003397C8(e);
+        sjrbf_Reset(e);
     }
     return e;
 }

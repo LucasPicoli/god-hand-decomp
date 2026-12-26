@@ -48,9 +48,9 @@ void func_00372C80(int *a0, int a1) {
     }
 }
 
-__attribute__((section(".text.func_003AB158")))
-int func_003AB158(void *a0, void *a1, void *a2) {
-    return func_003AB188(*(int *)((char *)a0 + 0x54), a0, a1, a2);
+__attribute__((section(".text.vfiprintf")))
+int vfiprintf(void *a0, void *a1, void *a2) {
+    return _vfiprintf_r(*(int *)((char *)a0 + 0x54), a0, a1, a2);
 }
 
 __attribute__((section(".text.func_003BA800")))

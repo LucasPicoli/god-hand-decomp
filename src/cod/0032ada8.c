@@ -9,8 +9,8 @@ extern void DTX_Init(void);
 
 
 
-__attribute__((section(".text.ADXT_GetNumSmplObuf")))
-int ADXT_GetNumSmplObuf(AdxPly *adxt, int ch)
+__attribute__((section(".text.adxt_GetNumSmplObuf")))
+int adxt_GetNumSmplObuf(AdxPly *adxt, int ch)
 {
     SjObj *sj;
     if (adxt == 0 || ch < 0) {
@@ -32,13 +32,13 @@ int ADXT_IsHeader(unsigned short *buf, int len, int *out)
     if (len < 2) return 0;
     v = buf[0];
     if ((unsigned short)((v >> 8) | (v << 8)) != 0x8000) return 0;
-    if (func_0033E8A0(buf, len, &a, &b, &c, &d, &e, &f, &g, &h) < 0) return 0;
+    if (ADX_DecodeInfo(buf, len, &a, &b, &c, &d, &e, &f, &g, &h) < 0) return 0;
     *out = a;
     return 1;
 }
 
-__attribute__((section(".text.func_0033B010")))
-void func_0033B010(void)
+__attribute__((section(".text.SJRMT_Finish")))
+void SJRMT_Finish(void)
 {
     if (--D_003E8DCC == 0) DTX_Finish();
 }

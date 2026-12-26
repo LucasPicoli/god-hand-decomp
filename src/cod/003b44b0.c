@@ -25,8 +25,8 @@ extern int WaitSema(int id);
 extern Iob D_007814C0[32];
 extern Pkt D_0077FFC0;
 
-__attribute__((section(".text.func_003B44B0")))
-int func_003B44B0(int fd)
+__attribute__((section(".text.sceClose")))
+int sceClose(int fd)
 {
     struct SemaParam sp;
     int result;

@@ -26,7 +26,7 @@ __attribute__((section(".text.SFD_SetSupplySj")))
 int SFD_SetSupplySj(int *a0, int a1)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
-        return func_0034DD70(0, 0xFF000139);
+        return SFLIB_SetErr(0, 0xFF000139);
     }
     return SFBUF_SetSupplySj(a0, a1);
 }
@@ -39,7 +39,7 @@ __attribute__((section(".text.SFD_EntrySeek")))
 int SFD_EntrySeek(int *a0, int a1)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
-        return func_0034DD70(0, 0xFF000151);
+        return SFLIB_SetErr(0, 0xFF000151);
     }
     a0[0xDAC] = a1;
     return 0;
@@ -53,7 +53,7 @@ __attribute__((section(".text.SFD_SetUsrIsSkipFn")))
 int SFD_SetUsrIsSkipFn(int *a0, int a1)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
-        return func_0034DD70(0, 0xFF000124);
+        return SFLIB_SetErr(0, 0xFF000124);
     }
     a0[0x352] = a1;
     return 0;
@@ -69,7 +69,7 @@ __attribute__((section(".text.SFD_SetUsrTimeFn")))
 int SFD_SetUsrTimeFn(int *a0, int a1)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0)
-        return func_0034DD70(0, 0xFF000123, 4);
+        return SFLIB_SetErr(0, 0xFF000123, 4);
     SFTIM_SetTimeFn(a0, a1);
     if (a1 != 0)
         SFSET_SetCond(a0, 0xF, 4);

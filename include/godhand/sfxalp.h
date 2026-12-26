@@ -1,7 +1,7 @@
 /* include/godhand/sfxalp.h - the SFX alpha-plane handle pool (sfxalp_*, cygnus code).
  *
  * One 0x128-byte work block at D_003F1EC8: a count of handles in use, the
- * number of handles (func_0036CA68 sets 8), then the handles themselves.
+ * number of handles (sfxalp_InitLibWork sets 8), then the handles themselves.
  * sfxalp_SearchFreeHn returns the first handle whose used word is 0.
  * Names are ours; unnamed fields stay as unkNN padding.
  */

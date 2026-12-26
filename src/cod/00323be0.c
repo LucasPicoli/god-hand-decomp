@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 
 extern void adxf_SetCmdHstry(int a, int b, void *c, void *d, int e);
-extern void OpenStreamHandle(void *a0);
+extern void adxf_Stop(void *a0);
 extern void func_0033F130(int a0);
 extern void ADXSTM_Stop(int a0);
 extern void Forward33B658_33E678(void);
@@ -16,15 +16,15 @@ extern void ADXSJD_Start(int a0);
 extern int D_003C7418;
 extern void ADXAMP_Start(int a0);
 
-__attribute__((section(".text.func_003242B0")))
-int func_003242B0(void *a0, int a1, int a2) {
+__attribute__((section(".text.adxf_Seek")))
+int adxf_Seek(void *a0, int a1, int a2) {
     adxf_SetCmdHstry(6, 0, a0, (void *)a1, a2);
     if (a0 == 0) {
         func_0033F130((int)D_004518B0);
         return -3;
     }
     if (*(signed char *)((char *)a0 + 1) == 2)
-        OpenStreamHandle(a0);
+        adxf_Stop(a0);
     if (a2 == 0) {
         *(int *)((char *)a0 + 0x14) = a1;
     } else if (a2 == 1) {

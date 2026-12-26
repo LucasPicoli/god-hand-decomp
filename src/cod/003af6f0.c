@@ -16,8 +16,8 @@ typedef union { double d; unsigned int i[2]; } U;
 extern double _b2d(_Bigint *a, int *e);
 extern double dpdiv(double a, double b);   /* __divdf3 */
 
-__attribute__((section(".text.func_003AF6F0")))
-double func_003AF6F0(_Bigint *a, _Bigint *b)
+__attribute__((section(".text._ratio")))
+double _ratio(_Bigint *a, _Bigint *b)
 {
     U da, db;
     int k, ka, kb;
@@ -58,15 +58,15 @@ do {                                                                          \
   } else func_003A52F0((charp), 0, mzsz);                                     \
 } while(0)
 
-__attribute__((section(".text.func_003AF7B8")))
-void *func_003AF7B8(void *r, unsigned int n, unsigned int elem_size)
+__attribute__((section(".text._calloc_r")))
+void *_calloc_r(void *r, unsigned int n, unsigned int elem_size)
 {
     char *p;
     INTERNAL_SIZE_T csz;
     INTERNAL_SIZE_T sz = n * elem_size;
     void *mem;
 
-    mem = func_003AC2F8(r, sz);
+    mem = _malloc_r(r, sz);
     if (mem == 0) {
         return 0;
     } else {

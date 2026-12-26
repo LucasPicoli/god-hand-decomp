@@ -9,7 +9,7 @@ extern void PS2RNA_ShutdownDolby(void);
 extern void PS2RNA_SetStmType(int a0);
 extern void PS2RNA_SetSpu2CoreNo(int a0);
 extern void PS2RNA_ResetSpu2CoreNo(int a0);
-extern void func_00337728(void);
+extern void PS2RNA_Init(void);
 extern void PS2RNA_Finish(void);
 extern void func_00337DE0(void);
 extern void PS2RNA_SetTransSw(int, int);  /* K&R: accepts any args */
@@ -19,7 +19,7 @@ extern int PS2RNA_GetNumData(int);
 extern int PS2RNA_GetNumRoom(int *a0);
 extern void PS2RNA_ExecServer(void);
 extern void PS2RNA_SetNumChan(void);
-extern void func_00338710(void);
+extern void PS2RNA_SetSfreq(void);
 extern void PS2RNA_SetOutVol(void);
 extern void PS2RNA_SetOutPan(int, int, int);
 extern void PS2RNA_SetOutBalance(int, int);
@@ -41,15 +41,15 @@ void func_00326020(int v) {
     Obj0000_Set_D_003DA394_335348(v);
     Obj0000_Set_D_003D9DD8_3331C0(v);
 }
-extern void func_003A7AE8(void *a0, void *a1, void *a2);
+extern void vsprintf(void *a0, void *a1, void *a2);
 extern void func_003B1F28();
 
-__attribute__((section(".text.func_003260C8")))
-void func_003260C8(void *a0, ...)
+__attribute__((section(".text.ADXPS2_PrintfErr")))
+void ADXPS2_PrintfErr(void *a0, ...)
 {
     char buf[0x80];
     if (D_003CF9E0 != 2) {
-        func_003A7AE8(buf, a0, (char *)__builtin_next_arg(a0) - 0x38);
+        vsprintf(buf, a0, (char *)__builtin_next_arg(a0) - 0x38);
         func_003B1F28(buf);
     }
 }
@@ -153,10 +153,10 @@ Sint32 ADXPS2_GetNumDataSjiop(ADXT adxt, Sint32 chno)
     psj = ps2rna->psj[chno];
     return (Uint32)SJRMT_GetNumData(psj->sjiop, 1) >> 1;
 }
-/* Obj3260_TrampChain_D2D8: call PS2RNA_SetPlaySw(a0,0) + PS2RNA_SetTransSw(a0,0) + tail-call   */
+/* ADXRNA_Destroy: call PS2RNA_SetPlaySw(a0,0) + PS2RNA_SetTransSw(a0,0) + tail-call   */
 /* PS2RNA_Destroy(a0). Saves a0 in $s0 across both calls.                        */
-__attribute__((section(".text.Obj3260_TrampChain_D2D8")))
-void Obj3260_TrampChain_D2D8(void *a0) {
+__attribute__((section(".text.ADXRNA_Destroy")))
+void ADXRNA_Destroy(void *a0) {
     PS2RNA_SetPlaySw(a0, 0);
     PS2RNA_SetTransSw(a0, 0);
     PS2RNA_Destroy(a0);
@@ -270,9 +270,9 @@ void Obj3260_Tramp_00337C00_D1F0(void) { PollUrpcOnce(); }
 __attribute__((section(".text.Obj3260_Tramp_00337C88_D208")))
 void Obj3260_Tramp_00337C88_D208(void) { PS2RNA_ShutdownDolby(); }
 
-/* Obj3260_Tramp_00337728_D288 → j func_00337728 */
+/* Obj3260_Tramp_00337728_D288 → j PS2RNA_Init */
 __attribute__((section(".text.Obj3260_Tramp_00337728_D288")))
-void Obj3260_Tramp_00337728_D288(void) { func_00337728(); }
+void Obj3260_Tramp_00337728_D288(void) { PS2RNA_Init(); }
 
 /* Obj3260_Tramp_00337D20_D2A0 → j PS2RNA_Finish */
 __attribute__((section(".text.Obj3260_Tramp_00337D20_D2A0")))
@@ -314,9 +314,9 @@ void Obj3260_Tramp_00338638_D390(void) { PS2RNA_ExecServer(); }
 __attribute__((section(".text.Obj3260_Tramp_003386E0_D3B0")))
 void Obj3260_Tramp_003386E0_D3B0(void) { PS2RNA_SetNumChan(); }
 
-/* Obj3260_Tramp_00338710_D3C8 → j func_00338710 */
+/* Obj3260_Tramp_00338710_D3C8 → j PS2RNA_SetSfreq */
 __attribute__((section(".text.Obj3260_Tramp_00338710_D3C8")))
-void Obj3260_Tramp_00338710_D3C8(void) { func_00338710(); }
+void Obj3260_Tramp_00338710_D3C8(void) { PS2RNA_SetSfreq(); }
 
 /* Obj3260_Tramp_00338788_D3E0 → j PS2RNA_SetOutVol */
 __attribute__((section(".text.Obj3260_Tramp_00338788_D3E0")))

@@ -44,8 +44,8 @@ typedef struct
 
 #define nan() ((fp_number_type *)D_00755BD0)
 
-extern void func_0031DFA8 (FLO_type *, fp_number_type *);   /* unpack_d */
-extern FLO_type func_0031DE78 (fp_number_type *);           /* pack_d */
+extern void __unpack_d (FLO_type *, fp_number_type *);   /* unpack_d */
+extern FLO_type __pack_d (fp_number_type *);           /* pack_d */
 
 static __inline__ fp_number_type *
 _fpmul_parts ( fp_number_type *  a,
@@ -169,10 +169,10 @@ dpmul (FLO_type arg_a, FLO_type arg_b)
   fp_number_type tmp;
   fp_number_type *res;
 
-  func_0031DFA8 (&arg_a, &a);
-  func_0031DFA8 (&arg_b, &b);
+  __unpack_d (&arg_a, &a);
+  __unpack_d (&arg_b, &b);
 
   res = _fpmul_parts (&a, &b, &tmp);
 
-  return func_0031DE78 (res);
+  return __pack_d (res);
 }

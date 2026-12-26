@@ -4,7 +4,7 @@
 #include "godhand/MpvHandle.h"
 
 extern long long func_003A9228(int a0, int *buf, int size);
-extern void LogPrintf(char *fmt, int val);
+extern void ADXPS2_PrintfWarn(char *fmt, int val);
 
 /* prev is the start code decoded before this one; it is not read here. */
 __attribute__((section(".text.mpvhdec_DecEscSj")))
@@ -33,8 +33,8 @@ int mpvhdec_DecEscSj(MpvHandle *hn, SjObj *sj, int prev) {
     return 0;
 }
 
-__attribute__((section(".text.func_00333B40")))
-int func_00333B40(int a0, int *a1, int *a2) {
+__attribute__((section(".text.dvci_get_adr_size")))
+int dvci_get_adr_size(int a0, int *a1, int *a2) {
     int buf[4];
     char *p;
 
@@ -46,9 +46,9 @@ int func_00333B40(int a0, int *a1, int *a2) {
 
     if (a2) *a2 = func_003A9228(buf[0], buf, 0x10);
 
-    LogPrintf(D_00454570, a0);
-    LogPrintf(D_00454588, *a1);
-    LogPrintf(D_00454598, *a2);
+    ADXPS2_PrintfWarn(D_00454570, a0);
+    ADXPS2_PrintfWarn(D_00454588, *a1);
+    ADXPS2_PrintfWarn(D_00454598, *a2);
 
     return 1;
 }

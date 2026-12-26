@@ -8,7 +8,7 @@ extern void func_00347E58(void *a0, int a1);
 extern int MWSFSVM_Error(char *a0);
 extern void ADXT_SetSvrFreq(int a0, int a1);
 extern void SFHDS_ProcessHdr(void *a0);
-extern void Obj34D8_CopyVec3_From98_To934(void *a0);
+extern void sfhds_SetMvInf(void *a0);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern void SFTIM_Pause(void);
 extern int sfpl2_TrPause(void *a0, void *a1);
@@ -56,7 +56,7 @@ void SFHDS_ReprocessHdr(SftimHn *hn) {
     if (r != 0) {
         sfhds_CopyFhd(hdr, r);
         SFHDS_ProcessHdr(hdr);
-        Obj34D8_CopyVec3_From98_To934(hn);
+        sfhds_SetMvInf(hn);
     }
 }
 
@@ -65,7 +65,7 @@ int mpegError(int a0, void *a1, int a2) {
     D_00766C70 = 1;
     memcpy(D_00766C78, a1, 8);
     memcpy((void *)(*(int *)((char *)a2 + 0x1FC0) + 0x11F8), a1, 8);
-    func_0034DD70((void *)a2, 0xFF000F40);
+    SFLIB_SetErr((void *)a2, 0xFF000F40);
     return 1;
 }
 
@@ -101,8 +101,8 @@ void SFPLY_AddSkipPic(SftimHn *hn, int n, int picType) {
     }
 }
 
-__attribute__((section(".text.func_0032EF00")))
-void func_0032EF00(char *a0) {
+__attribute__((section(".text.aixp_stop_track")))
+void aixp_stop_track(char *a0) {
     int i = 0;
     if (*(signed char *)(a0 + 3) > 0) {
         int *p = (int *)(a0 + 0xC);

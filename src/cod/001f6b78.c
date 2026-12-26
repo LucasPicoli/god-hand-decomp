@@ -5,8 +5,8 @@ extern unsigned int D_00747A80;
 extern char D_0076CF20[];
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
-__attribute__((section(".text.func_0031EC48")))
-void func_0031EC48(unsigned int *src, int *out) {
+__attribute__((section(".text.__unpack_f")))
+void __unpack_f(unsigned int *src, int *out) {
     unsigned int x;
     unsigned int m;
     unsigned int e;

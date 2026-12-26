@@ -16,8 +16,8 @@ extern int ADXSJD_GetDefPan(int sj, int ch);
 extern int Obj3270_GetVia4_0033CE98_77A0(int sj);
 extern void Obj3260_Tramp_003387C8_D3F8(int rna, int ch, int pan);
 
-__attribute__((section(".text.func_0032A720")))
-void func_0032A720(AdxPanHn *a, int ch, int pan)
+__attribute__((section(".text.adxt_SetOutPan")))
+void adxt_SetOutPan(AdxPanHn *a, int ch, int pan)
 {
     int base;
     int out;

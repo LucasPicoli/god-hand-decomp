@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
-__attribute__((section(".text.func_00393F80")))
-int func_00393F80(char *p) {
+__attribute__((section(".text.check_dll")))
+int check_dll(char *p) {
     if ((*(int *)p & 0xFFFFFF) != 0x524E53) return 1;
     if ((unsigned int)(*(unsigned char *)(p + 3) - 0x31) < 2)
         return (((*(int *)(p + 0x28) - 1) & (int)p) != 0) ? 4 : 0;

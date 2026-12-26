@@ -36,7 +36,7 @@ void func_0032FAD8(AixDmx *d)
     int r;
 
     sj->vt->getChunk(sj, 1, 0x1800, &ck);
-    r = func_0032F580((unsigned char *)ck.data, ck.len, &d->info);
+    r = aixsjd_parse_file_header((unsigned char *)ck.data, ck.len, &d->info);
     if (r == -1) {
         sj->vt->ungetChunk(sj, 1, &ck);
         return;
@@ -61,8 +61,8 @@ void func_0032FAD8(AixDmx *d)
     d->stat = 2;
 }
 
-__attribute__((section(".text.func_00330080")))
-void func_00330080(AixDmx *d)
+__attribute__((section(".text.aixsjd_decode_exec_adx")))
+void aixsjd_decode_exec_adx(AixDmx *d)
 {
     SjObj *sj = d->sj;
     SjObj **out = d->out;

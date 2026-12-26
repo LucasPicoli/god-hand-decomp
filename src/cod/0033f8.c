@@ -31,25 +31,25 @@ void Obj33F8_Init_D003EB858_F888(void) {
     func_003A52F0(D_003EB858, 0, 0x3C0);
 }
 
-/* ── Obj33F8_Thunk_0033E6B8_F988 — rearrange args and tail-call ADX_GetCoefficient ──────────── */
+/* ── ADXPD_SetCoef — rearrange args and tail-call ADX_GetCoefficient ──────────── */
 /* Asm: new_a0=a2, a1 stays, new_a2=a0+0x30, new_a3=a0+0x32                 */
-__attribute__((section(".text.Obj33F8_Thunk_0033E6B8_F988")))
-void Obj33F8_Thunk_0033E6B8_F988(char *a0, int a1, char *a2) {
+__attribute__((section(".text.ADXPD_SetCoef")))
+void ADXPD_SetCoef(char *a0, int a1, char *a2) {
     ADX_GetCoefficient(a2, a1, a0 + 0x30, a0 + 0x32);
 }
 
-/* ── Obj33F8_StorePair_28_2C_F9B0 — copy two u16-pairs from a1/a2 into a0 struct ────────── */
-__attribute__((section(".text.Obj33F8_StorePair_28_2C_F9B0")))
-void Obj33F8_StorePair_28_2C_F9B0(char *a0, unsigned short *a1, unsigned short *a2) {
+/* ── ADXPD_SetDly — copy two u16-pairs from a1/a2 into a0 struct ────────── */
+__attribute__((section(".text.ADXPD_SetDly")))
+void ADXPD_SetDly(char *a0, unsigned short *a1, unsigned short *a2) {
     *(unsigned short *)(a0 + 0x28) = a1[0];
     *(unsigned short *)(a0 + 0x2A) = a2[0];
     *(unsigned short *)(a0 + 0x2C) = a1[1];
     *(unsigned short *)(a0 + 0x2E) = a2[1];
 }
 
-/* ── Obj33F8_LoadPair_28_2C_F9D8 — extract two u16-pairs from a0 struct into a1/a2 ───── */
-__attribute__((section(".text.Obj33F8_LoadPair_28_2C_F9D8")))
-void Obj33F8_LoadPair_28_2C_F9D8(char *a0, unsigned short *a1, unsigned short *a2) {
+/* ── ADXPD_GetDly — extract two u16-pairs from a0 struct into a1/a2 ───── */
+__attribute__((section(".text.ADXPD_GetDly")))
+void ADXPD_GetDly(char *a0, unsigned short *a1, unsigned short *a2) {
     a1[0] = *(unsigned short *)(a0 + 0x28);
     a2[0] = *(unsigned short *)(a0 + 0x2A);
     a1[1] = *(unsigned short *)(a0 + 0x2C);
@@ -73,10 +73,10 @@ void Obj33F8_LoadU16Trio_34_FA10(char *a0, unsigned short *a1, unsigned short *a
     *a3 = *(unsigned short *)(a0 + 0x38);
 }
 
-/* ── Obj33F8_InitIfNonNull_FA30 — conditional memset-like init of a0 ─────────────────── */
+/* ── ADXPD_Destroy — conditional memset-like init of a0 ─────────────────── */
 /* First zeros offset 0, then calls func_003A52F0(a0, 0, 0x3C).              */
-__attribute__((section(".text.Obj33F8_InitIfNonNull_FA30")))
-void Obj33F8_InitIfNonNull_FA30(void *a0) {
+__attribute__((section(".text.ADXPD_Destroy")))
+void ADXPD_Destroy(void *a0) {
     if (a0) {
         *(int *)a0 = 0;
         func_003A52F0(a0, 0, 0x3C);
@@ -102,9 +102,9 @@ void ADXPD_Start(int *p) {
     }
 }
 
-/* ── Obj33F8_ResetLock_FB20 — zero lock + memset sub-struct ──────────────────────── */
-__attribute__((section(".text.Obj33F8_ResetLock_FB20")))
-void Obj33F8_ResetLock_FB20(char *a0) {
+/* ── ADXPD_Stop — zero lock + memset sub-struct ──────────────────────── */
+__attribute__((section(".text.ADXPD_Stop")))
+void ADXPD_Stop(char *a0) {
     *(int *)(a0 + 0xC) = 0;
     func_003A52F0(a0 + 0x28, 0, 8);
 }
@@ -157,8 +157,8 @@ void Obj33F8_Tramp_0033F130_FCB0(int a0) {
 extern int func_003A5BD8(void *a, void *b, int len);
 
 /* Returns the table entry whose first 0xC bytes equal `name`, or 0 for an empty name or no match. */
-__attribute__((section(".text.NameTable_find")))
-NameEntry *NameTable_find(char *name)
+__attribute__((section(".text.searchCfgInfo")))
+NameEntry *searchCfgInfo(char *name)
 {
     NameEntry *e;
     int i;
@@ -176,19 +176,19 @@ NameEntry *NameTable_find(char *name)
     return 0;
 }
 
-/* ── Call-chain: calls NameTable_find + global access ────────────────────── */
-extern NameEntry *NameTable_find(char *name);
+/* ── Call-chain: calls searchCfgInfo + global access ────────────────────── */
+extern NameEntry *searchCfgInfo(char *name);
 
 /* Looks up `name` in the entry table and stores its value in *out: 0 on success, -1 with no table, -3 when absent. */
-__attribute__((section(".text.NameTable_getValue")))
-int NameTable_getValue(char *name, int *out)
+__attribute__((section(".text.CRICFG_Read")))
+int CRICFG_Read(char *name, int *out)
 {
     NameEntry *e;
 
     if (D_007588FC == 0) {
         return -1;
     }
-    e = NameTable_find(name);
+    e = searchCfgInfo(name);
     if (e == 0) {
         return -3;
     }

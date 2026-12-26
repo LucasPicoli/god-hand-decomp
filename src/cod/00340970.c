@@ -1,5 +1,5 @@
-/* cygnus-2.96: func_00340970, stores the four distances of a (-127..127) pan pair from both ends of the
- * range; out-of-range or missing handles report an error. */
+/* cygnus-2.96: pl2enc_SetPos, stores the four distances of a (-127..127) pan pair from both ends of
+ * the range; out-of-range or missing handles report an error. */
 #include "godhand/globals.h"
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -9,8 +9,8 @@ typedef struct {
 } PanWork;
 extern void func_00340450(char *msg);
 
-__attribute__((section(".text.func_00340970")))
-void func_00340970(PanWork *w, int x, int y)
+__attribute__((section(".text.pl2enc_SetPos")))
+void pl2enc_SetPos(PanWork *w, int x, int y)
 {
     if (w == 0) {
         func_00340450(D_00456F90);

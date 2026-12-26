@@ -11,7 +11,7 @@ void ADXB_Destroy(Obj33C8 *self) {
     if (self) {
         Obj33F8 *rec = self->rec;
         self->rec = 0;
-        Obj33F8_InitIfNonNull_FA30(rec);
+        ADXPD_Destroy(rec);
         func_003A52F0(self, 0, OBJ33C8_SIZE);
         self->state = 0;
     }
@@ -130,16 +130,16 @@ short ADXB_GetDefPan(ADX_BASIC *self, int ch) {
 /* Reload the cached u16 values of the record behind the object. */
 __attribute__((section(".text.ADXB_TakeSnapshot")))
 void ADXB_TakeSnapshot(Obj33C8 *self) {
-    Obj33F8_LoadPair_28_2C_F9D8(self->rec, self->pairA, self->pairB);
+    ADXPD_GetDly(self->rec, self->pairA, self->pairB);
     Obj33F8_LoadU16Trio_34_FA10(self->rec, &self->trio[0], &self->trio[1], &self->trio[2]);
 }
-extern void Obj33F8_StorePair_28_2C_F9B0(AdxbDec *dec, unsigned short *a, unsigned short *b);
+extern void ADXPD_SetDly(AdxbDec *dec, unsigned short *a, unsigned short *b);
 extern void Obj33F8_StoreS16Trio_34_FA00(AdxbDec *dec, short x, short y, short z);
 
 /* Copy both loop point pairs, then the three loop start shorts, into the decoder. */
-__attribute__((section(".text.AdxbLoop_storeLoopInfo")))
-void AdxbLoop_storeLoopInfo(AdxbLoop *self)
+__attribute__((section(".text.ADXB_RestoreSnapshot")))
+void ADXB_RestoreSnapshot(AdxbLoop *self)
 {
-    Obj33F8_StorePair_28_2C_F9B0(self->dec, &self->loopA, &self->loopB);
+    ADXPD_SetDly(self->dec, &self->loopA, &self->loopB);
     Obj33F8_StoreS16Trio_34_FA00(self->dec, self->loopStartX, self->loopStartY, self->loopStartZ);
 }

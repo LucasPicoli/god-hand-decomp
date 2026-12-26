@@ -21,7 +21,7 @@ int sfbuf_SetSupplySjSub(char *p, SupInfo *q, int no)
     char *b = (char *)&e[no];
     char *d = b + 0x10;
     if (*(int *)b != 4) {
-        return func_0034DD70(p, 0xFF000409);
+        return SFLIB_SetErr(p, 0xFF000409);
     }
     sfbuf_SetSupSj(d, q, b, q->f4 != 0);
     return 0;

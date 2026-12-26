@@ -103,7 +103,7 @@ int func_00380B70(char *self, char *b)
     if (--orep->ref == 0) {
         size_t dn = orep->res + 16;
         if (dn > 128) {
-            UpdateGlobalPtrWithParam_3A7CC0(orep);
+            free(orep);
         } else {
             size_t di;
             void **dfl;

@@ -33,7 +33,7 @@ __attribute__((section(".text.SFD_GetTrHn")))
 int SFD_GetTrHn(void *h, int a, void *b)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(h) != 0) {
-        return func_0034DD70(0, 0xFF000117);
+        return SFLIB_SetErr(0, 0xFF000117);
     }
     SFSET_GetTrHn(h, a, b);
     return 0;

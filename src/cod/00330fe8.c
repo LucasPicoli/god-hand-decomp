@@ -3,7 +3,7 @@
 extern void srd_reset_obj(void);
 extern void MWSFSVM_Error(char *msg);
 extern int MWSFD_GetReqSvrBdrLib(void);
-extern int func_00349630(int *hn);
+extern int mwsfd_ExecSvrHndl(int *hn);
 
 /* cri_srd.c SRD_Create. cygnus-2.96 with -freorder-blocks dropped. */
 
@@ -86,10 +86,10 @@ static __inline__ int HandleId(volatile int *hn)
     return *hn;
 }
 
-/* With the server running, hands a live handle to func_00349630 unless one
+/* With the server running, hands a live handle to mwsfd_ExecSvrHndl unless one
  * of the two server owners already holds its id. Returns 0 otherwise. */
-__attribute__((section(".text.MWSFSVR_TakeFreeHn")))
-int MWSFSVR_TakeFreeHn(int *hn)
+__attribute__((section(".text.mwSfdExecSvrHndl")))
+int mwSfdExecSvrHndl(int *hn)
 {
     int on = D_003EC7DC;
     int id;
@@ -108,5 +108,5 @@ int MWSFSVR_TakeFreeHn(int *hn)
     if (MWSFD_GetReqSvrBdrLib() == id) {
         return 0;
     }
-    return func_00349630(hn);
+    return mwsfd_ExecSvrHndl(hn);
 }

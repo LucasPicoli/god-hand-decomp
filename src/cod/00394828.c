@@ -61,7 +61,7 @@ int relocate_dll(RegTbl *tbl, int base)
                 return 8;
             break;
         case 1:
-            ent->value = func_00393FD8(ent->name, ent->id);
+            ent->value = lookup_symbol(ent->name, ent->id);
             break;
         case 3:
             ent->value += base;

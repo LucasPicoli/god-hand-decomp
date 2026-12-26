@@ -31,7 +31,7 @@ extern char  D_003F9810[];        /* _sceCd_cd_ncmd */
 extern volatile int D_003F8668;          /* _sceCd_ncmd_semid */
 extern char  _sceCd_cd_read_intr[];
 
-extern int  func_00398D08(void);            /* sceCdNcmdDiskReady */
+extern int  sceCdNcmdDiskReady(void);
 extern int  _sceCd_ncmd_prechk(int cmd);
 extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
 extern void func_003B1F28();                /* scePrintf */
@@ -45,7 +45,7 @@ int sceCdRead(u_int lbn, u_int sectors, void *buf, struct rmode *mode)
     int size;
 
     if (!(D_003F8678 & 1)) {
-        if (func_00398D08() == 6)
+        if (sceCdNcmdDiskReady() == 6)
             return 0;
     }
     if (!_sceCd_ncmd_prechk(4))
@@ -85,7 +85,7 @@ int sceCdRead(u_int lbn, u_int sectors, void *buf, struct rmode *mode)
 
     D_003F86A0 = 1;
     D_003F8674 = 1;
-    if (func_003B3128(D_003F9810, 1, 1, p, 0x18, 0, 0,
+    if (sceSifCallRpc(D_003F9810, 1, 1, p, 0x18, 0, 0,
                       _sceCd_cd_read_intr + 8, D_003F9740) < 0) {
         D_003F86A0 = 0;
         D_003F8674 = 0;

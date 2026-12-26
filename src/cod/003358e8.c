@@ -6,8 +6,8 @@ extern void LSC_CallErrFunc();
 extern void func_00335950();
 extern void sfadxt_WtPause(void *, void *, int);
 
-__attribute__((section(".text.func_003358E8")))
-void func_003358E8(void *a0) {
+__attribute__((section(".text.LSC_Start")))
+void LSC_Start(void *a0) {
     void *s0;
     int v;
 

@@ -70,8 +70,8 @@ extern void LSC_CallErrFunc(char *msg);
 extern void Forward33B658_335CE8(Sint32 *crs);
 extern void Forward33B670_335D00(Sint32 *crs);
 
-__attribute__((section(".text.func_003353F8")))
-LSC_OBJ *func_003353F8(SJ_OBJ *sj)
+__attribute__((section(".text.LSC_Create")))
+LSC_OBJ *LSC_Create(SJ_OBJ *sj)
 {
     LSC_OBJ *lsc;
     Sint32 crs;

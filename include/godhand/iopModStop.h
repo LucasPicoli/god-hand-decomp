@@ -20,7 +20,7 @@ typedef struct IopModStop {
 
 extern int D_003F8528;
 extern char D_0045DC00[];
-extern int func_00394D00(RegTbl *m);
+extern int remove_relmod(RegTbl *m);
 extern void func_003951C0(void);
 extern int undefine_symbol(int name, unsigned short id);
 extern void snDllCacheFlush(void);

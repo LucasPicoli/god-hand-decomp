@@ -8,7 +8,7 @@ extern int _sceMpegNextBit(void *v, int n);	/* getBits */
 extern int _sceMpegPeepBit(void *v, int n);	/* peekBits */
 extern int func_003A0E20(void *v, int n);	/* _flushBuf */
 
-extern void func_003A0330(void *v);		/* _sequenceHeader */
+extern void _sequenceHeader(void *v);
 extern void _groupOfPicturesHeader(void *v);
 extern void _pictureHeader(void *v);
 extern void _sceMpegDispatchMpegCallback(int h, void *req);
@@ -46,7 +46,7 @@ int _sceMpegNextHeader(Mpeg *v)
 		code = _sceMpegNextBit(v, 32);
 		switch (code) {
 		case 0x1B3:
-			func_003A0330(v);
+			_sequenceHeader(v);
 			break;
 		case 0x1B8:
 			_groupOfPicturesHeader(v);

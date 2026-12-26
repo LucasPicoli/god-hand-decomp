@@ -23,8 +23,8 @@
 /* newlib libc/stdio/vfscanf.c __sccl: build the scanset table for a %[...] conversion
  * and return the format pointer past the closing bracket. */
 
-__attribute__((section(".text.func_003A79F8")))
-char *func_003A79F8(char *tab, const char *fmt) {
+__attribute__((section(".text.__sccl")))
+char *__sccl(char *tab, const char *fmt) {
     register int c, n, v;
 
     /* first `clear' the whole table */

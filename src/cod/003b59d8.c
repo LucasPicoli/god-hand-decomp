@@ -8,7 +8,7 @@ int sceSifFreeSysMemory(int addr)
         return 0;
     }
     D_00781840 = addr;
-    if (func_003B3128(D_007817C0, 2, 0, &D_00781840, 4, &D_00781800, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_007817C0, 2, 0, &D_00781840, 4, &D_00781800, 4, 0, 0) < 0) {
         return -1;
     }
     return D_00781800;

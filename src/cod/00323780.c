@@ -8,11 +8,11 @@ extern int func_00345848;
 extern void MWSFSVM_Error();
 extern int Cmp_a1_Eq_0x37B0(int *, int);
 extern char D_003DA5F8;
-extern void func_00323AA0(int a0);
+extern void adxf_Close(int a0);
 extern void sfbuf_SetSupSj(void *a0, void *a1, void *a2, int a3);
 extern void sfbuf_InitBufData(void *a0, int a1, int a2);
 extern int SFHDS_ProcessHdr();
-extern int Obj34D8_CopyVec3_From98_To934();
+extern int sfhds_SetMvInf();
 extern int MPS_SetErrFn();
 extern void func_0034FE78();
 
@@ -68,8 +68,8 @@ int mpvhdec_GetCodec(MpvHandle *hn, SjChunk *ck)
     return hn->codec;
 }
 
-__attribute__((section(".text.func_00345780")))
-int func_00345780(int a0)
+__attribute__((section(".text.mwPlySfdInit")))
+int mwPlySfdInit(int a0)
 {
     struct S2 sp;
 
@@ -81,10 +81,10 @@ int func_00345780(int a0)
         return -1;
     }
 
-    if (SfdSys_initWithWork(&sp) != 0) {
+    if (SFD_Init(&sp) != 0) {
         MWSFLIB_SetErrCode(-0x12D);
     } else {
-        if (func_0034DE20(0, &func_00345848, 0) != 0)
+        if (SFD_SetErrFn(0, &func_00345848, 0) != 0)
             MWSFLIB_SetErrCode(-0x12F);
     }
 }
@@ -123,10 +123,10 @@ void MWSTM_SetFileRange(int, int, int, int, int);
 int Forward3281C8_349B48(int);
 int MWSFLIB_SetErrCode();
 void MWSFSVM_Error();
-void func_00342FF8(void *);
+void MWSFCRE_SetSupplySj(void *);
 
-__attribute__((section(".text.func_00348FF0")))
-int func_00348FF0(void *a0)
+__attribute__((section(".text.mwsfsvr_StartStream")))
+int mwsfsvr_StartStream(void *a0)
 {
     void *s0;
     int r;
@@ -164,7 +164,7 @@ int func_00348FF0(void *a0)
         return -1;
     }
 
-    func_00342FF8(s0);
+    MWSFCRE_SetSupplySj(s0);
     return 1;
 }
 
@@ -172,10 +172,10 @@ void func_00349718(void *, int);
 void func_00349728(void *, int);
 void SFD_ExecOne(int);
 void mwSfdExecDecSvrHndl(void *);
-int Obj0000_Get_Field_44_LT_1_If_Field_48_In_1_4(int);
+int SFD_IsHnSvrWait(int);
 
-__attribute__((section(".text.func_00349630")))
-int func_00349630(void *a0)
+__attribute__((section(".text.mwsfd_ExecSvrHndl")))
+int mwsfd_ExecSvrHndl(void *a0)
 {
     void *s0;
     int s1;
@@ -204,7 +204,7 @@ int func_00349630(void *a0)
     }
 
     func_00349718(s0, 0);
-    return (unsigned int)(Obj0000_Get_Field_44_LT_1_If_Field_48_In_1_4(s2) ^ 1) > 0;
+    return (unsigned int)(SFD_IsHnSvrWait(s2) ^ 1) > 0;
 }
 
 __attribute__((section(".text.sfmpv_DiscardSec")))
@@ -221,8 +221,8 @@ void sfmpv_DiscardSec(void *a0, SjObj *sj) {
     sj->vt->ungetChunk(sj, 1, &ck);
 }
 
-__attribute__((section(".text.func_00323780")))
-int func_00323780(int a0, int a1, int a2, int a3) {
+__attribute__((section(".text.adxf_OpenRange")))
+int adxf_OpenRange(int a0, int a1, int a2, int a3) {
     int s4, s3, s1, s0, s2;
 
     s4 = a0;
@@ -236,7 +236,7 @@ int func_00323780(int a0, int a1, int a2, int a3) {
     if (s2 != 0) {
         int r = adxf_SetFileInfoRange(s2, s4, s3, s1, s0);
         if (r < 0) {
-            func_00323AA0(s2);
+            adxf_Close(s2);
             s2 = 0;
         }
     }
@@ -298,13 +298,13 @@ int sfhds_SetHdrRaw(SftimHn *hn, char *raw, int len) {
     MEM_Copy(hdr->raw, raw, sz);
     hdr->len = sz;
     SFHDS_ProcessHdr(hdr);
-    Obj34D8_CopyVec3_From98_To934(hn);
+    sfhds_SetMvInf(hn);
     sfhds_SetHdrSeek(hn);
     return 1;
 }
 
-__attribute__((section(".text.func_0034FD28")))
-int func_0034FD28(int a0) {
+__attribute__((section(".text.SFMPS_Create")))
+int SFMPS_Create(int a0) {
     void *s1;
     int *s2;
 
@@ -314,11 +314,11 @@ int func_0034FD28(int a0) {
 
     s1 = func_00368FE8();
     if (!s1) {
-        return func_0034DD70(0, 0xFF000D08);
+        return SFLIB_SetErr(0, 0xFF000D08);
     }
     if (MPS_SetErrFn(s1, func_0034FE78, a0)) {
         Tramp_MPS_Destroy_34FEE0(s1);
-        return func_0034DD70(0, 0xFF000D09);
+        return SFLIB_SetErr(0, 0xFF000D09);
     }
     *s2 = (int)s1;
     return 0;

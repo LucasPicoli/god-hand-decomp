@@ -2,7 +2,7 @@
 
 #include "godhand/cObjBase.h"
 
-extern unsigned int func_0031ED08(float f);
+extern unsigned int fptoui(float f);
 extern int moveMotion(cObjBase *self);
 extern void Quaternion_GetEulerXYZ(float *quat, cVec *euler);
 extern void func_001506F0(cVec *pos, cVec *v);
@@ -16,7 +16,7 @@ __attribute__((section(".text.cObjBase_runPhase1")))
 void cObjBase_runPhase1(cObjBase *self) {
     switch (self->step) {
     case 0:
-        setMotionInfo(self, self->motion, self->seqData, func_0031ED08(self->blendLeft),
+        setMotionInfo(self, self->motion, self->seqData, fptoui(self->blendLeft),
                       self->motionRate, self->motionFrame, self->motionFlags);
         self->step = self->step + 1;
     case 1:
@@ -42,7 +42,7 @@ __attribute__((section(".text.cObjBase_runPhase5")))
 void cObjBase_runPhase5(cObjBase *self) {
     switch (self->step) {
     case 0:
-        setMotionInfo(self, self->motion, self->seqData, func_0031ED08(self->blendLeft),
+        setMotionInfo(self, self->motion, self->seqData, fptoui(self->blendLeft),
                       self->motionRate, self->motionFrame, self->motionFlags);
         self->step = self->step + 1;
     case 1:

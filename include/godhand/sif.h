@@ -67,7 +67,7 @@ unsigned int isceSifSetDma(sceSifDmaData *dma, int count);
 unsigned int SifGetReg(unsigned int reg);
 void SifSetReg(unsigned int reg, unsigned int val);
 void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
-void func_003B21D0(void);               /* sceSifInitCmd */
+void sceSifInitCmd(void);
 int func_003B2058(int reg);             /* sceSifGetSreg */
 void sceSifAddCmdHandler(unsigned int fid, void *func, void *data);
 /* RPC command handlers, as sceSifAddCmdHandler calls them: the packet, then the handler's data. */

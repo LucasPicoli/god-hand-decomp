@@ -2,8 +2,8 @@
 #include "godhand/regTbl.h"
 extern int func_003A5678(int a0, int a1);
 
-__attribute__((section(".text.func_00393FD8")))
-int func_00393FD8(int name, unsigned short id) {
+__attribute__((section(".text.lookup_symbol")))
+int lookup_symbol(int name, unsigned short id) {
     RegTbl *node;
     RegEnt *elem;
     int cnt;

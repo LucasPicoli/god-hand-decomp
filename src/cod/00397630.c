@@ -43,7 +43,7 @@ int scePadInit(int mode)
             return 0;
         }
     }
-    i = func_003977C8(mode);
+    i = scePadInit2(mode);
     D_003F85C8 = 1;
     return i;
 }

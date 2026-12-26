@@ -42,8 +42,8 @@ typedef struct {
 	void *cb;				/* 0x868 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A0330")))
-void func_003A0330(Mpeg *v)
+__attribute__((section(".text._sequenceHeader")))
+void _sequenceHeader(Mpeg *v)
 {
 	MpegCb req;
 	unsigned int n;

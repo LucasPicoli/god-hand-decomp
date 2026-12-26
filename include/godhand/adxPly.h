@@ -41,7 +41,7 @@ typedef struct AdxPly {
     char unk4C[0x70 - 0x4C];
     char busy;                          /* 0x70 */
     char unk71;                         /* 0x71 */
-    signed char pause;                  /* 0x72 set by func_0032B340; holds the vsync clock */
+    signed char pause;                  /* 0x72 set by adxt_Pause; holds the vsync clock */
     char unk73;
     void *amp;                          /* 0x74 */
     SjObj *sjiB[ADXPLY_CH_MAX];         /* 0x78 second joint bank */
@@ -60,11 +60,11 @@ typedef struct AdxPly {
 typedef char AdxPly_size_check[sizeof(AdxPly) == ADXPLY_SIZE ? 1 : -1];
 
 /* The handle's time, from the sample clock: count and count units per second. */
-extern void func_0032A018(AdxPly *adxt, int *pos, int *rate);
+extern void adxt_GetTimeSfreq2(AdxPly *adxt, int *pos, int *rate);
 /* The same on the vsync clock, when that clock is in use. */
 extern void adxt_GetTime(AdxPly *adxt, int *ncount, int *tscale);
 /* Samples waiting in output channel ch. */
-extern int ADXT_GetNumSmplObuf(AdxPly *adxt, int ch);
+extern int adxt_GetNumSmplObuf(AdxPly *adxt, int ch);
 /* Count one resynchronisation of the vsync clock (D_003D1428). */
 extern int Obj0000_PostInc_D_003D1428_32A148(void);
 

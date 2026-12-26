@@ -38,7 +38,7 @@ int save_for_backup(struct _IO_FILE *fp) {
                           fp->_IO_read_base + least_mark,
                           needed_size);
         if (fp->_IO_save_base)
-            UpdateGlobalPtrWithParam_3A7CC0(fp->_IO_save_base);
+            free(fp->_IO_save_base);
         fp->_IO_save_base = new_buffer;
         fp->_IO_save_end = new_buffer + avail + needed_size;
     } else {

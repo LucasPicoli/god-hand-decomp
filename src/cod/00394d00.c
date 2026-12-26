@@ -1,7 +1,7 @@
 #include "godhand/regTbl.h"
 
-__attribute__((section(".text.func_00394D00")))
-int func_00394D00(int key)
+__attribute__((section(".text.remove_relmod")))
+int remove_relmod(int key)
 {
     unsigned int i;
 

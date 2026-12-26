@@ -36,8 +36,8 @@ void SFCON_UpdateConcatTime(char *base, int delta) {
     Thunk_func_0033B670(local);
 }
 
-__attribute__((section(".text.func_0032EF68")))
-void func_0032EF68(void *a0, int a1) {
+__attribute__((section(".text.aixp_pause_track")))
+void aixp_pause_track(void *a0, int a1) {
     int i;
     int *p;
     i = 0;
@@ -93,7 +93,7 @@ int SFH_AnlyFtrGopN(void *arg0, int arg1, int *arg2) {
 
 __attribute__((section(".text.LSC_CallErrFunc")))
 void LSC_CallErrFunc(void *fmt, ...) {
-    func_003A7AE8(D_003DA4D8, fmt, (char *)__builtin_next_arg(fmt) - 0x38);
+    vsprintf(D_003DA4D8, fmt, (char *)__builtin_next_arg(fmt) - 0x38);
     if (D_003DA4D0)
         D_003DA4D0(D_003DA4D4, D_003DA4D8);
 }
@@ -136,7 +136,7 @@ int SFD_SetTotTime(char *p, int x, int y) {
     char *q;
     r = Obj34D8_SetGlobalEE0B8_IfField48(p);
     if (r != 0) {
-        return func_0034DD70(0, 0xFF00015A);
+        return SFLIB_SetErr(0, 0xFF00015A);
     }
     q = *(char **)(p + 0x36B0);
     if (q == 0) {

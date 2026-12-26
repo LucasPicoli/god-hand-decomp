@@ -2,7 +2,7 @@
  *
  * One 0x38-byte record at D_003D8410: SRD_Create hands it out, SRD_ReqRdDvd
  * or SRD_ReqRdHst fills in a DVD or a host-file read, and CdSrd_finishRead
- * steps it with func_00331718 (DVD) or srd_exec_hst (host).
+ * steps it with srd_exec_dvd (DVD) or srd_exec_hst (host).
  *
  * Field names are ours; offsets are exact.
  */
@@ -36,9 +36,9 @@ typedef char IopReq_size_check[(sizeof(IopReq) == 0x38) ? 1 : -1];
 
 /* SRD counters and flags. The user thread (dvCi/htCi requests, SRD_WaitComplete)
  * and the file-system server (adxt_ExecFsSvr) both step the request: each takes
- * the SVM_TestAndSet lock D_003D844C first, and func_00331BF0 spins until the
+ * the SVM_TestAndSet lock D_003D844C first, and SRD_WaitForExecServer spins until the
  * other thread clears it, so these words change under the reader.
- * Plain, D_003D8464 gives 120 vs 122 words in func_00331718 and D_003D8468
+ * Plain, D_003D8464 gives 120 vs 122 words in srd_exec_dvd and D_003D8468
  * 3 differing words in srd_exec_hst. */
 extern volatile int D_003D8464;     /* 1 while func_003315D8 is inside the CD error poll */
 extern volatile int D_003D8468;     /* reads started */

@@ -23,9 +23,9 @@ extern mbinptr D_003FA9D0[];      /* __malloc_av_ */
 
 /* malloc and free, and the reentrant calls under them; each takes the lock on the reent. */
 void *func_003A7C70(unsigned int n);                /* malloc */
-void UpdateGlobalPtrWithParam_3A7CC0(void *p);      /* free */
-void *func_003AC2F8(void *RARG, size_t bytes);       /* _malloc_r */
-void func_003ACA28(void *RARG, void *mem);          /* _free_r */
+void free(void *p);
+void *_malloc_r(void *RARG, size_t bytes);
+void _free_r(void *RARG, void *mem);
 void __malloc_lock(void *r);
 void __malloc_unlock(void *r);
 

@@ -70,7 +70,7 @@ int sceSdRemote(int arg, ...)
         if (endfunc != 0) {
             oldgp = SetGp(D_003FA304);
         }
-        func_003B3128(D_0077C900, cmd | D_0077C8C0[1], mode,
+        sceSifCallRpc(D_0077C900, cmd | D_0077C8C0[1], mode,
                       (void *)D_0077C8C0[2], 0x40, D_0077C8C0, 0x40,
                       endfunc, (void *)D_0077C8C0[0]);
         if (endfunc != 0) {
@@ -81,7 +81,7 @@ int sceSdRemote(int arg, ...)
         if (endfunc != 0) {
             oldgp = SetGp(D_003FA304);
         }
-        func_003B3128(D_0077C900, 0x8140 | D_0077C8C0[1], mode,
+        sceSifCallRpc(D_0077C900, 0x8140 | D_0077C8C0[1], mode,
                       D_0077C8C0, 0x40, (void *)D_0077C8C0[2], 0x40,
                       endfunc, (void *)D_0077C8C0[2]);
         if (endfunc != 0) {
@@ -102,7 +102,7 @@ int sceSdRemote(int arg, ...)
         if (endfunc != 0) {
             oldgp = SetGp(D_003FA304);
         }
-        func_003B3128(D_0077C900, cmd, mode,
+        sceSifCallRpc(D_0077C900, cmd, mode,
                       (void *)D_0077C8C0[1], (D_0077C8C0[2] + 1) * 8,
                       rbuf, rsize, endfunc, D_0077C8C0);
         if (endfunc != 0) {
@@ -115,7 +115,7 @@ int sceSdRemote(int arg, ...)
         if (endfunc != 0) {
             oldgp = SetGp(D_003FA304);
         }
-        func_003B3128(D_0077C900, cmd, mode,
+        sceSifCallRpc(D_0077C900, cmd, mode,
                       (void *)D_0077C8C0[1], (int)D_0077C8C0[2],
                       D_0077C8C0, 0x10, endfunc, D_0077C8C0);
         if (endfunc != 0) {
@@ -126,7 +126,7 @@ int sceSdRemote(int arg, ...)
         if (endfunc != 0) {
             oldgp = SetGp(D_003FA304);
         }
-        func_003B3128(D_0077C900, cmd, mode,
+        sceSifCallRpc(D_0077C900, cmd, mode,
                       D_0077C8C0, 0x40, D_0077C8C0, 0x10,
                       endfunc, D_0077C8C0);
         if (endfunc != 0) {

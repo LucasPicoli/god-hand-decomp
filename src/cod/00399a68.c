@@ -10,7 +10,7 @@ extern int  D_003F866C;      /* _sceCd_scmd_semid */
 extern int  D_003F8640[];    /* D_003F8640[4] == SCE_CD_debug */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize,
+extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
                          void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
 extern void func_003B1F28(const char *fmt);   /* scePrintf */
@@ -24,7 +24,7 @@ int func_00399A68(void)
     if (!_sceCd_scmd_prechk(2))
         return -1;
     rd = D_003F9840;
-    if (func_003B3128(&D_003FA1C0, 12, 0, 0, 0, rd, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_003FA1C0, 12, 0, 0, 0, rd, 4, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return -1;
     }

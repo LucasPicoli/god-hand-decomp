@@ -6,8 +6,8 @@ extern char D_003EB308[];
 extern char D_003EB710[];
 extern char D_003EB810[];
 
-__attribute__((section(".text.func_0033F4C8")))
-void func_0033F4C8(void)
+__attribute__((section(".text.ADXF_Finish")))
+void ADXF_Finish(void)
 {
     if (--D_003EAEC0 == 0) {
         ADXF_CloseAll();

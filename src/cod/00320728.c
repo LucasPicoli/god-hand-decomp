@@ -4,8 +4,8 @@ typedef struct {
     int val;
 } AddrRange;
 
-__attribute__((section(".text.func_00320728")))
-int func_00320728(unsigned int addr, AddrRange *tbl)
+__attribute__((section(".text.old_find_exception_handler")))
+int old_find_exception_handler(unsigned int addr, AddrRange *tbl)
 {
     int best = -1;
     int i;

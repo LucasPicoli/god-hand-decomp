@@ -10,11 +10,11 @@ typedef struct {
 
 extern char D_00454458[];
 extern void func_00332808(CdStreamCtl *, char *);
-extern int func_00331570(void *);
+extern int SRD_Break(void *);
 extern void CdSrd_finishRead(void);
 extern void dvCiExecServer(void);
 extern int func_00333130(CdStreamCtl *);
-extern void func_003260C8(char *);
+extern void ADXPS2_PrintfErr(char *);
 
 __attribute__((section(".text.dvCiStopTr")))
 void dvCiStopTr(CdStreamCtl *o)
@@ -30,7 +30,7 @@ void dvCiStopTr(CdStreamCtl *o)
         return;
     }
     if (o->unk1C != 0) {
-        func_00331570(o->unk1C);
+        SRD_Break(o->unk1C);
     }
     for (;;) {
         CdSrd_finishRead();
@@ -41,7 +41,7 @@ void dvCiStopTr(CdStreamCtl *o)
         }
         n++;
         if (n > 0x9FFFF) {
-            func_003260C8(D_004544B8);
+            ADXPS2_PrintfErr(D_004544B8);
             break;
         }
     }

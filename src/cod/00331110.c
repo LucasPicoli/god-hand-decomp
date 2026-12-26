@@ -32,7 +32,7 @@ typedef struct srd_obj {
 
 extern int Forward33B568_33B688(void);
 extern int Forward33B5C8_33B6B8(void);
-extern void PushGlobalD8478History_331C78(int code);
+extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
 
 __attribute__((section(".text.SRD_ReqRdDvd")))
@@ -42,9 +42,9 @@ Bool SRD_ReqRdDvd(SRD srd, Uint32 lsn, Uint32 nsct, void *buf, sceCdRMode *mode)
     int busy;
 
     ret = 0;
-    PushGlobalD8478History_331C78(0x1200);
+    SRD_SetHistory(0x1200);
     busy = sceCdSync(1);
-    PushGlobalD8478History_331C78(0x1201);
+    SRD_SetHistory(0x1201);
     if (busy == 1) {
         return 0;
     }

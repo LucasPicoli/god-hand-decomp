@@ -24,7 +24,7 @@ retry:
             return -1;
         if (cd->f[9] != 0) {
             D_003FAEF8 = 0;
-            if (func_003B3128(cd, 0xFF, 0, 0, 0, D_00781980, 4, 0, 0) < 0)
+            if (sceSifCallRpc(cd, 0xFF, 0, 0, 0, D_00781980, 4, 0, 0) < 0)
                 return 0xFFFEFFFF;
             *(T4 *)D_00781BA8 = *(T4 *)D_00781980;
             return 0;

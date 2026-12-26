@@ -29,7 +29,7 @@ typedef struct MemFileReader {
     int size;                           /* 0x34 */
 } MemFileReader;                        /* 0x38 */
 
-extern int func_00336510(MemFileReader *h);
+extern int mfCiGetFileSize(MemFileReader *h);
 extern int func_00336AC0(MemFileReader *h);
 
 #endif

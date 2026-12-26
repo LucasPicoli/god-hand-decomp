@@ -3,7 +3,7 @@
 #include "godhand/globals.h"
 
 extern void func_003B1F28(const char *fmt, ...);
-extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize, void *rbuf, int rsize,
+extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize, void *rbuf, int rsize,
                          void *efunc, void *epara);
 extern void *func_003A52F0(void *dst, int c, int n);
 
@@ -44,7 +44,7 @@ int scePadPortOpen(int port, int slot, void *data)
     D_0077C300.slot = slot;
     /* (int): the RPC buffer holds the area's address as a word. */
     D_0077C300.b = (int)data;
-    if (func_003B3128(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
+    if (sceSifCallRpc(D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
         return 0;
     cmd = &D_0077C200[port][slot];
     D_0077C110[port][slot].open = 1;

@@ -15,7 +15,7 @@ extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
-extern long long func_00334310(void);
+extern long long htCiGetFileSize64(void);
 extern void ADXT_Stop(int a);
 extern void viBufStopDMA(int a);
 extern void (*D_003D1418)(void);
@@ -60,8 +60,8 @@ long long htci_filesize_upper(void) {
     return Forward334310_334B20() >> 32;
 }
 
-__attribute__((section(".text.func_00336510")))
-int func_00336510(int a0) {
+__attribute__((section(".text.mfCiGetFileSize")))
+int mfCiGetFileSize(int a0) {
     int x;
     MemFile_readMapHeader(a0, &x);
     return x;
@@ -126,18 +126,18 @@ int func_00360D50(void) {
     return *GetD003EEA90_360D18();
 }
 
-__attribute__((section(".text.func_0031F4E0")))
-int func_0031F4E0(int *a0, int *a1) {
+__attribute__((section(".text.before__C9type_infoRC9type_info")))
+int before__C9type_infoRC9type_info(int *a0, int *a1) {
     return (unsigned int)func_003A5678(*a0, *a1) >> 31;
 }
 
-__attribute__((section(".text.func_003342E8")))
-int func_003342E8(void) {
-    return func_00334310();
+__attribute__((section(".text.htCiGetFileSize")))
+int htCiGetFileSize(void) {
+    return htCiGetFileSize64();
 }
 
-__attribute__((section(".text.func_00347DF8")))
-int func_00347DF8(void) {
+__attribute__((section(".text.MWSFLSC_IsFsStatErr")))
+int MWSFLSC_IsFsStatErr(void) {
     return func_00335AA0() == 3;
 }
 
@@ -187,13 +187,13 @@ void func_00336CE0(void)
         D_003D1424();
 }
 
-__attribute__((section(".text.func_0033DD50")))
-int func_0033DD50(int a0) {
+__attribute__((section(".text.ADXB_CheckSpsd")))
+int ADXB_CheckSpsd(int a0) {
     return func_003A50B4(a0, &D_00456900, 4) == 0;
 }
 
-__attribute__((section(".text.func_00346450")))
-void func_00346450(void) {
+__attribute__((section(".text.mwsfrsc_InitVal")))
+void mwsfrsc_InitVal(void) {
     D_003EE078 = 1;
     D_003EE07C = 0;
     D_003EE080 = 0;
@@ -335,8 +335,8 @@ void ADXB_ExecOneAc3(int *a0) {
     }
 }
 
-__attribute__((section(".text.func_00347E20")))
-void func_00347E20(int *a0) {
+__attribute__((section(".text.MWSFLSC_SetFlowLimit")))
+void MWSFLSC_SetFlowLimit(int *a0) {
     int v0 = a0[0x12];
     if (v0) {
         func_00335B88(v0);

@@ -33,15 +33,15 @@ extern char D_003DA250[];
 extern void func_00334008(void *dev, char *msg);
 extern HostFileHn *htci_alloc(void);
 extern void htci_get_finf(void *dev, HostFileInfo *info);
-extern void func_00334D68(void *dev, char *name);
-extern void LogPrintf(char *fmt, ...);
-extern long func_00334310(void *dev);
-extern void PushGlobalD8478History_331C78(int tag);
+extern void htci_conv_fname(void *dev, char *name);
+extern void ADXPS2_PrintfWarn(char *fmt, ...);
+extern long htCiGetFileSize64(void *dev);
+extern void SRD_SetHistory(int tag);
 extern int SRD_SceOpen(char *name, int mode);
 extern void Forward3A52F0_334500(HostFileHn *f);
 
-__attribute__((section(".text.func_00334520")))
-HostFileHn *func_00334520(void *dev, void *arg, int mode)
+__attribute__((section(".text.htCiOpen")))
+HostFileHn *htCiOpen(void *dev, void *arg, int mode)
 {
     HostFileHn *f;
     HostFileStat info;
@@ -62,14 +62,14 @@ HostFileHn *func_00334520(void *dev, void *arg, int mode)
     }
     htci_get_finf(dev, &info.f);
     if (info.f.size == 0) {
-        func_00334D68(dev, D_003DA250);
-        LogPrintf(D_004548F8, dev);
-        f->size = func_00334310(dev);
+        htci_conv_fname(dev, D_003DA250);
+        ADXPS2_PrintfWarn(D_004548F8, dev);
+        f->size = htCiGetFileSize64(dev);
         if (f->size == 0)
             return 0;
-        PushGlobalD8478History_331C78(0x4900);
+        SRD_SetHistory(0x4900);
         f->fd = SRD_SceOpen(D_003DA250, D_003DA390);
-        PushGlobalD8478History_331C78(0x4901);
+        SRD_SetHistory(0x4901);
         if (f->fd < 0) {
             func_00334008(0, D_00454920);
             Forward3A52F0_334500(f);

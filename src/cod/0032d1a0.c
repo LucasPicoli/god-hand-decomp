@@ -1,13 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 
-extern void StmMgr_start(void);
-extern void func_0032F230(void);
+extern void ADXT_Init(void);
+extern void AIXSJD_Init(void);
 extern void func_003A52F0(void *dst, int val, int len);
 extern void func_0032D170(void);
 extern void func_0032D198(void);
 extern char D_003D1488[];
-extern float func_003A1DF0(float x);
+extern float logf(float x);
 extern void func_0032B488(void *target, int whole, int rest);
 extern int D_003D8454;
 extern void Forward33B568_33B6A0(void);
@@ -15,13 +15,13 @@ extern void Forward33B5C8_33B6D0(void);
 extern void check_cd_status(void);
 
 /* Reference-counted start: the first caller resets the module state and registers two handlers, every caller bumps the count. */
-__attribute__((section(".text.ModuleStart_refCounted")))
-void ModuleStart_refCounted(void)
+__attribute__((section(".text.AIXP_Init")))
+void AIXP_Init(void)
 {
     (void)D_003D1470;
     if (D_003D1474 == 0) {
-        StmMgr_start();
-        func_0032F230();
+        ADXT_Init();
+        AIXSJD_Init();
         func_003A52F0(D_003D1488, 0, 0x9E0);
         func_0033BA10(2, 0, (void *)func_0032D170, 0, D_00452980);
         D_003D1478 = func_0033B810(5, (void *)func_0032D198, 0, D_00452990);
@@ -39,8 +39,8 @@ typedef struct TargetOwner {
 } TargetOwner;
 
 /* Converts a value `n` on a log scale to a whole part and a remainder in hundredths and passes both to the target; 1000 is the neutral point. */
-__attribute__((section(".text.TargetOwner_setLogScaleValue")))
-void TargetOwner_setLogScaleValue(TargetOwner *owner, int n)
+__attribute__((section(".text.SFADXT_SetSpeed")))
+void SFADXT_SetSpeed(TargetOwner *owner, int n)
 {
     void *target = owner->ref->target;
     int whole;
@@ -55,7 +55,7 @@ void TargetOwner_setLogScaleValue(TargetOwner *owner, int n)
         whole = 0;
         rest = 0;
     } else {
-        v = (func_003A1DF0((float)n) - 6.9077549f) * 1731.23401f;
+        v = (logf((float)n) - 6.9077549f) * 1731.23401f;
         fine = (int)v;
         whole = (int)(v * 0.01f);
         rest = fine - whole * 100;
@@ -78,7 +78,7 @@ extern SRD_OBJ D_003D8410;
 
 
 
-extern void func_00331718(SRD_OBJ *srd);
+extern void srd_exec_dvd(SRD_OBJ *srd);
 extern void srd_exec_hst(SRD_OBJ *srd);
 
 
@@ -95,7 +95,7 @@ void CdSrd_finishRead(void)
         if (D_003D8450 == 1) {
             Forward33B568_33B6A0();
         }
-        func_00331718(srd);
+        srd_exec_dvd(srd);
         if (D_003D8450 == 1) {
             Forward33B5C8_33B6D0();
         }

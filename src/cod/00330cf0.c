@@ -7,7 +7,7 @@ extern int DTX_CallUrpc(int a0, int a1, int a2, void *a3, int t0);
 extern int (*D_007588B8)(void);
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
-extern void Tramp_003302B0_003302E0(void *a0);
+extern void cvFsError(void *a0);
 extern char D_00453430;
 extern char D_00453450;
 extern void func_00331D40(void);
@@ -44,11 +44,11 @@ int SVM_TestAndSet(int *a0) {
     return r;
 }
 
-__attribute__((section(".text.func_00330CF0")))
-int func_00330CF0(int *a0) {
+__attribute__((section(".text.cvFsGetStat")))
+int cvFsGetStat(int *a0) {
     int s0 = 3;
     if (a0 == 0) {
-        Tramp_003302B0_003302E0(&D_00453430);
+        cvFsError(&D_00453430);
         return 3;
     }
     {
@@ -56,7 +56,7 @@ int func_00330CF0(int *a0) {
         if (fp != 0) {
             s0 = fp(*(int *)((char *)a0 + 4));
         } else {
-            Tramp_003302B0_003302E0(&D_00453450);
+            cvFsError(&D_00453450);
         }
     }
     return s0;

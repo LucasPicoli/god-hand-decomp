@@ -178,8 +178,8 @@ typedef struct _Bigint {
 extern _Bigint *_Balloc(void *ptr, int k);
 extern void _Bfree(void *ptr, _Bigint *v);
 
-__attribute__((section(".text.func_003AE8F8")))
-_Bigint *func_003AE8F8(void *ptr, _Bigint *b, int m, int a)
+__attribute__((section(".text._multadd")))
+_Bigint *_multadd(void *ptr, _Bigint *b, int m, int a)
 {
     int i, wds;
     unsigned int *x, y;

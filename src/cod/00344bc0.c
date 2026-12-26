@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
-__attribute__((section(".text.Forward36C920_344BC0")))
-int Forward36C920_344BC0(int a0, int a1, int a2) {
+__attribute__((section(".text.mwsffrm_CalcFrmCnt")))
+int mwsffrm_CalcFrmCnt(int a0, int a1, int a2) {
     return UTY_MulDiv(a0, a1, a2 * 1000);
 }
 

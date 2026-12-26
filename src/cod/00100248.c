@@ -3,13 +3,13 @@
 #include "godhand/sceMpeg.h"
 
 extern void Exit(int);
-extern void func_00320280(void);
+extern void __terminate(void);
 extern void func_003B1F28(char *fmt, ...);
 extern void _sceMpegFlushBuf(char *a0, unsigned int a1);
 extern void func_003A0E20(char *a0, unsigned int a1);
 extern void func_003B7C18(void);
 extern void SetT2(unsigned int a0, void *a1);
-extern void func_003224D0(void *a0, void *a1);
+extern void __register_frame_info_table(void *a0, void *a1);
 
 __attribute__((section(".text._exit")))
 void _exit(int a0) {
@@ -17,7 +17,7 @@ void _exit(int a0) {
 }
 
 __attribute__((section(".text.func_0031DE70")))
-void func_0031DE70(void) { func_00320280(); }
+void func_0031DE70(void) { __terminate(); }
 
 __attribute__((section(".text.func_0039C218")))
 void func_0039C218(void *a0) { func_003B1F28(D_0045E630, a0); }
@@ -56,4 +56,4 @@ __attribute__((section(".text.SetT2_B0001020_3B6A20")))
 void SetT2_B0001020_3B6A20(void *a0) { SetT2(0xB0001020, a0); }
 
 __attribute__((section(".text.func_003BAFB8")))
-void func_003BAFB8(void) { func_003224D0(&D_003FC9B4, D_007854B0); }
+void func_003BAFB8(void) { __register_frame_info_table(&D_003FC9B4, D_007854B0); }

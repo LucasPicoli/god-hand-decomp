@@ -1,4 +1,5 @@
-/* cygnus-2.96: func_0032A900, clamp the pan to -15..15 into +0x46 and forward it to the voice at +0xC
+/* cygnus-2.96: adxt_SetOutBalance, clamp the pan to -15..15 into +0x46 and forward it to the voice
+ * at +0xC
  * (-0x80 while D_003C7410 mutes). */
 #include "godhand/globals.h"
 typedef struct {
@@ -11,8 +12,8 @@ typedef struct {
 extern void func_0033F130(int msg);
 extern void Obj3260_Tramp_00338818_D410(int voice, int pan);
 
-__attribute__((section(".text.func_0032A900")))
-void func_0032A900(PanCtl *s, int pan)
+__attribute__((section(".text.adxt_SetOutBalance")))
+void adxt_SetOutBalance(PanCtl *s, int pan)
 {
     if (s == 0) {
         func_0033F130((int)D_00452258);

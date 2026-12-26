@@ -15,8 +15,8 @@ extern int D_003C7418;
 
 
 
-__attribute__((section(".text.func_0032B530")))
-int func_0032B530(AdxPly *adxt)
+__attribute__((section(".text.adxt_DiscardSmpl")))
+int adxt_DiscardSmpl(AdxPly *adxt)
 {
     int x;
     int y;

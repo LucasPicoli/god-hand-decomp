@@ -6,7 +6,7 @@
 __attribute__((section(".text.MWSFSVM_Init")))
 void MWSFSVM_Init(void)
 {
-    func_0033BE80();
+    SVM_Init();
     D_00760D80 = 0;
     D_00760D84 = 0;
     D_00760D88 = 0;

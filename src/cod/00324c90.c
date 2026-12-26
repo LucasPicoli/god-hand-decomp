@@ -5,8 +5,8 @@
 #include "godhand/eeKernel.h"
 
 /* The SVM lock callback; arg is unused. */
-__attribute__((section(".text.func_00324C90")))
-void func_00324C90(int arg)
+__attribute__((section(".text.adxm_lock")))
+void adxm_lock(int arg)
 {
     if (D_003C80E0 == 0) {
         int thid = GetThreadId();

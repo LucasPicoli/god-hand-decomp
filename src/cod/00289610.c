@@ -4,7 +4,7 @@
 #include "godhand/motion.h"
 
 extern void *Getplayer(void);
-extern unsigned int func_0031ED08(float f12);
+extern unsigned int fptoui(float f12);
 
 /* Starts a motion on the player from the data block of this enemy's model:
  * the two tables at 0x160 and 0x164 give the motion's start and end. */
@@ -16,5 +16,5 @@ void cEma2_startPlayerMotion(cEma2 *self, float f12, float f13)
     int start = *(int *)(data + 0x160) + (int)data;
     int end = *(int *)(data + 0x164) + (int)data;
 
-    func_002A8578(player, start, end, func_0031ED08(f12), f13, 0, 0);
+    func_002A8578(player, start, end, fptoui(f12), f13, 0, 0);
 }

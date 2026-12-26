@@ -8,6 +8,6 @@ __attribute__((section(".text.PS2RNA_SetBitPerSmpl")))
 int PS2RNA_SetBitPerSmpl(long handle, long bitsPerSample) {
     if ((D_003E0710 != CRISTM_POOL_CONFIGURED || D_003E0708 > 0) &&
         bitsPerSample != PS2RNA_BITS_PER_SAMPLE) {
-        func_003260C8(D_004557C8, bitsPerSample);
+        ADXPS2_PrintfErr(D_004557C8, bitsPerSample);
     }
 }

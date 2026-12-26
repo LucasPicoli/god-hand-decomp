@@ -6,14 +6,14 @@
 extern char D_00453F18[];
 
 extern void func_003B1F28(char *fmt, ...);  /* scePrintf */
-extern void PushGlobalD8478History_331C78(int code);
-extern int func_00399B20(void);
+extern void SRD_SetHistory(int code);
+extern int sceCdBreak(void);
 extern int sceCdSync(int mode);
 extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, void *mode);
 
 /* Step the SRD DVD read state machine: handle cancel requests, kick sceCdRead, and poll completion. */
-__attribute__((section(".text.func_00331718")))
-void func_00331718(IopReq *hst)
+__attribute__((section(".text.srd_exec_dvd")))
+void srd_exec_dvd(IopReq *hst)
 {
     int ret;
 
@@ -22,15 +22,15 @@ void func_00331718(IopReq *hst)
         case SRD_STAT_IDLE:
             break;
         case SRD_STAT_READ:
-            PushGlobalD8478History_331C78(0x1600);
-            ret = func_00399B20();
-            PushGlobalD8478History_331C78(0x1601);
+            SRD_SetHistory(0x1600);
+            ret = sceCdBreak();
+            SRD_SetHistory(0x1601);
             if (ret == 0) {
                 func_003B1F28(D_00453F18, D_003D8464);
             }
-            PushGlobalD8478History_331C78(0x1700);
+            SRD_SetHistory(0x1700);
             sceCdSync(0);
-            PushGlobalD8478History_331C78(0x1701);
+            SRD_SetHistory(0x1701);
             hst->state = SRD_STAT_IDLE;
             D_003D846C++;
             break;
@@ -52,12 +52,12 @@ void func_00331718(IopReq *hst)
     }
 
     if (hst->state == SRD_STAT_REQ) {
-        PushGlobalD8478History_331C78(0x1800);
+        SRD_SetHistory(0x1800);
         if (D_003D8498 == 1) {
             hst->d_mode[1] = D_003D849C;
         }
         ret = sceCdRead(hst->d_lsn, hst->d_sct, hst->d_buf, hst->d_mode);
-        PushGlobalD8478History_331C78(0x1801);
+        SRD_SetHistory(0x1801);
         if (ret == 1) {
             D_003D8468++;
             hst->state = SRD_STAT_READ;
@@ -68,9 +68,9 @@ void func_00331718(IopReq *hst)
     }
 
     if (hst->state == SRD_STAT_READ) {
-        PushGlobalD8478History_331C78(0x1900);
+        SRD_SetHistory(0x1900);
         ret = sceCdSync(1);
-        PushGlobalD8478History_331C78(0x1901);
+        SRD_SetHistory(0x1901);
         {
             int err = func_003315D8(hst);
             if (ret == 0) {

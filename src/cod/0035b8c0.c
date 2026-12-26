@@ -3,8 +3,8 @@
 
 /* cygnus-2.96 candidate: sftim_IsGrExecTime */
 
-__attribute__((section(".text.func_0035B8C0")))
-void func_0035B8C0(int p, int *out, float cur, float t)
+__attribute__((section(".text.sftim_IsGrExecTime")))
+void sftim_IsGrExecTime(int p, int *out, float cur, float t)
 {
     char *tim = (char *)(p + 0xD30);
     float f1 = (float)*(int *)(p + 0xAC4);

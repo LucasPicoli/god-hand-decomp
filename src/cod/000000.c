@@ -137,8 +137,8 @@ void NoOp_161620(void) {}
 __attribute__((section(".text.NoOp_164978")))
 void NoOp_164978(void) {}
 
-__attribute__((section(".text.Obj0000_Memset_Backward_366B80")))
-void Obj0000_Memset_Backward_366B80(char *a0, int a1, unsigned int a2) {
+__attribute__((section(".text.UTY_MemsetByte")))
+void UTY_MemsetByte(char *a0, int a1, unsigned int a2) {
     signed char c = (signed char)a1;
     unsigned int rem = a2 & 0xF;
     a0 += a2;  /* advance a0 BEFORE the if check (always executes = in delay slot) */
@@ -978,11 +978,11 @@ void CustomIDWork_ResetMoveOffsetPos(char *a0) {
     *(int *)(ptr + 0x34) = 0;
 }
 
-void func_003302B0(void *, void *, int);
+void cvFsCallUsrErrFn(void *, void *, int);
 
-__attribute__((section(".text.Tramp_003302B0_003302E0")))
-void Tramp_003302B0_003302E0(void *a0) {
-    func_003302B0(&D_003D8408, a0, 0);
+__attribute__((section(".text.cvFsError")))
+void cvFsError(void *a0) {
+    cvFsCallUsrErrFn(&D_003D8408, a0, 0);
 }
 
 __attribute__((section(".text.Tramp_003A52F0_00333AD8")))
@@ -994,8 +994,8 @@ void Tramp_003A52F0_00333AD8(void) {
 
 extern void (*D_003E9D30)(void);
 
-__attribute__((section(".text.Tramp_003E9D30_0033C4C0")))
-void Tramp_003E9D30_0033C4C0(void) {
+__attribute__((section(".text.ADXB_ExecOneAhx")))
+void ADXB_ExecOneAhx(void) {
     D_003E9D30();
 }
 
@@ -1003,8 +1003,8 @@ typedef struct CGUnk_00343E00 { unsigned char unk[0x1D0]; } CGUnk_00343E00_t;
 
 extern void func_003395A0(int a0, int a1, int a2);
 
-__attribute__((section(".text.Obj0000_Call_003395A0_Field_1C4_1C8_1CC")))
-void Obj0000_Call_003395A0_Field_1C4_1C8_1CC(CGUnk_00343E00_t *arg0) {
+__attribute__((section(".text.mwsfcre_CreateSj")))
+void mwsfcre_CreateSj(CGUnk_00343E00_t *arg0) {
     int a0 = *(int *)((unsigned char *)arg0 + 0x1C4);
     int a1 = *(int *)((unsigned char *)arg0 + 0x1C8);
     int a2 = *(int *)((unsigned char *)arg0 + 0x1CC);
@@ -1053,8 +1053,8 @@ void Obj0000_Call_0034C378_Field_1F44(unsigned char *a0, void *a1, void *a2)
     func_0034C378(a0, *(int *)(a0 + 0x1F44), a1, a2);
 }
 
-__attribute__((section(".text.Obj0000_Set_Field_E48_If_Field_E6C_NE_MAX")))
-void Obj0000_Set_Field_E48_If_Field_E6C_NE_MAX(unsigned char *a0) {
+__attribute__((section(".text.sfmpv_FixedStartTtu")))
+void sfmpv_FixedStartTtu(unsigned char *a0) {
     unsigned char *ptr = a0 + 0xE48;
     if (*(int *)(ptr + 0x24) == 0x7FFFFFFF) return;
     *(int *)(ptr) = 1;
@@ -1065,8 +1065,8 @@ void scTag2(unsigned long long *a0, unsigned int a1, unsigned int a2, unsigned i
     *a0 = ((unsigned long long)a1 << 32) | ((unsigned long long)a2 << 28) | (unsigned long long)a3;
 }
 
-__attribute__((section(".text.Obj0000_Get_Field_44_LT_1_If_Field_48_In_1_4")))
-int Obj0000_Get_Field_44_LT_1_If_Field_48_In_1_4(unsigned char *a0) {
+__attribute__((section(".text.SFD_IsHnSvrWait")))
+int SFD_IsHnSvrWait(unsigned char *a0) {
     int v1 = *(int *)(a0 + 0x48);
     if ((unsigned int)(v1 - 1) >= 4) {
         return 1;
@@ -1100,7 +1100,7 @@ void Obj0000_Set_Field_3BC_Triple(MpvHandle *hn, int no, SjObj *sj, void (*cb)(i
 
 __attribute__((section(".text.Tramp_003356B0_00335610")))
 void Tramp_003356B0_00335610(int a0, int a1) {
-    func_003356B0(a0, a1, 0, 0, 0xFFFFF);
+    LSC_EntryFileRange(a0, a1, 0, 0, 0xFFFFF);
 }
 
 __attribute__((section(".text.Obj0000_Set_D_00766D44_Check_Field_188_NE_2")))
@@ -1286,8 +1286,8 @@ void Obj0000_Set_Short_204(unsigned char *a0)
 
 
 
-__attribute__((section(".text.Obj0000_Set_Fields_1EC_280_Zero")))
-void Obj0000_Set_Fields_1EC_280_Zero(unsigned char *a0, unsigned char *a1)
+__attribute__((section(".text.mwsfcre_InitMemMng")))
+void mwsfcre_InitMemMng(unsigned char *a0, unsigned char *a1)
 {
     int v1 = *(int *)(a1 + 0x18);
     int *p = (int *)(a0 + 0x1EC);
@@ -1344,8 +1344,8 @@ typedef struct {
     int unk_54;      /* 0x54 */
 } CGUnk_3A6188_t;
 
-__attribute__((section(".text.Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54")))
-void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(CGUnk_3A6188_t *a0, short a1, short a2, int a3) {
+__attribute__((section(".text.std")))
+void std(CGUnk_3A6188_t *a0, short a1, short a2, int a3) {
     a0->unk_00 = 0;
     a0->unk_04 = 0;
     a0->unk_08 = 0;
@@ -1361,8 +1361,8 @@ void Obj0000_Setup_Fields_00_04_08_0C_0E_10_18_1C_20_24_28_2C_54(CGUnk_3A6188_t 
     a0->unk_54 = a3;
 }
 
-__attribute__((section(".text.Obj0000_Call_FnFC_Field_100_94_90_Scaled")))
-void Obj0000_Call_FnFC_Field_100_94_90_Scaled(unsigned char *arg0)
+__attribute__((section(".text.adxb_dec_cb_proc")))
+void adxb_dec_cb_proc(unsigned char *arg0)
 {
   signed char b;
   int a2;
@@ -1383,8 +1383,8 @@ void Obj0000_Call_FnFC_Field_100_94_90_Scaled(unsigned char *arg0)
   *((int *) (arg0 + 0xF4)) = *((int *) (arg0 + 0x94));
 }
 
-__attribute__((section(".text.Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val")))
-int Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val(void)
+__attribute__((section(".text.mpvlib_ChkFatal")))
+int mpvlib_ChkFatal(void)
 {
     if (D_0045A460 != (int)0x5A5A5A5A) {
         return MPVERR_SetCode(0, 0xFF03FF02U);
@@ -1456,8 +1456,8 @@ extern void sfmps_AdjustAvPlay(void *obj);
 extern void sfmps_SetMpsHd(void *obj);
 extern void func_0034FC20(void *obj);
 
-__attribute__((section(".text.UpdateObj0000Fields_34F6C0")))
-void UpdateObj0000Fields_34F6C0(void *obj) {
+__attribute__((section(".text.sfmps_ProcPrep")))
+void sfmps_ProcPrep(void *obj) {
     int out0;
     int out4;
     sfmps_GetStmNum(obj, &out0, &out4);
@@ -2008,9 +2008,9 @@ extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_332BE0")))
 int Forward3A52F0_332BE0(int a0) { return func_003A52F0(a0, 0, 0x48); }
 
-extern int dvCi_getFileSizeUnchecked(void);
+extern int dvci_getfilesize32(void);
 __attribute__((section(".text.Forward3331E0_3332B0")))
-int Forward3331E0_3332B0(void) { return dvCi_getFileSizeUnchecked(); }
+int Forward3331E0_3332B0(void) { return dvci_getfilesize32(); }
 
 extern int SRD_SetFilesystem64(void);
 __attribute__((section(".text.Forward331C98_333F60")))
@@ -2020,9 +2020,9 @@ extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_334500")))
 int Forward3A52F0_334500(int a0) { return func_003A52F0(a0, 0, 0x30); }
 
-extern int func_00334310(void);
+extern int htCiGetFileSize64(void);
 __attribute__((section(".text.Forward334310_334B20")))
-int Forward334310_334B20(void) { return func_00334310(); }
+int Forward334310_334B20(void) { return htCiGetFileSize64(); }
 
 extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_335CE8")))
@@ -2053,8 +2053,8 @@ __attribute__((section(".text.Forward3406D0_336E20")))
 int Forward3406D0_336E20(int a0) { return PL2ENC_Reset(*(int*)((char*)a0 + 0xE8)); }
 
 extern int PL2ENC_Encode(int a0, short a1);
-__attribute__((section(".text.Forward340740_336E38")))
-int Forward340740_336E38(int a0, short a1) { return PL2ENC_Encode(*(int*)((char*)a0 + 0xE8), a1); }
+__attribute__((section(".text.PL2LINK_Encode")))
+int PL2LINK_Encode(int a0, short a1) { return PL2ENC_Encode(*(int*)((char*)a0 + 0xE8), a1); }
 
 extern int PL2ENC_SetFrequency(int a0);
 __attribute__((section(".text.Forward340A20_336E58")))
@@ -2198,16 +2198,16 @@ int Forward345EE0_345EC8(int a0, int a1, int a2, int a3) {
     return func_00345EE0(a0, a1, a2, a3);
 }
 
-extern int func_00346450(int a0, int a1, int a2, int a3);
+extern int mwsfrsc_InitVal(int a0, int a1, int a2, int a3);
 __attribute__((section(".text.Forward346450_3462A8")))
 int Forward346450_3462A8(int a0, int a1, int a2, int a3) {
-    return func_00346450(a0, a1, a2, a3);
+    return mwsfrsc_InitVal(a0, a1, a2, a3);
 }
 
-extern int func_00346450(int a0, int a1, int a2, int a3);
+extern int mwsfrsc_InitVal(int a0, int a1, int a2, int a3);
 __attribute__((section(".text.Forward346450_3462C0")))
 int Forward346450_3462C0(int a0, int a1, int a2, int a3) {
-    return func_00346450(a0, a1, a2, a3);
+    return mwsfrsc_InitVal(a0, a1, a2, a3);
 }
 
 extern int ADXM_WaitVsync(int a0, int a1, int a2, int a3);
@@ -2216,10 +2216,10 @@ int Forward325F20_3466A8(int a0, int a1, int a2, int a3) {
     return ADXM_WaitVsync(a0, a1, a2, a3);
 }
 
-extern int LatchDmaModeAndQueueTransfers(int a0, int a1, int a2, int a3);
+extern int MWRSC_SaveRsc(int a0, int a1, int a2, int a3);
 __attribute__((section(".text.Forward3462D8_3466C0")))
 int Forward3462D8_3466C0(int a0, int a1, int a2, int a3) {
-    return LatchDmaModeAndQueueTransfers(a0, a1, a2, a3);
+    return MWRSC_SaveRsc(a0, a1, a2, a3);
 }
 
 extern int MWRSC_RestoreRsc(int a0, int a1, int a2, int a3);

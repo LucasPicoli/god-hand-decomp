@@ -21,8 +21,8 @@ typedef struct {
     int field_34;
 } Stream38;
 
-__attribute__((section(".text.func_003397C8")))
-void func_003397C8(Stream38 *a0) {
+__attribute__((section(".text.sjrbf_Reset")))
+void sjrbf_Reset(Stream38 *a0) {
     if (a0 == 0) {
         func_00339458(&D_00455AD0, &D_00455A80);
         return;

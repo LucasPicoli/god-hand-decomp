@@ -8,7 +8,7 @@
 extern void SJRBF_Init(void);
 extern void SJRBF_Finish(void);
 extern void SFPLY_Init(void);
-extern void Forward35D538_34D048(void);
+extern void SFHDS_Init(void);
 extern void func_0034D068(void);
 extern int Forward33B568_33B658(void);
 extern int Forward33B5C8_33B670(void);
@@ -53,11 +53,11 @@ int sfhds_CallS(int a0, int a1, int (*fn)(int, unsigned char, int *)) {
     return -1;
 }
 
-/* ── Obj34D8_CopyVec3_From98_To934: copy 3 words via intermediate pointer ───────────────── */
+/* ── sfhds_SetMvInf: copy 3 words via intermediate pointer ───────────────── */
 /* addiu a1,a0,0x98; addiu a0,a0,0x90C; lw v0,4(a1); sw v0,0x24(a0);
  * lw v1,8(a1); sw v1,0x28(a0); lw v0,0xC(a1); jr $ra; sw v0,0x2C(a0) */
-__attribute__((section(".text.Obj34D8_CopyVec3_From98_To934")))
-void Obj34D8_CopyVec3_From98_To934(char *a0) {
+__attribute__((section(".text.sfhds_SetMvInf")))
+void sfhds_SetMvInf(char *a0) {
     char *a1 = a0 + 0x98;
     a0 += 0x90C;
     *(int *)(a0 + 0x24) = *(int *)(a1 + 4);
@@ -65,11 +65,11 @@ void Obj34D8_CopyVec3_From98_To934(char *a0) {
     *(int *)(a0 + 0x2C) = *(int *)(a1 + 0xC);
 }
 
-/* ── Obj34D8_GetTri78_Times100: branched index calc — if a0+0x78==0 return 0 else idx ── */
+/* ── SFHDS_GetMuxVerNum: branched index calc — if a0+0x78==0 return 0 else idx ── */
 /* addiu a0,0x78; lw v1,0(a0); beqz v1,.L[delay:v0=0];
  * lw v1,4(a0); lw a0,8(a0); v0=v1*100+a0; jr; nop */
-__attribute__((section(".text.Obj34D8_GetTri78_Times100")))
-int Obj34D8_GetTri78_Times100(char *a0) {
+__attribute__((section(".text.SFHDS_GetMuxVerNum")))
+int SFHDS_GetMuxVerNum(char *a0) {
     int v1;
     int base;
     a0 += 0x78;
@@ -159,11 +159,11 @@ void Thunk_func_003394A0(void) { SJRBF_Init(); }
 __attribute__((section(".text.Thunk_func_00339520")))
 void Thunk_func_00339520(void) { SJRBF_Finish(); }
 
-/* ── Call_3571D0_Then_4D048: jal SFPLY_Init + j Forward35D538_34D048 ─────────────────── */
+/* ── Call_3571D0_Then_4D048: jal SFPLY_Init + j SFHDS_Init ─────────────────── */
 __attribute__((section(".text.Call_3571D0_Then_4D048")))
 void Call_3571D0_Then_4D048(void) {
     SFPLY_Init();
-    Forward35D538_34D048();
+    SFHDS_Init();
 }
 
 /* ── Thunk_func_0034D068: j-thunk → func_0034D068 ─────────────────────────────── */
@@ -199,11 +199,11 @@ int ReturnZero_DF98(void) { return 0; }
 __attribute__((section(".text.ReturnZero_DFA0")))
 int ReturnZero_DFA0(void) { return 0; }
 
-/* ── Obj34D8_Call4CA00_With1F44_ReturnZero: call SFBUF_SetPrepFlg(a0, *(a0+0x1F44), 1) + return 0 ──── */
+/* ── SFMEM_ExecServer: call SFBUF_SetPrepFlg(a0, *(a0+0x1F44), 1) + return 0 ──── */
 /* addiu a2,0,1; sd $ra; jal SFBUF_SetPrepFlg[delay:lw a1,0x1F44(a0)];
  * daddu v0,0,0; ld $ra; jr $ra; addiu $sp */
-__attribute__((section(".text.Obj34D8_Call4CA00_With1F44_ReturnZero")))
-int Obj34D8_Call4CA00_With1F44_ReturnZero(char *a0) {
+__attribute__((section(".text.SFMEM_ExecServer")))
+int SFMEM_ExecServer(char *a0) {
     SFBUF_SetPrepFlg(a0, *(int *)(a0 + 0x1F44), 1);
     return 0;
 }
@@ -227,8 +227,8 @@ int ReturnZero_DFF0(void) { return 0; }
 __attribute__((section(".text.ReturnZero_DFF8")))
 int ReturnZero_DFF8(void) { return 0; }
 /* Initialise the Sofdec system block from the caller's init record. Returns long: with an int return gcc sibcalls SFTRN_Init and drops retail's jal. */
-__attribute__((section(".text.SfdSys_init")))
-long SfdSys_init(SfdSysInit *init)
+__attribute__((section(".text.sflib_InitLibWork")))
+long sflib_InitLibWork(SfdSysInit *init)
 {
     SfdSys *sys = &D_003EE0C0;
     int i;
@@ -245,7 +245,7 @@ long SfdSys_init(SfdSysInit *init)
         sys->words[i] = 0;
     return SFTRN_Init(D_003EE280, init->tbl);
 }
-INCLUDE_ASM("nonmatching", SfErrSlot_report);
+INCLUDE_ASM("nonmatching", sflib_SetErrSub);
 extern int SFD_Destroy(void *hn);
 extern void func_0035A2A8(void *work);
 extern void func_0034BA80(void *rec);

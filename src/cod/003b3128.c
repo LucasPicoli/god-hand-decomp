@@ -1,6 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 
-/* ee-2.9-991111 candidate: func_003B3128 = sceSifCallRpc (libkernl sifrpc.c) */
+/* libkernl sifrpc.c */
 #include "godhand/gp.h"
 #include "godhand/globals.h"
 
@@ -52,8 +52,8 @@ extern int   CreateSema(struct SemaParam *sp);
 extern int   DeleteSema(int id);
 extern int   WaitSema(int id);
 
-__attribute__((section(".text.func_003B3128")))
-int func_003B3128(sceSifClientData *cd, u_int fno, u_int mode, void *send, int ssize,
+__attribute__((section(".text.sceSifCallRpc")))
+int sceSifCallRpc(sceSifClientData *cd, u_int fno, u_int mode, void *send, int ssize,
                   void *recv, int rsize, void (*efunc)(void *), void *epara)
 {
     sceSifRpcPkt *p;

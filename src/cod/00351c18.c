@@ -2,7 +2,7 @@
  * errors when nothing was decoded, anything else reports code. */
 #include "godhand/sftim.h"
 
-extern int func_0034DD70(SftimHn *hn, int code);
+extern int SFLIB_SetErr(SftimHn *hn, int code);
 
 __attribute__((section(".text.sfmpv_ChkMpvErr")))
 int sfmpv_ChkMpvErr(SftimHn *hn, int st, int n, int code)
@@ -13,12 +13,12 @@ int sfmpv_ChkMpvErr(SftimHn *hn, int st, int n, int code)
     case -2:
         if (n > 0)
             return 0;
-        return func_0034DD70(hn, st);
+        return SFLIB_SetErr(hn, st);
     case -3:
         if (n > 0)
             return 0;
-        return func_0034DD70(hn, st);
+        return SFLIB_SetErr(hn, st);
     default:
-        return func_0034DD70(hn, code);
+        return SFLIB_SetErr(hn, code);
     }
 }

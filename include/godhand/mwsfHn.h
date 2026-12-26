@@ -91,7 +91,7 @@ extern int SFD_SetConcatPlay(void *sfd);
 extern int SFD_GetTime(void *sfd, int *time, int *tunit);
 extern int SFD_GetHnStat(void *sfd);
 extern int SFD_GetFps(void *sfd, int *out);
-/* Set sj and a3 as user SJ idx of the SFD handle a0; 0, or func_0034DD70's
+/* Set sj and a3 as user SJ idx of the SFD handle a0; 0, or SFLIB_SetErr's
  * answer to the error. */
 extern int SFD_SetUsrSj(char *a0, int idx, SjObj *sj, int a3);
 

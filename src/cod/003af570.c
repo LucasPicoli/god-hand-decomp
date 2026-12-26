@@ -41,8 +41,8 @@ extern int func_003AEB38(unsigned int x);         /* __hi0bits */
 #define Bias      0x3ff
 #define P         53
 
-__attribute__((section(".text.func_003AF570")))
-_Bigint *func_003AF570(void *ptr, double _d, int *e, int *bits)
+__attribute__((section(".text._d2b")))
+_Bigint *_d2b(void *ptr, double _d, int *e, int *bits)
 {
     _Bigint *b;
     int de, k, i;

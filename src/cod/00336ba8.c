@@ -28,12 +28,12 @@ extern int func_00340538(int a, int b);
 extern void PL2ENC_SetPos(int dma, int a, int b);
 extern void Forward33F130_336E70(int a0, int a1);
 extern void PL2LINK_DetachDolbyProLogicII(void *a0);
-extern int Forward340740_336E38(int a0, int a1, int a2, int a3);
+extern int PL2LINK_Encode(int a0, int a1, int a2, int a3);
 extern int Forward3406D0_336E20(int a0);
 extern int Forward340A20_336E58(int a0, int a1);
 
-__attribute__((section(".text.func_00336BA8")))
-void func_00336BA8(AdxtPs2Hn *adxt, int a1, int a2)
+__attribute__((section(".text.ADXT_AttachDolbyProLogicII")))
+void ADXT_AttachDolbyProLogicII(AdxtPs2Hn *adxt, int a1, int a2)
 {
     AdxPs2Work *w;
     int dma;
@@ -56,7 +56,7 @@ void func_00336BA8(AdxtPs2Hn *adxt, int a1, int a2)
     PL2ENC_SetPos(dma, w->unkEC, w->unkF0);
     w->dma = dma;
     D_003D1424 = PL2LINK_DetachDolbyProLogicII;
-    D_003E9D4C = Forward340740_336E38;
+    D_003E9D4C = PL2LINK_Encode;
     D_003E9D50 = Forward3406D0_336E20;
     D_003CF9EC = Forward340A20_336E58;
     Forward33B670_325C78();

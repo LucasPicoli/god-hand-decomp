@@ -255,9 +255,9 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
   return ww.ll;
 }
 
-__attribute__((section(".text.func_003B8820")))
+__attribute__((section(".text.__moddi3")))
 DItype
-func_003B8820 (DItype u, DItype v)
+__moddi3 (DItype u, DItype v)
 {
   word_type c = 0;
   DIunion uu, vv;

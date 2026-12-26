@@ -49,6 +49,6 @@ typedef struct MpvPicSrc {
 
 extern MpvDec *sfmpv_GetHd(MpvHn *hn);
 extern int MPV_DecodePicAtr(MpvHandle *hn, MpvPicSrc *src, int *out);
-extern int func_0034DD70(MpvHn *hn, int code);
+extern int SFLIB_SetErr(MpvHn *hn, int code);
 
 #endif

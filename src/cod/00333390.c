@@ -6,8 +6,8 @@ extern void func_003A53A8(char *, char *);
 extern unsigned int strlen(const char *);
 extern int dvci_to_large_to_yen(char *);
 
-__attribute__((section(".text.func_00333390")))
-int func_00333390(char *a0, char *a1) {
+__attribute__((section(".text.dvci_conv_fname")))
+int dvci_conv_fname(char *a0, char *a1) {
     char c;
 
     func_003A57C4(a1, D_003D9DE0);

@@ -13,7 +13,7 @@ extern unsigned int D_003D84A4;     /* the DTX RPC server id */
 extern DtxClient D_003D8D40;        /* dtx_clnt */
 extern char D_00454270[];           /* "DTX_Init: sceSifBindRpc failed" style message */
 extern int sceSifBindRpc(void *cd, unsigned int sid, int mode);
-extern void func_003260C8(char *msg);
+extern void ADXPS2_PrintfErr(char *msg);
 
 /* Bind the DTX RPC client on the first call, spinning until the IOP server
  * answers; count every call. A failed bind reports and hangs. */
@@ -26,7 +26,7 @@ void DTX_Init(void)
     if (D_003D84BC == 0) {
         for (;;) {
             if (sceSifBindRpc(&D_003D8D40, D_003D84A4, 0) < 0) {
-                func_003260C8(D_00454270);
+                ADXPS2_PrintfErr(D_00454270);
                 for (;;) ;
             }
             if (D_003D8D40.serve != 0) break;

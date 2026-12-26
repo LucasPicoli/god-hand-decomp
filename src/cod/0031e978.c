@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 
-extern void func_0031DFA8(long long *, void *);
+extern void __unpack_d(long long *, void *);
 extern void _waitIpuIdle(void);
 extern long long _sceMpegWaitIpuIdle64(void *);
 
@@ -10,7 +10,7 @@ __attribute__((section(".text.dptoli")))
 int dptoli(long long a0) {
     long long aa; struct P r; long long m; int v0, shift;
     aa = a0;
-    func_0031DFA8(&aa, &r);
+    __unpack_d(&aa, &r);
     if ((r.cls ^ 2) == 0) return 0;
     if (r.cls < 2) return 0;
     if ((r.cls ^ 4) != 0) {

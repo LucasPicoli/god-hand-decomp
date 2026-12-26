@@ -31,8 +31,8 @@ typedef struct _Bigint {
 
 extern _Bigint *_Balloc(void *ptr, int k);
 
-__attribute__((section(".text.func_003AEC80")))
-_Bigint *func_003AEC80(void *ptr, int i)
+__attribute__((section(".text._i2b")))
+_Bigint *_i2b(void *ptr, int i)
 {
     _Bigint *b;
 

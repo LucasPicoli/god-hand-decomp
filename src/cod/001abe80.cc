@@ -58,7 +58,7 @@ int func_001ABE80(cOm5a *self)
     case 7: scale = 3.6f; break;
     case 8: scale = 4.0f; break;
     }
-    n = func_0031ED08(scale * 80.0f);
+    n = fptoui(scale * 80.0f);
     self->base.hpMax = n;
     if (n < self->base.hpMax) {
         self->base.hp = n;

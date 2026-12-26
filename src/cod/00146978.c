@@ -111,8 +111,8 @@ void cmdParaChg(char *d, char *s) {
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
-__attribute__((section(".text.func_0031DFA8")))
-void func_0031DFA8(unsigned long *src, int *out) {
+__attribute__((section(".text.__unpack_d")))
+void __unpack_d(unsigned long *src, int *out) {
     unsigned long x;
     unsigned long m;
     unsigned int e;

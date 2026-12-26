@@ -3,8 +3,8 @@
 __attribute__((section(".text.func_00333470")))
 int func_00333470(int a0, int a1) {
     signed char b = a1;
-    int r = func_00333438((signed char)a0);
-    return (r ^ func_00333438(b)) ? -1 : 0;
+    int r = conv_cmp((signed char)a0);
+    return (r ^ conv_cmp(b)) ? -1 : 0;
 }
 
 __attribute__((section(".text.func_00334E98")))

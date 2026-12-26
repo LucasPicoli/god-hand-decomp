@@ -14,10 +14,10 @@ void UpdateObjByIndexedOp_2FBE50(void *a0) {
     PushEsp(a0);
 }
 
-__attribute__((section(".text.UpdateGlobalPtrWithParam_3A7CC0")))
-void UpdateGlobalPtrWithParam_3A7CC0(void *p) {
+__attribute__((section(".text.free")))
+void free(void *p) {
     __malloc_lock(D_003FA62C);
-    func_003ACA28(D_003FA62C, p);
+    _free_r(D_003FA62C, p);
     __malloc_unlock(D_003FA62C);
 }
 

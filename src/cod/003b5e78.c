@@ -19,8 +19,8 @@ typedef struct {
 extern LoadReq D_00781980;
 extern char    D_00781B80[];
 
-__attribute__((section(".text.func_003B5E78")))
-int func_003B5E78(char *path, int arglen, char *args, int *modres, int fno)
+__attribute__((section(".text._sceSifLoadModule")))
+int _sceSifLoadModule(char *path, int arglen, char *args, int *modres, int fno)
 {
     if (_lf_bind() < 0) {
         return 0xFFFF0000;
@@ -42,7 +42,7 @@ int func_003B5E78(char *path, int arglen, char *args, int *modres, int fno)
         D_00781980.args[0] = 0;
         D_00781980.size = 0;
     }
-    if (func_003B3128(D_00781B80, fno, 0, &D_00781980, 0x200,
+    if (sceSifCallRpc(D_00781B80, fno, 0, &D_00781980, 0x200,
                       &D_00781980, 8, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }

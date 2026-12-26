@@ -13,7 +13,7 @@ void *_Balloc(void *a0, int a1)
     s1 = a1;
     v0 = *(void **)((char *)s0 + 0x4C);
     if (v0 == 0) {
-        v0 = func_003AF7B8(s0, 4, 16);
+        v0 = _calloc_r(s0, 4, 16);
         *(void **)((char *)s0 + 0x4C) = v0;
         if (v0 == 0) {
             return 0;
@@ -26,7 +26,7 @@ void *_Balloc(void *a0, int a1)
         *a0p = *(void **)v1;
     } else {
         int sz = 1 << s1;
-        v1 = func_003AF7B8(s0, 1, sz * 4 + 0x14);
+        v1 = _calloc_r(s0, 1, sz * 4 + 0x14);
         if (v1 == 0) {
             return 0;
         }

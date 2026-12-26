@@ -23,7 +23,7 @@ DtrObj *DTR_Create(SjObj *src, SjObj *dst)
             break;
     }
     if (i == DTR_MAX_OBJ) {
-        func_003260C8(D_00456B00, i, DTR_MAX_OBJ);
+        ADXPS2_PrintfErr(D_00456B00, i, DTR_MAX_OBJ);
         dtr = 0;
     } else {
         /* memset, not func_003A52F0: both link to 0x3A52F0 (SLUS_215.03.lcf:261), but only the name

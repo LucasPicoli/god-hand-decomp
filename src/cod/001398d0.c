@@ -85,7 +85,7 @@ int ColiseumEmSelect(int a0)
 __attribute__((section(".text.Tramp_003B4AD8_1F6E98")))
 int Tramp_003B4AD8_1F6E98(int a0, int a1)
 {
-    func_003B4AD8(D_00568280, a0, a1);
+    sceWrite(D_00568280, a0, a1);
     return a1;
 }
 

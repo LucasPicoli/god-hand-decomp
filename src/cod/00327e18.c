@@ -17,21 +17,21 @@ void func_00332808(int a0, int a1) {
 __attribute__((section(".text.ADXSTM_BindFileNw")))
 int ADXSTM_BindFileNw(int a0, int a1, int a2, int a3, int a4) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00327E88(a0, a1, a2, a3, a4);
+    adxstm_BindFileNw(a0, a1, a2, a3, a4);
     return Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXSTM_ReleaseFileNw")))
 int ADXSTM_ReleaseFileNw(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00327FD8(a0);
+    adxstm_ReleaseFileNw(a0);
     return Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXSTM_StopNw")))
 int ADXSTM_StopNw(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328300(a0);
+    adxstm_StopNw(a0);
     return Obj3290_Tramp_0033E6B0_9088();
 }
 
@@ -45,7 +45,7 @@ int ADXSTM_EntryEosFunc(int a0, int a1, int a2) {
 __attribute__((section(".text.ADXT_Destroy")))
 void ADXT_Destroy(int a0) {
     NoOp_33E6A8();
-    adxPly_destroy(a0);
+    adxt_Destroy(a0);
     NoOp_33E6B0();
 }
 

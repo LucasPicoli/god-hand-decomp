@@ -24,8 +24,8 @@ typedef union { double value; unsigned int i[2]; } U;
 #define INSERT_WORDS(d, ix0, ix1)                                       \
     do { U iw_u; iw_u.i[1] = (ix0); iw_u.i[0] = (ix1); (d) = iw_u.value; } while (0)
 
-__attribute__((section(".text.func_003AD158")))
-double func_003AD158(double x)
+__attribute__((section(".text.sn_floor")))
+double sn_floor(double x)
 {
     int i0, i1, j0;
     unsigned int i, j;

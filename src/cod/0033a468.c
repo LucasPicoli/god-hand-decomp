@@ -5,8 +5,8 @@ extern void func_0033A048(void *a0, void *a1);
 extern int D_00455BD8;
 extern int D_00455C08;
 
-__attribute__((section(".text.func_0033A468")))
-void func_0033A468(char *a0, int a1, int a2)
+__attribute__((section(".text.sjuni_EntryErrFunc")))
+void sjuni_EntryErrFunc(char *a0, int a1, int a2)
 {
     if (a0 == 0) {
         func_0033A048(&D_00455C48, &D_00455BD8);

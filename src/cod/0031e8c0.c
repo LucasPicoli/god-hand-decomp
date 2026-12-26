@@ -3,7 +3,7 @@
 #include "godhand/ehFrameObj.h"
 #include "godhand/globals.h"
 
-extern long long *SlotTable_resolveValue(int col, void *a1, int a2);
+extern long long *get_reg_addr(int col, void *a1, int a2);
 extern void _dispRefImage(void *, int, int);
 extern void _dispRefImageField(void *, int, int, int);
 extern int SignalSema(int);
@@ -14,13 +14,13 @@ extern void func_003B06D8(int a);
 extern int RemoveIntcHandler(int a, int b);
 extern int AddIntcHandler(int a, void *b, int c);
 extern void func_003B0740(int a);
-extern double func_0031DE78(void *);
+extern double __pack_d(void *);
 
 
 
 
-__attribute__((section(".text.func_00320A50")))
-FrameState *func_00320A50(void *a0, FrameState *a1, FrameState *a2)
+__attribute__((section(".text.next_stack_level")))
+FrameState *next_stack_level(void *a0, FrameState *a1, FrameState *a2)
 {
     FrameState *s0;
     FrameState *s1;
@@ -34,7 +34,7 @@ FrameState *func_00320A50(void *a0, FrameState *a1, FrameState *a2)
     if (s1->saved[col]) {
         long long *p;
         long long val;
-        p = SlotTable_resolveValue(col, s1, 0);
+        p = get_reg_addr(col, s1, 0);
         val = *p;
         *(int *)s0 = (int)val;
     } else {
@@ -78,8 +78,8 @@ void _sceMpegOutputFrame(void *a0, int a1, int a2, int a3)
     }
 }
 
-__attribute__((section(".text.func_00398D08")))
-int func_00398D08(void) {
+__attribute__((section(".text.sceCdNcmdDiskReady")))
+int sceCdNcmdDiskReady(void) {
     int s0;
     int v0;
 
@@ -90,7 +90,7 @@ int func_00398D08(void) {
 
     s0 = (int)&D_003F86C0;
 
-    v0 = func_003B3128((int)&D_003F9810, 0xE, 0, 0, 0, s0, 4, 0, 0);
+    v0 = sceSifCallRpc((int)&D_003F9810, 0xE, 0, 0, 0, s0, 4, 0, 0);
 
     if (v0 < 0) {
         SignalSema(D_003F8668);
@@ -173,5 +173,5 @@ double litodp(SItype arg_a)
           in.normal_exp -= 1;
         }
     }
-  return func_0031DE78(&in);
+  return __pack_d(&in);
 }

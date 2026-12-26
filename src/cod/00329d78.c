@@ -12,10 +12,10 @@ extern int D_00455A80, D_00455AB0;
 extern void func_0033A048(void *a0, void *a1);
 extern int D_00455BD8, D_00455C08;
 extern void func_0033F130(void *a0);
-extern void func_00329ED8(void *a0);
+extern void adxt_Stop(void *a0);
 extern void Forward33B658_33E678(void);
 extern void adxt_start_sj(void *a0, void *a1);
-extern void func_0032B6A0(void *a0, int a1);
+extern void adxt_SetLnkSw(void *a0, int a1);
 extern void Forward33B670_33E690(void);
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
@@ -81,8 +81,8 @@ void func_003396F8(int *a0)
 
 
 
-__attribute__((section(".text.func_0033A300")))
-void func_0033A300(char *a0)
+__attribute__((section(".text.sjuni_Destroy")))
+void sjuni_Destroy(char *a0)
 {
     if (a0 == 0) {
         func_0033A048(&D_00455BC8, &D_00455BD8);
@@ -112,10 +112,10 @@ void adxt_StartSj(int *a0, void *a1)
         func_0033F130(&D_00452038);
         return;
     }
-    func_00329ED8(a0);
+    adxt_Stop(a0);
     Forward33B658_33E678();
     *((char *)a0 + 2) = 3;
     adxt_start_sj(a0, a1);
-    func_0032B6A0(a0, 1);
+    adxt_SetLnkSw(a0, 1);
     Forward33B670_33E690();
 }

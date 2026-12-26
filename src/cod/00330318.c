@@ -2,44 +2,44 @@
 #include "godhand/globals.h"
 #include "godhand/devPath.h"
 
-extern void Tramp_003302B0_003302E0(const char *msg);
-extern void func_003302B0(void);
+extern void cvFsError(const char *msg);
+extern void cvFsCallUsrErrFn(void);
 extern void func_00330910(int *hn);
 extern char *variousProc(char *path, char *out, char *src);
 extern void func_00334008(void *hn, const char *msg);
 extern void *SRD_Create(void);
 extern void htci_zero_padding(void *hn);
 extern int SRD_ReqRdHst(void *srd, int a, int b, long long n, void *buf);
-extern void func_00331BF0(void);
+extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);
-extern void func_00331070(void *srd);
+extern void SRD_Destroy(void *srd);
 extern const char D_00454960[];
 
 typedef void (*CVFS_INITFN)(void (*)(void), int);
 
-__attribute__((section(".text.func_00330318")))
-void func_00330318(char *name, void *openfn)
+__attribute__((section(".text.cvFsAddDev")))
+void cvFsAddDev(char *name, void *openfn)
 {
     int *dev;
     CVFS_INITFN initfn;
     int unused = D_003D8400;
 
     if (name == 0) {
-        Tramp_003302B0_003302E0(D_00453128);
+        cvFsError(D_00453128);
         return;
     }
     if (openfn == 0) {
-        Tramp_003302B0_003302E0(D_00453150);
+        cvFsError(D_00453150);
         return;
     }
     dev = addDevice(name, openfn);
     if (dev == 0) {
-        Tramp_003302B0_003302E0(D_00453178);
+        cvFsError(D_00453178);
         return;
     }
     initfn = (CVFS_INITFN)dev[1];
     if (initfn != 0) {
-        initfn(func_003302B0, 0);
+        initfn(cvFsCallUsrErrFn, 0);
     }
 }
 
@@ -53,24 +53,24 @@ int *cvFsOpen(char *fname, int mode, int arg)
     int (*openfn)(char *, int, int);
 
     if (fname == 0) {
-        Tramp_003302B0_003302E0(D_00453218);
+        cvFsError(D_00453218);
         return 0;
     }
     getDevName(dev, name, fname);
     if (name[0] == 0) {
-        Tramp_003302B0_003302E0(D_00453218);
+        cvFsError(D_00453218);
         return 0;
     }
     hn = allocCvFsHn();
     if (hn == 0) {
-        Tramp_003302B0_003302E0(D_00453238);
+        cvFsError(D_00453238);
         return 0;
     }
     dv = (int *)variousProc(dev, name, fname);
     hn[0] = (int)dv;
     if (dv == 0) {
         func_00330910(hn);
-        Tramp_003302B0_003302E0(D_00453280);
+        cvFsError(D_00453280);
         return 0;
     }
     openfn = (int (*)(char *, int, int))dv[4];
@@ -78,12 +78,12 @@ int *cvFsOpen(char *fname, int mode, int arg)
         hn[1] = openfn(name, mode, arg);
     } else {
         func_00330910(hn);
-        Tramp_003302B0_003302E0(D_004532A0);
+        cvFsError(D_004532A0);
         return 0;
     }
     if (hn[1] == 0) {
         func_00330910(hn);
-        Tramp_003302B0_003302E0(D_004532B8);
+        cvFsError(D_004532B8);
         return 0;
     }
     return hn;
@@ -133,10 +133,10 @@ int htCiReqRd(struct HTCI_RD *hn, int nsct, void *buf)
     if (SRD_ReqRdHst(hn->f2C, hn->f18, hn->f1C, lim, buf) == 0) return 0;
     mode = D_003DA390;
     if (mode == 1) {
-        func_00331BF0();
+        SRD_WaitForExecServer();
         CdSrd_finishRead();
         hn->f1C = hn->f1C + hn->f24;
-        func_00331070(hn->f2C);
+        SRD_Destroy(hn->f2C);
         hn->f2C = 0;
         hn->stat = mode;
         hn->f28 = hn->f24;

@@ -6,8 +6,8 @@ extern int func_0032F4C8(void *);
 extern int AIXSJD_GetSfreq(void *, int);
 extern int AIXSJD_GetNumChan(void *, int);
 
-__attribute__((section(".text.func_0032E3A0")))
-int func_0032E3A0(MwPly *s)
+__attribute__((section(".text.AIXP_GetByteRate")))
+int AIXP_GetByteRate(MwPly *s)
 {
     void *d;
     int i;

@@ -7,7 +7,7 @@ extern void func_00347E58(void *a0, int a1);
 extern void Forward345D58_345D40(void *a0, int a1);
 extern void MWSFPLY_SetFlowLimit(void *a0);
 extern void func_003358B8(int a0);
-extern void func_00342FF8(void *a0);
+extern void MWSFCRE_SetSupplySj(void *a0);
 extern void ADXSTM_ReleaseFileNw(void *a0);
 extern void ADXSTM_BindFileNw(void *a0, int a1, int a2, int a3, int a4);
 extern void ADXSTM_SetEos(void *a0, void *a1);
@@ -33,7 +33,7 @@ void mwPlyStartSeamless(char *a0) {
         method = *(void (**)(void *))((char *)vtable + 0x14);
         method(obj);
     }
-    func_00342FF8(a0);
+    MWSFCRE_SetSupplySj(a0);
     *(int *)(a0 + 0x2D4) = 0;
 }
 

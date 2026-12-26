@@ -9,12 +9,12 @@ extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern volatile int D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize,
+extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
                          void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
 
-__attribute__((section(".text.func_00399B20")))
-int func_00399B20(void)
+__attribute__((section(".text.sceCdBreak")))
+int sceCdBreak(void)
 {
     int *rd;
     int r;
@@ -23,7 +23,7 @@ int func_00399B20(void)
         return 0;
     rd = D_003F9840;
     D_003F86A0 = 8;
-    if (func_003B3128(&D_003FA1C0, 22, 0, 0, 0, rd, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_003FA1C0, 22, 0, 0, 0, rd, 4, 0, 0) < 0) {
         SignalSema(D_003F866C);
         D_003F86A0 = 0;
         return 0;

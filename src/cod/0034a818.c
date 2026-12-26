@@ -37,13 +37,13 @@ void sfadxt_ChkTermFlg(char *hn, int keep)
     case 0:
         break;
     case -1:
-        func_0034DD70((SftimHn *)hn, 0xFF000C08);
+        SFLIB_SetErr((SftimHn *)hn, 0xFF000C08);
         break;
     case -2:
-        func_0034DD70((SftimHn *)hn, 0xFF000C09);
+        SFLIB_SetErr((SftimHn *)hn, 0xFF000C09);
         break;
     default:
-        func_0034DD70((SftimHn *)hn, 0xFF000C07);
+        SFLIB_SetErr((SftimHn *)hn, 0xFF000C07);
         break;
     }
     if (stat == 4 || stat == 5)

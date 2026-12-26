@@ -2,7 +2,7 @@
 #include "godhand/criSj.h"
 
 extern int NoOp_33E6A8();
-extern int ADXT_GetOutPan();
+extern int adxt_GetOutPan();
 extern int NoOp_33E6B0();
 extern int D_003D1E70[];
 extern void AIXSJD_ExecHndl();
@@ -12,7 +12,7 @@ extern void Forward33B670_338A10(void);
 extern int isEffectiveVer();
 extern void SFXZ_GetZfrmRange();
 extern void sfxzmv_MakeCnvZTbl();
-extern void func_0036BFB0();
+extern void mpvlib_InitClip0255();
 extern void UTY_MemcpyDword();
 extern int D_003F1AC8;
 extern int *D_003F1ABC;
@@ -48,7 +48,7 @@ int func_00323918(int a0, int a1) {
 }
 
 int Obj3290_Tramp_0033E6A8_9070();
-int AdxAlloc_Forward();
+int adxstm_Create();
 int Obj3290_Tramp_0033E6B0_9088();
 
 __attribute__((section(".text.func_00327D00")))
@@ -57,13 +57,13 @@ int func_00327D00(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     Obj3290_Tramp_0033E6A8_9070();
-    r = AdxAlloc_Forward(s0, s1);
+    r = adxstm_Create(s0, s1);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
 
 int Obj3290_Tramp_0033E6A8_9070();
-int func_00328288();
+int adxstm_Start2();
 int Obj3290_Tramp_0033E6B0_9088();
 
 __attribute__((section(".text.func_00328240")))
@@ -72,7 +72,7 @@ int func_00328240(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     Obj3290_Tramp_0033E6A8_9070();
-    r = func_00328288(s0, s1);
+    r = adxstm_Start2(s0, s1);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
@@ -98,7 +98,7 @@ int func_0032A838(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     NoOp_33E6A8();
-    r = ADXT_GetOutPan(s0, s1);
+    r = adxt_GetOutPan(s0, s1);
     NoOp_33E6B0();
     return r;
 }
@@ -109,13 +109,13 @@ int func_0032B4E8(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     NoOp_33E6A8();
-    r = func_0032B530(s0, s1);
+    r = adxt_DiscardSmpl(s0, s1);
     NoOp_33E6B0();
     return r;
 }
 
-__attribute__((section(".text.func_00330268")))
-void func_00330268(void) {
+__attribute__((section(".text.AIXSJD_ExecServer")))
+void AIXSJD_ExecServer(void) {
     int s0, s1;
     s0 = (int)D_003D1E70;
     s1 = s0 + 0x6590;
@@ -142,7 +142,7 @@ int func_00338B90(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     Forward33B658_3389F8();
-    r = SJMEM_Create(s0, s1);
+    r = sjmem_Create(s0, s1);
     Forward33B670_338A10();
     return r;
 }
@@ -417,7 +417,7 @@ __attribute__((section(".text.mpvlib_InitClip")))
 void mpvlib_InitClip(int a0) {
     int s0;
 
-    func_0036BFB0(a0);
+    mpvlib_InitClip0255(a0);
     s0 = a0;
     if (s0) {
         UTY_MemcpyDword(s0, &D_003F1AC8, 0x100);

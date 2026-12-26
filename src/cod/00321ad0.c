@@ -59,6 +59,6 @@ fde **end_fde_sort(fde_accumulator *accu, unsigned int count)
 #undef SWAP
     }
     fde_merge(&accu->linear, &accu->erratic);
-    UpdateGlobalPtrWithParam_3A7CC0(accu->erratic.array);
+    free(accu->erratic.array);
     return accu->linear.array;
 }

@@ -13,7 +13,7 @@ int func_0035BA58(void) {
 
     if (r == 0) {
         D_00766C80 = Obj0000_Get_D_003EEA70_360C58();
-        return func_00360B18();
+        return UTY_GetTmr();
     } else {
         char *p = (char *)D_003EE0B8;
         int t;

@@ -7,7 +7,7 @@ extern void Obj3290_Tramp_0033E6A8_9070(void *);
 extern void func_00328488(void *, void *);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void *);
-extern void func_0032B340(void *, void *);
+extern void adxt_Pause(void *, void *);
 extern void NoOp_33E6B0(void);
 extern void func_003A57C4(void *, void *);
 extern void func_003A53A8(void *, void *);
@@ -48,7 +48,7 @@ void ADXSTM_SetEos(void *a0, void *a1) {
 __attribute__((section(".text.func_0032B300")))
 void func_0032B300(void *a0, void *a1) {
     NoOp_33E6A8(a0);
-    func_0032B340(a0, a1);
+    adxt_Pause(a0, a1);
     NoOp_33E6B0();
 }
 
@@ -105,8 +105,8 @@ int sjuni_GetNumData(SjUni *sj, int id) {
  * ck comes back empty; a bad lane also goes to the error callback. A null or unused joint is
  * reported and leaves ck alone. func_0033A048 has to be defined above: with it only declared,
  * 1 word differs (0x33A76C). */
-__attribute__((section(".text.func_0033A730")))
-void func_0033A730(SjUni *sj, int id, int len, SjChunk *ck) {
+__attribute__((section(".text.sjuni_GetChunk")))
+void sjuni_GetChunk(SjUni *sj, int id, int len, SjChunk *ck) {
     SjUniChunk *n;
     SjChunk head;
     SjChunk tail;
@@ -151,8 +151,8 @@ void func_0033A730(SjUni *sj, int id, int len, SjChunk *ck) {
  * node, goes to the error callback. The callback is called in two places: with one shared exit, 18
  * words differ. func_0033A048 has to be defined above: with it only declared, 1 word differs
  * (0x33A8FC). */
-__attribute__((section(".text.func_0033A8D0")))
-void func_0033A8D0(SjUni *sj, int id, SjChunk *ck) {
+__attribute__((section(".text.sjuni_PutChunk")))
+void sjuni_PutChunk(SjUni *sj, int id, SjChunk *ck) {
     SjUniChunk **pp;
     SjUniChunk *n;
 
@@ -201,8 +201,8 @@ void func_0033A8D0(SjUni *sj, int id, SjChunk *ck) {
  * or no free node, goes to the error callback. The callback is called in two places: with one
  * shared exit, 71 for 72 instructions. func_0033A048 has to be defined above: with it only
  * declared, 1 word differs (0x33AA7C). */
-__attribute__((section(".text.func_0033AA48")))
-void func_0033AA48(SjUni *sj, int id, SjChunk *ck) {
+__attribute__((section(".text.sjuni_UngetChunk")))
+void sjuni_UngetChunk(SjUni *sj, int id, SjChunk *ck) {
     SjUniChunk *n;
 
     if (sj == 0) {

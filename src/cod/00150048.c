@@ -73,8 +73,8 @@ int func_003A6290(int a0) {
     return _fwalk(a0, fflush);
 }
 
-__attribute__((section(".text.func_003AD0F8")))
-int func_003AD0F8(int a0) {
+__attribute__((section(".text._tolower")))
+int _tolower(int a0) {
     return (D_0045F039[a0] & 1) ? (a0 + 0x20) : a0;
 }
 

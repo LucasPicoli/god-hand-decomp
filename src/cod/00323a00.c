@@ -7,11 +7,11 @@
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
 extern int D_003EAEC8;
-extern void func_00323AA0(int a0);
+extern void adxf_Close(int a0);
 extern int D_003C7420;
-extern void adxPly_destroy(int a0);
+extern void adxt_Destroy(int a0);
 extern int D_003D1488;
-extern void func_0032E720(int a0);
+extern void AIXP_ExecHndl(int a0);
 extern int D_003DA5F8;
 extern void lsc_ExecHndl(int a0);
 extern void SFTIM_GetTimeOneFrmVideo(void *, int *, int *);
@@ -34,7 +34,7 @@ extern char D_003D9150[];
 extern void dvCiExecHndl(char *a0);
 extern char D_003D9FE0[];
 extern void htCiExecHndl(char *a0);
-extern void LogPrintf(char *a0);
+extern void ADXPS2_PrintfWarn(char *a0);
 extern void Tramp_sceSifFreeSysMemory_3B5A50(int a0);
 extern void DTX_Finish(void);
 
@@ -121,7 +121,7 @@ void func_00323B80(void) {
     s2 = 1;
     do {
         if (*(char *)s0 == s2) {
-            func_00323AA0(s0);
+            adxf_Close(s0);
         }
         s1--;
         s0 += 0x44;
@@ -138,7 +138,7 @@ void func_00329AF0(void) {
     s2 = 1;
     do {
         if (*(char *)s0 == s2) {
-            adxPly_destroy(s0);
+            adxt_Destroy(s0);
         }
         s1--;
         s0 += 0xC8;
@@ -155,7 +155,7 @@ void aixp_DestroyAll(void) {
     s2 = 1;
     do {
         if (*(char *)s0 == s2) {
-            func_0032E720(s0);
+            AIXP_ExecHndl(s0);
         }
         s1--;
         s0 += 0x278;
@@ -296,11 +296,11 @@ int sfply_ChkCrePara(int a0) {
     v1 = a0;
     v0 = *(int *)(v1 + 0x4);
     if (v0 == 0) {
-        return func_0034DD70(0, 0xFF000204);
+        return SFLIB_SetErr(0, 0xFF000204);
     }
     v0 = *(int *)(v1 + 0x40);
     if ((unsigned int)v0 < 0x37D0u) {
-        return func_0034DD70(0, 0xFF000205);
+        return SFLIB_SetErr(0, 0xFF000205);
     }
     return 0;
 }
@@ -367,7 +367,7 @@ void mwsfd_CheckFsErr(void *a0)
     }
     a0 = *(void **)(s0 + 0x48);
     if (a0 != 0) {
-        if (func_00347DF8(a0) == 1) {
+        if (MWSFLSC_IsFsStatErr(a0) == 1) {
             *(int *)(s0 + 0x4) = 4;
         }
     }
@@ -595,7 +595,7 @@ __attribute__((section(".text.func_00331FA8")))
 int func_00331FA8(int a0, int a1, int a2) {
     int s0;
     func_00331D40(a0, a1, a2);
-    s0 = func_003B4868(a0, a1, a2);
+    s0 = sceRead(a0, a1, a2);
     if (s0 < 0) {
         func_003B1F28(D_00454170, s0);
     }
@@ -665,8 +665,8 @@ void htCiExecServer(void) {
     }
 }
 
-__attribute__((section(".text.func_00338710")))
-void func_00338710(int a0, int a1) {
+__attribute__((section(".text.PS2RNA_SetSfreq")))
+void PS2RNA_SetSfreq(int a0, int a1) {
     int s1;
     int s0;
     s0 = a1;
@@ -677,7 +677,7 @@ void func_00338710(int a0, int a1) {
         }
     }
     if (0xBB80 % s0 != 0) {
-        LogPrintf(D_00455788);
+        ADXPS2_PrintfWarn(D_00455788);
     }
     *(int *)((char *)s1 + 0x30) = s0;
 }

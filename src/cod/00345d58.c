@@ -6,7 +6,7 @@ extern int MWSFSVM_Error(char *a0);
 extern void MWSFD_SetProhibitServer(int a0);
 extern void func_00345DF0(void *a0);
 extern void mw_sfd_start_ex(void *a0);
-extern void func_00342FF8(void *a0);
+extern void MWSFCRE_SetSupplySj(void *a0);
 extern void Forward345D58_345D40(void *a0, int a1);
 extern void MWSFPLY_ReqStartAfs(void *a0, int a1, int a2);
 extern void func_0036CA38(void *a0, int a1);
@@ -35,7 +35,7 @@ void mwply_StartSj(char *a0, int a1) {
     *(int *)(a0 + 0x1DC) = 0;
     mw_sfd_start_ex(a0);
     MWSFD_SetProhibitServer(0);
-    func_00342FF8(a0);
+    MWSFCRE_SetSupplySj(a0);
 }
 
 /* MATCH via cygnus-2.96. */

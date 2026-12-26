@@ -1,14 +1,14 @@
 /* cygnus-2.96 matched TU. */
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *hn);
-extern int func_0034DD70(void *a0, unsigned int err);
+extern int SFLIB_SetErr(void *a0, unsigned int err);
 extern int SFTRN_CallTrtTrif(void *hn, int a1, int a2, void *a3, int a4);
 
 __attribute__((section(".text.SFD_GetWritePtr")))
 int SFD_GetWritePtr(void *hn, void *p)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(hn) != 0) {
-        return func_0034DD70(0, 0xFF000134);
+        return SFLIB_SetErr(0, 0xFF000134);
     }
     return SFTRN_CallTrtTrif(hn, 0, 9, p, 0);
 }

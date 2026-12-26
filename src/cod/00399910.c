@@ -9,7 +9,7 @@ extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int func_003B3128(void *cd, int rno, int mode, void *sbuf, int ssize,
+extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
                          void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
 
@@ -22,7 +22,7 @@ int func_00399910(void)
     if (!_sceCd_scmd_prechk(1))
         return -1;
     rd = D_003F9840;
-    if (func_003B3128(&D_003FA1C0, 3, 0, 0, 0, rd, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_003FA1C0, 3, 0, 0, 0, rd, 4, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return -1;
     }

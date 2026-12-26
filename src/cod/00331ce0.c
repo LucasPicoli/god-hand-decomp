@@ -16,7 +16,7 @@ extern void ps2rna_finish_psj(void);
 extern void PS2RNA_FinishIopSnd(void);
 extern void DTX_Finish(void);
 extern void SJX_Finish(void);
-extern void func_0033B010(void);
+extern void SJRMT_Finish(void);
 
 /* SRD_SetLockHost -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
  * The declared span starts 8 B too early. The TRUE ENTRY is 0x00331CE0.
@@ -161,6 +161,6 @@ void PS2RNA_Finish(void) {
         PS2RNA_FinishIopSnd();
         DTX_Finish();
         SJX_Finish();
-        func_0033B010();
+        SJRMT_Finish();
     }
 }

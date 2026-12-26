@@ -17,11 +17,11 @@ extern void GetD003D848C_3313E0(void);   /* target of Obj3290_Tramp_003313E0_929
 /* call_chain — 6 functions (deferred)                    */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-/* func_003290B8: 0x100 B, complex multi-jal init; calls func_003A50B4 ×2,
- * func_00330E70, func_00330318 ×2, cvFsSetDefDev, dvCiSetRdMode, j dvCiSetRootDir */
-INCLUDE_ASM("nonmatching", func_003290B8);
+/* ADXPS2_SetupDvdFs: 0x100 B, complex multi-jal init; calls func_003A50B4 ×2,
+ * func_00330E70, cvFsAddDev ×2, cvFsSetDefDev, dvCiSetRdMode, j dvCiSetRootDir */
+INCLUDE_ASM("nonmatching", ADXPS2_SetupDvdFs);
 
-/* ADXPS2_LoadFcacheDvd: 0x5C B, branched call: lw args from *a0, jal func_00333CE0 */
+/* ADXPS2_LoadFcacheDvd: 0x5C B, branched call: lw args from *a0, jal dvCiLoadFcache */
 
 /* func_00329438: 0x58 B, wraps NoOp_33E6A8 + adxt_Create + NoOp_33E6B0 */
 extern int adxt_Create(int a0, int a1, int a2);
@@ -34,26 +34,26 @@ int func_00329438(int a0, int a1, int a2) {
     return r;
 }
 
-/* func_003297A8: 0x48 B, wraps NoOp_33E6A8 + func_003297F0 + NoOp_33E6B0 */
-extern int func_003297F0(int a0, int a1);
+/* func_003297A8: 0x48 B, wraps NoOp_33E6A8 + adxt_Create3D + NoOp_33E6B0 */
+extern int adxt_Create3D(int a0, int a1);
 __attribute__((section(".text.func_003297A8")))
 int func_003297A8(int a0, int a1) {
     int r;
     NoOp_33E6A8();
-    r = func_003297F0(a0, a1);
+    r = adxt_Create3D(a0, a1);
     NoOp_33E6B0();
     return r;
 }
 
-/* func_003297F0: 0x54 B, call adxt_Create then func_00336BA8 if result non-null */
+/* adxt_Create3D: 0x54 B, call adxt_Create then ADXT_AttachDolbyProLogicII if result non-null */
 extern int adxt_Create(int, int, int);
-extern int func_00336BA8(int, int, int);
+extern int ADXT_AttachDolbyProLogicII(int, int, int);
 
-__attribute__((section(".text.func_003297F0")))
-int func_003297F0(int a0, int a1) {
+__attribute__((section(".text.adxt_Create3D")))
+int adxt_Create3D(int a0, int a1) {
     int p = adxt_Create(2, a0 + 0x400, a1 - 0x400);
     if (p != 0) {
-        func_00336BA8(p, a0, 0x400);
+        ADXT_AttachDolbyProLogicII(p, a0, 0x400);
         return p;
     }
     return p;

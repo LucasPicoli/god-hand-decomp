@@ -20,7 +20,7 @@ int sfmpv_FirstPicAtr(SftimHn *hn, MpvHandle *mpv, MpvPicAtr *pic, SjChunk *ck)
     if (mv->bitRate != 0)
         return 0;
     if (MPV_GetBitRate(mpv, &rate) != 0)
-        return func_0034DD70(hn, 0xFF000F16);
+        return SFLIB_SetErr(hn, 0xFF000F16);
     MPV_GetVbvBufSiz(mpv, &vbv, &b, &c);
     if (GetArrayElemA0C_35A1C8(hn, 0x3C) == 0) {
         w->f114 = 0;

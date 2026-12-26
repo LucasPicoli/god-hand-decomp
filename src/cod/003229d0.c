@@ -44,7 +44,7 @@ __attribute__((section(".text.func_0032D340")))
 int func_0032D340(int a0, int a1, int a2, int a3) {
     int r;
     Obj33F8_NoOp_FCA0();
-    r = func_0032D3A8(a0, a1, a2, a3);
+    r = AIXP_Create(a0, a1, a2, a3);
     Obj33F8_NoOp_FCA8();
     return r;
 }

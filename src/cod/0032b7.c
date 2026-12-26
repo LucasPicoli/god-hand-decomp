@@ -63,8 +63,8 @@ void ADXB_ExecOneAiff(int a0) {
     }
 }
 
-__attribute__((section(".text.func_0032ABB0")))
-void func_0032ABB0(int a0, int a1) {
+__attribute__((section(".text.adxt_SetSvrFreq")))
+void adxt_SetSvrFreq(int a0, int a1) {
     if (a0 == 0) {
         func_0033F130((int)D_00452318);
     } else {

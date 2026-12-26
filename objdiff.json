@@ -108581,17 +108581,6 @@
       }
     },
     {
-      "name": "asm/nonmatching/ADXT_ExecHndl",
-      "target_path": "expected/build/asm/nonmatching/ADXT_ExecHndl.o",
-      "base_path": "build/asm/nonmatching/ADXT_ExecHndl.o",
-      "metadata": {
-        "auto_generated": true,
-        "progress_categories": [
-          "cri-middleware"
-        ]
-      }
-    },
-    {
       "name": "asm/nonmatching/ADX_DecodeSte4AsSte",
       "target_path": "expected/build/asm/nonmatching/ADX_DecodeSte4AsSte.o",
       "base_path": "build/asm/nonmatching/ADX_DecodeSte4AsSte.o",
@@ -108632,6 +108621,17 @@
         "auto_generated": true,
         "progress_categories": [
           "sce-runtime"
+        ]
+      }
+    },
+    {
+      "name": "asm/nonmatching/adxt_ExecHndl",
+      "target_path": "expected/build/asm/nonmatching/adxt_ExecHndl.o",
+      "base_path": "build/asm/nonmatching/adxt_ExecHndl.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "cri-middleware"
         ]
       }
     },

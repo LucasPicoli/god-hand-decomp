@@ -10,12 +10,12 @@ typedef struct CdStream {
 } CdStream;
 
 extern void func_00334008(CdStream *s, char *msg);
-extern int func_00331570(void *req);
+extern int SRD_Break(void *req);
 extern void CdSrd_finishRead(void);
 extern void htCiExecServer(void);
 extern int func_00334A90(CdStream *s);
 extern void func_00333FD8(void);
-extern void func_003260C8(char *msg);
+extern void ADXPS2_PrintfErr(char *msg);
 
 __attribute__((section(".text.htCiStopTr")))
 void htCiStopTr(CdStream *s)
@@ -29,7 +29,7 @@ void htCiStopTr(CdStream *s)
     if ((unsigned char)s->state < 2)
         return;
     if (s->req != 0)
-        func_00331570(s->req);
+        SRD_Break(s->req);
     for (;;) {
         CdSrd_finishRead();
         htCiExecServer();
@@ -37,7 +37,7 @@ void htCiStopTr(CdStream *s)
         if (s->state != 2)
             break;
         if (++n > 0x63FFF6) {
-            func_003260C8(D_004549D8);
+            ADXPS2_PrintfErr(D_004549D8);
             break;
         }
         func_00333FD8();

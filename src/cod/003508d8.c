@@ -16,7 +16,7 @@ typedef struct {
 extern int SFBUF_GetPrepFlg(SfMpv *p, int id);           /* SFBUF_GetPrepFlg */
 extern void SFBUF_SetPrepFlg(SfMpv *p, int id, int v);   /* SFBUF_SetPrepFlg */
 extern int sfmpv_IsPrepEnd(SfMpv *p);
-extern void Obj0000_Set_Field_E48_If_Field_E6C_NE_MAX(SfMpv *p);   /* sfmpv_FixedStartTtu */
+extern void sfmpv_FixedStartTtu(SfMpv *p);
 
 __attribute__((section(".text.sfmpv_ChkPrepFlg")))
 void sfmpv_ChkPrepFlg(SfMpv *p)
@@ -32,5 +32,5 @@ void sfmpv_ChkPrepFlg(SfMpv *p)
     if (sfmpv_IsPrepEnd(p) == 0)
         return;
     SFBUF_SetPrepFlg(p, f14, 1);
-    Obj0000_Set_Field_E48_If_Field_E6C_NE_MAX(p);
+    sfmpv_FixedStartTtu(p);
 }

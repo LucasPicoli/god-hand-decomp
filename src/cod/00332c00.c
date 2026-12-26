@@ -27,15 +27,15 @@ typedef struct CdFileHn {
 extern void func_00332808(void *dev, char *msg);
 extern CdFileHn *dvci_alloc(void);
 extern int dvci_get_fstate(void *dev, CdFileInfo *info);
-extern void func_00333390(void *dev, char *name);
-extern void func_003260C8(const char *fmt, ...);
-extern void PushGlobalD8478History_331C78(int tag);
+extern void dvci_conv_fname(void *dev, char *name);
+extern void ADXPS2_PrintfErr(const char *fmt, ...);
+extern void SRD_SetHistory(int tag);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdFileInfo *info, char *name);
 extern void Forward3A52F0_332BE0(CdFileHn *f);
 
-__attribute__((section(".text.func_00332C00")))
-CdFileHn *func_00332C00(void *dev, void *arg, int mode)
+__attribute__((section(".text.dvCiOpen")))
+CdFileHn *dvCiOpen(void *dev, void *arg, int mode)
 {
     CdFileHn *f;
     int kind;
@@ -56,11 +56,11 @@ CdFileHn *func_00332C00(void *dev, void *arg, int mode)
     }
     kind = dvci_get_fstate(dev, &f->info);
     if (f->info.size == 0) {
-        func_00333390(dev, D_003D9C90);
-        func_003260C8(D_00454400, D_003D9C90);
-        PushGlobalD8478History_331C78(0x8300);
+        dvci_conv_fname(dev, D_003D9C90);
+        ADXPS2_PrintfErr(D_00454400, D_003D9C90);
+        SRD_SetHistory(0x8300);
         sceCdSync(0);
-        PushGlobalD8478History_331C78(0x8301);
+        SRD_SetHistory(0x8301);
         if (dvCiCdSearchFile(&f->info, D_003D9C90) == 0) {
             func_00332808(0, D_00454428);
             Forward3A52F0_332BE0(f);

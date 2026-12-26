@@ -12,8 +12,8 @@ void cEmManage_SetBigHitEffWait(cEmManage *self, int wait) {
         self->bigHitEffWait = wait;
 }
 
-__attribute__((section(".text.PushGlobalD8478History_331C78")))
-void PushGlobalD8478History_331C78(int a0) {
+__attribute__((section(".text.SRD_SetHistory")))
+void SRD_SetHistory(int a0) {
     D_003D8478 = D_003D847C;
     D_003D847C = a0;
 }

@@ -27,8 +27,8 @@ typedef union { double d; unsigned int i[2]; } U;
 #define Exp_shift 20
 #define P         53
 
-__attribute__((section(".text.func_003AF310")))
-double func_003AF310(double _x)
+__attribute__((section(".text._ulp")))
+double _ulp(double _x)
 {
     int L;
     U x, a;

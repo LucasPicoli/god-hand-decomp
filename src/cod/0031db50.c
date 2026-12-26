@@ -5,8 +5,8 @@ extern void __do_global_ctors(void);
 extern void _IO_free_backup_area(int);
 extern void _sceMpegWaitIpuIdle(int);
 
-__attribute__((section(".text.func_0031DB50")))
-void func_0031DB50(void) {
+__attribute__((section(".text.__main")))
+void __main(void) {
     if (D_00755BC8 == 0) {
         D_00755BC8 = 1;
         __do_global_ctors();

@@ -1,15 +1,15 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 
-extern void PushGlobalD8478History_331C78(int a0);
+extern void SRD_SetHistory(int a0);
 extern char D_003DED70[];
 
 __attribute__((section(".text.check_cd_status")))
 void check_cd_status(void) {
     D_003D8490 = 1;
-    PushGlobalD8478History_331C78(0x2600);
+    SRD_SetHistory(0x2600);
     D_003D848C = func_00399A68();
-    PushGlobalD8478History_331C78(0x2601);
+    SRD_SetHistory(0x2601);
     D_003D8490 = 0;
 }
 

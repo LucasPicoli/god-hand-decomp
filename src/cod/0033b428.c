@@ -23,7 +23,7 @@ extern SJX_OBJ D_003E8DE8[32];
 
 
 extern int DTX_CallUrpc(int cmd, void *in, int nin, void *out, int nout);
-extern void func_003260C8();
+extern void ADXPS2_PrintfErr();
 
 __attribute__((section(".text.SJX_Create")))
 SJX SJX_Create(SJ sjsrc, SJ sjdst, Sint32 lin)
@@ -51,7 +51,7 @@ SJX SJX_Create(SJ sjsrc, SJ sjdst, Sint32 lin)
     buf[3] = (Sint32)sjx;
     sjx->iopsjx = (void *)DTX_CallUrpc(0, buf, 4, buf, 1);
     if (sjx->iopsjx == 0) {
-        func_003260C8(D_00455E20);
+        ADXPS2_PrintfErr(D_00455E20);
         return 0;
     }
     sjx->used = 1;

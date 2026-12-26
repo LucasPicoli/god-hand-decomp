@@ -17,8 +17,8 @@ int _sceMpegAlalcAlloc(void *m, MpegPool *pool, unsigned int size, unsigned int 
     return sz;
 }
 
-__attribute__((section(".text.func_003ADF50")))
-int func_003ADF50(int *a0, int a1)
+__attribute__((section(".text._close_r")))
+int _close_r(int *a0, int a1)
 {
     int v1;
     D_0077DB88 = 0;

@@ -12,16 +12,16 @@ extern const char *volatile D_003C80A0;    /* "ADXPS2 Ver.2.63 Build:..." banner
 /* Set up the ADX manager threads, the first time in: the lock callbacks,
  * the priorities (the caller's or the defaults), the four server threads,
  * and the server step on SVM. */
-__attribute__((section(".text.func_00325638")))
-void func_00325638(AdxmInitArg *arg)
+__attribute__((section(".text.ADXM_SetupThrd")))
+void ADXM_SetupThrd(AdxmInitArg *arg)
 {
     struct ThreadParam info;
 
     D_003C80A0;
     D_003C80FC = 0;
     if (D_003C80A4 == 0) {
-        func_0033BE80();
-        Obj0000_Set_D_007588A0_Pair_33BC18(func_00324C90, 0);
+        SVM_Init();
+        Obj0000_Set_D_007588A0_Pair_33BC18(adxm_lock, 0);
         Obj0000_Set_D_007588A8_XY_33BC30(adxm_unlock, 0);
         D_00755C20.fn = 0;
         D_00755C20.arg = 0;
@@ -45,12 +45,12 @@ void func_00325638(AdxmInitArg *arg)
         D_003C8148 = GetThreadId();
         ReferThreadStatus(D_003C8148, &info);
         D_003CF9D8 = info.currentPriority;
-        func_003253C0();
+        adxm_SetupSafeThrd();
         func_00325468();
         func_003254F0();
-        func_00325578();
+        adxm_SetupMwIdleThrd();
         ChangeThreadPriority(D_003C8148, D_003C80B0.prio);
-        SVM_SetCbBdr(SVM_CB_ADXM, Forward324D88_324E70, 0);
+        SVM_SetCbBdr(SVM_CB_ADXM, adxm_goto_mwidle_border, 0);
     }
     D_003C80A4++;
 }

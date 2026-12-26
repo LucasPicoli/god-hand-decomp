@@ -9,13 +9,13 @@ extern void *GetOrInit_460D58_2B6528(void);
 __attribute__((section(".text.strcasecmp")))
 int strcasecmp(char *s1, char *s2) {
     while (*s1) {
-        int c1 = func_003AD0F8(*s1);
-        int c2 = func_003AD0F8(*s2);
+        int c1 = _tolower(*s1);
+        int c2 = _tolower(*s2);
         if (c1 != c2) break;
         s1++;
         s2++;
     }
-    return func_003AD0F8((unsigned char)*s1) - func_003AD0F8((unsigned char)*s2);
+    return _tolower((unsigned char)*s1) - _tolower((unsigned char)*s2);
 }
 
 __attribute__((section(".text.func_001F7BD8")))

@@ -3,7 +3,7 @@
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
 
-void func_0032C048(char *self);
+void adxt_trap_entry(char *self);
 
 __attribute__((section(".text.adxt_trap_entry_lps")))
 void adxt_trap_entry_lps(char *self)
@@ -21,11 +21,11 @@ void adxt_trap_entry_lps(char *self)
     Obj3270_SetField_3C(sj, len);
     Obj3270_SetField_44(sj, size);
     Obj3270_SetField_34(sj, top);
-    Obj3270_SetField_48_4C(sj, func_0032C048, self);
+    Obj3270_SetField_48_4C(sj, adxt_trap_entry, self);
 }
 
-__attribute__((section(".text.func_0032C048")))
-void func_0032C048(char *self)
+__attribute__((section(".text.adxt_trap_entry")))
+void adxt_trap_entry(char *self)
 {
     void *sj = *(void **)(self + 4);
     SjObj *in = *(SjObj **)(self + 0x14);

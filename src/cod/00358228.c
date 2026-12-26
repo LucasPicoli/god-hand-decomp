@@ -4,7 +4,7 @@ extern void *D_003EE2C4[8];
 extern int sfply_ChkCrePara(int a0);
 extern int sfply_SearchFreeHn(void);
 extern void *func_00358368(int a0, int a1);
-extern int func_0034DD70(int a0, int code);
+extern int SFLIB_SetErr(int a0, int code);
 
 __attribute__((section(".text.SFD_Create")))
 void *SFD_Create(int a0, int a1)
@@ -17,7 +17,7 @@ void *SFD_Create(int a0, int a1)
         return 0;
     i = sfply_SearchFreeHn();
     if (i == -1) {
-        func_0034DD70(0, 0xFF000206);
+        SFLIB_SetErr(0, 0xFF000206);
         return 0;
     }
     hn = func_00358368(a0, a1);

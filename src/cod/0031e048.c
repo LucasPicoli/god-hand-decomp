@@ -42,9 +42,9 @@ typedef struct
 
 #define nan() ((fp_number_type *)D_00755BD0)
 
-__attribute__((section(".text.func_0031E048")))
+__attribute__((section(".text._fpadd_parts")))
 fp_number_type *
-func_0031E048 (fp_number_type *a, fp_number_type *b, fp_number_type *tmp)
+_fpadd_parts (fp_number_type *a, fp_number_type *b, fp_number_type *tmp)
 {
   intfrac tfraction;
 

@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 extern void ADXT_DestroyAll(void);
 extern void Obj3260_Tramp_00337D20_D2A0(void);
-extern void func_0033F4C8(void);
+extern void ADXF_Finish(void);
 extern void ADXSTM_Finish(void);
 extern void LSC_Finish(void);
 extern void Forward33B658_33E678(void);
@@ -27,7 +27,7 @@ void ADXT_Finish(void)
         D_003D84AC = 0;
         ADXT_DestroyAll();
         Obj3260_Tramp_00337D20_D2A0();
-        func_0033F4C8();
+        ADXF_Finish();
         ADXSTM_Finish();
         LSC_Finish();
         Forward33B658_33E678();

@@ -48,9 +48,9 @@ int SFMPS_Init(void)
         for (;;)
             ;
     }
-    r = sfd_InitPool(8, &D_00762058);
+    r = MPS_Init(8, &D_00762058);
     if (r != 0)
-        return func_0034DD70(0, 0xFF000D01);
+        return SFLIB_SetErr(0, 0xFF000D01);
     D_003EE2E8 = 0;
     return r;
 }
@@ -95,7 +95,7 @@ int SFPTS_ReadPtsQue(char *p0, int index, unsigned int p2, long long *p3) {
 __attribute__((section(".text.SFD_Stop")))
 int SFD_Stop(void *thisp) {
     if (Obj34D8_SetGlobalEE0B8_IfField48(thisp)) {
-        return func_0034DD70(0, 0xFF000133);
+        return SFLIB_SetErr(0, 0xFF000133);
     }
     SFPLY_Stop(thisp);
     *(int *)((char *)thisp + 0x44) = 1;

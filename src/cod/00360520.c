@@ -2,8 +2,8 @@
 extern int GetD003EE804_360720(void);
 extern void SFXLIB_Error(void *a0, void *a1, char *msg);
 
-__attribute__((section(".text.func_00360520")))
-void func_00360520(void *hn, unsigned int *src, short *dst)
+__attribute__((section(".text.sfxzmv_MakeZ16TblFromOrgZ32")))
+void sfxzmv_MakeZ16TblFromOrgZ32(void *hn, unsigned int *src, short *dst)
 {
     int i;
 

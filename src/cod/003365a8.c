@@ -20,7 +20,7 @@ void mfci_reset_hn(MFH *hn)
 {
     int n;
     hn->f4 = 0x800;
-    n = func_00336510(hn->f1C);
+    n = mfCiGetFileSize(hn->f1C);
     hn->f8 = n;
     hn->fC = (n + hn->f4 - 1) / hn->f4;
     hn->f0 = 1;

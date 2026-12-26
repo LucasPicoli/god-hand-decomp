@@ -35,8 +35,8 @@ extern _Bigint *_Balloc(void *ptr, int k);
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)(b), \
                          ((unsigned short *)a)[0] = (unsigned short)(c), a++)
 
-__attribute__((section(".text.func_003AECB8")))
-_Bigint *func_003AECB8(void *ptr, _Bigint *a, _Bigint *b)
+__attribute__((section(".text._multiply")))
+_Bigint *_multiply(void *ptr, _Bigint *a, _Bigint *b)
 {
     _Bigint *c;
     int k, wa, wb, wc;

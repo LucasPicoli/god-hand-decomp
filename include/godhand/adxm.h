@@ -12,14 +12,14 @@ extern int adxm_ResumeThread(int thid);
 extern int adxm_SuspendThread(int thid);     /* server suspend */
 extern void func_00325290(int thid);
 /* Set up the manager threads at arg's priorities, or the defaults when arg is 0. */
-extern void func_00325638(AdxmInitArg *arg);
+extern void ADXM_SetupThrd(AdxmInitArg *arg);
 /* The SVM lock and unlock callbacks; arg is the callback argument, unused. */
-extern void func_00324C90(int arg);
+extern void adxm_lock(int arg);
 extern void adxm_unlock(int arg);
 /* Run the server thread thid at the lock priority until it is idle, then back at prio. */
 extern void adxm_goto_svr_border(int thid, int prio);
 /* The SVM server step: adxm_goto_svr_border on server thread D_003C814C; arg is unused. */
-extern void Forward324D88_324E70(int arg);
+extern void adxm_goto_mwidle_border(int arg);
 
 extern AdxmCfg D_003C80B0;              /* thread priorities; `a` is the lock's */
 extern int D_003C80E0;                  /* lock nesting count */

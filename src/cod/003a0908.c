@@ -18,8 +18,8 @@ typedef struct {
 	int load_non_intra_quantiser_matrix;	/* 0x854 */
 } Mpeg;
 
-__attribute__((section(".text.func_003A0908")))
-void func_003A0908(Mpeg *v)
+__attribute__((section(".text._quantMatrixExtension")))
+void _quantMatrixExtension(Mpeg *v)
 {
 	v->load_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_intra_quantiser_matrix) {

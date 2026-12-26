@@ -6,8 +6,8 @@ extern char D_003CF9F0;
 extern void func_003A52F0(void *, int, int);
 extern void ADXB_Init(void);
 extern long long __muldi3(long long, long long);
-extern long long func_003B7FE0(long long, long long);
-extern void SfErrSlot_report(int);
+extern long long __divdi3(long long, long long);
+extern void sflib_SetErrSub(int);
 extern int Obj35C0_GetIndexed_1F30_C338(int, int);
 extern int Obj35D0_ReturnOne_D0D0(int);
 extern void Obj35C0_SetIndexed_1F30_C320(int, int, int);
@@ -58,20 +58,20 @@ void SFTST_GoNextFrame(char *a0, char *a1) {
     long long r, r2;
     if (*(int *)(a0 + 0xC) == 0) {
         r = __muldi3(*(long long *)(a0 + 0x130), *(long long *)(a1));
-        r2 = func_003B7FE0(r, *(long long *)(a1 + 8));
+        r2 = __divdi3(r, *(long long *)(a1 + 8));
         *(long long *)(a0 + 0x128) += r2;
     }
 }
 
-__attribute__((section(".text.func_0034DD70")))
-int func_0034DD70(int a0, int a1) {
+__attribute__((section(".text.SFLIB_SetErr")))
+int SFLIB_SetErr(int a0, int a1) {
     int v0 = 0;
     int t;
     if (a1 != 0) {
         if (a0 == 0) {
-            SfErrSlot_report((int)&D_003EE25C);
+            sflib_SetErrSub((int)&D_003EE25C);
         } else {
-            SfErrSlot_report(a0 + 0x9F8);
+            sflib_SetErrSub(a0 + 0x9F8);
             t = *(int*)(a0 + 0x48);
             if (t > 0)
                 *(int*)(a0 + 0x48) = -t;
@@ -112,13 +112,13 @@ void func_0035D3A8(char *a0)
     }
 }
 
-__attribute__((section(".text.func_0034DE20")))
-int func_0034DE20(char *a0, int a1, int a2)
+__attribute__((section(".text.SFD_SetErrFn")))
+int SFD_SetErrFn(char *a0, int a1, int a2)
 {
     if (a0 == 0) {
         Obj34D8_SetFields_0_4((char *)&D_003EE25C, a1, a2);
     } else if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
-        return func_0034DD70(0, 0xFF000101);
+        return SFLIB_SetErr(0, 0xFF000101);
     } else {
         Obj34D8_SetFields_0_4(a0 + 0x9F8, a1, a2);
     }
@@ -132,8 +132,8 @@ int ADXB_DecodeHeader(int a0, int a1, int a2) {
     adxb_ResetAinf((struct ADX_BASIC *)a0);
     v = *(unsigned short *)a1;
     if ((((v >> 8) | (v << 8)) & 0xFFFF) == 0x8000)
-        return func_0033C960(a0, a1, a2);
-    if (func_0033DD50(a1))
+        return ADXB_DecodeHeaderAdx(a0, a1, a2);
+    if (ADXB_CheckSpsd(a1))
         return ADXB_DecodeHeaderSpsd(a0, a1, a2);
     if (func_0033E558(a1))
         return ADXB_DecodeHeaderWav(a0, a1, a2);

@@ -28,7 +28,7 @@ extern const char *volatile D_00758B00;   /* build banner pointer; as a plain po
 
 extern void MWSFSVM_Init(void);
 extern void Forward346450_3462A8(void);
-extern void StmMgr_start(void);
+extern void ADXT_Init(void);
 extern void SJRBF_Init(void);
 extern void SJMEM_Init(void);
 extern void SJUNI_Init(void);
@@ -36,7 +36,7 @@ extern int func_00349A30(void);
 /* Declared in mwsfHn.h, which conflicts with mwsfd.h over MWSFSVM_Error. */
 extern int MWSFLIB_SetErrCode(int err);
 extern void mwsflib_InitLibWork(SfdInitPrm *prm);
-extern int func_00345780(int v);
+extern int mwPlySfdInit(int v);
 extern void mwsflib_SetDefCond(SfdInitPrm *prm);
 extern void LSC_Init(void);
 extern void Forward348BE0_3452C0(void);
@@ -74,7 +74,7 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
     }
 
     if (D_003EC7D8 == 0) {
-        StmMgr_start();
+        ADXT_Init();
         SJRBF_Init();
         SJMEM_Init();
         SJUNI_Init();
@@ -84,7 +84,7 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
         }
         mwsflib_InitLibWork(&loc);
         D_003EE09C = 0;
-        if (func_00345780((int)(loc.vhz * 1000.0f + 0.5f)) != 0) {
+        if (mwPlySfdInit((int)(loc.vhz * 1000.0f + 0.5f)) != 0) {
             MWSFSVM_Error(D_00457B70);
         }
         D_003EC7DC = 1;

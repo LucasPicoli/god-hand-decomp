@@ -10,7 +10,7 @@ extern void func_0016B1F8();
 extern void cRelSys_loadSlot(void *, int);
 extern void *D_003FA62C;
 extern void func_003A9498(void *, int, void *);
-extern void func_003B5E78(int, int, int, void *, int);
+extern void _sceSifLoadModule(int, int, int, void *, int);
 extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
 
 __attribute__((section(".text.cScenario_beginRoomJump_2C4548")))
@@ -52,7 +52,7 @@ __attribute__((section(".text.sceSifLoadModule")))
 void sceSifLoadModule(int a0, int a1, int a2)
 {
     char buf[0x10];
-    func_003B5E78(a0, a1, a2, buf, 0);
+    _sceSifLoadModule(a0, a1, a2, buf, 0);
 }
 
 __attribute__((section(".text.VecRotVec")))

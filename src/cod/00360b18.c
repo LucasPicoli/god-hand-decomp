@@ -8,7 +8,7 @@ typedef struct Timer360 {
 } Timer360;
 
 extern volatile unsigned int *D_0045A270[];
-/* The tick state is volatile: func_00360B18 can run inside another call of itself (D_00766CCC counts
+/* The tick state is volatile: UTY_GetTmr can run inside another call of itself (D_00766CCC counts
  * the nesting and a nested call reads the copy at D_00766CB8), so it changes under a reader.
  * plain D_00766CA8: 32 differ; CB8: 23 differ; CC8: 70 vs 73 words; CCC: 72 vs 73. */
 extern volatile Timer360 D_00766CA8;
@@ -17,8 +17,8 @@ extern volatile Timer360 *volatile D_00766CC8;
 extern volatile int D_00766CCC;
 
 /* Read the current 64-bit hardware timer count, handling 16-bit wraparound and re-entrancy. */
-__attribute__((section(".text.func_00360B18")))
-unsigned long long func_00360B18(void)
+__attribute__((section(".text.UTY_GetTmr")))
+unsigned long long UTY_GetTmr(void)
 {
     unsigned int hw;
     unsigned long long ret;

@@ -74,7 +74,7 @@ void sfsee_ExecHeadAnaly(MpsHn *sfd)
                 rate = UTY_MulDiv(w->num, 1000, scale);
             else
                 rate = aud->rate;
-        } else if (Obj34D8_GetTri78_Times100(sfd) < 108) {
+        } else if (SFHDS_GetMuxVerNum(sfd) < 108) {
             rate = (mps->rate << 11) / 2018;
         } else {
             rate = mps->rate;

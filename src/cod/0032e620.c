@@ -8,10 +8,10 @@ extern void func_0032F4B8(int a0, int a1);
 extern void AIXSJD_Start(int a0);
 extern unsigned int strlen(char *s);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
-extern void func_0034DD70(int a0, int a1);
+extern void SFLIB_SetErr(int a0, int a1);
 
-__attribute__((section(".text.func_0032E620")))
-void func_0032E620(void *a0) {
+__attribute__((section(".text.aixp_start_stm")))
+void aixp_start_stm(void *a0) {
     int i = 0;
     ADXSTM_ReleaseFileNw(*(int *)((char *)a0 + 8));
     {
@@ -52,8 +52,8 @@ __attribute__((section(".text.SFD_SetMpvCond")))
 void SFD_SetMpvCond(int a0, int a1, int a2) {
     int v1 = 0;
     if (a0 != 0) {
-        if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) { func_0034DD70(0, 0xFF000181); return; }
+        if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) { SFLIB_SetErr(0, 0xFF000181); return; }
         v1 = *(int *)*(int *)((char *)a0 + 0x1FC0);
     }
-    if (MPV_SetCond(v1, a1, (a1 != 5) ? a2 : 0)) { func_0034DD70(a0, 0xFF000F12); return; }
+    if (MPV_SetCond(v1, a1, (a1 != 5) ? a2 : 0)) { SFLIB_SetErr(a0, 0xFF000F12); return; }
 }

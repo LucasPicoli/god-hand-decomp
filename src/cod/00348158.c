@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 extern void sfmps_SetOption(void *a0);
-extern void UpdateObj0000Fields_34F6C0(void *a0);
+extern void sfmps_ProcPrep(void *a0);
 extern void func_00346968(void *a0, int *a1, int *a2);
 extern void mwPlyReleaseLp(void *a0);
 extern void SFPLY_MeasureFps(int *a0);
@@ -21,7 +21,7 @@ int sfmps_ExecServerSub(char *a0) {
     sfmps_SetOption(a0);
     r = sfmps_DecodeSomeUnit(a0);
     if (*(int *)(a0 + 0x48) == 2)
-        UpdateObj0000Fields_34F6C0(a0);
+        sfmps_ProcPrep(a0);
     return r;
 }
 
@@ -86,7 +86,7 @@ int SFD_Start(int *a0)
 {
     int r;
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0)
-        return func_0034DD70(0, 0xFF000132);
+        return SFLIB_SetErr(0, 0xFF000132);
     if (GetArrayElemA0C_35A1C8(a0, 0x2F) == 1)
         r = SFPL2_Standby(a0);
     else

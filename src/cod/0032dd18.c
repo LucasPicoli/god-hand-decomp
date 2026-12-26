@@ -3,8 +3,8 @@
 
 extern int Obj33F8_Tramp_0033F130_FCB0(char *p);
 
-__attribute__((section(".text.func_0032DD18")))
-int func_0032DD18(char *a0, int a1) {
+__attribute__((section(".text.AIXP_GetAdxt")))
+int AIXP_GetAdxt(char *a0, int a1) {
     int small = a1 < 0x21;
     if (a0 == 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_00452B98);
@@ -63,7 +63,7 @@ __attribute__((section(".text.SRD_SceClose")))
 int SRD_SceClose(int a0) {
     int s0;
     func_00331D40(a0);
-    s0 = func_003B44B0(a0);
+    s0 = sceClose(a0);
     if (s0 < 0) {
         func_003B1F28(D_00454150, s0);
     }

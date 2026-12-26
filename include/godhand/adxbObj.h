@@ -26,12 +26,12 @@ typedef struct AdxbDisp {
 } AdxbDisp;                             /* 0x104 */
 
 extern void ADXB_ExecOneAdx(AdxbDisp *adx);
-extern void Tramp_003E9D30_0033C4C0(AdxbDisp *adx);
+extern void ADXB_ExecOneAhx(AdxbDisp *adx);
 extern void func_0033DBD8(AdxbDisp *adx);
 extern void ADXB_ExecOneAiff(AdxbDisp *adx);
-extern void func_00341EC0(AdxbDisp *adx);
-extern void func_0033E5C0(AdxbDisp *adx);
+extern void ADXB_ExecOneAu(AdxbDisp *adx);
+extern void ADXB_ExecOneWav(AdxbDisp *adx);
 extern void ADXB_ExecOneAc3(AdxbDisp *adx);
-extern void Obj0000_Call_FnFC_Field_100_94_90_Scaled(AdxbDisp *adx);
+extern void adxb_dec_cb_proc(AdxbDisp *adx);
 
 #endif

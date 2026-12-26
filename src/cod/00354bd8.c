@@ -24,8 +24,8 @@ extern ReqPrmC D_00766BD8;
 extern void SFMPVP_Destroy(char *p);
 extern int func_00354D68(int id);
 
-__attribute__((section(".text.func_00354BD8")))
-int func_00354BD8(char *p)
+__attribute__((section(".text.SFMPV_Destroy")))
+int SFMPV_Destroy(char *p)
 {
     PendingReq *req = *(PendingReq **)(p + 0x1FC0);
     int id = req->id;
@@ -40,7 +40,7 @@ int func_00354BD8(char *p)
     D_00766C20 = req->z;
     SFMPVP_Destroy(p);
     if (func_00354D68(id))
-        return func_0034DD70((SftimHn *)p, 0xFF000F0C);
+        return SFLIB_SetErr((SftimHn *)p, 0xFF000F0C);
     req->id = 0;
     return 0;
 }

@@ -18,7 +18,7 @@
  *
  * LANE X1 repair, wave 18.
  * CAUSE 1: `typedef union {...} ieee_float_shape_type;` collides with the same
- *          typedef in func_003A2BB0 when _rehome merges both into one TU
+ *          typedef in __ieee754_logf when _rehome merges both into one TU
  *          ("conflicting types for `ieee_float_shape_type'", cc1 exit 33).
  * REPAIR 1: the typedef and its macro carry a per-function suffix.
  * CAUSE 2: the `static const float` tables emitted a 0x54 B TU-local .rodata.

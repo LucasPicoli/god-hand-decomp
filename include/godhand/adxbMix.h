@@ -23,6 +23,7 @@ extern unsigned short D_003E9D56;
 extern unsigned short D_003E9D58;
 extern char D_004568F8[];
 extern int func_003A6C58(char *buf, const char *fmt, ...);
-extern void func_0033C548(char *msg, int code, unsigned short *a, unsigned short *b, unsigned short *c);
+extern void SKG_GenerateKey(char *msg, int code, unsigned short *a, unsigned short *b,
+                            unsigned short *c);
 
 #endif

@@ -67,7 +67,7 @@ void func_001E6E10(Slot2 *self, int on, int lit) {
 
 __attribute__((section(".text.func_003AE188")))
 int func_003AE188(int a0, int a1, ...) {
-    return func_003AB158(a0, a1, (char*)__builtin_next_arg(a1) - 0x30);
+    return vfiprintf(a0, a1, (char*)__builtin_next_arg(a1) - 0x30);
 }
 
 /* Sets flag bits on a node, stores a fade time, and starts a short fade. */

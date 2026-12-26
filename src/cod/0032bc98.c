@@ -1,5 +1,5 @@
-/* cygnus-2.96: func_0032BC98, starts a handle on a named file range: stops it, copies the file name and
- * sets the sector range, then kicks playback. */
+/* cygnus-2.96: adxt_StartFnameRange, starts a handle on a named file range: stops it, copies the
+ * file name and sets the sector range, then kicks playback. */
 #include "godhand/globals.h"
 typedef struct {
     char pad0;
@@ -19,8 +19,8 @@ extern void ADXT_Stop(AdxFnameHn *hn);
 extern char *func_003A57C4(char *d, const char *s);
 extern void ADXT_SetLnkSw(AdxFnameHn *hn, int a);
 
-__attribute__((section(".text.func_0032BC98")))
-void func_0032BC98(AdxFnameHn *hn, const char *fname, int start, int nsct)
+__attribute__((section(".text.adxt_StartFnameRange")))
+void adxt_StartFnameRange(AdxFnameHn *hn, const char *fname, int start, int nsct)
 {
     if (hn == 0 || fname == 0) {
         func_0033F130(D_004527A0);

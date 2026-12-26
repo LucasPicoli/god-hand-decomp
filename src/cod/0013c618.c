@@ -204,7 +204,7 @@ int Forward348870_342910(int a0, int a1, int a2, int a3) {
 
 __attribute__((section(".text.Forward324950_342928")))
 int Forward324950_342928(int a0, int a1, int a2, int a3) {
-    return StmMgr_start(a0, a1, a2, a3);
+    return ADXT_Init(a0, a1, a2, a3);
 }
 
 __attribute__((section(".text.Forward324AC8_342940")))
@@ -221,7 +221,7 @@ __attribute__((section(".text.Forward35F900_346BF8")))
 int Forward35F900_346BF8(void){ return SFX_Finish(); }
 
 __attribute__((section(".text.Forward35F970_346C18")))
-int Forward35F970_346C18(void){ return func_0035F970(); }
+int Forward35F970_346C18(void){ return SFX_Create(); }
 
 extern void SFX_Destroy(int a0);
 
@@ -270,7 +270,7 @@ int Forward349480_349468(int a0, int a1, int a2, int a3) {
 
 __attribute__((section(".text.Forward349590_349578")))
 int Forward349590_349578(int a0, int a1, int a2, int a3) {
-    return MWSFSVR_TakeFreeHn(a0, a1, a2, a3);
+    return mwSfdExecSvrHndl(a0, a1, a2, a3);
 }
 
 __attribute__((section(".text.Forward349988_349960")))

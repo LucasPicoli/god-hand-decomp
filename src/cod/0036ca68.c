@@ -10,8 +10,8 @@ typedef struct ChWork {
 
 extern ChWork D_003F1EC8;
 
-__attribute__((section(".text.func_0036CA68")))
-void func_0036CA68(void)
+__attribute__((section(".text.sfxalp_InitLibWork")))
+void sfxalp_InitLibWork(void)
 {
     ChWork *w = &D_003F1EC8;
 

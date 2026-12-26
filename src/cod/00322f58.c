@@ -8,7 +8,7 @@ extern void Forward33B658_3403C8(void);
 extern void Forward3A52F0_3406B0(int);
 extern void Forward33B670_3403E0(void);
 extern void Obj33F8_NoOp_FCA0(void);
-extern void aixp_Stop(int);
+extern void AIXP_Stop(int);
 extern void Obj33F8_NoOp_FCA8(void);
 extern void func_003B9AF8(void);
 extern void ADXT_Destroy(int);
@@ -24,34 +24,34 @@ extern void ResetBufferOnFirstEnterA(void);
 extern void func_003396F8(int);
 extern void func_003404B0(int);
 extern void Obj3290_Tramp_0033E6A8_9070(void);
-extern void func_00328398(int);
+extern void adxstm_Stop(int);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void Forward33E6A8_324880(void);
 extern void func_00323B80(void);
 extern void Forward33E6B0_324898(void);
 extern void AC3CNV_Stop(void);
 extern void func_003A52F0(int, int, int);
-extern void func_00338EC8(int);
-extern void func_0033A300(int);
-extern void PushGlobalD8478History_331C78(int);
+extern void sjmem_Reset(int);
+extern void sjuni_Destroy(int);
+extern void SRD_SetHistory(int);
 extern void sceCdSync(int);
-extern void func_00328FA0(int);
+extern void adxstm_OpenCvfs(int);
 extern void Tramp_Obj3270_Tramp_0033D040_7728_32BB20(int);
 extern void ResetBufferOnFirstEnterC(void);
 extern void func_00338CD0(int);
-extern void StmMgr_runStartupPass(void);
-extern void func_0033A4F8(int);
-extern void func_003397C8(int);
+extern void adxt_ExecServer(void);
+extern void sjuni_Reset(int);
+extern void sjrbf_Reset(int);
 extern void Obj0000_PreDec_D_003EC450_340520(int);
 extern void ADXSTM_StopNw(void);
 extern void ADXSTM_ReleaseFileNw(int);
-extern void func_00328048(int);
+extern void adxstm_ReleaseFile(int);
 extern void _IO_flush_all(void);
 extern void _IO_unbuffer_all(void);
 extern void M2V_Setup(void);
 extern void func_0036CCC8(int, int, int);
 extern void func_0033A140(void);
-extern void ADXT_ExecHndl(int);
+extern void adxt_ExecHndl(int);
 extern void func_00335CD8(void);
 extern void LSC_ResetEntry(int);
 extern void func_00335CE0(void);
@@ -59,19 +59,19 @@ extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern void func_003301B0(int);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void Obj0000_Set_D_003D1410_And_D_003D1414_32AB58(int);
-extern void func_00323AA0(int);
+extern void adxf_Close(int);
 extern void Forward330C88_328C58(void);
-extern void func_00327DC0(int);
+extern void adxstm_Destroy(int);
 extern void adxt_ExecFsSvr(void);
 extern void Obj0000_Set_D_007588C0_Fields_0_1_33BF88(int, int);
 extern void Obj0000_Set_D_007588C8_Args_0_1_33BFA0(int, int);
 extern void Forward326800_32B4C8(int);
 extern void adxf_StopPtLd(void);
-extern void func_003358E8(int);
+extern void LSC_Start(int);
 extern void Forward335A18_324C78(void);
 extern void func_003241F8(void);
-extern void aixp_Destroy(int);
-extern void func_00328BB0(void);
+extern void AIXP_Destroy(int);
+extern void adxstm_ExecServer(void);
 extern void aixp_DestroyAll(void);
 extern void Forward3466C0_348B78(void);
 extern void Forward3466D8_348B90(void);
@@ -93,7 +93,7 @@ void PL2ENC_Destroy(int a0) {
 __attribute__((section(".text.func_0032DB70")))
 void func_0032DB70(int a0) {
     Obj33F8_NoOp_FCA0();
-    aixp_Stop(a0);
+    AIXP_Stop(a0);
     Obj33F8_NoOp_FCA8();
 }
 
@@ -149,7 +149,7 @@ void PL2ENC_Init(int a0) {
 __attribute__((section(".text.ADXSTM_Stop")))
 void ADXSTM_Stop(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328398(a0);
+    adxstm_Stop(a0);
     Obj3290_Tramp_0033E6B0_9088();
 }
 
@@ -169,28 +169,28 @@ void AC3CNV_Destroy(int a0) {
 __attribute__((section(".text.SJMEM_Reset")))
 void SJMEM_Reset(int a0) {
     Forward33B658_3389F8();
-    func_00338EC8(a0);
+    sjmem_Reset(a0);
     Forward33B670_338A10();
 }
 
 __attribute__((section(".text.SJUNI_Destroy")))
 void SJUNI_Destroy(int a0) {
     Forward33B658_3389F8();
-    func_0033A300(a0);
+    sjuni_Destroy(a0);
     Forward33B670_338A10();
 }
 
 __attribute__((section(".text.srd_wait_dvd")))
 void srd_wait_dvd(void) {
-    PushGlobalD8478History_331C78(0x1300);
+    SRD_SetHistory(0x1300);
     sceCdSync(0);
-    PushGlobalD8478History_331C78(0x1301);
+    SRD_SetHistory(0x1301);
 }
 
 __attribute__((section(".text.ADXSTM_OpenCvfs")))
 void ADXSTM_OpenCvfs(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328FA0(a0);
+    adxstm_OpenCvfs(a0);
     Obj3290_Tramp_0033E6B0_9088();
 }
 
@@ -219,21 +219,21 @@ void SJMEM_Destroy(int a0) {
 __attribute__((section(".text.func_0032AF88")))
 void func_0032AF88(void) {
     NoOp_33E6A8();
-    StmMgr_runStartupPass();
+    adxt_ExecServer();
     NoOp_33E6B0();
 }
 
 __attribute__((section(".text.SJUNI_Reset")))
 void SJUNI_Reset(int a0) {
     Forward33B658_3389F8();
-    func_0033A4F8(a0);
+    sjuni_Reset(a0);
     Forward33B670_338A10();
 }
 
 __attribute__((section(".text.SJRBF_Reset")))
 void SJRBF_Reset(int a0) {
     Forward33B658_3389F8();
-    func_003397C8(a0);
+    sjrbf_Reset(a0);
     Forward33B670_338A10();
 }
 
@@ -253,7 +253,7 @@ void func_00349B60(int a0) {
 __attribute__((section(".text.ADXSTM_ReleaseFile")))
 void ADXSTM_ReleaseFile(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328048(a0);
+    adxstm_ReleaseFile(a0);
     Obj3290_Tramp_0033E6B0_9088();
 }
 
@@ -280,7 +280,7 @@ void SJUNI_Finish(void) {
 __attribute__((section(".text.func_0032CFC8")))
 void func_0032CFC8(int a0) {
     NoOp_33E6A8();
-    ADXT_ExecHndl(a0);
+    adxt_ExecHndl(a0);
     NoOp_33E6B0();
 }
 
@@ -308,7 +308,7 @@ void ADXT_SetDefSvrFreq(int a0) {
 __attribute__((section(".text.ADXF_Close")))
 void ADXF_Close(int a0) {
     Forward33E6A8_324880();
-    func_00323AA0(a0);
+    adxf_Close(a0);
     Forward33E6B0_324898();
 }
 
@@ -322,7 +322,7 @@ void func_00328C30(void) {
 __attribute__((section(".text.ADXSTM_Destroy")))
 void ADXSTM_Destroy(int a0) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00327DC0(a0);
+    adxstm_Destroy(a0);
     Obj3290_Tramp_0033E6B0_9088();
 }
 
@@ -356,7 +356,7 @@ void func_00322F58(void) {
 __attribute__((section(".text.func_003358B8")))
 void func_003358B8(int a0) {
     func_00335CD8();
-    func_003358E8(a0);
+    LSC_Start(a0);
     func_00335CE0();
 }
 
@@ -377,14 +377,14 @@ void ADXF_ExecServer(void) {
 __attribute__((section(".text.func_0032D6F0")))
 void func_0032D6F0(int a0) {
     Obj33F8_NoOp_FCA0();
-    aixp_Destroy(a0);
+    AIXP_Destroy(a0);
     Obj33F8_NoOp_FCA8();
 }
 
 __attribute__((section(".text.ADXSTM_ExecServer")))
 void ADXSTM_ExecServer(void) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328BB0();
+    adxstm_ExecServer();
     Obj3290_Tramp_0033E6B0_9088();
 }
 

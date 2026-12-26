@@ -19,8 +19,8 @@ typedef struct {
 
 
 
-__attribute__((section(".text.func_00338EC8")))
-void func_00338EC8(Struct20 *a0) {
+__attribute__((section(".text.sjmem_Reset")))
+void sjmem_Reset(Struct20 *a0) {
     if (a0 == 0) {
         func_00338A48(&D_004559B0, &D_00455920);
         return;

@@ -39,7 +39,7 @@ extern _Bigint *Balloc(int k);
 __attribute__((section(".text.Bfree_38F548")))
 void Bfree_38F548(_Bigint *v) {
     if (v && !v->_sign)
-        UpdateGlobalPtrWithParam_3A7CC0(v);
+        free(v);
 }
 
 __attribute__((section(".text.Bcopy")))

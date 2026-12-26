@@ -10,8 +10,8 @@ int ADXSJD_GetLpStartOfst(int a0) {
     return Obj33C8_GetField_2C_OrZeroIfNull(*(int *)((char *)a0 + 0x4));
 }
 
-__attribute__((section(".text.func_0032B6A0")))
-void func_0032B6A0(int a0, int a1) {
+__attribute__((section(".text.adxt_SetLnkSw")))
+void adxt_SetLnkSw(int a0, int a1) {
     int v;
     *(unsigned char *)((char *)a0 + 0x98) = a1;
     v = *(int *)((char *)a0 + 0x4);

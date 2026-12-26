@@ -3,8 +3,8 @@
 #include "godhand/globals.h"
 extern void func_0033C520(void);
 
-__attribute__((section(".text.func_0033C548")))
-int func_0033C548(signed char *str, int len, short *k0, short *k1, short *k2)
+__attribute__((section(".text.SKG_GenerateKey")))
+int SKG_GenerateKey(signed char *str, int len, short *k0, short *k1, short *k2)
 {
     int i;
     short a;

@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/newlibMalloc.h"
 
-/* newlib mallocr.c :: _malloc_r  -> func_003AC2F8 */
+/* newlib mallocr.c */
 
 extern void malloc_extend_top(void *reent, INTERNAL_SIZE_T nb); /* malloc_extend_top */
 
@@ -118,8 +118,8 @@ static __inline__ long long_sub_size_t(size_t a, size_t b)
     }
 }
 
-__attribute__((section(".text.func_003AC2F8")))
-void *func_003AC2F8(void *RARG, size_t bytes)
+__attribute__((section(".text._malloc_r")))
+void *_malloc_r(void *RARG, size_t bytes)
 {
   mchunkptr victim;
   INTERNAL_SIZE_T victim_size;

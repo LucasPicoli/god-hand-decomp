@@ -11,10 +11,10 @@ typedef struct {
     int hasRes;           /* 0x24 */
 } IopModule;
 
-extern int func_00393F80(IopModule *m);
+extern int check_dll(IopModule *m);
 extern void func_003951C0(void);
 extern void func_003951D0(void);
-extern int func_00394C18(int arg, IopModule *m);
+extern int add_relmod(int arg, IopModule *m);
 extern void func_003951B0(void);
 extern int func_003A6A20(const char *fmt, ...);
 
@@ -26,7 +26,7 @@ int snDllLoaded(IopModule *m, int *res)
 
     if (res)
         *res = 0;
-    r = func_00393F80(m);
+    r = check_dll(m);
     if (r != 0)
         return r;
     func_003951C0();
@@ -37,7 +37,7 @@ int snDllLoaded(IopModule *m, int *res)
     }
     if (res && m->hasRes)
         *res = m->res;
-    id = func_00394C18(m->arg, m);
+    id = add_relmod(m->arg, m);
     r = id >= 0 ? 0 : 6;
     func_003951D0();
     if (r != 0)

@@ -7,11 +7,11 @@
 extern void func_00326020(int a0);
 extern void func_003A6A20(const char *s);
 extern void ADX_InitHandlers(void *p);
-extern void func_003290B8(void *p);
+extern void ADXPS2_SetupDvdFs(void *p);
 extern int ADXPS2_LoadFcacheDvd(void *p);
 extern void Obj3260_Tramp_00336E88_D148(int a0, int a1);
-extern void StmMgr_start(void);
-extern void ModuleStart_refCounted(void);
+extern void ADXT_Init(void);
+extern void AIXP_Init(void);
 extern void Obj3290_SetGlobal_D003D1400(int a0);
 extern void func_0032BAF0(const char *s);
 extern void Obj3290_Tramp_003313F0_9278(int a0);
@@ -47,7 +47,7 @@ void func_002CA220(void)
     b.f8 = 0;
     b.fC = 0;
     b.f10 = 0;
-    func_003290B8(&b);
+    ADXPS2_SetupDvdFs(&b);
     func_003A52F0(&c, 0, sizeof(c));
     c.f0 = D_0044CE10;
     c.f4 = 0x20;
@@ -61,10 +61,10 @@ void func_002CA220(void)
     d.e = 0x12;
     d.prio = 0x18;
     d.g = 0x60;
-    func_00325638(&d);
+    ADXM_SetupThrd(&d);
     Obj3260_Tramp_00336E88_D148(0xA, 0);
-    StmMgr_start();
-    ModuleStart_refCounted();
+    ADXT_Init();
+    AIXP_Init();
     Obj3290_SetGlobal_D003D1400(1);
     func_0032BAF0(D_0044CE20);
     Obj3290_Tramp_003313F0_9278(1);

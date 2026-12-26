@@ -21,16 +21,16 @@ extern void func_00332808(CdReadHn *hn, char *msg);
 extern void *SRD_Create(void);
 extern void func_003B0640(void *start, void *end);
 extern int SRD_ReqRdDvd(void *srd, int lsn, int nsct, void *buf, void *mode);
-extern void func_00331070(void *srd);
+extern void SRD_Destroy(void *srd);
 extern int sceCdSync(int mode);
-extern void func_00331BF0(void);
+extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);
 extern void SRD_WaitComplete(void *srd);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-__attribute__((section(".text.func_00332EA0")))
-int func_00332EA0(CdReadHn *hn, int nsct, void *buf)
+__attribute__((section(".text.dvCiReqRd")))
+int dvCiReqRd(CdReadHn *hn, int nsct, void *buf)
 {
     void *srd;
     int ret;
@@ -64,15 +64,15 @@ int func_00332EA0(CdReadHn *hn, int nsct, void *buf)
     hn->rqsct = MIN(nsct, hn->fsize - hn->ofs);
     func_003B0640(buf, (char *)buf + hn->rqsct * 2048 - 1);
     if (SRD_ReqRdDvd(hn->srd, hn->top + hn->ofs, hn->rqsct, hn->buf, hn->mode) == 0) {
-        func_00331070(hn->srd);
+        SRD_Destroy(hn->srd);
         return 0;
     }
     if (D_003D9DD4 == 1) {
         sceCdSync(0);
-        func_00331BF0();
+        SRD_WaitForExecServer();
         CdSrd_finishRead();
         SRD_WaitComplete(hn->srd);
-        func_00331070(hn->srd);
+        SRD_Destroy(hn->srd);
         hn->srd = 0;
         hn->rdsct = nsct;
         hn->stat = 1;

@@ -9,7 +9,7 @@ int SFD_SetElementOutSj(SfdHn *hn, int id, void *sj, int a, int b)
 
     r = Obj34D8_SetGlobalEE0B8_IfField48(hn);
     if (r != 0) {
-        return func_0034DD70(0, 0xFF000171);
+        return SFLIB_SetErr(0, 0xFF000171);
     }
     if ((unsigned int)(id - 0xBC) < 0x44) {
         tbl = hn->ch.sjTbl;

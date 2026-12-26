@@ -38,7 +38,7 @@ typedef struct SfbufHn {
 } SfbufHn;
 
 extern int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(void *obj, int mode, int len);
-extern int func_0034DD70(void *hn, int code);
+extern int SFLIB_SetErr(void *hn, int code);
 extern void sfbuf_ResetConti(void *buf);
 
 #endif

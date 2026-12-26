@@ -7,7 +7,7 @@ extern char *GetD003EC7E0_3452B0(void);
 extern int Forward33BF18_348BC8(void *p);
 extern void func_00357240(void);
 extern char *D_00766D38;
-extern int Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val(void);
+extern int mpvlib_ChkFatal(void);
 extern void func_0036BF50(void);
 extern void mpvlib_InitWork(int a0, int a1);
 extern void func_00369E60();
@@ -25,8 +25,8 @@ extern void Obj3260_Tramp_00338638_D390(void);
 extern volatile int D_00451AC0;
 
 /* Drop one nesting level; at zero, write the saved control word (bit 0xC00 toggled) to the register picked by D_003EEA7C unless the low bits say 0x82. Never leaves the count negative. */
-__attribute__((section(".text.IntrNest_leave")))
-void IntrNest_leave(void)
+__attribute__((section(".text.UTY_FinishTmr")))
+void UTY_FinishTmr(void)
 {
     D_003EEA78--;
     if (D_003EEA78 == 0 && D_003EEA7C != -1 && (D_003EEA80 & 0xC7) != 0x82)
@@ -65,7 +65,7 @@ int M2vDec_init(int a0, int a1)
     char *work;
 
     D_00766CE0 = (int)D_0045A3D0;
-    r = Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val();
+    r = mpvlib_ChkFatal();
     if (r != 0) {
         if (r != (int)0xFF03FF05) {
             while (1) {
@@ -89,8 +89,8 @@ int M2vDec_init(int a0, int a1)
 #define STREAM_ENT_NUM    16
 
 /* Run one pass of the stream manager's start-up unless one is already running: step its state 1, 2, 3, back to 0, refreshing each active entry. */
-__attribute__((section(".text.StmMgr_runStartupPass")))
-void StmMgr_runStartupPass(void)
+__attribute__((section(".text.adxt_ExecServer")))
+void adxt_ExecServer(void)
 {
     char *ent;
     int i;
@@ -139,7 +139,7 @@ void MwPly_openByName(MwPlyOpen *o, char *file, int a2, int sizeA, int sizeB)
         Obj33F8_Tramp_0033F130_FCB0(D_00452A78);
         return;
     }
-    aixp_Stop(o);
+    AIXP_Stop(o);
     Obj33F8_Tramp_0033B658_FC70();
     func_003A57C4(o->name, file);
     o->nameSaved = o->name;

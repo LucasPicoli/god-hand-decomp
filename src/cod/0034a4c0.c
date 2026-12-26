@@ -38,7 +38,7 @@ char *sfadxt_SearchAlign(void *hn, char *buf, int n)
     }
     if (found == 0) goto ret_p;
     if (bestbase == 0) {
-        func_0034DD70(hn, 0xFF000C0AU);
+        SFLIB_SetErr(hn, 0xFF000C0AU);
         return buf;
     }
     p = bestbase;

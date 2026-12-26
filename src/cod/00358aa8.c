@@ -78,7 +78,7 @@ extern void SFBUF_DestroySj(void *hn);
 extern int SFMPV_SaveCond(SfdHnReset *hn, int *buf, int nbytes);
 extern void SFMPV_RestoreCond(SfdHnReset *hn, int *buf, int nbytes);
 extern SfdHnReset *func_00358368(SfdCreatePrm *prm, int flag);
-extern int func_0034DE20(SfdHnReset *hn, void *cb, void *obj);
+extern int SFD_SetErrFn(SfdHnReset *hn, void *cb, void *obj);
 extern int SFD_SetUsrTimeFn(SfdHnReset *hn, void *fn);
 extern int SFD_SetExtClockFn(SfdHnReset *hn, void *fn, int a2, int a3);
 extern int SFD_SetUsrIsSkipFn(SfdHnReset *hn, void *fn);
@@ -175,7 +175,7 @@ int sfply_ResetHn(SfdHnReset *hn)
     MEM_Copy(tmpBuf, hn->fB9C, SFDSYS_DEF_LEN);
     hn = func_00358368(&prm, 0);
     if (hn == 0) {
-        return func_0034DD70(0, 0xFF000202);
+        return SFLIB_SetErr(0, 0xFF000202);
     }
 
     MEM_Copy(hn->fA0C, tmpBuf, SFDSYS_DEF_LEN);
@@ -195,7 +195,7 @@ int sfply_ResetHn(SfdHnReset *hn)
     }
 
     if (errCb != 0) {
-        func_0034DE20(hn, errCb, errCbObj);
+        SFD_SetErrFn(hn, errCb, errCbObj);
     }
     if (usrTimeFn != 0) {
         SFD_SetUsrTimeFn(hn, usrTimeFn);

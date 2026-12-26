@@ -3,7 +3,7 @@
 extern int D_003E0710;
 extern int D_003E0708;
 extern char D_00455870[];
-extern void func_003260C8(char *a0);
+extern void ADXPS2_PrintfErr(char *a0);
 
 /* func_003388B0 -- DEAD-HEAD BOUNDARY DEFECT.
  * The declared span starts 24 B too early; the TRUE entry is 0x003388B0.
@@ -29,6 +29,6 @@ int func_003388B0(void) {
             return 0;
         }
     }
-    func_003260C8(D_00455870);
+    ADXPS2_PrintfErr(D_00455870);
     return 0;
 }

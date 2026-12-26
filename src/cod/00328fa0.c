@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 
 extern void Obj33F8_Tramp_0033F130_FCB0(void *a0);
-extern void func_0032EF68(void *a0, int a1);
+extern void aixp_pause_track(void *a0, int a1);
 extern int Obj3260_Tramp_00338788_D3E0(int a0, int a1);
 extern int Obj3290_Tramp_0033BF18_9058(void *a0);
 extern void func_003288E0(void *a0);
@@ -15,8 +15,8 @@ extern int MWSFSVM_Error(void *a0);
 
 
 
-__attribute__((section(".text.func_0032E090")))
-void func_0032E090(int *a0, int a1)
+__attribute__((section(".text.aixp_Pause")))
+void aixp_Pause(int *a0, int a1)
 {
     if (a0 == 0) {
         Obj33F8_Tramp_0033F130_FCB0(&D_00452D10);
@@ -27,7 +27,7 @@ void func_0032E090(int *a0, int a1)
     if (*((char *)a0 + 1) == 1) {
         return;
     }
-    func_0032EF68(a0, a1);
+    aixp_pause_track(a0, a1);
 }
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
@@ -36,8 +36,8 @@ void func_0032E090(int *a0, int a1)
 
 
 
-__attribute__((section(".text.func_0032AA30")))
-int func_0032AA30(int *a0, int a1)
+__attribute__((section(".text.adxt_SetOutVol")))
+int adxt_SetOutVol(int *a0, int a1)
 {
     int v;
     if (a0 == 0) {
@@ -57,8 +57,8 @@ int func_0032AA30(int *a0, int a1)
 
 
 
-__attribute__((section(".text.func_00328FA0")))
-void func_00328FA0(int *a0)
+__attribute__((section(".text.adxstm_OpenCvfs")))
+void adxstm_OpenCvfs(int *a0)
 {
     if (a0[0x14] == 0) {
         return;

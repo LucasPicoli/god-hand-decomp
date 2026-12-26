@@ -32,19 +32,19 @@ struct exc_3A1DF0 {
 	int err;
 };
 
-extern float func_003A2BB0(float x);			/* __ieee754_logf */
+extern float __ieee754_logf(float x);
 extern int isnanf(float x);			/* isnanf */
 extern int matherr(void *e);		/* matherr */
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);	/* __errno */
 extern const double D_0045EA00;				/* HUGE_VAL */
 
-__attribute__((section(".text.func_003A1DF0")))
-float func_003A1DF0(float x)
+__attribute__((section(".text.logf")))
+float logf(float x)
 {
 	struct exc_3A1DF0 exc;
 	float z;
 
-	z = func_003A2BB0(x);
+	z = __ieee754_logf(x);
 	if (D_0045F024 == -1 || isnanf(x) || x > (float)0.0)
 		return z;
 	exc.name = D_0045EA88;

@@ -15,8 +15,8 @@ void **mfCiGetInterface(void)
 extern void dvCiSetRootDir(char *dirname); /* DVCI: set the root directory */
 
 /* Touches the build banner, resets the DVCI root directory, and returns the DVCI function table. */
-__attribute__((section(".text.DVCI_GetInterface")))
-void **DVCI_GetInterface(void)
+__attribute__((section(".text.dvCiGetInterface")))
+void **dvCiGetInterface(void)
 {
     (void)D_003D90D0;
     dvCiSetRootDir(0);

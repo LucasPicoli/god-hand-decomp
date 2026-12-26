@@ -23,7 +23,7 @@ typedef struct {
 } StmReq;
 
 extern StmReqInfo D_00760D90;
-extern void SftrnHn_init(void *tm);
+extern void SFTST_Create(void *tm);
 extern void Obj35C0_SetField_0_C4C0(void *tm, int v);
 extern void Obj35C0_CopyPair_138_C4C8(void *tm, long long *p);
 extern void Obj35C0_CopyPair_148_C4E0(void *tm, long long *p);
@@ -33,13 +33,13 @@ extern void Obj35C0_SetField10_IfPositive_C528(void *tm, int v);
 extern void UTY_InitTmr(int v);
 extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 
-__attribute__((section(".text.func_0034ADB8")))
-int func_0034ADB8(char *hn, StmReq *req)
+__attribute__((section(".text.sfadxt_InitInf")))
+int sfadxt_InitInf(char *hn, StmReq *req)
 {
     long long t[4][2];
 
     if (D_00760D90.v[2] == 0 || D_00760D90.v[6] == 0)
-        return func_0034DD70(0, 0xFF000C06);
+        return SFLIB_SetErr(0, 0xFF000C06);
     req->info = D_00760D90;
     req->f00 = 0;
     req->f04 = 0;
@@ -62,7 +62,7 @@ int func_0034ADB8(char *hn, StmReq *req)
     t[2][1] = 1000000;
     t[3][0] = GetArrayElemA0C_35A1C8(hn, 0x42);
     t[3][1] = 1000000;
-    SftrnHn_init(hn + 0x1020);
+    SFTST_Create(hn + 0x1020);
     Obj35C0_SetField_0_C4C0(hn + 0x1020, GetArrayElemA0C_35A1C8(hn, 0x48));
     Obj35C0_CopyPair_138_C4C8(hn + 0x1020, t[0]);
     Obj35C0_CopyPair_148_C4E0(hn + 0x1020, t[1]);

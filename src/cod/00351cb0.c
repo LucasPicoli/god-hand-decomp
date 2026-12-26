@@ -40,7 +40,7 @@ int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, 
         return 0;
     *res = MPV_GetPicAtr(mpv, pic);
     if (*res != 0)
-        return func_0034DD70(hn, 0xFF000F05);
+        return SFLIB_SetErr(hn, 0xFF000F05);
     f40 = flags & 0x40;
     if (f40) {
         if (hn->mv.width > 0) {
@@ -101,6 +101,6 @@ int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, 
     sfmpv_CalcRepeatField(hn, pic, w->f110);
     sfmpv_ReformTc(hn, pic, pts, w->f110);
     sfmpv_SetHeadTtu(hn, pic);
-    SftimHn_recordLastFrame(hn, pic);
+    sfmpv_SetDecTtu(hn, pic);
     return sfmpv_FirstPicAtr(hn, mpv, pic, ck);
 }

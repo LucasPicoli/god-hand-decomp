@@ -39,7 +39,7 @@ int func_0038D168(struct _IO_FILE *fp, int c) {
                 return -1;
             func_003A5148(new_buf + (new_size - old_size), fp->_IO_read_base,
                           old_size);
-            UpdateGlobalPtrWithParam_3A7CC0(fp->_IO_read_base);
+            free(fp->_IO_read_base);
             (fp->_IO_read_base = new_buf, fp->_IO_read_ptr = new_buf + (new_size - old_size),
              fp->_IO_read_end = new_buf + new_size);
             fp->_IO_backup_base = fp->_IO_read_ptr;

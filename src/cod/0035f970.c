@@ -7,8 +7,8 @@ extern int D_003EE338[];                /* [0] open handle count, [1] number of 
 
 /* Open an SFX handle: take a free record, check the work size, set the record
  * up over the work buffer and create its Z and A handles. */
-__attribute__((section(".text.func_0035F970")))
-StageBuf *func_0035F970(int work, int size, int a2, int a3)
+__attribute__((section(".text.SFX_Create")))
+StageBuf *SFX_Create(int work, int size, int a2, int a3)
 {
     StageBuf *hn;
     void *zhn;

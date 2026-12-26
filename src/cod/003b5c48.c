@@ -40,7 +40,7 @@ int _sceSifLoadModuleBuffer(void *ptr, int arglen, char *args, int *modres)
     } else {
         D_00781980.result = 0;
     }
-    if (func_003B3128(D_00781B80, 6, 0, &D_00781980, 0x200,
+    if (sceSifCallRpc(D_00781B80, 6, 0, &D_00781980, 0x200,
                       &D_00781980, 8, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }

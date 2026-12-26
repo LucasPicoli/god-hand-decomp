@@ -85,7 +85,7 @@ void func_0037F0E0(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;
@@ -113,7 +113,7 @@ void func_0037F0E0(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;
@@ -156,7 +156,7 @@ void func_0037F0E0(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;
@@ -224,7 +224,7 @@ void func_0037F0E0(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;
@@ -244,7 +244,7 @@ void func_0037F0E0(char *self)
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
-                UpdateGlobalPtrWithParam_3A7CC0(orep);
+                free(orep);
             } else {
                 size_t di;
                 void **dfl;

@@ -7,8 +7,8 @@ extern void SFD_SetMpvCond(void *sfd, int a, int b);
 
 /* Set the Sofdec playback conditions for a picture of `w` x `h`: the rate (a count of the frame
  * pixels rounded to the nearest, 1000 per pixel) and the fixed defaults. */
-__attribute__((section(".text.SfdHn_setPlayConds")))
-void SfdHn_setPlayConds(SfdHn *hn, int unused, int w, int h)
+__attribute__((section(".text.MWSFCRE_SetCondSfd")))
+void MWSFCRE_SetCondSfd(SfdHn *hn, int unused, int w, int h)
 {
     void *sfd = hn->sfd;
     int count = 1;

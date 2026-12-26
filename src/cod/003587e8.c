@@ -12,7 +12,7 @@ int SFD_Destroy(void *a0) {
     int *p;
     int r;
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) {
-        return func_0034DD70(0, 0xFF000131);
+        return SFLIB_SetErr(0, 0xFF000131);
     }
     SFPLY_Stop(a0);
     SFHDS_FinishFhd((char *)a0 + 0x78);

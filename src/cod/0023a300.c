@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer();
-extern unsigned int func_0031ED08(float f12);
+extern unsigned int fptoui(float f12);
 #include "godhand/motion.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
@@ -650,5 +650,5 @@ void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13)
         }
         break;
     }
-    func_002A8578(s2, s1, t0, func_0031ED08(f12), f13, 0, 0);
+    func_002A8578(s2, s1, t0, fptoui(f12), f13, 0, 0);
 }
