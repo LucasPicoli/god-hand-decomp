@@ -135,8 +135,22 @@ void SFX_SetClipping(void *self, SfxCtxArg *b, int c, int d, int e, int f)
     SFX_ShiftYccPtrByPix(b, c, d);
 }
 
-extern int SFX_DecideTableAlph3(SfxTypeView *a, SfxModeView *b);
-INCLUDE_ASM("nonmatching", SFX_DecideTableAlph3);
+__attribute__((section(".text.SFX_DecideTableAlph3")))
+int SFX_DecideTableAlph3(SfxTypeView *a, SfxModeView *b) {
+    int ret;
+
+    if (a->unk4 == 0x51) {
+        return 4;
+    }
+    if (a->unk4 == 0x61) {
+        return 5;
+    }
+    if (!(b->unk94 ^ 0x51)) {
+        return 4;
+    }
+    ret = 5;
+    return ret;
+}
 
 __attribute__((section(".text.SFX_MakeTable")))
 void SFX_MakeTable(void *a, void *b, int mode)
