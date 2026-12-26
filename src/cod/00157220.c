@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float sceVu0InnerProduct(void *a0, void *a1);
 extern float capVu0Length(void *a0);
 
 /* sn-2.95.3-136 candidate. */
@@ -9,6 +8,7 @@ extern float capVu0Length(void *a0);
 
 
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 __attribute__((section(".text.GetDistCalcPointSegment")))
 float GetDistCalcPointSegment(void *a0, void *a1, void *a2, float *out) {

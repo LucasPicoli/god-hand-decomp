@@ -6,7 +6,6 @@
 
 extern const float D_003BD880[4];
 extern void sceVu0RotMatrix(void *dst, void *src, float *ang);
-extern float sceVu0InnerProduct(void *a0, void *a1);
 extern float capVu0Acos(float x);
 
 static __inline__ void RotMatrixOf(float m[4][4], float *ang)

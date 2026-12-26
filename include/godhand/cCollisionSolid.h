@@ -223,6 +223,9 @@ void func_00135348(cVec *out, cVec *center, cVec *a, cVec *b, cVec *c);
 /* Nonzero when the sphere at center with radius touches triangle a, b, c; on a
  * hit, copies the closest point on the triangle into hit if hit is non-null. */
 int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *hit);
+/* 1 when pt, a point on the plane of the triangle with corners tri[0], tri[1] and tri[2], lies
+ * inside it, or when the test that fails is within 1e-6 of 0; else 0. */
+int func_00136030(cVec *tri, cVec *pt);
 /* 1 when the capsule a0..a1 (radius r0, length len0) and the capsule b0..b1
  * (radius r1, length len1) touch, else 0 (002bc0f8.c; void *: 002bbdb8.c:135 and
  * 002bc470.c:94 pass byte frames and float pointers). */
