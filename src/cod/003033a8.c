@@ -2,6 +2,7 @@
 #include "godhand/cNode.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 /* Shared spin settings of an effect node. */
 typedef struct FxParam {
@@ -46,7 +47,6 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
 
 extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
 extern void MtxCopy(void *dst, void *src);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);
@@ -113,7 +113,7 @@ void func_003034A8(cFxDrift *self)
     self->delay = 0;
     MtxCopy(m, self->anchor->mtx);
     VU0_SQC2_VF0_MEM(&t, 0);
-    CopyVec3ToField30_147C40((float *)m, (float *)&t);
+    CopyVec3ToField30_147C40(m[0], &t);
     sceVu0ApplyMatrix(&p, m, &p);
     self->pos[0] = p.x;
     self->pos[1] = p.y;
@@ -193,7 +193,7 @@ void func_00304A48(cFxDrift *self)
     cNode_setLocalTranslation(&self->base, &work[2]);
     vecSet(&work[3], self->pos[0], self->pos[1], self->pos[2]);
     VU0_SQC2_VF0_MEM(&z, 0);
-    CopyVec3ToField30_147C40((float *)m, (float *)&z);
+    CopyVec3ToField30_147C40(m[0], &z);
     sceVu0ApplyMatrix(&work[3], m, &work[3]);
     self->pos[0] = work[3].x;
     self->pos[1] = work[3].y;
