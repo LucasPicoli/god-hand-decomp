@@ -1,3 +1,4 @@
+#include "godhand/ac3Hdr.h"
 #include "godhand/cObj.h"
 #define COBJBASE_NO_TYPEDEF
 #include "godhand/cObjBase.h"
@@ -13,7 +14,6 @@ extern void __as__22_IO_ostream_withassignR7ostream(void *a0, void *a1);
 extern void __as__22_IO_istream_withassignR7istream(void *a0, void *a1);
 extern int D_003BAFE0[];
 extern void __builtin_delete(void);
-extern void func_003B9DE0(void *);
 extern void func_001495A0(cObj *self);
 extern int D_0041EAF0;
 extern void func_001BD580(void *);
@@ -58,7 +58,7 @@ int func_003BA800(int *a0) {
     if (a0) {
         return *(int *)((char *)a0 + 4);
     }
-    func_003B9DE0(&D_00460AA8);
+    func_003B9DE0(D_00460AA8);
     return -1;
 }
 

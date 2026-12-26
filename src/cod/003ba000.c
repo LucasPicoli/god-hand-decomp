@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/ac3Hdr.h"
 
-extern void func_003B9DE0(char *a0);
 extern void AC3CNV_Stop(void);
 extern void ac3cnv_reset(void *a0);
 

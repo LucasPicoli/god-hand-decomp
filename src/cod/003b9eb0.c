@@ -1,6 +1,7 @@
 /* cygnus-2.96: AC3CNV_Create, takes a free 0x3C-byte work record for a buffer of at least 0x1800 bytes and
  * marks it in use. */
 #include "godhand/globals.h"
+#include "godhand/ac3Hdr.h"
 typedef struct {
     int used; /* 0x00 */
     int pad4;
@@ -9,7 +10,6 @@ typedef struct {
     char pad10[0x18 - 0x10];
     int state; /* 0x18 */
 } WorkRec;
-extern void func_003B9DE0(char *msg);
 extern WorkRec *ac3cnv_alloc_hndl(void);
 extern void *func_003A52F0(void *d, int c, unsigned int n);
 extern void ac3cnv_reset(WorkRec *w);

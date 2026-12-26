@@ -1,9 +1,9 @@
-/* include/godhand/ac3Hdr.h - the AC-3 frame header record and its lookup tables (CRI libsfd, src/cod/003ba3d8..).
+/* include/godhand/ac3Hdr.h - the AC-3 frame header's constants, lookup tables and error
+ * messages (CRI libsfd, func_003BA3D8 in src/cod/002b6310.c).
  *
  * The parser accepts a frame in either byte order (0B 77 or 77 0B), then
  * reads the sample-rate code (top two bits) and the frame-size code (low six
- * bits) of the next byte. Field names are ours, taken from the parser;
- * offsets are exact. A field nobody has named yet stays as unkNNN padding.
+ * bits) of byte 4, or byte 5 when the bytes are swapped. The results go to the feed (sjFeedCtl.h).
  */
 #ifndef GODHAND_AC3HDR_H
 #define GODHAND_AC3HDR_H
@@ -14,20 +14,14 @@
 #define AC3_FRMSIZ_NUM     0x26    /* valid frame-size codes */
 #define AC3_FRMSIZ_STRIDE  40      /* table row length, in words */
 
-typedef struct Ac3Hdr {
-    char unk00[0x28];
-    int swapped;                        /* 0x28 1 = bytes in 0B 77 order, 2 = swapped */
-    int sampleRate;                     /* 0x2C */
-    int bitRate;                        /* 0x30 */
-    int frameBytes;                     /* 0x34 frame length in bytes */
-} Ac3Hdr;
-
-extern int D_003FC518[AC3_FSCOD_NUM];
-extern int D_003FC528[AC3_FRMSIZ_NUM];
-extern int D_003FC5C8[];
+extern int D_003FC518[AC3_FSCOD_NUM + 1]; /* sample rates in Hz, then -1 */
+extern int D_003FC528[AC3_FRMSIZ_STRIDE]; /* bit rates in bits a second, then two -1 */
+/* frame lengths in 16-bit words, by sample rate and frame-size code */
+extern int D_003FC5C8[AC3_FSCOD_NUM][AC3_FRMSIZ_STRIDE];
 extern char D_00460978[];
 extern char D_004609A8[];
 extern char D_004609D8[];
+/* Pass msg to the error callback D_003FC7AC, when one is set (002b6310.c). */
 extern void func_003B9DE0(const char *msg);
 
 #endif
