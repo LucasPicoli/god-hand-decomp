@@ -50,7 +50,8 @@ void SeEmitter_update(SeEmitter *self)
     }
 }
 
-/* Scale the object's offset vector by its scale factor, except when the source is flagged and the object is still on its first frame pair. */
+/* Scale the object's velocity by its factor, except when the source is flagged and the object is
+ * still on its first frame pair. */
 
 
 typedef struct ScaleSrc {
@@ -65,7 +66,7 @@ typedef struct ScaleObj {
     unsigned char unk11C;
     unsigned char scaleOn;              /* 0x11D bit 0 */
     char unk11E[6];
-    float vec[3];                       /* 0x124 offset vector (x at 0x124) */
+    float vec[3];                       /* 0x124 velocity (EspAnim.vel) */
     float factor;                       /* 0x130 */
     char unk134[0xFA];
     short frameA;                       /* 0x22E */

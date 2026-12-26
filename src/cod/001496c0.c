@@ -127,10 +127,11 @@ void cOmBase_startCutTask(cOmBase *self) {
     D_003C2F84->task.flags = D_003C2F84->task.flags | SCENARIO_F_SOFT_EVENT;
 }
 
-/* An effect that steps through indexed frames; a different record from EspAnim (espSys.h), with the frame counter at 0x240. */
+/* The effect node of EspAnim (espSys.h: this method is one entry before func_002FD078 in the same
+ * tables, 0x44E0EC), as the method that steps indexed frames sees it: the counter is at 0x240. */
 typedef struct EspAnim2 {
     char unk000[0x110];
-    EspData *data;                      /* 0x110 */
+    espSpawn *data;                     /* 0x110 */
     char unk114[0x11C - 0x114];
     unsigned int flags;                 /* 0x11C */
     char unk120[0x23F - 0x120];
@@ -142,7 +143,6 @@ typedef struct EspAnim2 {
 } EspAnim2;
 
 #define ESP_F_RUN        0x04000000     /* flags: the effect is running */
-#define ESP_F_CLOCK      0x100          /* flags: advance through the clock function */
 #define ESP_F_REPEAT     0x02000000     /* flags: wrap the loop number */
 
 
@@ -157,7 +157,7 @@ void EspAnim2_stepLoop(EspAnim2 *self) {
     if ((self->flags & ESP_F_RUN) == 0) {
         return;
     }
-    if ((self->data->flags & ESP_DATA_PAUSE) == 0 && (self->flags & ESP_F_CLOCK) != 0) {
+    if ((self->data->flags & ESP_DATA_PAUSE) == 0 && (self->flags & ESP_ANIM_CLOCK) != 0) {
         func_002FA350(&self->frame);
     } else if ((D_00747A84 & SYSFLAG_SLOWMO) != 0) {
         func_002FA350(&self->frame);

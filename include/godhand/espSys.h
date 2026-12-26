@@ -84,47 +84,126 @@ extern void func_00306FC0(char *self, espMemNode *node);
 /* A frame-driven effect steps its frame timer each tick, by one or through
  * the clock function func_002FA350, and runs its indexed update when the
  * frame index reaches the end. */
-#define ESP_DATA_PAUSE   0x2000         /* EspData.flags: advance through the clock function */
+#define ESP_DATA_PAUSE   0x2000         /* espSpawn.flags: nodes ignore ESP_ANIM_CLOCK (0x2FD1C0) */
 #define SYSFLAG_SLOWMO   0x20000        /* bit of GameWork.flags5E4 */
 
-typedef struct EspData {
-    int unk00;
-    unsigned int flags;                 /* 0x04 ESP_DATA_PAUSE */
-} EspData;
+/* Bits of EspAnim.u.flags. */
+#define ESP_ANIM_CLOCK    0x100         /* advance through the clock function */
+#define ESP_ANIM_CLOCK_B1 0x1           /* ESP_ANIM_CLOCK in byte 1 of the word */
+#define ESP_ANIM_KEYSCALE 0x400000      /* scale by the keyframes in any scaleMode (0x2FD0A8) */
 
+/* EspAnim.scaleMode: how func_002FD078 steps the node's scale. */
+#define ESP_SCALE_SPEED   0             /* add a speed, up to a limit (0x2FD1B0) */
+#define ESP_SCALE_KEYS    1             /* the keyframes at the node's age (0x2FD09C) */
+#define ESP_SCALE_WAVE    2             /* a damped speed plus a sine wave (0x2FD328) */
+
+#define ESP_SPAWN_STRIDE  0x2F0
+
+/* A spawn record: what an emitter spawns, and the settings its nodes keep a pointer to. */
+typedef struct espSpawn {
+    unsigned char flags0;               /* 0x000 bit 7: the emitter follows nothing */
+    unsigned char flags1;               /* 0x001 bit 7: a node's y scale follows x (0x2FD13C) */
+    char unk002[2];
+    unsigned int flags;                 /* 0x004 ESP_DATA_PAUSE */
+    char unk008[0x94 - 0x8];
+    float dir[3];                       /* 0x094 func_00304F80 reads y (0x305044) */
+    float speed;                        /* 0x0A0 (0x3050B8) */
+    char unk0A4[0xBE - 0xA4];
+    signed char lock;                   /* 0x0BE */
+    char unk0BF[0x128 - 0xBF];
+    unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
+    char unk129[0x133 - 0x129];
+    unsigned char espNo;                /* 0x133 the particle kind an emitter emits */
+    char unk134[2];
+    unsigned char group;                /* 0x136 matches cEffectParam.unk74 */
+    char unk137[0x248 - 0x137];
+    /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the pair as
+     * a value and its speed (0x304BC8, 0x30433C). */
+    float radius;                       /* 0x248 of the circle nodes start on (0x304FC0) */
+    float speedScale;                   /* 0x24C multiplies speed (0x3050E0) */
+    char unk250[0x28E - 0x250];
+    unsigned char unk28E;               /* 0x28E nonzero: the seed comes from func_0031D098 */
+    char unk28F[0x2A0 - 0x28F];
+    unsigned int eventId;               /* 0x2A0 packed id of the event object */
+    char unk2A4[ESP_SPAWN_STRIDE - 0x2A4];
+} espSpawn;
+typedef char espSpawn_size_check[sizeof(espSpawn) == ESP_SPAWN_STRIDE ? 1 : -1];
+typedef char espSpawn_dir_check[(int)&((espSpawn *)0)->dir == 0x94 ? 1 : -1];
+typedef char espSpawn_speed_check[(int)&((espSpawn *)0)->speed == 0xA0 ? 1 : -1];
+typedef char espSpawn_espNo_check[(int)&((espSpawn *)0)->espNo == 0x133 ? 1 : -1];
+typedef char espSpawn_radius_check[(int)&((espSpawn *)0)->radius == 0x248 ? 1 : -1];
+typedef char espSpawn_speedScale_check[(int)&((espSpawn *)0)->speedScale == 0x24C ? 1 : -1];
+typedef char espSpawn_unk28E_check[(int)&((espSpawn *)0)->unk28E == 0x28E ? 1 : -1];
+typedef char espSpawn_eventId_check[(int)&((espSpawn *)0)->eventId == 0x2A0 ? 1 : -1];
+
+/* One keyframe of a node's scale. */
+typedef struct espScaleKey {
+    float t;                            /* share of the node's life, 0 to 1 */
+    float v;                            /* scale factor at t */
+} espScaleKey;
+
+/* The scale state of an effect node, by EspAnim.scaleMode. */
+typedef union espScale {
+    struct {
+        float vx, maxX;                 /* 0x00 added per tick, and the limit (0: none) */
+        float vy, maxY;                 /* 0x08 */
+    } speed;
+    struct {
+        float x, y;                     /* 0x00 the scale a key's factor multiplies */
+        espScaleKey key[4];             /* 0x08 */
+    } keys;
+    struct {
+        float x, y;                     /* 0x00 the scale without the wave */
+        float vx, vy;                   /* 0x08 added per tick */
+        float dampX, dampY;             /* 0x10 multiply vx and vy each tick */
+        short ampX, ampY;               /* 0x18 in hundredths */
+        short speedX, speedY;           /* 0x1C added to the phase per tick, 0: no wave */
+        short phaseX, phaseY;           /* 0x20 0x800 is a full turn */
+    } wave;
+} espScale;
+typedef char espScale_size_check[sizeof(espScale) == 0x28 ? 1 : -1];
+
+/* An effect node. */
 typedef struct EspAnim {
-    char unk000[0xF0];
-    cVtEnt *vtable;                     /* 0x0F0 */
+    cNode base;                         /* 0x000 */
     char unk0F4[0x110 - 0xF4];
-    EspData *data;                      /* 0x110 */
-    char unk114[0x11D - 0x114];
-    unsigned char lockFlags;            /* 0x11D bit 0: advance by the clock function */
-    char unk11E[0x124 - 0x11E];
-    float pos[3];                       /* 0x124 */
-    float unk130;
-    float vel[3];                       /* 0x134 */
-    char unk140[0x224 - 0x140];
+    espSpawn *data;                     /* 0x110 the record it was spawned from */
+    char unk114[0x11C - 0x114];
+    union {
+        unsigned int flags;             /* ESP_ANIM_* (0x2FD0A4) */
+        unsigned char byte[4];          /* EspAnim_step and func_002FBFB0 load byte 1 */
+    } u;                                /* 0x11C */
+    char unk120[0x124 - 0x120];
+    float vel[3];                       /* 0x124 */
+    float unk130;                       /* ScaleObj_applyScale multiplies vel by it */
+    float accel[3];                     /* 0x134 added to vel (0x2FC134) */
+    unsigned char scaleMode;            /* 0x140 ESP_SCALE_* */
+    char unk141[3];
+    espScale scale;                     /* 0x144 */
+    char unk16C[0x224 - 0x16C];
     unsigned short frameIdx;            /* 0x224 */
     char unk226[2];
     float frameT;                       /* 0x228 */
     unsigned short frameEnd;            /* 0x22C 0: no end */
     short key;                          /* 0x22E */
     short keyPrev;                      /* 0x230 */
-    char unk232[0x24C - 0x232];
+    char unk232[2];
+    float time;                         /* 0x234 age in frames, stepped at 0x2FCA9C */
+    short life;                         /* 0x238 in frames (0x2FD0BC) */
+    char unk23A[0x24C - 0x23A];
     unsigned char frameNum;             /* 0x24C */
     unsigned char frameNo;              /* 0x24D */
     char unk24E[2];
     float frame;                        /* 0x250 */
 } EspAnim;
-
-/* An emitter: one of the 0x100 slots MoveEmitter moves, spawning particles of kind rec->espNo. */
-typedef struct espEmitRec {
-    unsigned char flags0;               /* 0x00 bit 7: the emitter follows nothing */
-    char unk01[3];
-    unsigned int flags;                 /* 0x04 */
-    char unk08[0x133 - 0x8];
-    unsigned char espNo;                /* 0x133 the particle kind it emits */
-} espEmitRec;
+typedef char EspAnim_data_check[(int)&((EspAnim *)0)->data == 0x110 ? 1 : -1];
+typedef char EspAnim_flags_check[(int)&((EspAnim *)0)->u.flags == 0x11C ? 1 : -1];
+typedef char EspAnim_scaleMode_check[(int)&((EspAnim *)0)->scaleMode == 0x140 ? 1 : -1];
+typedef char EspAnim_accel_check[(int)&((EspAnim *)0)->accel == 0x134 ? 1 : -1];
+typedef char EspAnim_scale_check[(int)&((EspAnim *)0)->scale == 0x144 ? 1 : -1];
+typedef char EspAnim_time_check[(int)&((EspAnim *)0)->time == 0x234 ? 1 : -1];
+typedef char EspAnim_life_check[(int)&((EspAnim *)0)->life == 0x238 ? 1 : -1];
+typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
 
 /* The node an emitter rides on. */
 typedef struct espAnchor {
@@ -132,13 +211,15 @@ typedef struct espAnchor {
     float mtx[4][4];                    /* 0x80 world matrix, translation in row 3 */
 } espAnchor;
 
+/* An emitter: one of the 0x100 slots MoveEmitter moves, spawning particles of kind rec->espNo. */
 typedef struct espEmitter {
     cNode base;                         /* 0x000 */
     char unk0F4[0x100 - 0xF4];
-    espEmitRec *rec;                    /* 0x100 */
+    espSpawn *rec;                      /* 0x100 */
     espAnchor *parent;                  /* 0x104 */
     cGameObj *owner;                    /* 0x108 */
-    char unk10C[0x114 - 0x10C];
+    int unk10C;                         /* 0x10C */
+    int unk110;                         /* 0x110 */
     unsigned int flags;                 /* 0x114 */
     unsigned int flags2;                /* 0x118 */
     char unk11C[0x180 - 0x11C];
@@ -147,11 +228,14 @@ typedef struct espEmitter {
     short delay;                        /* 0x186 frames before it starts */
     char unk188[2];
     short unk18A;
-    char unk18C[0x1A0 - 0x18C];
+    short unk18C;                       /* 0x18C */
+    unsigned short unk18E;              /* 0x18E */
+    char unk190[0x1A0 - 0x190];
     cVec emitPos;                       /* 0x1A0 */
     cVec rot;                           /* 0x1B0 */
     cVec trans;                         /* 0x1C0 */
-    char unk1D0[0x224 - 0x1D0];
+    char unk1D0[0x220 - 0x1D0];
+    int seed;                           /* 0x220 func_00300E30 draws a new one for each node */
     unsigned short life;                /* 0x224 0: no limit */
     char unk226[2];
     float age;                          /* 0x228 */
@@ -161,6 +245,15 @@ typedef char espEmitter_size_check[sizeof(espEmitter) == 0x260 ? 1 : -1];
 
 void func_002FA350(float *frame);
 int EspAnim_step(EspAnim *self);
+/* Step the node's scale by scaleMode, or by the keyframes with ESP_ANIM_KEYSCALE. A node method:
+ * its address is in 31 table words, the first at 0x44E0F4. */
+void func_002FD078(EspAnim *self);
+/* Set node up from self's record and a new seed (func_00300EF8). */
+void func_00300E30(espEmitter *self, EspAnim *node);
+/* Set node up, move it to a random point of a circle of radius rec->radius around its translation
+ * and set its velocity along that direction and rec->dir[1], at rec->speed * rec->speedScale. An
+ * emitter method (0x44FD2C). */
+void func_00304F80(espEmitter *self, EspAnim *node);
 /* Set the end frame to len frames after the current one: always for mode 1,
  * for mode 0 only when that lengthens the run. */
 void EspAnim_setFramesLeft(EspAnim *self, unsigned short len, int mode);
