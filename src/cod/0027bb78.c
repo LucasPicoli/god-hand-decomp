@@ -9,10 +9,10 @@
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
 #include "godhand/cCamera.h"
+#include "godhand/motion.h"
 
 #define TURN_SPEED        0.049087387f  /* pi/64 a frame, scaled by speedRate */
 
-extern void SetMotionStep(void *a0, float f12);
 extern void func_0027BDD8(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_0027D300(char *self);

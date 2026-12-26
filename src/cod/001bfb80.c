@@ -11,7 +11,6 @@
 #include "godhand/heapArena.h"
 #include "godhand/espSys.h"
 
-extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
 extern char D_00754C30[];
@@ -70,7 +69,7 @@ void LineObj_checkWaterHit(cOmWeapon *self) {
         if (ChkLine(&self->base.posA, self->base.pos, v, 0, 7, 0, &hit.rec, 1, 0, 0, 0, 0, one) != 0
             && (hit.rec->surface & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
-            cSnd_SeCall(&D_005FEE00, 2, 0x50, self->base.pos, 0, 0);
+            cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
             self->waterHit = one;
         }
     }

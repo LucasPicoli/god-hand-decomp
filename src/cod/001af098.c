@@ -2,7 +2,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cSnd.h"
-extern void SetMotionStep(void *a0, float f12);
+#include "godhand/motion.h"
 extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *hit);
 extern void func_001B7EE0(void *a0, float fp12);
 extern void func_001AEEA8(void *self, int a1);

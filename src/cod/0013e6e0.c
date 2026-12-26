@@ -3,6 +3,7 @@
 #include "godhand/SlotUi.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/DispMgr.h"
+#include "godhand/DogRace.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 
@@ -74,26 +75,16 @@ void func_002D5708(Obj2D5708 *self, int flags)
     }
 }
 
-#define PANEL_ICON_NUM 4
-
-typedef struct Panel1ED7E0 {
-    int flags;                          /* 0x000 bit 0 = the icons are shown */
-    char unk004[0x60 - 4];
-    CustomIDWork icon[PANEL_ICON_NUM];  /* 0x060 */
-    char unk250[0x348 - 0x250];
-    int selected;                       /* 0x348 */
-} Panel1ED7E0;
-
-/* Hides the four icons and clears the shown bit and the selection. */
+/* Hides the start panel's elements 0..3 and ends its intro. */
 __attribute__((section(".text.Panel_hideIcons")))
-void Panel_hideIcons(Panel1ED7E0 *self)
+void Panel_hideIcons(DogRaceUi *self)
 {
-    CustomIDWork_SetDisp(&self->icon[0], 0);
-    CustomIDWork_SetDisp(&self->icon[1], 0);
-    CustomIDWork_SetDisp(&self->icon[2], 0);
-    CustomIDWork_SetDisp(&self->icon[3], 0);
-    self->selected = 0;
-    self->flags &= ~1;
+    CustomIDWork_SetDisp(&self->elem[0], 0);
+    CustomIDWork_SetDisp(&self->elem[1], 0);
+    CustomIDWork_SetDisp(&self->elem[2], 0);
+    CustomIDWork_SetDisp(&self->elem[3], 0);
+    self->introStep = 0;
+    self->flags &= ~DOGRACE_UI_F_INTRO;
 }
 
 /* Registers `sub` of the given kind in the first free slot. 1 if there was

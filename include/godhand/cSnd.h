@@ -207,6 +207,12 @@ cSndKindEnt *func_002D0B88(unsigned short id);
 int cSnd_BgmReqFromEnemies(void *self);
 /* Set the default system volumes and copy master and sub channels into the two triples. */
 void func_002C9E78(cSnd *self);
+/* Play sound-effect slot on a free voice, at pos or, when pos is 0, at the origin; 0 when the slot
+   isn't alive or no voice is free (cSnd.c). Retail's SeCall__4cSnd6eSeBlksPfUii. */
+int cSnd_SeCall(cSnd *self, int slot, short key1, float *pos, unsigned int idA, int idB);
+/* Stop the voice with this handle and keep the handle in the first free seStop entry; nothing for
+   handle 0 (002cbba0.c). */
+void cSnd_SeStop(cSnd *self, int handle);
 /* Play sound-effect slot on a voice bound to obj and its part. Slot 1 stands for
    the enemy group's own slot, found from owner if set, else from obj. */
 int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, struct cObj *obj, struct cObj *owner, struct cParts *part, unsigned int a6, int a7);

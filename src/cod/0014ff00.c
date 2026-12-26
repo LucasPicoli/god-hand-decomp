@@ -1,7 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cCamera.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/DogRace.h"
 #include "godhand/cScenario.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
@@ -13,7 +15,6 @@ extern unsigned char D_005864F0[];
 extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern int D_005E8658;
 extern void func_002BECB0();
-extern int cSnd_SeCall(void *a0, int a1, short a2, int a3, int a4, int a5);
 extern int D_00747470;
 extern void classFADE_kill(void *p);
 extern void cGameObjSortEnt_unguardedLinearInsert();
@@ -253,21 +254,23 @@ void func_001DBE18(Poker *self, BlackJackCard **slot)
 }
 
 __attribute__((section(".text.func_001EC820")))
-void func_001EC820(int a0)
+void func_001EC820(DogRace *self)
 {
     long v;
-    int p;
+    DogRaceDog *p;
 
-    v = *(unsigned int *)(a0 + 0x54);
+    /* unsigned: retail loads the flags with lwu (0x1EC830) */
+    v = (unsigned int)self->unk54;
     if ((v >> 11 & 1) == 0) {
-        p = func_001EC388(a0, 0);
+        p = func_001EC388(self, 0);
         if (p != 0) {
-            v = *(unsigned int *)(p + 0x30);
+            /* unsigned here too: lwu (0x1EC854) */
+            v = (unsigned int)p->flags;
             if ((v >> 2 & 1) == 0) {
                 return;
             }
-            *(int *)(a0 + 0x2A08) = cSnd_SeCall(&D_005FEE00, 2, 3, *(int *)(a0 + 0x200) + 0x210, 0, 0);
-            *(int *)(a0 + 0x54) |= 0x800;
+            self->se[2] = cSnd_SeCall(&D_005FEE00, 2, 3, &self->cam->eye.x, 0, 0);
+            self->unk54 |= 0x800;
         }
     }
 }

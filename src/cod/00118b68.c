@@ -14,7 +14,6 @@ extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void func_002DB7A8(void);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void SetMotionStep(void *a0, float f12);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
@@ -23,6 +22,7 @@ extern void cObjBase_addNullSpeed(void *a0, float f);
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/motion.h"
 
 __attribute__((section(".text.func_00118B68")))
 void func_00118B68(void *a0)

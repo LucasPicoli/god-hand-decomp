@@ -21,7 +21,6 @@ extern void cCollisionScroll_SetCollEnableByName(cCollisionScroll *self, long na
 extern void func_00124EC0(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
-extern void SetMotionStep(void *a0, float f12);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 

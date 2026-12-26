@@ -9,6 +9,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/player.h"
+#include "godhand/motion.h"
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void CallWithAndClearField698_12AC28(void *a0);
@@ -37,7 +38,6 @@ extern void func_001F6AF8(void *a0);
 extern char D_007474A0[];
 extern void func_00294AD8(void *a0);
 extern void func_00125F38(void *a0);
-extern float SetMotionStep(void *a0, float f);
 extern void func_00291D48(void *a0);
 extern void func_00292F68(void *a0);
 

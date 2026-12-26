@@ -13,20 +13,6 @@ extern "C" {
 #define DOGRACE_CAM_EYE_EASE    0.001f
 #define DOGRACE_CAM_LEAD        1.5f    /* how far ahead of the leader the target aims, past -35 */
 
-/* Copy the x, y and z of dog's object into pos, or the origin's when the dog has no
- * object. func_001EC388 inlines the same copy (0x1EC428-0x1EC480). */
-static __inline__ void DogRaceDog_getPos(DogRaceDog *dog, cVec *pos)
-{
-    cVec origin;
-
-    if (dog->obj != 0) {
-        cVec_copy3(pos, dog->obj->base.pos);
-    } else {
-        cVec_set4(&origin, 0.0f, 0.0f, 0.0f, 1.0f);
-        cVec_copy3(pos, &origin);
-    }
-}
-
 /* Move the race camera after the leading dog (func_001EC388's first, the smallest z). ofs is
  * the camera's start target minus its start eye (D_00568230 - D_00568220, the pair the race
  * passes to func_001EB718 at 0x1EAA08). While the target's z is above -35: when the dog's z is

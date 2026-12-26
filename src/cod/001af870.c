@@ -18,7 +18,6 @@ extern int MtxCopy();
 extern char D_005864F0[];
 extern void cGameObj_pickDropItem(void *a0);
 extern void SwitchToSecondPose(void *a0);
-extern void cSnd_SeStop(void *a0, int a1);
 
 __attribute__((section(".text.func_001AF870")))
 void func_001AF870(void *a0)

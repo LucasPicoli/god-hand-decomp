@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/DogRace.h"
+
 extern void cModel_calcParts(void *m);
 
 static inline void SetBit(int *w, int b) {
@@ -15,7 +17,7 @@ static inline void ClrBit(int *w, int b) {
 }
 
 __attribute__((section(".text.func_001EBE00")))
-void func_001EBE00(char *p, unsigned short idx, void *flag) {
+void func_001EBE00(DogRace *self, unsigned short idx, int flag) {
     int b1, b2, e;
     char *tbl;
     void **q;
@@ -27,10 +29,10 @@ void func_001EBE00(char *p, unsigned short idx, void *flag) {
         b1 = idx + 1;
         b2 = idx + 6;
         if (flag != 0) {
-            ClrBit((int *)(p + 0x54), b1);
-            SetBit((int *)(p + 0x54), b2);
+            ClrBit(&self->unk54, b1);
+            SetBit(&self->unk54, b2);
         } else {
-            tbl = p + 0x1C4;
+            tbl = (char *)self->scroll; /* the table is stepped in bytes */
             q = (void **)(tbl + idx * 8);
             m = *q;
             if (m != 0) {
@@ -40,8 +42,8 @@ void func_001EBE00(char *p, unsigned short idx, void *flag) {
                     *(float *)((char *)*q2 + 0x104) = -1.5707964f;
                     cModel_calcParts(*q);
                     cModel_calcParts(*q2);
-                    SetBit((int *)(p + 0x54), b1);
-                    ClrBit((int *)(p + 0x54), b2);
+                    SetBit(&self->unk54, b1);
+                    ClrBit(&self->unk54, b2);
                 }
             }
         }

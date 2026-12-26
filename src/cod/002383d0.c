@@ -11,7 +11,6 @@
 extern int D_007474A8;
 
 extern int Getplayer();
-extern float SetMotionStep(void *a0, float f);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
 extern void cObjBase_addNullSpeed(void *a0, float f12);

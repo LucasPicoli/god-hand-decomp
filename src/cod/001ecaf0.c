@@ -8,9 +8,6 @@
 
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
-extern void Panel_hideIcons(void *p);
-extern void func_001EDC28(void *p, int n);
-extern void func_001ED700(void *p, int n, int f);
 extern void SetCustomIDDispOneOrAll_1EE1C0(void *p, int n, int f);
 extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void CustomIDWork_setDispAllButEight(void *p, int a, int b);

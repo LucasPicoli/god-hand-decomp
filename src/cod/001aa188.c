@@ -4,9 +4,9 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/motion.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
-extern void SetMotionStep(void *a0, float f12);
 extern void cOmBase_blinkTick(void *a0);
 extern void func_001AADE0(void *a0);
 extern void cObjBase_SetSeqEffect(void *a0);
