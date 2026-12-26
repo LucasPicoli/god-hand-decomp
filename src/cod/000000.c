@@ -8,6 +8,7 @@
 #include "godhand/cOmbb.h"
 #include "godhand/pl00.h"
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/criCbTbl.h"
@@ -992,11 +993,9 @@ void Tramp_003A52F0_00333AD8(void) {
     func_003A52F0(D_003D9DC0, 0, 0x10);
 }
 
-extern void (*D_003E9D30)(void);
-
 __attribute__((section(".text.ADXB_ExecOneAhx")))
-void ADXB_ExecOneAhx(void) {
-    D_003E9D30();
+void ADXB_ExecOneAhx(ADX_BASIC *adxb) {
+    D_003E9D30(adxb);
 }
 
 typedef struct CGUnk_00343E00 { unsigned char unk[0x1D0]; } CGUnk_00343E00_t;
@@ -1362,7 +1361,7 @@ void std(CGUnk_3A6188_t *a0, short a1, short a2, int a3) {
 }
 
 __attribute__((section(".text.adxb_dec_cb_proc")))
-void adxb_dec_cb_proc(unsigned char *arg0)
+void adxb_dec_cb_proc(ADX_BASIC *adxb)
 {
   signed char b;
   int a2;
@@ -1370,17 +1369,17 @@ void adxb_dec_cb_proc(unsigned char *arg0)
   int a1;
   int a0arg;
   void (*fn)(int, int, int);
-  a2 = *((int *) (arg0 + 0x90));
-  f4 = *((int *) (arg0 + 0xF4));
-  b = *((signed char *) (arg0 + 0xE));
-  a1 = *((int *) (arg0 + 0x94));
+  a2 = adxb->ndecsmpl;
+  f4 = adxb->decCbLen;
+  b = adxb->nch;
+  a1 = adxb->ndeclen;
   a2 = a2 * b;
-  fn = *((void (**)(int, int, int)) (arg0 + 0xFC));
+  fn = adxb->decCb;
   a1 = a1 - f4;
   ;
   a1 = (a1 < 0) ? (a1 + 0x7FFFFFFF) : (a1);
-  fn(*((int *) (arg0 + 0x100)), a1, a2 << 1);
-  *((int *) (arg0 + 0xF4)) = *((int *) (arg0 + 0x94));
+  fn(adxb->decCbObj, a1, a2 << 1);
+  adxb->decCbLen = adxb->ndeclen;
 }
 
 __attribute__((section(".text.mpvlib_ChkFatal")))
@@ -2048,17 +2047,18 @@ extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_336588")))
 int Forward3A52F0_336588(int a0) { return func_003A52F0(a0, 0, 0x38); }
 
-extern int PL2ENC_Reset(int a0);
 __attribute__((section(".text.Forward3406D0_336E20")))
-int Forward3406D0_336E20(int a0) { return PL2ENC_Reset(*(int*)((char*)a0 + 0xE8)); }
+void Forward3406D0_336E20(ADX_BASIC *adxb) { PL2ENC_Reset(adxb->pl2enc); }
 
-extern int PL2ENC_Encode(int a0, short a1);
 __attribute__((section(".text.PL2LINK_Encode")))
-int PL2LINK_Encode(int a0, short a1) { return PL2ENC_Encode(*(int*)((char*)a0 + 0xE8), a1); }
+void PL2LINK_Encode(ADX_BASIC *adxb, short smpl, short *l, short *r) {
+    PL2ENC_Encode(adxb->pl2enc, smpl, l, r);
+}
 
-extern int PL2ENC_SetFrequency(int a0);
 __attribute__((section(".text.Forward340A20_336E58")))
-int Forward340A20_336E58(int a0) { return PL2ENC_SetFrequency(*(int*)((char*)a0 + 0xE8)); }
+void Forward340A20_336E58(ADX_BASIC *adxb, int sfreq) {
+    PL2ENC_SetFrequency(adxb->pl2enc, sfreq);
+}
 
 extern void func_0033F130(int a0);
 __attribute__((section(".text.Forward33F130_336E70")))

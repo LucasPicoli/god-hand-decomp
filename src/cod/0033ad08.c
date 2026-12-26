@@ -1,35 +1,36 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 
 __attribute__((section(".text.ADXB_DecodeHeaderAc3")))
-int ADXB_DecodeHeaderAc3(char *p) {
-    if (*(int *)(p + 0xC0) == 0) {
+int ADXB_DecodeHeaderAc3(ADX_BASIC *adxb, Sint8 *ibuf, Sint32 ibuflen) {
+    if (adxb->ac3 == 0) {
         return 0;
     }
-    *(int *)(p + 0x88) = 0;
-    *(short *)(p + 0x2) = 1;
-    *(int *)(p + 0x10) = 0x600;
-    *(unsigned char *)(p + 0xE) = 1;
-    *(unsigned char *)(p + 0xD) = 0x10;
-    *(int *)(p + 0x18) = 0x7FFFFFFF;
-    *(unsigned char *)(p + 0xF) = 0x7F;
-    *(short *)(p + 0x98) = 0xF;
-    *(int *)(p + 0x50) = 1;
-    *(int *)(p + 0x54) = 0x7F;
-    *(int *)(p + 0x58) = 0x600;
-    *(int *)(p + 0x5C) = *(int *)(p + 0x3C);
-    *(int *)(p + 0x60) = *(int *)(p + 0x40);
-    *(int *)(p + 0x64) = *(int *)(p + 0x44);
-    *(int *)(p + 0x8C) = 0;
-    *(short *)(p + 0x1C) = 0;
-    *(short *)(p + 0x24) = 0;
-    *(short *)(p + 0x26) = 0;
-    *(int *)(p + 0x20) = 0;
-    *(int *)(p + 0x28) = 0;
-    *(int *)(p + 0x2C) = 0;
-    *(int *)(p + 0x30) = 0;
-    *(int *)(p + 0x34) = 0;
-    *(int *)(p + 0x14) = 0xBB80;
+    adxb->total_ndecsmpl = 0;
+    adxb->hdcdflag = 1;
+    adxb->blknsmpl = 0x600;
+    adxb->nch = 1;
+    adxb->bps = ADXB_DEF_BPS;
+    adxb->total_nsmpl = ADXB_DEF_TOTAL;
+    adxb->blklen = ADXB_DEF_BLKLEN;
+    adxb->fmttype = ADXB_FMT_AC3;
+    adxb->dp.nch = 1;
+    adxb->dp.blksize = ADXB_DEF_BLKLEN;
+    adxb->dp.blknsmpl = 0x600;
+    adxb->dp.pcmbuf = adxb->pcmbuf;
+    adxb->dp.pcmbsize = adxb->pcmbsize;
+    adxb->dp.pcmbdist = adxb->pcmbdist;
+    adxb->curwpos = 0;
+    adxb->cof = 0;
+    adxb->nloop = 0;
+    adxb->lp_type = 0;
+    adxb->lp_ins_nsmpl = 0;
+    adxb->lp_spos = 0;
+    adxb->lp_sofst = 0;
+    adxb->lp_epos = 0;
+    adxb->lp_eofst = 0;
+    adxb->sfreq = ADXB_DEF_SFREQ;
     return 1;
 }
 

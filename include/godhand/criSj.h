@@ -83,7 +83,7 @@ extern Sint8 *SJ_SearchTag(SjChunk *ck, Sint8 *tag, Sint8 *endtag, SjChunk *tagc
 extern int GetVia4_Obj33C8_GetField_28_7818_327818(void *sj);
 extern int ADXSJD_GetLpStartOfst(void *sj);
 extern int GetVia4_Obj33C8_GetField_30_7860_327860(void *sj);
-extern int Forward33CFB8_327970(void *sj);
+extern void Forward33CFB8_327970(void *sj);
 extern void Forward33CFF8_327988(void *sj);
 extern void Obj3270_SetField_34(void *sj, int v);
 extern void Obj3270_SetField_3C(void *sj, int v);
@@ -91,5 +91,7 @@ extern void Obj3270_SetField_40(void *sj, int v);
 extern void Obj3270_SetField_44(void *sj, int v);
 extern void Obj3270_SetField_48_4C(void *sj, void (*fn)(char *), void *arg);
 extern void func_0033F130(const char *msg);
+/* An error callback: passes msg to func_0033F130. */
+extern void Forward33F130_3248D8(int a0, const char *msg);
 
 #endif /* GODHAND_CRISJ_H */

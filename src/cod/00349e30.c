@@ -1,5 +1,8 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/CriServer.h"
+#include "godhand/adxbObj.h"
+
 extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
 extern void sfmps_ExecServerSub(void);
@@ -17,7 +20,6 @@ extern void func_00368E80(void);
 extern void func_0036CCF0(void);
 extern int func_0036CD18(int);
 extern void sfxalp_InitLibWork(void);
-extern void AC3CNV_TermSupply(void);
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
 extern int func_0034C2D0(int a0, int a1, int a2, int a3);
@@ -80,7 +82,9 @@ __attribute__((section(".text.SFXA_Init")))
 void SFXA_Init(void) { sfxalp_InitLibWork(); }
 
 __attribute__((section(".text.func_003B9D30")))
-void func_003B9D30(void) { AC3CNV_TermSupply(); }
+void func_003B9D30(int ac3) {
+    AC3CNV_TermSupply((char *)ac3); /* ADX_BASIC keeps the decoder as an int */
+}
 
 __attribute__((section(".text.func_003B9DB0")))
 void func_003B9DB0(void) { Forward33B568_33B658(); }

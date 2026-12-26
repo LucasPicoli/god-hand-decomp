@@ -8,6 +8,8 @@
 
 #include "godhand/criSj.h"
 
+struct ADX_BASIC;
+
 #define ADXSJD_SLOTS 16
 #define ADXSJD_MAX_SJ 15        /* stream joints per slot, 0x0C..0x47 */
 
@@ -15,8 +17,8 @@ typedef struct AdxSjd {
     signed char used;           /* 0x00 1 while the slot is allocated */
     signed char unk01;          /* 0x01 */
     signed char nsj;            /* 0x02 number of stream joints */
-    char unk03;
-    void *adxb;                 /* 0x04 ADXB decoder handle */
+    signed char isAu;           /* 0x03 set for an AU stream, tested at 0x326D14 */
+    struct ADX_BASIC *adxb;     /* 0x04 the ADXB decoder */
     int owner;                  /* 0x08 creator argument */
     int sj[ADXSJD_MAX_SJ];      /* 0x0C stream joint handles */
     int unk48;                  /* 0x48 */

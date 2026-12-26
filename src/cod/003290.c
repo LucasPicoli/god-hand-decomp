@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
 /* ── External forward declarations ──────────────────────────────────────── */
 extern void Forward33B658_33E678(void);   /* target of Obj3290_Tramp_0033E678_9028 trampoline     */
@@ -7,7 +8,6 @@ extern void Forward33B670_33E690(void);   /* target of Obj3290_Tramp_0033E690_90
 extern void SVM_TestAndSet(void);   /* target of Obj3290_Tramp_0033BF18_9058 trampoline     */
 extern void NoOp_33E6A8(void);   /* target of Obj3290_Tramp_0033E6A8_9070 trampoline     */
 extern void NoOp_33E6B0(void);   /* target of Obj3290_Tramp_0033E6B0_9088 trampoline     */
-extern void func_0033F130(void *a0); /* target of Obj3290_TrampViaA1_0033F130_90A0 (arg-reroute)*/
 extern void Obj0000_Set_D_003D8488_3313F0(void);   /* target of Obj3290_Tramp_003313F0_9278 trampoline     */
 extern void GetD003D848C_3313E0(void);   /* target of Obj3290_Tramp_003313E0_9298 trampoline     */
 
@@ -47,13 +47,12 @@ int func_003297A8(int a0, int a1) {
 
 /* adxt_Create3D: 0x54 B, call adxt_Create then ADXT_AttachDolbyProLogicII if result non-null */
 extern int adxt_Create(int, int, int);
-extern int ADXT_AttachDolbyProLogicII(int, int, int);
 
 __attribute__((section(".text.adxt_Create3D")))
 int adxt_Create3D(int a0, int a1) {
     int p = adxt_Create(2, a0 + 0x400, a1 - 0x400);
     if (p != 0) {
-        ADXT_AttachDolbyProLogicII(p, a0, 0x400);
+        ADXT_AttachDolbyProLogicII((AdxPly *)p, a0, 0x400); /* adxt_Create returns it as an int */
         return p;
     }
     return p;

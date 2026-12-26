@@ -1,5 +1,6 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 
 /* cygnus-2.96 matched TU. */
 
@@ -26,11 +27,12 @@ extern void Forward33B670_338A10(void);
 extern float func_0032AE50(void *a0);
 
 __attribute__((section(".text.ADXB_EvokeExpandPl2")))
-int ADXB_EvokeExpandPl2(int a0, int a1) {
-    int *v1 = (int*)((char*)a0 + 0x48);
-    int s0 = *(int*)((char*)a0 + 8);
-    func_0033FAD0(s0, v1[0], a1, v1[5] + (v1[8] << 1), v1[5] + (v1[8] << 1) + (v1[7] << 1));
-    return ADXPD_Start(s0);
+void ADXB_EvokeExpandPl2(ADX_BASIC *adxb, Sint32 nblk) {
+    AdxDecPara *dp = &adxb->dp;
+    AdxDec *xpd = adxb->xpd;
+    Sint16 *obufL = dp->pcmbuf + dp->wpos;
+    func_0033FAD0(xpd, dp->ibuf, nblk, obufL, obufL + dp->pcmbdist);
+    ADXPD_Start(xpd);
 }
 
 __attribute__((section(".text.MWSST_CreateCoreHn")))

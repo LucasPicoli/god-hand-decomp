@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxbObj.h"
 
 extern int *GetD003EEA90_360D18(void);
 extern void func_0035FE20(int a0, int a1, int a2);
@@ -46,11 +47,11 @@ int CFTPS2_InitMaxAlpha(void) {
 
 
 __attribute__((section(".text.ADXB_EvokeExpandMono")))
-int ADXB_EvokeExpandMono(int *a0, int a1) {
-    int *p = (int *)((char *)a0 + 0x48);
-    int s0 = a0[2];
-    func_0033FA70(s0, p[0], a1, p[5] + (p[8] << 1), 0);
-    return ADXPD_Start(s0);
+void ADXB_EvokeExpandMono(ADX_BASIC *adxb, Sint32 nblk) {
+    AdxDecPara *dp = &adxb->dp;
+    AdxDec *xpd = adxb->xpd;
+    func_0033FA70(xpd, dp->ibuf, nblk, dp->pcmbuf + dp->wpos, 0);
+    ADXPD_Start(xpd);
 }
 
 /* SFX_ShiftYccPtrByPix -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).

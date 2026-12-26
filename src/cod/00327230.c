@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/Obj3290Pool.h"
+#include "godhand/adxbObj.h"
 
-extern int Obj33C8_GetField_18(void *sj);
 
 typedef struct SJ SJ;
 struct SJVT { char pad[0x24]; int (*f24)(SJ *, int); };

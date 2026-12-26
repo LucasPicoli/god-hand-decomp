@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/adxbObj.h"
 #include "godhand/sync.h"
 #include "godhand/globals.h"
 

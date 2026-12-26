@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxbObj.h"
 
-extern void ADXPD_Reset(int a0);
 extern int strlen(const char *a0);
 extern void func_00336330(void *a0, void *a1);
 extern void Forward33B658_3362E8(void);
@@ -11,12 +11,12 @@ extern int D_004551B8;
 
 
 __attribute__((section(".text.ADXB_Reset")))
-void ADXB_Reset(int *a0)
+void ADXB_Reset(ADX_BASIC *adxb)
 {
-    if (a0[1] == 3) {
-        ADXPD_Reset(a0[2]);
-        a0[35] = 0;
-        a0[1] = 0;
+    if (adxb->stat == 3) {
+        ADXPD_Reset(adxb->xpd);
+        adxb->curwpos = 0;
+        adxb->stat = 0;
     }
 }
 

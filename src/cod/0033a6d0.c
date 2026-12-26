@@ -1,13 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criSj.h"
+#include "godhand/adxbObj.h"
 
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
 extern void Forward33B658_3403C8(void);
 extern void pl2enc_SetPos(void *a0, int a1, int a2);
 extern void Forward33B670_3403E0(void);
-extern void (*D_003E9D50)(void);
-extern void ADXPD_Stop(void *a0);
 extern void func_00345090(void);
 extern int SFD_SetCond(void *a0, int a1, int a2);
 
@@ -33,19 +32,19 @@ void SJUNI_UngetChunk(SjUni *sj, int id, SjChunk *ck) {
 }
 
 __attribute__((section(".text.PL2ENC_SetPos")))
-void PL2ENC_SetPos(void *a0, int a1, int a2) {
+void PL2ENC_SetPos(void *enc, int x, int y) {
     Forward33B658_3403C8();
-    pl2enc_SetPos(a0, a1, a2);
+    pl2enc_SetPos(enc, x, y);
     Forward33B670_3403E0();
 }
 
 __attribute__((section(".text.ADXB_Stop")))
-void ADXB_Stop(void *obj) {
-    if (*(int *)((char*)obj + 0xE8) != 0) {
-        D_003E9D50();
+void ADXB_Stop(ADX_BASIC *adxb) {
+    if (adxb->pl2enc != 0) {
+        D_003E9D50(adxb);
     }
-    ADXPD_Stop(*(void **)((char*)obj + 0x8));
-    *(int *)((char*)obj + 0x4) = 0;
+    ADXPD_Stop(adxb->xpd);
+    adxb->stat = 0;
 }
 
 __attribute__((section(".text.MWSFFRM_SetShfCbFn")))

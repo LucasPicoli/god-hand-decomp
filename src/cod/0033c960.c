@@ -1,94 +1,83 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxHdr.h"
+#include "godhand/adxbObj.h"
 
 extern int (*D_003E9D48)(int a0, void *a1);
 extern void func_0033F1A8(void *a0, void *a1);
-extern int ADX_DecodeInfoExVer(int a0, int a1, void *a2, void *a3);
-extern void Obj33F8_StoreS16Trio_34_FA00(int a0, int a1, int a2, int a3);
-extern int ADX_DecodeInfoExADPCM2(int a0, int a1, void *a2);
-extern void ADXPD_SetCoef(int a0, int a1, int a2);
-extern void ADXPD_SetDly(int a0, void *a1, void *a2);
-extern void ADX_DecodeInfoAinf(int a0, int a1, void *a2, void *a3, void *t0, void *t1);
-
-extern void ADX_DecodeInfoExLoop(int a0, int a1, void *a2, void *a3, void *t0, void *t1,
-                          void *t2, void *t3, void *s0);
-
 
 __attribute__((section(".text.ADXB_DecodeHeaderAdx")))
-short ADXB_DecodeHeaderAdx(void *a0, int a1, int a2)
+int ADXB_DecodeHeaderAdx(ADX_BASIC *adxb, Sint8 *ibuf, Sint32 ibuflen)
 {
-    char *s0 = (char *)a0;
-    int b10[4];
-    int b20[4];
+    short dly0[2];
+    short dly1[2];
     short q[4];
     short h;
-    unsigned char v;
-    unsigned char ch;
+    Uint8 v;
+    Uint8 ch;
     short w0, w1, w2;
-    int *p = (int *)(s0 + 0x14);
-    char *e;
 
-    *(short *)(s0 + 0x2) = 1;
-    if (ADX_DecodeInfo(a1, a2, &h, s0 + 0xC, s0 + 0xD, s0 + 0xF, s0 + 0xE,
-                      s0 + 0x14, s0 + 0x18, s0 + 0x10) < 0) {
+    adxb->hdcdflag = 1;
+    if (ADX_DecodeInfo(ibuf, ibuflen, &h, &adxb->code, &adxb->bps, &adxb->blklen, &adxb->nch,
+                      &adxb->sfreq, &adxb->total_nsmpl, &adxb->blknsmpl) < 0) {
         return 0;
     }
-    if (*(char *)(s0 + 0xC) >= 5) {
-        if (*(int *)(s0 + 0xB4) == 0) {
+    if (adxb->code >= 5) {
+        if (adxb->ahx == 0) {
             func_0033F1A8(&D_00456888, &D_004568A8);
             return -1;
         }
-        *(char *)(s0 + 0xD) = 8;
-        *(char *)(s0 + 0xF) = *(char *)(s0 + 0xE) * 0xC0;
-        *(int *)(s0 + 0x10) = 0x60;
-        *(short *)(s0 + 0x98) = 0xA;
-        *(short *)(s0 + 0x1C) = 0;
-        *(short *)(s0 + 0x24) = 0;
-        *(short *)(s0 + 0x26) = 0;
-        *(int *)(s0 + 0x20) = 0;
-        *(int *)(s0 + 0x28) = 0;
-        *(int *)(s0 + 0x2C) = 0;
-        *(int *)(s0 + 0x30) = 0;
-        *(int *)(s0 + 0x34) = 0;
-        *(int *)(s0 + 0x88) = 0;
-        if (ADX_DecodeInfoExVer(a1, a2, &v, &ch) < 0) {
+        adxb->bps = 8;
+        adxb->blklen = adxb->nch * 0xC0;
+        adxb->blknsmpl = 0x60;
+        adxb->fmttype = ADXB_FMT_AHX;
+        adxb->cof = 0;
+        adxb->nloop = 0;
+        adxb->lp_type = 0;
+        adxb->lp_ins_nsmpl = 0;
+        adxb->lp_spos = 0;
+        adxb->lp_sofst = 0;
+        adxb->lp_epos = 0;
+        adxb->lp_eofst = 0;
+        adxb->total_ndecsmpl = 0;
+        if (ADX_DecodeInfoExVer(ibuf, ibuflen, &v, &ch) < 0) {
             return 0;
         }
         q[0] = 0;
-        if (func_0033D090(s0, v, ch, *(int *)(s0 + 0x18), &q[1], &q[2], &q[3]) < 0) {
+        if (func_0033D090(adxb, v, ch, adxb->total_nsmpl, &q[1], &q[2], &q[3]) < 0) {
             return -1;
         }
         if (D_003E9D48 != 0) {
-            D_003E9D48(*(int *)(s0 + 0xB4), q);
+            D_003E9D48(adxb->ahx, q);
         }
     } else {
-        if (ADX_DecodeInfoExVer(a1, a2, &v, &ch) < 0) {
+        if (ADX_DecodeInfoExVer(ibuf, ibuflen, &v, &ch) < 0) {
             return 0;
         }
-        if (func_0033D090(s0, v, ch, *(int *)(s0 + 0x18), &w0, &w1, &w2) < 0) {
+        if (func_0033D090(adxb, v, ch, adxb->total_nsmpl, &w0, &w1, &w2) < 0) {
             return -1;
         }
-        e = s0 + 0x1C;
-        Obj33F8_StoreS16Trio_34_FA00(*(int *)(s0 + 0x8), w0, w1, w2);
-        if (ADX_DecodeInfoExADPCM2(a1, a2, e) < 0) {
+        Obj33F8_StoreS16Trio_34_FA00(adxb->xpd, w0, w1, w2);
+        if (ADX_DecodeInfoExADPCM2(ibuf, ibuflen, &adxb->cof) < 0) {
             return 0;
         }
-        if (ADX_DecodeInfoExIdly(a1, a2, b10, b20) < 0) {
+        if (ADX_DecodeInfoExIdly(ibuf, ibuflen, dly0, dly1) < 0) {
             return 0;
         }
-        ADXPD_SetCoef(*(int *)(s0 + 0x8), *p, *(short *)e);
-        ADXPD_SetDly(*(int *)(s0 + 0x8), b10, b20);
-        ADX_DecodeInfoExLoop(a1, a2, s0 + 0x20, s0 + 0x24, s0 + 0x26, s0 + 0x28,
-                      s0 + 0x2C, s0 + 0x30, s0 + 0x34);
-        ADX_DecodeInfoAinf(a1, a2, s0 + 0xCC, s0 + 0xD0, s0 + 0xE0, s0 + 0xE2);
-        *(short *)(s0 + 0x98) = 0;
+        ADXPD_SetCoef(adxb->xpd, adxb->sfreq, adxb->cof);
+        ADXPD_SetDly(adxb->xpd, dly0, dly1);
+        ADX_DecodeInfoExLoop(ibuf, ibuflen, &adxb->lp_ins_nsmpl, &adxb->nloop, &adxb->lp_type,
+                             &adxb->lp_spos, &adxb->lp_sofst, &adxb->lp_epos, &adxb->lp_eofst);
+        ADX_DecodeInfoAinf(ibuf, ibuflen, &adxb->ainfLen, adxb->ainf, &adxb->defOutVol,
+                           adxb->defPan);
+        adxb->fmttype = ADXB_FMT_ADX;
     }
-    *(int *)(s0 + 0x50) = *(char *)(s0 + 0xE);
-    *(int *)(s0 + 0x54) = *(char *)(s0 + 0xF);
-    *(int *)(s0 + 0x58) = *(int *)(s0 + 0x10);
-    *(int *)(s0 + 0x5C) = *(int *)(s0 + 0x3C);
-    *(int *)(s0 + 0x60) = *(int *)(s0 + 0x40);
-    *(int *)(s0 + 0x64) = *(int *)(s0 + 0x44);
-    *(int *)(s0 + 0x8C) = 0;
+    adxb->dp.nch = adxb->nch;
+    adxb->dp.blksize = adxb->blklen;
+    adxb->dp.blknsmpl = adxb->blknsmpl;
+    adxb->dp.pcmbuf = adxb->pcmbuf;
+    adxb->dp.pcmbsize = adxb->pcmbsize;
+    adxb->dp.pcmbdist = adxb->pcmbdist;
+    adxb->curwpos = 0;
     return h;
 }

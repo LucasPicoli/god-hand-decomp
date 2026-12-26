@@ -2,6 +2,7 @@
  * chunk to the decoder. */
 #include "godhand/criSj.h"
 #include "godhand/adxsjd.h"
+#include "godhand/adxbObj.h"
 typedef struct {
     char f0;
     char st;
@@ -24,12 +25,10 @@ typedef struct {
     int f9C;
 } AdxSjHdrHn;
 
-extern int Obj33C8_GetShort_98(void *sj);
 extern int Obj3270_GetVia4_Obj33C8_10_77D0(AdxSjHdrHn *hn);
 extern int func_003279A0(AdxSjHdrHn *hn);
 extern int ADX_DecodeFooter(char *p, int len, short *out);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
-extern void ADXB_EntryData(void *sj, char *p, int len);
 extern void func_0033D218(void *sj);
 
 __attribute__((section(".text.adxsjd_decexec_start")))
@@ -48,7 +47,7 @@ void adxsjd_decexec_start(AdxSjHdrHn *hn)
         return;
     }
     in->vt->getChunk(in, 1, 0x7FFFFFFF, &hn->ck);
-    if (Obj33C8_GetShort_98(sj) == 0 && hn->ck.len >= 4
+    if (Obj33C8_GetShort_98(sj) == ADXB_FMT_ADX && hn->ck.len >= 4
         && (unsigned short)((*(unsigned short *)hn->ck.data << 8) | (unsigned char)hn->ck.data[1]) == 0x8001) {
         hn->st = 3;
         if (ADX_DecodeFooter(hn->ck.data, hn->ck.len, &h) == 0) {
@@ -93,9 +92,9 @@ void adxsjd_decexec_start(AdxSjHdrHn *hn)
         in->vt->ungetChunk(in, 1, &hn->ck);
         return;
     }
-    if (Obj33C8_GetShort_98(sj) == 10)
+    if (Obj33C8_GetShort_98(sj) == ADXB_FMT_AHX)
         in->vt->ungetChunk(in, 1, &hn->ck);
-    if (Obj33C8_GetShort_98(sj) == 15)
+    if (Obj33C8_GetShort_98(sj) == ADXB_FMT_AC3)
         in->vt->ungetChunk(in, 1, &hn->ck);
     ADXB_EntryData(sj, hn->ck.data, hn->ck.len);
     func_0033D218(sj);

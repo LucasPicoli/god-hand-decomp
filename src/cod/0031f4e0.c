@@ -1,6 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
 #include "godhand/adxm.h"
+#include "godhand/adxbObj.h"
+#include "godhand/adxsjd.h"
 
 extern void func_00324C50(void);
 extern void func_0032AF88(void);
@@ -32,8 +34,6 @@ extern void (*D_003F2000)(void);
 extern void (*D_003F2008)(void);
 extern void (*D_003F2010)(void);
 extern void (*D_003F2044)(void);
-extern void ADXB_Stop(int);
-extern void (*D_003E9D20)(void);
 extern void func_00335B88(int);
 extern int (*D_003F2004)(void);
 
@@ -188,8 +188,8 @@ void func_00336CE0(void)
 }
 
 __attribute__((section(".text.ADXB_CheckSpsd")))
-int ADXB_CheckSpsd(int a0) {
-    return func_003A50B4(a0, &D_00456900, 4) == 0;
+int ADXB_CheckSpsd(Sint8 *ibuf) {
+    return func_003A50B4(ibuf, &D_00456900, 4) == 0;
 }
 
 __attribute__((section(".text.mwsfrsc_InitVal")))
@@ -324,14 +324,16 @@ void func_003B9AF8(void) {
 
 __attribute__((section(".text.ADXSJD_Stop")))
 void ADXSJD_Stop(int *a0) {
-    ADXB_Stop(a0[1]);
-    *((char *)a0 + 1) = 0;
+    AdxSjd *slot = (AdxSjd *)a0; /* its callers pass it as int * or void * */
+
+    ADXB_Stop(slot->adxb);
+    slot->unk01 = 0;
 }
 
 __attribute__((section(".text.ADXB_ExecOneAc3")))
-void ADXB_ExecOneAc3(int *a0) {
-    if (a0[0x30]) {
-        D_003E9D20();
+void ADXB_ExecOneAc3(ADX_BASIC *adxb) {
+    if (adxb->ac3) {
+        D_003E9D20(adxb);
     }
 }
 

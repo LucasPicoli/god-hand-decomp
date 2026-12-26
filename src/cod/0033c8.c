@@ -1,19 +1,17 @@
-/* Struct: CGObj33C8_t — mixed byte/short/word fields +0xD..+0xCC; short array at +0xE2. */
+/* ADXB decoder: free, default parameters, field getters and the snapshot of the block decoder. */
 #include "godhand/criStm.h"
-#include "godhand/adxbLoop.h"
-#include "godhand/Obj33C8.h"
-#include "godhand/adxbPrm.h"
+#include "godhand/adxbObj.h"
 
 /* ── CALL CHAIN (4) — deferred ─────────────────────────── */
-/* Release the record and clear the whole object. */
+/* Release the block decoder and clear the whole object. */
 __attribute__((section(".text.ADXB_Destroy")))
-void ADXB_Destroy(Obj33C8 *self) {
+void ADXB_Destroy(ADX_BASIC *self) {
     if (self) {
-        Obj33F8 *rec = self->rec;
-        self->rec = 0;
-        ADXPD_Destroy(rec);
-        func_003A52F0(self, 0, OBJ33C8_SIZE);
-        self->state = 0;
+        AdxDec *xpd = self->xpd;
+        self->xpd = 0;
+        ADXPD_Destroy(xpd);
+        func_003A52F0(self, 0, sizeof(*self));
+        self->used = 0;
     }
 }
 
@@ -22,90 +20,90 @@ void ADXB_Destroy(Obj33C8 *self) {
  * 0x400-sample blocks with no end, the work block pointed at the output ring,
  * the default format copied in and the loop fields cleared. */
 __attribute__((section(".text.ADXB_SetDefPrm")))
-void ADXB_SetDefPrm(AdxbPrm *self) {
-    self->blkLen = ADXB_DEF_BLKLEN;
-    self->mode = 1;
+void ADXB_SetDefPrm(ADX_BASIC *self) {
+    self->blknsmpl = ADXB_DEF_BLKNSMPL;
+    self->hdcdflag = 1;
     self->sfreq = ADXB_DEF_SFREQ;
     self->nch = ADXB_DEF_NCH;
     self->bps = ADXB_DEF_BPS;
-    self->total = ADXB_DEF_TOTAL;
-    self->level = ADXB_DEF_LEVEL;
-    self->fmt = self->defFmt;
-    self->wkNch = ADXB_DEF_NCH;
-    self->wkLevel = ADXB_DEF_LEVEL;
-    self->wkBlkLen = ADXB_DEF_BLKLEN;
-    self->wkBuf = self->pcmbuf;
-    self->wkSize = self->pcmbsize;
-    self->wkDist = self->pcmbdist;
-    self->decCnt = 0;
-    self->lpType = 0;
-    self->lpFlag = 0;
-    self->lpCount = 0;
-    self->lpStart = 0;
-    self->lpStartOfst = 0;
-    self->lpEnd = 0;
-    self->lpEndOfst = 0;
-    self->lpLen = 0;
-    self->decPos = 0;
+    self->total_nsmpl = ADXB_DEF_TOTAL;
+    self->blklen = ADXB_DEF_BLKLEN;
+    self->fmttype = self->defFmt;
+    self->dp.nch = ADXB_DEF_NCH;
+    self->dp.blksize = ADXB_DEF_BLKLEN;
+    self->dp.blknsmpl = ADXB_DEF_BLKNSMPL;
+    self->dp.pcmbuf = self->pcmbuf;
+    self->dp.pcmbsize = self->pcmbsize;
+    self->dp.pcmbdist = self->pcmbdist;
+    self->curwpos = 0;
+    self->cof = 0;
+    self->nloop = 0;
+    self->lp_type = 0;
+    self->lp_ins_nsmpl = 0;
+    self->lp_spos = 0;
+    self->lp_sofst = 0;
+    self->lp_epos = 0;
+    self->lp_eofst = 0;
+    self->total_ndecsmpl = 0;
 }
 
 
 /* ── ACCESSOR / BRANCHED_LEAF (15) ─────────────────────────────────────── */
 __attribute__((section(".text.Obj33C8_SetFields_78_7C")))
-void Obj33C8_SetFields_78_7C(char *a0, int a1, int a2) {
-    *(int *)(a0 + 0x78) = a1;
-    *(int *)(a0 + 0x7C) = a2;
+void Obj33C8_SetFields_78_7C(ADX_BASIC *self, AdxbGetWrFn getwrfunc, void *getwrobj) {
+    self->getwrfunc = getwrfunc;
+    self->getwrobj = getwrobj;
 }
 
 __attribute__((section(".text.Obj33C8_GetShort_98")))
-int Obj33C8_GetShort_98(char *a0) {
-    return *(short *)(a0 + 0x98);
+int Obj33C8_GetShort_98(ADX_BASIC *self) {
+    return self->fmttype;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_14")))
-int Obj33C8_GetField_14(char *a0) {
-    return *(int *)(a0 + 0x14);
+int Obj33C8_GetField_14(ADX_BASIC *self) {
+    return self->sfreq;
 }
 
 __attribute__((section(".text.Obj33C8_GetByte_D")))
-int Obj33C8_GetByte_D(char *a0) {
-    return a0[0xD];
+int Obj33C8_GetByte_D(ADX_BASIC *self) {
+    return self->bps;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_10")))
-int Obj33C8_GetField_10(char *a0) {
-    return *(int *)(a0 + 0x10);
+int Obj33C8_GetField_10(ADX_BASIC *self) {
+    return self->blknsmpl;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_18")))
-int Obj33C8_GetField_18(char *a0) {
-    return *(int *)(a0 + 0x18);
+int Obj33C8_GetField_18(ADX_BASIC *self) {
+    return self->total_nsmpl;
 }
 
 __attribute__((section(".text.Obj33C8_GetShort_24")))
-int Obj33C8_GetShort_24(char *a0) {
-    return *(short *)(a0 + 0x24);
+int Obj33C8_GetShort_24(ADX_BASIC *self) {
+    return self->nloop;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_28")))
-int Obj33C8_GetField_28(char *a0) {
-    return *(int *)(a0 + 0x28);
+int Obj33C8_GetField_28(ADX_BASIC *self) {
+    return self->lp_spos;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_2C_OrZeroIfNull")))
-int Obj33C8_GetField_2C_OrZeroIfNull(char *a0) {
-    if (!a0) return 0;
-    return *(int *)(a0 + 0x2C);
+int Obj33C8_GetField_2C_OrZeroIfNull(ADX_BASIC *self) {
+    if (!self) return 0;
+    return self->lp_sofst;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_30")))
-int Obj33C8_GetField_30(char *a0) {
-    return *(int *)(a0 + 0x30);
+int Obj33C8_GetField_30(ADX_BASIC *self) {
+    return self->lp_epos;
 }
 
 __attribute__((section(".text.Obj33C8_GetField_34")))
-int Obj33C8_GetField_34(char *a0) {
-    return *(int *)(a0 + 0x34);
+int Obj33C8_GetField_34(ADX_BASIC *self) {
+    return self->lp_eofst;
 }
 
 /* Size of the ADX AINF chunk, 0 without one. */
@@ -127,19 +125,17 @@ short ADXB_GetDefPan(ADX_BASIC *self, int ch) {
 }
 
 /* ── CALL CHAIN (continued) ─────────────────────────────────────────────── */
-/* Reload the cached u16 values of the record behind the object. */
+/* Keep the block decoder's delay samples and key values. */
 __attribute__((section(".text.ADXB_TakeSnapshot")))
-void ADXB_TakeSnapshot(Obj33C8 *self) {
-    ADXPD_GetDly(self->rec, self->pairA, self->pairB);
-    Obj33F8_LoadU16Trio_34_FA10(self->rec, &self->trio[0], &self->trio[1], &self->trio[2]);
+void ADXB_TakeSnapshot(ADX_BASIC *self) {
+    ADXPD_GetDly(self->xpd, self->snapDly0, self->snapDly1);
+    Obj33F8_LoadU16Trio_34_FA10(self->xpd, &self->snapKey[0], &self->snapKey[1], &self->snapKey[2]);
 }
-extern void ADXPD_SetDly(AdxbDec *dec, unsigned short *a, unsigned short *b);
-extern void Obj33F8_StoreS16Trio_34_FA00(AdxbDec *dec, short x, short y, short z);
 
-/* Copy both loop point pairs, then the three loop start shorts, into the decoder. */
+/* Copy the kept delay samples and key values back into the block decoder. */
 __attribute__((section(".text.ADXB_RestoreSnapshot")))
-void ADXB_RestoreSnapshot(AdxbLoop *self)
+void ADXB_RestoreSnapshot(ADX_BASIC *self)
 {
-    ADXPD_SetDly(self->dec, &self->loopA, &self->loopB);
-    Obj33F8_StoreS16Trio_34_FA00(self->dec, self->loopStartX, self->loopStartY, self->loopStartZ);
+    ADXPD_SetDly(self->xpd, self->snapDly0, self->snapDly1);
+    Obj33F8_StoreS16Trio_34_FA00(self->xpd, self->snapKey[0], self->snapKey[1], self->snapKey[2]);
 }

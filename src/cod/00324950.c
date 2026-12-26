@@ -22,7 +22,6 @@ extern void func_00335D18(void *fn, int arg);
 extern void ADXT_SetDefSvrFreq(int a0);
 extern void Forward33B670_33E690(void);
 extern void Forward33F130_3248C0(void);
-extern void Forward33F130_3248D8(void);
 extern void func_00324910(void);
 extern void func_00324930(void);
 extern void func_003248F0(void);

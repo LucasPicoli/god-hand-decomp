@@ -1,4 +1,5 @@
 /* cygnus-2.96 */
+#include "godhand/CriServer.h"
 #include "godhand/globals.h"
 
 extern void func_003B9DE0(void *);

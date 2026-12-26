@@ -8,6 +8,7 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/globals.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/adxbObj.h"
 
 extern int D_00747A0C;
 extern char D_00468CF0[];
@@ -350,8 +351,9 @@ int htci_getnumtr_upper(char *p)
     return (long)a >> 32;
 }
 
-__attribute__((section(".text.pl2enc_Reset"))) void pl2enc_Reset(int a0) {
+__attribute__((section(".text.pl2enc_Reset"))) void pl2enc_Reset(void *enc) {
     int i;
+    char *a0 = enc;
     int *p = *(int **)(a0 + 8);
     int *q = *(int **)(a0 + 0xC);
     for (i = 0; i < 0x60; i++) {
