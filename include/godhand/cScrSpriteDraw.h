@@ -107,6 +107,12 @@ void cScrSpriteDraw_drawTexCentered(cScrSpriteDraw *self, unsigned int tex,
  * v[3] or v[2] corner at (x, y)). The outline of a w x h rectangle rotated by angle. */
 void cScrSpriteDraw_drawRectLine(cScrSpriteDraw *self, float x, float y, float w, float h,
                                  float angle, unsigned int color, float scale, int mode);
+/* Texture tex on a w x h quad rotated by angle and anchored at (x, y) by mode (0 centres it,
+ * 1 to 4 put v[0], v[1], v[2] or v[3] there, any other leaves them unset), scaled by scale and
+ * tinted by color (002c5ea8.c). */
+void func_002C5EA8(cScrSpriteDraw *self, void *tex, unsigned int color, unsigned int mode,
+                   float x, float y, float w, float h, float angle,
+                   float u0, float v0, float u1, float v1, float scale);
 
 /* cScrSheet and its two functions are project names: the ELF names no such class.
  * One cell of a sprite sheet: its texture (-1 = the sheet's default) and its UV rectangle. */
