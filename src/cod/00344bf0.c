@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
-__attribute__((section(".text.func_00344BF0")))
-int func_00344BF0(unsigned int fmt)
+__attribute__((section(".text.mwl_convBufFmtFromSFD")))
+int mwl_convBufFmtFromSFD(unsigned int fmt)
 {
     int ret;
 

@@ -51,8 +51,8 @@ extern void func_00355880(unsigned int chcr);   /* setD4_CHCR */
 #define VIF1_STAT  (*(volatile unsigned int *) 0x10002010)
 #define VIF1_FBRST (*(volatile unsigned int *) 0x10002020)
 
-__attribute__((section(".text.func_00355E88")))
-int func_00355E88(ViBuf *b)
+__attribute__((section(".text.viBufStopDMA")))
+int viBufStopDMA(ViBuf *b)
 {
     WaitSema(b->sema);
     b->active = 0;

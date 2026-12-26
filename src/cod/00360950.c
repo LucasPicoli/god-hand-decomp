@@ -22,8 +22,8 @@ extern int NameTable_getValue(const char *name, int *out);
 extern void Obj0000_Set_D_003EEA70_360C80(long long v);
 
 /* Initialize the EE hardware timer channel and double-buffered 64-bit tick state. */
-__attribute__((section(".text.func_00360950")))
-void func_00360950(int id)
+__attribute__((section(".text.UTY_InitTmr")))
+void UTY_InitTmr(int id)
 {
     int val;
 

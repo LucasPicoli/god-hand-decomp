@@ -12,7 +12,7 @@ int func_00369FB8(MpvHandle *hn, SjObj *sj)
     int r;
 
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn) != 0) {
-        return func_00369F20(0, 0xFF03020A);
+        return MPVERR_SetCode(0, 0xFF03020A);
     }
     err = 0xFF030305;
     for (;;) {
@@ -28,5 +28,5 @@ int func_00369FB8(MpvHandle *hn, SjObj *sj)
             break;
         }
     }
-    return func_00369F20(hn, err);
+    return MPVERR_SetCode(hn, err);
 }

@@ -20,7 +20,7 @@ extern void SfdTrack_getObj(int, int, int *);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
 extern long long SFBUF_UpdateFlowCnt(long long, int);
 extern void MWSFD_Free(int *a0, int a1);
-extern void func_00352AA0(int *a0, int *a1);
+extern void sfmpv_NextTc(int *a0, int *a1);
 extern void SFTIM_Tc2Time(int *a0, int *a1, int *a2);
 extern int D_003EE278;
 extern int SuspendThread(int threadId);
@@ -250,7 +250,7 @@ int sfmpv_CalcVideoTotTime(int *a0) {
     if (*(int*)((char*)a0 + 0xD98) == 0) {
         return 0;
     }
-    func_00352AA0((int*)((char*)a0 + 0xD9C), buf);
+    sfmpv_NextTc((int*)((char*)a0 + 0xD9C), buf);
     buf[6] = 0;
     SFTIM_Tc2Time(buf, (int*)((char*)buf + 0x20), (int*)((char*)buf + 0x24));
     return *(int*)((char*)buf + 0x20) - *(int*)((char*)s0 + 0x24);
@@ -276,7 +276,7 @@ int MPV_GetBitRate(MpvHandle *hn, unsigned int *rate)
     int r;
     r = Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn);
     if (r != 0) {
-        return func_00369F20(0, 0xFF03020Du);
+        return MPVERR_SetCode(0, 0xFF03020Du);
     }
     *rate = hn->bitRate;
     return 0;
@@ -380,7 +380,7 @@ int MPV_Destroy(MpvHandle *hn)
     int r;
     r = Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn);
     if (r != 0) {
-        return func_00369F20(0, 0xFF030201);
+        return MPVERR_SetCode(0, 0xFF030201);
     }
     func_0036C688(hn);
     func_0036C440(hn, 0x40C);
@@ -609,7 +609,7 @@ int SFD_GetFps(int a0, int *a1) {
 __attribute__((section(".text.MPV_GetLinkFlg")))
 int MPV_GetLinkFlg(MpvHandle *hn, int *a1, int *a2) {
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn)) {
-        return func_00369F20(0, 0xFF03020Eu);
+        return MPVERR_SetCode(0, 0xFF03020Eu);
     }
     *a1 = hn->d;
     *a2 = hn->e;

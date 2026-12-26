@@ -1,4 +1,5 @@
-/* cygnus-2.96: func_00350718, per-frame movie step: skipped while element 5 is unset or the handle is idle. */
+/* cygnus-2.96: sfmpv_ExecServerSub, per-frame movie step: skipped while element 5 is unset or
+ * the handle is idle. */
 extern int GetArrayElemA0C_35A1C8(char *hn, int i);
 extern int sfmpv_GetTermDst(char *hn);
 extern void sfmpv_SetCondY16(char *hn);
@@ -7,8 +8,8 @@ extern int sfmpv_DecodeSomePic(char *hn);
 extern void sfmpv_ChkPrepFlg(char *hn);
 extern void sfmpv_ChkTermFlg(char *hn);
 
-__attribute__((section(".text.func_00350718")))
-int func_00350718(char *hn)
+__attribute__((section(".text.sfmpv_ExecServerSub")))
+int sfmpv_ExecServerSub(char *hn)
 {
     int r = GetArrayElemA0C_35A1C8(hn, 5);
     int res;

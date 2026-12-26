@@ -25,7 +25,7 @@ extern SfdDecIds D_00766BD8;
 extern void sfmpv_InitFrmObj(StmSlot *s, int *ids, int n);
 extern void sfmpv_InitPicAtr(void *que);
 extern void sfmpv_InitComplementPts(void *win);
-extern void func_00354B40(void *work);
+extern void sfmpv_InitPicUsr(void *work);
 
 /* Fields of the handle that sftim.h does not name yet (offsets from the handle). */
 #define SFPLY_STATE(hn)   (*(int *)((char *)(hn) + 0x48))
@@ -68,10 +68,10 @@ int sfply_CanStart(SftimHn *hn)
     if (GetArrayElemA0C_35A1C8(hn, 5) == 1 && SFPLY_ERRF28(err) == 0) {
         return 0;
     }
-    if (GetArrayElemA0C_35A1C8(hn, 6) == 1 && func_0034CAD0(hn, 2) > 0) {
+    if (GetArrayElemA0C_35A1C8(hn, 6) == 1 && SFBUF_RingGetDataSiz(hn, 2) > 0) {
         return 0;
     }
-    if (Obj35C0_IsIndexedSet_1F3C_C380(hn, 1) != 0 && func_0034CAD0(hn, 0) > 0) {
+    if (Obj35C0_IsIndexedSet_1F3C_C380(hn, 1) != 0 && SFBUF_RingGetDataSiz(hn, 0) > 0) {
         return 0;
     }
     if (GetArrayElemA0C_35A1C8(hn, 5) == 1 && sfply_EnoughViData(hn) != 0) {
@@ -198,7 +198,7 @@ int SfdDec_init(void *hn, SfdDecMgr *mgr)
     mgr->unk110 = 0;
     mgr->unk114 = 0x7FFFFFFF;
     sfmpv_InitComplementPts(mgr->win);
-    func_00354B40(mgr->work);
+    sfmpv_InitPicUsr(mgr->work);
     for (i = SFDDEC_SLOT_NUM - 1; i >= 0; i--) {
         mgr->slot[i].unk54 = (int)&mgr->ent[i];
     }

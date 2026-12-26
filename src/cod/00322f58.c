@@ -395,8 +395,8 @@ void func_0032EBD8(void) {
     Obj33F8_NoOp_FCA8();
 }
 
-__attribute__((section(".text.func_00348B20")))
-void func_00348B20(void) {
+__attribute__((section(".text.MWSFSVM_EntryWaitVsyncFunc")))
+void MWSFSVM_EntryWaitVsyncFunc(void) {
     Obj0000_Set_D_007588C0_Fields_0_1_33BF88((int)Forward3466C0_348B78, 0);
     Obj0000_Set_D_007588C8_Args_0_1_33BFA0((int)Forward3466D8_348B90, 0);
 }

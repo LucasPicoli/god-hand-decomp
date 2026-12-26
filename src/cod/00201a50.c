@@ -45,8 +45,8 @@ int func_00201A50(void)
     return sceCdDiskReady(1) == 2;
 }
 
-__attribute__((section(".text.func_003571D0")))
-void func_003571D0(void)
+__attribute__((section(".text.SFPLY_Init")))
+void SFPLY_Init(void)
 {
     sfply_ChkCondDfl();
     D_003EE304 = 0;

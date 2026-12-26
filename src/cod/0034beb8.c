@@ -44,7 +44,7 @@ void sftim_CntupHnVbIn(int a0)
     if (sftim_IsTimeIncre(a0) != 0) {
         t[0xAA] += t[0xAB];
     }
-    if (func_0035A7A0(a0, a0 + 0xD30) != 0) {
+    if (sftim_IsVbinStIncre(a0, a0 + 0xD30) != 0) {
         t[0xB3] += t[0xAB];
     }
 }

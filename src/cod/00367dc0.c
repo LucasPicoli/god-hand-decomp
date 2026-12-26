@@ -67,8 +67,8 @@
     }
 
 /* Parses an MPEG-1 packet header (stream ID, packet length, optional STD buffer size and PTS/DTS) into obj->pkt. */
-__attribute__((section(".text.func_00367DC0")))
-void func_00367DC0(MpsDec *obj, unsigned char *buf, int *outHdrLen, int lenBytes)
+__attribute__((section(".text.mpsdec_DecPketHd")))
+void mpsdec_DecPketHd(MpsDec *obj, unsigned char *buf, int *outHdrLen, int lenBytes)
 {
     MpsPktHd *pkt = &obj->pkt;
     char *ptr = (char *)(((unsigned int)buf + 3) & -4);

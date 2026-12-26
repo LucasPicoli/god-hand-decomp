@@ -15,14 +15,14 @@ int mpsdec_DecOneHd(MpsDec *d, unsigned char *p, int unused, int *len, int *kind
     switch (k) {
     case MPS_DELIM_PACK:
         ret = 1;
-        func_003670E8(d, p, len);
+        mpsdec_DecPackHd(d, p, len);
         break;
     case MPS_DELIM_SYSHDR:
         ret = 1;
         mpsdec_DecSysHd(d, p, len);
         break;
     case MPS_DELIM_PES:
-        func_00367DC0(d, p, len, d->pktLenBytes);
+        mpsdec_DecPketHd(d, p, len, d->pktLenBytes);
         /* Retail reads the stream id's low byte (lbu at 0x3670C4); the int read: 1 instruction differs. */
         if (d->pktCb != 0)
             d->pktCb(d->pktCbObj, (unsigned char)d->pkt.streamId, d->pkt.pts);

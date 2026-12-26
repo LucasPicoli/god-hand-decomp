@@ -45,8 +45,8 @@ extern void MWSFSFX_Init(void);
 extern void mwsflib_SetSvrFunc(SfdInitPrm *prm);
 
 /* Initialize the Sofdec movie library subsystems on first call and increment the init count. */
-__attribute__((section(".text.func_003452D8")))
-void func_003452D8(SfdInitPrm *prm)
+__attribute__((section(".text.mwPlyInitSfdFx")))
+void mwPlyInitSfdFx(SfdInitPrm *prm)
 {
     SfdInitPrm loc;
 

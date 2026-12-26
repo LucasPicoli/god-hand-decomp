@@ -413,8 +413,8 @@ void SFXZ_MakeCnvZTbl(int a0, int a1, int a2) {
     sfxzmv_MakeCnvZTbl(s0, sp0, sp4, s1);
 }
 
-__attribute__((section(".text.func_0036BF60")))
-void func_0036BF60(int a0) {
+__attribute__((section(".text.mpvlib_InitClip")))
+void mpvlib_InitClip(int a0) {
     int s0;
 
     func_0036BFB0(a0);

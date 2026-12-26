@@ -40,8 +40,8 @@ int SFH_AnlyFtrShcFixFlg(void *a0, int a1, int *out)
     return 1;
 }
 
-__attribute__((section(".text.func_0034E140")))
-int func_0034E140(void)
+__attribute__((section(".text.SFMPS_Init")))
+int SFMPS_Init(void)
 {
     int r;
     if (func_0034E1B0() != 0) {

@@ -7,7 +7,7 @@
 /* ── Forward declarations for external called functions ──────────────────── */
 extern void SJRBF_Init(void);
 extern void SJRBF_Finish(void);
-extern void func_003571D0(void);
+extern void SFPLY_Init(void);
 extern void Forward35D538_34D048(void);
 extern void func_0034D068(void);
 extern int Forward33B568_33B658(void);
@@ -159,10 +159,10 @@ void Thunk_func_003394A0(void) { SJRBF_Init(); }
 __attribute__((section(".text.Thunk_func_00339520")))
 void Thunk_func_00339520(void) { SJRBF_Finish(); }
 
-/* ── Call_3571D0_Then_4D048: jal func_003571D0 + j Forward35D538_34D048 ─────────────────── */
+/* ── Call_3571D0_Then_4D048: jal SFPLY_Init + j Forward35D538_34D048 ─────────────────── */
 __attribute__((section(".text.Call_3571D0_Then_4D048")))
 void Call_3571D0_Then_4D048(void) {
-    func_003571D0();
+    SFPLY_Init();
     Forward35D538_34D048();
 }
 

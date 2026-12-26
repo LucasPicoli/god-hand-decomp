@@ -13,8 +13,8 @@ extern int GetArrayElemA0C_35A1C8(int *a0, int a1);
 
 
 
-__attribute__((section(".text.func_0034E1F0")))
-int func_0034E1F0(char *a0) {
+__attribute__((section(".text.sfmps_ExecServerSub")))
+int sfmps_ExecServerSub(char *a0) {
     int r;
     if (sfmps_GetTermDst(a0) == 1)
         return 0;

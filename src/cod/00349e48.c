@@ -1,4 +1,4 @@
-/* cygnus-2.96: func_00349E48, one decode step of an active movie handle. */
+/* cygnus-2.96: sfadxt_ExecServerSub, one decode step of an active movie handle. */
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);
 extern int sfadxt_GetTermDst(void *hn);
 extern void func_00349EE8(void *hn);
@@ -9,8 +9,8 @@ extern void sfadxt_SetAdxtHd(void *hn);
 extern void sfadxt_SetSvrFreq(void *hn);
 extern void sfadxt_HeadDecCallBack(void *hn);
 
-__attribute__((section(".text.func_00349E48")))
-int func_00349E48(void *hn)
+__attribute__((section(".text.sfadxt_ExecServerSub")))
+int sfadxt_ExecServerSub(void *hn)
 {
     int v;
     int ret;

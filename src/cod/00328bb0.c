@@ -3,7 +3,7 @@
 #include "godhand/Obj3290Pool.h"
 #include "godhand/sftim.h"
 
-extern void func_00352AA0(SftimTc *src, SftimTc *dst);
+extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
 
 /* If the pool lock is free, take it, step every stream in use, then release it. */
 __attribute__((section(".text.func_00328BB0")))
@@ -49,7 +49,7 @@ void Sftim_setTimecode(SftimHn *hn, MpvPicAtr *info, long time, int update)
         return;
     }
     if (update != 0) {
-        func_00352AA0(&tim->rec[1].tc, &tim->tc);
+        sfmpv_NextTc(&tim->rec[1].tc, &tim->tc);
         tim->fld[0].fieldB = tim->tc.fieldB;
         tim->fld[ofs].fieldB = tim->tc.fieldB;
         return;

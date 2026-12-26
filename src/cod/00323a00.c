@@ -327,8 +327,8 @@ int SFPLY_Stop(char *a0)
     return r;
 }
 
-__attribute__((section(".text.func_00344C30")))
-int func_00344C30(int a0)
+__attribute__((section(".text.mwl_convPtypeFromSFD")))
+int mwl_convPtypeFromSFD(int a0)
 {
     int r;
 

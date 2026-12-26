@@ -61,8 +61,8 @@
         }
 
 /* Parses an MPEG-1 pack header from buf into obj->pack (SCR, version flag, mux rate) and writes 12 to *outLen. */
-__attribute__((section(".text.func_003670E8")))
-void func_003670E8(MpsDec *obj, unsigned char *buf, int *outLen)
+__attribute__((section(".text.mpsdec_DecPackHd")))
+void mpsdec_DecPackHd(MpsDec *obj, unsigned char *buf, int *outLen)
 {
     MpsPackHd *pack = &obj->pack;
     char *ptr = (char *)(((unsigned int)buf + 4) & -4);

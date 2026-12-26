@@ -14,7 +14,7 @@ extern void Obj35E8_SetField_70(int *a0, void *a1);
 extern void func_00365D18(void);
 extern void CFT_Ycc420mbToA256UserTable(void);
 extern void CFT_MakeArgb8888Alp3211Tbl(void);
-extern void func_00366110(void);
+extern void CFT_MakeArgb8888Alp3110Tbl(void);
 extern void CFT_MakeArgb8888ColAdjTbl(void);
 
 /* MATCH via cygnus-2.96. */
@@ -99,7 +99,7 @@ int func_0035F788(int *a0, int a1, int a2)
     Obj35E8_SetField_6C(a0, (void *)&CFT_Ycc420mbToA256UserTable);
     Obj35E8_SetIndirect_30_18(a0, (void *)&CFT_MakeArgb8888AlpLumiTbl);
     Obj35E8_SetIndirect_30_20(a0, (void *)&CFT_MakeArgb8888Alp3211Tbl);
-    Obj35E8_SetIndirect_30_1C(a0, (void *)&func_00366110);
+    Obj35E8_SetIndirect_30_1C(a0, (void *)&CFT_MakeArgb8888Alp3110Tbl);
     Obj35E8_SetField_70(a0, (void *)&CFT_MakeArgb8888ColAdjTbl);
     return func_0035EF78(a0, a1, a2);
 }

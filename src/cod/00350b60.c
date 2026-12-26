@@ -26,7 +26,7 @@ int MPV_SetErrFunc(MpvHandle *hn, MpvErrFn fn, void *obj) {
         err = &D_003F1AA0;
     } else {
         if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn))
-            return func_00369F20(0, 0xFF030203);
+            return MPVERR_SetCode(0, 0xFF030203);
         err = &hn->err;
     }
     err->fn = fn;
@@ -37,7 +37,7 @@ int MPV_SetErrFunc(MpvHandle *hn, MpvErrFn fn, void *obj) {
 __attribute__((section(".text.MPV_RequestStop")))
 void MPV_RequestStop(MpvHandle *hn) {
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn)) {
-        func_00369F20(0, 0xFF030211);
+        MPVERR_SetCode(0, 0xFF030211);
         return;
     }
     hn->stopReq = 1;
@@ -49,7 +49,7 @@ __attribute__((section(".text.MPV_GetVbvBufSiz")))
 int MPV_GetVbvBufSiz(MpvHandle *hn, int *p1, int *p2, int *p3) {
     int a0v;
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn))
-        return func_00369F20(0, 0xFF03020F);
+        return MPVERR_SetCode(0, 0xFF03020F);
     *p1 = hn->blocks << 11;
     *p2 = hn->c;
     a0v = hn->bitRate;
@@ -63,7 +63,7 @@ int MPV_GetVbvBufSiz(MpvHandle *hn, int *p1, int *p2, int *p3) {
 __attribute__((section(".text.MPV_GetPicAtr")))
 int MPV_GetPicAtr(MpvHandle *hn, MpvPicAtr *atr) {
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn))
-        return func_00369F20(0, 0xFF03020C);
+        return MPVERR_SetCode(0, 0xFF03020C);
     memcpy(atr, &hn->picAtr, sizeof(MpvPicAtr));
     return 0;
 }

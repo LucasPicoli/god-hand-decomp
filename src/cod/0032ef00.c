@@ -54,7 +54,7 @@ void SFHDS_ReprocessHdr(SftimHn *hn) {
     SfdHdInf *hdr = &hn->hdr;
     SfdHdInf *r = (SfdHdInf *)sfhds_GetHd(hn);
     if (r != 0) {
-        func_0034D318(hdr, r);
+        sfhds_CopyFhd(hdr, r);
         SFHDS_ProcessHdr(hdr);
         Obj34D8_CopyVec3_From98_To934(hn);
     }
@@ -69,8 +69,8 @@ int mpegError(int a0, void *a1, int a2) {
     return 1;
 }
 
-__attribute__((section(".text.func_00357068")))
-int func_00357068(void *a0, void *a1) {
+__attribute__((section(".text.sfpl2_PauseExec")))
+int sfpl2_PauseExec(void *a0, void *a1) {
     unsigned int x = *(int *)((char *)a0 + 0x4C) - 3;
     if (x >= 2) {
         return 0;

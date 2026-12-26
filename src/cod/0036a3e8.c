@@ -13,7 +13,7 @@ int MPV_DecodePicAtrSj(MpvHandle *hn, SjObj *sj)
     int r;
 
     if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn) != 0)
-        return func_00369F20(0, 0xFF03020C);
+        return MPVERR_SetCode(0, 0xFF03020C);
     hn->usr.len = 0;
     sj->vt->getChunk(sj, 1, 0x7FFFFFFF, &ck);
     sj->vt->ungetChunk(sj, 1, &ck);
@@ -25,7 +25,7 @@ int MPV_DecodePicAtrSj(MpvHandle *hn, SjObj *sj)
     for (;;) {
         r = mpvhdec_RecoverSj(hn, -1, sj);
         if (r != 0)
-            return func_00369F20(hn, r);
+            return MPVERR_SetCode(hn, r);
         d = mpvhdec_GetCurDelim(sj);
         if (d == 0)
             break;

@@ -1387,7 +1387,7 @@ __attribute__((section(".text.Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val"
 int Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val(void)
 {
     if (D_0045A460 != (int)0x5A5A5A5A) {
-        return func_00369F20(0, 0xFF03FF02U);
+        return MPVERR_SetCode(0, 0xFF03FF02U);
     }
     if (D_0045A470 != 4) {
         while (1) {

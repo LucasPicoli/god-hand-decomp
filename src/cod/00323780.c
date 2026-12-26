@@ -299,7 +299,7 @@ int sfhds_SetHdrRaw(SftimHn *hn, char *raw, int len) {
     hdr->len = sz;
     SFHDS_ProcessHdr(hdr);
     Obj34D8_CopyVec3_From98_To934(hn);
-    func_0034D2D8(hn);
+    sfhds_SetHdrSeek(hn);
     return 1;
 }
 

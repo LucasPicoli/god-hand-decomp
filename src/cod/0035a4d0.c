@@ -11,8 +11,8 @@ void SFTIM_InitTtu(int *a0, int a1)
     a0[10] = 1;
 }
 
-__attribute__((section(".text.func_0035CA08")))
-int func_0035CA08(int *a0, int a1)
+__attribute__((section(".text.sftst_UpdateMovAve")))
+int sftst_UpdateMovAve(int *a0, int a1)
 {
     int *sp = a0 + 5;
     int slot = *sp;

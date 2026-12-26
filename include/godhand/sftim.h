@@ -334,8 +334,8 @@ extern void SFBUF_AddRtotSj(SftimHn *hn, int ch, int n);
 extern void sfmpv_SetSkipTtu(SftimHn *hn);
 /* The stream header. */
 extern int sfhds_GetHd(void *hn);       /* the address of the header copy in the MPS work, or 0 */
-extern void func_0034D318(SfdHdInf *dst, SfdHdInf *src);
-extern void func_0034D2D8(SftimHn *hn);
+extern void sfhds_CopyFhd(SfdHdInf *dst, SfdHdInf *src);
+extern void sfhds_SetHdrSeek(SftimHn *hn);
 extern int sfhds_SetHdrRaw(SftimHn *hn, char *raw, int len);
 extern void SFHDS_ReprocessHdr(SftimHn *hn);
 

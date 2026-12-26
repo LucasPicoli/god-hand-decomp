@@ -3,8 +3,8 @@
  * jr delay slot); writing 0x1C LAST in source lets the ee-gcc scheduler rotate
  * it to the front, matching retail exactly. */
 
-__attribute__((section(".text.func_00369130")))
-void func_00369130(void *a0) {
+__attribute__((section(".text.mpslib_InitSys")))
+void mpslib_InitSys(void *a0) {
     int v = -1;
     *(int *)((char *)a0 + 0x0) = v;
     *(int *)((char *)a0 + 0x4) = v;

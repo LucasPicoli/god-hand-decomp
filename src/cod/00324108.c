@@ -102,7 +102,7 @@ int MPV_SetCond(MpvHandle *hn, int a1, int a2) {
         base = &D_00766CE8;
     } else {
         if (Obj0000_Set_D_00766D44_Check_Field_188_NE_2(hn))
-            return func_00369F20(0, 0xFF030202);
+            return MPVERR_SetCode(0, 0xFF030202);
         base = hn->cond;
     }
     base[a1] = a2;
