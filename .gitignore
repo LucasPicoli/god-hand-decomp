@@ -3354,6 +3354,7 @@
 !include/godhand/Slot1.h
 !include/godhand/cScrSpriteDraw.h
 !include/godhand/cRoomSave.h
+!include/godhand/cOm15.h
 !include/godhand/cOm1f.h
 !include/godhand/cEm00.h
 !include/godhand/cObj.h
@@ -3906,6 +3907,7 @@
 !src/cod/0018eaf8.c
 !src/cod/00191b98.c
 !src/cod/00192270.cc
+!src/cod/00192588.c
 !src/cod/00192a98.c
 !src/cod/00193800.c
 !src/cod/00193a80.c

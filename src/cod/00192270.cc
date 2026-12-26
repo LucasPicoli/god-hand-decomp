@@ -8,13 +8,7 @@ extern "C" {
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
-
-typedef struct cOm15 {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x22];
-    short timer;                        /* 0x602 */
-    cDamageTake *bodyHit;               /* 0x604 */
-} cOm15;
+#include "godhand/cOm15.h"
 
 static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
 {
