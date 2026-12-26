@@ -266,10 +266,9 @@ void penClothAtCkParallel(cVec *pos, cVec *up, CLOTH_AT_INFO *at)
                 }
             }
             {
-                cVec *a_ = &lp0;
                 void *m_ = a->m;
 
-                VU0_LQC2(4, a_, 0);
+                VU0_LQC2(4, &lp0, 0);
                 VU0_SQC2_MEM(4, &tmp_, 0);
                 sceVu0ApplyMatrix(&tmp_, m_, &tmp_);
                 VU0_LQC2(4, &tmp_, 0);

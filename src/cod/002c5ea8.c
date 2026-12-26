@@ -150,6 +150,7 @@ void func_002C5EA8(cScrSpriteDraw *self, void *tex, unsigned int color, unsigned
     r = fpu_truncNonNeg((color & 0xFF) * self->redScale);
     pkt = Gp_draw_polyFT4(v, (a << 24) | (b << 16) | (g << 8) | r, 1, tex, D_003C11B0, 0x1CF0, &cfg,
                           self->colorNo, self->fontNo);
-    /* (char *), (long *): the tag word at byte 0x1A0 of the packet, as 002c5548.c:145 writes it */
+    /* (char *), (long *): the packet's GS TEST_1 value, 64 bits at byte 0x1A0 (its register
+     * address, 0x47, is at 0x1A8: 0x15BED4 in Gp_draw_polyFT4), as in 002c5548.c. */
     if (pkt != 0) *(long *)((char *)pkt + 0x1A0) = SCR_PKT_TAG;
 }

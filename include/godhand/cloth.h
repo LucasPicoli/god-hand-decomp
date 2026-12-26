@@ -201,7 +201,7 @@ void penClothAtCkParallel(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
 /* Retail types emNo as eObjId (EmClothInit__F6eObjIdP4cObjP8PEN_INFOP10CLOTH_INFO);
  * main has no eObjId, so it is an int here. */
 
-/* Fill cloth for enemy number emNo and set up its push step on pen; nothing
+/* Fill cloth for enemy number emNo and set up pen's records with PenClothSet; nothing
  * for a null self, pen or cloth or an enemy number it doesn't handle. */
 void EmClothInit(int emNo, struct cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth);
 /* Step the cloth on pen; enemies 0x270 to 0x274 first get a small push turned

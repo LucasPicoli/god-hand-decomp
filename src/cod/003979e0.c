@@ -9,7 +9,8 @@ extern void *func_003A52F0(void *dst, int c, int n);
 
 /* Opens a pad on the caller's 64-byte aligned area of two DMA frames: resets both frames, asks the
  * IOP for the port (command 1) and fills in the slot's state. Returns the IOP's result, or 0 when
- * the area is not aligned, the port is already open or the RPC fails. */
+ * the area is not aligned, the port is already open or the RPC fails. With D_003F85CC set, the
+ * first two also print a message. */
 __attribute__((section(".text.scePadPortOpen")))
 int scePadPortOpen(int port, int slot, void *data)
 {

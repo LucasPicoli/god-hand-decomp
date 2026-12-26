@@ -2,6 +2,7 @@
 #include "godhand/criDtr.h"
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
+
 extern void func_003260C8(const char *fmt, ...);
 extern void SJ_SplitChunk(SjChunk *in, int n, SjChunk *out, SjChunk *rest);
 extern void SyncDCache(void *start, void *end);
@@ -19,10 +20,10 @@ void func_0033FDC0(DtrObj *x)
     if (x->stat != 1)
         return;
     if (x->trnflg == 1) {
-        x->src->vt->putChunk(x->src, 0, &x->srcCk);
+        x->src->vt->putChunk(x->src, SJ_LANE_FREE, &x->srcCk);
         x->srcCk.data = 0;
         x->srcCk.len = 0;
-        x->dst->vt->putChunk(x->dst, 1, &x->dstCk);
+        x->dst->vt->putChunk(x->dst, SJ_LANE_FULL, &x->dstCk);
         x->dstCk.data = 0;
         x->dstCk.len = 0;
         /* Retail reads len after clearing it: total gains 0 and the check below never fires. */
@@ -36,16 +37,16 @@ void func_0033FDC0(DtrObj *x)
     }
     if (x->trnflg != 0)
         return;
-    x->src->vt->getChunk(x->src, 1, 0x7FFFFFFF, &b0);
-    x->dst->vt->getChunk(x->dst, 0, 0x7FFFFFFF, &b1);
+    x->src->vt->getChunk(x->src, SJ_LANE_FULL, 0x7FFFFFFF, &b0);
+    x->dst->vt->getChunk(x->dst, SJ_LANE_FREE, 0x7FFFFFFF, &b1);
     n = b1.len;
     if (b0.len < n)
         n = b0.len;
     n = (n / x->unit) * x->unit;
     SJ_SplitChunk(&b0, n, &b0, &t0);
-    x->src->vt->ungetChunk(x->src, 1, &t0);
+    x->src->vt->ungetChunk(x->src, SJ_LANE_FULL, &t0);
     SJ_SplitChunk(&b1, n, &b1, &t1);
-    x->dst->vt->ungetChunk(x->dst, 0, &t1);
+    x->dst->vt->ungetChunk(x->dst, SJ_LANE_FREE, &t1);
     if (n <= 0)
         return;
     if (b0.len & 0x3F) {
@@ -74,8 +75,8 @@ void func_0033FDC0(DtrObj *x)
     x->dma.mode = 0;
     x->dmaId = func_003B2148(&x->dma, 1);
     if (x->dmaId == 0) {
-        x->src->vt->ungetChunk(x->src, 1, &b0);
-        x->dst->vt->ungetChunk(x->dst, 0, &b1);
+        x->src->vt->ungetChunk(x->src, SJ_LANE_FULL, &b0);
+        x->dst->vt->ungetChunk(x->dst, SJ_LANE_FREE, &b1);
         return;
     }
     x->srcCk = b0;

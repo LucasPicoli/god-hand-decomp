@@ -11,10 +11,10 @@ void DTR_Stop(DtrObj *dtr)
     if (dtr->trnflg == 1) {
         while (SifDmaStat(dtr->dmaId) >= 0) {
         }
-        dtr->src->vt->putChunk(dtr->src, 0, &dtr->srcCk);
+        dtr->src->vt->putChunk(dtr->src, SJ_LANE_FREE, &dtr->srcCk);
         dtr->srcCk.data = 0;
         dtr->srcCk.len = 0;
-        dtr->dst->vt->putChunk(dtr->dst, 1, &dtr->dstCk);
+        dtr->dst->vt->putChunk(dtr->dst, SJ_LANE_FULL, &dtr->dstCk);
         dtr->dstCk.data = 0;
         dtr->trnflg = 0;
         dtr->dstCk.len = 0;

@@ -81,7 +81,7 @@ extern struct _reent *D_003FA62C;	/* _impure_ptr */
       if ((fp)->_data == 0)					\
 	(fp)->_data = _REENT;					\
       if (!(fp)->_data->__sdidinit)				\
-	__sinit ((fp)->_data);				\
+	__sinit ((fp)->_data);					\
     }								\
   while (0)
 

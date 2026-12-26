@@ -3,10 +3,10 @@
 #include "godhand/fpu.h"
 
 /* The world light's fog colour, each channel truncated and 0 when negative, packed as
- * r | g << 8 | b << 16 into *fogcol, and the fog level at depth, clamped to 0..255 and 255 when
- * depth is not positive, in fog[1].w. */
+ * r | g << 8 | b << 16 into *fogcol, and the fog level at depth in lightMtx[1].w: 255 (no fog)
+ * at fogNear, 0 at fogFar, clamped to 0..255, and 255 when depth is not positive. */
 __attribute__((section(".text.func_002D8070")))
-void func_002D8070(cWorldLight *self, cVec *fog, unsigned long *fogcol, float depth)
+void func_002D8070(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol, float depth)
 {
     unsigned int r, g, b;
     float range;
@@ -33,5 +33,5 @@ void func_002D8070(cWorldLight *self, cVec *fog, unsigned long *fogcol, float de
     if (level > 255.0f) {
         level = 255.0f;
     }
-    fog[1].w = level;
+    lightMtx[1].w = level;
 }

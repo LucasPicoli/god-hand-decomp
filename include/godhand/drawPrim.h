@@ -9,8 +9,9 @@ struct cScrTexCfg;
 /* Queue a four-vertex polygon packet; returns the packet, or 0 when the queue is full. */
 extern void *Gp_draw_poly4(void *v, int color, int count, void *ctx, int a5, int a6);
 
-/* Queue a turned, scaled and moved quad of half sizes hw and hh through Gp_draw_poly4
- * (0015c928.c). */
+/* Queue a quad of half sizes hw and hh at depth z through Gp_draw_poly4: turned by angle about z,
+ * scaled to the screen, then centred on the screen position (x, y). With flags bit 0 set, the
+ * middle of its left edge is at (x, y) instead of its centre. */
 void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
                    float x, float y, float z, float hw, float hh, float angle);
 

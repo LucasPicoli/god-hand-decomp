@@ -20,10 +20,10 @@ static __inline__ float fpu_absInPlace(float x)
     return x;
 }
 
-/* dst = a / b with one nop before the div.s, for a unit whose fp_hazard_rules put two before every
- * other divide (0x106CD0 and 0x1071E4 in penClothAtCkBorder have one). The nop is in the asm
- * because no rule pads single divides, and noreorder keeps the rules from adding theirs. */
-#define FPU_DIV_S(dst, a, b)                                    \
+/* dst = a / b: a nop, then div.s. For a unit whose fp_hazard_rules put two nops before every other
+ * divide (0x106CD0 and 0x1071E4 in penClothAtCkBorder have one). The nop is in the asm because a
+ * rule pads every divide in the unit alike, and noreorder keeps the rules from adding theirs. */
+#define FPU_NOP_DIV_S(dst, a, b)                                \
     __asm__ volatile(".set push\n.set noreorder\nnop\ndiv.s %0, %1, %2\n.set pop" \
                      : "=f"(dst) : "f"(a), "f"(b))
 

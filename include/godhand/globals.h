@@ -2161,7 +2161,7 @@ extern char*D_00586A88;
 extern unsigned char D_00586AA4;
 extern int D_00586B34;
 extern float D_00586B84;
-extern float D_00586B88;
+extern float D_00586B88;                /* screen height / 480 (func_002A48A8) */
 extern char D_0059ACC8[];
 extern char D_0059AFB0[];
 extern char D_0059B228[];

@@ -18480,7 +18480,7 @@
     {
       "path": "src/cod/001038e0.cc",
       "compiler": "sn-2.95.3-136",
-      "fp_hazard_rules": "sqrt,fdiv",
+      "fp_hazard_rules": "fdiv",
       "c_flags_add": [
         "-f=-fno-exceptions"
       ]
@@ -18488,7 +18488,7 @@
     {
       "path": "src/cod/00106218.cc",
       "compiler": "sn-2.95.3-136",
-      "fp_hazard_rules": "sqrt,fdiv",
+      "fp_hazard_rules": "fdiv",
       "c_flags_add": [
         "-f=-fno-exceptions"
       ]
@@ -18501,12 +18501,12 @@
     {
       "path": "src/cod/00106bf8.c",
       "compiler": "sn-2.95.3-136",
-      "fp_hazard_rules": "sqrt,fdiv"
+      "fp_hazard_rules": "fdiv"
     },
     {
       "path": "src/cod/00107360.cc",
       "compiler": "sn-2.95.3-136",
-      "fp_hazard_rules": "sqrt,fdiv",
+      "fp_hazard_rules": "fdiv",
       "c_flags_add": [
         "-f=-fno-exceptions"
       ]

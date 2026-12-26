@@ -14,6 +14,8 @@ void sceGsSetHalfOffset(sceGsDrawEnv1 *draw, short centerx, short centery, short
     long top;
     long ofy;
 
+    /* The subtraction is a statement of its own, here and for x: as one expression with the
+     * centre, 30 for 34 instructions. */
     y = centery;
     /* (int), here and for x: retail works the size out in 32 bits (dsll32, dsra32 at
      * 0x39606C-0x396078); without the casts, 30 for 34 instructions. */
@@ -22,10 +24,11 @@ void sceGsSetHalfOffset(sceGsDrawEnv1 *draw, short centerx, short centery, short
     x = centerx;
     /* (int): as for y. */
     x -= ((int)((scissor >> 16) & 0x7FF) + 1) / 2;
+    /* A local for the shifted x: with the shift in the last line, 32 words differ (of 34). */
     ofx = x << 4;
     if (halfoff != 0)
         ofy = (top + 8) << 32;
     else
-        ofy = y << 36;
+        ofy = top << 32;
     draw->xyoffset1 = ofx | ofy;
 }

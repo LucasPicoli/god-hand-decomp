@@ -8,11 +8,11 @@ extern unsigned int _sceMpegPeepBit(void *s, int n);
 extern void func_0039ECF0(void *s, int n);
 
 /* ee-2.9-991111 matched TU.
- * _skipMB0 @ 0x0039ECF8, 188 B. sce302_libmpeg/mpc.o :: _skipMB0
+ * _skipMB0 @ 0x0039ECF8, 188 B. sce302_libmpeg/mpc.o
  * (LOCAL symbol in the donor object, so the retail definition is static).
  * Donor base: .o .text offset 0x28C8 + 0x0039C430 = 0x0039ECF8.
  *
- * _sceMpegError is _sceMpegError; D_0045E720 is its asciz message.
+ * D_0045E720 is the asciz message passed to _sceMpegError.
  * Store order: p3[1] then p3[0] in source emits 0($a3) then 4($a3)
  * (store-rotation-by-one).
  */

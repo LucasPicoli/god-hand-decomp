@@ -138,7 +138,7 @@ int func_003A6290(int a0);                                           /* _cleanup
       if ((fp)->_data == 0)             \
         (fp)->_data = _REENT;           \
       if (!(fp)->_data->__sdidinit)     \
-        __sinit ((fp)->_data);    \
+        __sinit ((fp)->_data);          \
     }                                   \
   while (0)
 

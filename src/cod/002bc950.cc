@@ -9,7 +9,8 @@ extern "C" {
 #include "godhand/cCollisionSolid.h"
 
 /* Stepped box test: returns 1 when a, b or one of the points between them, spaced at most r
- * apart, passes func_002BB868 with box and r (0x2BC98C, 0x2BC9A0, 0x2BCB38), 0 otherwise. */
+ * apart, passes func_002BB868 with box and r (0x2BC98C, 0x2BC9A0, 0x2BCB38), 0 otherwise. The
+ * caller gives the distance from a to b in len; when it is under r only a and b are tested. */
 __attribute__((section(".text.func_002BC950")))
 int func_002BC950(cVec *a, cVec *b, float r, float len, cVec *box)
 {

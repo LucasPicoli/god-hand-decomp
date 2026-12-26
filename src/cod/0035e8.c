@@ -135,21 +135,18 @@ void SFX_SetClipping(void *self, SfxCtxArg *b, int c, int d, int e, int f)
     SFX_ShiftYccPtrByPix(b, c, d);
 }
 
+/* SFX_MakeTable mode for stream types 0x41, 0x51 and 0x61: 4 builds the 3110 alpha table, 5 the
+ * 3211 one. Type 0x51 gives 4, type 0x61 gives 5, any other type 4 if unk94 is 0x51, else 5. */
 __attribute__((section(".text.SFX_DecideTableAlph3")))
-int SFX_DecideTableAlph3(SfxTypeView *a, SfxModeView *b) {
-    int ret;
+int SFX_DecideTableAlph3(SfxTypeView *a, SfxModeView *b)
+{
+    int mode;
 
-    if (a->unk4 == 0x51) {
-        return 4;
-    }
-    if (a->unk4 == 0x61) {
-        return 5;
-    }
-    if (!(b->unk94 ^ 0x51)) {
-        return 4;
-    }
-    ret = 5;
-    return ret;
+    if (a->unk4 == 0x51) return 4;
+    if (a->unk4 == 0x61) return 5;
+    if (b->unk94 == 0x51) return 4;
+    mode = 5; /* a plain `return 5` does not match */
+    return mode;
 }
 
 __attribute__((section(".text.SFX_MakeTable")))

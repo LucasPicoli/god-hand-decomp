@@ -212,10 +212,11 @@ cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self);
  * lights, set the ambient colour and add one default light. */
 void func_002D9778(cWorldLight *self);
 /* The fog colour, each channel 0 when negative, packed into *fogcol, and the fog level at
- * depth in fog[1].w (002d8070.c). */
-void func_002D8070(cWorldLight *self, cVec *fog, unsigned long *fogcol, float depth);
-/* The fog colour packed into *fogcol as func_002D8070 does, and the fog's scale and slope in
- * fog[0].w and fog[1].w (002d81a0.c). */
-void func_002D81A0(cWorldLight *self, cVec *fog, unsigned long *fogcol);
+ * depth, 255 (no fog) at fogNear and 0 at fogFar, in lightMtx[1].w. lightMtx is the four rows
+ * of a light matrix, the one func_002D8008 takes (002d8070.c). */
+void func_002D8070(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol, float depth);
+/* The fog colour packed into *fogcol as func_002D8070 does, and that level's offset and slope
+ * over depth in lightMtx[0].w and lightMtx[1].w (002d81a0.c). */
+void func_002D81A0(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol);
 
 #endif

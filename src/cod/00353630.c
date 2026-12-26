@@ -8,8 +8,10 @@ extern int SFTIM_GetTime(void *hn, void *time, void *unit);
 extern void sfmpv_GetDtime(SftimHn *hn, int picType, int *num, int *den);
 extern int UTY_CmpTime(int timeA, int unitA, int timeB, int unitB);
 
-/* Whether a picture of type picType (1 I, 2 P, 3 B: MpvPicAtr.h:18) comes too late to decode, by
- * comparing its time with SFTIM_GetTime's; counts it in work->f84 when it does. Never late while
+/* Whether a picture of type picType (1 I, 2 P, 3 B: MpvPicAtr.h:18) comes too late to decode;
+ * counts it in work->f84 when it does. It is late when SFTIM_GetTime's clock is past its time less
+ * unit * num / den (sfmpv_GetDtime). An I or P picture goes by the next I picture's time instead
+ * (SFTIM_GetNextItime), and an I picture updates that estimate first. Never late while
  * func_0035BA50 gives 1000 or less and f84 has reached condition 0x26, or before the clock starts
  * (now < 0). The user's skip test, when set, answers instead and nothing is counted.
  * The two record pointers and the if/else that sets time are what matches: with tim->rec[] written

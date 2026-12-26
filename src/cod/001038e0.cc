@@ -47,7 +47,8 @@ static __inline__ cOmBase *childAtRange(cObj *b, int *frame, int idx)
         VU0_LQC2_SQC2_MEM(4, &f.ret, &tmp);                     \
     }
 
-/* w->len = half the distance from w to the joint tbl gives it, when it gives one. */
+/* w->len = half the distance from w to the joint tbl gives it, when it gives one. The lookup's
+ * result is unread; without the lookup, 425 for 456 instructions; as a bare call, 433. */
 #define SIDE_LENGTH(tbl, len)                                   \
     if (cloth->tbl != 0) {                                      \
         no = cloth->tbl[i];                                     \
@@ -127,7 +128,8 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
                 vec3_set(&w->offset.x, 0.0f, -minLen, 0.0f);
                 vec3_set(&w->normal.x, 0.0f, -1.0f, 0.0f);
                 /* pos = the joint's matrix times offset. CVEC_SET_APPLY copies through ret_;
-                 * retail copies tmp2 to tmp and tmp to pos. */
+                 * retail copies tmp2 to tmp and tmp to pos. &tmp in place of r_: 245 words
+                 * differ (of 456). */
                 {
                     cVec *a_ = &w->offset;
                     void *m_ = parts->mtx;

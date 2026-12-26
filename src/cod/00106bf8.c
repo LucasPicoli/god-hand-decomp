@@ -63,9 +63,9 @@ int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at)
     if (lenSq == 0.0f) {
         return 0;
     }
-    /* a plain / here and for t below: 474 for 473 instructions; a bare div.s: 474; FPU_DIV_S
-     * without its nop: 470 */
-    FPU_DIV_S(invLenSq, 1.0f, lenSq);
+    /* a plain / here and for t below: 474 for 473 instructions; a bare div.s: 474;
+     * FPU_NOP_DIV_S without its nop: 470 */
+    FPU_NOP_DIV_S(invLenSq, 1.0f, lenSq);
     /* __builtin_sqrtf here: 481 for 473 instructions */
     FPU_SQRT_S(len, lenSq);
     ret = 0;
@@ -156,7 +156,7 @@ int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at)
             CVEC_ZERO(e);
             /* __builtin_sqrtf here: 479 for 473 instructions */
             FPU_SQRT_S(puSq, puSq);
-            FPU_DIV_S(t, a->r, puSq);
+            FPU_NOP_DIV_S(t, a->r, puSq);
             ang = func_003A1B78(t) + 0.0001f;
             sceVu0OuterProduct(&axis, &pu, &d);
             func_0015AF30(mtx, &axis.x, D_003BD880, ang);

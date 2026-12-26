@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criSj.h"
 
 extern int NoOp_33E6A8();
 extern int ADXT_GetOutPan();
@@ -147,12 +148,11 @@ int func_00338B90(int a0, int a1) {
 }
 
 __attribute__((section(".text.func_0033A5D0")))
-int func_0033A5D0(int a0, int a1) {
-    int s0, s1, r;
-    s0 = a0;
-    s1 = a1;
+int func_0033A5D0(SjUni *sj, int id) {
+    int r;
+
     Forward33B658_3389F8();
-    r = sjuni_GetNumData(s0, s1);
+    r = sjuni_GetNumData(sj, id);
     Forward33B670_338A10();
     return r;
 }

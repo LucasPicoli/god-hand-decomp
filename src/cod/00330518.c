@@ -95,8 +95,8 @@ int func_00334EF0(char *s1, char *s2)
 /* Splits path at the first ':' into the device name, in capitals, and the file name. Without a ':'
  * the device name is empty and the file name is path; a one-letter device name is dropped and stays
  * in the file name. When the first DEVPATH_MAX characters have no ':' and path goes on, they become
- * the device name and the file name is empty, as it is after a ':' at DEVPATH_MAX - 1. A null path
- * does nothing.
+ * the device name and the file name is empty, as it is after a ':' at DEVPATH_MAX - 1. The file
+ * name is cut where path reaches DEVPATH_MAX characters (0x330A0C). A null path does nothing.
  * toUpperStr has to be defined above: with only its declaration, the branch at 0x3309FC fills its
  * delay slot from the other path, 83 for 81 instructions. */
 __attribute__((section(".text.getDevName")))

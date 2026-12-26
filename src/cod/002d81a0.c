@@ -2,10 +2,11 @@
 #include "godhand/cWorldLight.h"
 #include "godhand/fpu.h"
 
-/* The fog colour packed into *fogcol as func_002D8070 packs it, and from the near and far fog
- * distances, (near / (far - near) + 1) * 255 in fog[0].w and -255 / (far - near) in fog[1].w. */
+/* The fog colour packed into *fogcol as func_002D8070 packs it, and its fog level as a line over
+ * depth: the offset, (near / (far - near) + 1) * 255, in lightMtx[0].w and the slope,
+ * -255 / (far - near), in lightMtx[1].w. */
 __attribute__((section(".text.func_002D81A0")))
-void func_002D81A0(cWorldLight *self, cVec *fog, unsigned long *fogcol)
+void func_002D81A0(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol)
 {
     unsigned int r, g, b;
 
@@ -18,6 +19,6 @@ void func_002D81A0(cWorldLight *self, cVec *fog, unsigned long *fogcol)
      * bits before the shifts (0x2D821C to 0x2D8234); without the casts, 59 for 63 instructions;
      * with r, g and b declared unsigned long instead, 66 for 63. */
     *fogcol = (unsigned long)r | ((unsigned long)g << 8) | ((unsigned long)b << 16);
-    fog[0].w = (self->fogNear / (self->fogFar - self->fogNear) + 1.0f) * 255.0f;
-    fog[1].w = -255.0f / (self->fogFar - self->fogNear);
+    lightMtx[0].w = (self->fogNear / (self->fogFar - self->fogNear) + 1.0f) * 255.0f;
+    lightMtx[1].w = -255.0f / (self->fogFar - self->fogNear);
 }

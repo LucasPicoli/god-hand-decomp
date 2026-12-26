@@ -56,12 +56,12 @@ typedef char SjUniChunk_size_check[(sizeof(SjUniChunk) == 0x10) ? 1 : -1];
 
 /* The unified stream joint (CRI's SJUNI), one of a pool of 0x30-byte objects (0x33A228). */
 typedef struct SjUni {
-    void *f0;
+    void *vtbl;                 /* 0x00 */
     signed char used;           /* 0x04 */
     signed char mode;           /* 0x05 1: chunks are split (0x33A81C) and joined (0x33A978,
                                  * 0x33AAD0) */
     char pad6[2];
-    void *f8;
+    void *uuid;                 /* 0x08 */
     SjUniChunk *buf;            /* 0x0C */
     int nchunk;                 /* 0x10 */
     SjUniChunk *free;           /* 0x14 */

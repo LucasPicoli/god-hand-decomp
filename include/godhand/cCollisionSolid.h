@@ -230,13 +230,15 @@ int func_002BC0F8(void *a0, void *a1, float r0, float len0, void *b0, void *b1, 
 /* func_002BC0F8 for two capsules that run from the origins of mtxA and mtxB
  * along their local y axes, highA and highB long, with radii rA and rB. */
 int func_002BCF28(void *mtxA, float rA, float highA, void *mtxB, float rB, float highB);
-/* Tests pt against the eight points at box (the loop at 001212d0.c:270 builds them) with
- * margin (assembly); func_002BC950 counts a result of 1 as a hit (0x2BC994, 0x2BC9A8). With
- * margin last, func_002BC950 sets $a1 before $f12: 4 words differ (of 140; 0x2BC99C, 0x2BC9A4,
- * 0x2BCB34, 0x2BCB3C). */
+/* 1 when pt lies at most margin outside each of the six face planes of the box whose eight
+ * corners are at box, else 0 (assembly; margin compared at 0x2BBB40, the faces' corner indices
+ * at D_003C2600). The loop at 001212d0.c:270 builds the corners. With margin last,
+ * func_002BC950 sets $a1 before $f12: 4 words differ (of 140; 0x2BC99C, 0x2BC9A4, 0x2BCB34,
+ * 0x2BCB3C). */
 int func_002BB868(cVec *pt, float margin, cVec *box);
 /* 1 when a, b or a point between them, at most r apart, passes func_002BB868 with box and r,
- * else 0 (002bc950.cc). */
+ * else 0 (002bc950.cc). len is the distance from a to b, as both callers pass it: it sets the
+ * spacing, the function doesn't measure it. */
 int func_002BC950(cVec *a, cVec *b, float r, float len, cVec *box);
 /* Nonzero when sphere a of unit ua touches sphere b of unit ub in the ground
  * plane, pushing ua's owner out by a share of the depth (ub's share at equal
