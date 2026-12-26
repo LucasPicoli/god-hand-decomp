@@ -13,6 +13,8 @@
 #ifndef GODHAND_CWORLDLIGHT_H
 #define GODHAND_CWORLDLIGHT_H
 
+#include "godhand/cVecType.h"
+
 #define WORLDLIGHT_LIGHT_NUM   256
 #define WORLDLIGHT_LIGHT_FREE  0xFF      /* state of an unused slot */
 #define WORLDLIGHT_EXTRA_NUM   0x30
@@ -209,5 +211,11 @@ cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self);
 /* Reset the world light: save the settings to the backup copy, clear all
  * lights, set the ambient colour and add one default light. */
 void func_002D9778(cWorldLight *self);
+/* The fog colour, each channel 0 when negative, packed into *fogcol, and the fog level at
+ * depth in fog[1].w (002d8070.c). */
+void func_002D8070(cWorldLight *self, cVec *fog, unsigned long *fogcol, float depth);
+/* The fog colour packed into *fogcol as func_002D8070 does, and the fog's scale and slope in
+ * fog[0].w and fog[1].w (002d81a0.c). */
+void func_002D81A0(cWorldLight *self, cVec *fog, unsigned long *fogcol);
 
 #endif
