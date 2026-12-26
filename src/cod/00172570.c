@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float capVu0LengthSq(void *a0);
-extern float sqrtf(float x);
 
 /* sn-2.95.3-136 matched TU. */
 
