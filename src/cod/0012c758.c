@@ -1,9 +1,9 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 #include "godhand/gameWork.h"
+#include "godhand/cSceAtManager.h"
 
 extern unsigned short D_00747A50;
-extern int D_005FEA60;
 extern void func_002DBE98(void);
 extern void func_00139180(int a0);
 extern char D_0041DCC8[];

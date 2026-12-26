@@ -1,15 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/cSceAtManager.h"
 
 extern void func_00383438(void *, void *);
 extern void func_0031C900(int);
 extern void *InitFields_1B6E90(void *a0);
 extern int D_00428C20;
 extern int InitStructAndSubfields_1E8DA8(int a0);
-extern int cSceAtManager_SetDisableById(int a0, int a1);
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
-extern char D_005FEA60[];
 extern char *D_003C2F84;
 extern void func_001DFDE0(void);
 
@@ -78,6 +77,6 @@ int *ClearHeadAndSubblocksReturnSelf(int *a0) {
 
 __attribute__((section(".text.ActBtnHandler_Variant1")))
 void ActBtnHandler_Variant1(char *self) {
-    cSceAtManager_SetDisableById((int)D_005FEA60, *(unsigned short *)(self + 0x48C));
+    cSceAtManager_SetDisableById(&D_005FEA60, *(unsigned short *)(self + 0x48C));
     cScenario_taskExec(D_003C2F84, (void *)&func_001DFDE0, self, -1);
 }

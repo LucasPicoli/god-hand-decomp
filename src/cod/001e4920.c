@@ -4,10 +4,9 @@
 #include "godhand/cMessDrawFont.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
+#include "godhand/cSceAtManager.h"
 
-extern int cSceAtManager_SetDisableById(int a0, int a1);
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
-extern char D_005FEA60[];
 extern char *D_003C2F84;
 extern void Slot2_Execute(void);
 extern void *cMessage_getMessageAddr(void *mgr, int id);
@@ -41,7 +40,7 @@ extern int D_00747A2C;
 
 __attribute__((section(".text.Slot2_actBtnHandler")))
 void Slot2_actBtnHandler(Slot2 *self) {
-    cSceAtManager_SetDisableById((int)D_005FEA60, self->slotId);
+    cSceAtManager_SetDisableById(&D_005FEA60, self->slotId);
     cScenario_taskExec(D_003C2F84, (void *)&Slot2_Execute, self, -1);
 }
 

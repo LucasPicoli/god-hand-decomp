@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
+#include "godhand/cSceAtManager.h"
 
-extern int cSceAtManager_SetDisableById(int a0, int a1);
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
-extern char D_005FEA60[];
 extern char *D_003C2F84;
 extern void func_001E9F68(void);
 extern int D_007858B8;
@@ -20,7 +19,7 @@ extern void func_00161590(int a0);
 
 __attribute__((section(".text.ActBtnHandler_Variant2")))
 void ActBtnHandler_Variant2(char *self) {
-    cSceAtManager_SetDisableById((int)D_005FEA60, *(unsigned short *)(self + 0x1B0));
+    cSceAtManager_SetDisableById(&D_005FEA60, *(unsigned short *)(self + 0x1B0));
     cScenario_taskExec(D_003C2F84, (void *)&func_001E9F68, self, -1);
 }
 

@@ -395,6 +395,6 @@ void func_00213710(void *a0)
         || cEmManage_CkPlCatched(D_005864F0) != 0) {
         func_002705D8(p);
     } else if (func_00262AA8(a0) == 0 && func_0024BB68(p) == 0) {
-        func_0024BDA0(p);
+        func_0024BDA0(a0);
     }
 }

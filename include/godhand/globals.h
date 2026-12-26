@@ -2181,7 +2181,6 @@ extern char D_005E80E0[];
 extern int D_005E8600;
 extern char D_005F38F0[];
 extern char D_005F3970[];
-extern int D_005FEAC0; /* 0x005FEAC0: BSS word */
 extern void*D_005FEC68;
 extern char D_00601F80[];
 extern int D_006046C0;

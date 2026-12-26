@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSceAtManager.h"
 #include "godhand/cScenario.h"
 
 extern int D_007474A0;
 extern int D_00747A2C;
-extern int D_005FEA60;
 extern char *Getplayer(void);
-extern void cSceAtManager_clearCursor(int *a0);
 extern void cTaskManager_runTasksWithWait(cTaskManager *task);
 
 __attribute__((section(".text.cScenario_move")))

@@ -11,9 +11,6 @@ extern int irand(void);
 #define EMFLAG2_ALWAYS_COUNTER  0x4000000
 #define EMMOVE_NO_COUNTER       0x100
 #define COUNTER_TURN_MAX        2.3561945f
-#define EM_NO_TWIN_A            0x220
-#define EM_NO_TWIN_B            0x221
-#define EM_NO_TWIN_C            0x222
 #define PHASE_COUNTER           0x0A
 #define PHASE_TWIN_COUNTER      0x12
 

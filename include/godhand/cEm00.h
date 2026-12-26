@@ -38,6 +38,9 @@ typedef struct cEm00Give {
 } cEm00Give;
 
 #define EM_NO_WEAPON_HOLDER  0x211    /* emNo of the enemy that holds heldWeapon[] */
+#define EM_NO_TWIN_A         0x220
+#define EM_NO_TWIN_B         0x221
+#define EM_NO_TWIN_C         0x222
 #define EM_WEAPON_NUM        8
 
 /* The address of a record in the resource blob. The blob starts with a
@@ -151,6 +154,9 @@ typedef struct cEm00Give {
 /* The counter attack's phase in the enemy phase table D_003BF738. */
 #define CEM00_PHASE_COUNTER     0x14
 
+/* The jump's phase in the enemy phase table D_003BF1C8 (func_0023FA88). */
+#define CEM00_PHASE_JUMP        0x74
+
 /* Bits of flags1644 (0x1644). */
 #define CEM00_FLAG1644_STAY_DOWN 0x800000 /* keeps the body down: Em_endFlinchDown picks phase 3 */
 
@@ -256,7 +262,7 @@ typedef struct cEm00 {
     struct cEm00 *foe;                      /* 0x6B4 the other enemy this one works with */
     char unk6B8[0x8];
     cVec walkGoal;                          /* 0x6C0 the point the enemy walks to (func_00245538 fills it from FindNodeByHit_2C2490) */
-    cVec unk6D0;                            /* 0x6D0 */
+    cVec unk6D0;                            /* 0x6D0 goal of phases 0x74 (jump) and 0x75 */
     float unk6E0;                           /* 0x6E0 copied to the facing angle (rot.y) at the start of a step */
     struct cOm60 *held[2];                  /* 0x6E4 objects held in the hands, made by func_0026A638 */
     struct cOmWeapon *unk6EC;               /* 0x6EC weapon released by ReleaseField6ECByTag564_26B1E8; any kind func_0026AB20 doesn't slot */
@@ -589,5 +595,8 @@ void func_0028CED8(void *a0);
 /* Create weapon object a1 at a0's position with its rotation cleared; 0 for a
  * type not listed or when it can't. */
 char *func_0028D048(char *a0, int a1);
+/* 1 after starting a jump (phase CEM00_PHASE_JUMP) from the jump point area the enemy stands in,
+ * else 0. */
+int func_0024BDA0(cEm00 *self);
 
 #endif

@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern int D_005FEA60;
+#include "godhand/cSceAtManager.h"
 
 __attribute__((section(".text.func_00374AE0")))
 int func_00374AE0(int index) {
@@ -12,11 +11,8 @@ int func_00374AE0(int index) {
 }
 
 __attribute__((section(".text.func_002C23F8")))
-int func_002C23F8(void *base) {
-    int *obj = (int *)&D_005FEA60;
-    int ptr1 = (int)((char *)base + 0x5C);
-    int ptr2 = (int)((char *)base + 0x7C);
-    *(int *)((char *)obj + 0x6C) = ptr2;
-    *(int *)((char *)obj + 0x68) = ptr1;
+int func_002C23F8(cSceAtUnit *unit) {
+    D_005FEA60.type7Pos = unit->pos;
+    D_005FEA60.type7Data = unit->typeData;
     return 0;
 }

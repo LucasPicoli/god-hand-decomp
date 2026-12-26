@@ -9,7 +9,6 @@
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
-extern cSceAtManager D_005FEA60;
 extern int FindNodeByHit_2C2490(cSceAtManager *self, void *shape, float *out);
 
 /* Walk to the goal point that FindNodeByHit_2C2490 gives. In step 0, when it

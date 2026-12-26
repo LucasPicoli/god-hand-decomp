@@ -10,6 +10,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/cSceAtManager.h"
 
 extern short D_00568240[];
 extern void ColiseumEmSelect_close(void);
@@ -19,8 +20,6 @@ extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int IsEntryActive_1C2490(int entry);
 extern void func_001DECE0(void *work);
 extern unsigned short D_00747A50;
-extern unsigned char D_005FEA60[];
-extern int FindEntityAtPosition_2C2638(void *mgr, void *shape, void *centerOut, float *extentOut);
 extern void func_002E83D8(int a0, int a1, int a2, int a3, int t0);
 
 /* ColiseumBattle_stepEmSelectStart: two-step start of the enemy-select screen, each step waiting for the fade-done bit
@@ -136,7 +135,7 @@ int cEm00_startHitUnitAim(cEm00 *self)
             return 0;
         }
     }
-    if (FindEntityAtPosition_2C2638(D_005FEA60, self->pos, &center, &extent) == 0) {
+    if (FindEntityAtPosition_2C2638(&D_005FEA60, self->pos, &center, &extent) == 0) {
         return 0;
     }
     cVec_copy3(&self->unk580, &center);
