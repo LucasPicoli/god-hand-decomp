@@ -46,26 +46,35 @@ typedef struct SjRbf {
 } SjRbf;
 typedef char SjRbf_size_check[(sizeof(SjRbf) == 0x40) ? 1 : -1];
 
-/* One chunk of the unified stream joint (CRI's SJUNI). */
+/* One chunk node of the unified stream joint (CRI's SJUNI). */
 typedef struct SjUniChunk {
     struct SjUniChunk *next;    /* 0x00 */
     int unk4;
-    void *unk8;
-    int unkC;
+    SjChunk ck;                 /* 0x08 */
 } SjUniChunk;
+typedef char SjUniChunk_size_check[(sizeof(SjUniChunk) == 0x10) ? 1 : -1];
 
-/* The unified stream joint (CRI's SJUNI). */
+/* The unified stream joint (CRI's SJUNI), one of a pool of 0x30-byte objects (0x33A228). */
 typedef struct SjUni {
     void *f0;
-    signed char f4;
-    signed char f5;
+    signed char used;           /* 0x04 */
+    signed char mode;           /* 0x05 1: chunks are split (0x33A81C) and joined (0x33A978,
+                                 * 0x33AAD0) */
     char pad6[2];
     void *f8;
     SjUniChunk *buf;            /* 0x0C */
     int nchunk;                 /* 0x10 */
     SjUniChunk *free;           /* 0x14 */
-    SjUniChunk *list[4];        /* 0x18 */
+    SjUniChunk *list[4];        /* 0x18 by lane */
+    void (*err)(void *obj, int code);   /* 0x28 */
+    void *errObj;               /* 0x2C */
 } SjUni;
+typedef char SjUni_size_check[(sizeof(SjUni) == 0x30) ? 1 : -1];
+
+extern int sjuni_GetNumData(SjUni *sj, int id);
+extern void func_0033A730(SjUni *sj, int id, int len, SjChunk *ck);
+extern void func_0033A8D0(SjUni *sj, int id, SjChunk *ck);
+extern void func_0033AA48(SjUni *sj, int id, SjChunk *ck);
 
 extern int SJRBF_GetFlowCnt(SjObj *sj, int lane, int kind);
 extern Sint8 *SJ_SearchTag(SjChunk *ck, Sint8 *tag, Sint8 *endtag, SjChunk *tagck);
