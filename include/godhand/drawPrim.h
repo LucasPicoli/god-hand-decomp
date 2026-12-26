@@ -9,6 +9,11 @@ struct cScrTexCfg;
 /* Queue a four-vertex polygon packet; returns the packet, or 0 when the queue is full. */
 extern void *Gp_draw_poly4(void *v, int color, int count, void *ctx, int a5, int a6);
 
+/* Queue a turned, scaled and moved quad of half sizes hw and hh through Gp_draw_poly4
+ * (0015c928.c). */
+void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
+                   float x, float y, float z, float hw, float hh, float angle);
+
 /* Queue a textured quad over the two corners v[0] and v[1] from the texture image tex,
  * with the UV rectangle in cfg; returns the packet, or 0 when the queue is full.
  * cScrSpriteDraw_drawTex passes D_003C11B0 as drawMode and its own colorNo and fontNo. */
