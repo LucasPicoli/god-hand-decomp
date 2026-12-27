@@ -14,7 +14,7 @@ void cGameObj_getLockOnPos(cGameObj *self)
     cGameObjVt *new_var3;
     cGameObjVt *new_var2;
     cGameObjVt *new_var;
-    void (**new_var4)(void *);
+    cVec *(**new_var4)(void *);
     short ofs = vt->lockOnDelta;
     new_var3 = vt;
     new_var2 = new_var3;
