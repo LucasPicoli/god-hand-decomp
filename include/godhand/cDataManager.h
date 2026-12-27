@@ -16,6 +16,9 @@
 #define CDATA_USE_PINNED    (-100)      /* useCount value that pins a slot */
 #define CDATA_FLAG_BUSY     0x4         /* bit 2 of flags: slot is reserved */
 #define SLOT_STATE_IDLE     8           /* state of an empty slot */
+#define CDATA_SLOT_REF_NUM  4           /* entries of cDataSlot.refKind */
+#define CDATA_REF_NONE      0xFFFF      /* an empty refKind entry (0x1FF05C) */
+#define CDATA_REF_FFFE      0xFFFE      /* the entry func_001FE748 looks for (0x1FE7B0) */
 
 typedef struct cDataSlot {
     int state;                          /* 0x00 0 after cDataHolder_systemInit, 1 loading, 2 loaded,
@@ -27,8 +30,11 @@ typedef struct cDataSlot {
     void *data;                         /* 0x10 load address of the data */
     char unk14[0xC];
     int kind;                           /* 0x20 numeric id of the data */
-    char unk24[0x38];
+    char unk24[0x28];
+    int refKind[CDATA_SLOT_REF_NUM];    /* 0x4C kind numbers listed on the slot */
 } cDataSlot;                            /* 0x5C */
+typedef char cDataSlot_chk_refKind[((int)&((cDataSlot *)0)->refKind == 0x4C) ? 1 : -1];
+typedef char cDataSlot_size_check[(sizeof(cDataSlot) == CDATA_SLOT_SIZE) ? 1 : -1];
 
 typedef struct cDataManager {
     int unk00;
@@ -42,6 +48,13 @@ extern void *FileLoadRec_start(cDataSlot *slot, int kind, void *buf);  /* start 
 extern int UpdateStateReady_1FF238(cDataSlot *slot);     /* 0 while loading */
 extern int ResetSlotState_1FF2E0(cDataSlot *slot, int arg);
 extern void cScenario_sleepFrames(int frames);                   /* wait */
+extern void func_001FF110(cDataSlot *slot);              /* step the slot's state */
+extern int func_001FF6E0(cDataSlot *slot, int kind);     /* 1 when refKind lists kind */
+/* Empty every refKind entry equal to kind; 1 when one was and the other three were empty. */
+extern int func_001FF710(cDataSlot *slot, int kind);
+/* 1 when the slot is still in use or its sound entries were released; 0 when it is pinned
+ * (useCount < 0), flagged to stay (flag bit 1), or the release fails. */
+extern int cDataManager_retireSlot(cDataSlot *slot);
 
 extern int func_001FEE00(cDataManager *self, int kind);  /* slot index of kind, or -1 */
 extern int func_001FEEA0(cDataManager *self);            /* index of a free slot, or -1 */
@@ -50,6 +63,10 @@ extern int cDataManager_isUnload(cDataManager *self, int kind); /* 1 unless a sl
 extern void cDataManager_resetKind(cDataManager *self, int kind, int arg);
 extern void *cDataManager_useDataAddress(cDataManager *self, int kind); /* load address of kind, one more use counted */
 extern void *cDataManager_loadWait(cDataManager *self, int kind, void *buf, int keep); /* load address of kind, loaded first if needed */
+
+/* Step every slot; one that is then idle and lists CDATA_REF_FFFE has that entry emptied and its
+ * kind taken out of the lists of the slots that hold data. */
+extern void func_001FE748(cDataManager *self);
 
 extern cDataManager D_005864E0;
 extern cDataManager D_00580D20;
