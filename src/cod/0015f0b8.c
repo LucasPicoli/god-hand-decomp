@@ -4,13 +4,6 @@
 #include "godhand/gsPacket.h"
 #include "godhand/sceVu0.h"
 
-#define SYS_NO_LINES     0x40000000     /* D_00747A2C.unk00: Draw_Line_sc draws nothing */
-#define GS_WINDOW_MAX    4095.9f        /* last GS window coordinate a point may have */
-#define LINE_PT_OUT      0x80           /* the point is outside the GS window */
-#define LINE_SCREEN      1              /* Gp_draw_line: the points are screen coordinates */
-#define LINE_LIST        8              /* Gp_draw_line's list kind; it takes the position as given */
-#define LINE_LIST_POS    2              /* the line's position in that list */
-
 /* Draw a screen-space polyline: offset each point into GS window coordinates, flag points
  * outside the 0..4095.9 window and draw a segment only when both ends are inside. */
 __attribute__((section(".text.Draw_Line_sc")))

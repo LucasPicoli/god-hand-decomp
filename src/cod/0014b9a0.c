@@ -1,4 +1,5 @@
 #include "godhand/cModel.h"
+#include "godhand/drawPrim.h"
 #include "godhand/globals.h"
 #include "godhand/sceVu0.h"
 
@@ -14,7 +15,6 @@ extern int D_007476B0;
 extern unsigned char D_00754C80[];
 extern float D_003BD880[];
 extern void sceVu0ApplyMatrix(void *dst, void *m, void *v);
-extern void Draw_Line2(void *pts, int n, unsigned color, int flag);
 extern void ClearFields_4_8_C_E_159998(int a0);
 extern void RecDecode_readHeader(void *a0, void *a1, void *a2);
 
@@ -131,7 +131,8 @@ static __inline__ void CV3(float *d, float *s)
     *(float *)(f + 0x10) = *(float *)(f + 0x20); \
     *(float *)(f + 0x14) = *(float *)(f + 0x24); \
     *(float *)(f + 0x18) = *(float *)(f + 0x28); \
-    Draw_Line2(f, 2, col, 1);
+    /* (const cVec *): f is a byte buffer whose first two quadwords are the two points. */ \
+    Draw_Line2((const cVec *)f, 2, col, 1);
 
 __attribute__((section(".text.drawLocator")))
 void drawLocator(void *m, float size)
