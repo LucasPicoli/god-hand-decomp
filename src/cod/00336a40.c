@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sfpts.h"
 
 extern void SFCON_WriteTotSmplQue(void *a0, int x, int y);
 extern void func_00336330(void *, void *);
@@ -48,12 +49,13 @@ void mfCiSetSctLen(P *p, int n) {
 
 __attribute__((section(".text.SFPTS_WritePtsQue")))
 int SFPTS_WritePtsQue(char *base, int idx, long long *pval, int *out) {
-    int *entry;
+    SfptsQue *que;
     *out = 0;
     if (*pval < 0) return 0;
-    entry = (int *)(base + idx * 116 + 0x1348);
-    if (*entry == 0) return 0;
-    if (sfpts_WritePtsQueSub(entry, pval, out) == -1) {
+    que = (SfptsQue *)(base + idx * 116 + 0x1348);  /* (SfptsQue *): track idx's queue */
+    if (que->buf == 0) return 0;
+    /* (SfptsItem *): pval is the 64-bit stamp that heads the caller's record */
+    if (sfpts_WritePtsQueSub(que, (SfptsItem *)pval, out) == -1) {
         return SFLIB_SetErr(base, 0xFF000421);
     }
     return 0;

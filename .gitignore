@@ -3681,6 +3681,7 @@
 !include/godhand/seqNode.h
 !include/godhand/sftim.h
 !include/godhand/sfxlib.h
+!include/godhand/sfpts.h
 !include/godhand/sndTiming.h
 !include/godhand/stageSet.h
 !include/godhand/stlAlloc.h
@@ -4169,6 +4170,7 @@
 !src/cod/00358688.c
 !src/cod/00358f68.c
 !src/cod/00359590.c
+!src/cod/00359628.c
 !src/cod/00359f78.c
 !src/cod/0035a620.c
 !src/cod/0035af68.c
