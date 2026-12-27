@@ -7,7 +7,7 @@ extern void func_001D0408(cOmWeapon *a0);
 
 /* Starts a goto toward pos: copies the target, sets the slide time and hit kind, and drops the held effect. */
 __attribute__((section(".text.cEm00_setGoto")))
-void cEm00_setGoto(cEm00 *self, cVec *pos, int kind, int reset, float time)
+void cEm00_setGoto(cEm00 *self, const cVec *pos, int kind, unsigned int reset, float time)
 {
     cVec_copy3(&self->unk16B0, pos);
     self->slideTime = time;

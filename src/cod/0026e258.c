@@ -7,8 +7,6 @@
 
 extern char D_005864F0[];
 
-extern void cEm00_setGoto(void *self, void *pos, int a2, int a3, float f);
-
 /* Pick what an idle enemy does when it is out of reach of the player and not mid-attack: certain enemy numbers
  * start the phase 0x6D motion at once, some refuse, and the rest walk to a point 10 units from the player.
  * Both arms that return 1 write their own tail; jump2 cross-jumps the common li/sb/sb run

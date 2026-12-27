@@ -162,6 +162,9 @@ typedef struct cEm00Give {
 
 /* Bits of emFlags2 (0x16D4). */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
+/* Set when func_00273960 sends the enemy along a clear line (0x273BE8); func_00262AA8 tests it
+ * (first at 0x266528) and clears it (first at 0x266558). */
+#define CEM00_FLAG2_RAY_GOTO 0x800
 /* The enemy dies with the dark fade and its death effect (func_0025F1F0), without a fall first. */
 #define CEM00_FLAG2_DEATH_EFFECT 0x100000
 /* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
@@ -330,7 +333,9 @@ typedef struct cEm00 {
     struct cOmWeapon *unk1648;              /* 0x1648 weapon of kind 0x369 (func_0028D138) */
     char unk164C[0x4];
     unsigned char unk1650;                  /* 0x1650 set to 4 when a knockdown ends in a stand-up */
-    char unk1651[0x2F];
+    char unk1651[0xF];
+    cVec unk1660;                           /* 0x1660 the constructor zeroes it (0x201FD8) */
+    char unk1670[0x10];
     cVec aimPos;                            /* 0x1680 the point the player aims at on this enemy */
     cVec wallPoint;                         /* 0x1690 the wall point the dodge checks against */
     cVec unk16A0;                           /* 0x16A0 */
@@ -451,7 +456,14 @@ void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *self, char stepArg);
 int cEm00_ckInView(cGameObj *self);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);
+/* 1 after a cEm00_setGoto to the end of the first clear line of three, each reach + 0.5 deep in
+ * the player's facing; 0 when all three hit. */
 int func_00273960(cEm00 *self, float reach);
+/* Starts a goto toward pos with hitKind kind (retail's EM00_GOTO_TYPE) and slideTime time, and
+ * releases gotoEffect (0x26EA08). A nonzero reset also restarts the enemy at phase 0x13
+ * (0x26E9CC); kind 0xF also calls cEm00_setAlphaMode(self, 0) and sets hp and hpMax to 1
+ * (0x26E9E8 to 0x26E9F8). */
+void cEm00_setGoto(cEm00 *self, const cVec *pos, int kind, unsigned int reset, float time);
 /* Overrides cObj's Release, which ReleaseObj calls; the destructor
  * func_00202058 calls it too. Releases what the enemy owns: its cloth records,
  * take and gives, weapons and other objects, companion and child objects, and
@@ -540,6 +552,7 @@ typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
 typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
 typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
 typedef char cEm00_chk_clothPen[((int)&((cEm00 *)0)->clothPen == 0x1860) ? 1 : -1];
+typedef char cEm00_chk_unk1660[((int)&((cEm00 *)0)->unk1660 == 0x1660) ? 1 : -1];
 typedef char cEm00_chk_unk1864[((int)&((cEm00 *)0)->unk1864 == 0x1864) ? 1 : -1];
 
 /* Nonzero holds back the enemies' catch moves. */
