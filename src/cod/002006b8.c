@@ -9,7 +9,7 @@
 #include "godhand/globals.h"
 
 #define GAMEWORK_FLAG_BIT6  6
-#define GAMEWORK_SUBSCR_ON  0x8000000   /* flags5E4: the sub screen is still open */
+#define SYSFLAG_SUBSCR_ON   0x8000000   /* flags5E4: the sub screen is still open, as gameWork.h */
 #define ROOM_NOPLAYER       0x20        /* the boot room, as gameWork.h GAMEWORK_ROOM_NOPLAYER */
 
 typedef struct SavePoint {
@@ -71,7 +71,7 @@ int func_002006B8(SavePointWork *self)
         cScenario_release(D_003C2F84);
         self->step++;
     case 1:
-        if (D_00747A84 & GAMEWORK_SUBSCR_ON)
+        if (D_00747A84 & SYSFLAG_SUBSCR_ON)
             return 0;
     }
     w = SUBSCR_SCREEN03(D_003BD930);

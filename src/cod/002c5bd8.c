@@ -10,8 +10,8 @@ extern void *Gp_draw_polyG4(void *verts, unsigned int *colors, int n, int colorN
 /* Draw a flat quad at (x, y) of size (w, h) in the packed colour, with the
  * draw state's shift, scales and per-channel colour scales applied. */
 __attribute__((section(".text.cScrSpriteDraw_drawPolyF")))
-void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, unsigned int color,
-                              float x, float y, float w, float h) {
+void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, float x, float y, float w, float h,
+                              unsigned int color) {
     cScrVtx v[4];
     unsigned int col[4];
     unsigned int a, b, g, r;
