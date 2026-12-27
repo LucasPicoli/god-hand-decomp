@@ -3,6 +3,7 @@
 #include "godhand/IopXfer.h"
 #include "godhand/globals.h"
 #include "godhand/mwsfHn.h"
+#include "godhand/MpvDec.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
@@ -498,7 +499,9 @@ int SFMPV_Seek(int a0) {
 
     s1 = a0;
     s0 = *(int *)((char *)s1 + 0x1FC0);
-    r = sfmpv_ReprocessShc(s1, s0, &buf);
+    /* (MpvHn *), (MpvHandle **): the SFD handle, and its pointer at 0x1FC0 to the work area, whose
+     * first word is the MPV handle (SFMPV_SaveCond, 00325468.c); both are held as int here. */
+    r = sfmpv_ReprocessShc((MpvHn *)s1, (MpvHandle **)s0, &buf);
     if (r != 0) {
         return r;
     }

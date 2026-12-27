@@ -50,5 +50,8 @@ typedef struct MpvPicSrc {
 extern MpvDec *sfmpv_GetHd(MpvHn *hn);
 extern int MPV_DecodePicAtr(MpvHandle *hn, MpvPicSrc *src, int *out);
 extern int SFLIB_SetErr(MpvHn *hn, int code);
+/* Decodes the picture attributes of hn's busy decoder slot again with *mpv. *done is 1 after a
+ * successful decode, else 0. Returns 0, or SFLIB_SetErr's code when the decode fails. */
+int sfmpv_ReprocessShc(MpvHn *hn, MpvHandle **mpv, int *done);
 
 #endif
