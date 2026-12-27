@@ -1,18 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* Enter the scripted sequence: set its state, start a soft event, run the sequence task for this object and flag the task's work record as a soft-event task. */
-#include "godhand/cOmBase.h"
+#include "godhand/cOmScripted.h"
 #include "godhand/cScenario.h"
-
-typedef struct cOmScripted {
-    cOmBase base;
-    char unk5E0[0x24];
-    unsigned char seqState;             /* 0x604 */
-} cOmScripted;
-
-#define OMSCRIPTED_SEQ_RUN  5
-
-extern void func_001A6AF8(cOmScripted *self);
 
 __attribute__((section(".text.cOmScripted_startSeq")))
 void cOmScripted_startSeq(cOmScripted *self)
