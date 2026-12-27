@@ -725,6 +725,7 @@ Trans_Clipmatrix_set = 0x001538F0; // type:func reflection
 func_00153B00 = 0x00153B00; // type:func
 func_00154240 = 0x00154240; // type:func
 func_00154A90 = 0x00154A90; // type:func
+func_00154DA0 = 0x00154DA0; // type:func
 func_00154E98 = 0x00154E98; // type:func
 func_00155138 = 0x00155138; // type:func
 func_001551C0 = 0x001551C0; // type:func

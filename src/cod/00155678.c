@@ -1,8 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/mdlPkt.h"
 
-#define DMA_ADDR(p)  ((unsigned long)((unsigned int)(p) & 0x0FFFFFFF) << 32)
-
 /* Build the packet for record idx into packet buffer buf: a TEX0 set-up
  * (the record's texture, or one of two fixed TEX0 values when flag 0x800
  * or 0x8000 is set), the vertex body, and a closing tag that jumps back
