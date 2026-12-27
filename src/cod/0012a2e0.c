@@ -56,7 +56,6 @@ cNode *cNode_construct(cNode *self, int name, cNode *parent) {
     return self;
 }
 
-#define FIRE_ACTOR_NUM    2
 #define FIRE_RANGE_SQ     12.25f        /* squared XZ distance (3.5 units) */
 
 /* Find the position of a burning actor within range of this object and return it; return this object's own position when there is none. */
@@ -67,7 +66,7 @@ cVec *cGameObj_findBurningPos(cGameObj *self) {
     unsigned int i;
 
     VU0_SQC2_VF0(&pos, 0);
-    for (i = 0; i < FIRE_ACTOR_NUM; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         bomb = func_002948C8(&D_005864F0, i);
         if (bomb != 0) {
             if (cOmbb_ckFire(bomb) != 0) {

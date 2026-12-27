@@ -22,7 +22,7 @@ __attribute__((section(".text.IsAnyActorActive_289418")))
 int IsAnyActorActive_289418(void) {
     unsigned int i;
     cOmbb *bomb;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         bomb = func_002948C8(&D_005864F0, i);
         if (bomb != 0) {
             if (cOmbb_ckFire(bomb) != 0) {

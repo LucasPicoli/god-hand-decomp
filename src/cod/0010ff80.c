@@ -12,7 +12,6 @@ extern float *cGameObj_findBurningPos(void *a0);
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
-extern void func_0012A3C0(void *a0);
 
 __attribute__((section(".text.func_0010FF80")))
 void func_0010FF80(void *a0)

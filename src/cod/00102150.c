@@ -478,7 +478,7 @@ void cEmManage_Main(cEmManage *self)
             if (*pp != 0 && ((*pp)->objFlags & EMACTOR_FLAG_DEAD))
                 *pp = 0;
         }
-        for (i = 0, bp = p2; i < 2; i++, bp++) {
+        for (i = 0, bp = p2; i < COMBB_ROOM_NUM; i++, bp++) {
             if (*bp != 0 && ((*bp)->base.objFlags & GAMEOBJ_OBJ_SKIP))
                 *bp = 0;
         }

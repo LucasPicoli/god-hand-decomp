@@ -29,7 +29,7 @@ int cEm00_startGotoToFire(cEm00 *self) {
     if (D_00747A50 != ROOM_FIRE_FIGHT) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         bomb = func_002948C8(&D_005864F0, i);
         if (bomb != 0) {
             if (EM_HELD_OBJ(self) != 0) {
