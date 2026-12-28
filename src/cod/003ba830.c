@@ -1,8 +1,7 @@
 /* cygnus-2.96 */
 #include "godhand/CriServer.h"
 #include "godhand/globals.h"
-
-extern void func_003B9DE0(void *);
+#include "godhand/ac3Hdr.h"
 
 __attribute__((section(".text.AC3CNV_GetNumByteCnv")))
 void AC3CNV_GetNumByteCnv(char *self, int *out_a, int *out_b)

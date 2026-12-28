@@ -3296,7 +3296,6 @@
 !include/godhand/SndSlide.h
 !include/godhand/SndReq.h
 !include/godhand/SndCue.h
-!include/godhand/SjRing.h
 !include/godhand/SfdPlay.h
 !include/godhand/SfdLibWork.h
 !include/godhand/SfdHn.h

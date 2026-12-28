@@ -10,7 +10,6 @@ extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 extern void ac3cnv_create_iec_header(SjFeedCtl *feed);
 
 extern void ac3cnv_switch_endian(void *src, int len);
-extern int SjFeed_writeAll(SjFeedCtl *feed);
 
 /* Advance the feed one step: move to running, stop when the source has
  * ended and nothing is waiting, and at state 2 pass one block through. */
@@ -51,7 +50,7 @@ void SjFeedCtl_step(SjFeedCtl *feed)
         feed->state = SJFEED_ERROR;
         return;
     }
-    if (feed->copyMode == 1)
+    if (feed->syncOrder == SJFEED_SYNC_0B77)
         ac3cnv_switch_endian(feed->src, SJFEED_BLOCK);
     if (SjFeed_writeAll(feed) < 0) {
         feed->state = SJFEED_ERROR;

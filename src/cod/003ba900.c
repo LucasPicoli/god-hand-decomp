@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/CriServer.h"
 #include "godhand/globals.h"
-
-extern void func_003B9DE0(char *msg);
+#include "godhand/ac3Hdr.h"
 
 /* Set the server frequency in Hz and derive the server calls per block. */
 __attribute__((section(".text.CriServer_setFreq")))

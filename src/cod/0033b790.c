@@ -1,12 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criCbTbl.h"
 #include "godhand/globals.h"
+#include "godhand/ac3Hdr.h"
 
 extern char D_003EADC0[];
 extern void SVM_CallErr(char *fmt, ...);
 extern void (*D_003EADB8)(void *arg, char *p);
 extern int strncat(char *dst, int src, int n);
-extern void func_003B9DE0(void *a0);
 
 __attribute__((section(".text.SVM_CallErr1")))
 void SVM_CallErr1(const char *msg) {

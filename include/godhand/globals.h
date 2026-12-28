@@ -2075,11 +2075,11 @@ extern char D_004608B0[];
 extern char D_004608D8[];
 extern char D_00460900[];
 extern char D_00460928[];
-extern int D_00460950;
+extern char D_00460950[];
 extern char D_00460A00[];
 extern const char D_00460A38[];    /* "E03032409 : Transmission of input data has failed." */
 extern char D_00460A70[];
-extern int D_00460AA8;
+extern char D_00460AA8[];
 extern char D_00460AD0[];
 extern char D_00460AF8[]; /* "E03032501 : NULL pointer is passed." */
 extern char D_00460B20[]; /* "E03032403 : NULL pointer is passed." */
