@@ -365,7 +365,7 @@ void func_002130C8(void *a0)
                 *(char *)((char *)p + 0x2F7) = 0;
             }
         } else if (func_0024BB68(p) == 0) {
-            func_0024BDA0(p);
+            func_0024BDA0(a0);
         }
     }
 }

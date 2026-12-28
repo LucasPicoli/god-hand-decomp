@@ -5,11 +5,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
 #include "godhand/Poker.h"
+#include "godhand/cSceAtManager.h"
 
 extern void func_001CFE88(void *weapon, int arg);
 extern unsigned short D_00747A50;
-extern char D_005FEA60[];
-extern int FindEntityAtPosition_2C2638(void *mgr, cVec *pos, cVec *center, float *extent);
 
 /* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
 typedef struct EmWeaponHolder {
@@ -129,7 +128,7 @@ int cEm00_startRoomHitAim(cEm00 *self)
     VU0_SQC2_VF0(&center, 0);
     if (D_00747A50 != EM_MODE_ROOM_HIT)
         return 0;
-    if (FindEntityAtPosition_2C2638(D_005FEA60, self->pos, &center, &extent) == 0)
+    if (FindEntityAtPosition_2C2638(&D_005FEA60, self->pos, &center, &extent) == 0)
         return 0;
     if (D_005CB010 != 0)
         return 0;

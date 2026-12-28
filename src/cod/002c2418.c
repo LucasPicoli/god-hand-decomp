@@ -1,20 +1,16 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned char D_005FEA60[];
-
-typedef struct { char pad[0x64]; unsigned char f64; char pad2[0xB]; char *f70; } S002C2418;
-
+#include "godhand/cSceAtManager.h"
 
 __attribute__((section(".text.func_002C2418")))
-int func_002C2418(char *a0, int flags) {
-    if (((S002C2418 *)D_005FEA60)->f70 == 0) {
+int func_002C2418(cSceAtUnit *unit, int flags) {
+    if (D_005FEA60.type8Pos == 0) {
         if (flags & 0x10) {
-            ((S002C2418 *)D_005FEA60)->f70 = a0 + 0x5C;
-            ((S002C2418 *)D_005FEA60)->f64 = *(unsigned char *)(a0 + 0x7C);
+            D_005FEA60.type8Pos = unit->pos;
+            D_005FEA60.hitKind = unit->typeData[0];
         } else if (flags & 0x20) {
-            ((S002C2418 *)D_005FEA60)->f64 = *(unsigned char *)(a0 + 0x7D);
+            D_005FEA60.hitKind = unit->typeData[1];
         } else {
-            ((S002C2418 *)D_005FEA60)->f70 = a0 + 0x5C;
+            D_005FEA60.type8Pos = unit->pos;
         }
     }
     return 0;

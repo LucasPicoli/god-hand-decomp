@@ -6,6 +6,7 @@
 #include "godhand/cEma2.h"
 #include "godhand/objField.h"
 #include "godhand/cEm00.h"
+#include "godhand/cSceAtManager.h"
 #include "godhand/cOmbb.h"
 #include "godhand/pl00.h"
 #include "godhand/globals.h"
@@ -233,8 +234,8 @@ void Obj0000_Set_D_00747A80_Field_70_2BF780(int *arg0) {
 }
 
 __attribute__((section(".text.Obj0000_Set_D_005FEAC0_2C23E0")))
-int Obj0000_Set_D_005FEAC0_2C23E0(int arg0) {
-    D_005FEAC0 = arg0;
+int Obj0000_Set_D_005FEAC0_2C23E0(cSceAtUnit *unit) {
+    D_005FEA60.type5Unit = unit;
     return 0;
 }
 

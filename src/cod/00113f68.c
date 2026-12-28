@@ -7,6 +7,7 @@
 #include "godhand/DogRace.h"
 #include "godhand/gameWork.h"
 #include "godhand/cScenario.h"
+#include "godhand/cSceAtManager.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -27,7 +28,6 @@ extern void cHeatSys_AddHeatGage(void *a0, int a1, float heat);
 extern int D_005CB000;
 extern unsigned int D_00747A80;
 extern char D_00747470[];
-extern int D_005FEA60;
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
 extern void Slot2_dispatchStep(void *p);

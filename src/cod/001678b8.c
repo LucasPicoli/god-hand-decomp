@@ -65,32 +65,18 @@ void GameLoop_stageClearToState3(cGame *self) {
     self->state = 3;
 }
 
-/* cSceAtManager: drop the selected unit and its cursor while the lock bit is clear. */
+/* cSceAtManager: clear what the type 5, 7 and 8 handlers left while the lock bit is clear. */
 
 
 #define SCEAT_LOCK_CURSOR  0x100000    /* D_00747A78 bit: cursor frozen */
 
-/* The manager past the unit list head: the cursor state. */
-typedef struct cSceAtManagerCursor {
-    cSceAtManager mgr;                  /* 0x00 */
-    int unk60;                          /* 0x60 */
-    unsigned char hitKind;              /* 0x64 */
-    char unk65[3];
-    int posA;                           /* 0x68 */
-    int posB;                           /* 0x6C */
-    int posC;                           /* 0x70 */
-} cSceAtManagerCursor;
-
-
-extern void func_002C1618(cSceAtManagerCursor *self);
-
 __attribute__((section(".text.cSceAtManager_clearCursor")))
-void cSceAtManager_clearCursor(cSceAtManagerCursor *self) {
+void cSceAtManager_clearCursor(cSceAtManager *self) {
     if ((D_00747A78 & SCEAT_LOCK_CURSOR) == 0) {
-        self->unk60 = 0;
-        self->posA = 0;
-        self->posB = 0;
-        self->posC = 0;
+        self->type5Unit = 0;
+        self->type7Pos = 0;
+        self->type7Data = 0;
+        self->type8Pos = 0;
         self->hitKind = 0;
         func_002C1618(self);
     }

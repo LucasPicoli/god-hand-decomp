@@ -45,7 +45,13 @@ typedef struct cSceAtUnit {
     char unk68[0x11];
     unsigned char spawnIdx;             /* 0x79 index into the spawn table */
     unsigned char spawnOn;              /* 0x7A 1 = unit is placed from the table */
-} cSceAtUnit;
+    char unk7B;
+    unsigned char typeData[2];          /* 0x7C type 8: hit kinds for event bits 0x10 and 0x20 */
+    char unk7E[0x9C - 0x7E];
+} cSceAtUnit;                           /* 0x9C (0x2C0D50) */
+
+typedef char cSceAtUnit_chk_size[(sizeof(cSceAtUnit) == 0x9C) ? 1 : -1];
+typedef char cSceAtUnit_chk_typeData[((int)&((cSceAtUnit *)0)->typeData == 0x7C) ? 1 : -1];
 
 typedef struct cSceAtTypeEnt {
     int (*handler)(cSceAtUnit *unit, int arg);    /* 0x0 result unused by callers */
@@ -56,7 +62,21 @@ typedef struct cSceAtManager {
     int enabled;                        /* 0x00 0 = manager not running */
     char unk04[0x58];
     unsigned int unitList;              /* 0x5C head of the tagged unit list */
-} cSceAtManager;
+    /* What the type 5, 7 and 8 handlers leave here; cSceAtManager_clearCursor and
+     * func_002C0F90 (0x2C1230) clear it. */
+    cSceAtUnit *type5Unit;              /* 0x60 (0x2C23EC) */
+    unsigned char hitKind;              /* 0x64 one of a type 8 unit's typeData bytes */
+    char unk65[3];
+    float *type7Pos;                    /* 0x68 a type 7 unit's pos (0x2C240C) */
+    unsigned char *type7Data;           /* 0x6C and its typeData (0x2C2408) */
+    float *type8Pos;                    /* 0x70 a type 8 unit's pos (0x2C2434) */
+} cSceAtManager;                        /* 0x74 to 0xA0: D_005FEB00 is another object */
+
+typedef char cSceAtManager_chk_type5Unit[((int)&((cSceAtManager *)0)->type5Unit == 0x60) ? 1 : -1];
+typedef char cSceAtManager_chk_hitKind[((int)&((cSceAtManager *)0)->hitKind == 0x64) ? 1 : -1];
+typedef char cSceAtManager_chk_type7Pos[((int)&((cSceAtManager *)0)->type7Pos == 0x68) ? 1 : -1];
+typedef char cSceAtManager_chk_type7Data[((int)&((cSceAtManager *)0)->type7Data == 0x6C) ? 1 : -1];
+typedef char cSceAtManager_chk_type8Pos[((int)&((cSceAtManager *)0)->type8Pos == 0x70) ? 1 : -1];
 
 #define SCEAT_FLAG_ENABLED  0x1         /* cSceAtUnit.flags */
 
@@ -88,9 +108,25 @@ cSceAtUnit *cSceAtManager_getNextUnit(cSceAtManager *self, cSceAtUnit *e);
 /* The unit with id id, or 0. */
 cSceAtUnit *cSceAtManager_getUnit(cSceAtManager *self, int id);
 
+/* Turn off the unit whose id is the low 16 bits of id. 0 when the manager isn't running or there
+ * is no such unit. */
+int cSceAtManager_SetDisableById(cSceAtManager *self, int id);
+
 /* Put unit's hit kind back to the one before its last change and clear its
  * data (dataC, data44). self is unused. */
 void cSceAtManager_AtDataReset(cSceAtManager *self, cSceAtUnit *unit);
+
+/* Runs the handlers of the units the player is in (still asm). */
+void func_002C1618(cSceAtManager *self);
+
+/* Clear type5Unit to type8Pos, then run func_002C1618; nothing
+ * while bit 0x100000 of D_00747A78 is set. */
+void cSceAtManager_clearCursor(cSceAtManager *self);
+
+/* The centre and extent of the first enabled type 0xC unit whose area shape hits; either out may be
+ * 0. 1 if found. */
+int FindEntityAtPosition_2C2638(cSceAtManager *self, void *shape, void *centerOut,
+                                float *extentOut);
 
 /* Age every unit's frame flags (SCEAT_FRAME_*). */
 void func_002C1540(cSceAtManager *self);
@@ -100,6 +136,8 @@ void func_002C1D68(cSceAtManager *self, cArea *out, cSceAtUnit *e);
 
 /* The landing point and heading of the jump point unit whose area holds pos; 1 if found. */
 int cSceAtManager_findJumpPoint(cSceAtManager *self, cVec *pos, cVec *point, float *heading);
+
+extern cSceAtManager D_005FEA60;
 
 extern char D_0044C230[];               /* name of the room data's jump point table */
 
