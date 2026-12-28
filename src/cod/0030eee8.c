@@ -39,7 +39,6 @@ extern void cCamManager_update(void *p);
 extern void ForwardListEntries_2C5470(int **p);
 extern void func_00307B28(void *p);
 extern void cMessage_updateAll(void *p);
-extern void func_001FE748(void *p);
 extern void InitSubsystemGroup_2CA518(void *p);
 
 __attribute__((section(".text.Move")))

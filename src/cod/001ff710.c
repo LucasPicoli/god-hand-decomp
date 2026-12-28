@@ -1,30 +1,25 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cDataManager.h"
 
 __attribute__((section(".text.func_001FF710")))
-int func_001FF710(void *a0, int a1) {
-    int a3 = 0;
-    int t0 = 0;
-    int a2 = 0;
-    a0 = (char *)a0 + 0x4C;
+int func_001FF710(cDataSlot *slot, int kind) {
+    int empty = 0;
+    int found = 0;
+    unsigned int i = 0;
+    int *p = slot->refKind;
     do {
-        int v1 = *(int *)a0;
-        if (v1 == a1) {
-            *(int *)a0 = 0xFFFF;
-            t0 = 1;
-        } else {
-            v1 = v1 ^ 0xFFFF;
-            if (v1 == 0) a3 = a3 + 1;
+        int v = *p;
+        if (v == kind) {
+            *p = CDATA_REF_NONE;
+            found = 1;
+        } else if (v == CDATA_REF_NONE) {
+            empty++;
         }
-        a2++;
-        a0 = (char *)a0 + 4;
-    } while ((unsigned int)a2 < 4);
-    if (a3 == 3) {
-        if (t0 != 0) goto ret1;
-        goto ret0;
+        i++;
+        p++;
+    } while (i < CDATA_SLOT_REF_NUM);
+    if (empty == CDATA_SLOT_REF_NUM - 1 && found != 0) {
+        return 1;
     }
-    goto ret0;
-ret1:
-    return 1;
-ret0:
     return 0;
 }
