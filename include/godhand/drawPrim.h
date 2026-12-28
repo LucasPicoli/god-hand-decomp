@@ -3,6 +3,8 @@
 #ifndef GODHAND_DRAWPRIM_H
 #define GODHAND_DRAWPRIM_H
 
+#include "godhand/cVecType.h"
+
 struct cScrVtx;
 struct cScrTexCfg;
 
@@ -37,6 +39,14 @@ typedef struct LineAttr {
 
 #define LINE_ATTR_TEST  0x20            /* the packet's TEST_1 is attr->test, not ZTST GEQUAL */
 
+#define LINE_WORLD      0               /* Gp_draw_line's screen: the points are world positions */
+#define LINE_SCREEN     1               /* Gp_draw_line's screen: points are screen coordinates */
+#define LINE_LIST       8               /* a list kind for which Gp_draw_line takes pos as given */
+#define LINE_LIST_POS   2               /* the line drawers' position in that list */
+#define GS_WINDOW_MAX   4095.9f         /* last GS window coordinate the line drawers allow */
+#define LINE_PT_OUT     0x80            /* a point the line drawers leave out, with the segments
+                                         * that touch it */
+
 /* Queue the line from pts[0] to pts[1]; returns the packet, or 0 when the queue is full.
  * screen: nonzero when the points are already screen coordinates; 0 projects them
  * through the matrix at D_005CAFF0. list and pos say where func_0031A600 queues the
@@ -48,8 +58,11 @@ extern void *Gp_draw_line(float (*pts)[4], unsigned int color, int screen, int l
  * everything (ZTST ALWAYS). */
 void Draw_Line_sc(float (*pts)[4], unsigned int count, unsigned int color, int depthTest);
 
-/* Draw a line strip through n world-space points (cVec) in one colour. */
-extern void Draw_Line2(void *pts, int n, unsigned int color, int flag);
+/* Draw the line strip through the count world-space points at pts: each segment whose ends
+ * both project with w at least 0.1 and inside the GS window. With depthTest 0 it draws over
+ * everything (ZTST ALWAYS). SYS_NO_LINES stops it. depthTest is a bool in retail's name,
+ * Draw_Line2__FPC4cVecUiUib, and a word here. */
+void Draw_Line2(const cVec *pts, unsigned int count, unsigned int color, int depthTest);
 
 /* Draw one flat quad from four screen-space vertices. */
 extern void Draw_Poly_sc(void *v, int color);

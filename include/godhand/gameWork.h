@@ -147,6 +147,9 @@ extern GameSys D_00747A2C;
 extern int D_00747A24;          /* D_007474A0.flags under its own symbol */
 extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 
+/* Bit of D_00747A2C.unk00: Draw_Line_sc and Draw_Line2 draw nothing while it is set. */
+#define SYS_NO_LINES    0x40000000
+
 /* Bits of flags5D8 (D_00747A78). */
 #define GAMEFLAG_HOLD           0x08000000  /* set with the lock bits by SysFlags_saveAndFreeze, the sub screen, cutscenes and events */
 /* While set, SetEffect starts nothing (0x30656C), MoveEffect skips MoveEmitter and MoveEsp
