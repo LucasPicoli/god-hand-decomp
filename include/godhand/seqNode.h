@@ -1,9 +1,12 @@
 /* include/godhand/seqNode.h - sequence nodes, links and stop commands (sn code at 0x37C330..).
  *
- * Field names are ours; offsets are exact.
+ * Field names are ours, except SeqLink.prio and SeqCmd.tbl (Viewtiful Joe 2's debug info); offsets
+ * are exact.
  */
 #ifndef GODHAND_SEQNODE_H
 #define GODHAND_SEQNODE_H
+
+#include "godhand/SndSeParam.h"
 
 typedef struct SeqRange {
     char unk00[0x18];
@@ -57,9 +60,13 @@ typedef struct SeqLink {
     unsigned int age;           /* 0x0C frames alive, saturates at 0xFFFFFFFF */
     int owner;                  /* 0x10 */
     char unk14[0x1E - 0x14];
-    char unk1E;                 /* 0x1E */
+    signed char prio;           /* 0x1E a sound of lower priority can't take the channel */
     char unk1F;
 } SeqLink;
+
+typedef char SeqLink_size_check[sizeof(SeqLink) == 0x20 ? 1 : -1];
+typedef char SeqLink_age_check[((int)&((SeqLink *)0)->age == 0x0C) ? 1 : -1];
+typedef char SeqLink_prio_check[((int)&((SeqLink *)0)->prio == 0x1E) ? 1 : -1];
 
 /* A queued sound request (0x50 bytes, 48 of them at D_0076B9C0). */
 typedef struct SeqCmd {
@@ -73,13 +80,11 @@ typedef struct SeqCmd {
     short arg;                  /* 0x10 */
     short link;                 /* 0x12 -1 when cleared */
     char unk14[0x20 - 0x14];
-    short req;                  /* 0x20 sound id; the channel allocators take the record from here */
-    char unk22[4];
-    signed char voice;          /* 0x26 voice kind SdeVregOpen allocates */
-    char unk27[0x48 - 0x27];
-    unsigned short seqArg;      /* 0x48 */
-    char unk4A[0x50 - 0x4A];
+    SndSeParam tbl;             /* 0x20 the sound's parameters; the channel allocators take them */
 } SeqCmd;
+
+typedef char SeqCmd_size_check[sizeof(SeqCmd) == 0x50 ? 1 : -1];
+typedef char SeqCmd_tbl_check[((int)&((SeqCmd *)0)->tbl == 0x20) ? 1 : -1];
 
 #define SEQCMD_M_ALT      0x01  /* mask: take the channel from SdeVmngOpenForIss */
 #define SEQCMD_M_SEQUENCE 0x08  /* mask: the request plays a sequence */
@@ -158,6 +163,8 @@ extern SeqNode D_0076CF20[SEQ_NUM];
 
 /* Take a free voice node of the given kind with the selected allocator; 0 when none is free. */
 extern SeqNode *SdeVregOpen(int kind);
+/* Take a channel for the sound e, stopping another sound if it may; 0 when it can't. */
+extern SeqLink *SdeVmngOpenForIss(SndSeParam *e);
 extern void SdeVmngClose(SeqNode *n);
 extern void SdeVregClose(SeqNode *n);
 extern void func_0037D820(SeqNode *n);

@@ -2,14 +2,16 @@
  * debug page at 0x378D18 prints it (the format strings at 0x45B370..0x45B5A8
  * name every field). The page reads it at owner + 0x9C. A bank entry, 0x20
  * bytes, carries the volume scales the page applies when the record points
- * into a bank. Field names follow the debug labels; the record is at least
- * 0x2A bytes and its full size is not known.
+ * into a bank. Field names follow the debug labels; the record is 0x30
+ * bytes: InitSoundBlock_374D98 clears that much (0x374DCC).
  */
 #ifndef GODHAND_SNDSEPARAM_H
 #define GODHAND_SNDSEPARAM_H
 
 #define SNDSE_FLAG_DUMMY     0x8000     /* flags: "DUMMY DATA", nothing else printed */
 #define SNDSE_FLAG_PRIO_F    0x10       /* flags: PRIO_MODE F, else B */
+#define SNDSE_FLAG_TAKE_SAME 0x20       /* flags: may stop a sound of its own priority (0x37CFC0);
+                                         * the name is ours */
 #define SNDSE_FLAG_PAN_FIX   0x02       /* flags: PAN_FLAG FIX, else SOFT */
 #define SNDSE_EFX_ON         0x01       /* efx: EFX_FLAG ON */
 #define SNDSE_TBL_FIX        (-1)       /* tblIdx: "FIX" */
@@ -51,8 +53,10 @@ typedef struct SndSeParam {
     signed char free[4];                /* 0x20 FREE[0..3] */
     char unk24[4];
     unsigned short bankEnt;             /* 0x28 SNDSE_NO_BANK_ENT */
+    char unk2A[6];
 } SndSeParam;
 
+typedef char SndSeParam_size_check[sizeof(SndSeParam) == 0x30 ? 1 : -1];
 typedef char SndSeParam_bankEnt_check[((int)&((SndSeParam *)0)->bankEnt == 0x28) ? 1 : -1];
 
 #endif

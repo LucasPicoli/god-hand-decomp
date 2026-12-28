@@ -1,6 +1,5 @@
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
-extern int func_00377FA0(void);
 extern void SdeStrReport(void);
 extern void func_0037C930(void);
 extern void func_003754A8(SndTiming *sys);
@@ -29,7 +28,7 @@ void func_00375380(void)
     }
     start = *(volatile int *)0x10000800;
     sys->frame++;
-    func_00377FA0();
+    SdeRndGet();
     SdeStrReport();
     func_0037C930();
     func_003754A8(sys);
