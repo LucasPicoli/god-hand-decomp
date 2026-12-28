@@ -88,5 +88,5 @@ void cCockAlert_refillEntries(cCockAlert *self) {
         self->ent[i] = cIDBase_getIDWork(&self->base, i);
         i = i + 1;
     } while (i < COCKALERT_ENT_NUM);
-    self->sel = 0;
+    self->showBits = 0;
 }
