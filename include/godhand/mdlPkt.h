@@ -19,6 +19,9 @@ typedef union PktQw {
     } ad;
 } PktQw;
 
+/* A DMA tag's ADDR field (its upper word): the physical address of p. */
+#define DMA_ADDR(p)  ((unsigned long)((unsigned int)(p) & 0x0FFFFFFF) << 32)
+
 #define MDL_PKT_VTX_PER_BLOCK  24     /* vertices that share one packet block */
 #define MDL_PKT_HEADER         0x10   /* bytes in front of the first packet block */
 
@@ -67,7 +70,13 @@ extern MdlPktBuf D_00747BB8[];  /* texture set-up packets, one per texture */
  * w1 the lower word with 0x30000000 set. */
 #define TAG64(e) ((unsigned int)((e).w1 | 0x30000000) | ((unsigned long)((e).w0 & 0x0FFFFFFF) << 32))
 
-/* Record idx's vertex packet body at q; returns the qword after it. buf is not read. */
+/* The next two write record idx's vertex packet body at q, closed by an end tag, and return the
+ * qword after it. Neither reads buf. */
+PktQw *func_00154E98(MdlObj *self, PktQw *q, int idx, int buf);
 PktQw *func_00155800(MdlObj *self, PktQw *q, int idx, int buf);
+
+/* Record idx's packet in packet buffer buf, built at q around func_00154E98's body; returns the
+ * qword after it. */
+PktQw *func_00154DA0(MdlObj *self, PktQw *q, int idx, int buf);
 
 #endif
