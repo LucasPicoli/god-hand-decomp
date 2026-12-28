@@ -3,13 +3,12 @@
 #include "godhand/eh.h"
 #include "godhand/criStm.h"
 #include "godhand/Obj3290Pool.h"
+#include "godhand/adxbObj.h"
 
 extern int D_007588C0[2];
 extern int D_003DECFC;
 extern int D_003DED00;
 extern void (*D_007588C8[2])();
-extern void (*D_003E9D18)(int);
-extern void (*D_003E9D1C)(int);
 extern void (*D_003E9D24)(int);
 extern void (*D_003E9D2C)(int);
 extern void (*D_003EC454)(int, int);
@@ -81,34 +80,34 @@ void func_0033BFE8(void) {
 }
 
 __attribute__((section(".text.func_0033C240")))
-void func_0033C240(int *a0) {
-    int v0 = *(int *)((char *)a0 + 0xC0);
-    if (v0) {
-        D_003E9D18(v0);
+void func_0033C240(ADX_BASIC *adxb, int sj) {
+    int ac3 = adxb->ac3;
+    if (ac3) {
+        D_003E9D18(ac3, sj);
     }
 }
 
 __attribute__((section(".text.func_0033C290")))
-void func_0033C290(int *a0) {
-    int v0 = *(int *)((char *)a0 + 0xC0);
-    if (v0) {
-        D_003E9D1C(v0);
+void func_0033C290(ADX_BASIC *adxb) {
+    int ac3 = adxb->ac3;
+    if (ac3) {
+        D_003E9D1C(ac3);
     }
 }
 
 __attribute__((section(".text.func_0033C428")))
-void func_0033C428(int *a0) {
-    int v0 = *(int *)((char *)a0 + 0xB4);
-    if (v0) {
-        D_003E9D24(v0);
+void func_0033C428(ADX_BASIC *adxb) {
+    int ahx = adxb->ahx;
+    if (ahx) {
+        D_003E9D24(ahx);
     }
 }
 
 __attribute__((section(".text.func_0033C4E8")))
-void func_0033C4E8(int *a0) {
-    int v0 = *(int *)((char *)a0 + 0xB4);
-    if (v0) {
-        D_003E9D2C(v0);
+void func_0033C4E8(ADX_BASIC *adxb) {
+    int ahx = adxb->ahx;
+    if (ahx) {
+        D_003E9D2C(ahx);
     }
 }
 

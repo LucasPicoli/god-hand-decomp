@@ -1,6 +1,7 @@
 /* cygnus-2.96: ADX SJ decoder: consume one block from the input SJ and hand the decoded data to each
  * output SJ. */
 #include "godhand/criSj.h"
+#include "godhand/adxbObj.h"
 struct AdxSjDecHn {
     int f0;
     void *f4;
@@ -14,13 +15,9 @@ struct AdxSjDecHn {
     void *f54;
 };
 
-extern int Obj33C8_GetField_18(void *sj);
 extern int func_0033D2B8(void *sj);
 extern int func_0033D2C0(void *sj);
-extern int Obj33C8_GetShort_98(void *sj);
 extern int func_003279A0(struct AdxSjDecHn *hn);
-extern int func_0033CE98(void *sj);
-extern void ADXB_Reset(void *sj);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 __attribute__((section(".text.adxsjd_decexec_end")))

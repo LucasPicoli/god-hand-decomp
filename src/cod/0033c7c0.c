@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/adxbObj.h"
 
 /* Forget the ADX AINF chunk: clear its data and restore the default volume and pan offsets. */
 __attribute__((section(".text.adxb_ResetAinf")))

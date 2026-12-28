@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 extern void func_00340450(int msg);
 
 __attribute__((section(".text.pl2enc_SetFrequency")))

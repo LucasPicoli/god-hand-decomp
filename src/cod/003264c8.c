@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 
 extern volatile int D_003CF9E8;
 extern char D_003CF9F0;
@@ -17,9 +18,6 @@ extern void Obj35C0_SetIndexed_1F34_C350(char *a0, int a1, int a2);
 extern int Obj35D0_ReturnOne_D428(char *a0);
 extern void Obj34D8_SetFields_0_4(char *a0, int a1, int a2);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(char *a0);
-struct ADX_BASIC;
-extern void adxb_ResetAinf(struct ADX_BASIC *self);
-extern int ADXB_CheckAu(int);
 extern int sfhds_CallS(int, int, void *);
 extern int SFH_IsEffFtrInf(int, int, int *);
 extern int SFH_AnlyElemCodecVid();
@@ -127,22 +125,22 @@ int SFD_SetErrFn(char *a0, int a1, int a2)
 
 /* Reset the AINF data, then decode the header as ADX (magic 0x8000) or as the next format whose check passes; -1 when none does. */
 __attribute__((section(".text.ADXB_DecodeHeader")))
-int ADXB_DecodeHeader(int a0, int a1, int a2) {
+int ADXB_DecodeHeader(ADX_BASIC *adxb, Sint8 *p, int len) {
     unsigned short v;
-    adxb_ResetAinf((struct ADX_BASIC *)a0);
-    v = *(unsigned short *)a1;
+    adxb_ResetAinf(adxb);
+    v = *(unsigned short *)p; /* big-endian, at the start of the header */
     if ((((v >> 8) | (v << 8)) & 0xFFFF) == 0x8000)
-        return ADXB_DecodeHeaderAdx(a0, a1, a2);
-    if (ADXB_CheckSpsd(a1))
-        return ADXB_DecodeHeaderSpsd(a0, a1, a2);
-    if (func_0033E558(a1))
-        return ADXB_DecodeHeaderWav(a0, a1, a2);
-    if (func_00340E90(a1))
-        return ADXB_DecodeHeaderAiff(a0, a1, a2);
-    if (ADXB_CheckAu(a1))
-        return ADXB_DecodeHeaderAu(a0, a1, a2);
-    if (ADXB_CheckAc3(a1))
-        return ADXB_DecodeHeaderAc3(a0, a1, a2);
+        return ADXB_DecodeHeaderAdx(adxb, p, len);
+    if (ADXB_CheckSpsd(p))
+        return ADXB_DecodeHeaderSpsd(adxb, p, len);
+    if (func_0033E558(p))
+        return ADXB_DecodeHeaderWav(adxb, p, len);
+    if (func_00340E90(p))
+        return ADXB_DecodeHeaderAiff(adxb, p, len);
+    if (ADXB_CheckAu(p))
+        return ADXB_DecodeHeaderAu(adxb, p, len);
+    if (ADXB_CheckAc3(p))
+        return ADXB_DecodeHeaderAc3(adxb, p, len);
     return -1;
 }
 

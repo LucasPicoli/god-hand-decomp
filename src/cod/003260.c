@@ -1,5 +1,6 @@
 /* Struct: CGObj3260_t — dispatch/trampoline object; byte flag +0x1, indirect target +0xC (mostly tail-call trampolines). */
 #include "godhand/adxsjd.h"
+#include "godhand/adxbObj.h"
 #include "godhand/globals.h"
 
 /* ── Forward declarations for called external functions ─────────────────── */
@@ -167,8 +168,6 @@ void ADXRNA_Destroy(void *a0) {
 extern int func_00339FF8(int sj);
 extern int func_0033A000(int sj);
 extern int func_0033A008(int sj);
-extern void *ADXB_Create(int nsj, int a, int b, int c);
-extern void Obj33C8_SetFields_78_7C(void *adxb, void *fn, AdxSjd *slot);
 extern void adxsjd_clear(char *p);
 extern int adxsjd_get_wr(void *, int *, int *, int *);
 
@@ -191,7 +190,8 @@ AdxSjd *AdxSjd_create(int owner, int nsj, int *sj)
     a = func_00339FF8(first);
     b = func_0033A000(first) / 2;
     c = func_0033A008(first) / 2;
-    slot->adxb = ADXB_Create(nsj, a, b, b + c);
+    /* func_00339FF8 returns the stream joint's buffer address as an int */
+    slot->adxb = ADXB_Create(nsj, (Sint16 *)a, b, b + c);
     if (slot->adxb == 0)
         return 0;
     Obj33C8_SetFields_78_7C(slot->adxb, adxsjd_get_wr, slot);
@@ -208,35 +208,34 @@ AdxSjd *AdxSjd_create(int owner, int nsj, int *sj)
     slot->used = 1;
     return slot;
 }
-extern void ADXB_Destroy(int);
 extern void Forward33B658_33E678(void);
 extern void func_003A52F0(void *a0, int a1, int a2);
 extern void Forward33B670_33E690(void);
 
 __attribute__((section(".text.ADXSJD_Destroy")))
-void ADXSJD_Destroy(int a0) {
-    int v0;
-    if (a0 == 0)
+void ADXSJD_Destroy(void *p) {
+    AdxSjd *slot = p;
+    ADX_BASIC *adxb;
+    if (slot == 0)
         return;
-    v0 = *(int*)(a0 + 4);
-    if (v0 != 0) {
-        *(int*)(a0 + 4) = 0;
-        ADXB_Destroy(v0);
+    adxb = slot->adxb;
+    if (adxb != 0) {
+        slot->adxb = 0;
+        ADXB_Destroy(adxb);
     }
     Forward33B658_33E678();
-    func_003A52F0((void *)a0, 0, 0xAC);
+    func_003A52F0(slot, 0, sizeof(*slot));
     Forward33B670_33E690();
 }
 
 /* Store the value at +8, then forward the child object at +4 to two updaters. */
-extern void func_0033C428(void *a0);
-extern void func_0033C240(void *a0, int a1);
-
 __attribute__((section(".text.StoreArgAndUpdateChildA")))
 void StoreArgAndUpdateChildA(void *obj, int a1) {
-    *(int *)((char *)obj + 8) = a1;
-    func_0033C428(*(void **)((char *)obj + 4));
-    func_0033C240(*(void **)((char *)obj + 4), a1);
+    AdxSjd *sjd = obj;
+
+    sjd->owner = a1;
+    func_0033C428(sjd->adxb);
+    func_0033C240(sjd->adxb, a1);
 }
 /* Store the value at +0x38, then forward the child object at +4 to two updaters. */
 extern void ADXB_SetAhxDecSmpl(void *a0, int a1);
@@ -244,9 +243,11 @@ extern void ADXB_SetAc3DecSmpl(void *a0, int a1);
 
 __attribute__((section(".text.StoreArgAndUpdateChildB")))
 void StoreArgAndUpdateChildB(void *obj, int a1) {
+    AdxSjd *sjd = obj;
+
     *(int *)((char *)obj + 0x38) = a1;
-    ADXB_SetAhxDecSmpl(*(void **)((char *)obj + 4), a1);
-    ADXB_SetAc3DecSmpl(*(void **)((char *)obj + 4), a1);
+    ADXB_SetAhxDecSmpl(sjd->adxb, a1);
+    ADXB_SetAc3DecSmpl(sjd->adxb, a1);
 }
 
 /* ── Obj3260_CallReturn0_003388F8_D498: simple call-then-return-zero (8 insns, jal) ─────────── */

@@ -1,6 +1,7 @@
-/* Struct: CGObj33F8_t — lock/word at +0xC/+0x10; u16 pair +0x28..+0x2E; s16 trio +0x34..+0x38 (StorePair/LoadPair/StoreS16Trio). */
+/* The ADPCM block decoder (AdxDec), and the table lookup of CRICFG_Read. */
 #include "godhand/NameTable.h"
 #include "godhand/globals.h"
+#include "godhand/adxPd.h"
 
 /* ── Forward declarations ───────────────────────────────────────────────── */
 extern void func_003A52F0(void *a0, int a1, int a2);
@@ -8,9 +9,6 @@ extern void ADX_GetCoefficient();          /* K&R: fp args, complex signature   
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
 extern void func_0033F130(int);
-
-/* ── Extern globals ─────────────────────────────────────────────────────── */
-extern char D_003EB858[];   /* struct array, size >= 0x3C0, Obj33F8_Init_D003EB858_F888   */
 
 /* ── Branched functions — T0 attempt failed (wrong code size) ────────────── */
 extern int Obj0000_Get_D_003C80A4_NE_0_325620(void);
@@ -25,102 +23,99 @@ int adxmng_DecideFramework(int mode) {
     return mode;
 }
 
-/* ── Obj33F8_Init_D003EB858_F888 — memset D_003EB858 (size 0x3C0) ─────────────────────── */
+/* Clears the pool. */
 __attribute__((section(".text.Obj33F8_Init_D003EB858_F888")))
 void Obj33F8_Init_D003EB858_F888(void) {
-    func_003A52F0(D_003EB858, 0, 0x3C0);
+    func_003A52F0(D_003EB858, 0, sizeof(D_003EB858));
 }
 
-/* ── ADXPD_SetCoef — rearrange args and tail-call ADX_GetCoefficient ──────────── */
-/* Asm: new_a0=a2, a1 stays, new_a2=a0+0x30, new_a3=a0+0x32                 */
+/* Sets the prediction coefficients for a sample rate and cutoff frequency. */
 __attribute__((section(".text.ADXPD_SetCoef")))
-void ADXPD_SetCoef(char *a0, int a1, char *a2) {
-    ADX_GetCoefficient(a2, a1, a0 + 0x30, a0 + 0x32);
+void ADXPD_SetCoef(AdxDec *dec, int sfreq, int cof) {
+    ADX_GetCoefficient(cof, sfreq, &dec->coef0, &dec->coef1);
 }
 
-/* ── ADXPD_SetDly — copy two u16-pairs from a1/a2 into a0 struct ────────── */
+/* Sets the delay samples: dly0 holds each channel's last sample, dly1 the one before. */
 __attribute__((section(".text.ADXPD_SetDly")))
-void ADXPD_SetDly(char *a0, unsigned short *a1, unsigned short *a2) {
-    *(unsigned short *)(a0 + 0x28) = a1[0];
-    *(unsigned short *)(a0 + 0x2A) = a2[0];
-    *(unsigned short *)(a0 + 0x2C) = a1[1];
-    *(unsigned short *)(a0 + 0x2E) = a2[1];
+void ADXPD_SetDly(AdxDec *dec, short *dly0, short *dly1) {
+    dec->dlyL[0] = dly0[0];
+    dec->dlyL[1] = dly1[0];
+    dec->dlyR[0] = dly0[1];
+    dec->dlyR[1] = dly1[1];
 }
 
-/* ── ADXPD_GetDly — extract two u16-pairs from a0 struct into a1/a2 ───── */
+/* Reads the delay samples back in the same form. */
 __attribute__((section(".text.ADXPD_GetDly")))
-void ADXPD_GetDly(char *a0, unsigned short *a1, unsigned short *a2) {
-    a1[0] = *(unsigned short *)(a0 + 0x28);
-    a2[0] = *(unsigned short *)(a0 + 0x2A);
-    a1[1] = *(unsigned short *)(a0 + 0x2C);
-    a2[1] = *(unsigned short *)(a0 + 0x2E);
+void ADXPD_GetDly(AdxDec *dec, short *dly0, short *dly1) {
+    dly0[0] = dec->dlyL[0];
+    dly1[0] = dec->dlyL[1];
+    dly0[1] = dec->dlyR[0];
+    dly1[1] = dec->dlyR[1];
 }
 
-/* ── Obj33F8_StoreS16Trio_34_FA00 — store three s16 fields into a0 struct ─────────────── */
+/* Sets the scale key. */
 __attribute__((section(".text.Obj33F8_StoreS16Trio_34_FA00")))
-void Obj33F8_StoreS16Trio_34_FA00(char *a0, short a1, short a2, short a3) {
-    *(short *)(a0 + 0x34) = a1;
-    *(short *)(a0 + 0x36) = a2;
-    *(short *)(a0 + 0x38) = a3;
+void Obj33F8_StoreS16Trio_34_FA00(AdxDec *dec, short key, short keyMul, short keyAdd) {
+    dec->key = key;
+    dec->keyMul = keyMul;
+    dec->keyAdd = keyAdd;
 }
 
-/* ── Obj33F8_LoadU16Trio_34_FA10 — load three u16 fields from a0 struct to out-ptrs ────── */
+/* Reads the scale key. */
 __attribute__((section(".text.Obj33F8_LoadU16Trio_34_FA10")))
-void Obj33F8_LoadU16Trio_34_FA10(char *a0, unsigned short *a1, unsigned short *a2,
-                   unsigned short *a3) {
-    *a1 = *(unsigned short *)(a0 + 0x34);
-    *a2 = *(unsigned short *)(a0 + 0x36);
-    *a3 = *(unsigned short *)(a0 + 0x38);
+void Obj33F8_LoadU16Trio_34_FA10(AdxDec *dec, short *key, short *keyMul, short *keyAdd) {
+    *key = dec->key;
+    *keyMul = dec->keyMul;
+    *keyAdd = dec->keyAdd;
 }
 
-/* ── ADXPD_Destroy — conditional memset-like init of a0 ─────────────────── */
-/* First zeros offset 0, then calls func_003A52F0(a0, 0, 0x3C).              */
+/* Returns the decoder to the pool. */
 __attribute__((section(".text.ADXPD_Destroy")))
-void ADXPD_Destroy(void *a0) {
-    if (a0) {
-        *(int *)a0 = 0;
-        func_003A52F0(a0, 0, 0x3C);
+void ADXPD_Destroy(AdxDec *dec) {
+    if (dec) {
+        dec->used = 0;
+        func_003A52F0(dec, 0, sizeof(*dec));
     }
 }
 
-/* ── Obj33F8_GetWord_C_FA68 — return *(int*)(a0+0xC) ────────────────────────────── */
+/* Returns the decoder's state. */
 __attribute__((section(".text.Obj33F8_GetWord_C_FA68")))
-int Obj33F8_GetWord_C_FA68(char *a0) {
-    return *(int *)(a0 + 0xC);
+int Obj33F8_GetWord_C_FA68(AdxDec *dec) {
+    return dec->stat;
 }
 
 /* ── Branched store functions — moved to src/cod/0033fa70.c ──────────────── */
 /* func_0033FA70, ADXPD_EntrySte and func_0033FAD0 match under sn-2.95.3-136   */
 /* only.  This TU needs cygnus-2.96, so the three live in their own TU.       */
 
-/* ── ADXPD_Start — acquire lock ───────────────────────────────────────── */
+/* Starts a pass on a free decoder. */
 __attribute__((section(".text.ADXPD_Start")))
-void ADXPD_Start(int *p) {
-    if (p[3] == 0) {
-        p[4] = 0;
-        p[3] = 1;
+void ADXPD_Start(AdxDec *dec) {
+    if (dec->stat == ADXPD_STAT_FREE) {
+        dec->ndecblk = 0;
+        dec->stat = ADXPD_STAT_START;
     }
 }
 
-/* ── ADXPD_Stop — zero lock + memset sub-struct ──────────────────────── */
+/* Frees the decoder and clears both channels' delay samples. */
 __attribute__((section(".text.ADXPD_Stop")))
-void ADXPD_Stop(char *a0) {
-    *(int *)(a0 + 0xC) = 0;
-    func_003A52F0(a0 + 0x28, 0, 8);
+void ADXPD_Stop(AdxDec *dec) {
+    dec->stat = ADXPD_STAT_FREE;
+    func_003A52F0(dec->dlyL, 0, sizeof(dec->dlyL) + sizeof(dec->dlyR));
 }
 
-/* ── ADXPD_Reset — clear lock if == 3 ─────────────────────────────────── */
+/* Frees a decoder whose pass has ended. */
 __attribute__((section(".text.ADXPD_Reset")))
-void ADXPD_Reset(int *p) {
-    if (p[3] == 3) {
-        p[3] = 0;
+void ADXPD_Reset(AdxDec *dec) {
+    if (dec->stat == ADXPD_STAT_END) {
+        dec->stat = ADXPD_STAT_FREE;
     }
 }
 
-/* ── Obj33F8_GetWord_10_FB60 — return *(int*)(a0+0x10) ────────────────────────────── */
+/* Returns the blocks the last pass decoded. */
 __attribute__((section(".text.Obj33F8_GetWord_10_FB60")))
-int Obj33F8_GetWord_10_FB60(char *a0) {
-    return *(int *)(a0 + 0x10);
+int Obj33F8_GetWord_10_FB60(AdxDec *dec) {
+    return dec->ndecblk;
 }
 
 /* ── Obj33F8_SetFlag_D003EB850_FB68 — set global flag D_003EB850 = 1 ─────────────────────── */

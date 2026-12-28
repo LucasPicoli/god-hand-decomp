@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criSj.h"
+#include "godhand/adxbObj.h"
 
 extern int NoOp_33E6A8();
 extern int adxt_GetOutPan();
@@ -158,14 +159,15 @@ int func_0033A5D0(SjUni *sj, int id) {
 }
 
 int Forward33B658_3403C8();
-int pl2enc_Create();
+void *pl2enc_Create();
 int Forward33B670_3403E0();
 
 __attribute__((section(".text.func_00340538")))
-int func_00340538(int a0, int a1) {
-    int s0, s1, r;
-    s0 = a0;
-    s1 = a1;
+void *func_00340538(int buf, int size) {
+    int s0, s1;
+    void *r;
+    s0 = buf;
+    s1 = size;
     Forward33B658_3403C8();
     r = pl2enc_Create(s0, s1);
     Forward33B670_3403E0();

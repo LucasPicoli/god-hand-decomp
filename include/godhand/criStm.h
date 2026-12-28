@@ -127,35 +127,6 @@ extern void *func_003A52F0(void *dst, int c, int n);
 /* memcpy. */
 extern void *func_003A5148(void *dst, const void *src, unsigned int n);
 
-/* An ADX basic decoder, ADXB (0x104 bytes; the pool of 16 is D_003E9D60). */
-typedef struct ADX_BASIC {
-    short used;
-    char pad2[6];
-    void *xpd;                  /* 0x08 ADXPD the ADPCM decoder */
-    char padC[0x38 - 0xC];
-    int maxnch;                 /* 0x38 */
-    int pcmbuf;                 /* 0x3C */
-    int pcmbsize;               /* 0x40 */
-    int pcmbdist;               /* 0x44 */
-    char pad48[0x78 - 0x48];
-    void *getwrfunc;            /* 0x78 */
-    struct ADX_BASIC *getwrobj;
-    void (*addwrfunc)(void);    /* 0x80 */
-    struct ADX_BASIC *addwrobj;
-    char pad88[0xCC - 0x88];
-    int ainfLen;                /* 0xCC size of the ADX AINF chunk, 0 without one */
-    char ainf[16];              /* 0xD0 AINF data id */
-    short defOutVol;            /* 0xE0 */
-    short defPan[2];            /* 0xE2 one per channel */
-    char padE6[0x104 - 0xE6];
-} ADX_BASIC;
-
-#define AINF_PAN_DEFAULT    (-128)  /* no pan offset set */
-
-extern ADX_BASIC D_003E9D60[16];
-
-extern void adxb_ResetAinf(ADX_BASIC *self);
-
 /* A stream handle as the volume calls see it. */
 typedef struct StmVolHn {
     char unk00;

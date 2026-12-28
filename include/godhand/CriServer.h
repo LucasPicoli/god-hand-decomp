@@ -17,6 +17,8 @@ typedef struct CriServer {
     int callsPerBlock;                  /* 0x18 */
 } CriServer;
 
+/* Marks the end of the AC3 decoder's input. */
+extern void AC3CNV_TermSupply(char *self);
 extern void CriServer_getCallback(CriServer *self, void **callback, void **context);
 extern void CriServer_setCallback(CriServer *self, void *callback, void *context);
 

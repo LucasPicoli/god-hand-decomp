@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
-typedef signed char Sint8;
-typedef signed int  Sint32;
+#include "godhand/adxbObj.h"
+
 extern Sint32 func_003A50B4(const void *a, const void *b, unsigned n);  /* memcmp */
 extern const Sint8 D_00457050[];  /* ".snd" */
 extern const Sint8 D_00457058[];  /* ".sd"  */
@@ -14,9 +14,6 @@ Sint32 ADXB_CheckAu(Sint8 *ibuf) {
     return 0;
 }
 
-typedef signed char  Sint8;
-typedef signed short Sint16;
-typedef signed int   Sint32;
 extern Sint8 *AU_GetInfo(Sint8 *ibuf, Sint32 ibuflen, Sint32 *sfreq, Sint32 *nch,
                          Sint32 *bps, Sint32 *nsmpl, Sint32 *cdc);
 

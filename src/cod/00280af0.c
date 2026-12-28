@@ -1,13 +1,10 @@
+#include "godhand/adxbObj.h"
+#include "godhand/adxsjd.h"
 #include "godhand/adxm.h"
 #include "godhand/adxmThread.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
 extern int SleepThread(void);
-extern int Obj33C8_GetShort_24(int a0);
-extern int Obj33C8_GetField_28(int a0);
-extern int Obj33C8_GetField_30(int a0);
-extern int Obj33C8_GetField_34(int a0);
-extern int Obj33C8_GetByte_D(int a0);
 extern int Obj3270_Tramp_0033D040_7728(void);
 
 __attribute__((section(".text.NoOp_280AF0")))
@@ -101,7 +98,7 @@ void SetBytes2F4Mode10_2833C0(char *a0, char a1) {
 }
 
 __attribute__((section(".text.Forward33F130_3248D8")))
-int Forward33F130_3248D8(int a0, int a1) { return func_0033F130(a1); }
+void Forward33F130_3248D8(int a0, const char *msg) { func_0033F130(msg); }
 
 __attribute__((section(".text.Forward335A18_324C78")))
 int Forward335A18_324C78(int a0) { return func_00335A18(a0); }
@@ -135,27 +132,47 @@ void ADXPS2_SleepMainThrd(void) {
 }
 
 __attribute__((section(".text.GetVia4_Obj33C8_GetShort_24_327800")))
-int GetVia4_Obj33C8_GetShort_24_327800(char *a0) { return Obj33C8_GetShort_24(*(int*)(a0 + 4)); }
+int GetVia4_Obj33C8_GetShort_24_327800(void *sj) {
+    AdxSjd *slot = sj;
+    return Obj33C8_GetShort_24(slot->adxb);
+}
 
 __attribute__((section(".text.GetVia4_Obj33C8_GetField_28_7818_327818")))
-int GetVia4_Obj33C8_GetField_28_7818_327818(char *a0) { return Obj33C8_GetField_28(*(int*)(a0 + 4)); }
+int GetVia4_Obj33C8_GetField_28_7818_327818(void *sj) {
+    AdxSjd *slot = sj;
+    return Obj33C8_GetField_28(slot->adxb);
+}
 
 __attribute__((section(".text.GetVia4_Obj33C8_GetField_30_7860_327860")))
-int GetVia4_Obj33C8_GetField_30_7860_327860(char *a0) { return Obj33C8_GetField_30(*(int*)(a0 + 4)); }
+int GetVia4_Obj33C8_GetField_30_7860_327860(void *sj) {
+    AdxSjd *slot = sj;
+    return Obj33C8_GetField_30(slot->adxb);
+}
 
 __attribute__((section(".text.GetVia4_Obj33C8_GetField_34_7878_327878")))
-int GetVia4_Obj33C8_GetField_34_7878_327878(char *a0) { return Obj33C8_GetField_34(*(int*)(a0 + 4)); }
+int GetVia4_Obj33C8_GetField_34_7878_327878(void *sj) {
+    AdxSjd *slot = sj;
+    return Obj33C8_GetField_34(slot->adxb);
+}
 
 __attribute__((section(".text.GetVia4_Obj33C8_GetByte_D_327950")))
-int GetVia4_Obj33C8_GetByte_D_327950(char *a0) { return Obj33C8_GetByte_D(*(int*)(a0 + 4)); }
+int GetVia4_Obj33C8_GetByte_D_327950(void *sj) {
+    AdxSjd *slot = sj;
+    return Obj33C8_GetByte_D(slot->adxb);
+}
 
 __attribute__((section(".text.Forward33CFB8_327970")))
-int Forward33CFB8_327970(int *a0) { return ADXB_TakeSnapshot(a0[1]); }
-
-extern void ADXB_RestoreSnapshot(int a0);
+void Forward33CFB8_327970(void *sj) {
+    AdxSjd *slot = sj;
+    ADXB_TakeSnapshot(slot->adxb);
+}
 
 __attribute__((section(".text.Forward33CFF8_327988")))
-void Forward33CFF8_327988(int *a0) { ADXB_RestoreSnapshot(a0[1]); }
+void Forward33CFF8_327988(void *sj)
+{
+    AdxSjd *slot = sj;
+    ADXB_RestoreSnapshot(slot->adxb);
+}
 
 __attribute__((section(".text.Forward330C88_328C58")))
 int Forward330C88_328C58(void) { return cvFsExecServer(); }

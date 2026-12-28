@@ -3207,7 +3207,6 @@
 !include/godhand/ActorMove.h
 !include/godhand/sfxalp.h
 !include/godhand/cCollisionScroll.h
-!include/godhand/adxbPrm.h
 !include/godhand/SubSlotTable.h
 !include/godhand/HitNode.h
 !include/godhand/StreamBuf.h
@@ -3249,7 +3248,6 @@
 !include/godhand/cSescr.h
 !include/godhand/adxsjd.h
 !include/godhand/adxmCfg.h
-!include/godhand/adxbSte.h
 !include/godhand/adxPly.h
 !include/godhand/adxFilter.h
 !include/godhand/SndMsg.h
@@ -3285,8 +3283,7 @@
 !include/godhand/beRec16.h
 !include/godhand/adxfObj.h
 !include/godhand/adxbObj.h
-!include/godhand/adxbMix.h
-!include/godhand/adxbLoop.h
+!include/godhand/adxPd.h
 !include/godhand/adxInit.h
 !include/godhand/StmReqRing.h
 !include/godhand/StmQuery.h
@@ -3302,7 +3299,6 @@
 !include/godhand/SfdPlay.h
 !include/godhand/SfdLibWork.h
 !include/godhand/SfdHn.h
-!include/godhand/Obj33C8.h
 !include/godhand/Obj3290Pool.h
 !include/godhand/NameTable.h
 !include/godhand/MpvDec.h

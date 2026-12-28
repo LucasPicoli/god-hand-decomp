@@ -65,6 +65,11 @@ extern void adxt_GetTimeSfreq2(AdxPly *adxt, int *pos, int *rate);
 extern void adxt_GetTime(AdxPly *adxt, int *ncount, int *tscale);
 /* Samples waiting in output channel ch. */
 extern int adxt_GetNumSmplObuf(AdxPly *adxt, int ch);
+/* Attach a Pro Logic II encoder or an AC3 decoder to a handle, in the a2 bytes at a1. */
+extern void ADXT_AttachDolbyProLogicII(AdxPly *adxt, int a1, int a2);
+extern void func_003B9998(AdxPly *adxt, int a1, int a2);
+/* Sets the position of the Pro Logic II encoder of a handle with two channels. */
+extern void ADXT_SetOutPos(AdxPly *adxt, int x, int y);
 /* Count one resynchronisation of the vsync clock (D_003D1428). */
 extern int Obj0000_PostInc_D_003D1428_32A148(void);
 

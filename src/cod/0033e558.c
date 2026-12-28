@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 
 extern void *D_003F1A98;
 extern void func_00368EE0();
@@ -21,9 +22,6 @@ void *MPSLIB_SetErr(char *a0, void *a1) {
 
 /* cygnus-2.96, -freorder-blocks dropped; CRI libadxe adx_baif.o ADXB_CheckAiff. */
 
-typedef signed char Sint8;
-typedef signed int  Sint32;
-
 extern int func_003A50B4(const void *a, const void *b, int n);   /* memcmp */
 
 __attribute__((section(".text.func_0033E558")))
@@ -36,9 +34,6 @@ Sint32 func_0033E558(Sint8 *ibuf)
 }
 
 /* cygnus-2.96, -freorder-blocks dropped; CRI libadxe adx_baif.o ADXB_CheckAiff. */
-
-typedef signed char Sint8;
-typedef signed int  Sint32;
 
 extern int func_003A50B4(const void *a, const void *b, int n);   /* memcmp */
 

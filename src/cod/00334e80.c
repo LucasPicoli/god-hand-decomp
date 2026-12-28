@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
 #include "godhand/criSj.h"
+#include "godhand/adxbObj.h"
 
 __attribute__((section(".text.func_00368EE0")))
 int func_00368EE0(int *a0, int a1){
@@ -52,7 +53,13 @@ void MPV_GetDctCnt(char *a0, int *a1, int *a2){
 }
 
 __attribute__((section(".text.adxb_DefAddWr")))
-void adxb_DefAddWr(int *a0, int a1, int a2){ a0[35] += a2; a0[34] += a2; }
+void adxb_DefAddWr(void *obj, Sint32 ndeclen, Sint32 ndecsmpl)
+{
+    ADX_BASIC *adxb = obj;
+
+    adxb->curwpos += ndecsmpl;
+    adxb->total_ndecsmpl += ndecsmpl;
+}
 
 __attribute__((section(".text.sfhds_ReadLong")))
 unsigned int sfhds_ReadLong(unsigned char *a0){

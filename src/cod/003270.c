@@ -1,14 +1,9 @@
 /* Struct: CGObj3270_t — word getter/setter block +0x2C..+0x4C and +0x9C. */
 #include "include_asm.h"
+#include "godhand/adxbObj.h"
 
 /* -- Forward declarations for tail-call targets ----------------------------- */
 extern int Forward33C548_33D040(void *a0);
-extern int Obj33C8_GetShort_98(void *a0);
-extern int Obj33C8_GetField_14(void *a0);
-extern int func_0033CE98(void *a0);
-extern int ADXB_GetOutBps(void *a0);
-extern int Obj33C8_GetField_10(void *a0);
-extern int Obj33C8_GetField_18(void *a0);
 
 /* -- 1 call_chain ----------------------------------------------------------- */
 /* func_003276A8: iterating loop with bnel, calls ADXSJD_ExecHndl — nonmatching */

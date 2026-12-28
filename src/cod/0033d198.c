@@ -1,23 +1,24 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxbObj.h"
 
 __attribute__((section(".text.ADXB_EntryData")))
-void ADXB_EntryData(char *o, int a1, int a2) {
-    int q;
-    if (*(short *)(o + 0x98) == 0) {
-        *(int *)(o + 0x48) = a1;
-        q = a2 / (int)*(signed char *)(o + 0xF);
-        *(int *)(o + 0x74) = 0;
+void ADXB_EntryData(ADX_BASIC *adxb, Sint8 *p, int len) {
+    int niblk;
+    if (adxb->fmttype == ADXB_FMT_ADX) {
+        adxb->dp.ibuf = p;
+        niblk = len / adxb->blklen;
+        adxb->dp.ndecsmpl = 0;
     } else {
-        int d = ((int)*(signed char *)(o + 0xD) / 8) * (int)*(signed char *)(o + 0xE);
-        *(int *)(o + 0x48) = a1;
-        q = a2 / d;
-        *(int *)(o + 0x74) = 0;
+        int smplSize = adxb->bps / 8 * adxb->nch;
+        adxb->dp.ibuf = p;
+        niblk = len / smplSize;
+        adxb->dp.ndecsmpl = 0;
     }
-    *(int *)(o + 0x4C) = q;
-    *(int *)(o + 0x90) = 0;
-    *(int *)(o + 0x94) = 0;
-    *(int *)(o + 0xF8) = 0;
-    *(int *)(o + 0xF4) = 0;
+    adxb->dp.niblk = niblk;
+    adxb->ndecsmpl = 0;
+    adxb->ndeclen = 0;
+    adxb->unkF8 = 0;
+    adxb->decCbLen = 0;
 }
 
 __attribute__((section(".text.calcHvSize")))

@@ -1,5 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvDec.h"
+#include "godhand/adxbObj.h"
+#include "godhand/adxsjd.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -64,7 +66,6 @@ extern int GuardedCall_00329FD0_329F98();
 extern long long __muldi3(long long a, long long b);
 extern long long __divdi3(long long a, long long b);
 extern void adxsjd_decexec_start(void *a0);
-extern void ADXB_ExecHndl(int a0);
 extern void adxsjd_decexec_end(void *a0);
 extern void adxsjd_decexec_extra(void *a0);
 extern void sfset_SetCondAll(int a0, int a1);
@@ -657,8 +658,8 @@ int sfply_ChkBpa(char *a0) {
 
 __attribute__((section(".text.adxsjd_decode_exec")))
 void adxsjd_decode_exec(void *a0) {
-    void *s1 = a0;
-    int s0 = *(int *)((char *)a0 + 4);
+    AdxSjd *s1 = a0;
+    ADX_BASIC *s0 = s1->adxb;
     int val;
 
     if (func_0033D190(s0) == 0) {
@@ -671,8 +672,8 @@ void adxsjd_decode_exec(void *a0) {
         adxsjd_decexec_end(s1);
     }
 
-    val = *(short *)((char *)s0 + 0x98);
-    if (val == 0xA || val == 0x14 || val == 0xB || val == 0xC || val == 0xF) {
+    val = s0->fmttype;
+    if (val == ADXB_FMT_AHX || val == 0x14 || val == 0xB || val == 0xC || val == ADXB_FMT_AC3) {
         adxsjd_decexec_extra(s1);
     }
 }

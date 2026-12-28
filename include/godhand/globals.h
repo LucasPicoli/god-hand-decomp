@@ -214,7 +214,6 @@ extern volatile int D_003C81CC;
 extern unsigned char D_003CB9D0[];
 extern int D_003CF9D8;
 extern int D_003CF9E0;
-extern void*D_003CF9EC;
 extern int D_003D04B0;
 extern int D_003D04B4;
 extern int D_003D04B8;
@@ -317,12 +316,7 @@ extern volatile int D_003E9948; /* lock nesting depth */
 extern volatile int D_003E994C; /* lock owner type */
 extern int D_003E9950[6];
 extern char D_003E9990[];
-extern void*D_003E9D18;
-extern void*D_003E9D1C;
-extern void*D_003E9D20;
 extern int D_003E9D3C;
-extern void*D_003E9D4C;
-extern void*D_003E9D50;
 extern int D_003E9D5C;
 extern int D_003EADA8;
 extern volatile int D_003EADB0;

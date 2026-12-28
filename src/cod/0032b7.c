@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 
-typedef unsigned short Uint16;
-typedef signed char   Sint8;
-typedef signed int    Sint32;
 #define BSWAP_U16(_val) (Uint16)((*(Uint16*)_val >> 8) | (*(Uint16*)_val << 8))
 
 __attribute__((section(".text.ADXT_IsEndcode")))
@@ -20,8 +18,6 @@ Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz) {
 
 extern void Obj33F8_Tramp_0033F130_FCB0(int);
 extern void LSC_CallErrFunc(int);
-extern void func_003412D8(int);
-extern void AdxDecodeSwapCopy(int);
 extern void func_0033F130(int);
 extern int Obj3270_GetField_2C(int);
 extern int Forward33B568_33B6A0(void);
@@ -55,11 +51,11 @@ void func_00335CA8(int a0, int a1) {
 }
 
 __attribute__((section(".text.ADXB_ExecOneAiff")))
-void ADXB_ExecOneAiff(int a0) {
-    if (*(short *)((char *)a0 + 0x9C) == 1) {
-        func_003412D8(a0);
+void ADXB_ExecOneAiff(ADX_BASIC *adxb) {
+    if (adxb->cdctype == ADXB_CDC_PCM8) {
+        func_003412D8(adxb);
     } else {
-        AdxDecodeSwapCopy(a0);
+        AdxDecodeSwapCopy(adxb);
     }
 }
 

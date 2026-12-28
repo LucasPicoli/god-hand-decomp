@@ -45,6 +45,12 @@ typedef struct AdxAinfId {
 } AdxAinfId;
 
 extern Sint32 ADX_DecodeInfoExVer(Sint8 *ibuf, Sint32 hdlen, Uint8 *ver, Uint8 *rev);
+extern Sint32 ADX_DecodeInfoExADPCM2(Sint8 *ibuf, Sint32 ibuflen, Sint16 *cof);
+extern Sint32 ADX_DecodeInfoExLoop(Sint8 *ibuf, Sint32 ibuflen, Sint32 *lp_ins_nsmpl, Sint16 *nloop,
+                                   Sint16 *lp_type, Sint32 *lp_spos, Sint32 *lp_sofst,
+                                   Sint32 *lp_epos, Sint32 *lp_eofst);
+extern Sint32 ADX_DecodeInfoAinf(Sint8 *ibuf, Sint32 ibuflen, Sint32 *ainfLen, char *ainf,
+                                 Sint16 *defOutVol, Sint16 *defPan);
 
 extern Sint16 D_003EC460[256]; /* static ulaw_exp_table in adx_bau.c */
 

@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
-typedef signed short Sint16;
-typedef signed int   Sint32;
+#include "godhand/adxbObj.h"
 extern void memcpy2(Sint16 *dst, Sint16 *src, Sint32 n);  /* memcpy2 */
 
 __attribute__((section(".text.ADXB_CopyExtraBufSte")))

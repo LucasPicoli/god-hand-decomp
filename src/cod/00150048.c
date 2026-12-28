@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cNode.h"
+#include "godhand/adxPly.h"
 #include "godhand/newlibStdlib.h"
 
 extern void func_003182D8(int a, int b);
@@ -24,7 +25,6 @@ extern void Setup_00309028_309028(void *a0);
 extern void ADXT_Stop(void *p);
 extern void func_0032B300(void *p, int b);
 extern void func_0032A6D0(void *p);
-extern void ADXT_SetOutPos(void *p);
 extern void func_0032DB70(void *p);
 extern void func_0032E040(void *p, int b);
 extern int D_0076DF10;
@@ -215,10 +215,10 @@ void func_00374120(void **a0)
 }
 
 __attribute__((section(".text.func_00374148")))
-void func_00374148(void **a0)
+void func_00374148(void **a0, int x, int y)
 {
 	if (*a0) {
-		ADXT_SetOutPos(*a0);
+		ADXT_SetOutPos(*a0, x, y);
 	}
 }
 
