@@ -17,7 +17,6 @@ extern void cEmWrap_SetVitalMax(void *wrap, int vital);
 extern void cEmWrap_SetVital(void *wrap, int vital);
 extern void cEmWrap_StartAction(void *wrap);
 extern int cRoomSave_clearEmDeadFlag(void *self, int id);
-extern int cSnd_SeCall(void *a0, int a1, int a2, void *a3, int a4, int a5);
 
 #define ARENA_PHASE_DEFEAT    0
 #define ARENA_PHASE_WAVES     1
@@ -146,7 +145,7 @@ void cGameObj_checkWaterSplash(SplashObj *self)
         if (ChkLine(&self->base.posA, pos, v, 0, 7, 0, &hit.rec, 1, 0, 0, 0, 0, one) != 0
             && (hit.rec->surface & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
-            cSnd_SeCall(&D_005FEE00, 2, 0x50, self->base.pos, 0, 0);
+            cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
             self->splashed = one;
         }
     }

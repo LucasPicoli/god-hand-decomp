@@ -20,7 +20,6 @@ extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
 extern void func_0012BC00(void *a0, int a1, int a2);
-extern void cSnd_SeStop(void *a0, int a1);
 extern char D_005864F0[];
 
 __attribute__((section(".text.func_001156D8")))

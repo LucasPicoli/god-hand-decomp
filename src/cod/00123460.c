@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
+#include "godhand/motion.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -11,7 +12,6 @@ extern void cHeatSys_SetHeatGage(void *a0, float f12);
 extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 extern int cHeatSys_GetHeatLv(void *a0);
 extern void *Getplayer(void);
-extern float SetMotionStep(void *a0, float f12);
 extern void cOmWeapon_kickOff(int a0);
 
 extern int D_00747A2C;

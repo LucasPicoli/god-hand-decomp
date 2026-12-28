@@ -12,7 +12,6 @@ extern cEmActor *cEmManage_GetEm(cEmManage *mgr, unsigned char entryNo);
 extern void cEm00_setEm65Separate(cEmActor *em);
 extern void cScenario_startSoftEvent(int scenario, int arg);
 extern void cScenario__endSoftEvent(int scenario);
-extern void cSnd_SeStop(void *snd, int handle);
 extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, int flag);
 

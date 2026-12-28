@@ -5,7 +5,6 @@
 #include "godhand/cOmbb.h"
 
 extern void KillEffect(void *a0, int a1, int a2);
-extern void cSnd_SeStop(void *a0, int a1);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 

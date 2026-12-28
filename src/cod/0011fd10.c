@@ -25,7 +25,6 @@ extern void func_0012C348(void *a0, int a1);
 extern void func_0012C0F8(void *a0, int a1);
 extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
-extern float SetMotionStep(void *a0, float f12);
 extern void func_00124EC0(void *a0);
 extern float fRand1_1(void);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);

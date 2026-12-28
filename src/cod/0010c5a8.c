@@ -11,7 +11,6 @@ extern float D_003BD484;
 extern void Add_nullspeedDir(cObjBase *self, float yaw);
 extern void cEm00_startJumpSetup(cEm00 *self);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
-extern void SetMotionStep(void *a0, float f12);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void cModel_calcNullPart(cModel *self);

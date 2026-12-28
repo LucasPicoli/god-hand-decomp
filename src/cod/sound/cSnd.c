@@ -26,9 +26,9 @@ float GetSequenceBlendWeight_373938(int, int);
 void cSndBgmNode_FadeOut(int, float);
 void cSndBgmNode_FadeIn(int, float);
 
-/* Plays a sound-effect slot on a free voice, at the origin or, with a matrix, at that position. */
+/* Plays a sound-effect slot on a free voice, at pos or, when pos is 0, at the origin. */
 __attribute__((section(".text.cSnd_SeCall")))
-int cSnd_SeCall(cSnd *self, int slot, short key1, int mtx, int idA, int idB)
+int cSnd_SeCall(cSnd *self, int slot, short key1, float *pos, unsigned int idA, int idB)
 {
     cSndSeVoice *voice;
 
@@ -37,9 +37,10 @@ int cSnd_SeCall(cSnd *self, int slot, short key1, int mtx, int idA, int idB)
     voice = cSnd_AllocVoice(self);
     if (voice == 0)
         return 0;
-    if (mtx == 0)
+    if (pos == 0)
         return cSndSeVoice_StartAtOrigin(voice, (short)slot, key1, (short)idA, (short)idB, 0, 0);
-    return cSndSeVoice_BindMtx(voice, (short)slot, key1, mtx, idA, idB);
+    /* cast: cSndSeVoice_BindMtx takes the address as an int (002cd310.c:96) */
+    return cSndSeVoice_BindMtx(voice, (short)slot, key1, (int)pos, idA, idB);
 }
 
 /* Finds the first emergency-pool slot whose entry is alive, belongs to this owner and is not busy. */

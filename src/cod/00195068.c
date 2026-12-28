@@ -8,7 +8,6 @@
 extern void func_00188798(void *a0);
 extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern void func_00195620(void *a0);
-extern void cSnd_SeStop(void *a0, int a1);
 extern void KillEffect(int a0, int a1, int a2);
 extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern void ForwardVec3At30_147C60(void *a0, float *a1);

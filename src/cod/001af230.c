@@ -6,6 +6,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cSnd.h"
 
 extern void func_002A8578(void *a0, int a1, int a2, float f12, int a3, int t0, int t1);
 extern int moveMotion(void *a0);
@@ -18,10 +19,7 @@ extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0, f
                                  float f13);
 extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
 extern int cOmSub_move(void *a0);
-extern int cSnd_SeCall_2CBA48(void *a, int b, int c, void *d, int e, int f, int g, int h);
-extern void cSnd_SeStop(void *a0, int a1);
 extern void cDamageUnit_SetDamageCollActive(cDamageUnit *a0, int a1);
-extern char D_005FEE00[];
 
 typedef struct cOmAttacker {
     char unk000[0x100];
@@ -140,7 +138,9 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             turn = Turn_dest(spos, player->pos, self->rot.y, 3.14159274f);
             self->rot.y = self->rot.y + turn;
             self->rot.y = Adjust_theta(self->rot.y);
-            self->seHandle = cSnd_SeCall_2CBA48(D_005FEE00, 0, 0x106, self, 0, 0, 0, 0);
+            /* cast: every enemy starts with its cObj */
+            self->seHandle =
+                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x106, (struct cObj *)self, 0, 0, 0, 0);
             e = CEM00_VCALL0(self, getScale);
             self->scaleZ = e->z;
             self->step = 3;
@@ -168,7 +168,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             return;
         }
         if (self->seHandle != 0) {
-            cSnd_SeStop(D_005FEE00, self->seHandle);
+            cSnd_SeStop(&D_005FEE00, self->seHandle);
             self->seHandle = 0;
         }
         self->stepArg = 0;

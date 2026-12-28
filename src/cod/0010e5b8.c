@@ -15,8 +15,6 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0010A438(void *a0);
 
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int a4, int a5);
-extern void SetMotionStep(void *a0, float f12);
-extern void cSnd_SeStop(void *a0, int a1);
 extern void KillEffect(void *a0, int a1, int a2);
 extern char *Getplayer(void);
 extern int D_007474A0;

@@ -2,7 +2,6 @@
 
 extern char *Getplayer(void);
 extern void cSescr_At_ck(void *a0, int a1, void *a2, float f12);
-extern int cSnd_SeCall(void *a0, int a1, short a2, void *a3, int a4, int a5);
 extern int cSnd_SeFadeOut(void *a0, int a1, short a2);
 
 #include "godhand/cSnd.h"
@@ -36,8 +35,9 @@ void func_002C8B68(char *a0)
         break;
     case 1:
         if (*(unsigned short *)(s1 + 0xA) == 0) {
+            /* cast: the request has no type here; 0x10 is its position */
             int r = cSnd_SeCall(&D_005FEE00, *(unsigned short *)(s1 + 0xC),
-                                *(short *)(s1 + 0xE), s1 + 0x10, 0x20000, 0);
+                                *(short *)(s1 + 0xE), (float *)(s1 + 0x10), 0x20000, 0);
 
             *(int *)(s0 + 0x14) = r;
             if (r == 0) {

@@ -13,7 +13,6 @@ extern char D_0044A528[];
 extern char D_007419A0[];
 extern void func_002A84A8(void *);
 extern void espSys_effDataRelease(void *, int);
-extern void cSnd_SeStop(void *, int);
 extern void NoOp_28E418(void *);
 extern void func_0028EB88(void *, int);
 extern char D_00580D20[];

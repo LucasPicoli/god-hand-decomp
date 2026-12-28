@@ -28,7 +28,6 @@ extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
-extern void cSnd_SeStop(void *a0, int a1);
 
 __attribute__((section(".text.func_001142E0")))
 void func_001142E0(void *a0)

@@ -13,13 +13,13 @@
 
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDWork.h"
-#include "godhand/cVecType.h"
+#include "godhand/cOm71.h"
+#include "godhand/cVec.h"
 
 #define DOGRACE_DOG_NUM     5
 #define DOGRACE_ODDS_BASE   0x3E8   /* payout base, 0x7D0 after the game was cleared */
 #define DOGRACE_ODDS_CLEAR  0x7D0
 
-struct cOm71;
 struct cCamera;
 
 /* Bits of DogRaceDog.flags (0x30). */
@@ -62,16 +62,24 @@ typedef char DogRaceDog_size_check[sizeof(DogRaceDog) == 0x40 ? 1 : -1];
 /* The three displays behind the dogs: a cIDBase at 0x10 and the CustomIDWork
  * elements it animates from 0x60. */
 
+/* Bits of DogRaceUi.flags (0x000). */
+#define DOGRACE_UI_F_INTRO  0x1     /* the intro runs: func_001ED848 tests it (0x1ED86C),
+                                     * Panel_hideIcons clears it at the end (0x1ED834) */
+
 /* The race's start panel at 0x1840. */
 typedef struct DogRaceUi {
-    char unk000[0x10];
+    int flags;                          /* 0x000 DOGRACE_UI_F_* */
+    char unk004[0x10 - 0x4];
     cIDBaseObj id;                      /* 0x010 the elements' display */
     char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
     CustomIDWork elem[DOGRACE_UI_ELEM_NUM]; /* 0x060 */
-    char unk348[0x350 - 0x348];
+    int introStep;                      /* 0x348 func_001ED848's step, 0..5 */
+    int introTimer;                     /* 0x34C frames left in the step */
 } DogRaceUi;                            /* 0x350 */
 
 typedef char DogRaceUi_size_check[sizeof(DogRaceUi) == 0x350 ? 1 : -1];
+typedef char DogRaceUi_chk_introStep[(int)&((DogRaceUi *)0)->introStep == 0x348 ? 1 : -1];
+typedef char DogRaceUi_chk_introTimer[(int)&((DogRaceUi *)0)->introTimer == 0x34C ? 1 : -1];
 
 /* The race's list screen at 0x1B90. */
 typedef struct DogRaceList {
@@ -79,10 +87,10 @@ typedef struct DogRaceList {
     cIDBaseObj id;                      /* 0x010 the elements' display */
     char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
     CustomIDWork elem[DOGRACE_LIST_ELEM_NUM]; /* 0x060 */
-    char unkE6C[0xE7C - 0xE6C];
-} DogRaceList;                          /* 0xE7C */
+    char unkE6C[0xE70 - 0xE6C];
+} DogRaceList;                          /* 0xE70 */
 
-typedef char DogRaceList_size_check[sizeof(DogRaceList) == 0xE7C ? 1 : -1];
+typedef char DogRaceList_size_check[sizeof(DogRaceList) == 0xE70 ? 1 : -1];
 
 /* The race's result screen at 0x210. */
 typedef struct DogRaceResult {
@@ -100,7 +108,7 @@ typedef struct DogRace {
     int step;                   /* 0x004 index into the race's step table */
     int phase;                  /* 0x008 position inside the current step */
     int unk0C;                  /* 0x00C */
-    int timer;                  /* 0x010 frames to wait before the payout starts */
+    int timer;                  /* 0x010 frames left to wait, counted down by DogRace_wait */
     char unk14[0x54 - 0x14];
     int unk54;                  /* 0x054 */
     int payoutSteps;            /* 0x058 10-gold steps of the payout still to add */
@@ -117,19 +125,34 @@ typedef struct DogRace {
     DogRaceResult result;       /* 0x210 */
     DogRaceUi ui1;              /* 0x1840 */
     DogRaceList ui2;            /* 0x1B90 */
+    int se[3];                  /* 0x2A00 the run step's three sounds: the handles cSnd_SeCall
+                                 * returns (0x1EAA38, 0x1EAB34, 0x1EC88C), stopped at its end
+                                 * (0x1EAD38..0x1EAD5C) */
     void *fileData;             /* 0x2A0C loaded data file, a heap block */
 } DogRace;
+
+typedef char DogRace_chk_se[(int)&((DogRace *)0)->se == 0x2A00 ? 1 : -1];
+typedef char DogRace_chk_fileData[(int)&((DogRace *)0)->fileData == 0x2A0C ? 1 : -1];
 
 /* Spawn dog n from a copy of stats: create its object, colour it and roll its speed and power; 0 if the object could not be made. */
 int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats);
 /* Roll the five dogs, rank them, load the race data and set up the screens and camera. */
 void DogRace_Load(DogRace *self);
+/* The run step: from the fade-in to the last dog's finish (001ea830.cc). */
+void func_001EA830(DogRace *self);
 /* The result step: the picked dog wins or loses, the payout is counted into the gold total, then the race fades back to the menu. */
 void func_001EB030(DogRace *self);
 /* Start the dogs: each not yet running counts its start delay down, then runs. */
 void DogRace_startDogs(DogRace *self);
 /* Switch to the sub-screen camera, keep it in self->cam and aim it from eye at target. */
 void func_001EB718(DogRace *self, cVec *eye, cVec *target);
+/* Not decompiled; func_001EA830 passes the race to each (0x1EAB44, 0x1EAB3C, 0x1EAFE0). */
+void func_001EBA20(DogRace *self);
+void func_001EBC58(DogRace *self);
+void func_001EC540(DogRace *self);
+/* Start the run step's third sound (key 3) once the first dog by z has flag 0x4 (0x1EC854) and
+ * keep its handle in se[2]; once per race (bit 0x800 of word 0x54, 0x1EC834). */
+void func_001EC820(DogRace *self);
 /* Move the race camera after the leading dog. */
 void func_001EB7B8(DogRace *self);
 /* The n-th of the five dogs sorted by the z of their position, smallest first (0x1EC4EC; a dog
@@ -140,6 +163,25 @@ DogRaceDog *func_001EC388(DogRace *self, unsigned char n);
 void InitDogRaceUiIdWorks(DogRaceUi *self);
 void InitDogRaceListIdWorks(DogRaceList *self);
 void InitDogRaceResultIdWorks(DogRaceResult *self);
+
+/* DogRaceUi methods. */
+/* Hide elements 0..3, set introStep to 0 and clear DOGRACE_UI_F_INTRO. */
+void Panel_hideIcons(DogRaceUi *self);
+/* Start the intro: set DOGRACE_UI_F_INTRO and introStep to 0 (0x1ED7CC..0x1ED7D8). */
+void Obj0000_Or_Field_0_Bit_1_Clear_Field_348_1ED7C8(DogRaceUi *self);
+/* One frame of the intro; nothing while DOGRACE_UI_F_INTRO is clear. */
+void func_001ED848(DogRaceUi *self);
+/* Run the intro and the elements, then move the ID base. */
+void func_001ED680(DogRaceUi *self);
+/* Draw the ID base. */
+void func_001ED6E0(DogRaceUi *self);
+/* Show (show set) or hide element n, or all of them when n is DOGRACE_UI_ELEM_NUM. */
+void func_001ED700(DogRaceUi *self, int n, int show);
+/* Slide element 4 in or out for the given step, 0..3 (001edc28.c). */
+void func_001EDC28(DogRaceUi *self, unsigned char step);
+/* Move element 5 to the screen position of world, then show or hide it; nothing without a camera
+ * (D_005CAFF0, 0x1EDDB4). */
+void ScreenMarker_moveToWorldPos(DogRaceUi *self, cVec *world, int show);
 
 /* DogRaceList methods; the char * and void * ones are not typed yet. */
 /* Run the elements, then move the ID base. */
@@ -172,9 +214,38 @@ void CustomID_setArrowDisp(DogRaceResult *self, int limit);
 /* Store a1 in the result screen's count (0x162C). */
 void SetField_162C_1ED488(char *a0, int a1);
 
+/* With flag set, clear bit idx+1 and set bit idx+6 of word 0x54; otherwise, when both of entry
+ * idx's objects in the table at 0x1C4 exist, turn them to pi/2 and -pi/2 (their word 0x104),
+ * recalculate their parts, set bit idx+1 and clear bit idx+6 (idx below 5). */
+void func_001EBE00(DogRace *self, unsigned short idx, int flag);
+
 /* With flag set, set bits idx+1 and idx+6 of word 0x54; otherwise, when both of entry idx's
  * objects in the table at 0x1C4 exist, clear their word 0x104, recalculate their parts and clear
  * the two bits (idx below 5). */
 void func_001EBF50(char *p, unsigned short idx, void *flag);
+
+/* Copy the x, y and z of dog's object into pos, or the origin's when the dog has no
+ * object. func_001EC388 inlines the same copy (0x1EC428-0x1EC480). */
+static __inline__ void DogRaceDog_getPos(DogRaceDog *dog, cVec *pos)
+{
+    cVec origin;
+
+    if (dog->obj != 0) {
+        cVec_copy3(pos, dog->obj->base.pos);
+    } else {
+        cVec_set4(&origin, 0.0f, 0.0f, 0.0f, 1.0f);
+        cVec_copy3(pos, &origin);
+    }
+}
+
+/* Count the timer down; 1 once it has run out. */
+static __inline__ unsigned char DogRace_wait(DogRace *self)
+{
+    if (self->timer != 0) {
+        self->timer--;
+        return 0;
+    }
+    return 1;
+}
 
 #endif

@@ -1,11 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/DogRace.h"
 #include "godhand/cOm71.h"
-
-/* No header declares it yet: 48 units declare it locally, 26 returning void
- * and 22 float (retail SetMotionStep__FP8cObjBasef); this is the definition's
- * form (00147c40.c). */
-extern void SetMotionStep(void *obj, float speed);
+#include "godhand/motion.h"
 
 /* Count the start delay down; nonzero once it has run out. unsigned char, as
  * retail masks the result (andi 0xFF at 0x1EBBC0); int is 1 instruction short

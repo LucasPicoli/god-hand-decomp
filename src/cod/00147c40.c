@@ -1,3 +1,4 @@
+#include "godhand/motion.h"
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/mtx.h"
 
@@ -9,9 +10,9 @@ void CopyVec3ToField30_147C40(float *mtx, const cVec *pos) {
 }
 
 __attribute__((section(".text.SetMotionStep")))
-void SetMotionStep(void *a0, float f12) {
-    if (*(unsigned short*)((char*)a0 + 0x434) & 0x4) {
-        f12 = -f12;
+void SetMotionStep(void *obj, float step) {
+    if (*(unsigned short*)((char*)obj + 0x434) & 0x4) {
+        step = -step;
     }
-    *(float*)((char*)a0 + 0x444) = f12;
+    *(float*)((char*)obj + 0x444) = step;
 }

@@ -6,6 +6,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cScenario.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/DogRace.h"
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
@@ -81,13 +82,11 @@ int cOmSized_startLarge(cOmSized *self) {
 extern void *D_005CAFF0;                /* the camera */
 
 
-extern void func_001ED700(void *self, int n, int f);
+#define MARKER_ELEM 5                   /* the start panel's marker element */
 
-#define MARKER_WORK_OFFSET  0x2CC       /* the marker's CustomIDWork */
-
-/* Moves the marker to the screen position of a world point, then runs its step 5. */
+/* Moves the marker to the screen position of a world point, then shows or hides it. */
 __attribute__((section(".text.ScreenMarker_moveToWorldPos")))
-void ScreenMarker_moveToWorldPos(char *self, cVec *world, int arg) {
+void ScreenMarker_moveToWorldPos(DogRaceUi *self, cVec *world, int show) {
     struct {
         cVec pos;
         cVec tmp;                       /* 0x10 */
@@ -99,8 +98,9 @@ void ScreenMarker_moveToWorldPos(char *self, cVec *world, int arg) {
         VU0_SQC2_VF0(&f, 0x0);
         cCamera_getScreenPos(&f.tmp, camera, world);
         cVec_copy3(&f.pos, &f.tmp);
-        CustomIDWork_SetLocalPosXY(self + MARKER_WORK_OFFSET, (int)f.pos.x, (int)f.pos.y);
-        func_001ED700(self, 5, arg);
+        /* SetLocalPosXY takes whole pixels */
+        CustomIDWork_SetLocalPosXY(&self->elem[MARKER_ELEM], (int)f.pos.x, (int)f.pos.y);
+        func_001ED700(self, MARKER_ELEM, show);
     }
 }
 

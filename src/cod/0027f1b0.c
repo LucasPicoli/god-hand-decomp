@@ -7,13 +7,13 @@
 #include "godhand/cModel.h"
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
+#include "godhand/motion.h"
 
 #define DEG_TO_RAD        0.017453292f
 
 /* This enemy keeps its wobble angle at 0x15B0, where cEm00.h has cEma2's gotoFlags. */
 #define EM_WOBBLE(self)   (*(float *)((char *)(self) + 0x15B0))
 
-extern void SetMotionStep(void *a0, float f12);
 extern void func_0027F3A0(char *self);
 extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00280DB8(char *self);

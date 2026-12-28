@@ -18,36 +18,36 @@ void func_001ED660(void *a0) { cIDBase_release((char *)a0 + 0x10); }
 
 
 __attribute__((section(".text.func_001ED6E0")))
-void func_001ED6E0(void *a0) { cIDBase_trans((char *)a0 + 0x10); }
+void func_001ED6E0(DogRaceUi *self) { cIDBase_trans(&self->id); }
 
 /* clone */
 
 
 __attribute__((section(".text.func_001ED700")))
-void func_001ED700(char *a0, int a1, int a2)
+void func_001ED700(DogRaceUi *self, int n, int show)
 {
-	char *p;
+	CustomIDWork *p;
 	int i;
 
-	if (a2 != 0) {
-		if (a1 == 0x6) {
-			p = a0 + 0x60;
-			for (i = 0x5; i >= 0; i--) {
+	if (show != 0) {
+		if (n == DOGRACE_UI_ELEM_NUM) {
+			p = self->elem;
+			for (i = DOGRACE_UI_ELEM_NUM - 1; i >= 0; i--) {
 				CustomIDWork_SetDisp(p, 1);
-				p += 0x7C;
+				p++;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x60), 1);
+			CustomIDWork_SetDisp(&self->elem[n], 1);
 		}
 	} else {
-		if (a1 == 0x6) {
-			p = a0 + 0x60;
-			for (i = 0x5; i >= 0; i--) {
+		if (n == DOGRACE_UI_ELEM_NUM) {
+			p = self->elem;
+			for (i = DOGRACE_UI_ELEM_NUM - 1; i >= 0; i--) {
 				CustomIDWork_SetDisp(p, 0);
-				p += 0x7C;
+				p++;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x60), 0);
+			CustomIDWork_SetDisp(&self->elem[n], 0);
 		}
 	}
 }

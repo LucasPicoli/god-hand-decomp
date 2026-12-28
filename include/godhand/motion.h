@@ -29,6 +29,10 @@ extern MotionParamFn D_003BD910[];
 int MotionIsHaveParam(MotionData *mot, int kind, int sub);
 float MotionGetParam(MotionData *mot, int kind, int sub);
 
+/* Set obj's motion speed (0x444) to step, negated when bit 0x4 of its half-word at 0x434 is set
+ * (00147c40.c). Retail's SetMotionStep__FP8cObjBasef; obj is void *, as in moveMotion below. */
+void SetMotionStep(void *obj, float step);
+
 /* Step the object's motion; nonzero when it ended this frame (assembly). */
 int moveMotion(void *obj);
 

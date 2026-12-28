@@ -14,6 +14,7 @@
 #include "godhand/cObj.h"
 #include "godhand/cIDObj.h"
 #include "godhand/cDvd.h"
+#include "godhand/DogRace.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -1600,12 +1601,9 @@ int Obj0000_Init_Fields_00_04_1D6DB0(int a0) {
 }
 
 __attribute__((section(".text.Obj0000_Or_Field_0_Bit_1_Clear_Field_348_1ED7C8")))
-int Obj0000_Or_Field_0_Bit_1_Clear_Field_348_1ED7C8(int a0) {
-    int v0 = *(int*)((char*)a0 + 0x0);
-    *(int*)((char*)a0 + 0x348) = 0;
-    v0 |= 1;
-    *(int*)((char*)a0 + 0x0) = v0;
-    return v0;
+void Obj0000_Or_Field_0_Bit_1_Clear_Field_348_1ED7C8(DogRaceUi *self) {
+    self->introStep = 0;
+    self->flags |= DOGRACE_UI_F_INTRO;
 }
 
 __attribute__((section(".text.NoOp_1F1C48")))

@@ -8,7 +8,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 
-extern void cSnd_SeStop(cSnd *self, int handle);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void func_001268F0(int *p);

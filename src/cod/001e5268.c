@@ -4,7 +4,6 @@
 #include "godhand/Slot2.h"
 
 extern void func_001E8E48(void *a, void *b);
-extern int cSnd_SeCall(void *a0, int a1, short a2, int a3, int a4, int a5);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -26,7 +25,7 @@ static inline unsigned char tick(int *p)
 __attribute__((section(".text.Slot2_StartReels")))
 void Slot2_StartReels(Slot2 *self)
 {
-    unsigned char buf[16] __attribute__((aligned(16)));
+    float buf[4] __attribute__((aligned(16)));
     Slot2Reel *reel;
 
     switch (self->step) {
@@ -47,7 +46,7 @@ void Slot2_StartReels(Slot2 *self)
         VU0_SQC2_VF0(buf, 0);
         reel = &self->reel[0];
         func_001E8E48(reel, buf);
-        self->seId[0] = cSnd_SeCall(&D_005FEE00, 2, 1, (int)buf, 0, 0);
+        self->seId[0] = cSnd_SeCall(&D_005FEE00, 2, 1, buf, 0, 0);
         {
             long done = self->reel[0].doneFlag;
             if ((done & 1) == 0) goto skip118;

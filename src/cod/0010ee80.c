@@ -23,7 +23,6 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void func_0010A438(void *a0);
 
-extern void cSnd_SeStop(void *a0, int a1);
 extern int  D_00747A0C;
 extern char D_005864F0[];
 

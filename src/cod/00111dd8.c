@@ -18,7 +18,6 @@ extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
 extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_0012BC00(void *a0, int a1, int a2);
-extern void cSnd_SeStop(void *a0, int a1);
 extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */

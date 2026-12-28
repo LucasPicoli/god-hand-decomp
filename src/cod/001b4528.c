@@ -7,7 +7,6 @@
 #include "godhand/cSnd.h"
 
 extern int Rnd(void);
-extern void cSnd_SeStop(cSnd *self, int handle);
 
 #define BLADE_CHILD     8               /* the child body that grows and shrinks */
 #define BLADE_SIZE_MIN  0.2f

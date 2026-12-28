@@ -13,9 +13,6 @@
 /* D_007474A0.flags5E0 under its own symbol: retail stores it through %lo(D_00747A80). */
 extern unsigned int D_00747A80;
 
-/* Kept local, with its definition's types, as its other callers declare it. */
-extern int cSnd_SeCall(cSnd *self, int slot, short key1, int mtx, int idA, int idB);
-
 static __inline__ void DogRaceDog_show(DogRaceDog *d)
 {
     if (d->obj != 0) {
@@ -28,15 +25,6 @@ static __inline__ void DogRaceDog_setFlag4(DogRaceDog *d)
     if (d->obj != 0) {
         d->obj->flags |= 4;
     }
-}
-
-static __inline__ unsigned char DogRace_wait(DogRace *self)
-{
-    if (self->timer != 0) {
-        self->timer--;
-        return 0;
-    }
-    return 1;
 }
 
 /* The result step: show the picked dog winning or losing, play the result music, count the payout into the gold total, then fade back to the menu. */
@@ -135,10 +123,10 @@ void func_001EB030(DogRace *self)
             if (self->rank[0] != 0) {
                 if (self->rank[0]->no == self->sel) {
                     cSnd_BgmEventStart(&D_005FEE00, 0x25, 0, 0);
-                    cSnd_SeCall(&D_005FEE00, 0, 0x35, (int)&self->cam->eye, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 0, 0x35, &self->cam->eye.x, 0, 0);
                 } else {
                     cSnd_BgmEventStart(&D_005FEE00, 0x24, 0, 0);
-                    cSnd_SeCall(&D_005FEE00, 0, 0x38, (int)&self->cam->eye, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 0, 0x38, &self->cam->eye.x, 0, 0);
                 }
             }
             self->timer = 60;
