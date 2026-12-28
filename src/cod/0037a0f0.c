@@ -26,7 +26,7 @@ short SdeTblTestBlkNoCheck(MenuColSel *o, short idx, short dir)
                 return idx;
             break;
         case 1:
-            if (D_0076E510[idx].id != 0)
+            if (D_0076E510[idx].strNum != 0)
                 return idx;
             break;
         case 2:

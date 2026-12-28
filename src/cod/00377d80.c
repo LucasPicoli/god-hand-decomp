@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sndBank.h"
 
 extern void func_003A52F0(void *dst, int c, int n);
-extern char D_0076E510[];
 extern char D_0076E590[];
 extern char D_0076E910[];
 
@@ -21,7 +21,7 @@ __attribute__((section(".text.sdeStrWorkClear")))
 void sdeStrWorkClear(void) {
     int i;
 
-    func_003A52F0(D_0076E510, 0, 0x80);
+    func_003A52F0(D_0076E510, 0, sizeof(D_0076E510));
     func_003A52F0(D_0076E590, 0, 0x380);
     func_003A52F0(D_0076E910, 0, 0x140);
 

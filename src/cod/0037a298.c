@@ -1,24 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_0076DF10[];
-extern unsigned char D_0076E510[];
-extern unsigned char D_0076EA50[];
+#include "godhand/sndBank.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 typedef struct D48 { char b[0x30]; } D48;
-typedef struct D96 { char b[0x60]; } D96;
-
-typedef struct Slot {
-    int f0;
-    char *f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    char *f18;
-    int f1C;
-} Slot;
 
 
 
@@ -33,7 +19,7 @@ typedef struct Obj {
     unsigned char f22[4];   /* 0x22 */
     char pad26[0x76];
     D48 d9C;                /* 0x9C  */
-    D96 dCC;                /* 0xCC  */
+    SndStrRow dCC;          /* 0xCC  */
     D48 d12C;               /* 0x12C */
 } Obj;
 
@@ -47,22 +33,22 @@ void func_0037A298(Obj *p)
     switch (n) {
     case 0:
         {
-            Slot *s = &((Slot *)D_0076DF10)[i1];
-            char *d = s->f4 + i2 * 0x30;
+            SndBank *s = &D_0076DF10[i1];
+            char *d = s->data + i2 * 0x30;
             *(D48 *)d = p->d9C;
         }
         break;
     case 1:
         {
-            Slot *s = &((Slot *)D_0076E510)[i1];
-            char *d = s->f4 + i2 * 0x60;
-            *(D96 *)d = p->dCC;
+            SndStrBank *s = &D_0076E510[i1];
+            SndStrRow *d = s->str + i2; /* 1 word differs (of 139) as s->str[i2] = */
+            *d = p->dCC;
         }
         break;
     case 2:
         {
-            Slot *s = &((Slot *)D_0076EA50)[i1];
-            char *d = s->f18 + i2 * 0x30;
+            SndBank *s = &D_0076EA50[i1];
+            char *d = s->tbl2 + i2 * 0x30;
             *(D48 *)d = p->d12C;
         }
         break;

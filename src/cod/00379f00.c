@@ -30,7 +30,7 @@ int func_00379F00(MenuCursor *c)
         max = (short)D_0076DF10[id].id;
         break;
     case 1:
-        max = (short)D_0076E510[id].id;
+        max = (short)D_0076E510[id].strNum;
         break;
     case 2:
         max = (short)D_0076EA50[id].num;
