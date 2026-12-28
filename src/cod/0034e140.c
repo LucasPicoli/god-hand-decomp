@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sfpts.h"
 
 extern void *getElemInfPtr();
 extern int isEnableVidFtr();
@@ -67,28 +68,28 @@ void m2v_RequestStop(void *a0)
 
 __attribute__((section(".text.SFPTS_ReadPtsQue")))
 int SFPTS_ReadPtsQue(char *p0, int index, unsigned int p2, long long *p3) {
-    char *base;
-    char *e;
-    int *cb;
+    char *tracks;
+    char *track;
+    SfptsQue *que;
     int *fb;
-    int chk, off1c, off18;
-    unsigned int len;
-    base = p0 + 0x1310;
-    e = base + index * 0x74;
+    int size, base;
+    unsigned int pos;
+    tracks = p0 + 0x1310;
+    track = tracks + index * 0x74;
     *p3 = -1;
-    cb = (int *)(e + 0x38);
-    fb = (int *)(e + 0x10);
-    chk = cb[0];
-    off18 = fb[2];
-    off1c = fb[3];
-    if (chk == 0) {
+    que = (SfptsQue *)(track + 0x38);   /* (SfptsQue *): the track's queue */
+    fb = (int *)(track + 0x10);
+    base = fb[2];
+    size = fb[3];
+    if (que->buf == 0) {
         return 0;
     }
-    len = p2 - off1c;
-    if (p2 < (unsigned int)(off18 + off1c)) {
-        len = p2;
+    pos = p2 - size;
+    if (p2 < (unsigned int)(base + size)) {   /* (unsigned int): sltu, 0x359570 */
+        pos = p2;
     }
-    sfpts_ReadPtsQueSub(cb, len, p3, off18);
+    /* (SfptsItem *): p3 is the pts that heads the caller's item */
+    sfpts_ReadPtsQueSub(que, pos, (SfptsItem *)p3, base, size);
     return 0;
 }
 

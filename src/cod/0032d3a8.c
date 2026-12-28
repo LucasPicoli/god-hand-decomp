@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sfpts.h"
 
 extern void func_00329D38(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
@@ -75,23 +76,17 @@ void SFD_SetOutVol(int a0, int a1) {
 }
 
 __attribute__((section(".text.sfpts_SetupPtsQue")))
-void sfpts_SetupPtsQue(int a0, int a1, int a2) {
-    int s2, s1, s0, v1;
-    s1 = (a1 + 7) & -8;
-    v1 = s1 - a1;
-    s0 = a2 - v1;
-    s2 = a0;
-    func_003A52F0(s1, 0, s0);
-    v1 = s0 + 0xF;
-    if (s0 < 0) {
-        s0 = v1;
-    }
-    *(int *)s2 = s1;
-    s0 = s0 >> 4;
-    *(int *)(s2 + 4) = s0;
-    *(int *)(s2 + 8) = 0;
-    *(int *)(s2 + 0xC) = 0;
-    *(int *)(s2 + 0x10) = 0;
+void sfpts_SetupPtsQue(SfptsQue *que, void *ptr, int n) {
+    /* (int): the buffer's address, rounded up to 8 */
+    int top = ((int)ptr + 7) & -8;
+    int size = n - (top - (int)ptr);    /* (int): the bytes lost to that */
+
+    func_003A52F0(top, 0, size);
+    que->buf = (SfptsItem *)top;        /* (SfptsItem *): the rounded address */
+    que->cap = size / (int)sizeof(SfptsItem);   /* (int): a signed divide */
+    que->count = 0;
+    que->tail = 0;
+    que->head = 0;
 }
 
 __attribute__((section(".text.MPS_GetPketHd")))
