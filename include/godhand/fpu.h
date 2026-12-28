@@ -13,6 +13,10 @@
  * __builtin_fabsf puts the result in a second register. */
 #define FPU_ABS_S(x) __asm__ volatile("abs.s %0, %0" : "+f"(x))
 
+/* abs.s dst, src: the absolute value in another register, taken where it is written (0x136158 in
+ * func_00136030). There FPU_ABS_S and __builtin_fabsf both give other code. */
+#define FPU_ABS_S_TO(dst, src) __asm__ volatile("abs.s %0, %1" : "=f"(dst) : "f"(src))
+
 /* |x| through FPU_ABS_S, for a value the caller still needs. */
 static __inline__ float fpu_absInPlace(float x)
 {
