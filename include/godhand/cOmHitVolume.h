@@ -15,7 +15,8 @@
 typedef struct cOmHitVolume {
     cOmBase base;                       /* 0x000 */
     char unk5E0[4];
-    int unk5E4;                         /* 0x5E4 cleared at setup */
+    int unk5E4;                         /* 0x5E4 effect the method at 0xAC starts (0x1A41B4,
+                                         * 0x1C2BC8): cleared at setup, 1 in cOm49 (0x1A3F90) */
     int unk5E8;                         /* 0x5E8 cleared at setup */
     int unk5EC;                         /* 0x5EC 0, 7 or 0x11 at setup, per kind */
     int unk5F0;                         /* 0x5F0 cleared at setup */
@@ -34,5 +35,9 @@ typedef struct cOmHitVolume {
 typedef char cOmHitVolume_chk_hp[COMHITVOLUME_OFFSET(base.hp) == 0x54A ? 1 : -1];
 typedef char cOmHitVolume_chk_table[COMHITVOLUME_OFFSET(table) == 0x608 ? 1 : -1];
 typedef char cOmHitVolume_chk_data[COMHITVOLUME_OFFSET(tableData) == 0x620 ? 1 : -1];
+
+/* cOm49's method at 0xAC of its table D_00427148 (0x4271F4): start the hit effect unk5E4 and play
+ * the hit sound. */
+void func_001A4010(cOmHitVolume *self);
 
 #endif

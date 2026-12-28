@@ -76,7 +76,8 @@ extern void cSaveManager_setCheckPoint(int mgr, int a1, int a2, int a3);
 static __inline__ cVec *Player_lockOnPos(cGameObj *pl)
 {
     cGameObjVt *vt = cGameObj_vt(pl);
-    return ((cVec *(*)(void *))vt->lockOn)((char *)pl + vt->lockOnDelta);
+    /* the method takes the object, offset by lockOnDelta */
+    return vt->lockOn((char *)pl + vt->lockOnDelta);
 }
 
 static __inline__ cVec *Player_rotVec(cGameObj *pl)
