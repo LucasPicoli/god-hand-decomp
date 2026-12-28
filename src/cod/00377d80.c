@@ -17,6 +17,7 @@ typedef struct E2 {
     unsigned char pad1[0x9C];
 } E2;
 
+/* Clear the stream banks and the two tables after them, then number the records of those two. */
 __attribute__((section(".text.sdeStrWorkClear")))
 void sdeStrWorkClear(void) {
     int i;

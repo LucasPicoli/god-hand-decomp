@@ -865,8 +865,9 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
 # the call or branch and still declines to pad, so there is no double-pad: it
 # merely fixes up the branch displacement around our nops.  A loop that holds
 # another loop is left alone: the inner one gets its own pad, from ee-as or from
-# this pass, and that makes the outer one long enough.  Verified end-to-end
-# against real ee-as output (see the spec).
+# this pass, and that makes the outer one long enough.  ee-as doesn't pad an
+# inner loop that holds a COP1 compare or an mtc1, so that nest stays as it is.
+# Checked against ee-as output.
 _SHORT_LOOP_MIN_PRE = 4
 
 # Conditional branches only.  An unconditional `b` backward is not the

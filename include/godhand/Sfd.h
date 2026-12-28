@@ -31,8 +31,9 @@ typedef struct SfdTrack {
 } SfdTrack;
 typedef char SfdTrack_size_check[(sizeof(SfdTrack) == 0x74) ? 1 : -1];
 
-/* The user data callback's record, in the handle at 0x12E0 (0x358DC0-0x358DC8). The function at
- * D_003EE2FC gets its address (0x34F2DC); the one at D_003EE2F8, that of a copy (0x358DD4). */
+/* The audio time stamp callback's record, in the handle at 0x12E0 (0x358DC0-0x358DC8). The function
+ * at D_003EE2FC gets its address, and the time stamp and length of the data that sfmps_CopyDstBuft
+ * copies to channel 2 (0x34F2DC). The one at D_003EE2F8 gets that of a copy (0x358DD4). */
 typedef struct SfdUsrCb {
     int fn;
     int a1;

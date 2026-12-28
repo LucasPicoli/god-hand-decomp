@@ -2,7 +2,6 @@
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
 
-
 typedef struct SJ SJ;
 struct SJVT { char pad[0x24]; int (*f24)(SJ *, int); };
 struct SJ { struct SJVT *vt; };

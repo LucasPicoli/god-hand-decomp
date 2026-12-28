@@ -1,5 +1,5 @@
-/* cygnus-2.96: work out how many ADX blocks to decode this pass and dispatch to the stereo, extended
- * or mono expander. */
+/* cygnus-2.96: work out how many ADX blocks to decode this pass and start the stereo, Pro
+ * Logic II or mono expander. */
 #include "godhand/adxbObj.h"
 
 __attribute__((section(".text.ADXB_EvokeDecode")))
@@ -7,23 +7,23 @@ void ADXB_EvokeDecode(ADX_BASIC *b)
 {
     AdxDecPara *in = &b->dp;
     int nch = in->nch;
-    int blk, end, pos, wpos, room;
+    int blk, end, wpos, lpNsmpl, room;
     int full, len;
     int nin, nout, nend, nroom, tail;
 
     nin = in->niblk / nch;
     end = in->pcmbsize;
-    pos = in->wpos;
+    wpos = in->wpos;
     blk = in->blknsmpl;
-    wpos = in->lp_nsmpl;
-    nend = (end - pos + blk - 1) / blk;
-    nout = (wpos + blk - 1) / blk;
+    lpNsmpl = in->lp_nsmpl;
+    nend = (end - wpos + blk - 1) / blk;
+    nout = (lpNsmpl + blk - 1) / blk;
     room = in->nroom;
-    tail = blk - (wpos + blk - 1) % blk - 1;
-    full = wpos < room;
+    tail = blk - (lpNsmpl + blk - 1) % blk - 1;
+    full = lpNsmpl < room;
     len = nend * blk;
     if (nout < nend)
-        nend += pos + len - tail < end;
+        nend += wpos + len - tail < end;
     room += full * tail;
     nroom = room / blk;
     if (nroom < nin)

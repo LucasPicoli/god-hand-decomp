@@ -75,6 +75,9 @@ extern int sjuni_GetNumData(SjUni *sj, int id);
 extern void sjuni_GetChunk(SjUni *sj, int id, int len, SjChunk *ck);
 extern void sjuni_PutChunk(SjUni *sj, int id, SjChunk *ck);
 extern void sjuni_UngetChunk(SjUni *sj, int id, SjChunk *ck);
+/* Takes a free object from the pool and sets it up on buf, size bytes of chunk nodes; 0 when none
+ * is free (0x33A248). */
+extern SjUni *sjuni_Create(int mode, SjUniChunk *buf, int size);
 /* Empties the lanes and puts every chunk node on the free list. A null or unused e is only reported
  * (0x33A518, 0x33A540). */
 extern void sjuni_Reset(SjUni *e);

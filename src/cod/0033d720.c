@@ -1,5 +1,6 @@
-/* cygnus-2.96: ADXB decode step: report the parsed header and set up the decoder, then at the end of
- * the data apply the replay hook, flush and call the end callback. */
+/* cygnus-2.96: ADXB_ExecOneAdx, one ADX decode step. Asks getwrfunc for the write position and
+ * starts the block decoder. When the pass has ended, runs the output through the Pro Logic II
+ * encoder if there is one, wraps the ring and reports the pass to addwrfunc. */
 #include "godhand/adxbObj.h"
 
 extern void Forward33B658_33E678(void);

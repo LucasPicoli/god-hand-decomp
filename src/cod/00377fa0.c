@@ -3,7 +3,8 @@
 
 /* Step the random word: the high byte of 3 times it becomes the new high byte and is added to the
  * low one (0x377FB0-0x377FD4). If that leaves the word as it was, 1 is added to it (0x377FE8).
- * Returns the low byte from before that add (0x377FF4). */
+ * Returns the low byte from before that add (0x377FF4). The bytes are set through SndHalf because
+ * building the word with shifts and masks comes out one instruction short. */
 __attribute__((section(".text.SdeRndGet")))
 int SdeRndGet(void)
 {

@@ -59,9 +59,9 @@ typedef struct pl00 {
     char unk660[0x674 - 0x660];
     float clothPush;                    /* 0x674 how far PenClothMove pushes the
                                          * player's cloth away from pos in XZ each
-                                         * step (0x1043DC), times the sine of the
-                                         * wind's phase + 0.8 for a cloth with
-                                         * pWindSin (0x104840) */
+                                         * step (0x1043DC); for a cloth with
+                                         * pWindSin, times 0.8 plus the sine of
+                                         * the joint's wind phase (0x104840) */
     char unk678[0x690 - 0x678];
     struct cEm00 *unk690;               /* 0x690 an enemy; func_00262AA8 compares it with the enemy it runs for */
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */

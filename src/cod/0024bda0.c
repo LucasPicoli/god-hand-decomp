@@ -11,10 +11,10 @@
 #define JUMP_TURN_LIMIT     0.7853982f  /* 45 degrees, to the jump's heading */
 #define JUMP_PI             3.1415927f
 
-/* Start a jump when the enemy faces unk16A0 (the player's position, or unk16B0: func_0020F3C0,
- * 0x20F584 to 0x20F5BC), stands in a jump point's area and faces the way that jump goes. Returns 1
- * when the jump starts, else 0. Enemies other than 0x220 to 0x222 check only one frame in eight,
- * picked by unk17D0. */
+/* Start a jump when the enemy faces unk16A0, stands in a jump point's area and faces the way that
+ * jump goes. Returns 1 when the jump starts, else 0. Never in room 0x100. Enemies other than 0x220
+ * to 0x222 check only one frame in eight, picked by unk17D0. func_0020F3C0 fills unk16A0 with the
+ * player's position or unk16B0 (0x20F584 to 0x20F5C8), or with stored (0x20FA48). */
 __attribute__((section(".text.func_0024BDA0")))
 int func_0024BDA0(cEm00 *self)
 {
@@ -52,9 +52,6 @@ int func_0024BDA0(cEm00 *self)
     }
     cVec_copy3(&self->unk6D0, &point);
     self->unk6E0 = heading;
-    self->phase = CEM00_PHASE_JUMP;
-    self->mode = 0;
-    self->step = 0;
-    self->stepArg = 0;
+    cEm00_setState(self, 0, CEM00_PHASE_JUMP, 0);
     return 1;
 }

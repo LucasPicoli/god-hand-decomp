@@ -138,7 +138,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             turn = Turn_dest(spos, player->pos, self->rot.y, 3.14159274f);
             self->rot.y = self->rot.y + turn;
             self->rot.y = Adjust_theta(self->rot.y);
-            /* cast: every enemy starts with its cObj */
+            /* cast: the record starts with the cObj the enemies share */
             self->seHandle =
                 cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x106, (struct cObj *)self, 0, 0, 0, 0);
             e = CEM00_VCALL0(self, getScale);

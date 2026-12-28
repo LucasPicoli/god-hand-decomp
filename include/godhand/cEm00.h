@@ -262,7 +262,8 @@ typedef struct cEm00 {
     struct cEm00 *foe;                      /* 0x6B4 the other enemy this one works with */
     char unk6B8[0x8];
     cVec walkGoal;                          /* 0x6C0 the point the enemy walks to (func_00245538 fills it from FindNodeByHit_2C2490) */
-    cVec unk6D0;                            /* 0x6D0 goal of phases 0x74 (jump) and 0x75 */
+    cVec unk6D0;                            /* 0x6D0 goal of phases 0x74 (jump) to 0x76 and 0x7A of
+                                             * D_003BF1C8, and of phase 0x17 of D_003BF738 */
     float unk6E0;                           /* 0x6E0 copied to the facing angle (rot.y) at the start of a step */
     struct cOm60 *held[2];                  /* 0x6E4 objects held in the hands, made by func_0026A638 */
     struct cOmWeapon *unk6EC;               /* 0x6EC weapon released by ReleaseField6ECByTag564_26B1E8; any kind func_0026AB20 doesn't slot */

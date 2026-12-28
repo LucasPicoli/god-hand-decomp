@@ -203,15 +203,17 @@ static __inline__ void copyNormal(cVec *d, const PEN_INFO *p)
         }                                                       \
     }
 
-/* Keep w off the volumes, with up as the link's other end. The two arms set atCk each for itself;
- * with one store after both, 2178 for 2175 instructions. */
+/* Keep w off the volumes, with up as the link's other end. */
 #define CHECK_VOLUMES(up)                                       \
-    if (cloth->flag & CLOTH_F_AT_BORDER) {                      \
-        if (penClothAtCkBorder(&w->pos, up, at)) {              \
-            w->atCk |= 1;                                       \
+    {                                                           \
+        int hit;                                                \
+                                                                \
+        if (cloth->flag & CLOTH_F_AT_BORDER) {                  \
+            hit = penClothAtCkBorder(&w->pos, up, at);          \
+        } else {                                                \
+            hit = penClothAtCk(&w->pos, up, at);                \
         }                                                       \
-    } else {                                                    \
-        if (penClothAtCk(&w->pos, up, at)) {                    \
+        if (hit) {                                              \
             w->atCk |= 1;                                       \
         }                                                       \
     }

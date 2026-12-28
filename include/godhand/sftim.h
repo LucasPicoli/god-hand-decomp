@@ -363,11 +363,11 @@ extern void sfhds_SetHdrSeek(SftimHn *hn);
 extern int sfhds_SetHdrRaw(SftimHn *hn, char *raw, int len);
 extern void SFHDS_ReprocessHdr(SftimHn *hn);
 
-/* Copy len bytes from src into channel ch's ring buffer. For channel 1, a pts of 0 or more is
- * queued as their time stamp (0x34F27C-0x34F2AC). For channel 2, pts goes to the user data callback
- * D_003EE2FC, when there is one (0x34F2D4-0x34F2E8). Other channels don't use it. Returns 1, or an
- * error code, or 0 when the buffer or the time stamp queue has no room or the callback returns -1
- * (0x34F2F4). */
+/* Copy len bytes from src into channel ch's ring buffer. For channel 1, the video (0x35BF28), a pts
+ * of 0 or more is queued as their time stamp (0x34F27C-0x34F2AC). For channel 2, the audio
+ * (0x35BF60), pts and len go to the callback D_003EE2FC, when there is one (0x34F2D4-0x34F2EC).
+ * Other channels don't use pts. Returns 1, or an error code, or 0 when the buffer or the time stamp
+ * queue has no room or the callback returns -1 (0x34F2F4). */
 extern int sfmps_CopyDstBuft(SftimHn *hn, int ch, char *src, int len, long pts);
 /* Set the end flag of each channel the handle has, then SFMPVP_Flush(hn, flag). */
 extern void sfmps_SetTermDst(SftimHn *hn, int flag);

@@ -119,7 +119,7 @@ typedef struct DogRace {
     int bet;                    /* 0x1B8 gold staked */
     int odds;                   /* 0x1BC */
     int payout;                 /* 0x1C0 gold won, counted down as it is paid */
-    int scroll[15];             /* 0x1C4 scroll layer ids, set by DogRace_Initialize */
+    int scroll[15];             /* 0x1C4 scroll object addresses, set by DogRace_Initialize */
     struct cCamera *cam;        /* 0x200 the sub-screen camera func_001EB718 sets up */
     char unk204[0xC];
     DogRaceResult result;       /* 0x210 */

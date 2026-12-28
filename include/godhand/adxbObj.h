@@ -151,8 +151,8 @@ extern ADX_BASIC *ADXB_Create(int maxnch, Sint16 *pcmbuf, int pcmbsize, int pcmb
 extern void ADXB_Destroy(ADX_BASIC *self);
 /* Sets the parameters of a stream without a header (ADXB_DEF_*, defFmt). */
 extern void ADXB_SetDefPrm(ADX_BASIC *self);
-/* Parses the header at p, in the first format whose check passes. Returns its size, 0 when the
- * parser can't read it, or a negative value on an error or an unknown format. */
+/* Parses the header at p, in the first format whose check passes. Returns its size (1 for AC3), 0
+ * when the parser can't read it, or a negative value on an error or an unknown format. */
 extern int ADXB_DecodeHeader(ADX_BASIC *adxb, Sint8 *p, int len);
 /* The checks ADXB_DecodeHeader makes in turn, after its own for ADX: 1 when ibuf starts a header of
  * that format. */
@@ -177,7 +177,8 @@ extern void ADXB_Reset(ADX_BASIC *adxb);
 extern void ADXB_EntryData(ADX_BASIC *adxb, Sint8 *p, int len);
 /* Stops the pass and the block decoder, and resets the Pro Logic II encoder. */
 extern void ADXB_Stop(ADX_BASIC *adxb);
-/* Bits per sample of the stream's data: 4, 8 or 16. */
+/* 4 for ADXB_CDC_4BIT SPSD and WAV, 8 for ADXB_CDC_PCM8 SPSD, else 16: also for ADX and for 8-bit
+ * WAV, AIFF and AU. */
 extern Sint32 ADXB_GetOutBps(ADX_BASIC *b);
 /* Channels of the output: 2 for mono with a Pro Logic II encoder. -1 without a decoder. */
 extern int func_0033CE98(ADX_BASIC *adxb);

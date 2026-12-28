@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
+#include "godhand/criSj.h"
 #include "godhand/eeKernel.h"
 
 extern int sfset_IsCondValid();
@@ -179,10 +180,11 @@ void SFX_Destroy(int a0)
 }
 
 __attribute__((section(".text.func_0033A190")))
-int func_0033A190(int a0, int a1, int a2) {
-    int r;
+SjUni *func_0033A190(int mode, SjUniChunk *buf, int size) {
+    SjUni *r;
+
     Forward33B658_3389F8();
-    r = sjuni_Create(a0, a1, a2);
+    r = sjuni_Create(mode, buf, size);
     Forward33B670_338A10();
     return r;
 }

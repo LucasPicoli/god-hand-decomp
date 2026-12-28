@@ -1,4 +1,5 @@
-/* include/godhand/criFs.h - CRI file-system root and device paths (cygnus code at 0x335248..). */
+/* include/godhand/criFs.h - CRI host file system: root and device paths, the path built for a file
+ * name, and the file list (cygnus code at 0x333C00 and 0x334CA0..0x335334). */
 #ifndef GODHAND_CRIFS_H
 #define GODHAND_CRIFS_H
 

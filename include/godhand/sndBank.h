@@ -29,7 +29,7 @@ typedef struct SndBank {
     char *tbl3;                 /* 0x1C */
 } SndBank;
 
-/* Two of the bank tables; the third, of stream banks, is D_0076E510 below. */
+/* Two of the bank tables, 48 slots each; the third, of stream banks, is D_0076E510 below. */
 extern SndBank D_0076DF10[];
 extern SndBank D_0076EA50[];
 

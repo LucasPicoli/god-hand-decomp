@@ -64,6 +64,12 @@ CASES = {
     "full, after a block": (["$L1:", "\tlw\t$2,0($4)", "\tlw\t$3,4($4)"]
                             + _fenced("beq\t$3,$0,$L9", "sw\t$0,4($16)")
                             + ["\tbne\t$2,$0,$L1"], 0),
+    # four instructions and a label before the back branch: ee-as moves nothing
+    # across the label, so the loop is full
+    "full, after a label": (["$L1:"]
+                            + _fenced("beq\t$3,$0,$L9", "sw\t$0,4($16)")
+                            + ["\tlw\t$2,0($4)", "\tlw\t$3,4($4)", "$L2:",
+                               "\tbne\t$2,$0,$L1"], 0),
     # the back branch has no explicit slot: a single pad after a block stays,
     "one pad after a block": (["$L1:", "\tlw\t$2,0($4)"]
                               + _fenced("beq\t$3,$0,$L9", "sw\t$0,4($16)")

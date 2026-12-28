@@ -22,8 +22,8 @@ SjUni *sjuni_Create(int mode, SjUniChunk *buf, int size)
     e->mode = mode;
     e->uuid = D_00455BA8;
     e->buf = buf;
-    e->nchunk = size / 16;    /* 16 bytes, the size of an SjUniChunk (criSj.h:55) */
-    /* the default callback takes no arguments (000000.c:2085) */
+    e->nchunk = size / (int)sizeof(SjUniChunk);
+    /* the default callback (0x33A028) takes no arguments */
     e->err = (void (*)(void *, int))Forward340AE8_33A028;
     e->errObj = e;
     sjuni_Reset(e);

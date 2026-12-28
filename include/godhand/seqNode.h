@@ -161,8 +161,9 @@ extern SndVoiceOut D_0076A9C0[64];
 extern SeqLink D_0076C8C0[SEQ_NUM];
 extern SeqNode D_0076CF20[SEQ_NUM];
 
-/* Take a free voice node of the given kind with the selected allocator; 0 when none is free. */
-extern SeqNode *SdeVregOpen(int kind);
+/* Take a free voice node with the selected allocator: any, one in chNo's bank, or node chNo itself
+ * (D_003F2810). 0 when none is free. */
+extern SeqNode *SdeVregOpen(int chNo);
 /* Take a channel for the sound e, stopping another sound if it may; 0 when it can't. */
 extern SeqLink *SdeVmngOpenForIss(SndSeParam *e);
 extern void SdeVmngClose(SeqNode *n);

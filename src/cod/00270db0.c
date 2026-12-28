@@ -8,7 +8,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
-
 typedef struct Frame270 {
     float mtx[16];
     float inv[16];

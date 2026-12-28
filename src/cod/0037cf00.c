@@ -3,7 +3,8 @@
 
 /* Take a channel for the sound e, from its poly + 1 channels starting at chNo: a free one
  * (0x37CF3C), else the oldest of the lowest priority there, which is stopped (0x37D034). 0 when e's
- * priority is below that one, or equal to it without SNDSE_FLAG_TAKE_SAME. */
+ * priority is below that one, or equal to it without SNDSE_FLAG_TAKE_SAME, or when poly is negative
+ * and there is no channel to stop (0x37D028). */
 __attribute__((section(".text.SdeVmngOpenForIss")))
 SeqLink *SdeVmngOpenForIss(SndSeParam *e)
 {
@@ -21,7 +22,7 @@ SeqLink *SdeVmngOpenForIss(SndSeParam *e)
     prio = 0x7F;
     for (i = 0; i <= e->poly; i++) {
         ch = &D_0076C8C0[e->chNo + i];
-        if (ch->prio <= prio)
+        if (ch->prio <= prio)           /* 2 words differ with < (0x37CF94, 0x37CF9C) */
             prio = ch->prio;
     }
     if (e->prioNo < prio)

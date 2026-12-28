@@ -211,7 +211,7 @@ int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
 void penClothAtCkParallel(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
 
 /* The wind, for a cloth with pWindRate (0x104524) and without CLOTH_F_NO_WIND (0x104518).
- * ResetGlobalStateFields_107DE0 sets it to (0, 0, 0, 1) for room 0xFFFF (00107de0.c). */
+ * Its static initializer, ResetGlobalStateFields_107DE0, sets it to (0, 0, 0, 1) (00107de0.c). */
 extern cVec D_004615F0;
 
 /* Step the cloth once and turn self's parts to follow (00104010.cc). */

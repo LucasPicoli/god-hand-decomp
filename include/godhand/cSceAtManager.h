@@ -46,7 +46,8 @@ typedef struct cSceAtUnit {
     unsigned char spawnIdx;             /* 0x79 index into the spawn table */
     unsigned char spawnOn;              /* 0x7A 1 = unit is placed from the table */
     char unk7B;
-    unsigned char typeData[2];          /* 0x7C type 8: hit kinds for event bits 0x10 and 0x20 */
+    unsigned char typeData[2];          /* 0x7C type 8: hit kinds for event bits 0x10 (the
+                                         * player came in) and 0x20 (the player left) */
     char unk7E[0x9C - 0x7E];
 } cSceAtUnit;                           /* 0x9C (0x2C0D50) */
 
@@ -116,7 +117,8 @@ int cSceAtManager_SetDisableById(cSceAtManager *self, int id);
  * data (dataC, data44). self is unused. */
 void cSceAtManager_AtDataReset(cSceAtManager *self, cSceAtUnit *unit);
 
-/* Runs the handlers of the units the player is in (still asm). */
+/* Runs the type handler of each unit the player is in or has just left; a unit with hitKind bit 0x8
+ * sets the action button instead (still asm). */
 void func_002C1618(cSceAtManager *self);
 
 /* Clear type5Unit to type8Pos, then run func_002C1618; nothing

@@ -50,8 +50,8 @@ void SeEmitter_update(SeEmitter *self)
     }
 }
 
-/* Scale the object's velocity by its factor, except when the source is flagged and the object is
- * still on its first frame pair. */
+/* Scale the object's velocity by its factor. On the clock (scaleOn bit 0, unless the source has
+ * SCALESRC_F_FORCE) only on a new key, when frameA and frameB differ. */
 
 
 typedef struct ScaleSrc {

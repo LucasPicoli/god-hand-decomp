@@ -176,7 +176,7 @@ typedef struct EspAnim {
     char unk120[0x124 - 0x120];
     float vel[3];                       /* 0x124 */
     float unk130;                       /* ScaleObj_applyScale multiplies vel by it */
-    float accel[3];                     /* 0x134 added to vel (0x2FC134) */
+    float accel[3];                     /* 0x134 added to vel (0x2FC13C) */
     unsigned char scaleMode;            /* 0x140 ESP_SCALE_* */
     char unk141[3];
     espScale scale;                     /* 0x144 */
@@ -251,8 +251,8 @@ void func_002FD078(EspAnim *self);
 /* Set node up from self's record and a new seed (func_00300EF8). */
 void func_00300E30(espEmitter *self, EspAnim *node);
 /* Set node up, move it to a random point of a circle of radius rec->radius around its translation
- * and set its velocity along that direction and rec->dir[1], at rec->speed * rec->speedScale. An
- * emitter method (0x44FD2C). */
+ * and set its velocity along that direction and rec->dir[1], at rec->speed * rec->speedScale.
+ * Class espEmitter01's version of func_00300E30 (0x44FD2C, in its vtable D_0044FCF8). */
 void func_00304F80(espEmitter *self, EspAnim *node);
 /* Set the end frame to len frames after the current one: always for mode 1,
  * for mode 0 only when that lengthens the run. */

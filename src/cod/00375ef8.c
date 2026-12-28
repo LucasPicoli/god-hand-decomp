@@ -17,6 +17,7 @@ int GetSoundEntryStatus_375EF8(void *a0) {
     return r;
 }
 
+/* Clear the pending lump bits of the kind 4 nodes, and pass each one's mode to those nodes. */
 __attribute__((section(".text.ClearEventFlagsPending_375FA0")))
 void ClearEventFlagsPending_375FA0(void) {
     SndTiming *sys = &D_0076A790;

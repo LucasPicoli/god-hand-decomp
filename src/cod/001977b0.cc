@@ -15,7 +15,6 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 
-
 /* A helper, not self->base.partNum in the loop test: the plain read is
  * 295 words against retail's 283. */
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }

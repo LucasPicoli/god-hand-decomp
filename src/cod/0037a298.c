@@ -2,12 +2,7 @@
 
 #include "godhand/sndBank.h"
 
-/* sn-2.95.3-136 matched TU. */
-
 typedef struct D48 { char b[0x30]; } D48;
-
-
-
 
 
 typedef struct Obj {
@@ -23,6 +18,8 @@ typedef struct Obj {
     D48 d12C;               /* 0x12C */
 } Obj;
 
+/* Write the menu's working row back to its bank table (sel picks the table, idxA the bank, idxB the
+ * row), then store the flag byte f22[3] as that table's own. */
 __attribute__((section(".text.func_0037A298")))
 void func_0037A298(Obj *p)
 {

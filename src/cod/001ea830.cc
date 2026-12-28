@@ -14,7 +14,8 @@ extern "C" {
 
 /* D_007474A0.flags5E0 under its own symbol: retail stores it through %lo(D_00747A80). */
 extern unsigned int D_00747A80;
-/* The z phases 3 and 5 compare the dogs' z with (0x1EAB70, 0x1EAC7C). */
+/* The z phases 3 and 5 compare the dogs' z with (0x1EAB70, 0x1EAC7C); the marker shows above this
+ * minus 10 (0x1EAFA0). */
 extern float D_003BE198;
 
 /* Phase 0's three accesses through one pointer to the dog: retail strength-reduces them to one
@@ -49,7 +50,7 @@ static __inline__ void DogRaceDog_clearShown(DogRaceDog *d)
  * at 0x1EAAA4. */
 static __inline__ unsigned long DogRaceUi_idle(DogRaceUi *u)
 {
-    unsigned long f = (unsigned int)u->flags;   /* unsigned: retail loads it with lwu (0x1EAAA4) */
+    unsigned long f = (unsigned int)u->flags;
 
     return (f & DOGRACE_UI_F_INTRO) ^ 1;
 }
@@ -69,7 +70,7 @@ static __inline__ unsigned long DogRaceUi_idle(DogRaceUi *u)
  * 4: once the timer has run out, set it to 60 and go on.
  * 5: once the timer has run out and no dog's z is above D_003BE198, fade out and stop the three
  *    sounds, then go on.
- * 6: once the fade is done, set the race to step 2, phase 0.
+ * 6: once the fade is done, set the race to step 2, phase 0, and clear unk0C (0x1EADB0).
  * Then the position of the dog under the cursor (sel 0..4, 0x1EADB8) plus 0.6, 0.5 or 0.4 in y and
  * 0.2 in z, or the origin with nothing added for any other sel (0x1EADC0), goes to
  * ScreenMarker_moveToWorldPos when its z is above D_003BE198 - 10 (0x1EAFB4), and func_001EC540,
