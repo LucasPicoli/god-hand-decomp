@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Gp_draw_poly4(void *v, int b, int c, void *d, int e, int f);
-extern void cScrSpriteDraw_drawInit(void *p);
-extern char *D_003C2FB0;
 
+#include "godhand/cScrSpriteDraw.h"
 #include "godhand/vu0.h"
 
 typedef struct Vtx {
@@ -67,6 +66,8 @@ void func_00160D50(void *arg) {
     }
 
     cScrSpriteDraw_drawInit(D_003C2FB0);
-    *(int *)(D_003C2FB0 + 0x28) = 7;
-    *(int *)(D_003C2FB0 + 0x2C) = 1;
+    /* The cast makes this store go through an int pointer: retail loads D_003C2FB0 again for the
+     * next one (0x160E58). With a plain field store, 70 for 71 instructions. */
+    *(int *)&D_003C2FB0->colorNo = 7;
+    D_003C2FB0->fontNo = 1;
 }

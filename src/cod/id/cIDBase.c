@@ -2,6 +2,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 
 /* The stores go through a raw byte offset: through the struct fields the
@@ -108,7 +109,6 @@ extern void *D_003C2380;
 extern int D_005E7510;
 extern int D_007474A0;
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
-extern void cScrSpriteDraw_drawInit(void *p);
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);
 
@@ -129,7 +129,7 @@ void cIDBase_trans(cIDBaseObj *self)
 
     if (self->hide != 0) return;
     if (self->ent == 0) return;
-    cScrSpriteDraw_drawInit(draw);
+    cScrSpriteDraw_drawInit((cScrSpriteDraw *)draw); /* draw holds the 0x34-byte draw state */
     ((cIDBaseDraw *)draw)->unk30 = 0;
     if (self->packed != 0) {
         char *g = (char *)&D_007474A0;

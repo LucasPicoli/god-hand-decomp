@@ -14,6 +14,7 @@
 
 /* Bits of flags5E4 (D_00747A84, the system flags). */
 #define SYSFLAG_SOFT_EVENT4     0x00080000  /* a type-4 soft event is running (cScenario_startSoftEvent) */
+#define SYSFLAG_SUBSCR_ON       0x08000000  /* the sub screen is open (0x160194, 0x15FFD4) */
 #define SYSFLAG_EVENT_RUNNING   0x20000000  /* a cutscene is running (cEvent sets it) */
 #define SYSFLAG_SOFT_EVENT      0x40000000  /* set with SYSFLAG_SOFT_EVENT_BIT by a soft event or the ending */
 #define SYSFLAG_SOFT_EVENT_BIT  6           /* a soft event (any type but 5) or the ending holds the game; both set it with 0x40000000 */

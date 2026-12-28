@@ -1,8 +1,8 @@
 /* include/godhand/cScrSpriteDraw.h - the screen sprite draw state.
  *
- * cScrSpriteDraw is not a long-lived object. Callers keep one 0x34-byte
- * record on the stack, reset it with cScrSpriteDraw_drawInit (every scale
- * 1.0, colour table 6, font 5, no clip) and hand it to the draw methods as
+ * cScrSpriteDraw is a 0x34-byte record. Callers keep one on the stack, or
+ * use the shared one at D_003C2FB0, reset it with cScrSpriteDraw_drawInit
+ * (colour table 6, font 5, no clip) and hand it to the draw methods as
  * `this`. The methods read the record to move, scale and tint what they
  * draw, then queue one packet each.
  *
@@ -93,6 +93,16 @@ unsigned int fptoui(float f12);
 
 typedef char cScrSpriteDraw_size_check[(sizeof(cScrSpriteDraw) == 0x34) ? 1 : -1];
 
+/* The game's shared draw state, 0x5FEC20 in the ELF's data. Trans resets it (0x15FBBC), as does
+ * func_0013D288 before its quads (0x13D2D0), and func_00160D50 after its own, which then sets
+ * colorNo 7 and fontNo 1 (0x160E3C to 0x160E60). */
+extern cScrSpriteDraw *D_003C2FB0;
+
+/* Reset the draw state: no clip, colour table 6, font 5, every scale and shift 1.0. */
+void cScrSpriteDraw_drawInit(cScrSpriteDraw *self);
+/* drawPolyF__14cScrSpriteDrawffffUi: x, y, w, h, then color. */
+void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, float x, float y, float w, float h,
+                              unsigned int color);
 /* drawTex__14cScrSpriteDrawUiffffffffUi: tex, the eight floats, then color. */
 void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
                             float x, float y, float w, float h,
