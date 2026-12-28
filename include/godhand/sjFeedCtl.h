@@ -54,8 +54,9 @@ typedef char SjFeedCtl_chk_bsmod[((int)&((SjFeedCtl *)0)->bsmod == 0x38) ? 1 : -
 /* Read the AC-3 frame header at hdr into feed's syncOrder, sampleRate, bitRate and step. 0, or -1
  * after an error message when the sync word, the sample-rate code or the frame-size code is bad. */
 extern int func_003BA3D8(SjFeedCtl *feed, unsigned char *hdr);
-/* Read the byte after the header func_003BA3D8 reads: its low three bits go to feed's bsmod. hdr is
- * the frame plus 4. 0, or -1 after an error message when its top five bits are 9 or more. */
+/* Read byte 5 of the frame, or byte 4 when its sync word is 77 0B: the low three bits go to feed's
+ * bsmod. hdr is the frame plus 4. 0, or -1 after an error message when the top five bits, the
+ * stream's version, are 9 or more. */
 extern int func_003BA4F8(SjFeedCtl *feed, unsigned char *hdr);
 /* Copy step bytes of the in joint into src after its IEC header; 0, or -1 when the joint is short. */
 extern int func_003BA5A0(SjFeedCtl *feed);

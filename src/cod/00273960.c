@@ -13,7 +13,7 @@
 #define CHKLINE_MASK    7       /* ChkLine's fifth argument */
 
 /* Tests up to three lines in the player's facing: straight ahead, then toward +x, then toward -x,
- * each from half height over the player to reach + 0.5 along z (the last two also that far in x).
+ * each 0.5 above the player's position, to reach + 0.5 along z (the last two also that far in x).
  * On the first line ChkLine finds clear it sets CEM00_FLAG2_RAY_GOTO, zeroes unk16E0, sends self
  * toward that line's end and returns 1; returns 0 when all three hit. */
 __attribute__((section(".text.func_00273960")))

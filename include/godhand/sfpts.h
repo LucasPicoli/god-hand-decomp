@@ -1,8 +1,8 @@
 /* include/godhand/sfpts.h - the Sofdec time stamp queues (the sfpts_ and SFPTS_ functions).
  *
- * A handle keeps one queue in each track, at 0x1348 + track * 0x74 (0x359424-0x35942C). The queue
- * is a ring of 16-byte items in a buffer the caller supplies (sfpts_SetupPtsQue). The record names
- * are ours.
+ * A handle keeps one queue in each track, at 0x1348 + track * 0x74 (0x359424-0x35942C), which is
+ * SfdBufCh.ptsQue in Sfd.h. The queue is a ring of 16-byte items in a buffer the caller supplies
+ * (sfpts_SetupPtsQue). The record names are ours.
  */
 #ifndef GODHAND_SFPTS_H
 #define GODHAND_SFPTS_H

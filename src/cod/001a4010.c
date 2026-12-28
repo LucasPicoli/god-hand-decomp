@@ -37,6 +37,7 @@ void func_001A4010(cOmHitVolume *self)
     CVEC_ZERO(hit);
     take = self->damageTake;
     if (take != 0) {
+        /* through pos, as retail does (0x1A4044): a direct copy is 128 for 129 instructions */
         CVEC_COPY(pos, &take->unk20);
         cVec_copy3(&hit, &pos);
     }

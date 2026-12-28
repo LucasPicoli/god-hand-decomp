@@ -2,7 +2,8 @@
  * four entries.
  *
  * The class name is retail's: the vtable D_0041DC80 holds func_0013C220,
- * which builds it, and cCockAlert_refillEntries, which restarts it; its
+ * which builds it, cCockAlert_refillEntries, which restarts it, and
+ * func_0013C318, which shows or hides its entries and advances it; its
  * type-info function (func_0013C558) registers "10cCockAlert" with base
  * "9cCockBase". The constructor stores the vtable pointer at 0x80
  * (0x1418EC). The method and field names are ours. The record is known up

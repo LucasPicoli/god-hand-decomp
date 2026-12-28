@@ -76,7 +76,7 @@ PktQw *func_00154E98(MdlObj *self, PktQw *q, int idx, int buf);
 PktQw *func_00155800(MdlObj *self, PktQw *q, int idx, int buf);
 
 /* Record idx's packet in packet buffer buf, built at q around func_00154E98's body; returns the
- * qword after it. */
+ * qword after it. q[3] is left for the tag the caller writes. */
 PktQw *func_00154DA0(MdlObj *self, PktQw *q, int idx, int buf);
 
 #endif

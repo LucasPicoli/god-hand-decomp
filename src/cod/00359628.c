@@ -25,7 +25,7 @@ int sfpts_SearchPtsQue(SfptsQue *que, unsigned int pos, unsigned int base, unsig
         }
 
         /* retail's two ways to the next index; "++h; if (h >= cap) h -= cap;" is 48 for 50 */
-        h = (h + 1 >= cap) ? h - cap + 1 : h + 1;
+        h = (h + 1 >= cap) ? h + 1 - cap : h + 1;
     }
     return -1;
 }

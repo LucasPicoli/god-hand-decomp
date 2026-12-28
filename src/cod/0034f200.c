@@ -2,19 +2,11 @@
 
 #include "godhand/sftim.h"
 
-typedef struct SfdPtsReq {
-    long pts;                   /* 0x00 */
-    char *ptr;                  /* 0x08 */
-    int len;                    /* 0x0C */
-} SfdPtsReq;
-
 typedef struct SfdUsrPts {
     long pts;                   /* 0x00 */
     int len;                    /* 0x08 */
 } SfdUsrPts;
 
-extern int SFPTS_IsPtsQueFull(SftimHn *hn, int ch);
-extern int SFPTS_WritePtsQue(SftimHn *hn, int ch, SfdPtsReq *req, void *out);
 extern int MEM_Copy(void *dst, const void *src, int n);
 extern int (*D_003EE2FC)(SfdUsrCb *cb, SfdUsrPts *pts);
 
@@ -22,9 +14,9 @@ __attribute__((section(".text.sfmps_CopyDstBuft")))
 int sfmps_CopyDstBuft(SftimHn *hn, int ch, char *src, int len, long pts)
 {
     SfdRbSpan span;
-    SfdPtsReq req;
+    SfptsItem req;
     SfdUsrPts usr;
-    char out[0x10];
+    int full;
     char *ptr0, *ptr1;
     int len0, tag;
     int r;
@@ -46,9 +38,9 @@ int sfmps_CopyDstBuft(SftimHn *hn, int ch, char *src, int len, long pts)
                 return 0;
             }
             req.pts = pts;
-            req.ptr = ptr0;
+            req.addr = (unsigned int)ptr0;   /* the item holds the address as a number */
             req.len = len;
-            r = SFPTS_WritePtsQue(hn, 1, &req, out);
+            r = SFPTS_WritePtsQue(hn, 1, &req, &full);
             if (r != 0) {
                 return r;
             }

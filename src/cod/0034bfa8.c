@@ -90,7 +90,15 @@ __attribute__((section(".text.sfply_SearchFreeHn")))
 int sfply_SearchFreeHn(void){int i;for(i=0;i<8;i++){if(D_003EE2C4[i]==0)return i;}return -1;}
 
 __attribute__((section(".text.SFPTS_IsPtsQueFull")))
-int SFPTS_IsPtsQueFull(int a0,int a1){int p=a0+a1*0x74+0x1348;if(*(int*)p==0)return 0;return *(int*)(p+8)>=*(int*)(p+4);}
+int SFPTS_IsPtsQueFull(SftimHn *hn, int ch)
+{
+    SfptsQue *que = &hn->track[ch].buf.ptsQue;
+
+    if (que->buf == 0) {
+        return 0;
+    }
+    return que->count >= que->cap;
+}
 
 __attribute__((section(".text.SFX_GetTagInf")))
 void SFX_GetTagInf(char *base, int *o1, int *o2) {

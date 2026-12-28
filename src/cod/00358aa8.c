@@ -18,11 +18,6 @@ typedef struct SfdWritePtr {
     int f1C;
 } SfdWritePtr;
 
-typedef struct SfdVptsInfo {
-    void *ptr;
-    int cnt;
-} SfdVptsInfo;
-
 typedef struct SfdSeekObj {
     char unk000[0xDC4];
     int fileSize;                           /* 0xDC4 */
@@ -56,8 +51,8 @@ typedef struct SfdHnReset {
     char unk101C[0x12E0 - 0x101C];
     SfdUsrCb usrCb;                         /* 0x12E0 */
     char unk12EC[0x13BC - 0x12EC];
-    SfdVptsInfo vptsInfo;                   /* 0x13BC */
-    char unk13C4[0x36B0 - 0x13C4];
+    SfptsQue ptsQue;                        /* 0x13BC track 1's */
+    char unk13D0[0x36B0 - 0x13D0];
     SfdSeekObj *seekObj;                    /* 0x36B0 */
 } SfdHnReset;
 
@@ -155,10 +150,10 @@ int sfply_ResetHn(SfdHnReset *hn)
     }
 
     {
-        /* vi is bound before both reads; reading hn->vptsInfo directly makes 61 instructions differ. */
-        SfdVptsInfo *vi = &hn->vptsInfo;
-        vptsLen = vi->cnt * 16;
-        vpts = vi->ptr;
+        /* vi is bound before both reads; with hn->ptsQue in place, 61 instructions differ. */
+        SfptsQue *vi = &hn->ptsQue;
+        vptsLen = vi->cap * 16;
+        vpts = vi->buf;
     }
     condSize = SFMPV_SaveCond(hn, condBuf, sizeof(condBuf));
 

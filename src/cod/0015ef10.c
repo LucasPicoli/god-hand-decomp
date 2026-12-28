@@ -14,9 +14,11 @@ static __inline__ int projectPoint(const cVec *pos)
     cVec v;
     int out;
 
+    /* v's constructor: retail stores the zero (0x15EF9C) that sceVu0ApplyMatrix overwrites.
+     * out is set first: after it, 5 words differ. */
     out = 0;
     cVec_zero(&v);
-    /* (void *) drops const: sceVu0ApplyMatrix takes void * (sceVu0.h:16). */
+    /* (void *) drops const: sceVu0ApplyMatrix takes void * (sceVu0.h). */
     sceVu0ApplyMatrix(&v, D_005CAFF0->mtx[0], (void *)pos);
     if (v.w < 0.1f)
         out = LINE_PT_OUT;

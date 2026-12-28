@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvDec.h"
 
-/* When the decoder slot of hn is busy, copies its picture attribute block back into hn and decodes
- * the attributes again from the slot's work area with *mpv. *done is 1 when that succeeds, else 0.
- * Returns 0, also without a slot or while it isn't busy, or SFLIB_SetErr's code when the decode
- * fails. */
+/* When the decoder slot of hn is busy, copies its start time record back into hn (0xD6C) and
+ * decodes the picture attributes again from the stream bytes in the slot's work area with *mpv.
+ * *done is 1 when that succeeds, else 0. Returns 0, also without a slot or while it isn't busy, or
+ * SFLIB_SetErr's code when the decode fails. */
 __attribute__((section(".text.sfmpv_ReprocessShc")))
 int sfmpv_ReprocessShc(MpvHn *hn, MpvHandle **mpv, int *done)
 {
@@ -22,6 +22,7 @@ int sfmpv_ReprocessShc(MpvHn *hn, MpvHandle **mpv, int *done)
     /* One struct copy: retail moves the block with ldl/ldr and sdl/sdr. */
     hn->sub.blk = dec->blk;
     src.work = &dec->work;
+    /* The size through src.work: with dec->work.size, 20 words differ (of 62). */
     src.size = src.work->size;
     if (MPV_DecodePicAtr(*mpv, &src, &used) != 0)
         return SFLIB_SetErr(hn, MPV_ERR_PICATR);

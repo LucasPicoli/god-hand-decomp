@@ -77,7 +77,7 @@ void cCockMess_refillEntries(cCockMess *self) {
 }
 
 /* Restart the animation and refill the 4 entry pointers at 0x98 from
- * cIDBase_getIDWork, then clear the selection word at 0x94. */
+ * cIDBase_getIDWork, then clear the COCKALERT_SHOW bits at 0x94. */
 __attribute__((section(".text.cCockAlert_refillEntries")))
 void cCockAlert_refillEntries(cCockAlert *self) {
     unsigned short i = 0;

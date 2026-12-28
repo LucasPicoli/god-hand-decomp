@@ -341,7 +341,7 @@ typedef struct cEm00 {
     char unk164C[0x4];
     unsigned char unk1650;                  /* 0x1650 set to 4 when a knockdown ends in a stand-up */
     char unk1651[0xF];
-    cVec unk1660;                           /* 0x1660 the constructor zeroes it (0x201FD8) */
+    cVec keepPos;                           /* 0x1660 cEmWrap_SetKeepPos's point; *pos at first */
     char unk1670[0x10];
     cVec aimPos;                            /* 0x1680 the point the player aims at on this enemy */
     cVec wallPoint;                         /* 0x1690 the wall point the dodge checks against */
@@ -349,7 +349,8 @@ typedef struct cEm00 {
     cVec unk16B0;                           /* 0x16B0 the point the turn aims at when hitKind is 12 */
     float slideTime;                        /* 0x16C0 countdown of the knock-back slide, zeroed when it ends */
     int hitKind;                            /* 0x16C4 which hit this reaction answers, 0 to 16 */
-    char unk16C8[0x8];
+    float keepLength;                       /* 0x16C8 cEmWrap_SetKeepLength's; 30.0 at first */
+    char unk16CC[0x4];
     int emFlags;                            /* 0x16D0 */
     unsigned int emFlags2;                  /* 0x16D4 CEM00_FLAG2_* */
     unsigned int unk16D8;                   /* 0x16D8 */
@@ -559,7 +560,8 @@ typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
 typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
 typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
 typedef char cEm00_chk_clothPen[((int)&((cEm00 *)0)->clothPen == 0x1860) ? 1 : -1];
-typedef char cEm00_chk_unk1660[((int)&((cEm00 *)0)->unk1660 == 0x1660) ? 1 : -1];
+typedef char cEm00_chk_keepPos[((int)&((cEm00 *)0)->keepPos == 0x1660) ? 1 : -1];
+typedef char cEm00_chk_keepLength[((int)&((cEm00 *)0)->keepLength == 0x16C8) ? 1 : -1];
 typedef char cEm00_chk_unk1864[((int)&((cEm00 *)0)->unk1864 == 0x1864) ? 1 : -1];
 
 /* Nonzero holds back the enemies' catch moves. */

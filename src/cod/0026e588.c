@@ -28,10 +28,10 @@ int func_0026E588(void *a0) {
     if (*(float *)((char *)s0 + 0x618) < 16.0f) return 0;
     if (*(int *)((char *)s0 + 0x16EC) > 0) return 0;
     {
-        cVec *vec = &s0->unk1660;
+        cVec *vec = &s0->keepPos;
         cGameObj *r = Getplayer();
         float mag = capVu0MagnitudeSqXZ(&vec->x, &r->pos->x);
-        float sq = *(float *)((char *)s0 + 0x16C8);
+        float sq = s0->keepLength;
         if (mag < sq * sq) return 0;
         *(int *)((char *)s0 + 0x16D0) &= 0xFFFFFFFD;
         cEm00_setGoto(s0, vec, 6, 0, 450.0f);

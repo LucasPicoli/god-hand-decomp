@@ -41,7 +41,7 @@ void cSndSeVoice_Update(cSndSeVoice *voice)
         goto reset;
     }
     if (voice->delay > 0) {
-        if (D_00747A84 & 0x8000000) {
+        if (D_00747A84 & SYSFLAG_SUBSCR_ON) {
             return;
         }
         if (voice->flags & 0x10) {

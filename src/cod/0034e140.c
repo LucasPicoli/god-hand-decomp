@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-#include "godhand/sfpts.h"
+#include "godhand/sftim.h"
 
 extern void *getElemInfPtr();
 extern int isEnableVidFtr();
@@ -67,29 +67,29 @@ void m2v_RequestStop(void *a0)
 }
 
 __attribute__((section(".text.SFPTS_ReadPtsQue")))
-int SFPTS_ReadPtsQue(char *p0, int index, unsigned int p2, long long *p3) {
-    char *tracks;
-    char *track;
+int SFPTS_ReadPtsQue(SftimHn *hn, int ch, unsigned int pos, SfptsItem *out)
+{
+    SfdTrack *tracks = hn->track;       /* a local: hn->track[ch] in place, 28 for 29 */
+    SfdTrack *track = tracks + ch;
     SfptsQue *que;
-    int *fb;
-    int size, base;
-    unsigned int pos;
-    tracks = p0 + 0x1310;
-    track = tracks + index * 0x74;
-    *p3 = -1;
-    que = (SfptsQue *)(track + 0x38);   /* (SfptsQue *): the track's queue */
-    fb = (int *)(track + 0x10);
-    base = fb[2];
-    size = fb[3];
+    SfdBufCh *buf;
+    unsigned int base;
+    int size;
+    unsigned int at;
+
+    out->pts = -1;
+    que = &track->buf.ptsQue;
+    buf = &track->buf;
+    base = buf->ringBase;
+    size = buf->ringSize;
     if (que->buf == 0) {
         return 0;
     }
-    pos = p2 - size;
-    if (p2 < (unsigned int)(base + size)) {   /* (unsigned int): sltu, 0x359570 */
-        pos = p2;
+    at = pos - size;
+    if (pos < base + size) {
+        at = pos;
     }
-    /* (SfptsItem *): p3 is the pts that heads the caller's item */
-    sfpts_ReadPtsQueSub(que, pos, (SfptsItem *)p3, base, size);
+    sfpts_ReadPtsQueSub(que, at, out, base, size);
     return 0;
 }
 

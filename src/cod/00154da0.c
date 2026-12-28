@@ -2,7 +2,8 @@
 #include "godhand/mdlPkt.h"
 
 /* Build record idx's packet at q and note it for buffer buf: the VIF set-up of the record's TEX0,
- * then a call into the vertex body from func_00154E98, whose end tag becomes a return tag. */
+ * then a call into the vertex body from func_00154E98, whose end tag becomes a return tag. The body
+ * returns to q[3], left unwritten here: func_00154A90 writes that tag (0x154CFC, 0x154D44). */
 __attribute__((section(".text.func_00154DA0")))
 PktQw *func_00154DA0(MdlObj *self, PktQw *q, int idx, int buf)
 {
@@ -18,7 +19,8 @@ PktQw *func_00154DA0(MdlObj *self, PktQw *q, int idx, int buf)
     q[1].s.w8 = 0xE;                    /* REGS: A+D */
     q[1].s.wC = 0;
     r.base = self->pack;
-    /* (int), (MdlRec *): the record is at its offset from the pack's start */
+    /* the record is at its offset from the pack's start; the sum is on (int), because with pointer
+     * addition 11 words differ */
     r.rec = (MdlRec *)(r.base->ofs[idx] + (int)r.base);
     q[2].ad.data = D_00747BB8[self->texBank + r.rec->texNo].q[0];
     q[2].ad.addr = 6;                   /* TEX0_1 */

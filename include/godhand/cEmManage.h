@@ -133,7 +133,7 @@ typedef struct cEmManage {
     unsigned char unk5A4;           /* 0x5A4 bits */
     unsigned char unk5A5;           /* 0x5A5 bits */
     char unk5A6[6];
-    cOmbb *unk5AC[2];               /* 0x5AC the room's bombs, filled by func_00294898 */
+    cOmbb *unk5AC[COMBB_ROOM_NUM];  /* 0x5AC the room's bombs, filled by func_00294898 */
     char unk5B4;
     unsigned char unk5B5;           /* 0x5B5 */
 } cEmManage;

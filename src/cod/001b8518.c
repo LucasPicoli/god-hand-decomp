@@ -6,15 +6,6 @@
 
 extern void KillEffect(void *a0, int a1, int a2);
 
-/* SN ProDG ee-gcc 2.95.3 matched TU. */
-
-
-
-
-
-
-
-
 __attribute__((section(".text.cOmbb__clearFire")))
 void cOmbb__clearFire(cOmbb *self) {
     int se;
@@ -26,8 +17,8 @@ void cOmbb__clearFire(cOmbb *self) {
         cSnd_SeStop(&D_005FEE00, se);
     }
     self->hissSe = 0;
-    /* (struct cObj *): the same upcast, for the sound's source. */
-    cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x16, (struct cObj *)self, 0, 0, 0, 0);
+    /* (cObj *): the same upcast, for the sound's source. */
+    cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x16, (cObj *)self, 0, 0, 0, 0);
     switch (cCoreSave_getGameLevel(&D_00569B70) - 1) {
     case 0:
     default: self->countdown = 450.0f; break;

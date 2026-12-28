@@ -13,9 +13,10 @@ static __inline__ void cOm15_setMode(cOm15 *self, int mode)
 }
 
 /* Mode 0 of cOm15, called by cOmBase_tickModeTableC through D_00424308: copy the hit's direction to
- * knock, then go to COM15_MODE_VANISH or COM15_MODE_WAIT as the hit's flag bits say. With both
- * COM15_TAKE_BIT_REACT and COM15_TAKE_BIT_CHANCE set the random pick wins. Nothing without a
- * take. */
+ * knock, then go to COM15_MODE_VANISH or COM15_MODE_WAIT as the hit's flag bits say. The way to
+ * COM15_MODE_VANISH also sets COMBASE_F0_ACTIVE. With both COM15_TAKE_BIT_REACT and
+ * COM15_TAKE_BIT_CHANCE set the random pick decides the mode, and COMBASE_F0_ACTIVE stays set if
+ * the first test set it. Nothing without a take. */
 __attribute__((section(".text.func_00192588")))
 void func_00192588(cOm15 *self)
 {

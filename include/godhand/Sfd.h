@@ -7,6 +7,8 @@
 #ifndef GODHAND_SFD_H
 #define GODHAND_SFD_H
 
+#include "godhand/sfpts.h"
+
 #define SFD_ERR_TRACK_NOT_READY  0xFF000401  /* error raised for a track that is not set up */
 #define SFD_TRIF_IDLE_CALL       0xB         /* track-interface call made on a track that is not set up */
 
@@ -15,9 +17,11 @@
 typedef struct SfdBufCh {
     int unk00;                          /* 0x00 */
     void *obj;                          /* 0x04 the track's object */
-    char unk08[0x24 - 0x08];
+    unsigned int ringBase;              /* 0x08 the ring buffer (0x359564) */
+    int ringSize;                       /* 0x0C its bytes (0x359558) */
+    char unk10[0x24 - 0x10];
     int rtotSj;                         /* 0x24 bytes read, or negative when not counted */
-    char unk28[0x3C - 0x28];
+    SfptsQue ptsQue;                    /* 0x28 time stamps of the data in the buffer */
 } SfdBufCh;
 typedef char SfdBufCh_size_check[(sizeof(SfdBufCh) == 0x3C) ? 1 : -1];
 

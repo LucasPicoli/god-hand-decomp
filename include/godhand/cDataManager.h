@@ -52,8 +52,9 @@ extern void func_001FF110(cDataSlot *slot);              /* step the slot's stat
 extern int func_001FF6E0(cDataSlot *slot, int kind);     /* 1 when refKind lists kind */
 /* Empty every refKind entry equal to kind; 1 when one was and the other three were empty. */
 extern int func_001FF710(cDataSlot *slot, int kind);
-/* 1 when the slot is still in use or its sound entries were released; 0 when it is pinned
- * (useCount < 0), flagged to stay (flag bit 1), or the release fails. */
+/* 1 when the slot is still in use, or when its sound entries were released, its data freed and its
+ * state set to SLOT_STATE_IDLE; 0 when it is pinned (useCount < 0), flagged to stay (flag bit 1),
+ * or the release fails. */
 extern int cDataManager_retireSlot(cDataSlot *slot);
 
 extern int func_001FEE00(cDataManager *self, int kind);  /* slot index of kind, or -1 */
@@ -65,7 +66,8 @@ extern void *cDataManager_useDataAddress(cDataManager *self, int kind); /* load 
 extern void *cDataManager_loadWait(cDataManager *self, int kind, void *buf, int keep); /* load address of kind, loaded first if needed */
 
 /* Step every slot; one that is then idle and lists CDATA_REF_FFFE has that entry emptied and its
- * kind taken out of the lists of the slots that hold data. */
+ * kind taken out of the lists of the slots that hold data. A slot whose last entry that was has
+ * its use count cleared and is reset. */
 extern void func_001FE748(cDataManager *self);
 
 extern cDataManager D_005864E0;

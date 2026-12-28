@@ -340,6 +340,12 @@ extern int SFLIB_SetErr(SftimHn *hn, int code);
 extern int SFHDS_GetMuxVerNum(void *hn);
 extern void SFSET_SetCond(void *hn, int idx, int val);      /* SFSET_SetCond */
 
+/* Track ch's time stamp queue (SfdBufCh.ptsQue). */
+extern int SFPTS_IsPtsQueFull(SftimHn *hn, int ch);
+/* Append *item unless its pts is negative or the queue isn't set up; *full as in
+ * sfpts_WritePtsQueSub. An error code when the queue was full, else 0. */
+extern int SFPTS_WritePtsQue(SftimHn *hn, int ch, const SfptsItem *item, int *full);
+
 /* Picture header decode. */
 extern int sfmpv_ChkMpvErr(SftimHn *hn, int st, int n, int code);
 extern void sfmpv_ReadPtsQue(SftimHn *hn, MpvPicAtr *pic, Sint8 *psc, long *pts, long *time, int update);

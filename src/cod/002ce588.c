@@ -34,7 +34,7 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
             return 0;
         }
     }
-    if ((v->stateFlags & 1) && !(D_00747A84 & 0x8000000)) {
+    if ((v->stateFlags & 1) && !(D_00747A84 & SYSFLAG_SUBSCR_ON)) {
         if (cSndSeVoice_ckHitSet(sndSys(), v->pos) == 1) {
             e->unk0C |= 1;
             if (e->unk28 != 0xFFFF) {
@@ -53,7 +53,7 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
             return 0;
         }
     }
-    if ((D_00747A84 & 0x8000000) && v->obj != 0) {
+    if ((D_00747A84 & SYSFLAG_SUBSCR_ON) && v->obj != 0) {
         e->volL = (e->volL * sndSys()->f68);
         e->volR = (e->volR * sndSys()->f68);
         if (e->volL > 0x80) {

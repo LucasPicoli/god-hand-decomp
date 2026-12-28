@@ -71,7 +71,7 @@ void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char 
     GAMEWORK_AT(flags5D8) |= 0x08000000;
     GAMEWORK_AT(flags5D8) |= 0x40000;
     GAMEWORK_AT(flags5E0) |= 0x02000000;
-    GAMEWORK_AT(flags5E4) |= 0x08000000;
+    GAMEWORK_AT(flags5E4) |= SYSFLAG_SUBSCR_ON;
     self->stack[self->depth] = kind;
     self->depth++;
 }
