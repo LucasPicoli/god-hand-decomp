@@ -830,45 +830,32 @@ def _insert_ee_fp_hazard_nops_file(s_path: Path, rules=None) -> None:
     s_path.write_text(_insert_ee_fp_hazard_nops(s_path.read_text(), rules))
 
 
-# --- Opt-in R5900 call-loop errata-pad INSERTER (--call-loop-pad) ------------
-# Twin of the helper in sn-cc-wrap.py; the two must agree byte-for-byte (a
-# parity test in .private/tests/test_call_loop_pad.py enforces it).
+# --- Opt-in R5900 short-loop errata-pad INSERTER (--call-loop-pad) -----------
+# Twin of the helper in sn-cc-wrap.py; the two must agree byte-for-byte
+# (tests/test_call_loop_pad.py checks it).
 #
-# ee-as pads a single-block backward-conditional loop until it holds at least
+# ee-as pads a backward-conditional loop until it holds at least
 # _SHORT_LOOP_MIN_PRE instructions before the branch (the R5900 short-loop
 # errata; patches/ee-as/02 pins the minimum to retail's 4).  But it SKIPS that
-# pad whenever the loop body contains a call -- proven with .set noreorder
-# probes: a call-free body pads, a body holding a %hi relocation pads, a body
-# holding jal or jalr does not, and a body holding the epilogue `j $31` does
-# not either (cCoreSave_ckGodReel).  Retail's assembler padded them in game code,
+# pad whenever the loop body contains a call or any other branch -- proven with
+# .set noreorder probes: a call-free body pads, a body holding a %hi relocation
+# pads, a body holding jal or jalr does not, a body holding the epilogue `j $31`
+# does not either (cCoreSave_ckGodReel), nor does one holding any other branch
+# (func_002BAE98's loop, 0x2BAEDC).  Retail's assembler padded them in game code,
 # so those functions are unmatchable no matter what C we write.
 #
 # This pass inserts the missing pad for a TU that opted in.  ee-as still sees
-# the call and still declines to pad, so there is no double-pad: it merely fixes
-# up the branch displacement around our nops.  Verified end-to-end against real
-# ee-as output (see the spec).
+# the call or branch and still declines to pad, so there is no double-pad: it
+# merely fixes up the branch displacement around our nops.  A loop that holds
+# another loop is left alone: the inner one gets its own pad, from ee-as or from
+# this pass, and that makes the outer one long enough.  Verified end-to-end
+# against real ee-as output (see the spec).
 _SHORT_LOOP_MIN_PRE = 4
-
-_CALL_MNEMONICS = frozenset({"jal", "jalr"})
-
-# The epilogue jump (`j $31` / `jr $31`, numeric or ABI name) plus its delay
-# slot is the other control transfer ee-as declines to short-loop-pad over,
-# like a call.  Proven on cCoreSave_ckGodReel (sn-2.95.3-136): ee-as emits no
-# pad for that body, and 2 hand-inserted nops survive assembly with no
-# double-pad.  Retail's assembler DID pad it (the `jr / x / nop / nop / beq`
-# guard-chain shape, 7 functions), so the planner counts one as `has_call` --
-# but only inside a `.set noreorder` region, where cc1 emits the delay slot
-# explicitly.  A bare reorder-region `j $31` gains an ee-as-inserted slot nop
-# the planner cannot count, so that shape stays multi-block: decline rather
-# than mis-pad by one word.
-_RA_OPERANDS = frozenset({"$31", "$ra"})
 
 # Conditional branches only.  An unconditional `b` backward is not the
 # single-block conditional loop the errata concerns.  The branch-and-link forms
-# (bltzal/bgezal) are deliberately absent from BOTH this set and
-# _CALL_MNEMONICS: a body containing one falls through to _is_branch_or_jump and
-# the loop is rejected as multi-block.  That is conservative (we decline to pad
-# rather than risk mis-padding), and cc1 never emits them.
+# (bltzal/bgezal) are deliberately absent: in a body, one is treated like any
+# other branch.  cc1 never emits them.
 _COND_BRANCHES = frozenset({
     "beq", "bne", "beqz", "bnez", "bgez", "bgtz", "blez", "bltz",
     "beql", "bnel", "beqzl", "bnezl", "bgezl", "bgtzl", "blezl", "bltzl",
@@ -921,21 +908,17 @@ def _insn_words(stripped: str, macro_on: bool) -> int:
     return 1
 
 
-def _is_jump_to_ra(stripped: str) -> bool:
-    """True for an epilogue jump: ``j $31`` / ``jr $31``, numeric or ABI name."""
-    parts = stripped.split(None, 1)
-    return (len(parts) == 2 and parts[0] in ("j", "jr")
-            and parts[1].strip() in _RA_OPERANDS)
-
-
 def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
     """Map {index of a branch line -> how many nops to insert before it}.
 
     A loop qualifies when its body (target label .. branch, exclusive) contains
-    a call (jal/jalr, or an epilogue `j $31` + its explicit delay slot, which
-    ee-as declines to pad over the same way), contains no other control
-    transfer (multi-block loops are out of scope), and assembles to fewer than
-    _SHORT_LOOP_MIN_PRE words.
+    a call or a branch that ee-as declines to pad over (jal/jalr, an epilogue
+    `j $31`, or any branch, each with its explicit delay slot) and assembles to
+    fewer than _SHORT_LOOP_MIN_PRE words.  A branch without an explicit slot
+    counts only as the loop's first instruction, where its slot is always a nop;
+    anywhere else ee-as may fill it, so the size isn't known and the loop is left.
+    So is a loop whose body holds another loop: once the inner one has its pad,
+    from ee-as or from this pass, the outer one is long enough.
     """
     labels: dict[str, int] = {}
     macro_at: list[bool] = []
@@ -974,17 +957,34 @@ def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
             continue  # forward branch, or a target we cannot see
 
         words = 0
-        has_call = False
+        tail: list[str] = []  # since the last label or `.set noreorder` block
+        fenced = False  # the instruction before the tail is in such a block
+        has_branch = False  # a call counts too
         multi_block = False
         for j in range(start + 1, i):
             body = _strip_comment(lines[j])
             if not _is_asm_instr(body):
+                if body.endswith(":") and tail:
+                    tail = []
+                    fenced = False
                 continue
             mnem = body.split(None, 1)[0]
-            if mnem in _CALL_MNEMONICS:
-                has_call = True
-            elif _is_jump_to_ra(body) and not reorder_at[j]:
-                has_call = True
+            if _is_branch_or_jump(body) and start <= labels.get(
+                    body.split(",")[-1].split()[-1], -1) < j:
+                multi_block = True  # the body holds another loop
+                break
+            if reorder_at[j]:
+                tail.append(mnem)
+            else:
+                tail = []
+                fenced = True
+            if _is_branch_or_jump(body) and not reorder_at[j]:
+                has_branch = True
+            elif _is_branch_or_jump(body) and words == 0:
+                # First in the loop: nothing before it to move into
+                # its slot, so ee-as fills the slot with a nop.
+                has_branch = True
+                words += 1
             elif _is_branch_or_jump(body):
                 multi_block = True
                 break
@@ -999,24 +999,31 @@ def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
         # real words before the branch. The matched noreorder loops (cc1 emits
         # their delay slot explicitly, so nothing is stolen) keep min_pre = 4 and
         # are unaffected — proven by the retail-ELF byte-identity gate.
-        min_pre = _SHORT_LOOP_MIN_PRE + (1 if reorder_at[i] else 0)
-        if multi_block or not has_call or words >= min_pre:
+        #
+        # ee-as moves nothing across a label or out of a `.set noreorder` block,
+        # and leaves a single nop that follows such a block where it is
+        # (probed), so no extra nop there.  Any other pad is moved, and the next
+        # sweep of _insert_call_loop_pads adds the extra.
+        # It moves nothing at all into the slot of a `bc1*` or a branch-likely.
+        steals = (reorder_at[i] and bool(tail)
+                  and not (fenced and tail == ["nop"])
+                  and not parts[0].startswith("bc1") and parts[0][-1] != "l")
+        min_pre = _SHORT_LOOP_MIN_PRE + (1 if steals else 0)
+        if multi_block or not has_branch or words >= min_pre:
             continue
         plan[i] = min_pre - words
     return plan
 
 
 def _insert_call_loop_pads(text: str) -> str:
-    """Insert the R5900 short-loop pad ee-as omits for call-bearing loops.
+    """Insert the R5900 short-loop pad ee-as omits for loops that hold a branch
+    or a call.
 
     Idempotent: the nops this adds are themselves counted on a second pass, so
     an already-padded loop is at the minimum and gets nothing more.
 
-    The fixed-point loop is defensive.  Under the current predicate an
-    enclosing loop necessarily contains the inner loop's branch, so it is
-    multi-block and skipped -- inner padding can never change a loop we would
-    pad, and this converges in one sweep.  Keep the loop so the invariant
-    survives a future widening of the multi-block rule.
+    Sweeps until nothing changes: the first sweep's pads can leave a loop one
+    short (see `steals` in _plan_call_loop_pads).
     """
     lines = text.split("\n")
     for _ in range(16):
@@ -1491,9 +1498,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         "--call-loop-pad", dest="call_loop_pad", action="store_true",
         help=(
             "Insert the R5900 short-loop errata pad ee-as omits for backward "
-            "loops whose body contains a call (jal/jalr): pad to 4 instructions "
-            "before the branch. Retail's assembler emitted these; ee-as does "
-            "not, which makes ~61 functions unmatchable regardless of the C. "
+            "loops whose body contains a call (jal/jalr) or any other branch "
+            "(b, a conditional exit, an epilogue j $31): pad to 4 instructions "
+            "before the branch, and leave a loop that holds another loop alone. "
+            "Retail's assembler emitted these pads; ee-as does not, so no C "
+            "matches such a function without them. "
             "Never global -- the prebuilt-library band at 0x32xxxx-0x33xxxx is "
             "genuinely unpadded -- so opt-in per-TU and byte-verified. "
             "Forwarded to sn-cc-wrap.py for SN TUs. "
