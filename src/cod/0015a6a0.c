@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float sqrtf(float x);
 extern float capVu0Atan2(float y, float x);
 extern float func_003A19F8(float x);
 

@@ -3,7 +3,6 @@
 #include "godhand/heapArena.h"
 
 extern float capVu0LengthSq(void *a0);
-extern float sqrtf(float x);
 extern void cNode_clearActiveRecursive(void *self);
 
 typedef void (*UpdateFn)(void *self);
