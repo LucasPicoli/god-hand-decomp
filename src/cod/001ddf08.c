@@ -10,7 +10,6 @@
 
 extern unsigned short D_00747A50;
 extern cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
-extern void cEm00_setGoto(cEm00 *self, cVec *pos, int a2, int a3, float f);
 extern char D_0061B7C0[];
 extern int D_0071B7C0[];
 extern int D_0071B840[];

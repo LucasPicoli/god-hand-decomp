@@ -1,9 +1,8 @@
 #include "godhand/cGameObj.h"
+#include "godhand/cEm00.h"
 #include "godhand/capVu0.h"
+#include "godhand/player.h"
 /* sn-2.95.3-136 matched TU. */
-
-extern char *Getplayer(void);
-extern void cEm00_setGoto(void *a0, int a1, int a2, int a3, float f);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -13,7 +12,7 @@ extern void cEm00_setGoto(void *a0, int a1, int a2, int a3, float f);
 
 __attribute__((section(".text.func_0026E588")))
 int func_0026E588(void *a0) {
-    cGameObj *s0 = a0;
+    cEm00 *s0 = a0;
     if (0.0f < *(float *)((char *)s0 + 0x16C0)) return 0;
     if (*(int *)((char *)s0 + 0x1644) & 0x40000000) return 0;
     switch (s0->emNo) {
@@ -29,14 +28,13 @@ int func_0026E588(void *a0) {
     if (*(float *)((char *)s0 + 0x618) < 16.0f) return 0;
     if (*(int *)((char *)s0 + 0x16EC) > 0) return 0;
     {
-        char *vec = (char *)s0 + 0x1660;
-        char *r = Getplayer();
-        /* vec is s0 + 0x1660, held as char * */
-        float mag = capVu0MagnitudeSqXZ((float *)vec, *(void **)(r + 0xF0));
+        cVec *vec = &s0->unk1660;
+        cGameObj *r = Getplayer();
+        float mag = capVu0MagnitudeSqXZ(&vec->x, &r->pos->x);
         float sq = *(float *)((char *)s0 + 0x16C8);
         if (mag < sq * sq) return 0;
         *(int *)((char *)s0 + 0x16D0) &= 0xFFFFFFFD;
-        cEm00_setGoto(s0, (int)vec, 6, 0, 450.0f);
+        cEm00_setGoto(s0, vec, 6, 0, 450.0f);
         *(char *)((char *)s0 + 0x2F7) = 0;
         *(char *)((char *)s0 + 0x2F4) = 0;
         *(char *)((char *)s0 + 0x2F6) = 0;

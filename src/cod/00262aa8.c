@@ -88,7 +88,7 @@ extern s32 func_00293C40(void *self, s32 a1);
 extern s32 func_002937C0(void *self, void *a1);
 extern s32 func_00293138(void *self);
 extern s32 func_00274150(void *a0);
-extern s32 func_00272588(void *a0);
+extern int func_00272588(void *a0);
 extern s32 func_0026F1D8(void *a0);
 extern s32 func_0026E7D8(void *a0);
 extern s32 func_0026E588(void *a0);
@@ -3379,9 +3379,9 @@ block_776:
         if (!(self->playerDist < 225.0f)) {
             goto block_827;
         }
-        if (((irand() % 3U) == 0) || (self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) == 0) || (self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x12C;
-            self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+            self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
             if ((self->playerDist > 12.25f) && (self->playerDist < 20.25f) && ((irand() % 3U) == 0)) {
                 self->mode = 0;
                 self->phase = 0x1E;
@@ -3422,11 +3422,11 @@ block_827:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         level5 = cCoreSave_getGameLevel(&D_00569B70);
         if (!(level5 <= 0)) {
             if (!(level5 < 5)) {
@@ -3494,13 +3494,13 @@ block_852:
         if (!(self->playerDist < 100.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
         {
             s32 one = 1;
-            self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+            self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
             self->mode = 0;
             self->phase = 0x1C;
             self->step = 0;
@@ -3515,12 +3515,12 @@ block_852:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
         self->unk16E0 = 0x12C;
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if ((self->playerDist < 25.0f) && (irand() & 1)) {
             self->mode = 0;
             self->phase = 0x16;
@@ -3557,11 +3557,11 @@ ret1:
         if (Obj0000_Get_Field_1560_Bit0_27DD00(self->subA) != 0) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if (irand() & 1) {
             self->mode = 0;
             self->phase = 0x45;
@@ -3671,13 +3671,13 @@ ret1:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
         {
             s32 one = 1;
-            self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+            self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
             self->mode = 0;
             self->phase = 0x19;
             self->step = 0;
@@ -3695,13 +3695,13 @@ ret1:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
         {
             s32 one = 1;
-            self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+            self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
             self->mode = 0;
             self->phase = 0x25;
             self->step = 0;
@@ -3722,10 +3722,10 @@ ret1:
         if (func_00294A78(&D_005864F0) != 0) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             goto block_1089;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         D_005864F0.unk541 = -0x6A;
         {
             s32 one = 1;
@@ -3750,10 +3750,10 @@ ret1:
         if (func_00294A78(&D_005864F0) != 0) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             goto block_1089;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         D_005864F0.unk541 = -0x6A;
         {
             s32 one = 1;
@@ -3809,11 +3809,11 @@ ret1:
             self->stepArg = 0;
             return 1;
         }
-        if ((irand() & 1) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 1) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             return 1;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if ((irand() & 1) || self->playerDist > 64.0f) {
             self->mode = 0;
             self->phase = 0x34;
@@ -3838,12 +3838,12 @@ ret1:
         if (!(self->playerDist < 64.0f)) {
             goto ret0;
         }
-        if (((irand() % 3U) != 0) && !(self->emFlags2 & 0x800)) {
+        if (((irand() % 3U) != 0) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             return 1;
         }
         self->mode = 0;
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         self->phase = 0x32;
         self->step = 0;
         self->stepArg = 0;
@@ -3866,11 +3866,11 @@ ret1:
         if (!(self->idleTimer <= 0.0f)) {
             goto ret0;
         }
-        if (!(irand() & 3) || (self->emFlags2 & 0x800)) {
+        if (!(irand() & 3) || (self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->idleTimer = 300.0f;
             {
                 s32 one = 1;
-                self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+                self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
                 self->phase = 0x38;
                 self->step = 0;
                 self->stepArg = 0;
@@ -3889,11 +3889,11 @@ ret1:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if ((irand() & 1) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 1) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if ((irand() & 3) && (self->playerDist > 16.0f) && (func_00294A78(&D_005864F0) == 0) && (plTurn < 0.5235988f)) {
             switch (irand() & 1) {
             default:
@@ -3964,11 +3964,11 @@ ret1:
         if (!(self->playerDist < 36.0f)) {
             goto ret0;
         }
-        if ((irand() & 1) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 1) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if (irand() & 1) {
             self->mode = 0;
             self->phase = 0x29;
@@ -3989,11 +3989,11 @@ ret1:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if ((irand() & 1) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 1) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if (!(irand() & 3)) {
             goto block_1022;
         }
@@ -4034,11 +4034,11 @@ block_1023:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if ((irand() & 3) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 3) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         level6 = cCoreSave_getGameLevel(&D_00569B70);
         if (level6 == 1) {
             self->unk16E0 = 0x1E;
@@ -4066,11 +4066,11 @@ block_1023:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if ((irand() & 3) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 3) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         level7 = cCoreSave_getGameLevel(&D_00569B70);
         if (level7 == 1) {
             self->unk16E0 = 0x1E;
@@ -4218,11 +4218,11 @@ block_1056:
         if (!(self->playerDist < 225.0f)) {
             goto ret0;
         }
-        if ((irand() & 1) && !(self->emFlags2 & 0x800)) {
+        if ((irand() & 1) && !(self->emFlags2 & CEM00_FLAG2_RAY_GOTO)) {
             self->unk16E0 = 0x1E;
             goto ret0;
         }
-        self->emFlags2 = self->emFlags2 & 0xFFFFF7FF;
+        self->emFlags2 = self->emFlags2 & ~CEM00_FLAG2_RAY_GOTO;
         if (!(irand() & 3)) {
             self->unk16E0 = 0x1E;
             goto ret0;
