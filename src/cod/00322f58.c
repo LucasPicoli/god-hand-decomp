@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criSj.h"
 #include "godhand/globals.h"
 
 extern void NoOp_33E6A8(void);
@@ -40,7 +41,6 @@ extern void Tramp_Obj3270_Tramp_0033D040_7728_32BB20(int);
 extern void ResetBufferOnFirstEnterC(void);
 extern void func_00338CD0(int);
 extern void adxt_ExecServer(void);
-extern void sjuni_Reset(int);
 extern void sjrbf_Reset(int);
 extern void Obj0000_PreDec_D_003EC450_340520(int);
 extern void ADXSTM_StopNw(void);
@@ -224,9 +224,9 @@ void func_0032AF88(void) {
 }
 
 __attribute__((section(".text.SJUNI_Reset")))
-void SJUNI_Reset(int a0) {
+void SJUNI_Reset(SjUni *e) {
     Forward33B658_3389F8();
-    sjuni_Reset(a0);
+    sjuni_Reset(e);
     Forward33B670_338A10();
 }
 
