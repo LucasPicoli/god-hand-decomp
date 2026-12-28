@@ -6,7 +6,6 @@
 #include "godhand/mtx.h"
 #include "godhand/cActionButton.h"
 
-#define BOMB_NUM        2
 #define BOX_HALF_X      1.0f            /* the box, in the player's own frame */
 #define BOX_HALF_Y      0.5f
 #define BOX_NEAR_Z      (-0.8f)
@@ -30,7 +29,7 @@ void func_0012A108(pl00 *self)
     if (self->sub6A0 != 0) {
         return;
     }
-    for (i = 0; i < BOMB_NUM; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         bomb = func_002948C8(&D_005864F0, i);
         if (bomb == 0) {
             continue;

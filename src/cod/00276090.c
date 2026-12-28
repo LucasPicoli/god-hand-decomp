@@ -30,7 +30,7 @@ __attribute__((section(".text.func_00294898")))
 void func_00294898(cEmManage *self, cOmbb *bomb) {
     cOmbb **p = self->unk5AC;
     unsigned int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         if (*p == 0) {
             *p = bomb;
             return;

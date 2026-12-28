@@ -263,6 +263,9 @@ static __inline__ void cGameObj_setState(struct cGameObj *self, unsigned char ph
 /* 1 when nothing blocks the line from the enemy's eye to a point ahead of it;
  * 0 when something does, or for enemy numbers 0x220 to 0x222. */
 int func_00273C38(struct cGameObj *self);
+/* Puts out the first of the room's two bombs burning in a box around self; func_0010FF80 calls it
+ * (0x11016C). */
+void func_0012A3C0(struct cGameObj *self);
 /* Clear mode, phase, step and the step argument (0x2F4..0x2F7). */
 void func_00281260(unsigned char *p);
 /* Mode 0, phase 2, step 0, step argument a1. */

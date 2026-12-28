@@ -62,7 +62,7 @@ int cCoreSave_getComboMax(cCoreSave *self, unsigned int set) {
 /* Bomb no of unk5AC, or 0 when no is out of range. */
 __attribute__((section(".text.func_002948C8")))
 cOmbb *func_002948C8(cEmManage *self, unsigned int no) {
-    if (no >= 2) {
+    if (no >= COMBB_ROOM_NUM) {
         return 0;
     }
     return self->unk5AC[no];

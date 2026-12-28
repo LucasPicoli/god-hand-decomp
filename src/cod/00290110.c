@@ -40,7 +40,7 @@ void cEmManage_reset(cEmManage *self) {
     self->unk588[1] = 0;
     self->unk588[2] = 0;
     self->unk588[3] = 0;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < COMBB_ROOM_NUM; i++) {
         self->unk5AC[i] = 0;
     }
     for (i = 0; i < EM_SPECIAL_NUM; i++) {
