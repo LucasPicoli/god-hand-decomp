@@ -12,6 +12,7 @@ struct _reent;
 extern unsigned char D_0045F039[];      /* _ctype_ + 1: bit 1 upper, 2 lower, 4 digit, 8 space */
 extern int D_003FAE28;                  /* __mb_cur_max */
 
+int func_003A5678(const char *a, const char *b);                                        /* strcmp */
 double func_003A7C28(const char *s);                                                    /* atof */
 int _mbtowc_r(struct _reent *r, wchar_t *pwc, const char *s, size_t n, int *state);
 double _strtod_r(struct _reent *ptr, const char *s, char **endptr);

@@ -22,7 +22,7 @@ extern int D_003F8528;
 extern char D_0045DC00[];
 extern int remove_relmod(RegTbl *m);
 extern void func_003951C0(void);
-extern int undefine_symbol(int name, unsigned short id);
+extern int undefine_symbol(const char *name, unsigned short id);
 extern void snDllCacheFlush(void);
 extern void func_003951D0(void);
 extern void func_003951B0(void);

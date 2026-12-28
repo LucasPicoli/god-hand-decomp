@@ -31,7 +31,6 @@ typedef struct ArchiveOwner {
 
 extern char *func_003A93A8(char *s, int c);
 extern int func_003A6A20(char *fmt, ...);
-extern int func_003A5678(const char *a, const char *b);
 extern void *sceSifAllocIopHeap(int size);
 extern unsigned int func_003B2148(DmaReq *req, int n);
 extern int SifDmaStat(unsigned int id);

@@ -1,7 +1,7 @@
 /* sn-2.95.3-136: is the element registered with kind 2 or 4? Stale entries of other kinds are deactivated
  * and the lookup falls back to define_symbol. */
 #include "godhand/regTbl.h"
-extern int func_003A5678(int a0, int a1);
+#include "godhand/newlibStdlib.h"
 extern int define_symbol(RegEnt *a0);
 
 __attribute__((section(".text.define_symbol_global")))

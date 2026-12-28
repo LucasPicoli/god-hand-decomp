@@ -1,13 +1,13 @@
 /* sn-2.95.3-136: resolve a symbol by name and id across the registered tables, preferring strong
  * definitions (kinds 2 and 4) over the first weak one (kind 3); otherwise run the fallback pass. */
 #include "godhand/regTbl.h"
-extern int func_003A5678(int a0, int a1);
+#include "godhand/newlibStdlib.h"
 extern int define_symbol(RegEnt *elem);
 extern int unpatch_sym_uses(RegReloc *rel, int count, int idx);
 
 
 __attribute__((section(".text.undefine_symbol")))
-int undefine_symbol(int name, unsigned short id)
+int undefine_symbol(const char *name, unsigned short id)
 {
     RegTbl *node;
     RegEnt *elem;

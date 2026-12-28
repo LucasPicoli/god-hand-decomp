@@ -182,20 +182,20 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
     case 0x251:
         EM_CLOTH_SET(cloth, &drift, self, pen, 4, D_003C35A0, D_003C35A8,
                      D_003C35B0, D_003C35B8, D_003C35C8, D_003C35D8,
-                     D_0061A9A0, 2, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                     D_0061A9A0, 2, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.1f, 0.0f)
         break;
     case 0x214:
     case 0x215:
         EM_CLOTH_SET(cloth, &drift, self, pen, 5, D_003C35E8, D_003C35F0,
                      D_003C35F8, D_003C3600, D_003C3618, D_003C3630,
-                     D_0061AA00, 4, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                     D_0061AA00, 4, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.1f, 0.0f)
         break;
     case 0x21C:
         EM_CLOTH_SET(cloth, &drift, self, pen, 10, D_003C3648, D_003C3658,
                      D_003C3668, D_003C3678, D_003C36A0, D_003C36C8,
-                     D_0061AAC0, 5, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                     D_0061AAC0, 5, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.1f, 0.0f)
         break;
     case 0x270:
@@ -205,19 +205,19 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
     case 0x274:
         EM_CLOTH_SET(cloth, &drift, self, pen, 6, D_003C36F0, D_003C36F8,
                      D_003C3700, D_003C3708, D_003C3720, D_003C3738,
-                     D_0061ABB0, 2, 0.015f, 0.8f, self, EMLINK_MODE_HELD,
+                     D_0061ABB0, 2, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR | CLOTH_F_DRIFT,
                      0.02f, -0.02f, 0.1f, 0.0f)
         break;
     case 0x256:
         if (self->actorId == 0x256 || self->actorId == 0x258 || self->actorId == 0x2A6) {
             EM_CLOTH_SET(cloth, &drift, self, pen, 8, D_003C3750, D_003C3758,
                          D_003C3760, D_003C3768, D_003C3788, D_003C37A8,
-                         D_0061AC10, 4, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                         D_0061AC10, 4, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                          0.0f, 0.0f, 0.1f, 0.0f)
         } else {
             EM_CLOTH_SET(cloth, &drift, self, pen, 8, D_003C37C8, D_003C37D0,
                          D_003C37D8, D_003C37E0, D_003C3800, D_003C3820,
-                         D_0061ACD0, 4, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                         D_0061ACD0, 4, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                          0.0f, 0.0f, 0.05f, 0.0f)
         }
         break;
@@ -229,13 +229,13 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
     case 0x243:
         EM_CLOTH_SET(cloth, &drift, self, pen, 10, D_003C3890, D_003C38A0,
                      D_003C38B0, D_003C38C0, D_003C38E8, D_003C3910,
-                     D_0061AD90, 8, 0.005f, 0.5f, self, EMLINK_MODE_FREE,
+                     D_0061AD90, 8, 0.005f, 0.5f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.1f, 0.0f)
         break;
     case 0x2A0:
         EM_CLOTH_SET(cloth, &drift, self, pen, 10, D_003C3938, D_003C3948,
                      D_003C3958, D_003C3968, D_003C3990, D_003C39B8,
-                     D_0061AF10, 6, 0.005f, 0.5f, self, EMLINK_MODE_FREE,
+                     D_0061AF10, 6, 0.005f, 0.5f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.06f, 0.0f)
         break;
     case 0x252:
@@ -245,12 +245,12 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
         if (self->actorId == 0x252 || self->actorId == 0x2A6) {
             EM_CLOTH_BODY(cloth, &drift, 6, D_003C39E0, D_003C39E8, D_003C39F0,
                           D_003C39F8, D_003C3A10, D_003C3A28, D_0061B030, 6,
-                          0.005f, 0.5f, self, EMLINK_MODE_FREE, 0.0f, 0.0f)
+                          0.005f, 0.5f, self, CLOTH_F_NO_FLOOR, 0.0f, 0.0f)
             cloth->unk70 = 1.0471976f;
         } else {
             EM_CLOTH_BODY(cloth, &drift, 10, D_003C3A40, D_003C3A50, D_003C3A60,
                           D_003C3A70, D_003C3A98, D_003C3AC0, D_0061B150, 6,
-                          0.005f, 0.5f, self, EMLINK_MODE_FREE, 0.0f, 0.0f)
+                          0.005f, 0.5f, self, CLOTH_F_NO_FLOOR, 0.0f, 0.0f)
             cloth->unk70 = 1.0471976f;
         }
         PenClothSet(self, cloth, pen, 0.06f, 0.0f);
@@ -262,7 +262,7 @@ void EmClothInit(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
     case 0x244:
         EM_CLOTH_SET(cloth, &drift, self, pen, 8, D_003C3AE8, D_003C3AF0,
                      D_003C3AF8, D_003C3B00, D_003C3B20, D_003C3B40,
-                     0, 0, 0.015f, 0.8f, self, EMLINK_MODE_FREE,
+                     0, 0, 0.015f, 0.8f, self, CLOTH_F_NO_FLOOR,
                      0.0f, 0.0f, 0.1f, 0.0f)
         break;
     }

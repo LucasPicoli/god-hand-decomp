@@ -12,8 +12,7 @@ extern "C" {
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/effectPos.h"
-
-extern void MtxMultiply(void *dst, void *a, void *b);
+#include "godhand/mtx.h"
 
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_001A37F0(void *a0, int a1);

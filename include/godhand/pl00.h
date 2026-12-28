@@ -50,8 +50,18 @@ typedef struct pl00 {
     char unk644[4];
     signed char unk648;                 /* 0x648 set to 0x14 while an object is held; read signed (lb) */
     unsigned char unk649;               /* 0x649 */
-    char unk64A[0x674 - 0x64A];
-    float unk674;                       /* 0x674 */
+    char unk64A[0x650 - 0x64A];
+    cVec clothCarry;                    /* 0x650 how far something moved the player:
+                                         * func_0017D798 adds one vector to pos
+                                         * and stores it here (0x17D9A0), and
+                                         * PenClothMove moves the player's cloth
+                                         * by it (0x10437C) */
+    char unk660[0x674 - 0x660];
+    float clothPush;                    /* 0x674 how far PenClothMove pushes the
+                                         * player's cloth away from pos in XZ each
+                                         * step (0x1043DC), times the sine of the
+                                         * wind's phase + 0.8 for a cloth with
+                                         * pWindSin (0x104840) */
     char unk678[0x690 - 0x678];
     struct cEm00 *unk690;               /* 0x690 an enemy; func_00262AA8 compares it with the enemy it runs for */
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
@@ -106,6 +116,8 @@ typedef char pl00_chk_combo[((int)&((pl00 *)0)->comboCount == 0x1615) ? 1 : -1];
 typedef char pl00_chk_timer[((int)&((pl00 *)0)->comboTimer == 0x1616) ? 1 : -1];
 typedef char pl00_chk_comboSlot[((int)&((pl00 *)0)->comboSlot == 0x5E0) ? 1 : -1];
 typedef char pl00_chk_held[((int)&((pl00 *)0)->held == 0x640) ? 1 : -1];
+typedef char pl00_chk_clothCarry[((int)&((pl00 *)0)->clothCarry == 0x650) ? 1 : -1];
+typedef char pl00_chk_clothPush[((int)&((pl00 *)0)->clothPush == 0x674) ? 1 : -1];
 typedef char pl00_chk_stepScale[((int)&((pl00 *)0)->stepScale == 0x15C0) ? 1 : -1];
 typedef char pl00_chk_1620[((int)&((pl00 *)0)->unk1620 == 0x1620) ? 1 : -1];
 typedef char pl00_chk_694[((int)&((pl00 *)0)->unk694 == 0x694) ? 1 : -1];

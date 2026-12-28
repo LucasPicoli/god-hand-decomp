@@ -1,13 +1,12 @@
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
 /* func_001503B8 — build an identity matrix on the stack, overwrite its first
  * row's xyz with the vector at a0+0xC0..0xC8, and forward (a1, a0+0x80, &mtx)
- * to the 0030A2E0 matrix trampoline, returning its result.  sn-2.95.3-136. */
-
-extern void *MtxMultiply(void *, void *, void *);
+ * to the 0030A2E0 matrix trampoline.  sn-2.95.3-136. */
 
 __attribute__((section(".text.func_001503B8")))
-void *func_001503B8(void *a0, void *a1) {
+void func_001503B8(void *a0, void *a1) {
     unsigned char buf[64] __attribute__((aligned(16)));
     VU0_VMOVE_XYZW(4, 0);
     VU0_VMR32_XYZW(5, 4);
@@ -20,5 +19,6 @@ void *func_001503B8(void *a0, void *a1) {
     *(float *)(buf + 0x30) = *(float *)((char *)a0 + 0xC0);
     *(float *)(buf + 0x34) = *(float *)((char *)a0 + 0xC4);
     *(float *)(buf + 0x38) = *(float *)((char *)a0 + 0xC8);
-    return MtxMultiply(a1, (char *)a0 + 0x80, buf);
+    /* casts: a0 and a1 have no type here, and buf is built in bytes */
+    MtxMultiply((float *)a1, (float *)((char *)a0 + 0x80), (float *)buf);
 }

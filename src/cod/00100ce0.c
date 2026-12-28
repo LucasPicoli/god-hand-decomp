@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cGameObj.h"
+#include "godhand/cloth.h"
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cVec.h"
@@ -8,24 +9,19 @@
 #include "godhand/globals.h"
 
 #define ACTOR_PARTNER    0x101      /* actorId of the object this function moves */
-#define PARTNER_F_HOVER  0x400      /* flags: the hover offset below is valid */
 #define SEQ_F_HOVER      0x800      /* player seqFlags bit that asks for the hover */
 
 /* The actor with id 0x101 as this function sees it. */
 typedef struct cPartner {
     cGameObj base;
     char unk5B0[0x2050 - 0x5B0];
-    char work[0x20AC - 0x2050];     /* 0x2050 handed to func_00104010 */
-    unsigned int flags;             /* 0x20AC PARTNER_F_* */
-    cVec hover;                     /* 0x20B0 offset from the player, bobbing */
-    char unk20C0[0x20D0 - 0x20C0];
+    CLOTH_INFO cloth;               /* 0x2050; the hover offset goes in its drift (0x20B0) */
     cGameObj *target;               /* 0x20D0 the actor it follows */
 } cPartner;
 
 #include "godhand/mtx.h"
 extern float capVu0Sin(float a);
 extern float Adjust_theta(float a);
-extern void func_00104010(void *self, void *work, void *model);
 
 /* While following the player with the hover bit set, place the hover offset
  * along the player's heading, scaled by a sine bob, then run the move. */
@@ -40,7 +36,7 @@ void cPartner_moveHover(cPartner *self)
     if (self->base.actorId == ACTOR_PARTNER) {
         cGameObj *pl;
 
-        self->flags &= ~PARTNER_F_HOVER;
+        self->cloth.flag &= ~CLOTH_F_DRIFT;
         if (self->target != 0 && self->target->actorId == ACTOR_PLAYER) {
             pl = Getplayer();
             if (pl->seqFlags & SEQ_F_HOVER) {
@@ -61,10 +57,12 @@ void cPartner_moveHover(cPartner *self)
                 D_003BC740 += D_003BC744;
                 D_003BC740 = Adjust_theta(D_003BC740);
                 CVEC_MUL_SCALAR(v, s);
-                cVec_copy3(&self->hover, &v);
-                self->flags |= PARTNER_F_HOVER;
+                cVec_copy3(&self->cloth.drift, &v);
+                self->cloth.flag |= CLOTH_F_DRIFT;
             }
         }
     }
-    func_00104010(self, self->work, (char *)self + sizeof(cObjBase));
+    /* casts: a cGameObj starts with cObj's fields (cObjBase.h), and this actor's PEN_INFO records
+     * are at 0x4D0, inside the cGameObj part */
+    PenClothMove((cObj *)self, &self->cloth, (PEN_INFO *)((char *)self + sizeof(cObjBase)));
 }

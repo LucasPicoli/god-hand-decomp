@@ -17,7 +17,6 @@ typedef enum { COPY_A, COPY_J1, COPY_J2, MAKE_A, MAKE_J, NOOP, EMPTY, ERROR } JI
 #define _isjis(c)   ((c) >= 0x21 && (c) <= 0x7e)
 
 extern unsigned int strlen(const char *s);
-extern int func_003A5678(const char *a, const char *b);    /* strcmp */
 
 extern JIS_STATE D_003FA630[][JIS_C_NUM];    /* JIS_state_table */
 extern JIS_ACTION D_003FA7E0[][JIS_C_NUM];   /* JIS_action_table */

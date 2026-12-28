@@ -2114,7 +2114,6 @@ extern int D_00460D90;
 extern int D_00460D98;
 
 /* .bss */
-extern int D_004615F0[];
 extern int D_00463964;
 extern char D_00464080;
 extern int D_00466448[];

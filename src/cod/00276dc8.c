@@ -14,7 +14,7 @@ void func_00276DC8(cEmLinked *self)
 {
     cGameObj *link;
 
-    self->mode = EMLINK_MODE_FREE;
+    self->cloth.flag = CLOTH_F_NO_FLOOR;
     link = self->link;
     if (link != 0 && func_002744B8(link) != 0) {
         struct {
@@ -28,8 +28,10 @@ void func_00276DC8(cEmLinked *self)
         f.v.y = 0.01f;
         f.v.z = -0.01f;
         cVec_applyMatrix(&f.v, f.mtx);
-        cVec_copy3(&self->push, &f.v);
-        self->mode = EMLINK_MODE_HELD;
+        cVec_copy3(&self->cloth.drift, &f.v);
+        self->cloth.flag = CLOTH_F_NO_FLOOR | CLOTH_F_DRIFT;
     }
-    func_00104010(self, self->work, &self->base.unk5B0);
+    /* casts: the actor starts with cObj's fields (cObjBase.h), and its PEN_INFO records are at
+     * 0x5B0, which cEm00.h has as a flag word */
+    PenClothMove((cObj *)self, &self->cloth, (PEN_INFO *)&self->base.unk5B0);
 }

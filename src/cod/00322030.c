@@ -2,6 +2,7 @@
  * factors and return-address column; returns the first instruction byte, or 0 for an unknown augmentation. */
 #include "godhand/ehFrameObj.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
 typedef struct DwarfCie {
     unsigned int length;
@@ -14,7 +15,6 @@ union Unaligned {
     void *p;
 } __attribute__((packed));
 
-extern int func_003A5678(const char *a, const char *b);
 extern unsigned int strlen(const char *s);
 extern unsigned char *decode_sleb128(unsigned char *p, int *val);
 

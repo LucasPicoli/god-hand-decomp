@@ -16,7 +16,6 @@ extern char *InitFields_1B6E90(char *a0);
 extern int func_00305908(void *self, int id, void *data);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int a4, int a5, int a6);
 extern char D_00568288;
-extern void MtxMultiply(int a0, int a1, void *a2);
 
 __attribute__((section(".text.func_002A8578")))
 void func_002A8578(void *obj, int motA, int motB, int mode, float start, int sel, int keep) {
@@ -117,5 +116,6 @@ void MtxMulRotVec(int a0, int a1, int a2, int a3)
     float buf[16];
     /* (const cVec *): this wrapper still takes its rotation as an int. */
     MtxInitRotVec(buf, (const cVec *)a2, a3 & 0xFF);
-    MtxMultiply(a0, a1, buf);
+    /* casts: and its matrices */
+    MtxMultiply((float *)a0, (const float *)a1, buf);
 }

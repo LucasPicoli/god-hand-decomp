@@ -6,12 +6,12 @@
  * Byte-matched with sn-2.95.3-136 (project c_flags, -f=-freorder-blocks on). */
 
 extern int D_00747A78;
-extern void func_00107C68(void *a0, void *a1, void *a2);
 extern void cModel_calcParts(void *a0);
 extern void cPartner_moveHover(void *a0);
 extern void *Getplayer(void);
 
 #include "godhand/vu0.h"
+#include "godhand/cloth.h"
 
 __attribute__((section(".text.cGameObj_followTarget")))
 void cGameObj_followTarget(void *a0)
@@ -95,7 +95,9 @@ joined:
                         p = *(char **)(p + 0x144);
                     } while (i2 < *(unsigned char *)(s0 + 0x2B4));
                 }
-                func_00107C68(s0, s0 + 0x2050, s0 + 0x4D0);
+                /* casts: the actor has no type here */
+                func_00107C68((struct cObj *)s0, (CLOTH_INFO *)(s0 + 0x2050),
+                              (PEN_INFO *)(s0 + 0x4D0));
             }
         }
     }

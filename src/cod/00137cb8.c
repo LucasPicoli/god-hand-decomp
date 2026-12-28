@@ -15,7 +15,6 @@ extern void cOmDoor_setObjCollision(void *self);
 extern void SlotList_selectPrev(void *self);
 extern void func_001F6AF8(void *self);
 extern char D_007474A0[];
-extern float sceVu0InnerProduct(void *a, void *b);
 extern float capVu0Acos(float x);
 
 /* Set up the door-like object: 1 life, a hit cylinder through the damage manager, the collision box copied from the

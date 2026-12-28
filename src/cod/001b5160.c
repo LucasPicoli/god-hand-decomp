@@ -7,6 +7,7 @@
 #include "godhand/cMovie.h"
 #include "godhand/heapArena.h"
 #include "godhand/cOmBase.h"
+#include "godhand/mtx.h"
 
 extern void KeyStop(void);
 extern void func_0028CE70(void);
@@ -297,7 +298,6 @@ extern void func_0015FF10(void);
 extern void func_001BC0A0(void);
 extern void func_001BD6B0(void);
 extern void StateObj_runHandler(void);
-extern void sceVu0MulMatrix(void);
 extern void func_0030A548(void);
 extern void sceVu0ApplyMatrix(void);
 
@@ -305,7 +305,7 @@ __attribute__((section(".text.MtxCopy")))
 void MtxCopy(void) { func_0030A548(); }
 
 __attribute__((section(".text.MtxMultiply")))
-void MtxMultiply(void) { sceVu0MulMatrix(); }
+void MtxMultiply(float *dst, const float *a, const float *b) { sceVu0MulMatrix(dst, a, b); }
 
 __attribute__((section(".text.Tramp_func_0030A2B0_001508D8")))
 void Tramp_func_0030A2B0_001508D8(void) { sceVu0ApplyMatrix(); }

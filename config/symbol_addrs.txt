@@ -67,6 +67,7 @@ func_001034E0 = 0x001034E0; // type:func
 FollowObj_snapToPlayer = 0x00103760; // type:func
 GetOrInitSubSingleton_103880 = 0x00103880; // type:func
 PenClothSet = 0x001038E0; // type:func
+PenClothMove = 0x00104010; // type:func
 penClothAtMake = 0x00106218; // type:func
 penClothAtCk = 0x001067B8; // type:func
 penClothAtCkBorder = 0x00106BF8; // type:func

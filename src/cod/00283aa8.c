@@ -23,7 +23,7 @@ void func_00283AA8(cEmLinked *self)
     cOmBase *part;
     float angle;
 
-    self->mode = EMLINK_MODE_FREE;
+    self->cloth.flag = CLOTH_F_NO_FLOOR;
     link = self->link;
     if (link != 0 && link->hp > 0) {
         VU0_SQC2_VF0(&f, 0x40);
@@ -43,8 +43,10 @@ void func_00283AA8(cEmLinked *self)
         f.v.y = EMLINK_LIFT;
         f.v.z = -EMLINK_LIFT;
         cVec_applyMatrix(&f.v, f.m);
-        cVec_copy3(&self->push, &f.v);
-        self->mode = EMLINK_MODE_HELD;
+        cVec_copy3(&self->cloth.drift, &f.v);
+        self->cloth.flag = CLOTH_F_NO_FLOOR | CLOTH_F_DRIFT;
     }
-    func_00104010(self, self->work, &self->base.unk5B0);
+    /* casts: the actor starts with cObj's fields (cObjBase.h), and its PEN_INFO records are at
+     * 0x5B0, which cEm00.h has as a flag word */
+    PenClothMove((cObj *)self, &self->cloth, (PEN_INFO *)&self->base.unk5B0);
 }

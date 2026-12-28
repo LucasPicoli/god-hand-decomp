@@ -121,8 +121,20 @@ typedef char PEN_INFO_chk_fixPos[(int)&((PEN_INFO *)0)->fixPos == 0x80 ? 1 : -1]
 typedef char PEN_INFO_chk_atCk[(int)&((PEN_INFO *)0)->atCk == 0x90 ? 1 : -1];
 typedef char PEN_INFO_chk_flag[(int)&((PEN_INFO *)0)->flag == 0x91 ? 1 : -1];
 
+/* Bits of CLOTH_INFO.flag. */
+#define CLOTH_F_NO_AT        0x001      /* build no volumes (0x1041CC) */
+#define CLOTH_F_NO_BUNDLE    0x002      /* don't correct the lengths (0x104EC8) */
+#define CLOTH_F_NO_SIDE      0x004      /* correct them to the parent only (0x104FA4) */
+#define CLOTH_F_FREE_LENGTH  0x008      /* don't set each link back to its length (0x105BE0) */
+#define CLOTH_F_NO_MAX       0x010      /* ignore pMax (0x10497C) */
+#define CLOTH_F_NO_SWING     0x020      /* none of the swing: gravity, speed, wind (0x104310) */
+#define CLOTH_F_NO_WIND      0x040      /* no wind from D_004615F0 (0x104200, 0x104518) */
+#define CLOTH_F_AT_BORDER    0x080      /* penClothAtCkBorder, not penClothAtCk (0x1058FC) */
+#define CLOTH_F_NO_FLOOR     0x100      /* don't keep it above the floor (0x1040C4, 0x10485C) */
+#define CLOTH_F_DRIFT        0x400      /* blown by drift too (0x10423C, 0x104620) */
+
 /* Per-enemy cloth state (0x80 bytes; retail's CLOTH_INFO). PenClothSet reads 0x00
- * to 0x1C; the step, func_00104010, reads the rest except unk50 and unk74. */
+ * to 0x1C; the step, PenClothMove, reads the rest except unk50 and unk74. */
 typedef struct CLOTH_INFO {
     unsigned int numJoints;     /* 0x00 */
     unsigned char *joint;       /* 0x04 joint numbers; the tables below run beside it, 0xFF none */
@@ -144,16 +156,16 @@ typedef struct CLOTH_INFO {
     float gravity;              /* 0x3C taken off speed.y each step */
     float rate;                 /* 0x40 the speed kept from one step to the next
                                  * (0x105EBC), times 0.3 when atCk is set (0x105EC0) */
-    int bundleNum;              /* 0x44 times the lengths are corrected each step (0x105A7C) */
+    unsigned int bundleNum;     /* 0x44 times the lengths are corrected each step (0x105A7C) */
     float windSin;              /* 0x48 the wind's phase, radians */
     float stretchy;             /* 0x4C share of a length error corrected at once (0x105374) */
     float unk50;                /* 0x50 */
     struct cOmBase **pPtbl;     /* 0x54 parts by joint number, instead of the children of
                                  * the object being stepped (0x1049F8) */
     struct cObj *owner;         /* 0x58 */
-    int flag;                   /* 0x5C EMLINK_MODE_* flags */
+    unsigned int flag;          /* 0x5C CLOTH_F_* */
     cVec drift;                 /* 0x60 sideways push, turned with the enemy */
-    float unk70;                /* 0x70 with flag 0x400, windSin steps by up to this (0x104250) */
+    float unk70;                /* 0x70 with CLOTH_F_DRIFT, windSin steps up to this (0x104250) */
     char unk74[0x0C];           /* 0x74 */
 } CLOTH_INFO;
 
@@ -197,6 +209,18 @@ int penClothAtCk(cVec *pos, cVec *center, CLOTH_AT_INFO *list);
 int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
 /* Push the segment from up to pos out of every volume in at, both ends alike (00107360.cc). */
 void penClothAtCkParallel(cVec *pos, cVec *up, CLOTH_AT_INFO *at);
+
+/* The wind, for a cloth with pWindRate (0x104524) and without CLOTH_F_NO_WIND (0x104518).
+ * ResetGlobalStateFields_107DE0 sets it to (0, 0, 0, 1) for room 0xFFFF (00107de0.c). */
+extern cVec D_004615F0;
+
+/* Step the cloth once and turn self's parts to follow (00104010.cc). */
+void PenClothMove(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen);
+
+/* Put the cloth back on its parts: each joint's pos and posOld become offset turned and moved by
+ * its part's matrix (0x107D38 to 0x107D88), and speed is zeroed (0x107D8C). Nothing for a cloth
+ * without joints (0x107CA8). Assembly. */
+void func_00107C68(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen);
 
 /* Retail types emNo as eObjId (EmClothInit__F6eObjIdP4cObjP8PEN_INFOP10CLOTH_INFO);
  * main has no eObjId, so it is an int here. */

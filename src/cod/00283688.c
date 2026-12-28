@@ -7,10 +7,10 @@
 #include "godhand/vu0.h"
 #include "godhand/cVec.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cloth.h"
 
 extern unsigned int D_00747A78;
 extern void cModel_calcParts(void *model);
-extern void func_00107C68(void *self, void *work, void *model);
 extern void func_00283AA8(cEmLinked *self);
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 /* Declared void here, so this file can't include cNode.h: with the header's cVec * return,
@@ -121,7 +121,10 @@ void cEmLinked_followLink(cEmLinked *self)
                         p->mtx[14] += fr.d[2];
                         p = p->next;
                     }
-                    func_00107C68(self, self->work, (char *)self + 0x5B0);
+                    /* casts: the actor starts with cObj's fields, and its PEN_INFO records are
+                     * at 0x5B0, which cEm00.h has as a flag word */
+                    func_00107C68((struct cObj *)self, &self->cloth,
+                                  (PEN_INFO *)((char *)self + 0x5B0));
                 }
             }
         }

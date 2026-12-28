@@ -28,7 +28,7 @@ extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
  * target, turns toward it within 3.0, and goes back to mode 0 at the
  * motion's end. Motion flag 0x100 slows the enemies to 0.02 (stepArg 4) or
  * 0.05. The heat switch (func_00123938) ends the state at once; otherwise
- * motion flag 0x800 is set and unk674 becomes 0.05. */
+ * motion flag 0x800 is set and clothPush becomes 0.05. */
 __attribute__((section(".text.func_00112CB8")))
 void func_00112CB8(pl00 *self)
 {
@@ -149,5 +149,5 @@ void func_00112CB8(pl00 *self)
         return;
     }
     self->base.seqFlags |= 0x800;
-    self->unk674 = 0.05f;
+    self->clothPush = 0.05f;
 }
