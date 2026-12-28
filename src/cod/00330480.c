@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 
 extern int D_003DA380[4];

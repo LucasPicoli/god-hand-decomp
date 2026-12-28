@@ -2,7 +2,7 @@
  *
  * When logging is on (D_003EE320 non-zero), sftst_DebWrite formats the
  * handle's counters into one line (func_003A6C58 is sprintf) and appends
- * it to the log ring D_003EE328 (func_003A57C4 is strcat), wrapping the
+ * it to the log ring D_003EE328 (func_003A57C4 is strcpy), wrapping the
  * write position when the ring is nearly full.
  *
  * Field names are ours; offsets are exact.

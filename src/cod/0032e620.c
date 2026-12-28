@@ -1,4 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
+#include "godhand/devPath.h"
 
 extern void ADXSTM_BindFileNw(int a0, int a1, int a2, int a3, int a4);
 extern void func_00328C80(int a0, int a1, int a2);
@@ -6,7 +8,6 @@ extern void func_003280D8(int a0, int a1);
 extern void ADXSTM_SetEos(int a0, int a1);
 extern void func_0032F4B8(int a0, int a1);
 extern void AIXSJD_Start(int a0);
-extern unsigned int strlen(char *s);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
 extern void SFLIB_SetErr(int a0, int a1);
 
@@ -38,12 +39,12 @@ void aixp_start_stm(void *a0) {
 }
 
 __attribute__((section(".text.htci_is_inc_colon")))
-int htci_is_inc_colon(char *o) {
-    unsigned int len = strlen(o);
+int htci_is_inc_colon(const char *name) {
+    unsigned int len = strlen(name);
     unsigned int n = len > 0x10 ? 0x10 : len;
     unsigned int i;
     for (i = 0; i < n; i++) {
-        if (o[i] == ':') return 1;
+        if (name[i] == ':') return 1;
     }
     return 0;
 }

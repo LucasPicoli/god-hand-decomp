@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
 
@@ -6,7 +7,6 @@ extern unsigned int strlen(const char *);
 extern const char D_0045C210[] __attribute__((aligned(8)));
 extern char D_0077BE80[] __attribute__((aligned(8)));
 extern const char D_0045C208[];
-extern void func_003A53A8(char *, const char *);
 extern void func_0032D9B8(void *, char *, int);
 extern void func_002E0DE8(int, int, int, const char *, ...);
 extern char D_0076E910[];

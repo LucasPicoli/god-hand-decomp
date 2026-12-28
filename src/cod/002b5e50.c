@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/CustomIDWork.h"
 #include "godhand/criAix.h"
+#include "godhand/criFs.h"
 #include "godhand/criSj.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void *);
@@ -9,8 +10,6 @@ extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void *);
 extern void adxt_Pause(void *, void *);
 extern void NoOp_33E6B0(void);
-extern void func_003A57C4(void *, void *);
-extern void func_003A53A8(void *, void *);
 extern void Forward33B790_340AE8(void *);
 
 __attribute__((section(".text.func_002B5E50")))

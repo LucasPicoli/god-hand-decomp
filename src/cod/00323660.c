@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 
 extern void adxf_SetCmdHstry(int a, int b, void *c, void *d, int e);
@@ -9,11 +10,8 @@ extern void Forward33BC48_33BD48(void);
 extern void Forward33BC48_33BD60(void);
 extern void Forward33BC48_33BD90(void);
 extern int MWSFD_GetUsePicUsr(void);
-extern void htci_get_finf(int a0, int *out);
-extern void htci_conv_fname(int a0, int *p);
 extern void SRD_SetHistory(int);
 extern void SRD_SceClose(int);
-extern int D_003DA250;
 
 __attribute__((section(".text.func_00323660")))
 void *func_00323660(void *a0, void *a1) {
@@ -112,16 +110,16 @@ int sfbuf_CreateSj(int *d, int a1, int a2, int a3) {
 }
 
 __attribute__((section(".text.htCiIsExistFile")))
-int htCiIsExistFile(int a0) {
+int htCiIsExistFile(char *name) {
     int local[4];
     int r;
 
-    if (a0 == 0) return 0;
-    htci_get_finf(a0, local);
+    if (name == 0) return 0;
+    htci_get_finf(name, local);
     if (local[1] == 0) {
-        htci_conv_fname(a0, &D_003DA250);
+        htci_conv_fname(name, D_003DA250);
         SRD_SetHistory(0x4200);
-        r = SRD_SceOpen(&D_003DA250, 1);
+        r = SRD_SceOpen(D_003DA250, 1);
         SRD_SetHistory(0x4201);
         if (r < 0) return 0;
         SRD_SetHistory(0x4300);

@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 
-extern void func_003A53A8(char *, char *);
 extern unsigned int strlen(const char *);
 
 typedef signed char    Sint8;
