@@ -8,7 +8,6 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
 extern float Tramp_001F7DF8_00101E28(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
@@ -94,7 +93,7 @@ void cEm00_moveJumpToPlayer(cEm00 *self)
         VU0_VMUL_XYZ(4, 4, 5);
         VU0_SQC2(4, &fr, 0x40);
         MtxInitRotY(fr.rot, self->rot.y);
-        CopyVec3ToField30_147C40(fr.rot, (float *)self->pos);
+        CopyVec3ToField30_147C40(fr.rot, self->pos);
         {
             cVec *ofs = &fr.ofs;
 

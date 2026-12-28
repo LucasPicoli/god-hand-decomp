@@ -13,8 +13,8 @@ extern "C" {
 #include "godhand/cVec.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 
 /* A helper, not self->base.partNum in the loop test: the plain read is
  * 295 words against retail's 283. */
@@ -107,7 +107,7 @@ int func_001977B0(cOmBreakOne *self)
                 pos.x = ret.x;
                 pos.y = ret.y;
                 pos.z = ret.z;
-                CopyVec3ToField30_147C40(child->mtxLocal, &pos.x);
+                CopyVec3ToField30_147C40(child->mtxLocal, &pos);
             }
         }
     }

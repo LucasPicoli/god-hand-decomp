@@ -8,7 +8,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 
 typedef struct Frame270 {
     float mtx[16];
@@ -111,7 +110,7 @@ int func_00270DB0(cEm00 *self)
 
     VU0_SQC2_VF0_MEM(&f.local, 0);
     MtxInitRotY(f.mtx, self->rot.y);
-    CopyVec3ToField30_147C40(f.mtx, (float *)self->pos);
+    CopyVec3ToField30_147C40(f.mtx, self->pos);
     MtxInverse(f.inv, f.mtx);
     p1 = &f.p1;     /* bound: &f.p1 at the three uses is 11 words off */
     VU0_LQC2(4, pl->pos, 0);

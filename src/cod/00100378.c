@@ -1,8 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void MtxInitRotY(void *a0, float angle);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
-extern void MtxInverse(void *a0, void *a1);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
 extern char D_005CAE50[];
@@ -16,6 +13,7 @@ extern float D_003BD880[];
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
+#include "godhand/mtx.h"
 
 
 
@@ -26,8 +24,8 @@ __attribute__((section(".text.func_00260A10")))
 void func_00260A10(char *this, int idx, float *dst)
 {
     char frame[0xC0];
-    char *m;
-    char *inv;
+    float *m;
+    float *inv;
     char *tmp;
     int b;
     int obj;
@@ -41,10 +39,11 @@ void func_00260A10(char *this, int idx, float *dst)
     if (ok) obj = *(int *)(*(int *)(this + 0x278) + idx * 4); else obj = 0;
     if (obj == 0) return;
     VU0_SQC2_VF0(frame, 0x90);
-    m = frame + 0x10;
+    /* (float *): the two matrices are in the char frame, at 0x10 and 0x50 */
+    m = (float *)(frame + 0x10);
     MtxInitRotY(m, *(float *)(this + 0x104));
-    CopyVec3ToField30_147C40((float *)m, *(float **)(this + 0xF0));
-    inv = frame + 0x50;
+    CopyVec3ToField30_147C40(m, *(cVec **)(this + 0xF0)); /* cGameObj.pos (this is untyped) */
+    inv = (float *)(frame + 0x50);
     MtxInverse(inv, m);
     tmp = frame + 0xB0;
     VU0_LQC2(4, *(char **)(obj + 0xF0), 0);

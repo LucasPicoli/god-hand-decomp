@@ -19,7 +19,6 @@ typedef struct cOmBreakEight {
 
 extern void func_001BE740(char *p);
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 extern unsigned char GetField_54_173900(unsigned char *a0);
 
 static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
@@ -53,7 +52,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec)
             float mtx[16] __attribute__((aligned(16)));
 
             MtxInitRotVec(mtx, &rec->rot, 0);
-            CopyVec3ToField30_147C40(mtx, &rec->pos.x);
+            CopyVec3ToField30_147C40(mtx, &rec->pos);
             MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
             MtxCopy(rec->mtx, mtx);
         }

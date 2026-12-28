@@ -6,12 +6,12 @@
 #include "godhand/cFxTrail.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
 extern void *StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void MtxCopy(void *dst, void *src);
-extern void CopyVec3ToField30_147C40(float *a0, float *a1);
 
 #define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
 #define FXTRAIL_K68   1L
@@ -208,7 +208,7 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
     }
     MtxCopy(mp, CallThenReturnPlusB0_002B6420_2B61B0(self));
     VU0_SQC2_VF0_MEM(&zero, 0);
-    CopyVec3ToField30_147C40(mp, (float *)zp);
+    CopyVec3ToField30_147C40(mp, zp);
     self->life = self->param->life + 1;
     if (FXPT_PART(self) != 0 && FXPT_OWNER(self) == 0) {
         return 0;

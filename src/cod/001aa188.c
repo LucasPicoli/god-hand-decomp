@@ -14,7 +14,6 @@ extern void cModel_calcParts(void *a0);
 extern void cModel_calcWorldParts(void *a0);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void CopyVec3ToField30_147C40(void *a0, void *a1);
 extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
 extern int MtxCopy();
 #include "godhand/objField.h"
@@ -114,7 +113,8 @@ void func_001AA188(void *a0)
             MtxInitRotVec((float *)m1, (const cVec *)e10, 0);
             m1 = 0;
             m2 = frame + 0x40;
-            CopyVec3ToField30_147C40(m2, e);
+            /* (float *), (const cVec *): m2 and e are char * too; e points at this record's pos. */
+            CopyVec3ToField30_147C40((float *)m2, (const cVec *)e);
             m2 = 0;
             m3 = frame + 0x40;
             MtxMulScaleVec(m3, m3, e40);

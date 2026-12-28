@@ -9,7 +9,6 @@ extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void CopyVec3ToField30_147C40(void *a0, void *a1);
 extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
 extern int MtxCopy();
 #include "godhand/objField.h"
@@ -126,7 +125,8 @@ void func_0019CA58(void *a0)
             MtxInitRotVec(m1, (const cVec *)e10, 0);
             m1 = 0;
             m2 = buf.mtx;
-            CopyVec3ToField30_147C40(m2, e);
+            /* (const cVec *): e is a char * too; it points at this record's pos. */
+            CopyVec3ToField30_147C40(m2, (const cVec *)e);
             m2 = 0;
             m3 = buf.mtx;
             MtxMulScaleVec(m3, m3, e40);

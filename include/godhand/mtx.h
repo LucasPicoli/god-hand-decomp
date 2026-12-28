@@ -14,6 +14,9 @@ void MtxInitRotY(float *mtx, float angle);
  * MtxInitRotVec__FR7cMatrixRC4cVecUc. */
 void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order);
 
+/* Set mtx's translation, row 3, to pos's x, y and z (0x147C44, 0x147C4C, 0x147C58); its w stays. */
+void CopyVec3ToField30_147C40(float *mtx, const cVec *pos);
+
 /* dst = the inverse of src. */
 void MtxInverse(float *dst, float *src);
 
