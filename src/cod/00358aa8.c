@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sfdSys.h"
 #include "godhand/sfbufCnt.h"
+#include "godhand/Sfd.h"
 
 typedef struct SfdCreatePrm {
     int words[0x11];                        /* 0x44 bytes */
@@ -21,12 +22,6 @@ typedef struct SfdVptsInfo {
     void *ptr;
     int cnt;
 } SfdVptsInfo;
-
-typedef struct SfdUsrCb {
-    int fn;
-    int a1;
-    int a2;
-} SfdUsrCb;
 
 typedef struct SfdSeekObj {
     char unk000[0xDC4];

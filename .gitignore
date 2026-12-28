@@ -3242,7 +3242,6 @@
 !include/godhand/SfdVidSetup.h
 !include/godhand/SfdDec.h
 !include/godhand/sftimTrk.h
-!include/godhand/sfdRing.h
 !include/godhand/mwsfPlay.h
 !include/godhand/espSpawn.h
 !include/godhand/effectPos.h

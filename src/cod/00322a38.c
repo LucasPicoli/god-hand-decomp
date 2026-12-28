@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
+#include "godhand/Sfd.h"
 
 extern void SFLIB_SetErr(int, int);
 extern void UTY_MemcpyByte(int, int, int);
@@ -7,7 +8,6 @@ extern char D_00766C28[];
 extern void func_0036D7E0(int);
 extern char D_003F2048[];
 extern void func_0032A6D0(int);
-extern void func_0034C2A0(int, int, int);
 extern void SFBUF_SetTermFlg(int, int, int);
 extern void ADXT_SetOutVol(int);
 extern void UTY_MemsetDword(int, int, int);
@@ -39,7 +39,11 @@ __attribute__((section(".text.func_00349BA8")))
 void func_00349BA8(int a0) { func_0032A6D0((*(int *)((char *)(*(int *)((char *)a0 + 0x2004)) + 0x0))); }
 
 __attribute__((section(".text.SFMEM_GetWrite")))
-void SFMEM_GetWrite(int a0, int a1, int a2) { func_0034C2A0(a0, (*(int *)((char *)a0 + 0x1f44)), a1); }
+void SFMEM_GetWrite(struct SftimHn *hn, SfdRbSpan *span)
+{
+    /* (int *), (char *): the track number at 0x1F44 has no name yet */
+    func_0034C2A0(hn, *(int *)((char *)hn + 0x1f44), span);
+}
 
 __attribute__((section(".text.func_0034BA40")))
 void func_0034BA40(int a0, int a1) { SFLIB_SetErr(a0, 0xff000a01); }

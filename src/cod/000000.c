@@ -1,3 +1,4 @@
+#include "godhand/Sfd.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cObjSimple.h"
@@ -1046,12 +1047,11 @@ void Obj0000_Call_00328C80_If_NonNull(void *arg0) {
     func_00328C80(arg0);
 }
 
-extern void func_0034C378();
-
 __attribute__((section(".text.Obj0000_Call_0034C378_Field_1F44")))
-void Obj0000_Call_0034C378_Field_1F44(unsigned char *a0, void *a1, void *a2)
+void Obj0000_Call_0034C378_Field_1F44(unsigned char *a0, int a1, int a2)
 {
-    func_0034C378(a0, *(int *)(a0 + 0x1F44), a1, a2);
+    /* (struct SftimHn *): this function has the handle as an unsigned char * */
+    func_0034C378((struct SftimHn *)a0, *(int *)(a0 + 0x1F44), a1, a2);
 }
 
 __attribute__((section(".text.sfmpv_FixedStartTtu")))

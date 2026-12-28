@@ -108,6 +108,28 @@ typedef struct SfdHdInf {
 } SfdHdInf;
 typedef char SfdHdInf_size_check[(sizeof(SfdHdInf) == 0x894) ? 1 : -1];
 
+/* Stream joints by channel id 0xBC..0xFF. */
+typedef struct SfdSjTbl {
+    char unk000[0x40];
+    void *sj[0x44];             /* 0x040 */
+    int unk150;                 /* 0x150 */
+    int unk154;                 /* 0x154 */
+} SfdSjTbl;
+
+/* Channel ids of the SFD ring buffer; SFD_CH_NONE when absent. */
+#define SFD_CH_NONE 8
+
+typedef struct SfdChIds {
+    char unk00[8];
+    SfdSjTbl *sjTbl;            /* 0x08 */
+    int unk0C;
+    int sj;                     /* 0x10 the input channel, read at 0x34E3D0 */
+    int video;                  /* 0x14 sfmps_CopyVideo writes to it (0x34EE64) */
+    int audio;                  /* 0x18 sfmps_CopyAudio writes to it (0x34EC94) */
+    int other;                  /* 0x1C */
+} SfdChIds;
+typedef char SfdChIds_size_check[(sizeof(SfdChIds) == 0x20) ? 1 : -1];
+
 typedef struct SftimHn {
     char unk000[0x38];
     int mode;                   /* 0x38 */
@@ -122,9 +144,13 @@ typedef struct SftimHn {
     struct SfdCnt cnt;          /* 0x9F8 */
     int cond[0xC9];             /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
     SftimWork tim;              /* 0xD30 */
-    char unk11E8[0x1310 - 0x11E8];
+    char unk11E8[0x12E0 - 0x11E8];
+    SfdUsrCb usrCb;             /* 0x12E0 */
+    char unk12EC[0x1310 - 0x12EC];
     SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
-    char unk16B0[0x1FC0 - 0x16B0];
+    char unk16B0[0x1F74 - 0x16B0];
+    SfdChIds ch;                /* 0x1F74 */
+    char unk1F94[0x1FC0 - 0x1F94];
     struct SfdWork *work;       /* 0x1FC0 */
     char unk1FC4[4];
     int vidCh;                  /* 0x1FC8 track of the video stream */
@@ -135,6 +161,9 @@ typedef struct SftimHn {
 } SftimHn;
 typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
 typedef char SftimHn_tim_check[((int)&((SftimHn *)0)->tim == 0xD30) ? 1 : -1];
+typedef char SftimHn_usrCb_check[((int)&((SftimHn *)0)->usrCb == 0x12E0) ? 1 : -1];
+typedef char SftimHn_ch_check[((int)&((SftimHn *)0)->ch == 0x1F74) ? 1 : -1];
+typedef char SftimHn_work_check[((int)&((SftimHn *)0)->work == 0x1FC0) ? 1 : -1];
 typedef char SftimHn_size_check[(sizeof(SftimHn) == 0x3740) ? 1 : -1];
 
 /* User data buffer: pointer and length. */
@@ -190,16 +219,6 @@ typedef struct SfdOut {
     int f28;                    /* 0x28 */
     int f2C;                    /* 0x2C */
 } SfdOut;
-
-/* Channel ids of the SFD ring buffer; SFD_CH_NONE when absent. */
-#define SFD_CH_NONE 8
-
-typedef struct SfdChIds {
-    char unk00[0x14];
-    int audio;                  /* 0x14 */
-    int video;                  /* 0x18 */
-    int other;                  /* 0x1C */
-} SfdChIds;
 
 /* The picture frame buffer setup in SfdWork. */
 typedef struct SfdFrmCfg {
@@ -276,10 +295,15 @@ typedef struct SfdWork {
     long time;                  /* 0x1120 */
     char unk1128[0x1198 - 0x1128];
     ViBuf vi;                   /* 0x1198 the video input ring buffer */
-    char unk11F8[0x1F74 - 0x11F8];
-    SfdChIds ch;                /* 0x1F74 */
+    /* 0x11F8 what mpegError was last called with (0x356628): the callback's number, which is 0 for
+     * an error (0x3564CC), or -1 after setup (0x35657C) */
+    int cbType;
+    char *errMsg;               /* 0x11FC the error message, which func_003565D0 returns */
 } SfdWork;
-typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1F98) ? 1 : -1];   /* ch ends at 0x1F94; the long fields round it to 8 */
+/* The handle has it at 0x23A8 (0x354670, 0x354684), and its next member at 0x35A8 (0x34AC88). */
+typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1200) ? 1 : -1];
+typedef char SfdWork_vi_check[((int)&((SfdWork *)0)->vi == 0x1198) ? 1 : -1];
+typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
 
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */
 extern void Thunk_func_0033B658(char *guard);
@@ -338,6 +362,21 @@ extern void sfhds_CopyFhd(SfdHdInf *dst, SfdHdInf *src);
 extern void sfhds_SetHdrSeek(SftimHn *hn);
 extern int sfhds_SetHdrRaw(SftimHn *hn, char *raw, int len);
 extern void SFHDS_ReprocessHdr(SftimHn *hn);
+
+/* Copy len bytes from src into channel ch's ring buffer. For channel 1, a pts of 0 or more is
+ * queued as their time stamp (0x34F27C-0x34F2AC). For channel 2, pts goes to the user data callback
+ * D_003EE2FC, when there is one (0x34F2D4-0x34F2E8). Other channels don't use it. Returns 1, or an
+ * error code, or 0 when the buffer or the time stamp queue has no room or the callback returns -1
+ * (0x34F2F4). */
+extern int sfmps_CopyDstBuft(SftimHn *hn, int ch, char *src, int len, long pts);
+/* Set the end flag of each channel the handle has, then SFMPVP_Flush(hn, flag). */
+extern void sfmps_SetTermDst(SftimHn *hn, int flag);
+/* 1 when the end flag (bit 0) of every channel the handle has is set, else 0. */
+extern int sfmps_GetTermDst(SftimHn *hn);
+
+/* Flush the video input buffer, the first time only (0x3569B0); arg is stored at SfdWork + 0x1148
+ * (0x3569C0). */
+extern void SFMPVP_Flush(SftimHn *hn, int arg);
 
 /* The picture count callbacks (conditions 0x24 and 0x25). */
 typedef void (*SfdPicCntFn)(SftimHn *hn, int picType, SfdErr *inf);

@@ -1,5 +1,5 @@
-/* cygnus-2.96: SFD video time marks: record the first and last time stamps and the mark, then hand the
- * data on. */
+/* cygnus-2.96: SFD audio time marks: record the first and last time stamps and the mark, then hand
+ * the data on. */
 #include "godhand/sftim.h"
 
 typedef struct {
@@ -12,27 +12,25 @@ typedef struct {
     int first;
     char pad34[4];
     int mark;
-} SfdVideoTime;
+} SfdAudioTime;
 
 typedef struct {
     char pad0[8];
-    SfdVideoTime *tm;
+    SfdAudioTime *tm;
     char padC[0xC];
-    int video;
-} SfdVideoCh;
+    int audio;                  /* 0x18 as SfdChIds.audio */
+} SfdAudioCh;
 
 typedef struct {
     char pad0[0x1F74];
-    SfdVideoCh ch;
-} SfdVideoView;
-
-extern int sfmps_CopyDstBuft(void *w, int ch, char *src, int len, long pts);
+    SfdAudioCh ch;
+} SfdAudioView;
 
 __attribute__((section(".text.sfmps_CopyAudio")))
-int sfmps_CopyAudio(SfdVideoView *s, int t, char *src, int len, long pts)
+int sfmps_CopyAudio(SfdAudioView *s, int t, char *src, int len, long pts)
 {
-    SfdVideoCh *ch;
-    SfdVideoTime *tm;
+    SfdAudioCh *ch;
+    SfdAudioTime *tm;
     int v;
 
     if (GetArrayElemA0C_35A1C8(s, 6) == 0) {
@@ -60,5 +58,6 @@ int sfmps_CopyAudio(SfdVideoView *s, int t, char *src, int len, long pts)
         tm->tmin0 = (pts < tm->tmin0) ? pts : tm->tmin0;
         tm->tmin1 = (pts < tm->tmin1) ? pts : tm->tmin1;
     }
-    return sfmps_CopyDstBuft(s, ch->video, src, len, pts);
+    /* (SftimHn *): SfdAudioView is this file's view of the handle */
+    return sfmps_CopyDstBuft((SftimHn *)s, ch->audio, src, len, pts);
 }

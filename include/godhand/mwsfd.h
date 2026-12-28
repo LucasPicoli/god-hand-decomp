@@ -144,25 +144,6 @@ typedef struct MwsfsfxFrm {
     MwsfsfxFrmInf frm;          /* 0x60 */
 } MwsfsfxFrm;
 
-/* Channel ids of a playback handle; SFD_CH_NONE if unused. */
-/* Stream joints by channel id 0xBC..0xFF. */
-typedef struct SfdSjTbl {
-    char unk000[0x40];
-    void *sj[0x44];             /* 0x040 */
-    int unk150;                 /* 0x150 */
-    int unk154;                 /* 0x154 */
-} SfdSjTbl;
-
-typedef struct SfdChSet {
-    char unk00[8];
-    SfdSjTbl *sjTbl;            /* 0x08 */
-    int unk0C;
-    void *sj;                   /* 0x10 the input stream joint */
-    int chB;                    /* 0x14 */
-    int chA;                    /* 0x18 */
-    int chC;                    /* 0x1C */
-} SfdChSet;
-
 typedef struct SfdBufInf {
     char unk00[0xC];
     int minFill;                /* 0xC */
@@ -205,7 +186,7 @@ typedef struct SfdHn {
     char unk0A68[0xD30 - 0xA68];
     SftimWork tim;              /* 0x0D30 the timing work, as SftimHn.tim */
     char unk11E8[0x1F74 - 0x11E8];
-    SfdChSet ch;                /* 0x1F74 */
+    SfdChIds ch;                /* 0x1F74 */
     char unk1F94[0x1FB8 - 0x1F94];
     SfdSeek seek;               /* 0x1FB8 */
     char unk1FDC[0x2004 - 0x1FDC];
