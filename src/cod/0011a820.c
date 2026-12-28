@@ -78,7 +78,7 @@ void ChargeObj_updateAuraEffect(ChargeObj *self) {
     }
 }
 
-/* EspAnim, EspData and their flags come from espSys.h. */
+/* EspAnim, espSpawn and their flags come from espSys.h. */
 
 extern void UpdateObjByIndexedOp_2FBE50(EspAnim *self);
 
@@ -90,7 +90,7 @@ int EspAnim_step(EspAnim *self) {
     if (self->frameNum == 0) {
         return 0;
     }
-    if ((self->data->flags & ESP_DATA_PAUSE) == 0 && (self->lockFlags & 1) != 0) {
+    if ((self->data->flags & ESP_DATA_PAUSE) == 0 && (self->u.byte[1] & ESP_ANIM_CLOCK_B1) != 0) {
         func_002FA350(&self->frame);
     } else if ((D_00747A84 & SYSFLAG_SLOWMO) != 0) {
         func_002FA350(&self->frame);

@@ -12,24 +12,10 @@
 #define GODHAND_ESPSPAWN_H
 
 #include "godhand/cObjBase.h"         /* cObj, cEffectParam */
+#include "godhand/espSys.h"           /* espSpawn */
 
-#define ESP_SPAWN_STRIDE      0x2F0
 #define ESP_SPAWN_NO_OWNER    -1      /* lock: no owner needed */
 #define ESP_SPAWN_LOCK_OWNER  -4      /* lock: the owner must be gone */
-
-/* A spawn record. */
-typedef struct espSpawn {
-    char unk000[0xBE];
-    signed char lock;                   /* 0x0BE */
-    char unk0BF[0x128 - 0xBF];
-    unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
-    char unk129[0x136 - 0x129];
-    unsigned char group;                /* 0x136 matches cEffectParam.unk74 */
-    char unk137[0x2A0 - 0x137];
-    unsigned int eventId;               /* 0x2A0 packed id of the event object */
-    char unk2A4[ESP_SPAWN_STRIDE - 0x2A4];
-} espSpawn;
-typedef char espSpawn_size_check[sizeof(espSpawn) == ESP_SPAWN_STRIDE ? 1 : -1];
 
 /* The head of an effect's EST data (func_00306030); its spawn records follow. */
 typedef struct estHeader {
