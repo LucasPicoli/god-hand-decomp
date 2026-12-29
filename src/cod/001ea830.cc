@@ -90,9 +90,7 @@ void func_001EA830(DogRace *self)
         flags &= ~0x08000000;
         D_00747A80 = flags;
         for (int i = 0; i < DOGRACE_DOG_NUM; i++) {
-            /* scroll[] is typed int; cScrArray_SearchScroll returns the object
-             * (002c5420.c:6-17), whose position pointer is read at 0xF0 (0x1EA920). */
-            cModel *poly = (cModel *)self->scroll[10 + i];
+            cModel *poly = self->scroll[10 + i];
 
             if (poly != 0) {
                 cVec pos;

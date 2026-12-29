@@ -1,60 +1,41 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/bitWord.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cActionButton.h"
 #include "godhand/vu0.h"
 #include "godhand/cVec.h"
 #include "godhand/cNode.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cCockBossBar.h"
+#include "godhand/cIDBase.h"
+#include "godhand/gameWork.h"
 
-extern void cIDBase_trans(void *p);
 extern int Rnd(void);
 extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
 extern void func_002B6230(void *self, void *v);
 extern long func_001B8030(void *obj);
 
-#define DRAW_FLAG_ENABLED  0x20000000   /* IdDrawObj.flags: the display is switched on */
-#define SYS_HIDE_BIT       3            /* sysState.flags: bit 3 hides every display */
-
+/* The boss, as far as the bar's draw reads it. */
 typedef struct IdOwner {
     char unk000[0x548];
     short hp;                           /* 0x548 */
 } IdOwner;
 
-typedef struct IdDrawObj {
-    char unk00[0x94];
-    void *child;                        /* 0x94 */
-    char unk98[4];
-    IdOwner *owner;                     /* 0x9C */
-    unsigned int flags;                 /* 0xA0 */
-} IdDrawObj;
-
-typedef struct SysState {
-    int flags;                          /* 0x00 */
-    char unk04[4];
-    int pause;                          /* 0x08 negative while the game is paused */
-} SysState;
-
-extern SysState D_00747A24;
-
-/* Draw the display when its owner is alive and switched on, the game is not paused or hidden, and the save state allows it. */
+/* Draw the boss bar when it has its data and a boss with hp left, is ready, neither game flag
+ * stops the displays and the save state's bit 0 is clear. */
 __attribute__((section(".text.IdDrawObj_transIfShown")))
-void IdDrawObj_transIfShown(IdDrawObj *self)
+void IdDrawObj_transIfShown(cCockBossBar *self)
 {
-    unsigned long flags;
-    unsigned long bit;
-
-    if (self->child == 0) return;
-    if (self->owner == 0) return;
-    flags = D_00747A24.flags;
-    bit = (flags >> SYS_HIDE_BIT) & 1;
-    if (bit) return;
-    if (D_00747A24.pause < 0) return;
-    if (self->owner->hp == 0) return;
-    if ((self->flags & DRAW_FLAG_ENABLED) == 0) return;
+    if (self->data == 0) return;
+    if (self->unk9C == 0) return;
+    if (TestBitOf(GAMEWORK_AT(flags), GAMEWORK_HIDE_UI_BIT)) return;
+    if (GAMEWORK_AT(unk58C) & GAMEWORK_58C_BIT31) return;
+    if (((IdOwner *)self->unk9C)->hp == 0) return; /* cast: unk9C is the boss */
+    if ((self->unkA0 & COCKBOSSBAR_F_READY) == 0) return;
     if (cCoreSave_getStateBit0(&D_00569B70) != 0) return;
-    cIDBase_trans(self);
+    cIDBase_trans(&self->base);
 }
 
 #define LAYER_A  0x1E

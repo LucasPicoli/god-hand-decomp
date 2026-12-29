@@ -2,8 +2,6 @@
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
 
-extern void cIDBase(void *);
-
 /* -- PERMANENT (bnel/beql) — stay in monolithic asm/cod/000000 ------------ */
 /* func_001F20F8 (beql+bnel, 0x324 B) stays in monolithic — PERMANENT.      */
 /* func_001F2428 (bnel, 0x110 B) stays in monolithic — PERMANENT.           */
@@ -62,9 +60,9 @@ void *func_001F2708(void *a0) {
     int i;
 
     *(int *)this = 0;
-    cIDBase(this + 0x10);
+    cIDBase(&((IdUi *)this)->id);      /* cast: this walks the IdUi as bytes */
 
-    /* this is the IdUi defined below, kept as bytes here: work[] starts at 0x60 */
+    /* this is an IdUi (CustomIDPanel.h), kept as bytes here: work[] starts at 0x60 */
     p = (CustomIDWork *)(this + 0x60);
     /* `i != -1`, not `i >= 0`: retail materialises -1 and closes with bne. */
     for (i = 0x11; i != -1; i--) {
@@ -72,7 +70,7 @@ void *func_001F2708(void *a0) {
         p++;
     }
 
-    cIDBase(this + 0x930);
+    cIDBase(&((IdUi *)this)->id2);     /* cast: as above */
 
     /* IdUi.sub[] starts at 0x980 */
     p = (CustomIDWork *)(this + 0x980);
@@ -94,20 +92,6 @@ extern void CustomIDOwner_setPanelState(void *p, int a);
 #define UI_SUB_TITLE      2             /* the sub display's title work */
 #define UI_IDDATA_KIND    0x15
 #define UI_TITLE_MESS     0x300F
-
-/* Two cIDBase displays, each with its CustomIDWork records. */
-typedef struct IdUi {
-    char unk000[0x10];
-    cIDBaseObj id;                              /* 0x010 */
-    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
-    CustomIDWork work[UI_MAIN_WORK_NUM];        /* 0x060 */
-    char unk918[0x930 - 0x918];
-    cIDBaseObj id2;                             /* 0x930 */
-    char unk978[0x980 - 0x930 - sizeof(cIDBaseObj)];
-    CustomIDWork sub[UI_SUB_WORK_NUM];          /* 0x980 */
-} IdUi;                                         /* 0xAF4 */
-
-typedef char IdUi_id2_check[((int)&((IdUi *)0)->id2 == 0x930) ? 1 : -1];
 
 /* Build the 18 custom-ID works of a UI object's main display and the 3 of its sub display, hide the main works, set the sub title message and run the final setup step. */
 __attribute__((section(".text.IdUi_initWorks")))

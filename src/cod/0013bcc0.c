@@ -6,7 +6,6 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cIDBase.h"
 
-extern void cIDBase_trans(void *);
 extern void CustomIDWork_SetMessNo(void *work, int messNo);
 extern void func_001415E8(void *self, int arg);
 extern long D_007474A0[];
@@ -149,4 +148,11 @@ void cCockActButton_refillEntries(cCockActButton *self) {
     } while (i < COCKACTBUTTON_WORK_NUM);
     self->active = 0;
     self->step = 0;
+}
+
+/* Draw the display that is passed in. The method table of cCockAlert holds it (0x41DCAC). */
+__attribute__((section(".text.Tramp_func_002AAC28_0013C508")))
+void Tramp_func_002AAC28_0013C508(cIDBaseObj *self)
+{
+    cIDBase_trans(self);
 }

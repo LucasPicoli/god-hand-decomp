@@ -3,8 +3,6 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
 
-extern float D_005680F0[];
-
 #define DEAL_FRAMES 20
 
 /* Deal one card to the player: wait, slide it onto the table, then pick the next state. */
@@ -27,16 +25,16 @@ void BlackJack_UpdateDealPlayer(BlackJack *self)
         }
         break;
     case 2: {
-        float *pos = &D_005680F0[self->dealSlot * 4];
+        cVec *pos = &D_005680F0[self->dealSlot];
         float t = ((float)DEAL_FRAMES - (float)self->timer) / (float)DEAL_FRAMES;
         float start[4];
 
-        start[0] = pos[0] + 1.0f;
-        start[1] = pos[1];
-        start[2] = pos[2];
+        start[0] = pos->x + 1.0f;
+        start[1] = pos->y;
+        start[2] = pos->z;
         start[3] = 1.0f;
         *self->handA[self->dealSlot]->obj->pos =
-            t * (D_005680F0[self->dealSlot * 4] - start[0]) + start[0];
+            t * (D_005680F0[self->dealSlot].x - start[0]) + start[0];
         if (self->timer == 0) {
             int over;
 
@@ -82,16 +80,16 @@ void BlackJack_UpdateDealDealer(BlackJack *self)
         }
         break;
     case 2: {
-        float *pos = &D_005680F0[self->dealSlot * 4];
+        cVec *pos = &D_005680F0[self->dealSlot];
         float t = ((float)DEAL_FRAMES - (float)self->timer) / (float)DEAL_FRAMES;
         float start[4];
 
-        start[0] = pos[0] + 1.0f;
-        start[1] = pos[1];
-        start[2] = pos[2];
+        start[0] = pos->x + 1.0f;
+        start[1] = pos->y;
+        start[2] = pos->z;
         start[3] = 1.0f;
         *self->handA[self->dealSlot]->obj->pos =
-            t * (D_005680F0[self->dealSlot * 4] - start[0]) + start[0];
+            t * (D_005680F0[self->dealSlot].x - start[0]) + start[0];
         if (self->timer == 0) {
             int over;
 

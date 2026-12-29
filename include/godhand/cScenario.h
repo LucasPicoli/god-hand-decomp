@@ -52,7 +52,9 @@ typedef struct cScenarioScript {
 } cScenarioScript;
 
 typedef struct cScenario {
-    char unk00[0x1C];
+    char unk00[0x14];
+    unsigned char extraGame;      /* 0x14 the extra game is running */
+    char unk15[0x1C - 0x15];
     cTaskManager task;            /* 0x1C script steps; flags holds SCENARIO_F_* */
     char unk50[4];
     cScenarioTaskData taskData[16]; /* 0x54 one per task slot, cleared at start */
@@ -133,5 +135,12 @@ int cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *n
 int cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name);
 void cScenario_setOmBreak(cScenario *self, const char *name);
 void cScenario_setOmBreak_2C5318(cScenario *self, long name);
+
+/* The head of cScenario as the two functions below declare it. */
+struct RoomJumpTarget;
+/* Leave the extra game (0017d6b0.c). */
+void cScenario_endExtraGame(struct RoomJumpTarget *target);
+/* Leave the Kurohuku battle (event/cScenario.c). */
+void cScenario_endKurohukuBattle(struct RoomJumpTarget *target);
 
 #endif /* GODHAND_CSCENARIO_H */

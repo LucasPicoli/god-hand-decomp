@@ -6,7 +6,6 @@
 
 extern char D_0041DCC8[];
 extern void __builtin_delete(void);
-extern void cIDBase_trans(void *);
 
 /* Start a tutorial message once the pack is loaded: remember the message
  * number, raise the flag byte and hide entries 5 and 6. */

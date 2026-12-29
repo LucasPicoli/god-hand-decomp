@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/PanelObj.h"
+#include "godhand/Poker.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0();
 extern int CustomIDWork_SetNumber();
 extern int SetFlagOnEntries7C_1D51B8();
 extern int cIDBase_release();
-extern void cIDBase_trans(void *self);
 
 /* clone */
 
@@ -61,7 +61,12 @@ void func_001DD180(void *a0) { cIDBase_release((char *)a0 + 0x10); }
 
 
 __attribute__((section(".text.func_001DD1F8")))
-void func_001DD1F8(void *a0) { cIDBase_trans((char *)a0 + 0x10); }
+void func_001DD1F8(void *a0)
+{
+    Poker *self = a0;
+
+    cIDBase_trans(&self->id);
+}
 
 /* clone */
 

@@ -47,24 +47,24 @@ int JukeBox_Load(JukeBoxObj *self)
     self->unk20 = 0;
     self->unk05 = 0;
     if ((*(unsigned int *)(game + 0x588) & 0x8000000) != 0) {
-        self->unk10 = 1;
+        self->unk10[0] = 1;
     } else {
-        self->unk10 = 0;
+        self->unk10[0] = 0;
     }
     if ((D_00747A24[1] & 0x4000000) != 0) {
-        self->unk14 = 1;
+        self->unk10[1] = 1;
     } else {
-        self->unk14 = 0;
+        self->unk10[1] = 0;
     }
     if ((D_00747A24[1] & 0x2000000) != 0) {
-        self->unk18 = 1;
+        self->unk10[2] = 1;
     } else {
-        self->unk18 = 0;
+        self->unk10[2] = 0;
     }
     if ((D_00747A24[1] & 0x1000000) != 0) {
-        self->unk1C = 1;
+        self->unk10[3] = 1;
     } else {
-        self->unk1C = 0;
+        self->unk10[3] = 0;
     }
     SlotList_selectPrev(self);
     self->type = 0;

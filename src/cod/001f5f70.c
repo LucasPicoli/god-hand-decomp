@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_001F5F70, per-frame update of a menu screen: runs the current state's handler,
  * jumps to state 2 on pad bit 0x20000000, then keeps the screen's BGM event playing once its delay runs out. */
 #include "godhand/cSnd.h"
+#include "godhand/JukeBox.h"
 
 typedef struct MenuScreen {
     unsigned char unk0;
@@ -23,7 +24,6 @@ typedef struct MenuStateFn {
 
 extern MenuStateFn D_003BF0F8[];
 extern unsigned long D_00747640;
-extern void func_001F6680(MenuScreen *s);
 extern void func_001F6758(MenuScreen *s);
 extern void CustomID_toggleBit29(MenuScreen *s);
 extern int cSnd_BgmEvIsPlaying(void *snd, int ev);
@@ -37,7 +37,8 @@ void func_001F5F70(MenuScreen *s)
         s->state = 2;
         s->step = 0;
     }
-    func_001F6680(s);
+    /* (JukeBoxObj *): MenuScreen is this file's view of it */
+    func_001F6680((JukeBoxObj *)s);
     func_001F6758(s);
     CustomID_toggleBit29(s);
     if (--s->delay < 0) {

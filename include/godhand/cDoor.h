@@ -87,4 +87,9 @@ typedef char cDoorPoint_size_check[(sizeof(cDoorPoint) == 0x18) ? 1 : -1];
 
 extern void cRoomJump_setTblAddr(cRoomJump *self, int tbl);
 
+/* Set up a cRoomJump from the room's jump table (002af638.c). */
+void *func_002BE980(void *self, int tbl);
+/* Make record `id` of the jump table the next start position (cRoomJump.c). */
+void cRoomJump_setNextPos(void *self, unsigned short id, unsigned char kind, float *out);
+
 #endif

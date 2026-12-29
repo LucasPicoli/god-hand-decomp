@@ -451,6 +451,7 @@
 !src/cod/001ee768.c
 !src/cod/001f20.c
 !src/cod/001f29c0.c
+!src/cod/001f32a0.c
 !src/cod/001f7bd8.c
 !src/cod/001f7df8.c
 !src/cod/001f7e48.c
@@ -1813,6 +1814,8 @@
 !src/cod/0031b410.c
 !src/cod/001ebe00.c
 !src/cod/001ebf50.c
+!src/cod/001ec088.c
+!src/cod/001ec388.cc
 !src/cod/002990a0.c
 !src/cod/001c2558.c
 !src/cod/00298c58.c
@@ -2988,6 +2991,7 @@
 !src/cod/0012e990.c
 !src/cod/001717c0.c
 !src/cod/0012ead8.c
+!src/cod/0012ec58.c
 !src/cod/0012ed60.cc
 !src/cod/0037da28.c
 !src/cod/002c0840.c
@@ -3167,6 +3171,7 @@
 !src/cod/002965f0.c
 !src/cod/001d0fd8.c
 !src/cod/002aa1e0.c
+!src/cod/002aa410.c
 !src/cod/002ab2a0.c
 !src/cod/002a9ad0.c
 !src/cod/001f8488.c
@@ -3178,7 +3183,10 @@
 !src/cod/001d2cf0.c
 !src/cod/002a9bf0.c
 !src/cod/002aa6e0.c
+!src/cod/002aaef0.cc
+!src/cod/002aaff0.cc
 !src/cod/001d1d38.c
+!src/cod/001d1f30.c
 !src/cod/001cf340.c
 !src/cod/0017df88.c
 !src/cod/001ef8b8.c
@@ -3210,6 +3218,9 @@
 !include/godhand/cEvent.h
 !include/godhand/cHeatSys.h
 !include/godhand/cIDBase.h
+!include/godhand/bitWord.h
+!include/godhand/cIDBaseSize.h
+!include/godhand/cVecCtor.h
 !include/godhand/cIDManager.h
 !include/godhand/cMessage.h
 !include/godhand/cOm5a.h
@@ -3246,6 +3257,7 @@
 !include/godhand/PanelObj.h
 !include/godhand/Slot2.h
 !include/godhand/cModel.h
+!include/godhand/cModelFn.h
 !include/godhand/cEmSetParam.h
 !include/godhand/ScrCmdObj.h
 !include/godhand/cObj30E0.h
@@ -3517,6 +3529,7 @@
 !src/cod/00134458.c
 !src/cod/002cb3a8.c
 !src/cod/0013f558.c
+!src/cod/00140638.c
 !src/cod/001def48.c
 !src/cod/0017e058.c
 !src/cod/0012bf50.c
@@ -3540,6 +3553,8 @@
 !src/cod/001e3858.c
 !src/cod/001599b0.c
 !src/cod/00140c88.c
+!src/cod/00140e58.c
+!src/cod/001410a8.c
 !src/cod/0026e458.c
 !src/cod/0012e840.c
 !src/cod/00159200.c
@@ -3606,6 +3621,7 @@
 !src/cod/0011a820.c
 !src/cod/0015a590.c
 !src/cod/001f60d8.c
+!src/cod/001f6680.c
 !src/cod/001d5f50.c
 !src/cod/001496c0.c
 !src/cod/002f01b8.c
@@ -3619,6 +3635,7 @@
 !src/cod/00129ba0.c
 !src/cod/0012a108.c
 !src/cod/00141628.c
+!src/cod/00141678.c
 !src/cod/001efff8.c
 !src/cod/00195850.c
 !src/cod/00139c88.c

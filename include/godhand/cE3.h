@@ -31,7 +31,7 @@ typedef struct cE3World {
     char unk91[0x98 - 0x91];
     unsigned int edge;                  /* 0x98 buttons that went down this frame */
     char unk9C[0x58C - 0x9C];
-    int unk58C;                         /* 0x58C negative while no stage runs */
+    int unk58C;                         /* 0x58C bit 31 is GAMEWORK_58C_BIT31 (gameWork.h) */
     char unk590[0x5B0 - 0x590];
     unsigned short room;                /* 0x5B0 */
     char unk5B2[0x5E4 - 0x5B2];

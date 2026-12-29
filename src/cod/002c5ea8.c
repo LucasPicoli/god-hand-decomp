@@ -12,9 +12,9 @@
  *   mode, negative ones too, leaves v unset.
  * - Each colour channel is scaled and truncated in place, 0 when negative. */
 __attribute__((section(".text.func_002C5EA8")))
-void func_002C5EA8(cScrSpriteDraw *self, void *tex, unsigned int color, unsigned int mode,
-                   float x, float y, float w, float h, float angle,
-                   float u0, float v0, float u1, float v1, float scale)
+void func_002C5EA8(cScrSpriteDraw *self, void *tex, float x, float y, float w, float h,
+                   float angle, float u0, float v0, float u1, float v1, unsigned int color,
+                   unsigned int mode, float scale)
 {
     cScrVtx v[4];
     cScrTexCfg cfg;

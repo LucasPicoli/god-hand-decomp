@@ -75,4 +75,7 @@ void drawCircleLine(const void *p0, const void *p1, float r, unsigned int col);
 void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
                       int t0, int t1, void *cfg, int t3, int extra);
 
+/* Queue one grey quad over the whole screen (001de7c8.c). */
+void Gp_drawGreyScreenQuad(void *unused, int arg5, int arg6);
+
 #endif /* GODHAND_DRAWPRIM_H */

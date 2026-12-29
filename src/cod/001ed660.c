@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/ColiseumEmDisp.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/DogRace.h"
 
 extern int cIDBase_release();
-extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetDisp();
 extern int CustomIDWork_SetNumber();
 
@@ -80,7 +80,12 @@ void func_001F46E0(void *a0) { cIDBase_release((char *)a0 + 0x10); }
 
 
 __attribute__((section(".text.func_001F4758")))
-void func_001F4758(void *a0) { cIDBase_trans((char *)a0 + 0x10); }
+void func_001F4758(void *a0)
+{
+    ColiseumEmDisp *self = a0;
+
+    cIDBase_trans(&self->id);
+}
 
 /* clone */
 

@@ -4,7 +4,6 @@
 #include "godhand/PanelObj.h"
 #include "godhand/CustomIDWork.h"
 
-extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetNumber();
 extern int CustomIDWork_ResetColorAnim();
 extern int cCamManager_setSubScrCamera();
@@ -15,7 +14,12 @@ extern int CustomIDWork_SetDisp();
 
 
 __attribute__((section(".text.func_001DEE20")))
-void func_001DEE20(void *a0) { cIDBase_trans((char *)a0 + 0x10); }
+void func_001DEE20(void *a0)
+{
+    PanelObj *self = a0;
+
+    cIDBase_trans(&self->id);
+}
 
 /* clone */
 

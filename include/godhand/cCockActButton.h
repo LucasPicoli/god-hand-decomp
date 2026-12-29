@@ -1,5 +1,5 @@
 /* include/godhand/cCockActButton.h - cCockActButton, a cockpit id display
- * (kind 4) that keeps pointers to its 13 element entries; the first one's
+ * (kind 7) that keeps pointers to its 13 element entries; the first one's
  * position is mirrored at 0xA0.
  *
  * The class name is retail's: the vtable D_0041DC20 holds func_0013BC28 and

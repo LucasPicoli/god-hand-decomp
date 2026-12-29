@@ -1,20 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/DogRace.h"
-
-extern void cModel_calcParts(void *m);
-
-static inline void SetBit(int *w, int b) {
-    if ((unsigned int)b < 0x20) {
-        *w |= (int)(1L << b);
-    }
-}
-
-static inline void ClrBit(int *w, int b) {
-    if ((unsigned int)b < 0x20) {
-        *w &= ~(int)(1L << b);
-    }
-}
+#include "godhand/cModelFn.h"
 
 __attribute__((section(".text.func_001EBE00")))
 void func_001EBE00(DogRace *self, unsigned short idx, int flag) {

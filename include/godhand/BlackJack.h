@@ -14,6 +14,7 @@
 
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/cVecType.h"
 
 #define BLACKJACK_ELEM_NUM   45     /* CustomIDWork elements of the display */
 #define BLACKJACK_ELEM_NUMBER 2     /* the element that shows the bet or the payout */
@@ -26,6 +27,7 @@
 
 /* flags word at +0x1800 */
 #define BLACKJACK_FLAG_SETUP     0x1    /* phase 0 ran once */
+#define BLACKJACK_FLAG_CAN_BET   0x4    /* gold >= bet after the deal (0x1D23F0) */
 #define BLACKJACK_FLAG_BET_STEP  0x8    /* bet was changed this frame */
 
 /* states at +0x1804 */
@@ -103,5 +105,23 @@ void CustomIDWork_SetNumber_1D5760(BlackJack *self, int number);
 void func_001D6DD0(BlackJackCard *card, int animate);
 /* Turns a face-up card face down (heading pi, clears bit 3), or with animate set marks it turning (bit 4); nothing unless bit 3 is set and bit 4 clear. */
 void func_001D6EC8(BlackJackCard *card, int animate);
+
+/* The slot positions of hands A and B; func_001D4B78 writes six entries of each. */
+extern cVec D_005680F0[];
+extern cVec D_00568080[];
+
+/* The parameter types are the definitions'. */
+struct PanelHost;                                       /* 001a7940.c */
+void func_001D45A0(char *a0, int *a1, unsigned short a2);    /* *a1 = the card's address */
+void func_001D0C98(unsigned char *a0, int a1);          /* a BlackJackCard: turn it face up */
+void func_001D0D90(int a0, int a1);                     /* a BlackJackCard: turn it face down */
+void func_001D5C38(char *p, unsigned short mode);
+void func_001D5D20(char *p, unsigned short mode);
+void IdPanel_setSlideState(char *p, unsigned short mode);
+void PanelWork_setMode(char *self, int mode);
+void PanelHost_slideSidePanel(struct PanelHost *self, unsigned short mode);
+void BlackJack_slidePanel(BlackJack *self, unsigned short mode);
+void func_001D61C0(void *a0, int a1);
+int func_001D48B0(char *p);                             /* hand A is a blackjack */
 
 #endif

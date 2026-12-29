@@ -7,10 +7,16 @@
 #ifndef GODHAND_GAMEWORK_H
 #define GODHAND_GAMEWORK_H
 
+#define GAMEWORK_HIDE_UI_BIT    3           /* flags: the displays draw nothing */
 #define GAMEWORK_PLAYER_READY   0x00010000  /* flags: the player object exists */
 #define GAMEWORK_SKIP_PKT_1_3   0x02000000  /* flags: packets 1-3 left out of the chain */
 #define GAMEWORK_IN_INTERRUPT   0x20000000  /* flags: flush with iFlushCache */
 #define GAMEWORK_ROOM_NOPLAYER  0x20        /* room: the boot room, no player object */
+
+/* Bit 31 of unk58C (D_00747A2C). What sets it isn't known. Two of its readers:
+ * the displays aren't drawn while it is set (IdDrawObj_transIfShown 0x13CF60,
+ * func_00140638 0x140678), and cScenario_move runs no tasks (0x2C373C). */
+#define GAMEWORK_58C_BIT31      0x80000000
 
 /* Bits of flags5E4 (D_00747A84, the system flags). */
 #define SYSFLAG_SOFT_EVENT4     0x00080000  /* a type-4 soft event is running (cScenario_startSoftEvent) */
@@ -64,7 +70,8 @@ typedef struct GameWork {
     int unk57C;                 /* 0x57C */
     int unk580;                 /* 0x580 */
     int flags;                  /* 0x584 GAMEWORK_* */
-    char pad588[0x590 - 0x588];
+    char pad588[0x58C - 0x588];
+    int unk58C;                 /* 0x58C D_00747A2C, GameSys.unk00 */
     /* 0x590, also read as D_00747A30: 0x2 mutes cSnd_SeCallGlobal, 0x800 turns off
      * the big hit effects (cEmManage_setBigHitEff, func_00271810), and 0x400 is
      * tested in 00296458.c, 00297450.c, 002ae4a8.c and 002be708.c. */
@@ -72,7 +79,9 @@ typedef struct GameWork {
     int debugFlags;             /* 0x594 */
     int flags598;               /* 0x598 */
     int flags59C;               /* 0x59C */
-    char pad5A0[0x5AC - 0x5A0];
+    char pad5A0[4];
+    int jumpTbl;                /* 0x5A4 the room's jump table */
+    char pad5A8[0x5AC - 0x5A8];
     void *pack;                 /* 0x5AC room data pack */
     unsigned short room;        /* 0x5B0 current room id */
     char pad5B2[0x5B4 - 0x5B2];
@@ -95,6 +104,7 @@ typedef struct GameWork {
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
     char pad610[0x620 - 0x610];
 } GameWork;                     /* 0x620 */
+typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 
 extern GameWork D_007474A0;
 
@@ -134,17 +144,30 @@ static __inline__ int GameWork_isPal(void)
 /* The block from GameWork 0x58C on, which code also reaches as its own symbol D_00747A2C.
  * cSaveLoad.h (cSaveLoadGlobals) and cE3.h (cE3Sys) describe parts of the same block. */
 typedef struct GameSys {
-    int unk00;                  /* 0x00 bit 3 skips hit checks; bit 0x08000000 stops pad vibration */
+    int unk00;                  /* 0x00 bit 3 skips hit checks; bit 0x08000000 stops pad vibration;
+                                 * bit 31 is GAMEWORK_58C_BIT31 */
     char unk04[4];
     unsigned int flags;         /* 0x08 */
-    int stage;                  /* 0x0C negative while no stage is loaded */
+    int flags598;               /* 0x0C GameWork.flags598; bit 31 is set while no stage is loaded */
     char unk10[0x25 - 0x10];
     unsigned char unk25;        /* 0x25 */
     char unk26[0x4C - 0x26];
     int unk4C;                  /* 0x4C bit 0x04000000 pauses pad vibration */
+    char unk50[8];
+    int unk58;                  /* 0x58 D_00747A84; bit 0x20000000 keeps models from fading out
+                                 * (0x14A750) */
 } GameSys;
 
 extern GameSys D_00747A2C;
+
+/* Nonzero when flags has any bit of mask. The byte result is retail's: it turns the masked word
+ * into 0 or 1 (sltu 0x140E94, 0x141534). The name is ours. */
+static __inline__ unsigned char GameFlag_test(unsigned int flags, unsigned int mask)
+{
+    return (flags & mask) != 0;
+}
+
+
 extern int D_00747A24;          /* D_007474A0.flags under its own symbol */
 extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 
