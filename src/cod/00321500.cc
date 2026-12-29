@@ -37,9 +37,9 @@
 extern "C" void __check_eh_spec (int, const void **)
     __attribute__((section(".text.__check_eh_spec")));
 extern "C" void __throw_bad_cast (void)
-    __attribute__((section(".text.__check_eh_spec")));
+    __attribute__((section(".text.__throw_bad_cast")));
 extern "C" void __throw_bad_typeid (void)
-    __attribute__((section(".text.__check_eh_spec")));
+    __attribute__((section(".text.__throw_bad_typeid")));
 
 extern "C" void
 __check_eh_spec (int n, const void **spec)
