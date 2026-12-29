@@ -1,41 +1,14 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/eetypes.h"
 #include "godhand/eeKernel.h"
+#include "godhand/timerCounter.h"
 
-typedef unsigned int u_int;
-
-typedef struct tc {
-    struct tc *next;   /* 0x00 */
-    int  f04;
-    int  f08;
-    int  f0C;
-    long f10;
-    long f18;
-    long f20;
-    int  f28;
-    int  pad[5];
-} TimerCounter;
-
-typedef struct {
-    long ovf;          /* 0x00 */
-    int  hid;          /* 0x08 */
-    int  f0C;          /* 0x0C */
-    int  f10;          /* 0x10 */
-    TimerCounter *free;/* 0x14 */
-} TimerCtl;
-
-extern TimerCtl D_003FBE90;
 extern TimerCounter D_00781C40[128];
 
 extern void *func_003A52F0(void *, int, int);   /* memset */
 extern void _InitAlarm(void);
 extern int AddIntcHandler2(int, void *, int, int);
-extern int cbTimerHandler();
-extern void SetT2_B0001000_3B6A00(int);   /* SetT2_COUNT */
-extern void SetT2_B0001010_3B6A10(int);   /* SetT2_MODE */
-extern void SetT2_B0001020_3B6A20(int);   /* SetT2_COMP */
 extern int func_003B0740(int);    /* EnableIntc */
-
-#define T2_MODE (*(volatile u_int *)0x10001010)
 
 __attribute__((section(".text.InitTimer")))
 int InitTimer(int mode)
@@ -45,11 +18,11 @@ int InitTimer(int mode)
     int intr;
     u_int m;
 
-    if (D_003FBE90.hid >= 0) {
+    if (D_003FBE90.intcHandler >= 0) {
         return 0x80008001;
     }
-    D_003FBE90.ovf = 0;
-    D_003FBE90.f10 = 0;
+    D_003FBE90.overflow = 0;
+    D_003FBE90.used = 0;
     func_003A52F0(D_00781C40, 0, 0x2000);
     D_003FBE90.free = D_00781C40;
     for (i = 0; i < 128; i++) {
@@ -61,7 +34,7 @@ int InitTimer(int mode)
     if (hid < 0) {
         return 0x80009021;
     }
-    D_003FBE90.hid = hid;
+    D_003FBE90.intcHandler = hid;
     intr = DIntr();
     m = T2_MODE;
     m = (m & 0xFFFFFFFC) | mode;

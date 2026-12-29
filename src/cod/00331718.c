@@ -9,7 +9,6 @@ extern void func_003B1F28(char *fmt, ...);  /* scePrintf */
 extern void SRD_SetHistory(int code);
 extern int sceCdBreak(void);
 extern int sceCdSync(int mode);
-extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, void *mode);
 
 /* Step the SRD DVD read state machine: handle cancel requests, kick sceCdRead, and poll completion. */
 __attribute__((section(".text.srd_exec_dvd")))
@@ -54,9 +53,9 @@ void srd_exec_dvd(IopReq *hst)
     if (hst->state == SRD_STAT_REQ) {
         SRD_SetHistory(0x1800);
         if (D_003D8498 == 1) {
-            hst->d_mode[1] = D_003D849C;
+            hst->d_mode.spindlctrl = D_003D849C;
         }
-        ret = sceCdRead(hst->d_lsn, hst->d_sct, hst->d_buf, hst->d_mode);
+        ret = sceCdRead(hst->d_lsn, hst->d_sct, hst->d_buf, &hst->d_mode);
         SRD_SetHistory(0x1801);
         if (ret == 1) {
             D_003D8468++;

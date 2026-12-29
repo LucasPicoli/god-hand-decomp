@@ -6,14 +6,8 @@ typedef int Sint32;
 typedef unsigned int Uint32;
 typedef unsigned long long Uint64;
 typedef Sint32 Bool;
-typedef unsigned char u_char;
 
-typedef struct {
-    u_char trycount;
-    u_char spindlctrl;
-    u_char datapattern;
-    u_char pad;
-} sceCdRMode;
+#include "godhand/libcdvd.h"
 
 typedef struct srd_obj {
     Sint8 used;

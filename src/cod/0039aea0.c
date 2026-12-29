@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/sceMpeg.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, output.o :: _cpr8 */
 
@@ -12,10 +13,8 @@
 #define D9_QWC  (*(volatile unsigned int *)0x1000D420)
 #define D9_SADR (*(volatile unsigned int *)0x1000D480)
 
-
-
 __attribute__((section(".text._cpr8")))
-void _cpr8(char *c, char *f)
+void _cpr8(MpegDec *dec, MpegPic *pic)
 {
     int np;
     int off;
@@ -27,25 +26,25 @@ void _cpr8(char *c, char *f)
     int i;
     int j;
 
-    p = *(int *)(f + 0x0) & 0x0FFFFFFF;
-    off = *(int *)(c + 0xEC) & 0x0FFFFFFF;
-    if (*(int *)(c + 0x184) == 3 || *(int *)(c + 0xF4) == 0) {
-        ystep = *(int *)(f + 0x10) * 0x180;
+    p = pic->data & 0x0FFFFFFF;
+    off = dec->outBuf & 0x0FFFFFFF;
+    if (dec->picture_structure == MPEG_FRAME_PICTURE || dec->maxHeight == 0) {
+        ystep = pic->mbHeight * 0x180;
         qwc = ystep >> 4;
-        if (*(int *)(c + 0xF4) != 0)
-            step = (*(int *)(c + 0xF4) >> 4) * 0x180;
+        if (dec->maxHeight != 0)
+            step = (dec->maxHeight >> 4) * 0x180;
         else
             step = ystep;
         np = 1;
     } else {
-        step = (*(int *)(c + 0xF4) >> 4) * 0xC0;
-        ystep = (*(int *)(f + 0x10) >> 1) * 0x180;
+        step = (dec->maxHeight >> 4) * 0xC0;
+        ystep = (pic->mbHeight >> 1) * 0x180;
         qwc = ystep >> 4;
         np = 2;
     }
     for (j = 0; j < np; j++) {
         q = off;
-        for (i = 0; i < *(int *)(f + 0xC); i++) {
+        for (i = 0; i < pic->mbWidth; i++) {
             int st;
             int p2;
             int q2;
@@ -75,6 +74,6 @@ void _cpr8(char *c, char *f)
             q = q2;
             p = p2;
         }
-        off += *(int *)(c + 0xF8) * 0xC0;
+        off += dec->maxMbs * 0xC0;
     }
 }

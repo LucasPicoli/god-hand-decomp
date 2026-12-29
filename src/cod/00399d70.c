@@ -6,10 +6,10 @@
 extern void sceIpuSync(int, int);
 
 __attribute__((section(".text._clearEach")))
-void _clearEach(void *m) {
+void _clearEach(MpegDec *m) {
     int oldstat;
-    *(int *)((char *)m + 0x828) = 1;
-    *(int *)((char *)m + 0x1C0) = 0;
+    m->cmdIdle = 1;
+    m->dcReset = 0;
     oldstat = DIntr();
     *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 | 0x10000;
     *(volatile unsigned int *)0x1000B000 = 0;
@@ -25,39 +25,42 @@ void _clearEach(void *m) {
 }
 
 __attribute__((section(".text._clearOnce")))
-void _clearOnce(void *m) {
+void _clearOnce(MpegDec *m) {
     int mode;
     *(volatile unsigned int *)0x10002010 =
         (*(volatile unsigned int *)0x10002010 & 0xFF7FFFFFU) | 0x800000;
-    mode = *(int *)((char *)m + 0x87C);
+    mode = m->uncached_mode;
     if (mode == 0) {
         int spr = 0x70000000;
-        *(int *)((char *)m + 0x830) = 0x70003600;
-        *(int *)((char *)m + 0x5A0) = spr;
-        *(int *)((char *)m + 0x5A4) = 0x70001800;
-        *(int *)((char *)m + 0x6E0) = 0x70001B00;
-        *(int *)((char *)m + 0x6E4) = 0x70003300;
-        *(int *)((char *)m + 0x820) = 0;
+        /* casts, here and below: scratchpad addresses */
+        m->pred = (void *)0x70003600;
+        m->mc[0].refBuf = spr;
+        m->mc[0].residual = (void *)0x70001800; /* cast: scratchpad */
+        m->mc[1].refBuf = 0x70001B00;
+        m->mc[1].residual = (void *)0x70003300; /* cast: scratchpad */
+        m->mcSet = 0;
         return;
     }
     if (mode == 1) {
-        *(int *)((char *)m + 0x830) = (int)((char *)m + 0xE80);
-        *(int *)((char *)m + 0x5A4) =
-            (int)((((unsigned int)((char *)m + 0x880)) & 0x0FFFFFFFU) | 0x30000000U);
-        *(int *)((char *)m + 0x6E4) =
-            (int)((((unsigned int)((char *)m + 0xB80)) & 0x0FFFFFFFU) | 0x30000000U);
-        *(int *)((char *)m + 0x5A0) = 0;
-        *(int *)((char *)m + 0x6E0) = 0;
-        *(int *)((char *)m + 0x820) = 0;
+        m->pred = m->predBuf;
+        /* casts, here and below: the buffer's uncached accelerated address */
+        m->mc[0].residual =
+            (void *)((((unsigned int)(m->mcBuf[0])) & 0x0FFFFFFFU) | 0x30000000U);
+        m->mc[1].residual =
+            /* casts: as for mc[0] */
+            (void *)((((unsigned int)(m->mcBuf[1])) & 0x0FFFFFFFU) | 0x30000000U);
+        m->mc[0].refBuf = 0;
+        m->mc[1].refBuf = 0;
+        m->mcSet = 0;
         return;
     }
     _sceMpegError(m, D_0045E400);
 }
 
 __attribute__((section(".text._dualPrimeVector")))
-void _dualPrimeVector(void *pic, int DMV[][2], int *dmvector, int mvx, int mvy) {
-    if (*(int *)((char *)pic + 0x184) == 3) {
-        if (*(int *)((char *)pic + 0x188)) {
+void _dualPrimeVector(MpegDec *dec, int DMV[][2], int *dmvector, int mvx, int mvy) {
+    if (dec->picture_structure == MPEG_FRAME_PICTURE) {
+        if (dec->top_field_first) {
             DMV[0][0] = ((mvx   + (mvx > 0)) >> 1) + dmvector[0];
             DMV[0][1] = ((mvy   + (mvy > 0)) >> 1) + dmvector[1] - 1;
             DMV[1][0] = ((3*mvx + (mvx > 0)) >> 1) + dmvector[0];
@@ -71,7 +74,7 @@ void _dualPrimeVector(void *pic, int DMV[][2], int *dmvector, int mvx, int mvy) 
     } else {
         DMV[0][0] = ((mvx + (mvx > 0)) >> 1) + dmvector[0];
         DMV[0][1] = ((mvy + (mvy > 0)) >> 1) + dmvector[1];
-        if (*(int *)((char *)pic + 0x184) == 1)
+        if (dec->picture_structure == MPEG_TOP_FIELD)
             DMV[0][1]--;
         else
             DMV[0][1]++;

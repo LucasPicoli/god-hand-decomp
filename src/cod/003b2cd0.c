@@ -1,11 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/timerCounter.h"
 
 extern void  sceSifExecRequest(void *sd);
 extern void  SleepThread(void);
-extern void SetT2_B0001010_3B6A10(int mode);
-extern unsigned long iGetTimerSystemTime(void);
-extern void SetNextComp(unsigned long t);
 
 /* ee-2.9-991111 matched TU. */
 

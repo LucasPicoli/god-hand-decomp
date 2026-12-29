@@ -1,24 +1,10 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sceMpeg.h"
 
 /* MPEG-2 picture_display_extension() -- Sony libmpeg ext.c::_pictureDisplayExtension */
 
-extern int _sceMpegNextBit(void *v, int n);		/* getBits */
-
-typedef struct {
-	char _pad0[0x14C];
-	int progressive_sequence;		/* 0x14C */
-	char _pad1[0x34];
-	int picture_structure;			/* 0x184 */
-	int top_field_first;			/* 0x188 */
-	char _pad2[0x8];
-	int repeat_first_field;			/* 0x194 */
-	char _pad3[0x4];
-	int frame_centre_horizontal_offset[3];	/* 0x19C */
-	int frame_centre_vertical_offset[3];	/* 0x1A8 */
-} Mpeg;
-
 __attribute__((section(".text._pictureDisplayExtension")))
-void _pictureDisplayExtension(Mpeg *v)
+void _pictureDisplayExtension(MpegDec *v)
 {
 	int n;
 	int i;
@@ -28,7 +14,7 @@ void _pictureDisplayExtension(Mpeg *v)
 			n = v->top_field_first ? 3 : 2;
 		else
 			n = 1;
-	} else if (v->picture_structure != 3) {
+	} else if (v->picture_structure != MPEG_FRAME_PICTURE) {
 		n = 1;
 	} else {
 		n = v->repeat_first_field ? 3 : 2;

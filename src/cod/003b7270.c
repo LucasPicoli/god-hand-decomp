@@ -1,12 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
-
-void *iAllocTimerCounter(void);
+#include "godhand/timerCounter.h"
 
 __attribute__((section(".text.AllocTimerCounter")))
-void *AllocTimerCounter(void) {
+int AllocTimerCounter(void) {
     int a = DIntr();
-    void *b = iAllocTimerCounter();
+    int b = iAllocTimerCounter();
     if (a != 0) {
         EIntr();
     }

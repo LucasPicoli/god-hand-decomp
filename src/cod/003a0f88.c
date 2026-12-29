@@ -1,6 +1,5 @@
 /* ee-2.9-991111 matched TU. */
-
-extern void func_003A0DE8(void *v);
+#include "godhand/sceMpeg.h"
 
 /* IPU bitstream: skip to the next byte boundary. */
 

@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sftim.h"
 #include "godhand/sfpts.h"
 
 extern void func_00329D38(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
-extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 extern void func_003A52F0(int a0, int a1, int a2);
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
@@ -14,7 +14,6 @@ extern void sftim_GetVtimeTmr(void *, void *, int *, int *);
 extern void viBufDelete(void *a0);
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
 extern void func_0039A998(void *a0);
-extern void sceMpegReset(void);
 extern void sfmpvp_SaveMpvp(void *a0);
 extern unsigned char D_003F1AC8[];
 extern unsigned char *D_003F1ABC;
@@ -66,7 +65,7 @@ void SFD_SetOutVol(int a0, int a1) {
         SFLIB_SetErr(0, 0xFF0001A3);
         return;
     }
-    v0 = GetArrayElemA0C_35A1C8(s0, 6);
+    v0 = GetArrayElemA0C_35A1C8((void *)s0, 6); /* cast: this function has the handle as an int */
     if (!v0) {
         return;
     }
@@ -159,22 +158,22 @@ int sfply_EnoughAiData(int a0) {
 
 __attribute__((section(".text.sftim_IsAudioStagnant")))
 int sftim_IsAudioStagnant(void *a0) {
-    void *s0;
+    SftimHn *hn = a0;
     int s1;
     int v0;
     int v1;
     int sp0;
     int sp4;
-    s0 = a0;
-    v0 = GetArrayElemA0C_35A1C8(s0, 6);
+
+    v0 = GetArrayElemA0C_35A1C8(hn, 6);
     if (!v0) {
         return 0;
     }
-    s1 = GetArrayElemA0C_35A1C8(s0, 0x33);
+    s1 = GetArrayElemA0C_35A1C8(hn, 0x33);
     if (!s1) {
         return 0;
     }
-    sftim_GetVtimeTmr(s0, (char *)s0 + 0xD30, &sp0, &sp4);
+    sftim_GetVtimeTmr(hn, &hn->tim, &sp0, &sp4);
     v0 = sp0;
     v1 = sp4;
     v0 = v0 / v1;
@@ -183,14 +182,13 @@ int sftim_IsAudioStagnant(void *a0) {
 
 __attribute__((section(".text.sfmpv_CheckViBufSiz")))
 int sfmpv_CheckViBufSiz(void *a0) {
-    void *s0;
+    SftimHn *s0 = a0;
     int s2;
     int s1;
     int v0;
     int v1;
 
-    s0 = a0;
-    s2 = *(int *)((char *)s0 + 0x1FC8);
+    s2 = s0->vidCh;
     s1 = SFBUF_GetRingBufSiz(s0, s2);
     v0 = SFBUF_RingGetDataSiz(s0, s2);
     v1 = *(int *)((char *)s0 + 0x28);
@@ -203,24 +201,20 @@ int sfmpv_CheckViBufSiz(void *a0) {
 
 __attribute__((section(".text.SFMPVP_Destroy")))
 void SFMPVP_Destroy(void *a0) {
-    void *s1;
-    void *s0;
-    int v0;
+    SftimHn *hn = a0;
+    SfdWork *work;
 
-    s1 = a0;
-    v0 = SFMPVP_IsSceMpegUsed(s1);
-    if (v0 == 0) {
+    if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return;
     }
-    s0 = *(void **)((char *)s1 + 0x1FC0);
-    viBufDelete((void *)((char *)s0 + 0x1198));
-    v0 = ReturnK_003EE2BC_00358A38_358A38();
-    if (v0 == 1) {
-        sceMpegReset();
-        sfmpvp_SaveMpvp(s1);
+    work = hn->work;
+    viBufDelete(&work->vi);
+    if (ReturnK_003EE2BC_00358A38_358A38() != 1) {
+        func_0039A998(&work->mpeg);
         return;
     }
-    func_0039A998((void *)((char *)s0 + 0x1150));
+    sceMpegReset(&work->mpeg);
+    sfmpvp_SaveMpvp(hn);
 }
 
 __attribute__((section(".text.mpvlib_InitClip0255")))

@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/libcdvd.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdLayerSearchFile */
 
@@ -14,7 +15,6 @@ struct sfdata {
 };
 
 extern volatile int D_003F8668;       /* _sceCd_ncmd_semid */
-extern char  D_003F8640[];            /* +0x10 == SCE_CD_debug */
 extern struct sfdata D_0077C440;      /* _sf_data */
 
 extern void cmd_sem_init(void);
@@ -51,7 +51,7 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     if (b < 0) {
         while (1) {
             if (sceSifBindRpc(D_0077C5C0, 0x80000597, 0) < 0) {
-                if (*(int *)(D_003F8640 + 0x10) > 0)
+                if (D_003F8650 > 0)
                     func_003B1F28(D_0045E1F0);
                 for (i = 0x100000; i != -1; i--)
                     ;
@@ -70,7 +70,7 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     }
     if (n == 0x100)
         D_0077C440.name[0xFF] = 0;
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E210, D_0077C464);
     D_0077C440.layer = layer;
     D_0077C440.addr = &D_0077C440;
@@ -80,11 +80,11 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
         return 0;
     }
     *(fileblk *)fp = *(fileblk *)(((unsigned int)&D_0077C440) | 0x20000000);
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E228, fp->name);
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E238, fp->size);
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E248, fp->lsn);
     r = *(int *)(((unsigned int)D_0077C580) | 0x20000000);
     SignalSema(D_003F8668);

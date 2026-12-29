@@ -19,16 +19,8 @@
 #define DMA_CH_IPU_FROM 3
 #define DMA_CH_IPU_TO   4
 
-/* The decoded picture: its macroblock data and size in macroblocks. */
-typedef struct MpegCscPic {
-    unsigned int data;                  /* 0x00 */
-    char unk04[0x0C - 0x04];
-    int mbWidth;                        /* 0x0C */
-    int mbHeight;                       /* 0x10 */
-} MpegCscPic;
-
 /* Colour-convert the whole picture in one IPU CSC command, waiting for it. */
-static __inline__ void MpegCsc_run(MpegCscDec *dec, unsigned int buf, int mbCount)
+static __inline__ void MpegCsc_run(MpegDec *dec, unsigned int buf, int mbCount)
 {
     MpegCbData cb;
     unsigned int qwc = mbCount << 6;
@@ -51,7 +43,7 @@ static __inline__ void MpegCsc_run(MpegCscDec *dec, unsigned int buf, int mbCoun
     else
         dec->cmdIdle = 1;
     cb.type = 4;
-    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->mp, &cb.type);
     while (D3_CHCR >> 8 & 1)
         ;
     while (IPU_CTRL < 0)
@@ -62,7 +54,7 @@ static __inline__ void MpegCsc_run(MpegCscDec *dec, unsigned int buf, int mbCoun
  * channel 4 handler when it is larger) and colour-convert it into the output
  * buffer, in one command when it has fewer than 0x400 macroblocks. */
 __attribute__((section(".text._sceMpegCscStoreRefImage")))
-void _sceMpegCscStoreRefImage(MpegCscDec *dec, MpegCscPic *pic)
+void _sceMpegCscStoreRefImage(MpegDec *dec, MpegPic *pic)
 {
     MpegCbData cb;
     MpegDmaRest rest;
@@ -72,7 +64,7 @@ void _sceMpegCscStoreRefImage(MpegCscDec *dec, MpegCscPic *pic)
     int oldstat;
 
     cb.type = 2;
-    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->mp, &cb.type);
     if (IPU_CTRL & IPU_CTRL_ECD)
         IPU_CTRL = IPU_CTRL_RST;
     oneCmd = mbCount < 0x400;
@@ -118,5 +110,5 @@ void _sceMpegCscStoreRefImage(MpegCscDec *dec, MpegCscPic *pic)
             _doCSC2(dec, dec->outBuf, mbCount);
     }
     cb.type = 3;
-    _sceMpegDispatchMpegCallback(dec->cbList, &cb.type);
+    _sceMpegDispatchMpegCallback(dec->mp, &cb.type);
 }

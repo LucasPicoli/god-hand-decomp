@@ -1,10 +1,10 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
+#include "godhand/sceMpeg.h"
+#include "godhand/timerCounter.h"
 
-extern int iStartTimerCounter(int);
 extern int CreateSema();
-extern void _clearEach();
 
 /* iStartTimerCounter(a0) with interrupts disabled; its result. */
 __attribute__((section(".text.StartTimerCounter")))
@@ -25,10 +25,6 @@ typedef struct {
     int attr;
     int option;
 } SemaParam;
-
-
-
-
 
 __attribute__((section(".text._sceFsSemInit")))
 void _sceFsSemInit(void) {
@@ -63,19 +59,19 @@ void func_003BAD08(int a0) {
 }
 
 __attribute__((section(".text.sceMpegReset")))
-int sceMpegReset(int a0) {
-    int *s0 = *(int **)(a0 + 0x40);
+int sceMpegReset(sceMpeg *mp) {
+    MpegDec *dec = mp->sys;
     int v1;
-    *(int *)((char *)s0 + 0x878) = 0;
-    s0[0] = 0;
-    s0[1] = 0;
-    s0[2] = 0;
-    *(int *)(a0 + 8) = 0;
-    *(int *)((char *)s0 + 0xC0) = 0;
-    *(int *)((char *)s0 + 0x98) = -1;
-    _clearEach(s0);
-    *(int *)((char *)s0 + 0x128) = 0;
-    *(int *)((char *)s0 + 0x858) = 0;
+    dec->abort = 0;
+    dec->seqEnd = 0;
+    dec->seqFrameNum = 0;
+    dec->state = 0;
+    mp->frameCount = 0;
+    dec->firstFrameNum = 0;
+    dec->lastPts = -1;
+    _clearEach(dec);
+    dec->frameNum = 0;
+    dec->is_mpeg2 = 0;
     v1 = *(volatile int *)0x10002010;
     *(volatile int *)0x10002010 = (v1 & 0xFF7FFFFF) | 0x800000;
     return 1;

@@ -5,47 +5,15 @@
 
 /* MPEG-2 sequence_header() -- Sony libmpeg ext.c::_sequenceHeader */
 
-extern int _sceMpegNextBit(void *v, int n);	/* getBits */
-extern void func_003A0DE8(void *v);		/* _waitIpuIdle */
-extern void _extensionAndUserData(void *v);
-
-
-
-
 #define IPU_CMD  (*(volatile unsigned int *)0x10002000)
 #define D4_CHCR  (*(volatile unsigned int *)0x1000B400)
 #define D4_MADR  (*(volatile unsigned int *)0x1000B410)
 #define D4_QWC   (*(volatile unsigned int *)0x1000B420)
 
-typedef struct {
-	int cmd;
-	long a;
-	long b;
-} MpegCb;
-
-typedef struct {
-	char _pad0[0xE8];
-	int first_picture_structure;		/* 0xE8 */
-	char _pad1[0x48];
-	int horizontal_size;			/* 0x134 */
-	int vertical_size;			/* 0x138 */
-	char _pad2[0x8];
-	int bit_rate;				/* 0x144 */
-	int vbv_buffer_size;			/* 0x148 */
-	char _pad3[0x6DC];
-	int ipu_busy;				/* 0x828 */
-	unsigned int ipu_cmd;			/* 0x82C */
-	char _pad4[0x20];
-	int load_intra_quantiser_matrix;	/* 0x850 */
-	int load_non_intra_quantiser_matrix;	/* 0x854 */
-	char _pad5[0x10];
-	void *cb;				/* 0x868 */
-} Mpeg;
-
 __attribute__((section(".text._sequenceHeader")))
-void _sequenceHeader(Mpeg *v)
+void _sequenceHeader(MpegDec *v)
 {
-	MpegCb req;
+	MpegCbData req;
 	unsigned int n;
 	int vsize;
 	int r;
@@ -66,14 +34,14 @@ void _sequenceHeader(Mpeg *v)
 	if (v->load_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x50000000;
-		v->ipu_cmd = 0x50000000;
-		v->ipu_busy = 1;
+		v->cmd = 0x50000000;
+		v->cmdIdle = 1;
 		func_003A0DE8(v);
 	} else {
 		unsigned int p = (unsigned int)D_003FA280;
 		unsigned int cmd = 0x50000000;
-		req.cmd = 2;
-		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
+		req.type = 2;
+		_sceMpegDispatchMpegCallback(v->mp, &req.type);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -84,25 +52,25 @@ void _sequenceHeader(Mpeg *v)
 		if (r != 0)
 			EIntr();
 		IPU_CMD = cmd;
-		v->ipu_cmd = 0x50000000;
-		v->ipu_busy = 1;
+		v->cmd = 0x50000000;
+		v->cmdIdle = 1;
 		func_003A0DE8(v);
-		req.cmd = 3;
-		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
+		req.type = 3;
+		_sceMpegDispatchMpegCallback(v->mp, &req.type);
 	}
 
 	v->load_non_intra_quantiser_matrix = _sceMpegNextBit(v, 1);
 	if (v->load_non_intra_quantiser_matrix) {
 		func_003A0DE8(v);
 		IPU_CMD = 0x58000000;
-		v->ipu_cmd = 0x50000000;
-		v->ipu_busy = 1;
+		v->cmd = 0x50000000;
+		v->cmdIdle = 1;
 		func_003A0DE8(v);
 	} else {
 		unsigned int p = (unsigned int)D_003FA2C0;
 		unsigned int cmd = 0x58000000;
-		req.cmd = 2;
-		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
+		req.type = 2;
+		_sceMpegDispatchMpegCallback(v->mp, &req.type);
 		func_003A0DE8(v);
 		IPU_CMD = 0;
 		func_003A0DE8(v);
@@ -113,13 +81,13 @@ void _sequenceHeader(Mpeg *v)
 		if (r != 0)
 			EIntr();
 		IPU_CMD = cmd;
-		v->ipu_cmd = 0x50000000;
-		v->ipu_busy = 1;
+		v->cmd = 0x50000000;
+		v->cmdIdle = 1;
 		func_003A0DE8(v);
-		req.cmd = 3;
-		_sceMpegDispatchMpegCallback(v->cb, &req.cmd);
+		req.type = 3;
+		_sceMpegDispatchMpegCallback(v->mp, &req.type);
 	}
 
 	_extensionAndUserData(v);
-	_initSeq(v->cb);
+	_initSeq(v->mp);
 }

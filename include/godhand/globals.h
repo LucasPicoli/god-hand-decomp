@@ -408,7 +408,6 @@ extern int D_003F8694; /* the "ncmd rpc not bound" flag */
 extern volatile int D_003F86A0; /* sceCdCbfunc_num */
 extern volatile int D_003F86A4; /* the last callback reason */
 extern int D_003F86C0;
-extern char D_003F9740[]; /* _sceCd_rd_intr_data */
 extern int D_003F9800; /* _sceCd_Read_cur_pos */
 extern int D_003F9840[]; /* _sceCd_scmdrdata */
 extern int D_003F9C80[]; /* _sceCd_scmdsdata */
@@ -458,7 +457,6 @@ extern int D_003FB6C8[];
 extern int D_003FB6E8;
 extern int D_003FBE28;
 extern int D_003FBE50[];
-extern int D_003FBEA8;
 extern int D_003FBEBC;
 extern int D_003FBEC0;
 extern int D_003FC238;

@@ -9,6 +9,8 @@
 #ifndef GODHAND_IOPREQ_H
 #define GODHAND_IOPREQ_H
 
+#include "godhand/libcdvd.h"
+
 /* IopReq.state */
 #define SRD_STAT_IDLE   0
 #define SRD_STAT_REQ    1       /* filled in, not started */
@@ -25,7 +27,7 @@ typedef struct IopReq {
     unsigned int d_lsn;         /* 0x08 DVD: first sector */
     unsigned int d_sct;         /* 0x0C DVD: sectors to read */
     void *d_buf;                /* 0x10 DVD: destination */
-    unsigned char d_mode[4];    /* 0x14 DVD: sceCdRMode */
+    sceCdRMode d_mode;          /* 0x14 DVD */
     void *h_buf;                /* 0x18 host: destination */
     unsigned long h_byte;       /* 0x20 host: bytes to read */
     long h_skpos;               /* 0x28 host: first sector */

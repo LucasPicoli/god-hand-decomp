@@ -1,23 +1,14 @@
 /* ee-2.9-991111 matched TU. */
-
-typedef struct Ctx {
-    char pad_000[0x878];
-    int  f878;
-} Ctx;
+#include "godhand/sceMpeg.h"
 
 typedef struct ExtTbl {
-    void (*f[11])(Ctx *s);
+    void (*f[11])(MpegDec *s);
 } ExtTbl;
 
 extern const ExtTbl D_0045E968;
-extern void func_003A0E20(Ctx *s, int n);
-extern void func_003A0F80(Ctx *s);
-extern void flushByteBoundary(Ctx *s);
-
-
 
 __attribute__((section(".text._extensionAndUserData")))
-void _extensionAndUserData(Ctx *s)
+void _extensionAndUserData(MpegDec *s)
 {
     ExtTbl tbl = D_0045E968;
     int code;
@@ -25,7 +16,7 @@ void _extensionAndUserData(Ctx *s)
 
     flushByteBoundary(s);
     while (_sceMpegPeepBit(s, 24) != 1) {
-        if (s->f878 != 0)
+        if (s->abort != 0)
             break;
         func_003A0E20(s, 8);
     }
@@ -37,7 +28,7 @@ void _extensionAndUserData(Ctx *s)
             tbl.f[id](s);
             flushByteBoundary(s);
             while (_sceMpegPeepBit(s, 24) != 1) {
-                if (s->f878 != 0)
+                if (s->abort != 0)
                     break;
                 func_003A0E20(s, 8);
             }
@@ -45,7 +36,7 @@ void _extensionAndUserData(Ctx *s)
             func_003A0F80(s);
             flushByteBoundary(s);
             while (_sceMpegPeepBit(s, 24) != 1) {
-                if (s->f878 != 0)
+                if (s->abort != 0)
                     break;
                 func_003A0E20(s, 8);
             }

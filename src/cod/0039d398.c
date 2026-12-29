@@ -2,40 +2,13 @@
 #include "godhand/sceMpeg.h"
 #include "godhand/globals.h"
 
-/* One motion-compensation set of the libmpeg decoder: up to four prediction
- * steps, each a pair of callbacks with their argument blocks, and the buffers
- * the result is added into or copied to. */
-typedef struct MpegMcSet {
-    int unk00;
-    void *residual;                     /* 0x004 */
-    char unk08[0x20];
-    void (*predA[4])(void *arg);        /* 0x028 */
-    void (*predB[4])(void *arg);        /* 0x038 */
-    char argA[4][0x1C];                 /* 0x048 */
-    char argB[4][0x1C];                 /* 0x0B8 */
-    void *dst;                          /* 0x128 */
-    int num;                            /* 0x12C prediction steps in use */
-    int intra;                          /* 0x130 no prediction: copy the residual */
-    int unk134;
-    int predict;                        /* 0x138 run the prediction callbacks */
-    int skipped;                        /* 0x13C no residual: copy the prediction */
-} MpegMcSet;                            /* 0x140 */
-
-/* The part of the libmpeg decoder state _doMC reads. */
-typedef struct MpegMcState {
-    char unk000[0x5A0];
-    MpegMcSet mc[2];                    /* 0x5A0 */
-    char unk820[0x10];
-    void *pred;                         /* 0x830 prediction buffer */
-} MpegMcState;
-
 void _copyRefImage(void *dst, void *src);
 void _copyAddRefImage(void *dst, void *pred, void *residual);
 
 /* Run motion compensation for set f: the prediction steps, then the copy or
  * add of residual and prediction into the destination. */
 __attribute__((section(".text._doMC")))
-void _doMC(MpegMcState *s, int f)
+void _doMC(MpegDec *s, int f)
 {
     int i;
 

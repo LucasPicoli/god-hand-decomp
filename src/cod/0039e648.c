@@ -4,7 +4,6 @@
 
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
-extern unsigned int _sceMpegPeepBit(void *s, int n);
 extern void func_0039ECF0(void *s, int n);
 
 /* ee-2.9-991111 matched TU.
@@ -17,33 +16,30 @@ extern void func_0039ECF0(void *s, int n);
  * (store-rotation-by-one).
  */
 
-
-
-
 __attribute__((section(".text._skipMB0")))
-int _skipMB0(void *s, int *b, int *p2, int *p3, int *p4)
+int _skipMB0(MpegDec *s, int PMV[2][2][2], int *p2, int *p3, int *p4)
 {
     int ret;
     int flag;
 
     ret = 1;
-    *(int *)((char *)s + *(int *)((char *)s + 0x820) * 0x140 + 0x6DC) = 1;
-    *(int *)((char *)s + 0x1C0) = 1;
-    if (*(int *)((char *)s + 0x160) == 2) {
-        b[5] = 0;
-        b[4] = 0;
-        b[1] = 0;
-        b[0] = 0;
+    s->mc[s->mcSet].skipped = 1;
+    s->dcReset = 1;
+    if (s->picture_coding_type == MPEG_P_TYPE) {
+        PMV[1][0][1] = 0;
+        PMV[1][0][0] = 0;
+        PMV[0][0][1] = 0;
+        PMV[0][0][0] = 0;
     }
-    if (*(int *)((char *)s + 0x184) == 3) {
+    if (s->picture_structure == MPEG_FRAME_PICTURE) {
         *p2 = 2;
     } else {
         *p2 = 1;
-        flag = (*(int *)((char *)s + 0x184) == 2);
+        flag = (s->picture_structure == MPEG_BOTTOM_FIELD);
         p3[1] = flag;
         p3[0] = flag;
     }
-    if (*(int *)((char *)s + 0x160) == 1) {
+    if (s->picture_coding_type == MPEG_I_TYPE) {
         _sceMpegError(s, D_0045E720);
         ret = 0;
     }
@@ -72,15 +68,8 @@ int _skipMB0(void *s, int *b, int *p2, int *p3, int *p4)
  *     cross-jumps the arm onto case 0x22 and costs 3 words.
  */
 
-
-
-
-
-
-
-
 __attribute__((section(".text._sceMpegMbAddressIncrement")))
-int _sceMpegMbAddressIncrement(void *s)
+int _sceMpegMbAddressIncrement(MpegDec *s)
 {
     long long v;
     long long top;
@@ -96,18 +85,18 @@ int _sceMpegMbAddressIncrement(void *s)
         _waitIpuIdle(s);
         cmd = 0x30000000;
         *(volatile unsigned int *)0x10002000 = cmd;
-        *(int *)((char *)s + 0x82C) = cmd;
-        *(int *)((char *)s + 0x828) = 0;
+        s->cmd = cmd;
+        s->cmdIdle = 0;
         v = _sceMpegWaitIpuIdle64(s);
         bp = *(volatile unsigned int *)0x10002020;
         top = *(volatile long long *)0x10002030;
-        *(int *)((char *)s + 0x848) = (int)top;
+        s->bits = (int)top; /* cast: the low word of IPU_TOP */
         if (top < 0) {
-            *(int *)((char *)s + 0x84C) = (0x20 - (bp & 0x1F)) & 0x1F;
+            s->bitCount = (0x20 - (bp & 0x1F)) & 0x1F;
         } else {
-            *(int *)((char *)s + 0x84C) = 0x20;
+            s->bitCount = 0x20;
         }
-        *(int *)((char *)s + 0x12C) = ((int)v == 0);
+        s->fault = ((int)v == 0); /* cast: the low word of the result */
         code = (short)v;
         switch ((unsigned int)code) {
         case 0x22:
@@ -119,13 +108,13 @@ int _sceMpegMbAddressIncrement(void *s)
             break;
         case 0:
             r = _sceMpegPeepBit(s, 0xB);
-            if (*(int *)((char *)s + 0x858) != 0 && r == 0xF) {
+            if (s->is_mpeg2 != 0 && r == 0xF) {
                 func_0039ECF0(s, 0xB);
                 again = 1;
                 break;
             }
             _sceMpegError1(s, D_0045E770, code);
-            *(int *)((char *)s + 0x12C) = 1;
+            s->fault = 1;
             return 1;
         default:
             total += code;

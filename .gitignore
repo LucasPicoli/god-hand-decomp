@@ -1106,6 +1106,7 @@
 !src/cod/0039add0.c
 !src/cod/0039ade0.c
 !src/cod/0039c390.c
+!src/cod/0039c5b8.c
 !src/cod/0039eb90.c
 !src/cod/003a1c78.c
 !src/cod/003a1df0.c
@@ -1424,6 +1425,7 @@
 !src/cod/00328dd8.c
 !src/cod/00396008.c
 !src/cod/00396048.c
+!src/cod/003960d0.c
 !src/cod/0032af40.c
 !src/cod/0032def8.c
 !src/cod/0032ddf8.c
@@ -2525,6 +2527,8 @@
 !src/cod/003b2f48.c
 !src/cod/003b3858.c
 !src/cod/003b6db8.c
+!src/cod/003b6e78.c
+!src/cod/003b7200.c
 !src/cod/002e7fa8.c
 !src/cod/00353500.c
 !src/cod/00353630.c
@@ -2569,6 +2573,7 @@
 !src/cod/00330318.c
 !src/cod/003a05e0.c
 !src/cod/0039b810.c
+!src/cod/0039b960.c
 !src/cod/0039acd8.c
 !src/cod/0039fe78.c
 !src/cod/003a0018.c
@@ -2579,6 +2584,9 @@
 !src/cod/00397590.c
 !include/godhand/sync.h
 !include/godhand/gp.h
+!include/godhand/libcdvd.h
+!include/godhand/mpegOutput.h
+!include/godhand/eetypes.h
 !src/cod/0039bff8.c
 !src/cod/0038b3a8.cc
 !src/cod/003875a8.cc
@@ -2662,6 +2670,7 @@
 !src/cod/00399bd8.c
 !src/cod/00399cb0.c
 !src/cod/003984d8.c
+!src/cod/00398580.c
 !src/cod/00398bb0.c
 !src/cod/0039c2c8.c
 !src/cod/0039ab98.c
@@ -2763,6 +2772,7 @@
 !src/cod/00395430.c
 !src/cod/0039aea0.c
 !src/cod/0039b130.c
+!src/cod/0039b3f0.c
 !src/cod/003b0ae0.c
 !src/cod/003b63f0.c
 !src/cod/001551c0.c
