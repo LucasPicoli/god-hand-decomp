@@ -31,28 +31,29 @@ typedef struct {
 typedef struct { char pad0[0x4]; int unk4; } SfxTypeView;
 typedef struct { char pad0[0x90]; int unk90; int unk94; } SfxModeView;
 
-/* Stream type/rate view of the stream context (type is SfxTypeView.unk4). */
+/* The stream context as the buffer and callback code reads it (type is SfxTypeView.unk4). */
 typedef struct SfxStm {
     int unk0;
     int type;                   /* 0x04 */
-    int rate;                   /* 0x08 */
+    int outPitch;               /* 0x08 output pitch, stored by func_0035FC60 (0x35FC68) */
     char unk0C[0x50 - 0x0C];
     int f50;                    /* 0x50 */
 } SfxStm;
 
-/* Source info: kind, sample rate and data size. */
+/* Source frame info. */
 typedef struct SfxInf {
     int kind;                   /* 0x00 */
     char unk04[0x44 - 0x04];
-    int rate;                   /* 0x44 */
-    int size;                   /* 0x48 */
+    int width;                  /* 0x44 */
+    int height;                 /* 0x48 */
 } SfxInf;
 
+/* One destination buffer record. */
 typedef struct SfxEnt {
-    int val;                    /* 0x00 */
-    int rate;                   /* 0x04 */
-    int size;                   /* 0x08 */
-    int outRate;                /* 0x0C */
+    void *buf;                  /* 0x00 */
+    int width;                  /* 0x04 */
+    int height;                 /* 0x08 */
+    int pitch;                  /* 0x0C */
 } SfxEnt;
 
 typedef struct SfxTbl {
@@ -63,6 +64,14 @@ typedef struct SfxTbl {
 extern void SFXLIB_Error(void *a, void *b, void *s);
 extern int func_0035EBB0(void *a, void *b, int mode);
 extern void SFXCNV_MakeCcirFromY(unsigned char *t);
+/* 1 for the stream types 0x21 and 0x101, else 0 (with an error for an unknown type). */
+extern int sfxcnv_IsCnvUpHalf(SfxTypeView *a);
+/* Fill record idx of tbl for the buffer buf from inf's frame size and stm's output pitch. */
+extern void sfxcnv_MakeDstBufInf(SfxStm *stm, SfxInf *inf, void *buf, SfxTbl *tbl, int idx);
+/* 0 when sfx is already set for mode and nothing has to be rebuilt, else 1. */
+extern int sfxcnv_IsNeedUpdateTbl(SfxCtx *sfx, unsigned int mode);
+/* Return the word at 0x4 of a0. */
+extern int func_0036CC78(void *a0);
 
 /* ZMV tag search state: the input chunk and the header and frame chunks found in it. */
 typedef struct SfxZmvTagState {

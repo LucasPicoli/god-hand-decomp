@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/mwsfd.h"
 
 extern int GetField0OrZero_346828(void *a0);
-extern int MWSFSVM_Error();
-extern void func_00347E58(void *a0, int a1);
 extern void Forward345D58_345D40(void *a0, int a1);
 extern void MWSFPLY_SetFlowLimit(void *a0);
 extern void func_003358B8(int a0);
@@ -23,7 +22,7 @@ void mwPlyStartSeamless(char *a0) {
         MWSFSVM_Error(D_00458F10);
         return;
     }
-    func_00347E58(a0, 1);
+    mwPlyLinkStm((MwsfdHn *)a0, 1);  /* cast: a0 is a char * here, for its raw offsets */
     Forward345D58_345D40(a0, *(int *)(a0 + 0x1C0));
     MWSFPLY_SetFlowLimit(a0);
     func_003358B8(*(int *)(a0 + 0x48));

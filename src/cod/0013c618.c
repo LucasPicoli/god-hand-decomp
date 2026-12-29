@@ -252,7 +252,7 @@ __attribute__((section(".text.Forward3466D8_348B90")))
 int Forward3466D8_348B90(int a0, int a1, int a2, int a3) { return Forward346368_3466D8(a0, a1, a2, a3); }
 
 __attribute__((section(".text.Forward33BF18_348BC8")))
-int Forward33BF18_348BC8(int a0, int a1, int a2, int a3) { return SVM_TestAndSet(a0, a1, a2, a3); }
+int Forward33BF18_348BC8(void *flg) { return SVM_TestAndSet(flg); }
 
 __attribute__((section(".text.Forward33BBD8_348C78")))
 int Forward33BBD8_348C78(int a0, int a1, int a2, int a3) { return SVM_GotoSvrBorder(6, a1, a2, a3); }
@@ -269,8 +269,8 @@ int Forward349480_349468(int a0, int a1, int a2, int a3) {
 }
 
 __attribute__((section(".text.Forward349590_349578")))
-int Forward349590_349578(int a0, int a1, int a2, int a3) {
-    return mwSfdExecSvrHndl(a0, a1, a2, a3);
+int Forward349590_349578(void *hn) {
+    return mwSfdExecSvrHndl(hn);
 }
 
 __attribute__((section(".text.Forward349988_349960")))

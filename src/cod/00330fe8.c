@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfsvr.h"
 
 extern void srd_reset_obj(void);
-extern void MWSFSVM_Error(char *msg);
-extern int MWSFD_GetReqSvrBdrLib(void);
 extern int mwsfd_ExecSvrHndl(int *hn);
 
 /* cri_srd.c SRD_Create. cygnus-2.96 with -freorder-blocks dropped. */

@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftrnHn.h"
 
 extern void SFTIM_InitTcode(void *a0);
 
@@ -12,15 +13,15 @@ void SFTIM_InitTtu(int *a0, int a1)
 }
 
 __attribute__((section(".text.sftst_UpdateMovAve")))
-int sftst_UpdateMovAve(int *a0, int a1)
+int sftst_UpdateMovAve(SftrnHn *hn, int diff)
 {
-    int *sp = a0 + 5;
-    int slot = *sp;
+    int *pos = &hn->histPos;
+    int slot = *pos;
     int r;
-    a0[(slot % a0[4]) + 6] = a1;
-    *sp = slot + 1;
-    r = sftst_CalcMovAve(a0);
-    a0[0x1A4 / 4] = r;
-    a0[0x1A8 / 4] = r;
+    hn->hist[slot % hn->cnt10] = diff;
+    *pos = slot + 1;
+    r = sftst_CalcMovAve(hn);
+    hn->unk190[5] = r;
+    hn->unk190[6] = r;
     return r;
 }

@@ -16,8 +16,8 @@ int MWSFD_GetPauseBdr(int a0) {
 }
 
 __attribute__((section(".text.MWSFD_GetReqSvrBdrLib")))
-int MWSFD_GetReqSvrBdrLib(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
+int MWSFD_GetReqSvrBdrLib(void) {
+    int *p = GetD003EC7E0_3452B0();
     return *(int *)((char *)p + 0x24);
 }
 

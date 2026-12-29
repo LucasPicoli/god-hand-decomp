@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sftrnHn.h"
 
 extern int GuardedCall_00329FD0_329F98(void *hn);
 extern void func_0032A160(void *hn, int *ntime, int *tunit);
 extern int Obj0000_Get_D_003EEA70_360C58(void);
-extern void SFTST_Calc(void *tst, long long *a, long long *b, long long *c);
 extern void sfbuf_DestroySjSub(void *sj, int kind);
 extern void sfply_ChkCondDfl(void);
 extern void sfply_FixAvPlay(void *p);
@@ -14,21 +14,21 @@ extern void sfply_AdjustEtrg(void *p);
 __attribute__((section(".text.sfadxt_GetTimeTst")))
 void sfadxt_GetTimeTst(void *tst, void *hn, int *ptmr, int *ptunit)
 {
-    long long a[2];
-    long long b[2];
-    long long c[2];
+    SftimStamp a;
+    SftimStamp b;
+    SftimStamp c;
     int ntime;
     int tunit;
 
     D_003EE0A4 = GuardedCall_00329FD0_329F98(hn);
     func_0032A160(hn, &ntime, &tunit);
-    a[0] = ntime;
-    a[1] = tunit;
-    b[0] = UTY_GetTmr();
-    b[1] = Obj0000_Get_D_003EEA70_360C58();
-    SFTST_Calc(tst, a, b, c);
-    *ptmr = (int)c[0];
-    *ptunit = (int)c[1];
+    a.time = ntime;
+    a.unit = tunit;
+    b.time = UTY_GetTmr();
+    b.unit = Obj0000_Get_D_003EEA70_360C58();
+    SFTST_Calc(tst, &a, &b, &c);
+    *ptmr = (int)c.time;
+    *ptunit = (int)c.unit;
 }
 
 __attribute__((section(".text.SFBUF_DestroySj")))

@@ -32,9 +32,21 @@ typedef struct SfdYuvTab {
     SfdYuvEnt red[SFDYUV_NUM];          /* 0x1000 h0 = R-V, h2 = G-V */
 } SfdYuvTab;
 
+/* A luma level clipped to 0..255, then scaled by k into the tables' 1/64 units.
+ * casts: the top value (255) passes 32767 once scaled, so it goes through int before the short. */
+#define SFDYUV_CLIP_Y(y, k) \
+    ((y) < 0.0f ? 0 \
+     : (y) > 255.0f ? (int)(255.0f * 64.0f * (k) + SFDYUV_ROUND) /* cast: see above */ \
+                    : (int)((y) * 64.0f * (k) + SFDYUV_ROUND)) /* cast: see above */
+
 extern int func_00360D50(void);
 
 /* Fill the tables; mode 1 makes the luma ramp fall across lo..hi, any other mode makes it rise. */
 void CFT_MakeArgb8888AlpLumiTbl(int mode, int lo, int hi, SfdYuvTab *tab);
+/* The same tables with three fixed luma stretches; head, rise and fall are their alphas. */
+void CFT_MakeArgb8888Alp3110Tbl(SfdYuvTab *tab, unsigned char headA, unsigned char riseA,
+                                unsigned char fallA);
+void CFT_MakeArgb8888Alp3211Tbl(SfdYuvTab *tab, unsigned char headA, unsigned char riseA,
+                                unsigned char fallA);
 
 #endif

@@ -5,7 +5,7 @@
 
 extern int GetField0OrZero_346828(void *a0);
 extern void func_00345DF0(void *a0);
-extern void func_00347E58(void *a0, int a1);
+extern void mwPlyLinkStm(void *a0, int a1);
 extern int MWSFSVM_Error(char *a0);
 extern void ADXT_SetSvrFreq(int a0, int a1);
 extern void SFHDS_ProcessHdr(void *a0);
@@ -20,7 +20,7 @@ int func_00345EE0(char *a0) {
         return MWSFSVM_Error(D_00458088);
     }
     func_00345DF0(a0);
-    func_00347E58(a0, 0);
+    mwPlyLinkStm(a0, 0);
     *(int*)(a0 + 0x74) = 0;
     return func_00335950(*(int*)(a0 + 0x48));
 }

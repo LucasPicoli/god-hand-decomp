@@ -1,5 +1,6 @@
+/* cygnus-2.96 matched TU. */
 /* Struct: CGObj35C0_t — indexed 68-byte-stride table +0x138..+0x170 (CopyPair); fields +0x1F30..+0x1F3C with callbacks at +0x1F3C; view into a large entity object. */
-#include "include_asm.h"
+#include "godhand/globals.h"
 #include "godhand/sftrnHn.h"
 /* Struct: CGObj35C0_t — indexed 68-byte-stride table +0x138..+0x170 (CopyPair); fields +0x1F30..+0x1F3C with callbacks at +0x1F3C; view into a large entity object. */
 
@@ -248,13 +249,13 @@ void SFTST_Create(SftrnHn *hn)
     hn->unk08 = 0;
     hn->one0C = 1;
     hn->cnt10 = 10;
-    sftst_ResetHist((char *)hn);
-    hn->pos108 = 0;
-    hn->unk110 = 1;
-    hn->unk118 = 0;
-    hn->unk120 = 1;
-    hn->unk128 = 0;
-    hn->unk130 = 1;
+    sftst_ResetHist(hn);
+    hn->in.time = 0;
+    hn->in.unit = 1;
+    hn->ref.time = 0;
+    hn->ref.unit = 1;
+    hn->out.time = 0;
+    hn->out.unit = 1;
     hn->id138 = 0x412B;
     hn->usecA = SFTRN_USEC_SEC;
     hn->usec148 = 200000;
@@ -279,12 +280,112 @@ void SFTST_Create(SftrnHn *hn)
     hn->unk1B8 = 0;
     sftst_DebInit();
 }
-extern void func_003A52F0(void *a0, int a1, int a2);
-
 __attribute__((section(".text.sftst_ResetHist")))
-void sftst_ResetHist(char *a0) {
-    func_003A52F0(a0 + 0x18, 0, 0xF0);
-    *(int *)(a0 + 0x14) = 0;
-    *(int *)(a0 + 0x19C) += 1;
+void sftst_ResetHist(SftrnHn *hn) {
+    func_003A52F0(hn->hist, 0, sizeof(hn->hist));
+    hn->histPos = 0;
+    hn->unk190[3] += 1;
 }
-INCLUDE_ASM("permanent", SFTST_Calc);
+
+#define SFTST_MAX(a, b)     ((a) < (b) ? (b) : (a))
+#define SFTST_MIN(a, b)     ((b) < (a) ? (b) : (a))
+#define SFTST_ABS(x)        ((x) < 0 ? -(x) : (x))
+
+/* Write the output stamp for the stream stamp in and the clock stamp ref: in is copied as it is
+ * when ref->unit is 1 or hn is not in use. Else in->time is first raised to the latest stream
+ * time, out follows the clock from an anchor that is moved to keep it near the stream, never goes
+ * back, and D_003EE324 is set to hn.
+ * unk190: [0] re-anchors while stopped, [1] and [2] sums of the forward and backward correction
+ * steps, [3] history resets (sftst_ResetHist), [4] jumps to the stream time. Stream minus output
+ * time: max and min in [7] and [8] while the output is stopped, in [9] and unk1B8 while it runs. */
+__attribute__((section(".text.SFTST_Calc")))
+void SFTST_Calc(SftrnHn *hn, SftimStamp *in, SftimStamp *ref, SftimStamp *out)
+{
+    long now;
+    long t;
+    long diff;
+    int err;
+
+    if (ref->unit == 1 || hn->used == 0) {
+        *out = *in;
+        return;
+    }
+    in->time = SFTST_MAX(in->time, hn->unk188);
+    if (hn->unk04 == 1) {
+        hn->unk08 = 0;
+    } else if (hn->unk08 == 0) {
+        if (hn->unk188 < in->time) {
+            hn->unk08 = 1;
+            if (hn->unk178 == -1)
+                t = in->unit * hn->unk158 / hn->usecC;
+            else
+                t = in->unit * hn->unk168 / hn->usec170;
+            hn->unk178 = ref->time;
+            hn->unk180 = in->time + t;
+            sftst_ResetHist(hn);
+        } else if (hn->one0C == 0) {
+            hn->unk08 = 1;
+        }
+    }
+    hn->unk188 = SFTST_MAX(in->time, hn->unk188);
+    now = hn->unk178 != -1 ? hn->unk180 + in->unit * (ref->time - hn->unk178) / ref->unit : 0;
+    if (hn->unk08 == 0) {
+        if (hn->unk188 < now) {
+            /* unk178 is written in each arm: once before the if, 16 words of 282 differ */
+            if (hn->one0C != 0) {
+                hn->unk178 = ref->time;
+                hn->unk180 = hn->unk188;
+            } else {
+                hn->unk178 = ref->time;
+                hn->unk180 = hn->out.time;
+            }
+            hn->unk190[0]++;
+        }
+    } else if (hn->one0C == 1) {
+        if (SFTST_ABS(in->time - now) > in->unit * hn->usec148 / hn->usecB) {
+            hn->unk178 = ref->time;
+            hn->unk180 = in->time;
+            sftst_ResetHist(hn);
+            hn->unk190[4]++;
+        } else {
+            long half;
+
+            diff = sftst_UpdateMovAve(hn, in->time - now);
+            half = in->unit * hn->id138 / hn->usecA;
+
+            if (SFTST_ABS(diff) > half) {
+                long n;
+                long adj;    /* held: written out at both uses, 5 words differ */
+
+                if (diff > half) {
+                    n = diff * 2 / half - 1;
+                    hn->unk190[1] += n;
+                } else {
+                    n = diff * 2 / half + 1;
+                    hn->unk190[2] -= n;
+                }
+                adj = n * half / 2;
+                hn->unk178 = ref->time;
+                hn->unk180 = now + adj;
+                sftst_ModifyHist(hn, adj);
+            }
+        }
+    }
+    out->time = hn->unk178 != -1 ? hn->unk180 + in->unit * (ref->time - hn->unk178) / ref->unit : 0;
+    out->unit = in->unit;
+    if (out->time < hn->out.time)
+        *out = hn->out;
+    hn->in = *in;
+    hn->ref = *ref;
+    hn->out = *out;
+    err = in->time - out->time;
+    if (hn->unk08 == 0) {
+        hn->unk190[7] = SFTST_MAX(err, hn->unk190[7]);
+        hn->unk190[8] = SFTST_MIN(err, hn->unk190[8]);
+    } else {
+        hn->unk190[9] = SFTST_MAX(err, hn->unk190[9]);
+        hn->unk1B8 = SFTST_MIN(err, hn->unk1B8);
+    }
+    D_003EE324 = (int)hn; /* cast: the word is an int */
+    sftst_DebWrite(hn);
+}

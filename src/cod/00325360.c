@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftrnHn.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/criSj.h"
 #include "godhand/eeKernel.h"
@@ -285,22 +286,13 @@ int MPV_GetBitRate(MpvHandle *hn, unsigned int *rate)
 }
 
 __attribute__((section(".text.sftst_ModifyHist")))
-void sftst_ModifyHist(int *a0, int a1)
+void sftst_ModifyHist(SftrnHn *hn, int adj)
 {
-    int *s0;
     int i;
-    int *v1;
-    s0 = a0;
-    i = 0;
-    if (*(int *)((char *)s0 + 0x10) > 0) {
-        v1 = (int *)((char *)s0 + 0x18);
-        do {
-            *v1 -= a1;
-            v1++;
-            i++;
-        } while (i < *(int *)((char *)s0 + 0x10));
-    }
-    *(int *)((char *)s0 + 0x1A8) = sftst_CalcMovAve(s0);
+
+    for (i = 0; i < hn->cnt10; i++)
+        hn->hist[i] -= adj;
+    hn->unk190[6] = sftst_CalcMovAve(hn);
 }
 
 __attribute__((section(".text.adxm_SuspendThread")))

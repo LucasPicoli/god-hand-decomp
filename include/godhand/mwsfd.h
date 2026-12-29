@@ -200,6 +200,8 @@ extern int mwsfcre_ConvBufFmtFromMwsfd(int fmt);
 /* Allocate size bytes for hn, from its own pool when hn->pool is set, and
  * record the buffer; 0 when MWSFD_BUF_NUM are out, size is negative or the
  * allocation fails. */
+/* Set the handle's stream link switch (SFD concat play); an invalid handle is only reported. */
+extern void mwPlyLinkStm(MwsfdHn *mw, int on);
 extern void *func_00344568(MwsfdHn *hn, int size);
 /* Fill tab with prm->nfrm frame buffers, from D_00758A38 when D_003EC7D0 is set
  * or func_00344568 otherwise; -1 when D_003EC7D0 is set but below nfrm + 2, or a

@@ -128,6 +128,11 @@ typedef struct cMovieClip {
 extern cMovieClip D_005E7BF0[];
 extern cMovieClip D_005E7D10[];
 
+/* Copy one 16x16 block of 32-bit pixels from src to dst, in an image width pixels wide. */
+void func_002D4C20(cMovieTrack *track, int dst, int src, int width);
+/* Wait for the DMA channel chosen in D_PCR; track is not read. */
+void func_002D4DA0(cMovieTrack *track);
+
 /* The first free track (handle 0), or -1 when all MOVIE_TRACK_NUM play. */
 int func_002B4F38(cMovie *self);
 /* The next movie handle from count (0x10), skipping 0. */
