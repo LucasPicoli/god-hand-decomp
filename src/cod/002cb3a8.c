@@ -4,7 +4,6 @@
 
 /* Find the enemy sound group that lists this sound id; return the group's first id, or the id itself when no group lists it. */
 #define EMSE_GROUP_NUM  15
-#define EMSE_END        0x2FF           /* ends every group list */
 
 extern int *D_003C30C0[EMSE_GROUP_NUM];
 

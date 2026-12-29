@@ -1,4 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/SndSlot.h"
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.mwsffrm_CalcFrmCnt")))
 int mwsffrm_CalcFrmCnt(int a0, int a1, int a2) {
@@ -22,12 +24,12 @@ void SFBUF_SetTermFlg(char *a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.SdeSsqVexeComParaSet")))
-void SdeSsqVexeComParaSet(void *a0, void *a1) {
-    *(unsigned short*)((char*)a1+0x16) = *(unsigned short*)((char*)a0+0x16);
-    *(unsigned short*)((char*)a1+0x18) = *(unsigned short*)((char*)a0+0x24);
-    *(unsigned short*)((char*)a1+0x1A) = *(unsigned short*)((char*)a0+0x26);
-    *(unsigned short*)((char*)a1+0x1C) = *(unsigned short*)((char*)a0+0x28);
-    *(unsigned short*)((char*)a1+0x1E) = *(unsigned short*)((char*)a0+0x2A);
+void SdeSsqVexeComParaSet(SndSlot *slot, SeqCmd *c) {
+    c->plBitFlag = slot->bitFlag;
+    c->plSteVol = slot->plSteVol;
+    c->plSrdVol = slot->plSrdVol;
+    c->plStePan = slot->stePan;
+    c->plDopPch = slot->dopPch;
 }
 
 __attribute__((section(".text.func_00380870")))

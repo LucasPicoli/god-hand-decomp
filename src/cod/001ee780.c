@@ -5,7 +5,6 @@
 #include "godhand/rand.h"
 
 extern void cOmBase_setTexChange(void *a0, int a1);
-extern int irand(void);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -72,7 +71,7 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
     dog->speedRate = r;
     dog->stats.speed = dog->stats.speed * r;
     dog->stats.luck = dog->stats.luck * r;
-    rem = (unsigned int)irand() % 100;
+    rem = irand() % 100;
     if (dog->stats.burstChance >= rem) {
         dog->stats.unk14 = frand(-43.0f, -25.0f);
     }

@@ -3,7 +3,6 @@
 #include "godhand/espSys.h"
 #include "godhand/globals.h"
 
-extern void *cSnd_GetSeData(void *a0, int a1);
 extern void func_002FBFB0(int a0);
 extern void UpdateObjByIndexedOp_2FBE50(int a0);
 extern void func_003A6C58(void *a0, void *a1, void *a2, int a3, int t0);
@@ -12,7 +11,7 @@ __attribute__((section(".text.cSnd_SeCall_2CBA48")))
 int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, cParts *part, unsigned int a6, int a7) {
     int blk = (short)slot;
     int group;
-    void *r;
+    cSeData *r;
 
     if (blk == 1) {
         int *p;
@@ -29,8 +28,7 @@ int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, 
         p = D_0044CE48;
         i = 0;
         do {
-            void *e = cSnd_GetSeData(self, *p);
-            if (*(int *)((char *)e + 0x3C) == group)
+            if (cSnd_GetSeData(self, *p)->owner == group)
                 blk = *(short *)p;
             i++;
             p++;
@@ -41,7 +39,7 @@ int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, 
     if (cSeData_IsAlive(r) == 0)
         return 0;
     {
-        int v = cSnd_AllocVoice(self);
+        cSndSeVoice *v = cSnd_AllocVoice(self);
         if (v == 0)
             return 0;
         return cSndSeVoice_Bind(v, blk, key, obj, part, a6, a7);

@@ -16,6 +16,8 @@ float capVu0MagnitudeSqXZ(const float *a0, const float *a1);
 
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);
+/* Distance between the points a0 and a1 (x, y and z). */
+float capVu0LengthAB(void *a0, void *a1);
 
 /* Angle of (x, y) from the x axis, in radians. */
 float capVu0Atan2(float y, float x);

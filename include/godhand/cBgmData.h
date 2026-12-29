@@ -1,7 +1,7 @@
 /* include/godhand/cBgmData.h - the sound manager's data records.
  *
- * cSnd keeps two kinds of loaded sound data. cSeData (0x40 bytes) is one
- * sound-effect bank: a state word, the bank id, and the image read from disc.
+ * cSnd keeps two kinds of loaded sound data. cSeData (0x40 bytes, cSeData.h) is
+ * one sound-effect bank: a state word, the bank id, and the image read from disc.
  * cBgmData (0x44 bytes) is the BGM table: a header with a table of 0x20-byte
  * entries, one per sequence. cSnd_GetBgmData(cSnd, n) returns record n.
  *
@@ -14,56 +14,11 @@
 #define GODHAND_CBGMDATA_H
 
 #include "godhand/heapArena.h"
-
-#define CSEDATA_STATE_FREE    0
-#define CSEDATA_STATE_LOADING 1
-#define CSEDATA_STATE_ALIVE   2
-#define CSEDATA_STATE_FAILED  3
+#include "godhand/cSeData.h"
 
 #define CBGMDATA_STATE_READY  0xF       /* cBgmData.state when fully loaded */
 #define CBGM_TBL_UNUSED       0x80      /* cBgmTbl.type of an empty entry */
 #define CBGM_HIT_ENT_MAX      0x100     /* hit table entry count is a ushort */
-
-/* The image of a sound-effect bank as read from disc. */
-typedef struct cSeBuf {
-    char unk00[4];
-    float version;              /* 0x04 1.1 */
-    int f08;                    /* 0x08 */
-    unsigned char relocated;    /* 0x0C pointers below already rebased */
-    char unk0D[3];
-    int f10;                    /* 0x10 */
-    char unk14[4];
-    int f18;                    /* 0x18 */
-    char unk1C[4];
-    int f20;                    /* 0x20 */
-    int f24;                    /* 0x24 */
-    int f28;                    /* 0x28 */
-    int f2C;                    /* 0x2C */
-    int f30;                    /* 0x30 */
-} cSeBuf;
-
-/* One sound-effect bank slot. */
-typedef struct cSeData {
-    int state;                  /* 0x00 CSEDATA_STATE_* */
-    unsigned int flags;         /* 0x04 load progress bits */
-    cHeap *pool;                /* 0x08 allocator the bank is read into */
-    cSeBuf *head;               /* 0x0C */
-    cSeBuf *buf;                /* 0x10 the bank image */
-    int f14;                    /* 0x14 */
-    int sysMem;                 /* 0x18 IOP memory, freed on release */
-    int f1C;                    /* 0x1C */
-    int f20;                    /* 0x20 */
-    int f24;                    /* 0x24 */
-    int f28;                    /* 0x28 */
-    union {
-        int bankId;             /* 0x2C */
-        short bankIdS;          /* the sound driver takes it as a short */
-    };
-    int f30;                    /* 0x30 */
-    int f34;                    /* 0x34 */
-    int f38;                    /* 0x38 */
-    int f3C;                    /* 0x3C */
-} cSeData;                      /* 0x40 */
 
 /* Header of a loaded BGM table. */
 typedef struct cBgmHead {

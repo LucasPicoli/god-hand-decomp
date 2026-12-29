@@ -13,7 +13,7 @@ extern int cSndMemHeap_Alloc(int, int);
 __attribute__((section(".text.cSnd_SeIsLoaded")))
 int cSnd_SeIsLoaded(cSnd *self, int slot)
 {
-    cSndSeEntry *e;
+    cSeData *e;
     if (slot == -1) return 1;
     e = cSnd_GetSeData(self, slot);
     if (e->owner == -1) return 1;

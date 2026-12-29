@@ -12,7 +12,6 @@ extern void espSys_effDataRelease(void *a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_00422EB8[];
 extern char D_007419A0[];
-extern int cSeData_IsAlive(void *p);
 extern int FindEntryValue_1FF9C0(void *a, void *b, int c, int d);
 extern void cSeData_AddLoadBits(void *a, int b);
 extern char D_00580D40[];
@@ -94,21 +93,22 @@ void func_001838D8(char *p, void *arg)
 }
 
 __attribute__((section(".text.cSeData_PrepareDecode")))
-int cSeData_PrepareDecode(char *p)
+int cSeData_PrepareDecode(cSeData *p)
 {
-    char *x;
+    cSeBuf *x;
     int r;
 
     if (cSeData_IsAlive(p) == 1) return 0;
 
-    /* p's record has no type yet: its heap at 0x8, its buffer at 0x24 */
-    *(void **)(p + 0x24) = _MemoryAlloc(((**(unsigned int **)(p + 0x20) + 0x8E) >> 1) * 4,
-                                        0x10, *(cHeap **)(p + 0x8));
+    /* casts: f20 and f24 hold addresses, and cSeData declares both as int */
+    p->f24 = (int)_MemoryAlloc(((*(unsigned int *)p->f20 + 0x8E) >> 1) * 4, 0x10, p->pool);
 
-    x = *(char **)(p + 0x10);
-    r = FindEntryValue_1FF9C0((void *)D_00580D40, x + *(int *)(x + 0x30), 0, 0);
+    x = p->buf;
+    /* (char *): f30 is a byte offset into the image */
+    r = FindEntryValue_1FF9C0((void *)D_00580D40, (char *)x + x->f30, 0, 0);
 
-    if (func_00322A68(*(void **)(p + 0x28), 0, r, *(int *)(p + 0x24)) != 0) return 0;
+    /* (void *): f28 is an address held as an int */
+    if (func_00322A68((void *)p->f28, 0, r, p->f24) != 0) return 0;
 
     cSeData_AddLoadBits(p, 4);
     return 1;

@@ -5,9 +5,6 @@
 #include "godhand/pl00.h"
 #include "godhand/gameWork.h"
 
-extern void *cSnd_GetSeData(void *a0, int a1);
-extern int cSeData_IsAlive(void *p);
-extern void cSndSeVoice_Unlink(void *a0);
 extern unsigned int D_00747A84;
 extern unsigned int irand(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
@@ -24,7 +21,7 @@ __attribute__((section(".text.cSndSeVoice_Update")))
 void cSndSeVoice_Update(cSndSeVoice *voice)
 {
     char buf[0x30] __attribute__((aligned(16)));
-    cSndSeEntry *entry;
+    cSeData *entry;
     cSnd *snd;
     cSnd *sndNow;
     int found, total, played, state;
@@ -52,7 +49,8 @@ void cSndSeVoice_Update(cSndSeVoice *voice)
         voice->delay = voice->delay - 1;
         return;
     }
-    found = cSnd_SeCheckParam(voice, voice->key0, voice->key1, buf);
+    /* (struct SndSeParam *): buf is the 0x30-byte record the calls below share */
+    found = cSnd_SeCheckParam(voice, voice->key0, voice->key1, (struct SndSeParam *)buf);
     if (found == -1) {
         goto reset;
     }

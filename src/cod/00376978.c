@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/libio.h"
+#include "godhand/seqNode.h"
 
 extern char D_0076F050[];
 extern char D_0076E590[];
-extern char D_0076B9C0[];
-extern char D_0076CF20[];
 
 __attribute__((section(".text.func_00376978")))
 char *func_00376978(void) {
@@ -38,15 +37,16 @@ char *SdeStrExeOpen(void) {
 }
 
 __attribute__((section(".text.func_0037D170")))
-char *func_0037D170(void) {
-    char *p = D_0076B9C0;
-    char *end = D_0076B9C0 + 0xF00;
+SeqCmd *func_0037D170(void) {
+    SeqCmd *p = D_0076B9C0;
+    SeqCmd *end = D_0076B9C0 + SEQCMD_NUM;
 
     for (;;) {
-        if (*(unsigned short *)p == 0) {
+        if (p->used == 0) {
             return p;
         }
-        p += 0x50;
+        p++;
+        /* (int): a signed address compare, as retail makes */
         if (!((int)p < (int)end)) {
             return 0;
         }
@@ -54,15 +54,16 @@ char *func_0037D170(void) {
 }
 
 __attribute__((section(".text.func_0037D2D8")))
-char *func_0037D2D8(void) {
-    char *p = D_0076CF20;
-    char *end = D_0076CF20 + 0xFF0;
+SeqNode *func_0037D2D8(void) {
+    SeqNode *p = D_0076CF20;
+    SeqNode *end = D_0076CF20 + SEQ_NUM;
 
     for (;;) {
-        if (*(unsigned short *)p == 0) {
+        if (p->flags == 0) {
             return p;
         }
-        p += 0x50;
+        p++;
+        /* (int): a signed address compare, as retail makes */
         if (!((int)p < (int)end)) {
             return 0;
         }

@@ -16,7 +16,6 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 
-extern int irand(void);
 
 #define VT_LOCKON_POS 16
 

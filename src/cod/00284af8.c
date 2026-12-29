@@ -26,7 +26,6 @@ extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
 extern cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
-extern int irand(void);
 extern unsigned char D_00747A50[];
 extern char D_00448A08[];               /* "z_mask00" */
 extern char D_00448A18[];               /* "z_mask01" */

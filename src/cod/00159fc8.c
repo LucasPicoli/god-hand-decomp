@@ -9,9 +9,6 @@
 #include "godhand/DogRace.h"
 
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
-extern void cSndSeVoice_CheckEnd(cSnd *self, int slot);
-extern cSndSeEntry *cSnd_GetSeData(cSnd *self, int slot);
-extern void cSeData_Release(cSndSeEntry *e);
 extern void KeyStop(void);
 extern float capVu0Cos(float rad);
 extern void *SearchData(void *pack, void *name, int c);

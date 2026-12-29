@@ -1,35 +1,23 @@
-typedef struct PriNode {
-    int unk0;
-    struct PriNode *next;
-    short a;
-    short b;
-    unsigned int on : 1;
-    unsigned int rest : 31;
-    char pad10[0x24 - 0x10];
-    int pri;
-} PriNode;
-
-typedef struct {
-    char pad[0x1C];
-    PriNode *head;
-} PriList;
+#include "godhand/cSnd.h"
 
 __attribute__((section(".text.func_002CBF78")))
-PriNode *func_002CBF78(PriList *list, PriNode *skip, short a, short b, int mode, int maxPri)
+cSndSeVoice *func_002CBF78(cSnd *self, cSndSeVoice *skip, short a, short b, int mode, int maxPri)
 {
-    PriNode *best = 0;
-    PriNode *n;
+    cSndSeVoice *best = 0;
+    cSndSeVoice *n;
+    int live;                   /* retail takes the bit, then compares it with 1 (0x2CBFEC) */
 
-    for (n = list->head; n != 0; n = n->next) {
-        if (n->a == a && n->b == b && n != skip) {
+    for (n = self->voiceHead; n != 0; n = n->next) {
+        if (n->key0 == a && n->key1 == b && n != skip) {
             switch (mode) {
             case 0:
-                if (n->on != 1) {
+                live = n->flags & 1;
+                if (live != 1) {
                     return n;
                 }
                 break;
             case 1:
-                if (n->on != 0) {
+                if ((n->flags & 1) != 0) {
                     return n;
                 }
                 break;

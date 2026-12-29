@@ -20,12 +20,11 @@ extern DogRaceTimes D_0042BC88;
 extern char D_0042BCB0[];               /* name of the race data file */
 
 /* Kept local, with their definitions' types, as their other callers declare them. */
-extern int irand(void);
 
 /* Rolls dog n from one of its stat records and spawns it. */
 static __inline__ void DogRace_rollDog(DogRace *self, int n)
 {
-    DogRaceStats stats = D_003BE1A0[n][(unsigned int)irand() % DOGRACE_STATS_NUM];
+    DogRaceStats stats = D_003BE1A0[n][irand() % DOGRACE_STATS_NUM];
 
     if (stats.grade >= 16 || (float)(stats.grade * 2) >= frand(0.0f, 100.0f)) {
         stats.grade = 30;
@@ -97,30 +96,30 @@ void DogRace_Load(DogRace *self)
         }
         times = D_0042BC88;
         /* unsigned: retail divides with divu */
-        t = (unsigned int)irand() % (times.place[0].max - times.place[0].min) + times.place[0].min;
+        t = irand() % (times.place[0].max - times.place[0].min) + times.place[0].min;
         order[0]->odds10 = t;
         if (t >= times.place[1].min) {
-            t += (unsigned int)irand() % (times.place[1].max - t);
+            t += irand() % (times.place[1].max - t);
         } else {
-            t = (unsigned int)irand() % (times.place[1].max - times.place[1].min) + times.place[1].min;
+            t = irand() % (times.place[1].max - times.place[1].min) + times.place[1].min;
         }
         order[1]->odds10 = t;
         if (t >= times.place[2].min) {
-            t += (unsigned int)irand() % (times.place[2].max - t);
+            t += irand() % (times.place[2].max - t);
         } else {
-            t = (unsigned int)irand() % (times.place[2].max - times.place[2].min) + times.place[2].min;
+            t = irand() % (times.place[2].max - times.place[2].min) + times.place[2].min;
         }
         order[2]->odds10 = t;
         if (t >= times.place[3].min) {
-            t += (unsigned int)irand() % (times.place[3].max - t);
+            t += irand() % (times.place[3].max - t);
         } else {
-            t = (unsigned int)irand() % (times.place[3].max - times.place[3].min) + times.place[3].min;
+            t = irand() % (times.place[3].max - times.place[3].min) + times.place[3].min;
         }
         order[3]->odds10 = t;
         if (t >= times.place[4].min) {
-            t += (unsigned int)irand() % (times.place[4].max - t);
+            t += irand() % (times.place[4].max - t);
         } else {
-            t = (unsigned int)irand() % (times.place[4].max - times.place[4].min) + times.place[4].min;
+            t = irand() % (times.place[4].max - times.place[4].min) + times.place[4].min;
         }
         order[4]->odds10 = t;
     }

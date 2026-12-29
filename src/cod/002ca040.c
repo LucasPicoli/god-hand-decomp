@@ -2,7 +2,6 @@
 #include "godhand/cSnd.h"
 
 extern void cSndSeVoice_Stop(void *node);
-extern void cSndBgmNode_Release(void *node);
 extern void func_00375050(int a, int b);
 extern void cSnd_update(void *this);
 extern void sceGsSyncV(int a);
@@ -48,7 +47,8 @@ void func_002CA040(void *this) {
     node = *(char **)(base + 0x18);
     if (node != 0) {
         do {
-            cSndBgmNode_Release(node);
+            /* (cSndBgmNode *): node walks the BGM list as bytes here */
+            cSndBgmNode_Release((cSndBgmNode *)node);
             node = *(char **)(node + 0x88);
         } while (node != 0);
     }

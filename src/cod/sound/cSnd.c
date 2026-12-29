@@ -4,28 +4,6 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #define CSND_HIT(s) (*(cBgmHit **)((char *)(s) + 0x24))
-extern int cSnd_getEmSeGroupOwner(void *a0, int a1);
-extern void *cSnd_GetSeData(void *a0, int a1);
-extern int cSeData_IsAlive(void *p);
-extern int cSeData_IsFailed(void *p);
-extern void *cSnd_AllocVoice(void *a0);
-extern int cSndSeVoice_StartAtOrigin(void *p, short a1, int a2, int a3, int a4, int a5, int a6);
-extern void cSndBgmNode_FadeOut(int a0, float f12);
-extern void cSndBgmNode_FadeIn(int a0, float f12);
-extern int cSnd_FindBgmNode(int a0, int a1, int a2);
-extern void cSndBgmNode_Release(int a0);
-extern int cSnd_AllocBgmNode(int a0);
-extern int cSnd_BgmNodeSet(int a0, int a1, int a2, int a3, unsigned int a4, int a5, int a6);
-extern void cSndBgmNode_Resume(int a0);
-extern int cSnd_BgmNodeStart(int a0, int a1, int a2, int a3, unsigned int a4, int a5, int a6);
-extern void SetSequenceParam_373A18(int a0, int a1);
-
-void cSndBgmNode_SetFlagsFadeOut(int, int, float);
-void cSndBgmNode_FadeTo(int, float, float);
-void UpdateSequenceNodeWeighted_373560(int, int, float);
-float GetSequenceBlendWeight_373938(int, int);
-void cSndBgmNode_FadeOut(int, float);
-void cSndBgmNode_FadeIn(int, float);
 
 /* Plays a sound-effect slot on a free voice, at pos or, when pos is 0, at the origin. */
 __attribute__((section(".text.cSnd_SeCall")))
@@ -51,7 +29,7 @@ int cSnd_EmSeCheck(cSnd *self, int objId)
     int owner;
     int *slot;
     unsigned int i;
-    cSndSeEntry *e;
+    cSeData *e;
 
     owner = cSnd_getEmSeGroupOwner(self, objId);
     if (owner <= 0)
@@ -106,14 +84,14 @@ int cSnd_SeEndCk(cSnd *self, int handle)
 }
 
 
-/* Pause every node that has not finished by raising pause flag 0x100000. */
+/* Pause every node that has not finished by raising CSND_BGM_FLAG_ALL_PAUSED. */
 __attribute__((section(".text.cSnd_BattleBgmAllPause")))
 void cSnd_BattleBgmAllPause(cSnd *self, float time)
 {
     cSndBgmNode *node;
     for (node = self->bgmHead; node != 0; node = node->next) {
-        if (node->state2 != 2)
-            cSndBgmNode_SetFlagsFadeOut((int)node, 0x100000, time);
+        if (node->state2 != CSND_BGM_NODE_FINISHED)
+            cSndBgmNode_SetFlagsFadeOut(node, CSND_BGM_FLAG_ALL_PAUSED, time);
     }
 }
 
@@ -122,14 +100,13 @@ void cSnd_BattleBgmAllPause(cSnd *self, float time)
 __attribute__((section(".text.cSnd_BgmEventSet")))
 void cSnd_BgmEventSet(cSnd *self, int reqNo, int wordA, int wordB)
 {
-    int node;
-    node = cSnd_AllocBgmNode((int)self);
+    cSndBgmNode *node;
+    node = cSnd_AllocBgmNode(self);
     if (node != 0)
         cSnd_BgmNodeSet(node, 0, reqNo, 5, 0xFFFFFFFF, wordA, wordB);
 }
 
 
-extern void cSnd_BgmEventStop(cSnd *, int);
 
 static __inline__ int nodeActive(cSndBgmNode *n)
 {
@@ -140,7 +117,7 @@ static __inline__ int nodeActive(cSndBgmNode *n)
 __attribute__((section(".text.cSnd_BgmEventStart")))
 void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3)
 {
-    cSndBgmNode *node = (cSndBgmNode *)cSnd_FindBgmNode(self, 0, reqNo);
+    cSndBgmNode *node = cSnd_FindBgmNode(self, 0, reqNo);
     cSndBgmNode *other;
     int active;
     int *pin;
@@ -164,7 +141,7 @@ void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3)
     for (other = self->bgmHead; other != 0; other = other->next) {
         if ((other->flags & 0x180000) == 0 && other != node && (other->flags & 1) != *(pin = &active)) {
             other->flags |= 0x1000;
-            if (other->state2 != 2)
+            if (other->state2 != CSND_BGM_NODE_FINISHED)
                 cSndBgmNode_FadeOut(other, 10.0f);
         }
     }
@@ -174,8 +151,8 @@ void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3)
 __attribute__((section(".text.cSnd_BgmEventFade")))
 void cSnd_BgmEventFade(cSnd *self, int reqNo, float time, float level, float weight)
 {
-    int node;
-    node = cSnd_FindBgmNode((int)self, 0, reqNo);
+    cSndBgmNode *node;
+    node = cSnd_FindBgmNode(self, 0, reqNo);
     if (node != 0) {
         if (0.0f <= weight) {
             float w = GetSequenceBlendWeight_373938(node, 0);
@@ -199,14 +176,14 @@ void cSnd_BgmEventStop(cSnd *self, int keep)
     for (node = self->bgmHead; node != 0; node = node->next) {
         if (node->state == 5) {
             if (keep != 1)
-                cSndBgmNode_FadeOut((int)node, 0.0f);
+                cSndBgmNode_FadeOut(node, 0.0f);
         } else {
             flags = node->flags;
             if (flags & CSND_BGM_FLAG_PAUSE) {
                 rest = flags & ~CSND_BGM_FLAG_PAUSE;
                 node->flags = rest;
-                if ((rest & 0x1FF00) == 0 && node->state2 != 2)
-                    cSndBgmNode_FadeIn((int)node, 15.0f);
+                if ((rest & 0x1FF00) == 0 && node->state2 != CSND_BGM_NODE_FINISHED)
+                    cSndBgmNode_FadeIn(node, 15.0f);
             }
         }
     }
@@ -219,7 +196,7 @@ void cSnd_BgmEvDataEnd(cSnd *self)
     int data;
     for (node = self->bgmHead; node != 0; node = node->next) {
         if (node->bank - 0x80 == 1)
-            cSndBgmNode_FadeOut((int)node, 10.0f);
+            cSndBgmNode_FadeOut(node, 10.0f);
     }
     data = cSnd_GetBgmData((int)self, 1);
     cBgmData_Reset(data);
@@ -230,11 +207,11 @@ void cSnd_BgmEvDataEnd(cSnd *self)
 __attribute__((section(".text.cSnd_BgmEvSet")))
 int cSnd_BgmEvSet(cSnd *self, int bgmPt, int reqNo)
 {
-    int node;
-    node = cSnd_FindBgmNode((int)self, bgmPt, reqNo);
+    cSndBgmNode *node;
+    node = cSnd_FindBgmNode(self, bgmPt, reqNo);
     if (node != 0)
         cSndBgmNode_Release(node);
-    node = cSnd_AllocBgmNode((int)self);
+    node = cSnd_AllocBgmNode(self);
     if (node == 0)
         return 0;
     return cSnd_BgmNodeSet(node, bgmPt, reqNo, 4, 0xFFFFFFFFu, 0, 0) != 0;
@@ -244,18 +221,18 @@ __attribute__((section(".text.cSnd_BgmEvStart")))
 int cSnd_BgmEvStart(cSnd *self, int bgmPt, int reqNo, int param)
 {
     cSndBgmNode *node;
-    node = (cSndBgmNode *)cSnd_FindBgmNode((int)self, bgmPt, reqNo);
+    node = cSnd_FindBgmNode(self, bgmPt, reqNo);
     if (node != 0) {
         if (node->flags & 1)
-            cSndBgmNode_Resume((int)node);
+            cSndBgmNode_Resume(node);
         return 1;
     }
-    node = (cSndBgmNode *)cSnd_AllocBgmNode((int)self);
+    node = cSnd_AllocBgmNode(self);
     if (node == 0)
         return 0;
-    if (cSnd_BgmNodeStart((int)node, bgmPt, reqNo, 4, 0xFFFFFFFFu, 0, 0) == 0)
+    if (cSnd_BgmNodeStart(node, bgmPt, reqNo, 4, 0xFFFFFFFFu, 0, 0) == 0)
         return 0;
-    SetSequenceParam_373A18((int)node, param);
+    SetSequenceParam_373A18(node, param);
     return 1;
 }
 /* Pause the running nodes of one bgm request (every request when reqNo is -1). */
@@ -279,9 +256,9 @@ void cSnd_BgmEvReStart(cSnd *self, int bgmPt, int reqNo, int param)
     for (node = self->bgmHead; node != 0; node = node->next) {
         if ((reqNo == -1 || ((node->bank - 0x80) == bgmPt && node->reqNo == reqNo)) &&
             node->state == 4) {
-            cSndBgmNode_Resume((int)node);
+            cSndBgmNode_Resume(node);
             if (param >= 0)
-                SetSequenceParam_373A18((int)node, param);
+                SetSequenceParam_373A18(node, param);
         }
     }
 }
@@ -292,7 +269,7 @@ void cSnd_BgmEvAllSuspend(cSnd *self, float time)
     cSndBgmNode *node;
     for (node = self->bgmHead; node != 0; node = node->next) {
         node->flags |= CSND_BGM_FLAG_SUSPEND;
-        cSndBgmNode_FadeOut((int)node, time);
+        cSndBgmNode_FadeOut(node, time);
     }
 }
 
@@ -309,8 +286,8 @@ void cSnd_BgmEvAllSignal(cSnd *self, float time)
         if (flags & CSND_BGM_FLAG_SUSPEND) {
             rest = flags & ~CSND_BGM_FLAG_SUSPEND;
             node->flags = rest;
-            if ((rest & 0x1FF00) == 0 && node->state2 != 2)
-                cSndBgmNode_FadeIn((int)node, time);
+            if ((rest & 0x1FF00) == 0 && node->state2 != CSND_BGM_NODE_FINISHED)
+                cSndBgmNode_FadeIn(node, time);
         }
     }
 }

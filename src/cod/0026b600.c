@@ -7,7 +7,6 @@
 #include "godhand/rand.h"
 #include "godhand/vecInline.h"
 
-extern int irand(void);
 
 #define ROCK_KIND_A     0x3B8   /* CreateObj kinds of the three rocks */
 #define ROCK_KIND_B     0x3B9
@@ -30,7 +29,7 @@ void func_0026B600(cEm00 *self)
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x107, (cObj *)self, 0, 0, 0, 0);
         for (i = 0; i < 8; i++) {
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             default: /* unreachable; without it 30 words off */
             case 0:
                 kind = ROCK_KIND_A;

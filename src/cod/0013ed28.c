@@ -12,12 +12,8 @@
 
 extern void func_002E8038(WaveObj *self, float width);
 extern void WaveObj_fillWaveTable(WaveObj *self, float step);
-extern void *cSnd_GetSeData(cSnd *self, int idx);
-extern void cSeData_Release(void *data);
 extern void cSnd_releaseEmSeAll(cSnd *self);
 extern void cSndMemHeap_Close(void *heap);
-extern void cSndBgmNode_FadeIn(cSndBgmNode *node, float time);
-extern void cSndBgmNode_Release(cSndBgmNode *node);
 extern char D_006036A0[];
 extern char D_00603310[];
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);

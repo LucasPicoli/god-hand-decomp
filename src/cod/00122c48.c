@@ -7,9 +7,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 
-extern void *cSnd_GetSeData(cSnd *self, int bank);
 extern void *cSnd_GetBgmData(cSnd *self, int bank);
-extern void cSeData_Release(void *seData);
 extern void cSnd_SeLoadFile(cSnd *self, int bank, char *name);
 extern int cSnd_SeIsLoaded(cSnd *self, int bank);
 extern void cBgmData_Reset(void *bgm);
