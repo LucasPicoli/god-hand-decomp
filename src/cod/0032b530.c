@@ -4,6 +4,9 @@
 
 extern int Obj3260_Tramp_003388B0_D468(int a0);
 extern void func_0032AF88(void);
+/* The vsync counter, volatile in adxmThread.h. Not here: retail loads it with a plain %lo
+ * (0x32B5EC, 0x32B5F0), where a volatile read builds the full address first. With the header's
+ * declaration adxt_DiscardSmpl is 58 for 57 instructions. */
 extern int D_003C7418;
 
 /* cygnus-2.96 matched TU. */

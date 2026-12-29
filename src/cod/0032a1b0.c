@@ -4,7 +4,10 @@
 
 #define ADXT_SYNC_LIMIT_MS  60.0f
 
-extern int D_003C7418;          /* vsync counter */
+/* The vsync counter, volatile in adxmThread.h. Not here: retail loads it with a plain %lo
+ * (0x32A24C, 0x32A254), where a volatile read builds the full address first. With the header's
+ * declaration adxt_GetTime is 191 for 189 instructions. */
+extern int D_003C7418;
 extern int D_003D142C;
 extern float D_003D1458;        /* audio minus vsync time, ms */
 extern char D_004520B0[];

@@ -8,6 +8,9 @@ extern void ADXSTM_Stop(int a0);
 extern void ADXSTM_SetSj_328E38(void *a0, int a1);
 extern void ADXSTM_SetPause(void *a0, int a1);
 extern void StoreArgAndUpdateChildA(void *obj, int a1);
+/* The vsync counter, volatile in adxmThread.h. Not here: retail loads it with a plain %lo
+ * (0x329BEC, 0x329C0C), where a volatile read builds the full address first. With the header's
+ * declaration 31 words of adxt_start_sj differ (of 66). */
 extern int D_003C7418;
 
 __attribute__((section(".text.adxf_Seek")))
