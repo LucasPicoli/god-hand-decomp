@@ -786,6 +786,7 @@
 !src/cod/0031f218.c
 !src/cod/0031f480.c
 !src/cod/0031f4e0.c
+!src/cod/0031f508.cc
 !src/cod/0031fae8.cc
 !src/cod/00320260.c
 !src/cod/00320268.c
@@ -799,6 +800,7 @@
 !src/cod/00320720.c
 !src/cod/003209d0.c
 !src/cod/00320ae0.c
+!src/cod/00320ae8.c
 !src/cod/00321268.c
 !src/cod/003217f0.c
 !src/cod/00321938.c
@@ -1748,6 +1750,8 @@
 !src/cod/00383518.c
 !src/cod/00384fa8.c
 !src/cod/003a9d88.c
+!src/cod/003a9e58.c
+!src/cod/003ab188.c
 !scripts/checks/carve_allowlist.py
 !scripts/checks/carve_allowlist.sh
 !src/cod/0014ff80.c
@@ -1773,7 +1777,9 @@
 !src/cod/00380138.c
 !src/cod/003bb178.c
 !src/cod/003bb468.c
+!src/cod/003bb4f0.cc
 !src/cod/003bb980.c
+!src/cod/003bba10.cc
 !src/cod/001f0498.c
 !src/cod/002cfe68.c
 !src/cod/002760c0.c
@@ -2999,6 +3005,7 @@
 !src/cod/0019f190.c
 !src/cod/002a02d0.c
 !src/cod/003854b0.c
+!src/cod/00385e98.cc
 !src/cod/00113768.c
 !src/cod/00244cf8.c
 !src/cod/0024b3d0.c
@@ -3388,6 +3395,7 @@
 !include/godhand/SndEntry.h
 !include/godhand/MixChannel.h
 !include/godhand/StdString.h
+!include/godhand/stdarg.h
 !src/cod/001d2ee0.c
 !src/cod/001eed00.c
 !scripts/mark_split_fragments.py
@@ -3672,6 +3680,7 @@
 !src/cod/003a9538.c
 !src/cod/0031cdc0.c
 !src/cod/003a93f8.c
+!src/cod/003a9498.c
 !src/cod/001c3c58.c
 !src/cod/003769b0.c
 !src/cod/001552f0.c
@@ -3708,6 +3717,7 @@
 !include/godhand/sndTiming.h
 !include/godhand/stageSet.h
 !include/godhand/stlAlloc.h
+!include/godhand/stlString.h
 !include/godhand/unkObj.h
 !src/cod/00359080.c
 !src/cod/00374cb8.c
@@ -3870,6 +3880,7 @@
 !src/cod/0031d0c0.c
 !src/cod/0031d168.c
 !src/cod/003866b8.c
+!src/cod/00386700.cc
 !src/cod/00386de0.c
 !src/cod/001e87e0.c
 !src/cod/002ae1c8.c
@@ -4044,6 +4055,7 @@
 !src/cod/00320728.c
 !src/cod/00320800.c
 !src/cod/00321e08.c
+!src/cod/00321f48.c
 !src/cod/00322030.c
 !src/cod/00322138.c
 !src/cod/00322f80.c
@@ -4708,12 +4720,14 @@
 !include/godhand/newlibStddef.h
 !include/godhand/newlibStdlib.h
 !include/godhand/sceDma.h
+!include/godhand/sceDir.h
 !include/godhand/sceMpeg.h
 !include/godhand/sif.h
 !include/godhand/sndCmd.h
 !include/godhand/sndRamp.h
 !include/godhand/tim2.h
 !include/godhand/fileBuf.h
+!include/godhand/fileBrowser.h
 !src/cod/002bf568.c
 !src/cod/00141b18.c
 !src/cod/00327d48.c
@@ -4845,3 +4859,7 @@
 !src/cod/00100530.c
 !src/cod/002a0940.c
 !src/cod/0029f7d8.c
+!include/godhand/StdStringInl.h
+!include/godhand/fdlibm.h
+!include/godhand/sceFs.h
+!include/godhand/typeinfo.h

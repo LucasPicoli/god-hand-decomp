@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/ac3Hdr.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *);
 extern void M2VERR_SetCode(int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
 extern void func_003B9DB0(void);
 extern void SjFeedCtl_step(void *);
 extern void func_003B9DC8(void);

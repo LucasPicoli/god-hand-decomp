@@ -24,6 +24,11 @@ typedef struct ColiseumEmSelect {
     int *cardNode;              /* 0x37D8 heap node, 0 when none */
 } ColiseumEmSelect;
 
+/* One enemy card's data (D_003BE8B0). */
+typedef struct ColiseumEmEntry {
+    char unk00[0x28];
+} ColiseumEmEntry;
+
 /* Methods of the display at idBase (0x60); each takes the display. */
 /* Release, move (after running the elements) or draw the ID base. */
 void func_001F46E0(void *a0);

@@ -5,7 +5,6 @@ typedef struct VolEnt {
     short vol[2];
     char padC[4];
     MenuInfo info;
-    char pad44[0x48 - 0x44];
 } VolEnt;
 
 typedef struct VolSel {

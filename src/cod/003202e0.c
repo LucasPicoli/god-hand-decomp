@@ -1,16 +1,17 @@
 /* ee-2.9-991111 matched TU. */
 
+#include "godhand/eh.h"
 #include "godhand/newlibMalloc.h"
-
-extern void __terminate(void);
-extern void func_003A52F0(void *p, int v, int n);
+#include "godhand/criStm.h"
 
 __attribute__((section(".text.new_eh_context")))
 void *new_eh_context(void) {
-    char *s0 = (char *)func_003A7C70(0x18);
-    if (!s0)
+    /* malloc */
+    struct eh_full_context *ehfc =
+        func_003A7C70(sizeof(struct eh_full_context));
+    if (!ehfc)
         __terminate();
-    func_003A52F0(s0, 0, 0x18);
-    *(char **)(s0 + 4) = s0 + 0x10;
-    return s0;
+    func_003A52F0(ehfc, 0, sizeof *ehfc);
+    ehfc->c.dynamic_handler_chain = ehfc->top_elt;
+    return ehfc;
 }

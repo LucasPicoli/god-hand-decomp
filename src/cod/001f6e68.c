@@ -1,5 +1,5 @@
 #include "godhand/globals.h"
-extern int sceOpen(void *, int);
+#include "godhand/sceFs.h"
 
 __attribute__((section(".text.func_001F6E68")))
 int func_001F6E68(void)

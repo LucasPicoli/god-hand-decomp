@@ -3,8 +3,6 @@
  * 0x3 toggle is on) and redraw the window frame. */
 #include "godhand/menuCtl.h"
 extern void func_00380DC0(MenuCtl *a0);
-extern void func_00380D68(void *a0, void *a1);
-extern int func_00380B70(MenuCtl *a0, MenuSlot *a1);
 extern int MenuCtl_pollStreamAndRefresh(void *a0, void *a1, void *a2);
 extern void func_00380F10(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);

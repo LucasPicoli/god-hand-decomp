@@ -6,38 +6,13 @@
    atlas today: splat merges it into the tail of `unexpected`. */
 #include "godhand/eh.h"
 
-typedef unsigned short __u16;
-
-
-struct cp_eh_info
-{
-    __eh_info eh_info;
-    void *value;
-    void *type;
-    void (*cleanup)(void *, int);
-    bool caught;
-    cp_eh_info *next;
-    long handlers;
-    void *original_value;
-};
-
-struct exception_lang_info
-{
-  char unk00[4];
-  short language;
-};
-
-typedef void (*cleanup_fn)(void *, int);
-
 #define EH_LANG_C_PLUS_PLUS 4
 #define CATCH_ALL_TYPE ((void *) -1)
 
 extern "C" cp_eh_info **__get_eh_info ();
 extern "C" void *__eh_alloc (unsigned int);
 extern "C" void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (void *);	/* __eh_free */
-extern "C" void *__throw_type_match_rtti (const void *, const void *, void *);
 extern "C" int __is_pointer__FPv (void *);	/* __is_pointer */
-extern void terminate (void) __attribute__ ((__noreturn__));
 
 extern "C" void *__cp_exception_info (void)
     __attribute__((section(".text.__cp_exception_info")));
@@ -48,7 +23,7 @@ __cp_exception_info (void)
   return &((*__get_eh_info ())->value);
 }
 
-extern "C" void *__cplus_type_matcher (__eh_info *, void *, exception_lang_info *)
+extern "C" void *__cplus_type_matcher (__eh_info *, void *, exception_descriptor *)
     __attribute__((section(".text.__cplus_type_matcher")));
 extern "C" void __cp_push_exception (void *, void *, cleanup_fn)
     __attribute__((section(".text.__cp_push_exception")));
@@ -57,12 +32,12 @@ extern "C" void __cp_pop_exception (cp_eh_info *)
 
 extern "C" void *
 __cplus_type_matcher (__eh_info *info_, void *match_info,
-                      exception_lang_info *exception_table)
+                      exception_descriptor *exception_table)
 {
   cp_eh_info *info = (cp_eh_info *) info_;
 
   if (exception_table != 0
-      && exception_table->language != EH_LANG_C_PLUS_PLUS)
+      && exception_table->lang.language != EH_LANG_C_PLUS_PLUS)
     return 0;
 
   if (match_info == CATCH_ALL_TYPE)

@@ -374,7 +374,6 @@ extern char D_003EEA98[];
 extern char D_003F0298[];
 extern unsigned char D_003F1C48[];
 extern int D_003F1FF0;
-extern unsigned short D_003F215E;
 extern int D_003F2160;
 extern signed char D_003F21C0[];
 extern signed char D_003F21D0[];
@@ -382,11 +381,11 @@ extern int D_003F2610[];
 extern signed char D_003F2620[];
 extern char*D_003F2858[];
 extern char*D_003F2870[];
-extern void*D_003F2878[];
+extern char *D_003F2878[];              /* the browser's extensions: adx, aix, afs, acx */
 extern char*D_003F2888[];
 extern const char*D_003F28A0[];
 extern const char*D_003F28B0[];
-extern void*D_003F28C0[];
+extern char *D_003F28C0[];              /* the browser's messages by status - 1 */
 extern int D_003F28C8[];
 extern char D_003F28D0[];
 extern const int D_003F5160[];
@@ -1803,7 +1802,8 @@ extern const char D_0045C430[];
 extern const char D_0045C440[];
 extern char D_0045C470[];
 extern char D_0045C4A0[];
-extern const char D_0045C4C0[];
+extern const char D_0045C4C0[]; /* "HST:host0:" */
+extern char D_0045C4D0[]; /* "" */
 extern char D_0045C4F8[];
 extern char D_0045C510[];
 extern char D_0045C520[];
@@ -1920,9 +1920,14 @@ extern char D_0045CF88[];
 extern char D_0045CFA8[];
 extern char D_0045CFB8[];
 extern char D_0045CFC8[];
+extern const char D_0045D000[]; /* ".." */
 extern char D_0045D008[]; /* "" */
 extern const char D_0045D010[];
 extern const char D_0045D018[];
+extern const char D_0045D020[]; /* "host0:" */
+extern const char D_0045D028[]; /* "Can't open directory : %s\n" */
+extern const char D_0045D048[]; /* "Can't read directory : %s\n" */
+extern const char D_0045D068[]; /* "." */
 extern char D_0045D188[];
 extern char D_0045D1A8[];
 extern char D_0045D1AF[];
@@ -2045,7 +2050,15 @@ extern char D_0045F5C0[];
 extern char D_0045F5F0[]; /* "C-SJIS" */
 extern char D_0045F5F8[]; /* "C-EUCJP" */
 extern char D_0045F600[]; /* "C-JIS" */
-extern unsigned char D_0045FB80[];
+extern char D_0045F7A0[]; /* 16 blanks, 16 zeroes, "0123456789abcdef" */
+extern char D_0045F7D8[]; /* "(null)" */
+extern char D_0045F7E0[]; /* "0123456789ABCDEF" */
+extern char D_0045F7F8[]; /* "bug in vfprintf: bad base" */
+extern char D_0045F990[]; /* 16 blanks, 16 zeroes, "0123456789abcdef" */
+extern char D_0045F9C8[]; /* "(null)" */
+extern char D_0045F9D0[]; /* "0123456789ABCDEF" */
+extern char D_0045F9E8[]; /* "bug in vfprintf: bad base" */
+extern struct lconv D_0045FB80;         /* the C locale */
 extern const double D_0045FBE8; /* huge = 1.0e300 */
 extern const double D_0045FC60; /* -two54/zero, folded to -inf */
 extern const double D_0045FC80; /* -two54/zero == -inf */

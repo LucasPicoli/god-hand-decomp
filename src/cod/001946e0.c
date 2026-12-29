@@ -3,6 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/eeKernel.h"
 
 extern void func_002FBED0(void *self);
 extern void Pos_followGround(void *self);
@@ -65,15 +66,6 @@ void ModeObj_update(ModeObj *self)
 }
 
 #define ENTRY_SIZE  0x58
-
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    int attr;
-    int option;
-};
 
 typedef struct EntTable {
     char *entry;                        /* 0x00 array of ENTRY_SIZE byte entries */

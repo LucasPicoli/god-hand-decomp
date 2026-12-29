@@ -9016,6 +9016,7 @@ strncasecmp = 0x003A92E0; // type:func
 func_003A93A8 = 0x003A93A8; // type:func
 strstr = 0x003A93F8; // type:func
 func_003A9470 = 0x003A9470; // type:func
+func_003A9498 = 0x003A9498; // type:func
 strround = 0x003A9538; // type:func
 strrev = 0x003A95A8; // type:func
 itoa = 0x003A9620; // type:func

@@ -2,35 +2,23 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/criStm.h"
-
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-} String;
+#include "godhand/StdString.h"
+#include "godhand/stlAlloc.h"
 
 extern void __assert(const char *, int, const char *);
-extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
-extern void *func_0031D928(size_t);                           /* _S_refill */
 extern void func_003A51F4(char *, const char *, size_t);      /* memmove */
 
-
-
 __attribute__((section(".text.func_003BB178")))
-String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t n2)
+StdString *func_003BB178(StdString *self, unsigned int pos, unsigned int n1, const char *s,
+                         unsigned int n2)
 {
     size_t len;
     size_t newlen;
     size_t sz;
-    Rep *rp;
+    StdStringRep *rp;
     int need;
 
-    len = ((Rep *)(self->dat - 16))->len;
+    len = STDSTRING_REP(self)->len;
     if (pos > len)
         __assert(D_0045C3F8, 156, D_0045C430);
     if (n1 > len - pos)
@@ -40,8 +28,8 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
     newlen = len - n1 + n2;
 
     sz = newlen + 1;
-    ((Rep *)(self->dat - 16))->selfish = 0;
-    rp = (Rep *)(self->dat - 16);
+    STDSTRING_REP(self)->selfish = 0;
+    rp = STDSTRING_REP(self);
     need = (rp->ref > 1 || sz > rp->res || 2 * (sz <= 16 ? 16 : sz) < rp->res);
 
     if (need) {
@@ -50,12 +38,12 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
         size_t nb;
         size_t cpos;
         size_t cend;
-        Rep *p;
+        StdStringRep *p;
         char *d;
         const char *src;
         size_t cn;
         char *odat;
-        Rep *orep;
+        StdStringRep *orep;
 
         ss = newlen + 1;
         i = 16;
@@ -68,7 +56,7 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
             void *r = func_003A7C70(nb);
             if (r == 0)
                 r = func_0031D6E8(nb);
-            p = (Rep *)r;
+            p = (StdStringRep *)r;
         } else {
             size_t idx;
             void **fl;
@@ -78,10 +66,10 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
             fl = D_003C4030 + idx;
             q = *fl;
             if (q == 0) {
-                p = (Rep *)func_0031D928((nb + 7) & ~7);
+                p = (StdStringRep *)func_0031D928((nb + 7) & ~7);
             } else {
-                *fl = *(void **)q;
-                p = (Rep *)q;
+                *fl = ((StlObj *)q)->free_list_link;
+                p = (StdStringRep *)q;
             }
         }
         p->res = i;
@@ -104,7 +92,7 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
             func_003A5148(d + pos, src, n2);
 
         odat = self->dat;
-        orep = (Rep *)(odat - 16);
+        orep = (StdStringRep *)odat - 1;
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -115,7 +103,7 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
                 di = (dn + 7) / 8;
                 di = di - 1;
                 dfl = D_003C4030 + di;
-                *(char **)(odat - 16) = (char *)*dfl;
+                ((StlObj *)orep)->free_list_link = *dfl;
                 *dfl = orep;
             }
         }
@@ -137,6 +125,6 @@ String *func_003BB178(String *self, size_t pos, size_t n1, const char *s, size_t
         if (n2)
             func_003A5148(mdat + pos, s, n2);
     }
-    ((Rep *)(self->dat - 16))->len = newlen;
+    STDSTRING_REP(self)->len = newlen;
     return self;
 }

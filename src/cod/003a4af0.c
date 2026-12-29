@@ -1,17 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/fdlibm.h"
 
 /* ee-2.9-991111 matched TU. */
-
-typedef union
-{
-  double value;
-  struct
-  {
-    unsigned int lsw;
-    unsigned int msw;
-  } parts;
-} ieee_double_shape_type;
 
 #define EXTRACT_WORDS(ix0,ix1,d)				\
 do {								\

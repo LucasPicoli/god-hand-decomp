@@ -1,29 +1,18 @@
 /* sn-2.95.3-136 matched TU. */
 
-typedef unsigned int size_t;
-
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-} String;
-
-extern char *func_003BB058(Rep *);   /* basic_string<char>::Rep::clone */
+#include "godhand/fileBrowser.h"
 
 __attribute__((section(".text.func_003BB468")))
-String *func_003BB468(String *first, String *last, String *result)
+BasicString *func_003BB468(BasicString *first, BasicString *last, BasicString *result,
+                           int falseType)
 {
-    String *cur = result;
+    BasicString *cur = result;
 
     for (; first != last; ++first, ++cur) {
         if (cur != 0) {
             char *dat = first->dat;
-            Rep *r = (Rep *)(dat - 16);
+            /* the header sits right before the characters */
+            StdStringRep *r = (StdStringRep *)dat - 1;
             if (r->selfish) {
                 dat = func_003BB058(r);
             } else {

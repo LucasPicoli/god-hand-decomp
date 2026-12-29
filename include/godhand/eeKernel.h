@@ -30,6 +30,16 @@ struct ThreadParam {
     int wakeupCount;            /* 0x2C */
 };                              /* 0x30 */
 
+/* A semaphore's parameters, as CreateSema takes them. */
+struct SemaParam {
+    int currentCount;           /* 0x00 */
+    int maxCount;               /* 0x04 */
+    int initCount;              /* 0x08 */
+    int numWaitThreads;         /* 0x0C */
+    unsigned int attr;          /* 0x10 */
+    unsigned int option;        /* 0x14 */
+};                              /* 0x18 */
+
 int GetThreadId(void);
 int ReferThreadStatus(int tid, struct ThreadParam *info);
 /* Returns the thread's previous priority. */

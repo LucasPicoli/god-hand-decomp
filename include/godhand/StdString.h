@@ -20,4 +20,20 @@ typedef struct StdString {
 
 #define STDSTRING_REP(s)  ((StdStringRep *)(s)->dat - 1)
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Rep::clone: an unshared copy of the string body; returns its characters. */
+char *func_003BB058(StdStringRep *self);
+/* basic_string::replace: n1 characters at pos become the n2 characters of s. Returns self. */
+StdString *func_003BB178(StdString *self, unsigned int pos, unsigned int n1, const char *s,
+                         unsigned int n2);
+/* basic_string::rfind(c, pos) */
+unsigned int func_003BBEC0(StdString *self, char c, unsigned int pos);
+/* The number of '/' in the path minus one, at least 0. */
+int StdString_pathDepth(StdString *path);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

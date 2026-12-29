@@ -1,192 +1,53 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/globals.h"
-#include "godhand/newlibMalloc.h"
+/* 0x380280, 952 bytes, file browser: draw the folder's page of entries and the picked files. */
+#include "godhand/menuCtl.h"
+
+extern const char D_0045C208[];                 /* "" */
+#define STDSTRING_EMPTY D_0045C208
+#include "godhand/StdStringInl.h"
 
 extern void func_002E0DE8(int, int, int, const char *, ...);
 
-/* sn-2.95.3-136 matched TU. */
-
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-    unsigned char flag;
-} String;
-
-typedef struct SimpleString {
-    char *dat;
-} SimpleString;
-
-
-extern char D_0045C208[];   /* "" */
-
-extern char *func_003BB058(void *);                    /* Rep::clone */
-
-
 __attribute__((section(".text.func_00380280")))
-void func_00380280(char *self)
+void func_00380280(MenuCtl *self)
 {
-    String tmp;
-    String ent;
+    /* a FileEntry for its string: C keeps a one-word StdString in a register, and retail's is
+     * on the stack */
+    FileEntry dir;
+    FileEntry *row;
+    FileEntry entry;
     unsigned int i;
-    unsigned int n;
-    unsigned int cnt;
-    int j;
+    unsigned int end;
+    int y;
+    const char *fmt;
 
     func_002E0DE8(0x11, 3, 0xD, D_0045C368);
-    {
-        const char *fmt = D_0045C380;
-        char *dat = ((SimpleString *)*(char **)(self + 0x10))->dat;
-        Rep *rp = (Rep *)(dat - 16);
-        if (rp->selfish) {
-            dat = func_003BB058(rp);
-        } else {
-            rp->ref = rp->ref + 1;
-        }
-        tmp.dat = dat;
-        {
-            char *cs;
-            if (((Rep *)(tmp.dat - 16))->len == 0) {
-                cs = D_0045C208;
-            } else {
-                tmp.dat[((Rep *)(tmp.dat - 16))->len] = 0;
-                cs = tmp.dat;
-            }
-            func_002E0DE8(3, 5, 8, fmt, cs);
-        }
-    }
-    {
-        char *odat = tmp.dat;
-        Rep *orep = (Rep *)(odat - 16);
-        if (--orep->ref == 0) {
-            size_t dn = orep->res + 16;
-            if (dn > 128) {
-                free(orep);
-            } else {
-                size_t di;
-                void **dfl;
-                di = (dn + 7) / 8;
-                di = di - 1;
-                dfl = D_003C4030 + di;
-                *(char **)(odat - 16) = (char *)*dfl;
-                *dfl = orep;
-            }
-        }
-    }
+    fmt = D_0045C380;
+    dir.name.dat = StdStringRep_grab(STDSTRING_REP(&self->browser->path));
+    func_002E0DE8(3, 5, 8, fmt, StdString_cStr(&dir.name));
+    StdStringRep_release(STDSTRING_REP(&dir.name));
+    end = self->top + MENUBROWSE_PAGE;
+    if (self->browser->entries.finish - self->browser->entries.start < end)
+        end = self->browser->entries.finish - self->browser->entries.start;
+    y = 7;
+    for (i = self->top; i < end; i++) {
+        row = &self->browser->entries.start[i];
+        entry.name.dat = StdStringRep_grab(STDSTRING_REP(&row->name));
+        entry.isDir = row->isDir;
 
-    {
-        char *base = *(char **)(self + 0x10);
-        String *end = *(String **)(base + 0x18);
-        String *beg = *(String **)(base + 0x14);
-        n = *(unsigned int *)(self + 8) + 10;
-        i = *(unsigned int *)(self + 8);
-        cnt = end - beg;
-        if (cnt < n) {
-            n = cnt;
-        }
+        /* short: retail sign-extends the row in each call */
+        if (entry.isDir)
+            func_002E0DE8(5, (short)y, 0xC, D_0045C390);
+        else
+            func_002E0DE8(5, (short)y, 0xD, D_0045C398);
+        /* short, as above */
+        func_002E0DE8(0xA, (short)y, 8, D_0045C1C8, StdString_cStr(&entry.name));
+        y++;
+        StdStringRep_release(STDSTRING_REP(&entry.name));
     }
-    j = 7;
-    for (; i < n; ++i) {
-        String *e = &(*(String **)(*(char **)(self + 0x10) + 0x14))[i];
-        {
-            char *dat = e->dat;
-            Rep *rp = (Rep *)(dat - 16);
-            if (rp->selfish) {
-                dat = func_003BB058(rp);
-            } else {
-                rp->ref = rp->ref + 1;
-            }
-            ent.dat = dat;
-        }
-        ent.flag = e->flag;
-        if (ent.flag) {
-            func_002E0DE8(5, (short)j, 0xC, D_0045C390);
-        } else {
-            func_002E0DE8(5, (short)j, 0xD, D_0045C398);
-        }
-        {
-            const char *fmt = D_0045C1C8;
-            int col = (short)j;
-            char *cs;
-            if (((Rep *)(ent.dat - 16))->len == 0) {
-                cs = D_0045C208;
-            } else {
-                ent.dat[((Rep *)(ent.dat - 16))->len] = 0;
-                cs = ent.dat;
-            }
-            func_002E0DE8(0xA, col, 8, fmt, cs);
-        }
-        ++j;
-        {
-            char *odat = ent.dat;
-            Rep *orep = (Rep *)(odat - 16);
-            if (--orep->ref == 0) {
-                size_t dn = orep->res + 16;
-                if (dn > 128) {
-                    free(orep);
-                } else {
-                    size_t di;
-                    void **dfl;
-                    di = (dn + 7) / 8;
-                    di = di - 1;
-                    dfl = D_003C4030 + di;
-                    *(char **)(odat - 16) = (char *)*dfl;
-                    *dfl = orep;
-                }
-            }
-        }
-    }
-
-    {
-        unsigned int k = *(unsigned char *)(self + 5);
-        const char *fmt = D_0045C3A0;
-        char **p = (char **)(k * 4 + (unsigned int)self);
-        char *cs;
-        p += 5;
-        if (((Rep *)(*p - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            (*p)[((Rep *)(*p - 16))->len] = 0;
-            cs = *p;
-        }
-        func_002E0DE8(3, 0x17, 8, fmt, k, cs);
-    }
-    {
-        const char *fmt = D_0045C3B0;
-        char *cs;
-        if (((Rep *)(*(char **)(self + 0x3C) - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            (*(char **)(self + 0x3C))[((Rep *)(*(char **)(self + 0x3C) - 16))->len] = 0;
-            cs = *(char **)(self + 0x3C);
-        }
-        func_002E0DE8(3, 0x18, 8, fmt, cs);
-    }
-    {
-        const char *fmt = D_0045C3C0;
-        char *cs;
-        if (((Rep *)(*(char **)(self + 0x40) - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            (*(char **)(self + 0x40))[((Rep *)(*(char **)(self + 0x40) - 16))->len] = 0;
-            cs = *(char **)(self + 0x40);
-        }
-        func_002E0DE8(3, 0x19, 8, fmt, cs);
-    }
-    {
-        const char *fmt = D_0045C3D0;
-        char *cs;
-        if (((Rep *)(*(char **)(self + 0x44) - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            (*(char **)(self + 0x44))[((Rep *)(*(char **)(self + 0x44) - 16))->len] = 0;
-            cs = *(char **)(self + 0x44);
-        }
-        func_002E0DE8(3, 0x1A, 8, fmt, cs);
-    }
+    func_002E0DE8(3, 0x17, 8, D_0045C3A0, self->slotNo,
+                  StdString_cStr(&self->name[self->slotNo]));
+    func_002E0DE8(3, 0x18, 8, D_0045C3B0, StdString_cStr(&self->aixName));
+    func_002E0DE8(3, 0x19, 8, D_0045C3C0, StdString_cStr(&self->afsName));
+    func_002E0DE8(3, 0x1A, 8, D_0045C3D0, StdString_cStr(&self->acxName));
 }

@@ -1,49 +1,30 @@
 /* ee-2.9-991111: frame_init, libgcc frame.c frame_init: counts the object's FDEs, sorts them
  * into a single array and records the covered pc range. */
 
+#include "godhand/ehFrameSort.h"
 #include "godhand/newlibMalloc.h"
 
-typedef struct Fde Fde;
+extern unsigned int count_fdes(fde *f);
+extern void add_fdes(fde *f, fde_accumulator *accu, void **beg_ptr, void **end_ptr);
+extern fde **end_fde_sort(fde_accumulator *accu, unsigned int count);
 
-typedef struct FrameObject {
-    void *pc_begin;                     /* 0x00 */
-    void *pc_end;                       /* 0x04 */
-    Fde *fde_begin;               /* 0x08 */
-    Fde **fde_array;              /* 0x0C */
-    unsigned int count;                 /* 0x10 */
-} FrameObject;
-
-typedef struct FdeVector {
-    Fde **array;
-    unsigned int count;
-} FdeVector;
-
-typedef struct FdeAccumulator {
-    FdeVector linear;
-    FdeVector erratic;
-} FdeAccumulator;
-
-extern unsigned int count_fdes(Fde *f);
-extern void add_fdes(Fde *f, FdeAccumulator *accu, void **beg_ptr, void **end_ptr);
-extern Fde **end_fde_sort(FdeAccumulator *accu, unsigned int count);
-
-static inline void start_fde_sort(FdeAccumulator *accu, unsigned int count)
+static inline void start_fde_sort(fde_accumulator *accu, unsigned int count)
 {
-    accu->linear.array = (Fde **)func_003A7C70(sizeof(Fde *) * count);
-    accu->erratic.array = (Fde **)func_003A7C70(sizeof(Fde *) * count);
+    accu->linear.array = (fde **)func_003A7C70(sizeof(fde *) * count);
+    accu->erratic.array = (fde **)func_003A7C70(sizeof(fde *) * count);
     accu->linear.count = 0;
     accu->erratic.count = 0;
 }
 
 __attribute__((section(".text.frame_init")))
-void frame_init(FrameObject *ob)
+void frame_init(struct object *ob)
 {
     unsigned int count;
-    FdeAccumulator accu;
+    fde_accumulator accu;
     void *pc_begin, *pc_end;
 
     if (ob->fde_array) {
-        Fde **p = ob->fde_array;
+        fde **p = ob->fde_array;
         for (count = 0; *p; ++p)
             count += count_fdes(*p);
     } else
@@ -56,7 +37,7 @@ void frame_init(FrameObject *ob)
     pc_end = 0;
 
     if (ob->fde_array) {
-        Fde **p = ob->fde_array;
+        fde **p = ob->fde_array;
         for (; *p; ++p)
             add_fdes(*p, &accu, &pc_begin, &pc_end);
     } else

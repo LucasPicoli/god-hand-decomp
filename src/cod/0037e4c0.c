@@ -1,18 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/MenuBrowse.h"
+#include "godhand/menuCtl.h"
 
-extern void func_0037E670(MenuBrowse *self);
-
-/* Step the browser by one pad frame: pick, move the cursor, turn pages, step the sub index and put the page top under the cursor. */
+/* Step the browser by one pad frame: pick, move the cursor, turn pages, step the slot and put the
+ * page top under the cursor. */
 __attribute__((section(".text.MenuBrowse_update")))
-void MenuBrowse_update(MenuBrowse *self, MenuPad *pad)
+void MenuBrowse_update(MenuCtl *self, MenuPad *pad)
 {
     int bit;
-    MenuBrowseList *list = self->list;
-    MenuBrowse *me;
+    FileBrowser *browser = self->browser;
+    MenuCtl *me;
     unsigned int last;
-    unsigned int n = (list->end - list->begin) >> 3;
+    unsigned int n = browser->entries.finish - browser->entries.start;
 
     /* Retail keeps the count, the object and the page bit in second registers: the copies are separate variables here. */
     bit = MENUBROWSE_TRG_PAGE_UP;
@@ -23,17 +22,17 @@ void MenuBrowse_update(MenuBrowse *self, MenuPad *pad)
         return;
     }
     if (pad->trg & MENUPAD_TRG_UP) {
-        if (self->cursor == 0) {
-            me->cursor = last - 1;
+        if (self->pick == 0) {
+            me->pick = last - 1;
         } else {
-            me->cursor = self->cursor - 1;
+            me->pick = self->pick - 1;
         }
     }
     if (pad->trg & MENUPAD_TRG_DOWN) {
-        if (me->cursor < last - 1) {
-            self->cursor = self->cursor + 1;
+        if (me->pick < last - 1) {
+            self->pick = self->pick + 1;
         } else {
-            me->cursor = 0;
+            me->pick = 0;
         }
     }
     if (n > MENUBROWSE_PAGE) {
@@ -43,7 +42,7 @@ void MenuBrowse_update(MenuBrowse *self, MenuPad *pad)
             } else {
                 self->top = (last - 1) / MENUBROWSE_PAGE * MENUBROWSE_PAGE;
             }
-            self->cursor = me->top;
+            self->pick = me->top;
         }
         if (pad->trg & (bit = MENUBROWSE_TRG_PAGE_DOWN)) {
             if (self->top < last / MENUBROWSE_PAGE * MENUBROWSE_PAGE) {
@@ -51,22 +50,22 @@ void MenuBrowse_update(MenuBrowse *self, MenuPad *pad)
             } else {
                 self->top = 0;
             }
-            self->cursor = self->top;
+            self->pick = self->top;
         }
     }
-    if (pad->trg & MENUBROWSE_TRG_SUB_UP) {
-        if (me->sub == 0) {
-            me->sub = MENUBROWSE_SUB_MAX;
+    if (pad->trg & MENUBROWSE_TRG_SLOT_UP) {
+        if (me->slotNo == 0) {
+            me->slotNo = MENUBROWSE_SLOT_MAX;
         } else {
-            me->sub = me->sub - 1;
+            me->slotNo = me->slotNo - 1;
         }
     }
-    if (pad->trg & MENUBROWSE_TRG_SUB_DOWN) {
-        if (self->sub < MENUBROWSE_SUB_MAX) {
-            self->sub = self->sub + 1;
+    if (pad->trg & MENUBROWSE_TRG_SLOT_DOWN) {
+        if (self->slotNo < MENUBROWSE_SLOT_MAX) {
+            self->slotNo = self->slotNo + 1;
         } else {
-            me->sub = 0;
+            me->slotNo = 0;
         }
     }
-    me->top = self->cursor / MENUBROWSE_PAGE * MENUBROWSE_PAGE;
+    me->top = self->pick / MENUBROWSE_PAGE * MENUBROWSE_PAGE;
 }

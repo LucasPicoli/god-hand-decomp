@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
+#include "godhand/newlibStdlib.h"
 
 extern void sfmpv_SetTermDst(void *a0, int a1);
 extern void SFSET_SetCond(void *a0, int a1, int a2);
-extern void *memcpy(void *, const void *, unsigned int);
 
 __attribute__((section(".text.sfmpv_ChkTermFlg")))
 void sfmpv_ChkTermFlg(char *a0) {

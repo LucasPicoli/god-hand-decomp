@@ -5,6 +5,12 @@
 #ifndef GODHAND_MENUCTL_H
 #define GODHAND_MENUCTL_H
 
+#include "godhand/fileBrowser.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define MENUPAD_DPAD     0xF0       /* press: any d-pad direction */
 #define MENUPAD_NEXT     0x80       /* press: next page */
 #define MENUPAD_CANCEL   0x40       /* press */
@@ -35,34 +41,47 @@ typedef struct MenuInfo {
     int unk28;                  /* 0x28 */
     int unk2C;                  /* 0x2C */
     int handle;                 /* 0x30 */
-} MenuInfo;
+    void *buf;                  /* 0x34 the player's work buffer, freed once the handle stops */
+} MenuInfo;                     /* 0x38 */
 
 /* A sound slot of a menu page: the stream it plays and its state. */
 typedef struct MenuSlot {
     unsigned char kind;         /* 0x00 */
     unsigned char result;       /* 0x01 a prompt is up; any d-pad key clears it */
     char unk02[2];
-    short unk04;                /* 0x04 */
-    short unk06;                /* 0x06 */
-    short unk08;                /* 0x08 */
-    short unk0A;                /* 0x0A */
+    short unk04;                /* 0x04 output volume, D_003F2060[unk06] */
+    short unk06;                /* 0x06 volume index */
+    short unk08;                /* 0x08 left pan */
+    short unk0A;                /* 0x0A right pan */
     int status;                 /* 0x0C the stream's state, -1 without a stream */
     MenuInfo info;              /* 0x10 */
-    char unk44[4];
 } MenuSlot;                     /* 0x48 */
+
+typedef struct SlotInfoA {
+    char unk00[0x14];
+    int info;                   /* 0x14 */
+    char unk18[0x20 - 0x18];
+    int handle;                 /* 0x20 */
+    int buf;                    /* 0x24 freed once the handle stops */
+} SlotInfoA;
 
 /* The data page of a menu. */
 typedef struct MenuPage {
     unsigned char unk00;
     unsigned char result;       /* 0x01 a prompt is up; any d-pad key clears it */
-    char unk02[2];
+    unsigned char unk02;
+    unsigned char flags;        /* 0x03 bit 0: show aix, not info */
     unsigned char slot;         /* 0x04 */
     char unk05[3];
     short level[5];             /* 0x08 */
     short index[5];             /* 0x12 */
-    char unk1C[0x30 - 0x1C];
-    int status;                 /* 0x30 cleared when the page is left */
-    char unk34[0xFC - 0x34];
+    short panL[5];              /* 0x1C as in MenuSnd: both start at -128 (0x37DC20) */
+    short panR[5];              /* 0x26 */
+    int status;                 /* 0x30 the stream's state; cleared when the page is left */
+    MenuInfo info;              /* 0x34 */
+    char unk6C[0xA4 - 0x6C];
+    SlotInfoA aix;              /* 0xA4 */
+    char unkCC[0xFC - 0xCC];
     struct FileList *list;      /* 0xFC 0 when there is no data */
 } MenuPage;                     /* 0x100 */
 
@@ -76,16 +95,14 @@ typedef struct MenuList {
     unsigned char unk00;
     unsigned char result;       /* 0x01 */
     char unk02[2];
-    short unk04;                /* 0x04 */
-    char unk06[2];
-    short unk08;                /* 0x08 */
-    short unk0A;                /* 0x0A */
+    short unk04;                /* 0x04 output volume, D_003F2060[unk06] */
+    short unk06;                /* 0x06 volume index */
+    short unk08;                /* 0x08 left pan */
+    short unk0A;                /* 0x0A right pan */
     int status;                 /* 0x0C the stream's state, -1 without a stream */
     unsigned int count;         /* 0x10 */
     MenuInfo work;              /* 0x14 */
-    char unk48[0x4C - 0x48];
     MenuInfo info;              /* 0x4C */
-    char unk80[0x84 - 0x80];
     struct MenuDir *dir;        /* 0x84 */
 } MenuList;
 
@@ -125,8 +142,13 @@ typedef struct MenuCtl {
     unsigned char slotNo;       /* 0x05 index into slot[] */
     unsigned char unk06;
     unsigned char cursor;       /* 0x07 */
-    char unk08[0x14 - 0x08];
-    char *name[13];             /* 0x014 entry names (g++ strings, length word 0x10 bytes before the text) */
+    unsigned int top;           /* 0x008 first entry of the browser page shown */
+    unsigned int pick;          /* 0x00C the browser entry the cursor is on */
+    FileBrowser *browser;       /* 0x010 */
+    BasicString name[10];       /* 0x014 "ADX[%d]", the file each slot plays */
+    BasicString aixName;        /* 0x03C "AIX" */
+    BasicString afsName;        /* 0x040 "AFS" */
+    BasicString acxName;        /* 0x044 "ACX" */
     MenuSlot slot[10];          /* 0x048 */
     MenuSnd snd;                /* 0x318 */
     MenuSndInfo sndInfo;        /* 0x348 */
@@ -134,39 +156,11 @@ typedef struct MenuCtl {
     MenuList list;              /* 0x470 */
 } MenuCtl;
 
+typedef char MenuCtl_size_check[sizeof(MenuCtl) == 0x4F8 ? 1 : -1]; /* 0x37869C allocates it */
 typedef char MenuSlot_size_check[sizeof(MenuSlot) == 0x48 ? 1 : -1];
 typedef char MenuSnd_size_check[sizeof(MenuSnd) == 0x30 ? 1 : -1];
 typedef char MenuSndInfo_size_check[sizeof(MenuSndInfo) == 0x28 ? 1 : -1];
 typedef char MenuPage_size_check[sizeof(MenuPage) == 0x100 ? 1 : -1];
-
-typedef struct SlotInfoA {
-    char unk00[0x14];
-    int info;                   /* 0x14 */
-    char unk18[0x20 - 0x18];
-    int handle;                 /* 0x20 */
-    int buf;                    /* 0x24 freed once the handle stops */
-} SlotInfoA;
-
-typedef struct SlotInfoB {
-    char unk00[0x10];
-    int info;                   /* 0x10 */
-    int size;                   /* 0x14 */
-    float time;                 /* 0x18 */
-    int stamp;                  /* 0x1C */
-    char unk20[0x30 - 0x20];
-    int handle;                 /* 0x30 */
-    int buf;                    /* 0x34 freed once the handle stops */
-} SlotInfoB;
-
-typedef struct SlotView {
-    unsigned char unk00[3];
-    unsigned char flags;        /* 0x03 */
-    char unk04[0x30 - 0x04];
-    int stat;                   /* 0x30 */
-    SlotInfoB b;                /* 0x34 */
-    char unk6C[0xA4 - 0x34 - sizeof(SlotInfoB)];
-    SlotInfoA a;                /* 0xA4 */
-} SlotView;
 
 typedef struct FileList {
     char unk00[8];
@@ -194,7 +188,11 @@ typedef struct FileSel {
 } FileSel;
 
 extern int GuardedCall_00329FD0_329F98(int handle);
-extern int func_00380AE8(MenuCtl *ctl, MenuInfo *info, MenuList *list);
+/* Make info's player. page is the slot, list or page that info is part of;
+ * func_00380EB0 clears its pause flag. */
+extern int func_00380AE8(MenuCtl *ctl, MenuInfo *info, void *page);
+/* Destroy info's player and free its buffer once it reports state 5. */
+extern void func_00380D68(void *unused, MenuInfo *info);
 extern void func_00380EB0(MenuCtl *ctl, MenuInfo *info, MenuList *list);
 extern int func_0037FD28(FileSel *sel, FileSelWork *work);
 extern void func_0037FC28(FileSel *self);
@@ -243,5 +241,37 @@ typedef struct SndMixer {
 } SndMixer;
 
 int func_00382520(void *ctx, SndMixer *mix, unsigned char right);
+
+/* The file browser's pages (0x37DA28..0x380B70). */
+#define MENUBROWSE_PAGE      10         /* entries per page */
+#define MENUBROWSE_SLOT_MAX  9          /* the last ADX slot */
+
+#define MENUBROWSE_TRG_SLOT_UP   0x4    /* trg: previous ADX slot */
+#define MENUBROWSE_TRG_SLOT_DOWN 0x8    /* trg: next ADX slot */
+#define MENUBROWSE_TRG_PAGE_DOWN 0x2000
+#define MENUBROWSE_TRG_PAGE_UP   0x8000
+
+/* Construct the menu: empty names, a browser on the sound folder, default volumes and pans. */
+MenuCtl *func_0037DA28(MenuCtl *self);
+/* Step the browser by one pad frame. */
+void MenuBrowse_update(MenuCtl *self, MenuPad *pad);
+/* Open the picked entry: a folder, or a file by its extension. */
+void func_0037E670(MenuCtl *self);
+/* 0x37E488: reread the folder and go to state 1, or 12 when that fails. */
+void func_0037E488(MenuCtl *self);
+/* Go to the first entry and reread the folder. Returns 1 when that fails, else 0. */
+int func_0037E8D8(MenuCtl *self);
+void func_0037E908(MenuCtl *self);      /* open the picked .adx in the current slot */
+void func_0037F0E0(MenuCtl *self);      /* open the picked .afs */
+void func_0037F4F8(MenuCtl *self);      /* open the picked .acx */
+/* The page shown when a folder can't be read: cancel goes back to the folder before it. */
+void func_00380138(MenuCtl *self, MenuPad *pad);
+void func_00380280(MenuCtl *self);      /* draw the browser */
+/* Start the slot's stream on its file. Returns 1 with result set when there is no player. */
+int func_00380B70(MenuCtl *self, MenuSlot *slot);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GODHAND_MENUCTL_H */

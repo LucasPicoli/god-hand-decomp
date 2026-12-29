@@ -1,7 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/heapArena.h"
+#include "godhand/newlibStdlib.h"
 
-extern void *memcpy(void *, const void *, unsigned int);
 extern void func_003745C0(void *, int, float, int);
 extern void func_00373FF0(void *, int, float);
 

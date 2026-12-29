@@ -8,6 +8,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/newlibStdlib.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -102,7 +103,6 @@ void *AllocZeroedBlock_313E50(void) {
  *                memcpy loop; multiple sb/sh writes to allocated struct
  *                @ a2+0x10; 66 insns, 264 B. */
 extern void *SdeStrExeOpen(void);
-extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 __attribute__((section(".text.BuildObjEntry_387160")))
 int BuildObjEntry_387160(short arg1, const void *src) {
@@ -123,8 +123,6 @@ int BuildObjEntry_387160(short arg1, const void *src) {
 /* ──────────────────────────── large picks ─────────────────────────────── */
 
 /* ColiseumEmSelect__Initialize: 183 insns, 732 B — sq-prologue, saves $s0..$s4,$ra. */
-typedef struct { char b[0x28]; } EmEntry;
-
 extern void InitUiIdWorksAndShowAll();
 extern void func_001F4B78();
 extern void func_001F4068();
@@ -132,7 +130,7 @@ extern void func_001F4248();
 extern void MarkObj_setPulse();
 
 extern short D_00568240[];
-extern EmEntry D_003BE8B0[];
+extern ColiseumEmEntry D_003BE8B0[];
 extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
@@ -151,7 +149,7 @@ void ColiseumEmSelect__Initialize(char *a0)
     *(short *)(a0 + 0x37D0) = a;
     *(short *)(a0 + 0x37D4) = b;
     *(short *)(a0 + 0x37D2) = a - b;
-    *(EmEntry *)(a0 + 0x37A8) = D_003BE8B0[a];
+    *(ColiseumEmEntry *)(a0 + 0x37A8) = D_003BE8B0[a];
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BF40, -1);
     /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); a0 is untyped bytes */
     r = cDvd_ReadAlloc(&D_00583F20, buf, (void **)(a0 + 0x37D8), &D_00754220, 0, 0, 0, 0);

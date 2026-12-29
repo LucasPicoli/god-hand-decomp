@@ -4,15 +4,6 @@
 
 /* ee-2.9-991111 */
 
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
 typedef struct { int f0; int f4; } Ring;
 
 extern int CreateSema(struct SemaParam *p);

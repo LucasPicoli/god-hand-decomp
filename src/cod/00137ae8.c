@@ -1,5 +1,6 @@
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
@@ -7,7 +8,6 @@ extern void func_002A9790(void *p);
 extern void ForwardGlobalIfFlagSet_149550(int a0, int a1);
 extern int D_00747A80;
 extern void InitStructDefaults_137AA0(void);
-extern void *memcpy(void *, const void *, unsigned int);
 
 __attribute__((section(".text.Forward1494F8_149350")))
 int Forward1494F8_149350(int a0) {

@@ -4,19 +4,11 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/criStm.h"
-
-typedef struct Rep {
-    size_t len;                 /* 0x0 */
-    size_t res;                 /* 0x4 */
-    size_t ref;                 /* 0x8 */
-    int selfish;                /* 0xC */
-} Rep;
-
-extern void *func_0031D6E8(size_t);                           /* _S_oom_malloc */
-extern void *func_0031D928(size_t);                           /* _S_refill */
+#include "godhand/StdString.h"
+#include "godhand/stlAlloc.h"
 
 /* Rep::copy: copy n characters to data() + pos. */
-static __inline__ void Rep_copy(Rep *self, size_t pos, const char *s, size_t n)
+static __inline__ void Rep_copy(StdStringRep *self, size_t pos, const char *s, size_t n)
 {
     if (n)
         func_003A5148((char *)(self + 1) + pos, s, n);
@@ -24,12 +16,12 @@ static __inline__ void Rep_copy(Rep *self, size_t pos, const char *s, size_t n)
 
 /* Rep::clone: make an unshared copy of a string body and return its characters. */
 __attribute__((section(".text.func_003BB058")))
-char *func_003BB058(Rep *self)
+char *func_003BB058(StdStringRep *self)
 {
     size_t ss;
     size_t i;
     size_t nb;
-    Rep *p;
+    StdStringRep *p;
 
     ss = self->len + 1;
     i = 16;
@@ -40,7 +32,7 @@ char *func_003BB058(Rep *self)
         void *r = func_003A7C70(nb);
         if (r == 0)
             r = func_0031D6E8(nb);
-        p = (Rep *)r;
+        p = (StdStringRep *)r;
     } else {
         size_t idx;
         void **fl;
@@ -50,10 +42,10 @@ char *func_003BB058(Rep *self)
         fl = D_003C4030 + idx;
         q = *fl;
         if (q == 0) {
-            p = (Rep *)func_0031D928((nb + 7) & ~7);
+            p = (StdStringRep *)func_0031D928((nb + 7) & ~7);
         } else {
-            *fl = *(void **)q;
-            p = (Rep *)q;
+            *fl = ((StlObj *)q)->free_list_link;
+            p = (StdStringRep *)q;
         }
     }
     p->res = i;

@@ -13,7 +13,7 @@ extern void func_003833F8(MenuCtl *a0, MenuPage *a1);
 extern void func_00383438(MenuCtl *a0, MenuPage *a1);
 extern void func_00383478(MenuCtl *a0, MenuPad *a1);
 extern void func_00383518(void *a0, void *a1);
-extern void func_003835A0(void *a0, void *a1);
+extern void func_003835A0(MenuCtl *a0, MenuPage *a1);
 extern void func_00384198(MenuCtl *a0);
 
 __attribute__((section(".text.func_00382D30")))

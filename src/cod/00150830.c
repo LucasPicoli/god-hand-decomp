@@ -2,14 +2,14 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/mtx.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/newlibStdlib.h"
 
 extern char D_00583EC0[];
 extern void cDoor_aimJump();
 extern void func_001FFF30();
 extern void func_0016B1F8();
 extern void cRelSys_loadSlot(void *, int);
-extern void *D_003FA62C;
-extern void func_003A9498(void *, int, void *);
 extern void _sceSifLoadModule(int, int, int, void *, int);
 extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
 
@@ -46,7 +46,11 @@ void *func_0031C8B8(unsigned int size, unsigned int align)
 }
 
 __attribute__((section(".text.func_003A9470")))
-void func_003A9470(void *a0, int a1) { func_003A9498(a0, a1, (char *)D_003FA62C + 0x5C); }
+char *func_003A9470(char *s, const char *delim)
+{
+    /* strtok */
+    return func_003A9498(s, delim, &_REENT->_new._reent._strtok_last);
+}
 
 __attribute__((section(".text.sceSifLoadModule")))
 void sceSifLoadModule(int a0, int a1, int a2)

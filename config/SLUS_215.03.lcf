@@ -249,6 +249,13 @@ _vt$8stdiobuf      = 0x0045DAE8;
  * 0x0031FB98..0x0031FF18, shares one vtable. `#pragma interface` keeps it
  * extern, so the address resolves here rather than emitting a weak copy. */
 _vt$19__builtin_type_info = 0x00451198;
+__tf9type_info = 0x0031F4A0;
+__tf16__user_type_info = 0x0031F2C0;
+__tf19__pointer_type_info = 0x003201F0;
+__tf16__attr_type_info = 0x00320180;
+__tf16__func_type_info = 0x003200A0;
+__eq__C9type_infoRC9type_info = 0x0031EE40;
+__tfv = 0x0031FB98;
 _vt$7filebuf       = 0x0045D220;
 
 /* Two mangled destructor names for addresses this repo names `func_...`, and
@@ -259,6 +266,8 @@ terminate__Fv      = 0x003211E0;
 /* Read off the same relocation join, wave 27. `memset` sits at three sites in
  * the libio global constructor; `__muldi3` comes from the read_int body. */
 memset             = 0x003A52F0;
+/* newlib's memcpy, by name: called as func_003A5148 it is not the builtin. */
+memcpy             = 0x003A5148;
 __muldi3           = 0x0031DE10;
 
 SECTIONS

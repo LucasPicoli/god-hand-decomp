@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
+#include "godhand/newlibStdlib.h"
 
 extern int GetField0OrZero_346828(void *a0);
 extern void func_00345DF0(void *a0);
@@ -9,7 +10,6 @@ extern int MWSFSVM_Error(char *a0);
 extern void ADXT_SetSvrFreq(int a0, int a1);
 extern void SFHDS_ProcessHdr(void *a0);
 extern void sfhds_SetMvInf(void *a0);
-extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern void SFTIM_Pause(void);
 extern int sfpl2_TrPause(void *a0, void *a1);
 extern void ADXT_Stop(int a0);

@@ -2,15 +2,11 @@
  * handler of the current page, then update and draw the menu. */
 #include "godhand/menuCtl.h"
 
-extern void func_0037E488(unsigned char *self);
-extern void MenuBrowse_update(unsigned char *self, char *pad);
 extern void MenuCtl_readSlotStreamInfo(unsigned char *self);
 extern void func_0037FB70(char *p);
 extern void func_0037FCC8(char *self);
 extern void func_0037FE40(unsigned char *self);
 extern void func_00380048(unsigned char *self, char *pad, unsigned char kind);
-extern void func_00380138(char *self, char *other);
-extern void func_00380280(char *self);
 extern void func_00380638(char *object);
 
 __attribute__((section(".text.func_0037E368")))
@@ -23,10 +19,10 @@ int func_0037E368(MenuCtl *self, MenuPad *pad)
     }
     switch (self->state) {
     case 0:
-        func_0037E488((unsigned char *)self);
+        func_0037E488(self);
         break;
     case 1:
-        MenuBrowse_update((unsigned char *)self, (char *)pad);
+        MenuBrowse_update(self, pad);
         break;
     case 2:
         MenuCtl_readSlotStreamInfo((unsigned char *)self);
@@ -53,10 +49,10 @@ int func_0037E368(MenuCtl *self, MenuPad *pad)
         func_00380048((unsigned char *)self, (char *)pad, self->state);
         break;
     case 12:
-        func_00380138((char *)self, (char *)pad);
+        func_00380138(self, pad);
         break;
     }
-    func_00380280((char *)self);
+    func_00380280(self);
     func_00380638((char *)self);
     return 1;
 }

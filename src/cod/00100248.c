@@ -1,10 +1,10 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/eh.h"
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/timerCounter.h"
 
 extern void Exit(int);
-extern void __terminate(void);
 extern void func_003B1F28(char *fmt, ...);
 extern void _sceMpegFlushBuf(void *dec, unsigned int n);
 extern void func_003B7C18(void);

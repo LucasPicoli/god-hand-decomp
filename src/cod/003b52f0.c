@@ -1,23 +1,20 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceDir.h"
+#include "godhand/sceFs.h"
 
 /* ee-2.9-991111 */
 
-typedef struct { int f0; int f4; int f8; int fC; } Iob;
-
-
 extern void sceFsInit(void);
 extern int SignalSema_3B3EF8(void);
-extern Iob *new_iob(void);
 
 extern int WaitSema(int semid);
 extern int SignalSema(int semid);
-extern Iob D_007814C0[32];
 
 __attribute__((section(".text.sceDopen")))
 int sceDopen(const char *name)
 {
-    Iob *p;
+    sceFsIob *p;
     int fd;
 
     _sceFsWaitS(9);
@@ -30,12 +27,12 @@ int sceDopen(const char *name)
     fd = func_003B5120(name, 9);
     if (fd < 0) {
         WaitSema(D_003FAEE8);
-        p->f4 = 0;
+        p->flags = 0;
         SignalSema(D_003FAEE8);
         return fd;
     }
     WaitSema(D_003FAEE8);
-    p->f0 = fd;
+    p->fd = fd;
     fd = p - D_007814C0;
     SignalSema(D_003FAEE8);
     return fd;
