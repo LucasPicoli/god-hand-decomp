@@ -12,7 +12,7 @@ __attribute__((section(".text.cSndSeRecent_Clear")))
 void cSndSeRecent_Clear(cSndSeRecent *r) {
   r->b = -1;
   r->a = -1;
-  r->tick = 0;
+  r->key = 0;
 }
 
 typedef struct {

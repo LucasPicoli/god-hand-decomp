@@ -16,7 +16,6 @@ extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
 extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
-extern void cSndSeVoice_CheckEnd(void *snd, int handle);
 extern void func_002AEF98(void *pool);
 
 /* Room init of the placement list: unless the scenario is in its fixed mode, clear the 0x30 byte scratch area and reset the room number. */

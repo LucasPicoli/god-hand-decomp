@@ -13,7 +13,6 @@
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern int func_0026F1D8(void *a0);
-extern int irand(void);
 
 /* Magnitude of a signed angle. */
 static inline float absf(float x)
@@ -93,7 +92,7 @@ void func_0024C3C8(cEm00 *self)
             }
             break;
         case 0x256: case 0x27E:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x26D8);
@@ -133,7 +132,7 @@ void func_0024C3C8(cEm00 *self)
         case 0x20A: case 0x20B: case 0x20C: case 0x20D: case 0x20E:
         case 0x218: case 0x245: case 0x246: case 0x247: case 0x24F:
         case 0x278: case 0x279:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x9B0);
@@ -150,7 +149,7 @@ void func_0024C3C8(cEm00 *self)
             }
             break;
         case 0x250: case 0x251:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x9B0);
@@ -169,7 +168,7 @@ void func_0024C3C8(cEm00 *self)
                                0, 0, 0, 0);
             break;
         case 0x260:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x311C);
@@ -186,7 +185,7 @@ void func_0024C3C8(cEm00 *self)
             }
             break;
         case 0x264:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x3300);
@@ -230,7 +229,7 @@ void func_0024C3C8(cEm00 *self)
                 }
                 break;
             }
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x3890);
@@ -304,7 +303,7 @@ void func_0024C3C8(cEm00 *self)
             }
             break;
         case 0x223:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x2E34);
@@ -447,7 +446,7 @@ void func_0024C3C8(cEm00 *self)
                     }
                     break;
                 }
-                if ((unsigned int)irand() % 12 == 0 && self->playerDist < 9.0f && D_005CB010 == 0
+                if (irand() % 12 == 0 && self->playerDist < 9.0f && D_005CB010 == 0
                     && self->unk17BB != 0 && self->unk1740 <= 0.0f) {
                     func_00274238(self, 0);
                     return;
@@ -556,7 +555,7 @@ void func_0024C3C8(cEm00 *self)
             }
             break;
         case 0x264:
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default:
                 ma = EM_RES_REC(EM_RES(self), 0x3300);
@@ -673,17 +672,17 @@ void func_0024C3C8(cEm00 *self)
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         default:
         case 1:
-            self->timerB = (unsigned int)irand() % 45 + 60;
+            self->timerB = irand() % 45 + 60;
             break;
         case 2:
-            self->timerB = (unsigned int)irand() % 45 + 45;
+            self->timerB = irand() % 45 + 45;
             break;
         case 3:
-            self->timerB = (unsigned int)irand() % 45 + 30;
+            self->timerB = irand() % 45 + 30;
             break;
         case 4:
         case 5:
-            self->timerB = (unsigned int)irand() % 45 + 15;
+            self->timerB = irand() % 45 + 15;
             break;
         }
         self->rot.y += fRand1_1() * 0.5235988f;
@@ -724,7 +723,7 @@ void func_0024C3C8(cEm00 *self)
         if (self->timerB != 0) {
             self->timerB--;
         } else if (func_0026F1D8(self) == 0) {
-            if ((unsigned int)irand() % 12 == 0 && self->playerDist < 9.0f && D_005CB010 == 0
+            if (irand() % 12 == 0 && self->playerDist < 9.0f && D_005CB010 == 0
                 && self->unk17BB != 0 && self->unk1740 <= 0.0f) {
                 func_00274238(self, 0);
                 break;

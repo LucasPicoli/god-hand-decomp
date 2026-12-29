@@ -51,9 +51,10 @@ void cSeData_SetFailed(cSeData *d) { if (d->state != CSEDATA_STATE_FREE) d->stat
 __attribute__((section(".text.cSeData_HasLoadBits")))
 int cSeData_HasLoadBits(cSeData *d, unsigned int mask) { return (~d->flags & mask) == 0; }
 
-/* Is the bank free in the sound driver? */
+/* Is the bank free in the sound driver? (short): retail loads bankId with lh for the driver
+ * (0x2CF874) */
 __attribute__((section(".text.cSeData_IsBankIdle")))
-int cSeData_IsBankIdle(cSeData *d) { return func_00375128(d->bankIdS) == 0; }
+int cSeData_IsBankIdle(cSeData *d) { return func_00375128((short)d->bankId) == 0; }
 
 __attribute__((section(".text.cSeData_HeapAlloc")))
 int cSeData_HeapAlloc(cSeData *d) { return cSndMemHeap_Alloc((int)d->head); }
@@ -167,8 +168,10 @@ __attribute__((section(".text.cSeData_RegisterBank")))
 void cSeData_RegisterBank(cSeData *d)
 {
     cSeBuf *p = d->buf;                 /* 0x10 */
-    func_00374B70(d->bankIdS, d->f14, d->sysMem, d->f1C, p->f18);
-    SdeSsqHedOpen(d->bankIdS, d->f14, d->sysMem, d->f1C);
+    /* (short): lh at 0x2CFB74 and 0x2CFB8C */
+    func_00374B70((short)d->bankId, d->f14, d->sysMem, d->f1C, p->f18);
+    /* (short): as above */
+    SdeSsqHedOpen((short)d->bankId, d->f14, d->sysMem, d->f1C);
     cSeData_AddLoadBits(d, 0x40);
 }
 
@@ -186,16 +189,16 @@ int cSeData_AllocSysMem(cSeData *d)
     return 1;
 }
 
-/* Load bank bankId through cSeData_LoadFile; on success remember arg in the slot. */
+/* Load bank bankId through cSeData_LoadFile; on success remember owner in the slot. */
 __attribute__((section(".text.cSeData_LoadNumbered")))
-int cSeData_LoadNumbered(cSeData *d, int bankId, int arg)
+int cSeData_LoadNumbered(cSeData *d, int bankId, int owner)
 {
     int buf[16];
     int r;
-    cSeData_MakeFileName(d, bankId, arg, buf);
+    cSeData_MakeFileName(d, bankId, owner, buf);
     r = cSeData_LoadFile(d, bankId, buf);
     if (r == 1)
-        d->f3C = arg;
+        d->owner = owner;
     return r;
 }
 

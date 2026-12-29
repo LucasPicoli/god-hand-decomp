@@ -17,7 +17,6 @@ extern char D_00603A40[];
 extern unsigned int D_00747A34;
 extern void func_003A6A20(char *, int, int, int);
 extern void cSeData_AddLoadBits(cSeData *, int);
-extern void cSeData_Release(cSeData *);
 extern void cSeData_SelectHeap(cSeData *);
 extern void cSeData_SetFailed(cSeData *);
 
@@ -71,7 +70,7 @@ int cSeData_ResolveBank(cSeData *d)
         if (d->f1C == 0)
             return 0;
         if ((D_00747A34 & 0x10000000) != 0)
-            func_003A6A20(D_0044CF78, d->f3C, d->bankId, d->buf->f2C);
+            func_003A6A20(D_0044CF78, d->owner, d->bankId, d->buf->f2C);
         d->f34 = func_002D30E0(D_00603A40, base, d->f1C, d->buf->f2C);
     }
     cSeData_AddLoadBits(d, 0x20);
@@ -80,12 +79,12 @@ int cSeData_ResolveBank(cSeData *d)
 
 /* Start loading bank bankId from buffer buf into the slot; 1 when it is usable. */
 __attribute__((section(".text.cSeData_LoadFromBuf")))
-int cSeData_LoadFromBuf(cSeData *d, int bankId, cSeBuf *buf, int f3C)
+int cSeData_LoadFromBuf(cSeData *d, int bankId, cSeBuf *buf, int owner)
 {
     if (d->state != 0)
         cSeData_Release(d);
     d->bankId = bankId;
-    d->f3C = f3C;
+    d->owner = owner;
     d->state = 1;
     cSeData_SelectHeap(d);
     d->buf = buf;

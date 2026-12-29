@@ -6,8 +6,6 @@
 #include "godhand/cOmBase.h"
 
 extern void __builtin_delete(void *p);
-extern cSndSeEntry *cSnd_GetSeData(cSnd *self, int idx);
-extern int cSndSeVoice_CheckEnd(cSnd *self, int idx);
 extern char D_0044EE38[];
 extern unsigned short *cMessage_getMessageAddr(void *table, int id);
 

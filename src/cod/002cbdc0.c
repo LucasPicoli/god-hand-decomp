@@ -7,7 +7,7 @@ extern char D_0076E590[];
 
 /* Pushes a call onto the recent-call ring. */
 __attribute__((section(".text.cSnd_SeRecentPush")))
-void cSnd_SeRecentPush(cSnd *self, int a, int b, int tick)
+void cSnd_SeRecentPush(cSnd *self, int a, int b, int key)
 {
     int pos;
     pos = self->recentPos + 1;
@@ -15,7 +15,7 @@ void cSnd_SeRecentPush(cSnd *self, int a, int b, int tick)
     self->recentPos = pos;
     self->recent[pos].a = a;
     self->recent[self->recentPos].b = b;
-    self->recent[self->recentPos].tick = tick;
+    self->recent[self->recentPos].key = key;
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */

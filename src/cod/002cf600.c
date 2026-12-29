@@ -10,7 +10,6 @@ extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
 extern cBgmTbl *cBgmData_GetTblPtr(cBgmData *, int);
 extern void cBgmData_Reset(cBgmData *);
 extern int D_00747A2C;
-extern void cSeData_Release(cSeData *);
 extern void cSeData_SelectHeap(cSeData *);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern char D_00603A40[];
@@ -28,7 +27,7 @@ int cSeData_LoadFile(cSeData *d, int bankId, int arg)
     }
     d->bankId = bankId;
     d->state = 1;
-    d->f3C = 0x7FFFFFFF;
+    d->owner = 0x7FFFFFFF;
     cSeData_SelectHeap(d);
     func_003A6C58(name, D_0044CF68, arg);
     /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); buf is a cSeBuf * */
@@ -75,8 +74,8 @@ int cSeData_CheckImage(cSeData *d)
     }
     b = d->buf;
     d->f14 = b->f10;
-    if (d->f3C == 0x7FFFFFFF)
-        d->f3C = b->f08;
+    if (d->owner == 0x7FFFFFFF)
+        d->owner = b->f08;
     d->f28 = d->bankId + 0x82;
     d->f20 = d->buf->f18;
     cSeData_AddLoadBits(d, 4);

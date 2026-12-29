@@ -653,10 +653,12 @@
 !src/cod/002cabe0.c
 !src/cod/002cb070.c
 !src/cod/002cb200.c
+!src/cod/002cb278.c
 !src/cod/002cb778.c
 !src/cod/002cba48.c
 !src/cod/002cc4b8.c
 !src/cod/002cda38.c
+!src/cod/002cdff0.c
 !src/cod/002ce588.c
 !src/cod/002cea00.c
 !src/cod/002cf258.c
@@ -1049,6 +1051,7 @@
 !src/cod/00376508.c
 !src/cod/003766f8.c
 !src/cod/00376708.c
+!src/cod/00376720.c
 !src/cod/00376e38.c
 !src/cod/00377520.c
 !src/cod/003775e8.c
@@ -3228,6 +3231,7 @@
 !include/godhand/cSceAtManager.h
 !include/godhand/cSceAtUnit.h
 !include/godhand/cScenario.h
+!include/godhand/cSeData.h
 !include/godhand/cSnd.h
 !include/godhand/cTaskManager.h
 !include/godhand/cTaskWork.h
@@ -3294,7 +3298,6 @@
 !include/godhand/adxmCfg.h
 !include/godhand/adxPly.h
 !include/godhand/adxFilter.h
-!include/godhand/SndMsg.h
 !include/godhand/SndCurve.h
 !include/godhand/MpsList.h
 !include/godhand/MenuBrowse.h
@@ -3871,6 +3874,7 @@
 !src/cod/00375a78.c
 !src/cod/00375d98.c
 !src/cod/00375f68.c
+!src/cod/00376438.c
 !src/cod/00376e00.c
 !src/cod/00378070.c
 !src/cod/00378aa8.c
@@ -4030,6 +4034,7 @@
 !src/cod/002cc150.c
 !src/cod/002d0128.c
 !src/cod/002d0658.c
+!src/cod/002d0938.c
 !src/cod/002d0b88.c
 !src/cod/002d4248.c
 !src/cod/002da1f8.c
@@ -4280,6 +4285,7 @@
 !src/cod/003757a0.c
 !src/cod/00375988.c
 !src/cod/00376a90.c
+!src/cod/00376b80.c
 !src/cod/003772d8.c
 !src/cod/003774a8.c
 !src/cod/00377530.c
@@ -4603,6 +4609,7 @@
 !src/cod/002c9950.c
 !src/cod/002cf058.c
 !src/cod/002d0d70.c
+!src/cod/002d0ea0.c
 !src/cod/002d6f40.c
 !src/cod/002d8c60.c
 !src/cod/002da038.c

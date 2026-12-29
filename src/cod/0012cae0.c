@@ -9,8 +9,6 @@
 #include "godhand/cObjBase.h"
 
 extern void *SearchData(void *name, void *table, int which);
-extern void cSndSeVoice_CheckEnd(void *snd, int handle);
-extern int cSnd_ReserveSeSlot(void *snd, void *data);
 extern int FindNodeByHit_2C2490(cSceAtManager *mgr, cVec *shape, float *out);
 extern int D_00747A2C;
 

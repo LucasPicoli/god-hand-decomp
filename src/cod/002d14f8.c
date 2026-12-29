@@ -8,17 +8,17 @@ extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
 extern cBgmTbl *cBgmData_GetTblPtr(cBgmData *, int);
 extern void cBgmData_Reset(cBgmData *);
-extern void cSndBgmNode_SetFlagsFade(cSndBgmNode *, int, int, float);
-extern void cSndBgmNode_Init(int);
 
-/* Fire cSndBgmNode_SetFlagsFade on every live node whose flag 0x100000 is set. */
+/* Fire cSndBgmNode_SetFlagsFade on every live node with CSND_BGM_FLAG_ALL_PAUSED set. */
 __attribute__((section(".text.cSnd_BgmFlaggedNodeKick")))
 void cSnd_BgmFlaggedNodeKick(cSnd *self, float arg)
 {
     cSndBgmNode *node;
     for (node = self->bgmHead; node != 0; node = node->next) {
-        if (node->state2 != 2 && (node->flags & 0x100000) != 0)
-            cSndBgmNode_SetFlagsFade(node, 0x400000, 0x100000, arg);
+        if (node->state2 != CSND_BGM_NODE_FINISHED
+            && (node->flags & CSND_BGM_FLAG_ALL_PAUSED) != 0)
+            cSndBgmNode_SetFlagsFade(node, CSND_BGM_FLAG_ALL_PAUSED_BACK, CSND_BGM_FLAG_ALL_PAUSED,
+                                     arg);
     }
 }
 
@@ -48,13 +48,15 @@ float cSnd_GetBgmHitScale(cSnd *self)
 
 /* Claim the first unused bgm node slot out of 16 and return it, or 0. */
 __attribute__((section(".text.cSnd_AllocBgmNode")))
-int cSnd_AllocBgmNode(cSnd *self)
+cSndBgmNode *cSnd_AllocBgmNode(cSnd *self)
 {
     int i;
     for (i = 0; i < 0x10; i++) {
         if (cSndBgmNode_IsActive(func_002D2DB0(self, i)) == 0) {
-            cSndBgmNode_Init(func_002D2DB0(self, i));
-            return func_002D2DB0(self, i);
+            /* (cSndBgmNode *): func_002D2DB0 returns the address as an int */
+            cSndBgmNode_Init((cSndBgmNode *)func_002D2DB0(self, i));
+            /* (cSndBgmNode *): func_002D2DB0 returns the address as an int */
+            return (cSndBgmNode *)func_002D2DB0(self, i);
         }
     }
     return 0;

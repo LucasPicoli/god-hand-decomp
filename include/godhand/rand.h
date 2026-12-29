@@ -5,6 +5,9 @@
 /* A random float in [0, 1) (assembly). */
 float func_0030F518(void);
 
+/* A random whole number. unsigned: retail divides it with divu. */
+unsigned int irand(void);
+
 /* A random float in [0, 1) and in [-1, 1). */
 float fRand0_1(void);
 float fRand1_1(void);

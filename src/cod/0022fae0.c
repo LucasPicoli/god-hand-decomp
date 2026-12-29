@@ -11,7 +11,6 @@
 extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern int irand(void);
 
 /* An attack. It sets CEM00_FLAG2_ATTACKING each frame. Step 0 sets the
  * attack's motion parameters and picks its motion for the enemy type (at
@@ -71,7 +70,7 @@ void func_0022FAE0(cEm00 *self)
         case 0x20C:
         case 0x24F:
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default: /* unreachable; without it 17 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0x13, 0x3E, 0, 0xF0);
@@ -134,7 +133,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x279:
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default: /* unreachable; without it 19 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0x1B, 0x3E, 0, 0xF5);
@@ -193,7 +192,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x256:
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default: /* unreachable; without it 28 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0, 0x3E, -1, 0);
@@ -223,7 +222,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x27E:
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default: /* unreachable; without it 31 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0, 0x3E, -1, 0);
@@ -320,7 +319,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x22B:
             /* unsigned: retail divides with divu */
-            switch ((unsigned int)irand() % 3) {
+            switch (irand() % 3) {
             case 0:
             default: /* unreachable; without it 39 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0, 0x3E, -1, 0);
@@ -404,7 +403,7 @@ void func_0022FAE0(cEm00 *self)
             break;
         case 0x25B:
             /* unsigned: a signed switch is 58 words off */
-            switch ((unsigned int)irand() & 3) {
+            switch (irand() & 3) {
             case 0:
             default: /* unreachable; without it 56 words off */
                 StoreMotionParamsBoth_2609A8(self, 0x28, 0, 0x3E, -1, 0);

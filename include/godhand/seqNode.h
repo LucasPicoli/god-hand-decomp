@@ -8,6 +8,8 @@
 
 #include "godhand/SndSeParam.h"
 
+struct SndSlot;                         /* SndSlot.h */
+
 typedef struct SeqRange {
     char unk00[0x18];
     short min;                  /* 0x18 */
@@ -73,13 +75,18 @@ typedef struct SeqCmd {
     unsigned short used;        /* 0x00 nonzero while queued */
     short id;                   /* 0x02 pool index */
     int owner;                  /* 0x04 */
-    char unk08[4];
+    int slotId;                 /* 0x08 the id of the sound slot that asked (0x376C18) */
     unsigned char flags;        /* 0x0C SEQCMD_F_* */
     unsigned char mask;         /* 0x0D */
     short all;                  /* 0x0E -1 when cleared */
     short arg;                  /* 0x10 */
     short link;                 /* 0x12 -1 when cleared */
-    char unk14[0x20 - 0x14];
+    short trkId;                /* 0x14 SndCueSlot.workId */
+    unsigned short plBitFlag;   /* 0x16 to 0x1E: the slot's play parameters, copied by */
+    short plSteVol;             /* 0x18 SdeSsqVexeComParaSet (0x376CF8) */
+    short plSrdVol;             /* 0x1A */
+    short plStePan;             /* 0x1C */
+    short plDopPch;             /* 0x1E */
     SndSeParam tbl;             /* 0x20 the sound's parameters; the channel allocators take them */
 } SeqCmd;
 
@@ -94,6 +101,12 @@ typedef char SeqCmd_tbl_check[((int)&((SeqCmd *)0)->tbl == 0x20) ? 1 : -1];
 
 extern SeqCmd D_0076B9C0[SEQCMD_NUM];
 extern int vexeCmdExec(SeqCmd *c);
+/* Return a free request, or 0. */
+SeqCmd *func_0037D170(void);
+/* Copy slot's play parameters to c's plBitFlag to plDopPch. */
+void SdeSsqVexeComParaSet(struct SndSlot *slot, SeqCmd *c);
+/* A new sound id. */
+int SdeSndIdNew(void);
 extern void SdeVoiceExecute(void);
 extern int func_0037BF10(SeqCmd *h);
 

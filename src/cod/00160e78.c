@@ -9,7 +9,6 @@
 extern float fRand1_1(void);
 extern float fRand0_1(void);
 extern void func_00147C88(void *a0, void *a1, int a2);
-extern void *cSnd_GetSeData(void *a0, int a1);
 extern int cSaveLoad_openSave(void *p, int a1);
 extern char D_00747A24[];
 extern char D_00747A2C[];
@@ -89,7 +88,7 @@ int cSnd_EmSeFind(cSnd *self, int objId)
     int owner;
     int *slot;
     unsigned int i;
-    cSndSeEntry *e;
+    cSeData *e;
 
     owner = cSnd_getEmSeGroupOwner(self, objId);
     if (owner <= 0)

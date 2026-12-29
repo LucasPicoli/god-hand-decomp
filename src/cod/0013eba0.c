@@ -104,7 +104,8 @@ typedef struct { int f0; int f4; int f8; unsigned short fC; unsigned short fE; }
 
 /* Starts a BGM request on a node if the bank's data is ready. */
 __attribute__((section(".text.cSnd_BgmNodeSet")))
-int cSnd_BgmNodeSet(cSndBgmNode *node, int bank, int reqNo, int state, int param, int wordA, int wordB)
+int cSnd_BgmNodeSet(cSndBgmNode *node, int bank, int reqNo, int state, unsigned int param,
+                    int wordA, int wordB)
 {
     cSndBgmReq req;
 

@@ -4,8 +4,6 @@
 #include "godhand/globals.h"
 #include "godhand/sceVu0.h"
 
-extern void cSndSeVoice_Unlink(cSndSeVoice *v);
-extern cSndSeEntry *cSnd_GetSeData(cSnd *self, int idx);
 
 /* Starts a free voice with the given key pair and ids, at the global origin. */
 __attribute__((section(".text.cSndSeVoice_StartAtOrigin")))

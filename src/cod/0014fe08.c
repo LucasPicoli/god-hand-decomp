@@ -43,22 +43,19 @@ __attribute__((section(".text.AddQueueEntry_1FF4D0")))
 void AddQueueEntry_1FF4D0(int a0, int a1)
 {
     int *s0 = (int *)a0;
-    int new_var;
     int v0;
     int *base;
     int *q1;
     int *q2;
 
-    new_var = a1 - 0x200;
-    if ((unsigned int)new_var < 0xFF) {
-        v0 = func_002CB278(&D_005FEE00);
+    if (a1 >= EMSE_BASE && a1 < EMSE_END) {
+        v0 = func_002CB278(&D_005FEE00, a1);
         base = (int *)((char *)s0 + 0x24);
         q1 = base + s0[6];
         *q1 = v0;
         q2 = base + s0[6];
         if (*q2 != -1) {
-            new_var = s0[6] + 1;
-            s0[6] = new_var;
+            s0[6]++;
         }
     }
 }

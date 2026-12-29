@@ -17,8 +17,6 @@ extern int D_0071B8C0[];
 extern void func_003A52F0(void *a0, int a1, int a2);
 extern void *func_002FACA8(int slot, int a1);
 extern void cSndSeVoice_Stop(cSndSeVoice *voice);
-extern void cSndBgmNode_FadeOut(cSndBgmNode *node, float time);
-extern void cSndBgmNode_SetFlagsFadeOut(cSndBgmNode *node, int flags, float time);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
 extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
 extern void CustomIDWork_SetOffsetPosX(CustomIDWork *work, int x);
@@ -110,7 +108,6 @@ void *PullEsp(int a0)
 #define CSND_BGM_NODE_START2    0x61
 #define CSND_BGM_FADE_BIT   0x10000
 #define CSND_BGM_FLAG_FREE  0x100
-#define CSND_BGM_FLAG_FADE  0x100000
 #define CSND_BGM_FADE_TIME  20.0f
 #define CSND_F128_RESET     (-2)
 #define CSND_BGM_BYTE(node, off)  (*(unsigned char *)((char *)(node) + (off)))
@@ -149,7 +146,7 @@ void cSnd_quietAll(cSnd *self)
             cSndBgmNode_FadeOut(node, CSND_BGM_FADE_TIME);
             node->flags = node->flags | CSND_BGM_FLAG_FREE;
         } else {
-            cSndBgmNode_SetFlagsFadeOut(node, CSND_BGM_FLAG_FADE, CSND_BGM_FADE_TIME);
+            cSndBgmNode_SetFlagsFadeOut(node, CSND_BGM_FLAG_ALL_PAUSED, CSND_BGM_FADE_TIME);
         }
     }
     self->f128 = CSND_F128_RESET;

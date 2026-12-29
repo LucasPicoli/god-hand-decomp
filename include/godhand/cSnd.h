@@ -16,6 +16,7 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
+#include "godhand/cSeData.h"
 
 /* A cVec on a quadword boundary: a struct assignment copies it with lq/sq. */
 typedef struct cVec cVecQuad __attribute__((aligned(16)));
@@ -30,14 +31,20 @@ typedef struct cVec cVecQuad __attribute__((aligned(16)));
 /* Flags on a BGM node (cSndBgmNode.flags). */
 #define CSND_BGM_FLAG_SUSPEND 0x800
 #define CSND_BGM_FLAG_PAUSE   0x1000
+/* As func_002D0EA0 uses them; the names are ours. */
+#define CSND_BGM_FLAG_DUCKED            0x20000     /* level faded down to 0.2 */
+#define CSND_BGM_FLAG_UNDUCKED          0x40000     /* level faded back to 1.0 */
+#define CSND_BGM_FLAG_HELD              0x80000     /* faded out, may be brought back */
+/* faded out by cSnd_BattleBgmAllPause or cSnd_quietAll, may be brought back */
+#define CSND_BGM_FLAG_ALL_PAUSED        0x100000
+#define CSND_BGM_FLAG_HELD_BACK         0x200000    /* set when a HELD node is brought back */
+#define CSND_BGM_FLAG_ALL_PAUSED_BACK   0x400000    /* set when ALL_PAUSED is brought back */
+#define CSND_BGM_NODE_FINISHED          2           /* cSndBgmNode.state2 */
+#define CSND_F_BGM_DUCK                 0x400000    /* cSnd.flagsAC: duck the current request */
 
-/* One slot of the sound-effect table (cSnd.seEntry), 0x40 bytes. */
-typedef struct cSndSeEntry {
-    char unk00[0x10];
-    int  id;                    /* 0x10 sound id the slot plays */
-    char unk14[0x28];
-    int  owner;                 /* 0x3C object id, -1 when free */
-} cSndSeEntry;                  /* 0x40 */
+/* Enemy ids that can have a sound group: EMSE_BASE up to, not including, EMSE_END. */
+#define EMSE_BASE             0x200
+#define EMSE_END              0x2FF  /* ends every group list of D_003C30C0 */
 
 /* One playing voice. The list hangs off cSnd.voiceHead. */
 typedef struct cSndSeVoice {
@@ -70,7 +77,7 @@ typedef struct cSndSeVoice {
 typedef struct cSndSeRecent {
     short a;                    /* 0x0 */
     short b;                    /* 0x2 */
-    int   tick;                 /* 0x4 */
+    int   key;                  /* 0x4 */
 } cSndSeRecent;                 /* 8 */
 
 /* A request to start a BGM sequence; copied into the node by the start code. */
@@ -84,7 +91,11 @@ typedef struct cSndBgmReq {
 
 /* One BGM sequence node. The sequence state sits first, then our fields. */
 typedef struct cSndBgmNode {
-    char unk00[0x5E];
+    char unk00[0x18];
+    float unk18;                /* 0x18 the three fields func_00373A78 reads */
+    float unk1C[15];            /* 0x1C one per track, unk58 of them in use */
+    int unk58;                  /* 0x58 */
+    char unk5C[2];
     unsigned char started;      /* 0x5E */
     unsigned char unk5F;        /* 0x5F */
     unsigned char started60;    /* 0x60 */
@@ -145,7 +156,7 @@ typedef struct cSnd {
     char unk2C[8];
     cSndSeVoice *voicePool;     /* 0x34 CSND_VOICE_NUM voices */
     cSndBgmNode *bgmPool;       /* 0x38 CSND_BGM_NODE_NUM nodes */
-    cSndSeEntry *seEntry;       /* 0x3C sound-effect slot table */
+    cSeData *seEntry;           /* 0x3C sound-effect slot table */
     char unk40[4];
     int f44;                    /* 0x44 */
     int f48;                    /* 0x48 */
@@ -180,7 +191,7 @@ typedef struct cSnd {
     cSndSeRecent recent[CSND_SE_RECENT_NUM]; /* 0x160 */
     int recentPos;              /* 0x1E0 */
     char unk1E4[0xC];
-    cSndSeEntry seTable[CSND_SE_ENTRY_NUM]; /* 0x1F0 sound-effect slots */
+    cSeData seTable[CSND_SE_ENTRY_NUM];     /* 0x1F0 sound-effect slots */
     char bgmData[0x88];         /* 0xEF0 two cBgmData records, 0x44 bytes each */
     char unkF78[8];
     cSndSeVoice voice[CSND_VOICE_NUM];      /* 0xF80 voice pool, voicePool points here */
@@ -196,7 +207,6 @@ typedef struct cSndKindEnt {
 } cSndKindEnt;                  /* 0x18 */
 
 /* Size checks: a negative array size stops the build if a layout drifts. */
-typedef char cSndSeEntry_size_check[sizeof(cSndSeEntry) == 0x40 ? 1 : -1];
 typedef char cSndSeVoice_size_check[sizeof(cSndSeVoice) == 0x50 ? 1 : -1];
 typedef char cSndBgmNode_size_check[sizeof(cSndBgmNode) == 0xDC ? 1 : -1];
 typedef char cSndKindEnt_size_check[sizeof(cSndKindEnt) == 0x18 ? 1 : -1];
@@ -241,6 +251,66 @@ int cSndSeVoice_ckHitSet(cSnd *self, float *pos);
  * 0x24, 0x20; SN rotates the source order into that. */
 void func_002CB070(cSnd *self);
 
+struct SndSeParam;                      /* SndSeParam.h */
+
+/* 1 when the node is silent: func_00373A50 gives 0, or its volumes are all 0 or less. */
+int func_00373A78(cSndBgmNode *node);
+/* Per-frame step of one BGM node. */
+void cSndBgmNode_StepState(cSndBgmNode *node);
+void cSndBgmNode_FadeOut(cSndBgmNode *node, float time);
+void cSndBgmNode_FadeIn(cSndBgmNode *node, float time);
+void cSndBgmNode_FadeTo(cSndBgmNode *node, float to, float time);
+void cSndBgmNode_SetFlagsFade(cSndBgmNode *node, unsigned int setBits, unsigned int clearBits,
+                              float time);
+void cSndBgmNode_SetFlagsFadeOut(cSndBgmNode *node, int setBits, float time);
+void cSndBgmNode_Resume(cSndBgmNode *node);
+void cSndBgmNode_Release(cSndBgmNode *node);
+int cSnd_BgmNodeStart(cSndBgmNode *node, int bank, int reqNo, int state, unsigned int param,
+                      int wordA, int wordB);
+int cSnd_BgmNodeSet(cSndBgmNode *node, int bank, int reqNo, int state, unsigned int param,
+                    int wordA, int wordB);
+void cSndBgmNode_Init(cSndBgmNode *node);
+/* Take an unused BGM node and initialise it, or 0 when all are in use. */
+cSndBgmNode *cSnd_AllocBgmNode(cSnd *self);
+/* Weigh track of the node's sequence by weight; track -1 is every track. */
+void UpdateSequenceNodeWeighted_373560(void *node, int track, float weight);
+/* The weight of track, and the node's word at 0x50. */
+float GetSequenceBlendWeight_373938(void *node, int track);
+void SetSequenceParam_373A18(void *node, int param);
+/* The node playing request reqNo of bank (without the 0x80 its bank field adds), or 0. */
+cSndBgmNode *cSnd_FindBgmNode(cSnd *self, int bank, int reqNo);
+/* The BGM request the stage wants now; -2 for none. */
+int cSnd_GetStageBgmReq(cSnd *self, unsigned short stage);
+/* Stops the BGM event's nodes and releases the paused ones; with keep 1 nothing is faded out. */
+void cSnd_BgmEventStop(cSnd *self, int keep);
+/* Per-frame BGM update. */
+void cSnd_BgmControl(cSnd *self);
+/* The stage's BGM control, called by cSnd_BgmControl. */
+void func_002D0EA0(cSnd *self);
+
+/* Reads the sound table row (bank, no) into out; 0, or -1 when it can't. */
+int cSnd_SeCheckParam(void *self, short bank, short no, struct SndSeParam *out);
+/* 1 when (id, code) is in the recent-call ring under key (any key when key is 0), or when more
+ * than n of its entries for id have a code from lo to hi. */
+int func_002CBD10(cSnd *self, short id, short code, int key, short lo, short hi, int n);
+/* Looks for a voice with keys a and b other than skip. Mode 2 gives the one with the lowest pri
+ * among those with pri <= maxPri; 0 and 1 give the first whose flags bit 0 is clear or set. */
+cSndSeVoice *func_002CBF78(cSnd *self, cSndSeVoice *skip, short a, short b, int mode, int maxPri);
+/* Pushes a call onto the recent-call ring. */
+void cSnd_SeRecentPush(cSnd *self, int a, int b, int key);
+/* Clear a voice. */
+void cSndSeVoice_Init(cSndSeVoice *v);
+/* An unused voice, or 0. */
+cSndSeVoice *cSnd_AllocVoice(cSnd *self);
+int cSndSeVoice_StartAtOrigin(cSndSeVoice *v, short key0, short key1, short idA, short idB, int a5,
+                              int a6);
+void cSndSeVoice_Release(cSndSeVoice *v, short key, int mode);
+/* Start voice v on sound (key0, key1) after delay frames; the driver's handle, or 0. */
+int cSndSeVoice_Setup(cSndSeVoice *v, short key0, short key1, int flags, int delay);
+int cSndSeVoice_CheckEnd(cSnd *self, int idx);
+void cSndSeVoice_Link(cSndSeVoice *voice);
+void cSndSeVoice_Unlink(cSndSeVoice *voice);
+
 /* The game's one sound manager. */
 extern cSnd D_005FEE00;
 extern cSndKindEnt D_003C3120; /* fallback entry, just before the table */
@@ -271,5 +341,22 @@ void cSnd_CalcListenerPanDist(void *self, cVec *pos, short *dist, short *pan);
 /* Load sound banks 0 and 3 and the first BGM from disc, a frame at a time
  * until each is ready; returns early when the BGM bank has nothing to load. */
 void cSnd_LoadStartupBanks(cSnd *self);
+/* Slot idx of the sound-effect table (seEntry). */
+cSeData *cSnd_GetSeData(cSnd *self, int idx);
+/* First id of the enemy sound group that lists id, or id itself when none does. */
+int cSnd_getEmSeGroupOwner(cSnd *self, int id);
+/* Which of the 12 enemy slots listed at D_0044CE48 holds the bank of enemy objId's group
+ * and has not failed to load, or -1. */
+int cSnd_EmSeFind(cSnd *self, int objId);
+/* First of the 12 enemy slots listed at D_0044CE48 with no owner, or -1. */
+int cSnd_FindFreeSe(cSnd *self);
+/* Load the bank of enemy id's group into a free enemy slot. Returns the slot, or
+ * -1 when nothing was loaded: a cutscene is running, id is outside EMSE_BASE
+ * to EMSE_END - 1, the group already has a slot, no slot is free, or the load failed. */
+int func_002CB278(cSnd *self, int id);
+/* Load the bank image buf into a slot from 0x14 to 0x33; the slot, or -1. */
+int cSnd_ReserveSeSlot(cSnd *self, cSeBuf *buf);
+/* The slot from 0x14 to 0x33 that is alive and holds the bank image buf, or -1. */
+int cSnd_FindSeSlotById(cSnd *self, cSeBuf *buf);
 
 #endif /* GODHAND_CSND_H */

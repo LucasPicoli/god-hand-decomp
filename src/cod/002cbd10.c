@@ -1,27 +1,17 @@
-typedef struct {
-    short id; /* 0x00 */
-    short code; /* 0x02 */
-    int key; /* 0x04 */
-} HistEnt;
-typedef struct {
-    char pad0[0x160];
-    HistEnt ent[16]; /* 0x160 */
-    int cur; /* 0x1E0 */
-} History;
-
+#include "godhand/cSnd.h"
 __attribute__((section(".text.func_002CBD10")))
-int func_002CBD10(History *h, short id, short code, int key, short lo, short hi, int n)
+int func_002CBD10(cSnd *self, short id, short code, int key, short lo, short hi, int n)
 {
-    int idx = h->cur;
+    int idx = self->recentPos;
     int i = 0;
     short v;
 
     do {
         if (idx <= -1)
             idx += 16;
-        if (key == 0 || key == h->ent[idx].key) {
-            if (id == h->ent[idx].id) {
-                v = h->ent[idx].code;
+        if (key == 0 || key == self->recent[idx].key) {
+            if (id == self->recent[idx].a) {
+                v = self->recent[idx].b;
                 if (code == v)
                     return 1;
                 if (v >= lo && hi >= v && --n == -1)

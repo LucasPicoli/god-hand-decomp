@@ -11,7 +11,6 @@
 
 extern int cDamageUnit_SetDamageCollActive(void *unit, int on);
 extern cModelNode *cModel_getMeshPtr(void *model, int idx);
-extern void *cSnd_GetSeData(cSnd *self, int i);
 extern cBgmData *cSnd_GetBgmData(cSnd *self, int i);
 extern void cSeData_Update(void *se);
 extern void cBgmData_UpdateLoad(cBgmData *bgm);
