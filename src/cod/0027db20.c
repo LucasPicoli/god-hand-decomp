@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/cGameObj.h"
+#include "godhand/cEm00Fn.h"
 
 /* Set the object's state bytes to phase 5, with stepArg 1 for mode 1. */
 __attribute__((section(".text.func_0027DB20")))

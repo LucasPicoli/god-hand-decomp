@@ -11,7 +11,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
 
-extern int irand(void);
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
 
 /* An enemy's hit effects. A take of kind 0x55 plays sound 0x12B. Enemies

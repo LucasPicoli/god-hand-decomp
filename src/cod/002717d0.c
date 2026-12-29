@@ -1,4 +1,5 @@
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 

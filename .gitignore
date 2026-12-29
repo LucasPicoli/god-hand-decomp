@@ -502,6 +502,7 @@
 !src/cod/0026f1d8.c
 !src/cod/002717d0.c
 !src/cod/00271810.c
+!src/cod/00271eb0.cc
 !src/cod/00273eb8.c
 !src/cod/00273ee0.c
 !src/cod/002772.c
@@ -1849,6 +1850,8 @@
 !src/cod/0015a6a0.c
 !src/cod/0023b678.c
 !src/cod/0023f5c8.c
+!src/cod/0023fa88.cc
+!src/cod/00240548.cc
 !src/cod/00210ee8.c
 !src/cod/002c0cb0.c
 !src/cod/002dcd50.c
@@ -1915,6 +1918,7 @@
 !src/cod/001b7380.c
 !src/cod/002170b8.c
 !src/cod/00217310.c
+!src/cod/00217560.c
 !src/cod/0022b790.c
 !src/cod/002c39b0.c
 !src/cod/001da2a8.c
@@ -2119,6 +2123,7 @@
 !src/cod/003a11f8.c
 !src/cod/0011a660.c
 !src/cod/002311a8.c
+!src/cod/00231300.c
 !src/cod/00231ac0.c
 !src/cod/00232500.c
 !src/cod/002ff748.c
@@ -2263,6 +2268,7 @@
 !src/cod/0022a3f8.c
 !src/cod/0022bd10.c
 !src/cod/002349f8.c
+!src/cod/00234d30.c
 !src/cod/002376d0.c
 !src/cod/00238f10.c
 !src/cod/002397c0.c
@@ -2299,6 +2305,7 @@
 !src/cod/00239240.c
 !src/cod/00243fa0.c
 !src/cod/0024f050.c
+!src/cod/0024f638.cc
 !src/cod/002508d8.cc
 !src/cod/00298460.c
 !src/cod/002b1300.c
@@ -3363,9 +3370,12 @@
 !include/godhand/cOm15.h
 !include/godhand/cOm1f.h
 !include/godhand/cEm00.h
+!include/godhand/cEm00Fn.h
 !include/godhand/cObj.h
 !include/godhand/cObjBase.h
+!include/godhand/cObjBaseFn.h
 !include/godhand/cGameObj.h
+!include/godhand/cGameObjFn.h
 !include/godhand/cEma2.h
 !include/godhand/cEma5.h
 !include/godhand/cEma6.h
@@ -4513,6 +4523,7 @@
 !src/cod/001f1148.c
 !src/cod/002006b8.c
 !include/godhand/cGrid.h
+!include/godhand/libm.h
 !include/godhand/drawPrim.h
 !include/godhand/cCockActButton.h
 !include/godhand/cSubScr.h
@@ -4767,6 +4778,7 @@
 !src/cod/001c7d50.c
 !src/cod/001c86e8.c
 !src/cod/00274d18.c
+!src/cod/00274fe8.c
 !src/cod/002beaa8.c
 !src/cod/001aa510.c
 !src/cod/002f62f8.c
@@ -4816,6 +4828,7 @@
 !src/cod/0036eb58.c
 !src/cod/002f7240.c
 !src/cod/00216078.c
+!src/cod/00216760.c
 !src/cod/00326890.c
 !src/cod/002f5020.cc
 !src/cod/001cc668.c

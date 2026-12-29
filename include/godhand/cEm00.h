@@ -373,7 +373,7 @@ typedef struct cEm00 {
     char unk1700[0x8];
     float pitch;                            /* 0x1708 body pitch toward the ground slope */
     float unk170C;                          /* 0x170C scaled by 10.0 into unk1710 on a hard hit */
-    int unk1710;                            /* 0x1710 cleared at the start of a step */
+    float unk1710;                          /* 0x1710 cleared at the start of a step */
     float unk1714;                          /* 0x1714 */
     int unk1718;                            /* 0x1718 */
     float unk171C;                          /* 0x171C countdown by speedRate; func_00262AA8 refills it with 600 below level 3, else 300 */

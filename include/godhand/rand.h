@@ -5,11 +5,17 @@
 /* A random float in [0, 1) (assembly). */
 float func_0030F518(void);
 
+/* A random whole number. unsigned: retail divides it with divu. */
+unsigned int irand(void);
+
 /* A random float in [0, 1) and in [-1, 1). */
 float fRand0_1(void);
 float fRand1_1(void);
 
 /* A random float between minimum and maximum. */
 float frand(float minimum, float maximum);
+
+/* A random byte, 0 to 255. */
+int Rnd(void);
 
 #endif /* GODHAND_RAND_H */

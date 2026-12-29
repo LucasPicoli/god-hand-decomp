@@ -560,4 +560,4 @@ void SetField198AndForward_12E640(int *a0, int a1) {
 extern int func_0030F348(void);
 
 __attribute__((section(".text.irand")))
-int irand(void) { return func_0030F348(); }
+unsigned int irand(void) { return func_0030F348(); }

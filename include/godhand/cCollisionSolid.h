@@ -259,9 +259,12 @@ int func_00134E18(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cC
  * CSOLID_HIT_MAX owners hit, and return 1 on any hit. */
 int cCollisionSolidManage_ChkHit(cCollisionSolidManage *self, struct cGameObj *obj);
 
-/* The collision record of a surface ChkCollScrWall or ChkLine hits (retail's name; its layout
- * isn't known). */
-struct AK_HIT_INFO;
+/* The record a line test (ChkCollScrWall, ChkLine) hands back for a hit (retail's name). */
+struct AK_HIT_INFO {
+    char unk00[4];
+    unsigned int flags;                     /* 0x04 func_00271EB0 tests mask 2 (0x272114) */
+};
+typedef char AK_HIT_INFO_flags_check[((int)&((struct AK_HIT_INFO *)0)->flags == 0x4) ? 1 : -1];
 struct cCollisionScroll;
 
 /* The line test between two points (assembly); on a hit the unit surface normal goes to normal
