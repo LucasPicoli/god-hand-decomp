@@ -12,7 +12,7 @@ extern int moveMotion(cEm00 *self);
 extern void MtxInitCoord(void *a0, int a1, int a2, int a3, int t0);
 extern void func_002AD288(void *a0, int a1);
 extern void SetField214PtrThenInit_1B6F38(void *a0, void *a1);
-extern void Slot2_hideBankLayerIds(void *a0);
+extern void Slot1_hideBankLayerIds(void *a0);
 
 /* Variadic wrapper: forwards the first four arguments and the format
  * to func_002E0C80, plus a pointer to the register save area that holds the
@@ -97,7 +97,7 @@ void cObj_initWithSubRecord(char *self, void *arg)
 __attribute__((section(".text.Scroll_showLayerBySelector")))
 void Scroll_showLayerBySelector(char *self, int sel)
 {
-    Slot2_hideBankLayerIds(self);
+    Slot1_hideBankLayerIds(self);
     if (sel != 0) {
         displayScrollLayer(*(int *)(self + 0x400), 1);
     } else {

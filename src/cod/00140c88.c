@@ -100,8 +100,8 @@ void FileBuf_init(void)
 #define SLOT2_MODE(self)       (*(unsigned short *)((char *)(self) + SLOT2_OFFSET_MODE))
 
 /* Show the scroll layers for the mode: 0 shows none, 1 shows layer 0, 2 shows layers 0 to 2, 3 shows all five. */
-__attribute__((section(".text.Slot2_showLayersForMode")))
-void Slot2_showLayersForMode(Slot2 *self)
+__attribute__((section(".text.Slot1_showLayersForMode")))
+void Slot1_showLayersForMode(Slot2 *self)
 {
     switch (SLOT2_MODE(self)) {
     case 0:

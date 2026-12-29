@@ -102,9 +102,9 @@ typedef struct cSubScrShopMain {
 /* Input step of the three shop lists; num is the number of entries (0016b1f8.c). */
 void func_0016B1F8(cSubScrShopMain *self, unsigned int num);
 /* func_0016B1F8 on the reel list (0016b1f8.c). */
-void Obj0000_Set_Short_202(cSubScrShopMain *self);
+void func_0016BCA0(cSubScrShopMain *self);
 /* func_0016B1F8 on the item list (0016b1f8.c). */
-void Obj0000_Set_Short_204(cSubScrShopMain *self);
+void func_0016BCC0(cSubScrShopMain *self);
 
 typedef char cSubScrShopMain_subBase_check[(int)&((cSubScrShopMain *)0)->subBase == 0xD0 ? 1 : -1];
 typedef char

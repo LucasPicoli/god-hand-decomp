@@ -16,8 +16,8 @@ extern void cOmDoor_setObjCollision(void *self);
 /* sn-2.95.3-136 */
 
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
-__attribute__((section(".text.Slot2_setMarkLayersAt46C")))
-void Slot2_setMarkLayersAt46C(Slot1 *self, int show, int startLit)
+__attribute__((section(".text.Slot1_setMarkLayersAt46C")))
+void Slot1_setMarkLayersAt46C(Slot1 *self, int show, int startLit)
 {
     self->markFlag[4] = 0;
     if (startLit) {
@@ -44,8 +44,8 @@ void Slot2_setMarkLayersAt46C(Slot1 *self, int show, int startLit)
 #define BLINK_COUNT    0x3FFF
 #define BLINK_DELAY    8
 
-__attribute__((section(".text.Slot2_blinkMarksAt4A6")))
-void Slot2_blinkMarksAt4A6(Slot1 *self)
+__attribute__((section(".text.Slot1_blinkMarksAt4A6")))
+void Slot1_blinkMarksAt4A6(Slot1 *self)
 {
     unsigned short *blink = &self->markFlag[5];
     unsigned int v = *blink;

@@ -60,7 +60,7 @@ extern volatile int D_003D8494;
 extern int D_003D8474;              /* requests given back (SRD_Destroy) */
 
 /* The CD drive's error code, -1 when it can't be asked. */
-int func_003999D0(void);
+int sceCdGetError(void);
 
 /* Keeps code in D_003D847C and moves the code that was there to D_003D8478. */
 void SRD_SetHistory(int code);

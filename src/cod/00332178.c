@@ -14,8 +14,8 @@ extern char D_00454248[];
  * is out of range, or the remote object can't be created; returns 0 when the slot is taken.
  * Otherwise it clears the buffer up to the header, writes the cache back and invalidates it, sets
  * the default callbacks and returns the slot. */
-__attribute__((section(".text.func_00332178")))
-IopXfer *func_00332178(unsigned int id, char *buf, unsigned int dest, int size)
+__attribute__((section(".text.DTX_Create")))
+IopXfer *DTX_Create(unsigned int id, char *buf, unsigned int dest, int size)
 {
     IopXfer *e;
 

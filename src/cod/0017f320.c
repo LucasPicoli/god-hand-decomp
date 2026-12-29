@@ -72,8 +72,8 @@ typedef struct { int w[MARK_NUM]; } MarkTbl;
 
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 
-__attribute__((section(".text.Slot2_stepMarkSelector")))
-void Slot2_stepMarkSelector(Slot1 *self)
+__attribute__((section(".text.Slot1_stepMarkSelector")))
+void Slot1_stepMarkSelector(Slot1 *self)
 {
     unsigned short *blink = &self->selFlag;
     unsigned int v = *blink;

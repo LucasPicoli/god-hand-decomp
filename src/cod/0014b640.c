@@ -27,7 +27,7 @@ extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void Box_growToContain(cBox *dst, cBox *src);
 extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int topIndex, long val, void *tag);
 
-/* cEm00_updateKnockDrift: a knocked-about enemy that drifts toward a goal and starts a
+/* cEma2_updateKnockDrift: a knocked-about enemy that drifts toward a goal and starts a
  * move once it is close to it or the player gets in range. */
 
 
@@ -48,8 +48,8 @@ extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int 
 
 
 
-__attribute__((section(".text.cEm00_updateKnockDrift")))
-void cEm00_updateKnockDrift(cEma2 *self)
+__attribute__((section(".text.cEma2_updateKnockDrift")))
+void cEma2_updateKnockDrift(cEma2 *self)
 {
     cVec buf __attribute__((aligned(16)));
     int inFront = 1;

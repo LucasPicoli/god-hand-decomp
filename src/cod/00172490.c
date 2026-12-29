@@ -25,8 +25,8 @@ extern int cMessCommon_isPageEndCode(unsigned short code);
 
 
 
-__attribute__((section(".text.Slot2_blinkMarks")))
-void Slot2_blinkMarks(Slot1 *self)
+__attribute__((section(".text.Slot1_blinkMarks")))
+void Slot1_blinkMarks(Slot1 *self)
 {
     unsigned short *blink = &self->markFlag[4];
     unsigned int v = *blink;

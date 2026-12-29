@@ -36,7 +36,7 @@ typedef struct Slot1 {
     int prize[SLOT1_LINE_NUM];      /* 0x3CC prize per winning line */
     char unk3E4[0x400 - 0x3E4];
     int layer[0x23];                /* 0x400 scroll layer ids. The marks use [0x12] to [0x14] (one
-                                     * each, MarkPanel_setMark), [0xC] and [0x1F] with a pair from
+                                     * each, Slot1_setMark), [0xC] and [0x1F] with a pair from
                                      * [0x19] on, and those D_0042B8D0 lists */
     unsigned short atId;            /* 0x48C scene trigger turned back on when the machine closes */
     unsigned short markSel;         /* 0x48E */
@@ -81,18 +81,18 @@ typedef struct Slot1DebugNames {
 extern Slot1DebugNames D_0042B840;
 
 /* Set mark's (0 to 2) flag word and show or hide its scroll layer. */
-void MarkPanel_setMark(Slot1 *self, unsigned short mark, int show, int startLit);
+void Slot1_setMark(Slot1 *self, unsigned short mark, int show, int startLit);
 /* The same for the four scroll layers of a mark. */
-void Slot2_setMarkLayersAt464(Slot1 *self, int show, int startLit);
-void Slot2_setMarkLayersAt46C(Slot1 *self, int show, int startLit);
-void Slot2_setMarkLayers(Slot1 *self, int show, int startLit);
+void Slot1_setMarkLayersAt464(Slot1 *self, int show, int startLit);
+void Slot1_setMarkLayersAt46C(Slot1 *self, int show, int startLit);
+void Slot1_setMarkLayers(Slot1 *self, int show, int startLit);
 /* The same for one of the five marks of D_0042B8D0: shows only mark sel, or hides all five. */
-void Slot2_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag);
+void Slot1_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag);
 /* The marks' blink steps, once a frame. */
-void Slot2_blinkMarksAt4A2(Slot1 *self);
-void Slot2_blinkMarks(Slot1 *self);
-void Slot2_blinkMarksAt4A6(Slot1 *self);
-void Slot2_stepMarkSelector(Slot1 *self);
+void Slot1_blinkMarksAt4A2(Slot1 *self);
+void Slot1_blinkMarks(Slot1 *self);
+void Slot1_blinkMarksAt4A6(Slot1 *self);
+void Slot1_stepMarkSelector(Slot1 *self);
 void func_001E3D78(void *self, int show, int startLit);
 /* The sub screen camera at eye looking at at. */
 void func_001E32E8(Slot1 *self, float *eye, float *at);

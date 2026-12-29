@@ -15,7 +15,7 @@ typedef struct {
 } sceIpuDMA;
 
 extern void func_003BA9F0(u_int chcr);
-extern void setD4_CHCR(u_int v);
+extern void setD3_CHCR_3BA978(u_int v);
 
 __attribute__((section(".text.sceIpuRestartDMA")))
 void sceIpuRestartDMA(sceIpuDMA *d)
@@ -34,7 +34,7 @@ void sceIpuRestartDMA(sceIpuDMA *d)
     if (d->d3madr != 0 && d->d3qwc != 0) {
         D3_MADR = d->d3madr;
         D3_QWC = d->d3qwc;
-        setD4_CHCR(d->d3chcr | 0x100);
+        setD3_CHCR_3BA978(d->d3chcr | 0x100);
     }
     while (IPU_BUSY) {
         ;

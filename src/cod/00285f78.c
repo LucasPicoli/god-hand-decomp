@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* cEm00_stepPatrolAttackDrop: a patrolling enemy. It walks to the player (steps 0 to 5),
+/* cEma2_stepPatrolAttackDrop: a patrolling enemy. It walks to the player (steps 0 to 5),
  * then picks one of three attack motions (steps 6 and 7), and on the drop
  * steps (8 to 13) it spawns its drop item once and winds down. */
 #include "godhand/cEmManage.h"
@@ -20,8 +20,8 @@ extern void cModel_calcNullPart(void *a0);
 extern void *Getplayer(void);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 
-__attribute__((section(".text.cEm00_stepPatrolAttackDrop")))
-void cEm00_stepPatrolAttackDrop(cEma2 *self)
+__attribute__((section(".text.cEma2_stepPatrolAttackDrop")))
+void cEma2_stepPatrolAttackDrop(cEma2 *self)
 {
     cVec fr[2] __attribute__((aligned(16)));
     int next;

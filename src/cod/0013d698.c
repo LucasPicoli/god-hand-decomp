@@ -107,8 +107,8 @@ void cOmBase_tickModeTable(cOmBase *self) {
 #define SLOT1_INTRO_WAIT  0x3C
 #define SLOT1_END_NOLAMP  0x100         /* endFlag bit cleared by phase 0 */
 
-__attribute__((section(".text.Slot2_introStage")))
-void Slot2_introStage(Slot1 *self)
+__attribute__((section(".text.Slot1_introStage")))
+void Slot1_introStage(Slot1 *self)
 {
     int done;
 
@@ -121,7 +121,7 @@ void Slot2_introStage(Slot1 *self)
         self->phase = self->phase + 1;
         break;
     case 1:
-        Slot2_selectMark(self, self->slotId, 1, 1);
+        Slot1_selectMark(self, self->slotId, 1, 1);
         func_001E3E40(self, self->slotId, 1, 1);
         self->timer = SLOT1_INTRO_WAIT;
         self->phase = self->phase + 1;
@@ -134,10 +134,10 @@ void Slot2_introStage(Slot1 *self)
             done = 1;
         }
         if ((done & 0xFF) != 0) {
-            Slot2_setMarkLayersAt464(self, 0, 0);
-            Slot2_setMarkLayersAt46C(self, 0, 0);
-            Slot2_setMarkLayers(self, 0, 0);
-            Slot2_selectMark(self, self->slotId, 0, 0);
+            Slot1_setMarkLayersAt464(self, 0, 0);
+            Slot1_setMarkLayersAt46C(self, 0, 0);
+            Slot1_setMarkLayers(self, 0, 0);
+            Slot1_selectMark(self, self->slotId, 0, 0);
             func_001E3E40(self, self->slotId, 0, 0);
             self->phase = self->phase + 1;
         }

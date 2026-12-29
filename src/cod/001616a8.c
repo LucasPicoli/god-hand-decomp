@@ -71,8 +71,8 @@ typedef struct Slot2Mark {
 #define MARK_KEEP    0x800      /* markFlag: bit kept across the flip */
 
 /* Mark at 0x4C0, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
-__attribute__((section(".text.Slot2_updateMarkAt4C0")))
-void Slot2_updateMarkAt4C0(Slot2Mark *self) {
+__attribute__((section(".text.Slot1_updateMarkAt4C0")))
+void Slot1_updateMarkAt4C0(Slot2Mark *self) {
     unsigned int flag = self->markFlag;
     if (flag & MARK_BLINK) {
         unsigned short next;    /* short: the store keeps retail's andi 0xFFFF */

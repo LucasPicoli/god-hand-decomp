@@ -61,8 +61,8 @@ void ScenarioCursor_runStep(ScenarioCursor *self)
 #define SLOT2_BANK_LAYER_ID_NUM      35
 
 /* Hide every scroll layer of the machine's second layer id table. */
-__attribute__((section(".text.Slot2_hideBankLayerIds")))
-void Slot2_hideBankLayerIds(Slot2 *self)
+__attribute__((section(".text.Slot1_hideBankLayerIds")))
+void Slot1_hideBankLayerIds(Slot2 *self)
 {
     int *id = (int *)((char *)self + SLOT2_OFFSET_BANK_LAYER_IDS);
     int i;

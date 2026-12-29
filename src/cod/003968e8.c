@@ -4,7 +4,7 @@
 
 extern void *GetD003F8560_395388(void);
 extern void func_003BA9F0(int);
-extern void setD4_CHCR(int);
+extern void setD3_CHCR_3BA978(int);
 
 __attribute__((section(".text.sceGsPutDispEnv")))
 void sceGsPutDispEnv(void *env) {
@@ -49,7 +49,7 @@ void sceIpuStopDMA(void *s) {
     *(int *)((char *)s + 0x0C) = D4_CHCR;
     while ((IPU_CTRL & 0xF0) != 0)
         ;
-    setD4_CHCR(0);
+    setD3_CHCR_3BA978(0);
     *(int *)((char *)s + 0x10) = D3_MADR;
     *(int *)((char *)s + 0x14) = D3_QWC;
     *(int *)((char *)s + 0x18) = D3_CHCR;
