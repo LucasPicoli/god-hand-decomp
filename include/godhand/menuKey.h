@@ -27,4 +27,11 @@
 #define MENU_SE_BACK        0x161
 #define MENU_SE_PAGE        0x164   /* a page key turned the page */
 
+/* UP and DOWN plus bits 44 and 45; func_001EA1F8 tests both (0x1EA3A8) and UP alone (0x1EA3D0). */
+#define MENU_KEY_UP_ALL     0x0001100001000000L
+#define MENU_KEY_DOWN_ALL   0x0002200002000000L
+/* The same pair for LEFT and RIGHT (0x1E34B0-0x1E34BC, 0x1E34F0-0x1E34FC). */
+#define MENU_KEY_LEFT_ALL   0x0004400008000000L
+#define MENU_KEY_RIGHT_ALL  0x0008800004000000L
+
 #endif

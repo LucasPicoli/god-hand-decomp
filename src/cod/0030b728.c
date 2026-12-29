@@ -1,4 +1,5 @@
 /* sn-2.95.3-136: func_0030B728, game system start-up: clears the shared system block, initialises the subsystems and queues the boot tasks. */
+#include "godhand/cNowLoading.h"
 #include "godhand/classFADE.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
@@ -8,7 +9,6 @@ extern char D_00754C80[];
 extern void *D_003BD930;
 extern char D_00569B70[];
 extern char D_005E8658[];
-extern void *D_003C2558;
 
 extern int func_003A6A20(const char *fmt, ...);
 extern void *func_003A52F0(void *p, int c, int n);

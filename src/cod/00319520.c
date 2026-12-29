@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cObj.h"
 
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cModel_calcParts(void *a0);

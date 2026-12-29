@@ -13,7 +13,6 @@
 
 struct ThrowerObj;
 
-extern cCollisionScroll D_005CAE50;
 extern void func_001268F0(void *a0);
 extern void cOm_attachThrown(struct ThrowerObj *self);
 /* long: an int parameter costs 2 words in func_00115310 */

@@ -829,6 +829,11 @@ extern char D_0042B190[];
 extern int D_0042B2F0[];
 extern char D_0042B6B8[];
 extern char D_0042B6E8[];
+extern char D_0042B7F0[]; /* "OFF" */
+extern char D_0042B860[]; /* "SLOW_MODE:%s" */
+extern char D_0042B870[]; /* "ON" */
+extern char D_0042B878[]; /* "ATARI    :%s" */
+extern char D_0042B888[]; /* ">" */
 extern char D_0042BAC0[];
 extern char D_0042BAE0[];
 extern char D_0042BB20[];
@@ -1728,6 +1733,17 @@ extern char D_0045B738[];
 extern char D_0045B740[];
 extern char D_0045B758[];
 extern char D_0045B760[];
+extern char D_0045B768[]; /* "-- TABLE PARAMETER --" */
+extern char D_0045B780[]; /* "NO-OPERATION" */
+extern char D_0045B790[]; /* "NOW    : %5d(%04XH)" */
+extern char D_0045B7A8[]; /* "MIN    : %5d(%04XH)" */
+extern char D_0045B7C0[]; /* "MAX    : %5d(%04XH)" */
+extern char D_0045B7D8[]; /* "----- CONTROLER -----" */
+extern char D_0045B7F0[]; /* "LR     : %5d(%04XH)" */
+extern char D_0045B808[]; /* "LR + R1: %5d(%04XH)" */
+extern char D_0045B820[]; /* "LR + { :   MIN / MAX" */
+extern char D_0045B838[]; /* "FLAG   :         %02XH" */
+extern char D_0045B850[]; /* "FLAG   :       %04XH" */
 extern char D_0045B868[];
 extern char D_0045B888[];
 extern char D_0045B8A8[];
@@ -1778,6 +1794,17 @@ extern char D_0045BDD0[];
 extern char D_0045BDD8[];
 extern char D_0045BDE0[];
 extern char D_0045BDE8[];
+extern char D_0045BF58[];
+extern char D_0045BF70[];
+extern char D_0045BF80[];
+extern char D_0045BF98[];
+extern char D_0045BFB0[];
+extern char D_0045BFC8[];
+extern char D_0045BFD8[];
+extern char D_0045BFE0[];
+extern char D_0045BFE8[];
+extern char D_0045BFF8[];
+extern char D_0045C010[];
 extern char D_0045C110[];
 extern char D_0045C118[];
 extern char D_0045C120[];

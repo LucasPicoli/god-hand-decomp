@@ -4,8 +4,8 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
+#include "godhand/debugPrint.h"
 
-extern void printf_2E0D60(int a, int b, int c, int d, int e, int f, char *g, int h);
 extern void func_001D5690(void *a0, int a1);
 extern void SetBlendField820_1D5B90(void *a0, int a1);
 extern int D_007474A0;

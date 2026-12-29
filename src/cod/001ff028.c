@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cDataManager.h"
 
 typedef struct cDataHolder {
     int f00;
@@ -18,7 +19,9 @@ typedef struct cDataHolder {
 } cDataHolder;
 
 __attribute__((section(".text.cDataHolder_systemInit")))
-void cDataHolder_systemInit(cDataHolder *this) {
+void cDataHolder_systemInit(cDataSlot *slot) {
+    /* the slot, by the words this unit writes */
+    cDataHolder *this = (cDataHolder *)slot;
     int i;
     int v;
 

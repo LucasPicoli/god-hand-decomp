@@ -42,6 +42,7 @@ typedef struct cDataManager {
     cDataSlot *slot;                    /* 0x08 */
 } cDataManager;
 
+void cDataHolder_systemInit(cDataSlot *slot);            /* reset the slot */
 extern int func_001FF0D8(cDataSlot *slot);               /* 1 when the slot holds data */
 extern void func_001FF090(cDataSlot *slot);              /* count one more use */
 extern void *FileLoadRec_start(cDataSlot *slot, int kind, void *buf);  /* start the load */
@@ -69,6 +70,9 @@ extern void *cDataManager_loadWait(cDataManager *self, int kind, void *buf, int 
  * kind taken out of the lists of the slots that hold data. A slot whose last entry that was has
  * its use count cleared and is reset. */
 extern void func_001FE748(cDataManager *self);
+
+/* Reset every slot of self. */
+void cDataManager_clear(cDataManager *self);
 
 extern cDataManager D_005864E0;
 extern cDataManager D_00580D20;

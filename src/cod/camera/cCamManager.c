@@ -2,10 +2,13 @@
 #include "include_asm.h"
 
 extern int D_005CAFF0;
+struct cCamManager;
 
 __attribute__((section(".text.cCamManager_setPlCamera")))
-void cCamManager_setPlCamera(int *a0, unsigned char a1)
+void cCamManager_setPlCamera(struct cCamManager *self, unsigned char a1)
 {
+    int *a0 = (int *)self;    /* the body works on the manager as words */
+
     if (a0[0x1028/4] != 1 && a0[0x1028/4] != 0x10) {
         if (a1) {
             func_00138CA8(a0, a0, D_005CAFF0, a1);

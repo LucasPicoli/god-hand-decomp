@@ -145,4 +145,10 @@ extern char D_0044C230[];               /* name of the room data's jump point ta
 
 extern cSceAtTypeEnt D_003C2650[];
 
+/* Turn the unit with id on; 0 when the manager is disabled or has no such unit. */
+int cSceAtManager_SetEnable_2C2950(cSceAtManager *self, unsigned short id);
+/* Delete the eight objects at +0x74. Its unit views the manager as a SlotOwner. */
+struct SlotOwner;
+void SlotOwner_freeSlots(struct SlotOwner *self);
+
 #endif

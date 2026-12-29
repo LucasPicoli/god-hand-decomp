@@ -3,7 +3,6 @@
 #include "godhand/JukeBox.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
-extern void cSnd_BgmEventFade(void *snd, int a1, float f12, float f13, float f14);
 extern int cIDBase_release(void *p);
 
 __attribute__((section(".text.JukeBox_Release")))

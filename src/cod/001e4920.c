@@ -5,6 +5,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/SlotUi.h"
 
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
 extern char *D_003C2F84;
@@ -23,8 +24,6 @@ extern void Slot2_blinkMarkSet(Slot2 *a0);
 extern void func_001E79E8(void *a0);
 extern void func_001E8830(void *a0);
 extern void CustomIDWork_SetNumber(void *a0, int a1);
-extern void func_001E73C0(void *a0);
-extern void func_001E7440(void *a0);
 extern void func_001E6938(Slot2 *a0);
 extern int D_00747A2C;
 
@@ -130,7 +129,7 @@ void Slot2_update(Slot2 *self) {
     t = cCoreSave_getGold(&D_00569B70);
     CustomIDWork_SetNumber(self->customId, t);
     func_001E73C0(layer);
-    func_001E7440(layer);
+    func_001E7440((char *)layer);  /* defined on char * */
     if (D_00747A2C & 0x200) {
         func_001E6938(self);
     }

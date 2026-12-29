@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/MarkPanel.h"
+#include "godhand/Slot1.h"
 
 extern void func_001E7848(char *a0, int a1);
 extern void func_001E7868(char *a0, int a1);
@@ -8,10 +10,8 @@ extern void func_001E7888(char *a0, int a1);
 extern void func_001E78A8(char *a0, int a1);
 extern void func_001E78C8(char *a0, int a1);
 extern void func_001E78E8(char *a0, int a1);
-extern void MarkPanel_setMark(char *a0, int a1, int a2, int a3);
 extern void Slot2_selectMark(char *a0, int a1, int a2, int a3);
 extern void Slot2_showLayersForMode(char *a0);
-extern void func_001E3D78(char *a0, int a1, int a2);
 extern void func_001E3E40(char *a0, int a1, int a2, int a3);
 extern void MarkObj_setMarkFlag(char *a0, int a1, int a2);
 extern void CustomIDOwner_setColorMode(char *a0, int a1);
@@ -67,9 +67,9 @@ void func_001E0310(void *a0)
         func_001E78C8(s0, *(int *)(s1 + 0x3DC));
         func_001E78E8(s0, *(int *)(s1 + 0x3E0));
         *(unsigned short *)(s1 + 0x48E) = 0;
-        MarkPanel_setMark(s1, 0, 0, 0);
-        MarkPanel_setMark(s1, 1, 0, 0);
-        MarkPanel_setMark(s1, 2, 0, 0);
+        MarkPanel_setMark((MarkPanel *)s1, 0, 0, 0);
+        MarkPanel_setMark((MarkPanel *)s1, 1, 0, 0);
+        MarkPanel_setMark((MarkPanel *)s1, 2, 0, 0);
         Slot2_selectMark(s1, 0, 0, 0);
         Slot2_selectMark(s1, 1, 0, 0);
         Slot2_selectMark(s1, 2, 0, 0);

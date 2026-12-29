@@ -87,4 +87,7 @@ typedef struct cRoomSave {
 typedef char cRoomSaveData_size_check[(sizeof(cRoomSaveData) == 0x1650) ? 1 : -1];
 typedef char cRoomSave_size_check[(sizeof(cRoomSave) == 0x1660) ? 1 : -1];
 
+/* The row of D_003C26C0 for room, or 0; unused is not read. */
+void *func_002C5028(void *unused, unsigned short room);
+
 #endif

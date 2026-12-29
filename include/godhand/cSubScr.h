@@ -57,5 +57,7 @@ typedef struct cSubScr {
 
 extern cSubScr *D_003BD930;
 extern void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char arg);
+/* func_0015FF10 on the sub screen. */
+void Tramp_func_0015FF10_001612A8_1612A8(void *self);
 
 #endif /* GODHAND_CSUBSCR_H */

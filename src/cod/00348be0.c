@@ -1,8 +1,8 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_003A52F0(void *buf, int a1, int a2);
-extern void vsprintf(void *buf, void *s, void *args);
 extern void Forward33B790_348C98(void *buf);
 
 __attribute__((section(".text.MWSFSVM_Error")))

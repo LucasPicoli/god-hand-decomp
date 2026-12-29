@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cRelSys.h"
 #include "godhand/cSnd.h"
+#include "godhand/cEvent.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageManage.h"
@@ -11,7 +13,6 @@
 
 extern void KeyStop(void);
 extern void func_0028CE70(void);
-extern void func_00297660(void);
 extern void func_002B4560(void);
 extern void mwPlyFinishSfdFx(void);
 extern void func_002BB010(void);
@@ -91,9 +92,9 @@ void func_00290230(cEmManage *self)
 }
 
 __attribute__((section(".text.func_00296350")))
-void func_00296350(void)
+void func_00296350(cEvent *self)
 {
-	func_00297660();
+	func_00297660(self);
 }
 
 __attribute__((section(".text.func_002B4390")))
@@ -135,8 +136,8 @@ int func_002BE6E8(void) {
 }
 
 __attribute__((section(".text.func_002BE818")))
-int func_002BE818(int a0) {
-    return func_002BE858(a0, 0);
+void func_002BE818(cRelSlot *slots) {
+    func_002BE858(slots, 0);
 }
 
 __attribute__((section(".text.func_002BF130")))
@@ -294,7 +295,7 @@ int func_0031FFA0(void)
 extern void ClearFields_1614D0(void);
 extern void PostInc_D_00566E10_0015B0F0_15B0F0(void);
 extern void cIDBase_trans(void);
-extern void func_0015FF10(void);
+extern void func_0015FF10(void *obj);
 extern void func_001BC0A0(void);
 extern void func_001BD6B0(void);
 extern void StateObj_runHandler(void);
@@ -314,7 +315,7 @@ __attribute__((section(".text.Tramp_func_0015B0F0_0015B080_15B080")))
 void Tramp_func_0015B0F0_0015B080_15B080(void) { PostInc_D_00566E10_0015B0F0_15B0F0(); }
 
 __attribute__((section(".text.Tramp_func_0015FF10_001612A8_1612A8")))
-void Tramp_func_0015FF10_001612A8_1612A8(void) { func_0015FF10(); }
+void Tramp_func_0015FF10_001612A8_1612A8(void *self) { func_0015FF10(self); }
 
 __attribute__((section(".text.Tramp_func_002AAC28_00161970_161970")))
 void Tramp_func_002AAC28_00161970_161970(void) { cIDBase_trans(); }

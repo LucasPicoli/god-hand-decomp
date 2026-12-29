@@ -10,7 +10,6 @@
 extern int cOmBase_checkDamage(cOmBase *self, int take);
 extern unsigned char D_005E8640[];
 extern void cRelSys_unlinkNoFree(void *a0, int a1);
-extern void func_00297660(cEvent *self);
 extern void cDataSlot_resetSeHandles(cDataSlot *slot);
 extern float fRand1_1(void);
 

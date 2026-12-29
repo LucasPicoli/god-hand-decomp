@@ -5,4 +5,7 @@
 /* Shows (on != 0) or hides layer id. */
 void displayScrollLayer(int id, int on);
 
+/* Hide self's bank layers, then show the layer at 0x400 (sel not 0) or at 0x404. */
+void Scroll_showLayerBySelector(char *self, int sel);
+
 #endif

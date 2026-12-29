@@ -73,6 +73,9 @@ extern int EffEventIsCutDataExist(unsigned int id);
 extern void *espSys_getEffT32Addr(void *sys, int kind, int idx);
 extern char D_007419A0[];               /* the effect system */
 
+/* Kill every emitter and effect; sys is not read. */
+void func_00305B90(void *sys);
+
 /* Write the name of effect kind type to dst. */
 extern void getEffTypeString(char *dst, int type);
 

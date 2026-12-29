@@ -71,7 +71,8 @@ extern void delObj(void *a0);
  * objFlags bits 0x80000000 and 2. */
 void ReleaseObj(struct cObj *obj);
 /* Methods on records with the cObj fields, typed as they are defined (00319cc0.c,
- * 00319e00.c, 0031d2f8.c, 0031a0b8.c, 0015b0c0.c). */
+ * 00319e00.c, 0031d2f8.c, 0031a0b8.c, 0015b0c0.c, 00319520.c). */
+void func_00319520(char *self);
 void func_00319CC0(void *self, int value);
 void func_00319E00(void *a0);
 void func_0031D2F8(char *model, int idx);

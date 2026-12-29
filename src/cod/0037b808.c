@@ -1,28 +1,5 @@
-typedef struct {
-    short *val;
-    char pad4[5];
-    signed char enabled;
-    short min;
-    unsigned short max;
-    short step;
-    short step2;
-    char pad12[2];
-} MenuValEnt;
+#include "godhand/menuCtl.h"
 
-typedef struct {
-    char pad0[0x27];
-    signed char row;
-    signed char col;
-    char sel;
-    char pad2A[2];
-    int flags;
-    char pad30[8];
-    int pad;
-    char pad3C[0x16C - 0x3C];
-    struct { short id; char pad[0x0E]; int handle; char pad2[0x0C]; } slot[1];
-} MenuValAct;
-
-extern MenuValEnt D_003F26E8[][6];
 extern int func_00374AE0(int id);
 
 __attribute__((section(".text.func_0037B808")))

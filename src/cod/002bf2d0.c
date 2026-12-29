@@ -1,8 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/gameWork.h"
+
 extern void func_002BF380(void);
 extern int D_00747A88;
-extern void Set_bg_mode(int, int, int, int);
 extern void ScenarioCursor_runStep(char *);
 extern void StepRec_runKindHandler(char *);
 extern void func_002BF540(char *);

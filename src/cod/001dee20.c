@@ -8,7 +8,6 @@ extern void cIDBase_trans(void *self);
 extern int CustomIDWork_SetNumber();
 extern int CustomIDWork_ResetColorAnim();
 extern int cCamManager_setSubScrCamera();
-extern int cCamManager_setPlCamera();
 extern int CustomIDWork_SetDisp();
 
 /* clone */
@@ -91,7 +90,7 @@ void func_001E32E8(int a0, float *a1, float *a2) {
 
 
 __attribute__((section(".text.func_001E3388")))
-void func_001E3388(void) {
+void func_001E3388(void *self) {
     cCamManager_setPlCamera(&D_00463050, 0);
 }
 

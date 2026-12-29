@@ -14,7 +14,6 @@ typedef struct HitKeyEnt {
 } HitKeyEnt;
 
 /* No header declares it; cCollisionScroll.h says it is the one cCollisionScroll. */
-extern cCollisionScroll D_005CAE50;
 extern HitKeyEnt *Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(void *db, int id);
 extern int func_00308D68(int self, int key);
 

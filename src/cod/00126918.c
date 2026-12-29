@@ -28,7 +28,6 @@ extern void BlendWork_copyShortTable(void *self, void *src, short num);
 extern void BlendWork_copyTable(void *self, void *src, short num);
 extern void func_001451A0(void *self, void *src, short num);
 extern void SetFlagAfterCopy_145160(void *self, void *src);
-extern void cSnd_BgmEventFade(void *snd, int reqNo, float time, float level, float weight);
 
 #define SE_STOP_FADE  5
 

@@ -117,7 +117,7 @@ typedef struct cCoreSaveData {
     unsigned short itemNum;             /* 0x288 */
     cCoreSaveItem item[CORESAVE_ITEM_NUM]; /* 0x28A */
     char unkA8A[0x102];
-    unsigned int unkB8C;                /* 0xB8C bit 0 set by the new-game reset */
+    int unkB8C;                         /* 0xB8C bit 0 set by the new-game reset */
     unsigned int eventFlags;            /* 0xB90 one bit per event */
     int casinoTicketNum;                /* 0xB94 */
     unsigned int fightingRingClear[4];  /* 0xB98 one bit per ring event */

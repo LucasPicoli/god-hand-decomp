@@ -2,6 +2,7 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/menuCtl.h"
 
 extern unsigned int strlen(const char *);
 extern const char D_0045C210[] __attribute__((aligned(8)));
@@ -12,7 +13,6 @@ extern void func_002E0DE8(int, int, int, const char *, ...);
 extern char D_0076E910[];
 extern char D_0076B340[];
 extern void func_00379838(char *);
-extern void func_00379910(char *);
 extern void func_00151990(char *w, unsigned int name, char *pa, char *pb, int type);
 extern void func_00151CC0(char *w, unsigned int name, char *pa, char *pb, int type);
 extern void func_00151688(char *w, unsigned int name, char *pa, char *pb, int type);
@@ -288,7 +288,7 @@ void func_003794D0(char *self)
     func_002E0DE8((short)x, 0x13, 8, D_0045B590, *(signed char *)(p + 0x2A));
     func_002E0DE8((short)x, 0x14, 8, D_0045B5A8, *(signed char *)(p + 0x2B));
     func_00379838(self);
-    func_00379910(self);
+    func_00379910((MenuActObj *)self);
 }
 
 typedef struct {

@@ -37,4 +37,7 @@ extern cCamManager D_00463050;         /* the game's camera manager */
 struct cCamera;
 extern struct cCamera *D_005CAFF0;     /* the current camera */
 
+/* Make the player camera current, unless mode is 1 or 0x10 already. */
+void cCamManager_setPlCamera(cCamManager *self, unsigned char a1);
+
 #endif

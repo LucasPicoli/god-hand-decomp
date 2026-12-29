@@ -159,6 +159,12 @@ typedef char cCollisionManager_releaseMode_check[
 
 extern cCollisionManager D_005E8040;
 
+/* func_002A67D0 calls both on D_005E8040 (0x2A6AB8-0x2A6AD0): hand every used record to the
+ * pool's handler, then free the array. Their units view it as a RecPool and an ArrayObj. */
+struct RecPool;
+void RecPool_dispatchUsed(struct RecPool *self);
+int arrayFree(void *self);
+
 /* Bit 0 set and bit 9 clear: the unit is taken and not given back. */
 static __inline__ int cCollisionUnit_isTaken(const cCollisionUnit *self)
 {

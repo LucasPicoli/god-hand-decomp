@@ -9,6 +9,7 @@ extern float cEvent_getCutFrame();
 extern void func_001C0450(cGameObj *self);
 extern int D_00423E48;
 #include "godhand/objField.h"
+#include "godhand/cDamageUnit.h"
 extern unsigned short D_00747A50;
 extern void ClearBytesAt74And79To7C_13C618(void *self);
 
@@ -52,7 +53,6 @@ typedef struct ArrayObj {
     ArrayType *type;    /* 0x18 */
 } ArrayObj;
 
-extern int arrayFree(ArrayObj *a);
 
 /* arrayAlloc: drop the old items, allocate room for n elements and run the type's initialiser over them. */
 __attribute__((section(".text.arrayAlloc")))

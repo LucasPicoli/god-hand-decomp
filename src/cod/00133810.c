@@ -8,8 +8,9 @@ extern int D_007859B8;
 extern void func_0031EEC8(void *a, void *b);
 
 __attribute__((section(".text.vsprintf")))
-void vsprintf(void *a0, void *a1, void *a2)
+int vsprintf(char *a0, const char *a1, char *a2)
 {
+    int ret;
     char buf[0x60];
     char *p;
     *(void **)(buf + 0x0) = a0;
@@ -18,9 +19,10 @@ void vsprintf(void *a0, void *a1, void *a2)
     *(void **)(buf + 0x10) = a0;
     *(int *)(buf + 0x14) = 0x7FFFFFFF;
     *(int *)(buf + 0x54) = D_003FA62C;
-    vfprintf(buf, a1, a2);
+    ret = vfprintf(buf, a1, a2);
     p = *(char **)buf;
     *p = 0;
+    return ret;
 }
 
 __attribute__((section(".text.func_003AE128")))

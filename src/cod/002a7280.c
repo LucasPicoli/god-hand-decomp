@@ -24,7 +24,7 @@ typedef struct {
 } ArrayType;
 
 __attribute__((section(".text.arrayFree")))
-int arrayFree(ArrayObj *a0) {
+int arrayFree(void *a0) {
     ArrayObj *s0;
     void *items;
     ArrayType *t;

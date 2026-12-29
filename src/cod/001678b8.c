@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cSaveManager.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmDoor.h"
@@ -9,7 +10,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/cGame.h"
 
-extern void *D_003C264C;
 extern void cSaveManager_stageClear(void *self);
 extern void func_002CABE0(void *bus);
 extern void cIDBase_trans(void *self);

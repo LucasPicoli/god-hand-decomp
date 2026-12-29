@@ -86,6 +86,11 @@ typedef char cEvent_chk_pos[CEVENT_OFFSET(pos) == 0x20 ? 1 : -1];
 typedef char cEvent_chk_angle[CEVENT_OFFSET(angle) == 0x30 ? 1 : -1];
 typedef char cEvent_chk_skipOk[CEVENT_OFFSET(skipOk) == 0x34 ? 1 : -1];
 
+/* Clear the four bytes at 0x04 and the words at 0x08, 0x14 and 0x18. */
+void func_00297660(cEvent *self);
+/* func_00297660 on self. */
+void func_00296350(cEvent *self);
+
 /* Retail's debug strings were stripped and every use resolves to address 0.
  * Each name below is a distinct symbol that the linker script places at 0
  * (config/SLUS_215.03.lcf), so the compiler loads each string address again
@@ -125,5 +130,7 @@ extern cEventWork cEvent_work;
 
 /* An empty stub in retail: it takes the event and a cut number and calls nothing real. */
 int func_00297BA8(void *ev, int cut);
+
+extern char D_00586AF0[];               /* the game's cEvent */
 
 #endif

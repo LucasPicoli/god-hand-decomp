@@ -3,8 +3,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cObjBase.h"
+#include "godhand/Slot1.h"
 
-extern void Slot2_setMarkLayers(void *a0, int a1, int a2);
 extern void Slot2_selectMark(void *a0, int a1, int a2, int a3);
 extern void UiPanel_setMessAndShow(void *a0, int a1, int a2);
 extern long D_00747640;
@@ -36,7 +36,7 @@ void func_001E2240(void *a0) {
     case 1:
         SetEffect(1, 2, 0, 0, -1, EFFECT_FOLLOW_OWNER);
         Slot2_selectMark(s1, *(unsigned short *)(s1 + 0x494), 1, 1);
-        Slot2_setMarkLayers(s1, 1, 1);
+        Slot2_setMarkLayers((struct Slot2Marks *)s1, 1, 1);  /* its unit's view of self */
         cSnd_BgmEventStart(&D_005FEE00, 0x32, 0, 0);
         *(int *)(s1 + 0xC) = *(int *)(s1 + 0xC) + 1;
         break;
@@ -67,7 +67,7 @@ void func_001E2240(void *a0) {
         Cockpit->item.ticketNumber =
             (short)cCoreSave_getCasinoTicketNum(&D_00569B70);
         Slot2_selectMark(s1, *(unsigned short *)(s1 + 0x494), 0, 0);
-        Slot2_setMarkLayers(s1, 0, 0);
+        Slot2_setMarkLayers((struct Slot2Marks *)s1, 0, 0);  /* its unit's view of self */
         break;
     case 3:
         if ((D_00747640 & 0xF00000000L) != 0) {

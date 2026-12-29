@@ -12,7 +12,6 @@
 
 extern int cSnd_SeIsLoadOk(void *snd, int handle);
 extern unsigned int D_00747A84;
-extern char D_00586AF0[];
 extern unsigned int cEvent_getCutNo();
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 

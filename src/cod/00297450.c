@@ -8,7 +8,6 @@ extern unsigned char D_0044A940[];
 extern unsigned char D_0044A958[];
 extern unsigned char D_005E8640[];
 extern void cRelSys_unlinkNoFree(void *a0, int a1);
-extern void func_00297660(void);
 extern void cEventConfig_setEventNo(void *a0, int a1);
 extern unsigned char D_00586B30[];
 
@@ -48,7 +47,7 @@ __attribute__((section(".text.cEvent_initEnv")))
 void cEvent_initEnv(cEvent *self, int no) {
     unsigned long t = self->flags;
     if (((t >> 1) & 1) == 0) {
-        func_00297660();
+        func_00297660(self);
         self->dataNo = no;
         cEventConfig_setEventNo(D_00586B30, no);
         self->flags = self->flags | CEVENT_F_INITED;

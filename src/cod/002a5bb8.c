@@ -8,8 +8,8 @@
 #include "godhand/cGame.h"
 #include "godhand/heapArena.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/cSaveManager.h"
 extern char D_004664A0[];
-extern void *D_003C264C;
 extern void *D_003C2380;
 extern void *D_003C23A4;
 extern char D_00586AF0[];

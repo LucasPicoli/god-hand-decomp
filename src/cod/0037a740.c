@@ -1,13 +1,5 @@
 /* sn-2.95.3-136: SdeTblTestParaChange, looks up the object's entry in one of three 0x14-byte tables by kind and runs its handler when any 0xF000 flag is set. */
 #include "godhand/menuCtl.h"
-typedef struct {
-    char unk0[7];
-    signed char kind;
-    char unk8[0x1D];
-    signed char idx;
-    char unk26[0x12];
-    unsigned int flags;
-} MenuActObj;
 
 extern void (*D_003F2628[])(MenuActObj *obj, MenuRowEnt *e);
 

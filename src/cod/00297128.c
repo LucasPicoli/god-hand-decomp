@@ -6,24 +6,23 @@
 #include "godhand/player.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/gameWork.h"
+#include "godhand/cNowLoading.h"
+#include "godhand/cWorldLight.h"
 
 extern int D_003C2F84;
-extern int D_003C2558;
 extern unsigned int D_00747A84[];
 extern unsigned int D_00747A80;
 extern int D_00586B30[];
 extern char D_00586AB0[];
-extern unsigned char D_00604700[];
 extern char D_00747470[];
 extern void cEvent_releaseWork(cEvent *);
 extern void cScenario_moveObjPos(int, char *, float, float, float, float);
 extern void func_0();
 extern void ClearDisplayText_2974F0(cEvent *);
-extern void func_00297660(cEvent *);
 extern void cEmSetParam_setEmAll(char *);
-extern void Set_bg_mode(int, int, int, int);
 extern void classFADE_start(char *, int, int, int, int, int, int);
-extern void cNowLoading_exitTask(int);
+extern void cNowLoading_exitTask();
 
 /* Start reading the cutscene's display text; mark the record once the data
  * pointer has been filled in. */
@@ -106,7 +105,7 @@ void cEvent_endPlay(cEvent *self) {
     bit0A = flagsA & 1;
     if (bit0A != 0) goto skip;
     cEmSetParam_setEmAll(D_00586AB0);
-    Set_bg_mode(1, D_00604700[0], D_00604700[1], D_00604700[2]);
+    Set_bg_mode(1, D_00604700.head.b[0], D_00604700.head.b[1], D_00604700.head.b[2]);
     D_00747A80 &= 0xFDFFFFFF;
     classFADE_start(D_00747470, 0, 8, 0, 0xFF000000, 0, 15);
     D_005CAE40 = 15;

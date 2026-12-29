@@ -32,7 +32,8 @@ typedef struct cMessDrawFont {
     float zoomX;                    /* 0x44 */
     float zoomY;                    /* 0x48 */
     int unk4C[2];                   /* 0x4C */
-    int unk54;                      /* 0x54 */
+    short unk54;                    /* 0x54 lh at 0x2B00B4, sh at 0x2AF70C */
+    char pad56[2];
     int unk58;                      /* 0x58 */
     int unk5C;                      /* 0x5C */
     float unk60;                    /* 0x60 */
@@ -56,5 +57,8 @@ typedef struct cMessDrawFrame {
     int colour;                     /* 0x4 packed RGBA */
     int unk8;                       /* 0x8 */
 } cMessDrawFrame;
+
+/* Draws the message command's quad when the halfword after it equals unk54 (002b00a0.c). */
+void func_002B00A0(cMessDrawFont *self, cMessDrawFrame *frame);
 
 #endif

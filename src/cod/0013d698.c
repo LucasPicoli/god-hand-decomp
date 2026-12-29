@@ -6,15 +6,13 @@
 #include "godhand/cEmSetParam.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cCockGameOver.h"
+#include "godhand/Slot1.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
 extern void LayerScreen_hideLayers(Slot2 *self, int a1);
 extern void Slot2_selectMark(Slot2 *self, int a1, int a2, int a3);
 extern void func_001E3E40(Slot2 *self, unsigned short a1, int a2, int a3);
-extern void Slot2_setMarkLayersAt464(Slot2 *self, int a1, int a2);
-extern void Slot2_setMarkLayersAt46C(Slot2 *self, int a1, int a2);
-extern void Slot2_setMarkLayers(Slot2 *self, int a1, int a2);
 extern float Curve_sample(cIDBaseObj *obj, int frame, int recNo, int a3);
 extern int func_002AC6E0(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEnt *ent);
 extern int func_002AC878(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEnt *ent);
@@ -149,9 +147,11 @@ void Slot2_introStage(Slot2 *self)
             done = 1;
         }
         if ((done & 0xFF) != 0) {
-            Slot2_setMarkLayersAt464(self, 0, 0);
-            Slot2_setMarkLayersAt46C(self, 0, 0);
-            Slot2_setMarkLayers(self, 0, 0);
+            /* its unit's view of self */
+            Slot2_setMarkLayersAt464((struct Slot2Marks *)self, 0, 0);
+            /* its unit's view of self */
+            Slot2_setMarkLayersAt46C((struct Slot2Marks *)self, 0, 0);
+            Slot2_setMarkLayers((struct Slot2Marks *)self, 0, 0);  /* its unit's view of self */
             Slot2_selectMark(self, SLOT2_FIELD(self, unsigned short, SLOT2_LAMP_SEL_OFFSET), 0, 0);
             func_001E3E40(self, SLOT2_FIELD(self, unsigned short, SLOT2_LAMP_SEL_OFFSET), 0, 0);
             self->phase = self->phase + 1;

@@ -178,4 +178,7 @@ extern int sceGsSyncPath(int mode, int timeout);   /* GS path sync */
 extern void FlushCache(int op);
 extern void iFlushCache(int op);
 
+/* Pick the background mode; mode 1 also takes a fill colour (0030e0.c). */
+void Set_bg_mode(int mode, unsigned char r, unsigned char g, unsigned char b);
+
 #endif

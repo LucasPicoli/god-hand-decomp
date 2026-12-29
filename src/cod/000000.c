@@ -95,7 +95,7 @@ __attribute__((section(".text.NoOp_1415E0")))
 void NoOp_1415E0(void) {}
 
 __attribute__((section(".text.NoOp_141620")))
-void NoOp_141620(void) {}
+void NoOp_141620(DispMgr *self) {}
 
 __attribute__((section(".text.NoOp_146F90")))
 void NoOp_146F90(void) {}

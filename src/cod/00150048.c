@@ -125,7 +125,7 @@ void cCollisionSolidManage_ReleaseUnit_289E10(void *a0) {
 }
 
 __attribute__((section(".text.func_00305B90")))
-void func_00305B90(void) {
+void func_00305B90(void *sys) {
     EmitterAllKill();
     EspAllKill();
 }
