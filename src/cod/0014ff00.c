@@ -10,9 +10,8 @@
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
 #include "godhand/Poker.h"
+#include "godhand/cEmManage.h"
 
-extern unsigned char D_005864F0[];
-extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern int D_005E8658;
 extern void func_002BECB0();
 extern int D_00747470;
@@ -74,7 +73,7 @@ long func_001B79E0(cOmBase *self)
     }
     if (cOmBase_canItemDrop(self) == 1) {
         id = self->actorId;
-        if (id < 0x3DA) {
+        if (id < ITEM_GOD_REEL) {
             return 1;
         }
         if (id >= 0x3DE) {
@@ -101,10 +100,10 @@ void func_001B7BB8(cOmBase *self)
     }
     self->flags0 |= COMBASE_F0_DROPPED;
     if (cOmBase_canItemDrop(self) == 1) {
-        if (self->dropItem != 0xFFFF) {
-            cEmManage_CreateItem(&D_005864F0, (int)self->pos, self->dropItem, 0);
+        if (self->dropItem != ITEM_RANDOM) {
+            cEmManage_CreateItem(&D_005864F0, self->pos, self->dropItem, 0);
         } else {
-            cEmManage_CreateItem(&D_005864F0, (int)self->pos, 0xFFFF, 0);
+            cEmManage_CreateItem(&D_005864F0, self->pos, ITEM_RANDOM, 0);
         }
     }
 }

@@ -69,6 +69,8 @@ int func_001B6FB8(cOmBase *self);
  * from the table at 0x429C60, then func_002A87E8 (not for actor 0x381) and
  * func_001B76D8. Does nothing when ClearField5B4IfFlagUnset_1B76B0 returns 0. */
 void cOmBase_tickModeTableSkip381(cOmBase *self);
+/* Nonzero when the object can be picked up (0014ff00.c). */
+long func_001B79E0(cOmBase *self);
 
 /* Child number idx of an object, or 0 when idx is out of range. Writes the
  * child count to *frame, a dead store that retail keeps at the bottom of the

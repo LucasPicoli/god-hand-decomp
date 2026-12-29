@@ -15,10 +15,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 
-extern int irand(void);
-/* Retail's CreateItem__9cEmManageRC4cVec6eObjIdUi; id is an eObjId, which has
- * no C type yet. */
-extern cGameObj *cEmManage_CreateItem(cEmManage *self, const cVec *pos, int id, unsigned int arg);
+extern unsigned int irand(void);
 extern void cOme9_setSwell(int a0);
 extern int cMessage_deleteMessNo(cMessage *self, unsigned short messNo);
 extern void func_002C9B78(int *p, int a, unsigned char b);
@@ -127,7 +124,7 @@ void func_001BEBA0(cOmea *self)
             self->base.phase = 10;
         } else if (self->prize < 0x940) {
             if (cCoreSave_ckGodReel(&D_00569B70, self->prize - 0x900) != 0) {
-                cEmManage_CreateItem(&D_005864F0, self->base.pos, 0x3D7, 0);
+                cEmManage_CreateItem(&D_005864F0, self->base.pos, ITEM_GOLD_1000, 0);
                 self->timer = 60;
                 self->base.phase = 10;
             } else {
@@ -135,7 +132,7 @@ void func_001BEBA0(cOmea *self)
             }
         } else if (self->prize < 0xB00) {
             if (cCoreSave_getSkill(&D_00569B70, self->prize - 0xA00) >= 0) {
-                cEmManage_CreateItem(&D_005864F0, self->base.pos, 0x3D7, 0);
+                cEmManage_CreateItem(&D_005864F0, self->base.pos, ITEM_GOLD_1000, 0);
                 self->timer = 60;
                 self->base.phase = 10;
             } else {

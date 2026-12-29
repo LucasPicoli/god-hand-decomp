@@ -197,6 +197,14 @@ static __inline__ long cGameObj_idInRange(const struct cGameObj *obj, int lo, in
     return in;
 }
 
+/* 1 when obj's actor id is 0x280 or above. A test through this helper gives a slti/xori pair. */
+static __inline__ int cGameObj_actorIdFrom280(const struct cGameObj *obj)
+{
+    int id = obj->actorId;
+
+    return id >= 0x280;
+}
+
 /* cOmBase_childAt for any game object: child number idx, or 0 when idx is out
  * of range. Writes the child count to *frame, a dead store that retail keeps
  * at the bottom of the stack frame. */

@@ -1,10 +1,9 @@
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern unsigned int irand(void);
-extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern unsigned short D_00747A50;
-extern unsigned char D_005864F0[];
 
 /* sn-2.95.3-136 candidate. */
 
@@ -67,5 +66,5 @@ void func_00273D30(cEm00 *self)
     default:
         break;
     }
-    cEmManage_CreateItem(&D_005864F0, *(int *)(s0 + 0xF0), *(int *)(s0 + 0x560), 1);
+    cEmManage_CreateItem(&D_005864F0, self->pos, self->dropItem, 1);
 }

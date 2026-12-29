@@ -34,7 +34,9 @@ typedef struct cEma5 {
     cGameObj base;                      /* 0x0000 */
     char unk5B0[0x616 - 0x5B0];
     unsigned char unk616;               /* 0x616 set to 1 by func_002897F0 */
-    char unk617[0x670 - 0x617];
+    char unk617[0x618 - 0x617];
+    float playerDist;                   /* 0x618 squared distance to the player, ground plane */
+    char unk61C[0x670 - 0x61C];
     cDamageTake *damageTake;            /* 0x670 from cDamageManage_CreateDamageTake */
     int hitSphere[4];                   /* 0x674 damage spheres on four joints */
     char unk684[0x690 - 0x684];
@@ -58,6 +60,7 @@ typedef struct cEma5 {
 
 #define EMA5_OFFSET(field) ((int)&((cEma5 *)0)->field)
 typedef char cEma5_chk_616[EMA5_OFFSET(unk616) == 0x616 ? 1 : -1];
+typedef char cEma5_chk_dist[EMA5_OFFSET(playerDist) == 0x618 ? 1 : -1];
 typedef char cEma5_chk_dmg[EMA5_OFFSET(damageTake) == 0x670 ? 1 : -1];
 typedef char cEma5_chk_sphere[EMA5_OFFSET(hitSphere) == 0x674 ? 1 : -1];
 typedef char cEma5_chk_shadow[EMA5_OFFSET(shadow) == 0x690 ? 1 : -1];
@@ -73,5 +76,10 @@ typedef char cEma5_chk_aim[EMA5_OFFSET(aim) == 0x15E0 ? 1 : -1];
 typedef char cEma5_chk_pitch[EMA5_OFFSET(pitchRate) == 0x15F0 ? 1 : -1];
 typedef char cEma5_chk_15f4[EMA5_OFFSET(unk15F4) == 0x15F4 ? 1 : -1];
 typedef char cEma5_chk_size[sizeof(cEma5) == 0x1600 ? 1 : -1];
+
+/* The hit reaction func_00289E38 runs each frame (0028a2e8.c), and the step it runs after building
+ * the parts and IK (assembly). */
+void func_0028A2E8(cEma5 *self);
+void func_0028AE18(cEma5 *self);
 
 #endif /* GODHAND_CEMA5_H */

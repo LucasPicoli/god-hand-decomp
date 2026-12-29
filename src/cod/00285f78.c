@@ -15,8 +15,7 @@ extern int IsEntryActive_1C2490(int a0);
 extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 extern void *Getplayer(void);
-extern int irand(void);
-extern int cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
+extern unsigned int irand(void);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 extern int D_007476B0;
 
@@ -182,7 +181,8 @@ void cEm00_stepPatrolAttackDrop(cEm00 *self)
         if (self->unk15C4 != 0) {
             return;
         }
-        item = cEmManage_CreateItem(&D_005864F0, (int)self->pos, self->dropItem, 0);
+        /* (int): unk15C4 is an int in cEm00.h */
+        item = (int)cEmManage_CreateItem(&D_005864F0, self->pos, self->dropItem, 0);
         self->unk15C4 = item;
         if (item != 0) {
             VU0_SQC2_VF0(fr, 0x0);

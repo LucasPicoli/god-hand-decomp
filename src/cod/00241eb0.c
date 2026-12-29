@@ -1,12 +1,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned char D_005864F0[];
 
 extern int moveMotion(void *a0);
 extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
@@ -14,7 +13,6 @@ extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 extern void func_0026E7A8(void *a0, int a1);
-extern int cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 extern void SetField_2F6_1C2308(void *a0);
 
@@ -30,7 +28,7 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
 {
     float va[4], vb[4], vc[4];
     char *s3 = (char *)self;
-    char *mgr = (char *)D_005864F0;
+    char *mgr = (char *)&D_005864F0;
     char *self = *(char **)(mgr + 0x588);
     char *cur = *(char **)(s3 + 0x70C);
     int gb;
@@ -130,8 +128,9 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             cObjBase_addNullSpeed(s3, 1.0f);
             if (*(unsigned short *)(s3 + 0x3AC) & 1) {
                 if (*(int *)(s3 + 0x70C) == 0) {
-                    int it =
-                        cEmManage_CreateItem((void *)D_005864F0, *(int *)(s3 + 0xF0), 0x3D1, 0);
+                    /* (cEm00 *): s3 is this function's cEm00; (int): unk70C is an int */
+                    int it = (int)cEmManage_CreateItem(&D_005864F0, ((cEm00 *)s3)->pos,
+                                                       ITEM_HP_50, 0);
                     *(int *)(s3 + 0x70C) = it;
                     if (it != 0) {
                         float *ap = va;

@@ -44,7 +44,18 @@ typedef struct pl00 {
     float unk60C;                       /* 0x60C at 10000 or more the run step sets unk1602 to 2 */
     char unk610[0x61F - 0x610];
     unsigned char unk61F;               /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
-    char unk620[0x630 - 0x620];
+    unsigned char unk620;               /* 0x620 1 while unk618 is past 100 (0x108D00) */
+    /* 0x621..0x628: frame counts func_00108AB0 counts down to 0 (0x108D20..0x108DBC); a pad
+     * button sets 0x621, 0x622, 0x625, 0x623 and 0x624 to 3 (0x108F24..0x108F88). */
+    signed char unk621;                 /* 0x621 */
+    signed char unk622;                 /* 0x622 */
+    signed char unk623;                 /* 0x623 */
+    signed char unk624;                 /* 0x624 */
+    signed char unk625;                 /* 0x625 */
+    signed char unk626;                 /* 0x626 */
+    signed char unk627;                 /* 0x627 */
+    signed char unk628;                 /* 0x628 */
+    char unk629[0x630 - 0x629];
     cVec unk630;                        /* 0x630 func_0012A578 scales the player's offset from this point */
     cGameObj *held;                     /* 0x640 the object the player holds, 0 while none */
     char unk644[4];

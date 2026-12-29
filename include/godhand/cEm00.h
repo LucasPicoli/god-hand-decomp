@@ -183,7 +183,10 @@ typedef struct cEm00Give {
 /* The method table at 0x214. Each method is a short delta, added to this
  * before the call, a short index and a pfn. */
 typedef struct cEm00Vt {
-    char unk00[0x60];
+    char unk00[0x58];
+    short unk5CDelta;                       /* 0x58 */
+    short pad5A;
+    void (*unk5C)(void *self);              /* 0x5C called each frame while mode is 4 */
     short suspendDelta;                     /* 0x60 */
     short pad62;
     void (*suspend)(void *self, int flag);  /* 0x64 */
@@ -251,7 +254,10 @@ typedef struct cEm00 {
     float playerDist;                       /* 0x618 squared distance to the player, ground plane */
     char unk61C[0x3];
     unsigned char unk61F;                   /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
-    char unk620[0xC];
+    unsigned char unk620;                   /* 0x620 cleared when func_00208BE0 skips the update */
+    char unk621[0x2];
+    unsigned char unk623;                   /* 0x623 nonzero keeps objFlags bit 2 set */
+    char unk624[0x8];
     unsigned short unk62C;                  /* 0x62C */
     char unk62E[0x12];
     unsigned short entryNo;                 /* 0x640 the room table's number for it */
@@ -385,7 +391,8 @@ typedef struct cEm00 {
     float unk1734;                          /* 0x1734 while positive, func_00262AA8 moves the enemy to phase 0x89 */
     char unk1738[0x8];
     float unk1740;                          /* 0x1740 */
-    char unk1744[0x8];
+    float unk1744;                          /* 0x1744 countdown by speedRate */
+    float unk1748;                          /* 0x1748 countdown by speedRate */
     float unk174C;                          /* 0x174C set by game level (1500 down to 600) when emFlags2 bit 0x04000000 clears */
     float unk1750;                          /* 0x1750 set to 450 when emFlags2 bit 0x04000000 is set */
     char unk1754[0x10];
@@ -393,7 +400,9 @@ typedef struct cEm00 {
     float unk1768;                          /* 0x1768 */
     char unk176C[0x4];
     float unk1770;                          /* 0x1770 set to 15.0 by two of enemy 0x25B's attacks (func_0021A538) */
-    char unk1774[0x2C];
+    struct cModelNode *hand[6];             /* 0x1774 hand meshes by pose: 0..2 and 3..5 */
+    struct cModelNode *tintMesh[3];         /* 0x178C meshes func_00268788 tints */
+    char unk1798[0x8];
     int unk17A0;                            /* 0x17A0 the object this enemy turns toward, cleared when its motion ends */
     char unk17A4[4];
     int unk17A8;                            /* 0x17A8 */
@@ -430,7 +439,9 @@ typedef struct cEm00 {
     unsigned char unk186A;                  /* 0x186A */
     unsigned char unk186B;                  /* 0x186B a scalar byte */
     char unk186C[0x4];
-    char unk1870[0xF4];
+    char unk1870[0x1950 - 0x1870];
+    cVec bustTip;                           /* 0x1950 the point 0.03 up the bust's z, last frame */
+    float bustSwing;                        /* 0x1960 the bust's swing rate, added to its rot.x */
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
      * kinds and cEm00_Release releases with ReleaseObj; 0 for other enemies. */
     struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */

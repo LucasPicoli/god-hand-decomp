@@ -9,7 +9,10 @@ extern void func_00188798(void *a0);
 extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern void func_00195620(void *a0);
 extern void KillEffect(int a0, int a1, int a2);
-extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
+struct cEmManage;
+/* As in cEmManage.h, which would clash with this file's cEmManage_GetSpeedRate. */
+extern struct cGameObj *cEmManage_CreateItem(struct cEmManage *self, const cVec *pos, int kind,
+                                             unsigned int mode);
 extern void ForwardVec3At30_147C60(void *a0, float *a1);
 extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
@@ -66,7 +69,9 @@ void cOmBreakable_stepBreak(void *a0)
         }
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, (cParts *)tt, 0, 0);
         KillEffect((int)s1, 1, 2);
-        cEmManage_CreateItem(D_005864F0, (int)buf, 0xFFFF, 0);
+        /* (struct cEmManage *): this file declares the manager as bytes; (cVec *): buf starts with
+         * the translation ForwardVec3At30_147C60 copied there */
+        cEmManage_CreateItem((struct cEmManage *)D_005864F0, (cVec *)buf, 0xFFFF, 0);
         func_00195620(s1);
         SetField5B0Bit2ClearBit8_1B7908(s1);
         *(short *)((char *)s1 + 0xAF0) = 0x96;
