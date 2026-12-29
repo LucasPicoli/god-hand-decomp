@@ -141,13 +141,13 @@ void ClearFields_A0_250_358_13F2F8(int *a0) {
 }
 
 __attribute__((section(".text.PostInc_D_00566E10_0015B0F0_15B0F0")))
-int PostInc_D_00566E10_0015B0F0_15B0F0(int a0) {
+void *PostInc_D_00566E10_0015B0F0_15B0F0(int a0) {
     char *cur = D_00566E10;
     char *newp = cur + a0;
     char *limit = D_00506E10 + (D_007476B0 & 1) * 0x60000;
     if (limit < newp) return 0;
     D_00566E10 = newp;
-    return (int)cur;
+    return cur;
 }
 
 __attribute__((section(".text.SetFlagOnChildren_167EE8")))

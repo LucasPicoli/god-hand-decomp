@@ -3,6 +3,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cObj.h"
+#include "godhand/cOl30.h"
+#include "godhand/cOl1c.h"
+#include "godhand/cOm57.h"
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
 
@@ -25,7 +28,7 @@ int func_00171A70(char *a0, char *a1)
 }
 
 __attribute__((section(".text.func_0017C408")))
-int func_0017C408(char *a0, char *a1)
+void func_0017C408(char *a0, char *a1)
 {
     char *a2 = a0 + 0x100;
     if (a2 != a1) {
@@ -33,11 +36,12 @@ int func_0017C408(char *a0, char *a1)
         *(float *)(a2 + 4) = *(float *)(a1 + 4);
         *(float *)(a2 + 8) = *(float *)(a1 + 8);
     }
-    return func_0017C028(a0, *(int *)(a0 + 0xF0), a2);
+    /* the casts: a0 is the object as bytes, 0xF0 holds its position pointer, a2 is a vector */
+    func_0017C028((cOl1c *)a0, *(cVec **)(a0 + 0xF0), (cVec *)a2);
 }
 
 __attribute__((section(".text.func_001832A8")))
-int func_001832A8(char *a0, char *a1)
+void func_001832A8(char *a0, char *a1)
 {
     char *a2 = a0 + 0x100;
     if (a2 != a1) {
@@ -45,7 +49,8 @@ int func_001832A8(char *a0, char *a1)
         *(float *)(a2 + 4) = *(float *)(a1 + 4);
         *(float *)(a2 + 8) = *(float *)(a1 + 8);
     }
-    return cOl30_SetInitialPosition(a0, *(int *)(a0 + 0xF0), a2);
+    /* (const cVec *): 0xF0 holds the object's position pointer and 0x100 is a vector. */
+    cOl30_SetInitialPosition(a0, *(const cVec **)(a0 + 0xF0), (const cVec *)a2);
 }
 
 __attribute__((section(".text.func_001A4CF8")))
@@ -58,7 +63,7 @@ void func_001A4CF8(char *a0) {
 }
 
 __attribute__((section(".text.func_001A95F0")))
-int func_001A95F0(char *a0, char *a1)
+void func_001A95F0(char *a0, char *a1)
 {
     char *a2 = a0 + 0x100;
     if (a2 != a1) {
@@ -66,7 +71,8 @@ int func_001A95F0(char *a0, char *a1)
         *(float *)(a2 + 4) = *(float *)(a1 + 4);
         *(float *)(a2 + 8) = *(float *)(a1 + 8);
     }
-    return func_001A9210(a0, *(int *)(a0 + 0xF0), a2);
+    /* the casts: a0 is the object as bytes, 0xF0 holds its position pointer, a2 is a vector */
+    func_001A9210((cOm57 *)a0, *(cVec **)(a0 + 0xF0), (cVec *)a2);
 }
 
 /* Plays sound 0xA4 unless its 150-frame wait runs, then starts the wait. */

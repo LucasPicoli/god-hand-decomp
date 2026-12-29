@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cDoor.h"
+#include "godhand/espSpawn.h"
 
 extern void cDoor_setDoorJump(cDoor *self);
 extern char D_00586AF0[];

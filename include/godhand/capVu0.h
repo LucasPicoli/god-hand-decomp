@@ -14,6 +14,8 @@ float capVu0MagnitudeXZ(const float *a0, const float *a1);
  * retail's capVu0MagnitudeSqXZ__FPCfT0. */
 float capVu0MagnitudeSqXZ(const float *a0, const float *a1);
 
+/* Length of v (x, y and z). */
+float capVu0Length(const float *v);
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);
 

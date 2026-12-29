@@ -1,4 +1,5 @@
 #include "godhand/cModel.h"
+#include "godhand/cModelSetup.h"
 
 /* sn-2.95.3-136 matched TU. */
 

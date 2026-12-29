@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/stageSet.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"

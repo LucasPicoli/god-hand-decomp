@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
+#include "godhand/espSpawn.h"
 
 extern char D_0071B940[];
 extern unsigned int D_00741960[];

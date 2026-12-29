@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cNode.h"
+#include "godhand/cModel.h"
 #include "godhand/adxPly.h"
 #include "godhand/newlibStdlib.h"
 
@@ -93,8 +94,8 @@ int func_00150100(int a0) {
 }
 
 __attribute__((section(".text.cBoundingBox__dtor")))
-void cBoundingBox__dtor(int a0, int a1) {
-    if (a1 & 1) {
+void cBoundingBox__dtor(cBox *box, int mode) {
+    if (mode & 1) {
         __builtin_delete();
     }
 }

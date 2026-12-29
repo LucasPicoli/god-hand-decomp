@@ -3,12 +3,6 @@
 #include "godhand/gsPacket.h"
 
 /* GS register numbers used here beyond gsPacket.h. */
-#define GS_UV         0x03
-#define GS_TEX0_2     0x07
-#define GS_CLAMP_2    0x09
-#define GS_TEX1_2     0x15
-#define GS_ALPHA_2    0x43
-#define GS_TEST_2     0x48
 #define GS_ZBUF_2     0x4F
 
 /* The filter's work buffer, in 64-word blocks; FRAME takes it in 2048-word pages. */

@@ -3,12 +3,12 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 #include "godhand/cNode.h"
+#include "godhand/cModelMesh.h"
 
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 
 extern void func_002D9F68(void *, int, ...);
 extern void ForwardToAllNodes_14D700(void *self, long mask, int flag);
-extern void cObj_setMeshValue(void *a0, long a1);
 
 extern float func_0031D108(void *p);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);

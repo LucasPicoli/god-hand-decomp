@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOl30.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cModelSetup.h"
 #include "godhand/globals.h"
+#include "godhand/springMesh.h"
 
 /* sn-2.95.3-136 candidate. */
 
-extern void cModel_calcNullPart(void *p);
-extern void cParts_calcLocal(int obj);
-extern void func_001501D0(int obj, int a);
-extern int func_002AD2B8(void *g, int a, void *b, int c, void *d, int e, float f);
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -26,7 +26,7 @@ static __inline__ void CopyVec3(float *d, float *s)
 }
 
 __attribute__((section(".text.cOl30_SetInitialPosition")))
-int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
+void cOl30_SetInitialPosition(char *p, const cVec *a1, const cVec *a2)
 {
     unsigned char frame[0x10];
     float v[4];
@@ -37,9 +37,12 @@ int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
     int off;
     unsigned char ok;
 
-    CopyVec3(*(float **)(p + 0xF0), a1);
-    CopyVec3((float *)(p + 0x100), a2);
-    cModel_calcNullPart(p);
+    /* (float *): CopyVec3 takes its source as four floats, without const. */
+    CopyVec3(*(float **)(p + 0xF0), (float *)a1);
+    /* (float *): the same for a2. */
+    CopyVec3((float *)(p + 0x100), (float *)a2);
+    /* (cModel *): p has no record here */
+    cModel_calcNullPart((cModel *)p);
     j = 0;
     do {
         k = 0;
@@ -49,8 +52,9 @@ int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
             i = D_00422A10[k] + j;
             ok = ((*(int *)frame = b = *(unsigned char *)(p + 0x2B4)), (i >= 0 && i < b));
             if (ok) obj = *(int *)(*(int *)(p + 0x278) + i * 4); else obj = 0;
-            cParts_calcLocal(obj);
-            func_001501D0(obj, *(int *)(p + 0x250));
+            /* (cParts *): obj is a child's address as an int */
+            cParts_calcLocal((cParts *)obj);
+            func_001501D0((cParts *)obj, *(int *)(p + 0x250));
             SetVec4(v, *(float *)(obj + 0xB0), *(float *)(obj + 0xB4), *(float *)(obj + 0xB8));
             off = (*(int *)(p + 0xB10) * j + j + k) * 0x50;
             CopyVec3((float *)(*(char **)(g + 0x10) + off), v);
@@ -69,5 +73,6 @@ int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
         }
         o = on;
     } while (o < 2);
-    return func_002AD2B8(g, 0xE, D_00422A20, 0xE, D_00422A58, 7, 5.0f);
+    /* (SpringMesh *): g has no record here. */
+    func_002AD2B8((SpringMesh *)g, 0xE, D_00422A20, 0xE, D_00422A58, 7, 5.0f);
 }

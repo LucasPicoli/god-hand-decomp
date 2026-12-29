@@ -3,13 +3,13 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cModel.h"
+#include "godhand/cModelMesh.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/globals.h"
+#include "godhand/cModelFn.h"
 
 extern int cModel_setMeshDisplay(void *model, char *name, int on);
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern int cModel_getMeshNum(cModel *self);
-extern void func_00155D60(cModelNode *node, int value, int slot);
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
 
@@ -156,7 +156,7 @@ void CostumeObj_applyTailPartMeshes(CostumeObj *self, int unused, int costume)
 
 /* Set value in both slots of every mesh node, by index. */
 __attribute__((section(".text.objScroll_Set_test")))
-void objScroll_Set_test(cModel *self, int value) {
+void objScroll_Set_test(cModel *self, long value) {
     int num = cModel_getMeshNum(self);
     int i = 0;
     if (num > 0) {

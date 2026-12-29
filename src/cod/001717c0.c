@@ -1,13 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cModelFn.h"
+#include "godhand/cModelSetup.h"
 #include "godhand/globals.h"
+#include "godhand/springMesh.h"
 
 /* sn-2.95.3-136 candidate. */
 
-extern void cModel_calcNullPart(void *o);
-extern void cParts_calcLocal(void *o);
-extern void func_001501D0(void *o, int a1);
-extern void func_002AD2B8(void *a0, int a1, void *a2, int a3, void *t0, int t1,
-                          float f12);
 
 __attribute__((section(".text.func_001717C0")))
 void func_001717C0(char *self, float *p1, float *p2)
@@ -46,7 +44,8 @@ void func_001717C0(char *self, float *p1, float *p2)
             e[2] = p2[2];
         }
     }
-    cModel_calcNullPart(self);
+    /* (cModel *): self has no record here */
+    cModel_calcNullPart((cModel *)self);
     tbl = D_004209E8;
     q = (float *)(frame + 0x10);
     for (j = 0; j < 7; j++) {
@@ -64,8 +63,9 @@ void func_001717C0(char *self, float *p1, float *p2)
             } else {
                 ent = 0;
             }
-            cParts_calcLocal(ent);
-            func_001501D0(ent, *(int *)(self + 0x250));
+            /* (cParts *): a child starts with cParts' fields */
+            cParts_calcLocal((cParts *)ent);
+            func_001501D0((cParts *)ent, *(int *)(self + 0x250));
             fx = *(float *)(ent + 0xB0);
             fy = *(float *)(ent + 0xB4);
             fz = *(float *)(ent + 0xB8);
@@ -95,5 +95,6 @@ void func_001717C0(char *self, float *p1, float *p2)
             goto lp;
         }
     }
-    func_002AD2B8(self + 0x1AE0, 0xD4, D_004209F8, 0x23, D_00420A88, 0x6A, 5.0f);
+    /* (SpringMesh *): self has no record here. */
+    func_002AD2B8((SpringMesh *)(self + 0x1AE0), 0xD4, D_004209F8, 0x23, D_00420A88, 0x6A, 5.0f);
 }

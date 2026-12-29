@@ -84,4 +84,7 @@ typedef struct cPlCamPmf {
     } u;
 } cPlCamPmf;
 
+/* Start the zoom-out mode from src (0010c930.c). */
+void cPlCamera_SetNormalZoomOutMode(struct cPlCamera *self, cPlCamPose *src, int snap);
+
 #endif

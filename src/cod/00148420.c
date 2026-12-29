@@ -2,6 +2,7 @@
 
 #include "godhand/seqTrack.h"
 #include "godhand/cModel.h"
+#include "godhand/cModelSetup.h"
 #include "godhand/heapArena.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"

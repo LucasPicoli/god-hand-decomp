@@ -594,8 +594,6 @@ extern int D_00420850;
 extern int D_00420908;
 extern int D_004209D0;
 extern unsigned char D_004209E8[];
-extern char D_004209F8[];
-extern char D_00420A88[];
 extern int D_00420D50;
 extern int D_00420E18;
 extern char D_00420E90[];
@@ -639,8 +637,6 @@ extern int D_00422820;
 extern int D_00422910;
 extern int D_004229F8;
 extern unsigned char D_00422A10[];
-extern char D_00422A20[];
-extern char D_00422A58[];
 extern int D_00422A80;
 extern int D_00422B30;
 extern int D_00422C00;
@@ -1055,6 +1051,9 @@ extern char D_0044B4B8[];
 extern char D_0044B4D8[];
 extern char D_0044B4E0[];
 extern char D_0044B4E8[];
+extern char D_0044B4F0[];               /* "LH_00" */
+extern char D_0044B4F8[];               /* "LH_01" */
+extern char D_0044B500[];               /* "LH_02" */
 extern int D_0044B598;
 extern int D_0044B8B0;
 extern int D_0044BA68;

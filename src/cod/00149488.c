@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOl30.h"
 #include "godhand/gameWork.h"
 
 extern float cEmManage_GetSpeedRate(void *manager);
 extern unsigned short GetField_BEE_2B1290(void);
 extern void func_002AFED0(void *self, int a, int b, int c, float x, float y);
-extern int cOl30_SetInitialPosition(void *self, void *dst, void *pos);
 
 typedef struct InitRec {
     int state;                          /* 0x00 */
@@ -98,7 +98,9 @@ void cOl30_setPosAndPlace(cOl30Obj *self, Vec3 *src)
         dst->y = pos->y;
         dst->z = pos->z;
     }
-    cOl30_SetInitialPosition(self, self->target, &self->initPos);
+    /* (char *): the object as bytes; (const cVec *): Vec3 here is a cVec without w. */
+    cOl30_SetInitialPosition((char *)self, (const cVec *)self->target,
+                             (const cVec *)&self->initPos);
 }
 
 #define POOLENT_SIZE  0x480     /* sizeof one pool entry */

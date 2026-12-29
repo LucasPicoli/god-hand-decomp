@@ -6,6 +6,7 @@
 #include "godhand/vu0.h"
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
+#include "godhand/espSpawn.h"
 
 typedef struct espEmitVt {
     char unk00[0x18];
@@ -32,7 +33,6 @@ typedef struct espEmitVt {
 
 extern void func_00302918(int *a0);
 extern void MtxCopy(void *dst, void *src);
-extern void MtxInitTransVec(float *a0, float *a1);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
@@ -42,7 +42,6 @@ extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern int func_002B5E58(void *self);
 extern void func_002B5CF0(void *a0, void *a1);
 extern int func_002B5E50(void *a0);
-extern void func_003005D8(char *p);
 extern int func_003035D0(espEmitter *self);
 
 static __inline__ int espEmitter_recFlag(espEmitter *self, unsigned int bit)

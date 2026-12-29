@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/cWorldLight.h"
 
-extern cWorldLight D_00604700;
 
 /* Moves the world light a step `t` (0..1) of the way to preset `slot`: the
  * three light vectors and the sky colour. self is not read; the fade works

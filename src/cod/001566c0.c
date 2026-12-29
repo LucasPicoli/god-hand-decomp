@@ -1,7 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float capVu0Length(void *a0);
-extern float capVu0LengthSq(void *a0);
 extern float Tramp_001F7DF8_00101E28(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -14,6 +12,7 @@ extern float Tramp_001F7DF8_00101E28(void *a0);
 
 #include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.LengthPositionToGivenLine")))
 float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
@@ -34,7 +33,8 @@ float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
     VU0_SQC2(4, buf, 0x10);
     VU0_LQC2(4, buf + 0x10, 0x0);
     VU0_SQC2(4, buf, 0x0);
-    d1 = capVu0Length(buf);
+    /* (const float *): buf is a byte frame; the vector is at its start (here and below) */
+    d1 = capVu0Length((const float *)buf);
 
     VU0_SQC2_VF0(buf, 0x10);
     VU0_LQC2(4, a2, 0x0);
@@ -43,7 +43,8 @@ float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
     VU0_SQC2(4, buf, 0x10);
     VU0_LQC2(4, buf + 0x10, 0x0);
     VU0_SQC2(4, buf, 0x0);
-    d2 = capVu0Length(buf);
+    /* (const float *): the same frame */
+    d2 = capVu0Length((const float *)buf);
 
     p3 = buf + 0x10;
     if (d1 < d2) {

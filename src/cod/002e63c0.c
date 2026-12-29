@@ -2,6 +2,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
 #include "godhand/globals.h"
+#include "godhand/cObjGround.h"
 
 extern int func_00306C78(void **table, unsigned int index, void *out1, void *out2);
 extern void func_002D9F68(void *self, const char *fmt, ...);

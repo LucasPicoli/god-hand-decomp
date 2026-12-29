@@ -10,7 +10,7 @@ void ResetBlendFields_13C930(char *a0) {
 }
 
 __attribute__((section(".text.MtxInitTransVec")))
-void MtxInitTransVec(float *a0, float *a1) {
+void MtxInitTransVec(float *a0, const float *a1) {
     a0[1] = 0.0f;
     a0[0] = 1.0f;
     a0[2] = 0.0f;

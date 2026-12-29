@@ -10,11 +10,10 @@
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/stageSet.h"
 
 extern char D_0041EA90[];
-extern void cModel_removeMesh(cModel *self);
-extern void func_00149E60(cModel *self);
-extern void cBoundingBox__dtor(cBox *box, int flags);
 extern void func_00150048(cModel *self, int flags);
 extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
 extern void SetFlagBit_1BD698(cOmSized *self);

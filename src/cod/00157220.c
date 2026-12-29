@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float capVu0Length(void *a0);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -9,6 +8,7 @@ extern float capVu0Length(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/capVu0.h"
 
 __attribute__((section(".text.GetDistCalcPointSegment")))
 float GetDistCalcPointSegment(void *a0, void *a1, void *a2, float *out) {
@@ -86,5 +86,6 @@ float GetDistCalcPointSegment(void *a0, void *a1, void *a2, float *out) {
             out[2] = z;
         }
     }
-    return capVu0Length(buf + 0x20);
+    /* (const float *): buf is a byte frame; the vector is at 0x20 */
+    return capVu0Length((const float *)(buf + 0x20));
 }

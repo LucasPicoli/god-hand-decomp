@@ -1,10 +1,11 @@
 #include "godhand/cModel.h"
+#include "godhand/cModelMesh.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/cModelFn.h"
 
 extern unsigned char D_004292F0[];
 
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void func_00155D98(cModelNode *node, int a1, int a2);
 /* Call func_00155D98 on every mesh node of the model. */
 __attribute__((section(".text.ForwardToAllNodes_14D700")))
@@ -17,7 +18,6 @@ void ForwardToAllNodes_14D700(cModel *self, int a1, int a2) {
     }
 }
 
-extern void func_00155D60(cModelNode *node, int a1, int a2);
 /* Call func_00155D60 on every mesh node of the model. */
 __attribute__((section(".text.ForwardNodeUpdate_14D768")))
 void ForwardNodeUpdate_14D768(cModel *self, int a1, int a2) {

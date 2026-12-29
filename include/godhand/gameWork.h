@@ -142,6 +142,9 @@ typedef struct GameSys {
     unsigned char unk25;        /* 0x25 */
     char unk26[0x4C - 0x26];
     int unk4C;                  /* 0x4C bit 0x04000000 pauses pad vibration */
+    char unk50[8];
+    int unk58;                  /* 0x58 D_00747A84; bit 0x20000000 keeps models from fading out
+                                 * (0x14A750) */
 } GameSys;
 
 extern GameSys D_00747A2C;

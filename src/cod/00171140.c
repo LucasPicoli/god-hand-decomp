@@ -2,8 +2,7 @@
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
 #include "godhand/cOmBase.h"
-
-extern int cOl30_SetInitialPosition(char *a0, int a1, char *a2);
+#include "godhand/cOl30.h"
 
 __attribute__((section(".text.func_00171140")))
 int func_00171140(char *p)
@@ -38,7 +37,8 @@ int func_00182958(char *p)
     unsigned char ok;
 
     func_001B6FB8((cOmBase *)p);
-    cOl30_SetInitialPosition(p, *(int *)(p + 0xF0), p + 0x100);
+    /* (const cVec *): 0xF0 holds the object's position pointer and 0x100 is a vector. */
+    cOl30_SetInitialPosition(p, *(const cVec **)(p + 0xF0), (const cVec *)(p + 0x100));
     lo = 0;
     j = 0;
     do {

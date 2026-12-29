@@ -204,6 +204,8 @@ typedef char cWorldLight_lightDir_check[WORLDLIGHT_OFFSET(lightDir) == 0x161A0 ?
 #define WORLDLIGHT_RAW(self, T, field) \
     (*(T *)((char *)(self) + WORLDLIGHT_OFFSET(field)))
 
+extern cWorldLight D_00604700;          /* the world light */
+
 void cWorldLight_savePreset(cWorldLight *self, cWorldLightPreset *dst, cWorldLight *src);
 /* The current slot's fog entry for self->areaId (see 002d8eb0.c); 0 when
  * there is none. */

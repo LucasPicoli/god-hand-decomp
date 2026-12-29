@@ -6,8 +6,8 @@
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
 #include "godhand/heapArena.h"
+#include "godhand/cModelSetup.h"
 
-extern void func_001501D0(cParts *part, int objFlags);
 extern unsigned int D_00747A34;
 
 /* Aim one IK link: put the part on the model's matrix, pull its position onto `target`, then rebuild its local matrix from the parent's inverse. */

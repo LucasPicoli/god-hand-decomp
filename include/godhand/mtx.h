@@ -17,6 +17,11 @@ void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order);
 /* Set mtx's translation, row 3, to pos's x, y and z (0x147C44, 0x147C4C, 0x147C58); its w stays. */
 void CopyVec3ToField30_147C40(float *mtx, const cVec *pos);
 
+/* mtx = the translation by trans's x, y and z, no rotation. */
+void MtxInitTransVec(float *mtx, const float *trans);
+/* dst = src * the rotation by rot in axis order order (MtxInitRotVec). */
+void MtxMulRotVec(float *dst, const float *src, const cVec *rot, int order);
+
 /* dst = the inverse of src. */
 void MtxInverse(float *dst, float *src);
 

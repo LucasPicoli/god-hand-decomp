@@ -12,7 +12,6 @@
 
 extern void cIDBase_resetAnim(cIDBaseObj *self);
 extern void cCamManager_setSubScrCamera(char *a0, unsigned char a1);
-extern cWorldLight D_00604700;
 
 /* Opens the skill shop's main screen: loads its id resource the first time,
  * resets the three displays and their entries, takes the sub screen camera
