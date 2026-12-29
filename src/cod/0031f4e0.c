@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfsvr.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/adxm.h"
 #include "godhand/adxbObj.h"
@@ -9,7 +10,6 @@ extern void func_0032AF88(void);
 extern void func_0033F590(void);
 extern long long Forward334310_334B20(void);
 extern void SfdLib_init(void);
-extern void *GetD003EC7E0_3452B0();
 extern void MwsfdSvr_leaveServer(void);
 extern void ADXT_Destroy(void);
 extern void sfadxt_WaitStart(int a, int b);
@@ -75,8 +75,8 @@ int func_00345828(void) {
 
 __attribute__((section(".text.MWSFSVR_GetDecSvrFromIprm")))
 int MWSFSVR_GetDecSvrFromIprm(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
-    return *(int *)((char *)p + 0x10);
+    /* cast: the word at 0x10 is time.decSvr, an enum */
+    return (int)GetD003EC7E0_3452B0()->time.decSvr;
 }
 
 __attribute__((section(".text.func_00349308")))
@@ -86,9 +86,8 @@ int func_00349308(void) {
 }
 
 __attribute__((section(".text.MWSFD_GetProhibitServer")))
-int MWSFD_GetProhibitServer(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
-    return *(int *)((char *)p + 0x188C);
+int MWSFD_GetProhibitServer(void) {
+    return GetD003EC7E0_3452B0()->flg;
 }
 
 __attribute__((section(".text.func_0034B270")))
@@ -202,8 +201,7 @@ void mwsfrsc_InitVal(void) {
 
 __attribute__((section(".text.MWSFD_SetProhibitServer")))
 void MWSFD_SetProhibitServer(int a0) {
-    char *p = GetD003EC7E0_3452B0();
-    *(int *)(p + 0x188C) = a0;
+    GetD003EC7E0_3452B0()->flg = a0;
 }
 
 __attribute__((section(".text.sfadxt_IsPrepEnd")))

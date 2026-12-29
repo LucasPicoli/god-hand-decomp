@@ -193,8 +193,6 @@ void sfxcnv_MakeColAdjTbl(SfxCtx *a)
     if (fn) fn(arg);
 }
 
-INCLUDE_ASM("permanent", sfxcnv_IsNeedUpdateTbl);
-
 __attribute__((section(".text.SFXCNV_MakeCcirFromY")))
 void SFXCNV_MakeCcirFromY(unsigned char *t)
 {

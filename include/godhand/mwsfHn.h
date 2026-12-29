@@ -61,7 +61,7 @@ typedef struct SudStmTbl {
     SudStmEnt ent[8];           /* 0xC0 */
 } SudStmTbl;
 
-extern int GetField0OrZero_346828(MwsfHn *mw);
+extern int GetField0OrZero_346828(void *hn);
 extern void MWSFSVM_Error(const char *fmt, ...);
 extern int MWSFLIB_SetErrCode(int err);
 extern int Forward345250_344F18(MwsfHn *mw);

@@ -2,11 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/mwsfd.h"
 #include "godhand/criStm.h"
-
-/* SfdInitPrm.decSvr; MoviePool_init and mwsflib_InitLibWork's default pass 0. */
-typedef enum SfdDecSvr {
-    SFD_DEC_SVR_IDLE = 0
-} SfdDecSvr;
+#include "godhand/mwsfsvr.h"
 
 /* Sofdec init parameters: copied whole into a local before use. Names are ours. */
 typedef struct SfdInitPrm {
@@ -35,7 +31,6 @@ extern void SJUNI_Init(void);
 extern int func_00349A30(void);
 /* Declared in mwsfHn.h, which conflicts with mwsfd.h over MWSFSVM_Error. */
 extern int MWSFLIB_SetErrCode(int err);
-extern void mwsflib_InitLibWork(SfdInitPrm *prm);
 extern int mwPlySfdInit(int v);
 extern void mwsflib_SetDefCond(SfdInitPrm *prm);
 extern void LSC_Init(void);
@@ -82,7 +77,8 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
             MWSFLIB_SetErrCode(-0x65);
             MWSFSVM_Error(D_00457B48);
         }
-        mwsflib_InitLibWork(&loc);
+        /* cast: the parameters begin with the frame timing */
+        mwsflib_InitLibWork((MwsfsvrTiming *)&loc);
         D_003EE09C = 0;
         if (mwPlySfdInit((int)(loc.vhz * 1000.0f + 0.5f)) != 0) {
             MWSFSVM_Error(D_00457B70);

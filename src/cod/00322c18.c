@@ -36,7 +36,7 @@ void LSC_Destroy(void *a0) {
 __attribute__((section(".text.mwPlyReleaseSeamless")))
 int mwPlyReleaseSeamless(int a0) {
     if (GetField0OrZero_346828(a0) == 1) {
-        return func_00347E58(a0, 0);
+        return mwPlyLinkStm(a0, 0);
     }
     return MWSFSVM_Error(D_00459008, 0);
 }

@@ -22,13 +22,9 @@ typedef struct {
     int height;
 } PicReq;
 
-typedef struct {
-    int ptr[3];
-    int pitch[3];
-} YccPlane;
+#include "godhand/mwPly.h"
 
-extern void mwPlyCalcYccPlane(int buf, int width, int height, YccPlane *out);
-extern void func_00346FB0(PicPlane *pl, int ptr, int pitch, int lines);
+extern void func_00346FB0(PicPlane *pl, void *ptr, int pitch, int lines);
 
 __attribute__((section(".text.mwsfsfx_SetYcc420plnInfToSfx")))
 void mwsfsfx_SetYcc420plnInfToSfx(PicFrm *frm, PicReq *req)
@@ -42,7 +38,7 @@ void mwsfsfx_SetYcc420plnInfToSfx(PicFrm *frm, PicReq *req)
     req->width = w;
     req->height = h;
     if (fmt != 3) {
-        func_00346FB0(&req->plane[0], frm->buf, w, h);
+        func_00346FB0(&req->plane[0], (void *)frm->buf, w, h);  /* cast: buf is an int here */
         return;
     }
     mwPlyCalcYccPlane(frm->buf, w, h, &ycc);

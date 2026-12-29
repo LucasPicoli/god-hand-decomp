@@ -14,8 +14,6 @@ extern void func_0035EF78(SfxStm *stm, SfxInf *inf, int c);
 extern int CFT_Ycc420mbToArgb8888mb(int a0, int a1, int *a2);
 extern void func_00366840(int a0, int a1, int a2);
 extern void CFT_Argb8888mbToA256V(int *p);
-extern void CFT_MakeArgb8888Alp3211Tbl(int a0, int a1, int a2, int a3);
-extern void CFT_MakeArgb8888Alp3110Tbl(int a0, int a1, int a2, int a3);
 extern void CFT_MakeArgb8888ColAdjTbl(void *dst);
 
 __attribute__((section(".text.func_0035F698")))

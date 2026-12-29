@@ -1,10 +1,12 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/eh.h"
+#include "godhand/mwsfsvr.h"
 #include "godhand/criStm.h"
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
 
+extern int D_003EC7DC;
 extern int D_007588C0[2];
 extern int D_003DECFC;
 extern int D_003DED00;
@@ -13,7 +15,6 @@ extern void (*D_003E9D24)(int);
 extern void (*D_003E9D2C)(int);
 extern void (*D_003EC454)(int, int);
 extern int D_003EC458;
-extern char *GetD003EC7E0_3452B0(void);
 extern void (*D_003DA4C4)(int, int);
 extern int D_003DA4C8;
 extern int D_003DA4CC;
@@ -148,27 +149,27 @@ void MWSFTAG_ResetAinfSj(char *a0)
 __attribute__((section(".text.mwsfsvr_ExecCbFnDecSvrTop")))
 void mwsfsvr_ExecCbFnDecSvrTop(void)
 {
-    char *s = GetD003EC7E0_3452B0();
-    void (*fp)(int) = *(void (**)(int))(s + 0x40);
-    int arg = *(int *)(s + 0x44);
+    MwsfsvrWork *w = GetD003EC7E0_3452B0();
+    void (*fp)(int) = w->decTopFn;
+    int arg = w->decTopArg;
     if (fp) fp(arg);
 }
 
 __attribute__((section(".text.mwsfsvr_ExecCbFnDecSvrEnd")))
 void mwsfsvr_ExecCbFnDecSvrEnd(void)
 {
-    char *s = GetD003EC7E0_3452B0();
-    void (*fp)(int) = *(void (**)(int))(s + 0x48);
-    int arg = *(int *)(s + 0x4C);
+    MwsfsvrWork *w = GetD003EC7E0_3452B0();
+    void (*fp)(int) = w->decEndFn;
+    int arg = w->decEndArg;
     if (fp) fp(arg);
 }
 
 __attribute__((section(".text.mwsfsvr_ExecCbFnRestDecSvr")))
 void mwsfsvr_ExecCbFnRestDecSvr(void)
 {
-    char *s = GetD003EC7E0_3452B0();
-    void (*fp)(int) = *(void (**)(int))(s + 0x50);
-    int arg = *(int *)(s + 0x54);
+    MwsfsvrWork *w = GetD003EC7E0_3452B0();
+    void (*fp)(int) = w->restFn;
+    int arg = w->restArg;
     if (fp) fp(arg);
 }
 
@@ -516,7 +517,8 @@ int sfmpv_ErrFn(int a0, int a1)
         if (a1 < -1) return;
         if (a1 == 0) return;
     }
-    return SFLIB_SetErr(a0, a1);
+    /* cast: a0 is the handle, registered and passed as an int */
+    return SFLIB_SetErr((void *)a0, a1);
 }
 
 __attribute__((section(".text.adxstm_Start2")))
@@ -527,4 +529,46 @@ int adxstm_Start2(int a0, int a1)
     *(int *)(a0 + 0x5C) = a1;
     Obj3290_Tramp_0033E690_9040();
     return 1;
+}
+
+/* One pass of the server hook. Returns 0 at once when the server is off (D_003EC7DC is not 1) or
+ * the flag at 0x58 can't be taken. Else, between the two server callbacks, it gives each of the 8
+ * handles to Forward349590_349578 unless the server is prohibited, and clears the flag.
+ * The result is 1 when the server is not prohibited and SFD_IsSvrWait is not 1, else 0; when it is
+ * 0 the rest callback runs too, unless MWSFD_GetReqSvrBdrLib is 1.
+ * mwsfsvr_ExecCbFnRestDecSvr has to be defined above: with only a prototype, 1 word differs
+ * (of 62). */
+__attribute__((section(".text.func_00349480")))
+int func_00349480(void)
+{
+    MwsfsvrWork *w;
+    int i;
+    int busy;
+
+    if (D_003EC7DC != 1)
+        return 0;
+    w = GetD003EC7E0_3452B0();
+    if (Forward33BF18_348BC8(&w->svrFlg) != 1)
+        return 0;
+    mwsfsvr_ExecCbFnDecSvrTop();
+    if (MWSFD_GetProhibitServer() != 1) {
+        MwsfdHn *p;
+
+        /* p is never 0, but retail tests it (0x3494E8). */
+        for (i = 0; i < MWSFSVR_HN_NUM; i++) {
+            p = &w->hn[i];
+            if (p != 0)
+                Forward349590_349578(p);
+        }
+    }
+    MWSFSVR_SetMwsfdSvrFlg(0);
+    /* if/else: as one && expression, 61 instructions for 62 */
+    if (MWSFD_GetProhibitServer() == 1)
+        busy = 0;
+    else
+        busy = SFD_IsSvrWait() != 1;
+    mwsfsvr_ExecCbFnDecSvrEnd();
+    if (busy != 1 && MWSFD_GetReqSvrBdrLib() != 1)
+        mwsfsvr_ExecCbFnRestDecSvr();
+    return busy;
 }

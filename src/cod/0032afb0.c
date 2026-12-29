@@ -2,9 +2,8 @@
 
 #include "godhand/mwPlyOpen.h"
 #include "godhand/globals.h"
+#include "godhand/mwsfsvr.h"
 
-extern char *GetD003EC7E0_3452B0(void);
-extern int Forward33BF18_348BC8(void *p);
 extern void func_00357240(void);
 extern char *D_00766D38;
 extern int mpvlib_ChkFatal(void);
@@ -47,7 +46,7 @@ void MwsfdSvr_leaveServer(void)
     D_003EE09C++;
     mode = D_003EC7DC;
     if (mode == 1) {
-        work = (int *)(GetD003EC7E0_3452B0() + 0x5C);
+        work = &GetD003EC7E0_3452B0()->unk5C;
         r = Forward33BF18_348BC8(work);
         if (r == mode) {
             if (D_003EC7DC == r)

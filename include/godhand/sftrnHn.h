@@ -1,47 +1,54 @@
 /* include/godhand/sftrnHn.h - the 0x1C0-byte Sofdec transport handle (CRI libsfd, src/cod/0035c0.c).
  *
- * The 64-bit fields are timing values in microseconds and stream positions;
- * the matched initialiser stores them with sd, so they are long long here.
- * Field names are ours, taken from that initialiser; offsets are exact. A
- * field nobody has named yet stays as unkNNN padding.
+ * The 64-bit fields are time stamps, durations and their units (sd, so long here).
+ * Field names are ours, from SFTST_Create and SFTST_Calc; offsets are exact. A
+ * field nobody has named yet stays as unkNNN.
  */
 #ifndef GODHAND_SFTRNHN_H
 #define GODHAND_SFTRNHN_H
+
+#include "godhand/sftimTrk.h"
 
 #define SFTRN_HN_SIZE   0x1C0
 #define SFTRN_USEC_SEC  1000000     /* one second in microseconds */
 
 typedef struct SftrnHn {
     int used;                           /* 0x000 */
-    int unk04;                          /* 0x004 */
-    int unk08;                          /* 0x008 */
+    int unk04;                          /* 0x004 1 stops the output */
+    int unk08;                          /* 0x008 set while the output is running */
     int one0C;                          /* 0x00C */
     int cnt10;                          /* 0x010 */
-    char unk14[0xF4];
-    long long pos108;                   /* 0x108 */
-    long long unk110;                   /* 0x110 */
-    long long unk118;                   /* 0x118 */
-    long long unk120;                   /* 0x120 */
-    long long unk128;                   /* 0x128 */
-    long long unk130;                   /* 0x130 */
-    long long id138;                    /* 0x138 */
-    long long usecA;                    /* 0x140 */
-    long long usec148;                  /* 0x148 */
-    long long usecB;                    /* 0x150 */
-    long long unk158;                   /* 0x158 */
-    long long usecC;                    /* 0x160 */
-    long long unk168;                   /* 0x168 */
-    long long usec170;                  /* 0x170 */
-    long long unk178;                   /* 0x178 */
-    long long unk180;                   /* 0x180 */
-    long long unk188;                   /* 0x188 */
-    int unk190[10];                     /* 0x190 */
+    int histPos;                        /* 0x014 */
+    int hist[60];                       /* 0x018 */
+    SftimStamp in;                      /* 0x108 last stream stamp (sd 0x35C948, 0x35C950) */
+    SftimStamp ref;                     /* 0x118 last clock stamp (sd 0x35C958, 0x35C960) */
+    SftimStamp out;                     /* 0x128 last output stamp (sd 0x35C968, 0x35C970) */
+    long id138;                         /* 0x138 */
+    long usecA;                         /* 0x140 */
+    long usec148;                       /* 0x148 */
+    long usecB;                         /* 0x150 */
+    long unk158;                        /* 0x158 */
+    long usecC;                         /* 0x160 */
+    long unk168;                        /* 0x168 */
+    long usec170;                       /* 0x170 */
+    long unk178;                        /* 0x178 clock time of the anchor, -1 before one */
+    long unk180;                        /* 0x180 output time of the anchor */
+    long unk188;                        /* 0x188 latest stream time */
+    int unk190[10];                     /* 0x190 counters, max and min errors */
     int unk1B8;                         /* 0x1B8 */
     char unk1BC[4];
 } SftrnHn;                              /* 0x1C0 */
+typedef char SftrnHn_size_check[sizeof(SftrnHn) == SFTRN_HN_SIZE ? 1 : -1];
 
-extern void func_003A52F0(void *dst, int val, int n);
-extern void sftst_ResetHist(char *hn);
+extern void *func_003A52F0(void *dst, int val, int n);
+extern void sftst_ResetHist(SftrnHn *hn);
 extern void sftst_DebInit(void);
+/* Push the difference diff and return the moving average. */
+extern int sftst_UpdateMovAve(SftrnHn *hn, int diff);
+/* Take adj off the history. */
+extern void sftst_ModifyHist(SftrnHn *hn, int adj);
+extern void sftst_DebWrite(SftrnHn *hn);
+/* Turn the stream stamp in and the clock stamp ref into the output stamp out. */
+extern void SFTST_Calc(SftrnHn *hn, SftimStamp *in, SftimStamp *ref, SftimStamp *out);
 
 #endif
