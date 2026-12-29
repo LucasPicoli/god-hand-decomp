@@ -219,12 +219,17 @@ Some units transcribe library code that retail links in. Those units are not
 the project's own work. Each one keeps its upstream copyright notice at the top
 of the file, and that notice sets its terms, not the MIT License.
 
-- newlib libc, from the stdio and stdlib directories: University of
-  California notices (1990).
+- newlib libc, from the stdio, stdlib and string directories: University of
+  California notices (1988, 1990).
 - newlib's `mprec.c`: David M. Gay's notice (AT&T, 1991).
 - fdlibm in newlib's libm: Sun Microsystems notice (1993).
 - libio from gcc 2.95: GNU General Public License with the libio linking
   exception, plus the University of California notice for `iovfscanf.c`.
+- libgcc from EGCS and gcc 2.95 (`libgcc2.c`, `frame.c`, `tinfo2.cc`):
+  GNU General Public License with the linking exception.
+- libstdc++ `string` and SGI STL from EGCS, in `include/godhand/stlString.h`:
+  GNU General Public License with the linking exception, and the Hewlett-Packard
+  (1994) and Silicon Graphics (1996-1998) notices.
 
 By contributing, you agree that your contributions are licensed under the same
 MIT License.

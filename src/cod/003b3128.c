@@ -3,6 +3,7 @@
 /* libkernl sifrpc.c */
 #include "godhand/gp.h"
 #include "godhand/globals.h"
+#include "godhand/eeKernel.h"
 
 typedef unsigned int u_int;
 
@@ -32,15 +33,6 @@ typedef struct _sif_client_data {
     void          *epara;    /* 0x20 */
     int            server;   /* 0x24 */
 } sceSifClientData;
-
-struct SemaParam {
-    int            count;        /* 0x00 */
-    int            max_count;    /* 0x04 */
-    int            init_count;   /* 0x08 */
-    int            wait_threads; /* 0x0C */
-    u_int          attr;         /* 0x10 */
-    u_int          option;       /* 0x14 */
-};
 
 extern unsigned char D_0077FF40;
 
@@ -98,9 +90,9 @@ int sceSifCallRpc(sceSifClientData *cd, u_int fno, u_int mode, void *send, int s
         func_003B2B70(p);
         return -2;
     } else {
-        sp.init_count = 0;
+        sp.initCount = 0;
         sp.option = (u_int)&D_00460070;
-        sp.max_count = 1;
+        sp.maxCount = 1;
         cd->sema = CreateSema(&sp);
         if (cd->sema < 0) {
             func_003B2B70(p);

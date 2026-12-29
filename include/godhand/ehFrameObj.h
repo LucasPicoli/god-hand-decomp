@@ -44,7 +44,19 @@ typedef struct frame_state_internal {
     struct frame_state_internal *saved_state;  /* 0x2F0 */
 } FrameStateInternal;
 
-/* The FDE that covers pc, or 0 (frame.c find_fde; assembly). */
+/* frame_state.saved values (frame.h). */
+#define REG_SAVED_OFFSET 1              /* at cfa + reg_or_offset */
+#define REG_SAVED_REG    2              /* in register reg_or_offset */
+
+/* gthr-single.h: with no threads the mutex calls do nothing. */
+typedef int __gthread_mutex_t;
+static __inline__ int __gthread_mutex_lock(__gthread_mutex_t *mutex) { return 0; }
+static __inline__ int __gthread_mutex_unlock(__gthread_mutex_t *mutex) { return 0; }
+/* static in frame.c. Declared only: the empty calls take its address and nothing reads it, and a
+ * definition would add data that retail has no known address for. */
+extern __gthread_mutex_t object_mutex;
+
+/* The FDE that covers pc, or 0 (frame.c find_fde). */
 DwarfFde *find_fde(void *pc);
 /* Read f's CIE into c; returns its first call-frame instruction, or 0 for an
  * unknown augmentation (frame.c extract_cie_info). */
@@ -67,5 +79,22 @@ struct object {
 };
 
 extern struct object *D_00755C18;       /* registered objects (frame.c `objects`) */
+
+/* Count ob's FDEs, sort them into ob->fde_array and set its pc range (frame.c frame_init). */
+void frame_init(struct object *ob);
+/* The caller's frame state for pc, written to caller_udata; 0 when no FDE covers pc
+ * (libgcc2.c next_stack_level). */
+FrameState *next_stack_level(void *pc, FrameState *udata, FrameState *caller_udata);
+/* Where register `reg` of the frame udata is saved; aborts when it isn't (libgcc2.c). */
+long *get_reg_addr(unsigned int reg, FrameState *udata, FrameState *sub_udata);
+/* The value of register `reg` as saved in udata (libgcc2.c get_reg). */
+static __inline__ void *get_reg(unsigned int reg, FrameState *udata, FrameState *sub_udata)
+{
+    /* the slot is 64 bits, the address its low word */
+    return (void *)(int)*get_reg_addr(reg, udata, sub_udata);
+}
+/* Copy register `reg` from frame udata's save slot to target_udata's (libgcc2.c copy_reg);
+ * returns what the copy returns. */
+void *copy_reg(unsigned int reg, FrameState *udata, FrameState *target_udata);
 
 #endif

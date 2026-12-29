@@ -1,47 +1,36 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceDir.h"
+#include "godhand/sceFs.h"
+#include "godhand/eeKernel.h"
 
 /* ee-2.9-991111 */
-
-typedef struct { int f0; int f4; int f8; int fC; } Iob;
-typedef struct { int sema; void *dst; int size; int fd; void *buf; } Pkt;
-
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-extern Iob *get_iob(int fd);
 
 extern int SignalSema_3B3EF8(void);
 extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
 
-extern Pkt D_0077FFC0;
+extern sceFsDirPkt D_0077FFC0;
 
 __attribute__((section(".text.func_003B5520")))
-int func_003B5520(int fd, void *buf)
+int func_003B5520(int fd, sce_dirent *buf)
 {
     struct SemaParam sp;
     int result;
-    Iob *p;
+    sceFsIob *p;
     int sid;
     int r;
     int flag;
-    Pkt *q = &D_0077FFC0;
+    sceFsDirPkt *q = &D_0077FFC0;
 
     p = get_iob(fd);
     _sceFsWaitS(11);
-    if (!D_003FAEDC || !p || !p->f4) {
+    if (!D_003FAEDC || !p || !p->flags) {
         SignalSema_3B3EF8();
         return -9;
     }
-    q->fd = p->f0;
+    q->fd = p->fd;
     q->buf = buf;
     sp.maxCount = 1;
     sp.initCount = 0;

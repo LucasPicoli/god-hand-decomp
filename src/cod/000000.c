@@ -590,9 +590,10 @@ int Obj0000_Get_D_003FA62C_3A4FB8(void) {
     return (int)D_003FA62C;
 }
 
+struct _reent;
 __attribute__((section(".text.Obj0000_Get_D_0045FB80_3AD118")))
-unsigned char *Obj0000_Get_D_0045FB80_3AD118(void) {
-    return D_0045FB80;
+struct lconv *Obj0000_Get_D_0045FB80_3AD118(struct _reent *data) {
+    return &D_0045FB80;
 }
 
 __attribute__((section(".text.Obj0000_Get_D_003C80A4_NE_0_325620")))

@@ -6,6 +6,7 @@
 #include "godhand/newlibMalloc.h"
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */
@@ -23,7 +24,6 @@ extern void func_0038D140(struct _IO_FILE *fp);     /* _IO_unsave_markers */
 
 #define EOF (-1)
 extern int _IO_sputbackc(struct _IO_FILE *fp, int c);
-extern void *func_003A4FC8(const void *s, int c, _IO_size_t n);      /* memchr */
 
 /* libio iogetline.c :: _IO_getline_info */
 __attribute__((section(".text._IO_getline_info")))

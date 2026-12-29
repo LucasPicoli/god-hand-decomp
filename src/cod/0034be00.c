@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/newlibStdlib.h"
 
 extern int MPSLIB_CheckHn(int, void *, int);
 extern int MPSLIB_SetErr(int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
 extern int Thunk_func_0033B658(void *);
 extern int Thunk_func_0033B670(void *);
 extern void sftrn_InitTrData(void*, int);

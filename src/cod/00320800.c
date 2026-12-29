@@ -2,19 +2,6 @@
  * table for a handler covering pc. */
 #include "godhand/eh.h"
 
-typedef struct exception_table {
-    void *start_region;
-    void *end_region;
-    void *exception_handler;
-    void *match_info;
-} exception_table;
-
-typedef struct exception_descriptor {
-    void *runtime_space;
-    void *lang_info;
-    exception_table table[1];
-} exception_descriptor;
-
 __attribute__((section(".text.find_exception_handler")))
 void *find_exception_handler(void *pc, exception_descriptor *table, __eh_info *eh_info,
                              int rethrow, int *cleanup)

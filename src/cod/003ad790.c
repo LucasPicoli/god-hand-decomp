@@ -13,19 +13,21 @@
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMath.h"
+#include "godhand/fdlibm.h"
 
 /* newlib e_log.c -- __ieee754_log (0x003AD790). */
 
-typedef union { double value; unsigned int i[2]; } U;
-
 #define EXTRACT_WORDS(ix0, ix1, d)                                      \
-    do { U ew_u; ew_u.value = (d); (ix0) = ew_u.i[1]; (ix1) = ew_u.i[0]; } while (0)
+    do { ieee_double_shape_type ew_u; ew_u.value = (d);                 \
+         (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 
 #define GET_HIGH_WORD(ihi, dv)                                          \
-    do { U gh_u; gh_u.value = (dv); (ihi) = gh_u.i[1]; } while (0)
+    do { ieee_double_shape_type gh_u; gh_u.value = (dv); (ihi) = gh_u.parts.msw; } while (0)
 
 #define SET_HIGH_WORD(d, v)                                             \
-    do { U sh_u; sh_u.value = (d); sh_u.i[1] = (v); (d) = sh_u.value; } while (0)
+    do { ieee_double_shape_type sh_u; sh_u.value = (d);                 \
+         sh_u.parts.msw = (v); (d) = sh_u.value; } while (0)
 
 #define ln2_hi  6.93147180369123816490e-01      /* 3fe62e42 fee00000 */
 #define ln2_lo  1.90821492927058770002e-10      /* 3dea39ef 35793c76 */
@@ -107,11 +109,6 @@ extern double dpmul(double a, double b);	/* dpmul */
 extern double dpadd(double a, double b);	/* dpadd */
 extern double litodp(int i);			/* litodp */
 extern double sn_log(double x);			/* __ieee754_log */
-
-typedef union {
-	double	value;
-	long	bits;
-} ieee_double_shape_type;
 
 #define GET_HIGH_WORD(i,d)					\
   do {								\

@@ -1,73 +1,20 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/globals.h"
-#include "godhand/newlibMalloc.h"
-
-extern unsigned int strlen(const char *);
-
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-} String;
-
-extern char *func_003BB058(void *);                                            /* void *::clone */
-extern void *func_003BB178(void *, unsigned int, unsigned int, const char *, unsigned int); /* replace */
-extern unsigned int func_003BBEC0(void *, char, unsigned int);                          /* rfind(c,pos) */
-
-
-
+/* 0x3863B8, 360 bytes, file browser: go to the parent folder: cut the path at its last '/' and
+ * again after the one before. */
+#include "godhand/fileBrowser.h"
+#include "godhand/StdStringInl.h"
 
 __attribute__((section(".text.func_003863B8")))
-void func_003863B8(String *self)
+void func_003863B8(FileBrowser *self)
 {
-    String *dst = self + 1;
-    const char *lit;
-    size_t pos;
-    size_t n;
+    unsigned int pos = func_003BBEC0(&self->path, '/', 0xFFFFFFFFU);
 
-    pos = func_003BBEC0(self, 0x2F, 0xFFFFFFFFU);
     if (pos != 0xFFFFFFFFU) {
-        if (self != dst) {
-            char *odat = dst->dat;
-            Rep *orep = (Rep *)(odat - 16);
-            char *sdat;
-            Rep *srep;
-            if (--orep->ref == 0) {
-                size_t dn = orep->res + 16;
-                if (dn > 128) {
-                    free(orep);
-                } else {
-                    size_t di;
-                    void **dfl;
-                    di = (dn + 7) / 8;
-                    di = di - 1;
-                    dfl = D_003C4030 + di;
-                    *(char **)(odat - 16) = (char *)*dfl;
-                    *dfl = orep;
-                }
-            }
-            sdat = self->dat;
-            srep = (Rep *)(sdat - 16);
-            if (srep->selfish) {
-                sdat = func_003BB058(srep);
-            } else {
-                srep->ref = srep->ref + 1;
-            }
-            dst->dat = sdat;
-        }
-        lit = D_0045D010;
-        n = strlen(lit);
-        func_003BB178(self, pos, 0xFFFFFFFFU, lit, n);
-        pos = func_003BBEC0(self, 0x2F, 0xFFFFFFFFU);
-        if (pos != 0xFFFFFFFFU) {
-            pos = pos + 1;
-            n = strlen(lit);
-            func_003BB178(self, pos, 0xFFFFFFFFU, lit, n);
-        }
+        StdString_assign(&self->prevPath, &self->path);
+        func_003BB178(&self->path, pos, 0xFFFFFFFFU, D_0045D010, strlen(D_0045D010));
+        pos = func_003BBEC0(&self->path, '/', 0xFFFFFFFFU);
+        if (pos != 0xFFFFFFFFU)
+            func_003BB178(&self->path, pos + 1, 0xFFFFFFFFU, D_0045D010,
+                          strlen(D_0045D010));
     }
 }

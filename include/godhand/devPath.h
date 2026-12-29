@@ -8,7 +8,7 @@
 #define DEVPATH_MAX   0x129     /* copy limit, without the NUL (0x330968, 0x330A0C) */
 #define DEVPATH_SEP   ':'
 
-extern unsigned int strlen(const char *s);
+#include "godhand/newlibStdlib.h"
 extern void toUpperStr(unsigned char *str);
 /* Split path at its first ':' into dev, in capitals, and fname. */
 extern void getDevName(char *dev, char *fname, const char *path);

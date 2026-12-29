@@ -1,254 +1,104 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/globals.h"
-#include "godhand/newlibMalloc.h"
+/* 0x37F4F8, file browser: read the picked .acx into memory and play its first entry. */
+#include "godhand/menuCtl.h"
+#include "godhand/heapArena.h"
+#include "godhand/sceFs.h"
 
-extern unsigned int strlen(const char *);
+extern const char D_0045C208[];                 /* "" */
+#define STDSTRING_EMPTY D_0045C208
+#include "godhand/StdStringInl.h"
+#include "godhand/iopModStop.h"
+
 extern void func_00385A20(void *);
-extern void ADXT_SetOutVol(void *, short);
-extern void func_0032A6D0(void *, int, short);
-extern void func_0032BDC0(void *, void *, int);
-
-/* sn-2.95.3-136 matched TU, c_flags_add: -f=-fno-gcse. */
-
-
-
-extern const char D_0045C208[];               /* "" */
-
-
-
-
-
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-    unsigned char flag;
-} String;
-
-extern char *func_003BB058(void *);                                                         /* Rep::clone */
-extern void *func_003BB178(void *, unsigned int, unsigned int, const char *, unsigned int); /* replace */
-
-
-
-
-
-
-
-
-
-
-
-
-
-#define RELEASE(DAT)                                     \
-    {                                                    \
-        char *odat = (DAT);                              \
-        Rep *orep = (Rep *)(odat - 16);                  \
-        if (--orep->ref == 0) {                          \
-            size_t dn = orep->res + 16;                  \
-            if (dn > 128) {                              \
-                free(orep);   \
-            } else {                                     \
-                size_t di;                               \
-                void **dfl;                              \
-                di = (dn + 7) / 8;                       \
-                di = di - 1;                             \
-                dfl = D_003C4030 + di;                   \
-                *(char **)(odat - 16) = (char *)*dfl;    \
-                *dfl = orep;                             \
-            }                                            \
-        }                                                \
-    }
+extern void ADXT_SetOutVol(int, int);
+extern void func_0032A6D0(int, int, int);        /* ADXT_SetOutPan */
+extern void func_0032BDC0(int, void *, int);
+extern unsigned short D_003F2060[];              /* output volume by index, 127 the loudest */
 
 __attribute__((section(".text.func_0037F4F8")))
-void func_0037F4F8(char *self)
+void func_0037F4F8(MenuCtl *self)
 {
-    String A;
-    String T;
-    String *el;
-    String *dst;
-    String *ths;
-    Rep *r;
-    char *dat;
-    char *s3;
-    char *s4;
+    FileEntry *picked;
+    FileEntry entry;
+    /* a FileEntry for its string: C keeps a one-word StdString in a register, and retail's is
+     * on the stack */
+    FileEntry dir;
+    char *path;
+    /* the assignment's two pointers: retail keeps the target in $s0 and the reference it
+     * returns in $s2 (0x37F59C, 0x37F5A0), and reads the length through self */
+    StdString *dst;
+    StdString *name;
+    const char *text;
+    size_t len;
+    MenuList *list;
+    MenuInfo *info;
     int fd;
-    int sz;
-    void *buf;
-    int rc;
-    unsigned short hw;
+    int size;
+    int r;
 
-    el = (String *)(*(char **)(*(char **)(self + 0x10) + 0x14)
-                    + *(int *)(self + 0xC) * 8);
-    dat = el->dat;
-    r = (Rep *)(dat - 16);
-    if (r->selfish) {
-        dat = func_003BB058(r);
-    } else {
-        r->ref = r->ref + 1;
+    picked = &self->browser->entries.start[self->pick];
+    entry.name.dat = StdStringRep_grab(STDSTRING_REP(&picked->name));
+    entry.isDir = picked->isDir;
+    list = &self->list;
+    info = &list->info;
+    path = StdStringRep_grab(STDSTRING_REP(&self->browser->path));
+    dst = &self->acxName;
+    dir.name.dat = path;
+    name = dst;
+    if (&dir.name != name) {
+        StdStringRep_release(STDSTRING_REP(&self->acxName));
+        dst->dat = StdStringRep_grab(STDSTRING_REP(&dir.name));
     }
-    A.dat = dat;
-    s3 = self + 0x470;
-    A.flag = el->flag;
-
-    dat = ((String *)*(char **)(self + 0x10))->dat;
-    r = (Rep *)(dat - 16);
-    s4 = self + 0x4BC;
-    if (r->selfish) {
-        dat = func_003BB058(r);
-    } else {
-        r->ref = r->ref + 1;
-    }
-    dst = (String *)(self + 0x44);
-    T.dat = dat;
-    ths = dst;
-
-    if (&T != ths) {
-        char *odat = *(char **)(self + 0x44);
-        Rep *orep = (Rep *)(odat - 16);
-        char *sdat;
-        Rep *srep;
-        if (--orep->ref == 0) {
-            size_t dn = orep->res + 16;
-            if (dn > 128) {
-                free(orep);
-            } else {
-                size_t di;
-                void **dfl;
-                di = (dn + 7) / 8;
-                di = di - 1;
-                dfl = D_003C4030 + di;
-                *(char **)(odat - 16) = (char *)*dfl;
-                *dfl = orep;
-            }
-        }
-        sdat = T.dat;
-        srep = (Rep *)(sdat - 16);
-        if (srep->selfish) {
-            sdat = func_003BB058(srep);
-        } else {
-            srep->ref = srep->ref + 1;
-        }
-        dst->dat = sdat;
-    }
-    RELEASE(T.dat);
-
-    {
-        char *ed = A.dat;
-        const char *cs;
-        size_t n;
-        if (((Rep *)(ed - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            ed[((Rep *)(ed - 16))->len] = 0;
-            cs = A.dat;
-        }
-        n = strlen(cs);
-        func_003BB178(ths, ((Rep *)(*(char **)(self + 0x44) - 16))->len, 0, cs, n);
-    }
+    StdStringRep_release(STDSTRING_REP(&dir.name));
+    text = StdString_cStr(&entry.name);
+    len = strlen(text);
+    func_003BB178(name, STDSTRING_REP(&self->acxName)->len, 0, text, len);
     func_00385A20(self);
 
-    {
-        Rep *nr = (Rep *)D_003BB168;
-        const char *lit = D_0045C250;
-        char *d;
-        size_t n;
-        if (nr->selfish) {
-            d = func_003BB058(nr);
-        } else {
-            nr->ref = nr->ref + 1;
-            d = (char *)(nr + 1);
-        }
-        T.dat = d;
-        n = strlen(lit);
-        func_003BB178(&T, 0, 0xFFFFFFFFU, lit, n);
-    }
-
-    {
-        char *ed = *(char **)(self + 0x44);
-        const char *cs;
-        size_t n;
-        if (((Rep *)(ed - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            ed[((Rep *)(ed - 16))->len] = 0;
-            cs = *(char **)(self + 0x44);
-        }
-        n = strlen(cs);
-        func_003BB178(&T, ((Rep *)(T.dat - 16))->len, 0, cs, n);
-    }
-
-    {
-        char *ed = T.dat;
-        const char *cs;
-        if (((Rep *)(ed - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            ed[((Rep *)(ed - 16))->len] = 0;
-            cs = T.dat;
-        }
-        fd = sceOpen(cs, 1);
-    }
+    StdString_initText(&dir.name, D_0045C250);
+    StdString_append(&dir.name, StdString_cStr(&self->acxName));
+    fd = sceOpen(StdString_cStr(&dir.name), 1);
     if (fd < 0) {
-        const char *fmt = D_0045C258;
-        char *ed = T.dat;
-        const char *cs;
-        if (((Rep *)(ed - 16))->len == 0) {
-            cs = D_0045C208;
-        } else {
-            ed[((Rep *)(ed - 16))->len] = 0;
-            cs = T.dat;
-        }
-        func_003A6A20(fmt, cs);
-        *(char *)(s3 + 1) = 3;
-        *(char *)(self + 2) = 11;
-        RELEASE(T.dat);
-        RELEASE(A.dat);
+        func_003A6A20(D_0045C258, StdString_cStr(&dir.name));
+        list->result = 3;
+        self->state = 11;
+        StdStringRep_release(STDSTRING_REP(&dir.name));
+        StdStringRep_release(STDSTRING_REP(&entry.name));
         return;
     }
-
-    sz = sceLseek(fd, 0, 2);
+    size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    buf = func_0031C890(sz);
-    *(void **)(s3 + 0x84) = buf;
-    if (buf == 0) {
+    list->dir = func_0031C890(size);
+    if (list->dir == 0) {
         sceClose(fd);
         func_003A6A20(D_0045C220);
-        *(char *)(s3 + 1) = 1;
-        *(char *)(self + 2) = 11;
-        RELEASE(T.dat);
-        RELEASE(A.dat);
+        list->result = 1;
+        self->state = 11;
+        StdStringRep_release(STDSTRING_REP(&dir.name));
+        StdStringRep_release(STDSTRING_REP(&entry.name));
         return;
     }
-
-    sceRead(fd, buf, sz);
+    sceRead(fd, list->dir, size);
     sceClose(fd);
-    rc = func_00380AE8(self, s4, s3);
-    if (rc != 0) {
-        *(char *)(s3 + 1) = rc;
-        *(char *)(self + 2) = 11;
-        RELEASE(T.dat);
-        RELEASE(A.dat);
+    r = func_00380AE8(self, info, list);
+    if (r != 0) {
+        list->result = r;
+        self->state = 11;
+        StdStringRep_release(STDSTRING_REP(&dir.name));
+        StdStringRep_release(STDSTRING_REP(&entry.name));
         return;
     }
-
-    *(short *)(s3 + 6) = 0x7F;
-    hw = D_003F215E;
-    *(short *)(s3 + 4) = hw;
-    ADXT_SetOutVol(*(void **)(s4 + 0x30), hw);
-    *(short *)(s3 + 8) = -0x80;
-    *(short *)(s3 + 0xA) = -0x80;
-    func_0032A6D0(*(void **)(s4 + 0x30), 0, *(short *)(s3 + 8));
-    func_0032A6D0(*(void **)(s4 + 0x30), 1, *(short *)(s3 + 0xA));
-    *(int *)(s4 + 0x20) = func_0032A988(*(void **)(s4 + 0x30));
-    *(char *)(self + 7) = 0;
-    func_0032BDC0(*(void **)(s4 + 0x30), *(void **)(s3 + 0x84), 0);
-    *(char *)(self + 2) = 7;
-    RELEASE(T.dat);
-    RELEASE(A.dat);
+    list->unk06 = 127;
+    list->unk04 = D_003F2060[list->unk06];
+    ADXT_SetOutVol(info->handle, list->unk04);
+    list->unk08 = -128;
+    list->unk0A = -128;
+    func_0032A6D0(info->handle, 0, list->unk08);
+    func_0032A6D0(info->handle, 1, list->unk0A);
+    info->unk20 = func_0032A988(info->handle);
+    self->cursor = 0;
+    func_0032BDC0(info->handle, list->dir, 0);
+    self->state = 7;
+    StdStringRep_release(STDSTRING_REP(&dir.name));
+    StdStringRep_release(STDSTRING_REP(&entry.name));
 }

@@ -1,8 +1,7 @@
 /* ee-2.9-991111 */
 #include "godhand/ehFrameObj.h"
 #include "godhand/criStm.h"
-
-extern void *memcpy(void *dst, const void *src, unsigned int n);
+#include "godhand/newlibStdlib.h"
 
 #define get_cie(f) ((DwarfFde *)((char *)&(f)->CIE_delta - (f)->CIE_delta))
 #define next_fde(f) ((DwarfFde *)((char *)(f) + (f)->length + sizeof((f)->length)))

@@ -1,8 +1,8 @@
 /* ee-2.9-991111: sceOpen-style open(name, flags, mode) over the SIF RPC packet at D_0077FFC0 (0x3B4220). */
 #include "godhand/globals.h"
-extern int _sceFsWaitS(int cmd);
+#include "godhand/sceFs.h"
+#include "godhand/eeKernel.h"
 
-typedef struct { int f0; int f4; int f8; int fC; } Iob;
 typedef struct {
     int sema;
     void *dst;
@@ -13,16 +13,6 @@ typedef struct {
     int unit;
 } OpenPkt;
 
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-extern Iob *new_iob(void);
 extern void sceFsInit(void);
 extern int func_003B4158(void);
 extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
@@ -33,7 +23,6 @@ extern int DeleteSema(int id);
 extern int WaitSema(int id);
 extern int SignalSema(int id);
 
-extern Iob D_007814C0[32];
 extern OpenPkt D_0077FFC0;
 
 __attribute__((section(".text.sceOpen")))
@@ -41,7 +30,7 @@ int sceOpen(const char *name, int flags, ...)
 {
     struct SemaParam sp;
     int result;
-    Iob *p;
+    sceFsIob *p;
     int sid;
     int r;
     int i;
@@ -96,14 +85,14 @@ int sceOpen(const char *name, int flags, ...)
     DeleteSema(sid);
     if (result < 0) {
         WaitSema(D_003FAEE8);
-        p->f4 = 0;
+        p->flags = 0;
         SignalSema(D_003FAEE8);
         return result;
     }
     r = unit;
     WaitSema(D_003FAEE8);
-    p->f0 = result;
-    p->f4 |= flags;
+    p->fd = result;
+    p->flags |= flags;
     SignalSema(D_003FAEE8);
     return r;
 }

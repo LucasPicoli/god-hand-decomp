@@ -44,6 +44,8 @@ void cHeap_free(cHeap *self, void *p);
 void *_MemoryAlloc(unsigned int size, unsigned int align, cHeap *heap);
 /* operator new: size bytes, 16-aligned, from the default arena D_003C3CF0. */
 void *func_0030F550(unsigned int size);
+/* 16-byte aligned, from the default arena. */
+void *func_0031C890(unsigned int size);
 
 /* The heap a block came from, named in the header in front of it. */
 static __inline__ cHeap *cHeap_ownerOf(void *p)

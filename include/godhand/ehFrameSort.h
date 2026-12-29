@@ -7,14 +7,9 @@
 #ifndef GODHAND_EHFRAMESORT_H
 #define GODHAND_EHFRAMESORT_H
 
-typedef int saddr __attribute__ ((mode (pointer)));
+#include "godhand/ehFrameObj.h"
 
-struct dwarf_fde {
-    unsigned int length;                /* 0x00 */
-    int CIE_delta;                      /* 0x04 */
-    void *pc_begin;                     /* 0x08 */
-    saddr pc_range;                     /* 0x0C */
-};
+typedef int saddr __attribute__ ((mode (pointer)));
 typedef struct dwarf_fde fde;
 
 typedef struct fde_vector {

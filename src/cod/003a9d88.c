@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void _vfprintf_r(int a0, void *a1, void *a2, int a3);
-extern void _vfiprintf_r(int a0, void *a1, void *a2, int a3);
+#include "godhand/newlibStdio.h"
 
 __attribute__((section(".text.vfprintf")))
-void vfprintf(char *a0, char *a1, int a2) {
-    char *p = a1;
-    if (*a1 != 0) {
+int vfprintf(FILE *fp, const char *fmt, va_list ap) {
+    const char *p = fmt;
+    if (*fmt != 0) {
         do {
             if (*p == 0x25) {
                 if (p[1] != 0) {
@@ -21,8 +20,7 @@ void vfprintf(char *a0, char *a1, int a2) {
                     case 32:
                     case 33:
                     case 34:
-                        _vfprintf_r(*(int *)(a0 + 0x54), a0, a1, a2);
-                        return;
+                        return _vfprintf_r(fp->_data, fp, fmt, ap);
                     default:
                         break;
                     }
@@ -31,5 +29,5 @@ void vfprintf(char *a0, char *a1, int a2) {
             p++;
         } while (*p != 0);
     }
-    _vfiprintf_r(*(int *)(a0 + 0x54), a0, a1, a2);
+    return _vfiprintf_r(fp->_data, fp, fmt, ap);
 }

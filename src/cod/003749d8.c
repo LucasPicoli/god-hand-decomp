@@ -1,8 +1,8 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/SndEntry.h"
+#include "godhand/newlibStdlib.h"
 
 extern unsigned short D_0076A7D4[];
-extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern int D_00773250[];
 extern int D_0076DF10[];
 extern char D_00770850[];

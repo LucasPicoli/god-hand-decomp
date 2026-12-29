@@ -2,9 +2,9 @@
 
 /* ee-2.9-991111: sceIoctl(fd, req, arg) over the SIF RPC packet at D_0077FFC0 (0x3B4D98). */
 #include "godhand/globals.h"
+#include "godhand/sceFs.h"
+#include "godhand/eeKernel.h"
 
-
-typedef struct { int f0; int f4; int f8; int fC; } Iob;
 typedef struct { char b[0x400]; } IoctlData;
 typedef struct {
     int sema;               /* 0x000 */
@@ -18,16 +18,6 @@ typedef struct {
     int dataSize;           /* 0x41C */
 } IoctlPkt;
 
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-extern Iob *get_iob(int fd);
 extern void sceFsInit(void);
 extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
 extern void func_003B2850(void *p, int size);
@@ -53,7 +43,7 @@ int sceIoctl(int fd, int req, void *arg)
 {
     struct SemaParam sp;
     int result;
-    Iob *p;
+    sceFsIob *p;
     int sid;
     int r;
     int i;
@@ -67,7 +57,7 @@ int sceIoctl(int fd, int req, void *arg)
     D_0077FF88 = arg;
     if (!D_003FAEDC)
         sceFsInit();
-    if (!p || !p->f4) {
+    if (!p || !p->flags) {
         SignalSema_3B3EF8();
         return -9;
     }
@@ -98,7 +88,7 @@ int sceIoctl(int fd, int req, void *arg)
         SignalSema_3B3EF8();
         return 0;
     default:
-        q->fd = p->f0;
+        q->fd = p->fd;
         q->req = req;
         if (arg == 0) {
             q->dataSize = 0;

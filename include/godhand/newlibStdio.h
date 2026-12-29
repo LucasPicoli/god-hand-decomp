@@ -6,6 +6,7 @@
 #define GODHAND_NEWLIBSTDIO_H
 
 #include "godhand/newlibStddef.h"
+#include "godhand/stdarg.h"
 
 struct _reent;
 
@@ -69,7 +70,22 @@ struct _reent {
     const char *_current_locale;        /* 0x034 */
     int __sdidinit;                     /* 0x038 */
     void (*__cleanup)(struct _reent *); /* 0x03C */
-    char unk40[0x108];                  /* 0x040: Bigint cache, cvt buffer, the _new union */
+    struct _Bigint *_result;            /* 0x040 */
+    int _result_k;                      /* 0x044 */
+    struct _Bigint *_p5s;               /* 0x048 */
+    struct _Bigint **_freelist;         /* 0x04C */
+    int _cvtlen;                        /* 0x050 */
+    char *_cvtbuf;                      /* 0x054 */
+    union {
+        struct {
+            unsigned int _rand_next;    /* 0x058 */
+            char *_strtok_last;         /* 0x05C */
+        } _reent;                       /* the rest of upstream's members are left out */
+        struct {
+            unsigned char *_nextf[30];
+            unsigned int _nmalloc[30];
+        } _unused;
+    } _new;                             /* 0x058 */
     struct _atexit *_atexit;            /* 0x148 */
     struct _atexit _atexit0;            /* 0x14C */
     void (**_sig_func)(int);            /* 0x1D4 */
@@ -129,7 +145,7 @@ struct __suio {
 };
 
 void __sinit(int a0);                                                /* as defined in 0014ea28.c */
-int func_003A6290(int a0);                                           /* _cleanup_r, as defined in 00150048.c */
+int func_003A6290(struct _reent *ptr);                               /* _cleanup_r */
 
 /* Run __sinit on the stream's reent block the first time it is used. */
 #define CHECK_INIT(fp) \
@@ -158,5 +174,18 @@ size_t fread_3A6308(void *buf, size_t size, size_t count, FILE *fp);   /* fread 
 int ungetc(int c, FILE *fp);                                 /* ungetc */
 int __svfscanf(FILE *fp, const char *fmt0, char *ap);              /* ap: the caller's va_list */
 char *__sccl(char *tab, const char *fmt);
+
+/* _vfprintf_r and its integer-only build; ap is the caller's va_list. */
+int _vfprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap);
+int _vfiprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap);
+/* Their buffered writers to fd; flush 1 writes out what is buffered. */
+int func_003A9C80(int fd, const char *b, unsigned int len, int flush);
+int func_003AB050(int fd, const char *b, unsigned int len, int flush);
+/* Copy the number start..end into dst with thousands separators and set *outlen. Returns dst;
+ * start unchanged when the number has an exponent; 0 when dst, start or end is 0. */
+char *add_separators(char *dst, const char *start, const char *end, int *outlen);
+int vfprintf(FILE *fp, const char *fmt, va_list ap);
+/* The %e/%f/%g conversion: returns the digits and sets *sign. */
+char *fftoa(double value, int prec, char ch, int strip, char *sign);
 
 #endif /* GODHAND_NEWLIBSTDIO_H */

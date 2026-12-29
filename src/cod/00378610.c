@@ -1,9 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/heapArena.h"
+#include "godhand/menuCtl.h"
 
 extern void ResetChannelPairFields_37B5E0(void *a0);
 extern void func_00378868(void *a0);
-extern int D_003F21B8;
+extern MenuCtl *D_003F21B8;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -34,7 +35,7 @@ void func_00378610(char *s0) {
             break;
         case 5:
             if (D_003F21B8 == 0) {
-                D_003F21B8 = func_0037DA28(func_0030F550(0x4F8));
+                D_003F21B8 = func_0037DA28(func_0030F550(sizeof(MenuCtl)));
                 if (D_003F21B8 != 0) {
                     s0[4] = 0;
                 }

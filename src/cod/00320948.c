@@ -1,22 +1,46 @@
 /* ee-2.9-991111 matched TU. */
+/* Copyright (C) 1989, 92-97, 1998 Free Software Foundation, Inc.
 
-typedef struct SlotTable {
-    int base;                   /* 0x00 */
-    char unk04[0x14];
-    long entry[40];             /* 0x18 per-slot value, 8 bytes each */
-    char unk158[0x29C - 0x158];
-    signed char kind[1];        /* 0x29C per-slot kind: 1 value, 2 link to another slot */
-} SlotTable;
+This file is part of GNU CC.
 
-/* Follows link slots (kind 2) to a value slot (kind 1) and returns base plus its value; otherwise falls to the fallback. */
+GNU CC is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2, or (at your option)
+any later version.
+
+GNU CC is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU CC; see the file COPYING.  If not, write to
+the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.  */
+
+/* As a special exception, if you link this library with other files,
+   some of which are compiled with GCC, to produce an executable,
+   this library does not by itself cause the resulting executable
+   to be covered by the GNU General Public License.
+   This exception does not however invalidate any other reasons why
+   the executable file might be covered by the GNU General Public License.  */
+
+#include "godhand/ehFrameObj.h"
+
+/* Follows registers saved in another register to the one saved in memory and returns its address,
+ * cfa plus offset; aborts for any other kind. */
 __attribute__((section(".text.get_reg_addr")))
-int get_reg_addr(int slot, SlotTable *t)
+long *get_reg_addr(unsigned int reg, FrameState *udata, FrameState *sub_udata)
 {
-    while (t->kind[slot] == 2) {
-        slot = (int)t->entry[slot];
+    while (udata->saved[reg] == REG_SAVED_REG) {
+        reg = udata->reg_or_offset[reg];
     }
-    if (t->kind[slot] == 1) {
-        return t->base + (int)t->entry[slot];
+    if (udata->saved[reg] == REG_SAVED_OFFSET) {
+        /* the slot is a byte offset from the frame address */
+        return (long *)(udata->cfa + udata->reg_or_offset[reg]);
     }
-    return func_003A7B48();
+    /* abort. Upstream ignores its result. gcc builds this file with -fexceptions (Makefile.in),
+     * which keeps this a jal (0x3209BC) instead of a tail call; returning the result, undeclared
+     * and so an int, does the same without the flag. */
+    return (long *)func_003A7B48();
 }

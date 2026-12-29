@@ -6,7 +6,6 @@
 #include "godhand/sceMpeg.h"
 #include "godhand/sif.h"
 
-extern long long *get_reg_addr(int col, void *a1, int a2);
 extern int SignalSema(int);
 extern int D_003F9810;
 extern int D_003F8668;
@@ -18,28 +17,19 @@ extern void func_003B0740(int a);
 extern double __pack_d(void *);
 
 __attribute__((section(".text.next_stack_level")))
-FrameState *next_stack_level(void *a0, FrameState *a1, FrameState *a2)
+FrameState *next_stack_level(void *pc, FrameState *udata, FrameState *caller_udata)
 {
-    FrameState *s0;
-    FrameState *s1;
-    unsigned short col;
+    caller_udata = __frame_state_for(pc, caller_udata);
+    if (!caller_udata)
+        return 0;
 
-    s1 = a1;
-    s0 = __frame_state_for(a0, a2);
-    if (!s0) return 0;
+    if (udata->saved[caller_udata->cfa_reg])
+        caller_udata->cfa = get_reg(caller_udata->cfa_reg, udata, 0);
+    else
+        caller_udata->cfa = udata->cfa;
+    caller_udata->cfa += caller_udata->cfa_offset;
 
-    col = s0->cfa_reg;
-    if (s1->saved[col]) {
-        long long *p;
-        long long val;
-        p = get_reg_addr(col, s1, 0);
-        val = *p;
-        s0->cfa = (void *)(int)val;     /* casts: the register's low word is an address */
-    } else {
-        s0->cfa = s1->cfa;
-    }
-    s0->cfa = (char *)s0->cfa + s0->cfa_offset;     /* cast: the offset is in bytes */
-    return s0;
+    return caller_udata;
 }
 
 __attribute__((section(".text._sceMpegOutputFrame")))

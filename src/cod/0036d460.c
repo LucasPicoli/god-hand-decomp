@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/newlibStdlib.h"
 
 extern void M2VHDEC_InitHn(void *);
 extern void m2vlib_InitPicAtr(void *);
-extern void *memcpy(void *, const void *, unsigned int);
 extern char D_0076A590;
 
 __attribute__((section(".text.m2vlib_InitHn")))

@@ -1,9 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceFs.h"
 
-extern int sceOpen(const char *path, int flag);
-extern int sceRead(int fd, void *buf, int nbyte);
-extern int sceClose(int fd);
 extern int atoi(const char *s);
 
 __attribute__((section(".text.checkModelVersion")))

@@ -14,18 +14,25 @@ typedef struct __eh_info {
     short version;
 } __eh_info;
 
-#ifndef __cplusplus
-/* C view of exception.cc's cp_eh_info (defined there for C++); bool is a word on this target. */
+typedef void (*cleanup_fn)(void *, int);
+
+/* exception.cc's cp_eh_info; bool is a word on this target. */
 typedef struct cp_eh_info {
     __eh_info eh_info;
     void *value;
     void *type;
-    void (*cleanup)(void *, int);
+    cleanup_fn cleanup;
+#ifdef __cplusplus
+    bool caught;                        /* 0x14 */
+#else
     int caught;                         /* 0x14 */
+#endif
     struct cp_eh_info *next;
     long handlers;
     void *original_value;
 } cp_eh_info;
+
+#ifndef __cplusplus
 
 /* libgcc2.c's per-thread eh_context. eh_context_static clears 0x10 bytes. */
 struct eh_context {
@@ -33,6 +40,12 @@ struct eh_context {
     void **dynamic_handler_chain;       /* 0x4 */
     cp_eh_info *info;                   /* 0x8 */
     void *table_index;                  /* 0xC */
+};
+
+/* What new_eh_context allocates: the context and the first link of its handler chain. */
+struct eh_full_context {
+    struct eh_context c;
+    void *top_elt[2];                   /* 0x10 */
 };
 
 typedef char eh_context_size_check[(sizeof(struct eh_context) == 0x10) ? 1 : -1];
@@ -58,6 +71,55 @@ void ***__get_dynamic_handler_chain(void);
 
 /* Call the installed terminate handler (__terminate_func); never returns. */
 void terminate(void) __attribute__((noreturn));
+#endif
+
+/* One region of an old-model exception table. */
+typedef struct old_exception_table {
+    void *start_region;
+    void *end_region;
+    void *exception_handler;
+} old_exception_table;
+
+/* One region of a new-model table; match_info says which types it catches. */
+typedef struct exception_table {
+    void *start_region;
+    void *end_region;
+    void *exception_handler;
+    void *match_info;
+} exception_table;
+
+/* The language of an exception table. */
+typedef struct exception_lang_info {
+    short language;
+    short version;
+} exception_lang_info;
+
+typedef struct exception_descriptor {
+    void *runtime_id_field;             /* NEW_EH_RUNTIME in a new-model table */
+    exception_lang_info lang;
+    exception_table table[1];
+} exception_descriptor;
+
+/* libgcc2.c's marker value, a pointer no table holds */
+#define NEW_EH_RUNTIME ((void *)-2)
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* The handler of the region of `table` that covers pc, or 0. With rethrow, pc is the region
+ * being rethrown from and the search starts there. *cleanup is 0 when a catch type matched. */
+void *find_exception_handler(void *pc, exception_descriptor *table, __eh_info *eh_info,
+                             int rethrow, int *cleanup);
+/* The handler of the narrowest old-model region of `table` that covers pc, or 0. */
+void *old_find_exception_handler(void *pc, old_exception_table *table);
+/* Calls __terminate_func. */
+void __terminate(void);
+/* libgcc's empty function. */
+void func_00320AE0(void);
+/* The thrown object, converted to the catch clause's type, or 0 (tinfo2.cc). */
+void *__throw_type_match_rtti(const void *catch_type, const void *throw_type, void *objptr);
+#ifdef __cplusplus
+}
 #endif
 
 extern eh_handler D_003C4908;           /* __terminate_func */

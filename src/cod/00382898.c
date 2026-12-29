@@ -9,14 +9,14 @@ extern void func_00380720(void *self, int a, int b, int *hh, int *mm, int *ss, i
 extern char *D_003F2840[];
 
 /* The g++ string's text, terminated, or "" when it is empty. */
-static __inline__ char *StrText(char **s)
+static __inline__ char *StrText(StdString *s)
 {
-    int len = ((int *)*s)[-4];
+    int len = STDSTRING_REP(s)->len;
 
     if (len == 0)
         return D_0045C800;
-    (*s)[len] = 0;
-    return *s;
+    s->dat[len] = 0;
+    return s->dat;
 }
 
 /* Print the stream sound test page. */
@@ -32,7 +32,7 @@ void func_00382898(MenuCtl *self)
     int color;
 
     func_002E0DE8(0x11, 3, 0xD, D_0045C808);
-    func_002E0DE8(3, 5, 8, D_0045C820, StrText(&self->name[10]));
+    func_002E0DE8(3, 5, 8, D_0045C820, StrText(&self->aixName));
     switch (snd->status) {
     case -1:
         if (snd->result != 0) {

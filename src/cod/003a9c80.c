@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
+#include "godhand/newlibStdio.h"
 
 extern int write(int fd, const void *buf, int n);
 

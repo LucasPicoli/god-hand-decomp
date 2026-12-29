@@ -18,19 +18,19 @@ void func_00383708(FileSel *sel, MenuPad *pad);
 void func_003837E8(FileSel *sel);
 
 __attribute__((section(".text.func_003835A0")))
-void func_003835A0(void *unused, SlotView *v)
+void func_003835A0(MenuCtl *unused, MenuPage *v)
 {
     char buf[16];
 
     if (v->flags & 1) {
-        SlotInfoA *a = &v->a;
+        SlotInfoA *a = &v->aix;
 
         if (a->handle != 0) {
-            v->stat = func_0032DC58(a->handle);
+            v->status = func_0032DC58(a->handle);
         } else {
-            v->stat = -1;
+            v->status = -1;
         }
-        if (v->stat < 0) {
+        if (v->status < 0) {
             return;
         }
         {
@@ -41,20 +41,20 @@ void func_003835A0(void *unused, SlotView *v)
             }
         }
     } else {
-        SlotInfoB *b = &v->b;
+        MenuInfo *b = &v->info;
 
         if (b->handle != 0) {
-            v->stat = GuardedCall_00329FD0_329F98(b->handle);
+            v->status = GuardedCall_00329FD0_329F98(b->handle);
         } else {
-            v->stat = -1;
+            v->status = -1;
         }
-        if (v->stat < 0) {
+        if (v->status < 0) {
             return;
         }
-        func_0032A160(b->handle, &b->info, buf);
-        b->size = func_0032B6E0(b->handle);
-        b->time = func_0032AE10(b->handle);
-        b->stamp = func_0032D0C0(b->handle);
+        func_0032A160(b->handle, &b->time, buf);
+        b->unk14 = func_0032B6E0(b->handle);
+        b->unk18 = func_0032AE10(b->handle);
+        b->unk1C = func_0032D0C0(b->handle);
     }
 }
 

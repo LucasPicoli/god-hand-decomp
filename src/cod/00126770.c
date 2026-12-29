@@ -7,6 +7,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/menuCtl.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -151,21 +152,17 @@ int func_002B6328(int a0) {
 }
 
 __attribute__((section(".text.func_00380AE8")))
-int func_00380AE8(int a0, int a1) {
-    int *s0 = (int *)a1;
-    int r;
-    func_00380E88();
-    r = func_0031C890(0x231E4);
-    s0[0x34/4] = r;
-    if (r == 0) {
+int func_00380AE8(MenuCtl *ctl, MenuInfo *info, void *page) {
+    func_00380E88(ctl, info, page);
+    info->buf = func_0031C890(0x231E4);
+    if (info->buf == 0) {
         func_003A6A20(D_0045C470);
         return 1;
     }
-    r = func_00329438(2, r, 0x231E4);
-    s0[0x30/4] = r;
-    if (r == 0) {
+    info->handle = func_00329438(2, info->buf, 0x231E4);
+    if (info->handle == 0) {
         func_003A6A20(D_0045C4A0);
-        func_0031C900(s0[0x34/4]);
+        func_0031C900(info->buf);
         return 2;
     }
     return 0;

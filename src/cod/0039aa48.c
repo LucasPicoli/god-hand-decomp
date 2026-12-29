@@ -17,20 +17,11 @@ int StartTimerCounter(int a0) {
     return r2;
 }
 
-typedef struct {
-    int count;
-    int max_count;
-    int init_count;
-    int wait_threads;
-    int attr;
-    int option;
-} SemaParam;
-
 __attribute__((section(".text._sceFsSemInit")))
 void _sceFsSemInit(void) {
-    SemaParam s;
+    struct SemaParam s;
     if (D_003FAEE4 == -1) {
-        s.max_count = s.init_count = 1;
+        s.maxCount = s.initCount = 1;
         s.option = (int)&D_00460108;
         D_003FAEE4 = CreateSema(&s);
     }

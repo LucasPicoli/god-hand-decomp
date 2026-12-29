@@ -2,6 +2,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cNode.h"
 #include "godhand/adxPly.h"
+#include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
 
 extern void func_003182D8(int a, int b);
@@ -16,8 +17,6 @@ extern void SdeVoiceExecute(void);
 extern void FlushCache(int mode);
 extern int sceIpuStopDMA(int chan);
 extern int sceIpuRestartDMA(int chan);
-extern int D_003FA62C;
-extern void Obj0000_Get_D_0045FB80_3AD118(int a);
 extern void Deci2Call(int a, int *b);
 extern void cSndSeVoice_Init(void *a);
 extern void cIDParam_initialize(void *a);
@@ -65,12 +64,9 @@ int func_00375840(void) {
     return func_003757A0(1, 0xFFFF);
 }
 
-int fflush(int a0, int a1, int a2, int a3);
-int _fwalk(int a0, void *a1);
-
 __attribute__((section(".text.func_003A6290")))
-int func_003A6290(int a0) {
-    return _fwalk(a0, fflush);
+int func_003A6290(struct _reent *ptr) {
+    return _fwalk(ptr, fflush);
 }
 
 __attribute__((section(".text._tolower")))
@@ -156,12 +152,12 @@ int func_0039AE78(char *a0) {
 
 __attribute__((section(".text.func_003A62B0")))
 void func_003A62B0(void) {
-    func_003A6290(D_003FA62C);
+    func_003A6290(_REENT);
 }
 
 __attribute__((section(".text.func_003AD130")))
-void func_003AD130(void) {
-    Obj0000_Get_D_0045FB80_3AD118(D_003FA62C);
+struct lconv *func_003AD130(void) {
+    return Obj0000_Get_D_0045FB80_3AD118(_REENT);
 }
 
 __attribute__((section(".text.kputs")))
@@ -300,8 +296,7 @@ void func_002D9BE0(void *a0) {
 
 __attribute__((section(".text.strtod")))
 double strtod(const char *s, char **endptr) {
-    /* D_003FA62C is an int here, as _cleanup_r and the 3AD118 call take it */
-    return _strtod_r((struct _reent *)D_003FA62C, s, endptr);
+    return _strtod_r(_REENT, s, endptr);
 }
 
 __attribute__((section(".text.func_00150048")))

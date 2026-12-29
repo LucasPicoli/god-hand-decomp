@@ -25,7 +25,7 @@ dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3(void *a0, void *a1, void
 }
 
 __attribute__((section(".text._sceFsWaitS")))
-int _sceFsWaitS(void) {
+int _sceFsWaitS(int cmd) {
     _sceFsSemInit();
     WaitSema(D_003FAEE4);
     return 0;

@@ -1,8 +1,7 @@
 /* cygnus-2.96: CRI file-system root/device path setup (0x335248..). */
 
 #include "godhand/criFs.h"
-
-extern void *memcpy(void *dst, const void *src, unsigned int n);
+#include "godhand/newlibStdlib.h"
 
 __attribute__((section(".text.htCiSetRootDir")))
 void htCiSetRootDir(const char *path)

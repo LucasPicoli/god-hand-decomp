@@ -7,20 +7,19 @@ extern int func_003A6C58(char *buf, const char *fmt, ...);
 extern int func_0032B0B0(int handle);
 extern void func_00380720(void *self, int a, int b, int *hh, int *mm, int *ss, int *cc);
 
-extern char D_0045C4D0[];
 extern char *D_003F2820[];
 extern char *D_003F2840[];
 extern char *D_003F2848[];
 
 /* The g++ string's text, terminated, or "" when it is empty. */
-static __inline__ char *StrText(char **s)
+static __inline__ char *StrText(StdString *s)
 {
-    int len = ((int *)*s)[-4];
+    int len = STDSTRING_REP(s)->len;
 
     if (len == 0)
         return D_0045C4D0;
-    (*s)[len] = 0;
-    return *s;
+    s->dat[len] = 0;
+    return s->dat;
 }
 
 /* Print the sound test page for the current entry. */
