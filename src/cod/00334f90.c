@@ -1,13 +1,10 @@
 /* cygnus-2.96: read up to 0x1000 bytes of a file into buf with history markers around each step (open,
  * size, rewind, read, close); 1 on success. */
 #include "godhand/criFs.h"
+#include "godhand/iopReq.h"
 
 extern void *func_003A52F0(void *dst, int c, int n);
-extern void SRD_SetHistory(int tag);
-extern int SRD_SceOpen(char *path, int mode);
-extern long func_00331DB8(int fd, int ofs, int whence);
 extern int func_00331FA8(int fd, void *buf, int size);
-extern void SRD_SceClose(int fd);
 
 __attribute__((section(".text.htci_load_flist")))
 int htci_load_flist(char *name, void *buf)

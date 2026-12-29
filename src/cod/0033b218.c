@@ -6,7 +6,6 @@ extern void *func_003A52F0(void *dst, int c, int n);
 extern void DTX_Init(void);
 extern int sceSifAllocIopHeap(int size);
 extern void ADXPS2_PrintfErr(const char *fmt, ...);
-extern IopXfer *func_00332178(int id, int buf, int arg2, int bufsize);
 extern void func_00332378(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
 extern void func_00332388(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
 extern void sjx_rcvcbf(void *unused, void *p);
@@ -30,7 +29,8 @@ void SJX_Init(void)
             }
         }
         D_003E8DE0 = (D_003E8DDC + 0x40) & ~0x3F;
-        D_003E9068 = func_00332178(0, D_003E8DD8, D_003E8DE0, D_003E906C);
+        /* (char *): the buffer's address is kept in an int global */
+        D_003E9068 = func_00332178(0, (char *)D_003E8DD8, D_003E8DE0, D_003E906C);
         if (D_003E9068 == 0) {
             ADXPS2_PrintfErr(D_00455DF8);
             while (1) {

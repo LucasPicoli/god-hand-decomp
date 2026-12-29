@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criCbTbl.h"
 
 extern void ADXT_Init(void);
 extern void AIXSJD_Init(void);
@@ -10,8 +11,6 @@ extern char D_003D1488[];
 extern float logf(float x);
 extern void func_0032B488(void *target, int whole, int rest);
 extern int D_003D8454;
-extern void Forward33B568_33B6A0(void);
-extern void Forward33B5C8_33B6D0(void);
 extern void check_cd_status(void);
 
 /* Reference-counted start: the first caller resets the module state and registers two handlers, every caller bumps the count. */

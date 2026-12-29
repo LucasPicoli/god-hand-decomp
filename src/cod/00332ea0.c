@@ -1,6 +1,8 @@
 /* cygnus-2.96: CD file handle read request: clamp the sector count to what is left of the file, issue
  * SRD_ReqRdCd and, in blocking mode, wait for it and advance the offset. */
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
+#include "godhand/eeKernelFn.h"
 typedef struct CdReadHn {
     char pad00[2];
     signed char stat;                   /* 0x02 */
@@ -19,9 +21,7 @@ typedef struct CdReadHn {
 extern char D_00454458[];
 extern void func_00332808(CdReadHn *hn, char *msg);
 extern void *SRD_Create(void);
-extern void func_003B0640(void *start, void *end);
 extern int SRD_ReqRdDvd(void *srd, int lsn, int nsct, void *buf, void *mode);
-extern void SRD_Destroy(void *srd);
 extern int sceCdSync(int mode);
 extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);

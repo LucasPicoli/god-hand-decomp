@@ -1,27 +1,34 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/devPath.h"
+#include "godhand/criFs.h"
+#include "godhand/iopReq.h"
 
-extern void cvFsError(const char *msg);
-extern void cvFsCallUsrErrFn(void);
 extern void func_00330910(int *hn);
-extern char *variousProc(char *path, char *out, char *src);
 extern void func_00334008(void *hn, const char *msg);
 extern void *SRD_Create(void);
 extern void htci_zero_padding(void *hn);
 extern int SRD_ReqRdHst(void *srd, int a, int b, long long n, void *buf);
 extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);
-extern void SRD_Destroy(void *srd);
 extern const char D_00454960[];
 
-typedef void (*CVFS_INITFN)(void (*)(void), int);
+extern char D_00453470[];
+extern char D_004534C0[];
+extern char D_004534E8[];
+
+/* Passes msg to the error callback. */
+__attribute__((section(".text.cvFsError")))
+void cvFsError(const char *msg)
+{
+    cvFsCallUsrErrFn(&D_003D8408, msg, 0);
+}
 
 __attribute__((section(".text.cvFsAddDev")))
 void cvFsAddDev(char *name, void *openfn)
 {
-    int *dev;
-    CVFS_INITFN initfn;
+    CvFsDevIf *dev;
+    void (*initfn)(CvFsErrFn, int);
     int unused = D_003D8400;
 
     if (name == 0) {
@@ -37,7 +44,7 @@ void cvFsAddDev(char *name, void *openfn)
         cvFsError(D_00453178);
         return;
     }
-    initfn = (CVFS_INITFN)dev[1];
+    initfn = dev->setErrFn;
     if (initfn != 0) {
         initfn(cvFsCallUsrErrFn, 0);
     }
@@ -49,7 +56,7 @@ int *cvFsOpen(char *fname, int mode, int arg)
     char dev[304];
     char name[304];
     int *hn;
-    int *dv;
+    CvFsDevIf *dv;
     int (*openfn)(char *, int, int);
 
     if (fname == 0) {
@@ -66,14 +73,14 @@ int *cvFsOpen(char *fname, int mode, int arg)
         cvFsError(D_00453238);
         return 0;
     }
-    dv = (int *)variousProc(dev, name, fname);
+    dv = variousProc(dev, name, fname);
     hn[0] = (int)dv;
     if (dv == 0) {
         func_00330910(hn);
         cvFsError(D_00453280);
         return 0;
     }
-    openfn = (int (*)(char *, int, int))dv[4];
+    openfn = dv->open;
     if (openfn != 0) {
         hn[1] = openfn(name, mode, arg);
     } else {
@@ -87,6 +94,42 @@ int *cvFsOpen(char *fname, int mode, int arg)
         return 0;
     }
     return hn;
+}
+
+/* The size of the file "device:path" names, asked of its device. A null name, an empty file name
+ * and a device without a getFileSize entry are reported and give 0. A missing device is only
+ * reported: retail goes on and reads the entry through the null pointer (0x330DD4).
+ * cvFsError has to be defined above: with only its declaration, the branch at 0x330D98 comes out as
+ * bnezl, 1 word differs (of 47). recvx-decomp's cri_cvfs.c has the two in one file as well. */
+__attribute__((section(".text.cvFsGetFileSize")))
+int cvFsGetFileSize(const char *name)
+{
+    char dev[0x130];
+    char fname[0x130];
+    CvFsDevIf *dv;
+    int size; /* our guess, as recvx-decomp has it: returning the call directly, 45 for 47
+               * instructions */
+
+    if (name == 0) {
+        cvFsError(D_00453470);
+        return 0;
+    }
+    getDevName(dev, fname, name);
+    if (fname[0] == 0) {
+        cvFsError(D_00453470);
+        return 0;
+    }
+    dv = variousProc(dev, fname, name);
+    if (dv == 0) {
+        cvFsError(D_004534C0);
+    }
+    if (dv->getFileSize != 0) {
+        size = dv->getFileSize(fname);
+    } else {
+        cvFsError(D_004534E8);
+        return 0;
+    }
+    return size;
 }
 
 struct HTCI_RD {

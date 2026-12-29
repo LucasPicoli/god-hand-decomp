@@ -16,6 +16,11 @@ typedef struct CriCbEnt {
 
 extern CriCbEnt D_00758620[CRICB_GROUPS][CRICB_SLOTS];
 
+/* svm_SetCbSvr's texts: bad group, default label, full group. */
+extern char D_00455EC8[];
+extern char D_00455EF0[];
+extern char D_00455EF8[];
+
 extern void SVM_CallErr1(const char *msg);
 
 /* A callback and the argument it is called with. */
@@ -29,6 +34,15 @@ typedef char CriCbPair_size_check[sizeof(CriCbPair) == 0x08 ? 1 : -1];
 extern CriCbPair D_00758860[8]; /* set by SVM_SetCbBdr, run by SVM_GotoSvrBorder */
 extern CriCbPair D_007588A0;    /* lock, called by svm_lock */
 extern CriCbPair D_007588A8;    /* unlock, called by svm_unlock */
+
+/* svm_lock and svm_unlock with 2 (the first pair) and with 4. */
+extern void Forward33B568_33B688(void);
+extern int Forward33B5C8_33B6B8(void);
+extern void Forward33B568_33B6A0(void);
+extern int Forward33B5C8_33B6D0(void);
+
+/* Clear slot `no` of group `grp` of D_00758620. */
+extern void func_0033B978(unsigned int grp, unsigned int no);
 
 /* The error callback and the argument it is called with. */
 typedef struct CriErrCb {

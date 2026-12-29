@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 
 extern int Obj33F8_Tramp_0033F130_FCB0(char *p);
 
@@ -60,10 +61,10 @@ int func_0032E348(unsigned char *a0) {
 }
 
 __attribute__((section(".text.SRD_SceClose")))
-int SRD_SceClose(int a0) {
+int SRD_SceClose(int fd) {
     int s0;
-    func_00331D40(a0);
-    s0 = sceClose(a0);
+    func_00331D40();
+    s0 = sceClose(fd);
     if (s0 < 0) {
         func_003B1F28(D_00454150, s0);
     }

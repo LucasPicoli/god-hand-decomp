@@ -2,10 +2,10 @@
  * in hblanks (T0 counter) and microseconds and keeping the peaks. */
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
+#include "godhand/eeKernelFn.h"
 
 extern unsigned long GetTimerSystemTime(void);
 extern void TimerBusClock2USec(unsigned long clock, unsigned int *sec, unsigned int *usec);
-extern void SyncDCache(void *start, void *end);
 extern int func_003758E8(int mode);
 extern char D_0076B1C0[];
 

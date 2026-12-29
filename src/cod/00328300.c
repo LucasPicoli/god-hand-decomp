@@ -1,12 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/Obj3290Pool.h"
+#include "godhand/criFs.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/eeKernelFn.h"
 
 extern int Obj3270_GetVia4_0033CE98_77A0(int a0);
-extern void cvFsError(int *a0);
-extern int Forward33B568_33B688(void);
-extern int Forward33B5C8_33B6B8(void);
-extern void func_003B1F28(int *a0);
 
 __attribute__((section(".text.adxstm_StopNw")))
 void adxstm_StopNw(void *a0) {
@@ -36,7 +35,7 @@ __attribute__((section(".text.func_00330B48")))
 int func_00330B48(int *a0) {
     int s0;
     if (a0 == 0) {
-        cvFsError(&D_00453310);
+        cvFsError(D_00453310);
         return 0;
     }
     {
@@ -45,7 +44,7 @@ int func_00330B48(int *a0) {
             s0 = fp(a0[1]);
         } else {
             s0 = 0;
-            cvFsError(&D_00453330);
+            cvFsError(D_00453330);
         }
     }
     return s0;
@@ -55,7 +54,7 @@ __attribute__((section(".text.func_00330BB0")))
 int func_00330BB0(int *a0) {
     int s0;
     if (a0 == 0) {
-        cvFsError(&D_00453348);
+        cvFsError(D_00453348);
         return 0;
     }
     {
@@ -64,7 +63,7 @@ int func_00330BB0(int *a0) {
             s0 = fp(a0[1]);
         } else {
             s0 = 0;
-            cvFsError(&D_00453368);
+            cvFsError(D_00453368);
         }
     }
     return s0;
@@ -74,7 +73,7 @@ __attribute__((section(".text.func_00330C18")))
 int func_00330C18(int *a0) {
     int s0;
     if (a0 == 0) {
-        cvFsError(&D_00453380);
+        cvFsError(D_00453380);
         return 0;
     }
     {
@@ -83,7 +82,7 @@ int func_00330C18(int *a0) {
             s0 = fp(a0[1]);
         } else {
             s0 = 0;
-            cvFsError(&D_004533A0);
+            cvFsError(D_004533A0);
         }
     }
     return s0;
@@ -94,9 +93,9 @@ int SRD_Break(int *a0) {
     int *s0 = a0;
     Forward33B568_33B688();
     if (s0 == 0) {
-        func_003B1F28(&D_00453EB0);
+        func_003B1F28(D_00453EB0);
     } else if (s0[1] == 1) {
-        func_003B1F28(&D_00453ED0);
+        func_003B1F28(D_00453ED0);
     } else {
         s0[1] = 1;
     }
@@ -112,7 +111,7 @@ void SRD_WaitForExecServer(void) {
         }
         D_003D8460 = D_003D8460 + 1;
         if (0x19640000U < D_003D8460) {
-            func_003B1F28(&D_00453F98);
+            func_003B1F28(D_00453F98);
             return;
         }
     }

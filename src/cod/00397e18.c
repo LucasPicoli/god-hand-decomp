@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/libpad.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 */
-
-extern void SyncDCache(void *start, void *end);
 
 __attribute__((section(".text.scePadSetReqState")))
 int scePadSetReqState(int port, int slot, int state)

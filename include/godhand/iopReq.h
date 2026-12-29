@@ -36,6 +36,8 @@ typedef struct IopReq {
 } IopReq;
 typedef char IopReq_size_check[(sizeof(IopReq) == 0x38) ? 1 : -1];
 
+extern IopReq D_003D8410;           /* the only one */
+
 /* SRD counters and flags. The user thread (dvCi/htCi requests, SRD_WaitComplete)
  * and the file-system server (adxt_ExecFsSvr) both step the request: each takes
  * the SVM_TestAndSet lock D_003D844C first, and SRD_WaitForExecServer spins until the
@@ -44,6 +46,34 @@ typedef char IopReq_size_check[(sizeof(IopReq) == 0x38) ? 1 : -1];
  * 3 differing words in srd_exec_hst. */
 extern volatile int D_003D8464;     /* 1 while func_003315D8 is inside the CD error poll */
 extern volatile int D_003D8468;     /* reads started */
+/* Flags func_003315D8 reads, and what its last error poll returned. Volatile because retail uses
+ * each through its own full address (lui, addiu, then offset 0: 0x3315DC, 0x331620, 0x33168C),
+ * which gcc gives only a volatile access here: D_003D8480 and D_003D8484, plain words of the same
+ * library, are read with one %lo load (func_00331DB8, func_00331D40). As a plain int, an array, a
+ * struct member, or through a pointer or an inline function it is 65 to 70 for 71 instructions.
+ * No instruction shows another writer: only func_003315D8 uses them (the first two are 0 and 1 in
+ * the ELF). 3s-decomp's cri_srd.c has those two as srd_geterror_locked and srd_geterror_call,
+ * volatile, with the same values. */
+extern volatile int D_003D8458;
+extern volatile int D_003D845C;
+extern volatile int D_003D8494;
+extern int D_003D8474;              /* requests given back (SRD_Destroy) */
+
+/* The CD drive's error code, -1 when it can't be asked. */
+int func_003999D0(void);
+
+/* Keeps code in D_003D847C and moves the code that was there to D_003D8478. */
+void SRD_SetHistory(int code);
+/* Lock and unlock the host file calls when D_003D8484 is 1. */
+void func_00331D40(void);
+void func_00331D78(void);
+/* The host file calls: open, close, and seek (D_003D8480 == 1 keeps all 64 bits). */
+int SRD_SceOpen(char *path, int mode);
+int SRD_SceClose(int fd);
+long func_00331DB8(int fd, long pos, int whence);
+
+/* Gives the sector-read object back. */
+void SRD_Destroy(IopReq *srd);
 
 /* Poll the CD error status while a DVD read runs; 1 after a hard error. */
 int func_003315D8(IopReq *req);

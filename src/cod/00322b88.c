@@ -29,7 +29,7 @@ extern void sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
                           void *rbuf, int rsize, void *efunc, void *epara);  /* sceSifCallRpc */
 
 __attribute__((section(".text.dtx_create_rmt")))
-Sint32 dtx_create_rmt(Sint32 a, Sint32 b, Sint32 c, Sint32 d) {
+int dtx_create_rmt(int a, int b, int c, int d) {
     D_007561C0[0] = a;
     D_007561C0[1] = b;
     D_007561C0[2] = c;

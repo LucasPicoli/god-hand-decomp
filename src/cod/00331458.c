@@ -1,11 +1,6 @@
 #include "godhand/iopReq.h"
 #include "godhand/globals.h"
-typedef struct IopReqMgr {
-    char unk0;
-    signed char mode;
-} IopReqMgr;
 
-extern IopReqMgr D_003D8410;
 extern int Forward33B568_33B658(void);
 extern int Forward33B5C8_33B670(void);
 extern void func_003312B8(void);
@@ -17,7 +12,7 @@ void SRD_WaitComplete(IopReq *r)
 {
     short i;
     signed char state;
-    IopReqMgr *m;
+    IopReq *m;
 
     for (i = 0; i < 1000; i++) {
         Forward33B568_33B658();
@@ -33,9 +28,9 @@ void SRD_WaitComplete(IopReq *r)
     state = r->state;
     if (state == 2) {
         m = &D_003D8410;
-        if (m->mode == 1)
+        if (m->devtype == 1)
             srd_wait_dvd(r);
-        if (m->mode == state)
+        if (m->devtype == state)
             srd_wait_hst(r);
         if (r->state != 9) {
             r->state = 3;

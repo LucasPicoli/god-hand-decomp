@@ -10,6 +10,33 @@ extern char D_003DA4A0[];         /* device prefix */
 extern const char D_00454A00[];   /* "/" */
 extern const char D_00454BB0[];   /* "host:" */
 
+/* The function table a CVFS device hands to cvFsAddDev. Retail's three are at 0x3D90E8 (dvCi),
+ * 0x3D9F78 (htCi) and 0x3DED08 (mfCi). */
+typedef void (*CvFsErrFn)(void *obj, const char *msg, int arg);
+typedef struct CvFsDevIf {
+    void (*execServer)(void);                      /* 0x00 */
+    void (*setErrFn)(CvFsErrFn fn, int obj);       /* 0x04 */
+    int (*getFileSize)(char *fname);               /* 0x08 */
+    int unk0C;
+    int (*open)(char *fname, int mode, int arg);   /* 0x10 */
+} CvFsDevIf;
+
+/* Passes msg to the error callback set with func_00330E70. */
+extern void cvFsError(const char *msg);
+extern void cvFsCallUsrErrFn(void *obj, const char *msg, int arg);
+/* The table openfn returns. It is listed under name, in capitals, unless name is already listed;
+ * 0 when the list is full. */
+extern CvFsDevIf *addDevice(char *name, void *(*openfn)(void));
+/* The table of the device path names, else of the default device; 0 when neither is listed. */
+extern CvFsDevIf *variousProc(char *path, char *out, const char *src);
+/* The size of a host file; 0 after an error. */
+extern long htCiGetFileSize64(char *name);
+/* htCiGetFileSize64, forwarded. */
+extern long Forward334310_334B20(char *name);
+/* The upper and lower words of a host file's size. */
+extern int htci_filesize_upper(char *name);
+extern int htci_filesize_lower(void *hn);
+
 /* Copies src to dst (strcpy). */
 extern char *func_003A57C4(char *dst, const char *src);
 /* Appends src to dst (strcat). */

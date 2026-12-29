@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criCbTbl.h"
 
 typedef signed char Sint8;
 typedef char Char8;
@@ -25,9 +26,6 @@ typedef struct srd_obj {
     int h_fd;
     int err_code;
 } SRD_OBJ, *SRD;
-
-extern int Forward33B568_33B688(void);
-extern int Forward33B5C8_33B6B8(void);
 
 __attribute__((section(".text.SRD_ReqRdHst")))
 Bool SRD_ReqRdHst(SRD srd, int h_fd, Sint32 h_skpos, Uint64 h_byte, void *h_buf)

@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/criFs.h"
 
 extern void toUpperStr(char *s);
 extern char *getDevice(char *name);
@@ -10,9 +11,9 @@ struct DEVENT { void *dev; char name[12]; };
 extern struct DEVENT D_00755E80[32];
 
 __attribute__((section(".text.addDevice")))
-void *addDevice(char *name, void *(*openfn)(void))
+CvFsDevIf *addDevice(char *name, void *(*openfn)(void))
 {
-    void *d;
+    CvFsDevIf *d;
     char *dst;
     int i;
 

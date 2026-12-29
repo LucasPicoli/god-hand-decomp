@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/lsc.h"
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
 
@@ -7,7 +8,6 @@ extern int adxt_GetOutPan();
 extern int NoOp_33E6B0();
 extern int D_003D1E70[];
 extern void AIXSJD_ExecHndl();
-extern int Tramp_003356B0_00335610();
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
 extern int isEffectiveVer();
@@ -132,7 +132,8 @@ int func_003355C8(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     func_00335CD8();
-    r = Tramp_003356B0_00335610(s0, s1);
+    /* casts: s0 is the LSC object and s1 the file name, held as ints here */
+    r = Tramp_003356B0_00335610((LSC_OBJ *)s0, (char *)s1);
     func_00335CE0();
     return r;
 }

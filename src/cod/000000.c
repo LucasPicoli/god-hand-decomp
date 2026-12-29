@@ -14,10 +14,13 @@
 #include "godhand/MpvHandle.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/IopXfer.h"
+#include "godhand/lsc.h"
 #include "godhand/cObj.h"
 #include "godhand/cIDObj.h"
 #include "godhand/cDvd.h"
 #include "godhand/DogRace.h"
+#include "godhand/criFs.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -839,7 +842,7 @@ int Obj0000_PostInc_D_003D1428_32A148(void) {
 int D_003D84B0;
 
 __attribute__((section(".text.Obj0000_Increment_D_003D84B0_3320E0")))
-void Obj0000_Increment_D_003D84B0_3320E0(void) {
+void Obj0000_Increment_D_003D84B0_3320E0(int arg, char *buf, int size) {
     D_003D84B0 += 1;
 }
 
@@ -983,13 +986,6 @@ void CustomIDWork_ResetMoveOffsetPos(char *a0) {
     *(int *)(ptr + 0x34) = 0;
 }
 
-void cvFsCallUsrErrFn(void *, void *, int);
-
-__attribute__((section(".text.cvFsError")))
-void cvFsError(void *a0) {
-    cvFsCallUsrErrFn(&D_003D8408, a0, 0);
-}
-
 __attribute__((section(".text.Tramp_003A52F0_00333AD8")))
 void Tramp_003A52F0_00333AD8(void) {
     extern void func_003A52F0(void *a0, int a1, int a2);
@@ -1101,8 +1097,8 @@ void Obj0000_Set_Field_3BC_Triple(MpvHandle *hn, int no, SjObj *sj, void (*cb)(i
 }
 
 __attribute__((section(".text.Tramp_003356B0_00335610")))
-void Tramp_003356B0_00335610(int a0, int a1) {
-    LSC_EntryFileRange(a0, a1, 0, 0, 0xFFFFF);
+int Tramp_003356B0_00335610(LSC_OBJ *lsc, char *fname) {
+    return LSC_EntryFileRange(lsc, fname, 0, 0, 0xFFFFF);
 }
 
 __attribute__((section(".text.Obj0000_Set_D_00766D44_Check_Field_188_NE_2")))
@@ -2019,9 +2015,8 @@ extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_334500")))
 int Forward3A52F0_334500(int a0) { return func_003A52F0(a0, 0, 0x30); }
 
-extern int htCiGetFileSize64(void);
 __attribute__((section(".text.Forward334310_334B20")))
-int Forward334310_334B20(void) { return htCiGetFileSize64(); }
+long Forward334310_334B20(char *name) { return htCiGetFileSize64(name); }
 
 extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_335CE8")))
@@ -2098,11 +2093,11 @@ int Forward33B5C8_33B670(void) { return svm_unlock(1); }
 
 extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B688")))
-int Forward33B568_33B688(void) { return svm_lock(2); }
+void Forward33B568_33B688(void) { svm_lock(2); }
 
 extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B6A0")))
-int Forward33B568_33B6A0(void) { return svm_lock(4); }
+void Forward33B568_33B6A0(void) { svm_lock(4); }
 
 extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B6B8")))

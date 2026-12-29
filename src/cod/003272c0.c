@@ -1,7 +1,10 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/lsc.h"
 #include "godhand/MpvDec.h"
 #include "godhand/adxbObj.h"
 #include "godhand/adxsjd.h"
+#include "godhand/iopReq.h"
+#include "godhand/criFs.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -22,7 +25,6 @@ extern void func_00335D18(int, int);
 extern int Obj35C0_IsIndexedSet_1F3C_C380(int, int);
 extern int GetArrayElemA0C_35A1C8(int, int);
 extern void *getElemInfPtr(void *, int);
-extern void LSC_CallErrFunc(void *);
 extern void ADXSTM_Stop(void *);
 extern void func_00335848(void *);
 extern int D_00454CD8;
@@ -43,7 +45,6 @@ extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
 extern void MPS_GetSysHd(int a0, int *a1, int a2);
-extern void SRD_SetHistory(int);
 extern void Forward3A52F0_334500(void *);
 extern int D_00454948[];
 extern void Thunk_func_0033B658(void *sp);
@@ -732,9 +733,10 @@ int func_00334BD8(int a0, int a1)
     case 0xC8: r = htci_getnumtr_upper(); break;
     case 0xC9: r = htci_getnumtr_lower(); break;
     case 0xCA:
-    case 0xCC: r = htci_filesize_upper(); break;
+    /* (char *), (void *): retail passes the handle through */
+    case 0xCC: r = htci_filesize_upper((char *)a0); break;
     case 0xCB:
-    case 0xCD: r = htci_filesize_lower(); break;
+    case 0xCD: r = htci_filesize_lower((void *)a0); break;
     case 0x12B: r = 1; break;
     }
     return r;

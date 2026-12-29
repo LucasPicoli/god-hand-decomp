@@ -52,6 +52,13 @@ extern IopXfer D_003D84C0[IOPXFER_SLOTS];
 extern IopXfer *D_003E31A8;             /* PS2RNA's slot */
 extern IopXfer *D_003E9068;             /* SJX's slot */
 
+/* Creates the IOP half of slot id; 0 on failure. */
+extern int dtx_create_rmt(int id, int buf, int dest, int size);
+/* Opens slot id on buf for IOP address dest; 0 on failure. */
+extern IopXfer *func_00332178(unsigned int id, char *buf, unsigned int dest, int size);
+/* The receive and fill callbacks func_00332178 installs. */
+extern void Obj0000_Increment_D_003D84B0_3320E0(int arg, char *buf, int size);
+extern void dtx_def_sndcbf(int arg, char *buf, int size);
 /* Waits for the slot's send to finish, destroys its remote object and clears the slot. */
 extern void DTX_Destroy(IopXfer *x);
 

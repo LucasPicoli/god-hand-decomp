@@ -1,8 +1,6 @@
 /* cygnus-2.96 matched TU. */
-
-extern int Forward33B568_33B688(void);
-extern void SRD_Destroy(void *a0);
-extern int Forward33B5C8_33B6B8(void);
+#include "godhand/iopReq.h"
+#include "godhand/criCbTbl.h"
 
 /* MATCH via cygnus-2.96 +drop-freorder. state dispatch on func_003312B0(f1C); cases 0/3/9 act, rest tail-call. */
 

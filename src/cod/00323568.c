@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
+#include "godhand/criFs.h"
 
-extern void cvFsError(void *a0);
 extern void func_00330910(void *a0);
 extern void ADXSTM_BindFile(int a0, int a1, int a2, int a3, int t0);
 extern void ADXSTM_ReleaseFile(int a0);

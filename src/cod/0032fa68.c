@@ -1,10 +1,11 @@
+/* cygnus-2.96 matched TU. */
 /* cygnus-2.96: CRI AIX header parse / chunk server (0x32F988..). */
 
 #include "godhand/criAix.h"
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/mwPlyOpen.h"
 
-extern void Obj33F8_Tramp_0033F130_FCB0(const char *msg);
 
 extern inline int aix_be32(const unsigned char *p)
 {
@@ -76,4 +77,32 @@ void aixsjd_decode_exec_adx(AixDmx *d)
     sj->vt->putChunk(sj, 0, &ck);
     sj->vt->ungetChunk(sj, 1, &tail);
     d->total += dst.len;
+}
+
+/* Server step of one AIX decoder, only while unk00 is 1: stat 1 parses the file header. Stat 2
+ * with unk03 clear demultiplexes packets (running that once more when it returns -1) or, for a
+ * stream without a header (noHdr 1), passes the data through. Any other value does nothing.
+ * func_0032FAD8 has to be defined above: with only a prototype, 1 word differs (of 45). */
+__attribute__((section(".text.func_003301B0")))
+void func_003301B0(AixDmx *d)
+{
+    if (d->unk00 != 1)
+        return;
+    if (d->stat == 1) {
+        func_0032FAD8(d);
+        return;
+    }
+    if (d->stat != 2)
+        return;
+    if (d->unk03 != 0)
+        return;
+    switch (d->noHdr) {
+    case 0:
+        if (func_0032FC38(d) == -1)
+            func_0032FC38(d);
+        return;
+    case 1:
+        aixsjd_decode_exec_adx(d);
+        return;
+    }
 }

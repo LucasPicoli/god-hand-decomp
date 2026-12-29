@@ -894,6 +894,7 @@
 !src/cod/00335dd8.c
 !src/cod/00336498.c
 !src/cod/00336a40.c
+!src/cod/00336b00.c
 !src/cod/00337398.c
 !src/cod/003381b0.c
 !src/cod/00339430.c
@@ -1447,6 +1448,7 @@
 !src/cod/00344680.c
 !src/cod/00329d78.c
 !src/cod/00335638.c
+!src/cod/003356b0.c
 !src/cod/003245b0.c
 !src/cod/00328fa0.c
 !src/cod/00346410.c
@@ -2201,6 +2203,8 @@
 !src/cod/0033c708.c
 !src/cod/00350150.c
 !src/cod/00331ce0.c
+!src/cod/00331db8.c
+!src/cod/00332178.c
 !src/cod/0033d2d0.c
 !src/cod/003597d0.c
 !src/cod/0033f690.c
@@ -3318,7 +3322,7 @@
 !include/godhand/adxbObj.h
 !include/godhand/adxPd.h
 !include/godhand/adxInit.h
-!include/godhand/StmReqRing.h
+!include/godhand/lsc.h
 !include/godhand/StmQuery.h
 !include/godhand/StmPos.h
 !include/godhand/StageBuf.h
@@ -3336,7 +3340,6 @@
 !include/godhand/MpvDec.h
 !include/godhand/MemFile.h
 !include/godhand/EspDataBank.h
-!include/godhand/CallbackTbl.h
 !include/godhand/ADXStm.h
 !include/godhand/pl00.h
 !include/godhand/cOl0e.h
@@ -4107,6 +4110,7 @@
 !src/cod/00331110.c
 !src/cod/00331310.c
 !src/cod/00331458.c
+!src/cod/003315d8.c
 !src/cod/00331718.c
 !src/cod/00331900.c
 !src/cod/00332a60.c
@@ -4727,6 +4731,7 @@
 !include/godhand/cIDBaseScreen.h
 !include/godhand/capVu0.h
 !include/godhand/eeKernel.h
+!include/godhand/eeKernelFn.h
 !include/godhand/fpu.h
 !include/godhand/gsLoadImage.h
 !include/godhand/gsPacket.h

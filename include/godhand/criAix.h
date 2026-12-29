@@ -78,5 +78,9 @@ typedef struct AixDmx {
 
 extern int aixsjd_parse_file_header(unsigned char *ptr, int len, AixInfo *info);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
+/* Demultiplexes packets; func_003301B0 calls it again when it returns -1. */
+extern int func_0032FC38(AixDmx *dmx);
+/* One server step of a decoder. */
+extern void func_003301B0(AixDmx *d);
 
 #endif /* GODHAND_CRIAIX_H */
