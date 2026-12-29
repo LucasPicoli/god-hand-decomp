@@ -4,6 +4,8 @@
 #include "godhand/globals.h"
 #include "godhand/mwsfHn.h"
 #include "godhand/MpvDec.h"
+#include "godhand/iopReq.h"
+#include "godhand/eeKernelFn.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
@@ -28,9 +30,6 @@ extern void *getElemInfPtr(void *a, int b);
 extern void Forward3B0640_33F3D0(int a0, int a1);
 extern int sfmps_CopySj(int a0, int a1, int a2, int a3);
 extern int GetArrayElemA0C_35A1C8(int a0, int a1);
-extern void func_003B1F28(int a0, int a1);
-extern void func_00331D40(int a0, int a1, int a2);
-extern void func_00331D78(void);
 extern char D_003D9150[];
 extern void dvCiExecHndl(char *a0);
 extern char D_003D9FE0[];
@@ -585,10 +584,10 @@ int func_00331E70(int a0, int a1, int a2) {
     s0 = a0;
     s1 = a1;
     s2 = a2;
-    func_00331D40(a0, a1, a2);
+    func_00331D40();
     r = sceIoctl(s0, s1, s2);
     if (r < 0) {
-        func_003B1F28((int)&D_00454110, r);
+        func_003B1F28(D_00454110, r);
     }
     func_00331D78();
     return r;
@@ -597,7 +596,7 @@ int func_00331E70(int a0, int a1, int a2) {
 __attribute__((section(".text.func_00331FA8")))
 int func_00331FA8(int a0, int a1, int a2) {
     int s0;
-    func_00331D40(a0, a1, a2);
+    func_00331D40();
     s0 = sceRead(a0, a1, a2);
     if (s0 < 0) {
         func_003B1F28(D_00454170, s0);

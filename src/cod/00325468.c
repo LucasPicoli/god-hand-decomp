@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxm.h"
 #include "godhand/eeKernel.h"
+#include "godhand/lsc.h"
 
 extern void Thunk_func_0033B658(void *p);
 extern void Thunk_func_0033B670(void *p);
@@ -92,7 +93,7 @@ int SFH_AnlyFtrGopN(void *arg0, int arg1, int *arg2) {
 }
 
 __attribute__((section(".text.LSC_CallErrFunc")))
-void LSC_CallErrFunc(void *fmt, ...) {
+void LSC_CallErrFunc(const char *fmt, ...) {
     vsprintf(D_003DA4D8, fmt, (char *)__builtin_next_arg(fmt) - 0x38);
     if (D_003DA4D0)
         D_003DA4D0(D_003DA4D4, D_003DA4D8);

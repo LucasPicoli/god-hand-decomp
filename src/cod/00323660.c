@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criFs.h"
+#include "godhand/iopReq.h"
 #include "godhand/globals.h"
 
 extern void adxf_SetCmdHstry(int a, int b, void *c, void *d, int e);
@@ -10,8 +11,6 @@ extern void Forward33BC48_33BD48(void);
 extern void Forward33BC48_33BD60(void);
 extern void Forward33BC48_33BD90(void);
 extern int MWSFD_GetUsePicUsr(void);
-extern void SRD_SetHistory(int);
-extern void SRD_SceClose(int);
 
 __attribute__((section(".text.func_00323660")))
 void *func_00323660(void *a0, void *a1) {

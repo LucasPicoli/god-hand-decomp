@@ -4,11 +4,11 @@
 #include "godhand/adxm.h"
 #include "godhand/adxbObj.h"
 #include "godhand/adxsjd.h"
+#include "godhand/criFs.h"
 
 extern void func_00324C50(void);
 extern void func_0032AF88(void);
 extern void func_0033F590(void);
-extern long long Forward334310_334B20(void);
 extern void SfdLib_init(void);
 extern void MwsfdSvr_leaveServer(void);
 extern void ADXT_Destroy(void);
@@ -17,7 +17,6 @@ extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
-extern long long htCiGetFileSize64(void);
 extern void ADXT_Stop(int a);
 extern void viBufStopDMA(int a);
 extern void (*D_003D1418)(void);
@@ -56,8 +55,8 @@ int func_00324930(void) {
 }
 
 __attribute__((section(".text.htci_filesize_upper")))
-long long htci_filesize_upper(void) {
-    return Forward334310_334B20() >> 32;
+int htci_filesize_upper(char *name) {
+    return Forward334310_334B20(name) >> 32;
 }
 
 __attribute__((section(".text.mfCiGetFileSize")))
@@ -131,8 +130,8 @@ int before__C9type_infoRC9type_info(int *a0, int *a1) {
 }
 
 __attribute__((section(".text.htCiGetFileSize")))
-int htCiGetFileSize(void) {
-    return htCiGetFileSize64();
+int htCiGetFileSize(char *name) {
+    return htCiGetFileSize64(name);
 }
 
 __attribute__((section(".text.MWSFLSC_IsFsStatErr")))

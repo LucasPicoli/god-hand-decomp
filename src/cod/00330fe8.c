@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criCbTbl.h"
 #include "godhand/mwsfsvr.h"
 
 extern void srd_reset_obj(void);
@@ -37,8 +38,6 @@ typedef struct SRD_OBJ {
 extern SRD_OBJ D_003D8410;      /* srd_obj, the only object */
 extern volatile Sint32 D_003D8470;   /* srd_create_cnt; volatile keeps the lui+addiu address and the slot order retail has */
 
-extern void Forward33B568_33B688(void);  /* SVM_Lock */
-extern int Forward33B5C8_33B6B8(void);  /* SVM_Unlock */
 
 
 /* Takes the one sector-read object if it is free; NULL when it is in use. */

@@ -2,11 +2,10 @@
 #include "godhand/iopReq.h"
 #include "godhand/ADXStm.h"
 #include "godhand/globals.h"
+#include "godhand/eeKernelFn.h"
 
 extern char D_00453F18[];
 
-extern void func_003B1F28(char *fmt, ...);  /* scePrintf */
-extern void SRD_SetHistory(int code);
 extern int sceCdBreak(void);
 extern int sceCdSync(int mode);
 

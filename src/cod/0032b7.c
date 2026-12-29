@@ -1,6 +1,9 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
+#include "godhand/iopReq.h"
+#include "godhand/lsc.h"
+#include "godhand/criCbTbl.h"
 
 #define BSWAP_U16(_val) (Uint16)((*(Uint16*)_val >> 8) | (*(Uint16*)_val << 8))
 
@@ -17,11 +20,8 @@ Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz) {
 }
 
 extern void Obj33F8_Tramp_0033F130_FCB0(int);
-extern void LSC_CallErrFunc(int);
 extern void func_0033F130(int);
 extern int Obj3270_GetField_2C(int);
-extern int Forward33B568_33B6A0(void);
-extern int Forward33B5C8_33B6D0(void);
 
 __attribute__((section(".text.func_0032DEC8")))
 void func_0032DEC8(int a0, int a1) {
@@ -44,7 +44,7 @@ void func_0032DF38(int a0, int a1) {
 __attribute__((section(".text.func_00335CA8")))
 void func_00335CA8(int a0, int a1) {
     if (a0 == 0) {
-        LSC_CallErrFunc((int)D_00454FA0);
+        LSC_CallErrFunc(D_00454FA0);
     } else {
         *(unsigned char *)((char *)a0 + 0x3) = a1;
     }

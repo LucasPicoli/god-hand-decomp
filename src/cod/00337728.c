@@ -22,7 +22,6 @@ extern void DTX_Init(void);
 extern void func_00337A00(void);
 extern void ps2rna_init_psj(void);
 extern int sceSifAllocIopHeap(int size);
-extern IopXfer *func_00332178(int a0, int a1, int a2, int a3);
 extern void func_00332378(IopXfer *x, void *cb, int a2);
 extern void func_00332388(IopXfer *x, void *cb, int a2);
 extern void ps2rna_rcvcbf(int a, int *p);
@@ -63,7 +62,8 @@ void PS2RNA_Init(void)
         ADXPS2_PrintfErr(D_00455480, 0x8D0, D_003E075C);
 
         D_003E0760 = (D_003E075C + 0x40) & -0x40;
-        D_003E31A8 = func_00332178(1, D_003E0758, D_003E0760, D_003E31AC);
+        /* (char *): the buffer's address is kept in an int global */
+        D_003E31A8 = func_00332178(1, (char *)D_003E0758, D_003E0760, D_003E31AC);
         if (D_003E31A8 == 0) {
             ADXPS2_PrintfErr(D_00455600);
             for (;;)

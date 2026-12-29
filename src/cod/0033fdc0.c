@@ -2,10 +2,10 @@
 #include "godhand/criDtr.h"
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
+#include "godhand/eeKernelFn.h"
 
 extern void ADXPS2_PrintfErr(const char *fmt, ...);
 extern void SJ_SplitChunk(SjChunk *in, int n, SjChunk *out, SjChunk *rest);
-extern void SyncDCache(void *start, void *end);
 extern int func_003B2148(IopXferDma *dma, int ch);
 
 __attribute__((section(".text.DTR_ExecHndl")))

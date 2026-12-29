@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/lsc.h"
 #include "godhand/criCbTbl.h"
 
-extern void LSC_CallErrFunc();
 extern void func_00335950();
 extern void sfadxt_WtPause(void *, void *, int);
 

@@ -1,71 +1,46 @@
 #include "godhand/globals.h"
-typedef struct FsCacheEnt {
-    int unk00;
-    char *name;
-    int sum;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int loaded;
-    int unk1C;
-} FsCacheEnt;
+#include "godhand/lsc.h"
+#include "godhand/devPath.h"
 
-typedef struct FsCacheCtl {
-    char pad00[2];
-    unsigned char active;
-    char pad03[0x14 - 3];
-    int unk14;
-    int unk18;
-    int unk1C;
-    int cur;
-    int num;
-    void *handle;
-    int unk2C;
-    char pad30[8];
-    FsCacheEnt ent[1];
-} FsCacheCtl;
-
-extern unsigned int strlen(const char *s);
-extern void LSC_CallErrFunc(char *fmt, ...);
 extern int ADXSTM_StopNw(void *h);
 extern int ADXSTM_ReleaseFileNw(void *h);
-extern int ADXSTM_BindFileNw(void *h, char *name, int a, int b, int c);
+extern int ADXSTM_BindFileNw(void *h, char *fname, void *dir, int ofst, int fsct);
 extern void ADXSTM_SetEos(void *h, int a);
 extern int func_00328C80(void *h, int a, int b);
 extern int func_003280D8(void *h, int a);
 extern int func_003281C8(void *h);
 
 __attribute__((section(".text.lsc_StatWait")))
-void lsc_StatWait(FsCacheCtl *self)
+void lsc_StatWait(LSC_OBJ *lsc)
 {
-    FsCacheEnt *e = &self->ent[self->cur];
+    LSC_SINFO *si = &lsc->sinfo[lsc->rpos];
     char *name;
     unsigned int len;
     unsigned int i;
     int sum;
 
-    if (self->num > 0) {
-        ADXSTM_StopNw(self->handle);
-        ADXSTM_ReleaseFileNw(self->handle);
-        name = e->name;
+    if (lsc->nstm > 0) {
+        ADXSTM_StopNw(lsc->fp);
+        ADXSTM_ReleaseFileNw(lsc->fp);
+        name = si->fname;
         len = strlen(name);
         sum = 0;
         for (i = 0; i < len; i++) {
             sum += (unsigned char)name[i];
         }
-        if (sum != e->sum) {
-            LSC_CallErrFunc(D_00455000, e->name, len, sum);
+        if (sum != si->namesum) {
+            LSC_CallErrFunc(D_00455000, si->fname, len, sum);
             return;
         }
-        ADXSTM_BindFileNw(self->handle, e->name, e->unk0C, e->unk10, e->unk14);
-        ADXSTM_SetEos(self->handle, e->unk14);
-        self->unk2C = e->unk14;
-        e->unk1C = 0;
-        self->active = 0;
-        func_00328C80(self->handle, self->unk14, self->unk18);
-        func_003280D8(self->handle, 0);
-        func_003281C8(self->handle);
-        self->active = 1;
-        e->loaded = 1;
+        ADXSTM_BindFileNw(lsc->fp, si->fname, si->dir, si->ofst, si->fsct);
+        ADXSTM_SetEos(lsc->fp, si->fsct);
+        lsc->fsct = si->fsct;
+        si->rdsct = 0;
+        lsc->rdflg = 0;
+        func_00328C80(lsc->fp, lsc->bufmin, lsc->bsize);
+        func_003280D8(lsc->fp, 0);
+        func_003281C8(lsc->fp);
+        lsc->rdflg = 1;
+        si->stat = LSC_SI_STARTED;
     }
 }

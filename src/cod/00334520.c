@@ -2,6 +2,7 @@
  * reset the read state. */
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 #define SECTOR_SHIFT  11
 #define SECTOR_MASK   0x7FF
 
@@ -33,9 +34,6 @@ typedef struct HostFileHn {
 extern void func_00334008(void *dev, char *msg);
 extern HostFileHn *htci_alloc(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
-extern long htCiGetFileSize64(void *dev);
-extern void SRD_SetHistory(int tag);
-extern int SRD_SceOpen(char *name, int mode);
 extern void Forward3A52F0_334500(HostFileHn *f);
 
 __attribute__((section(".text.htCiOpen")))

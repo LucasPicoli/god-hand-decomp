@@ -1,14 +1,15 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
+#include "godhand/globals.h"
 
-extern void (*D_003D8404)(int);
-extern int D_003D8408;
 extern int D_003E0710;
 extern int D_003E0708;
 
 __attribute__((section(".text.cvFsCallUsrErrFn")))
-void cvFsCallUsrErrFn(void) {
+void cvFsCallUsrErrFn(void *obj, const char *msg, int arg) {
     if (D_003D8404 != 0) {
-        D_003D8404(D_003D8408);
+        /* cast: globals.h has the callback's address as an int */
+        ((void (*)(int, const char *, int))D_003D8404)(D_003D8408, msg, arg);
     }
 }
 

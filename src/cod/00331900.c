@@ -3,8 +3,6 @@
 #include "godhand/globals.h"
 
 extern void srd_wait_hst(IopReq *hst);
-extern void SRD_SetHistory(int code);
-extern long long func_00331DB8(int fd, long long pos, int whence);
 extern long long func_00331FA8(int fd, void *buf, int size);
 extern int func_00331E70(int fd, int mode, int *res);
 

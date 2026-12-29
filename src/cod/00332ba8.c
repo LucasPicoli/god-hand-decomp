@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
 
 extern const char D_00454458[];
 extern const char D_00454960[];
-extern long long Forward334310_334B20(void *hn);
 extern struct E_htci D_003D9FE0[13];
 extern struct E_cvfs D_003D9150[40];
 

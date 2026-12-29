@@ -1,4 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criFs.h"
+#include "godhand/iopReq.h"
+#include "godhand/eeKernelFn.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
@@ -7,12 +10,8 @@ extern int DTX_CallUrpc(int a0, int a1, int a2, void *a3, int t0);
 extern int (*D_007588B8)(void);
 extern void Forward33B568_33B658(void);
 extern void Forward33B5C8_33B670(void);
-extern void cvFsError(void *a0);
 extern char D_00453430;
 extern char D_00453450;
-extern void func_00331D40(void);
-extern void func_003B1F28(char *a0, int a1);
-extern void func_00331D78(void);
 extern char D_00454130;
 
 __attribute__((section(".text.PS2RNA_FinishIopSnd")))
@@ -63,10 +62,10 @@ int cvFsGetStat(int *a0) {
 }
 
 __attribute__((section(".text.SRD_SceOpen")))
-int SRD_SceOpen(int a0, int a1) {
+int SRD_SceOpen(char *path, int mode) {
     int s0;
     func_00331D40();
-    s0 = sceOpen(a0, a1);
+    s0 = sceOpen(path, mode);
     if (s0 < 0) {
         func_003B1F28(&D_00454130, s0);
     }

@@ -1,6 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criSj.h"
+#include "godhand/criAix.h"
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 
 extern void NoOp_33E6A8(void);
 extern void func_00329AF0(void);
@@ -34,7 +36,6 @@ extern void AC3CNV_Stop(void);
 extern void func_003A52F0(int, int, int);
 extern void sjmem_Reset(int);
 extern void sjuni_Destroy(int);
-extern void SRD_SetHistory(int);
 extern void sceCdSync(int);
 extern void adxstm_OpenCvfs(int);
 extern void Tramp_Obj3270_Tramp_0033D040_7728_32BB20(int);
@@ -56,7 +57,6 @@ extern void func_00335CD8(void);
 extern void LSC_ResetEntry(int);
 extern void func_00335CE0(void);
 extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void func_003301B0(int);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void Obj0000_Set_D_003D1410_And_D_003D1414_32AB58(int);
 extern void adxf_Close(int);
@@ -294,7 +294,8 @@ void func_00335848(int a0) {
 __attribute__((section(".text.AIXSJD_ExecHndl")))
 void AIXSJD_ExecHndl(int a0) {
     Obj33F8_Tramp_0033B658_FC70();
-    func_003301B0(a0);
+    /* (AixDmx *): the decoder is held as an int here */
+    func_003301B0((AixDmx *)a0);
     Obj33F8_Tramp_0033B670_FC88();
 }
 

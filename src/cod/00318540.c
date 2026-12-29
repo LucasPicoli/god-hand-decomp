@@ -1,9 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/iopReq.h"
+#include "godhand/eeKernelFn.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/criStm.h"
 
-extern int D_003D8410;
-extern void func_003A52F0(void *a0, int a1, int a2, int a3);
 
 __attribute__((section(".text.func_00318540")))
 int func_00318540(cGameObj *a0) {
@@ -20,10 +22,36 @@ int func_00318540(cGameObj *a0) {
 }
 
 __attribute__((section(".text.srd_reset_obj")))
-void srd_reset_obj(int a0, int a1, int a2, int a3) {
+void srd_reset_obj(void) {
     int tmp = D_003D8448;
     (void)tmp;
-    func_003A52F0(&D_003D8410, 0, 0x38, a3);
+    func_003A52F0(&D_003D8410, 0, 0x38);
+}
+
+
+extern char D_00453E30[];
+extern char D_00453E70[];
+
+/* Gives the sector-read object back. A pointer to anything else is only reported. A request that is
+ * waiting or being read is reported too, and the object is reset all the same.
+ * srd_reset_obj has to be defined earlier in this file: with only its prototype, 41 for 40
+ * instructions. */
+__attribute__((section(".text.SRD_Destroy")))
+void SRD_Destroy(IopReq *srd)
+{
+    Forward33B568_33B688();
+    if (srd != &D_003D8410) {
+        func_003B1F28(D_00453E30, srd, &D_003D8410);
+    } else {
+        if (srd->state != SRD_STAT_IDLE && srd->state != SRD_STAT_DONE &&
+            srd->state != SRD_STAT_ERR) {
+            func_003B1F28(D_00453E70);
+        }
+        srd_reset_obj();
+        D_003D8410.used = 0;
+        D_003D8474++;
+    }
+    Forward33B5C8_33B6B8();
 }
 
 __attribute__((section(".text.htCiSetOpenMode")))

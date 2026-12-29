@@ -1,6 +1,8 @@
 #include "godhand/libcdvd.h"
 
 typedef signed char Sint8;
+#include "godhand/criCbTbl.h"
+#include "godhand/iopReq.h"
 typedef char Char8;
 typedef int Sint32;
 typedef unsigned int Uint32;
@@ -24,9 +26,6 @@ typedef struct srd_obj {
     int err_code;
 } SRD_OBJ, *SRD;
 
-extern int Forward33B568_33B688(void);
-extern int Forward33B5C8_33B6B8(void);
-extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
 
 __attribute__((section(".text.SRD_ReqRdDvd")))

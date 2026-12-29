@@ -1,19 +1,16 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/lsc.h"
 
 extern void func_00335CD8(void);
 extern void func_00335CE0(void);
 
-/* MATCH via cygnus-2.96. */
-
-
-
-
+/* LSC_EntryFileRange between the library's lock and unlock calls. */
 __attribute__((section(".text.func_00335638")))
-int func_00335638(int a0, int a1, int a2, int a3, int t0)
+int func_00335638(LSC_OBJ *lsc, char *fname, void *dir, int ofst, int fsct)
 {
-    int r;
+    int sid;
     func_00335CD8();
-    r = LSC_EntryFileRange(a0, a1, a2, a3, t0);
+    sid = LSC_EntryFileRange(lsc, fname, dir, ofst, fsct);
     func_00335CE0();
-    return r;
+    return sid;
 }
