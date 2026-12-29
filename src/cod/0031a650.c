@@ -1,10 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/drawQueue.h"
 
-extern void func_0014FF00(void *, void *, void *, void *);
+extern void func_0014FF00(void *, int, void *, void *);
 extern int D_007476B0;
 
 __attribute__((section(".text.func_0031A650")))
-void func_0031A650(void *a0, int a1, void *a2, void *a3, void *a4)
+void func_0031A650(void *a0, int a1, int a2, void *a3, void *a4)
 {
     int flags;
     int idx;

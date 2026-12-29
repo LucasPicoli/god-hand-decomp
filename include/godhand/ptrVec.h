@@ -46,6 +46,23 @@ static __inline__ int PtrVecRef_hasRoom(PtrVecRef *l)
 }
 
 extern PtrVecRef D_00754C30;            /* every registered object */
+extern PtrVecRef D_00754C50;            /* objects func_0031D3D0 adds (0x31D614) */
 extern PtrVecRef D_00754C58;            /* every other object */
+
+/* The first entry of [first, last) that equals *val, or last. tag is the iterator category
+ * of STL's __find, called by the inlined find: not read; retail's callers pass 0 (0x30F924,
+ * 0x30F960). */
+void **func_00312DB8(void **first, void **last, void **val, void *tag);
+
+/* Allocate list's vector, empty, with room for count pointers (0028e580.c). */
+void PtrVec_create(PtrVecRef *list, unsigned int count);
+
+/* Unless bit 0x08000000 of D_00747A78 is set, run func_00319520 on every entry of list
+ * (002c4de0.c). */
+void ForwardListEntries_2C5470(PtrVecRef *list);
+
+/* One pass over the list of every object (D_00754C30): release those not yet released, and
+ * age, then delete and drop, the released ones. */
+void func_0030F8B0(void);
 
 #endif /* GODHAND_PTRVEC_H */

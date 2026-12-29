@@ -21,7 +21,6 @@ extern int irand(void);
 extern cGameObj *cEmManage_CreateItem(cEmManage *self, const cVec *pos, int id, unsigned int arg);
 extern void cOme9_setSwell(int a0);
 extern int cMessage_deleteMessNo(cMessage *self, unsigned short messNo);
-extern void func_002C9B78(int *p, int a, unsigned char b);
 extern const int D_004295C0[9];
 
 /* Counts the box timer down one frame; 1 once it has run out. unsigned char,

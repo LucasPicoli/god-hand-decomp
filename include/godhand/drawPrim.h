@@ -71,8 +71,9 @@ extern void Draw_Poly_sc(void *v, int color);
  * parameters as func_002DAA40 passes them). */
 void drawCircleLine(const void *p0, const void *p1, float r, unsigned int col);
 
-/* A textured four-point polygon into the packet (assembly); returns the next packet position. */
-void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
-                      int t0, int t1, void *cfg, int t3, int extra);
+/* Build a textured quad and queue it (0015bcf0.c); returns the packet, or 0 (0x15BD50,
+ * 0x15C3D8). */
+void *Gp_draw_polyFT4(void *verts, unsigned int color, int screen, void *tex,
+                      int tbp, int cbp, void *cfg, int kind, int prio);
 
 #endif /* GODHAND_DRAWPRIM_H */

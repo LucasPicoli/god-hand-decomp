@@ -49,6 +49,10 @@ typedef struct cScrSprite {
 
 /* Bits of cScrTexCfg.mode (func_0015DB30 tests them). */
 #define SCR_TEX_RECT  0x01              /* use the texel window u0..v1 */
+#define SCR_TEX_CUT1  0x04              /* pull vertex 1 toward vertex 0 by cutX, cutY (0x15C208) */
+#define SCR_TEX_CUT0  0x08              /* pull vertex 0 toward vertex 1 by cutX, cutY (0x15C2C0) */
+#define SCR_TEX_CORNERS 0x10            /* one texel position per corner (0x15C1B8) */
+#define SCR_TEX_CLAMP 0x80              /* use clamp as the GS CLAMP value (0x15C358, 0x15C860) */
 #define SCR_TEX_TEST  0x20              /* use test as the packet's GS TEST value */
 
 /* The texture draw config the packet builders take: a mode word, then the
@@ -59,9 +63,17 @@ typedef struct cScrTexCfg {
     float v0;                           /* 0x08 */
     float u1;                           /* 0x0C */
     float v1;                           /* 0x10 */
-    char unk14[0x30 - 0x14];
+    float u2;                           /* 0x14 SCR_TEX_CORNERS: (u0,v0) (u1,v1) (u2,v2) (u3,v3) */
+    float v2;                           /* 0x18 */
+    float u3;                           /* 0x1C */
+    float v3;                           /* 0x20 */
+    float cutX;                         /* 0x24 SCR_TEX_CUT0/1: fraction of the top edge kept */
+    float cutY;                         /* 0x28 */
+    char unk2C[4];
     unsigned long test;                 /* 0x30 GS TEST register value */
-    char unk38[0x50 - 0x38];
+    char unk38[8];
+    unsigned long clamp;                /* 0x40 GS CLAMP register value (0x15C364, 0x15C86C) */
+    char unk48[8];
 } cScrTexCfg;
 
 typedef char cScrTexCfg_size_check[sizeof(cScrTexCfg) == 0x50 ? 1 : -1];

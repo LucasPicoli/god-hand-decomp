@@ -1,8 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/tim2.h"
 
 __attribute__((section(".text.Tim2CalcBufWidth")))
-int Tim2CalcBufWidth(unsigned int a0, int a1) {
-    switch (a0) {
+int Tim2CalcBufWidth(unsigned int psm, int width) {
+    switch (psm) {
     case 0:
     case 1:
     case 2:
@@ -14,11 +15,11 @@ int Tim2CalcBufWidth(unsigned int a0, int a1) {
     case 0x31:
     case 0x32:
     case 0x3A:
-        return (a1 + 0x3F) / 0x40;
+        return (width + 0x3F) / 0x40;
     case 0x13:
     case 0x14:
-        a1 = (a1 + 0x3F) / 0x40;
-        return a1 + (a1 & 1);
+        width = (width + 0x3F) / 0x40;
+        return width + (width & 1);
     default:
         return 0;
     }

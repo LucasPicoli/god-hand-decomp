@@ -9,11 +9,20 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 
+/* The SDK's libvu0 types. */
+typedef int sceVu0IVECTOR[4] __attribute__((aligned(16)));
+typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
+
 /* v0 = v1 / q. */
 extern void sceVu0DivVector(void *v0, void *v1, float q);
 
 /* v0 = m0 * v1 (v0 may be v1). */
 extern void sceVu0ApplyMatrix(void *v0, void *m0, void *v1);
+
+/* v0 = the screen position of v1 through m0, in 12.4 fixed point (0030ab48.c). */
+void sceVu0RotTransPers(void *v0, void *m0, void *v1, int mode);
+/* v0 = v1 in 28.4 fixed point (0030a570.c). */
+void sceVu0FTOI4Vector(void *v0, void *v1);
 
 /* out = a + b (all four components). */
 void sceVu0AddVector(void *out, void *a, void *b);

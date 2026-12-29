@@ -15,7 +15,8 @@ typedef struct cIDPanelHead {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[0x5A - 0x48];
     signed char state;                  /* 0x5A */
-    char unk5B[0x60 - 0x5B];
+    signed char step;                       /* 0x5B the draw step (lb at 0x169530) */
+    char unk5C[0x60 - 0x5C];
     int result;                         /* 0x60 */
 } cIDPanelHead;                         /* 0x64 */
 

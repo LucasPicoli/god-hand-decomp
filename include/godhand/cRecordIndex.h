@@ -43,7 +43,7 @@ typedef struct cRecordIndex {
     int unk04;                              /* 0x04 */
     int unk08;                              /* 0x08 */
     unsigned int count;                     /* 0x0C number of valid indexes */
-    int limit;                              /* 0x10 highest index the caller may ask for */
+    unsigned int limit;                     /* 0x10 highest index the caller may ask for */
     signed char index[RECORDINDEX_INDEX_NUM]; /* 0x14 index -> record number (or skill id) */
     cCoreSaveCombo combo[CORESAVE_COMBO_SETS]; /* 0x94 combo copy saved during list modes 3/4 */
 } cRecordIndex;                         /* 0x16C: combo ends at 0x94 + 6 * 0x24 */
@@ -65,6 +65,15 @@ int func_002C8EF8(cRecordIndex *self);
  * has no stage, or any clear); mode 4 builds no index and resets every level-2
  * record to -1. */
 void func_002C90A0(cRecordIndex *self, unsigned char mode);
+/* Sort the first limit entries of index by the records' signed halfword at 0x14
+ * (002c9950.c). */
+void func_002C9950(cRecordIndex *self);
+/* With a table loaded: give the save record's skill index[index] level value; skill a level b;
+ * skill index[index] level -1. 002c9b78.c defines the three on int *, the record index's
+ * address. */
+void func_002C9BB0(int *self, int index, unsigned char value);
+void func_002C9B78(int *p, int a, unsigned char b);
+void func_002C9BF8(int *p, int index);
 /* 1 for record numbers 0x1A, 0x20, 0x5C and 0x5D, else 0; self isn't read. */
 int func_002C97C8(cRecordIndex *self, int id);
 /* List mode 5 to 16's step for record id: give a record owned from the start

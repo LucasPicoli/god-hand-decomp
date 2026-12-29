@@ -1,19 +1,6 @@
 /* sn-2.95.3-136: texture TEX0 / MIPTBP1-2 setup and per-level upload (0x3092E0). */
 #include "godhand/globals.h"
-typedef struct GsTex0 {
-    unsigned long TBP0 : 14;
-    unsigned long TBW : 6;
-    unsigned long PSM : 6;
-    unsigned long TW : 4;
-    unsigned long TH : 4;
-    unsigned long TCC : 1;
-    unsigned long TFX : 2;
-    unsigned long CBP : 14;
-    unsigned long CPSM : 4;
-    unsigned long CSM : 1;
-    unsigned long CSA : 5;
-    unsigned long CLD : 3;
-} GsTex0;
+#include "godhand/tim2.h"
 
 typedef struct TexHdr {
     char pad00[0xC];
@@ -31,7 +18,6 @@ typedef struct TexHdr {
     int mipOfs[1];              /* 0x40 */
 } TexHdr;
 
-extern int Tim2CalcBufWidth(unsigned int psm, int w);
 extern void func_003099D8(int psm, int tbp, int tbw, int w, int h, char *data);
 extern int Tim2CalcBufSize(int psm, int w, int h);
 

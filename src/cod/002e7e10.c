@@ -13,7 +13,6 @@ extern void cWorldLight_Set_LightData(void *a0, void *a1);
 extern float Adjust_theta(float f12);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern char D_00604700[];
 
 __attribute__((section(".text.func_002E7E10")))
 void func_002E7E10(char *p)
@@ -31,7 +30,8 @@ void func_002E7E10(char *p)
     if (*(unsigned char *)(p + 0x2CA) != 0) {
         VU0_LQC2(4, p + 0x2F0, 0x0);
         VU0_SQC2(4, buf, 0x0);
-        l = cWorldLight_Get_LightData2(D_00604700, *(unsigned short *)(p + 0x2B2), *(int *)(p + 0x2B4));
+        l = cWorldLight_Get_LightData2(&D_00604700,  /* casts: fields of p, read as bytes */
+                                       *(unsigned short *)(p + 0x2B2), *(int *)(p + 0x2B4));
         if (l == 0) return;
         m = p + 0x310;
         *(float *)(p + 0x304) = Adjust_theta(*(float *)(p + 0x304) + (float)*(unsigned char *)(p + 0x2CC) * 0.0174532924f);
@@ -63,7 +63,7 @@ void func_002E7E10(char *p)
         StoreVecFromFieldB0_2B6160(buf, p);
         /* (cVec *): the light's position inside the untyped p. */
         cVec_copy3((cVec *)(p + 0x370), buf);
-        cWorldLight_Del_LightData(D_00604700, *(unsigned short *)(p + 0x2B2), *(int *)(p + 0x2B4));
-        cWorldLight_Set_LightData(D_00604700, p + 0x360);
+        cWorldLight_Del_LightData(&D_00604700, *(unsigned short *)(p + 0x2B2), *(int *)(p + 0x2B4));
+        cWorldLight_Set_LightData(&D_00604700, p + 0x360);
     }
 }

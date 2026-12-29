@@ -11,6 +11,7 @@
 #include "godhand/globals.h"
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/ptrVec.h"
 
 #define T0_COUNT (*(volatile int *)0x10000800)
 
@@ -21,7 +22,6 @@ extern char D_0061A990[];
 extern char D_00586AF0[];
 extern char D_00604700[];
 extern char D_00583EC0[];
-extern int *D_00754C50[];
 
 extern void ListOwner_updateFollowFocus(void *p);
 extern void func_002D9BE0(void *p);
@@ -36,7 +36,6 @@ extern void func_001601D8(void *p);
 extern void MoveEffect(void);
 extern void func_001FFE10(void *p);
 extern void cCamManager_update(void *p);
-extern void ForwardListEntries_2C5470(int **p);
 extern void func_00307B28(void *p);
 extern void cMessage_updateAll(void *p);
 extern void InitSubsystemGroup_2CA518(void *p);
@@ -65,7 +64,7 @@ void Move(void)
     cScenario_move(D_003C2F84);
     cCamManager_update(&D_00463050);
     if (!(D_00747A78 & 0x20000))
-        ForwardListEntries_2C5470(D_00754C50);
+        ForwardListEntries_2C5470(&D_00754C50);
     func_00307B28(D_00747B20);
     cMessage_updateAll(D_003C23A4);
     func_00140E58(Cockpit);

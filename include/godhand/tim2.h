@@ -26,7 +26,8 @@ typedef struct Tim2FileHdr {
     char pad08[8];
 } Tim2FileHdr;
 
-/* The TIM2 picture header. */
+/* The TIM2 picture header. func_00151990 steps from one picture's
+ * header to the next by 0x30 (0x151C6C). */
 typedef struct Tim2PicHdr {
     unsigned int totalSize;     /* 0x00 */
     unsigned int clutSize;      /* 0x04 */
@@ -37,7 +38,10 @@ typedef struct Tim2PicHdr {
     unsigned short width;       /* 0x14 */
     unsigned short height;      /* 0x16 */
     GsTex0 tex0;                /* 0x18 */
+    char unk20[0x30 - 0x20];
 } Tim2PicHdr;
+
+typedef char Tim2PicHdr_size_check[(sizeof(Tim2PicHdr) == 0x30) ? 1 : -1];
 
 extern int D_0041ED80[];        /* GS pixel format of each TIM2 image type, from 1 (texture bank loads) */
 

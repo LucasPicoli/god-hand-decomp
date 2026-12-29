@@ -9,13 +9,30 @@
 #define GODHAND_GSPACKET_H
 
 #define GS_PRIM       0x00
+#define GS_RGBAQ      0x01
+#define GS_ST         0x02
 #define GS_XYZ2       0x05
 #define GS_XYZ3       0x0D
+#define GS_TEX0_1     0x06
+#define GS_CLAMP_1    0x08
+#define GS_TEX1_1     0x14
 #define GS_TEXFLUSH   0x3F
 #define GS_TEXFLUSH_DATA  0xFF          /* the GS ignores TEXFLUSH's value; the game writes 0xFF */
 #define GS_SCISSOR_2  0x41
+#define GS_ALPHA_1    0x42
+#define GS_TEST_1     0x47
 #define GS_FRAME_2    0x4D
 
+/* One A+D entry of a GIF packet: register data, then the register. */
+typedef struct GsAd {
+    unsigned long data;
+    unsigned long addr;
+} GsAd;
+
+#define GS_SET_RGBAQ(r, g, b, a, q) \
+    /* casts: each field is widened to 64 bits before its shift */ \
+    ((unsigned long)(r) | ((unsigned long)(g) << 8) | ((unsigned long)(b) << 16) | \
+     ((unsigned long)(a) << 24) | ((unsigned long)(q) << 32))
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((unsigned long)(fbp) | ((unsigned long)(fbw) << 16) | ((unsigned long)(psm) << 24) | \
      ((unsigned long)(fbmsk) << 32))

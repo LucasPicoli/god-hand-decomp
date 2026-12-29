@@ -45,6 +45,10 @@ typedef struct PackRef {
     MdlRec *rec;
 } PackRef;
 
+/* Bits of MdlObj.flags that func_00155800 tests. */
+#define MDLOBJ_F_NO_FOG  0x10       /* the vertex GIF tags leave PRIM's FGE clear (0x155904) */
+#define MDLOBJ_F_VTX16   0x1000000  /* positions are V4-16, not V4-32 (0x155964, 0x155A30) */
+
 typedef struct MdlObj {
     char pad000[0x300];
     PktQw *pkt[2][16];          /* 0x300 packet start per buffer and record */

@@ -3,7 +3,6 @@
 #include "godhand/cRecordIndex.h"
 #include "godhand/gameWork.h"
 
-extern void func_002C9950(void *self);
 extern void ClearStructFields_2C8EB0(void *self);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 

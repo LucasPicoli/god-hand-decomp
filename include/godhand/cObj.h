@@ -28,6 +28,9 @@
 /* Bits of cModel.objFlags (0x250) that cObj itself sets. */
 #define COBJ_F_SUSPEND      0x8000      /* the actor is suspended */
 #define COBJ_F_PACK_LOADED  0x2000000   /* the factory loaded the pack itself instead of finding it cached */
+/* Bits of a released object (bit 0x80000000) that func_0030F8B0 and ObjTrans step it out with. */
+#define COBJ_F_REMOVE       0x20000000  /* delete it on this pass (0x30F900) */
+#define COBJ_F_REMOVE_NEXT  0x40000000  /* set COBJ_F_REMOVE on this pass (0x30FA3C) */
 
 #define COBJ_FIELDS \
     CMODEL_FIELDS \
@@ -71,7 +74,8 @@ extern void delObj(void *a0);
  * objFlags bits 0x80000000 and 2. */
 void ReleaseObj(struct cObj *obj);
 /* Methods on records with the cObj fields, typed as they are defined (00319cc0.c,
- * 00319e00.c, 0031d2f8.c, 0031a0b8.c, 0015b0c0.c). */
+ * 00319e00.c, 0031d2f8.c, 0031a0b8.c, 0015b0c0.c, 00319520.c). */
+void func_00319520(char *self);
 void func_00319CC0(void *self, int value);
 void func_00319E00(void *a0);
 void func_0031D2F8(char *model, int idx);
