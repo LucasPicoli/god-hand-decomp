@@ -272,3 +272,17 @@ void func_0016B1F8(cSubScrShopMain *self, unsigned int num)
         break;
     }
 }
+
+/* Input step of the reel list. */
+__attribute__((section(".text.Obj0000_Set_Short_202")))
+void Obj0000_Set_Short_202(cSubScrShopMain *self)
+{
+    func_0016B1F8(self, self->reelNum);
+}
+
+/* Input step of the item list. */
+__attribute__((section(".text.Obj0000_Set_Short_204")))
+void Obj0000_Set_Short_204(cSubScrShopMain *self)
+{
+    func_0016B1F8(self, self->itemNum);
+}

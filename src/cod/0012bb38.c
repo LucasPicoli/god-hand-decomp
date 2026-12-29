@@ -257,3 +257,10 @@ float Pos_getGroundY(cVec *pos)
     }
     return y;
 }
+
+/* Draw the shadow. The method table D_0041D220 holds it (0x41D25C). */
+__attribute__((section(".text.Tramp_func_0014EFA8_0012BBE0")))
+void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
+{
+    cObjBase_KageDraw(self);
+}

@@ -629,10 +629,6 @@ typedef struct CGUnk_0013C5C8
 {
   unsigned char unk[0xA0];
 } CGUnk_0013C5C8_t;
-typedef struct CGUnk_0010B5C8
-{
-  unsigned char unk[0x300];
-} CGUnk_0010B5C8_t;
 typedef struct CGListNode_001346C8
 {
   unsigned char unk[0x20];
@@ -963,16 +959,6 @@ int Obj0000_Get_Byte_D_0061B670(void) {
     return D_0061B670;
 }
 
-__attribute__((section(".text.Obj0000_Set_Byte_2F5_If_Field_618_GE_29")))
-void Obj0000_Set_Byte_2F5_If_Field_618_GE_29(CGUnk_0010B5C8_t *arg0)
-{
-  if ((*((int *) (((unsigned char *) arg0) + 0x618))) >= 0x29)
-  {
-    *(((unsigned char *) arg0) + 0x2F7) = 0;
- do { *(((unsigned char *) arg0) + 0x2F5) = 1; *(((unsigned char *) arg0) + 0x2F6) = 0; } while (0);
-  }
-}
-
 __attribute__((section(".text.CustomIDWork_ResetMoveOffsetPos")))
 void CustomIDWork_ResetMoveOffsetPos(char *a0) {
     char *ptr = *(char * volatile *)(a0 + 0x4);
@@ -1144,130 +1130,6 @@ void Obj0000_Set_D_003FAE30_Field_10_Zero(void) {
     extern char D_003FAE30[];
     *(int *)(D_003FAE30 + 0x10) = 0;
 }
-
-__attribute__((section(".text.Tramp_001F7DF8_00101E28"))) void Tramp_001F7DF8_00101E28(void)
-{
- do { capVu0Length(); } while (0);
-}
-
-__attribute__((section(".text.Tramp_cObjBase_R0_scenario_10B760"))) void Tramp_cObjBase_R0_scenario_10B760(cObjBase *self)
-{
- do { cObjBase_R0_scenario(self); } while (0);
-}
-
-__attribute__((section(".text.Tramp_func_0014EFA8_0012BBE0")))
-void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
-{
- do { cObjBase_KageDraw(self); } while (0);
-}
-
-
-
-
-
-
-__attribute__((section(".text.Tramp_func_0015B0C0_0015B0A0")))
-void Tramp_func_0015B0C0_0015B0A0(void)
-{
- do { func_0015B0C0(); } while (0);
-}
-
-__attribute__((section(".text.Obj0000_Call_func_0015FD18_Field_48_161288"))) void Obj0000_Call_func_0015FD18_Field_48_161288(unsigned char *a0)
-{
- do { func_0015FD18(a0, *((int *) (0x48 + a0))); } while (0);
-}
-
-
-
-
-
-
-
-
-
-__attribute__((section(".text.Obj0000_Set_Short_202")))
-void Obj0000_Set_Short_202(unsigned char *a0)
-{
-  do { func_0016B1F8(a0, *((short *) (0x202 + a0))); } while (0);
-}
-
-__attribute__((section(".text.Obj0000_Set_Short_204")))
-void Obj0000_Set_Short_204(unsigned char *a0)
-{
-    do { func_0016B1F8(a0, *((short *)(a0 + 0x204))); } while (0);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.mwsfcre_InitMemMng")))
 void mwsfcre_InitMemMng(unsigned char *a0, unsigned char *a1)

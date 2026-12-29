@@ -19,8 +19,17 @@ typedef struct MenuScreen {
     short choice;                       /* 0x136 */
 } MenuScreen;
 
+#define SUBSCR_ENTS 9
+
+/* One sub screen the manager can open. */
+typedef struct SubScrEnt {
+    int kind;                           /* 0x0 */
+    struct cIDObj *screen;              /* 0x4 */
+} SubScrEnt;                            /* 0x8 */
+typedef char SubScrEnt_size_check[sizeof(SubScrEnt) == 0x8 ? 1 : -1];
+
 typedef struct cSubScr {
-    char pad000[0x48];
+    SubScrEnt ents[SUBSCR_ENTS];        /* 0x000 searched by func_0015FD18 */
     int kind;                   /* 0x48 open screen, -1 when closed */
     char pad04C[4];
     short open;                 /* 0x50 */
@@ -50,6 +59,7 @@ typedef struct cSubScr {
     char padF14;
     unsigned char depth;        /* 0xF15 */
 } cSubScr;
+typedef char cSubScr_kind_check[(int)&((cSubScr *)0)->kind == 0x48 ? 1 : -1];
 
 /* The screen of kinds 0 and 3 (its selection byte is sel794). The screens are
  * not laid out in cSubScr yet, so this one is reached by its offset. */
@@ -58,6 +68,10 @@ typedef struct cSubScr {
 extern cSubScr *D_003BD930;
 extern void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char arg);
 void func_0015FF10(void *self);
+/* The screen listed under kind, or 0 (0015fd18.c). */
+struct cIDObj *func_0015FD18(cSubScr *self, int kind);
+/* The open screen, or 0 (0015fd18.c). */
+struct cIDObj *Obj0000_Call_func_0015FD18_Field_48_161288(cSubScr *self);
 /* func_0015FF10 on the sub screen. */
 void Tramp_func_0015FF10_001612A8_1612A8(void *self);
 

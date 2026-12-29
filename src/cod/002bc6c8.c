@@ -89,6 +89,8 @@ int func_002BC6C8(void *obj, float f12, float f13, void *mtx, cVec *src)
         VU0_SQC2_VF0(z, 0x0);
         z += 0x10;
     } while (--n != -1);
+    /* Only to match: without this do/while the registers of mtx and v are swapped, and 6 words
+     * differ (of 160). */
     do {
         for (i = 0; i < 8; i++) {
             pT = &f[3].x;

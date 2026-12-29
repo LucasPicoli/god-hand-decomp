@@ -83,7 +83,10 @@ typedef struct cSubScrShopMain {
     struct cCamera *camera;             /* 0x1E0 the camera manager's subScr */
     char unk1E4[0x1F0 - 0x1E4];
     cVec savedRot;                      /* 0x1F0 the player's rot when the screen opened */
-    char unk200[0x210 - 0x200];
+    char unk200[0x202 - 0x200];
+    short reelNum;                      /* 0x202 reels on sale now (counted at 0x168CE8) */
+    short itemNum;                      /* 0x204 items on sale now (counted at 0x168DFC) */
+    char unk206[0x210 - 0x206];
     cIDBaseObj inputBase;               /* 0x210 entry 0 drawn once per shown input */
     char unk258[0x260 - 0x258];
     short inputTimer[SHOP_INPUTS];      /* 0x260 frames each shown input stays up */
@@ -98,10 +101,15 @@ typedef struct cSubScrShopMain {
 
 /* Input step of the three shop lists; num is the number of entries (0016b1f8.c). */
 void func_0016B1F8(cSubScrShopMain *self, unsigned int num);
+/* func_0016B1F8 on the reel list (0016b1f8.c). */
+void Obj0000_Set_Short_202(cSubScrShopMain *self);
+/* func_0016B1F8 on the item list (0016b1f8.c). */
+void Obj0000_Set_Short_204(cSubScrShopMain *self);
 
 typedef char cSubScrShopMain_subBase_check[(int)&((cSubScrShopMain *)0)->subBase == 0xD0 ? 1 : -1];
 typedef char
     cSubScrShopMain_savedRot_check[(int)&((cSubScrShopMain *)0)->savedRot == 0x1F0 ? 1 : -1];
+typedef char cSubScrShopMain_reelNum_check[(int)&((cSubScrShopMain *)0)->reelNum == 0x202 ? 1 : -1];
 typedef char
     cSubScrShopMain_inputBase_check[(int)&((cSubScrShopMain *)0)->inputBase == 0x210 ? 1 : -1];
 typedef char cSubScrShopMain_input_check[(int)&((cSubScrShopMain *)0)->input == 0x26C ? 1 : -1];

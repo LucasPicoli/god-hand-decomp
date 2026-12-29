@@ -3,6 +3,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
+#include "godhand/capVu0.h"
 
 extern int D_007854C8;
 extern void cGameObj__tf(void);
@@ -83,4 +84,9 @@ void UpdateAttackMoveState_102BD8(cObj *a0) {
     default:
         break;
     }
+}
+
+__attribute__((section(".text.Tramp_001F7DF8_00101E28")))
+float Tramp_001F7DF8_00101E28(void *v) {
+    return capVu0Length(v);
 }

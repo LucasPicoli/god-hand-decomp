@@ -54,3 +54,8 @@ unsigned int convColor(unsigned int a0) {
     v0 = v0 | a1;
     return v0;
 }
+
+__attribute__((section(".text.Tramp_func_0015B0C0_0015B0A0")))
+void Tramp_func_0015B0C0_0015B0A0(void) {
+    func_0015B0C0();
+}

@@ -20,37 +20,31 @@ extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 __attribute__((section(".text.LengthFromLineAtTurnedOffset")))
 int LengthFromLineAtTurnedOffset(cVec *pt, float k, void *mtx, cVec *offset)
 {
-    cVec buf[4];
-    float *zp;
-    int never;
-    float *v;
-    float *d;
+    cVec w[4];                          /* line start, offset, turned offset, matrix argument */
+    cVec *v;
+    cVec *d;
 
-    VU0_SQC2_VF0(buf, 0x0);
+    VU0_SQC2_VF0(w, 0x0);
     VU0_LQC2(4, offset, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    ForwardVec3At30_147C60(buf, mtx);
-    /* The empty loop on a zero flag is a barrier: it keeps the stack addresses below from being hoisted above the call. */
-    never = 0;
-    do { } while (never);
-    v = &buf[1].x;
-    d = &buf[3].x;
-    zp = &buf[1].z;
+    VU0_SQC2(4, w, 0x10);
+    ForwardVec3At30_147C60(w, mtx);
+    v = &w[1];
+    d = &w[3];
     VU0_LQC2(4, v, 0x0);
-    VU0_SQC2(4, buf, 0x30);
+    VU0_SQC2(4, w, 0x30);
     sceVu0ApplyMatrix(d, mtx, d);
     VU0_LQC2(4, d, 0x0);
-    VU0_SQC2(4, buf, 0x20);
+    VU0_SQC2(4, w, 0x20);
     {
-        float x = buf[2].x;
-        float y = buf[2].y;
-        float z = buf[2].z;
+        float x = w[2].x;
+        float y = w[2].y;
+        float z = w[2].z;
 
-        buf[1].x = x;
-        buf[1].y = y;
-        *zp = z;
+        w[1].x = x;
+        w[1].y = y;
+        w[1].z = z;
     }
-    return LengthPositionToGivenLine(pt, buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, w, v, 0) <= k;
 }
 
 /* An object that owns a slot (0x604), a damage give (0x608) and three effect handles from 0x60C. */

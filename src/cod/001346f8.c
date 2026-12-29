@@ -416,12 +416,15 @@ void cCollisionSolidManage_CreateUnit(cCollisionSolidManage *self, struct cGameO
                 }
                 p = func_00134430(func_0030F550(sizeof(cCollisionSolidManageUnit)), owner, priority, share);
                 q->next = p;
+                if (p != 0) {
+                    self->unitNum++;
+                }
             } else {
                 p = func_00134430(func_0030F550(sizeof(cCollisionSolidManageUnit)), owner, priority, share);
                 self->first = p;
-            }
-            if (p != 0) {
-                do { self->unitNum = self->unitNum + 1; } while (0);
+                if (p != 0) {
+                    self->unitNum++;
+                }
             }
         }
     }
