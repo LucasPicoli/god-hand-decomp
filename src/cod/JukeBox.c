@@ -7,7 +7,6 @@
 
 extern void *D_003C2F84;
 extern int D_00747470;               /* fade obj base */
-extern void Set_bg_mode(int a, int b, int c, int d);
 extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
 extern void *Getplayer(void);
@@ -16,7 +15,6 @@ extern void func_001F6B78(void *p, int a);
 extern void func_001F6C40(void *p, int a);
 extern int JukeBox_Load(void *p);
 extern void JukeBox_Release(void *p);
-extern void cSnd_BgmFlaggedNodeKick(void *p, float f);
 
 
 /* Constructor: clears the done flag, builds the ID object, no data file yet. */

@@ -14,14 +14,10 @@
 #include "godhand/vecInline.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/rand.h"
 
-extern int irand(void);
-/* Retail's CreateItem__9cEmManageRC4cVec6eObjIdUi; id is an eObjId, which has
- * no C type yet. */
-extern cGameObj *cEmManage_CreateItem(cEmManage *self, const cVec *pos, int id, unsigned int arg);
 extern void cOme9_setSwell(int a0);
 extern int cMessage_deleteMessNo(cMessage *self, unsigned short messNo);
-extern void func_002C9B78(int *p, int a, unsigned char b);
 extern const int D_004295C0[9];
 
 /* Counts the box timer down one frame; 1 once it has run out. unsigned char,
@@ -69,7 +65,7 @@ void func_001BEBA0(cOmea *self)
         __builtin_memcpy(table, D_004295C0, sizeof table);
         /* unsigned: retail divides with divu (0x1BED64); an int roll:
          * 2 words off. */
-        roll = (unsigned int)irand() % 10;
+        roll = irand() % 10;
         if (roll < 5) {
             int skill7 = table[7] - 0xA00;
             int skill0 = table[0] - 0xA00;
@@ -127,7 +123,7 @@ void func_001BEBA0(cOmea *self)
             self->base.phase = 10;
         } else if (self->prize < 0x940) {
             if (cCoreSave_ckGodReel(&D_00569B70, self->prize - 0x900) != 0) {
-                cEmManage_CreateItem(&D_005864F0, self->base.pos, 0x3D7, 0);
+                cEmManage_CreateItem(&D_005864F0, self->base.pos, ITEM_GOLD_1000, 0);
                 self->timer = 60;
                 self->base.phase = 10;
             } else {
@@ -135,7 +131,7 @@ void func_001BEBA0(cOmea *self)
             }
         } else if (self->prize < 0xB00) {
             if (cCoreSave_getSkill(&D_00569B70, self->prize - 0xA00) >= 0) {
-                cEmManage_CreateItem(&D_005864F0, self->base.pos, 0x3D7, 0);
+                cEmManage_CreateItem(&D_005864F0, self->base.pos, ITEM_GOLD_1000, 0);
                 self->timer = 60;
                 self->base.phase = 10;
             } else {
@@ -185,9 +181,7 @@ void func_001BEBA0(cOmea *self)
                 cCockScroll_OnScroll(&Cockpit->scroll, no, 0);
             } else {
                 no -= 0xA00;
-                /* (int *): 002c9b78.c defines func_002C9B78 on int *, as
-                 * its two neighbours */
-                func_002C9B78((int *)&D_005FEC58, no, 1);
+                func_002C9B78(&D_005FEC58, no, 1);
                 cCockScroll_OnScroll(&Cockpit->scroll, no, 1);
             }
             self->timer = 120;

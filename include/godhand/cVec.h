@@ -135,6 +135,23 @@
         }                                                       \
     }
 
+/* d = *a + *b; (operator+: a copy of *a with *b added in place, returned
+ * through its return slot, then operator=, xyz only). t_ is the pointer the
+ * returned copy is read through; retail forms it before the first load. */
+#define CVEC_SET_ADD(d, a, b)                                   \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VADD_XYZ_IP(&tmp_, 0, b_);                          \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        CVEC_PUT(&(d), ret_);                                   \
+    }
+
 /* v *= s; (operator*= by a scalar, xyz) */
 #define CVEC_MUL_SCALAR(v, s)   VU0_VSCALE_XYZ_MEM(&(v), 0, s)
 
@@ -149,6 +166,22 @@
     }
 
 
+/* d = the unit vector of *a, through tmp_ and ret_; needs sceVu0.h (cVec_unitOf; func_00275668) */
+#define CVEC_SET_UNIT(d, a)                                     \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        cVec_unitOf(&tmp_, a_);                                 \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        if (&(d) != r_) {                                       \
+            (d).x = ret_.x;                                     \
+            (d).y = ret_.y;                                     \
+            (d).z = ret_.z;                                     \
+        }                                                       \
+    }
+
 /* Vec v(fx, fy, fz); (the three-float constructor in place, w = 1). */
 #define CVEC_INIT_XYZ(v, fx, fy, fz)                            \
     {                                                           \
@@ -158,6 +191,21 @@
         v_->y = (fy);                                           \
         v_->z = (fz);                                           \
         v_->w = 1.0f;                                           \
+    }
+
+/* m * *a; (a matrix times a vector into the return slot, for a caller that
+ * passes &ret_ on). The caller declares sceVu0ApplyMatrix (sceVu0.h). */
+#define CVEC_APPLY(m, a)                                        \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        void *m_ = (m);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        sceVu0ApplyMatrix(t_, m_, t_);                          \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
     }
 
 /* d = m * *a; (a matrix times a vector: a copy of *a transformed in place by
@@ -182,13 +230,98 @@
         }                                                       \
     }
 
+/* cVec r = *a - *b; (operator- constructing r through the return slot, xyz) */
+#define CVEC_INIT_SUB(r, a, b)                                  \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
 /* cVec d(*s); (the copy constructor into a local: the whole quadword) */
 #define CVEC_COPY(d, s)                                         \
     {                                                           \
-        cVec *s_ = (s);                                         \
+        const cVec *s_ = (s);                                   \
                                                                 \
         VU0_LQC2(4, s_, 0);                                     \
         VU0_SQC2_MEM(4, &(d), 0);                               \
+    }
+
+/* cVec r = *a * s; (the operator form that builds the product in tmp_) */
+#define CVEC_INIT_MUL_S(r, a, s)                                \
+    {                                                           \
+        float s_ = (s);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_);                       \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* cVec r = *a * s; as CVEC_INIT_MUL_S, with the product built in t and read back through a pointer
+ * formed before the load (0x23568C, 0x23FE14, 0x240DF4, 0x250108, 0x272EC8). */
+#define CVEC_INIT_MUL_S_BOUND(r, t, a, s)                       \
+    {                                                           \
+        float s_ = (s);                                         \
+        cVec *t_ = &(t);                                        \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &(t), 0);                               \
+        VU0_VSCALE_XYZ_MEM(&(t), 0, s_);                        \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* cVec r = *a - *b; with t zeroed and subtracted in two statements and only a's address loaded
+ * ahead of the zero store (0x28A258 in func_00289E38). b is the address of a named vector. */
+#define CVEC_INIT_SUB_SPLIT(r, t, a, b)                         \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_SQC2_VF0_MEM(&(t), 0);                              \
+        VU0_VSUB_XYZ_MEM(&(t), 0, a_, b);                       \
+        VU0_LQC2(4, &(t), 0);                                   \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* d = *a - *b; as CVEC_SET_SUB, with b's address formed first and the difference stored through a
+ * pointer to ret_ (in a register before the subtraction at 0x23FD5C and 0x240CD8). */
+#define CVEC_SET_SUB_BOUND(d, a, b)                             \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+        cVec *a_ = (a);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, r_, 0);                                 \
+        cVec_copy3(&(d), &ret_);                                \
+    }
+
+/* d = *a - *b; as CVEC_SET_SUB, with tmp_ zeroed in a statement of its own (0x1CFF48, 0x1CFF68 in
+ * func_001CFE88: a's address is loaded before tmp_'s is formed). */
+#define CVEC_SET_SUB_SPLIT(d, a, b)                             \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        if (&(d) != r_) {                                       \
+            (d).x = ret_.x;                                     \
+            (d).y = ret_.y;                                     \
+            (d).z = ret_.z;                                     \
+        }                                                       \
     }
 
 /* *d = a x b, with w = 1. */

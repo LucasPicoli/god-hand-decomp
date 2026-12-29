@@ -1,6 +1,9 @@
 /* sn-2.95.3-136: func_002E6868, object ground-mode step, then sync the node position and scale. */
+#include "godhand/espSys.h"
+#include "godhand/cObjGround.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cNode.h"
+#include "godhand/cObjBaseFn.h"
 
 #define GROUND_FADE_DEFAULT  0x1E       /* fade length when fadeInit is 0 */
 #define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
@@ -13,36 +16,7 @@ typedef struct ObjFlags {
     unsigned char b2 : 1;
 } ObjFlags;
 
-/* The object a link at 0x120 points to. */
-typedef struct cObjLink {
-    char unk00[8];
-    float factor;                       /* 0x08 */
-    cObjSimple *owner;                  /* 0x0C */
-    int flags;                          /* 0x10 LINK_* */
-} cObjLink;
-
-/* The object this steps: its ground mode, a fade counter and the motion node it syncs. */
-typedef struct cObjGround {
-    cNode base;                         /* 0x000 */
-    char unk0F4[0x120 - 0xF4];
-    cObjLink *link;                     /* 0x120 0 when none */
-    char unk124[0x188 - 0x124];
-    float color[4];                     /* 0x188 copied to the motion node's tint */
-    char unk198[0x24C - 0x198];
-    unsigned char fadeLen;              /* 0x24C */
-    unsigned char fadePos;              /* 0x24D */
-    char unk24E[0x2B0 - 0x24E];
-    cObjSimple *mot;                    /* 0x2B0 motion node, 0 when none */
-    char unk2B4[0x2D4 - 0x2B4];
-    unsigned int groundMode;            /* 0x2D4 */
-    char unk2D8[4];
-    unsigned int ground;                /* 0x2DC bit 0 on the ground (read as ObjFlags), bit 2 start the fade */
-    char unk2E0[0x2E5 - 0x2E0];
-    unsigned char fadeInit;             /* 0x2E5 fade length, 0 for the default */
-} cObjGround;
-
 extern void func_002FBED0(void *self);
-extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern int func_00307118(void *p);
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);

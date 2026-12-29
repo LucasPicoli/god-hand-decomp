@@ -33,11 +33,16 @@ extern MeshPair D_007558A8[];   /* 32 entries */
 extern void func_0031D2B8(int a, int b);
 extern void func_0031D3D0(SetData *set, int mesh, int idx, unsigned char hide);
 extern int func_0031D658(char *grp, unsigned char hide);
-extern char *GetActiveState_149310(void);
-extern BoundingBox *cBoundingBox(BoundingBox *box);   /* C++ ctor, returns this */
-extern void cBoundingBox__dtor(BoundingBox *box, int mode);
+struct cModel;
+struct cModelNode;
+struct cBox;
+
+/* The address of a new mesh node, 0 when none is free (00147460.c). */
+extern int GetActiveState_149310(void);
+extern struct cBox *cBoundingBox(struct cBox *box); /* C++ ctor, returns this (001ee768.c) */
+extern void cBoundingBox__dtor(struct cBox *box, int mode);
 extern int func_00148420(char *state, int a, int b, int flags, int n, BoundingBox *box, int arg);
 extern int func_001485A0(char *state, int a, int b, int flags, int n, BoundingBox *box, int arg);
-extern void cModel_addMesh(char *model, char *mesh, BoundingBox *box);
+extern void cModel_addMesh(struct cModel *self, struct cModelNode *node, struct cBox *box);
 
 #endif

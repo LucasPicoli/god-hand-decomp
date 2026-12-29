@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/angle.h"
 #include "godhand/ptrVec.h"
 #include "godhand/cScenario.h"
 #include "godhand/cVec.h"
@@ -11,7 +12,6 @@ extern void func_0031B410(void *ctx, void *out);
 extern void *Getplayer(void);
 extern int cEmBase_checkDeadFlag(void *em);
 extern float capVu0LengthSq(void *v);
-extern int Dest_ck(void *from, void *to, float heading, float angle);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern void cScenario_startSoftTask(void *self);
 
@@ -153,7 +153,8 @@ void cEmBase_setTalkButton(void *self)
         cVec *rot = VCALL(pl2, VT_ROT);
         cVec *to = VCALL(self, VT_LOCKON_POS);
 
-        if (Dest_ck(from, to, rot->y, TALK_VIEW_ANGLE) == 0)
+        /* (float *): a cVec's x, y and z as the array Dest_ck takes */
+        if (Dest_ck((float *)from, rot->y, (float *)to, TALK_VIEW_ANGLE) == 0)
             return;
     }
     {

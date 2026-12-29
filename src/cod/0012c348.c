@@ -6,7 +6,7 @@ extern int D_005E8140;
 extern int classPAD_WORK_Pad_act_set(int *, int, int);
 
 __attribute__((section(".text.func_0012C348")))
-void func_0012C348(int a0, unsigned int a1) {
+void func_0012C348(void *a0, unsigned int a1) {
     if (D_00747A2C & 0x8000000) {
         return;
     }

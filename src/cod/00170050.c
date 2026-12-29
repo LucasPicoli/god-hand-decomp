@@ -3,6 +3,7 @@
 #include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
+#include "godhand/cCollisionSolid.h"
 #include "godhand/cOmHitVolume.h"
 
 #include "godhand/objField.h"
@@ -14,9 +15,10 @@ extern void func_0012EC58(void *a, int b);
 extern void KillEffect(void *a0, int a1, int a2);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 
-/* True when the distance from the line, taken from the matrix position along its turned offset vector, is at most k. */
+/* True when the distance from pt to the line, taken from the matrix position along its turned
+ * offset vector, is at most k. */
 __attribute__((section(".text.LengthFromLineAtTurnedOffset")))
-int LengthFromLineAtTurnedOffset(void *line, void *mtx, void *offset, float k)
+int LengthFromLineAtTurnedOffset(cVec *pt, float k, void *mtx, cVec *offset)
 {
     char buf[0x40] __attribute__((aligned(16)));
     float *zp;
@@ -48,7 +50,7 @@ int LengthFromLineAtTurnedOffset(void *line, void *mtx, void *offset, float k)
         *(float *)(buf + 0x14) = y;
         *zp = z;
     }
-    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k;
 }
 
 /* An object that owns a slot (0x604), a damage give (0x608) and three effect handles from 0x60C. */

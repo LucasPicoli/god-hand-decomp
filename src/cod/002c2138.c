@@ -37,7 +37,7 @@ extern void cSceAtUnit_getCenterPos(cSceAtUnit *unit, void *out);
 extern int cSceAtManager_SetDisable(cSceAtManager *self, cSceAtUnit *unit);
 /* First enabled unit of type 0xB that the shape hits. Copies its position to out. */
 __attribute__((section(".text.FindNodeByHit_2C2490")))
-int FindNodeByHit_2C2490(cSceAtManager *self, void *shape, float *out) {
+int FindNodeByHit_2C2490(cSceAtManager *self, const cVec *pos, cVec *out) {
     cSceAtUnit *e;
     cArea area;
     e = cSceAtManager_getUnitList(self);
@@ -45,11 +45,12 @@ int FindNodeByHit_2C2490(cSceAtManager *self, void *shape, float *out) {
         /* flags (0x34) and type (0x35) are read as one word to test both */
         if ((*(int *)&e->flags & 0xFF01) == ((SCEAT_TYPE_HIT << 8) | SCEAT_FLAG_ENABLED)) {
             func_002C1D68(self, &area, e);
-            if (cArea_HitCheck_1F83E8(&area, shape) == 1) {
+            /* (float *): the check takes the point as floats */
+            if (cArea_HitCheck_1F83E8(&area, (float *)&pos->x) == 1) {
                 if (out != 0) {
-                    out[0] = e->pos[0];
-                    out[1] = e->pos[1];
-                    out[2] = e->pos[2];
+                    out->x = e->pos[0];
+                    out->y = e->pos[1];
+                    out->z = e->pos[2];
                 }
                 return 1;
             }

@@ -4,7 +4,6 @@
 #include "godhand/rand.h"
 #include "godhand/cCamManager.h"
 extern void cPlCamera_setCamUpdate(void *a0);
-extern void cCamManager_setPlCamera(void *a0, int a1);
 extern void func_00150710(float a, float b, float c);
 
 __attribute__((section(".text.pl00_clearMotionCam")))

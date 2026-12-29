@@ -16,7 +16,6 @@ extern "C" {
 #include "godhand/vu0.h"
 
 extern const cCollBoxFaces D_00422D00;
-extern const short D_00422F70[7];
 extern char D_005CAE50[];
 extern char D_003C3FF8[];
 
@@ -40,14 +39,6 @@ static __inline__ void setVital(cOmBase *b, int n)
         b->hp = b->hpMax;
     } else {
         b->hp = n;
-    }
-}
-
-static __inline__ void setPartHp(cOl40 *self, unsigned int idx, short hp)
-{
-    if (idx < 7) {
-        self->partHpMax[idx] = hp;
-        self->partHp[idx] = hp;
     }
 }
 
@@ -177,7 +168,7 @@ int func_00183980(cOl40 *self)
         unsigned int j;
 
         for (j = 0; j < 7; j++) {
-            setPartHp(self, j, D_00422F70[j]);
+            cOl40_setPartHp(self, j, D_00422F70[j]);
         }
     }
 

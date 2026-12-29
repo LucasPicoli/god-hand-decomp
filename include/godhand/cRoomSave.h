@@ -75,8 +75,13 @@ typedef struct cRoomSaveData {
 typedef struct cRoomSaveRow {
     unsigned short room;                /* 0x00 room id, ROOMSAVE_NO_PAGE ends the table */
     unsigned short page;                /* 0x02 page index, ROOMSAVE_NO_PAGE = none */
-    char unk04[0x10];
+    char unk04[0x0C];
+    unsigned char type;                 /* 0x10 (lbu, func_002BE708) */
+    char unk11[3];
 } cRoomSaveRow;                         /* 0x14 */
+
+extern cRoomSaveRow D_003C26C0[];                       /* the room table */
+extern cRoomSaveData D_005E9CB8[ROOMSAVE_PAGE_NUM];     /* the saved pages */
 
 typedef struct cRoomSave {
     cRoomSaveData *data;                /* 0x0000 page of the current room */
@@ -86,5 +91,10 @@ typedef struct cRoomSave {
 
 typedef char cRoomSaveData_size_check[(sizeof(cRoomSaveData) == 0x1650) ? 1 : -1];
 typedef char cRoomSave_size_check[(sizeof(cRoomSave) == 0x1660) ? 1 : -1];
+
+/* The row of D_003C26C0 for room, or 0; unused is not read. */
+cRoomSaveRow *func_002C5028(void *unused, unsigned short room);
+
+extern cRoomSaveRow D_003C26C0[];                       /* the room table */
 
 #endif

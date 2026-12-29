@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cRelSys.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/criStm.h"
 #include "godhand/cScenario.h"
@@ -76,12 +77,6 @@ MotionSeData Motion_seq_readSeData(const void *src, unsigned char valid)
 }
 
 /* Load a resource file into slot->data, wait for the read, then run the link step; on failure free the data again. Returns the link result. */
-typedef struct cRelSlot {
-    void *data;                         /* 0x00 file contents, 0 when none */
-    unsigned char ok;                   /* 0x04 link result */
-    char pad05[3];
-} cRelSlot;                             /* 0x08 */
-
 __attribute__((section(".text.cRelSys_loadSlot")))
 unsigned char cRelSys_loadSlot(cRelSlot *slot, const char *name)
 {

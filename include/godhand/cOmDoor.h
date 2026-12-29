@@ -31,6 +31,8 @@
 #define DOOR_ANGLE_90  1.5707964f
 #define DOOR_ANGLE_100 1.7453293f
 
+struct cCollisionScrollSolid;
+
 typedef struct cOmDoor {
     cGameObj base;                      /* 0x000 */
     char unk5B0[0x610 - 0x5B0];
@@ -44,7 +46,8 @@ typedef struct cOmDoor {
     float closedHeading;                /* 0x638 heading while closed */
     char unk63C[4];
     float openHeading;                  /* 0x640 heading when swung open */
-    void *collision;                    /* 0x644 solid collision object, 0 once released */
+    struct cCollisionScrollSolid *collision;                 /* 0x644 solid collision object, 0
+                                                              * once released */
 } cOmDoor;
 
 /* Start the door swinging open, the way kind (DOOR_OPEN_*) names; nothing
@@ -53,5 +56,8 @@ void cOmDoor_setOpen(cOmDoor *self, long kind, int instant);
 /* Swing the door shut, only while it is open and not already closing.
  * arg1 is retail's unread bool (setClose__7cOmDoorb); func_001BC300 passes 0. */
 void cOmDoor_setClose(cOmDoor *self, int arg1);
+
+/* Count the frames an actor has touched the door and keep that actor (001bd430.c). */
+void func_001BD430(cOmDoor *self);
 
 #endif

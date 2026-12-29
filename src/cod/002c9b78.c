@@ -1,25 +1,24 @@
-extern char D_00569B70[];
-extern void cCoreSave_setSkill(void *, int, signed char);
+#include "godhand/cRecordIndex.h"
 
 __attribute__((section(".text.func_002C9BB0")))
-void func_002C9BB0(int *self, int index, unsigned char value)
+void func_002C9BB0(cRecordIndex *self, int index, unsigned char value)
 {
-    if (*self)
-        cCoreSave_setSkill(
-            D_00569B70, *((signed char *)self + index + 0x14), value);
+    if (self->table)
+        /* (signed char): setSkill takes it signed, the table's callers pass it unsigned */
+        cCoreSave_setSkill(&D_00569B70, self->index[index], (signed char)value);
 }
 
 __attribute__((section(".text.func_002C9B78")))
-void func_002C9B78(int *p, int a, unsigned char b)
+void func_002C9B78(cRecordIndex *self, int skill, unsigned char value)
 {
-    if (*p)
-        cCoreSave_setSkill(D_00569B70, a, b);
+    if (self->table)
+        /* (signed char): as above */
+        cCoreSave_setSkill(&D_00569B70, skill, (signed char)value);
 }
 
 __attribute__((section(".text.func_002C9BF8")))
-void func_002C9BF8(int *p, int index)
+void func_002C9BF8(cRecordIndex *self, int index)
 {
-    if (*p)
-        cCoreSave_setSkill(
-            D_00569B70, *((signed char *)p + index + 0x14), -1);
+    if (self->table)
+        cCoreSave_setSkill(&D_00569B70, self->index[index], -1);
 }

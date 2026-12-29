@@ -5,8 +5,6 @@
 #include "godhand/heapArena.h"
 
 extern void cIDBase_trans(void *p);
-extern void func_002BC6C8(void *a0, void *a1, void *pts);
-extern void func_002BB760(void *a0, void *a1, void *pts, float h);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C38;
 extern void *D_00754C58;
@@ -86,7 +84,7 @@ void BlackJackId__Trans(char *self)
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BCB80")))
-void func_002BCB80(void *a0, void *a1, float *ext)
+int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
 {
     char buf[0x90];
     char *p;
@@ -108,7 +106,7 @@ void func_002BCB80(void *a0, void *a1, float *ext)
         p += 0x10;
     } while (--i != -1);
 
-    VU0_LQC2(4, ext, 0x0);
+    VU0_LQC2(4, size, 0x0);
     VU0_SQC2(4, buf, 0x80);
     t = 0.5f;
     VU0_LQC2(4, buf, 0x80);
@@ -123,7 +121,7 @@ void func_002BCB80(void *a0, void *a1, float *ext)
     v5 = (float *)(buf + 0x50);
     v6 = (float *)(buf + 0x60);
     v7 = (float *)(buf + 0x70);
-    w = ext[1];
+    w = size->y;
 
     {
         float xx = *(float *)(buf + 0x80);
@@ -178,14 +176,15 @@ void func_002BCB80(void *a0, void *a1, float *ext)
         v7[2] = zz;
     }
 
-    func_002BC6C8(a0, a1, buf);
+    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
+    return func_002BC6C8(a0, r, h, a1, (cVec *)buf);
 }
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.cCollisionUtils_checkRectboxPoint")))
-void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
+int cCollisionUtils_checkRectboxPoint(void *a0, cVec *size, cVec *a2)
 {
     char buf[0x90];
     char *p;
@@ -207,7 +206,7 @@ void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
         p += 0x10;
     } while (--i != -1);
 
-    VU0_LQC2(4, ext, 0x0);
+    VU0_LQC2(4, size, 0x0);
     VU0_SQC2(4, buf, 0x80);
     t = 0.5f;
     VU0_LQC2(4, buf, 0x80);
@@ -222,7 +221,7 @@ void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
     v5 = (float *)(buf + 0x50);
     v6 = (float *)(buf + 0x60);
     v7 = (float *)(buf + 0x70);
-    w = ext[1];
+    w = size->y;
 
     {
         float xx = *(float *)(buf + 0x80);
@@ -277,7 +276,8 @@ void cCollisionUtils_checkRectboxPoint(void *a0, float *ext, void *a2)
         v7[2] = zz;
     }
 
-    func_002BB760(a2, a0, buf, 0.0f);
+    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
+    return func_002BB760(a2, 0.0f, a0, (cVec *)buf);
 }
 
 /* sn-2.95.3-136 candidate. */

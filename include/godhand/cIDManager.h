@@ -75,4 +75,8 @@ void cIDManager_systemInit(cIDManager *self, unsigned int *data);
  * n 0, a missing or short table, or an empty entry. */
 void *func_002ACD78(cIDManager *self, int slot, unsigned int n);
 
+/* Cut the job queue back to its leading tag-1 jobs; 0, with nothing changed, when the pool is
+ * empty or a tag-1 job follows another tag (002ad108.c). */
+int func_002AD108(cIDManager *self);
+
 #endif

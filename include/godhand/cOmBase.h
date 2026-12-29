@@ -54,6 +54,16 @@ long cOmBase_canItemDrop(cOmBase *self);
 /* Release the object through ReleaseObj (retail dieCommon__7cOmBase). The
  * Tramp_func_001B79B0_* functions call it with their self. */
 void cOmBase_dieCommon(cOmBase *self);
+/* Bit 3 of flags0. Retail returns it through a 64-bit load and shift (lwu, dsra at
+ * 0x1B79D4). */
+long cOmBase_canCarry(void *self);
+/* When self is within dist of the player and the player faces it, sets action button 3. Does
+ * nothing once COMBASE_F0_GONE is set. */
+void func_001B7EE0(void *self, float dist);
+/* Out: the launch velocity that carries an object from start to end, peaking height above, under
+ * gravity (calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff; assembly). */
+void cOmBase_calcParabolaVector(cOmBase *self, cVec *out, const cVec *start, const cVec *end,
+                                float height, float gravity);
 /* cOmBase's initial method (slot 0x44 of its vtable at 0x428A20), which the
  * derived classes' own initial methods call first. It builds the model from
  * the pack; when that fails it releases the object and returns 0. Otherwise it
@@ -69,6 +79,8 @@ int func_001B6FB8(cOmBase *self);
  * from the table at 0x429C60, then func_002A87E8 (not for actor 0x381) and
  * func_001B76D8. Does nothing when ClearField5B4IfFlagUnset_1B76B0 returns 0. */
 void cOmBase_tickModeTableSkip381(cOmBase *self);
+/* Nonzero when the object can be picked up (0014ff00.c). */
+long func_001B79E0(cOmBase *self);
 
 /* Child number idx of an object, or 0 when idx is out of range. Writes the
  * child count to *frame, a dead store that retail keeps at the bottom of the
@@ -127,6 +139,16 @@ static __inline__ long cOmBase_inRange(const int &v, const int &lo, const int &h
         in = below;
     }
     return in;
+}
+
+/* Child number idx of b, or 0 when idx is below lo or past the last. A helper is our guess; retail
+ * stores the part count and never reads it back (0x1C2904, 0x272E5C), as the reference does. */
+static __inline__ cOmBase *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
+{
+    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
+        return b->children[idx];
+    }
+    return 0;
 }
 #endif
 

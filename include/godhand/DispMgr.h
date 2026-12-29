@@ -155,4 +155,9 @@ void func_00143A90(cCockPrintData *self);
 /* Retail's name for this word, from the script table at 0x4137A0: a pointer to the DispMgr at 0x464080, which every reader reaches through this word. */
 extern DispMgr *Cockpit;
 
+/* Empty (000000.c); func_002A67D0 passes Cockpit (0x2A698C). */
+void NoOp_141620(DispMgr *self);
+/* Reset the cockpit's work records. work is the DispMgr, as bytes. */
+void cPlayer_resetWorkRecords(char *work);
+
 #endif

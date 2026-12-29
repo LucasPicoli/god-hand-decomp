@@ -90,4 +90,7 @@ typedef char cObjSimple_chk_one[COBJSIMPLE_OFS(oneBodyFlag) == 0x4D8 ? 1 : -1];
 typedef char cObjSimple_chk_kage[COBJSIMPLE_OFS(kageObj) == 0x4DC ? 1 : -1];
 typedef char cObjSimple_chk_pendOn[COBJSIMPLE_OFS(pendulumOn) == 0x1390 ? 1 : -1];
 
+/* Show the hand meshes for the bend of the hand part (002b6da0.c). */
+void cObjSimple_UpdateHandMesh(cObjSimple *self);
+
 #endif

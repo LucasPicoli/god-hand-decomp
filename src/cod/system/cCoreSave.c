@@ -78,7 +78,7 @@ int cCoreSave_getKeyNum(cCoreSave *self)
 
 /* The all-items cheat (D_00747A38 & 0x8000000) unlocks every reel slot. */
 __attribute__((section(".text.cCoreSave_getReelItem")))
-int cCoreSave_getReelItem(cCoreSave *self) {
+unsigned char cCoreSave_getReelItem(cCoreSave *self) {
     cCoreSaveData *data = self->data;
     if (data == 0) {
         return 0;

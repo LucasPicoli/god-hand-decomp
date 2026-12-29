@@ -11,7 +11,6 @@ extern void cModel_setNodeMaterial(cModel *self, cModelNode *node);
 extern void ForwardAttackByMode_14B5D8(cModel *self, cModelNode *node);
 extern int cModel_nodeLayer(cModel *self, cModelNode *node);
 extern void func_00155AE8(cModelNode *node, int a, int b);
-extern void func_0014B810(cModel *self, cModelNode *node, int id);
 extern void cModel_queuePacket(cModel *self, int id);
 
 /* cModel_Tag_set_scr — sn-2.95.3-136, --call-loop-pad.
@@ -82,7 +81,7 @@ void cModel_Tag_set_scr(cModel *self, int arg1, int arg2) {
                     }
                     prev = node;
                     last = layer;
-                    func_0014B810(self, node, (short)arg1);
+                    func_0014B810(self, node, arg1);
                 }
             }
             node = node->next;

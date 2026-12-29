@@ -3,9 +3,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/cEm00.h"      /* D_005CB010 */
 
-/* room as two bytes: its high byte is the area (lbu 0x2D0F60) */
-#define ROOM_AREA(room)  (((unsigned char *)&(room))[1])
-
 /* Tests bits of a node's flags. A guess: retail doesn't show a helper, but in func_002D0EA0's first
  * loop only this form moves the mask out of the loop as retail does (0x2D0F34). */
 static __inline__ int bgmFlag(const cSndBgmNode *n, int mask)

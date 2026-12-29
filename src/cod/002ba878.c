@@ -105,11 +105,8 @@ void func_002BAB30(void *a0) {
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int HitCheck_capsulePairFromMtxInset(void *a0, float f0, float f1, void *a1, float f2,
-                         float f3);
-
 __attribute__((section(".text.func_002BCCC0")))
-int func_002BCCC0(void *a0, void *a1, void *a2, float f0, float f1) {
+int func_002BCCC0(void *a0, float f0, float f1, void *a1, cVec *a2) {
     float t = __builtin_sqrtf(capVu0LengthSq(a2));
 
     return HitCheck_capsulePairFromMtxInset(a0, f0, f1, a1, 0.0f, t);
@@ -118,8 +115,8 @@ int func_002BCCC0(void *a0, void *a1, void *a2, float f0, float f1) {
 /* sn-2.95.3-136 matched TU. */
 
 __attribute__((section(".text.func_002BD340")))
-void func_002BD340(void *a0, void *a1, void *a2, float f12, float f13) {
+int func_002BD340(void *a0, float f12, float f13, void *a1, cVec *a2) {
     float d = __builtin_sqrtf(capVu0LengthSq(a2));
 
-    func_002BCF28(a0, f12, f13, a1, 0.0f, d);
+    return func_002BCF28(a0, f12, f13, a1, 0.0f, d);
 }

@@ -67,7 +67,10 @@ typedef struct cGameObjVt {
     cVec *(*lockOn)(void *self);        /* 0x84 the object's position: cGameObj_getPos in cGameObj's
                                          * table (0x44AEAC); getLockOnPos (0x2A93BC) and
                                          * getHitCheckPos (0x2A947C) both call it */
-    char unk88[0xC0 - 0x88];
+    short getRotDelta;                  /* 0x88 */
+    short pad8A;
+    cVec *(*getRot)(void *self);        /* 0x8C cGameObj_getRot in cGameObj's table (0x44AEB4) */
+    char unk90[0xC0 - 0x90];
     short canAngerDelta;                /* 0xC0 */
     short padC2;
     int (*canAnger)(void *self);        /* 0xC4 nonzero if the enemy can be angered */
@@ -197,6 +200,14 @@ static __inline__ long cGameObj_idInRange(const struct cGameObj *obj, int lo, in
     return in;
 }
 
+/* 1 when obj's actor id is 0x280 or above. A test through this helper gives a slti/xori pair. */
+static __inline__ int cGameObj_actorIdFrom280(const struct cGameObj *obj)
+{
+    int id = obj->actorId;
+
+    return id >= 0x280;
+}
+
 /* cOmBase_childAt for any game object: child number idx, or 0 when idx is out
  * of range. Writes the child count to *frame, a dead store that retail keeps
  * at the bottom of the stack frame. */
@@ -260,6 +271,16 @@ static __inline__ void cGameObj_setState(struct cGameObj *self, unsigned char ph
     self->mode = 0;
 }
 
+/* The given mode, phase and step argument at step 0, stored in cEm00_setState's order, which
+ * cGameObj_setState's isn't. */
+static __inline__ void cGameObj_setPhase(struct cGameObj *self, int mode, int phase, int stepArg)
+{
+    self->mode = mode;
+    self->phase = phase;
+    self->step = 0;
+    self->stepArg = stepArg;
+}
+
 /* 1 when nothing blocks the line from the enemy's eye to a point ahead of it;
  * 0 when something does, or for enemy numbers 0x220 to 0x222. */
 int func_00273C38(struct cGameObj *self);
@@ -318,5 +339,32 @@ int func_0028EBF0(struct cGameObj *self, struct SET_EM_DATA *data, void *parent)
 /* Kill the effects of self's sequence data and the one in effNo; effNo goes
  * back to -1 and effArg to 2. */
 void func_002A8718(struct cGameObj *self);
+
+/* One step of the tint alpha: down when dist, a squared distance, is over 900 (30 units), else up.
+ * Down starts from at most 1.0 and is see-through; at 0.15 or below, alpha 0 and CMODEL_F_SHOWN
+ * instead (0x2858E8..0x2859E0). Up is see-through until it reaches 1.0 (0x2859A0..0x2859EC).
+ * func_002856C0 and func_00289E38 have the same code; that it was a helper is our guess. */
+static __inline__ void cGameObj_fadeStep(struct cGameObj *self, float dist)
+{
+    if (dist > 900.0f) {
+        if (self->tint.w > 1.0f)
+            self->tint.w = 1.0f;
+        self->tint.w -= 0.1f;
+        self->objFlags |= GAMEOBJ_OBJ_SEE_THROUGH;
+        if (self->tint.w <= 0.15f) {
+            self->objFlags |= CMODEL_F_SHOWN;
+            self->tint.w = 0.0f;
+            self->objFlags &= ~GAMEOBJ_OBJ_SEE_THROUGH;
+        }
+    } else {
+        self->tint.w += 0.1f;
+        if (self->tint.w >= 1.0f) {
+            self->tint.w = 1.0f;
+            self->objFlags &= ~GAMEOBJ_OBJ_SEE_THROUGH;
+        } else {
+            self->objFlags |= GAMEOBJ_OBJ_SEE_THROUGH;
+        }
+    }
+}
 
 #endif /* GODHAND_CGAMEOBJ_H */

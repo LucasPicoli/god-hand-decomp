@@ -54,7 +54,9 @@ typedef struct ColiseumEmNode {
  * scene starts. -1 in a *Lv field means "leave the player's value alone". */
 typedef struct ColiseumRing {
     short ringNo;               /* 0x00 */
-    char unk02[6];
+    char unk02[2];
+    unsigned short stage;       /* 0x04 passed to cCoreSave_ckClearStage (0x1F45B0) */
+    char unk06[2];
     short gameLevel;            /* 0x08 */
     short unk0A;                /* 0x0A */
     int timeLimit;              /* 0x0C seconds, 0 = untimed */

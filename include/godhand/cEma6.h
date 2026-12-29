@@ -58,4 +58,7 @@ typedef char cEma6_chk_weapon[EMA6_OFFSET(weapon) == 0x1638 ? 1 : -1];
 typedef char cEma6_chk_child[EMA6_OFFSET(child) == 0x164C ? 1 : -1];
 typedef char cEma6_chk_size[sizeof(cEma6) == 0x1660 ? 1 : -1];
 
+/* Shows the hand meshes the current motion asks for and hides the others (0028d7e8.c). */
+void func_0028D7E8(cEma6 *self);
+
 #endif /* GODHAND_CEMA6_H */

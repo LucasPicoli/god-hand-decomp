@@ -1,23 +1,25 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cEmManage.h"
+
 __attribute__((section(".text.func_00292048")))
-int func_00292048(int a0, int a1)
+int func_00292048(cEmManage *self, int request)
 {
     int b;
-    if (a1 < 0x900) {
-        return a1;
+    if (request < 0x900) {
+        return request;
     }
-    if (a1 < 0x940) {
-        return 0x3DA;
+    if (request < 0x940) {
+        return ITEM_GOD_REEL;
     }
-    b = a1 < 0xB00;
-    if (a1 < 0xA00) {
-        switch (a1) {
-        case 0x9C0: return 0x9C0;
-        case 0x9C2: return 0x3DC;
+    b = request < 0xB00;
+    if (request < 0xA00) {
+        switch (request) {
+        case ITEM_STANDIN_EM: return ITEM_STANDIN_EM;
+        case 0x9C2: return ITEM_GOLD_BOX;
         }
-        return a1;
+        return request;
     }
-    if (b) return 0x3DB;
-    return 0xFFFF;
+    if (b) return ITEM_SKILL;
+    return ITEM_RANDOM;
 }

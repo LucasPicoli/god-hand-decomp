@@ -1,3 +1,4 @@
+#include "godhand/capVu0.h"
 #include "godhand/vu0.h"
 
 /* capVu0Length — 3D length of vector a0: sqrt(x*x + y*y + z*z) via the VU0
@@ -5,7 +6,7 @@
  * differently from retail). */
 
 __attribute__((section(".text.capVu0Length")))
-float capVu0Length(void *a0) {
+float capVu0Length(const float *a0) {
     float r;
     int t;
     VU0_LQC2(4, a0, 0);

@@ -5,7 +5,6 @@
 
 extern int CustomIDWork_SetNumber();
 extern int cCamManager_setSubScrCamera();
-extern int cCamManager_setPlCamera();
 extern int cIDBase_release();
 
 /* clone */

@@ -3,6 +3,7 @@
 #include "godhand/cObj21C0.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/globals.h"
 
 extern char D_00447E68[];

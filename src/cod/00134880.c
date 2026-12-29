@@ -111,11 +111,9 @@ void func_002DB770(void)
 }
 
 __attribute__((section(".text.MtxMulRotVec")))
-void MtxMulRotVec(int a0, int a1, int a2, int a3)
+void MtxMulRotVec(float *dst, const float *src, const cVec *rot, unsigned char order)
 {
     float buf[16];
-    /* (const cVec *): this wrapper still takes its rotation as an int. */
-    MtxInitRotVec(buf, (const cVec *)a2, a3 & 0xFF);
-    /* casts: and its matrices */
-    MtxMultiply((float *)a0, (const float *)a1, buf);
+    MtxInitRotVec(buf, rot, order);
+    MtxMultiply(dst, src, buf);
 }

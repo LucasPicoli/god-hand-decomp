@@ -1242,7 +1242,6 @@
 !src/cod/object/cOl21.c
 !src/cod/object/cOl22.c
 !src/cod/object/cOl26.c
-!src/cod/object/cOl29.c
 !src/cod/object/cOl2b.c
 !src/cod/object/cOl2c.c
 !src/cod/object/cOl40.c
@@ -3226,6 +3225,8 @@
 !include/godhand/cOm5a.h
 !include/godhand/cMessDrawFont.h
 !include/godhand/cObjSimple.h
+!include/godhand/cFxModel.h
+!include/godhand/cObjGround.h
 !include/godhand/cOl21.h
 !include/godhand/cOl40.h
 !include/godhand/cOmBreak.h
@@ -3233,10 +3234,14 @@
 !include/godhand/ColiseumEmSelect.h
 !include/godhand/ColiseumEmDisp.h
 !include/godhand/cOm4f.h
+!include/godhand/cOmEntry.h
 !include/godhand/cOmb0.h
 !include/godhand/cOmBase.h
+!include/godhand/cOl1c.h
+!include/godhand/cOm57.h
 !include/godhand/cOmThrow.h
 !include/godhand/cOmbb.h
+!include/godhand/cOmGiveTake.h
 !include/godhand/cOmWeapon.h
 !include/godhand/cSaveLoad.h
 !include/godhand/cSceAtManager.h
@@ -3331,6 +3336,7 @@
 !include/godhand/mwPlyOpen.h
 !include/godhand/ehFrameObj.h
 !include/godhand/cloth.h
+!include/godhand/clothInit.h
 !include/godhand/criCbTbl.h
 !include/godhand/criDtr.h
 !include/godhand/ps2rna.h
@@ -3363,6 +3369,7 @@
 !include/godhand/EspDataBank.h
 !include/godhand/ADXStm.h
 !include/godhand/pl00.h
+!include/godhand/pl00Fn.h
 !include/godhand/cOl0e.h
 !include/godhand/cIDScreen3.h
 !include/godhand/cFontTex.h
@@ -3386,6 +3393,8 @@
 !include/godhand/cOmScripted.h
 !include/godhand/cFont.h
 !include/godhand/cNode.h
+!include/godhand/cModelMesh.h
+!include/godhand/cModelSetup.h
 !include/godhand/cCollisionSolid.h
 !include/godhand/cOmb2.h
 !include/godhand/classFADE.h
@@ -3396,6 +3405,7 @@
 !include/godhand/cOm60.h
 !include/godhand/cOm53.h
 !include/godhand/cMovie.h
+!include/godhand/cNowLoading.h
 !include/godhand/cMessCommon.h
 !include/godhand/cMc.h
 !include/godhand/cGame.h
@@ -3413,9 +3423,12 @@
 !include/godhand/cOm15.h
 !include/godhand/cOm1f.h
 !include/godhand/cEm00.h
+!include/godhand/cEm00Fn.h
 !include/godhand/cObj.h
 !include/godhand/cObjBase.h
+!include/godhand/cObjBaseFn.h
 !include/godhand/cGameObj.h
+!include/godhand/cGameObjFn.h
 !include/godhand/cEma2.h
 !include/godhand/cEma5.h
 !include/godhand/cEma6.h
@@ -4528,6 +4541,7 @@
 !include/godhand/cEmLinked.h
 !include/godhand/sndBank.h
 !include/godhand/regTbl.h
+!include/godhand/cRelSys.h
 !include/godhand/iopReq.h
 !include/godhand/libgraph.h
 !include/godhand/MpsDec.h
@@ -4584,10 +4598,15 @@
 !src/cod/001f1148.c
 !src/cod/002006b8.c
 !include/godhand/cGrid.h
+!include/godhand/libm.h
 !include/godhand/drawPrim.h
+!include/godhand/drawQueue.h
 !include/godhand/cCockActButton.h
 !include/godhand/cSubScr.h
+!include/godhand/cOmTwoVol.h
+!include/godhand/quat.h
 !include/godhand/cSubScrMenu.h
+!include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h
 !include/godhand/cSubScrOption.h
 !include/godhand/cSubScrShopMain.h
@@ -4698,6 +4717,7 @@
 !include/godhand/newlibMalloc.h
 !include/godhand/newlibMath.h
 !include/godhand/sndStream.h
+!include/godhand/springMesh.h
 !src/cod/0012cae0.c
 !src/cod/00352c78.c
 !src/cod/003224f8.c
@@ -4768,6 +4788,7 @@
 !include/godhand/libpad.h
 !include/godhand/lineGeom.h
 !include/godhand/newlibStdio.h
+!include/godhand/newlibString.h
 !include/godhand/newlibStddef.h
 !include/godhand/newlibStdlib.h
 !include/godhand/sceDma.h
@@ -4915,3 +4936,11 @@
 !include/godhand/fdlibm.h
 !include/godhand/sceFs.h
 !include/godhand/typeinfo.h
+!include/godhand/cOl29.h
+!include/godhand/cOmScrfix.h
+!include/godhand/cVecOps.h
+!include/godhand/espLight.h
+!include/godhand/fClamp.h
+!include/godhand/gpPoly.h
+!include/godhand/omBoxFollow.h
+!include/godhand/cOmBaseFn.h

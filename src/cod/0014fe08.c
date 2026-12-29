@@ -1,6 +1,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/heapArena.h"
+#include "godhand/cOmTwoVol.h"
+#include "godhand/cDamageGive.h"
 
 __attribute__((section(".text.InitAllocBuffer_14FE08")))
 void InitAllocBuffer_14FE08(unsigned char *a0, int a1) {
@@ -13,14 +15,15 @@ void InitAllocBuffer_14FE08(unsigned char *a0, int a1) {
 }
 
 __attribute__((section(".text.InitDamageCollPair_1B18B8")))
-void InitDamageCollPair_1B18B8(unsigned char *a0) {
-    int v = 0x32;
-    *(short *)(*(unsigned char **)(a0 + 0x66C) + 0x46) = 0x30;
-    *(int *)(*(unsigned char **)(a0 + 0x66C) + 0x4C) = v;
-    cDamageUnit_SetDamageCollActive(*(unsigned char **)(a0 + 0x66C), 1);
-    *(short *)(*(unsigned char **)(a0 + 0x670) + 0x46) = 0x48;
-    *(int *)(*(unsigned char **)(a0 + 0x670) + 0x4C) = v;
-    cDamageUnit_SetDamageCollActive(*(unsigned char **)(a0 + 0x670), 1);
+void InitDamageCollPair_1B18B8(cOmTwoVol *self) {
+    int power = 0x32;   /* as in the original line: one value for both (0x1B18BC) */
+
+    self->giveA->kind = 0x30;
+    self->giveA->power = power;
+    cDamageUnit_SetDamageCollActive((cDamageUnit *)self->giveA, 1);
+    self->giveB->kind = 0x48;
+    self->giveB->power = power;
+    cDamageUnit_SetDamageCollActive((cDamageUnit *)self->giveB, 1);
 }
 
 __attribute__((section(".text.cCoreSave_findNextStage")))

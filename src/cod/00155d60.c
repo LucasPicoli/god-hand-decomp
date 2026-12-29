@@ -1,8 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageUnit.h"
+#include "godhand/cModelMesh.h"
 
 __attribute__((section(".text.func_00155D60")))
-unsigned char *func_00155D60(unsigned char *base, long val, int idx) {
+void func_00155D60(cModelNode *node, long val, int idx) {
+    unsigned char *base = (unsigned char *)node; /* (unsigned char *): addressed by bytes */
     unsigned char *p;
     int i;
 
@@ -11,7 +13,6 @@ unsigned char *func_00155D60(unsigned char *base, long val, int idx) {
     }
     p = base + idx * 0xB0;
     *(long *)(p + 0x30) = val;
-    return p;
 }
 
 __attribute__((section(".text.cSceAtManager_initFreeList")))

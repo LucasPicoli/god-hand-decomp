@@ -14,7 +14,6 @@
 #define FILTER_WORK_FBP     0xE00
 
 #define GS_XYOFFSET_2       0x19
-#define GS_TEST_2           0x48
 #define GS_ZBUF_2           0x4F
 #define GS_REG_3B           0x3B
 

@@ -59,4 +59,10 @@ typedef struct cCollisionScroll {
 typedef char cCollisionScroll_chk_layer[sizeof(ScrollLayer) == 0x14 ? 1 : -1];
 typedef char cCollisionScroll_chk_entry[sizeof(ScrollEntry) == 0x14 ? 1 : -1];
 
+/* The stage's collision set. */
+extern cCollisionScroll D_005CAE50;
+
+/* Zero the object's first nine words and clear its linked node list. */
+void InitZeroAndSetup_12E800(int *self);
+
 #endif

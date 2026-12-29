@@ -10,7 +10,6 @@
 #include "godhand/fpu.h"
 #include "godhand/effectPos.h"
 
-extern void KillEffect(const cObj *owner, int id, int mode);
 
 #define THROW_KIND_BIG     0x37E     /* actorId of the weapon with the big trail */
 #define THROW_KIND_QUIET   0x3AE     /* actorId of the weapon that keeps its trail at the burst */

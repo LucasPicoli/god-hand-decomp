@@ -8,7 +8,6 @@ extern void cCamManager_setMotCamera(void *a0, int a1);
 extern void cMotCamera_setMotion(void *a0, int a1, int a2, int a3, float f12, int t0, int t1);
 extern void cCamera_move(void *a0);
 extern void cPlCamera_setCamUpdate(void *a0, int a1);
-extern void cCamManager_setPlCamera(void *a0, int a1);
 extern void pl00_clearMotionCam(int a0, int a1, int a2);
 extern int D_003C23A4;
 extern void cMessage_deleteMessNo(int a0, int a1);

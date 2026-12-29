@@ -81,7 +81,7 @@ static __inline__ void CopyVec3(float *d, float *s)
 }
 
 __attribute__((section(".text.func_002BD078")))
-void func_002BD078(void *obj, void *mtx, char *src, float f12, float f13)
+int func_002BD078(void *obj, float f12, float f13, void *mtx, cVec *src)
 {
     unsigned char f[0x40];
     float v[8][4];
@@ -120,7 +120,7 @@ void func_002BD078(void *obj, void *mtx, char *src, float f12, float f13)
     } while (--n != -1);
     for (i = 0; i < 8; i++) {
         pL = (float *)(f + 0x30);
-        VU0_LQC2(4, src + i * 0x10, 0x0);
+        VU0_LQC2(4, &src[i], 0x0);
         VU0_SQC2(4, f, 0x30);
         sceVu0ApplyMatrix(pL, mtx, pL);
         VU0_LQC2(4, pL, 0x0);
@@ -128,5 +128,5 @@ void func_002BD078(void *obj, void *mtx, char *src, float f12, float f13)
         CopyVec3(v[i], (float *)(f + 0x20));
     }
     /* (cVec *): the points at f and f + 0x10 and the eight in v are 16-byte rows */
-    func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
+    return func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
 }

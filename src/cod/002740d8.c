@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cEm00Fn.h"
 
 __attribute__((section(".text.func_002740D8")))
 int func_002740D8(char *a0) {

@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 */
 /* func_002C9950: cocktail-sort the list's order indices by the key of the item each one selects (sn-2.95.3-136) */
 
+#include "godhand/cRecordIndex.h"
+
 typedef struct SortItem {
     char pad0[0x14];
     short key;                  /* 0x14 */
@@ -15,8 +17,10 @@ typedef struct SortList {
 } SortList;
 
 __attribute__((section(".text.func_002C9950")))
-void func_002C9950(SortList *s)
+void func_002C9950(cRecordIndex *self)
 {
+    /* cast: the sort's view of the record index, the key and limit as it reads them */
+    SortList *s = (SortList *)self;
     unsigned int i;
     int swapped;
     signed char t;

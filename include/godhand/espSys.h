@@ -73,6 +73,9 @@ extern int EffEventIsCutDataExist(unsigned int id);
 extern void *espSys_getEffT32Addr(void *sys, int kind, int idx);
 extern char D_007419A0[];               /* the effect system */
 
+/* Kill every emitter and effect; sys is not read. */
+void func_00305B90(void *sys);
+
 /* Write the name of effect kind type to dst. */
 extern void getEffTypeString(char *dst, int type);
 
@@ -112,18 +115,44 @@ typedef struct espSpawn {
     signed char lock;                   /* 0x0BE */
     char unk0BF[0x128 - 0xBF];
     unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
-    char unk129[0x133 - 0x129];
+    char unk129[0x12E - 0x129];
+    unsigned char modelNo;              /* 0x12E (0x2E64D0, 0x2F4408, 0x2F1D98) */
+    char unk12F[0x133 - 0x12F];
     unsigned char espNo;                /* 0x133 the particle kind an emitter emits */
     char unk134[2];
     unsigned char group;                /* 0x136 matches cEffectParam.unk74 */
-    char unk137[0x248 - 0x137];
+    char unk137[0x13C - 0x137];
+    float ofsX;                         /* 0x13C (0x2E6514) */
+    float ofsY;                         /* 0x140 (0x2E651C) */
+    char unk144[0x16C - 0x144];
+    /* What follows differs by node class; this is what "esp02" and "esp04" (cObjGround) keep there
+     * (func_002E25B0, 0x2E64D8 to 0x2E6598). Their messages name the GND and WALL effects, C5 and
+     * C6. */
+    struct {
+        unsigned int groundMode;        /* 0x16C */
+        unsigned int wallMode;          /* 0x170 */
+        unsigned char disabled;         /* 0x174 */
+        char unk175[0x18C - 0x175];
+        signed char gndKind;            /* 0x18C -1 for none */
+        unsigned char gndNo;            /* 0x18D */
+        signed char wallKind;           /* 0x18E -1 for none */
+        unsigned char wallNo;           /* 0x18F */
+        unsigned char fadeInit;         /* 0x190 */
+        unsigned char c5;               /* 0x191 */
+        unsigned char c6;               /* 0x192 */
+        char unk193;
+    } ground;
+    char unk194[0x248 - 0x194];
     /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the pair as
      * a value and its speed (0x304BC8, 0x30433C). */
     float radius;                       /* 0x248 of the circle nodes start on (0x304FC0) */
     float speedScale;                   /* 0x24C multiplies speed (0x3050E0) */
     char unk250[0x28E - 0x250];
     unsigned char unk28E;               /* 0x28E nonzero: the seed comes from func_0031D098 */
-    char unk28F[0x2A0 - 0x28F];
+    char unk28F[0x293 - 0x28F];
+    unsigned char unk293;               /* 0x293 nonzero: a node without a life keeps it
+                                         * (0x2E66C8) */
+    char unk294[0x2A0 - 0x294];
     unsigned int eventId;               /* 0x2A0 packed id of the event object */
     char unk2A4[ESP_SPAWN_STRIDE - 0x2A4];
 } espSpawn;
@@ -243,7 +272,9 @@ typedef struct espEmitter {
 } espEmitter;                           /* 0x260, the slots at D_0071B940 */
 typedef char espEmitter_size_check[sizeof(espEmitter) == 0x260 ? 1 : -1];
 
+/* Step *frame, an effect's frame time, forward or back by the global step, in hundredths. */
 void func_002FA350(float *frame);
+void func_002FA3E0(float *frame);
 int EspAnim_step(EspAnim *self);
 /* Step the node's scale by scaleMode, or by the keyframes with ESP_ANIM_KEYSCALE. A node method:
  * its address is in 31 table words, the first at 0x44E0F4. */
@@ -290,5 +321,33 @@ typedef struct LinkObj {
 /* *dst = half the vector from the partner part rec->part names to the partner part
  * self->part names (world positions); returns dst. */
 cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self);
+
+/* The node: EspAnim and its own fields. "esp02" is the name its messages print. */
+typedef struct Esp02Node {
+    EspAnim anim;                       /* 0x000 */
+    char unk254[0x2B0 - 0x254];
+    cVec unk2B0;                        /* 0x2B0 */
+    signed char unk2C0;                 /* 0x2C0 ground effect: kind, -1 for none */
+    unsigned char unk2C1;               /* 0x2C1 its number */
+    signed char unk2C2;                 /* 0x2C2 wall effect: kind, -1 for none */
+    unsigned char unk2C3;               /* 0x2C3 its number */
+    unsigned int unk2C4;                /* 0x2C4 */
+    unsigned int unk2C8;                /* 0x2C8 */
+    unsigned int unk2CC;                /* 0x2CC flag bits */
+    char unk2D0[4];
+    unsigned char unk2D4;               /* 0x2D4 */
+    unsigned char unk2D5;               /* 0x2D5 */
+    unsigned char unk2D6;               /* 0x2D6 */
+    unsigned char unk2D7;               /* 0x2D7 */
+} Esp02Node;
+
+/* Its start method (002e25b0.c), and the messages it prints. */
+int func_002E25B0(Esp02Node *self);
+extern char D_0044E138[];               /* "esp02:GND EFF_NO[%d:%d] invalid " */
+extern char D_0044E160[];
+extern char D_0044E198[];
+extern char D_0044E1B8[];
+extern char D_0044E1E0[];
+extern char D_0044E218[];               /* "esp02:[C6] is invalid( C6:%d )" */
 
 #endif

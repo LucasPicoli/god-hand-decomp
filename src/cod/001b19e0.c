@@ -1,11 +1,11 @@
 /* sn-2.95.3-136: reflection matrix and enemy timer (0x1B19E0..). */
-#include "godhand/cObjSimple.h"
+#include "godhand/cOmTwoVol.h"
 
 #include "godhand/cEmManage.h"
 #include "godhand/unkObj.h"
 
 __attribute__((section(".text.func_001B19E0")))
-void func_001B19E0(void *self, float m[4][4], cObjSimpleVec3 *n)
+void func_001B19E0(void *self, float m[4][4], const cVec *n)
 {
     float xy = -2.0f * n->x * n->y;
     float xz = -2.0f * n->x * n->z;

@@ -17,7 +17,8 @@ extern float Tramp_001F7DF8_00101E28(void *a0);
  * scratch vector (0x50) and the unit direction (0x60). The core length gets its
  * own local: updating len0 in place swaps the f21/f22 picks of r1 and len0. */
 __attribute__((section(".text.HitCheck_capsulePairFromMtxInset")))
-void HitCheck_capsulePairFromMtxInset(void *mtx, void *mtx2, float r0, float len0, float r1, float len1)
+int HitCheck_capsulePairFromMtxInset(void *mtx, float r0, float len0, void *mtx2, float r1,
+                                     float len1)
 {
     float core0;
     char f[0x70] __attribute__((aligned(16)));
@@ -132,5 +133,5 @@ void HitCheck_capsulePairFromMtxInset(void *mtx, void *mtx2, float r0, float len
     VU0_LQC2(5, axis, 0);
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, f, 0x30);
-    func_002BC0F8(f, a1v, r0, core0, b0, b1, r1, len1 - (r1 + r1));
+    return func_002BC0F8(f, a1v, r0, core0, b0, b1, r1, len1 - (r1 + r1));
 }

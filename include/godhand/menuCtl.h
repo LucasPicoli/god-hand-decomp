@@ -200,14 +200,18 @@ extern int func_00323918(int a0, int idx);
 
 /* One row of the option menu pages (D_003F21E8, D_003F2368, D_003F24D0). */
 typedef struct MenuRowEnt {
-    short unk0;
-    short unk2;
+    void *val;                          /* 0x00 the value the row edits */
     short unk4;
     short y;                            /* 0x06 */
-    char unk8;
+    signed char type;                   /* 0x08 what val points at */
     signed char handler;                /* 0x09 index into D_003F2628 */
-    char unkA[0xA];
+    short min;                          /* 0x0A */
+    short max;                          /* 0x0C */
+    short step;                         /* 0x0E */
+    short stepR1;                       /* 0x10 step with R1 */
+    short unk12;
 } MenuRowEnt;
+typedef char MenuRowEnt_size_check[sizeof(MenuRowEnt) == 0x14 ? 1 : -1];
 
 extern MenuRowEnt D_003F21E8[];
 extern MenuRowEnt D_003F2368[];
@@ -272,5 +276,51 @@ int func_00380B70(MenuCtl *self, MenuSlot *slot);
 #ifdef __cplusplus
 }
 #endif
+
+/* One editable value of the sound test's effect page. */
+typedef struct MenuValEnt {
+    short *val;                         /* 0x00 */
+    char unk04[5];
+    signed char enabled;                /* 0x09 */
+    short min;                          /* 0x0A */
+    short max;                          /* 0x0C lh at 0x37BD9C */
+    short step;                         /* 0x0E */
+    short step2;                        /* 0x10 step with hold bit 8 */
+    char unk12[2];
+} MenuValEnt;                           /* 0x14 */
+
+typedef struct MenuValSlot {
+    short id;                           /* 0x00 */
+    char unk02[0x0E];
+    int handle;                         /* 0x10 */
+    char unk14[0x0C];
+} MenuValSlot;                          /* 0x20 */
+
+/* The sound debug menu's page object. */
+typedef struct MenuActObj {
+    int unk00;                          /* 0x00 bit 0x10 tested at 0x37BE28 */
+    char unk04[3];
+    signed char kind;                   /* 0x07 which row table */
+    char unk08[0x1D];
+    signed char idx;                    /* 0x25 the row */
+    char unk26;
+    signed char row;                    /* 0x27 */
+    signed char col;                    /* 0x28 */
+    char sel;                           /* 0x29 */
+    char unk2A[2];
+    int hold;                           /* 0x2C pad words, as in MenuPad */
+    char unk30[8];
+    unsigned int trg;                   /* 0x38 */
+    char unk3C[0x16C - 0x3C];
+    MenuValSlot slot[2];                /* 0x16C */
+} MenuActObj;
+
+/* Debug print of the current row's parameters (00379910.c). */
+void func_00379910(MenuActObj *obj);
+
+extern MenuValEnt D_003F26E8[][6];
+
+/* Draw the TABLE PARAMETER part of the effect page (0037bc90.c). */
+void func_0037BC90(MenuActObj *a);
 
 #endif /* GODHAND_MENUCTL_H */

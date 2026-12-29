@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cCollisionSolid.h"
 #include "godhand/lineGeom.h"
 #include "godhand/objField.h"
 extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
@@ -14,10 +15,10 @@ extern float Tramp_001F7DF8_00101E28(void *a0);
 
 
 __attribute__((section(".text.func_002BCD58")))
-int func_002BCD58(void *arg, void *node, float k, float h)
+int func_002BCD58(void *mtx, float k, float h, cVec *pt)
 {
     char buf[0x50] __attribute__((aligned(16)));
-    char *s0 = (char *)arg;
+    char *s0 = (char *)mtx;
     float *c;
     float *b;
     float *d;
@@ -91,7 +92,7 @@ int func_002BCD58(void *arg, void *node, float k, float h)
     VU0_LQC2(5, c, 0x0);
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, buf, 0x10);
-    return LengthPositionToGivenLine(node, (cVec *)buf, (cVec *)b, 0) <= k;
+    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)b, 0) <= k;
 }
 
 #include "godhand/vu0.h"
@@ -102,7 +103,7 @@ int func_002BCD58(void *arg, void *node, float k, float h)
 
 
 __attribute__((section(".text.func_002BB488")))
-int func_002BB488(void *a0, void *a1, float a2, float a3, float a4) {
+int func_002BB488(cVec *pt, float r, void *mtx, float a3, float a4) {
     char buf[0x50] __attribute__((aligned(16)));
     char *p1;
     char *p2;
@@ -115,12 +116,12 @@ int func_002BB488(void *a0, void *a1, float a2, float a3, float a4) {
     p1 = buf + 0x20;
     p3 = buf + 0x10;
     VU0_SQC2_VF0(buf, 0x20);
-    ForwardVec3At30_147C60(buf, a1);
+    ForwardVec3At30_147C60(buf, mtx);
     p2 = buf + 0x40;
     *(float *)(buf + 0x14) = a4;
     VU0_LQC2(4, p3, 0x0);
     VU0_SQC2(4, p1, 0x20);
-    sceVu0ApplyMatrix(p2, a1, p2);
+    sceVu0ApplyMatrix(p2, mtx, p2);
     VU0_LQC2(4, p2, 0x0);
     VU0_SQC2(4, buf, 0x30);
     {
@@ -178,6 +179,6 @@ int func_002BB488(void *a0, void *a1, float a2, float a3, float a4) {
     VU0_LQC2(5, p1, 0x0);
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, buf, 0x10);
-    dist = LengthPositionToGivenLine(a0, (cVec *)buf, (cVec *)p3, 0);
-    return dist <= a2 + a3;
+    dist = LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)p3, 0);
+    return dist <= r + a3;
 }

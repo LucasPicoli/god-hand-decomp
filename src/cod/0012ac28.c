@@ -45,7 +45,8 @@ char *InitFields_1B6E90(char *a0) {
 }
 
 __attribute__((section(".text.CallWithAndClearField698_12AC28")))
-void CallWithAndClearField698_12AC28(char *a0) {
+void CallWithAndClearField698_12AC28(void *self) {
+    char *a0 = self;
     int v = *(int*)(a0 + 0x698);
     if (v) {
         cOmWeapon_setFall((cOmWeapon *)v); /* the weapon pointer at 0x698, read as an int */

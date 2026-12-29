@@ -4,7 +4,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/newlibStdlib.h"
 
-extern void func_002C9950(void *self);
 extern void ClearStructFields_2C8EB0(void *self);
 
 /* Load the skill table from the system data file: the table whose offset the

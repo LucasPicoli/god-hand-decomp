@@ -9,13 +9,37 @@
 #define GODHAND_GSPACKET_H
 
 #define GS_PRIM       0x00
+#define GS_RGBAQ      0x01
+#define GS_ST         0x02
+#define GS_UV         0x03
 #define GS_XYZ2       0x05
+#define GS_TEX0_1     0x06
+#define GS_TEX0_2     0x07
+#define GS_CLAMP_1    0x08
+#define GS_CLAMP_2    0x09
 #define GS_XYZ3       0x0D
+#define GS_AD         0x0E               /* GIF REGS: the data names its register (A+D) */
+#define GS_TEX1_1     0x14
+#define GS_TEX1_2     0x15
 #define GS_TEXFLUSH   0x3F
 #define GS_TEXFLUSH_DATA  0xFF          /* the GS ignores TEXFLUSH's value; the game writes 0xFF */
 #define GS_SCISSOR_2  0x41
+#define GS_ALPHA_1    0x42
+#define GS_ALPHA_2    0x43
+#define GS_TEST_1     0x47
+#define GS_TEST_2     0x48
 #define GS_FRAME_2    0x4D
 
+/* One A+D entry of a GIF packet: register data, then the register. */
+typedef struct GsAd {
+    unsigned long data;
+    unsigned long addr;
+} GsAd;
+
+#define GS_SET_RGBAQ(r, g, b, a, q) \
+    /* casts: each field is widened to 64 bits before its shift */ \
+    ((unsigned long)(r) | ((unsigned long)(g) << 8) | ((unsigned long)(b) << 16) | \
+     ((unsigned long)(a) << 24) | ((unsigned long)(q) << 32))
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((unsigned long)(fbp) | ((unsigned long)(fbw) << 16) | ((unsigned long)(psm) << 24) | \
      ((unsigned long)(fbmsk) << 32))
@@ -56,6 +80,12 @@
 extern int D_003C1180;                  /* screen width */
 extern int D_003C118C;                  /* screen height */
 extern unsigned int D_003C11AC;         /* frame buffer base address, in 64-word blocks */
+extern int D_003C11A4;                  /* the work buffer's width */
+extern int D_003C11A8;                  /* the work buffer's height */
+extern int D_003C11B8;                  /* the work buffer's TEX0 th */
+extern unsigned int D_003C3CD0;         /* y shift of func_0030DAD8's last two passes, 1/16 pixel:
+                                         * unsigned, the sums with it are zero-extended
+                                         * (0x30E278) */
 extern int D_003C11B4;                  /* frame buffer height */
 extern int D_003C11BC;                  /* log2 of the frame buffer height, TEX0's th */
 extern unsigned int D_003C11C8;         /* size of one frame buffer, in 64-word blocks */

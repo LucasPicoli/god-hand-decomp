@@ -4,10 +4,11 @@
 #include "godhand/cModel.h"
 #include "godhand/vu0.h"
 #include "godhand/cVec.h"
+#include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
+#include "godhand/cModelFn.h"
 
 extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
-extern void *cModel_getMeshPtr_14B730(void *obj, char *name);
 extern float capVu0LengthSq(void *v);
 
 #define EM_NO_TEX_SWAP      0x251
@@ -33,7 +34,8 @@ void cEm00_swapTextureAndShowMesh(cEm00 *self)
         self->emFlags2 |= EM_FLAGS2_SWAPPED;
         EM_FLAGS254(self) |= EM_FLAG254_TEXHIDE;
         cModel_setTextureExchange(self, EM_TEXSET(self), EM_RES_REC(EM_RES(self), 0x60), 0);
-        mesh = cModel_getMeshPtr_14B730(self, D_0042CAC8);
+        /* (cModel *): cEm00 starts with cModel's fields */
+        mesh = cModel_getMeshPtr_14B730((cModel *)self, D_0042CAC8);
         if (mesh != 0)
             mesh->dispFlags &= ~CMODEL_NODE_HIDE;
     }
@@ -68,7 +70,7 @@ void Mtx4_setRotZ(float *m, float a)
 /* True when the distance between the points a and b is below the sum of the
  * two radii (compared as squares). */
 __attribute__((section(".text.Sphere_overlapTest")))
-int Sphere_overlapTest(cVec *a, cVec *b, float ra, float rb)
+int Sphere_overlapTest(cVec *a, float ra, cVec *b, float rb)
 {
     cVec d;
     CVEC_TEMPS;

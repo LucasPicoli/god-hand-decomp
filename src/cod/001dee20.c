@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/Slot1.h"
 #include "godhand/Slot2.h"
 #include "godhand/cCamManager.h"
 #include "godhand/PanelObj.h"
@@ -7,7 +8,6 @@
 extern int CustomIDWork_SetNumber();
 extern int CustomIDWork_ResetColorAnim();
 extern int cCamManager_setSubScrCamera();
-extern int cCamManager_setPlCamera();
 extern int CustomIDWork_SetDisp();
 
 /* clone */
@@ -70,7 +70,8 @@ void func_001DF0F0(void *a0, int a1, int a2)
 
 
 __attribute__((section(".text.func_001E32E8")))
-void func_001E32E8(int a0, float *a1, float *a2) {
+void func_001E32E8(Slot1 *self, float *a1, float *a2) {
+    int a0 = (int)self;    /* the body works on the address */
     float *dst1;
     float *dst2;
 
@@ -95,7 +96,7 @@ void func_001E32E8(int a0, float *a1, float *a2) {
 
 
 __attribute__((section(".text.func_001E3388")))
-void func_001E3388(void) {
+void func_001E3388(void *self) {
     cCamManager_setPlCamera(&D_00463050, 0);
 }
 

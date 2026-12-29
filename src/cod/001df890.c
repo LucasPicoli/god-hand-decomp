@@ -6,6 +6,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"

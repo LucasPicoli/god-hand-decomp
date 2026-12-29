@@ -1,10 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cRoomSave.h"
 #include "godhand/cEmManage.h"
 #include "godhand/heapArena.h"
 
 extern char D_0044BAB0[];
 extern int D_00747A88;
-extern char D_003C26C0[];
+
 
 /* Counts the listed enemies with the given enemy number. */
 __attribute__((section(".text.func_002919C0")))
@@ -192,4 +193,14 @@ int func_002C3190(char *p, unsigned char bit) {
 }
 
 __attribute__((section(".text.func_002C5028")))
-void *func_002C5028(int a0,unsigned short k){unsigned short *p=(unsigned short*)D_003C26C0;while(*p!=0xFFFF){if(*p==k)return p;p=(unsigned short*)((char*)p+0x14);}return 0;}
+cRoomSaveRow *func_002C5028(void *unused, unsigned short room)
+{
+    cRoomSaveRow *row = D_003C26C0;
+
+    while (row->room != ROOMSAVE_NO_PAGE) {
+        if (row->room == room)
+            return row;
+        row++;
+    }
+    return 0;
+}

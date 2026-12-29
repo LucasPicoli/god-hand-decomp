@@ -131,7 +131,9 @@ void func_001F4068(char *a0, unsigned short a1, short *a2, int a3)
         /* a0 is the screen, still untyped here; its display is the object at idBase. */
         s2 = (ColiseumEmDisp *)(a0 + 0x60);
         SetCustomIDSlotNumber_1F4C40(s2, a1, a2[0], a3);
-        if (func_001F4530(a0, a2[0], *(unsigned short *)((char *)a2 + 4)) != 0) {
+        if (func_001F4530((ColiseumEmSelect *)a0, a2[0],
+                          /* the entry's third halfword, read unsigned */
+                          *(unsigned short *)((char *)a2 + 4)) != 0) {
             Panel_showSlotMark(s2, a1, cCoreSave_ckFightingRingClear(&D_00569B70, a2[0]), a3);
             func_001F4CA8(s2, a1, a2[4], a3);
             CustomIDOwner_setColumnNumber(s2, a1, a2[5], a3);

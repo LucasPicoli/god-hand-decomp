@@ -4,9 +4,8 @@
 
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/cSpline.h"
 
-extern void func_001646C0(void *a0, void *a1, float f12);
-extern char D_003BD880[];
 typedef struct { float f[4]; } F4;
 extern F4 D_0041F630[];
 extern int D_007474A0;
@@ -17,7 +16,7 @@ void func_00163840(void *a0)
     char *s1 = (char *)a0;
     unsigned char frame[0x20] __attribute__((aligned(16)));
 
-    VU0_LQC2(4, D_003BD880, 0);
+    VU0_LQC2(4, &D_003BD880, 0);
     VU0_SQC2(4, frame, 0);
 
     switch (*(char *)(s1 + 0x5C)) {
@@ -33,7 +32,8 @@ void func_00163840(void *a0)
         {
             float *o = (float *)(frame + 0x10);
 
-            func_001646C0(o, D_00567D70,
+            /* casts: o holds a cVec, D_00567D70 the curve 00162c98.c fills */
+            func_001646C0((cVec *)o, (cHermiteCurve *)D_00567D70,
                           *(float *)(s1 + 0x120)
                               + (*(float *)(s1 + 0x124) - *(float *)(s1 + 0x120))
                                     * D_003BD9D0);

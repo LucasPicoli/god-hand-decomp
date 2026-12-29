@@ -243,6 +243,57 @@ int func_002BB868(cVec *pt, float margin, cVec *box);
  * else 0 (002bc950.cc). len is the distance from a to b, as both callers pass it: it sets the
  * spacing, the function doesn't measure it. */
 int func_002BC950(cVec *a, cVec *b, float r, float len, cVec *box);
+/* The pair tests of the collision manager's shapes, called only from func_002B8F48 and each other.
+ * 1 when the two shapes touch, else 0 (func_002B8F48 compares each result with 1, e.g. at
+ * 0x2B9B30). The parameter order is the one its calls evaluate them in: each radius and height
+ * right after its point or matrix. A capsule runs from its matrix's origin along the local y axis
+ * for h; "inset" means its ends are pulled in by its radius first. A box is its eight corners in
+ * the matrix's space, or its size: x and z centred on the origin, y up from it. */
+/* Spheres a and b, tested on the squared distance (false when they only touch). */
+int Sphere_overlapTest(cVec *a, float ra, cVec *b, float rb);
+/* Sphere pt, r against an inset capsule. */
+int func_002BB488(cVec *pt, float r, void *mtx, float rB, float h);
+/* Sphere pt, r against a capsule. */
+int Mtx_checkLineDistanceSum(cVec *pt, float r, void *mtx, float rB, float h);
+/* Sphere pt, r against the box with eight corners. */
+int func_002BB760(cVec *pt, float r, void *mtx, cVec *corner);
+/* Sphere pt, r against the box of size. */
+int func_002BBBA0(cVec *pt, float r, void *mtx, cVec *size);
+/* Sphere pt, r against the segment from mtx's origin to offset. */
+int LengthFromLineAtTurnedOffset(cVec *pt, float r, void *mtx, cVec *offset);
+/* Two inset capsules. */
+int HitCheck_capsulePairFromMtxInset(void *mtxA, float rA, float hA, void *mtxB, float rB,
+                                     float hB);
+/* Inset capsule A against capsule B. */
+int HitCheck_capsulePairFromMtx(void *mtxA, float rA, float hA, void *mtxB, float rB, float hB);
+/* Inset capsule A against the box with eight corners. */
+int func_002BC6C8(void *mtxA, float rA, float hA, void *mtxB, cVec *corner);
+/* Inset capsule A against the box of size. */
+int func_002BCB80(void *mtxA, float rA, float hA, void *mtxB, cVec *size);
+/* Inset capsule A against a capsule of radius 0 as long as offset, along mtxB's y axis. */
+int func_002BCCC0(void *mtxA, float rA, float hA, void *mtxB, cVec *offset);
+/* Inset capsule against the point pt. */
+int func_002BCD58(void *mtx, float r, float h, cVec *pt);
+/* func_002BC6C8 for a capsule that isn't inset. */
+int func_002BD078(void *mtxA, float rA, float hA, void *mtxB, cVec *corner);
+/* func_002BCB80 for a capsule that isn't inset. */
+int func_002BD200(void *mtxA, float rA, float hA, void *mtxB, cVec *size);
+/* func_002BCCC0 for a capsule that isn't inset. */
+int func_002BD340(void *mtxA, float rA, float hA, void *mtxB, cVec *offset);
+/* Capsule against the point pt. */
+int Mtx_checkLineDistance(void *mtx, float r, float h, cVec *pt);
+/* Two boxes with eight corners each: 1 when a corner of one lies in the other (assembly). */
+int func_002BD4B0(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB);
+/* The box with eight corners against the box of size. */
+int func_002BD6A8(void *mtxA, cVec *corner, void *mtxB, cVec *size);
+/* A box with eight corners against a segment: always 0. */
+int func_002BD7E8(void *mtxA, cVec *corner, void *mtxB, cVec *offset);
+/* The box with eight corners against the point pt. */
+int func_002BD7F8(void *mtx, cVec *corner, cVec *pt);
+/* The box of size against a segment: always 0. */
+int func_002BDA10(void *mtxA, cVec *size, void *mtxB, cVec *offset);
+/* The box of size against the point pt. */
+int cCollisionUtils_checkRectboxPoint(void *mtx, cVec *size, cVec *pt);
 /* Nonzero when sphere a of unit ua touches sphere b of unit ub in the ground
  * plane, pushing ua's owner out by a share of the depth (ub's share at equal
  * priority, all of it below ub's, none above) unless ua's priority is 0. */
@@ -259,9 +310,12 @@ int func_00134E18(cCollisionSolidManage *self, cCollisionSolidManageUnit *ua, cC
  * CSOLID_HIT_MAX owners hit, and return 1 on any hit. */
 int cCollisionSolidManage_ChkHit(cCollisionSolidManage *self, struct cGameObj *obj);
 
-/* The collision record of a surface ChkCollScrWall or ChkLine hits (retail's name; its layout
- * isn't known). */
-struct AK_HIT_INFO;
+/* The record a line test (ChkCollScrWall, ChkLine) hands back for a hit (retail's name). */
+struct AK_HIT_INFO {
+    char unk00[4];
+    unsigned int flags;                     /* 0x04 func_00271EB0 tests mask 2 (0x272114) */
+};
+typedef char AK_HIT_INFO_flags_check[((int)&((struct AK_HIT_INFO *)0)->flags == 0x4) ? 1 : -1];
 struct cCollisionScroll;
 
 /* The line test between two points (assembly); on a hit the unit surface normal goes to normal

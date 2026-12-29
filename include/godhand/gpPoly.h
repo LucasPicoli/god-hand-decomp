@@ -1,0 +1,79 @@
+/* include/godhand/gpPoly.h - the packets of the Gp quad builders (Gp_draw_polyFT4,
+ * Gp_draw_polyG4) and their two vertex steps. */
+#ifndef GODHAND_GPPOLY_H
+#define GODHAND_GPPOLY_H
+
+#include "godhand/gsPacket.h"
+#include "godhand/sceVu0.h"
+#include "godhand/tim2.h"
+
+/* A float read as its bit pattern (the Q of RGBAQ). */
+typedef union FloatBits {
+    float f;
+    unsigned int u;
+} FloatBits;
+
+/* An A+D entry for the ST register, its data written as two floats. */
+typedef struct GsAdSt {
+    float s;
+    float t;
+    unsigned long addr;
+} GsAdSt;
+
+/* The textured quad packet: the texture upload, the drawing environment and
+ * one GIF list of four textured vertices. */
+typedef struct GpPolyFT4Pkt {
+    TexUpPacket upload[2];              /* 0x000 image and CLUT, from the TIM2 loaders */
+    unsigned long dmaTag;               /* 0x160 */
+    unsigned int vifFlush;              /* 0x168 */
+    unsigned int vifDirect;             /* 0x16C */
+    unsigned long envTag[2];            /* 0x170 */
+    GsAd texflush;                      /* 0x180 */
+    GsAd alpha;                         /* 0x190 */
+    GsAd test;                          /* 0x1A0 */
+    GsAd clamp;                         /* 0x1B0 */
+    GsAd tex0;                          /* 0x1C0 */
+    GsAd tex1;                          /* 0x1D0 */
+    unsigned long primTag[2];           /* 0x1E0 */
+    GsAd rgbaq;                         /* 0x1F0 */
+    struct {
+        GsAdSt st;
+        GsAd xyz;
+    } vtx[4];                           /* 0x200 */
+    unsigned long endTag;               /* 0x280 */
+    unsigned int endVif[2];             /* 0x288 */
+} GpPolyFT4Pkt;                         /* 0x290 */
+
+/* The quad packet: the drawing environment and one GIF list of four coloured vertices. */
+typedef struct GpPolyG4Pkt {
+    unsigned long dmaTag;               /* 0x00 */
+    unsigned int vifFlush;              /* 0x08 */
+    unsigned int vifDirect;             /* 0x0C */
+    unsigned long envTag[2];            /* 0x10 */
+    GsAd texflush;                      /* 0x20 */
+    GsAd alpha;                         /* 0x30 */
+    GsAd test;                          /* 0x40 */
+    unsigned long primTag[2];           /* 0x50 */
+    struct {
+        GsAd rgbaq;
+        GsAd xyz;
+    } vtx[4];                           /* 0x60 */
+} GpPolyG4Pkt;                          /* 0xE0 */
+
+/* The two helpers: with the libvu0 calls written in the builders' loops, the compiler walks a
+ * pointer through the output array where retail adds i * 16 to a kept base (0x15BF3C and 0x15BF90,
+ * 0x15CE1C and 0x15CE70): 452 instructions for 455, and 270 for 274. */
+
+/* Projects one vertex to GS coordinates through the matrix. */
+static __inline__ void gpProject(int *dst, float (*mtx)[4], float *src)
+{
+    sceVu0RotTransPers(dst, mtx, src, 0);
+}
+
+/* Converts one vertex that is already a screen position to GS fixed point. */
+static __inline__ void gpToFixed(int *dst, float *src)
+{
+    sceVu0FTOI4Vector(dst, src);
+}
+
+#endif /* GODHAND_GPPOLY_H */

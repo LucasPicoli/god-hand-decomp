@@ -18,10 +18,13 @@ void func_0031D2F8(char *model, int idx)
     if (b == 0) {
         return;
     }
-    state = GetActiveState_149310();
-    cBoundingBox(&box);
+    /* (char *): the definition returns the node's address as an int */
+    state = (char *)GetActiveState_149310();
+    /* (struct cBox *) here and below: a BoundingBox holds the cBox these take */
+    cBoundingBox((struct cBox *)&box);
     cModelNode_setupAlloc(state, a, b, 0x1001000, 1, &box, 0);
     func_001485A0(state, a, b, 0x1001000, 1, &box, *(int *)(model + 0x288));
-    cModel_addMesh(model, state, &box);
-    cBoundingBox__dtor(&box, 2);
+    /* the casts: cModel_addMesh takes the model and the node by type */
+    cModel_addMesh((struct cModel *)model, (struct cModelNode *)state, (struct cBox *)&box);
+    cBoundingBox__dtor((struct cBox *)&box, 2); /* the same cBox */
 }

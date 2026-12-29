@@ -204,6 +204,8 @@ typedef char cWorldLight_lightDir_check[WORLDLIGHT_OFFSET(lightDir) == 0x161A0 ?
 #define WORLDLIGHT_RAW(self, T, field) \
     (*(T *)((char *)(self) + WORLDLIGHT_OFFSET(field)))
 
+extern cWorldLight D_00604700;          /* the world light */
+
 void cWorldLight_savePreset(cWorldLight *self, cWorldLightPreset *dst, cWorldLight *src);
 /* The current slot's fog entry for self->areaId (see 002d8eb0.c); 0 when
  * there is none. */
@@ -218,5 +220,8 @@ void func_002D8070(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol, flo
 /* The fog colour packed into *fogcol as func_002D8070 does, and that level's offset and slope
  * over depth in lightMtx[0].w and lightMtx[1].w (002d81a0.c). */
 void func_002D81A0(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol);
+
+/* Clear every light and free the lights each preset still owns (002d73e0.c). */
+void func_002D73E0(cWorldLight *self);
 
 #endif

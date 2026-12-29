@@ -18,4 +18,7 @@ typedef struct MarkPanel {
 typedef char MarkPanel_chk_layer[((int)&((MarkPanel *)0)->layer == 0x448) ? 1 : -1];
 typedef char MarkPanel_chk_flag[((int)&((MarkPanel *)0)->markFlag == 0x49C) ? 1 : -1];
 
+/* Set mark's flag word and show or hide its scroll layer. */
+void MarkPanel_setMark(MarkPanel *self, unsigned short mark, int show, int startLit);
+
 #endif

@@ -32,8 +32,6 @@ extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f,
 extern void classFADE_kill(void *p);
 extern void Slot2_dispatchStep(void *p);
 extern void DogRace_Release(void *p);
-extern void cSnd_BgmFlaggedNodeKick(void *p, float f);
-extern void cSceAtManager_SetEnable_2C2950(void *p, int a);
 
 /* sn-2.95.3-136 matched TU. */
 

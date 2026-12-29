@@ -156,7 +156,7 @@ __attribute__((section(".text.func_00124C30"))) void func_00124C30(char *s1, int
       {
         goto clr;
       }
-      if (func_001B79E0(o2) == 0)
+      if (func_001B79E0((cOmBase *)o2) /* cast: o2 is untyped bytes here */ == 0)
       {
         goto clr;
       }
