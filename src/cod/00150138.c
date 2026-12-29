@@ -116,7 +116,8 @@ int SpawnDamageTakeVolumeG(char *p)
     return 1;
 }
 
-/* Walk the 0x400 object slots; for each live, non-paused slot whose owner and id match, run its handler. */
+/* Walk the 0x400 object slots; for each live, non-paused slot whose owner and id match, run its
+ * handler. */
 
 __attribute__((section(".text.ForEachSlotRunHandler")))
 void ForEachSlotRunHandler(const cObj *owner, int id)

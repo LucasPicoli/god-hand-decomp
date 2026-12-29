@@ -93,5 +93,6 @@ void func_001717C0(char *self, float *p1, float *p2)
             goto lp;
         }
     }
-    func_002AD2B8((SpringMesh *)(self + 0x1AE0), 0xD4, (SpringNodeDef *)D_004209F8, 0x23, (SpringLinkDef *)D_00420A88, 0x6A, 5.0f);
+    func_002AD2B8((SpringMesh *)(self + 0x1AE0), 0xD4, (SpringNodeDef *)D_004209F8, 0x23,
+        (SpringLinkDef *)D_00420A88, 0x6A, 5.0f);
 }

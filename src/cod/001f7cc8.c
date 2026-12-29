@@ -67,7 +67,8 @@ void Node_dtor(Node *self, int flags)
 
 
 /* Look the object up under its kind, then under the alternate kind. */
-static __inline__ cObj *lookupWithFallback(unsigned char no, unsigned short kind, unsigned short alt)
+static __inline__ cObj *lookupWithFallback(unsigned char no, unsigned short kind,
+    unsigned short alt)
 {
     cObj *obj = cEvent_getObjPtr(&D_00586AF0, kind, no);
 

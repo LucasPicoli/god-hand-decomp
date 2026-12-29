@@ -214,9 +214,11 @@ int CutFrameCmd_resolveBefore(CutFrameCmd *self)
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->firstCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0) : self->rec->firstCut.b;
+    self->cutFirst = (self->rec->firstCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->firstCut.b;
     self->frameFirst = self->rec->firstFrame;
-    self->cutLast = (self->rec->lastCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0) : self->rec->lastCut.b;
+    self->cutLast = (self->rec->lastCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->lastCut.b;
     self->frameLast = self->rec->lastFrame;
     if (cEvent_getCutNo(&D_00586AF0) < self->cutFirst) {
         return 1;

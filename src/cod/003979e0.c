@@ -42,7 +42,8 @@ int scePadPortOpen(int port, int slot, void *data)
     D_0077C300.slot = slot;
     /* (int): the RPC buffer holds the area's address as a word. */
     D_0077C300.b = (int)data;
-    if (sceSifCallRpc((sceSifClientData *)D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0, 0) < 0)
+    if (sceSifCallRpc((sceSifClientData *)D_0077C0C0, 1, 0, &D_0077C300, 128, &D_0077C300, 128, 0,
+        0) < 0)
         return 0;
     cmd = &D_0077C200[port][slot];
     D_0077C110[port][slot].open = 1;

@@ -22,8 +22,8 @@ typedef struct cSubScrMap {
     char unk128[0x130 - 0x128];
     short cursor;                       /* 0x130 0..3 */
     char unk132[2];
-    unsigned short result;              /* 0x134 the stage number func_001645E0 picks; 0 restarts the
-                                         * stage at choice's start point */
+    unsigned short result;              /* 0x134 the stage number func_001645E0 picks;
+                                         * 0 restarts the stage at choice's start point */
     short choice;                       /* 0x136 */
 } cSubScrMap;
 

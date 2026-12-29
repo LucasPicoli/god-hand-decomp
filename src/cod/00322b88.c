@@ -32,7 +32,8 @@ int dtx_create_rmt(int a, int b, int c, int d) {
     D_007561C0[1] = b;
     D_007561C0[2] = c;
     D_007561C0[3] = d;
-    sceSifCallRpc((sceSifClientData *)&D_003D8D40, 2, 0, D_007561C0, sizeof(Sint32) * 4, D_007562C0, sizeof(Sint32), 0,
+    sceSifCallRpc((sceSifClientData *)&D_003D8D40, 2, 0, D_007561C0, sizeof(Sint32) * 4,
+        D_007562C0, sizeof(Sint32), 0,
                   0);
     return D_007562C0[0];
 }

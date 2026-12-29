@@ -190,7 +190,8 @@ extern unsigned char D_0071B940[];      /* the 0x100 slots, 0x260 bytes each */
 #define SLOT_NUM   0x100
 #define SLOT_SIZE  0x260
 
-/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with (owner, id). */
+/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with
+ * (owner, id). */
 __attribute__((section(".text.Slots_runHandlerForAll")))
 void Slots_runHandlerForAll(const cObj *owner, int id)
 {

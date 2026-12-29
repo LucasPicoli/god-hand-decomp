@@ -180,7 +180,8 @@ void cOl1b_update(cOl1bRec *self)
     if (self->locked == 0) {
         mode = GetField_601_17B810(self);
         if (mode == OL1B_MODE_OPEN) {
-            if (cOmBase_checkDamage((cOmBase *)self, (struct cDamageTake *)self->hitRecord) == mode) {
+            if (cOmBase_checkDamage((cOmBase *)self,
+                (struct cDamageTake *)self->hitRecord) == mode) {
                 self->hitPause = OL1B_HIT_SLOWDOWN;
                 if (self->vital <= 0) {
                     cOl1b_setClose(self);

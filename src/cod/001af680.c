@@ -24,7 +24,8 @@ __attribute__((section(".text.func_001AF680"))) void func_001AF680(cEm00 *self)
             *(int *)&fr[2] = 0;
             fr[3] = 1.0f;
             z = fr[0];
-            cOmSub_initMove1_pos((cOmSub *)sub, (struct cObj *)s1, 0, 0xD2, (const cVec *)fr, 0.2f, z);
+            cOmSub_initMove1_pos((cOmSub *)sub, (struct cObj *)s1, 0, 0xD2, (const cVec *)fr,
+                0.2f, z);
             cOmSub_setVibration((cOmSub *)sub, 5, 0, 4.0f, 2.0f, z);
             v0 = *(int *)(s1 + 0x304);
             *(unsigned char *)(s1 + 0x2F6) = 1;

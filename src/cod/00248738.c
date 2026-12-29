@@ -65,7 +65,8 @@ void cEm00_stepPush(void *a0)
             *(unsigned char *)(s0 + 0x2F7) = 1;
         } else {
             p = (char *)Getplayer();
-            t = __builtin_sqrtf(capVu0MagnitudeSqXZ((const float *)(*(char **)(p + 0xF0)), (const float *)(*(char **)(s0 + 0xF0))));
+            t = __builtin_sqrtf(capVu0MagnitudeSqXZ((const float *)(*(char **)(p + 0xF0)),
+                (const float *)(*(char **)(s0 + 0xF0))));
             /* The barrier keeps 3.0 loaded before 5.0, as retail. */
             do { } while (0);
             t = t - 3.0f;
@@ -138,7 +139,8 @@ void cEm00_stepPush(void *a0)
             *(unsigned char *)(s0 + 0x2F6) += 1;
         }
         p = (char *)Getplayer();
-        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
+        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0),
+            *(float *)(s0 + 0x5A8) * 0.392699093f);
         moveMotion(s0);
         cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
@@ -218,7 +220,8 @@ void cEm00_stepPush(void *a0)
         VU0_VMULX_XYZ(4, 4, 5);
         VU0_SQC2(4, s0, 0x580);
         p = (char *)Getplayer();
-        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
+        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0),
+            *(float *)(s0 + 0x5A8) * 0.392699093f);
         moveMotion(s0);
         cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);

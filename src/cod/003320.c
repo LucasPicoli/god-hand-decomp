@@ -11,7 +11,8 @@ extern Sint32 D_007562C0[];   /* dtx_rbuf */
 __attribute__((section(".text.dtx_destroy_rmt")))
 void dtx_destroy_rmt(Sint32 rmt) {
     D_007561C0[0] = rmt;
-    sceSifCallRpc((sceSifClientData *)&D_003D8D40, 3, 0, D_007561C0, sizeof(Uint32), D_007562C0, 0, 0, 0);
+    sceSifCallRpc((sceSifClientData *)&D_003D8D40, 3, 0, D_007561C0, sizeof(Uint32), D_007562C0,
+        0, 0, 0);
 }
 
 extern void func_00332778(void);

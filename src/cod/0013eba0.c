@@ -21,8 +21,8 @@ extern char D_003C2648[];
 extern int GuardedCall_00329FD0_329F98(void *h);
 extern void func_00381D60(void *a, void *b, void *c);
 
-/* Draw the last boss's bar when it has its data and a boss with a non-zero hpMax, is ready, no game flag
- * stops the displays and the save state's bit 0 is clear. */
+/* Draw the last boss's bar when it has its data and a boss with a non-zero hpMax, is ready, no
+ * game flag stops the displays and the save state's bit 0 is clear. */
 __attribute__((section(".text.func_0013EBA0")))
 void func_0013EBA0(cCockLastBossBar *self)
 {

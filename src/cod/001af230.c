@@ -120,7 +120,8 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             z = 0.0f;
             ((float *)fr)[6] = z;
             dirv[3] = 1.0f;
-            cOmSub_initMove1_pos((cOmSub *)self->sub, (struct cObj *)self, 0, 0x50, (const cVec *)dirv, 0.2f, z);
+            cOmSub_initMove1_pos((cOmSub *)self->sub, (struct cObj *)self, 0, 0x50,
+                (const cVec *)dirv, 0.2f, z);
             cOmSub_setVibration((cOmSub *)self->sub, 0, 5, z, 2.0f, 4.0f);
             if (self->dmgUnit != 0) {
                 cDamageUnit_SetDamageCollActive(self->dmgUnit, 1);
