@@ -3,11 +3,7 @@
 /* ee-2.9-991111 — donor sce302_libsdr/sdr_main.o :: sceSdRemote */
 #include "godhand/gp.h"
 #include "godhand/globals.h"
-
-typedef unsigned int   u_int;
-typedef unsigned short u_short;
-
-
+#include "godhand/eetypes.h"
 
 extern u_int D_0077C8C0[];   /* transData            */
 extern char  D_0077C900[];   /* sbuff (client data)  */

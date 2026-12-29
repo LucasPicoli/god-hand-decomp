@@ -4,7 +4,6 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmSub.h"
 
-extern void SubRec_initCenter(void *self, void *center, float highY, float lowY, float extra);
 extern float fRand1_1(void);
 extern void cModel_calcParts(void *a0);
 
@@ -116,7 +115,7 @@ void cOmSub_initMove3_y(cOmSub *self, struct cObj *owner, int idx, const cVec *d
             }
         }
     }
-    SubRec_initCenter(a, (void *)dir, highY, lowY, extra);
+    SubRec_initCenter(self, dir, highY, lowY, extra);
 }
 
 /* sn-2.95.3-136 matched TU. */

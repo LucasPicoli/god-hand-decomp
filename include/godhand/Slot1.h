@@ -16,6 +16,8 @@
 
 #define SLOT1_LINE_NUM     6         /* winning lines, one prize each */
 #define SLOT1_PAYMODE_ON   9         /* payMode while the payout runs */
+#define SLOT1_MARK_ARMED   0x8000    /* markFlag, selFlag: blinking */
+#define SLOT1_MARK_ON      0x4000    /* markFlag, selFlag: shown */
 #define SLOT1_END_OVER     0         /* endFlag bit: the game is over (0x1E00A0) */
 #define SLOT1_END_SLOW     4         /* endFlag bit: the debug menu's SLOW_MODE (0x1E3484 dsra 4) */
 
@@ -32,12 +34,22 @@ typedef struct Slot1 {
     int endFlag;                    /* 0x054 SLOT1_END_* bits, by number */
     char reel[0x374];               /* 0x058 reel records, the first one at 0x58 */
     int prize[SLOT1_LINE_NUM];      /* 0x3CC prize per winning line */
-    char unk3E4[0xA8];
+    char unk3E4[0x400 - 0x3E4];
+    int layer[0x23];                /* 0x400 scroll layer ids. The marks use [0x12] to [0x14] (one
+                                     * each, MarkPanel_setMark), [0xC] and [0x1F] with a pair from
+                                     * [0x19] on, and those D_0042B8D0 lists */
     unsigned short atId;            /* 0x48C scene trigger turned back on when the machine closes */
     unsigned short markSel;         /* 0x48E */
     int payMode;                    /* 0x490 set to SLOT1_PAYMODE_ON while a prize is paid out */
     unsigned short slotId;          /* 0x494 */
-    char unk496[0x32];
+    char unk496[0x49C - 0x496];
+    unsigned short markFlag[6];     /* 0x49C SLOT1_MARK_*, and the frames since the last flip */
+    char unk4A8[4];
+    unsigned short selFlag;         /* 0x4AC the same for the five marks of D_0042B8D0, with the
+                                     * picked one in bits 11 to 13 */
+    char unk4AE[0x4C2 - 0x4AE];
+    short unk4C2;                   /* 0x4C2 */
+    char unk4C4[4];
     int seId;                       /* 0x4C8 sound handle of the payout loop */
     char unk4CC[4];
     SlotUi ui;                      /* 0x4D0 on-screen panel */
@@ -53,6 +65,10 @@ typedef char Slot1_seId_check[(int)&((Slot1 *)0)->seId == 0x4C8 ? 1 : -1];
 typedef char Slot1_endFlag_check[(int)&((Slot1 *)0)->endFlag == 0x54 ? 1 : -1];
 typedef char Slot1_reel_check[(int)&((Slot1 *)0)->reel == 0x58 ? 1 : -1];
 typedef char Slot1_atId_check[(int)&((Slot1 *)0)->atId == 0x48C ? 1 : -1];
+typedef char Slot1_layer_check[(int)&((Slot1 *)0)->layer == 0x400 ? 1 : -1];
+typedef char Slot1_markFlag_check[(int)&((Slot1 *)0)->markFlag == 0x49C ? 1 : -1];
+typedef char Slot1_selFlag_check[(int)&((Slot1 *)0)->selFlag == 0x4AC ? 1 : -1];
+typedef char Slot1_unk4C2_check[(int)&((Slot1 *)0)->unk4C2 == 0x4C2 ? 1 : -1];
 typedef char Slot1_ui_check[(int)&((Slot1 *)0)->ui == 0x4D0 ? 1 : -1];
 typedef char Slot1_debugRow_check[(int)&((Slot1 *)0)->debugRow == 0xB50 ? 1 : -1];
 
@@ -64,12 +80,19 @@ typedef struct Slot1DebugNames {
 
 extern Slot1DebugNames D_0042B840;
 
-/* Show or hide a mark's scroll layers. Each takes the slot machine object, viewed by its
- * own unit as a Slot2Marks. */
-struct Slot2Marks;
-void Slot2_setMarkLayersAt464(struct Slot2Marks *self, int show, int startLit);
-void Slot2_setMarkLayersAt46C(struct Slot2Marks *self, int show, int startLit);
-void Slot2_setMarkLayers(struct Slot2Marks *self, int show, int startLit);
+/* Set mark's (0 to 2) flag word and show or hide its scroll layer. */
+void MarkPanel_setMark(Slot1 *self, unsigned short mark, int show, int startLit);
+/* The same for the four scroll layers of a mark. */
+void Slot2_setMarkLayersAt464(Slot1 *self, int show, int startLit);
+void Slot2_setMarkLayersAt46C(Slot1 *self, int show, int startLit);
+void Slot2_setMarkLayers(Slot1 *self, int show, int startLit);
+/* The same for one of the five marks of D_0042B8D0: shows only mark sel, or hides all five. */
+void Slot2_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag);
+/* The marks' blink steps, once a frame. */
+void Slot2_blinkMarksAt4A2(Slot1 *self);
+void Slot2_blinkMarks(Slot1 *self);
+void Slot2_blinkMarksAt4A6(Slot1 *self);
+void Slot2_stepMarkSelector(Slot1 *self);
 void func_001E3D78(void *self, int show, int startLit);
 /* The sub screen camera at eye looking at at. */
 void func_001E32E8(Slot1 *self, float *eye, float *at);

@@ -46,12 +46,13 @@ int viBufAddDMA(ViBuf *b)
     if (nb > 0) {
         prev = (b->rd + b->rdofs + b->nblk - 1) % b->nblk;
         flag = 1;
-        scTag2((char *) b->tagp + prev * 16, b->base + (prev << 11), 3, 0x80);
+        /* (int): the DMA tag takes the address as a number; the same below */
+        scTag2((char *) b->tagp + prev * 16, (int)b->base + (prev << 11), 3, 0x80);
     }
     cur = q;
     for (i = 0; i < nb; i++) {
         id = (i != nb - 1) ? 3 : 0;
-        scTag2((char *) b->tagp + cur * 16, b->base + (cur << 11), id, 0x80);
+        scTag2((char *) b->tagp + cur * 16, (int)b->base + (cur << 11), id, 0x80);
         cur = (cur + 1) % b->nblk;
     }
     b->rdofs = b->rdofs + nb;

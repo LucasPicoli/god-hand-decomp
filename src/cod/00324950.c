@@ -5,8 +5,8 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/adxmThread.h"
+#include "godhand/adxPly.h"
 
-extern char D_003C7420[];
 extern char D_00451AC0[];
 extern void ADXCRS_Init(void);
 extern void Forward33B658_33E678(void);
@@ -55,7 +55,7 @@ void ADXT_Init(void)
         SVM_Init();
         Obj3260_NoOp_D2B8(Forward33F130_3248C0, 0);
         func_00335D18(Forward33F130_3248D8, 0);
-        func_003A52F0(D_003C7420, 0, 0xC80);
+        func_003A52F0(D_003C7420, 0, sizeof(D_003C7420));
         func_0033BA10(2, 1, func_00324910, 0, D_00451B10);
         h = func_0033B810(4, func_00324930, 0, D_00451B20);
         D_003C7414 = h;

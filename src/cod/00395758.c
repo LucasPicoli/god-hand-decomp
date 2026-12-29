@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
 extern void func_003B1F28(char *fmt);
 
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
 
 
 

@@ -1,18 +1,20 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern int D_003FA62C;
+#include "godhand/newlibStdio.h"
 
+/* newlib libc/stdio/sprintf.c -- sprintf. */
 __attribute__((section(".text.func_003A6C58")))
-void func_003A6C58(void *a0, void *a1, ...) {
-    char buf[0x58];
-    char *p;
-    *(void **)(buf + 0x0) = a0;
-    *(int *)(buf + 0x8) = 0x7FFFFFFF;
-    *(short *)(buf + 0xC) = 0x208;
-    *(void **)(buf + 0x10) = a0;
-    *(int *)(buf + 0x14) = 0x7FFFFFFF;
-    *(int *)(buf + 0x54) = D_003FA62C;
-    vfprintf(buf, a1, (char *)__builtin_next_arg(a1) - 0x30);
-    p = *(char **)(buf + 0x0);
-    *p = 0;
+int func_003A6C58(char *buf, const char *fmt, ...) {
+    int ret;
+    FILE f;
+
+    f._p = (unsigned char *)buf;
+    f._w = 0x7FFFFFFF;
+    f._flags = __SSTR | __SWR;
+    f._bf._base = (unsigned char *)buf;
+    f._bf._size = 0x7FFFFFFF;
+    f._data = _REENT;
+    ret = vfprintf(&f, fmt, (char *)__builtin_next_arg(fmt) - 0x30);
+    *f._p = 0;
+    return ret;
 }

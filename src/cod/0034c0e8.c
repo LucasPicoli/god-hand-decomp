@@ -1,25 +1,20 @@
 /* cygnus-2.96 matched TU. */
 
-/* cygnus-2.96 candidate: sfbuf_SetSupplySjSub */
-
-typedef struct SjBuf {
-    unsigned char d[116];
-} SjBuf;
-
 #include "godhand/sfbufCnt.h"
+#include "godhand/sftim.h"
 
-
-extern void sfbuf_SetSupSj(void *d, SupInfo *q, void *e, int flag);
+extern void sfbuf_SetSupSj(SfdBufCh *buf, SupInfo *q, SfdTrack *trk, int flag);
 
 __attribute__((section(".text.sfbuf_SetSupplySjSub")))
-int sfbuf_SetSupplySjSub(char *p, SupInfo *q, int no)
+int sfbuf_SetSupplySjSub(SftimHn *hn, SupInfo *q, int no)
 {
-    SjBuf *e = (SjBuf *)(p + 0x1310);
-    char *b = (char *)&e[no];
-    char *d = b + 0x10;
-    if (*(int *)b != 4) {
-        return SFLIB_SetErr(p, 0xFF000409);
+    SfdTrack *tbl = hn->track;
+    SfdTrack *trk = &tbl[no];
+    SfdBufCh *buf = &trk->buf;
+
+    if (trk->kind != 4) {
+        return SFLIB_SetErr(hn, 0xFF000409);
     }
-    sfbuf_SetSupSj(d, q, b, q->sj != 0);
+    sfbuf_SetSupSj(buf, q, trk, q->sj != 0);
     return 0;
 }

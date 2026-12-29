@@ -31,7 +31,7 @@ int func_0037E368(MenuCtl *self, MenuPad *pad)
         func_0037FB70((char *)self);
         break;
     case 4:
-        func_0037FC28((FileSel *)self);
+        func_0037FC28(self);
         break;
     case 5:
         func_0037FCC8((char *)self);

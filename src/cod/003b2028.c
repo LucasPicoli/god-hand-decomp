@@ -1,10 +1,11 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sif.h"
 
 __attribute__((section(".text.func_003B2028")))
 void func_003B2028(int *a0, int *a1){ ((int *)a1[7])[a0[4]] = a0[5]; }
 
 __attribute__((section(".text.func_003B2B70")))
-void func_003B2B70(unsigned int *a0){ a0[6] = 0; a0[4] &= 0xFFFFFFFEu; }
+void func_003B2B70(sceSifRpcPkt *pkt){ pkt->pid = 0; pkt->rec &= ~1u; }
 
 __attribute__((section(".text.func_003B6688")))
 int func_003B6688(int *a0, int *a1, unsigned int a2){

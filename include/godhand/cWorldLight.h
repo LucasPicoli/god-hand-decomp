@@ -206,6 +206,10 @@ typedef char cWorldLight_lightDir_check[WORLDLIGHT_OFFSET(lightDir) == 0x161A0 ?
 
 extern cWorldLight D_00604700;          /* the world light */
 
+/* Add a copy of src to the live lights; 0 when src is unused (id 0) or all are taken. */
+int cWorldLight_Set_LightData(cWorldLight *self, cWorldLightRec *src);
+/* Take the light with this id and key out of the live lights (0012e990.c). */
+void cWorldLight_Del_LightData(cWorldLight *self, unsigned short id, int key);
 void cWorldLight_savePreset(cWorldLight *self, cWorldLightPreset *dst, cWorldLight *src);
 /* The current slot's fog entry for self->areaId (see 002d8eb0.c); 0 when
  * there is none. */

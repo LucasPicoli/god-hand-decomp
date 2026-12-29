@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/Slot2.h"
+#include "godhand/Slot1.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cMessDrawFont.h"
 #include "godhand/cMessCommon.h"
@@ -20,41 +20,33 @@ extern int cMessCommon_isPageEndCode(unsigned short code);
 /* Blink counter of the mark lights: once armed (bit 15), count frames; after 8 frames flip the on/off bit (bit 14) every frame and show the layer set that matches. */
 
 
-#define SLOT2_OFFSET_BLINK    0x4A4     /* blink word, not named in Slot2.h */
-#define SLOT2_OFFSET_LAYER_A  0x430     /* layer ids, not named in Slot2.h */
-#define SLOT2_OFFSET_LAYER_B  0x47C
-#define SLOT2_OFFSET_LAYER_C  0x46C
-#define SLOT2_OFFSET_LAYER_D  0x470
-#define SLOT2_LAYER(self, off) (*(int *)((char *)(self) + (off)))
-#define BLINK_ARMED    0x8000
-#define BLINK_ON       0x4000
 #define BLINK_COUNT    0x3FFF
 #define BLINK_DELAY    8
 
 
 
 __attribute__((section(".text.Slot2_blinkMarks")))
-void Slot2_blinkMarks(Slot2 *self)
+void Slot2_blinkMarks(Slot1 *self)
 {
-    unsigned short *blink = (unsigned short *)((char *)self + SLOT2_OFFSET_BLINK);
+    unsigned short *blink = &self->markFlag[4];
     unsigned int v = *blink;
     unsigned short w;
-    if (v & BLINK_ARMED) {
+    if (v & SLOT1_MARK_ARMED) {
         v = v + 1;
         *blink = v;
         if ((v & BLINK_COUNT) >= BLINK_DELAY) {
-            w = (~v & BLINK_ON) | BLINK_ARMED;
+            w = (~v & SLOT1_MARK_ON) | SLOT1_MARK_ARMED;
             *blink = w;
-            if (w & BLINK_ON) {
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_A), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_B), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_C), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_D), 0);
+            if (w & SLOT1_MARK_ON) {
+                displayScrollLayer(self->layer[0xC], 1);
+                displayScrollLayer(self->layer[0x1F], 1);
+                displayScrollLayer(self->layer[0x1B], 1);
+                displayScrollLayer(self->layer[0x1C], 0);
             } else {
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_A), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_B), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_C), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_D), 1);
+                displayScrollLayer(self->layer[0xC], 0);
+                displayScrollLayer(self->layer[0x1F], 0);
+                displayScrollLayer(self->layer[0x1B], 0);
+                displayScrollLayer(self->layer[0x1C], 1);
             }
         }
     }

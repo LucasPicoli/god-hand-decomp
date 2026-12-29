@@ -64,8 +64,8 @@ int func_00375840(void) {
 }
 
 __attribute__((section(".text.func_003A6290")))
-int func_003A6290(struct _reent *ptr) {
-    return _fwalk(ptr, fflush);
+void func_003A6290(struct _reent *ptr) {
+    _fwalk(ptr, fflush);
 }
 
 __attribute__((section(".text._tolower")))

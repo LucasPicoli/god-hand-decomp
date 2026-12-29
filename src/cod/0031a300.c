@@ -1,8 +1,7 @@
 /* sn-2.95.3-136: double-buffered DMA packet chain setup and the VIF1 kick (0x31A300..). */
 
 #include "godhand/gameWork.h"
-
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 
 typedef struct {
     int lo;

@@ -9,7 +9,7 @@ extern struct cGameObj *Getplayer(void);
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
 extern unsigned int irand(void);
 extern unsigned char D_005CB010;        /* nonzero: counters off */
-extern char D_00747A2C[];               /* the game state block (cSaveLoadGlobals) */
+extern char D_00747A2C[];               /* the game state block (GameSys) */
 
 /* Words of the game state block this check reads; cSaveLoad.h does not name them yet. */
 #define GAMESTATE_MODE(g) (*(int *)((g) + 0x10)) /* bit 0x8000 or 0x4000: a special battle */

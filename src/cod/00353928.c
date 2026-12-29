@@ -22,7 +22,7 @@ extern int sfmpv_IsPtypeSkip(SftimHn *hn, unsigned int ptype);
 __attribute__((section(".text.sfmpv_SetFrmPara")))
 int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm)
 {
-    SfdWork *work = hn->work;
+    SfdWork *work = hn->mpv.work;
     SfdErr *err = &hn->errInf;
     SfdFrm *frm;
 
@@ -38,7 +38,7 @@ int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm)
     frm = *pfrm;
     frm->pic = *pic;
     frm->decTime = work->time;
-    if (hn->mode == 3) {
+    if (hn->prm.fmt == 3) {
         int mbw;
         int mbh;
         int yw;
@@ -100,7 +100,7 @@ int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm)
 __attribute__((section(".text.sfmpv_ReadRefErrCnt")))
 void sfmpv_ReadRefErrCnt(SftimHn *hn, SfdWork *work, int *x, int *y)
 {
-    if (hn->mode == 3) {
+    if (hn->prm.fmt == 3) {
         switch (work->pic.picType) {
         case 1:
             break;
@@ -173,7 +173,7 @@ void sfmpv_CalcFrmTime(SftimHn *hn, SfdFrm *ft)
 __attribute__((section(".text.sfmpv_ChangePicUd")))
 void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj)
 {
-    SfdWork *work = hn->work;
+    SfdWork *work = hn->mpv.work;
     int type;
     Sint8 *ext;
     int extLen;

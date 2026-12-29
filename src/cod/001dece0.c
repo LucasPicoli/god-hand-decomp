@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDBase.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/PanelObj.h"
 #include "godhand/globals.h"
@@ -10,10 +11,8 @@ extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
 extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void func_001DEE60(void *p, int a, int b);
-extern char *Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(void *p, unsigned short i);
 extern int cScrArray_SearchScroll(void *p, long v);
 extern void HideModelMgr_ClearHiddenModelList(void *p);
-extern char D_005CAE50[];
 extern char D_00754C38[];
 extern void func_001FC810(void *n, void *buf, int cnt);
 
@@ -65,25 +64,26 @@ void func_001DECE0(PanelObj *p)
 __attribute__((section(".text.func_00307A60")))
 void func_00307A60(void *p)
 {
-    char *m;
-    char *e;
+    ScrollData *m;
+    ScrollKey *e;
     int i;
     int r;
 
-    m = *(char **)D_005CAE50;
-    if (m != 0 && *(unsigned short *)(m + 0x2A) != 0) {
+    m = D_005CAE50.data;
+    if (m != 0 && m->numKeys != 0) {
         i = 0;
         do {
-            e = Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8((void *)D_005CAE50, i);
-            if (e != 0 && *(int *)e != 0) {
+            e = Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(&D_005CAE50, i);
+            if (e != 0 && e->used != 0) {
+                /* the cast: a key not yet looked up is one 64-bit name */
                 r = cScrArray_SearchScroll((void *)D_00754C38, *(long *)e);
                 if (r != 0) {
-                    *(int *)(e + 0x4) = r;
-                    *(int *)(e + 0x0) = 0;
+                    e->key = r;
+                    e->used = 0;
                 }
             }
             i++;
-        } while (i < *(unsigned short *)(m + 0x2A));
+        } while (i < m->numKeys);
     }
     HideModelMgr_ClearHiddenModelList(p);
 }

@@ -12,10 +12,8 @@ extern void NoOp_33E6A8(void);
 extern void func_00329AF0(void);
 extern void NoOp_33E6B0(void);
 extern void Obj33F8_NoOp_FCA0(void);
-extern void AIXP_Stop(int);
 extern void Obj33F8_NoOp_FCA8(void);
 extern void func_003B9AF8(void);
-extern void ADXT_Destroy(int);
 extern void func_00357490(void);
 extern void SFSEE_ExecServer(int);
 extern void ADXT_ClearErrCode(int);
@@ -53,8 +51,6 @@ extern void func_0033A140(void);
 extern void func_00335CD8(void);
 extern void LSC_ResetEntry(int);
 extern void func_00335CE0(void);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void Obj0000_Set_D_003D1410_And_D_003D1414_32AB58(int);
 extern void adxf_Close(int);
 extern void Forward330C88_328C58(void);
@@ -67,7 +63,6 @@ extern void adxf_StopPtLd(void);
 extern void LSC_Start(int);
 extern void Forward335A18_324C78(void);
 extern void func_003241F8(void);
-extern void AIXP_Destroy(int);
 extern void adxstm_ExecServer(void);
 extern void aixp_DestroyAll(void);
 extern void Forward3466C0_348B78(void);
@@ -88,16 +83,16 @@ void PL2ENC_Destroy(void *enc) {
 }
 
 __attribute__((section(".text.func_0032DB70")))
-void func_0032DB70(int a0) {
+void func_0032DB70(AixpHn *hn) {
     Obj33F8_NoOp_FCA0();
-    AIXP_Stop(a0);
+    AIXP_Stop(hn);
     Obj33F8_NoOp_FCA8();
 }
 
 __attribute__((section(".text.func_00342A08")))
-void func_00342A08(int a0) {
+void func_00342A08(AdxPly *adxt) {
     func_003B9AF8();
-    ADXT_Destroy(a0);
+    ADXT_Destroy(adxt);
 }
 
 __attribute__((section(".text.func_00357468")))
@@ -275,9 +270,9 @@ void SJUNI_Finish(void) {
 }
 
 __attribute__((section(".text.func_0032CFC8")))
-void func_0032CFC8(int a0) {
+void func_0032CFC8(AdxPly *adxt) {
     NoOp_33E6A8();
-    adxt_ExecHndl((AdxPly *)a0);   /* cast: the handle is held as an int */
+    adxt_ExecHndl(adxt);
     NoOp_33E6B0();
 }
 
@@ -373,9 +368,9 @@ void ADXF_ExecServer(void) {
 }
 
 __attribute__((section(".text.func_0032D6F0")))
-void func_0032D6F0(int a0) {
+void func_0032D6F0(AixpHn *hn) {
     Obj33F8_NoOp_FCA0();
-    AIXP_Destroy(a0);
+    AIXP_Destroy(hn);
     Obj33F8_NoOp_FCA8();
 }
 

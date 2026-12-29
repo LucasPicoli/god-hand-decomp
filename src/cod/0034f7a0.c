@@ -2,7 +2,7 @@
 #include "godhand/mwsfd.h"
 
 __attribute__((section(".text.sfmps_GetPrepDst")))
-int sfmps_GetPrepDst(SfdHn *hn)
+int sfmps_GetPrepDst(SftimHn *hn)
 {
     SfdChIds *set = &hn->ch;
     int ret = 0;
@@ -20,7 +20,7 @@ int sfmps_GetPrepDst(SfdHn *hn)
 }
 
 __attribute__((section(".text.sfmps_SetPrepDst")))
-void sfmps_SetPrepDst(SfdHn *hn, int arg)
+void sfmps_SetPrepDst(SftimHn *hn, int arg)
 {
     SfdChIds *set = &hn->ch;
 

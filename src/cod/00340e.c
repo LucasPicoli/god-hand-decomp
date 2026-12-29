@@ -1,8 +1,6 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
-typedef signed char  Sint8;
-typedef signed short Sint16;
-typedef signed int   Sint32;
+#include "godhand/criSjIf.h"
 extern Sint8 *AIFF_GetInfo(Sint8 *ibuf, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl);
 
 __attribute__((section(".text.ADX_DecodeInfoAiff")))

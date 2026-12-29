@@ -5,6 +5,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/Slot1.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 
@@ -59,56 +60,48 @@ void Slot2_showLayersForBetLv(Slot2 *self)
 /* sn-2.95.3-136 */
 
 
-/* Slot2 mark selector step, once a frame: while armed (bit 15), count 8 frames, flip the shown bit (14) keeping the selector (bits 11..13), then show only the selected mark layer or hide all five. */
-#define SLOT2_OFFSET_BLINK2   0x4AC     /* blink word, not named in Slot2.h */
-#define SLOT2_OFFSET_MARKS    0x400     /* layer ids, not named in Slot2.h */
-#define BLINK_ARMED    0x8000
-#define BLINK_ON       0x4000
+/* Slot1 mark selector step, once a frame: while armed (bit 15), count 8 frames, flip the shown bit
+ * (14) keeping the selector (bits 11..13), then show only the selected mark layer or hide all
+ * five. */
 #define BLINK_SELECT   0x3800
 #define BLINK_COUNT    0x3FF
 #define BLINK_DELAY    8
 #define MARK_NUM       5
 
 typedef struct { int w[MARK_NUM]; } MarkTbl;
-typedef struct Slot2Blink {
-    char unk00[4];
-} Slot2Blink;
 
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 
 __attribute__((section(".text.Slot2_stepMarkSelector")))
-void Slot2_stepMarkSelector(Slot2Blink *self)
+void Slot2_stepMarkSelector(Slot1 *self)
 {
-    unsigned short *blink = (unsigned short *)((char *)self + SLOT2_OFFSET_BLINK2);
+    unsigned short *blink = &self->selFlag;
     unsigned int v = *blink;
     MarkTbl tbl;
     unsigned short w;
     int sel;
     int i;
     int *p;
-    char *layers;
 
-    if (v & BLINK_ARMED) {
+    if (v & SLOT1_MARK_ARMED) {
         v = v + 1;
         *blink = v;
         if ((v & BLINK_COUNT) >= BLINK_DELAY) {
-            w = (~v & BLINK_ON) | (v & BLINK_SELECT) | BLINK_ARMED;
+            w = (~v & SLOT1_MARK_ON) | (v & BLINK_SELECT) | SLOT1_MARK_ARMED;
             tbl = D_0042B8D0;
             sel = (w >> 11) & 7;
             *blink = w;
-            if (w & BLINK_ON) {
-                layers = (char *)self + SLOT2_OFFSET_MARKS;
+            if (w & SLOT1_MARK_ON) {
                 i = 0;
                 p = tbl.w;
                 for (; i < MARK_NUM; i++) {
-                    displayScrollLayer(*(int *)(layers + (*p << 2)), i == sel);
+                    displayScrollLayer(self->layer[*p], i == sel);
                     p++;
                 }
             } else {
-                layers = (char *)self + SLOT2_OFFSET_MARKS;
                 p = tbl.w;
                 for (i = MARK_NUM - 1; i >= 0; i--) {
-                    displayScrollLayer(*(int *)(layers + (*p << 2)), 0);
+                    displayScrollLayer(self->layer[*p], 0);
                     p++;
                 }
             }

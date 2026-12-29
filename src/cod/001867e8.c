@@ -5,7 +5,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageManage.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/globals.h"
 #include "godhand/cOmWeapon.h"
 
@@ -210,7 +210,6 @@ int DoorBox_initWithBoxA(DoorLikeObj *self) {
 
 
 
-extern char D_005CAE50[];           /* collision list */
 
 /* A door-like object past cOmBase with its box size at 0x600 and the collision handle at 0x77C. */
 typedef struct DoorBoxHost {
@@ -250,7 +249,7 @@ void cOmDoor_setObjCollisionCenterOnly(DoorBoxHost *self) {
     door_vec(&zero, 0, 0, 0, 1.0f);
     *(cDoorBoxAxes *)&ax = *(cDoorBoxAxes *)D_004293C0;
     mtx = self->base.mtx;
-    self->collision = func_0012EAD8(D_005CAE50, self, mtx, &half, &zero,
+    self->collision = func_0012EAD8(&D_005CAE50, self, mtx, &half, &zero,
                                     &center, &ax.v[0], &ax.v[1], &ax.v[2], &ax.v[3],
                                     &ax.v[4], &ax.v[5]);
 }

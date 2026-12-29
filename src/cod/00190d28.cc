@@ -5,6 +5,7 @@ extern "C" {
  * retail's do, and the range test takes const int &. As plain C with a
  * by-value test: 120 words off. */
 
+#include "godhand/bitWord.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cOmBreak.h"
 #include "godhand/cDamageUnit.h"
@@ -21,25 +22,11 @@ extern void SetSlotEntryBitFlag_191860(void *a0, int a1);
 extern void func_001918D0(char *p, unsigned int layer, int idx);
 extern void func_00147C88(void *a0, void *a1, int a2);
 
-static __inline__ int bit_test(unsigned int *bits, unsigned int i)
-{
-    return (bits[i >> 5] & (0x80000000U >> (i & 0x1F))) != 0;
-}
-
 static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
     v->z = z;
-}
-
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    /* The const int & helper; a by-value copy: 116 words off. */
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
 }
 
 static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
@@ -90,7 +77,7 @@ void func_00190D28(cOmBreakFour *self)
         {
             unsigned int i;
             for (i = 0; i < 4; i++) {
-                if (bit_test(self->broken, i)) {
+                if (TestBitArray(self->broken, i)) {
                     n++;
                 }
             }
@@ -114,12 +101,14 @@ void func_00190D28(cOmBreakFour *self)
             spin.y += fRand1_1() * 0.01f;
             spin.z += fRand1_1() * 0.01f;
             for (i = 0; i < 4; i++) {
-                if (!bit_test(self->broken, i)) {
-                    ((cParts *)childAtRange(&self->base, D_00424010[9].first + i, 0))->partFlags |= CPARTS_NO_LOCAL;
-                    ((cParts *)childAtRange(&self->base, D_00424010[9].first + i, 0))->partFlags |= CPARTS_NO_PARENT;
+                if (!TestBitArray(self->broken, i)) {
+                    cOmBase_childAtRange(&self->base, D_00424010[9].first + i, 0)->partFlags |=
+                        CPARTS_NO_LOCAL;
+                    cOmBase_childAtRange(&self->base, D_00424010[9].first + i, 0)->partFlags |=
+                        CPARTS_NO_PARENT;
                     {
                         int idx = D_00424010[9].first + i;
-                        cOmBase *p = childAtRange(&self->base, idx, 0);
+                        cOmBase *p = cOmBase_childAtRange(&self->base, idx, 0);
 
                         debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
                     }
@@ -129,10 +118,12 @@ void func_00190D28(cOmBreakFour *self)
                 int idx;
                 cOmBase *p;
 
-                ((cParts *)childAtRange(&self->base, D_00424010[4].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_00424010[4].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_00424010[4].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_00424010[4].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_00424010[4].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
         }
@@ -165,7 +156,7 @@ void func_00190D28(cOmBreakFour *self)
         float *coreMtx;
 
         for (i = 0; i < 4; i++) {
-            if (!bit_test(self->broken, i)) {
+            if (!TestBitArray(self->broken, i)) {
                 switch (i) {
                 case 0:
                     func_001918D0((char *)self, 0, 5);
@@ -182,12 +173,12 @@ void func_00190D28(cOmBreakFour *self)
                 }
             }
         }
-        coreMtx = childAtRange(&self->base, D_00424010[4].first, 0)->mtx;
+        coreMtx = cOmBase_childAtRange(&self->base, D_00424010[4].first, 0)->mtx;
         {
             unsigned int j;
             for (j = D_00424010[9].first; j < (unsigned int)(D_00424010[9].first + D_00424010[9].num); j++) {
-                float *dstMtx = childAtRange(&self->base, j, 0)->mtx;
-                cOmBase *src = childAtRange(&self->base, j, 0);
+                float *dstMtx = cOmBase_childAtRange(&self->base, j, 0)->mtx;
+                cOmBase *src = cOmBase_childAtRange(&self->base, j, 0);
 
                 MtxMultiply(dstMtx, coreMtx, src->mtxLocal);
             }

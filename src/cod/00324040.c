@@ -1,35 +1,32 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
-extern signed char D_003C7420[];
-extern int adxt_GetOutPan(signed char *, int);
-extern void adxt_SetOutPan(signed char *, int, int);
-extern void adxt_SetOutBalance(signed char *, int);
 extern void mwsfcre_AllFree(void *);
 extern void MWSFSVM_Error(void *);
 
 __attribute__((section(".text.ADXT_SetOutputMono")))
 void ADXT_SetOutputMono(int a0) {
-    signed char *p = D_003C7420;
+    AdxPly *adxt = D_003C7420;
     int i;
     D_003C7410 = a0;
-    for (i = 15; i >= 0; i--, p += 0xC8) {
-        if (p[0] == 1) {
+    for (i = ADXPLY_NUM - 1; i >= 0; i--, adxt++) {
+        if (adxt->used == ADXPLY_USED) {
             int j;
-            for (j = 0; j < p[3]; j++) {
-                int pan = adxt_GetOutPan(p, j);
-                adxt_SetOutPan(p, j, pan);
+            for (j = 0; j < adxt->maxnch; j++) {
+                int pan = adxt_GetOutPan(adxt, j);
+                adxt_SetOutPan(adxt, j, pan);
             }
-            adxt_SetOutBalance(p, func_0032A9C0(p));
+            adxt_SetOutBalance(adxt, func_0032A9C0(adxt));
         }
     }
 }
 
 __attribute__((section(".text.SFBUF_GetFlowCnt")))
 void SFBUF_GetFlowCnt(int a0, int *a1, int *a2) {
-    if (func_0034CC40(a0)) {
-        *a1 = SJRBF_GetFlowCnt(a0, 1, 1);
-        *a2 = SJRBF_GetFlowCnt(a0, 0, 1);
+    if (func_0034CC40(a0)) {        /* casts: the joint comes in as an int */
+        *a1 = SJRBF_GetFlowCnt((SjObj *)a0, 1, 1);
+        *a2 = SJRBF_GetFlowCnt((SjObj *)a0, 0, 1);
     } else if (func_0034CC78(a0)) {
         int v = func_00339430(a0);
         int *vt = *(int **)a0;
@@ -97,14 +94,12 @@ int sfply_StatPrep(int *a0) {
 }
 
 int adxf_SetCmdHstry(int, int, void*, int, int);
-int func_0033F130(void*);
-int ADXSTM_StopNw(int);
 
 __attribute__((section(".text.adxf_StopNw")))
 int adxf_StopNw(int *a0) {
     adxf_SetCmdHstry(7, 0, a0, -1, -1);
     if (a0 == 0) {
-        func_0033F130(&D_00451858);
+        func_0033F130(D_00451858);
         return -3;
     }
     {
@@ -117,10 +112,10 @@ int adxf_StopNw(int *a0) {
             return a0[5];
         }
         if (a0[1] == 0) {
-            func_0033F130(&D_00451880);
+            func_0033F130(D_00451880);
             return -1;
         }
-        ADXSTM_StopNw(a0[1]);
+        ADXSTM_StopNw((ADXStm *)a0[1]);
         *((char*)a0 + 3) = 1;
         adxf_SetCmdHstry(7, 1, a0, -1, -1);
         return a0[5];
@@ -163,7 +158,7 @@ void lsc_StatRead(char *s0) {
     }
     {
         char *s1 = s0 + (*(int*)(s0 + 0x20) << 5) + 0x38;
-        switch (func_00328098(*(int*)(s0 + 0x28))) {
+        switch (func_00328098(*(ADXStm **)(s0 + 0x28))) {
         case 2:
             *(int*)(s1 + 0x1C) = func_00328140(*(int*)(s0 + 0x28));
             break;

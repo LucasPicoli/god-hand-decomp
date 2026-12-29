@@ -14,11 +14,8 @@
 
 struct ThrowerObj;
 
-extern cCollisionScroll D_005CAE50;
 extern void func_001268F0(void *a0);
 extern void cOm_attachThrown(struct ThrowerObj *self);
-/* long: an int parameter costs 2 words in func_00115310 */
-extern void cCollisionScroll_SetCollEnableByName(cCollisionScroll *self, long name, int on);
 extern void func_00124EC0(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);

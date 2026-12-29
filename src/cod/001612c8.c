@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
 
 extern int D_00741940[];
 extern int D_00741960[];
@@ -21,8 +22,6 @@ extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f,
 extern void func_001D0C98(void *a0, int a1);
 extern void *cIDBase(void *a0);
 extern void cRoomJump(void *a0);
-extern void AIXP_SetTrackVol(int a0, int a1, int a2);
-extern void ADXT_SetOutVol(int a0, int a1);
 
 /* sn-2.95.3-136 */
 
@@ -57,7 +56,7 @@ typedef struct { char b[0x18]; } Blob18;
 extern Blob18 D_00448C78;
 
 __attribute__((section(".text.func_00288930")))
-void func_00288930(cEm00 *s0)
+void func_00288930(cEma2 *s0)
 {
     struct Entry_00288930 tbl[3];
     char *e;
@@ -74,9 +73,9 @@ void func_00288930(cEm00 *s0)
         }
         s0->unk15C4 = 0;
     }
-    if (s0->phase >= 3)
-        s0->phase = 0;
-    i8 = s0->phase * 8;
+    if (s0->base.phase >= 3)
+        s0->base.phase = 0;
+    i8 = s0->base.phase * 8;
     e = (char *)tbl + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
@@ -86,7 +85,7 @@ void func_00288930(cEm00 *s0)
     } else {
         fp = *(int (**)(int))((char *)tbl + i8 + 4);
     }
-    f0 = tbl[s0->phase].f0;
+    f0 = tbl[s0->base.phase].f0;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -170,6 +169,7 @@ void BlackJack_UpdateRevealDealerHand(char *s1)
 
 #include "godhand/vu0.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/criAix.h"
 
 static __inline__ void Ctor_0041F6C8(char *o)
 {
@@ -271,7 +271,7 @@ void func_00383A20(int a0, unsigned char *p)
     int i;
     int j;
     int k;
-    int h;
+    AixpHn *h;
     int n;
     unsigned char *q;
     unsigned char *r;
@@ -294,7 +294,7 @@ void func_00383A20(int a0, unsigned char *p)
     }
     if ((p[3] & 1) != 0) {
         q = p + 0xA4;
-        h = *(int *)(q + 0x20);
+        h = *(AixpHn **)(q + 0x20);
         if (h == 0) {
             return;
         }
@@ -316,13 +316,13 @@ void func_00383A20(int a0, unsigned char *p)
                 if (r[k] == 0) {
                     v = s;
                     v += p[4] * 2;
-                    AIXP_SetTrackVol(*(int *)(q + 0x20), j, *(short *)v);
+                    AIXP_SetTrackVol(*(AixpHn **)(q + 0x20), j, *(short *)v);
                 }
             }
         }
     } else {
         if (*(int *)(p + 0x64) != 0) {
-            ADXT_SetOutVol(*(int *)(p + 0x64), *(short *)(p + 8));
+            ADXT_SetOutVol(*(AdxPly **)(p + 0x64), *(short *)(p + 8));
         }
     }
 }

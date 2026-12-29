@@ -71,7 +71,8 @@ typedef struct cEma2 {
     float unk15B8;                      /* 0x15B8 zeroed by func_00284AF8, read and written by func_002856C0 */
     float unk15BC;                      /* 0x15BC a random 90 to 180 from func_00284AF8 */
     float unk15C0;                      /* 0x15C0 150.0 from func_00284AF8, read by func_00285C58 */
-    int unk15C4;                        /* 0x15C4 handle the destructor and func_00288930 release with SetField_630_1C2370 */
+    int unk15C4;                        /* 0x15C4 the item it dropped, 0 while none; the destructor
+                                         * and func_00288930 release it with SetField_630_1C2370 */
     char unk15C8[0x15CC - 0x15C8];
     cModelNode *mesh[EMA2_MESH_NUM];    /* 0x15CC mesh nodes it hides and shows */
     cGameObj *weapon;                   /* 0x15EC object 0x3B1 held in appearance 9; ChildOwner_releaseChild lets it go */
@@ -113,6 +114,8 @@ int func_00288DA8(cEma2 *self);
 void func_00285C58(cEma2 *self);
 /* func_002856C0 runs it after building the parts and IK (assembly). */
 void func_002890A0(cEma2 *self);
+/* 00289328.c */
+int cEma2_ckLineToPlayer(cEma2 *self);
 /* Nonzero when the enemy may catch the player now (002894b8.c). */
 int cEma2_startHitCooldown(cEma2 *self);
 

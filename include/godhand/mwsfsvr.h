@@ -24,7 +24,7 @@ typedef enum SfdDecSvr {
 typedef struct MwsfsvrTiming {
     float fps;                          /* 0x00 frames per second */
     int num;                            /* 0x04 */
-    int den;                            /* 0x08 */
+    int latency;                        /* 0x08 vsyncs; mwPlyInitSfdFx takes 2 off, not below 0 */
     SfdDecSvr decSvr;                   /* 0x0C */
 } MwsfsvrTiming;
 

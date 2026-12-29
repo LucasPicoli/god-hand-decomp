@@ -1,8 +1,6 @@
 /* ee-2.9-991111: libdma sceDmaPutEnv: validate a DMA environment, pack it into D_CTRL, D_PCR,
  * D_SQWC, D_RBOR and D_RBSR, and keep a copy as the current environment. */
-typedef unsigned char u_char;
-typedef unsigned short u_short;
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 
 typedef struct {
     u_char sts;                         /* 0x00 */

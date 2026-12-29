@@ -23,7 +23,7 @@ typedef struct GsAdSt {
 /* The textured quad packet: the texture upload, the drawing environment and
  * one GIF list of four textured vertices. */
 typedef struct GpPolyFT4Pkt {
-    TexUpPacket upload[2];              /* 0x000 image and CLUT, from the TIM2 loaders */
+    GsLoadImagePacket upload[2];             /* 0x000 image and CLUT, from the TIM2 loaders */
     unsigned long dmaTag;               /* 0x160 */
     unsigned int vifFlush;              /* 0x168 */
     unsigned int vifDirect;             /* 0x16C */

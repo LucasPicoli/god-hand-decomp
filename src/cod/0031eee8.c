@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
 extern void _sceFsSemInit(void);
 extern int WaitSema(int sema);
-extern void func_0033F130();
 
 __attribute__((section(".text.matherr")))
 int matherr(void *a0) {
@@ -51,12 +51,12 @@ int func_00329FD0(char *a0) {
 }
 
 __attribute__((section(".text.func_0032A9C0")))
-int func_0032A9C0(short *a0) {
-    if (a0 == 0) {
+int func_0032A9C0(AdxPly *adxt) {
+    if (adxt == 0) {
         func_0033F130(D_00452288);
         return 0;
     }
-    return *(short *)((char *)a0 + 0x46);
+    return adxt->outBalance;
 }
 
 __attribute__((section(".text.func_0032AAD8")))

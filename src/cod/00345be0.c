@@ -7,7 +7,6 @@ extern int GetD003EC7E0_3452B0(void);
 extern int MWSFCRE_ResetSfdHn(MwsfdHn *);
 extern void MWSST_Reset(MwsfdHn *, int);
 extern void MWSFTAG_ResetAinfSj(MwsfdHn *);
-extern int MWSFTAG_SetAinfSj(MwsfdHn *);
 extern void MWSFTAG_InitTagInf(MwsfdHn *);
 extern void Obj0000_Init_Fields_B4_B8_BC_Entries(MwsfdHn *);
 extern void func_00345D10(MwsfdHn *);

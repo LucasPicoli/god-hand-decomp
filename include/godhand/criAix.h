@@ -87,20 +87,22 @@ typedef struct AixDmx {
 
 /* The AIX player handle (AIXP). */
 typedef struct AixpHn {
-    char unk00;
+    signed char used;                   /* 0x00 0 when the handle is free */
     signed char stat;                   /* 0x01 AIXP_STAT_* */
-    char unk02;
+    signed char maxnch;                 /* 0x02 channels of each track's handle (0x32D504) */
     signed char ntrk;                   /* 0x03 */
     AixDmx *dmx;                        /* 0x04 demultiplexer */
     ADXStm *stm;                        /* 0x08 file stream */
     AdxPly *adxt[32];                   /* 0x0C one per track, as many as AixInfo.tracks */
-    SjObj *unk8C;                       /* 0x8C a joint, destroyed with the handle (0032d720.c) */
-    SjObj *sj;                          /* 0x90 a joint, reset by aixp_start_stm (0x32E644) */
+    SjObj *sjDefault;                   /* 0x8C the handle's own joint, destroyed with it
+                                         * (0x32D7E8); sj is set to it to play from a file */
+    SjObj *sj;                          /* 0x90 the input joint, reset by aixp_start_stm
+                                         * (0x32E644) */
     SjObj *trkSj[32];                   /* 0x94 one per track; the length is inferred from adxt's */
     int unk114;                         /* 0x114 */
     int unk118;                         /* 0x118 second size for func_00328C80 (lw 0x32DDA8) */
     char unk11C[0x1A8 - 0x11C];
-    int unk1A8;                         /* 0x1A8 */
+    int pause;                          /* 0x1A8 set by aixp_Pause */
     int unk1AC;                         /* 0x1AC set once the next phrase is prepared */
     signed char unk1B0;                 /* 0x1B0 */
     signed char unk1B1;                 /* 0x1B1 */
@@ -110,14 +112,19 @@ typedef struct AixpHn {
     int unk1C0;                         /* 0x1C0 phrase number to prepare */
     int loopStart;                      /* 0x1C4 */
     int loopEnd;                        /* 0x1C8 */
-    char unk1CC[0x1D0 - 0x1CC];
+    char *fnameBuf;                     /* 0x1CC buffer a file name is copied into (0x32D94C) */
     char *fname;                        /* 0x1D0 */
     void *dir;                          /* 0x1D4 as ADXStm.dir */
     int fileOfst;                       /* 0x1D8 first sector of the range */
     int fileNsct;                       /* 0x1DC its size in sectors */
-    unsigned int unk1E0;                /* 0x1E0 */
+    unsigned int source;                /* 0x1E0 0: a named file (0x32D978), 1: a file of an AFS
+                                         * partition (0x32DB30), 2: a joint, destroyed on stop
+                                         * (0x32DC18) */
     float unk1E4;                       /* 0x1E4 reload time; 0.0 means half of unk118 */
-    char unk1E8[0x270 - 0x1E8];
+    int baseLevel;                      /* 0x1E8 added to every track level */
+    int trackLevel[32];                 /* 0x1EC one per track */
+    int mode;                           /* 0x26C 1: the tracks are made by adxt_Create3D
+                                         * (0x32EE00) */
     int (*nextFn)(void *obj, int phno, int last);   /* 0x270 picks the next phrase */
     void *nextObj;                      /* 0x274 */
 } AixpHn;                               /* 0x278, as AIXP_Destroy clears it (0032d720.c) */
@@ -145,8 +152,11 @@ extern int func_0032F4F0(void *dmx);        /* the word at 0x2B0 */
 extern int func_0032F570(void *dmx);        /* the word at 0x1958 */
 extern void func_0032F4B8(void *dmx, int sw);
 extern void func_0032F4C0(void *dmx, int sw);
+extern void func_0032F4A8(AixDmx *dmx);                 /* stat = 0 */
+extern void func_0032F4B0(AixDmx *dmx, SjObj *sj);      /* the input joint */
+extern void func_0032F428(AixDmx *dmx);                 /* clears it */
 extern void AIXSJD_GetPhMediaInf(AixDmx *dmx, int phno, int *ofs, int *len);
-extern int AIXSJD_Start(AixDmx *dmx);
+extern void AIXSJD_Start(AixDmx *dmx);
 
 extern int aixsjd_parse_file_header(unsigned char *ptr, int len, AixInfo *info);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
@@ -154,5 +164,29 @@ extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 extern int func_0032FC38(AixDmx *dmx);
 /* One server step of a decoder. */
 extern void func_003301B0(AixDmx *d);
+
+/* The highest track number the calls accept. It is one more than the arrays above hold. */
+#define AIXP_TRNO_MAX       0x20
+
+#define AIXP_NUM            4
+extern AixpHn D_003D1488[AIXP_NUM];
+
+extern void AIXP_Destroy(AixpHn *hn);
+extern void AIXP_Stop(AixpHn *hn);
+extern void AIXP_ExecHndl(AixpHn *hn);
+extern int func_0032DC90(AixpHn *hn);       /* AIXP_GetStat: stat, or -1 for a null handle */
+extern void aixp_Pause(AixpHn *hn, int sw);
+/* The ADXT handle of track trno; 0 past AIXP_TRNO_MAX. */
+extern AdxPly *AIXP_GetAdxt(AixpHn *hn, int trno);
+extern void aixp_stop_track(AixpHn *hn);
+extern void aixp_destroy_track(AixpHn *hn);
+/* Sets the level of track trno, with and without the lock pair; its handle gets baseLevel more. */
+extern void AIXP_SetTrackVol(AixpHn *hn, int trno, int level);
+extern void aixp_SetTrackVol(AixpHn *hn, int trno, int level);
+
+/* The player's error report and its lock pair. */
+extern void Obj33F8_Tramp_0033F130_FCB0(const char *msg);
+extern void Obj33F8_Tramp_0033B658_FC70(void);
+extern void Obj33F8_Tramp_0033B670_FC88(void);
 
 #endif /* GODHAND_CRIAIX_H */

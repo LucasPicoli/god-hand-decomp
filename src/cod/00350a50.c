@@ -16,7 +16,7 @@ __attribute__((section(".text.sfmpv_IsVbvEnough")))
 int sfmpv_IsVbvEnough(SftimHn *hn)
 {
     SfdHdInf *hdr = &hn->hdr;
-    SfdWork *w = hn->work;
+    SfdWork *w = hn->mpv.work;
     MpvHandle *mpv = w->dec;
     unsigned int rate;
     int f;

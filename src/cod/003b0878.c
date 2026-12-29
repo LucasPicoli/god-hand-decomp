@@ -1,10 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeKernel.h"
 
 /* ee-2.9-991111 */
-
-typedef struct { unsigned char cmd; unsigned char arg; } Ent;
-typedef struct { int idx; int pad; Ent ent[512]; } Ring;
 
 extern int WaitSema(int id);
 extern int WakeupThread(int id);
@@ -13,14 +11,14 @@ extern int SuspendThread(int id);
 extern void func_003B1FA8(char *msg);
 
 __attribute__((section(".text.topThread")))
-void topThread(Ring *r)
+void topThread(ThreadReqRing *r)
 {
     int i;
 
     for (;;) {
         WaitSema(D_0077DF90);
-        i = r->idx & 0x1FF;
-        r->idx = i + 1;
+        i = r->rd & 0x1FF;
+        r->rd = i + 1;
         switch (r->ent[i].cmd) {
         case 0:
             WakeupThread(r->ent[i].arg);

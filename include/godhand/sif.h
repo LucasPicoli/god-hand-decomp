@@ -40,6 +40,102 @@ typedef struct sceSifCmdHdr {
 
 #define SIF_RPC_TABLE_LEN  32           /* entries in each RPC packet table */
 
+struct sceSifClientData;
+struct sceSifServeData;
+struct sceSifQueueData;
+
+/* One packet of the RPC tables. Its command number says which member of u applies; the layouts are
+ * those of ps2sdk's sifrpc.c. */
+typedef struct sceSifRpcPkt {
+    sceSifCmdHdr hdr;                   /* 0x00 */
+    unsigned int rec;                   /* 0x10 bit 0: in use; bit 2: from pktTable, whose index is
+                                         * in the upper half (_sceRpcGetPacket) */
+    struct sceSifRpcPkt *paddr;         /* 0x14 the sender's packet */
+    unsigned int pid;                   /* 0x18 */
+    struct sceSifClientData *client;    /* 0x1C */
+    union {
+        struct {
+            unsigned int sid;           /* 0x20 the server asked for */
+        } bind;
+        struct {
+            unsigned int fno;           /* 0x20 */
+            int ssize;                  /* 0x24 */
+            void *recv;                 /* 0x28 */
+            int rsize;                  /* 0x2C */
+            int rmode;                  /* 0x30 */
+            struct sceSifServeData *server; /* 0x34 */
+        } call;
+        struct {
+            void *src;                  /* 0x20 */
+            void *dst;                  /* 0x24 */
+            int size;                   /* 0x28 */
+        } rdata;
+        struct {
+            unsigned int fcode;         /* 0x20 the command this one ends */
+            struct sceSifServeData *server; /* 0x24 */
+            void *buff;                 /* 0x28 */
+        } bindEnd;
+        struct {
+            unsigned int fcode;         /* 0x20 */
+            void *src;                  /* 0x24 */
+            void *dst;                  /* 0x28 */
+            int size;                   /* 0x2C */
+        } rdataEnd;
+    } u;
+    int unk38[2];
+} sceSifRpcPkt;
+typedef char sceSifRpcPkt_size_check[sizeof(sceSifRpcPkt) == 0x40 ? 1 : -1];
+
+/* The caller's side of a bound server. */
+typedef struct sceSifClientData {
+    sceSifRpcPkt *paddr;                /* 0x00 0 when no call is under way */
+    unsigned int pid;                   /* 0x04 */
+    int sema;                           /* 0x08 -1 when nobody waits */
+    int unk0C;
+    unsigned int command;               /* 0x10 */
+    void *buff;                         /* 0x14 */
+    void *gp;                           /* 0x18 $gp for efunc */
+    void (*efunc)(void *);              /* 0x1C called when the call ends */
+    void *epara;                        /* 0x20 */
+    struct sceSifServeData *server;     /* 0x24 0 until the bind is answered */
+} sceSifClientData;
+typedef char sceSifClientData_size_check[sizeof(sceSifClientData) == 0x28 ? 1 : -1];
+
+typedef void *(*sceSifRpcFunc)(unsigned int fno, void *data, int size);
+
+/* A registered server. */
+typedef struct sceSifServeData {
+    unsigned int command;               /* 0x00 the server's id */
+    sceSifRpcFunc func;                 /* 0x04 */
+    void *buff;                         /* 0x08 */
+    int size;                           /* 0x0C */
+    sceSifRpcFunc cfunc;                /* 0x10 */
+    void *cbuff;                        /* 0x14 */
+    int csize;                          /* 0x18 */
+    struct sceSifClientData *client;    /* 0x1C */
+    sceSifRpcPkt *paddr;                /* 0x20 */
+    unsigned int fno;                   /* 0x24 */
+    void *receive;                      /* 0x28 */
+    int rsize;                          /* 0x2C */
+    int rmode;                          /* 0x30 */
+    unsigned int rid;                   /* 0x34 */
+    struct sceSifServeData *link;       /* 0x38 the queue's next server */
+    struct sceSifServeData *next;       /* 0x3C the next one with a request waiting */
+    struct sceSifQueueData *base;       /* 0x40 */
+} sceSifServeData;
+typedef char sceSifServeData_size_check[sizeof(sceSifServeData) == 0x44 ? 1 : -1];
+
+/* A server thread's queue. */
+typedef struct sceSifQueueData {
+    int key;                            /* 0x00 the thread's id */
+    int active;                         /* 0x04 */
+    struct sceSifServeData *link;       /* 0x08 its servers */
+    struct sceSifServeData *start;      /* 0x0C requests waiting */
+    struct sceSifServeData *end;        /* 0x10 */
+    struct sceSifQueueData *next;       /* 0x14 */
+} sceSifQueueData;
+typedef char sceSifQueueData_size_check[sizeof(sceSifQueueData) == 0x18 ? 1 : -1];
+
 /* The RPC layer's state (D_0077FF40). */
 typedef struct sceSifRpcState {
     int pid;                            /* 0x00 next packet id */
@@ -52,7 +148,7 @@ typedef struct sceSifRpcState {
     void *clientTable;                  /* 0x1C uncached view of D_0077F740 */
     int clientTableLen;                 /* 0x20 */
     int rdataTableIdx;                  /* 0x24 */
-    void *activeQueue;                  /* 0x28 */
+    sceSifQueueData *activeQueue;       /* 0x28 */
 } sceSifRpcState;
 
 extern void *D_0077E520;                /* IOP address of the command buffer */
@@ -79,9 +175,24 @@ void _request_rdata(void *pkt, void *data);
 unsigned int _sceSifSendCmd(unsigned int fid, int mode, void *pkt, int pktsize, void *src, void *dest, int size);
 void sceSifInitRpc(int mode);
 unsigned int sceSifSendCmd(unsigned int fid, void *pkt, int pktsize, void *src, void *dest, int size);
+/* sceSifSendCmd for interrupt handlers. */
+unsigned int isceSifSendCmd(unsigned int fid, void *pkt, int pktsize, void *src, void *dest,
+                            int size);
+/* Bind cd to server sid; mode bit 0 doesn't wait. 0, or negative when it failed. */
+int sceSifBindRpc(sceSifClientData *cd, unsigned int sid, unsigned int mode);
+/* Call function fno of the bound server; mode bit 0 doesn't wait, bit 1 leaves the cache alone. */
+int sceSifCallRpc(sceSifClientData *cd, unsigned int fno, unsigned int mode, void *send, int ssize,
+                  void *recv, int rsize, void (*efunc)(void *), void *epara);
+
+/* A free packet of pktTable, marked as in use, or 0; and give one back. */
+sceSifRpcPkt *_sceRpcGetPacket(sceSifRpcState *s);
+void func_003B2B70(sceSifRpcPkt *pkt);  /* _sceRpcFreePacket */
 
 /* The next receive-data slot of the RPC tables, cycling through rdataTableLen slots. */
 void *_sceRpcGetFPacket(sceSifRpcState *s);
-void *_search_svdata(int key, char *a1);
+/* Slot i of the client table, or _sceRpcGetFPacket's when i is outside it. */
+void *_sceRpcGetFPacket2(sceSifRpcState *s, int i);
+/* The registered server with this id, or 0. */
+sceSifServeData *_search_svdata(unsigned int sid, sceSifRpcState *s);
 
 #endif

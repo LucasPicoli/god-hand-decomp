@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/menuCtl.h"
-#include "godhand/CriTrackSet.h"
+#include "godhand/criAix.h"
 
 /* Send the picked slot's level to the player: slot 0 is the whole stream,
  * which first copies its level and index to the four tracks and then sets
@@ -25,11 +25,11 @@ void func_003820C0(MenuCtl *self, MenuSnd *snd)
         return;
     if (snd->slot != 0) {
         if (info->mute[snd->slot] == 0)
-            AIXP_SetTrackVol((int)info->ply, snd->slot - 1, snd->level[snd->slot]);
+            AIXP_SetTrackVol(info->ply, snd->slot - 1, snd->level[snd->slot]);
         return;
     }
     for (i = 0; i < info->track; i++) {
         if (info->mute[i + 1] == 0)
-            AIXP_SetTrackVol((int)info->ply, i, snd->level[snd->slot]);
+            AIXP_SetTrackVol(info->ply, i, snd->level[snd->slot]);
     }
 }

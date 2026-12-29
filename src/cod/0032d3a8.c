@@ -8,8 +8,6 @@
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void sftim_GetVtimeTmr(void *, void *, int *, int *);
 extern void viBufDelete(void *a0);
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
@@ -178,7 +176,7 @@ int sfmpv_CheckViBufSiz(void *a0) {
     int v0;
     int v1;
 
-    s2 = s0->vidCh;
+    s2 = s0->mpv.ch;
     s1 = SFBUF_GetRingBufSiz(s0, s2);
     v0 = SFBUF_RingGetDataSiz(s0, s2);
     v1 = *(int *)((char *)s0 + 0x28);
@@ -197,7 +195,7 @@ void SFMPVP_Destroy(void *a0) {
     if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return;
     }
-    work = hn->work;
+    work = hn->mpv.work;
     viBufDelete(&work->vid.vi);
     if (ReturnK_003EE2BC_00358A38_358A38() != 1) {
         func_0039A998(&work->vid.mpeg);

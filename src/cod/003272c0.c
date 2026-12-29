@@ -7,6 +7,7 @@
 #include "godhand/criFs.h"
 #include "godhand/newlibString.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/ps2rna.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -51,13 +52,12 @@ extern void adxsjd_decode_exec(void *a);
 extern void adxsjd_decode_prep(void *a);
 extern void adxsjd_discard_proc(void *a);
 extern void Obj0000_PostInc_D_003E3A80_338960(void);
-extern void PS2RNA_ExecHndl(char *p);
+extern void PS2RNA_ExecHndl(RnaObj *rna);
 extern void Obj0000_Decrement_D_003E3A80_338978(void);
 extern void DTR_ExecServer(void);
 extern void Forward332778_33B200(void);
 extern int D_003E0710;
 extern int D_003E0708;
-extern char D_003E2B68[];
 extern int GuardedCall_00329FD0_329F98();
 extern long long __muldi3(long long a, long long b);
 extern long long __divdi3(long long a, long long b);
@@ -339,51 +339,32 @@ int sfset_IsCondValid(char *a0, int a1, int a2)
     return 1;
 }
 
-typedef struct {
-    int start;
-    int len;
-} SfChunk;
-
-typedef struct {
-    int pos;            /* offset 0 = a0+0x18 */
-    int next;           /* offset 4 = a0+0x1C */
-} SfConti;
-
-typedef struct {
-    void *dummy0;
-    void *buf;          /* offset 4 */
-    int pad[4];
-    SfConti conti;      /* offset 0x18 */
-} SfBuf;
-
-
-
 __attribute__((section(".text.sfbuf_ResetConti")))
-void sfbuf_ResetConti(SfBuf *a0) {
-    SfConti *s0;
-    SfChunk chunk1;
-    SfChunk chunk2;
+void sfbuf_ResetConti(SfdBufCh *buf) {
+    int *conti = buf->conti;
+    SjChunk ck1;
+    SjChunk ck2;
     unsigned int pos;
-    s0 = &a0->conti;
-    sfbuf_PeekChunk(a0->buf, 1, &chunk1, &chunk2);
-    pos = (unsigned int)s0->pos;
-    if ((unsigned int)pos < (unsigned int)chunk1.start) {
+
+    sfbuf_PeekChunk(buf->sup.sj, 1, &ck1, &ck2);
+    pos = (unsigned int)conti[0];
+    if (pos < (unsigned int)ck1.data) {
         goto check2;
     }
-    if ((unsigned int)pos < (unsigned int)(chunk1.start + chunk1.len)) {
+    if (pos < (unsigned int)(ck1.data + ck1.len)) {
         return;
     }
 check2:
-    if ((unsigned int)pos < (unsigned int)chunk2.start) {
-        s0->pos = 0;
-        s0->next = 0;
+    if (pos < (unsigned int)ck2.data) {
+        conti[0] = 0;
+        conti[1] = 0;
         return;
     }
-    if ((unsigned int)pos < (unsigned int)(chunk2.start + chunk2.len)) {
+    if (pos < (unsigned int)(ck2.data + ck2.len)) {
         return;
     }
-    s0->pos = 0;
-    s0->next = 0;
+    conti[0] = 0;
+    conti[1] = 0;
 }
 
 __attribute__((section(".text.MPV_GetCond")))
@@ -486,7 +467,7 @@ int SFBUF_GetWTot(SftimHn *hn, int ch) {
 
 __attribute__((section(".text.sfmpv_ProcessAuxShc")))
 void sfmpv_ProcessAuxShc(SftimHn *hn) {
-    SfdWork *w = hn->work;
+    SfdWork *w = hn->mpv.work;
     MpvHandle *mpv = w->dec;
     MpvPicSrc src;
     int out;
@@ -511,12 +492,12 @@ void sfmpv_ProcessAuxShc(SftimHn *hn) {
 }
 
 __attribute__((section(".text.ADXSJD_ExecHndl")))
-void ADXSJD_ExecHndl(void *a0) {
+void ADXSJD_ExecHndl(AdxSjd *sjd) {
     void *s0;
     int v0;
     char v1;
 
-    s0 = a0;
+    s0 = sjd;
     v0 = *(int *)((char *)s0 + 0xA0);
     if (v0 > 0) {
         Forward33B658_33E678();
@@ -540,24 +521,21 @@ void ADXSJD_ExecHndl(void *a0) {
 
 __attribute__((section(".text.PS2RNA_ExecServer")))
 void PS2RNA_ExecServer(void) {
-    int s1;
-    char *s0;
-    int s2;
+    RnaObj *rna;
+    int i;
+    int used;
 
     if (D_003E0710 == 1 && D_003E0708 <= 0) {
         return;
     }
-    s2 = 1;
+    used = 1;       /* 1 written in the test: 2 words differ (of 41), 0x338670 and 0x33867C */
     Obj0000_PostInc_D_003E3A80_338960();
-    s0 = D_003E2B68;
-    s1 = 15;
-    do {
-        if (*s0 == s2) {
-            PS2RNA_ExecHndl(s0);
+    rna = D_003E2B68;
+    for (i = PS2RNA_NUM - 1; i >= 0; i--, rna++) {
+        if (rna->used == used) {
+            PS2RNA_ExecHndl(rna);
         }
-        s1--;
-        s0 += 0x64;
-    } while (s1 >= 0);
+    }
     Obj0000_Decrement_D_003E3A80_338978();
     DTR_ExecServer();
     Forward332778_33B200();

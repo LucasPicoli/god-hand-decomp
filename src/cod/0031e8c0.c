@@ -7,7 +7,7 @@
 #include "godhand/sif.h"
 
 extern int SignalSema(int);
-extern int D_003F9810;
+extern sceSifClientData D_003F9810;
 extern int D_003F8668;
 extern void *GetD003F8560_395388(void);
 extern void func_003B06D8(int a);
@@ -15,6 +15,33 @@ extern int RemoveIntcHandler(int a, int b);
 extern int AddIntcHandler(int a, void *b, int c);
 extern void func_003B0740(int a);
 extern double __pack_d(void *);
+
+/* next_stack_level is from gcc 2.95's libgcc2.c, under this notice: */
+/* Copyright (C) 1989, 92-97, 1998 Free Software Foundation, Inc.
+
+This file is part of GNU CC.
+
+GNU CC is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2, or (at your option)
+any later version.
+
+GNU CC is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU CC; see the file COPYING.  If not, write to
+the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.  */
+
+/* As a special exception, if you link this library with other files,
+   some of which are compiled with GCC, to produce an executable,
+   this library does not by itself cause the resulting executable
+   to be covered by the GNU General Public License.
+   This exception does not however invalidate any other reasons why
+   the executable file might be covered by the GNU General Public License.  */
 
 __attribute__((section(".text.next_stack_level")))
 FrameState *next_stack_level(void *pc, FrameState *udata, FrameState *caller_udata)
@@ -61,26 +88,26 @@ void _sceMpegOutputFrame(MpegDec *dec, int frameNum, int seqFrameNum)
 
 __attribute__((section(".text.sceCdNcmdDiskReady")))
 int sceCdNcmdDiskReady(void) {
-    int s0;
-    int v0;
+    int *res;
+    int r;
 
-    v0 = _sceCd_ncmd_prechk(2);
-    if (v0 == 0) {
+    r = _sceCd_ncmd_prechk(2);
+    if (r == 0) {
         return 0;
     }
 
-    s0 = (int)&D_003F86C0;
+    res = &D_003F86C0;
 
-    v0 = sceSifCallRpc((int)&D_003F9810, 0xE, 0, 0, 0, s0, 4, 0, 0);
+    r = sceSifCallRpc(&D_003F9810, 0xE, 0, 0, 0, res, 4, 0, 0);
 
-    if (v0 < 0) {
+    if (r < 0) {
         SignalSema(D_003F8668);
         return 0;
     }
 
-    s0 = *(int *)UNCACHED(s0);  /* cast: the result word the IOP wrote */
+    r = *(int *)UNCACHED(res);  /* cast: the result word the IOP wrote */
     SignalSema(D_003F8668);
-    return s0;
+    return r;
 }
 
 /* Set the vertical-sync callback (0: none); returns the one before it. */

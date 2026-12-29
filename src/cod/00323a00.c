@@ -2,20 +2,17 @@
 #include "godhand/criStm.h"
 #include "godhand/IopXfer.h"
 #include "godhand/globals.h"
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 #include "godhand/MpvDec.h"
 #include "godhand/iopReq.h"
 #include "godhand/eeKernelFn.h"
 #include "godhand/ps2rna.h"
+#include "godhand/criAix.h"
+#include "godhand/adxfObj.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
-extern int D_003EAEC8;
-extern void adxf_Close(int a0);
-extern int D_003C7420;
-extern void adxt_Destroy(int a0);
-extern int D_003D1488;
-extern void AIXP_ExecHndl(int a0);
+extern void adxf_Close(AdxfObj *obj);
 extern int D_003DA5F8;
 extern void lsc_ExecHndl(int a0);
 extern void SFTIM_GetTimeOneFrmVideo(void *, int *, int *);
@@ -113,53 +110,38 @@ set_fields:
 
 __attribute__((section(".text.func_00323B80")))
 void func_00323B80(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003EAEC8;
-    s1 = 0xF;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            adxf_Close(s0);
+    AdxfObj *obj = D_003EAEC8;
+    int i;
+
+    for (i = ADXFOBJ_NUM - 1; i >= 0; i--, obj++) {
+        if (obj->used == ADXFOBJ_STATE_USED) {
+            adxf_Close(obj);
         }
-        s1--;
-        s0 += 0x44;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.func_00329AF0")))
 void func_00329AF0(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003C7420;
-    s1 = 0xF;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            adxt_Destroy(s0);
+    AdxPly *adxt = D_003C7420;
+    int i;
+
+    for (i = ADXPLY_NUM - 1; i >= 0; i--, adxt++) {
+        if (adxt->used == ADXPLY_USED) {
+            adxt_Destroy(adxt);
         }
-        s1--;
-        s0 += 0xC8;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.aixp_DestroyAll")))
 void aixp_DestroyAll(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003D1488;
-    s1 = 0x3;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            AIXP_ExecHndl(s0);
+    AixpHn *hn = D_003D1488;
+    int i;
+
+    for (i = AIXP_NUM - 1; i >= 0; i--, hn++) {
+        if (hn->used == 1) {
+            AIXP_ExecHndl(hn);
         }
-        s1--;
-        s0 += 0x278;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.func_00335A40")))
@@ -179,10 +161,10 @@ void func_00335A40(void) {
     } while (s1 >= 0);
 }
 
-/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+/* 0 at once when func_003472D8 is 1 (file type 2) or mw has no tagSj;
  * otherwise SFD's answer to taking tagSj as user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_SetAinfSj")))
-int MWSFTAG_SetAinfSj(MwsfHn *mw) {
+int MWSFTAG_SetAinfSj(MwsfdHn *mw) {
     SjObj *sj;
     int rc;
     int ret;
@@ -203,10 +185,10 @@ int MWSFTAG_SetAinfSj(MwsfHn *mw) {
     return ret;
 }
 
-/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+/* 0 at once when func_003472D8 is 1 (file type 2) or mw has no tagSj;
  * otherwise SFD's answer to clearing user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_ClearUsrSj")))
-int MWSFTAG_ClearUsrSj(MwsfHn *mw) {
+int MWSFTAG_ClearUsrSj(MwsfdHn *mw) {
     int ret;
 
     if (func_003472D8(mw) == 1) {
@@ -482,7 +464,7 @@ int sfmps_CopyElemOutSj(int a0, int (*a1)(int, int), int a2, int a3, int a4, int
 
 __attribute__((section(".text.SFMPV_Seek")))
 int SFMPV_Seek(SftimHn *hn) {
-    SfdWork *w = hn->work;
+    SfdWork *w = hn->mpv.work;
     int r;
     int done;
     int v1;

@@ -1,17 +1,10 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 /* cygnus-2.96, -freorder-blocks dropped; cloned from SFD_SetTotTime. */
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *obj);
 
-extern int SFPL2_Pause(char *hn, unsigned int mode);
-
-/* The part of the Sofdec handle the pause call reads. Names are ours. */
-typedef struct SfdPauseHn {
-    char unk00[0x44];
-    int pauseSet;               /* 0x44 1 once a pause request was sent */
-    char unk48[8];
-    int pauseSw;                /* 0x50 the last pause switch, 0 for none */
-} SfdPauseHn;
+extern int SFPL2_Pause(SftimHn *hn, unsigned int mode);
 
 #define SFD_ERR_PAUSE   0xFF000142  /* error code reported while the global is active */
 
@@ -23,7 +16,7 @@ typedef struct SfdPauseHn {
  * global is active; a first pause sends mode 1, a pause on a pause mode 2, a
  * resume mode 0 (nothing to do when not paused). Returns SFPL2_Pause's result. */
 __attribute__((section(".text.SFD_Pause")))
-int SFD_Pause(SfdPauseHn *hn, int sw)
+int SFD_Pause(SftimHn *hn, int sw)
 {
     unsigned int mode;
     unsigned int repause;
@@ -45,7 +38,7 @@ int SFD_Pause(SfdPauseHn *hn, int sw)
         mode = SFPL2_RESUME;
     }
     hn->pauseSw = sw;
-    ret = SFPL2_Pause((char *)hn, mode);
-    hn->pauseSet = 1;
+    ret = SFPL2_Pause(hn, mode);
+    hn->dirty = 1;
     return ret;
 }

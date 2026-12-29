@@ -1,14 +1,13 @@
 /* cygnus-2.96 matched TU. */
 
-#include "godhand/SfdHn.h"
+#include "godhand/mwsfd.h"
 
-extern void SFD_SetCond(void *sfd, int id, int val);
 extern void SFD_SetMpvCond(void *sfd, int a, int b);
 
 /* Set the Sofdec playback conditions for a picture of `w` x `h`: the rate (a count of the frame
  * pixels rounded to the nearest, 1000 per pixel) and the fixed defaults. */
 __attribute__((section(".text.MWSFCRE_SetCondSfd")))
-void MWSFCRE_SetCondSfd(SfdHn *hn, int unused, int w, int h)
+void MWSFCRE_SetCondSfd(MwsfdHn *hn, int unused, int w, int h)
 {
     void *sfd = hn->sfd;
     int count = 1;

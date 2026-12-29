@@ -10,8 +10,6 @@
 
 extern void func_002FBED0(void *self);
 extern cWorldLightRec *cWorldLight_Get_LightData2(void *a0, int a1, int a2);
-extern void cWorldLight_Del_LightData(void *a0, int a1, int a2);
-extern void cWorldLight_Set_LightData(void *a0, void *a1);
 extern float Adjust_theta(float f12);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 

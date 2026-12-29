@@ -42,7 +42,8 @@ typedef struct MwsfdCrePrm {
     int w;                      /* 0x08 frame width */
     int h;                      /* 0x0C frame height */
     int nfrm;                   /* 0x10 frame buffers */
-    int unk14[4];               /* 0x14 */
+    int unk14[3];               /* 0x14 */
+    int unk20;                  /* 0x20 0 or 0x101: the tag joint is used (MWSFTAG_IsUseAinfSj) */
     int fmt;                    /* 0x24 buffer format, as mwsfcre_ConvBufFmtFromMwsfd takes it */
 } MwsfdCrePrm;
 typedef char MwsfdCrePrm_chk_fmt[((int)&((MwsfdCrePrm *)0)->fmt == 0x24) ? 1 : -1];
@@ -59,17 +60,29 @@ typedef struct MwsfdSlot {
     int made;                   /* 0x1C */
 } MwsfdSlot;
 
+/* The handle's record of one stream of the movie: what its SUD data says. */
+typedef struct SudStmEnt {
+    int state;                  /* 0x00 1 once filled */
+    int unk04;
+    int type;                   /* 0x08 what MWSFD_IsColAdjFile returns */
+    int totalFrm;               /* 0x0C frames (MWSFD_GetTotalFrmNum) */
+    int ccs;                    /* 0x10 the fx type (MWSFD_GetFxType), 0x11 until filled */
+} SudStmEnt;
+typedef char SudStmEnt_size_check[(sizeof(SudStmEnt) == 0x14) ? 1 : -1];
+
+#define MWSFD_SUD_NUM   8
+
 typedef struct MwsfdHn {
     int used;                   /* 0x000 */
     int stat;                   /* 0x004 */
-    int unk08;                  /* 0x008 */
-    char unk0C[0x3C - 0x0C];
-    void *sfd;                  /* 0x03C the SFD handle */
-    void *unk40;                /* 0x040 */
+    MwsfdCrePrm prm;            /* 0x008 what it was created with */
+    char unk30[0x3C - 0x30];
+    SftimHn *sfd;               /* 0x03C the SFD handle */
+    void *stm;                  /* 0x040 the MWSTM stream reading a file or range */
     char unk44[4];
-    void *stm;                  /* 0x048 the ADX stream reading the file */
+    void *lsc;                  /* 0x048 the LSC object queueing the files (LSC_OBJ, lsc.h) */
     char unk4C[0x70 - 0x4C];
-    signed char busy;           /* 0x070 */
+    signed char concat;         /* 0x070 the stream link switch (mwPlyLinkStm, 0x347EA0) */
     signed char stopReq;        /* 0x071 */
     signed char pause;          /* 0x072 */
     char unk73;
@@ -79,22 +92,40 @@ typedef struct MwsfdHn {
     int unk84;                  /* 0x084 */
     MwsfdFrmInf frm;            /* 0x088 */
     char unkA4[0xA8 - 0xA4];
-    void *unkA8;                /* 0x0A8 */
-    char unkAC[0xB8 - 0xAC];
-    int fileType;               /* 0x0B8 */
-    char unkBC[0x1A4 - 0xBC];
+    void *sfx;                  /* 0x0A8 the SFX handle (SFX_SetTagInf, 0x3475F0) */
+    void *compoWork;            /* 0x0AC its work area (mwsfcre_MallocCompoWork) */
+    int compoWorkSize;          /* 0x0B0 */
+    int unkB4;                  /* 0x0B4 */
+    int stmNo;                  /* 0x0B8 the last frame's stream; its record is sud[stmNo % 8] */
+    int unkBC;                  /* 0x0BC */
+    SudStmEnt sud[MWSFD_SUD_NUM];   /* 0x0C0 by stream number, modulo 8 */
+    char unk160[0x17C - 0x160];
+    SjObj *tagSj;               /* 0x17C the joint the tag data arrives on, 0 if none */
+    void *tagBuf;               /* 0x180 the buffer tagSj is made on */
+    int tagBufSize;             /* 0x184 */
+    SjChunk usr;                /* 0x188 user buffer the AINF tag is copied to, data 0 if none */
+    int ainfNo;                 /* 0x190 the frame word the tag was last read at, -1 at first */
+    SjTagRec ainf;              /* 0x194 the AINF tag found in tagSj */
+    char unk1A0[0x1A4 - 0x1A0];
     char *fname;                /* 0x1A4 the file-name buffer (MWSFPLY_RecordFname) */
     int fnameSize;              /* 0x1A8 longest name it holds */
-    char unk1AC[0x1C0 - 0x1AC];
-    MwsfSubObj *sub1C0;         /* 0x1C0 */
+    int startReq;               /* 0x1AC 1 while a start from dir, ofst and nsct is asked for */
+    int dir;                    /* 0x1B0 the range ADXF_GetFnameRangeEx found: its directory, */
+    int ofst;                   /* 0x1B4 first sector */
+    int nsct;                   /* 0x1B8 and sector count */
+    SjObj *playSj;              /* 0x1BC the joint being played (mwply_StartSj) */
+    SjObj *inputSj;             /* 0x1C0 the handle's own input joint (mwPlyGetInputSj) */
     void *stmBuf;               /* 0x1C4 stream buffer */
     int stmBufSize;             /* 0x1C8 stream buffer size less stmExtra */
     int stmExtra;               /* 0x1CC SjRbf.extra of the ring buffer: 0x800 or D_003EC7CC */
-    char unk1D0[0x1E0 - 0x1D0];
+    int unk1D0[4];              /* 0x1D0 */
     MwsfSubObj *sub1E0;         /* 0x1E0 */
     char unk1E4[0x1EC - 0x1E4];
     int pool;                   /* 0x1EC nonzero: func_00344568 takes buffers from the own pool */
-    char unk1F0[0x200 - 0x1F0];
+    unsigned int poolSize;      /* 0x1F0 */
+    unsigned int poolCur;       /* 0x1F4 next free address */
+    unsigned int poolUsed;      /* 0x1F8 */
+    char unk1FC[0x200 - 0x1FC];
     int nbuf;                   /* 0x200 buffers out: func_00344568 adds, MWSFD_Free subtracts */
     void *buf[MWSFD_BUF_NUM];   /* 0x204 */
     MwsfdSlot slot[2];          /* 0x284 */
@@ -102,20 +133,30 @@ typedef struct MwsfdHn {
     int unk2CC;                 /* 0x2CC */
     void *kg;                   /* 0x2D0 the MWSKG_Create handle */
     int latch;                  /* 0x2D4 status, set once */
-    char unk2D8[4];
-    int unk2DC;                 /* 0x2DC */
-    int unk2E0;                 /* 0x2E0 */
-    int unk2E4;                 /* 0x2E4 */
-    int unk2E8;                 /* 0x2E8 */
-    char unk2EC[0x2FC - 0x2EC];
-    int unk2FC;                 /* 0x2FC */
-    int unk300;                 /* 0x300 */
+    /* The looped play mwPlyExecInfiniteLoopHandle (0x347F20) keeps going. */
+    int unk2D8;                 /* 0x2D8 0: nothing is done */
+    int lpOn;                   /* 0x2DC 1 from a looped start to the stop */
+    int lpRestart;              /* 0x2E0 1 while RestartSingleLoop starts the file again */
+    unsigned int lpMode;        /* 0x2E4 the start to repeat: 1 file name, 2 AFS file, 3 range */
+    int lpStat;                 /* 0x2E8 1 started, 2 playing, 3 release due, 4 released */
+    int lpPatid;                /* 0x2EC the AFS file's partition */
+    int lpFid;                  /* 0x2F0 and number */
+    int lpOfst;                 /* 0x2F4 the range's first sector */
+    int lpNsct;                 /* 0x2F8 and sector count */
+    int lpTime;                 /* 0x2FC play time the loop is released at, -1 until known */
+    int lpCount;                /* 0x300 restarts */
 } MwsfdHn;
 
 /* Offsets of the fields named here and of the first field after each named range. */
+typedef char MwsfdHn_chk_sfd[((int)&((MwsfdHn *)0)->sfd == 0x3C) ? 1 : -1];
+typedef char MwsfdHn_chk_concat[((int)&((MwsfdHn *)0)->concat == 0x70) ? 1 : -1];
+typedef char MwsfdHn_chk_sud[((int)&((MwsfdHn *)0)->sud == 0xC0) ? 1 : -1];
+typedef char MwsfdHn_chk_tagSj[((int)&((MwsfdHn *)0)->tagSj == 0x17C) ? 1 : -1];
+typedef char MwsfdHn_chk_usr[((int)&((MwsfdHn *)0)->usr == 0x188) ? 1 : -1];
+typedef char MwsfdHn_chk_ainf[((int)&((MwsfdHn *)0)->ainf == 0x194) ? 1 : -1];
 typedef char MwsfdHn_chk_fname[((int)&((MwsfdHn *)0)->fname == 0x1A4) ? 1 : -1];
 typedef char MwsfdHn_chk_fnameSize[((int)&((MwsfdHn *)0)->fnameSize == 0x1A8) ? 1 : -1];
-typedef char MwsfdHn_chk_sub1C0[((int)&((MwsfdHn *)0)->sub1C0 == 0x1C0) ? 1 : -1];
+typedef char MwsfdHn_chk_inputSj[((int)&((MwsfdHn *)0)->inputSj == 0x1C0) ? 1 : -1];
 typedef char MwsfdHn_chk_stmBuf[((int)&((MwsfdHn *)0)->stmBuf == 0x1C4) ? 1 : -1];
 typedef char MwsfdHn_chk_stmBufSize[((int)&((MwsfdHn *)0)->stmBufSize == 0x1C8) ? 1 : -1];
 typedef char MwsfdHn_chk_stmExtra[((int)&((MwsfdHn *)0)->stmExtra == 0x1CC) ? 1 : -1];
@@ -125,6 +166,7 @@ typedef char MwsfdHn_chk_nbuf[((int)&((MwsfdHn *)0)->nbuf == 0x200) ? 1 : -1];
 typedef char MwsfdHn_chk_buf[((int)&((MwsfdHn *)0)->buf == 0x204) ? 1 : -1];
 typedef char MwsfdHn_chk_slot[((int)&((MwsfdHn *)0)->slot == 0x284) ? 1 : -1];
 typedef char MwsfdHn_chk_kg[((int)&((MwsfdHn *)0)->kg == 0x2D0) ? 1 : -1];
+typedef char MwsfdHn_chk_lpMode[((int)&((MwsfdHn *)0)->lpMode == 0x2E4) ? 1 : -1];
 typedef char MwsfdHn_size_check[(sizeof(MwsfdHn) == 0x304) ? 1 : -1];
 
 typedef enum { MWSFSFX_VAL_0 } MwsfsfxVal;
@@ -144,51 +186,10 @@ typedef struct MwsfsfxFrm {
     MwsfsfxFrmInf frm;          /* 0x60 */
 } MwsfsfxFrm;
 
-typedef struct SfdSeek {
-    char unk00[0x10];
-    int index;                  /* 0x10 */
-    char unk14[0x20 - 0x14];
-    int hdrOfs;                 /* 0x20 negative until found */
-} SfdSeek;
-
-/* The ADX side record SfdHn.adxt points at. */
-typedef struct SfdAdxt {
-    void *adxt;                 /* 0x00 the ADXT handle */
-    char unk04[0x38 - 0x04];
-    int lead;                   /* 0x38 audio samples played ahead of the video */
-    void (*step)(void *a0, int a1, int a2, int *a3);  /* 0x3C next step, sfadxt_CopyData once in sync */
-} SfdAdxt;
-
-typedef struct SfdHn {
-    char unk0000[8];
-    char unk0008[0x28 - 0x8];
-    int unk0028;                /* 0x0028 */
-    char unk002C[0x60 - 0x2C];
-    int stop;                   /* 0x0060 */
-    char unk0064[0x990 - 0x64];
-    long total0;                /* 0x0990 */
-    long total1;                /* 0x0998 */
-    char unk09A0[0x9C8 - 0x9A0];
-    long discarded;             /* 0x09C8 ADX bytes dropped to catch up with the video */
-    char unk09D0[0xD30 - 0x9D0];
-    SftimWork tim;              /* 0x0D30 the timing work, as SftimHn.tim */
-    char unk11E8[0x1F74 - 0x11E8];
-    SfdChIds ch;                /* 0x1F74 */
-    char unk1F94[0x1FB8 - 0x1F94];
-    SfdSeek seek;               /* 0x1FB8 */
-    char unk1FDC[0x2004 - 0x1FDC];
-    void **adxt;                /* 0x2004 the ADXT handle */
-    char unk2008[0x37A0 - 0x2008];
-    void (*readCb)(void *obj, char *ptr, int len);  /* 0x37A0 */
-    void *readCbObj;            /* 0x37A4 */
-    int readPos;                /* 0x37A8 */
-    char *lastRead;             /* 0x37AC */
-} SfdHn;
-
 /* Report an error: fmt and its arguments, as vsprintf writes them (0x348BE0). */
 extern void MWSFSVM_Error(const char *fmt, ...);
-extern int SFBUF_GetPrepFlg(SfdHn *hn, int ch);
-extern void SFBUF_SetPrepFlg(SfdHn *hn, int ch, int arg);
+extern int SFBUF_GetPrepFlg(SftimHn *hn, int ch);
+extern void SFBUF_SetPrepFlg(SftimHn *hn, int ch, int arg);
 /* The ring buffer part of the input channel's track, hn->track[hn->ch.sj].buf. */
 extern SfdBufCh *sfmps_GetSupSj(SftimHn *hn);
 extern int SFBUF_GetWTot(SftimHn *hn, int ch);
@@ -201,12 +202,59 @@ extern int mwsfcre_ConvBufFmtFromMwsfd(int fmt);
 /* Allocate size bytes for hn, from its own pool when hn->pool is set, and
  * record the buffer; 0 when MWSFD_BUF_NUM are out, size is negative or the
  * allocation fails. */
-/* Set the handle's stream link switch (SFD concat play); an invalid handle is only reported. */
-extern void mwPlyLinkStm(MwsfdHn *mw, int on);
 extern void *func_00344568(MwsfdHn *hn, int size);
 /* Fill tab with prm->nfrm frame buffers, from D_00758A38 when D_003EC7D0 is set
  * or func_00344568 otherwise; -1 when D_003EC7D0 is set but below nfrm + 2, or a
  * buffer is missing or too small. */
 extern int mwsfcre_MallocTab(MwsfdHn *hn, MwsfdCrePrm *prm, void **tab);
+
+/* The player calls. 1 when mw is a handle in use, else 0. */
+extern int GetField0OrZero_346828(MwsfdHn *mw);
+extern int MWSFLIB_SetErrCode(int err);
+extern int Forward345250_344F18(MwsfdHn *mw);
+extern int MWSFD_GetTotalFrmNum(MwsfdHn *mw);
+extern int MWSFD_IsColAdjFile(MwsfdHn *mw, int no);
+extern int MWSFD_GetFxType(MwsfdHn *mw, int no);
+extern int mwPlyGetStat(MwsfdHn *mw);
+extern int func_003468B8(MwsfdHn *mw);
+extern void func_00346968(MwsfdHn *mw, int *time, int *tunit);
+extern void MWSFPLY_RecordFname(MwsfdHn *mw, const char *fname);
+extern void mwPlyStartFnameLp(MwsfdHn *mw, char *fname);
+extern void mwPlyStartAfsLp(MwsfdHn *mw, int patid, int fid);
+extern void mwPlyStartFnameRangeLp(MwsfdHn *mw, char *fname, int ofst, int nsct);
+extern void mwPlyEntryFname(MwsfdHn *mw, char *fname);
+extern void MwsfdHn_forwardStmRequest(MwsfdHn *mw, char *fname, int ofst, int nsct);
+extern void mwPlySetSeamlessLp(MwsfdHn *mw, int on);
+extern void mwPlyStartSeamless(MwsfdHn *mw);
+extern void CheckReleasLpTiming(MwsfdHn *mw);
+/* Set the handle's stream link switch (SFD concat play); an invalid handle is only reported. */
+extern void mwPlyLinkStm(MwsfdHn *mw, int on);
+extern void MWSST_SetLnkSw(MwsfdSlot *slot, int on);
+extern int Obj0000_Call_0035A128_Field_3C(MwsfdHn *mw, int id, int *out);
+/* Record the AINF tag of mw->tagSj in mw->ainf: set and empty when tagSj has
+ * no data or no tag; else copied to mw->usr when it has a buffer (then tagSj is
+ * drained and reset), or in place (then the user SJ is cleared). */
+extern void mwsftag_GetAinfFromSj(MwsfdHn *mw);
+/* Hand mw's SFD handle tagSj as user SJ 2; 0, or -1 when SFD refuses. */
+extern int MWSFTAG_SetAinfSj(MwsfdHn *mw);
+/* Clear user SJ 2 of mw's SFD handle; 0, or -1 when SFD refuses. */
+extern int MWSFTAG_ClearUsrSj(MwsfdHn *mw);
+/* When mw has a tag joint, record its AINF tag, then the SFX info from it. */
+extern void MWSFTAG_UpdateTagInf(MwsfdHn *mw);
+extern void mwsftag_GetSFXinfFromAinf(MwsfdHn *mw);
+/* 1 when mw was created for file type 2. */
+extern int func_003472D8(MwsfdHn *mw);
+
+/* The SFD calls it makes. */
+extern int SFD_SetConcatPlay(SftimHn *hn);
+extern int SFD_GetTime(SftimHn *hn, int *time, int *tunit);
+extern int SFD_GetHnStat(SftimHn *hn);
+/* Condition id of hn, or of the defaults when hn is 0. */
+extern int SFD_SetCond(SftimHn *hn, int id, int val);
+extern int SFD_GetCond(SftimHn *hn, int id, int *out);
+extern int SFD_GetFps(SftimHn *hn, int *out);
+/* Set sj and a3 as user SJ idx of the SFD handle; 0, or SFLIB_SetErr's
+ * answer to the error. */
+extern int SFD_SetUsrSj(SftimHn *hn, int idx, SjObj *sj, int a3);
 
 #endif

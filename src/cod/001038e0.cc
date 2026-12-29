@@ -10,19 +10,6 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/vecInline.h"
 
-/* Child number idx of b, or 0 when idx is out of range; *frame gets the child count.
- * cOmBase_childAtIdx, whose range test is by value, gives 442 for 456 instructions. */
-static __inline__ cOmBase *childAtRange(cObj *b, int *frame, int idx)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    if (cOmBase_inRange(idx, 0, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* *d = *s; operator= with this bound first. Argument first (cVec.h's CVEC_ASSIGN_ARG order):
  * 2 words differ (of 456). */
 #define ASSIGN(d, s)                                            \
@@ -55,7 +42,7 @@ static __inline__ cOmBase *childAtRange(cObj *b, int *frame, int idx)
         if (no < 0xFF) {                                        \
             PEN_INFO *q;                                        \
                                                                 \
-            child = childAtRange(self, &f.count, no);           \
+            child = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);           \
             q = &pen[no];                                       \
             SUB_TO_RET(&w->pos, &q->pos);                       \
             w->len = __builtin_sqrtf(capVu0LengthSq(&f.ret)) * 0.5f; \
@@ -103,7 +90,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
         if (no == 0xFF) {
             continue;
         }
-        parts = childAtRange(self, &f.count, no);
+        parts = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
         w = &pen[no];
         w->lengthL = 0.0f;
         w->lengthR = 0.0f;
@@ -151,7 +138,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
                 PEN_INFO *q;
 
                 /* the lookup's result is unread; without this, 448 for 456 instructions */
-                child = childAtRange(self, &f.count, no);
+                child = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
                 q = &pen[no];
                 w->length = q->length;
                 ASSIGN(&w->offset, &q->offset);
@@ -163,7 +150,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
         } else {
             /* through c: assigned to child directly, 108 words differ (of 456) */
             {
-                cOmBase *c = childAtRange(self, &f.count, no);
+                cOmBase *c = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
 
                 child = c;
             }
@@ -196,7 +183,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
         /* the lookup's result is unread; without this, 454 for 456 instructions; as a bare call,
          * 26 words differ (of 456); assigned to parts, 462 for 456 instructions */
         {
-            cOmBase *p = childAtRange(self, &f.count, no);
+            cOmBase *p = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
 
             (void)p;    /* unread; the cast only stops -Wall's unused warning */
         }

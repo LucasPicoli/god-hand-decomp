@@ -5,6 +5,7 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/kagePacket.h"
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
@@ -17,8 +18,6 @@ extern void ADXT_Stop(int a0);
 extern void func_0032B300(int a0, int a1);
 extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
-extern void std(int a0, int a1, int a2, int a3);
-extern void func_0015EAC8(char *work);
 
 /* The cObjBase part of the destructor: put this class's vtable back, then run
  * the cObj destructor. */
@@ -60,17 +59,17 @@ void func_00380EB0(int a0, int a1, int a2)
 }
 
 __attribute__((section(".text.__sinit")))
-void __sinit(int a0)
+void __sinit(struct _reent *ptr)
 {
-    int s1 = a0 + 0x1E4;
-    *(int*)((char*)a0+0x3C) = (int)&func_003A6290;
-    *(int*)((char*)a0+0x38) = 1;
-    std(s1, 4, 0, a0);
-    std(a0 + 0x23C, 9, 1, a0);
-    std(a0 + 0x294, 0xA, 2, a0);
-    *(int*)((char*)a0+0x1E0) = s1;
-    *(int*)((char*)a0+0x1DC) = 3;
-    *(int*)((char*)a0+0x1D8) = 0;
+    FILE *iob = ptr->__sf;
+    ptr->__cleanup = func_003A6290;
+    ptr->__sdidinit = 1;
+    std(iob, 4, 0, ptr);
+    std(&ptr->__sf[1], 9, 1, ptr);
+    std(&ptr->__sf[2], 0xA, 2, ptr);
+    ptr->__sglue._iobs = iob;
+    ptr->__sglue._niobs = 3;
+    ptr->__sglue._next = 0;
 }
 
 __attribute__((section(".text.func_003A7C70")))
@@ -108,8 +107,9 @@ void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData)
     self->kageWork = work;
     do {
         left = left - 1;
-        func_0015EAC8(self->kageWork + offset);
-        offset += 0x750;
+        /* (KagePacket *): kageWork is a char * */
+        func_0015EAC8((KagePacket *)(self->kageWork + offset));
+        offset += sizeof(KagePacket);
     } while (left >= 0);
 }
 

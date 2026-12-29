@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd036.o :: sceCdMmode */
 
-typedef unsigned int u_int;
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */

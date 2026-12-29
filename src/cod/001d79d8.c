@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/eetypes.h"
 
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
@@ -87,8 +88,6 @@ void func_001D79D8(void *a0) {
     SetCustomIDNumberIndexed_1DD648(o, 7, *(int *)(o + 0x3034) ? *(int *)(o + 0x3034) * 2 : 2);
 }
 
-typedef unsigned long u_long;
-typedef unsigned int u_int;
 
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmsk) << 32))

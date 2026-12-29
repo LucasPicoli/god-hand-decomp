@@ -17,7 +17,7 @@ int adxt_GetNumSmplObuf(AdxPly *adxt, int ch)
         func_0033F130(D_00452408);
         return -1;
     }
-    sj = adxt->sjiA[ch];
+    sj = adxt->sjo[ch];
     if (sj != 0) return sj->vt->getNumData(sj, 1) / 2;
     return 0;
 }

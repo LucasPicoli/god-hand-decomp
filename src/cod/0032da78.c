@@ -1,35 +1,30 @@
-#include "godhand/mwPly.h"
+#include "godhand/criAix.h"
+#include "godhand/adxf.h"
 #include "godhand/globals.h"
 
-extern void Obj33F8_Tramp_0033F130_FCB0(char *msg);
-extern void AIXP_Stop(MwPly *);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
-extern int ADXF_GetFnameRangeEx(int, int, char *, int *, int *, int *);
-extern int func_003247D0(int);
-extern void func_0032F4B0(int, int);
-
 __attribute__((section(".text.AIXP_StartAfs")))
-void AIXP_StartAfs(MwPly *o, int a1, int a2)
+void AIXP_StartAfs(AixpHn *hn, int ptid, int flid)
 {
-    int v[3];
+    void *dir;
+    int ofst;
+    int nsct;
 
-    if (o == 0) {
+    if (hn == 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_00452AA8);
         return;
     }
-    AIXP_Stop(o);
+    AIXP_Stop(hn);
     Obj33F8_Tramp_0033B658_FC70();
-    if (ADXF_GetFnameRangeEx(a1, a2, D_00755C40, &v[0], &v[1], &v[2]) == 0) {
-        o->unk1D0 = func_003247D0(a1);
-        o->sj = o->sjDefault;
-        o->unk1D4 = v[0];
-        o->unk1D8 = v[1];
-        o->unk1DC = v[2];
-        func_0032F4B0(o->adx, o->sj);
-        o->ownSj = 1;
-        o->unk1B2 = 1;
-        o->stat = 1;
+    if (ADXF_GetFnameRangeEx(ptid, flid, D_00755C40, &dir, &ofst, &nsct) == 0) {
+        hn->fname = func_003247D0(ptid);
+        hn->sj = hn->sjDefault;
+        hn->dir = dir;
+        hn->fileOfst = ofst;
+        hn->fileNsct = nsct;
+        func_0032F4B0(hn->dmx, hn->sj);
+        hn->source = 1;
+        hn->unk1B2 = 1;
+        hn->stat = AIXP_STAT_PREP;
     }
     Obj33F8_Tramp_0033B670_FC88();
 }

@@ -1,6 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 typedef int u_long128 __attribute__((mode(TI)));
 
 extern void func_003BAD08(int a);

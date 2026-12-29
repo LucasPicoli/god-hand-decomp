@@ -20,8 +20,8 @@ typedef struct RnaObj {
     StmEnt *ent[2];                         /* 0x08 */
     DtrObj *dtr[2];                         /* 0x10 */
     SjObj *sj[2];                           /* 0x18 */
-    /* The IOP side's handle, named and typed as src/cod/003260.c's PS2RNA_OBJ
-     * has it. With int here and in Ps2RnaCmd, ps2rna_sndcbf is 205 for 202 instructions. */
+    /* The IOP side's handle. With int here and in Ps2RnaCmd, ps2rna_sndcbf is 205 for 202
+     * instructions. */
     void *ioprna;                           /* 0x20 */
     int unk24;                              /* 0x24 */
     int unk28;                              /* 0x28 */

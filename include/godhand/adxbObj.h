@@ -15,9 +15,6 @@
 
 struct AdxPly;
 
-typedef short Sint16;
-typedef unsigned short Uint16;
-
 #define ADXB_NUM            16
 
 /* ADX_BASIC.fmttype, set by the header parser of each format */

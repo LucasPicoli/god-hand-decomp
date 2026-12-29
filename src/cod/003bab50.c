@@ -1,6 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 
 typedef struct {
     u_int madr3;   /* 0x00  D3_MADR   0x1000B410 */

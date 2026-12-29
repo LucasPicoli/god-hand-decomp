@@ -3,8 +3,6 @@
 #include "godhand/Obj3290Pool.h"
 
 extern void func_0033F590(void);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern int Obj33F8_Tramp_0033B670_FC88(void);
 
 /* MATCH via cygnus-2.96. */
 
@@ -43,12 +41,12 @@ void adxstm_ReleaseFileNw(ADXStm *stm)
 
 
 __attribute__((section(".text.AIXSJD_Start")))
-int AIXSJD_Start(AixDmx *dmx)
+void AIXSJD_Start(AixDmx *dmx)
 {
     Obj33F8_Tramp_0033B658_FC70();
     dmx->unk10 = 0;
     dmx->total = 0;
     dmx->unk0C = 0;
     dmx->stat = 1;
-    return Obj33F8_Tramp_0033B670_FC88();
+    Obj33F8_Tramp_0033B670_FC88();
 }

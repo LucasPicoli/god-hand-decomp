@@ -64,8 +64,7 @@ void func_002A67D0(cGame *self)
         cSnd_quietAll(&D_005FEE00);
         func_002BE818(D_005E8640);
         func_0030F8B0();
-        /* (int *): InitZeroAndSetup_12E800 is defined on int * (00100508.c) */
-        InitZeroAndSetup_12E800((int *)&D_005CAE50);
+        InitZeroAndSetup_12E800(&D_005CAE50);
         D_00747A2C.flags598 &= ~0x2000000;
         cCamManager_setPlCamera(&D_00463050, 0);
         NoOp_141620(Cockpit);

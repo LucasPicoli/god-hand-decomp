@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/Slot2.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cRecordIndex.h"
@@ -9,7 +10,6 @@
 extern void func_001E87E0(void *dst, void *a, void *b, int n);
 extern void Slot2_showMarkLayers(void *a0, int a1);
 extern void func_00186038(char *a0, int a1);
-extern void func_0012F600(void *this, void *p, int arg);
 extern int cSnd_GetBgmData(int a0, int a1);
 extern int cBgmData_GetHeadPtr(int *a0);
 extern int cBgmData_GetTblPtr(int *a0, int a1);
@@ -122,7 +122,7 @@ void func_002C9818(cRecordIndex *self, int id, int *num, int mask, unsigned char
 /* sn-2.95.3-136 */
 
 __attribute__((section(".text.func_0012F4C8")))
-void func_0012F4C8(char *this, unsigned int y0, unsigned int y1,
+void func_0012F4C8(cCollisionScroll *self, unsigned int y0, unsigned int y1,
                    unsigned int z0, unsigned int z1,
                    unsigned int x0, unsigned int x1, int arg)
 {
@@ -130,16 +130,16 @@ void func_0012F4C8(char *this, unsigned int y0, unsigned int y1,
     unsigned int z;
     unsigned int x;
     unsigned int b[4];
-    char *p;
+    cGridCell *p;
 
     for (y = y0; y <= y1; y++) {
-        b[0] = y * *(unsigned int *)(this + 0x64) * *(unsigned int *)(this + 0x68);
+        b[0] = y * self->num[1] * self->num[2];
         for (z = z0; z <= z1; z++) {
-            b[1] = z * *(unsigned int *)(this + 0x68) + b[0];
+            b[1] = z * self->num[2] + b[0];
             for (x = x0; x <= x1; x++) {
-                p = *(char **)(this + 0x18) + (b[1] + x) * 8;
-                if (*(unsigned int *)p != 0xFFFFFFFFu) {
-                    func_0012F600(this, p, arg);
+                p = &self->cells[b[1] + x];
+                if (p->first != 0xFFFFFFFF) {
+                    func_0012F600(self, p, arg);
                 }
             }
         }

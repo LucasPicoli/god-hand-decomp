@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd039.o :: sceCdReadClock */
 
-typedef unsigned int u_int;
 typedef struct { char b[8]; } T8;
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */

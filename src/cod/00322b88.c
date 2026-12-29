@@ -20,8 +20,7 @@ int adxf_LoadPtNwEx(int a0, int a1, int a2, int a3, int t0, int t1) {
 
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
-typedef signed int Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 extern Sint32 D_007561C0[];   /* dtx_sbuf */
 extern char   D_003D8D40;     /* dtx_cd (sceSifClientData; pass &) */
 extern Sint32 D_007562C0[];   /* dtx_rbuf */

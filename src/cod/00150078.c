@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libio.h"
+#include "godhand/libcdvd.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
 
 extern int read__7istreamPci(void);
@@ -223,18 +225,14 @@ unsigned long Tramp_GsGetIMR_3964A0(void) {
     return GsGetIMR();
 }
 
-int sceCdLayerSearchFile(int a0, int a1, int a2);
-
 __attribute__((section(".text.func_00398B90")))
-int func_00398B90(int a0, int a1) {
-    return sceCdLayerSearchFile(a0, a1, 0);
+int func_00398B90(sceCdlFILE *fp, const char *name) {
+    return sceCdLayerSearchFile(fp, name, 0);
 }
 
-int fflush(int a0, int a1, int a2, int a3);
-
 __attribute__((section(".text.func_003A6A88")))
-int func_003A6A88(int a0, int a1, int a2, int a3) {
-    return fflush(a0, a1, a2, a3);
+int func_003A6A88(FILE *fp) {
+    return fflush(fp);
 }
 
 __attribute__((section(".text.func_003A7C28")))

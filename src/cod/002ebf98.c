@@ -22,9 +22,9 @@ int cFxTrail_setup(cFxTrail *self, void *arg)
     cVec zero;
     int i;
     float wA, wB;
-    FxTrailParam *prm;
+    espSpawn *prm;
 
-    self->segNum = self->param->segNum;
+    self->segNum = self->param->u.trail.segNum;
     if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
         self->segNum = FXTRAIL_SEG_DEF;
     }
@@ -63,8 +63,8 @@ int cFxTrail_setup(cFxTrail *self, void *arg)
     VU0_SQC2_VF0_MEM(&zero, 0);
     CopyVec3ToField30_147C40(m, &zero);
     prm = self->param;
-    self->life = prm->life + 1;
-    if (prm->fixedLife != 0) {
+    self->life = prm->u.trail.life + 1;
+    if (prm->u.trail.fixedLife != 0) {
         self->flags2 |= FXTRAIL_LIFE_SET;
     }
     return 1;

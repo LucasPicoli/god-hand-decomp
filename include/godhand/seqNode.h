@@ -32,25 +32,32 @@ typedef struct SeqNode {
     struct SeqNode *parent;     /* 0x08 */
     int busy;                   /* 0x0C */
     int owner;                  /* 0x10 */
-    int unk14;                  /* 0x14 */
+    int unk14;                  /* 0x14 the id of the track or slot that owns it (0x377AC0, 0x376AE0) */
     unsigned short unk18;       /* 0x18 */
-    unsigned short unk1A;       /* 0x1A */
+    short unk1A;                /* 0x1A */
     unsigned short unk1C;       /* 0x1C */
     unsigned short unk1E;       /* 0x1E */
     unsigned short unk20;       /* 0x20 */
     unsigned short unk22;       /* 0x22 */
-    char unk24[0x30 - 0x24];
+    unsigned short unk24;       /* 0x24 */
+    unsigned short unk26;       /* 0x26 */
+    unsigned short unk28;       /* 0x28 */
+    unsigned short unk2A;       /* 0x2A */
+    unsigned short unk2C;       /* 0x2C */
+    unsigned short unk2E;       /* 0x2E part of the pitch at 0x4A (0x37CFF0) */
     SeqTimer timer;             /* 0x30 */
     char unk38[0x3E - 0x38];
     unsigned short weight;      /* 0x3E high byte is the update weight */
     short unk40;                /* 0x40 */
     short angle;                /* 0x42 degrees */
     short pan;                  /* 0x44 0..0x7F, 0x40 is centre */
-    char unk46[0x4A - 0x46];
-    unsigned short unk4A;       /* 0x4A */
+    unsigned short unk46;       /* 0x46 */
+    unsigned short unk48;       /* 0x48 */
+    unsigned short unk4A;       /* 0x4A unk46 + unk48, and unk2E without kind bit 0 */
     unsigned short unk4C;       /* 0x4C */
     unsigned short unk4E;       /* 0x4E */
 } SeqNode;
+typedef char SeqNode_size_check[sizeof(SeqNode) == 0x50 ? 1 : -1];
 
 typedef struct SeqLink {
     unsigned short flags;       /* 0x00 */

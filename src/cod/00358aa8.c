@@ -2,10 +2,6 @@
 #include "godhand/sfdSys.h"
 #include "godhand/sftim.h"
 
-typedef struct SfdCreatePrm {
-    int words[0x11];                        /* 0x44 bytes */
-} SfdCreatePrm;
-
 typedef struct SfdWritePtr {
     int f00;
     int f04;
@@ -26,65 +22,36 @@ typedef struct SfdSeekObj {
     int seekPos;                            /* 0xDD4 */
 } SfdSeekObj;
 
-typedef struct SfdHnReset {
-    SfdCreatePrm prm;                       /* 0x0000 */
-    char unk0044[0x0078 - 0x0044];
-    char fhd[0x09F8 - 0x0078];              /* 0x0078 */
-    void *errCb;                            /* 0x09F8 */
-    void *errCbObj;                         /* 0x09FC */
-    char unk0A00[0x0A0C - 0x0A00];
-    char fA0C[0x0A2C - 0x0A0C];             /* 0x0A0C */
-    int isMemSupply;                        /* 0x0A2C */
-    char unk0A30[0x0B9C - 0x0A30];
-    char fB9C[0x0D40 - 0x0B9C];             /* 0x0B9C */
-    void *usrTimeFn;                        /* 0x0D40 */
-    int unk0D44;
-    void *usrIsSkipFn;                      /* 0x0D48 */
-    char unk0D4C[0x0FDC - 0x0D4C];
-    int speed;                              /* 0x0FDC */
-    char unk0FE0[0x1004 - 0x0FE0];
-    void *extClockFn;                       /* 0x1004 */
-    char unk1008[0x1014 - 0x1008];
-    int extArg1;                            /* 0x1014 */
-    int extArg2;                            /* 0x1018 */
-    char unk101C[0x12E0 - 0x101C];
-    SfdUsrCb usrCb;                         /* 0x12E0 */
-    char unk12EC[0x13BC - 0x12EC];
-    SfptsQue ptsQue;                        /* 0x13BC track 1's */
-    char unk13D0[0x36B0 - 0x13D0];
-    SfdSeekObj *seekObj;                    /* 0x36B0 */
-} SfdHnReset;
-
 extern void (*D_003EE2F8)(SfdUsrCb *cb);
 
-extern int SFD_GetWritePtr(SfdHnReset *hn, SfdWritePtr *wp);
-extern int SFD_AddWritePtr(SfdHnReset *hn, int wlen, int cur);
-extern int sfply_TrDestroy(SfdHnReset *hn);
+extern int SFD_GetWritePtr(SftimHn *hn, SfdWritePtr *wp);
+extern int SFD_AddWritePtr(SftimHn *hn, int wlen, int cur);
+extern int sfply_TrDestroy(SftimHn *hn);
 
-extern int SFD_TermSupply(SfdHnReset *hn);
+extern int SFD_TermSupply(SftimHn *hn);
 extern void SFHDS_FinishFhd(void *fhd);
 extern void SFBUF_DestroySj(void *hn);
-extern int SFMPV_SaveCond(SfdHnReset *hn, int *buf, int nbytes);
-extern void SFMPV_RestoreCond(SfdHnReset *hn, int *buf, int nbytes);
-extern SfdHnReset *func_00358368(SfdCreatePrm *prm, int flag);
-extern int SFD_SetErrFn(SfdHnReset *hn, void *cb, void *obj);
-extern int SFD_SetUsrTimeFn(SfdHnReset *hn, void *fn);
-extern int SFD_SetExtClockFn(SfdHnReset *hn, void *fn, int a2, int a3);
-extern int SFD_SetUsrIsSkipFn(SfdHnReset *hn, void *fn);
-extern int SFD_SetSpeed(SfdHnReset *hn, int speed);
-extern int SFD_EntrySeek(SfdHnReset *hn, SfdSeekObj *seek);
-extern int SFD_SetByteRate(SfdHnReset *hn, int v);
-extern int SFD_SetFileSize(SfdHnReset *hn, int v);
-extern int SFD_SetTotTime(SfdHnReset *hn, int v0, int v1);
-extern void SFD_SetSeekPos(SfdHnReset *hn, int v);
-extern int SFD_SetVideoPts(SfdHnReset *hn, void *vpts, int n);
+extern int SFMPV_SaveCond(SftimHn *hn, int *buf, int nbytes);
+extern void SFMPV_RestoreCond(SftimHn *hn, int *buf, int nbytes);
+extern SftimHn *func_00358368(SfdCrePrm *prm, int flag);
+extern int SFD_SetErrFn(SftimHn *hn, void *cb, void *obj);
+extern int SFD_SetUsrTimeFn(SftimHn *hn, void *fn);
+extern int SFD_SetExtClockFn(SftimHn *hn, void *fn, int a2, int a3);
+extern int SFD_SetUsrIsSkipFn(SftimHn *hn, void *fn);
+extern int SFD_SetSpeed(SftimHn *hn, int speed);
+extern int SFD_EntrySeek(SftimHn *hn, SfdSeekObj *seek);
+extern int SFD_SetByteRate(SftimHn *hn, int v);
+extern int SFD_SetFileSize(SftimHn *hn, int v);
+extern int SFD_SetTotTime(SftimHn *hn, int v0, int v1);
+extern void SFD_SetSeekPos(SftimHn *hn, int v);
+extern int SFD_SetVideoPts(SftimHn *hn, void *vpts, int n);
 
 /* Tears down and recreates a Sofdec playback handle while preserving its
  * callbacks, speed, seek state, memory-supply progress, and decoder condition. */
 __attribute__((section(".text.sfply_ResetHn")))
-int sfply_ResetHn(SfdHnReset *hn)
+int sfply_ResetHn(SftimHn *hn)
 {
-    SfdCreatePrm prm;
+    SfdCrePrm prm;
     SfdWritePtr wp;
     char tmpBuf[SFDSYS_DEF_LEN];
     int condBuf[0x10];
@@ -113,25 +80,25 @@ int sfply_ResetHn(SfdHnReset *hn)
     wlen = 0;
     prm = hn->prm;
 
-    isMem = hn->isMemSupply;
+    isMem = hn->cond[8];
     if (isMem != 0) {
         SFD_GetWritePtr(hn, &wp);
         wlen = wp.f14;
     }
 
-    SFHDS_FinishFhd(hn->fhd);
+    SFHDS_FinishFhd(&hn->hdr);
     SFBUF_DestroySj(hn);
 
-    errCb = hn->errCb;
-    errCbObj = hn->errCbObj;
+    errCb = hn->errSlot.fn;
+    errCbObj = hn->errSlot.obj;
     usrCb = hn->usrCb;
-    seek = hn->seekObj;
-    usrTimeFn = hn->usrTimeFn;
-    extClockFn = hn->extClockFn;
-    extArg1 = hn->extArg1;
-    extArg2 = hn->extArg2;
-    usrIsSkipFn = hn->usrIsSkipFn;
-    speed = hn->speed;
+    seek = hn->see.seekObj;
+    usrTimeFn = hn->tim.usrTimeFn;
+    extClockFn = hn->tim.extClockFn;
+    extArg1 = hn->tim.extClockArg1;
+    extArg2 = hn->tim.extClockArg2;
+    usrIsSkipFn = hn->tim.usrIsSkipFn;
+    speed = hn->tim.speed;
 
     if (seek != 0) {
         byteRate = seek->byteRate;
@@ -149,8 +116,9 @@ int sfply_ResetHn(SfdHnReset *hn)
     }
 
     {
-        /* vi is bound before both reads; with hn->ptsQue in place, 61 instructions differ. */
-        SfptsQue *vi = &hn->ptsQue;
+        /* vi is bound before both reads; with hn->track[1].buf.ptsQue in place,
+         * 61 instructions differ. */
+        SfptsQue *vi = &hn->track[1].buf.ptsQue;
         vptsLen = vi->cap * 16;
         vpts = vi->buf;
     }
@@ -161,14 +129,14 @@ int sfply_ResetHn(SfdHnReset *hn)
         return ret;
     }
 
-    MEM_Copy(tmpBuf, hn->fB9C, SFDSYS_DEF_LEN);
+    MEM_Copy(tmpBuf, hn->condSet, SFDSYS_DEF_LEN);
     hn = func_00358368(&prm, 0);
     if (hn == 0) {
         return SFLIB_SetErr(0, 0xFF000202);
     }
 
-    MEM_Copy(hn->fA0C, tmpBuf, SFDSYS_DEF_LEN);
-    MEM_Copy(hn->fB9C, tmpBuf, SFDSYS_DEF_LEN);
+    MEM_Copy(hn->cond, tmpBuf, SFDSYS_DEF_LEN);
+    MEM_Copy(hn->condSet, tmpBuf, SFDSYS_DEF_LEN);
     SFMPV_RestoreCond(hn, condBuf, condSize);
 
     if (isMem != 0) {

@@ -1,60 +1,44 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCamManager.h"
-
-typedef unsigned char unsigned char;
-
-typedef struct Sub {
-    char pad0[0x6C];
-    int unk6C;  /* 0x6C */
-    int unk70;  /* 0x70 */
-} Sub;
-
-typedef struct Obj_00124ec0 {
-    char pad0[0x278];
-    Sub *unk278;                 /* 0x278 */
-    char pad27C[0x2B4 - 0x27C];
-    unsigned char unk2B4;                   /* 0x2B4 */
-    char pad2B5[0x15F4 - 0x2B5];
-    int unk15F4;                 /* 0x15F4 */
-} Obj_00124ec0;
-
-
+#include "godhand/cOmBase.h"
+#include "godhand/pl00.h"
 
 void cCamManager_setPartsCamera(void *cam, int mode);
-void cPartsCamera_SetParts(void *parts, Obj_00124ec0 *obj, int a2, int a3);
+void cPartsCamera_SetParts(void *parts, pl00 *obj, cOmBase *a2, cOmBase *a3);
 
 __attribute__((section(".text.func_00124EC0")))
-void func_00124EC0(Obj_00124ec0 *obj) {
-    unsigned char *base;
+void func_00124EC0(pl00 *self)
+{
+    cCamManager *cam;
     void *parts;
-    int a2v;
-    int a3v;
-    int b;
+    cOmBase *a;
+    cOmBase *b;
+    int n;
     int lim;
     int spill[2];
 
-    base = (unsigned char *)&D_00463050;
-    cCamManager_setPartsCamera(base, 0);
-    parts = base + 0x920;
+    cam = &D_00463050;
+    cCamManager_setPartsCamera(cam, 0);
+    parts = cam->partsCam;
 
-    b = obj->unk2B4;
-    spill[0] = b;
+    n = self->base.partNum;
+    spill[0] = n;
     lim = 0x1B;
-    if (lim < b) {
-        a2v = obj->unk278->unk6C;
+    if (lim < n) {
+        a = self->base.children[0x1B];
     } else {
-        a2v = 0;
+        a = 0;
     }
 
-    b = obj->unk2B4;
-    spill[0] = b;
+    n = self->base.partNum;
+    spill[0] = n;
     lim = 0x1C;
-    if (lim < b) {
-        a3v = obj->unk278->unk70;
+    if (lim < n) {
+        b = self->base.children[0x1C];
     } else {
-        a3v = 0;
+        b = 0;
     }
 
-    cPartsCamera_SetParts(parts, obj, a2v, a3v);
-    obj->unk15F4 |= 2;
+    cPartsCamera_SetParts(parts, self, a, b);
+    self->unk15F4 |= 2;
 }

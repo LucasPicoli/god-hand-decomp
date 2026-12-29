@@ -2,12 +2,13 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/cCamManager.h"
+#include "godhand/gameWork.h"
 
 extern void *Getplayer(void);
 extern int cCamManager_isCk_CamClass(void *mgr, int cls);
 extern void func_001325A0(void *self, cVec *pos);
-extern char D_00747A2C[];
 
 typedef struct VtEnt {
     short delta;
@@ -22,38 +23,29 @@ typedef struct VtEnt1 {
     void (*pfn)(void *self);
 } VtEnt1;
 
-/* A listed child: next link first, method table at 0x5C. */
-typedef struct ListNode {
-    struct ListNode *next;              /* 0x00 */
-    char unk04[0x58];
-    VtEnt *vt;                          /* 0x5C */
-} ListNode;
+/* A body's method table; cCollisionScroll.h leaves it untyped. */
+#define BODY_VT(n)  ((const VtEnt *)(n)->vt)
+#define BODY_VT1(n) ((const VtEnt1 *)(n)->vt)
 
-typedef struct ListOwner {
-    char unk000[0x190];
-    ListNode *first;                    /* 0x190 */
-} ListOwner;
-
-#define SYSFLAG_FOLLOW_CAM   0x8000000  /* D_00747A2C word 2 */
+#define SYSFLAG_FOLLOW_CAM   0x8000000  /* GameSys.flags */
 #define CAMCLASS_FOLLOW      0x10
 
-/* Run method 3 of every listed child; when the follow flag is set, point the owner at the camera focus (or the player) and run method 2 of every child. */
+/* Run method 3 of every body; when the follow flag is set, point self at the camera focus (or the
+ * player) and run method 2 of every body. */
 __attribute__((section(".text.ListOwner_updateFollowFocus")))
-void ListOwner_updateFollowFocus(ListOwner *self)
+void ListOwner_updateFollowFocus(cCollisionScroll *self)
 {
     cVec pos __attribute__((aligned(16)));
-    ListNode *n;
+    cCollisionScrollSolid *n;
     void *pl;
     cVec *src;
-    char *g;
 
-    n = self->first;
+    n = self->firstBody;
     while (n != 0) {
-        ((VtEnt1 *)n->vt)[3].pfn((char *)n + n->vt[3].delta);
+        BODY_VT1(n)[3].pfn((char *)n + BODY_VT(n)[3].delta);
         n = n->next;
     }
-    g = D_00747A2C;
-    if ((*(unsigned int *)(g + 8) & SYSFLAG_FOLLOW_CAM) != 0) {
+    if ((D_00747A2C.flags & SYSFLAG_FOLLOW_CAM) != 0) {
         pl = Getplayer();
         pos.x = 0.0f;
         pos.y = 0.0f;
@@ -68,9 +60,9 @@ void ListOwner_updateFollowFocus(ListOwner *self)
             cVec_copy3(&pos, src);
         }
         func_001325A0(self, &pos);
-        n = self->first;
+        n = self->firstBody;
         while (n != 0) {
-            n->vt[2].pfn((char *)n + n->vt[2].delta, 0, 0);
+            BODY_VT(n)[2].pfn((char *)n + BODY_VT(n)[2].delta, 0, 0);
             n = n->next;
         }
     }

@@ -5,7 +5,6 @@
  * public AIXP source has turned up, so the shape of func_0032E770's C is ours. */
 #include "godhand/criAix.h"
 #include "godhand/globals.h"
-#include "godhand/mwPlyOpen.h"     /* the lock and error trampolines */
 
 
 /* Pass the stream its two sizes: the second is unk118, the first is the byte rate times the
@@ -25,10 +24,10 @@ void aixp_set_reload_time_sub(AixpHn *hn)
 }
 
 /* The player's server step; a null handle is reported. In PREP it pauses the tracks. Until unk1AC
- * is set and while unk1E0 is below 2, it starts the stream when unk1B2 asks and func_00328098 is
+ * is set and while source is below 2, it starts the stream when unk1B2 asks and func_00328098 is
  * not 2, then, in demultiplexer state 2, sets up by func_0032F570's value: 0 loads phrase unk1C0
  * (PLAYEND and return when out of range), 1 reads to the end and links the first track's handle
- * (ERROR without one). With unk1E0 2 or more, state 0 resets the track joints and starts the
+ * (ERROR without one). With source 2 or more, state 0 resets the track joints and starts the
  * demultiplexer, state 2 starts the tracks. Once unk1AC is set, value 0 goes to PLAYING when the
  * tracks play and value 1 at once. In PLAYING it goes to PLAYEND, for value 0, when the
  * demultiplexer state is 3 and aixp_is_track_playend returns 1; for value 1, when func_00328098
@@ -52,7 +51,7 @@ void func_0032E770(AixpHn *hn)
     if (hn->stat == AIXP_STAT_PREP) {
         aixp_pause_track(hn, 1);
         if (hn->unk1AC == 0) {
-            if (hn->unk1E0 < 2) {
+            if (hn->source < 2) {
                 int st = func_00328098(hn->stm);
 
                 Obj33F8_Tramp_0033B658_FC70();
@@ -119,7 +118,7 @@ void func_0032E770(AixpHn *hn)
              
                 if (aixp_is_track_playing(hn) == 1) {
                     Obj33F8_Tramp_0033B658_FC70();
-                    if (hn->unk1A8 == 0)
+                    if (hn->pause == 0)
                         aixp_pause_track(hn, 0);
                     aixp_set_reload_time_sub(hn);
                     hn->stat = AIXP_STAT_PLAYING;

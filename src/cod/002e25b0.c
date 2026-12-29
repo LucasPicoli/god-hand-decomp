@@ -18,9 +18,9 @@ int func_002E25B0(Esp02Node *self)
 {
     estHeader *est;
 
-    self->unk2C4 = self->anim.data->ground.groundMode;
-    self->unk2C8 = self->anim.data->ground.wallMode;
-    self->unk2D4 = self->anim.data->ground.disabled;
+    self->unk2C4 = self->anim.data->u.ground.groundMode;
+    self->unk2C8 = self->anim.data->u.ground.wallMode;
+    self->unk2D4 = self->anim.data->u.ground.disabled;
     if (self->unk2C4 >= 3) {
         return 0;
     }
@@ -32,13 +32,13 @@ int func_002E25B0(Esp02Node *self)
     }
     cVec_set4(&self->unk2B0, self->anim.data->ofsX, self->anim.data->ofsY, 0.0f, 1.0f);
     VU0_VSCALE_XYZ_MEM(&self->unk2B0, 0, 0.1f);
-    self->unk2C0 = self->anim.data->ground.gndKind;
-    self->unk2C1 = self->anim.data->ground.gndNo;
-    self->unk2C2 = self->anim.data->ground.wallKind;
-    self->unk2C3 = self->anim.data->ground.wallNo;
-    self->unk2D5 = self->anim.data->ground.fadeInit;
-    self->unk2D6 = self->anim.data->ground.c5;
-    self->unk2D7 = self->anim.data->ground.c6;
+    self->unk2C0 = self->anim.data->u.ground.gndKind;
+    self->unk2C1 = self->anim.data->u.ground.gndNo;
+    self->unk2C2 = self->anim.data->u.ground.wallKind;
+    self->unk2C3 = self->anim.data->u.ground.wallNo;
+    self->unk2D5 = self->anim.data->u.ground.fadeInit;
+    self->unk2D6 = self->anim.data->u.ground.c5;
+    self->unk2D7 = self->anim.data->u.ground.c6;
     if (self->unk2C0 != -1) {
         est = func_00306030(D_007419A0, self->unk2C0, self->unk2C1 + 1);
         if (est == 0) {

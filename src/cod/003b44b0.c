@@ -5,14 +5,9 @@
 
 /* ee-2.9-991111 */
 
-typedef struct { int sema; void *dst; int size; int fd; int unit; } Pkt;
-
 extern int SignalSema_3B3EF8(void);
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
-
-extern Pkt D_0077FFC0;
 
 __attribute__((section(".text.sceClose")))
 int sceClose(int fd)
@@ -25,7 +20,7 @@ int sceClose(int fd)
     int flag;
     int res;
 
-    Pkt *q = &D_0077FFC0;
+    sceFsClosePkt *q = &D_0077FFC0.close;
 
     p = get_iob(fd);
     _sceFsWaitS(1);
@@ -39,7 +34,7 @@ int sceClose(int fd)
     sp.initCount = 0;
     sp.option = (unsigned int)D_00460138;
     sid = CreateSema(&sp);
-    D_0077FFC0.sema = sid;
+    D_0077FFC0.close.sema = sid;
     q->dst = &result;
     q->size = 4;
     r = sceFsSifCallRpc(D_007816C0, 1, 0, q, 0x14, D_00780C00, 4, 0, 0, 0);

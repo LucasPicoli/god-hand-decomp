@@ -7,7 +7,7 @@ extern "C" {
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cModel.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 
@@ -31,22 +31,10 @@ typedef struct cOmBreakCollSetup {
 
 extern const cOmPartGroup D_00420FA8[];
 extern const cCollBoxFaces D_00420E30;
-extern char D_005CAE50[];
 
 #define BREAKCOLL_HP 200
 
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
-
-static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    if (cOmBase_inRange(idx, lo, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
 
 /* Setup: a take box on the body (group 2, 1 hit point), 200 hits, a
  * collision box of the base size plus 0.1, layers 0 and 1 shown and 0x40 and
@@ -84,7 +72,7 @@ int func_00171DE8(cOmBreakCollSetup *self)
             cVec_set4(&ofs, 0.0f, baseSize.y * 0.5f, 0.0f, 1.0f);
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
             faces = D_00420E30;
-            self->coll = func_0012EAD8(D_005CAE50, self, self->base.mtx, &ofs, &rot, &size,
+            self->coll = func_0012EAD8(&D_005CAE50, self, self->base.mtx, &ofs, &rot, &size,
                                        &faces.face[0], &faces.face[1], &faces.face[2],
                                        &faces.face[3], &faces.face[4], &faces.face[5]);
         }
@@ -99,8 +87,8 @@ int func_00171DE8(cOmBreakCollSetup *self)
         int frame[3];
 
         for (i = D_00420FA8[g].first; i < D_00420FA8[g].first + D_00420FA8[g].num && i < getPartNum(&self->base); i++) {
-            ((cParts *)childAtRange(&self->base, frame, i, 0))->partFlags |= CPARTS_NO_LOCAL;
-            ((cParts *)childAtRange(&self->base, frame, i, 0))->partFlags |= CPARTS_NO_PARENT;
+            cOmBase_childAtRangeFrame(&self->base, frame, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+            cOmBase_childAtRangeFrame(&self->base, frame, i, 0)->partFlags |= CPARTS_NO_PARENT;
         }
     }
 

@@ -9,8 +9,6 @@
 #define GROUND_STEP     1.5f    /* the floor walk's step along the way */
 #define GROUND_RISE     1.0f    /* how far above a floor hit the line starts */
 
-/* No header declares it; cCollisionScroll.h says it is the one cCollisionScroll. */
-extern cCollisionScroll D_005CAE50;
 
 /* Length of v. Writing __builtin_sqrtf(capVu0LengthSq(...)) inline gives 248 for 247
  * instructions. */

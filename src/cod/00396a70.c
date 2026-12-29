@@ -2,8 +2,7 @@
 
 #include "godhand/libgraph.h"
 #include "godhand/sync.h"
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
+#include "godhand/eetypes.h"
 
 extern int sceGszbufaddr(short psm, short w, short h);
 

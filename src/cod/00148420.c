@@ -6,13 +6,12 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/vu0.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 extern void func_00154A90(cModelNode *node, void *buf, int c);
 extern void func_00155358(cModelNode *node, void *buf, int c);
 extern void func_00148F50(cModelNode *node, cMeshData **data, void *box);
 extern void func_001490B0(cModelNode *node, cMeshData **data, void *box);
-extern char D_005CAE50[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -23,18 +22,18 @@ void SeqTrack_copyPartTables(SeqTrackTbl *trk, unsigned short part)
 {
     int i;
     for (i = 0; i < SEQNODE_NUM; i++) {
-        SeqNodeCopy *n = &D_0076CF20[i];
+        SeqNode *n = &D_0076CF20[i];
         if (n->flags == 0) continue;
         if ((n->kind & SEQNODE_KIND_LIVE) == 0) continue;
-        if (n->owner != trk->id) continue;
+        if (n->unk14 != trk->id) continue;
         switch (part) {
         case SEQTRACK_PART_A:
-            n->cfgA = trk->tblA[n->index / 2];
-            n->cfgB = trk->tblB[n->index / 2];
+            n->unk26 = trk->tblA[n->unk1A / 2];
+            n->unk28 = trk->tblB[n->unk1A / 2];
             n->sub |= SEQNODE_SUB_A;
             break;
         case SEQTRACK_PART_B:
-            n->cfgC = trk->tblC[n->index % 2];
+            n->unk2C = trk->tblC[n->unk1A % 2];
             n->sub |= SEQNODE_SUB_B;
             break;
         }
@@ -183,7 +182,7 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     ombox_vec(&zero, 0.0f, 0.0f, 0.0f, 1.0f);
     faces = D_00422630;
     mtx = owner->base.mtx;
-    func_0012EAD8(D_005CAE50, box, mtx, &half, &zero, &center,
+    func_0012EAD8(&D_005CAE50, box, mtx, &half, &zero, &center,
                   &faces.face[0], &faces.face[1], &faces.face[2], &faces.face[3], &faces.face[4], &faces.face[5]);
     box->base.flags2 |= 0x188;
     box->base.scrFlags |= 0x10;

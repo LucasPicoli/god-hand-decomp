@@ -168,8 +168,8 @@ __attribute__((section(".text.cSeData_RegisterBank")))
 void cSeData_RegisterBank(cSeData *d)
 {
     cSeBuf *p = d->buf;                 /* 0x10 */
-    /* (struct SndBankExt *): f18 is an offset in the file, rebased by cSeData_CheckImage */
-    func_00374B70(d->bankId, d->f14, d->sysMem, d->f1C, (struct SndBankExt *)p->f18);
+    /* (SndBankExt *): f18 is an offset in the file, rebased by cSeData_CheckImage */
+    func_00374B70(d->bankId, d->f14, d->sysMem, d->f1C, (SndBankExt *)p->f18);
     SdeSsqHedOpen(d->bankId, d->f14, d->sysMem, d->f1C);
     cSeData_AddLoadBits(d, 0x40);
 }

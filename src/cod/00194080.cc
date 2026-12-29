@@ -15,14 +15,6 @@ extern "C" {
 
 extern void espSys_effDataRegist(void *self, int id, void *data);
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm1f's setup: a give box and a take box on part 2, 120 hit points, a solid
  * sphere on part 2, layer 0x42 hidden, parts 3..8 detached, set type 0,
  * effect data 0x177 registered and an effect started, state bytes cleared.
@@ -106,8 +98,8 @@ int func_00194080(cOm1f *self)
         int i;
 
         for (i = 3; i < 9 && self->base.partNum != i; i++) {
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
         }
     }
 

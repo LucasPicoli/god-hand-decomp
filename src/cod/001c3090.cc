@@ -26,18 +26,6 @@ typedef struct cOmShatter {
     char unk610[0x620 - 0x610];
 } cOmShatter;                           /* 0x620 */
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    /* The const int & helper; a by-value copy of it: 45 words off. */
-    if (cOmBase_inRange(idx, lo, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec one;
@@ -59,7 +47,7 @@ static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, 
 __attribute__((section(".text.func_001C3090")))
 void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
 {
-    /* childAtRange's dead count store at sp+0 (sw at 0x1C30C8 and six more);
+    /* cOmBase_childAtRangeFrame's dead count store at sp+0 (sw at 0x1C30C8 and six more);
      * frame[1]: 164 words off. */
     int frame[3];
     cVec p __attribute__((aligned(16)));
@@ -67,10 +55,10 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
 
     if (no >= self->base.partNum)
         return;
-    if (childAtRange(&self->base, frame, no, 0) == 0)
+    if (cOmBase_childAtRangeFrame(&self->base, frame, no, 0) == 0)
         return;
-    childAtRange(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_LOCAL;
-    childAtRange(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_PARENT;
+    cOmBase_childAtRangeFrame(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_LOCAL;
+    cOmBase_childAtRangeFrame(&self->base, frame, no, 0)->partFlags |= CPARTS_NO_PARENT;
     CVEC_COPY(p, vel);
     CVEC_COPY(v, spin);
     switch (self->base.actorId) {
@@ -82,7 +70,7 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
     case 0x403:
     case 0x404:
     case 0x405:
-        if (childAtRange(&self->base, frame, no, 0) != 0) {
+        if (cOmBase_childAtRangeFrame(&self->base, frame, no, 0) != 0) {
             /* Block scope lets these share the frame as retail does; at
              * function scope: 19 words off. */
             cVec lock __attribute__((aligned(16)));
@@ -93,7 +81,7 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
 
             CVEC_COPY(lock, CVCALL_FN(&self->base, VT_LOCKON_POS, cVec *(*)(void *))(
                                 CVCALL_THIS(&self->base, VT_LOCKON_POS)));
-            part = childAtRange(&self->base, frame, no, 0);
+            part = cOmBase_childAtRangeFrame(&self->base, frame, no, 0);
             vec4_set_point(&at.x, part->mtx[12], part->mtx[13], part->mtx[14]);
             d = at.y - lock.y - 2.0f;
             if (d < 0.0f)
@@ -118,9 +106,10 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
     v.x += fRand1_1() * 0.1f;
     v.y += fRand1_1() * 0.1f;
     v.z += fRand1_1() * 0.1f;
-    if (childAtRange(&self->base, frame, no, 0) == 0)
+    if (cOmBase_childAtRangeFrame(&self->base, frame, no, 0) == 0)
         return;
-    piece_launch(&self->piece[no], childAtRange(&self->base, frame, no, 0)->mtx, &p, &v, -0.02f);
+    piece_launch(&self->piece[no], cOmBase_childAtRangeFrame(&self->base, frame, no, 0)->mtx,
+                 &p, &v, -0.02f);
 }
 
 }

@@ -1,9 +1,7 @@
 /* sn-2.95.3-136 */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
-typedef unsigned char u_char;
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
 typedef int qword __attribute__((mode(TI)));
 
 /* The sceGsStoreImage packet of 003958d8.c with BITBLTBUF and TRXREG held as whole register

@@ -11,7 +11,6 @@ extern void cOmBase_dropTestB(void *self);
 extern void func_002E2E00(void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void func_002D5768(void *entry, int src, int id, void *owner);
-extern int CreateSema(void *param);
 extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
 extern void func_00194558(void *self);

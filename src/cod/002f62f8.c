@@ -64,7 +64,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
     cVec zero;
     int i;
     float wA, wB;
-    FxTrailParam *prm;
+    espSpawn *prm;
     FxPartTrailParam *pp;
     cOmBase *owner;
 
@@ -82,7 +82,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
             }
         }
     }
-    self->segNum = self->param->segNum;
+    self->segNum = self->param->u.trail.segNum;
     if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
         self->segNum = FXTRAIL_SEG_DEF;
     }
@@ -129,7 +129,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
     VU0_SQC2_VF0_MEM(&zero, 0);
     CopyVec3ToField30_147C40(m, &zero);
     prm = self->param;
-    self->life = prm->life + 1;
+    self->life = prm->u.trail.life + 1;
     if (FXPT_PART(self) != 0 && FXPT_OWNER(self) == 0) {
         return 0;
     }

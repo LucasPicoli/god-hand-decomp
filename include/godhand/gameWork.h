@@ -37,13 +37,19 @@ typedef struct EffDataHdr {
     int unk1C;                  /* 0x1C offset of the second effect table */
 } EffDataHdr;
 
-/* Room and pad fields use the names main gives them in cDoor.h and cE3.h. */
+/* The game work block. */
 typedef struct GameWork {
     char pad000[0x08];
     int padBtn;                 /* 0x08 face-button bits, 0x10-0x80 */
-    char pad00C[0xDF - 0x0C];
+    char pad00C[0x90 - 0x0C];
+    unsigned char unk090;       /* 0x90 the E3 menu runs only while it is nonzero (cE3_menu) */
+    char pad091[0x98 - 0x91];
+    unsigned int edge;          /* 0x98 buttons that went down this frame */
+    char pad09C[0xDF - 0x9C];
     unsigned char unk0DF;       /* 0xDF func_00153158 reads it (0x153210) */
-    char pad0E0[0x1A0 - 0xE0];
+    char pad0E0[0x178 - 0xE0];
+    long unk178;                /* 0x178 pad bits StepObj_stepTimer tests with D_003C3D48 */
+    char pad180[0x1A0 - 0x180];
     long trg;                   /* 0x1A0 pad trigger bits */
     long unk1A8;                /* 0x1A8 */
     long rep;                   /* 0x1B0 pad repeat bits */
@@ -91,9 +97,8 @@ typedef struct GameWork {
     char pad5B2[0x5B4 - 0x5B2];
     unsigned short nextRoom;    /* 0x5B4 room the next jump goes to (cCoreSave saveStageA) */
     unsigned short unk5B6;      /* 0x5B6 (cCoreSave saveStageB) */
-    char pad5B8;
-    unsigned char kindA;        /* 0x5B9 jump point kind, current (lbu at 0x2A6AF4); the names of
-                                 * these three are cDoorWorld's (cDoor.h) */
+    unsigned char nextArg;      /* 0x5B8 */
+    unsigned char kindA;        /* 0x5B9 jump point kind, current (lbu at 0x2A6AF4) */
     unsigned char kindB;        /* 0x5BA */
     unsigned char kindC;        /* 0x5BB previous kind */
     char pad5BC[0x5C0 - 0x5BC];
@@ -154,8 +159,7 @@ static __inline__ int GameWork_isPal(void)
     return D_007474A0.mode == GAMEWORK_MODE_PAL;
 }
 
-/* The block from GameWork 0x58C on, which code also reaches as its own symbol D_00747A2C.
- * cSaveLoad.h (cSaveLoadGlobals) and cE3.h (cE3Sys) describe parts of the same block. */
+/* The block from GameWork 0x58C on, which code also reaches as its own symbol D_00747A2C. */
 typedef struct GameSys {
     int unk00;                  /* 0x00 bit 3 skips hit checks; bit 0x08000000 stops pad vibration;
                                  * bit 31 is GAMEWORK_58C_BIT31 */
@@ -172,6 +176,10 @@ typedef struct GameSys {
 } GameSys;
 
 extern GameSys D_00747A2C;
+
+/* The GameWork that sys, a GameSys pointer, lies in: some code forms D_007474A0 and D_00747A24
+ * from D_00747A2C's address. */
+#define GAMESYS_WORK(sys) ((GameWork *)((char *)(sys) - (int)&((GameWork *)0)->unk58C))
 
 /* Nonzero when flags has any bit of mask. The byte result is retail's: it turns the masked word
  * into 0 or 1 (sltu 0x140E94, 0x141534). The name is ours. */

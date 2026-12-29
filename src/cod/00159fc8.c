@@ -6,34 +6,26 @@
 #include "godhand/cOmBase.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/CustomIDPanel.h"
 #include "godhand/DogRace.h"
 
-extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
 extern void KeyStop(void);
 extern float capVu0Cos(float rad);
 extern void *SearchData(void *pack, void *name, int c);
 extern int cModel_setupModel(void *self, void *a, void *b, int c, int d);
 extern int D_00747A2C;
 
-/* An ID owner: a flag word at 0 and two counters at 0x918 and 0x91C. */
-typedef struct IdOwnerB {
-    unsigned int flags;                 /* 0x000 bit 0: the displays are cleared */
-    char unk004[0x914];
-    int count918;                       /* 0x918 */
-    int count91C;                       /* 0x91C */
-} IdOwnerB;
-
 #define IDOWNER_CLEARED  0x01
 
-/* Hide displays 0, 1, 0xB and 0xC, clear the two counters and set the cleared flag. */
+/* Hide displays 0, 1, 0xB and 0xC, clear the first step record and set the cleared flag. */
 __attribute__((section(".text.CustomIDOwner_hideAll")))
-void CustomIDOwner_hideAll(IdOwnerB *self) {
+void CustomIDOwner_hideAll(IdUi *self) {
     SetCustomIDDispOneOrAll_1F29C0(self, 0, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 1, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 0xB, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 0xC, 0);
-    self->count918 = 0;
-    self->count91C = 0;
+    self->anim[0].state = 0;
+    self->anim[0].timer = 0;
     self->flags |= IDOWNER_CLEARED;
 }
 

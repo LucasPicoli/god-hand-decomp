@@ -10,6 +10,8 @@
 #ifndef GODHAND_SNDSEPARAM_H
 #define GODHAND_SNDSEPARAM_H
 
+#include "godhand/sndBank.h"          /* SndSeBankEnt */
+
 #define SNDSE_FLAG_DUMMY     0x8000     /* flags: "DUMMY DATA", nothing else printed */
 #define SNDSE_FLAG_PRIO_F    0x10       /* flags: PRIO_MODE F, else B */
 #define SNDSE_FLAG_TAKE_SAME 0x20       /* flags: may stop a sound of its own priority (0x37CFC0);
@@ -19,18 +21,6 @@
 #define SNDSE_TBL_FIX        (-1)       /* tblIdx: "FIX" */
 #define SNDSE_NO_BANK_ENT    0xFFFF     /* bankEnt: no bank entry */
 #define SNDSE_VOL_MAX        0x7F
-
-typedef struct SndSeBankEnt {
-    char unk00[0xC];
-    unsigned char steScale;             /* 0x0C scales steVol, 0..0x7F */
-    unsigned char srdScale;             /* 0x0D scales srdVol, 0..0x7F */
-    char unk0E[0x20 - 0xE];
-} SndSeBankEnt;                         /* 0x20 */
-
-typedef struct SndSeBank {
-    int unk00;
-    SndSeBankEnt *ent;                  /* 0x04 */
-} SndSeBank;
 
 typedef struct SndSeParam {
     short bank;                         /* 0x00 index into the bank table */

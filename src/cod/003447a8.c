@@ -7,11 +7,10 @@ typedef struct SfdHdrInf {
     int stat;           /* 0x00 */
     int size;           /* 0x04 */
     char unk8[0x28];
-    int ftype;          /* 0x30 */
+    int stm;            /* 0x30 the stream it belongs to */
     char unk34[0x5C];
 } SfdHdrInf;         /* 0x90 */
 
-extern int GetField0OrZero_346828(MwsfdHn *m);
 extern void mwsffrm_SetFrmApi(MwsfdHn *m, int stat);
 extern void *mwPlyGetSfdHn(MwsfdHn *m);
 extern int SFD_GetIdFrm(void *buf, int *size, int *hdrsize);
@@ -47,7 +46,7 @@ int func_003447A8(MwsfdHn *m, int *size, SfdHdrInf *inf)
     mwsffrm_SaveFrmDetail(m, hdrsize);
     func_00344948(m, hdrsize, inf);
     inf->size = *size;
-    m->fileType = inf->ftype;
+    m->stmNo = inf->stm;
     mwsffrm_CheckAinf(m, inf);
     return 1;
 }

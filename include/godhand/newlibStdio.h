@@ -144,8 +144,11 @@ struct __suio {
     int uio_resid;
 };
 
-void __sinit(int a0);                                                /* as defined in 0014ea28.c */
-int func_003A6290(struct _reent *ptr);                               /* _cleanup_r */
+void __sinit(struct _reent *ptr);
+#ifndef __cplusplus                      /* std is a namespace there */
+void std(FILE *fp, int flags, int file, struct _reent *data);        /* a stream's first setup */
+#endif
+void func_003A6290(struct _reent *ptr);                              /* _cleanup_r */
 
 /* Run __sinit on the stream's reent block the first time it is used. */
 #define CHECK_INIT(fp) \
@@ -159,7 +162,7 @@ int func_003A6290(struct _reent *ptr);                               /* _cleanup
   while (0)
 
 int fflush(FILE *fp);
-int func_003A6A88(int a0, int a1, int a2, int a3);                   /* lflush, as defined in 00150078.c */
+int func_003A6A88(FILE *fp);                                         /* lflush */
 int _fwalk(struct _reent *ptr, int (*function)(FILE *));
 void __smakebuf(FILE *fp);
 int __srefill(FILE *fp);

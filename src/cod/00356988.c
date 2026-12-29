@@ -5,7 +5,7 @@
 __attribute__((section(".text.SFMPVP_Flush")))
 void SFMPVP_Flush(SftimHn *hn, int arg)
 {
-    SfdVidBlock *vid = &hn->work->vid;
+    SfdVidBlock *vid = &hn->mpv.work->vid;
 
     if (vid->ctl.flushed != 1) {
         viBufFlush(&vid->vi);
@@ -21,7 +21,7 @@ void SFMPVP_Flush(SftimHn *hn, int arg)
 __attribute__((section(".text.SFMPVP_SearchPsc")))
 void SFMPVP_SearchPsc(SftimHn *hn, Sint8 *buf, int len)
 {
-    SfdVibufCtl *ctl = &hn->work->vid.ctl;
+    SfdVibufCtl *ctl = &hn->mpv.work->vid.ctl;
     unsigned char join[6];
     Sint8 *p;
     int i;

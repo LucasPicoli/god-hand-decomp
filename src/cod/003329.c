@@ -2,8 +2,7 @@
    recovered from recvx-decomp (CC0) and re-matched under ee-gcc 2.96.
    Matches only with -freorder-blocks disabled (see compile_config.json). */
 
-typedef signed char  Sint8;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 
 extern unsigned int strlen(const char *);   /* EE-vectorized libc strlen @ 0x003A58DC */
 

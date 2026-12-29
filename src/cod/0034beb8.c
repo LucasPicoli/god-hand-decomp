@@ -4,16 +4,12 @@ extern void sfbuf_InitBufData(void *d, int type, int flag);
 
 /* cygnus-2.96 candidate: sfbuf_InitAringBuf */
 
-typedef struct SjBuf {
-    unsigned char d[116];
-} SjBuf;
-
-
+#include "godhand/Sfd.h"
 
 __attribute__((section(".text.sfbuf_InitAringBuf")))
-void sfbuf_InitAringBuf(SjBuf *buf, int *a, int *b, int no)
+void sfbuf_InitAringBuf(SfdTrack *trk, int *a, int *b, int no)
 {
-    char *d = (char *)&buf[no];
+    char *d = (char *)&trk[no];
     int *p = (int *)(d + 0x10);
     int *pa = a + no;
     int *pb = b + no;

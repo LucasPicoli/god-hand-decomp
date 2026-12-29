@@ -1,9 +1,6 @@
 /* cygnus-2.96: sfmpv_ChkBufSiz, check the configured frame size against
  * the work buffer, then split the buffer into per-frame pointers. */
-#include "godhand/criStm.h"
 #include "godhand/sftim.h"
-
-extern void sfmpv_InitFrmObj(StmSlot *s, int *ids, int n);
 
 static inline unsigned int frmBufSize(int mode, int w, int h)
 {
@@ -18,9 +15,9 @@ static inline unsigned int frmBufSize(int mode, int w, int h)
 __attribute__((section(".text.sfmpv_ChkBufSiz")))
 int sfmpv_ChkBufSiz(SftimHn *hn, SfdMvInf *mv)
 {
-    SfdWork *w = hn->work;
+    SfdWork *w = hn->mpv.work;
     SfdFrmCfg *cfg = &w->cfg;
-    int mode = hn->mode;
+    int mode = hn->prm.fmt;
     int n = cfg->nbuf;
     unsigned int size;
     int mbw;
@@ -39,13 +36,12 @@ int sfmpv_ChkBufSiz(SftimHn *hn, SfdMvInf *mv)
     buf = cfg->buf;
     if (buf != 0) {
         for (i = 0; i < n; i++)
-            w->frmBuf[i] = buf + i * size;
+            w->frmBuf.p[i] = buf + i * size;
     } else {
         for (i = 0; i < n; i++)
             ; /* retail keeps this empty loop: dropping it changes the code */
     }
     w->nfrm = n;
-    /* StmSlot is the stream view of the same 0xF0-byte SfdFrm; its id at 0x08 is SfdFrm.buf */
-    sfmpv_InitFrmObj((StmSlot *)w->frm, (int *)w->frmBuf, n);
+    sfmpv_InitFrmObj(w->frm, w->frmBuf.p, n);
     return 0;
 }

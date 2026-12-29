@@ -4,7 +4,6 @@
 #include "godhand/criAix.h"
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
-#include "godhand/mwPlyOpen.h"
 
 
 extern inline int aix_be32(const unsigned char *p)

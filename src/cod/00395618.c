@@ -3,9 +3,8 @@
 /* ee-2.9-991111 */
 
 #include <godhand/sync.h>
+#include "godhand/eetypes.h"
 
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
 typedef int u_long128 __attribute__((mode(TI)));
 
 typedef struct {

@@ -16,7 +16,7 @@ int sfmpv_FirstPicAtr(SftimHn *hn, MpvHandle *mpv, MpvPicAtr *pic, SjChunk *ck)
     SfdWork *w;
     int sz;
 
-    w = hn->work;
+    w = hn->mpv.work;
     if (mv->bitRate != 0)
         return 0;
     if (MPV_GetBitRate(mpv, &rate) != 0)

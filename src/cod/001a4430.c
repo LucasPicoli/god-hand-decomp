@@ -7,6 +7,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/Slot1.h"
 #include "godhand/heapArena.h"
 #include "godhand/sceVu0.h"
 
@@ -72,23 +73,14 @@ int cOm4f_construct(Om4fObj *self)
 
 #define SLOT2_MARK_NUM      5
 #define SLOT2_SEL_SHIFT     11          /* selector sits in bits 11..13 of the blink word */
-#define BLINK_ARMED         0x8000
-#define BLINK_ON            0x4000
 
 typedef struct { int w[SLOT2_MARK_NUM]; } MarkTbl;
-
-/* The mark layer ids and the blink word of the Slot2 object. */
-typedef struct Slot2Marks {
-    char unk000[0x400];
-    int layer[0x2B];                    /* 0x400 mark layer ids, indexed through the mark table */
-    unsigned short blink;               /* 0x4AC */
-} Slot2Marks;
 
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 
 /* Select a mark: store the selector (index below 5) in the blink word, arm the blink when armFlag is set, then show only the selected mark layer (showAll) or hide all five. */
 __attribute__((section(".text.Slot2_selectMark")))
-void Slot2_selectMark(Slot2Marks *self, unsigned int sel, int showAll, int armFlag)
+void Slot2_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag)
 {
     MarkTbl tbl;
     int i;
@@ -96,12 +88,12 @@ void Slot2_selectMark(Slot2Marks *self, unsigned int sel, int showAll, int armFl
     sel = sel & 0xFFFF;
     tbl = D_0042B8D0;
     if (sel < SLOT2_MARK_NUM) {
-        self->blink = sel << SLOT2_SEL_SHIFT;
+        self->selFlag = sel << SLOT2_SEL_SHIFT;
         if (armFlag) {
-            self->blink |= BLINK_ARMED;
+            self->selFlag |= SLOT1_MARK_ARMED;
         }
         if (showAll) {
-            self->blink |= BLINK_ON;
+            self->selFlag |= SLOT1_MARK_ON;
             i = 0;
             p = tbl.w;
             for (; i < SLOT2_MARK_NUM; i++) {

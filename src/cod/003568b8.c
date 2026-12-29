@@ -11,7 +11,7 @@ int SFMPVP_Put(SftimHn *hn, char *src, int len)
     if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return len;
     }
-    return sfmpvp_PutVibuf(&hn->work->vid.vi, src, len);
+    return sfmpvp_PutVibuf(&hn->mpv.work->vid.vi, src, len);
 }
 
 __attribute__((section(".text.SFMPVP_Unput")))
@@ -20,5 +20,5 @@ int SFMPVP_Unput(SftimHn *hn, int n)
     if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return n;
     }
-    return viBufUnput(&hn->work->vid.vi, n);
+    return viBufUnput(&hn->mpv.work->vid.vi, n);
 }

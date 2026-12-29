@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/StdString.h"
 
 extern void InitObjectFull_3806D8(void *);
 
@@ -8,26 +9,15 @@ extern void InitObjectFull_3806D8(void *);
 
 
 
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
-    char *dat;
-} String;
-
 typedef struct Pair {
     char *dat;
     int x;
 } Pair;
 
 typedef struct Vec {
-    String *start;
-    String *finish;
-    String *eos;
+    StdString *start;
+    StdString *finish;
+    StdString *eos;
 } Vec;
 
 typedef struct PVec {
@@ -37,8 +27,8 @@ typedef struct PVec {
 } PVec;
 
 typedef struct Sub {
-    String m0;
-    String m4;
+    StdString m0;
+    StdString m4;
     Vec v8;
     PVec v14;
 } Sub;
@@ -59,15 +49,15 @@ void func_0037DC88(char *self, int in_chrg)
         Vec *sv = &p->v8;
         Pair *q;
         Pair *qe;
-        String *r;
-        String *re;
+        StdString *r;
+        StdString *re;
 
         /* destroy(v14.begin(), v14.end()) */
         q = p->v14.start;
         qe = pv->finish;
         while (q < qe) {
             char *odat = q->dat;
-            Rep *orep = (Rep *)(odat - 16);
+            StdStringRep *orep = (StdStringRep *)(odat - 16);
             if (--orep->ref == 0) {
                 size_t dn = orep->res + 16;
                 if (dn > 128) {
@@ -111,7 +101,7 @@ void func_0037DC88(char *self, int in_chrg)
         r = p->v8.start;
         while (r < re) {
             char *odat = r->dat;
-            Rep *orep = (Rep *)(odat - 16);
+            StdStringRep *orep = (StdStringRep *)(odat - 16);
             if (--orep->ref == 0) {
                 size_t dn = orep->res + 16;
                 if (dn > 128) {
@@ -131,8 +121,8 @@ void func_0037DC88(char *self, int in_chrg)
 
         /* v8.deallocate() */
         {
-            String *en = sv->eos;
-            String *st = sv->start;
+            StdString *en = sv->eos;
+            StdString *st = sv->start;
             int cap = en - st;
             if (cap != 0) {
                 size_t db = cap * 4;
@@ -153,7 +143,7 @@ void func_0037DC88(char *self, int in_chrg)
         /* ~m4 */
         {
             char *odat = p->m4.dat;
-            Rep *orep = (Rep *)(odat - 16);
+            StdStringRep *orep = (StdStringRep *)(odat - 16);
             if (--orep->ref == 0) {
                 size_t dn = orep->res + 16;
                 if (dn > 128) {
@@ -173,7 +163,7 @@ void func_0037DC88(char *self, int in_chrg)
         /* ~m0 */
         {
             char *odat = p->m0.dat;
-            Rep *orep = (Rep *)(odat - 16);
+            StdStringRep *orep = (StdStringRep *)(odat - 16);
             if (--orep->ref == 0) {
                 size_t dn = orep->res + 16;
                 if (dn > 128) {
@@ -196,7 +186,7 @@ void func_0037DC88(char *self, int in_chrg)
     /* ~m44 */
     {
         char *odat = *(char **)(self + 0x44);
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -216,7 +206,7 @@ void func_0037DC88(char *self, int in_chrg)
     /* ~m40 */
     {
         char *odat = *(char **)(self + 0x40);
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -236,7 +226,7 @@ void func_0037DC88(char *self, int in_chrg)
     /* ~m3C */
     {
         char *odat = *(char **)(self + 0x3C);
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -255,16 +245,16 @@ void func_0037DC88(char *self, int in_chrg)
 
     /* ~m14[10], in reverse */
     {
-        String *b = (String *)(self + 0x14);
-        String *e = (String *)(self + 0x3C);
+        StdString *b = (StdString *)(self + 0x14);
+        StdString *e = (StdString *)(self + 0x3C);
         if (b != 0) {
             if (b != e) {
                 do {
                     char *odat;
-                    Rep *orep;
+                    StdStringRep *orep;
                     e = e - 1;
                     odat = e->dat;
-                    orep = (Rep *)(odat - 16);
+                    orep = (StdStringRep *)(odat - 16);
                     if (--orep->ref == 0) {
                         size_t dn = orep->res + 16;
                         if (dn > 128) {

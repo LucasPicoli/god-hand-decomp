@@ -137,7 +137,7 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
             }
         }
     }
-    self->segNum = self->param->segNum;
+    self->segNum = self->param->u.trail.segNum;
     if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
         self->segNum = FXTRAIL_SEG_DEF;
     }
@@ -208,7 +208,7 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
     MtxCopy(mp, CallThenReturnPlusB0_002B6420_2B61B0(self));
     VU0_SQC2_VF0_MEM(&zero, 0);
     CopyVec3ToField30_147C40(mp, zp);
-    self->life = self->param->life + 1;
+    self->life = self->param->u.trail.life + 1;
     if (FXPT_PART(self) != 0 && FXPT_OWNER(self) == 0) {
         return 0;
     }

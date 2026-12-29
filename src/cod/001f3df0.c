@@ -12,28 +12,15 @@ extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angl
 #define PAUSE_MENU_OPEN    2            /* bit of D_0074748C */
 #define JUMP_FADE          0x80000000
 
-/* The arena pick copied out to the scenario's result block. */
-typedef struct ArenaPick {
-    short stage;                        /* +0x00 */
-    unsigned short room;                /* +0x02 the room the arena is in */
-    char unk04[0x28 - 0x4];
-} ArenaPick;
-
 typedef struct ArenaResult {
     char unk00[0x10];
     short rankA;                        /* 0x10 */
     short rankB;                        /* 0x12 */
     char unk14[4];
-    ArenaPick pick;                     /* 0x18 */
+    ColiseumRing pick;                  /* 0x18 the ring picked */
 } ArenaResult;
 
 extern ArenaResult D_00568240;
-
-/* Fields ColiseumEmSelect.h does not carry yet (R1_residue/ColiseumEmSelect_fields.h). */
-#define EMSEL_STEP(s)   (*(int *)((char *)(s) + 0x08))            /* 0 until the jump is started */
-#define EMSEL_PICK(s)   (*(ArenaPick *)((char *)(s) + 0x37A8))    /* the arena picked */
-#define EMSEL_RANKA(s)  (*(short *)((char *)(s) + 0x37D0))
-#define EMSEL_RANKB(s)  (*(short *)((char *)(s) + 0x37D4))
 
 /* Once the menu is open: hand the pick to the scenario, close the arena select and
  * jump to the picked room at its own arrival point. */
@@ -43,18 +30,18 @@ void ColiseumEmSelect_startRoomJump(ColiseumEmSelect *self)
     cVec pos;
     int rank;
 
-    if (EMSEL_STEP(self) != 0)
+    if (self->step != 0)
         return;
     if (!((D_0074748C >> PAUSE_MENU_OPEN) & 1))
         return;
-    rank = EMSEL_RANKA(self);
+    rank = self->cursor;
     D_00568240.rankA = rank;
-    rank = EMSEL_RANKB(self);
+    rank = self->top;
     D_00568240.rankB = rank;
     ColiseumEmSelect_close(self);
     cScenario__endSoftEvent(D_003C2F84);
-    D_00568240.pick = EMSEL_PICK(self);
-    switch (EMSEL_PICK(self).room) {
+    D_00568240.pick = self->ring;
+    switch (self->ring.room) {
     case 0x4F:  /* a table entry of its own in retail, the same arm as any other room */
     default:
         pos.x = 3.6f;
@@ -92,5 +79,5 @@ void ColiseumEmSelect_startRoomJump(ColiseumEmSelect *self)
         cScenario_beginRoomJump_2C4548(D_003C2F84, 0x4E, -3.1415927f, &pos, 0, JUMP_FADE, 1);
         break;
     }
-    EMSEL_STEP(self)++;
+    self->step++;
 }

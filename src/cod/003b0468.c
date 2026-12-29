@@ -3,7 +3,6 @@
 #include "godhand/eeKernel.h"
 
 extern int iWakeupThread(int id);
-extern char D_0077DF98[];
 
 #include "godhand/sync.h"
 
@@ -75,8 +74,6 @@ void _sceIDC(unsigned int start, unsigned int end)
 
 #include "godhand/eesyscall.h"
 
-typedef struct { unsigned char cmd; unsigned char arg; } Ent;
-typedef struct { int f0; int idx; Ent ent[512]; } Ring;
 
 
 
@@ -88,7 +85,7 @@ __attribute__((section(".text.iWakeupThread_3B0A40")))
 int iWakeupThread_3B0A40(int id)
 {
     int me;
-    Ring *q;
+    ThreadReqRing *q;
     int i;
 
     EE_SYSCALL_R(-0x2F, me);
@@ -98,9 +95,9 @@ int iWakeupThread_3B0A40(int id)
     if ((unsigned int)me >= 0x100 || D_003FAE48 == 0) {
         return -1;
     }
-    q = (Ring *)D_0077DF98;
-    i = q->idx & 0x1FF;
-    q->idx = i + 1;
+    q = &D_0077DF98;
+    i = q->wr & 0x1FF;
+    q->wr = i + 1;
     q->ent[i].cmd = 0;
     q->ent[i].arg = me;
     iSignalSema(D_0077DF90);

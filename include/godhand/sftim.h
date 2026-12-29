@@ -1,7 +1,7 @@
 /* include/godhand/sftim.h - Sofdec timing and picture-decode work areas.
  *
- * SftimHn is the Sofdec handle seen from the timing (0xD30) and picture
- * decode (0x1FC0) code. Offsets are exact; unnamed fields stay as unkNNN
+ * SftimHn is the Sofdec handle (SFD_Create's); the MWSFD player keeps it at
+ * MwsfdHn.sfd (mwsfd.h). Offsets are exact; unnamed fields stay as unkNNN
  * padding. Field names are ours, taken from the functions that use them.
  */
 #ifndef GODHAND_SFTIM_H
@@ -11,6 +11,7 @@
 #include "godhand/Sfd.h"
 #include "godhand/MpvPicAtr.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/sftrnHn.h"
 
 struct MpvHandle;
 
@@ -21,10 +22,29 @@ typedef struct SfdErr {
     int f0C;                    /* 0x0C */
     int nEmptyB;                /* 0x10 empty B pictures (sfmpv_IsEmptyBpic, 0x3535BC) */
     int nEmptyP;                /* 0x14 empty P pictures (0x353604) */
-    char unk18[0x2C - 0x18];
+    char unk18[0x28 - 0x18];
+    int f28;                    /* 0x28 */
     int err;                    /* 0x2C */
 } SfdErr;
 typedef char SfdErr_size_check[(sizeof(SfdErr) == 0x30) ? 1 : -1];
+
+/* What SFD_Create takes; the handle starts with a copy. */
+typedef struct SfdCrePrm {
+    int unk00;
+    void *buf;                  /* 0x04 the buffers' memory */
+    int prepSize;               /* 0x08 bytes to buffer before the start, if positive (0x34F8E4) */
+    int f0C;                    /* 0x0C */
+    int f10;                    /* 0x10 */
+    int unk14[5];               /* 0x14 */
+    int f28;                    /* 0x28 */
+    int nfrm;                   /* 0x2C frame buffers */
+    int width;                  /* 0x30 */
+    int height;                 /* 0x34 */
+    int fmt;                    /* 0x38 buffer format, as mwsfcre_ConvBufFmtFromMwsfd gives it */
+    void *work;                 /* 0x3C */
+    int workSize;               /* 0x40 */
+} SfdCrePrm;
+typedef char SfdCrePrm_size_check[(sizeof(SfdCrePrm) == 0x44) ? 1 : -1];
 
 typedef struct SfdPrf {
     char unk00[0x20];
@@ -62,20 +82,33 @@ struct SftimHn;
 
 /* The timing work area of the Sofdec handle, at +0xD30. */
 typedef struct SftimWork {
-    char unk000[0x18];
+    char unk000[0x10];
+    void *usrTimeFn;            /* 0x10 set by SFD_SetUsrTimeFn */
+    int unk14;
     /* 0x18 the user's skip test, set by SFD_SetUsrIsSkipFn (hn+0xD48, 0x35AEB0); sfmpv_IsLate
      * returns its answer when it is set (0x353688) */
     int (*usrIsSkipFn)(struct SftimHn *hn, int picType, int time, int unit);
     SftimTc tc;                 /* 0x1C current timecode */
     SftimRec rec[6];            /* 0x3C start, 0x68 longest, 0x94, 0xC0 last, 0xEC, 0x118 */
-    char unk144[0x158 - 0x144];
+    char unk144[0x150 - 0x144];
+    long clockBase;             /* 0x150 the stream clock's offset, -1 until set */
     long audioPts;              /* 0x158 audio start PTS in 90 kHz ticks, < 0 until set */
     int f160;                   /* 0x160 */
     int f164;                   /* 0x164 */
-    char unk168[0x284 - 0x168];
+    char unk168[0x27C - 0x168];
+    int frmTime;                /* 0x27C time of the frame SFMPV_GetRead took last */
+    int frmUnit;                /* 0x280 its unit */
     int f284;                   /* 0x284 latest frame time */
     int f288;                   /* 0x288 its unit */
-    char unk28C[0x4B0 - 0x28C];
+    char unk28C[0x2AC - 0x28C];
+    int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
+    char unk2B0[0x2D4 - 0x2B0];
+    void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
+    char unk2D8[0x2E4 - 0x2D8];
+    int extClockArg1;           /* 0x2E4 */
+    int extClockArg2;           /* 0x2E8 */
+    int unk2EC;
+    SftrnHn tst;                /* 0x2F0 */
     SftimFld fld[1];            /* 0x4B0, indexed by channel */
     char unk4B4[0x4B8 - 0x4B4]; /* audioPts makes the record 8-aligned */
 } SftimWork;
@@ -89,7 +122,8 @@ typedef struct SfdMvInf {
     int f0C;                    /* 0x0C */
     int bitRate;                /* 0x10 */
     int rate;                   /* 0x14 */
-    char unk18[0x20 - 0x18];
+    int f18;                    /* 0x18 sfmps_SetMpsHd reports 50 times it as the rate (0x34FBE4) */
+    int f1C;                    /* 0x1C */
     int vbv;                    /* 0x20 */
 } SfdMvInf;
 typedef char SfdMvInf_size_check[(sizeof(SfdMvInf) == 0x24) ? 1 : -1];
@@ -105,9 +139,22 @@ typedef struct SfdHdInf {
 } SfdHdInf;
 typedef char SfdHdInf_size_check[(sizeof(SfdHdInf) == 0x894) ? 1 : -1];
 
-/* Stream joints by channel id 0xBC..0xFF. */
+/* The MPS work: the video streams found, and stream joints by channel id 0xBC..0xFF. */
 typedef struct SfdSjTbl {
-    char unk000[0x40];
+    void *mps;                  /* 0x000 the MPS handle (SFMPS_Destroy) */
+    int f04;                    /* 0x004 */
+    int f08;                    /* 0x008 */
+    int unk0C;
+    long clock;                 /* 0x010 */
+    long now;                   /* 0x018 the largest long until known */
+    int unk20;
+    int curVch;                 /* 0x024 video stream of the last piece (sfmps_CopyVideo) */
+    int unk28;
+    int firstVch;               /* 0x02C the first one met, -1 before */
+    int f30;                    /* 0x030 */
+    int playVch;                /* 0x034 the one decoded, -1 until chosen */
+    int unk38;
+    int f3C;                    /* 0x03C what sfmps_ShortSupply ends the channels with */
     void *sj[0x44];             /* 0x040 */
     int unk150;                 /* 0x150 */
     int unk154;                 /* 0x154 */
@@ -117,9 +164,10 @@ typedef struct SfdSjTbl {
 #define SFD_CH_NONE 8
 
 typedef struct SfdChIds {
-    char unk00[8];
+    int prep;                   /* 0x00 */
+    int term;                   /* 0x04 */
     SfdSjTbl *sjTbl;            /* 0x08 */
-    int unk0C;
+    void *trif;                 /* 0x0C */
     int sj;                     /* 0x10 the input channel, read at 0x34E3D0 */
     int video;                  /* 0x14 sfmps_CopyVideo writes to it (0x34EE64) */
     int audio;                  /* 0x18 sfmps_CopyAudio writes to it (0x34EC94) */
@@ -139,48 +187,6 @@ typedef struct SfseeRec {
     SfseeSub sub;               /* 0x04 */
 } SfseeRec;
 typedef char SfseeRec_size_check[(sizeof(SfseeRec) == 0x10) ? 1 : -1];
-
-typedef struct SftimHn {
-    char unk000[0x08];
-    int prepSize;               /* 0x08 bytes to buffer before the start, if positive (0x34F8E4) */
-    char unk00C[0x2C - 0x0C];
-    int unk2C;                  /* 0x2C func_00350528 needs num >= unk2C + 4 (0x35054C) */
-    char unk30[0x38 - 0x30];
-    int mode;                   /* 0x38 */
-    char unk03C[0x44 - 0x3C];
-    int dirty;                  /* 0x44 set by sfbuf_RingAddSub (0x34C4C4) */
-    int stat;                   /* 0x48 SFLIB_SetErr negates it when positive (0x34DDB8-0x34DDC4) */
-    char unk04C[0x78 - 0x4C];
-    SfdHdInf hdr;              /* 0x78 */
-    SfdMvInf mv;                /* 0x90C */
-    char unk930[0x950 - 0x930];
-    struct SfdErr errInf;       /* 0x950 */
-    char unk980[0x9A8 - 0x980];
-    long rtotSj;                /* 0x9A8 bytes read from the stream joint */
-    char unk9B0[0x9F8 - 0x9B0];
-    SfdErrSlot errSlot;         /* 0x9F8 */
-    int cond[0xC9];             /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
-    SftimWork tim;              /* 0xD30 */
-    char unk11E8[0x12E0 - 0x11E8];
-    SfdUsrCb usrCb;             /* 0x12E0 */
-    char unk12EC[0x1310 - 0x12EC];
-    SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
-    char unk16B0[0x1F74 - 0x16B0];
-    SfdChIds ch;                /* 0x1F74 */
-    char unk1F94[0x1FC0 - 0x1F94];
-    struct SfdWork *work;       /* 0x1FC0 */
-    char unk1FC4[4];
-    int vidCh;                  /* 0x1FC8 track of the video stream */
-    char unk1FCC[0x36B0 - 0x1FCC];
-    SfseeRec see;               /* 0x36B0 */
-    struct SfdPrf prf[4];       /* 0x36C0 decode time by picture type */
-} SftimHn;
-typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
-typedef char SftimHn_tim_check[((int)&((SftimHn *)0)->tim == 0xD30) ? 1 : -1];
-typedef char SftimHn_usrCb_check[((int)&((SftimHn *)0)->usrCb == 0x12E0) ? 1 : -1];
-typedef char SftimHn_ch_check[((int)&((SftimHn *)0)->ch == 0x1F74) ? 1 : -1];
-typedef char SftimHn_work_check[((int)&((SftimHn *)0)->work == 0x1FC0) ? 1 : -1];
-typedef char SftimHn_size_check[(sizeof(SftimHn) == 0x3740) ? 1 : -1];
 
 /* User data buffer: pointer and length. */
 typedef struct SfdUsrBuf {
@@ -203,9 +209,12 @@ typedef struct SfdUsrRec {
 } SfdUsrRec;
 typedef char SfdUsrRec_size_check[(sizeof(SfdUsrRec) == 0x9C) ? 1 : -1];
 
+#define SFD_FRM_NUM 16          /* pictures in the frame pool */
+
 typedef struct SfdFrm {
     union {
         int state;              /* 0 free, 1 busy, 2/4 decoded */
+        int w[2];
         long word;
     } h;                        /* 0x00 */
     unsigned char *buf;         /* 0x08 */
@@ -218,10 +227,10 @@ typedef struct SfdFrm {
     int ptsTime;                /* 0x4C */
     int dispTime;               /* 0x50 */
     SfdUsrBuf *usr;             /* 0x54 */
-    int f58;                    /* 0x58 */
+    int id;                     /* 0x58 given when the picture is handed out, -1 before */
     MpvPicAtr pic;              /* 0x5C */
     char unkDC[0xE0 - 0xDC];
-    long long decTime;          /* 0xE0 */
+    long decTime;               /* 0xE0 */
     int count;                  /* 0xE8 */
 } SfdFrm;
 
@@ -249,16 +258,26 @@ typedef struct SfdFrmCfg {
     int unk04;
     int maxW;                   /* 0x08 largest picture the buffers fit */
     int maxH;                   /* 0x0C */
-    int unk10;
+    void *unk10;                /* 0x10 always 0 (SFD_SetMpvParaTbl) */
     int bufW;                   /* 0x14 */
     int bufH;                   /* 0x18 */
     int nbuf;                   /* 0x1C */
-    char *buf;                  /* 0x20 frame buffer area, or 0 */
+    void *buf;                  /* 0x20 frame buffer area, or 0 */
 } SfdFrmCfg;
+
+/* The MPEG decoder's two work buffers, aligned to 0x40 (0x356478, 0x35647C). */
+typedef struct SfdMpegBuf {
+    int p[2];
+} SfdMpegBuf;
+
+/* Each frame's buffer. */
+typedef struct SfdFrmBufs {
+    char *p[SFD_FRM_NUM];
+} SfdFrmBufs;
 
 /* The video input ring buffer (viBuf*), SfdVidBlock.vi. */
 typedef struct ViBuf {
-    /* 0x00 */ unsigned int base;
+    /* 0x00 */ unsigned char *base;
     /* 0x04 */ unsigned int tagp;
     /* 0x08 */ int nblk;
     /* 0x0C */ int rd;
@@ -317,21 +336,20 @@ typedef char SfdVidBlock_size_check[(sizeof(SfdVidBlock) == 0xD0) ? 1 : -1];
 typedef struct SfdWork {
     struct MpvHandle *dec;      /* 0x000 */
     SfdFrmCfg cfg;              /* 0x004 */
-    int bufLo;                  /* 0x028 first MPEG work buffer, aligned to 0x40 (0x356478) */
-    int bufHi;                  /* 0x02C its end, aligned (0x35647C) */
-    char *frmBuf[16];           /* 0x030 each frame's buffer */
-    int unk70;                  /* 0x070 */
+    SfdMpegBuf mpegBuf;         /* 0x028 */
+    SfdFrmBufs frmBuf;          /* 0x030 */
+    SfdFrm *drawn;              /* 0x070 the picture handed out (sfmpv_AddReadSub) */
     unsigned int f74;           /* 0x074 which pictures sfmpv_IsDefect lets through */
     unsigned int f78;           /* 0x078 picture types to time */
     int f7C;                    /* 0x07C */
-    char unk080[0x84 - 0x80];
+    int f80;                    /* 0x080 */
     int f84;                    /* 0x084 */
     int f88;                    /* 0x088 */
     MpvPicAtr pic;              /* 0x08C */
     int f10C;                   /* 0x10C */
     int f110;                   /* 0x110 set when f10C changed */
     int f114;                   /* 0x114 */
-    char unk118[0x138 - 0x118];
+    char cmplPts[0x138 - 0x118];    /* 0x118 set up by sfmpv_InitComplementPts */
     int curIdx;                 /* 0x138 */
     int refIdx;                 /* 0x13C */
     SfdPlane plane[2];          /* 0x140 */
@@ -343,7 +361,7 @@ typedef struct SfdWork {
     int xOfs;                   /* 0x174 */
     int nfrm;                   /* 0x178 */
     int unk17C;
-    SfdFrm frm[16];             /* 0x180 frame pool */
+    SfdFrm frm[SFD_FRM_NUM];    /* 0x180 frame pool */
     SfdUsrRec usrRec;           /* 0x1080 */
     char unk111C[0x1120 - 0x111C];
     long time;                  /* 0x1120 */
@@ -358,10 +376,223 @@ typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1200) ? 1 : -1];
 typedef char SfdWork_vid_check[((int)&((SfdWork *)0)->vid == 0x1128) ? 1 : -1];
 typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
 
+/* The info SFMPV_GetRead gives for a picture. */
+typedef struct SfdFrmInf {
+    char unk00[0x14];
+    int time;                   /* 0x14 */
+    int unit;                   /* 0x18 */
+    char unk1C[0x80 - 0x1C];
+} SfdFrmInf;
+
+/* What the handle keeps for one picture handed out: whether it is out, and its info. */
+typedef struct SfdVfrm {
+    int used;                   /* 0x00 */
+    int unk04;
+    SfdFrmInf inf;              /* 0x08 */
+} SfdVfrm;
+typedef char SfdVfrm_size_check[(sizeof(SfdVfrm) == 0x88) ? 1 : -1];
+
+/* The parameters SFD_SetAdxtPara takes; it rounds the two buffer addresses up to 32. */
+typedef struct SfdAdxtPara {
+    int f00;                    /* 0x00 */
+    int f04;                    /* 0x04 */
+    void *buf08;                /* 0x08 */
+    int f0C;                    /* 0x0C */
+    int f10;                    /* 0x10 */
+    int f14;                    /* 0x14 */
+    void *buf18;                /* 0x18 */
+} SfdAdxtPara;
+typedef char SfdAdxtPara_size_check[(sizeof(SfdAdxtPara) == 0x1C) ? 1 : -1];
+
+/* The callback table the ADXT side installs. */
+typedef struct SfCbTbl {
+    int id;                     /* 0x00 */
+    void *fn04;                 /* 0x04 */
+    void *fn08;                 /* 0x08 */
+    void *fn0C;                 /* 0x0C */
+    void *fn10;                 /* 0x10 */
+    void *fn14;                 /* 0x14 */
+} SfCbTbl;
+
+/* The ADXT side of the handle, its record at 0x35A8. */
+typedef struct SfdAdxt {
+    void *adxt;                 /* 0x00 the ADXT handle */
+    SjObj *sj;                  /* 0x04 its stream joint */
+    SfdAdxtPara para;           /* 0x08 what it was created with */
+    int f24;                    /* 0x24 */
+    int f28;                    /* 0x28 */
+    int f2C;                    /* 0x2C sfadxt_DoPause does nothing on a resume while it is 1 */
+    int f30;                    /* 0x30 */
+    int f34;                    /* 0x34 */
+    int lead;                   /* 0x38 audio samples played ahead of the video */
+    /* 0x3C next step, sfadxt_CopyData once in sync */
+    void (*step)(void *a0, int a1, int a2, int *a3);
+    int f40;                    /* 0x40 sfadxt_GetHd gives no header once it is positive */
+    int svrFreq;                /* 0x44 the rate last given to ADXT_SetSvrFreq, -1 before */
+    int f48;                    /* 0x48 */
+    int f4C;                    /* 0x4C */
+    char unk50[0xB4 - 0x50];
+    SfCbTbl cbTbl;              /* 0xB4 */
+    char unkCC[0x108 - 0xCC];
+} SfdAdxt;
+typedef char SfdAdxt_size_check[(sizeof(SfdAdxt) == 0x108) ? 1 : -1];
+
+/* The records of the video and audio decoding stages. */
+typedef struct SfdMpvStg {
+    int prep;                   /* 0x00 */
+    int term;                   /* 0x04 */
+    SfdWork *work;              /* 0x08 */
+    void *trif;                 /* 0x0C */
+    int ch;                     /* 0x10 track of the video stream */
+    int out;                    /* 0x14 */
+    char unk18[0x20 - 0x18];
+    int seekOfs;                /* 0x20 where the first picture after a seek is, negative until
+                                 * found (sfmpv_FixedForSeek) */
+    char unk24[0x44 - 0x24];
+} SfdMpvStg;
+typedef char SfdMpvStg_size_check[(sizeof(SfdMpvStg) == 0x44) ? 1 : -1];
+
+typedef struct SfdAdxtStg {
+    int prep;                   /* 0x00 */
+    int term;                   /* 0x04 */
+    SfdAdxt *adxt;              /* 0x08 */
+    void *trif;                 /* 0x0C */
+    int ch;                     /* 0x10 track of the audio stream */
+    int out;                    /* 0x14 track the decoded audio goes to */
+    char unk18[0x44 - 0x18];
+} SfdAdxtStg;
+typedef char SfdAdxtStg_size_check[(sizeof(SfdAdxtStg) == 0x44) ? 1 : -1];
+
+/* The record of the user stream stage. */
+typedef struct SfdUsrStg {
+    int prep;                   /* 0x00 */
+    int term;                   /* 0x04 */
+    char *sj;                   /* 0x08 the user stream joints, 16 bytes each (SFD_SetUsrSj) */
+    void *trif;                 /* 0x0C */
+    int ch;                     /* 0x10 track they read, SFD_CH_NONE if none */
+    char unk14[0x44 - 0x14];
+} SfdUsrStg;
+typedef char SfdUsrStg_size_check[(sizeof(SfdUsrStg) == 0x44) ? 1 : -1];
+
+#define SFD_COND_NUM    0x64
+
+#define SFD_STAT_SETUP_A    3   /* SftimHn.stat 3 and 4 accept a track call */
+#define SFD_STAT_SETUP_B    4
+
+/* The Sofdec handle. From 0x1F30 it holds one 0x44-byte record for each of nine stages (0x35C338):
+ * 0x00 prepared flag, 0x04 end flag, 0x08 the stage's own data, 0x0C its interface table, 0x10 the
+ * track it reads, 0x14 the up to three it writes. The members of a record used by name are listed
+ * one by one here. */
+typedef struct SftimHn {
+    SfdCrePrm prm;              /* 0x00 */
+    int dirty;                  /* 0x44 set by sfbuf_RingAddSub (0x34C4C4), SFD_Start, SFD_Pause */
+    int stat;                   /* 0x48 SFLIB_SetErr negates it when positive (0x34DDB8-0x34DDC4) */
+    int phase;                  /* 0x4C sfply_Fin sets 6 */
+    int pauseSw;                /* 0x50 the last pause switch, 0 for none */
+    int unk54;
+    int frmMode;                /* 0x58 2: pictures are handed out by id (SFMPV_GetRead) */
+    int nextFrmId;              /* 0x5C (SFMPVF_IssueFrmId) */
+    int stop;                   /* 0x60 nonzero ends playback (sfply_ChkFin) */
+    char unk064[0x78 - 0x64];
+    SfdHdInf hdr;               /* 0x78 */
+    SfdMvInf mv;                /* 0x90C */
+    char unk930[0x950 - 0x930];
+    struct SfdErr errInf;       /* 0x950 */
+    char unk980[0x990 - 0x980];
+    long mpsRead;               /* 0x990 bytes the MPS decoder took (sfmps_DecodeSomeUnit) */
+    long total1;                /* 0x998 */
+    long flowCnt;               /* 0x9A0 */
+    long rtotSj;                /* 0x9A8 bytes read from the stream joint */
+    long skipped;               /* 0x9B0 bytes sfmpv_GoDdelim passed over that weren't padding */
+    char unk9B8[0x9C8 - 0x9B8];
+    long discarded;             /* 0x9C8 ADX bytes dropped to catch up with the video */
+    char unk9D0[0x9F8 - 0x9D0];
+    SfdErrSlot errSlot;         /* 0x9F8 */
+    int cond[SFD_COND_NUM];     /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
+    int condSet[SFD_COND_NUM];  /* 0xB9C the conditions a reset puts back (sfply_ResetHn) */
+    int unkD2C;
+    SftimWork tim;              /* 0xD30 */
+    char unk11E8[0x12E0 - 0x11E8];
+    SfdUsrCb usrCb;             /* 0x12E0 */
+    char unk12EC[0x1310 - 0x12EC];
+    SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
+    SfdVfrm vfrm[SFD_FRM_NUM];  /* 0x16B0 one per picture of the frame pool */
+    char unk1F30[0x1F44 - 0x1F30];
+    int memCh;                  /* 0x1F44 track the memory reader writes (SFMEM_ExecServer) */
+    char unk1F48[0x1F74 - 0x1F48];
+    SfdChIds ch;                /* 0x1F74 */
+    char unk1F94[0x1FB8 - 0x1F94];
+    SfdMpvStg mpv;              /* 0x1FB8 */
+    SfdAdxtStg aud;             /* 0x1FFC */
+    char unk2040[0x20D8 - 0x2040];
+    int vomCh;                  /* 0x20D8 track the video output reads */
+    char unk20DC[0x2114 - 0x20DC];
+    SfCbTbl *cb;                /* 0x2114 */
+    int unk2118;
+    int aomCh;                  /* 0x211C track the audio output reads */
+    char unk2120[0x2150 - 0x2120];
+    SfdUsrStg usr;              /* 0x2150 */
+    char unk2194[0x23A8 - 0x2194];
+    SfdWork wk;                 /* 0x23A8 what mpv.work points at once SFMPV_Create has run */
+    SfdAdxt adxtRec;            /* 0x35A8 */
+    SfseeRec see;               /* 0x36B0 */
+    struct SfdPrf prf[4];       /* 0x36C0 decode time by picture type */
+    char unk3740[0x37A0 - 0x3740];
+    void (*readCb)(void *obj, char *ptr, int len);  /* 0x37A0 */
+    void *readCbObj;            /* 0x37A4 */
+    int readPos;                /* 0x37A8 */
+    char *lastRead;             /* 0x37AC */
+} SftimHn;
+typedef char SftimHn_dirty_check[((int)&((SftimHn *)0)->dirty == 0x44) ? 1 : -1];
+typedef char SftimHn_hdr_check[((int)&((SftimHn *)0)->hdr == 0x78) ? 1 : -1];
+typedef char SftimHn_mpsRead_check[((int)&((SftimHn *)0)->mpsRead == 0x990) ? 1 : -1];
+typedef char SftimHn_errSlot_check[((int)&((SftimHn *)0)->errSlot == 0x9F8) ? 1 : -1];
+typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
+typedef char SftimHn_tim_check[((int)&((SftimHn *)0)->tim == 0xD30) ? 1 : -1];
+typedef char SftimHn_usrCb_check[((int)&((SftimHn *)0)->usrCb == 0x12E0) ? 1 : -1];
+typedef char SftimHn_vfrm_check[((int)&((SftimHn *)0)->vfrm == 0x16B0) ? 1 : -1];
+typedef char SftimHn_ch_check[((int)&((SftimHn *)0)->ch == 0x1F74) ? 1 : -1];
+typedef char SftimHn_mpv_check[((int)&((SftimHn *)0)->mpv == 0x1FB8) ? 1 : -1];
+typedef char SftimHn_aud_check[((int)&((SftimHn *)0)->aud == 0x1FFC) ? 1 : -1];
+typedef char SftimHn_usr_check[((int)&((SftimHn *)0)->usr == 0x2150) ? 1 : -1];
+typedef char SftimHn_wk_check[((int)&((SftimHn *)0)->wk == 0x23A8) ? 1 : -1];
+typedef char SftimHn_adxtRec_check[((int)&((SftimHn *)0)->adxtRec == 0x35A8) ? 1 : -1];
+typedef char SftimHn_see_check[((int)&((SftimHn *)0)->see == 0x36B0) ? 1 : -1];
+typedef char SftimHn_readCb_check[((int)&((SftimHn *)0)->readCb == 0x37A0) ? 1 : -1];
+/* The size SFD_Init sets as D_003EE2E4 (0x34DB80). */
+typedef char SftimHn_size_check[(sizeof(SftimHn) == 0x37B0) ? 1 : -1];
+
+/* The tables SFD_SetMpvParaTbl and SFD_SetAdxtPara fill for the next handle. */
+extern SfdFrmCfg D_00766BA8;
+extern SfdMpegBuf D_00766BD0;
+extern SfdFrmBufs D_00766BD8;
+extern SfdAdxtPara D_00760D90;
+extern void SFD_SetMpvParaTbl(SfdFrmCfg *cfg, int *buf, void **frmBuf);
+extern void SFD_SetAdxtPara(SfdAdxtPara *para);
+
+extern int SfdTrack_callIfIdle(SftimHn *hn, int trno, int arg1, int arg2);
+
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */
 extern void Thunk_func_0033B658(void *guard);
 extern void Thunk_func_0033B670(void *guard);
 extern SfdFrm *SFMPVF_AllocFrm(SftimHn *hn);
+/* The best picture nobody has taken yet, or 0. */
+extern SfdFrm *SFMPVF_HoldFrm(SftimHn *hn);
+extern SfdFrm *SFMPVF_SearchFrmObj(SftimHn *hn, SfdFrmInf *inf);
+extern SfdFrm *SFMPVF_SearchFrmObjFromId(SftimHn *hn, int id);
+/* The handle's record of frm, or 0 when frm isn't in the pool. */
+extern SfdVfrm *SFMPVF_SearchVfrmData(SftimHn *hn, SfdFrm *frm);
+/* The record inf is in. */
+extern SfdVfrm *func_00355258(SftimHn *hn, SfdFrmInf *inf);
+extern int SFMPVF_IssueFrmId(SftimHn *hn);
+extern void SFMPVF_EndDrawFrm(SfdFrm *frm);
+extern int sfmpvf_IsChkFirst(SfdFrm *best, SfdFrm *cand);
+/* Set up n frames of the pool, each with its buffer. */
+extern void sfmpv_InitFrmObj(SfdFrm *frm, char **buf, int n);
+extern int sfmpv_InitInf(SftimHn *hn, SfdWork *w);
+extern void sfmpv_SetFrmInf(SftimHn *hn, SfdFrm *frm, SfdFrmInf **out);
+extern int SFTIM_IsGetFrmTime(SftimHn *hn, SfdFrmInf *inf);
+extern int SFMPVP_IsSceMpegUsed(SftimHn *hn);
 
 extern int D_00459730[];        /* picture/extension type by 3-bit code */
 extern int D_003EE2F0;          /* delimiter search error count */
@@ -457,7 +688,7 @@ extern int sfmpvp_PutVibuf(ViBuf *b, char *src, int len);
 /* Round the bytes waiting in b up to whole 2 KB blocks, after adding 4 (0x356318). */
 extern void viBufFlush(ViBuf *b);
 /* Set up the picture user data area over buf, num buffers of size bytes; a 0 buf, num or size
- * clears it. 0, or the error code when num is below hn->unk2C + 4. */
+ * clears it. 0, or the error code when num is below hn->prm.nfrm + 4. */
 extern int func_00350528(SftimHn *hn, unsigned char *buf, int num, int size);
 /* Clears the picture user data area. */
 extern void sfmpv_InitPicUsr(SfdUsrRec *usr);

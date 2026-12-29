@@ -4,7 +4,7 @@
 #include "godhand/vecInline.h"
 #include "godhand/cVec.h"
 
-/* *dst = half the vector from the partner part rec->part names to the partner part
+/* *dst = half the vector from the partner part rec->lock names to the partner part
  * self->part names, from the translation row of each part's world matrix; returns dst.
  * dst.w is D_00747B00.w. An out-of-range part index gives a null part, and the
  * position is then read from address 0xB0. */
@@ -19,7 +19,7 @@ cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self)
     cOmBase *p;
 
     CVEC_COPY(half, &D_00747B00);
-    p = cOmBase_childAtIdx(self->partner, frame, self->rec->part);
+    p = cOmBase_childAtIdx(self->partner, frame, self->rec->lock);
     vec4_set_point(&from.x, p->mtx[12], p->mtx[13], p->mtx[14]);
     p = cOmBase_childAtIdx(self->partner, frame, self->part);
     vec4_set_point(&to.x, p->mtx[12], p->mtx[13], p->mtx[14]);

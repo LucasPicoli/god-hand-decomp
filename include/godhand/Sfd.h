@@ -1,6 +1,6 @@
 /* include/godhand/Sfd.h - Sofdec movie player records.
  *
- * A Sofdec handle keeps its track table at 0x1310, one 0x74-byte SfdTrack per
+ * A Sofdec handle (SftimHn, sftim.h) keeps its track table at 0x1310, one 0x74-byte SfdTrack per
  * track number. A track that is set up has a nonzero `ready` word. Names are
  * ours; unnamed fields stay as unkNN padding.
  */
@@ -36,13 +36,15 @@ typedef struct SfdBufCh {
 } SfdBufCh;
 typedef char SfdBufCh_size_check[(sizeof(SfdBufCh) == 0x3C) ? 1 : -1];
 
+/* A track; a buffer that isn't connected has stage 9. */
 typedef struct SfdTrack {
-    int unk00;                          /* 0x00 */
+    int kind;                           /* 0x00 what the buffer is, 2 to 5 (sfbuf_InitBufData) */
     int ready;                          /* 0x04 nonzero once the track is set up */
     char unk08[0x10 - 0x08];
     SfdBufCh buf;                       /* 0x10 */
-    int type;                           /* 0x4C track type, selects the track interface */
-    char unk50[0x74 - 0x50];
+    int type;                           /* 0x4C the stage that writes it, selects the interface */
+    int rdType;                         /* 0x50 the stage that reads it (sftrn_ConnBufTrn) */
+    char unk54[0x74 - 0x54];
 } SfdTrack;
 typedef char SfdTrack_size_check[(sizeof(SfdTrack) == 0x74) ? 1 : -1];
 
@@ -82,11 +84,6 @@ typedef struct SfdErrSlot {
 } SfdErrSlot;
 typedef char SfdErrSlot_size_check[(sizeof(SfdErrSlot) == 0x14) ? 1 : -1];
 extern SfdErrSlot D_003EE25C;           /* the system block's, D_003EE0C0 + 0x19C */
-
-typedef struct SfdHandle {
-    char unk0000[0x1310];
-    SfdTrack track[1];                  /* 0x1310 indexed by track number */
-} SfdHandle;
 
 struct SftimHn;
 

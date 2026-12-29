@@ -1,6 +1,6 @@
 /* include/godhand/SpritePacket.h - a 0xA0-byte DMA packet that draws one
  * screen-space sprite: a PRIM/RGBAQ/UV/XYZ2 A+D block built from a colour
- * word, two corner vectors and an optional texture-info record. The packet is
+ * word, two corner vectors and an optional cScrTexCfg (cScrSpriteDraw.h). The packet is
  * taken from the queue at D_00566E10 and queued with func_0031A650.
  * Offsets are exact; fields nobody has named stay as unkNN padding.
  */
@@ -29,15 +29,6 @@ typedef struct SpritePacket {
     int endVifFlush;                    /* 0x98 */
     int pad9C;                          /* 0x9C */
 } SpritePacket;
-
-/* Texture-info record: bit 0 sets uv and st, bit 5 replaces the TEST word. */
-typedef struct SpriteInfo {
-    unsigned int flags;                 /* 0x00 */
-    float uv[2];                        /* 0x04 */
-    float st[2];                        /* 0x0C */
-    char unk14[0x30 - 0x14];
-    unsigned long testData;             /* 0x30 */
-} SpriteInfo;
 
 typedef char SpritePacket_size_check[(sizeof(SpritePacket) == 0xA0) ? 1 : -1];
 

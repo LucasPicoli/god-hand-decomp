@@ -1,11 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
 extern void NoOp_33E6A8(void);
 extern void NoOp_33E6B0(void);
 extern void SndVol_applyRate(void *o, float f, int a1, int a2);
-extern void ADXSTM_SetEos(void *a0, void *a1);
-extern void adxt_start_sj(void *a0, void *a1);
 extern void MWSFD_SetReqSvrBdrHn(int a0, int a1);
 extern int GetField0OrZero_346828(void *a0);
 extern int MWSFSVM_Error(char *a0);
@@ -20,16 +19,16 @@ void ADXT_SetReloadTime(void *o, float f, int a1, int a2) {
 }
 
 __attribute__((section(".text.adxt_start_stm")))
-void adxt_start_stm(void *o, int a1, int a2, int a3, int a4) {
-    func_00328C80(*(int *)((char *)o + 8), *(short *)((char *)o + 0x3E) << 11, *(short *)((char *)o + 0x3C) << 11);
-    ADXSTM_SetEos((void *)*(int *)((char *)o + 8), D_003D1404);
-    ADXSTM_EntryEosFunc(*(int *)((char *)o + 8), 0, 0);
-    func_003280D8(*(int *)((char *)o + 8), 0);
-    ADXSTM_StopNw(*(int *)((char *)o + 8));
-    ADXSTM_ReleaseFileNw(*(int *)((char *)o + 8));
-    ADXSTM_BindFileNw(*(int *)((char *)o + 8), a1, a2, a3, a4);
-    func_003281C8(*(int *)((char *)o + 8));
-    adxt_start_sj(o, *(void **)((char *)o + 0x10));
+void adxt_start_stm(AdxPly *adxt, char *fname, void *dir, int ofst, int nsct) {
+    func_00328C80(adxt->stm, adxt->minsct << 11, adxt->maxsct << 11);
+    ADXSTM_SetEos(adxt->stm, D_003D1404);
+    ADXSTM_EntryEosFunc(adxt->stm, 0, 0);
+    func_003280D8(adxt->stm, 0);
+    ADXSTM_StopNw(adxt->stm);
+    ADXSTM_ReleaseFileNw(adxt->stm);
+    ADXSTM_BindFileNw(adxt->stm, fname, dir, ofst, nsct);
+    func_003281C8(adxt->stm);
+    adxt_start_sj(adxt, adxt->sjf);
 }
 
 __attribute__((section(".text.mwsfsvr_ExecForceSvrBdr")))

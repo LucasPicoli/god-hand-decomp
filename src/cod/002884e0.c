@@ -1,4 +1,5 @@
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
 #include "godhand/motion.h"
 
 /* func_002884E0 — +0x2F6 phase machine: phase 0 fires func_002A8578 (record
@@ -9,14 +10,14 @@ extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeed(void *a0);
 /* Phase machine on the step byte, 2 case labels. Calls func_002A8578, moveMotion,
  * cModel_calcNullPart, Add_nullspeed. */
-__attribute__((section(".text.func_002884E0"))) void func_002884E0(cEm00 *self)
+__attribute__((section(".text.func_002884E0"))) void func_002884E0(cEma2 *self)
 {
     int res;
-    switch (self->step) {
+    switch (self->base.step) {
         case 0:
-            res = EM_RES(self);
+            res = EM_RES(&self->base);
             func_002A8578(self, EM_RES_REC(res, 0xD8), EM_RES_REC(res, 0xDC), 0xA, 0.0f, 0, 0);
-            self->step = self->step + 1;
+            self->base.step = self->base.step + 1;
         case 1:
             moveMotion(self);
             cModel_calcNullPart(self);

@@ -1,3 +1,6 @@
+#include "godhand/cCollisionScroll.h"
+#include "godhand/cModel.h"
+
 __attribute__((section(".text.FindAndForwardEntry_3059A8")))
 int FindAndForwardEntry_3059A8(void *a0, int a1, void *a2) {
     int sp[4];
@@ -43,22 +46,24 @@ void ClearLinkedTarget_12CC00(char *a0)
 }
 
 __attribute__((section(".text.ClearLinkedNodeList_12ECF0")))
-void ClearLinkedNodeList_12ECF0(char *a0)
+void ClearLinkedNodeList_12ECF0(cCollisionScroll *self)
 {
-	char *p;
-	char *vt;
-	int next;
+	cCollisionScrollSolid *p;
+	cCollisionScrollSolid *next;
+	const cVtEnt *vt;
 
-	if (*(int *)(a0 + 0x190) != 0) {
+	if (self->firstBody != 0) {
 		do {
-			p = *(char **)(a0 + 0x190);
-			next = *(int *)p;
+			p = self->firstBody;
+			next = p->next;
 			if (p != 0) {
-				vt = *(char **)(p + 0x5C);
-				(*(void (**)(char *, int))(vt + 0xC))(p + *(short *)(vt + 8), 3);
+				/* the casts: the table is untyped, and so are its methods; entry 1 is the
+				 * destructor and its delta is in bytes */
+				vt = (const cVtEnt *)p->vt;
+				((void (*)(void *, int))vt[1].pfn)((char *)p + vt[1].delta, 3);
 			}
-			*(int *)(a0 + 0x190) = next;
-			*(int *)(a0 + 0x194) = *(int *)(a0 + 0x194) - 1;
+			self->firstBody = next;
+			self->bodyNum = self->bodyNum - 1;
 		} while (next != 0);
 	}
 }

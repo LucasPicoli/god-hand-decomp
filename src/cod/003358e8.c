@@ -27,8 +27,7 @@ void LSC_Start(void *a0) {
     }
 }
 
-typedef signed char   Sint8;
-typedef signed int    Sint32;
+#include "godhand/criSjIf.h"
 
 Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz);
 

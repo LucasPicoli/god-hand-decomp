@@ -1,11 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
 /* sceGsExecStoreImage - libgraph graphdev.c */
 
-typedef unsigned char u_char;
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
 typedef int qword __attribute__((mode(TI)));
 
 typedef struct {

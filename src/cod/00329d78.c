@@ -1,22 +1,14 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/criAix.h"
 
-extern int Obj33F8_Tramp_0033F130_FCB0(void *a0);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern int Obj33F8_Tramp_0033B670_FC88(void);
 extern void func_00338A48(void *a0, void *a1);
 extern int D_00455920, D_00455950;
 extern void func_00339458(void *a0, void *a1);
 extern int D_00455A80, D_00455AB0;
 extern void func_0033A048(void *a0, void *a1);
 extern int D_00455BD8, D_00455C08;
-extern void func_0033F130(void *a0);
-extern void adxt_Stop(void *a0);
-extern void Forward33B658_33E678(void);
-extern void adxt_start_sj(void *a0, void *a1);
-extern void adxt_SetLnkSw(void *a0, int a1);
-extern void Forward33B670_33E690(void);
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
 
@@ -25,15 +17,16 @@ extern void Forward33B670_33E690(void);
 
 
 __attribute__((section(".text.func_0032DFC0")))
-int func_0032DFC0(int *a0, int a1, int a2)
+void func_0032DFC0(AixpHn *hn, int start, int n)
 {
-    if (a0 == 0) {
-        return Obj33F8_Tramp_0033F130_FCB0(&D_00452C98);
+    if (hn == 0) {
+        Obj33F8_Tramp_0033F130_FCB0(D_00452C98);
+        return;
     }
     Obj33F8_Tramp_0033B658_FC70();
-    a0[0x71] = a1;
-    a0[0x72] = a1 + a2;
-    return Obj33F8_Tramp_0033B670_FC88();
+    hn->loopStart = start;
+    hn->loopEnd = start + n;
+    Obj33F8_Tramp_0033B670_FC88();
 }
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
@@ -106,16 +99,16 @@ void sjuni_Destroy(char *a0)
 
 
 __attribute__((section(".text.adxt_StartSj")))
-void adxt_StartSj(int *a0, void *a1)
+void adxt_StartSj(AdxPly *adxt, SjObj *sj)
 {
-    if (a0 == 0 || a1 == 0) {
-        func_0033F130(&D_00452038);
+    if (adxt == 0 || sj == 0) {
+        func_0033F130(D_00452038);
         return;
     }
-    adxt_Stop(a0);
+    adxt_Stop(adxt);
     Forward33B658_33E678();
-    *((char *)a0 + 2) = 3;
-    adxt_start_sj(a0, a1);
-    adxt_SetLnkSw(a0, 1);
+    adxt->pmode = ADXT_PMODE_SJ;
+    adxt_start_sj(adxt, sj);
+    adxt_SetLnkSw(adxt, 1);
     Forward33B670_33E690();
 }

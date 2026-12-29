@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/sif.h"
 
 extern void __unpack_d(long long *, void *);
 extern void _waitIpuIdle(void);
@@ -47,35 +48,33 @@ void _sceMpegFlushBuf(char *a0, unsigned int a1) {
 }
 
 __attribute__((section(".text._sceRpcGetPacket")))
-int _sceRpcGetPacket(int a0) {
-    int *s1;
+sceSifRpcPkt *_sceRpcGetPacket(sceSifRpcState *s) {
     int count;
     int i;
     int cur;
     int newid;
-    char *e;
+    sceSifRpcPkt *e;
 
-    s1 = (int *)a0;
     DIntr();
-    count = s1[2];
-    e = (char *)s1[1];
+    count = s->pktTableLen;
+    e = s->pktTable;
     for (i = 0; i < count; i++) {
-        if ((*(int *)(e + 0x10) & 1) == 0) {
-            *(int *)(e + 0x10) = (i << 16) | 5;
-            cur = s1[0];
-            s1[0] = cur + 1;
+        if ((e->rec & 1) == 0) {
+            e->rec = (i << 16) | 5;
+            cur = s->pid;
+            s->pid = cur + 1;
             if (cur + 1 == 1) {
-                s1[0] = cur + 2;
+                s->pid = cur + 2;
                 newid = 1;
             } else {
                 newid = cur + 1;
             }
-            *(int **)(e + 0x14) = (int *)e;
-            *(int *)(e + 0x18) = newid;
+            e->paddr = e;
+            e->pid = newid;
             EIntr();
-            return (int)e;
+            return e;
         }
-        e += 0x40;
+        e++;
     }
     EIntr();
     return 0;

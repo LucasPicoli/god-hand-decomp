@@ -37,6 +37,10 @@ extern AdxfCmdHstry D_003EB710[ADXF_HSTRY_NUM];
 extern unsigned short D_003EB810[16];   /* calls of each command */
 
 extern int adxf_ChkPrmPt(int ptid, void *ptinfo);
+/* adxf_GetFnameRangeEx inside the lock pair, without the size. */
+extern int ADXF_GetFnameRangeEx(int ptid, int flid, char *fname, void **dir, int *ofst, int *fnsct);
+/* The file name of a loaded partition's AFS file. */
+extern char *func_003247D0(int ptid);
 extern int adxf_GetFnameRangeEx(int ptid, int flid, char *fname, void **dir, int *ofst, int *fnsct, int *fsize);
 
 #endif

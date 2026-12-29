@@ -367,4 +367,14 @@ static __inline__ void cGameObj_fadeStep(struct cGameObj *self, float dist)
     }
 }
 
+/* Set the hit points to hp, at most hpMax. That it was a helper is our guess; written in place in
+ * func_001846D8, 34 words differ (of 210). */
+static __inline__ void cGameObj_setHpClamped(struct cGameObj *self, int hp)
+{
+    if (hp >= self->hpMax)
+        self->hp = self->hpMax;
+    else
+        self->hp = hp;
+}
+
 #endif /* GODHAND_CGAMEOBJ_H */

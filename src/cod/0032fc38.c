@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criAix.h"
 #include "godhand/criStm.h"
-#include "godhand/mwPlyOpen.h"
 
 extern char D_004530A0[];
 extern char D_004530C8[];

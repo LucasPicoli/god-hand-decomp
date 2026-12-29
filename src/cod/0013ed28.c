@@ -2,7 +2,7 @@
 
 #include "godhand/WaveObj.h"
 #include "godhand/cSnd.h"
-#include "godhand/MarkPanel.h"
+#include "godhand/Slot1.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cEm00.h"
 #include "godhand/Poker.h"
@@ -84,40 +84,40 @@ void cSnd_shutdown(cSnd *self)
 /* Sets up mark `mark` (0 to 2): clears its flag word, sets the start-lit bit
  * if startLit, and shows or hides its scroll layer; showing also sets the on bit. */
 __attribute__((section(".text.MarkPanel_setMark")))
-void MarkPanel_setMark(MarkPanel *self, unsigned short mark, int show, int startLit)
+void MarkPanel_setMark(Slot1 *self, unsigned short mark, int show, int startLit)
 {
     switch (mark) {
     case 0:
         self->markFlag[0] = 0;
         if (startLit)
-            self->markFlag[0] = MARKPANEL_F_START_LIT;
+            self->markFlag[0] = SLOT1_MARK_ARMED;
         if (show) {
-            displayScrollLayer(self->layer[0], 1);
-            self->markFlag[0] = self->markFlag[0] | MARKPANEL_F_ON;
+            displayScrollLayer(self->layer[0x12], 1);
+            self->markFlag[0] = self->markFlag[0] | SLOT1_MARK_ON;
         } else {
-            displayScrollLayer(self->layer[0], 0);
+            displayScrollLayer(self->layer[0x12], 0);
         }
         break;
     case 1:
         self->markFlag[1] = 0;
         if (startLit)
-            self->markFlag[1] = MARKPANEL_F_START_LIT;
+            self->markFlag[1] = SLOT1_MARK_ARMED;
         if (show) {
-            displayScrollLayer(self->layer[1], 1);
-            self->markFlag[1] = self->markFlag[1] | MARKPANEL_F_ON;
+            displayScrollLayer(self->layer[0x13], 1);
+            self->markFlag[1] = self->markFlag[1] | SLOT1_MARK_ON;
         } else {
-            displayScrollLayer(self->layer[1], 0);
+            displayScrollLayer(self->layer[0x13], 0);
         }
         break;
     case 2:
         self->markFlag[2] = 0;
         if (startLit)
-            self->markFlag[2] = MARKPANEL_F_START_LIT;
+            self->markFlag[2] = SLOT1_MARK_ARMED;
         if (show) {
-            displayScrollLayer(self->layer[2], 1);
-            self->markFlag[2] = self->markFlag[2] | MARKPANEL_F_ON;
+            displayScrollLayer(self->layer[0x14], 1);
+            self->markFlag[2] = self->markFlag[2] | SLOT1_MARK_ON;
         } else {
-            displayScrollLayer(self->layer[2], 0);
+            displayScrollLayer(self->layer[0x14], 0);
         }
         break;
     }

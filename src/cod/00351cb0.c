@@ -11,7 +11,7 @@ typedef void (*SfdSeqHdrFn)(void *obj, Sint8 *data, int len);
 __attribute__((section(".text.sfmpv_DecodePicAtr")))
 int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, int *res)
 {
-    SfdWork *w = hn->work;
+    SfdWork *w = hn->mpv.work;
     SfdUsrRec *usr = &w->usrRec;
     MpvPicAtr *pic = &w->pic;
     MpvHandle *mpv = w->dec;
@@ -62,7 +62,7 @@ int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, 
     k = pic->picType;
     if (k == 1) {
         w->xOfs = 0;
-    } else if (hn->mode == 3) {
+    } else if (hn->prm.fmt == 3) {
         SfdFrm *ref = w->ref;
 
         if (ref != 0) {

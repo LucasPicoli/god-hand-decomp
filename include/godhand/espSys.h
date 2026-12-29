@@ -124,10 +124,13 @@ typedef struct espSpawn {
     char unk137[0x13C - 0x137];
     float ofsX;                         /* 0x13C (0x2E6514) */
     float ofsY;                         /* 0x140 (0x2E651C) */
-    char unk144[0x16C - 0x144];
-    /* What follows differs by node class; this is what "esp02" and "esp04" (cObjGround) keep there
-     * (func_002E25B0, 0x2E64D8 to 0x2E6598). Their messages name the GND and WALL effects, C5 and
-     * C6. */
+    float unk144[4];                    /* 0x144 cFxModel_setup reads ofsX to unk144[3] as rates of
+                                         * its texture motion (0x2F472C to 0x2F4770) */
+    char unk154[0x16C - 0x154];
+    /* What follows differs by node class. ground is what "esp02" and "esp04" (cObjGround) keep
+     * there (func_002E25B0, 0x2E64D8 to 0x2E6598); their messages name the GND and WALL effects,
+     * C5 and C6. trail is cFxTrail's, model FxModelNode's (0x2F4410, 0x2F4418). */
+    union {
     struct {
         unsigned int groundMode;        /* 0x16C */
         unsigned int wallMode;          /* 0x170 */
@@ -142,12 +145,25 @@ typedef struct espSpawn {
         unsigned char c6;               /* 0x192 */
         char unk193;
     } ground;
+    struct {
+        char unk16C[0x18C - 0x16C];
+        unsigned char life;             /* 0x18C */
+        unsigned char segNum;           /* 0x18D */
+        signed char fixedLife;          /* 0x18E */
+    } trail;
+    struct {
+        char unk16C[0x18E - 0x16C];
+        signed char motionNo;           /* 0x18E from 1, 0 for none */
+        unsigned char effect;           /* 0x18F FxModelNode.effect */
+    } model;
+    } u;
     char unk194[0x248 - 0x194];
     /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the pair as
      * a value and its speed (0x304BC8, 0x30433C). */
     float radius;                       /* 0x248 of the circle nodes start on (0x304FC0) */
     float speedScale;                   /* 0x24C multiplies speed (0x3050E0) */
-    char unk250[0x28E - 0x250];
+    char unk250[0x28C - 0x250];
+    short t32Kind;                      /* 0x28C resource kind of the T32 table (0x2F1B60) */
     unsigned char unk28E;               /* 0x28E nonzero: the seed comes from func_0031D098 */
     char unk28F[0x293 - 0x28F];
     unsigned char unk293;               /* 0x293 nonzero: a node without a life keeps it
@@ -291,12 +307,6 @@ void EspAnim_setFramesLeft(EspAnim *self, unsigned short len, int mode);
 
 struct cOmBase;
 
-/* The record a link object follows: the partner part it starts from. */
-typedef struct LinkRec {
-    char unk00[0xBE];
-    signed char part;                   /* 0xBE partner child index */
-} LinkRec;
-
 /* A link object: an effect node tied to a partner object. LinkObj_callLockOn
  * (001810a0.c) calls its lock-on hook; LinkObj_halfSpan takes half the vector
  * between two of the partner's parts. */
@@ -304,7 +314,7 @@ typedef struct LinkObj {
     char unk00[0xF0];
     cVtEnt *vt;                         /* 0x0F0 */
     char unkF4[0x110 - 0xF4];
-    LinkRec *rec;                       /* 0x110 */
+    espSpawn *rec;                      /* 0x110 lock is the partner child it starts from */
     struct cOmBase *partner;            /* 0x114 */
     char unk118[4];
     int flags;                          /* 0x11C LINKOBJ_F_* */
@@ -318,7 +328,7 @@ typedef struct LinkObj {
 #define LINKPARTNER_F_HIDE    0x2       /* partner objFlags bit 1 */
 #define LINKVT_HOOK           16        /* vtable entry 16, byte offset 0x80 */
 
-/* *dst = half the vector from the partner part rec->part names to the partner part
+/* *dst = half the vector from the partner part rec->lock names to the partner part
  * self->part names (world positions); returns dst. */
 cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self);
 

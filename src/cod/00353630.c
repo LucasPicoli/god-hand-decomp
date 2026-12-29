@@ -19,7 +19,7 @@ extern int UTY_CmpTime(int timeA, int unitA, int timeB, int unitB);
 __attribute__((section(".text.sfmpv_IsLate")))
 int sfmpv_IsLate(SftimHn *hn, int picType)
 {
-    SfdWork *work = hn->work;
+    SfdWork *work = hn->mpv.work;
     SftimWork *tim = &hn->tim;
     SftimRec *last = &tim->rec[3];
     SftimRec *base = &tim->rec[5];

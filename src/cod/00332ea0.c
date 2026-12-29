@@ -12,27 +12,23 @@ typedef struct CdReadHn {
     int rqsct;                          /* 0x10 */
     int rdsct;                          /* 0x14 */
     void *buf;                          /* 0x18 */
-    void *srd;                          /* 0x1C */
+    IopReq *srd;                        /* 0x1C */
     int top;                            /* 0x20 */
     char pad24[0x44 - 0x24];
-    unsigned char mode[3];              /* 0x44 */
+    unsigned char mode[3];              /* 0x44 a sceCdRMode */
 } CdReadHn;
 
 extern char D_00454458[];
 extern void func_00332808(CdReadHn *hn, char *msg);
-extern void *SRD_Create(void);
-extern int SRD_ReqRdDvd(void *srd, int lsn, int nsct, void *buf, void *mode);
 extern int sceCdSync(int mode);
-extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);
-extern void SRD_WaitComplete(void *srd);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 __attribute__((section(".text.dvCiReqRd")))
 int dvCiReqRd(CdReadHn *hn, int nsct, void *buf)
 {
-    void *srd;
+    IopReq *srd;
     int ret;
 
     if (hn == 0) {
@@ -63,7 +59,9 @@ int dvCiReqRd(CdReadHn *hn, int nsct, void *buf)
     hn->buf = buf;
     hn->rqsct = MIN(nsct, hn->fsize - hn->ofs);
     func_003B0640(buf, (char *)buf + hn->rqsct * 2048 - 1);
-    if (SRD_ReqRdDvd(hn->srd, hn->top + hn->ofs, hn->rqsct, hn->buf, hn->mode) == 0) {
+    /* cast: the mode is copied by bytes above */
+    if (SRD_ReqRdDvd(hn->srd, hn->top + hn->ofs, hn->rqsct, hn->buf,
+                     (sceCdRMode *)hn->mode) == 0) {
         SRD_Destroy(hn->srd);
         return 0;
     }

@@ -2,10 +2,10 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eetypes.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, error.o :: _sceMpegErrorBdec */
 
-typedef unsigned int u_int;
 
 __attribute__((section(".text._sceMpegErrorBdec")))
 void _sceMpegErrorBdec(void *m)

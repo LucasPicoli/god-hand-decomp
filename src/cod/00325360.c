@@ -5,6 +5,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/sftim.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/criAix.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -35,13 +36,11 @@ extern void *getElemInfPtr(int a0, int a1);
 extern int isEnableVidFtr(int a0, void *a1);
 extern int D_003D84B4;
 extern char D_004541C0[];
-extern void ADXT_Stop(void);
 extern void Forward33B658_325C60(void);
 extern void PL2ENC_Destroy(void *);
 extern void PL2ENC_Finish(void *);
 extern void Forward33B670_325C78(void);
 extern void sfsee_UpdateEByteRate(int a0);
-extern void ADXT_Destroy(void *);
 extern int D_00459920[];
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *a0);
 extern void M2VERR_SetCode(int a0, unsigned int a1);
@@ -446,7 +445,7 @@ void PL2LINK_DetachDolbyProLogicII(void *a0) {
     if (s0 == 0) {
         return;
     }
-    ADXT_Stop();
+    ADXT_Stop(a0);
     Forward33B658_325C60();
     PL2ENC_Destroy(s0);
     *(void **)((char *)s1 + 0xE8) = 0;
@@ -564,27 +563,18 @@ int SFH_AnlyFtrFixFlg(int a0, int a1, int *a2) {
 }
 
 __attribute__((section(".text.aixp_destroy_track")))
-void aixp_destroy_track(char *a0)
+void aixp_destroy_track(AixpHn *hn)
 {
-    char *s1;
-    int s2;
-    int *s0;
-    int tmp;
+    int i;
 
-    s1 = a0;
-    s2 = 0;
-    if ((signed char)s1[3] <= 0)
-        return;
-    s0 = (int *)(s1 + 0xC);
-    do {
-        tmp = *s0;
-        if (tmp != 0) {
-            *s0 = 0;
-            ADXT_Destroy((void *)tmp);
+    for (i = 0; i < hn->ntrk; i++) {
+        AdxPly *adxt = hn->adxt[i];
+
+        if (adxt != 0) {
+            hn->adxt[i] = 0;
+            ADXT_Destroy(adxt);
         }
-        s2++;
-        s0++;
-    } while (s2 < (signed char)s1[3]);
+    }
 }
 
 __attribute__((section(".text.SFD_GetFps")))

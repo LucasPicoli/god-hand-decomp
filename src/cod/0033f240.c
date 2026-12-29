@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-typedef signed char Sint8;
-typedef int         Sint32;
+#include "godhand/criSjIf.h"
 
 extern Sint32 strlen(const Sint8 *s);
 extern Sint8 D_007588D0[32];

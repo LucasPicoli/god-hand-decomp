@@ -49,6 +49,26 @@ typedef struct CriFileStat {
     char unk08[0x30 - 0x08];
 } CriFileStat;
 
+struct IopReq;      /* iopReq.h */
+
+/* A file handle of the host device (htCi). */
+typedef struct HtCiHn {
+    char used;                  /* 0x00 */
+    char sized;                 /* 0x01 1 when the size came from the file list */
+    signed char stat;           /* 0x02 0 stopped, 1 done, 2 reading */
+    char unk03[5];
+    long fsize;                 /* 0x08 file size in bytes */
+    int fsct;                   /* 0x10 the same in sectors, rounded up */
+    int unk14;                  /* 0x14 */
+    int fd;                     /* 0x18 host file descriptor */
+    int ofs;                    /* 0x1C next sector to read */
+    void *buf;                  /* 0x20 destination of the read */
+    int rqsct;                  /* 0x24 sectors asked for */
+    int rdsct;                  /* 0x28 sectors read */
+    struct IopReq *req;         /* 0x2C the read request, 0 when none is out */
+} HtCiHn;
+typedef char HtCiHn_size_check[sizeof(HtCiHn) == 0x30 ? 1 : -1];
+
 /* Clear a file handle of the disc (0x48 bytes), the host (0x30) and the memory (0x38) device. */
 extern void Forward3A52F0_332BE0(void *hn);
 extern void Forward3A52F0_334500(void *hn);

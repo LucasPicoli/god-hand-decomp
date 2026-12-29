@@ -2,6 +2,7 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/StdString.h"
 
 extern unsigned int strlen(const char *);
 extern const char D_0045C210[] __attribute__((aligned(8)));
@@ -20,17 +21,11 @@ extern void func_00151FA0(char *w, unsigned int name, char *pa, char *pb, int ty
 
 typedef char achar __attribute__((aligned(8)));
 
-typedef struct Rep {
-    size_t len;
-    size_t res;
-    size_t ref;
-    int selfish;
-} Rep;
-
-typedef struct String {
+/* An entry of the list: a string, and a byte that is copied with it. */
+typedef struct FileEntry {
     char *dat;
     unsigned char flag;
-} String;
+} FileEntry;
 
 
 
@@ -39,19 +34,20 @@ typedef struct String {
 __attribute__((section(".text.func_0037EDA8")))
 void func_0037EDA8(char *self)
 {
-    String tmp;
-    String cur;
-    String *ths;
-    String *dst;
+    FileEntry tmp;
+    FileEntry cur;
+    FileEntry *ths;
+    FileEntry *dst;
     char *st;
     char *sub;
     int rc;
 
     st = self + 0x318;
     {
-        String *src = &((String *)(*(char **)(*(char **)(self + 0x10) + 0x14)))[*(int *)(self + 0xC)];
+        FileEntry *src =
+            &((FileEntry *)(*(char **)(*(char **)(self + 0x10) + 0x14)))[*(int *)(self + 0xC)];
         char *sdat = src->dat;
-        Rep *srep = (Rep *)(sdat - 16);
+        StdStringRep *srep = (StdStringRep *)(sdat - 16);
         sub = self + 0x348;
         if (srep->selfish) {
             sdat = func_003BB058(srep);
@@ -63,24 +59,24 @@ void func_0037EDA8(char *self)
     }
 
     {
-        String *src = (String *)*(char **)(self + 0x10);
+        FileEntry *src = (FileEntry *)*(char **)(self + 0x10);
         char *sdat = src->dat;
-        Rep *srep = (Rep *)(sdat - 16);
+        StdStringRep *srep = (StdStringRep *)(sdat - 16);
         if (srep->selfish) {
             sdat = func_003BB058(srep);
         } else {
             srep->ref = srep->ref + 1;
         }
-        dst = (String *)(self + 0x3C);
+        dst = (FileEntry *)(self + 0x3C);
         cur.dat = sdat;
     }
 
     ths = dst;
     if (&cur != dst) {
         char *odat = *(char **)(self + 0x3C);
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         char *sdat;
-        Rep *srep;
+        StdStringRep *srep;
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -96,7 +92,7 @@ void func_0037EDA8(char *self)
             }
         }
         sdat = cur.dat;
-        srep = (Rep *)(sdat - 16);
+        srep = (StdStringRep *)(sdat - 16);
         if (srep->selfish) {
             sdat = func_003BB058(srep);
         } else {
@@ -107,7 +103,7 @@ void func_0037EDA8(char *self)
 
     {
         char *odat = cur.dat;
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -128,24 +124,25 @@ void func_0037EDA8(char *self)
         const char *cs;
         char *d = tmp.dat;
         size_t n;
-        if (((Rep *)(d - 16))->len == 0) {
+        if (((StdStringRep *)(d - 16))->len == 0) {
             cs = D_0045C208;
         } else {
-            d[((Rep *)(d - 16))->len] = 0;
+            d[((StdStringRep *)(d - 16))->len] = 0;
             cs = tmp.dat;
         }
         n = strlen(cs);
-        func_003BB178((String *)(self + 0x3C), ((Rep *)(*(char **)(self + 0x3C) - 16))->len, 0, cs, n);
+        func_003BB178((StdString *)(self + 0x3C),
+                      ((StdStringRep *)(*(char **)(self + 0x3C) - 16))->len, 0, cs, n);
     }
 
     rc = func_00381B38(self, sub, st);
     if (rc != 0) {
         char *odat;
-        Rep *orep;
+        StdStringRep *orep;
         *(char *)(st + 1) = rc;
         *(char *)(self + 2) = 9;
         odat = tmp.dat;
-        orep = (Rep *)(odat - 16);
+        orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {
@@ -169,10 +166,10 @@ void func_0037EDA8(char *self)
         char *d;
         __builtin_memcpy(D_0077BE80, D_0045C210, 11);
         d = *(char **)(self + 0x3C);
-        if (((Rep *)(d - 16))->len == 0) {
+        if (((StdStringRep *)(d - 16))->len == 0) {
             cs = D_0045C208;
         } else {
-            d[((Rep *)(d - 16))->len] = 0;
+            d[((StdStringRep *)(d - 16))->len] = 0;
             cs = *(char **)(self + 0x3C);
         }
         func_003A53A8(buf, cs);
@@ -182,7 +179,7 @@ void func_0037EDA8(char *self)
 
     {
         char *odat = tmp.dat;
-        Rep *orep = (Rep *)(odat - 16);
+        StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
             if (dn > 128) {

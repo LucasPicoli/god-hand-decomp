@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
-#include "godhand/mwPlyOpen.h"
+#include "godhand/criAix.h"
+#include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/mwsfsvr.h"
 
@@ -15,11 +16,8 @@ extern void mpvlib_InitClip(int a0);
 extern void mpvlib_InitObjTbl(void);
 extern void func_0036C0A8(void);
 extern void MPVM2V_Init(void);
-extern char D_003C7420[];
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 extern void func_003276A8(void);
-extern void func_0032CFC8(char *ent);
+extern void func_0032CFC8(AdxPly *adxt);
 extern void Obj3260_Tramp_00338638_D390(void);
 extern volatile int D_00451AC0;
 
@@ -84,14 +82,11 @@ int M2vDec_init(int a0, int a1)
     return 0;
 }
 
-#define STREAM_ENT_SIZE   0xC8
-#define STREAM_ENT_NUM    16
-
 /* Run one pass of the stream manager's start-up unless one is already running: step its state 1, 2, 3, back to 0, refreshing each active entry. */
 __attribute__((section(".text.adxt_ExecServer")))
 void adxt_ExecServer(void)
 {
-    char *ent;
+    AdxPly *adxt;
     int i;
     int active;
 
@@ -106,11 +101,11 @@ void adxt_ExecServer(void)
     func_003276A8();
     D_003D140C = 2;
     active = 1;
-    ent = D_003C7420;
-    for (i = STREAM_ENT_NUM - 1; i >= 0; i--) {
-        if (*ent == active)
-            func_0032CFC8(ent);
-        ent += STREAM_ENT_SIZE;
+    adxt = D_003C7420;
+    for (i = ADXPLY_NUM - 1; i >= 0; i--) {
+        if (adxt->used == active)
+            func_0032CFC8(adxt);
+        adxt++;
     }
     D_003D140C = 3;
     Obj3260_Tramp_00338638_D390();
@@ -120,35 +115,36 @@ void adxt_ExecServer(void)
     Forward33B670_33E690();
 }
 
-/* Open a player on a file name with two sizes; report and leave on a null handle or name or a bad size. */
+/* Start an AIX player on nsct sectors from ofst of a named file; report and leave on a null handle
+ * or name or a bad range. */
 __attribute__((section(".text.MwPly_openByName")))
-void MwPly_openByName(MwPlyOpen *o, char *file, int a2, int sizeA, int sizeB)
+void MwPly_openByName(AixpHn *hn, char *file, void *dir, int ofst, int nsct)
 {
     (void)D_00451AC0;   /* dead volatile read, retail has the lw */
 
-    if (o == 0 || file == 0) {
+    if (hn == 0 || file == 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_00452A20);
         return;
     }
-    if (sizeA < 0) {
+    if (ofst < 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_00452A48);
         return;
     }
-    if (sizeB <= 0) {
+    if (nsct <= 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_00452A78);
         return;
     }
-    AIXP_Stop(o);
+    AIXP_Stop(hn);
     Obj33F8_Tramp_0033B658_FC70();
-    func_003A57C4(o->name, file);
-    o->nameSaved = o->name;
-    o->unk1D4 = a2;
-    o->unk1D8 = sizeA;
-    o->unk1DC = sizeB;
-    o->sj = o->sjDefault;
-    func_0032F4B0(o->adx, o->sj);
-    o->ownSj = 0;
-    o->unk1B2 = 1;
-    o->stat = 1;
+    func_003A57C4(hn->fnameBuf, file);
+    hn->fname = hn->fnameBuf;
+    hn->dir = dir;
+    hn->fileOfst = ofst;
+    hn->fileNsct = nsct;
+    hn->sj = hn->sjDefault;
+    func_0032F4B0(hn->dmx, hn->sj);
+    hn->source = 0;
+    hn->unk1B2 = 1;
+    hn->stat = AIXP_STAT_PREP;
     Obj33F8_Tramp_0033B670_FC88();
 }

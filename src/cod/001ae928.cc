@@ -29,14 +29,6 @@ typedef struct cOm5d {
  * it as unsigned short. */
 extern unsigned char D_00747A50[];
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm5d's setup: a take cylinder on part 0, 140 hit points times the stage's
  * factor (D_00747A50[1]), a solid sphere on part 0, layers 0..3 shown and 0x40
  * hidden, parts 2..8 detached, and the anchors of parts 1 and 0 lowered by
@@ -111,8 +103,8 @@ int func_001AE928(cOm5d *self)
     cOmBase_setMeshDispFromLayer(&self->base, 0x40, 0);
 
     for (i = 2; i < 9 && self->base.partNum != i; i++) {
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
     }
 
     self->base.flags2 |= 0x3188;
@@ -123,9 +115,9 @@ int func_001AE928(cOm5d *self)
 
     self->unk980 = 0;
     self->unkAF0 = 0;
-    if (childAtRange(&self->base, 1, 0) != 0) {
-        self->child1AnchorY = childAtRange(&self->base, 1, 0)->anchor->y;
-        childAtRange(&self->base, 1, 0)->anchor->y -= 0.4f;
+    if (cOmBase_childAtRange(&self->base, 1, 0) != 0) {
+        self->child1AnchorY = cOmBase_childAtRange(&self->base, 1, 0)->anchor->y;
+        cOmBase_childAtRange(&self->base, 1, 0)->anchor->y -= 0.4f;
     }
     {
         int frame[3];                  /* cOmBase_childAt's dead count store */

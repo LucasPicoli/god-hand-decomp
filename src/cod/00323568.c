@@ -2,16 +2,12 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
 #include "godhand/criFs.h"
+#include "godhand/adxPly.h"
 
 extern void func_00330910(void *a0);
-extern void ADXSTM_BindFile(int a0, int a1, int a2, int a3, int t0);
 extern void ADXSTM_ReleaseFile(int a0);
-extern void func_0033F130(int a0);
-extern int D_003D1420;
-extern void ADXSJD_Stop(int *a0);
-extern void ADXSTM_ReleaseFileNw(int a0);
-extern void func_00335950(int a0);
-extern void adxt_StopWithoutLsc(void *a0);
+extern void (*D_003D1420)(AdxPly *adxt);
+extern void func_00335950(struct LSC_OBJ *lsc);
 extern unsigned int strlen(const char *a0);
 extern void toUpperStr(char *a0);
 extern int isExistDev(char *a0, int a1);
@@ -34,15 +30,15 @@ void cvFsClose(void *a0) {
 }
 
 __attribute__((section(".text.adxf_SetFileInfoRange")))
-int adxf_SetFileInfoRange(void *a0, int a1, int a2, int a3, int t0) {
-    *(int *)((char *)a0 + 0x34) = a2;
+int adxf_SetFileInfoRange(void *a0, char *a1, void *a2, int a3, int t0) {
+    *(void **)((char *)a0 + 0x34) = a2;
     *(int *)((char *)a0 + 0x30) = a3;
-    *(int *)((char *)a0 + 0x38) = a1;
+    *(char **)((char *)a0 + 0x38) = a1;
     *(int *)((char *)a0 + 0x3C) = a3;
     *(int *)((char *)a0 + 0x40) = t0;
     *(int *)((char *)a0 + 0x14) = 0;
-    ADXSTM_BindFile(*(int *)((char *)a0 + 4), a1, a2, a3, t0);
-    if (func_00328098(*(int *)((char *)a0 + 4)) == 4) {
+    ADXSTM_BindFile(*(ADXStm **)((char *)a0 + 4), a1, a2, a3, t0);
+    if (func_00328098(*(ADXStm **)((char *)a0 + 4)) == 4) {
         ADXSTM_ReleaseFile(*(int *)((char *)a0 + 4));
         return -1;
     }
@@ -52,16 +48,16 @@ int adxf_SetFileInfoRange(void *a0, int a1, int a2, int a3, int t0) {
 }
 
 __attribute__((section(".text.func_00323568")))
-int func_00323568(void *a0, int a1, int a2) {
+int func_00323568(void *a0, char *a1, void *a2) {
     if (a1 == 0) {
-        func_0033F130((int)D_00451658);
+        func_0033F130(D_00451658);
         return -1;
     }
-    *(int *)((char *)a0 + 0x34) = a2;
-    *(int *)((char *)a0 + 0x38) = a1;
+    *(void **)((char *)a0 + 0x34) = a2;
+    *(char **)((char *)a0 + 0x38) = a1;
     *(int *)((char *)a0 + 0x14) = 0;
-    ADXSTM_BindFile(*(int *)((char *)a0 + 4), a1, a2, 0, 0xFFFFF);
-    if (func_00328098(*(int *)((char *)a0 + 4)) == 4) {
+    ADXSTM_BindFile(*(ADXStm **)((char *)a0 + 4), a1, a2, 0, 0xFFFFF);
+    if (func_00328098(*(ADXStm **)((char *)a0 + 4)) == 4) {
         ADXSTM_ReleaseFile(*(int *)((char *)a0 + 4));
         return -1;
     }
@@ -78,26 +74,23 @@ int func_00323568(void *a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.adxt_Stop")))
-void adxt_Stop(void *a0) {
-    if (a0 == 0) {
-        func_0033F130((int)D_00452060);
+void adxt_Stop(AdxPly *adxt) {
+    if (adxt == 0) {
+        func_0033F130(D_00452060);
         return;
     }
     if (D_003D1420 != 0) {
-        ADXSJD_Stop(*(int **)((char *)a0 + 4));
-        (*(void (*)(void *))D_003D1420)(a0);
+        ADXSJD_Stop(adxt->sjd);
+        D_003D1420(adxt);
     }
-    if (*(int *)((char *)a0 + 8) != 0)
-        ADXSTM_ReleaseFileNw(*(int *)((char *)a0 + 8));
-    if (*(signed char *)((char *)a0 + 2) == 4) {
-        func_00335950(*(int *)((char *)a0 + 0x94));
-        {
-            void *o = *(void **)((char *)a0 + 0x14);
-            if (o != 0)
-                (*(void (**)(void *))(*(char **)o + 0x14))(o);
-        }
+    if (adxt->stm != 0)
+        ADXSTM_ReleaseFileNw(adxt->stm);
+    if (adxt->pmode == 4) {
+        func_00335950(adxt->lsc);
+        if (adxt->sji != 0)
+            adxt->sji->vt->reset(adxt->sji);
     }
-    adxt_StopWithoutLsc(a0);
+    adxt_StopWithoutLsc(adxt);
 }
 
 __attribute__((section(".text.cvFsSetDefDev")))

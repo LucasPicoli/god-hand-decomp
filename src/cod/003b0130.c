@@ -2,9 +2,7 @@
 
 #include "godhand/sync.h"
 #include "godhand/eeKernel.h"
-typedef unsigned int u_int;
-
-
+#include "godhand/eetypes.h"
 
 __attribute__((section(".text.VSync")))
 void VSync(void)

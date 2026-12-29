@@ -265,10 +265,11 @@ int func_003244C8(int a0) {
 }
 
 __attribute__((section(".text.func_003247D0")))
-int func_003247D0(int a0) {
-    int r;
-    Forward33E6A8_324880(a0);
-    r = Obj0000_Get_D_003EB308_Plus10_By_Index_324808(a0);
+char *func_003247D0(int ptid) {
+    char *r;
+    Forward33E6A8_324880(ptid);
+    /* cast: it returns the address as an int */
+    r = (char *)Obj0000_Get_D_003EB308_Plus10_By_Index_324808(ptid);
     Forward33E6B0_324898();
     return r;
 }

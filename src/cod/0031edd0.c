@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/sceSnprintf.h"
+#include "godhand/criAix.h"
 
 extern void __unpack_f(float *, void *);
 extern double __make_dp(int, unsigned int, int, unsigned long long);
@@ -9,12 +10,12 @@ extern void func_0031EEC8(void *a, void *b);
 extern int D_00460DB0;
 
 __attribute__((section(".text.func_0032DC90")))
-int func_0032DC90(char *a0) {
-    if (a0 == 0) {
-        Obj33F8_Tramp_0033F130_FCB0(&D_00452B48);
+int func_0032DC90(AixpHn *hn) {
+    if (hn == 0) {
+        Obj33F8_Tramp_0033F130_FCB0(D_00452B48);
         return -1;
     }
-    return *(char *)(a0 + 1);
+    return hn->stat;
 }
 
 __attribute__((section(".text.func_00335AD8")))

@@ -10,7 +10,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/newlibStdio.h"
 
-extern int cWorldLight_Set_LightData(void *a0, void *a1);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
@@ -28,37 +27,8 @@ extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 
 /* cWorldLight_Init_SatanLight — 0x002D98C0, 640 B — sn-2.95.3-136.
  * b3: pointer locals for the two vec4 fields + source order mirrors
- * retail's emitted store order. */
-
-typedef struct {
-    short f00;
-    short f02;
-    int   f04;
-    int   f08;
-    int   f0C;
-    float v0[4];   /* 0x10 */
-    float v1[4];   /* 0x20 */
-    float v2[4];   /* 0x30 */
-    int   f40;
-    float f44;
-    int   f48;
-    int   f4C;
-    int   f50;
-    int   f54;
-    int   f58;
-    short f5C;
-    short f5E;
-    char  f60;
-    char  f61;
-    short f62;
-    int   f64;
-    int   f68;
-    int   f6C;
-} LightData;   /* 0x70 */
-
-
-
-/* Adds the three lights of the Satan fight; key is the owner key they carry. */
+ * retail's emitted store order.
+ * Adds the three lights of the Satan fight; key is the owner key they carry. */
 __attribute__((section(".text.cWorldLight_Init_SatanLight")))
 void cWorldLight_Init_SatanLight(cWorldLight *self, int key)
 {

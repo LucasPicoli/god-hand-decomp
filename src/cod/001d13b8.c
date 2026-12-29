@@ -2,6 +2,7 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/eetypes.h"
 
 extern void func_001D5360(void *a0, int a1);
 extern void func_001D5430(void *a0, int a1);
@@ -131,8 +132,6 @@ void BlackJack_UpdateAddBetMenu(BlackJack *self)
     }
 }
 
-typedef unsigned long u_long;
-typedef unsigned int u_int;
 
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmsk) << 32))

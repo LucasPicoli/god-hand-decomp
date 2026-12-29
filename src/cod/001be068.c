@@ -5,12 +5,12 @@
 #include "godhand/cSaveManager.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cSnd.h"
+#include "godhand/gameWork.h"
 #include "godhand/motion.h"
 
 extern int moveMotion(void *a0);
 extern cSaveRooms D_005E9CB8;
 extern cSaveTail D_00755880;
-extern cSaveWorld D_007474A0;
 extern char D_00568240[];
 extern void func_0031C438(void);
 extern cGameObj *Getplayer(void);
@@ -65,10 +65,10 @@ void cSaveManager_getCheckPoint(cSaveSlot *src, int flag) {
     D_005E9CB8 = src->rooms;
     D_00755880 = src->tail;
     func_0031C438();
-    D_007474A0.pos[0] = Getplayer()->pos->x;
-    D_007474A0.pos[1] = Getplayer()->pos->y;
-    D_007474A0.pos[2] = Getplayer()->pos->z;
-    D_007474A0.angle = Getplayer()->rot.y;
+    D_007474A0.startPos[0] = Getplayer()->pos->x;
+    D_007474A0.startPos[1] = Getplayer()->pos->y;
+    D_007474A0.startPos[2] = Getplayer()->pos->z;
+    D_007474A0.startAngle = Getplayer()->rot.y;
     cCoreSave_loadStageState(&D_00569B70, flag);
     if (flag) {
         Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(D_00568240);

@@ -3,9 +3,9 @@
 #include "godhand/adxbObj.h"
 #include "godhand/sftim.h"
 #include "godhand/newlibString.h"
+#include "godhand/adxsjd.h"
 
 extern volatile int D_003CF9E8;
-extern char D_003CF9F0;
 extern void ADXB_Init(void);
 extern long long __muldi3(long long, long long);
 extern long long __divdi3(long long, long long);
@@ -35,7 +35,7 @@ __attribute__((section(".text.ADXSJD_Finish")))
 void ADXSJD_Finish(void) {
     D_003CF9E8 -= 1;
     if (D_003CF9E8 == 0) {
-        func_003A52F0(&D_003CF9F0, 0, 0xAC0);
+        func_003A52F0(D_003CF9F0, 0, sizeof(D_003CF9F0));
     }
 }
 
@@ -44,7 +44,7 @@ int ADXSJD_Init(void) {
     int n;
     if (D_003CF9E8 == 0) {
         ADXB_Init();
-        func_003A52F0(&D_003CF9F0, 0, 0xAC0);
+        func_003A52F0(D_003CF9F0, 0, sizeof(D_003CF9F0));
     }
     n = D_003CF9E8 + 1;
     D_003CF9E8 = n;

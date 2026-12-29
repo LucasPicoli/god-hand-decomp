@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char D_005CAE50[];
 
 typedef struct Blob {
     int w[24];
@@ -46,7 +45,7 @@ int func_001A83E0(void *a0)
     pd[3] = 1.0f;
     *(Blob *)&f[16] = D_00427758;
     p80 = s0 + 0x80;
-    r = func_0012EAD8(D_005CAE50, s0, p80, &f[8], &f[12], &f[4], &f[16], &f[20],
+    r = func_0012EAD8(&D_005CAE50, s0, p80, &f[8], &f[12], &f[4], &f[16], &f[20],
                       &f[24], &f[28], &f[32], &f[36]);
     *(cCollisionScrollSolid **)(s0 + 0x600) = r;
     return 1;

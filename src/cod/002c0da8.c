@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/SndSeParam.h"
-#include "godhand/cSceAtUnit.h"
+#include "godhand/cSceAtManager.h"
 #include "godhand/cArea.h"
 
 extern void func_002E0DE8(int, int, int, const char *, ...);
@@ -21,7 +21,6 @@ extern void func_001F88A8(cArea *o, float *s, float x, float y, float z, unsigne
 
 
 
-extern SndSeBank *D_00773250[];         /* sound banks by index */
 extern short D_003F2060[];              /* volume curve, 0..0x7F */
 extern char *D_003F2600[];              /* SRD_TYPE names */
 
@@ -43,7 +42,7 @@ void SndSeParam_drawDebugPage(char *owner)
     SndSeParam *p = (SndSeParam *)(owner + 0x9C);
     int x = SNDSE_PAGE_X;
     signed char tbl;
-    SndSeBank *bank;
+    SndBankExt *bank;
     SndSeBankEnt *ent;
     int ste;
     int srd;
@@ -119,5 +118,5 @@ void SndSeParam_drawDebugPage(char *owner)
 __attribute__((section(".text.cSceAtUnit_AreaSet")))
 void cSceAtUnit_AreaSet(cSceAtUnit *self, float *pos, int kind, float sx, float sz)
 {
-    func_001F88A8((cArea *)self->area, pos, sx, sx, sz, kind);
+    func_001F88A8(&self->area, pos, sx, sx, sz, kind);
 }

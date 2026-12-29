@@ -1,11 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 
 #define SWAP16(x)  ((((Uint16)(x)) >> 8) | ((((Uint16)(x)) << 8) & ~0xff))
 #define SWAP16B(p) (((Uint8 *)(p))[1] | ((*(Uint16 *)(p) << 8) & ~0xff))

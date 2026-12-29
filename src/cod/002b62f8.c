@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
+#include "godhand/criAix.h"
 
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
@@ -86,19 +87,19 @@ int func_0032B0B0(int a0) {
 }
 
 __attribute__((section(".text.func_0032DC58")))
-int func_0032DC58(int a0) {
+int func_0032DC58(AixpHn *hn) {
     int r;
     Obj33F8_NoOp_FCA0();
-    r = func_0032DC90(a0);
+    r = func_0032DC90(hn);
     Obj33F8_NoOp_FCA8();
     return r;
 }
 
 __attribute__((section(".text.func_0032DCD0")))
-int func_0032DCD0(int a0, int a1) {
-    int r;
+AdxPly *func_0032DCD0(AixpHn *hn, int trno) {
+    AdxPly *r;
     Obj33F8_NoOp_FCA0();
-    r = AIXP_GetAdxt(a0, a1);
+    r = AIXP_GetAdxt(hn, trno);
     Obj33F8_NoOp_FCA8();
     return r;
 }
@@ -120,19 +121,19 @@ int func_00339458(int a0, int a1) {
 }
 
 __attribute__((section(".text.func_0032E040")))
-int func_0032E040(int a0, int a1) {
+int func_0032E040(AixpHn *hn, int sw) {
     Obj33F8_NoOp_FCA0();
     Obj33F8_Tramp_0033B658_FC70();
-    aixp_Pause(a0, a1);
+    aixp_Pause(hn, sw);
     Obj33F8_Tramp_0033B670_FC88();
     return Obj33F8_NoOp_FCA8();
 }
 
 __attribute__((section(".text.AIXP_SetTrackVol")))
-void AIXP_SetTrackVol(int a0, int a1, int a2) {
+void AIXP_SetTrackVol(AixpHn *hn, int trno, int level) {
     Obj33F8_NoOp_FCA0();
     Obj33F8_Tramp_0033B658_FC70();
-    aixp_SetTrackVol(a0, a1, a2);
+    aixp_SetTrackVol(hn, trno, level);
     Obj33F8_Tramp_0033B670_FC88();
     Obj33F8_NoOp_FCA8();
 }

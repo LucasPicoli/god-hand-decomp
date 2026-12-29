@@ -10,7 +10,7 @@ extern void func_002C0E20(cSceAtUnit *unit);
 
 __attribute__((section(".text.cSceAtManager_refreshUnit")))
 void cSceAtManager_refreshUnit(cSceAtManager *self, cSceAtUnit *unit) {
-    if (unit->state == 1 && (unit->flags & 1)) {
+    if (unit->area.type == CAREA_TYPE_QUAD && (unit->flags & 1)) {
         func_002C0E20(unit);
     }
 }

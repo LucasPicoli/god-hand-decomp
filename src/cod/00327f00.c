@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 #include "godhand/criAix.h"
 #include "godhand/criCbTbl.h"
 
@@ -16,10 +16,10 @@ extern void Obj3290_Tramp_0033E6B0_9088(void);
 
 
 __attribute__((section(".text.AIXP_ExecHndl")))
-void AIXP_ExecHndl(void *a0)
+void AIXP_ExecHndl(AixpHn *hn)
 {
     if (SVM_TestAndSet(&D_003D147C)) {
-        func_0032E770(a0);
+        func_0032E770(hn);
         D_003D147C = 0;
     }
 }
@@ -28,13 +28,12 @@ void AIXP_ExecHndl(void *a0)
 
 
 __attribute__((section(".text.mwsffrm_CheckAinf")))
-void mwsffrm_CheckAinf(int *a0, int *a1)
+void mwsffrm_CheckAinf(MwsfdHn *mw, int *a1)
 {
-    if (a0[0x64] < a1[0xC]) {
-        /* a0 is the play handle, read as words here */
-        MWSFTAG_UpdateTagInf((MwsfHn *)a0);
+    if (mw->ainfNo < a1[0xC]) {
+        MWSFTAG_UpdateTagInf(mw);
     }
-    a0[0x64] = a1[0xC];
+    mw->ainfNo = a1[0xC];
 }
 
 /* MATCH via cygnus-2.96. */

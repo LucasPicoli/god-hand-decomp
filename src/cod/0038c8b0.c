@@ -2,6 +2,7 @@
 
 #include "godhand/libio.h"
 #include "godhand/criStm.h"
+#include "godhand/eetypes.h"
 
 /* libio genops.c :: _IO_default_xsputn */
 __attribute__((section(".text._IO_default_xsputn")))
@@ -40,7 +41,6 @@ _IO_size_t _IO_default_xsputn(struct _IO_FILE *f, const void *data, _IO_size_t n
 /* libio iovfscanf.c :: __sccl
  * donor: sce_crt_libstdcxx/iovfscanf.o :: __sccl (1.000 exact)
  */
-typedef unsigned char u_char;
 
 __attribute__((section(".text.func_0038E030")))
 char *func_0038E030(char *tab, const u_char *fmt) {

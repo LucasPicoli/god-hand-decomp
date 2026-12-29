@@ -1,9 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
 #include "godhand/sync.h"
-typedef unsigned char  u_char;
-typedef unsigned int   u_int;
-typedef unsigned long  u_long;
+#include "godhand/eetypes.h"
 
 typedef struct {
     u_long testa;

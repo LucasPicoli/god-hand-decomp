@@ -3,6 +3,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cModel.h"
@@ -49,7 +50,7 @@ extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int 
 
 
 __attribute__((section(".text.cEm00_updateKnockDrift")))
-void cEm00_updateKnockDrift(cEm00 *self)
+void cEm00_updateKnockDrift(cEma2 *self)
 {
     cVec buf __attribute__((aligned(16)));
     int inFront = 1;
@@ -58,55 +59,55 @@ void cEm00_updateKnockDrift(cEm00 *self)
     cVec *src;
 
     {
-        float *q = (float *)self->pos;
+        float *q = (float *)self->base.pos;
         VU0_LQC2(4, q, 0);
         VU0_SQC2(4, &buf, 0);
     }
-    if (func_00291010(&D_005864F0, &buf, self->rot.y, 10.0f, 3.14159274f, 0, 1, 0) == 0) {
+    if (func_00291010(&D_005864F0, &buf, self->base.rot.y, 10.0f, 3.14159274f, 0, 1, 0) == 0) {
         inFront = 0;
     }
-    cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
-    switch (self->step) {
+    cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
+    switch (self->base.step) {
     case 0: {
-        int b = EM_RES(self);
-        self->gotoFlags = self->gotoFlags & 0xFFFFFFFE;
+        int b = EM_RES(&self->base);
+        self->flags = self->flags & 0xFFFFFFFE;
         func_002A8578(self, EM_RES_REC(b, 0x28), EM_RES_REC(b, 0x2C), 0xA, 0.0f, 0, 0);
         dst = &self->home;
-        src = self->pos;
+        src = self->base.pos;
         if (dst != src) {
             self->home.x = src->x;
             dst->y = src->y;
             dst->z = src->z;
         }
-        self->step = self->step + 1;
+        self->base.step = self->base.step + 1;
     }
     case 1:
-        self->gotoFlags = self->gotoFlags | 2;
-        p = (float *)self->pos;
+        self->flags = self->flags | 2;
+        p = (float *)self->base.pos;
         p[0] = p[0] * 0.99f + self->home.x * 0.01f;
         {
-            float *p2 = (float *)self->pos;
+            float *p2 = (float *)self->base.pos;
 
             p2[2] = p2[2] * 0.99f + self->home.z * 0.01f;
         }
         moveMotion(self);
         cModel_calcNullPart(self);
         Add_nullspeed(self);
-        if ((self->gotoFlags & 0x40) != 0) {
+        if ((self->flags & 0x40) != 0) {
             break;
         }
-        if (CEM00_LOBYTE(self->unk1560) != 5) {
+        if (self->setData.appPattern != 5) {
             if (self->playerDist < 16.0f) {
                 if (cEma2_ckLineToPlayer(self) != 0) {
-                    self->step = 2;
+                    self->base.step = 2;
                 }
             }
             if (inFront == 0) {
-                self->step = 2;
+                self->base.step = 2;
             }
         }
-        if ((self->gotoFlags & 8) != 0) {
-            self->step = 2;
+        if ((self->flags & 8) != 0) {
+            self->base.step = 2;
         }
         if (self->unk15BC <= 0.0f) {
             self->unk15BC = fRand0_1() * 90.0f + 90.0f;
@@ -116,36 +117,36 @@ void cEm00_updateKnockDrift(cEm00 *self)
         }
         break;
     case 2: {
-        int b = EM_RES(self);
+        int b = EM_RES(&self->base);
         func_002A8578(self, EM_RES_REC(b, 0x30), EM_RES_REC(b, 0x34), 0xA, 0.0f, 0, 0);
-        self->gotoFlags = self->gotoFlags & 0xFFFFFFFE;
-        CEM00_LOBYTE(self->unk1560) = 0;
-        self->step = self->step + 1;
+        self->flags = self->flags & 0xFFFFFFFE;
+        self->setData.appPattern = 0;
+        self->base.step = self->base.step + 1;
     }
     case 3:
         if (moveMotion(self) != 0) {
-            if (capVu0MagnitudeSqXZ(&self->unk1590.x, &self->pos->x) < 1.0f) {
+            if (capVu0MagnitudeSqXZ(&self->escPos.x, &self->base.pos->x) < 1.0f) {
                 float dy;
                 float ady;
 
-                ady = (dy = self->unk1590.y - self->pos->y);
+                ady = (dy = self->escPos.y - self->base.pos->y);
                 if (dy < 0.0f) {
                     ady = -dy;
                 }
                 if (ady < 1.0f) {
-                    self->mode = 0;
-                    self->phase = 0;
-                    self->step = (dy = 0);
-                    self->stepArg = 0;
+                    self->base.mode = 0;
+                    self->base.phase = 0;
+                    self->base.step = (dy = 0);
+                    self->base.stepArg = 0;
                     break;
                 }
             }
-            func_002A74E0(self, &self->unk1590, 1);
+            func_002A74E0(self, &self->escPos, 1);
             func_002A7CA0(self, &self->unk1570);
-            self->mode = 0;
-            self->phase = 4;
-            self->step = 0;
-            self->stepArg = 0;
+            self->base.mode = 0;
+            self->base.phase = 4;
+            self->base.step = 0;
+            self->base.stepArg = 0;
         }
         cModel_calcNullPart(self);
         Add_nullspeed(self);

@@ -32,8 +32,8 @@ int cEm00_setPosA(cEm00 *self, cVec *pos) {
 __attribute__((section(".text.cOmb2_SetMove")))
 void cOmb2_SetMove(cOmb2 *self, const cVec *rot, const cVec *dir, float rate) {
     cVec_copy3(&self->base.rot, rot);
-    /* casts: the move record is kept as bytes; an object is a cObj */
-    cOmSub_initMove3_y((cOmSub *)self->move, (struct cObj *)self, -1, dir, rate, COMB2_MOVE_DROP, 0.0f);
+    /* cast: an object is a cObj */
+    cOmSub_initMove3_y(&self->move, (struct cObj *)self, -1, dir, rate, COMB2_MOVE_DROP, 0.0f);
     self->base.mode = COMB2_MODE_MOVE;
 }
 

@@ -16,12 +16,12 @@ void mwsflib_InitLibWork(MwsfsvrTiming *prm)
     if (prm != 0) {
         time->fps = prm->fps;
         time->num = prm->num;
-        time->den = prm->den;
+        time->latency = prm->latency;
         time->decSvr = prm->decSvr;
     } else {
         time->fps = MWSFSVR_DEF_FPS;
         time->num = 1;
-        time->den = 1;
+        time->latency = 1;
         time->decSvr = SFD_DEC_SVR_IDLE;
     }
     work->unk3C = 0;

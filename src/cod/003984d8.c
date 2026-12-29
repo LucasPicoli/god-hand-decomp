@@ -133,7 +133,6 @@ void _sceCd_cd_callback(volatile int *arg)
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: cmd_sem_init */
 
-extern int CreateSema(struct SemaParam *p);
 
 extern volatile int D_003F8668;      /* _sceCd_ncmd_semid */
 extern volatile int D_003F866C;      /* _sceCd_scmd_semid */

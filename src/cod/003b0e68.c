@@ -1,66 +1,41 @@
 /* ee-2.9-991111 matched TU. */
 
-extern void func_003B2B70(int a0);
-
 /* ee-2.9-991111 */
 #include "godhand/gp.h"
 #include "godhand/sceSnprintf.h"
 #include "godhand/eeKernel.h"
-
-typedef struct client {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    void *f18;
-    void (*f1C)(void *);
-    void *f20;
-    int f24;
-} Client;
-
-typedef struct pkt {
-    char pad0[0x1C];
-    Client *client;
-    unsigned int cmd;
-    int f24;
-    int f28;
-} Pkt;
-
-
-
+#include "godhand/sif.h"
 
 __attribute__((section(".text._request_end")))
 void _request_end(void *packet, void *data)
 {
-    Pkt *pkt = packet;
-    Client *c;
+    sceSifRpcPkt *pkt = packet;
+    sceSifClientData *c;
 
-    switch (pkt->cmd) {
-    case 0x8000000A:
+    switch (pkt->u.bindEnd.fcode) {
+    case SIF_CMD_RPC_CALL:
         c = pkt->client;
-        if (c->f1C != 0) {
-            void *oldgp = SetGp(c->f18);
-            c->f1C(c->f20);
+        if (c->efunc != 0) {
+            void *oldgp = SetGp(c->gp);
+            c->efunc(c->epara);
             SetGp(oldgp);
             c = pkt->client;
         }
         break;
-    case 0x80000009:
+    case SIF_CMD_RPC_BIND:
         c = pkt->client;
-        c->f24 = pkt->f24;
-        c->f14 = pkt->f28;
+        c->server = pkt->u.bindEnd.server;
+        c->buff = pkt->u.bindEnd.buff;
         break;
     case 0x8000000B:
     default:
         c = pkt->client;
         break;
     }
-    if (c->f8 >= 0)
-        iSignalSema(c->f8);
-    func_003B2B70(c->f0);
-    c->f0 = 0;
+    if (c->sema >= 0)
+        iSignalSema(c->sema);
+    func_003B2B70(c->paddr);
+    c->paddr = 0;
 }
 
 /* ee-2.9-991111 */

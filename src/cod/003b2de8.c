@@ -1,15 +1,16 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sif.h"
 
 __attribute__((section(".text._search_svdata")))
-void *_search_svdata(int key, char *a1) {
-    char *outer = *(char **)(a1 + 0x28);
-    while (outer != 0) {
-        char *inner = *(char **)(outer + 8);
-        while (inner != 0) {
-            if (*(int *)inner == key) return inner;
-            inner = *(char **)(inner + 0x38);
+sceSifServeData *_search_svdata(unsigned int sid, sceSifRpcState *s) {
+    sceSifQueueData *q = s->activeQueue;
+    while (q != 0) {
+        sceSifServeData *sd = q->link;
+        while (sd != 0) {
+            if (sd->command == sid) return sd;
+            sd = sd->link;
         }
-        outer = *(char **)(outer + 0x14);
+        q = q->next;
     }
     return 0;
 }

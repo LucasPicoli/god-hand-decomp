@@ -26,17 +26,17 @@ void func_003443E0(MwsfdHn *self)
     self->used = 0;
     MWSFD_SetProhibitServer(0);
     MWSFTAG_DestroyAinfSj(self);
-    if (self->unkA8 != 0) {
-        Forward35FB88_346C30(self->unkA8);
+    if (self->sfx != 0) {
+        Forward35FB88_346C30(self->sfx);
+    }
+    if (self->lsc != 0) {
+        func_00335500(self->lsc);
     }
     if (self->stm != 0) {
-        func_00335500(self->stm);
+        Forward327D90_349AB8(self->stm);
     }
-    if (self->unk40 != 0) {
-        Forward327D90_349AB8(self->unk40);
-    }
-    if (self->sub1C0 != 0) {
-        self->sub1C0->vt->destroy(self->sub1C0);
+    if (self->inputSj != 0) {
+        self->inputSj->vt->destroy(self->inputSj);
     }
     if (self->sub1E0 != 0) {
         self->sub1E0->vt->destroy(self->sub1E0);

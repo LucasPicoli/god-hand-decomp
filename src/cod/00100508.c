@@ -2,9 +2,9 @@
 #include "godhand/cIDBaseScreen.h"
 #include "godhand/cObjBase.h"
 #include "godhand/globals.h"
+#include "godhand/cCollisionScroll.h"
 
 extern void cActionButtonUnit_setOk(int x);
-extern void ClearLinkedNodeList_12ECF0(void *p);
 
 __attribute__((section(".text.GetNextAnimIndex_1451E0")))
 short GetNextAnimIndex_1451E0(cIDBaseScreen *self) {
@@ -49,16 +49,15 @@ void FreeFieldObject_1267F8(char *a0) {
 }
 
 __attribute__((section(".text.InitZeroAndSetup_12E800")))
-void InitZeroAndSetup_12E800(int *a0) {
-    int *v0 = a0;
-    v0[0] = 0;
-    v0[1] = 0;
-    v0[2] = 0;
-    v0[3] = 0;
-    v0[4] = 0;
-    v0[5] = 0;
-    v0[6] = 0;
-    v0[7] = 0;
-    v0[8] = 0;
-    ClearLinkedNodeList_12ECF0(v0);
+void InitZeroAndSetup_12E800(cCollisionScroll *self) {
+    self->data = 0;
+    self->layers = 0;
+    self->groups = 0;
+    self->unk0C = 0;
+    self->unk10 = 0;
+    self->entries = 0;
+    self->cells = 0;
+    self->index = 0;
+    self->keys = 0;
+    ClearLinkedNodeList_12ECF0(self);
 }

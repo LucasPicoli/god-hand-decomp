@@ -1,11 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceSnprintf.h"
+#include "godhand/eeKernel.h"
 
 extern void kputs(char *s);
 extern int Tramp_003B4AD8_1F6E98(void *buf, int n);
 extern int NoOp_1F6ED8(void *buf, int n);
-extern int CreateSema(struct SemaParam *p);
 
 /* ee-2.9-991111 */
 
@@ -116,21 +116,6 @@ int read(int fd, void *buf, int n)
 }
 
 /* ee-2.9-991111 */
-
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-
-
-
-
-
 
 __attribute__((section(".text.supplement_crt0")))
 void supplement_crt0(void)

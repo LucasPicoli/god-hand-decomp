@@ -4,18 +4,18 @@
 /* Set up the picture user data area over buf: num and size, and a buffer pointer every size bytes
  * with its length cleared, for two buffers and then up to 16 more. A 0 buf, num or size clears the
  * area instead. Returns 0, or the error code SFLIB_SetErr returns when num is below
- * hn->unk2C + 4. */
+ * hn->prm.nfrm + 4. */
 __attribute__((section(".text.func_00350528")))
 int func_00350528(SftimHn *hn, unsigned char *buf, int num, int size)
 {
-    SfdUsrRec *usr = &hn->work->usrRec;
+    SfdUsrRec *usr = &hn->mpv.work->usrRec;
     int i;
 
     if (buf == 0 || num == 0 || size == 0) {
         sfmpv_InitPicUsr(usr);
         return 0;
     }
-    if (num < hn->unk2C + 4)
+    if (num < hn->prm.nfrm + 4)
         return SFLIB_SetErr(hn, 0xFF000F1D);
     usr->base = buf;
     usr->num = num;

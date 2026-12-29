@@ -4,7 +4,6 @@
 #include "godhand/sceMpeg.h"
 #include "godhand/timerCounter.h"
 
-extern int CreateSema();
 
 /* iStartTimerCounter(a0) with interrupts disabled; its result. */
 __attribute__((section(".text.StartTimerCounter")))

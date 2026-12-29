@@ -1,18 +1,21 @@
+/* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
+
+/* The picture whose info inf is, or 0. */
 __attribute__((section(".text.SFMPVF_SearchFrmObj")))
-void *SFMPVF_SearchFrmObj(char *object, void *key)
+SfdFrm *SFMPVF_SearchFrmObj(SftimHn *hn, SfdFrmInf *inf)
 {
-    char *record;
-    char *slot;
-    char *cursor;
-    int index;
-    record = *(char **)(object + 0x1FC0);
-    slot = object + 0x16B0;
-    cursor = record + 0x180;
-    for (index = 0; index < 16; index += 1) {
-        if (slot + 8 == key)
-            return cursor;
-        slot += 0x88;
-        cursor += 0xF0;
+    SfdFrm *frm;
+    SfdVfrm *vf;
+    int i;
+
+    vf = hn->vfrm;
+    frm = hn->mpv.work->frm;
+    for (i = 0; i < SFD_FRM_NUM; i++) {
+        if (&vf->inf == inf)
+            return frm;
+        vf++;
+        frm++;
     }
     return 0;
 }

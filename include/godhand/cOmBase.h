@@ -150,6 +150,21 @@ static __inline__ cOmBase *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
     }
     return 0;
 }
+
+/* The same with the part count stored through frame, for a function where retail puts all those
+ * stores in one stack slot: with cOmBase_childAtRange, func_00171DE8 is 15 words off (of 249),
+ * func_001C3090 36 (of 299) and cOmWeapon_SetBreak 94 (of 174). The cloth functions pass a cObj,
+ * which has partNum and children at the same offsets, hence their casts. */
+static __inline__ cOmBase *cOmBase_childAtRangeFrame(cOmBase *b, int *frame, int idx, int lo)
+{
+    int n = b->partNum;
+
+    *frame = n;
+    if (cOmBase_inRange(idx, lo, n) & 0xFF) {
+        return b->children[idx];
+    }
+    return 0;
+}
 #endif
 
 /* The anchor point objects are placed and turned around (func_00249770, cGameObj_placeBeforeAnchor). */

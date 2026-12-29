@@ -1,47 +1,32 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
-#include "godhand/sftim.h"
+#include "godhand/mwsfd.h"
+#include "godhand/adxfObj.h"
 
-extern void MWSFSVM_Error();
-extern signed char D_003EAEC8[];
 extern signed char D_003DED70[];
 
-typedef struct {
-    char pad[0x1A4];
-    int f1A4;
-    int pad2[1];
-    int f1AC;
-    int f1B0;
-    int f1B4;
-    int f1B8;
-} S346228;
-
-
-
-
-
 __attribute__((section(".text.MWSFPLY_ReqStartAfs")))
-void MWSFPLY_ReqStartAfs(S346228 *this, int a1, int a2) {
-    int x, y, z;
-    if (ADXF_GetFnameRangeEx(a1, a2, this->f1A4, &x, &y, &z) == 0) {
-        this->f1B0 = x;
-        this->f1B4 = y;
-        this->f1B8 = z;
-        this->f1AC = 1;
+void MWSFPLY_ReqStartAfs(MwsfdHn *mw, int patid, int fid) {
+    int dir, ofst, nsct;
+    if (ADXF_GetFnameRangeEx(patid, fid, mw->fname, &dir, &ofst, &nsct) == 0) {
+        mw->dir = dir;
+        mw->ofst = ofst;
+        mw->nsct = nsct;
+        mw->startReq = 1;
     } else {
         MWSFSVM_Error(D_00458168);
     }
 }
 
 __attribute__((section(".text.adxf_AllocAdxFs")))
-signed char *adxf_AllocAdxFs(void) {
-    signed char *r;
+AdxfObj *adxf_AllocAdxFs(void) {
+    AdxfObj *r;
     int i;
     r = 0;
-    for (i = 0; i < 16; i++) {
-        if (D_003EAEC8[i * 0x44] == 0) {
-            r = &D_003EAEC8[i * 0x44];
+    for (i = 0; i < ADXFOBJ_NUM; i++) {
+        if (D_003EAEC8[i].used == 0) {
+            r = &D_003EAEC8[i];
             break;
         }
     }

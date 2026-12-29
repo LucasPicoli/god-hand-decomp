@@ -6,7 +6,7 @@ typedef struct {
     unsigned short flags;    /* 0x0E */
     char pad10[0x26 - 0x10];
     signed char loop;        /* 0x26 */
-} SndSlot;
+} SndActorReq;
 
 typedef struct {
     char pad0[0xC];
@@ -14,16 +14,16 @@ typedef struct {
     char pad10[0x25 - 0x10];
     signed char state;       /* 0x25 */
     char pad26[0x12C - 0x26];
-    SndSlot slot;            /* 0x12C */
+    SndActorReq slot;            /* 0x12C */
 } SndActor;
 
 extern int GetSoundEntryStatus_375EF8(void *snd);
-extern int BuildSoundEventCd0_375CD0(void *snd, SndSlot *slot);
+extern int BuildSoundEventCd0_375CD0(void *snd, SndActorReq *slot);
 
 __attribute__((section(".text.func_0037AB00")))
 void func_0037AB00(SndActor *a)
 {
-    SndSlot *s = &a->slot;
+    SndActorReq *s = &a->slot;
 
     switch (a->state) {
     case 3:

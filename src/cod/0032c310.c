@@ -3,10 +3,6 @@
 #include "godhand/adxsjd.h"
 
 extern void SJ_SplitChunk(void *a0, int a1, void *a2, void *a3);
-extern int Obj3270_GetField_2C(void *a0);
-extern void ADXSJD_Stop(void *a0);
-extern void ADXSJD_Start(void *a0);
-extern void ADXSJD_ExecHndl(void *a0);
 extern void Obj3270_SetField_3C(void *a0, int a1);
 extern void Obj3270_SetField_44(void *a0, int a1);
 extern void Obj3270_SetField_40(void *a0, int a1);

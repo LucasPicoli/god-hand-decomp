@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmDoor.h"
 #include "godhand/criStm.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 /* Empties the contact list. Written out in func_001BD430, 54 for 55 instructions. */
 static __inline__ void cCollisionScrollSolid_clearIds(cCollisionScrollSolid *coll)

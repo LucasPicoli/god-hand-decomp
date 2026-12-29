@@ -1,69 +1,47 @@
-#include "godhand/criSj.h"
-#include "godhand/mwPly.h"
+#include "godhand/criAix.h"
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
-typedef struct AdxtHn {
-    char used;
-    char pad1[2];
-    signed char maxnch;
-    void *sjf;
-    int stm;
-    int rna;
-    char pad10[0x7C];
-    SjObj *sjo;
-    char pad90[4];
-    SjObj *sji[1];
-} AdxtHn;
-
-extern void Obj33F8_Tramp_0033F130_FCB0(char *msg);
-extern void AIXP_Stop(MwPly *ply);
-extern int ADXSTM_EntryEosFunc(int stm, int a, int b);
-extern void ADXSTM_Destroy(int stm);
-extern void aixp_destroy_track(AdxtHn *adxt);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
-extern void func_0032F428(void *sjf);
 
 __attribute__((section(".text.AIXP_Destroy")))
-void AIXP_Destroy(AdxtHn *adxt)
+void AIXP_Destroy(AixpHn *hn)
 {
-    int stm;
+    ADXStm *stm;
     int i;
     SjObj *sj;
-    void *sjf;
+    AixDmx *dmx;
 
-    if (adxt == 0) {
+    if (hn == 0) {
         Obj33F8_Tramp_0033F130_FCB0(D_004529F8);
         return;
     }
-    AIXP_Stop((MwPly *)adxt);
-    stm = adxt->stm;
+    AIXP_Stop(hn);
+    stm = hn->stm;
     if (stm != 0) {
-        adxt->stm = 0;
+        hn->stm = 0;
         ADXSTM_EntryEosFunc(stm, 0, 0);
         ADXSTM_Destroy(stm);
     }
-    if (adxt->rna != 0)
-        aixp_destroy_track(adxt);
+    if (hn->adxt[0] != 0)
+        aixp_destroy_track(hn);
     Obj33F8_Tramp_0033B658_FC70();
-    for (i = 0; i < adxt->maxnch; i++) {
-        if (adxt->sji[i] != 0) {
-            SjObj *t = adxt->sji[i];
-            adxt->sji[i] = 0;
+    for (i = 0; i < hn->ntrk; i++) {
+        if (hn->trkSj[i] != 0) {
+            SjObj *t = hn->trkSj[i];
+            hn->trkSj[i] = 0;
             t->vt->destroy(t);
         }
     }
-    sj = adxt->sjo;
+    sj = hn->sjDefault;
     if (sj != 0) {
-        adxt->sjo = 0;
+        hn->sjDefault = 0;
         sj->vt->destroy(sj);
     }
-    sjf = adxt->sjf;
-    if (sjf != 0) {
-        adxt->sjf = 0;
-        func_0032F428(sjf);
+    dmx = hn->dmx;
+    if (dmx != 0) {
+        hn->dmx = 0;
+        func_0032F428(dmx);
     }
-    func_003A52F0(adxt, 0, 0x278);
-    adxt->used = 0;
+    func_003A52F0(hn, 0, sizeof(AixpHn));
+    hn->used = 0;
     Obj33F8_Tramp_0033B670_FC88();
 }

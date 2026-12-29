@@ -1,6 +1,8 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
 #include "godhand/cSnd.h"
+#include "godhand/gameWork.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 
@@ -12,109 +14,99 @@ extern void Add_nullspeed(void *a0);
 extern void func_002A74E0(void *a0, void *a1, int a2);
 extern void func_002A7CA0(void *a0, void *a1);
 extern int irand(void);
-extern int D_007476B0;
 /* Phase machine on the step byte, 8 case labels. Calls capVu0MagnitudeSqXZ, func_002A74E0,
  * func_002A7CA0, func_002A8578, irand, cSnd_SeCall_2CBA48 and 4 more. */
-__attribute__((section(".text.func_00286D10"))) void func_00286D10(cEm00 *self)
+__attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
 {
-    char *s1 = &self->unk1590;
+    cVec *s1 = &self->escPos;
     float f20;
     int v0;
-    /* s1 is &self->unk1590, held as char * */
-    f20 = capVu0MagnitudeSqXZ((float *)s1, *((void **)(((char *)self + 0xF0))));
-    *((int *)(((char *)self + 0x15B0))) = (*((int *)(((char *)self + 0x15B0)))) & 0xFFFFFFFE;
-    if ((D_007476B0 & 7) == ((*((unsigned char *)(((char *)self + 0x2FC)))) & 7)) {
+    f20 = capVu0MagnitudeSqXZ(&s1->x, &self->base.pos->x);
+    self->flags = self->flags & 0xFFFFFFFE;
+    if ((D_007474A0.frame & 7) == (self->base.unk2FC & 7)) {
         func_002A74E0(self, s1, 1);
         func_002A7CA0(self, &self->unk1570);
     }
-    switch (*((unsigned char *)(((char *)self + 0x2F6)))) {
+    switch (self->base.step) {
         case 0:
-            if ((*((short *)(((char *)self + 0x54A)))) < (*((short *)(((char *)self + 0x548))))) {
-                switch (*((int *)(((char *)self + 0x564)))) {
+            if (self->base.hp < self->base.hpMax) {
+                switch (self->base.emNo) {
                     default:
-                        v0 = *((int *)(((char *)self + 0x304)));
-                        func_002A8578(self, (*((int *)(v0 + 0xB8))) + v0,
-                                      (*((int *)(v0 + 0xBC))) + v0, 10, 0.0f, 0, 0);
+                        v0 = EM_RES(&self->base);
+                        func_002A8578(self, EM_RES_REC(v0, 0xB8),
+                                      EM_RES_REC(v0, 0xBC), 10, 0.0f, 0, 0);
                         break;
 
                     case 0x2A7:
 
                     case 0x2AB:
-                        v0 = *((int *)(((char *)self + 0x304)));
-                        func_002A8578(self, (*((int *)(v0 + 0x40))) + v0,
-                                      (*((int *)(v0 + 0x44))) + v0, 10, 0.0f, 0, 0);
+                        v0 = EM_RES(&self->base);
+                        func_002A8578(self, EM_RES_REC(v0, 0x40),
+                                      EM_RES_REC(v0, 0x44), 10, 0.0f, 0, 0);
                         break;
                 }
 
             } else {
-                switch (*((int *)(((char *)self + 0x564)))) {
+                switch (self->base.emNo) {
                     default:
                         if (irand() & 1) {
-                            v0 = *((int *)(((char *)self + 0x304)));
-                            func_002A8578(self, (*((int *)(v0 + 0x38))) + v0,
-                                          (*((int *)(v0 + 0x3C))) + v0, 10, 0.0f, 0, 0);
+                            v0 = EM_RES(&self->base);
+                            func_002A8578(self, EM_RES_REC(v0, 0x38),
+                                          EM_RES_REC(v0, 0x3C), 10, 0.0f, 0, 0);
                         } else {
-                            v0 = *((int *)(((char *)self + 0x304)));
-                            func_002A8578(self, (*((int *)(v0 + 0x40))) + v0,
-                                          (*((int *)(v0 + 0x44))) + v0, 10, 0.0f, 0, 0);
+                            v0 = EM_RES(&self->base);
+                            func_002A8578(self, EM_RES_REC(v0, 0x40),
+                                          EM_RES_REC(v0, 0x44), 10, 0.0f, 0, 0);
                         }
                         break;
 
                     case 0x2A7:
 
                     case 0x2AB:
-                        v0 = *((int *)(((char *)self + 0x304)));
-                        func_002A8578(self, (*((int *)(v0 + 0x38))) + v0,
-                                      (*((int *)(v0 + 0x3C))) + v0, 10, 0.0f, 0, 0);
+                        v0 = EM_RES(&self->base);
+                        func_002A8578(self, EM_RES_REC(v0, 0x38),
+                                      EM_RES_REC(v0, 0x3C), 10, 0.0f, 0, 0);
                         break;
                 }
             }
             cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x5A, (cObj *)self, 0, 0, 0, 0);
-            *((unsigned char *)(((char *)self + 0x2F6))) =
-                (*((unsigned char *)(((char *)self + 0x2F6)))) + 1;
+            self->base.step = self->base.step + 1;
 
         case 1:
-            cGameObj_SetTgtTurn((cGameObj *)self, &self->unk1570, 0.098174773f);
-            if ((((((moveMotion(self) != 0) &&
-                    (((*((int *)(((char *)self + 0x15B0)))) & 0x200) == 0)) &&
-                   (f20 > 100.0f)) &&
-                  ((*((int *)(((char *)self + 0x564)))) != 0x2A7)) &&
-                 ((*((int *)(((char *)self + 0x564)))) != 0x2AB)) &&
-                ((irand() & 7) == 0)) {
-                *((unsigned char *)(((char *)self + 0x2F6))) = 2;
-                *((int *)(((char *)self + 0x15B0))) = (*((int *)(((char *)self + 0x15B0)))) | 0x200;
+            cGameObj_SetTgtTurn(&self->base, &self->unk1570, 0.098174773f);
+            if (moveMotion(self) != 0 && (self->flags & 0x200) == 0 && f20 > 100.0f &&
+                self->base.emNo != 0x2A7 && self->base.emNo != 0x2AB && (irand() & 7) == 0) {
+                self->base.step = 2;
+                self->flags = self->flags | 0x200;
             }
             cModel_calcNullPart(self);
             Add_nullspeed(self);
             if (f20 < 1.0f) {
                 float d;
                 float ad;
-                ad = (d = (*((float *)(&self->unk1590.y))) -
-                          ((float *)(*((void **)(((char *)self + 0xF0)))))[1]);
+                ad = (d = self->escPos.y - self->base.pos->y);
                 if (d < 0.0f) {
                     ad = -d;
                 }
                 if (ad < 1.0f) {
-                    *((unsigned char *)(((char *)self + 0x2F4))) = 0;
-                    *((unsigned char *)(((char *)self + 0x2F5))) = 0;
-                    *((unsigned char *)(((char *)self + 0x2F6))) = (d = 0);
-                    *((unsigned char *)(((char *)self + 0x2F7))) = 0;
+                    self->base.mode = 0;
+                    self->base.phase = 0;
+                    self->base.step = (d = 0);
+                    self->base.stepArg = 0;
                 }
             }
             break;
 
         case 2:
-            v0 = *((int *)(((char *)self + 0x304)));
-            func_002A8578(self, (*((int *)(v0 + 0x178))) + v0, (*((int *)(v0 + 0x17C))) + v0, 10,
-                          0.0f, 0, 0);
+            v0 = EM_RES(&self->base);
+            func_002A8578(self, EM_RES_REC(v0, 0x178), EM_RES_REC(v0, 0x17C), 10, 0.0f, 0, 0);
             cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x5C, (cObj *)self, 0, 0, 0, 0);
-            *((unsigned char *)(((char *)self + 0x2F6))) =
-                (*((unsigned char *)(((char *)self + 0x2F6)))) + 1;
+            self->base.step = self->base.step + 1;
 
         case 3:
-            cGameObj_SetTgtTurn((cGameObj *)self, &self->unk1570, 0.098174773f);
+            cGameObj_SetTgtTurn(&self->base, &self->unk1570, 0.098174773f);
             if (moveMotion(self) != 0) {
-                *((unsigned char *)(((char *)self + 0x2F6))) = 0;
+                self->base.step = 0;
             }
             cModel_calcNullPart(self);
             Add_nullspeed(self);

@@ -1,8 +1,6 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
-typedef signed char Sint8;
-typedef signed int  Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 typedef struct ADXF_PTINFO { char _pad[8]; Sint32 nfile; } ADXF_PTINFO;
 extern ADXF_PTINFO *D_003EB308[];            /* adxf_ptinfo */
 extern void func_0033F130(const Sint8 *);    /* ADXERR_CallErrFunc1 */

@@ -47,8 +47,8 @@ void adxt_stat_decinfo(AdxPly *adxt)
         if (func_00328098(adxt->stm) == ADXSTM_STAT_BUSY) {
             return;
         }
-        if (adxt->sjo != 0) {
-            adxt->sjo->vt->reset(adxt->sjo);
+        if (adxt->sjf != 0) {
+            adxt->sjf->vt->reset(adxt->sjf);
         }
         adxt_start_stm(adxt, adxt->fname, adxt->dir, adxt->fileOfst, adxt->fileNsct);
         adxt->startReq = 0;
@@ -173,7 +173,7 @@ void AdxSjd_stepFill(AdxPly *adxt)
     nch = func_0032A5B8(adxt);
     bytes = adxt->flush * nch * 2;
     for (i = 0; i < nch; i++) {
-        sj = adxt->sjiA[i];
+        sj = adxt->sjo[i];
         sj->vt->getChunk(sj, 0, bytes, &ck);
         func_003A52F0(ck.data, 0, ck.len);
         sj->vt->putChunk(sj, 1, &ck);
@@ -196,7 +196,7 @@ void adxt_stat_playing(AdxPly *adxt)
     nch = Obj3270_GetVia4_0033CE98_77A0(adxt->sjd);
     D_003D1460 = nch;
     for (i = 0; i < nch; i++) {
-        SjObj *sj = adxt->sjiA[i];
+        SjObj *sj = adxt->sjo[i];
 
         D_003D1464 = sj->vt->getNumData(sj, 1);
         if (D_003D1464 >= ADXT_OBUF_EMPTY)
@@ -225,7 +225,7 @@ void adxt_stat_decend(AdxPly *adxt)
     Forward33B658_33E678();
     len = adxt->flush;
     for (i = 0; i < nch; i++) {
-        adxt->sjiA[i]->vt->getChunk(adxt->sjiA[i], 0, len * sizeof(short), &ck[i]);
+        adxt->sjo[i]->vt->getChunk(adxt->sjo[i], 0, len * sizeof(short), &ck[i]);
         /* bytes to 16-bit samples; retail divides unsigned (srl, 0x32CD28), as sizeof makes it */
         if (ck[i].len / sizeof(short) < len)
             len = ck[i].len / sizeof(short);
@@ -233,14 +233,14 @@ void adxt_stat_decend(AdxPly *adxt)
     for (i = 0; i < nch; i++) {
         SJ_SplitChunk(&ck[i], len * sizeof(short), &ck[i], &tail[i]);
         func_003A52F0(ck[i].data, 0, ck[i].len);
-        adxt->sjiA[i]->vt->putChunk(adxt->sjiA[i], 1, &ck[i]);
-        adxt->sjiA[i]->vt->ungetChunk(adxt->sjiA[i], 0, &tail[i]);
+        adxt->sjo[i]->vt->putChunk(adxt->sjo[i], 1, &ck[i]);
+        adxt->sjo[i]->vt->ungetChunk(adxt->sjo[i], 0, &tail[i]);
     }
     adxt->sub += len;
     Forward33B670_33E690();
     max = 0;
     for (i = 0; i < nch; i++) {
-        n = adxt->sjiA[i]->vt->getNumData(adxt->sjiA[i], 1) / sizeof(short);
+        n = adxt->sjo[i]->vt->getNumData(adxt->sjo[i], 1) / sizeof(short);
         if (n >= max)
             max = n;
     }

@@ -2,7 +2,7 @@
 #include "godhand/adxbObj.h"
 #include "godhand/adxPly.h"
 
-extern void Obj3270_SetField_9C(int, int);
+extern void Obj3270_SetField_9C(AdxSjd *, int);
 extern void AC3CNV_Stop(int);
 
 __attribute__((section(".text.ADXSJD_GetLpStartOfst")))
@@ -13,12 +13,12 @@ int ADXSJD_GetLpStartOfst(void *sj) {
 }
 
 __attribute__((section(".text.adxt_SetLnkSw")))
-void adxt_SetLnkSw(int a0, int a1) {
-    int v;
-    *(unsigned char *)((char *)a0 + 0x98) = a1;
-    v = *(int *)((char *)a0 + 0x4);
-    if (v != 0) {
-        Obj3270_SetField_9C(v, a1);
+void adxt_SetLnkSw(AdxPly *adxt, int sw) {
+    AdxSjd *sjd;
+    adxt->lnksw = sw;
+    sjd = adxt->sjd;
+    if (sjd != 0) {
+        Obj3270_SetField_9C(sjd, sw);
     }
 }
 

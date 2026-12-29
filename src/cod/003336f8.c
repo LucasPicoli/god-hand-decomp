@@ -3,13 +3,6 @@
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
 #include "godhand/newlibString.h"
-typedef struct CdlFile {
-    unsigned int lsn;                   /* 0x00 */
-    unsigned int size;                  /* 0x04 */
-    char name[16];                      /* 0x08 */
-    unsigned char date[8];              /* 0x18 */
-    unsigned int flag;                  /* 0x20 */
-} CdlFile;                         /* 0x24 */
 
 typedef struct DrvName {
     char c[5];
@@ -20,12 +13,12 @@ extern int htci_load_flist(char *path, void *buf);
 extern void dvci_conv_fname(char *path, char *out);
 extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
-extern int dvCiCdSearchFile(CdlFile *file, char *name);
+extern int dvCiCdSearchFile(sceCdlFILE *file, char *name);
 
 __attribute__((section(".text.load_flist")))
 int load_flist(char *path, void *buf)
 {
-    CdlFile file;
+    sceCdlFILE file;
     sceCdRMode mode;
     char drv[5];
 

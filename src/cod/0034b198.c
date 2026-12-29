@@ -1,54 +1,31 @@
-typedef struct {
-    int v[7];
-} SfdIfInfo;
+#include "godhand/criSj.h"
+#include "godhand/sftim.h"
 
-typedef struct SfdIf SfdIf;
-typedef struct {
-    void *f0;
-    void *f4;
-    void *f8;
-    void (*fC)(SfdIf *);
-} SfdIfVtbl;
-struct SfdIf {
-    SfdIfVtbl *vt;
-};
-
-typedef struct {
-    int handle;
-    SfdIf *iface;
-    SfdIfInfo info;
-} SfdIfReq;
-
-typedef struct {
-    char pad[0x2004];
-    SfdIfReq *req;
-} SfdIfObj;
-
-extern SfdIfInfo D_00760D90;
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
-extern int func_0034B270(int);
-extern int SFADXT_Stop(SfdIfObj *);
-extern int Obj0000_Set_D_003EE2C0_34B290(int);
+extern int func_0034B270(void *adxt);
+extern int SFADXT_Stop(SftimHn *hn);
+extern int Obj0000_Set_D_003EE2C0_34B290(void *adxt);
 extern void UTY_FinishTmr(void);
 
 __attribute__((section(".text.SFADXT_Destroy")))
-int SFADXT_Destroy(SfdIfObj *o)
+int SFADXT_Destroy(SftimHn *hn)
 {
-    SfdIfReq *r = o->req;
-    int h = r->handle;
-    SfdIf *iface = r->iface;
+    SfdAdxt *ax = hn->aud.adxt;
+    void *adxt = ax->adxt;
+    SjObj *sj = ax->sj;
+    int ret;
 
-    if (h == 0) {
+    if (adxt == 0) {
         return 0;
     }
-    D_00760D90 = r->info;
+    D_00760D90 = ax->para;
     if (ReturnK_003EE2BC_00358A38_358A38() != 1) {
-        h = func_0034B270(h);
+        ret = func_0034B270(adxt);
     } else {
-        SFADXT_Stop(o);
-        h = Obj0000_Set_D_003EE2C0_34B290(h);
+        SFADXT_Stop(hn);
+        ret = Obj0000_Set_D_003EE2C0_34B290(adxt);
     }
-    iface->vt->fC(iface);
+    sj->vt->destroy(sj);
     UTY_FinishTmr();
-    return h;
+    return ret;
 }

@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
 
 /* ee-2.9-991111 */
 
-typedef unsigned long u_long;
 
 #define D2_CHCR (*(volatile unsigned int *)0x1000A000)
 #define D2_MADR (*(volatile unsigned int *)0x1000A010)

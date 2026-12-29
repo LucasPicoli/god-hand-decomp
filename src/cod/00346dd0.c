@@ -1,25 +1,25 @@
-/* cygnus-2.96: Sofdec SUD stream-type table lookups (0x346DD0..). */
+/* cygnus-2.96: Sofdec stream record lookups (0x346DD0..). */
 
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.MWSFD_IsColAdjFile")))
-int MWSFD_IsColAdjFile(SudStmTbl *tbl, int no)
+int MWSFD_IsColAdjFile(MwsfdHn *mw, int no)
 {
-    int i = no % 8;
+    int i = no % MWSFD_SUD_NUM;
 
-    if (tbl->ent[i].state != 1) {
+    if (mw->sud[i].state != 1) {
         return 0;
     }
-    return tbl->ent[i].type;
+    return mw->sud[i].type;
 }
 
 __attribute__((section(".text.MWSFD_GetFxType")))
-int MWSFD_GetFxType(SudStmTbl *tbl, int no)
+int MWSFD_GetFxType(MwsfdHn *mw, int no)
 {
-    int i = no % 8;
+    int i = no % MWSFD_SUD_NUM;
 
-    if (tbl->ent[i].state != 1) {
+    if (mw->sud[i].state != 1) {
         return 0x11;
     }
-    return tbl->ent[i].ccs;
+    return mw->sud[i].ccs;
 }

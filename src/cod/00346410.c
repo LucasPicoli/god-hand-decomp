@@ -24,7 +24,7 @@ void MWSFD_SetReqSvrBdrHn(int a0, int a1) {
 
 __attribute__((section(".text.sfmpv_AddRtotSj")))
 void sfmpv_AddRtotSj(SftimHn *hn, int n) {
-    SFBUF_AddRtotSj(hn, hn->vidCh, n);
+    SFBUF_AddRtotSj(hn, hn->mpv.ch, n);
     hn->rtotSj += n;
 }
 

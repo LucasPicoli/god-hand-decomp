@@ -7,6 +7,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/Slot1.h"
 #include "godhand/cIDBase.h"
 
 extern void cIDBase_resetAnim(void *self);
@@ -15,82 +16,56 @@ extern void cOmDoor_setObjCollision(void *self);
 /* sn-2.95.3-136 */
 
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
-#define SLOT2MARK_F_START_LIT  0x8000
-#define SLOT2MARK_F_ON         0x4000
-
-typedef struct Slot2Marks {
-    char unk000[0x430];
-    int layerA;                         /* 0x430 */
-    char unk434[0x38];
-    int layerC;                         /* 0x46C */
-    int layerD;                         /* 0x470 */
-    char unkD[0x8];
-    int layerB;                         /* 0x47C */
-    char unk480[0x24];
-    unsigned short markFlag;            /* 0x4A4 */
-} Slot2Marks;
-
 __attribute__((section(".text.Slot2_setMarkLayersAt46C")))
-void Slot2_setMarkLayersAt46C(Slot2Marks *self, int show, int startLit)
+void Slot2_setMarkLayersAt46C(Slot1 *self, int show, int startLit)
 {
-    self->markFlag = 0;
+    self->markFlag[4] = 0;
     if (startLit) {
-        self->markFlag = SLOT2MARK_F_START_LIT;
+        self->markFlag[4] = SLOT1_MARK_ARMED;
     }
     if (show) {
-        self->markFlag = self->markFlag | SLOT2MARK_F_ON;
-        displayScrollLayer(self->layerA, 1);
-        displayScrollLayer(self->layerB, 1);
-        displayScrollLayer(self->layerC, 1);
-        displayScrollLayer(self->layerD, 1);
+        self->markFlag[4] = self->markFlag[4] | SLOT1_MARK_ON;
+        displayScrollLayer(self->layer[0xC], 1);
+        displayScrollLayer(self->layer[0x1F], 1);
+        displayScrollLayer(self->layer[0x1B], 1);
+        displayScrollLayer(self->layer[0x1C], 1);
     } else {
-        displayScrollLayer(self->layerA, 0);
-        displayScrollLayer(self->layerB, 0);
-        displayScrollLayer(self->layerC, 0);
-        displayScrollLayer(self->layerD, 0);
+        displayScrollLayer(self->layer[0xC], 0);
+        displayScrollLayer(self->layer[0x1F], 0);
+        displayScrollLayer(self->layer[0x1B], 0);
+        displayScrollLayer(self->layer[0x1C], 0);
     }
 }
 
 /* sn-2.95.3-136 */
 
-/* Slot2 blink step, once a frame: while armed (bit 15), count 8 frames, then flip the shown bit (14) and show or hide the four mark layers. */
-#define SLOT2_OFFSET_BLINK    0x4A6     /* blink word, not named in Slot2.h */
-#define SLOT2_OFFSET_LAYER_A  0x430     /* layer ids, not named in Slot2.h */
-#define SLOT2_OFFSET_LAYER_B  0x47C
-#define SLOT2_OFFSET_LAYER_C  0x474
-#define SLOT2_OFFSET_LAYER_D  0x478
-#define SLOT2_LAYER(self, off) (*(int *)((char *)(self) + (off)))
-#define BLINK_ARMED    0x8000
-#define BLINK_ON       0x4000
+/* Slot1 blink step, once a frame: while armed (bit 15), count 8 frames, then flip the shown bit
+ * (14) and show or hide the four mark layers. */
 #define BLINK_COUNT    0x3FFF
 #define BLINK_DELAY    8
 
-typedef struct Slot2Blink {
-    char unk00[4];
-} Slot2Blink;
-
 __attribute__((section(".text.Slot2_blinkMarksAt4A6")))
-void Slot2_blinkMarksAt4A6(Slot2Blink *self)
+void Slot2_blinkMarksAt4A6(Slot1 *self)
 {
-    unsigned short *blink = (unsigned short *)((char *)self + SLOT2_OFFSET_BLINK);
+    unsigned short *blink = &self->markFlag[5];
     unsigned int v = *blink;
     unsigned short w;
-    if (v & BLINK_ARMED) {
+    if (v & SLOT1_MARK_ARMED) {
         v = v + 1;
         *blink = v;
         if ((v & BLINK_COUNT) >= BLINK_DELAY) {
-            w = (~v & BLINK_ON) | BLINK_ARMED;
+            w = (~v & SLOT1_MARK_ON) | SLOT1_MARK_ARMED;
             *blink = w;
-            if (w & BLINK_ON) {
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_A), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_B), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_C), 1);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_D), 0);
+            if (w & SLOT1_MARK_ON) {
+                displayScrollLayer(self->layer[0xC], 1);
+                displayScrollLayer(self->layer[0x1F], 1);
+                displayScrollLayer(self->layer[0x1D], 1);
+                displayScrollLayer(self->layer[0x1E], 0);
             } else {
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_A), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_B), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_C), 0);
-                displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_D), 1);
+                displayScrollLayer(self->layer[0xC], 0);
+                displayScrollLayer(self->layer[0x1F], 0);
+                displayScrollLayer(self->layer[0x1D], 0);
+                displayScrollLayer(self->layer[0x1E], 1);
             }
         }
     }

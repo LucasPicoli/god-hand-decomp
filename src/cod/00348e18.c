@@ -28,7 +28,7 @@ void func_00348E18(MwsfdHn *o)
     c = o->pause;
     if (c == 0)
         func_00345F48(o, 0);
-    c = o->busy;
+    c = o->concat;
     if (c == 1 && SFD_SetConcatPlay(o->sfd) != 0)
         MWSFSVM_Error(D_004592D0);
     if (o->pause != 0)

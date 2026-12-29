@@ -1,12 +1,12 @@
-#include "godhand/mwsfViews.h"
+/* cygnus-2.96 matched TU. */
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.MWSFD_GetTotalFrmNum")))
-int MWSFD_GetTotalFrmNum(MwRing *r)
+int MWSFD_GetTotalFrmNum(MwsfdHn *mw)
 {
-    int i = r->pos % 8;
+    int i = mw->stmNo % MWSFD_SUD_NUM;
 
-    if (r->ent[i].stat != 1)
+    if (mw->sud[i].state != 1)
         return 0;
-    return r->ent[i].val;
+    return mw->sud[i].totalFrm;
 }
-

@@ -320,11 +320,9 @@ void func_003B9AF8(void) {
 }
 
 __attribute__((section(".text.ADXSJD_Stop")))
-void ADXSJD_Stop(int *a0) {
-    AdxSjd *slot = (AdxSjd *)a0; /* its callers pass it as int * or void * */
-
-    ADXB_Stop(slot->adxb);
-    slot->unk01 = 0;
+void ADXSJD_Stop(AdxSjd *sjd) {
+    ADXB_Stop(sjd->adxb);
+    sjd->unk01 = 0;
 }
 
 __attribute__((section(".text.ADXB_ExecOneAc3")))

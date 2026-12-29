@@ -6,12 +6,8 @@
 
 extern int D_00747A2C;
 extern void Slot2_blinkMarkTick(int a0);
-extern void Slot2_blinkMarksAt4A2(int a0);
-extern void Slot2_blinkMarks(int a0);
-extern void Slot2_blinkMarksAt4A6(int a0);
 extern void Slot2_updateMarkAt4A8(int a0);
 extern void func_001E4010(int a0);
-extern void Slot2_stepMarkSelector(int a0);
 extern void Slot2_updateMarkAt4C0(int a0);
 extern void func_001E4610(int a0);
 extern void func_001E79E8(int a0);
@@ -28,12 +24,12 @@ void func_001E0210(Slot1 *self)
     void (*fn)() = *(void (**)())(D_003BE0B0 + i * 8 + 4);
     fn(a0 + off);
     Slot2_blinkMarkTick(a0);
-    Slot2_blinkMarksAt4A2(a0);
-    Slot2_blinkMarks(a0);
-    Slot2_blinkMarksAt4A6(a0);
+    Slot2_blinkMarksAt4A2(self);
+    Slot2_blinkMarks(self);
+    Slot2_blinkMarksAt4A6(self);
     Slot2_updateMarkAt4A8(a0);
     func_001E4010(a0);
-    Slot2_stepMarkSelector(a0);
+    Slot2_stepMarkSelector(self);
     Slot2_updateMarkAt4C0(a0);
     func_001E4610(a0);
     func_001E79E8(a0 + 0x370);

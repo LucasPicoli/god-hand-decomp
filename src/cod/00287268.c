@@ -4,6 +4,7 @@
  * while any actor is active. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 
@@ -14,28 +15,28 @@ extern int IsAnyActorActive_289418(void *a0);
 extern float fRand0_1(void);
 
 __attribute__((section(".text.cEm00_stepGrowlWhileActive")))
-void cEm00_stepGrowlWhileActive(cEm00 *self)
+void cEm00_stepGrowlWhileActive(cEma2 *self)
 {
     int res;
     float t;
 
-    cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
-    switch (self->step) {
+    cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
+    switch (self->base.step) {
     case 0:
-        self->gotoFlags = self->gotoFlags | 0x10;
-        res = EM_RES(self);
+        self->flags = self->flags | 0x10;
+        res = EM_RES(&self->base);
         func_002A8578(self, EM_RES_REC(res, 0x120), EM_RES_REC(res, 0x124), 0xA, 0.0f, 0, 0);
         self->timer = 10.0f;
-        self->step = self->step + 1;
+        self->base.step = self->base.step + 1;
     case 1:
-        self->hitFlash = 3.0f;
+        self->base.hitFlash = 3.0f;
         moveMotion(self);
         cModel_calcNullPart(self);
         Add_nullspeed(self);
         break;
     }
     if (IsAnyActorActive_289418(self) != 0) {
-        t = self->timer - self->speedRate;
+        t = self->timer - self->base.speedRate;
         self->timer = t;
         if (t <= 0.0f) {
             cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x60, (cObj *)self, 0, 0, 0, 0);

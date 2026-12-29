@@ -1,27 +1,26 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
-extern int D_003FA62C;
 extern int write(int, char *, int);
 extern void SetField_0_4_8_31EEA8(void *a, void *b, void *c);
 extern int D_007859B8;
 extern void func_0031EEC8(void *a, void *b);
 
 __attribute__((section(".text.vsprintf")))
-int vsprintf(char *a0, const char *a1, char *a2)
+int vsprintf(char *buf, const char *fmt, va_list args)
 {
     int ret;
-    char buf[0x60];
-    char *p;
-    *(void **)(buf + 0x0) = a0;
-    *(int *)(buf + 0x8) = 0x7FFFFFFF;
-    *(short *)(buf + 0xC) = 0x208;
-    *(void **)(buf + 0x10) = a0;
-    *(int *)(buf + 0x14) = 0x7FFFFFFF;
-    *(int *)(buf + 0x54) = D_003FA62C;
-    ret = vfprintf(buf, a1, a2);
-    p = *(char **)buf;
-    *p = 0;
+    FILE f;
+
+    f._p = (unsigned char *)buf;
+    f._w = 0x7FFFFFFF;
+    f._flags = __SSTR | __SWR;
+    f._bf._base = (unsigned char *)buf;
+    f._bf._size = 0x7FFFFFFF;
+    f._data = _REENT;
+    ret = vfprintf(&f, fmt, args);
+    *f._p = 0;
     return ret;
 }
 

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 #include "godhand/cOmWeapon.h"
@@ -7,7 +8,6 @@
 #include "godhand/cObjBaseFn.h"
 
 extern void *SearchData(void *a, void *b, int c);
-extern void ClearLinkedNodeList_12ECF0(void *p);
 extern void *D_00747A4C;
 extern unsigned char D_007474A0[];
 extern void cMessDrawFont_setBodyData(void *a0, void *a1, void *a2, void *a3);
@@ -38,112 +38,63 @@ extern float fRand1_1(void);
 
 
 
-typedef struct Hdr {
-    char *p00;
-    char *p04;
-    char *p08;
-    char *p0C;
-    char *p10;
-    char *p14;
-    char *p18;
-    char *p1C;
-    char pad20[0x10];
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    float f40;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    char pad54[0x0C];
-    unsigned short h60;
-    unsigned short h62;
-    unsigned short h64;
-} Hdr;
-
-typedef struct Obj {
-    Hdr *hdr;
-    char *w04;
-    char *w08;
-    char *w0C;
-    char *w10;
-    char *w14;
-    char *w18;
-    char *w1C;
-    char *w20;
-    char pad24[0x0C];
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    float f40;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    float f54;
-    float f58;
-    char pad5C[0x04];
-    int n60;
-    int n64;
-    int n68;
-} Obj;
+/* A table's address, from its offset in the file. */
+#define SCROLL_TABLE(self, field) \
+    ((__typeof__((self)->data->field))((char *)(self)->data + (int)(self)->data->field))
 
 __attribute__((section(".text.func_0012E670")))
-void func_0012E670(Obj *p)
+void func_0012E670(cCollisionScroll *self)
 {
-    Hdr *t;
-    Hdr *h;
+    void *t;
+    ScrollData *h;
 
-    if (p->hdr != 0) {
+    if (self->data != 0) {
         return;
     }
-    t = (Hdr *)SearchData(D_00747A4C, D_0041D418, 0);
+    t = SearchData(D_00747A4C, D_0041D418, 0);
     if (t == 0) {
         return;
     }
-    h = (Hdr *)SearchData(t, D_0041D420, 0);
-    p->hdr = h;
+    h = SearchData(t, D_0041D420, 0);
+    self->data = h;
     if (h == 0) {
         return;
     }
-    p->hdr->p00 = (char *)p->hdr + (int)p->hdr->p00;
-    p->hdr->p04 = (char *)p->hdr + (int)p->hdr->p04;
-    p->hdr->p08 = (char *)p->hdr + (int)p->hdr->p08;
-    p->hdr->p0C = (char *)p->hdr + (int)p->hdr->p0C;
-    p->hdr->p10 = (char *)p->hdr + (int)p->hdr->p10;
-    p->hdr->p14 = (char *)p->hdr + (int)p->hdr->p14;
-    p->hdr->p18 = (char *)p->hdr + (int)p->hdr->p18;
-    p->hdr->p1C = (char *)p->hdr + (int)p->hdr->p1C;
+    self->data->layers = SCROLL_TABLE(self, layers);
+    self->data->groups = SCROLL_TABLE(self, groups);
+    self->data->unk08 = SCROLL_TABLE(self, unk08);
+    self->data->unk0C = SCROLL_TABLE(self, unk0C);
+    self->data->entries = SCROLL_TABLE(self, entries);
+    self->data->cells = SCROLL_TABLE(self, cells);
+    self->data->index = SCROLL_TABLE(self, index);
+    self->data->keys = SCROLL_TABLE(self, keys);
 
-    p->w04 = p->hdr->p00;
-    p->w08 = p->hdr->p04;
-    p->w0C = p->hdr->p08;
-    p->w10 = p->hdr->p0C;
-    p->w14 = p->hdr->p10;
-    p->w18 = p->hdr->p14;
-    p->w1C = p->hdr->p18;
-    p->w20 = p->hdr->p1C;
+    self->layers = self->data->layers;
+    self->groups = self->data->groups;
+    self->unk0C = self->data->unk08;
+    self->unk10 = self->data->unk0C;
+    self->entries = self->data->entries;
+    self->cells = self->data->cells;
+    self->index = self->data->index;
+    self->keys = self->data->keys;
 
-    p->n60 = p->hdr->h60;
-    p->n64 = p->hdr->h62;
-    p->n68 = p->hdr->h64;
+    self->num[0] = self->data->num[0];
+    self->num[1] = self->data->num[1];
+    self->num[2] = self->data->num[2];
 
-    p->f50 = p->hdr->f48;
-    p->f54 = p->hdr->f4C;
-    p->f58 = p->hdr->f50;
+    self->cell.x = self->data->cell[0];
+    self->cell.y = self->data->cell[1];
+    self->cell.z = self->data->cell[2];
 
-    p->f30 = p->hdr->f30;
-    p->f34 = p->hdr->f34;
-    p->f38 = p->hdr->f38;
+    self->min.x = self->data->min[0];
+    self->min.y = self->data->min[1];
+    self->min.z = self->data->min[2];
 
-    p->f40 = p->hdr->f3C;
-    p->f44 = p->hdr->f40;
-    p->f48 = p->hdr->f44;
+    self->max.x = self->data->max[0];
+    self->max.y = self->data->max[1];
+    self->max.z = self->data->max[2];
 
-    ClearLinkedNodeList_12ECF0(p);
+    ClearLinkedNodeList_12ECF0(self);
 }
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */

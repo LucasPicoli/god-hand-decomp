@@ -32,6 +32,10 @@ struct __user_type_info : public type_info {
     virtual void* dcast (const type_info &, int, void *, const type_info * = 0, void * = 0) const;
 };
 
+struct __builtin_type_info : public type_info {
+    __builtin_type_info (const char *n) : type_info (n) {}
+};
+
 struct __pointer_type_info : public type_info {
     const type_info& type;
     __pointer_type_info (const char *n, const type_info& ti) : type_info (n), type (ti) {}

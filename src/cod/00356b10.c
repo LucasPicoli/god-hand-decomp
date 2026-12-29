@@ -57,7 +57,7 @@ int MPSDEC_DecHdMpeg1(char *hdr, char *buf, int len, int *nread, unsigned int *f
 /* CRI Sofdec: decode one picture from the video-input buffer. */
 
 
-#define SFD_MODE_RGB32   2        /* SftimHn.mode: decode to 32-bit RGB, else RAW8 */
+#define SFD_MODE_RGB32   2        /* SfdCrePrm.fmt: decode to 32-bit RGB, else RAW8 */
 #define SFD_ERR_BUSY     (-3)
 #define MB_SIZE          16
 
@@ -74,13 +74,13 @@ int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOut *out, SftimHn *hn)
 
     if (SFMPVP_IsSceMpegUsed(hn) == 0)
         return ReturnK_Neg1_369FB0();
-    w = hn->work;
+    w = hn->mpv.work;
     r = (int)func_00369FB8(obj, a1, out);
     vid = &w->vid;
     cfg = &w->cfg;
     viBufRestartDMA(&vid->vi);
     viBufAddDMA(&vid->vi);
-    mode = hn->mode;
+    mode = hn->prm.fmt;
     vid->ctl.pending = 1;
     nmb = (cfg->maxW / MB_SIZE) * (cfg->maxH / MB_SIZE);
     /* (unsigned int): sceMpegGetPicture takes the address as an integer */

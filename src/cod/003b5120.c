@@ -1,27 +1,14 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceFs.h"
+#include "godhand/eeKernel.h"
 
 /* ee-2.9-991111 */
 
-typedef struct { int sema; void *dst; int size; char name[0x400]; } Pkt;
-
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-
 extern void sceFsInit(void);
 extern int SignalSema_3B3EF8(void);
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
-
-extern Pkt D_0077FFC0;
 
 __attribute__((section(".text.func_003B5120")))
 int func_003B5120(const char *name, int cmd)
@@ -32,7 +19,7 @@ int func_003B5120(const char *name, int cmd)
     int r;
     int flag;
     int i;
-    Pkt *q = &D_0077FFC0;
+    sceFsNamePkt *q = &D_0077FFC0.name;
 
     _sceFsWaitS(cmd);
     if (D_003FAEDC == 0)

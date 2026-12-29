@@ -3,8 +3,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
-
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 
 __attribute__((section(".text.func_002A02D0")))
 void func_002A02D0(char *ctx, int p1, int p2, int xo, int yo, int fix)

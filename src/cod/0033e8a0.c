@@ -1,11 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 
 #define SWAP16(x) ((((Uint16)(x)) >> 8) | ((((Uint16)(x)) << 8) & ~0xff))
 #define SWAP16B(p) (((Uint8 *)(p))[1] | ((*(Uint16 *)(p) << 8) & ~0xff))
@@ -21,12 +16,6 @@ Sint32 ADX_DecodeInfoExVer(Sint8 *ibuf, Sint32 hdlen, Uint8 *ver, Uint8 *rev)
     return 0;
 }
 
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
 
 #define GB(p, i)  ((Uint8)(p)[i])
 #define GET16(p)  (GB(p, 1) | (GB(p, 0) << 8))

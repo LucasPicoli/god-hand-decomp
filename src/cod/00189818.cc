@@ -28,15 +28,6 @@ static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
     v->z = z;
 }
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    /* The const int & helper; a by-value copy: 154 words off. */
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
     cVec scale;
@@ -119,30 +110,36 @@ void func_00189818(cOmBreakTwo *self)
                 cOmBase *p;
 
                 func_0018A3E8((char *)self, 0, 3);
-                ((cParts *)childAtRange(&self->base, D_004236C0[1].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[1].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[1].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[1].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[1].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             } else {
                 int idx;
                 cOmBase *p;
 
                 func_0018A3E8((char *)self, 1, 4);
-                ((cParts *)childAtRange(&self->base, D_004236C0[0].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[0].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[0].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[0].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[0].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
             {
                 int idx;
                 cOmBase *p;
 
-                ((cParts *)childAtRange(&self->base, D_004236C0[2].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[2].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[2].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
         }

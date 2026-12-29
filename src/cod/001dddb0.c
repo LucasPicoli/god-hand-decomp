@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/ColiseumEmSelect.h"
 
 extern int D_00568240;
 extern char D_005864F0[];
@@ -21,10 +22,6 @@ extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
 
 /* sn-2.95.3-136 candidate. */
 
-typedef struct { char b[0x28]; } Blob28;
-
-extern Blob28 D_003BE8B0[];
-
 /* Loads the ring's rules record and the result UI data, then sets up the
 * player and the clock for the fight. */
 __attribute__((section(".text.ColiseumBattle_Initialize")))
@@ -38,8 +35,7 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     int t;
     char *g;
 
-    *(Blob28 *)&self->ring =
-        D_003BE8B0[cCoreSave_GetFightingRingEmListNo(&D_00569B70)];
+    self->ring = D_003BE8B0[cCoreSave_GetFightingRingEmListNo(&D_00569B70)];
     self->phase = 0;
     D_00568240 &= ~2;
     D_00568240 &= ~4;

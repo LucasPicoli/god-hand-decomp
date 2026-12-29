@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criSj.h"
 #include "godhand/criStm.h"
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 
 extern Sint8 D_00458C98[];      /* "CRITAGS" */
 extern Sint8 D_00458CA0[];      /* "CRITAGE" */
@@ -12,7 +12,7 @@ extern Sint8 D_00458CA0[];      /* "CRITAGE" */
  * free side and the joint reset. No user buffer: ainf points into tagSj and the
  * user SJ is cleared. */
 __attribute__((section(".text.mwsftag_GetAinfFromSj")))
-void mwsftag_GetAinfFromSj(MwsfHn *mw)
+void mwsftag_GetAinfFromSj(MwsfdHn *mw)
 {
     SjChunk ck;
     SjChunk tag;

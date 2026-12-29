@@ -21,19 +21,6 @@ extern float D_003BD880[];              /* (0, 0, 0, 1) */
 extern float D_003BC7C8;                /* the most windSin steps by, 1.2 */
 extern const char D_0041B7E8[];         /* "pl00" */
 
-/* Child number idx of b, or 0 when idx is out of range; *frame gets the child count.
- * cOmBase_childAtIdx, whose range test is by value, gives 2148 for 2175 instructions. */
-static __inline__ cOmBase *childAtRange(cObj *b, int *frame, int idx)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    if (cOmBase_inRange(idx, 0, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* The part of joint no: from cloth's own table when it has one, else self's child. no is a
  * reference, so the joint number is read again in each arm (0x1049D4, 0x1049F4); by value, 2156
  * for 2175 instructions. */
@@ -43,7 +30,7 @@ static __inline__ cOmBase *partAt(cObj *self, CLOTH_INFO *cloth, int *frame,
     if (cloth->pPtbl != 0) {
         return cloth->pPtbl[no];
     }
-    return childAtRange(self, frame, no);
+    return cOmBase_childAtRangeFrame((cOmBase *)self, frame, no, 0);
 }
 
 /* p = the part of joint no, for a number already in a local. As a call to partAt, 2206 for 2175
@@ -52,7 +39,7 @@ static __inline__ cOmBase *partAt(cObj *self, CLOTH_INFO *cloth, int *frame,
     if (cloth->pPtbl != 0) {                                    \
         p = cloth->pPtbl[no];                                   \
     } else {                                                    \
-        p = childAtRange(self, &f.count, no);                   \
+        p = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);                   \
     }
 
 /* *ret = *a - *b; operator-, with its temporary. */

@@ -1,6 +1,7 @@
 #include "godhand/ADXStm.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
+#include "godhand/libcdvd.h"
 #include "godhand/adxbObj.h"
 #include "godhand/newlibString.h"
 #include "godhand/criFs.h"
@@ -123,10 +124,10 @@ int func_0032F2D8(int a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.dvCiCdSearchFile")))
-int dvCiCdSearchFile(int a0, int a1) {
+int dvCiCdSearchFile(sceCdlFILE *fp, const char *name) {
     int r;
     SRD_SetHistory(0x8000);
-    r = sceCdLayerSearchFile(a0, a1, D_003D90DC);
+    r = sceCdLayerSearchFile(fp, name, D_003D90DC);
     SRD_SetHistory(0x8001);
     return r;
 }

@@ -1,16 +1,16 @@
-/* cygnus-2.96: stream/SFD/sound singletons. */
-#include "godhand/criStm.h"
+/* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFMPVF_SearchVfrmData")))
-void *SFMPVF_SearchVfrmData(StmSys *w, void *key)
+SfdVfrm *SFMPVF_SearchVfrmData(SftimHn *hn, SfdFrm *frm)
 {
-    StmMgr *t = w->mgr;
-    char *e;
+    SfdWork *w = hn->mpv.work;
+    SfdFrm *e;
     int i;
 
-    for (i = 0, e = (char *)t->slot; i < t->num; i++, e += sizeof(StmSlot)) {
-        if (e == key) {
-            return w->ent[i];
+    for (i = 0, e = w->frm; i < w->nfrm; i++, e++) {
+        if (e == frm) {
+            return &hn->vfrm[i];
         }
     }
     return 0;
