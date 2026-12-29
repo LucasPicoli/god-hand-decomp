@@ -408,6 +408,7 @@
 !src/cod/001a8348.c
 !src/cod/001a86f8.c
 !src/cod/001a88b0.c
+!src/cod/001a9210.cc
 !src/cod/001a9688.c
 !src/cod/001aad88.c
 !src/cod/001ada70.c
@@ -696,6 +697,7 @@
 !src/cod/002f0058.c
 !src/cod/002f1750.c
 !src/cod/002f4230.c
+!src/cod/002f4290.c
 !src/cod/002f4b28.c
 !src/cod/002fbcc8.c
 !src/cod/002fbe08.c
@@ -769,6 +771,7 @@
 !src/cod/003183c0.c
 !src/cod/00319960.c
 !src/cod/00319968.c
+!src/cod/00319970.c
 !src/cod/0031a650.c
 !src/cod/0031bd78.c
 !src/cod/0031be58.c
@@ -1926,6 +1929,7 @@
 !src/cod/003187d8.c
 !src/cod/002c8b68.c
 !src/cod/002b6768.c
+!src/cod/002b6da0.c
 !src/cod/0039a140.c
 !src/cod/001e5268.c
 !src/cod/00122a50.c
@@ -2032,6 +2036,7 @@
 !src/cod/001bd178.c
 !src/cod/00306fc0.c
 !src/cod/0017b940.c
+!src/cod/0017c028.cc
 !src/cod/001f8550.c
 !src/cod/00148f50.c
 !src/cod/0034bfa8.c
@@ -2068,6 +2073,7 @@
 !src/cod/002cbdc0.c
 !src/cod/002833d8.c
 !src/cod/00283aa8.c
+!src/cod/00283c70.cc
 !src/cod/00381010.c
 !src/cod/00148200.c
 !src/cod/0015fd18.c
@@ -2939,6 +2945,7 @@
 !src/cod/003217b8.cc
 !src/cod/00145410.c
 !src/cod/0014a338.c
+!src/cod/0014a3e8.cc
 !src/cod/001b7de8.c
 !src/cod/001ffe10.c
 !src/cod/002a7448.c
@@ -3649,6 +3656,7 @@
 !src/cod/001f6680.c
 !src/cod/001d5f50.c
 !src/cod/001496c0.c
+!src/cod/00149738.cc
 !src/cod/002f01b8.c
 !src/cod/00166540.c
 !src/cod/002b3240.c
@@ -3866,6 +3874,7 @@
 !src/cod/002a96d8.c
 !src/cod/002acbe8.c
 !src/cod/002ad288.c
+!src/cod/002ad2b8.cc
 !src/cod/002b12a0.c
 !src/cod/002b17f8.c
 !src/cod/002b2058.c
@@ -4090,6 +4099,7 @@
 !src/cod/002e0b78.c
 !src/cod/002e0c80.c
 !src/cod/002e63c0.c
+!src/cod/002e64b0.c
 !src/cod/002f2898.c
 !src/cod/002f6b40.c
 !src/cod/003057d0.c
@@ -4116,6 +4126,7 @@
 !src/cod/0031c238.c
 !src/cod/0031c350.c
 !src/cod/0031c4e0.c
+!src/cod/0031c5c0.c
 !src/cod/0031c950.c
 !src/cod/0031ca88.c
 !src/cod/0031cb80.c
@@ -4511,6 +4522,7 @@
 !src/cod/00305c20.c
 !src/cod/00305e88.c
 !src/cod/00306528.c
+!src/cod/003066d0.c
 !src/cod/00306838.c
 !src/cod/00306900.c
 !src/cod/00312b00.c
@@ -4675,6 +4687,7 @@
 !src/cod/002da468.c
 !src/cod/002db0d0.c
 !src/cod/002df860.c
+!src/cod/002df950.cc
 !include/godhand/messPanel.h
 !src/cod/002f2250.c
 !src/cod/002f3f30.c
@@ -4693,6 +4706,7 @@
 !src/cod/003092e0.c
 !src/cod/0030b298.c
 !src/cod/0030da08.c
+!src/cod/0030dad8.c
 !src/cod/0030e660.c
 !src/cod/0030eee8.c
 !src/cod/0030f090.c
@@ -4844,6 +4858,7 @@
 !src/cod/002d34a8.c
 !src/cod/00100ce0.c
 !src/cod/001c26b8.c
+!src/cod/001c28a0.cc
 !src/cod/002bc470.c
 !src/cod/0025de58.c
 !include/godhand/globals.h
