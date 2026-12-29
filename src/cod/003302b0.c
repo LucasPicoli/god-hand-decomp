@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/ps2rna.h"
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 
@@ -25,13 +26,13 @@ void PS2RNA_SetPlaySw(void *a0, int a1) {
 }
 
 __attribute__((section(".text.PS2RNA_SetDiscardSw")))
-void PS2RNA_SetDiscardSw(void *a0, int a1) {
+void PS2RNA_SetDiscardSw(RnaObj *rna, int sw) {
     if (D_003E0710 != 1) {
-        *(char*)((char*)a0 + 0x5B) = a1;
+        rna->discardsw = sw;
         return;
     }
     if (D_003E0708 > 0) {
-        *(char*)((char*)a0 + 0x5B) = a1;
+        rna->discardsw = sw;
     }
 }
 

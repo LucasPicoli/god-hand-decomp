@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern void func_00328E18(void *a0, int a1);
@@ -19,9 +20,9 @@ void ADXSTM_SetPause(void *obj, int a1) {
 }
 
 __attribute__((section(".text.func_00329D38")))
-void func_00329D38(void *obj, int a1) {
+void func_00329D38(AdxPly *adxt, SjObj *sj) {
     NoOp_33E6A8();
-    adxt_StartSj(obj, a1);
+    adxt_StartSj(adxt, (int)sj);    /* cast: it takes an int */
     NoOp_33E6B0();
 }
 

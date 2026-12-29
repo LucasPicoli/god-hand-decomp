@@ -1,11 +1,11 @@
 /* sn-2.95.3-136: menu list cursor/refresh states (0x385078..). */
 
+#include "godhand/adxPly.h"
 #include "godhand/menuCtl.h"
 
 extern void func_0032BDC0(int handle, int a1, int idx);
 extern int func_0032A4A8(int handle);
 extern int func_0032A530(int handle);
-extern int func_0032A5B8(int handle);
 extern int func_0032A648(int handle);
 extern unsigned int func_00380870(unsigned int a0);
 
@@ -41,12 +41,12 @@ void func_00385138(MenuCtl *ctl)
 {
     MenuInfo *info = &ctl->list.info;
 
-    if (GuardedCall_00329FD0_329F98(info->handle) < 2) {
+    if (GuardedCall_00329FD0_329F98((AdxPly *)info->handle) < 2) {
         return;
     }
     info->f00 = func_0032A4A8(info->handle);
     info->f04 = func_0032A530(info->handle);
-    info->f08 = func_0032A5B8(info->handle);
+    info->f08 = func_0032A5B8((AdxPly *)info->handle);
     info->f0C = func_0032A648(info->handle);
     func_00380EB0(ctl, info, &ctl->list);
     ctl->state = 0;
@@ -60,12 +60,12 @@ void func_0037FF98(MenuCtl *ctl)
     MenuList *list = &ctl->list;
     MenuInfo *info = &ctl->list.info;
 
-    if (GuardedCall_00329FD0_329F98(info->handle) < 2) {
+    if (GuardedCall_00329FD0_329F98((AdxPly *)info->handle) < 2) {
         return;
     }
     info->f00 = func_0032A4A8(info->handle);
     info->f04 = func_0032A530(info->handle);
-    info->f08 = func_0032A5B8(info->handle);
+    info->f08 = func_0032A5B8((AdxPly *)info->handle);
     info->f0C = func_0032A648(info->handle);
     func_00380EB0(ctl, info, list);
     /* retail stores the table's count before converting it */

@@ -25,7 +25,6 @@ typedef struct {
     int f9C;
 } AdxSjHdrHn;
 
-extern int Obj3270_GetVia4_Obj33C8_10_77D0(AdxSjHdrHn *hn);
 extern int func_003279A0(AdxSjHdrHn *hn);
 extern int ADX_DecodeFooter(char *p, int len, short *out);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);

@@ -1,41 +1,27 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criFs.h"
 #include "godhand/devPath.h"
+#include "godhand/criAix.h"
 
-extern void ADXSTM_BindFileNw(int a0, int a1, int a2, int a3, int a4);
-extern void func_00328C80(int a0, int a1, int a2);
-extern void func_003280D8(int a0, int a1);
-extern void ADXSTM_SetEos(int a0, int a1);
-extern void func_0032F4B8(int a0, int a1);
-extern void AIXSJD_Start(int a0);
+extern void ADXSTM_BindFileNw(ADXStm *stm, char *fname, int dir, int ofst, int nsct);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
 extern void SFLIB_SetErr(int a0, int a1);
 
 __attribute__((section(".text.aixp_start_stm")))
-void aixp_start_stm(void *a0) {
-    int i = 0;
-    ADXSTM_ReleaseFileNw(*(int *)((char *)a0 + 8));
-    {
-        void *o = *(void **)((char *)a0 + 0x90);
-        (*(void (**)(void *))(*(char **)o + 0x14))(o);
-    }
-    if (*(signed char *)((char *)a0 + 3) > 0) {
-        void **p = (void **)((char *)a0 + 0x94);
-        do {
-            void *o = *p++;
-            (*(void (**)(void *))(*(char **)o + 0x14))(o);
-            i++;
-        } while (i < *(signed char *)((char *)a0 + 3));
-    }
-    ADXSTM_BindFileNw(*(int *)((char *)a0 + 8), *(int *)((char *)a0 + 0x1D0),
-                  *(int *)((char *)a0 + 0x1D4), *(int *)((char *)a0 + 0x1D8),
-                  *(int *)((char *)a0 + 0x1DC));
-    func_00328C80(*(int *)((char *)a0 + 8), *(int *)((char *)a0 + 0x118) / 2, 0x7FFFFFFF);
-    func_003280D8(*(int *)((char *)a0 + 8), 0);
-    ADXSTM_SetEos(*(int *)((char *)a0 + 8), 3);
-    func_003281C8(*(int *)((char *)a0 + 8));
-    func_0032F4B8(*(int *)((char *)a0 + 4), 1);
-    AIXSJD_Start(*(int *)((char *)a0 + 4));
+void aixp_start_stm(AixpHn *hn) {
+    int i;
+
+    ADXSTM_ReleaseFileNw(hn->stm);
+    hn->sj->vt->reset(hn->sj);
+    for (i = 0; i < hn->ntrk; i++)
+        hn->trkSj[i]->vt->reset(hn->trkSj[i]);
+    ADXSTM_BindFileNw(hn->stm, hn->fname, hn->dir, hn->fileOfst, hn->fileNsct);
+    func_00328C80(hn->stm, hn->unk118 / 2, 0x7FFFFFFF);
+    func_003280D8(hn->stm, 0);
+    ADXSTM_SetEos(hn->stm, 3);
+    func_003281C8(hn->stm);
+    func_0032F4B8(hn->dmx, 1);
+    AIXSJD_Start(hn->dmx);
 }
 
 __attribute__((section(".text.htci_is_inc_colon")))

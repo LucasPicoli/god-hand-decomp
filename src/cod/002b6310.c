@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/adxPly.h"
 #include "godhand/ac3Hdr.h"
 #include "godhand/sjFeedCtl.h"
 
@@ -27,9 +28,9 @@ __attribute__((section(".text.func_00335CE0")))
 void func_00335CE0(void) {}
 
 __attribute__((section(".text.ADXT_Stop")))
-void ADXT_Stop(int a0) {
-    NoOp_33E6A8(a0);
-    adxt_Stop(a0);
+void ADXT_Stop(AdxPly *adxt) {
+    NoOp_33E6A8((int)adxt);     /* casts: both take the handle as an int */
+    adxt_Stop((int)adxt);
     NoOp_33E6B0();
 }
 
@@ -51,11 +52,11 @@ cVec *func_002B6310(cVec *out, cNode *self) {
 }
 
 __attribute__((section(".text.func_00328098")))
-int func_00328098(int a0)
+int func_00328098(ADXStm *stm)
 {
     int r;
-    Obj3290_Tramp_0033E6A8_9070(a0);
-    r = func_003280D0(a0);
+    Obj3290_Tramp_0033E6A8_9070((int)stm);  /* cast: it takes an int */
+    r = func_003280D0(stm);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }

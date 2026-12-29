@@ -124,6 +124,28 @@ void Obj33F8_SetFlag_D003EB850_FB68(void) {
     D_003EB850 = 1;
 }
 
+/* Decodes the queued blocks of a started decoder, updating its delay samples and key, and marks the
+ * pass ended. An odd block count from a stereo pass sets D_003EB850. */
+__attribute__((section(".text.ADXPD_ExecHndl")))
+void ADXPD_ExecHndl(AdxDec *dec)
+{
+    if (dec->stat == ADXPD_STAT_START)
+        dec->stat = ADXPD_STAT_DECODE;
+    if (dec->stat == ADXPD_STAT_DECODE) {
+        if (dec->nch == 1) {
+            dec->ndecblk = ADX_DecodeMono4(dec->ibuf, dec->nblk, dec->obufL, dec->dlyL, dec->coef0,
+                                           dec->coef1, &dec->key, dec->keyMul, dec->keyAdd);
+        } else {
+            dec->ndecblk = ADX_DecodeSte4(dec->ibuf, dec->nblk, dec->obufL, dec->dlyL, dec->obufR,
+                                          dec->dlyR, dec->coef0, dec->coef1, &dec->key, dec->keyMul,
+                                          dec->keyAdd);
+            if (dec->ndecblk % 2 == 1)
+                Obj33F8_SetFlag_D003EB850_FB68();
+        }
+        dec->stat = ADXPD_STAT_END;
+    }
+}
+
 /* ── Simple tail-call trampolines (addiu; sd $ra; ld $ra; j target) ─────── */
 
 /* Obj33F8_Tramp_0033B658_FC70 → j Forward33B568_33B658 */

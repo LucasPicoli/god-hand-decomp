@@ -1,3 +1,4 @@
+#include "godhand/ADXStm.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
@@ -95,10 +96,10 @@ void adxstm_Destroy(char *a0) {
 }
 
 __attribute__((section(".text.func_00328C80")))
-int func_00328C80(int a0, int a1, int a2) {
+int func_00328C80(ADXStm *stm, int a, int b) {
     int r;
     Obj3290_Tramp_0033E6A8_9070();
-    r = func_00328CD8(a0, a1, a2);
+    r = func_00328CD8(stm, a, b);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }

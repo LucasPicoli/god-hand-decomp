@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/mwsfHn.h"
+#include "godhand/criAix.h"
 
-extern void func_0032E770(void *a0);
 extern void Forward33B658_3389F8(void);
 extern void sjmem_GetChunk(int a0, int a1, int a2, int a3);
 extern void Forward33B670_338A10(void);

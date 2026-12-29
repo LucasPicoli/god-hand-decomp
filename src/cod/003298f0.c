@@ -13,11 +13,7 @@ extern void func_00329898(AdxPly *ply);
 extern void adxt_Stop(AdxPly *ply);
 extern void ADXRNA_Destroy(void *p);
 extern void ADXSJD_Destroy(void *p);
-extern void ADXSTM_EntryEosFunc(int stm, int a, int b);
-extern void ADXSTM_Destroy(int stm);
 extern void func_00335500(void *p);
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 extern void ADXAMP_Destroy(void *amp);
 extern SfdDecCfgA D_00766BA8;
 extern SfdDecCfgB D_00766BD0;
@@ -91,7 +87,7 @@ __attribute__((section(".text.adxt_Destroy")))
 void adxt_Destroy(AdxPly *ply)
 {
     int i;
-    int stm;
+    ADXStm *stm;
     void *p;
     SjObj *sj;
 

@@ -3,9 +3,7 @@
 #include "godhand/Obj3290Pool.h"
 
 extern void cvFsClose(int a0);
-extern void func_0033F1A8(int a0, int a1);
 extern void func_00330BB0(int a0, int a1, int a2);
-extern void func_003280D8(int a0, int a1);
 
 __attribute__((section(".text.func_003288E0")))
 void func_003288E0(void *a0)
@@ -43,7 +41,7 @@ void func_003288E0(void *a0)
                     int r = cvFsOpen(*(int *)(s0 + 0x50), *(int *)(s0 + 0x54), 0);
                     *(int *)(s0 + 0x8) = r;
                     if (r == 0) {
-                        func_0033F1A8((int)&D_00451ED0, *(int *)(s0 + 0x50));
+                        func_0033F1A8(D_00451ED0, *(const char **)(s0 + 0x50));
                         *(char *)(s0 + 0x1) = 4;
                         *(char *)(s0 + 0x49) = 0;
                         *(char *)(s0 + 0x45) = 0;
@@ -80,11 +78,11 @@ void func_003288E0(void *a0)
                         *(int *)(s0 + 0x14) = s1 - v1;
                         *(int *)(s0 + 0x10) = (s1 - v1) << 11;
                     }
-                    func_003280D8((int)s0, 0);
+                    func_003280D8((ADXStm *)s0, 0);
                     *(char *)(s0 + 0x45) = 0;
                     if (cvFsGetStat(*(int *)(s0 + 0x8)) == 3) {
                         int t2;
-                        func_0033F1A8((int)&D_00451F00, *(int *)(s0 + 0x50));
+                        func_0033F1A8(D_00451F00, *(const char **)(s0 + 0x50));
                         t2 = *(int *)(s0 + 0x8);
                         if (t2 != 0) {
                             *(int *)(s0 + 0x8) = 0;

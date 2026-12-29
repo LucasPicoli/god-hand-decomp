@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criAix.h"
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
 #include "godhand/sfpts.h"
 
-extern void func_00329D38(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
 extern void func_003A52F0(int a0, int a1, int a2);
 extern int MPSLIB_CheckHn();
@@ -36,22 +36,12 @@ extern void MEM_Copy(int a0, int a1, int a2);
 extern void sfadxt_PutDataChunk(void *a0, int a1, int *out);
 
 __attribute__((section(".text.aixp_start_track")))
-void aixp_start_track(int *a0) {
-    int s2, s3;
-    int *s1, *s0;
-    s0 = a0;
-    s3 = 0;
-    s2 = func_0032F4C8(*(int *)((char *)s0 + 4));
-    if (s2 > 0) {
-        s1 = (int *)((char *)s0 + 0xC);
-        s0 = (int *)((char *)s0 + 0x94);
-        do {
-            func_00329D38(*s1, *s0);
-            s1++;
-            s0++;
-            s3++;
-        } while (s3 < s2);
-    }
+void aixp_start_track(AixpHn *hn) {
+    int i;
+    int n = func_0032F4C8(hn->dmx);
+
+    for (i = 0; i < n; i++)
+        func_00329D38(hn->adxt[i], hn->trkSj[i]);
 }
 
 __attribute__((section(".text.SFD_SetOutVol")))

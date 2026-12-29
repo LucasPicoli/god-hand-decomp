@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criAix.h"
 #include "godhand/Obj3290Pool.h"
 
 extern void ADXSTM_BindFileNw(void *a0);
@@ -44,12 +45,12 @@ void adxstm_ReleaseFileNw(char *a0)
 
 
 __attribute__((section(".text.AIXSJD_Start")))
-int AIXSJD_Start(int *a0)
+int AIXSJD_Start(AixDmx *dmx)
 {
     Obj33F8_Tramp_0033B658_FC70();
-    a0[4] = 0;
-    a0[2] = 0;
-    a0[3] = 0;
-    *((char *)a0 + 1) = 1;
+    dmx->unk10 = 0;
+    dmx->total = 0;
+    dmx->unk0C = 0;
+    dmx->stat = 1;
     return Obj33F8_Tramp_0033B670_FC88();
 }

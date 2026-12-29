@@ -1,4 +1,5 @@
 /* Struct: CGObj3260_t — dispatch/trampoline object; byte flag +0x1, indirect target +0xC (mostly tail-call trampolines). */
+#include "godhand/ps2rna.h"
 #include "godhand/adxsjd.h"
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
@@ -13,20 +14,18 @@ extern void PS2RNA_ResetSpu2CoreNo(int a0);
 extern void PS2RNA_Init(void);
 extern void PS2RNA_Finish(void);
 extern void func_00337DE0(void);
-extern void PS2RNA_SetTransSw(int, int);  /* K&R: accepts any args */
+extern void PS2RNA_SetTransSw(RnaObj *rna, int sw);
 extern void PS2RNA_Destroy();  /* K&R: accepts any args */
-extern void PS2RNA_SetPlaySw(int, int);  /* K&R: accepts any args */
-extern int PS2RNA_GetNumData(int);
+extern void PS2RNA_SetPlaySw(RnaObj *rna, int sw);
+extern int PS2RNA_GetNumData(RnaObj *rna);
 extern int PS2RNA_GetNumRoom(int *a0);
 extern void PS2RNA_ExecServer(void);
-extern void PS2RNA_SetNumChan(void);
-extern void PS2RNA_SetSfreq(void);
+extern void PS2RNA_SetNumChan(RnaObj *rna, int nch);
+extern void PS2RNA_SetSfreq(RnaObj *rna, int sfreq);
 extern void PS2RNA_SetOutVol(void);
 extern void PS2RNA_SetOutPan(int, int, int);
 extern void PS2RNA_SetOutBalance(int, int);
-extern int PS2RNA_SetBitPerSmpl(long handle, long bitsPerSample);
 extern void func_003388B0(void);
-extern void func_003A52F0(void *a0, int a1, int a2);
 
 /* ── Extern globals ─────────────────────────────────────────────────────── */
 extern int D_003CF9E8;      /* reference counter for D_003CF9F0 region      */
@@ -42,11 +41,11 @@ void func_00326020(int v) {
     Obj0000_Set_D_003DA394_335348(v);
     Obj0000_Set_D_003D9DD8_3331C0(v);
 }
-extern void vsprintf(void *a0, void *a1, void *a2);
+extern void vsprintf(void *a0, const void *a1, void *a2);
 extern void func_003B1F28();
 
 __attribute__((section(".text.ADXPS2_PrintfErr")))
-void ADXPS2_PrintfErr(void *a0, ...)
+void ADXPS2_PrintfErr(const char *a0, ...)
 {
     char buf[0x80];
     if (D_003CF9E0 != 2) {
@@ -209,7 +208,6 @@ AdxSjd *AdxSjd_create(int owner, int nsj, int *sj)
     return slot;
 }
 extern void Forward33B658_33E678(void);
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern void Forward33B670_33E690(void);
 
 __attribute__((section(".text.ADXSJD_Destroy")))
@@ -254,7 +252,7 @@ void StoreArgAndUpdateChildB(void *obj, int a1) {
 /* Pattern: addiu; sd $ra; jal RefreshEntryIfActive; nop; ld $ra; move $v0,$zero; jr $ra; addiu */
 extern void RefreshEntryIfActive(void);
 __attribute__((section(".text.Obj3260_CallReturn0_003388F8_D498")))
-int Obj3260_CallReturn0_003388F8_D498(void) { RefreshEntryIfActive(); return 0; }
+int Obj3260_CallReturn0_003388F8_D498(RnaObj *rna, void *info) { RefreshEntryIfActive(); return 0; }
 
 /* ── Simple trampolines (addiu; sd $ra; ld $ra; j target; addiu) ────────── */
 /* 5 insns each: prologue saves $ra, epilogue restores $ra then tail-jumps.  */
@@ -285,20 +283,20 @@ void Obj3260_Tramp_00337DE0_D2C0(void) { func_00337DE0(); }
 
 /* Obj3260_Tramp_003382A0_D320 → j PS2RNA_SetTransSw */
 __attribute__((section(".text.Obj3260_Tramp_003382A0_D320")))
-void Obj3260_Tramp_003382A0_D320(int a0, int a1) {
-    PS2RNA_SetTransSw(a0, a1);
+void Obj3260_Tramp_003382A0_D320(RnaObj *rna, int sw) {
+    PS2RNA_SetTransSw(rna, sw);
 }
 
 /* Obj3260_Tramp_00338338_D338 → j PS2RNA_SetPlaySw */
 __attribute__((section(".text.Obj3260_Tramp_00338338_D338")))
-void Obj3260_Tramp_00338338_D338(int a0, int a1) {
-    PS2RNA_SetPlaySw(a0, a1);
+void Obj3260_Tramp_00338338_D338(RnaObj *rna, int sw) {
+    PS2RNA_SetPlaySw(rna, sw);
 }
 
 /* Obj3260_Tramp_003383B0_D358 → j PS2RNA_GetNumData */
 __attribute__((section(".text.Obj3260_Tramp_003383B0_D358")))
-int Obj3260_Tramp_003383B0_D358(int a0) {
-    return PS2RNA_GetNumData(a0);
+int Obj3260_Tramp_003383B0_D358(RnaObj *rna) {
+    return PS2RNA_GetNumData(rna);
 }
 
 /* Returns PS2RNA_GetNumRoom(rna): a tail call (j PS2RNA_GetNumRoom). */
@@ -313,11 +311,11 @@ void Obj3260_Tramp_00338638_D390(void) { PS2RNA_ExecServer(); }
 
 /* Obj3260_Tramp_003386E0_D3B0 → j PS2RNA_SetNumChan */
 __attribute__((section(".text.Obj3260_Tramp_003386E0_D3B0")))
-void Obj3260_Tramp_003386E0_D3B0(void) { PS2RNA_SetNumChan(); }
+void Obj3260_Tramp_003386E0_D3B0(RnaObj *rna, int nch) { PS2RNA_SetNumChan(rna, nch); }
 
 /* Obj3260_Tramp_00338710_D3C8 → j PS2RNA_SetSfreq */
 __attribute__((section(".text.Obj3260_Tramp_00338710_D3C8")))
-void Obj3260_Tramp_00338710_D3C8(void) { PS2RNA_SetSfreq(); }
+void Obj3260_Tramp_00338710_D3C8(RnaObj *rna, int sfreq) { PS2RNA_SetSfreq(rna, sfreq); }
 
 /* Obj3260_Tramp_00338788_D3E0 → j PS2RNA_SetOutVol */
 __attribute__((section(".text.Obj3260_Tramp_00338788_D3E0")))
@@ -337,7 +335,7 @@ void Obj3260_Tramp_00338818_D410(int a0, int a1) {
 
 /* Obj3260_Tramp_00338848_D428 → j PS2RNA_SetBitPerSmpl */
 __attribute__((section(".text.Obj3260_Tramp_00338848_D428")))
-void Obj3260_Tramp_00338848_D428(long handle, long bitsPerSample) { PS2RNA_SetBitPerSmpl(handle, bitsPerSample); }
+void Obj3260_Tramp_00338848_D428(RnaObj *rna, int bps) { PS2RNA_SetBitPerSmpl(rna, bps); }
 
 /* Obj3260_Tramp_003388B0_D468 → j func_003388B0 */
 __attribute__((section(".text.Obj3260_Tramp_003388B0_D468")))
@@ -364,13 +362,13 @@ __attribute__((section(".text.Obj3260_NoOp_D2B8")))
 void Obj3260_NoOp_D2B8(void) {}
 
 __attribute__((section(".text.Obj3260_NoOp_D490")))
-void Obj3260_NoOp_D490(void) {}
+void Obj3260_NoOp_D490(RnaObj *rna, int nsmpl) {}
 
 /* ── Byte getter ────────────────────────────────────────────────────────── */
 /* Obj3260_GetByte_1_D778: jr $ra; lb $v0, 0x1($a0) — signed byte in delay slot      */
 
 __attribute__((section(".text.Obj3260_GetByte_1_D778")))
-int Obj3260_GetByte_1_D778(char *a0) { return a0[1]; }
+int Obj3260_GetByte_1_D778(AdxSjd *sjd) { return sjd->unk01; }
 
 /* ── Struct initializer (15 insns, no jal/branch) ────────────────────────  */
 /* Store-rotation order: cygnus rotates the last source store to the front  */

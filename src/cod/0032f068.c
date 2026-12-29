@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criAix.h"
 #include "godhand/globals.h"
 
 extern void Thunk_func_0033B658(void *sp);
@@ -20,23 +21,12 @@ void sftim_AddHnVbIn(char *a0) {
 }
 
 __attribute__((section(".text.aixp_set_track_lnk_sw")))
-void aixp_set_track_lnk_sw(int *a0, int a1) {
-    int *s0;
-    int *s1;
-    int s2;
-    int n;
+void aixp_set_track_lnk_sw(AixpHn *hn, int sw) {
+    int i;
+    int n = func_0032F4C8(hn->dmx);
 
-    s0 = a0;
-    s2 = a1;
-    n = func_0032F4C8(*(int *)((char *)s0 + 4));
-    if (n <= 0) return;
-    s1 = s0 + 3;
-    s0 = (int *)n;
-    do {
-        ADXT_SetLnkSw(*s1, s2);
-        s1++;
-        s0 = (int *)((int)s0 - 1);
-    } while (s0 != 0);
+    for (i = 0; i < n; i++)
+        ADXT_SetLnkSw(hn->adxt[i], sw);
 }
 
 __attribute__((section(".text.SFBUF_RingSetDlm")))

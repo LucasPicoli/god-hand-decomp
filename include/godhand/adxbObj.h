@@ -147,6 +147,8 @@ extern ADX_BASIC D_003E9D60[ADXB_NUM];
 
 /* A free decoder for up to maxnch channels, its output ring set, or 0 when none is left. */
 extern ADX_BASIC *ADXB_Create(int maxnch, Sint16 *pcmbuf, int pcmbsize, int pcmbdist);
+/* The default getwrfunc: the write position and room of obj (an ADX_BASIC), and its ring. */
+extern Sint32 func_0033C770(void *obj, Sint32 *wpos, Sint32 *nroom, Sint32 *lp_nsmpl);
 /* Returns the decoder to the pool. */
 extern void ADXB_Destroy(ADX_BASIC *self);
 /* Sets the parameters of a stream without a header (ADXB_DEF_*, defFmt). */

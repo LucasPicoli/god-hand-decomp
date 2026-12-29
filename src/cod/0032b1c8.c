@@ -1,5 +1,6 @@
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
+#include "godhand/adxsjd.h"
 
 typedef struct AdxLoopHn {
     char pad0[2];
@@ -14,9 +15,7 @@ typedef struct AdxLoopHn {
     int lpPos;
 } AdxLoopHn;
 
-extern int Obj3270_GetField_30(void *);
 extern int ADXSJD_GetLpStartOfst(void *);
-extern int GetVia4_Obj33C8_GetField_34_7878_327878(void *);
 
 __attribute__((section(".text.adxt_SetLpFlg")))
 void adxt_SetLpFlg(AdxLoopHn *adxt, int flg)

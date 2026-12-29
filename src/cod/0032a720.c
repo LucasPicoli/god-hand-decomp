@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/adxsjd.h"
 typedef struct {
     char pad0[3];
     signed char nch;
@@ -13,7 +14,6 @@ typedef struct {
 
 extern void func_0033F130(const char *msg);
 extern int ADXSJD_GetDefPan(int sj, int ch);
-extern int Obj3270_GetVia4_0033CE98_77A0(int sj);
 extern void Obj3260_Tramp_003387C8_D3F8(int rna, int ch, int pan);
 
 __attribute__((section(".text.adxt_SetOutPan")))
@@ -36,7 +36,8 @@ void adxt_SetOutPan(AdxPanHn *a, int ch, int pan)
     if (D_003C7410 != 0) {
         out = 0;
     } else if (pan == -128) {
-        if (Obj3270_GetVia4_0033CE98_77A0(a->sj) == 2)
+        /* cast: the joint is held as an int */
+        if (Obj3270_GetVia4_0033CE98_77A0((void *)a->sj) == 2)
             out = ch == 0 ? -15 : 15;
         else
             out = 0;

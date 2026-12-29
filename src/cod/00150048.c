@@ -21,7 +21,6 @@ extern void Deci2Call(int a, int *b);
 extern void cSndSeVoice_Init(void *a);
 extern void cIDParam_initialize(void *a);
 extern void Setup_00309028_309028(void *a0);
-extern void ADXT_Stop(void *p);
 extern void func_0032B300(void *p, int b);
 extern void func_0032A6D0(void *p);
 extern void func_0032DB70(void *p);

@@ -1,11 +1,12 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/ADXStm.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/criAix.h"
 #include "godhand/criFs.h"
 #include "godhand/criSj.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void *);
-extern void func_00328488(void *, void *);
+extern void func_00328488(ADXStm *, int);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void *);
 extern void adxt_Pause(void *, void *);
@@ -38,9 +39,9 @@ void CustomIDWork_ResetColorAnim(CustomIDWork *self) {
 }
 
 __attribute__((section(".text.ADXSTM_SetEos")))
-void ADXSTM_SetEos(void *a0, void *a1) {
-    Obj3290_Tramp_0033E6A8_9070(a0);
-    func_00328488(a0, a1);
+void ADXSTM_SetEos(ADXStm *stm, int sct) {
+    Obj3290_Tramp_0033E6A8_9070(stm);
+    func_00328488(stm, sct);
     Obj3290_Tramp_0033E6B0_9088();
 }
 

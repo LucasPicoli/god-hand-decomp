@@ -23,6 +23,19 @@ typedef struct AdxfPtInfo {
 
 extern AdxfPtInfo *D_003EB308[];
 
+/* One entry of the command history adxf_SetCmdHstry keeps (0x3228C0). */
+typedef struct AdxfCmdHstry {
+    unsigned char cmd;                  /* 0x00 */
+    unsigned char fg;                   /* 0x01 0 on the call that counts it */
+    short ncall;                        /* 0x02 */
+    int prm[3];                         /* 0x04 */
+} AdxfCmdHstry;
+
+#define ADXF_HSTRY_NUM 16
+
+extern AdxfCmdHstry D_003EB710[ADXF_HSTRY_NUM];
+extern unsigned short D_003EB810[16];   /* calls of each command */
+
 extern int adxf_ChkPrmPt(int ptid, void *ptinfo);
 extern int adxf_GetFnameRangeEx(int ptid, int flid, char *fname, void **dir, int *ofst, int *fnsct, int *fsize);
 

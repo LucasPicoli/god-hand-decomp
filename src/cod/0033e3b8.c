@@ -41,3 +41,16 @@ void ADXB_ExecOneWav4(ADX_BASIC *adxb)
         adxb->stat = 3;
     }
 }
+
+/* One decode step of a WAV stream, by its sample coding; another coding decodes nothing. */
+__attribute__((section(".text.ADXB_ExecOneWav")))
+void ADXB_ExecOneWav(ADX_BASIC *adxb)
+{
+    if (adxb->cdctype == ADXB_CDC_4BIT) {
+        ADXB_ExecOneWav4(adxb);
+    } else if (adxb->cdctype == ADXB_CDC_PCM8) {
+        ADXB_ExecOneWav8(adxb);
+    } else if (adxb->cdctype == ADXB_CDC_PCM16) {
+        func_0033E0A8(adxb);
+    }
+}

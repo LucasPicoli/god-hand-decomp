@@ -8,7 +8,6 @@
 
 extern void *D_003D1420;
 
-extern void ADXT_Stop(AdxPly *adxt);
 extern void func_003B9AF8(AdxPly *adxt);
 extern void Obj3260_TrampVia0C_00337B30_D220(AdxPly *adxt, int v);
 extern void Obj3260_TrampVia0C_00337B80_D238(AdxPly *adxt, int v);
@@ -18,7 +17,6 @@ extern void func_003B9D48(void *a0, void *a1);
 extern void Forward33B658_325C60(void);
 extern void Forward33B670_325C78(void);
 extern int AC3CNV_Create(int a, int b);
-extern void func_0033F1A8(char *a, char *b);
 extern void CriServer_setFreq(CriServer *self, int freq);
 extern void AC3LINK_DetachAc3(char *obj);
 

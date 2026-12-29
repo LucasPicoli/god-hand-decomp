@@ -3,7 +3,7 @@
 #include "godhand/globals.h"
 
 extern void Obj33F8_Tramp_0033F130_FCB0(void *a0);
-extern int aixp_set_hardware_vol(void *a0, int a1, int a2);
+extern void aixp_set_hardware_vol(void *a0, int a1, int a2);
 
 /* Needs c_flags_drop -f=-freorder-blocks (like 0032dd18.c / 0032b7.c):
    with the global flag the self == 0 block is moved to the end. */

@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criAix.h"
 
 extern int Obj33F8_Tramp_0033B658_FC70(void *a0);
-extern void aixp_set_reload_time_sub(void *a0);
 extern int Obj33F8_Tramp_0033B670_FC88(void);
 
 __attribute__((section(".text.aixp_SetReloadTime")))

@@ -33,7 +33,12 @@ typedef unsigned int Uint32;
 #define ADXHDR_ERR_FORMAT    (-2)
 
 /* Byte-swapped reads of a big-endian field. */
-#define ADXHDR_SWAP16(x)   ((((Uint16)(x)) >> 8) | ((((Uint16)(x)) << 8) & ~0xff))
+/* A 16-bit field as a signed or unsigned value, x being the big-endian halfword read; the same form
+ * as in 3s-decomp's adx_dcd.c (github.com/crowded-street/3s-decomp). The outer casts give the
+ * field its width and sign. */
+#define ADXHDR_S16(x)      ((Sint16)((((x) & 0xFF00) >> 8) | (((x) << 8) & 0xFF00)))
+/* cast: as above */
+#define ADXHDR_U16(x)      ((Uint16)((((x) & 0xFF00) >> 8) | (((x) << 8) & 0xFF00)))
 #define ADXHDR_SWAP16B(p)  (((Uint8 *)(p))[1] | ((*(Uint16 *)(p) << 8) & ~0xff))
 #define ADXHDR_SWAP32(x)   ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 #define ADXHDR_GB(p, i)    ((Uint8)(p)[i])

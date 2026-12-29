@@ -11,6 +11,10 @@
 extern int adxm_ResumeThread(int thid);
 extern int adxm_SuspendThread(int thid);     /* server suspend */
 extern void func_00325290(int thid);
+/* Wakes server thread thid. */
+extern void func_00325240(int thid);
+/* Runs the vsync server functions. */
+extern int ADXMNG_CallVintServerFunctions(void);
 /* Set up the manager threads at arg's priorities, or the defaults when arg is 0. */
 extern void ADXM_SetupThrd(AdxmInitArg *arg);
 /* The SVM lock and unlock callbacks; arg is the callback argument, unused. */

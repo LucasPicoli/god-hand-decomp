@@ -4,8 +4,8 @@
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/adxmThread.h"
 
-extern volatile int D_003C7418;
 extern char D_003C7420[];
 extern char D_00451AC0[];
 extern void ADXCRS_Init(void);

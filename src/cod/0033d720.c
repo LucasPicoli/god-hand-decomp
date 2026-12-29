@@ -1,10 +1,9 @@
 /* cygnus-2.96: ADXB_ExecOneAdx, one ADX decode step. Asks getwrfunc for the write position and
  * starts the block decoder. When the pass has ended, runs the output through the Pro Logic II
  * encoder if there is one, wraps the ring and reports the pass to addwrfunc. */
+#include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
 
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 
 __attribute__((section(".text.ADXB_ExecOneAdx")))
 void ADXB_ExecOneAdx(ADX_BASIC *adx)
@@ -33,4 +32,29 @@ void ADXB_ExecOneAdx(ADX_BASIC *adx)
     ADXPD_Reset(adx->xpd);
     adx->addwrfunc(adx->addwrobj, adx->ndeclen, adx->ndecsmpl);
     adx->stat = 3;
+}
+
+/* One decode step of a stream, by its format (one it doesn't know decodes nothing), then the
+ * decode callback when one is set. */
+__attribute__((section(".text.ADXB_ExecHndl")))
+void ADXB_ExecHndl(ADX_BASIC *adx)
+{
+    if (adx->fmttype == ADXB_FMT_ADX) {
+        ADXB_ExecOneAdx(adx);
+    } else if (adx->fmttype == ADXB_FMT_AHX) {
+        ADXB_ExecOneAhx(adx);
+    } else if (adx->fmttype == ADXB_FMT_SPSD) {
+        func_0033DBD8(adx);
+    } else if (adx->fmttype == ADXB_FMT_AIFF) {
+        ADXB_ExecOneAiff(adx);
+    } else if (adx->fmttype == ADXB_FMT_AU) {
+        ADXB_ExecOneAu(adx);
+    } else if (adx->fmttype == ADXB_FMT_WAV) {
+        ADXB_ExecOneWav(adx);
+    } else if (adx->fmttype == ADXB_FMT_AC3) {
+        ADXB_ExecOneAc3(adx);
+    }
+    if (adx->decCb != 0) {
+        adxb_dec_cb_proc(adx);
+    }
 }

@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 #include "godhand/criSj.h"
 #include "godhand/criAix.h"
 #include "godhand/globals.h"
@@ -52,7 +53,6 @@ extern void _IO_unbuffer_all(void);
 extern void M2V_Setup(void);
 extern void func_0036CCC8(int, int, int);
 extern void func_0033A140(void);
-extern void adxt_ExecHndl(int);
 extern void func_00335CD8(void);
 extern void LSC_ResetEntry(int);
 extern void func_00335CE0(void);
@@ -280,7 +280,7 @@ void SJUNI_Finish(void) {
 __attribute__((section(".text.func_0032CFC8")))
 void func_0032CFC8(int a0) {
     NoOp_33E6A8();
-    adxt_ExecHndl(a0);
+    adxt_ExecHndl((AdxPly *)a0);   /* cast: the handle is held as an int */
     NoOp_33E6B0();
 }
 
@@ -321,9 +321,9 @@ void func_00328C30(void) {
 }
 
 __attribute__((section(".text.ADXSTM_Destroy")))
-void ADXSTM_Destroy(int a0) {
+void ADXSTM_Destroy(ADXStm *stm) {
     Obj3290_Tramp_0033E6A8_9070();
-    adxstm_Destroy(a0);
+    adxstm_Destroy((int)stm);   /* cast: it takes an int */
     Obj3290_Tramp_0033E6B0_9088();
 }
 

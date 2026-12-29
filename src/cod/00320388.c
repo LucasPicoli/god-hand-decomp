@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/lsc.h"
 #include "godhand/eh.h"
 #include "godhand/mwsfsvr.h"
 #include "godhand/criStm.h"
@@ -416,10 +417,10 @@ int func_003353C0(int a0) {
 }
 
 __attribute__((section(".text.func_00335AA0")))
-int func_00335AA0(int a0) {
+int func_00335AA0(LSC_OBJ *lsc) {
     int r;
-    func_00335CD8(a0);
-    r = func_00335AD8(a0);
+    func_00335CD8((int)lsc);    /* cast: it takes an int */
+    r = func_00335AD8(lsc);
     func_00335CE0();
     return r;
 }

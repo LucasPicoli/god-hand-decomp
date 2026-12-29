@@ -1,4 +1,5 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/adxPly.h"
 #include "godhand/cEmManage.h"
 #include "godhand/globals.h"
 
@@ -19,10 +20,10 @@ void SRD_SetHistory(int a0) {
 }
 
 __attribute__((section(".text.GuardedCall_00329FD0_329F98")))
-int GuardedCall_00329FD0_329F98(int a0) {
+int GuardedCall_00329FD0_329F98(AdxPly *adxt) {
     int r;
-    NoOp_33E6A8(a0);
-    r = func_00329FD0(a0);
+    NoOp_33E6A8((int)adxt);     /* cast: it takes an int */
+    r = func_00329FD0(adxt);
     NoOp_33E6B0();
     return r;
 }

@@ -118,7 +118,6 @@ extern StmEnt D_003E0768[];
 #define CRISTM_POOL_CONFIGURED  1
 #define PS2RNA_BITS_PER_SAMPLE  16      /* the only sample width PS2RNA plays */
 
-extern int PS2RNA_SetBitPerSmpl(long handle, long bitsPerSample);
 
 /* printf-style logger. */
 extern void ADXPS2_PrintfErr(const char *fmt, ...);

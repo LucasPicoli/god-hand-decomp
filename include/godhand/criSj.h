@@ -97,6 +97,12 @@ extern void Obj3270_SetField_40(void *sj, int v);
 extern void Obj3270_SetField_44(void *sj, int v);
 extern void Obj3270_SetField_48_4C(void *sj, void (*fn)(char *), void *arg);
 extern void func_0033F130(const char *msg);
+/* The same with arg appended, and "val val2" as text into str (ADXERR_* in CRI's library). */
+extern void func_0033F1A8(const char *msg, const char *arg);
+extern void ADXERR_ItoA2(int val, int val2, Sint8 *str, int len);
+/* The CRI lock pair. */
+extern void Forward33B658_33E678(void);
+extern void Forward33B670_33E690(void);
 /* An error callback: passes msg to func_0033F130. */
 extern void Forward33F130_3248D8(int a0, const char *msg);
 
