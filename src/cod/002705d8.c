@@ -4,10 +4,10 @@
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
+#include "godhand/rand.h"
 
 extern void *Getplayer(void);
 extern void func_001D0408(void *a0);
-extern int irand(void);
 extern int getItemNumInRoom(void);
 extern char D_005864F0[];
 

@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
-
-extern void func_0026EE40(void *a0, int a1, int a2);
-extern unsigned short D_00747A50;
+#include "godhand/cEm00Fn.h"
+#include "godhand/gameWork.h"
 
 /* func_0026ECD0 — two jump tables.  sn-2.95.3-136. */
 
@@ -70,5 +69,5 @@ lvl:
         break;
     }
     *(int *)(s1 + 0x16E8) = 0;
-    func_0026EE40(s1, 0, 0);
+    func_0026EE40((cEm00 *)s1, 0, 0);
 }

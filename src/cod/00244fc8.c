@@ -4,11 +4,11 @@
 #include "godhand/cCamera.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern int irand(void);
 
 /* sn-2.95.3-136 matched TU. */
 

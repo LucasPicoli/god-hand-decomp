@@ -3,16 +3,15 @@
 #include "godhand/criStm.h"
 
 #include "godhand/criSjIf.h"
+#include "godhand/sif.h"
 extern Sint32 D_007561C0[];   /* dtx_sbuf */
 extern char   D_003D8D40;     /* dtx_cd (sceSifClientData; pass &) */
 extern Sint32 D_007562C0[];   /* dtx_rbuf */
-extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
-                         void *rbuf, int rsize, void *efunc, void *epara);  /* sceSifCallRpc */
 
 __attribute__((section(".text.dtx_destroy_rmt")))
 void dtx_destroy_rmt(Sint32 rmt) {
     D_007561C0[0] = rmt;
-    sceSifCallRpc(&D_003D8D40, 3, 0, D_007561C0, sizeof(Uint32), D_007562C0, 0, 0, 0);
+    sceSifCallRpc((sceSifClientData *)&D_003D8D40, 3, 0, D_007561C0, sizeof(Uint32), D_007562C0, 0, 0, 0);
 }
 
 extern void func_00332778(void);

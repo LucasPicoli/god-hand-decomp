@@ -3,17 +3,17 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/StdString.h"
+#include "godhand/fileBuf.h"
+#include "godhand/newlibStdlib.h"
+#include "godhand/menuCtl.h"
 
-extern unsigned int strlen(const char *);
 extern const char D_0045C210[] __attribute__((aligned(8)));
 extern char D_0077BE80[] __attribute__((aligned(8)));
 extern const char D_0045C208[];
 extern void func_0032D9B8(void *, char *, int);
-extern void func_002E0DE8(int, int, int, const char *, ...);
 extern char D_0076E910[];
 extern char D_0076B340[];
 extern void func_00379838(char *);
-extern void func_00379910(char *);
 extern void func_00151990(char *w, unsigned int name, char *pa, char *pb, int type);
 extern void func_00151CC0(char *w, unsigned int name, char *pa, char *pb, int type);
 extern void func_00151688(char *w, unsigned int name, char *pa, char *pb, int type);
@@ -21,11 +21,6 @@ extern void func_00151FA0(char *w, unsigned int name, char *pa, char *pb, int ty
 
 typedef char achar __attribute__((aligned(8)));
 
-/* An entry of the list: a string, and a byte that is copied with it. */
-typedef struct FileEntry {
-    char *dat;
-    unsigned char flag;
-} FileEntry;
 
 
 
@@ -46,7 +41,7 @@ void func_0037EDA8(char *self)
     {
         FileEntry *src =
             &((FileEntry *)(*(char **)(*(char **)(self + 0x10) + 0x14)))[*(int *)(self + 0xC)];
-        char *sdat = src->dat;
+        char *sdat = src->name.dat;
         StdStringRep *srep = (StdStringRep *)(sdat - 16);
         sub = self + 0x348;
         if (srep->selfish) {
@@ -54,13 +49,13 @@ void func_0037EDA8(char *self)
         } else {
             srep->ref = srep->ref + 1;
         }
-        tmp.dat = sdat;
-        tmp.flag = src->flag;
+        tmp.name.dat = sdat;
+        tmp.isDir = src->isDir;
     }
 
     {
         FileEntry *src = (FileEntry *)*(char **)(self + 0x10);
-        char *sdat = src->dat;
+        char *sdat = src->name.dat;
         StdStringRep *srep = (StdStringRep *)(sdat - 16);
         if (srep->selfish) {
             sdat = func_003BB058(srep);
@@ -68,7 +63,7 @@ void func_0037EDA8(char *self)
             srep->ref = srep->ref + 1;
         }
         dst = (FileEntry *)(self + 0x3C);
-        cur.dat = sdat;
+        cur.name.dat = sdat;
     }
 
     ths = dst;
@@ -91,18 +86,18 @@ void func_0037EDA8(char *self)
                 *dfl = orep;
             }
         }
-        sdat = cur.dat;
+        sdat = cur.name.dat;
         srep = (StdStringRep *)(sdat - 16);
         if (srep->selfish) {
             sdat = func_003BB058(srep);
         } else {
             srep->ref = srep->ref + 1;
         }
-        dst->dat = sdat;
+        dst->name.dat = sdat;
     }
 
     {
-        char *odat = cur.dat;
+        char *odat = cur.name.dat;
         StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
@@ -122,13 +117,13 @@ void func_0037EDA8(char *self)
 
     {
         const char *cs;
-        char *d = tmp.dat;
+        char *d = tmp.name.dat;
         size_t n;
         if (((StdStringRep *)(d - 16))->len == 0) {
             cs = D_0045C208;
         } else {
             d[((StdStringRep *)(d - 16))->len] = 0;
-            cs = tmp.dat;
+            cs = tmp.name.dat;
         }
         n = strlen(cs);
         func_003BB178((StdString *)(self + 0x3C),
@@ -141,7 +136,7 @@ void func_0037EDA8(char *self)
         StdStringRep *orep;
         *(char *)(st + 1) = rc;
         *(char *)(self + 2) = 9;
-        odat = tmp.dat;
+        odat = tmp.name.dat;
         orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
@@ -178,7 +173,7 @@ void func_0037EDA8(char *self)
     *(char *)(self + 2) = 3;
 
     {
-        char *odat = tmp.dat;
+        char *odat = tmp.name.dat;
         StdStringRep *orep = (StdStringRep *)(odat - 16);
         if (--orep->ref == 0) {
             size_t dn = orep->res + 16;
@@ -285,7 +280,7 @@ void func_003794D0(char *self)
     func_002E0DE8((short)x, 0x13, 8, D_0045B590, *(signed char *)(p + 0x2A));
     func_002E0DE8((short)x, 0x14, 8, D_0045B5A8, *(signed char *)(p + 0x2B));
     func_00379838(self);
-    func_00379910(self);
+    func_00379910((MenuActObj *)self);
 }
 
 typedef struct {

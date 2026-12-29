@@ -5,8 +5,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/gameWork.h"
 #include "godhand/cSnd.h"
-
-extern int Rnd(void);
+#include "godhand/rand.h"
 
 #define BLADE_CHILD     8               /* the child body that grows and shrinks */
 #define BLADE_SIZE_MIN  0.2f

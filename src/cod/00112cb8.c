@@ -8,10 +8,9 @@
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
-extern void func_00124EC0(void *a0);
 extern void func_00129578(void *this);
 extern void func_00129630(void *this);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);

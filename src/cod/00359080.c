@@ -1,7 +1,7 @@
 /* cygnus-2.96. */
+#include "godhand/sftim.h"
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
-extern int SFLIB_SetErr(int a, int b);
 extern int SetFieldIfUnset_359218(void *self, int flag);
 extern int SFTRN_CallTrtTrif(void *self, int a, int b, int *c, int *d);
 extern void (*D_003EE304)(void *self, int v);

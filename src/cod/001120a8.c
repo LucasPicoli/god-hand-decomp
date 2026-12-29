@@ -6,12 +6,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);

@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -11,7 +12,6 @@ extern int moveMotion(void *a0);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
 extern int func_00275888(void *a0, float f);
-extern void func_00274FE8(void *a0);
 extern unsigned char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -264,7 +264,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             /* fallthrough */
         case 5:
             if (moveMotion(s1) != 0) {
-                func_00274FE8(s1);
+                func_00274FE8((cEm00 *)s1);
                 return;
             }
             if (*(int *)(*(int *)(s1 + 0x670) + 0x34) != 0)
@@ -307,7 +307,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
                         func_002705D8(s1);
                         break;
                     default:
-                        func_00274FE8(s1);
+                        func_00274FE8((cEm00 *)s1);
                         break;
                 }
             }

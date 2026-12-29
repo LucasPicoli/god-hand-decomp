@@ -4,6 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cCollisionScroll.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
@@ -13,8 +14,6 @@ extern void func_001C0450(void *);
 extern float cEmManage_GetSpeedRate(void *a0);
 extern char D_005864F0[];
 extern void cModel_ScrollTexture(void *a0, float f);
-extern int D_005CAE50;
-extern void func_0012EC58(void *a, int b);
 extern void *SetField214PtrThenInit_1B6F38(void *a, void *b);
 
 /* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
@@ -248,7 +247,7 @@ void *ReleaseObjSlotsAndEffect(void *a0, void *a1) {
         *(int *)((char *)a0 + 0x604) = 0;
     }
     if (*(int *)((char *)a0 + 0xDA8) != 0) {
-        func_0012EC58(&D_005CAE50, *(int *)((char *)a0 + 0xDA8));
+        func_0012EC58(&D_005CAE50, *(cCollisionScrollSolid **)((char *)a0 + 0xDA8));
         *(int *)((char *)a0 + 0xDA8) = 0;
     }
     return SetField214PtrThenInit_1B6F38(a0, a1);

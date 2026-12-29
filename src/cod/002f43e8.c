@@ -5,8 +5,7 @@
 #include "godhand/cModelMesh.h"
 #include "godhand/cNode.h"
 #include "godhand/espSys.h"
-
-extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
+#include "godhand/cObjBaseFn.h"
 
 extern void ForwardToAllNodes_14D700(void *self, long mask, int flag);
 

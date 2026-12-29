@@ -3,9 +3,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEmWrap.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/cEvent.h"
 
 extern unsigned char D_0044A870[];
-extern void func_00297660(void *a0);
 
 __attribute__((section(".text.cEmWrap_SetVital")))
 void cEmWrap_SetVital(void *a0, int a1) {

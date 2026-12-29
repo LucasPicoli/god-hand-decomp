@@ -1,13 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_0012C348(void *a0, int a1);
-extern unsigned int irand(void);
 extern float capVu0Atan2(float y, float x);
 extern float Adjust_theta(float f12);
 #include "godhand/cSnd.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern int D_00747A24;
 

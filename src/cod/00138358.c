@@ -22,7 +22,6 @@ extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
 extern void func_001DD180(void *);
 extern void NoOp_164978(void *p);
-extern void cIDBase_trans(cIDBaseObj *self);
 
 /* Follow the player: the normal chase, or the lock-on chase in state 4. */
 __attribute__((section(".text.cPlCamera_update")))

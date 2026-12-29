@@ -9,8 +9,8 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 
-extern void func_00129718(void *a0, void *a1, int a2);
 extern int func_00275888(cGameObj *self, float dist);
 
 #define FACING_MAX          0.5235988f  /* 30 degrees */

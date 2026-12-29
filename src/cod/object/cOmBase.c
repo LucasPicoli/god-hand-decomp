@@ -1,8 +1,7 @@
 /* TU: cOmBase [object] - recovered C++ class. */
 #include "godhand/cOmBase.h"
+#include "godhand/cCollisionScroll.h"
 
-extern char D_005CAE50[];
-extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
 
 /* Show or hide every mesh node on one layer. */
 __attribute__((section(".text.cOmBase_setMeshDispFromLayer")))
@@ -46,6 +45,6 @@ __attribute__((section(".text.cOmBase_setScrSollEnable")))
 void cOmBase_setScrSollEnable(cOmBase *self, int enable) {
     long handle = self->modelHandle;
 
-    cCollisionScroll_SetCollEnableByName(D_005CAE50, handle, enable);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, handle, enable);
 }
 

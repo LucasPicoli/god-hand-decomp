@@ -118,7 +118,6 @@ void func_002F4DC8(char *p, float *dst)
 
 
 
-#include "godhand/vu0.h"
 __attribute__((section(".text.func_002F6BB8")))
 void func_002F6BB8(char *this) {
     cVec frame[5];

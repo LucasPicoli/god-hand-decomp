@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/adxPly.h"
+#include "godhand/eeKernelFn.h"
 
 /* ── Forward declarations for called external functions ─────────────────── */
 extern void PS2RNA_SetupVoice(void);
@@ -38,7 +39,6 @@ void func_00326020(int v) {
     Obj0000_Set_D_003DA394_335348(v);
     Obj0000_Set_D_003D9DD8_3331C0(v);
 }
-extern void func_003B1F28();
 
 __attribute__((section(".text.ADXPS2_PrintfErr")))
 void ADXPS2_PrintfErr(const char *a0, ...)

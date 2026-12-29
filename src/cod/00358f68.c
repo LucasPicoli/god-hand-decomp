@@ -1,6 +1,7 @@
 /* cygnus-2.96: SFD_TermSupply, error-reports when busy, otherwise switches the current track to state 1. */
+#include "godhand/sftim.h"
+
 extern int Obj34D8_SetGlobalEE0B8_IfField48(char *hn);
-extern int SFLIB_SetErr(int a0, int code);
 extern int SFBUF_GetTermFlg(char *hn, int id);
 extern void SFBUF_SetTermFlg(char *hn, int id, int state);
 

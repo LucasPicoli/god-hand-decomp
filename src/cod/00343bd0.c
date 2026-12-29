@@ -1,8 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-
-extern void MWSFLIB_SetErrCode(int e);
-extern void MWSFSVM_Error(char *s);
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.MWSFCRE_DestroySfd")))
 void MWSFCRE_DestroySfd(void)

@@ -8,6 +8,7 @@
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 #define DEG_TO_RAD        0.017453292f
 
@@ -15,7 +16,6 @@
 #define EM_WOBBLE(self)   (*(float *)((char *)(self) + 0x15B0))
 
 extern void func_0027F3A0(char *self);
-extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00280DB8(char *self);
 extern void cModel_calcParts(cModel *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);

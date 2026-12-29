@@ -6,8 +6,8 @@
 #include "godhand/cObj.h"
 #include "godhand/cNode.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *node);
 extern void cCamera_getScreenPos(cVec *out, void *camera, cVec *pos);
 extern void LinkObj_callLockOn(void *node);
 extern void *D_005CAFF0;

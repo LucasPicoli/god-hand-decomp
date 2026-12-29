@@ -7,11 +7,11 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cOmBaseFn.h"
 
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
-extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *take);
 extern void func_002B0480(cMessDrawFont *self, float *frame);
 extern unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *text, float *frame, float *w, float *h);
 extern int cMessCommon_getCodeSize(unsigned int code);

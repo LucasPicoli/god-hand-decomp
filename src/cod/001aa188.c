@@ -5,11 +5,11 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void cOmBase_blinkTick(void *a0);
 extern void func_001AADE0(void *a0);
-extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void cModel_calcWorldParts(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
@@ -126,7 +126,7 @@ void func_001AA188(void *a0)
         }
         }
     }
-    cObjBase_SetSeqEffect(s2);
+    cObjBase_SetSeqEffect((cObjBase *)s2);
     cModel_calcParts(s2);
     cModel_calcWorldParts(s2);
 }

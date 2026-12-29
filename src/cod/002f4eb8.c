@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
-
-extern int irand(void);
+#include "godhand/rand.h"
 
 /* The settings record the node reads: the bytes from 0x18C and a vector at 0x13C. */
 typedef struct ShakeCfg {

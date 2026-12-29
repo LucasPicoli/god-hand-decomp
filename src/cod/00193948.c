@@ -1,9 +1,9 @@
 #include "godhand/globals.h"
+#include "godhand/cCollisionScroll.h"
 extern int D_00785798;
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
 extern int D_00424B68;
-extern int D_005CAE50;
 extern int D_007419A0;
 extern int D_00785878;
 
@@ -86,7 +86,7 @@ __attribute__((section(".text.FreeMultiResource_193FD8")))
 void FreeMultiResource_193FD8(void *a0, int a1) {
     cDamageTake *v1;
     cDamageGive *give;
-    int v5;
+    cCollisionScrollSolid *v5;
     *(int *)((char *)a0 + 0x214) = (int)&D_00424B68;
     v1 = *(cDamageTake **)((char *)a0 + 0x604);
     if (v1 != 0) {
@@ -98,7 +98,7 @@ void FreeMultiResource_193FD8(void *a0, int a1) {
         cDamageManage_ReleaseDamageGive(&D_00574380, give);
         *(int *)((char *)a0 + 0x608) = 0;
     }
-    v5 = *(int *)((char *)a0 + 0x614);
+    v5 = *(cCollisionScrollSolid **)((char *)a0 + 0x614);
     if (v5 != 0) {
         func_0012EC58(&D_005CAE50, v5);
         *(int *)((char *)a0 + 0x614) = 0;

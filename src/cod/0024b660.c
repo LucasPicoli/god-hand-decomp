@@ -3,10 +3,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void func_002832F8(void *a0, int a1);
 extern int moveMotion(void *a0);
-extern int irand(void);
 extern void func_00260278(void *a0);
 extern int D_005864F0;
 

@@ -2,6 +2,7 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/Slot1.h"
 
 extern void func_00383438(void *, void *);
 extern void func_0031C900(int);
@@ -10,7 +11,6 @@ extern int D_00428C20;
 extern int InitStructAndSubfields_1E8DA8(int a0);
 extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
 extern char *D_003C2F84;
-extern void func_001DFDE0(void);
 
 /* Run the sub-object update at +0x370, then free its sound handle at +0xFC. */
 

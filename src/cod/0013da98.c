@@ -6,8 +6,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cCockGameOver.h"
 #include "godhand/cTaskWork.h"
-
-extern void func_001EC088(void *self);
+#include "godhand/DogRace.h"
 
 /* Build a Y-axis rotation matrix from the angle and hand it to the matrix trampoline. */
 __attribute__((section(".text.VecRotY")))
@@ -57,7 +56,7 @@ void Slot2_dispatchStep(StepObj *self)
     short off = *(short *)(D_003BE528 + i * 8);
     void (*fn)() = *(void (**)())(D_003BE528 + i * 8 + 4);
     fn((int)self + off);
-    func_001EC088(self);
+    func_001EC088((DogRace *)self);
 }
 
 /* Task body: call the stored function (with its argument when kind is 1), then end the task. */

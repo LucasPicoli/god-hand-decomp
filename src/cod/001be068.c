@@ -7,9 +7,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
+#include "godhand/cRoomSave.h"
 
 extern int moveMotion(void *a0);
-extern cSaveRooms D_005E9CB8;
 extern cSaveTail D_00755880;
 extern char D_00568240[];
 extern void func_0031C438(void);
@@ -62,7 +62,8 @@ __attribute__((section(".text.cEm00_stepCountedPause"))) void cEm00_stepCountedP
 __attribute__((section(".text.cSaveManager_getCheckPoint")))
 void cSaveManager_getCheckPoint(cSaveSlot *src, int flag) {
     *(cSaveCore *)D_00569B70.data = src->core;
-    D_005E9CB8 = src->rooms;
+    /* (cSaveRooms *): the seven pages are copied as one block */
+    *(cSaveRooms *)D_005E9CB8 = src->rooms;
     D_00755880 = src->tail;
     func_0031C438();
     D_007474A0.startPos[0] = Getplayer()->pos->x;

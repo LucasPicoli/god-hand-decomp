@@ -7,9 +7,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cNode.h"
 #include "godhand/cObj.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cIDManager.h"
 
-extern int SearchData(int a0, void *a1, int a2);
-extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int a4);
 extern void cOmBase_setTexChange(void *a0, int a1);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cNode_updateWorldMatrix(void *a0);
@@ -19,22 +19,22 @@ __attribute__((section(".text.func_001B6FB8")))
 int func_001B6FB8(cOmBase *self)
 {
     void *s0 = self;
-    int s1;
+    cModelScript *s1;
     int t0;
-    int v0;
+    char *v0;
     int *v1;
     int t8;
 
-    s1 = SearchData(*(int *)((char *)s0 + 0x304), &D_004289F8, 0);
-    v0 = SearchData(*(int *)((char *)s0 + 0x304), &D_00428A00, 0);
+    s1 = SearchData(self->pack, &D_004289F8, 0);
+    v0 = SearchData(self->pack, &D_00428A00, 0);
     if (v0 != 0) {
         t0 = 0;
     } else {
-        v0 = SearchData(*(int *)((char *)s0 + 0x304), &D_00428A08, 0);
+        v0 = SearchData(self->pack, &D_00428A08, 0);
         if (v0 != 0) {
             t0 = 1;
         } else {
-            v0 = SearchData(*(int *)((char *)s0 + 0x304), &D_00428A10, 0);
+            v0 = SearchData(self->pack, &D_00428A10, 0);
             t0 = 0;
         }
     }

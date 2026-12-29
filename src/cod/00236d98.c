@@ -53,7 +53,6 @@ __attribute__((section(".text.func_0023A010"))) void func_0023A010(cEm00 *self)
     }
 }
 
-#include "godhand/vu0.h"
 
 /* Phase machine on the step byte, 2 case labels. Calls Getplayer, cCollisionSolidManage_SetActive,
  * func_002A8578, VU0_VADD_XYZ_IP, moveMotion, cObjBase_addNullSpeed_Rotation and 1 more. */

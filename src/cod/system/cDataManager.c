@@ -1,7 +1,6 @@
 /* TU: cDataManager [system] - recovered C++ class. */
 #include "godhand/cDataManager.h"
 
-extern void cDataHolder_systemInit(cDataSlot *slot);
 extern void func_001FF448(cDataSlot *slot);
 extern void InitRec_start(cDataSlot *slot, int kind, void *buf);
 extern int cDataManager_freeKind(cDataManager *self, int kind);

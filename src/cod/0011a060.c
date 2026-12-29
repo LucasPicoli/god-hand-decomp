@@ -7,21 +7,17 @@
 #include "godhand/cObj.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/effectPos.h"
 
-extern unsigned int Rnd(void);
 extern int moveMotion(void *a0);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern float Adjust_theta(float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern void KillEffect(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_00278690")))
 void func_00278690(void *a0)
@@ -33,7 +29,7 @@ void func_00278690(void *a0)
         float r = 0.0f;
         char *b;
         if (s0->stepArg == 0) {
-            r = (float)(int)(Rnd() % 0xF0);
+            r = (float)(int)((unsigned int)Rnd() % 0xF0);
         }
         b = s0->pack;
         s0->stepArg = 1;

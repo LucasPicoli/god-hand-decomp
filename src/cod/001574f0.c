@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 
-extern int D_00586AF0;
-
 /* sn-2.95.3-136 — byte_match: true (36 B) */
 
 #include "godhand/vu0.h"
+#include "godhand/cEvent.h"
 
 
 
@@ -26,7 +25,6 @@ void func_00298000(int a0, int a1) {
  * (lui dst, lui src, addiu dst, addiu src).
  */
 
-#include "godhand/vu0.h"
 
 
 

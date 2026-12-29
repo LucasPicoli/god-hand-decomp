@@ -49,11 +49,13 @@ typedef struct ADXStm {
     void *eosobj;               /* 0x3C */
     int ndata2;                 /* 0x40 the SJ's size in bytes */
     Sint8 unk44;                /* 0x44 */
-    Sint8 openReq;              /* 0x45 1 from adxstm_BindFileNw until func_003288E0 has opened it */
+    Sint8 openReq;              /* 0x45 1 from adxstm_BindFileNw until func_003288E0 has
+                                 * opened the file */
     Sint8 closeReq;             /* 0x46 1: func_003288E0 closes the file (0x32895C) */
     Sint8 unk47;                /* 0x47 */
     Sint8 stopReq;              /* 0x48 1: func_003288E0 sets stat 1 once no read is out */
-    Sint8 opened;               /* 0x49 1 once the file was opened (0x3289BC) */
+    Sint8 opened;               /* 0x49 1 from the start of the open, 0 again
+                                 * when it fails (0x328980, 0x3289D0) */
     char unk4A[0x4C - 0x4A];
     int retry;                  /* 0x4C read errors in a row */
     char *fname;                /* 0x50 */

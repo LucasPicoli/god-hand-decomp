@@ -5,6 +5,7 @@
 #include <godhand/sync.h>
 #include "godhand/globals.h"
 #include "godhand/eetypes.h"
+#include "godhand/eeKernelFn.h"
 
 typedef struct {
     u_long NLOOP:15;
@@ -62,8 +63,6 @@ typedef struct {
 
 #define SCE_GS_SET_TRXREG(rrw, rrh) \
     ((u_long)(rrw) | ((u_long)(rrh) << 32))
-
-extern void func_003B1F28(const char *fmt);  /* scePrintf */
 
 __attribute__((section(".text.sceGsSetDefLoadImage")))
 int sceGsSetDefLoadImage(sceGsLoadImage *di, short dbp, short dbw, short dpsm,

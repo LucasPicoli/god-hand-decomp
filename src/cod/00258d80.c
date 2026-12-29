@@ -3,10 +3,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int irand(void);
 extern int moveMotion(void *a0);
 extern void func_0026ECD0(void *a0, int a1);
 

@@ -1,16 +1,14 @@
 /* TU: cScenario [event] - recovered C++ class. */
 #include "godhand/cScenario.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/cObjBase.h"
 
 extern int func_002D5580(cTaskManager *task, void *entry, void *arg, int slot);
 extern int SearchCameraData(const char *name);
 
-extern void *cObjBaseArray_SearchOM(char *arr, long mask);
-
 extern int D_00747A84;
 extern char D_00754C58[];
 extern char D_00583EC0[];
-extern int D_003C264C;
 extern int D_00747A24;
 extern char D_005E8658[];
 extern int ForwardCheckedRequest_2BED60();
@@ -34,6 +32,7 @@ int cScenario_setCam(cScenario *self, const char *name) {
 #include "godhand/cOmBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
+#include "godhand/cSaveManager.h"
 
 __attribute__((section(".text.cScenario_taskExec")))
 /* Start entry(arg) as a script task in `slot`; returns its index or -1. */
@@ -67,7 +66,7 @@ void cScenario_beginRoomJump(int a0, unsigned char a1, unsigned char a2, int a3,
 #define SCENARIO_RETURN_ANGLE(s)  (*(float *)((char *)(s) + 0x10))
 #define SCENARIO_RETURN_ROOM(s)   (*(short *)((char *)(s) + 0x16))
 
-extern void cSaveManager_setCheckPoint(int mgr, int a1, int a2, int a3);
+extern void cSaveManager_setCheckPoint(cSaveSlot *dst, int a1, int a2, int a3);
 
 /* cGameObj method 0x88, called right after the lock-on position: the player's rotation vector. */
 #define GAMEOBJ_VT_GETROT(vt)       (((cVtEnt *)(vt))[0x88 / 8])
@@ -163,7 +162,7 @@ typedef struct RoomJumpTarget {
     unsigned short roomNo;      /* 0x16 */
 } RoomJumpTarget;
 
-extern void func_002C02E8(int a0);
+extern void func_002C02E8(cSaveSlot *self);
 
 /* cScenario_endKurohukuBattle: leave the Kurohuku battle: jump to the target room (fade-in kind 2 when bit 4
  * of D_00568240 is set, 0 otherwise), clear bit 0x8000000 of D_00747A24, then clear the battle bits 0x8 and

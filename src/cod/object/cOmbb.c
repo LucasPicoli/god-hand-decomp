@@ -2,14 +2,13 @@
 #include "godhand/cOmbb.h"
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
+#include "godhand/effectPos.h"
 
 /* Kind of bomb this object is. */
 __attribute__((section(".text.cOmbb_ckBomb")))
 unsigned char cOmbb_ckBomb(cOmbb *self) {
     return self->bombKind;
 }
-
-extern void KillEffect(void *obj, int a1, int a2);
 
 /* Light the fuse: reset the effects, start the hiss and remember its handle. */
 __attribute__((section(".text.cOmbb_setFire")))

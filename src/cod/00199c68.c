@@ -1,6 +1,6 @@
 extern int D_00426E78;
 #include "godhand/objField.h"
-extern int D_005CAE50;
+#include "godhand/cCollisionScroll.h"
 
 #include "godhand/vu0.h"
 
@@ -37,6 +37,6 @@ void ClearObjActiveFlag_199C68(void *a0)
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(int*)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }

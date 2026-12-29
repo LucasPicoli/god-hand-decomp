@@ -32,7 +32,6 @@ void *InitObjectA_1FCE20(void *a0) {
     return a0;
 }
 
-#include "godhand/vu0.h"
 
 
 

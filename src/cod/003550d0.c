@@ -1,6 +1,6 @@
-extern void Thunk_func_0033B658(void *);
+#include "godhand/sftim.h"
+
 extern int sfmpv_AddReadSub(int, int, int);
-extern void Thunk_func_0033B670(void *);
 
 __attribute__((section(".text.SFMPV_AddRead")))
 int SFMPV_AddRead(int first, int second, int third)

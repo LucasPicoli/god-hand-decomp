@@ -12,18 +12,17 @@
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cGameObjFn.h"
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
-extern void func_002A74E0(void *a0, void *a1, int a2);
-extern float fRand0_1(void);
 extern void *Getplayer(void);
 extern int cCoreSave_getGameLevel(void *a0);
 extern float capVu0Atan2(float y, float x);
-extern int irand(void);
 extern char D_00569B70[];
-extern int cModel_getMeshNum(cModel *self);
 extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void Box_growToContain(cBox *dst, cBox *src);
 extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int topIndex, long val, void *tag);
@@ -92,7 +91,7 @@ void cEm00_updateKnockDrift(cEma2 *self)
         }
         moveMotion(self);
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         if ((self->flags & 0x40) != 0) {
             break;
         }
@@ -141,15 +140,15 @@ void cEm00_updateKnockDrift(cEma2 *self)
                     break;
                 }
             }
-            func_002A74E0(self, &self->escPos, 1);
-            func_002A7CA0(self, &self->unk1570);
+            func_002A74E0((cGameObj *)self, &self->escPos, 1);
+            func_002A7CA0((cGameObj *)self, &self->unk1570);
             self->base.mode = 0;
             self->base.phase = 4;
             self->base.step = 0;
             self->base.stepArg = 0;
         }
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     }
 }

@@ -6,11 +6,11 @@
 #include "godhand/motion.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 
-extern void func_00129718(void *a0, void *a1, int a2);
 #include "godhand/vu0.h"
 #define FRAME ((char *)va)
 /* Phase machine of the enemy that charges the player: it turns toward the player, derives a charge

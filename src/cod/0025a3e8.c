@@ -2,12 +2,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int irand(void);
 extern int moveMotion(void *a0);
-extern void func_00274FE8(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -52,7 +52,7 @@ __attribute__((section(".text.func_0025A3E8"))) void func_0025A3E8(cEm00 *self)
     }
     switch (*(unsigned char *)(s1 + 0x2F6)) {
         case 0:
-            if (func_002740D8(s1) != 0) {
+            if (func_002740D8((cEm00 *)s1) != 0) {
                 if (irand() & 1) {
                     *(char *)(s1 + 0x17C3) = 1;
                 } else {
@@ -189,7 +189,7 @@ __attribute__((section(".text.func_0025A3E8"))) void func_0025A3E8(cEm00 *self)
             cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 2:
-            if (func_002740D8(s1) != 0) {
+            if (func_002740D8((cEm00 *)s1) != 0) {
                 if (irand() & 1) {
                     *(char *)(s1 + 0x17C3) = 1;
                 } else {
@@ -233,7 +233,7 @@ __attribute__((section(".text.func_0025A3E8"))) void func_0025A3E8(cEm00 *self)
             cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             *(float *)(s1 + 0x600) -= *(float *)(s1 + 0x5A8);
             if (*(float *)(s1 + 0x600) <= 0.0f) {
-                func_00274FE8(s1);
+                func_00274FE8((cEm00 *)s1);
             }
             break;
     }

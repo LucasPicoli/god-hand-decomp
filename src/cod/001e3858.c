@@ -4,8 +4,7 @@
 #include "godhand/Slot2.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
-
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
+#include "godhand/cModelSetup.h"
 
 /* Start the next read of a streaming buffer into slot `slot`: size it as what is left (or the smaller of the chunk limit and what is left when double buffered), point the slot's record at the next bytes, start the transfer and move the cursor. With nothing left the slot is marked done (3). */
 typedef struct StreamRec {
@@ -90,22 +89,22 @@ void cModel_setBossMeshes(char *model, int unused, int level, float rate)
     switch (*(unsigned short *)(model + 0x2FE)) {
     case ACTOR_BOSS_A:
     case ACTOR_BOSS_C:
-        cModel_setMeshDisplay(model, D_0044AC48, 0);
+        cModel_setMeshDisplay((cModel *)model, D_0044AC48, 0);
         if (level < 3)
             return;
         if (level == 3 && !(RATE_SWAP <= rate)) {
-            cModel_setMeshDisplay(model, D_0044AC50, 1);
-            cModel_setMeshDisplay(model, D_0044AC58, 0);
+            cModel_setMeshDisplay((cModel *)model, D_0044AC50, 1);
+            cModel_setMeshDisplay((cModel *)model, D_0044AC58, 0);
         } else {
-            cModel_setMeshDisplay(model, D_0044AC50, 0);
-            cModel_setMeshDisplay(model, D_0044AC58, 1);
+            cModel_setMeshDisplay((cModel *)model, D_0044AC50, 0);
+            cModel_setMeshDisplay((cModel *)model, D_0044AC58, 1);
         }
         break;
     case ACTOR_BOSS_B:
         if (level < 2)
             return;
-        cModel_setMeshDisplay(model, D_0044AC60, 1);
-        cModel_setMeshDisplay(model, D_0044AC68, 0);
+        cModel_setMeshDisplay((cModel *)model, D_0044AC60, 1);
+        cModel_setMeshDisplay((cModel *)model, D_0044AC68, 0);
         break;
     }
 }

@@ -7,21 +7,15 @@
 #include "godhand/cOmSub.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cEm00.h"
+#include "godhand/gameWork.h"
 
 extern void cEmManage_SetPlCatched(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
 extern void MtxInitRotY(void *a0, float angle);
 extern float Adjust_theta(float f12);
-extern unsigned int D_00747A24;
-extern unsigned short D_00747A50;
 extern char D_005864F0[];
 extern int D_00747A0C;
 

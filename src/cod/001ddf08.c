@@ -8,8 +8,8 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/rand.h"
 #include "godhand/newlibString.h"
+#include "godhand/gameWork.h"
 
-extern unsigned short D_00747A50;
 extern cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
 extern char D_0061B7C0[];
 extern int D_0071B7C0[];

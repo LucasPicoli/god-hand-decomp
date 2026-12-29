@@ -74,7 +74,6 @@ void func_001EDFD8(DogRaceList *self)
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BBBA0")))
 int func_002BBBA0(cVec *a0, float r, void *a1, cVec *size)
@@ -173,7 +172,6 @@ int func_002BBBA0(cVec *a0, float r, void *a1, cVec *size)
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BD6A8")))
 int func_002BD6A8(void *a0, cVec *a1, void *a2, cVec *size)

@@ -1,13 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/criStm.h"
+#include "godhand/sftim.h"
 
 extern int func_0034C2D0(void *, void *, void *, int);
 
 __attribute__((section(".text.SFMPVP_IsSceMpegUsed")))
-int SFMPVP_IsSceMpegUsed(void *a0) {
-    void *v1 = *(void **)((char *)a0 + 0x1FC0);
-    return *(int *)((char *)v1 + 0x1128) != 0;
+int SFMPVP_IsSceMpegUsed(SftimHn *hn) {
+    return hn->mpv.work->vid.ctl.state != 0;
 }
 
 __attribute__((section(".text.func_0032F4C8")))

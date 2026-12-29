@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern int irand(void);
+#include "godhand/rand.h"
 
 __attribute__((section(".text.func_001D45A0")))
 void func_001D45A0(char *a0, int *a1, unsigned short a2)

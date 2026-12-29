@@ -2,8 +2,7 @@
 #include "godhand/cDoor.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
-
-extern void *SearchData(void *name, void *table, int which);
+#include "godhand/cIDManager.h"
 
 __attribute__((section(".text.cDoor_getJumpData")))
 int cDoor_getJumpData(cDoor *self, unsigned char idx, unsigned char arg, unsigned char arg2,

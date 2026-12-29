@@ -7,6 +7,7 @@
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
+#include "godhand/mwsfd.h"
 
 extern int D_007588C0[2];
 extern int D_003DECFC;
@@ -37,13 +38,11 @@ extern void (*D_003EADB8)(void *, void *);
 extern void *D_003EADBC;
 extern char D_003EADC0[];
 extern int SFD_Standby(int a0);
-extern void MWSFSVM_Error();
 extern char D_00457E88[];
 extern int D_00457EA8;
 extern int D_003EB838;
 extern int D_003EB834;
 extern int D_003C529C;
-extern int GetArrayElemA0C_35A1C8(void *a0, int a1);
 extern void func_0034B8C8(void *a0);
 extern void adxstm_start_sub(void *a0);
 
@@ -475,7 +474,7 @@ __attribute__((section(".text.func_00345B38")))
 int func_00345B38(int *a0) {
     if (SFD_Start(a0[0xF])) {
         MWSFLIB_SetErrCode(-0x133);
-        MWSFSVM_Error((int)&D_00457EA8);
+        MWSFSVM_Error((const char *)&D_00457EA8);
         return -0x133;
     }
     return 0;

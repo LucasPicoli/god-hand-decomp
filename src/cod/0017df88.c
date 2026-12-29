@@ -9,7 +9,6 @@
 extern void func_0012EC58(char *a0, void *a1);
 extern char D_005CAE50[];
 extern char D_00747470[];
-extern void KeyStop(void);
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void ColiseumBattle_KillFade(ColiseumBattle *self);

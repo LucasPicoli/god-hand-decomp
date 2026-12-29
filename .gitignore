@@ -3397,8 +3397,6 @@
 !include/godhand/adxPd.h
 !include/godhand/adxInit.h
 !include/godhand/lsc.h
-!include/godhand/StmQuery.h
-!include/godhand/StmPos.h
 !include/godhand/StageBuf.h
 !include/godhand/SndVol.h
 !include/godhand/SndSlot.h

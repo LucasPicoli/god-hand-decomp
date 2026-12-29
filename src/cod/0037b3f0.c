@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_002E0DE8();
+#include "godhand/fileBuf.h"
 
 __attribute__((section(".text.func_0037B3F0")))
 void func_0037B3F0(void)

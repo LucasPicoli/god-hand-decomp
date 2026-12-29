@@ -38,7 +38,6 @@ void _sceSDC(unsigned int start, unsigned int end)
     }
 }
 
-#include "godhand/sync.h"
 
 
 __attribute__((section(".text._sceIDC")))

@@ -6,7 +6,6 @@
 #include "godhand/espSpawn.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
-#include "godhand/espSys.h"
 #include "godhand/vecInline.h"
 #include "godhand/vu0.h"
 #include "godhand/cVecType.h"

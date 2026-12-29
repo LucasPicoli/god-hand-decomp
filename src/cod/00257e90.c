@@ -3,10 +3,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 
-extern int irand(void);
 extern int moveMotion(void *a0);
-extern int func_0026F1D8(void *a0);
 
 /* Enemy wait step: steps 0 and 1 play the wait motion (two variants by move flag 0x200) for a random 5 or 30..119
  * frames, steps 2 and 3 play the end motion and then hand over, with sound 0x8C when the 0x17CC timer still runs. */

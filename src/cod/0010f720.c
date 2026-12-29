@@ -7,10 +7,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
-extern void func_00124EC0(void *a0);
 extern void func_002DB7A8(void);
 extern int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);

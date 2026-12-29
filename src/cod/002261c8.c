@@ -4,8 +4,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern int irand(void);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 

@@ -1,15 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void cEmManage_SetPlCatched(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern void cEm00_GetPlMotion(void *a0, int a1, float a2, float a3);
-extern void func_00124EC0(void *a0);
 extern int  moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
 extern int  D_00747A24;
 extern char D_005864F0[];
 extern unsigned short D_003F2060[];
@@ -18,6 +11,8 @@ extern void ADXT_SetOutVol(int a0, int a1);
 /* func_001212D0 — 0x001212D0, 760 B — sn-2.95.3-136.
  * +0x2F6 phase machine, 0x694 object family; template src/cod/0011c348.c. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cEm00.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/heapArena.h"
@@ -240,7 +235,6 @@ call1:
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 
 

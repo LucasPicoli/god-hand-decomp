@@ -6,8 +6,8 @@
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/effectPos.h"
 
-extern void KillEffect(int a0, int a1, int a2);
 extern int moveMotion(void *a0);
 extern void func_001D0108(cOmWeapon *self);
 
@@ -30,7 +30,7 @@ void func_00244398(cEm00 *self)
         func_002A8578(self, EM_RES_REC(EM_RES(self), 0x246C),
                       EM_RES_REC(EM_RES(self), 0x2470), 3, 0.0f, motion, 0);
         self->unk1730 = 600.0f;
-        KillEffect((int)self, 1, 2);
+        KillEffect(self, 1, 2);
         self->emFlags2 &= 0xFFFFFFDF;
         self->step++;
     case 1:

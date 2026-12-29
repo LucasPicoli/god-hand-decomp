@@ -3,8 +3,8 @@
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
+#include "godhand/gameWork.h"
 
-extern unsigned short D_00747A50;
 extern int cOmbb_ckCountdown(void *actor);
 extern void cOmbb_initCountdown(void *actor);
 

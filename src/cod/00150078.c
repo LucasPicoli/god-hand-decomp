@@ -4,6 +4,7 @@
 #include "godhand/newlibMalloc.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibString.h"
 
 extern int read__7istreamPci(void);
 extern void get__7istreamRc(void);
@@ -33,7 +34,6 @@ extern void func_001FFDB0(int a0, int a1);
 extern void func_00298000(int a, int b);
 extern void func_002A48A8(int a, int b);
 extern void func_002A72C8(int a, int b);
-extern void func_003A52F0(int a, int b);
 extern void func_002BA428(int a, int b);
 extern void func_002BE510(int a, int b);
 extern void func_002BE8E8(int a, int b);
@@ -472,8 +472,8 @@ int func_002B5C00(void) {
 }
 
 __attribute__((section(".text.func_002BAE40")))
-void func_002BAE40(int a0, int a1) {
-    func_003A52F0(a1, 0);
+void func_002BAE40(int a0, void *dst, unsigned int n) {
+    func_003A52F0(dst, 0, n);
 }
 
 __attribute__((section(".text.func_002BB020")))

@@ -112,13 +112,13 @@ typedef struct AixpHn {
     int unk1C0;                         /* 0x1C0 phrase number to prepare */
     int loopStart;                      /* 0x1C4 */
     int loopEnd;                        /* 0x1C8 */
-    char *fnameBuf;                     /* 0x1CC buffer a file name is copied into (0x32D94C) */
+    char *fnameBuf;                     /* 0x1CC buffer a file name is copied into (0x32D950) */
     char *fname;                        /* 0x1D0 */
     void *dir;                          /* 0x1D4 as ADXStm.dir */
     int fileOfst;                       /* 0x1D8 first sector of the range */
     int fileNsct;                       /* 0x1DC its size in sectors */
-    unsigned int source;                /* 0x1E0 0: a named file (0x32D978), 1: a file of an AFS
-                                         * partition (0x32DB30), 2: a joint, destroyed on stop
+    unsigned int source;                /* 0x1E0 0: a named file (0x32D984), 1: a file of an AFS
+                                         * partition (0x32DB24), 2: a joint, destroyed on stop
                                          * (0x32DC18) */
     float unk1E4;                       /* 0x1E4 reload time; 0.0 means half of unk118 */
     int baseLevel;                      /* 0x1E8 added to every track level */

@@ -2,13 +2,13 @@
 #include "godhand/cScenario.h"
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/pl00Fn.h"
 
 extern void cTaskPool_killAll(cTaskManager *task);
 extern void cCamManager_setMotCamera(void *a0, int a1);
 extern void cMotCamera_setMotion(void *a0, int a1, int a2, int a3, float f12, int t0, int t1);
 extern void cCamera_move(void *a0);
 extern void cPlCamera_setCamUpdate(void *a0, int a1);
-extern void pl00_clearMotionCam(int a0, int a1, int a2);
 extern int D_003C23A4;
 extern void cMessage_deleteMessNo(int a0, int a1);
 extern void setPlayerPos(void *p, float w);
@@ -49,7 +49,7 @@ void cScenario_resetCam(cScenario *self) {
         cPlCamera_setCamUpdate(s0, 0);
     }
     cCamManager_setPlCamera(s0, 0);
-    pl00_clearMotionCam(Getplayer(), 0, 1);
+    pl00_clearMotionCam((void *)Getplayer(), 0, 1);
     self->camOn = 0;
 }
 

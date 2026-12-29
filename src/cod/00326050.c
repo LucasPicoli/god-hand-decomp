@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/eeKernelFn.h"
 
 /* printf-style logger: unless logging is off, format the variadic args into a stack buffer and print it. */
-extern void func_003B1F28();
 
 __attribute__((section(".text.ADXPS2_PrintfWarn")))
 void ADXPS2_PrintfWarn(void *a0, ...)

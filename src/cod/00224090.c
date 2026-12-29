@@ -14,12 +14,12 @@ extern float Turn_dest(void *a0, void *a1, float f12, float f13);
 extern int moveMotion(void *a0);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
-extern unsigned int irand(void);
 extern void func_002705D8(void *a0);
 extern int D_00569B70;
 extern char D_005864F0[];
 
 #include "godhand/cEm00.h"
+#include "godhand/rand.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"

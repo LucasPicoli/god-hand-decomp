@@ -5,15 +5,14 @@
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
-extern void func_002A74E0(void *a0, void *a1, int a2);
-extern void func_002A7CA0(void *a0, void *a1);
-extern int irand(void);
 /* Phase machine on the step byte, 8 case labels. Calls capVu0MagnitudeSqXZ, func_002A74E0,
  * func_002A7CA0, func_002A8578, irand, cSnd_SeCall_2CBA48 and 4 more. */
 __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
@@ -24,8 +23,8 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
     f20 = capVu0MagnitudeSqXZ(&s1->x, &self->base.pos->x);
     self->flags = self->flags & 0xFFFFFFFE;
     if ((D_007474A0.frame & 7) == (self->base.unk2FC & 7)) {
-        func_002A74E0(self, s1, 1);
-        func_002A7CA0(self, &self->unk1570);
+        func_002A74E0(&self->base, s1, 1);
+        func_002A7CA0(&self->base, &self->unk1570);
     }
     switch (self->base.step) {
         case 0:
@@ -80,7 +79,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
                 self->flags = self->flags | 0x200;
             }
             cModel_calcNullPart(self);
-            Add_nullspeed(self);
+            Add_nullspeed((cObjBase *)self);
             if (f20 < 1.0f) {
                 float d;
                 float ad;
@@ -109,7 +108,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
                 self->base.step = 0;
             }
             cModel_calcNullPart(self);
-            Add_nullspeed(self);
+            Add_nullspeed((cObjBase *)self);
             break;
     }
 }

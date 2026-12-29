@@ -8,8 +8,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cOmBase.h"
+#include "godhand/effectPos.h"
 
-extern void KillEffect(void *p, int a, int b);
 extern void espSys_effDataRelease(void *a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_0042AA98[];
@@ -21,7 +21,7 @@ extern char D_003C2648[];
 extern int GuardedCall_00329FD0_329F98(void *h);
 extern void func_00381D60(void *a, void *b, void *c);
 
-/* Draw the last boss's bar when it has its data and a boss with hp left, is ready, no game flag
+/* Draw the last boss's bar when it has its data and a boss with a non-zero hpMax, is ready, no game flag
  * stops the displays and the save state's bit 0 is clear. */
 __attribute__((section(".text.func_0013EBA0")))
 void func_0013EBA0(cCockLastBossBar *self)

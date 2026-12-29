@@ -2,12 +2,12 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 
 extern void func_0032A6D0(void *x, int mode, short v);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C58;
 extern int D_0041D5A8;
-extern void cIDBase_trans(void *p);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -192,7 +192,6 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 #include "godhand/drawPrim.h"
 #include "godhand/gpPoly.h"
@@ -256,5 +255,5 @@ void func_001ECC48(char *self)
     if (r != 0) {
         r->test.data = SCR_PKT_TAG;
     }
-    cIDBase_trans(self + 0x10);
+    cIDBase_trans((cIDBaseObj *)(self + 0x10));
 }

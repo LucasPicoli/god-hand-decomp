@@ -10,6 +10,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
+#include "godhand/gameWork.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -129,7 +130,6 @@ extern void func_001F4068();
 extern void MarkObj_setPulse();
 
 extern short D_00568240[];
-extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
 void ColiseumEmSelect__Initialize(ColiseumEmSelect *self)
@@ -166,7 +166,7 @@ void ColiseumEmSelect__Initialize(ColiseumEmSelect *self)
     /* (ColiseumEmDisp *): the display is the object at idBase */
     func_001F4248(self, 1);
     CustomIDWork_placeByIndex((ColiseumEmDisp *)self->idBase, self->slot, 1);
-    if (D_00747A2C & 0x200) {
+    if (D_00747A2C.unk00 & 0x200) {
         D_00569B70.data->flags |= 0x800000;
     }
     if (D_00569B70.data->flags & 0x800000) {

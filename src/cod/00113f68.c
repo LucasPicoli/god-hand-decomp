@@ -9,6 +9,8 @@
 #include "godhand/cScenario.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/rand.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -16,12 +18,9 @@ extern void cEmManage_SetPlSorry(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern char D_005864F0[];
-extern int irand(void);
 extern int cEmManage_SetEmAnger(void *a0, void *a1, float f12, float f13, float f14);
 extern void cHeatSys_AddHeatGage(void *a0, int a1, float heat);
 extern int D_005CB000;

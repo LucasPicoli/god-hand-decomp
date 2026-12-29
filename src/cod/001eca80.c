@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/CustomIDWork.h"
-
-extern void cIDBase(void *a0);
+#include "godhand/cIDBase.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -15,7 +14,7 @@ void *func_001ECA80(void *a0) {
     int i;
 
     *(int *)p = 0;
-    cIDBase(p + 0x10);
+    cIDBase((cIDBaseObj *)(p + 0x10));
 
     /* the CustomIDWork records start at 0x60; the owner has no record type yet */
     q = (CustomIDWork *)(p + 0x60);

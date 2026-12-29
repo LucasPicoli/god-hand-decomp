@@ -2,7 +2,6 @@
 
 #include "godhand/sync.h"
 #include "godhand/eeKernel.h"
-#include "godhand/eetypes.h"
 #include "godhand/eeRegs.h"
 
 

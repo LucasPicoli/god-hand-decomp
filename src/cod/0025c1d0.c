@@ -5,9 +5,8 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 extern int moveMotion(void *a0);
-
-extern void func_00274FE8(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"

@@ -5,6 +5,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned int D_00747A84[];
 extern cMc D_005E6900;
@@ -16,7 +17,6 @@ extern void func_0030DA08(void);
 extern int D_00747A78;
 extern void cCamera__calcRotation(cVec *out, void *self, void *a, void *b);
 extern void ScrollObj_advanceScroll(void *self);
-extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *self);
 
 /* Memory card task body: flag the system as busy (bit 31), load the card
  * module, run its stripped log hook, release it, clear the busy bit, hand the

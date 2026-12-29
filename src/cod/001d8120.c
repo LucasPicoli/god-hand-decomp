@@ -3,6 +3,7 @@
 /* Bet-adjust screen of a casino game, second variant: step 0 sets up, step 1 reads the pad (confirm, cancel, leave, raise the bet by 100 and pay it in) and refreshes the eight payout numbers. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/gameWork.h"
 
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
@@ -12,7 +13,6 @@ extern void func_001DD5A0(void *a0, int a1);
 extern void SetBlendField630_1DDD08(void *a0, int a1);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(char *a0, int a1, int a2);
-extern int D_007474A0;
 
 __attribute__((section(".text.UpdateBetAdjustScreenB")))
 void UpdateBetAdjustScreenB(void *a0) {

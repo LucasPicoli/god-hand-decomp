@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCoreSave.h"
+#include "godhand/gameWork.h"
 
 
 /* Max vitality grows by 20 for every vitality upgrade, from a base of 100. */
@@ -35,7 +36,6 @@ void cCoreSave_addUpgradeLv(cCoreSave *self, unsigned int kind, int n)
     if (self->data->upgradeLv[kind] < 0) self->data->upgradeLv[kind] = 0;
 }
 
-extern int D_00747A2C[];            /* [2] is the cheat flag word */
 
 
 
@@ -55,7 +55,7 @@ void cCoreSave_initCombos(cCoreSave *self)
             }
             cCoreSave_setComboMax(self, set, 0);
         }
-        if ((D_00747A2C[2] & 0x800) != 0) {
+        if ((D_00747A2C.flags & 0x800) != 0) {
             cCoreSave_setCombo(self, 0, 0, 0, 0);
             cCoreSave_setCombo(self, 0, 1, 4, 0);
             cCoreSave_setCombo(self, 0, 2, 0xD, 0);

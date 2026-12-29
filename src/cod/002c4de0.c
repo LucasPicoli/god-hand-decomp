@@ -1,10 +1,10 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cScenario.h"
 #include "godhand/gameWork.h"
+#include "godhand/cObjBase.h"
 
 extern char D_00754C58[];
 extern void func_00319520(int);
-extern void *cObjBaseArray_SearchOM(char *arr, long mask);
 
 __attribute__((section(".text.cScenario_runExitFunc")))
 /* Run exitFunc(exitArg) once. */

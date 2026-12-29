@@ -6,9 +6,8 @@
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern float fRand0_1(void);
-extern int irand(void);
 extern int moveMotion(void *a0);
 extern char *Getplayer(void);
 extern void Obj1D00_SetState_7_E_a1(void *a0, int a1);

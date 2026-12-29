@@ -4,6 +4,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 /* The stores go through a raw byte offset: through the struct fields the
  * scheduler floats the D_003C2384 load above them and the bytes change. */
@@ -107,7 +108,6 @@ void cIDBase_move(cIDBaseObj *self)
 
 extern void *D_003C2380;
 extern int D_005E7510;
-extern int D_007474A0;
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);

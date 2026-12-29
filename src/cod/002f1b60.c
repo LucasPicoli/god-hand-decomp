@@ -5,10 +5,9 @@
 #include "godhand/player.h"
 #include "godhand/cObjBase.h"
 #include "godhand/globals.h"
+#include "godhand/cModelSetup.h"
 
 /* The error messages, one per failing step. */
-
-extern int cModel_setupModel(void *model, void *mdl, void *tex, int a3, int a4);
 
 /* Build the effect object's model: look up its model data, create the model
  * object and set it up (with the effect's T32 table in the modes that use
@@ -48,7 +47,7 @@ int func_002F1B60(EffModelObj *self)
             return 0;
         }
     }
-    if (cModel_setupModel(self->model, mdl, tex, 0, 0) == 0) {
+    if (cModel_setupModel((cModel *)self->model, mdl, tex, 0, 0) == 0) {
         func_002D9F68(self, D_0044EDA0);
         ReleaseObj((cObj *)self->model);
         return 0;

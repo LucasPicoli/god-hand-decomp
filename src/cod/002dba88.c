@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/pl00Fn.h"
 
 extern char *Getplayer(void);
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
 extern int D_005864F0;
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_002DBE08(void);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, void *t0, int t1, int t2);
 extern int D_00568288;

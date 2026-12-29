@@ -10,10 +10,9 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/Poker.h"
 #include "godhand/cIDBase.h"
+#include "godhand/capVu0.h"
 
 extern void cIDBase_resetAnim(void *self);
-extern float capVu0Sin(float rad);
-extern float capVu0Cos(float rad);
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);
 extern void CustomIDWork_ResetMoveOffsetPos(void *work);
 extern void CustomIDWork_ResetColorAnim(void *work);

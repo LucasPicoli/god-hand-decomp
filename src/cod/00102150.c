@@ -11,26 +11,18 @@
 #include "godhand/player.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/gameWork.h"
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern int D_00747A24;
 extern void func_0012C540(void *a0, int a1);
 extern void func_00102418(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
-extern int D_00747A78;
 extern void SlotList_selectPrev(void *a0);
 extern void func_001F6AF8(void *a0);
-extern char D_007474A0[];
 extern void func_00294AD8(void *a0);
 extern void func_00125F38(void *a0);
 extern void func_00291D48(void *a0);
@@ -347,10 +339,10 @@ __attribute__((section(".text.func_001F6208")))
 void func_001F6208(void *a0)
 {
     char *s0 = (char *)a0;
-    char *pad = D_007474A0;
+    GameWork *pad = &D_007474A0;
     long b;
 
-    if (*(long *)(pad + 0x1A0) & 0x10000000) {
+    if (pad->trg & 0x10000000) {
         if (*(int *)(s0 + 0x24) != D_003BF0C0[*(int *)(s0 + 0xC)][*(int *)(s0 + 0x20)]) {
             if (*(int *)(s0 + 0x24) == -2)
                 cSnd_BattleBgmAllPause(&D_005FEE00, 20.0f);
@@ -361,7 +353,7 @@ void func_001F6208(void *a0)
         }
         return;
     }
-    b = *(long *)(pad + 0x1B0);
+    b = pad->rep;
     if (b & 0x8000000) {
         if (D_003BF0D0[*(int *)(s0 + 0xC)] >= 7) {
             if (*(int *)(s0 + 0x20) >= 6) {
@@ -498,13 +490,13 @@ void cEmManage_Main(cEmManage *self)
     func_00125F38(Getplayer());
     slot = self->list.top;
     if (slot != 0) {
-        char *g = D_007474A0;
+        GameWork *g = &D_007474A0;
 
         for (; slot != 0; slot = slot->next) {
         cEmActor *e = slot->em;
 
         if (e != 0) {
-            float v = self->speedRate * *(float *)(g + 0x574);
+            float v = self->speedRate * g->timeScale;
 
             e->speedRate = v;
             SetMotionStep(e, v);

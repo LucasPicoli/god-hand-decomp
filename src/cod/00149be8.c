@@ -8,7 +8,6 @@
 
 extern void Forward1494F8_149350(cModelNode *node);
 extern void func_001F8A88(cBox *box, float x0, float x1, float y0, float y1, float z0, float z1);
-extern int D_007476B0;
 
 /* Part number n of the model's part list, or 0 when the list is shorter. */
 __attribute__((section(".text.cModel_getPart")))

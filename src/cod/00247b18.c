@@ -7,6 +7,7 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
@@ -14,7 +15,6 @@ extern void cEm00_attachToTarget(void *a0, void *a1);
 
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_00275DA8(void *a0);
 
 

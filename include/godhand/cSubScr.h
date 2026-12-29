@@ -1,23 +1,14 @@
 /* include/godhand/cSubScr.h - the sub screen manager and its menu screens (sn code at 0x160000..0x16Cxxx).
  *
  * D_003BD930 points at the one cSubScr. It runs a stack of sub screens (the
- * pause menu, the shop, and so on); each screen is a MenuScreen embedded in
+ * pause menu, the shop, and so on); each screen is a cIDObj embedded in
  * it, and the selN fields are those screens' selection bytes (each at 0x64 in
  * its screen). Field names are ours; offsets are exact.
  */
 #ifndef GODHAND_CSUBSCR_H
 #define GODHAND_CSUBSCR_H
 
-/* A menu screen run by the phase dispatcher ModeObj_updatePhase. */
-typedef struct MenuScreen {
-    char unk00[0x60];
-    int next;                           /* 0x60 screen to go to, -1 = stay */
-    char unk64[0x130 - 0x64];
-    short cursor;                       /* 0x130 0..3 */
-    char unk132[2];
-    unsigned short result;              /* 0x134 0 restarts the stage at choice's start point */
-    short choice;                       /* 0x136 */
-} MenuScreen;
+#include "godhand/cSubScrMap.h"
 
 #define SUBSCR_ENTS 9
 
@@ -63,7 +54,7 @@ typedef char cSubScr_kind_check[(int)&((cSubScr *)0)->kind == 0x48 ? 1 : -1];
 
 /* The screen of kinds 0 and 3 (its selection byte is sel794). The screens are
  * not laid out in cSubScr yet, so this one is reached by its offset. */
-#define SUBSCR_SCREEN03(ss)  ((MenuScreen *)((char *)(ss) + 0x730))
+#define SUBSCR_SCREEN03(ss)  ((cSubScrMap *)((char *)(ss) + 0x730))
 
 extern cSubScr *D_003BD930;
 extern void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char arg);

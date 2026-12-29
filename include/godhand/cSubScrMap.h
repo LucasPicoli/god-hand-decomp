@@ -2,8 +2,7 @@
  *
  * Retail's name: its type-info function func_00164E88 registers "10cSubScrMap".
  * func_001627D8 sets it up (ID set 7) and hands it to func_00162C98 and
- * func_001645E0. cSubScr.h's MenuScreen views the same object from 0x60 and
- * 0x130 on. Field names are ours.
+ * func_001645E0; func_001643F8 moves its cursor. Field names are ours.
  */
 #ifndef GODHAND_CSUBSCRMAP_H
 #define GODHAND_CSUBSCRMAP_H
@@ -21,9 +20,10 @@ typedef struct cSubScrMap {
     float curveFrom;                    /* 0x120 the marker's place on the curve at D_00567D70 */
     float curveTo;                      /* 0x124 where func_00163840 moves it */
     char unk128[0x130 - 0x128];
-    short cursor;                       /* 0x130 */
+    short cursor;                       /* 0x130 0..3 */
     char unk132[2];
-    unsigned short result;              /* 0x134 the stage number func_001645E0 picks */
+    unsigned short result;              /* 0x134 the stage number func_001645E0 picks; 0 restarts the
+                                         * stage at choice's start point */
     short choice;                       /* 0x136 */
 } cSubScrMap;
 

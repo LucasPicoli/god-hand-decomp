@@ -4,12 +4,12 @@
 #include "godhand/criAix.h"
 #include "godhand/criFs.h"
 #include "godhand/criSj.h"
+#include "godhand/criCbTbl.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void *);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void *);
 extern void NoOp_33E6B0(void);
-extern void Forward33B790_340AE8(void *);
 
 __attribute__((section(".text.func_002B5E50")))
 int func_002B5E50(void *a0) {

@@ -3,8 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmbb.h"
-
-extern void KillEffect(void *a0, int a1, int a2);
+#include "godhand/effectPos.h"
 
 __attribute__((section(".text.cOmbb__clearFire")))
 void cOmbb__clearFire(cOmbb *self) {

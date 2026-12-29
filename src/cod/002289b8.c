@@ -4,10 +4,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern int irand(void);
 
 /* Phase machine on the step byte, 14 case labels. Calls CheckSlotsShort2FEAndSetByte1864_262A10,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, StoreMotionParamsBoth_2609A8, cCoreSave_getGameLevel,

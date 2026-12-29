@@ -6,9 +6,8 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
-
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern int irand(void);
+#include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
 /* The frame: home * speedRate is built in tmp and returned in ret, as the
  * C++ operator* returns it, then assigned to nullSpeed. */

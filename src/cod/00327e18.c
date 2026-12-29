@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/ADXStm.h"
+#include "godhand/adxPly.h"
 
 extern void (*D_003D90D4)(int a0, int a1, int a2);
 extern int D_003D90D8;
@@ -44,9 +45,9 @@ void ADXSTM_EntryEosFunc(ADXStm *stm, void (*fn)(void *obj), void *obj) {
 }
 
 __attribute__((section(".text.ADXT_Destroy")))
-void ADXT_Destroy(int a0) {
+void ADXT_Destroy(AdxPly *adxt) {
     NoOp_33E6A8();
-    adxt_Destroy(a0);
+    adxt_Destroy(adxt);
     NoOp_33E6B0();
 }
 

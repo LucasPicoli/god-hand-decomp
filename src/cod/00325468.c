@@ -4,9 +4,8 @@
 #include "godhand/eeKernel.h"
 #include "godhand/lsc.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/sftim.h"
 
-extern void Thunk_func_0033B658(void *p);
-extern void Thunk_func_0033B670(void *p);
 extern int D_003CF9D8;
 extern unsigned char D_003CA9D0[];
 extern void adxm_fs_proc(void);

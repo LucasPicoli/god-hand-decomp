@@ -3,9 +3,9 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/adxfObj.h"
+#include "godhand/iopReq.h"
 
 extern int dvci_get_fstate(char *name, CriFileStat *info);
-extern void SRD_SetHistory(int id);
 extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
 extern void ADXPS2_PrintfErr(char *fmt, char *dir);
 extern char D_003D9C90[];

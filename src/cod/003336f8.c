@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
 #include "godhand/newlibString.h"
+#include "godhand/iopReq.h"
 
 typedef struct DrvName {
     char c[5];
@@ -11,7 +12,6 @@ typedef struct DrvName {
 extern int strcasecmp(const char *a, const char *b);
 extern int htci_load_flist(char *path, void *buf);
 extern void dvci_conv_fname(char *path, char *out);
-extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(sceCdlFILE *file, char *name);
 

@@ -16,15 +16,6 @@ extern char D_00568288;
 #define PROMPT_RADIUS_SQ 6.25f          /* 2.5 units */
 #define PROMPT_MAX_ANGLE 1.3962634f     /* 80 degrees */
 
-/* The object cObj_spinAndOfferCut runs on (mode 0 of D_003BDE30); its name is ours. */
-typedef struct cOmCutPoint {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x602 - 0x5E0];
-    short wait;                         /* 0x602 frames left in phase 2 */
-} cOmCutPoint;
-
-typedef char cOmCutPoint_wait_check[((int)&((cOmCutPoint *)0)->wait == 0x602) ? 1 : -1];
-
 /* Per frame: spin the object by 6 degrees. Phase 0 offers the action button
  * when the player is within 2.5 units and faces it; phase 2 counts the wait
  * down and returns to phase 0. */

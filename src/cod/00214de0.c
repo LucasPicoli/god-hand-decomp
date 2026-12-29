@@ -7,10 +7,11 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(cOmBase *self);
-extern int func_0026F1D8(void *a0);
-extern int irand(void);
 
 #define EMMOVE_HIT_FRAME    0x10        /* the motion reached its hit frame */
 #define EMMOVE_THROW_FRAME  0x01
@@ -18,9 +19,6 @@ extern int irand(void);
 
 #define PICK_MOTION(a, b) { recA = EM_RES_REC(EM_RES(self), a); recB = EM_RES_REC(EM_RES(self), b); }
 #define SET_ACTION(ph, arg) { self->mode = 0; self->phase = (ph); self->step = 0; self->stepArg = (arg); }
-
-extern unsigned short D_00747A50;
-extern int Rnd(void);
 
 /* The enemy's step after a guard or a dodge: start the recovery motion for
  * its number, then, once it ends, pick the next attack from the distance to

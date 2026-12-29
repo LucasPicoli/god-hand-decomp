@@ -3,8 +3,8 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_trans(void *p);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C38;
 extern void *D_00754C58;
@@ -77,11 +77,10 @@ void BlackJackId__Trans(char *self)
     if (r != 0) {
         r->test.data = SCR_PKT_TAG;
     }
-    cIDBase_trans(self + 0x10);
+    cIDBase_trans((cIDBaseObj *)(self + 0x10));
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BCB80")))
 int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
@@ -180,7 +179,6 @@ int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.cCollisionUtils_checkRectboxPoint")))
 int cCollisionUtils_checkRectboxPoint(void *a0, cVec *size, cVec *a2)
@@ -327,7 +325,6 @@ void HideModelMgr_ResetHiddenModels(void)
 
 /* sn-2.95.3-136 candidate. */
 
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_00193EA8")))
 void *func_00193EA8(unsigned char *this) {

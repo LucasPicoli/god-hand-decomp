@@ -7,9 +7,8 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
-
-extern int func_0026F1D8(void *a0);
-extern int irand(void);
+#include "godhand/cEm00Fn.h"
+#include "godhand/rand.h"
 
 /* A swing with the held weapon. It sets CEM00_FLAG2_ATTACKING each frame.
  * Step 0 picks one of two swings at random (enemy 0x21C swaps the first for a

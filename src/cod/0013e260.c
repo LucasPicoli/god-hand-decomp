@@ -6,12 +6,11 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
+#include "godhand/drawQueue.h"
 
 extern float fRand1_1(void);
 extern void func_001DEE60(void *ui, int sub, int on);
 extern void SetField214PtrThenInit_1B6F38(void *self, int flag);
-extern char D_00754C80[];
-extern void func_0031A600(void *queue, int kind, int id, void *packet);
 
 #define OMSHAKE_JITTER  0.015f
 

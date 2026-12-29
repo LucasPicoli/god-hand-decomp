@@ -2,6 +2,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/eetypes.h"
+#include "godhand/gameWork.h"
+#include "godhand/gsPacket.h"
 
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
@@ -10,13 +12,6 @@ extern void func_001DD5A0(void *a0, int a1);
 extern void SetBlendField348_1DDBB8(void *a0, int a1);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(char *a0, int a1, int a2);
-extern int D_007474A0;
-extern void PushEntryAtField10000_299868(char *a0, long a1, long a2);
-extern int D_003C1180;
-extern int D_003C118C;
-extern int D_003C11B4;
-extern int D_003C11BC;
-extern int D_00586B80;
 
 __attribute__((section(".text.func_001D79D8")))
 void func_001D79D8(void *a0) {
@@ -103,10 +98,6 @@ void func_001D79D8(void *a0) {
 
 
 
-extern u_int D_003C11AC;
-
-
-extern u_int D_003C11C8;
 
 
 __attribute__((section(".text.func_0029FAD8")))

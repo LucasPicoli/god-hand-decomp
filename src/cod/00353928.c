@@ -3,11 +3,9 @@
 #include "godhand/sftim.h"
 #include "godhand/criStm.h"
 
-extern int SFMPVP_IsSceMpegUsed(SftimHn *hn);
 extern int func_00356C58(SftimHn *hn);
 extern int UTY_MulDiv(int a, int b, int c);
 void sfmpv_CalcFrmTime(SftimHn *hn, SfdFrm *ft);
-extern SfdFrm *SFMPVF_AllocFrm(SftimHn *hn);
 extern void SFMPVF_EndRefFrm(SfdFrm *frm);
 extern void sfmpv_CopyPicUsrInf(SfdUsrBuf *dst, SfdUsrBuf *src);
 void sfmpv_PeekNextPicUd(SjObj *sj, int *type, Sint8 **ext, int *extLen);

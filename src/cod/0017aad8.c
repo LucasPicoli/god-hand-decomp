@@ -79,7 +79,6 @@ void PokerId__Trans(char *self)
 
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_001B36E0")))
 void *func_001B36E0(void *arg) {
@@ -133,7 +132,6 @@ void *func_001B36E0(void *arg) {
 
 /* sn-2.95.3-136 candidate. */
 
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_0017AAD8")))
 void *func_0017AAD8(void *arg) {

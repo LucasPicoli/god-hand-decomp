@@ -4,11 +4,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/rand.h"
+#include "godhand/cObjBaseFn.h"
 
-extern int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern char *Getplayer(void);
 extern int cEmManage_CkPlCatched(void *a0);
 extern unsigned char D_005864F0[];
@@ -295,8 +294,8 @@ void func_00213710(void *a0)
         cGameObj_SetTgtTurn((cGameObj *)p, (cVec *)((char *)p + 0x16A0),
                                          p->speedRate * 0.2617994f);
         moveMotion(p);
-        cObjBase_addNullSpeed_Rotation(p, one);
-        cObjBase_addNullSpeed(p, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)p, one);
+        cObjBase_addNullSpeed((cObjBase *)p, one);
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         default:
         case 1:

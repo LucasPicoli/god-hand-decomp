@@ -16,8 +16,8 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/mtx.h"
+#include "godhand/cSpline.h"
 
-extern float D_003BD880[];              /* (0, 0, 0, 1) */
 extern float D_003BC7C8;                /* the most windSin steps by, 1.2 */
 extern const char D_0041B7E8[];         /* "pl00" */
 
@@ -475,7 +475,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
                 rate = ang * 0.2f + rate * 0.8f;
                 sceVu0OuterProduct(&d, &n0, &n1);
                 {
-                    float *origin = D_003BD880; /* in the call: 4 words differ (of 2175) */
+                    float *origin = &D_003BD880.x; /* in the call: 4 words differ (of 2175) */
 
                     func_0015AF30(mtx, &d.x, origin, rate);
                 }
@@ -587,7 +587,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
         ang = capVu0Acos(sceVu0InnerProduct(&n0, &n1));
         if (ang > 0.01f && ang < 3.1315928f) {
             sceVu0OuterProduct(&n0, &n0, &n1);
-            func_0015AF30(mtx, &n0.x, D_003BD880, ang);
+            func_0015AF30(mtx, &n0.x, &D_003BD880.x, ang);
             MtxMultiply(parts->mtx, &mtx[0][0], parts->mtx);
         }
         parts->mtx[12] = d.x;

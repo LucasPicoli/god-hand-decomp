@@ -4,9 +4,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
-extern int irand(void);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 
@@ -63,9 +63,9 @@ __attribute__((section(".text.func_00233738"))) void func_00233738(cEm00 *self)
                     *(int *)(s1 + 0x5F0) = 0x14;
                     StoreMotionParamsBoth_2609A8(self, 0x3C, 0x13, 0x3B, 0, 0x111);
                     if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x7E, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x7E, 0, 2, *(void **)(s1 + 0x6EC));
                     } else {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x79, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x79, 0, 2, *(void **)(s1 + 0x6EC));
                     }
                 } else if ((irand() & 1) != 0 || *(unsigned char *)(s1 + 0x2F7) != 0) {
                     char *pb = *(char **)(s1 + 0x304);
@@ -119,9 +119,9 @@ __attribute__((section(".text.func_00233738"))) void func_00233738(cEm00 *self)
                     StoreMotionParamsBoth_2609A8(self, 0x28, 0x12, 0x38, 0, 0x112);
                 bend:;
                     if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x7F, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x7F, 0, 2, *(void **)(s1 + 0x6EC));
                     } else {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x7A, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x7A, 0, 2, *(void **)(s1 + 0x6EC));
                     }
                 } else {
                     char *pc = *(char **)(s1 + 0x304);
@@ -173,9 +173,9 @@ __attribute__((section(".text.func_00233738"))) void func_00233738(cEm00 *self)
                     StoreMotionParamsBoth_2609A8(self, 0x3C, 0x12, 0x39, 0, 0x112);
                 cend:;
                     if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x80, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x80, 0, 2, *(void **)(s1 + 0x6EC));
                     } else {
-                        InitRenderStruct_2A8608(s1, 0x58, 0x7B, 0, 2, *(int *)(s1 + 0x6EC));
+                        InitRenderStruct_2A8608((cGameObj *)s1, 0x58, 0x7B, 0, 2, *(void **)(s1 + 0x6EC));
                     }
                 }
             }

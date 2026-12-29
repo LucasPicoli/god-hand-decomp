@@ -7,9 +7,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
-
-extern void *SearchData(void *name, void *table, int which);
-extern int D_00747A2C;
+#include "godhand/cIDManager.h"
+#include "godhand/gameWork.h"
 
 
 typedef struct Owner2B2E80 {
@@ -65,7 +64,7 @@ void cSndSeTrack_switchSoundData(SeTrack2B2E80 *self)
     self->count++;
 }
 
-#define GAME_FLAG_BIT3    3             /* bit of D_00747A2C that blocks the hit */
+#define GAME_FLAG_BIT3    3             /* bit of D_00747A2C.unk00 that blocks the hit */
 #define HIT_COOLDOWN      90.0f
 #define HIT_EFFECT_ID     0x4B
 #define MODE_HIT          1
@@ -90,14 +89,14 @@ int cEm00_areaHitCheck(cEm00 *self)
         return 0;
     if (0.0f < self->hitFlash)
         return 0;
-    gameFlags = D_00747A2C;
+    gameFlags = D_00747A2C.unk00;
     bit3 = gameFlags >> GAME_FLAG_BIT3;
     if ((unsigned char)(bit3 & 1))
         return 0;
     hit = FindNodeByHit_2C2490(&D_005FEA60, self->pos, &self->hitPos);
     if (hit == 1) {
         self->hitWait = HIT_COOLDOWN;
-        if (((unsigned char *)&D_00747A2C)[0x25] == 5)
+        if (ROOM_AREA(D_00747A2C.room) == 5)
             SetEffect(0, HIT_EFFECT_ID, (cObj *)self, 0, -1, EFFECT_FOLLOW_OWNER);
         if (self->hp >= VITAL_LOW) {
             self->hp = self->hp - HIT_DAMAGE;

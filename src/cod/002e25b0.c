@@ -12,7 +12,6 @@
 #include "godhand/cVecType.h"
 #include "godhand/vu0.h"
 
-/* The (int) casts on msg: func_002D9F68 takes the message as an int (espSys.h). */
 __attribute__((section(".text.func_002E25B0")))
 int func_002E25B0(Esp02Node *self)
 {

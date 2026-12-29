@@ -2,12 +2,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void func_0026B240(void *a0, int a1, int a2, int a3);
 extern void cEmManage_ReleaseEm(void *a0, void *a1);
 extern char D_005864F0[];
 
@@ -17,7 +17,8 @@ __attribute__((section(".text.func_0022A258"))) void func_0022A258(cEm00 *self)
 {
     char *v;
     float one;
-    int r, t;
+    char *r;
+    int t;
 
     self->unk186A = 2;
     switch (self->step) {

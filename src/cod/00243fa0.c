@@ -4,9 +4,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void func_00129718(void *a0, void *a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
 

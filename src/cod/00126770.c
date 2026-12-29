@@ -99,7 +99,6 @@ void func_00161590(char *a0)
     *(int*)(a0 + 0x50) = 0;
 }
 
-#include "godhand/vu0.h"
 #include "godhand/cDvd.h"
 
 __attribute__((section(".text.func_001BBEB8")))

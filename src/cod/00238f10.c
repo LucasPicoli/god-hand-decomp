@@ -6,11 +6,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/effectPos.h"
+#include "godhand/gameWork.h"
 
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern void KillEffect(void *a0, int a1, int a2);
-extern char D_007474A0[];
 
 __attribute__((section(".text.func_00238F10")))
 void func_00238F10(void *a0)
@@ -60,13 +60,13 @@ void func_00238F10(void *a0)
         if (s0->unk56A != 0) {
             (s0->unk56A)--;
         } else {
-            char *g;
+            GameWork *g;
 
             func_002DB770();
-            g = D_007474A0;
-            if (*(int *)(g + 8) & 0xF0)
+            g = &D_007474A0;
+            if (g->padBtn & 0xF0)
                 (s0->unk568)--;
-            if (*(int *)(g + 8) & 0xF00000)
+            if (g->padBtn & 0xF00000)
                 s0->unk568 -= 4;
         }
         if (s0->seqFlags & 0x10) {

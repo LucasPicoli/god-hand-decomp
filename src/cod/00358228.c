@@ -1,10 +1,11 @@
 /* cygnus-2.96: SFD_Create, creates a handle in a free slot of D_003EE2C4;
  * reports when every slot is taken. */
+#include "godhand/sftim.h"
+
 extern void *D_003EE2C4[8];
 extern int sfply_ChkCrePara(int a0);
 extern int sfply_SearchFreeHn(void);
 extern void *func_00358368(int a0, int a1);
-extern int SFLIB_SetErr(int a0, int code);
 
 __attribute__((section(".text.SFD_Create")))
 void *SFD_Create(int a0, int a1)

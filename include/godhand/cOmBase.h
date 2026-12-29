@@ -170,4 +170,13 @@ static __inline__ cOmBase *cOmBase_childAtRangeFrame(cOmBase *b, int *frame, int
 /* The anchor point objects are placed and turned around (func_00249770, cGameObj_placeBeforeAnchor). */
 extern cVec D_005850B0;
 
+/* The object cObj_spinAndOfferCut runs on (mode 0 of D_003BDE30); its name is ours. */
+typedef struct cOmCutPoint {
+    cOmBase base;                       /* 0x000 */
+    char unk5E0[0x602 - 0x5E0];
+    short wait;                         /* 0x602 frames left in phase 2 */
+} cOmCutPoint;
+
+typedef char cOmCutPoint_wait_check[((int)&((cOmCutPoint *)0)->wait == 0x602) ? 1 : -1];
+
 #endif

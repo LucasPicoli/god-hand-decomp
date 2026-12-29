@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -7,7 +8,6 @@ extern void func_002B17F8(void *a0);
 extern void Panel_resetToStartPose(void *a0);
 extern void CornerPanel_setPointsState4(void *a0);
 extern void CornerPanel_setPointsState5(void *a0);
-extern int D_00747A2C;
 
 __attribute__((section(".text.func_002B16F0")))
 void func_002B16F0(void *a0)

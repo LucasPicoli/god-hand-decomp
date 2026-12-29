@@ -4,12 +4,12 @@
 #include "godhand/globals.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/newlibString.h"
+#include "godhand/drawQueue.h"
+#include "godhand/cNowLoading.h"
 extern char D_00586C00[];
-extern char D_00754C80[];
 extern void *D_003BD930;
 extern char D_00569B70[];
 extern char D_005E8658[];
-extern void *D_003C2558;
 
 extern int func_003A6A20(const char *fmt, ...);
 extern void func_00299348(void *p);

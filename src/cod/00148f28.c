@@ -17,10 +17,10 @@
 #include "godhand/cObj.h"
 #include "godhand/gameWork.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cSpline.h"
 
 extern void func_001F8A88(void *a0, float x0, float x1, float y0, float y1, float z0, float z1);
 extern void cModel_setLayerDisplay(int a0, int a1, int a2);
-extern int D_003BD880;
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 extern void PartFx_initSlotJitter(char *a0, int a1, float *a2, float *a3);
 

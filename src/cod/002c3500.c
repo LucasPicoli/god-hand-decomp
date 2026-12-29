@@ -5,11 +5,10 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cScenario.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 
-extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern int ChkLine(cVec *from, cVec *to, cVec *hit, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-extern int D_007474A0;
-extern int D_00747A2C;
 extern char D_00568288[];
 extern char *Getplayer(void);
 extern void func_001F7360(void *p);

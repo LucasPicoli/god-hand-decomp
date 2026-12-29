@@ -10,13 +10,13 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern cGameObj *Getplayer(void);
 extern float capVu0Atan2(float a, float b);
 extern void MtxInitRotY(void *a0, float angle);
 extern int moveMotion(void *a0);
-extern unsigned int irand(void);
 extern char D_00462FC0[];
 
 /* 0x1724 sits in cEm00.h's unk1724 byte run; it is a float here. */

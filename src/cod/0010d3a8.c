@@ -8,14 +8,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/effectPos.h"
 
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
-extern void func_00124EC0(void *a0);
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int a4, int a5);
-extern void KillEffect(void *a0, int a1, int a2);
 extern char *Getplayer(void);
 extern int D_007474A0;
 extern int D_003BC7D0[][5];

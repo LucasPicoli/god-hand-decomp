@@ -119,7 +119,6 @@ void func_0019B580(void *a0)
     }
 }
 
-#include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBase.h"
 

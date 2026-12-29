@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cCollisionScroll.h"
 
 extern char D_004274D0[];
 extern int SetField214PtrThenInit_1B6F38();
@@ -6,7 +7,6 @@ extern char D_004275C8[];
 extern char D_00427690[];
 extern int ResetActorState_1BBF00();
 extern char D_004277B8[];
-extern char D_005CAE50[];
 extern char D_00427880[];
 extern char D_00427B20[];
 extern char D_00427F48[];

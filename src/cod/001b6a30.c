@@ -2,14 +2,13 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void cDamageUnit_SetDamageCollActive(int a0, int a1);
-extern void cDamageGive_SetDmgGiveHitVecDir(int a0, void *a1);
 extern float cEmManage_GetSpeedRate(void *a0);
 extern int ChkLine(void *a0, int a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 extern char D_005864F0[];
 
 #include "godhand/cSnd.h"
+#include "godhand/cDamageGive.h"
 #include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
 #include "godhand/mtx.h"
@@ -73,8 +72,8 @@ void func_001B6A30(void *a0)
         sceVu0ApplyMatrix(v0, mtx, v0);
         d = *(int *)((char *)s1 + 0x620);
         if (d != 0) {
-            cDamageUnit_SetDamageCollActive(d, 1);
-            cDamageGive_SetDmgGiveHitVecDir(*(int *)((char *)s1 + 0x620), v2);
+            cDamageUnit_SetDamageCollActive((cDamageUnit *)d, 1);
+            cDamageGive_SetDmgGiveHitVecDir(*(cDamageGive **)((char *)s1 + 0x620), v2);
         }
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x46, a0, 0, 0, 0, 0);
         *(short *)((char *)s1 + 0x628) = 0x5A;
@@ -150,11 +149,11 @@ void func_001B6A30(void *a0)
         }
         d = *(int *)((char *)s1 + 0x620);
         if (d != 0) {
-            cDamageUnit_SetDamageCollActive(d, 0);
+            cDamageUnit_SetDamageCollActive((cDamageUnit *)d, 0);
         }
         d = *(int *)((char *)s1 + 0x624);
         if (d != 0) {
-            cDamageUnit_SetDamageCollActive(d, 0);
+            cDamageUnit_SetDamageCollActive((cDamageUnit *)d, 0);
         }
         ph = 4;
         goto setph;
@@ -177,7 +176,7 @@ void func_001B6A30(void *a0)
         KillEffect(s1, 1, 2);
         d = *(int *)((char *)s1 + 0x620);
         if (d != 0) {
-            cDamageUnit_SetDamageCollActive(d, 0);
+            cDamageUnit_SetDamageCollActive((cDamageUnit *)d, 0);
         }
         break;
     }

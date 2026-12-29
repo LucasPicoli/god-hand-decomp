@@ -6,10 +6,10 @@
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
-extern void func_00274FE8(void *a0);
 extern void func_002376C0(void);
 extern char D_00568288[];
 extern int D_007474A8;

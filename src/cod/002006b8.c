@@ -38,7 +38,7 @@ int func_002006B8(SavePointWork *self)
 {
     unsigned long t;
     unsigned short v;
-    MenuScreen *w;
+    cSubScrMap *w;
     int idx;
     cVec *sp;
 

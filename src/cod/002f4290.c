@@ -12,8 +12,7 @@
 #include "godhand/cFxModel.h"
 #include "godhand/cModelSetup.h"
 
-/* Casts: func_002D9F68 takes the message as an int (espSys.h); CreateObj returns a
- * cGameObj *, and cModel_setupModel takes a cModel *, ReleaseObj and SetEffect a cObj *. */
+/* Casts: CreateObj returns a cGameObj *, and cModel_setupModel takes a cModel *, ReleaseObj and SetEffect a cObj *. */
 /* Create the node's model object and start its effect; 0 on failure, else 1. */
 __attribute__((section(".text.func_002F4290")))
 int func_002F4290(FxModelNode *self)

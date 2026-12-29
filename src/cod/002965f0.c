@@ -2,18 +2,17 @@
 
 #include "godhand/cEvent.h"
 #include "godhand/globals.h"
+#include "godhand/cNowLoading.h"
 
 extern unsigned int D_00747A80[];
 extern char D_00747470[];
 extern int D_003C2F84;
-extern int D_003C2558;
 extern void cEvent_startPlayFade(cEvent *);
 
 extern void HideModelMgr_ResetHiddenModels(char *);
 extern void HideModelMgr_ClearHiddenModelList(char *);
 extern void cScenario_setOmSuspend(int, int);
 extern void classFADE_start(char *, int, int, int, int, int, int);
-extern void cNowLoading_executeTask(int);
 
 /* START stage: wait until the screen is free, hide the models, fade out and
  * go to the CLEAR stage. The state value and the return value are one local

@@ -11,13 +11,12 @@
 #include "godhand/motion.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 struct ThrowerObj;
 
 extern void func_001268F0(void *a0);
 extern void cOm_attachThrown(struct ThrowerObj *self);
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 
 /* The player's catch. Every frame it holds the enemies (hit flash 5, slot

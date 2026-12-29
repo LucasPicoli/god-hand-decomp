@@ -2,17 +2,13 @@
 #include "godhand/drawPrim.h"
 #include "godhand/globals.h"
 #include "godhand/sceVu0.h"
+#include "godhand/drawQueue.h"
+#include "godhand/cSpline.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int PostInc_D_00566E10_0015B0F0_15B0F0(int a0);
 extern void func_00155BE8(void *this, int flag, int bit);
 extern void func_00155C68(void *a0, void *a1, int a2);
-extern void func_0031A600(void *a0, int a1, int a2, int a3);
-extern void func_0031A650(void *a0, int a1, int a2, int a3, int t0);
-extern int D_007476B0;
-extern unsigned char D_00754C80[];
-extern float D_003BD880[];
 extern void ClearFields_4_8_C_E_159998(int a0);
 extern void RecDecode_readHeader(void *a0, void *a1, void *a2);
 
@@ -62,10 +58,10 @@ void func_0014B9A0(cModel *self, cModelNode *node, short id)
     CP4((float *)(w + 0x10), D_003BD860)
     CP4B((float *)(w + 0x20), D_003BD870)
     CP4((float *)(w + 0x30), D_003BD870)
-    CP4B((float *)(w + 0x40), D_003BD880)
-    CP4B((float *)(w + 0x50), D_003BD880)
-    CP4B((float *)(w + 0x60), D_003BD880)
-    CP4((float *)(w + 0x70), D_003BD880)
+    CP4B((float *)(w + 0x40), &D_003BD880.x)
+    CP4B((float *)(w + 0x50), &D_003BD880.x)
+    CP4B((float *)(w + 0x60), &D_003BD880.x)
+    CP4((float *)(w + 0x70), &D_003BD880.x)
     CP4((float *)(w + 0x80), D_003BD890)
     m = w + 0x90;
     *(float *)(w + 0x2C) = 255.0f;
@@ -93,15 +89,15 @@ void func_0014B9A0(cModel *self, cModelNode *node, short id)
     flags = node->dispFlags;
     if (st == CMODEL_KIND_PER_NODE) {
         if ((flags & CMODEL_NODE_SORTED) != 0) {
-            if (w == 0) func_0031A600(D_00754C80, 2, id, (int)pkt);
-            else func_0031A650(D_00754C80, 2, id, (int)pkt, (int)w);
+            if (w == 0) func_0031A600(D_00754C80, 2, id, pkt);
+            else func_0031A650(D_00754C80, 2, id, pkt, w);
         } else {
-            if (w == 0) func_0031A600(D_00754C80, 1, 0xD, (int)pkt);
-            else func_0031A650(D_00754C80, 1, 0xD, (int)pkt, (int)w);
+            if (w == 0) func_0031A600(D_00754C80, 1, 0xD, pkt);
+            else func_0031A650(D_00754C80, 1, 0xD, pkt, w);
         }
     } else {
-        if (w == 0) func_0031A600(D_00754C80, st, self->id, (int)pkt);
-        else func_0031A650(D_00754C80, st, self->id, (int)pkt, (int)w);
+        if (w == 0) func_0031A600(D_00754C80, st, self->id, pkt);
+        else func_0031A650(D_00754C80, st, self->id, pkt, w);
     }
 }
 

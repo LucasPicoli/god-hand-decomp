@@ -9,11 +9,11 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/rand.h"
 
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(cOmBase *self);
-extern int func_0026F1D8(void *a0);
-extern int irand(void);
 
 /* An attack. It sets CEM00_FLAG2_ATTACKING each frame. Step 0 sets the
  * attack's motion parameters, picks its motion for the enemy type (at random

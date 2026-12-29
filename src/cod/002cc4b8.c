@@ -1,9 +1,9 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
 extern void NoOp_33E6A8(void);
-extern void adxt_SetOutPan(int a0, int a1, int a2);
 extern int NoOp_33E6B0(void);
 
 __attribute__((section(".text.func_0031EEC8")))
@@ -23,6 +23,6 @@ __attribute__((section(".text.func_0032A6D0")))
 void func_0032A6D0(int a0, int a1, int a2)
 {
     NoOp_33E6A8();
-    adxt_SetOutPan(a0, a1, a2);
+    adxt_SetOutPan((AdxPly *)a0, a1, a2);
     NoOp_33E6B0();
 }

@@ -1,7 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cCollisionScroll.h"
 
-extern char D_005CAE50[];
 extern char D_007858B8[];
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
@@ -22,7 +22,7 @@ void ResetObjState_19D1E8(void *a0) {
     if (sub != 0) {
         cDamageUnit_SetDamageCollActive(sub, 0);
     }
-    cCollisionScroll_SetCollEnableByName(D_005CAE50, *(long *)((char *)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 

@@ -1,5 +1,5 @@
 #include "godhand/cOmBase.h"
-extern void KillEffect(void *, int, int);
+#include "godhand/effectPos.h"
 
 __attribute__((section(".text.func_001B8448")))
 void func_001B8448(void *p)

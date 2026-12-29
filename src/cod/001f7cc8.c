@@ -3,10 +3,9 @@
 #include "godhand/cDoor.h"
 #include "godhand/cEvent.h"
 #include "godhand/espSpawn.h"
+#include "godhand/gameWork.h"
 
 extern void cDoor_setDoorJump(cDoor *self);
-
-extern unsigned short D_00747A50;               /* room id the player is in */
 
 
 /* A jump point equal to the current room id means none (0xFFFF). */

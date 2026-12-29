@@ -1,5 +1,5 @@
 #include "godhand/gameWork.h"
-extern int cModel_getMeshNum(void *self);
+#include "godhand/cModelSetup.h"
 extern void *cModel_getMeshPtr(void *self, int i);
 extern void Forward155AE8_148F00(void *a0, int a1);
 extern void func_00155BE8(void *arg0, int arg1, int arg2);

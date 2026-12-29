@@ -8,8 +8,8 @@
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern int irand(void);
 extern int moveMotion(void *a0);
 extern char *Getplayer(void);
 extern void Obj293_OrByte_5A3(void *a0, int a1);

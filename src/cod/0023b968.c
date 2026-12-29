@@ -4,10 +4,10 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned int irand(void);
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
 extern void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(int a0);

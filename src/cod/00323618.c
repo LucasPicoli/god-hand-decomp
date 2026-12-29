@@ -3,9 +3,9 @@
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/adxPly.h"
 
 extern int NoOp_33E6A8();
-extern int adxt_GetOutPan();
 extern int NoOp_33E6B0();
 extern int D_003D1E70[];
 extern void AIXSJD_ExecHndl();
@@ -100,7 +100,7 @@ int func_0032A838(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     NoOp_33E6A8();
-    r = adxt_GetOutPan(s0, s1);
+    r = adxt_GetOutPan((AdxPly *)s0, s1);
     NoOp_33E6B0();
     return r;
 }

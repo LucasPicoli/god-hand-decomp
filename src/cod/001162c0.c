@@ -2,9 +2,8 @@
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 #include "godhand/cCollisionSolid.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
@@ -12,10 +11,7 @@ extern void func_0012B928(void *a0);
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
 extern int moveMotion(void *a0);
-extern void func_00124EC0(void *a0);
 extern void func_002DB7A8(void);
-extern void func_0012C348(void *a0, int a1);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern char D_005864F0[];
 extern int D_007474A8;
 extern int D_00747A24;

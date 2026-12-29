@@ -7,13 +7,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
 
-extern unsigned int irand(void);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C348(void *a0, int a1);
-extern void func_00126770(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern int moveMotion(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -21,7 +17,6 @@ extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void func_00124EC0(void *a0);
 extern void func_00129630(void *a0);
 extern void func_0010A438(void *a0);
 extern void func_0012BC00(void *a0, int a1, int a2);

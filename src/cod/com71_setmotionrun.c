@@ -1,9 +1,9 @@
 /* cOm71_SetMotionRun: start motion table entry 0x14 (mode 5), running through
  * entry 0x18 unless D_00747A50 is 0x305.  sn-2.95.3-136. */
 
-extern unsigned short D_00747A50;
 #include "godhand/motion.h"
 #include "godhand/cOm71.h"
+#include "godhand/gameWork.h"
 
 __attribute__((section(".text.cOm71_SetMotionRun")))
 void cOm71_SetMotionRun(cOm71 *self) {

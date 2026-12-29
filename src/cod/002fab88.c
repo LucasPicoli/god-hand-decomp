@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/cIDManager.h"
+#include "godhand/stageSet.h"
 
 extern unsigned char D_007474A0[];
-extern int SearchData(int a0, void *a1, int a2);
-extern void func_0031D658(int a0, int a1);
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];
@@ -15,9 +15,6 @@ extern int D_00741980[];
 extern unsigned char D_0071B940[];
 extern void func_00302918(void *p);
 
-typedef struct { int a; int b; } Pair;
-
-extern Pair D_007558A8[];
 
 
 
@@ -31,8 +28,8 @@ void func_0031D1B0(void)
 {
     int n;
     int i;
-    int base;
-    int r;
+    void *base;
+    void *r;
     int flag;
     unsigned char *w;
 
@@ -43,12 +40,12 @@ void func_0031D1B0(void)
         D_007559A8[n - 1] = 0;
     }
     w = D_007474A0;
-    base = SearchData(*(int *)(w + 0x5AC), D_00450EF0, 0);
+    base = SearchData(*(void **)(w + 0x5AC), D_00450EF0, 0);
     flag = 1;
     r = SearchData(base, D_00450EF8, 0);
-    *(int *)(w + 0x5FC) = r;
+    *(void **)(w + 0x5FC) = r;
     if (r == 0) {
-        *(int *)(w + 0x5FC) = SearchData(base, D_00450F00, 0);
+        *(void **)(w + 0x5FC) = SearchData(base, D_00450F00, 0);
         flag = 0;
     }
     i = 0;

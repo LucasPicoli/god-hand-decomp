@@ -4,6 +4,7 @@
 #include "godhand/emPhaseTable.h"
 #include "godhand/vu0.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 
 #define GIM_WALL_RADIUS     0.3f
 #define GIM_FLOOR_RANGE     20.0f
@@ -18,7 +19,6 @@ typedef struct cOmGimmick {
 } cOmGimmick;
 
 extern int ClearField5B4IfFlagUnset_1B76B0(cOmBase *self);
-extern void cObjBase_SetSeqEffect(void *self);
 extern void func_001B76D8(void *self);
 
 /* Per-frame update: run the handler for the current mode, then the solid,
@@ -60,6 +60,6 @@ void func_001B1C78(cOmGimmick *self)
             }
         }
     }
-    cObjBase_SetSeqEffect(self);
+    cObjBase_SetSeqEffect((cObjBase *)self);
     func_001B76D8(self);
 }

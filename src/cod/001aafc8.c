@@ -5,13 +5,13 @@
 #include "godhand/motion.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/effectPos.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 extern int moveMotion(void *a0);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
-extern void KillEffect(void *a0, int a1, int a2);
 extern void *Getplayer(void);
-extern unsigned int Rnd(void);
 extern int func_002DDAB0(void *a0, int a1, float f);
-extern void func_0026EE40(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_00279750")))
 void func_00279750(void *a0){ char *s0=(char*)a0; int v0;
@@ -157,7 +157,7 @@ void func_0023D568(void *a0){ char *s0=(char*)a0;
   func_002A8578(s0,a,bb,0xA,0.0f,t0,0); }
   *(unsigned char*)(s0+0x2F6)=*(unsigned char*)(s0+0x2F6)+1;
  case 3:
-  if(moveMotion(s0)!=0){ func_0026EE40(s0,0,0); func_002705D8(s0); break; }
+  if(moveMotion(s0)!=0){ func_0026EE40((cEm00 *)s0,0,0); func_002705D8(s0); break; }
   cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
   cObjBase_addNullSpeed((cObjBase *)s0,1.0f);
   break; }

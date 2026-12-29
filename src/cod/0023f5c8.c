@@ -1,12 +1,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern int irand(void);
-extern unsigned short D_00747A50;
 
 /* sn-2.95.3-136 matched TU. */
 

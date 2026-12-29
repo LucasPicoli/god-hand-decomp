@@ -10,7 +10,6 @@ extern void func_0029FDE0(char *ctx, int p);
 extern void func_0029FFB0(char *ctx, int p1, int p2, int xo, int yo);
 extern void func_002A02D0(char *ctx, int p1, int p2, int xo, int yo, int fix);
 extern void func_002A2ED0(char *a0, int *a1, int a2, unsigned int a3);
-extern int D_003C11B8;
 extern int D_005A0780[];
 
 /* Which half of the double buffer the next strip reads; toggled after each pass. */

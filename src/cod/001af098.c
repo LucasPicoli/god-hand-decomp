@@ -3,8 +3,8 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
-extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *hit);
-extern void func_001B7EE0(void *a0, float fp12);
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cOmBase.h"
 extern void func_001AEEA8(void *self, int a1);
 extern void func_001B0078(char *self);
 extern void func_001AEF40(char *self);

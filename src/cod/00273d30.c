@@ -1,9 +1,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned int irand(void);
-extern unsigned short D_00747A50;
 
 __attribute__((section(".text.func_00273D30")))
 void func_00273D30(cEm00 *self)

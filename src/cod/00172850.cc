@@ -16,6 +16,7 @@ extern "C" {
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
+#include "godhand/cCollisionScroll.h"
 
 
 #define VT_LOCKON_POS 16
@@ -37,7 +38,7 @@ typedef struct cOmBreakColl {
     char unkD9B;
     float floorY;                       /* 0xD9C */
     char unkDA0[8];
-    void *coll;                         /* 0xDA8 */
+    cCollisionScrollSolid *coll;        /* 0xDA8 */
     char unkDAC[4];
 } cOmBreakColl;                         /* 0xDB0 */
 
@@ -45,8 +46,6 @@ typedef struct cOmBreakColl {
 extern const cOmPartGroup D_00420FA8[];
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
-extern int D_005CAE50;
-extern void func_0012EC58(void *pool, void *handle);
 extern void func_00173638(void *a0, int a1);
 extern void func_001736A8(char *p, unsigned int layer, int idx);
 extern void func_00147C88(void *a0, void *a1, int a2);

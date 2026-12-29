@@ -5,8 +5,8 @@
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
 
-extern unsigned int Rnd(void);
 #include "godhand/motion.h"
+#include "godhand/rand.h"
 extern int moveMotion(void *a0);
 extern void func_00279C20(void *a0);
 extern void func_00188798(void *a0);
@@ -29,7 +29,7 @@ void func_00278C30(void *a0)
         float f = 0.0f;
         char *v0;
         if (s0->stepArg == 0) {
-            f = (float)(int)(Rnd() % 0xF0);
+            f = (float)(int)((unsigned int)Rnd() % 0xF0);
         }
         v0 = s0->pack;
         s0->stepArg = 1;

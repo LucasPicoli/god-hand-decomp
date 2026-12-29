@@ -11,14 +11,14 @@
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/drawQueue.h"
 
 extern int moveMotion(void *a0);
 extern int IsEntryActive_1C2490(int a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
 extern void *Getplayer(void);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
-extern int D_007476B0;
 
 __attribute__((section(".text.cEm00_stepPatrolAttackDrop")))
 void cEm00_stepPatrolAttackDrop(cEma2 *self)
@@ -57,7 +57,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
             self->base.step = self->base.step + 1;
         }
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     case 2: {
         int b = EM_RES(&self->base);
@@ -70,7 +70,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
         if (0.0f < self->base.tint.w) {
             moveMotion(self);
             cModel_calcNullPart(self);
-            Add_nullspeed(self);
+            Add_nullspeed((cObjBase *)self);
         }
         if ((self->flags & 0x40) != 0) {
             return;
@@ -110,7 +110,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
             }
         }
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     case 6: {
         int rec;
@@ -160,7 +160,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
         }
         moveMotion(self);
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     case 8: {
         int b = EM_RES(&self->base);
@@ -175,7 +175,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
             self->base.step = self->base.step + 1;
         }
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         if ((self->base.seqFlags & 1) == 0) {
             return;
         }
@@ -210,7 +210,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
         cGameObj_SetTgtTurn(&self->base, player->pos, self->base.speedRate * 0.049087386f);
         moveMotion(self);
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         if (self->unk15C4 != 0) {
             return;
         }
@@ -229,7 +229,7 @@ void cEm00_stepPatrolAttackDrop(cEma2 *self)
             self->base.step = 6;
         }
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     }
 }

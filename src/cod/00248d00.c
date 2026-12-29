@@ -8,11 +8,10 @@
 #include "godhand/motion.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, void *a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-extern int Rnd(void);
-extern int irand(void);
 extern int moveMotion(void *a0);
 
 /* Attack step: on entry a wall within 8 ahead, or one roll in four, picks the

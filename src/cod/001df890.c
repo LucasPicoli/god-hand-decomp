@@ -12,6 +12,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/gameWork.h"
 
 extern short D_00568240[];
 extern void ColiseumEmSelect_close(void);
@@ -20,7 +21,6 @@ extern void func_001F44E0(void *self);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int IsEntryActive_1C2490(int entry);
 extern void func_001DECE0(void *work);
-extern unsigned short D_00747A50;
 extern void func_002E83D8(int a0, int a1, int a2, int a3, int t0);
 
 /* ColiseumBattle_stepEmSelectStart: two-step start of the enemy-select screen, each step waiting for the fade-done bit

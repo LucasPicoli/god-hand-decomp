@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/capVu0.h"
 
 extern float Adjust_theta(float f12);
-extern float capVu0Sin(float f12);
-extern float capVu0Cos(float f12);
 
 /* sn-2.95.3-136, fp_hazard_rules=mtc1 */
 

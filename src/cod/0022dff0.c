@@ -8,13 +8,13 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern int moveMotion(void *a0);
 extern float Adjust_theta(float f12);
 extern void MtxInitRotY(void *a0, float f12);
 extern int cCoreSave_getGameLevel(void *a0);
-extern void func_00274FE8(void *a0);
 extern unsigned char D_00462FC0[];
 extern char D_00569B70[];
 

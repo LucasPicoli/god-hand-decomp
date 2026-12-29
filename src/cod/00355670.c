@@ -1,16 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFMPVF_EndDrawFrm")))
-void SFMPVF_EndDrawFrm(int *a0) {
-    if (a0 != 0) {
-        switch (*a0) {
+void SFMPVF_EndDrawFrm(SfdFrm *frm) {
+    if (frm != 0) {
+        switch (frm->h.state) {
         case 4:
-            *a0 = 3;
+            frm->h.state = 3;
             break;
         default:
-            *a0 = 0;
+            frm->h.state = 0;
             break;
         }
-        *(int*)((char*)a0 + 0x58) = -1;
+        frm->id = -1;
     }
 }

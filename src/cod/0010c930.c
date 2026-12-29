@@ -7,6 +7,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cEm00.h"
+#include "godhand/gameWork.h"
 
 extern void cPlCamera_setCamUpdate(struct cPlCamera *self, int snap);
 extern int moveMotion(void *a0);
@@ -14,14 +17,8 @@ extern void cEm00_startJumpSetup(void *a0);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void *Getplayer(void);
-extern unsigned short D_00747A50;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -197,7 +194,6 @@ void func_00117F78(void *a0)
 
 
 
-#include "godhand/vu0.h"
 
 static inline void cpy3(float *d, float *s)
 {

@@ -57,8 +57,8 @@ extern void Forward33B670_3403E0(void);
 
 /* Clear slot `no` of group `grp` of D_00758620. */
 extern void func_0033B978(unsigned int grp, unsigned int no);
-/* Put a callback in slot `no` of group `grp`, reporting an error when the slot is taken; a null name
- * takes the default label. func_0033BA10 does it inside the lock pair. */
+/* Put a callback in slot `no` of group `grp`, reporting an error when the slot is taken; a null
+ * name takes the default label. func_0033BA10 does it inside the lock pair. */
 extern void svm_SetCbSvrId(unsigned int grp, unsigned int no, void *func, void *obj, void *name);
 extern void func_0033BA10(unsigned int grp, unsigned int no, void *func, void *obj, void *name);
 

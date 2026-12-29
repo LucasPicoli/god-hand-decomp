@@ -7,12 +7,12 @@
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
 #include "godhand/heapArena.h"
+#include "godhand/gameWork.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/capVu0.h"
 
-extern unsigned short D_00747A50;
 extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern float capVu0Length(void *a0);
 extern char *D_005CAFF0;
 
 #define EMFLAGS_NO_REACT   0x40000      /* emFlags: the enemy ignores the trigger */

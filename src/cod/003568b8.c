@@ -2,7 +2,6 @@
 
 #include "godhand/sftim.h"
 
-extern int SFMPVP_IsSceMpegUsed(SftimHn *hn);
 extern int viBufUnput(ViBuf *b, int n);
 
 __attribute__((section(".text.SFMPVP_Put")))

@@ -2,8 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/Slot1.h"
-
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
+#include "godhand/cModelSetup.h"
 
 /* Costume hook for the objects with actor id 0x605 and 0x607: from costume 0x10 on, hide the first part mesh (and show the second one on 0x605). */
 #define ACTOR_ID_COSTUME_A   0x605
@@ -28,13 +27,13 @@ void CostumeObj_applyPartMeshes(CostumeObj *self, int unused, int costume)
     switch (self->actorId) {
     case ACTOR_ID_COSTUME_A:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9B0, 0);
-            cModel_setMeshDisplay(self, D_0044A9B8, 1);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B8, 1);
         }
         break;
     case ACTOR_ID_COSTUME_B:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9B0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B0, 0);
         }
         break;
     }

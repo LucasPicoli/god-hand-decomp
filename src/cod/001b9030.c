@@ -12,10 +12,10 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/effectPos.h"
 
 extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
-extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
 extern void func_002AEF98(void *pool);
 

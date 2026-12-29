@@ -2,8 +2,7 @@
 #include "godhand/cE3.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
-
-extern void printf_2E0D60(int a, int b, int c, int d, int e, int f, char *format, ...);
+#include "godhand/debugPrint.h"
 
 /* Shows the E3 time limit (cursor minutes, 0 = unlimited) and moves it with the pad, clamped to 0..CE3_MENU_LAST. */
 __attribute__((section(".text.cE3_menu")))

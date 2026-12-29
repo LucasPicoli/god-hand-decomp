@@ -13,6 +13,7 @@
 #include "godhand/cVec.h"
 #include "godhand/vecInline.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 /* The address of record off of the enemy's data pack, as a motion or its sequence. */
 #define EMA2_MOTION(self, off)  ((char *)EM_RES_REC(EM_RES(&(self)->base), off))
@@ -26,7 +27,6 @@ extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
 extern cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
-extern unsigned char D_00747A50[];
 extern char D_00448A08[];               /* "z_mask00" */
 extern char D_00448A18[];               /* "z_mask01" */
 extern char D_00448A28[];               /* "RH_00" */
@@ -69,7 +69,7 @@ int func_00284AF8(cEma2 *self, SET_EM_DATA *data, void *arg)
     self->weapon = 0;
     {
         int hp;
-        switch (D_00747A50[1]) {
+        switch (ROOM_AREA(D_00747A50)) {
         case 1:
         default:
             hp = 500;

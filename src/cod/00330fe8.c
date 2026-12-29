@@ -2,6 +2,7 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/iopReq.h"
 #include "godhand/mwsfsvr.h"
+#include "godhand/globals.h"
 
 extern void srd_reset_obj(void);
 extern int mwsfd_ExecSvrHndl(int *hn);
@@ -39,7 +40,6 @@ IopReq *SRD_Create(void)
 /* cygnus-2.96, -freorder-blocks dropped. hn points at a handle whose first word is its id. */
 #define MWSFSVR_ON  1               /* D_003EC7DC: the server runs */
 
-extern int D_003EC7DC;              /* server state, also the id a live handle carries */
 extern char D_00459378[];           /* error text for a null handle */
 
 extern int func_00349720(int *hn);       /* the handle's word at 0x60 */

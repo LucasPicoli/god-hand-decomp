@@ -10,8 +10,7 @@
 #include "godhand/rand.h"
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
-
-extern int func_0026F1D8(void *a0);
+#include "godhand/cEm00Fn.h"
 
 /* Magnitude of a signed angle. */
 static inline float absf(float x)

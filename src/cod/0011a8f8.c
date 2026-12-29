@@ -5,13 +5,10 @@
 #include "godhand/pl00.h"
 #include "godhand/gameWork.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
 
 extern unsigned int D_00747A84;
-extern unsigned int irand(void);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C348(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern int moveMotion(void *a0);
 
 /* Updates one voice every frame: waits out its start delay, starts or retunes the sound, tracks the

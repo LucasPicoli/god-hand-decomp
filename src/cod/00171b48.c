@@ -1,13 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cCollisionScroll.h"
 
 extern char D_00420D68[];
 extern int InitField214WithPtr429420_1BD650();
 extern char D_00420FE0[];
-extern int cOmBase_checkDamage();
 extern int ClearStateAndFlag_1C7E08();
-extern char D_005CAE50[];
 extern char D_004210D0[];
 extern char D_004211D8[];
 extern int SetField214PtrThenInit_1B6F38();
@@ -58,7 +58,7 @@ void func_00173A78(void *a0, void *a1) {
 __attribute__((section(".text.func_00173DE8")))
 void func_00173DE8(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -90,7 +90,7 @@ void func_00174650(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 
@@ -118,7 +118,7 @@ void func_00174830(void *a0, void *a1) {
 __attribute__((section(".text.func_00174BB0")))
 void func_00174BB0(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -150,7 +150,7 @@ void func_00175450(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 
@@ -194,7 +194,7 @@ void func_00175E00(void *a0) {
     int *s1 = (int *)((char *)a0 + 0x600);
     int s3 = 0;
     do {
-        int r = cOmBase_checkDamage(a0, *s1);
+        int r = cOmBase_checkDamage(a0, (struct cDamageTake *)*s1);
         if (r == 1) {
             int *obj = (int *)*s1;
             int v1 = (int)*(unsigned short *)s2 - *(int *)((char *)obj + 0x4C);

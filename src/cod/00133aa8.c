@@ -6,11 +6,11 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/gameWork.h"
 #include "godhand/sceVu0.h"
+#include "godhand/rand.h"
 
 extern void ModeObj_pollInputBits(void *self);
 extern void func_00164238(void *self);
 extern void func_001643F8(void *self);
-extern int irand(void);
 
 /* Phases of the screen: 0 polls the input, 1 and 2..3 run their own updates. */
 #define SCREEN_PHASE_POLL   0

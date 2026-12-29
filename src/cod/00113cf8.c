@@ -4,14 +4,13 @@ extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Owner_spawnEffect(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/motion.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 extern int moveMotion(void *a0);
-extern void func_00124EC0(void *a0);
 
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern int D_005864F0;

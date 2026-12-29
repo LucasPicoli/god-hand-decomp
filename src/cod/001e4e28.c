@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/Slot2.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -19,11 +20,8 @@ extern void func_001E6D48(char *a0, int a1, int a2);
 extern void func_001E6E10(char *a0, int a1, int a2);
 extern void CustomIDOwner_setColorMode(char *a0, int a1);
 extern void SetUiIdWorkDispRange(char *a0, int a1);
-extern int D_007474A0;
-extern int D_00747A2C;
 extern long D_00747640;
 
-#define GAMEWORK_PAD(g) (*(long *)((g) + 0x1A0))
 /* Slot2 bet screen: the player raises or lowers the bet, then the reels
  * start. */
 __attribute__((section(".text.Slot2_UpdateBet")))
@@ -68,9 +66,9 @@ void Slot2_UpdateBet(Slot2 *self)
     }
     /* fallthrough */
     case 1:
-        if (D_00747A2C & 0x200) {
-            char *o = (char *)&D_00747A2C;
-            if (*(long *)(o - 0x3DC) & 0x33000000000L) {
+        if (D_00747A2C.unk00 & 0x200) {
+            GameSys *o = &D_00747A2C;
+            if (GAMESYS_WORK(o)->rep & 0x33000000000L) {
                 cCoreSave_addGold(&D_00569B70, 0x3E8, 0);
             }
         }
@@ -87,8 +85,8 @@ void Slot2_UpdateBet(Slot2 *self)
             return;
         }
         if (self->betLv == 0) {
-            char *g = (char *)&D_007474A0;
-            if (GAMEWORK_PAD(g) & 0x20000000L) {
+            GameWork *g = &D_007474A0;
+            if (g->trg & 0x20000000L) {
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x161, -1, -1, 0, 0);
                 self->state = 4;
                 self->step = 0;
@@ -97,8 +95,8 @@ void Slot2_UpdateBet(Slot2 *self)
             }
         }
         {
-            char *g = (char *)&D_007474A0;
-            long f = GAMEWORK_PAD(g);
+            GameWork *g = &D_007474A0;
+            long f = g->trg;
 
             if (f & 0x400000000L) {
                 if (self->betLv >= 3) {
@@ -131,8 +129,8 @@ void Slot2_UpdateBet(Slot2 *self)
             }
         }
         {
-            char *g = (char *)&D_007474A0;
-            if ((GAMEWORK_PAD(g) & 0x10000000000L) == 0) {
+            GameWork *g = &D_007474A0;
+            if ((g->trg & 0x10000000000L) == 0) {
                 return;
             }
         }

@@ -57,8 +57,6 @@ extern int func_00307118(void *p);
 extern void func_003002B0(cFxTrail *self, void *pk);
 extern int func_00151398(void *mgr, int arg, int lod);
 extern long func_00151368(void *mgr, int id);
-extern float Tramp_001F7DF8_00101E28(void *v);
-extern void sceVu0FTOI4Vector(void *v0, void *v1);
 extern void func_002D5080(void *tex, int *w, int *h);
 extern void func_002FF748(cFxTrail *self, int depth, void *pk, int arg);
 

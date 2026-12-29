@@ -6,10 +6,11 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cIDManager.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
-extern void *SearchData(void *a, void *b, int c);
 extern void *D_00747A4C;
-extern unsigned char D_007474A0[];
 extern void cMessDrawFont_setBodyData(void *a0, void *a1, void *a2, void *a3);
 extern void cMessDrawFont_setRubyData(void *a0, int a1, int a2);
 extern void cMessDrawFont_setDrawCounter(void *a0, int a1, int a2);
@@ -24,10 +25,8 @@ extern void func_002AF708(void *a0, int a1);
 extern void func_002AF710(void *a0, int a1, unsigned int a2);
 extern void func_002AF720(void *a0, float x);
 extern void cEmManage_EntryEm(void *, void *, int, void *);
-extern int irand(void);
 extern unsigned char D_005864F0[];
 extern int moveMotion(void *a0);
-extern float fRand1_1(void);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
@@ -118,23 +117,23 @@ void func_0012E670(cCollisionScroll *self)
 __attribute__((section(".text.cMessDrawFont_setEnvInit")))
 void cMessDrawFont_setEnvInit(void *p)
 {
-    unsigned char *d;
-    unsigned char *e;
+    GameWork *d;
+    GameWork *e;
 
     *(int *)p = 0;
     cMessDrawFont_setBodyData(p, 0, 0, 0);
     cMessDrawFont_setRubyData(p, 0, 0);
     cMessDrawFont_setDrawCounter(p, 0, 0);
     cMessDrawFont_setDrawPos(p, 2, 0.0f, 0.0f);
-    d = D_007474A0;
-    if (*(int *)(d + 0x56C) == 0) {
+    d = &D_007474A0;
+    if (d->language == 0) {
         func_002AF668(p, 2.0f, -10.0f);
     } else {
         func_002AF668(p, 2.0f, -10.0f);
     }
     func_002AF678(p, 1.0f, 0.0f);
-    e = D_007474A0;
-    if (*(int *)(e + 0x56C) == 0) {
+    e = &D_007474A0;
+    if (e->language == 0) {
         func_002AF688(p, 1.0f, 1.0f);
         func_002AF698(p, 1.0f, 1.0f);
     } else {

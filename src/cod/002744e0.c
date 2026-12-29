@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
-
-extern int irand(void);
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 

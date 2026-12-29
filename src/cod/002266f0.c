@@ -4,8 +4,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
-extern void func_0026EE40(void *a0, int a1, int a2);
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 

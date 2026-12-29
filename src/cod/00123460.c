@@ -4,17 +4,17 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/effectPos.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void KillEffect(void *a0, int a1, int a2);
 extern void cHeatSys_SetHeatGage(void *a0, float f12);
 extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 extern int cHeatSys_GetHeatLv(void *a0);
 extern void *Getplayer(void);
 extern void cOmWeapon_kickOff(int a0);
 
-extern int D_00747A2C;
 extern char D_005CB000[];
 
 __attribute__((section(".text.func_00123460")))
@@ -40,7 +40,7 @@ void func_00123460(void *arg)
         return;
     }
 
-    if (D_00747A2C & 0x80000) {
+    if (D_00747A2C.unk00 & 0x80000) {
         cHeatSys_SetHeatGage(D_005CB000, *(float *)D_005CB000);
         if (cCoreSave_getGodItemNum(&D_00569B70) < 3) {
             cCoreSave_addGodItem(&D_00569B70, 1);

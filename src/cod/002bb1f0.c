@@ -2,9 +2,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/cRoomSave.h"
 #include "godhand/mtx.h"
-extern unsigned char D_00747A50[];
+#include "godhand/gameWork.h"
 extern unsigned char D_00586AB0;
-extern int D_00747A24;
 extern int D_0044F4F8;
 extern int D_0044F6D8;
 
@@ -35,7 +34,7 @@ int ForwardCheckedRequest_2BED60(cRoomSave *self, int room, int key)
     int found;
 
     room = room & 0xFFFF;
-    if (D_00747A50[1] != ((unsigned int)room >> 8)) {
+    if (ROOM_AREA(D_00747A50) != ((unsigned int)room >> 8)) {
         return 0;
     }
     saved = self->data;

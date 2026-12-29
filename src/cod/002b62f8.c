@@ -1,13 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
 #include "godhand/criAix.h"
+#include "godhand/sftim.h"
 
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
 extern void func_00335CD8(int a0);
 extern void LSC_Stop(int a0);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
-extern void SFLIB_SetErr(int a0, int a1);
 extern void Forward33E6A8_324880(int a0);
 extern int Forward323050_323038(int a0);
 extern void Forward33E6B0_324898(void);
@@ -16,8 +16,6 @@ extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void Obj33F8_NoOp_FCA0(void);
 extern int Obj33F8_NoOp_FCA8(void);
 extern int Forward33B790_340AE8(void *p);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
 
 __attribute__((section(".text.ADXT_SetLnkSw")))
 void ADXT_SetLnkSw(AdxPly *adxt, int sw) {

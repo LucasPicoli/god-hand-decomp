@@ -9,19 +9,18 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/fileBuf.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern void func_00124EC0(void *a0);
 extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
 extern char D_005864F0[];
-extern void func_002E0DE8();
 extern void func_00380720(void *a0, int a1, int a2, int *a3, int *t0, int *t1, int *t2);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 

@@ -6,11 +6,10 @@
 #include "godhand/cDataManager.h"
 #include "godhand/cDvd.h"
 #include "godhand/heapArena.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cRelSys.h"
 
-extern int cOmBase_checkDamage(cOmBase *self, int take);
-extern unsigned char D_005E8640[];
 extern void cRelSys_unlinkNoFree(void *a0, int a1);
-extern void func_00297660(cEvent *self);
 extern void cDataSlot_resetSeHandles(cDataSlot *slot);
 extern float fRand1_1(void);
 
@@ -28,7 +27,7 @@ typedef struct cOmHitReact {
 __attribute__((section(".text.cOmBase_reactHit")))
 void cOmBase_reactHit(cOmHitReact *self)
 {
-    if (cOmBase_checkDamage(&self->base, self->damageTake) == 1) {
+    if (cOmBase_checkDamage(&self->base, (struct cDamageTake *)self->damageTake) == 1) {
         int flags = self->base.flags0;
         self->base.mode = 2;
         self->base.phase = 0;

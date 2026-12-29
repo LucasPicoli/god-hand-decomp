@@ -1,8 +1,8 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 extern int dvci_get_fstate(char *file, CriFileStat *st);
 extern int dvci_conv_fname(char *file, char *dst);
-extern void SRD_SetHistory(int tag);
 extern int sceCdSync(int a0);
 extern int dvCiCdSearchFile(CriFileStat *st, char *dst);
 

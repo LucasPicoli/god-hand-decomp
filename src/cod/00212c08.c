@@ -6,14 +6,13 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cCamManager.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 
 /* Phase machine on the step byte, 15 case labels. Calls Getplayer, VU0_SQC2_VF0,
@@ -88,8 +87,8 @@ __attribute__((section(".text.func_00212C08"))) void func_00212C08(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             return;
         case 2:
             nb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -126,8 +125,8 @@ __attribute__((section(".text.func_00212C08"))) void func_00212C08(cEm00 *self)
                 func_002705D8(s1);
                 *(unsigned char *)(s1 + 0x616) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             return;
         case 4:
             nb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -148,8 +147,8 @@ __attribute__((section(".text.func_00212C08"))) void func_00212C08(cEm00 *self)
                 func_002705D8(s1);
                 *(unsigned char *)(s1 + 0x616) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             return;
         case 6:
             nb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -163,8 +162,8 @@ __attribute__((section(".text.func_00212C08"))) void func_00212C08(cEm00 *self)
         case 7:
             *(float *)(s1 + 0x54C) = 3.0f;
             moveMotion(s1);
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             *(float *)(s1 + 0x600) = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
             if (*(float *)(s1 + 0x600) <= 0.0f) {
                 *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
@@ -183,8 +182,8 @@ __attribute__((section(".text.func_00212C08"))) void func_00212C08(cEm00 *self)
                 func_002705D8(s1);
                 *(unsigned char *)(s1 + 0x616) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
     }
 }

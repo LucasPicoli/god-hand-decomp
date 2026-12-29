@@ -6,10 +6,9 @@
 #include "godhand/motion.h"
 #include "godhand/globals.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern int moveMotion(void *a0);
-extern float fRand1_1(void);
-extern unsigned int Rnd(void);
 
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
@@ -164,7 +163,7 @@ __attribute__((section(".text.cEm00_stepCirclePlayer"))) void cEm00_stepCirclePl
         self->timer3 = x;
         if (x <= 0.0f) {
             self->timer3 = fRand1_1() * 150.0f + 150.0f;
-            switch ((unsigned char)(Rnd() % 6)) {
+            switch ((unsigned char)((unsigned int)Rnd() % 6)) {
                 default:
                 case 0:
                     cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0, (cObj *)self, 0, 0, 0, 0);

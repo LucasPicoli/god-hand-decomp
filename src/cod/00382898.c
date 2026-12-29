@@ -2,8 +2,8 @@
 
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
+#include "godhand/fileBuf.h"
 
-extern void func_002E0DE8(int x, int y, int color, const char *fmt, ...);
 extern void func_00380720(void *self, int a, int b, int *hh, int *mm, int *ss, int *cc);
 
 extern char *D_003F2840[];

@@ -2,6 +2,7 @@
  * and reset the read state. */
 #include "godhand/globals.h"
 #include "godhand/criFs.h"
+#include "godhand/iopReq.h"
 #define SECTOR_SHIFT  11
 #define SECTOR_MASK   0x7FF
 
@@ -30,7 +31,6 @@ extern CdFileHn *dvci_alloc(void);
 extern int dvci_get_fstate(void *dev, CdFileInfo *info);
 extern void dvci_conv_fname(void *dev, char *name);
 extern void ADXPS2_PrintfErr(const char *fmt, ...);
-extern void SRD_SetHistory(int tag);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdFileInfo *info, char *name);
 

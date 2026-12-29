@@ -2,14 +2,14 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern void func_00129718(void *a0, void *a1, int a2);
-extern char D_007474A0[];
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -77,11 +77,11 @@ __attribute__((section(".text.func_00236190"))) void func_00236190(cEm00 *self)
                 VU0_VADD_XYZ_IP(p0, 0, q);
             }
             {
-                char *g = D_007474A0;
-                if ((*(int *)(g + 8) & 0xF0) != 0) {
+                GameWork *g = &D_007474A0;
+                if ((g->padBtn & 0xF0) != 0) {
                     (*(short *)(s1 + 0x568))--;
                 }
-                if ((*(int *)(g + 8) & 0xF00000) != 0) {
+                if ((g->padBtn & 0xF00000) != 0) {
                     *(short *)(s1 + 0x568) -= 4;
                 }
             }

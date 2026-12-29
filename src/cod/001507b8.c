@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 
-extern void SRD_SetHistory(int a0);
 extern char D_003DED70[];
 
 __attribute__((section(".text.check_cd_status")))

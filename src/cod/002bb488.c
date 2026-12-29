@@ -93,7 +93,6 @@ int func_002BCD58(void *mtx, float k, float h, cVec *pt)
     return LengthPositionToGivenLine(pt, buf, (cVec *)b, 0) <= k;
 }
 
-#include "godhand/vu0.h"
 
 
 

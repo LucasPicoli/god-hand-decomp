@@ -1,7 +1,7 @@
 /* cygnus-2.96: Sofdec handle, enable or disable the user callback (0x35AF68). */
+#include "godhand/sftim.h"
+
 extern int Obj34D8_SetGlobalEE0B8_IfField48(char *h);
-extern int SFLIB_SetErr(int a0, int err);
-extern void SFSET_SetCond(char *h, int a1, int a2);
 
 __attribute__((section(".text.SFD_SetExtClockFn")))
 int SFD_SetExtClockFn(char *h, int func, int obj, int arg)

@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern int D_007474A0;
 extern int D_00747AC0;
 extern int D_003C3C40;
 
@@ -22,6 +21,7 @@ extern int D_003C3C40;
  */
 
 #include "godhand/vu0.h"
+#include "godhand/gameWork.h"
 #include "godhand/cVecType.h"
 
 

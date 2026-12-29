@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/fileBuf.h"
 
 /* sn-2.95.3-136 */
 
-extern void func_002E0DE8(int, int, int, const char *, ...);
 extern void func_00380720(int a0, int a1, int a2, int *a3, int *t0, int *t1, int *t2);
 
 __attribute__((section(".text.func_00384828")))

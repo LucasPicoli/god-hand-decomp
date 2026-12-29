@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cEvent.h"
 
 #define EVENT_FLAG_CUT_ACTIVE 0x20000000        /* D_00747A84 bit: a cutscene is running */
 
@@ -14,7 +15,6 @@ typedef struct CutStep {
 } CutStep;
 
 extern unsigned int D_00747A84;
-extern char D_00586AF0[];
 extern float cEvent_getCutFrame();
 
 /* Nonzero while a cutscene runs and the current cut frame is still short of this step's end frame. */

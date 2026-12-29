@@ -4,6 +4,8 @@
 #include "godhand/iopReq.h"
 #include "godhand/lsc.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/criAix.h"
+#include "godhand/adxsjd.h"
 
 #define BSWAP_U16(_val) (Uint16)((*(Uint16*)_val >> 8) | (*(Uint16*)_val << 8))
 
@@ -19,14 +21,10 @@ Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz) {
     return 1;
 }
 
-extern void Obj33F8_Tramp_0033F130_FCB0(int);
-extern void func_0033F130(int);
-extern int Obj3270_GetField_2C(int);
-
 __attribute__((section(".text.func_0032DEC8")))
 void func_0032DEC8(int a0, int a1) {
     if (a0 == 0) {
-        Obj33F8_Tramp_0033F130_FCB0((int)D_00452BF8);
+        Obj33F8_Tramp_0033F130_FCB0(D_00452BF8);
     } else {
         *(unsigned char *)((char *)a0 + 0x1B0) = a1;
     }
@@ -35,7 +33,7 @@ void func_0032DEC8(int a0, int a1) {
 __attribute__((section(".text.func_0032DF38")))
 void func_0032DF38(int a0, int a1) {
     if (a0 == 0) {
-        Obj33F8_Tramp_0033F130_FCB0((int)D_00452C20);
+        Obj33F8_Tramp_0033F130_FCB0(D_00452C20);
     } else {
         *(unsigned char *)((char *)a0 + 0x1B1) = a1;
     }
@@ -62,7 +60,7 @@ void ADXB_ExecOneAiff(ADX_BASIC *adxb) {
 __attribute__((section(".text.adxt_SetSvrFreq")))
 void adxt_SetSvrFreq(int a0, int a1) {
     if (a0 == 0) {
-        func_0033F130((int)D_00452318);
+        func_0033F130(D_00452318);
     } else {
         *(int *)((char *)a0 + 0x38) = a1;
         D_003D1414 = a1;
@@ -72,10 +70,10 @@ void adxt_SetSvrFreq(int a0, int a1) {
 __attribute__((section(".text.func_0032B718")))
 int func_0032B718(int a0) {
     if (a0 == 0) {
-        func_0033F130((int)D_00452688);
+        func_0033F130(D_00452688);
         return -1;
     }
-    return Obj3270_GetField_2C(*(int *)((char *)a0 + 0x4));
+    return Obj3270_GetField_2C(*(void **)((char *)a0 + 0x4));
 }
 
 __attribute__((section(".text.func_00331D40")))

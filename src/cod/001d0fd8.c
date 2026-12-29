@@ -8,6 +8,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void func_001D4DF0(BlackJack *self);
@@ -16,7 +17,6 @@ extern void func_001D5780(BlackJack *self, int gold);
 extern void *D_003C2380;
 extern unsigned char *D_003C23A4;
 extern int D_005E7510;
-extern int D_007474A0;
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);

@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001A6558(void *a0);
 extern void func_001B76D8(void *a0);
 extern struct Table_1A D_004273C0;
-extern void func_001BD430(void *a0);
 extern struct Table_1B D_00429258;
 
 struct Entry_1A { short f0; unsigned short type; unsigned short f4; short f6; };
@@ -67,7 +67,7 @@ void func_001BC0A0(void *a0)
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     flags = (unsigned int)s0->flags0;
     if (((flags >> 1) & 1) == 0)
-        func_001BD430(s0);
+        func_001BD430((cOmDoor *)s0);
     buf = D_00429258;
     i8 = s0->mode * 8;
     e = (char *)&buf + i8;

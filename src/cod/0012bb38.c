@@ -7,9 +7,9 @@
 #include "godhand/BlackJack.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/effectPos.h"
 
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
-extern void KillEffect(void *owner, int id, int arg);
 extern void cModel_calcParts(void *self);
 extern void cModel_calcWorldParts(void *self);
 extern cOmBase *Getplayer(void);

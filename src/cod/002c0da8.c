@@ -3,10 +3,10 @@
 #include "godhand/SndSeParam.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/cArea.h"
+#include "godhand/fileBuf.h"
+#include "godhand/menuCtl.h"
 
-extern void func_002E0DE8(int, int, int, const char *, ...);
 extern void func_00379838(char *);
-extern void func_00379910(char *);
 extern char D_0045B350[], D_0045B360[], D_0045B370[], D_0045B388[], D_0045B3A0[];
 extern char D_0045B3B8[], D_0045B3D0[], D_0045B3E8[], D_0045B400[], D_0045B418[];
 extern char D_0045B430[], D_0045B448[], D_0045B460[], D_0045B478[], D_0045B490[];
@@ -101,7 +101,7 @@ void SndSeParam_drawDebugPage(char *owner)
     func_002E0DE8((short)x, 0x19, SNDSE_COLOR, D_0045B590, p->free[2]);
     func_002E0DE8((short)x, 0x1A, SNDSE_COLOR, D_0045B5A8, p->free[3]);
     func_00379838(owner);
-    func_00379910(owner);
+    func_00379910((MenuActObj *)owner);
 }
 
 /* sn-2.95.3-136. */

@@ -5,11 +5,10 @@
 #include "godhand/cModel.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/globals.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cModelMesh.h"
 
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
 extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
-extern int cModel_getMeshNum(cModel *self);
-extern void func_00155D60(cModelNode *node, int value, int slot);
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
 
@@ -135,13 +134,13 @@ void CostumeObj_applyTailPartMeshes(CostumeObj *self, int unused, int costume)
     switch (self->actorId) {
     case ACTOR_ID_COSTUME_A:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9D0, 0);
-            cModel_setMeshDisplay(self, D_0044A9D8, 1);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9D0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9D8, 1);
         }
         break;
     case ACTOR_ID_COSTUME_B:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9D0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9D0, 0);
         }
         break;
     }
@@ -156,7 +155,7 @@ void CostumeObj_applyTailPartMeshes(CostumeObj *self, int unused, int costume)
 
 /* Set value in both slots of every mesh node, by index. */
 __attribute__((section(".text.objScroll_Set_test")))
-void objScroll_Set_test(cModel *self, int value) {
+void objScroll_Set_test(cModel *self, long value) {
     int num = cModel_getMeshNum(self);
     int i = 0;
     if (num > 0) {

@@ -5,10 +5,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00126770(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern float *cGameObj_findBurningPos(void *a0);
 extern int moveMotion(void *a0);
 

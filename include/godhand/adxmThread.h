@@ -8,6 +8,7 @@
 #define GODHAND_ADXMTHREAD_H
 
 #include "godhand/eeKernel.h"
+#include "godhand/adxm.h"
 
 /* Per-server stop request / acknowledge flags and wake counters. */
 extern volatile long D_003C8158, D_003C8160;
@@ -18,7 +19,6 @@ extern volatile long D_003C8198, D_003C81A0;
 extern volatile long D_003C81A8;        /* stored with the others by func_003257C8 (0x325814) */
 extern volatile long D_003C8110, D_003C8118, D_003C8120;
 
-extern volatile int D_003C80E4;         /* server busy */
 extern volatile int D_003C80E8;
 extern volatile int D_003C80F0;
 extern volatile int D_003C80F4;
@@ -49,8 +49,6 @@ extern unsigned short D_003C81C4;       /* GS BGCOLOR debug tint */
 extern void SleepThread_3252E0(void);
 extern void ExitDeleteThread(void);
 
-extern int adxm_SuspendThread(int thid);     /* server suspend */
-extern void func_00325290(int thid);
 extern void ADXPS2_WakeupMainThrd(void);
 extern void func_00325FD8(void);
 extern int GetD003C80A8_325610(void);

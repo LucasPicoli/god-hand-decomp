@@ -20,7 +20,9 @@
 #define T_MODE_OVFF     0x800   /* the count overflowed; writing 1 clears it */
 
 /* IPU */
-#define IPU_CMD     (*(volatile u_int *)0x10002000)  /* written as 32 bits, read as 64 */
+#define IPU_CMD     (*(volatile u_int *)0x10002000)  /* as written; read it with IPU_CMD_RESULT */
+#define IPU_CMD_RESULT (*(volatile long long *)0x10002000)  /* ld in retail; negative while busy.
+                                                             * The name is ours. */
 #define IPU_CTRL    (*(volatile u_int *)0x10002010)
 #define IPU_BP      (*(volatile u_int *)0x10002020)
 #define IPU_TOP     (*(volatile u_long *)0x10002030)

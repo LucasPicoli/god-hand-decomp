@@ -16,14 +16,13 @@
  */
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibString.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
 
 /* newlib libc/stdio/fvwrite.c -- __sfvwrite. */
-
-extern void *func_003A51F4(void *dst, const void *src, unsigned int n);	/* memmove */
 
 /*
  * Return true if the given FILE cannot be written now.

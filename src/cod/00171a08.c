@@ -8,6 +8,7 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/effectPos.h"
 
 extern void cDvd_pollJob(cDvd *self);
 extern void func_00201250(cDvd *self);
@@ -15,7 +16,6 @@ extern void BlockOwner_dtor(void *self, int flags);
 extern int func_001717C0(cOmBase *self, void *target, cVec *pos);
 extern void *InitFields_1B6E90(void *self);
 extern int D_00429B88;
-extern void KillEffect(void *obj, int a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *obj, int flag);
 
 /* Run one step of the disc queue: start the next job, poll the running one, or idle, by the state at +0x1108. */

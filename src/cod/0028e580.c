@@ -8,6 +8,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/padWork.h"
+#include "godhand/newlibString.h"
 
 extern void func_0031B410(void *ctx, void *out);
 extern void *Getplayer(void);
@@ -41,8 +42,6 @@ void KeyStop(void)
 /* sn-2.95.3-136: the object pointer lists (ptrVec.h): create a list's vector. */
 
 #define PTRVEC_ALLOC(v) (*(unsigned char *)&(v)->unk00) /* the g++ empty allocator object */
-
-extern void *func_003A51F4(void *dst, const void *src, unsigned int n); /* memmove */
 
 
 /* Allocates an empty vector for list and reserves room for count pointers.

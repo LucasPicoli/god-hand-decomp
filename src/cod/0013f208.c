@@ -1,6 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_trans(void *);
 extern int D_0041DCC8[];
 extern void __builtin_delete(void);
 

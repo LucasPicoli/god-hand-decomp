@@ -4,10 +4,9 @@
 
 #define STDSTRING_EMPTY D_0045C4D0            /* "" */
 #include "godhand/StdStringInl.h"
+#include "godhand/adxPly.h"
 
 extern void func_0032B188(int, int);
-extern void func_0032B300(int, int);             /* ADXT_Pause */
-extern void ADXT_SetOutVol(int, int);
 extern void func_0032A6D0(int, int, int);        /* ADXT_SetOutPan */
 extern void ADXT_StartFname(int, const char *);
 
@@ -24,7 +23,7 @@ int func_00380B70(MenuCtl *self, MenuSlot *slot)
         return 1;
     }
     func_0032B188(info->handle, 1);
-    ADXT_SetOutVol(info->handle, slot->unk04);
+    ADXT_SetOutVol((AdxPly *)info->handle, slot->unk04);
     func_0032A6D0(info->handle, 0, slot->unk08);
     func_0032A6D0(info->handle, 1, slot->unk0A);
 
@@ -32,7 +31,7 @@ int func_00380B70(MenuCtl *self, MenuSlot *slot)
     StdString_append(&dir, StdString_cStr(&self->name[self->slotNo]));
     ADXT_StartFname(info->handle, StdString_cStr(&dir));
     slot->kind = 0;
-    func_0032B300(info->handle, 0);
+    func_0032B300((AdxPly *)info->handle, 0);
     StdStringRep_release(STDSTRING_REP(&dir));
     return 0;
 }

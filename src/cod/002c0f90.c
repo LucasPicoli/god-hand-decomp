@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_002C0F90, cSceAtManager init (four SearchData unit tables linked into the free lists). */
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
 typedef struct {
     char pad0[0x36];
@@ -34,7 +35,6 @@ typedef struct {
 } AtMgr;
 
 extern void cSceAtManager_initFreeList(void *self, unsigned int *lists, int n);
-extern AtHdr *SearchData(int pack, char *name, int flag);
 extern void cSceAtManager_linkUnit(char *self, int *list, int *u);
 extern void func_002C12C8(char *self);
 extern void cSceAtManager_initUnitStates(void *self);
@@ -49,14 +49,14 @@ void func_002C0F90(AtMgr *self)
     self->u0 = 0;
     self->u1 = 0;
     cSceAtManager_initFreeList(self, self->lists, 16);
-    h = SearchData((int)D_007474A0.pack, D_0044C210, 0);
+    h = SearchData(D_007474A0.pack, D_0044C210, 0);
     self->h0 = h;
     if (h != 0 && h->ver == 0x100) {
         self->u0 = (AtUnit *)((char *)h + 0x10);
         for (i = h->count - 1; i >= 0; i--)
             cSceAtManager_linkUnit(self, &self->lists[self->u0[i].f39], &self->u0[i]);
     }
-    h = SearchData((int)D_007474A0.pack, D_0044C218, 0);
+    h = SearchData(D_007474A0.pack, D_0044C218, 0);
     self->h1 = h;
     if (h != 0 && h->ver == 0x100) {
         self->u1 = (AtUnit *)((char *)h + 0x10);
@@ -65,7 +65,7 @@ void func_002C0F90(AtMgr *self)
             cSceAtManager_linkUnit(self, &self->lists[self->u1[j].f39], &self->u1[j]);
         }
     }
-    h = SearchData((int)D_007474A0.pack, D_0044C220, 0);
+    h = SearchData(D_007474A0.pack, D_0044C220, 0);
     self->h2 = h;
     if (h != 0 && h->ver == 0x100) {
         self->u2 = (AtUnit *)((char *)h + 0x10);
@@ -74,7 +74,7 @@ void func_002C0F90(AtMgr *self)
             cSceAtManager_linkUnit(self, &self->lists[self->u2[j].f39], &self->u2[j]);
         }
     }
-    h = SearchData((int)D_007474A0.pack, D_0044C228, 0);
+    h = SearchData(D_007474A0.pack, D_0044C228, 0);
     self->h3 = h;
     if (h != 0 && h->ver == 0x100) {
         self->u3 = (AtUnit *)((char *)h + 0x10);

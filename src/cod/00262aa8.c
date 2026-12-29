@@ -44,7 +44,7 @@
  *   - a block-local `one` where retail returns the register it stored;
  *   - one local for every distance limit (distLimit) and one for every angle
  *     limit (angLimit);
- *   - EM_VEC_SUB, a local variant of a header inline.
+ *   - CVEC_SET_SUB_Z.
  * Renaming a local is safe. Moving a declaration or a statement is not.
  */
 #include "godhand/vu0.h"
@@ -56,6 +56,10 @@
 #include "godhand/pl00.h"
 #include "godhand/player.h"
 #include "godhand/capVu0.h"
+#include "godhand/drawQueue.h"
+#include "godhand/gameWork.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 typedef signed char        s8;
 typedef unsigned char      u8;
 typedef signed short       s16;
@@ -67,29 +71,22 @@ typedef float              f32;
 #define NULL 0
 #endif
 extern s32 D_00747A84;
-extern s32 D_007476B0;
 extern s32 D_00747A0C;
-extern u16 D_00747A50;
-extern s32 irand(void);
 extern s32 func_00270D00(void *a0);
 extern s32 IsByte2F5Eq7_WhenByte2F4Zero_10B670(void *a0);
 extern s32 func_0012C4F0(void *a0);
-extern void func_0026EE40(void *a0, s32 a1, s32 a2);
 extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern f32 Turn_dest(void *from, f32 cur, void *to, f32 max);
 extern s32 Obj0000_Get_Field_1560_Bit0_27DD00(void *a0);
 extern s32 getItemNumInRoom(void);
 extern f32 capVu0Atan2(f32 y, f32 x);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern s32 ObjList_findActor3D1(void *a0);
 extern s32 Obj2810_GetField1560_Bit0(void *a0);
 extern s32 func_00294488(void *self);
 extern s32 func_00293C40(void *self, s32 a1);
 extern s32 func_002937C0(void *self, void *a1);
 extern s32 func_00293138(void *self);
-extern s32 func_00274150(void *a0);
 extern int func_00272588(void *a0);
-extern s32 func_0026F1D8(void *a0);
 extern s32 func_0026E7D8(void *a0);
 extern s32 func_0026E588(void *a0);
 extern s32 func_00268408(void *a0);

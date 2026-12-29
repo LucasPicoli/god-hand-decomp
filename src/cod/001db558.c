@@ -3,8 +3,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/PanelObj.h"
 #include "godhand/Poker.h"
+#include "godhand/gameWork.h"
 
-extern long D_007474A0[];
 extern long D_00747640;
 
 /* sn-2.95.3-136 candidate. */
@@ -76,7 +76,7 @@ void func_001DB558(void *arg)
         }
         break;
     case 4:
-        if ((D_007474A0[54] & 0xCC0000C000000L) != 0) {
+        if ((D_007474A0.rep & 0xCC0000C000000L) != 0) {
             if (*(int *)(s1 + 0x3040) == 0) {
                 *(int *)(s1 + 0x3040) = 1;
                 func_001DF7D0((PanelObj *)(s1 + 0x25B0), 0);
@@ -86,7 +86,7 @@ void func_001DB558(void *arg)
             }
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x15F, -1, -1, 0, 0);
         } else {
-            m = D_007474A0[52];
+            m = D_007474A0.trg;
             if ((m & 0x20000000) != 0) {
                 *(int *)(s1 + 0x3040) = 1;
                 func_001DF7D0((PanelObj *)(s1 + 0x25B0), 0);

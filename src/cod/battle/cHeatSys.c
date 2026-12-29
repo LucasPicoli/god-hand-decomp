@@ -3,8 +3,7 @@
 #include "include_asm.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
-
-extern unsigned int D_00747A50;       /* lhu -> u16 */
+#include "godhand/gameWork.h"
 
 extern void cHeatSys_UpdateHeatLv(cHeatSys *self);
 /* Add `heat` to the gauge (boosted by 1.25 for some players and in heat mode), clamp at max,

@@ -7,6 +7,7 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
+#include "godhand/cIDBase.h"
 
 extern void func_003182D8(int a, int b);
 extern void func_0031CE90(int a, int b);
@@ -266,7 +267,6 @@ int func_003B1E68(int a0, int a1, int a2) {
 }
 
 void func_001661D8(void *a0);
-void cIDBase_trans(void *a0);
 
 __attribute__((section(".text.func_00165E88")))
 void func_00165E88(void *a0) {

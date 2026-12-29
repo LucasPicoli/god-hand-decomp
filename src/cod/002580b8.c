@@ -1,6 +1,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/effectPos.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -8,8 +10,6 @@ extern int moveMotion(void *a0);
 extern void func_0027DBF8(int a0, int a1);
 extern void func_00281500(int a0, int a1);
 extern void func_002833D8(int a0, int a1);
-extern void func_0026EE40(void *a0, int a1, int a2);
-extern void KillEffect(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 candidate. */
 

@@ -3,10 +3,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cNode.h"
 #include "godhand/gsPacket.h"
+#include "godhand/capVu0.h"
 
 extern float Adjust_theta(float f12);
-extern float capVu0Sin(float f12);
-extern float capVu0Cos(float f12);
 extern void func_002FBED0(cNode *node);
 extern void StoreVecFromFieldB0_2B6160(void *dst, cNode *node);
 extern void *cCamera_getScreenPos(void *out, void *cam, void *vec);

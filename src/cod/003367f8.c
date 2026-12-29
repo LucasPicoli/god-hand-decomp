@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
 #include "godhand/newlibString.h"
+#include "godhand/criCbTbl.h"
 typedef struct MemFileReader {
     char unk00;
     signed char stat;                   /* 0x01 1 = idle, 2 = busy */
@@ -19,8 +20,6 @@ typedef struct MemFileReader {
 } MemFileReader;
 
 extern void func_00336330(MemFileReader *h, char *msg);
-extern void Forward33B658_3362E8(void);
-extern void Forward33B670_336300(void);
 extern char *MemFile_readMapHeader(char *map, int *avail);
 
 __attribute__((section(".text.mfCiReqRd")))

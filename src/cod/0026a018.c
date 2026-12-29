@@ -39,7 +39,7 @@ void cEm00_turnHeadToPlayer(cEm00 *self)
         if (head != 0) {
             yaw = Adjust_theta(self->rot.y + 3.1415927f);
             /* target - head->pos, as pl00_throwWeapon (0012afe8.c) writes it, with
-             * head->pos bound before the zero store as EM_VEC_SUB (0014e818.c) binds it:
+             * head->pos bound before the zero store as CVEC_SET_SUB_Z (cVec.h) binds it:
              * unbound, 4 words differ; binding &target too gives 123 for 122 instructions.
              * The copy into dir has no self-check, so it is written out. */
             {

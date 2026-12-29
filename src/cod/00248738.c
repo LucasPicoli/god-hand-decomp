@@ -3,18 +3,17 @@
 /* sn-2.95.3-136, -f=-ffast-math, fp_hazard_rules sqrt,fdiv,mtc1. */
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_002A8578(void *a0, int a1, int a2, float f, int a3, int t0, int t1);
-extern float fRand1_1(void);
 extern float Adjust_theta(float f12);
 extern void MtxInitRotY(void *m, float a);
 extern void *Getplayer(void);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
-extern unsigned int irand(void);
 extern int cCoreSave_getGameLevel(void *a0);
 extern int moveMotion(void *a0);
 
 extern int D_00569B70;
 
 #include "godhand/vu0.h"
+#include "godhand/rand.h"
+#include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
 
@@ -66,7 +65,7 @@ void cEm00_stepPush(void *a0)
             *(unsigned char *)(s0 + 0x2F7) = 1;
         } else {
             p = (char *)Getplayer();
-            t = __builtin_sqrtf(capVu0MagnitudeSqXZ(*(char **)(p + 0xF0), *(char **)(s0 + 0xF0)));
+            t = __builtin_sqrtf(capVu0MagnitudeSqXZ((const float *)(*(char **)(p + 0xF0)), (const float *)(*(char **)(s0 + 0xF0))));
             /* The barrier keeps 3.0 loaded before 5.0, as retail. */
             do { } while (0);
             t = t - 3.0f;

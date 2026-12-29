@@ -3,9 +3,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern char D_007474A0[];
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -84,12 +84,12 @@ void func_002397C0(void *a0)
     /* fallthrough */
     case 3:
     {
-        char *g;
+        GameWork *g;
         func_002DB770();
-        g = D_007474A0;
-        if (*(int *)(g + 8) & 0xF0)
+        g = &D_007474A0;
+        if (g->padBtn & 0xF0)
             s0->unk568 = s0->unk568 - 1;
-        if (*(int *)(g + 8) & 0xF00000)
+        if (g->padBtn & 0xF00000)
             s0->unk568 = s0->unk568 - 4;
     }
         s0->hitFlash = 3.0f;

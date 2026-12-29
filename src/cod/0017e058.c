@@ -5,9 +5,9 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/capVu0.h"
+#include "godhand/cEvent.h"
 
 extern float cEmManage_GetSpeedRate(void *manager);
-extern int D_00586AF0;
 extern void func_002987F8(void);
 extern void func_002988A8(void);
 extern char D_007419A0[];

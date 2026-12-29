@@ -3,9 +3,8 @@
 /* cygnus-2.96 */
 
 #include "godhand/sfbufCnt.h"
+#include "godhand/sftim.h"
 
-extern void Thunk_func_0033B658(void *cs);
-extern void Thunk_func_0033B670(void *cs);
 extern void func_0034C1F8(void *conti);
 extern void func_003592D0(void *que);
 

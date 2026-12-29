@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cOmSub.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern float D_00567FC0[];
-extern int cOmSub_move(void *a0);
 extern float D_00568020[];
 extern int cModel_getMeshPtr(void *a0, int a1);
 

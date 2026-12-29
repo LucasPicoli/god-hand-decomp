@@ -9,11 +9,11 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cOmGiveTake.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cModelSetup.h"
 
-extern int cOmBase_checkDamage(void *self, int damage);
 extern void cHeatSys_AddHeatGage(void *heat, int a1, float amount);
 extern int D_005CB000;
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
 
 #define MOVE_STEP_PHASE_START  0
 #define MOVE_STEP_PHASE_RUN    1
@@ -156,7 +156,7 @@ void cOmBase_tickPhaseWithHit(cOmBase *self)
     else
         arg = f0;
     fp((int)((char *)s0 + arg));
-    v1 = cOmBase_checkDamage(self, *(int *)((char *)s0 + OBJ_DAMAGE_OFFSET));
+    v1 = cOmBase_checkDamage(self, *(struct cDamageTake **)((char *)s0 + OBJ_DAMAGE_OFFSET));
     if (v1 == 1) {
         if (self->hp <= 0) {
             int flags = self->flags0;
@@ -233,27 +233,27 @@ void cModel_setBossMeshesB(char *model, int unused, int level, float rate)
     switch (*(unsigned short *)(model + 0x2FE)) {
     case ACTOR_BOSS_A:
         a1 = D_0044ABB0;
-        cModel_setMeshDisplay(model, a1, 1);
+        cModel_setMeshDisplay((cModel *)model, a1, 1);
         b1 = D_0044ABB8;
-        cModel_setMeshDisplay(model, b1, 0);
+        cModel_setMeshDisplay((cModel *)model, b1, 0);
         if ((unsigned int)(level - LEVEL_FIRST) >= LEVEL_SWAP_NUM)
             return;
         if (level == LEVEL_LAST && RATE_STAY <= rate)
             return;
-        cModel_setMeshDisplay(model, a1, 0);
-        cModel_setMeshDisplay(model, b1, 1);
+        cModel_setMeshDisplay((cModel *)model, a1, 0);
+        cModel_setMeshDisplay((cModel *)model, b1, 1);
         break;
     case ACTOR_BOSS_C:
         a2 = D_0044ABB0;
-        cModel_setMeshDisplay(model, a2, 1);
+        cModel_setMeshDisplay((cModel *)model, a2, 1);
         b2 = D_0044ABB8;
-        cModel_setMeshDisplay(model, b2, 0);
+        cModel_setMeshDisplay((cModel *)model, b2, 0);
         if ((unsigned int)(level - LEVEL_FIRST) >= LEVEL_SWAP_NUM)
             return;
         if (level == LEVEL_LAST && RATE_STAY <= rate)
             return;
-        cModel_setMeshDisplay(model, a2, 0);
-        cModel_setMeshDisplay(model, b2, 1);
+        cModel_setMeshDisplay((cModel *)model, a2, 0);
+        cModel_setMeshDisplay((cModel *)model, b2, 1);
         break;
     }
 }

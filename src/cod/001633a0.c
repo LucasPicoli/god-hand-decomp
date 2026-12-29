@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern int D_003C2F84;
-extern unsigned char D_00747A50[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -16,7 +16,7 @@ void func_001633A0(void *a0) {
     if (*(unsigned char *)(D_003C2F84 + 0x14) != 0)
         sel = D_00747A57;
     else
-        sel = D_00747A50[1];
+        sel = ROOM_AREA(D_00747A50);
     switch (sel) {
     case 0:
         *(float *)(*(int *)((char *)a0 + 0x80) + 0x38) = 254.0f;

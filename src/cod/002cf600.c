@@ -6,12 +6,12 @@
 #include "godhand/cDvd.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/sndBank.h"
+#include "godhand/gameWork.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
 extern cBgmTbl *cBgmData_GetTblPtr(cBgmData *, int);
 extern void cBgmData_Reset(cBgmData *);
-extern int D_00747A2C;
 extern void cSeData_SelectHeap(cSeData *);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern char D_00603A40[];
@@ -23,7 +23,7 @@ int cSeData_LoadFile(cSeData *d, int bankId, char *file)
     char name[0x40];
 
     if (d->state != 0) {
-        if (D_00747A2C >= 0)
+        if (D_00747A2C.unk00 >= 0)
             return 0;
         cSeData_Release(d);
     }

@@ -5,9 +5,9 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void *Getplayer(void);
-extern void func_0012C348(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern unsigned int D_00747A24;
 

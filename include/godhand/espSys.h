@@ -131,31 +131,31 @@ typedef struct espSpawn {
      * there (func_002E25B0, 0x2E64D8 to 0x2E6598); their messages name the GND and WALL effects,
      * C5 and C6. trail is cFxTrail's, model FxModelNode's (0x2F4410, 0x2F4418). */
     union {
-    struct {
-        unsigned int groundMode;        /* 0x16C */
-        unsigned int wallMode;          /* 0x170 */
-        unsigned char disabled;         /* 0x174 */
-        char unk175[0x18C - 0x175];
-        signed char gndKind;            /* 0x18C -1 for none */
-        unsigned char gndNo;            /* 0x18D */
-        signed char wallKind;           /* 0x18E -1 for none */
-        unsigned char wallNo;           /* 0x18F */
-        unsigned char fadeInit;         /* 0x190 */
-        unsigned char c5;               /* 0x191 */
-        unsigned char c6;               /* 0x192 */
-        char unk193;
-    } ground;
-    struct {
-        char unk16C[0x18C - 0x16C];
-        unsigned char life;             /* 0x18C */
-        unsigned char segNum;           /* 0x18D */
-        signed char fixedLife;          /* 0x18E */
-    } trail;
-    struct {
-        char unk16C[0x18E - 0x16C];
-        signed char motionNo;           /* 0x18E from 1, 0 for none */
-        unsigned char effect;           /* 0x18F FxModelNode.effect */
-    } model;
+        struct {
+            unsigned int groundMode;        /* 0x16C */
+            unsigned int wallMode;          /* 0x170 */
+            unsigned char disabled;         /* 0x174 */
+            char unk175[0x18C - 0x175];
+            signed char gndKind;            /* 0x18C -1 for none */
+            unsigned char gndNo;            /* 0x18D */
+            signed char wallKind;           /* 0x18E -1 for none */
+            unsigned char wallNo;           /* 0x18F */
+            unsigned char fadeInit;         /* 0x190 */
+            unsigned char c5;               /* 0x191 */
+            unsigned char c6;               /* 0x192 */
+            char unk193;
+        } ground;
+        struct {
+            char unk16C[0x18C - 0x16C];
+            unsigned char life;             /* 0x18C */
+            unsigned char segNum;           /* 0x18D */
+            signed char fixedLife;          /* 0x18E */
+        } trail;
+        struct {
+            char unk16C[0x18E - 0x16C];
+            signed char motionNo;           /* 0x18E from 1, 0 for none */
+            unsigned char effect;           /* 0x18F FxModelNode.effect */
+        } model;
     } u;
     char unk194[0x248 - 0x194];
     /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the pair as

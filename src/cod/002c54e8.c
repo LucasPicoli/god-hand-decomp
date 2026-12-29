@@ -5,6 +5,8 @@
 #include "godhand/adxbObj.h"
 #include "godhand/newlibString.h"
 #include "godhand/criFs.h"
+#include "godhand/iopReq.h"
+#include "godhand/criAix.h"
 
 /* cygnus-2.96 matched TU. */
 
@@ -20,9 +22,6 @@ extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern int Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void);
 extern void NoOp_33E6B0(void);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
-extern void SRD_SetHistory(int a0);
 extern void dvCiStopTr(void);
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);

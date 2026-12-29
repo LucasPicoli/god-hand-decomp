@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 */
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
+#include "godhand/eeKernelFn.h"
 
 /* The sceGsStoreImage packet of 003958d8.c with BITBLTBUF and TRXREG held as whole register
  * words: this copy masks SPSM, RRW and RRH out of them itself. */
@@ -19,7 +20,6 @@ typedef struct GsStoreImageWords {
     long           trxdiraddr;
 } GsStoreImageWords;
 
-extern void func_003B1F28(char *fmt, ...);
 extern unsigned long Tramp_GsGetIMR_3964A0(void);
 extern u_long func_00396008(u_long newMask);
 extern u_long128 D_003C3CE0;

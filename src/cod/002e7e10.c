@@ -7,11 +7,11 @@
 #include "godhand/cWorldLight.h"
 #include "godhand/espLight.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void func_002FBED0(void *self);
 extern cWorldLightRec *cWorldLight_Get_LightData2(void *a0, int a1, int a2);
 extern float Adjust_theta(float f12);
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 
 __attribute__((section(".text.func_002E7E10")))
 void func_002E7E10(EspLight *p)

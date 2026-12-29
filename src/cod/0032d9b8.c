@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 
-extern void Forward33B658_3403C8(void);
-extern void Forward33B670_3403E0(void);
 extern void ADXT_SetSvrFreq(void *a0, int a1);
 extern void func_00329D38(void *a0, int a1);
 extern void sfadxt_GetTime(void);

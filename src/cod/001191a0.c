@@ -13,16 +13,12 @@
 #include "godhand/pl00.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 #define ROOM_CATCH_AT_ORIGIN 0x4E   /* the catch happens at the origin */
 #define ROOM_CATCH_FIXED     0x602  /* the catch happens at a fixed point */
 
-extern void CallWithAndClearField698_12AC28(char *a0);
-extern void func_0012B928(char *a0);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void func_002DB7A8(void);
-extern void func_00124EC0(void *obj);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 
 /* The player's caught state, a pl00 state (entry 0x3BD2F4 of the state table
  * D_003BD0F0). em is the enemy that caught the player (unk694). Step 0 puts

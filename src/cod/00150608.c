@@ -5,6 +5,7 @@
 #include "godhand/cRecordIndex.h"
 #include "godhand/cObj.h"
 #include "godhand/cDvd.h"
+#include "godhand/cWorldLight.h"
 
 extern void SetFlagOnEntries7C_1D51B8(void *a0, int a1, int a2);
 extern void SetCustomIDDispOneOrAll_1DD258(void *a0, int a1, int a2);
@@ -30,7 +31,6 @@ extern void InitVtableEntry_2B8AE0(void *);
 extern void ClearHeadAndSubblocksReturnSelf(void *);
 extern int D_00603A40;
 extern void func_002D2DC8(void *);
-extern int D_00604700;
 extern void *func_002D6D80(void *);
 extern void Obj0000_Set_Vtbl_D_0044D388_2D9E18(void *);
 extern void func_0032DB70(int);

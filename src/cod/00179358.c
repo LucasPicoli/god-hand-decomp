@@ -2,10 +2,10 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cCollisionScroll.h"
 
-extern int cOmBase_checkDamage();
 extern int ClearStateAndFlag_1C7E08();
-extern char D_005CAE50[];
 extern char D_00421938[];
 extern int SetField214PtrThenInit_1B6F38();
 extern char D_00421C80[];
@@ -18,7 +18,7 @@ extern char D_00421D68[];
 __attribute__((section(".text.func_00179358")))
 void func_00179358(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -50,7 +50,7 @@ void func_00179C00(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 
@@ -78,7 +78,7 @@ void func_00179DE0(void *a0, void *a1) {
 __attribute__((section(".text.func_0017A108")))
 void func_0017A108(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -110,7 +110,7 @@ void func_0017A980(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 
@@ -166,7 +166,7 @@ void func_0017C6A8(void *a0, void *a1) {
 __attribute__((section(".text.func_0017CA18")))
 void func_0017CA18(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -198,6 +198,6 @@ void func_0017D280(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }

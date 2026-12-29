@@ -1,4 +1,6 @@
 /* sn-2.95.3-136: func_00380E10, release the ten 0x48-byte slots at +0x48. */
+#include "godhand/adxPly.h"
+
 typedef struct {
     char pad00[0x30];
     int obj;
@@ -11,9 +13,6 @@ typedef struct {
     RelSlotBody body;
 } RelSlot;
 
-extern void ADXT_Stop(int obj);
-extern void func_0032B300(int obj, void *arg);
-extern void ADXT_Destroy(int obj);
 extern void func_0031C900(int res);
 
 __attribute__((section(".text.func_00380E10")))
@@ -27,12 +26,12 @@ void func_00380E10(char *self)
         s = &((RelSlot *)(self + 0x48))[i];
         b = &s->body;
         if (b->obj != 0) {
-            ADXT_Stop(b->obj);
+            ADXT_Stop((AdxPly *)b->obj);
             if (s->active) {
                 s->active = 0;
-                func_0032B300(b->obj, 0);
+                func_0032B300((AdxPly *)b->obj, 0);
             }
-            ADXT_Destroy(b->obj);
+            ADXT_Destroy((AdxPly *)b->obj);
             b->obj = 0;
             func_0031C900(b->res);
         }

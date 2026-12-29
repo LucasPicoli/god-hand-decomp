@@ -1,11 +1,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern unsigned int irand(void);
 
 /* Phase machine on the step byte, 7 case labels. Calls func_002A8578, moveMotion, irand,
  * cSnd_SeCall_2CBA48. */

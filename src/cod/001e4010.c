@@ -5,6 +5,7 @@
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/newlibString.h"
+#include "godhand/fileBuf.h"
 
 extern void InitAllocBuffer_14FE08(void *a0, int a1);
 extern void func_0031A300(void *a0, int a1, void *a2);
@@ -12,7 +13,6 @@ extern void func_0031A320(void *a0, int a1);
 extern void SetCustomIDSlotNumber_1F4C40(void *a0, int a1, int a2, int a3);
 extern void NoOp_1F5098(void *a0, int a1, int a2, int a3);
 extern void SetCustomIDSlotNumberAlt_1F5210(void *a0, int a1, int a2, int a3);
-extern void func_002E0DE8(int a0, int a1, int a2, void *a3);
 extern void func_00381CE0(void *a0, void *a1);
 extern void func_00380DC0(void *a0);
 extern void func_00381DC0(void *a0, void *a1, void *a2);

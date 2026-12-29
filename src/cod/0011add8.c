@@ -1,14 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_007474A0[];
-extern unsigned int irand(void);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C348(void *a0, int a1);
 extern float capVu0Atan2(float y, float x);
 extern float Adjust_theta(float f12);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 #include "godhand/cSnd.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 extern int moveMotion(void *a0);

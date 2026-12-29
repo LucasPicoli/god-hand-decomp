@@ -2,7 +2,7 @@
 
 #include "godhand/cModel.h"
 #include "godhand/objField.h"
-extern void func_001501D0(int a0, int a1);
+#include "godhand/cModelSetup.h"
 extern float fRand1_1(void);
 extern float fRand0_1(void);
 extern void func_00147C88(void *a0, void *a1, int a2);
@@ -42,7 +42,7 @@ void func_001A34C0(char *a0, int a1, float *a2, float *a3, int groupIdx)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);

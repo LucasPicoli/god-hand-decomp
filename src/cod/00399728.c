@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd005.o :: sceCdRead */
 
@@ -11,7 +12,6 @@ extern volatile int D_003F8668;          /* _sceCd_ncmd_semid */
 extern int  sceCdNcmdDiskReady(void);
 extern int  _sceCd_ncmd_prechk(int cmd);
 extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
-extern void func_003B1F28();                /* scePrintf */
 
 extern int  SignalSema(int sema);
 

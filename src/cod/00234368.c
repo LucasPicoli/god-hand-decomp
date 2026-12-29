@@ -6,8 +6,8 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern unsigned int irand(void);
 extern void Obj1D00_SetState_7_2(int a0);
 extern void Obj1D00_SetState_7_A_a1(int a0, int a1);
 extern void Obj1D00_SetState_7_6(int a0);

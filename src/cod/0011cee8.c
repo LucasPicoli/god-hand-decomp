@@ -2,24 +2,17 @@
 
 extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern void cEm00_GetPlMotion(void *a0, int a1, float a2, float a3);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
 extern int D_00747A24;
 extern char D_005864F0[];
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
-extern void func_00274FE8(void *a0);
-extern int irand(void);
-extern void func_00129718(void *a0, void *a1, int a2);
 
 /* func_0011CEE8, 688 B, sn-2.95.3-136. Body: wave 21 V1 (exact with -malign-loops=2) + L1 w34 nested Duff do{}while(0). */
 
@@ -163,7 +156,6 @@ void func_0011CEE8(void *a0)
 
 
 
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_00122140")))
 void func_00122140(void *a0)
@@ -263,8 +255,6 @@ void func_00122140(void *a0)
 
 
 
-#include "godhand/vu0.h"
-#include "godhand/cEm00.h"
 #include "godhand/cGameObj.h"
 
 __attribute__((section(".text.func_0025C010")))

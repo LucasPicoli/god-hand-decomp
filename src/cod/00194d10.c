@@ -2,15 +2,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
+#include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 
 extern float fRand1_1(void);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
-extern int cOmSub_move(void *a0);
-extern void cOmSub_setReverse(void *a0, int a1);
-extern void func_001B7EE0(void *a0, float f12);
-
-extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0,
-                                 float f12, float f13);
 
 
 
@@ -21,7 +17,7 @@ __attribute__((section(".text.func_00194D10")))
 void func_00194D10(void *a0)
 {
     cObj *s0 = a0;
-    unsigned char frame[0x20] __attribute__((aligned(16)));
+    cVec frame[2] __attribute__((aligned(16)));
     int b1, b2, b3, b4, b5, b6, b7;
     int i1, i2, i3, i4, i5, i6, i7;
     unsigned char ok1, ok2, ok3, ok4, ok5, ok6, ok7;
@@ -70,12 +66,12 @@ void func_00194D10(void *a0)
         *(float *)(*(int *)(obj + 0xD0) + 4) = *(float *)((char *)s0 + 0xB08);
         cDamageUnit_SetDamageCollFlashActive(*(void **)((char *)s0 + 0x608), 1, 7);
         {
-            float *q = (float *)(frame + 0x10);
-            *(int *)(frame + 0x10) = 0;
-            q[1] = -2.2699999f;
-            *(int *)(frame + 0x18) = 0;
-            q[3] = 1.0f;
-            cOmSub_initMove1_pos((char *)s0 + 0x990, s0, 2, 7, q, 0.2f, 0.0f);
+            cVec *q = &frame[1];
+            frame[1].x = 0.0f;
+            q->y = -2.2699999f;
+            frame[1].z = 0.0f;
+            q->w = 1.0f;
+            cOmSub_initMove1_pos((cOmSub *)((char *)s0 + 0x990), s0, 2, 7, q, 0.2f, 0.0f);
         }
         *(unsigned char *)((char *)s0 + 0xAF3) = 1;
         s0->step = 2;
@@ -84,7 +80,7 @@ void func_00194D10(void *a0)
     }
     case 2: {
         cOmBase *t1;
-        if (cOmSub_move((char *)s0 + 0x990) != 0)
+        if (cOmSub_move((cOmSub *)((char *)s0 + 0x990)) != 0)
             break;
         SetEffect(0x177, 1, a0, 0, -1, EFFECT_FOLLOW_OWNER);
         i6 = 1;
@@ -103,9 +99,9 @@ void func_00194D10(void *a0)
         if ((short)t >= 0)
             break;
         {
-            char *q = (char *)s0 + 0x990;
-            *(float *)(q + 0x30) = 30.0f;
-            cOmSub_setReverse(q, 1);
+            cOmSub *sub = (cOmSub *)((char *)s0 + 0x990);
+            sub->length = 30.0f;
+            cOmSub_setReverse(sub, COMSUB_REVERSED);
         }
         i7 = 1;
         ok7 = ((*(int *)frame = b7 = s0->partNum), (i7 < b7));
@@ -116,7 +112,7 @@ void func_00194D10(void *a0)
         break;
     }
     case 4:
-        if (cOmSub_move((char *)s0 + 0x990) != 0)
+        if (cOmSub_move((cOmSub *)((char *)s0 + 0x990)) != 0)
             break;
         *(unsigned char *)((char *)s0 + 0xAF3) = 0;
         s0->step = 5;

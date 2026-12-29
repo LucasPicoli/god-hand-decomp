@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sftim.h"
 
-extern void Thunk_func_0033B658(void *p);
-extern void Thunk_func_0033B670(void *p);
-extern int GetArrayElemA0C_35A1C8(int, int);
 extern int sftim_GetTimeNone(int a0, int a1, int a2);
 extern int SFTIM_IsStagnant(void *hn);
 
@@ -85,7 +83,7 @@ int SFTIM_GetNowTime(int a0, int a1, int a2)
     int r;
     Thunk_func_0033B658(cs);
     tbl = (GetTimeFn *)(a0 + 0xD30);
-    tbl += GetArrayElemA0C_35A1C8(a0, 0xF);
+    tbl += GetArrayElemA0C_35A1C8((void *)a0, 0xF);
     fn = *tbl;
     if (fn == 0) {
         fn = sftim_GetTimeNone;

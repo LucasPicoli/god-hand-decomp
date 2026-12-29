@@ -10,8 +10,8 @@
 #include "godhand/cEmManage.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
-extern void *SearchData(void *pack, void *name, int id);
 extern void cFont_setTextureAddr(cFont *self, int slot, void *tex0, void *tex1);
 extern int cEm00_ckDown(cGameObj *em);
 extern void func_002B4428(void *win, int a1, int a2);

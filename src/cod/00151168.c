@@ -1,12 +1,9 @@
 /* sn-2.95.3-136: append an image upload (BITBLTBUF/TRXREG/TRXDIR + IMAGE data tag) to the double-buffered
  * DMA packet list and queue it. Sibling of func_00150DC8. */
 #include "godhand/gameWork.h"
+#include "godhand/drawQueue.h"
 
 typedef unsigned long u64;
-
-extern int D_007476B0;
-extern char D_00754C80[];
-extern void func_0031A650(void *queue, int kind, int id, void *start, void *end);
 
 #define IMAGEUP_MAX  0x280
 

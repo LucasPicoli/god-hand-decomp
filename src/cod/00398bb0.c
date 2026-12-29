@@ -1,11 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
+#include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
 extern int  SignalSema(int sema);
-extern void sceSifInitRpc(int mode);
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: _sceCd_ncmd_prechk */
 
@@ -17,10 +18,7 @@ extern int  D_003F9810[];    /* _sceCd_cd_ncmd (sceSifClientData) */
 
 
 
-extern void func_003B1F28();                /* scePrintf */
 extern int  sceCdSync(int mode);
-
-extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 
 __attribute__((section(".text._sceCd_ncmd_prechk")))
 int _sceCd_ncmd_prechk(int cmd)
@@ -43,7 +41,7 @@ int _sceCd_ncmd_prechk(int cmd)
     sceSifInitRpc(0);
     if (D_003F867C < 0) {
         while (1) {
-            if (sceSifBindRpc(D_003F9810, 0x80000595, 0) < 0) {
+            if (sceSifBindRpc((sceSifClientData *)D_003F9810, 0x80000595, 0) < 0) {
                 if (D_003F8650 > 0)
                     func_003B1F28(D_0045E288);
                 for (i = 0x100000; i != -1; i--)
@@ -70,10 +68,7 @@ extern int  D_003FA1C0[];    /* _sceCd_cd_scmd (sceSifClientData) */
 
 
 
-extern void func_003B1F28();                /* scePrintf */
 extern int  sceCdSyncS(int mode);           /* sceCdSyncS */
-
-extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 
 __attribute__((section(".text._sceCd_scmd_prechk")))
 int _sceCd_scmd_prechk(int cmd)
@@ -96,7 +91,7 @@ int _sceCd_scmd_prechk(int cmd)
     sceSifInitRpc(0);
     if (D_003F8694 < 0) {
         while (1) {
-            if (sceSifBindRpc(D_003FA1C0, 0x80000593, 0) < 0) {
+            if (sceSifBindRpc((sceSifClientData *)D_003FA1C0, 0x80000593, 0) < 0) {
                 if (D_003F8650 > 0)
                     func_003B1F28(D_0045E2E8);
                 for (i = 0x100000; i != -1; i--)

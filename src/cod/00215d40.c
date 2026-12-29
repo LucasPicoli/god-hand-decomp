@@ -5,8 +5,8 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
 
 /* Phase machine on the step byte, 6 case labels. Calls irand, Obj0000_Get_Byte_17C3_NZ_2_276468,

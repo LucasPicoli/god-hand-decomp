@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float capVu0LengthSq(void *a0);
-extern float Tramp_001F7DF8_00101E28(void *a0);
 extern int func_001377E8(void *a0, void *a1, void *a2, float a3, void *a4);
 
 /* sn-2.95.3-136 matched TU. */
@@ -12,6 +11,7 @@ extern int func_001377E8(void *a0, void *a1, void *a2, float a3, void *a4);
 
 
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 __attribute__((section(".text.func_002ADF50")))
 void func_002ADF50(char *self, void *a1, float a2)

@@ -8,18 +8,17 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/gameWork.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cModelSetup.h"
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
 extern void cEmBase_setTalkButton(void);
 extern int Getplayer(void);
-extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
 extern int cSnd_SeEndCk(void *a0, int a1);
-extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int a4);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cObjBase_KageInit(void *a0, void *a1, void *a2);
 
@@ -80,7 +79,7 @@ void func_002865F0(void *a0)
         (*(float **)((char *)s0 + 0xF0))[2] = (*(float **)((char *)s0 + 0xF0))[2] * 0.99f + *(float *)((char *)s0 + 0x5C8) * 0.01f;
         moveMotion(s0);
         cModel_calcNullPart(s0);
-        Add_nullspeed(s0);
+        Add_nullspeed((cObjBase *)s0);
         break;
     }
 }
@@ -120,7 +119,7 @@ void func_0028A560(void *a0)
         *(int *)((char *)s0 + 0x15A0) = *(int *)((char *)s0 + 0x15A0) | 1;
         moveMotion(s0);
         cModel_calcNullPart(s0);
-        Add_nullspeed(s0);
+        Add_nullspeed((cObjBase *)s0);
         break;
     }
 }
@@ -147,7 +146,7 @@ void func_0028E420(void *a0)
         moveMotion(s0);
         break;
     }
-    cObjBase_SetSeqEffect(s0);
+    cObjBase_SetSeqEffect((cObjBase *)s0);
     cModel_calcParts(s0);
     IK_InverseKinematics((char *)s0 + 0x448, s0);
     cModel_calcWorldParts(s0);
@@ -190,7 +189,7 @@ void func_00288350(void *a0)
     case 1:
         moveMotion(s0);
         cModel_calcNullPart(s0);
-        Add_nullspeed(s0);
+        Add_nullspeed((cObjBase *)s0);
         VU0_LQC2(4, *(char **)((char *)s0 + 0xF0), 0);
         VU0_SQC2(4, &buf, 0);
         if (func_00291010(&D_005864F0, &buf, s0->rot.y, 10.0f, 3.14159274f, 0, 1, 0) != 0) {
@@ -212,7 +211,7 @@ void func_00288350(void *a0)
             s0->stepArg = 0;
         }
         cModel_calcNullPart(s0);
-        Add_nullspeed(s0);
+        Add_nullspeed((cObjBase *)s0);
         break;
     }
 }
@@ -233,7 +232,8 @@ int func_00101EB8(char *a0)
     float *p;
     float *r;
 
-    if (cModel_setupModel(s1, *(int *)(*(int *)((char *)s1 + 0x304) + 8) + *(int *)((char *)s1 + 0x304), *(int *)(*(int *)((char *)s1 + 0x304) + 4) + *(int *)((char *)s1 + 0x304), 0, 0) == 0) {
+    if (cModel_setupModel((cModel *)s1, (cModelScript *)(*(int *)(s1->pack + 8) + (int)s1->pack),
+                          (char *)(*(int *)(s1->pack + 4) + (int)s1->pack), 0, 0) == 0) {
         return 0;
     }
     s1->texFlags = s1->texFlags | 0x8000000;

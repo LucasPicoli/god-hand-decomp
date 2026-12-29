@@ -2,9 +2,7 @@
 #include "godhand/adxm.h"
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
-
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
+#include "godhand/criAix.h"
 
 __attribute__((section(".text.AIXSJD_Finish")))
 void AIXSJD_Finish(void)

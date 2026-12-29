@@ -1,7 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/drawPrim.h"
 
 extern void SetPositionMulti_12CE60(char *a0, float *a1);
-extern int Circle_line2(char *a0, int x, float f1, int a2, int a3);
 
 __attribute__((section(".text.pl00_lookCliff")))
 void pl00_lookCliff(char *a0, float *a1, float a2) {
@@ -47,5 +47,5 @@ void SetPositionMulti_12CE60(char *a0, float *a1) {
 
 __attribute__((section(".text.Forward15F2A8_133B28")))
 void Forward15F2A8_133B28(char *a0, int a1) {
-    Circle_line2(a0 + 0x60, a1, *(float*)(a0 + 0x70), 1, 1);
+    Circle_line2((float *)(a0 + 0x60), *(float*)(a0 + 0x70), a1, 1, 1);
 }

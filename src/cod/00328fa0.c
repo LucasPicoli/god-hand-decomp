@@ -1,12 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criAix.h"
+#include "godhand/mwsfd.h"
+#include "godhand/Obj3290Pool.h"
 
 extern void Obj3260_Tramp_00338788_D3E0(struct RnaObj *rna, int vol);
-extern int Obj3290_Tramp_0033BF18_9058(void *a0);
-extern void func_003288E0(void *a0);
-extern int D_003D04C4;
-extern int MWSFSVM_Error(void *a0);
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
 
@@ -69,7 +67,7 @@ void adxstm_OpenCvfs(int *a0)
     *((char *)a0 + 0x45) = 1;
     do {
         if (Obj3290_Tramp_0033BF18_9058(&D_003D04C4) == 1) {
-            func_003288E0(a0);
+            func_003288E0((ADXStm *)a0);
             D_003D04C4 = 0;
         }
     } while (*((signed char *)a0 + 0x45) != 0);
@@ -84,15 +82,15 @@ int func_00344278(int *a0)
 {
     int r = 1;
     if (a0[0] == 2) {
-        MWSFSVM_Error(&D_004575C8);
+        MWSFSVM_Error((const char *)&D_004575C8);
         r = 0;
     }
     if ((unsigned int)a0[9] >= 3) {
-        MWSFSVM_Error(&D_004575F8);
+        MWSFSVM_Error((const char *)&D_004575F8);
         r = 0;
     }
     if (a0[4] >= 0xF) {
-        MWSFSVM_Error(&D_00457620);
+        MWSFSVM_Error((const char *)&D_00457620);
         r = 0;
     }
     return r;

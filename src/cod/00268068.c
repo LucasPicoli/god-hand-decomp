@@ -3,8 +3,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmManage.h"
-
-extern int irand(void);
+#include "godhand/rand.h"
 
 /* Picks a reaction for an alerted enemy. Enemy 0x26A returns 0 at once, and
  * so does, unless forced, an enemy with unk760 below 75 degrees, and any enemy

@@ -2,6 +2,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -11,7 +12,6 @@
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern char D_007474A0[];
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -94,15 +94,15 @@ __attribute__((section(".text.func_00235DB8"))) void func_00235DB8(cEm00 *self)
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (*(short *)((char *)self + 0x56A) > 0) {
-                char *g;
+                GameWork *g;
 
                 (*(short *)((char *)self + 0x56A))--;
                 func_002DB770();
-                g = D_007474A0;
-                if ((*(int *)(g + 8) & 0xF0) != 0) {
+                g = &D_007474A0;
+                if ((g->padBtn & 0xF0) != 0) {
                     self->unk568--;
                 }
-                if ((*(int *)(g + 8) & 0xF00000) != 0) {
+                if ((g->padBtn & 0xF00000) != 0) {
                     self->unk568 -= 4;
                 }
                 if (self->unk568 <= 0) {

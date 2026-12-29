@@ -10,8 +10,8 @@
 #include "godhand/cCockBossBar.h"
 #include "godhand/cIDBase.h"
 #include "godhand/gameWork.h"
+#include "godhand/rand.h"
 
-extern int Rnd(void);
 extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
 extern void func_002B6230(void *self, void *v);

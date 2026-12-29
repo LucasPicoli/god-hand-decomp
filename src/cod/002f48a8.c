@@ -7,11 +7,11 @@
 #include "godhand/cNode.h"
 #include "godhand/cFxModel.h"
 #include "godhand/cObjGround.h"
+#include "godhand/cObjBaseFn.h"
 
 #define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
 
 extern void func_002FBED0(void *self);
-extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
 extern int moveMotion(void *self);

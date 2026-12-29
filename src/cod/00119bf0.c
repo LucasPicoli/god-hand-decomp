@@ -4,17 +4,14 @@ extern unsigned char D_005864F0[];
 extern int D_007474A8;
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern float Adjust_theta(float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void func_002DB7A8(void);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cEm00.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"

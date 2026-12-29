@@ -8,17 +8,15 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern int SetEffectParts(int a0, int a1, void *a2, int a3, float f12,
                            float f13, float f14, float f15, int a4);
 extern int D_00747A24;
-extern void func_0012C348(void *a0, int a1);
 
 #define FRAME ((char *)va - 0x30)
 

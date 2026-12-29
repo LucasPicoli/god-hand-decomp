@@ -5,9 +5,7 @@
 #include "godhand/capVu0.h"
 #include "godhand/fpu.h"
 #include "godhand/sceVu0.h"
-
-/* No header declares D_003BD880; other units declare it locally too, in several types. */
-extern float D_003BD880[];
+#include "godhand/cSpline.h"
 
 /* Pushes pos out of every sphere in list that it is inside. When the turn
  * angle (law of cosines: pos stays len from center and lands on the sphere's
@@ -70,7 +68,7 @@ int penClothAtCk(cVec *pos, cVec *center, CLOTH_AT_INFO *list)
                 e.y = pos->y - center->y;
                 e.z = pos->z - center->z;
                 sceVu0OuterProduct(&axis, &d, &e);
-                func_0015AF30(mtx, &axis.x, D_003BD880, ang);
+                func_0015AF30(mtx, &axis.x, &D_003BD880.x, ang);
                 cVec_unitOf(&tmp_, &d);
                 VU0_LQC2_SQC2_MEM(4, &ret_, &tmp_);
                 /* retail copies the slot without operator='s self-check;

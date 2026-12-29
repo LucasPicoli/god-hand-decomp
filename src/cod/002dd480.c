@@ -3,12 +3,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
+#include "godhand/cGameObjFn.h"
 
 extern char D_005864F0[];
 extern char *Getplayer();
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
-extern void func_00129718(void *a, void *b, int c);
 extern int D_00747A34;
 
 __attribute__((section(".text.func_002DD480")))

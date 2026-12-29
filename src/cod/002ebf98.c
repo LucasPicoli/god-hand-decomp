@@ -3,9 +3,9 @@
 #include "godhand/cFxTrail.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
 
 
-extern void *StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 
 #define SEG(base, i)  ((FxTrailSeg *)((base) + ((i) << 6)))

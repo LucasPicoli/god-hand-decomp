@@ -6,10 +6,10 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/gameWork.h"
 
 extern int D_00568240;
 extern char D_005864F0[];
-extern char D_007474A0[];
 extern void IdUi_initWorks(void *a);
 extern void CustomID_showDisplays(void *a, int b);
 extern void CustomID_setNumberAndShow(void *a, short b, int c);
@@ -33,7 +33,7 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     int h;
     int n;
     int t;
-    char *g;
+    GameWork *g;
 
     self->ring = D_003BE8B0[cCoreSave_GetFightingRingEmListNo(&D_00569B70)];
     self->phase = 0;
@@ -62,8 +62,8 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     ColiseumBattle_ApplyRingRules(self);
     if (self->ring.timeLimit != 0) ColiseumBattle_SetCountdown(self);
     ColiseumBattle_PlCtrlOff(self, 1);
-    g = D_007474A0;
-    SetBgmTbl(*(unsigned short *)(g + 0x5B0), self->ring.bgm, 1);
+    g = &D_007474A0;
+    SetBgmTbl(g->room, self->ring.bgm, 1);
 }
 
 /* sn-2.95.3-136 */

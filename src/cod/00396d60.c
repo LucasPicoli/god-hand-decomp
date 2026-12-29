@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 */
-
-extern void func_003B1F28(const char *fmt);
 
 __attribute__((section(".text.sceGsPutDrawEnv")))
 int sceGsPutDrawEnv(u_long *dg)

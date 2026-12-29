@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
 
 extern int GetEm00CharIndex(int a, int b);
-extern void *SearchData(void *a, void *b, int c);
 extern int cModel_setTextureExchange(void *self, void *tex, void *tbl, int n);
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -183,7 +183,7 @@ int func_00208268(void *a0)
     }
 
     if (m2 != 0) {
-        return cModel_setupModel(s1, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)s1, m1, m2, 0, 0);
     }
     return 0;
 }

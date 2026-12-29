@@ -7,10 +7,10 @@
 #include "godhand/cEma2.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
 extern int IsAnyActorActive_289418(void *a0);
 extern float fRand0_1(void);
 
@@ -32,7 +32,7 @@ void cEm00_stepGrowlWhileActive(cEma2 *self)
         self->base.hitFlash = 3.0f;
         moveMotion(self);
         cModel_calcNullPart(self);
-        Add_nullspeed(self);
+        Add_nullspeed((cObjBase *)self);
         break;
     }
     if (IsAnyActorActive_289418(self) != 0) {

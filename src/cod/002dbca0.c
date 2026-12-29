@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCamera.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cGameObjFn.h"
 
 extern char *Getplayer(void);
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern int D_005864F0;
-extern void func_00129718(void *a, void *b, int c);
 
 __attribute__((section(".text.func_002DBCA0")))
 void func_002DBCA0(void *arg)

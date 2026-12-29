@@ -112,7 +112,9 @@ typedef struct SftimWork {
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
     char unk2B0[0x2D4 - 0x2B0];
     void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
-    char unk2D8[0x2E4 - 0x2D8];
+    int lastPos;                /* 0x2D8 last position read, -5 before the first */
+    int total;                  /* 0x2DC running total of positions read */
+    int lastTick;               /* 0x2E0 */
     int extClockArg1;           /* 0x2E4 */
     int extClockArg2;           /* 0x2E8 */
     int unk2EC;

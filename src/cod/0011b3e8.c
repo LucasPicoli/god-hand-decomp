@@ -4,13 +4,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C348(void *a0, int a1);
 extern float capVu0Atan2(float y, float x);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 #include "godhand/vu0.h"
 /* Phase machine of the enemy that turns toward the object its give 1 last hit

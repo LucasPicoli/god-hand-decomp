@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdLayerSearchFile */
 
@@ -19,7 +20,6 @@ extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
 extern int  SignalSema(int sema);
 extern void sceSifInitRpc(int mode);
-extern void func_003B1F28();          /* scePrintf */
 extern int  sceCdSync(int mode);
 extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */

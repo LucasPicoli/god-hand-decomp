@@ -2,14 +2,14 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char D_007474A0[];
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern void func_00274FE8(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -62,7 +62,7 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
         }
         /* fallthrough */
         case 1: {
-            char *g;
+            GameWork *g;
             char *p = (char *)self->pos;
             char *q = s1 + 0x550;
             VU0_VADD_XYZ_IP(p, 0, q);
@@ -72,10 +72,10 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             func_002DB770();
-            g = D_007474A0;
-            if ((*(int *)(g + 8) & 0xF0) != 0)
+            g = &D_007474A0;
+            if ((g->padBtn & 0xF0) != 0)
                 self->unk568 = self->unk568 - 1;
-            if ((*(int *)(g + 8) & 0xF00000) != 0)
+            if ((g->padBtn & 0xF00000) != 0)
                 self->unk568 = self->unk568 - 4;
             break;
         }
@@ -87,7 +87,7 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
         }
         /* fallthrough */
         case 3: {
-            char *g;
+            GameWork *g;
             if (*(short *)((char *)self + 0x56E) != 0) {
                 char *p;
                 char *q;
@@ -98,10 +98,10 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
                 VU0_VADD_XYZ_IP(p, 0, q);
             }
             func_002DB770();
-            g = D_007474A0;
-            if ((*(int *)(g + 8) & 0xF0) != 0)
+            g = &D_007474A0;
+            if ((g->padBtn & 0xF0) != 0)
                 self->unk568 = self->unk568 - 1;
-            if ((*(int *)(g + 8) & 0xF00000) != 0)
+            if ((g->padBtn & 0xF00000) != 0)
                 self->unk568 = self->unk568 - 4;
             self->hitFlash = 3.0f;
             if (moveMotion(self)) {

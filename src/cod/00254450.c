@@ -9,33 +9,27 @@
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/gameWork.h"
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 extern void cEmManage_setBigHitEff(void *a0);
-extern void func_002717D0(void *a0);
 
 
-
-extern void func_00274FE8(void *a0);
 
 
 
 extern void func_0027DB50(int a0, int a1);
 extern unsigned char D_005864F0[];
-extern unsigned char D_00747A2C[];
 
 /* Fields cEm00.h does not name yet. Offsets are from the record start. */
 #define EM_AT(T, self, off) (*(T *)((char *)(self) + (off)))
 #define EM_HITCOUNT_OFFSET 0x1867   /* unsigned char, the hits taken in a row, at most 4 */
 #define EM_UNK17C1_OFFSET 0x17C1    /* unsigned char, nonzero keeps the slow flinch of stepArg 3 */
 #define EM_UNK17B9_OFFSET 0x17B9    /* unsigned char, nonzero lets the enemy start a counter attack */
-
-/* The pad record at D_00747A2C: the held buttons at 0x10 and the pad id at 0x24. */
-#define PAD_BUTTONS_OFFSET 0x10
-#define PAD_ID_OFFSET 0x24
 
 /* The stack frame as the base of the quadword moves: vecA sits at $sp+0x30. */
 #define FRAME ((char *)&vecA - 0x30)
@@ -132,14 +126,14 @@ void cEm00_hitReaction(void *a0)
                 break;
             case 0x250: case 0x251:
                 {
-                    char *pad = (char *)D_00747A2C;
+                    GameSys *sys = &D_00747A2C;
 
-                    if ((*(int *)(pad + PAD_BUTTONS_OFFSET) & 0x8000) != 0) {
+                    if ((GAMESYS_WORK(sys)->flags59C & 0x8000) != 0) {
                         goto padck;
                     }
-                    if ((*(int *)(pad + PAD_BUTTONS_OFFSET) & 0x4000) != 0) {
+                    if ((GAMESYS_WORK(sys)->flags59C & 0x4000) != 0) {
                     padck:
-                        if (*(unsigned short *)(pad + PAD_ID_OFFSET) == 0x45) {
+                        if (sys->room == 0x45) {
                             int sb = self->stepArg;
                             if (sb < 4) {
                                 if (sb >= 2) {

@@ -55,8 +55,7 @@ long long _sceMpegWaitIpuIdle64(MpegDec *dec) {
     int cmd;
     int v;
     cnt = 0;
-    /* cast: a read of IPU_CMD is 64 bits, the result with BUSY in bit 63 */
-    r = *(volatile long long *)&IPU_CMD;
+    r = IPU_CMD_RESULT;
     if (r < 0) {
         if ((IPU_CTRL & IPU_CTRL_ECD) == 0) {
             do {
@@ -81,7 +80,7 @@ long long _sceMpegWaitIpuIdle64(MpegDec *dec) {
                         break;
                     }
                 }
-                r = *(volatile long long *)&IPU_CMD; /* cast: 64 bits, as above */
+                r = IPU_CMD_RESULT;
                 if (r >= 0) break;
             } while ((IPU_CTRL & IPU_CTRL_ECD) == 0);
         }

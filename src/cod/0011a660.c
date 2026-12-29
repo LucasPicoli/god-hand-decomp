@@ -3,8 +3,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
+#include "godhand/pl00Fn.h"
 extern int moveMotion(void *a0);
 extern void func_0012C540(void *a0, int a1);
 

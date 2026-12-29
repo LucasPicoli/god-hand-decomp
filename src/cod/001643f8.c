@@ -13,7 +13,7 @@ extern void func_001645E0(char *self);
 /* Move the cursor over the four entries with up and down, wrapping (the first
  * entry is skipped while flag bit 6 is set), and act on the decide button. */
 __attribute__((section(".text.func_001643F8")))
-void func_001643F8(MenuScreen *self)
+void func_001643F8(cSubScrMap *self)
 {
     unsigned long f;
 
@@ -33,11 +33,11 @@ void func_001643F8(MenuScreen *self)
     }
     if (D_007474A0.trg & MENU_KEY_OK) {
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_OK, -1, -1, 0, 0);
-        self->next = -1;
+        self->obj.result = -1;
         switch (self->cursor) {
         case 0:
             self->result = 0xFFFF;
-            self->next = 0xC;
+            self->obj.result = 0xC;
             break;
         case 1:
             if (D_007474A0.room == ROOM_TITLE) {

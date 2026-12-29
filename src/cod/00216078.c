@@ -4,16 +4,13 @@
  * offsets into the enemy record; typed rewrite pending. */
 #include "godhand/vu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 
-extern int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_002A8578(void *a0, int a1, int a2, int a3, float f, int a5, int a6);
 extern int moveMotion(void *a0);
 extern void func_002705D8(void *a0);
 extern void *Getplayer(void);
-extern void cGameObj_SetTgtTurn(void *a0, int a1, float a2);
-
-extern void func_0026B240(void *a0, int a1, int a2, int a3);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 
@@ -25,7 +22,8 @@ void cEm00_moveFallSlide(void *a0)
     float va[4], vb[4], vc[4], vd[4];
     char *s1 = (char *)a0;
     char *p = *(char **)(s1 + 0xF0);
-    int k, rv;
+    int k;
+    char *rv;
     float z, one;
     char *q;
     char *t;
@@ -50,7 +48,7 @@ void cEm00_moveFallSlide(void *a0)
         *(int *)(s1 + 0x5FC) = 0;
         *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
     case 1:
-        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+        cGameObj_SetTgtTurn((cGameObj *)s1, ((cGameObj *)Getplayer())->pos,
                             *(float *)(s1 + 0x5A8) * 0.0981747732f);
         if (moveMotion(s1) != 0) {
             *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
@@ -102,7 +100,7 @@ void cEm00_moveFallSlide(void *a0)
         }
         one = 1.0f;
         *(int *)(s1 + 0x16D0) |= 0x10000;
-        cGameObj_SetTgtTurn(s1, *(int *)((char *)Getplayer() + 0xF0),
+        cGameObj_SetTgtTurn((cGameObj *)s1, ((cGameObj *)Getplayer())->pos,
                             *(float *)(s1 + 0x5A8) * 0.19634955f);
         *(unsigned short *)(s1 + 0x434) |= 8;
         moveMotion(s1);
@@ -177,7 +175,8 @@ void cEm00_moveFallSlide(void *a0)
         }
         one = 1.0f;
         *(int *)(s1 + 0x16D0) |= 0x10000;
-        cGameObj_SetTgtTurn(s1, (int)(s1 + 0x16A0), *(float *)(s1 + 0x5A8) * 0.19634955f);
+        cGameObj_SetTgtTurn((cGameObj *)s1, &((cEm00 *)s1)->unk16A0,
+                            *(float *)(s1 + 0x5A8) * 0.19634955f);
         *(unsigned short *)(s1 + 0x434) |= 8;
         moveMotion(s1);
         cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
@@ -187,9 +186,9 @@ void cEm00_moveFallSlide(void *a0)
     if (*(unsigned short *)(s1 + 0x3AC) & 1) {
         if (*(int *)(s1 + 0x5F8) != 0) {
             *(int *)(s1 + 0x5F8) = 0;
-            rv = func_0026AA30(s1, 0x365);
+            rv = func_0026AA30((cEm00 *)s1, 0x365);
             if (rv != 0) {
-                func_0026B240(s1, rv, 0x365, 10);
+                func_0026B240((cEm00 *)s1, rv, 0x365, 10);
             }
         }
     } else {
@@ -198,9 +197,9 @@ void cEm00_moveFallSlide(void *a0)
     if (*(unsigned short *)(s1 + 0x3AC) & 2) {
         if (*(int *)(s1 + 0x5FC) != 0) {
             *(int *)(s1 + 0x5FC) = 0;
-            rv = func_0026AA30(s1, 0x365);
+            rv = func_0026AA30((cEm00 *)s1, 0x365);
             if (rv != 0) {
-                func_0026B240(s1, rv, 0x365, 0x10);
+                func_0026B240((cEm00 *)s1, rv, 0x365, 0x10);
             }
         }
     } else {

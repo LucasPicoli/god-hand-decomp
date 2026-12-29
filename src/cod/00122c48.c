@@ -6,6 +6,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
+#include "godhand/pl00Fn.h"
 
 extern void *cSnd_GetBgmData(cSnd *self, int bank);
 extern void cSnd_SeLoadFile(cSnd *self, int bank, char *name);
@@ -22,8 +23,6 @@ extern void SetFlagBit_1BD698(void *self);
 extern void func_001BDD88(void *self, float f);
 extern float fRand0_1(void);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 
 /* cSnd_LoadStartupBanks: load the sound banks 0 and 3 from disc and the first BGM, waiting a frame at a time until
  * each is ready. Returns early when the BGM bank has nothing to load. */

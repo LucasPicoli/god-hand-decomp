@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cObjPtrArrayWrapper.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 /* memmove. No header declares it: main has 32 local declarations of it, 31 with these
  * types (git grep -h "extern.*func_003A51F4(" -- src). */
-extern void *func_003A51F4(void *dst, const void *src, unsigned int n);
 
 /* Inlined g++ 2.x __copy_trivial: copy [first, last) to result and return the
  * end pointer. It works in bytes, as __copy_trivial's memmove length is: in

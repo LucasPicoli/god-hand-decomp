@@ -7,8 +7,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
-
-extern void *StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
+#include "godhand/cObjBaseFn.h"
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 

@@ -3,8 +3,8 @@
 #include "godhand/pathRec.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cSpline.h"
 
-extern const float D_003BD880[4];
 extern void sceVu0RotMatrix(void *dst, void *src, float *ang);
 extern float capVu0Acos(float x);
 
@@ -24,8 +24,8 @@ float func_00137E70(cAreaCamManager *self, cVec *dir, cVec *rot)
     float ang;
 
     VU0_SQC2_VF0_MEM(&axis, 0);
-    axis.x = D_003BD880[0];
-    axis.y = D_003BD880[1];
+    axis.x = D_003BD880.x;
+    axis.y = D_003BD880.y;
     axis.z = 1.0f;
     RotMatrixOf(mtx, &rot->x);
     sceVu0ApplyMatrix(&axis, mtx, &axis);

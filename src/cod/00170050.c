@@ -9,10 +9,9 @@
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cCollisionScroll.h"
+#include "godhand/effectPos.h"
 extern int D_00427CF0;
-extern int D_005CAE50;
-extern void func_0012EC58(void *a, int b);
-extern void KillEffect(void *a0, int a1, int a2);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 
 /* True when the distance from pt to the line, taken from the matrix position along its turned
@@ -74,7 +73,7 @@ void EffectOwner_destruct(EffectOwner *self, void *flag)
     }
     for (i = 0; i < 3; i++) {
         if (self->handle[i] != 0) {
-            func_0012EC58(&D_005CAE50, self->handle[i]);
+            func_0012EC58(&D_005CAE50, (cCollisionScrollSolid *)self->handle[i]);
         }
     }
     KillEffect(self, 3, 2);

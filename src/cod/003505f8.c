@@ -1,12 +1,9 @@
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
-extern char D_00766BA8[];
-extern char D_00766BD0[];
-extern char D_00766BD8[];
+#include "godhand/sftim.h"
 extern void SFMPVP_Init(void);
 extern int func_003506D8(void);
 extern int M2vDec_init(int, char *);
-extern int SFLIB_SetErr(int, int);
 
 __attribute__((section(".text.SFMPV_Init")))
 int SFMPV_Init(void)
@@ -22,9 +19,9 @@ int SFMPV_Init(void)
     if (r != 0) {
         return SFLIB_SetErr(0, r == (int)0xFF03FF05 ? (int)0xFF000F13 : (int)0xFF000F01);
     }
-    func_003A52F0(D_00766BA8, 0, 0x24);
-    func_003A52F0(D_00766BD0, 0, 8);
-    func_003A52F0(D_00766BD8, 0, 0x40);
+    func_003A52F0(&D_00766BA8, 0, 0x24);
+    func_003A52F0(&D_00766BD0, 0, 8);
+    func_003A52F0(&D_00766BD8, 0, 0x40);
     D_003EE2EC = 0;
     return 0;
 }

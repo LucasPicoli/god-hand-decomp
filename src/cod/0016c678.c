@@ -3,6 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cWorldLight.h"
 
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(void *self);
 extern void AddToActiveList_138F40(void *list, int arg);
@@ -10,7 +11,6 @@ extern void pl00_SubscreenMode(void *player, int mode);
 extern int cIDBase_release(void *idBase);
 extern void func_00161590(void *self);
 extern void Forward2D9458_2D98A0(void *p);
-extern char D_00604700[];
 
 #define PLAYER_STATE_FREE  10           /* player state set while the screen closes */
 
@@ -50,5 +50,5 @@ void Screen_closeAndRestorePlayer(Screen16C678 *self)
     mgr->pair[5].tex = 0;
     mgr->pair[5].data = 0;
     func_00161590(self);
-    Forward2D9458_2D98A0(D_00604700);
+    Forward2D9458_2D98A0(&D_00604700);
 }

@@ -4,12 +4,12 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
+#include "godhand/cWorldLight.h"
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cWorldLight_Init_SatanLight(void *a0, void *a1);
-extern char D_00604700[];
 
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
@@ -90,7 +90,7 @@ int func_002816E0(char *a0)
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     *(int *)((char *)s1 + 0x2D0) = *(int *)((char *)s1 + 0x2D0) & 0xBFFFFFFF;
     *(unsigned char *)((char *)s1 + 0x15B0) = 0;
-    cWorldLight_Init_SatanLight(D_00604700, s1);
+    cWorldLight_Init_SatanLight(&D_00604700, s1);
     *(char *)((char *)s1 + 0x617) = 1;
     *(float *)((char *)s1 + 0x1564) = 0.02f;
     *(int *)((char *)s1 + 0x1568) = 0;

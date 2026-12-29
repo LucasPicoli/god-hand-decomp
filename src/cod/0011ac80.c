@@ -2,16 +2,13 @@
 
 extern void *Getplayer(void);
 #include "godhand/cCollisionSolid.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/rand.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 extern int moveMotion(void *a0);
-extern unsigned int irand(void);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_0012C348(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

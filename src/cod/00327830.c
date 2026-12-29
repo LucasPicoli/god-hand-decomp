@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
 #include "godhand/adxPly.h"
+#include "godhand/sftim.h"
 
 extern void Obj3270_SetField_9C(AdxSjd *, int);
 extern void AC3CNV_Stop(int);
@@ -23,9 +24,9 @@ void adxt_SetLnkSw(AdxPly *adxt, int sw) {
 }
 
 __attribute__((section(".text.SFTIM_IsGetFrmTime")))
-int SFTIM_IsGetFrmTime(int a0, int a1) {
-    if (a1 == 0) return 0;
-    return SFTIM_IsGetFrmTimeTunit(a0, *(int *)((char *)a1 + 0x14), *(int *)((char *)a1 + 0x18));
+int SFTIM_IsGetFrmTime(SftimHn *hn, SfdFrmInf *inf) {
+    if (inf == 0) return 0;
+    return SFTIM_IsGetFrmTimeTunit(hn, inf->time, inf->unit);
 }
 
 __attribute__((section(".text.AC3LINK_StopAc3")))

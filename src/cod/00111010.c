@@ -4,16 +4,13 @@
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_0012B928(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
 extern int moveMotion(void *a0);
 extern void cHeatSys_SetHeatMode(void *a0, int a1);
 extern void func_0010A438(void *a0);
 extern unsigned char D_005CB000[];
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
 extern char D_005864F0[];
 

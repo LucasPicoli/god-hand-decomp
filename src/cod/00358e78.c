@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *hn);
-extern int SFLIB_SetErr(void *a0, unsigned int err);
 extern int SFTRN_CallTrtTrif(void *hn, int a1, int a2, void *a3, int a4);
 
 __attribute__((section(".text.SFD_GetWritePtr")))

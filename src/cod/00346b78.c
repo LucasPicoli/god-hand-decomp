@@ -1,6 +1,5 @@
 #include "godhand/globals.h"
-extern void MWSFSVM_Error(void *);
-extern int SFD_SetCond(int, int, int);
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.mwPlySetTimerCh")))
 void mwPlySetTimerCh(int condition)

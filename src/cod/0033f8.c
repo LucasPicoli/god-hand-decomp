@@ -3,9 +3,9 @@
 #include "godhand/globals.h"
 #include "godhand/adxPd.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/newlibString.h"
 
 /* ── Forward declarations ───────────────────────────────────────────────── */
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern void ADX_GetCoefficient();          /* K&R: fp args, complex signature    */
 extern void func_0033F130(const char *msg);
 

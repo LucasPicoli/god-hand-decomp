@@ -6,10 +6,10 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern unsigned int irand(void);
 extern void func_0026B4E8(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

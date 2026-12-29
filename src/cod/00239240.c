@@ -3,9 +3,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern char D_007474A0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -79,10 +79,10 @@ void func_00239240(void *a0)
             s0->unk56A = s0->unk56A - 1;
             func_002DB770();
             {
-                char *g = D_007474A0;
-                if ((*(int *)(g + 8) & 0xF0) != 0)
+                GameWork *g = &D_007474A0;
+                if ((g->padBtn & 0xF0) != 0)
                     s0->unk568 = s0->unk568 - 1;
-                if ((*(int *)(g + 8) & 0xF00000) != 0)
+                if ((g->padBtn & 0xF00000) != 0)
                     s0->unk568 = s0->unk568 - 4;
             }
         } else if (s0->unk568 <= 0) {

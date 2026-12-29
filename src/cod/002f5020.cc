@@ -6,6 +6,7 @@ extern "C" {
 #include "godhand/cVec.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 /* A node that eases toward a target point over a frame count. */
 typedef struct EaseNode {
@@ -36,7 +37,6 @@ extern void func_002F4DC8(EaseNode *self, cVec *target);
  * taken at the call, the next address temporary moves to $v1 and 2 words differ (of 193). */
 extern void func_002B6310(cVec *out, EaseNode *self);
 extern void func_002FBED0(EaseNode *self);
-extern float capVu0Length(cVec *v);
 /* Local because of func_002B6310 above. */
 extern void cNode_setLocalTranslation(EaseNode *self, cVec *v);
 
@@ -63,7 +63,7 @@ void func_002F5020(EaseNode *self)
             VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, &t, &p);
             VU0_LQC2(4, t_, 0);
             VU0_SQC2_MEM(4, &ret_, 0);
-            self->dist = capVu0Length(r_);
+            self->dist = capVu0Length(&r_->x);
         }
     }
     func_002FBED0(self);

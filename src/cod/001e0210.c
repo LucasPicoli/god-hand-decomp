@@ -3,8 +3,8 @@
 #include "godhand/globals.h"
 #include "godhand/Slot1.h"
 #include "godhand/SlotUi.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A2C;
 extern void Slot2_blinkMarkTick(int a0);
 extern void Slot2_updateMarkAt4A8(int a0);
 extern void func_001E4010(int a0);
@@ -40,6 +40,6 @@ void func_001E0210(Slot1 *self)
     CustomIDWork_SetNumber(a0 + 0x520, v);
     func_001E73C0(&self->ui);
     func_001E7440((char *)&self->ui);  /* it is defined on char * */
-    if (D_00747A2C & 0x200)
+    if (D_00747A2C.unk00 & 0x200)
         func_001E33B0(self);
 }

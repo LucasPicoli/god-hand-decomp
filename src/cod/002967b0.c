@@ -2,8 +2,8 @@
 
 #include "godhand/cEvent.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A2C;
 
 /* Nonzero when a cutscene is blocked by a screen flag. Needs the call-loop
  * pad: retail's assembler padded the short backward branch. */
@@ -12,7 +12,7 @@ int cEvent_isScreenBusy(cEvent *self)
 {
     unsigned long f;
 
-    if (D_00747A2C < 0) {
+    if (D_00747A2C.unk00 < 0) {
         return 0;
     }
     f = D_00586B34;

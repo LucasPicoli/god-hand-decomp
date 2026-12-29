@@ -1,7 +1,6 @@
 /* sn-2.95.3-136: double-buffered DMA packet chain setup and the VIF1 kick (0x31A300..). */
 
 #include "godhand/gameWork.h"
-#include "godhand/eetypes.h"
 #include "godhand/eeRegs.h"
 
 typedef struct {

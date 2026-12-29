@@ -8,6 +8,7 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void cModel_calcParts(cModel *self);
 extern void IK_InverseKinematics(void *ik, void *self);
@@ -19,15 +20,12 @@ extern void pl01__SetParent(void *a0, void *a1, int a2);
 extern void func_00283BE8(char *p, char *q, int idx);
 extern void cEm53_SetParent(char *p, char *q, int idx);
 extern void cEm57_SetParent(char *p, char *q, int idx);
-extern unsigned char D_00747A50[];
 extern char D_00448F38[];               /* "RH_00" */
 extern char D_00448F40[];               /* "RH_01" */
 extern char D_00448F48[];               /* "RH_02" */
-extern char D_00448F50[];               /* "RH_03" */
 extern char D_00448F58[];               /* "LH_00" */
 extern char D_00448F60[];               /* "LH_01" */
 extern char D_00448F68[];               /* "LH_02" */
-extern char D_00448F70[];               /* "LH_03" */
 extern char D_00448F78[];               /* "HD_00" */
 extern char D_00448F80[];               /* "head_mip" */
 extern char D_00448F90[];               /* "HD_01" */
@@ -106,7 +104,7 @@ int func_0028B190(cEma6 *self, SET_EM_DATA *data, void *arg)
         break;
     case 0x21C:
         self->base.scale.x = self->base.scale.y = self->base.scale.z = 1.02f;
-        if (D_00747A50[1] == 8) {
+        if (ROOM_AREA(D_00747A50) == 8) {
             self->base.scale.x = self->base.scale.y = self->base.scale.z = 1.15f;
         }
         break;

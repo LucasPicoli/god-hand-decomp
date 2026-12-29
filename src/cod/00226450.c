@@ -4,8 +4,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
-extern void func_0026EE40(void *a0, int a1, int a2);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 
@@ -64,7 +64,7 @@ __attribute__((section(".text.func_00226450"))) void func_00226450(cEm00 *self)
             }
             *(int *)(s1 + 0x5FC) = 0;
             *(int *)(s1 + 0x5F4) = 0x64;
-            func_0026EE40(s1, 0, 0);
+            func_0026EE40((cEm00 *)s1, 0, 0);
             *(unsigned char *)(s1 + 0x2F6) += 1;
         }
             /* fallthrough */

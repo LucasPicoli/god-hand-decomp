@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/fileBuf.h"
-
-extern unsigned int D_007476B0;
+#include "godhand/drawQueue.h"
 
 __attribute__((section(".text.cDamageUnit_SetDamageCollFlashActiveById")))
 void cDamageUnit_SetDamageCollFlashActiveById(char *o, int id, int f, short val) {

@@ -2,7 +2,7 @@
  * list, otherwise run cursor input, page/scroll handlers and redraw the window frame. */
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
-extern void func_002E0DE8(int x, int y, int color, const char *fmt, ...);
+#include "godhand/fileBuf.h"
 extern void func_00380DC0(MenuCtl *a0);
 extern void func_00381010(MenuCtl *a0, MenuPad *a1, unsigned char a2);
 extern void func_00380678(void *a0, int a1, int a2, int a3, int a4);

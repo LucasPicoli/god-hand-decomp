@@ -8,6 +8,7 @@
 #include "godhand/newlibString.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/ps2rna.h"
+#include "godhand/mwsfd.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -37,16 +38,12 @@ extern int D_0075CC80;
 extern int D_00758C80;
 extern void func_00345B38(void *a0);
 extern void func_00345F48(void *a0, int a1);
-extern int SFD_SetConcatPlay(int a0);
-extern int MWSFSVM_Error(char *msg);
 extern char D_004592D0[];
 extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
 extern void MPS_GetSysHd(int a0, int *a1, int a2);
 extern int D_00454948[];
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 extern void adxsjd_insert_proc(void *a);
 extern void adxsjd_decode_exec(void *a);
 extern void adxsjd_decode_prep(void *a);
@@ -66,7 +63,6 @@ extern void adxsjd_decexec_end(void *a0);
 extern void adxsjd_decexec_extra(void *a0);
 extern void sfset_SetCondAll(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
-extern void SFSET_SetCond(void *a0, int a1, int a2);
 extern void sfset_SetUsrCond(void *a0, int a1, int a2);
 extern int D_003EE0C0[];
 
@@ -302,22 +298,22 @@ void sfsee_UpdateEByteRate(int a0)
 }
 
 __attribute__((section(".text.mwsfsvr_StartSfd")))
-void mwsfsvr_StartSfd(void *a0) {
-    void *s0;
+void mwsfsvr_StartSfd(MwsfdHn *a0) {
+    MwsfdHn *s0;
     int r;
     int v1;
 
     s0 = a0;
-    r = SFD_GetHnStat(*(int *)((char *)s0 + 0x3C));
+    r = SFD_GetHnStat(s0->sfd);
     if (r == 3) {
         func_00345B38(s0);
-        v1 = *(signed char *)((char *)s0 + 0x72);
+        v1 = s0->pause;
         if (!v1) {
             func_00345F48(s0, 0);
         }
-        v1 = *(signed char *)((char *)s0 + 0x70);
+        v1 = s0->concat;
         if (v1 == 1) {
-            r = SFD_SetConcatPlay(*(int *)((char *)s0 + 0x3C));
+            r = SFD_SetConcatPlay(s0->sfd);
             if (r) {
                 MWSFSVM_Error(D_004592D0);
             }
@@ -672,16 +668,16 @@ int SFH_AnlyElemPicSz(void *a0, int a1, int *out1, int *out2)
 }
 
 __attribute__((section(".text.SFD_SetCond")))
-int SFD_SetCond(void *a0, int a1, int a2)
+int SFD_SetCond(SftimHn *hn, int id, int val)
 {
-    if (!a0) {
-        sfset_SetCondAll(a1, a2);
-        D_003EE0C0[a1] = a2;
-    } else if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) {
+    if (!hn) {
+        sfset_SetCondAll(id, val);
+        D_003EE0C0[id] = val;
+    } else if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF000112U);
     } else {
-        SFSET_SetCond(a0, a1, a2);
-        sfset_SetUsrCond(a0, a1, a2);
+        SFSET_SetCond(hn, id, val);
+        sfset_SetUsrCond(hn, id, val);
     }
     return 0;
 }

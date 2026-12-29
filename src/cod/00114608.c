@@ -7,15 +7,13 @@
 #include "godhand/pl00.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00124EC0(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void func_0012CC70(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern void func_00126770(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void FreeFieldObject_1267F8(void *a0);
 extern int moveMotion(void *a0);
 

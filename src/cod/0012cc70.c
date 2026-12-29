@@ -3,22 +3,19 @@
 #include "godhand/cObjBase.h"
 #include "godhand/Slot2.h"
 #include "godhand/seqNode.h"
+#include "godhand/scrollLayer.h"
+#include "godhand/drawQueue.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_001E7E68(void *dst, void *a, void *b, int n);
-extern void Scroll_showLayerBySelector(void *a0, int a1);
 extern void cIDBase_buildEntries(int a0, int a1, int a2);
 extern void cIDBase_linkParents(int a0);
 extern void ColiseumBattle_DefeatAllEnemies(void *a0);
 extern void cEmSetParam_setEm(void *a0, int a1);
 extern void cEmWrap_StartAction(void *a0);
 extern char D_00586AB0[];
-extern int D_007476B0;
-extern char D_00754C80[];
 extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
-extern void func_0031A600(void *queue, int kind, int id, void *start);
-extern void func_0031A650(void *queue, int kind, int id, void *start, void *end);
 
 /* sn-2.95.3-136 */
 

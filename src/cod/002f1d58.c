@@ -2,11 +2,11 @@
 #include "godhand/globals.h"
 #include "godhand/effModelObj.h"
 #include "godhand/espSys.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cModelMesh.h"
 
 extern int D_00741DC8;
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void ForwardToAllNodes_14D700(void *a0, long a1, int a2);
-extern void cObj_setMeshValue(void *a0, long a1);
 extern void func_0014D7D0(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -119,7 +119,7 @@ go:
     ForwardToAllNodes_14D700(*(char **)((char *)o + 0x2B0), mask, 0);
     ForwardToAllNodes_14D700(*(char **)((char *)o + 0x2B0), mask, 1);
     if ((*(int *)((char *)o + 0x11C) & 0x80000) != 0) {
-        cObj_setMeshValue(*(char **)((char *)o + 0x2B0), 0x51011L);
+        cObj_setMeshValue((cModel *)(*(char **)((char *)o + 0x2B0)), 0x51011L);
     }
     {
         int f = *(int *)((char *)o + 0x11C);

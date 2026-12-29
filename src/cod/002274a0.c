@@ -3,8 +3,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
-extern void func_0026EE40(void *a0, int a1, int a2);
 extern int moveMotion(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -63,7 +63,7 @@ __attribute__((section(".text.func_002274A0"))) void func_002274A0(cEm00 *self)
             *(unsigned short *)(s1 + 0x568) = 0;
             *(int *)(s1 + 0x5F4) = 0x64;
             *(int *)(s1 + 0x5F8) = 1;
-            func_0026EE40(s1, 0, 0);
+            func_0026EE40((cEm00 *)s1, 0, 0);
             *(unsigned char *)(s1 + 0x2F6) += 1;
         }
             /* fallthrough */

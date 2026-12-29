@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
+#include "godhand/gameWork.h"
 
 extern char D_00602F80[];
 extern char D_00603310[];
 extern char D_006036A0[];
-extern unsigned short D_00747A50;
 
 /* Point a sound-effect slot at the allocator and table set that its bank id uses. */
 __attribute__((section(".text.cSeData_SelectHeap")))
