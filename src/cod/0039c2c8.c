@@ -2,10 +2,9 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, error.o :: _sceMpegErrorBdec */
-
-typedef unsigned int u_int;
 
 __attribute__((section(".text._sceMpegErrorBdec")))
 void _sceMpegErrorBdec(void *m)
@@ -16,14 +15,14 @@ void _sceMpegErrorBdec(void *m)
     _sceMpegError(m, D_0045E610);
     cb.type = 2;
     _sceMpegDispatchMpegCallback(*(void **)((char *)m + 0x868), &cb.type);
-    *(volatile u_int *)0x10002010 = 0x40000000;
+    IPU_CTRL = IPU_CTRL_RST;
     cb.type = 3;
     _sceMpegDispatchMpegCallback(*(void **)((char *)m + 0x868), &cb.type);
     oldstat = DIntr();
-    *(volatile u_int *)0x1000F590 = *(volatile u_int *)0x1000F520 | 0x10000;
-    *(volatile u_int *)0x1000B000 = 0;
-    *(volatile u_int *)0x1000F590 = *(volatile u_int *)0x1000F520 & 0xFFFEFFFF;
+    D_ENABLEW = D_ENABLER | 0x10000;
+    D3_CHCR = 0;
+    D_ENABLEW = D_ENABLER & 0xFFFEFFFF;
     if (oldstat)
         EIntr();
-    *(volatile u_int *)0x1000B020 = 0;
+    D3_QWC = 0;
 }

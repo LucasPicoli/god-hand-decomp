@@ -57,20 +57,27 @@ typedef struct MenuSlot {
     MenuInfo info;              /* 0x10 */
 } MenuSlot;                     /* 0x48 */
 
-typedef struct SlotInfoA {
-    char unk00[0x14];
-    int info;                   /* 0x14 */
-    char unk18[0x20 - 0x18];
-    int handle;                 /* 0x20 */
-    int buf;                    /* 0x24 freed once the handle stops */
-} SlotInfoA;
+/* The stream position the sound test prints. */
+typedef struct MenuSndInfo {
+    int total;                  /* 0x00 TOTAL TIME, in samples */
+    int rate;                   /* 0x04 sample rate ("SMPL LATE") */
+    int track;                  /* 0x08 TRACK NUM */
+    int phrase;                 /* 0x0C PHRASE NUM */
+    int song;                   /* 0x10 SONG NUM */
+    int time;                   /* 0x14 TIME, in samples */
+    unsigned char mute[5];      /* 0x18 MUTE per slot */
+    char unk1D[0x20 - 0x1D];
+    void *ply;                  /* 0x20 player handle, as in SndTrkSet */
+    void *buf;                  /* 0x24 freed once the player stops (0x381CE0) */
+} MenuSndInfo;                  /* 0x28 */
 
 /* The data page of a menu. */
 typedef struct MenuPage {
     unsigned char unk00;
     unsigned char result;       /* 0x01 a prompt is up; any d-pad key clears it */
     unsigned char unk02;
-    unsigned char flags;        /* 0x03 bit 0: show aix, not info */
+    unsigned char flags;        /* 0x03 bit 0: show aix, not info; bit 1: the picked file
+                                 * is an AIX (0x37FD28) */
     unsigned char slot;         /* 0x04 */
     char unk05[3];
     short level[5];             /* 0x08 */
@@ -79,9 +86,11 @@ typedef struct MenuPage {
     short panR[5];              /* 0x26 */
     int status;                 /* 0x30 the stream's state; cleared when the page is left */
     MenuInfo info;              /* 0x34 */
-    char unk6C[0xA4 - 0x6C];
-    SlotInfoA aix;              /* 0xA4 */
-    char unkCC[0xFC - 0xCC];
+    MenuInfo info2;             /* 0x6C the picked file's, when flags bit 1 is clear (0x37FD28) */
+    MenuSndInfo aix;            /* 0xA4 */
+    MenuSndInfo aix2;           /* 0xCC the picked file's, when flags bit 1 is set */
+    int req;                    /* 0xF4 the open file (func_00323918) */
+    void *buf;                  /* 0xF8 its first sector */
     struct FileList *list;      /* 0xFC 0 when there is no data */
 } MenuPage;                     /* 0x100 */
 
@@ -119,20 +128,6 @@ typedef struct MenuSnd {
     int status;                 /* 0x2C the stream's state */
 } MenuSnd;                      /* 0x30 */
 
-/* The stream position the sound test prints. */
-typedef struct MenuSndInfo {
-    int total;                  /* 0x00 TOTAL TIME, in samples */
-    int rate;                   /* 0x04 sample rate ("SMPL LATE") */
-    int track;                  /* 0x08 TRACK NUM */
-    int phrase;                 /* 0x0C PHRASE NUM */
-    int song;                   /* 0x10 SONG NUM */
-    int time;                   /* 0x14 TIME, in samples */
-    unsigned char mute[5];      /* 0x18 MUTE per slot */
-    char unk1D[0x20 - 0x1D];
-    void *ply;                  /* 0x20 player handle, as in SndTrkSet */
-    char unk24[0x28 - 0x24];
-} MenuSndInfo;                  /* 0x28 */
-
 typedef struct MenuCtl {
     unsigned char next;         /* 0x00 page to go to; 0 closes the page */
     unsigned char sel;          /* 0x01 picked entry */
@@ -167,34 +162,21 @@ typedef struct FileList {
     int count;                  /* 0x08 */
 } FileList;
 
-typedef struct FileSelWork {
-    unsigned char unk00;
-    unsigned char err;          /* 0x01 */
-    unsigned char unk02[2];
-    unsigned char busy;         /* 0x04 */
-    char unk05[0xF4 - 0x05];
-    int req;                    /* 0xF4 */
-    void *buf;                  /* 0xF8 */
-    FileList *list;             /* 0xFC */
-} FileSelWork;
-
-typedef struct FileSel {
-    unsigned char unk00[2];
-    unsigned char state;        /* 0x02 */
-    unsigned char unk03[3];
-    unsigned char cursor;       /* 0x06 */
-    char unk07[0x370 - 0x07];
-    FileSelWork work;           /* 0x370 */
-} FileSel;
-
 /* Make info's player. page is the slot, list or page that info is part of;
  * func_00380EB0 clears its pause flag. */
 extern int func_00380AE8(MenuCtl *ctl, MenuInfo *info, void *page);
 /* Destroy info's player and free its buffer once it reports state 5. */
 extern void func_00380D68(void *unused, MenuInfo *info);
 extern void func_00380EB0(MenuCtl *ctl, MenuInfo *info, MenuList *list);
-extern int func_0037FD28(FileSel *sel, FileSelWork *work);
-extern void func_0037FC28(FileSel *self);
+extern int func_0037FD28(MenuCtl *self, MenuPage *page);
+extern void func_0037FC28(MenuCtl *self);
+extern int func_0037FE78(MenuCtl *self, MenuPage *page);
+/* Destroy info's player and free its buffer once it reports state 5 (00381ce0.c). */
+extern void func_00381CE0(MenuCtl *unused, MenuSndInfo *info);
+/* Step the current slot's left or right pan by the pad (003812b0.c). */
+extern void func_003812B0(MenuCtl *self, MenuPad *pad, unsigned char right);
+/* Open and start the picked AIX. Returns 1 with result set when that fails (00381bc8.c). */
+extern int func_00381BC8(MenuCtl *self, MenuSnd *snd);
 extern void func_0037FF98(MenuCtl *ctl);
 extern int func_00323918(int a0, int idx);
 

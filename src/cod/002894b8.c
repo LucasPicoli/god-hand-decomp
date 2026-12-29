@@ -4,9 +4,9 @@
 #include "godhand/cEma2.h"
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
+#include "godhand/gameWork.h"
 
 extern cGameObj *Getplayer(void);
-extern int D_00747A2C;
 
 
 
@@ -36,7 +36,7 @@ int cEma2_startHitCooldown(cEma2 *self)
 
     if (0.0f < player->hitFlash)
         return 0;
-    flags = D_00747A2C;
+    flags = D_00747A2C.unk00;
     bit = flags >> 3;
     set = bit & 1;
     if (set != 0)

@@ -2,15 +2,15 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cGameObjFn.h"
 
 extern void Obj0000_Set_Field_424_1595E8(void *a, int b);
-extern void *SearchData(void *a, void *b, int c);
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 extern char D_005864F0[];
 extern char *Getplayer();
 extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
-extern void func_00129718(void *a, void *b, int c);
 
 __attribute__((section(".text.func_00282EC0")))
 int func_00282EC0(char *a0) {
@@ -20,7 +20,7 @@ int func_00282EC0(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00448778, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00448780, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }

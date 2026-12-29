@@ -1,15 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
+#include "godhand/sftim.h"
 
 extern void ADXSTM_StopNw(void *a0);
 extern void func_0033F590(void);
 extern void func_00335950(void);
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern int GetField0OrZero_346828(int a0);
 extern int MWSFSVM_Error(char *a0, int a1);
-extern void SFLIB_SetErr(int a0, unsigned int a1);
-extern void Thunk_func_0033B658(void *a0);
-extern void Thunk_func_0033B670(void *a0);
 
 __attribute__((section(".text.adxf_LoadPtFmgLongNwEx")))
 int adxf_LoadPtFmgLongNwEx(int a0, int a1, int a2, int a3, int t0, int t1) {
@@ -44,7 +42,7 @@ int mwPlyReleaseSeamless(int a0) {
 __attribute__((section(".text.SFMPS_Destroy")))
 void SFMPS_Destroy(int a0) {
     if (Tramp_MPS_Destroy_34FEE0(**(int**)((char*)a0+0x1F7C))) {
-        SFLIB_SetErr(a0, 0xFF000D0A);
+        SFLIB_SetErr((SftimHn *)a0, 0xFF000D0A);
     }
 }
 

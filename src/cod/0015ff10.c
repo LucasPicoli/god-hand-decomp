@@ -1,26 +1,25 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cIDObj.h"
+#include "godhand/cModel.h"
+#include "godhand/cSubScr.h"
 
 extern int D_00747A84;
-extern void *Obj0000_Call_func_0015FD18_Field_48_161288(void);
 
 __attribute__((section(".text.func_0015FF10")))
 void func_0015FF10(void *obj) {
     char *s0 = (char *)obj;
     char *h;
     char *g;
-    void *o;
+    cIDObj *o;
     int v;
     int old;
     int i;
     int fill;
 
     if ((D_00747A84 & 0x8000000) != 0) {
-        o = Obj0000_Call_func_0015FD18_Field_48_161288();
+        o = Obj0000_Call_func_0015FD18_Field_48_161288(obj);
         if (o != 0) {
-            char *vt = *(char **)((char *)o + 0x70);
-            short off = *(short *)(vt + 0x18);
-            void (*fn)(void *) = *(void (**)(void *))(vt + 0x1C);
-            fn((char *)o + off);
+            CVCALL_FN(o, 3, void (*)(void *))(CVCALL_THIS(o, 3));
         }
         v = *(int *)(s0 + 0xEE0);
         *(int *)(s0 + 0x48) = -1;

@@ -1,8 +1,9 @@
 /* sn-2.95.3-136: func_00375500, flush the two transfer buffers and run the sync, measuring the time
- * in hblanks (T0 counter) and microseconds and keeping the peaks. */
+ * in hblanks (timer 1) and microseconds and keeping the peaks. */
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/eeRegs.h"
 
 extern unsigned long GetTimerSystemTime(void);
 extern void TimerBusClock2USec(unsigned long clock, unsigned int *sec, unsigned int *usec);
@@ -13,7 +14,6 @@ __attribute__((section(".text.func_00375500")))
 void func_00375500(void)
 {
     SndTiming *p = &D_0076A790;
-    volatile unsigned int *t0 = (volatile unsigned int *)0x10000800;
     unsigned int sec, usec;
     int start, end;
     unsigned int h0, h1;
@@ -21,13 +21,13 @@ void func_00375500(void)
 
     p->unk84 = 0;
     start = GetTimerSystemTime();
-    h0 = *t0;
+    h0 = T1_COUNT;
     buf = (char *)D_0076A9C0;
     SyncDCache(buf, buf + 0x7FF);
     buf = D_0076B1C0;
     SyncDCache(buf, buf + 0x7FF);
     func_003758E8(2);
-    h1 = *t0;
+    h1 = T1_COUNT;
     end = GetTimerSystemTime();
     if (h1 < h0)
         p->hblanks = 0;

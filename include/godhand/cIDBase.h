@@ -202,6 +202,11 @@ void cIDBase_move(cIDBaseObj *self);
 /* Draw every visible entry, layer 4 first and layer -4 last. */
 void cIDBase_trans(cIDBaseObj *self);
 
+/* cIDBase_trans's draw routines for a number, a text and a texture entry. */
+void cIDBase_transSprite(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent);
+void cIDBase_transText(cIDBaseObj *self, cIDBaseEnt *ent);
+void cIDBase_transTex(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent);
+
 /* The active entry whose id is `id`. With no entry table, or no such entry,
  * the spare entry at D_005CB300. */
 cIDBaseEnt *cIDBase_getIDWork(cIDBaseObj *self, int id);

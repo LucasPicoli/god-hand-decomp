@@ -7,6 +7,7 @@
 #include "godhand/gp.h"
 #include "godhand/sync.h"
 #include "godhand/timerCounter.h"
+#include "godhand/eeRegs.h"
 
 /* The 64-bit system time; counts a pending timer 2 overflow first. */
 static __inline__ u_long GetSystemTime(void)
@@ -16,9 +17,9 @@ static __inline__ u_long GetSystemTime(void)
 
     count = T2_COUNT;
     mode = T2_MODE;
-    if (mode & T2_MODE_OVFF) {
+    if (mode & T_MODE_OVFF) {
         D_003FBE90.overflow++;
-        SetT2_B0001010_3B6A10(mode & ~T2_MODE_EQUF);
+        SetT2_B0001010_3B6A10(mode & ~T_MODE_EQUF);
         count = T2_COUNT;
     }
     return ((D_003FBE90.overflow << 16) | count) << ((mode & 3) << 2);
@@ -34,7 +35,7 @@ int cbTimerHandler(int cause, void *arg, void *pc)
     u_long due;
     u_long next;
 
-    if (T2_MODE & T2_MODE_EQUF) {
+    if (T2_MODE & T_MODE_EQUF) {
         for (a = D_003FBE90.head; a != 0; a = D_003FBE90.current) {
             due = alarmDue(a);
             now = GetSystemTime();

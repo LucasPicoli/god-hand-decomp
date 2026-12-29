@@ -6,11 +6,11 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
+#include "godhand/newlibString.h"
 
 extern void func_002B2580(char *self);
 extern void cSndSeTrack_switchSoundData(char *self);
 extern int D_00747A34;
-extern void func_003A52F0(void *dst, int val, int len);
 
 /* Slot1 end-of-game stage: on the first call run the end hook, then flag the game as over. */
 #define SLOT_STEP(s)     (*(int *)((s) + 0x08))

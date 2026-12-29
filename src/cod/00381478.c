@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 */
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/fileBuf.h"
 
-extern void func_002E0DE8(int x, int y, int color, const char *fmt, ...);
-extern int func_003A6C58(char *buf, const char *fmt, ...);
 extern int func_0032B0B0(int handle);
 extern void func_00380720(void *self, int a, int b, int *hh, int *mm, int *ss, int *cc);
 

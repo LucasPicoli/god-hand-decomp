@@ -1,22 +1,20 @@
-#include "godhand/mwsfViews.h"
-
-extern int SFMPVP_IsSceMpegUsed(SfdWkT *w);
+/* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFMPVP_IsPscEnough")))
-int SFMPVP_IsPscEnough(SfdWkT *w)
+int SFMPVP_IsPscEnough(SftimHn *hn)
 {
-    SfdStView *st;
+    SfdVibufCtl *ctl;
 
-    if (SFMPVP_IsSceMpegUsed(w) == 0) {
+    if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return 1;
     }
-    st = &w->tbl->st;
-    if (st->f20 == 1) {
+    ctl = &hn->mpv.work->vid.ctl;
+    if (ctl->flushArg == 1) {
         return 1;
     }
-    if (st->fC < 3) {
+    if (ctl->pscNum < 3) {
         return 0;
     }
     return 1;
 }
-

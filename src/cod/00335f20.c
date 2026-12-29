@@ -1,14 +1,8 @@
 #include "godhand/globals.h"
 #include "godhand/lsc.h"
 #include "godhand/devPath.h"
+#include "godhand/ADXStm.h"
 
-extern int ADXSTM_StopNw(void *h);
-extern int ADXSTM_ReleaseFileNw(void *h);
-extern int ADXSTM_BindFileNw(void *h, char *fname, void *dir, int ofst, int fsct);
-extern void ADXSTM_SetEos(void *h, int a);
-extern int func_00328C80(void *h, int a, int b);
-extern int func_003280D8(void *h, int a);
-extern int func_003281C8(void *h);
 
 __attribute__((section(".text.lsc_StatWait")))
 void lsc_StatWait(LSC_OBJ *lsc)

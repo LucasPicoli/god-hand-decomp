@@ -6,14 +6,10 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
-
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern int cEm00_startHitUnitAim(cEm00 *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern int func_0026F1D8(void *a0);
-extern void func_00274FE8(void *a0);
-extern int irand(void);
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/rand.h"
 
 /* Flinch phase machine: now and then release the unk6EC handle, face the attacker,
  * play the enemy's flinch motion for the side it was hit on, then on the

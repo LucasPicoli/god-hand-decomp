@@ -171,9 +171,9 @@ int Obj35C0_IsIndexedSet_1F3C_C380(char *a0, int a1)
 
 /* 0x0035C4C0 — *(int*)a0 = a1 */
 __attribute__((section(".text.Obj35C0_SetField_0_C4C0")))
-void Obj35C0_SetField_0_C4C0(char *a0, int a1)
+void Obj35C0_SetField_0_C4C0(SftrnHn *tst, int used)
 {
-    *(int *)a0 = a1;
+    tst->used = used;
 }
 
 /* 0x0035C538 — *(int*)(a0+4) = a1 */
@@ -198,34 +198,34 @@ void Obj35C0_SetField_C_C540(char *a0, int a1)
 
 /* 0x0035C4C8 — copy a1[0..1] → a0[0x138..0x140] */
 __attribute__((section(".text.Obj35C0_CopyPair_138_C4C8")))
-void Obj35C0_CopyPair_138_C4C8(char *a0, long long *a1)
+void Obj35C0_CopyPair_138_C4C8(SftrnHn *tst, long *p)
 {
-    *(long long *)(a0 + 0x138) = a1[0];
-    *(long long *)(a0 + 0x140) = a1[1];
+    tst->id138 = p[0];
+    tst->usecA = p[1];
 }
 
 /* 0x0035C4E0 — copy a1[0..1] → a0[0x148..0x150] */
 __attribute__((section(".text.Obj35C0_CopyPair_148_C4E0")))
-void Obj35C0_CopyPair_148_C4E0(char *a0, long long *a1)
+void Obj35C0_CopyPair_148_C4E0(SftrnHn *tst, long *p)
 {
-    *(long long *)(a0 + 0x148) = a1[0];
-    *(long long *)(a0 + 0x150) = a1[1];
+    tst->usec148 = p[0];
+    tst->usecB = p[1];
 }
 
 /* 0x0035C4F8 — copy a1[0..1] → a0[0x158..0x160] */
 __attribute__((section(".text.Obj35C0_CopyPair_158_C4F8")))
-void Obj35C0_CopyPair_158_C4F8(char *a0, long long *a1)
+void Obj35C0_CopyPair_158_C4F8(SftrnHn *tst, long *p)
 {
-    *(long long *)(a0 + 0x158) = a1[0];
-    *(long long *)(a0 + 0x160) = a1[1];
+    tst->unk158 = p[0];
+    tst->usecC = p[1];
 }
 
 /* 0x0035C510 — copy a1[0..1] → a0[0x168..0x170] */
 __attribute__((section(".text.Obj35C0_CopyPair_168_C510")))
-void Obj35C0_CopyPair_168_C510(char *a0, long long *a1)
+void Obj35C0_CopyPair_168_C510(SftrnHn *tst, long *p)
 {
-    *(long long *)(a0 + 0x168) = a1[0];
-    *(long long *)(a0 + 0x170) = a1[1];
+    tst->unk168 = p[0];
+    tst->usec170 = p[1];
 }
 
 /* ════════════════════════════════════════════════════════════════════════════ */
@@ -235,9 +235,9 @@ void Obj35C0_CopyPair_168_C510(char *a0, long long *a1)
 
 /* 0x0035C528 — store a1 at a0+0x10 only if a1 > 0 */
 __attribute__((section(".text.Obj35C0_SetField10_IfPositive_C528")))
-void Obj35C0_SetField10_IfPositive_C528(char *a0, int a1)
+void Obj35C0_SetField10_IfPositive_C528(SftrnHn *tst, int n)
 {
-    if (a1 > 0) *(int *)(a0 + 0x10) = a1;
+    if (n > 0) tst->cnt10 = n;
 }
 /* Clear the transport handle and load its default timing. */
 __attribute__((section(".text.SFTST_Create")))

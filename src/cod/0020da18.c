@@ -3,17 +3,16 @@
 /* sn-2.95.3-136 */
 #include "godhand/cEm00.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
 extern struct cGameObj *Getplayer(void);
 
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
-extern unsigned int irand(void);
 extern unsigned char D_005CB010;        /* nonzero: counters off */
-extern char D_00747A2C[];               /* the game state block (cSaveLoadGlobals) */
 
-/* Words of the game state block this check reads; cSaveLoad.h does not name them yet. */
-#define GAMESTATE_MODE(g) (*(int *)((g) + 0x10)) /* bit 0x8000 or 0x4000: a special battle */
-#define GAMESTATE_ROOM(g)   (*(unsigned short *)((g) + 0x24))
+/* Bit 0x8000 or 0x4000 of flags59C: a special battle. */
+#define GAMESTATE_MODE(g)   (GAMESYS_WORK(g)->flags59C)
 
 #define EMMOVE_NO_COUNTER   0x100
 #define ROOM_SPECIAL        0x45
@@ -40,15 +39,15 @@ int cEm00_rollCounterOnHit(cEm00 *self)
     if (0.0f < self->unk1740) goto end;
     if (Obj0000_Get_Field_5FC_NE_Zero_12C748((char *)player) != 0) goto end;
     {
-        char *g = D_00747A2C;
+        GameSys *g = &D_00747A2C;
         int kind;
 
         if ((GAMESTATE_MODE(g) & 0x8000) != 0) {
-            if (GAMESTATE_ROOM(g) == ROOM_SPECIAL) {
+            if (g->room == ROOM_SPECIAL) {
                 if (self->emNo == EM_NO_EXCLUDED) goto end;
             }
         } else if ((GAMESTATE_MODE(g) & 0x4000) != 0) {
-            if (GAMESTATE_ROOM(g) == ROOM_SPECIAL) {
+            if (g->room == ROOM_SPECIAL) {
                 if (self->emNo == EM_NO_EXCLUDED) goto end;
             }
         }

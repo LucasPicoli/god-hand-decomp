@@ -4,14 +4,12 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00126770(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern float *cGameObj_findBurningPos(void *a0);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 __attribute__((section(".text.func_0010FF80")))
 void func_0010FF80(void *a0)
@@ -109,9 +107,9 @@ void func_0010FF80(void *a0)
             s0->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
         if (!(s0->seqFlags & 4)) {
-            cObjBase_addNullSpeed(s0, one);
+            cObjBase_addNullSpeed((cObjBase *)s0, one);
         }
         break;
     }

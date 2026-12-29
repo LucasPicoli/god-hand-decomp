@@ -6,15 +6,14 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_002DB770(void);
-extern char D_007474A0[];
 
 /* Phase machine on the step byte, 9 case labels. Calls Getplayer, cCollisionSolidManage_SetActive,
  * func_002A8578, cCoreSave_getGameLevel, VU0_VADD_XYZ_IP, moveMotion and 4 more. */
@@ -71,18 +70,18 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
                 self->step = 0;
                 self->stepArg = 0;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (*(short *)((char *)self + 0x56A) > 0) {
                 (*(short *)((char *)self + 0x56A))--;
             } else {
-                char *g;
+                GameWork *g;
 
                 func_002DB770();
-                g = D_007474A0;
-                if (*(int *)(g + 8) & 0xF0)
+                g = &D_007474A0;
+                if (g->padBtn & 0xF0)
                     self->unk568--;
-                if (*(int *)(g + 8) & 0xF00000)
+                if (g->padBtn & 0xF00000)
                     self->unk568 -= 4;
             }
             if (self->seqFlags & 0x10) {
@@ -114,8 +113,8 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
     }
 }

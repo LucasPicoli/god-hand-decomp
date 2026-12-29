@@ -4,14 +4,12 @@
 #include "godhand/criAix.h"
 #include "godhand/criFs.h"
 #include "godhand/criSj.h"
+#include "godhand/criCbTbl.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void *);
-extern void func_00328488(ADXStm *, int);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void *);
-extern void adxt_Pause(void *, void *);
 extern void NoOp_33E6B0(void);
-extern void Forward33B790_340AE8(void *);
 
 __attribute__((section(".text.func_002B5E50")))
 int func_002B5E50(void *a0) {
@@ -46,9 +44,9 @@ void ADXSTM_SetEos(ADXStm *stm, int sct) {
 }
 
 __attribute__((section(".text.func_0032B300")))
-void func_0032B300(void *a0, void *a1) {
-    NoOp_33E6A8(a0);
-    adxt_Pause(a0, a1);
+void func_0032B300(AdxPly *adxt, int sw) {
+    NoOp_33E6A8(adxt);
+    adxt_Pause(adxt, sw);
     NoOp_33E6B0();
 }
 

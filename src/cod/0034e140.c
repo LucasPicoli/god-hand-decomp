@@ -10,15 +10,14 @@ extern int Obj34D8_SetGlobalEE0B8_IfField48(void *);
 extern void SFPLY_Stop(void *);
 
 __attribute__((section(".text.SFMPV_RestoreCond")))
-void SFMPV_RestoreCond(char *obj, int *arr, int count) {
-    int *base;
-    int s2;
+void SFMPV_RestoreCond(SftimHn *hn, int *cond, int count) {
+    SfdWork *w = hn->mpv.work;
+    struct MpvHandle *mpv = w->dec;
     int i;
-    base = *(int **)((char *)obj + 0x1FC0);
-    s2 = *base;
-    if (s2 == 0) return;
+
+    if (mpv == 0) return;
     for (i = 0; i < count; i++) {
-        MPV_SetCond(s2, i, arr[i]);
+        MPV_SetCond(mpv, i, cond[i]);
     }
 }
 
@@ -94,10 +93,10 @@ int SFPTS_ReadPtsQue(SftimHn *hn, int ch, unsigned int pos, SfptsItem *out)
 }
 
 __attribute__((section(".text.SFD_Stop")))
-int SFD_Stop(void *thisp) {
-    if (Obj34D8_SetGlobalEE0B8_IfField48(thisp)) {
+int SFD_Stop(SftimHn *hn) {
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF000133);
     }
-    SFPLY_Stop(thisp);
-    *(int *)((char *)thisp + 0x44) = 1;
+    SFPLY_Stop(hn);
+    hn->dirty = 1;
 }

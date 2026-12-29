@@ -2,14 +2,14 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cEmLinked.h"
+#include "godhand/sceVu0.h"
+#include "godhand/effectPos.h"
+#include "godhand/rand.h"
 
 extern unsigned char D_005864F0[];
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void KillEffect(void *a0, int a1, int a2);
 extern float Adjust_theta(float f12);
 extern int D_005864E0[];
-extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
-extern unsigned int irand(void);
 extern void cEmManage_EntryEm(void *, void *, int, void *);
 extern char D_005850C0[];
 
@@ -239,7 +239,7 @@ void func_00283968(char *p)
     *(char **)(p + 0x2158) = D_003C0030;
     *(char **)(p + 0x215C) = D_003C0088;
     *(char **)(p + 0x2160) = D_003C00E0;
-    *(char **)(p + 0x2164) = D_00585660;
+    *(ClothSphere **)(p + 0x2164) = D_00585660;
     *(int *)(p + 0x2168) = 0;
     *(int *)(p + 0x2188) = 0;
     *(float *)(p + 0x216C) = 0.015f;

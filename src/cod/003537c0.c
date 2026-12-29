@@ -13,7 +13,7 @@ int sfmpv_SkipFrm(SftimHn *hn, SjObj *sj)
     int dt;
     int ret;
 
-    w = hn->work;
+    w = hn->mpv.work;
     mpv = w->dec;
     sfmpv_SetSkipTtu(hn);
     start = SJRBF_GetFlowCnt(sj, 0, 1);

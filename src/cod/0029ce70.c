@@ -8,7 +8,6 @@ extern void cFILTER_gif_tag_start(int a0, int a1, long a2);
 extern void cFILTER_gif_tag_end(int a0);
 extern void func_00299BA0(char *a0, int a1, int *pal, int mode);
 extern void func_002A2ED0(char *a0, int *a1, int a2, unsigned int a3);
-extern int D_003C11B8;
 extern int D_005A0780[];
 
 /* Which half of the double buffer the next strip reads; toggled after each pass. */

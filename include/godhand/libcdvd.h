@@ -10,6 +10,16 @@ typedef struct sceCdRMode {
     unsigned char pad;          /* 0x3 */
 } sceCdRMode;
 
+/* A file on the disc, as sceCdSearchFile finds it. */
+typedef struct sceCdlFILE {
+    unsigned int lsn;           /* 0x00 first sector */
+    unsigned int size;          /* 0x04 bytes */
+    char name[16];              /* 0x08 */
+    unsigned char date[8];      /* 0x18 */
+    unsigned int flag;          /* 0x20 */
+} sceCdlFILE;
+typedef char sceCdlFILE_size_check[sizeof(sceCdlFILE) == 0x24 ? 1 : -1];
+
 /* What the EE sends for a read. */
 typedef struct CdReadCmd {
     unsigned int lbn;           /* 0x00 */
@@ -39,6 +49,10 @@ extern CdReadData D_003F9740;   /* _sceCd_rd_intr_data */
 
 /* Start reading sectors sectors from lbn into buf; returns 0 when it can't. */
 int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mode);
+/* Look name up on the disc (on the given layer of a dual-layer one) and fill fp; 0 when it can't.
+ */
+int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer);
+int func_00398B90(sceCdlFILE *fp, const char *name);    /* sceCdSearchFile: layer 0 */
 /* The end function sceCdRead gives its RPC: data is the CdReadData the IOP filled. */
 void _sceCd_cd_read_intr(void *data);
 /* arg points at the RPC function number, which is recorded. For 0xB it only clears the busy words;

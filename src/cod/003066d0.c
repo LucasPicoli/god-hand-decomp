@@ -16,7 +16,8 @@ int func_003066D0(unsigned int num, espSpawn *recs, cObj *owner, cObj *follow, c
                   int kind, int handle, unsigned short id)
 {
     cObj *obj;
-    espPooled *h;
+    espEmitter *h;
+    espSpawnVt *vt;
 
     for (; num-- != 0; recs++) {
         /* Without param, the records of group 0. As an if / else that skips with continue, or as
@@ -26,8 +27,7 @@ int func_003066D0(unsigned int num, espSpawn *recs, cObj *owner, cObj *follow, c
             (param != 0 && param->unk74 == espSpawn_getGroup(recs))) {
             obj = owner;
             if (param != 0 && (param->flags & EFFECT_PARAM_EVENT_OWNER)) {
-                /* getEventObjPtr returns the object's address as an int */
-                obj = (cObj *)getEventObjPtr(recs->eventId);
+                obj = getEventObjPtr(recs->eventId);
             }
             if (obj == 0 && recs->lock != ESP_SPAWN_NO_OWNER &&
                 recs->lock != ESP_SPAWN_LOCK_OWNER) {
@@ -37,12 +37,10 @@ int func_003066D0(unsigned int num, espSpawn *recs, cObj *owner, cObj *follow, c
             if (h == 0) {
                 return 0;
             }
-            /* char *: the vtable's this-adjustment is in bytes, and func_003005D8 takes
-             * char * (002909b8.c) */
+            /* char *: the vtable's this-adjustment is in bytes */
             if (func_00303A30(h, recs, obj, follow, param, kind, handle, id) == 0 ||
-                h->vt->start((char *)h + h->vt->startDelta) == 0) {
-                /* (char *): func_003005D8 takes the emitter as bytes */
-                func_003005D8((char *)h);
+                (vt = h->base.vt)->start((char *)h + vt->startDelta) == 0) {
+                func_003005D8(h);
                 return 0;
             }
         }

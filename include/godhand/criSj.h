@@ -105,5 +105,10 @@ extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
 /* An error callback: passes msg to func_0033F130. */
 extern void Forward33F130_3248D8(int a0, const char *msg);
+/* The default error callbacks of SJMEM, SJRBF and SJUNI: each reports its library's text and reads
+ * neither argument. */
+extern void Forward340AE8_338A28(void *obj, int code);
+extern void Forward340AE8_339438(void *obj, int code);
+extern void Forward340AE8_33A028(void *obj, int code);
 
 #endif /* GODHAND_CRISJ_H */

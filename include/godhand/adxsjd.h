@@ -48,6 +48,10 @@ extern int GetVia4_Obj33C8_GetField_34_7878_327878(void *sj);
 extern void *func_00327968(void *a0);
 extern void StoreArgAndUpdateChildB(void *obj, int nsmpl);
 extern int Obj3260_GetByte_1_D778(AdxSjd *sjd);         /* unk01, an ADXSJD_STAT_* */
+extern void ADXSJD_Start(AdxSjd *sjd);
+extern void ADXSJD_Stop(AdxSjd *sjd);
+extern void ADXSJD_ExecHndl(AdxSjd *sjd);
+extern int Obj3270_GetField_2C(void *a0);
 /* Tells the decoder that no more data will come. */
 extern void ADXSJD_TermSupply(AdxSjd *sjd);
 /* Returns PS2RNA_GetNumRoom(rna) (003260.c). */

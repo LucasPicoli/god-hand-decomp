@@ -8,32 +8,19 @@
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 #include "godhand/cEmManage.h"
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
-extern void *SearchData(void *pack, void *name, int id);
 extern void cFont_setTextureAddr(cFont *self, int slot, void *tex0, void *tex1);
 extern int cEm00_ckDown(cGameObj *em);
 extern void func_002B4428(void *win, int a1, int a2);
 
-/* The part of the game state block D_007474A0 that names the resource pack. */
-typedef struct GameStatePack {
-    char unk000[0x56C];
-    int resId;                          /* 0x56C */
-    char unk570[0x5AC - 0x570];
-    void *pack;                         /* 0x5AC resource pack the font textures come from */
-} GameStatePack;
-
-extern GameStatePack D_007474A0;
-
-
-
-
-
-/* Looks up the two textures of the current resource in the pack and installs them in slot 2. */
+/* Looks up the two textures of the current language in the pack and installs them in slot 2. */
 __attribute__((section(".text.cFont_setMessageTextures")))
 void cFont_setMessageTextures(cFont *self) {
-    void *tex0 = SearchData(D_007474A0.pack, D_0044ACE0, D_007474A0.resId);
-    void *tex1 = SearchData(D_007474A0.pack, D_0044ACE8, D_007474A0.resId);
+    void *tex0 = SearchData(D_007474A0.pack, D_0044ACE0, D_007474A0.language);
+    void *tex1 = SearchData(D_007474A0.pack, D_0044ACE8, D_007474A0.language);
     cFont_setTextureAddr(self, 2, tex0, tex1);
 }
 

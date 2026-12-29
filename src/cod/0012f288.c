@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 */
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 /* Set the query box and find the range of cells it covers; 0 if none. */
 __attribute__((section(".text.func_0012F288")))
-int func_0012F288(cGrid *self, cVec *boxMin, cVec *boxMax)
+int func_0012F288(cCollisionScroll *self, cVec *boxMin, cVec *boxMax)
 {
     cVec_copy3(&self->boxMin, boxMin);
     cVec_copy3(&self->boxMax, boxMax);

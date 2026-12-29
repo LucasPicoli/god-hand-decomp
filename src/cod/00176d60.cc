@@ -17,14 +17,6 @@ extern void cModel_calcParts(cModel *self);
  * 301 words against retail's 287. */
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOl13's setup: a give box on the body (group 2), a take box on each
  * support (groups 0 and 1) with 1 hit point each, layers 0..2 shown and
  * 0x40..0x42 hidden, the parts rebuilt, and groups 3..5 detached from their
@@ -45,7 +37,7 @@ int func_00176D60(cOmBreakPart *self)
 
         self->bodyHit = (cDamageUnit *)cDamageManage_CreateDamageGive(&D_00574380, 2, (struct cGameObj *)self);
         if (self->bodyHit != 0) {
-            cOmBase *child = childAtRange(&self->base, D_004213A0[2].first, 0);
+            cOmBase *child = cOmBase_childAtRange(&self->base, D_004213A0[2].first, 0);
             cVec rot;
 
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -70,7 +62,7 @@ int func_00176D60(cOmBreakPart *self)
             self->partHit[1] = (cDamageUnit *)cDamageManage_CreateDamageTake(&D_00574380, (struct cGameObj *)self, 2);
 
             if (self->partHit[0] != 0) {
-                cOmBase *child = childAtRange(&self->base, D_004213A0[0].first, 0);
+                cOmBase *child = cOmBase_childAtRange(&self->base, D_004213A0[0].first, 0);
                 cVec rot;
 
                 cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -80,7 +72,7 @@ int func_00176D60(cOmBreakPart *self)
                 self->partHit[0]->flags |= 1;
             }
             if (self->partHit[1] != 0) {
-                cOmBase *child = childAtRange(&self->base, D_004213A0[1].first, 0);
+                cOmBase *child = cOmBase_childAtRange(&self->base, D_004213A0[1].first, 0);
                 cVec rot;
 
                 cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -104,8 +96,8 @@ int func_00176D60(cOmBreakPart *self)
 
     for (g = 3; g < 6; g++) {
         for (i = D_004213A0[g].first; i < D_004213A0[g].first + D_004213A0[g].num && i < getPartNum(&self->base); i++) {
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
         }
     }
 

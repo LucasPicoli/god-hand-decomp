@@ -14,34 +14,22 @@
  */
 
 /* LANE X1 repair, wave 18.
- * CAUSE 1: the merged TU holds three fdlibm wrappers that each define
- *          `struct exception`, which is a REDEFINITION and gives cc1 exit 33.
- * REPAIR 1: the tag carries a per-function suffix. No byte changes.
- * CAUSE 2: the literal -FLT_MAX-as-double emits a TU-local .rodata copy;
+ * CAUSE: the literal -FLT_MAX-as-double emits a TU-local .rodata copy;
  *          retail reads it from D_0045EA90 inside the split rodata blob.
- * REPAIR 2: LANDING KEY extern_double: ["D_0045EA90"]. The C is unchanged. */
+ * REPAIR: LANDING KEY extern_double: ["D_0045EA90"]. The C is unchanged. */
 #include "godhand/globals.h"
+#include "godhand/newlibMath.h"
 /* newlib fdlibm wf_log.c -- logf */
-
-struct exc_3A1DF0 {
-	int type;
-	char *name;
-	double arg1;
-	double arg2;
-	double retval;
-	int err;
-};
 
 extern float __ieee754_logf(float x);
 extern int isnanf(float x);			/* isnanf */
-extern int matherr(void *e);		/* matherr */
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);	/* __errno */
 extern const double D_0045EA00;				/* HUGE_VAL */
 
 __attribute__((section(".text.logf")))
 float logf(float x)
 {
-	struct exc_3A1DF0 exc;
+	struct exception exc;
 	float z;
 
 	z = __ieee754_logf(x);

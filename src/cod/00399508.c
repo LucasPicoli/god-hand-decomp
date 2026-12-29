@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/eetypes.h"
 #include "godhand/libcdvd.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111: sceCdDiskReady. Binds the scmd RPC client when it is not bound (retrying with a delay loop),
  * then sends the mode word and returns the reply, or 6 / -1 on failure. */
@@ -10,7 +11,6 @@
 
 extern volatile int D_003F8670;  /* _sceCd_dr_semid */
 
-extern void func_003B1F28();                    /* scePrintf */
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
 extern int  SignalSema(int sema);

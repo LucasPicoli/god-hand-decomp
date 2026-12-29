@@ -1,8 +1,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
+#include "godhand/rand.h"
 /* sn-2.95.3-136 matched TU. */
-
-extern int irand(void);
 
 __attribute__((section(".text.func_0026F120")))
 int func_0026F120(cEm00 *self) {

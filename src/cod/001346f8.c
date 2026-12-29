@@ -3,8 +3,8 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDBase.h"
 
-extern void cIDBase_trans(void *p);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C38;
 extern void *D_00754C58;
@@ -15,8 +15,8 @@ extern unsigned char D_00424B68[];
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
-                             int t0, int t1, void *cfg, int t3, int extra);
+#include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -36,17 +36,17 @@ static __inline__ void CopyVec3(float *d, float *s)
 __attribute__((section(".text.BlackJackId__Trans")))
 void BlackJackId__Trans(char *self)
 {
-    char cfg[0x50];
+    cScrTexCfg cfg;
     float v[4][4];
     float ta[4];
     float tb[4];
     float tmp[4];
     void *tex;
-    void *r;
+    GpPolyFT4Pkt *r;
     char *z;
     int i;
 
-    *(int *)(cfg + 0x0) = 1;
+    cfg.mode = SCR_TEX_RECT;
     z = (char *)v;
     i = 3;
     do {
@@ -68,26 +68,25 @@ void BlackJackId__Trans(char *self)
     SetVec4(v[2], ta[0], tb[1], 0.0f);
     SetVec4(v[3], tb[0], tb[1], 0.0f);
 
-    *(int *)(cfg + 0x4) = 0;
-    *(int *)(cfg + 0x8) = 0;
-    *(float *)(cfg + 0xC) = 1.0f;
-    *(float *)(cfg + 0x10) = 0.875f;
+    cfg.u0 = 0.0f;
+    cfg.v0 = 0.0f;
+    cfg.u1 = 1.0f;
+    cfg.v1 = 0.875f;
 
-    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, cfg, 0, 5);
+    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, &cfg, 0, 5);
     if (r != 0) {
-        *(long *)((char *)r + 0x1A0) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
-    cIDBase_trans(self + 0x10);
+    cIDBase_trans((cIDBaseObj *)(self + 0x10));
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BCB80")))
 int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
 {
-    char buf[0x90];
-    char *p;
+    cVec buf[9];
+    cVec *p;
     float *v1;
     float *v2;
     float *v3;
@@ -103,7 +102,7 @@ int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
     i = 7;
     do {
         VU0_SQC2_VF0(p, 0x0);
-        p += 0x10;
+        p++;
     } while (--i != -1);
 
     VU0_LQC2(4, size, 0x0);
@@ -114,80 +113,78 @@ int func_002BCB80(void *a0, float r, float h, void *a1, cVec *size)
     VU0_VMULX_XYZ(4, 4, 5);
     VU0_SQC2(4, buf, 0x80);
 
-    v1 = (float *)(buf + 0x10);
-    v2 = (float *)(buf + 0x20);
-    v3 = (float *)(buf + 0x30);
-    v4 = (float *)(buf + 0x40);
-    v5 = (float *)(buf + 0x50);
-    v6 = (float *)(buf + 0x60);
-    v7 = (float *)(buf + 0x70);
+    v1 = &buf[1].x;
+    v2 = &buf[2].x;
+    v3 = &buf[3].x;
+    v4 = &buf[4].x;
+    v5 = &buf[5].x;
+    v6 = &buf[6].x;
+    v7 = &buf[7].x;
     w = size->y;
 
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
-        *(float *)(buf + 0x0) = -xx;
-        *(float *)(buf + 0x4) = 0.0f;
-        *(float *)(buf + 0x8) = -zz;
+        float xx = buf[8].x;
+        float zz = buf[8].z;
+        buf[0].x = -xx;
+        buf[0].y = 0.0f;
+        buf[0].z = -zz;
         v1[0] = xx;
         v1[1] = 0.0f;
         v1[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v2[0] = -xx;
         v2[1] = 0.0f;
         v2[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v3[0] = xx;
         v3[1] = 0.0f;
         v3[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v4[0] = -xx;
         v4[1] = w;
         v4[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v5[0] = xx;
         v5[1] = w;
         v5[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v6[0] = -xx;
         v6[1] = w;
         v6[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v7[0] = xx;
         v7[1] = w;
         v7[2] = zz;
     }
 
-    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
-    return func_002BC6C8(a0, r, h, a1, (cVec *)buf);
+    return func_002BC6C8(a0, r, h, a1, buf);
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.cCollisionUtils_checkRectboxPoint")))
 int cCollisionUtils_checkRectboxPoint(void *a0, cVec *size, cVec *a2)
 {
-    char buf[0x90];
-    char *p;
+    cVec buf[9];
+    cVec *p;
     float *v1;
     float *v2;
     float *v3;
@@ -203,7 +200,7 @@ int cCollisionUtils_checkRectboxPoint(void *a0, cVec *size, cVec *a2)
     i = 7;
     do {
         VU0_SQC2_VF0(p, 0x0);
-        p += 0x10;
+        p++;
     } while (--i != -1);
 
     VU0_LQC2(4, size, 0x0);
@@ -214,70 +211,69 @@ int cCollisionUtils_checkRectboxPoint(void *a0, cVec *size, cVec *a2)
     VU0_VMULX_XYZ(4, 4, 5);
     VU0_SQC2(4, buf, 0x80);
 
-    v1 = (float *)(buf + 0x10);
-    v2 = (float *)(buf + 0x20);
-    v3 = (float *)(buf + 0x30);
-    v4 = (float *)(buf + 0x40);
-    v5 = (float *)(buf + 0x50);
-    v6 = (float *)(buf + 0x60);
-    v7 = (float *)(buf + 0x70);
+    v1 = &buf[1].x;
+    v2 = &buf[2].x;
+    v3 = &buf[3].x;
+    v4 = &buf[4].x;
+    v5 = &buf[5].x;
+    v6 = &buf[6].x;
+    v7 = &buf[7].x;
     w = size->y;
 
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
-        *(float *)(buf + 0x0) = -xx;
-        *(float *)(buf + 0x4) = 0.0f;
-        *(float *)(buf + 0x8) = -zz;
+        float xx = buf[8].x;
+        float zz = buf[8].z;
+        buf[0].x = -xx;
+        buf[0].y = 0.0f;
+        buf[0].z = -zz;
         v1[0] = xx;
         v1[1] = 0.0f;
         v1[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v2[0] = -xx;
         v2[1] = 0.0f;
         v2[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v3[0] = xx;
         v3[1] = 0.0f;
         v3[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v4[0] = -xx;
         v4[1] = w;
         v4[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v5[0] = xx;
         v5[1] = w;
         v5[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v6[0] = -xx;
         v6[1] = w;
         v6[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v7[0] = xx;
         v7[1] = w;
         v7[2] = zz;
     }
 
-    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
-    return func_002BB760(a2, 0.0f, a0, (cVec *)buf);
+    return func_002BB760(a2, 0.0f, a0, buf);
 }
 
 /* sn-2.95.3-136 candidate. */
@@ -329,7 +325,6 @@ void HideModelMgr_ResetHiddenModels(void)
 
 /* sn-2.95.3-136 candidate. */
 
-#include "godhand/vu0.h"
 
 __attribute__((section(".text.func_00193EA8")))
 void *func_00193EA8(unsigned char *this) {
@@ -418,12 +413,15 @@ void cCollisionSolidManage_CreateUnit(cCollisionSolidManage *self, struct cGameO
                 }
                 p = func_00134430(func_0030F550(sizeof(cCollisionSolidManageUnit)), owner, priority, share);
                 q->next = p;
+                if (p != 0) {
+                    self->unitNum++;
+                }
             } else {
                 p = func_00134430(func_0030F550(sizeof(cCollisionSolidManageUnit)), owner, priority, share);
                 self->first = p;
-            }
-            if (p != 0) {
-                do { self->unitNum = self->unitNum + 1; } while (0);
+                if (p != 0) {
+                    self->unitNum++;
+                }
             }
         }
     }

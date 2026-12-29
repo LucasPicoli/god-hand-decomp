@@ -2,9 +2,10 @@
 #include "godhand/lsc.h"
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/adxPly.h"
 
 extern int NoOp_33E6A8();
-extern int adxt_GetOutPan();
 extern int NoOp_33E6B0();
 extern int D_003D1E70[];
 extern void AIXSJD_ExecHndl();
@@ -99,7 +100,7 @@ int func_0032A838(int a0, int a1) {
     s0 = a0;
     s1 = a1;
     NoOp_33E6A8();
-    r = adxt_GetOutPan(s0, s1);
+    r = adxt_GetOutPan((AdxPly *)s0, s1);
     NoOp_33E6B0();
     return r;
 }
@@ -159,9 +160,7 @@ int func_0033A5D0(SjUni *sj, int id) {
     return r;
 }
 
-int Forward33B658_3403C8();
 void *pl2enc_Create();
-int Forward33B670_3403E0();
 
 __attribute__((section(".text.func_00340538")))
 void *func_00340538(int buf, int size) {

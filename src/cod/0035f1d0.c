@@ -1,5 +1,7 @@
 /* cygnus-2.96: sfxcnv_ExecCnvFrmByCbFunc, builds a frame info block and the (time, rate) pair for a frame and passes
  * them to the handle's frame callback. */
+#include "godhand/newlibString.h"
+
 typedef struct {
     int time; /* 0x00 */
     int rate; /* 0x04 */
@@ -14,7 +16,6 @@ struct Sfx {
     char pad54[0x68 - 0x54];
     void (*cbfn)(char *inf, void *frm, FrmTim *tim); /* 0x68 */
 };
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 extern void sfxcnv_MakeCftSrcBuf(Sfx *sfx, void *src, char *inf);
 extern int func_0035FD78(Sfx *sfx);
 extern void Obj35E8_StepCounter_EA60(void *frm);

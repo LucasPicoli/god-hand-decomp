@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cIDBase.h"
+#include "godhand/capVu0.h"
 
 extern float Adjust_theta(float f12);
-extern float capVu0Sin(float f12);
-extern float capVu0Cos(float f12);
 extern int D_005E7510;
 extern int D_00747A0C;
 extern void func_002AB9A8(cIDBaseObj *self, int a1);

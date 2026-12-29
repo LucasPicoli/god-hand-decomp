@@ -24,10 +24,6 @@ typedef struct SetData {
     unsigned char unk43;        /* 0x43 */
 } SetData;
 
-typedef struct BoundingBox {
-    char unk00[0x20];
-} BoundingBox;
-
 extern MeshPair D_007558A8[];   /* 32 entries */
 
 extern void func_0031D2B8(int a, int b);
@@ -37,12 +33,14 @@ struct cModel;
 struct cModelNode;
 struct cBox;
 
-/* The address of a new mesh node, 0 when none is free (00147460.c). */
-extern int GetActiveState_149310(void);
+struct EntPool;
+
+/* Take an entry from the pool, cleared; 0 when it is empty (00149488.c). */
+extern void *EntPool_allocClear(struct EntPool *self);
+/* A new mesh node, 0 when none is free (00147460.c). */
+extern struct cModelNode *GetActiveState_149310(void);
 extern struct cBox *cBoundingBox(struct cBox *box); /* C++ ctor, returns this (001ee768.c) */
 extern void cBoundingBox__dtor(struct cBox *box, int mode);
-extern int func_00148420(char *state, int a, int b, int flags, int n, BoundingBox *box, int arg);
-extern int func_001485A0(char *state, int a, int b, int flags, int n, BoundingBox *box, int arg);
 extern void cModel_addMesh(struct cModel *self, struct cModelNode *node, struct cBox *box);
 
 #endif

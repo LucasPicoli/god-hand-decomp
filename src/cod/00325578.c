@@ -2,6 +2,7 @@
 #include "godhand/adxm.h"
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
+#include "godhand/sftim.h"
 
 extern void adxm_mwidle_proc(void);
 
@@ -23,17 +24,18 @@ void adxm_SetupMwIdleThrd(void) {
 }
 
 __attribute__((section(".text.SFTIM_IsVideoTerm")))
-int SFTIM_IsVideoTerm(char *a0) {
-    int local0, local1;
-    int a1val, s0, s1, r;
-    char *p;
-    a1val = *(int *)(a0 + 0x950);
-    p = a0 + 0xD30;
-    s1 = *(int *)(p + 0x27C);
-    s0 = *(int *)(p + 0x280);
-    if (a1val == 0) return 1;
-    if (s1 == -5) return 0;
-    SFTIM_GetTime(a0, &local0, &local1);
-    r = UTY_CmpTime(s1 + s0 * 2000 / 59940, s0, local0, local1);
+int SFTIM_IsVideoTerm(SftimHn *hn) {
+    int now, nowUnit;
+    int nDec, unit, time, r;
+    SftimWork *tim;
+
+    nDec = hn->errInf.nDec;
+    tim = &hn->tim;
+    time = tim->frmTime;
+    unit = tim->frmUnit;
+    if (nDec == 0) return 1;
+    if (time == -5) return 0;
+    SFTIM_GetTime(hn, &now, &nowUnit);
+    r = UTY_CmpTime(time + unit * 2000 / 59940, unit, now, nowUnit);
     return r != 0;
 }

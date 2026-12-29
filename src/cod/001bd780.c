@@ -19,7 +19,6 @@ extern void SetCustomIDDispOneOrAll_1F29C0(void *obj, int entry, int show);
 
 typedef struct cOmb2Slide {
     cOmb2 base;                         /* 0x000 */
-    char unk630[0x140];
     float slideY;                       /* 0x770 distance to slide along y */
     unsigned char done;                 /* 0x774 the slide has been played */
     unsigned char playing;              /* 0x775 */
@@ -42,15 +41,15 @@ void cOmb2_updateSlide(cOmb2Slide *self)
             v.y = self->slideY;
             v.z = 0.0f;
             v.w = 1.0f;
-            /* casts: cOmb2 has the move record as bytes, and cOmBase starts with cObj's fields */
-            cOmSub_initMove1_pos((cOmSub *)self->base.move, (struct cObj *)self, -1, SLIDE_FRAMES,
+            /* cast: cOmBase starts with cObj's fields */
+            cOmSub_initMove1_pos(&self->base.move, (struct cObj *)self, -1, SLIDE_FRAMES,
                                  &v, SLIDE_EASE, SLIDE_EASE);
         } else {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 0.0f;
             v.w = 1.0f;
-            cOmSub_initMove3_y((cOmSub *)self->base.move, (struct cObj *)self, -1, &v, SLIDE_DECAY,
+            cOmSub_initMove3_y(&self->base.move, (struct cObj *)self, -1, &v, SLIDE_DECAY,
                                -self->slideY, v.x);
         }
         cSnd_SeCall_2CB8A0(&D_005FEE00, 2, SLIDE_SE, -1, -1, 0, 0);
@@ -60,8 +59,7 @@ void cOmb2_updateSlide(cOmb2Slide *self)
         self->base.base.stepArg = 0;
         /* fallthrough */
     case 1:
-        /* cast: cOmb2 has the move record as bytes */
-        if (cOmSub_move((cOmSub *)self->base.move) != 0) {
+        if (cOmSub_move(&self->base.move) != 0) {
             return;
         }
         self->base.base.stepArg = 0;

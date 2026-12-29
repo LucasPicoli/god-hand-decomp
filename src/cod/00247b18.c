@@ -6,6 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
@@ -13,10 +15,7 @@ extern void cEm00_attachToTarget(void *a0, void *a1);
 
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_00275DA8(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 
 /* Phase machine on the step byte, 4 case labels. Calls Getplayer,
@@ -116,8 +115,8 @@ __attribute__((section(".text.func_00247B18"))) void func_00247B18(cEm00 *self)
                 *(unsigned char *)(s1 + 0x2F6) = 2;
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
         case 2:
             *(char *)(s1 + 0x1864) = 0;
@@ -133,8 +132,8 @@ __attribute__((section(".text.func_00247B18"))) void func_00247B18(cEm00 *self)
                 *(unsigned char *)(s1 + 0x2F7) = 0;
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
     }
 }

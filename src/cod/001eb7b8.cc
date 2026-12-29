@@ -30,7 +30,7 @@ void func_001EB7B8(DogRace *self)
 
     /* ofs = D_00568230 - D_00568220: the difference is built in its own temporary (diff, at
      * sp+0x10 like the branches' pos: 0x1EB7E0, 0x1EB82C), then copied. a_ and b_ are bound as
-     * EM_VEC_SUB binds them (0014e818.c), and d_ too: retail forms &diff in s0 before the zero
+     * CVEC_SET_SUB_Z binds them (cVec.h), and d_ too: retail forms &diff in s0 before the zero
      * store (0x1EB7D8). Without d_, 11 words differ (of 144). */
     {
         cVec diff;

@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
 
-extern void *SearchData(void *a, void *b, int c);
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 extern void cObjBase_KageInit(void *a, void *b, void *c);
 
 /* sn-2.95.3-136 matched TU. */
@@ -61,5 +61,5 @@ int func_002B6768(char *a0) {
     if (m1 == 0) {
         return 0;
     }
-    return cModel_setupModel(a0, m1, m2, 0, 0);
+    return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
 }

@@ -3,14 +3,14 @@
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/effectPos.h"
 
 extern char D_00747470[];
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void func_00300D20(int a0, int a1);
 extern void Esp_killByGroupPair(int a0, int a1);
-extern void Slots_runHandlerForAll(int a0, int a1);
-extern void func_002FBA60(int a0, int a1, int a2);
+extern void func_002FBA60(const cObj *owner, int id, int a2);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
 extern void cOmShake_updateHeight(void *);
@@ -77,20 +77,20 @@ void KillEffect_306168(int a0, int a1, int a2) {
 
 
 __attribute__((section(".text.KillEffectWithFlag")))
-void KillEffectWithFlag(int a0, int a1, int a2, unsigned char a3) {
-    if (a0 == 0 && a1 == -1) {
+void KillEffectWithFlag(const cObj *owner, int id, int mode, unsigned char a3) {
+    if (owner == 0 && id == -1) {
         return;
     }
-    switch (a2) {
+    switch (mode) {
     case 0:
-        Slots_runHandlerForAll(a0, a1);
+        Slots_runHandlerForAll(owner, id);
         break;
     case 1:
-        func_002FBA60(a0, a1, a3);
+        func_002FBA60(owner, id, a3);
         break;
     case 2:
-        func_002FBA60(a0, a1, a3);
-        Slots_runHandlerForAll(a0, a1);
+        func_002FBA60(owner, id, a3);
+        Slots_runHandlerForAll(owner, id);
         break;
     }
 }

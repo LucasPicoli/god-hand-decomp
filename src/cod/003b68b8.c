@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 extern void func_003B6850(int, int);
 extern void func_003B6860(int, void *, int);
@@ -10,7 +11,7 @@ __attribute__((section(".text.InitAlarm")))
 void InitAlarm(void) {
     unsigned int i;
     int *p;
-    if ((*(volatile int *)0x10001810 & 0x100) != 0)
+    if ((T3_MODE & 0x100) != 0)
         return;
     func_003B6850(D_003FBE50[0], D_003FBE50[1]);
     func_003B6860(0x80076000, &D_003FB6E8, 0x740);

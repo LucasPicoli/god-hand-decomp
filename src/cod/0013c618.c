@@ -110,8 +110,9 @@ void SetEntryParams_1B1928(void *a0, int a1, short a2) {
 }
 
 __attribute__((section(".text.cOmBase_canCarry")))
-long cOmBase_canCarry(void *a0) {
-    long v = *(unsigned int *)((char *)a0 + 0x5B0);
+long cOmBase_canCarry(cOmBase *self) {
+    /* unsigned: retail zero-extends the word (lwu at 0x1B79D4) */
+    long v = (unsigned int)self->flags0;
     return (v >> 3) & 0x1;
 }
 

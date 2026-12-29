@@ -5,14 +5,12 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
@@ -50,8 +48,8 @@ void func_001156D8(void *a0)
         if (moveMotion(s1) != 0) {
             s1->step = 2;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 2: {
         int t;
@@ -84,8 +82,8 @@ void func_001156D8(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
 }
@@ -176,8 +174,8 @@ void func_001120A8(void *a0)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if ((s1->seqFlags & 1) != 0) {

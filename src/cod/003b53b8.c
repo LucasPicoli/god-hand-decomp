@@ -7,11 +7,8 @@
 /* ee-2.9-991111 */
 
 extern int SignalSema_3B3EF8(void);
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
-
-extern sceFsDirPkt D_0077FFC0;
 
 __attribute__((section(".text.func_003B53B8")))
 int func_003B53B8(int fd)
@@ -24,7 +21,7 @@ int func_003B53B8(int fd)
     int flag;
     int res;
 
-    sceFsDirPkt *q = &D_0077FFC0;
+    sceFsDirPkt *q = &D_0077FFC0.dir;
 
     p = get_iob(fd);
     _sceFsWaitS(10);
@@ -37,7 +34,7 @@ int func_003B53B8(int fd)
     sp.initCount = 0;
     sp.option = (unsigned int)D_00460228;
     sid = CreateSema(&sp);
-    D_0077FFC0.sema = sid;
+    D_0077FFC0.dir.sema = sid;
     q->dst = &result;
     q->size = 4;
     r = sceFsSifCallRpc(D_007816C0, 10, 0, q, 0x14, D_00780C00, 4, 0, 0, 0);

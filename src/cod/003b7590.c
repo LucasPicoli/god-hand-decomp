@@ -1,7 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
+#include "godhand/eetypes.h"
 
 __attribute__((section(".text.TimerBusClock2USec")))
 void TimerBusClock2USec(u_long clock, u_int *sec, u_int *usec)

@@ -1,5 +1,4 @@
-extern int ForwardSoundEventAll_375DE0(short, short);
-extern int BuildSoundEventEntry_375E78(int, short, short);
+#include "godhand/SndEntry.h"
 
 __attribute__((section(".text.SdeSsqFadeSet")))
 void SdeSsqFadeSet(int target, short a, short b)

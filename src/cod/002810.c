@@ -1,4 +1,5 @@
-/* Struct: CGUnk_0010B5C8_t — own word at +0x1560; embeds shared CGStateBlock4 at +0x2F4 (shares the +0x2F4..+0x2F7 block with CGObj1D00_t — likely a common CG base class). */
+/* The object has its own word at +0x1560; embeds shared CGStateBlock4 at +0x2F4 (shares the
+ * +0x2F4..+0x2F7 block with CGObj1D00_t — likely a common CG base class). */
 #include "godhand/cGameObj.h"
 #include "godhand/cObj.h"
 

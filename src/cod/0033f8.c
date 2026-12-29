@@ -2,13 +2,12 @@
 #include "godhand/NameTable.h"
 #include "godhand/globals.h"
 #include "godhand/adxPd.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/newlibString.h"
 
 /* ── Forward declarations ───────────────────────────────────────────────── */
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern void ADX_GetCoefficient();          /* K&R: fp args, complex signature    */
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
-extern void func_0033F130(int);
+extern void func_0033F130(const char *msg);
 
 /* ── Branched functions — T0 attempt failed (wrong code size) ────────────── */
 extern int Obj0000_Get_D_003C80A4_NE_0_325620(void);
@@ -166,8 +165,8 @@ void Obj33F8_NoOp_FCA8(void) {}
 
 /* Obj33F8_Tramp_0033F130_FCB0 → j func_0033F130 */
 __attribute__((section(".text.Obj33F8_Tramp_0033F130_FCB0")))
-void Obj33F8_Tramp_0033F130_FCB0(int a0) {
-    func_0033F130(a0);
+void Obj33F8_Tramp_0033F130_FCB0(const char *msg) {
+    func_0033F130(msg);
 }
 
 /* ── Call-chain functions deferred ───────────────────── */

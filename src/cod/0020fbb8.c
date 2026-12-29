@@ -1,21 +1,18 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
+#include "godhand/cGameObjFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int moveMotion(void *a0);
-extern int irand(void);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
-extern void func_002A74E0(void *a0, void *a1, int a2);
 extern int cEmManage_ckEnemyActiveNear(void *a0, void *a1, float f12);
 extern int cEmManage_ckEmNear(void *a0, void *a1, void *a2, float f12);
 extern void cEm00_clearSetFlags(int a0);
-extern unsigned short D_00747A50;
-extern char D_007474A0[];
 extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
@@ -1067,7 +1064,7 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
             }
             func_002A8578(s1, s2v, s0v, 0, fv, gb, 0);
             if ((p1 ^ 0x4E2) != 0) {
-                InitRenderStruct_2A8608(s1, p1, p2, 0, 2, 0);
+                InitRenderStruct_2A8608((cGameObj *)s1, p1, p2, 0, 2, 0);
             }
             {
                 float *dst = (float *)(s1 + 0x5C0);
@@ -1092,16 +1089,16 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
                 float *fp2;
                 fv = 1.0f;
                 moveMotion(s1);
-                cObjBase_addNullSpeed_Rotation(s1, fv);
-                cObjBase_addNullSpeed(s1, fv);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s1, fv);
+                cObjBase_addNullSpeed((cObjBase *)s1, fv);
                 fp1 = *(float **)(s1 + 0xF0);
                 fp1[0] = fp1[0] * 0.99500002f + *(float *)(s1 + 0x5C0) * 0.0049999999f;
                 fp2 = *(float **)(s1 + 0xF0);
                 fp2[2] = fp2[2] * 0.99500002f + *(float *)(s1 + 0x5C8) * 0.0049999999f;
             }
             {
-                char *g = D_007474A0;
-                if ((*(int *)(g + 0x210) & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
+                GameWork *g = &D_007474A0;
+                if ((g->frame & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
                     if (*(float *)(s1 + 0x618) < 64.0f) {
                         func_0026F328(self);
                     }
@@ -1125,13 +1122,13 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
                     *(int *)(s1 + 0x5F0) = *(int *)(s1 + 0x5F0) - 1;
                 } else if (*(int *)(s1 + 0x16D0) & 0x200000) {
                     if (*(float *)(s1 + 0x618) < 64.0f) {
-                        char *g = D_007474A0;
-                        if ((*(int *)(g + 0x210) & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
+                        GameWork *g = &D_007474A0;
+                        if ((g->frame & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
                             void *h;
                             *(int *)(s1 + 0x16D4) = *(int *)(s1 + 0x16D4) & 0xF7FFFFFF;
                             h = Getplayer();
-                            func_002A74E0(s1, *(void **)((char *)h + 0xF0), 1);
-                            if (func_002A7CA0(s1, s1 + 0x16A0) != 0) {
+                            func_002A74E0((cGameObj *)s1, ((cGameObj *)h)->pos, 1);
+                            if (func_002A7CA0((cGameObj *)s1, &((cEm00 *)s1)->unk16A0) != 0) {
                                 *(int *)(s1 + 0x16D4) = *(int *)(s1 + 0x16D4) | 0x8000000;
                             }
                             if (*(float *)(s1 + 0x510) < 8.0f) {
@@ -1144,8 +1141,8 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
                     }
                 }
                 if (*(int *)(s1 + 0x16D0) & 0x200000) {
-                    char *g = D_007474A0;
-                    if ((*(int *)(g + 0x210) & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
+                    GameWork *g = &D_007474A0;
+                    if ((g->frame & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
                         if (cEmManage_ckEnemyActiveNear(D_005864F0, *(void **)(s1 + 0xF0), 4.0f) != 0) {
                             *(unsigned char *)(s1 + 0x2F6) = 2;
                         }
@@ -1640,8 +1637,8 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
                 }
             }
             fv = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, fv);
-            cObjBase_addNullSpeed(s1, fv);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, fv);
+            cObjBase_addNullSpeed((cObjBase *)s1, fv);
             break;
     }
 }

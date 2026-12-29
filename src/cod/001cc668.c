@@ -4,8 +4,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
+#include "godhand/effectPos.h"
 
-extern void KillEffect(int a0, int a1, int a2);
 extern float cEmManage_GetSpeedRate(void *a0);
 extern char D_005864F0[];
 
@@ -94,7 +94,7 @@ void cOmFall_stepFall(cOmFall *self)
     speed = cEmManage_GetSpeedRate(D_005864F0);
     switch (self->base.step) {
     case 0:
-        KillEffect((int)self, 8, 2);
+        KillEffect(self, 8, 2);
         self->base.step += 1;
     case 1:
         switch (self->base.actorId) {

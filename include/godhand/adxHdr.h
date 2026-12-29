@@ -13,12 +13,7 @@
 #ifndef GODHAND_ADXHDR_H
 #define GODHAND_ADXHDR_H
 
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 
 #define ADXHDR_MAGIC         0x8000
 #define ADXHDR_TAG_AINF      0x41494E46          /* 'AINF' */

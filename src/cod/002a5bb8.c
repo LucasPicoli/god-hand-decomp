@@ -8,11 +8,11 @@
 #include "godhand/cGame.h"
 #include "godhand/heapArena.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/cSaveManager.h"
+#include "godhand/cEvent.h"
 extern char D_004664A0[];
-extern void *D_003C264C;
 extern void *D_003C2380;
 extern void *D_003C23A4;
-extern char D_00586AF0[];
 extern char D_00583EC0[];
 extern void *D_003C2648;
 extern char D_00580D20[];
@@ -46,7 +46,7 @@ void func_002A5BB8(cGame *self)
     func_002A4970(D_003C2380);
     cMenu_loadDataTables(D_003C23A4);
     func_0015FD98((char *)D_003BD930);
-    ResetObjectState_2962B0(D_00586AF0);
+    ResetObjectState_2962B0(&D_00586AF0);
     DispMgr_reset(Cockpit);
     NoOp_1FFE00(D_00583EC0);
     func_002BF130(D_003C2648);

@@ -6,7 +6,6 @@
 #include "godhand/heapArena.h"
 
 extern void __builtin_delete(void *a0);
-extern void func_00375050(void *, int);
 extern void func_002B22E0(void *, int);
 
 /* func_001DBCF8 — sn-2.95.3-136 */

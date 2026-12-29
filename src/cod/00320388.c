@@ -6,16 +6,15 @@
 #include "godhand/criStm.h"
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
+#include "godhand/globals.h"
+#include "godhand/mwsfd.h"
 
-extern int D_003EC7DC;
 extern int D_007588C0[2];
 extern int D_003DECFC;
 extern int D_003DED00;
 extern void (*D_007588C8[2])();
 extern void (*D_003E9D24)(int);
 extern void (*D_003E9D2C)(int);
-extern void (*D_003EC454)(int, int);
-extern int D_003EC458;
 extern void (*D_003DA4C4)(int, int);
 extern int D_003DA4C8;
 extern int D_003DA4CC;
@@ -39,13 +38,11 @@ extern void (*D_003EADB8)(void *, void *);
 extern void *D_003EADBC;
 extern char D_003EADC0[];
 extern int SFD_Standby(int a0);
-extern void MWSFSVM_Error();
 extern char D_00457E88[];
 extern int D_00457EA8;
 extern int D_003EB838;
 extern int D_003EB834;
 extern int D_003C529C;
-extern int GetArrayElemA0C_35A1C8(void *a0, int a1);
 extern void func_0034B8C8(void *a0);
 extern void adxstm_start_sub(void *a0);
 
@@ -128,22 +125,22 @@ int MWSPR_RestoreSprByCpu(void *source, int byteCount, int scratchpadOffset)
 }
 
 __attribute__((section(".text.MWSFTAG_DestroyAinfSj")))
-void MWSFTAG_DestroyAinfSj(char *a0)
+void MWSFTAG_DestroyAinfSj(MwsfdHn *mw)
 {
-    int *p = *(int **)(a0 + 0x17C);
-    if (p) {
-        void (**vt)(int *) = *(void (***)(int *))p;
-        (*(void (**)(int *))((char *)vt + 0xC))(p);
+    SjObj *sj = mw->tagSj;
+
+    if (sj) {
+        sj->vt->destroy(sj);
     }
 }
 
 __attribute__((section(".text.MWSFTAG_ResetAinfSj")))
-void MWSFTAG_ResetAinfSj(char *a0)
+void MWSFTAG_ResetAinfSj(MwsfdHn *mw)
 {
-    int *p = *(int **)(a0 + 0x17C);
-    if (p) {
-        void (**vt)(int *) = *(void (***)(int *))p;
-        (*(void (**)(int *))((char *)vt + 0x14))(p);
+    SjObj *sj = mw->tagSj;
+
+    if (sj) {
+        sj->vt->reset(sj);
     }
 }
 
@@ -182,15 +179,16 @@ void LSC_CallStatFunc(void) {
 }
 
 __attribute__((section(".text.mwsfcre_OrgMalloc")))
-int mwsfcre_OrgMalloc(int *a0, unsigned int a1) {
+int mwsfcre_OrgMalloc(MwsfdHn *mw, unsigned int size) {
+    MwsfdPool *pool = &mw->pool;
     unsigned int end;
     unsigned int ret = 0;
-    a0 = (int *)((char *)a0 + 0x1EC);
-    end = (unsigned int)a0[3] + a1;
-    if ((unsigned int)a0[1] >= end) {
-        ret = (unsigned int)a0[2];
-        a0[3] = end;
-        a0[2] = ret + a1;
+
+    end = pool->used + size;
+    if (pool->size >= end) {
+        ret = pool->cur;
+        pool->used = end;
+        pool->cur = ret + size;
     }
     return ret;
 }
@@ -267,10 +265,11 @@ int func_003244C8(int a0) {
 }
 
 __attribute__((section(".text.func_003247D0")))
-int func_003247D0(int a0) {
-    int r;
-    Forward33E6A8_324880(a0);
-    r = Obj0000_Get_D_003EB308_Plus10_By_Index_324808(a0);
+char *func_003247D0(int ptid) {
+    char *r;
+    Forward33E6A8_324880(ptid);
+    /* cast: it returns the address as an int */
+    r = (char *)Obj0000_Get_D_003EB308_Plus10_By_Index_324808(ptid);
     Forward33E6B0_324898();
     return r;
 }
@@ -285,10 +284,11 @@ int func_00328140(int a0) {
 }
 
 __attribute__((section(".text.func_003281C8")))
-int func_003281C8(int a0) {
+int func_003281C8(ADXStm *stm) {
     int r;
-    Obj3290_Tramp_0033E6A8_9070(a0);
-    r = adxstm_Start(a0);
+    /* (int): the forward's argument, which it does not read */
+    Obj3290_Tramp_0033E6A8_9070((int)stm);
+    r = adxstm_Start(stm);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
@@ -474,7 +474,7 @@ __attribute__((section(".text.func_00345B38")))
 int func_00345B38(int *a0) {
     if (SFD_Start(a0[0xF])) {
         MWSFLIB_SetErrCode(-0x133);
-        MWSFSVM_Error((int)&D_00457EA8);
+        MWSFSVM_Error((const char *)&D_00457EA8);
         return -0x133;
     }
     return 0;
@@ -489,37 +489,36 @@ void adxf_CloseLdptnwHn(void) {
 }
 
 __attribute__((section(".text.SFAOAP_Create")))
-int SFAOAP_Create(void *a0)
+int SFAOAP_Create(SftimHn *hn)
 {
-	int r = GetArrayElemA0C_35A1C8(a0, 6);
+	int r = GetArrayElemA0C_35A1C8(hn, 6);
 	if (r != 0) {
-		void *p = (void *)((char *)a0 + 0x365C);
-		*(void **)((char *)a0 + 0x2114) = p;
-		func_0034B8C8(p);
+		SfCbTbl *cb = &hn->adxtRec.cbTbl;
+		hn->cb = cb;
+		func_0034B8C8(cb);
 		r = 0;
 	}
 	return r;
 }
 
 __attribute__((section(".text.adxstm_Start")))
-int adxstm_Start(void *a0)
+int adxstm_Start(ADXStm *stm)
 {
 	Obj3290_Tramp_0033E678_9028();
-	adxstm_start_sub(a0);
-	*(int *)((char *)a0 + 0x5C) = 0xFFFFF;
+	adxstm_start_sub(stm);
+	stm->limit = ADXSTM_NO_LIMIT;
 	Obj3290_Tramp_0033E690_9040();
 	return 1;
 }
 
 __attribute__((section(".text.sfmpv_ErrFn")))
-int sfmpv_ErrFn(int a0, int a1)
+int sfmpv_ErrFn(SftimHn *hn, int code)
 {
-    if (a1 >= -3) {
-        if (a1 < -1) return;
-        if (a1 == 0) return;
+    if (code >= -3) {
+        if (code < -1) return;
+        if (code == 0) return;
     }
-    /* cast: a0 is the handle, registered and passed as an int */
-    return SFLIB_SetErr((void *)a0, a1);
+    return SFLIB_SetErr(hn, code);
 }
 
 __attribute__((section(".text.adxstm_Start2")))

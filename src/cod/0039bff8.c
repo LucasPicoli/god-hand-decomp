@@ -1,14 +1,10 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 #include <godhand/sync.h>
 
 /* PROPOSED: GH_EI() belongs beside GH_SYNC() in include/godhand/sync.h. */
-
-#define D_STAT   (*(volatile unsigned int *)0x1000E010)
-#define D4_CHCR  (*(volatile unsigned int *)0x1000B400)
-#define D4_MADR  (*(volatile unsigned int *)0x1000B410)
-#define D4_QWC   (*(volatile unsigned int *)0x1000B420)
 
 __attribute__((section(".text._ch4dma")))
 int _ch4dma(int chan, MpegDmaRest *p)
@@ -39,11 +35,6 @@ int _ch4dma(int chan, MpegDmaRest *p)
 #include <godhand/sync.h>
 
 
-#define D_STAT   (*(volatile unsigned int *)0x1000E010)
-#define D3_CHCR  (*(volatile unsigned int *)0x1000B000)
-#define D3_MADR  (*(volatile unsigned int *)0x1000B010)
-#define D3_QWC   (*(volatile unsigned int *)0x1000B020)
-#define IPU_CMD  (*(volatile unsigned int *)0x10002000)
 
 __attribute__((section(".text._ch3dmaCSC")))
 int _ch3dmaCSC(int chan, MpegCscWork *p)

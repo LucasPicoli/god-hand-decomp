@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
 
 extern void SetFlagOnEntries7C_1D51B8(void *a, int b, void *c);
 extern void Obj0000_Set_Field_424_1595E8(void *a, int b);
-extern void *SearchData(void *a, void *b, int c);
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 
 __attribute__((section(".text.func_001D69A0")))
 void func_001D69A0(void *a0, void *a1) {
@@ -50,7 +50,7 @@ int func_00277F80(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00447B90, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00447B98, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }
@@ -63,7 +63,7 @@ int func_00279938(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00447D38, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00447D40, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }
@@ -76,7 +76,7 @@ int func_00279F68(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00447E58, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00447E60, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }
@@ -89,7 +89,7 @@ int func_0027D150(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00448180, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00448188, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }
@@ -102,7 +102,7 @@ int func_0027E638(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_004482C8, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_004482D0, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }
@@ -115,7 +115,7 @@ int func_00280B60(char *a0) {
     m1 = SearchData(*(void **)(a0 + 0x304), &D_00448588, 0);
     m2 = SearchData(*(void **)(a0 + 0x304), &D_00448590, 0);
     if (m2 != 0) {
-        return cModel_setupModel(a0, m1, m2, 0, 0);
+        return cModel_setupModel((cModel *)a0, m1, m2, 0, 0);
     }
     return 0;
 }

@@ -4,6 +4,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
+#include "godhand/gameWork.h"
 
 /* The save record as this setup reads it: a clear-flag word at 0x14 whose
  * bit per enemy kind says the kind was already cleared. */
@@ -19,7 +20,6 @@ typedef struct ClearRecW {
 } ClearRecW;
 
 extern ClearRec *D_00569B70;
-extern unsigned short D_00747A50;
 extern char D_007419A0[];
 extern char D_003C3F68[];
 extern void espSys_effDataRegist(void *sys, int no, void *data);

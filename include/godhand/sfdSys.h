@@ -8,6 +8,8 @@
 #ifndef GODHAND_SFDSYS_H
 #define GODHAND_SFDSYS_H
 
+#include "godhand/Sfd.h"
+
 #define SFDSYS_DEF_LEN   0x190
 #define SFDSYS_CLR_WORDS 8
 
@@ -24,7 +26,7 @@ typedef struct SfdSys {
     char defTbl[SFDSYS_DEF_LEN];        /* 0x000 */
     SfdSysPair pair;                    /* 0x190 */
     int unk198;                         /* 0x198 */
-    char sub19C[0x14];                  /* 0x19C */
+    SfdErrSlot err;                     /* 0x19C D_003EE25C, for calls made without a handle */
     char sub1B0[0xC];                   /* 0x1B0 */
     char sub1BC[0x40];                  /* 0x1BC */
     int clr1FC[2];                      /* 0x1FC */
@@ -36,7 +38,7 @@ extern char D_00459760[];
 extern char D_003EE280[];
 extern void UTY_MemsetDword(void *dst, int val, int n);
 extern void *MEM_Copy(void *dst, const void *src, int n);
-extern void Obj34D8_Thunk_DD58(char *p);
+extern void Obj34D8_Thunk_DD58(SfdErrSlot *slot);
 extern void SFTIM_Init(void *p, int a);
 extern void func_0034BA68(void *p);
 extern void Obj34D8_ClearTwoWords_1FC(char *p);

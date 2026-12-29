@@ -4,17 +4,8 @@
 
 #include "godhand/sync.h"
 #include "godhand/globals.h"
+#include "godhand/eeKernel.h"
 
-struct SemaParam {
-    int currentCount;
-    int maxCount;
-    int initCount;
-    int numWaitThreads;
-    unsigned int attr;
-    unsigned int option;
-};
-
-extern int CreateSema(struct SemaParam *param);
 extern int DeleteSema(int semid);
 extern int WaitSema(int semid);
 extern unsigned int TimerUSec2BusClock(unsigned int sec, unsigned int usec);

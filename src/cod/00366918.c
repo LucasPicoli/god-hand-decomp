@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
+#include "godhand/seqNode.h"
 
 extern int D_00766CE8[];
 extern int D_0076A590[];
@@ -54,11 +55,11 @@ int ssqPodLoopTop(char *p)
 
 /* cygnus-2.96 */
 __attribute__((section(".text.func_0037C5F8")))
-void func_0037C5F8(char *p, char *q)
+void func_0037C5F8(SeqNode *n, SeqCmd *c, unsigned short m)
 {
-    *(unsigned short *)(p + 0x40) = *(unsigned short *)(q + 0x34);
-    *(unsigned short *)(p + 0x42) = *(unsigned short *)(q + 0x36);
-    *(unsigned short *)(p + 0x6) |= 0xA;
+    n->stePan = c->tbl.stePan;
+    n->angle = c->tbl.srdDir;
+    n->sub |= 0xA;
 }
 
 __attribute__((section(".text._Bfree")))

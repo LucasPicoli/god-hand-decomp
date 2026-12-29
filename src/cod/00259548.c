@@ -6,13 +6,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/cObjBase.h"
 
 
-extern int irand(void);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern int GetSeqSEBase(void *a0);
 extern int moveMotion(void *a0);
-extern void func_00274FE8(void *a0);
 
 #define SEL(hi, lo)                                                            \
     if ((*(unsigned short *)(s1 + 0x3AC) & 0x200) != 0) {                      \
@@ -38,7 +37,7 @@ void cEm00_stepDownRecover(char *s1)
 
     switch (*(unsigned char *)(s1 + 0x2F6)) {
     case 0:
-        if (func_002740D8(s1) != 0) {
+        if (func_002740D8((cEm00 *)s1) != 0) {
             if ((irand() & 1) != 0)
                 *(char *)(s1 + 0x17C3) = 1;
             else
@@ -136,7 +135,7 @@ void cEm00_stepDownRecover(char *s1)
                     *(char *)(s1 + 0x2F7) = 0;
                 }
             } else {
-                func_00274FE8(s1);
+                func_00274FE8((cEm00 *)s1);
             }
         }
         break;

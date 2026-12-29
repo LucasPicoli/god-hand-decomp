@@ -1,8 +1,8 @@
 #include "godhand/adxfObj.h"
 #include "godhand/adxf.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 extern void ADXF_CloseAll(void);
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 
 __attribute__((section(".text.ADXF_Finish")))
 void ADXF_Finish(void)

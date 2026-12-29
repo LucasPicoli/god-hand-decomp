@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/sftim.h"
+#include "godhand/newlibString.h"
 
 extern struct S2 { int a; int b; } D_00457B10;
 extern int func_00345848;
@@ -90,7 +91,6 @@ int mwPlySfdInit(int a0)
 }
 
 void func_00335500(void *);
-void func_003A52F0(void *, int, int);
 void func_00335DD8(void);
 void func_00335D18(int, int);
 

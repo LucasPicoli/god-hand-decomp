@@ -9,15 +9,14 @@
 #include "godhand/capVu0.h"
 #include "godhand/angle.h"
 #include "godhand/mtx.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/gameWork.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void func_0026B240(void *a0, int a1, int a2, int a3);
-extern unsigned char D_00747A50[];
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
-extern void func_001501D0(cParts *part, int flags);
-extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
 extern void func_002BEDC8(cEmSetTable *table, int arg);
 extern void func_002BEDE8(cEmSetTable *table, int entryNum, cEmSetEntry *entry);
 extern void cEmSetParam_resetRoom(cEmSetParam *self);
@@ -33,7 +32,7 @@ void cEm00_stepCircleTargetTurn(cEm00 *self)
     cEm00 *player;
     int res;
     int motion;
-    int r;
+    char *r;
 
     switch (self->step) {
     case 0:
@@ -57,7 +56,7 @@ void cEm00_stepCircleTargetTurn(cEm00 *self)
         } else if (self->playerDist < 400.0f) {
             self->step = self->step + 1;
         }
-        if (D_00747A50[1] == 5 && self->playerDist < 400.0f) {
+        if (ROOM_AREA(D_00747A50) == 5 && self->playerDist < 400.0f) {
             float d, ad;
             cEm00 *q = Getplayer();
 

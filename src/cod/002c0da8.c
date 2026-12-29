@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/SndSeParam.h"
-#include "godhand/cSceAtUnit.h"
+#include "godhand/cSceAtManager.h"
 #include "godhand/cArea.h"
+#include "godhand/fileBuf.h"
+#include "godhand/menuCtl.h"
 
-extern void func_002E0DE8(int, int, int, const char *, ...);
 extern void func_00379838(char *);
-extern void func_00379910(char *);
 extern char D_0045B350[], D_0045B360[], D_0045B370[], D_0045B388[], D_0045B3A0[];
 extern char D_0045B3B8[], D_0045B3D0[], D_0045B3E8[], D_0045B400[], D_0045B418[];
 extern char D_0045B430[], D_0045B448[], D_0045B460[], D_0045B478[], D_0045B490[];
@@ -21,7 +21,6 @@ extern void func_001F88A8(cArea *o, float *s, float x, float y, float z, unsigne
 
 
 
-extern SndSeBank *D_00773250[];         /* sound banks by index */
 extern short D_003F2060[];              /* volume curve, 0..0x7F */
 extern char *D_003F2600[];              /* SRD_TYPE names */
 
@@ -43,7 +42,7 @@ void SndSeParam_drawDebugPage(char *owner)
     SndSeParam *p = (SndSeParam *)(owner + 0x9C);
     int x = SNDSE_PAGE_X;
     signed char tbl;
-    SndSeBank *bank;
+    SndBankExt *bank;
     SndSeBankEnt *ent;
     int ste;
     int srd;
@@ -102,7 +101,7 @@ void SndSeParam_drawDebugPage(char *owner)
     func_002E0DE8((short)x, 0x19, SNDSE_COLOR, D_0045B590, p->free[2]);
     func_002E0DE8((short)x, 0x1A, SNDSE_COLOR, D_0045B5A8, p->free[3]);
     func_00379838(owner);
-    func_00379910(owner);
+    func_00379910((MenuActObj *)owner);
 }
 
 /* sn-2.95.3-136. */
@@ -119,5 +118,5 @@ void SndSeParam_drawDebugPage(char *owner)
 __attribute__((section(".text.cSceAtUnit_AreaSet")))
 void cSceAtUnit_AreaSet(cSceAtUnit *self, float *pos, int kind, float sx, float sz)
 {
-    func_001F88A8((cArea *)self->area, pos, sx, sx, sz, kind);
+    func_001F88A8(&self->area, pos, sx, sx, sz, kind);
 }

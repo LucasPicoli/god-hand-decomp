@@ -1,11 +1,9 @@
-struct ADXT { signed char f0; char pad[0xAB]; };
-extern struct ADXT D_003CF9F0[16];
-extern void ADXSJD_ExecHndl(struct ADXT *p);
+#include "godhand/adxsjd.h"
 
 __attribute__((section(".text.func_003276A8")))
 void func_003276A8(void)
 {
     int i;
-    for (i = 0; i < 16; i++)
-        if (D_003CF9F0[i].f0 == 1) ADXSJD_ExecHndl(&D_003CF9F0[i]);
+    for (i = 0; i < ADXSJD_SLOTS; i++)
+        if (D_003CF9F0[i].used == 1) ADXSJD_ExecHndl(&D_003CF9F0[i]);
 }

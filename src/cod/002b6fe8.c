@@ -2,9 +2,9 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
-
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
-extern void cModel_setMeshDisplay(void *model, char *name, int on);
+#include "godhand/sceVu0.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cSpline.h"
 
 /* Reset child N's anchor position (or its trans) to the default vector D_003BD880. */
 #define COBJSIMPLE_RESET_OUT(N)                                               \
@@ -70,7 +70,6 @@ extern void cModel_setMeshDisplay(void *model, char *name, int on);
         dp->z = D_003BD880.z;                                                 \
     }
 
-extern cObjSimpleVec3 D_003BD880;
 /* Make the prop follow its parent: copy the offset into this object's position and put it in the
  * parent's frame (the parent, or its child `parentIdx`), copy rot, tint and objFlags bit 4 from the
  * parent, and reset the child positions chosen by `followSel`. */
@@ -159,9 +158,9 @@ void cObjSimple_FollowParent(cObjSimple *self)
         COBJSIMPLE_RESET_OUT(1)
         COBJSIMPLE_RESET_E00()
         COBJSIMPLE_RESET_E0(1)
-        cModel_setMeshDisplay(self->parentObj, D_0044B4D8, 0);
-        cModel_setMeshDisplay(self->parentObj, D_0044B4E0, 0);
-        cModel_setMeshDisplay(self->parentObj, D_0044B4E8, 0);
+        cModel_setMeshDisplay((cModel *)self->parentObj, D_0044B4D8, 0);
+        cModel_setMeshDisplay((cModel *)self->parentObj, D_0044B4E0, 0);
+        cModel_setMeshDisplay((cModel *)self->parentObj, D_0044B4E8, 0);
         break;
     case 4:
         COBJSIMPLE_RESET_OUT0()

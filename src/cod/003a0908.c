@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* MPEG-2 quant_matrix_extension() -- Sony libmpeg ext.c::_quantMatrixExtension */
-
-#define IPU_CMD (*(volatile unsigned int *)0x10002000)
 
 __attribute__((section(".text._quantMatrixExtension")))
 void _quantMatrixExtension(MpegDec *v)

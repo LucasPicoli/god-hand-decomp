@@ -9,14 +9,13 @@ extern "C" {
 #include "godhand/cOl40.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/cObjBase.h"
 #include "godhand/espSys.h"
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
 
 extern const cCollBoxFaces D_00422D00;
-extern char D_005CAE50[];
 extern char D_003C3FF8[];
 
 extern void func_001851C0(void *arg0, unsigned int arg1);
@@ -147,7 +146,7 @@ int func_00183980(cOl40 *self)
             cVec_set4(&ofs, 0.0f, 10.0f, 0.0f, 1.0f);
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
             faces = D_00422D00;
-            func_0012EAD8(D_005CAE50, self, self->base.mtx, &ofs, &rot, &size,
+            func_0012EAD8(&D_005CAE50, self, self->base.mtx, &ofs, &rot, &size,
                           &faces.face[0], &faces.face[1], &faces.face[2],
                           &faces.face[3], &faces.face[4], &faces.face[5]);
         }

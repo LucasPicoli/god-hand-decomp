@@ -2,9 +2,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/cGameObj.h"
+#include "godhand/newlibString.h"
 
 extern char *D_00754C38;
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];

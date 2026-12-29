@@ -1,20 +1,20 @@
 #include "godhand/menuCtl.h"
 
-extern void func_0031C900(int);
-extern int func_0032DC58(int);
-extern void func_0032D6F0(int);
+extern void func_0031C900(void *);
+extern int func_0032DC58(void *);
+extern void func_0032D6F0(void *);
 
 __attribute__((section(".text.func_00381CE0")))
-void func_00381CE0(int unused, SlotInfoA *slot)
+void func_00381CE0(MenuCtl *unused, MenuSndInfo *info)
 {
-    int buf;
+    void *buf;
 
-    if (slot->handle == 0)
+    if (info->ply == 0)
         return;
-    if (func_0032DC58(slot->handle) != 5)
+    if (func_0032DC58(info->ply) != 5)
         return;
-    func_0032D6F0(slot->handle);
-    buf = slot->buf;
-    slot->handle = 0;
+    func_0032D6F0(info->ply);
+    buf = info->buf;
+    info->ply = 0;
     func_0031C900(buf);
 }

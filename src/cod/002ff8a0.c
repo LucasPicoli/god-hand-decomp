@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/drawQueue.h"
 
-extern int D_00754C80;
 extern void func_002FA620(int, int, int);
-extern void func_0031A650(int *, int, int, int, int);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -80,7 +79,7 @@ void func_002FF8A0(char *o, int b, int p2, int p3, int p4) {
     if (p4 == 2) {
         func_002FA620(a, b, 0x3C00);
     }
-    func_0031A650(&D_00754C80, a, b, p2, p3);
+    func_0031A650(&D_00754C80, a, b, (void *)p2, (void *)p3);
     if (p4 == 1) {
         func_002FA620(a, b, 0x3C00);
     }

@@ -6,10 +6,8 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
-
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 
 /* A turn in place. It sets CEM00_FLAG2_ATTACKING each frame. Step 0 picks the
  * turn motion for the enemy type and the facing to turn to (enemies 0x209 and

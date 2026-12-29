@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/rand.h"
 
 extern float func_0031CF30(void);
-extern int irand(void);
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -4,6 +4,8 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 /* func_0010EE80 — 0x0010EE80, 880 B — sn-2.95.3-136.
  * +0x2F6 phase machine; template src/cod/00111750.c. */
@@ -13,13 +15,9 @@ extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 
 extern void func_00129578(void *a0);
 
-extern void func_00124EC0(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void func_0010A438(void *a0);
 
@@ -93,8 +91,8 @@ void func_0010EE80(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
             pl00_clearMotionCam(s1, 1, 0);
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if ((s1->seqFlags & 0x100) != 0) {

@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);

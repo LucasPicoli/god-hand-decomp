@@ -1,5 +1,7 @@
 /* cygnus-2.96: MWSFSFX_CnvFrmInfToSfx, fills an sfx frame request from a decoded frame: format, picture and
  * timing fields, then hands the frame back. */
+#include "godhand/mwsfd.h"
+
 typedef struct {
     char pad0[8];
     int fmt; /* 0x08 */
@@ -23,7 +25,6 @@ extern int func_00346FA0(MwsfdFrm *frm, SfxReq *req);
 extern void mwsfsfx_SetSfxInfTag(char *h, MwsfdFrm *frm, SfxReq *req);
 extern void mwsfsfx_SetFrmDetail(char *h, SfxReq *req);
 extern int MWSFD_IsColAdjFrame(char *h, MwsfdFrm *frm);
-extern int MWSFD_GetFxType(char *h, int stm);
 extern void mwsfsfx_DecideCompoMode(char *h, MwsfdFrm *frm);
 
 __attribute__((section(".text.MWSFSFX_CnvFrmInfToSfx")))
@@ -42,6 +43,6 @@ void MWSFSFX_CnvFrmInfToSfx(char *h, MwsfdFrm *frm, SfxReq *req)
     req->f88 = f88;
     req->f8C = f8C;
     req->f90 = MWSFD_IsColAdjFrame(h, frm);
-    req->f94 = MWSFD_GetFxType(h, frm->stm);
+    req->f94 = MWSFD_GetFxType((MwsfdHn *)h, frm->stm);
     mwsfsfx_DecideCompoMode(h, frm);
 }

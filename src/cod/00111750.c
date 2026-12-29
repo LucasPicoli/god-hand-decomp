@@ -8,12 +8,13 @@
 #include "godhand/pl00.h"
 #include "godhand/player.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cEm00Fn.h"
 
-extern int irand(void);
 extern void cEm00_armAttackVolume(void *a0);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int SetCustomIDDispOneOrAll_1EE1C0();
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -22,12 +23,9 @@ extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
-extern void func_00124EC0(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
 extern char D_005864F0[];
-extern void func_00274FE8(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -98,8 +96,8 @@ void func_00227FE8(void *a0)
         if (moveMotion(s1) != 0) {
             func_002705D8(s1);
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if ((s1->seqFlags & 0x10) && s1->timerC == 0) {
             s1->step += 1;
         }
@@ -119,8 +117,8 @@ void func_00227FE8(void *a0)
         if (moveMotion(s1) != 0) {
             func_002705D8(s1);
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     func_00260B30(a0);
@@ -272,8 +270,8 @@ void func_00111750(void *a0)
             s1->base.step = 0;
             s1->base.stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     func_0010A438(s1);
@@ -381,8 +379,8 @@ void func_0025C5D8(void *a0)
                 func_00274FE8(s0);
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     default:
         break;

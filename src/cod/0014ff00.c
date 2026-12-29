@@ -9,10 +9,10 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
 #include "godhand/Poker.h"
+#include "godhand/drawQueue.h"
 
-extern unsigned char D_005864F0[];
-extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern int D_005E8658;
 extern void func_002BECB0();
 extern int D_00747470;
@@ -20,24 +20,25 @@ extern void classFADE_kill(void *p);
 extern void cGameObjSortEnt_unguardedLinearInsert();
 
 __attribute__((section(".text.func_0014FF00")))
-void func_0014FF00(int a0, unsigned int a1, int a2, int a3)
+void func_0014FF00(DrawList *list, unsigned int prio, void *start, void *end)
 {
     unsigned int count;
     unsigned int n;
-    int entry;
+    unsigned long *tag;
     long next;
     long v;
 
-    count = *(unsigned int *)((char *)a0 + 0x20);
-    n = (count < a1) ? count : a1;
-    entry = *(int *)a0 + ((count - n) << 4);
-    next = *(unsigned int *)((char *)entry + 4);
-    *(long *)entry = ((long)a2 << 32) | 0x20000000;
-    v = *(long *)a3;
+    count = list->num;
+    n = (count < prio) ? count : prio;
+    tag = list->tag[count - n];
+    next = ((unsigned int *)tag)[1];    /* cast: the tag's upper word, its address (lwu) */
+    /* (long)(int): an address goes into the upper word */
+    *tag = ((long)(int)start << 32) | 0x20000000;
+    v = *(long *)end;                   /* casts: end starts with its DMA tag */
     v = v & 0xFFFFFFF;
     v = v | 0x20000000;
     v = v | (next << 32);
-    *(long *)a3 = v;
+    *(long *)end = v;
 }
 
 __attribute__((section(".text.func_001889C8")))
@@ -102,9 +103,9 @@ void func_001B7BB8(cOmBase *self)
     self->flags0 |= COMBASE_F0_DROPPED;
     if (cOmBase_canItemDrop(self) == 1) {
         if (self->dropItem != 0xFFFF) {
-            cEmManage_CreateItem(&D_005864F0, (int)self->pos, self->dropItem, 0);
+            cEmManage_CreateItem(&D_005864F0, self->pos, self->dropItem, 0);
         } else {
-            cEmManage_CreateItem(&D_005864F0, (int)self->pos, 0xFFFF, 0);
+            cEmManage_CreateItem(&D_005864F0, self->pos, 0xFFFF, 0);
         }
     }
 }

@@ -2,27 +2,20 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cObjBase.h"
 #include "godhand/Slot2.h"
+#include "godhand/seqNode.h"
+#include "godhand/scrollLayer.h"
+#include "godhand/drawQueue.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_001E7E68(void *dst, void *a, void *b, int n);
-extern void Scroll_showLayerBySelector(void *a0, int a1);
-extern unsigned char D_0076CF20[];
-extern void func_0037C5C8(void *slot, void *obj, int bit);
-extern void func_0037C6A0(void *slot);
-extern void func_0037C5F8(void *slot, void *obj, int bit);
-extern void cmdParaPch(void *slot, void *obj, int bit);
 extern void cIDBase_buildEntries(int a0, int a1, int a2);
 extern void cIDBase_linkParents(int a0);
 extern void ColiseumBattle_DefeatAllEnemies(void *a0);
 extern void cEmSetParam_setEm(void *a0, int a1);
 extern void cEmWrap_StartAction(void *a0);
 extern char D_00586AB0[];
-extern int D_007476B0;
-extern char D_00754C80[];
 extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
-extern void func_0031A600(void *queue, int kind, int id, void *start);
-extern void func_0031A650(void *queue, int kind, int id, void *start, void *end);
 
 /* sn-2.95.3-136 */
 
@@ -84,34 +77,34 @@ void Slot1_Initialize(void *this, unsigned short id, void *p0, void *p1,
 /* sn-2.95.3-136 */
 
 __attribute__((section(".text.func_0037C4C0")))
-void func_0037C4C0(void *obj)
+void func_0037C4C0(SeqCmd *c)
 {
-    char *p;
+    SeqNode *n;
     int i;
     unsigned short f;
 
-    p = (char *)D_0076CF20;
-    for (i = 0x32; i >= 0; i--, p += 0x50) {
-        if (*(unsigned short *)(p + 0x0) == 0) continue;
-        if ((*(unsigned char *)(p + 0x5) & *(unsigned char *)((char *)obj + 0xD)) == 0) continue;
-        if (*(int *)(p + 0x10) != *(int *)((char *)obj + 0x4)) continue;
-        f = *(unsigned short *)((char *)obj + 0x2A);
+    n = D_0076CF20;
+    for (i = SEQ_NUM - 1; i >= 0; i--, n++) {
+        if (n->flags == 0) continue;
+        if ((n->kind & c->mask) == 0) continue;
+        if (n->owner != c->owner) continue;
+        f = c->tbl.paraChg;
         if (f & 1) {
-            func_0037C5C8(p, obj, 1);
+            func_0037C5C8(n, c, 1);
         }
         if (f & 2) {
-            func_0037C5C8(p, obj, 2);
+            func_0037C5C8(n, c, 2);
         }
-        if (*(unsigned char *)((char *)obj + 0xD) & 8) {
+        if (c->mask & SEQCMD_M_SEQUENCE) {
             if (f & 3) {
-                func_0037C6A0(p);
+                func_0037C6A0(n);
             }
         }
         if (f & 4) {
-            func_0037C5F8(p, obj, 4);
+            func_0037C5F8(n, c, 4);
         }
         if (f & 8) {
-            cmdParaPch(p, obj, 8);
+            cmdParaPch(n, c, 8);
         }
     }
 }

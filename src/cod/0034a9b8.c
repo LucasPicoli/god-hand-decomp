@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/Sfd.h"
 
-typedef signed char Sint8;
-typedef signed int  Sint32;
+#include "godhand/criSjIf.h"
 
 typedef struct {
     Sint8  pad0[8204];

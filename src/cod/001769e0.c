@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
+#include "godhand/cOmBaseFn.h"
 extern char D_004212E8[];
 extern int SetField214PtrThenInit_1B6F38();
-extern int cOmBase_checkDamage();
 extern char D_004213C0[];
 extern int ResetField214FreeField180_1C2820();
 extern char D_004214A8[];
@@ -63,7 +63,7 @@ void func_00177488(void *a0) {
     int *s1 = (int *)((char *)a0 + 0x600);
     int s3 = 0;
     do {
-        int r = cOmBase_checkDamage(a0, *s1);
+        int r = cOmBase_checkDamage(a0, (struct cDamageTake *)*s1);
         if (r == 1) {
             int *obj = (int *)*s1;
             int v1 = (int)*(unsigned short *)s2 - *(int *)((char *)obj + 0x4C);

@@ -1,17 +1,16 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd039.o :: sceCdReadClock */
 
-typedef unsigned int u_int;
 typedef struct { char b[8]; } T8;
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
-                         void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
 
 __attribute__((section(".text.sceCdReadClock")))
@@ -21,7 +20,7 @@ int sceCdReadClock(void *rtc)
 
     if (!_sceCd_scmd_prechk(15))
         return 0;
-    if (sceSifCallRpc(&D_003FA1C0, 1, 0, 0, 0, D_003F9840, 16, 0, 0) < 0) {
+    if (sceSifCallRpc((sceSifClientData *)&D_003FA1C0, 1, 0, 0, 0, D_003F9840, 16, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return 0;
     }

@@ -3,10 +3,7 @@
 /* ee-2.9-991111 */
 
 #include <godhand/sync.h>
-
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
-typedef int u_long128 __attribute__((mode(TI)));
+#include "godhand/eetypes.h"
 
 typedef struct {
     u_long NLOOP:15;

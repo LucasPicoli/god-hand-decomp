@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criDtr.h"
-#include "godhand/Sfd.h"
+#include "godhand/sftim.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
@@ -8,8 +8,7 @@ extern void func_00337398(int);
 extern int DTX_CallUrpc(int, int *, int, int, int);
 extern int D_00457308;
 extern int D_00457340;
-extern int GetArrayElemA0C_35A1C8(int, int);
-extern int Obj35C0_GetIndexed_1F30_C338(int, int);
+extern int Obj35C0_GetIndexed_1F30_C338(SftimHn *hn, int stage);
 
 __attribute__((section(".text.PS2RNA_Destroy")))
 void PS2RNA_Destroy(int a0) {
@@ -36,42 +35,42 @@ void PS2RNA_Destroy(int a0) {
 }
 
 __attribute__((section(".text.sfsee_ExecFinAnaly")))
-void sfsee_ExecFinAnaly(int a) {
-    int *obj;
-    int *q = (int *)(a + 0x36B4);
-    int *r = (int *)(a + 0xDC4);
+void sfsee_ExecFinAnaly(SftimHn *hn) {
+    SfdSeekObj *obj;
+    SfseeSub *sub = &hn->see.sub;
+    SftimRec *rec = &hn->tim.rec[2];
     int updated;
-    obj = *(int **)(a + 0x36B0);
-    /* (void *): a is the handle's address */
-    if (SFCON_IsEndcodeSkip((void *)a) != 0) {
+
+    obj = hn->see.seekObj;
+    if (SFCON_IsEndcodeSkip(hn) != 0) {
         return;
     }
     updated = 0;
-    if (*(int *)((char *)obj + 0xDAC) <= 0) {
-        int idx = 0;
-        if (q[1] != -3) {
-            idx = *(int *)((char *)obj + 0xDD4);
+    if (obj->headPos <= 0) {
+        int pos = 0;
+        if (sub->unk04 != -3) {
+            pos = obj->seekPos;
         }
-        if (idx >= 0) {
-            int rr = sfsee_GetInSjReadTot(a);
-            if (rr != -1) {
-                *(int *)((char *)obj + 0xDAC) = idx + rr;
+        if (pos >= 0) {
+            int tot = sfsee_GetInSjReadTot(hn);
+            if (tot != -1) {
+                obj->headPos = pos + tot;
                 updated = 1;
             }
         }
     }
-    if (*(int *)((char *)obj + 0xDB0) <= 0) {
-        int t = r[9];
-        if (t > 0) {
-            *(int *)((char *)obj + 0xDB0) = t;
+    if (obj->time <= 0) {
+        int time = rec->time;
+        if (time > 0) {
+            obj->time = time;
             updated = 1;
-            *(int *)((char *)obj + 0xDB4) = r[10];
+            obj->unit = rec->unit;
         }
     }
     if (updated == 0) {
         return;
     }
-    sfsee_UpdateEByteRate(a);
+    sfsee_UpdateEByteRate(hn);
 }
 
 int MWSFSVM_Error(void *);
@@ -97,8 +96,8 @@ int mwsfcre_AttachPicUsrBuf(int a0) {
 }
 
 __attribute__((section(".text.sfxzmv_MakeCnvZTbl")))
-void sfxzmv_MakeCnvZTbl(int a0, int a1, int a2, int a3) {
-    int s3 = a3 + 0x400;
+void sfxzmv_MakeCnvZTbl(int a0, int a1, int a2, char *a3) {
+    char *s3 = a3 + 0x400;
     func_003A52F0(a3, 0, 0x400);
     func_00360280(a0, a1, a2, s3);
     if (*(int*)(a0 + 0x44) == 0) {
@@ -108,40 +107,43 @@ void sfxzmv_MakeCnvZTbl(int a0, int a1, int a2, int a3) {
             sfxzmv_MakeZ32TblFromOrgZ32(a0, s3, a3);
         }
     } else {
-        (*(void(**)(int, int, float, float))(a0 + 0x44))(s3, a3, *(float*)(a0 + 0x3C), *(float*)(a0 + 0x40));
+        (*(void(**)(char *, char *, float, float))(a0 + 0x44))(
+            s3, a3, *(float*)(a0 + 0x3C), *(float*)(a0 + 0x40));
     }
 }
 
 __attribute__((section(".text.sfmps_AdjustAvPlay")))
-void sfmps_AdjustAvPlay(int a0) {
-    int s1 = *(int*)(a0 + 0x1F7C);
-    if (GetArrayElemA0C_35A1C8(a0, 6) && GetArrayElemA0C_35A1C8(a0, 0x50)
-        && !SFBUF_GetWTot(a0, 2) && *(int*)(s1 + 8) == 0
-        && Obj35C0_GetIndexed_1F30_C338(a0, 6)) {
-        SFSET_SetCond(a0, 6, 0);
+void sfmps_AdjustAvPlay(SftimHn *hn) {
+    SfdSjTbl *mps = hn->ch.sjTbl;
+
+    if (GetArrayElemA0C_35A1C8(hn, 6) && GetArrayElemA0C_35A1C8(hn, 0x50)
+        && !SFBUF_GetWTot(hn, 2) && mps->f08 == 0
+        && Obj35C0_GetIndexed_1F30_C338(hn, 6)) {
+        SFSET_SetCond(hn, 6, 0);
     }
-    if (GetArrayElemA0C_35A1C8(a0, 5) && GetArrayElemA0C_35A1C8(a0, 0x4F)
-        && !SFBUF_GetWTot(a0, 1) && *(int*)(s1 + 4) == 0
-        && Obj35C0_GetIndexed_1F30_C338(a0, 7)) {
-        SFSET_SetCond(a0, 5, 0);
+    if (GetArrayElemA0C_35A1C8(hn, 5) && GetArrayElemA0C_35A1C8(hn, 0x4F)
+        && !SFBUF_GetWTot(hn, 1) && mps->f04 == 0
+        && Obj35C0_GetIndexed_1F30_C338(hn, 7)) {
+        SFSET_SetCond(hn, 5, 0);
     }
 }
 
 __attribute__((section(".text.sfmpv_IsSkip")))
-int sfmpv_IsSkip(int a0, int a1) {
-    int p = *(int*)(a0 + 0x1FC0);
-    int q = p + 0x8C;
-    int p2, r;
-    if (GetArrayElemA0C_35A1C8(a0, 0x2F) == 1) return 1;
-    if (GetArrayElemA0C_35A1C8(a0, 0x27) == 1) return 0;
-    if (*(signed char*)(q + 0x58) != 0) return *(int*)(p + 0x16C);
-    p2 = *(int*)(q + 0x18);
-    if (sfmpv_IsSeekSkip(a0) != 0) r = 1;
-    else if (sfmpv_IsPtypeSkip(a0, p2) != 0) r = 1;
-    /* (struct SftimHn *), (SjChunk *): the handle and the chunk are ints here */
-    else if (sfmpv_IsEmptyBpic((struct SftimHn *)a0, p2, (SjChunk *)a1) != 0) r = 1;
-    else if (sfmpv_IsDefect(a0, p2) != 0) r = 1;
-    else r = (sfmpv_IsLate(a0, p2) != 0);
-    sfmpv_UpdateDefect(a0, q, r);
+int sfmpv_IsSkip(SftimHn *hn, SjChunk *ck) {
+    SfdWork *w = hn->mpv.work;
+    MpvPicAtr *pic = &w->pic;
+    int picType, r;
+
+    if (GetArrayElemA0C_35A1C8(hn, 0x2F) == 1) return 1;
+    if (GetArrayElemA0C_35A1C8(hn, 0x27) == 1) return 0;
+    /* (signed char *): retail tests only the low byte (0x353400) */
+    if (*(signed char *)&pic->picStruct != 0) return w->f16C;
+    picType = pic->picType;
+    if (sfmpv_IsSeekSkip(hn) != 0) r = 1;
+    else if (sfmpv_IsPtypeSkip(hn, picType) != 0) r = 1;
+    else if (sfmpv_IsEmptyBpic(hn, picType, ck) != 0) r = 1;
+    else if (sfmpv_IsDefect(hn, picType) != 0) r = 1;
+    else r = (sfmpv_IsLate(hn, picType) != 0);
+    sfmpv_UpdateDefect(hn, pic, r);
     return r;
 }

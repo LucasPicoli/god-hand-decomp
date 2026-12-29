@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern int D_00747A2C;
+#include "godhand/gameWork.h"
+
 extern int Getplayer(void);
 extern void SeEmitter_update(void *a0);
 
@@ -15,7 +16,7 @@ void func_002CB128(void *a0) {
     char *p = (char *)a0;
     int *q;
 
-    if (D_00747A2C < 0) {
+    if (D_00747A2C.unk00 < 0) {
         return;
     }
     if (*(int *)(p + 0x28) == 0) {

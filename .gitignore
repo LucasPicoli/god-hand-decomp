@@ -3296,7 +3296,6 @@
 !include/godhand/cOmWeapon.h
 !include/godhand/cSaveLoad.h
 !include/godhand/cSceAtManager.h
-!include/godhand/cSceAtUnit.h
 !include/godhand/cScenario.h
 !include/godhand/cSeData.h
 !include/godhand/cSnd.h
@@ -3355,7 +3354,6 @@
 !include/godhand/cOmBreakable.h
 !include/godhand/adxHdr.h
 !include/godhand/SfdYuv.h
-!include/godhand/SfdDec.h
 !include/godhand/sftimTrk.h
 !include/godhand/mwsfPlay.h
 !include/godhand/espSpawn.h
@@ -3374,17 +3372,14 @@
 !include/godhand/sfdPlane.h
 !include/godhand/iopModStop.h
 !include/godhand/sfbufCnt.h
-!include/godhand/sfadxtHn.h
 !include/godhand/devPath.h
 !include/godhand/ac3Hdr.h
-!include/godhand/tweenSet.h
 !include/godhand/timerCounter.h
+!include/godhand/eeRegs.h
 !include/godhand/sftrnHn.h
 !include/godhand/sfdSys.h
 !include/godhand/seqTrack.h
 !include/godhand/mwsfsvr.h
-!include/godhand/mwsfReq.h
-!include/godhand/mwPlyOpen.h
 !include/godhand/ehFrameObj.h
 !include/godhand/cloth.h
 !include/godhand/clothInit.h
@@ -3402,17 +3397,12 @@
 !include/godhand/adxPd.h
 !include/godhand/adxInit.h
 !include/godhand/lsc.h
-!include/godhand/StmQuery.h
-!include/godhand/StmPos.h
 !include/godhand/StageBuf.h
 !include/godhand/SndVol.h
-!include/godhand/SndSlotInit.h
 !include/godhand/SndSlot.h
 !include/godhand/SndReq.h
 !include/godhand/SndCue.h
-!include/godhand/SfdPlay.h
 !include/godhand/SfdLibWork.h
-!include/godhand/SfdHn.h
 !include/godhand/Obj3290Pool.h
 !include/godhand/NameTable.h
 !include/godhand/MpvDec.h
@@ -3430,7 +3420,6 @@
 !include/godhand/cCockItem.h
 !include/godhand/cCockGetPoint.h
 !include/godhand/WaveObj.h
-!include/godhand/MarkPanel.h
 !include/godhand/cOmHitVolume.h
 !include/godhand/cRecordIndex.h
 !include/godhand/cOl2b.h
@@ -3487,7 +3476,6 @@
 !include/godhand/Sfd.h
 !include/godhand/SmoData.h
 !include/godhand/ResPack.h
-!include/godhand/CriTrackSet.h
 !include/godhand/CriServer.h
 !include/godhand/SndEntry.h
 !include/godhand/MixChannel.h
@@ -3821,8 +3809,6 @@
 !include/godhand/motion.h
 !include/godhand/mtx.h
 !include/godhand/padWork.h
-!include/godhand/mwsfHn.h
-!include/godhand/mwsfViews.h
 !include/godhand/mwsfd.h
 !include/godhand/pack.h
 !include/godhand/player.h
@@ -4680,7 +4666,6 @@
 !src/cod/001f0a28.c
 !src/cod/001f1148.c
 !src/cod/002006b8.c
-!include/godhand/cGrid.h
 !include/godhand/libm.h
 !include/godhand/drawPrim.h
 !include/godhand/drawQueue.h
@@ -4688,6 +4673,7 @@
 !include/godhand/cSubScr.h
 !include/godhand/cOmTwoVol.h
 !include/godhand/quat.h
+!include/godhand/cSubScrMap.h
 !include/godhand/cSubScrMenu.h
 !include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h
@@ -5032,10 +5018,10 @@
 !include/godhand/sceFs.h
 !include/godhand/typeinfo.h
 !include/godhand/cOl29.h
-!include/godhand/cOmScrfix.h
 !include/godhand/cVecOps.h
 !include/godhand/espLight.h
 !include/godhand/fClamp.h
 !include/godhand/gpPoly.h
+!include/godhand/kagePacket.h
 !include/godhand/omBoxFollow.h
 !include/godhand/cOmBaseFn.h

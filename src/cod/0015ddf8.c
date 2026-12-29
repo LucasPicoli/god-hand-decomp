@@ -6,7 +6,7 @@
  * first image, at tbp) and pkt[1] (its first CLUT, at cbp), relocating the
  * file's block pointers the first time, and copy its TEX0 register to out. */
 __attribute__((section(".text.func_0015DDF8")))
-void func_0015DDF8(TexUpPacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *out)
+void func_0015DDF8(GsLoadImagePacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *out)
 {
     TexUpBlock *img = (TexUpBlock *)((char *)file + file->images);
     TexUpBlock *clut = (TexUpBlock *)((char *)file + file->cluts);
@@ -30,14 +30,14 @@ void func_0015DDF8(TexUpPacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *
     pkt[0].dmaTag = 0x10000006;
     pkt[0].vifFlush = 0x11000000;
     pkt[0].vifDirect = 0x50000006;
-    pkt[0].regs.qw[0] = s->qw[0];
-    pkt[0].regs.r.gifTag[0] = 0x1000000000000004;
-    pkt[0].regs.qw[1] = s->qw[1];
-    pkt[0].regs.r.bitbltbufDst += tbp;
-    pkt[0].regs.qw[2] = s->qw[2];
-    pkt[0].regs.qw[3] = s->qw[3];
-    pkt[0].regs.qw[4] = s->qw[4];
-    pkt[0].regs.qw[5] = s->qw[5];
+    pkt[0].u.regs.qw[0] = s->qw[0];
+    pkt[0].u.regs.r.gifTag[0] = 0x1000000000000004;
+    pkt[0].u.regs.qw[1] = s->qw[1];
+    pkt[0].u.regs.r.bitbltbufDst += tbp;
+    pkt[0].u.regs.qw[2] = s->qw[2];
+    pkt[0].u.regs.qw[3] = s->qw[3];
+    pkt[0].u.regs.qw[4] = s->qw[4];
+    pkt[0].u.regs.qw[5] = s->qw[5];
     pkt[0].refTag = (s->r.imageTagLo & 0x7FFF) | 0x30000000 | ((unsigned long)((unsigned int)(s + 1) & 0x0FFFFFFF) << 32);
     pkt[0].vifNop = 0;
     pkt[0].vifDirectImage = (s->r.imageTagLo & 0x7FFF) | 0x50000000;
@@ -53,14 +53,14 @@ void func_0015DDF8(TexUpPacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *
     pkt[1].dmaTag = 0x10000006;
     pkt[1].vifFlush = 0x11000000;
     pkt[1].vifDirect = 0x50000006;
-    pkt[1].regs.qw[0] = s->qw[0];
-    pkt[1].regs.r.gifTag[0] = 0x1000000000008004;
-    pkt[1].regs.qw[1] = s->qw[1];
-    pkt[1].regs.r.bitbltbufDst = cbp;
-    pkt[1].regs.qw[2] = s->qw[2];
-    pkt[1].regs.qw[3] = s->qw[3];
-    pkt[1].regs.qw[4] = s->qw[4];
-    pkt[1].regs.qw[5] = s->qw[5];
+    pkt[1].u.regs.qw[0] = s->qw[0];
+    pkt[1].u.regs.r.gifTag[0] = 0x1000000000008004;
+    pkt[1].u.regs.qw[1] = s->qw[1];
+    pkt[1].u.regs.r.bitbltbufDst = cbp;
+    pkt[1].u.regs.qw[2] = s->qw[2];
+    pkt[1].u.regs.qw[3] = s->qw[3];
+    pkt[1].u.regs.qw[4] = s->qw[4];
+    pkt[1].u.regs.qw[5] = s->qw[5];
     pkt[1].refTag = (s->r.imageTagLo & 0x7FFF) | 0x30000000 | ((unsigned long)((unsigned int)(s + 1) & 0x0FFFFFFF) << 32);
     pkt[1].vifNop = 0;
     pkt[1].vifDirectImage = (s->r.imageTagLo & 0x7FFF) | 0x50000000;

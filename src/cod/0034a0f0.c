@@ -11,10 +11,10 @@ extern int func_0034A3E0(void *sf, int nch, int len);
 extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 
 __attribute__((section(".text.sfadxt_AdjustSync")))
-void sfadxt_AdjustSync(SfdHn *sf, void *data, int len, int *out)
+void sfadxt_AdjustSync(SftimHn *sf, void *data, int len, int *out)
 {
     SftimWork *buf = &sf->tim;
-    SfdAdxt *ax = (SfdAdxt *)sf->adxt;
+    SfdAdxt *ax = sf->aud.adxt;
     int nch, ntr, flag, end, tmp;
     int pos0, pos1, d, n, rem, done;
 

@@ -31,6 +31,9 @@ extern EspDataBank D_00741DC8;
 /* Look up entry index of the resource table; 0 when it is missing. */
 int func_00306C78(void **table, unsigned int index, void *out1, void *out2);
 
+/* *output = motion number motion of resource index; 0 (and *output 0) when it is missing. */
+int func_00306CC8(void **table, unsigned int index, int motion, void *output);
+
 /* Address of resource index of a block in *out; 0 (and *out 0) when it is missing. */
 int func_00306A48(EspDataBlock *blk, unsigned int index, void **out);
 

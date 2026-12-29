@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.mwsfcre_SetupInnerPicUsrBuf")))
 void mwsfcre_SetupInnerPicUsrBuf(void *a0, int a1, int a2, int a3) {
@@ -10,7 +11,7 @@ void mwsfcre_SetupInnerPicUsrBuf(void *a0, int a1, int a2, int a3) {
 }
 
 __attribute__((section(".text.cmdParaPch")))
-void cmdParaPch(void *a0, void *a1) {
-    *(short *)((char *)a0 + 0x48) = *(short *)((char *)a1 + 0x3c);
-    *(short *)((char *)a0 + 0x06) = (unsigned short)(*(unsigned short *)((char *)a0 + 0x06) | 0x4);
+void cmdParaPch(SeqNode *n, SeqCmd *c, unsigned short m) {
+    n->dopPch = c->tbl.dopPch;
+    n->sub |= 0x4;
 }

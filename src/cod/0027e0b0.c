@@ -5,12 +5,12 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern float cEmManage_GetSpeedRate(void *mgr);
 extern cOmBase *Getplayer(void);
 extern void func_0027E228(void *self);
 extern void cModel_ScrollTexture(void *self, float f);
-extern void cObjBase_SetSeqEffect(void *self);
 extern void func_0027E950(void *self);
 extern void cModel_calcParts(void *self);
 extern void IK_InverseKinematics(void *ik, void *self);
@@ -74,7 +74,7 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     else
         arg = f0;
     fp((int)(s0 + arg));
-    cObjBase_SetSeqEffect(self);
+    cObjBase_SetSeqEffect((cObjBase *)self);
     func_0027E950(self);
     cModel_calcParts(self);
     IK_InverseKinematics(s0 + 0x448, self);

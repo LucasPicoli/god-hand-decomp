@@ -24,7 +24,4 @@ typedef struct SftimTrk {
 } SftimTrk;
 typedef char SftimTrk_size_check[sizeof(SftimTrk) == 0x20 ? 1 : -1];
 
-/* The stream clock offset the tracker keeps in the handle (-1 = unset). */
-#define SFTIM_HN_CLOCKBASE(hn)  (*(long *)((char *)(hn) + 0x150))
-
 #endif

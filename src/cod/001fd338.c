@@ -3,8 +3,7 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
-
-extern void sceVu0ApplyMatrix(cVec *out, void *mtx, cVec *in);
+#include "godhand/sceVu0.h"
 
 /* Rotate the unit Z axis by the facing `dir` and store the result as the hit vector. */
 __attribute__((section(".text.cDamageGive_SetDmgGiveHitVecDir")))

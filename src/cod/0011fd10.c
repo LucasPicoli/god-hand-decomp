@@ -7,27 +7,20 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00.h"
 
 extern unsigned char D_005864F0[];
 extern int D_007474A8;
 
 extern void cEmManage_SetPlCatched(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern unsigned int irand(void);
 extern void func_002DB7A8(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
-extern void func_0012C348(void *a0, int a1);
-extern void func_0012C0F8(void *a0, int a1);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
-extern void func_00124EC0(void *a0);
-extern float fRand1_1(void);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void func_0010A438(void *a0);
 
 __attribute__((section(".text.func_0011FD10")))
@@ -98,8 +91,8 @@ void func_0011FD10(void *a0)
         s0->hitFlash = 5.0f;
         func_002DB7A8();
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s1 != 0) {
             if ((*(unsigned short *)(s1 + 0x3AC) & 3) != 0) {
                 switch (irand() % 3) {
@@ -125,8 +118,8 @@ void func_0011FD10(void *a0)
                 }
                 func_002A8578(s0, f1, f2, 0, 0.0f, 0, 0);
                 moveMotion(s0);
-                cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-                cObjBase_addNullSpeed(s0, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
             }
             func_0012C348(s0, 0);
             {
@@ -244,8 +237,8 @@ void func_0011FD10(void *a0)
         SetMotionStep(s0, s0->speedRate);
         func_00124EC0(s0);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 3) == 0) {
             break;
         }
@@ -297,8 +290,8 @@ void func_0011FD10(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     func_0010A438(s0);

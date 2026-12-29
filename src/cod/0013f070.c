@@ -1,14 +1,14 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
-extern void cIDBase_trans(void);
+#include "godhand/cIDBase.h"
+
 extern int D_0041DCC8[];
 extern void __builtin_delete(void);
-extern void cIDBase_move(void *);
 
 __attribute__((section(".text.Forward2AAC28_13F070")))
-void Forward2AAC28_13F070(void)
+void Forward2AAC28_13F070(cIDBaseObj *self)
 {
-    cIDBase_trans();
+    cIDBase_trans(self);
 }
 
 __attribute__((section(".text.SetVtable80WithConditionalForward_13F090")))
@@ -25,5 +25,5 @@ void UpdateLinkedFieldsAndMove_13F1C0(void *a0) {
         *(short *)(*(int *)((char *)a0 + 0x90) + 0x90) = *(unsigned short *)((char *)a0 + 0x9C);
         *(short *)(*(int *)((char *)a0 + 0x94) + 0x90) = *(unsigned short *)((char *)a0 + 0x9C);
     }
-    cIDBase_move(a0);
+    cIDBase_move((cIDBaseObj *)a0);
 }

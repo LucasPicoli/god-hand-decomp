@@ -3,27 +3,14 @@
 #include "godhand/sceFs.h"
 #include "godhand/eeKernel.h"
 
-typedef struct {
-    int sema;
-    void *dst;
-    int size;
-    int flags;
-    int mode;
-    char name[0x400];
-    int unit;
-} OpenPkt;
-
 extern void sceFsInit(void);
 extern int func_003B4158(void);
 extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
 
 extern int SignalSema_3B3EF8(void);
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
 extern int SignalSema(int id);
-
-extern OpenPkt D_0077FFC0;
 
 __attribute__((section(".text.sceOpen")))
 int sceOpen(const char *name, int flags, ...)
@@ -37,7 +24,7 @@ int sceOpen(const char *name, int flags, ...)
     int mode;
     int unit;
 
-    OpenPkt *q = &D_0077FFC0;
+    sceFsOpenPkt *q = &D_0077FFC0.open;
 
     _sceFsWaitS(0);
     if (!D_003FAEDC)

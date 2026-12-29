@@ -1,14 +1,14 @@
 /* cygnus-2.96: MWSF handle status / play time (0x346848..). */
 
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 #include "godhand/globals.h"
 
 __attribute__((section(".text.mwPlyGetStat")))
-int mwPlyGetStat(MwsfHn *mw)
+int mwPlyGetStat(MwsfdHn *mw)
 {
     int st = func_003468B8(mw);
 
-    if (mw->f2D8 == 1 && mw->f2DC == 1 && (mw->f2E8 == 2 || mw->f2E8 == 3) &&
+    if (mw->unk2D8 == 1 && mw->lpOn == 1 && (mw->lpStat == 2 || mw->lpStat == 3) &&
         (st == 1 || st == 3)) {
         st = 2;
     }
@@ -16,7 +16,7 @@ int mwPlyGetStat(MwsfHn *mw)
 }
 
 __attribute__((section(".text.func_003468B8")))
-int func_003468B8(MwsfHn *mw)
+int func_003468B8(MwsfdHn *mw)
 {
     int ok;
     int r;
@@ -38,7 +38,7 @@ int func_003468B8(MwsfHn *mw)
 }
 
 __attribute__((section(".text.func_00346968")))
-void func_00346968(MwsfHn *mw, int *time, int *tunit)
+void func_00346968(MwsfdHn *mw, int *time, int *tunit)
 {
     int ok;
 

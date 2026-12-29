@@ -1,20 +1,12 @@
 /* cygnus-2.96: find the next MPEG delimiter in the stream's ring, advance past the bytes before it,
  * and count them as data when any of the first three is nonzero. */
-#include "godhand/Sfd.h"
+#include "godhand/sftim.h"
 
-typedef struct SfdRingView {
-    char pad0[0x9A8];
-    long total;         /* 0x9A8 */
-    long data;          /* 0x9B0 */
-    char pad9B8[0x1FC8 - 0x9B8];
-    int sj;             /* 0x1FC8 */
-} SfdRingView;
-
-extern int SFBUF_RingGetRead(SfdRingView *sf, int sj, SfdRbSpan *r);
-extern void sfmpv_RingAddRead(SfdRingView *sf, int n);
+extern int SFBUF_RingGetRead(SftimHn *hn, int ch, SfdRbSpan *r);
+extern void sfmpv_RingAddRead(SftimHn *hn, int n);
 
 __attribute__((section(".text.sfmpv_GoDdelim")))
-int sfmpv_GoDdelim(SfdRingView *sf, int unused, int mask)
+int sfmpv_GoDdelim(SftimHn *hn, int unused, int mask)
 {
     SfdRbSpan r;
     int found;
@@ -24,7 +16,7 @@ int sfmpv_GoDdelim(SfdRingView *sf, int unused, int mask)
     int nz;
     char *q;
 
-    if (SFBUF_RingGetRead(sf, sf->sj, &r) != 0)
+    if (SFBUF_RingGetRead(hn, hn->mpv.ch, &r) != 0)
         return 0;
     if (r.len0 == 0)
         return 0;
@@ -40,7 +32,7 @@ int sfmpv_GoDdelim(SfdRingView *sf, int unused, int mask)
     } else {
         n = 0;
     }
-    sfmpv_RingAddRead(sf, n);
+    sfmpv_RingAddRead(hn, n);
     nz = 0;
     for (i = 0; i < (n < 4 ? n : 3); i++) {
         if (i < r.len0)
@@ -53,7 +45,7 @@ int sfmpv_GoDdelim(SfdRingView *sf, int unused, int mask)
         }
     }
     if (nz)
-        sf->data += n;
-    sf->total += n;
+        hn->skipped += n;
+    hn->rtotSj += n;
     return n;
 }

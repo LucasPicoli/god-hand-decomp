@@ -9,8 +9,6 @@
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 
-extern void MtxCopy(void *dst, void *src);
-extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
 typedef struct cOmBreakSlide {
@@ -27,7 +25,6 @@ typedef struct cOmBreakSlide {
 
 extern void func_0018FE60(char *p);
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
-extern unsigned char GetField_54_173900(unsigned char *a0);
 
 static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
 {
@@ -61,7 +58,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
 
             MtxInitRotVec(mtx, &rec->rot, 0);
             CopyVec3ToField30_147C40(mtx, &rec->pos);
-            MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
+            MtxMulScaleVec(mtx, mtx, &rec->scale);
             MtxCopy(rec->mtx, mtx);
         }
         rec->vel.y += rec->gravity * rate;

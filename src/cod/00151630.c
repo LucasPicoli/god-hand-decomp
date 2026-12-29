@@ -1,8 +1,7 @@
 #include "godhand/cRoomSave.h"
+#include "godhand/seqNode.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern char D_0076C8C0[];
 
 typedef struct {
     unsigned long k;
@@ -34,16 +33,16 @@ int func_002BED08(cRoomSave *self, unsigned long key)
 }
 
 __attribute__((section(".text.func_0037D0A8")))
-void *func_0037D0A8(int key)
+SeqLink *func_0037D0A8(int slotId)
 {
-    char *p;
+    SeqLink *p;
     int i;
 
     p = D_0076C8C0;
-    for (i = 0; i < 0x33; i++) {
-        if (*(unsigned short *)p != 0 && (p[5] & 1) == 0 && *(int *)(p + 0x14) == key)
+    for (i = 0; i < SEQ_NUM; i++) {
+        if (p->flags != 0 && (p->kind & 1) == 0 && p->slotId == slotId)
             return p;
-        p += 0x20;
+        p++;
     }
     return 0;
 }

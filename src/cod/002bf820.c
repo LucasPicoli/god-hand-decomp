@@ -1,9 +1,9 @@
 #include "godhand/globals.h"
-extern void *cIDBase(void *);
+#include "godhand/cIDBase.h"
 
 static inline void initIDBase(char *obj)
 {
-    cIDBase(obj + 0x20);
+    cIDBase((cIDBaseObj *)(obj + 0x20));
 }
 
 __attribute__((section(".text.func_002BF820")))

@@ -3,14 +3,13 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern unsigned int irand(void);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
 
 extern void func_0026BDD0(void *a0, int a1);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468, irand,
  * cCoreSave_getGameLevel, func_002A8578, Getplayer, cGameObj_SetTgtTurn and 6 more. */
@@ -54,8 +53,8 @@ __attribute__((section(".text.func_0022C1A8"))) void func_0022C1A8(cEm00 *self)
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         }
     }

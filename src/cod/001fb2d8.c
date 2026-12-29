@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cNode.h"
-
-extern unsigned char D_00747A50[];
+#include "godhand/gameWork.h"
 
 __attribute__((section(".text.cCoreSave_freeItem")))
 /* Free the remembered object with serial `id`. */
@@ -13,7 +12,7 @@ void cCoreSave_freeItem(cCoreSave *self, unsigned short id)
     unsigned short val;
     unsigned int i;
 
-    if (D_00747A50[1] == 0) return;
+    if (ROOM_AREA(D_00747A50) == 0) return;
     if (self->data == 0) return;
     item = self->data->item;
     i = 0;
@@ -81,19 +80,14 @@ void func_002832A0(char *obj, unsigned int mode)
     }
 }
 
-extern struct D007474A0 {
-    char pad[0x210];
-    int f210;
-} D_007474A0;
-
 __attribute__((section(".text.func_002A4ED8")))
 void func_002A4ED8(char *base)
 {
     char *p;
 
     p = base + 0x28000;
-    *(char **)(p + 0x2054) = base + ((D_007474A0.f210 & 1) * 0x15000 + 0x50);
-    base = base + ((D_007474A0.f210 & 1) * 0x15000 + 0x50);
+    *(char **)(p + 0x2054) = base + ((D_007474A0.frame & 1) * 0x15000 + 0x50);
+    base = base + ((D_007474A0.frame & 1) * 0x15000 + 0x50);
     base = base + 0x15000;
     *(char **)(p + 0x2058) = base;
 }

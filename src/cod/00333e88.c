@@ -4,11 +4,7 @@
 
 extern unsigned int strlen(const char *);
 
-typedef signed char    Sint8;
-typedef short          Sint16;
-typedef unsigned short Uint16;
-typedef int            Sint32;
-typedef unsigned char  Uint8;
+#include "godhand/criSjIf.h"
 
 #define SWP16(x) ((((x) >> 8) & 0xFF) | (((x) << 8) & ~0xFF))
 

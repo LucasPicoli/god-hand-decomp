@@ -2,10 +2,10 @@
 
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 #include "godhand/gsPacket.h"
 
 extern unsigned int fptoui(float f12);
-extern void *Gp_draw_polyG4(void *verts, unsigned int *colors, int n, int colorNo, int fontNo);
 
 /* Draw a flat quad at (x, y) of size (w, h) in the packed colour, with the
  * draw state's shift, scales and per-channel colour scales applied. */
@@ -15,7 +15,7 @@ void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, float x, float y, float w, f
     cScrVtx v[4];
     unsigned int col[4];
     unsigned int a, b, g, r;
-    void *pkt;
+    GpPolyG4Pkt *pkt;
     float k = (float)D_003C118C / SCR_BASE_HEIGHT;
     float x0 = x + self->shiftX;
     float y0 = (y + self->shiftY) * k;
@@ -36,7 +36,7 @@ void cScrSpriteDraw_drawPolyF(cScrSpriteDraw *self, float x, float y, float w, f
     col[0] = color;
 
     pkt = Gp_draw_polyG4(v, col, 1, self->colorNo, self->fontNo);
-    if (pkt != 0) *(long *)((char *)pkt + 0x40) = SCR_PKT_TAG;
+    if (pkt != 0) pkt->test.data = SCR_PKT_TAG;
 }
 
 #define SCR_TIM2_MAGIC  0x324D4954      /* "TIM2" */
@@ -51,7 +51,8 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
     cScrVtx v[2];
     cScrTexCfg cfg;
     unsigned int a, b, g, r;
-    void *pkt;
+    /* func_0015D6E8 and func_0015D168 return a packet with GpPolyFT4Pkt's head */
+    GpPolyFT4Pkt *pkt;
     float k = (float)D_003C118C / SCR_BASE_HEIGHT;
     float x0 = x + self->shiftX;
     float y0 = (y + self->shiftY) * k;
@@ -80,5 +81,5 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
         pkt = func_0015D6E8(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg, self->colorNo, self->fontNo);
     else
         pkt = func_0015D168(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg, self->colorNo, self->fontNo);
-    if (pkt != 0) *(long *)((char *)pkt + 0x1A0) = SCR_PKT_TAG;
+    if (pkt != 0) pkt->test.data = SCR_PKT_TAG;
 }

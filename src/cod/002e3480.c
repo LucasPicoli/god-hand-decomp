@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/espSys.h"
 
 extern void *InitObject_2FBCC8(void *this);
-extern void func_002D9F68(void *this, void *tbl, int n);
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -7,6 +7,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 /* The derived enemy's fall state, laid over cEm00.unk1560. */
 typedef struct cEmFallWork {
@@ -21,7 +22,6 @@ typedef struct cEmFallWork {
 #define EMFALL_WALL_RADIUS 0.4f
 #define EMFALL_FLOOR_RANGE 10.0f
 
-extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void cModel_calcParts(cModel *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(cModel *a0);

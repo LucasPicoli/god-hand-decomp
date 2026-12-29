@@ -1,12 +1,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -229,8 +228,8 @@ __attribute__((section(".text.func_00241500"))) void func_00241500(cEm00 *self)
             *(char *)(p + 0x617) = 1;
             *(float *)(p + 0x54C) = 3.0f;
             moveMotion(p);
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             {
                 int bit = *(int *)(p + 0x16D0) & 0x20000000;
                 int flg = bit != 0;
@@ -267,8 +266,8 @@ __attribute__((section(".text.func_00241500"))) void func_00241500(cEm00 *self)
             *(char *)(p + 0x617) = 1;
             *(float *)(p + 0x54C) = 3.0f;
             moveMotion(p);
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             {
                 float d = *(float *)(p + 0x600) - *(float *)(p + 0x5A8);
 

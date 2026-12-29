@@ -3,12 +3,11 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void *Getplayer(void);
-extern int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern int Obj0000_Get_Byte_2F4_EQ_1_10B5B8(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -385,8 +384,8 @@ __attribute__((section(".text.func_002147D0"))) void func_002147D0(cEm00 *self)
             if (moveMotion(p) != 0 && *(unsigned char *)(p + 0x2F7) != 2) {
                 func_002705D8(p);
             }
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
     }
     switch (*(int *)(p + 0x564)) {
         default: {

@@ -123,11 +123,11 @@ void DogRace_Load(DogRace *self)
         }
         order[4]->odds10 = t;
     }
-    func_001EBF50((char *)self, 0, 0);
-    func_001EBF50((char *)self, 1, 0);
-    func_001EBF50((char *)self, 2, 0);
-    func_001EBF50((char *)self, 3, 0);
-    func_001EBF50((char *)self, 4, 0);
+    func_001EBF50(self, 0, 0);
+    func_001EBF50(self, 1, 0);
+    func_001EBF50(self, 2, 0);
+    func_001EBF50(self, 3, 0);
+    func_001EBF50(self, 4, 0);
     /* name in its own block shares stack with the ranking block; with the other locals the frame grows by 0x40 */
     {
         char name[0x50];

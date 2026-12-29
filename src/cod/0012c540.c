@@ -3,13 +3,11 @@
 #include "godhand/effectPos.h"
 #include "godhand/globals.h"
 
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_00126770(void *a0);
 #include "godhand/motion.h"
+#include "godhand/pl00Fn.h"
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
-extern void func_0012C348(void *a0, int a1);
 extern void FollowObj_snapToPlayer(void *a0, int a1);
 extern void pl00_reset(void *a0);
 __attribute__((section(".text.func_0012C540"))) void func_0012C540(void *a0, int a1)

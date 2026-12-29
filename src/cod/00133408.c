@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cCollisionSolid.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/gameWork.h"
 
-extern char D_00747A50[];
 extern char D_005864F0[];
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
@@ -46,7 +45,7 @@ int func_00274F50(cGameObj *a0) {
     if ((a0->emNo ^ 0x21C) != 0) {
         return 0;
     }
-    if (*(unsigned short *)D_00747A50 != 0x403) {
+    if (D_00747A50 != 0x403) {
         return 0;
     }
     if (0.0f < *(float *)((char *)a0 + 0x1748)) {
@@ -76,7 +75,7 @@ int func_00274F50(cGameObj *a0) {
 
 /* Nonzero when the bounds amin..amax and bmin..bmax overlap; self isn't read. */
 __attribute__((section(".text.func_00133408")))
-int func_00133408(cGrid *self, float *amin, float *amax, float *bmin, float *bmax) {
+int func_00133408(cCollisionScroll *self, float *amin, float *amax, float *bmin, float *bmax) {
     if (amax[0] < bmin[0] || amin[0] > bmax[0])
         return 0;
     if (amax[2] < bmin[2] || amin[2] > bmax[2])

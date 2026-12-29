@@ -3,6 +3,7 @@
 /* sn-2.95.3-136, as: sn. */
 #include "godhand/cSnd.h"
 #include "godhand/Poker.h"
+#include "godhand/gameWork.h"
 
 extern void func_001DD910(void *a0, int a1);
 extern void SetBlendField4BCColor_1DDC60(void *a0, int a1);
@@ -14,7 +15,6 @@ extern void CustomIDOwner_placeCardKind(void *self, unsigned char kind, int on);
 extern void func_001DE050(char *self, int enabled);
 extern void func_001DEBF0(char *a0, unsigned char a1, int a2, int a3);
 extern void func_001DE858(char *self, unsigned char sel);
-extern int D_007474A0;
 
 /* GameWork's pad words: 0x1B0 holds the buttons pressed this frame, 0x1A0 the repeat edges. */
 static __inline__ long Pad_trig(char *gw) { return *(long *)(gw + 0x1B0); }

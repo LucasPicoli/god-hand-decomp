@@ -5,7 +5,11 @@
 extern "C" {
 
 #include "godhand/angle.h"
+#include "godhand/rand.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmWeapon.h"
@@ -15,25 +19,14 @@ extern "C" {
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cSnd.h"
+#include "godhand/effectPos.h"
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/vu0.h"
 
-/* No header declares these yet; the definitions' types (main's other units
- * declare them locally too). */
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern int cEm00_startHitUnitAim(cEm00 *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void KillEffect(int a0, int a1, int a2);
-extern void func_002717D0(void *a0);
-extern unsigned int func_00271EB0(cEm00 *self);
-extern int func_002740D8(char *a0);
-extern void func_00274FE8(void *a0);
+/* No header declares this yet; the definition's types. */
 extern void func_0027DB50(char *obj, unsigned int mode);
-extern int func_0026F1D8(void *a0);
-extern int irand(void);
 
 /* The frame: home * speedRate is built in tmp and returned in ret, as the
  * C++ operator* returns it, then assigned to nullSpeed (0025d0b8.c's form). */
@@ -140,7 +133,7 @@ void cEm00_stepKnockBack(cEm00 *self)
             self->home.x = 0.0f;
             self->home.y = 0.0f;
         }
-        if (func_002740D8((char *)self) != 0) { /* (char *): its definition takes a byte pointer */
+        if (func_002740D8(self) != 0) {
             if (irand() & 1)
                 self->unk17C3 = 1;
             else
@@ -433,7 +426,7 @@ void cEm00_stepKnockBack(cEm00 *self)
                 motB = EM_RES_REC(EM_RES(self), 0x385C);
                 if (self->unk744 != 0)
                     ForwardAnimParamPairByIndex_27EA50(self->unk744, 0x2B);
-                KillEffect((int)self, 1, 2);    /* its definition takes an int */
+                KillEffect(self, 1, 2);
                 self->emFlags2 &= ~0x20000000;
                 break;
             case 0x205: case 0x206: case 0x207: case 0x208: case 0x224: case 0x241:
@@ -506,7 +499,7 @@ void cEm00_stepKnockBack(cEm00 *self)
                 motB = EM_RES_REC(EM_RES(self), 0x3874);
                 if (self->unk744 != 0)
                     ForwardAnimParamPairByIndex_27EA50(self->unk744, 0x2E);
-                KillEffect((int)self, 1, 2);    /* its definition takes an int */
+                KillEffect(self, 1, 2);
                 self->emFlags2 &= ~0x20000000;
                 break;
             case 0x205: case 0x206: case 0x207: case 0x208: case 0x224: case 0x241:
@@ -627,7 +620,7 @@ void cEm00_stepKnockBack(cEm00 *self)
                 motB = EM_RES_REC(EM_RES(self), 0x3864);
                 if (self->unk744 != 0)
                     ForwardAnimParamPairByIndex_27EA50(self->unk744, 0x2C);
-                KillEffect((int)self, 1, 2);    /* its definition takes an int */
+                KillEffect(self, 1, 2);
                 break;
             case 0x205: case 0x206: case 0x207: case 0x208: case 0x224: case 0x241:
                 motA = EM_RES_REC(EM_RES(self), 0x16E0);
@@ -694,7 +687,7 @@ void cEm00_stepKnockBack(cEm00 *self)
                 motB = EM_RES_REC(EM_RES(self), 0x387C);
                 if (self->unk744 != 0)
                     ForwardAnimParamPairByIndex_27EA50(self->unk744, 0x2F);
-                KillEffect((int)self, 1, 2);    /* its definition takes an int */
+                KillEffect(self, 1, 2);
                 break;
             case 0x205: case 0x206: case 0x207: case 0x208: case 0x224: case 0x241:
                 motA = EM_RES_REC(EM_RES(self), 0x1700);

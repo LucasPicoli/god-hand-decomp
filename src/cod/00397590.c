@@ -1,10 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceDma.h"
 #include "godhand/eeKernel.h"
-
-#define D_ENABLER (*(volatile unsigned int *)0x1000F520)
-#define D_ENABLEW (*(volatile unsigned int *)0x1000F590)
-#define D_CTRL    (*(volatile unsigned int *)0x1000E000)
+#include "godhand/eeRegs.h"
 
 __attribute__((section(".text.sceDmaPause")))
 unsigned int sceDmaPause(volatile sceDmaChan *chan)

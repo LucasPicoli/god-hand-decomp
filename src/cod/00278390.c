@@ -10,6 +10,7 @@
 #include "godhand/vecInline.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 #define MOVE_F_PART_B     0x8000        /* moveFlags: show part B rather than part A */
 #define PART_F_HIDE       1             /* bit of a part's flag word at 0x380 */
@@ -21,7 +22,6 @@
 #define PART_FLAGS(part)    (*(unsigned int *)((part) + 0x380))
 
 extern void func_00278570(char *self);
-extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_00279B20(char *self);
 extern void cModel_calcParts(cModel *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);

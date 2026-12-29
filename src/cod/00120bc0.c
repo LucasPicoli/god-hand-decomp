@@ -3,19 +3,13 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cEm00.h"
 
 extern void cEmManage_SetPlCatched(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
 extern unsigned int D_00747A24;
 extern char D_005864F0[];
 __attribute__((section(".text.func_00120BC0")))
@@ -69,8 +63,8 @@ void func_00120BC0(void *a0)
                 *(char *)((char *)s1 + 0x2F7) = 0;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
 }

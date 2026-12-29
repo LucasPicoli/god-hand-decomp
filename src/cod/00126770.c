@@ -8,12 +8,12 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/menuCtl.h"
+#include "godhand/newlibString.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char D_0041EBE8[];
 extern void *cObj__ctor(void *self);
-extern void func_003A52F0(void *dst, int val, int n);
 extern void cObj__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
 extern int D_004292F0;
@@ -99,7 +99,6 @@ void func_00161590(char *a0)
     *(int*)(a0 + 0x50) = 0;
 }
 
-#include "godhand/vu0.h"
 #include "godhand/cDvd.h"
 
 __attribute__((section(".text.func_001BBEB8")))

@@ -1,16 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/sndRamp.h"
 
 __attribute__((section(".text.SdeFadeSpdSet")))
-void SdeFadeSpdSet(void *arg) {
-    unsigned short *p = (unsigned short *)arg;
-    int a = p[0];
-    int b = p[1];
-    short n = *(short *)(p + 3);
-    int d = (short)(b - a);
-    int q = d / n;
-    *(short *)(p + 2) = (short)q;
-    if ((short)q == 0) {
-        *(short *)(p + 2) = (d > 0) ? 1 : -1;
+void SdeFadeSpdSet(SndRamp *r) {
+    int d = (short)(r->target - r->cur);
+
+    r->step = d / r->count;
+    if (r->step == 0) {
+        r->step = (d > 0) ? 1 : -1;
     }
-    *(short *)(p + 3) = 0;
+    r->count = 0;
 }

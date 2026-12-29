@@ -1,14 +1,16 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cNode.h"
+#include "godhand/cSnd.h"
 #include "godhand/cModel.h"
 #include "godhand/adxPly.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibString.h"
+#include "godhand/cIDBase.h"
 
 extern void func_003182D8(int a, int b);
 extern void func_0031CE90(int a, int b);
-extern unsigned char D_0045F039[];
 extern int D_00466470;
 extern void __builtin_delete();
 extern void EmitterAllKill(void);
@@ -19,10 +21,8 @@ extern void FlushCache(int mode);
 extern int sceIpuStopDMA(int chan);
 extern int sceIpuRestartDMA(int chan);
 extern void Deci2Call(int a, int *b);
-extern void cSndSeVoice_Init(void *a);
 extern void cIDParam_initialize(void *a);
 extern void Setup_00309028_309028(void *a0);
-extern void func_0032B300(void *p, int b);
 extern void func_0032A6D0(void *p);
 extern void func_0032DB70(void *p);
 extern void func_0032E040(void *p, int b);
@@ -65,8 +65,8 @@ int func_00375840(void) {
 }
 
 __attribute__((section(".text.func_003A6290")))
-int func_003A6290(struct _reent *ptr) {
-    return _fwalk(ptr, fflush);
+void func_003A6290(struct _reent *ptr) {
+    _fwalk(ptr, fflush);
 }
 
 __attribute__((section(".text._tolower")))
@@ -243,7 +243,6 @@ void func_00374958(int *a0) {
 	}
 }
 
-void func_003A52F0(int *p, int b, int c);
 __attribute__((section(".text.sdeIssWorkClear")))
 void sdeIssWorkClear(void) {
 	func_003A52F0(&D_0076DF10, 0, 0x600);
@@ -268,7 +267,6 @@ int func_003B1E68(int a0, int a1, int a2) {
 }
 
 void func_001661D8(void *a0);
-void cIDBase_trans(void *a0);
 
 __attribute__((section(".text.func_00165E88")))
 void func_00165E88(void *a0) {

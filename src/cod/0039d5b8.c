@@ -1,16 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _sceMpegPictureData0 */
-
-#define D3_QWC   (*(volatile unsigned int *)0x1000B020)
-#define D4_CHCR  (*(volatile unsigned int *)0x1000B400)
-#define D4_QWC   (*(volatile unsigned int *)0x1000B420)
-#define D9_CHCR  (*(volatile unsigned int *)0x1000D400)
-#define IPU_CTRL (*(volatile unsigned int *)0x10002010)
-#define IPU_BP   (*(volatile unsigned int *)0x10002020)
-#define IPU_TOP  (*(volatile long long *)0x10002030)
 
 extern void _waitIpuIdle(void *s);
 extern void _sceMpegStopIpuDma(void);
@@ -39,7 +32,7 @@ int _sceMpegPictureData0(MpegDec *s)
     ok = 1;
     _waitIpuIdle(s);
     _waitIpuIdle(s);
-    if (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0) {
+    if (D3_QWC != 0 && (IPU_CTRL & IPU_CTRL_ECD) == 0) {
         do {
             if (D4_QWC == 0 && (D4_CHCR & 0x100) == 0)
                 _sceMpegDispatchMpegCbNodata(s->mp);
@@ -48,7 +41,7 @@ int _sceMpegPictureData0(MpegDec *s)
                 res = 0;
                 goto skip;
             }
-        } while (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0);
+        } while (D3_QWC != 0 && (IPU_CTRL & IPU_CTRL_ECD) == 0);
     }
     bp = IPU_BP;
     top = IPU_TOP;
@@ -63,7 +56,7 @@ int _sceMpegPictureData0(MpegDec *s)
         v = 0x20;
     }
     s->bitCount = v;
-    if ((IPU_CTRL & 0x4000) != 0) {
+    if ((IPU_CTRL & IPU_CTRL_ECD) != 0) {
         _sceMpegErrorBdec(s);
         ok = 0;
     }

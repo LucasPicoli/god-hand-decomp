@@ -1,7 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/criAix.h"
 
-extern void Obj33F8_Tramp_0033F130_FCB0(char *);
 extern int AIXSJD_GetSfreq(void *, int);
 extern int AIXSJD_GetNumChan(void *, int);
 

@@ -7,7 +7,6 @@
 extern void (*D_003FC7AC)(int, const char *);
 extern int D_003FC7B0;
 extern void NoOp_33E6A8(int a0);
-extern void adxt_Stop(int a0);
 extern int NoOp_33E6B0(void);
 extern int *GetD003EC7E0_3452B0(int a0);
 extern void Obj3290_Tramp_0033E6A8_9070(int a0);
@@ -29,8 +28,8 @@ void func_00335CE0(void) {}
 
 __attribute__((section(".text.ADXT_Stop")))
 void ADXT_Stop(AdxPly *adxt) {
-    NoOp_33E6A8((int)adxt);     /* casts: both take the handle as an int */
-    adxt_Stop((int)adxt);
+    NoOp_33E6A8((int)adxt);     /* cast: it is declared with an int */
+    adxt_Stop(adxt);
     NoOp_33E6B0();
 }
 

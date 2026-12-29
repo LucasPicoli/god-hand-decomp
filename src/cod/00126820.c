@@ -9,6 +9,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/libcdvd.h"
+#include "godhand/newlibString.h"
 
 extern void func_002B2438(cMessageWin *win);
 extern unsigned short D_003BD70C;
@@ -160,29 +161,17 @@ cCollisionSolidObj *cCollisionSolid_constructSphere(cCollisionSolidObj *self, co
 #define CD_SECTOR_MASK   0x7FF
 #define CD_BUF_ALIGN     0x40
 
-/* sceCdlFILE */
-typedef struct CdFile {
-    unsigned int lsn;
-    unsigned int size;
-    char name[16];
-    unsigned char date[8];
-    char unk24[0xC];                    /* the search call may write past the 0x24 byte record */
-} CdFile;
-
 typedef struct FileLoader {
     char unk000[0x4C0];
     void *buf;                          /* 0x4C0 the file's contents */
 } FileLoader;
 
-extern int func_00398B90(CdFile *file, const char *path);       /* sceCdSearchFile */
 extern int sceCdSync(int mode);
-
-extern void *func_003A52F0(void *dst, int val, int n);          /* memset */
 
 __attribute__((section(".text.FileLoader_readWholeFile")))
 void FileLoader_readWholeFile(FileLoader *self) {
     sceCdRMode mode;
-    CdFile file;
+    sceCdlFILE file;
     unsigned int sectors;
     func_003A52F0(&mode, 0, sizeof(mode));
     mode.spindlctrl = 1;

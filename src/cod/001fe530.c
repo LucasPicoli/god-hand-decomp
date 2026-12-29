@@ -27,7 +27,6 @@ void *GetSlotInstanceB_1FE5E0(void) {
     return &D_007861B8;
 }
 
-extern void cDataHolder_systemInit(cDataSlot *slot);
 extern void func_001FF448(cDataSlot *slot);
 extern void InitRec_start(cDataSlot *slot, int kind, void *buf);
 extern int cDataManager_freeKind(cDataManager *self, int kind);

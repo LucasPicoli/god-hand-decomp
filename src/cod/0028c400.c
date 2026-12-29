@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEm00.h"
+#include "godhand/cModelSetup.h"
 
 extern int cModel_setTextureExchange(void *self, void *tex, void *tbl, int n);
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -432,7 +432,7 @@ int func_0028C400(void *a0)
         break;
     }
     if (s1 != 0) {
-        return cModel_setupModel(s0, (void *)s2, (void *)s1, 0, 0);
+        return cModel_setupModel((cModel *)s0, (void *)s2, (void *)s1, 0, 0);
     }
     return 0;
 }

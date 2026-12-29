@@ -1,13 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmBaseFn.h"
 
 extern char D_00425630[];
 extern int ResetField214FreeField180_1C2820();
 extern char D_00425718[];
 extern char D_00425820[];
 extern int SetField214PtrThenInit_1B6F38();
-extern int cOmBase_checkDamage();
 extern char D_004258F0[];
 extern char D_004259D8[];
 extern char D_00425AC0[];
@@ -75,7 +75,7 @@ void func_0019AF20(void *a0, void *a1) {
 __attribute__((section(".text.func_0019B458")))
 void func_0019B458(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x600));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x600));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -181,7 +181,7 @@ void func_0019C610(void *a0, void *a1) {
 __attribute__((section(".text.func_0019C980")))
 void func_0019C980(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x650));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x650));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);

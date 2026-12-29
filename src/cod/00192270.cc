@@ -10,14 +10,6 @@ extern "C" {
 #include "godhand/cDamageUnit.h"
 #include "godhand/cOm15.h"
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm15's setup: a take cylinder, layer 0 shown and 0x40 hidden, a 30-frame
  * timer, and parts 1..9 (as many as the model has) detached from their local
  * and parent matrices. Returns 1. */
@@ -50,8 +42,8 @@ int func_00192270(cOm15 *self)
     self->timer = 30;
 
     for (i = 1; i < 10 && self->base.partNum != i; i++) {
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
     }
 
     return 1;

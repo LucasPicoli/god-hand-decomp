@@ -8,11 +8,10 @@
 
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
+#include "godhand/sceVu0.h"
+#include "godhand/cCollisionScroll.h"
+#include "godhand/effectPos.h"
 extern int D_00427CF0;
-extern int D_005CAE50;
-extern void func_0012EC58(void *a, int b);
-extern void KillEffect(void *a0, int a1, int a2);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 
 /* True when the distance from pt to the line, taken from the matrix position along its turned
@@ -20,37 +19,31 @@ extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 __attribute__((section(".text.LengthFromLineAtTurnedOffset")))
 int LengthFromLineAtTurnedOffset(cVec *pt, float k, void *mtx, cVec *offset)
 {
-    char buf[0x40] __attribute__((aligned(16)));
-    float *zp;
-    int never;
-    float *v;
-    float *d;
+    cVec w[4];                          /* line start, offset, turned offset, matrix argument */
+    cVec *v;
+    cVec *d;
 
-    VU0_SQC2_VF0(buf, 0x0);
+    VU0_SQC2_VF0(w, 0x0);
     VU0_LQC2(4, offset, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    ForwardVec3At30_147C60(buf, mtx);
-    /* The empty loop on a zero flag is a barrier: it keeps the stack addresses below from being hoisted above the call. */
-    never = 0;
-    do { } while (never);
-    v = (float *)(buf + 0x10);
-    d = (float *)(buf + 0x30);
-    zp = (float *)(buf + 0x18);
+    VU0_SQC2(4, w, 0x10);
+    ForwardVec3At30_147C60(w, mtx);
+    v = &w[1];
+    d = &w[3];
     VU0_LQC2(4, v, 0x0);
-    VU0_SQC2(4, buf, 0x30);
+    VU0_SQC2(4, w, 0x30);
     sceVu0ApplyMatrix(d, mtx, d);
     VU0_LQC2(4, d, 0x0);
-    VU0_SQC2(4, buf, 0x20);
+    VU0_SQC2(4, w, 0x20);
     {
-        float x = *(float *)(buf + 0x20);
-        float y = *(float *)(buf + 0x24);
-        float z = *(float *)(buf + 0x28);
+        float x = w[2].x;
+        float y = w[2].y;
+        float z = w[2].z;
 
-        *(float *)(buf + 0x10) = x;
-        *(float *)(buf + 0x14) = y;
-        *zp = z;
+        w[1].x = x;
+        w[1].y = y;
+        w[1].z = z;
     }
-    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, w, v, 0) <= k;
 }
 
 /* An object that owns a slot (0x604), a damage give (0x608) and three effect handles from 0x60C. */
@@ -80,7 +73,7 @@ void EffectOwner_destruct(EffectOwner *self, void *flag)
     }
     for (i = 0; i < 3; i++) {
         if (self->handle[i] != 0) {
-            func_0012EC58(&D_005CAE50, self->handle[i]);
+            func_0012EC58(&D_005CAE50, (cCollisionScrollSolid *)self->handle[i]);
         }
     }
     KillEffect(self, 3, 2);

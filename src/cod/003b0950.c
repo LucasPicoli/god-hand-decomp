@@ -4,12 +4,8 @@
 
 /* ee-2.9-991111 */
 
-typedef struct { int f0; int f4; } Ring;
-
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
-extern void topThread(Ring *r);
-extern Ring D_0077DF98;
+extern void topThread(ThreadReqRing *r);
 
 __attribute__((section(".text.InitThread")))
 int InitThread(void)
@@ -38,8 +34,8 @@ int InitThread(void)
         DeleteSema(D_0077DF90);
         return -1;
     }
-    D_0077DF98.f0 = 0;
-    D_0077DF98.f4 = 0;
+    D_0077DF98.rd = 0;
+    D_0077DF98.wr = 0;
     StartThread_3B0BA8(tid, &D_0077DF98);
     ChangeThreadPriority(GetThreadId(), 1);
     return D_003FAE48;

@@ -1,6 +1,6 @@
 /* sn-2.95.3-136: func_00377ED0, clears and numbers the three SFX object pools. */
 #include "godhand/seqNode.h"
-extern void *func_003A52F0(void *p, int c, int n);
+#include "godhand/newlibString.h"
 
 __attribute__((section(".text.func_00377ED0")))
 void func_00377ED0(void)
@@ -20,10 +20,10 @@ void func_00377ED0(void)
     for (i = 0; i < SEQ_NUM; i++) {
         D_0076C8C0[i].id = i;
         D_0076CF20[i].id = i;
-        D_0076C8C0[i].unk04 = 0;
+        D_0076C8C0[i].cmdFlags = 0;
         D_0076C8C0[i].kind = 0;
         D_0076C8C0[i].prio = 0;
-        D_0076CF20[i].unk04 = 0;
+        D_0076CF20[i].cmdFlags = 0;
         D_0076CF20[i].kind = 0;
     }
 }

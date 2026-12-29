@@ -2,14 +2,14 @@
  * for the character index, applies the kind's alternate textures picked by the 0x155C flags, then builds the model. */
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
 
 #define TEXFLAG_EXCHANGE  0x10000000    /* texFlags: a texture exchange is active */
 
 extern int GetEm00CharIndex(int id, int kind);
 extern void Obj0000_Set_Field_424_1595E8(int *self, int v);
-extern void *SearchData(void *pack, char *name, int index);
 extern void cModel_setTextureExchange(void *model, void *tex, void *alt, int slot);
-extern int cModel_setupModel(void *model, void *mdl, void *tex, int a3, int a4);
 
 #define TEX_EXCHANGE(self, tex, off, slot) \
     ((self)->texFlags |= TEXFLAG_EXCHANGE, \
@@ -43,6 +43,6 @@ int func_0028AC58(cEm00 *self)
         break;
     }
     if (tex != 0)
-        return cModel_setupModel(self, mdl, tex, 0, 0);
+        return cModel_setupModel((cModel *)self, mdl, tex, 0, 0);
     return 0;
 }

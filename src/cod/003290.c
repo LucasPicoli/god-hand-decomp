@@ -24,38 +24,35 @@ INCLUDE_ASM("nonmatching", ADXPS2_SetupDvdFs);
 /* ADXPS2_LoadFcacheDvd: 0x5C B, branched call: lw args from *a0, jal dvCiLoadFcache */
 
 /* func_00329438: 0x58 B, wraps NoOp_33E6A8 + adxt_Create + NoOp_33E6B0 */
-extern int adxt_Create(int a0, int a1, int a2);
 __attribute__((section(".text.func_00329438")))
-int func_00329438(int a0, int a1, int a2) {
-    int r;
+AdxPly *func_00329438(int maxnch, char *work, int size) {
+    AdxPly *r;
     NoOp_33E6A8();
-    r = adxt_Create(a0, a1, a2);
+    r = adxt_Create(maxnch, work, size);
     NoOp_33E6B0();
     return r;
 }
 
 /* func_003297A8: 0x48 B, wraps NoOp_33E6A8 + adxt_Create3D + NoOp_33E6B0 */
-extern int adxt_Create3D(int a0, int a1);
 __attribute__((section(".text.func_003297A8")))
-int func_003297A8(int a0, int a1) {
-    int r;
+AdxPly *func_003297A8(char *work, int size) {
+    AdxPly *r;
     NoOp_33E6A8();
-    r = adxt_Create3D(a0, a1);
+    r = adxt_Create3D(work, size);
     NoOp_33E6B0();
     return r;
 }
 
 /* adxt_Create3D: 0x54 B, call adxt_Create then ADXT_AttachDolbyProLogicII if result non-null */
-extern int adxt_Create(int, int, int);
-
 __attribute__((section(".text.adxt_Create3D")))
-int adxt_Create3D(int a0, int a1) {
-    int p = adxt_Create(2, a0 + 0x400, a1 - 0x400);
-    if (p != 0) {
-        ADXT_AttachDolbyProLogicII((AdxPly *)p, a0, 0x400); /* adxt_Create returns it as an int */
-        return p;
+AdxPly *adxt_Create3D(char *work, int size) {
+    AdxPly *adxt = adxt_Create(2, work + 0x400, size - 0x400);
+    if (adxt != 0) {
+        /* (int): the encoder's work area, passed as an address */
+        ADXT_AttachDolbyProLogicII(adxt, (int)work, 0x400);
+        return adxt;
     }
-    return p;
+    return adxt;
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */

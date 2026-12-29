@@ -6,7 +6,6 @@
 extern char *D_00754C38;
 extern char *D_00754C30;
 extern char D_0061B644;
-extern unsigned short D_00747A50;
 
 __attribute__((section(".text.setColorScrollLayer")))
 void setColorScrollLayer(int id, float r, float g, float b) {

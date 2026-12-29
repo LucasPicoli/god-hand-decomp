@@ -29,7 +29,7 @@ int sfmpvp_PutVibuf(ViBuf *b, char *src, int len)
 __attribute__((section(".text.mpegNodata")))
 int mpegNodata(void *mp, MpegCbData *cb, SftimHn *hn)
 {
-    SfdVidBlock *vid = &hn->work->vid;
+    SfdVidBlock *vid = &hn->mpv.work->vid;
     ViBuf *vb = &vid->vi;
 
     if (vid->ctl.endPut == 1) {

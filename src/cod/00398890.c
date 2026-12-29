@@ -1,14 +1,13 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
+#include "godhand/newlibStdlib.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdLayerSearchFile */
 
-typedef struct { unsigned int lsn; unsigned int size; char name[0x1C]; } sceCdlFILE;
-typedef struct { char b[0x24]; } fileblk;
-
 struct sfdata {
-    unsigned char file[0x24];   /* 0x000 */
+    sceCdlFILE    file;         /* 0x000 the IOP writes it */
     char          name[0x100];  /* 0x024 */
     void         *addr;         /* 0x124 */
     int           layer;        /* 0x128 */
@@ -21,7 +20,6 @@ extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
 extern int  SignalSema(int sema);
 extern void sceSifInitRpc(int mode);
-extern void func_003B1F28();          /* scePrintf */
 extern int  sceCdSync(int mode);
 extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
 extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
@@ -79,7 +77,7 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
         SignalSema(D_003F8668);
         return 0;
     }
-    *(fileblk *)fp = *(fileblk *)(((unsigned int)&D_0077C440) | 0x20000000);
+    memcpy(fp, (void *)((unsigned int)&D_0077C440 | 0x20000000), sizeof(sceCdlFILE));
     if (D_003F8650 > 0)
         func_003B1F28(D_0045E228, fp->name);
     if (D_003F8650 > 0)

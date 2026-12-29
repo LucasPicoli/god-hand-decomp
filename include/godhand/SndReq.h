@@ -15,7 +15,9 @@ typedef struct SndReq {
     unsigned short used;        /* 0x00 nonzero while queued */
     char unk02[6];
     unsigned char flags;        /* 0x08 SNDREQ_F_* */
-    char unk09[0x70 - 0x09];
+    char unk09[3];
+    short workId;               /* 0x0C the channel it is for (SdeStrExeSearchByWorkId) */
+    char unk0E[0x70 - 0x0E];
 } SndReq;                       /* 0x70 */
 
 typedef char SndReq_chk_size[sizeof(SndReq) == 0x70 ? 1 : -1];

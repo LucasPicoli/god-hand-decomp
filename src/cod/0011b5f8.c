@@ -1,25 +1,21 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned int irand(void);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 #include "godhand/cSnd.h"
+#include "godhand/rand.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
-extern void func_0012C348(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
+#include "godhand/pl00Fn.h"
+#include "godhand/gameWork.h"
 extern void func_002DB770(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern char D_007474A0[];
 
 __attribute__((section(".text.func_0011B5F8")))
 void func_0011B5F8(void *a0)
 {
     cGameObj *s1 = a0;
-    char *g;
-    char *h;
+    GameWork *g;
+    GameWork *h;
 
     switch (s1->step) {
     case 0: {
@@ -49,11 +45,11 @@ void func_0011B5F8(void *a0)
     case 1: {
         float one;
         func_002DB770();
-        g = D_007474A0;
-        if (*(int *)(g + 8) & 0xF0) {
+        g = &D_007474A0;
+        if (g->padBtn & 0xF0) {
             *(int *)((char *)s1 + 0x15B0) -= 5;
         }
-        if (*(int *)(g + 8) & 0xF00000) {
+        if (g->padBtn & 0xF00000) {
             *(int *)((char *)s1 + 0x15B0) -= 0x14;
         }
         if (moveMotion(s1) != 0) {
@@ -65,8 +61,8 @@ void func_0011B5F8(void *a0)
             s1->step = 2;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     case 2: {
@@ -81,12 +77,12 @@ void func_0011B5F8(void *a0)
         func_002DB770();
         moveMotion(s1);
         t = *(int *)((char *)s1 + 0x15B0);
-        h = D_007474A0;
+        h = &D_007474A0;
         *(int *)((char *)s1 + 0x15B0) = t - 1;
-        if (*(int *)(h + 8) & 0xF0) {
+        if (h->padBtn & 0xF0) {
             *(int *)((char *)s1 + 0x15B0) = t - 6;
         }
-        if (*(int *)(h + 8) & 0xF00000) {
+        if (h->padBtn & 0xF00000) {
             *(int *)((char *)s1 + 0x15B0) -= 0x14;
         }
         if (*(int *)((char *)s1 + 0x15B0) <= 0) {
@@ -96,8 +92,8 @@ void func_0011B5F8(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     }

@@ -181,8 +181,7 @@ void func_00240548(cEm00 *self)
             EM_MOTION_PAIR(self, recA, recB, 0x2E24, 0x2E28)
             break;
         }
-        /* (char *): func_0026E7A8 takes the object as char *. */
-        func_0026E7A8((char *)self, &self->pos->x);
+        func_0026E7A8(self, self->pos);
         {
             CVEC_TEMPS;
 

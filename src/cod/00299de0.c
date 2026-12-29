@@ -1,14 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
+#include "godhand/debugPrint.h"
 
 extern void cFILTER_gif_tag_start(int a0, int a1, long a2);
 extern void cFILTER_gif_tag_end(int a0);
 extern void func_00299A28(char *a0, int a1, int *pal);
-extern void printf_2E0D60(int a, int b, int c, int d, int e, int f, char *format, ...);
 extern int D_003C1188;
 extern int D_003C1194;
-extern int D_003C11B8;
 extern char D_0044AC88[];
 extern unsigned char D_004A5F00[];
 extern unsigned char D_004A6000[];

@@ -19,6 +19,8 @@ void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order);
 /* Set mtx's translation, row 3, to pos's x, y and z (0x147C44, 0x147C4C, 0x147C58); its w stays. */
 void CopyVec3ToField30_147C40(float *mtx, const cVec *pos);
 
+/* mtx = the scale by scale's x, y and z, no translation. */
+void MtxInitScaleVec(void *mtx, const void *scale);
 /* mtx = the translation by trans's x, y and z, no rotation. */
 void MtxInitTransVec(float *mtx, const float *trans);
 /* dst = src * the rotation by rot in axis order order (MtxInitRotVec). */
@@ -26,6 +28,17 @@ void MtxMulRotVec(float *dst, const float *src, const cVec *rot, unsigned char o
 
 /* dst = the inverse of src. */
 void MtxInverse(float *dst, float *src);
+
+/* dst = the matrix src, through func_0030A548 (0x147530). Matrices are float[16], cVec[4] or a
+ * record that starts with one, so the parameters are untyped. */
+void MtxCopy(void *dst, const void *src);
+/* dst = src * the scale by scale (MtxInitScaleVec, 0x147C14); dst may be src. */
+void MtxMulScaleVec(void *dst, const void *src, const void *scale);
+/* dst = src * the rotation by the quaternion q (MtxInitRotQuaternion, 0x147BB0); dst may be src. */
+void BuildMatrixAndForward_147BB0(void *dst, const void *src, const float *q);
+
+/* dst = mtx * src, through sceVu0ApplyMatrix; dst may be src (001b5160.c). */
+void Tramp_func_0030A2B0_001508D8(cVec *dst, const float *mtx, const cVec *src);
 
 /* m0 = m1 * m2 (m0 may be m1 or m2). */
 void sceVu0MulMatrix(void *m0, const void *m1, const void *m2);

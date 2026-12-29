@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/PanelObj.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,7 +11,6 @@ extern void CustomIDOwner_setScoreNumber(void *a0, int a1);
 extern void func_001DE5F8(void *a0, int a1, int a2);
 extern void func_001DD910(void *a0, int a1);
 extern void CustomIDWork_SetNumber_1DD218(void *a0, int a1);
-extern long D_007474A0[];
 extern long D_00747640;
 
 typedef struct {
@@ -79,7 +79,7 @@ void func_001D9D28(void *arg)
         }
         break;
     case 5:
-        if (D_007474A0[0x1B0 / 8] & 0xCC0000C000000L) {
+        if (D_007474A0.rep & 0xCC0000C000000L) {
             if (*(int *)(s1 + 0x3040) == 0) {
                 *(int *)(s1 + 0x3040) = 1;
                 func_001DF7D0((PanelObj *)(s1 + 0x25B0), 0);
@@ -90,7 +90,7 @@ void func_001D9D28(void *arg)
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x15F, -1, -1, 0, 0);
             return;
         }
-        m = D_007474A0[0x1A0 / 8];
+        m = D_007474A0.trg;
         if (m & 0x20000000L) {
             *(int *)(s1 + 0x3040) = 1;
             func_001DF7D0((PanelObj *)(s1 + 0x25B0), 0);

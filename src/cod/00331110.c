@@ -1,37 +1,13 @@
-#include "godhand/libcdvd.h"
-
-typedef signed char Sint8;
+/* cygnus-2.96 matched TU. */
 #include "godhand/criCbTbl.h"
 #include "godhand/iopReq.h"
-typedef char Char8;
-typedef int Sint32;
-typedef unsigned int Uint32;
-typedef unsigned long long Uint64;
-typedef Sint32 Bool;
-
-typedef struct srd_obj {
-    Sint8 used;
-    Sint8 devtype;
-    Sint8 stat;
-    Char8 rsv;
-    Sint32 break_flg;
-    Uint32 d_lsn;
-    Uint32 d_sct;
-    void *d_buf;
-    sceCdRMode d_mode;
-    void *h_buf;
-    Uint64 h_byte;
-    Uint64 h_skpos;
-    int h_fd;
-    int err_code;
-} SRD_OBJ, *SRD;
 
 extern int sceCdSync(int mode);
 
 __attribute__((section(".text.SRD_ReqRdDvd")))
-Bool SRD_ReqRdDvd(SRD srd, Uint32 lsn, Uint32 nsct, void *buf, sceCdRMode *mode)
+int SRD_ReqRdDvd(IopReq *srd, unsigned int lsn, unsigned int nsct, void *buf, sceCdRMode *mode)
 {
-    Bool ret;
+    int ret;
     int busy;
 
     ret = 0;
@@ -42,9 +18,9 @@ Bool SRD_ReqRdDvd(SRD srd, Uint32 lsn, Uint32 nsct, void *buf, sceCdRMode *mode)
         return 0;
     }
     Forward33B568_33B688();
-    if (srd->stat == 0 || srd->stat == 3 || srd->stat == 9) {
+    if (srd->state == SRD_STAT_IDLE || srd->state == SRD_STAT_DONE || srd->state == SRD_STAT_ERR) {
         srd->devtype = 1;
-        srd->stat = 1;
+        srd->state = SRD_STAT_REQ;
         srd->d_lsn = lsn;
         srd->d_mode = *mode;
         srd->d_sct = nsct;
@@ -55,4 +31,3 @@ Bool SRD_ReqRdDvd(SRD srd, Uint32 lsn, Uint32 nsct, void *buf, sceCdRMode *mode)
     Forward33B5C8_33B6B8();
     return ret;
 }
-

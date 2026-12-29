@@ -8,12 +8,11 @@
 #include "godhand/globals.h"
 #include "godhand/cMovie.h"
 #include "godhand/cDvd.h"
+#include "godhand/cIDManager.h"
+#include "godhand/gameWork.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
-extern char D_007474A0[];
-extern void *SearchData(void *name, void *table, int which);
-extern unsigned int D_00747A78;
 extern char *D_005CAFF0;
 extern void func_001582A0(void *self, void *link, float f12, float f13, int a2, int a3, int t0);
 extern void cParts_setRotationOrder(void *self, int order);
@@ -81,9 +80,9 @@ typedef struct MenuObj {
 
 __attribute__((section(".text.cMenu_loadDataTables")))
 void cMenu_loadDataTables(MenuObj *self) {
-    char *sys = D_007474A0;
-    D_003C23A4->data = SearchData(*(void **)(sys + 0x558), D_0044B100, 0);
-    D_003C23A4->tex = SearchData(*(void **)(sys + 0x558), D_0044B100, 1);
+    GameWork *sys = &D_007474A0;
+    D_003C23A4->data = SearchData(sys->langData, D_0044B100, 0);
+    D_003C23A4->tex = SearchData(sys->langData, D_0044B100, 1);
     self->timer = MENU_TIMER_INIT;
     self->state = 0;
 }
@@ -219,7 +218,7 @@ void Pos_followGround(char *self)
 
 /* System bring-up from the boot argument `arg`: read the boot file, load the
  * two resource tables, reset the graphics (interlace mode chosen by the
- * display flag D_007474A0[0x578]), start the disc, sound, resource and card
+ * display flag D_007474A0.mode), start the disc, sound, resource and card
  * modules, then run the two final steps. */
 
 
@@ -245,7 +244,7 @@ void Pos_followGround(char *self)
 
 __attribute__((section(".text.System_bringUp")))
 void System_bringUp(void *arg) {
-    char *sys;
+    GameWork *sys;
     int r;
     FileLoader_readWholeFile(arg);
     do {
@@ -257,8 +256,8 @@ void System_bringUp(void *arg) {
     sceDmaReset(1);
     func_0030ABD8();
     sceGsResetPath();
-    sys = D_007474A0;
-    if ((*(int *)(sys + 0x578) ^ 1) == 0)
+    sys = &D_007474A0;
+    if ((sys->mode ^ GAMEWORK_MODE_PAL) == 0)
         sceGsResetGraph(0, 1, 3, 0);
     else
         sceGsResetGraph(0, 1, 2, 0);

@@ -7,13 +7,12 @@
 #include "godhand/cMovie.h"
 #include "godhand/motion.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void func_001268F0(void *a0);
-extern unsigned int irand(void);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void pl00_addComboHit(void *a0);
 extern int D_00747A84;
 
@@ -87,8 +86,8 @@ __attribute__((section(".text.pl00_stepCountedAttack"))) void pl00_stepCountedAt
                 self->base.stepArg = 0;
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             self->comboSet = 0;
             if (self->stepCount != 0) {
                 self->stepCount -= 1;

@@ -9,14 +9,13 @@
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cGameObjFn.h"
 
-extern unsigned int irand(void);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int cEmBase_checkDeadFlag(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
 
@@ -416,7 +415,7 @@ void func_00252070(void *a0)
             cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x1E, (cObj *)self, 0, 0, 0, 0);
             break;
         }
-        InitRenderStruct_2A8608(self, 0x58, 8, 0, 2, 0);
+        InitRenderStruct_2A8608((cGameObj *)self, 0x58, 8, 0, 2, 0);
         cVec_copy3(EM_VEC(self, EM_TURNTO_OFFSET), (cVec *)self->pos);
         if (self->hp <= 0 && !(self->emFlags2 & 0x1000)
             && (func_00273D30(self), (self->emNo != 0x21F || !(self->emFlags2 & 0x100000)))) {
@@ -441,8 +440,8 @@ void func_00252070(void *a0)
         VU0_LQC2(4, pB, 0);
         VU0_SQC2(4, FRAME, 0x30);
         cVec_copy3(&self->nullSpeed, &vecA);
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         if (--self->timerA <= 0) {
             VU0_SQC2_VF0(FRAME, 0x30);
             cVec_copy3(&vecA, self->pos);

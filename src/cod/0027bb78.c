@@ -10,11 +10,11 @@
 #include "godhand/vecInline.h"
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 #define TURN_SPEED        0.049087387f  /* pi/64 a frame, scaled by speedRate */
 
 extern void func_0027BDD8(char *self);
-extern void cObjBase_SetSeqEffect(cObjBase *a0);
 extern void func_0027D300(char *self);
 extern void cEm00_swingTipPart(char *self);
 extern void cModel_calcParts(cModel *a0);

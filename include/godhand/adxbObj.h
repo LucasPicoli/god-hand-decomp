@@ -15,9 +15,6 @@
 
 struct AdxPly;
 
-typedef short Sint16;
-typedef unsigned short Uint16;
-
 #define ADXB_NUM            16
 
 /* ADX_BASIC.fmttype, set by the header parser of each format */
@@ -239,6 +236,12 @@ extern void PL2ENC_SetFrequency(void *enc, int sfreq);
 /* The same without the lock the PL2ENC_ ones take. */
 extern void pl2enc_SetFrequency(char *obj, int rate);
 extern void pl2enc_Reset(void *enc);
+/* Clears an encoder (0x2C bytes). */
+extern void Forward3A52F0_3406B0(void *enc);
+/* Set the encoder's error callback and the first argument it is called with, with and without the
+ * lock. */
+extern void PL2ENC_SetCbErr(void (*fn)(int obj, int msg), int obj);
+extern void Obj0000_Set_D_003EC454_D_003EC458_340438(void (*func)(int obj, int msg), int obj);
 
 /* One decode step of a stream, by its format. */
 extern void ADXB_ExecHndl(ADX_BASIC *adx);

@@ -9,6 +9,8 @@
 #include "godhand/cDvd.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibString.h"
+#include "godhand/gameWork.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -83,7 +85,6 @@ void ResetAnimState_1F5EF8(unsigned char *this) {
 
 /* AllocZeroedBlock_313E50: 28 insns, 112 B — sq-prologue, no VU0, no jumptable. */
 extern int D_00747A34;
-extern void func_003A52F0(void *p, int v, int size);
 
 __attribute__((section(".text.AllocZeroedBlock_313E50")))
 void *AllocZeroedBlock_313E50(void) {
@@ -129,11 +130,9 @@ extern void func_001F4068();
 extern void MarkObj_setPulse();
 
 extern short D_00568240[];
-extern ColiseumEmEntry D_003BE8B0[];
-extern int D_00747A2C;
 
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
-void ColiseumEmSelect__Initialize(char *a0)
+void ColiseumEmSelect__Initialize(ColiseumEmSelect *self)
 {
     char buf[0x40];
     short *hd;
@@ -142,44 +141,44 @@ void ColiseumEmSelect__Initialize(char *a0)
     short b;
 
     hd = D_00568240;
-    *(int *)(a0 + 0x54) = 0;
+    self->unk54 = 0;
     a = hd[8];
     b = hd[9];
-    *(short *)(a0 + 0x37D0) = a;
-    *(short *)(a0 + 0x37D4) = b;
-    *(short *)(a0 + 0x37D2) = a - b;
-    *(ColiseumEmEntry *)(a0 + 0x37A8) = D_003BE8B0[a];
+    self->cursor = a;
+    self->top = b;
+    self->slot = a - b;
+    self->ring = D_003BE8B0[a];
     cIDManager_getLocalFileName(D_003C2388, buf, D_0042BF40, -1);
-    /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); a0 is untyped bytes */
-    r = cDvd_ReadAlloc(&D_00583F20, buf, (void **)(a0 + 0x37D8), &D_00754220, 0, 0, 0, 0);
+    /* (void **): ReadAlloc's out-parameter is void ** (retail PPv) */
+    r = cDvd_ReadAlloc(&D_00583F20, buf, (void **)&self->cardNode, &D_00754220, 0, 0, 0, 0);
     cDvd_CheckWait(&D_00583F20, r);
-    cIDManager_setIDData(*D_003C2384, 0x15, *(void **)(a0 + 0x37D8));
-    InitUiIdWorksAndShowAll(a0 + 0x60);
-    func_001F4B78(a0 + 0x60, cCoreSave_getGold(&D_00569B70));
-    DispMenu_open(a0 + 0x60);
-    func_001F4068(a0, 0, &D_003BE8B0[*(short *)(a0 + 0x37D4)], 1);
-    func_001F4068(a0, 1, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 1], 1);
-    func_001F4068(a0, 2, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 2], 1);
-    func_001F4068(a0, 3, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 3], 1);
-    func_001F4068(a0, 4, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 4], 1);
-    func_001F4068(a0, 5, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 5], 1);
-    func_001F4068(a0, 6, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 6], 1);
-    /* a0 is the screen, still untyped here; its display is the object at idBase. */
-    func_001F4248((ColiseumEmSelect *)a0, 1);
-    CustomIDWork_placeByIndex((ColiseumEmDisp *)(a0 + 0x60), *(unsigned short *)(a0 + 0x37D2), 1);
-    if (D_00747A2C & 0x200) {
+    cIDManager_setIDData(*D_003C2384, 0x15, *(void **)&self->cardNode);
+    InitUiIdWorksAndShowAll(self->idBase);
+    func_001F4B78(self->idBase, cCoreSave_getGold(&D_00569B70));
+    DispMenu_open(self->idBase);
+    func_001F4068(self, 0, &D_003BE8B0[self->top], 1);
+    func_001F4068(self, 1, &D_003BE8B0[self->top + 1], 1);
+    func_001F4068(self, 2, &D_003BE8B0[self->top + 2], 1);
+    func_001F4068(self, 3, &D_003BE8B0[self->top + 3], 1);
+    func_001F4068(self, 4, &D_003BE8B0[self->top + 4], 1);
+    func_001F4068(self, 5, &D_003BE8B0[self->top + 5], 1);
+    func_001F4068(self, 6, &D_003BE8B0[self->top + 6], 1);
+    /* (ColiseumEmDisp *): the display is the object at idBase */
+    func_001F4248(self, 1);
+    CustomIDWork_placeByIndex((ColiseumEmDisp *)self->idBase, self->slot, 1);
+    if (D_00747A2C.unk00 & 0x200) {
         D_00569B70.data->flags |= 0x800000;
     }
     if (D_00569B70.data->flags & 0x800000) {
-        *(short *)(a0 + 0x37D6) = 0x33;
+        self->num = 0x33;
     } else {
-        *(short *)(a0 + 0x37D6) = 0x32;
+        self->num = 0x32;
     }
-    func_001F5510(a0 + 0x60, *(short *)(a0 + 0x37D6), 7);
-    MarkObj_setPulse(a0 + 0x60, 1);
-    *(int *)(a0 + 0x4) = 0;
-    *(int *)(a0 + 0x8) = 0;
-    *(int *)(a0 + 0xC) = 0;
+    func_001F5510(self->idBase, self->num, 7);
+    MarkObj_setPulse(self->idBase, 1);
+    self->vtIndex = 0;
+    self->step = 0;
+    self->unk0C = 0;
 }
 
 /* func_001F4928: 147 insns, 588 B — sq-prologue, saves $s0..$s5,$ra. */

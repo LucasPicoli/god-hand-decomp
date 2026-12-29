@@ -8,6 +8,7 @@
 #define GODHAND_MWSFSVR_H
 
 #include "godhand/mwsfd.h"
+#include "godhand/newlibString.h"
 
 #define MWSFSVR_WORK_SIZE   0x1890
 #define MWSFSVR_DEF_FPS     59.94f
@@ -23,14 +24,15 @@ typedef enum SfdDecSvr {
 typedef struct MwsfsvrTiming {
     float fps;                          /* 0x00 frames per second */
     int num;                            /* 0x04 */
-    int den;                            /* 0x08 */
+    int latency;                        /* 0x08 vsyncs; mwPlyInitSfdFx takes 2 off, not below 0 */
     SfdDecSvr decSvr;                   /* 0x0C */
 } MwsfsvrTiming;
 
 typedef struct MwsfsvrWork {
     char unk00[4];
     MwsfsvrTiming time;                 /* 0x04 */
-    char unk14[0x14];
+    char unk14[0x24 - 0x14];
+    int reqSvrBdr;                      /* 0x24 (MWSFD_GetReqSvrBdrLib) */
     void *alloc;                        /* 0x28 */
     void *freep;                        /* 0x2C */
     void *obj;                          /* 0x30 */
@@ -63,6 +65,5 @@ extern int Forward349590_349578(void *hn);
 extern int SFD_IsSvrWait(void);
 /* Clear the work area and take the frame timing from prm, or the defaults when prm is 0. */
 extern void mwsflib_InitLibWork(MwsfsvrTiming *prm);
-extern void *func_003A52F0(void *dst, int val, int n);
 
 #endif

@@ -5,6 +5,10 @@
 #include "godhand/adxsjd.h"
 #include "godhand/iopReq.h"
 #include "godhand/criFs.h"
+#include "godhand/newlibString.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/ps2rna.h"
+#include "godhand/mwsfd.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -17,13 +21,9 @@ extern void func_0036DE80(int a0);
 extern volatile int D_003DA5D8;
 extern int D_003DA5F0;
 extern int D_003DA5F8;
-extern void Forward33B658_335CE8(int *);
-extern void Forward33B670_335D00(int *);
-extern void func_003A52F0(void *, int, int);
 extern void func_00335DD0(void);
 extern void func_00335D18(int, int);
-extern int Obj35C0_IsIndexedSet_1F3C_C380(int, int);
-extern int GetArrayElemA0C_35A1C8(int, int);
+extern int Obj35C0_IsIndexedSet_1F3C_C380(void *, int);
 extern void *getElemInfPtr(void *, int);
 extern void ADXSTM_Stop(void *);
 extern void func_00335848(void *);
@@ -38,31 +38,23 @@ extern int D_0075CC80;
 extern int D_00758C80;
 extern void func_00345B38(void *a0);
 extern void func_00345F48(void *a0, int a1);
-extern int SFD_SetConcatPlay(int a0);
-extern int MWSFSVM_Error(char *msg);
 extern char D_004592D0[];
 extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
 extern void MPS_GetSysHd(int a0, int *a1, int a2);
-extern void Forward3A52F0_334500(void *);
 extern int D_00454948[];
-extern void Thunk_func_0033B658(void *sp);
-extern void Thunk_func_0033B670(void *sp);
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 extern void adxsjd_insert_proc(void *a);
 extern void adxsjd_decode_exec(void *a);
 extern void adxsjd_decode_prep(void *a);
 extern void adxsjd_discard_proc(void *a);
 extern void Obj0000_PostInc_D_003E3A80_338960(void);
-extern void PS2RNA_ExecHndl(char *p);
+extern void PS2RNA_ExecHndl(RnaObj *rna);
 extern void Obj0000_Decrement_D_003E3A80_338978(void);
 extern void DTR_ExecServer(void);
 extern void Forward332778_33B200(void);
 extern int D_003E0710;
 extern int D_003E0708;
-extern char D_003E2B68[];
 extern int GuardedCall_00329FD0_329F98();
 extern long long __muldi3(long long a, long long b);
 extern long long __divdi3(long long a, long long b);
@@ -71,7 +63,6 @@ extern void adxsjd_decexec_end(void *a0);
 extern void adxsjd_decexec_extra(void *a0);
 extern void sfset_SetCondAll(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
-extern void SFSET_SetCond(void *a0, int a1, int a2);
 extern void sfset_SetUsrCond(void *a0, int a1, int a2);
 extern int D_003EE0C0[];
 
@@ -134,8 +125,8 @@ void LSC_Init(void) {
 }
 
 __attribute__((section(".text.sfsee_IsAudioAnalyzing")))
-int sfsee_IsAudioAnalyzing(int a0, int a1, int a2) {
-    int s0;
+int sfsee_IsAudioAnalyzing(void *a0, int a1, int a2) {
+    void *s0;
     int s1;
     int s2;
     int r;
@@ -307,22 +298,22 @@ void sfsee_UpdateEByteRate(int a0)
 }
 
 __attribute__((section(".text.mwsfsvr_StartSfd")))
-void mwsfsvr_StartSfd(void *a0) {
-    void *s0;
+void mwsfsvr_StartSfd(MwsfdHn *a0) {
+    MwsfdHn *s0;
     int r;
     int v1;
 
     s0 = a0;
-    r = SFD_GetHnStat(*(int *)((char *)s0 + 0x3C));
+    r = SFD_GetHnStat(s0->sfd);
     if (r == 3) {
         func_00345B38(s0);
-        v1 = *(signed char *)((char *)s0 + 0x72);
+        v1 = s0->pause;
         if (!v1) {
             func_00345F48(s0, 0);
         }
-        v1 = *(signed char *)((char *)s0 + 0x70);
+        v1 = s0->concat;
         if (v1 == 1) {
-            r = SFD_SetConcatPlay(*(int *)((char *)s0 + 0x3C));
+            r = SFD_SetConcatPlay(s0->sfd);
             if (r) {
                 MWSFSVM_Error(D_004592D0);
             }
@@ -344,51 +335,32 @@ int sfset_IsCondValid(char *a0, int a1, int a2)
     return 1;
 }
 
-typedef struct {
-    int start;
-    int len;
-} SfChunk;
-
-typedef struct {
-    int pos;            /* offset 0 = a0+0x18 */
-    int next;           /* offset 4 = a0+0x1C */
-} SfConti;
-
-typedef struct {
-    void *dummy0;
-    void *buf;          /* offset 4 */
-    int pad[4];
-    SfConti conti;      /* offset 0x18 */
-} SfBuf;
-
-
-
 __attribute__((section(".text.sfbuf_ResetConti")))
-void sfbuf_ResetConti(SfBuf *a0) {
-    SfConti *s0;
-    SfChunk chunk1;
-    SfChunk chunk2;
+void sfbuf_ResetConti(SfdBufCh *buf) {
+    int *conti = buf->conti;
+    SjChunk ck1;
+    SjChunk ck2;
     unsigned int pos;
-    s0 = &a0->conti;
-    sfbuf_PeekChunk(a0->buf, 1, &chunk1, &chunk2);
-    pos = (unsigned int)s0->pos;
-    if ((unsigned int)pos < (unsigned int)chunk1.start) {
+
+    sfbuf_PeekChunk(buf->sup.sj, 1, &ck1, &ck2);
+    pos = (unsigned int)conti[0];
+    if (pos < (unsigned int)ck1.data) {
         goto check2;
     }
-    if ((unsigned int)pos < (unsigned int)(chunk1.start + chunk1.len)) {
+    if (pos < (unsigned int)(ck1.data + ck1.len)) {
         return;
     }
 check2:
-    if ((unsigned int)pos < (unsigned int)chunk2.start) {
-        s0->pos = 0;
-        s0->next = 0;
+    if (pos < (unsigned int)ck2.data) {
+        conti[0] = 0;
+        conti[1] = 0;
         return;
     }
-    if ((unsigned int)pos < (unsigned int)(chunk2.start + chunk2.len)) {
+    if (pos < (unsigned int)(ck2.data + ck2.len)) {
         return;
     }
-    s0->pos = 0;
-    s0->next = 0;
+    conti[0] = 0;
+    conti[1] = 0;
 }
 
 __attribute__((section(".text.MPV_GetCond")))
@@ -467,71 +439,61 @@ void htCiClose(void *a0) {
     Forward3A52F0_334500(s1);
 }
 
-typedef int (*FN)(int, int);
-
+/* The bytes written to channel ch's ring buffer: its count, or while that is 0 the bytes read plus
+ * those waiting in the joint; 0x7FFFFFFF when they aren't counted. */
 __attribute__((section(".text.SFBUF_GetWTot")))
-int SFBUF_GetWTot(int a0, int a1) {
-    int buf[4];
-    int *s0;
-    int s1;
-    int s2;
-    int v0;
-    int v1;
-    FN fn;
-    int idx;
-    idx = a1 * 116;
-    s0 = (int *)((char *)a0 + idx + 0x1320);
-    Thunk_func_0033B658(buf);
-    s1 = ((int *)((char *)s0 + 0x20))[0];
-    s2 = ((int *)((char *)s0 + 0x24))[0];
-    if (s1 == 0 && s2 != 0) {
-        v0 = *(int *)((char *)s0 + 0x4);
-        v1 = *(int *)v0;
-        fn = (FN)(*(int *)((char *)v1 + 0x24));
-        s1 = s2 + fn(v0, 1);
+int SFBUF_GetWTot(SftimHn *hn, int ch) {
+    int guard[4];
+    SfdBufCh *buf = &hn->track[ch].buf;
+    int wtot;
+    int rtot;
+
+    Thunk_func_0033B658(guard);
+    wtot = buf->wtot;
+    rtot = buf->rtotSj;
+    if (wtot == 0 && rtot != 0) {
+        wtot = rtot + buf->sup.sj->vt->getNumData(buf->sup.sj, SJ_LANE_FULL);
     }
-    if (s1 < 0) {
-        s1 = 0x7FFFFFFF;
+    if (wtot < 0) {
+        wtot = 0x7FFFFFFF;
     }
-    Thunk_func_0033B670(buf);
-    return s1;
+    Thunk_func_0033B670(guard);
+    return wtot;
 }
 
 __attribute__((section(".text.sfmpv_ProcessAuxShc")))
-void sfmpv_ProcessAuxShc(int a0) {
-    int s0;
-    int s1;
-    MpvHandle *hn;
+void sfmpv_ProcessAuxShc(SftimHn *hn) {
+    SfdWork *w = hn->mpv.work;
+    MpvHandle *mpv = w->dec;
     MpvPicSrc src;
     int out;
-    s0 = a0;
-    s1 = *(int *)((char *)s0 + 0x1FC0);
-    hn = *(MpvHandle **)s1;
-    src.work = (MpvWork *)GetArrayElemA0C_35A1C8(s0, 0x5D);
-    src.size = GetArrayElemA0C_35A1C8(s0, 0x5E);
+
+    /* (MpvWork *): the condition holds the address as an int */
+    src.work = (MpvWork *)GetArrayElemA0C_35A1C8(hn, 0x5D);
+    src.size = GetArrayElemA0C_35A1C8(hn, 0x5E);
     if (src.work == 0) {
         return;
     }
     if (src.size == 0) {
         return;
     }
-    if (*(int *)((char *)s1 + 0x78) != 0xC0) {
+    if (w->f78 != 0xC0) {
         return;
     }
-    if (MPV_DecodePicAtr(hn, &src, &out) != 0) {
+    if (MPV_DecodePicAtr(mpv, &src, &out) != 0) {
         return;
     }
-    *(int *)((char *)s1 + 0x74) = 2;
-    *(int *)((char *)s1 + 0x78) = 0xC8;
+    w->f74 = 2;
+    w->f78 = 0xC8;
 }
 
 __attribute__((section(".text.ADXSJD_ExecHndl")))
-void ADXSJD_ExecHndl(void *a0) {
+void ADXSJD_ExecHndl(AdxSjd *sjd) {
     void *s0;
     int v0;
     char v1;
 
-    s0 = a0;
+    s0 = sjd;
     v0 = *(int *)((char *)s0 + 0xA0);
     if (v0 > 0) {
         Forward33B658_33E678();
@@ -555,24 +517,21 @@ void ADXSJD_ExecHndl(void *a0) {
 
 __attribute__((section(".text.PS2RNA_ExecServer")))
 void PS2RNA_ExecServer(void) {
-    int s1;
-    char *s0;
-    int s2;
+    RnaObj *rna;
+    int i;
+    int used;
 
     if (D_003E0710 == 1 && D_003E0708 <= 0) {
         return;
     }
-    s2 = 1;
+    used = 1;       /* 1 written in the test: 2 words differ (of 41), 0x338670 and 0x33867C */
     Obj0000_PostInc_D_003E3A80_338960();
-    s0 = D_003E2B68;
-    s1 = 15;
-    do {
-        if (*s0 == s2) {
-            PS2RNA_ExecHndl(s0);
+    rna = D_003E2B68;
+    for (i = PS2RNA_NUM - 1; i >= 0; i--, rna++) {
+        if (rna->used == used) {
+            PS2RNA_ExecHndl(rna);
         }
-        s1--;
-        s0 += 0x64;
-    } while (s1 >= 0);
+    }
     Obj0000_Decrement_D_003E3A80_338978();
     DTR_ExecServer();
     Forward332778_33B200();
@@ -709,16 +668,16 @@ int SFH_AnlyElemPicSz(void *a0, int a1, int *out1, int *out2)
 }
 
 __attribute__((section(".text.SFD_SetCond")))
-int SFD_SetCond(void *a0, int a1, int a2)
+int SFD_SetCond(SftimHn *hn, int id, int val)
 {
-    if (!a0) {
-        sfset_SetCondAll(a1, a2);
-        D_003EE0C0[a1] = a2;
-    } else if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) {
+    if (!hn) {
+        sfset_SetCondAll(id, val);
+        D_003EE0C0[id] = val;
+    } else if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF000112U);
     } else {
-        SFSET_SetCond(a0, a1, a2);
-        sfset_SetUsrCond(a0, a1, a2);
+        SFSET_SetCond(hn, id, val);
+        sfset_SetUsrCond(hn, id, val);
     }
     return 0;
 }

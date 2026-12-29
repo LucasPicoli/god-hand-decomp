@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
 #include "godhand/adxsjd.h"
+#include "godhand/criCbTbl.h"
 
-extern void Forward33B658_3403C8(void);
-extern void Forward33B670_3403E0(void);
 extern void func_00335CD8(int a0);
 extern void LSC_Destroy(void *a0);
 extern void func_00335CE0(void);

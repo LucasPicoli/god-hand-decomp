@@ -4,8 +4,8 @@
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cEvent.h"
 
-extern int D_00586AF0;
 extern void func_00297B20(void *a, void *b);
 extern void func_00297B40(void *a, void *b);
 extern void ScrollLayer_hideAtEnd(void);

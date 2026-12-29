@@ -93,7 +93,7 @@ int FindEntityAtPosition_2C2638(cSceAtManager *self, void *shape, void *centerOu
         func_002C1D68(self, &area, e);
         if (cArea_HitCheck_1F83E8(&area, shape) != 1) continue;
         if (centerOut != 0) cSceAtUnit_getCenterPos(e, centerOut);
-        if (extentOut != 0) *extentOut = e->extent;
+        if (extentOut != 0) *extentOut = e->area.radius;
         return 1;
     }
     return 0;

@@ -6,11 +6,11 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_0();
 extern char cEvent_nullStr00[];
 extern unsigned int D_00747A30;
-extern void func_003A6C58(char *dst, char *src);
 extern void cMc_Move(cMc *self);
 extern void cMc_Trans(cMc *self);
 

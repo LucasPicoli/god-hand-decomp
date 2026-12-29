@@ -1,11 +1,10 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -73,8 +72,8 @@ void func_0022B358(cEm00 *self)
                                          s0->speedRate * 0.09817477f);
         if (moveMotion(s0) != 0)
             *(char *)((char *)s0 + 0x2F6) = s0->step + 1;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 1) != 0) {
             if (s0->unk17C3 != 0)
                 func_0026A638(self, 1);
@@ -109,8 +108,8 @@ void func_0022B358(cEm00 *self)
         cGameObj_SetTgtTurn((cGameObj *)s0, &self->unk16A0,
                                          s0->speedRate * 0.09817477f);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->playerDist < 2.25f)
             *(char *)((char *)s0 + 0x2F6) = 4;
         break;
@@ -141,8 +140,8 @@ void func_0022B358(cEm00 *self)
         cGameObj_SetTgtTurn((cGameObj *)s0, &self->unk16A0,
                                          s0->speedRate * 0.09817477f);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (6.25f < s0->playerDist)
             *(char *)((char *)s0 + 0x2F6) = 2;
         break;

@@ -3,7 +3,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/cSceAtManager.h"
 
-extern unsigned short D_00747A50;
 extern void func_002DBE98(void);
 extern void func_00139180(int a0);
 extern char D_0041DCC8[];

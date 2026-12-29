@@ -6,6 +6,7 @@
 #include "godhand/adxmThread.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/criCbTbl.h"
 extern int SleepThread(void);
 extern int Obj3270_Tramp_0033D040_7728(void);
 
@@ -111,9 +112,6 @@ void adxm_goto_mwidle_border(int arg) { adxm_goto_svr_border(D_003C814C, D_003C8
 
 __attribute__((section(".text.SleepThread_3252E0")))
 void SleepThread_3252E0(void) { SleepThread(); }
-
-extern int Forward33B568_33B658(void);
-extern int Forward33B5C8_33B670(void);
 
 __attribute__((section(".text.Forward33B658_325C60")))
 void Forward33B658_325C60(void) { Forward33B568_33B658(); }

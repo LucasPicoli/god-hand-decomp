@@ -2,19 +2,17 @@
 #include "godhand/criStm.h"
 #include "godhand/IopXfer.h"
 #include "godhand/globals.h"
-#include "godhand/mwsfHn.h"
+#include "godhand/mwsfd.h"
 #include "godhand/MpvDec.h"
 #include "godhand/iopReq.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/ps2rna.h"
+#include "godhand/criAix.h"
+#include "godhand/adxfObj.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
-extern int D_003EAEC8;
-extern void adxf_Close(int a0);
-extern int D_003C7420;
-extern void adxt_Destroy(int a0);
-extern int D_003D1488;
-extern void AIXP_ExecHndl(int a0);
+extern void adxf_Close(AdxfObj *obj);
 extern int D_003DA5F8;
 extern void lsc_ExecHndl(int a0);
 extern void SFTIM_GetTimeOneFrmVideo(void *, int *, int *);
@@ -29,7 +27,6 @@ extern void Obj35C0_SetIndexed_1F34_C350(void *a, int b, int c);
 extern void *getElemInfPtr(void *a, int b);
 extern void Forward3B0640_33F3D0(int a0, int a1);
 extern int sfmps_CopySj(int a0, int a1, int a2, int a3);
-extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 extern char D_003D9150[];
 extern void dvCiExecHndl(char *a0);
 extern char D_003D9FE0[];
@@ -113,53 +110,38 @@ set_fields:
 
 __attribute__((section(".text.func_00323B80")))
 void func_00323B80(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003EAEC8;
-    s1 = 0xF;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            adxf_Close(s0);
+    AdxfObj *obj = D_003EAEC8;
+    int i;
+
+    for (i = ADXFOBJ_NUM - 1; i >= 0; i--, obj++) {
+        if (obj->used == ADXFOBJ_STATE_USED) {
+            adxf_Close(obj);
         }
-        s1--;
-        s0 += 0x44;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.func_00329AF0")))
 void func_00329AF0(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003C7420;
-    s1 = 0xF;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            adxt_Destroy(s0);
+    AdxPly *adxt = D_003C7420;
+    int i;
+
+    for (i = ADXPLY_NUM - 1; i >= 0; i--, adxt++) {
+        if (adxt->used == ADXPLY_USED) {
+            adxt_Destroy(adxt);
         }
-        s1--;
-        s0 += 0xC8;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.aixp_DestroyAll")))
 void aixp_DestroyAll(void) {
-    int s0;
-    int s1;
-    int s2;
-    s0 = (int)&D_003D1488;
-    s1 = 0x3;
-    s2 = 1;
-    do {
-        if (*(char *)s0 == s2) {
-            AIXP_ExecHndl(s0);
+    AixpHn *hn = D_003D1488;
+    int i;
+
+    for (i = AIXP_NUM - 1; i >= 0; i--, hn++) {
+        if (hn->used == 1) {
+            AIXP_ExecHndl(hn);
         }
-        s1--;
-        s0 += 0x278;
-    } while (s1 >= 0);
+    }
 }
 
 __attribute__((section(".text.func_00335A40")))
@@ -179,10 +161,10 @@ void func_00335A40(void) {
     } while (s1 >= 0);
 }
 
-/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+/* 0 at once when func_003472D8 is 1 (file type 2) or mw has no tagSj;
  * otherwise SFD's answer to taking tagSj as user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_SetAinfSj")))
-int MWSFTAG_SetAinfSj(MwsfHn *mw) {
+int MWSFTAG_SetAinfSj(MwsfdHn *mw) {
     SjObj *sj;
     int rc;
     int ret;
@@ -203,10 +185,10 @@ int MWSFTAG_SetAinfSj(MwsfHn *mw) {
     return ret;
 }
 
-/* 0 at once when func_003472D8 is 1 (word 0x08 of mw is 2) or mw has no tagSj;
+/* 0 at once when func_003472D8 is 1 (file type 2) or mw has no tagSj;
  * otherwise SFD's answer to clearing user SJ 2 (0, or -1). */
 __attribute__((section(".text.MWSFTAG_ClearUsrSj")))
-int MWSFTAG_ClearUsrSj(MwsfHn *mw) {
+int MWSFTAG_ClearUsrSj(MwsfdHn *mw) {
     int ret;
 
     if (func_003472D8(mw) == 1) {
@@ -236,22 +218,14 @@ void SFTIM_Pause(void *a0, int a1) {
 }
 
 __attribute__((section(".text.PS2RNA_GetNumData")))
-int PS2RNA_GetNumData(int a0) {
-    int v0;
-    int v1;
-    int t;
+int PS2RNA_GetNumData(RnaObj *rna) {
+    SjObj *sj;
 
     if (D_003E0710 == 1 && D_003E0708 <= 0) {
         return 0;
     }
-    v0 = *(int *)(*(int *)(a0 + 8) + 8);
-    v1 = *(int *)v0;
-    v0 = ((int (*)(int, int))*(int *)(v1 + 0x24))(v0, 0);
-    v1 = 0x4000 - v0;
-    t = (unsigned int)v1 >> 31;
-    v1 = v1 + t;
-    v0 = v1 >> 1;
-    return v0;
+    sj = rna->ent[0]->obj;
+    return (0x4000 - sj->vt->getNumData(sj, SJ_LANE_FREE)) / 2;
 }
 
 __attribute__((section(".text.sfply_IsStartSync")))
@@ -489,28 +463,23 @@ int sfmps_CopyElemOutSj(int a0, int (*a1)(int, int), int a2, int a3, int a4, int
 }
 
 __attribute__((section(".text.SFMPV_Seek")))
-int SFMPV_Seek(int a0) {
+int SFMPV_Seek(SftimHn *hn) {
+    SfdWork *w = hn->mpv.work;
     int r;
-    int s0;
-    int s1;
-    int buf;
+    int done;
     int v1;
 
-    s1 = a0;
-    s0 = *(int *)((char *)s1 + 0x1FC0);
-    /* (MpvHn *), (MpvHandle **): the SFD handle, and its pointer at 0x1FC0 to the work area, whose
-     * first word is the MPV handle (SFMPV_SaveCond, 00325468.c); both are held as int here. */
-    r = sfmpv_ReprocessShc((MpvHn *)s1, (MpvHandle **)s0, &buf);
+    r = sfmpv_ReprocessShc(hn, &w->dec, &done);
     if (r != 0) {
         return r;
     }
     r = 2;
-    v1 = buf;
-    *(int *)((char *)s0 + 0x74) = r;
-    if (v1 == 0 || GetArrayElemA0C_35A1C8(s1, 0x30) == 0) {
-        *(int *)((char *)s0 + 0x78) = 0xC0;
+    v1 = done;
+    w->f74 = r;
+    if (v1 == 0 || GetArrayElemA0C_35A1C8(hn, 0x30) == 0) {
+        w->f78 = 0xC0;
     } else {
-        *(int *)((char *)s0 + 0x78) = 0xC8;
+        w->f78 = 0xC8;
     }
     return 0;
 }
@@ -668,20 +637,16 @@ void htCiExecServer(void) {
 }
 
 __attribute__((section(".text.PS2RNA_SetSfreq")))
-void PS2RNA_SetSfreq(int a0, int a1) {
-    int s1;
-    int s0;
-    s0 = a1;
-    s1 = a0;
+void PS2RNA_SetSfreq(RnaObj *rna, int sfreq) {
     if (D_003E0710 == 1) {
         if (D_003E0708 <= 0) {
             return;
         }
     }
-    if (0xBB80 % s0 != 0) {
+    if (0xBB80 % sfreq != 0) {
         ADXPS2_PrintfWarn(D_00455788);
     }
-    *(int *)((char *)s1 + 0x30) = s0;
+    rna->sfreq = sfreq;
 }
 
 __attribute__((section(".text.SJX_Finish")))

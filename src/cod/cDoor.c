@@ -1,9 +1,8 @@
 /* TU: cDoor - recovered C++ class. */
 #include "godhand/cDoor.h"
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
-
-extern cDoorWorld D_007474A0;
-extern void *SearchData(void *name, void *table, int which);
+#include "godhand/cIDManager.h"
 
 __attribute__((section(".text.cDoor_getJumpData")))
 int cDoor_getJumpData(cDoor *self, unsigned char idx, unsigned char arg, unsigned char arg2,

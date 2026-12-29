@@ -14,14 +14,13 @@ extern float Turn_dest(void *a0, void *a1, float f12, float f13);
 extern int moveMotion(void *a0);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
-extern unsigned int irand(void);
 extern void func_002705D8(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int D_00569B70;
 extern char D_005864F0[];
 
 #include "godhand/cEm00.h"
+#include "godhand/rand.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
 
@@ -143,8 +142,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
             self->step += 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     case 2:
         gb = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
@@ -294,8 +293,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
             }
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         switch (self->emNo) {
         default:
             fa = 2.0f;
@@ -344,8 +343,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
             func_002705D8(self);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     }
     func_00260B30(self);

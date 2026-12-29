@@ -5,11 +5,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cCollisionScroll.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
-extern int D_005CAE50;
-extern void func_0012EC58(void *pool, void *handle);
 
 /* Arena wave step: step 0 defeats every enemy and starts a 300 frame timer; step 1 waits until the ring is clear or the timer runs out, then sets the next enemy up and starts its action. */
 

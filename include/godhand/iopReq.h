@@ -72,6 +72,22 @@ int SRD_SceOpen(char *path, int mode);
 int SRD_SceClose(int fd);
 long func_00331DB8(int fd, long pos, int whence);
 
+/* Takes the request if it is free; 0 when it is in use. */
+IopReq *SRD_Create(void);
+/* Fill in a DVD read (from sector lsn) or a host file read (from sector h_skpos); 1 when taken, 0
+ * when a read is still pending. */
+int SRD_ReqRdDvd(IopReq *srd, unsigned int lsn, unsigned int nsct, void *buf, sceCdRMode *mode);
+int SRD_ReqRdHst(IopReq *srd, int h_fd, int h_skpos, unsigned long h_byte, void *h_buf);
+/* Step a DVD or a host file request. */
+void srd_exec_dvd(IopReq *srd);
+void srd_exec_hst(IopReq *srd);
+/* Wait until no thread steps the request; wait until the read is over. */
+void SRD_WaitForExecServer(void);
+void SRD_WaitComplete(IopReq *srd);
+
+/* Asks the server to cancel the request. */
+void SRD_Break(IopReq *srd);
+
 /* Gives the sector-read object back. */
 void SRD_Destroy(IopReq *srd);
 

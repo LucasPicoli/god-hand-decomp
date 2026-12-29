@@ -1,7 +1,7 @@
 #include "godhand/cModel.h"
+#include "godhand/stageSet.h"
 
 extern void *func_0014FF80(void *self);
-extern void *cBoundingBox(void *box);
 extern int D_0041EA90;
 
 __attribute__((section(".text.func_001495A0")))

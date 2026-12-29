@@ -1,9 +1,9 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cIDManager.h"
+#include "godhand/drawQueue.h"
 
 extern int D_00448CA0;
 extern int D_00448E20;
-extern int D_00754C80;
 
 __attribute__((section(".text.ResetStateVtable_284A90")))
 void ResetStateVtable_284A90(int a0, int a1) {
@@ -53,8 +53,8 @@ void BuildGifPacket_2A5930(int a0) {
         *(long *)((char *)t0 + 0x0) = 0x70000000;
         *(int *)((char *)t0 + 0x8) = 0x11000000;
         *(int *)((char *)t0 + 0xC) = 0;
-        func_0031A650(&D_00754C80, *(int *)((char *)a0 + 0x2A060),
-                      *(int *)((char *)a0 + 0x2A064), *(int *)((char *)a0 + 0x2A050), t0);
+        func_0031A650(D_00754C80, *(int *)((char *)a0 + 0x2A060),
+                      *(int *)((char *)a0 + 0x2A064), *(void **)((char *)a0 + 0x2A050), t0);
     }
 }
 

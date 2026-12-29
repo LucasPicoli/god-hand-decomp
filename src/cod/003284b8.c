@@ -78,7 +78,7 @@ void adxstmf_stat_exec(ADXStm *stm)
     Obj3290_Tramp_0033E690_9040();
 
     /* One guard for both flags; an early return for either set (== 1 || == 1) makes 20 instructions differ. */
-    if (stm->unk44 != 1 && stm->unk48 != 1) {
+    if (stm->unk44 != 1 && stm->stopReq != 1) {
         if (stm->nsct == 0) {
             /* Retail's store order; storing reading first gives 263 vs 265 words. */
             stm->stat = ADXSTM_STAT_EOF;

@@ -10,19 +10,18 @@
 #include "godhand/cIDBase.h"
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
+#include "godhand/sceVu0.h"
 
 extern cPlCameraTarget *Getplayer(void);
 extern void func_00139FF8(struct cPlCamera *self);
 extern void func_0013AD90(struct cPlCamera *self);
 extern float capVu0Atan2(float y, float x);
 extern void MtxInitRotY(float *mtx, float angle);
-extern void sceVu0ApplyMatrix(cVec *out, float *mtx, cVec *in);
 extern void SetField380Bit2000ForTag_1B7300(void *self, int tag, int on);
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
 extern void func_001DD180(void *);
 extern void NoOp_164978(void *p);
-extern void cIDBase_trans(cIDBaseObj *self);
 
 /* Follow the player: the normal chase, or the lock-on chase in state 4. */
 __attribute__((section(".text.cPlCamera_update")))

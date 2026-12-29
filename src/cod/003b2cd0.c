@@ -1,33 +1,21 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/timerCounter.h"
+#include "godhand/sif.h"
+#include "godhand/eeRegs.h"
 
 extern void  sceSifExecRequest(void *sd);
 extern void  SleepThread(void);
 
-/* ee-2.9-991111 matched TU. */
-
-typedef struct _sif_rpc_packet {
-    unsigned char  pad00[0x10];
-    unsigned int   rec;        /* 0x10 */
-    unsigned char  pad14[0x4];
-    unsigned int   pid;        /* 0x18 */
-} sceSifRpcPacket;
-
-typedef struct _sif_rpc_data {
-    sceSifRpcPacket *paddr;    /* 0x00 */
-    unsigned int     pid;      /* 0x04 */
-} sceSifRpcData;
-
 __attribute__((section(".text.sceSifCheckStatRpc")))
-int sceSifCheckStatRpc(sceSifRpcData *rd)
+int sceSifCheckStatRpc(sceSifClientData *cd)
 {
-    sceSifRpcPacket *p;
+    sceSifRpcPkt *p;
 
-    p = rd->paddr;
+    p = cd->paddr;
     if (p == 0)
         goto zero;
-    if (rd->pid != p->pid)
+    if (cd->pid != p->pid)
         goto zero;
     if (p->rec & 1)
         goto one;
@@ -37,31 +25,17 @@ one:
     return 1;
 }
 
-/* ee-2.9-991111 matched TU. */
-
-typedef struct _sif_rpc_rpkt {
-    unsigned char  pad00[0x24];
-    void          *src;      /* 0x24 */
-    void          *dst;      /* 0x28 */
-    int            size;     /* 0x2C */
-} sceSifRpcRpkt;
-
-extern int isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
-                          void *src, void *dst, int size);
-
 __attribute__((section(".text._alarm_rdata")))
-unsigned int _alarm_rdata(int id, int t, int c, sceSifRpcRpkt *p)
+unsigned int _alarm_rdata(int id, int t, int c, sceSifRpcPkt *p)
 {
-    return isceSifSendCmd(0x80000008, p, 64, p->src, p->dst, p->size) ? 0 : 0x800;
+    return isceSifSendCmd(SIF_CMD_RPC_END, p, 64, p->u.rdataEnd.src, p->u.rdataEnd.dst,
+                          p->u.rdataEnd.size) ? 0 : 0x800;
 }
-
-extern int isceSifSendCmd(unsigned int fno, void *pkt, int pktsize,
-                          void *src, void *dst, int size);
 
 __attribute__((section(".text._alarm_bind")))
 unsigned int _alarm_bind(int id, int t, int c, void *rd)
 {
-    return isceSifSendCmd(0x80000008, rd, 64, 0, 0, 0) ? 0 : 0x800;
+    return isceSifSendCmd(SIF_CMD_RPC_END, rd, 64, 0, 0, 0) ? 0 : 0x800;
 }
 
 __attribute__((section(".text.sceSifRpcLoop")))
@@ -112,7 +86,7 @@ int StartTimerSystemTime(void)
     int mode;
 
     state = DIntr();
-    mode = *(volatile int *)0x10001010;
+    mode = T2_MODE;
     if (mode & 0x80) {
         if (state != 0) {
             EIntr();

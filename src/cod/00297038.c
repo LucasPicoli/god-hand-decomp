@@ -2,10 +2,12 @@
 
 #include "godhand/cEvent.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
+#include "godhand/cNowLoading.h"
+#include "godhand/gameWork.h"
 
 extern int cEvent_nullHookI();
 extern void func_0();
-extern void func_003A52F0(void *, int, int);
 extern void func_00297CB0(void *, char *);
 extern void func_00297CF8(void *, char *);
 extern void func_00297D40(void *, char *);
@@ -18,13 +20,10 @@ extern void func_00297EF0(void *, char *);
 extern void func_00297F38(void *, char *);
 extern void func_00297F80(void *, char *);
 extern void func_00297FC8(void *, char *);
-extern int D_003C2558;
 extern char D_00747470[];
 extern void cEvent_endPlay(cEvent *);
 extern void cEvent_startReleaseObj(cEvent *);
 extern void classFADE_start(char *, int, int, int, int, int, int);
-extern void Set_bg_mode(int, int, int, int);
-extern void cNowLoading_executeTask(int);
 
 /* Start the cutscene's work area; if either stripped check fails, flag the
  * record so the player skips the create step. */

@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/CustomIDWork.h"
-
-extern void cIDBase(void *a0);
+#include "godhand/cIDBase.h"
 
 __attribute__((section(".text.func_001E7118")))
 void *func_001E7118(void *a0) {
@@ -9,7 +8,7 @@ void *func_001E7118(void *a0) {
     CustomIDWork *q;
     int i;
 
-    cIDBase(p);
+    cIDBase((cIDBaseObj *)p);
     /* the CustomIDWork records start at 0x50; the owner has no record type yet */
     q = (CustomIDWork *)(p + 0x50);
     /* closes with bne against a -1 register -> i != -1 */
@@ -18,7 +17,7 @@ void *func_001E7118(void *a0) {
         q++;
     }
 
-    cIDBase(p + 0x530);
+    cIDBase((cIDBaseObj *)(p + 0x530));
     /* the CustomIDWork records start at 0x580; the owner has no record type yet */
     q = (CustomIDWork *)(p + 0x580);
     for (i = 1; i != -1; i--) {

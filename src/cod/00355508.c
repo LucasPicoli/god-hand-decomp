@@ -12,11 +12,11 @@ int SFMPVF_GetNumFrm(SftimHn *hn)
     int n;
 
     Thunk_func_0033B658(guard);
-    w = hn->work;
+    w = hn->mpv.work;
     n = 0;
     frm = w->frm;
     for (i = 0; i < w->nfrm; i++, frm++) {
-        if ((frm->h.state == 2 || frm->h.state == 4) && frm->f58 == -1) {
+        if ((frm->h.state == 2 || frm->h.state == 4) && frm->id == -1) {
             n++;
         }
     }
@@ -37,7 +37,7 @@ SfdFrm *SFMPVF_AllocFrm(SftimHn *hn)
     int n;
 
     Thunk_func_0033B658(guard);
-    w = hn->work;
+    w = hn->mpv.work;
     n = w->nfrm;
     frm = w->frm;
     for (i = 0; i < n; i++, frm++) {

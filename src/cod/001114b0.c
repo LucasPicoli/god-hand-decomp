@@ -6,20 +6,18 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void func_00124EC0(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0010A438(void *a0);
 extern char D_005864F0[];
 
@@ -70,8 +68,8 @@ void func_002256C8(void *a0)
         if (moveMotion(s1) != 0) {
             func_002705D8(s1);
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     }
@@ -134,8 +132,8 @@ void func_001114B0(void *a0)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     func_0010A438(s1);
@@ -204,8 +202,8 @@ void func_001125A0(void *a0)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     func_0010A438(s1);

@@ -18,35 +18,16 @@
 #define CE3_STATE_DEMO   1
 #define CE3_MENU_LAST    0x78       /* highest cursor value */
 
-/* The game state block D_007474A0 as far as the E3 flow reads it. */
+/* Bits and values of the game work's fields (gameWork.h) the E3 flow tests. */
 #define CE3_PAD_DOWN   0x2000
 #define CE3_PAD_UP     0x8000
 #define CE3_ROOM_END   0x20             /* room id with no demo clock */
 #define CE3_W_NO_CLOCK 0x4000           /* flags5E4: skip the clock stop test */
 #define CE3_W_BLOCKED  0x2000000        /* flags5E4: no ending now */
 
-typedef struct cE3World {
-    char unk00[0x90];
-    unsigned char menuReady;            /* 0x90 the E3 menu runs only while this is non-zero */
-    char unk91[0x98 - 0x91];
-    unsigned int edge;                  /* 0x98 buttons that went down this frame */
-    char unk9C[0x58C - 0x9C];
-    int unk58C;                         /* 0x58C bit 31 is GAMEWORK_58C_BIT31 (gameWork.h) */
-    char unk590[0x5B0 - 0x590];
-    unsigned short room;                /* 0x5B0 */
-    char unk5B2[0x5E4 - 0x5B2];
-    unsigned int flags5E4;              /* 0x5E4 */
-} cE3World;
-
 /* The block D_00747A2C: the menu runs only while bit 0x800 of its flag word
- * (0x08) is set and the byte 0x4FC before it is non-zero. */
+ * (0x08) is set and GameWork.unk090 is non-zero. */
 #define CE3_SYS_MENU_ON    0x800
-#define CE3_SYS_BYTE_BELOW 0x4FC
-
-typedef struct cE3Sys {
-    char unk00[8];
-    unsigned int flags;                 /* 0x08 */
-} cE3Sys;
 
 typedef struct cE3 {
     unsigned char state;                /* 0x00 CE3_STATE_* */

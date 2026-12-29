@@ -3,9 +3,9 @@
 #include "godhand/adxf.h"
 #include "godhand/criSj.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern void adxf_Close(int);
-extern void *func_003A52F0(void *dst, int c, int n);
 extern int func_00323960(int, int);
 extern int adxf_OpenRange(int, int, int, int);
 extern void func_003A5DA0(char *, char *, int);

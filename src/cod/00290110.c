@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
 #include "godhand/sideCounter.h"
-
-extern unsigned int irand(void);
+#include "godhand/rand.h"
 
 /* Empties every slot and clears the room state: the list, the waits, the
  * kept actors and the flags. The speed rate goes back to 1.0 and unk53F

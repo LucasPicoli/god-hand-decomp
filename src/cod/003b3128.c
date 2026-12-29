@@ -4,53 +4,18 @@
 #include "godhand/gp.h"
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
+#include "godhand/sif.h"
 
-typedef unsigned int u_int;
-
-typedef struct _sif_rpc_pkt {
-    unsigned char  pad00[0x14];
-    u_int          self;     /* 0x14 */
-    u_int          pid;      /* 0x18 */
-    u_int          client;   /* 0x1C */
-    u_int          fno;      /* 0x20 */
-    int            ssize;    /* 0x24 */
-    u_int          recv;     /* 0x28 */
-    int            rsize;    /* 0x2C */
-    int            rmode;    /* 0x30 */
-    int            server;   /* 0x34 */
-    unsigned char  pad38[0x8];
-} sceSifRpcPkt;
-
-typedef struct _sif_client_data {
-    sceSifRpcPkt  *paddr;    /* 0x00 */
-    u_int          pid;      /* 0x04 */
-    int            sema;     /* 0x08 */
-    int            pad0C;    /* 0x0C */
-    u_int          command;  /* 0x10 */
-    u_int          buff;     /* 0x14 */
-    u_int          gp;       /* 0x18 */
-    void         (*efunc)(void *); /* 0x1C */
-    void          *epara;    /* 0x20 */
-    int            server;   /* 0x24 */
-} sceSifClientData;
-
-extern unsigned char D_0077FF40;
-
-extern sceSifRpcPkt *_sceRpcGetPacket(void *rd);
-extern void  func_003B2B70(sceSifRpcPkt *p);       /* _sceRpcFreePacket */
-extern void  func_003B2850(void *p, int size);     /* sceSifWriteBackDCache */
-extern int   sceSifSendCmd(u_int fno, void *pkt, int pktsize, void *src, void *dst, int size);
-extern int   CreateSema(struct SemaParam *sp);
 extern int   DeleteSema(int id);
 extern int   WaitSema(int id);
 
 __attribute__((section(".text.sceSifCallRpc")))
-int sceSifCallRpc(sceSifClientData *cd, u_int fno, u_int mode, void *send, int ssize,
+int sceSifCallRpc(sceSifClientData *cd, unsigned int fno, unsigned int mode, void *send, int ssize,
                   void *recv, int rsize, void (*efunc)(void *), void *epara)
 {
     sceSifRpcPkt *p;
     struct SemaParam sp;
-    int srv;
+    sceSifServeData *srv;
 
     p = _sceRpcGetPacket(&D_0077FF40);
     if (p == 0)
@@ -59,15 +24,15 @@ int sceSifCallRpc(sceSifClientData *cd, u_int fno, u_int mode, void *send, int s
     cd->pid = p->pid;
     cd->paddr = p;
     cd->efunc = efunc;
-    cd->gp = (u_int)GetGp();
-    p->fno = fno;
-    p->ssize = ssize;
-    p->recv = (u_int)recv;
-    p->rsize = rsize;
-    p->self = (u_int)p;
+    cd->gp = GetGp();
+    p->u.call.fno = fno;
+    p->u.call.ssize = ssize;
+    p->u.call.recv = recv;
+    p->u.call.rsize = rsize;
+    p->paddr = p;
     srv = cd->server;
-    p->client = (u_int)cd;
-    p->server = srv;
+    p->client = cd;
+    p->u.call.server = srv;
     if ((mode & 2) == 0) {
         if (send == recv) {
             func_003B2850(send, (ssize < rsize) ? rsize : ssize);
@@ -80,26 +45,26 @@ int sceSifCallRpc(sceSifClientData *cd, u_int fno, u_int mode, void *send, int s
     }
     if (mode & 1) {
         if (efunc == 0) {
-            p->rmode = 0;
+            p->u.call.rmode = 0;
         } else {
-            p->rmode = 1;
+            p->u.call.rmode = 1;
         }
         cd->sema = -1;
-        if (sceSifSendCmd(0x8000000A, p, 64, send, (void *)cd->buff, ssize) != 0)
+        if (sceSifSendCmd(SIF_CMD_RPC_CALL, p, 64, send, cd->buff, ssize) != 0)
             return 0;
         func_003B2B70(p);
         return -2;
     } else {
         sp.initCount = 0;
-        sp.option = (u_int)&D_00460070;
+        sp.option = (unsigned int)&D_00460070;
         sp.maxCount = 1;
         cd->sema = CreateSema(&sp);
         if (cd->sema < 0) {
             func_003B2B70(p);
             return -3;
         }
-        p->rmode = 1;
-        if (sceSifSendCmd(0x8000000A, p, 64, send, (void *)cd->buff, ssize) == 0) {
+        p->u.call.rmode = 1;
+        if (sceSifSendCmd(SIF_CMD_RPC_CALL, p, 64, send, cd->buff, ssize) == 0) {
             DeleteSema(cd->sema);
             func_003B2B70(p);
             return -2;

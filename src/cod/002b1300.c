@@ -4,10 +4,8 @@ extern int D_00747A0C;
 
 /* sn-2.95.3-136 */
 #include "godhand/vu0.h"
+#include "godhand/drawPrim.h"
 #include "godhand/cIDManager.h"
-
-extern void Gp_draw_polyFT4(void *a0, int a1, int a2, void *tex, int a4, int a5,
-                            void *a6, int a7, int a8);
 
 static __inline__ void setv4(float *v, float x, float y, float z, float w) {
     v[0] = x;
@@ -117,5 +115,5 @@ void func_002B1300(void *a0, float px, float py, float sc) {
     setv4(&vt[4], px + w, py, 65535.0f, 1.0f);
     setv4(&vt[8], px, py + w, 65535.0f, 1.0f);
     setv4(&vt[12], px + w, py + w, 65535.0f, 1.0f);
-    Gp_draw_polyFT4(vt, 0x80808080, 1, tex, 0x3B00, 0x1CF0, uv, 6, 5);
+    Gp_draw_polyFT4(vt, 0x80808080, 1, tex, 0x3B00, 0x1CF0, (struct cScrTexCfg *)uv, 6, 5);
 }

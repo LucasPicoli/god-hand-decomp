@@ -1,5 +1,7 @@
 /* cygnus-2.96: adxf_Close, destroys a 0x44-byte stream handle: stops a playing stream, releases the
  * attached stream object and clears the handle, with trace callbacks before and after. */
+#include "godhand/newlibString.h"
+
 typedef struct {
     signed char used; /* 0x00 */
     signed char stat; /* 0x01 */
@@ -10,7 +12,6 @@ extern void adxf_SetCmdHstry(int kind, int phase, void *hn, int a, int b);
 extern int adxf_Stop(StmHandle *hn);
 extern void ADXSTM_ReleaseFile(void *stm);
 extern void ADXSTM_Destroy(void *stm);
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 
 __attribute__((section(".text.adxf_Close")))
 void adxf_Close(StmHandle *hn)

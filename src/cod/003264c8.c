@@ -2,22 +2,21 @@
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
 #include "godhand/sftim.h"
+#include "godhand/newlibString.h"
+#include "godhand/adxsjd.h"
+#include "godhand/mwsfd.h"
 
 extern volatile int D_003CF9E8;
-extern char D_003CF9F0;
-extern void func_003A52F0(void *, int, int);
 extern void ADXB_Init(void);
-extern long long __muldi3(long long, long long);
-extern long long __divdi3(long long, long long);
-extern int Obj35C0_GetIndexed_1F30_C338(int, int);
-extern int Obj35D0_ReturnOne_D0D0(int);
-extern void Obj35C0_SetIndexed_1F30_C320(int, int, int);
-extern int Obj35C0_GetIndexed_1F34_C368(char *a0, int a1);
-extern int sfvom_IsTerm(char *a0);
-extern void Obj35C0_SetIndexed_1F34_C350(char *a0, int a1, int a2);
-extern int Obj35D0_ReturnOne_D428(char *a0);
-extern void Obj34D8_SetFields_0_4(char *a0, int a1, int a2);
-extern int Obj34D8_SetGlobalEE0B8_IfField48(char *a0);
+extern int Obj35C0_GetIndexed_1F30_C338(SftimHn *hn, int stage);
+extern int Obj35D0_ReturnOne_D0D0(SftimHn *hn);
+extern void Obj35C0_SetIndexed_1F30_C320(SftimHn *hn, int stage, int flag);
+extern int Obj35C0_GetIndexed_1F34_C368(SftimHn *hn, int stage);
+extern int sfvom_IsTerm(SftimHn *hn);
+extern void Obj35C0_SetIndexed_1F34_C350(SftimHn *hn, int stage, int flag);
+extern int Obj35D0_ReturnOne_D428(SftimHn *hn);
+extern void Obj34D8_SetFields_0_4(SfdErrSlot *slot, void (*fn)(void *obj, int code), void *obj);
+extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn);
 extern int sfhds_CallS(int, int, void *);
 extern int SFH_IsEffFtrInf(int, int, int *);
 extern int SFH_AnlyElemCodecVid();
@@ -35,7 +34,7 @@ __attribute__((section(".text.ADXSJD_Finish")))
 void ADXSJD_Finish(void) {
     D_003CF9E8 -= 1;
     if (D_003CF9E8 == 0) {
-        func_003A52F0(&D_003CF9F0, 0, 0xAC0);
+        func_003A52F0(D_003CF9F0, 0, sizeof(D_003CF9F0));
     }
 }
 
@@ -44,7 +43,7 @@ int ADXSJD_Init(void) {
     int n;
     if (D_003CF9E8 == 0) {
         ADXB_Init();
-        func_003A52F0(&D_003CF9F0, 0, 0xAC0);
+        func_003A52F0(D_003CF9F0, 0, sizeof(D_003CF9F0));
     }
     n = D_003CF9E8 + 1;
     D_003CF9E8 = n;
@@ -52,12 +51,9 @@ int ADXSJD_Init(void) {
 }
 
 __attribute__((section(".text.SFTST_GoNextFrame")))
-void SFTST_GoNextFrame(char *a0, char *a1) {
-    long long r, r2;
-    if (*(int *)(a0 + 0xC) == 0) {
-        r = __muldi3(*(long long *)(a0 + 0x130), *(long long *)(a1));
-        r2 = __divdi3(r, *(long long *)(a1 + 8));
-        *(long long *)(a0 + 0x128) += r2;
+void SFTST_GoNextFrame(SftrnHn *tst, SftimStamp *step) {
+    if (tst->one0C == 0) {
+        tst->out.time += tst->out.unit * step->time / step->unit;
     }
 }
 
@@ -80,45 +76,45 @@ int SFLIB_SetErr(SftimHn *hn, int code) {
 }
 
 __attribute__((section(".text.func_0035D050")))
-void func_0035D050(int a0) {
-    if (Obj35C0_GetIndexed_1F30_C338(a0, 8) == 1)
+void func_0035D050(SftimHn *hn) {
+    if (Obj35C0_GetIndexed_1F30_C338(hn, 8) == 1)
         return;
-    if (SFBUF_GetPrepFlg(a0, *(int*)(a0 + 0x2160)) != 1)
+    if (SFBUF_GetPrepFlg(hn, hn->usr.ch) != 1)
         return;
-    if (Obj35D0_ReturnOne_D0D0(a0) == 0)
+    if (Obj35D0_ReturnOne_D0D0(hn) == 0)
         return;
-    Obj35C0_SetIndexed_1F30_C320(a0, 8, 1);
+    Obj35C0_SetIndexed_1F30_C320(hn, 8, 1);
 }
 
 __attribute__((section(".text.func_0035D2E0")))
-void func_0035D2E0(char *a0)
+void func_0035D2E0(SftimHn *hn)
 {
-    if (Obj35C0_GetIndexed_1F34_C368(a0, 6) != 1
-        && SFBUF_GetTermFlg(a0, *(int *)(a0 + 0x20D8)) == 1
-        && sfvom_IsTerm(a0) != 0) {
-        Obj35C0_SetIndexed_1F34_C350(a0, 6, 1);
+    if (Obj35C0_GetIndexed_1F34_C368(hn, 6) != 1
+        && SFBUF_GetTermFlg(hn, hn->vomCh) == 1
+        && sfvom_IsTerm(hn) != 0) {
+        Obj35C0_SetIndexed_1F34_C350(hn, 6, 1);
     }
 }
 
 __attribute__((section(".text.func_0035D3A8")))
-void func_0035D3A8(char *a0)
+void func_0035D3A8(SftimHn *hn)
 {
-    if (Obj35C0_GetIndexed_1F30_C338(a0, 6) != 1
-        && SFBUF_GetPrepFlg(a0, *(int *)(a0 + 0x20D8)) == 1
-        && Obj35D0_ReturnOne_D428(a0) != 0) {
-        Obj35C0_SetIndexed_1F30_C320(a0, 6, 1);
+    if (Obj35C0_GetIndexed_1F30_C338(hn, 6) != 1
+        && SFBUF_GetPrepFlg(hn, hn->vomCh) == 1
+        && Obj35D0_ReturnOne_D428(hn) != 0) {
+        Obj35C0_SetIndexed_1F30_C320(hn, 6, 1);
     }
 }
 
 __attribute__((section(".text.SFD_SetErrFn")))
-int SFD_SetErrFn(char *a0, int a1, int a2)
+int SFD_SetErrFn(SftimHn *hn, void (*fn)(void *obj, int code), void *obj)
 {
-    if (a0 == 0) {
-        Obj34D8_SetFields_0_4((char *)&D_003EE25C, a1, a2);
-    } else if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
+    if (hn == 0) {
+        Obj34D8_SetFields_0_4(&D_003EE25C, fn, obj);
+    } else if (Obj34D8_SetGlobalEE0B8_IfField48(hn) != 0) {
         return SFLIB_SetErr(0, 0xFF000101);
     } else {
-        Obj34D8_SetFields_0_4(a0 + 0x9F8, a1, a2);
+        Obj34D8_SetFields_0_4(&hn->errSlot, fn, obj);
     }
     return 0;
 }

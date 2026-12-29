@@ -1,14 +1,6 @@
 /* sn-2.95.3-136: func_00374B70, registers a sound bank in slot `bank`: resolves the header's relative
  * table offsets, attaches and relocates the optional extra block once, then posts command 3. */
 #include "godhand/sndBank.h"
-typedef struct SndBankExt {
-    int unk00;
-    char *data;                         /* 0x04 */
-    char *data2;                        /* 0x08 */
-    unsigned char fixed;                /* 0x0C */
-} SndBankExt;
-
-extern SndBankExt *D_00773250[];
 extern int func_003758E8(int cmd);
 
 __attribute__((section(".text.func_00374B70")))
@@ -43,7 +35,7 @@ void func_00374B70(short bank, SndBankHdr *hdr, int sysMem, int size, SndBankExt
     e = &D_00773250[bank];
     *e = ext;
     if (ext != 0 && ext->fixed == 0) {
-        ext->data = ext->data + (int)ext;
+        ext->ent = (SndSeBankEnt *)((char *)ext->ent + (int)ext); /* offset to pointer */
         if ((*e)->data2 != 0)
             (*e)->data2 = (*e)->data2 + (int)*e;
         (*e)->fixed = 1;

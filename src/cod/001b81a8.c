@@ -6,10 +6,10 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/globals.h"
 #include "godhand/DogRace.h"
+#include "godhand/cIDManager.h"
+#include "godhand/gameWork.h"
 
 extern cModelNode *cModel_getMeshPtr_14B730(void *self, void *name);
-extern void *SearchData(void *pack, void *name, int which);
-extern int D_007474A0;
 extern char *D_003C23A4;
 extern void CustomIDWork_SetNumber(CustomIDWork *work, int number);
 extern void CustomIDWork_setDispAllButEight(void *self, int id, int on);

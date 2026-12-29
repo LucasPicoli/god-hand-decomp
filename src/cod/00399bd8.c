@@ -1,17 +1,15 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd036.o :: sceCdMmode */
 
-typedef unsigned int u_int;
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
-extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
-                         void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
 
 __attribute__((section(".text.sceCdMmode")))
@@ -26,7 +24,7 @@ int sceCdMmode(int media)
     D_003F9C80[0] = media;
     func_003B2850(sd, 4);
 
-    if (sceSifCallRpc(&D_003FA1C0, D_003FA1E8, 0, sd, D_003FA1EC,
+    if (sceSifCallRpc((sceSifClientData *)&D_003FA1C0, D_003FA1E8, 0, sd, D_003FA1EC,
                       D_003F9840, D_003FA1F0, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return 0;

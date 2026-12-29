@@ -9,11 +9,10 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
+#include "godhand/sceVu0.h"
+#include "godhand/effectPos.h"
 
-extern void sceVu0ApplyMatrix(cVec *out, float *mtx, cVec *in);
-extern void sceVu0CameraMatrix(float *out, cVec *p, cVec *zd, cVec *yd);
 extern void *Getplayer(void);
-extern void KillEffect(void *obj, int effNo, int mode);
 
 /* Build the view matrix: take the eye and the target through the model
  * matrix, find the view direction (target minus the untransformed eye) and

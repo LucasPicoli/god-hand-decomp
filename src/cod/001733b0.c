@@ -2,7 +2,7 @@
 
 #include "godhand/cModel.h"
 #include "godhand/objField.h"
-extern void func_001501D0(int a0, int a1);
+#include "godhand/cModelSetup.h"
 extern float fRand1_1(void);
 extern float fRand0_1(void);
 extern void func_00147C88(void *a0, void *a1, int a2);
@@ -39,7 +39,7 @@ void func_001733B0(char *a0, int a1, float *a2, float *a3, int a4)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -72,7 +72,6 @@ void func_001733B0(char *a0, int a1, float *a2, float *a3, int a4)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -103,7 +102,7 @@ void func_00176758(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -136,7 +135,6 @@ void func_00176758(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -167,7 +165,7 @@ void func_00177DE0(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -200,7 +198,6 @@ void func_00177DE0(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -231,7 +228,7 @@ void func_0018A130(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -264,7 +261,6 @@ void func_0018A130(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -295,7 +291,7 @@ void func_001915D8(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -328,7 +324,6 @@ void func_001915D8(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -359,7 +354,7 @@ void func_001971A8(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -392,7 +387,6 @@ void func_001971A8(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -423,7 +417,7 @@ void func_001987D0(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -456,7 +450,6 @@ void func_001987D0(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -487,7 +480,7 @@ void func_0019B780(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);
@@ -520,7 +513,6 @@ void func_0019B780(char *a0, int a1, float *a2, float *a3)
 }
 
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/vu0.h"
 
 
 
@@ -551,7 +543,7 @@ void func_001A20C8(char *a0, int a1, float *a2, float *a3)
     *(int *)(obj2 + 0x154) |= CPARTS_NO_PARENT;
     ok3 = ((*(int *)frame = b3 = *(unsigned char *)(a0 + 0x2B4)), (a1 >= 0 && a1 < b3));
     if (ok3) obj3 = *(int *)(*(int *)(a0 + 0x278) + a1 * 4); else obj3 = 0;
-    func_001501D0(obj3, *(int *)(a0 + 0x250));
+    func_001501D0((cParts *)obj3, *(int *)(a0 + 0x250));
     VU0_LQC2(4, a2, 0);
     VU0_SQC2(4, frame, 0x10);
     VU0_LQC2(4, a3, 0);

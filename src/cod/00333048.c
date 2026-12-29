@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 typedef struct {
     char pad0[2];
     char state;
@@ -10,7 +11,6 @@ typedef struct {
 
 extern char D_00454458[];
 extern void func_00332808(CdStreamCtl *, char *);
-extern int SRD_Break(void *);
 extern void CdSrd_finishRead(void);
 extern void dvCiExecServer(void);
 extern int func_00333130(CdStreamCtl *);

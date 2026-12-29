@@ -29,6 +29,40 @@ typedef struct SndBank {
     char *tbl3;                 /* 0x1C */
 } SndBank;
 
+/* One entry of a bank's extra block. */
+typedef struct SndSeBankEnt {
+    char unk00[0xA];
+    unsigned char trackNum;     /* 0x0A */
+    unsigned char unk0B;        /* 0x0B bits 2 and 3: 2 and 3 always give 0 from 0x37C630 */
+    unsigned char steScale;     /* 0x0C scales steVol, 0..0x7F */
+    unsigned char srdScale;     /* 0x0D scales srdVol, 0..0x7F */
+    char unk0E[2];
+    unsigned char unk10;        /* 0x10 0 starts the sequence from 0 (0x3731C0) */
+    char unk11[15];             /* 0x11 */
+} SndSeBankEnt;
+typedef char SndSeBankEnt_size_check[sizeof(SndSeBankEnt) == 0x20 ? 1 : -1];
+
+/* A bank's optional extra block. In the file ent and data2 are offsets from the block;
+ * func_00374B70 turns them into pointers once and sets fixed. */
+typedef struct SndBankExt {
+    int unk00;
+    SndSeBankEnt *ent;          /* 0x04 */
+    char *data2;                /* 0x08 */
+    unsigned char fixed;        /* 0x0C */
+} SndBankExt;
+
+/* Each bank's extra block, or 0. */
+extern SndBankExt *D_00773250[];
+
+/* Register a bank in slot `bank` and tell the driver. func_00374B70 also takes the optional extra
+ * block and fills D_0076DF10; SdeSsqHedOpen fills D_0076EA50. */
+void func_00374B70(short bank, SndBankHdr *hdr, int sysMem, int size, SndBankExt *ext);
+void SdeSsqHedOpen(short bank, SndBankHdr *hdr, int sysMem, int size);
+/* Clear slot index of D_0076EA50 (0x375A78). */
+void func_00375A78(short index);
+/* Is a bank in use? 1 when a request waits on it, 2 when a channel plays it, else 0 (0x375128). */
+int func_00375128(short bank);
+
 /* Two of the bank tables, 48 slots each; the third, of stream banks, is D_0076E510 below. */
 extern SndBank D_0076DF10[];
 extern SndBank D_0076EA50[];

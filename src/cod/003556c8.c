@@ -1,32 +1,26 @@
-/* cygnus-2.96: SFMPVF_HoldFrm, under the lock, picks the best unattached stream entry in state 2 or 4
+/* cygnus-2.96: SFMPVF_HoldFrm, under the lock, picks the best unattached picture in state 2 or 4
  * according to sfmpvf_IsChkFirst. */
-#include "godhand/criStm.h"
-typedef struct {
-    int pad[4];
-} Lock;
-extern void Thunk_func_0033B658(Lock *lk);
-extern void Thunk_func_0033B670(Lock *lk);
-extern int sfmpvf_IsChkFirst(StmSlot *best, StmSlot *cand);
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFMPVF_HoldFrm")))
-StmSlot *SFMPVF_HoldFrm(StmSys *sys)
+SfdFrm *SFMPVF_HoldFrm(SftimHn *hn)
 {
-    Lock lk;
-    StmSlot *best = 0;
-    StmSlot *ent;
-    StmMgr *mgr;
+    char guard[16];
+    SfdFrm *best = 0;
+    SfdFrm *frm;
+    SfdWork *w;
     int i, n;
 
-    Thunk_func_0033B658(&lk);
-    mgr = sys->mgr;
-    n = mgr->num;
-    ent = mgr->slot;
-    for (i = 0; i < n; i++, ent++) {
-        if ((ent->stat == 2 || ent->stat == 4) && ent->owner == -1) {
-            if (sfmpvf_IsChkFirst(best, ent) != 0)
-                best = ent;
+    Thunk_func_0033B658(guard);
+    w = hn->mpv.work;
+    n = w->nfrm;
+    frm = w->frm;
+    for (i = 0; i < n; i++, frm++) {
+        if ((frm->h.state == 2 || frm->h.state == 4) && frm->id == -1) {
+            if (sfmpvf_IsChkFirst(best, frm) != 0)
+                best = frm;
         }
     }
-    Thunk_func_0033B670(&lk);
+    Thunk_func_0033B670(guard);
     return best;
 }

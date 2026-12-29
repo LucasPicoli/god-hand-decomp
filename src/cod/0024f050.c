@@ -4,11 +4,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 /* Phase machine on the step byte, 73 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * cSnd_SeCall_2CBA48, GetSeqSEBase, func_002A8578, func_0026F120, cCoreSave_getGameLevel and 10
@@ -304,8 +303,8 @@ __attribute__((section(".text.func_0024F050"))) void func_0024F050(cEm00 *self)
                 else
                     func_002705D8(s2);
             }
-            cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-            cObjBase_addNullSpeed(s2, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
             if (*(unsigned short *)(s2 + 0x3AC) & 0x10)
                 *(int *)(s2 + 0x5F4) = 0;
             {

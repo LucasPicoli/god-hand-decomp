@@ -3,11 +3,10 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -56,8 +55,8 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 self->step += 1;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         }
         case 2: {
@@ -79,8 +78,8 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 self->step = 4;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (self->seqFlags & 1) {
                 if (self->timerA != 0) {
                     self->timerA = 0;
@@ -118,8 +117,8 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
         case 5: {
             float d;
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             d = self->timer - self->speedRate;
             self->timer = d;
             if (d <= 0.0f) {
@@ -154,8 +153,8 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
                     func_002705D8(self);
                 }
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         case 8: {
             int gb;
@@ -176,8 +175,8 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (self->seqFlags & 1) {
                 if (self->timerA != 0) {
                     self->timerA = 0;

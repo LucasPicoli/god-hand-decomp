@@ -8,14 +8,6 @@ typedef struct HitRec {
     unsigned char num;                  /* 0xA */
 } HitRec;
 
-typedef struct HitKeyEnt {
-    int used;
-    int key;
-} HitKeyEnt;
-
-/* No header declares it; cCollisionScroll.h says it is the one cCollisionScroll. */
-extern cCollisionScroll D_005CAE50;
-extern HitKeyEnt *Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(void *db, int id);
 extern int func_00308D68(int self, int key);
 
 /* 1 when func_0012ED60 finds a record between from and to that has no keys,
@@ -28,7 +20,7 @@ int func_00308DA8(void *ignore, cVec *from, cVec *to)
     unsigned int count;
     unsigned int i;
     int j;
-    HitKeyEnt *base;
+    ScrollKey *base;
 
     if (func_0012ED60(&D_005CAE50, from, to, 0, 0, 7, 300, recs, 8, &count, 0, 0, 0, 0) != 0) {
         for (i = 0; i < count; i++) {

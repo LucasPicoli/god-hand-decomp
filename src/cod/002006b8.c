@@ -6,11 +6,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/cSubScr.h"
 #include "godhand/cVecType.h"
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
 
 #define GAMEWORK_FLAG_BIT6  6
-#define SYSFLAG_SUBSCR_ON   0x8000000   /* flags5E4: the sub screen is still open, as gameWork.h */
-#define ROOM_NOPLAYER       0x20        /* the boot room, as gameWork.h GAMEWORK_ROOM_NOPLAYER */
 
 typedef struct SavePoint {
     float x;                            /* 0x00 */
@@ -32,12 +31,6 @@ typedef struct SavePointWork {
     unsigned char busy;                 /* 0x3A */
 } SavePointWork;
 
-/* Game work words read through the two symbols retail addresses them from: D_00747A2C[3] is
- * GameWork.flags598, D_00747A2C[-2] and D_00747A24 are GameWork.flags, and the shorts at
- * D_00747A2C + 0x24 and D_00747A24 + 0x2C are GameWork.room. gameWork.h declares D_00747A2C as
- * a GameSys and D_00747A24 as an int; as GameWork fields these reads take more instructions. */
-extern int D_00747A2C[];
-extern int D_00747A24;
 extern unsigned int D_00747A84;         /* D_007474A0.flags5E4 under its own symbol */
 
 __attribute__((section(".text.func_002006B8")))
@@ -45,11 +38,11 @@ int func_002006B8(SavePointWork *self)
 {
     unsigned long t;
     unsigned short v;
-    MenuScreen *w;
+    cSubScrMap *w;
     int idx;
     cVec *sp;
 
-    t = (unsigned int)D_00747A2C[3];
+    t = (unsigned int)D_00747A2C.flags598;
     if (((t >> GAMEWORK_FLAG_BIT6) & 1) == 1)
         return 1;
     if (self->busy != 0)
@@ -60,10 +53,10 @@ int func_002006B8(SavePointWork *self)
         return 1;
     switch (self->step) {
     case 0:
-        t = D_00747A2C[-2];
+        t = GAMESYS_WORK(&D_00747A2C)->flags;
         if (((t >> GAMEWORK_FLAG_BIT6) & 1) != 1) {
-            v = *(unsigned short *)((char *)D_00747A2C + 0x24);
-            if (v != 0 && v != ROOM_NOPLAYER)
+            v = D_00747A2C.room;
+            if (v != 0 && v != GAMEWORK_ROOM_NOPLAYER)
                 self->save = self->cur;
         }
         cSnd_SetBgmState(&D_005FEE00, 0);
@@ -88,6 +81,8 @@ int func_002006B8(SavePointWork *self)
         t = D_00747A24;
         if (((t >> GAMEWORK_FLAG_BIT6) & 1) == 1)
             return 1;
+        /* GameWork.room from D_00747A24's address, as retail forms it (0x200854); as
+         * D_007474A0.room, 129 for 128 instructions */
         if (*(unsigned short *)((char *)&D_00747A24 + 0x2C) != 0)
             return 1;
         if (self->cur.kind != 0x100)

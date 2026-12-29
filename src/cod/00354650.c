@@ -1,53 +1,44 @@
 /* cygnus-2.96: create the MPV decoder for a Sofdec handle: set it up with its header callback, picture
  * sizes and mode, and attach the work buffer when one is configured. */
 #include "godhand/sftim.h"
+#include "godhand/MpvHandle.h"
 #include "godhand/globals.h"
-typedef struct SfdDecView {
-    char pad0[0x38];
-    int mode;               /* 0x38 */
-    char pad3C[0x1FC0 - 0x3C];
-    void *dec;              /* 0x1FC0 */
-    char pad1FC4[0x23A8 - 0x1FC4];
-    int mpv;                /* 0x23A8 */
-} SfdDecView;
-
-extern int sfmpv_InitInf(SfdDecView *sf, int *dec);
-extern void func_003563B8(SfdDecView *sf);
-extern int MPV_Create(void);
-extern int MPV_SetErrFunc(int mpv, int (*cb)(int a0, int a1), SfdDecView *sf);
-extern int func_00354D68(int mpv);
-extern int MPV_SetCond(int mpv, int id, int val);
+extern void func_003563B8(SftimHn *hn);
+extern MpvHandle *MPV_Create(void);
+extern int MPV_SetErrFunc(MpvHandle *mpv, int (*cb)(int a0, int a1), SftimHn *hn);
+extern int func_00354D68(MpvHandle *mpv);
+extern int MPV_SetCond(MpvHandle *mpv, int id, int val);
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
 extern int sfmpv_ErrFn(int a0, int a1);
 
 __attribute__((section(".text.SFMPV_Create")))
-int SFMPV_Create(SfdDecView *sf)
+int SFMPV_Create(SftimHn *hn)
 {
-    int *dec = &sf->mpv;
+    SfdWork *w = &hn->wk;
     int r;
-    int mpv;
+    MpvHandle *mpv;
 
-    r = GetArrayElemA0C_35A1C8(sf, 5);
+    r = GetArrayElemA0C_35A1C8(hn, 5);
     if (r == 0)
         return r;
-    sf->dec = dec;
-    r = sfmpv_InitInf(sf, dec);
+    hn->mpv.work = w;
+    r = sfmpv_InitInf(hn, w);
     if (r != 0)
         return r;
-    func_003563B8(sf);
+    func_003563B8(hn);
     mpv = MPV_Create();
     if (mpv == 0)
         return SFLIB_SetErr(0, 0xFF000F0A);
-    if (MPV_SetErrFunc(mpv, sfmpv_ErrFn, sf) != 0) {
+    if (MPV_SetErrFunc(mpv, sfmpv_ErrFn, hn) != 0) {
         func_00354D68(mpv);
         return SFLIB_SetErr(0, 0xFF000F0B);
     }
-    MPV_SetCond(mpv, 1, GetArrayElemA0C_35A1C8(sf, 0));
-    MPV_SetCond(mpv, 2, GetArrayElemA0C_35A1C8(sf, 1));
-    MPV_SetCond(mpv, 6, sf->mode);
-    *dec = mpv;
+    MPV_SetCond(mpv, 1, GetArrayElemA0C_35A1C8(hn, 0));
+    MPV_SetCond(mpv, 2, GetArrayElemA0C_35A1C8(hn, 1));
+    MPV_SetCond(mpv, 6, hn->prm.fmt);
+    w->dec = mpv;
     if (ReturnK_003EE2BC_00358A38_358A38() != 0)
-        /* (SftimHn *): the same handle; (unsigned char *): the global holds the area's address */
-        func_00350528((SftimHn *)sf, (unsigned char *)D_00766C18, D_00766C1C, D_00766C20);
+        /* (unsigned char *): the global holds the area's address */
+        func_00350528(hn, (unsigned char *)D_00766C18, D_00766C1C, D_00766C20);
     return 0;
 }

@@ -20,8 +20,8 @@ typedef struct RnaObj {
     StmEnt *ent[2];                         /* 0x08 */
     DtrObj *dtr[2];                         /* 0x10 */
     SjObj *sj[2];                           /* 0x18 */
-    /* The IOP side's handle, named and typed as src/cod/003260.c's PS2RNA_OBJ
-     * has it. With int here and in Ps2RnaCmd, ps2rna_sndcbf is 205 for 202 instructions. */
+    /* The IOP side's handle. With int here and in Ps2RnaCmd, ps2rna_sndcbf is 205 for 202
+     * instructions. */
     void *ioprna;                           /* 0x20 */
     int unk24;                              /* 0x24 */
     int unk28;                              /* 0x28 */
@@ -70,6 +70,11 @@ extern int D_003DF768[1000];    /* IOP level for each output volume step, 0x100 
 /* Setters of a handle; the Obj3260_* ones (ADXRNA_* in CRI's library) pass on to PS2RNA_*. */
 extern int PS2RNA_SetBitPerSmpl(RnaObj *rna, int bps);
 extern void PS2RNA_SetDiscardSw(RnaObj *rna, int sw);
+extern void PS2RNA_SetTransSw(RnaObj *rna, int sw);
+extern void PS2RNA_SetPlaySw(RnaObj *rna, int sw);
+extern void PS2RNA_SetNumChan(RnaObj *rna, int nch);
+extern void PS2RNA_SetSfreq(RnaObj *rna, int sfreq);
+extern int PS2RNA_GetNumData(RnaObj *rna);
 extern int Obj3260_Tramp_003383B0_D358(RnaObj *rna);    /* samples waiting in the output */
 extern void Obj3260_Tramp_00338848_D428(RnaObj *rna, int bps);
 extern void Obj3260_Tramp_00338710_D3C8(RnaObj *rna, int sfreq);

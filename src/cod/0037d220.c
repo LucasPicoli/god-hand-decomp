@@ -1,20 +1,20 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern char D_0076B9C0[];
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.func_0037D220")))
-char *func_0037D220(unsigned char mask, short id) {
-    char *p = D_0076B9C0;
-    int e = (int)D_0076B9C0 + 0xF00;
+SeqCmd *func_0037D220(unsigned char mask, short bank) {
+    SeqCmd *c = D_0076B9C0;
+    SeqCmd *end = D_0076B9C0 + SEQCMD_NUM;
     do {
-        if (*(unsigned short *)p != 0) {
-            if ((*(unsigned char *)(p + 0xC) & 0x10) == 0) {
-                if ((*(unsigned char *)(p + 0xD) & mask) != 0) {
-                    if (*(short *)(p + 0x20) == id) return p;
+        if (c->used != 0) {
+            if ((c->flags & SEQCMD_F_STOP) == 0) {
+                if ((c->mask & mask) != 0) {
+                    if (c->tbl.bank == bank) return c;
                 }
             }
         }
-        p += 0x50;
-    } while ((int)p < e);
+        c++;
+        /* (int): a signed address compare, as retail makes */
+    } while ((int)c < (int)end);
     return 0;
 }

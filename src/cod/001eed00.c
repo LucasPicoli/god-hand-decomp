@@ -2,15 +2,14 @@
 
 /* sn-2.95.3-136, extern_jtbl D_0042BE40 */
 #include "godhand/ColiseumBattle.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/DispMgr.h"
 #include "godhand/scrollLayer.h"
 
 extern unsigned char D_00747470[];
 extern int D_00747A84;
 extern unsigned char D_00586AA5;
-extern char D_005CAE50[];
 extern int Getplayer(void);
-extern void cCollisionScroll_SetLayerCollEnable(void *scroll, int layer, int on);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void classFADE_kill(void *p);
 extern void GiveOwner_createGiveVolumes(ColiseumBattle *self);
@@ -31,7 +30,7 @@ extern void ColiseumBattle_PlCtrlOff(ColiseumBattle *self, int off);
 __attribute__((section(".text.ColiseumBattle_Update")))
 void ColiseumBattle_Update(ColiseumBattle *self)
 {
-    char *layers;
+    cCollisionScroll *layers;
     char *player;
     int done;
     int alive;
@@ -43,7 +42,7 @@ void ColiseumBattle_Update(ColiseumBattle *self)
     case 0:
         cCockPlBar_initData(&Cockpit->plBar);
         self->unkB90 = 0;
-        layers = D_005CAE50;
+        layers = &D_005CAE50;
         cCollisionScroll_SetLayerCollEnable(layers, 1, 0);
         cCollisionScroll_SetLayerCollEnable(layers, 2, 0);
         cCollisionScroll_SetLayerCollEnable(layers, 3, 0);
@@ -62,7 +61,7 @@ void ColiseumBattle_Update(ColiseumBattle *self)
             break;
         case 0x12:
         case 0x2B:
-            cCollisionScroll_SetLayerCollEnable(D_005CAE50, 4, 1);
+            cCollisionScroll_SetLayerCollEnable(&D_005CAE50, 4, 1);
             displayScrollLayer(4, 1);
             break;
         }

@@ -8,7 +8,7 @@ extern "C" {
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 typedef struct cOmb3 {
     cOmBase base;                       /* 0x000 */
@@ -37,16 +37,7 @@ typedef struct cOmb3 {
     cDamageGive *give1;                 /* 0x658 */
 } cOmb3;
 
-extern char D_005CAE50[];
 extern const cCollBoxFaces D_00428718;
-
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
 
 /* cOmb3's setup: a take cylinder with 75 hit points, two give cylinders, a
  * scroll-collision box on part 0, the point table cleared, the motion parameters at 0x60C..0x638,
@@ -148,7 +139,7 @@ int func_001B3AB8(cOmb3 *self)
         cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
         faces = D_00428718;
         child = cOmBase_childAt(&self->base, frame, 0);
-        self->coll = func_0012EAD8(D_005CAE50, self, child->mtx, &ofs, &rot, &size,
+        self->coll = func_0012EAD8(&D_005CAE50, self, child->mtx, &ofs, &rot, &size,
                                    &faces.face[0], &faces.face[1], &faces.face[2],
                                    &faces.face[3], &faces.face[4], &faces.face[5]);
     }
@@ -180,8 +171,8 @@ int func_001B3AB8(cOmb3 *self)
     cOmBase_setMeshDispFromLayer(&self->base, 0x40, 0);
 
     for (i = 1; i < 8 && self->base.partNum != i; i++) {
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-        childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+        cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
     }
 
     return 1;

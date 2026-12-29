@@ -3,8 +3,8 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/timerCounter.h"
+#include "godhand/eeRegs.h"
 
-extern int CreateSema();
 
 /* iStartTimerCounter(a0) with interrupts disabled; its result. */
 __attribute__((section(".text.StartTimerCounter")))
@@ -30,9 +30,9 @@ void _sceFsSemInit(void) {
 __attribute__((section(".text.func_003BA9F0")))
 void func_003BA9F0(int a0) {
     int r = DIntr();
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 | 0x10000;
-    *(volatile unsigned int *)0x1000B400 = a0;
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 & 0xFFFEFFFF;
+    D_ENABLEW = D_ENABLER | 0x10000;
+    D4_CHCR = a0;
+    D_ENABLEW = D_ENABLER & 0xFFFEFFFF;
     if (r != 0) {
         EIntr();
     }
@@ -41,9 +41,9 @@ void func_003BA9F0(int a0) {
 __attribute__((section(".text.func_003BAD08")))
 void func_003BAD08(int a0) {
     int r = DIntr();
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 | 0x10000;
-    *(volatile unsigned int *)0x1000B400 = a0;
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 & 0xFFFEFFFF;
+    D_ENABLEW = D_ENABLER | 0x10000;
+    D4_CHCR = a0;
+    D_ENABLEW = D_ENABLER & 0xFFFEFFFF;
     if (r != 0) {
         EIntr();
     }
@@ -63,7 +63,7 @@ int sceMpegReset(sceMpeg *mp) {
     _clearEach(dec);
     dec->frameNum = 0;
     dec->is_mpeg2 = 0;
-    v1 = *(volatile int *)0x10002010;
-    *(volatile int *)0x10002010 = (v1 & 0xFF7FFFFF) | 0x800000;
+    v1 = IPU_CTRL;
+    IPU_CTRL = (v1 & 0xFF7FFFFF) | 0x800000;
     return 1;
 }

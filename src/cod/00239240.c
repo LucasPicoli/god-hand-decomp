@@ -2,11 +2,10 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_002DB770(void);
-extern char D_007474A0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -74,16 +73,16 @@ void func_00239240(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->unk56A > 0) {
             s0->unk56A = s0->unk56A - 1;
             func_002DB770();
             {
-                char *g = D_007474A0;
-                if ((*(int *)(g + 8) & 0xF0) != 0)
+                GameWork *g = &D_007474A0;
+                if ((g->padBtn & 0xF0) != 0)
                     s0->unk568 = s0->unk568 - 1;
-                if ((*(int *)(g + 8) & 0xF00000) != 0)
+                if ((g->padBtn & 0xF00000) != 0)
                     s0->unk568 = s0->unk568 - 4;
             }
         } else if (s0->unk568 <= 0) {
@@ -119,8 +118,8 @@ void func_00239240(void *a0)
             func_002705D8(s0);
             break;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 0x1) != 0) {
             if (s0->timerA != 0) {
                 CEM00_VCALL(s0, hit, 0xA, s1, 1, 0);

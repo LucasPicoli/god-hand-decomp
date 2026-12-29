@@ -1,18 +1,11 @@
 /* ee-2.9-991111 matched TU. */
-
-typedef struct {
-    unsigned char pad00[0x1C];
-    char *fpacket;      /* 0x1C */
-    int   fpacket_max;  /* 0x20 */
-} sceSifRpcServerData;
-
-
+#include "godhand/sif.h"
 
 __attribute__((section(".text._sceRpcGetFPacket2")))
-void *_sceRpcGetFPacket2(sceSifRpcServerData *q, int i)
+void *_sceRpcGetFPacket2(sceSifRpcState *s, int i)
 {
-    if (i < 0 || i >= q->fpacket_max) {
-        return _sceRpcGetFPacket(q);
+    if (i < 0 || i >= s->clientTableLen) {
+        return _sceRpcGetFPacket(s);
     }
-    return q->fpacket + i * 64;
+    return (char *)s->clientTable + i * 64;
 }

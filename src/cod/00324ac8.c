@@ -1,5 +1,6 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 extern void ADXT_DestroyAll(void);
 extern void Obj3260_Tramp_00337D20_D2A0(void);
 extern void ADXF_Finish(void);
@@ -14,14 +15,12 @@ extern void SJMEM_Finish(void);
 extern void SJRBF_Finish(void);
 extern void SJUNI_Finish(void);
 extern void ADXCRS_Finish(void);
-extern void ADXT_Destroy(char *p);
-extern char D_003C7420[];
 
 __attribute__((section(".text.ADXT_Finish")))
 void ADXT_Finish(void)
 {
     int i;
-    char *p;
+    AdxPly *p;
 
     if (--D_003C7400 == 0) {
         D_003D84AC = 0;
@@ -43,9 +42,9 @@ void ADXT_Finish(void)
         Forward33B670_33E690();
         ADXCRS_Finish();
         D_003D84AC = 1;
-        for (i = 0; i < 16; i++) {
-            p = D_003C7420 + i * 0xC8;
-            if (*p != 0) {
+        for (i = 0; i < ADXPLY_NUM; i++) {
+            p = &D_003C7420[i];
+            if (p->used != 0) {
                 SVM_CallErr1(D_00451B48);
                 ADXT_Destroy(p);
             }

@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 */
 #include "godhand/cModel.h"
 #include "godhand/angle.h"
+#include "godhand/cModelSetup.h"
 
 extern void MtxInitCoord(void *a0, int a1, int a2, int a3, int t0);
-extern void cParts_calcLocal(cParts *part);
 extern void func_00156D70(cParts *dst, cParts *src, float *mtx, float blend);
-extern void func_001501D0(cParts *part, int objFlags);
 
 /* Builds the model's world matrix (unless its owner does), marks whether it blends, then
  * updates each part: wraps its angles, builds its local matrix, blends it and joins the parent. */

@@ -1,53 +1,74 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/sceDma.h"
+#include "godhand/seqNode.h"
 
-extern char D_0076C8C0[];
-extern char D_0076CF20[];
 
 /* sn-2.95.3-136 */
 
 
 __attribute__((section(".text.SdeVmngOpenNml")))
-char *SdeVmngOpenNml(char *p)
+SeqLink *SdeVmngOpenNml(SndSeParam *p)
 {
-    int e = *(signed char *)(p + 0x6) * 32 + (int)D_0076C8C0;
+    SeqLink *link = &D_0076C8C0[p->chNo];
 
-    if (*(unsigned short *)e != 0) {
+    if (link->flags != 0) {
         return 0;
     }
-    return (char *)e;
+    return link;
 }
 
 __attribute__((section(".text.func_0037D060")))
-void *func_0037D060(int a0){int i;char *p=D_0076C8C0;for(i=0;i<0x33;i++){if(*(unsigned short*)p!=0&&*(int*)(p+0x10)==a0)return p;p+=0x20;}return 0;}
+SeqLink *func_0037D060(int owner)
+{
+    int i;
+    SeqLink *p = D_0076C8C0;
+
+    for (i = 0; i < SEQ_NUM; i++) {
+        if (p->flags != 0 && p->owner == owner)
+            return p;
+        p++;
+    }
+    return 0;
+}
 
 __attribute__((section(".text.func_0037D100")))
-void *func_0037D100(unsigned short a0){int i;char *p=D_0076C8C0;for(i=0;i<0x33;i++){if(*(unsigned short*)p!=0&&*(short*)(p+0x1A)==a0)return p;p+=0x20;}return 0;}
+SeqLink *func_0037D100(unsigned short bank)
+{
+    int i;
+    SeqLink *p = D_0076C8C0;
+
+    for (i = 0; i < SEQ_NUM; i++) {
+        if (p->flags != 0 && p->bank == bank)
+            return p;
+        p++;
+    }
+    return 0;
+}
 
 /* sn-2.95.3-136 */
 
 
 __attribute__((section(".text.vregOpenDirect")))
-char *vregOpenDirect(signed char i)
+SeqNode *vregOpenDirect(signed char i)
 {
-    int e = i * 0x50 + (int)D_0076CF20;
+    SeqNode *n = &D_0076CF20[i];
 
-    if (*(unsigned short *)e != 0) {
+    if (n->flags != 0) {
         return 0;
     }
-    return (char *)e;
+    return n;
 }
 
 __attribute__((section(".text.SdeVregOutPchCalc")))
-void SdeVregOutPchCalc(char *p) {
+void SdeVregOutPchCalc(SeqNode *n) {
     int s;
     int t;
 
-    s = *(unsigned short *)(p + 0x46) + *(unsigned short *)(p + 0x48);
-    *(unsigned short *)(p + 0x4A) = s;
-    if ((*(unsigned char *)(p + 0x5) & 1) == 0) {
-        t = *(unsigned short *)(p + 0x2E);
-        *(unsigned short *)(p + 0x4A) = s + t;
+    s = n->rndPch + n->dopPch;
+    n->unk4A = s;
+    if ((n->kind & 1) == 0) {
+        t = n->plDopPch;
+        n->unk4A = s + t;
     }
 }
 

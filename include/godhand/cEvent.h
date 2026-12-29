@@ -138,4 +138,7 @@ int func_00297BA8(void *ev, int cut);
 
 extern cEvent D_00586AF0;               /* the game's cEvent */
 
+/* The object of that kind and number; self is not read. Its finder is a stripped hook. */
+struct cObj *cEvent_getObjPtr(cEvent *self, unsigned short kind, unsigned char no);
+
 #endif

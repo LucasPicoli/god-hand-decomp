@@ -2,8 +2,7 @@
 
 /* sn-2.95.3-136, from MenuCtl_toggleSndMute (src/cod/00382660.c). */
 #include "godhand/menuCtl.h"
-
-extern void AIXP_SetTrackVol(int ply, int trno, int level);
+#include "godhand/criAix.h"
 
 /* The channel picker of the two-track sound test: MenuSnd with the slot at
  * 0x04 and the levels at 0x08. */
@@ -58,20 +57,20 @@ void MenuCtl2_toggleSndMute(MenuCtl2 *self, MenuPad *pad)
         return;
     if (snd->slot != 0) {
         if (info->mute[snd->slot])
-            AIXP_SetTrackVol((int)info->ply, snd->slot - 1, MENUSND_MUTE_VOL);
+            AIXP_SetTrackVol(info->ply, snd->slot - 1, MENUSND_MUTE_VOL);
         else
-            AIXP_SetTrackVol((int)info->ply, snd->slot - 1, snd->level[snd->slot]);
+            AIXP_SetTrackVol(info->ply, snd->slot - 1, snd->level[snd->slot]);
         return;
     }
     if (info->mute[snd->slot]) {
         int i;
 
         for (i = 0; i < info->track; i++)
-            AIXP_SetTrackVol((int)info->ply, i, MENUSND_MUTE_VOL);
+            AIXP_SetTrackVol(info->ply, i, MENUSND_MUTE_VOL);
     } else {
         int k;
 
         for (k = 0; k < info->track; k++)
-            AIXP_SetTrackVol((int)info->ply, k, snd->level[k + 1]);
+            AIXP_SetTrackVol(info->ply, k, snd->level[k + 1]);
     }
 }

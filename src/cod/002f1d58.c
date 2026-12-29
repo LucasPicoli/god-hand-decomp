@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/effModelObj.h"
+#include "godhand/espSys.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cModelMesh.h"
 
 extern int D_00741DC8;
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void ForwardToAllNodes_14D700(void *a0, long a1, int a2);
-extern void cObj_setMeshValue(void *a0, long a1);
-extern void func_002D9F68(void *, int, ...);
 extern void func_0014D7D0(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -112,14 +112,14 @@ int func_002F1D58(EffModelObj *o, char *src) {
         mask = 0x8000000006L;
         goto go;
     default:
-        func_002D9F68(o, (int)&D_0044EDC0, *(unsigned char *)((char *)o + 0x102), t);
+        func_002D9F68(o, D_0044EDC0, *(unsigned char *)((char *)o + 0x102), t);
         return 0;
     }
 go:
     ForwardToAllNodes_14D700(*(char **)((char *)o + 0x2B0), mask, 0);
     ForwardToAllNodes_14D700(*(char **)((char *)o + 0x2B0), mask, 1);
     if ((*(int *)((char *)o + 0x11C) & 0x80000) != 0) {
-        cObj_setMeshValue(*(char **)((char *)o + 0x2B0), 0x51011L);
+        cObj_setMeshValue((cModel *)(*(char **)((char *)o + 0x2B0)), 0x51011L);
     }
     {
         int f = *(int *)((char *)o + 0x11C);
@@ -143,7 +143,7 @@ go:
         int n = *(int *)((char *)o + 0x2B8);
         if (n != 0) {
             if (func_00306CC8(&D_00741DC8, o->modelNo, n - 1, &res) == 0) {
-                func_002D9F68(o, (int)&D_0044EDE8);
+                func_002D9F68(o, D_0044EDE8);
             }
             *(int *)(*(char **)((char *)o + 0x2B0) + 0x4D0) = res;
         }

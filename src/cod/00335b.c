@@ -2,7 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/lsc.h"
 
-typedef signed int Sint32;
+#include "godhand/criSjIf.h"
 typedef LSC_OBJ *LSC;
 
 __attribute__((section(".text.LSC_SetFlowLimit")))

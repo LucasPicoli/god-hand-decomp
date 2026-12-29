@@ -1,13 +1,9 @@
 #include "godhand/mwsfd.h"
 #include "godhand/globals.h"
 
-extern int GetField0OrZero_346828(MwsfdHn *mw);
-extern void MWSFSVM_Error(const char *msg, ...);
 extern int MWSFD_GetPauseBdr(void);
-extern int SFD_GetCond(void *sfd, int id, int *out);
 extern int mwlSfdSleepDecSvr(MwsfdHn *mw);
 extern int SFD_Pause(void *sfd, int sw);
-extern int MWSFLIB_SetErrCode(int err);
 extern void MWSST_Pause(MwsfdSlot *slot, int sw);
 
 __attribute__((section(".text.func_00345F48")))
@@ -28,7 +24,7 @@ void func_00345F48(MwsfdHn *mw, int sw)
         return;
     pb = MWSFD_GetPauseBdr();
     if (pb == 1) {
-        st = mw->unk08;
+        st = mw->prm.ftype;
         if (st == pb) {
             if (SFD_GetCond(sfd, 6, &cond) == 0) {
                 if (cond == st)

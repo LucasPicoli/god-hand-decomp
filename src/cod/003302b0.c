@@ -15,13 +15,13 @@ void cvFsCallUsrErrFn(void *obj, const char *msg, int arg) {
 }
 
 __attribute__((section(".text.PS2RNA_SetPlaySw")))
-void PS2RNA_SetPlaySw(void *a0, int a1) {
+void PS2RNA_SetPlaySw(RnaObj *rna, int sw) {
     if (D_003E0710 != 1) {
-        *(char*)((char*)a0 + 0x50) = a1;
+        rna->playsw = sw;
         return;
     }
     if (D_003E0708 > 0) {
-        *(char*)((char*)a0 + 0x50) = a1;
+        rna->playsw = sw;
     }
 }
 
@@ -37,13 +37,13 @@ void PS2RNA_SetDiscardSw(RnaObj *rna, int sw) {
 }
 
 __attribute__((section(".text.PS2RNA_SetNumChan")))
-void PS2RNA_SetNumChan(void *a0, int a1) {
+void PS2RNA_SetNumChan(RnaObj *rna, int nch) {
     if (D_003E0710 != 1) {
-        *(char*)((char*)a0 + 0x52) = a1;
+        rna->nch = nch;
         return;
     }
     if (D_003E0708 > 0) {
-        *(char*)((char*)a0 + 0x52) = a1;
+        rna->nch = nch;
     }
 }
 

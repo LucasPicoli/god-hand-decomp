@@ -6,34 +6,25 @@
 #include "godhand/cOmBase.h"
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
+#include "godhand/CustomIDPanel.h"
 #include "godhand/DogRace.h"
-
-extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
-extern void KeyStop(void);
-extern float capVu0Cos(float rad);
-extern void *SearchData(void *pack, void *name, int c);
-extern int cModel_setupModel(void *self, void *a, void *b, int c, int d);
-extern int D_00747A2C;
-
-/* An ID owner: a flag word at 0 and two counters at 0x918 and 0x91C. */
-typedef struct IdOwnerB {
-    unsigned int flags;                 /* 0x000 bit 0: the displays are cleared */
-    char unk004[0x914];
-    int count918;                       /* 0x918 */
-    int count91C;                       /* 0x91C */
-} IdOwnerB;
+#include "godhand/padWork.h"
+#include "godhand/capVu0.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/gameWork.h"
 
 #define IDOWNER_CLEARED  0x01
 
-/* Hide displays 0, 1, 0xB and 0xC, clear the two counters and set the cleared flag. */
+/* Hide displays 0, 1, 0xB and 0xC, clear the first step record and set the cleared flag. */
 __attribute__((section(".text.CustomIDOwner_hideAll")))
-void CustomIDOwner_hideAll(IdOwnerB *self) {
+void CustomIDOwner_hideAll(IdUi *self) {
     SetCustomIDDispOneOrAll_1F29C0(self, 0, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 1, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 0xB, 0);
     SetCustomIDDispOneOrAll_1F29C0(self, 0xC, 0);
-    self->count918 = 0;
-    self->count91C = 0;
+    self->anim[0].state = 0;
+    self->anim[0].timer = 0;
     self->flags |= IDOWNER_CLEARED;
 }
 
@@ -92,20 +83,20 @@ int cModel_setupFromPack(struct cObj *self) {
     void *first = SearchData(self->pack, D_0044A518, 0);
     void *second = SearchData(self->pack, D_0044A520, 0);
     if (second != 0) {
-        return cModel_setupModel(self, first, second, 0, 0);
+        return cModel_setupModel((cModel *)self, first, second, 0, 0);
     }
     return 0;
 }
 
-#define PAD_PRESS_ANY  0x33000000000L   /* button bits of the pad word 0x3DC bytes before D_00747A2C */
-#define SYS_PAY_GOLD   0x200            /* bit of D_00747A2C: the pay prompt is on */
+#define PAD_PRESS_ANY  0x33000000000L   /* button bits of GameWork.rep */
+#define SYS_PAY_GOLD   0x200            /* bit of D_00747A2C.unk00: the pay prompt is on */
 #define GOLD_PAYOUT    1000
 
 /* On a pad press while the pay prompt is on, pay 1000 gold and show the new total on the result screen. */
 __attribute__((section(".text.cCoreSave_payGoldOnPress")))
 void cCoreSave_payGoldOnPress(DogRace *self) {
-    if ((D_00747A2C & SYS_PAY_GOLD) != 0) {
-        if ((*(long *)((char *)&D_00747A2C - 0x3DC) & PAD_PRESS_ANY) != 0) {
+    if ((D_00747A2C.unk00 & SYS_PAY_GOLD) != 0) {
+        if ((GAMESYS_WORK(&D_00747A2C)->rep & PAD_PRESS_ANY) != 0) {
             cCoreSave_addGold(&D_00569B70, GOLD_PAYOUT, 0);
             func_001ED490(&self->result, cCoreSave_getGold(&D_00569B70));
         }

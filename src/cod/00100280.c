@@ -3,6 +3,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
+#include "godhand/capVu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int D_007854C8;
 extern void cGameObj__tf(void);
@@ -10,8 +13,6 @@ extern void SetField_0_4_8_31EEA8(void *, void *, void *);
 extern void cObjBase__tf(void);
 #include "godhand/motion.h"
 #include "godhand/cObj.h"
-extern void cObjBase_addNullSpeed_Rotation(void *, float);
-extern void cObjBase_addNullSpeed(void *, float);
 
 __attribute__((section(".text.IsStateByteIdle_10B5F0")))
 int IsStateByteIdle_10B5F0(unsigned char *a0) {
@@ -77,10 +78,15 @@ void UpdateAttackMoveState_102BD8(cObj *a0) {
             a0->step = 0;
             a0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(a0, 1.0f);
-        cObjBase_addNullSpeed(a0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)a0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)a0, 1.0f);
         break;
     default:
         break;
     }
+}
+
+__attribute__((section(".text.Tramp_001F7DF8_00101E28")))
+float Tramp_001F7DF8_00101E28(void *v) {
+    return capVu0Length(v);
 }

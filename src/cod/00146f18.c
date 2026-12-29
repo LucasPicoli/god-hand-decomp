@@ -2,14 +2,15 @@
 
 #include "godhand/cGameObj.h"
 #include "godhand/vu0.h"
+#include "godhand/gameWork.h"
+#include "godhand/cDamageUnit.h"
+#include "godhand/cEvent.h"
 
-extern char D_00586AF0[];
 extern unsigned int cEvent_getCutNo();
 extern float cEvent_getCutFrame();
 extern void func_001C0450(cGameObj *self);
 extern int D_00423E48;
 #include "godhand/objField.h"
-extern unsigned short D_00747A50;
 extern void ClearBytesAt74And79To7C_13C618(void *self);
 
 /* The derived object keeps a copy of the lock-on point at 0x8D0. */
@@ -52,8 +53,6 @@ typedef struct ArrayObj {
     ArrayType *type;    /* 0x18 */
 } ArrayObj;
 
-extern int arrayFree(ArrayObj *a);
-
 /* arrayAlloc: drop the old items, allocate room for n elements and run the type's initialiser over them. */
 __attribute__((section(".text.arrayAlloc")))
 int arrayAlloc(ArrayObj *a, int n)
@@ -88,7 +87,7 @@ typedef struct CutCmd {
 __attribute__((section(".text.CutCmd_isInRange")))
 int CutCmd_isInRange(CutCmd *self)
 {
-    char *ev = D_00586AF0;
+    cEvent *ev = &D_00586AF0;
     float frame;
     if (cEvent_getCutNo(ev) < self->cutFirst) {
         return 0;

@@ -7,58 +7,27 @@
 #include "godhand/pl00.h"
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/fileBuf.h"
 
-extern int cWorldLight_Set_LightData(void *a0, void *a1);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern void func_00124EC0(void *a0);
 extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0010A438(void *a0);
 extern char D_005864F0[];
-extern void func_002E0DE8();
 extern void func_00380720(void *a0, int a1, int a2, int *a3, int *t0, int *t1, int *t2);
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 
 /* cWorldLight_Init_SatanLight — 0x002D98C0, 640 B — sn-2.95.3-136.
  * b3: pointer locals for the two vec4 fields + source order mirrors
- * retail's emitted store order. */
-
-typedef struct {
-    short f00;
-    short f02;
-    int   f04;
-    int   f08;
-    int   f0C;
-    float v0[4];   /* 0x10 */
-    float v1[4];   /* 0x20 */
-    float v2[4];   /* 0x30 */
-    int   f40;
-    float f44;
-    int   f48;
-    int   f4C;
-    int   f50;
-    int   f54;
-    int   f58;
-    short f5C;
-    short f5E;
-    char  f60;
-    char  f61;
-    short f62;
-    int   f64;
-    int   f68;
-    int   f6C;
-} LightData;   /* 0x70 */
-
-
-
-/* Adds the three lights of the Satan fight; key is the owner key they carry. */
+ * retail's emitted store order.
+ * Adds the three lights of the Satan fight; key is the owner key they carry. */
 __attribute__((section(".text.cWorldLight_Init_SatanLight")))
 void cWorldLight_Init_SatanLight(cWorldLight *self, int key)
 {
@@ -211,8 +180,8 @@ void func_00112318(void *a0)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     func_0010A438(s1);
@@ -372,8 +341,8 @@ void func_0010F1F0(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
             pl00_clearMotionCam(s1, 1, 0);
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if ((s1->seqFlags & 0x100) != 0) {

@@ -7,13 +7,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int D_007474A8;
 
 extern int Getplayer();
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
 
 __attribute__((section(".text.func_002383D0")))
 void func_002383D0(cEm00 *self)
@@ -84,8 +83,8 @@ void func_002383D0(cEm00 *self)
                 s0->speedRate + s0->speedRate);
         }
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         {
             int t = *(unsigned short *)((char *)s0 + 0x568) - 1;
 
@@ -154,8 +153,8 @@ void func_002383D0(cEm00 *self)
             *(char *)((char *)s0 + 0x2F6) = 0;
             *(char *)((char *)s0 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     default:
         break;

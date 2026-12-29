@@ -1,18 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cMovie.h"
+#include "godhand/eeRegs.h"
 
 /* DMA registers: channel 9 copies memory to the scratchpad, channel 8 the scratchpad to memory. */
-#define D8_CHCR (*(volatile unsigned int *)0x1000D000) /* cast: channel 8 control register */
-#define D8_MADR (*(volatile unsigned int *)0x1000D010) /* cast: channel 8 memory address register */
-#define D8_QWC  (*(volatile unsigned int *)0x1000D020) /* cast: channel 8 size register */
-#define D8_SADR (*(volatile unsigned int *)0x1000D080) /* cast: channel 8 SADR register */
-#define D9_CHCR (*(volatile unsigned int *)0x1000D400) /* cast: channel 9 control register */
-#define D9_MADR (*(volatile unsigned int *)0x1000D410) /* cast: channel 9 memory address register */
-#define D9_QWC  (*(volatile unsigned int *)0x1000D420) /* cast: channel 9 size register */
-#define D9_SADR (*(volatile unsigned int *)0x1000D480) /* cast: channel 9 SADR register */
-#define D_STAT  (*(volatile unsigned int *)0x1000E010) /* cast: DMA status register */
-#define D_PCR   (*(volatile unsigned int *)0x1000E020) /* cast: DMA priority control register */
-
 #define SPR_ADDR 0x70000000
 
 /* Copy one 16x16 block of 32-bit pixels from src to dst, in an image width pixels wide: all 0x40

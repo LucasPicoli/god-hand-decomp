@@ -3,11 +3,11 @@
 #include "godhand/cMovie.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern void func_00345F48(int handle, int mode);
 extern char D_00420CA0[];
 extern void func_002AD288(void *sub, int mode);
-extern void func_003A52F0(void *dst, int value, int size);
 
 /* cPadVib init: points the table at the default vibration data and stops any running sequence. */
 typedef struct cPadVib {

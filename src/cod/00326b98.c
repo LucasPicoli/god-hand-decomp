@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criCbTbl.h"
 
 extern struct SJXE D_003E8DE8[0x20];
 extern void Forward33B658_3389F8(void);
@@ -6,8 +7,6 @@ extern void Forward33B670_338A10(void);
 extern int D_007561C0[];
 extern int D_007562C0[];
 extern char D_003D8D40[];
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
 extern int GetField_F_33CE80(int h);
 
 typedef struct T8 { char b[8]; } T8;

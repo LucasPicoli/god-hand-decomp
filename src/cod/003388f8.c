@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/newlibString.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
@@ -6,7 +7,6 @@ extern char D_004558C8[];
 extern void ADXPS2_PrintfErr(char *a0);
 extern int D_003E3AC8;
 extern char D_003E3AD0[];
-extern void func_003A52F0(void *dst, int val, int len);
 extern int D_003E3FB0;
 extern char D_003E3FB8[];
 extern int D_003E7FE8;

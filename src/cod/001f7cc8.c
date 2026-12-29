@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cDoor.h"
+#include "godhand/cEvent.h"
+#include "godhand/espSpawn.h"
+#include "godhand/gameWork.h"
 
 extern void cDoor_setDoorJump(cDoor *self);
-extern char D_00586AF0[];
-extern int cEvent_getObjPtr(void *event, unsigned short kind, unsigned char no);
-
-extern unsigned short D_00747A50;               /* room id the player is in */
 
 
 /* A jump point equal to the current room id means none (0xFFFF). */
@@ -68,20 +67,21 @@ void Node_dtor(Node *self, int flags)
 
 
 /* Look the object up under its kind, then under the alternate kind. */
-static __inline__ int lookupWithFallback(unsigned char no, unsigned short kind, unsigned short alt)
+static __inline__ cObj *lookupWithFallback(unsigned char no, unsigned short kind,
+    unsigned short alt)
 {
-    int obj = cEvent_getObjPtr(D_00586AF0, kind, no);
+    cObj *obj = cEvent_getObjPtr(&D_00586AF0, kind, no);
 
     if (obj != 0)
         return obj;
-    return cEvent_getObjPtr(D_00586AF0, alt, no);
+    return cEvent_getObjPtr(&D_00586AF0, alt, no);
 }
 
 /* Find an event object from a packed id (kind in the high half, number in
  * the low byte). Kinds 0x605 and 0x3D6 fall back to their alternate kind
  * when the first lookup finds nothing. Returns 0 for a zero kind. */
 __attribute__((section(".text.getEventObjPtr")))
-int getEventObjPtr(unsigned int id)
+cObj *getEventObjPtr(unsigned int id)
 {
     unsigned int kind = id >> 16;
 
@@ -91,5 +91,5 @@ int getEventObjPtr(unsigned int id)
         return lookupWithFallback(id, EVENT_KIND_A, EVENT_KIND_A_ALT);
     if (kind == EVENT_KIND_B)
         return lookupWithFallback(id, EVENT_KIND_B, EVENT_KIND_B_ALT);
-    return cEvent_getObjPtr(D_00586AF0, kind, id & 0xFF);
+    return cEvent_getObjPtr(&D_00586AF0, kind, id & 0xFF);
 }

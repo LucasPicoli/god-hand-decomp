@@ -2,9 +2,9 @@
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
+#include "godhand/eeKernelFn.h"
 
 extern volatile int D_003D8454;
-extern void func_003B1F28(char *a0);
 extern volatile int D_00766C9C;
 extern int D_00766C90;
 extern int *Obj35D0_GetStringPtr_D00459BF0(void);

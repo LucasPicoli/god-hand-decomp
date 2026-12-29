@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_002E0DE8();
-extern int GetSoundEntryStatus_375EF8();
+#include "godhand/fileBuf.h"
+#include "godhand/SndSlot.h"
 
 __attribute__((section(".text.func_0037B518")))
 void func_0037B518(unsigned char *a0)

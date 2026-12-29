@@ -7,7 +7,6 @@ extern "C" {
 #include "godhand/cVecType.h"
 #include "godhand/cCollisionScroll.h"
 #include "godhand/cCollisionSolid.h"
-#include "godhand/cGrid.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
@@ -19,8 +18,8 @@ static __inline__ unsigned short *cGrid_runAt(unsigned short *list, unsigned int
 
 /* Test the n triangles listed from list[start] on. With a pointer to the run in place of list
  * and start, 3 words differ (of 329). */
-static __inline__ void cGrid_testRun(cGrid *self, unsigned short *list, unsigned int start,
-                                     unsigned int n)
+static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *list,
+                                     unsigned int start, unsigned int n)
 {
     unsigned short *tri = list + start;
 
@@ -30,15 +29,11 @@ static __inline__ void cGrid_testRun(cGrid *self, unsigned short *list, unsigned
 }
 
 __attribute__((section(".text.func_0012ED60")))
-int func_0012ED60(struct cCollisionScroll *db, cVec *from, cVec *to, cVec *hit, cVec *normal,
+int func_0012ED60(cCollisionScroll *self, cVec *from, cVec *to, cVec *hit, cVec *normal,
                   int mask, int exclude, void *hitFaces, int room, unsigned int *count, int *ids,
                   unsigned int idMax, unsigned int *idCount, unsigned char single)
 {
-    /* D_005CAE50 is declared a cCollisionScroll (00308da8.c:17); cGrid names the grid fields
-     * read here. */
-    cGrid *self = (cGrid *)db;
-
-    if (db->data == 0) {
+    if (self->data == 0) {
         return 0;
     }
     cVec_copy3(&self->from, from);
@@ -87,8 +82,7 @@ int func_0012ED60(struct cCollisionScroll *db, cVec *from, cVec *to, cVec *hit, 
     if (func_0012F288(self, &self->segFrom, &self->segTo) == 0) {
         return 0;
     }
-    /* func_0012F4C8's definition takes char * (src/cod/0012f4c8.c:125). */
-    func_0012F4C8((char *)self, self->lo[0], self->hi[0], self->lo[1], self->hi[1], self->lo[2],
+    func_0012F4C8(self, self->lo[0], self->hi[0], self->lo[1], self->hi[1], self->lo[2],
                   self->hi[2], self->mask);
     /* b is an array, and its block runs through the outputs: with two scalars, or with the block
      * closed after the loops, 328 for 329 instructions. The casts keep -Wall quiet: lo and hi

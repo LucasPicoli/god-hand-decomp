@@ -3,7 +3,6 @@
 
 extern int mwlSfdSleepDecSvr(void *h);
 extern int SFD_Stop(int);
-extern int MWSFLIB_SetErrCode(int);
 extern void MWSST_Stop(MwsfdSlot *slot);
 extern void func_00349B60(int);
 extern int func_00335950(int);
@@ -27,19 +26,19 @@ void func_00345DF0(MwsfdHn *o)
     MWSST_Stop(&o->slot[0]);
     MWSST_Stop(&o->slot[1]);
     o->unk2CC = 0;
-    if (o->unk40 != 0) {
-        func_00349B60(o->unk40);
-    }
     if (o->stm != 0) {
-        func_00335950(o->stm);
+        func_00349B60(o->stm);
     }
-    if (o->unk2E0 == 0) {
-        o->unk2E4 = 0;
-        o->unk2FC = -1;
-        o->unk2DC = 0;
-        o->unk300 = 0;
-        o->unk2E8 = 0;
+    if (o->lsc != 0) {
+        func_00335950(o->lsc);
+    }
+    if (o->lpRestart == 0) {
+        o->lpMode = 0;
+        o->lpTime = -1;
+        o->lpOn = 0;
+        o->lpCount = 0;
+        o->lpStat = 0;
         return;
     }
-    o->unk2E8 = 2;
+    o->lpStat = 2;
 }

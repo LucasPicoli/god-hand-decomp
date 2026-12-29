@@ -35,21 +35,19 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
 /* The game level, 1..CORESAVE_LEVEL_NUM; the top level swaps in a harder second motion. */
 #define GAME_LEVEL()   cCoreSave_getGameLevel(&D_00569B70)
 #define AT_TOP_LEVEL() (GAME_LEVEL() == CORESAVE_LEVEL_NUM)
 
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern void *Getplayer(void);
-extern int irand(void);
-extern int Rnd(void);
 extern int func_0012C4F0(void *a0);
 extern void Obj1D00_SetState_7_C_a1(void *self, int arg);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern float Adjust_theta(float angle);
 extern float Turn_dest(const float *from, float cur, const float *to, float max);
 
@@ -3098,43 +3096,43 @@ block_172:
             if (AT_TOP_LEVEL()) {
                 switch (self->emNo) {
                 case 0x270:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x10, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x10, 0, 2, 0);
                     break;
                 case 0x271:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x12, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x12, 0, 2, 0);
                     break;
                 case 0x272:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x16, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x16, 0, 2, 0);
                     break;
                 case 0x273:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x14, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x14, 0, 2, 0);
                     break;
                 case 0x274:
-                    InitRenderStruct_2A8608(self, 0xC8, 0xE, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0xE, 0, 2, 0);
                     break;
                 }
             } else {
                 switch (self->emNo) {
                 case 0x270:
-                    InitRenderStruct_2A8608(self, 0xC8, 0xF, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0xF, 0, 2, 0);
                     break;
                 case 0x271:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x11, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x11, 0, 2, 0);
                     break;
                 case 0x272:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x15, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x15, 0, 2, 0);
                     break;
                 case 0x273:
-                    InitRenderStruct_2A8608(self, 0xC8, 0x13, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0x13, 0, 2, 0);
                     break;
                 case 0x274:
-                    InitRenderStruct_2A8608(self, 0xC8, 0xD, 0, 2, 0);
+                    InitRenderStruct_2A8608((cGameObj *)self, 0xC8, 0xD, 0, 2, 0);
                     break;
                 }
             }
         }
         if ((var_s6 ^ 0x4E2) != 0) {
-            InitRenderStruct_2A8608(self, var_s6, var_s5, 0, var_t0, var_t1);
+            InitRenderStruct_2A8608((cGameObj *)self, var_s6, var_s5, 0, var_t0, (void *)var_t1);
         }
         self->timer = self->rot.y;
         self->step += 1;
@@ -3158,8 +3156,8 @@ block_172:
             self->rot.y = Adjust_theta(temp_f1_3);
         }
         if (moveMotion(self) != 0) {
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(player) == 0) {
                 func_002705D8(self);
             } else {
@@ -3167,8 +3165,8 @@ block_172:
             }
         } else {
             self->nullSpeed.z = self->nullSpeed.z * self->timer3;
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         default:                                    /* switch 1 */
             if (self->timerB == 0) {
                 if (self->emNo == 0x222) {

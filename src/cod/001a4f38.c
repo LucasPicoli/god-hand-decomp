@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cMessage.h"
-#include "godhand/cSceAtUnit.h"
+#include "godhand/cSceAtManager.h"
 #include "godhand/cOm4f.h"
 
 extern void cMessage_closeMessNo8(cMessage *self, int kind);
@@ -35,7 +35,7 @@ __attribute__((section(".text.cSceAtUnit_getCenterPos")))
 void cSceAtUnit_getCenterPos(cSceAtUnit *self, float *pos)
 {
     if (((self->flags ^ 1) & 1) == 0) {
-        cArea_AreaGetCenterPos(self->area, pos);
+        cArea_AreaGetCenterPos(&self->area, pos);
         pos[1] += 0.4f;
     }
 }

@@ -1,24 +1,21 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfsvr.h"
 
-extern void *GetD003EC7E0_3452B0();
 extern int func_00328098(int handle);
 
 __attribute__((section(".text.MWSFD_GetUsePicUsr")))
-int MWSFD_GetUsePicUsr(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
-    return *(int *)((char *)p + 0x38);
+int MWSFD_GetUsePicUsr(void) {
+    return GetD003EC7E0_3452B0()->active;
 }
 
 __attribute__((section(".text.MWSFD_GetPauseBdr")))
-int MWSFD_GetPauseBdr(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
-    return *(int *)((char *)p + 0x3C);
+int MWSFD_GetPauseBdr(void) {
+    return GetD003EC7E0_3452B0()->unk3C;
 }
 
 __attribute__((section(".text.MWSFD_GetReqSvrBdrLib")))
 int MWSFD_GetReqSvrBdrLib(void) {
-    int *p = GetD003EC7E0_3452B0();
-    return *(int *)((char *)p + 0x24);
+    return GetD003EC7E0_3452B0()->reqSvrBdr;
 }
 
 __attribute__((section(".text.Forward328098_349B88")))

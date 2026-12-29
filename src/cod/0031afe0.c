@@ -3,15 +3,15 @@
 #include "godhand/PadRec.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/fileBuf.h"
+#include "godhand/menuCtl.h"
 
 extern int D_00747A0C;
 extern unsigned int D_00747A34;
 extern void func_0031B410(void *ctx, void *out);
 extern void func_0031B4B8(void *ctx, void *out);
 extern void func_0031B2E0(void *ctx, void *out);
-extern void func_002E0DE8(int, int, int, const char *, ...);
 extern void func_00379838(char *);
-extern void func_00379910(char *);
 
 /* sn-2.95.3-136: turns one raw controller sample into the game's pad record (0x31AFE0). Keeps the previous bits, maps the three 64-button words through a mask table into bit sets, sets the stick direction bits, derives the pressed and released edges, then either hands the record to the replay or hold hook, or copies the analog bytes across and scores the stick turn. Raw offsets from PadRec.h: a typed member access lets the scheduler move loads across the plain int globals, which retail does not. */
 
@@ -208,5 +208,5 @@ void DebugPage_printRecordRows(char *self)
     func_002E0DE8((short)x, 0x16, 8, D_0045B590, *(signed char *)(p + 0x5A));
     func_002E0DE8((short)x, 0x17, 8, D_0045B5A8, *(signed char *)(p + 0x5B));
     func_00379838(self);
-    func_00379910(self);
+    func_00379910((MenuActObj *)self);
 }

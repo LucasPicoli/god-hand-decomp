@@ -5,10 +5,11 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/ColiseumEmSelect.h"
+#include "godhand/gameWork.h"
 
 extern int D_00568240;
 extern char D_005864F0[];
-extern char D_007474A0[];
 extern void IdUi_initWorks(void *a);
 extern void CustomID_showDisplays(void *a, int b);
 extern void CustomID_setNumberAndShow(void *a, short b, int c);
@@ -21,10 +22,6 @@ extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
 
 /* sn-2.95.3-136 candidate. */
 
-typedef struct { char b[0x28]; } Blob28;
-
-extern Blob28 D_003BE8B0[];
-
 /* Loads the ring's rules record and the result UI data, then sets up the
 * player and the clock for the fight. */
 __attribute__((section(".text.ColiseumBattle_Initialize")))
@@ -36,10 +33,9 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     int h;
     int n;
     int t;
-    char *g;
+    GameWork *g;
 
-    *(Blob28 *)&self->ring =
-        D_003BE8B0[cCoreSave_GetFightingRingEmListNo(&D_00569B70)];
+    self->ring = D_003BE8B0[cCoreSave_GetFightingRingEmListNo(&D_00569B70)];
     self->phase = 0;
     D_00568240 &= ~2;
     D_00568240 &= ~4;
@@ -66,8 +62,8 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     ColiseumBattle_ApplyRingRules(self);
     if (self->ring.timeLimit != 0) ColiseumBattle_SetCountdown(self);
     ColiseumBattle_PlCtrlOff(self, 1);
-    g = D_007474A0;
-    SetBgmTbl(*(unsigned short *)(g + 0x5B0), self->ring.bgm, 1);
+    g = &D_007474A0;
+    SetBgmTbl(g->room, self->ring.bgm, 1);
 }
 
 /* sn-2.95.3-136 */

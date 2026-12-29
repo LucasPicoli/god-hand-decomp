@@ -2,11 +2,10 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 extern int moveMotion(void *a0);
 extern void func_002DB770(void);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
-extern char D_007474A0[];
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -72,8 +71,8 @@ void func_002397C0(void *a0)
         s0->hitFlash = 3.0f;
         if (moveMotion(s0))
             s0->step = s0->step + 1;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 2: {
         int w = EM_RES(s0);
@@ -85,12 +84,12 @@ void func_002397C0(void *a0)
     /* fallthrough */
     case 3:
     {
-        char *g;
+        GameWork *g;
         func_002DB770();
-        g = D_007474A0;
-        if (*(int *)(g + 8) & 0xF0)
+        g = &D_007474A0;
+        if (g->padBtn & 0xF0)
             s0->unk568 = s0->unk568 - 1;
-        if (*(int *)(g + 8) & 0xF00000)
+        if (g->padBtn & 0xF00000)
             s0->unk568 = s0->unk568 - 4;
     }
         s0->hitFlash = 3.0f;
@@ -108,8 +107,8 @@ void func_002397C0(void *a0)
                 s1->step = 4;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 4: {
         int w = EM_RES(s0);
@@ -127,8 +126,8 @@ void func_002397C0(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 6: {
         int w = EM_RES(s0);
@@ -142,8 +141,8 @@ void func_002397C0(void *a0)
     case 7:
         if (moveMotion(s0))
             func_002705D8(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->seqFlags & 1) {
             if (s0->timerA != 0) {
                 s0->timerA = 0;

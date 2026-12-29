@@ -2,12 +2,7 @@
 
 /* sn-2.95.3-136 */
 #include "godhand/menuCtl.h"
-
-/* Lane-local: the player handle at +0x20 of MenuSndInfo; menuCtl.h has it as padding. */
-#define MENUSND_PLY(info) (*(int *)((char *)(info) + 0x20))
-
-
-extern void AIXP_SetTrackVol(int ply, int ch, int vol);
+#include "godhand/criAix.h"
 
 #define MENUSND_MUTE_VOL  -0x3C0        /* volume sent for a muted channel */
 
@@ -32,24 +27,24 @@ void MenuCtl_toggleSndMute(MenuCtl *self, MenuPad *pad)
     } else if (func_003827F0(self, snd) != 0) {
         info->mute[0] = info->mute[snd->slot];
     }
-    if (MENUSND_PLY(info) == 0)
+    if (info->ply == 0)
         return;
     if (snd->slot != 0) {
         if (info->mute[snd->slot])
-            AIXP_SetTrackVol(MENUSND_PLY(info), snd->slot - 1, MENUSND_MUTE_VOL);
+            AIXP_SetTrackVol(info->ply, snd->slot - 1, MENUSND_MUTE_VOL);
         else
-            AIXP_SetTrackVol(MENUSND_PLY(info), snd->slot - 1, snd->level[snd->slot]);
+            AIXP_SetTrackVol(info->ply, snd->slot - 1, snd->level[snd->slot]);
         return;
     }
     if (info->mute[snd->slot]) {
         int i;
 
         for (i = 0; i < info->track; i++)
-            AIXP_SetTrackVol(MENUSND_PLY(info), i, MENUSND_MUTE_VOL);
+            AIXP_SetTrackVol(info->ply, i, MENUSND_MUTE_VOL);
     } else {
         int k;
 
         for (k = 0; k < info->track; k++)
-            AIXP_SetTrackVol(MENUSND_PLY(info), k, snd->level[k + 1]);
+            AIXP_SetTrackVol(info->ply, k, snd->level[k + 1]);
     }
 }

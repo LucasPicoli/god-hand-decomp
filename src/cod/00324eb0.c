@@ -1,6 +1,7 @@
 /* cygnus-2.96: Sofdec/ADX helper threads (0x324EB0..). */
 
 #include "godhand/adxmThread.h"
+#include "godhand/eeRegs.h"
 
 extern int adxm_ResumeThread(int tid);
 extern int WakeupThread(int tid);

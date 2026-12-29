@@ -38,7 +38,7 @@ void func_0037C720(SeqNode *self)
                 ForwardSequenceItems_373690(&D_0076A600[self->id], 15, i);
             }
         } else {
-            pan = self->unk40 / 4;
+            pan = self->stePan / 4;
             if (pan >= 16) {
                 pan -= 16;
             } else {

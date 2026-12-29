@@ -17,6 +17,9 @@
 
 #define SCEAT_ID_NONE      0xFFFFF   /* "no unit" id in getUnit */
 #define SCEAT_ON_RESET     0xFF      /* argument the type handler gets */
+#define SCEAT_UNIT_NO_ID      0xFFFF
+#define SCEAT_UNIT_TYPE_NOTIFY 9         /* type of the units func_002C0E20 and func_002C0E60 are
+                                          * told about when they turn on or off */
 #define SCEAT_UNIT_TYPE_MARK  1          /* type of the placed units that carry a spawn record */
 
 /* What a type 3 unit (func_002C21A0) keeps at 0x5C, where most types keep a position. */
@@ -28,17 +31,15 @@ typedef struct cSceAtFlagCmd {
 
 typedef struct cSceAtUnit {
     unsigned int link;                  /* 0x00 tagged link to the next unit, see SCEAT_LINK_* */
-    char unk04;
-    unsigned char state;                /* 0x05 1 = active */
-    char unk06[0xA];
-    float extent;                       /* 0x10 read by FindEntityAtPosition */
-    char unk14[0x20];
+    cArea area;                         /* 0x04 shape and centre */
     unsigned char flags;                /* 0x34 bit 0: enabled */
     unsigned char type;                 /* 0x35 index into the handler table */
-    unsigned short id;                  /* 0x36 */
-    char unk38[2];
-    char actType;                       /* 0x3A */
-    unsigned char hitKind;              /* 0x3B current hit kind */
+    unsigned short id;                  /* 0x36 SCEAT_UNIT_NO_ID until registered */
+    unsigned char param38;              /* 0x38 from cSceAtUnit_AtInit */
+    unsigned char listNo;               /* 0x39 the manager's list it is linked in (0x2C0F90);
+                                         * 8 at init */
+    unsigned char actType;              /* 0x3A cSceAtUnit_ActTypeSet */
+    unsigned char hitKind;              /* 0x3B current hit kind; from cSceAtUnit_AtInit */
     int dataC;                          /* 0x3C */
     int data40;                         /* 0x40 */
     char data44;                        /* 0x44 */
@@ -46,7 +47,7 @@ typedef struct cSceAtUnit {
     unsigned char prevHitKind;          /* 0x4E hit kind before the last change */
     char unk4F;
     unsigned int frameFlags;            /* 0x50 see SCEAT_FRAME_* */
-    char dmgType;                       /* 0x54 */
+    unsigned char actArg;               /* 0x54 cSceAtUnit_ActTypeSet, 0x31 at init */
     char unk55[7];
     union {
         float pos[3];                   /* 0x5C world position */
@@ -89,7 +90,9 @@ typedef char cSceAtManager_chk_type7Pos[((int)&((cSceAtManager *)0)->type7Pos ==
 typedef char cSceAtManager_chk_type7Data[((int)&((cSceAtManager *)0)->type7Data == 0x6C) ? 1 : -1];
 typedef char cSceAtManager_chk_type8Pos[((int)&((cSceAtManager *)0)->type8Pos == 0x70) ? 1 : -1];
 
-#define SCEAT_FLAG_ENABLED  0x1         /* cSceAtUnit.flags */
+/* cSceAtUnit.flags */
+#define SCEAT_FLAG_ENABLED  0x1
+#define SCEAT_FLAGS_INIT    0x3         /* enabled plus one more bit */
 
 /* cSceAtUnit.frameFlags, set by func_002C1618 (still asm) as it checks the
  * player against each unit's area. Once a frame func_002C1540 copies

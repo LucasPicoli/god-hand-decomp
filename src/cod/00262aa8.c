@@ -44,7 +44,7 @@
  *   - a block-local `one` where retail returns the register it stored;
  *   - one local for every distance limit (distLimit) and one for every angle
  *     limit (angLimit);
- *   - EM_VEC_SUB, a local variant of a header inline.
+ *   - CVEC_SET_SUB_Z.
  * Renaming a local is safe. Moving a declaration or a statement is not.
  */
 #include "godhand/vu0.h"
@@ -56,6 +56,10 @@
 #include "godhand/pl00.h"
 #include "godhand/player.h"
 #include "godhand/capVu0.h"
+#include "godhand/drawQueue.h"
+#include "godhand/gameWork.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
 typedef signed char        s8;
 typedef unsigned char      u8;
 typedef signed short       s16;
@@ -67,29 +71,22 @@ typedef float              f32;
 #define NULL 0
 #endif
 extern s32 D_00747A84;
-extern s32 D_007476B0;
 extern s32 D_00747A0C;
-extern u16 D_00747A50;
-extern s32 irand(void);
 extern s32 func_00270D00(void *a0);
 extern s32 IsByte2F5Eq7_WhenByte2F4Zero_10B670(void *a0);
 extern s32 func_0012C4F0(void *a0);
-extern void func_0026EE40(void *a0, s32 a1, s32 a2);
 extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern f32 Turn_dest(void *from, f32 cur, void *to, f32 max);
 extern s32 Obj0000_Get_Field_1560_Bit0_27DD00(void *a0);
 extern s32 getItemNumInRoom(void);
 extern f32 capVu0Atan2(f32 y, f32 x);
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 extern s32 ObjList_findActor3D1(void *a0);
 extern s32 Obj2810_GetField1560_Bit0(void *a0);
 extern s32 func_00294488(void *self);
 extern s32 func_00293C40(void *self, s32 a1);
 extern s32 func_002937C0(void *self, void *a1);
 extern s32 func_00293138(void *self);
-extern s32 func_00274150(void *a0);
 extern int func_00272588(void *a0);
-extern s32 func_0026F1D8(void *a0);
 extern s32 func_0026E7D8(void *a0);
 extern s32 func_0026E588(void *a0);
 extern s32 func_00268408(void *a0);
@@ -97,26 +94,6 @@ extern s32 cOmBase_countGroupsInAction211(void *a0);
 extern s32 cEm00_startIdleApproach(void *a0);
 extern s32 cEm00_startGotoToNearEma2(void *a0);
 extern s32 cEm00_startGotoToFire(void *a0);
-
-/* CVEC_SET_SUB of cVec.h with tmp_ zeroed in its own statement. The pointers
- * a_ and b_ then live one instruction longer, which gives retail's registers
- * at both sites ($a0, $v1, and $v0 for the address of tmp_). */
-#define EM_VEC_SUB(d, a, b)                                     \
-    {                                                           \
-        cVec *a_ = (a);                                         \
-        cVec *b_ = (b);                                         \
-        cVec *r_ = &ret_;                                       \
-                                                                \
-        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
-        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
-        VU0_LQC2(4, &tmp_, 0);                                  \
-        VU0_SQC2_MEM(4, &ret_, 0);                              \
-        if (&(d) != r_) {                                       \
-            (d).x = ret_.x;                                     \
-            (d).y = ret_.y;                                     \
-            (d).z = ret_.z;                                     \
-        }                                                       \
-    }
 
 __attribute__((section(".text.func_00262AA8")))
 s32 func_00262AA8(cEm00 *self) {
@@ -1093,7 +1070,7 @@ block_197:
                 if (!(level >= 6)) {
                     if ((self->playerDist > 9.0f) && (self->playerDist < 25.0f) && (self->unk16E0 == 0)) {
                         CVEC_ZERO(d);
-                        EM_VEC_SUB(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
+                        CVEC_SET_SUB_Z(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
 
                         {
                             f32 dz = d.z;
@@ -1623,7 +1600,7 @@ block_331:
                 if (!(level3 >= 6)) {
                     if ((self->playerDist > 9.0f) && (self->playerDist < 25.0f) && (self->unk16E0 == 0)) {
                         CVEC_ZERO(d);
-                        EM_VEC_SUB(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
+                        CVEC_SET_SUB_Z(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
 
                         {
                             f32 dz = d.z;

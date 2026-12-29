@@ -1,13 +1,9 @@
 /* sn-2.95.3-136: dispatch the pending update flags at +6, then clear them. */
 #include "godhand/seqNode.h"
+#include "godhand/cSnd.h"
 
-extern void SndMix_calcVoiceLevel(SeqNode *self);
 extern void func_0037D680(SeqNode *self);
-extern void SdeVregOutPchCalc(SeqNode *self);
-extern void func_0037D558(SeqNode *self);
-extern void func_0037C720(SeqNode *self);
 extern void func_003738A0(void *node, int a1, float w);
-extern void UpdateSequenceNodeWeighted_373560(void *node, int a1, float w);
 
 __attribute__((section(".text.func_0037CCE0")))
 void func_0037CCE0(SeqNode *self)

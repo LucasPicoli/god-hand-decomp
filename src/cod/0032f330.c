@@ -1,8 +1,7 @@
 /* cygnus-2.96: func_0032F330, take a free one of the four 0x1964-byte decoder slots, clear it and
  * copy in n stream handles; returns the slot, or 0 when all four are in use. */
 #include "godhand/adxm.h"
-
-extern void *func_003A52F0(void *dst, int c, int n);
+#include "godhand/newlibString.h"
 
 __attribute__((section(".text.func_0032F330")))
 AdxDecSlot *func_0032F330(int n, int arg, int *h)

@@ -90,7 +90,6 @@ INCLUDE_ASM("nonmatching", cOmSub_setEndPos);
  * flag, load the current pair from the end pair (swapped when reversed), run
  * the two recompute steps, then recalculate the model parts. */
 
-extern void func_001C7310(cOmSub *self);
 extern void cModel_calcParts(void *model);
 
 __attribute__((section(".text.cOmSub_setReverse")))

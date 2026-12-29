@@ -1,12 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
+#include "godhand/eeKernelFn.h"
 
 /* sceGsExecStoreImage - libgraph graphdev.c */
-
-typedef unsigned char u_char;
-typedef unsigned int  u_int;
-typedef unsigned long u_long;
-typedef int qword __attribute__((mode(TI)));
 
 typedef struct {
     u_long SBP:14;
@@ -45,20 +42,19 @@ typedef struct {
     long           trxdiraddr;
 } sceGsStoreImage;
 
-extern void  func_003B1F28(char *fmt);
 extern u_int GsGetIMR(void);           /* u_int here: the syscall's 64-bit return adds an instruction to this body */
 extern u_int GsPutIMR(u_int imr);
-extern qword D_003F8570;
+extern u_long128 D_003F8570;
 
 
 __attribute__((section(".text.sceGsExecStoreImage")))
-int sceGsExecStoreImage(sceGsStoreImage *sp, qword *dstaddr)
+int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
 {
     u_char buf[16] __attribute__((aligned(16)));
     int w, h, psm;
     int bytes;
     int n;
-    qword iv;
+    u_long128 iv;
     int mod = 0;
     int qwc = 0;
     int rem = 0;
@@ -158,7 +154,7 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, qword *dstaddr)
             (u_long)(int)sp->trxreg.RRW | ((u_long)hh << 32);
     }
 
-    while (*(volatile u_int *)0x10009000 & 0x100) {
+    while (D1_CHCR & 0x100) {
         if (cnt++ > 0x1000000) {
             func_003B1F28(D_0045DD80);
             return -1;
@@ -167,101 +163,101 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, qword *dstaddr)
 
     imr = GsPutIMR(GsGetIMR() | 0x200);
 
-    *(volatile u_long *)0x12001000 = 2;
-    *(volatile u_int *)0x10009020 = 7;
+    GS_CSR = 2;
+    D1_QWC = 7;
     if (((u_int)sp & 0x70000000) == 0x70000000) {
-        *(volatile u_int *)0x10009010 = ((u_int)sp & 0xFFFFFFF) | 0x80000000;
+        D1_MADR = ((u_int)sp & 0xFFFFFFF) | 0x80000000;
     } else {
-        *(volatile u_int *)0x10009010 = (u_int)sp & 0xFFFFFFF;
+        D1_MADR = (u_int)sp & 0xFFFFFFF;
     }
-    *(volatile u_int *)0x10009000 = 0x101;
-    while (*(volatile u_int *)0x10009000 & 0x100) {
+    D1_CHCR = 0x101;
+    while (D1_CHCR & 0x100) {
         if (cnt++ > 0x1000000) {
             func_003B1F28(D_0045DD80);
             return -1;
         }
     }
 
-    while ((*(volatile u_long *)0x12001000 & 2) == 0) {
+    while ((GS_CSR & 2) == 0) {
         if (cnt++ > 0x1000000) {
             func_003B1F28(D_0045DDB8);
-            *(volatile qword *)0x10005000 = D_003F8570;
+            VIF1_FIFO = D_003F8570;
             return -1;
         }
     }
 
-    *(volatile u_int *)0x10003C00 = 0x800000;
-    *(volatile u_long *)0x12001040 = 1;
+    VIF1_STAT = 0x800000;
+    GS_BUSDIR = 1;
 
     if (qwc != 0) {
-        *(volatile u_int *)0x10009020 = qwc;
+        D1_QWC = qwc;
         if (((u_int)dstaddr & 0x70000000) == 0x70000000) {
-            *(volatile u_int *)0x10009010 = ((u_int)dstaddr & 0xFFFFFFF) | 0x80000000;
+            D1_MADR = ((u_int)dstaddr & 0xFFFFFFF) | 0x80000000;
         } else {
-            *(volatile u_int *)0x10009010 = (u_int)dstaddr & 0xFFFFFFF;
+            D1_MADR = (u_int)dstaddr & 0xFFFFFFF;
         }
-        *(volatile u_int *)0x10009000 = 0x100;
-        while (*(volatile u_int *)0x10009000 & 0x100) {
+        D1_CHCR = 0x100;
+        while (D1_CHCR & 0x100) {
             if (cnt++ > 0x1000000) {
                 func_003B1F28(D_0045DDE8);
-                *(volatile u_long *)0x12001000 = 0x100;
-                *(volatile u_long *)0x12001040 = 0;
-                *(volatile u_int *)0x10003000 = 1;
-                *(volatile u_int *)0x10003C10 = 1;
+                GS_CSR = 0x100;
+                GS_BUSDIR = 0;
+                GIF_CTRL = 1;
+                VIF1_FBRST = 1;
                 return -1;
             }
         }
     }
 
     for (j = 0; j < rem; j++) {
-        while ((*(volatile u_int *)0x10003C00 & 0x1F000000) == 0) {
+        while ((VIF1_STAT & 0x1F000000) == 0) {
             if (cnt++ > 0x1000000) {
                 func_003B1F28(D_0045DE28);
-                *(volatile u_long *)0x12001000 = 0x100;
-                *(volatile u_long *)0x12001040 = 0;
-                *(volatile u_int *)0x10003000 = 1;
-                *(volatile u_int *)0x10003C10 = 1;
+                GS_CSR = 0x100;
+                GS_BUSDIR = 0;
+                GIF_CTRL = 1;
+                VIF1_FBRST = 1;
                 return -1;
             }
         }
-        dstaddr[qwc + j] = *(volatile qword *)0x10005000;
+        dstaddr[qwc + j] = VIF1_FIFO;
     }
 
     if (mod != 0) {
-        while ((*(volatile u_int *)0x10003C00 & 0x1F000000) == 0) {
+        while ((VIF1_STAT & 0x1F000000) == 0) {
             if (cnt++ > 0x1000000) {
                 func_003B1F28(D_0045DE28);
-                *(volatile u_long *)0x12001000 = 0x100;
-                *(volatile u_long *)0x12001040 = 0;
-                *(volatile u_int *)0x10003000 = 1;
-                *(volatile u_int *)0x10003C10 = 1;
+                GS_CSR = 0x100;
+                GS_BUSDIR = 0;
+                GIF_CTRL = 1;
+                VIF1_FBRST = 1;
                 return -1;
             }
         }
-        *(qword *)buf = *(volatile qword *)0x10005000;
+        *(u_long128 *)buf = VIF1_FIFO;
         for (j = 0; j < mod; j++) {
             *((u_char *)dstaddr + (qwc + rem) * 16 + j) = buf[j];
         }
         for (j = 0; j < extra; j++) {
-            while ((*(volatile u_int *)0x10003C00 & 0x1F000000) == 0) {
+            while ((VIF1_STAT & 0x1F000000) == 0) {
                 if (cnt++ > 0x1000000) {
                     func_003B1F28(D_0045DE28);
-                    *(volatile u_long *)0x12001000 = 0x100;
-                    *(volatile u_long *)0x12001040 = 0;
-                    *(volatile u_int *)0x10003000 = 1;
-                    *(volatile u_int *)0x10003C10 = 1;
+                    GS_CSR = 0x100;
+                    GS_BUSDIR = 0;
+                    GIF_CTRL = 1;
+                    VIF1_FBRST = 1;
                     return -1;
                 }
             }
-            *(qword *)buf = *(volatile qword *)0x10005000;
+            *(u_long128 *)buf = VIF1_FIFO;
         }
     }
 
-    *(volatile u_int *)0x10003C00 = 0;
-    *(volatile u_long *)0x12001040 = 0;
+    VIF1_STAT = 0;
+    GS_BUSDIR = 0;
     GsPutIMR(imr);
     iv = D_003F8570;
-    *(volatile u_long *)0x12001000 = 2;
-    *(volatile qword *)0x10005000 = iv;
+    GS_CSR = 2;
+    VIF1_FIFO = iv;
     return 0;
 }

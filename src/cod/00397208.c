@@ -1,8 +1,7 @@
 /* ee-2.9-991111: libdma sceDmaPutEnv: validate a DMA environment, pack it into D_CTRL, D_PCR,
  * D_SQWC, D_RBOR and D_RBSR, and keep a copy as the current environment. */
-typedef unsigned char u_char;
-typedef unsigned short u_short;
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
+#include "godhand/eeRegs.h"
 
 typedef struct {
     u_char sts;                         /* 0x00 */
@@ -16,12 +15,6 @@ typedef struct {
     void *rbadr;                        /* 0x0C */
     u_int rbmsk;                        /* 0x10 */
 } sceDmaEnv;
-
-#define D_CTRL (*(volatile u_int *)0x1000E000)
-#define D_PCR  (*(volatile u_int *)0x1000E020)
-#define D_SQWC (*(volatile u_int *)0x1000E030)
-#define D_RBSR (*(volatile u_int *)0x1000E040)
-#define D_RBOR (*(volatile u_int *)0x1000E050)
 
 extern u_char D_0045E008[];
 extern u_char D_0045E018[];

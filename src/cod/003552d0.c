@@ -6,7 +6,7 @@
  * *done is 1 when that succeeds, else 0. Returns 0, also without a slot or while it isn't busy, or
  * SFLIB_SetErr's code when the decode fails. */
 __attribute__((section(".text.sfmpv_ReprocessShc")))
-int sfmpv_ReprocessShc(MpvHn *hn, MpvHandle **mpv, int *done)
+int sfmpv_ReprocessShc(SftimHn *hn, MpvHandle **mpv, int *done)
 {
     MpvPicSrc src;
     int used;
@@ -20,7 +20,7 @@ int sfmpv_ReprocessShc(MpvHn *hn, MpvHandle **mpv, int *done)
     if (dec->busy == 0)
         return 0;
     /* One struct copy: retail moves the block with ldl/ldr and sdl/sdr. */
-    hn->sub.blk = dec->blk;
+    hn->tim.rec[0] = dec->start;
     src.work = &dec->work;
     /* The size through src.work: with dec->work.size, 20 words differ (of 62). */
     src.size = src.work->size;

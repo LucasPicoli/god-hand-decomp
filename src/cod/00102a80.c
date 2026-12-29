@@ -7,15 +7,14 @@
 #include "godhand/cObjBase.h"
 #include "godhand/pl00.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern int func_002DDAB0(void *a0, int a1, float f);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
-extern unsigned short D_00747A50;
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
@@ -44,8 +43,8 @@ void func_00277C48(void *a0)
             s0->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }
@@ -74,8 +73,8 @@ void func_00246F40(void *a0)
             func_00270C78(a0);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }
@@ -113,8 +112,8 @@ void func_00102A80(void *a0)
         }
         one = 1.0f;
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
     func_001034E0(s0);
@@ -171,8 +170,8 @@ void func_00258C40(void *a0)
             s0->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }
@@ -215,8 +214,8 @@ void func_00246088(void *a0)
             }
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(p, one);
-        cObjBase_addNullSpeed(p, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)p, one);
+        cObjBase_addNullSpeed((cObjBase *)p, one);
         break;
     }
 }

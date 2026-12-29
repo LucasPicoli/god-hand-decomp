@@ -4,10 +4,9 @@
  * model (move/calcParts/IK/calcWorldParts), refreshes the held-object model,
  * fixes the 0x15F4 flag word, resets heat mode and clears 0x640. */
 
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void func_00126770(void *a0);
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
+#include "godhand/pl00Fn.h"
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);

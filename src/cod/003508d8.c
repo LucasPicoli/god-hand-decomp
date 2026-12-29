@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfd.h"
 
 /* cygnus-2.96 matched TU. */
 
@@ -13,8 +14,6 @@ typedef struct {
     int f14;
 } SfPrep;
 
-extern int SFBUF_GetPrepFlg(SfMpv *p, int id);           /* SFBUF_GetPrepFlg */
-extern void SFBUF_SetPrepFlg(SfMpv *p, int id, int v);   /* SFBUF_SetPrepFlg */
 extern int sfmpv_IsPrepEnd(SfMpv *p);
 extern void sfmpv_FixedStartTtu(SfMpv *p);
 
@@ -25,12 +24,12 @@ void sfmpv_ChkPrepFlg(SfMpv *p)
     int f14 = b->f14;
     int f10 = b->f10;
 
-    if (SFBUF_GetPrepFlg(p, f14) == 1)
+    if (SFBUF_GetPrepFlg((SftimHn *)p, f14) == 1)
         return;
-    if (SFBUF_GetPrepFlg(p, f10) != 1)
+    if (SFBUF_GetPrepFlg((SftimHn *)p, f10) != 1)
         return;
     if (sfmpv_IsPrepEnd(p) == 0)
         return;
-    SFBUF_SetPrepFlg(p, f14, 1);
+    SFBUF_SetPrepFlg((SftimHn *)p, f14, 1);
     sfmpv_FixedStartTtu(p);
 }

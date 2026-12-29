@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 /* cygnus-2.96, -freorder-blocks dropped. Donor sj_utl.o SJ_SearchTag. */
-typedef signed char Sint8;
-typedef int Sint32;
+#include "godhand/criSjIf.h"
 typedef struct { Sint8 *data; Sint32 len; } SJCK;
 typedef struct { Sint8 *data; Sint32 len; } SJTAG;
 

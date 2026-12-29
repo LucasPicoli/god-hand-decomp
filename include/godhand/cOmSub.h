@@ -36,7 +36,9 @@ typedef struct cOmSub {
     char unk34[0x40 - 0x34];
     cVec *pos;                          /* 0x40 the position it moves: a child's anchor
                                          * (0x1C68F0), or obj's own pos (0x1C68F4) */
-    char unk44[0x70 - 0x44];
+    char unk44[0x50 - 0x44];
+    cVec unk50;                         /* 0x50 type 2: initMove3_y's dir (SubRec_initCenter) */
+    char unk60[0x70 - 0x60];
     cVec basePos;                       /* 0x70 *pos at the start (initMove1_pos, 0x1C6910) */
     cVec baseRot;                       /* 0x80 ent's rot at the start (initMove1_pos, 0x1C6938) */
     cVec movePos;                       /* 0x90 travel added to basePos (0x1C7164) */
@@ -45,7 +47,8 @@ typedef struct cOmSub {
     cVec endRot;                        /* 0xC0 (0x1C7210, 0x1C72F4) */
     cVec startPos;                      /* 0xD0 the walk's start (0x1C7184, 0x1C723C) */
     cVec startRot;                      /* 0xE0 (0x1C71CC, 0x1C7264) */
-    char unkF0[0x130 - 0xF0];
+    cVec unkF0;                         /* 0xF0 type 2: y is initMove3_y's highY */
+    char unk100[0x130 - 0x100];
     float curA;                         /* 0x130 current pair */
     float curB;                         /* 0x134 */
     float endA;                         /* 0x138 end pair */
@@ -55,13 +58,18 @@ typedef struct cOmSub {
     float vibX;                         /* 0x148 strength in the first part (0x1C6F8C) */
     float vibY;                         /* 0x14C in the middle (0x1C7064) */
     float vibZ;                         /* 0x150 in the last part (0x1C7004) */
-    char unk154[0x160 - 0x154];
+    float unk154;                       /* 0x154 type 2: initMove3_y's extra */
+    char unk158[0x160 - 0x158];
 } cOmSub;                               /* 0x160: the stride of cOmDoubleSwing's two records */
 
 /* Runs the move one step, through the table D_00429D80 by type. Returns 0 when nothing is bound
  * (0x1C3FB0). For type 0, the one initMove1 sets, returns 1 while the move runs, and 0 on the step
  * that ends it and on every call after that (0x1C5F08, table entry 0x429DBC). */
 int cOmSub_move(cOmSub *self);
+/* Pick the direction the path is walked; reverse is COMSUB_REVERSED or 0. */
+void cOmSub_setReverse(cOmSub *self, int reverse);
+/* Start the move from the record as set up (assembly; the init functions call it). */
+void func_001C7310(cOmSub *self);
 /* Bind the record to child idx of obj, or to obj itself when idx is negative (0x1C68A4), and start
  * a move of frames frames by travel. easeIn and easeOut are the shares of the frames spent
  * speeding up and slowing down (0x1C40A0, 0x1C40B0). With obj 0, or no such child, the binding
@@ -83,6 +91,8 @@ void func_001C6A60(cOmSub *self, unsigned int frames, const cVec *turn, float ea
 /* Type 2 move along dir (initMove3_y__6cOmSubP4cObjiRC4cVecfff in retail). */
 void cOmSub_initMove3_y(cOmSub *self, struct cObj *obj, int idx, const cVec *dir, float highY,
                         float lowY, float extra);
+/* The second half of initMove3_y: set the record up as a type 2 move and start it (001c6c30.c). */
+void SubRec_initCenter(cOmSub *self, const cVec *center, float highY, float lowY, float extra);
 /* What both call: set the record up as a type 0 move by a and b, forwards (001c6a90.c). */
 void SubInit_init(cOmSub *self, unsigned int count, const cVec *a, const cVec *b, float w, float h,
                   unsigned int arg);
@@ -101,6 +111,9 @@ typedef char cOmSub_size_check[sizeof(cOmSub) == 0x160 ? 1 : -1];
 typedef char cOmSub_pos_check[(int)&((cOmSub *)0)->pos == 0x40 ? 1 : -1];
 typedef char cOmSub_basePos_check[(int)&((cOmSub *)0)->basePos == 0x70 ? 1 : -1];
 typedef char cOmSub_startRot_check[(int)&((cOmSub *)0)->startRot == 0xE0 ? 1 : -1];
+typedef char cOmSub_unk50_check[(int)&((cOmSub *)0)->unk50 == 0x50 ? 1 : -1];
+typedef char cOmSub_unkF0_check[(int)&((cOmSub *)0)->unkF0 == 0xF0 ? 1 : -1];
+typedef char cOmSub_unk154_check[(int)&((cOmSub *)0)->unk154 == 0x154 ? 1 : -1];
 typedef char cOmSub_curA_check[(int)&((cOmSub *)0)->curA == 0x130 ? 1 : -1];
 
 #endif

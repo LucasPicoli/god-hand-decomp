@@ -15,8 +15,6 @@
 #ifndef GODHAND_CGAME_H
 #define GODHAND_CGAME_H
 
-#define CGAME_TIMER_COUNT  0x10000800   /* EE timer 0 count register */
-
 typedef struct cGame {
     unsigned char state;                /* 0x000 the game state func_002A5998 switches on
                                          * (lbu at 0x2A5A08): 0 GameInitObj_start, 1

@@ -17,16 +17,6 @@
 
 /* No header prototype: many files declare it themselves. */
 
-/* The body of setHpClamped in 001f9cb0.c, on a cOmBase. Written in place with D_00422F70[0]
- * at both uses, 34 words differ (of 210). */
-static __inline__ void cOmBase_setHpClamped(cOmBase *p, int hp)
-{
-    if (hp >= p->hpMax)
-        p->hp = p->hpMax;
-    else
-        p->hp = hp;
-}
-
 /* The idx < 7 test is retail's (0x184838); written in the loop instead of here,
  * 8 words differ. */
 static __inline__ void cOl40_subPartHp(cOl40 *self, unsigned int idx, short d)
@@ -59,7 +49,7 @@ void func_001846D8(cOl40 *self)
         return;
     if (cOmBase_checkDamage(&self->base, self->take[0]) == 0)
         return;
-    cOmBase_setHpClamped(&self->base, D_00422F70[0]);
+    cGameObj_setHpClamped((cGameObj *)self, D_00422F70[0]);
     cOl40_setPartHp(self, 0, D_00422F70[0]);
     d = self->take[0]->power; /* stored straight from power, 1 word differs */
     self->damage = d;

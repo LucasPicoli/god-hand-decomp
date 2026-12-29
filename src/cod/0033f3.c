@@ -2,8 +2,7 @@
    recovered from recvx-decomp (CC0) and re-matched under ee-gcc 2.96. */
 #include "godhand/criSj.h"
 
-typedef signed char Sint8;
-typedef signed int  Sint32;
+#include "godhand/criSjIf.h"
 
 extern unsigned int strlen(const char *);                    /* libc strlen  @ 0x003A58DC */
 extern char *strncat(char *, const char *, unsigned int);    /* libc strncat @ 0x003A5A20 */

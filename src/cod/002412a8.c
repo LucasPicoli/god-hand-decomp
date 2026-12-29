@@ -2,10 +2,9 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 #include "godhand/vu0.h"
 
@@ -31,8 +30,8 @@ __attribute__((section(".text.func_002412A8"))) void func_002412A8(cEm00 *self)
             self->emFlags = m;
             if (moveMotion(self))
                 self->step++;
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f / *(float *)((char *)self + 0x118));
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f / *(float *)((char *)self + 0x118));
             break;
         }
         case 2: {
@@ -51,8 +50,8 @@ __attribute__((section(".text.func_002412A8"))) void func_002412A8(cEm00 *self)
             m |= 0x20000;
             self->emFlags = m;
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->emFlags & 0x20000000) == 0) {
                 int n;
                 float *q = *(float **)((char *)self + 0xF0);

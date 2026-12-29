@@ -1,49 +1,43 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cWorldLight.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void func_002D9458(void *dst, void *src);
-extern void func_003A52F0(void *d, int c, int n);
 extern void *sceSifAllocIopHeap(int size);
 extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
 
 /* sn-2.95.3-136 candidate. */
 
-typedef struct Node {
-    struct Node *next;
-} Node;
-
-extern Node *func_0012CF70(void *mem, void *obj, int flags, float *v1, float *v2,
-                           float f12, float f13, char *blob);
-
 __attribute__((section(".text.func_0012E990")))
-Node *func_0012E990(char *self, void *obj, int flags, float *v1, float *v2,
-                    char *blob, float f12, float f13)
+cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, int flags, float *v1,
+                                     float *v2, char *blob, float f12, float f13)
 {
-    Node *q;
-    Node *p;
+    cCollisionScrollSolid *q;
+    cCollisionScrollSolid *p;
 
     if (obj != 0) {
-        if (*(Node **)(self + 0x190) != 0) {
-            q = *(Node **)(self + 0x190);
+        if (self->firstBody != 0) {
+            q = self->firstBody;
             while (q->next != 0) {
                 q = q->next;
             }
             p = func_0012CF70(func_0030F550(0x100), obj, flags, v1, v2, f12, f13, blob);
             q->next = p;
             if (p != 0) {
-                *(int *)(self + 0x194) = *(int *)(self + 0x194) + 1;
+                self->bodyNum = self->bodyNum + 1;
                 return q->next;
             }
         } else {
             p = func_0012CF70(func_0030F550(0x100), obj, flags, v1, v2, f12, f13, blob);
-            *(Node **)(self + 0x190) = p;
+            self->firstBody = p;
             if (p != 0) {
-                *(int *)(self + 0x194) = *(int *)(self + 0x194) + 1;
+                self->bodyNum = self->bodyNum + 1;
                 return p;
             }
         }
@@ -53,8 +47,9 @@ Node *func_0012E990(char *self, void *obj, int flags, float *v1, float *v2,
 
 /* sn-2.95.3-136 candidate. */
 
-extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
-                             int t0, int t1, void *cfg, int t3, int extra);
+#include "godhand/cScrSpriteDraw.h"
+#include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -67,19 +62,19 @@ static __inline__ void SetVec4(float *d, float x, float y, float z)
 __attribute__((section(".text.func_00163C58")))
 void func_00163C58(char *self)
 {
-    char cfg[0x50];
+    cScrTexCfg cfg;
     float v[4][4];
     void *tex;
-    void *r;
+    GpPolyFT4Pkt *r;
     char **tbl;
     char *z;
     int i;
 
-    *(int *)(cfg + 0x0) = 1;
-    *(float *)(cfg + 0x4) = 1.0f - *(float *)(self + 0x108);
-    *(int *)(cfg + 0x8) = 0;
-    *(float *)(cfg + 0xC) = 1.0f;
-    *(float *)(cfg + 0x10) = *(float *)(self + 0x108);
+    cfg.mode = SCR_TEX_RECT;
+    cfg.u0 = 1.0f - *(float *)(self + 0x108);
+    cfg.v0 = 0.0f;
+    cfg.u1 = 1.0f;
+    cfg.v1 = *(float *)(self + 0x108);
     z = (char *)v;
     i = 3;
     do {
@@ -103,16 +98,16 @@ void func_00163C58(char *self)
     SetVec4(v[1], x, y, 0.0f);
     SetVec4(v[2], x - *(float *)(e + 0x68) * s, y + *(float *)(e + 0x6C) * s, 0.0f);
     SetVec4(v[3], x, y + *(float *)(e + 0x6C) * s, 0.0f);
-    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, 0x3800, 0x1CF0, cfg, 6, 5);
+    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, 0x3800, 0x1CF0, &cfg, 6, 5);
     }
     if (r != 0) {
-        *(long *)((char *)r + 0x1A0) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
 
-    *(int *)(cfg + 0x4) = 0;
-    *(int *)(cfg + 0x8) = 0;
-    *(float *)(cfg + 0xC) = *(float *)(self + 0x118);
-    *(float *)(cfg + 0x10) = *(float *)(self + 0x118);
+    cfg.u0 = 0.0f;
+    cfg.v0 = 0.0f;
+    cfg.u1 = *(float *)(self + 0x118);
+    cfg.v1 = *(float *)(self + 0x118);
     tex = cIDManager_getTexAddr(D_003C2388, 7, 5);
     {
     char *e;
@@ -128,10 +123,10 @@ void func_00163C58(char *self)
     SetVec4(v[1], x + *(float *)(e + 0x68) * s, y, 0.0f);
     SetVec4(v[2], x, y + *(float *)(e + 0x6C) * s, 0.0f);
     SetVec4(v[3], x + *(float *)(e + 0x68) * s, y + *(float *)(e + 0x6C) * s, 0.0f);
-    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, 0x3800, 0x1CF0, cfg, 6, 5);
+    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, 0x3800, 0x1CF0, &cfg, 6, 5);
     }
     if (r != 0) {
-        *(long *)((char *)r + 0x1A0) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
 }
 
@@ -324,34 +319,6 @@ void func_00150AA8(char *self)
 }
 
 /* sn-2.95.3-136 candidate. */
-
-typedef struct {
-    short f00;
-    short f02;
-    int   f04;
-    int   f08;
-    int   f0C;
-    float v0[4];   /* 0x10 */
-    float v1[4];   /* 0x20 */
-    float v2[4];   /* 0x30 */
-    float f40;
-    int   f44;
-    int   f48;
-    int   f4C;
-    int   f50;
-    int   f54;
-    int   f58;
-    short f5C;
-    short f5E;
-    char  f60;
-    char  f61;
-    short f62;
-    int   f64;
-    int   f68;
-    int   f6C;
-} LightData;   /* 0x70 */
-
-extern int cWorldLight_Set_LightData(void *a0, LightData *d);
 
 /* Resets the world light: saves the settings to the backup copy, clears all
  * lights, sets the ambient colour and adds one default light. */

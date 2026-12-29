@@ -1,22 +1,23 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/sftim.h"
 
 extern void sfmpv_SetTermDst(void *a0, int a1);
 extern void SFSET_SetCond(void *a0, int a1, int a2);
 
 __attribute__((section(".text.sfmpv_ChkTermFlg")))
-void sfmpv_ChkTermFlg(char *a0) {
-    int *p = (int *)(a0 + 0x950);
-    int r = SFMPVF_GetNumFrm(a0);
+void sfmpv_ChkTermFlg(SftimHn *hn) {
+    SfdErr *err = &hn->errInf;
+    int r = SFMPVF_GetNumFrm(hn);
     if (r != -1) {
-        if (sfmpv_IsFinalFrmGotten(a0, r) == 0)
+        if (sfmpv_IsFinalFrmGotten(hn, r) == 0)
             return;
     }
-    sfmpv_SetTermDst(a0, 1);
-    if (*p != 0)
+    sfmpv_SetTermDst(hn, 1);
+    if (err->nDec != 0)
         return;
-    SFSET_SetCond(a0, 5, 0);
+    SFSET_SetCond(hn, 5, 0);
 }
 
 __attribute__((section(".text.MPV_SetErrFunc")))

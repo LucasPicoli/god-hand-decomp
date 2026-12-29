@@ -8,8 +8,8 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 extern void cCamManager_setSubScrCamera(void *cam, int mode);
 
 /* Frees the held block, reads the named file into it again and waits for the read. */

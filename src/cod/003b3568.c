@@ -1,37 +1,20 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 */
 
-typedef struct rpcq {
-    void *f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    struct rpcq *next;
-} RpcQ;
-
-typedef struct {
-    char pad0[0x28];
-    RpcQ *q;
-} RpcData;
-
-
-
-extern RpcData D_0077FF40;
-
 __attribute__((section(".text.sceSifRemoveRpcQueue")))
-RpcQ *sceSifRemoveRpcQueue(RpcQ *q)
+sceSifQueueData *sceSifRemoveRpcQueue(sceSifQueueData *q)
 {
-    RpcQ *p;
+    sceSifQueueData *p;
 
     DIntr();
     {
-        RpcData *rd = &D_0077FF40;
-        p = rd->q;
+        sceSifRpcState *rd = &D_0077FF40;
+        p = rd->activeQueue;
         if (p == q) {
-            rd->q = p->next;
+            rd->activeQueue = p->next;
         } else {
             while (p != 0) {
                 if (p->next == q) {

@@ -18,7 +18,8 @@ extern "C" void func_00283C70(int on, int id)
 {
     if (id != 0xFFFF || on == 0)
         return;
-    D_00585660 = (ClothSphereInit[4]){
+    /* the cast: the table as records with constructed points (clothInit.h) */
+    *(ClothSphereInit (*)[4])D_00585660 = (ClothSphereInit[4]){
         { 0, 2, 2, 1.0f, 0.3f, 0, cVecCtor(-0.08f, 0.1f, 0.055f),
           cVecCtor(-0.08f, 0.1f, 0.055f) },
         { 0, 2, 2, 1.0f, 0.3f, 0, cVecCtor(0.08f, 0.1f, 0.055f),

@@ -2,7 +2,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cIDManager.h"
 #include "godhand/DispMgr.h"
-#include "godhand/cIDObj.h"
+#include "godhand/cSubScrMap.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
 
@@ -11,108 +11,92 @@ extern void func_00162C98();
 extern void func_001630E8();
 extern int D_00747A24;
 
-/* cSubScrMap, retail's name (its type-info function func_00164E88 registers
- * "10cSubScrMap"): a display (ID set 7) with its 0x1C entries cached at 0x80;
- * the fields past them are read at offsets. */
-typedef struct cSubScrMap {
-    cIDObj obj;
-    char unk74[0x80 - sizeof(cIDObj)];
-    cIDBaseEnt *ent[0x1C];
-} cSubScrMap;
-
 __attribute__((section(".text.func_001627D8")))
-void func_001627D8(cSubScrMap *a0) {
-    char *s1 = (char *)a0;
-    cIDBaseEnt **p;
+void func_001627D8(cSubScrMap *self) {
     int i;
     unsigned long t;
 
-    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&a0->obj);
-    *(short *)(s1 + 0x134) = 0;
-    *(short *)(s1 + 0x136) = 0;
-    if (func_00161500(&a0->obj, D_0041F430) != 0) {
-        cIDManager_setIDData(*D_003C2384, 7, a0->obj.resHandle);
-        cIDBase_initialize(&a0->obj.base, 7, 0);
-        cIDBase_restartAnim(&a0->obj.base);
-        cIDBase_setPackedMessData(&a0->obj.base, 7, 1);
-        a0->obj.result = 3;
+    Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(&self->obj);
+    self->result = 0;
+    self->choice = 0;
+    if (func_00161500(&self->obj, D_0041F430) != 0) {
+        cIDManager_setIDData(*D_003C2384, 7, self->obj.resHandle);
+        cIDBase_initialize(&self->obj.base, 7, 0);
+        cIDBase_restartAnim(&self->obj.base);
+        cIDBase_setPackedMessData(&self->obj.base, 7, 1);
+        self->obj.result = 3;
     }
-    p = a0->ent;
     for (i = 0; i < 0x1C; i++) {
-        p[i] = cIDBase_getIDWork(&a0->obj.base, i);
+        self->ent[i] = cIDBase_getIDWork(&self->obj.base, i);
     }
     for (i = 1; i < 9; i++) {
-        int k = i + 8;
-        int m = k * 4;
-        int *r = (int *)((int)p + m);
-        int q = *r;
-        *(int *)(q + 0x2C) |= 0x8000000;
+        self->ent[i + 8]->flags |= IDENT_FLAG_NO_DRAW;
         if (cCoreSave_ckClearStage(&D_00569B70, (unsigned short)i) == 0) {
             continue;
         }
         switch (i) {
         case 1:
-            *(int *)(*(int *)(s1 + 0x84) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xA4) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[1]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[9]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 2:
-            *(int *)(*(int *)(s1 + 0x88) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xA8) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[2]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[10]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 3:
-            *(int *)(*(int *)(s1 + 0x8C) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xAC) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[3]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[11]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 4:
-            *(int *)(*(int *)(s1 + 0x90) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xB0) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[4]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[12]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 5:
-            *(int *)(*(int *)(s1 + 0x94) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xB4) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0x98) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[5]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[13]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[6]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 6:
-            *(int *)(*(int *)(s1 + 0x9C) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xB8) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[7]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[14]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 7:
-            *(int *)(*(int *)(s1 + 0xA0) + 0x2C) &= 0xF7FFFFFF;
-            *(int *)(*(int *)(s1 + 0xBC) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[8]->flags &= ~IDENT_FLAG_NO_DRAW;
+            self->ent[15]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         case 8:
-            *(int *)(*(int *)(s1 + 0xC0) + 0x2C) &= 0xF7FFFFFF;
+            self->ent[16]->flags &= ~IDENT_FLAG_NO_DRAW;
             break;
         }
     }
-    switch (a0->obj.sel) {
+    switch (self->obj.sel) {
     case 0:
-        *(short *)(s1 + 0x130) = 0;
-        func_00162B18(s1);
+        self->cursor = 0;
+        func_00162B18(self);
         break;
     case 1:
-        *(short *)(s1 + 0x130) = 0;
-        func_00162C98(s1);
+        self->cursor = 0;
+        func_00162C98(self);
         break;
     case 2:
         t = D_00747A24;
         if (((t >> 6) & 1) == 1) {
-            *(short *)(s1 + 0x130) = 1;
+            self->cursor = 1;
             cCockPlBar_initData(&Cockpit->plBar);
         } else {
-            *(short *)(s1 + 0x130) = 0;
+            self->cursor = 0;
         }
-        func_001630E8(s1);
+        func_001630E8(self);
         break;
     case 3:
         t = D_00747A24;
         if (((t >> 6) & 1) == 1) {
-            *(short *)(s1 + 0x130) = 1;
+            self->cursor = 1;
             cCockPlBar_initData(&Cockpit->plBar);
         } else {
-            *(short *)(s1 + 0x130) = 0;
+            self->cursor = 0;
         }
-        func_001630E8(s1);
+        func_001630E8(self);
         break;
     }
 }

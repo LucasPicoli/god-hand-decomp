@@ -2,8 +2,8 @@
  * size, rewind, read, close); 1 on success. */
 #include "godhand/criFs.h"
 #include "godhand/iopReq.h"
+#include "godhand/newlibString.h"
 
-extern void *func_003A52F0(void *dst, int c, int n);
 extern int func_00331FA8(int fd, void *buf, int size);
 
 __attribute__((section(".text.htci_load_flist")))

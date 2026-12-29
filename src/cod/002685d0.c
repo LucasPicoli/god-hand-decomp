@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int cEmManage_DarkWorldCk(void *a0);
-extern void KillEffect(void *a0, int a1, int a2);
 extern unsigned char D_005864F0[];
 
 /* sn-2.95.3-136 candidate. */
@@ -12,6 +11,7 @@ extern unsigned char D_005864F0[];
 
 
 #include "godhand/vu0.h"
+#include "godhand/effectPos.h"
 #include "godhand/cObjBase.h"
 
 

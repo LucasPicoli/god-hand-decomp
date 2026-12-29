@@ -4,6 +4,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/eeKernel.h"
+#include "godhand/cEvent.h"
 
 extern void func_002FBED0(void *self);
 extern void Pos_followGround(void *self);
@@ -11,7 +12,6 @@ extern void cOmBase_dropTestB(void *self);
 extern void func_002E2E00(void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void func_002D5768(void *entry, int src, int id, void *owner);
-extern int CreateSema(void *param);
 extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
 extern void func_00194558(void *self);
@@ -177,7 +177,6 @@ void cOmBase_tickPhaseTable194558(cOmBase *self)
     func_00194558(self);
 }
 
-extern char D_00586AF0[];               /* cEvent */
 extern unsigned int D_00747A84;         /* system flags */
 
 #define CUT_CURRENT            0xFF             /* cut number meaning "the cut that is playing" */
@@ -215,15 +214,17 @@ int CutFrameCmd_resolveBefore(CutFrameCmd *self)
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->firstCut.w == CUT_CURRENT) ? cEvent_getCutNo(D_00586AF0) : self->rec->firstCut.b;
+    self->cutFirst = (self->rec->firstCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->firstCut.b;
     self->frameFirst = self->rec->firstFrame;
-    self->cutLast = (self->rec->lastCut.w == CUT_CURRENT) ? cEvent_getCutNo(D_00586AF0) : self->rec->lastCut.b;
+    self->cutLast = (self->rec->lastCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->lastCut.b;
     self->frameLast = self->rec->lastFrame;
-    if (cEvent_getCutNo(D_00586AF0) < self->cutFirst) {
+    if (cEvent_getCutNo(&D_00586AF0) < self->cutFirst) {
         return 1;
     }
     {
-        float now = cEvent_getCutFrame(D_00586AF0);
+        float now = cEvent_getCutFrame(&D_00586AF0);
         if ((float)self->frameFirst <= now) {
             return 0;
         }

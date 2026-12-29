@@ -15,29 +15,17 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 
-extern void MtxCopy(void *dst, void *src);
-extern void MtxMulScaleVec(int a0, int a1, int a2);
 
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_0018A3B8(char *self, int index);
 extern void func_0018A3E8(char *p, unsigned int layer, int idx);
 extern void func_00147C88(void *a0, void *a1, int a2);
-extern unsigned char GetField_54_173900(unsigned char *a0);
 
 static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
 {
     v->x = x;
     v->y = y;
     v->z = z;
-}
-
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    /* The const int & helper; a by-value copy: 154 words off. */
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
 }
 
 static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
@@ -71,7 +59,7 @@ static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
 
 static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
 {
-    if (GetField_54_173900((unsigned char *)rec) == 1) {
+    if (GetField_54_173900(rec) == 1) {
         float rate = cEmManage_GetSpeedRate(&D_005864F0);
         cVec step __attribute__((aligned(16)));
 
@@ -85,7 +73,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
         float mtx[16] __attribute__((aligned(16)));
         MtxInitRotVec(mtx, &rec->rot, 0);
         CopyVec3ToField30_147C40(mtx, &rec->pos);
-        MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
+        MtxMulScaleVec(mtx, mtx, &rec->scale);
         MtxCopy(rec->mtx, mtx);
         rec->vel.y += rec->gravity * rate;
         if (rec->vel.y < minVelY) {
@@ -122,30 +110,36 @@ void func_00189818(cOmBreakTwo *self)
                 cOmBase *p;
 
                 func_0018A3E8((char *)self, 0, 3);
-                ((cParts *)childAtRange(&self->base, D_004236C0[1].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[1].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[1].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[1].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[1].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             } else {
                 int idx;
                 cOmBase *p;
 
                 func_0018A3E8((char *)self, 1, 4);
-                ((cParts *)childAtRange(&self->base, D_004236C0[0].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[0].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[0].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[0].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[0].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
             {
                 int idx;
                 cOmBase *p;
 
-                ((cParts *)childAtRange(&self->base, D_004236C0[2].first, 0))->partFlags |= CPARTS_NO_LOCAL;
-                ((cParts *)childAtRange(&self->base, D_004236C0[2].first, 0))->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->partFlags |=
+                    CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->partFlags |=
+                    CPARTS_NO_PARENT;
                 idx = D_004236C0[2].first;
-                p = childAtRange(&self->base, idx, 0);
+                p = cOmBase_childAtRange(&self->base, idx, 0);
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
         }

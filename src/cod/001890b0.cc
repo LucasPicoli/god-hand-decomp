@@ -19,14 +19,6 @@ extern "C" {
  * 341 words against retail's 329. */
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm07's setup: a give box on the body (group 2), two take boxes with 1 hit
  * point each, layers 0..2 shown and 0x40..0x42 hidden, groups 3..5 detached,
  * and group 5's parts placed relative to group 2. Returns 1. */
@@ -45,7 +37,7 @@ int func_001890B0(cOmBreakTwo *self)
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
         self->bodyHit = cDamageManage_CreateDamageGive(&D_00574380, 2, (cGameObj *)self);
         if (self->bodyHit != 0) {
-            cOmBase *child = childAtRange(&self->base, D_004236C0[2].first, 0);
+            cOmBase *child = cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0);
             {
                 cVec rot;
 
@@ -92,8 +84,8 @@ int func_001890B0(cOmBreakTwo *self)
     cOmBase_setMeshDispFromLayer(&self->base, 0x42, 0);
     for (g = 3; g < 6; g++) {
         for (i = D_004236C0[g].first; i < D_004236C0[g].first + D_004236C0[g].num && i < getPartNum(&self->base); i++) {
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
-            childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_LOCAL;
+            cOmBase_childAtRange(&self->base, i, 0)->partFlags |= CPARTS_NO_PARENT;
         }
     }
     {
@@ -102,9 +94,10 @@ int func_001890B0(cOmBreakTwo *self)
         /* The count read once: re-read in the loop test it is 15 words off. */
         n = D_004236C0[5].num;
         VU0_SQC2_VF0_MEM(&base, 0);
-        ForwardVec3At30_147C60(&base, childAtRange(&self->base, D_004236C0[2].first, 0)->mtxLocal);
+        ForwardVec3At30_147C60(&base,
+                               cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->mtxLocal);
         for (k = 0; k < n; k++) {
-            cOmBase *child = childAtRange(&self->base, D_004236C0[5].first + k, 0);
+            cOmBase *child = cOmBase_childAtRange(&self->base, D_004236C0[5].first + k, 0);
             {
                 cVec pos;
                 cVec ret;

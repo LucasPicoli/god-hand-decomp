@@ -6,20 +6,17 @@
 #include "godhand/cActionButton.h"
 #include "godhand/cMessCommon.h"
 #include "godhand/cGame.h"
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 extern float *cRoomJump_getRecord(cRoomJump *self, unsigned short id, unsigned char kind);
-extern cE3World D_007474A0;
 extern int D_0061A990;
-extern int D_00747A24;
 extern void *D_003C2F84;
 extern void cWorldTime_getGlobalHMS(void *clock, int a, unsigned int *out, int b);
 extern void cScenario_debugPrint(void *printer, char *fmt, int value);
 extern void cE3_setEnding(cE3 *self, int kind);
-extern unsigned int D_00747A78;
-extern void Set_bg_mode(int a, int b, int c, int d);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
-extern cE3Sys D_00747A2C;
 extern void *D_003BD930;
 extern void cE3_exec(void *e3);
 extern void func_002A6FF8(cGame *self);
@@ -64,7 +61,7 @@ void cDoor_setCasinoJumpPoint(cDoor *self, unsigned short id, unsigned char kind
  * time left. Cheat bit 3 of D_00747A24 ends the demo too. */
 __attribute__((section(".text.cE3_stepMenuClock")))
 void cE3_stepMenuClock(cE3 *self) {
-    cE3World *w = &D_007474A0;
+    GameWork *w = &D_007474A0;
     unsigned int hms[4];
     unsigned long cheat;
     if (w->room == CE3_ROOM_END) return;
@@ -180,29 +177,6 @@ int cMessCommon_isPageEndCode(unsigned short code) {
     }
 }
 
-/* The state block D_007474A0 is D_00747A2C - 0x58C: retail forms it that way. */
-typedef struct cGameWorld {
-    char unk000[0x1A0];
-    long flags1A0;                      /* 0x1A0 */
-    char unk1A8[0x5D8 - 0x1A8];
-    unsigned int flags5D8;              /* 0x5D8 */
-    char unk5DC[8];
-    unsigned int flags5E4;              /* 0x5E4 */
-} cGameWorld;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* The first read of the sub screen wait goes through a helper so it is a
  * pseudo of its own: without it the later test of the same field is threaded
  * into the first and retail's reload disappears. */
@@ -215,17 +189,18 @@ static __inline__ short cGame_waitOf(cGame *g) {
  * leave the frame time (timer ticks) in D_00752CF0. */
 __attribute__((section(".text.cGame_gameLoop")))
 void cGame_gameLoop(cGame *self) {
-    cE3Sys *sys = &D_00747A2C;
-    cGameWorld *w;
-    int start = *(volatile int *)CGAME_TIMER_COUNT;
+    GameSys *sys = &D_00747A2C;
+    GameWork *w;
+    int start = T1_COUNT;
     int idle;
     D_00752CF0 = start;
     if ((sys->flags & 0x800) != 0) {
         cE3_exec(D_00585038);
     }
     func_002A6FF8(self);
-    w = (cGameWorld *)((char *)sys - 0x58C);
-    if ((w->flags1A0 & 0x200000) != 0) {
+    /* retail forms the game work's address from sys */
+    w = GAMESYS_WORK(sys);
+    if ((w->trg & 0x200000) != 0) {
         idle = self->subScrWait == 0;
         if (cGame_waitOf(self) == 0) {
             if ((w->flags5E4 & 0x200000) == 0) {
@@ -247,5 +222,5 @@ void cGame_gameLoop(cGame *self) {
     Move();
     D_005CAFF4 = 0;
     Trans();
-    D_00752CF0 = D_00752CF0 - *(volatile int *)CGAME_TIMER_COUNT;
+    D_00752CF0 = D_00752CF0 - T1_COUNT;
 }

@@ -8,6 +8,7 @@
 #include "godhand/cModel.h"
 #include "godhand/player.h"
 #include "godhand/vu0.h"
+#include "godhand/cSaveManager.h"
 
 /* A room-jump return record: the position and heading to come back to, and the room. */
 typedef struct RoomJumpTarget {
@@ -20,11 +21,10 @@ typedef struct RoomJumpTarget {
 
 #define GAMEWORK_F_EXTRA_GAME   0x8000000   /* flags: an extra game is running */
 
-extern int D_003C264C;
 extern char D_005864F0[];
 extern void cEmManage_ReleaseEmAll(void *mgr);
 extern void cScenario_runRoomExitFunc(RoomJumpTarget *self);
-extern void cSaveManager_setCheckPoint(int mgr, int a1, int a2, int a3);
+extern void cSaveManager_setCheckPoint(cSaveSlot *dst, int a1, int a2, int a3);
 extern void cScenario_beginRoomJump_2C4548(RoomJumpTarget *self, int room, float angle, void *pos,
                                            int a3, unsigned int t0, int t1);
 

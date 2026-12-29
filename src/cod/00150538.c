@@ -6,8 +6,8 @@
 #include "godhand/vu0.h"
 #include "godhand/cOmSized.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
-extern void func_003A52F0(void *dst, int val, int len);
 extern void Esp_killByGroup(int a0);
 extern void func_00300C00(int a0, int a1);
 extern void BlockOwner_dtor(void *self, int flags);

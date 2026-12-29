@@ -2,15 +2,13 @@
 
 /* cygnus-2.96 matched TU. */
 #include "godhand/eeKernel.h"
-
-#define D_ENABLER (*(volatile unsigned int *) 0x1000F520)
-#define D_ENABLEW (*(volatile unsigned int *) 0x1000F590)
+#include "godhand/eeRegs.h"
 
 __attribute__((section(".text.setD3_CHCR")))
 void setD3_CHCR(unsigned int chcr) {
     DIntr();
     D_ENABLEW = D_ENABLER | 0x00010000;
-    *(volatile unsigned int *) 0x1000B000 = chcr;
+    D3_CHCR = chcr;
     D_ENABLEW = D_ENABLER & 0xFFFEFFFF;
     EIntr();
 }

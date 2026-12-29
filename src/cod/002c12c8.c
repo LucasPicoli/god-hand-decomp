@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSceAtManager.h"
 #include "godhand/heapArena.h"
+#include "godhand/cIDManager.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 candidate. */
 
@@ -20,8 +22,6 @@ typedef struct Table {
     Entry ent[1];
 } Table;
 
-extern char D_007474A0[];
-extern Table *SearchData(int a0, char *a1, int a2);
 extern int cSceAtManager_getJumpPointAt(void *a0, int a1);
 
 extern void cSceAtUnit_AtInit(void *u, int a1, int a2, int a3, int t0);
@@ -47,7 +47,7 @@ void func_002C12C8(char *self)
     unsigned int j;
     unsigned int n;
     float v[4];
-    char *g;
+    GameWork *g;
 
     slots = (char **)(self + 0x74);
     r = (int *)slots;
@@ -56,8 +56,8 @@ void func_002C12C8(char *self)
         r++;
     }
 
-    g = D_007474A0;
-    tbl = SearchData(*(int *)(g + 0x5AC), D_0044C230, 0);
+    g = &D_007474A0;
+    tbl = SearchData(g->pack, D_0044C230, 0);
     if (tbl == 0) {
         return;
     }
@@ -69,7 +69,7 @@ void func_002C12C8(char *self)
     s = slots;
     do {
         char *u;
-        char *g2;
+        GameWork *g2;
         int t;
         Entry *e;
         short a;
@@ -86,8 +86,8 @@ void func_002C12C8(char *self)
             return;
         }
         e = &tbl->ent[j];
-        g2 = D_007474A0;
-        t = *(unsigned short *)(g2 + 0x5B0);
+        g2 = &D_007474A0;
+        t = g2->room;
         if (e->type == t && e->idx == j) {
             goto next;
         }

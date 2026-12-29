@@ -55,14 +55,14 @@ void func_002C8B68(char *a0)
             break;
         }
         if (*(unsigned short *)(s1 + 0xA) == 0) {
-            char *q = cSnd_FindVoiceByHandle(&D_005FEE00, *(int *)(s0 + 0x14));
+            cSndSeVoice *q = cSnd_FindVoiceByHandle(&D_005FEE00, *(int *)(s0 + 0x14));
 
             if (q == 0) {
                 *(unsigned char *)(s0 + 0x13) = 4;
                 break;
             }
-            *(Blk16_2C8B68 *)(q + 0x40) = *(Blk16_2C8B68 *)buf;
-            *(short *)(q + 0x34) = (float)*(unsigned short *)(s0 + 0x10);
+            *(Blk16_2C8B68 *)q->pos = *(Blk16_2C8B68 *)buf;
+            q->dist = (float)*(unsigned short *)(s0 + 0x10);
         }
         break;
     case 3:

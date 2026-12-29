@@ -8,6 +8,7 @@
 #include "godhand/FileLoadRec.h"
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/cOmBaseFn.h"
 
 extern void *InitFields_1B6E90(void *self);
 #include "godhand/objField.h"
@@ -16,7 +17,6 @@ extern char *Getplayer(void);
 extern void func_001A70D8(void *self, cVec *pos, float radius);
 extern char *FileNameFromObjId(char *out, int objId);
 extern unsigned char GetField_601_17B810(void *self);
-extern int cOmBase_checkDamage(void *self, int record);
 extern void cOl1b_setClose(void *self);
 extern void SetField_606_17AEA0(void *self);
 extern void func_0017AEB0(void *self);
@@ -180,7 +180,8 @@ void cOl1b_update(cOl1bRec *self)
     if (self->locked == 0) {
         mode = GetField_601_17B810(self);
         if (mode == OL1B_MODE_OPEN) {
-            if (cOmBase_checkDamage(self, self->hitRecord) == mode) {
+            if (cOmBase_checkDamage((cOmBase *)self,
+                (struct cDamageTake *)self->hitRecord) == mode) {
                 self->hitPause = OL1B_HIT_SLOWDOWN;
                 if (self->vital <= 0) {
                     cOl1b_setClose(self);

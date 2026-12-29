@@ -3,13 +3,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0026ECD0(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
@@ -204,8 +203,8 @@ __attribute__((section(".text.func_0023B678"))) void func_0023B678(cEm00 *self)
                     func_002705D8(s3);
                 }
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
         } break;
     }
 }

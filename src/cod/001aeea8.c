@@ -4,7 +4,7 @@
 
 #include "godhand/motion.h"
 #include "godhand/cObj.h"
-extern int irand(void *a0);
+#include "godhand/rand.h"
 
 __attribute__((section(".text.func_001AEEA8")))
 void func_001AEEA8(void *a0, int a1){
@@ -12,7 +12,7 @@ void func_001AEEA8(void *a0, int a1){
     int v0;
     *(short *)((char *)s0 + 0x986) = (short)a1;
     if (s0->phase == 1) {
-        if (irand(s0) & 1) {
+        if (irand() & 1) {
             v0 = *(int *)((char *)s0 + 0x304);
             func_002A8578(s0, *(int *)(v0 + 0x14) + v0, 0, 0, 0.0f, 0, 0);
         } else {

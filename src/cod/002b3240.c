@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
 
 extern void func_002B45D0(void *self);
@@ -11,15 +12,6 @@ typedef struct FrameClock {
 } FrameClock;
 
 extern FrameClock *D_003C23A4;
-
-typedef struct SysFlags {
-    char unk000[0x178];
-    long f178;                          /* 0x178 */
-    char unk180[0x20];
-    long f1A0;                          /* 0x1A0 */
-} SysFlags;
-
-extern SysFlags D_007474A0;
 
 typedef struct StepObj {
     char unk00[0xD];
@@ -46,11 +38,11 @@ void StepObj_stepTimer(StepObj *self) {
         func_002B45D8(self);
     }
     add = (short)((float)D_003C23A4->frameLen * self->rate);
-    if ((D_007474A0.f1A0 & 0x10000000) != 0) {
+    if ((D_007474A0.trg & 0x10000000) != 0) {
         self->flags |= 1;
     }
     if (self->wait == 0) {
-        if ((self->flags & 1) != 0 || (D_007474A0.f178 & D_003C3D48) != 0) {
+        if ((self->flags & 1) != 0 || (D_007474A0.unk178 & D_003C3D48) != 0) {
             add = add * 10;
         }
     }

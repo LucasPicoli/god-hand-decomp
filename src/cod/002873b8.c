@@ -19,13 +19,13 @@
 #include "godhand/cVecType.h"
 #include "godhand/pl00.h"
 
-/* The step machine of an enemy sent by a goto. It waits for EMA2_F_GOTO in gotoFlags, then walks to
- * gotoPos (steps 2, 3) and goes to step 4 within 1 of it in the ground plane (squared) and in
+/* The step machine of an enemy sent by a goto. It waits for EMA2_F_GOTO in flags, then walks to
+ * goal (steps 2, 3) and goes to step 4 within 1 of it in the ground plane (squared) and in
  * height. It turns to a fixed point and clears that bit (4, 5), waits 90 frames (6, 7),
  * walks to the player and, when playerDist is under 4, the height under 0.5 and
  * cEma2_startHitCooldown is not 0, calls func_00129718 and goes on (8, 9). Steps 10 to 15:
  * three motions, adding the player's vel to pos for the first 15 frames of step 11; step 15
- * then turns toward the player and does not leave. While walking to gotoPos, a kind 4 search
+ * then turns toward the player and does not leave. While walking to goal, a kind 4 search
  * result (not at x > 0) sends it to step 16; steps 16 to 19 hold until 15 frames of step 19
  * find none, then steps 20, 21 go back to step 2. Steps 17 and 19 play sound 0x5A each time
  * unk15BC is 0 or less and set it to 90..180. */
@@ -37,10 +37,8 @@ void func_002873B8(cEma2 *self)
     cVec at;
     float dy;
 
-    /* (cGameObj *), (cModel *), (cObj *), here and below: cEm00 starts with their fields */
+    /* (cModel *), (cObj *), (cObjBase *), here and below: cEma2 starts with their fields */
     cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
-    /* (cEma2 *), here and at step 9: cEm00.h and cEma2.h both view this class; unk1604 is only in
-     * cEma2.h */
     self->unk1604 = 0;
     cVec_copy3(&self->escPos, self->base.pos);
     switch (self->base.step) {

@@ -12,6 +12,7 @@
 #define GODHAND_CFXTRAIL_H
 
 #include "godhand/cNode.h"
+#include "godhand/espSys.h"
 
 #define FXTRAIL_SEG_MAX      0x78
 #define FXTRAIL_SEG_DEF      0x10
@@ -24,16 +25,6 @@
 #define FXTRAIL_TWO_ROWS     0x4          /* flags2: the second edge comes from pts2 */
 #define FXTRAIL_TEXTURED     0x1          /* flags2: write texture coordinates */
 #define FXTRAIL_WIDE         0x8          /* flags2: 0x60-byte vertex records (wideA, wideB) */
-
-/* The shared trail parameters, seen from the trail node. */
-typedef struct FxTrailParam {
-    char unk00[4];
-    int flags;                          /* 0x004 bit 0x1000: no alpha in the frame test */
-    char unk08[0x184];
-    unsigned char life;                 /* 0x18C */
-    unsigned char segNum;               /* 0x18D */
-    signed char fixedLife;              /* 0x18E */
-} FxTrailParam;
 
 typedef struct FxTrailColor {
     float r, g, b, a;
@@ -87,7 +78,7 @@ typedef struct cFxTrail {
     char unkF4[0xD];
     signed char lod;                    /* 0x101 */
     char unk102[0xE];
-    FxTrailParam *param;                /* 0x110 */
+    espSpawn *param;                    /* 0x110 the record the trail was spawned from */
     FxTrailOwner *owner;                /* 0x114 */
     int texArg;                         /* 0x118 texture request passed to func_00151398 */
     unsigned int flags;                 /* 0x11C */

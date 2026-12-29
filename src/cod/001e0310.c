@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/Slot1.h"
+#include "godhand/gameWork.h"
 
 extern void func_001E7848(char *a0, int a1);
 extern void func_001E7868(char *a0, int a1);
@@ -8,16 +10,11 @@ extern void func_001E7888(char *a0, int a1);
 extern void func_001E78A8(char *a0, int a1);
 extern void func_001E78C8(char *a0, int a1);
 extern void func_001E78E8(char *a0, int a1);
-extern void MarkPanel_setMark(char *a0, int a1, int a2, int a3);
-extern void Slot2_selectMark(char *a0, int a1, int a2, int a3);
 extern void Slot2_showLayersForMode(char *a0);
-extern void func_001E3D78(char *a0, int a1, int a2);
 extern void func_001E3E40(char *a0, int a1, int a2, int a3);
 extern void MarkObj_setMarkFlag(char *a0, int a1, int a2);
 extern void CustomIDOwner_setColorMode(char *a0, int a1);
 extern void SetUiIdWorkDispRange(char *a0, int a1);
-extern int D_007474A0;
-extern int D_00747A2C;
 extern long D_00747640;
 
 /* sn-2.95.3-136 matched TU. */
@@ -67,14 +64,14 @@ void func_001E0310(void *a0)
         func_001E78C8(s0, *(int *)(s1 + 0x3DC));
         func_001E78E8(s0, *(int *)(s1 + 0x3E0));
         *(unsigned short *)(s1 + 0x48E) = 0;
-        MarkPanel_setMark(s1, 0, 0, 0);
-        MarkPanel_setMark(s1, 1, 0, 0);
-        MarkPanel_setMark(s1, 2, 0, 0);
-        Slot2_selectMark(s1, 0, 0, 0);
-        Slot2_selectMark(s1, 1, 0, 0);
-        Slot2_selectMark(s1, 2, 0, 0);
-        Slot2_selectMark(s1, 3, 0, 0);
-        Slot2_selectMark(s1, 4, 0, 0);
+        MarkPanel_setMark((Slot1 *)s1, 0, 0, 0);
+        MarkPanel_setMark((Slot1 *)s1, 1, 0, 0);
+        MarkPanel_setMark((Slot1 *)s1, 2, 0, 0);
+        Slot2_selectMark((Slot1 *)s1, 0, 0, 0);
+        Slot2_selectMark((Slot1 *)s1, 1, 0, 0);
+        Slot2_selectMark((Slot1 *)s1, 2, 0, 0);
+        Slot2_selectMark((Slot1 *)s1, 3, 0, 0);
+        Slot2_selectMark((Slot1 *)s1, 4, 0, 0);
         Slot2_showLayersForMode(s1);
         func_001E3D78(s1, 0, 0);
         func_001E3E40(s1, 0, 0, 0);
@@ -100,9 +97,9 @@ void func_001E0310(void *a0)
     }
     /* fallthrough */
     case 1:
-        if (D_00747A2C & 0x200) {
-            char *o = (char *)&D_00747A2C;
-            if (*(long *)(o - 0x3DC) & 0x33000000000L) {
+        if (D_00747A2C.unk00 & 0x200) {
+            GameSys *o = &D_00747A2C;
+            if (GAMESYS_WORK(o)->rep & 0x33000000000L) {
                 cCoreSave_addGold(&D_00569B70, 0x3E8, 0);
             }
         }
@@ -119,8 +116,8 @@ void func_001E0310(void *a0)
             return;
         }
         if (*(unsigned short *)(s1 + 0x48E) == 0) {
-            char *g = (char *)&D_007474A0;
-            if (*(long *)(g + 0x1A0) & 0x200000000L) {
+            GameWork *g = &D_007474A0;
+            if (g->trg & 0x200000000L) {
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x161, -1, -1, 0, 0);
                 *(int *)(s1 + 0x4) = 4;
                 *(int *)(s1 + 0x8) = 0;
@@ -129,8 +126,8 @@ void func_001E0310(void *a0)
             }
         }
         {
-            char *g = (char *)&D_007474A0;
-            long f = *(long *)(g + 0x1A0);
+            GameWork *g = &D_007474A0;
+            long f = g->trg;
 
             if (f & 0x400000000L) {
                 if (*(unsigned short *)(s1 + 0x48E) >= 3) {
@@ -163,8 +160,8 @@ void func_001E0310(void *a0)
             }
         }
         {
-            char *g = (char *)&D_007474A0;
-            if ((*(long *)(g + 0x1A0) & 0x10000000000L) == 0) {
+            GameWork *g = &D_007474A0;
+            if ((g->trg & 0x10000000000L) == 0) {
                 return;
             }
         }

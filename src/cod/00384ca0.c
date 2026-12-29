@@ -3,7 +3,7 @@
  * the window frame. */
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
-extern void func_002E0DE8(int x, int y, int color, const char *fmt, ...);
+#include "godhand/fileBuf.h"
 extern void func_00380DC0(MenuCtl *a0);
 extern int MenuCtl_pollStreamAndRefresh(void *a0, void *a1, void *a2);
 extern void func_00380F10(void *a0, void *a1, void *a2);

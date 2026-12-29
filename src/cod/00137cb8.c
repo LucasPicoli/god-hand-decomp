@@ -10,11 +10,11 @@
 #include "godhand/globals.h"
 #include "godhand/sceVu0.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/gameWork.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 extern void SlotList_selectPrev(void *self);
 extern void func_001F6AF8(void *self);
-extern char D_007474A0[];
 extern float capVu0Acos(float x);
 
 /* Set up the door-like object: 1 life, a hit cylinder through the damage manager, the collision box copied from the
@@ -102,8 +102,6 @@ typedef struct MenuInput {
 } MenuInput;
 
 
-#define PAD_OFFSET_HOLD   0x1A0
-#define PAD_OFFSET_PRESS  0x1B0
 #define PAD_BACK          0x30000000
 #define PAD_FIRST         0x2000000
 #define PAD_LAST          0x1000000
@@ -116,10 +114,10 @@ __attribute__((section(".text.MenuInput_stepPad")))
 void MenuInput_stepPad(void *a0)
 {
     MenuInput *s0 = (MenuInput *)a0;
-    char *pad = D_007474A0;
+    GameWork *pad = &D_007474A0;
     long b;
 
-    if (*(long *)(pad + PAD_OFFSET_HOLD) & PAD_BACK) {
+    if (pad->trg & PAD_BACK) {
         s0->mode = 0;
         s0->step = 0;
         s0->state = 2;
@@ -127,7 +125,7 @@ void MenuInput_stepPad(void *a0)
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_BACK, -1, -1, 0, 0);
         return;
     }
-    b = *(long *)(pad + PAD_OFFSET_PRESS);
+    b = pad->rep;
     if (b & PAD_FIRST) {
         s0->mode = 1;
         s0->entry = 0;

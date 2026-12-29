@@ -2,17 +2,16 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/drawQueue.h"
+#include "godhand/cGameObjFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_002A74E0(void *a0, void *a1, int a2);
 
-extern int irand(void);
-extern unsigned int D_007476B0;
 /* Phase machine on the step byte, 223 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * ForwardAnimParamPairByIndex_27EA50, func_002A8578, moveMotion, cObjBase_addNullSpeed_Rotation,
  * cObjBase_addNullSpeed and 7 more. */
@@ -313,8 +312,8 @@ __attribute__((section(".text.func_002112F0"))) void func_002112F0(cEm00 *self)
                 *((int *)(s2 + 0x16D0)) = (*((int *)(s2 + 0x16D0))) | 0x8000;
                 if (0.0f < (*((float *)(s2 + 0x24C)))) {
                     moveMotion(s2);
-                    cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-                    cObjBase_addNullSpeed(s2, 1.0f);
+                    cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+                    cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
                 }
             }
             sp0 = *((float **)(s2 + 0xF0));
@@ -892,8 +891,8 @@ __attribute__((section(".text.func_002112F0"))) void func_002112F0(cEm00 *self)
     if (((*((float *)(s2 + 0x618))) < 64.0f) || ((*((int *)(s2 + 0x16EC))) != 0)) {
         if ((D_007476B0 & 7) == ((*((unsigned int *)(s2 + 0x17D0))) & 7)) {
             *((int *)(s2 + 0x16D4)) = (*((int *)(s2 + 0x16D4))) & 0xF7FFFFFF;
-            func_002A74E0(s2, *((void **)(((char *)Getplayer()) + 0xF0)), 1);
-            if (func_002A7CA0(s2, s2 + 0x16A0) != 0) {
+            func_002A74E0((cGameObj *)s2, ((cGameObj *)Getplayer())->pos, 1);
+            if (func_002A7CA0((cGameObj *)s2, &((cEm00 *)s2)->unk16A0) != 0) {
                 *((int *)(s2 + 0x16D4)) = (*((int *)(s2 + 0x16D4))) | 0x8000000;
             }
             if (((*((float *)(s2 + 0x510))) < 8.0f) || ((*((int *)(s2 + 0x16EC))) != 0)) {

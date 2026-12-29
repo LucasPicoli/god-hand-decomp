@@ -60,29 +60,6 @@ typedef struct cDoorTbl {
     cDoorRec rec[1];                    /* 0x04 */
 } cDoorTbl;
 
-/* The game state block D_007474A0, as far as the jump code reads it. */
-typedef struct cDoorWorld {
-    char unk000[0x5AC];
-    void *pack;                         /* 0x5AC room data pack holding the jump table */
-    unsigned short room;                /* 0x5B0 current room id */
-    char unk5B2[2];
-    unsigned short nextRoom;            /* 0x5B4 room the jump goes to */
-    char unk5B6[2];
-    unsigned char nextArg;              /* 0x5B8 */
-    unsigned char kindA;                /* 0x5B9 jump point kind, current */
-    unsigned char kindB;                /* 0x5BA */
-    unsigned char kindC;                /* 0x5BB previous kind */
-    char unk5BC[4];
-    float pos[3];                       /* 0x5C0 where the player lands */
-    char unk5CC[4];
-    float angle;                        /* 0x5D0 */
-    char unk5D4[4];
-    unsigned int flags5D8;              /* 0x5D8 */
-    char unk5DC[4];
-    unsigned int flags5E0;              /* 0x5E0 */
-    unsigned int flags5E4;              /* 0x5E4 */
-} cDoorWorld;
-
 typedef char cDoorPoint_size_check[(sizeof(cDoorPoint) == 0x18) ? 1 : -1];
 
 extern void cRoomJump_setTblAddr(cRoomJump *self, int tbl);

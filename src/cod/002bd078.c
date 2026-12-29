@@ -2,8 +2,8 @@
 
 extern void func_0032A6D0(void *x, int mode, short v);
 #include "godhand/objField.h"
+#include "godhand/sceVu0.h"
 #include "godhand/cCollisionSolid.h"
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -83,7 +83,7 @@ static __inline__ void CopyVec3(float *d, float *s)
 __attribute__((section(".text.func_002BD078")))
 int func_002BD078(void *obj, float f12, float f13, void *mtx, cVec *src)
 {
-    unsigned char f[0x40];
+    cVec f[4];
     float v[8][4];
     float *pB;
     float *pT;
@@ -95,22 +95,22 @@ int func_002BD078(void *obj, float f12, float f13, void *mtx, cVec *src)
     VU0_SQC2_VF0(f, 0x0);
     VU0_SQC2_VF0(f, 0x10);
     ForwardVec3At30_147C60(f, obj);
-    *(float *)(f + 0x14) = f13;
-    pB = (float *)(f + 0x10);
-    pT = (float *)(f + 0x30);
+    f[1].y = f13;
+    pB = &f[1].x;
+    pT = &f[3].x;
     VU0_LQC2(4, pB, 0x0);
     VU0_SQC2(4, f, 0x30);
     sceVu0ApplyMatrix(pT, obj, pT);
     VU0_LQC2(4, pT, 0x0);
     VU0_SQC2(4, f, 0x20);
     {
-        float x = *(float *)(f + 0x20);
-        float y = *(float *)(f + 0x24);
-        float zz = *(float *)(f + 0x28);
+        float x = f[2].x;
+        float y = f[2].y;
+        float zz = f[2].z;
 
-        *(float *)(f + 0x10) = x;
-        *(float *)(f + 0x14) = y;
-        *(float *)(f + 0x18) = zz;
+        f[1].x = x;
+        f[1].y = y;
+        f[1].z = zz;
     }
     z = (char *)v;
     n = 7;
@@ -119,14 +119,14 @@ int func_002BD078(void *obj, float f12, float f13, void *mtx, cVec *src)
         z += 0x10;
     } while (--n != -1);
     for (i = 0; i < 8; i++) {
-        pL = (float *)(f + 0x30);
+        pL = &f[3].x;
         VU0_LQC2(4, &src[i], 0x0);
         VU0_SQC2(4, f, 0x30);
         sceVu0ApplyMatrix(pL, mtx, pL);
         VU0_LQC2(4, pL, 0x0);
         VU0_SQC2(4, f, 0x20);
-        CopyVec3(v[i], (float *)(f + 0x20));
+        CopyVec3(v[i], &f[2].x);
     }
-    /* (cVec *): the points at f and f + 0x10 and the eight in v are 16-byte rows */
-    return func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
+    /* (cVec *): the points at f and &f[1] and the eight in v are 16-byte rows */
+    return func_002BC950(f, &f[1], f12, f13, (cVec *)v);
 }

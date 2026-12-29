@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSceAtManager.h"
 #include "godhand/cScenario.h"
+#include "godhand/gameWork.h"
 
-extern int D_007474A0;
-extern int D_00747A2C;
 extern char *Getplayer(void);
 extern void cTaskManager_runTasksWithWait(cTaskManager *task);
 

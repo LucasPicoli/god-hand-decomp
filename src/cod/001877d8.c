@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmBaseFn.h"
 
 extern char D_00423148[];
 extern int ResetField214FreeField180_1C2820();
 extern char D_00423230[];
-extern int cOmBase_checkDamage();
 extern char D_00423400[];
 extern char D_004234E8[];
 extern char D_00423608[];
@@ -47,7 +47,7 @@ int func_00187A50(void *a0) {
 __attribute__((section(".text.func_00188118")))
 void func_00188118(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x604));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x604));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);
@@ -141,7 +141,7 @@ void func_001896E0(void *a0) {
     int *s1 = (int *)((char *)a0 + 0x600);
     int s3 = 0;
     do {
-        int r = cOmBase_checkDamage(a0, *s1);
+        int r = cOmBase_checkDamage(a0, (struct cDamageTake *)*s1);
         if (r == 1) {
             int *obj = (int *)*s1;
             int v1 = (int)*(unsigned short *)s2 - *(int *)((char *)obj + 0x4C);
@@ -190,7 +190,7 @@ void func_0018A620(void *a0, void *a1) {
 __attribute__((section(".text.func_0018A988")))
 void func_0018A988(cGameObj *a0) {
     int v1;
-    v1 = cOmBase_checkDamage(a0, *(int *)((char*)a0 + 0x600));
+    v1 = cOmBase_checkDamage((cOmBase *)a0, *(struct cDamageTake **)((char*)a0 + 0x600));
     if (v1 == 1) {
         if (a0->hp <= 0) {
             int v3 = *(int *)((char*)a0 + 0x5B0);

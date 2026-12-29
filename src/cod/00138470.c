@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/gsPacket.h"
 
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
-
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 
 

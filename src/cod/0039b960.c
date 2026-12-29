@@ -2,13 +2,7 @@
 /* SCE libmpeg: _doCSC2, IPU colour conversion of a whole picture. */
 #include "godhand/eeKernel.h"
 #include "godhand/sceMpeg.h"
-
-#define IPU_CMD     (*(volatile unsigned int *)0x10002000)  /* cast: a register */
-#define IPU_CTRL    (*(volatile int *)0x10002010)  /* cast: a register */
-#define D3_CHCR     (*(volatile unsigned int *)0x1000B000)  /* cast: a register */
-#define D3_MADR     (*(volatile unsigned int *)0x1000B010)  /* cast: a register */
-#define D3_QWC      (*(volatile unsigned int *)0x1000B020)  /* cast: a register */
-#define D_STAT      (*(volatile unsigned int *)0x1000E010)  /* cast: a register */
+#include "godhand/eeRegs.h"
 
 #define IPU_CMD_CSC     0x70000000
 #define DMA_CH_IPU_FROM 3
@@ -32,7 +26,7 @@ void _doCSC2(MpegDec *dec, unsigned int buf, int mbCount)
     w.madr = (buf + 0xFFC00) & 0x0FFFFFFF;
     w.err = 0;
     w.n = 0;
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     /* cast: _ch3dmaCSC takes its argument as the MpegCscWork it is */
     hid = AddDmacHandler2(DMA_CH_IPU_FROM, (int (*)(int, void *))_ch3dmaCSC, 0, &w);
@@ -51,7 +45,7 @@ void _doCSC2(MpegDec *dec, unsigned int buf, int mbCount)
         ;
     if (w.err)
         _sceMpegError(dec, D_0045E5F8);
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     func_003B07A8(DMA_CH_IPU_FROM);
     RemoveDmacHandler(DMA_CH_IPU_FROM, hid);

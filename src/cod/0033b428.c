@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 
-typedef signed char Sint8;
-typedef short Sint16;
-typedef int Sint32;
+#include "godhand/criSjIf.h"
 
 typedef struct _sj_obj {
     struct _sj_vtbl *vtbl;

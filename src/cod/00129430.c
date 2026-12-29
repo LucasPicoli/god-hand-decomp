@@ -9,11 +9,11 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cOmGiveTake.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cModelSetup.h"
 
-extern int cOmBase_checkDamage(void *self, int damage);
 extern void cHeatSys_AddHeatGage(void *heat, int a1, float amount);
 extern int D_005CB000;
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
 
 #define MOVE_STEP_PHASE_START  0
 #define MOVE_STEP_PHASE_RUN    1
@@ -24,7 +24,6 @@ extern int cModel_setMeshDisplay(void *model, char *name, int on);
 /* A map object that follows a move record (cOmb2 plus two flag bytes at 0x774 and 0x775 and a height at 0x770). */
 typedef struct MoveObj {
     cOmb2 base;
-    char unk630[0x770 - 0x630];
     float height;               /* 0x770 */
     unsigned char armed;        /* 0x774 a move was requested */
     unsigned char running;      /* 0x775 the move is running */
@@ -44,7 +43,7 @@ void cOmb2_stepMove(MoveObj *self)
             goto reset;
         }
         if (self->pos == 0) {
-            cOmSub_initMove3_y((cOmSub *)self->base.move, (struct cObj *)self, -1, &D_00747B00,
+            cOmSub_initMove3_y(&self->base.move, (struct cObj *)self, -1, &D_00747B00,
                                MOVE_RISE_RATE,
                                -self->height, MOVE_DROP_SPEED);
         } else {
@@ -54,9 +53,8 @@ void cOmb2_stepMove(MoveObj *self)
             vec[1] = self->height;
             vec[2] = 0.0f;
             vec[3] = 1.0f;
-            /* casts: cOmb2 has the move record as bytes, cOmBase starts with cObj's fields, and
-             * the four floats are a cVec */
-            cOmSub_initMove1_pos((cOmSub *)self->base.move, (struct cObj *)self, -1, MOVE_FRAMES,
+            /* casts: cOmBase starts with cObj's fields, and the four floats are a cVec */
+            cOmSub_initMove1_pos(&self->base.move, (struct cObj *)self, -1, MOVE_FRAMES,
                                  (cVec *)vec, MOVE_DROP_SPEED, MOVE_DROP_SPEED);
         }
         self->base.base.step = 0;
@@ -64,8 +62,7 @@ void cOmb2_stepMove(MoveObj *self)
         self->base.base.phase = MOVE_STEP_PHASE_RUN;
         self->base.base.stepArg = 0;
     case MOVE_STEP_PHASE_RUN:
-        /* cast: cOmb2 has the move record as bytes */
-        if (cOmSub_move((cOmSub *)self->base.move) != 0)
+        if (cOmSub_move(&self->base.move) != 0)
             return;
         self->base.base.stepArg = 0;
         self->armed = 0;
@@ -159,7 +156,7 @@ void cOmBase_tickPhaseWithHit(cOmBase *self)
     else
         arg = f0;
     fp((int)((char *)s0 + arg));
-    v1 = cOmBase_checkDamage(self, *(int *)((char *)s0 + OBJ_DAMAGE_OFFSET));
+    v1 = cOmBase_checkDamage(self, *(struct cDamageTake **)((char *)s0 + OBJ_DAMAGE_OFFSET));
     if (v1 == 1) {
         if (self->hp <= 0) {
             int flags = self->flags0;
@@ -236,27 +233,27 @@ void cModel_setBossMeshesB(char *model, int unused, int level, float rate)
     switch (*(unsigned short *)(model + 0x2FE)) {
     case ACTOR_BOSS_A:
         a1 = D_0044ABB0;
-        cModel_setMeshDisplay(model, a1, 1);
+        cModel_setMeshDisplay((cModel *)model, a1, 1);
         b1 = D_0044ABB8;
-        cModel_setMeshDisplay(model, b1, 0);
+        cModel_setMeshDisplay((cModel *)model, b1, 0);
         if ((unsigned int)(level - LEVEL_FIRST) >= LEVEL_SWAP_NUM)
             return;
         if (level == LEVEL_LAST && RATE_STAY <= rate)
             return;
-        cModel_setMeshDisplay(model, a1, 0);
-        cModel_setMeshDisplay(model, b1, 1);
+        cModel_setMeshDisplay((cModel *)model, a1, 0);
+        cModel_setMeshDisplay((cModel *)model, b1, 1);
         break;
     case ACTOR_BOSS_C:
         a2 = D_0044ABB0;
-        cModel_setMeshDisplay(model, a2, 1);
+        cModel_setMeshDisplay((cModel *)model, a2, 1);
         b2 = D_0044ABB8;
-        cModel_setMeshDisplay(model, b2, 0);
+        cModel_setMeshDisplay((cModel *)model, b2, 0);
         if ((unsigned int)(level - LEVEL_FIRST) >= LEVEL_SWAP_NUM)
             return;
         if (level == LEVEL_LAST && RATE_STAY <= rate)
             return;
-        cModel_setMeshDisplay(model, a2, 0);
-        cModel_setMeshDisplay(model, b2, 1);
+        cModel_setMeshDisplay((cModel *)model, a2, 0);
+        cModel_setMeshDisplay((cModel *)model, b2, 1);
         break;
     }
 }

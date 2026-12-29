@@ -7,11 +7,9 @@
 #include "godhand/player.h"
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
-extern float Tramp_001F7DF8_00101E28(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
 /* Byte offset of a field, for the VU0 macros that take an immediate. */

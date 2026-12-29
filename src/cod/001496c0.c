@@ -10,18 +10,17 @@
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/stageSet.h"
+#include "godhand/padWork.h"
 
 extern char D_0041EA90[];
-extern void cModel_removeMesh(cModel *self);
-extern void func_00149E60(cModel *self);
-extern void cBoundingBox__dtor(cBox *box, int flags);
 extern void func_00150048(cModel *self, int flags);
 extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
 extern void SetFlagBit_1BD698(cOmSized *self);
 extern void *cCamera_getScreenPos(cVec *out, void *camera, cVec *world);
 extern void CustomIDWork_SetLocalPosXY(void *work, int x, int y);
 extern cScenario *D_003C2F84;
-extern void KeyStop(void);
 extern int cScenario_taskExec(cScenario *sc, void *fn, void *arg, int attr);
 extern void func_001BF8C8(void);
 extern unsigned int D_00747A84;

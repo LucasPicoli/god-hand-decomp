@@ -5,30 +5,15 @@
 #include "godhand/sceFs.h"
 #include "godhand/eeKernel.h"
 
-typedef struct { char b[0x400]; } IoctlData;
-typedef struct {
-    int sema;               /* 0x000 */
-    void *dst;              /* 0x004 */
-    int size;               /* 0x008 */
-    int fd;                 /* 0x00C */
-    int req;                /* 0x010 */
-    IoctlData data;         /* 0x014 */
-    int unk414;             /* 0x414 */
-    int unk418;             /* 0x418 */
-    int dataSize;           /* 0x41C */
-} IoctlPkt;
-
 extern void sceFsInit(void);
 extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
 extern void func_003B2850(void *p, int size);
 
 extern void SignalSema_3B3EF8(void);
-extern int CreateSema(struct SemaParam *p);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
 extern int SignalSema(int id);
 
-extern IoctlPkt D_0077FFC0;
 extern void *D_0077FF88;
 extern volatile int D_003FAE58[32];    /* the async slot table: a semaphore id, or -1 when free */
 extern int D_003FAED8;
@@ -49,7 +34,7 @@ int sceIoctl(int fd, int req, void *arg)
     int i;
     int busy; /* 1: retail holds it in a saved register from the entry and compares req with it */
 
-    IoctlPkt *q = &D_0077FFC0;
+    sceFsIoctlPkt *q = &D_0077FFC0.ioctl;
 
     p = get_iob(fd);
     busy = 1;
@@ -94,7 +79,7 @@ int sceIoctl(int fd, int req, void *arg)
             q->dataSize = 0;
         } else {
             q->dataSize = 0x400;
-            q->data = *(IoctlData *)arg;
+            q->data = *(sceFsIoctlData *)arg;
         }
         sp.maxCount = 1;
         sp.initCount = 0;

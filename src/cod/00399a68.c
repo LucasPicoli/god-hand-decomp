@@ -2,6 +2,8 @@
 #include "godhand/globals.h"
 #include "godhand/eetypes.h"
 #include "godhand/libcdvd.h"
+#include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd017.o :: sceCdStatus */
 
@@ -10,10 +12,7 @@ extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
-                         void *rbuf, int rsize, void *efunc, void *epara); /* sceSifCallRpc */
 extern int SignalSema(int sema);
-extern void func_003B1F28(const char *fmt);   /* scePrintf */
 
 __attribute__((section(".text.func_00399A68")))
 int func_00399A68(void)
@@ -24,7 +23,7 @@ int func_00399A68(void)
     if (!_sceCd_scmd_prechk(2))
         return -1;
     rd = D_003F9840;
-    if (sceSifCallRpc(&D_003FA1C0, 12, 0, 0, 0, rd, 4, 0, 0) < 0) {
+    if (sceSifCallRpc((sceSifClientData *)&D_003FA1C0, 12, 0, 0, 0, rd, 4, 0, 0) < 0) {
         SignalSema(D_003F866C);
         return -1;
     }

@@ -1,7 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float Tramp_001F7DF8_00101E28(void *a0);
-
 /* sn-2.95.3-136 matched TU. */
 
 
@@ -9,6 +7,7 @@ extern float Tramp_001F7DF8_00101E28(void *a0);
 
 #include "godhand/lineGeom.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 __attribute__((section(".text.func_00156AC0")))
 float func_00156AC0(cVec *a0, cVec *a1, cVec *a2) {

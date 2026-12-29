@@ -5,18 +5,17 @@
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/cOmBaseFn.h"
 
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0010A438(void *a0);
 extern float capVu0Atan2(float y, float x);
 extern float Turn_dest_dir(float f12, float f13, float f14);
 extern float Adjust_theta(float f12);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
-extern int cOmBase_checkDamage(void *a0, int a1);
 extern void StunObj_startStun(void *a0);
 extern void func_001B48E0(void *a0);
 extern void func_001B54E8(void *a0);
@@ -101,8 +100,8 @@ void func_0010EBF8(void *a0)
                 s1->base.nullSpeed.z = 0.0f;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     }
@@ -241,8 +240,8 @@ void func_00241C18(void *a0)
             p = s0->pos;
             VU0_VADD_XYZ_IP(p, 0, buf);
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     }
@@ -252,7 +251,6 @@ struct Entry_001B4068 { short f0; short f2; short f4; short f6; };
 struct Table_001B4068 { struct Entry_001B4068 e[1]; };
 extern struct Table_001B4068 D_003BDD38;
 
-#include "godhand/vu0.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
 
@@ -273,7 +271,7 @@ void func_001B4068(void *a0)
 
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0)
         return;
-    if (cOmBase_checkDamage(s0, *(int *)((char *)s0 + 0x650)) != 0) {
+    if (cOmBase_checkDamage(s0, *(struct cDamageTake **)((char *)s0 + 0x650)) != 0) {
         if (s0->hp <= 0) {
             cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x89, a0, 0, 0, 0, 0);
             s0->mode = 3;

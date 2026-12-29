@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criAix.h"
 #include "godhand/globals.h"
+#include "godhand/sftim.h"
 
-extern void Thunk_func_0033B658(void *sp);
-extern void Thunk_func_0033B670(void *sp);
 extern int isEffectiveVer();
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *);
 

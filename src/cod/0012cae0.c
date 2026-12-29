@@ -7,9 +7,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
-
-extern void *SearchData(void *name, void *table, int which);
-extern int D_00747A2C;
+#include "godhand/cIDManager.h"
+#include "godhand/gameWork.h"
 
 
 typedef struct Owner2B2E80 {
@@ -65,10 +64,7 @@ void cSndSeTrack_switchSoundData(SeTrack2B2E80 *self)
     self->count++;
 }
 
-#define EM_OFFSET_HITCD   0x15D0        /* float countdown of the area hit, not named in cEm00 yet */
-#define EM_OFFSET_HITOUT  0x15E0        /* hit record the area test fills */
-#define EM_HITCD(self)    (*(float *)((char *)(self) + EM_OFFSET_HITCD))
-#define GAME_FLAG_BIT3    3             /* bit of D_00747A2C that blocks the hit */
+#define GAME_FLAG_BIT3    3             /* bit of D_00747A2C.unk00 that blocks the hit */
 #define HIT_COOLDOWN      90.0f
 #define HIT_EFFECT_ID     0x4B
 #define MODE_HIT          1
@@ -89,18 +85,18 @@ int cEm00_areaHitCheck(cEm00 *self)
     unsigned long gameFlags;
     unsigned long bit3;
 
-    if (0.0f < EM_HITCD(self))
+    if (0.0f < self->hitWait)
         return 0;
     if (0.0f < self->hitFlash)
         return 0;
-    gameFlags = D_00747A2C;
+    gameFlags = D_00747A2C.unk00;
     bit3 = gameFlags >> GAME_FLAG_BIT3;
     if ((unsigned char)(bit3 & 1))
         return 0;
-    hit = FindNodeByHit_2C2490(&D_005FEA60, self->pos, (cVec *)((char *)self + EM_OFFSET_HITOUT));
+    hit = FindNodeByHit_2C2490(&D_005FEA60, self->pos, &self->hitPos);
     if (hit == 1) {
-        EM_HITCD(self) = HIT_COOLDOWN;
-        if (((unsigned char *)&D_00747A2C)[0x25] == 5)
+        self->hitWait = HIT_COOLDOWN;
+        if (ROOM_AREA(D_00747A2C.room) == 5)
             SetEffect(0, HIT_EFFECT_ID, (cObj *)self, 0, -1, EFFECT_FOLLOW_OWNER);
         if (self->hp >= VITAL_LOW) {
             self->hp = self->hp - HIT_DAMAGE;

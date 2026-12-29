@@ -22,6 +22,7 @@ extern char D_00455EF0[];
 extern char D_00455EF8[];
 
 extern void SVM_CallErr1(const char *msg);
+extern void Forward33B790_340AE8(const char *msg);     /* the same */
 
 /* A callback and the argument it is called with. */
 typedef struct CriCbPair {
@@ -35,14 +36,31 @@ extern CriCbPair D_00758860[8]; /* set by SVM_SetCbBdr, run by SVM_GotoSvrBorder
 extern CriCbPair D_007588A0;    /* lock, called by svm_lock */
 extern CriCbPair D_007588A8;    /* unlock, called by svm_unlock */
 
-/* svm_lock and svm_unlock with 2 (the first pair) and with 4. */
+/* Enter and leave the CRI lock for owner (1, 2 or 4). */
+extern void svm_lock(int owner);
+extern void svm_unlock(int owner);
+/* svm_lock and svm_unlock with 1, 2 and 4, a pair each. */
+extern void Forward33B568_33B658(void);
+extern void Forward33B5C8_33B670(void);
 extern void Forward33B568_33B688(void);
-extern int Forward33B5C8_33B6B8(void);
+extern void Forward33B5C8_33B6B8(void);
 extern void Forward33B568_33B6A0(void);
-extern int Forward33B5C8_33B6D0(void);
+extern void Forward33B5C8_33B6D0(void);
+/* The first pair again, one copy per library: LSC, whose callers pass the address of a local that
+ * is not read (0x33540C), the memory files (mfCi) and the Pro Logic II encoder. */
+extern void Forward33B658_335CE8(int *crs);
+extern void Forward33B670_335D00(int *crs);
+extern void Forward33B658_3362E8(void);
+extern void Forward33B670_336300(void);
+extern void Forward33B658_3403C8(void);
+extern void Forward33B670_3403E0(void);
 
 /* Clear slot `no` of group `grp` of D_00758620. */
 extern void func_0033B978(unsigned int grp, unsigned int no);
+/* Put a callback in slot `no` of group `grp`, reporting an error when the slot is taken; a null
+ * name takes the default label. func_0033BA10 does it inside the lock pair. */
+extern void svm_SetCbSvrId(unsigned int grp, unsigned int no, void *func, void *obj, void *name);
+extern void func_0033BA10(unsigned int grp, unsigned int no, void *func, void *obj, void *name);
 
 /* The error callback and the argument it is called with. */
 typedef struct CriErrCb {

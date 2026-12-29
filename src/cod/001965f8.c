@@ -6,10 +6,7 @@
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void func_001B76D8(void *a0);
-extern int GetField_54_173900(void *a0);
 extern float cEmManage_GetSpeedRate(void *a0);
-extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
-extern int MtxCopy();
 #include "godhand/objField.h"
 #include "godhand/cObj.h"
 #include "godhand/angle.h"
@@ -108,7 +105,7 @@ void func_001965F8(void *a0)
             MtxMulScaleVec(m3, m3, e40);
             m3 = 0;
             m4 = frame + 0x40;
-            MtxCopy(*(int *)(e10 + 0x40), m4);
+            MtxCopy(*(void **)(e10 + 0x40), m4);
             m4 = 0;
             *(float *)(e10 + 0x14) = *(float *)(e10 + 0x14) + *(float *)(e10 + 0x48) * rate;
             if (*(float *)(e10 + 0x14) < lim) {

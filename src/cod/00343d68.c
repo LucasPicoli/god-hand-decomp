@@ -1,28 +1,27 @@
 /* cygnus-2.96: MWSFCRE_ResetSfdHn, starts playback of the attached movie handle
  * with func_00345848 as its callback; reports and returns -1 on failure. */
 #include "godhand/globals.h"
-extern int SFD_Stop(char *mv);
-extern int SFD_SetErrFn(char *mv, int cb, int arg);
-extern void func_00345848(int a0, int a1);
-extern int MWSFLIB_SetErrCode(int code);
-extern void MWSFSVM_Error(char *msg);
-extern int mwsfcre_AttachPicUsrBuf(int ply);
+#include "godhand/mwsfd.h"
+extern int SFD_Stop(SftimHn *hn);
+extern int SFD_SetErrFn(SftimHn *hn, void (*fn)(void *obj, int code), void *obj);
+extern void func_00345848(void *mw, int code);
+extern int mwsfcre_AttachPicUsrBuf(MwsfdHn *mw);
 
 __attribute__((section(".text.MWSFCRE_ResetSfdHn")))
-int MWSFCRE_ResetSfdHn(char *ply)
+int MWSFCRE_ResetSfdHn(MwsfdHn *mw)
 {
-    char *mv = *(char **)(ply + 0x3C);
-    *(char **)(ply + 0x3C) = 0;
-    if (SFD_Stop(mv) != 0) {
+    SftimHn *sfd = mw->sfd;
+    mw->sfd = 0;
+    if (SFD_Stop(sfd) != 0) {
         MWSFSVM_Error(D_004573D8);
         return -1;
     }
-    *(char **)(ply + 0x3C) = mv;
-    if (SFD_SetErrFn(mv, (int)func_00345848, (int)ply) != 0) {
+    mw->sfd = sfd;
+    if (SFD_SetErrFn(sfd, func_00345848, mw) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error(D_00457410);
         return -1;
     }
-    mwsfcre_AttachPicUsrBuf((int)ply);
+    mwsfcre_AttachPicUsrBuf(mw);
     return 0;
 }

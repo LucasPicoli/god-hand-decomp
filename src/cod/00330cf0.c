@@ -2,14 +2,13 @@
 #include "godhand/criFs.h"
 #include "godhand/iopReq.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/criCbTbl.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
 extern int D_003E0748[];
 extern int DTX_CallUrpc(int a0, int a1, int a2, void *a3, int t0);
 extern int (*D_007588B8)(void);
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
 extern char D_00453430;
 extern char D_00453450;
 extern char D_00454130;

@@ -1,26 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cDataManager.h"
+#include "godhand/cEmManage.h"
 #include "godhand/cEvent.h"
 
 extern void *Getplayer(void);
 extern void pl00_reset(void *p);
-extern void cEmManage_ReleaseEmAll(void *a0);
-extern void cDataManager_clear(void *a0);
-extern void cDataHolder_systemInit(void *a0);
 extern int D_00586B30[];
-extern char D_005864F0[];
-extern int D_005864E0[];
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
 
 /* CLEAR stage: reset the player, release the enemies, then clear the data
  * manager and its holders. Returns 1 once the stage hands over to CREATE. */
@@ -30,7 +15,7 @@ int func_00296818(cEvent *self) {
     if ((D_00586B30[1] & 1) == 0) {
         switch ((char)self->phase) {
         case 0:
-            cEmManage_ReleaseEmAll(D_005864F0);
+            cEmManage_ReleaseEmAll(&D_005864F0);
             self->phase = self->phase + 1;
             goto ret0;
         case 6:
@@ -48,14 +33,14 @@ int func_00296818(cEvent *self) {
             goto ret0;
         case 8:
             {
-                int p;
+                cDataSlot *p;
                 int i;
-                cDataManager_clear(D_005864E0);
-                p = D_005864E0[2];
-                i = D_005864E0[1];
+                cDataManager_clear(&D_005864E0);
+                p = D_005864E0.slot;
+                i = D_005864E0.slotNum;
                 if (p != 0) {
                     while (--i != -1) {
-                        cDataHolder_systemInit((void *)(p + i * 0x5C));
+                        cDataHolder_systemInit(&p[i]);
                     }
                 }
             }

@@ -2,6 +2,10 @@
 
 /* sn-2.95.3-136, fp_hazard_rules mtc1,fdiv. */
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/capVu0.h"
+#include "godhand/rand.h"
+#include "godhand/sceVu0.h"
 
 extern char D_00462FC0[];
 extern char D_00585040[];
@@ -11,20 +15,12 @@ extern char D_005864F0[];
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_002A8578(void *a0, int a1, int a2, float f12, int a3, int t0, int t1);
-extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void *Getplayer(void);
-extern void cGameObj_SetTgtTurn(void *a0, int a1, float f12);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
-extern unsigned int irand(void);
-extern float Tramp_001F7DF8_00101E28(void *a0);
 extern int cSnd_SeCall_2CBA48(void *a0, int a1, int a2, void *a3, int t0, int t1, int t2, int t3);
-extern float capVu0LengthSq(void *a0);
 
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
-extern float capVu0Sin(float f12);
 extern float Adjust_theta(float f12);
 
 /* cEm00 step machine on the step byte (0x2F6): picks the nearest point
@@ -57,7 +53,7 @@ void cEm00_stepPickAction(void *arg0)
         *(short *)(s1 + 0x56E) = 0;
         p = D_00585040;
         do {
-            float d = capVu0MagnitudeSqXZ(p, *(void **)(s1 + 0xF0));
+            float d = capVu0MagnitudeSqXZ((const float *)p, *(void **)(s1 + 0xF0));
             if (best < d) goto skip;
             *(short *)(s1 + 0x56E) = i;
             best = d;
@@ -74,11 +70,11 @@ void cEm00_stepPickAction(void *arg0)
         char *v0 = (char *)Getplayer();
         float f0;
 
-        cGameObj_SetTgtTurn(s1, *(int *)(v0 + 0xF0),
+        cGameObj_SetTgtTurn((struct cGameObj *)s1, *(cVec **)(v0 + 0xF0),
                                          *(float *)(s1 + 0x5A8) * 0.09817477f);
         moveMotion(s1);
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         f0 = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
         *(float *)(s1 + 0x600) = f0;
         if (f0 <= 0.0f) {
@@ -247,10 +243,10 @@ void cEm00_stepPickAction(void *arg0)
         VU0_VADD_XYZ(4, 4, 5);
         VU0_SQC2(4, p, 0x0);
         b = s1 + 0x580;
-        cGameObj_SetTgtTurn(s1, (int)b,
+        cGameObj_SetTgtTurn((struct cGameObj *)s1, (const cVec *)b,
                                          *(float *)(s1 + 0x5A8) * 0.19634955f);
         moveMotion(s1);
-        if (capVu0MagnitudeSqXZ(b, *(void **)(s1 + 0xF0)) < 9.0f) {
+        if (capVu0MagnitudeSqXZ((const float *)b, *(void **)(s1 + 0xF0)) < 9.0f) {
             *(unsigned char *)(s1 + 0x2F6) = 4;
         } else {
             f0 = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
@@ -280,7 +276,7 @@ void cEm00_stepPickAction(void *arg0)
         float f0;
         float one;
 
-        cGameObj_SetTgtTurn(s1, *(int *)(v0 + 0xF0),
+        cGameObj_SetTgtTurn((struct cGameObj *)s1, *(cVec **)(v0 + 0xF0),
                                          *(float *)(s1 + 0x5A8) * 0.09817477f);
         sc = *(float *)(s1 + 0x5A8);
         q = buf + 0x20;

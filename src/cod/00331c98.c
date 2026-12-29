@@ -1,7 +1,6 @@
 /* cygnus-2.96 */
 #include "godhand/globals.h"
-
-extern void func_003B1F28(void *);
+#include "godhand/eeKernelFn.h"
 
 __attribute__((section(".text.SRD_SetFilesystem64")))
 void SRD_SetFilesystem64(int value)

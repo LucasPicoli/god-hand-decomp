@@ -1,32 +1,25 @@
-/* cygnus-2.96: adxt_SetOutBalance, clamp the pan to -15..15 into +0x46 and forward it to the voice
- * at +0xC
+/* cygnus-2.96: adxt_SetOutBalance, clamp the balance to -15..15 and pass it to the output
  * (-0x80 while D_003C7410 mutes). */
 #include "godhand/globals.h"
-typedef struct {
-    char pad00[0x0C];
-    int voice;
-    char pad10[0x46 - 0x10];
-    short pan;
-} PanCtl;
+#include "godhand/adxPly.h"
 
-extern void func_0033F130(int msg);
-extern void Obj3260_Tramp_00338818_D410(int voice, int pan);
+extern void Obj3260_Tramp_00338818_D410(struct RnaObj *rna, int pan);
 
 __attribute__((section(".text.adxt_SetOutBalance")))
-void adxt_SetOutBalance(PanCtl *s, int pan)
+void adxt_SetOutBalance(AdxPly *adxt, int pan)
 {
-    if (s == 0) {
-        func_0033F130((int)D_00452258);
+    if (adxt == 0) {
+        func_0033F130(D_00452258);
         return;
     }
     if (pan < -15)
-        s->pan = -15;
+        adxt->outBalance = -15;
     else if (pan > 15)
-        s->pan = 15;
+        adxt->outBalance = 15;
     else
-        s->pan = pan;
+        adxt->outBalance = pan;
     if (D_003C7410 == 0)
-        Obj3260_Tramp_00338818_D410(s->voice, s->pan);
+        Obj3260_Tramp_00338818_D410(adxt->rna, adxt->outBalance);
     else
-        Obj3260_Tramp_00338818_D410(s->voice, -0x80);
+        Obj3260_Tramp_00338818_D410(adxt->rna, -0x80);
 }

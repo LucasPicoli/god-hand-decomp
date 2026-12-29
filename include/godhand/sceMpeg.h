@@ -340,6 +340,10 @@ extern char D_0045E640[];
 extern char D_0045E660[];
 extern char D_0045E680[];
 
+/* Decode the next picture into the image at addr, of up to numMb macroblocks: colour-converted to
+ * RGB32, or left as the decoder's own macroblocks (RAW8). */
+int sceMpegGetPicture(sceMpeg *mp, unsigned int addr, int numMb);
+int sceMpegGetPictureRAW8(sceMpeg *mp, unsigned int addr, int numMb);
 /* Ask the decoder behind o (an sceMpeg) to abort the picture. */
 void sceMpegGetPictureAbort(void *o);
 

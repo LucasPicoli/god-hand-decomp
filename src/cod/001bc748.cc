@@ -14,8 +14,6 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 
-extern void MtxCopy(void *dst, void *src);
-extern void MtxMulScaleVec(int a0, int a1, int a2);
 
 /* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
  * Adjust_theta_vec is 2 words off. */
@@ -24,7 +22,6 @@ extern void MtxMulScaleVec(int a0, int a1, int a2);
 extern char D_005CAE50[];
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_0012EC58(void *pool, void *handle);
-extern unsigned char GetField_54_173900(unsigned char *a0);
 
 /* long f2 from an unsigned read: int f2 = self->flags2 is 2 words off. */
 static __inline__ long omBase_flag2Bit(cOmBase *self, int bit)
@@ -50,7 +47,7 @@ static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
 
 static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
 {
-    if (GetField_54_173900((unsigned char *)rec) == 1) {
+    if (GetField_54_173900(rec) == 1) {
         float rate = cEmManage_GetSpeedRate(&D_005864F0);
         cVec step __attribute__((aligned(16)));
 
@@ -69,7 +66,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
 
             MtxInitRotVec(mtx, &rec->rot, 0);
             CopyVec3ToField30_147C40(mtx, &rec->pos);
-            MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
+            MtxMulScaleVec(mtx, mtx, &rec->scale);
             MtxCopy(rec->mtx, mtx);
         }
         rec->vel.y += rec->gravity * rate;

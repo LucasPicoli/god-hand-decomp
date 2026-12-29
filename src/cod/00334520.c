@@ -17,29 +17,14 @@ typedef union HostFileStat {
     int words[2];                       /* f as the two ints htci_get_finf stores */
 } HostFileStat;
 
-typedef struct HostFileHn {
-    char used;                          /* 0x00 */
-    char sized;                         /* 0x01 the size came with the lookup */
-    char unk02;                         /* 0x02 */
-    char pad03[5];
-    long size;                          /* 0x08 */
-    int sectors;                        /* 0x10 */
-    int unk14;
-    int fd;                             /* 0x18 */
-    int unk1C;
-    int unk20;
-    int unk24;
-} HostFileHn;
-
 extern void func_00334008(void *dev, char *msg);
-extern HostFileHn *htci_alloc(void);
+extern HtCiHn *htci_alloc(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
-extern void Forward3A52F0_334500(HostFileHn *f);
 
 __attribute__((section(".text.htCiOpen")))
-HostFileHn *htCiOpen(void *dev, void *arg, int mode)
+HtCiHn *htCiOpen(void *dev, void *arg, int mode)
 {
-    HostFileHn *f;
+    HtCiHn *f;
     HostFileStat info;
 
     info.all = 0;
@@ -60,8 +45,8 @@ HostFileHn *htCiOpen(void *dev, void *arg, int mode)
     if (info.f.size == 0) {
         htci_conv_fname(dev, D_003DA250);
         ADXPS2_PrintfWarn(D_004548F8, dev);
-        f->size = htCiGetFileSize64(dev);
-        if (f->size == 0)
+        f->fsize = htCiGetFileSize64(dev);
+        if (f->fsize == 0)
             return 0;
         SRD_SetHistory(0x4900);
         f->fd = SRD_SceOpen(D_003DA250, D_003DA390);
@@ -75,14 +60,14 @@ HostFileHn *htCiOpen(void *dev, void *arg, int mode)
     } else {
         f->sized = 1;
         f->fd = info.f.fd;
-        f->size = info.f.size;
+        f->fsize = info.f.size;
     }
-    f->unk1C = 0;
-    f->unk20 = 0;
-    f->unk24 = 0;
-    f->sectors = (f->size + SECTOR_MASK) >> SECTOR_SHIFT;
+    f->ofs = 0;
+    f->buf = 0;
+    f->rqsct = 0;
+    f->fsct = (f->fsize + SECTOR_MASK) >> SECTOR_SHIFT;
     f->unk14 = 0;
-    f->unk02 = 0;
+    f->stat = 0;
     f->used = 1;
     return f;
 }

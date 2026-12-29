@@ -2,17 +2,16 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int cEmManage_CkPlSorry(void *a0);
 extern int cEmManage_CkPlCatched(void *a0);
 extern int func_00275888(void *a0, float f);
-extern void func_00274FE8(void *a0);
 extern unsigned char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -161,8 +160,8 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             if (moveMotion(s1) != 0)
                 *(unsigned char *)(s1 + 0x2F6) += 1;
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
         case 2:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -224,8 +223,8 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
                 vcopy((float *)(s1 + 0x330), va);
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             if (*(int *)(*(int *)(s1 + 0x670) + 0x34) != 0) {
                 switch (*(int *)(s1 + 0x564)) {
                     case 0x250:
@@ -265,7 +264,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             /* fallthrough */
         case 5:
             if (moveMotion(s1) != 0) {
-                func_00274FE8(s1);
+                func_00274FE8((cEm00 *)s1);
                 return;
             }
             if (*(int *)(*(int *)(s1 + 0x670) + 0x34) != 0)
@@ -273,8 +272,8 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             *(float *)(s1 + 0x5C8) = *(float *)(s1 + 0x5C8) * 0.949999988f;
             vcopy((float *)(s1 + 0x330), (float *)(s1 + 0x5C0));
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
         case 6:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -308,13 +307,13 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
                         func_002705D8(s1);
                         break;
                     default:
-                        func_00274FE8(s1);
+                        func_00274FE8((cEm00 *)s1);
                         break;
                 }
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
         case 8:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s1) & 0xFFFF;
@@ -335,8 +334,8 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             if (moveMotion(s1) != 0)
                 *(unsigned char *)(s1 + 0x2F6) = 2;
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             break;
     }
     func_00260B30(self);

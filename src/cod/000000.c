@@ -8,20 +8,26 @@
 #include "godhand/objField.h"
 #include "godhand/cEm00.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/cCamManager.h"
 #include "godhand/cOmbb.h"
 #include "godhand/pl00.h"
+#include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/IopXfer.h"
 #include "godhand/lsc.h"
+#include "godhand/mwsfd.h"
 #include "godhand/cObj.h"
 #include "godhand/cIDObj.h"
 #include "godhand/cDvd.h"
 #include "godhand/DogRace.h"
 #include "godhand/criFs.h"
+#include "godhand/newlibString.h"
+#include "godhand/newlibStdio.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -257,8 +263,8 @@ __attribute__((section(".text.NoOp_138BB8")))
 void NoOp_138BB8(void) {}
 
 __attribute__((section(".text.GetField_54_173900")))
-unsigned char GetField_54_173900(unsigned char *a0) {
-    return a0[0x54];
+int GetField_54_173900(void *rec) {
+    return ((cOmBreakDebris *)rec)->active;
 }
 
 __attribute__((section(".text.Obj0000_Set_Field_50_173998")))
@@ -587,14 +593,13 @@ unsigned char *GetD003F8560_395388(void) {
     return D_003F8560;
 }
 
-int *D_003FA62C;
+struct _reent *D_003FA62C;
 
 __attribute__((section(".text.Obj0000_Get_D_003FA62C_3A4FB8")))
 int Obj0000_Get_D_003FA62C_3A4FB8(void) {
     return (int)D_003FA62C;
 }
 
-struct _reent;
 __attribute__((section(".text.Obj0000_Get_D_0045FB80_3AD118")))
 struct lconv *Obj0000_Get_D_0045FB80_3AD118(struct _reent *data) {
     return &D_0045FB80;
@@ -624,10 +629,6 @@ typedef struct CGUnk_0013C5C8
 {
   unsigned char unk[0xA0];
 } CGUnk_0013C5C8_t;
-typedef struct CGUnk_0010B5C8
-{
-  unsigned char unk[0x300];
-} CGUnk_0010B5C8_t;
 typedef struct CGListNode_001346C8
 {
   unsigned char unk[0x20];
@@ -775,9 +776,9 @@ void Obj0000_Set_D_007588C8_Args_0_1_33BFA0(int a0, int a1) {
 }
 
 __attribute__((section(".text.Obj0000_Set_D_003EC454_D_003EC458_340438")))
-void Obj0000_Set_D_003EC454_D_003EC458_340438(int a0, int a1) {
-    D_003EC454 = a0;
-    D_003EC458 = a1;
+void Obj0000_Set_D_003EC454_D_003EC458_340438(void (*func)(int obj, int msg), int obj) {
+    D_003EC454 = func;
+    D_003EC458 = obj;
 }
 
 extern int D_003EE340[2];
@@ -893,19 +894,10 @@ int Obj0000_PreDec_D_003FC50C_3B9D80(void) {
     return --D_003FC50C;
 }
 
-typedef struct {
-    unsigned char unk[0x5D8];
-    int field_5D8;
-    unsigned char pad[4];
-    int field_5E0;
-} CGUnk_007474A0_t;
-
-extern CGUnk_007474A0_t D_007474A0;
-
 __attribute__((section(".text.Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0")))
 void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(cIDObj *self) {
-    self->flags5D8 = D_007474A0.field_5D8;
-    self->flags5E0 = D_007474A0.field_5E0;
+    self->flags5D8 = D_007474A0.flags5D8;
+    self->flags5E0 = D_007474A0.flags5E0;
 }
 
 __attribute__((section(".text.Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0")))
@@ -967,16 +959,6 @@ int Obj0000_Get_Byte_D_0061B670(void) {
     return D_0061B670;
 }
 
-__attribute__((section(".text.Obj0000_Set_Byte_2F5_If_Field_618_GE_29")))
-void Obj0000_Set_Byte_2F5_If_Field_618_GE_29(CGUnk_0010B5C8_t *arg0)
-{
-  if ((*((int *) (((unsigned char *) arg0) + 0x618))) >= 0x29)
-  {
-    *(((unsigned char *) arg0) + 0x2F7) = 0;
- do { *(((unsigned char *) arg0) + 0x2F5) = 1; *(((unsigned char *) arg0) + 0x2F6) = 0; } while (0);
-  }
-}
-
 __attribute__((section(".text.CustomIDWork_ResetMoveOffsetPos")))
 void CustomIDWork_ResetMoveOffsetPos(char *a0) {
     char *ptr = *(char * volatile *)(a0 + 0x4);
@@ -989,7 +971,6 @@ void CustomIDWork_ResetMoveOffsetPos(char *a0) {
 
 __attribute__((section(".text.Tramp_003A52F0_00333AD8")))
 void Tramp_003A52F0_00333AD8(void) {
-    extern void func_003A52F0(void *a0, int a1, int a2);
     extern char D_003D9DC0[];
     func_003A52F0(D_003D9DC0, 0, 0x10);
 }
@@ -999,40 +980,33 @@ void ADXB_ExecOneAhx(ADX_BASIC *adxb) {
     D_003E9D30(adxb);
 }
 
-typedef struct CGUnk_00343E00 { unsigned char unk[0x1D0]; } CGUnk_00343E00_t;
-
-extern void func_003395A0(int a0, int a1, int a2);
+extern SjObj *func_003395A0(void *buf, int size, int extra);
 
 __attribute__((section(".text.mwsfcre_CreateSj")))
-void mwsfcre_CreateSj(CGUnk_00343E00_t *arg0) {
-    int a0 = *(int *)((unsigned char *)arg0 + 0x1C4);
-    int a1 = *(int *)((unsigned char *)arg0 + 0x1C8);
-    int a2 = *(int *)((unsigned char *)arg0 + 0x1CC);
-    func_003395A0(a0, a1, a2);
+void mwsfcre_CreateSj(MwsfdHn *mw) {
+    func_003395A0(mw->stmBuf, mw->stmBufSize, mw->stmExtra);
 }
 
-extern int SFD_SetCond(int);
 
 __attribute__((section(".text.Obj0000_Call_00359EC0_Field_3C")))
-int Obj0000_Call_00359EC0_Field_3C(int *a0) {
-    int v0 = 0;
-    if (a0 != 0) {
-        v0 = *(int *)((char *)a0 + 0x3C);
+int Obj0000_Call_00359EC0_Field_3C(MwsfdHn *mw, int id, int val) {
+    SftimHn *sfd = 0;
+    if (mw != 0) {
+        sfd = mw->sfd;
     }
-    return SFD_SetCond(v0);
+    return SFD_SetCond(sfd, id, val);
 }
 
-extern int SFD_GetCond(int);
 
 __attribute__((section(".text.Obj0000_Call_0035A128_Field_3C")))
-int Obj0000_Call_0035A128_Field_3C(unsigned char *arg0) {
-    int v0;
-    if (arg0 == 0) {
-        v0 = 0;
+int Obj0000_Call_0035A128_Field_3C(MwsfdHn *mw, int id, int *out) {
+    SftimHn *sfd;
+    if (mw == 0) {
+        sfd = 0;
     } else {
-        v0 = *(int *)(arg0 + 0x3C);
+        sfd = mw->sfd;
     }
-    return SFD_GetCond(v0);
+    return SFD_GetCond(sfd, id, out);
 }
 
 extern void func_00328C80(void *);
@@ -1157,130 +1131,6 @@ void Obj0000_Set_D_003FAE30_Field_10_Zero(void) {
     *(int *)(D_003FAE30 + 0x10) = 0;
 }
 
-__attribute__((section(".text.Tramp_001F7DF8_00101E28"))) void Tramp_001F7DF8_00101E28(void)
-{
- do { capVu0Length(); } while (0);
-}
-
-__attribute__((section(".text.Tramp_cObjBase_R0_scenario_10B760"))) void Tramp_cObjBase_R0_scenario_10B760(cObjBase *self)
-{
- do { cObjBase_R0_scenario(self); } while (0);
-}
-
-__attribute__((section(".text.Tramp_func_0014EFA8_0012BBE0")))
-void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
-{
- do { cObjBase_KageDraw(self); } while (0);
-}
-
-
-
-
-
-
-__attribute__((section(".text.Tramp_func_0015B0C0_0015B0A0")))
-void Tramp_func_0015B0C0_0015B0A0(void)
-{
- do { func_0015B0C0(); } while (0);
-}
-
-__attribute__((section(".text.Obj0000_Call_func_0015FD18_Field_48_161288"))) void Obj0000_Call_func_0015FD18_Field_48_161288(unsigned char *a0)
-{
- do { func_0015FD18(a0, *((int *) (0x48 + a0))); } while (0);
-}
-
-
-
-
-
-
-
-
-
-__attribute__((section(".text.Obj0000_Set_Short_202")))
-void Obj0000_Set_Short_202(unsigned char *a0)
-{
-  do { func_0016B1F8(a0, *((short *) (0x202 + a0))); } while (0);
-}
-
-__attribute__((section(".text.Obj0000_Set_Short_204")))
-void Obj0000_Set_Short_204(unsigned char *a0)
-{
-    do { func_0016B1F8(a0, *((short *)(a0 + 0x204))); } while (0);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.mwsfcre_InitMemMng")))
 void mwsfcre_InitMemMng(unsigned char *a0, unsigned char *a1)
 {
@@ -1316,44 +1166,22 @@ int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(ObjVT *obj, int a1, int a2) {
     return local[1];
 }
 
-void __sread(void);
-void __swrite(void);
-void __sseek(void);
-void __sclose(void);
-
-typedef struct {
-    int unk_00;      /* 0x00 */
-    int unk_04;      /* 0x04 */
-    int unk_08;      /* 0x08 */
-    short unk_0C;      /* 0x0C */
-    short unk_0E;      /* 0x0E */
-    int unk_10;      /* 0x10 */
-    int unk_14;      /* 0x14 -- not touched */
-    int unk_18;      /* 0x18 */
-    void *unk_1C;    /* 0x1C */
-    void (*fn_20)(void); /* 0x20 */
-    void (*fn_24)(void); /* 0x24 */
-    void (*fn_28)(void); /* 0x28 */
-    void (*fn_2C)(void); /* 0x2C */
-    int unk_30[9];   /* 0x30 -- not touched, pad to 0x54 */
-    int unk_54;      /* 0x54 */
-} CGUnk_3A6188_t;
-
+/* Set up fp as one of the standard streams (newlib's findfp.c). */
 __attribute__((section(".text.std")))
-void std(CGUnk_3A6188_t *a0, short a1, short a2, int a3) {
-    a0->unk_00 = 0;
-    a0->unk_04 = 0;
-    a0->unk_08 = 0;
-    a0->unk_0C = a1;
-    a0->unk_0E = a2;
-    a0->unk_10 = 0;
-    a0->unk_18 = 0;
-    a0->unk_1C = (void *)a0;
-    a0->fn_20 = __sread;
-    a0->fn_24 = __swrite;
-    a0->fn_28 = __sseek;
-    a0->fn_2C = __sclose;
-    a0->unk_54 = a3;
+void std(FILE *fp, int flags, int file, struct _reent *data) {
+    fp->_p = 0;
+    fp->_r = 0;
+    fp->_w = 0;
+    fp->_flags = flags;
+    fp->_file = file;
+    fp->_bf._base = 0;
+    fp->_lbfsize = 0;
+    fp->_cookie = fp;
+    fp->_read = __sread;
+    fp->_write = __swrite;
+    fp->_seek = __sseek;
+    fp->_close = __sclose;
+    fp->_data = data;
 }
 
 __attribute__((section(".text.adxb_dec_cb_proc")))
@@ -1392,12 +1220,10 @@ int mpvlib_ChkFatal(void)
     return 0;
 }
 
-typedef struct { unsigned char unk[0x5D8]; int field_5D8; unsigned char pad[4]; int field_5E0; } D007474A0_t;
-
 __attribute__((section(".text.Obj0000_Set_D_007474A0_Fields_5D8_5E0")))
-void Obj0000_Set_D_007474A0_Fields_5D8_5E0(unsigned char *a0) {
-    D_007474A0.field_5D8 = *(int *)(a0 + 0x68);
-    D_007474A0.field_5E0 = *(int *)(a0 + 0x6C);
+void Obj0000_Set_D_007474A0_Fields_5D8_5E0(cIDObj *self) {
+    D_007474A0.flags5D8 = self->flags5D8;
+    D_007474A0.flags5E0 = self->flags5E0;
 }
 
 __attribute__((section(".text.cCoreSave_setEventFlag")))
@@ -1408,34 +1234,18 @@ void cCoreSave_setEventFlag(cCoreSave *self, int no) {
     data->eventFlags |= (1 << no);
 }
 
-typedef struct {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-} Entry344FD8;
-
-typedef struct {
-    unsigned char pad[0xB4];
-    int fB4;
-    int fB8;
-    int fBC;
-    Entry344FD8 entries[8];
-} Obj344FD8;
-
 __attribute__((section(".text.Obj0000_Init_Fields_B4_B8_BC_Entries")))
-void Obj0000_Init_Fields_B4_B8_BC_Entries(Obj344FD8 *a0) {
+void Obj0000_Init_Fields_B4_B8_BC_Entries(MwsfdHn *mw) {
     int i;
-    a0->fB4 = 0;
-    a0->fB8 = 0;
-    a0->fBC = 0;
-    for (i = 0; i <= 7; i++) {
-        a0->entries[i].f0 = 0;
-        a0->entries[i].f4 = 0;
-        a0->entries[i].f8 = 0;
-        a0->entries[i].fC = 0;
-        a0->entries[i].f10 = 0x11;
+    mw->unkB4 = 0;
+    mw->stmNo = 0;
+    mw->unkBC = 0;
+    for (i = 0; i < MWSFD_SUD_NUM; i++) {
+        mw->sud[i].state = 0;
+        mw->sud[i].unk04 = 0;
+        mw->sud[i].type = 0;
+        mw->sud[i].totalFrm = 0;
+        mw->sud[i].ccs = 0x11;
     }
 }
 
@@ -1468,7 +1278,7 @@ __attribute__((section(".text.Obj0000_Get_Field_5FC_NE_Zero_12C748")))
 int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0) { return *(int *)(a0 + 0x5FC) != 0; }
 
 __attribute__((section(".text.cCamManager_isCk_CamClass")))
-int cCamManager_isCk_CamClass(char *a0, int a1) { return a1 & *(int *)(a0 + 0x1028); }
+int cCamManager_isCk_CamClass(cCamManager *self, int a1) { return a1 & self->mode; }
 
 __attribute__((section(".text.Obj0000_Clear_Fields_94_9C_13C808")))
 void Obj0000_Clear_Fields_94_9C_13C808(char *a0) { *(int *)(a0 + 0x94) = 0; *(int *)(a0 + 0x9C) = 0; }
@@ -1524,8 +1334,8 @@ int Obj0000_Get_Byte_2F4_EQ_1_10B5B8(cObj *a0) {
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_15F4_Bit_400000_10B698")))
-int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(char *a0) {
-    int v = *(int*)(a0 + 0x15F4) & 0x400000;
+int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(pl00 *self) {
+    int v = self->unk15F4 & 0x400000;
     return v != 0;
 }
 
@@ -1570,8 +1380,8 @@ unsigned long long Obj0000_Get_Byte_15F4_Bit7_12CEF0(char *a0) {
 }
 
 __attribute__((section(".text.Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8")))
-int Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(char *a0, unsigned short a1) {
-    return *(int*)(a0 + 0x20) + ((a1 & 0xFFFF) << 3);
+ScrollKey *Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(cCollisionScroll *self, unsigned short i) {
+    return &self->keys[i];
 }
 
 __attribute__((section(".text.SetField_8_133B80")))
@@ -1840,32 +1650,34 @@ __attribute__((section(".text.NoOp_268500")))
 void NoOp_268500(void) {}
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D0_Bit_1_26ECC0")))
-int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D0) & 0x2) return 1;
+int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(cEm00 *self) {
+    if (self->emFlags & 0x2) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0")))
-int Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D0) & 0x100000) return 1;
+int Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0(cEm00 *self) {
+    if (self->emFlags & 0x100000) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D4_Bit_4_26F308")))
-int Obj0000_IsSet_Field_16D4_Bit_4_26F308(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D4) & 0x4) return 1;
+int Obj0000_IsSet_Field_16D4_Bit_4_26F308(void *obj) {
+    cEm00 *self = obj;
+
+    if (self->emFlags2 & 0x4) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Short_3AC_Bit_4_26F318")))
-int Obj0000_IsSet_Short_3AC_Bit_4_26F318(void *a0) {
-    if (*(unsigned short *)((char *)a0 + 0x3AC) & 0x4) return 1;
+int Obj0000_IsSet_Short_3AC_Bit_4_26F318(cEm00 *self) {
+    if (self->seqFlags & 0x4) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_Or_Field_16D0_Bit_20000000_272570")))
-void Obj0000_Or_Field_16D0_Bit_20000000_272570(void *a0) {
-    *(int *)((char *)a0 + 0x16D0) |= 0x20000000;
+void Obj0000_Or_Field_16D0_Bit_20000000_272570(cEm00 *self) {
+    self->emFlags |= 0x20000000;
 }
 
 __attribute__((section(".text.func_00273630")))
@@ -1875,17 +1687,19 @@ void func_00273630(cEm00 *self) {
 }
 
 __attribute__((section(".text.cEm00_setNoLost")))
-void cEm00_setNoLost(void *a0) {
-    *(int *)((char *)a0 + 0x16D4) |= 0x1000;
+void cEm00_setNoLost(cEm00 *self) {
+    self->emFlags2 |= 0x1000;
 }
 
 __attribute__((section(".text.Obj0000_Get_Byte_17C3_NZ_2_276468")))
-int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0) {
-    return *(unsigned char *)((char *)a0 + 0x17C3) != 0 ? 2 : 0;
+int Obj0000_Get_Byte_17C3_NZ_2_276468(void *obj) {
+    cEm00 *self = obj;
+
+    return self->unk17C3 != 0 ? 2 : 0;
 }
 
 __attribute__((section(".text.Obj0000_Get_Field_698_2767E0")))
-int Obj0000_Get_Field_698_2767E0(int a0) { return *(int*)((char*)a0 + 0x698); }
+struct cDamageTake *Obj0000_Get_Field_698_2767E0(cEm00 *self) { return self->take; }
 
 __attribute__((section(".text.NoOp_277F08")))
 void NoOp_277F08(void) {}
@@ -1903,9 +1717,9 @@ __attribute__((section(".text.NoOp_279930")))
 void NoOp_279930(void) {}
 
 __attribute__((section(".text.Obj0000_Or_Field_1560_Bit_2_And_Return_279C88")))
-int Obj0000_Or_Field_1560_Bit_2_And_Return_279C88(int a0) {
-    *(int*)((char*)a0 + 0x1560) |= 4;
-    return *(int*)((char*)a0 + 0x1560);
+int Obj0000_Or_Field_1560_Bit_2_And_Return_279C88(cEm00 *self) {
+    self->unk1560 |= 4;
+    return self->unk1560;
 }
 
 __attribute__((section(".text.NoOp_279E70")))
@@ -1915,7 +1729,7 @@ __attribute__((section(".text.NoOp_279F60")))
 void NoOp_279F60(void) {}
 
 __attribute__((section(".text.Obj0000_Get_Field_1580_27A128")))
-int Obj0000_Get_Field_1580_27A128(int a0) { return *(int*)((char*)a0 + 0x1580); }
+cEm00 *Obj0000_Get_Field_1580_27A128(cEm00 *self) { return self->target; }
 
 __attribute__((section(".text.NoOp_27CFF8")))
 void NoOp_27CFF8(void) {}
@@ -1930,11 +1744,13 @@ __attribute__((section(".text.NoOp_27D148")))
 void NoOp_27D148(void) {}
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0")))
-void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(char *a0) {
-    *(char *)(a0 + 0x2F4) = 0;
-    *(char *)(a0 + 0x2F5) = 2;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F7) = 0;
+void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(void *obj) {
+    cOmBase *self = obj;
+
+    self->mode = 0;
+    self->phase = 2;
+    self->step = 0;
+    self->stepArg = 0;
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DB08")))
@@ -1958,24 +1774,28 @@ void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *obj, char stepArg) {
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0")))
-void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0(char *a0, char a1) {
-    *(char *)(a0 + 0x2F7) = a1;
-    *(char *)(a0 + 0x2F5) = 0xA;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F4) = 0;
+void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0(void *obj, char stepArg) {
+    cOmBase *self = obj;
+
+    self->stepArg = stepArg;
+    self->phase = 0xA;
+    self->step = 0;
+    self->mode = 0;
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8")))
-void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8(char *a0) {
-    *(char *)(a0 + 0x2F4) = 0;
-    *(char *)(a0 + 0x2F5) = 3;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F7) = 0;
+void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8(void *obj) {
+    cOmBase *self = obj;
+
+    self->mode = 0;
+    self->phase = 3;
+    self->step = 0;
+    self->stepArg = 0;
 }
 
 __attribute__((section(".text.Obj0000_Get_Field_1560_Bit0_27DD00")))
-int Obj0000_Get_Field_1560_Bit0_27DD00(char *a0) {
-    return *(int *)(a0 + 0x1560) & 0x1;
+int Obj0000_Get_Field_1560_Bit0_27DD00(cEm00 *self) {
+    return self->unk1560 & 0x1;
 }
 
 __attribute__((section(".text.NoOp_27E4E0")))
@@ -1996,9 +1816,8 @@ void NoOp_280A08(void) {}
 __attribute__((section(".text.NoOp_280AE8")))
 void NoOp_280AE8(void) {}
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_332BE0")))
-int Forward3A52F0_332BE0(int a0) { return func_003A52F0(a0, 0, 0x48); }
+void Forward3A52F0_332BE0(void *hn) { func_003A52F0(hn, 0, 0x48); }
 
 extern int dvci_getfilesize32(void);
 __attribute__((section(".text.Forward3331E0_3332B0")))
@@ -2008,36 +1827,30 @@ extern int SRD_SetFilesystem64(void);
 __attribute__((section(".text.Forward331C98_333F60")))
 int Forward331C98_333F60(void) { return SRD_SetFilesystem64(); }
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_334500")))
-int Forward3A52F0_334500(int a0) { return func_003A52F0(a0, 0, 0x30); }
+void Forward3A52F0_334500(void *hn) { func_003A52F0(hn, 0, 0x30); }
 
 __attribute__((section(".text.Forward334310_334B20")))
 long Forward334310_334B20(char *name) { return htCiGetFileSize64(name); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_335CE8")))
-int Forward33B658_335CE8(void) { return Forward33B568_33B658(); }
+void Forward33B658_335CE8(int *crs) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_335D00")))
-int Forward33B670_335D00(void) { return Forward33B5C8_33B670(); }
+void Forward33B670_335D00(int *crs) { Forward33B5C8_33B670(); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_3362E8")))
-int Forward33B658_3362E8(void) { return Forward33B568_33B658(); }
+void Forward33B658_3362E8(void) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_336300")))
-int Forward33B670_336300(void) { return Forward33B5C8_33B670(); }
+void Forward33B670_336300(void) { Forward33B5C8_33B670(); }
 
 extern int func_003A9228(void);
 __attribute__((section(".text.Forward3A9228_336360")))
 int Forward3A9228_336360(void) { return func_003A9228(); }
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_336588")))
-int Forward3A52F0_336588(int a0) { return func_003A52F0(a0, 0, 0x38); }
+void Forward3A52F0_336588(void *hn) { func_003A52F0(hn, 0, 0x38); }
 
 __attribute__((section(".text.Forward3406D0_336E20")))
 void Forward3406D0_336E20(ADX_BASIC *adxb) { PL2ENC_Reset(adxb->pl2enc); }
@@ -2052,57 +1865,45 @@ void Forward340A20_336E58(ADX_BASIC *adxb, int sfreq) {
     PL2ENC_SetFrequency(adxb->pl2enc, sfreq);
 }
 
-extern void func_0033F130(int a0);
 __attribute__((section(".text.Forward33F130_336E70")))
-void Forward33F130_336E70(int a0, int a1) { func_0033F130(a1); }
+void Forward33F130_336E70(int a0, const char *msg) { func_0033F130(msg); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_3389F8")))
 void Forward33B658_3389F8(void) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_338A10")))
 void Forward33B670_338A10(void) { Forward33B5C8_33B670(); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_338A28")))
-int Forward340AE8_338A28(void) { return Forward33B790_340AE8(D_00455900); }
+void Forward340AE8_338A28(void *obj, int code) { Forward33B790_340AE8(D_00455900); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_339438")))
-int Forward340AE8_339438(void) { return Forward33B790_340AE8(D_00455A60); }
+void Forward340AE8_339438(void *obj, int code) { Forward33B790_340AE8(D_00455A60); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_33A028")))
-int Forward340AE8_33A028(void) { return Forward33B790_340AE8(D_00455BB8); }
+void Forward340AE8_33A028(void *obj, int code) { Forward33B790_340AE8(D_00455BB8); }
 
 extern int func_00332778(int);
 __attribute__((section(".text.Forward332778_33B200")))
 int Forward332778_33B200(int a0) { return func_00332778(a0); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B658")))
-int Forward33B568_33B658(void) { return svm_lock(1); }
+void Forward33B568_33B658(void) { svm_lock(1); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B670")))
-int Forward33B5C8_33B670(void) { return svm_unlock(1); }
+void Forward33B5C8_33B670(void) { svm_unlock(1); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B688")))
 void Forward33B568_33B688(void) { svm_lock(2); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B6A0")))
 void Forward33B568_33B6A0(void) { svm_lock(4); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B6B8")))
-int Forward33B5C8_33B6B8(void) { return svm_unlock(2); }
+void Forward33B5C8_33B6B8(void) { svm_unlock(2); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B6D0")))
-int Forward33B5C8_33B6D0(void) { return svm_unlock(4); }
+void Forward33B5C8_33B6D0(void) { svm_unlock(4); }
 
 extern int SVM_ExecSvrFunc(int);
 __attribute__((section(".text.Forward33BC48_33BD18")))
@@ -2166,16 +1967,14 @@ int Forward3443E0_3443C8(int a0, int a1, int a2, int a3) {
     return func_003443E0(a0, a1, a2, a3);
 }
 
-extern int MWSFD_GetTotalFrmNum(int a0, int a1, int a2, int a3);
 __attribute__((section(".text.Forward345250_344F18")))
-int Forward345250_344F18(int a0, int a1, int a2, int a3) {
-    return MWSFD_GetTotalFrmNum(a0, a1, a2, a3);
+int Forward345250_344F18(MwsfdHn *mw) {
+    return MWSFD_GetTotalFrmNum(mw);
 }
 
-extern int MWSFSVM_Error(int a0);
 __attribute__((section(".text.Forward348BE0_3452C0")))
-int Forward348BE0_3452C0(int a0, int a1) {
-    return MWSFSVM_Error(a1);
+void Forward348BE0_3452C0(int a0, const char *fmt) {
+    MWSFSVM_Error(fmt);
 }
 
 extern int mwply_StartSj(int a0, int a1, int a2, int a3);
@@ -2220,10 +2019,9 @@ int Forward346368_3466D8(int a0, int a1, int a2, int a3) {
     return MWRSC_RestoreRsc(a0, a1, a2, a3);
 }
 
-extern int MWSFSVM_Error(int a0);
 __attribute__((section(".text.Forward348BE0_346BE0")))
-int Forward348BE0_346BE0(int a0, int a1) {
-    return MWSFSVM_Error(a1);
+void Forward348BE0_346BE0(int a0, const char *fmt) {
+    MWSFSVM_Error(fmt);
 }
 INCLUDE_ASM("nonmatching", displayOmLayer);
 

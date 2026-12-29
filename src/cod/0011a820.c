@@ -6,17 +6,18 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cOmBase.h"
 #include "godhand/espSys.h"
+#include "godhand/effectPos.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/mwsfd.h"
 
 extern void CustomIDWork_SetScaleAnimSin(CustomIDWork *work, unsigned short frames, float from, float to);
 extern void CustomIDWork_ResetScaleAnim(CustomIDWork *work);
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
-extern void KillEffect(void *owner, int id, int arg);
 extern unsigned int D_00747A84;
 extern void func_002FA350(float *frame);
 extern char D_00580D40[];
 extern void func_003A57C4(void *dst, const void *src);
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
-extern void mwPlyStartAfsLp(int handle, int a1, int found);
 extern void mwPlyStartAfs(int handle, int a1, int found);
 extern float Turn_dest_dir(float cur, float dest, float speed);
 extern float Adjust_theta(float f12);
@@ -133,7 +134,7 @@ int cMovieTrack_start(cMovieTrack *track, const char **clip) {
     }
     found = FindEntryValue_1FF9C0(D_00580D40, name, 0, 0);
     if ((MOVIE_TRACK_FLAGS(track) & MOVIE_TRACK_LOOP) != 0) {
-        mwPlyStartAfsLp(track->handle, 0, found);
+        mwPlyStartAfsLp((MwsfdHn *)track->handle, 0, found);
     } else {
         mwPlyStartAfs(track->handle, 0, found);
     }
@@ -207,7 +208,6 @@ typedef struct cOmPhased {
 
 extern PhaseTbl D_003BD328;
 extern void Obj0000_Clear_Fields_640_648_124E58(cOmPhased *self);
-extern void func_0012B928(cOmPhased *self);
 
 /* The player's mode-1 handler, entry 1 of the mode table D_003BD0B8. Reset the object, clamp the phase byte into the
  * table, then run the handler for that phase. */

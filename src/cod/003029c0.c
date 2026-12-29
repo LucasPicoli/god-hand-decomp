@@ -32,7 +32,6 @@ typedef struct espEmitVt {
 } espEmitVt;
 
 extern void func_00302918(int *a0);
-extern void MtxCopy(void *dst, void *src);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
@@ -112,7 +111,7 @@ void func_003029C0(espEmitter *self)
     if (self->flags & 0x40000000) {
         if (func_002B5E58(self) == 0) {
             func_002B5CF0(self, (void *)func_002B5E50(self));
-            func_003005D8((char *)self);
+            func_003005D8(self);
         }
         return;
     }

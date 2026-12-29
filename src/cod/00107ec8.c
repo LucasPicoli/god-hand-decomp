@@ -5,6 +5,7 @@ extern void cPlBase__dtor(void *a0, int flags);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBase.h"
 
 __attribute__((section(".text.cCockMess_SetMessNo")))
 void cCockMess_SetMessNo(char *a0, unsigned short a1, unsigned char a2, float f12, float f13) {
@@ -67,4 +68,10 @@ void StepPlayerSubscreenMode_10B780(cGameObj *a0) {
         break;
     }
     a0->seqFlags = a0->seqFlags | 0x404;
+}
+
+/* The player's mode-4 handler, entry 4 of the mode table D_003BD0B8. */
+__attribute__((section(".text.Tramp_cObjBase_R0_scenario_10B760")))
+void Tramp_cObjBase_R0_scenario_10B760(cObjBase *self) {
+    cObjBase_R0_scenario(self);
 }

@@ -1,9 +1,8 @@
 #include "godhand/globals.h"
-extern int GetField0OrZero_346828(void *a0);
+#include "godhand/mwsfd.h"
 extern int func_00346C48(int a0);
 extern void func_0035FC60(int h, int a1, int a2);
 extern void SetField_4_35FC78(int h, int v);
-extern void MWSFSVM_Error(char *msg);
 
 __attribute__((section(".text.MWSFSFX_SetOutBufSize")))
 void MWSFSFX_SetOutBufSize(int a0, int a1, int a2, int a3)

@@ -1,8 +1,7 @@
 #include "godhand/iopReq.h"
 #include "godhand/globals.h"
+#include "godhand/criCbTbl.h"
 
-extern int Forward33B568_33B658(void);
-extern int Forward33B5C8_33B670(void);
 extern void func_003312B8(void);
 extern void srd_wait_dvd(IopReq *r);
 extern void srd_wait_hst(IopReq *r);

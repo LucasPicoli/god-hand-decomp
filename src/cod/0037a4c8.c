@@ -1,4 +1,5 @@
 #include "godhand/SndEntry.h"
+#include "godhand/cSnd.h"
 
 typedef struct MenuSndItem {
     char pad00[7];
@@ -8,10 +9,9 @@ typedef struct MenuSndItem {
     char pad10[0x34 - 0x10];
     int flags;
     char pad38[0x9C - 0x38];
-    SndEntryParam nodeDesc;             /* 0x9C what BuildSoundNode_374DF8 copies into its node */
+    SndSeParam nodeDesc;             /* 0x9C what BuildSoundNode_374DF8 copies into its node */
 } MenuSndItem;
 
-extern int func_00375050(int a, int b);
 extern void SdeSsqFadeSet(int a, int b, int c);
 extern void SdeStrFadeSet2(int a, int b, int c, int d);
 extern void func_0037A5F0(MenuSndItem *self);

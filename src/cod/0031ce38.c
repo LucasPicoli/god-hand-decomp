@@ -1,8 +1,8 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
 extern void *D_00747A4C;
-extern void *SearchData(void *, void *, void *);
 
 __attribute__((section(".text.SearchCameraData")))
 void *SearchCameraData(void *key)

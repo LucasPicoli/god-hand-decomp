@@ -1,19 +1,18 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
-extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
-extern char D_005CAE50[];
-extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int t0);
 extern void cModel_calcParts(void *a0);
 extern void func_00100870(void *a0);
 extern char *D_00747A98;
-extern float D_003BD880[];
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/mtx.h"
+#include "godhand/cCollisionScroll.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cSpline.h"
 
 
 
@@ -113,7 +112,7 @@ void cOmThrow_SetParent(cGameObj *p, char *parent)
         void (*fp)(void *) = (void (*)(void *))vt[21].pfn;
         fp((char *)p + off);
     }
-    cCollisionScroll_SetCollEnableByName(D_005CAE50, p->modelHandle, 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, p->modelHandle, 0);
     *(cDamageGive **)((char *)p + 0x600) = cDamageManage_CreateDamageGive(&D_00574380, 0, (cGameObj *)p);
     flag = p->partNum;
     *(int *)buf = flag;
@@ -154,7 +153,8 @@ int func_00100378(char *p)
 
     ret = 0;
     t = *(int *)(p + 0x304);
-    if (cModel_setupModel(p, *(int *)(t + 4) + t, *(int *)(t + 8) + t, 0, 0) != 0) {
+    if (cModel_setupModel((cModel *)p, (cModelScript *)(*(int *)(t + 4) + t),
+                          (char *)(*(int *)(t + 8) + t), 0, 0) != 0) {
         ret = 1;
         *(int *)(p + 0x2F0) |= 0x80;
         *(int *)(p + 0x250) |= 0x10000;
@@ -170,9 +170,9 @@ int func_00100378(char *p)
                 *(int *)frame = b2;
                 if (b2) o2 = (char *) **(int **)(p + 0x278); else o2 = 0;
                 d = (float *)(o2 + 0xE0);
-                d[0] = D_003BD880[0];
-                d[1] = D_003BD880[1];
-                d[2] = D_003BD880[2];
+                d[0] = D_003BD880.x;
+                d[1] = D_003BD880.y;
+                d[2] = D_003BD880.z;
             }
             {
                 int b3 = *(unsigned char *)(p + 0x2B4);
@@ -181,9 +181,9 @@ int func_00100378(char *p)
                 *(int *)frame = b3;
                 if (b3) o3 = (char *) **(int **)(p + 0x278); else o3 = 0;
                 d = *(float **)(o3 + 0xD0);
-                d[0] = D_003BD880[0];
-                d[1] = D_003BD880[1];
-                d[2] = D_003BD880[2];
+                d[0] = D_003BD880.x;
+                d[1] = D_003BD880.y;
+                d[2] = D_003BD880.z;
             }
         }
         cModel_calcParts(p);

@@ -3,6 +3,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/cRelSys.h"
 
 /* The game work (D_007474A0) as the boot code sees it: only word fields, so 4-byte aligned. */
 typedef struct BootWork {
@@ -26,7 +27,6 @@ typedef struct BootWork {
 } BootWork;
 
 extern char D_005E8140[];
-extern char D_005E8640[];
 extern char D_00580D40[];
 
 extern void func_0030D258(void);

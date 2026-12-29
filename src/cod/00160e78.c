@@ -5,13 +5,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
+#include "godhand/gameWork.h"
 
 extern float fRand1_1(void);
 extern float fRand0_1(void);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern int cSaveLoad_openSave(void *p, int a1);
-extern char D_00747A24[];
-extern char D_00747A2C[];
 extern char D_00747A88[];
 extern char D_003C2648[];
 extern void func_00381D38(void);
@@ -124,14 +123,14 @@ int cSnd_EmSeFind(cSnd *self, int objId)
 __attribute__((section(".text.func_00160E78")))
 int func_00160E78(char *p)
 {
-    char *g;
+    GameSys *g;
     unsigned long fx;
     unsigned long bit;
     int st;
 
-    g = D_00747A2C;
-    if ((*(int *)(g + 0x8) & 0x800) != 0) return 1;
-    fx = *(int *)(g + 0xC);
+    g = &D_00747A2C;
+    if ((g->flags & 0x800) != 0) return 1;
+    fx = g->flags598;
     if ((long)fx < 0) return 1;
     bit = (fx >> 6) & 1;
     if (bit) return 1;
@@ -146,7 +145,7 @@ zero:
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;
 clr:
-    *(int *)D_00747A24 = *(int *)D_00747A24 & -3;
+    D_00747A24 = D_00747A24 & -3;
     *(short *)(p + 0x52) = 0;
     return 1;
 }

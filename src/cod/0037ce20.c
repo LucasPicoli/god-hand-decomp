@@ -14,16 +14,16 @@ void SdeVoiceOrderMake(void)
             d->w8 = 0;
         } else {
             d->flags = s->flags;
-            d->b2 = s->unk04;
+            d->b2 = s->cmdFlags;
             d->b3 = s->kind;
             d->w4 = s->owner;
-            d->w8 = s->unk14;
-            d->hC = s->unk1C;
-            d->hE = s->unk1E;
-            d->h10 = s->unk20;
-            d->h12 = s->unk18;
-            d->h14 = s->unk1A;
-            d->h16 = s->unk22;
+            d->w8 = s->slotId;
+            d->hC = s->bank;
+            d->hE = s->reqNo;
+            d->h10 = s->smpNo;
+            d->h12 = s->link;
+            d->h14 = s->trkId;
+            d->h16 = s->efx;
             d->h18 = s->unk4A;
             d->h1A = s->unk4C;
             d->h1C = s->unk4E;

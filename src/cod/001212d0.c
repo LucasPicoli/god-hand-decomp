@@ -1,27 +1,20 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void cEmManage_SetPlCatched(void *a0);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern void cEm00_GetPlMotion(void *a0, int a1, float a2, float a3);
-extern void func_00124EC0(void *a0);
 extern int  moveMotion(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_0012C0F8(void *a0, int a1);
-extern void func_0012C348(void *a0, int a1);
-extern void cSnd_DieDemoStart(void *a0);
 extern int  D_00747A24;
 extern char D_005864F0[];
 extern unsigned short D_003F2060[];
 extern void ADXT_SetOutVol(int a0, int a1);
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 
 /* func_001212D0 — 0x001212D0, 760 B — sn-2.95.3-136.
  * +0x2F6 phase machine, 0x694 object family; template src/cod/0011c348.c. */
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cEm00.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/heapArena.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
@@ -111,8 +104,8 @@ void func_001212D0(void *a0)
                 D_00747A24 |= 8;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 1) != 0) {
             if (*(int *)((char *)s0 + 0x15B0) != 0) {
                 *(int *)((char *)s0 + 0x15B0) = 0;
@@ -242,7 +235,6 @@ call1:
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
 
 
@@ -250,7 +242,7 @@ call1:
 __attribute__((section(".text.func_002BB760")))
 int func_002BB760(cVec *a0, float f12, void *a1, cVec *a2)
 {
-    unsigned char frame[0xA0];
+    cVec frame[10];
 
     float *d;
     char *p;
@@ -270,19 +262,18 @@ int func_002BB760(cVec *a0, float f12, void *a1, cVec *a2)
     do {
         VU0_LQC2(4, &a2[i], 0x0);
         VU0_SQC2(4, frame, 0x90);
-        sceVu0ApplyMatrix(frame + 0x90, a1, frame + 0x90);
-        VU0_LQC2(4, frame + 0x90, 0x0);
+        sceVu0ApplyMatrix(&frame[9], a1, &frame[9]);
+        VU0_LQC2(4, &frame[9], 0x0);
         VU0_SQC2(4, frame, 0x80);
-        if (d != (float *)(frame + 0x80)) {
-            d[0] = *(float *)(frame + 0x80);
-            d[1] = *(float *)(frame + 0x84);
-            d[2] = *(float *)(frame + 0x88);
+        if (d != &frame[8].x) {
+            d[0] = frame[8].x;
+            d[1] = frame[8].y;
+            d[2] = frame[8].z;
         }
         d += 4;
         i++;
     } while (i < 8);
-    /* (cVec *): frame holds the eight points as 16-byte rows (the loop above) */
-    return func_002BB868(a0, f12, (cVec *)frame);
+    return func_002BB868(a0, f12, frame);
 }
 
 /* sn-2.95.3-136 matched TU. */

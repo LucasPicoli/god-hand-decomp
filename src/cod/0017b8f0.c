@@ -7,6 +7,7 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/cOmBaseFn.h"
 
 extern unsigned int D_00747A84[];
 extern void cMc_loadRunReleaseB(void);
@@ -30,12 +31,10 @@ typedef struct cOmHit654 {
     int hitRecord;                      /* 0x654 damage record for cOmBase_checkDamage */
 } cOmHit654;
 
-extern int cOmBase_checkDamage(cOmHit654 *self, int record);
-
 /* On a plain hit (result 1) restart the four state bytes at mode 1. */
 __attribute__((section(".text.cOmHit_onDamageHit")))
 void cOmHit_onDamageHit(cOmHit654 *self) {
-    int r = cOmBase_checkDamage(self, self->hitRecord);
+    int r = cOmBase_checkDamage((cOmBase *)self, (struct cDamageTake *)self->hitRecord);
     if (r == 1) {
         self->base.mode = r;
         self->base.phase = 0;

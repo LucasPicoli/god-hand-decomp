@@ -1,16 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/mwsfd.h"
-#include "godhand/criStm.h"
 #include "godhand/mwsfsvr.h"
 
 /* Sofdec init parameters: copied whole into a local before use. Names are ours. */
 typedef struct SfdInitPrm {
-    float vhz;                  /* 0x00 vsync rate, 59.94 by default */
-    int f04;                    /* 0x04 */
-    int latency;                /* 0x08 lowered by 2 here, not below 0 */
-    SfdDecSvr decSvr;           /* 0x0C enum: typed int, 3 instructions differ (its load waits for the int stores) */
-    int f10;
+    MwsfsvrTiming time;         /* 0x00 frame timing, 59.94 per second by default */
+    int f10;                    /* 0x10 */
     int f14;
     int f18;
     int f1C;
@@ -29,8 +25,6 @@ extern void SJRBF_Init(void);
 extern void SJMEM_Init(void);
 extern void SJUNI_Init(void);
 extern int func_00349A30(void);
-/* Declared in mwsfHn.h, which conflicts with mwsfd.h over MWSFSVM_Error. */
-extern int MWSFLIB_SetErrCode(int err);
 extern int mwPlySfdInit(int v);
 extern void mwsflib_SetDefCond(SfdInitPrm *prm);
 extern void LSC_Init(void);
@@ -51,10 +45,10 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
     }
 
     func_003A52F0(&loc, 0, sizeof(loc));
-    loc.vhz = prm->vhz;
-    loc.f04 = prm->f04;
-    loc.latency = prm->latency;
-    loc.decSvr = prm->decSvr;
+    loc.time.fps = prm->time.fps;
+    loc.time.num = prm->time.num;
+    loc.time.latency = prm->time.latency;
+    loc.time.decSvr = prm->time.decSvr;
     loc.f10 = prm->f10;
     loc.f14 = prm->f14;
     loc.f18 = prm->f18;
@@ -63,9 +57,9 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
     MWSFSVM_Init();
     Forward346450_3462A8();
 
-    loc.latency -= 2;
-    if (loc.latency < 0) {
-        loc.latency = 0;
+    loc.time.latency -= 2;
+    if (loc.time.latency < 0) {
+        loc.time.latency = 0;
     }
 
     if (D_003EC7D8 == 0) {
@@ -77,10 +71,9 @@ void mwPlyInitSfdFx(SfdInitPrm *prm)
             MWSFLIB_SetErrCode(-0x65);
             MWSFSVM_Error(D_00457B48);
         }
-        /* cast: the parameters begin with the frame timing */
-        mwsflib_InitLibWork((MwsfsvrTiming *)&loc);
+        mwsflib_InitLibWork(&loc.time);
         D_003EE09C = 0;
-        if (mwPlySfdInit((int)(loc.vhz * 1000.0f + 0.5f)) != 0) {
+        if (mwPlySfdInit((int)(loc.time.fps * 1000.0f + 0.5f)) != 0) {
             MWSFSVM_Error(D_00457B70);
         }
         D_003EC7DC = 1;

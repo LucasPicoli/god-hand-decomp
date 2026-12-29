@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_007476B0;
+#include "godhand/drawQueue.h"
 
 __attribute__((section(".text.func_00148200")))
 void func_00148200(void *a0, float x, float y) {
@@ -25,7 +25,7 @@ void func_00148200(void *a0, float x, float y) {
 
 __attribute__((section(".text.func_001491D0")))
 void func_001491D0(void *a0, void *a1) {
-    int d = (D_007476B0 & 1) * 0xD0 + (int)a0;
+    int d = ((unsigned char)D_007476B0 & 1) * 0xD0 + (int)a0;
     char *s = (char *)a1;
     *(float *)(d + 0x1B0) = *(float *)(s + 0x0);
     *(float *)(d + 0x1B4) = *(float *)(s + 0x4);

@@ -5,9 +5,7 @@
 #include "godhand/fpu.h"
 #include "godhand/newlibMath.h"
 #include "godhand/sceVu0.h"
-
-/* No header declares D_003BD880; other units declare it locally too (001067b8.c). */
-extern float D_003BD880[];
+#include "godhand/cSpline.h"
 
 /* Pushes pos out of every sphere in at that it or the line from up to it goes through, keeping
  * pos at its distance len from up where it can. Cylinders are skipped (0x106D24). Returns 1 if pos
@@ -132,7 +130,7 @@ int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at)
                 e.y = pos->y - up->y;
                 e.z = pos->z - up->z;
                 sceVu0OuterProduct(&axis, &v, &e);
-                func_0015AF30(mtx, &axis.x, D_003BD880, ang);
+                func_0015AF30(mtx, &axis.x, &D_003BD880.x, ang);
                 cVec_unitOf(&tmp_, &v);
                 VU0_LQC2_SQC2_MEM(4, &ret_, &tmp_);
                 v.x = ret_.x * len;
@@ -159,7 +157,7 @@ int penClothAtCkBorder(cVec *pos, cVec *up, CLOTH_AT_INFO *at)
             FPU_NOP_DIV_S(t, a->r, puSq);
             ang = func_003A1B78(t) + 0.0001f;
             sceVu0OuterProduct(&axis, &pu, &d);
-            func_0015AF30(mtx, &axis.x, D_003BD880, ang);
+            func_0015AF30(mtx, &axis.x, &D_003BD880.x, ang);
             cVec_unitOf(&tmp_, &pu);
             VU0_LQC2_SQC2_MEM(4, &ret_, &tmp_);
             v.x = ret_.x * len;

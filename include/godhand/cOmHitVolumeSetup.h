@@ -7,9 +7,6 @@
 #include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageManage.h"
 
-/* The setup steps the family shares. */
-extern int func_001C28A0(cOmHitVolume *self);    /* enemy work defaults */
-
 /* The work defaults the effect-registering setups write: hit points, the entry table,
  * and the timer pair at 0x5E8/0x5F0. */
 static __inline__ void cOmHitVolume_initWork(cOmHitVolume *em, int hp, char *table, int count, int kind, int timer)

@@ -5,12 +5,11 @@ extern "C" {
 #include "godhand/cDamageManage.h"
 #include "godhand/vu0.h"
 #include "godhand/cScrSpriteDraw.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 
 /* Read here as bytes ([1] picks the hit-point factor); other files declare
  * it as unsigned short. */
 extern unsigned char D_00747A50[];
-extern char D_005CAE50[];
 extern cCollBoxFaces D_00427DC0;
 
 /* Sets all four components of v. */
@@ -96,7 +95,7 @@ int func_001ABE80(cOm5a *self)
         om5a_vec(&zero, 0.0f, 0.0f, 0.0f, 1.0f);
         faces = D_00427DC0;
         mtx = self->base.mtx;
-        func_0012EAD8(D_005CAE50, self, mtx, &half, &zero, &center,
+        func_0012EAD8(&D_005CAE50, self, mtx, &half, &zero, &center,
                       &faces.face[0], &faces.face[1], &faces.face[2], &faces.face[3], &faces.face[4], &faces.face[5]);
     }
     self->base.flags2 |= 0x188;

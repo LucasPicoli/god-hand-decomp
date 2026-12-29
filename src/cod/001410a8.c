@@ -170,7 +170,7 @@ void func_001410A8(DispMgr *self)
     if (!stop) {
         IdDrawObj_transIfShown(&self->bossBar);
         func_00140638(&self->track);
-        func_0013EBA0((char *)&self->lastBossBar); /* cast: it takes char * */
+        func_0013EBA0(&self->lastBossBar);
         ForwardIfStateActive_147460((char *)&self->tutorial); /* cast: it takes char * */
         for (i = 0; i < DISPMGR_SLOT_NUM; i++) {
             /* cast: every registered object starts with DispMgrSub's head */

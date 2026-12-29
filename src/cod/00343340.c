@@ -1,53 +1,10 @@
 /* cygnus-2.96 matched TU. */
-#include "godhand/mwsfHn.h"
 #include "godhand/mwsfd.h"
-
-typedef struct SfdCrePrm {
-    int f00;            /* 0x00 */
-    void *f04;          /* 0x04 */
-    int f08;            /* 0x08 */
-    int f0C;            /* 0x0C */
-    int f10;            /* 0x10 */
-    int f14;            /* 0x14 */
-    int f18;            /* 0x18 */
-    int f1C;            /* 0x1C */
-    void *f20;          /* 0x20 */
-    int f24;            /* 0x24 */
-    int f28;            /* 0x28 */
-    int f2C;            /* 0x2C */
-    int f30;            /* 0x30 */
-    int f34;            /* 0x34 */
-    int f38;            /* 0x38 */
-    void *f3C;          /* 0x3C */
-    int f40;            /* 0x40 */
-} SfdCrePrm;
-
-typedef struct SfdMpvPara {
-    int f00;            /* 0x00 */
-    int f04;            /* 0x04 */
-    int f08;            /* 0x08 */
-    int f0C;            /* 0x0C */
-    void *f10;          /* 0x10 */
-    int f14;            /* 0x14 */
-    int f18;            /* 0x18 */
-    int f1C;            /* 0x1C */
-    void *f20;          /* 0x20 */
-} SfdMpvPara;
-
-typedef struct SfdAdxtPara {
-    int f00;            /* 0x00 */
-    int f04;            /* 0x04 */
-    void *f08;          /* 0x08 */
-    int f0C;            /* 0x0C */
-    void *f10;          /* 0x10 */
-    int f14;            /* 0x14 */
-    void *f18;          /* 0x18 */
-} SfdAdxtPara;
 
 extern SfdCrePrm D_003EC6B0;
 extern SfdCrePrm D_003EC6F8;
 extern SfdCrePrm D_003EC740;
-extern SfdMpvPara D_003EC788;
+extern SfdFrmCfg D_003EC788;
 extern SfdAdxtPara D_003EC7B0;
 extern int D_003EC7CC;
 
@@ -75,8 +32,6 @@ extern int mwsfcre_MallocRfb(MwsfdHn *hn, MwsfdCrePrm *prm, int *rfb);
 extern int mwsfcre_IsPlayAudio(int ftype);
 extern void mwsfcre_AllFree(void *a0);
 extern void mwsfcre_CalcFrmRes(MwsfdCrePrm *prm, int *w, int *h, int *dw, int *dh);
-extern void SFD_SetMpvParaTbl(SfdMpvPara *mpv, int *rfb, void **tab);
-extern void SFD_SetAdxtPara(SfdAdxtPara *adxt);
 extern void Obj0000_Set_D_003EE2F4_356348(int v);
 extern void *SFD_Create(SfdCrePrm *prm, int a1);
 extern int SFD_SetErrFn(void *sfd, void (*cb)(int, int), MwsfdHn *hn);
@@ -166,17 +121,17 @@ void *func_00343340(MwsfdHn *hn, MwsfdCrePrm *prm)
     D_00758A08 = (void *)(((unsigned int)buf2 + 0x3F) & ~0x3F);
     mwsfcre_CalcFrmRes(prm, &frmW, &frmH, &dispW, &dispH);
 
-    D_003EC788.f00 = dispW;
-    D_003EC788.f04 = dispH;
-    D_003EC788.f08 = frmW;
-    D_003EC788.f0C = frmH;
-    D_003EC788.f10 = 0;
-    D_003EC788.f14 = frmW;
-    D_003EC788.f18 = frmH;
-    D_003EC788.f1C = nfrm;
-    D_003EC788.f20 = 0;
-    D_003EC7B0.f08 = bufAudio1;
-    D_003EC7B0.f18 = bufAudio2;
+    D_003EC788.unk00 = dispW;
+    D_003EC788.unk04 = dispH;
+    D_003EC788.maxW = frmW;
+    D_003EC788.maxH = frmH;
+    D_003EC788.unk10 = 0;
+    D_003EC788.bufW = frmW;
+    D_003EC788.bufH = frmH;
+    D_003EC788.nbuf = nfrm;
+    D_003EC788.buf = 0;
+    D_003EC7B0.buf08 = bufAudio1;
+    D_003EC7B0.buf18 = bufAudio2;
 
     switch (ftype) {
     case 1:
@@ -205,16 +160,16 @@ void *func_00343340(MwsfdHn *hn, MwsfdCrePrm *prm)
     }
 
     bufFmt = mwsfcre_ConvBufFmtFromMwsfd(prm->fmt);
-    sfdPrm.f04 = buf1;
-    sfdPrm.f08 = D_00758A10;
+    sfdPrm.buf = buf1;
+    sfdPrm.prepSize = D_00758A10;
     sfdPrm.f0C = D_00758A14;
     sfdPrm.f10 = D_00758A18;
-    sfdPrm.f2C = nfrm;
-    sfdPrm.f30 = w;
-    sfdPrm.f34 = h;
-    sfdPrm.f38 = bufFmt;
-    sfdPrm.f3C = bufA0;
-    sfdPrm.f40 = szA0;
+    sfdPrm.nfrm = nfrm;
+    sfdPrm.width = w;
+    sfdPrm.height = h;
+    sfdPrm.fmt = bufFmt;
+    sfdPrm.work = bufA0;
+    sfdPrm.workSize = szA0;
 
     SFD_SetMpvParaTbl(&D_003EC788, rfb, tab);
     if (ftype == 1) {

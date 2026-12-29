@@ -3,6 +3,9 @@
 #include "godhand/adxsjd.h"
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/adxPly.h"
+#include "godhand/eeKernelFn.h"
 
 /* ── Forward declarations for called external functions ─────────────────── */
 extern void PS2RNA_SetupVoice(void);
@@ -14,14 +17,9 @@ extern void PS2RNA_ResetSpu2CoreNo(int a0);
 extern void PS2RNA_Init(void);
 extern void PS2RNA_Finish(void);
 extern void func_00337DE0(void);
-extern void PS2RNA_SetTransSw(RnaObj *rna, int sw);
 extern void PS2RNA_Destroy();  /* K&R: accepts any args */
-extern void PS2RNA_SetPlaySw(RnaObj *rna, int sw);
-extern int PS2RNA_GetNumData(RnaObj *rna);
 extern int PS2RNA_GetNumRoom(int *a0);
 extern void PS2RNA_ExecServer(void);
-extern void PS2RNA_SetNumChan(RnaObj *rna, int nch);
-extern void PS2RNA_SetSfreq(RnaObj *rna, int sfreq);
 extern void PS2RNA_SetOutVol(void);
 extern void PS2RNA_SetOutPan(int, int, int);
 extern void PS2RNA_SetOutBalance(int, int);
@@ -41,8 +39,6 @@ void func_00326020(int v) {
     Obj0000_Set_D_003DA394_335348(v);
     Obj0000_Set_D_003D9DD8_3331C0(v);
 }
-extern void vsprintf(void *a0, const void *a1, void *a2);
-extern void func_003B1F28();
 
 __attribute__((section(".text.ADXPS2_PrintfErr")))
 void ADXPS2_PrintfErr(const char *a0, ...)
@@ -54,104 +50,26 @@ void ADXPS2_PrintfErr(const char *a0, ...)
     }
 }
 
-/* ── CRI ADX PS2 stream-joint accessors ──────────────────────────────────
- * Two siblings over the same layout, both `(unsigned)n >> 1` on a joint's
- * data count.  Merged into this owner TU by hand: they are byte-verified at
- * exit 0 but `integrate_batch`'s themed-TU pre-filter drops any body whose
- * carve is already bound to a non-000000 TU (wave 31 defect 1). */
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
+extern int SJRMT_GetNumData(void *sj, int id);
 
-typedef void *ADXRNA;
-typedef void *ADXSTM;
-typedef void *ADXSJD;
-
-typedef struct _sj_obj {
-    struct _sj_vtbl *vtbl;
-} SJ_OBJ, *SJ;
-
-typedef struct {
-    Uint8 *data;
-    Sint32 len;
-} SJCK;
-
-struct _sj_vtbl {
-    void (*QueryInterface)();
-    void (*AddRef)();
-    void (*Release)();
-    void (*Destroy)();
-    void *(*GetUuid)();
-    void (*Reset)();
-    void (*GetChunk)();
-    void (*UngetChunk)();
-    void (*PutChunk)();
-    Sint32 (*GetNumData)(SJ, Sint32);
-    Sint32 (*IsGetChunk)();
-    void (*EntryErrFunc)();
-};
-
-typedef struct ps2psj_obj {
-    Sint8 used;
-    Sint8 rsv;
-    Sint16 rsv2;
-    SJ sjiop;
-    SJ sjtmp;
-    void *sjx;
-    SJCK ck;
-} PS2PSJ_OBJ, *PS2PSJ;
-
-typedef struct ps2rna_obj {
-    Sint8 used;
-    Sint8 rsv;
-    Sint16 rsv2;
-    Sint32 maxnch;
-    PS2PSJ psj[2];
-    void *dtr[2];
-    SJ sjo[2];
-    void *ioprna;
-} PS2RNA_OBJ, *PS2RNA;
-
-typedef struct _adx_talk {
-    Sint8 used;
-    Sint8 stat;
-    Sint8 pmode;
-    Sint8 maxnch;
-    ADXSJD sjd;
-    ADXSTM stm;
-    ADXRNA rna;
-    SJ sjf;
-    SJ sji;
-    SJ sjo[2];
-} ADX_TALK, *ADXT;
-
-extern Sint32 SJRMT_GetNumData(SJ sj, Sint32 unit);
-
+/* The samples waiting in the temporary joint of channel ch, and in its IOP joint. */
 __attribute__((section(".text.ADXPS2_GetNumDataSjtmp")))
-Sint32 ADXPS2_GetNumDataSjtmp(ADXT adxt, Sint32 chno)
+int ADXPS2_GetNumDataSjtmp(AdxPly *adxt, int ch)
 {
-    PS2RNA ps2rna;
-    PS2PSJ psj;
-    SJ sjtmp;
+    StmEnt *psj = adxt->rna->ent[ch];
+    SjObj *sj = psj->obj;
 
-    ps2rna = (PS2RNA)adxt->rna;
-    psj = ps2rna->psj[chno];
-    sjtmp = psj->sjtmp;
-    return (Uint32)sjtmp->vtbl->GetNumData(sjtmp, 1) >> 1;
+    /* (unsigned): retail halves the byte count with a logical shift */
+    return (unsigned int)sj->vt->getNumData(sj, SJ_LANE_FULL) >> 1;
 }
 
 __attribute__((section(".text.ADXPS2_GetNumDataSjiop")))
-Sint32 ADXPS2_GetNumDataSjiop(ADXT adxt, Sint32 chno)
+int ADXPS2_GetNumDataSjiop(AdxPly *adxt, int ch)
 {
-    PS2RNA ps2rna;
-    PS2PSJ psj;
+    StmEnt *psj = adxt->rna->ent[ch];
 
-    ps2rna = (PS2RNA)adxt->rna;
-    psj = ps2rna->psj[chno];
-    return (Uint32)SJRMT_GetNumData(psj->sjiop, 1) >> 1;
+    /* (unsigned): as above */
+    return (unsigned int)SJRMT_GetNumData(psj->f4, SJ_LANE_FULL) >> 1;
 }
 /* ADXRNA_Destroy: call PS2RNA_SetPlaySw(a0,0) + PS2RNA_SetTransSw(a0,0) + tail-call   */
 /* PS2RNA_Destroy(a0). Saves a0 in $s0 across both calls.                        */
@@ -207,8 +125,6 @@ AdxSjd *AdxSjd_create(int owner, int nsj, int *sj)
     slot->used = 1;
     return slot;
 }
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 
 __attribute__((section(".text.ADXSJD_Destroy")))
 void ADXSJD_Destroy(void *p) {

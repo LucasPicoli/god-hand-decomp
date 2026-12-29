@@ -4,11 +4,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
+#include "godhand/sceVu0.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
 extern int moveMotion(void *a0);
-extern float fRand1_1(void);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
-extern unsigned int irand(void);
-extern void func_0012C348(void *a0, int a1);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

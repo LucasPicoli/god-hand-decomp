@@ -2,10 +2,10 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void func_002B4768(unsigned char *, unsigned char *, unsigned char *);
 extern unsigned int D_00747A84;
-extern int D_007474A0;
 extern long D_00747640;
 extern unsigned char *D_003C23A4;
 extern void SetFlagEntries5And6_1D5650(void *a0, int a1);

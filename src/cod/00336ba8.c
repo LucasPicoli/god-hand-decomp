@@ -5,7 +5,6 @@
 extern void ADXT_Stop(AdxPly *adxt);
 extern void func_00336CE0(AdxPly *adxt);
 extern void PL2ENC_Init(int);
-extern void PL2ENC_SetCbErr(void (*fn)(int, int), int arg);
 extern void Forward33B658_325C60(void);
 extern void Forward33B670_325C78(void);
 extern void Forward33F130_336E70(int a0, int a1);

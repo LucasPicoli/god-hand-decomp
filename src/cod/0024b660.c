@@ -2,12 +2,11 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 extern void func_002832F8(void *a0, int a1);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern int irand(void);
 extern void func_00260278(void *a0);
 extern int D_005864F0;
 
@@ -60,8 +59,8 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
             if (moveMotion(s2) != 0) {
                 *(unsigned char *)(s2 + 0x2F6) += 1;
             }
-            cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-            cObjBase_addNullSpeed(s2, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
             if ((*(unsigned short *)(s2 + 0x3AC) & 1) != 0) {
                 if (*(int *)(s2 + 0x5F0) != 0) {
                     *(int *)(s2 + 0x5F0) = 0;
@@ -114,8 +113,8 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
             char *tbl;
             *(char *)(s2 + 0x617) = 1;
             moveMotion(s2);
-            cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-            cObjBase_addNullSpeed(s2, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
             if (cCoreSave_getGameLevel(&D_00569B70) >= 2) {
                 float t = *(float *)(s2 + 0x600) - *(float *)(s2 + 0x5A8);
                 *(float *)(s2 + 0x600) = t;
@@ -155,8 +154,8 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
                 *(char *)(s2 + 0x2F6) = 0;
                 *(char *)(s2 + 0x2F7) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-            cObjBase_addNullSpeed(s2, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
             break;
         case 6: {
             int nb;
@@ -180,8 +179,8 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
             if (moveMotion(s2) != 0) {
                 *(unsigned char *)(s2 + 0x2F6) = 2;
             }
-            cObjBase_addNullSpeed_Rotation(s2, 1.0f);
-            cObjBase_addNullSpeed(s2, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s2, 1.0f);
             break;
     }
 }

@@ -9,7 +9,9 @@ void cOmSub_setVibration(cOmSub *self, unsigned int frames, unsigned int period,
                          float z)
 {
     self->flags |= COMSUB_F_VIBRATE;
-    /* both barriers keep retail's order: flag, frames, then the int-to-float of period; without either the stores interleave */
+    /* Only to match: both barriers keep retail's order: flag, frames, then the int-to-float of
+     * period. Without them 12 words differ (of 15), without the first 9, without the second 7;
+     * the plain statements match in none of their 720 orders. */
     do {
     } while (0);
     self->vibFrames = (int)frames;

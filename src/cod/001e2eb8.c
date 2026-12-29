@@ -3,9 +3,9 @@
 #include "godhand/effectPos.h"
 #include "godhand/cGameObj.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/Slot1.h"
 
 extern void LayerScreen_hideLayers(char *a0, int a1);
-extern void Slot2_selectMark(char *a0, int a1, int a2, int a3);
 extern void MarkObj_setMarkFlag(char *a0, int a1, int a2);
 
 __attribute__((section(".text.func_001E2EB8")))
@@ -25,7 +25,7 @@ void func_001E2EB8(char *a0)
         *(int *)(a0 + 0xC) += 1;
         break;
     case 1:
-        Slot2_selectMark(a0, *(unsigned short *)(a0 + 0x494), 1, 1);
+        Slot2_selectMark((Slot1 *)a0, *(unsigned short *)(a0 + 0x494), 1, 1);
         MarkObj_setMarkFlag(a0, 0, 1);
         *(int *)(a0 + 0x10) = 0x78;
         *(int *)(a0 + 0xC) += 1;
@@ -38,7 +38,7 @@ void func_001E2EB8(char *a0)
             done = 1;
         }
         if ((done & 0xFF) != 0) {
-            Slot2_selectMark(a0, *(unsigned short *)(a0 + 0x494), 0, 0);
+            Slot2_selectMark((Slot1 *)a0, *(unsigned short *)(a0 + 0x494), 0, 0);
             *(int *)(a0 + 0xC) += 1;
         }
         break;

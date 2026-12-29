@@ -1,18 +1,19 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSubScr.h"
 
 __attribute__((section(".text.func_0015FD18")))
-int func_0015FD18(void *a0, int key) {
-    int i = 0;
-    int *p;
-    int off;
-    if (key == -1) return 0;
-    p = (int *)a0;
-    for (; i < 9; i++) {
-        off = i * 8;
-        if (*p == key) return *(int *)((char *)a0 + off + 4);
-        p += 2;
+struct cIDObj *func_0015FD18(cSubScr *self, int kind) {
+    int i;
+    if (kind == -1) return 0;
+    for (i = 0; i < SUBSCR_ENTS; i++) {
+        if (self->ents[i].kind == kind) return self->ents[i].screen;
     }
     return 0;
+}
+
+__attribute__((section(".text.Obj0000_Call_func_0015FD18_Field_48_161288")))
+struct cIDObj *Obj0000_Call_func_0015FD18_Field_48_161288(cSubScr *self) {
+    return func_0015FD18(self, self->kind);
 }
 
 __attribute__((section(".text.func_0028ED28")))

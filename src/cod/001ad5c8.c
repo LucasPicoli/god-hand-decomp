@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_001AD5C8, two-phase gimmick move: on a trigger start the rise or the slide with its sound,
  * then run the move and reset the phase bytes when it ends. */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmFadeProp.h"
 #include "godhand/cOmSub.h"
 #include "godhand/cSnd.h"
 
@@ -8,30 +9,14 @@
 #define GIMMICK_END_SE    0x83
 #define GIMMICK_MOVING    0x100         /* flags2 bit set while the move runs */
 
-/* A gimmick that rises or slides once when triggered. */
-typedef struct cOmGimmickMove {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x600 - 0x5E0];
-    int slide;                          /* 0x600 0 rises, otherwise slides */
-    char unk604[0x60D - 0x604];
-    unsigned char triggered;            /* 0x60D set by the trigger, cleared when the move ends */
-    unsigned char moving;               /* 0x60E */
-    char unk60F[0x630 - 0x60F];
-    cOmSub move;                        /* 0x630 */
-    float dist;                         /* 0x790 how far it rises or slides */
-} cOmGimmickMove;
-
-typedef char cOmGimmickMove_dist_check[(int)&((cOmGimmickMove *)0)->dist == 0x790 ? 1 : -1];
-
-
-static inline cOmBase *getPart(cOmGimmickMove *self, int i)
+static inline cOmBase *getPart(cOmFadeProp *self, int i)
 {
     int frame[3];
 
     return cOmBase_childAt(&self->base, frame, i);
 }
 
-static inline void movePart(cOmGimmickMove *self)
+static inline void movePart(cOmFadeProp *self)
 {
     float v[4];
     float z;
@@ -46,7 +31,7 @@ static inline void movePart(cOmGimmickMove *self)
     cOmSub_setVibration(&self->move, 0, 5, z, 1.0f, 2.0f);
 }
 
-static inline void resetPart(cOmGimmickMove *self)
+static inline void resetPart(cOmFadeProp *self)
 {
     self->base.mode = 0;
     self->base.phase = 0;
@@ -55,7 +40,7 @@ static inline void resetPart(cOmGimmickMove *self)
 }
 
 __attribute__((section(".text.func_001AD5C8")))
-void func_001AD5C8(cOmGimmickMove *self)
+void func_001AD5C8(cOmFadeProp *self)
 {
     switch (self->base.phase) {
     case 0:

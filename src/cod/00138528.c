@@ -1,6 +1,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 extern char D_003C532F;
 
 __attribute__((section(".text.ClearWordPair_201AD0")))
@@ -165,8 +166,6 @@ void ADXB_CopyExtraBufMono(short *a0, int a1, int a2, int a3) {
     memcpy2(a0, a0 + a1, a3);
 }
 
-extern int Forward33B568_33B658(void);
-extern int Forward33B5C8_33B670(void);
 
 __attribute__((section(".text.Forward33B658_33E678")))
 void Forward33B658_33E678(void) {
@@ -184,23 +183,23 @@ int Forward3B0640_33F3D0(int a0, int a1, int a2, int a3) {
 }
 
 __attribute__((section(".text.Forward33B658_3403C8")))
-int Forward33B658_3403C8(void) {
-    return Forward33B568_33B658();
+void Forward33B658_3403C8(void) {
+    Forward33B568_33B658();
 }
 
 __attribute__((section(".text.Forward33B670_3403E0")))
-int Forward33B670_3403E0(void) {
-    return Forward33B5C8_33B670();
+void Forward33B670_3403E0(void) {
+    Forward33B5C8_33B670();
 }
 
 __attribute__((section(".text.Forward3A52F0_3406B0")))
-int Forward3A52F0_3406B0(int a0, int a1, int a2, int a3) {
-    return func_003A52F0(a0, 0, 0x2C, a3);
+void Forward3A52F0_3406B0(void *enc) {
+    func_003A52F0(enc, 0, 0x2C);
 }
 
 __attribute__((section(".text.Forward33B790_340AE8")))
-int Forward33B790_340AE8(int a0, int a1, int a2, int a3) {
-    return SVM_CallErr1(a0, a1, a2, a3);
+void Forward33B790_340AE8(const char *msg) {
+    SVM_CallErr1(msg);
 }
 
 /* writes both the StoreMotionParams_2609E0 and Set_Fields_1884_1894_2609F8 field blocks. */

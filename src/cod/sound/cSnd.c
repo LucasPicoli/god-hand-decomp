@@ -3,7 +3,6 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
-#define CSND_HIT(s) (*(cBgmHit **)((char *)(s) + 0x24))
 
 /* Plays a sound-effect slot on a free voice, at pos or, when pos is 0, at the origin. */
 __attribute__((section(".text.cSnd_SeCall")))
@@ -18,8 +17,7 @@ int cSnd_SeCall(cSnd *self, int slot, short key1, float *pos, unsigned int idA, 
         return 0;
     if (pos == 0)
         return cSndSeVoice_StartAtOrigin(voice, (short)slot, key1, (short)idA, (short)idB, 0, 0);
-    /* cast: cSndSeVoice_BindMtx takes the address as an int (002cd310.c:96) */
-    return cSndSeVoice_BindMtx(voice, (short)slot, key1, (int)pos, idA, idB);
+    return cSndSeVoice_BindMtx(voice, (short)slot, key1, pos, idA, idB);
 }
 
 /* Finds the first emergency-pool slot whose entry is alive, belongs to this owner and is not busy. */
@@ -311,17 +309,17 @@ void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id)
     cBgmHitEnt *ent;
     unsigned int i;
 
-    if (CSND_HIT(self) == 0)
+    if (self->hit == 0)
         return;
     /* cast: the table starts with its tag, unk00 */
-    if (func_003A5678((const char *)CSND_HIT(self), D_0044D100) != 0)
+    if (func_003A5678((const char *)self->hit, D_0044D100) != 0)
         return;
-    if (CSND_HIT(self)->version != 1.3f)
+    if (self->hit->version != 1.3f)
         return;
-    if (CSND_HIT(self)->entNum == 0)
+    if (self->hit->entNum == 0)
         return;
-    ent = CSND_HIT(self)->ent;
-    for (i = 0; i < CSND_HIT(self)->entNum; i++) {
+    ent = self->hit->ent;
+    for (i = 0; i < self->hit->entNum; i++) {
         if (ent->id == id) {
             if (on == 1)
                 ent->flags |= 1;

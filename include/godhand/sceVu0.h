@@ -17,7 +17,7 @@ typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 extern void sceVu0DivVector(void *v0, void *v1, float q);
 
 /* v0 = m0 * v1 (v0 may be v1). */
-extern void sceVu0ApplyMatrix(void *v0, void *m0, void *v1);
+extern void sceVu0ApplyMatrix(void *v0, const void *m0, const void *v1);
 
 /* v0 = the screen position of v1 through m0, in 12.4 fixed point (0030ab48.c). */
 void sceVu0RotTransPers(void *v0, void *m0, void *v1, int mode);
@@ -46,7 +46,7 @@ void sceVu0UnitMatrix(void *m);
 /* out = the view matrix of a camera at p looking along zd with up yd. */
 void sceVu0CameraMatrix(void *out, void *p, void *zd, void *yd);
 /* dst = the matrix src (sceVu0CopyMatrix). */
-void func_0030A548(void *dst, void *src);
+void func_0030A548(void *dst, const void *src);
 /* v0 = v1 (all four components). */
 void sceVu0CopyVector(void *v0, void *v1);
 /* m0 = m1 turned by ry about the y axis. */

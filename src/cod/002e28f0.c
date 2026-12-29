@@ -2,13 +2,13 @@
 
 extern float capVu0LengthSq(void *a0);
 extern float capVu0Atan2(float y, float x);
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void cNode_setTranslationFromWorld(void *self, void *v);
 
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cNode.h"
 

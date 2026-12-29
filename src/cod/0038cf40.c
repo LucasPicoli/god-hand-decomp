@@ -10,8 +10,6 @@ extern int _IO_least_marker(struct _IO_FILE *fp);
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */
 
-extern void *func_003A51F4(void *d, const void *s, unsigned int n); /* memmove */
-
 /* libio genops.c :: _IO_unbuffer_all */
 __attribute__((section(".text._IO_unbuffer_all")))
 void _IO_unbuffer_all(void) {

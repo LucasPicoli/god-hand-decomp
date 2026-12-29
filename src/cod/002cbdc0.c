@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/SndReq.h"
+#include "godhand/seqNode.h"
+#include "godhand/sndTiming.h"
 
-extern char D_0076A7D4[];
-extern char D_0076A790[];
-extern char D_0076E590[];
 
 /* Pushes a call onto the recent-call ring. */
 __attribute__((section(".text.cSnd_SeRecentPush")))
@@ -19,12 +19,10 @@ void cSnd_SeRecentPush(cSnd *self, int a, int b, int key)
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
-typedef struct { char b[0x20]; } T32;
-
 
 __attribute__((section(".text.SdeSystemEfxGet")))
-void SdeSystemEfxGet(short i, void *dst) {
-    *(T32 *)dst = *(T32 *)(D_0076A7D4 + i * 0x20);
+void SdeSystemEfxGet(short i, SndCore *dst) {
+    *dst = D_0076A7D4[i];
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
@@ -32,48 +30,49 @@ void SdeSystemEfxGet(short i, void *dst) {
 
 __attribute__((section(".text.SdePlayVolReset")))
 void SdePlayVolReset(unsigned char f) {
-    char *p;
-    p = D_0076A790;
+    SndTiming *sys;
+    sys = &D_0076A790;
     if (f & 1)
-        *(unsigned short *)(p + 0x22) |= 1;
+        sys->lumpFlag |= 1;
     if (f & 2)
-        *(unsigned short *)(p + 0x22) |= 4;
+        sys->lumpFlag |= 4;
     if (f & 4)
-        *(unsigned short *)(p + 0x22) |= 0x10;
+        sys->lumpFlag |= SNDSYS_LUMP_KIND4_MODE1;
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 
 
 __attribute__((section(".text.SdeStrExeSearchByWorkId")))
-void *SdeStrExeSearchByWorkId(short key) {
-    char *p;
-    char *end;
+SndReq *SdeStrExeSearchByWorkId(short workId) {
+    SndReq *p;
+    SndReq *end;
     p = D_0076E590;
-    end = D_0076E590 + 0x380;
+    end = D_0076E590 + SNDREQ_NUM;
     do {
-        if (*(unsigned short *)p != 0 && (*(unsigned char *)(p + 8) & 0x10) == 0 &&
-            *(short *)(p + 0xC) == key)
+        if (p->used != 0 && (p->flags & SNDREQ_F_COMMAND) == 0 &&
+            p->workId == workId)
             return p;
-        p += 0x70;
+        p++;
+        /* (int): a signed address compare, as retail makes */
     } while ((int)p < (int)end);
     return 0;
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.func_0037C160")))
-void func_0037C160(char *d, char *s) {
-    *(unsigned short *)(d + 0x00) = *(unsigned short *)(s + 0x00);
-    *(unsigned char *)(d + 0x04) = *(unsigned char *)(s + 0x0C);
-    *(unsigned char *)(d + 0x05) = *(unsigned char *)(s + 0x0D);
-    *(int *)(d + 0x0C) = 0;
-    *(int *)(d + 0x10) = *(int *)(s + 0x04);
-    *(int *)(d + 0x14) = *(int *)(s + 0x08);
-    *(unsigned short *)(d + 0x18) = *(unsigned short *)(s + 0x12);
-    *(unsigned short *)(d + 0x1A) = *(unsigned short *)(s + 0x20);
-    *(unsigned short *)(d + 0x1C) = *(unsigned short *)(s + 0x22);
-    *(unsigned char *)(d + 0x1E) = *(unsigned char *)(s + 0x28);
-    *(unsigned short *)(d + 0x06) = *(unsigned short *)(s + 0x48);
+void func_0037C160(SeqLink *link, SeqCmd *c) {
+    link->flags = c->used;
+    link->cmdFlags = c->flags;
+    link->kind = c->mask;
+    link->age = 0;
+    link->owner = c->owner;
+    link->slotId = c->slotId;
+    link->link = c->link;
+    link->bank = c->tbl.bank;
+    link->reqNo = c->tbl.reqNo;
+    link->prio = c->tbl.prioNo;
+    link->bankEnt = c->tbl.bankEnt;
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */

@@ -2,6 +2,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/DispMgr.h"
+#include "godhand/newlibString.h"
 
 extern int D_003C23A4;
 extern int D_003BD930;
@@ -17,7 +18,6 @@ extern unsigned char D_0071B940[];
 extern unsigned char D_00741940[];
 extern unsigned char D_00741960[];
 extern unsigned char D_00741980[];
-extern void func_003A52F0(void *, int, int);
 
 __attribute__((section(".text.func_00302930")))
 void func_00302930(void *a0, int a1, int a2) {

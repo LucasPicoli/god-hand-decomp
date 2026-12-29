@@ -1,6 +1,6 @@
 #include "godhand/sftim.h"
 #include "godhand/globals.h"
-extern void MWSFSVM_Error(char *msg);
+#include "godhand/mwsfd.h"
 extern int MWSFD_GetUsePicUsr(void);
 extern int SUD_AnalyTypeDivField(void *usr, int size);
 

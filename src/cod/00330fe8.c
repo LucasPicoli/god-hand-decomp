@@ -1,51 +1,25 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criCbTbl.h"
+#include "godhand/iopReq.h"
 #include "godhand/mwsfsvr.h"
+#include "godhand/globals.h"
 
 extern void srd_reset_obj(void);
 extern int mwsfd_ExecSvrHndl(int *hn);
 
 /* cri_srd.c SRD_Create. cygnus-2.96 with -freorder-blocks dropped. */
 
-typedef signed char Sint8;
-typedef char Char8;
-typedef int Sint32;
-typedef unsigned int Uint32;
-typedef unsigned long long Uint64;
-
-#include "godhand/libcdvd.h"
-
-/* The CRI sector-read object (cri_srd.c), 0x38 bytes. */
-typedef struct SRD_OBJ {
-    Sint8 used;                 /* 0x00 */
-    Sint8 devtype;              /* 0x01 */
-    Sint8 stat;                 /* 0x02 */
-    Char8 rsv;                  /* 0x03 */
-    Sint32 break_flg;           /* 0x04 */
-    Uint32 d_lsn;               /* 0x08 */
-    Uint32 d_sct;               /* 0x0C */
-    void *d_buf;                /* 0x10 */
-    sceCdRMode d_mode;          /* 0x14 */
-    void *h_buf;                /* 0x18 */
-    Uint64 h_byte;              /* 0x20 */
-    Uint64 h_skpos;             /* 0x28 */
-    int h_fd;                   /* 0x30 */
-    int err_code;               /* 0x34 */
-} SRD_OBJ, *SRD;
-
-#define SRD_STAT_STOP   0
-
-extern SRD_OBJ D_003D8410;      /* srd_obj, the only object */
-extern volatile Sint32 D_003D8470;   /* srd_create_cnt; volatile keeps the lui+addiu address and the slot order retail has */
+/* srd_create_cnt; volatile keeps the lui+addiu address and the slot order retail has */
+extern volatile int D_003D8470;
 
 
 
 /* Takes the one sector-read object if it is free; NULL when it is in use. */
 __attribute__((section(".text.SRD_Create")))
-SRD SRD_Create(void)
+IopReq *SRD_Create(void)
 {
-    SRD srd;
-    SRD srdhn;
+    IopReq *srd;
+    IopReq *srdhn;
 
     srdhn = 0;
     Forward33B568_33B688();
@@ -53,8 +27,8 @@ SRD SRD_Create(void)
     if (srd->used == 0) {
         srd_reset_obj();
         srd->used = 1;
-        srd->rsv = -1;
-        srd->stat = SRD_STAT_STOP;
+        srd->unk03 = -1;
+        srd->state = SRD_STAT_IDLE;
         D_003D8470++;
         srd->break_flg = 0;
         srdhn = srd;
@@ -66,7 +40,6 @@ SRD SRD_Create(void)
 /* cygnus-2.96, -freorder-blocks dropped. hn points at a handle whose first word is its id. */
 #define MWSFSVR_ON  1               /* D_003EC7DC: the server runs */
 
-extern int D_003EC7DC;              /* server state, also the id a live handle carries */
 extern char D_00459378[];           /* error text for a null handle */
 
 extern int func_00349720(int *hn);       /* the handle's word at 0x60 */

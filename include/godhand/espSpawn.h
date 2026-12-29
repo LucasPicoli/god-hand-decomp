@@ -25,27 +25,23 @@ typedef struct estHeader {
 } estHeader;
 typedef char estHeader_size_check[sizeof(estHeader) == 0x10 ? 1 : -1];
 
-/* A pooled emitter as func_003066D0 sees it: only the start method. */
+/* An emitter's method table as func_003066D0 sees it: only the start method. */
 typedef struct espSpawnVt {
     char unk00[0x18];
     short startDelta;                   /* 0x18 */
     short pad1A;
     int (*start)(void *self);           /* 0x1C */
 } espSpawnVt;
-typedef struct espPooled {
-    char unk00[0xF0];
-    espSpawnVt *vt;                     /* 0xF0 */
-} espPooled;
 
-/* The event object of that id, its address as an int (001f7cc8.c). */
-int getEventObjPtr(unsigned int id);
+/* The event object of that packed id, 0 when there is none (001f7cc8.c). */
+cObj *getEventObjPtr(unsigned int id);
 /* Take an emitter of that kind from the pool; 0 when none is free. Assembly. */
-espPooled *func_00300458(int kind);
+espEmitter *func_00300458(int kind);
 /* Set the emitter up for one record; 0 on failure. Assembly. */
-int func_00303A30(espPooled *h, espSpawn *rec, cObj *obj, cObj *follow, cEffectParam *param,
+int func_00303A30(espEmitter *h, espSpawn *rec, cObj *obj, cObj *follow, cEffectParam *param,
                   int kind, int handle, unsigned short id);
 /* Return an emitter to the pool (002909b8.c). */
-void func_003005D8(char *h);
+void func_003005D8(espEmitter *h);
 
 /* Start the records of recs[0..num-1] whose group is param's unk74 (0 without
  * param). With EFFECT_PARAM_EVENT_OWNER in param's flags, each record's event

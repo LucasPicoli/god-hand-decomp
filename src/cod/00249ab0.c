@@ -1,6 +1,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,8 +11,6 @@ extern char *Getplayer(void);
 extern void cEm00_orbitAnchorBlend(void *a0, float f12);
 extern float fRand0_1(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 /* Phase machine on the step byte, 6 case labels. Calls capVu0MagnitudeSqXZ, Getplayer,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, func_00281260, ClearBytes2F4To2F7_283170 and 6
@@ -51,8 +50,8 @@ __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
 
             cEm00_orbitAnchorBlend(self, 0.0f);
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (D_005CB010 != 0) {
                 self->phase = 0x6B;
                 self->mode = 0;
@@ -124,8 +123,8 @@ __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
             }
             func_00249770(self, self->timer2 * self->speedRate);
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (D_005CB010 != 0) {
                 self->step = 4;
             }
@@ -166,8 +165,8 @@ __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
             }
             func_00249770(self, self->timer2 * self->speedRate);
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         }
     }

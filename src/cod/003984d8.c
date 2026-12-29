@@ -2,6 +2,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
+#include "godhand/eeKernelFn.h"
 
 extern int  sceSifCheckStatRpc(void *cd);
 extern void _sceCd_Poff_Intr(void *a, void *b);
@@ -12,7 +13,6 @@ extern int DeleteSema(int sema);
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 
-extern void func_003B1F28(const char *fmt);      /* scePrintf */
 extern void DelayThread(int usec);             /* DelayThread */
 
 
@@ -34,7 +34,6 @@ int sceCdSyncS(int mode)
 extern char D_003F9810;      /* _sceCd_cd_ncmd (sceSifClientData; pass &) */
 extern int  D_003F8674;      /* _sceCd_ncmd_num */
 
-extern void func_003B1F28(const char *fmt);      /* scePrintf */
 extern void DelayThread(int usec);             /* DelayThread */
 
 
@@ -133,7 +132,6 @@ void _sceCd_cd_callback(volatile int *arg)
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: cmd_sem_init */
 
-extern int CreateSema(struct SemaParam *p);
 
 extern volatile int D_003F8668;      /* _sceCd_ncmd_semid */
 extern volatile int D_003F866C;      /* _sceCd_scmd_semid */

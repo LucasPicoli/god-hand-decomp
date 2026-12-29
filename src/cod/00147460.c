@@ -1,11 +1,12 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/stageSet.h"
+#include "godhand/cIDBase.h"
+#include "godhand/drawQueue.h"
 
-extern void cIDBase_trans(void *);
 extern void func_00155AE8(int pkt, int id, int buf);
 extern char D_0041DCC8[];
 extern void __builtin_delete(void);
-extern int D_007476B0;
 extern int D_00747A34;
 
 __attribute__((section(".text.ForwardIfStateActive_147460")))
@@ -15,7 +16,7 @@ void ForwardIfStateActive_147460(char *a0) {
     v1 = a0[0xB8];
     if (v1 >= 5) return;
     if (v1 <= 0) return;
-    cIDBase_trans(a0);
+    cIDBase_trans((cIDBaseObj *)a0);
 }
 
 __attribute__((section(".text.InitPtrField80AndForward_1474A0")))
@@ -42,9 +43,10 @@ int Forward149400_1492E8(int a0) {
 }
 
 __attribute__((section(".text.GetActiveState_149310")))
-int GetActiveState_149310(void) {
+struct cModelNode *GetActiveState_149310(void) {
     if (D_00747A34 & 0x40000) {
         return 0;
     }
-    return EntPool_allocClear(D_00466448);
+    /* the cast: globals.h declares the pool as char[] */
+    return EntPool_allocClear((struct EntPool *)D_00466448);
 }

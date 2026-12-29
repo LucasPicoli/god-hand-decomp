@@ -6,16 +6,14 @@
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
 extern int cEmManage_ckEmNear(cEmManage *self, cVec *pos, cEmActor *skip, float radius);
 extern int cEmManage_ckEnemyActiveNear(cEmManage *self, cVec *pos, float radius);
 extern void cEmManage_damageEma2Near(cEmManage *self, cVec *pos);
 extern struct cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void func_002A74E0(void *a0, void *a1, int a2);
-extern unsigned char func_002A7CA0(cGameObj *self, cVec *out);
-extern int irand(void);
 
 /* Ends the guard: half the time phase 0x6B, else func_002705D8 picks the next action. */
 static inline void Em_leaveGuard(cEm00 *self)
@@ -124,7 +122,7 @@ void func_0023F028(cEm00 *self)
         if (self->stepArg == 0) {
             if (self->playerDist < 64.0f && (D_007474A0.frame & 7) == (self->unk17D0 & 7)) {
                 self->emFlags2 &= ~CEM00_FLAG2_STORED_WAIT;
-                func_002A74E0(self, Getplayer()->pos, 1);
+                func_002A74E0((cGameObj *)self, Getplayer()->pos, 1);
                 if (func_002A7CA0((cGameObj *)self, &self->unk16A0) != 0) {
                     self->emFlags2 |= CEM00_FLAG2_STORED_WAIT;
                 }

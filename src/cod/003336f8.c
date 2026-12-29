@@ -2,13 +2,8 @@
  * are searched and read through libcdvd with progress codes in the history ring. */
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
-typedef struct CdlFile {
-    unsigned int lsn;                   /* 0x00 */
-    unsigned int size;                  /* 0x04 */
-    char name[16];                      /* 0x08 */
-    unsigned char date[8];              /* 0x18 */
-    unsigned int flag;                  /* 0x20 */
-} CdlFile;                         /* 0x24 */
+#include "godhand/newlibString.h"
+#include "godhand/iopReq.h"
 
 typedef struct DrvName {
     char c[5];
@@ -16,16 +11,14 @@ typedef struct DrvName {
 
 extern int strcasecmp(const char *a, const char *b);
 extern int htci_load_flist(char *path, void *buf);
-extern void *func_003A52F0(void *dst, int c, int n);
 extern void dvci_conv_fname(char *path, char *out);
-extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
-extern int dvCiCdSearchFile(CdlFile *file, char *name);
+extern int dvCiCdSearchFile(sceCdlFILE *file, char *name);
 
 __attribute__((section(".text.load_flist")))
 int load_flist(char *path, void *buf)
 {
-    CdlFile file;
+    sceCdlFILE file;
     sceCdRMode mode;
     char drv[5];
 

@@ -47,4 +47,10 @@ static __inline__ void ClrBit(int *w, int b)
     }
 }
 
+/* Bit i of a bit array, bit 0 being the top bit of the first word (srlv of 0x80000000). */
+static __inline__ int TestBitArray(const unsigned int *bits, unsigned int i)
+{
+    return (bits[i >> 5] & (0x80000000U >> (i & 0x1F))) != 0;
+}
+
 #endif /* GODHAND_BITWORD_H */

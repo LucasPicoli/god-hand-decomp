@@ -1,8 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmSub.h"
 
-extern void func_001C7310(cOmSub *self);
-extern void cOmSub_setReverse(cOmSub *self, int on);
 
 /* Initialise a sub-object: byte header, scale from the unsigned count, two positions, two sizes (each stored twice), then run the two setup calls and clear the reverse flag. */
 __attribute__((section(".text.SubInit_init")))

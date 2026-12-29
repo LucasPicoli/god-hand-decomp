@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDBase.h"
+#include "godhand/cSpline.h"
 
-extern const float D_003BD880[4];
 
 /* Put a cIDBase in its empty state: no entries, not stopped or hidden, the
  * two vectors copied from D_003BD880, default scale and colour mode. */
@@ -27,12 +27,12 @@ void cIDBase_clear(cIDBaseObj *self) {
 
     d1 = self->vecA;
     i = 3;
-    src1 = D_003BD880;
+    src1 = &D_003BD880.x;
     for (; i != -1; i--) {
         *d1++ = *src1++;
     }
 
-    src2 = D_003BD880;
+    src2 = &D_003BD880.x;
     d2 = self->vecB;
     j = 3;
     for (; j != -1; j--) {

@@ -3,12 +3,12 @@
 #include "godhand/cEma2.h"
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
+#include "godhand/cModelSetup.h"
 
 extern int GetEm00CharIndex(int type, int sub);
 extern void Obj0000_Set_Field_424_1595E8(int *self, int v);
-extern void *SearchData(void *pack, void *name, int which);
 extern void cModel_setTextureExchange(void *model, void *texSet, void *tex, int arg);
-extern int cModel_setupModel(void *model, void *mdl, void *tex, int a3, int t0);
 
 __attribute__((section(".text.func_00288DA8")))
 int func_00288DA8(cEma2 *self)
@@ -60,6 +60,6 @@ int func_00288DA8(cEma2 *self)
         cModel_setTextureExchange(self, tex, (void *)EM_RES_REC((int)pack, 0x1C), 0);
     }
     if (tex != 0)
-        return cModel_setupModel(self, mdl, tex, 0, 0);
+        return cModel_setupModel((cModel *)self, mdl, tex, 0, 0);
     return 0;
 }

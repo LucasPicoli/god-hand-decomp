@@ -3,13 +3,13 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/rand.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern int irand(void);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
 
 /* Phase machine on the step byte, 2 case labels. Calls func_002A8578, cSnd_SeCall_2CBA48,
  * GetSeqSEBase, moveMotion. */
@@ -122,7 +122,7 @@ __attribute__((section(".text.func_00288660"))) void func_00288660(cEm00 *self)
                 self->stepArg = 0;
             }
             cModel_calcNullPart(self);
-            Add_nullspeed(self);
+            Add_nullspeed((cObjBase *)self);
             break;
         }
     }

@@ -5,12 +5,11 @@
 #include "godhand/globals.h"
 #include "godhand/cEm00.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/pl00Fn.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern char *func_002DDAB0(int a0, float f, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_00102DE8")))
 void func_00102DE8(void *a0){ char *s0=(char*)a0; int p1,p2;
@@ -28,8 +27,8 @@ void func_00102DE8(void *a0){ char *s0=(char*)a0; int p1,p2;
  case 1:
   if(moveMotion(s0)!=0){ *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f); break; } }
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f); break; } }
 
 __attribute__((section(".text.func_0023F970")))
 void func_0023F970(void *a0){ char *s2=(char*)a0; int v0,p1,p2,t0;
@@ -42,8 +41,8 @@ void func_0023F970(void *a0){ char *s2=(char*)a0; int v0,p1,p2,t0;
   *(unsigned char*)(s2+0x2F6)=*(unsigned char*)(s2+0x2F6)+1;
  case 1:
   if(moveMotion(s2)!=0){ func_002705D8(s2); }
-  cObjBase_addNullSpeed_Rotation(s2,1.0f);
-  cObjBase_addNullSpeed(s2,1.0f); break; }
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s2,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s2,1.0f); break; }
  if(*(int*)(s2+0x6EC)==0){
   if(*(unsigned short*)(s2+0x3AC)&1){
    char *a=func_002DDAB0(*(int*)(s2+0xF0),1.5f,1);
@@ -71,8 +70,8 @@ void func_001AB8F8(void *a0){ char *s0=(char*)a0; char *g; T3 c; T3 t;
  case 1:
   if(moveMotion(s0)!=0){ *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f); break; } }
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f); break; } }
 
 __attribute__((section(".text.func_00237F98")))
 void func_00237F98(void *a0){ char *s0=(char*)a0; int v0;
@@ -88,8 +87,8 @@ void func_00237F98(void *a0){ char *s0=(char*)a0; int v0;
   *(int*)(s0+0x16D0)|=0x10000;
   if(moveMotion(s0)!=0){ *(int*)(s0+0x16D0)&=0xFFFEFFFF; *(unsigned char*)(s0+0x2F5)=0x6C; *(unsigned char*)(s0+0x2F4)=0;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f); break; } }
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f); break; } }
 
 __attribute__((section(".text.func_0010CB10")))
 void func_0010CB10(void *a0){ char *s0=(char*)a0; char *t0; int p1,p2; void *fl;
@@ -110,8 +109,8 @@ void func_0010CB10(void *a0){ char *s0=(char*)a0; char *t0; int p1,p2; void *fl;
   *(float*)(s0+0x15F0)=D_003BD488;
   if(moveMotion(s0)!=0){ pl00_clearMotionCam(s0,1,0); *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f);
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f);
   func_00123938(s0,1); break; } }
 
 __attribute__((section(".text.func_00236ED0")))
@@ -128,8 +127,8 @@ void func_00236ED0(void *a0){ char *s0=(char*)a0; int v0;
  case 1:
   if(moveMotion(s0)!=0){ *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0x6C;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f); break;
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f); break;
  case 2: v0=*(int*)(s0+0x304);
   *(char*)(s0+0x1864)=0;
   func_002A8578(s0,*(int*)(v0+0x1BA8)+v0,*(int*)(v0+0x1BAC)+v0,0,0.0f,0,0);
@@ -137,5 +136,5 @@ void func_00236ED0(void *a0){ char *s0=(char*)a0; int v0;
  case 3:
   if(moveMotion(s0)!=0){ *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0x6C;
    *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
-  cObjBase_addNullSpeed_Rotation(s0,1.0f);
-  cObjBase_addNullSpeed(s0,1.0f); break; } }
+  cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
+  cObjBase_addNullSpeed((cObjBase *)s0,1.0f); break; } }

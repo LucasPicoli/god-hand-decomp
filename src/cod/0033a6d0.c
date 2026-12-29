@@ -1,14 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
+#include "godhand/mwsfd.h"
 
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
-extern void Forward33B658_3403C8(void);
 extern void pl2enc_SetPos(void *a0, int a1, int a2);
-extern void Forward33B670_3403E0(void);
 extern void func_00345090(void);
-extern int SFD_SetCond(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_0033A6D0")))
 void func_0033A6D0(SjUni *sj, int id, int len, SjChunk *ck) {

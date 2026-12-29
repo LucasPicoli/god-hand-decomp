@@ -1,6 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 
-typedef unsigned long u_long;
+#include "godhand/eetypes.h"
 typedef struct { u_long r[5]; } sceGsDispEnv;
 typedef struct { u_long r[2]; } sceGifTag;
 typedef struct {

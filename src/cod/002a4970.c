@@ -2,12 +2,12 @@
  * (slots 0, 1, 4) for language 0, two (slots 0, 4) for languages 1-6, then clears the font's pending count. */
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 typedef struct FontWork {
     char pad00000[0x2A08C];
     int pending;                        /* 0x2A08C */
 } FontWork;
 
-extern void *SearchData(void *pack, char *name, int index);
 extern void cFont_setTextureAddr(FontWork *font, int slot, void *tex, void *clut);
 
 __attribute__((section(".text.func_002A4970")))

@@ -5,24 +5,19 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cObj.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/pl00Fn.h"
+#include "godhand/effectPos.h"
 
-extern unsigned int Rnd(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void CallWithAndClearField698_12AC28(void *a0);
-extern void func_0012B928(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern float Adjust_theta(float f12);
-extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern void KillEffect(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_00278690")))
 void func_00278690(void *a0)
@@ -34,7 +29,7 @@ void func_00278690(void *a0)
         float r = 0.0f;
         char *b;
         if (s0->stepArg == 0) {
-            r = (float)(int)(Rnd() % 0xF0);
+            r = (float)(int)((unsigned int)Rnd() % 0xF0);
         }
         b = s0->pack;
         s0->stepArg = 1;
@@ -48,8 +43,8 @@ void func_00278690(void *a0)
             }
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     case 2: {
         char *b = s0->pack;
@@ -63,8 +58,8 @@ void func_00278690(void *a0)
             }
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
     f = *(float *)((char *)s0 + 0x618);
@@ -128,8 +123,8 @@ void func_0011A060(void *a0)
             s1->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     if (func_00123938(s1, 1) != 0) {
@@ -177,8 +172,8 @@ void func_00248FE0(void *a0)
             s0->step = 2;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     case 2: {
         t = Obj0000_Get_Byte_17C3_NZ_2_276468(s0) & 0xFFFF;
@@ -215,8 +210,8 @@ void func_00248FE0(void *a0)
             func_002705D8(s0);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }

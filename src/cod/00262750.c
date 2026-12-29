@@ -96,7 +96,7 @@ void cEm00_armAttackGive(cEm00 *self, unsigned int kind)
     VU0_SQC2_VF0_MEM(&hit, 0);
     {
         /* pos - posA, with both operands bound before the zero store, as
-         * EM_VEC_SUB (0014e818.c) binds them */
+         * CVEC_SET_SUB_Z (cVec.h) binds them */
         cVec *a_ = self->pos;
         cVec *b_ = &self->posA;
 

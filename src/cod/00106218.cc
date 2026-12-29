@@ -12,19 +12,6 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/vecInline.h"
 
-/* Child number idx of b, or 0 when idx is out of range; *frame gets the child count.
- * cOmBase_childAtIdx, whose range test is by value, gives 355 for 359 instructions. */
-static __inline__ cOmBase *childAtRange(cObj *b, int *frame, int idx)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    if (cOmBase_inRange(idx, 0, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* f.ret = *a - *b; CVEC_SUB with the return slot in f, which also holds the child count. */
 #define SUB_TO_RET(a, b)                                        \
     {                                                           \
@@ -98,8 +85,8 @@ CLOTH_AT_INFO *penClothAtMake(cObj *owner, ClothSphere *sph, unsigned int n)
         int noA = sph->boneA;
         int noB = sph->boneB;
         float blend = sph->blend;
-        cOmBase *pa = childAtRange(owner, &f.count, noA);
-        cOmBase *pb = childAtRange(owner, &f.count, noB);
+        cOmBase *pa = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noA, 0);
+        cOmBase *pb = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noB, 0);
 
         /* p0 = boneA's matrix times ofsA */
         {

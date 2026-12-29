@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float D_003BD880[];
+#include "godhand/cSpline.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -19,12 +19,12 @@ void func_00163598(char *s)
         d = (float *)(s + 0x100);
         e = (float *)(s + 0x110);
         b = s + 0x80;
-        d[0] = D_003BD880[0];
-        d[1] = D_003BD880[1];
-        d[2] = D_003BD880[2];
-        e[0] = D_003BD880[0];
-        e[1] = D_003BD880[1];
-        e[2] = D_003BD880[2];
+        d[0] = D_003BD880.x;
+        d[1] = D_003BD880.y;
+        d[2] = D_003BD880.z;
+        e[0] = D_003BD880.x;
+        e[1] = D_003BD880.y;
+        e[2] = D_003BD880.z;
         m = (char **)(b + (s[0xF0] + 8) * 4);
         *(float *)(s + 0x100) = *(float *)(*m + 0x38) + *(float *)(*m + 0x68) * *(float *)(*m + 0x40);
         *(float *)(s + 0x104) = *(float *)(*m + 0x3C);

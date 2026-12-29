@@ -1,6 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/eetypes.h"
+#include "godhand/gameWork.h"
+#include "godhand/gsPacket.h"
 
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
@@ -9,13 +12,6 @@ extern void func_001DD5A0(void *a0, int a1);
 extern void SetBlendField348_1DDBB8(void *a0, int a1);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(char *a0, int a1, int a2);
-extern int D_007474A0;
-extern void PushEntryAtField10000_299868(char *a0, long a1, long a2);
-extern int D_003C1180;
-extern int D_003C118C;
-extern int D_003C11B4;
-extern int D_003C11BC;
-extern int D_00586B80;
 
 __attribute__((section(".text.func_001D79D8")))
 void func_001D79D8(void *a0) {
@@ -87,8 +83,6 @@ void func_001D79D8(void *a0) {
     SetCustomIDNumberIndexed_1DD648(o, 7, *(int *)(o + 0x3034) ? *(int *)(o + 0x3034) * 2 : 2);
 }
 
-typedef unsigned long u_long;
-typedef unsigned int u_int;
 
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmsk) << 32))
@@ -104,10 +98,6 @@ typedef unsigned int u_int;
 
 
 
-extern u_int D_003C11AC;
-
-
-extern u_int D_003C11C8;
 
 
 __attribute__((section(".text.func_0029FAD8")))

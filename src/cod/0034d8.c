@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "godhand/sfdSys.h"
 #include "godhand/SfdLibWork.h"
+#include "godhand/criCbTbl.h"
 /* Struct: CGObj34D8_t — vec3 at +0x24 (CopyVec3); reaches +0x1F44 — likely an accessor view into a large entity object. */
 
 /* ── Forward declarations for external called functions ──────────────────── */
@@ -10,13 +11,11 @@ extern void SJRBF_Finish(void);
 extern void SFPLY_Init(void);
 extern void SFHDS_Init(void);
 extern void func_0034D068(void);
-extern int Forward33B568_33B658(void);
-extern int Forward33B5C8_33B670(void);
 extern int  SFBUF_SetPrepFlg(char *a0, int a1, int a2);
 
 /* Internal forward decl (func_0034DD58 is defined later in this TU
  * but called by Obj34D8_Thunk_DD58 which appears first) */
-extern void func_0034DD58(char *a0);
+extern void func_0034DD58(SfdErrSlot *slot);
 
 /* ── Extern globals ───────────────────────────────────────────────────────── */
 extern char *D_003EE0B8;   /* set by Obj34D8_SetGlobalEE0B8_IfField48 */
@@ -116,16 +115,16 @@ void Obj34D8_ClearTwoWords_1FC(char *a0) {
 
 /* ── Obj34D8_Thunk_DD58: j-thunk → func_0034DD58 (5-insn trampoline) ─────────── */
 __attribute__((section(".text.Obj34D8_Thunk_DD58")))
-void Obj34D8_Thunk_DD58(char *a0) { func_0034DD58(a0); }
+void Obj34D8_Thunk_DD58(SfdErrSlot *slot) { func_0034DD58(slot); }
 
 /* ── func_0034DD58: zero 5 words (0x0..0x10) — natural-order stores match ─── */
 __attribute__((section(".text.func_0034DD58")))
-void func_0034DD58(char *a0) {
-    *(int *)(a0 + 0x0)  = 0;
-    *(int *)(a0 + 0x4)  = 0;
-    *(int *)(a0 + 0x8)  = 0;
-    *(int *)(a0 + 0xC)  = 0;
-    *(int *)(a0 + 0x10) = 0;
+void func_0034DD58(SfdErrSlot *slot) {
+    slot->fn = 0;
+    slot->obj = 0;
+    slot->code = 0;
+    slot->f0C = 0;
+    slot->f10 = 0;
 }
 
 /* ── INCLUDE_ASM("nonmatching") — call_chain + jalr-leaf ─────────────────── */
@@ -237,7 +236,7 @@ long sflib_InitLibWork(SfdSysInit *init)
     MEM_Copy(sys, D_00459760, SFDSYS_DEF_LEN);
     sys->pair = *(SfdSysPair *)init;
     sys->unk198 = 0;
-    Obj34D8_Thunk_DD58(sys->sub19C);
+    Obj34D8_Thunk_DD58(&sys->err);
     SFTIM_Init(sys->sub1B0, init->arg);
     func_0034BA68(sys->sub1BC);
     Obj34D8_ClearTwoWords_1FC((char *)sys);

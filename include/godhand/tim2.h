@@ -2,6 +2,8 @@
 #ifndef GODHAND_TIM2_H
 #define GODHAND_TIM2_H
 
+#include "godhand/gsLoadImage.h"
+
 typedef struct GsTex0 {
     unsigned long TBP0 : 14;
     unsigned long TBW : 6;
@@ -32,11 +34,18 @@ typedef struct Tim2PicHdr {
     unsigned int clutSize;      /* 0x04 */
     unsigned int imageSize;     /* 0x08 */
     unsigned short headerSize;  /* 0x0C */
-    char pad0E[0x13 - 0xE];
+    char pad0E[0x11 - 0xE];
+    unsigned char mipNum;       /* 0x11 images: the picture and its reduced copies (0x3092E0) */
+    char pad12;
     unsigned char imageType;    /* 0x13 */
     unsigned short width;       /* 0x14 */
     unsigned short height;      /* 0x16 */
     GsTex0 tex0;                /* 0x18 */
+    char pad20[0x30 - 0x20];
+    /* From here on only when mipNum is 2 or more. */
+    unsigned long mip1;         /* 0x30 the GS MIPTBP1 value */
+    unsigned long mip2;         /* 0x38 the GS MIPTBP2 value */
+    int mipOfs[1];              /* 0x40 bytes from each image to the next */
 } Tim2PicHdr;
 
 extern int D_0041ED80[];        /* GS pixel format of each TIM2 image type, from 1 (texture bank loads) */
@@ -72,38 +81,6 @@ typedef struct TexUpFile {
     GsTex0 tex0;                /* 0x20 */
 } TexUpFile;
 
-/* A view of gsLoadImage.h's GsLoadImagePacket (0xB0 bytes): this loader
- * copies the prebuilt register set-up at 0x10..0x6F by quadword and patches
- * BITBLTBUF's destination word and reads the IMAGE tag's NLOOP as 32-bit
- * words, which the header's 64-bit fields don't give. */
-typedef union TexUpRegs {
-    long long qw[6];                    /* 128-bit in SN */
-    struct {
-        unsigned long gifTag[2];        /* 0x00 A+D, 4 registers */
-        unsigned int bitbltbufSrc;      /* 0x10 BITBLTBUF source half */
-        unsigned int bitbltbufDst;      /* 0x14 BITBLTBUF destination half (DBP in the low bits) */
-        char pad18[0x50 - 0x18];
-        unsigned int imageTagLo;        /* 0x50 IMAGE GIF tag, NLOOP in the low 15 bits */
-        char pad54[0x60 - 0x54];
-    } r;
-} TexUpRegs;
-
-typedef struct TexUpPacket {
-    unsigned long dmaTag;               /* 0x00 cnt, 6 qwords */
-    int vifFlush;                       /* 0x08 */
-    int vifDirect;                      /* 0x0C DIRECT 6 */
-    TexUpRegs regs;                     /* 0x10 */
-    unsigned long refTag;               /* 0x70 ref to the pixel data */
-    int vifNop;                         /* 0x78 */
-    int vifDirectImage;                 /* 0x7C DIRECT qwc */
-    unsigned long endTag;               /* 0x80 cnt, 2 qwords */
-    int endVifFlush;                    /* 0x88 */
-    int endVifDirect;                   /* 0x8C DIRECT 2 */
-    unsigned long endGifTag[2];         /* 0x90 A+D, 1 register */
-    unsigned long texflush;             /* 0xA0 */
-    unsigned long texflushAddr;         /* 0xA8 */
-} TexUpPacket;
-
-void func_0015DDF8(TexUpPacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *out);
+void func_0015DDF8(GsLoadImagePacket *pkt, TexUpFile *file, int tbp, int cbp, GsTex0 *out);
 
 #endif

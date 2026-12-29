@@ -3,11 +3,10 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
-extern void func_00129718(void *a0, void *a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -44,8 +43,8 @@ void func_00243FA0(cGameObj *s0)
                                          s0->speedRate * 0.19634954f);
         if (moveMotion(s0) != 0)
             *(char *)((char *)s0 + 0x2F6) = s0->step + 1;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 2:
         b = *(int *)((char *)s0 + 0x304);
@@ -68,8 +67,8 @@ void func_00243FA0(cGameObj *s0)
             *(float *)((char *)s0 + 0x600) = 0.3f;
         s0->nullSpeed.z =
             *(float *)((char *)s0 + 0x600) * s0->speedRate;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (func_00270DB0(s0) != 0) {
             o = Getplayer();
             func_00129718(o, s0, 0x12);
@@ -98,8 +97,8 @@ void func_00243FA0(cGameObj *s0)
             (1.0f - s0->speedRate * 0.1f);
         s0->nullSpeed.z =
             *(float *)((char *)s0 + 0x600) * s0->speedRate;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 6:
         b = *(int *)((char *)s0 + 0x304);
@@ -116,8 +115,8 @@ void func_00243FA0(cGameObj *s0)
             *(char *)((char *)s0 + 0x2F6) = 0;
             *(char *)((char *)s0 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     p = *(float **)((char *)s0 + 0xF0);

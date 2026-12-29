@@ -47,15 +47,6 @@ typedef struct cSaveSlot {
 
 typedef char cSaveSlot_size_check[(sizeof(cSaveSlot) == 0xB0F0) ? 1 : -1];
 
-/* The part of the game state block D_007474A0 that remembers where the
- * player stands. */
-typedef struct cSaveWorld {
-    char unk000[0x5C0];
-    float pos[3];                       /* 0x5C0 */
-    char unk5CC[4];
-    float angle;                        /* 0x5D0 */
-} cSaveWorld;
-
 extern cSaveSlot *D_003C264C;           /* the checkpoint buffer */
 
 /* Put the snapshot src back (001be068.c). */

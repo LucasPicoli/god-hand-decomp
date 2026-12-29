@@ -1,13 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/libpad.h"
 #include "godhand/globals.h"
+#include "godhand/eeKernelFn.h"
 
 /* ee-2.9-991111 */
 
 
 extern int  scePadGetModVersion(void);
-
-extern void func_003B1F28(const char *fmt, ...);
 
 __attribute__((section(".text.scePadInit")))
 int scePadInit(int mode)

@@ -1,17 +1,16 @@
-extern void func_0037D820(void *self);
-extern void func_00378070(void *p);
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.vregFadeControl")))
-void vregFadeControl(unsigned short *self)
+void vregFadeControl(SeqNode *n)
 {
-    unsigned short f = self[0];
+    unsigned short f = n->flags;
     if ((f & 0x40) == 0)
         return;
-    if (*(short *)((char *)self + 0x30) == *(short *)((char *)self + 0x32)) {
-        self[0] = f | 0x20;
-        func_0037D820(self);
+    if (n->fade.cur == n->fade.target) {
+        n->flags = f | 0x20;
+        func_0037D820(n);
         return;
     }
-    func_00378070((char *)self + 0x30);
-    self[3] = self[3] | 0x9;
+    func_00378070(&n->fade);
+    n->sub |= 0x9;
 }

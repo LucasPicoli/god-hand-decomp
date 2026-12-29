@@ -1,7 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/fileBuf.h"
 
-extern void func_002E0DE8();
 extern void func_00380720();
 
 
@@ -43,7 +44,7 @@ void func_003854B0(unsigned char *a0)
         break;
     case -1:
         if (s7[1] != 0) {
-            func_002E0DE8(0xF, 0x16, 0xE, D_003F2848[s7[1] - 1]);
+            func_002E0DE8(0xF, 0x16, 0xE, (const char *)(D_003F2848[s7[1] - 1]));
             func_002E0DE8(0x13, 0x17, 8, D_0045CE18);
         }
     case 5:
@@ -72,7 +73,7 @@ void func_003854B0(unsigned char *a0)
     } else {
         do { do { func_002E0DE8(0x10, 0xC, col, D_0045CEE0); } while (0); } while (0);
     }
-    func_002E0DE8(0x18, 0xC, 0xE, D_003F2840[s7[0]]);
+    func_002E0DE8(0x18, 0xC, 0xE, (const char *)D_003F2840[s7[0]]);
     func_002E0DE8(0x20, 7, 8, D_0045CEE8, *(int *)(s5 + 4));
     func_002E0DE8(0x20, 8, 8, D_0045CEF8, *(int *)(s5 + 8));
     func_002E0DE8(0x20, 9, 8, D_0045CF08, *(int *)(s5 + 0xC));

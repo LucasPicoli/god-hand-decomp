@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cCollisionScroll.h"
 
 extern int ClearStateAndFlag_1C7E08();
-extern char D_005CAE50[];
 extern char D_00423B88[];
 extern int ResetField214FreeField180_1C2820();
 extern char D_00423C70[];
@@ -29,7 +29,7 @@ void func_0018E8B8(void *a0) {
     if (*(int*)((char*)a0 + 0x650) != 0) {
         cDamageUnit_SetDamageCollActive(*(cDamageUnit **)((char*)a0 + 0x650), 0);
     }
-    cCollisionScroll_SetCollEnableByName((int)&D_005CAE50, *(double*)((char*)a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)a0)->modelHandle, 0);
     ClearStateAndFlag_1C7E08(a0);
 }
 

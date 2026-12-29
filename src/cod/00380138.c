@@ -2,8 +2,7 @@
 /* 0x380138, file browser: the page shown when a folder can't be read. */
 #include "godhand/menuCtl.h"
 #include "godhand/StdStringInl.h"
-
-extern void func_002E0DE8(int, int, int, const char *, ...);
+#include "godhand/fileBuf.h"
 
 __attribute__((section(".text.func_00380138")))
 void func_00380138(MenuCtl *self, MenuPad *pad)

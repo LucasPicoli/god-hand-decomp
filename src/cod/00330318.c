@@ -6,10 +6,7 @@
 
 extern void func_00330910(int *hn);
 extern void func_00334008(void *hn, const char *msg);
-extern void *SRD_Create(void);
 extern void htci_zero_padding(void *hn);
-extern int SRD_ReqRdHst(void *srd, int a, int b, long long n, void *buf);
-extern void SRD_WaitForExecServer(void);
 extern void CdSrd_finishRead(void);
 extern const char D_00454960[];
 
@@ -132,25 +129,10 @@ int cvFsGetFileSize(const char *name)
     return size;
 }
 
-struct HTCI_RD {
-    char pad0[2];
-    signed char stat;
-    char pad3[5];
-    long long fsize;
-    int f10;
-    int f14;
-    int f18;
-    int f1C;
-    int f20;
-    int f24;
-    int f28;
-    void *f2C;
-};
-
 __attribute__((section(".text.htCiReqRd")))
-int htCiReqRd(struct HTCI_RD *hn, int nsct, void *buf)
+int htCiReqRd(HtCiHn *hn, int nsct, void *buf)
 {
-    long long lim;
+    long lim;
     int n;
     int d;
     int mode;
@@ -164,29 +146,29 @@ int htCiReqRd(struct HTCI_RD *hn, int nsct, void *buf)
         hn->stat = 1;
         return 0;
     }
-    hn->f2C = SRD_Create();
-    if (hn->f2C == 0) return 0;
-    hn->f20 = (int)buf;
-    d = hn->f10 - hn->f1C;
+    hn->req = SRD_Create();
+    if (hn->req == 0) return 0;
+    hn->buf = buf;
+    d = hn->fsct - hn->ofs;
     n = (nsct < d) ? nsct : d;
-    hn->f24 = n;
-    lim = (long long)(nsct << 11);
-    if ((unsigned long long)hn->fsize < (unsigned long long)lim) lim = hn->fsize;
+    hn->rqsct = n;
+    lim = nsct << 11;
+    if ((unsigned long)hn->fsize < (unsigned long)lim) lim = hn->fsize;
     htci_zero_padding(hn);
-    if (SRD_ReqRdHst(hn->f2C, hn->f18, hn->f1C, lim, buf) == 0) return 0;
+    if (SRD_ReqRdHst(hn->req, hn->fd, hn->ofs, lim, buf) == 0) return 0;
     mode = D_003DA390;
     if (mode == 1) {
         SRD_WaitForExecServer();
         CdSrd_finishRead();
-        hn->f1C = hn->f1C + hn->f24;
-        SRD_Destroy(hn->f2C);
-        hn->f2C = 0;
+        hn->ofs = hn->ofs + hn->rqsct;
+        SRD_Destroy(hn->req);
+        hn->req = 0;
         hn->stat = mode;
-        hn->f28 = hn->f24;
+        hn->rdsct = hn->rqsct;
     } else {
         hn->stat = 2;
-        hn->f28 = 0;
+        hn->rdsct = 0;
     }
-    hn->f14 = 0;
-    return hn->f24;
+    hn->unk14 = 0;
+    return hn->rqsct;
 }

@@ -8,14 +8,13 @@
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/cGameObjFn.h"
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(int a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_0026EE40(void *a0, int a1, int a2);
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern void func_001D0B30(int a0, float a1);
 extern void cEm00_armAttackVolume(void *a0);
 
@@ -199,7 +198,7 @@ void cEm00_idleChooseNext(void *a0)
             }
         }
         if ((rId ^ 0x4E2) != 0) {
-            InitRenderStruct_2A8608(self, rId, rCount, 0, rFlag, rObj);
+            InitRenderStruct_2A8608((cGameObj *)self, rId, rCount, 0, rFlag, (void *)rObj);
         }
         self->step = self->step + 1;
         /* fallthrough */
@@ -553,8 +552,8 @@ void cEm00_idleChooseNext(void *a0)
             }
         } else {
         L199:
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         default:
             if (self->emNo == 0x21F) {
                 func_00260B30(self);

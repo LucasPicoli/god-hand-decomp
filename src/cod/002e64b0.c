@@ -6,7 +6,6 @@
 #include "godhand/espSpawn.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
-#include "godhand/espSys.h"
 #include "godhand/vecInline.h"
 #include "godhand/vu0.h"
 #include "godhand/cVecType.h"
@@ -34,9 +33,9 @@ int func_002E64B0(cObjGround *self, cEffectParam *param)
 
     self->f2E8 = param->size;
     self->modelNo = self->data->modelNo;
-    self->groundMode = self->data->ground.groundMode;
-    self->wallMode = self->data->ground.wallMode;
-    self->disabled = self->data->ground.disabled;
+    self->groundMode = self->data->u.ground.groundMode;
+    self->wallMode = self->data->u.ground.wallMode;
+    self->disabled = self->data->u.ground.disabled;
     if (self->groundMode >= 3) {
         return 0;
     }
@@ -48,45 +47,39 @@ int func_002E64B0(cObjGround *self, cEffectParam *param)
     }
     cVec_set4(&self->ofs, self->data->ofsX, self->data->ofsY, 0.0f, 1.0f);
     VU0_VSCALE_XYZ_MEM(&self->ofs, 0, 0.1f);
-    self->gndKind = self->data->ground.gndKind;
-    self->gndNo = self->data->ground.gndNo;
-    self->wallKind = self->data->ground.wallKind;
-    self->wallNo = self->data->ground.wallNo;
-    self->fadeInit = self->data->ground.fadeInit;
-    self->c5 = self->data->ground.c5;
-    self->c6 = self->data->ground.c6;
+    self->gndKind = self->data->u.ground.gndKind;
+    self->gndNo = self->data->u.ground.gndNo;
+    self->wallKind = self->data->u.ground.wallKind;
+    self->wallNo = self->data->u.ground.wallNo;
+    self->fadeInit = self->data->u.ground.fadeInit;
+    self->c5 = self->data->u.ground.c5;
+    self->c6 = self->data->u.ground.c6;
     if (self->gndKind != GROUND_NONE) {
         est = func_00306030(D_007419A0, self->gndKind, self->gndNo + 1);
         if (est == 0) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E438, self->gndKind, self->gndNo);
+            func_002D9F68(self, D_0044E438, self->gndKind, self->gndNo);
             return 0;
         }
         if (*est != GROUND_EST_MAGIC) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E460, self->gndKind, self->gndNo);
+            func_002D9F68(self, D_0044E460, self->gndKind, self->gndNo);
             return 0;
         }
     } else if (self->c5 == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044E498, self->c5);
+        func_002D9F68(self, D_0044E498, self->c5);
         return 0;
     }
     if (self->wallKind != GROUND_NONE) {
         est = func_00306030(D_007419A0, self->wallKind, self->wallNo + 1);
         if (est == 0) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E4B8, self->wallKind, self->wallNo);
+            func_002D9F68(self, D_0044E4B8, self->wallKind, self->wallNo);
             return 0;
         }
         if (*est != GROUND_EST_MAGIC) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E4E0, self->wallKind, self->wallNo);
+            func_002D9F68(self, D_0044E4E0, self->wallKind, self->wallNo);
             return 0;
         }
     } else if (self->c6 == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044E518, self->c6);
+        func_002D9F68(self, D_0044E518, self->c6);
         return 0;
     }
     if (self->life <= 0 && self->data->unk293 == 0) {
@@ -96,8 +89,7 @@ int func_002E64B0(cObjGround *self, cEffectParam *param)
     if (self->fadeInit) {
         self->ground |= GROUND_FADE;
     }
-    /* (char *): func_002E63C0 takes the object as bytes */
-    if (func_002E63C0((char *)self) == 0) {
+    if (func_002E63C0(self) == 0) {
         return 0;
     }
     mot = self->mot;

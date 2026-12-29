@@ -8,11 +8,12 @@
 #include "godhand/cVec.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cloth.h"
+#include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned int D_00747A78;
 extern void cModel_calcParts(void *model);
 extern void func_00283AA8(cEmLinked *self);
-extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 /* Declared void here, so this file can't include cNode.h: with the header's cVec * return,
  * cEffEmitter_spawnEffect has 7 words that differ (of 205). */
 extern void CopyVec16From20_B62E0(void *dst, void *self);
@@ -21,7 +22,6 @@ extern void func_002FBED0(void *self);
 extern void *cCamera_getScreenPos(void *dst, void *camera, void *world);
 extern void *D_005CAFF0;
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
-extern void MtxCopy(void *dst, void *src);
 extern void func_00147C88(void *a0, void *a1, int a2);
 
 /* sn-2.95.3-136 */

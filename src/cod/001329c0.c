@@ -9,8 +9,6 @@
 #define GROUND_STEP     1.5f    /* the floor walk's step along the way */
 #define GROUND_RISE     1.0f    /* how far above a floor hit the line starts */
 
-/* No header declares it; cCollisionScroll.h says it is the one cCollisionScroll. */
-extern cCollisionScroll D_005CAE50;
 
 /* Length of v. Writing __builtin_sqrtf(capVu0LengthSq(...)) inline gives 248 for 247
  * instructions. */
@@ -43,7 +41,7 @@ int func_001329C0(cGameObj *self, cVec *hit, cVec *normal, struct AK_HIT_INFO **
     cVec_zero(&to);
     cVec_zero(&dir);
     /* pos - posA: cVec.h's CVEC_SUB written out, the operands bound before the zero store, as
-     * EM_VEC_SUB (0014e818.c) and cEm00_turnHeadToPlayer (0026a018.c) bind them: retail keeps
+     * CVEC_SET_SUB_Z (cVec.h) and cEm00_turnHeadToPlayer (0026a018.c) bind them: retail keeps
      * pos in v1 and &tmp in v0 (0x132A2C, 0x132A44). CVEC_SUB itself gives 5 words differ (of
      * 247), unbound operands 7. */
     {

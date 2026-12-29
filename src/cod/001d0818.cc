@@ -8,20 +8,6 @@ extern "C" {
 
 extern void cModel_calcParts(cModel *self);
 
-/* cOmBase_childAt with the range test built as a flag and masked with 0xFF
- * where it is tested, as retail's andi does. A helper, not cOmBase_childAt:
- * that is 37 words off, and dropping the & 0xFF is 4 words off. */
-static __inline__ cOmBase *childAtRange(cOmBase *b, int *frame, int idx, int lo)
-{
-    int n = b->partNum;
-
-    *frame = n;
-    if (cOmBase_inRange(idx, lo, n) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* Break the weapon. A held weapon first takes its holder's position; then it
  * is let go (no parent, see-through cleared, fully opaque) with fallSpeed
  * 0.091. With no child 0 (the collision body) it stops there. Otherwise the
@@ -78,7 +64,7 @@ void cOmWeapon_SetBreak(cOmWeapon *self)
         break;
     }
     for (i = 0; i < COMWEAPON_PIECE_NUM; i++) {
-        if (childAtRange(&self->base, frame, i + 1, 0) == 0)
+        if (cOmBase_childAtRangeFrame(&self->base, frame, i + 1, 0) == 0)
             break;
         piece = &self->piece[i];
         piece->vel[0] = fRand1_1() * 0.3f;

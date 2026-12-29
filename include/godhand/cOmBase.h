@@ -56,7 +56,7 @@ long cOmBase_canItemDrop(cOmBase *self);
 void cOmBase_dieCommon(cOmBase *self);
 /* Bit 3 of flags0. Retail returns it through a 64-bit load and shift (lwu, dsra at
  * 0x1B79D4). */
-long cOmBase_canCarry(void *self);
+long cOmBase_canCarry(cOmBase *self);
 /* When self is within dist of the player and the player faces it, sets action button 3. Does
  * nothing once COMBASE_F0_GONE is set. */
 void func_001B7EE0(void *self, float dist);
@@ -150,9 +150,33 @@ static __inline__ cOmBase *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
     }
     return 0;
 }
+
+/* The same with the part count stored through frame, for a function where retail puts all those
+ * stores in one stack slot: with cOmBase_childAtRange, func_00171DE8 is 15 words off (of 249),
+ * func_001C3090 36 (of 299) and cOmWeapon_SetBreak 94 (of 174). The cloth functions pass a cObj,
+ * which has partNum and children at the same offsets, hence their casts. */
+static __inline__ cOmBase *cOmBase_childAtRangeFrame(cOmBase *b, int *frame, int idx, int lo)
+{
+    int n = b->partNum;
+
+    *frame = n;
+    if (cOmBase_inRange(idx, lo, n) & 0xFF) {
+        return b->children[idx];
+    }
+    return 0;
+}
 #endif
 
 /* The anchor point objects are placed and turned around (func_00249770, cGameObj_placeBeforeAnchor). */
 extern cVec D_005850B0;
+
+/* The object cObj_spinAndOfferCut runs on (mode 0 of D_003BDE30); its name is ours. */
+typedef struct cOmCutPoint {
+    cOmBase base;                       /* 0x000 */
+    char unk5E0[0x602 - 0x5E0];
+    short wait;                         /* 0x602 frames left in phase 2 */
+} cOmCutPoint;
+
+typedef char cOmCutPoint_wait_check[((int)&((cOmCutPoint *)0)->wait == 0x602) ? 1 : -1];
 
 #endif

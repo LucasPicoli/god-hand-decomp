@@ -7,21 +7,19 @@
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/angle.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/effectPos.h"
+#include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void func_001BFB28(void *a0);
 extern int D_0071B7C0[];
 extern int D_0071B840[];
 extern int D_0071B8C0[];
 extern unsigned char D_0061B7C0[];
-extern void func_002FEB80(char *p, int a0, int a1);
+extern void func_002FEB80(char *p, const cObj *owner, int id);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void func_0026E7A8(void *a0, int a1);
 extern float fRand0_1(void);
-extern void MtxInitTransVec(cParts *part, cVec *trans);
-extern void MtxMulRotVec(cParts *dst, cParts *src, cVec *rot, int order);
-extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
 
 /* Spawn the damage-take volume of an object: build the three float vectors and register them, then set the two shorts at +0x548 and +0x54A. */
 
@@ -118,10 +116,11 @@ int SpawnDamageTakeVolumeG(char *p)
     return 1;
 }
 
-/* Walk the 0x400 object slots; for each live, non-paused slot whose id pair equals (a0, a1) run its handler. */
+/* Walk the 0x400 object slots; for each live, non-paused slot whose owner and id match, run its
+ * handler. */
 
 __attribute__((section(".text.ForEachSlotRunHandler")))
-void ForEachSlotRunHandler(int a0, int a1)
+void ForEachSlotRunHandler(const cObj *owner, int id)
 {
     char *p;
     int i;
@@ -135,9 +134,9 @@ void ForEachSlotRunHandler(int a0, int a1)
         if ((D_0071B840[w] & mask) != 0) goto next;
         if ((D_0071B8C0[w] & mask) != 0) goto next;
         p = (char *)D_0061B7C0 + i * 0x400;
-        if (*(int *)(p + 0x10C) != a1) goto next;
-        if (*(int *)(p + 0x108) != a0) goto next;
-        func_002FEB80(p, a0, a1);
+        if (*(int *)(p + 0x10C) != id) goto next;
+        if (*(const cObj **)(p + 0x108) != owner) goto next;
+        func_002FEB80(p, owner, id);
 next: ;
     }
 }
@@ -172,8 +171,8 @@ void cEm00_stepDropToFloor(cEm00 *self)
         if (moveMotion(self) != 0) {
             self->step = 2;
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         if (self->seqFlags & 0x10) {
             float *dv = va;
             float *d;
@@ -210,7 +209,7 @@ void cEm00_stepDropToFloor(cEm00 *self)
         p = EM_RES(self);
         a1v = EM_RES_REC(p, 0x10C);
         a2v = EM_RES_REC(p, 0x110);
-        func_0026E7A8(self, (int)self->pos);
+        func_0026E7A8(self, self->pos);
         {
             char *b = (char *)self->pos;
             char *a = &self->unk6D0;
@@ -248,8 +247,8 @@ void cEm00_stepDropToFloor(cEm00 *self)
             self->idleTimer = fRand0_1() * 5.0f * 30.0f + 150.0f;
             func_002705D8(self);
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     }
 }
@@ -262,8 +261,8 @@ void cParts_calcLocal(cParts *part) {
     rot.z = part->rot.z + part->rotAdd.z;
     rot.w = 1.0f;
     Adjust_theta_vec(&rot.x);
-    MtxInitTransVec(part, part->anchor);
-    MtxMulRotVec(part, part, &rot, 0);
+    MtxInitTransVec((float *)part, (const float *)part->anchor);
+    MtxMulRotVec((float *)part, (const float *)part, &rot, 0);
     MtxMulScaleVec(part, part, &part->scale);
 }
 

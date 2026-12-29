@@ -5,12 +5,12 @@
 #include "godhand/cObjBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cFont.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cOmBaseFn.h"
 
 extern void cOm53_setRiseWaitTime(cOm53 *self, int frames);
 extern void cOm53_setDownPos(cOm53 *self, float x);
-extern int cOmBase_checkDamage(cOmScripted *self, int record);
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
-extern void sceVu0ApplyMatrix(cVec *dst, float *mtx, cVec *src);
 extern void func_002A58A0(cFont *self, int a1);
 extern void func_002A58D8(cFont *self, unsigned int v);
 
@@ -38,7 +38,7 @@ int cOm53_start(cOm53 *self) {
 /* On a plain hit (result 1) restart the four state bytes at mode 1 and flag the object dead when its hp ran out. */
 __attribute__((section(".text.cOmScripted_onHit")))
 void cOmScripted_onHit(cOmScripted *self) {
-    if (cOmBase_checkDamage(self, self->hitRecord) == 1) {
+    if (cOmBase_checkDamage((cOmBase *)self, (struct cDamageTake *)self->hitRecord) == 1) {
         if (self->base.hp <= 0) {
             self->dead = 1;
         }

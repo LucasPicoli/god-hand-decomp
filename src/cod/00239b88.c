@@ -4,14 +4,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cGameObjFn.h"
 
 extern char *Getplayer(void);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
-extern void func_00129718(void *a0, void *a1, int a2);
 #include "godhand/vu0.h"
 #define FRAME ((char *)va)
 /* Phase machine of the enemy that charges the player: it turns toward the player, derives a charge
@@ -38,8 +37,8 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
             if (moveMotion(self) != 0) {
                 self->step += 1;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         case 2: {
             float z = 0.0f;
@@ -131,8 +130,8 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
                 if (t <= 0.0f)
                     self->step += 1;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         case 4:
             self->unk1864 = 0;
@@ -146,8 +145,8 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
             if (moveMotion(self) != 0) {
                 self->step += 1;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             func_00271148(self);
             break;
         case 6:
@@ -174,8 +173,8 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
                 }
                 break;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             func_00271148(self);
             break;
     }

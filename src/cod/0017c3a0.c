@@ -5,11 +5,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/cOl1c.h"
 
 extern void CustomIDWork_SetMoveOffsetPosYSin(CustomIDWork *self, int amp, unsigned short frames);
 extern void CustomIDWork_ResetMoveOffsetPos(CustomIDWork *self);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
-extern void func_0017C028(void *self, int pos, void *rot);
 extern int cSnd_SeFadeOut(cSnd *self, int handle, short fade);
 extern unsigned int D_00747A30;
 
@@ -60,7 +61,7 @@ void cGameObj_setPosAndRefresh(cGameObj *self, cVec *pos)
 {
     cVec_copy3(&self->posA, pos);
     cVec_copy3(self->pos, &self->posA);
-    func_0017C028(self, (int)self->pos, &self->rot);
+    func_0017C028((cOl1c *)self, self->pos, &self->rot);
 }
 
 /* cSnd_SeFadeOutHeldVoices: fade out (10 frames) every voice whose bit 3 is set. */

@@ -6,14 +6,6 @@ extern char D_0061A990[];
 extern void cWorldTime_setGlobalTime(void *wt, unsigned int t);
 extern void func_002D9D48(void *wt, int t);
 
-static inline void setHpClamped(cGameObj *p, int hp)
-{
-    if (hp >= p->hpMax)
-        p->hp = p->hpMax;
-    else
-        p->hp = hp;
-}
-
 __attribute__((section(".text.cCoreSave_loadStageState")))
 void cCoreSave_loadStageState(cCoreSave *self, int flag)
 {
@@ -29,9 +21,9 @@ void cCoreSave_loadStageState(cCoreSave *self, int flag)
     pl = Getplayer();
     pl->hpMax = cCoreSave_getVitalMax(self);
     if (cCoreSave_getVital(self) > 0)
-        setHpClamped(Getplayer(), cCoreSave_getVital(self));
+        cGameObj_setHpClamped(Getplayer(), cCoreSave_getVital(self));
     else
-        setHpClamped(Getplayer(), 1);
+        cGameObj_setHpClamped(Getplayer(), 1);
     cCoreSave_loadWorldActive(self);
     cCoreSave_loadSoundOutMode(self);
     cCoreSave_loadGlobalToggle(self);

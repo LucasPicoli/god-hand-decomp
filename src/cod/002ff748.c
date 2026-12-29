@@ -1,7 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_0031A650(void *a0, int a1, int a2, int a3, int t0);
-extern unsigned char D_00754C80[];
+#include "godhand/drawQueue.h"
 
 /* sn-2.95.3-136 candidate. */
 
@@ -78,5 +76,5 @@ void func_002FF748(void *a0, int a1, int a2, int a3)
             }
         }
     }
-    func_0031A650(&D_00754C80, mode, a1, a2, a3);
+    func_0031A650(&D_00754C80, mode, a1, (void *)a2, (void *)a3);
 }

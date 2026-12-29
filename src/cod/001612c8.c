@@ -3,6 +3,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEma2.h"
+#include "godhand/cIDBase.h"
 
 extern int D_00741940[];
 extern int D_00741960[];
@@ -19,10 +21,7 @@ extern void cSnd_SeFadeOutHeldVoices(void *p);
 extern void func_00306140(void);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f, int g);
 extern void func_001D0C98(void *a0, int a1);
-extern void *cIDBase(void *a0);
 extern void cRoomJump(void *a0);
-extern void AIXP_SetTrackVol(int a0, int a1, int a2);
-extern void ADXT_SetOutVol(int a0, int a1);
 
 /* sn-2.95.3-136 */
 
@@ -57,7 +56,7 @@ typedef struct { char b[0x18]; } Blob18;
 extern Blob18 D_00448C78;
 
 __attribute__((section(".text.func_00288930")))
-void func_00288930(cEm00 *s0)
+void func_00288930(cEma2 *s0)
 {
     struct Entry_00288930 tbl[3];
     char *e;
@@ -74,9 +73,9 @@ void func_00288930(cEm00 *s0)
         }
         s0->unk15C4 = 0;
     }
-    if (s0->phase >= 3)
-        s0->phase = 0;
-    i8 = s0->phase * 8;
+    if (s0->base.phase >= 3)
+        s0->base.phase = 0;
+    i8 = s0->base.phase * 8;
     e = (char *)tbl + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
@@ -86,7 +85,7 @@ void func_00288930(cEm00 *s0)
     } else {
         fp = *(int (**)(int))((char *)tbl + i8 + 4);
     }
-    f0 = tbl[s0->phase].f0;
+    f0 = tbl[s0->base.phase].f0;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -170,67 +169,68 @@ void BlackJack_UpdateRevealDealerHand(char *s1)
 
 #include "godhand/vu0.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/criAix.h"
 
 static __inline__ void Ctor_0041F6C8(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041F6C8;
 }
 
 static __inline__ void Ctor_0041FF30(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041FF30;
 }
 
 static __inline__ void Ctor_0041F388(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041F388;
 }
 
 static __inline__ void Ctor_0041F5E0(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041F5E0;
 }
 
 static __inline__ void Ctor_0041FB20(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041FB20;
 }
 
 static __inline__ void Ctor_0041FBE8(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041FBE8;
 }
 
 static __inline__ void Ctor_0041F200(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041F200;
 }
 
 static __inline__ void Ctor_0041FC60(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041FC60;
 }
 
 static __inline__ void Ctor_0041FDF8(char *o)
 {
     *(char **)(o + 0x70) = D_0041F190;
-    cIDBase(o);
+    cIDBase((cIDBaseObj *)o);
     *(char **)(o + 0x70) = D_0041FDF8;
 }
 
@@ -238,28 +238,28 @@ __attribute__((section(".text.func_001612C8")))
 void *func_001612C8(char *p)
 {
     Ctor_0041F6C8(p + 0x60);
-    cIDBase(p + 0x160);
-    cIDBase(p + 0x1E0);
-    cIDBase(p + 0x290);
+    cIDBase((cIDBaseObj *)(p + 0x160));
+    cIDBase((cIDBaseObj *)(p + 0x1E0));
+    cIDBase((cIDBaseObj *)(p + 0x290));
     Ctor_0041FF30(p + 0x310);
-    cIDBase(p + 0x480);
+    cIDBase((cIDBaseObj *)(p + 0x480));
     VU0_SQC2_VF0(p, 0x580);
-    cIDBase(p + 0x5A0);
+    cIDBase((cIDBaseObj *)(p + 0x5A0));
     Ctor_0041F388(p + 0x620);
     Ctor_0041F5E0(p + 0x730);
     VU0_SQC2_VF0(p, 0x830);
     VU0_SQC2_VF0(p, 0x840);
     cRoomJump(p + 0x868);
     Ctor_0041FB20(p + 0x880);
-    cIDBase(p + 0x960);
+    cIDBase((cIDBaseObj *)(p + 0x960));
     Ctor_0041FBE8(p + 0x9C0);
-    cIDBase(p + 0xA80);
+    cIDBase((cIDBaseObj *)(p + 0xA80));
     Ctor_0041F200(p + 0xAE0);
     Ctor_0041FC60(p + 0xBA0);
     Ctor_0041FDF8(p + 0xC40);
-    cIDBase(p + 0xD10);
+    cIDBase((cIDBaseObj *)(p + 0xD10));
     VU0_SQC2_VF0(p, 0xE30);
-    cIDBase(p + 0xE50);
+    cIDBase((cIDBaseObj *)(p + 0xE50));
     return p;
 }
 
@@ -271,7 +271,7 @@ void func_00383A20(int a0, unsigned char *p)
     int i;
     int j;
     int k;
-    int h;
+    AixpHn *h;
     int n;
     unsigned char *q;
     unsigned char *r;
@@ -294,7 +294,7 @@ void func_00383A20(int a0, unsigned char *p)
     }
     if ((p[3] & 1) != 0) {
         q = p + 0xA4;
-        h = *(int *)(q + 0x20);
+        h = *(AixpHn **)(q + 0x20);
         if (h == 0) {
             return;
         }
@@ -316,13 +316,13 @@ void func_00383A20(int a0, unsigned char *p)
                 if (r[k] == 0) {
                     v = s;
                     v += p[4] * 2;
-                    AIXP_SetTrackVol(*(int *)(q + 0x20), j, *(short *)v);
+                    AIXP_SetTrackVol(*(AixpHn **)(q + 0x20), j, *(short *)v);
                 }
             }
         }
     } else {
         if (*(int *)(p + 0x64) != 0) {
-            ADXT_SetOutVol(*(int *)(p + 0x64), *(short *)(p + 8));
+            ADXT_SetOutVol(*(AdxPly **)(p + 0x64), *(short *)(p + 8));
         }
     }
 }

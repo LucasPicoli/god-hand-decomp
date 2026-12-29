@@ -6,10 +6,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 __attribute__((section(".text.cEm00_stepMotionThenTimedEnd")))
 void cEm00_stepMotionThenTimedEnd(cEm00 *self)
@@ -126,8 +125,8 @@ void cEm00_stepMotionThenTimedEnd(cEm00 *self)
         float t;
 
         moveMotion(self);
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         t = self->timer - self->speedRate;
         self->timer = t;
         if (t <= 0.0f) {

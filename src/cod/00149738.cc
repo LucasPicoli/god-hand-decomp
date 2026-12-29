@@ -68,8 +68,7 @@ int cModel_setupModel(cModel *self, cModelScript *script, char *tex, int arg, in
                 return 0;
             }
         }
-        /* (cModelNode *): the definition returns the address as an int */
-        node = (cModelNode *)GetActiveState_149310();
+        node = GetActiveState_149310();
         if (node == 0) {
             D_00747A24 |= 0x400000;
             return 0;

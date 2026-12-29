@@ -4,18 +4,16 @@
 #include "godhand/criAix.h"
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
+#include "godhand/newlibString.h"
+#include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 
 extern void NoOp_33E6A8(void);
 extern void func_00329AF0(void);
 extern void NoOp_33E6B0(void);
-extern void Forward33B658_3403C8(void);
-extern void Forward3A52F0_3406B0(int);
-extern void Forward33B670_3403E0(void);
 extern void Obj33F8_NoOp_FCA0(void);
-extern void AIXP_Stop(int);
 extern void Obj33F8_NoOp_FCA8(void);
 extern void func_003B9AF8(void);
-extern void ADXT_Destroy(int);
 extern void func_00357490(void);
 extern void SFSEE_ExecServer(int);
 extern void ADXT_ClearErrCode(int);
@@ -34,7 +32,6 @@ extern void Forward33E6A8_324880(void);
 extern void func_00323B80(void);
 extern void Forward33E6B0_324898(void);
 extern void AC3CNV_Stop(void);
-extern void func_003A52F0(int, int, int);
 extern void sjmem_Reset(int);
 extern void sjuni_Destroy(int);
 extern void sceCdSync(int);
@@ -45,8 +42,6 @@ extern void func_00338CD0(int);
 extern void adxt_ExecServer(void);
 extern void sjrbf_Reset(int);
 extern void Obj0000_PreDec_D_003EC450_340520(int);
-extern void ADXSTM_StopNw(void);
-extern void ADXSTM_ReleaseFileNw(int);
 extern void adxstm_ReleaseFile(int);
 extern void _IO_flush_all(void);
 extern void _IO_unbuffer_all(void);
@@ -56,8 +51,6 @@ extern void func_0033A140(void);
 extern void func_00335CD8(void);
 extern void LSC_ResetEntry(int);
 extern void func_00335CE0(void);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void Obj0000_Set_D_003D1410_And_D_003D1414_32AB58(int);
 extern void adxf_Close(int);
 extern void Forward330C88_328C58(void);
@@ -70,7 +63,6 @@ extern void adxf_StopPtLd(void);
 extern void LSC_Start(int);
 extern void Forward335A18_324C78(void);
 extern void func_003241F8(void);
-extern void AIXP_Destroy(int);
 extern void adxstm_ExecServer(void);
 extern void aixp_DestroyAll(void);
 extern void Forward3466C0_348B78(void);
@@ -84,23 +76,23 @@ void ADXT_DestroyAll(void) {
 }
 
 __attribute__((section(".text.PL2ENC_Destroy")))
-void PL2ENC_Destroy(int a0) {
+void PL2ENC_Destroy(void *enc) {
     Forward33B658_3403C8();
-    Forward3A52F0_3406B0(a0);
+    Forward3A52F0_3406B0(enc);
     Forward33B670_3403E0();
 }
 
 __attribute__((section(".text.func_0032DB70")))
-void func_0032DB70(int a0) {
+void func_0032DB70(AixpHn *hn) {
     Obj33F8_NoOp_FCA0();
-    AIXP_Stop(a0);
+    AIXP_Stop(hn);
     Obj33F8_NoOp_FCA8();
 }
 
 __attribute__((section(".text.func_00342A08")))
-void func_00342A08(int a0) {
+void func_00342A08(AdxPly *adxt) {
     func_003B9AF8();
-    ADXT_Destroy(a0);
+    ADXT_Destroy(adxt);
 }
 
 __attribute__((section(".text.func_00357468")))
@@ -163,7 +155,7 @@ void ADXF_CloseAll(void) {
 __attribute__((section(".text.AC3CNV_Destroy")))
 void AC3CNV_Destroy(int a0) {
     AC3CNV_Stop();
-    func_003A52F0(a0, 0, 0x3c);
+    func_003A52F0((void *)a0, 0, 0x3c);
 }
 
 __attribute__((section(".text.SJMEM_Reset")))
@@ -245,9 +237,9 @@ void PL2ENC_Finish(int a0) {
 }
 
 __attribute__((section(".text.func_00349B60")))
-void func_00349B60(int a0) {
-    ADXSTM_StopNw();
-    ADXSTM_ReleaseFileNw(a0);
+void func_00349B60(ADXStm *stm) {
+    ADXSTM_StopNw(stm);
+    ADXSTM_ReleaseFileNw(stm);
 }
 
 __attribute__((section(".text.ADXSTM_ReleaseFile")))
@@ -278,9 +270,9 @@ void SJUNI_Finish(void) {
 }
 
 __attribute__((section(".text.func_0032CFC8")))
-void func_0032CFC8(int a0) {
+void func_0032CFC8(AdxPly *adxt) {
     NoOp_33E6A8();
-    adxt_ExecHndl((AdxPly *)a0);   /* cast: the handle is held as an int */
+    adxt_ExecHndl(adxt);
     NoOp_33E6B0();
 }
 
@@ -376,9 +368,9 @@ void ADXF_ExecServer(void) {
 }
 
 __attribute__((section(".text.func_0032D6F0")))
-void func_0032D6F0(int a0) {
+void func_0032D6F0(AixpHn *hn) {
     Obj33F8_NoOp_FCA0();
-    AIXP_Destroy(a0);
+    AIXP_Destroy(hn);
     Obj33F8_NoOp_FCA8();
 }
 

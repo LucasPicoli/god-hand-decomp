@@ -26,11 +26,13 @@ typedef struct cDataSlot {
                                          *      8 idle (SLOT_STATE_IDLE); func_001FF110 sets 6 and 7 */
     int useCount;                       /* 0x04 */
     int flags;                          /* 0x08 */
-    char unk0C[4];
+    int unk0C;                          /* 0x0C -1 after cDataHolder_systemInit */
     void *data;                         /* 0x10 load address of the data */
-    char unk14[0xC];
+    int unk14;                          /* 0x14 */
+    int unk18;                          /* 0x18 */
+    int unk1C;                          /* 0x1C */
     int kind;                           /* 0x20 numeric id of the data */
-    char unk24[0x28];
+    int unk24[10];                      /* 0x24 -1 after cDataHolder_systemInit */
     int refKind[CDATA_SLOT_REF_NUM];    /* 0x4C kind numbers listed on the slot */
 } cDataSlot;                            /* 0x5C */
 typedef char cDataSlot_chk_refKind[((int)&((cDataSlot *)0)->refKind == 0x4C) ? 1 : -1];

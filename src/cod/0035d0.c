@@ -1,6 +1,6 @@
 /* Struct: CGObj35D0_t — header words +0x0..+0xC (ClearFields/SetFields); reaches +0x20D8 — likely a large entity object. */
 #include "include_asm.h"
-#include "godhand/SfdPlay.h"
+#include "godhand/sftim.h"
 #include "godhand/globals.h"
 /* Struct: CGObj35D0_t — header words +0x0..+0xC (ClearFields/SetFields); reaches +0x20D8 — likely a large entity object. */
 
@@ -8,11 +8,10 @@
 void Obj35D0_SetFields_0_4_8_C_D1B0(char *a0, int a1, int a2, int a3, int a4);
 void Obj35D0_ClearFields_0_4_8_D708(char *a0);
 void Obj35D0_ClearFields_0_4_8_C_D728(char *a0);
-extern int SFTIM_IsVideoTerm(int);
+extern int SFTIM_IsVideoTerm(SftimHn *hn);
 extern int isEffectiveObj(char *o);
 
 /* ── External functions ─────────────────────────────────────────────────── */
-extern int  SFLIB_SetErr(char *a0, unsigned int a1);
 extern void SFBUF_VfrmAddRead(char *a0, int a1, int a2, int a3);
 
 /* ── External globals ───────────────────────────────────────────────────── */
@@ -155,36 +154,36 @@ int Obj35D0_ReturnZero_D1E8(void)
 /* lui+ori 0xFF000601 → j SFLIB_SetErr                                    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D1F0")))
-void Obj35D0_SendEvent_FF000601_D1F0(char *a0)
+void Obj35D0_SendEvent_FF000601_D1F0(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000601U);
+    SFLIB_SetErr(hn, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D210 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D210")))
-void Obj35D0_SendEvent_FF000601_D210(char *a0)
+void Obj35D0_SendEvent_FF000601_D210(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000601U);
+    SFLIB_SetErr(hn, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D230 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D230")))
-void Obj35D0_SendEvent_FF000601_D230(char *a0)
+void Obj35D0_SendEvent_FF000601_D230(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000601U);
+    SFLIB_SetErr(hn, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D250 — tail-call SFLIB_SetErr(a0, 0xFF000601) [same as D1F0]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000601_D250")))
-void Obj35D0_SendEvent_FF000601_D250(char *a0)
+void Obj35D0_SendEvent_FF000601_D250(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000601U);
+    SFLIB_SetErr(hn, 0xFF000601U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
@@ -217,19 +216,18 @@ int Obj35D0_ReturnZero_D280(void)
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D288 — call-chain (jal ×4)                                        */
 /* ════════════════════════════════════════════════════════════════════════ */
-extern int GetArrayElemA0C_35A1C8(int, int);
-extern void func_0035D2E0(int);
+extern void func_0035D2E0(SftimHn *hn);
 extern int Obj35D0_ReturnZero_D430();
-extern void func_0035D3A8(int);
+extern void func_0035D3A8(SftimHn *hn);
 
 __attribute__((section(".text.SFVOM_ExecServer")))
-int SFVOM_ExecServer(int a0) {
+int SFVOM_ExecServer(SftimHn *hn) {
     int r;
-    if (GetArrayElemA0C_35A1C8(a0, 5) == 0)
+    if (GetArrayElemA0C_35A1C8(hn, 5) == 0)
         return 0;
-    func_0035D2E0(a0);
-    r = Obj35D0_ReturnZero_D430(a0);
-    func_0035D3A8(a0);
+    func_0035D2E0(hn);
+    r = Obj35D0_ReturnZero_D430(hn);
+    func_0035D3A8(hn);
     return r;
 }
 
@@ -241,10 +239,10 @@ int SFVOM_ExecServer(int a0) {
 /* 0x0035D360 — call-chain (jal ×2)                                        */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.sfvom_IsTerm")))
-int sfvom_IsTerm(int h)
+int sfvom_IsTerm(SftimHn *hn)
 {
-    if (GetArrayElemA0C_35A1C8(h, 0xF) == 0) return 1;
-    return SFTIM_IsVideoTerm(h) != 0;
+    if (GetArrayElemA0C_35A1C8(hn, 0xF) == 0) return 1;
+    return SFTIM_IsVideoTerm(hn) != 0;
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
@@ -328,18 +326,18 @@ int Obj35D0_ReturnZero_D460(void)
 /* lui+ori 0xFF000701 → j SFLIB_SetErr                                    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000701_D468")))
-void Obj35D0_SendEvent_FF000701_D468(char *a0)
+void Obj35D0_SendEvent_FF000701_D468(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000701U);
+    SFLIB_SetErr(hn, 0xFF000701U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D488 — tail-call SFLIB_SetErr(a0, 0xFF000701) [same as D468]    */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.Obj35D0_SendEvent_FF000701_D488")))
-void Obj35D0_SendEvent_FF000701_D488(char *a0)
+void Obj35D0_SendEvent_FF000701_D488(SftimHn *hn)
 {
-    SFLIB_SetErr(a0, 0xFF000701U);
+    SFLIB_SetErr(hn, 0xFF000701U);
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */
@@ -490,14 +488,14 @@ ok:
 }
 /* With the player in state 3 or 4, forward the two arguments to its track; otherwise clear *out and return 0. */
 __attribute__((section(".text.SfdPlay_callTrackInSetup")))
-int SfdPlay_callTrackInSetup(SfdPlay *self, int *out, int arg)
+int SfdPlay_callTrackInSetup(SftimHn *hn, int *out, int arg)
 {
     int ret;
-    if ((unsigned)(self->stat - SFDPLAY_STAT_SETUP_A) >= 2U) {
+    if ((unsigned)(hn->stat - SFD_STAT_SETUP_A) >= 2U) {
         *out = 0;
         ret = 0;
     } else {
-        ret = SfdTrack_callIfIdle((SfdHandle *)self, self->trno, (int)out, arg);
+        ret = SfdTrack_callIfIdle(hn, hn->vomCh, (int)out, arg);
     }
     return ret;
 }

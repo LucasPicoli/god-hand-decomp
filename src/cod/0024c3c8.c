@@ -9,10 +9,8 @@
 #include "godhand/motion.h"
 #include "godhand/rand.h"
 #include "godhand/player.h"
-
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern int func_0026F1D8(void *a0);
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* Magnitude of a signed angle. */
 static inline float absf(float x)

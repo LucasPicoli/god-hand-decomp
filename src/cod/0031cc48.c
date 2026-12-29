@@ -2,8 +2,8 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
 
-extern int func_003A6C58(char *buf, const char *fmt, ...);
 extern int cDvd_ReadAllocSized(void *dvd, void *path, void *out, void *heap, int t0, void *t1, int t2, int t3);
 
 __attribute__((section(".text.func_0031CC48")))

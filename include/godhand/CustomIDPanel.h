@@ -39,9 +39,6 @@ extern CustomIDSlotTbl8 D_0042B678;
 extern CustomIDSlotTbl8 D_0042B698;
 extern CustomIDDigitTbl D_0042BD70;
 
-/* Constructor of the coliseum battle's panel; returns a0. */
-void *func_001F2708(void *a0);
-
 /* The coliseum battle's id screen (func_001F2708 builds id, work, id2 and sub, 0x1F271C to
  * 0x1F2784). The three step records at 0x918 are read at 0x1F2D90, 0x1F313C and 0x1F32C4. */
 typedef struct IdUiAnim {
@@ -65,6 +62,8 @@ typedef char IdUi_anim_check[((int)&((IdUi *)0)->anim == 0x918) ? 1 : -1];
 typedef char IdUi_id2_check[((int)&((IdUi *)0)->id2 == 0x930) ? 1 : -1];
 typedef char IdUi_sub_check[((int)&((IdUi *)0)->sub == 0x980) ? 1 : -1];
 
+/* Constructor of the coliseum battle's panel; returns self. */
+IdUi *func_001F2708(IdUi *self);
 /* Fade element 4 in, then pulse its alpha; nothing while flags bit 2 is clear (001f32a0.c). */
 void func_001F32A0(IdUi *self);
 

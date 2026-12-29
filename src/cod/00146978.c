@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/SndSlot.h"
 #include "godhand/globals.h"
 #include "godhand/cCockScroll.h"
 
@@ -91,22 +92,22 @@ int SdeTblTestParaMove(char *a0) {
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.cmdParaChg")))
-void cmdParaChg(char *d, char *s) {
-    if ((*(unsigned short *)(s + 0x1A) & 1) != 0) {
-        *(short *)(d + 0x20) = *(unsigned short *)(s + 0x28);
-        *(short *)(d + 0x12) = *(unsigned short *)(d + 0x12) | 1;
+void cmdParaChg(SndSlot *slot, SndVoice *v) {
+    if ((v->tbl.paraChg & 1) != 0) {
+        slot->steVol = v->tbl.steVol;
+        slot->plChg |= SNDSLOT_CHG_VOL;
     }
-    if ((*(unsigned short *)(s + 0x1A) & 2) != 0) {
-        *(short *)(d + 0x22) = *(unsigned short *)(s + 0x2A);
-        *(short *)(d + 0x12) = *(unsigned short *)(d + 0x12) | 1;
+    if ((v->tbl.paraChg & 2) != 0) {
+        slot->srdVol = v->tbl.srdVol;
+        slot->plChg |= SNDSLOT_CHG_VOL;
     }
-    if ((*(unsigned short *)(s + 0x1A) & 4) != 0) {
-        *(short *)(d + 0x28) = *(unsigned short *)(s + 0x2C);
-        *(short *)(d + 0x12) = *(unsigned short *)(d + 0x12) | 2;
+    if ((v->tbl.paraChg & 4) != 0) {
+        slot->stePan = v->tbl.stePan;
+        slot->plChg |= SNDSLOT_CHG_PAN;
     }
-    if ((*(unsigned short *)(s + 0x1A) & 8) != 0) {
-        *(short *)(d + 0x2A) = *(unsigned short *)(s + 0x34);
-        *(short *)(d + 0x12) = *(unsigned short *)(d + 0x12) | 4;
+    if ((v->tbl.paraChg & 8) != 0) {
+        slot->dopPch = v->tbl.dopPch;
+        slot->plChg |= SNDSLOT_CHG_PCH;
     }
 }
 

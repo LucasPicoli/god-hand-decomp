@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criCbTbl.h"
 
 extern void Forward33E6A8_324880(void);
 extern void Forward33E6B0_324898(void);
@@ -8,8 +9,6 @@ extern void Obj33F8_NoOp_FCA0(void);
 extern void Obj33F8_NoOp_FCA8(void);
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
 extern int MPSLIB_CheckHn(void *);
 extern int MPSLIB_SetErr(int, unsigned int);
 

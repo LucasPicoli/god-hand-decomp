@@ -1,13 +1,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -264,8 +263,8 @@ __attribute__((section(".text.func_0025ED00"))) void func_0025ED00(cEm00 *self)
                     *(signed char *)(s3 + 0x2F7) = 0;
                 }
             } else {
-                cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-                cObjBase_addNullSpeed(s3, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             }
             break;
     }

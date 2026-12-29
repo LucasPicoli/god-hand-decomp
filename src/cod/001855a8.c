@@ -4,13 +4,14 @@
 #include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
+#include "godhand/effectPos.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
-extern void func_003039E8(void *slot, int a0, int a1);
+extern void func_003039E8(void *slot, const cObj *owner, int id);
 
 /* sn-2.95.3-136 */
 
@@ -150,33 +151,33 @@ void cOmBase_setDispModeLayers1E(cOmBase *self, int mode)
 __attribute__((section(".text.Mtx_checkLineDistanceSum")))
 int Mtx_checkLineDistanceSum(cVec *pt, float k0, void *mtx, float k1, float h)
 {
-    char buf[0x40] __attribute__((aligned(16)));
+    cVec buf[4];
     float *v;
     float *d;
 
     VU0_SQC2_VF0(buf, 0x0);
-    v = (float *)(buf + 0x10);
-    *(int *)(buf + 0x10) = 0;
-    *(float *)(buf + 0x14) = h;
-    *(int *)(buf + 0x18) = 0;
+    v = &buf[1].x;
+    buf[1].x = 0.0f;
+    buf[1].y = h;
+    buf[1].z = 0.0f;
     v[3] = 1.0f;
     ForwardVec3At30_147C60(buf, mtx);
-    d = (float *)(buf + 0x30);
+    d = &buf[3].x;
     VU0_LQC2(4, v, 0x0);
     VU0_SQC2(4, buf, 0x30);
     sceVu0ApplyMatrix(d, mtx, d);
     VU0_LQC2(4, d, 0x0);
     VU0_SQC2(4, buf, 0x20);
     {
-        float x = *(float *)(buf + 0x20);
-        float y = *(float *)(buf + 0x24);
-        float z = *(float *)(buf + 0x28);
+        float x = buf[2].x;
+        float y = buf[2].y;
+        float z = buf[2].z;
 
-        *(float *)(buf + 0x10) = x;
-        *(float *)(buf + 0x14) = y;
-        *(float *)(buf + 0x18) = z;
+        buf[1].x = x;
+        buf[1].y = y;
+        buf[1].z = z;
     }
-    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k0 + k1;
+    return LengthPositionToGivenLine(pt, buf, (cVec *)v, 0) <= k0 + k1;
 }
 
 /* sn-2.95.3-136 */
@@ -189,9 +190,10 @@ extern unsigned char D_0071B940[];      /* the 0x100 slots, 0x260 bytes each */
 #define SLOT_NUM   0x100
 #define SLOT_SIZE  0x260
 
-/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with (a0, a1). */
+/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with
+ * (owner, id). */
 __attribute__((section(".text.Slots_runHandlerForAll")))
-void Slots_runHandlerForAll(int a0, int a1)
+void Slots_runHandlerForAll(const cObj *owner, int id)
 {
     char *p;
     int i;
@@ -205,7 +207,7 @@ void Slots_runHandlerForAll(int a0, int a1)
         if ((D_00741960[w] & mask) != 0) goto next;
         if ((D_00741980[w] & mask) != 0) goto next;
         p = (char *)D_0071B940 + i * SLOT_SIZE;
-        func_003039E8(p, a0, a1);
+        func_003039E8(p, owner, id);
 next: ;
     }
 }

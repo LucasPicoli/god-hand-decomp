@@ -3,9 +3,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmManage.h"
 #include "godhand/globals.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
-extern unsigned char D_00747A50[];
-extern int irand(void);
 
 /* Picks the item id of a skill scroll the player has not learned yet, from
  * the list for the current stage; 0x3D8 when every skill of the list is known. */
@@ -18,7 +18,7 @@ int func_002920B0(void)
     unsigned int i;
     int skill;
 
-    switch (D_00747A50[1]) {
+    switch (ROOM_AREA(D_00747A50)) {
     case 1:
         for (i = 0; i < 6; i++) {
             skill = D_003C0490[i];

@@ -4,15 +4,14 @@
 #include "godhand/cCamera.h"
 #include "godhand/cNode.h"
 #include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/capVu0.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern void func_002FBED0(int a0);
 extern int func_002FB060(char *a0);
-extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
 extern int func_00307118(void *p);
-extern int cModel_getMeshNum(cModel *self);
-extern float capVu0Sin(float f12);
-extern float capVu0Cos(float f12);
 extern void func_00148200(void *a0, float x, float y);
 extern void func_00148250(void *a0, float a, float b);
 extern void Mtx4_setRotZ(float *m, float a);

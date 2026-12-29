@@ -2,7 +2,6 @@
 #include "godhand/cSnd.h"
 
 extern void cSndSeVoice_Stop(void *node);
-extern void func_00375050(int a, int b);
 extern void cSnd_update(void *this);
 extern void sceGsSyncV(int a);
 extern void cSnd_resetAll(void *this);

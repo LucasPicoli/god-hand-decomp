@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
-
-extern int cModel_setMeshDisplay(void *model, char *name, int on);
+#include "godhand/Slot1.h"
+#include "godhand/cModelSetup.h"
 
 /* Costume hook for the objects with actor id 0x605 and 0x607: from costume 0x10 on, hide the first part mesh (and show the second one on 0x605). */
 #define ACTOR_ID_COSTUME_A   0x605
@@ -27,52 +27,38 @@ void CostumeObj_applyPartMeshes(CostumeObj *self, int unused, int costume)
     switch (self->actorId) {
     case ACTOR_ID_COSTUME_A:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9B0, 0);
-            cModel_setMeshDisplay(self, D_0044A9B8, 1);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B8, 1);
         }
         break;
     case ACTOR_ID_COSTUME_B:
         if (costume >= COSTUME_PART_MIN) {
-            cModel_setMeshDisplay(self, D_0044A9B0, 0);
+            cModel_setMeshDisplay((cModel *)self, D_0044A9B0, 0);
         }
         break;
     }
 }
 
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
-#define SLOT2MARK_F_START_LIT  0x8000
-#define SLOT2MARK_F_ON         0x4000
-
-typedef struct Slot2Marks {
-    char unk000[0x430];
-    int layerA;                         /* 0x430 */
-    char unk434[0x40];
-    int layerC;                         /* 0x474 */
-    int layerD;                         /* 0x478 */
-    int layerB;                         /* 0x47C */
-    char unk480[0x26];
-    unsigned short markFlag;            /* 0x4A6 */
-} Slot2Marks;
-
 
 
 __attribute__((section(".text.Slot2_setMarkLayers")))
-void Slot2_setMarkLayers(Slot2Marks *self, int show, int startLit)
+void Slot2_setMarkLayers(Slot1 *self, int show, int startLit)
 {
-    self->markFlag = 0;
+    self->markFlag[5] = 0;
     if (startLit) {
-        self->markFlag = SLOT2MARK_F_START_LIT;
+        self->markFlag[5] = SLOT1_MARK_ARMED;
     }
     if (show) {
-        self->markFlag = self->markFlag | SLOT2MARK_F_ON;
-        displayScrollLayer(self->layerA, 1);
-        displayScrollLayer(self->layerB, 1);
-        displayScrollLayer(self->layerC, 1);
-        displayScrollLayer(self->layerD, 1);
+        self->markFlag[5] = self->markFlag[5] | SLOT1_MARK_ON;
+        displayScrollLayer(self->layer[0xC], 1);
+        displayScrollLayer(self->layer[0x1F], 1);
+        displayScrollLayer(self->layer[0x1D], 1);
+        displayScrollLayer(self->layer[0x1E], 1);
     } else {
-        displayScrollLayer(self->layerA, 0);
-        displayScrollLayer(self->layerB, 0);
-        displayScrollLayer(self->layerC, 0);
-        displayScrollLayer(self->layerD, 0);
+        displayScrollLayer(self->layer[0xC], 0);
+        displayScrollLayer(self->layer[0x1F], 0);
+        displayScrollLayer(self->layer[0x1D], 0);
+        displayScrollLayer(self->layer[0x1E], 0);
     }
 }

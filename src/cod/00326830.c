@@ -1,7 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxsjd.h"
 
-extern void adxsjd_clear(int a0);
+extern void adxsjd_clear(AdxSjd *sjd);
 extern void (*D_003EADB8)(void *, void *);
 extern char D_003EADC0[];
 
@@ -9,9 +10,9 @@ extern char D_003EADC0[];
 
 
 __attribute__((section(".text.ADXSJD_Start")))
-void ADXSJD_Start(void *a0) {
-    adxsjd_clear(a0);
-    *(char *)((char *)a0 + 0x1) = 1;
+void ADXSJD_Start(AdxSjd *sjd) {
+    adxsjd_clear(sjd);
+    sjd->unk01 = 1;
 }
 
 /* clone */

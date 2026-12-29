@@ -1,7 +1,6 @@
 #include "godhand/menuCtl.h"
+#include "godhand/adxPly.h"
 
-extern int GuardedCall_00329FD0_329F98(int);
-extern void ADXT_Destroy(int);
 extern void func_0031C900(void *);
 
 /* Stop a file slot's stream once it reports state 5, then free its buffer. */
@@ -12,9 +11,9 @@ void func_00380D68(void *unused, MenuInfo *info)
 
     if (info->handle == 0)
         return;
-    if (GuardedCall_00329FD0_329F98(info->handle) != 5)
+    if (GuardedCall_00329FD0_329F98((AdxPly *)info->handle) != 5)
         return;
-    ADXT_Destroy(info->handle);
+    ADXT_Destroy((AdxPly *)info->handle);
     buf = info->buf;
     info->handle = 0;
     func_0031C900(buf);

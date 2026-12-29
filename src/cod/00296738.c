@@ -2,8 +2,8 @@
 
 #include "godhand/cEvent.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A2C;
 extern char D_00747470[];
 extern void classFADE_start(char *, int, int, int, int, int, int);
 extern int D_00747A84;
@@ -13,7 +13,7 @@ extern void func_0();
 __attribute__((section(".text.cEvent_startPlayFade")))
 void cEvent_startPlayFade(cEvent *self) {
     unsigned long f;
-    if (D_00747A2C >= 0) {
+    if (D_00747A2C.unk00 >= 0) {
         f = D_00586B34;
         if (!((f >> 1) & 1) && !((f >> 2) & 1) && !((f >> 3) & 1)) {
             classFADE_start(D_00747470, 0, 10, 0, 0, 0xFF000000, 15);

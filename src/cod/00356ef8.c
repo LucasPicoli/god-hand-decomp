@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *obj);
-extern void SFLIB_SetErr(int a0, unsigned int a1);
 
 __attribute__((section(".text.SFD_GetPaStat")))
 int SFD_GetPaStat(void *obj) {

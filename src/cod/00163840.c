@@ -5,10 +5,10 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/cSpline.h"
+#include "godhand/gameWork.h"
 
 typedef struct { float f[4]; } F4;
 extern F4 D_0041F630[];
-extern int D_007474A0;
 
 __attribute__((section(".text.func_00163840")))
 void func_00163840(void *a0)

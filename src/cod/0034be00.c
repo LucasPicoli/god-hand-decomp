@@ -1,10 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/newlibStdlib.h"
+#include "godhand/sftim.h"
 
 extern int MPSLIB_CheckHn(int, void *, int);
 extern int MPSLIB_SetErr(int, unsigned int);
-extern int Thunk_func_0033B658(void *);
-extern int Thunk_func_0033B670(void *);
 extern void sftrn_InitTrData(void*, int);
 
 __attribute__((section(".text.MPS_GetSysHd")))
@@ -42,21 +41,22 @@ void sfbuf_InitVfrmBuf(int a0, int a1, int a2, int a3, int t0) {
 }
 
 __attribute__((section(".text.SFCON_WriteTotSmplQue")))
-int SFCON_WriteTotSmplQue(int a0, int a1, int a2) {
-    int buf[4];
-    int *base = (int *)(a0 + 0xD30);
+int SFCON_WriteTotSmplQue(SftimHn *hn, int tot, int hz) {
+    int guard[4];
+    SftimWork *tim = &hn->tim;
     int ret = 0;
-    int count, last;
-    Thunk_func_0033B658(buf);
-    count = *(int *)((char *)base + 0x1F4);
-    last  = *(int *)((char *)base + 0x1F8);
-    if (count - last < 0x20) {
-        *(int *)((char *)base + 0x1EC) = a2;
+    int wr, rd;
+
+    Thunk_func_0033B658(guard);
+    wr = tim->smplWr;
+    rd = tim->smplRd;
+    if (wr - rd < SFTIM_SMPL_NUM) {
+        tim->smplHz = hz;
         ret = 1;
-        *(int *)(a0 + (count % 32) * 4 + 0xF2C) = a1;
-        *(int *)((char *)base + 0x1F4) += 1;
+        hn->tim.totSmpl[wr % SFTIM_SMPL_NUM] = tot;
+        tim->smplWr += 1;
     }
-    Thunk_func_0033B670(buf);
+    Thunk_func_0033B670(guard);
     return ret;
 }
 

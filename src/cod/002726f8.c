@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sceVu0.h"
 
 /* sn-2.95.3-136 */
 
 extern void MtxInitRotY(void *a0, float angle);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern int D_00747A0C;
 
 #include "godhand/cModel.h"

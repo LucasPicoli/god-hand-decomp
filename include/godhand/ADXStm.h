@@ -49,11 +49,17 @@ typedef struct ADXStm {
     void *eosobj;               /* 0x3C */
     int ndata2;                 /* 0x40 the SJ's size in bytes */
     Sint8 unk44;                /* 0x44 */
-    char unk45[0x48 - 0x45];
-    Sint8 unk48;                /* 0x48 */
-    char unk49[0x4C - 0x49];
+    Sint8 openReq;              /* 0x45 1 from adxstm_BindFileNw until func_003288E0 has
+                                 * opened the file */
+    Sint8 closeReq;             /* 0x46 1: func_003288E0 closes the file (0x32895C) */
+    Sint8 unk47;                /* 0x47 */
+    Sint8 stopReq;              /* 0x48 1: func_003288E0 sets stat 1 once no read is out */
+    Sint8 opened;               /* 0x49 1 from the start of the open, 0 again
+                                 * when it fails (0x328980, 0x3289D0) */
+    char unk4A[0x4C - 0x4A];
     int retry;                  /* 0x4C read errors in a row */
-    char unk50[0x58 - 0x50];
+    char *fname;                /* 0x50 */
+    void *dir;                  /* 0x54 a directory pointer, or 0 */
     int cursct;                 /* 0x58 sectors read so far */
     unsigned int limit;         /* 0x5C last sector to read, or ADXSTM_NO_LIMIT */
 } ADXStm;
@@ -76,6 +82,24 @@ int func_00328C80(ADXStm *stm, int a, int b);       /* ADXSTM_SetBufSize */
 void ADXSTM_SetEos(ADXStm *stm, int sct);
 void ADXSTM_EntryEosFunc(ADXStm *stm, void (*fn)(void *obj), void *obj);
 void ADXSTM_Destroy(ADXStm *stm);
+/* Start reading, with no sector limit; returns 1 (ADXSTM_Start in CRI's library). */
+int func_003281C8(ADXStm *stm);
+/* Give the stream nsct sectors from ofst of a file, and take the file away again. dir is a
+ * directory pointer or 0 (lsc.h). StopNw stops the read. None of the three waits. */
+void ADXSTM_BindFileNw(ADXStm *stm, char *fname, void *dir, int ofst, int nsct);
+void ADXSTM_ReleaseFileNw(ADXStm *stm);
+void ADXSTM_StopNw(ADXStm *stm);
+/* ADXSTM_BindFileNw, then waits until the file is open. */
+void ADXSTM_BindFile(ADXStm *stm, char *fname, void *dir, int ofst, int nsct);
+
+/* The same without the lock pair: start, bind, bind and wait, release, stop and set the end sector
+ * (a negative sct is the end of the source). */
+int adxstm_Start(ADXStm *stm);
+void adxstm_BindFileNw(ADXStm *stm, char *fname, void *dir, int ofst, int nsct);
+void adxstm_BindFile(ADXStm *stm, char *fname, void *dir, int ofst, int nsct);
+void adxstm_ReleaseFileNw(ADXStm *stm);
+void adxstm_StopNw(ADXStm *stm);
+void func_00328488(ADXStm *stm, int sct);
 
 /* Count a read that found no SJ to read into (adds one to D_003D04CC). */
 int Obj0000_PostInc_D_003D04CC_3284A0(void);

@@ -1,13 +1,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -261,8 +260,8 @@ __attribute__((section(".text.func_0021A218"))) void func_0021A218(cEm00 *self)
             cGameObj_SetTgtTurn((cGameObj *)p, *(cVec **)(o + 0xF0),
                                 *(float *)(p + 0x5A8) * 0.09817477315664291f);
             moveMotion(p);
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             break;
         }
     }

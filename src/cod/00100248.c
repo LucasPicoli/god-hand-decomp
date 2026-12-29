@@ -3,9 +3,9 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/timerCounter.h"
+#include "godhand/eeKernelFn.h"
 
 extern void Exit(int);
-extern void func_003B1F28(char *fmt, ...);
 extern void _sceMpegFlushBuf(void *dec, unsigned int n);
 extern void func_003B7C18(void);
 extern void __register_frame_info_table(void *a0, void *a1);

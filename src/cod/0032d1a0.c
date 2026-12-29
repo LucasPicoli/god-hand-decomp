@@ -1,15 +1,15 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/criAix.h"
+#include "godhand/iopReq.h"
+#include "godhand/newlibString.h"
 
 extern void ADXT_Init(void);
 extern void AIXSJD_Init(void);
-extern void func_003A52F0(void *dst, int val, int len);
 extern void func_0032D170(void);
 extern void func_0032D198(void);
-extern char D_003D1488[];
 extern float logf(float x);
-extern void func_0032B488(void *target, int whole, int rest);
 extern int D_003D8454;
 extern void check_cd_status(void);
 
@@ -21,8 +21,8 @@ void AIXP_Init(void)
     if (D_003D1474 == 0) {
         ADXT_Init();
         AIXSJD_Init();
-        func_003A52F0(D_003D1488, 0, 0x9E0);
-        func_0033BA10(2, 0, (void *)func_0032D170, 0, D_00452980);
+        func_003A52F0(D_003D1488, 0, sizeof(D_003D1488));
+        func_0033BA10(2, 0, func_0032D170, 0, D_00452980);
         D_003D1478 = func_0033B810(5, (void *)func_0032D198, 0, D_00452990);
     }
     D_003D1474 = D_003D1474 + 1;
@@ -62,30 +62,11 @@ void SFADXT_SetSpeed(TargetOwner *owner, int n)
     func_0032B488(target, whole, rest);
 }
 
-typedef signed char Sint8;
-typedef struct srd_obj {
-    Sint8 used;
-    Sint8 devtype;              /* 0x01 1 or 2 selects the channel */
-    Sint8 stat;
-    char rsv;
-    int pad[0x10];
-} SRD_OBJ;
-
-extern SRD_OBJ D_003D8410;
-
-
-
-
-
-extern void srd_exec_dvd(SRD_OBJ *srd);
-extern void srd_exec_hst(SRD_OBJ *srd);
-
-
 /* Shuts the pending read down: runs the cleanup for the object's device type, taking the lock around it when the channel is active, then clears the busy word. */
 __attribute__((section(".text.CdSrd_finishRead")))
 void CdSrd_finishRead(void)
 {
-    SRD_OBJ *srd = &D_003D8410;
+    IopReq *srd = &D_003D8410;
 
     if (SVM_TestAndSet(&D_003D844C) == 0) {
         return;

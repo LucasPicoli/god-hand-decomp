@@ -12,22 +12,22 @@ extern void func_003A6A20(const char *s);
  * its first sector into a new buffer; reports and closes it when the buffer
  * can't be allocated. */
 __attribute__((section(".text.func_0037FC28")))
-void func_0037FC28(FileSel *self)
+void func_0037FC28(MenuCtl *self)
 {
-    FileSelWork *work = &self->work;
+    MenuPage *page = &self->page;
 
     if (func_00323000(0xFF) != 3) {
         return;
     }
-    work->req = func_00323918(0xFF, self->cursor);
-    work->buf = func_0031C8B8(0x800, 0x40);
-    if (work->buf == 0) {
+    page->req = func_00323918(0xFF, self->unk06);
+    page->buf = func_0031C8B8(0x800, 0x40);
+    if (page->buf == 0) {
         func_003A6A20(D_0045C270);
-        work->err = 1;
-        ADXF_Close(work->req);
+        page->result = 1;
+        ADXF_Close(page->req);
         self->state = 10;
     } else {
-        func_00323E80(work->req, 1, (int)work->buf);
+        func_00323E80(page->req, 1, (int)page->buf);
         self->state = 5;
     }
 }

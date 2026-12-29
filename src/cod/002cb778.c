@@ -3,9 +3,9 @@
 #include "godhand/objFactory.h"
 #include "godhand/objCtor.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern int D_00747A34;
-extern void func_003A52F0(void *, int, int);
 extern void cSndMemHeap_ResetFirstBlk(void *);
 extern int cSndMemHeap_Alloc(int, int);
 

@@ -23,7 +23,7 @@ extern void AC3LINK_DetachAc3(char *obj);
 __attribute__((section(".text.func_003B9998")))
 void func_003B9998(AdxPly *adxt, int a1, int a2)
 {
-    SjObj **out = adxt->sjiA;
+    SjObj **out = adxt->sjo;
     ADX_BASIC *w;
     SjObj *in;
     int dec;
@@ -35,7 +35,7 @@ void func_003B9998(AdxPly *adxt, int a1, int a2)
     AC3CNV_Init();
     Obj0000_Set_D_003FC7AC_D_003FC7B0_3B9D98(func_003B9D48, 0);
     w = adxt->sjd->adxb;
-    in = adxt->sjo;
+    in = adxt->sjf;
     Forward33B658_325C60();
     dec = AC3CNV_Create(a1, a2);
     if (dec == 0) {

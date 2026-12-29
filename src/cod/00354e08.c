@@ -1,37 +1,33 @@
-/* cygnus-2.96: SFMPV_GetRead, takes a free stream entry, opens it into *out and records its
- * buffer range; in mode 2 also assigns it an owner id. */
-#include "godhand/criStm.h"
-extern void *SFMPVF_HoldFrm(StmSys *sys);
-extern void sfmpv_SetFrmInf(StmSys *sys, StmSlot *ent, StmBuf **out);
-extern void *SFTIM_IsGetFrmTime(StmSys *sys, StmBuf *buf);
-extern int SFMPVF_IssueFrmId(StmSys *sys);
+/* cygnus-2.96: SFMPV_GetRead, takes the next picture, puts its info in *out and records its time;
+ * in mode 2 also gives it an id. */
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFMPV_GetRead")))
-int SFMPV_GetRead(StmSys *sys, StmBuf **out, int *owner)
+int SFMPV_GetRead(SftimHn *hn, SfdFrmInf **out, int *frmId)
 {
-    StmRange *range = &sys->range;
-    StmSlot *ent;
-    StmBuf *buf;
-    void *p;
+    SftimWork *tim = &hn->tim;
+    SfdFrm *frm;
+    SfdFrmInf *inf;
+    int ok;
 
-    ent = SFMPVF_HoldFrm(sys);
-    if (ent == 0) {
+    frm = SFMPVF_HoldFrm(hn);
+    if (frm == 0) {
         *out = 0;
-        return (int)ent;
+        return (int)frm;
     }
-    sfmpv_SetFrmInf(sys, ent, out);
-    buf = *out;
-    range->start = buf->start;
-    range->size = buf->size;
-    p = SFTIM_IsGetFrmTime(sys, buf);
-    if (p == 0) {
+    sfmpv_SetFrmInf(hn, frm, out);
+    inf = *out;
+    tim->frmTime = inf->time;
+    tim->frmUnit = inf->unit;
+    ok = SFTIM_IsGetFrmTime(hn, inf);
+    if (ok == 0) {
         *out = 0;
-        return (int)p;
+        return ok;
     }
-    if (sys->mode == 2) {
-        int id = SFMPVF_IssueFrmId(sys);
-        ent->owner = id;
-        *owner = id;
+    if (hn->frmMode == 2) {
+        int id = SFMPVF_IssueFrmId(hn);
+        frm->id = id;
+        *frmId = id;
     }
     return 0;
 }

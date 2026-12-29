@@ -6,12 +6,13 @@
 #include "godhand/sideCounter.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/eeRegs.h"
 
 #define SYSFLAG_NO_OBJ_MOVE 0x20000      /* D_00747A78: objects don't move */
 
 /* Move every registered object that isn't suspended or skipped and clear the
  * low two bits of its unk2F0, then step the side counter; time it all with
- * timer 0 and print the object count. */
+ * timer 1 and print the object count. */
 __attribute__((section(".text.MoveObj")))
 void MoveObj(void)
 {
@@ -19,7 +20,7 @@ void MoveObj(void)
     void **it;
     void **end;
 
-    D_00752CF8 = *(volatile int *)CGAME_TIMER_COUNT;
+    D_00752CF8 = T1_COUNT;
     if (!(D_00747A78 & GAMEFLAG_HOLD))
         D_00754C38.unk10 = 1.0f;
     if (!(D_00747A78 & SYSFLAG_NO_OBJ_MOVE)) {
@@ -41,6 +42,6 @@ void MoveObj(void)
     }
     if (!(D_00747A78 & GAMEFLAG_HOLD))
         cScrArray_move(&D_00754C38);
-    D_00752CF8 -= *(volatile int *)CGAME_TIMER_COUNT;
+    D_00752CF8 -= T1_COUNT;
     printf_2E0DA8(100, 0x7C, 0, 4, D_00450AF8, D_00754C30.v ? D_00754C30.v->end - D_00754C30.v->begin : 0);
 }

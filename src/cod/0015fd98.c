@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/newlibString.h"
 
-extern void func_003A52F0(void *d, int c, int n);
 extern void SubSlotTable_register(void *a0, void *a1, int idx);
 
 /* sn-2.95.3-136 candidate. */
@@ -13,8 +13,8 @@ extern void SubSlotTable_register(void *a0, void *a1, int idx);
 __attribute__((section(".text.func_002BD200")))
 int func_002BD200(void *a0, float r, float h, void *a1, cVec *size)
 {
-    char buf[0x90];
-    char *p;
+    cVec buf[9];
+    cVec *p;
     float *v1;
     float *v2;
     float *v3;
@@ -30,7 +30,7 @@ int func_002BD200(void *a0, float r, float h, void *a1, cVec *size)
     i = 7;
     do {
         VU0_SQC2_VF0(p, 0x0);
-        p += 0x10;
+        p++;
     } while (--i != -1);
 
     VU0_LQC2(4, size, 0x0);
@@ -41,70 +41,69 @@ int func_002BD200(void *a0, float r, float h, void *a1, cVec *size)
     VU0_VMULX_XYZ(4, 4, 5);
     VU0_SQC2(4, buf, 0x80);
 
-    v1 = (float *)(buf + 0x10);
-    v2 = (float *)(buf + 0x20);
-    v3 = (float *)(buf + 0x30);
-    v4 = (float *)(buf + 0x40);
-    v5 = (float *)(buf + 0x50);
-    v6 = (float *)(buf + 0x60);
-    v7 = (float *)(buf + 0x70);
+    v1 = &buf[1].x;
+    v2 = &buf[2].x;
+    v3 = &buf[3].x;
+    v4 = &buf[4].x;
+    v5 = &buf[5].x;
+    v6 = &buf[6].x;
+    v7 = &buf[7].x;
     w = size->y;
 
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
-        *(float *)(buf + 0x0) = -xx;
-        *(float *)(buf + 0x4) = 0.0f;
-        *(float *)(buf + 0x8) = -zz;
+        float xx = buf[8].x;
+        float zz = buf[8].z;
+        buf[0].x = -xx;
+        buf[0].y = 0.0f;
+        buf[0].z = -zz;
         v1[0] = xx;
         v1[1] = 0.0f;
         v1[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v2[0] = -xx;
         v2[1] = 0.0f;
         v2[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v3[0] = xx;
         v3[1] = 0.0f;
         v3[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v4[0] = -xx;
         v4[1] = w;
         v4[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v5[0] = xx;
         v5[1] = w;
         v5[2] = -zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v6[0] = -xx;
         v6[1] = w;
         v6[2] = zz;
     }
     {
-        float xx = *(float *)(buf + 0x80);
-        float zz = *(float *)(buf + 0x88);
+        float xx = buf[8].x;
+        float zz = buf[8].z;
         v7[0] = xx;
         v7[1] = w;
         v7[2] = zz;
     }
 
-    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
-    return func_002BD078(a0, r, h, a1, (cVec *)buf);
+    return func_002BD078(a0, r, h, a1, buf);
 }
 
 /* sn-2.95.3-136 candidate. */

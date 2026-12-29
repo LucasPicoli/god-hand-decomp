@@ -9,6 +9,7 @@
 #include "godhand/globals.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/adxbObj.h"
+#include "godhand/ADXStm.h"
 
 extern int D_00747A0C;
 extern char D_00468CF0[];
@@ -290,12 +291,12 @@ int func_00328178(char *p)
 
 /* cygnus-2.96 */
 __attribute__((section(".text.func_00328488")))
-void func_00328488(char *p, int v)
+void func_00328488(ADXStm *stm, int sct)
 {
-    if (v >= 0) {
-        *(int *)(p + 0x30) = v;
+    if (sct >= 0) {
+        stm->nsct2 = sct;
     } else {
-        *(int *)(p + 0x30) = *(int *)(p + 0x14);
+        stm->nsct2 = stm->nsct;
     }
 }
 

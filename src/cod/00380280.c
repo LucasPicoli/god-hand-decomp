@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 /* 0x380280, 952 bytes, file browser: draw the folder's page of entries and the picked files. */
 #include "godhand/menuCtl.h"
+#include "godhand/fileBuf.h"
 
 extern const char D_0045C208[];                 /* "" */
 #define STDSTRING_EMPTY D_0045C208
 #include "godhand/StdStringInl.h"
-
-extern void func_002E0DE8(int, int, int, const char *, ...);
 
 __attribute__((section(".text.func_00380280")))
 void func_00380280(MenuCtl *self)

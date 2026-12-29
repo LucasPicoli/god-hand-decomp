@@ -6,9 +6,10 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/BlackJack.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/effectPos.h"
 
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
-extern void KillEffect(void *owner, int id, int arg);
 extern void cModel_calcParts(void *self);
 extern void cModel_calcWorldParts(void *self);
 extern cOmBase *Getplayer(void);
@@ -20,7 +21,6 @@ extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 #include "godhand/objField.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 
 /* Keep effect 4 running while the object is in mode 1, phase 6 (read as one 64-bit state word); kill it when it leaves that state. */
 #define FX_STATE_MASK    0xFFFF00000000L    /* mode (0x2F4) and phase (0x2F5) */
@@ -190,33 +190,33 @@ done:
 __attribute__((section(".text.Mtx_checkLineDistance")))
 int Mtx_checkLineDistance(void *mtx, float k, float h, cVec *pt)
 {
-    char buf[0x40] __attribute__((aligned(16)));
+    cVec buf[4];
     float *v;
     float *d;
 
     VU0_SQC2_VF0(buf, 0x0);
-    v = (float *)(buf + 0x10);
-    *(int *)(buf + 0x10) = 0;
-    *(float *)(buf + 0x14) = h;
-    *(int *)(buf + 0x18) = 0;
+    v = &buf[1].x;
+    buf[1].x = 0.0f;
+    buf[1].y = h;
+    buf[1].z = 0.0f;
     v[3] = 1.0f;
     ForwardVec3At30_147C60(buf, mtx);
-    d = (float *)(buf + 0x30);
+    d = &buf[3].x;
     VU0_LQC2(4, v, 0x0);
     VU0_SQC2(4, buf, 0x30);
     sceVu0ApplyMatrix(d, mtx, d);
     VU0_LQC2(4, d, 0x0);
     VU0_SQC2(4, buf, 0x20);
     {
-        float x = *(float *)(buf + 0x20);
-        float y = *(float *)(buf + 0x24);
-        float z = *(float *)(buf + 0x28);
+        float x = buf[2].x;
+        float y = buf[2].y;
+        float z = buf[2].z;
 
-        *(float *)(buf + 0x10) = x;
-        *(float *)(buf + 0x14) = y;
-        *(float *)(buf + 0x18) = z;
+        buf[1].x = x;
+        buf[1].y = y;
+        buf[1].z = z;
     }
-    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, buf, (cVec *)v, 0) <= k;
 }
 
 /* Drop a probe line from half a unit above the point to 20 units below it; if it hits ground, return the hit height, else the point's own height. */
@@ -256,4 +256,11 @@ float Pos_getGroundY(cVec *pos)
         y = hit.y;
     }
     return y;
+}
+
+/* Draw the shadow. The method table D_0041D220 holds it (0x41D25C). */
+__attribute__((section(".text.Tramp_func_0014EFA8_0012BBE0")))
+void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
+{
+    cObjBase_KageDraw(self);
 }

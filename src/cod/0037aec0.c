@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/fileBuf.h"
 
-extern void func_002E0DE8();
 extern void func_00384350();
 extern void func_00384590();
 extern void func_00384828();

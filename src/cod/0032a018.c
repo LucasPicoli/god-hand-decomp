@@ -1,5 +1,5 @@
 #include "godhand/adxPly.h"
-extern int Obj3270_GetField_2C(void *);
+#include "godhand/adxsjd.h"
 extern int Obj3260_Tramp_003383B0_D358(int);
 
 __attribute__((section(".text.adxt_GetTimeSfreq2")))

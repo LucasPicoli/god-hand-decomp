@@ -4,6 +4,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/Poker.h"
+#include "godhand/cEvent.h"
 
 extern void func_00297C88(void *ev, int id);
 extern cBgmData *cSnd_GetBgmData(void *snd, int idx);
@@ -37,8 +38,6 @@ int PartHolder_markIfSequence(Poker *self)
     return 0;
 }
 
-extern char D_00586AF0[];               /* cEvent */
-
 
 
 #define STAGE_NUM  3
@@ -58,15 +57,15 @@ void EventBgm_startByStageCount(void)
     }
     switch (n) {
     case 1:
-        func_00297C88(D_00586AF0, 0x1001);
+        func_00297C88(&D_00586AF0, 0x1001);
         cBgmData_LoadNamed(cSnd_GetBgmData(&D_005FEE00, 1), 1, D_0044AC00);
         break;
     case 2:
-        func_00297C88(D_00586AF0, 0x1002);
+        func_00297C88(&D_00586AF0, 0x1002);
         cBgmData_LoadNamed(cSnd_GetBgmData(&D_005FEE00, 1), 1, D_0044AC08);
         break;
     case 3:
-        func_00297C88(D_00586AF0, 0x1003);
+        func_00297C88(&D_00586AF0, 0x1003);
         cBgmData_LoadNamed(cSnd_GetBgmData(&D_005FEE00, 1), 1, D_0044AC10);
         break;
     }

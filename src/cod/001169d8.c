@@ -7,8 +7,7 @@
 #include "godhand/Poker.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/cOmWeapon.h"
-
-extern unsigned short D_00747A50;
+#include "godhand/gameWork.h"
 
 /* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
 typedef struct EmWeaponHolder {

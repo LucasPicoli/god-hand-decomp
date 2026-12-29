@@ -5,12 +5,10 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
 
-
-extern void *StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
-extern void MtxCopy(void *dst, void *src);
 
 #define SEG(base, i)  ((FxTrailSeg *)((base) + ((i) << 6)))
 #define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
@@ -65,7 +63,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
     cVec zero;
     int i;
     float wA, wB;
-    FxTrailParam *prm;
+    espSpawn *prm;
     FxPartTrailParam *pp;
     cOmBase *owner;
 
@@ -83,7 +81,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
             }
         }
     }
-    self->segNum = self->param->segNum;
+    self->segNum = self->param->u.trail.segNum;
     if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
         self->segNum = FXTRAIL_SEG_DEF;
     }
@@ -130,7 +128,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
     VU0_SQC2_VF0_MEM(&zero, 0);
     CopyVec3ToField30_147C40(m, &zero);
     prm = self->param;
-    self->life = prm->life + 1;
+    self->life = prm->u.trail.life + 1;
     if (FXPT_PART(self) != 0 && FXPT_OWNER(self) == 0) {
         return 0;
     }

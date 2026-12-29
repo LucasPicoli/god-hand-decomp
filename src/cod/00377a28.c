@@ -15,7 +15,7 @@ void SdeStrCtlFadeOutEnd(SeqTrack *t)
     SeqNode *n = D_0076CF20;
 
     do {
-        if (n->flags != 0 && (n->kind & 2) && n->unk14 == t->id)
+        if (n->flags != 0 && (n->kind & 2) && n->slotId == t->id)
             func_0037D8B8(n, -1);
         n++;
     } while ((int)n < (int)(D_0076CF20 + 48));

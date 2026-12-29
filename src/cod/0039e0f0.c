@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _decMB0 */
-
-#define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
@@ -38,12 +37,12 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
 
     IPU_CTRL = (IPU_CTRL & 0xF8FFFFFF) | (*(int *)(s + 0x160) << 24);
     _waitIpuIdle(s);
-    *(volatile unsigned int *)0x10002000 = 0x34000000;
+    IPU_CMD = 0x34000000;
     *(int *)(s + 0x828) = 0;
     *(int *)(s + 0x82C) = 0x30000000;
     v = _sceMpegWaitIpuIdle64(s);
-    bp = *(volatile unsigned int *)0x10002020;
-    top = *(volatile long long *)0x10002030;
+    bp = IPU_BP;
+    top = IPU_TOP;
     *(int *)(s + 0x848) = (int)top;
     if (top < 0)
         *(int *)(s + 0x84C) = (0 - (bp & 0x1F)) & 0x1F;
@@ -121,7 +120,7 @@ int _decMB0(char *s, int *mbtypep, int *motion_typep, int *dct_typep,
         q = (*(int *)(s + 0x1C4) << 16) | 0x20000000;
         cmd = (((*mbtypep & 1) << 27)
                | ((*dct_typep << 25) | (*(int *)(s + 0x1C0) << 26))) | q;
-        *(volatile unsigned int *)0x10002000 = cmd;
+        IPU_CMD = cmd;
         *(int *)(s + 0x82C) = cmd & 0xF0000000;
         if (*(int *)(s + 0x82C) == 0x20000000
             || *(int *)(s + 0x82C) == 0x30000000

@@ -17,14 +17,6 @@ extern "C" {
  * 263 words against retail's 249. */
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm47's setup: two take boxes with 1 hit point each, layers 0..2 shown and
  * 0x40..0x42 hidden, groups 3..5 detached, and group 5's parts placed relative
  * to group 2. Returns 1. */
@@ -77,8 +69,8 @@ int func_001A26C0(cOmPartBreak *self)
             for (j = D_00427040[i].first;
                  j < D_00427040[i].first + D_00427040[i].num && j < getPartNum(&self->base);
                  j++) {
-                childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_LOCAL;
-                childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_PARENT;
             }
         }
     }
@@ -91,10 +83,11 @@ int func_001A26C0(cOmPartBreak *self)
         /* The count read once: re-read in the loop test it is 25 words off. */
         n = D_00427040[5].num;
         VU0_SQC2_VF0_MEM(&base, 0);
-        ForwardVec3At30_147C60(&base, childAtRange(&self->base, D_00427040[2].first, 0)->mtxLocal);
+        ForwardVec3At30_147C60(&base,
+                               cOmBase_childAtRange(&self->base, D_00427040[2].first, 0)->mtxLocal);
 
         for (k = 0; k < n; k++) {
-            cOmBase *child = childAtRange(&self->base, D_00427040[5].first + k, 0);
+            cOmBase *child = cOmBase_childAtRange(&self->base, D_00427040[5].first + k, 0);
             cVec pos;
             cVec ret;
             cVec diff;

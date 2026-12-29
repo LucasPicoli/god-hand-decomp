@@ -1,6 +1,7 @@
 /* cygnus-2.96: read a text file into fixed-width line slots: check the arguments, read the file and
  * split it into lines; returns the bytes used. */
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 #define WORK_SIZE  0x1000
 
 extern char D_007563C0[WORK_SIZE];
@@ -13,7 +14,6 @@ typedef struct DevTblEnt {
 
 extern DevTblEnt D_003D9DC0;            /* the open table; Tramp_003A52F0_00333AD8 clears it */
 
-extern void *func_003A52F0(void *dst, int c, int n);
 extern void Tramp_003A52F0_00333AD8(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
 extern int load_flist(char *name, char *work);

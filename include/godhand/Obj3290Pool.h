@@ -10,7 +10,7 @@
 
 extern volatile int D_003D04C4;         /* lock word, polled by other threads */
 extern int Obj3290_Tramp_0033BF18_9058(volatile int *lock);
-extern void func_003288E0(void *ent);
+extern void func_003288E0(ADXStm *stm);
 
 /* The CRI lock pair around the stream pool: svm_lock(1) and svm_unlock(1). */
 extern void Obj3290_Tramp_0033E678_9028(void);

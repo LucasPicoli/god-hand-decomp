@@ -1,32 +1,9 @@
 /* sn-2.95.3-136 */
 #include "godhand/cNode.h"
+#include "godhand/cObjBase.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
-
-/* Draw settings embedded at 0x1A0 of cDrawNode. */
-typedef struct cNodeDrawState {
-    cVec unk00;                         /* 0x00 */
-    cVec unk10;                         /* 0x10 */
-    cVec unk20;                         /* 0x20 */
-    cVec unk30;                         /* 0x30 */
-    float unk40;                        /* 0x40 */
-    int unk44;
-    int unk48;
-    signed char unk4C;                  /* 0x4C */
-    unsigned char unk4D;
-    unsigned char unk4E;
-    unsigned char unk4F;                /* 0x4F */
-    int unk50;
-    char unk54[0xC];
-    cVec unk60;                         /* 0x60 */
-    short unk70;
-    short unk72;
-    unsigned char unk74;
-    char unk75[3];
-    int unk78;
-    char unk7C[4];
-} cNodeDrawState;                       /* 0x80 */
 
 typedef struct cDrawNode {
     cNode base;                         /* 0x000 */
@@ -71,7 +48,7 @@ typedef struct cDrawNode {
     short unk18E;
     unsigned char unk190;
     char unk191[0xF];
-    cNodeDrawState draw;                  /* 0x1A0 */
+    cEffectParam draw;                  /* 0x1A0 */
     char unk220[0xC];
     float unk22C;                       /* 0x22C */
     unsigned char unk230;               /* 0x230 */
@@ -86,17 +63,17 @@ static __inline__ void cVec_zero(cVec *v)
 }
 
 /* Default settings: unit scales, zero offsets, unk4C -1, unk4F 0xFF. */
-static __inline__ void cNodeDrawState_init(cNodeDrawState *d)
+static __inline__ void cEffectParam_reset(cEffectParam *d)
 {
-    cVec_set4(&d->unk00, 1.0f, 1.0f, 1.0f, 1.0f);
+    cVec_set4(&d->color, 1.0f, 1.0f, 1.0f, 1.0f);
     cVec_zero(&d->unk10);
     cVec_zero(&d->unk20);
-    cVec_set4(&d->unk30, 1.0f, 1.0f, 1.0f, 1.0f);
-    d->unk40 = 1.0f;
+    cVec_set4(&d->scale, 1.0f, 1.0f, 1.0f, 1.0f);
+    d->size = 1.0f;
     d->unk4C = -1;
     d->unk4F = 0xFF;
     d->unk44 = 0;
-    d->unk48 = 0;
+    d->flags = 0;
     d->unk4D = 0;
     d->unk4E = 0;
     d->unk50 = 0;
@@ -104,9 +81,9 @@ static __inline__ void cNodeDrawState_init(cNodeDrawState *d)
 }
 
 /* The base settings plus a cleared tail. */
-static __inline__ void cNodeDrawState_initAll(cNodeDrawState *d)
+static __inline__ void cEffectParam_resetAll(cEffectParam *d)
 {
-    cNodeDrawState_init(d);
+    cEffectParam_reset(d);
     d->unk70 = 0;
     d->unk72 = 0;
     d->unk74 = 0;
@@ -156,7 +133,7 @@ cDrawNode *func_00302790(cDrawNode *self)
     self->unk18A = 0;
     self->unk18E = 0;
     self->unk190 = 0;
-    cNodeDrawState_initAll(&self->draw);
+    cEffectParam_resetAll(&self->draw);
     self->unk22C = 1.0f;
     self->unk170 = 0;
     self->unk174 = 0;

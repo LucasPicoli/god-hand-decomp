@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/springMesh.h"
 
 /* sn-2.95.3-136 candidate. */
 
 extern void cModel_calcNullPart(void *p);
-extern void cParts_calcLocal(int obj);
-extern void func_001501D0(int obj, int a);
-extern int func_002AD2B8(void *g, int a, void *b, int c, void *d, int e, float f);
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -26,7 +25,7 @@ static __inline__ void CopyVec3(float *d, float *s)
 }
 
 __attribute__((section(".text.cOl30_SetInitialPosition")))
-int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
+void cOl30_SetInitialPosition(char *p, float *a1, float *a2)
 {
     unsigned char frame[0x10];
     float v[4];
@@ -49,8 +48,8 @@ int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
             i = D_00422A10[k] + j;
             ok = ((*(int *)frame = b = *(unsigned char *)(p + 0x2B4)), (i >= 0 && i < b));
             if (ok) obj = *(int *)(*(int *)(p + 0x278) + i * 4); else obj = 0;
-            cParts_calcLocal(obj);
-            func_001501D0(obj, *(int *)(p + 0x250));
+            cParts_calcLocal((cParts *)obj);
+            func_001501D0((cParts *)obj, *(int *)(p + 0x250));
             SetVec4(v, *(float *)(obj + 0xB0), *(float *)(obj + 0xB4), *(float *)(obj + 0xB8));
             off = (*(int *)(p + 0xB10) * j + j + k) * 0x50;
             CopyVec3((float *)(*(char **)(g + 0x10) + off), v);
@@ -69,5 +68,7 @@ int cOl30_SetInitialPosition(char *p, float *a1, float *a2)
         }
         o = on;
     } while (o < 2);
-    return func_002AD2B8(g, 0xE, D_00422A20, 0xE, D_00422A58, 7, 5.0f);
+    /* (SpringNodeDef *), (SpringLinkDef *): globals.h has both tables as char */
+    func_002AD2B8((SpringMesh *)g, 0xE, (SpringNodeDef *)D_00422A20, 0xE,
+                  (SpringLinkDef *)D_00422A58, 7, 5.0f);
 }

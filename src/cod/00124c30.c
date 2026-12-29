@@ -11,8 +11,10 @@
 #include "godhand/capVu0.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cDvd.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
+#include "godhand/adxPly.h"
 
-extern int irand(void);
 extern int moveMotion(void *a0);
 extern void func_00280EB8(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
@@ -22,7 +24,6 @@ extern void CustomIDWork_Initialize();
 extern void CustomIDWork_SetMessNo();
 extern void CustomIDWork_SetNumber();
 extern void SlotUi_showEndMarks();
-extern int D_007474A0;
 extern void func_00381D38(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);
 extern void func_0032DE88(int a0, int a1);
@@ -30,7 +31,6 @@ extern void func_0032DEF8(int a0, int a1);
 extern void func_0032DF70(int a0, int a1, int a2);
 extern void func_0032E040(int a0, int a1);
 extern void func_0032B188(int a0, int a1);
-extern void func_0032B300(int a0, int a1);
 extern void func_00383170(void *a0, void *a1, int a2);
 extern void func_003832C8(void *a0, void *a1, int a2);
 extern void func_0032DA28(int a0, int a1, int a2);
@@ -320,7 +320,7 @@ __attribute__((section(".text.func_00382F40"))) int func_00382F40(char *a0, char
     }
     func_0032B188(*((int *) (s2 + 0x30)), 1);
     *((unsigned char *) s0) = 0;
-    func_0032B300(*((int *) (s2 + 0x30)), 0);
+    func_0032B300((AdxPly *)(*((int *) (s2 + 0x30))), 0);
     ((int *) s2)[0] = ((int *) s5)[0];
     ((int *) s2)[1] = ((int *) s5)[1];
     ((int *) s2)[2] = ((int *) s5)[2];

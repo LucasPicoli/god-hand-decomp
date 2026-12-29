@@ -2,20 +2,15 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
+#include "godhand/eetypes.h"
+#include "godhand/gameWork.h"
+#include "godhand/gsPacket.h"
 
 extern void func_001D5360(void *a0, int a1);
 extern void func_001D5430(void *a0, int a1);
 extern void func_001D5500(void *a0, int a1);
 extern void SetBlendField5B4_1D57A0(void *a0, int a1);
 extern void NoOp_1D4B70(void *a0);
-extern int D_007474A0;
-extern int D_00747A2C;
-extern void PushEntryAtField10000_299868(char *a0, long a1, long a2);
-extern int D_003C1180;
-extern int D_003C118C;
-extern int D_003C11B4;
-extern int D_003C11BC;
-extern int D_00586B80;
 
 /* Betting state with the toggle button: pad buttons confirm the bet or step it by 100. */
 __attribute__((section(".text.BlackJack_UpdateAddBetMenu")))
@@ -131,8 +126,6 @@ void BlackJack_UpdateAddBetMenu(BlackJack *self)
     }
 }
 
-typedef unsigned long u_long;
-typedef unsigned int u_int;
 
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
     ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmsk) << 32))
@@ -148,10 +141,6 @@ typedef unsigned int u_int;
 
 
 
-extern u_int D_003C11AC;
-
-
-extern u_int D_003C11C8;
 
 
 __attribute__((section(".text.func_0029FFB0")))

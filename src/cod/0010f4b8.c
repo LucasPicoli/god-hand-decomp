@@ -6,19 +6,17 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/rand.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/pl00Fn.h"
 
-extern int irand(void);
 extern int moveMotion(void *a0);
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
-extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern void func_0027D670(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_0010A438(void *a0);
-extern void func_00124EC0(void *a0);
-extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
 extern char D_005864F0[];
-extern float fRand0_1(void);
 
 __attribute__((section(".text.func_0025B5A8")))
 void func_0025B5A8(void *a0){ char *s0=(char*)a0;
@@ -48,10 +46,10 @@ void func_0027C2B8(void *a0){ char *s0=(char*)a0; int v0; float f;
   *(unsigned char*)(s0+0x2F7)=irand()&1;
   if(*(unsigned char*)(s0+0x2F7)){ v0=*(int*)(s0+0x304);
    func_002A8578(s0,*(int*)(v0+0x18)+v0,*(int*)(v0+0x1C)+v0,5,0.0f,0,0);
-   InitRenderStruct_2A8608(s0,0xBC,0x1E,0,2,*(int*)(s0+0x15B0)); }
+   InitRenderStruct_2A8608((cGameObj *)s0,0xBC,0x1E,0,2,(void *)(*(int*)(s0+0x15B0))); }
   else { v0=*(int*)(s0+0x304);
    func_002A8578(s0,*(int*)(v0+0x20)+v0,*(int*)(v0+0x24)+v0,5,0.0f,0,0);
-   InitRenderStruct_2A8608(s0,0xBC,0x1F,0,2,*(int*)(s0+0x15B0)); }
+   InitRenderStruct_2A8608((cGameObj *)s0,0xBC,0x1F,0,2,(void *)(*(int*)(s0+0x15B0))); }
   *(int*)(s0+0x5F0)=1;
   *(int*)(s0+0x600)=0;
   *(unsigned char*)(s0+0x2F6)=*(unsigned char*)(s0+0x2F6)+1;

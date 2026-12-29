@@ -2,8 +2,7 @@
 
 #include "godhand/sync.h"
 #include "godhand/globals.h"
-
-typedef unsigned int u_int;
+#include "godhand/eetypes.h"
 
 extern void *EndOfHeap(void);
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);

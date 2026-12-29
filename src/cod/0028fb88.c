@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void *Getplayer(void);
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(void *a0);
-extern unsigned char D_00747A50[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -28,7 +28,7 @@ short func_0028FB88(void *a0, int a1, void *a2, void *a3, int t0)
     g = Getplayer();
     f = 1.0f;
     if (a3 != 0) {
-        switch (D_00747A50[1]) {
+        switch (ROOM_AREA(D_00747A50)) {
         case 1:
             break;
         case 2:

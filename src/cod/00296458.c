@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
 
 extern unsigned int D_00747A84;
 extern char D_00747470[];
@@ -10,7 +11,6 @@ extern int D_00747A30;
 extern char D_0044A920[];
 extern char D_0044A940[];
 extern char D_0044A958[];
-extern void func_003A6C58(void *a0, void *a1, void *a2);
 
 /* Start reading the cutscene entry unless the text is already linked in. */
 __attribute__((section(".text.LoadResourceEntry_297378")))

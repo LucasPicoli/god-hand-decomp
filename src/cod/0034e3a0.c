@@ -1,10 +1,10 @@
 /* cygnus-2.96: sfmps_RingGetRead, fetches the current read chunk of the stream; when a new
  * sector-aligned chunk of at least 2 KiB arrives, notifies the read callback once. */
 #include "godhand/mwsfd.h"
-extern int SFBUF_RingGetRead(SfdHn *hn, int sj, SfdRbSpan *ck);
+extern int SFBUF_RingGetRead(SftimHn *hn, int sj, SfdRbSpan *ck);
 
 __attribute__((section(".text.sfmps_RingGetRead")))
-int sfmps_RingGetRead(SfdHn *hn, char **ptr, int *len, int unused, int *end)
+int sfmps_RingGetRead(SftimHn *hn, char **ptr, int *len, int unused, int *end)
 {
     SfdRbSpan ck;
     int ret;

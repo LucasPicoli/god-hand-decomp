@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 
 extern void Obj0000_PreDec_D_003FC50C_3B9D80(void);
 extern void ADXT_Finish(void);
@@ -6,9 +7,7 @@ extern void ADXT_Init(void);
 extern void Obj0000_PostInc_D_003FC50C_3B9D68(void);
 extern void UTY_MemsetDword(void *dst, int val, int n);
 extern int D_00760D90[];
-extern void func_0032B300(void *hn, int sw);
 extern void Obj35C0_SetField_4_C538(int a0, int sw);
-extern int GuardedCall_00329FD0_329F98(void *hn);
 
 __attribute__((section(".text.SFADXT_Finish")))
 int SFADXT_Finish(void)

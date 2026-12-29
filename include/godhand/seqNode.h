@@ -7,61 +7,61 @@
 #define GODHAND_SEQNODE_H
 
 #include "godhand/SndSeParam.h"
+#include "godhand/sndRamp.h"
 
 struct SndSlot;                         /* SndSlot.h */
-
-typedef struct SeqRange {
-    char unk00[0x18];
-    short min;                  /* 0x18 */
-    short max;                  /* 0x1A */
-} SeqRange;
-
-typedef struct SeqTimer {
-    short f30;                  /* 0x30 */
-    short f32;                  /* 0x32 */
-    short unk34;
-    short f36;                  /* 0x36 */
-} SeqTimer;
 
 typedef struct SeqNode {
     unsigned short flags;       /* 0x00 */
     short id;                   /* 0x02 */
-    char unk04;
-    unsigned char kind;         /* 0x05 */
+    unsigned char cmdFlags;     /* 0x04 the request's flags */
+    unsigned char kind;         /* 0x05 the request's mask */
     unsigned short sub;         /* 0x06 */
     struct SeqNode *parent;     /* 0x08 */
     int busy;                   /* 0x0C */
     int owner;                  /* 0x10 */
-    int unk14;                  /* 0x14 */
-    unsigned short unk18;       /* 0x18 */
-    unsigned short unk1A;       /* 0x1A */
-    unsigned short unk1C;       /* 0x1C */
-    unsigned short unk1E;       /* 0x1E */
-    unsigned short unk20;       /* 0x20 */
-    unsigned short unk22;       /* 0x22 */
-    char unk24[0x30 - 0x24];
-    SeqTimer timer;             /* 0x30 */
-    char unk38[0x3E - 0x38];
+    int slotId;                 /* 0x14 SeqCmd.slotId, or its track's id (0x377AC0) */
+    unsigned short link;        /* 0x18 to 0x24: the request's fields of these names (0x3782E0) */
+    short trkId;                /* 0x1A */
+    unsigned short bank;        /* 0x1C */
+    unsigned short reqNo;       /* 0x1E */
+    unsigned short smpNo;       /* 0x20 */
+    unsigned short efx;         /* 0x22 */
+    unsigned short plBitFlag;   /* 0x24 */
+    unsigned short plSteVol;    /* 0x26 */
+    unsigned short plSrdVol;    /* 0x28 */
+    short gain;                 /* 0x2A plSteVol or plSrdVol, by the output mode */
+    unsigned short plStePan;    /* 0x2C */
+    unsigned short plDopPch;    /* 0x2E part of the pitch at 0x4A (0x37CFF0) */
+    SndRamp fade;               /* 0x30 */
+    short steVol;               /* 0x38 */
+    short srdVol;               /* 0x3A */
+    short vol;                  /* 0x3C steVol or srdVol, by the output mode, times 0x100 */
     unsigned short weight;      /* 0x3E high byte is the update weight */
-    short unk40;                /* 0x40 */
+    short stePan;               /* 0x40 */
     short angle;                /* 0x42 degrees */
     short pan;                  /* 0x44 0..0x7F, 0x40 is centre */
-    char unk46[0x4A - 0x46];
-    unsigned short unk4A;       /* 0x4A */
+    unsigned short rndPch;      /* 0x46 */
+    unsigned short dopPch;      /* 0x48 */
+    unsigned short unk4A;       /* 0x4A rndPch + dopPch, and plDopPch without kind bit 0 */
     unsigned short unk4C;       /* 0x4C */
     unsigned short unk4E;       /* 0x4E */
 } SeqNode;
+typedef char SeqNode_size_check[sizeof(SeqNode) == 0x50 ? 1 : -1];
 
 typedef struct SeqLink {
     unsigned short flags;       /* 0x00 */
     short id;                   /* 0x02 */
-    char unk04;
-    unsigned char kind;         /* 0x05 */
-    char unk06[2];
+    unsigned char cmdFlags;     /* 0x04 the request's flags */
+    unsigned char kind;         /* 0x05 the request's mask */
+    unsigned short bankEnt;     /* 0x06 the sound's entry in the bank's extra block (0x37C6C8) */
     SeqNode *node;              /* 0x08 */
     unsigned int age;           /* 0x0C frames alive, saturates at 0xFFFFFFFF */
     int owner;                  /* 0x10 */
-    char unk14[0x1E - 0x14];
+    int slotId;                 /* 0x14 the id of the sound slot that plays it (0x37D0A8) */
+    short link;                 /* 0x18 SeqCmd.link */
+    short bank;                 /* 0x1A the sound's bank (0x37D100) */
+    short reqNo;                /* 0x1C */
     signed char prio;           /* 0x1E a sound of lower priority can't take the channel */
     char unk1F;
 } SeqLink;
@@ -105,16 +105,60 @@ extern int vexeCmdExec(SeqCmd *c);
 SeqCmd *func_0037D170(void);
 /* Copy slot's play parameters to c's plBitFlag to plDopPch. */
 void SdeSsqVexeComParaSet(struct SndSlot *slot, SeqCmd *c);
+/* 1 when a start of sound id is queued, 2 when a channel plays it, else 0. */
+int SdeIssStatusGetBySndId(int id);
 /* A new sound id. */
 int SdeSndIdNew(void);
 extern void SdeVoiceExecute(void);
 extern int func_0037BF10(SeqCmd *h);
 
-/* A sound voice node: its work and the method table it dispatches through. */
+/* A sequence that plays: one stream, or two blended tracks when count is 2. cSndBgmNode starts with
+ * the same fields. */
 typedef struct SndVoiceNode {
-    char unk00[0x80];
+    int stream;                 /* 0x00 */
+    char pad04[0xC];
+    int unk10;                  /* 0x10 what GetSequenceHandle_373B68 returns */
+    union {
+        struct {
+            float cur;          /* 0x14 current volume */
+            float vol;          /* 0x18 */
+            float steps;        /* 0x1C frames left in the fade */
+            float target;       /* 0x20 */
+            char pad24[8];
+            float level;        /* 0x2C */
+            float levelTarget;  /* 0x30 */
+        } one;
+        struct {
+            float cur[2];       /* 0x14 */
+            float vol[2];       /* 0x1C */
+            float steps[2];     /* 0x24 */
+            float target[2];    /* 0x2C */
+            char pad34[8];
+            float level;        /* 0x3C */
+            float levelTarget;  /* 0x40 */
+        } two;
+    } u;
+    char pad44[4];
+    int handle;                 /* 0x48 */
+    int flags;                  /* 0x4C */
+    int wait;                   /* 0x50 frames before the fade runs */
+    int mode;                   /* 0x54 */
+    int count;                  /* 0x58 tracks */
+    char unk5C[15];             /* 0x5C ent's unk11 */
+    char unk6B;
+    SndSeBankEnt *entTbl;       /* 0x6C the bank's entries */
+    SndSeBankEnt *ent;          /* 0x70 the one that plays */
+    int unk74;                  /* 0x74 */
+    int entry;                  /* 0x78 its index */
+    int unk7C;                  /* 0x7C */
     struct cVtEnt *vt;          /* 0x80 */
-} SndVoiceNode;                 /* 0x84 */
+} SndVoiceNode;
+typedef char SndVoiceNode_size_check[sizeof(SndVoiceNode) == 0x84 ? 1 : -1];
+
+/* SndVoiceNode.flags, from the functions of 00373158.c; the names are ours. */
+#define SNDSEQ_F_SET      0x02          /* an entry is set, or the sequence was paused */
+#define SNDSEQ_F_KEEP     0x10u         /* pass reset 1 to func_00373D90; unsigned: retail
+                                         * builds the inverted mask with lui and ori (0x373238) */
 
 extern SndVoiceNode D_0076A600[3];
 
@@ -142,7 +186,7 @@ extern SndCh D_0076E910[];
 /* Per-SPU2-core state (two cores, 0x20 bytes each). */
 typedef struct SndCore {
     unsigned short used;        /* 0x00 */
-    char unk02[2];
+    unsigned short unk02;       /* 0x02 */
     unsigned short volL;        /* 0x04 */
     unsigned short volR;        /* 0x06 */
     unsigned short unk08;       /* 0x08 */
@@ -154,6 +198,9 @@ typedef struct SndCore {
 } SndCore;
 
 extern SndCore D_0076A7D4[2];
+/* Copy src's fields up to effEnd to a core and get its handle; -1 when one is out of range,
+ * else 0. */
+int StoreSoundEntry_3749D8(short core, SndCore *src);
 extern int func_00374AE0(int id);
 extern void sdeEfxWorkClear(void);
 
@@ -179,11 +226,43 @@ extern SeqNode D_0076CF20[SEQ_NUM];
 extern SeqNode *SdeVregOpen(int chNo);
 /* Take a channel for the sound e, stopping another sound if it may; 0 when it can't. */
 extern SeqLink *SdeVmngOpenForIss(SndSeParam *e);
+/* Channel p->chNo itself, or 0 when it is in use. */
+SeqLink *SdeVmngOpenNml(SndSeParam *p);
+/* The channel that plays sound id owner; one that plays bank; or 0. */
+SeqLink *func_0037D060(int owner);
+SeqLink *func_0037D100(unsigned short bank);
+/* Set the node's output pitch, unk4A. */
+void SdeVregOutPchCalc(SeqNode *n);
+/* May the request's sound play in the current output mode? */
+int func_0037C630(SeqCmd *c);
+/* A channel whose kind has no bit 0 and that plays for the sound slot slotId, or 0. */
+SeqLink *func_0037D0A8(int slotId);
+/* A queued start of a sound of this bank whose mask has a bit of mask, or 0. */
+SeqCmd *func_0037D220(unsigned char mask, short bank);
+/* The same for sound id owner (0: any). */
+SeqCmd *SeqCmd_findStartByMask(unsigned char mask, int owner);
 extern void SdeVmngClose(SeqNode *n);
 extern void SdeVregClose(SeqNode *n);
+/* Apply bit m of the request's paraChg to a node that plays: 1 or 2, a volume; 4, the pan and
+ * direction; 8, the pitch. The last two don't read m. */
+void func_0037C5C8(SeqNode *n, SeqCmd *c, unsigned short m);
+void func_0037C5F8(SeqNode *n, SeqCmd *c, unsigned short m);
+void cmdParaPch(SeqNode *n, SeqCmd *c, unsigned short m);
+/* Scale the node's two volumes by its bank entry. */
+void func_0037C6A0(SeqNode *n);
+/* Fill a channel, or a node's volumes and pitch, from the request. */
+void func_0037C160(SeqLink *link, SeqCmd *c);
+void func_0037C228(SeqNode *n, SeqCmd *c);
+void func_0037C2A8(SeqNode *n, SeqCmd *c);
+void vregPchSet(SeqNode *n, SeqCmd *c);
+/* Clear a node and copy the request's ids and flags to it. */
+void vregInit(SeqNode *n, SeqCmd *c);
+/* A random pitch between the record's rndPchL and rndPchH. */
+short SdeVregRndPchGet(SndSeParam *e);
+/* Set the node's gain, vol and weight from the system levels. */
+void SndMix_calcVoiceLevel(SeqNode *n);
 extern void func_0037D820(SeqNode *n);
 extern void func_0037D8B8(SeqNode *n, short arg);
-extern void SdeFadeSpdSet(SeqTimer *t);
 extern void func_0037D558(SeqNode *self);
 extern void func_0037C720(SeqNode *self);
 extern void func_003780F8(unsigned short angle, float *l, float *r);

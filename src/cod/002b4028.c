@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136, as=sn */
 
 extern void cSnd_SeCallGlobal(void *unused, int slot, short key, void *voice);
-extern int D_007474A0;                  /* the game state block; pad edges at 0x1A0 */
 extern unsigned char *D_003C23A4;       /* the script manager */
 
 #define PAD_PREV    0x1000001000000L    /* pad edges that move the cursor back */

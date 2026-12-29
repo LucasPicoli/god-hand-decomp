@@ -1,7 +1,4 @@
-typedef union {
-    float f;
-    unsigned int u;
-} FloatBits;
+#include "godhand/gpPoly.h"
 
 typedef struct {
     long v0;

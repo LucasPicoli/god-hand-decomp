@@ -2,8 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
 #include "godhand/cDvd.h"
-#define CSND_ATTR(s)     (*(int *)((char *)(s) + 0x50))
-#define CSND_DEF_ATTR(s) (*(int *)((char *)(s) + 0x58))
+#include "godhand/sndBank.h"
 
 extern int SdeSystemOutModeGet(int);
 
@@ -51,10 +50,9 @@ void cSeData_SetFailed(cSeData *d) { if (d->state != CSEDATA_STATE_FREE) d->stat
 __attribute__((section(".text.cSeData_HasLoadBits")))
 int cSeData_HasLoadBits(cSeData *d, unsigned int mask) { return (~d->flags & mask) == 0; }
 
-/* Is the bank free in the sound driver? (short): retail loads bankId with lh for the driver
- * (0x2CF874) */
+/* Is the bank free in the sound driver? */
 __attribute__((section(".text.cSeData_IsBankIdle")))
-int cSeData_IsBankIdle(cSeData *d) { return func_00375128((short)d->bankId) == 0; }
+int cSeData_IsBankIdle(cSeData *d) { return func_00375128(d->bankId) == 0; }
 
 __attribute__((section(".text.cSeData_HeapAlloc")))
 int cSeData_HeapAlloc(cSeData *d) { return cSndMemHeap_Alloc((int)d->head); }
@@ -72,11 +70,11 @@ int cBgmData_HasLoadBits(cBgmData *d, int mask) { return (~d->state & mask) == 0
 
 /* Set attribute bits; returns the new word. */
 __attribute__((section(".text.cSnd_AddBgmAttr")))
-int cSnd_AddBgmAttr(cSnd *self, int bits) { return CSND_ATTR(self) |= bits; }
+int cSnd_AddBgmAttr(cSnd *self, int bits) { return self->bgmAttr |= bits; }
 
 /* Clear attribute bits; returns the new word. */
 __attribute__((section(".text.cSnd_ClearBgmAttr")))
-int cSnd_ClearBgmAttr(cSnd *self, int bits) { return CSND_ATTR(self) &= ~bits; }
+int cSnd_ClearBgmAttr(cSnd *self, int bits) { return self->bgmAttr &= ~bits; }
 
 __attribute__((section(".text.cSnd_GetBgmLinkPtr")))
 int cSnd_GetBgmLinkPtr(int *a0, int a1) {
@@ -101,7 +99,11 @@ int func_002D05B8(int *a0, int a1) {
 
 /* Set the playback attribute word and apply it. */
 __attribute__((section(".text.cSnd_SetBgmAttr")))
-int cSnd_SetBgmAttr(cSnd *self, int attr) { CSND_ATTR(self) = attr; return cSnd_SetBgmFadeOutTimeAll(self); }
+int cSnd_SetBgmAttr(cSnd *self, int attr)
+{
+    self->bgmAttr = attr;
+    return cSnd_SetBgmFadeOutTimeAll(self);
+}
 
 /* The table header of a loaded bgm data record, or 0. */
 __attribute__((section(".text.cBgmData_GetHeadPtr")))
@@ -128,15 +130,27 @@ int cBgmData_IsReadDone(cBgmData *d) {
 
 /* Set the default attribute word and make it current. */
 __attribute__((section(".text.cSnd_SetBgmDefAttr")))
-int cSnd_SetBgmDefAttr(cSnd *self, int attr) { CSND_DEF_ATTR(self) = attr; return cSnd_SetBgmAttr(self, attr); }
+int cSnd_SetBgmDefAttr(cSnd *self, int attr)
+{
+    self->bgmDefAttr = attr;
+    return cSnd_SetBgmAttr(self, attr);
+}
 
 /* Add bits to the default attribute word and to the current one. */
 __attribute__((section(".text.cSnd_AddBgmDefAttr")))
-int cSnd_AddBgmDefAttr(cSnd *self, int bits) { CSND_DEF_ATTR(self) |= bits; return cSnd_AddBgmAttr(self, bits); }
+int cSnd_AddBgmDefAttr(cSnd *self, int bits)
+{
+    self->bgmDefAttr |= bits;
+    return cSnd_AddBgmAttr(self, bits);
+}
 
 /* Remove bits from the default attribute word and from the current one. */
 __attribute__((section(".text.cSnd_ClearBgmDefAttr")))
-int cSnd_ClearBgmDefAttr(cSnd *self, int bits) { CSND_DEF_ATTR(self) &= ~bits; return cSnd_ClearBgmAttr(self, bits); }
+int cSnd_ClearBgmDefAttr(cSnd *self, int bits)
+{
+    self->bgmDefAttr &= ~bits;
+    return cSnd_ClearBgmAttr(self, bits);
+}
 
 /* Entry n of the bgm table of a loaded record, or 0. */
 __attribute__((section(".text.cBgmData_GetTblPtr")))
@@ -168,10 +182,9 @@ __attribute__((section(".text.cSeData_RegisterBank")))
 void cSeData_RegisterBank(cSeData *d)
 {
     cSeBuf *p = d->buf;                 /* 0x10 */
-    /* (short): lh at 0x2CFB74 and 0x2CFB8C */
-    func_00374B70((short)d->bankId, d->f14, d->sysMem, d->f1C, p->f18);
-    /* (short): as above */
-    SdeSsqHedOpen((short)d->bankId, d->f14, d->sysMem, d->f1C);
+    /* (SndBankExt *): f18 is an offset in the file, rebased by cSeData_CheckImage */
+    func_00374B70(d->bankId, d->f14, d->sysMem, d->f1C, (SndBankExt *)p->f18);
+    SdeSsqHedOpen(d->bankId, d->f14, d->sysMem, d->f1C);
     cSeData_AddLoadBits(d, 0x40);
 }
 
@@ -193,7 +206,7 @@ int cSeData_AllocSysMem(cSeData *d)
 __attribute__((section(".text.cSeData_LoadNumbered")))
 int cSeData_LoadNumbered(cSeData *d, int bankId, int owner)
 {
-    int buf[16];
+    char buf[64];
     int r;
     cSeData_MakeFileName(d, bankId, owner, buf);
     r = cSeData_LoadFile(d, bankId, buf);
@@ -222,4 +235,4 @@ void cBgmData_Relocate(cBgmData *d)
 
 /* The playback attribute word. */
 __attribute__((section(".text.cSnd_GetBgmAttr")))
-int cSnd_GetBgmAttr(cSnd *self) { return CSND_ATTR(self); }
+int cSnd_GetBgmAttr(cSnd *self) { return self->bgmAttr; }

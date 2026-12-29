@@ -7,6 +7,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cSnd.h"
+#include "godhand/cOmSub.h"
 
 extern void func_002A8578(void *a0, int a1, int a2, float f12, int a3, int t0, int t1);
 extern int moveMotion(void *a0);
@@ -15,10 +16,6 @@ extern float fRand0_1(void);
 extern float capVu0LengthSq(void *a0);
 extern float Turn_dest(void *a0, void *a1, float f12, float f13);
 extern float Adjust_theta(float f12);
-extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0, float f12,
-                                 float f13);
-extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
-extern int cOmSub_move(void *a0);
 extern void cDamageUnit_SetDamageCollActive(cDamageUnit *a0, int a1);
 
 typedef struct cOmAttacker {
@@ -123,8 +120,9 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             z = 0.0f;
             ((float *)fr)[6] = z;
             dirv[3] = 1.0f;
-            cOmSub_initMove1_pos(self->sub, self, 0, 0x50, dirv, 0.2f, z);
-            cOmSub_setVibration(self->sub, 0, 5, z, 2.0f, 4.0f);
+            cOmSub_initMove1_pos((cOmSub *)self->sub, (struct cObj *)self, 0, 0x50,
+                (const cVec *)dirv, 0.2f, z);
+            cOmSub_setVibration((cOmSub *)self->sub, 0, 5, z, 2.0f, 4.0f);
             if (self->dmgUnit != 0) {
                 cDamageUnit_SetDamageCollActive(self->dmgUnit, 1);
             }
@@ -164,7 +162,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
         } else {
             moveMotion(self);
         }
-        if (cOmSub_move(self->sub) != 0) {
+        if (cOmSub_move((cOmSub *)self->sub) != 0) {
             return;
         }
         if (self->seHandle != 0) {

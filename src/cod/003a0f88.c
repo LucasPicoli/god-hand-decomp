@@ -1,12 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* IPU bitstream: skip to the next byte boundary. */
 
 
 
-
-#define IPU_BP (*(volatile unsigned int *)0x10002020)
 
 __attribute__((section(".text.flushByteBoundary")))
 void flushByteBoundary(void *v)

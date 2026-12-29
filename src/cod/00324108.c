@@ -1,16 +1,14 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/MpvHandle.h"
+#include "godhand/sftim.h"
 
 extern int D_00455920;
 extern int D_00455950;
-extern int GetArrayElemA0C_35A1C8(void *, int);
 extern void SFCON_UpdateConcatTime(void *, int);
 extern void SFTIM_InitTtu(void *, int);
 extern int func_0036C448;
 extern int D_00766CE8;
-extern void Thunk_func_0033B658(void *);
-extern void Thunk_func_0033B670(void *);
 extern void SFBUF_GetUoch(int a0, int a1, int a2, void *a3);
 extern int sfmps_CopySj(int a0, int a1, int a2);
 

@@ -7,12 +7,12 @@
 #include "godhand/rollObj.h"
 #include "godhand/ColiseumEmDisp.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cOmBaseFn.h"
+#include "godhand/cCollisionScroll.h"
 
-extern void StoreVecFromFieldB0_2B6160(float *out, void *obj);
 extern void cNode_setTranslationFromWorld(void *self, float *pos);
 extern void func_002FBED0(void *self);
-extern int cOmBase_checkDamage(void *self, void *damage);
-extern void func_001B7EE0(void *self, float f);
 extern float capVu0LengthSq(void *v);
 extern cOmBase *Getplayer(void);
 extern void cModel_calcParts(void *model);
@@ -46,7 +46,6 @@ typedef struct Vec4 {
 } Vec4;
 
 extern Vec4 D_00462F40[8];              /* corners of the unit cube, centred on the origin */
-extern Vec4 D_00462F00[4];              /* corners of the unit square in the z = 0 plane */
 
 #define NO_CUT  0xFFFF
 
@@ -56,7 +55,7 @@ void CornerTables_init(int enable, int cut)
 {
     if (cut == NO_CUT && enable != 0) {
         Vec4 *cube = D_00462F40;
-        Vec4 *square = D_00462F00;
+        cVec *square = D_00462F00;
         cube->x = -0.5f;
         cube->y = 0.5f;
         cube->z = -0.5f;
@@ -177,7 +176,7 @@ void HitPhaseObj_tickPhase(RollObj *self)
     int f0;
     int type; int arg; int (*fp)(int); long entry;
 
-    if (cOmBase_checkDamage(self, self->damage) == 1) {
+    if (cOmBase_checkDamage((cOmBase *)self, (struct cDamageTake *)self->damage) == 1) {
         int cap = HP_DISPLAY_MAX;
         if (self->base.hpMax <= cap) {
             self->base.hp = self->base.hpMax;

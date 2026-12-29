@@ -4,13 +4,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
@@ -56,8 +55,8 @@ __attribute__((section(".text.func_00244708"))) void func_00244708(cEm00 *self)
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
     }
     if (self->seqFlags & 1) {
@@ -107,8 +106,8 @@ __attribute__((section(".text.func_001CEF28"))) void func_001CEF28(cEm00 *self)
         case 3:
             one = 1.0f;
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             t = *(float *)((char *)self + 0x674) - sp;
             *(float *)((char *)self + 0x674) = t;
             if (t <= 0.0f) {

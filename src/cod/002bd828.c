@@ -6,7 +6,6 @@
 
 /* No header declares MtxCopy yet: main has 48 local declarations of it in 5 shapes, 14 of
  * them this one (git grep -h "extern.*MtxCopy(" -- src). A header for it is its own change. */
-extern void MtxCopy(void *dst, void *src);
 
 /* Nonzero when two boxes overlap: each is centred half its height (size y)
  * above the origin of its matrix, copies the whole matrix (rows 0..2 into axis,

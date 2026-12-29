@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/criAix.h"
 
 extern int GetField0OrZero_346828(void *a0);
 extern void func_00345DF0(void *a0);
@@ -12,7 +13,6 @@ extern void SFHDS_ProcessHdr(void *a0);
 extern void sfhds_SetMvInf(void *a0);
 extern void SFTIM_Pause(void);
 extern int sfpl2_TrPause(void *a0, void *a1);
-extern void ADXT_Stop(int a0);
 
 __attribute__((section(".text.func_00345EE0")))
 int func_00345EE0(char *a0) {
@@ -102,14 +102,9 @@ void SFPLY_AddSkipPic(SftimHn *hn, int n, int picType) {
 }
 
 __attribute__((section(".text.aixp_stop_track")))
-void aixp_stop_track(char *a0) {
-    int i = 0;
-    if (*(signed char *)(a0 + 3) > 0) {
-        int *p = (int *)(a0 + 0xC);
-        do {
-            ADXT_Stop(*p);
-            p++;
-            i++;
-        } while (i < *(signed char *)(a0 + 3));
-    }
+void aixp_stop_track(AixpHn *hn) {
+    int i;
+
+    for (i = 0; i < hn->ntrk; i++)
+        ADXT_Stop(hn->adxt[i]);
 }

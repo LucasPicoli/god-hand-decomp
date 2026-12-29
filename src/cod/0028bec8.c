@@ -1,18 +1,17 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/gameWork.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEma6.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
 extern void cModel_calcNullPart(void *a0);
-extern void Add_nullspeed(void *a0);
-extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
 extern void func_0028CEA8(void *a0);
-extern void func_0028D7E8(void *a0);
 
 /* Phase machine on the step byte, 44 case labels. Calls func_002A8578, moveMotion,
  * cModel_calcNullPart, Add_nullspeed, cObjBase_SetSeqEffect, cModel_calcParts and 5 more. */
@@ -188,17 +187,17 @@ __attribute__((section(".text.func_0028BEC8"))) void func_0028BEC8(cEm00 *self)
         case 1:
             moveMotion(self);
             cModel_calcNullPart(self);
-            Add_nullspeed(self);
+            Add_nullspeed((cObjBase *)self);
             break;
         default:
             break;
     }
-    cObjBase_SetSeqEffect(self);
+    cObjBase_SetSeqEffect((cObjBase *)self);
     cModel_calcParts(self);
     IK_InverseKinematics(((char *)self + 0x448), self);
     cModel_calcWorldParts(self);
     func_0028CEA8(self);
-    func_0028D7E8(self);
+    func_0028D7E8((cEma6 *)self);
     func_0028CB90(self);
     {
         char *d = &self->posA;

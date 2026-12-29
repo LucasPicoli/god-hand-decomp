@@ -9,16 +9,14 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern cGameObj *Getplayer(void);
 extern float capVu0Atan2(float a, float b);
 extern void MtxInitRotY(void *a0, float angle);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
-extern unsigned int irand(void);
 extern char D_00462FC0[];
 
 /* 0x1724 sits in cEm00.h's unk1724 byte run; it is a float here. */
@@ -166,8 +164,8 @@ void cEm00_stepFollowTurnPhase38(cEm00 *self)
             self->step = 0;
             self->stepArg = 1;
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     }
 }

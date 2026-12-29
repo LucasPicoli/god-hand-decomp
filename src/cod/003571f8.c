@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-
-extern void SFLIB_SetErr(void *p, unsigned int err);
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.sfply_ChkCondDfl")))
 void sfply_ChkCondDfl(void)

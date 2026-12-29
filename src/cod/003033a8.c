@@ -3,6 +3,7 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
+#include "godhand/cObjBaseFn.h"
 
 /* Shared spin settings of an effect node. */
 typedef struct FxParam {
@@ -46,13 +47,11 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
 }
 
 extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
-extern void MtxCopy(void *dst, void *src);
 extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6230(char *a0, float *a1);
 extern void func_002B6350(void *node, void *m);
-extern void *StoreVecFromFieldB0_2B6160(void *a0, void *a1);
 
 /* Push the position away from the origin, drop it, and add it to the velocity. */
 __attribute__((section(".text.func_003033A8")))

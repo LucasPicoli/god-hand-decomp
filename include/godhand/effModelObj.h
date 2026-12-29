@@ -14,24 +14,19 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cModel.h"           /* cVtEnt */
 #include "godhand/cNode.h"
+#include "godhand/espSys.h"
 
 #define EFFOBJ_MODEL_KIND   0x500     /* CreateObj kind of the model object */
 #define EFFOBJ_MODEL_ID     0xFFFF
 #define EFFOBJ_MODE_MAX     3         /* modes below this are valid */
 #define EFFOBJ_MODE_T32     0x1       /* mode bit: the effect needs its T32 resource */
 
-/* The object's data record (self->rec). */
-typedef struct EffObjRec {
-    char unk000[0x28C];
-    short t32Kind;                      /* 0x28C resource kind of the T32 table */
-} EffObjRec;
-
 typedef struct EffModelObj {
     cNode base;                         /* 0x000 */
     char unk0F4[0x104 - 0xF4];
     unsigned int effFlags;              /* 0x104 copied into the effect parameter */
     char unk108[0x110 - 0x108];
-    EffObjRec *rec;                     /* 0x110 */
+    espSpawn *rec;                      /* 0x110 the record it was spawned from */
     char unk114[0x23A - 0x114];
     short effKind;                      /* 0x23A effect kind to start */
     unsigned short effNo;               /* 0x23C effect number */

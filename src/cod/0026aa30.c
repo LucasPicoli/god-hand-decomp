@@ -4,8 +4,8 @@
 #include "godhand/cEm00Fn.h"
 
 __attribute__((section(".text.func_0026AA30")))
-char *func_0026AA30(char *a0, int a1) {
-    char *s1 = a0;
+char *func_0026AA30(cEm00 *self, int a1) {
+    char *s1 = (char *)self;            /* read as bytes below */
     switch (a1) {
     case 0x361: case 0x362: case 0x363: case 0x365: case 0x366: case 0x367:
     case 0x368: case 0x369: case 0x36A: case 0x36B: case 0x36C: case 0x36D:

@@ -4,15 +4,10 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
-
-extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern int cEm00_startHitUnitAim(cEm00 *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern unsigned int func_00271EB0(cEm00 *self);
-extern int func_002740D8(char *a0);
-extern void func_00274FE8(void *a0);
-extern int irand(void);
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
+#include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
 /* The frame: home * speedRate is built in tmp and returned in ret, as the
  * C++ operator* returns it, then assigned to nullSpeed. */
@@ -46,7 +41,7 @@ void func_0025D0B8(cEm00 *self)
         self->home.y = 0.0f;
         self->home.z = 0.5f;
         self->home.w = 1.0f;
-        if (func_002740D8((char *)self) != 0) {
+        if (func_002740D8(self) != 0) {
             if (irand() & 1)
                 self->unk17C3 = 1;
             else

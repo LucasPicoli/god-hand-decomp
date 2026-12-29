@@ -29,52 +29,63 @@ __attribute__((section(".text.sfmps_IsZero")))
 int sfmps_IsZero(unsigned char *p,int n){int i;for(i=0;i<n;i++){if(*p++!=0)return 0;}return 1;}
 
 __attribute__((section(".text.SFMPVF_SearchFrmObjFromId")))
-void *SFMPVF_SearchFrmObjFromId(int a0,int a1){int i;char *p=(char*)(*(int*)(a0+0x1FC0)+0x180);for(i=0;i<0x10;i++){if(*(int*)(p+0x58)==a1)return p;p+=0xF0;}return 0;}
+SfdFrm *SFMPVF_SearchFrmObjFromId(SftimHn *hn, int id)
+{
+    int i;
+    SfdFrm *frm = hn->mpv.work->frm;
+
+    for (i = 0; i < SFD_FRM_NUM; i++) {
+        if (frm->id == id)
+            return frm;
+        frm++;
+    }
+    return 0;
+}
 
 /* cygnus-2.96 */
 __attribute__((section(".text.SFMPVF_StbyFrm")))
-void SFMPVF_StbyFrm(int *p)
+void SFMPVF_StbyFrm(SfdFrm *frm)
 {
-    if (p) {
-        *p = 2;
+    if (frm) {
+        frm->h.state = 2;
     }
 }
 
 /* cygnus-2.96 */
 __attribute__((section(".text.SFMPVF_RefStbyFrm")))
-void SFMPVF_RefStbyFrm(int *p)
+void SFMPVF_RefStbyFrm(SfdFrm *frm)
 {
-    if (p) {
-        *p = 4;
+    if (frm) {
+        frm->h.state = 4;
     }
 }
 
 /* cygnus-2.96 */
 __attribute__((section(".text.sfmpvf_IsChkFirst")))
-int sfmpvf_IsChkFirst(char *a, char *b)
+int sfmpvf_IsChkFirst(SfdFrm *best, SfdFrm *cand)
 {
-    if (a == 0) {
+    if (best == 0) {
         return 1;
     }
-    return *(int *)(a + 0x38) > *(int *)(b + 0x38);
+    return best->time > cand->time;
 }
 
 __attribute__((section(".text.SFMPVF_IssueFrmId")))
-int SFMPVF_IssueFrmId(char *self)
+int SFMPVF_IssueFrmId(SftimHn *hn)
 {
-    int old = *(int *)(self + 0x5C);
+    int old = hn->nextFrmId;
     int next = old + 1;
     if (next < 0) {
         next = 0;
     }
-    *(int *)(self + 0x5C) = next;
+    hn->nextFrmId = next;
     return old;
 }
 
 __attribute__((section(".text.sfply_StatStop")))
-int sfply_StatStop(char *p) {
-    int v = *(int *)(p + 0x4C);
-    int r = *(int *)(p + 0x48);
+int sfply_StatStop(SftimHn *hn) {
+    int v = hn->phase;
+    int r = hn->stat;
     switch (v) {
     case 2:
     case 3:

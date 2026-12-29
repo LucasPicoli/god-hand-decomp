@@ -6,6 +6,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/capVu0.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 static __inline__ void pl00_setSwing(pl00 *self, int a, int b, int c, int d)
 {
@@ -18,8 +19,6 @@ struct WeaponCarrier;
 extern void WeaponCarrier_damageHeldWeapon(struct WeaponCarrier *self, int damage);
 extern void func_0010A438(void *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
 /* Swing of the held weapon. While a slot is in a busy motion
  * (func_0010B2E8) the weapon in sub698 takes 10 damage (stepArg 0) or 15

@@ -7,9 +7,9 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cOmBaseFn.h"
 extern int moveMotion(void *a0);
 extern void VecRotVec(float *out, float *in, float *rot, int order);
-extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *take);
 
 /* A gimmick that plays one attack motion with its damage volume on, off and on again,
  * then dies; it also dies when its hp runs out. */

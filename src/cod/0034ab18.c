@@ -9,21 +9,21 @@ typedef struct {
     int rate; /* 0x10 */
     int bits; /* 0x14 */
 } AudInfo;
-extern AudInfo *sfadxt_GetHd(SfdHn *hn);
+extern AudInfo *sfadxt_GetHd(SftimHn *hn);
 extern int sfadxt_IsEndDecinfo(void *adxt);
 extern int func_0032A530(void *adxt);
 extern int func_0032A4A8(void *adxt);
 extern int func_0032A5B8(void *adxt);
 
 __attribute__((section(".text.sfadxt_SetAdxtHd")))
-void sfadxt_SetAdxtHd(SfdHn *hn)
+void sfadxt_SetAdxtHd(SftimHn *hn)
 {
     AudInfo *inf = sfadxt_GetHd(hn);
     void *adxt;
 
     if (inf == 0 || inf->valid != 0)
         return;
-    adxt = *hn->adxt;
+    adxt = hn->aud.adxt->adxt;
     if (sfadxt_IsEndDecinfo(adxt) == 0)
         return;
     inf->rate = func_0032A530(adxt);

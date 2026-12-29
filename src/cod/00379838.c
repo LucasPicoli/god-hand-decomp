@@ -1,13 +1,12 @@
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
+#include "godhand/fileBuf.h"
 typedef struct {
     char pad0[7];
     signed char mode;
     char pad8[0x25 - 0x8];
     signed char idx;
 } MenuRowObj;
-
-extern void func_002E0DE8(int a0, int a1, int a2, const char *fmt, ...);
 
 __attribute__((section(".text.func_00379838")))
 void func_00379838(MenuRowObj *o)

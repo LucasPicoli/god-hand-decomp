@@ -20,14 +20,6 @@ typedef struct cOm2d {
  * 149 words against retail's 137. */
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
 
-static __inline__ cOmBase *childAtRange(cOmBase *b, int idx, int lo)
-{
-    if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
-        return b->children[idx];
-    }
-    return 0;
-}
-
 /* cOm2d's setup: a take box with 1 hit point, layers 0 and 1 shown and 0x40
  * and 0x41 hidden, and groups 2 and 3 detached from their local and parent
  * matrices. Returns 1. */
@@ -71,8 +63,8 @@ int func_0019AF80(cOm2d *self)
             for (j = D_004258D8[i].first;
                  j < D_004258D8[i].first + D_004258D8[i].num && j < getPartNum(&self->base);
                  j++) {
-                childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_LOCAL;
-                childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_PARENT;
+                cOmBase_childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_LOCAL;
+                cOmBase_childAtRange(&self->base, j, 0)->partFlags |= CPARTS_NO_PARENT;
             }
         }
     }

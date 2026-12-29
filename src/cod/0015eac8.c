@@ -1,38 +1,11 @@
 /* sn-2.95.3-136: builds the GIF packet header and 12 textured quad records. */
-typedef struct {
-    unsigned long rgbaq;
-    unsigned long rgbaq_reg;
-    int st[2];
-    unsigned long st_reg;
-    unsigned long f20;
-    unsigned long xyz_reg0;
-    int uv0[2];
-    unsigned long uv0_reg;
-    unsigned long f40;
-    unsigned long xyz_reg1;
-    int uv1[2];
-    unsigned long uv1_reg;
-    unsigned long f60;
-    unsigned long xyz_reg2;
-    float uv2[2];
-    unsigned long uv2_reg;
-    unsigned long f80;
-    unsigned long xyz_reg3;
-} QuadVtx;
-
-typedef struct {
-    unsigned long giftag0;
-    int giftag1[2];
-    unsigned long regs[14];
-    QuadVtx v[12];
-    unsigned long tail[2];
-} QuadPkt;
+#include "godhand/kagePacket.h"
 
 __attribute__((section(".text.func_0015EAC8")))
-void func_0015EAC8(QuadPkt *work)
+void func_0015EAC8(KagePacket *work)
 {
     float one = 1.0f;
-    QuadVtx *v;
+    KageQuad *v;
     int i;
 
     work->giftag0 = 0x10000074;

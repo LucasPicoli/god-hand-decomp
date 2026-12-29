@@ -15,13 +15,14 @@
 #define GODHAND_COMB2_H
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 
 #define COMB2_MODE_MOVE  1      /* mode: following the move record */
 
 typedef struct cOmb2 {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x30];
-    char move[0x20];                    /* 0x610 move record, built by cOmSub_initMove3_y */
+    cOmSub move;                        /* 0x610 move record, built by cOmSub_initMove3_y */
 } cOmb2;
 
 typedef char cOmb2_move_check[((int)&((cOmb2 *)0)->move == 0x610) ? 1 : -1];

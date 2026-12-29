@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-
-extern void MWSFSVM_Error(char *s);
+#include "godhand/mwsfd.h"
 
 
 

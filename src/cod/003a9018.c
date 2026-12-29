@@ -33,8 +33,7 @@
 
 /* sn-2.95.3-136: newlib _strtoul_r. D_0045F039 is _ctype_ + 1 (bits: 1 upper, 2 lower, 4 digit, 8 space). */
 #include "godhand/newlibStdlib.h"
-
-struct _reent { int _errno; };
+#include "godhand/newlibStdio.h"
 
 __attribute__((section(".text._strtoul_r")))
 unsigned long _strtoul_r(struct _reent *rptr, const char *nptr, char **endptr, int base)

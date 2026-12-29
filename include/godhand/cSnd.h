@@ -160,7 +160,11 @@ typedef struct cSnd {
     char unk40[4];
     int f44;                    /* 0x44 */
     int f48;                    /* 0x48 */
-    char unk4C[0x14];
+    char unk4C[4];
+    int bgmAttr;                /* 0x50 the BGM attribute word (cSnd_SetBgmAttr) */
+    char unk54[4];
+    int bgmDefAttr;             /* 0x58 its default (cSnd_SetBgmDefAttr) */
+    char unk5C[4];
     float f60;                  /* 0x60 volume scale of a voice with stateFlags bit 0x2 */
     float f64;                  /* 0x64 volume scale of a voice with stateFlags bit 0x4 (and not 0x80000) */
     float f68;                  /* 0x68 volume scale of an object's voice while flags5E4 bit 0x8000000 is set */
@@ -216,7 +220,7 @@ typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 cSndKindEnt *func_002D0B88(unsigned short id);
 int cSnd_BgmReqFromEnemies(void *self);
 /* Start the death demo's sound. */
-void cSnd_DieDemoStart(void *a0);
+void cSnd_DieDemoStart(cSnd *self);
 /* Set the default system volumes and copy master and sub channels into the two triples. */
 void func_002C9E78(cSnd *self);
 /* Play sound-effect slot on a free voice, at pos or, when pos is 0, at the origin; 0 when the slot
@@ -233,6 +237,9 @@ int cSnd_SeCall_2CB8A0(cSnd *self, int slot, short key1, short idA, short idB, u
 /* Play sound-effect slot with key unless bit 1 of D_00747A30 is set: through
    cSnd_SeCall_2CBA48 on voice if it is set, else through cSnd_SeCall_2CB8A0. */
 void cSnd_SeCallGlobal(void *unused, int slot, short key, void *voice);
+/* Fade the sound with this driver handle out (0: every sound); -1 when no request is free
+   (0x375050). */
+int func_00375050(int handle, short fade);
 /* Fade out every voice with this key, or release it if it has no live handle. */
 void cSnd_SeFadeVoicesByKey(cSnd *self, short key, short fade);
 /* Detach every voice from an object. */
@@ -315,6 +322,13 @@ cSndSeVoice *func_002CBF78(cSnd *self, cSndSeVoice *skip, short a, short b, int 
 void cSnd_SeRecentPush(cSnd *self, int a, int b, int key);
 /* Clear a voice. */
 void cSndSeVoice_Init(cSndSeVoice *v);
+/* The playing voice that holds this driver handle, or 0. */
+cSndSeVoice *cSnd_FindVoiceByHandle(cSnd *self, int handle);
+/* Bind a free voice to obj, or to its part, or to nothing when obj is 0, and start it. */
+int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, struct cObj *obj, struct cParts *part,
+                     int flags, int delay);
+/* The same at the fixed position pos; 0 is the origin (0x2CDE28). */
+int cSndSeVoice_BindMtx(cSndSeVoice *v, short key0, short key1, float *pos, int flags, int delay);
 /* An unused voice, or 0. */
 cSndSeVoice *cSnd_AllocVoice(cSnd *self);
 int cSndSeVoice_StartAtOrigin(cSndSeVoice *v, short key0, short key1, short idA, short idB, int a5,
@@ -358,6 +372,8 @@ void cSnd_CalcListenerPanDist(void *self, cVec *pos, short *dist, short *pan);
 void cSnd_LoadStartupBanks(cSnd *self);
 /* Slot idx of the sound-effect table (seEntry). */
 cSeData *cSnd_GetSeData(cSnd *self, int idx);
+/* Load bank no into sound-effect slot `slot`, as cSeData_LoadNumbered does (0x2CB6A0). */
+int cSnd_SeLoadNo(cSnd *self, int slot, int no);
 /* First id of the enemy sound group that lists id, or id itself when none does. */
 int cSnd_getEmSeGroupOwner(cSnd *self, int id);
 /* Which of the 12 enemy slots listed at D_0044CE48 holds the bank of enemy objId's group

@@ -1,5 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 extern void _waitIpuIdle(void *);
 extern long long _sceMpegWaitIpuIdle64(void *);
@@ -21,7 +22,7 @@ __attribute__((section(".text._sceMpegPeepBit")))
 unsigned int _sceMpegPeepBit(void *a0, int n) {
     if (*(int *)((char *)a0 + 0x828) != 0 || *(int *)((char *)a0 + 0x84C) < n) {
         _waitIpuIdle(a0);
-        *(volatile int *)0x10002000 = 0x40000000;
+        IPU_CMD = 0x40000000;
         *(int *)((char *)a0 + 0x828) = 0;
         *(int *)((char *)a0 + 0x82C) = 0x40000000;
         *(int *)((char *)a0 + 0x848) = (int)_sceMpegWaitIpuIdle64(a0);

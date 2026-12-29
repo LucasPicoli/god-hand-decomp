@@ -7,16 +7,14 @@
 #include "godhand/cEm00.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/motion.h"
-
-extern unsigned int irand(void);
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
+#include "godhand/gameWork.h"
 
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-extern unsigned char D_00747A2C[];
 
 #define FRAME ((char *)va - 0x30)
 
@@ -212,8 +210,8 @@ void cEm00_stepLeapAndLand(cEm00 *self)
             self->timerB |= 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         if (self->timerB == 3) {
             self->step += 1;
         }
@@ -234,14 +232,14 @@ void cEm00_stepLeapAndLand(cEm00 *self)
             break;
         case 0x250: case 0x251:
         {
-            char *pad = (char *)D_00747A2C;
+            GameSys *sys = &D_00747A2C;
 
-            if ((*(int *)(pad + 0x10) & 0x8000) != 0) {
+            if ((GAMESYS_WORK(sys)->flags59C & 0x8000) != 0) {
                 goto padck;
             }
-            if ((*(int *)(pad + 0x10) & 0x4000) != 0) {
+            if ((GAMESYS_WORK(sys)->flags59C & 0x4000) != 0) {
             padck:
-                if (*(unsigned short *)(pad + 0x24) == 0x45) {
+                if (sys->room == 0x45) {
                     self->home.y = 0.1092f;
                 }
             }
@@ -434,8 +432,8 @@ void cEm00_stepLeapAndLand(cEm00 *self)
         }
         self->motionFlags |= 8;
         moveMotion(self);
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     }
     }

@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/sndBank.h"
+#include "godhand/newlibString.h"
 
 /* returns dst: 2 words differ (of 24) in strTblSetError when declared void */
-extern void *func_003A52F0(void *dst, int c, int n);
 extern int a1();
 extern int buffered__8stdiobufi();
 

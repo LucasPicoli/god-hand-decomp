@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cModelSetup.h"
+#include "godhand/cSpline.h"
 
-extern int cModel_setupModel(void *a, void *b, void *c, int d, int e);
 extern void cModel_calcParts(void *m);
 extern void func_00276C88(void *a0);
-extern float D_003BD880;
 extern void func_0027A600(void *a0);
 extern void func_0027B0F8(void *a0);
 extern void func_00283968(void *a0);
@@ -19,7 +19,7 @@ int func_00276808(char *p)
 
     ok = 0;
     base = *((char **) (p + 0x304));
-    if (cModel_setupModel(p, (void *) (*((int *) (base + 0x4)) + (int) base),
+    if (cModel_setupModel((cModel *)p, (void *) (*((int *) (base + 0x4)) + (int) base),
                           (void *) (*((int *) (base + 0x8)) + (int) base),
                           0, 0) != 0) {
         char *e1;
@@ -52,7 +52,7 @@ int func_00276808(char *p)
                 e2 = 0;
             }
             d = (float *) (e2 + 0xE0);
-            s = &D_003BD880;
+            s = &D_003BD880.x;
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
@@ -65,7 +65,7 @@ int func_00276808(char *p)
             }
             {
                 float *d2 = (float *) *((char **) (e3 + 0xD0));
-                float *s2 = &D_003BD880;
+                float *s2 = &D_003BD880.x;
 
                 d2[0] = s2[0];
                 d2[1] = s2[1];
@@ -88,7 +88,7 @@ int func_0027A180(char *p)
 
     ok = 0;
     base = *((char **) (p + 0x304));
-    if (cModel_setupModel(p, (void *) (*((int *) (base + 0x4)) + (int) base),
+    if (cModel_setupModel((cModel *)p, (void *) (*((int *) (base + 0x4)) + (int) base),
                           (void *) (*((int *) (base + 0x8)) + (int) base),
                           0, 0) != 0) {
         char *e1;
@@ -121,7 +121,7 @@ int func_0027A180(char *p)
                 e2 = 0;
             }
             d = (float *) (e2 + 0xE0);
-            s = &D_003BD880;
+            s = &D_003BD880.x;
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
@@ -134,7 +134,7 @@ int func_0027A180(char *p)
             }
             {
                 float *d2 = (float *) *((char **) (e3 + 0xD0));
-                float *s2 = &D_003BD880;
+                float *s2 = &D_003BD880.x;
 
                 d2[0] = s2[0];
                 d2[1] = s2[1];
@@ -157,7 +157,7 @@ int func_0027AC70(char *p)
 
     ok = 0;
     base = *((char **) (p + 0x304));
-    if (cModel_setupModel(p, (void *) (*((int *) (base + 0x4)) + (int) base),
+    if (cModel_setupModel((cModel *)p, (void *) (*((int *) (base + 0x4)) + (int) base),
                           (void *) (*((int *) (base + 0x8)) + (int) base),
                           0, 0) != 0) {
         char *e1;
@@ -190,7 +190,7 @@ int func_0027AC70(char *p)
                 e2 = 0;
             }
             d = (float *) (e2 + 0xE0);
-            s = &D_003BD880;
+            s = &D_003BD880.x;
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
@@ -203,7 +203,7 @@ int func_0027AC70(char *p)
             }
             {
                 float *d2 = (float *) *((char **) (e3 + 0xD0));
-                float *s2 = &D_003BD880;
+                float *s2 = &D_003BD880.x;
 
                 d2[0] = s2[0];
                 d2[1] = s2[1];
@@ -226,7 +226,7 @@ int func_002834E8(char *p)
 
     ok = 0;
     base = *((char **) (p + 0x304));
-    if (cModel_setupModel(p, (void *) (*((int *) (base + 0x4)) + (int) base),
+    if (cModel_setupModel((cModel *)p, (void *) (*((int *) (base + 0x4)) + (int) base),
                           (void *) (*((int *) (base + 0x8)) + (int) base),
                           0, 0) != 0) {
         char *e1;
@@ -259,7 +259,7 @@ int func_002834E8(char *p)
                 e2 = 0;
             }
             d = (float *) (e2 + 0xE0);
-            s = &D_003BD880;
+            s = &D_003BD880.x;
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
@@ -272,7 +272,7 @@ int func_002834E8(char *p)
             }
             {
                 float *d2 = (float *) *((char **) (e3 + 0xD0));
-                float *s2 = &D_003BD880;
+                float *s2 = &D_003BD880.x;
 
                 d2[0] = s2[0];
                 d2[1] = s2[1];
@@ -295,7 +295,7 @@ int func_00283EC8(char *p)
 
     ok = 0;
     base = *((char **) (p + 0x304));
-    if (cModel_setupModel(p, (void *) (*((int *) (base + 0x4)) + (int) base),
+    if (cModel_setupModel((cModel *)p, (void *) (*((int *) (base + 0x4)) + (int) base),
                           (void *) (*((int *) (base + 0x8)) + (int) base),
                           0, 0) != 0) {
         char *e1;
@@ -328,7 +328,7 @@ int func_00283EC8(char *p)
                 e2 = 0;
             }
             d = (float *) (e2 + 0xE0);
-            s = &D_003BD880;
+            s = &D_003BD880.x;
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
@@ -341,7 +341,7 @@ int func_00283EC8(char *p)
             }
             {
                 float *d2 = (float *) *((char **) (e3 + 0xD0));
-                float *s2 = &D_003BD880;
+                float *s2 = &D_003BD880.x;
 
                 d2[0] = s2[0];
                 d2[1] = s2[1];

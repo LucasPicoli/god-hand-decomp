@@ -1,8 +1,7 @@
 /* sn-2.95.3-136: double-buffered DMA packet chain setup and the VIF1 kick (0x31A300..). */
 
 #include "godhand/gameWork.h"
-
-typedef unsigned int u_int;
+#include "godhand/eeRegs.h"
 
 typedef struct {
     int lo;
@@ -79,10 +78,10 @@ void func_0031A538(int *tbl)
         FlushCache(0);
     }
     sceGsSyncPath(0, 0);
-    *(volatile u_int *)0x1000E010 = 2;
-    *(volatile u_int *)0x1000E020 = 2;
-    *(volatile u_int *)0x10009020 = 0;
-    *(volatile u_int *)0x10009030 = tbl[odd * 32];
-    *(volatile u_int *)0x10009000 = 0x45;
-    *(volatile u_int *)0x10009000 = 0x145;
+    D_STAT = 2;
+    D_PCR = 2;
+    D1_QWC = 0;
+    D1_TADR = tbl[odd * 32];
+    D1_CHCR = 0x45;
+    D1_CHCR = 0x145;
 }

@@ -3,8 +3,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEm00.h"
+#include "godhand/sceVu0.h"
 
-extern float Tramp_001F7DF8_00101E28(void *a0);
 extern void func_001B7568(void *a0, void *a1);
 
 

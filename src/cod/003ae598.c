@@ -18,6 +18,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
+#include "godhand/newlibStdio.h"
 
 extern int write(int fd, const void *buf, int n);
 
@@ -26,72 +27,6 @@ extern int write(int fd, const void *buf, int n);
 /* newlib libc/stdio/ungetc.c -- ungetc.
  * This build replaces __submore with a diagnostic write(); the static
  * ungetc buffer is never grown. */
-
-extern void __sinit(void *ptr);
-extern int fflush(void *fp);		/* fflush */
-
-struct _reent;
-
-struct __sbuf {
-	unsigned char *_base;
-	int	_size;
-};
-
-typedef struct __sFILE {
-  unsigned char *_p;
-  int	_r;
-  int	_w;
-  short	_flags;
-  short	_file;
-  struct __sbuf _bf;
-  int	_lbfsize;
-
-  void	*_cookie;
-  int	(*_read)(void *_cookie, char *_buf, int _n);
-  int	(*_write)(void *_cookie, const char *_buf, int _n);
-  int	(*_seek)(void *_cookie, int _offset, int _whence);
-  int	(*_close)(void *_cookie);
-
-  struct __sbuf _ub;
-  unsigned char *_up;
-  int	_ur;
-
-  unsigned char _ubuf[3];
-  unsigned char _nbuf[1];
-
-  struct __sbuf _lb;
-
-  int	_blksize;
-  int	_offset;
-
-  struct _reent *_data;
-} FILE;
-
-struct _reent {
-  char _pad0[0x38];
-  int __sdidinit;
-};
-
-extern struct _reent *D_003FA62C;	/* _impure_ptr */
-#define _REENT D_003FA62C
-
-#define CHECK_INIT(fp) \
-  do								\
-    {								\
-      if ((fp)->_data == 0)					\
-	(fp)->_data = _REENT;					\
-      if (!(fp)->_data->__sdidinit)				\
-	__sinit ((fp)->_data);					\
-    }								\
-  while (0)
-
-#define EOF (-1)
-#define __SRD  0x0004
-#define __SWR  0x0008
-#define __SRW  0x0010
-#define __SEOF 0x0020
-
-#define HASUB(fp) ((fp)->_ub._base != 0)
 
 __attribute__((section(".text.ungetc")))
 int ungetc(int c, register FILE *fp)

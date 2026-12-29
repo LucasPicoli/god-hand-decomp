@@ -3,10 +3,9 @@
 #include "godhand/Poker.h"
 #include "godhand/cOm71.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern float Adjust_theta(float);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void func_001DD340(char *a0);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void func_001DD238(char *a0, int a1);

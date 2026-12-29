@@ -1,4 +1,6 @@
-/* Struct: CGObj1D00_t — own fields +0x664/+0x665/+0x668; embeds shared CGStateBlock4 at +0x2F4 (shares the +0x2F4..+0x2F7 {reset,state,substate,arg} block with CGUnk_0010B5C8_t — likely a common CG base class). */
+/* Struct: CGObj1D00_t — own fields +0x664/+0x665/+0x668; embeds shared CGStateBlock4 at +0x2F4
+ * (shares the +0x2F4..+0x2F7 {reset,state,substate,arg} block with the state block of 002810.c —
+ * likely a common CG base class). */
 #include "godhand/cOmBase.h"
 #include "godhand/cOmWeapon.h"
 #include "include_asm.h"

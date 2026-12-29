@@ -1,26 +1,26 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cArea.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/globals.h"
-
-extern char D_007474A0[];
+#include "godhand/gameWork.h"
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.cCollisionScroll_SetLayerCollEnable")))
-void cCollisionScroll_SetLayerCollEnable(char *a0, unsigned char kind, int on) {
+void cCollisionScroll_SetLayerCollEnable(cCollisionScroll *self, unsigned char kind, int on) {
     unsigned int i;
-    char *e;
+    ScrollEntry *e;
     char *p;
-    if (*(char **)a0 == 0) {
+    if (self->data == 0) {
         return;
     }
-    for (i = 0; i < *(unsigned short *)(*(char **)a0 + 0x28); i++) {
-        e = (char *)(i * 0x14 + *(int *)(a0 + 0x14));
-        p = (char *)((*(unsigned short *)(e + 0xC) << 4) + *(int *)(a0 + 0x8));
-        if (*(unsigned char *)(p + 0xD) == kind) {
+    for (i = 0; i < self->data->numEntries; i++) {
+        e = COLLSCROLL_ENTRY_AT(self->entries, i);
+        p = COLLSCROLL_GROUP_AT(self->groups, e->group);
+        if (COLLSCROLL_GROUP_KIND(p) == kind) {
             if (on != 0) {
-                *(int *)(e + 0x10) = *(int *)(e + 0x10) & 0xFFFFFFFD;
+                e->flags &= ~COLLSCROLL_ENTRY_OFF;
             } else {
-                *(int *)(e + 0x10) = *(int *)(e + 0x10) | 2;
+                e->flags |= COLLSCROLL_ENTRY_OFF;
             }
         }
     }
@@ -31,17 +31,17 @@ void cCollisionScroll_SetLayerCollEnable(char *a0, unsigned char kind, int on) {
 
 __attribute__((section(".text.func_0013D200")))
 void func_0013D200(char *a0) {
-    char *g;
+    GameWork *g;
     int w;
     int s;
-    g = D_007474A0;
-    if (*(unsigned short *)(g + 0x5B0) == 0x20) {
+    g = &D_007474A0;
+    if (g->room == GAMEWORK_ROOM_NOPLAYER) {
         return;
     }
     if (*(unsigned char *)(a0 + 0x93) != 0) {
         return;
     }
-    if ((*(int *)(g + 0x5E4) & 0x40000000) != 0) {
+    if ((g->flags5E4 & SYSFLAG_SOFT_EVENT) != 0) {
         *(short *)(a0 + 0x90) = *(unsigned short *)(a0 + 0x90) - 1;
     } else if (*(unsigned char *)(a0 + 0x92) != 0) {
         *(short *)(a0 + 0x90) = *(unsigned short *)(a0 + 0x90) - 1;

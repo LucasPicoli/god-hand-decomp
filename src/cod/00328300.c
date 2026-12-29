@@ -4,19 +4,20 @@
 #include "godhand/criFs.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/iopReq.h"
 
 extern int Obj3270_GetVia4_0033CE98_77A0(int a0);
 
 __attribute__((section(".text.adxstm_StopNw")))
-void adxstm_StopNw(void *a0) {
+void adxstm_StopNw(ADXStm *stm) {
     Obj3290_Tramp_0033E678_9028();
-    if ((*(int*)a0 & 0xFFFF00) == 0x10200) {
-        *(char*)((char*)a0 + 0x48) = 1;
-        if (*(signed char*)((char*)a0 + 0x47) == 1) {
-            *(char*)((char*)a0 + 0x47) = 0;
+    if (stm->stat == ADXSTM_STAT_BUSY && stm->reading == 1) {
+        stm->stopReq = 1;
+        if (stm->unk47 == 1) {
+            stm->unk47 = 0;
         }
     } else {
-        *(char*)((char*)a0 + 1) = 1;
+        stm->stat = 1;
     }
     Obj3290_Tramp_0033E690_9040();
 }
@@ -89,17 +90,16 @@ int func_00330C18(int *a0) {
 }
 
 __attribute__((section(".text.SRD_Break")))
-int SRD_Break(int *a0) {
-    int *s0 = a0;
+void SRD_Break(IopReq *srd) {
     Forward33B568_33B688();
-    if (s0 == 0) {
+    if (srd == 0) {
         func_003B1F28(D_00453EB0);
-    } else if (s0[1] == 1) {
+    } else if (srd->break_flg == 1) {
         func_003B1F28(D_00453ED0);
     } else {
-        s0[1] = 1;
+        srd->break_flg = 1;
     }
-    return Forward33B5C8_33B6B8();
+    Forward33B5C8_33B6B8();
 }
 
 __attribute__((section(".text.SRD_WaitForExecServer")))

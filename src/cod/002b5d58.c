@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cNode.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void func_002B6230(void *self, void *v);
 
 __attribute__((section(".text.func_002B5D58")))

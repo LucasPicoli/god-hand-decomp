@@ -13,11 +13,9 @@ extern int D_00747A24[];
 extern void SlotList_selectPrev(JukeBoxObj *self);
 extern void SetSequenceFlags_373810(cSndBgmNode *node, int bits);
 extern void ClearFlagBits_373858(cSndBgmNode *node, int bits);
-extern void cSndBgmNode_FadeOut(cSndBgmNode *node, float time);
 extern void UpdateSequenceNodeSetFlag_373488(cSndBgmNode *node);
 extern int GetSequenceResult_373770(cSndBgmNode *node);
 extern void cSndBgmNode_Unlink(cSndBgmNode *node);
-extern void cSndBgmNode_FadeIn(cSndBgmNode *node, float time);
 
 /* sn-2.95.3-136 */
 

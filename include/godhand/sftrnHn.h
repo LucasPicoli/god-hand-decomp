@@ -8,6 +8,7 @@
 #define GODHAND_SFTRNHN_H
 
 #include "godhand/sftimTrk.h"
+#include "godhand/newlibString.h"
 
 #define SFTRN_HN_SIZE   0x1C0
 #define SFTRN_USEC_SEC  1000000     /* one second in microseconds */
@@ -40,9 +41,17 @@ typedef struct SftrnHn {
 } SftrnHn;                              /* 0x1C0 */
 typedef char SftrnHn_size_check[sizeof(SftrnHn) == SFTRN_HN_SIZE ? 1 : -1];
 
-extern void *func_003A52F0(void *dst, int val, int n);
 extern void sftst_ResetHist(SftrnHn *hn);
 extern void sftst_DebInit(void);
+extern void SFTST_Create(SftrnHn *tst);
+extern void Obj35C0_SetField_0_C4C0(SftrnHn *tst, int used);
+/* Set id138 and usecA, usec148 and usecB, unk158 and usecC, unk168 and usec170 from p[0], p[1]. */
+extern void Obj35C0_CopyPair_138_C4C8(SftrnHn *tst, long *p);
+extern void Obj35C0_CopyPair_148_C4E0(SftrnHn *tst, long *p);
+extern void Obj35C0_CopyPair_158_C4F8(SftrnHn *tst, long *p);
+extern void Obj35C0_CopyPair_168_C510(SftrnHn *tst, long *p);
+/* Set cnt10 if n is positive. */
+extern void Obj35C0_SetField10_IfPositive_C528(SftrnHn *tst, int n);
 /* Push the difference diff and return the moving average. */
 extern int sftst_UpdateMovAve(SftrnHn *hn, int diff);
 /* Take adj off the history. */

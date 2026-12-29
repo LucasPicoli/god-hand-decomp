@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cObjSimple.h"
 #include "godhand/globals.h"
+#include "godhand/cIDManager.h"
 
-extern void *SearchData(void *a, void *b, int c);
 extern void cModel_setTextureExchange(void *self, void *tex, int tbl, int n);
 
 /* sn-2.95.3-136 matched TU. */

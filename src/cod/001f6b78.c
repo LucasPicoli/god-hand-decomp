@@ -1,8 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/gameWork.h"
+#include "godhand/SndSlot.h"
+#include "godhand/seqNode.h"
 
 extern unsigned int D_00747A80;
-extern char D_0076CF20[];
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.__unpack_f")))
@@ -91,26 +92,26 @@ short func_0037A8F8(char *a, char *b, short v) {
 }
 
 __attribute__((section(".text.SdeSsqVregParaChange")))
-void SdeSsqVregParaChange(char *o, unsigned short mode) {
+void SdeSsqVregParaChange(SndSlot *slot, unsigned short mode) {
     int i;
-    for (i = 0; i < 48; i++) {
-        char *e = D_0076CF20 + i * 0x50;
-        if (*(unsigned short *)e == 0) continue;
-        if ((*(unsigned char *)(e + 5) & 4) == 0) continue;
-        if (*(int *)(e + 0x14) != *(int *)(o + 4)) continue;
+    for (i = 0; i < SND_SLOT_NUM; i++) {
+        SeqNode *n = &D_0076CF20[i];
+        if (n->flags == 0) continue;
+        if ((n->kind & 4) == 0) continue;
+        if (n->slotId != slot->id) continue;
         switch (mode) {
         case 1:
-            *(unsigned short *)(e + 0x26) = *(unsigned short *)(o + 0x24);
-            *(unsigned short *)(e + 0x28) = *(unsigned short *)(o + 0x26);
-            *(unsigned short *)(e + 6) |= 9;
+            n->plSteVol = slot->plSteVol;
+            n->plSrdVol = slot->plSrdVol;
+            n->sub |= 9;
             break;
         case 2:
-            *(unsigned short *)(e + 0x2C) = *(unsigned short *)(o + 0x28);
-            *(unsigned short *)(e + 6) |= 0xA;
+            n->plStePan = slot->stePan;
+            n->sub |= 0xA;
             break;
         case 4:
-            *(unsigned short *)(e + 0x2E) = *(unsigned short *)(o + 0x2A);
-            *(unsigned short *)(e + 6) |= 4;
+            n->plDopPch = slot->dopPch;
+            n->sub |= 4;
             break;
         }
     }

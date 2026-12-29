@@ -2,6 +2,7 @@
 #include "godhand/messPanel.h"
 #include "godhand/globals.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/cSaveManager.h"
 
 extern unsigned int D_00747A84[];
 extern void cMc_loadRunRelease(void);
@@ -10,7 +11,6 @@ extern void ADXF_Close(void *);
 extern void func_002BF708(void *);
 extern void SysFlags_saveAndFreeze(void *);
 extern void func_002C0A08(void *);
-extern void *D_003C264C;
 extern float Adjust_theta(float f12);
 extern void cTaskWork_kill(void *work);
 

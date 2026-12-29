@@ -1,14 +1,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void func_0026B240(void *a0, int a1, int a2, int a3);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void cEmManage_ReleaseEm(void *a0, void *a1);
 extern char D_005864F0[];
 
@@ -18,7 +17,8 @@ __attribute__((section(".text.func_0022A258"))) void func_0022A258(cEm00 *self)
 {
     char *v;
     float one;
-    int r, t;
+    char *r;
+    int t;
 
     self->unk186A = 2;
     switch (self->step) {
@@ -38,8 +38,8 @@ __attribute__((section(".text.func_0022A258"))) void func_0022A258(cEm00 *self)
                 func_002705D8(self);
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             if (self->seqFlags & 1) {
                 if (self->timerA != 0) {
                     self->timerA = 0;
@@ -87,8 +87,8 @@ __attribute__((section(".text.func_00277D38"))) void func_00277D38(cEm00 *self)
         case 1:
             one = 1.0f;
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             if (--self->unk568 <= 0) {
                 self->step++;
             }
@@ -104,8 +104,8 @@ __attribute__((section(".text.func_00277D38"))) void func_00277D38(cEm00 *self)
                 break;
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             break;
     }
 }

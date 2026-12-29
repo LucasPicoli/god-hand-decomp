@@ -9,7 +9,7 @@ extern "C" {
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/cObjBase.h"
 
 typedef struct cOm59 {
@@ -33,7 +33,6 @@ typedef struct cOm59 {
     int effId1;                         /* 0x9F8 */
 } cOm59;
 
-extern char D_005CAE50[];
 extern const cCollBoxFaces D_00427BF0;
 
 /* cOm59's setup: a take box on part 4, a give sphere and box (parts 10 and 4),
@@ -145,13 +144,13 @@ int func_001A9A30(cOm59 *self)
         faces = D_00427BF0;
         mtx = self->base.mtx;
 
-        self->coll0 = func_0012EAD8(D_005CAE50, self, mtx, &c0, &zeroRot, &csize,
+        self->coll0 = func_0012EAD8(&D_005CAE50, self, mtx, &c0, &zeroRot, &csize,
                                     &faces.face[0], &faces.face[1], &faces.face[2],
                                     &faces.face[3], &faces.face[4], &faces.face[5]);
-        self->coll1 = func_0012EAD8(D_005CAE50, self, mtx, &c1, &zeroRot, &csize,
+        self->coll1 = func_0012EAD8(&D_005CAE50, self, mtx, &c1, &zeroRot, &csize,
                                     &faces.face[0], &faces.face[1], &faces.face[2],
                                     &faces.face[3], &faces.face[4], &faces.face[5]);
-        self->coll2 = func_0012EAD8(D_005CAE50, self, mtx, &c2, &zeroRot, &csize,
+        self->coll2 = func_0012EAD8(&D_005CAE50, self, mtx, &c2, &zeroRot, &csize,
                                     &faces.face[0], &faces.face[1], &faces.face[2],
                                     &faces.face[3], &faces.face[4], &faces.face[5]);
     }

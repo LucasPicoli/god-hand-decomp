@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
+#include "godhand/drawQueue.h"
 
-extern int D_007476B0;
 extern int D_00566E10;
 extern unsigned char D_005E85F8;
-extern int D_00747A2C;
 
 __attribute__((section(".text.func_0015B0C0")))
 void func_0015B0C0(void) {
@@ -30,7 +30,7 @@ __attribute__((section(".text.func_003186D0")))
 int func_003186D0(char *a0) {
     int mask;
     if ((*(int *)(a0 + 0x250) & 2) != 0) return 1;
-    mask = D_00747A2C & 0x400000;
+    mask = D_00747A2C.unk00 & 0x400000;
     return mask != 0;
 }
 
@@ -53,4 +53,9 @@ unsigned int convColor(unsigned int a0) {
     v0 = v0 | a0;
     v0 = v0 | a1;
     return v0;
+}
+
+__attribute__((section(".text.Tramp_func_0015B0C0_0015B0A0")))
+void Tramp_func_0015B0C0_0015B0A0(void) {
+    func_0015B0C0();
 }

@@ -2,11 +2,10 @@
  * and block count, take it from the sound heap and create the stream on it. Returns 0 when out of memory. */
 #include "godhand/heapArena.h"
 #include "godhand/sndStream.h"
+#include "godhand/adxPly.h"
 
 extern void *func_0031C8E0(unsigned int size, unsigned int align, cHeap *heap);
 extern void func_0031C928(void *mem, void *heap);
-extern void *func_00329438(int nch, void *mem, int size);
-extern void *func_003297A8(void *mem, int size);
 
 __attribute__((section(".text.func_00373BA8")))
 int func_00373BA8(SndStream *s, int freq, int nblk, int mode, int flag)

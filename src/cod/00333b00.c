@@ -1,10 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 
 extern int strlen(const char *a0);
 extern void func_00336330(void *a0, void *a1);
-extern void Forward33B658_3362E8(void);
-extern void Forward33B670_336300(void);
 extern int D_004551B8;
 
 /* MATCH via cygnus-2.96 +drop-freorder. */

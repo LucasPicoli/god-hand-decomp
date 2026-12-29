@@ -6,9 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/cEm00.h"
 #include "godhand/heapArena.h"
+#include "godhand/cCollisionScroll.h"
 
-extern char D_005CAE50[];
-extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
 extern cActionButtonEnt *func_001F7798(cActionButton *self);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
 extern int D_00747A34;
@@ -17,7 +16,7 @@ __attribute__((section(".text.SetField214PtrThenInit_1B6F38")))
 void SetField214PtrThenInit_1B6F38(void *self, int flags) {
     char *a0 = self;
     *(int*)(a0 + 0x214) = (int)&D_00428A20;
-    cCollisionScroll_SetCollEnableByName(D_005CAE50, *(long*)(a0 + 0x540), 0);
+    cCollisionScroll_SetCollEnableByName(&D_005CAE50, ((cOmBase *)self)->modelHandle, 0);
     cCollisionSolidManage_ReleaseUnit(&D_00462FC0, (cGameObj *)a0);
     ReleaseObj(self);
     /* (cGameObj *): a0 is the object, still typed char * here */

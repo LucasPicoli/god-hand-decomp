@@ -13,7 +13,7 @@ extern int func_00308DA8(void *ignore, cVec *from, cVec *to);
  * one, then the start scales, and builds the driver node. Returns 0 when the
  * sound is hidden or the driver refuses a value, else 1. */
 __attribute__((section(".text.cSndSeVoice_Play")))
-int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
+int cSndSeVoice_Play(cSndSeVoice *v, SndSeParam *e)
 {
     short dist;
     short pan;
@@ -22,10 +22,10 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
 
     if (v->kind == 0) {
         if (v->idA >= 0) {
-            e->volL = e->volR = v->idA;
+            e->steVol = e->srdVol = v->idA;
         }
         if (v->idB >= 0) {
-            e->pitch = v->idB;
+            e->stePan = v->idB;
         }
     }
     if (v->stateFlags & 0x100) {
@@ -36,9 +36,9 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
     }
     if ((v->stateFlags & 1) && !(D_00747A84 & SYSFLAG_SUBSCR_ON)) {
         if (cSndSeVoice_ckHitSet(sndSys(), v->pos) == 1) {
-            e->unk0C |= 1;
-            if (e->unk28 != 0xFFFF) {
-                e->unk28++;
+            e->efx |= 1;
+            if (e->bankEnt != 0xFFFF) {
+                e->bankEnt++;
             }
         }
     }
@@ -54,31 +54,31 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
         }
     }
     if ((D_00747A84 & SYSFLAG_SUBSCR_ON) && v->obj != 0) {
-        e->volL = (e->volL * sndSys()->f68);
-        e->volR = (e->volR * sndSys()->f68);
-        if (e->volL > 0x80) {
-            e->volL = 0x80;
+        e->steVol = (e->steVol * sndSys()->f68);
+        e->srdVol = (e->srdVol * sndSys()->f68);
+        if (e->steVol > 0x80) {
+            e->steVol = 0x80;
         }
-        if (e->volR > 0x80) {
-            e->volR = 0x80;
+        if (e->srdVol > 0x80) {
+            e->srdVol = 0x80;
         }
         v->stateFlags |= 0x80000;
     }
     if (v->stateFlags & 2) {
-        e->volL = (e->volL * sndSys()->f60);
-        e->volR = (e->volR * sndSys()->f60);
-        if (e->volL > 0x80) {
-            e->volL = 0x80;
+        e->steVol = (e->steVol * sndSys()->f60);
+        e->srdVol = (e->srdVol * sndSys()->f60);
+        if (e->steVol > 0x80) {
+            e->steVol = 0x80;
         }
-        if (e->volR > 0x80) {
-            e->volR = 0x80;
+        if (e->srdVol > 0x80) {
+            e->srdVol = 0x80;
         }
     }
     if (v->stateFlags & 0x200) {
         if (func_00308DA8(D_00747B20, copyVecArg(&from, v->pos),
                           copyVecArg(&to, &sndSys()->listenPos)) != 0) {
-            e->volL = (e->volL * 0.3f);
-            e->volR = (e->volR * 0.3f);
+            e->steVol = (e->steVol * 0.3f);
+            e->srdVol = (e->srdVol * 0.3f);
         }
     }
     if (D_00747A2C.unk00 >= 0) {
@@ -86,27 +86,27 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndEntryParam *e)
             v->stateFlags |= 0x10000;
         }
         if (v->stateFlags & 0x10000) {
-            e->unk1C -= 0xF00;
+            e->dopPch -= 0xF00;
             if (v->optFlags & 2) {
-                e->volL = (e->volL * 1.4f);
-                e->volR = (e->volR * 1.4f);
-                if (e->volL > 0x80) {
-                    e->volL = 0x80;
+                e->steVol = (e->steVol * 1.4f);
+                e->srdVol = (e->srdVol * 1.4f);
+                if (e->steVol > 0x80) {
+                    e->steVol = 0x80;
                 }
-                if (e->volR > 0x80) {
-                    e->volR = 0x80;
+                if (e->srdVol > 0x80) {
+                    e->srdVol = 0x80;
                 }
             }
             if (v->optFlags & 4) {
-                e->volL = 0;
-                e->volR = 0;
+                e->steVol = 0;
+                e->srdVol = 0;
             }
         }
     }
-    v->curVolL = e->volL;
-    v->curVolR = e->volR;
-    v->curPitch = e->pitch;
-    v->curPan = e->pan;
+    v->curVolL = e->steVol;
+    v->curVolR = e->srdVol;
+    v->curPitch = e->stePan;
+    v->curPan = e->srdDir;
     BuildSoundNode_374DF8(e, v->handle);
     return 1;
 }

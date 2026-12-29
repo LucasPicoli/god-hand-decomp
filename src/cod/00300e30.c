@@ -1,7 +1,7 @@
 #include "godhand/espSys.h"
+#include "godhand/rand.h"
 
 extern int func_0031D098(void *p);
-extern int irand(void);
 extern void func_00300EF8(
     EspAnim *node, espEmitter *self, espSpawn *rec, cVec *req,
     int t0, cGameObj *owner, int t2, int t3,

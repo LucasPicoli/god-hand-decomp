@@ -1,11 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-typedef signed char Sint8;
-typedef unsigned char Uint8;
-typedef short Sint16;
-typedef unsigned short Uint16;
-typedef int Sint32;
-typedef unsigned int Uint32;
+#include "godhand/criSjIf.h"
 
 typedef struct {
     Sint32 mode;

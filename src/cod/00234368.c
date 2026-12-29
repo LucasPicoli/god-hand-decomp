@@ -5,8 +5,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/rand.h"
 
-extern unsigned int irand(void);
 extern void Obj1D00_SetState_7_2(int a0);
 extern void Obj1D00_SetState_7_A_a1(int a0, int a1);
 extern void Obj1D00_SetState_7_6(int a0);
@@ -15,8 +16,6 @@ extern void Obj1D00_SetState_7_8(int a0);
 extern void Obj1D00_SetState_7_18(int a0);
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_002744E0(void *a0);
 
 /* Phase machine on the step byte, 14 case labels. Calls irand,
@@ -49,8 +48,8 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
             if (moveMotion(self))
                 self->step++;
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         default:
             break;
@@ -107,8 +106,8 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
                 if (cCoreSave_getGameLevel(&D_00569B70) >= 2 && (irand() & 1))
                     self->step = 2;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             fl = self->seqFlags;
             if ((fl & 3) == 0)
                 goto set5F4;
@@ -144,15 +143,15 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
             if (moveMotion(self)) {
                 cOmBase *p;
-                cObjBase_addNullSpeed_Rotation(self, 1.0f);
-                cObjBase_addNullSpeed(self, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
                 func_002705D8(self);
                 p = *(cOmBase **)((char *)self + 0x708);
                 if (p != 0)
                     Obj1D00_ClearState_7(p);
             } else {
-                cObjBase_addNullSpeed_Rotation(self, 1.0f);
-                cObjBase_addNullSpeed(self, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             }
             break;
         case 6: {
@@ -174,8 +173,8 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
             if (moveMotion(self))
                 self->step = 4;
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->seqFlags & 3) && self->timerA != 0) {
                 self->timerA = 0;
                 func_002744E0(self);
@@ -204,8 +203,8 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
                 self->step = 0;
                 self->stepArg = 0;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->seqFlags & 3) == 0)
                 goto set5F4;
             if (self->timerB != 0) {

@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/lsc.h"
+#include "godhand/criCbTbl.h"
 
-extern void Forward33B658_335CE8(Sint32 *crs);
-extern void Forward33B670_335D00(Sint32 *crs);
 
 __attribute__((section(".text.LSC_Create")))
 LSC_OBJ *LSC_Create(SjObj *sj)

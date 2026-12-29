@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_003821D8, push every channel's volume to the mixer; when func_00382850 reports
  * the list is active, muted channels are sent -960 instead. */
 #include "godhand/menuCtl.h"
+#include "godhand/criAix.h"
 typedef struct MixCh {
     char unk00[4];
     short vol[0x16];            /* 0x04, 1-based */
@@ -9,7 +10,6 @@ typedef struct MixCh {
 } MixCh;
 
 extern int func_00382850(void *self, SndTrkSet *list);
-extern void AIXP_SetTrackVol(void *mixer, int ch, int vol);
 
 __attribute__((section(".text.func_003821D8")))
 void func_003821D8(void *self, MixCh *ch)

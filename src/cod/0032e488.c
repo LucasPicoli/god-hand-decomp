@@ -2,9 +2,6 @@
  * end, and when looping reprogram the reader range for the new frame. */
 #include "godhand/criAix.h"
 
-extern void func_003281C8(ADXStm *stm);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern void Obj33F8_Tramp_0033B670_FC88(void);
 
 __attribute__((section(".text.aixp_entry_eos_cb")))
 void aixp_entry_eos_cb(AixpHn *hn)

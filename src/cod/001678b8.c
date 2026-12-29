@@ -4,17 +4,16 @@
 #include "godhand/vu0.h"
 #include "godhand/cOmDoor.h"
 #include "godhand/cSceAtManager.h"
-#include "godhand/cGrid.h"
+#include "godhand/cCollisionScroll.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 #include "godhand/cGame.h"
+#include "godhand/cSaveManager.h"
+#include "godhand/cIDBase.h"
 
-extern void *D_003C264C;
 extern void cSaveManager_stageClear(void *self);
 extern void func_002CABE0(void *bus);
-extern void cIDBase_trans(void *self);
 
-extern char D_005CAE50[];           /* collision list */
 
 typedef struct { char b[0x60]; } cDoorBoxAxes;
 typedef struct { cVec v[6]; } cDoorBoxVecs;
@@ -47,7 +46,7 @@ void cOmDoor_setObjCollision(cOmDoor *self) {
     door_vec(&zero, 0, 0, 0, 1.0f);
     *(cDoorBoxAxes *)&ax = *(cDoorBoxAxes *)D_00429290;
     mtx = self->base.mtx;
-    self->collision = func_0012EAD8(D_005CAE50, self, mtx, &half, &zero,
+    self->collision = func_0012EAD8(&D_005CAE50, self, mtx, &half, &zero,
                                     &center, &ax.v[0], &ax.v[1], &ax.v[2], &ax.v[3],
                                     &ax.v[4], &ax.v[5]);
 }
@@ -98,9 +97,9 @@ void IdDrawObj_transDual(IdDrawObj *self) {
     if (mode >= 0) {
         if (mode >= 2) {
             if (mode < 4) {
-                cIDBase_trans(self->sub);
+                cIDBase_trans((cIDBaseObj *)self->sub);
             }
         }
     }
-    cIDBase_trans(self);
+    cIDBase_trans((cIDBaseObj *)self);
 }

@@ -1,7 +1,6 @@
 /* TU: cCollisionScroll - recovered C++ class. */
 #include "include_asm.h"
-
-extern void cCollisionScroll_SetCollEnableByName(void *a0, long acc, int a2);
+#include "godhand/cCollisionScroll.h"
 
 __attribute__((section(".text.cCollisionScroll_SetCollEnable")))
 void cCollisionScroll_SetCollEnable(void *a0, signed char *a1, int a2) {

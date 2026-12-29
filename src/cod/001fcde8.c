@@ -1,13 +1,11 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cDamageGive.h"
 #include "godhand/globals.h"
+#include "godhand/SndSlot.h"
 
 extern void func_001FF0B0(void *);
 extern void ClearSlotArray_1FF5B8(void *);
 extern void func_0032A6D0(void *a0, void *a1, void *a2);
-extern void ClearSlotRefs_376AE0(void *a0, int a1);
-extern void SdeFadeSpdSet(void *a0);
-extern void func_00378070(void *a0);
 
 __attribute__((section(".text.ResetObjectFields_1FCDE8")))
 void ResetObjectFields_1FCDE8(cDamageTake *self) {
@@ -34,7 +32,6 @@ void *InitObjectA_1FCE20(void *a0) {
     return a0;
 }
 
-#include "godhand/vu0.h"
 
 
 
@@ -81,34 +78,33 @@ void ForwardCollectionItems_374820(void *a0, void *a1, void *a2) {
 }
 
 __attribute__((section(".text.SetSlotEntry_376260")))
-void SetSlotEntry_376260(void *a0, void *a1) {
-    unsigned char *p = (unsigned char *)a1 + 0x20;
-    unsigned short v1 = *(unsigned short *)(p + 6);
-    if ((unsigned short)(v1 + 1) < 2) {
-        ClearSlotRefs_376AE0(a0, (short)v1);
+void SetSlotEntry_376260(SndSlot *slot, SndVoice *v) {
+    SndRamp *fade = &v->tbl.fade;
+    unsigned short count = fade->count;
+    if ((unsigned short)(count + 1) < 2) {
+        ClearSlotRefs_376AE0(slot, (short)count);
         return;
     }
-    *(short *)((char *)a0 + 0x1A) = *(unsigned short *)(p + 2) << 8;
-    *(short *)((char *)a0 + 0x1E) = *(unsigned short *)(p + 6);
-    SdeFadeSpdSet((char *)a0 + 0x18);
-    *(unsigned short *)a0 |= 0x100;
+    slot->fade.target = fade->target << 8;
+    slot->fade.count = fade->count;
+    SdeFadeSpdSet(&slot->fade);
+    slot->state |= SND_SLOT_FADE;
 }
 
 __attribute__((section(".text.UpdateSlotState_3767B0")))
-void UpdateSlotState_3767B0(void *a0) {
-    char *s = (char *)a0;
-    unsigned short flags = *(unsigned short *)s;
-    if (flags & 0x100) {
-        short v1 = *(short *)(s + 0x18);
-        short v0 = *(short *)(s + 0x1A);
-        if (v1 == v0) {
-            *(short *)s = (short)(flags & 0xFEFF);
-            if (v1 == 0) {
-                ClearSlotRefs_376AE0(a0, 0);
+void UpdateSlotState_3767B0(SndSlot *slot) {
+    unsigned short state = slot->state;
+    if (state & SND_SLOT_FADE) {
+        short cur = slot->fade.cur;
+        short target = slot->fade.target;
+        if (cur == target) {
+            slot->state = state & ~SND_SLOT_FADE;
+            if (cur == 0) {
+                ClearSlotRefs_376AE0(slot, 0);
             }
         } else {
-            func_00378070((void *)(s + 0x18));
-            *(short *)(s + 0x12) = (short)(*(unsigned short *)(s + 0x12) | 0x1);
+            func_00378070(&slot->fade);
+            slot->plChg |= SNDSLOT_CHG_VOL;
         }
     }
 }

@@ -2,8 +2,6 @@
  * errors when nothing was decoded, anything else reports code. */
 #include "godhand/sftim.h"
 
-extern int SFLIB_SetErr(SftimHn *hn, int code);
-
 __attribute__((section(".text.sfmpv_ChkMpvErr")))
 int sfmpv_ChkMpvErr(SftimHn *hn, int st, int n, int code)
 {

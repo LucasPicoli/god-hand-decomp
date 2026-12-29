@@ -2,12 +2,12 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBase.h"
 
 extern void func_0032A6D0(void *x, int mode, short v);
 extern void *cModel_getMeshPtr(void *m, int i);
 extern void *D_00754C58;
 extern int D_0041D5A8;
-extern void cIDBase_trans(void *p);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -126,7 +126,7 @@ typedef struct { char b[0x10]; } Blob16;
 
 __attribute__((section(".text.func_0012CF70")))
 void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
-                    char *blob, float f12, float f13)
+                    float f12, float f13, char *blob)
 {
     char *p;
     float x;
@@ -192,10 +192,9 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
 }
 
 /* sn-2.95.3-136 candidate. */
-#include "godhand/vu0.h"
 
-extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
-                             int t0, int t1, void *cfg, int t3, int extra);
+#include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -215,17 +214,17 @@ static __inline__ void CopyVec3(float *d, float *s)
 __attribute__((section(".text.func_001ECC48")))
 void func_001ECC48(char *self)
 {
-    char cfg[0x50];
+    cScrTexCfg cfg;
     float v[4][4];
     float ta[4];
     float tb[4];
     float tmp[4];
     void *tex;
-    void *r;
+    GpPolyFT4Pkt *r;
     char *z;
     int i;
 
-    *(int *)(cfg + 0x0) = 1;
+    cfg.mode = SCR_TEX_RECT;
     z = (char *)v;
     i = 3;
     do {
@@ -247,14 +246,14 @@ void func_001ECC48(char *self)
     SetVec4(v[2], ta[0], tb[1], 0.0f);
     SetVec4(v[3], tb[0], tb[1], 0.0f);
 
-    *(int *)(cfg + 0x4) = 0;
-    *(int *)(cfg + 0x8) = 0;
-    *(float *)(cfg + 0xC) = 1.0f;
-    *(float *)(cfg + 0x10) = 0.875f;
+    cfg.u0 = 0.0f;
+    cfg.v0 = 0.0f;
+    cfg.u1 = 1.0f;
+    cfg.v1 = 0.875f;
 
-    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, cfg, 0, 5);
+    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, &cfg, 0, 5);
     if (r != 0) {
-        *(long *)((char *)r + 0x1A0) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
-    cIDBase_trans(self + 0x10);
+    cIDBase_trans((cIDBaseObj *)(self + 0x10));
 }

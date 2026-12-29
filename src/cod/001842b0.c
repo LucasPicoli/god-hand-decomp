@@ -13,10 +13,7 @@
 
 /* No header prototypes: many files declare these themselves. MtxMulScaleVec's definition
  * (00147bb0.c) takes ints. */
-extern void MtxMulScaleVec(int dst, int src, int scale);
-extern void MtxCopy(void *dst, void *src);
 /* objField.h leaves this one local: other callers read an int. */
-extern unsigned char GetField_54_173900(unsigned char *a0);
 
 /* The casts in the two getters: obj starts with cGameObj's fields, and a virtual call adds its
  * delta in bytes. */
@@ -63,7 +60,7 @@ static __inline__ void debris_update(cOmBreakDebris *rec)
             MtxInitRotVec(mtx, &rec->rot, 0);
             CopyVec3ToField30_147C40(mtx, &rec->pos);
             /* (int): as the definition takes them */
-            MtxMulScaleVec((int)mtx, (int)mtx, (int)&rec->scale);
+            MtxMulScaleVec(mtx, mtx, &rec->scale);
             MtxCopy(rec->mtx, mtx);
         }
         rec->vel.y += rec->gravity * rate;

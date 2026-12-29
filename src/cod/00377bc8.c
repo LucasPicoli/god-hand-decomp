@@ -3,9 +3,9 @@
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern char D_0076B1C0[];
-extern void *func_003A52F0(void *p, int c, int n);
 extern void sdeEfxWorkClear(void);
 extern void sdeIssWorkClear(void);
 extern void sdeStrWorkClear(void);

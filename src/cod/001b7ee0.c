@@ -1,55 +1,33 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/angle.h"
+#include "godhand/cOmBase.h"
+#include "godhand/cVec.h"
+#include "godhand/vu0.h"
+
 extern void *Getplayer(void);
 extern float capVu0LengthSq(void *a0);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern char D_00568288;
 
-#include "godhand/angle.h"
-#include "godhand/vu0.h"
-
-
-
-
-
-
-
-typedef void *(*vfn)(void *);
-
 __attribute__((section(".text.func_001B7EE0")))
-void func_001B7EE0(void *a0, float fp12) {
-    char *s2 = (char *)a0;
-    float saved = fp12;
-    char buf[32] __attribute__((aligned(16)));
-    long flag = *(unsigned int *)(s2 + 0x5B0);
+void func_001B7EE0(void *a0, float dist) {
+    cGameObj *self = a0;
+    /* unsigned: retail zero-extends the word (lwu at 0x1B7EFC) */
+    long flag = (unsigned int)((cOmBase *)a0)->flags0;
 
     if (((flag >> 1) & 1) == 0) {
-        void *o = Getplayer();
-        char *vt = *(char **)((char *)o + 0x214);
-        void *p1 = (*(vfn *)(vt + 0x84))((char *)o + *(short *)(vt + 0x80));
-        char *vt2 = *(char **)(s2 + 0x214);
-        void *p2 = (*(vfn *)(vt2 + 0x6C))(s2 + *(short *)(vt2 + 0x68));
+        CVEC_TEMPS;
+        cVec *plPos = cGameObj_vLockOn(Getplayer());
+        cVec *pos = cGameObj_vGetPos(self);
 
-        VU0_SQC2_VF0(buf, 0x10);
-        VU0_LQC2(4, p1, 0x0);
-        VU0_LQC2(5, p2, 0x0);
-        VU0_VSUB_XYZ(4, 4, 5);
-        VU0_SQC2(4, buf, 0x10);
-        VU0_LQC2(4, buf + 0x10, 0x0);
-        VU0_SQC2(4, buf, 0x0);
+        CVEC_SUB(plPos, pos);
+        if (capVu0LengthSq(&ret_) < dist * dist) {
+            cVec *plAt = cGameObj_vLockOn(Getplayer());
+            cVec *plRot = cGameObj_vGetRot(Getplayer());
+            cVec *at = cGameObj_vGetPos(self);
 
-        if (capVu0LengthSq(buf) < saved * saved) {
-            void *o1 = Getplayer();
-            char *vta = *(char **)((char *)o1 + 0x214);
-            void *r1 = (*(vfn *)(vta + 0x84))((char *)o1 + *(short *)(vta + 0x80));
-            void *o2 = Getplayer();
-            char *vtb = *(char **)((char *)o2 + 0x214);
-            void *r2 = (*(vfn *)(vtb + 0x8C))((char *)o2 + *(short *)(vtb + 0x88));
-            char *vtc = *(char **)(s2 + 0x214);
-            void *r3 = (*(vfn *)(vtc + 0x6C))(s2 + *(short *)(vtc + 0x68));
-            /* (float *): the virtual getters return untyped positions; r2 + 4 is the heading */
-            if (Dest_ck((float *)r1, *(float *)((char *)r2 + 0x4), (float *)r3,
-                        1.3089969f) != 0) {
+            if (Dest_ck(&plAt->x, plRot->y, &at->x, 1.3089969f) != 0) {
                 cActionButton_set(&D_00568288, 3, 0x1B, 0x12, 0, 0, 0);
             }
         }

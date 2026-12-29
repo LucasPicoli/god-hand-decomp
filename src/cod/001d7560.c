@@ -4,6 +4,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/Poker.h"
+#include "godhand/gameWork.h"
 
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
@@ -13,8 +14,6 @@ extern void SetBlendField1D4_1DDB10(void *a0, int a1);
 extern void NoOp_1DCE60(void *a0);
 extern void CustomIDWork_SetNumber_1DD218(char *a0, int a1);
 extern void SetCustomIDNumberIndexed_1DD648(char *a0, int a1, int a2);
-extern int D_007474A0;
-extern int D_00747A2C;
 
 #define POKER_BET_STEP      0x64        /* gold moved per press */
 #define POKER_F_HELP        0x2         /* flags: the help panel is open */
@@ -22,10 +21,10 @@ extern int D_00747A2C;
 #define POKER_STATE_DEAL    3
 #define POKER_STATE_QUIT    4
 #define POKER_STATE_BACK    2
-#define PAD_HELP_TOGGLE     0x80000000000L   /* pad word at D_00747A2C - 0x3EC */
-#define PAD_QUIT            0xCC0000C000000L /* pad words at GameWork + 0x1B0 */
+#define PAD_HELP_TOGGLE     0x80000000000L   /* GameWork.trg */
+#define PAD_QUIT            0xCC0000C000000L /* GameWork.rep */
 #define PAD_BACK            0x3300003000000L
-#define PAD_BET_UP          0x10000000       /* pad word at GameWork + 0x1A0 */
+#define PAD_BET_UP          0x10000000       /* GameWork.trg */
 #define PAD_BET_DOWN        0x20000000
 #define SE_CANCEL           0x15F
 #define SE_BET_UP           0x15E
@@ -36,7 +35,7 @@ extern int D_00747A2C;
 __attribute__((section(".text.Poker_updateBet")))
 void Poker_updateBet(Poker *self) {
     char *o = (char *)self;
-    char *g;
+    GameWork *g;
     long fl;
 
     switch (self->phase) {
@@ -46,8 +45,8 @@ void Poker_updateBet(Poker *self) {
         self->phase = self->phase + 1;
         /* fallthrough */
     case 1:
-        if (D_00747A2C & 0x200) {
-            if (*(long *)((char *)&D_00747A2C - 0x3EC) & PAD_HELP_TOGGLE) {
+        if (D_00747A2C.unk00 & 0x200) {
+            if (GAMESYS_WORK(&D_00747A2C)->trg & PAD_HELP_TOGGLE) {
                 fl = (unsigned int)self->flags;
                 if (((fl >> 1) & 1) == 1) {
                     self->flags = self->flags & ~POKER_F_HELP;
@@ -61,8 +60,8 @@ void Poker_updateBet(Poker *self) {
             NoOp_1DCE60(o);
             break;
         }
-        g = (char *)&D_007474A0;
-        if (*(long *)(g + 0x1B0) & PAD_QUIT) {
+        g = &D_007474A0;
+        if (g->rep & PAD_QUIT) {
             func_001DD770(o, 1);
             SetBlendField1D4_1DDB10(o, 0);
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, SE_CANCEL, -1, -1, 0, 0);
@@ -74,13 +73,13 @@ void Poker_updateBet(Poker *self) {
                 self->phase = 0;
                 self->state = POKER_STATE_QUIT;
             }
-        } else if (*(long *)(g + 0x1B0) & PAD_BACK) {
+        } else if (g->rep & PAD_BACK) {
             func_001DD770(o, 1);
             SetBlendField1D4_1DDB10(o, 0);
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, SE_CANCEL, -1, -1, 0, 0);
             self->phase = 0;
             self->state = POKER_STATE_BACK;
-        } else if (*(long *)(g + 0x1A0) & PAD_BET_UP) {
+        } else if (g->trg & PAD_BET_UP) {
             if (self->bet < self->betMax && cCoreSave_getGold(&D_00569B70) >= POKER_BET_STEP) {
                 cCoreSave_subGold(&D_00569B70, POKER_BET_STEP);
                 self->bet = self->bet + POKER_BET_STEP;
@@ -97,7 +96,7 @@ void Poker_updateBet(Poker *self) {
                 self->flags = self->flags & ~POKER_F_BET_CHANGED;
             }
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, SE_BET_UP, -1, -1, 0, 0);
-        } else if (*(long *)(g + 0x1A0) & PAD_BET_DOWN) {
+        } else if (g->trg & PAD_BET_DOWN) {
             if (self->bet > 0) {
                 cCoreSave_addGold(&D_00569B70, POKER_BET_STEP, 0);
                 self->bet = self->bet - POKER_BET_STEP;

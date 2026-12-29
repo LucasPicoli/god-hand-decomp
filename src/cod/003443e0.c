@@ -1,6 +1,7 @@
 /* cygnus-2.96: Sofdec handle destroy, releasing each sub-resource before clearing the handle (0x3443E0). */
 #include "godhand/mwsfd.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern void MWSFD_SetProhibitServer(int on);
 extern void func_00345DF0(MwsfdHn *self);
@@ -13,7 +14,6 @@ extern void MWSFCRE_DestroySfd(void *sfd);
 extern void MWSST_Destroy(MwsfdSlot *slot);
 extern void mwsfcre_AllFree(void *a0);
 extern int func_00344790(MwsfdHn *self);
-extern void *func_003A52F0(void *p, int c, int n);
 
 __attribute__((section(".text.func_003443E0")))
 void func_003443E0(MwsfdHn *self)
@@ -26,17 +26,17 @@ void func_003443E0(MwsfdHn *self)
     self->used = 0;
     MWSFD_SetProhibitServer(0);
     MWSFTAG_DestroyAinfSj(self);
-    if (self->unkA8 != 0) {
-        Forward35FB88_346C30(self->unkA8);
+    if (self->sfx != 0) {
+        Forward35FB88_346C30(self->sfx);
+    }
+    if (self->lsc != 0) {
+        func_00335500(self->lsc);
     }
     if (self->stm != 0) {
-        func_00335500(self->stm);
+        Forward327D90_349AB8(self->stm);
     }
-    if (self->unk40 != 0) {
-        Forward327D90_349AB8(self->unk40);
-    }
-    if (self->sub1C0 != 0) {
-        self->sub1C0->vt->destroy(self->sub1C0);
+    if (self->inputSj != 0) {
+        self->inputSj->vt->destroy(self->inputSj);
     }
     if (self->sub1E0 != 0) {
         self->sub1E0->vt->destroy(self->sub1E0);

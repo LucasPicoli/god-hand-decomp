@@ -1,7 +1,6 @@
 #include "godhand/cNode.h"
 #include "godhand/vu0.h"
-
-extern void *StoreVecFromFieldB0_2B6160(void *dst, void *node);
+#include "godhand/cObjBaseFn.h"
 
 __attribute__((section(".text.func_002F6258")))
 void *func_002F6258(void *out, void *node, void *add)
