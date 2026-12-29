@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/ADXStm.h"
 
 extern void (*D_003D90D4)(int a0, int a1, int a2);
 extern int D_003D90D8;
@@ -36,10 +37,10 @@ int ADXSTM_StopNw(int a0) {
 }
 
 __attribute__((section(".text.ADXSTM_EntryEosFunc")))
-int ADXSTM_EntryEosFunc(int a0, int a1, int a2) {
+void ADXSTM_EntryEosFunc(ADXStm *stm, void (*fn)(void *obj), void *obj) {
     Obj3290_Tramp_0033E6A8_9070();
-    func_00328438(a0, a1, a2);
-    return Obj3290_Tramp_0033E6B0_9088();
+    func_00328438(stm, fn, obj);
+    Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXT_Destroy")))

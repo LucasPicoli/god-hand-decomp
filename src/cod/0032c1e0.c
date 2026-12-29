@@ -1,33 +1,31 @@
 /* cygnus-2.96: Sofdec stream setup (0x32BE10) and stream feed (0x32C1E0). */
+#include "godhand/adxPly.h"
+#include "godhand/adxsjd.h"
 
 extern int ADXSJD_GetLpStartOfst(void *sj);
-extern int Obj3270_GetField_30(void *sj);
 extern void Obj3270_SetField_3C(void *sj, int v);
-extern void ADXSTM_SetEos(void *sj, int len);
-extern int func_003280D8(void *sj, int sectors);
 
 __attribute__((section(".text.adxt_eos_entry")))
 void adxt_eos_entry(char *self)
 {
-    void *in;
-    void *out;
-    int n;
+    AdxPly *adxt = (AdxPly *)self;      /* cast: the callback's argument */
+    ADXStm *stm = adxt->stm;
+    AdxSjd *sjd = adxt->sjd;
+    int ofs;
 
-    out = *(void **)(self + 8);
-    in = *(void **)(self + 4);
-    if (out == 0 || in == 0) {
+    if (stm == 0 || sjd == 0) {
         return;
     }
-    n = ADXSJD_GetLpStartOfst(in);
-    if (*(signed char *)(self + 2) == 4) {
-        ADXSTM_SetEos(*(void **)(self + 8), 0x7FFFFFFF);
-    } else if (*(signed char *)(self + 0x6C) == 0) {
-        if (Obj3270_GetField_30(*(void **)(self + 4)) >= *(int *)(self + 0xC4)) {
-            Obj3270_SetField_3C(*(void **)(self + 4), -1);
+    ofs = ADXSJD_GetLpStartOfst(sjd);
+    if (adxt->pmode == 4) {
+        ADXSTM_SetEos(adxt->stm, 0x7FFFFFFF);
+    } else if (adxt->lpflg == 0) {
+        if (Obj3270_GetField_30(adxt->sjd) >= adxt->lpPos) {
+            Obj3270_SetField_3C(adxt->sjd, -1);
         }
-        ADXSTM_SetEos(*(void **)(self + 8), 0x7FFFFFFF);
+        ADXSTM_SetEos(adxt->stm, 0x7FFFFFFF);
     } else {
-        func_003280D8(out, n / 2048);
+        func_003280D8(stm, ofs / 2048);
     }
 }
 

@@ -3,10 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
 
-extern int CreateThread(void *);
-extern void StartThread_3B0BA8(int, int);
 extern void adxm_mwidle_proc(void);
-extern int D_00468CF0;
 
 
 __attribute__((section(".text.adxm_SetupMwIdleThrd")))
@@ -16,7 +13,7 @@ void adxm_SetupMwIdleThrd(void) {
     param.stack = D_003CB9D0;
     param.stackSize = 0x2000;
     param.initPriority = D_003CF9D8;
-    param.gpReg = &D_00468CF0;
+    param.gpReg = D_00468CF0;
     D_003C814C = CreateThread(&param);
     D_003C814C;
     StartThread_3B0BA8(D_003C814C, 0);

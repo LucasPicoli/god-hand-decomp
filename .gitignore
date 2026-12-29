@@ -823,6 +823,7 @@
 !src/cod/00324858.c
 !src/cod/00325240.c
 !src/cod/00325360.c
+!src/cod/003253c0.c
 !src/cod/00325468.c
 !src/cod/00325578.c
 !src/cod/00325638.c
@@ -2183,6 +2184,7 @@
 !src/cod/00194cb0.c
 !src/cod/002a97a0.c
 !src/cod/003373a0.c
+!src/cod/00337400.c
 !src/cod/00337728.c
 !src/cod/001fd6b8.c
 !src/cod/00335360.c
@@ -2201,6 +2203,7 @@
 !src/cod/00350248.c
 !src/cod/003549a8.c
 !src/cod/0033c708.c
+!src/cod/0033c770.c
 !src/cod/00350150.c
 !src/cod/00331ce0.c
 !src/cod/00331db8.c
@@ -2348,6 +2351,7 @@
 !src/cod/0011b5f8.c
 !src/cod/003288e0.c
 !src/cod/0032c310.c
+!src/cod/0032c5f8.c
 !src/cod/001179c8.c
 !src/cod/001df528.c
 !src/cod/001df7d0.c
@@ -2493,6 +2497,7 @@
 !src/cod/0038f3d8.c
 !src/cod/00392830.c
 !src/cod/0033ea98.c
+!src/cod/0033ee30.c
 !src/cod/0033dbd8.c
 !src/cod/0033e0a8.c
 !src/cod/0033e220.c
@@ -2749,6 +2754,7 @@
 !src/cod/00333e88.c
 !src/cod/00341900.c
 !src/cod/0033f240.c
+!src/cod/0033f3f0.c
 !src/cod/00341a00.c
 !src/cod/00341d18.c
 !src/cod/00340b00.c
@@ -3312,6 +3318,7 @@
 !include/godhand/cloth.h
 !include/godhand/criCbTbl.h
 !include/godhand/criDtr.h
+!include/godhand/ps2rna.h
 !include/godhand/cftRaw.h
 !include/godhand/cSlotObj.h
 !include/godhand/cObjPtrArrayWrapper.h
@@ -3329,7 +3336,6 @@
 !include/godhand/SndVol.h
 !include/godhand/SndSlotInit.h
 !include/godhand/SndSlot.h
-!include/godhand/SndSlide.h
 !include/godhand/SndReq.h
 !include/godhand/SndCue.h
 !include/godhand/SfdPlay.h
@@ -4080,6 +4086,7 @@
 !src/cod/00324eb0.c
 !src/cod/00325818.c
 !src/cod/00325a58.c
+!src/cod/00325c98.c
 !src/cod/00327568.c
 !src/cod/003278e8.c
 !src/cod/00327e88.c
@@ -4093,7 +4100,6 @@
 !src/cod/0032be10.c
 !src/cod/0032bf90.c
 !src/cod/0032c1e0.c
-!src/cod/0032cb90.c
 !src/cod/0032d250.c
 !src/cod/0032d720.c
 !src/cod/0032da78.c
@@ -4459,7 +4465,6 @@
 !src/cod/00326cb8.c
 !src/cod/00327048.c
 !src/cod/00327418.c
-!src/cod/0032cc90.c
 !src/cod/0032e488.c
 !src/cod/00332398.c
 !src/cod/00332c00.c

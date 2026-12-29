@@ -1330,8 +1330,8 @@ extern char D_00451B20[];
 extern char D_00451B30[];
 extern char D_00451B48[];
 extern char D_00451D78[];
-extern int D_00451ED0;
-extern int D_00451F00;
+extern const char D_00451ED0[];
+extern const char D_00451F00[];
 extern char D_00452010[];
 extern int D_00452038;
 extern char D_00452060[];
@@ -1363,6 +1363,8 @@ extern char D_004527A0[];
 extern char D_00452830[];
 extern char D_00452860[];
 extern char D_00452890[];
+extern const char D_004528C0[];  /* adxt_stat_decinfo: too many channels */
+extern const char D_00452918[];  /* adxt_ExecHndl: parameter error */
 extern char D_00452980[];
 extern char D_00452990[];
 extern char D_004529A0[];
@@ -1384,6 +1386,8 @@ extern char D_00452DB0[];
 extern char D_00452DE8[];
 extern char D_00452E20[];
 extern char D_00452E58[];
+extern char D_00452E90[];
+extern char D_00452EB8[];
 extern char D_00452FB0[]; /* "E2003052111 : NULL pointer is passed." */
 extern char D_00452FD8[]; /* "E2003052113 : The parameter 'trno' is out of range." */
 extern char D_00453078[];
@@ -1546,6 +1550,7 @@ extern char D_004568D0[];
 extern char D_00456918[]; /* "FORM" */
 extern char D_00456920[]; /* "AIFF" */
 extern char D_00456930[];
+extern const char D_00456940[];  /* the ADXF build banner */
 extern char D_00456A10[];
 extern char D_00456A30[];
 extern char D_00456A58[];
@@ -2242,6 +2247,10 @@ extern char D_00755E84[];
 extern char D_00756090[];
 extern int D_00758500[1];
 extern int D_007588B8;
+/* The ADXF build banner pointer. volatile: retail stores it through a full address (0x33F40C,
+ * 0x33F418) where the plain globals of the same function use %lo stores (0x33F494 on); 3s-decomp
+ * and recvx-decomp declare it volatile too (adxf_build, adx_fini.c). */
+extern const char *volatile D_007588F0;
 extern int D_00758A30[];
 extern int D_00758C80;
 extern int D_0075CC80;

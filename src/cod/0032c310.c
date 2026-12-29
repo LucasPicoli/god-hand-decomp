@@ -1,14 +1,12 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 #include "godhand/adxsjd.h"
 
-extern void ADXT_SetLnkSw(void *a0, int a1);
 extern void SJ_SplitChunk(void *a0, int a1, void *a2, void *a3);
 extern int Obj3270_GetField_2C(void *a0);
 extern void ADXSJD_Stop(void *a0);
 extern void ADXSJD_Start(void *a0);
 extern void ADXSJD_ExecHndl(void *a0);
-extern int Obj3260_GetByte_1_D778(void *a0);
-extern void StoreArgAndUpdateChildB(void *a0, int a1);
 extern void Obj3270_SetField_3C(void *a0, int a1);
 extern void Obj3270_SetField_44(void *a0, int a1);
 extern void Obj3270_SetField_40(void *a0, int a1);
@@ -47,7 +45,7 @@ void adxt_nlp_trap_entry(void *a0)
         f2(s1, 1, 0x7FFFFFFF, b20);
     }
     if (ADX_DecodeFooter(b0[0], b0[1], &h40) != 0) {
-        ADXT_SetLnkSw(s4, 0);
+        ADXT_SetLnkSw(a0, 0);
         {
             int vt3 = *(int *)s1;
             int (*f3)() = *(int (**)())(vt3 + 0x1C);
@@ -80,7 +78,7 @@ void adxt_nlp_trap_entry(void *a0)
             int (*f6)() = *(int (**)())(vt6 + 0x1C);
             f6(s1, 1, b0);
         }
-        ADXT_SetLnkSw(s4, 0);
+        ADXT_SetLnkSw(a0, 0);
         return;
     }
     {
@@ -123,7 +121,7 @@ blockD:
     ADXSJD_Start(s2);
     ADXSJD_ExecHndl(s2);
     if (Obj3260_GetByte_1_D778(s2) != 2) {
-        ADXT_SetLnkSw(s4, 0);
+        ADXT_SetLnkSw(a0, 0);
         return;
     }
     StoreArgAndUpdateChildB(s2, *(int *)(s4 + 0x48));

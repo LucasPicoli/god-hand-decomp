@@ -3,7 +3,6 @@
 #include "godhand/ADXStm.h"
 #include "godhand/adxsjd.h"
 
-extern int Obj3270_GetVia4_0033CE98_77A0(void *a0);
 extern int GetVia4_Obj33C8_GetByte_D_327950(void *sj);
 extern void func_00332808(char *a, char *b);
 extern char D_00454458[];

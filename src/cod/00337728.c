@@ -2,6 +2,7 @@
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
+#include "godhand/ps2rna.h"
 
 extern const char *volatile D_003DF760;    /* "PS2RNA Ver.1.35 Build:..." banner pointer */
 extern int D_003E0720;
@@ -25,7 +26,6 @@ extern int sceSifAllocIopHeap(int size);
 extern void func_00332378(IopXfer *x, void *cb, int a2);
 extern void func_00332388(IopXfer *x, void *cb, int a2);
 extern void ps2rna_rcvcbf(int a, int *p);
-extern void ps2rna_sndcbf(void);
 extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);
 
 /* Initializes the PS2RNA sound-stream subsystem on first call, allocating the

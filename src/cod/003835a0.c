@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: file-select menu states and slot info refresh (0x3835A0..). */
 
+#include "godhand/adxPly.h"
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
 
@@ -44,7 +45,7 @@ void func_003835A0(MenuCtl *unused, MenuPage *v)
         MenuInfo *b = &v->info;
 
         if (b->handle != 0) {
-            v->status = GuardedCall_00329FD0_329F98(b->handle);
+            v->status = GuardedCall_00329FD0_329F98((AdxPly *)b->handle);
         } else {
             v->status = -1;
         }

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/eeKernel.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cDataManager.h"
@@ -8,8 +9,6 @@
 #include "godhand/cGameObj.h"
 #include "godhand/scrollLayer.h"
 
-extern int CreateThread(void *param);
-extern void StartThread_3B0BA8(int tid, cTaskWork *self);
 extern void WakeupThread(int tid);
 extern void WaitSema(int sema);
 extern void cTaskWork_kill(cTaskWork *self);
@@ -43,7 +42,8 @@ void cTaskWork_step(cTaskWork *self)
 {
     switch (self->running) {
     case 2:
-        self->tid = CreateThread(TASKWORK_THREAD_ARGS(self));
+        /* cast: the thread parameters sit in the task's unnamed span */
+        self->tid = CreateThread((struct ThreadParam *)TASKWORK_THREAD_ARGS(self));
         StartThread_3B0BA8(self->tid, self);
         goto done;
     case 1:

@@ -6,6 +6,7 @@
 #define GODHAND_CRIAIX_H
 
 #include "godhand/criSj.h"
+#include "godhand/adxPly.h"
 
 typedef struct AixHdr {
     int f0;                     /* 0x00 */
@@ -66,7 +67,9 @@ typedef struct AixDmx {
     char more;                  /* 0x04 */
     char unk05[0x08 - 0x05];
     int total;                  /* 0x08 */
-    char unk0C[0x1C - 0x0C];
+    int unk0C;                  /* 0x0C */
+    int unk10;                  /* 0x10 */
+    char unk14[0x1C - 0x14];
     SjObj *sj;                  /* 0x1C */
     SjObj *out[4];              /* 0x20 */
     char unk30[0xA0 - 0x30];
@@ -75,6 +78,73 @@ typedef struct AixDmx {
     void (*hdrCb)(void *arg, AixInfo *info);    /* 0x195C */
     void *hdrCbArg;             /* 0x1960 */
 } AixDmx;
+
+/* AixpHn.stat */
+#define AIXP_STAT_PREP      1
+#define AIXP_STAT_PLAYING   2
+#define AIXP_STAT_PLAYEND   3
+#define AIXP_STAT_ERROR     4
+
+/* The AIX player handle (AIXP). */
+typedef struct AixpHn {
+    char unk00;
+    signed char stat;                   /* 0x01 AIXP_STAT_* */
+    char unk02;
+    signed char ntrk;                   /* 0x03 */
+    AixDmx *dmx;                        /* 0x04 demultiplexer */
+    ADXStm *stm;                        /* 0x08 file stream */
+    AdxPly *adxt[32];                   /* 0x0C one per track, as many as AixInfo.tracks */
+    SjObj *unk8C;                       /* 0x8C a joint, destroyed with the handle (0032d720.c) */
+    SjObj *sj;                          /* 0x90 a joint, reset by aixp_start_stm (0x32E644) */
+    SjObj *trkSj[32];                   /* 0x94 one per track; the length is inferred from adxt's */
+    int unk114;                         /* 0x114 */
+    int unk118;                         /* 0x118 second size for func_00328C80 (lw 0x32DDA8) */
+    char unk11C[0x1A8 - 0x11C];
+    int unk1A8;                         /* 0x1A8 */
+    int unk1AC;                         /* 0x1AC set once the next phrase is prepared */
+    signed char unk1B0;                 /* 0x1B0 */
+    signed char unk1B1;                 /* 0x1B1 */
+    signed char unk1B2;                 /* 0x1B2 */
+    char unk1B3[0x1BC - 0x1B3];
+    int unk1BC;                         /* 0x1BC phrase number taken from unk1C0 */
+    int unk1C0;                         /* 0x1C0 phrase number to prepare */
+    int loopStart;                      /* 0x1C4 */
+    int loopEnd;                        /* 0x1C8 */
+    char unk1CC[0x1D0 - 0x1CC];
+    char *fname;                        /* 0x1D0 */
+    int dir;                            /* 0x1D4 */
+    int fileOfst;                       /* 0x1D8 first sector of the range */
+    int fileNsct;                       /* 0x1DC its size in sectors */
+    unsigned int unk1E0;                /* 0x1E0 */
+    float unk1E4;                       /* 0x1E4 reload time; 0.0 means half of unk118 */
+    char unk1E8[0x270 - 0x1E8];
+    int (*nextFn)(void *obj, int phno, int last);   /* 0x270 picks the next phrase */
+    void *nextObj;                      /* 0x274 */
+} AixpHn;                               /* 0x278, as AIXP_Destroy clears it (0032d720.c) */
+
+typedef char AixpHn_size_check[(sizeof(AixpHn) == 0x278) ? 1 : -1];
+
+/* The player's server step, and the step that passes the stream its sizes. */
+extern void func_0032E770(AixpHn *hn);
+extern void aixp_set_reload_time_sub(AixpHn *hn);
+
+/* Player calls. */
+extern void aixp_pause_track(AixpHn *hn, int sw);
+extern void aixp_start_stm(AixpHn *hn);
+extern void aixp_start_track(AixpHn *hn);
+extern void aixp_set_track_lnk_sw(AixpHn *hn, int sw);
+extern int aixp_is_track_playing(AixpHn *hn);
+extern int aixp_is_track_playend(AixpHn *hn);
+extern int AIXP_GetByteRate(AixpHn *hn);
+/* Demultiplexer calls; each reads or writes one field of an AixDmx. */
+extern int func_0032F468(void *dmx);        /* stat */
+extern int func_0032F4C8(void *dmx);        /* the byte at 0xAC */
+extern int func_0032F4F0(void *dmx);        /* the word at 0x2B0 */
+extern int func_0032F570(void *dmx);        /* the word at 0x1958 */
+extern void func_0032F4B8(void *dmx, int sw);
+extern void func_0032F4C0(void *dmx, int sw);
+extern void AIXSJD_GetPhMediaInf(AixDmx *dmx, int phno, int *ofs, int *len);
+extern int AIXSJD_Start(AixDmx *dmx);
 
 extern int aixsjd_parse_file_header(unsigned char *ptr, int len, AixInfo *info);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);

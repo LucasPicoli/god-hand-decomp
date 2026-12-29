@@ -81,6 +81,8 @@ extern int LSC_EntryFileRange(LSC_OBJ *lsc, char *fname, void *dir, int ofst, in
 extern int func_00335638(LSC_OBJ *lsc, char *fname, void *dir, int ofst, int fsct);
 /* LSC_EntryFileRange for the whole file: no directory, sectors 0 to 0xFFFFF. */
 extern int Tramp_003356B0_00335610(LSC_OBJ *lsc, char *fname);
+/* The stat of lsc, inside the lock pair. */
+extern int func_00335AA0(LSC_OBJ *lsc);
 extern void LSC_CallErrFunc(const char *fmt, ...);
 extern void lsc_StatEnd(LSC_OBJ *lsc);
 extern void lsc_StatWait(LSC_OBJ *lsc);

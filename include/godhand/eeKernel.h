@@ -40,6 +40,11 @@ struct SemaParam {
     unsigned int option;        /* 0x14 */
 };                              /* 0x18 */
 
+int CreateThread(struct ThreadParam *param);
+/* Clears the saved context of dormant thread tid, then starts it with arg; -1 or StartThread's
+ * result (0x3B0D00). */
+int StartThread_3B0BA8(int tid, void *arg);
+extern char D_00468CF0[];       /* _gp, the value a thread's $gp starts with */
 int GetThreadId(void);
 int ReferThreadStatus(int tid, struct ThreadParam *info);
 /* Returns the thread's previous priority. */

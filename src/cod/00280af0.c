@@ -1,3 +1,5 @@
+#include "godhand/criAix.h"
+#include "godhand/adxPly.h"
 #include "godhand/adxbObj.h"
 #include "godhand/adxsjd.h"
 #include "godhand/adxm.h"
@@ -178,7 +180,7 @@ __attribute__((section(".text.Forward330C88_328C58")))
 int Forward330C88_328C58(void) { return cvFsExecServer(); }
 
 __attribute__((section(".text.Forward326800_32B4C8")))
-int Forward326800_32B4C8(int *a0) { return ADXSJD_TermSupply(a0[1]); }
+void Forward326800_32B4C8(AdxPly *adxt) { ADXSJD_TermSupply(adxt->sjd); }
 
 __attribute__((section(".text.Tramp_Obj3270_Tramp_0033D040_7728_32BB20")))
 int Tramp_Obj3270_Tramp_0033D040_7728_32BB20(void) { return Obj3270_Tramp_0033D040_7728(); }
@@ -190,4 +192,4 @@ __attribute__((section(".text.AIXP_StartFname")))
 int AIXP_StartFname(int a0, int a1, int a2) { return MwPly_openByName(a0, a1, a2, 0, 0xFFFFF); }
 
 __attribute__((section(".text.aixp_set_hardware_vol")))
-int aixp_set_hardware_vol(int *a0, int a1, int a2) { a0 += a1; return ADXT_SetOutVol(a0[3], a2); }
+void aixp_set_hardware_vol(AixpHn *hn, int trno, int vol) { ADXT_SetOutVol(hn->adxt[trno], vol); }

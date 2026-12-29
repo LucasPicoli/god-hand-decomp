@@ -1,16 +1,14 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criAix.h"
 #include "godhand/adxm.h"
 #include "godhand/eeKernel.h"
 #include "godhand/lsc.h"
 
 extern void Thunk_func_0033B658(void *p);
 extern void Thunk_func_0033B670(void *p);
-extern void func_0032B300(int x, int a1);
-extern int CreateThread(void *);
-extern void StartThread_3B0BA8(int, int);
+extern void func_0032B300(AdxPly *adxt, int sw);
 extern int D_003CF9D8;
 extern unsigned char D_003CA9D0[];
-extern int D_00468CF0;
 extern void adxm_fs_proc(void);
 extern volatile int D_003C8144;
 extern void *getElemInfPtr(void *, int);
@@ -38,21 +36,14 @@ void SFCON_UpdateConcatTime(char *base, int delta) {
 }
 
 __attribute__((section(".text.aixp_pause_track")))
-void aixp_pause_track(void *a0, int a1) {
+void aixp_pause_track(AixpHn *hn, int sw) {
     int i;
-    int *p;
-    i = 0;
-    if ((int)((signed char *)a0)[3] > 0) {
-        p = (int *)((char *)a0 + 0xC);
-        do {
-            int x;
-            x = *p;
-            p++;
-            if (x != 0) {
-                func_0032B300(x, a1);
-            }
-            i++;
-        } while (i < (int)((signed char *)a0)[3]);
+
+    for (i = 0; i < hn->ntrk; i++) {
+        AdxPly *adxt = hn->adxt[i];
+
+        if (adxt != 0)
+            func_0032B300(adxt, sw);
     }
 }
 
@@ -63,7 +54,7 @@ void func_003254F0(void) {
     tp.stack = D_003CA9D0;
     tp.stackSize = 0x1000;
     tp.initPriority = D_003CF9D8;
-    tp.gpReg = &D_00468CF0;
+    tp.gpReg = D_00468CF0;
     D_003C8144 = CreateThread(&tp);
     (void)D_003C8144;
     StartThread_3B0BA8(D_003C8144, 0);
@@ -124,7 +115,7 @@ void func_00325468(void) {
     param.stack = D_003C99D0;
     param.stackSize = 0x1000;
     param.initPriority = D_003CF9D8;
-    param.gpReg = &D_00468CF0;
+    param.gpReg = D_00468CF0;
     D_003C8140 = CreateThread(&param);
     D_003C8140;
     StartThread_3B0BA8(D_003C8140, 0);

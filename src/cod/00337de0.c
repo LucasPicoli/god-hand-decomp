@@ -1,42 +1,7 @@
 /* cygnus-2.96 matched TU. */
-#include "godhand/criDtr.h"
-#include "godhand/criStm.h"
+#include "godhand/ps2rna.h"
 #include "godhand/globals.h"
 
-typedef struct RnaObj {
-    signed char used;                       /* 0x00 */
-    char pad01[3];
-    int nch;                                /* 0x04 */
-    StmEnt *ent[2];                         /* 0x08 */
-    DtrObj *dtr[2];                         /* 0x10 */
-    SjObj *sj[2];                           /* 0x18 */
-    int urpcId;                             /* 0x20 */
-    int f24;                                /* 0x24 */
-    int f28;                                /* 0x28 */
-    int f2C;                                /* 0x2C */
-    int pad30;                              /* 0x30 */
-    int pad34;                              /* 0x34 */
-    int f38;                                /* 0x38 */
-    int f3C;                                /* 0x3C */
-    int f40[2];                             /* 0x40 */
-    int f48[2];                             /* 0x48 */
-    signed char f50;                        /* 0x50 */
-    signed char f51;                        /* 0x51 */
-    signed char f52;                        /* 0x52 */
-    signed char f53;                        /* 0x53 */
-    signed char f54;                        /* 0x54 */
-    signed char f55;                        /* 0x55 */
-    unsigned char f56;                      /* 0x56 */
-    unsigned char f57;                      /* 0x57 */
-    signed char f58;                        /* 0x58 */
-    signed char f59;                        /* 0x59 */
-    signed char f5A;                        /* 0x5A */
-    signed char f5B;                        /* 0x5B */
-    int f5C;                                /* 0x5C */
-    int f60;                                /* 0x60 */
-} RnaObj;
-
-extern RnaObj D_003E2B68[16];
 extern char D_00455678[];
 extern char D_004556A0[];
 extern char D_004556C8[];
@@ -47,7 +12,7 @@ extern int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout);
 
 /* Allocates and initializes a PS2RNA channel handle, binding per-channel stream
  * entries, URPC voice ID, and DTR transfer handles, rolling back on failure.
- * The rollback sends URPC command 9 for urpcId once per channel, as retail does. */
+ * The rollback sends URPC command 9 for ioprna once per channel, as retail does. */
 __attribute__((section(".text.func_00337DE0")))
 RnaObj *func_00337DE0(SjObj **sj, int nch)
 {
@@ -74,7 +39,7 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
     }
 
     func_003A52F0(rna, 0, sizeof(RnaObj));
-    rna->nch = nch;
+    rna->maxnch = nch;
 
     for (i = 0; i < nch; i++) {
         rna->ent[i] = ps2rna_get_psj();
@@ -92,20 +57,21 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
     arg[0] = nch;
     if (D_003E0750 == 2 || D_003E0738 == 1) {
         arg[1] = 1;
-        rna->f56 = 1;
-        rna->f57 = 1;
+        rna->spu2Core = 1;
+        rna->spu2CoreSent = 1;
     } else {
         arg[1] = D_003E0750;
-        rna->f56 = (unsigned char)D_003E0750;
-        rna->f57 = (unsigned char)D_003E0750;
+        rna->spu2Core = D_003E0750;
+        rna->spu2CoreSent = D_003E0750;
     }
 
     for (i = 0; i < nch; i++) {
         arg[2 + i] = (int)rna->ent[i]->f4;
     }
 
-    rna->urpcId = DTX_CallUrpc(8, arg, 4, retbuf, 1);
-    if (rna->urpcId == 0) {
+    /* cast: the URPC returns the IOP handle as an int */
+    rna->ioprna = (void *)DTX_CallUrpc(8, arg, 4, retbuf, 1);
+    if (rna->ioprna == 0) {
         ADXPS2_PrintfErr(D_004556A0);
         return 0;
     }
@@ -119,8 +85,8 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
                 if (rna->dtr[k] != 0) {
                     DTR_Destroy(rna->dtr[k]);
                 }
-                if (rna->urpcId != 0) {
-                    arg[0] = rna->urpcId;
+                if (rna->ioprna != 0) {
+                    arg[0] = (int)rna->ioprna;   /* cast: URPC arguments are ints */
                     DTX_CallUrpc(9, arg, 1, 0, 0);
                 }
                 if (rna->ent[k] != 0) {
@@ -135,29 +101,29 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
         rna->sj[i] = sj[i];
     }
 
-    rna->f50 = 0;
-    rna->f51 = 0;
-    rna->f52 = nch;
-    rna->f53 = nch;
-    rna->f38 = 0;
-    rna->f3C = 0;
-    rna->f54 = 0;
-    rna->f55 = 0;
-    rna->f5B = 0;
-    rna->f5A = 0;
+    rna->playsw = 0;
+    rna->playswSent = 0;
+    rna->nch = nch;
+    rna->nchSent = nch;
+    rna->outvol = 0;
+    rna->outvolSent = 0;
+    rna->stmType = 0;
+    rna->stmTypeSent = 0;
+    rna->discardsw = 0;
+    rna->discardswSent = 0;
 
     for (i = 0; i < nch; i++) {
-        rna->f40[i] = 0;
-        rna->f48[i] = 0;
+        rna->outpan[i] = 0;
+        rna->outpanSent[i] = 0;
     }
 
-    rna->f58 = 0;
-    rna->f59 = 1;
-    rna->f5C = 0;
-    rna->f60 = 0;
-    rna->f24 = 0;
-    rna->f28 = sj[0]->vt->getNumData(sj[0], 1) + sj[0]->vt->getNumData(sj[0], 0);
-    rna->f2C = 0x4000;
+    rna->unk58 = 0;
+    rna->unk59 = 1;
+    rna->outBalance = 0;
+    rna->outBalanceSent = 0;
+    rna->unk24 = 0;
+    rna->unk28 = sj[0]->vt->getNumData(sj[0], 1) + sj[0]->vt->getNumData(sj[0], 0);
+    rna->unk2C = 0x4000;
     rna->used = 1;
     return rna;
 }

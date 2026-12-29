@@ -187,7 +187,6 @@ typedef struct FileSel {
     FileSelWork work;           /* 0x370 */
 } FileSel;
 
-extern int GuardedCall_00329FD0_329F98(int handle);
 /* Make info's player. page is the slot, list or page that info is part of;
  * func_00380EB0 clears its pause flag. */
 extern int func_00380AE8(MenuCtl *ctl, MenuInfo *info, void *page);

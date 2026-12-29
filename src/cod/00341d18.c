@@ -42,3 +42,16 @@ void ADXB_ExecOneAuUlaw(ADX_BASIC *adxb)
         adxb->stat = 3;
     }
 }
+
+/* One decode step of an AU stream, by its sample coding; an unknown one is taken as 16-bit. */
+__attribute__((section(".text.ADXB_ExecOneAu")))
+void ADXB_ExecOneAu(ADX_BASIC *adxb)
+{
+    if (adxb->cdctype == ADXB_CDC_ULAW) {
+        ADXB_ExecOneAuUlaw(adxb);
+    } else if (adxb->cdctype == ADXB_CDC_PCM8) {
+        func_00341B98(adxb);
+    } else {
+        func_00341A00(adxb);
+    }
+}

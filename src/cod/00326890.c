@@ -19,7 +19,6 @@ typedef struct AdxSjdHdrHn {
 } AdxSjdHdrHn;
 
 extern int GetD003E9D5C_33C718(void);
-extern void func_0033F1A8(char *msg, char *fn);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 extern char D_00451E48[];

@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
@@ -18,9 +19,9 @@ extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 
 __attribute__((section(".text.ADXT_SetLnkSw")))
-void ADXT_SetLnkSw(int a0, int a1) {
+void ADXT_SetLnkSw(AdxPly *adxt, int sw) {
     NoOp_33E6A8();
-    adxt_SetLnkSw(a0, a1);
+    adxt_SetLnkSw(adxt, sw);
     NoOp_33E6B0();
 }
 
@@ -49,10 +50,10 @@ int func_00323000(int a0) {
 }
 
 __attribute__((section(".text.func_003280D8")))
-int func_003280D8(int a0, int a1) {
+int func_003280D8(ADXStm *stm, int sct) {
     int r;
     Obj3290_Tramp_0033E6A8_9070();
-    r = func_00328120(a0, a1);
+    r = func_00328120(stm, sct);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
@@ -67,10 +68,10 @@ int func_0032A530(int a0) {
 }
 
 __attribute__((section(".text.func_0032A5B8")))
-int func_0032A5B8(int a0) {
+int func_0032A5B8(AdxPly *adxt) {
     int r;
     NoOp_33E6A8();
-    r = func_0032A5F0(a0);
+    r = func_0032A5F0(adxt);
     NoOp_33E6B0();
     return r;
 }

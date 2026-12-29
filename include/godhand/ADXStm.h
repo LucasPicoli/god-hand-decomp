@@ -18,6 +18,7 @@
 #define ADXSTM_USED         1   /* set by ADXSTMF_SetupHandleMember */
 
 /* ADXStm.stat */
+#define ADXSTM_STAT_BUSY    2   /* a read is started (0x3281A8) */
 #define ADXSTM_STAT_EOF     3
 #define ADXSTM_STAT_ERR     4
 
@@ -65,6 +66,16 @@ extern ADXStm D_003D04D0[ADXSTM_POOL_NUM];
 extern int D_003D04C8;          /* read errors before a stream gives up; negative retries forever */
 extern int D_003D8498;
 extern Sint8 D_003D849C;
+
+/* The stream calls, each inside the CRI lock pair. GetStat returns stat; Seek moves to
+ * sector sct and returns what func_00328120 does; SetEos sets the sector that runs the end
+ * callback, EntryEosFunc the callback and its argument; func_00328C80 sets the two buffer sizes. */
+int func_00328098(ADXStm *stm);                     /* ADXSTM_GetStat in CRI's library */
+int func_003280D8(ADXStm *stm, int sct);            /* ADXSTM_Seek */
+int func_00328C80(ADXStm *stm, int a, int b);       /* ADXSTM_SetBufSize */
+void ADXSTM_SetEos(ADXStm *stm, int sct);
+void ADXSTM_EntryEosFunc(ADXStm *stm, void (*fn)(void *obj), void *obj);
+void ADXSTM_Destroy(ADXStm *stm);
 
 /* Count a read that found no SJ to read into (adds one to D_003D04CC). */
 int Obj0000_PostInc_D_003D04CC_3284A0(void);

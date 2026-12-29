@@ -29,6 +29,7 @@ typedef struct AdxfObj {
     char unk30[0x14];
 } AdxfObj;                              /* 0x44 */
 
+extern AdxfObj D_003EAEC8[ADXFOBJ_NUM];
 extern AdxfObj *adxf_AllocAdxFs(void);
 extern void *func_00327D00(int a, int len);
 extern void func_0033F130(const char *msg);

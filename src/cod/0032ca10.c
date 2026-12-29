@@ -1,15 +1,10 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/sfxlib.h"
-#include "godhand/adxPly.h"
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 
 extern int Obj0000_Get_D_003EE34C_35FC28(void);
-extern int Obj3260_Tramp_003383B0_D358(void *rna);
-extern int Obj3270_GetVia4_Obj33C8_10_77D0(void *sjd);
-extern int Obj3260_GetByte_1_D778(void *sjd);
-extern void Obj3260_Tramp_00338338_D338(void *rna, int a);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
 extern void dvci_conv_fname(char *name, char *dir);
 extern void SRD_SetHistory(int id);
@@ -125,64 +120,6 @@ void Sfx_buildFrameRecord(Sfx *sfx, SfdFrmSrc *src, SfdFrmSrc *frmsrc)
         tim.time = 0;
     if (sfx->cbfn != 0)
         sfx->cbfn(&inf, &frm, &tim);
-}
-
-/* cygnus-2.96: AdxSjd_stepFill, per-frame step of an ADX decoder slot: while the RNA output has room
- * and the decoder is in state 3, restarts a stopped slot (state 3, input ready), then silences the
- * next block of every output stream joint. */
-
-
-#define ADXSJD_STAT_PLAY    3
-#define ADXSJD_MAX_FILL     0x2000
-
-
-
-
-
-
-
-
-extern volatile int D_003C7418;   /* volatile keeps retail's separate lui+addiu address (plain int folds %lo into the lw) */
-
-__attribute__((section(".text.AdxSjd_stepFill")))
-void AdxSjd_stepFill(AdxPly *adxt)
-{
-    SjChunk ck;
-    SjObj *sj;
-    void *rna = adxt->rna;
-    void *sjd = adxt->sjd;
-    int have = Obj3260_Tramp_003383B0_D358(rna);
-    int need = ADXRNA_GetNumRoom(rna);
-    int lim = adxt->flush;
-    int nsj;
-    int bytes;
-    int i;
-
-    if (lim > ADXSJD_MAX_FILL)
-        lim = ADXSJD_MAX_FILL;
-    if (have < lim && Obj3270_GetVia4_Obj33C8_10_77D0(sjd) < need
-        && Obj3260_GetByte_1_D778(adxt->sjd) != ADXSJD_STAT_PLAY)
-        goto next;
-    if (adxt->busy == 0) {
-        if (adxt->pause == 0) {
-            Obj3260_Tramp_00338338_D338(rna, 1);
-            adxt->baseCount = 0;
-            adxt->baseVsync = D_003C7418;
-        }
-        adxt->stat = ADXT_STAT_PLAYING;
-    }
-    adxt->unk71 = 1;
-next:
-    if (Obj3260_GetByte_1_D778(adxt->sjd) != ADXSJD_STAT_PLAY)
-        return;
-    nsj = func_0032A5B8(adxt);
-    bytes = adxt->flush * nsj * 2;
-    for (i = 0; i < nsj; i++) {
-        sj = adxt->sjiA[i];
-        sj->vt->getChunk(sj, 0, bytes, &ck);
-        func_003A52F0(ck.data, 0, ck.len);
-        sj->vt->putChunk(sj, 1, &ck);
-    }
 }
 
 /* cygnus-2.96: search_fstate, resolves every file named in a file-list table on the disc. Each hit

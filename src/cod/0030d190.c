@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/adxPly.h"
 #include "godhand/cSnd.h"
 #include "godhand/menuCtl.h"
 #include "godhand/cObjPtrArrayWrapper.h"
@@ -14,12 +15,12 @@ void MenuCtl_readSlotStreamInfo(MenuCtl *ctl)
     MenuSlot *slot = &ctl->slot[ctl->slotNo];
     MenuInfo *info = &slot->info;
 
-    if (GuardedCall_00329FD0_329F98(info->handle) < 2) {
+    if (GuardedCall_00329FD0_329F98((AdxPly *)info->handle) < 2) {
         return;
     }
     info->f00 = func_0032A4A8(info->handle);
     info->f04 = func_0032A530(info->handle);
-    info->f08 = func_0032A5B8(info->handle);
+    info->f08 = func_0032A5B8((AdxPly *)info->handle);
     info->f0C = func_0032A648(info->handle);
     func_00380EB0(ctl, info, (MenuList *)slot);
     ctl->state = 1;

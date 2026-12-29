@@ -1,12 +1,13 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxPly.h"
 
-extern int NoOp_33E6A8(int a0, int a1);
+extern int NoOp_33E6A8(AdxPly *adxt, int vol);
 extern int NoOp_33E6B0(void);
 
 __attribute__((section(".text.ADXT_SetOutVol")))
-void ADXT_SetOutVol(int a0, int a1) {
-    NoOp_33E6A8(a0, a1);
-    adxt_SetOutVol(a0, a1);
+void ADXT_SetOutVol(AdxPly *adxt, int vol) {
+    NoOp_33E6A8(adxt, vol);
+    adxt_SetOutVol(adxt, vol);
     NoOp_33E6B0();
 }
 

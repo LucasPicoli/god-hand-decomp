@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU — CRI libadxe (ADX error-message helpers),
    recovered from recvx-decomp (CC0) and re-matched under ee-gcc 2.96. */
+#include "godhand/criSj.h"
 
 typedef signed char Sint8;
 typedef signed int  Sint32;

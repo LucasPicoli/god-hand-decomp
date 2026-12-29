@@ -7,12 +7,9 @@
 typedef struct { int f0; int f4; } Ring;
 
 extern int CreateSema(struct SemaParam *p);
-extern int CreateThread(struct ThreadParam *p);
 extern int DeleteSema(int id);
-extern void StartThread_3B0BA8(int tid, Ring *r);
 extern void topThread(Ring *r);
 extern Ring D_0077DF98;
-extern char D_00468CF0[];
 
 __attribute__((section(".text.InitThread")))
 int InitThread(void)

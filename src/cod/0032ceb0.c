@@ -1,32 +1,22 @@
 /* cygnus-2.96 matched TU. */
 
-struct ADXT {
-    char f0;
-    signed char f1;
-    char pad2[6];
-    void *f8;
-    char padC[0x54];
-    short f60;
-    char pad62[0x32];
-    void *f94;
-};
+#include "godhand/lsc.h"
+#include "godhand/adxPly.h"
 
-
-
-
+/* Puts the handle in ADXT_STAT_ERROR when its stream or its LSC (rsv94) reports an error. */
 __attribute__((section(".text.ADXT_ExecRdErrChk")))
-void ADXT_ExecRdErrChk(struct ADXT *adxt)
+void ADXT_ExecRdErrChk(AdxPly *adxt)
 {
-    if (adxt->f8 != 0) {
-        if (func_00328098(adxt->f8) == 4) {
-            adxt->f60 = -1;
-            adxt->f1 = 6;
+    if (adxt->stm != 0) {
+        if (func_00328098(adxt->stm) == ADXSTM_STAT_ERR) {
+            adxt->ercode = -1;
+            adxt->stat = ADXT_STAT_ERROR;
         }
     }
-    if (adxt->f94 != 0) {
-        if (func_00335AA0(adxt->f94) == 3) {
-            adxt->f60 = -1;
-            adxt->f1 = 6;
+    if (adxt->rsv94 != 0) {
+        if (func_00335AA0(adxt->rsv94) == 3) {
+            adxt->ercode = -1;
+            adxt->stat = ADXT_STAT_ERROR;
         }
     }
 }

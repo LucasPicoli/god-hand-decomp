@@ -9,9 +9,7 @@ extern void LSC_Destroy(void *a0);
 extern void func_00335CE0(void);
 
 __attribute__((section(".text.ADXSJD_TermSupply")))
-void ADXSJD_TermSupply(void *obj) {
-    AdxSjd *sjd = obj;
-
+void ADXSJD_TermSupply(AdxSjd *sjd) {
     func_0033C4E8(sjd->adxb);
     func_0033C290(sjd->adxb);
 }
