@@ -90,9 +90,9 @@ static inline FxTrailColor colorScale(FxTrailColor c, float k)
 
 static inline int linkOn(cFxTrail *self)
 {
-    FxTrailLink *q = self->link;
+    cObjLink *q = self->link;
     if (q) {
-        if (q->owner->flags >= 0) {
+        if (q->owner->objFlags >= 0) {
             if (func_00307118(q) == 1)
                 return 1;
         } else {
@@ -713,7 +713,7 @@ __attribute__((section(".text.func_002EC398")))
 void func_002EC398(cFxTrail *self)
 {
     float fade;
-    FxTrailLink *q;
+    cObjLink *q;
 
     if (self->flags & FXTRAIL_HIDDEN)
         return;
