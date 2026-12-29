@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern void ADXSTM_StopNw(void *a0);
 extern void func_0033F590(void);
 extern void func_00335950(void);
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern int GetField0OrZero_346828(int a0);
 extern int MWSFSVM_Error(char *a0, int a1);
 extern void SFLIB_SetErr(int a0, unsigned int a1);

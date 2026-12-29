@@ -6,6 +6,7 @@
 #include "godhand/effectPos.h"
 #include "godhand/globals.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
@@ -16,8 +17,6 @@ extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void KillEffectWithFlag(void *a0, int a1, int a2, int a3);
 extern void func_001AAB10(void *a0);
 extern void SetField5B0Bit2ClearBit8_1B7908(int a0);
@@ -84,8 +83,8 @@ void func_001215C8(void *a0)
             s1->base.step = 0;
             s1->base.stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if (func_00123938(s1, 1)) {
@@ -210,8 +209,8 @@ void func_00114E28(void *a0)
             s1->base.step = 0;
             s1->base.stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if ((s1->base.seqFlags & 1) != 0 && s1->sub698 == 0) {

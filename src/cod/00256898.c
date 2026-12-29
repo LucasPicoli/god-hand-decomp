@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cObjBase.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void ReleaseField6ECByTag564_26B1E8(void *a0);
 
@@ -11,8 +12,6 @@ extern void ForwardAnimParamPairByIndex_27EA50(int a0, int a1);
 extern void func_002A8578(void *obj, int motA, int motB, int mode, float start, int sel, int keep);
 extern int cSnd_SeCall_2CBA48(void *a, int b, int c, void *d, int e, int f, int g, int h);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int SetEffectPos(int kind, int id, void *owner, const void *pos, float size, int handle);
 extern float Adjust_theta(float f12);
 extern unsigned char D_005FEE00[];
@@ -557,8 +556,8 @@ void cEm00_stepBlowDownLand(void *a0)
         }
         one = 1.0f;
         moveMotion(s2);
-        cObjBase_addNullSpeed_Rotation(s2, one);
-        cObjBase_addNullSpeed(s2, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s2, one);
+        cObjBase_addNullSpeed((cObjBase *)s2, one);
         if (*(unsigned char *)(s2 + 0x2F7) != 0) {
             if (one <= *(float *)(s2 + 0x5A8)) {
                 int k1 = 1, k4 = 4, k2 = 2;

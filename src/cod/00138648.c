@@ -9,9 +9,8 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0ApplyMatrix(cVec *out, float *mtx, cVec *in);
-extern void sceVu0CameraMatrix(float *out, cVec *p, cVec *zd, cVec *yd);
 extern void *Getplayer(void);
 extern void KillEffect(void *obj, int effNo, int mode);
 

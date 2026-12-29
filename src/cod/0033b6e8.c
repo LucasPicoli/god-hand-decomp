@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criCbTbl.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
+#include "godhand/newlibStdio.h"
 
 /* printf-style error report: format into the 0x80-byte message buffer, then hand it to the error callback if one is set. */
-extern void func_003A52F0(void *buf, int a1, int a2);
-extern void vsprintf(void *buf, void *s, void *args);
 
 __attribute__((section(".text.SVM_CallErr")))
 void SVM_CallErr(void *a0, ...) {

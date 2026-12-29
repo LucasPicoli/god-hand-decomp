@@ -2,12 +2,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* Phase machine on the step byte, 6 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, cSnd_SeCall_2CBA48, GetSeqSEBase, moveMotion, cObjBase_addNullSpeed_Rotation and 2
@@ -30,8 +29,8 @@ __attribute__((section(".text.func_0025A920"))) void func_0025A920(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 2: {
             int b = *(int *)(s1 + 0x304);
@@ -42,8 +41,8 @@ __attribute__((section(".text.func_0025A920"))) void func_0025A920(cEm00 *self)
         }
         case 3:
             moveMotion(s1);
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             *(float *)(s1 + 0x600) = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
             if (*(float *)(s1 + 0x600) <= 0.0f) {
                 *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
@@ -60,8 +59,8 @@ __attribute__((section(".text.func_0025A920"))) void func_0025A920(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
     }
     *(short *)(s1 + 0x3AC) = *(short *)(s1 + 0x3AC) | 0x400;

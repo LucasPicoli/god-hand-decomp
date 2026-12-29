@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/CriTrackSet.h"
+#include "godhand/criAix.h"
 #include "godhand/globals.h"
 
 extern void Obj33F8_Tramp_0033F130_FCB0(void *a0);
-extern void aixp_set_hardware_vol(void *a0, int a1, int a2);
 
 /* Needs c_flags_drop -f=-freorder-blocks (like 0032dd18.c / 0032b7.c):
    with the global flag the self == 0 block is moved to the end. */
@@ -19,5 +19,6 @@ void aixp_SetTrackVol(CriTrackSet *self, int trno, int level) {
         return;
     }
     self->trackLevel[trno] = level;
-    aixp_set_hardware_vol(self, trno, self->baseLevel + level);
+    /* the player, seen as its track levels */
+    aixp_set_hardware_vol((AixpHn *)self, trno, self->baseLevel + level);
 }

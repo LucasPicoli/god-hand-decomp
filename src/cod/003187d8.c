@@ -75,7 +75,7 @@ int objScroll_init(objScroll *self)
     D_007474A0.frame--;
     func_00319E00(self);
     if (self->set->u.flags & CMODEL_MESH_FAR)
-        func_0031D2F8((char *)self, 0); /* defined on char * */
+        func_0031D2F8((cModel *)self, 0);
     if (self->set->u.flags & 0x40000) {
         self->objFlags |= CMODEL_F_HIDDEN;
         /* (cModel *): COBJ_FIELDS starts with the cModel's fields. */

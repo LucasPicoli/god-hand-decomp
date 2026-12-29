@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSeData.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -12,13 +14,13 @@
 
 
 __attribute__((section(".text.cSeData_MakeFileName")))
-void cSeData_MakeFileName(int a0, int sel, int val, int arg) {
-    switch (sel) {
+void cSeData_MakeFileName(cSeData *d, int bankId, int owner, char *name) {
+    switch (bankId) {
     case 3:
-        func_003A6C58(arg, D_0044D010, D_003C310C, val & 0xFF);
+        func_003A6C58(name, D_0044D010, D_003C310C, owner & 0xFF);
         break;
     case 2:
-        func_003A6C58(arg, D_0044D018, D_003C3100[sel], val & 0xFFF);
+        func_003A6C58(name, D_0044D018, D_003C3100[bankId], owner & 0xFFF);
         break;
     case 1:
     case 7:
@@ -32,10 +34,10 @@ void cSeData_MakeFileName(int a0, int sel, int val, int arg) {
     case 17:
     case 18:
     case 19:
-        func_003A6C58(arg, D_0044D010, D_003C3104, val & 0xFF);
+        func_003A6C58(name, D_0044D010, D_003C3104, owner & 0xFF);
         break;
     case 6:
-        func_003A6C58(arg, D_0044D010, D_003C3118, val & 0xFF);
+        func_003A6C58(name, D_0044D010, D_003C3118, owner & 0xFF);
         break;
     default:
         break;

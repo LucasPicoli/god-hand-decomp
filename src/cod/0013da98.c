@@ -7,7 +7,6 @@
 #include "godhand/cCockGameOver.h"
 #include "godhand/cTaskWork.h"
 
-extern void Tramp_func_0030A2B0_001508D8(cVec *, float *, const cVec *);
 extern void func_001EC088(void *self);
 
 /* Build a Y-axis rotation matrix from the angle and hand it to the matrix trampoline. */

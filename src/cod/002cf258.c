@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
 #include "godhand/cDvd.h"
+#include "godhand/sndBank.h"
 #define CSND_ATTR(s)     (*(int *)((char *)(s) + 0x50))
 #define CSND_DEF_ATTR(s) (*(int *)((char *)(s) + 0x58))
 
@@ -51,10 +52,9 @@ void cSeData_SetFailed(cSeData *d) { if (d->state != CSEDATA_STATE_FREE) d->stat
 __attribute__((section(".text.cSeData_HasLoadBits")))
 int cSeData_HasLoadBits(cSeData *d, unsigned int mask) { return (~d->flags & mask) == 0; }
 
-/* Is the bank free in the sound driver? (short): retail loads bankId with lh for the driver
- * (0x2CF874) */
+/* Is the bank free in the sound driver? */
 __attribute__((section(".text.cSeData_IsBankIdle")))
-int cSeData_IsBankIdle(cSeData *d) { return func_00375128((short)d->bankId) == 0; }
+int cSeData_IsBankIdle(cSeData *d) { return func_00375128(d->bankId) == 0; }
 
 __attribute__((section(".text.cSeData_HeapAlloc")))
 int cSeData_HeapAlloc(cSeData *d) { return cSndMemHeap_Alloc((int)d->head); }
@@ -168,10 +168,9 @@ __attribute__((section(".text.cSeData_RegisterBank")))
 void cSeData_RegisterBank(cSeData *d)
 {
     cSeBuf *p = d->buf;                 /* 0x10 */
-    /* (short): lh at 0x2CFB74 and 0x2CFB8C */
-    func_00374B70((short)d->bankId, d->f14, d->sysMem, d->f1C, p->f18);
-    /* (short): as above */
-    SdeSsqHedOpen((short)d->bankId, d->f14, d->sysMem, d->f1C);
+    /* (struct SndBankExt *): f18 is an offset in the file, rebased by cSeData_CheckImage */
+    func_00374B70(d->bankId, d->f14, d->sysMem, d->f1C, (struct SndBankExt *)p->f18);
+    SdeSsqHedOpen(d->bankId, d->f14, d->sysMem, d->f1C);
     cSeData_AddLoadBits(d, 0x40);
 }
 
@@ -193,7 +192,7 @@ int cSeData_AllocSysMem(cSeData *d)
 __attribute__((section(".text.cSeData_LoadNumbered")))
 int cSeData_LoadNumbered(cSeData *d, int bankId, int owner)
 {
-    int buf[16];
+    char buf[64];
     int r;
     cSeData_MakeFileName(d, bankId, owner, buf);
     r = cSeData_LoadFile(d, bankId, buf);

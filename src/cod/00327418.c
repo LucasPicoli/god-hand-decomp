@@ -1,6 +1,7 @@
 /* cygnus-2.96: skip-and-copy step like adxsjd_discard_proc, with the pending count at 0xA0: copied chunks
  * are cleared before they go on lane 1. */
 #include "godhand/criSj.h"
+#include "godhand/newlibString.h"
 
 typedef struct AdxSjDec {
     char pad0[2];
@@ -9,8 +10,6 @@ typedef struct AdxSjDec {
     SjObj *sj[(0xA0 - 0xC) / 4];     /* 0x0C */
     int pending;                        /* 0xA0 */
 } AdxSjDec;
-
-extern void *func_003A52F0(void *dst, int c, int n);
 
 __attribute__((section(".text.adxsjd_insert_proc")))
 void adxsjd_insert_proc(AdxSjDec *dec)

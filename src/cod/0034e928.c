@@ -1,24 +1,13 @@
 /* cygnus-2.96 matched TU. */
 
-/* cygnus-2.96 matched TU. */
-
-typedef struct {
-    int f0;
-    int f4;
-    unsigned int f8;
-    unsigned int fC;
-    int f10;
-    int f14;
-} SjInf;
-
-extern SjInf *sfmps_GetSupSj(void *mps);   /* sfmps_GetSupSj */
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.sfmps_IsEndOfRingBuf")))
-int sfmps_IsEndOfRingBuf(void *mps, unsigned int p)
+int sfmps_IsEndOfRingBuf(SftimHn *hn, unsigned int p)
 {
-    SjInf *r = sfmps_GetSupSj(mps);
+    SupInfo *sup = &sfmps_GetSupSj(hn)->sup;
 
-    if (r->f0 == 0 && (r->f10 != 0 || r->f14 != 0))
+    if (sup->f0 == 0 && (sup->extra != 0 || sup->f14 != 0))
         return 0;
-    return p == r->f8 + r->fC;
+    return p == sup->buf + sup->size;
 }

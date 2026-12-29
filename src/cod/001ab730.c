@@ -6,9 +6,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/motion.h"
 #include "godhand/cOmOpenClose.h"
+#include "godhand/cObjBaseFn.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cDamageUnit_SetDamageCollFlashActiveById(char *unit, int id, int on, short time);
 
 __attribute__((section(".text.func_001AB730")))
@@ -44,13 +43,13 @@ void func_001AB730(cOmOpenClose *self)
             func_002A8578(self, mot, 0, 0xA, 0.0f, 0, 0);
             self->base.step = self->base.step + 1;
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     case 2:
         moveMotion(self);
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     case 3:
         if (moveMotion(self) != 0) {

@@ -1,6 +1,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -8,8 +9,6 @@
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0027DC50(void *a0, int a1);
 
 #include "godhand/vu0.h"
@@ -53,8 +52,8 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
                 VU0_VADD_XYZ_IP(p, 0, q);
             }
             moveMotion(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             self->step = *(unsigned char *)(s1 + 0x2F6);
             break;
         case 4:
@@ -88,8 +87,8 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
                     self->stepArg = 0;
                 }
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         case 6: {
             int p;
@@ -117,8 +116,8 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
             }
             if (moveMotion(self) != 0)
                 func_002705D8(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         default:
             break;

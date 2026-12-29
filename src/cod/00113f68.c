@@ -8,6 +8,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/cScenario.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -19,8 +20,6 @@ extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern char D_005864F0[];
 extern int irand(void);
 extern int cEmManage_SetEmAnger(void *a0, void *a1, float f12, float f13, float f14);
@@ -73,8 +72,8 @@ void func_00113F68(void *a0)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if ((s1->seqFlags & 1) != 0) {
@@ -122,8 +121,8 @@ void func_00114460(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 1) != 0 && s0->unk568 != 0) {
             s0->unk568 = 0;
             VU0_LQC2(4, *(char **)((char *)s0 + 0xF0), 0);

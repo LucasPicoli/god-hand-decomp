@@ -5,24 +5,15 @@
 #ifndef GODHAND_CRISTM_H
 #define GODHAND_CRISTM_H
 
-typedef struct StmObjVtbl {
-    void *unk00[3];
-    void (*destroy)(void *obj);                     /* 0x0C */
-    void *unk10[4];
-    void (*setBuf)(void *obj, int idx, void *desc); /* 0x20 */
-} StmObjVtbl;
-
-typedef struct StmObj {
-    StmObjVtbl *vt;
-} StmObj;
+#include "godhand/newlibString.h"
+#include "godhand/criSjIf.h"
 
 typedef struct StmEnt {
     char used;                  /* 0x00 */
     void *f4;                   /* 0x04 */
-    StmObj *obj;                /* 0x08 */
+    SjObj *obj;                 /* 0x08 the temporary joint */
     void *sjx;                  /* 0x0C */
-    char *buf;                  /* 0x10 */
-    int bufSize;                /* 0x14 */
+    SjChunk ck;                 /* 0x10 its buffer in IOP memory, given to obj */
 } StmEnt;
 
 /* One 0xF0-byte stream slot of the stream manager (set up by sfmpv_InitFrmObj). */
@@ -121,8 +112,6 @@ extern StmEnt D_003E0768[];
 
 /* printf-style logger. */
 extern void ADXPS2_PrintfErr(const char *fmt, ...);
-/* memset; callers depend on the void * return. */
-extern void *func_003A52F0(void *dst, int c, int n);
 /* memcpy. */
 extern void *func_003A5148(void *dst, const void *src, unsigned int n);
 

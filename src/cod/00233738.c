@@ -3,13 +3,12 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int t0, int t1);
 extern int irand(void);
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* sn-2.95.3-136 candidate TU. */
 
@@ -210,13 +209,13 @@ __attribute__((section(".text.func_00233738"))) void func_00233738(cEm00 *self)
                 cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(v0 + 0xF0), *(float *)(s1 + 0x5A8) * 0.19634955f);
             }
             if (moveMotion(s1) != 0) {
-                cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-                cObjBase_addNullSpeed(s1, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
                 func_002705D8(s1);
                 return;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
     }
     func_00260B30(self);

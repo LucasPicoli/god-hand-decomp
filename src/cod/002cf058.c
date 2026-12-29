@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 */
 #include "godhand/cSnd.h"
+#include "godhand/capVu0.h"
 #include "godhand/sceVu0.h"
 
-extern float capVu0Atan2(float y, float x);
-extern float capVu0LengthAB(void *a0, void *a1);
 
 /* Pan angle and distance of a sound at `pos` as the listener hears it. *pan
  * gets the angle in degrees (0..359); *dist the distance, made up to 2.04

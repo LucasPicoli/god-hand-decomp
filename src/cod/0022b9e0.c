@@ -2,6 +2,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -9,8 +10,6 @@
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 
 /* Phase machine on the step byte, 6 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, Getplayer, cGameObj_SetTgtTurn, moveMotion, cObjBase_addNullSpeed_Rotation and 3
@@ -45,8 +44,8 @@ __attribute__((section(".text.func_0022B9E0"))) void func_0022B9E0(cEm00 *self)
             if (moveMotion(p) != 0) {
                 *(unsigned char *)(p + 0x2F6) = *(unsigned char *)(p + 0x2F6) + 1;
             }
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             break;
         case 2: {
             int gb;
@@ -83,8 +82,8 @@ __attribute__((section(".text.func_0022B9E0"))) void func_0022B9E0(cEm00 *self)
                     *(unsigned char *)(p + 0x2F6) = *(unsigned char *)(p + 0x2F6) + 1;
                 }
             }
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             break;
         case 4: {
             int gb;
@@ -105,8 +104,8 @@ __attribute__((section(".text.func_0022B9E0"))) void func_0022B9E0(cEm00 *self)
                 *(char *)(p + 0x2F4) = 0;
                 *(char *)(p + 0x2F6) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(p, 1.0f);
-            cObjBase_addNullSpeed(p, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)p, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)p, 1.0f);
             break;
     }
     d = *(float *)(p + 0x600);

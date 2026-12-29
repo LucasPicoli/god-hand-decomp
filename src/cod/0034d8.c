@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "godhand/sfdSys.h"
 #include "godhand/SfdLibWork.h"
+#include "godhand/criCbTbl.h"
 /* Struct: CGObj34D8_t — vec3 at +0x24 (CopyVec3); reaches +0x1F44 — likely an accessor view into a large entity object. */
 
 /* ── Forward declarations for external called functions ──────────────────── */
@@ -10,8 +11,6 @@ extern void SJRBF_Finish(void);
 extern void SFPLY_Init(void);
 extern void SFHDS_Init(void);
 extern void func_0034D068(void);
-extern int Forward33B568_33B658(void);
-extern int Forward33B5C8_33B670(void);
 extern int  SFBUF_SetPrepFlg(char *a0, int a1, int a2);
 
 /* Internal forward decl (func_0034DD58 is defined later in this TU

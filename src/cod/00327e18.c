@@ -4,7 +4,7 @@
 extern void (*D_003D90D4)(int a0, int a1, int a2);
 extern int D_003D90D8;
 extern void Obj3290_Tramp_0033E6A8_9070(void);
-extern int Obj3290_Tramp_0033E6B0_9088(void);
+extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
 
@@ -16,24 +16,24 @@ void func_00332808(int a0, int a1) {
 }
 
 __attribute__((section(".text.ADXSTM_BindFileNw")))
-int ADXSTM_BindFileNw(int a0, int a1, int a2, int a3, int a4) {
+void ADXSTM_BindFileNw(ADXStm *stm, char *fname, void *dir, int ofst, int nsct) {
     Obj3290_Tramp_0033E6A8_9070();
-    adxstm_BindFileNw(a0, a1, a2, a3, a4);
-    return Obj3290_Tramp_0033E6B0_9088();
+    adxstm_BindFileNw(stm, fname, dir, ofst, nsct);
+    Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXSTM_ReleaseFileNw")))
-int ADXSTM_ReleaseFileNw(int a0) {
+void ADXSTM_ReleaseFileNw(ADXStm *stm) {
     Obj3290_Tramp_0033E6A8_9070();
-    adxstm_ReleaseFileNw(a0);
-    return Obj3290_Tramp_0033E6B0_9088();
+    adxstm_ReleaseFileNw(stm);
+    Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXSTM_StopNw")))
-int ADXSTM_StopNw(int a0) {
+void ADXSTM_StopNw(ADXStm *stm) {
     Obj3290_Tramp_0033E6A8_9070();
-    adxstm_StopNw(a0);
-    return Obj3290_Tramp_0033E6B0_9088();
+    adxstm_StopNw(stm);
+    Obj3290_Tramp_0033E6B0_9088();
 }
 
 __attribute__((section(".text.ADXSTM_EntryEosFunc")))

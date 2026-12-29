@@ -1,6 +1,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -8,8 +9,6 @@ extern int moveMotion(void *a0);
 extern void *Getplayer(void);
 extern void func_002A74E0(void *a0, int a1, int a2);
 
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int D_007476B0;
 
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
@@ -78,8 +77,8 @@ __attribute__((section(".text.func_00244CF8"))) void func_00244CF8(cEm00 *self)
                 func_002705D8(self);
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             break;
     }
 }

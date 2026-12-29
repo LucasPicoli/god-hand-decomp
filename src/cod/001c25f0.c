@@ -1,5 +1,6 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cSnd.h"
 #include "godhand/globals.h"
 
 extern int D_0042C4F8;
@@ -98,8 +99,8 @@ void *GetOrInit_460D68_2BAFA0(void) {
 }
 
 __attribute__((section(".text.cSnd_SeLoadNo")))
-int cSnd_SeLoadNo(int a0, int a1, int a2) {
-    return cSeData_LoadNumbered(cSnd_GetSeData(a0), a1, a2);
+int cSnd_SeLoadNo(cSnd *self, int slot, int no) {
+    return cSeData_LoadNumbered(cSnd_GetSeData(self, slot), slot, no);
 }
 
 __attribute__((section(".text.GetOrInit_460D78_2D5BB8")))

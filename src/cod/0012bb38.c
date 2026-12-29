@@ -6,6 +6,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/BlackJack.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
 extern void KillEffect(void *owner, int id, int arg);
@@ -20,7 +21,6 @@ extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 #include "godhand/objField.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
 
 /* Keep effect 4 running while the object is in mode 1, phase 6 (read as one 64-bit state word); kill it when it leaves that state. */
 #define FX_STATE_MASK    0xFFFF00000000L    /* mode (0x2F4) and phase (0x2F5) */

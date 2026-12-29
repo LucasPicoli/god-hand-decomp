@@ -17,7 +17,7 @@
  * the ring buffer and its size, the extra size, f14 = 0. */
 typedef struct SupInfo {
     int f0;                             /* 0x00 */
-    void *sj;                           /* 0x04 the SJ object */
+    SjObj *sj;                          /* 0x04 the SJ object */
     unsigned int buf;                   /* 0x08 address of the ring buffer (0x359564) */
     int size;                           /* 0x0C its bytes, without the extra ones (0x359558) */
     int extra;                          /* 0x10 */

@@ -6,11 +6,9 @@ extern float Adjust_theta(float f12);
 extern void *Getplayer(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 #include "godhand/cSnd.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
-extern void cSnd_DieDemoStart(void *a0);
 extern void func_00124EC0(void *a0);
 extern int D_00747A24;
 
@@ -56,8 +54,8 @@ void func_00103170(void *a0)
             s0->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }
@@ -97,8 +95,8 @@ void func_00122D18(void *a0)
             s1->step = s1->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     case 2:
         break;

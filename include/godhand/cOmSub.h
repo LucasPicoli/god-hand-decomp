@@ -62,6 +62,10 @@ typedef struct cOmSub {
  * (0x1C3FB0). For type 0, the one initMove1 sets, returns 1 while the move runs, and 0 on the step
  * that ends it and on every call after that (0x1C5F08, table entry 0x429DBC). */
 int cOmSub_move(cOmSub *self);
+/* Pick the direction the path is walked; reverse is COMSUB_REVERSED or 0. */
+void cOmSub_setReverse(cOmSub *self, int reverse);
+/* Start the move from the record as set up (assembly; the init functions call it). */
+void func_001C7310(cOmSub *self);
 /* Bind the record to child idx of obj, or to obj itself when idx is negative (0x1C68A4), and start
  * a move of frames frames by travel. easeIn and easeOut are the shares of the frames spent
  * speeding up and slowing down (0x1C40A0, 0x1C40B0). With obj 0, or no such child, the binding

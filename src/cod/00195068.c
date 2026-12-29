@@ -2,6 +2,7 @@
 
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cEmManage.h"
 #include "godhand/cSnd.h"
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
@@ -9,19 +10,13 @@ extern void func_00188798(void *a0);
 extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern void func_00195620(void *a0);
 extern void KillEffect(int a0, int a1, int a2);
-extern void cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
-extern void ForwardVec3At30_147C60(void *a0, float *a1);
 extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
-extern int GetField_54_173900(void *a0);
-extern float cEmManage_GetSpeedRate(void *a0);
-extern void MtxMulScaleVec(void *a0, void *a1, void *a2);
-extern int MtxCopy();
+
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBreakable.h"
 #include "godhand/angle.h"
-extern char D_005864F0[];
 
 struct VtEnt { short delta; short index; void *pfn; };
 
@@ -66,7 +61,7 @@ void cOmBreakable_stepBreak(void *a0)
         }
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, (cParts *)tt, 0, 0);
         KillEffect((int)s1, 1, 2);
-        cEmManage_CreateItem(D_005864F0, (int)buf, 0xFFFF, 0);
+        cEmManage_CreateItem(&D_005864F0, (cVec *)buf, 0xFFFF, 0);
         func_00195620(s1);
         SetField5B0Bit2ClearBit8_1B7908(s1);
         *(short *)((char *)s1 + 0xAF0) = 0x96;
@@ -117,7 +112,7 @@ void cOmBreakable_stepBreak(void *a0)
         one1 = 1;
         lim = -1000.0f;
         if (GetField_54_173900(e) == one1) {
-            rate = cEmManage_GetSpeedRate(D_005864F0);
+            rate = cEmManage_GetSpeedRate(&D_005864F0);
             VU0_LQC2(4, e20, 0);
             VU0_SQC2(4, buf, 0x30);
             VU0_LQC2(4, buf, 0x30);
@@ -150,7 +145,7 @@ void cOmBreakable_stepBreak(void *a0)
             MtxMulScaleVec(m3, m3, e40);
             m3 = 0;
             m4 = buf + 0x40;
-            MtxCopy(*(int *)(e10 + 0x40), m4);
+            MtxCopy(*(void **)(e10 + 0x40), m4);
             m4 = 0;
             *(float *)(e10 + 0x14) = *(float *)(e10 + 0x14) + *(float *)(e10 + 0x48) * rate;
             if (*(float *)(e10 + 0x14) < lim) {

@@ -1,20 +1,17 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/cEm00Fn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned char D_005864F0[];
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
                    int a7, int a8, int a9, int a10, int a11, int a12);
-extern void func_0026E7A8(void *a0, int a1);
-extern int cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 extern void SetField_2F6_1C2308(void *a0);
 
@@ -30,7 +27,7 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
 {
     float va[4], vb[4], vc[4];
     char *s3 = (char *)self;
-    char *mgr = (char *)D_005864F0;
+    char *mgr = (char *)&D_005864F0;
     char *self = *(char **)(mgr + 0x588);
     char *cur = *(char **)(s3 + 0x70C);
     int gb;
@@ -64,8 +61,8 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             if (moveMotion(s3) != 0) {
                 *(char *)(s3 + 0x2F6) = 2;
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             if (*(unsigned short *)(s3 + 0x3AC) & 0x10) {
                 float *dv = va;
                 float *d;
@@ -103,7 +100,7 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             p = *(char **)(s3 + 0x304);
             a1v = *(int *)(p + 0xD68) + (int)p;
             a2v = *(int *)(p + 0xD6C) + (int)p;
-            func_0026E7A8(s3, *(int *)(s3 + 0xF0));
+            func_0026E7A8((cEm00 *)s3, *(cVec **)(s3 + 0xF0));
             func_002A8578(s3, a1v, a2v, 3, 0.0f, gb, 0);
             *(unsigned char *)(s3 + 0x2F6) += 1;
         }
@@ -112,8 +109,8 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             if (moveMotion(s3) != 0) {
                 *(unsigned char *)(s3 + 0x2F6) += 1;
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             break;
         case 4:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s3) & 0xFFFF;
@@ -126,13 +123,13 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             if (moveMotion(s3) != 0) {
                 *(unsigned char *)(s3 + 0x2F6) += 1;
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             if (*(unsigned short *)(s3 + 0x3AC) & 1) {
                 if (*(int *)(s3 + 0x70C) == 0) {
-                    int it =
-                        cEmManage_CreateItem((void *)D_005864F0, *(int *)(s3 + 0xF0), 0x3D1, 0);
-                    *(int *)(s3 + 0x70C) = it;
+                    cGameObj *it =
+                        cEmManage_CreateItem(&D_005864F0, ((cEm00 *)s3)->pos, 0x3D1, 0);
+                    *(cGameObj **)(s3 + 0x70C) = it;
                     if (it != 0) {
                         float *ap = va;
                         VU0_SQC2_VF0(FRAME, 0x30);
@@ -143,7 +140,7 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
                         vb[0] = 0.0f;
                         vb[1] = 0.0f;
                         vb[2] = 0.0f;
-                        cObj_setupAimStep2((void *)it, s3, 0xA, ap, vb);
+                        cObj_setupAimStep2(it, s3, 0xA, ap, vb);
                         SetField_2F6_1C2308(*(void **)(s3 + 0x70C));
                     }
                 }
@@ -169,8 +166,8 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
                 *(unsigned char *)(s3 + 0x2F6) = 8;
             }
             moveMotion(s3);
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             break;
         case 8:
             gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s3) & 0xFFFF;
@@ -181,8 +178,8 @@ __attribute__((section(".text.func_00241EB0"))) void func_00241EB0(cEm00 *self)
             /* fallthrough */
         case 9:
             moveMotion(s3);
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             break;
     }
 }

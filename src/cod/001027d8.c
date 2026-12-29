@@ -10,14 +10,13 @@
 #include "godhand/cObj.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
 float step, float start, int flags);
 
 extern unsigned int fptoui(float f);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern char *func_002DDAB0(void *a0, int a1, float f);
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);

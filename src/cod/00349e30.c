@@ -3,6 +3,7 @@
 
 #include "godhand/CriServer.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 
 extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
@@ -21,8 +22,6 @@ extern void func_00368E80(void);
 extern void func_0036CCF0(void);
 extern int func_0036CD18(int);
 extern void sfxalp_InitLibWork(void);
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
 extern int func_0034C2D0(void *a0, int a1, void *a2, int a3);
 extern void func_0036CD48(void *a0);
 extern void SFD_SetOutVol(int a0, int a1);

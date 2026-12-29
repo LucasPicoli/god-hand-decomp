@@ -4,6 +4,7 @@
 #include "godhand/PanelObj.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern void CustomIDWork_Initialize(void *p, void *w);
 extern void CustomIDWork_SetDisp(void *p, int f);
@@ -14,7 +15,6 @@ extern int cScrArray_SearchScroll(void *p, long v);
 extern void HideModelMgr_ClearHiddenModelList(void *p);
 extern char D_005CAE50[];
 extern char D_00754C38[];
-extern void func_003A52F0(void *d, int c, int n);
 extern void func_001FC810(void *n, void *buf, int cnt);
 
 /* The two heaps a buffer may come from, tried in order (rodata D_0044B288 and D_0044B28C). */

@@ -3,8 +3,6 @@
 #include "godhand/sftim.h"
 
 extern int ReturnK_Neg1_369FB0(void);
-extern int sceMpegGetPicture(void *m, unsigned int addr, int mode);
-extern int sceMpegGetPictureRAW8(void *m, unsigned int addr, int mode);
 
 /* CRI Sofdec: header-chunk scan loop. */
 #define SFHDR_F_HAS_INFO 0x20000   /* a chunk carried the 32 B info block */

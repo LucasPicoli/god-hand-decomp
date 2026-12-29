@@ -46,7 +46,6 @@ typedef struct SfAdxtHn {
 extern void *sfadxt_CreateEx(SfAdxtCfg *cfg);
 extern int func_003395A0(int a, int b, int c);
 extern int sfadxt_InitInf(SfAdxtHn *hn, SfAdxtPair *pair);
-extern int SFLIB_SetErr(void *hn, int code);
 extern void sfadxt_WaitStart(SfAdxtHn *hn, int mode);
 extern void sfadxt_SetTimeFn(SfAdxtHn *hn);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);

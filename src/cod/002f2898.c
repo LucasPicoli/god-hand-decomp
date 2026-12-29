@@ -3,6 +3,7 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
+#include "godhand/espSys.h"
 typedef struct {
     char pad0[0x13C];
     float range;          /* 0x13C */
@@ -37,7 +38,6 @@ typedef struct {
     cVec ofs;        /* 0x2E0 */
 } EmAct;
 
-extern void func_002D9F68(EmAct *a, char *msg, int v);
 extern void *StoreVecFromFieldB0_2B6160(cVec *out, EmAct *a);
 extern int func_0031D098(void *work);
 

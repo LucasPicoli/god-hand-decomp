@@ -6,6 +6,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
@@ -17,8 +18,6 @@ extern void func_00126770(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void FreeFieldObject_1267F8(void *a0);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 __attribute__((section(".text.func_00114608")))
 void func_00114608(void *a0)
@@ -138,8 +137,8 @@ void func_00114608(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if (s1->seqFlags & 0x100) {
             *(short *)((char *)s1 + 0x3AC) = s1->seqFlags | 0x800;
             *(float *)((char *)s1 + 0x674) = 0.05f;
@@ -162,8 +161,8 @@ void func_00114608(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     default:
         break;

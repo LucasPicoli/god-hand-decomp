@@ -1,7 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_003A52F0(void *, int, int);
+#include "godhand/newlibString.h"
 
 /* ee-2.9-991111 */
 

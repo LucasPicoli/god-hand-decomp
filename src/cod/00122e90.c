@@ -1,16 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_0012C348(void *a0, int a1);
-extern void cSnd_DieDemoStart(void *a0);
 extern unsigned int irand(void);
 extern float capVu0Atan2(float y, float x);
 extern float Adjust_theta(float f12);
 #include "godhand/cSnd.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int D_00747A24;
 
 /* sn-2.95.3-136 */
@@ -164,8 +162,8 @@ void func_00122E90(void *a0)
             s1->step = s1->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
 }

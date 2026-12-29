@@ -2,6 +2,8 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
+#include "godhand/newlibString.h"
+#include "godhand/criFs.h"
 
 /* cygnus-2.96 matched TU. */
 
@@ -13,7 +15,6 @@ extern int adxf_ReadNw(int a0, int a1, int a2);
 extern int Forward33E6B0_324898(void);
 extern void ADXSTM_Stop(void);
 extern void ADXSTM_ReleaseFile(char *a0);
-extern void func_003A52F0(char *a0, int a1, int a2);
 extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern int Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void);
@@ -22,7 +23,6 @@ extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void SRD_SetHistory(int a0);
 extern void dvCiStopTr(void);
-extern void Forward3A52F0_332BE0(void *a0);
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
 extern float func_0032AE50(void *a0);

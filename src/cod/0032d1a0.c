@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/newlibString.h"
 
 extern void ADXT_Init(void);
 extern void AIXSJD_Init(void);
-extern void func_003A52F0(void *dst, int val, int len);
 extern void func_0032D170(void);
 extern void func_0032D198(void);
 extern char D_003D1488[];
@@ -22,7 +22,7 @@ void AIXP_Init(void)
         ADXT_Init();
         AIXSJD_Init();
         func_003A52F0(D_003D1488, 0, 0x9E0);
-        func_0033BA10(2, 0, (void *)func_0032D170, 0, D_00452980);
+        func_0033BA10(2, 0, func_0032D170, 0, D_00452980);
         D_003D1478 = func_0033B810(5, (void *)func_0032D198, 0, D_00452990);
     }
     D_003D1474 = D_003D1474 + 1;

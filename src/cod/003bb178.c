@@ -6,7 +6,6 @@
 #include "godhand/stlAlloc.h"
 
 extern void __assert(const char *, int, const char *);
-extern void func_003A51F4(char *, const char *, size_t);      /* memmove */
 
 __attribute__((section(".text.func_003BB178")))
 StdString *func_003BB178(StdString *self, unsigned int pos, unsigned int n1, const char *s,

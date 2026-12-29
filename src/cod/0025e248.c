@@ -3,14 +3,13 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/sceVu0.h"
 extern void func_00281560(int a0, int a1);
 extern void func_00283438(int a0, int a1);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern float fRand1_1(void);
 extern float fRand0_1(void);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
@@ -81,8 +80,8 @@ void func_0025E248(void *a0)
     case 3:
     phase1:
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         s0->step = s1->step;
         break;
     case 4: {
@@ -101,8 +100,8 @@ void func_0025E248(void *a0)
     case 5:
         if (moveMotion(s0))
             func_002705D8(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     default:
         break;

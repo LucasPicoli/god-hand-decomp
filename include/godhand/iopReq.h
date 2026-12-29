@@ -72,6 +72,9 @@ int SRD_SceOpen(char *path, int mode);
 int SRD_SceClose(int fd);
 long func_00331DB8(int fd, long pos, int whence);
 
+/* Asks the server to cancel the request. */
+void SRD_Break(IopReq *srd);
+
 /* Gives the sector-read object back. */
 void SRD_Destroy(IopReq *srd);
 

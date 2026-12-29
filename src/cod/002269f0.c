@@ -8,9 +8,8 @@
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 #include "godhand/player.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern int irand(void);
 
 /* An attack: step 0 picks the attack motion and its phase for the enemy type

@@ -1,12 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
+#include "godhand/espSpawn.h"
 
-extern char D_0071B940[];
+extern espEmitter D_0071B940[];
 extern unsigned int D_00741960[];
 
 __attribute__((section(".text.func_003005D8")))
-void func_003005D8(char *p) {
-    unsigned int i = (unsigned int)(p - D_0071B940) / 0x260;
+void func_003005D8(espEmitter *h) {
+    /* char *: retail divides the byte offset unsigned; h - D_0071B940 would divide it signed */
+    unsigned int i = (unsigned int)((char *)h - (char *)D_0071B940) / sizeof(espEmitter);
     D_00741960[i >> 5] |= 0x80000000U >> (i & 0x1F);
 }
 

@@ -4,8 +4,7 @@
 
 #include "godhand/objField.h"
 #include "godhand/cCollisionSolid.h"
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
-extern float Tramp_001F7DF8_00101E28(void *v);
+#include "godhand/sceVu0.h"
 
 /* Build two capsules from two matrices and test them against each other.
  * Capsule 0 runs from mtx's origin along its local y axis for len0, with both

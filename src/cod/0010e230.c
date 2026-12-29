@@ -4,6 +4,7 @@
 #include "godhand/pl00.h"
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 /* L1 w34 parked: 216/225 EXACT, insn delta -1, needs --assembler sn (ps2eeas supplies the mtc1 nop
  * at .L0010E2EC). Residue: flag copy daddu $a0,$v0 (R allocated $v0 here), beqzl for beqz at
@@ -14,8 +15,6 @@
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_0010A438(void *a0);
 
 
@@ -132,8 +131,8 @@ void func_0010E230(void *a0)
         acc = *(float *)((char *)s1 + 0x1588);
         s1->nullSpeed.z = s1->nullSpeed.z + acc;
         *(float *)((char *)s1 + 0x1588) = acc * 0.9f;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     default:

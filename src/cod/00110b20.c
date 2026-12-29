@@ -7,13 +7,12 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/vecInline.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int GetField_68C_1D0C10(char *a0);
 extern void Obj0000_Set_Field_68C_Zero_1D0C18(int *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
 /* The player's take-weapon step. Every frame it sets bit 0x100000 of
  * unk15F4. Step 0 picks the take motion that fits the partner in sub698 (a

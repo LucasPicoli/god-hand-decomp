@@ -49,6 +49,11 @@ typedef struct CriFileStat {
     char unk08[0x30 - 0x08];
 } CriFileStat;
 
+/* Clear a file handle of the disc (0x48 bytes), the host (0x30) and the memory (0x38) device. */
+extern void Forward3A52F0_332BE0(void *hn);
+extern void Forward3A52F0_334500(void *hn);
+extern void Forward3A52F0_336588(void *hn);
+
 /* 1 if one of name's first 16 characters is ':' (0x334CB8), else 0. */
 extern int htci_is_inc_colon(const char *name);
 /* 1 if fname starts with "host", else 0. */

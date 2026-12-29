@@ -1,13 +1,12 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_002DB770(void);
 extern void func_00129718(void *a0, void *a1, int a2);
 extern char D_007474A0[];
@@ -91,8 +90,8 @@ __attribute__((section(".text.func_00236190"))) void func_00236190(cEm00 *self)
                 func_002705D8(s1);
                 return;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             if ((*(unsigned short *)(s1 + 0x3AC) & 0x10) != 0) {
                 if (*(short *)(s1 + 0x568) <= 0) {
                     *(char *)(s1 + 0x2F4) = 1;

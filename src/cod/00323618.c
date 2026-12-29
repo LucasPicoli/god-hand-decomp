@@ -2,6 +2,7 @@
 #include "godhand/lsc.h"
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criCbTbl.h"
 
 extern int NoOp_33E6A8();
 extern int adxt_GetOutPan();
@@ -159,9 +160,7 @@ int func_0033A5D0(SjUni *sj, int id) {
     return r;
 }
 
-int Forward33B658_3403C8();
 void *pl2enc_Create();
-int Forward33B670_3403E0();
 
 __attribute__((section(".text.func_00340538")))
 void *func_00340538(int buf, int size) {

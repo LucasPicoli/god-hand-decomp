@@ -4,13 +4,11 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void *Getplayer(void);
-extern void cSnd_DieDemoStart(void *a0);
 extern void func_0012C348(void *a0, int a1);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern unsigned int D_00747A24;
 
 __attribute__((section(".text.func_00103370")))
@@ -47,8 +45,8 @@ void func_00103370(void *a0)
             s2->step = s2->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s2, one);
-        cObjBase_addNullSpeed(s2, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s2, one);
+        cObjBase_addNullSpeed((cObjBase *)s2, one);
         break;
     case 2:
         break;

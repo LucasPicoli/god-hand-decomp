@@ -20,16 +20,16 @@ unsigned int func_00271EB0(cEm00 *self);
 /* Start effect 0xB at the point func_00271518 gives for the object. */
 void func_002717D0(void *self);
 /* func_0024F638 rolls unk17C3 when this is nonzero. */
-int func_002740D8(char *self);
+int func_002740D8(cEm00 *self);
 /* Set a phase-5 state on obj by mode. */
 void func_0027DB20(cGameObj *obj, unsigned int mode);
-void func_00271298(char *self);
+void func_00271298(cEm00 *self);
 /* Create an object of kind at self's position; 0 for a kind it doesn't make or on failure. */
-char *func_0026AA30(char *self, int kind);
+char *func_0026AA30(cEm00 *self, int kind);
 /* Hand obj, of kind id, to self (assembly). */
 void func_0026B240(cEm00 *self, void *obj, int id, int arg);
-/* Copy pos into the vector at self + 0x1660. */
-void func_0026E7A8(char *self, float *pos);
+/* Set keepPos to pos. */
+void func_0026E7A8(cEm00 *self, const cVec *pos);
 
 /* Set the enemy's timing values for the game level; a1 goes to unk16DC (0026ee40.c). */
 void func_0026EE40(cEm00 *self, int a1, int a2);

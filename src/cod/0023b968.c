@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -15,8 +16,6 @@ extern void SetBytes2F4Mode1_283188(int a0, int a1);
 extern void Obj1D00_SetState_7_2(int a0);
 extern void Obj1D00_SetState_7_4(int a0);
 extern void Obj1D00_SetState_7_8(int a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_002744E0(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -635,8 +634,8 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
             if (moveMotion(s3) != 0) {
                 func_002705D8(s3);
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
         } break;
         case 2: {
             int nb;
@@ -677,8 +676,8 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
                 if (moveMotion(s3) != 0) {
                     *(unsigned char *)(s3 + 0x2F6) += 1;
                 }
-                cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-                cObjBase_addNullSpeed(s3, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             }
             break;
         case 6: {
@@ -700,16 +699,16 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
 
             cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.09817477f);
             if (moveMotion(s3) != 0) {
-                cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-                cObjBase_addNullSpeed(s3, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
                 func_002705D8(s3);
                 if (*(int *)(s3 + 0x708) != 0) {
                     Obj1D00_ClearState_7(*(cOmBase **)(s3 + 0x708));
                 }
                 return;
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
         } break;
         default:
             break;

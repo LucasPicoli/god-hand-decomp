@@ -122,12 +122,10 @@ void func_00217560(cEm00 *self)
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         if ((self->seqFlags & 3) && self->unk1864 == 0) {
             self->unk1864 = 1;
-            /* (char *): func_0026AA30 takes the object as char *. */
-            p = func_0026AA30((char *)self, 0x365);
+            p = func_0026AA30(self, 0x365);
             if (p != 0)
                 func_0026B240(self, p, 0x365, 10);
-            /* (char *) as above */
-            p = func_0026AA30((char *)self, 0x365);
+            p = func_0026AA30(self, 0x365);
             if (p != 0)
                 func_0026B240(self, p, 0x365, 0x10);
         }

@@ -1,13 +1,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void *Getplayer(void);
 extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
@@ -70,8 +69,8 @@ __attribute__((section(".text.func_0025FA18"))) void func_0025FA18(cEm00 *self)
             one = 1.0f;
             *(unsigned short *)(s1 + 0x434) = *(unsigned short *)(s1 + 0x434) | 8;
             moveMotion(s1);
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             if (*(short *)(s1 + 0x568) != 0) {
                 *(unsigned short *)(s1 + 0x568) = *(unsigned short *)(s1 + 0x568) - 1;
             } else {
@@ -114,8 +113,8 @@ __attribute__((section(".text.func_0025FA18"))) void func_0025FA18(cEm00 *self)
             cPartsCamera_SetParts(parts, s1, a2v, a3v);
             *(unsigned short *)(s1 + 0x434) = *(unsigned short *)(s1 + 0x434) | 8;
             moveMotion(s1);
-            cObjBase_addNullSpeed_Rotation(s1, one);
-            cObjBase_addNullSpeed(s1, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+            cObjBase_addNullSpeed((cObjBase *)s1, one);
             if (*(short *)(s1 + 0x568) != 0) {
                 *(unsigned short *)(s1 + 0x568) = *(unsigned short *)(s1 + 0x568) - 1;
             } else {

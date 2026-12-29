@@ -1,6 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cPlBase__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
@@ -9,8 +10,6 @@ extern char D_007854C8[];
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObj.h"
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 __attribute__((section(".text.GetOrInitSubSingleton_103880")))
 void *GetOrInitSubSingleton_103880(void) {
@@ -77,8 +76,8 @@ void UpdateAttackMovePhase_102FE8(cObj *a0) {
             a0->step = 0;
             a0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(a0, 1.0f);
-        cObjBase_addNullSpeed(a0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)a0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)a0, 1.0f);
         break;
     }
 }

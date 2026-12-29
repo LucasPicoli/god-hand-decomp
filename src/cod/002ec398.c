@@ -35,6 +35,7 @@
 #include "godhand/gsPacket.h"
 #include "godhand/cFxTrail.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 #ifdef NON_MATCHING
 #define PK64(p, off)  (*(long *)((char *)(p) + (off)))
@@ -56,7 +57,6 @@ extern int func_00307118(void *p);
 extern void func_003002B0(cFxTrail *self, void *pk);
 extern int func_00151398(void *mgr, int arg, int lod);
 extern long func_00151368(void *mgr, int id);
-extern void MtxCopy(void *dst, void *src);
 extern float Tramp_001F7DF8_00101E28(void *v);
 extern void sceVu0FTOI4Vector(void *v0, void *v1);
 extern void func_002D5080(void *tex, int *w, int *h);

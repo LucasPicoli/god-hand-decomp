@@ -4,6 +4,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/motion.h"
 #include "godhand/cOmOpenClose.h"
+#include "godhand/cObjBaseFn.h"
 
 typedef struct cOmAttackLevels {
     int v[6];
@@ -15,8 +16,6 @@ extern cOmAttackLevels D_00427CA8;
 struct ChanceObj;
 
 extern void cDamageUnit_SetDamageCollFlashActiveById(char *unit, int id, int on, short time);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern int Level_rollChance(int unused, int level);
 extern int cOmBase_rollChance(struct ChanceObj *self, int level);
 extern int func_001AE700(void *a0);

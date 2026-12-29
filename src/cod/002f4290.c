@@ -24,14 +24,12 @@ int func_002F4290(FxModelNode *self)
 
     if (func_00306C78(D_00741DC8.res, self->modelNo, &script, &tex) == 0
         || (self->model = CreateObj(EFFOBJ_MODEL_KIND, EFFOBJ_MODEL_ID)) == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044F110);
+        func_002D9F68(self, D_0044F110);
         return 0;
     }
     /* (cModel *): model is a cGameObj, which starts with cModel's fields */
     if (cModel_setupModel((cModel *)self->model, script, tex, 0, 0) == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044F130);
+        func_002D9F68(self, D_0044F130);
         /* (cObj *): the object's cObj base */
         ReleaseObj((cObj *)self->model);
         return 0;

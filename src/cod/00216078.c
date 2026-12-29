@@ -3,13 +3,12 @@
 /* cEm00_moveFallSlide: enemy phase machine (steps 0 to 7: fall, land, get-up turn, slide). Raw
  * offsets into the enemy record; typed rewrite pending. */
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int irand(void);
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void func_002A8578(void *a0, int a1, int a2, int a3, float f, int a5, int a6);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_002705D8(void *a0);
 extern void *Getplayer(void);
 extern void cGameObj_SetTgtTurn(void *a0, int a1, float a2);
@@ -57,8 +56,8 @@ void cEm00_moveFallSlide(void *a0)
             *(unsigned char *)(s1 + 0x2F6) = *(unsigned char *)(s1 + 0x2F6) + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     case 2:
         z = 0.0f;
@@ -107,8 +106,8 @@ void cEm00_moveFallSlide(void *a0)
                             *(float *)(s1 + 0x5A8) * 0.19634955f);
         *(unsigned short *)(s1 + 0x434) |= 8;
         moveMotion(s1);
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     case 4:
         {
@@ -122,8 +121,8 @@ void cEm00_moveFallSlide(void *a0)
             func_002705D8(s1);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     case 6:
         {
@@ -181,8 +180,8 @@ void cEm00_moveFallSlide(void *a0)
         cGameObj_SetTgtTurn(s1, (int)(s1 + 0x16A0), *(float *)(s1 + 0x5A8) * 0.19634955f);
         *(unsigned short *)(s1 + 0x434) |= 8;
         moveMotion(s1);
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     if (*(unsigned short *)(s1 + 0x3AC) & 1) {

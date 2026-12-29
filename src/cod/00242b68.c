@@ -2,6 +2,7 @@
 
 /* sn-2.95.3-136, fp_hazard_rules mtc1,fdiv. */
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern char D_00462FC0[];
 extern char D_00585040[];
@@ -15,8 +16,6 @@ extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern void *Getplayer(void);
 extern void cGameObj_SetTgtTurn(void *a0, int a1, float f12);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
 extern unsigned int irand(void);
 extern float Tramp_001F7DF8_00101E28(void *a0);
 extern int cSnd_SeCall_2CBA48(void *a0, int a1, int a2, void *a3, int t0, int t1, int t2, int t3);
@@ -77,8 +76,8 @@ void cEm00_stepPickAction(void *arg0)
         cGameObj_SetTgtTurn(s1, *(int *)(v0 + 0xF0),
                                          *(float *)(s1 + 0x5A8) * 0.09817477f);
         moveMotion(s1);
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         f0 = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
         *(float *)(s1 + 0x600) = f0;
         if (f0 <= 0.0f) {

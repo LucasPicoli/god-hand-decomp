@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftim.h"
+#include "godhand/criCbTbl.h"
 
 extern int *GetD003EC7E0_3452B0(int a0);
 extern int GetD003EE078_3463F8(void);
 extern void (*D_003EE07C)(int, int);
-extern void func_0033BA10(int a0, int a1, int a2, int a3, int a4);
 extern int D_00760D84;
 extern int WaitSema(int sema);
 extern int SignalSema(int sema);
@@ -44,9 +44,9 @@ void MWSFD_ExecSetSprCbFn(int a0) {
 
 
 __attribute__((section(".text.MWSFSVM_EntryIdVfunc")))
-void MWSFSVM_EntryIdVfunc(int a0, int a1, int a2, int a3) {
-    func_0033BA10(2, a0, a1, a2, a3);
-    D_00760D84 = a0;
+void MWSFSVM_EntryIdVfunc(int no, void *func, void *obj, void *name) {
+    func_0033BA10(2, no, func, obj, name);
+    D_00760D84 = no;
 }
 
 /* MATCH via cygnus-2.96. */

@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern int Obj33F8_Tramp_0033F130_FCB0(void *a0);
 extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern int Obj33F8_Tramp_0033B670_FC88(void);
 extern void func_00338A48(void *a0, void *a1);
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern int D_00455920, D_00455950;
 extern void func_00339458(void *a0, void *a1);
 extern int D_00455A80, D_00455AB0;

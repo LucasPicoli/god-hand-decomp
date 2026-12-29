@@ -61,12 +61,9 @@ ng:
     return 1;
 }
 
-/* The object and part classes are not typed yet; +0xF0 holds their matrix. */
-#define OBJ_MTX_OFFSET 0xF0
-
 /* Binds a free voice to an object or part, places it at that object's position, then starts it. */
 __attribute__((section(".text.cSndSeVoice_Bind")))
-int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, char *obj, char *part, int a5, int a6)
+int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, cObj *obj, cParts *part, int flags, int delay)
 {
     if (cSndSeVoice_IsActive(v) == 1)
         return 0;
@@ -81,23 +78,23 @@ int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, char *obj, char *pa
     } else {
         v->kind = 2;
         if (part == 0)
-            sceVu0CopyVector(v->pos, *(void **)(obj + OBJ_MTX_OFFSET));
+            sceVu0CopyVector(v->pos, obj->pos);
         else
-            sceVu0CopyVector(v->pos, *(void **)(part + OBJ_MTX_OFFSET));
+            sceVu0CopyVector(v->pos, part->pos);
         v->pos[1] += 1.3f;
     }
-    return cSndSeVoice_Setup(v, key0, key1, a5, a6);
+    return cSndSeVoice_Setup(v, key0, key1, flags, delay);
 }
 
-/* Binds a free voice to a fixed matrix (0 = the global origin), places it there, then starts it. */
+/* Binds a free voice to a fixed position (0 = the global origin), places it there, then starts it. */
 __attribute__((section(".text.cSndSeVoice_BindMtx")))
-int cSndSeVoice_BindMtx(cSndSeVoice *v, short key0, short key1, int mtx, int a5, int a6)
+int cSndSeVoice_BindMtx(cSndSeVoice *v, short key0, short key1, float *pos, int flags, int delay)
 {
     if (cSndSeVoice_IsActive(v) == 1)
         return 0;
     v->obj = 0;
     v->part = 0;
-    if (mtx == 0) {
+    if (pos == 0) {
         v->kind = 0;
         v->scale = 1.0f;
         v->pos[0] = 0;
@@ -105,8 +102,8 @@ int cSndSeVoice_BindMtx(cSndSeVoice *v, short key0, short key1, int mtx, int a5,
         v->pos[2] = 0;
     } else {
         v->kind = 2;
-        sceVu0CopyVector(v->pos, (void *)mtx);
+        sceVu0CopyVector(v->pos, pos);
         v->pos[1] += 1.3f;
     }
-    return cSndSeVoice_Setup(v, key0, key1, a5, a6);
+    return cSndSeVoice_Setup(v, key0, key1, flags, delay);
 }

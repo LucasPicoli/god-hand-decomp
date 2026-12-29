@@ -112,7 +112,7 @@ typedef struct AixpHn {
     int loopEnd;                        /* 0x1C8 */
     char unk1CC[0x1D0 - 0x1CC];
     char *fname;                        /* 0x1D0 */
-    int dir;                            /* 0x1D4 */
+    void *dir;                          /* 0x1D4 as ADXStm.dir */
     int fileOfst;                       /* 0x1D8 first sector of the range */
     int fileNsct;                       /* 0x1DC its size in sectors */
     unsigned int unk1E0;                /* 0x1E0 */
@@ -136,6 +136,8 @@ extern void aixp_set_track_lnk_sw(AixpHn *hn, int sw);
 extern int aixp_is_track_playing(AixpHn *hn);
 extern int aixp_is_track_playend(AixpHn *hn);
 extern int AIXP_GetByteRate(AixpHn *hn);
+/* Volume of track trno's handle. */
+extern void aixp_set_hardware_vol(AixpHn *hn, int trno, int vol);
 /* Demultiplexer calls; each reads or writes one field of an AixDmx. */
 extern int func_0032F468(void *dmx);        /* stat */
 extern int func_0032F4C8(void *dmx);        /* the byte at 0xAC */

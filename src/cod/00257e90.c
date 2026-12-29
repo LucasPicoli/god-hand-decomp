@@ -2,11 +2,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern int func_0026F1D8(void *a0);
 
 /* Enemy wait step: steps 0 and 1 play the wait motion (two variants by move flag 0x200) for a random 5 or 30..119
@@ -42,8 +41,8 @@ void func_00257E90(cEm00 *self)
         } else {
             self->step = 2;
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     case 2:
         motion = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
@@ -65,8 +64,8 @@ void func_00257E90(cEm00 *self)
                 func_002705D8(self);
             }
         }
-        cObjBase_addNullSpeed_Rotation(self, 1.0f);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     }
 }

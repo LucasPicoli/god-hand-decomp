@@ -7,6 +7,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern int moveMotion(void *a0);
@@ -14,9 +16,6 @@ extern void *Getplayer(void);
 extern float Turn_dest(void *a0, void *a1, float f12, float f13);
 extern float Adjust_theta(float f12);
 extern void MtxInitRotY(void *a0, float f12);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int cCoreSave_getGameLevel(void *a0);
 extern void func_00274FE8(void *a0);
 extern unsigned char D_00462FC0[];
@@ -107,8 +106,8 @@ void cEm00_stepCircleFoe(cEm00 *self)
             self->step = self->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     case 2: {
         float *d = &self->unk580.x;
@@ -168,8 +167,8 @@ void cEm00_stepCircleFoe(cEm00 *self)
             self->step = self->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     case 4: {
         float ang = self->rot.y + 0.6981317f;
@@ -186,8 +185,8 @@ void cEm00_stepCircleFoe(cEm00 *self)
             self->step = self->step + 1;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         goto tail;
     case 6:
         res = EM_RES(self);
@@ -209,8 +208,8 @@ void cEm00_stepCircleFoe(cEm00 *self)
         one = 1.0f;
         moveMotion(self);
         self->nullSpeed.z = self->timer2 * self->speedRate;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         self->timer = self->timer - self->speedRate;
         if (self->timer <= 0.0f) {
             self->step = 8;
@@ -236,8 +235,8 @@ tail:
             func_00274FE8(self);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     }
     if ((self->seqFlags & 1) != 0) {

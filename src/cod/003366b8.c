@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criFs.h"
 
 extern const char D_004551B8[];
 extern void mfCiStopTr(void);
-extern void Forward3A52F0_336588(void *hn);
 extern void Forward33B658_3362E8(void);
 extern void Forward33B670_336300(void);
 

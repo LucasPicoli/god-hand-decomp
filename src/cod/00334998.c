@@ -1,6 +1,7 @@
 /* cygnus-2.96: htCiStopTr, stop a running stream: cancel its request, then poll until it leaves
  * state 2 (giving up with an error after 0x63FFF6 polls) and reset it. */
 #include "godhand/globals.h"
+#include "godhand/iopReq.h"
 typedef struct CdStream {
     char unk00[2];
     char state;                 /* 0x02 */
@@ -10,7 +11,6 @@ typedef struct CdStream {
 } CdStream;
 
 extern void func_00334008(CdStream *s, char *msg);
-extern int SRD_Break(void *req);
 extern void CdSrd_finishRead(void);
 extern void htCiExecServer(void);
 extern int func_00334A90(CdStream *s);

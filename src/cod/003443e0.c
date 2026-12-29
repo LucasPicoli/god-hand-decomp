@@ -1,6 +1,7 @@
 /* cygnus-2.96: Sofdec handle destroy, releasing each sub-resource before clearing the handle (0x3443E0). */
 #include "godhand/mwsfd.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern void MWSFD_SetProhibitServer(int on);
 extern void func_00345DF0(MwsfdHn *self);
@@ -13,7 +14,6 @@ extern void MWSFCRE_DestroySfd(void *sfd);
 extern void MWSST_Destroy(MwsfdSlot *slot);
 extern void mwsfcre_AllFree(void *a0);
 extern int func_00344790(MwsfdHn *self);
-extern void *func_003A52F0(void *p, int c, int n);
 
 __attribute__((section(".text.func_003443E0")))
 void func_003443E0(MwsfdHn *self)

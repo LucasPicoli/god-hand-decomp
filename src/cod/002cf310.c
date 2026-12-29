@@ -4,6 +4,7 @@
 #include "godhand/cBgmData.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/sndBank.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -11,7 +12,6 @@ extern cBgmTbl *cBgmData_GetTblPtr(cBgmData *, int);
 extern void cBgmData_Reset(cBgmData *);
 extern void cSnd_SeVoiceCallAll(cSnd *, int, int);
 extern void func_00322F58(void);
-extern void func_00375A78(int);
 extern void Tramp_sceSifFreeSysMemory_3B5A50(int);
 extern void cSeData_HeapFree(cSeData *, int);
 extern void cSeData_SetFailed(cSeData *);
@@ -94,8 +94,7 @@ void cSeData_Release(cSeData *d)
             if (b != 0)
                 cHeap_free(pool, b);
         }
-        /* (short): lh at 0x2CF3D0 */
-        func_00375A78((short)d->bankId);
+        func_00375A78(d->bankId);
     }
     if (d->sysMem != 0)
         Tramp_sceSifFreeSysMemory_3B5A50(d->sysMem);
@@ -118,8 +117,7 @@ void cSeData_Update(cSeData *d)
         return;
     if (d->state != CSEDATA_STATE_FREE) {
         if (cSeData_IsFailed(d) == 1) {
-            /* (short): lh at 0x2CF484 */
-            if (func_00375128((short)d->bankId) != 0)
+            if (func_00375128(d->bankId) != 0)
                 return;
             if (cSeData_HasBankKeys(d) == 0)
                 return;

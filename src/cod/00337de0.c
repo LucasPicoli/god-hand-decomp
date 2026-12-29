@@ -77,8 +77,7 @@ RnaObj *func_00337DE0(SjObj **sj, int nch)
     }
 
     for (i = 0; i < nch; i++) {
-        /* (SjObj *): StmObj is criStm.h's own view of a stream joint. */
-        rna->dtr[i] = DTR_Create(sj[i], (SjObj *)rna->ent[i]->obj);
+        rna->dtr[i] = DTR_Create(sj[i], rna->ent[i]->obj);
         if (rna->dtr[i] == 0) {
             ADXPS2_PrintfErr(D_004556C8);
             for (k = 0; k < nch; k++) {

@@ -4,12 +4,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern float fRand0_1(void);
 
 /* sn-2.95.3-136 matched TU. */
@@ -55,8 +54,8 @@ __attribute__((section(".text.func_002448E0"))) void func_002448E0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 self->step += 1;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         case 2:
             self->timer = fRand0_1() * 45.0f + 90.0f;
@@ -83,8 +82,8 @@ __attribute__((section(".text.func_002448E0"))) void func_002448E0(cEm00 *self)
                 *(int *)((char *)self + 0x334) = 0;
                 *(int *)((char *)self + 0x338) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             self->timer = self->timer - self->speedRate;
             if (self->timer <= 0.0f) {
                 self->step = 4;
@@ -132,8 +131,8 @@ __attribute__((section(".text.func_002448E0"))) void func_002448E0(cEm00 *self)
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             func_00260B30(self);
             break;
     }

@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 extern char D_00766BA8[];
 extern char D_00766BD0[];
 extern char D_00766BD8[];
@@ -6,7 +7,6 @@ extern void SFMPVP_Init(void);
 extern int func_003506D8(void);
 extern int M2vDec_init(int, char *);
 extern int SFLIB_SetErr(int, int);
-extern void *func_003A52F0(void *, int, int);
 
 __attribute__((section(".text.SFMPV_Init")))
 int SFMPV_Init(void)

@@ -185,6 +185,7 @@ typedef struct SfdHn {
     char *lastRead;             /* 0x37AC */
 } SfdHn;
 
+/* Report an error: fmt and its arguments, as vsprintf writes them (0x348BE0). */
 extern void MWSFSVM_Error(const char *fmt, ...);
 extern int SFBUF_GetPrepFlg(SfdHn *hn, int ch);
 extern void SFBUF_SetPrepFlg(SfdHn *hn, int ch, int arg);

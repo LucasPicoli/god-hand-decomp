@@ -98,26 +98,6 @@ extern s32 cEm00_startIdleApproach(void *a0);
 extern s32 cEm00_startGotoToNearEma2(void *a0);
 extern s32 cEm00_startGotoToFire(void *a0);
 
-/* CVEC_SET_SUB of cVec.h with tmp_ zeroed in its own statement. The pointers
- * a_ and b_ then live one instruction longer, which gives retail's registers
- * at both sites ($a0, $v1, and $v0 for the address of tmp_). */
-#define EM_VEC_SUB(d, a, b)                                     \
-    {                                                           \
-        cVec *a_ = (a);                                         \
-        cVec *b_ = (b);                                         \
-        cVec *r_ = &ret_;                                       \
-                                                                \
-        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
-        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
-        VU0_LQC2(4, &tmp_, 0);                                  \
-        VU0_SQC2_MEM(4, &ret_, 0);                              \
-        if (&(d) != r_) {                                       \
-            (d).x = ret_.x;                                     \
-            (d).y = ret_.y;                                     \
-            (d).z = ret_.z;                                     \
-        }                                                       \
-    }
-
 __attribute__((section(".text.func_00262AA8")))
 s32 func_00262AA8(cEm00 *self) {
     cVec d;
@@ -1093,7 +1073,7 @@ block_197:
                 if (!(level >= 6)) {
                     if ((self->playerDist > 9.0f) && (self->playerDist < 25.0f) && (self->unk16E0 == 0)) {
                         CVEC_ZERO(d);
-                        EM_VEC_SUB(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
+                        CVEC_SET_SUB_Z(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
 
                         {
                             f32 dz = d.z;
@@ -1623,7 +1603,7 @@ block_331:
                 if (!(level3 >= 6)) {
                     if ((self->playerDist > 9.0f) && (self->playerDist < 25.0f) && (self->unk16E0 == 0)) {
                         CVEC_ZERO(d);
-                        EM_VEC_SUB(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
+                        CVEC_SET_SUB_Z(d, (cVec *)Getplayer()->pos, (cVec *)self->pos);
 
                         {
                             f32 dz = d.z;

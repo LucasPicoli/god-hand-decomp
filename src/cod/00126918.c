@@ -10,9 +10,9 @@
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/sceVu0.h"
 
 extern void func_002CAF28(cSnd *self);
-extern void cSnd_BgmControl(cSnd *self);
 extern void Forward33F690_325DD8(void);
 extern void cSnd_flushPendingSe(cSnd *self);
 extern void cSnd_updateLoads(cSnd *self);
@@ -22,7 +22,6 @@ extern char D_00603A40[];
 extern void cNode_clearActiveRecursive(void *self);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(void *parent);
 extern void MtxInverse(void *dst, void *src);
-extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *vec);
 extern int strlen(const char *s);
 extern void BlendWork_copyShortTable(void *self, void *src, short num);
 extern void BlendWork_copyTable(void *self, void *src, short num);

@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cCollisionScroll_SetCollEnableByName(char *a0, long a1, int a2);
 extern char D_005CAE50[];
 extern int cModel_setupModel(void *a0, int a1, int a2, int a3, int t0);
@@ -10,6 +9,7 @@ extern char *D_00747A98;
 extern float D_003BD880[];
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"

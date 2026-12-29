@@ -8,6 +8,7 @@
 #define GODHAND_CSEDATA_H
 
 struct cHeap;                           /* heapArena.h */
+struct SndBankHdr;                      /* sndBank.h */
 
 #define CSEDATA_STATE_FREE    0
 #define CSEDATA_STATE_LOADING 1
@@ -39,7 +40,7 @@ typedef struct cSeData {
     struct cHeap *pool;         /* 0x08 allocator the bank is read into */
     cSeBuf *head;               /* 0x0C */
     cSeBuf *buf;                /* 0x10 the bank image */
-    int f14;                    /* 0x14 */
+    struct SndBankHdr *f14;     /* 0x14 the bank header the sound driver gets (0x2CFB7C) */
     int sysMem;                 /* 0x18 IOP memory, freed on release */
     int f1C;                    /* 0x1C */
     int f20;                    /* 0x20 */
@@ -61,6 +62,11 @@ typedef char cSeData_size_check[sizeof(cSeData) == 0x40 ? 1 : -1];
  * started, with owner kept in the slot; 0 when the file can't be read, or when
  * the slot is in use and bit 31 of D_00747A2C is clear (0x2CF630). */
 int cSeData_LoadNumbered(cSeData *d, int bankId, int owner);
+/* Load bank `bankId` from the file called name; 1 when the read started, 0 otherwise (0x2CF600). */
+int cSeData_LoadFile(cSeData *d, int bankId, char *name);
+/* Write the file name of bank `bankId` for `owner` into name; a bank id without one leaves it
+ * alone (0x2CFE68). */
+void cSeData_MakeFileName(cSeData *d, int bankId, int owner, char *name);
 /* Is the bank loaded, and did loading it fail? */
 int cSeData_IsAlive(cSeData *d);
 int cSeData_IsFailed(cSeData *d);

@@ -3,14 +3,13 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern unsigned int irand(void);
 extern int Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0026EE40(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
@@ -253,8 +252,8 @@ __attribute__((section(".text.func_0023AFD8"))) void func_0023AFD8(cEm00 *self)
                 *(float *)(s3 + 0x338) = *(float *)(s3 + 0x338) + e * d;
                 *(float *)(s3 + 0x604) = e * (1.0f - d * 0.3f);
             }
-            cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-            cObjBase_addNullSpeed(s3, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             if (*(float *)(s3 + 0x173C) <= 0.0f) {
                 float t = *(float *)(s3 + 0x600) - *(float *)(s3 + 0x5A8);
                 *(float *)(s3 + 0x600) = t;
@@ -433,8 +432,8 @@ __attribute__((section(".text.func_0023AFD8"))) void func_0023AFD8(cEm00 *self)
                 func_0026EE40(s3, 0, 0);
                 func_002705D8(s3);
             } else {
-                cObjBase_addNullSpeed_Rotation(s3, 1.0f);
-                cObjBase_addNullSpeed(s3, 1.0f);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
+                cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);
             }
         } break;
     }

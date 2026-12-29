@@ -5,6 +5,7 @@ extern void cEmManage_SetPlCatched(void *a0);
 extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
@@ -12,10 +13,7 @@ extern void func_0012B928(void *a0);
 #include "godhand/capVu0.h"
 extern int moveMotion(void *a0);
 extern void func_00124EC0(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void func_002DB7A8(void);
-extern void cSnd_DieDemoStart(void *a0);
 extern void func_0012C348(void *a0, int a1);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern char D_005864F0[];
@@ -83,9 +81,9 @@ void func_001162C0(void *a0) {
         if (moveMotion(s1) != 0) {
             s1->step = s1->step + 1;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
         s1->nullSpeed.z = -0.1f;
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     case 2: {
@@ -173,9 +171,9 @@ void func_001162C0(void *a0) {
         s1->rot.y = Adjust_theta(s1->rot.y);
         func_00124EC0(s1);
         moveMotion(s1);
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
         s1->nullSpeed.z = rate;
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if (0.0f < *(float *)((char *)s1 + 0x15C0)) {
             *(float *)((char *)s1 + 0x15C0) =
                 *(float *)((char *)s1 + 0x15C0) - s1->speedRate;
@@ -216,8 +214,8 @@ void func_001162C0(void *a0) {
             s1->hp = 0;
             D_00747A24 = D_00747A24 | 8;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 6: {
         int b = *(int *)((char *)s1 + 0x304);
@@ -235,8 +233,8 @@ void func_001162C0(void *a0) {
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
 }

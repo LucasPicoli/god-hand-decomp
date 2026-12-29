@@ -6,20 +6,17 @@ extern void func_002A8578(void *a0, int a1, int a2, float f, int a3, int t0, int
 extern float fRand1_1(void);
 extern float Adjust_theta(float f12);
 extern void MtxInitRotY(void *m, float a);
-extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
 extern void *Getplayer(void);
 extern float capVu0MagnitudeSqXZ(void *a0, void *a1);
 extern unsigned int irand(void);
-extern float Tramp_001F7DF8_00101E28(void *a0);
 extern int cCoreSave_getGameLevel(void *a0);
-extern void cGameObj_SetTgtTurn(void *a0, int a1, float a2);
 extern int moveMotion(void *a0);
 
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern int D_00569B70;
 
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/sceVu0.h"
 
 /* cEm00 push step on the step byte (0x2F6): picks a push vector (0x580)
  * away from or toward the player, moves along it while the 0x600 timer runs,
@@ -142,10 +139,10 @@ void cEm00_stepPush(void *a0)
             *(unsigned char *)(s0 + 0x2F6) += 1;
         }
         p = (char *)Getplayer();
-        cGameObj_SetTgtTurn(s0, *(int *)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
+        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 2:
         s1 = s0 + 0x580;
@@ -222,10 +219,10 @@ void cEm00_stepPush(void *a0)
         VU0_VMULX_XYZ(4, 4, 5);
         VU0_SQC2(4, s0, 0x580);
         p = (char *)Getplayer();
-        cGameObj_SetTgtTurn(s0, *(int *)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
+        cGameObj_SetTgtTurn((struct cGameObj *)s0, *(cVec **)(p + 0xF0), *(float *)(s0 + 0x5A8) * 0.392699093f);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         f8 = *(float *)(s0 + 0x600) - *(float *)(s0 + 0x5A8);
         *(float *)(s0 + 0x600) = f8;
         if (f8 <= 0.0f) {

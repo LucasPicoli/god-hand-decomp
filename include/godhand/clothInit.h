@@ -21,7 +21,6 @@ struct ClothSphereInit {
 typedef char ClothSphereInit_chk_size[sizeof(ClothSphereInit) == sizeof(ClothSphere) ? 1 : -1];
 
 extern "C" {
-extern ClothSphereInit D_00585660[4];
 extern ClothSphereInit D_0061A9A0[2];
 extern ClothSphereInit D_0061AA00[4];
 extern ClothSphereInit D_0061AAC0[5];

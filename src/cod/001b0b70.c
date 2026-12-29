@@ -9,6 +9,7 @@
 #include "godhand/cDvd.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibString.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -83,7 +84,6 @@ void ResetAnimState_1F5EF8(unsigned char *this) {
 
 /* AllocZeroedBlock_313E50: 28 insns, 112 B — sq-prologue, no VU0, no jumptable. */
 extern int D_00747A34;
-extern void func_003A52F0(void *p, int v, int size);
 
 __attribute__((section(".text.AllocZeroedBlock_313E50")))
 void *AllocZeroedBlock_313E50(void) {

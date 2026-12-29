@@ -11,8 +11,6 @@ extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 extern void func_0012C0F8(void *a0, int a1);
 extern void func_0012C348(void *a0, int a1);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern char D_005864F0[];
 extern char D_005CB000[];
 
@@ -40,6 +38,7 @@ extern char D_005CB000[];
 
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
@@ -94,8 +93,8 @@ void func_0011C988(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1))
             s1->step = s1->step + 1;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     case 2: {
@@ -150,8 +149,8 @@ void func_0011C988(void *a0)
                 s1->hp = 1;
         }
         func_0012C348(s1, 4);
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 4: {
         float z;
@@ -175,8 +174,8 @@ void func_0011C988(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 6: {
         float z;
@@ -199,8 +198,8 @@ void func_0011C988(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     default:
         break;

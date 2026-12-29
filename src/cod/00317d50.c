@@ -3,6 +3,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cObj30E0.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern int D_00747A34;
 extern void *cObjBase(void *self);
@@ -16,8 +17,6 @@ extern void *cObjBase(void *self);
 
 
 extern char D_0044B528[];               /* method table of this class */
-
-extern void *func_003A52F0(void *d, int c, int n);  /* memset */
 
 
 #define COBJ30E0_NO_NEW     0x10000     /* D_00747A34 bit: this allocator is locked */
@@ -104,8 +103,6 @@ none:
 
 
 extern char D_0044B528[];               /* method table of this class */
-
-extern void *func_003A52F0(void *d, int c, int n);  /* memset */
 
 
 #define COBJ30E0_NO_NEW     0x100000    /* D_00747A34 bit: this allocator is locked */

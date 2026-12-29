@@ -79,9 +79,9 @@ void func_00305B90(void *sys);
 /* Write the name of effect kind type to dst. */
 extern void getEffTypeString(char *dst, int type);
 
-/* Print an effect error: the message at msg with the effect's kind and number
+/* Print an effect error: the message msg with the effect's kind and number
  * (the extra arguments are not read). */
-extern void func_002D9F68(void *self, int msg, ...);
+extern void func_002D9F68(void *self, const char *msg, ...);
 extern void func_00306FC0(char *self, espMemNode *node);
 
 /* A frame-driven effect steps its frame timer each tick, by one or through

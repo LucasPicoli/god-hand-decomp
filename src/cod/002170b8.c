@@ -4,11 +4,10 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/globals.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -79,8 +78,8 @@ __attribute__((section(".text.func_002170B8"))) void func_002170B8(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
     }
     if (*(unsigned short *)(s1 + 0x3AC) & 1) {

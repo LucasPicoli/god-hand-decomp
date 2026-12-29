@@ -7,12 +7,11 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0010A438(void *a0);
 extern void func_00124EC0(void *a0);
 extern void InitRenderStruct_2A8608(void *a0, int a1, int a2, int a3, int a4, int a5);
@@ -258,11 +257,11 @@ void pl00_stepChargePunch(void *a0)
                 }
             }
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
         if (s1->stepArg != 0)
-            cObjBase_addNullSpeed(s1, 1.5f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.5f);
         else
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if (s1->seqFlags & 0x10) {

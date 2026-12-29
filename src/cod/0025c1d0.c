@@ -4,9 +4,8 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 extern void func_00274FE8(void *a0);
 
@@ -59,8 +58,8 @@ void func_0025C1D0(void *a0)
         if (moveMotion(s0) != 0) {
             (s0->step)++;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     case 2:
@@ -92,8 +91,8 @@ void func_0025C1D0(void *a0)
             CEM00_VCALL(s0, hit, 8, s1, 1, 0);
             cHeatSys_AddHeatGage(&D_005CB000, 0, 0.5f);
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         s0->step = s1->step;
         break;
     }
@@ -149,8 +148,8 @@ void func_0025C1D0(void *a0)
                 func_00274FE8(s0);
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     default:

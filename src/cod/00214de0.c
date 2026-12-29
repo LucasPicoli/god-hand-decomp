@@ -6,10 +6,9 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(cOmBase *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern int func_0026F1D8(void *a0);
 extern int irand(void);
 

@@ -6,10 +6,9 @@
 #include "godhand/cObjBase.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 
 #define WALK_STALL_FRAMES  2            /* stalled frames in a row that end the walk */
 

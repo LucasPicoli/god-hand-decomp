@@ -1,9 +1,8 @@
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_003A52F0(void *dst, int val, int n);
 
 /* A texture exchange table: a list of texture keys, then groups of
 

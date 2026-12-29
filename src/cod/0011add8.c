@@ -9,10 +9,9 @@ extern float Adjust_theta(float f12);
 extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
 #include "godhand/cSnd.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_0010A438(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -170,8 +169,8 @@ void func_0011ADD8(void *a0)
             }
             break;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if ((s1->seqFlags & 0x20) != 0) {
             *(int *)((char *)s1 + 0x15B0) = 1;
             if (*(unsigned char *)((char *)s1 + 0x61E) != 0 || (*(int *)(g + 8) & 0xF0) != 0) {
@@ -217,8 +216,8 @@ void func_0011ADD8(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if (func_00123938(s1, 1) == 0) {
             func_0010A438(s1);
         }

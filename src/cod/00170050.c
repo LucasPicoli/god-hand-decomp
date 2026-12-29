@@ -8,7 +8,7 @@
 
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
+#include "godhand/sceVu0.h"
 extern int D_00427CF0;
 extern int D_005CAE50;
 extern void func_0012EC58(void *a, int b);

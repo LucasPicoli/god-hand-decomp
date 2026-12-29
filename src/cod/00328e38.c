@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxbObj.h"
 
 extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern void adxstm_SetSj(void *a0, int a1);
@@ -7,7 +8,6 @@ extern void NoOp_33E6A8(void);
 extern int Forward32BC98_32BD90(int a0, int a1);
 extern void NoOp_33E6B0(void);
 extern void Forward33B658_3403C8(void);
-extern void Obj0000_Set_D_003EC454_D_003EC458_340438(int a0, int a1);
 extern void Forward33B670_3403E0(void);
 
 __attribute__((section(".text.ADXSTM_SetSj_328E38")))
@@ -25,8 +25,8 @@ void ADXT_StartFname(void *obj, int a1) {
 }
 
 __attribute__((section(".text.PL2ENC_SetCbErr")))
-void PL2ENC_SetCbErr(int a0, int a1) {
+void PL2ENC_SetCbErr(void (*fn)(int obj, int msg), int obj) {
     Forward33B658_3403C8();
-    Obj0000_Set_D_003EC454_D_003EC458_340438(a0, a1);
+    Obj0000_Set_D_003EC454_D_003EC458_340438(fn, obj);
     Forward33B670_3403E0();
 }

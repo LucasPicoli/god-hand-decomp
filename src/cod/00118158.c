@@ -6,6 +6,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned char D_005864F0[];
 extern int D_007474A8;
@@ -20,8 +21,6 @@ extern void func_002DB7A8(void);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f12);
-extern void cObjBase_addNullSpeed(void *a0, float f12);
 
 __attribute__((section(".text.func_00118158")))
 void func_00118158(cGameObj *s1)
@@ -167,8 +166,8 @@ void func_00118158(cGameObj *s1)
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
     tail3:
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 6:
         cEm00_GetPlMotion(s2, 0x40, 0.0f, 0.0f);
@@ -197,8 +196,8 @@ void func_00118158(cGameObj *s1)
             *(char *)((char *)s1 + 0x2F6) = 0;
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     default:
         break;

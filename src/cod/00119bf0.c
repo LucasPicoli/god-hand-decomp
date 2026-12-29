@@ -7,17 +7,16 @@ extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern float Adjust_theta(float f12);
 extern void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 extern void func_002DB7A8(void);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
@@ -86,8 +85,8 @@ void func_00119BF0(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1))
             s1->step = s1->step + 1;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 2:
         cEm00_GetPlMotion(s2, 0x50, 0.0f, 0.0f);
@@ -167,8 +166,8 @@ void func_00119BF0(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1) && s1->unk568 <= 0)
             s1->step = 4;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 4:
         cEm00_GetPlMotion(s2, 0x51, 0.0f, 0.0f);
@@ -184,8 +183,8 @@ void func_00119BF0(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     default:
         break;

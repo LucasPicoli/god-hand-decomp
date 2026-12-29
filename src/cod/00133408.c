@@ -6,7 +6,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/gameWork.h"
 
-extern char D_00747A50[];
 extern char D_005864F0[];
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
@@ -46,7 +45,7 @@ int func_00274F50(cGameObj *a0) {
     if ((a0->emNo ^ 0x21C) != 0) {
         return 0;
     }
-    if (*(unsigned short *)D_00747A50 != 0x403) {
+    if (D_00747A50 != 0x403) {
         return 0;
     }
     if (0.0f < *(float *)((char *)a0 + 0x1748)) {

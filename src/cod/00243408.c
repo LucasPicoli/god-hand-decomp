@@ -7,11 +7,10 @@
 #include "godhand/capVu0.h"
 #include "godhand/player.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 struct EmWeaponHolder;
 extern void EmWeaponHolder_dropWeapons(struct EmWeaponHolder *self, unsigned int count, int arg);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
 #define EM_BOB_STEP             0.17453292f /* 10 degrees per frame */
 #define EM_BOB_HEIGHT           0.02f

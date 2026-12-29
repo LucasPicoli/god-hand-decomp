@@ -2,7 +2,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cDamageUnit_SetDamageCollActive(int a0, int a1);
 extern void cDamageGive_SetDmgGiveHitVecDir(int a0, void *a1);
 extern float cEmManage_GetSpeedRate(void *a0);
@@ -11,6 +10,7 @@ extern int ChkLine(void *a0, int a1, void *a2, int a3, int a4, int a5, int a6,
 extern char D_005864F0[];
 
 #include "godhand/cSnd.h"
+#include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"

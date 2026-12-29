@@ -2,11 +2,10 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
 extern int irand(void);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_002DC4B8(void *a0);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
@@ -87,8 +86,8 @@ __attribute__((section(".text.func_0024ABC0"))) void func_0024ABC0(cEm00 *self)
                 self->step = 0;
                 self->stepArg = 0;
             }
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->seqFlags & 0x10) != 0) {
                 if (self->timer > 0.0f) {
                     self->timer = self->timer - self->speedRate;

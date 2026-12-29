@@ -3,8 +3,8 @@
 #include "godhand/adxbObj.h"
 #include "godhand/sync.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
-extern void *func_003A52F0(void *p, int v, int n);
 extern void ADXPS2_ResumeIdleThrd(void);
 extern void func_00325FA8(void);
 extern void func_0033BFB8(void);

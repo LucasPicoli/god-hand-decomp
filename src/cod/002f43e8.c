@@ -3,18 +3,18 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 #include "godhand/cNode.h"
+#include "godhand/espSys.h"
 
 extern void *StoreVecFromFieldB0_2B6160(void *dst, void *self);
 
-extern void func_002D9F68(void *, int, ...);
 extern void ForwardToAllNodes_14D700(void *self, long mask, int flag);
 extern void cObj_setMeshValue(void *a0, long a1);
 
 extern float func_0031D108(void *p);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
 extern int moveMotion(void *a0);
-extern int D_0044F150[];
-extern int D_0044F178[];
+extern char D_0044F150[];
+extern char D_0044F178[];
 extern int D_00741DC8[];
 
 __attribute__((section(".text.cFxModel_setup")))
@@ -89,7 +89,7 @@ int cFxModel_setup(void *arg, char *m)
         msk = 0x8000000006L;
         break;
     default:
-        func_002D9F68(s1, (int)D_0044F150, *(unsigned char *)(s1 + 0x102), sel);
+        func_002D9F68(s1, D_0044F150, *(unsigned char *)(s1 + 0x102), sel);
         return 0;
     }
     ForwardToAllNodes_14D700(*(void **)(s1 + 0x2B0), msk, 0);
@@ -116,7 +116,7 @@ int cFxModel_setup(void *arg, char *m)
     if (*(int *)(s1 + 0x2B8) != 0) {
         if (func_00306CC8(D_00741DC8, *(int *)(s1 + 0x2B4),
                           *(int *)(s1 + 0x2B8) - 1, &c) == 0) {
-            func_002D9F68(s1, (int)D_0044F178);
+            func_002D9F68(s1, D_0044F178);
         }
         *(int *)(*(char **)(s1 + 0x2B0) + 0x4D0) = c;
         *(char *)(*(char **)(s1 + 0x2B0) + 0x4D4) = 1;

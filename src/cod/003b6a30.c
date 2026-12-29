@@ -2,10 +2,10 @@
 #include "godhand/eetypes.h"
 #include "godhand/eeKernel.h"
 #include "godhand/timerCounter.h"
+#include "godhand/newlibString.h"
 
 extern TimerCounter D_00781C40[128];
 
-extern void *func_003A52F0(void *, int, int);   /* memset */
 extern void _InitAlarm(void);
 extern int AddIntcHandler2(int, void *, int, int);
 extern int func_003B0740(int);    /* EnableIntc */

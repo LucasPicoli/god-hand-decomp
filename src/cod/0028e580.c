@@ -7,6 +7,7 @@
 #include "godhand/newlibStdlib.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/padWork.h"
 
 extern void func_0031B410(void *ctx, void *out);
 extern void *Getplayer(void);
@@ -28,15 +29,13 @@ void Forward3A7B48_320270(void)
 #define KEY_F_STOP  0x2000000      /* key input stopped */
 #define KEY_WORK_FLAGS_OFFSET 0x460 /* the key work is GameWork+0x178, so D_00747A78 (GameWork.flags5D8) is its +0x460 */
 
-extern int D_005E8140;             /* classPAD_WORK */
-
 
 /* KeyStop: sets the stop bit in the key work flags and clears the pad state through func_0031B410. */
 __attribute__((section(".text.KeyStop")))
 void KeyStop(void)
 {
     D_00747A78 |= KEY_F_STOP;
-    func_0031B410(&D_005E8140, (char *)&D_00747A78 - KEY_WORK_FLAGS_OFFSET);
+    func_0031B410(D_005E8140, (char *)&D_00747A78 - KEY_WORK_FLAGS_OFFSET);
 }
 
 /* sn-2.95.3-136: the object pointer lists (ptrVec.h): create a list's vector. */

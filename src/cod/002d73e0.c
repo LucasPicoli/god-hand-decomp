@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cWorldLight.h"
 #include "godhand/heapArena.h"
-
-extern void func_003A52F0(void *dst, int val, int len);
+#include "godhand/newlibString.h"
 
 /* Clears every light and frees the lights each preset still owns. The far
  * fields are reached through one 0x10000 base, as retail does. */

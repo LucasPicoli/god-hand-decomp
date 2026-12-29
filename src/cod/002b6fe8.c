@@ -2,8 +2,8 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
 #include "godhand/globals.h"
+#include "godhand/sceVu0.h"
 
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 extern void cModel_setMeshDisplay(void *model, char *name, int on);
 
 /* Reset child N's anchor position (or its trans) to the default vector D_003BD880. */

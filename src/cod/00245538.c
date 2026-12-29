@@ -5,9 +5,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
-
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
+#include "godhand/cObjBaseFn.h"
 
 
 /* Walk to the goal point that FindNodeByHit_2C2490 gives. In step 0, when it

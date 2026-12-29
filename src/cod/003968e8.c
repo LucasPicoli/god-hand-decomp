@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sceMpeg.h"
 
 extern void *GetD003F8560_395388(void);
 extern void func_003BA9F0(int);
@@ -56,14 +57,14 @@ void sceIpuStopDMA(void *s) {
 }
 
 __attribute__((section(".text.sceMpegGetPicture")))
-int sceMpegGetPicture(void *m, unsigned int addr, int mode) {
-    char *q;
+int sceMpegGetPicture(sceMpeg *mp, unsigned int addr, int numMb) {
+    MpegDec *dec;
     addr = (addr & 0x0FFFFFFFU) | 0x20000000U;
-    q = (char *)*(int *)((char *)m + 0x40);
-    *(int *)(q + 0xC4) = 1;
-    *(int *)(q + 0xEC) = addr;
-    *(int *)(q + 0xF8) = mode;
-    *(int *)(q + 0xF4) = 0;
-    *(int *)(q + 0xF0) = 0;
-    return _getpic(m);
+    dec = mp->sys;
+    dec->csc = 1;
+    dec->outBuf = addr;
+    dec->maxMbs = numMb;
+    dec->maxHeight = 0;
+    dec->maxWidth = 0;
+    return _getpic(mp);
 }

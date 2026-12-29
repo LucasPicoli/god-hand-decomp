@@ -1,5 +1,7 @@
 /* sn-2.95.3-136: SdeStrOpen, queues a copy of a 0x60-byte request in a new node unless the id is
  * already busy or the request is flagged; returns the node's handle. */
+#include "godhand/seqNode.h"
+
 typedef struct SndReq {
     char pad0[6];
     unsigned char kind;                 /* 0x06 */
@@ -21,7 +23,6 @@ typedef struct SndReqNode {
 
 extern int SdeStrStatusGetByWorkId(short id);
 extern SndReqNode *SdeStrExeOpen(void);
-extern int SdeSndIdNew(void);
 
 __attribute__((section(".text.SdeStrOpen")))
 int SdeStrOpen(short id, SndReq *req)

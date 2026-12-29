@@ -29,6 +29,16 @@ typedef struct SndBank {
     char *tbl3;                 /* 0x1C */
 } SndBank;
 
+/* Register a bank in slot `bank` and tell the driver. func_00374B70 also takes the optional extra
+ * block and fills D_0076DF10; SdeSsqHedOpen fills D_0076EA50. */
+struct SndBankExt;
+void func_00374B70(short bank, SndBankHdr *hdr, int sysMem, int size, struct SndBankExt *ext);
+void SdeSsqHedOpen(short bank, SndBankHdr *hdr, int sysMem, int size);
+/* Clear slot index of D_0076EA50 (0x375A78). */
+void func_00375A78(short index);
+/* Is a bank in use? 1 when a request waits on it, 2 when a channel plays it, else 0 (0x375128). */
+int func_00375128(short bank);
+
 /* Two of the bank tables, 48 slots each; the third, of stream banks, is D_0076E510 below. */
 extern SndBank D_0076DF10[];
 extern SndBank D_0076EA50[];

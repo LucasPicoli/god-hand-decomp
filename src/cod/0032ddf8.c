@@ -4,8 +4,6 @@
 extern void Obj33F8_NoOp_FCA0(void);
 extern int aixp_SetReloadTime(void *a0, float f12);
 extern int Obj33F8_NoOp_FCA8(void);
-extern void Forward33B568_33B658(void);
-extern void Forward33B5C8_33B670(void);
 
 __attribute__((section(".text.AIXP_SetReloadTime")))
 int AIXP_SetReloadTime(void *a0, float f12) {

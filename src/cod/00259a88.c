@@ -5,12 +5,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
+#include "godhand/cObjBaseFn.h"
 
 extern float fRand0_1(void);
 extern int irand(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern char *Getplayer(void);
 extern void Obj1D00_SetState_7_E_a1(void *a0, int a1);
 extern void Obj1D00_SetState_7_10(void *a0);
@@ -296,8 +295,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, *(float *)(s1 + 0x600));
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, *(float *)(s1 + 0x600));
             if (*(unsigned short *)(s1 + 0x3AC) & 8) {
                 *(float *)(s1 + 0x54C) = 2.0f;
             }
@@ -315,8 +314,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = 4;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 4: {
             int b = *(int *)(s1 + 0x304);
@@ -342,8 +341,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
                     *(unsigned char *)(s1 + 0x2F6) = 6;
                 }
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         }
         case 6: {
@@ -357,8 +356,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 8:
             if (*(unsigned short *)(s1 + 0x3AC) & 0x200) {
@@ -388,8 +387,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = 0xA;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 10: {
             int b = *(int *)(s1 + 0x304);
@@ -408,8 +407,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = 0xC;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 12: {
             int b = *(int *)(s1 + 0x304);
@@ -449,8 +448,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
             cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(g + 0xF0), *(float *)(s1 + 0x5A8) * 0.049087387f);
             moveMotion(s1);
             *(float *)(s1 + 0x338) = *(float *)(s1 + 0x5A8) * -0.05f;
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             *(float *)(s1 + 0x600) = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
             if (*(float *)(s1 + 0x600) <= 0.0f) {
                 func_0026BEF0(self, 0x12, 0);
@@ -481,8 +480,8 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
                 *(unsigned char *)(s1 + 0x2F4) = 0;
                 *(unsigned char *)(s1 + 0x2F7) = 0;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
     }
 }

@@ -4,6 +4,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
 #include "godhand/gameWork.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned int D_00747A84;
 extern unsigned int irand(void);
@@ -12,8 +13,6 @@ extern void func_0012C348(void *a0, int a1);
 extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 /* Updates one voice every frame: waits out its start delay, starts or retunes the sound, tracks the
    distance ratio, and frees the voice when its sound is gone. Each live frame ages the voice by one. */
@@ -166,8 +165,8 @@ void func_0011A8F8(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         f = s1->hitFlash;
         break;
     default:

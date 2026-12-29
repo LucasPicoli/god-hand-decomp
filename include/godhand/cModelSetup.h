@@ -25,6 +25,8 @@ int func_00149C20(cModel *self, cMeshData *data);
 /* Set up one mesh node from its mesh data; 0 on failure (00148420.c). */
 int cModelNode_setupAlloc(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box,
                           void *arena);
+/* The same with the node's packet data at buf; returns the end of it (001485a0.c). */
+int func_001485A0(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box, int buf);
 /* What cModel_setupModel ends with, by the first mesh's cMeshData.num (below 2, or 2 and up);
  * 0 on failure. Assembly. */
 int func_0014C328(cModel *self);

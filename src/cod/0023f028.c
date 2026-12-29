@@ -6,13 +6,12 @@
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int cEmManage_ckEmNear(cEmManage *self, cVec *pos, cEmActor *skip, float radius);
 extern int cEmManage_ckEnemyActiveNear(cEmManage *self, cVec *pos, float radius);
 extern void cEmManage_damageEma2Near(cEmManage *self, cVec *pos);
 extern struct cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void func_002A74E0(void *a0, void *a1, int a2);
 extern unsigned char func_002A7CA0(cGameObj *self, cVec *out);
 extern int irand(void);

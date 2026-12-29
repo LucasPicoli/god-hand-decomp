@@ -17,6 +17,8 @@
 #include "godhand/adxsjd.h"
 #include "godhand/ADXStm.h"
 
+struct RnaObj;      /* ps2rna.h */
+
 #define ADXPLY_SIZE     0xC8
 #define ADXPLY_CH_MAX   2       /* channels per joint bank */
 
@@ -43,7 +45,7 @@ typedef struct AdxPly {
     signed char maxnch;                 /* 0x03 most channels it plays (0x32C6C0) */
     AdxSjd *sjd;                        /* 0x04 decoder, released by ADXSJD_Destroy */
     ADXStm *stm;                        /* 0x08 stream */
-    void *rna;                          /* 0x0C RNA output, released by the tramp chain */
+    struct RnaObj *rna;                 /* 0x0C RNA output, released by the tramp chain */
     SjObj *sjo;                         /* 0x10 main joint */
     char unk14[4];
     SjObj *sjiA[ADXPLY_CH_MAX];         /* 0x18 first joint bank, the decoder output */
@@ -79,7 +81,7 @@ typedef struct AdxPly {
     signed char startReq;               /* 0xAC 1: open the stream on the file below */
     char unkAD[0xB4 - 0xAD];
     char *fname;                        /* 0xB4 */
-    int dir;                            /* 0xB8 */
+    void *dir;                          /* 0xB8 as ADXStm.dir */
     int fileOfst;                       /* 0xBC first sector of the range */
     int fileNsct;                       /* 0xC0 its size in sectors */
     int lpPos;                          /* 0xC4 where to stop once looping ends, 0 for none */
@@ -118,10 +120,13 @@ extern int func_0032A5B8(AdxPly *adxt);                 /* ADXT_GetNumChan */
 extern void ADXT_Stop(AdxPly *adxt);
 extern void ADXT_SetOutVol(AdxPly *adxt, int vol);
 extern void ADXT_SetLnkSw(AdxPly *adxt, int sw);
+/* Pause (1) or go on (0), and the same without the lock pair. */
+extern void func_0032B300(AdxPly *adxt, int sw);        /* ADXT_Pause */
+extern void adxt_Pause(AdxPly *adxt, int sw);
 /* Starts the handle on data from joint sj. */
 extern void func_00329D38(AdxPly *adxt, SjObj *sj);
 /* Opens the handle's stream on nsct sectors from ofst of a file and starts it. */
-extern void adxt_start_stm(AdxPly *adxt, char *fname, int dir, int ofst, int nsct);
+extern void adxt_start_stm(AdxPly *adxt, char *fname, void *dir, int ofst, int nsct);
 /* Both do nothing (jr $ra); adxt_stat_decinfo passes these arguments (0x32C914, 0x32C938). */
 extern void func_0032B490(AdxPly *adxt, int *whole, int *rest);
 extern void func_0032B488(AdxPly *adxt, int whole, int rest);

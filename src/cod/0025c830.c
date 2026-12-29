@@ -5,11 +5,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 __attribute__((section(".text.func_0025C830")))
 void func_0025C830(void *a0)
@@ -45,8 +43,8 @@ void func_0025C830(void *a0)
         VU0_VADD_XYZ_IP(p, 0, q);
         if (moveMotion(s0))
             s0->step = s0->step + 1;
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     case 2: {
@@ -71,8 +69,8 @@ void func_0025C830(void *a0)
             CEM00_VCALL(s0, hit, 8, s1, 1, 0);
             cHeatSys_AddHeatGage(&D_005CB000, 0, 1.0f);
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         s0->step = s1->step;
         break;
     }
@@ -110,8 +108,8 @@ void func_0025C830(void *a0)
             }
             func_002705D8(s0);
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->seqFlags & 1) {
             if (s0->timerA != 0) {
                 s0->timerA = 0;
@@ -156,8 +154,8 @@ void func_0025C830(void *a0)
                 break;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     default:
         break;

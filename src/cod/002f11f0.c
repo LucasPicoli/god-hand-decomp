@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/espSys.h"
 #include "godhand/globals.h"
+#include "godhand/mtx.h"
+#include "godhand/sceVu0.h"
 
-extern void MtxCopy(void *mtx, void *src);
-extern void sceVu0ApplyMatrix(void *dst, void *m, void *src);
 extern char *D_005CAFF0;
 extern void func_002FBED0(void *this);
 
@@ -31,11 +31,11 @@ int func_002F11F0(char *p)
     D_0061B674 = *(int *)(q + 0x174);
     r = func_00306030(D_007419A0, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4) + 1);
     if (r == 0) {
-        func_002D9F68(p, (int)&D_0044EC08, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
+        func_002D9F68(p, D_0044EC08, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
         return 0;
     }
     if (*r != EST_MAGIC) {
-        func_002D9F68(p, (int)&D_0044EC28, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
+        func_002D9F68(p, D_0044EC28, *(int *)(p + 0x2B0), *(int *)(p + 0x2B4));
         return 0;
     }
     D_003C3BB0 = 0;

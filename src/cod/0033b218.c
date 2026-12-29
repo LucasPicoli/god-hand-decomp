@@ -2,7 +2,7 @@
  * the IOP buffer, open remote slot 0 and install its callbacks. */
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
-extern void *func_003A52F0(void *dst, int c, int n);
+#include "godhand/newlibString.h"
 extern void DTX_Init(void);
 extern int sceSifAllocIopHeap(int size);
 extern void ADXPS2_PrintfErr(const char *fmt, ...);

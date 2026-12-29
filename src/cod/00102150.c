@@ -10,6 +10,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/player.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void CallWithAndClearField698_12AC28(void *a0);
@@ -19,14 +20,10 @@ extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void func_0012C0F8(void *a0, int a1);
 extern void func_0012C348(void *a0, int a1);
-extern void cSnd_DieDemoStart(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int D_00747A24;
 extern void func_0012C540(void *a0, int a1);
 extern void func_00102418(void *a0);
-extern void cObjBase_SetSeqEffect(void *a0);
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
@@ -94,8 +91,8 @@ void func_00121798(void *a0)
                 D_00747A24 |= 8;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->base.seqFlags & 1) != 0) {
             if (s0->unk15B0 != 0) {
                 s0->unk15B0 = 0;
@@ -129,8 +126,8 @@ void func_00121798(void *a0)
             s0->base.step = 0;
             s0->base.stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     default:
         break;
@@ -308,7 +305,7 @@ void func_00102150(void *a0)
             *(float *)((char *)s1 + 0x5BC) = 0.0f;
         }
     }
-    cObjBase_SetSeqEffect(s1);
+    cObjBase_SetSeqEffect((cObjBase *)s1);
     cModel_calcParts(s1);
     IK_InverseKinematics(s1->ik, s1);
     cModel_calcWorldParts(s1);

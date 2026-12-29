@@ -7,7 +7,6 @@
 
 
 extern void func_002B62F8(void *a0, char *a1);
-extern void MtxCopy(void *dst, void *src);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_002B6230(char *a0, float *a1);
 

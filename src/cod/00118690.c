@@ -12,10 +12,9 @@ extern void func_002DB7A8(void);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -84,8 +83,8 @@ void func_00118690(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1))
             s1->step = s1->step + 1;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 2:
         cEm00_GetPlMotion(s2, 0x43, 0.0f, 0.0f);
@@ -170,8 +169,8 @@ void func_00118690(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1) && s1->unk568 <= 0)
             s1->step = s1->step + 1;
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     case 4:
         cEm00_GetPlMotion(s2, 0x44, 0.0f, 0.0f);
@@ -186,8 +185,8 @@ void func_00118690(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     default:
         break;

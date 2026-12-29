@@ -3,7 +3,6 @@
 #include "godhand/devPath.h"
 #include "godhand/criAix.h"
 
-extern void ADXSTM_BindFileNw(ADXStm *stm, char *fname, int dir, int ofst, int nsct);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
 extern void SFLIB_SetErr(int a0, int a1);
 

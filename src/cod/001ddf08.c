@@ -7,6 +7,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/rand.h"
+#include "godhand/newlibString.h"
 
 extern unsigned short D_00747A50;
 extern cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
@@ -14,7 +15,6 @@ extern char D_0061B7C0[];
 extern int D_0071B7C0[];
 extern int D_0071B840[];
 extern int D_0071B8C0[];
-extern void func_003A52F0(void *a0, int a1, int a2);
 extern void *func_002FACA8(int slot, int a1);
 extern void cSndSeVoice_Stop(cSndSeVoice *voice);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);

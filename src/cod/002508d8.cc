@@ -5,6 +5,7 @@
 extern "C" {
 
 #include "godhand/angle.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBase.h"
@@ -24,8 +25,6 @@ extern "C" {
  * declare them locally too). */
 extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
 extern int cEm00_startHitUnitAim(cEm00 *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void KillEffect(int a0, int a1, int a2);
 extern void func_002717D0(void *a0);
 extern unsigned int func_00271EB0(cEm00 *self);

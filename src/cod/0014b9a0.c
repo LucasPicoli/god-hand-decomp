@@ -10,11 +10,9 @@ extern void func_00155BE8(void *this, int flag, int bit);
 extern void func_00155C68(void *a0, void *a1, int a2);
 extern void func_0031A600(void *a0, int a1, int a2, int a3);
 extern void func_0031A650(void *a0, int a1, int a2, int a3, int t0);
-extern void func_0030A548(void *dst, void *src);
 extern int D_007476B0;
 extern unsigned char D_00754C80[];
 extern float D_003BD880[];
-extern void sceVu0ApplyMatrix(void *dst, void *m, void *v);
 extern void ClearFields_4_8_C_E_159998(int a0);
 extern void RecDecode_readHeader(void *a0, void *a1, void *a2);
 

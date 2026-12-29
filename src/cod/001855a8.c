@@ -4,13 +4,14 @@
 #include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
+#include "godhand/effectPos.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
-extern void sceVu0ApplyMatrix(void *out, void *mtx, void *vec);
-extern void func_003039E8(void *slot, int a0, int a1);
+extern void func_003039E8(void *slot, const cObj *owner, int id);
 
 /* sn-2.95.3-136 */
 
@@ -189,9 +190,9 @@ extern unsigned char D_0071B940[];      /* the 0x100 slots, 0x260 bytes each */
 #define SLOT_NUM   0x100
 #define SLOT_SIZE  0x260
 
-/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with (a0, a1). */
+/* Walk the 0x100 object slots; for each live, non-paused, visible slot run its handler with (owner, id). */
 __attribute__((section(".text.Slots_runHandlerForAll")))
-void Slots_runHandlerForAll(int a0, int a1)
+void Slots_runHandlerForAll(const cObj *owner, int id)
 {
     char *p;
     int i;
@@ -205,7 +206,7 @@ void Slots_runHandlerForAll(int a0, int a1)
         if ((D_00741960[w] & mask) != 0) goto next;
         if ((D_00741980[w] & mask) != 0) goto next;
         p = (char *)D_0071B940 + i * SLOT_SIZE;
-        func_003039E8(p, a0, a1);
+        func_003039E8(p, owner, id);
 next: ;
     }
 }

@@ -10,6 +10,7 @@
 #include "godhand/cMovie.h"
 #include "godhand/heapArena.h"
 #include "godhand/espSys.h"
+#include "godhand/newlibString.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
@@ -21,7 +22,6 @@ extern void *SearchData(void *a, void *b, int c);
 extern void PtrVec_create(void *counter, int value);
 extern void func_00150098(int step);
 extern void Forward149400_1492E8(int step);
-extern void func_003A52F0(void *dst, int val, int n);
 extern void mwPlySetTimerCh(int arg);
 extern void mwPlySetMallocFn(void *alloc, void *free, void *obj);
 extern void func_002B48A0(void);

@@ -2,10 +2,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/espSys.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_002FBFB0(int a0);
 extern void UpdateObjByIndexedOp_2FBE50(int a0);
-extern void func_003A6C58(void *a0, void *a1, void *a2, int a3, int t0);
 
 __attribute__((section(".text.cSnd_SeCall_2CBA48")))
 int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, cParts *part, unsigned int a6, int a7) {
@@ -75,9 +75,9 @@ void func_002FBED0(int a0) {
 }
 
 __attribute__((section(".text.func_002D9F68")))
-void func_002D9F68(void *a0, int a1, ...) {
+void func_002D9F68(void *a0, const char *a1, ...) {
     char buf0[0x100];
     char localbuf[0x40];
     getEffTypeString(localbuf, *(short*)((char*)a0 + 0x23A));
-    func_003A6C58(buf0, D_0044D3B0, localbuf, (int)((unsigned short)*(unsigned short*)((char*)a0 + 0x23C) - 1), a1);
+    func_003A6C58(buf0, D_0044D3B0, localbuf, *(unsigned short*)((char*)a0 + 0x23C) - 1, a1);
 }

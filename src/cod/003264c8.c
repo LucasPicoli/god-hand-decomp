@@ -2,10 +2,10 @@
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
 #include "godhand/sftim.h"
+#include "godhand/newlibString.h"
 
 extern volatile int D_003CF9E8;
 extern char D_003CF9F0;
-extern void func_003A52F0(void *, int, int);
 extern void ADXB_Init(void);
 extern long long __muldi3(long long, long long);
 extern long long __divdi3(long long, long long);

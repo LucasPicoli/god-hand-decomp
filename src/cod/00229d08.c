@@ -5,9 +5,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/player.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern int func_00275888(cGameObj *self, float dist);
 
 #define EM_FAR                  99999.9f

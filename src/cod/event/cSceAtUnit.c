@@ -1,12 +1,11 @@
 /* Set the unit's action type and its argument. */
 #include "godhand/cSceAtUnit.h"
+#include "godhand/newlibString.h"
 __attribute__((section(".text.cSceAtUnit_ActTypeSet")))
 void cSceAtUnit_ActTypeSet(cSceAtUnit *self, int actType, int actArg) {
     self->actType = actType;
     self->actArg = actArg;
 }
-
-extern void func_003A52F0(void *dst, int value, int size);
 
 /* Clear the unit and fill its header: type, parameters, flags, no id yet. */
 __attribute__((section(".text.cSceAtUnit_AtInit")))

@@ -9,7 +9,6 @@
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 
-extern float D_00568050[4];
 extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void func_001D4DF0(BlackJack *self);
 extern void BlackJackId_SetDefaultDisp(BlackJack *self);
@@ -143,7 +142,7 @@ void BlackJack_Initialize(BlackJack *self, int level)
     for (suit = 0; suit < BLACKJACK_SUIT_NUM; suit++) {
         for (rank = 0; rank < BLACKJACK_RANK_NUM; rank++) {
             BlackJackCardObj *obj = (BlackJackCardObj *)CreateObj(f.suitId[suit], 0xFFFF);
-            float *src = D_00568050;
+            float *src = &D_00568050.x;
 
             if (obj != 0) {
                 unsigned int *fl;

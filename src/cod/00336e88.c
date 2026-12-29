@@ -8,8 +8,8 @@ extern void SJX_Destroy(void *sjx);
 extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
 extern void *sceSifAllocIopHeap(int size);
 extern void *SJUNI_CreateRmt(int mode, char *buf, int size);
-extern StmObj *func_0033A190(int mode, char *buf, int size);
-extern void *SJX_Create(StmObj *obj, void *uni, int mode);
+extern SjObj *func_0033A190(int mode, char *buf, int size);
+extern void *SJX_Create(SjObj *obj, void *uni, int mode);
 
 __attribute__((section(".text.PS2RNA_SetupVoice")))
 void PS2RNA_SetupVoice(int a, int b)
@@ -81,9 +81,9 @@ void ps2rna_init_psj(void)
             ADXPS2_PrintfErr(D_00455548);
             for (;;);
         }
-        e->buf = buf;
-        e->bufSize = 0x4000;
-        e->obj->vt->setBuf(e->obj, 0, &e->buf);
+        e->ck.data = buf;
+        e->ck.len = 0x4000;
+        e->obj->vt->putChunk(e->obj, SJ_LANE_FREE, &e->ck);
         buf += 0x4000;
         e->sjx = SJX_Create(e->obj, e->f4, 1);
         if (e->sjx == 0) {

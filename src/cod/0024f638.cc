@@ -153,7 +153,7 @@ void func_0024F638(cEm00 *self)
                 }
             }
         }
-        if (func_002740D8((char *)self) != 0) { /* (char *): its definition takes a byte pointer */
+        if (func_002740D8(self) != 0) {
             /* as unk17C3 = irand() & 1: 1188 for 1192 instructions */
             if (irand() & 1)
                 self->unk17C3 = 1;

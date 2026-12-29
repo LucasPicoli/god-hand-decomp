@@ -8,14 +8,12 @@ extern void func_0012B928(void *a0);
 extern void func_00124EC0(void *a0);
 extern int moveMotion(void *a0);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_0012C0F8(void *a0, int a1);
-extern void cSnd_DieDemoStart(void *a0);
 extern void func_0012C348(void *a0, int a1);
 extern int D_00747A24;
 extern char D_005864F0[];
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
@@ -103,8 +101,8 @@ void func_00121E88(void *a0)
                 D_00747A24 |= 8;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if ((s1->base.seqFlags & 1) != 0
             && s1->unk15B0 != 0) {
             cCoreSave *s2 = &D_00569B70;
@@ -211,8 +209,8 @@ void func_0011C348(void *a0)
                 D_00747A24 |= 8;
             }
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if ((s1->base.seqFlags & 1) != 0
             && s1->unk15B0 != 0) {
             s1->unk15B0 = 0;
@@ -342,8 +340,8 @@ void func_0025BCC0(void *a0)
                 func_00274FE8(s0);
             }
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->unk56A != 0) {
             s0->unk56A = s0->unk56A - 1;
         } else {

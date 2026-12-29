@@ -5,6 +5,8 @@
 #include "godhand/adxsjd.h"
 #include "godhand/iopReq.h"
 #include "godhand/criFs.h"
+#include "godhand/newlibString.h"
+#include "godhand/criCbTbl.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -17,13 +19,9 @@ extern void func_0036DE80(int a0);
 extern volatile int D_003DA5D8;
 extern int D_003DA5F0;
 extern int D_003DA5F8;
-extern void Forward33B658_335CE8(int *);
-extern void Forward33B670_335D00(int *);
-extern void func_003A52F0(void *, int, int);
 extern void func_00335DD0(void);
 extern void func_00335D18(int, int);
-extern int Obj35C0_IsIndexedSet_1F3C_C380(int, int);
-extern int GetArrayElemA0C_35A1C8(int, int);
+extern int Obj35C0_IsIndexedSet_1F3C_C380(void *, int);
 extern void *getElemInfPtr(void *, int);
 extern void ADXSTM_Stop(void *);
 extern void func_00335848(void *);
@@ -45,10 +43,7 @@ extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
 extern void MPS_GetSysHd(int a0, int *a1, int a2);
-extern void Forward3A52F0_334500(void *);
 extern int D_00454948[];
-extern void Thunk_func_0033B658(void *sp);
-extern void Thunk_func_0033B670(void *sp);
 extern void Forward33B658_33E678(void);
 extern void Forward33B670_33E690(void);
 extern void adxsjd_insert_proc(void *a);
@@ -134,8 +129,8 @@ void LSC_Init(void) {
 }
 
 __attribute__((section(".text.sfsee_IsAudioAnalyzing")))
-int sfsee_IsAudioAnalyzing(int a0, int a1, int a2) {
-    int s0;
+int sfsee_IsAudioAnalyzing(void *a0, int a1, int a2) {
+    void *s0;
     int s1;
     int s2;
     int r;
@@ -467,62 +462,52 @@ void htCiClose(void *a0) {
     Forward3A52F0_334500(s1);
 }
 
-typedef int (*FN)(int, int);
-
+/* The bytes written to channel ch's ring buffer: its count, or while that is 0 the bytes read plus
+ * those waiting in the joint; 0x7FFFFFFF when they aren't counted. */
 __attribute__((section(".text.SFBUF_GetWTot")))
-int SFBUF_GetWTot(int a0, int a1) {
-    int buf[4];
-    int *s0;
-    int s1;
-    int s2;
-    int v0;
-    int v1;
-    FN fn;
-    int idx;
-    idx = a1 * 116;
-    s0 = (int *)((char *)a0 + idx + 0x1320);
-    Thunk_func_0033B658(buf);
-    s1 = ((int *)((char *)s0 + 0x20))[0];
-    s2 = ((int *)((char *)s0 + 0x24))[0];
-    if (s1 == 0 && s2 != 0) {
-        v0 = *(int *)((char *)s0 + 0x4);
-        v1 = *(int *)v0;
-        fn = (FN)(*(int *)((char *)v1 + 0x24));
-        s1 = s2 + fn(v0, 1);
+int SFBUF_GetWTot(SftimHn *hn, int ch) {
+    int guard[4];
+    SfdBufCh *buf = &hn->track[ch].buf;
+    int wtot;
+    int rtot;
+
+    Thunk_func_0033B658(guard);
+    wtot = buf->wtot;
+    rtot = buf->rtotSj;
+    if (wtot == 0 && rtot != 0) {
+        wtot = rtot + buf->sup.sj->vt->getNumData(buf->sup.sj, SJ_LANE_FULL);
     }
-    if (s1 < 0) {
-        s1 = 0x7FFFFFFF;
+    if (wtot < 0) {
+        wtot = 0x7FFFFFFF;
     }
-    Thunk_func_0033B670(buf);
-    return s1;
+    Thunk_func_0033B670(guard);
+    return wtot;
 }
 
 __attribute__((section(".text.sfmpv_ProcessAuxShc")))
-void sfmpv_ProcessAuxShc(int a0) {
-    int s0;
-    int s1;
-    MpvHandle *hn;
+void sfmpv_ProcessAuxShc(SftimHn *hn) {
+    SfdWork *w = hn->work;
+    MpvHandle *mpv = w->dec;
     MpvPicSrc src;
     int out;
-    s0 = a0;
-    s1 = *(int *)((char *)s0 + 0x1FC0);
-    hn = *(MpvHandle **)s1;
-    src.work = (MpvWork *)GetArrayElemA0C_35A1C8(s0, 0x5D);
-    src.size = GetArrayElemA0C_35A1C8(s0, 0x5E);
+
+    /* (MpvWork *): the condition holds the address as an int */
+    src.work = (MpvWork *)GetArrayElemA0C_35A1C8(hn, 0x5D);
+    src.size = GetArrayElemA0C_35A1C8(hn, 0x5E);
     if (src.work == 0) {
         return;
     }
     if (src.size == 0) {
         return;
     }
-    if (*(int *)((char *)s1 + 0x78) != 0xC0) {
+    if (w->f78 != 0xC0) {
         return;
     }
-    if (MPV_DecodePicAtr(hn, &src, &out) != 0) {
+    if (MPV_DecodePicAtr(mpv, &src, &out) != 0) {
         return;
     }
-    *(int *)((char *)s1 + 0x74) = 2;
-    *(int *)((char *)s1 + 0x78) = 0xC8;
+    w->f74 = 2;
+    w->f78 = 0xC8;
 }
 
 __attribute__((section(".text.ADXSJD_ExecHndl")))

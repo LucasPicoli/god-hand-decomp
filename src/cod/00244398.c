@@ -5,11 +5,10 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void KillEffect(int a0, int a1, int a2);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void func_001D0108(cOmWeapon *self);
 
 /* Down step: start the down motion, kill the effects, then settle onto the

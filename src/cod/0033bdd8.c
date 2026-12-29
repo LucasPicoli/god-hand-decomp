@@ -1,6 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
-extern void *func_003A52F0(void *d, int c, unsigned int n);
+#include "godhand/newlibString.h"
 extern char D_003E9970[];
 extern char D_007588C0[];
 extern char D_007588C8[];

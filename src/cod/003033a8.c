@@ -46,7 +46,6 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
 }
 
 extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
-extern void MtxCopy(void *dst, void *src);
 extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);

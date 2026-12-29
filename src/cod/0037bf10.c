@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_0037BF10, start a voice pair for a sound request: take a channel node and a voice node,
  * link them, and when the request is sequenced find the channel's slot in D_0076CEC0 and start the sequence there. */
 #include "godhand/seqNode.h"
+#include "godhand/cSnd.h"
 
 extern int D_00773250[];
 extern char *SdeVmngOpenNml(void *a0);
@@ -13,7 +14,6 @@ extern int func_0037C630(SeqCmd *a0);
 extern int func_00373118(void *a0, int a1, int a2, int a3);
 extern int UpdateSequenceEntry_373298(void *a0, int a1);
 extern void func_003738A0(void *a0, int a1, float f12);
-extern void UpdateSequenceNodeWeighted_373560(void *a0, int a1, float f12);
 extern void func_003735E0(void *a0, int a1, float f12, float f13);
 
 __attribute__((section(".text.func_0037BF10")))

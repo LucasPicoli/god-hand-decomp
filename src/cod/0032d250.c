@@ -1,7 +1,7 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 extern void AIXP_Destroy(char *p);
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 extern void SVM_DelCbSvr(int a0, int a1);
 extern void AIXSJD_Finish(void);
 extern void ADXT_Finish(void);

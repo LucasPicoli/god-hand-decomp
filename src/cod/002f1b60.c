@@ -22,34 +22,34 @@ int func_002F1B60(EffModelObj *self)
     void *tex;
 
     if (func_00306C78(D_00741DC8.res, self->modelNo, &mdl, &tex) == 0) {
-        func_002D9F68(self, (int)D_0044ED00, self->modelNo);
+        func_002D9F68(self, D_0044ED00, self->modelNo);
         return 0;
     }
     self->model = CreateObj(EFFOBJ_MODEL_KIND, EFFOBJ_MODEL_ID);
     if (self->model == 0) {
-        func_002D9F68(self, (int)D_0044ED28);
+        func_002D9F68(self, D_0044ED28);
         return 0;
     }
     if (cGameObj_vt(self->model)->initial((char *)self->model + cGameObj_vt(self->model)->initialDelta) == 0) {
-        func_002D9F68(self, (int)D_0044ED48);
+        func_002D9F68(self, D_0044ED48);
         ReleaseObj((cObj *)self->model);
         return 0;
     }
     if (self->mode >= EFFOBJ_MODE_MAX) {
-        func_002D9F68(self, (int)D_0044ED68);
+        func_002D9F68(self, D_0044ED68);
         ReleaseObj((cObj *)self->model);
         return 0;
     }
     if (self->mode & EFFOBJ_MODE_T32) {
         tex = espSys_getEffT32Addr(D_007419A0, self->rec->t32Kind, self->t32Idx);
         if (tex == 0) {
-            func_002D9F68(self, (int)D_0044ED80);
+            func_002D9F68(self, D_0044ED80);
             ReleaseObj((cObj *)self->model);
             return 0;
         }
     }
     if (cModel_setupModel(self->model, mdl, tex, 0, 0) == 0) {
-        func_002D9F68(self, (int)D_0044EDA0);
+        func_002D9F68(self, D_0044EDA0);
         ReleaseObj((cObj *)self->model);
         return 0;
     }

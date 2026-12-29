@@ -5,8 +5,7 @@
 
 #include "godhand/objField.h"
 #include "godhand/cCollisionSolid.h"
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
-extern float Tramp_001F7DF8_00101E28(void *v);
+#include "godhand/sceVu0.h"
 
 static __inline__ void CopyVec3(float *d, float *s)
 {

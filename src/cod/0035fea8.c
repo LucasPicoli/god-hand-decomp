@@ -1,5 +1,6 @@
+#include "godhand/newlibString.h"
+
 extern char D_003EE800[];
-extern void *func_003A52F0(void *, int, int);
 extern void func_00360710(int);
 
 __attribute__((section(".text.sfxzmv_InitLibWork")))

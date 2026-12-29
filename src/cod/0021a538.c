@@ -35,6 +35,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
 
 /* The game level, 1..CORESAVE_LEVEL_NUM; the top level swaps in a harder second motion. */
 #define GAME_LEVEL()   cCoreSave_getGameLevel(&D_00569B70)
@@ -48,8 +49,6 @@ extern int func_0012C4F0(void *a0);
 extern void Obj1D00_SetState_7_C_a1(void *self, int arg);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 extern void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
 extern float Adjust_theta(float angle);
 extern float Turn_dest(const float *from, float cur, const float *to, float max);
 
@@ -3158,8 +3157,8 @@ block_172:
             self->rot.y = Adjust_theta(temp_f1_3);
         }
         if (moveMotion(self) != 0) {
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (Obj0000_IsSet_Field_15F4_Bit_1000_12C530(player) == 0) {
                 func_002705D8(self);
             } else {
@@ -3167,8 +3166,8 @@ block_172:
             }
         } else {
             self->nullSpeed.z = self->nullSpeed.z * self->timer3;
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         default:                                    /* switch 1 */
             if (self->timerB == 0) {
                 if (self->emNo == 0x222) {

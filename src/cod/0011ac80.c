@@ -2,12 +2,11 @@
 
 extern void *Getplayer(void);
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern unsigned int irand(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 extern void func_0012C348(void *a0, int a1);
@@ -58,8 +57,8 @@ void func_00239570(void *a0)
             s0->step = 0; s0->stepArg = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
-        cObjBase_addNullSpeed(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+        cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
 }
@@ -93,8 +92,8 @@ void func_0011AC80(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     func_00123938(s1, 1);

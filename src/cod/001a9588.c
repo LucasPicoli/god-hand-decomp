@@ -6,6 +6,7 @@
 #include "godhand/Slot2.h"
 #include "godhand/cMessDrawFont.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cOmSub.h"
 
 extern void func_002B0208(cMessDrawFont *self, void *cmd);
 extern void PosObj_forwardSpan(cMessDrawFont *self, void *cmd);
@@ -26,15 +27,13 @@ int cEm00_setPosA(cEm00 *self, cVec *pos) {
 /* Aim the object along `dir`, start the scripted move on its move record and put it in mode 1. */
 
 
-#define COMB2_MOVE_DROP  (-50.0f)       /* third move parameter */
-
-extern void cOmSub_initMove3_y(void *dst, void *obj, int idx, int a3,
-                               float f12, float f13, float f14);
+#define COMB2_MOVE_DROP  (-50.0f)       /* the move's lowY */
 
 __attribute__((section(".text.cOmb2_SetMove")))
-void cOmb2_SetMove(cOmb2 *self, cVec *rot, int moveArg, float rate) {
+void cOmb2_SetMove(cOmb2 *self, const cVec *rot, const cVec *dir, float rate) {
     cVec_copy3(&self->base.rot, rot);
-    cOmSub_initMove3_y(self->move, self, -1, moveArg, rate, COMB2_MOVE_DROP, 0.0f);
+    /* casts: the move record is kept as bytes; an object is a cObj */
+    cOmSub_initMove3_y((cOmSub *)self->move, (struct cObj *)self, -1, dir, rate, COMB2_MOVE_DROP, 0.0f);
     self->base.mode = COMB2_MODE_MOVE;
 }
 

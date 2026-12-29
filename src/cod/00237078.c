@@ -7,10 +7,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void func_002DB770(void);
 extern char D_007474A0[];
 
@@ -73,8 +72,8 @@ void func_00237078(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->unk56A != 0) {
             (s0->unk56A)--;
         } else {
@@ -117,8 +116,8 @@ void func_00237078(void *a0)
         }
         if (moveMotion(s0) != 0)
             func_002705D8(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->seqFlags & 1) {
             CEM00_VCALL(s0, hit, 0x14, 0, 0, 0);
             if (s0->hp <= 0)

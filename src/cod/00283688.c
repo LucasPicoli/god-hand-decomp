@@ -8,6 +8,7 @@
 #include "godhand/cVec.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cloth.h"
+#include "godhand/mtx.h"
 
 extern unsigned int D_00747A78;
 extern void cModel_calcParts(void *model);
@@ -21,7 +22,6 @@ extern void func_002FBED0(void *self);
 extern void *cCamera_getScreenPos(void *dst, void *camera, void *world);
 extern void *D_005CAFF0;
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
-extern void MtxCopy(void *dst, void *src);
 extern void func_00147C88(void *a0, void *a1, int a2);
 
 /* sn-2.95.3-136 */

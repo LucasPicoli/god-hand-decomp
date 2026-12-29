@@ -3377,7 +3377,6 @@
 !include/godhand/sfadxtHn.h
 !include/godhand/devPath.h
 !include/godhand/ac3Hdr.h
-!include/godhand/tweenSet.h
 !include/godhand/timerCounter.h
 !include/godhand/sftrnHn.h
 !include/godhand/sfdSys.h
@@ -5032,7 +5031,6 @@
 !include/godhand/sceFs.h
 !include/godhand/typeinfo.h
 !include/godhand/cOl29.h
-!include/godhand/cOmScrfix.h
 !include/godhand/cVecOps.h
 !include/godhand/espLight.h
 !include/godhand/fClamp.h

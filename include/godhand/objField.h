@@ -10,10 +10,6 @@
  * CopyVec3 helpers in the carved TU 0014b6f8.c, ForwardVec3At30_147C60 in
  * 00124f60.c. Each definition includes this header, so a drifted prototype
  * fails to compile.
- *
- * GetField_54_173900 is not here on purpose: callers declare it returning int
- * and the definition returns unsigned char, and one prototype would change
- * what the callers compile to.
  */
 #ifndef GODHAND_OBJFIELD_H
 #define GODHAND_OBJFIELD_H
@@ -39,6 +35,9 @@ extern void Obj0000_Set_Field_50_173998(void *rec, void *value);
 
 /* Store the low byte of value at offset 0x54 of rec. */
 extern void Obj0000_Set_Byte_54(void *rec, int value);
+
+/* The byte at offset 0x54 of rec. It returns int: the callers compare $v0 as it comes back. */
+extern int GetField_54_173900(void *rec);
 
 /* Copy x, y and z from src into the vector at offset 0x20 of rec. */
 extern void CopyVec3ToField20_173908(char *rec, float *src);

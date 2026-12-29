@@ -6,6 +6,7 @@
 #include "godhand/player.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
 
 extern int D_003C2F84;
 extern int D_003C2558;

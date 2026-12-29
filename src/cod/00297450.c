@@ -1,7 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cEvent.h"
+#include "godhand/newlibStdio.h"
 
-extern void func_003A6C58(void *a0, void *a1, void *a2);
 extern int D_00747A30;
 extern unsigned char D_0044A920[];
 extern unsigned char D_0044A940[];

@@ -135,6 +135,25 @@
         }                                                       \
     }
 
+/* CVEC_SET_SUB with tmp_ zeroed in its own statement: a_ and b_ live one instruction longer,
+ * which changes the registers (cObjBase_turnToward, func_00262AA8). */
+#define CVEC_SET_SUB_Z(d, a, b)                                 \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        if (&(d) != r_) {                                       \
+            (d).x = ret_.x;                                     \
+            (d).y = ret_.y;                                     \
+            (d).z = ret_.z;                                     \
+        }                                                       \
+    }
+
 /* d = *a + *b; (operator+: a copy of *a with *b added in place, returned
  * through its return slot, then operator=, xyz only). t_ is the pointer the
  * returned copy is read through; retail forms it before the first load. */

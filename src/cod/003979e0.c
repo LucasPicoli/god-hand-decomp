@@ -1,11 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/libpad.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 
 extern void func_003B1F28(const char *fmt, ...);
 extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize, void *rbuf, int rsize,
                          void *efunc, void *epara);
-extern void *func_003A52F0(void *dst, int c, int n);
 
 /* Opens a pad on the caller's 64-byte aligned area of two DMA frames: resets both frames, asks the
  * IOP for the port (command 1) and fills in the slot's state. Returns the IOP's result, or 0 when

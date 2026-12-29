@@ -5,9 +5,7 @@
 #include "godhand/cVec.h"
 #include "godhand/motion.h"
 #include "godhand/rand.h"
-
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
+#include "godhand/cObjBaseFn.h"
 
 #define GAME_LEVEL_HARD         3
 

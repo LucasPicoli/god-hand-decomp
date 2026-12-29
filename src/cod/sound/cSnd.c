@@ -18,8 +18,7 @@ int cSnd_SeCall(cSnd *self, int slot, short key1, float *pos, unsigned int idA, 
         return 0;
     if (pos == 0)
         return cSndSeVoice_StartAtOrigin(voice, (short)slot, key1, (short)idA, (short)idB, 0, 0);
-    /* cast: cSndSeVoice_BindMtx takes the address as an int (002cd310.c:96) */
-    return cSndSeVoice_BindMtx(voice, (short)slot, key1, (int)pos, idA, idB);
+    return cSndSeVoice_BindMtx(voice, (short)slot, key1, pos, idA, idB);
 }
 
 /* Finds the first emergency-pool slot whose entry is alive, belongs to this owner and is not busy. */

@@ -2,8 +2,6 @@
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
 
-extern cVec D_00568050;
-
 __attribute__((section(".text.func_001D4B78")))
 void func_001D4B78(void *p, int id)
 {
@@ -39,22 +37,22 @@ void func_001D4B78(void *p, int id)
         q->z = 0.0f;
         q->w = 1.0f;
         q++;
-        ((cVec *)D_00568060)->x = 0.08f;
-        ((cVec *)D_00568060)->y = 0.12f;
-        ((cVec *)D_00568060)->z = 0.0f;
-        ((cVec *)D_00568060)->w = 1.0f;
-        ((cVec *)D_00568070)->x = -0.25f;
-        ((cVec *)D_00568070)->y = 0.12f;
-        ((cVec *)D_00568070)->z = 0.0f;
-        ((cVec *)D_00568070)->w = 1.0f;
+        D_00568060.x = 0.08f;
+        D_00568060.y = 0.12f;
+        D_00568060.z = 0.0f;
+        D_00568060.w = 1.0f;
+        D_00568070.x = -0.25f;
+        D_00568070.y = 0.12f;
+        D_00568070.z = 0.0f;
+        D_00568070.w = 1.0f;
         q->x = 0.39000005f;
         q->y = 0.12f;
         q->z = 0.0f;
         q->w = 1.0f;
-        ((cVec *)D_005680E0)->x = -0.25f;
-        ((cVec *)D_005680E0)->y = -0.05f;
-        ((cVec *)D_005680E0)->z = 0.0f;
-        ((cVec *)D_005680E0)->w = 1.0f;
+        D_005680E0.x = -0.25f;
+        D_005680E0.y = -0.05f;
+        D_005680E0.z = 0.0f;
+        D_005680E0.w = 1.0f;
         r = D_005680F0;
         r->x = -0.25f;
         r->y = -0.05f;

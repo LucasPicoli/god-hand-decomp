@@ -4,6 +4,7 @@
 #include "godhand/criSj.h"
 #include "godhand/eeKernel.h"
 #include "godhand/sftim.h"
+#include "godhand/newlibStdio.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -33,7 +34,7 @@ extern void SFTIM_GetTime(void *a, void *b, void *c);
 extern void *getElemInfPtr(int a0, int a1);
 extern int isEnableVidFtr(int a0, void *a1);
 extern int D_003D84B4;
-extern int D_004541C0;
+extern char D_004541C0[];
 extern void ADXT_Stop(void);
 extern void Forward33B658_325C60(void);
 extern void PL2ENC_Destroy(void *);
@@ -430,7 +431,7 @@ void dtx_def_sndcbf(int a0, char *a1, int a2) {
     for (i = 0; i < a2; i++) {
         a1[i] = (char)-0x56;
     }
-    func_003A6C58(a1, &D_004541C0, D_003D84B4);
+    func_003A6C58(a1, D_004541C0, D_003D84B4);
     D_003D84B4 = D_003D84B4 + 1;
 }
 

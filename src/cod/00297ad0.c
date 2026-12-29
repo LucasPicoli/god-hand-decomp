@@ -18,8 +18,9 @@ void cEvent_clearCutEntry(void) {
 
 /* Look up an object for the cutscene by id: forward to the stripped finder. */
 __attribute__((section(".text.cEvent_getObjPtr")))
-int cEvent_getObjPtr(void *unusedThis, unsigned short id, unsigned char type) {
-    return cEvent_nullHookI(cEvent_nullStr00, id, type);
+struct cObj *cEvent_getObjPtr(cEvent *self, unsigned short kind, unsigned char no) {
+    /* the cast: the stripped hooks are declared as returning int */
+    return (struct cObj *)cEvent_nullHookI(cEvent_nullStr00, kind, no);
 }
 
 /* Free the cutscene work: run the three stripped release hooks, but only

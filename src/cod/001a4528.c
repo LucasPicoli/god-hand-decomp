@@ -7,9 +7,9 @@
 #include "godhand/Poker.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/PanelObj.h"
+#include "godhand/sceVu0.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *src);
 extern void func_001B76D8(void *self);
 extern long D_00747640;
 extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);

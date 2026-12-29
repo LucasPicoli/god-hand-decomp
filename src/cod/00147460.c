@@ -1,5 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/stageSet.h"
 
 extern void cIDBase_trans(void *);
 extern void func_00155AE8(int pkt, int id, int buf);
@@ -42,9 +43,10 @@ int Forward149400_1492E8(int a0) {
 }
 
 __attribute__((section(".text.GetActiveState_149310")))
-int GetActiveState_149310(void) {
+struct cModelNode *GetActiveState_149310(void) {
     if (D_00747A34 & 0x40000) {
         return 0;
     }
-    return EntPool_allocClear(D_00466448);
+    /* the cast: globals.h declares the pool as char[] */
+    return EntPool_allocClear((struct EntPool *)D_00466448);
 }

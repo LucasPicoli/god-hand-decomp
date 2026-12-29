@@ -10,6 +10,7 @@
 
 #include "godhand/cVec.h"
 #include "godhand/criStm.h"          /* memset (func_003A52F0) */
+#include "godhand/newlibString.h"
 
 typedef struct ClothSphere {
     unsigned short type;                /* 0x00 1: a cylinder from boneA's point to boneB's, else a
@@ -30,6 +31,8 @@ extern ClothSphere D_00460E00[12];
 extern ClothSphere D_00461040[11];
 extern ClothSphere D_00461250[7];
 extern ClothSphere D_004613A0[12];
+/* Four spheres func_00283C70 fills in. */
+extern ClothSphere D_00585660[4];
 
 /* The record's constructor: cleared, then the two bones, the blend, the radius,
  * ofsA and ofsB. A macro because as an inline function the float constants

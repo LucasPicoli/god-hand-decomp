@@ -3,7 +3,22 @@
 #ifndef GODHAND_DRAWQUEUE_H
 #define GODHAND_DRAWQUEUE_H
 
-extern char D_00754C80[];               /* the draw queue */
+/* One list of the queue: a DMA tag per priority, the highest priority first (0x14FF28). */
+typedef struct DrawList {
+    unsigned long (*tag)[2];            /* 0x00 num tags of 16 bytes */
+    char unk04[0x1C];
+    unsigned int num;                   /* 0x20 */
+} DrawList;
+
+typedef struct DrawQueue {
+    char unk000[0xB00];
+    DrawList *list[10][2];              /* 0xB00 by kind, and by the frame's half (D_007476B0) */
+} DrawQueue;
+
+extern char D_00754C80[];               /* the draw queue, a DrawQueue */
+
+/* Link the packets start..end in after list's tag for priority prio. */
+void func_0014FF00(DrawList *list, unsigned int prio, void *start, void *end);
 
 /* Take size bytes from this frame's packet heap; 0 when it is full. */
 void *PostInc_D_00566E10_0015B0F0_15B0F0(int size);

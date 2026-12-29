@@ -5,10 +5,10 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
 
 extern void cBgmData_Reset(cBgmData *);
 extern int cBgmData_AddLoadBits(cBgmData *, int);
-extern int func_003A6C58(char *buf, const char *fmt, ...);
 
 __attribute__((section(".text.cBgmData_LoadNumbered")))
 int cBgmData_LoadNumbered(cBgmData *d, int kind, int req)

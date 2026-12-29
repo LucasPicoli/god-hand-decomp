@@ -2,6 +2,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObj.h"
 #include "godhand/heapArena.h"
+#include "godhand/newlibString.h"
 
 extern char D_005864F0[];
 extern char *Getplayer();
@@ -9,7 +10,6 @@ extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
 extern int cEmManage_CkPlCatched(void *p);
 extern void func_00129718(void *a, void *b, int c);
 extern int D_00747A34;
-extern void func_003A52F0(void *, int, int);
 
 __attribute__((section(".text.func_002DD480")))
 void func_002DD480(cGameObj *a0) {

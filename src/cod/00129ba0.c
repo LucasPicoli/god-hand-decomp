@@ -5,6 +5,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/player.h"
 #include "godhand/heapArena.h"
+#include "godhand/sceVu0.h"
 
 extern void __builtin_delete(void *p);
 extern char D_0044E538[];
@@ -17,7 +18,6 @@ extern void NoOp_28E418(void *);
 extern void func_0028EB88(void *, int);
 extern char D_00580D20[];
 extern void cDataManager_addPinnedData(void *mgr, int id, void *data);
-extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *v);
 
 /* Tick down the button's countdown (0x32) while its state (0x36) is 1;
  * when the countdown is spent, call cActionButtonEnt_reset. */

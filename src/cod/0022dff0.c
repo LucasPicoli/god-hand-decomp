@@ -6,14 +6,13 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
 extern int moveMotion(void *a0);
 extern float Adjust_theta(float f12);
 extern void MtxInitRotY(void *a0, float f12);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int cCoreSave_getGameLevel(void *a0);
 extern void func_00274FE8(void *a0);
 extern unsigned char D_00462FC0[];
@@ -243,8 +242,8 @@ void cEm00_stepFollowFoe(cEm00 *self)
         }
 tail:
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     case 6:
         res = EM_RES(self);
@@ -261,8 +260,8 @@ tail:
         }
         one = 1.0f;
         moveMotion(self);
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         self->timer = self->timer - self->speedRate;
         if (self->timer <= 0.0f) {
             self->step = 8;
@@ -285,8 +284,8 @@ tail:
             func_00274FE8(self);
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(self, one);
-        cObjBase_addNullSpeed(self, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+        cObjBase_addNullSpeed((cObjBase *)self, one);
         break;
     }
 }

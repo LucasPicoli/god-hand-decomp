@@ -4,9 +4,9 @@
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/newlibString.h"
 
 extern void InitAllocBuffer_14FE08(void *a0, int a1);
-extern void func_003A52F0(void *d, int c, int n);
 extern void func_0031A300(void *a0, int a1, void *a2);
 extern void func_0031A320(void *a0, int a1);
 extern void SetCustomIDSlotNumber_1F4C40(void *a0, int a1, int a2, int a3);

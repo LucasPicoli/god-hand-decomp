@@ -4,11 +4,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
-extern void cObjBase_addNullSpeed(void *a0, float s);
 extern void *Getplayer(void);
 extern int irand(void);
 extern void func_0026DB00(void *a0, int a1, int a2);
@@ -45,8 +44,8 @@ __attribute__((section(".text.func_0025FCF8"))) void func_0025FCF8(cEm00 *self)
                 *(unsigned char *)(s1 + 0x2F7) = 0;
             } else {
                 one = 1.0f;
-                cObjBase_addNullSpeed_Rotation(s1, one);
-                cObjBase_addNullSpeed(s1, one);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+                cObjBase_addNullSpeed((cObjBase *)s1, one);
             }
             break;
     }
@@ -97,8 +96,8 @@ __attribute__((section(".text.func_0024B218"))) void func_0024B218(cEm00 *self)
                 self->stepArg = 0;
             }
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(self, one);
-            cObjBase_addNullSpeed(self, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
+            cObjBase_addNullSpeed((cObjBase *)self, one);
             break;
     }
     if (self->seqFlags & 1) {

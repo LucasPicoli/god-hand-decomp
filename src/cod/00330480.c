@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern int D_003DA380[4];
 extern void func_003350F0(int *out, char *name, int tbl, int num);

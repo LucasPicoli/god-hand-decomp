@@ -1,8 +1,7 @@
 /* cygnus-2.96 */
 #include "godhand/globals.h"
 #include "godhand/ADXStm.h"
-
-extern void *func_003A52F0(void *, int, int);
+#include "godhand/newlibString.h"
 
 __attribute__((section(".text.ADXSTM_Init")))
 int ADXSTM_Init(void)

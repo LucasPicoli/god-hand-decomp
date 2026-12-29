@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/espSys.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
-extern void func_003A6C58(void *a0, void *a1, ...);
 
 /* sn-2.95.3-136 */
 

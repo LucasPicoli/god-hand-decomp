@@ -5,12 +5,11 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
+#include "godhand/sceVu0.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern float fRand1_1(void);
 extern float fRand0_1(void);
-extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -74,8 +73,8 @@ void func_0025D678(void *a0)
         if (moveMotion(s0) != 0) {
             (s0->step)++;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 2:
     {
@@ -99,8 +98,8 @@ void func_0025D678(void *a0)
         VU0_VADD_XYZ_IP(p0, 0, q);
     }
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s0->seqFlags & 1) {
             if (s0->timerA != 0) {
 
@@ -153,8 +152,8 @@ void func_0025D678(void *a0)
             }
             func_002705D8(s0);
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     case 6:
     {
@@ -192,8 +191,8 @@ void func_0025D678(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
 

@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_002D9F68(void *, int, ...);
+#include "godhand/espSys.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -47,7 +46,7 @@ void func_003002B0(char *o, char *w) {
         *(long *)(w + 0) = 0x8000000006L;
         break;
     default:
-        func_002D9F68(o, (int)&D_0044FA38, *(unsigned char *)(o + 0x102), t);
+        func_002D9F68(o, D_0044FA38, *(unsigned char *)(o + 0x102), t);
         break;
     }
     *(long *)(w + 8) = 0x42;

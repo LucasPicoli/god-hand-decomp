@@ -9,11 +9,10 @@
 #include "godhand/capVu0.h"
 #include "godhand/player.h"
 #include "godhand/vu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 
 #define EM_GRAB_TURN_RATE   0.19634955f     /* pi / 16 per frame, scaled by the speed rate */
 #define EM_GRAB_FAR         99999.9f        /* posB before the first frame of the hold */

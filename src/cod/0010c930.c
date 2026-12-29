@@ -6,11 +6,10 @@
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void cPlCamera_setCamUpdate(struct cPlCamera *self, int snap);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cEm00_startJumpSetup(void *a0);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
@@ -89,8 +88,8 @@ void func_0010C930(void *a0)
             s0->rot.y = Adjust_theta(s0->rot.y);
         }
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     if (func_00123938(s0, 0) == 0) {
@@ -186,8 +185,8 @@ void func_00117F78(void *a0)
             s1->step = 0;
             s1->stepArg = 0;
         }
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
 }

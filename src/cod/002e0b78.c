@@ -1,9 +1,9 @@
 /* sn-2.95.3-136: func_002E0B78, vprintf a message into the shared buffer at a given glyph size. */
 #include "godhand/fileBuf.h"
+#include "godhand/newlibStdio.h"
 
 extern int func_002E0AD8(int);
 extern int func_002E0AE0(int);
-extern int vsprintf(char *buf, const char *fmt, char *args);
 extern int func_002E0B18(int, int);
 
 __attribute__((section(".text.func_002E0B78")))

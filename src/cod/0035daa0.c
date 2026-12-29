@@ -1,7 +1,8 @@
+#include "godhand/newlibString.h"
+
 typedef struct { char c[32]; } Name32;
 
 extern int isEffectiveObj(char *hn);
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 
 __attribute__((section(".text.SFH_AnlyHdrToolInf")))
 int SFH_AnlyHdrToolInf(char *hn, char *out)

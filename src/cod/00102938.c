@@ -7,14 +7,13 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObj.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
 float step, float start, int flags);
 
 extern unsigned int fptoui(float f);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float s);
 extern unsigned int irand(void);
 extern void *Getplayer(void);
 extern float Adjust_theta(float f12);
@@ -74,7 +73,7 @@ void func_00288A58(void *a0)
             s0->phase = 2;
         } else {
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s0, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
             cObjBase_addNullSpeed(s0, one);
         }
         break;
@@ -120,7 +119,7 @@ void func_0011A530(void *a0)
     case 1:
         one = 1.0f;
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
         cObjBase_addNullSpeed(s0, one);
         break;
     }
@@ -179,7 +178,7 @@ void func_00102CB0(void *a0)
             *(char *)((char *)s0 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
         cObjBase_addNullSpeed(s0, one);
         break;
     }
@@ -218,7 +217,7 @@ void func_00102938(void *a0)
         }
         one = 1.0f;
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
         cObjBase_addNullSpeed(s0, one);
         break;
     }
@@ -265,7 +264,7 @@ void func_0024AA68(void *a0)
             *(char *)((char *)s0 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s0, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
         cObjBase_addNullSpeed(s0, one);
         break;
     }

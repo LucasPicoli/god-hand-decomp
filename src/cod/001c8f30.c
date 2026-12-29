@@ -4,8 +4,6 @@
 #include "godhand/drawQueue.h"
 
 extern void __unpack_f(float *, int *);
-extern int D_007476B0;
-extern void func_0014FF00(int a0, int a1, int a2, int a3);
 extern void func_002B6400(void *a0);
 extern int D_007858B8;
 extern unsigned char D_00785878[];
@@ -33,9 +31,7 @@ unsigned int fptoui(float f12) {
 __attribute__((section(".text.func_0031A600")))
 void func_0031A600(void *queue, int kind, int prio, void *packet) {
     if (kind < 0xA) {
-        /* casts: the queue is read as bytes; the packet is passed on as an int */
-        func_0014FF00(*(int *)((char *)queue + (((D_007476B0 & 1) << 2) + (kind << 3)) + 0xB00),
-                      prio, (int)packet, (int)packet);
+        func_0014FF00(((DrawQueue *)queue)->list[kind][D_007476B0 & 1], prio, packet, packet);
     }
 }
 

@@ -4,10 +4,9 @@
 
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
 extern float Adjust_theta(float f12);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern void cEm00_startJumpSetup(void *a0);
 
 extern float Turn_dest_dir(float f12, float f13, float f14);
@@ -73,8 +72,8 @@ void func_0010C300(void *a0)
                 s0->rot.y = Adjust_theta(s0->rot.y);
             }
             moveMotion(s0);
-            cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-            cObjBase_addNullSpeed(s0, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         } else {
             v = Turn_dest_dir(s0->rot.y, *(float *)((char *)s0 + 0x15FC), 0.39269909f);
             s0->rot.y = s0->rot.y + v;

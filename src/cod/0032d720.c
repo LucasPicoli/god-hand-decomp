@@ -1,6 +1,7 @@
 #include "godhand/criSj.h"
 #include "godhand/mwPly.h"
 #include "godhand/globals.h"
+#include "godhand/newlibString.h"
 typedef struct AdxtHn {
     char used;
     char pad1[2];
@@ -22,7 +23,6 @@ extern void aixp_destroy_track(AdxtHn *adxt);
 extern void Obj33F8_Tramp_0033B658_FC70(void);
 extern void Obj33F8_Tramp_0033B670_FC88(void);
 extern void func_0032F428(void *sjf);
-extern void *func_003A52F0(void *p, int c, int n);
 
 __attribute__((section(".text.AIXP_Destroy")))
 void AIXP_Destroy(AdxtHn *adxt)

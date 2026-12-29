@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_002E0DE8();
 extern void func_00380720();

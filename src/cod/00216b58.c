@@ -5,11 +5,10 @@
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/capVu0.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern unsigned int irand(void);
 extern void func_0026B4E8(void *a0);
 
@@ -113,8 +112,8 @@ __attribute__((section(".text.func_00216B58"))) void func_00216B58(cEm00 *self)
             if (moveMotion(s1) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) += 1;
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         case 2: {
             *(int *)(s1 + 0x17D0) = irand() % 5;
@@ -148,8 +147,8 @@ __attribute__((section(".text.func_00216B58"))) void func_00216B58(cEm00 *self)
             char *p;
 
             moveMotion(s1);
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             p = *(char **)(s1 + 0x700);
             if (p != 0 &&
                 capVu0MagnitudeSqXZ(*(void **)(p + 0xF0), *(void **)(s1 + 0xF0)) < 2.25f) {
@@ -221,8 +220,8 @@ __attribute__((section(".text.func_00216B58"))) void func_00216B58(cEm00 *self)
             a6_end:
                 func_002705D8(s1);
             }
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             break;
         }
     }

@@ -6,16 +6,14 @@
 #include "godhand/criStm.h"
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
+#include "godhand/globals.h"
 
-extern int D_003EC7DC;
 extern int D_007588C0[2];
 extern int D_003DECFC;
 extern int D_003DED00;
 extern void (*D_007588C8[2])();
 extern void (*D_003E9D24)(int);
 extern void (*D_003E9D2C)(int);
-extern void (*D_003EC454)(int, int);
-extern int D_003EC458;
 extern void (*D_003DA4C4)(int, int);
 extern int D_003DA4C8;
 extern int D_003DA4CC;
@@ -285,10 +283,11 @@ int func_00328140(int a0) {
 }
 
 __attribute__((section(".text.func_003281C8")))
-int func_003281C8(int a0) {
+int func_003281C8(ADXStm *stm) {
     int r;
-    Obj3290_Tramp_0033E6A8_9070(a0);
-    r = adxstm_Start(a0);
+    /* (int): the forward's argument, which it does not read */
+    Obj3290_Tramp_0033E6A8_9070((int)stm);
+    r = adxstm_Start(stm);
     Obj3290_Tramp_0033E6B0_9088();
     return r;
 }
@@ -502,11 +501,11 @@ int SFAOAP_Create(void *a0)
 }
 
 __attribute__((section(".text.adxstm_Start")))
-int adxstm_Start(void *a0)
+int adxstm_Start(ADXStm *stm)
 {
 	Obj3290_Tramp_0033E678_9028();
-	adxstm_start_sub(a0);
-	*(int *)((char *)a0 + 0x5C) = 0xFFFFF;
+	adxstm_start_sub(stm);
+	stm->limit = ADXSTM_NO_LIMIT;
 	Obj3290_Tramp_0033E690_9040();
 	return 1;
 }

@@ -116,6 +116,7 @@ typedef struct GameWork {
 typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 
 extern GameWork D_007474A0;
+extern unsigned short D_00747A50;       /* its room, under its own symbol */
 
 /* A room id's high byte, its area: retail reads it as a byte (lbu 0x2D0F60, 0x2A6B6C). */
 #define ROOM_AREA(room) (((unsigned char *)&(room))[1])

@@ -4,9 +4,8 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
@@ -67,8 +66,8 @@ void func_0025CCC0(void *a0)
         if (moveMotion(s0) != 0) {
             (s0->step)++;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     case 2:
@@ -96,8 +95,8 @@ void func_0025CCC0(void *a0)
         p0 = s0->pos;
         VU0_VADD_XYZ_IP(p0, 0, q);
         moveMotion(s0);
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         s0->step = s1->step;
         break;
     }
@@ -127,8 +126,8 @@ void func_0025CCC0(void *a0)
             s0->stepArg = 0;
             return;
         }
-        cObjBase_addNullSpeed_Rotation(s0, 1.0f);
-        cObjBase_addNullSpeed(s0, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         break;
     }
     default:

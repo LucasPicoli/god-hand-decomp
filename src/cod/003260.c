@@ -3,6 +3,7 @@
 #include "godhand/adxsjd.h"
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 /* ── Forward declarations for called external functions ─────────────────── */
 extern void PS2RNA_SetupVoice(void);
@@ -14,14 +15,9 @@ extern void PS2RNA_ResetSpu2CoreNo(int a0);
 extern void PS2RNA_Init(void);
 extern void PS2RNA_Finish(void);
 extern void func_00337DE0(void);
-extern void PS2RNA_SetTransSw(RnaObj *rna, int sw);
 extern void PS2RNA_Destroy();  /* K&R: accepts any args */
-extern void PS2RNA_SetPlaySw(RnaObj *rna, int sw);
-extern int PS2RNA_GetNumData(RnaObj *rna);
 extern int PS2RNA_GetNumRoom(int *a0);
 extern void PS2RNA_ExecServer(void);
-extern void PS2RNA_SetNumChan(RnaObj *rna, int nch);
-extern void PS2RNA_SetSfreq(RnaObj *rna, int sfreq);
 extern void PS2RNA_SetOutVol(void);
 extern void PS2RNA_SetOutPan(int, int, int);
 extern void PS2RNA_SetOutBalance(int, int);
@@ -41,7 +37,6 @@ void func_00326020(int v) {
     Obj0000_Set_D_003DA394_335348(v);
     Obj0000_Set_D_003D9DD8_3331C0(v);
 }
-extern void vsprintf(void *a0, const void *a1, void *a2);
 extern void func_003B1F28();
 
 __attribute__((section(".text.ADXPS2_PrintfErr")))

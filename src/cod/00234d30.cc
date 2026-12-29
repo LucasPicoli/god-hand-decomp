@@ -468,7 +468,7 @@ void func_00234D30(cEm00 *self)
         break;
     case 0x264:
         if (self->seqFlags & 0x10)
-            func_00271298((char *)self); /* (char *): its definition takes one */
+            func_00271298(self);
         break;
     }
     if (self->seqFlags & 3)

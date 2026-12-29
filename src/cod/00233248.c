@@ -5,11 +5,10 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
@@ -144,14 +143,14 @@ void func_00233248(void *arg0)
             s1->rot.y = Adjust_theta(s1->rot.y);
         }
         if (moveMotion(s1) != 0) {
-            cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-            cObjBase_addNullSpeed(s1, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
             func_002705D8(s1);
             return;
         }
         s1->nullSpeed.z = s1->nullSpeed.z * *(float *)((char *)s1 + 0x608);
-        cObjBase_addNullSpeed_Rotation(s1, 1.0f);
-        cObjBase_addNullSpeed(s1, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
     if (s1->emNo == 0x222) {

@@ -4,6 +4,8 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/cDvd.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/sndBank.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -14,9 +16,9 @@ extern void cSeData_SelectHeap(cSeData *);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern char D_00603A40[];
 
-/* Load bank bankId from the file named by arg; 1 when the data arrived. */
+/* Load bank bankId from the file called file; 1 when the data arrived. */
 __attribute__((section(".text.cSeData_LoadFile")))
-int cSeData_LoadFile(cSeData *d, int bankId, int arg)
+int cSeData_LoadFile(cSeData *d, int bankId, char *file)
 {
     char name[0x40];
 
@@ -29,7 +31,7 @@ int cSeData_LoadFile(cSeData *d, int bankId, int arg)
     d->state = 1;
     d->owner = 0x7FFFFFFF;
     cSeData_SelectHeap(d);
-    func_003A6C58(name, D_0044CF68, arg);
+    func_003A6C58(name, D_0044CF68, file);
     /* (void **): ReadAlloc's out-parameter is void ** (retail PPv); buf is a cSeBuf * */
     if (cDvd_FileExist(&D_00583F20, name) == 0 ||
         (d->f38 = cDvd_ReadAlloc(&D_00583F20, name, (void **)&d->buf, d->pool, 0, 0, 0, 0)) == 0 ||
@@ -73,7 +75,7 @@ int cSeData_CheckImage(cSeData *d)
         d->buf->relocated = 1;
     }
     b = d->buf;
-    d->f14 = b->f10;
+    d->f14 = (SndBankHdr *)b->f10;       /* rebased above */
     if (d->owner == 0x7FFFFFFF)
         d->owner = b->f08;
     d->f28 = d->bankId + 0x82;

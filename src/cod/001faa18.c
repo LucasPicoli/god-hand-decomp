@@ -28,12 +28,8 @@ void cCoreSave_addKeyNum(cCoreSave *self, int n) {
 /* clone */
 
 __attribute__((section(".text.func_0026E7A8")))
-void func_0026E7A8(char *a0, float *a1) {
-    float *p = (float*)(a0 + 0x1660);
-    if (p == a1) return;
-    *(float*)(a0 + 0x1660) = a1[0];
-    p[1] = a1[1];
-    p[2] = a1[2];
+void func_0026E7A8(cEm00 *self, const cVec *pos) {
+    cVec_copy3(&self->keepPos, pos);
 }
 
 /* clone */

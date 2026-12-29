@@ -1,6 +1,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,8 +11,6 @@ extern void func_002726F8(void *a0);
 extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern int moveMotion(void *a0);
 extern void func_00274FE8(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -253,8 +252,8 @@ __attribute__((section(".text.func_00257560"))) void func_00257560(cEm00 *self)
                 }
             } else {
                 one = 1.0f;
-                cObjBase_addNullSpeed_Rotation(s2, one);
-                cObjBase_addNullSpeed(s2, one);
+                cObjBase_addNullSpeed_Rotation((cObjBase *)s2, one);
+                cObjBase_addNullSpeed((cObjBase *)s2, one);
             }
             break;
         }

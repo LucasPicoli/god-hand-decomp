@@ -5,6 +5,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern void CustomIDWork_SetMoveOffsetPosYSin(CustomIDWork *self, int amp, unsigned short frames);
 extern void CustomIDWork_ResetMoveOffsetPos(CustomIDWork *self);

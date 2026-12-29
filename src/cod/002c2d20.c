@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern void cSceAtManager_refreshUnit(void *, void *);
 extern void func_002C2EF8(void *, void *);
-extern void func_003A6C58(void *, void *, ...);
 extern int SearchCameraData(void *);
 
 /* sn-2.95.3-136 matched TU. */
@@ -33,7 +33,7 @@ void cSceAtManager_initUnitStates(void *o) {
             *(unsigned char *)(p + 0x3A) = 2;
             *(unsigned char *)(p + 0x39) = 1;
             if (*(unsigned short *)(p + 0x64) != 0) {
-                func_003A6C58(buf, &D_0044C238, *(unsigned short *)(p + 0x64) - 1);
+                func_003A6C58(buf, D_0044C238, *(unsigned short *)(p + 0x64) - 1);
                 *(int *)(p + 0x68) = SearchCameraData(buf);
             } else {
                 *(int *)(p + 0x68) = 0;

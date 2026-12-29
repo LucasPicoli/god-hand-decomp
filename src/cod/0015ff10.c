@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSubScr.h"
 
 extern int D_00747A84;
 extern void *Obj0000_Call_func_0015FD18_Field_48_161288(void);

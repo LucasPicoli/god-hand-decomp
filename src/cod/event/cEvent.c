@@ -4,6 +4,7 @@
 #include "godhand/cDvd.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cScenario.h"
+#include "godhand/newlibStdio.h"
 extern unsigned int D_00747A84;
 extern char D_00747470[];
 
@@ -44,7 +45,6 @@ void cEvent_playStart(cEvent *self, int no) {
 }
 
 extern int func_002962A8(int);
-extern void func_003A6C58(void *, void *, int);
 extern void cEvent_playStart(cEvent *, int);
 
 /* Start a cutscene: build the data file name, and if it exists play it and

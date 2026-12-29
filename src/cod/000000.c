@@ -22,6 +22,7 @@
 #include "godhand/cDvd.h"
 #include "godhand/DogRace.h"
 #include "godhand/criFs.h"
+#include "godhand/newlibString.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -257,8 +258,8 @@ __attribute__((section(".text.NoOp_138BB8")))
 void NoOp_138BB8(void) {}
 
 __attribute__((section(".text.GetField_54_173900")))
-unsigned char GetField_54_173900(unsigned char *a0) {
-    return a0[0x54];
+int GetField_54_173900(void *rec) {
+    return ((cOmBreakDebris *)rec)->active;
 }
 
 __attribute__((section(".text.Obj0000_Set_Field_50_173998")))
@@ -775,9 +776,9 @@ void Obj0000_Set_D_007588C8_Args_0_1_33BFA0(int a0, int a1) {
 }
 
 __attribute__((section(".text.Obj0000_Set_D_003EC454_D_003EC458_340438")))
-void Obj0000_Set_D_003EC454_D_003EC458_340438(int a0, int a1) {
-    D_003EC454 = a0;
-    D_003EC458 = a1;
+void Obj0000_Set_D_003EC454_D_003EC458_340438(void (*func)(int obj, int msg), int obj) {
+    D_003EC454 = func;
+    D_003EC458 = obj;
 }
 
 extern int D_003EE340[2];
@@ -989,7 +990,6 @@ void CustomIDWork_ResetMoveOffsetPos(char *a0) {
 
 __attribute__((section(".text.Tramp_003A52F0_00333AD8")))
 void Tramp_003A52F0_00333AD8(void) {
-    extern void func_003A52F0(void *a0, int a1, int a2);
     extern char D_003D9DC0[];
     func_003A52F0(D_003D9DC0, 0, 0x10);
 }
@@ -1996,9 +1996,8 @@ void NoOp_280A08(void) {}
 __attribute__((section(".text.NoOp_280AE8")))
 void NoOp_280AE8(void) {}
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_332BE0")))
-int Forward3A52F0_332BE0(int a0) { return func_003A52F0(a0, 0, 0x48); }
+void Forward3A52F0_332BE0(void *hn) { func_003A52F0(hn, 0, 0x48); }
 
 extern int dvci_getfilesize32(void);
 __attribute__((section(".text.Forward3331E0_3332B0")))
@@ -2008,36 +2007,30 @@ extern int SRD_SetFilesystem64(void);
 __attribute__((section(".text.Forward331C98_333F60")))
 int Forward331C98_333F60(void) { return SRD_SetFilesystem64(); }
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_334500")))
-int Forward3A52F0_334500(int a0) { return func_003A52F0(a0, 0, 0x30); }
+void Forward3A52F0_334500(void *hn) { func_003A52F0(hn, 0, 0x30); }
 
 __attribute__((section(".text.Forward334310_334B20")))
 long Forward334310_334B20(char *name) { return htCiGetFileSize64(name); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_335CE8")))
-int Forward33B658_335CE8(void) { return Forward33B568_33B658(); }
+void Forward33B658_335CE8(int *crs) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_335D00")))
-int Forward33B670_335D00(void) { return Forward33B5C8_33B670(); }
+void Forward33B670_335D00(int *crs) { Forward33B5C8_33B670(); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_3362E8")))
-int Forward33B658_3362E8(void) { return Forward33B568_33B658(); }
+void Forward33B658_3362E8(void) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_336300")))
-int Forward33B670_336300(void) { return Forward33B5C8_33B670(); }
+void Forward33B670_336300(void) { Forward33B5C8_33B670(); }
 
 extern int func_003A9228(void);
 __attribute__((section(".text.Forward3A9228_336360")))
 int Forward3A9228_336360(void) { return func_003A9228(); }
 
-extern int func_003A52F0(int a0, int a1, int a2);
 __attribute__((section(".text.Forward3A52F0_336588")))
-int Forward3A52F0_336588(int a0) { return func_003A52F0(a0, 0, 0x38); }
+void Forward3A52F0_336588(void *hn) { func_003A52F0(hn, 0, 0x38); }
 
 __attribute__((section(".text.Forward3406D0_336E20")))
 void Forward3406D0_336E20(ADX_BASIC *adxb) { PL2ENC_Reset(adxb->pl2enc); }
@@ -2056,53 +2049,42 @@ extern void func_0033F130(int a0);
 __attribute__((section(".text.Forward33F130_336E70")))
 void Forward33F130_336E70(int a0, int a1) { func_0033F130(a1); }
 
-extern int Forward33B568_33B658(void);
 __attribute__((section(".text.Forward33B658_3389F8")))
 void Forward33B658_3389F8(void) { Forward33B568_33B658(); }
 
-extern int Forward33B5C8_33B670(void);
 __attribute__((section(".text.Forward33B670_338A10")))
 void Forward33B670_338A10(void) { Forward33B5C8_33B670(); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_338A28")))
-int Forward340AE8_338A28(void) { return Forward33B790_340AE8(D_00455900); }
+void Forward340AE8_338A28(void *obj, int code) { Forward33B790_340AE8(D_00455900); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_339438")))
-int Forward340AE8_339438(void) { return Forward33B790_340AE8(D_00455A60); }
+void Forward340AE8_339438(void *obj, int code) { Forward33B790_340AE8(D_00455A60); }
 
-extern int Forward33B790_340AE8(void *a0);
 __attribute__((section(".text.Forward340AE8_33A028")))
-int Forward340AE8_33A028(void) { return Forward33B790_340AE8(D_00455BB8); }
+void Forward340AE8_33A028(void *obj, int code) { Forward33B790_340AE8(D_00455BB8); }
 
 extern int func_00332778(int);
 __attribute__((section(".text.Forward332778_33B200")))
 int Forward332778_33B200(int a0) { return func_00332778(a0); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B658")))
-int Forward33B568_33B658(void) { return svm_lock(1); }
+void Forward33B568_33B658(void) { svm_lock(1); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B670")))
-int Forward33B5C8_33B670(void) { return svm_unlock(1); }
+void Forward33B5C8_33B670(void) { svm_unlock(1); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B688")))
 void Forward33B568_33B688(void) { svm_lock(2); }
 
-extern int svm_lock(int);
 __attribute__((section(".text.Forward33B568_33B6A0")))
 void Forward33B568_33B6A0(void) { svm_lock(4); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B6B8")))
-int Forward33B5C8_33B6B8(void) { return svm_unlock(2); }
+void Forward33B5C8_33B6B8(void) { svm_unlock(2); }
 
-extern int svm_unlock(int);
 __attribute__((section(".text.Forward33B5C8_33B6D0")))
-int Forward33B5C8_33B6D0(void) { return svm_unlock(4); }
+void Forward33B5C8_33B6D0(void) { svm_unlock(4); }
 
 extern int SVM_ExecSvrFunc(int);
 __attribute__((section(".text.Forward33BC48_33BD18")))

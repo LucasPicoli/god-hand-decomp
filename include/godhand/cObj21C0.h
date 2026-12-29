@@ -5,6 +5,8 @@
 #ifndef GODHAND_COBJ21C0_H
 #define GODHAND_COBJ21C0_H
 
+#include "godhand/newlibString.h"
+
 #define COBJ21C0_SIZE       0x21C0
 #define COBJ21C0_ALIGN      0x10
 #define COBJ21C0_ENT_NUM    44          /* records at 0x5B0 */
@@ -28,6 +30,5 @@ typedef char cObj21C0_size_check[sizeof(cObj21C0) == COBJ21C0_SIZE ? 1 : -1];
 
 extern int D_00747A34;
 extern char D_00447F70[];
-extern void *func_003A52F0(void *dst, int val, int len);
 
 #endif

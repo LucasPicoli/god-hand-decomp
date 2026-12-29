@@ -1,4 +1,8 @@
-/* sfmps_GetSupSj — accessor (symbolic decoder). */
+/* cygnus-2.96 matched TU. */
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.sfmps_GetSupSj")))
-void * sfmps_GetSupSj(void *a0) { return ((((char *)a0 + (((((*(int *)((char *)a0 + 8068) << 3) - *(int *)((char *)a0 + 8068)) << 2) + *(int *)((char *)a0 + 8068)) << 2)) + 4896)); }
+SfdBufCh *sfmps_GetSupSj(SftimHn *hn)
+{
+    return &hn->track[hn->ch.sj].buf;
+}

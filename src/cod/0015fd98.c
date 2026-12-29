@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/newlibString.h"
 
-extern void func_003A52F0(void *d, int c, int n);
 extern void SubSlotTable_register(void *a0, void *a1, int idx);
 
 /* sn-2.95.3-136 candidate. */

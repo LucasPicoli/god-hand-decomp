@@ -3,9 +3,9 @@
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
 #include "godhand/sfpts.h"
+#include "godhand/newlibString.h"
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
-extern void func_003A52F0(int a0, int a1, int a2);
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
 extern void Obj33F8_Tramp_0033B658_FC70(void);
@@ -70,7 +70,7 @@ void sfpts_SetupPtsQue(SfptsQue *que, void *ptr, int n) {
     int top = ((int)ptr + 7) & -8;
     int size = n - (top - (int)ptr);    /* (int): the bytes lost to that */
 
-    func_003A52F0(top, 0, size);
+    func_003A52F0((void *)top, 0, size);
     que->buf = (SfptsItem *)top;        /* (SfptsItem *): the rounded address */
     que->cap = size / (int)sizeof(SfptsItem);   /* (int): a signed divide */
     que->count = 0;

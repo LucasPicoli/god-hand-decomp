@@ -42,29 +42,29 @@ int func_002E25B0(Esp02Node *self)
     if (self->unk2C0 != -1) {
         est = func_00306030(D_007419A0, self->unk2C0, self->unk2C1 + 1);
         if (est == 0) {
-            func_002D9F68(self, (int)D_0044E138, self->unk2C0, self->unk2C1); /* (int): msg */
+            func_002D9F68(self, D_0044E138, self->unk2C0, self->unk2C1);
             return 0;
         }
         if (est->magic != EST_MAGIC) {
-            func_002D9F68(self, (int)D_0044E160, self->unk2C0, self->unk2C1); /* (int): msg */
+            func_002D9F68(self, D_0044E160, self->unk2C0, self->unk2C1);
             return 0;
         }
     } else if (self->unk2D6 == 0) {
-        func_002D9F68(self, (int)D_0044E198, self->unk2D6); /* (int): msg */
+        func_002D9F68(self, D_0044E198, self->unk2D6);
         return 0;
     }
     if (self->unk2C2 != -1) {
         est = func_00306030(D_007419A0, self->unk2C2, self->unk2C3 + 1);
         if (est == 0) {
-            func_002D9F68(self, (int)D_0044E1B8, self->unk2C2, self->unk2C3); /* (int): msg */
+            func_002D9F68(self, D_0044E1B8, self->unk2C2, self->unk2C3);
             return 0;
         }
         if (est->magic != EST_MAGIC) {
-            func_002D9F68(self, (int)D_0044E1E0, self->unk2C2, self->unk2C3); /* (int): msg */
+            func_002D9F68(self, D_0044E1E0, self->unk2C2, self->unk2C3);
             return 0;
         }
     } else if (self->unk2D7 == 0) {
-        func_002D9F68(self, (int)D_0044E218, self->unk2D7); /* (int): msg */
+        func_002D9F68(self, D_0044E218, self->unk2D7);
         return 0;
     }
     if (self->anim.life <= 0 && self->anim.data->unk293 == 0) {

@@ -1,4 +1,6 @@
 /* sn-2.95.3-136 */
+#include "godhand/cSnd.h"
+#include "godhand/seqNode.h"
 
 /* A sound sequence node: one stream, or two blended tracks when count is 2. */
 typedef struct SeqTrk {
@@ -34,7 +36,6 @@ typedef struct SeqTrk {
     int entry;                  /* 0x78 */
 } SeqTrk;
 
-extern int func_00373A50(void *node);
 extern int func_00373B20(void *node);
 extern int func_003748A8(int *node);
 extern int func_00374170(int *node);
@@ -42,7 +43,6 @@ extern void ResetNodeData_3733C8(void *node);
 extern void UpdateSequenceNode_373430(void *node);
 extern void UpdateSequenceNodeSetFlag_373488(void *node);
 extern void UpdateStateAndClearFlag_3734F0(void *node);
-extern void UpdateSequenceNodeWeighted_373560(void *node, int track, float weight);
 extern int UpdateSequenceEntry_373298(void *node, int entry);
 
 /* Per-frame update of a sequence node: step its level and volume fades, push the

@@ -34,6 +34,5 @@ typedef struct MwsfReq {
 
 extern int SFD_SetSupplySj(void *sfd, MwsfReq *req);
 extern int MWSFLIB_SetErrCode(int err);
-extern int MWSFSVM_Error(char *msg);
 
 #endif

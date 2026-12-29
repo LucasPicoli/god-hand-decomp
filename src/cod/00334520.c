@@ -34,7 +34,6 @@ typedef struct HostFileHn {
 extern void func_00334008(void *dev, char *msg);
 extern HostFileHn *htci_alloc(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
-extern void Forward3A52F0_334500(HostFileHn *f);
 
 __attribute__((section(".text.htCiOpen")))
 HostFileHn *htCiOpen(void *dev, void *arg, int mode)

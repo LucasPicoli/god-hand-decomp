@@ -9,11 +9,10 @@
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void InitRenderStruct_2A8608(cGameObj *a0, int a1, int a2, int a3, int t0, void *t1);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(cOmBase *self);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 extern void func_00129718(void *a0, void *a1, int a2);
 extern int func_0026F1D8(void *a0);
 extern int irand(void);

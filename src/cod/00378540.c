@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_003A52F0(void *dst, int a, int b);
+#include "godhand/newlibString.h"
 
 typedef struct {
     char b[8];

@@ -2,6 +2,7 @@
  * marks it in use. */
 #include "godhand/globals.h"
 #include "godhand/ac3Hdr.h"
+#include "godhand/newlibString.h"
 typedef struct {
     int used; /* 0x00 */
     int pad4;
@@ -11,7 +12,6 @@ typedef struct {
     int state; /* 0x18 */
 } WorkRec;
 extern WorkRec *ac3cnv_alloc_hndl(void);
-extern void *func_003A52F0(void *d, int c, unsigned int n);
 extern void ac3cnv_reset(WorkRec *w);
 
 __attribute__((section(".text.AC3CNV_Create")))

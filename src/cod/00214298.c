@@ -7,11 +7,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
 
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 extern int cCoreSave_getGameLevel(void *a0);
 extern char D_00569B70[];
 
@@ -394,8 +393,8 @@ start:
             }
             func_002705D8(self);
         }
-        cObjBase_addNullSpeed_Rotation(self, self->timer);
-        cObjBase_addNullSpeed(self, 1.0f);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, self->timer);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
         break;
     }
     if (self->stepArg != 0) {

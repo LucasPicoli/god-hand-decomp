@@ -8,6 +8,7 @@
 #define GODHAND_SFTRNHN_H
 
 #include "godhand/sftimTrk.h"
+#include "godhand/newlibString.h"
 
 #define SFTRN_HN_SIZE   0x1C0
 #define SFTRN_USEC_SEC  1000000     /* one second in microseconds */
@@ -40,7 +41,6 @@ typedef struct SftrnHn {
 } SftrnHn;                              /* 0x1C0 */
 typedef char SftrnHn_size_check[sizeof(SftrnHn) == SFTRN_HN_SIZE ? 1 : -1];
 
-extern void *func_003A52F0(void *dst, int val, int n);
 extern void sftst_ResetHist(SftrnHn *hn);
 extern void sftst_DebInit(void);
 /* Push the difference diff and return the moving average. */

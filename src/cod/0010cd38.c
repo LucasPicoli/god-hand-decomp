@@ -7,13 +7,12 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void func_001268F0(int *p);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
-extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 
 /* Thrown-down step of the player (a state of the pl00 table D_003BD0F0): on entry award the level points for a 0x200 actor held at
  * 0x640, stop the sound and start the knockdown motion and effect picked by stepArg;

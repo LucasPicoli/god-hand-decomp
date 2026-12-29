@@ -1,12 +1,12 @@
 /* sn-2.95.3-136: func_002DB0D0, find a live enemy with the given id in the enemy list. Without a position, the
  * first one; with a position, the nearest one within range (a negative range means unlimited). */
 #include "godhand/cEmWrap.h"
+#include "godhand/capVu0.h"
 #include "godhand/ptrVec.h"
 
 #define EMACTOR_GONE  0xE0000000        /* objFlags: EMACTOR_FLAG_DEAD and the two bits below it */
 
 
-extern float capVu0LengthAB(void *a, void *b);
 
 __attribute__((section(".text.func_002DB0D0")))
 cEmActor *func_002DB0D0(int id, void *pos, float range)

@@ -10,6 +10,8 @@
 #include "godhand/heapArena.h"
 #include "godhand/cOmBase.h"
 #include "godhand/mtx.h"
+#include "godhand/sceVu0.h"
+#include "godhand/cSubScr.h"
 
 extern void KeyStop(void);
 extern void func_0028CE70(void);
@@ -295,21 +297,21 @@ int func_0031FFA0(void)
 extern void ClearFields_1614D0(void);
 extern void PostInc_D_00566E10_0015B0F0_15B0F0(void);
 extern void cIDBase_trans(void);
-extern void func_0015FF10(void *obj);
 extern void func_001BC0A0(void);
 extern void func_001BD6B0(void);
 extern void StateObj_runHandler(void);
-extern void func_0030A548(void);
-extern void sceVu0ApplyMatrix(void);
 
 __attribute__((section(".text.MtxCopy")))
-void MtxCopy(void) { func_0030A548(); }
+void MtxCopy(void *dst, const void *src) { func_0030A548(dst, src); }
 
 __attribute__((section(".text.MtxMultiply")))
 void MtxMultiply(float *dst, const float *a, const float *b) { sceVu0MulMatrix(dst, a, b); }
 
 __attribute__((section(".text.Tramp_func_0030A2B0_001508D8")))
-void Tramp_func_0030A2B0_001508D8(void) { sceVu0ApplyMatrix(); }
+void Tramp_func_0030A2B0_001508D8(cVec *dst, const float *mtx, const cVec *src)
+{
+    sceVu0ApplyMatrix(dst, mtx, src);
+}
 
 __attribute__((section(".text.Tramp_func_0015B0F0_0015B080_15B080")))
 void Tramp_func_0015B0F0_0015B080_15B080(void) { PostInc_D_00566E10_0015B0F0_15B0F0(); }

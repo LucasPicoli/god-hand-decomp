@@ -2,8 +2,8 @@
 
 extern void func_0032A6D0(void *x, int mode, short v);
 #include "godhand/objField.h"
+#include "godhand/sceVu0.h"
 #include "godhand/cCollisionSolid.h"
-extern void sceVu0ApplyMatrix(void *v1, void *m0, void *v0);
 
 /* sn-2.95.3-136 candidate. */
 

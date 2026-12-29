@@ -3,6 +3,7 @@
 extern unsigned int irand(void);
 extern void pl00_clearMotionCam(void *a0, int a1, int a2);
 #include "godhand/cSnd.h"
+#include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 extern void func_0012C348(void *a0, int a1);
@@ -10,8 +11,6 @@ extern void CallWithAndClearField698_12AC28(void *a0);
 extern void func_0012B928(void *a0);
 extern void func_002DB770(void);
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern char D_007474A0[];
 
 __attribute__((section(".text.func_0011B5F8")))
@@ -65,8 +64,8 @@ void func_0011B5F8(void *a0)
             s1->step = 2;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     case 2: {
@@ -96,8 +95,8 @@ void func_0011B5F8(void *a0)
             *(char *)((char *)s1 + 0x2F7) = 0;
         }
         one = 1.0f;
-        cObjBase_addNullSpeed_Rotation(s1, one);
-        cObjBase_addNullSpeed(s1, one);
+        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, one);
+        cObjBase_addNullSpeed((cObjBase *)s1, one);
         break;
     }
     }

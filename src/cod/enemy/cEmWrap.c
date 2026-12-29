@@ -3,9 +3,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/cEm00Fn.h"
 struct vec4 { int a; float b; int c; float d; };
 extern unsigned char D_005864F0[];
-extern void func_0026E7A8(int a0, int a1);
 extern void func_0026E7A0(int a0, float f);
 extern void cEm00_clearSetFlags(int a0);
 extern void cEma2_SetEscPos(int a0, int a1);
@@ -197,7 +197,7 @@ void cEmWrap_SetKeepPos(void *a0, int a1) {
     if (FindResolveActor_295978(s0)) {
         cEmActor *actor = *(cEmActor **)((char *)s0 + 4);   /* cEmWrap.actor */
         if (func_003A5678(D_0044A870, actor->kind) == 0)
-            func_0026E7A8(*(int*)((char*)s0 + 4), s1);
+            func_0026E7A8((cEm00 *)(*(int*)((char*)s0 + 4)), (const cVec *)s1);
     }
 }
 

@@ -9,6 +9,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/libcdvd.h"
+#include "godhand/newlibString.h"
 
 extern void func_002B2438(cMessageWin *win);
 extern unsigned short D_003BD70C;
@@ -176,8 +177,6 @@ typedef struct FileLoader {
 
 extern int func_00398B90(CdFile *file, const char *path);       /* sceCdSearchFile */
 extern int sceCdSync(int mode);
-
-extern void *func_003A52F0(void *dst, int val, int n);          /* memset */
 
 __attribute__((section(".text.FileLoader_readWholeFile")))
 void FileLoader_readWholeFile(FileLoader *self) {

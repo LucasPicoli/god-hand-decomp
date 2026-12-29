@@ -58,35 +58,29 @@ int func_002E64B0(cObjGround *self, cEffectParam *param)
     if (self->gndKind != GROUND_NONE) {
         est = func_00306030(D_007419A0, self->gndKind, self->gndNo + 1);
         if (est == 0) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E438, self->gndKind, self->gndNo);
+            func_002D9F68(self, D_0044E438, self->gndKind, self->gndNo);
             return 0;
         }
         if (*est != GROUND_EST_MAGIC) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E460, self->gndKind, self->gndNo);
+            func_002D9F68(self, D_0044E460, self->gndKind, self->gndNo);
             return 0;
         }
     } else if (self->c5 == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044E498, self->c5);
+        func_002D9F68(self, D_0044E498, self->c5);
         return 0;
     }
     if (self->wallKind != GROUND_NONE) {
         est = func_00306030(D_007419A0, self->wallKind, self->wallNo + 1);
         if (est == 0) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E4B8, self->wallKind, self->wallNo);
+            func_002D9F68(self, D_0044E4B8, self->wallKind, self->wallNo);
             return 0;
         }
         if (*est != GROUND_EST_MAGIC) {
-            /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-            func_002D9F68(self, (int)D_0044E4E0, self->wallKind, self->wallNo);
+            func_002D9F68(self, D_0044E4E0, self->wallKind, self->wallNo);
             return 0;
         }
     } else if (self->c6 == 0) {
-        /* (int): func_002D9F68 takes the message as an int (espSys.h) */
-        func_002D9F68(self, (int)D_0044E518, self->c6);
+        func_002D9F68(self, D_0044E518, self->c6);
         return 0;
     }
     if (self->life <= 0 && self->data->unk293 == 0) {

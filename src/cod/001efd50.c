@@ -2,8 +2,7 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/ColiseumBattle.h"
 #include "godhand/globals.h"
-
-extern void func_002D9F68(void *, int, ...);
+#include "godhand/espSys.h"
 
 /* Sets the element's local position and stops its animation. */
 __attribute__((section(".text.CustomIDWork_SetLocalPosXY")))
@@ -105,7 +104,7 @@ int func_002EA908(char *p)
     t = *(unsigned char *)(q + 0x18F);
     *(int *)(p + 0x2CC) = t;
     if (t >= 4) {
-        func_002D9F68(p, (int)&D_0044E808, t);
+        func_002D9F68(p, D_0044E808, t);
         *(int *)(p + 0x2CC) = 0;
         return 0;
     }

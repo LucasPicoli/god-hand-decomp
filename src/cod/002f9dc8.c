@@ -3,10 +3,10 @@
 #include "godhand/EspDataBank.h"
 #include "godhand/globals.h"
 #include "godhand/cNode.h"
+#include "godhand/mtx.h"
 
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern void func_002FBED0(void *self);
-extern void MtxCopy(void *a, void *b);
 
 /* sn-2.95.3-136 */
 

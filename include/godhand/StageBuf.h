@@ -9,6 +9,8 @@
 #ifndef GODHAND_STAGEBUF_H
 #define GODHAND_STAGEBUF_H
 
+#include "godhand/newlibString.h"
+
 #define STAGEBUF_SIZE       0x94
 #define STAGEBUF_ALIGN      0x20
 #define STAGEBUF_WIN_LEN    0x400
@@ -36,7 +38,6 @@ typedef struct StageBuf {
     char unk68[0x2C];
 } StageBuf;                             /* 0x94 */
 
-extern void func_003A52F0(void *dst, int val, int n);
 
 /* Clear the record and carve three windows out of the 32-byte aligned buffer. */
 void StageBuf_init(StageBuf *self, int buf, int size);

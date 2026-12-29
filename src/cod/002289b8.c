@@ -3,12 +3,11 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cObjBaseFn.h"
 
 extern char *Getplayer(void);
 extern int moveMotion(void *a0);
 extern int irand(void);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float f);
-extern void cObjBase_addNullSpeed(void *a0, float f);
 
 /* Phase machine on the step byte, 14 case labels. Calls CheckSlotsShort2FEAndSetByte1864_262A10,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, StoreMotionParamsBoth_2609A8, cCoreSave_getGameLevel,
@@ -66,8 +65,8 @@ __attribute__((section(".text.func_002289B8"))) void func_002289B8(cEm00 *self)
             }
             if (moveMotion(self))
                 func_002705D8(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->seqFlags & 0x10) && self->unk1864 == 0 &&
                 cCoreSave_getGameLevel(&D_00569B70) >= 2 && (irand() & 1))
                 self->step++;
@@ -120,8 +119,8 @@ __attribute__((section(".text.func_002289B8"))) void func_002289B8(cEm00 *self)
             }
             if (moveMotion(self))
                 func_002705D8(self);
-            cObjBase_addNullSpeed_Rotation(self, 1.0f);
-            cObjBase_addNullSpeed(self, 1.0f);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+            cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
         default:
             break;

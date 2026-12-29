@@ -7,10 +7,9 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBase.h"
 #include "godhand/pl00.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int moveMotion(void *a0);
-extern void cObjBase_addNullSpeed_Rotation(void *a0, float a1);
-extern void cObjBase_addNullSpeed(void *a0, float a1);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00126770(void *a0);
@@ -47,8 +46,8 @@ void func_0028A9E8(void *a0)
             s0->stepArg = 0;
         } else {
             one = 1.0f;
-            cObjBase_addNullSpeed_Rotation(s0, one);
-            cObjBase_addNullSpeed(s0, one);
+            cObjBase_addNullSpeed_Rotation((cObjBase *)s0, one);
+            cObjBase_addNullSpeed((cObjBase *)s0, one);
         }
         break;
     }

@@ -100,9 +100,9 @@ int SdeIssStatusGetBySndId(void *a0) {
 }
 
 __attribute__((section(".text.func_00375128")))
-int func_00375128(short a0) {
-    if (func_0037D220(1, a0) != 0) return 1;
-    if (func_0037D100(a0 & 0xFFFF) != 0) return 2;
+int func_00375128(short bank) {
+    if (func_0037D220(1, bank) != 0) return 1;
+    if (func_0037D100(bank & 0xFFFF) != 0) return 2;
     return 0;
 }
 

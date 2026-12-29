@@ -320,7 +320,8 @@ typedef struct SfdWork {
     int bufLo;                  /* 0x028 first MPEG work buffer, aligned to 0x40 (0x356478) */
     int bufHi;                  /* 0x02C its end, aligned (0x35647C) */
     char *frmBuf[16];           /* 0x030 each frame's buffer */
-    char unk070[0x78 - 0x70];
+    int unk70;                  /* 0x070 */
+    unsigned int f74;           /* 0x074 which pictures sfmpv_IsDefect lets through */
     unsigned int f78;           /* 0x078 picture types to time */
     int f7C;                    /* 0x07C */
     char unk080[0x84 - 0x80];
@@ -358,8 +359,8 @@ typedef char SfdWork_vid_check[((int)&((SfdWork *)0)->vid == 0x1128) ? 1 : -1];
 typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
 
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */
-extern void Thunk_func_0033B658(char *guard);
-extern void Thunk_func_0033B670(char *guard);
+extern void Thunk_func_0033B658(void *guard);
+extern void Thunk_func_0033B670(void *guard);
 extern SfdFrm *SFMPVF_AllocFrm(SftimHn *hn);
 
 extern int D_00459730[];        /* picture/extension type by 3-bit code */

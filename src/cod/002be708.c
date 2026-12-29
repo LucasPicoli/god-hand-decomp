@@ -1,9 +1,9 @@
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
 #include "godhand/cRoomSave.h"
+#include "godhand/newlibStdio.h"
 
 extern int D_00747A30;
-extern int func_003A6C58(char *buf, const char *fmt, ...);
 extern void func_002BE838(void *a0, char *name, int a2);
 
 __attribute__((section(".text.func_002BE708")))

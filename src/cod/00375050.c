@@ -1,7 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSnd.h"
 
 __attribute__((section(".text.func_00375050")))
-int func_00375050(int arg0, short arg1) {
+int func_00375050(int handle, short fade) {
     char *p;
     char one;
 
@@ -11,12 +12,12 @@ int func_00375050(int arg0, short arg1) {
     }
     one = 1;
     *(short *)(p + 0x0) = one;
-    *(int *)(p + 0x4) = arg0;
+    *(int *)(p + 0x4) = handle;
     *(int *)(p + 0x8) = 0;
     p[0xC] = 0x10;
     p[0xD] = one;
     *(short *)(p + 0xE) = 0;
-    *(short *)(p + 0x10) = arg1;
+    *(short *)(p + 0x10) = fade;
     *(short *)(p + 0x12) = -1;
     *(short *)(p + 0x14) = 0;
     *(short *)(p + 0x16) = 0;

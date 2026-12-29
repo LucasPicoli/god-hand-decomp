@@ -11,6 +11,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
 #include "godhand/DispMgr.h"
+#include "godhand/sceVu0.h"
 
 extern unsigned int D_00747A34;
 extern int LoadEntryByValue_1FFD00(char *table, char *name, void *dest);
@@ -18,7 +19,6 @@ extern void Obj0000_Clear_Fields_94_9C_13C808(void *p);
 extern void ClearFields_A0_250_358_13F2F8(void *p);
 extern void ClearFields94And9C_13E7D8(void *p);
 extern void ClearFields_B0_AC_147018(void *p);
-extern void sceVu0ApplyMatrix(void *dst, void *mtx, void *vec);
 extern void *cModel_getMeshPtr_14B730(void *obj, char *name);
 
 /* Reset a hit-flash driver: drop its nine state flags, clear its fields, and (unless bit 31 of the system flags is set) fade its target's hit flash down by speed * frame rate, not below the driver's floor. */
