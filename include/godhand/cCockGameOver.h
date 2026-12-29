@@ -44,6 +44,12 @@ typedef char cCockGameOver_cw_check[((int)&((cCockGameOver *)0)->cw == 0x120) ? 
 typedef char cCockGameOver_flash_check[((int)&((cCockGameOver *)0)->flashTimer == 0x390) ? 1 : -1];
 typedef char cCockGameOver_size_check[sizeof(cCockGameOver) == 0x3A0 ? 1 : -1];
 
+/* Restart the panel: go to step 0 and set up both displays' entries (0013d400.c). */
+void func_0013D400(cCockGameOver *self);
+/* One frame of the panel: run its step and move it (0013d540.c). */
+void func_0013D540(void *self);
+/* Draw the panel: the second display only while the save flag 0x04000000 is set (0013dae0.c). */
+void func_0013DAE0(void *self);
 /* Load both displays from id resource 1 (items 3 and 0x20) and go to step 0.
  * Slot 0x14 of D_0041DF60 (0x41DF74). */
 void SetupFields10And14_13D3C0(cCockGameOver *self);

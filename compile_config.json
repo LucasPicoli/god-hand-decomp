@@ -1056,6 +1056,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/001f32a0.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/002cc4b8.c",
       "compiler": "cygnus-2.96"
     },
@@ -7235,6 +7239,17 @@
     {
       "path": "src/cod/001ebf50.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/001ec088.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/001ec388.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
     },
     {
       "path": "src/cod/002990a0.c",
@@ -14806,6 +14821,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/0012ec58.c",
+      "compiler": "sn-2.95.3-136",
+      "call_loop_pad": true
+    },
+    {
       "path": "src/cod/0012ed60.cc",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "fdiv",
@@ -15785,6 +15805,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/002aa410.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/002ab2a0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -15834,9 +15858,35 @@
       "fp_hazard_rules": "mtc1"
     },
     {
+      "path": "src/cod/002aaef0.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
+      "path": "src/cod/002aaff0.cc",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "mtc1",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
       "path": "src/cod/001d1d38.c",
       "compiler": "sn-2.95.3-136",
       "as": "sn"
+    },
+    {
+      "path": "src/cod/001d1f30.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv,mtc1",
+      "c_flags_add": [
+        "-f=-fmove-all-movables"
+      ],
+      "extern_jtbl": [
+        "D_0042AFF0"
+      ]
     },
     {
       "path": "src/cod/001cf340.c",
@@ -16425,6 +16475,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00140638.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/001def48.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -16534,6 +16588,17 @@
     {
       "path": "src/cod/00140c88.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00140e58.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/001410a8.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0041E5B0"
+      ]
     },
     {
       "path": "src/cod/0026e458.c",
@@ -19077,6 +19142,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/001f6680.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/001d5f50.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -19132,6 +19201,11 @@
     {
       "path": "src/cod/00141628.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00141678.c",
+      "compiler": "sn-2.95.3-136",
+      "call_loop_pad": true
     },
     {
       "path": "src/cod/001efff8.c",
@@ -27614,7 +27688,7 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x0013C508",
       "size": 28,
-      "tu": "src/cod/000000.c"
+      "tu": "src/cod/0013bcc0.c"
     },
     {
       "name": "MtxCopy",
@@ -41711,6 +41785,20 @@
       "tu": "src/cod/id/cIDBase.c"
     },
     {
+      "name": "cIDBase_transTex",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002AAEF0",
+      "size": 256,
+      "tu": "src/cod/002aaef0.cc"
+    },
+    {
+      "name": "cIDBase_transSprite",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002AAFF0",
+      "size": 196,
+      "tu": "src/cod/002aaff0.cc"
+    },
+    {
       "name": "cIDManager_setIDData",
       "unit": "asm/cod/000000",
       "vaddr": "0x002ACCF8",
@@ -42590,7 +42678,7 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x002AA410",
       "size": 112,
-      "tu": "src/cod/000000.c"
+      "tu": "src/cod/002aa410.c"
     },
     {
       "name": "cObjSimple_R0_Init",
@@ -64147,6 +64235,20 @@
       "tu": "src/cod/001ebf50.c"
     },
     {
+      "name": "func_001EC088",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001EC088",
+      "size": 764,
+      "tu": "src/cod/001ec088.c"
+    },
+    {
+      "name": "func_001EC388",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001EC388",
+      "size": 436,
+      "tu": "src/cod/001ec388.cc"
+    },
+    {
       "name": "func_002990A0",
       "unit": "asm/cod/000000",
       "vaddr": "0x002990A0",
@@ -73633,6 +73735,13 @@
       "tu": "src/cod/00145410.c"
     },
     {
+      "name": "func_001F32A0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001F32A0",
+      "size": 344,
+      "tu": "src/cod/001f32a0.c"
+    },
+    {
       "name": "func_001B6710",
       "unit": "asm/cod/000000",
       "vaddr": "0x001B6710",
@@ -74716,6 +74825,13 @@
       "vaddr": "0x0012EAD8",
       "size": 384,
       "tu": "src/cod/0012ead8.c"
+    },
+    {
+      "name": "func_0012EC58",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0012EC58",
+      "size": 152,
+      "tu": "src/cod/0012ec58.c"
     },
     {
       "name": "func_0012ED60",
@@ -77096,6 +77212,13 @@
       "vaddr": "0x001D1D38",
       "size": 500,
       "tu": "src/cod/001d1d38.c"
+    },
+    {
+      "name": "BlackJack_UpdateOpeningDeal",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001D1F30",
+      "size": 2392,
+      "tu": "src/cod/001d1f30.c"
     },
     {
       "name": "cOmWeapon_resetHold",
@@ -79506,6 +79629,13 @@
       "tu": "src/cod/00137cb8.c"
     },
     {
+      "name": "func_001F6680",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001F6680",
+      "size": 216,
+      "tu": "src/cod/001f6680.c"
+    },
+    {
       "name": "WayPoints_initTable",
       "unit": "asm/cod/000000",
       "vaddr": "0x00276618",
@@ -79581,6 +79711,13 @@
       "vaddr": "0x0013F558",
       "size": 120,
       "tu": "src/cod/0013f558.c"
+    },
+    {
+      "name": "func_00140638",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00140638",
+      "size": 220,
+      "tu": "src/cod/00140638.c"
     },
     {
       "name": "PanelObj_setCursorMode",
@@ -84686,6 +84823,20 @@
       "tu": "src/cod/0013bcc0.c"
     },
     {
+      "name": "func_00140E58",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00140E58",
+      "size": 592,
+      "tu": "src/cod/00140e58.c"
+    },
+    {
+      "name": "func_001410A8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001410A8",
+      "size": 1336,
+      "tu": "src/cod/001410a8.c"
+    },
+    {
       "name": "func_003498E8",
       "unit": "asm/cod/000000",
       "vaddr": "0x003498E8",
@@ -85041,6 +85192,13 @@
       "vaddr": "0x00141628",
       "size": 80,
       "tu": "src/cod/00141628.c"
+    },
+    {
+      "name": "func_00141678",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00141678",
+      "size": 1104,
+      "tu": "src/cod/00141678.c"
     },
     {
       "name": "cScenario_startSoftTask",

@@ -15,6 +15,7 @@
 
 #define COCKLASTBOSSBAR_ENT_NUM   4
 #define COCKLASTBOSSBAR_MSG_PACK  0x1C  /* message pack number of the bar */
+#define COCKLASTBOSSBAR_F_READY   0x20000000 /* unkA0: set by roomInit */
 
 typedef struct cCockLastBossBar {
     cIDBaseObj base;                    /* 0x00 */
@@ -26,11 +27,16 @@ typedef struct cCockLastBossBar {
     char unk7D[0x94 - 0x7D];
     void *data;                         /* 0x94 the loaded message pack, 0 before the first load */
     int readId;                         /* 0x98 disc read request */
-    char unk9C[4];
-    unsigned int unkA0;                 /* 0xA0 set to 0x20000000 by roomInit */
+    void *unk9C;                        /* 0x9C the boss, 0 when there is none */
+    unsigned int unkA0;                 /* 0xA0 COCKLASTBOSSBAR_F_READY */
     float unkA4;                        /* 0xA4 set to 1.0 by roomInit */
     char unkA8[0xC0 - 0xA8];
     cIDBaseEnt *ent[COCKLASTBOSSBAR_ENT_NUM];   /* 0xC0 display entries looked up by id 0..3 */
 } cCockLastBossBar;
+
+/* (assembly; the parameter as its caller passes it) */
+void func_0013E970(cCockLastBossBar *self);
+/* Draw the bar (0013eba0.c). */
+void func_0013EBA0(char *self);
 
 #endif

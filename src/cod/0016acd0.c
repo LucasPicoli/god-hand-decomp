@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSubScrShopMain.h"
 
-extern void cIDBase_trans(void *a0);
 extern unsigned char D_005864F0[];
 extern int cEmManage_CreateItem(void *a0, int a1, int a2, int a3);
 extern void func_0019BA08(void *a0, int a1, int a2);

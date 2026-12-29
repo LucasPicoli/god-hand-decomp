@@ -174,7 +174,7 @@ void DispMgr_reset(DispMgr *self)
         }
         po = (void **)((char *)po + sizeof(DispMgrSlot));
     }
-    self->ready = 0;
+    self->overState = 0;
 }
 
 /* A box: centre and half extents. */

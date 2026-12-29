@@ -18,7 +18,6 @@ extern int JukeBox_Load(void *p);
 extern void JukeBox_Release(void *p);
 extern void cSnd_BgmFlaggedNodeKick(void *p, float f);
 
-extern void cIDBase(void *);
 
 /* Constructor: clears the done flag, builds the ID object, no data file yet. */
 __attribute__((section(".text.JukeBox")))

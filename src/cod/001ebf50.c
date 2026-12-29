@@ -1,18 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/bitWord.h"
 
 extern void cModel_calcParts(void *m);
-
-static inline void SetBit(int *w, int b) {
-    if ((unsigned int)b < 0x20) {
-        *w |= (int)(1L << b);
-    }
-}
-
-static inline void ClrBit(int *w, int b) {
-    if ((unsigned int)b < 0x20) {
-        *w &= ~(int)(1L << b);
-    }
-}
 
 __attribute__((section(".text.func_001EBF50")))
 void func_001EBF50(char *p, unsigned short idx, void *flag) {

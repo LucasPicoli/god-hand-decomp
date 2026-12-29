@@ -1,0 +1,26 @@
+/* include/godhand/cVecCtor.h - cVec with its constructors. SN C++ only.
+ *
+ * Retail builds these vectors with constructors: two sizes of x, y, 0, 1 on the stack
+ * (0x2AAF64 to 0x2AAFD4) and an array of two set from $vf0 by a loop (0x1EC400 to 0x1EC424).
+ * The binary names only cVec; a class derived from it is our choice, so that C can keep using
+ * the plain record.
+ */
+#ifndef GODHAND_CVECCTOR_H
+#define GODHAND_CVECCTOR_H
+
+#include "godhand/cVec.h"
+#include "godhand/cVecType.h"
+#include "godhand/vu0.h"
+
+struct cVecCtor : public cVec {
+    cVecCtor() { CVEC_ZERO(*this); }
+    cVecCtor(float x_, float y_, float z_ = 0.0f, float w_ = 1.0f)
+    {
+        x = x_;
+        y = y_;
+        z = z_;
+        w = w_;
+    }
+};
+
+#endif /* GODHAND_CVECCTOR_H */

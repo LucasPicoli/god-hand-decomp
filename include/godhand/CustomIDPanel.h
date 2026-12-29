@@ -12,6 +12,7 @@
 #define GODHAND_CUSTOMIDPANEL_H
 
 #include "godhand/CustomIDWork.h"
+#include "godhand/cIDBase.h"
 
 typedef struct { int w[5]; } CustomIDSlotTbl;
 typedef struct { int w[8]; } CustomIDSlotTbl8;
@@ -40,5 +41,31 @@ extern CustomIDDigitTbl D_0042BD70;
 
 /* Constructor of the coliseum battle's panel; returns a0. */
 void *func_001F2708(void *a0);
+
+/* The coliseum battle's id screen (func_001F2708 builds id, work, id2 and sub, 0x1F271C to
+ * 0x1F2784). The three step records at 0x918 are read at 0x1F2D90, 0x1F313C and 0x1F32C4. */
+typedef struct IdUiAnim {
+    int state;
+    int timer;
+} IdUiAnim;
+
+typedef struct IdUi {
+    int flags;                                  /* 0x000 */
+    char unk004[0xC];
+    cIDBaseObj id;                              /* 0x010 */
+    char unk058[0x60 - 0x10 - sizeof(cIDBaseObj)];
+    CustomIDWork work[0x12];                    /* 0x060 */
+    IdUiAnim anim[3];                           /* 0x918 */
+    cIDBaseObj id2;                             /* 0x930 */
+    char unk978[0x980 - 0x930 - sizeof(cIDBaseObj)];
+    CustomIDWork sub[3];                        /* 0x980 */
+} IdUi;                                         /* 0xAF4 */
+
+typedef char IdUi_anim_check[((int)&((IdUi *)0)->anim == 0x918) ? 1 : -1];
+typedef char IdUi_id2_check[((int)&((IdUi *)0)->id2 == 0x930) ? 1 : -1];
+typedef char IdUi_sub_check[((int)&((IdUi *)0)->sub == 0x980) ? 1 : -1];
+
+/* Fade element 4 in, then pulse its alpha; nothing while flags bit 2 is clear (001f32a0.c). */
+void func_001F32A0(IdUi *self);
 
 #endif

@@ -1,22 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
-
-/* sn-2.95.3-136 */
-typedef struct Vec { float x, y, z, w; } Vec;
+#include "godhand/cVecType.h"
 
 extern void func_001D6D20(BlackJack *, int);
 extern void SetLinkedObjField2B_1D6D68(BlackJack *, int);
-extern void PanelHost_slideSidePanel(BlackJack *, int);
-extern void BlackJack_slidePanel(BlackJack *, int);
-extern void func_001D61C0(BlackJack *, int);
-extern void func_001D5C38(BlackJack *, int);
-extern void func_001D5D20(BlackJack *, int);
-extern void IdPanel_setSlideState(BlackJack *, int);
-extern void PanelWork_setMode(BlackJack *, int);
 
-extern Vec  D_005680F0[];
-extern Vec  D_00568080[];
 
 /* Dealing-in state: slide both hands into place, then hand control to the next state. */
 __attribute__((section(".text.BlackJack_UpdateClearTable")))
@@ -41,7 +30,7 @@ void BlackJack_UpdateClearTable(BlackJack *self)
         i = 0;
         if (self->dealSlot != 0) {
             float s = -r;
-            Vec *t = D_005680F0;
+            cVec *t = D_005680F0;
             BlackJackCard **q = &self->handA[0];
             do {
                 BlackJackCard *card = *q;
@@ -54,7 +43,7 @@ void BlackJack_UpdateClearTable(BlackJack *self)
         i = 0;
         if (self->dealSlotB != 0) {
             float s = r * k;
-            Vec *t = D_00568080;
+            cVec *t = D_00568080;
             BlackJackCard **q = &self->handB[0];
             do {
                 BlackJackCard *card = *q;
@@ -68,7 +57,7 @@ void BlackJack_UpdateClearTable(BlackJack *self)
             self->timer--;
             break;
         }
-        PanelHost_slideSidePanel(self, 3);
+        PanelHost_slideSidePanel((struct PanelHost *)self, 3); /* cast: its panel host */
         BlackJack_slidePanel(self, 3);
         func_001D61C0(self, 3);
         self->timer = 0x1E;
@@ -79,10 +68,11 @@ void BlackJack_UpdateClearTable(BlackJack *self)
             self->timer--;
             break;
         }
-        func_001D5C38(self, 2);
-        func_001D5D20(self, 2);
-        IdPanel_setSlideState(self, 2);
-        PanelWork_setMode(self, 2);
+        /* casts: the next four take the table as bytes */
+        func_001D5C38((char *)self, 2);
+        func_001D5D20((char *)self, 2);
+        IdPanel_setSlideState((char *)self, 2);
+        PanelWork_setMode((char *)self, 2);
         self->timer = 0x1E;
         self->phase++;
         break;

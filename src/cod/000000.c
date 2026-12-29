@@ -95,7 +95,7 @@ __attribute__((section(".text.NoOp_13D148")))
 void NoOp_13D148(void) {}
 
 __attribute__((section(".text.NoOp_1415E0")))
-void NoOp_1415E0(void) {}
+void NoOp_1415E0(DispMgr *self) {}
 
 __attribute__((section(".text.NoOp_141620")))
 void NoOp_141620(void) {}
@@ -909,9 +909,9 @@ void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(cIDObj *self) {
 
 __attribute__((section(".text.Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0")))
 void Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0(void) {
-    DispMgrKind7 *rec = &Cockpit->kind7;
+    cCockActButton *rec = &Cockpit->actButton;
 
-    rec->flags = rec->flags & 0xFE;
+    rec->active = rec->active & 0xFE;
 }
 
 extern int D_00747A0C;
@@ -1172,10 +1172,6 @@ void Tramp_func_0014EFA8_0012BBE0(cObjBase *self)
  do { cObjBase_KageDraw(self); } while (0);
 }
 
-__attribute__((section(".text.Tramp_func_002AAC28_0013C508"))) void Tramp_func_002AAC28_0013C508(void)
-{
- do { cIDBase_trans(); } while (0);
-}
 
 
 
@@ -2247,8 +2243,6 @@ void cEma2_SetPoisonDie(cEma2 *self) {
     self->base.step = 2;
     self->base.stepArg = 0;
 }
-
-INCLUDE_ASM("nonmatching", cIDBase_getIDWork);
 
 /* Reset the object to mode 1 with phase, step and stepArg cleared. */
 __attribute__((section(".text.cObjSimple_R0_Init")))

@@ -6,13 +6,13 @@
 #include "godhand/DogRace.h"
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
+#include "godhand/gameWork.h"
 
 extern void func_001E7470(SlotUi *self, int mark, int show);
 extern void func_001E7538(SlotUi *self, int mark, int show);
 extern void __builtin_delete(void *p);
 extern void CustomIDWork_SetDisp(CustomIDWork *self, int show);
 extern int FindFreeSlotIndex_140C58(DispMgr *mgr);
-extern void cIDBase_trans(void *idBase);
 
 /* Show or hide marks: index SLOTUI_MARK_NUM (or SLOTUI_BET_NUM for the bet
  * group) means every entry of the group. */
@@ -101,42 +101,30 @@ int DispMgr_registerSub(DispMgr *mgr, void *sub, int kind)
     return 1;
 }
 
-#define GAMESTATE_HIDE_UI  0x8          /* flags: the screen draws no ui */
-
-/* The global play state; only the fields the ui draw reads are named. */
-typedef struct GameState {
-    int flags;                          /* 0x00 GAMESTATE_* */
-    char unk04[4];
-    int stage;                          /* 0x08 negative while no stage is loaded */
-    char unk0C[0x2D - 0xC];
-    unsigned char showMain;             /* 0x2D draw the main id base */
-} GameState;
-extern GameState D_00747A24;
-
 typedef struct Ui13E6E0 {
-    char unk00[0x90];
+    cIDBaseObj base;                    /* 0x00 */
+    char unk48[0x90 - sizeof(cIDBaseObj)];
     int hasSub;                         /* 0x90 nonzero when the sub id base at 0xB0 is in use */
     char unk94[0xB0 - 0x94];
-    char subBase[0x10];                 /* 0xB0 */
+    cIDBaseObj subBase;                 /* 0xB0 */
 } Ui13E6E0;
 
-/* Draws the ui's id bases unless the play state hides the ui. */
+/* Draws the ui's id bases, the first only when the room id's high byte isn't 0 and the second only
+ * when it is in use. Draws nothing while either game flag stops the displays. */
 __attribute__((section(".text.Ui_transIdBases")))
 void Ui_transIdBases(Ui13E6E0 *self)
 {
-    /* 64-bit locals: retail tests the bit with dsrl, not sra. */
-    unsigned long word = D_00747A24.flags;
-    unsigned long bit = (word >> 3) & 1;
-    if (bit != 0) {
+    if (TestBitOf(GAMEWORK_AT(flags), GAMEWORK_HIDE_UI_BIT)) {
         return;
     }
-    if (D_00747A24.stage < 0) {
+    if (GAMEWORK_AT(unk58C) & GAMEWORK_58C_BIT31) {
         return;
     }
-    if (D_00747A24.showMain) {
-        cIDBase_trans(self);
+    /* The high byte alone: retail loads it with lbu (0x13E714). */
+    if (((unsigned char *)&GAMEWORK_AT(room))[1]) {
+        cIDBase_trans(&self->base);
     }
     if (self->hasSub) {
-        cIDBase_trans(self->subBase);
+        cIDBase_trans(&self->subBase);
     }
 }

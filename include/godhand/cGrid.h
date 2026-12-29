@@ -55,6 +55,8 @@ typedef struct cGrid {
     float dist;                         /* 0x184 */
     float best;                         /* 0x188 */
     void *hitFaces;                     /* 0x18C */
+    struct cCollisionScrollSolid *firstBody; /* 0x190 the list of collision bodies */
+    int bodyNum;                        /* 0x194 */
 } cGrid;
 
 typedef char cGrid_chk_cells[((int)&((cGrid *)0)->cells == 0x18) ? 1 : -1];
@@ -76,6 +78,8 @@ typedef char cGrid_chk_single[((int)&((cGrid *)0)->single == 0x181) ? 1 : -1];
 typedef char cGrid_chk_dist[((int)&((cGrid *)0)->dist == 0x184) ? 1 : -1];
 typedef char cGrid_chk_best[((int)&((cGrid *)0)->best == 0x188) ? 1 : -1];
 typedef char cGrid_chk_hitFaces[((int)&((cGrid *)0)->hitFaces == 0x18C) ? 1 : -1];
+
+typedef char cGrid_chk_firstBody[((int)&((cGrid *)0)->firstBody == 0x190) ? 1 : -1];
 
 /* One face of a collision body. */
 typedef struct cCollFace {
@@ -144,6 +148,9 @@ void func_0012D3C8(cCollisionScrollSolid *self, int mode, int fill);
 
 /* Debug draw of pts[0..2], or pts[0..3] when quad is set, filled in one colour. */
 void func_001334A8(cVec *pts, int quad, int color);
+
+/* Unlinks body from the list, deletes it and counts it out; nothing when it is not listed. */
+void func_0012EC58(cGrid *self, cCollisionScrollSolid *body);
 
 /* Adds a box body for obj at the end of the collision list self (first body
  * at 0x190, count at 0x194) and returns it; 0 when obj is 0 or the body

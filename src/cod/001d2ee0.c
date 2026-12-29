@@ -3,9 +3,6 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
 
-extern float D_00568080[];
-extern void func_001D0C98(BlackJackCard *card, int on);
-
 
 #define DEAL_FRAMES 20
 #define DEALER_HIT_MAX 0x10
@@ -27,7 +24,8 @@ void BlackJack_UpdateDealDealerHandB(BlackJack *self)
         self->timer -= 1;
         break;
     case 2:
-        func_001D0C98(self->handB[1], 1);
+        /* cast: func_001D0C98 takes the card as bytes */
+        func_001D0C98((unsigned char *)self->handB[1], 1);
         self->phase += 1;
         break;
     case 3: {
@@ -42,7 +40,8 @@ void BlackJack_UpdateDealDealerHandB(BlackJack *self)
         if (func_001D47E8(self) <= DEALER_HIT_MAX) {
             if (self->dealSlotB < BLACKJACK_HAND_NUM) {
                 self->handB[self->dealSlotB]->obj->flags &= ~BLACKJACK_CARD_FACE_DOWN;
-                func_001D0C98(self->handB[self->dealSlotB], 0);
+                /* cast: as above */
+                func_001D0C98((unsigned char *)self->handB[self->dealSlotB], 0);
                 cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0, (cObj *)self->handB[self->dealSlotB]->obj, 0, 0, 0, 0);
                 self->timer = DEAL_FRAMES;
                 self->phase += 1;
@@ -53,16 +52,16 @@ void BlackJack_UpdateDealDealerHandB(BlackJack *self)
         self->state = 0xD;
         break;
     case 5: {
-        float *pos = &D_00568080[self->dealSlotB * 4];
+        cVec *pos = &D_00568080[self->dealSlotB];
         float t = ((float)DEAL_FRAMES - (float)self->timer) / (float)DEAL_FRAMES;
         float start[4];
 
-        start[0] = pos[0] + 1.0f;
-        start[1] = pos[1];
-        start[2] = pos[2];
+        start[0] = pos->x + 1.0f;
+        start[1] = pos->y;
+        start[2] = pos->z;
         start[3] = 1.0f;
         *self->handB[self->dealSlotB]->obj->pos =
-            t * (D_00568080[self->dealSlotB * 4] - start[0]) + start[0];
+            t * (D_00568080[self->dealSlotB].x - start[0]) + start[0];
         if (self->timer == 0) {
             self->dealSlotB += 1;
             self->phase -= 1;

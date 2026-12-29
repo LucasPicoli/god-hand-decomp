@@ -10,7 +10,7 @@ extern int cScrArray_SearchScroll(char *arr, long mask);
 /* The name string is packed into a 64-bit key one byte at a time, then looked
    up.  Each call site inlines this helper; the argument copy it emits is what
    makes retail's register use reproduce. */
-static inline int Find(char *tbl, signed char *str) {
+static inline struct cModel *Find(char *tbl, signed char *str) {
     signed char *s;
     long acc = 0;
     int i = 0;
@@ -23,7 +23,7 @@ static inline int Find(char *tbl, signed char *str) {
             if (i >= 8) break;
         } while (*s != 0);
     }
-    return cScrArray_SearchScroll(tbl, acc);
+    return (struct cModel *)cScrArray_SearchScroll(tbl, acc); /* cast: it returns the address */
 }
 
 /* Looks the scroll layer named by `str` up in the layer table. The name is

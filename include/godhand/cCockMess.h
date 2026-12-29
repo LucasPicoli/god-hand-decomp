@@ -36,4 +36,10 @@ void func_0013F118(cCockMess *self);
  * cIDBase_getIDWork. Slot 0x1C of the method table at 0x41E138. */
 void cCockMess_refillEntries(cCockMess *self);
 
+/* Give the first two entries the message number at 0x9C, unless it is COCKMESS_MESS_NONE, then
+ * move the display (0013f070.c). */
+void UpdateLinkedFieldsAndMove_13F1C0(void *self);
+/* Draw the display unless the word at 0x9C is COCKMESS_MESS_NONE (0013f208.c). */
+void ForwardIdBaseTransIfValid_13F208(void *self);
+
 #endif

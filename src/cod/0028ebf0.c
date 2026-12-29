@@ -54,9 +54,9 @@ int func_0028EBF0(cGameObj *self, SET_EM_DATA *data, void *parent)
     em->unk630 = 1.0f;
     em->unk644 = 1.0f;
     if (cGameObj_idInRange(self, 0x2A0, 0x300) & 0xFF) {
-        em->anim = (cIDBaseObj *)&Cockpit->unk06E0[0xE50 - 0x6E0];
+        em->anim = &Cockpit->emBar.part[3].base;
     } else {
-        em->anim = (cIDBaseObj *)&Cockpit->unk06E0[0xE00 - 0x6E0];
+        em->anim = &Cockpit->emBar.part[2].base;
     }
     cIDBase_restartAnim(em->anim);
     em->texFlags |= 0x08000000;

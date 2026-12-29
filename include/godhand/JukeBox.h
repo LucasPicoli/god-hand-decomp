@@ -27,10 +27,8 @@ typedef struct JukeBoxObj {
     char pad06[2];
     int unk08;                  /* 0x08 starts at 10 */
     int unk0C;                  /* 0x0C starts at 1 */
-    int unk10;                  /* 0x10 mirrors a bit of the save flags */
-    int unk14;                  /* 0x14 mirrors D_00747A24 bit 26 */
-    int unk18;                  /* 0x18 mirrors D_00747A24 bit 25 */
-    int unk1C;                  /* 0x1C mirrors D_00747A24 bit 24 */
+    int unk10[4];               /* 0x10 one flag per list: [0] mirrors a bit of the save flags,
+                                 * [1] to [3] D_00747A24 bits 26, 25 and 24 */
     int unk20;                  /* 0x20 */
     int bgmEvent;               /* 0x24 id of the running BGM event */
     char unk28[8];
@@ -41,5 +39,8 @@ typedef struct JukeBoxObj {
 
 /* One frame: run the step hook for `type`, then move and draw the ID object. */
 void Entry_runHookAndDraw(JukeBoxObj *self);
+
+/* Show or hide ID entries 0 to 7 from the list flags and the current list (001f6680.c). */
+void func_001F6680(JukeBoxObj *self);
 
 #endif

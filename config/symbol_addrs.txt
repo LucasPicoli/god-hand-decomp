@@ -2778,6 +2778,7 @@ func_001EBC58 = 0x001EBC58; // type:func
 func_001EBE00 = 0x001EBE00; // type:func
 func_001EBF50 = 0x001EBF50; // type:func
 func_001EC088 = 0x001EC088; // type:func
+func_001EC388 = 0x001EC388; // type:func
 func_001EC540 = 0x001EC540; // type:func
 func_001EC820 = 0x001EC820; // type:func
 cCoreSave_payGoldOnPress = 0x001EC8A8; // type:func

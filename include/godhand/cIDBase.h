@@ -33,6 +33,8 @@
 #define IDENT_FLAG_OWN_ROT   0x00000080  /* ignore the parents' rotation speed */
 #define IDENT_FLAG_RAND      0x00000040  /* randomise jitter in resetAnim */
 #define IDENT_FLAG_RAND_BIT  6           /* bit number of IDENT_FLAG_RAND */
+#define IDENT_FLAG_ZERO_FILL 0x00000100  /* number entries: draw the leading zeros (0x2AB054) */
+#define IDENT_FLAG_ZERO_FILL_BIT 8       /* bit number of IDENT_FLAG_ZERO_FILL */
 #define IDENT_FLAG_ANIM_ON   0x00004000  /* cleared when the animation restarts */
 #define IDENT_FLAG_SRC_SKIP  0x00000200  /* source record is not used (src flags) */
 #define IDENT_FLAG_ANIM_DONE 0x00000400  /* the frame counter passed the last key: set by func_002AC378 (ori at 0x2AC3F0), and which returns early once it is set (andi at 0x2AC3A8) */
@@ -175,6 +177,9 @@ typedef struct cIDBase {
     unsigned char mode;         /* 0x46 starts at 6: draw with the entry's own colour number */
 } cIDBaseObj;
 
+/* Constructor: clears the display and returns it. */
+cIDBaseObj *cIDBase(cIDBaseObj *self);
+
 /* Load id resource `resNo`, item `id`, and build the entry table from it.
  * 0 when the resource is missing, 1 otherwise. Retail types resNo and id
  * as the enums eIdData and eIdNo (initialize__7cIDBase7eIdData5eIdNo). */
@@ -193,6 +198,9 @@ void cIDBase_restartAnim(cIDBaseObj *self);
 
 /* Advance every entry of the display one frame. */
 void cIDBase_move(cIDBaseObj *self);
+
+/* Draw every visible entry, layer 4 first and layer -4 last. */
+void cIDBase_trans(cIDBaseObj *self);
 
 /* The active entry whose id is `id`. With no entry table, or no such entry,
  * the spare entry at D_005CB300. */

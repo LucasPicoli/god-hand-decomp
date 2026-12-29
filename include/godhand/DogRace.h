@@ -11,6 +11,7 @@
 #ifndef GODHAND_DOGRACE_H
 #define GODHAND_DOGRACE_H
 
+#include "godhand/bitWord.h"
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/cOm71.h"
@@ -119,7 +120,7 @@ typedef struct DogRace {
     int bet;                    /* 0x1B8 gold staked */
     int odds;                   /* 0x1BC */
     int payout;                 /* 0x1C0 gold won, counted down as it is paid */
-    int scroll[15];             /* 0x1C4 scroll object addresses, set by DogRace_Initialize */
+    struct cModel *scroll[15];  /* 0x1C4 the scroll objects DogRace_Initialize looks up */
     struct cCamera *cam;        /* 0x200 the sub-screen camera func_001EB718 sets up */
     char unk204[0xC];
     DogRaceResult result;       /* 0x210 */
@@ -247,5 +248,10 @@ static __inline__ unsigned char DogRace_wait(DogRace *self)
     }
     return 1;
 }
+
+/* Swing the doors of every starting box whose request bit is set (001ec088.c). */
+void func_001EC088(DogRace *self);
+/* The n-th dog by the z of its position, smallest first; 0 when n is 5 or more (001ec388.cc). */
+DogRaceDog *func_001EC388(DogRace *self, unsigned char n);
 
 #endif

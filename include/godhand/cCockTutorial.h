@@ -34,4 +34,9 @@ typedef struct cCockTutorial {
 /* Show tutorial message msg. */
 void cCockTutorial_TutorialON(cCockTutorial *self, unsigned short msg);
 
+/* One frame of the tutorial display, once data is loaded (001471f0.c). */
+void func_001471F0(char *self);
+/* Draw it once data is loaded and the byte at 0xB8 is 1 to 4 (00147460.c). */
+void ForwardIfStateActive_147460(char *self);
+
 #endif
