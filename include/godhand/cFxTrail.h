@@ -12,6 +12,7 @@
 #define GODHAND_CFXTRAIL_H
 
 #include "godhand/cNode.h"
+#include "godhand/cObjGround.h"
 #include "godhand/espSys.h"
 
 #define FXTRAIL_SEG_MAX      0x78
@@ -41,14 +42,6 @@ typedef struct FxTrailOwner {
     char unk2B8[4];
     unsigned char fadeC;                /* 0x2BC */
 } FxTrailOwner;
-
-/* A link to a second node whose state scales the trail's alpha. */
-typedef struct FxTrailLink {
-    char unk00[8];
-    float factor;                       /* 0x08 */
-    FxTrailOwner *owner;                /* 0x0C */
-    int flags;                          /* 0x10 bit 2: factor applies */
-} FxTrailLink;
 
 /* cFxTrail.flags as bit fields, for the one test retail makes with a shift. */
 typedef struct FxTrailFlagBits {
@@ -82,7 +75,7 @@ typedef struct cFxTrail {
     FxTrailOwner *owner;                /* 0x114 */
     int texArg;                         /* 0x118 texture request passed to func_00151398 */
     unsigned int flags;                 /* 0x11C */
-    FxTrailLink *link;                  /* 0x120 */
+    cObjLink *link;                     /* 0x120 its factor scales the alpha when flags has bit 1 */
     char unk124[0x64];
     FxTrailColor color;                 /* 0x188 1.0 is full */
     char unk198[0xAC];
