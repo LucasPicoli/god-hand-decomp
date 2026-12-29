@@ -2,18 +2,7 @@
 
 /* cygnus-2.96 */
 
-typedef struct ViBuf {
-    /* 0x00 */ unsigned int base;
-    /* 0x04 */ unsigned int tagp;
-    /* 0x08 */ int nblk;
-    /* 0x0C */ int rd;
-    /* 0x10 */ int rdofs;
-    /* 0x14 */ int wr;
-    /* 0x18 */ int size;
-    /* 0x1C */ unsigned char pad1C[0x40 - 0x1C];
-    /* 0x40 */ int sema;
-    /* 0x44 */ int active;
-} ViBuf;
+#include "godhand/sftim.h"
 
 extern int WaitSema(int sid);
 extern int SignalSema(int sid);

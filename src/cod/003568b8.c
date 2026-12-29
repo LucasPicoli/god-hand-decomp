@@ -3,16 +3,15 @@
 #include "godhand/sftim.h"
 
 extern int SFMPVP_IsSceMpegUsed(SftimHn *hn);
-extern int sfmpvp_PutVibuf(ViBuf *b, unsigned int src, int len);
 extern int viBufUnput(ViBuf *b, int n);
 
 __attribute__((section(".text.SFMPVP_Put")))
-int SFMPVP_Put(SftimHn *hn, unsigned int src, int len)
+int SFMPVP_Put(SftimHn *hn, char *src, int len)
 {
     if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return len;
     }
-    return sfmpvp_PutVibuf(&hn->work->vi, src, len);
+    return sfmpvp_PutVibuf(&hn->work->vid.vi, src, len);
 }
 
 __attribute__((section(".text.SFMPVP_Unput")))
@@ -21,5 +20,5 @@ int SFMPVP_Unput(SftimHn *hn, int n)
     if (SFMPVP_IsSceMpegUsed(hn) == 0) {
         return n;
     }
-    return viBufUnput(&hn->work->vi, n);
+    return viBufUnput(&hn->work->vid.vi, n);
 }

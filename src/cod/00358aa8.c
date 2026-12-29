@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sfdSys.h"
-#include "godhand/sfbufCnt.h"
-#include "godhand/Sfd.h"
+#include "godhand/sftim.h"
 
 typedef struct SfdCreatePrm {
     int words[0x11];                        /* 0x44 bytes */

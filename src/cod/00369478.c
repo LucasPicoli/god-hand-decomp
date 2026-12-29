@@ -69,7 +69,7 @@
 /* Returns 1 when the slice's only coded macroblock is a forward-only or
  * backward-only B macroblock with zero vectors at the end of the row. */
 __attribute__((section(".text.MPV_IsEmptyBpic")))
-int MPV_IsEmptyBpic(char *buf, int bufLen, int mbWidth)
+int MPV_IsEmptyBpic(char *buf, int bufLen, int mbNum)
 {
     char *ptr;
     int bitpos;
@@ -114,7 +114,7 @@ int MPV_IsEmptyBpic(char *buf, int bufLen, int mbWidth)
         return 0;
     }
 
-    mbRem = mbWidth - 1;
+    mbRem = mbNum - 1;
     for (;;) {
         PEEK_BITS(val, 11);
         if (val == 8) {

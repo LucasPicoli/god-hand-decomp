@@ -13,6 +13,6 @@ int SFBUF_RingGetSj(SfdHandle *self, int trno, void **out) {
     *out = 0;
     if (__builtin_expect(tr->ready, 0) == 0)
         return SFLIB_SetErr(self, SFD_ERR_TRACK_NOT_READY);
-    *out = tr->buf.obj;
+    *out = tr->buf.sup.sj;
     return 0;
 }

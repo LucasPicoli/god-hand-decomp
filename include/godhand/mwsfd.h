@@ -144,16 +144,6 @@ typedef struct MwsfsfxFrm {
     MwsfsfxFrmInf frm;          /* 0x60 */
 } MwsfsfxFrm;
 
-typedef struct SfdBufInf {
-    char unk00[0xC];
-    int minFill;                /* 0xC */
-} SfdBufInf;
-
-typedef struct SfdBufCfg {
-    char unk00[0x58];
-    int maxFill;                /* 0x58 */
-} SfdBufCfg;
-
 typedef struct SfdSeek {
     char unk00[0x10];
     int index;                  /* 0x10 */
@@ -171,8 +161,7 @@ typedef struct SfdAdxt {
 
 typedef struct SfdHn {
     char unk0000[8];
-    int fill;                   /* 0x0008 */
-    char unk000C[0x28 - 0xC];
+    char unk0008[0x28 - 0x8];
     int unk0028;                /* 0x0028 */
     char unk002C[0x60 - 0x2C];
     int stop;                   /* 0x0060 */
@@ -181,9 +170,7 @@ typedef struct SfdHn {
     long total1;                /* 0x0998 */
     char unk09A0[0x9C8 - 0x9A0];
     long discarded;             /* 0x09C8 ADX bytes dropped to catch up with the video */
-    char unk09D0[0xA0C - 0x9D0];
-    SfdBufCfg cfg;              /* 0x0A0C */
-    char unk0A68[0xD30 - 0xA68];
+    char unk09D0[0xD30 - 0x9D0];
     SftimWork tim;              /* 0x0D30 the timing work, as SftimHn.tim */
     char unk11E8[0x1F74 - 0x11E8];
     SfdChIds ch;                /* 0x1F74 */
@@ -201,8 +188,11 @@ typedef struct SfdHn {
 extern void MWSFSVM_Error(const char *fmt, ...);
 extern int SFBUF_GetPrepFlg(SfdHn *hn, int ch);
 extern void SFBUF_SetPrepFlg(SfdHn *hn, int ch, int arg);
-extern SfdBufInf *sfmps_GetSupSj(SfdHn *hn);
-extern int SFBUF_GetWTot(SfdHn *hn, int arg);
+/* The ring buffer part of the input channel's track, hn->track[hn->ch.sj].buf. */
+extern SfdBufCh *sfmps_GetSupSj(SftimHn *hn);
+extern int SFBUF_GetWTot(SftimHn *hn, int ch);
+/* 1 once channel 0's write total reaches the prepare size, else 0. ch isn't read. */
+extern int sfmps_IsPrepEnd(SftimHn *hn, int ch);
 
 /* The buffer format for an MWSFD format: 0 and 2 give 2, 1 gives 1, 3 gives 3; any
  * other is an error and gives 3. */

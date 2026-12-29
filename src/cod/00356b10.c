@@ -3,7 +3,6 @@
 #include "godhand/sftim.h"
 
 extern int ReturnK_Neg1_369FB0(void);
-extern int viBufAddDMA(ViBuf *b);
 extern int sceMpegGetPicture(void *m, unsigned int addr, int mode);
 extern int sceMpegGetPictureRAW8(void *m, unsigned int addr, int mode);
 
@@ -60,43 +59,16 @@ int MPSDEC_DecHdMpeg1(char *hdr, char *buf, int len, int *nread, unsigned int *f
 /* CRI Sofdec: decode one picture from the video-input buffer. */
 
 
-#define SFD_VIDCTL_OFS   0x1128
-#define SFD_MPEG_OFS     0x1150   /* the sceMpeg object */
 #define SFD_MODE_RGB32   2        /* SftimHn.mode: decode to 32-bit RGB, else RAW8 */
 #define SFD_ERR_BUSY     (-3)
 #define MB_SIZE          16
 
-typedef struct SfdVidCtl {
-    char unk00[0x14];
-    int pending;                  /* 0x14 a decode is in flight */
-    int busy;                     /* 0x18 */
-} SfdVidCtl;
-
-typedef struct SfdOutBuf {
-    char unk00[0x20];
-    unsigned int addr;            /* 0x20 destination of the decoded picture */
-} SfdOutBuf;
-
-#define SFD_WORK_VIDCTL(w) ((SfdVidCtl *)((char *)(w) + SFD_VIDCTL_OFS))
-#define SFD_VIDCTL_VIBUF(c) ((ViBuf *)((char *)(c) + 0x70))   /* the ViBuf follows the control block */
-
-
-
-
-
-
-
-
-
-
-
-/* Decodes the next picture into out->addr, sized from the frame setup in macroblocks. */
+/* Decodes the next picture into out->buf, sized from the frame setup in macroblocks. */
 __attribute__((section(".text.SFMPVP_DecodeFrmSj")))
-int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOutBuf *out, SftimHn *hn)
+int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOut *out, SftimHn *hn)
 {
     SfdWork *w;
-    SfdVidCtl *ctl;
-    ViBuf *vb;
+    SfdVidBlock *vid;
     SfdFrmCfg *cfg;
     int r;
     int nmb;
@@ -106,22 +78,22 @@ int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOutBuf *out, SftimHn *hn)
         return ReturnK_Neg1_369FB0();
     w = hn->work;
     r = (int)func_00369FB8(obj, a1, out);
-    vb = &w->vi;
-    ctl = SFD_WORK_VIDCTL(w);
+    vid = &w->vid;
     cfg = &w->cfg;
-    viBufRestartDMA(vb);
-    viBufAddDMA(vb);
+    viBufRestartDMA(&vid->vi);
+    viBufAddDMA(&vid->vi);
     mode = hn->mode;
-    ctl->pending = 1;
+    vid->ctl.pending = 1;
     nmb = (cfg->maxW / MB_SIZE) * (cfg->maxH / MB_SIZE);
+    /* (unsigned int): sceMpegGetPicture takes the address as an integer */
     if (mode == SFD_MODE_RGB32)
-        sceMpegGetPicture((char *)w + SFD_MPEG_OFS, out->addr, nmb);
-    else
-        sceMpegGetPictureRAW8((char *)w + SFD_MPEG_OFS, out->addr, nmb);
-    ctl->pending = 0;
-    viBufStopDMA(SFD_VIDCTL_VIBUF(ctl));
+        sceMpegGetPicture(&vid->mpeg, (unsigned int)out->buf, nmb);
+    else    /* (unsigned int): the same */
+        sceMpegGetPictureRAW8(&vid->mpeg, (unsigned int)out->buf, nmb);
+    vid->ctl.pending = 0;
+    viBufStopDMA(&vid->vi);
     sfmpvp_ConsumePsc((char *)hn);
-    if (ctl->busy != 0)
+    if (vid->ctl.endPut != 0)
         return SFD_ERR_BUSY;
     return r;
 }

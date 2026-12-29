@@ -6,10 +6,7 @@ typedef struct SjBuf {
     unsigned char d[116];
 } SjBuf;
 
-typedef struct SupInfo {
-    int f0;
-    int f4;
-} SupInfo;
+#include "godhand/sfbufCnt.h"
 
 
 extern void sfbuf_SetSupSj(void *d, SupInfo *q, void *e, int flag);
@@ -23,6 +20,6 @@ int sfbuf_SetSupplySjSub(char *p, SupInfo *q, int no)
     if (*(int *)b != 4) {
         return SFLIB_SetErr(p, 0xFF000409);
     }
-    sfbuf_SetSupSj(d, q, b, q->f4 != 0);
+    sfbuf_SetSupSj(d, q, b, q->sj != 0);
     return 0;
 }

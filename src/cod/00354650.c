@@ -18,7 +18,6 @@ extern int MPV_SetErrFunc(int mpv, int (*cb)(int a0, int a1), SfdDecView *sf);
 extern int func_00354D68(int mpv);
 extern int MPV_SetCond(int mpv, int id, int val);
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
-extern void func_00350528(SfdDecView *sf, int a, int b, int c);
 extern int sfmpv_ErrFn(int a0, int a1);
 
 __attribute__((section(".text.SFMPV_Create")))
@@ -48,6 +47,7 @@ int SFMPV_Create(SfdDecView *sf)
     MPV_SetCond(mpv, 6, sf->mode);
     *dec = mpv;
     if (ReturnK_003EE2BC_00358A38_358A38() != 0)
-        func_00350528(sf, D_00766C18, D_00766C1C, D_00766C20);
+        /* (SftimHn *): the same handle; (unsigned char *): the global holds the area's address */
+        func_00350528((SftimHn *)sf, (unsigned char *)D_00766C18, D_00766C1C, D_00766C20);
     return 0;
 }

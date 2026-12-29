@@ -1,5 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/Sfd.h"
+
 extern void *GetArrayElemA0C_35A1C8(void *h, int n);
 extern void SFTRN_CallTrtTrif(void *h, int a, int b, int c, int d);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *h);

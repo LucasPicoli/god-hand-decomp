@@ -73,7 +73,7 @@
  * buffer; a GOP header returns 1 only with closed_gop set (byte 7, bit 0x40)
  * and within the buffer. */
 __attribute__((section(".text.MPV_IsEmptyPpic")))
-int MPV_IsEmptyPpic(char *buf, int bufLen, int mbWidth)
+int MPV_IsEmptyPpic(char *buf, int bufLen, int mbNum)
 {
     char *ptr;
     int bitpos;
@@ -114,7 +114,7 @@ int MPV_IsEmptyPpic(char *buf, int bufLen, int mbWidth)
     }
     SKIP_BITS(5);
 
-    mbRem = mbWidth - 1;
+    mbRem = mbNum - 1;
     for (;;) {
         PEEK_BITS(val, 11);
         if (val == 8) {

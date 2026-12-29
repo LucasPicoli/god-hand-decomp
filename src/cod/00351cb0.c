@@ -27,8 +27,8 @@ int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, 
     int k;
     int v;
 
-    usr->buf.len = 0;
-    MPV_SetPicUsrBuf(mpv, usr->buf.buf, usr->size);
+    usr->buf[0].len = 0;
+    MPV_SetPicUsrBuf(mpv, usr->buf[0].buf, usr->size);
     t0 = SJRBF_GetFlowCnt(sj, 0, 1);
     *res = MPV_DecodePicAtrSj(mpv, sj);
     n = SJRBF_GetFlowCnt(sj, 0, 1) - t0;
@@ -76,7 +76,7 @@ int sfmpv_DecodePicAtr(SftimHn *hn, SjChunk *ck, SjObj *sj, unsigned int flags, 
             }
         }
     }
-    MPV_GetPicUsr(mpv, 0, &usr->buf.len);
+    MPV_GetPicUsr(mpv, 0, &usr->buf[0].len);
     if (w->f10C != pic->f30) {
         w->f10C = pic->f30;
         w->f110 = 1;

@@ -132,6 +132,9 @@ extern unsigned int MPV_GoNextDelimSj(SjObj *sj);
 /* macroblock_address_increment codes, (code << 8) | length, read by the
  * empty B- and P-picture checks (MPV_IsEmptyBpic, MPV_IsEmptyPpic). */
 extern short D_0045A378[];
+/* mbNum: sfmpv_IsEmptyBpic passes SfdMvInf.f08 * f0C (0x3535A0). */
+extern int MPV_IsEmptyBpic(char *buf, int bufLen, int mbNum);
+extern int MPV_IsEmptyPpic(char *buf, int bufLen, int mbNum);
 
 /* The header decoder. */
 extern int mpvhdec_GetCodec(MpvHandle *hn, SjChunk *ck);

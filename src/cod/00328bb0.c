@@ -3,8 +3,6 @@
 #include "godhand/Obj3290Pool.h"
 #include "godhand/sftim.h"
 
-extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
-
 /* If the pool lock is free, take it, step every stream in use, then release it. */
 __attribute__((section(".text.adxstm_ExecServer")))
 void adxstm_ExecServer(void) {
@@ -38,7 +36,7 @@ void sfmpv_DoReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update)
         return;
     }
     if (tim->rec[1].valid == 0) {
-        if (hn->f36B0 != 0)
+        if (hn->see.seekObj != 0)
             return;
         tim->tc.rate = rate;
         tim->tc.drop = 0;

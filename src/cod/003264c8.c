@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/adxbObj.h"
+#include "godhand/sftim.h"
 
 extern volatile int D_003CF9E8;
 extern char D_003CF9F0;
@@ -8,7 +9,6 @@ extern void func_003A52F0(void *, int, int);
 extern void ADXB_Init(void);
 extern long long __muldi3(long long, long long);
 extern long long __divdi3(long long, long long);
-extern void sflib_SetErrSub(int);
 extern int Obj35C0_GetIndexed_1F30_C338(int, int);
 extern int Obj35D0_ReturnOne_D0D0(int);
 extern void Obj35C0_SetIndexed_1F30_C320(int, int, int);
@@ -62,19 +62,19 @@ void SFTST_GoNextFrame(char *a0, char *a1) {
 }
 
 __attribute__((section(".text.SFLIB_SetErr")))
-int SFLIB_SetErr(int a0, int a1) {
+int SFLIB_SetErr(SftimHn *hn, int code) {
     int v0 = 0;
     int t;
-    if (a1 != 0) {
-        if (a0 == 0) {
-            sflib_SetErrSub((int)&D_003EE25C);
+    if (code != 0) {
+        if (hn == 0) {
+            sflib_SetErrSub(&D_003EE25C, code);
         } else {
-            sflib_SetErrSub(a0 + 0x9F8);
-            t = *(int*)(a0 + 0x48);
+            sflib_SetErrSub(&hn->errSlot, code);
+            t = hn->stat;
             if (t > 0)
-                *(int*)(a0 + 0x48) = -t;
+                hn->stat = -t;
         }
-        v0 = a1;
+        v0 = code;
     }
     return v0;
 }

@@ -179,13 +179,13 @@ void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj)
     int extLen;
 
     if (ft->pic.picType == 1 || ft->pic.picType == 2) {
-        sfmpv_CopyPicUsrInf(&work->usr, ft->usr);
+        sfmpv_CopyPicUsrInf(&work->usrRec.buf[1], ft->usr);
     }
     sfmpv_PeekNextPicUd(sj, &type, &ext, &extLen);
     if (type == 3) {
         func_003A5148(ft->usr->buf, ext, extLen);
         ft->usr->len = extLen;
     } else {
-        sfmpv_CopyPicUsrInf(ft->usr, &work->usr);
+        sfmpv_CopyPicUsrInf(ft->usr, &work->usrRec.buf[1]);
     }
 }
