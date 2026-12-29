@@ -1,23 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
-typedef unsigned int u_int;
-
-typedef struct {
-    int  pad00[2];
-    int  f08;     /* 0x08 */
-    int  f0C;     /* 0x0C */
-    long f10;     /* 0x10 */
-} TimerCounter;
-
-typedef struct {
-    unsigned char pad00[0x1C];
-    int  f1C;     /* 0x1C */
-} TimerCtl;
-
-extern volatile TimerCtl D_003FBE90;
-extern long iGetTimerSystemTime(void);
-extern void InsertAlarm(TimerCounter *t);
-extern void SetNextComp(long tm);
+#include "godhand/eetypes.h"
+#include "godhand/timerCounter.h"
 
 __attribute__((section(".text.iStartTimerCounter")))
 int iStartTimerCounter(int id)
@@ -27,20 +11,20 @@ int iStartTimerCounter(int id)
     int c;
 
     t = (TimerCounter *)(((u_int)id >> 10) << 6);
-    if (id < 0 || (id & 0x3FF) != t->f08) {
-        return 0x80008002;
+    if (id < 0 || (id & TC_ID_MASK) != t->id) {
+        return TC_ERR_BAD_ID;
     }
-    if (D_003FBE90.f1C == id) {
-        return 0x80000010;
+    if (D_003FBE90.handling == id) {
+        return TC_ERR_BUSY;
     }
-    if (t->f0C & 1) {
+    if (t->flags & TC_RUN) {
         return 1;
     }
     tm = iGetTimerSystemTime();
-    t->f10 = tm;
-    c = t->f0C | 1;
-    t->f0C = c;
-    if (c & 2) {
+    t->time = tm;
+    c = t->flags | TC_RUN;
+    t->flags = c;
+    if (c & TC_HANDLER) {
         InsertAlarm(t);
         SetNextComp(tm);
     }

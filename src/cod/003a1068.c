@@ -1,8 +1,7 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sceMpeg.h"
 
 /* MPEG-2 copyright_extension() -- bit-field skip. */
-
-extern int _sceMpegNextBit(void *v, int n);	/* getBits */
 
 __attribute__((section(".text._copyrightExtension")))
 int _copyrightExtension(void *v)

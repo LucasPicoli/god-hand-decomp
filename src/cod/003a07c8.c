@@ -4,25 +4,10 @@
 
 /* MPEG-2 sequence_extension() -- Sony libmpeg ext.c::_sequenceExtension */
 
-extern int _sceMpegNextBit(void *v, int n);		/* getBits */
-
 #define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 
-typedef struct {
-	char _pad0[0x134];
-	int horizontal_size;		/* 0x134 */
-	int vertical_size;		/* 0x138 */
-	char _pad1[0x8];
-	int bit_rate;			/* 0x144 */
-	int vbv_buffer_size;		/* 0x148 */
-	int progressive_sequence;	/* 0x14C */
-	int chroma_format;		/* 0x150 */
-	char _pad2[0x704];
-	int is_mpeg2;			/* 0x858 */
-} Mpeg;
-
 __attribute__((section(".text._sequenceExtension")))
-void _sequenceExtension(Mpeg *v)
+void _sequenceExtension(MpegDec *v)
 {
 	unsigned int n;
 	unsigned int m;

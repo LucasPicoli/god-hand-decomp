@@ -1,20 +1,8 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/eetypes.h"
+#include "godhand/timerCounter.h"
 
-typedef unsigned int u_int;
-typedef unsigned short u_short;
-
-typedef struct alarm {
-    struct alarm *next;   /* 0x00 */
-    int id;               /* 0x04 */
-    void *fn;             /* 0x08 */
-    void *arg;            /* 0x0C */
-} Alarm;
-
-extern Alarm *volatile D_00784040;   /* g_pFreeAlarm */
-extern int iAllocTimerCounter(void);
 extern int func_003B7400(int id, int time, void *handler, void *arg);   /* iSetTimerHandler */
-extern int iStartTimerCounter(int id);
-extern int AlarmHandler(int id, u_short time, void *common, void *arg);
 
 static __inline__ Alarm *AllocAlarm(void)
 {

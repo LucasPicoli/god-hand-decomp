@@ -1,12 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
+#include "godhand/libcdvd.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdDiskReady_old */
 
-typedef unsigned int u_int;
 
-extern char D_003F8640[];        /* D_003F8640+0x10 == SCE_CD_debug */
 extern volatile int D_003F866C;          /* _sceCd_scmd_semid */
 
 extern void func_003B1F28();                    /* scePrintf */
@@ -26,7 +26,7 @@ int sceCdDiskReady_old(int mode)
     int r;
     int b;
 
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E330);
     i = DIntr();
     D_003F8680 = 1;
@@ -47,7 +47,7 @@ int sceCdDiskReady_old(int mode)
     if (b < 0) {
         while (1) {
             if (sceSifBindRpc(D_0077C610, 0x8000059A, 0) < 0) {
-                if (*(int *)(D_003F8640 + 0x10) > 0)
+                if (D_003F8650 > 0)
                     func_003B1F28(D_0045E348);
                 for (i = 0x100000; i != -1; i--)
                     ;
@@ -66,7 +66,7 @@ int sceCdDiskReady_old(int mode)
         SignalSema(D_003F866C);
         return (mode != 8) ? 6 : -1;
     }
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E368);
     r = *(int *)((u_int)D_003F9840 | 0x20000000);
     SignalSema(D_003F866C);

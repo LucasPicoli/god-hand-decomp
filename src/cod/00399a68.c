@@ -1,13 +1,13 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
+#include "godhand/libcdvd.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd017.o :: sceCdStatus */
 
-typedef unsigned int u_int;
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
-extern int  D_003F8640[];    /* D_003F8640[4] == SCE_CD_debug */
 
 extern int _sceCd_scmd_prechk(int cmd);
 extern int sceSifCallRpc(void *cd, int rno, int mode, void *sbuf, int ssize,
@@ -30,7 +30,7 @@ int func_00399A68(void)
     }
     r = *(int *)((u_int)rd | 0x20000000);
     SignalSema(D_003F866C);
-    if (D_003F8640[4] >= 2)
+    if (D_003F8650 >= 2)
         func_003B1F28(D_0045E3C0);
     return r;
 }

@@ -1,22 +1,11 @@
 /* ee-2.9-991111 matched TU. */
-
-typedef unsigned short u_short;
-typedef unsigned long  u_long;
-
-typedef struct {
-    short sceGsInterMode;      /* 0x00 */
-    short sceGsOutMode;        /* 0x02 */
-    short sceGsFFMode;         /* 0x04 */
-    short sceGsVersion;        /* 0x06 */
-    int  (*sceGsVSCfunc)(int); /* 0x08 */
-    int   sceGsVSCid;          /* 0x0C */
-} sceGsGParam;
+#include "godhand/eetypes.h"
+#include "godhand/libgraph.h"
 
 extern sceGsGParam *GetD003F8560_395388(void);
 extern u_long GsPutIMR(u_long imr);
 extern int RemoveIntcHandler(int cause, int id);
 extern int SetGsCrt(short inter, short omode, short ffmode);
-
 
 __attribute__((section(".text.sceGsResetGraph")))
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode)

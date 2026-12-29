@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
+#include "godhand/libcdvd.h"
 
 extern int  sceSifCheckStatRpc(void *cd);
 extern void _sceCd_Poff_Intr(void *a, void *b);
@@ -10,7 +11,6 @@ extern int DeleteSema(int sema);
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdSyncS */
 
 extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
-extern int  D_003F8640[];    /* D_003F8640[4] == SCE_CD_debug */
 
 extern void func_003B1F28(const char *fmt);      /* scePrintf */
 extern void DelayThread(int usec);             /* DelayThread */
@@ -20,7 +20,7 @@ __attribute__((section(".text.sceCdSyncS")))
 int sceCdSyncS(int mode)
 {
     if (mode == 0) {
-        if (D_003F8640[4] > 0)
+        if (D_003F8650 > 0)
             func_003B1F28(D_0045E2B0);
         while (sceSifCheckStatRpc(&D_003FA1C0))
             DelayThread(4000);
@@ -33,7 +33,6 @@ int sceCdSyncS(int mode)
 
 extern char D_003F9810;      /* _sceCd_cd_ncmd (sceSifClientData; pass &) */
 extern int  D_003F8674;      /* _sceCd_ncmd_num */
-extern int  D_003F8640[];    /* D_003F8640[4] == SCE_CD_debug */
 
 extern void func_003B1F28(const char *fmt);      /* scePrintf */
 extern void DelayThread(int usec);             /* DelayThread */
@@ -43,7 +42,7 @@ __attribute__((section(".text.sceCdSync")))
 int sceCdSync(int mode)
 {
     if (mode == 0) {
-        if (D_003F8640[4] > 0)
+        if (D_003F8650 > 0)
             func_003B1F28(D_0045E2A0);
         while (D_003F8674 || sceSifCheckStatRpc(&D_003F9810))
             DelayThread(4000);
@@ -115,7 +114,7 @@ extern volatile int D_003F8660;            /* the callback semaphore id */
 
 
 __attribute__((section(".text._sceCd_cd_callback")))
-void _sceCd_cd_callback(int *arg)
+void _sceCd_cd_callback(volatile int *arg)
 {
     D_003F86A0 = arg[0];
     D_003F86A4 = D_003F86A0;

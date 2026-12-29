@@ -1,13 +1,13 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
+#include "godhand/eetypes.h"
+#include "godhand/libcdvd.h"
 
 /* ee-2.9-991111: sceCdDiskReady. Binds the scmd RPC client when it is not bound (retrying with a delay loop),
  * then sends the mode word and returns the reply, or 6 / -1 on failure. */
 
-typedef unsigned int u_int;
 
-extern char D_003F8640[];        /* D_003F8640+0x10 == SCE_CD_debug */
 extern volatile int D_003F8670;  /* _sceCd_dr_semid */
 
 extern void func_003B1F28();                    /* scePrintf */
@@ -28,7 +28,7 @@ int sceCdDiskReady(int mode)
     int r;
     int m;
 
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E380);
     cmd_sem_init();
     r = PollSema(D_003F8670);
@@ -41,7 +41,7 @@ int sceCdDiskReady(int mode)
         D_003F8690--;
         while (1) {
             if (sceSifBindRpc(D_0077C610, 0x8000059C, 0) < 0) {
-                if (*(int *)(D_003F8640 + 0x10) > 0)
+                if (D_003F8650 > 0)
                     func_003B1F28(D_0045E348);
                 for (i = 0x100000; i != -1; i--)
                     ;
@@ -70,7 +70,7 @@ int sceCdDiskReady(int mode)
         SignalSema(D_003F8670);
         return (mode != 8) ? 6 : -1;
     }
-    if (*(int *)(D_003F8640 + 0x10) > 0)
+    if (D_003F8650 > 0)
         func_003B1F28(D_0045E368);
     r = *(int *)((u_int)D_003FA0C0 | 0x20000000);
     SignalSema(D_003F8670);

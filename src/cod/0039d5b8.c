@@ -13,13 +13,11 @@
 #define IPU_TOP  (*(volatile long long *)0x10002030)
 
 extern void _waitIpuIdle(void *s);
-extern void _sceMpegDispatchMpegCbNodata(int h);
 extern void _sceMpegStopIpuDma(void);
 extern void _sceMpegErrorBdec(void *s);
-extern void _doMC(void *s, int f);
 
 __attribute__((section(".text._sceMpegPictureData0")))
-int _sceMpegPictureData0(char *s)
+int _sceMpegPictureData0(MpegDec *s)
 {
     long long top;
     unsigned int bp;
@@ -30,10 +28,10 @@ int _sceMpegPictureData0(char *s)
     int res;
     unsigned int v;
 
-    *(int *)(s + 0x820) = 0;
-    *(int *)(s + 0x824) = 0;
-    n = *(int *)(s + 0x13C) * *(int *)(s + 0x140);
-    if (*(int *)(s + 0x184) != 3)
+    s->mcSet = 0;
+    s->unk824 = 0;
+    n = s->mb_width * s->mb_height;
+    if (s->picture_structure != MPEG_FRAME_PICTURE)
         n = n >> 1;
     do {
         r = _slice0(s, n);
@@ -44,8 +42,8 @@ int _sceMpegPictureData0(char *s)
     if (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0) {
         do {
             if (D4_QWC == 0 && (D4_CHCR & 0x100) == 0)
-                _sceMpegDispatchMpegCbNodata(*(int *)(s + 0x868));
-            if (*(int *)(s + 0x878) != 0) {
+                _sceMpegDispatchMpegCbNodata(s->mp);
+            if (s->abort != 0) {
                 _sceMpegStopIpuDma();
                 res = 0;
                 goto skip;
@@ -54,7 +52,7 @@ int _sceMpegPictureData0(char *s)
     }
     bp = IPU_BP;
     top = IPU_TOP;
-    *(int *)(s + 0x848) = (int)top;
+    s->bits = (int)top; /* cast: the low word of IPU_TOP */
     if (top < 0) {
         k = bp & 0x1F;
         if (k != 0)
@@ -64,7 +62,7 @@ int _sceMpegPictureData0(char *s)
     } else {
         v = 0x20;
     }
-    *(int *)(s + 0x84C) = v;
+    s->bitCount = v;
     if ((IPU_CTRL & 0x4000) != 0) {
         _sceMpegErrorBdec(s);
         ok = 0;
@@ -72,14 +70,14 @@ int _sceMpegPictureData0(char *s)
     res = ok;
 skip:
     if (res == 0) {
-        if (*(int *)(s + 0x878) != 0)
+        if (s->abort != 0)
             return 4;
         r = 2;
     }
     while (((D9_CHCR >> 8) & 1) != 0)
         ;
     if (r == 0)
-        _doMC(s, *(int *)(s + 0x820) == 0);
+        _doMC(s, s->mcSet == 0);
     if ((unsigned int)(r - 1) < 2)
         _sceMpegError(s, D_0045E6E0);
     return (unsigned int)r < 1;

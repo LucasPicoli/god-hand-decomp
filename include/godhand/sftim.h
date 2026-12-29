@@ -10,6 +10,7 @@
 #include "godhand/criSj.h"
 #include "godhand/Sfd.h"
 #include "godhand/MpvPicAtr.h"
+#include "godhand/sceMpeg.h"
 
 struct MpvHandle;
 
@@ -293,7 +294,8 @@ typedef struct SfdWork {
     SfdUsrBuf usr;              /* 0x1094 */
     char unk109C[0x1120 - 0x109C];
     long time;                  /* 0x1120 */
-    char unk1128[0x1198 - 0x1128];
+    char unk1128[0x1150 - 0x1128];
+    sceMpeg mpeg;               /* 0x1150 what SFMPVP_Destroy resets (0x35681C, 0x356838) */
     ViBuf vi;                   /* 0x1198 the video input ring buffer */
     /* 0x11F8 what mpegError was last called with (0x356628): the callback's number, which is 0 for
      * an error (0x3564CC), or -1 after setup (0x35657C) */
@@ -303,6 +305,7 @@ typedef struct SfdWork {
 /* The handle has it at 0x23A8 (0x354670, 0x354684), and its next member at 0x35A8 (0x34AC88). */
 typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1200) ? 1 : -1];
 typedef char SfdWork_vi_check[((int)&((SfdWork *)0)->vi == 0x1198) ? 1 : -1];
+typedef char SfdWork_mpeg_check[((int)&((SfdWork *)0)->mpeg == 0x1150) ? 1 : -1];
 typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
 
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */

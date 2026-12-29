@@ -2,16 +2,13 @@
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpeg.o :: sceMpegAddCallback */
 #include <godhand/gp.h>
-
-typedef int (*cbfn)();
-typedef struct { cbfn func; void *data; void *gp; } Cb;
-typedef struct { int pad[3]; Cb cb[1]; } Ctx;
+#include "godhand/sceMpeg.h"
 
 __attribute__((section(".text.sceMpegAddCallback")))
-cbfn sceMpegAddCallback(void *m, int cbid, cbfn func, void *data)
+MpegCbFunc sceMpegAddCallback(sceMpeg *m, int cbid, MpegCbFunc func, void *data)
 {
-    Ctx *c = *(Ctx **)((char *)m + 0x40);
-    cbfn old;
+    MpegDec *c = m->sys;
+    MpegCbFunc old;
 
     old = c->cb[cbid].func;
     c->cb[cbid].func = func;
@@ -22,14 +19,12 @@ cbfn sceMpegAddCallback(void *m, int cbid, cbfn func, void *data)
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpeg.o :: _decodeOrSkip */
 
-
-
 __attribute__((section(".text._decodeOrSkip")))
-int _decodeOrSkip(void *m, int p2, int p3)
+int _decodeOrSkip(sceMpeg *m, int p2, int p3)
 {
-    char *ctx = *(char **)((char *)m + 0x40);
+    MpegDec *dec = m->sys;
 
-    if (*(int *)(ctx + 0x184) != 3)
+    if (dec->picture_structure != MPEG_FRAME_PICTURE)
         return _decodeOrSkipField(m, p2, p3);
     return _decodeOrSkipFrame(m, p2, p3);
 }

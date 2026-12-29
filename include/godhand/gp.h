@@ -101,7 +101,7 @@ extern __inline__ void *SetModuleGp(void)
 
 /* # BELOW THIS LINE IS PROJECT-LOCAL IDIOM, NOT VENDOR SOURCE
  *
- * Everything above is SCE's `eekernel.h` transcribed.  The two macros below
+ * Everything above is SCE's `eekernel.h` transcribed.  The macros below
  * are not in it.  They are here under the same "add on demand, never
  * speculatively" rule `godhand/sync.h` and `godhand/eesyscall.h` follow, and
  * this comment exists so nobody mistakes them for vendor lines.
@@ -136,6 +136,14 @@ extern __inline__ void *SetModuleGp(void)
     __asm__ __volatile__("move           %0, $28\n"                            \
                          "\tlw            $28, %1"                             \
                          : "=&r"(old)                                          \
+                         : "m"(sym)                                            \
+                         : "$28")
+
+/* Load `$gp` directly from `sym` with nothing saved: the timer handler's call of an alarm's handler
+ * (`lw $gp, 0x2C($s0)`, 0x3B6F8C). */
+#define GH_SETGP_MEM(sym)                                                      \
+    __asm__ __volatile__("lw            $28, %0"                               \
+                         :                                                     \
                          : "m"(sym)                                            \
                          : "$28")
 

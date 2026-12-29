@@ -1,6 +1,7 @@
 /* cygnus-2.96: read the first sectors of a file into buf; host paths go to the host reader, disc paths
  * are searched and read through libcdvd with progress codes in the history ring. */
 #include "godhand/globals.h"
+#include "godhand/libcdvd.h"
 typedef struct CdlFile {
     unsigned int lsn;                   /* 0x00 */
     unsigned int size;                  /* 0x04 */
@@ -8,13 +9,6 @@ typedef struct CdlFile {
     unsigned char date[8];              /* 0x18 */
     unsigned int flag;                  /* 0x20 */
 } CdlFile;                         /* 0x24 */
-
-typedef struct CdRMode {
-    unsigned char trycount;             /* 0x0 */
-    unsigned char spindlctrl;           /* 0x1 */
-    unsigned char datapattern;          /* 0x2 */
-    unsigned char pad;                  /* 0x3 */
-} CdRMode;
 
 typedef struct DrvName {
     char c[5];
@@ -27,13 +21,12 @@ extern void dvci_conv_fname(char *path, char *out);
 extern void SRD_SetHistory(int code);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdlFile *file, char *name);
-extern int sceCdRead(unsigned int lsn, unsigned int sectors, void *buf, CdRMode *mode);
 
 __attribute__((section(".text.load_flist")))
 int load_flist(char *path, void *buf)
 {
     CdlFile file;
-    CdRMode mode;
+    sceCdRMode mode;
     char drv[5];
 
     *(DrvName *)drv = *(DrvName *)path;

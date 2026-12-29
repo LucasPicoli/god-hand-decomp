@@ -2,37 +2,20 @@
 
 /* ee-2.9-991111 matched TU. */
 
-typedef struct _timer_alarm sceTimerAlarm;
-
-struct _timer_alarm {
-    sceTimerAlarm *next;      /* 0x00 */
-    sceTimerAlarm *prev;      /* 0x04 */
-    unsigned char  pad08[0x8];
-    unsigned long  interval;  /* 0x10 */
-    unsigned long  elapsed;   /* 0x18 */
-    unsigned long  start;     /* 0x20 */
-};
-
-typedef struct _timer_ctl {
-    unsigned long  ovf;       /* 0x00 */
-    unsigned char  pad08[0x10];
-    sceTimerAlarm *alarms;    /* 0x18 */
-} sceTimerCtl;
-
-extern sceTimerCtl D_003FBE90;
+#include "godhand/timerCounter.h"
 
 __attribute__((section(".text.InsertAlarm")))
-void InsertAlarm(sceTimerAlarm *a)
+void InsertAlarm(TimerCounter *a)
 {
-    sceTimerAlarm *prev;
-    sceTimerAlarm *cur;
+    TimerCounter *prev;
+    TimerCounter *cur;
     unsigned long t;
 
-    t = (a->start + a->interval) - a->elapsed;
+    t = alarmDue(a);
     prev = 0;
-    cur = D_003FBE90.alarms;
+    cur = D_003FBE90.head;
     while (cur != 0) {
-        if (t < (cur->start + cur->interval) - cur->elapsed) {
+        if (t < alarmDue(cur)) {
             break;
         }
         prev = cur;
@@ -46,6 +29,6 @@ void InsertAlarm(sceTimerAlarm *a)
     if (prev != 0) {
         prev->next = a;
     } else {
-        D_003FBE90.alarms = a;
+        D_003FBE90.head = a;
     }
 }

@@ -2,10 +2,11 @@
 
 #include "godhand/ehFrameObj.h"
 #include "godhand/globals.h"
+#include "godhand/libgraph.h"
+#include "godhand/sceMpeg.h"
+#include "godhand/sif.h"
 
 extern long long *get_reg_addr(int col, void *a1, int a2);
-extern void _dispRefImage(void *, int, int);
-extern void _dispRefImageField(void *, int, int, int);
 extern int SignalSema(int);
 extern int D_003F9810;
 extern int D_003F8668;
@@ -15,9 +16,6 @@ extern int RemoveIntcHandler(int a, int b);
 extern int AddIntcHandler(int a, void *b, int c);
 extern void func_003B0740(int a);
 extern double __pack_d(void *);
-
-
-
 
 __attribute__((section(".text.next_stack_level")))
 FrameState *next_stack_level(void *a0, FrameState *a1, FrameState *a2)
@@ -36,45 +34,38 @@ FrameState *next_stack_level(void *a0, FrameState *a1, FrameState *a2)
         long long val;
         p = get_reg_addr(col, s1, 0);
         val = *p;
-        *(int *)s0 = (int)val;
+        s0->cfa = (void *)(int)val;     /* casts: the register's low word is an address */
     } else {
-        *(int *)s0 = *(int *)s1;
+        s0->cfa = s1->cfa;
     }
-    *(int *)s0 += *((int *)s0 + 2);
+    s0->cfa = (char *)s0->cfa + s0->cfa_offset;     /* cast: the offset is in bytes */
     return s0;
 }
 
 __attribute__((section(".text._sceMpegOutputFrame")))
-void _sceMpegOutputFrame(void *a0, int a1, int a2, int a3)
+void _sceMpegOutputFrame(MpegDec *dec, int frameNum, int seqFrameNum)
 {
-    void *s0;
-    int v0, v1, sa1, sa2;
-    s0 = a0;
-    if (a2 != 0) {
-        v0 = *(int *)((char *)s0 + 0x184);
-        if (v0 == 3) {
-            v0 = *(int *)((char *)s0 + 0x160);
-            if (v0 == 3) {
-                sa1 = *(int *)((char *)s0 + 0x1D4);
-            } else {
-                sa1 = *(int *)((char *)s0 + 0x1C8);
-            }
-            _dispRefImage(s0, sa1, a1 - 1);
+    if (seqFrameNum != 0) {
+        if (dec->picture_structure == MPEG_FRAME_PICTURE) {
+            _dispRefImage(dec,
+                          dec->picture_coding_type == MPEG_B_TYPE ? dec->auxFrame : dec->fwdFrame,
+                          frameNum - 1);
         } else {
-            v0 = *(int *)((char *)s0 + 0x160);
-            if (v0 == 3) {
-                sa1 = *(int *)((char *)s0 + 0x1E4);
-                sa2 = *(int *)((char *)s0 + 0x1F4);
+            MpegPic *top;
+            MpegPic *bot;
+
+            if (dec->picture_coding_type == MPEG_B_TYPE) {
+                top = dec->auxTop;
+                bot = dec->auxBot;
             } else {
-                sa1 = *(int *)((char *)s0 + 0x1D8);
-                sa2 = *(int *)((char *)s0 + 0x1E8);
+                top = dec->fwdTop;
+                bot = dec->fwdBot;
             }
-            _dispRefImageField(s0, sa1, sa2, a1 - 1);
+            _dispRefImageField(dec, top, bot, frameNum - 1);
         }
     }
-    v1 = *(int *)((char *)s0 + 0x108);
-    if (v1 == 1) {
-        *(int *)((char *)s0 + 0x108) = 2;
+    if (dec->newPtsState == 1) {
+        dec->newPtsState = 2;
     }
 }
 
@@ -97,36 +88,32 @@ int sceCdNcmdDiskReady(void) {
         return 0;
     }
 
-    s0 = *(int *)((s0 | 0x20000000) + 0);
+    s0 = *(int *)UNCACHED(s0);  /* cast: the result word the IOP wrote */
     SignalSema(D_003F8668);
     return s0;
 }
 
+/* Set the vertical-sync callback (0: none); returns the one before it. */
 __attribute__((section(".text.sceGsSyncVCallback")))
-int sceGsSyncVCallback(void *handler) {
-    void *s0;
-    void *s1;
-    int s2;
+int (*sceGsSyncVCallback(int (*handler)(int)))(int) {
+    sceGsGParam *gp = GetD003F8560_395388();
+    int (*old)(int) = gp->sceGsVSCfunc;
 
-    s1 = handler;
-    s0 = GetD003F8560_395388();
-    s2 = *(int *)((char *)s0 + 8);
-
-    if (s1 == 0) {
+    if (handler == 0) {
         func_003B06D8(2);
-        RemoveIntcHandler(2, *(int *)((char *)s0 + 0xC));
-        *(int *)((char *)s0 + 0xC) = 0;
-        *(int *)((char *)s0 + 8) = 0;
+        RemoveIntcHandler(2, gp->sceGsVSCid);
+        gp->sceGsVSCid = 0;
+        gp->sceGsVSCfunc = 0;
     } else {
-        if (s2 != 0) {
+        if (old != 0) {
             func_003B06D8(2);
-            RemoveIntcHandler(2, *(int *)((char *)s0 + 0xC));
+            RemoveIntcHandler(2, gp->sceGsVSCid);
         }
-        *(int *)((char *)s0 + 8) = (int)s1;
-        *(int *)((char *)s0 + 0xC) = AddIntcHandler(2, s1, -1);
+        gp->sceGsVSCfunc = handler;
+        gp->sceGsVSCid = AddIntcHandler(2, handler, -1);
         func_003B0740(2);
     }
-    return s2;
+    return old;
 }
 
 typedef enum { CLASS_SNAN, CLASS_QNAN, CLASS_ZERO, CLASS_NUMBER, CLASS_INFINITY } fp_class_type;
@@ -139,8 +126,6 @@ typedef struct {
   int normal_exp;
   union { UDItype ll; SItype l[2]; } fraction;
 } fp_number_type;
-
-
 
 __attribute__((section(".text.litodp")))
 double litodp(SItype arg_a)

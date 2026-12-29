@@ -2,53 +2,33 @@
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
 
-typedef struct Pic {
-    char pad_00[0x28];
-    int  f028;
-} Pic;
-
-typedef struct Ctx {
-    char pad_000[0x130];
-    int  f130;
-    char pad_134[0x184 - 0x134];
-    int  f184;
-    char pad_188[0x1D0 - 0x188];
-    Pic *f1D0;
-    char pad_1D4[0x1E0 - 0x1D4];
-    Pic *f1E0;
-    char pad_1E4[0x1F0 - 0x1E4];
-    Pic *f1F0;
-} Ctx;
-
-
-
 __attribute__((section(".text._decPicture")))
-int _decPicture(Ctx *c)
+int _decPicture(MpegDec *c)
 {
-    Pic *p;
+    MpegPic *p;
     int r;
 
-    if (c->f184 == 3 && c->f130 != 0) {
+    if (c->picture_structure == MPEG_FRAME_PICTURE && c->secondField != 0) {
         _sceMpegError(c, D_0045E548);
-        c->f130 = 0;
+        c->secondField = 0;
     }
-    switch (c->f184) {
-    case 3:
-        p = c->f1D0;
+    switch (c->picture_structure) {
+    case MPEG_FRAME_PICTURE:
+        p = c->curFrame;
         break;
-    case 1:
-        p = c->f1E0;
+    case MPEG_TOP_FIELD:
+        p = c->curTop;
         break;
-    case 2:
-        p = c->f1F0;
+    case MPEG_BOTTOM_FIELD:
+        p = c->curBot;
         break;
     default:
-        p = c->f1D0;
+        p = c->curFrame;
         _sceMpegError(c, D_0045E568);
         break;
     }
     r = _sceMpegPictureData0(c);
     if (r != 0)
-        p->f028 = 1;
+        p->decoded = 1;
     return r;
 }

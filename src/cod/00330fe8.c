@@ -13,12 +13,7 @@ typedef int Sint32;
 typedef unsigned int Uint32;
 typedef unsigned long long Uint64;
 
-typedef struct {
-    unsigned char trycount;
-    unsigned char spindlctrl;
-    unsigned char datapattern;
-    unsigned char pad;
-} SrdRMode;
+#include "godhand/libcdvd.h"
 
 /* The CRI sector-read object (cri_srd.c), 0x38 bytes. */
 typedef struct SRD_OBJ {
@@ -30,7 +25,7 @@ typedef struct SRD_OBJ {
     Uint32 d_lsn;               /* 0x08 */
     Uint32 d_sct;               /* 0x0C */
     void *d_buf;                /* 0x10 */
-    SrdRMode d_mode;            /* 0x14 */
+    sceCdRMode d_mode;          /* 0x14 */
     void *h_buf;                /* 0x18 */
     Uint64 h_byte;              /* 0x20 */
     Uint64 h_skpos;             /* 0x28 */

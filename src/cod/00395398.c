@@ -1,15 +1,6 @@
 /* ee-2.9-991111 matched TU. */
-
-typedef unsigned long u_long;
-
-typedef struct {
-    short sceGsInterMode;   /* 0x00 */
-    short sceGsOutMode;     /* 0x02 */
-    short sceGsFFMode;      /* 0x04 */
-    short sceGsVersion;     /* 0x06 */
-    int  (*sceGsVSCfunc)(int);  /* 0x08 */
-    int   sceGsVSCid;       /* 0x0C */
-} sceGsGParam;
+#include "godhand/eetypes.h"
+#include "godhand/libgraph.h"
 
 extern sceGsGParam *GetD003F8560_395388(void);
 extern void VSync(void);
