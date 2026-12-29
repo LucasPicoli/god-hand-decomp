@@ -15,13 +15,6 @@ extern float capVu0LengthSq(void *v);
 #define EM_FLAGS2_SWAPPED   0x10
 #define EM_FLAG254_TEXHIDE  0x10000000
 
-/* The flag word at 0x254 and the texture set at 0x284 are inside cEm00's unnamed gap. */
-#define EM_FLAGS254(self)   (*(unsigned int *)((char *)(self) + 0x254))
-#define EM_TEXSET(self)     (*(int *)((char *)(self) + 0x284))
-
-
-
-
 
 /* For enemy 0x251: flag the swapped state, hide the texture, swap in the
  * resource record 0x60 and show the named mesh. */
@@ -32,8 +25,8 @@ void cEm00_swapTextureAndShowMesh(cEm00 *self)
 
     if ((self->emNo ^ EM_NO_TEX_SWAP) == 0) {
         self->emFlags2 |= EM_FLAGS2_SWAPPED;
-        EM_FLAGS254(self) |= EM_FLAG254_TEXHIDE;
-        cModel_setTextureExchange(self, EM_TEXSET(self), EM_RES_REC(EM_RES(self), 0x60), 0);
+        self->texFlags |= EM_FLAG254_TEXHIDE;
+        cModel_setTextureExchange(self, self->texSet, EM_RES_REC(EM_RES(self), 0x60), 0);
         /* (cModel *): cEm00 starts with cModel's fields */
         mesh = cModel_getMeshPtr_14B730((cModel *)self, D_0042CAC8);
         if (mesh != 0)

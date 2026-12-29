@@ -49,7 +49,8 @@ extern CdReadData D_003F9740;   /* _sceCd_rd_intr_data */
 
 /* Start reading sectors sectors from lbn into buf; returns 0 when it can't. */
 int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mode);
-/* Look name up on the disc (on the given layer of a dual-layer one) and fill fp; 0 when it can't. */
+/* Look name up on the disc (on the given layer of a dual-layer one) and fill fp; 0 when it can't.
+ */
 int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer);
 int func_00398B90(sceCdlFILE *fp, const char *name);    /* sceCdSearchFile: layer 0 */
 /* The end function sceCdRead gives its RPC: data is the CdReadData the IOP filled. */

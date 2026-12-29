@@ -1,8 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/SndEntry.h"
 
-extern SndVoice D_0076F050[];   /* voice table, SND_VOICE_NUM entries */
-
 /* Return the first active voice with the given id (0 = any id), skipping
    voices flagged SND_VOICE_FLAG_SKIP, or 0 when there is none. */
 __attribute__((section(".text.SndVoice_find")))

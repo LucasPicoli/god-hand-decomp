@@ -160,7 +160,11 @@ typedef struct cSnd {
     char unk40[4];
     int f44;                    /* 0x44 */
     int f48;                    /* 0x48 */
-    char unk4C[0x14];
+    char unk4C[4];
+    int bgmAttr;                /* 0x50 the BGM attribute word (cSnd_SetBgmAttr) */
+    char unk54[4];
+    int bgmDefAttr;             /* 0x58 its default (cSnd_SetBgmDefAttr) */
+    char unk5C[4];
     float f60;                  /* 0x60 volume scale of a voice with stateFlags bit 0x2 */
     float f64;                  /* 0x64 volume scale of a voice with stateFlags bit 0x4 (and not 0x80000) */
     float f68;                  /* 0x68 volume scale of an object's voice while flags5E4 bit 0x8000000 is set */

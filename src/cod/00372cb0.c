@@ -2,40 +2,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/seqNode.h"
 
-/* A sound sequence node: one stream, or two blended tracks when count is 2. */
-typedef struct SeqTrk {
-    int stream;                 /* 0x00 */
-    char pad04[0x10];
-    union {
-        struct {
-            float cur;          /* 0x14 current volume */
-            float vol;          /* 0x18 */
-            float steps;        /* 0x1C frames left in the fade */
-            float target;       /* 0x20 */
-            char pad24[8];
-            float level;        /* 0x2C */
-            float levelTarget;  /* 0x30 */
-        } one;
-        struct {
-            float cur[2];       /* 0x14 */
-            float vol[2];       /* 0x1C */
-            float steps[2];     /* 0x24 */
-            float target[2];    /* 0x2C */
-            char pad34[8];
-            float level;        /* 0x3C */
-            float levelTarget;  /* 0x40 */
-        } two;
-    } u;
-    char pad44[4];
-    int handle;                 /* 0x48 */
-    int flags;                  /* 0x4C */
-    int wait;                   /* 0x50 frames before the fade runs */
-    int mode;                   /* 0x54 */
-    int count;                  /* 0x58 tracks */
-    char pad5C[0x78 - 0x5C];
-    int entry;                  /* 0x78 */
-} SeqTrk;
-
 extern int func_00373B20(void *node);
 extern int func_003748A8(int *node);
 extern int func_00374170(int *node);
@@ -48,7 +14,7 @@ extern int UpdateSequenceEntry_373298(void *node, int entry);
 /* Per-frame update of a sequence node: step its level and volume fades, push the
  * volumes to the tracks, pause or resume on silence, and recycle a finished stream. */
 __attribute__((section(".text.func_00372CB0")))
-void func_00372CB0(SeqTrk *self)
+void func_00372CB0(SndVoiceNode *self)
 {
     int i;
     int silent;

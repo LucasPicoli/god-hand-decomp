@@ -1,38 +1,27 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/bitWord.h"
 
-extern void cModel_calcParts(void *m);
+#include "godhand/DogRace.h"
+#include "godhand/cModelFn.h"
 
+/* Turn the scroll pair idx back to 0, or with flag only set its two bits. */
 __attribute__((section(".text.func_001EBF50")))
-void func_001EBF50(char *p, unsigned short idx, void *flag) {
+void func_001EBF50(DogRace *self, unsigned short idx, int flag) {
     int b1, b2, e;
-    char *tbl;
-    void **q;
-    void **q2;
-    void *m;
 
     if ((unsigned int)idx < 5) {
         e = idx * 2 + 1;
         b1 = idx + 1;
         b2 = idx + 6;
         if (flag != 0) {
-            SetBit((int *)(p + 0x54), b1);
-            SetBit((int *)(p + 0x54), b2);
-        } else {
-            tbl = p + 0x1C4;
-            q = (void **)(tbl + idx * 8);
-            m = *q;
-            if (m != 0) {
-                q2 = (void **)(tbl + e * 4);
-                if (*q2 != 0) {
-                    *(int *)((char *)m + 0x104) = 0;
-                    *(int *)((char *)*q2 + 0x104) = 0;
-                    cModel_calcParts(*q);
-                    cModel_calcParts(*q2);
-                    ClrBit((int *)(p + 0x54), b1);
-                    ClrBit((int *)(p + 0x54), b2);
-                }
-            }
+            SetBit(&self->unk54, b1);
+            SetBit(&self->unk54, b2);
+        } else if (self->scroll[idx * 2] != 0 && self->scroll[e] != 0) {
+            self->scroll[idx * 2]->rot.y = 0.0f;
+            self->scroll[e]->rot.y = 0.0f;
+            cModel_calcParts(self->scroll[idx * 2]);
+            cModel_calcParts(self->scroll[e]);
+            ClrBit(&self->unk54, b1);
+            ClrBit(&self->unk54, b2);
         }
     }
 }

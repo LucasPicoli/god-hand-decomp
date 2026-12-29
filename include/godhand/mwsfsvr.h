@@ -31,7 +31,8 @@ typedef struct MwsfsvrTiming {
 typedef struct MwsfsvrWork {
     char unk00[4];
     MwsfsvrTiming time;                 /* 0x04 */
-    char unk14[0x14];
+    char unk14[0x24 - 0x14];
+    int reqSvrBdr;                      /* 0x24 (MWSFD_GetReqSvrBdrLib) */
     void *alloc;                        /* 0x28 */
     void *freep;                        /* 0x2C */
     void *obj;                          /* 0x30 */

@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfd.h"
 
 /* MWSFSVR_CheckForceSvrBdr -- DEAD-HEAD BOUNDARY DEFECT.
  * The declared span starts 8 B too early; the TRUE entry is 0x00348CB8.
@@ -15,8 +16,8 @@
 
 
 __attribute__((section(".text.MWSFSVR_CheckForceSvrBdr")))
-int MWSFSVR_CheckForceSvrBdr(int *a0) {
-    if (a0[0x18] == 1) {
+int MWSFSVR_CheckForceSvrBdr(MwsfdHn *mw) {
+    if (mw->forceSvrBdr == 1) {
         return mwsfsvr_ExecForceSvrBdr();
     }
     return 1;

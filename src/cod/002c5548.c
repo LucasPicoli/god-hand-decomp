@@ -2,6 +2,7 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/capVu0.h"
 #include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 
 /* Draw sprite no of the draw state's sprite table rotated by angle and
  * anchored at (x, y) by mode (0 centre, 1 top left, 2 top right, 3 bottom
@@ -26,7 +27,7 @@ void func_002C5548(cScrSpriteDraw *self, int no, unsigned int color, unsigned in
     float hc = hh * c;
     unsigned int a, b, g, r;
     struct Tim2FileHdr *tex;
-    void *pkt;
+    GpPolyFT4Pkt *pkt;
     int i;
 
     switch (mode) {
@@ -142,5 +143,5 @@ void func_002C5548(cScrSpriteDraw *self, int no, unsigned int color, unsigned in
     tex = (struct Tim2FileHdr *)(((int *)self->texBase)[sp->tex] + (int)self->texBase);
     pkt = Gp_draw_polyFT4(v, (a << 24) | (b << 16) | (g << 8) | r, 1, tex, D_003C11B0, 0x1CF0, &cfg,
                           self->colorNo, self->fontNo);
-    if (pkt != 0) *(long *)((char *)pkt + 0x1A0) = SCR_PKT_TAG;
+    if (pkt != 0) pkt->test.data = SCR_PKT_TAG;
 }

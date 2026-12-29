@@ -3,8 +3,6 @@
 #include "godhand/cBgmData.h"
 #include "godhand/cDvd.h"
 #include "godhand/sndBank.h"
-#define CSND_ATTR(s)     (*(int *)((char *)(s) + 0x50))
-#define CSND_DEF_ATTR(s) (*(int *)((char *)(s) + 0x58))
 
 extern int SdeSystemOutModeGet(int);
 
@@ -72,11 +70,11 @@ int cBgmData_HasLoadBits(cBgmData *d, int mask) { return (~d->state & mask) == 0
 
 /* Set attribute bits; returns the new word. */
 __attribute__((section(".text.cSnd_AddBgmAttr")))
-int cSnd_AddBgmAttr(cSnd *self, int bits) { return CSND_ATTR(self) |= bits; }
+int cSnd_AddBgmAttr(cSnd *self, int bits) { return self->bgmAttr |= bits; }
 
 /* Clear attribute bits; returns the new word. */
 __attribute__((section(".text.cSnd_ClearBgmAttr")))
-int cSnd_ClearBgmAttr(cSnd *self, int bits) { return CSND_ATTR(self) &= ~bits; }
+int cSnd_ClearBgmAttr(cSnd *self, int bits) { return self->bgmAttr &= ~bits; }
 
 __attribute__((section(".text.cSnd_GetBgmLinkPtr")))
 int cSnd_GetBgmLinkPtr(int *a0, int a1) {
@@ -101,7 +99,11 @@ int func_002D05B8(int *a0, int a1) {
 
 /* Set the playback attribute word and apply it. */
 __attribute__((section(".text.cSnd_SetBgmAttr")))
-int cSnd_SetBgmAttr(cSnd *self, int attr) { CSND_ATTR(self) = attr; return cSnd_SetBgmFadeOutTimeAll(self); }
+int cSnd_SetBgmAttr(cSnd *self, int attr)
+{
+    self->bgmAttr = attr;
+    return cSnd_SetBgmFadeOutTimeAll(self);
+}
 
 /* The table header of a loaded bgm data record, or 0. */
 __attribute__((section(".text.cBgmData_GetHeadPtr")))
@@ -128,15 +130,27 @@ int cBgmData_IsReadDone(cBgmData *d) {
 
 /* Set the default attribute word and make it current. */
 __attribute__((section(".text.cSnd_SetBgmDefAttr")))
-int cSnd_SetBgmDefAttr(cSnd *self, int attr) { CSND_DEF_ATTR(self) = attr; return cSnd_SetBgmAttr(self, attr); }
+int cSnd_SetBgmDefAttr(cSnd *self, int attr)
+{
+    self->bgmDefAttr = attr;
+    return cSnd_SetBgmAttr(self, attr);
+}
 
 /* Add bits to the default attribute word and to the current one. */
 __attribute__((section(".text.cSnd_AddBgmDefAttr")))
-int cSnd_AddBgmDefAttr(cSnd *self, int bits) { CSND_DEF_ATTR(self) |= bits; return cSnd_AddBgmAttr(self, bits); }
+int cSnd_AddBgmDefAttr(cSnd *self, int bits)
+{
+    self->bgmDefAttr |= bits;
+    return cSnd_AddBgmAttr(self, bits);
+}
 
 /* Remove bits from the default attribute word and from the current one. */
 __attribute__((section(".text.cSnd_ClearBgmDefAttr")))
-int cSnd_ClearBgmDefAttr(cSnd *self, int bits) { CSND_DEF_ATTR(self) &= ~bits; return cSnd_ClearBgmAttr(self, bits); }
+int cSnd_ClearBgmDefAttr(cSnd *self, int bits)
+{
+    self->bgmDefAttr &= ~bits;
+    return cSnd_ClearBgmAttr(self, bits);
+}
 
 /* Entry n of the bgm table of a loaded record, or 0. */
 __attribute__((section(".text.cBgmData_GetTblPtr")))
@@ -221,4 +235,4 @@ void cBgmData_Relocate(cBgmData *d)
 
 /* The playback attribute word. */
 __attribute__((section(".text.cSnd_GetBgmAttr")))
-int cSnd_GetBgmAttr(cSnd *self) { return CSND_ATTR(self); }
+int cSnd_GetBgmAttr(cSnd *self) { return self->bgmAttr; }

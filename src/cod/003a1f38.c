@@ -15,6 +15,7 @@
 
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMath.h"
 
 /* MATCH (exact), 1288 B.  Wave 23 lane G, 2026-09-07.
  * newlib libm wf_pow.c -- powf.  Donor: sce_crt_libm/wf_pow.o.
@@ -40,20 +41,10 @@
  *     `mov.s $f0,$f21` at 0x003A2410; one `||` and one `return z;` do not.
  * `libm` and `libm-mtc1` both match here: the object has no FTOI->mfc1 pair.
  */
-struct exception {
-	int type;
-	char *name;
-	double arg1;
-	double arg2;
-	double retval;
-	int err;
-};
-
 extern float func_003A2ED8(float x, float y);		/* __ieee754_powf */
 extern int isnanf(float x);			/* isnanf */
 extern int finitef(float x);			/* finitef */
 extern double func_003A4AF0(double x);			/* rint */
-extern int matherr(struct exception *e);		/* matherr */
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);	/* __errno */
 extern const double D_0045EA00;				/* HUGE_VAL */
 

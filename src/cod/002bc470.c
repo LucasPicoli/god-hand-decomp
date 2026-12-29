@@ -15,7 +15,7 @@
 __attribute__((section(".text.HitCheck_capsulePairFromMtx")))
 int HitCheck_capsulePairFromMtx(void *mtx, float r0, float len0, void *mtx2, float r1, float len1)
 {
-    unsigned char f[0x70];
+    cVec f[7];
     float *a1;
     float *axis;
     float *dir;
@@ -29,21 +29,21 @@ int HitCheck_capsulePairFromMtx(void *mtx, float r0, float len0, void *mtx2, flo
     VU0_SQC2_VF0(f, 0x10);
     VU0_SQC2_VF0(f, 0x20);
     VU0_SQC2_VF0(f, 0x30);
-    axis = (float *)(f + 0x40);
-    a1 = (float *)(f + 0x10);
+    axis = &f[4].x;
+    a1 = &f[1].x;
     VU0_SQC2_VF0(f, 0x40);
     ForwardVec3At30_147C60(f, mtx);
-    dir = (float *)(f + 0x60);
-    *(float *)(f + 0x14) = len0;
+    dir = &f[6].x;
+    f[1].y = len0;
     VU0_LQC2(4, a1, 0x0);
     VU0_SQC2(4, axis, 0x20);
     sceVu0ApplyMatrix(dir, mtx, dir);
     VU0_LQC2(4, dir, 0x0);
     VU0_SQC2(4, f, 0x50);
-    tmp = (float *)(f + 0x50);
-    *(float *)(f + 0x10) = *(float *)(f + 0x50);
-    *(float *)(f + 0x14) = *(float *)(f + 0x54);
-    *(float *)(f + 0x18) = *(float *)(f + 0x58);
+    tmp = &f[5].x;
+    f[1].x = f[5].x;
+    f[1].y = f[5].y;
+    f[1].z = f[5].z;
     VU0_SQC2_VF0(f, 0x60);
     VU0_LQC2(4, a1, 0x0);
     VU0_LQC2(5, f, 0x0);
@@ -51,23 +51,23 @@ int HitCheck_capsulePairFromMtx(void *mtx, float r0, float len0, void *mtx2, flo
     VU0_SQC2(4, axis, 0x20);
     VU0_LQC2(4, dir, 0x0);
     VU0_SQC2(4, f, 0x50);
-    *(float *)(f + 0x40) = *(float *)(f + 0x50);
-    *(float *)(f + 0x44) = *(float *)(f + 0x54);
-    *(float *)(f + 0x48) = *(float *)(f + 0x58);
+    f[4].x = f[5].x;
+    f[4].y = f[5].y;
+    f[4].z = f[5].z;
     VU0_SQC2_VF0(f, 0x60);
     len = Tramp_001F7DF8_00101E28(axis);
     if (0.0f < len) {
         inv = 1.0f / len;
-        *(float *)(f + 0x60) = *(float *)(f + 0x40) * inv;
-        *(float *)(f + 0x64) = axis[1] * inv;
-        *(float *)(f + 0x68) = axis[2] * inv;
-        *(float *)(f + 0x6C) = axis[3];
+        f[6].x = f[4].x * inv;
+        f[6].y = axis[1] * inv;
+        f[6].z = axis[2] * inv;
+        f[6].w = axis[3];
     }
     VU0_LQC2(4, dir, 0x0);
     VU0_SQC2(4, f, 0x50);
-    *(float *)(f + 0x40) = *(float *)(f + 0x50);
-    *(float *)(f + 0x44) = *(float *)(f + 0x54);
-    *(float *)(f + 0x48) = *(float *)(f + 0x58);
+    f[4].x = f[5].x;
+    f[4].y = f[5].y;
+    f[4].z = f[5].z;
     VU0_LQC2(4, f, 0x40);
     VU0_LOAD_SCALAR(5, r0);
     VU0_VMULX_XYZ(4, 4, 5);
@@ -78,17 +78,17 @@ int HitCheck_capsulePairFromMtx(void *mtx, float r0, float len0, void *mtx2, flo
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, f, 0x10);
     len0 = len0 - (r0 + r0);
-    b0 = (float *)(f + 0x20);
+    b0 = &f[2].x;
     ForwardVec3At30_147C60(b0, mtx2);
-    *(float *)(f + 0x34) = len1;
-    b1 = (float *)(f + 0x30);
+    f[3].y = len1;
+    b1 = &f[3].x;
     VU0_LQC2(4, b1, 0x0);
     VU0_SQC2(4, f, 0x50);
     sceVu0ApplyMatrix(tmp, mtx2, tmp);
     VU0_LQC2(4, tmp, 0x0);
     VU0_SQC2(4, f, 0x40);
-    *(float *)(f + 0x30) = *(float *)(f + 0x40);
-    *(float *)(f + 0x34) = *(float *)(f + 0x44);
-    *(float *)(f + 0x38) = *(float *)(f + 0x48);
-    return func_002BC0F8(f, f + 0x10, r0, len0, b0, b1, r1, len1);
+    f[3].x = f[4].x;
+    f[3].y = f[4].y;
+    f[3].z = f[4].z;
+    return func_002BC0F8(f, &f[1], r0, len0, b0, b1, r1, len1);
 }

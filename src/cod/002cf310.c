@@ -18,23 +18,6 @@ extern void cSeData_SetFailed(cSeData *);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern void cSeData_RegisterBank(cSeData *);
 
-/* fields cSnd.h does not name yet; see cSnd_fields.h */
-#define CSND_FLAGS_AC(s) (*(unsigned int*)((char *)(s) + 0xac))
-#define CSND_FLAGS_B0(s) (*(unsigned int*)((char *)(s) + 0xb0))
-#define CSND_F44(s) (*(int*)((char *)(s) + 0x44))
-#define CSND_F48(s) (*(int*)((char *)(s) + 0x48))
-#define CSND_F128(s) (*(int*)((char *)(s) + 0x128))
-#define CSND_F138(s) (*(int*)((char *)(s) + 0x138))
-
-
-
-
-
-
-
-
-
-
 extern struct cSndEnv {
     char unk00[0x5B0];
     unsigned short stageNo;     /* 0x5B0 */
@@ -54,13 +37,13 @@ void cSnd_BgmStageChange(cSnd *self)
             cSndBgmNode_FadeOut(node, 15.0f);
     }
     if (D_007474A0.stageNo != 0x20 && D_007474A0.stageNo != 0x23) {
-        CSND_FLAGS_B0(self) |= 0x200000;
-        CSND_FLAGS_AC(self) |= 0x200000;
-        CSND_F128(self) = -2;
+        self->flagsB0 |= 0x200000;
+        self->flagsAC |= 0x200000;
+        self->f128 = -2;
     }
-    CSND_F44(self) = 0;
-    CSND_F138(self) = 3;
-    CSND_F48(self) = 0;
+    self->f44 = 0;
+    self->f138 = 3;
+    self->f48 = 0;
 }
 
 /* Map the enemies in the scene to a bgm request: -2 when none applies. */

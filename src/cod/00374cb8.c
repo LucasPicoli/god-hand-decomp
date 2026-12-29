@@ -1,52 +1,46 @@
 /* sn-2.95.3-136. */
 
-typedef struct {
-    char b[0x30];
-} SoundBlk48;
-
+#include "godhand/SndEntry.h"
 #include "godhand/sndBank.h"
 
-extern void InitSoundBlock_374D98(short a0, short a1, short *a2);
-extern void InitSoundEntry_375B90(short a0, short a1, short *a2);
-
 __attribute__((section(".text.SdeIssTblGet")))
-int SdeIssTblGet(short a0, short a1, short *a2)
+int SdeIssTblGet(short bank, short reqNo, SndSeParam *dst)
 {
     SndBank *b;
-    char *src;
+    SndSeParam *row;
 
-    b = &D_0076DF10[a0];
-    if (a1 < (short)b->id) {
-        src = b->data;
-        src = src + (a1 * 0x30);
-        if (((*((unsigned short *)(src + 0xE))) & 0x8000) == 0) {
-            *((SoundBlk48 *)a2) = *((SoundBlk48 *)src);
-            a2[0] = a0;
-            a2[1] = a1;
+    b = &D_0076DF10[bank];
+    if (reqNo < (short)b->id) {
+        row = (SndSeParam *)b->data; /* the rows, at a char * */
+        row += reqNo;
+        if ((row->flags & SNDSE_FLAG_DUMMY) == 0) {
+            *dst = *row;
+            dst->bank = bank;
+            dst->reqNo = reqNo;
             return 0;
         }
     }
-    InitSoundBlock_374D98(a0, a1, a2);
+    InitSoundBlock_374D98(bank, reqNo, dst);
     return -1;
 }
 
 __attribute__((section(".text.SdeSsqTblGet")))
-int SdeSsqTblGet(short a0, short a1, short *a2)
+int SdeSsqTblGet(short bank, short reqNo, SndSsqParam *dst)
 {
     SndBank *b;
-    char *src;
+    SndSsqParam *row;
 
-    b = &D_0076EA50[a0];
-    if (a1 < (short)b->num) {
-        src = b->tbl2;
-        src = src + (a1 * 0x30);
-        if (((*((unsigned short *)(src + 0xE))) & 0x8000) == 0) {
-            *((SoundBlk48 *)a2) = *((SoundBlk48 *)src);
-            a2[0] = a0;
-            a2[1] = a1;
+    b = &D_0076EA50[bank];
+    if (reqNo < (short)b->num) {
+        row = (SndSsqParam *)b->tbl2; /* the rows, at a char * */
+        row += reqNo;
+        if ((row->flags & SNDSE_FLAG_DUMMY) == 0) {
+            *dst = *row;
+            dst->blkNo = bank;
+            dst->reqNo = reqNo;
             return 0;
         }
     }
-    InitSoundEntry_375B90(a0, a1, a2);
+    InitSoundEntry_375B90(bank, reqNo, dst);
     return -1;
 }

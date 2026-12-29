@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/seqNode.h"
+#include "godhand/sndTiming.h"
 
 extern unsigned short D_003F2060[];
 extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
@@ -79,44 +81,6 @@ settle: /* the duplicated tail was tried and is 4 B short (cross-jumped), so one
 }
 
 /* sn-2.95.3-136: a sound message node built from a playing sound, one per voice pair. */
-typedef struct SndNode {
-    short kind;                         /* 0x00 */
-    char unk02[2];
-    int handle;                         /* 0x04 */
-    int srcHandle;                      /* 0x08 */
-    unsigned char prio;                 /* 0x0C */
-    unsigned char mode;                 /* 0x0D */
-    short ofsA;                         /* 0x0E */
-    short ofsB;                         /* 0x10 */
-    unsigned short srcId;               /* 0x12 */
-    short voice;                        /* 0x14 */
-    short unk16;                        /* 0x16 */
-    unsigned short tab60;               /* 0x18 */
-    unsigned short tab68;               /* 0x1A */
-    unsigned short tab70;               /* 0x1C */
-    short unk1E;                        /* 0x1E */
-    short neg20;                        /* 0x20 */
-    short neg22;                        /* 0x22 */
-    short neg24;                        /* 0x24 */
-    unsigned char vol;                  /* 0x26 */
-    unsigned char unk27;                /* 0x27 */
-    unsigned char level;                /* 0x28 */
-    unsigned char unk29;                /* 0x29 */
-    short unk2A;                        /* 0x2A */
-    unsigned short loop;                /* 0x2C */
-    short code;                         /* 0x2E */
-    unsigned short var5C;               /* 0x30 */
-    unsigned short var5E;               /* 0x32 */
-    unsigned short tab70b;              /* 0x34 */
-    short unk36;                        /* 0x36 */
-    short unk38;                        /* 0x38 */
-    short unk3A;                        /* 0x3A */
-    short unk3C;                        /* 0x3C */
-    signed char tail;                   /* 0x3E */
-    char unk3F;
-    unsigned char z40, z41, z42, z43;   /* 0x40 */
-} SndNode;                              /* 0x44 */
-
 typedef struct SndSrc {
     char unk00[2];
     unsigned short id;                  /* 0x02 */
@@ -146,129 +110,98 @@ typedef struct SndRow {
 __attribute__((section(".text.SndMsg_buildVoiceNode")))
 int SndMsg_buildVoiceNode(SndSrc *src, SndRow *row, unsigned int voice)
 {
-    SndNode *n;
+    SeqCmd *c;
     int code;
 
     src->slot[voice] = SdeSndIdNew();
-    n = func_0037D170();
-    if (n == 0)
+    c = func_0037D170();
+    if (c == 0)
         return -1;
-    n->kind = 1;
-    n->handle = src->slot[voice];
-    n->srcHandle = src->handle;
-    n->prio = src->prio;
-    n->mode = 2;
-    n->ofsA = -1;
-    n->ofsB = 0;
-    n->srcId = src->id;
-    n->voice = voice;
-    n->unk16 = 0;
-    n->tab60 = src->tab60[voice >> 1];
-    n->tab68 = src->tab68[voice >> 1];
+    c->used = 1;
+    c->owner = src->slot[voice];
+    c->slotId = src->handle;
+    c->flags = src->prio;
+    c->mask = 2;
+    c->all = -1;
+    c->arg = 0;
+    c->link = src->id;
+    c->trkId = voice;
+    c->plBitFlag = 0;
+    c->plSteVol = src->tab60[voice >> 1];
+    c->plSrdVol = src->tab68[voice >> 1];
     code = 0x17;
-    n->tab70 = src->tab70[voice & 1];
-    n->unk1E = 0;
-    n->neg20 = -1;
-    n->neg22 = -1;
-    n->neg24 = -1;
-    n->vol = row->base + voice;
-    n->unk27 = 0;
-    n->level = 0x7F;
-    n->unk29 = 0;
-    n->unk2A = 0;
+    c->plStePan = src->tab70[voice & 1];
+    c->plDopPch = 0;
+    c->tbl.bank = -1;
+    c->tbl.reqNo = -1;
+    c->tbl.smpNo = -1;
+    c->tbl.chNo = row->base + voice;
+    c->tbl.poly = 0;
+    c->tbl.prioNo = 0x7F;
+    c->tbl.srdType = 0;
+    c->tbl.paraChg = 0;
     if (src->flags & 1)
-        n->loop = 1;
+        c->tbl.efx = 1;
     else
-        n->loop = 0;
-    n->code = code;
-    n->var5C = src->var5C;
-    n->var5E = src->var5E;
-    n->tab70b = src->tab70[voice & 1];
-    n->unk36 = 0;
-    n->unk38 = 0;
-    n->unk3A = 0;
-    n->unk3C = 0;
-    n->tail = -1;
-    n->z41 = 0;
-    n->z40 = 0;
-    n->z43 = 0;
-    n->z42 = 0;
+        c->tbl.efx = 0;
+    c->tbl.flags = code;
+    c->tbl.steVol = src->var5C;
+    c->tbl.srdVol = src->var5E;
+    c->tbl.stePan = src->tab70[voice & 1];
+    c->tbl.srdDir = 0;
+    c->tbl.rndPchL = 0;
+    c->tbl.rndPchH = 0;
+    c->tbl.dopPch = 0;
+    c->tbl.tblIdx = -1;
+    c->tbl.free[1] = 0;
+    c->tbl.free[0] = 0;
+    c->tbl.free[3] = 0;
+    c->tbl.free[2] = 0;
     return 0;
 }
 
-/* sn-2.95.3-136: the mixer settings block at D_0076A790 as the voice level code reads it. */
-typedef struct SndMixCfg {
-    char unk00[0x14];
-    int stereo;                         /* 0x14 2 selects the second pair of levels */
-    char unk18[0x22];
-    short lvlA;                         /* 0x3A */
-    short lvlB;                         /* 0x3C */
-    short lvlC;                         /* 0x3E */
-    short lvlD;                         /* 0x40 */
-    short lvlE;                         /* 0x42 */
-} SndMixCfg;
-
-typedef struct SndMixVoice {
-    char unk00[4];
-    unsigned char flags;                /* 0x04 bit 0 picks the level of the pair */
-    unsigned char kind;                 /* 0x05 */
-    char unk06[0x20];
-    unsigned short gainL1;              /* 0x26 */
-    unsigned short gainR1;              /* 0x28 */
-    short gain;                         /* 0x2A */
-    char unk2C[4];
-    short scale;                        /* 0x30 */
-    char unk32[6];
-    unsigned short gainL2;              /* 0x38 */
-    unsigned short gainR2;              /* 0x3A */
-    short pan;                          /* 0x3C */
-    short level;                        /* 0x3E result */
-} SndMixVoice;
-
 #define SNDMIX_DEN   0x7F00             /* full scale of a level product */
-
-extern SndMixCfg D_0076A790;
 
 /* Computes a voice's output level from the mixer settings, its gain and its pan. */
 __attribute__((section(".text.SndMix_calcVoiceLevel")))
-void SndMix_calcVoiceLevel(SndMixVoice *v)
+void SndMix_calcVoiceLevel(SeqNode *n)
 {
-    SndMixCfg *cfg = &D_0076A790;
+    SndTiming *sys = &D_0076A790;
     int r = 0;
 
-    if (cfg->stereo == 2) {
-        v->pan = v->gainR2;
-        v->gain = v->gainR1;
+    if (sys->unk14 == 2) {
+        n->vol = n->srdVol;
+        n->gain = n->plSrdVol;
     } else {
-        v->pan = v->gainL2;
-        v->gain = v->gainL1;
+        n->vol = n->steVol;
+        n->gain = n->plSteVol;
     }
-    if (v->pan == 0x80)
-        v->pan = 0x7FFF;
+    if (n->vol == 0x80)
+        n->vol = 0x7FFF;
     else
-        v->pan = v->pan << 8;
-    switch (v->kind) {
+        n->vol = n->vol << 8;
+    switch (n->kind) {
     case 9:
-        r = cfg->lvlA * v->pan / SNDMIX_DEN * v->scale / SNDMIX_DEN;
+        r = sys->level[1] * n->vol / SNDMIX_DEN * n->fade.cur / SNDMIX_DEN;
         break;
     case 1:
-        r = cfg->lvlA * v->pan / SNDMIX_DEN * v->scale / SNDMIX_DEN;
+        r = sys->level[1] * n->vol / SNDMIX_DEN * n->fade.cur / SNDMIX_DEN;
         break;
     case 2:
-        if (v->flags & 1)
-            r = cfg->lvlB * v->gain / SNDMIX_DEN;
+        if (n->cmdFlags & 1)
+            r = sys->level[2] * n->gain / SNDMIX_DEN;
         else
-            r = cfg->lvlC * v->gain / SNDMIX_DEN;
+            r = sys->level[3] * n->gain / SNDMIX_DEN;
         break;
     case 4:
-        if (v->flags & 1)
-            r = cfg->lvlD * v->gain / SNDMIX_DEN;
+        if (n->cmdFlags & 1)
+            r = sys->level[4] * n->gain / SNDMIX_DEN;
         else
-            r = cfg->lvlE * v->gain / SNDMIX_DEN;
-        r = r * v->pan / SNDMIX_DEN;
+            r = sys->level[5] * n->gain / SNDMIX_DEN;
+        r = r * n->vol / SNDMIX_DEN;
         break;
     }
-    v->level = r;
+    n->weight = r;
 }
 
 /* sn-2.95.3-136: set up a map object that gives and takes damage and collides as a sphere. */

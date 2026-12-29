@@ -1,8 +1,10 @@
-extern void cIDBase_trans(void *);
+#include "godhand/cIDBase.h"
+#include "godhand/CustomIDPanel.h"
 
+/* Draw both displays of the coliseum battle's id screen. */
 __attribute__((section(".text.func_001F2990")))
-void func_001F2990(char *self)
+void func_001F2990(IdUi *self)
 {
-    cIDBase_trans(self + 0x10);
-    cIDBase_trans(self + 0x930);
+    cIDBase_trans(&self->id);
+    cIDBase_trans(&self->id2);
 }

@@ -7,10 +7,10 @@ extern void UpdateSequenceNode_373430(void *node);
 extern void ResetNodeData_3733C8(void *node);
 
 __attribute__((section(".text.SdeVregRndPchGet")))
-short SdeVregRndPchGet(SeqRange *r)
+short SdeVregRndPchGet(SndSeParam *e)
 {
-    short lo = r->min;
-    short hi = r->max;
+    short lo = e->rndPchL;
+    short hi = e->rndPchH;
     short d, v;
 
     if (lo == hi) {
@@ -63,10 +63,10 @@ void func_0037D8B8(SeqNode *n, short arg)
         func_0037D820(n);
     } else if (arg == -1) {
         func_0037D820(n);
-    } else if (n->timer.f30 != 0) {
-        n->timer.f36 = arg;
-        n->timer.f32 = 0;
-        SdeFadeSpdSet(&n->timer);
+    } else if (n->fade.cur != 0) {
+        n->fade.count = arg;
+        n->fade.target = 0;
+        SdeFadeSpdSet(&n->fade);
         n->flags |= 0x40;
     }
 }

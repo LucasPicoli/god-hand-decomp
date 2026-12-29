@@ -1,5 +1,5 @@
 #include "godhand/globals.h"
-extern int SeqCmd_findStartByMask(int, int);
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.SdeIssEndCheck")))
 int SdeIssEndCheck(void)

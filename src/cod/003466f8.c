@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/mwsfd.h"
 
-extern int GetField0OrZero_346828(void *a0);
-extern int MWSFSVM_Error(char *a0);
 extern void mwPlyExecInfiniteLoopServer(int a0);
 extern int Forward349480_349468(int a0);
 
@@ -11,12 +10,12 @@ extern int Forward349480_349468(int a0);
 
 
 __attribute__((section(".text.mwPlyGetSfdHn")))
-int mwPlyGetSfdHn(char *a0) {
-    if (GetField0OrZero_346828(a0) != 1) {
+SftimHn *mwPlyGetSfdHn(MwsfdHn *mw) {
+    if (GetField0OrZero_346828(mw) != 1) {
         MWSFSVM_Error(D_00458238);
         return 0;
     }
-    return *(int *)(a0 + 0x3C);
+    return mw->sfd;
 }
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
@@ -24,12 +23,12 @@ int mwPlyGetSfdHn(char *a0) {
 
 
 __attribute__((section(".text.mwPlyGetInputSj")))
-int mwPlyGetInputSj(char *a0) {
-    if (GetField0OrZero_346828(a0) != 1) {
+SjObj *mwPlyGetInputSj(MwsfdHn *mw) {
+    if (GetField0OrZero_346828(mw) != 1) {
         MWSFSVM_Error(D_00458758);
         return 0;
     }
-    return *(int *)(a0 + 0x1C0);
+    return mw->inputSj;
 }
 
 /* MATCH via cygnus-2.96 +drop-freorder. */

@@ -37,6 +37,6 @@ typedef struct cCockLastBossBar {
 /* (assembly; the parameter as its caller passes it) */
 void func_0013E970(cCockLastBossBar *self);
 /* Draw the bar (0013eba0.c). */
-void func_0013EBA0(char *self);
+void func_0013EBA0(cCockLastBossBar *self);
 
 #endif

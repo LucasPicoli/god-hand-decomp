@@ -1,35 +1,35 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/libio.h"
 #include "godhand/seqNode.h"
-
-extern char D_0076F050[];
-extern char D_0076E590[];
+#include "godhand/SndEntry.h"
+#include "godhand/SndReq.h"
 
 __attribute__((section(".text.func_00376978")))
-char *func_00376978(void) {
-    char *p = D_0076F050;
+SndVoice *func_00376978(void) {
+    SndVoice *p = D_0076F050;
     int i = 0;
 
     do {
-        if (*(unsigned short *)p == 0) {
+        if (p->active == 0) {
             return p;
         }
         i++;
-        p += 0x40;
-    } while (i < 0x60);
+        p++;
+    } while (i < SND_VOICE_NUM);
     return 0;
 }
 
 __attribute__((section(".text.SdeStrExeOpen")))
-char *SdeStrExeOpen(void) {
-    char *p = D_0076E590;
-    char *end = D_0076E590 + 0x380;
+SndReq *SdeStrExeOpen(void) {
+    SndReq *p = D_0076E590;
+    SndReq *end = D_0076E590 + SNDREQ_NUM;
 
     for (;;) {
-        if (*(unsigned short *)p == 0) {
+        if (p->used == 0) {
             return p;
         }
-        p += 0x70;
+        p++;
+        /* (int): a signed address compare, as retail makes */
         if (!((int)p < (int)end)) {
             return 0;
         }

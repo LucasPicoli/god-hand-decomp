@@ -81,6 +81,8 @@ typedef struct SftimFld {
 struct SftimHn;
 
 /* The timing work area of the Sofdec handle, at +0xD30. */
+#define SFTIM_SMPL_NUM  32
+
 typedef struct SftimWork {
     char unk000[0x10];
     void *usrTimeFn;            /* 0x10 set by SFD_SetUsrTimeFn */
@@ -95,12 +97,18 @@ typedef struct SftimWork {
     long audioPts;              /* 0x158 audio start PTS in 90 kHz ticks, < 0 until set */
     int f160;                   /* 0x160 */
     int f164;                   /* 0x164 */
-    char unk168[0x27C - 0x168];
+    char unk168[0x1EC - 0x168];
+    int smplHz;                 /* 0x1EC second argument of the last SFCON_WriteTotSmplQue */
+    int unk1F0;
+    int smplWr;                 /* 0x1F4 totals written to totSmpl */
+    int smplRd;                 /* 0x1F8 and taken from it */
+    int totSmpl[SFTIM_SMPL_NUM];    /* 0x1FC queue of sample totals */
     int frmTime;                /* 0x27C time of the frame SFMPV_GetRead took last */
     int frmUnit;                /* 0x280 its unit */
     int f284;                   /* 0x284 latest frame time */
     int f288;                   /* 0x288 its unit */
-    char unk28C[0x2AC - 0x28C];
+    char unk28C[0x2A8 - 0x28C];
+    int vsync;                  /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs */
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
     char unk2B0[0x2D4 - 0x2B0];
     void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
@@ -182,8 +190,23 @@ typedef struct SfseeSub {
     int unk08;
 } SfseeSub;
 
+/* The seek object (the first 0xDD8 bytes; its size isn't known). */
+typedef struct SfdSeekObj {
+    char unk000[0xDAC];
+    int headPos;                /* 0xDAC stream position the first time below belongs to */
+    int time;                   /* 0xDB0 */
+    int unit;                   /* 0xDB4 */
+    char unkDB8[0xDC4 - 0xDB8];
+    int fileSize;               /* 0xDC4 SFD_SetFileSize */
+    int totTime0;               /* 0xDC8 */
+    int totTime1;               /* 0xDCC */
+    int byteRate;               /* 0xDD0 SFD_SetByteRate */
+    int seekPos;                /* 0xDD4 SFD_SetSeekPos */
+} SfdSeekObj;
+typedef char SfdSeekObj_seekPos_check[((int)&((SfdSeekObj *)0)->seekPos == 0xDD4) ? 1 : -1];
+
 typedef struct SfseeRec {
-    void *seekObj;              /* 0x00 */
+    SfdSeekObj *seekObj;          /* 0x00 */
     SfseeSub sub;               /* 0x04 */
 } SfseeRec;
 typedef char SfseeRec_size_check[(sizeof(SfseeRec) == 0x10) ? 1 : -1];
@@ -504,9 +527,12 @@ typedef struct SftimHn {
     long flowCnt;               /* 0x9A0 */
     long rtotSj;                /* 0x9A8 bytes read from the stream joint */
     long skipped;               /* 0x9B0 bytes sfmpv_GoDdelim passed over that weren't padding */
-    char unk9B8[0x9C8 - 0x9B8];
+    long f9B8;                  /* 0x9B8 counts of the audio input joint (sfadxt_UpdateFlowCnt) */
+    long f9C0;                  /* 0x9C0 */
     long discarded;             /* 0x9C8 ADX bytes dropped to catch up with the video */
-    char unk9D0[0x9F8 - 0x9D0];
+    long f9D0;                  /* 0x9D0 flow counts of the ADXT stream joint */
+    long f9D8;                  /* 0x9D8 */
+    char unk9E0[0x9F8 - 0x9E0];
     SfdErrSlot errSlot;         /* 0x9F8 */
     int cond[SFD_COND_NUM];     /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
     int condSet[SFD_COND_NUM];  /* 0xB9C the conditions a reset puts back (sfply_ResetHn) */

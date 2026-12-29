@@ -6,6 +6,7 @@
 #include "godhand/sftim.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/criAix.h"
+#include "godhand/mwsfd.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -21,17 +22,15 @@ extern void Forward33BC48_33BD78(void);
 extern void Forward33BC48_33BD90(void);
 extern void Forward33BC48_33BDA8(void);
 extern void Forward33BC48_33BDC0(void);
-extern void SFBUF_RingGetSj(int, int, int *);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
-extern long long SFBUF_UpdateFlowCnt(long long, int);
-extern void MWSFD_Free(int *a0, int a1);
+extern long SFBUF_UpdateFlowCnt(long, int);
+extern void MWSFD_Free(MwsfdHn *mw, void *buf);
 extern int D_003EE278;
 extern int SuspendThread(int threadId);
 extern int Obj34D8_SetGlobalEE0B8_IfField48();
 extern void (*D_003E9D28)(int);
 extern void func_0036C688(void *a0);
 extern void func_0036C440(void *a0, int a1);
-extern void SFTIM_GetTime(void *a, void *b, void *c);
 extern void *getElemInfPtr(int a0, int a1);
 extern int isEnableVidFtr(int a0, void *a1);
 extern int D_003D84B4;
@@ -40,7 +39,9 @@ extern void Forward33B658_325C60(void);
 extern void PL2ENC_Destroy(void *);
 extern void PL2ENC_Finish(void *);
 extern void Forward33B670_325C78(void);
-extern void sfsee_UpdateEByteRate(int a0);
+extern void SFBUF_RingGetSj(SftimHn *hn, int ch, int *sj);
+extern void SFTIM_GetTime(SftimHn *hn, int *time, int *unit);
+extern void sfsee_UpdateEByteRate(SftimHn *hn);
 extern int D_00459920[];
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *a0);
 extern void M2VERR_SetCode(int a0, unsigned int a1);
@@ -68,9 +69,9 @@ int sfsee_GetInSjReadTot(char *a0) {
 }
 
 __attribute__((section(".text.sfset_SetUsrCond")))
-void sfset_SetUsrCond(void *a0, int a1, int a2) {
+void sfset_SetUsrCond(SftimHn *hn, int id, int val) {
     if (sfset_IsCondValid()) {
-        ((int *)a0)[a1 + 0xB9C/4] = a2;
+        hn->condSet[id] = val;
     }
 }
 
@@ -201,40 +202,43 @@ int ADXM_ExecSvrAll(void) {
 }
 
 __attribute__((section(".text.mwPlyCalcWorkCompo")))
-int mwPlyCalcWorkCompo(int *a0) {
-    int s1;
-    int v0;
-    s1 = func_00346C10(*(int *)((char *)a0 + 0x8), *(int *)((char *)a0 + 0xC));
-    v0 = MWSFTAG_IsUseAinfSj((int)a0);
-    if (v0 == 1) {
-        s1 = 0x20000 + s1;
+int mwPlyCalcWorkCompo(MwsfdCrePrm *prm) {
+    int size;
+    int use;
+
+    size = func_00346C10(prm->w, prm->h);
+    use = MWSFTAG_IsUseAinfSj(prm);
+    if (use == 1) {
+        size = 0x20000 + size;
     }
-    return s1;
+    return size;
 }
 
 __attribute__((section(".text.sfmpv_UpdateFlowCnt")))
-void sfmpv_UpdateFlowCnt(int *a0) {
+void sfmpv_UpdateFlowCnt(SftimHn *hn) {
     int buf[3];
-    int v0;
-    SFBUF_RingGetSj((int)a0, *(int *)((char *)a0 + 0x1FC8), buf);
-    v0 = buf[0];
-    if (v0 != 0) {
-        SFBUF_GetFlowCnt(v0, &buf[1], &buf[2]);
-        *(long long *)((char *)a0 + 0x9A0) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x9A0), buf[1]);
+    int sj;
+
+    SFBUF_RingGetSj(hn, hn->mpv.ch, buf);
+    sj = buf[0];
+    if (sj != 0) {
+        SFBUF_GetFlowCnt(sj, &buf[1], &buf[2]);
+        hn->flowCnt = SFBUF_UpdateFlowCnt(hn->flowCnt, buf[1]);
     }
 }
 
 __attribute__((section(".text.mwsfcre_AllFree")))
-void mwsfcre_AllFree(void *a0) {
+void mwsfcre_AllFree(MwsfdHn *mw) {
     int i;
-    int *p;
-    i = 0x1F;
-    p = (int*)((char*)a0 + 0x280);
+    void **p;
+
+    i = MWSFD_BUF_NUM - 1;
+    p = &mw->buf[MWSFD_BUF_NUM - 1];
     do {
-        int v;
-        v = *p;
-        if (v != 0) {
-            MWSFD_Free(a0, v);
+        void *buf;
+        buf = *p;
+        if (buf != 0) {
+            MWSFD_Free(mw, buf);
             *p = 0;
         }
         i--;
@@ -260,16 +264,17 @@ int sfmpv_CalcVideoTotTime(SftimHn *hn) {
 }
 
 __attribute__((section(".text.sftim_GetTimeVsync")))
-int sftim_GetTimeVsync(int *a0, int *a1, int *a2) {
-    int *s0;
+int sftim_GetTimeVsync(SftimHn *hn, int *time, int *unit) {
+    SftimWork *tim;
     int r;
-    r = SFTIM_ChkRegularTime(a0, a1, a2);
-    s0 = (int*)((char*)a0 + 0xD30);
+
+    r = SFTIM_ChkRegularTime(hn, time, unit);
+    tim = &hn->tim;
     if (r == 0) {
         return 0;
     }
-    *a1 = *(int*)((char*)s0 + 0x2A8);
-    *a2 = D_003EE278;
+    *time = tim->vsync;
+    *unit = D_003EE278;
     return 0;
 }
 
@@ -316,20 +321,16 @@ int adxm_SuspendThread(int a0) {
 }
 
 __attribute__((section(".text.SFD_SetSeekPos")))
-void SFD_SetSeekPos(int a0, int a1) {
-    int s0;
-    int s1;
-    int p;
+void SFD_SetSeekPos(SftimHn *hn, int pos) {
+    SfdSeekObj *obj;
 
-    s0 = a0;
-    s1 = a1;
-    if (Obj34D8_SetGlobalEE0B8_IfField48(a0, a1) != 0) {
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn, pos) != 0) {
         SFLIB_SetErr(0, (int)0xFF00015C);
         return;
     }
-    p = *(int *)((char *)s0 + 0x36B0);
-    if (p != 0) {
-        *(int *)((char *)p + 0xDD4) = s1;
+    obj = hn->see.seekObj;
+    if (obj != 0) {
+        obj->seekPos = pos;
     }
 }
 
@@ -383,28 +384,28 @@ int MPV_Destroy(MpvHandle *hn)
 }
 
 __attribute__((section(".text.sfply_IsEtime")))
-int sfply_IsEtime(void *a0)
+int sfply_IsEtime(SftimHn *hn)
 {
-    int local0;
-    int local4;
-    char *v1;
-    int s0;
-    int s1;
-    int v0;
-    int v1i;
+    int now;
+    int nowUnit;
+    int *cond;
+    int time;
+    int unit;
+    int cmp;
+    int t;
 
-    v1 = (char *)a0 + 0xA0C;
-    s0 = *(int *)(v1 + 0x50);
-    s1 = *(int *)(v1 + 0x54);
-    if (s0 == -4)
+    cond = hn->cond;
+    time = cond[0x14];
+    unit = cond[0x15];
+    if (time == -4)
         return 0;
-    SFTIM_GetTime(a0, &local0, &local4);
-    v0 = 0;
-    v1i = local0;
-    if (v1i < 0)
+    SFTIM_GetTime(hn, &now, &nowUnit);
+    cmp = 0;
+    t = now;
+    if (t < 0)
         return 0;
-    v0 = UTY_CmpTime(v1i, local4, s0, s1);
-    return (unsigned)v0 < 1u;
+    cmp = UTY_CmpTime(t, nowUnit, time, unit);
+    return (unsigned)cmp < 1u;
 }
 
 __attribute__((section(".text.SFH_AnlyFtrExpand")))
@@ -454,58 +455,51 @@ void PL2LINK_DetachDolbyProLogicII(void *a0) {
 }
 
 __attribute__((section(".text.SFBUF_RingGetDlm")))
-void SFBUF_RingGetDlm(char *a0, int a1, int *a2, int *a3) {
-    char local[16];
-    char *entry;
-    entry = a0 + 0x1338 + a1 * 116;
-    Thunk_func_0033B658(local);
-    *a2 = *(int *)entry;
-    *a3 = *(int *)(entry + 4);
-    Thunk_func_0033B670(local);
+void SFBUF_RingGetDlm(SftimHn *hn, int ch, int *a2, int *a3) {
+    char guard[16];
+    int *conti;
+
+    conti = hn->track[ch].buf.conti;
+    Thunk_func_0033B658(guard);
+    *a2 = conti[0];
+    *a3 = conti[1];
+    Thunk_func_0033B670(guard);
 }
 
 __attribute__((section(".text.SFD_SetFileSize")))
-int SFD_SetFileSize(int a0, int a1) {
-    int s0;
-    int s1;
-    int v0;
-    int v1;
+int SFD_SetFileSize(SftimHn *hn, int size) {
+    int ret;
+    SfdSeekObj *obj;
 
-    s0 = a0;
-    s1 = a1;
-    if (Obj34D8_SetGlobalEE0B8_IfField48(s0)) {
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF000159U);
     }
-    v0 = 0;
-    v1 = *(int *)((char *)s0 + 0x36B0);
-    if (!v1) {
-        return v0;
+    ret = 0;
+    obj = hn->see.seekObj;
+    if (!obj) {
+        return ret;
     }
-    *(int *)((char *)v1 + 0xDC4) = s1;
-    sfsee_UpdateEByteRate(s0);
-    return v0;
+    obj->fileSize = size;
+    sfsee_UpdateEByteRate(hn);
+    return ret;
 }
 
 __attribute__((section(".text.SFD_SetByteRate")))
-int SFD_SetByteRate(int a0, int a1) {
-    int s0;
-    int s1;
-    int v0;
-    int v1;
+int SFD_SetByteRate(SftimHn *hn, int rate) {
+    int ret;
+    SfdSeekObj *obj;
 
-    s0 = a0;
-    s1 = a1;
-    if (Obj34D8_SetGlobalEE0B8_IfField48(s0)) {
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF00015BU);
     }
-    v0 = 0;
-    v1 = *(int *)((char *)s0 + 0x36B0);
-    if (!v1) {
-        return v0;
+    ret = 0;
+    obj = hn->see.seekObj;
+    if (!obj) {
+        return ret;
     }
-    *(int *)((char *)v1 + 0xDD0) = s1;
-    sfsee_UpdateEByteRate(s0);
-    return v0;
+    obj->byteRate = rate;
+    sfsee_UpdateEByteRate(hn);
+    return ret;
 }
 
 __attribute__((section(".text.SFH_AnlyFtrColType")))
@@ -578,15 +572,16 @@ void aixp_destroy_track(AixpHn *hn)
 }
 
 __attribute__((section(".text.SFD_GetFps")))
-int SFD_GetFps(int a0, int *a1) {
-    int v1;
-    *a1 = -1;
-    if (Obj34D8_SetGlobalEE0B8_IfField48(a0, (int)a1)) {
+int SFD_GetFps(SftimHn *hn, int *fps) {
+    int rate;
+
+    *fps = -1;
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn, fps)) {
         return SFLIB_SetErr(0, 0xFF00011Bu);
     }
-    v1 = *(int *)((char *)a0 + 0x920);
-    if (v1 != 0) {
-        *a1 = D_00459920[v1];
+    rate = hn->mv.rate;
+    if (rate != 0) {
+        *fps = D_00459920[rate];
     }
     return 0;
 }

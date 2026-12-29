@@ -63,7 +63,8 @@ ng:
 
 /* Binds a free voice to an object or part, places it at that object's position, then starts it. */
 __attribute__((section(".text.cSndSeVoice_Bind")))
-int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, cObj *obj, cParts *part, int flags, int delay)
+int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, cObj *obj, cParts *part, int flags,
+                     int delay)
 {
     if (cSndSeVoice_IsActive(v) == 1)
         return 0;
@@ -86,7 +87,8 @@ int cSndSeVoice_Bind(cSndSeVoice *v, short key0, short key1, cObj *obj, cParts *
     return cSndSeVoice_Setup(v, key0, key1, flags, delay);
 }
 
-/* Binds a free voice to a fixed position (0 = the global origin), places it there, then starts it. */
+/* Binds a free voice to a fixed position (0 = the global origin), places it there, then starts
+ * it. */
 __attribute__((section(".text.cSndSeVoice_BindMtx")))
 int cSndSeVoice_BindMtx(cSndSeVoice *v, short key0, short key1, float *pos, int flags, int delay)
 {

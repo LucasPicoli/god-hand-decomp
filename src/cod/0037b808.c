@@ -1,6 +1,5 @@
 #include "godhand/menuCtl.h"
-
-extern int func_00374AE0(int id);
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.func_0037B808")))
 int func_0037B808(MenuActObj *a)

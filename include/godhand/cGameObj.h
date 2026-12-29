@@ -150,6 +150,28 @@ static __inline__ cGameObjVt *cGameObj_vt(const struct cGameObj *self)
     return (cGameObjVt *)self->vtable;
 }
 
+/* The virtual getters of a cVec, called through the table. (char *): a delta is in bytes. */
+static __inline__ cVec *cGameObj_vGetPos(struct cGameObj *self)
+{
+    cGameObjVt *vt = cGameObj_vt(self);
+
+    return vt->getPos((char *)self + vt->getPosDelta);
+}
+
+static __inline__ cVec *cGameObj_vLockOn(struct cGameObj *self)
+{
+    cGameObjVt *vt = cGameObj_vt(self);
+
+    return vt->lockOn((char *)self + vt->lockOnDelta);
+}
+
+static __inline__ cVec *cGameObj_vGetRot(struct cGameObj *self)
+{
+    cGameObjVt *vt = cGameObj_vt(self);
+
+    return vt->getRot((char *)self + vt->getRotDelta);
+}
+
 #define GAMEOBJ_OFFSET(field) ((int)&((struct cGameObj *)0)->field)
 typedef char cGameObj_chk_mtx[GAMEOBJ_OFFSET(mtx) == 0x80 ? 1 : -1];
 typedef char cGameObj_chk_pos[GAMEOBJ_OFFSET(pos) == 0xF0 ? 1 : -1];

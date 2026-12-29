@@ -2,6 +2,8 @@
 #include "godhand/cModel.h"
 #include "godhand/EspDataBank.h"
 #include "godhand/globals.h"
+#include "godhand/SndSlot.h"
+#include "godhand/seqNode.h"
 #include "godhand/cNode.h"
 #include "godhand/mtx.h"
 
@@ -139,15 +141,15 @@ __attribute__((section(".text.func_003754A8")))
 void func_003754A8(int a0){*(int*)(a0+0xA8)=D_0076B580[0];*(int*)(a0+0xAC)=D_0076B580[1];*(int*)(a0+0xB0)=D_0076B580[2];*(int*)(a0+0xB4)=D_0076B580[3];*(int*)(a0+0xB8)=D_0076B580[4];*(int*)(a0+0xBC)=D_0076B580[5];*(int*)(a0+0xC0)=D_0076B580[6];}
 
 __attribute__((section(".text.ctlTrkInit")))
-void ctlTrkInit(char *p) {
-    char *q = p + 0x40;
+void ctlTrkInit(SndSlot *slot) {
+    SndCueSlot *cue = slot->trk;
     int i;
-    for (i = 0; i < 8; i++) {
-        *(short *)(q + 0x2) = i;
-        *(short *)(q + 0x0) = 0;
-        *(int *)(q + 0x4) = 0;
-        *(short *)(q + 0x12) = 0;
-        q += 0x14;
+    for (i = 0; i < SNDCUE_NUM; i++) {
+        cue->workId = i;
+        cue->flags = 0;
+        cue->sndId = 0;
+        cue->delay = 0;
+        cue++;
     }
 }
 
@@ -155,11 +157,11 @@ __attribute__((section(".text.func_003780B0")))
 short func_003780B0(short a0,short a1){int t=a0;int u=t<<8;if(t==0x80)u=0x7FFF;return (short)((u*(int)a1)/0x7F00);}
 
 __attribute__((section(".text.func_0037C5C8")))
-void func_0037C5C8(char *a, char *b, unsigned short m) {
+void func_0037C5C8(SeqNode *n, SeqCmd *c, unsigned short m) {
     if (m == 2) {
-        *(short *)(a + 0x3A) = *(unsigned short *)(b + 0x32);
+        n->srdVol = c->tbl.srdVol;
     } else {
-        *(short *)(a + 0x38) = *(unsigned short *)(b + 0x30);
+        n->steVol = c->tbl.steVol;
     }
-    *(unsigned short *)(a + 0x6) |= 9;
+    n->sub |= 9;
 }

@@ -19,7 +19,7 @@ static __inline__ void CopyVec3(float *d, float *s)
 __attribute__((section(".text.func_002BC6C8")))
 int func_002BC6C8(void *obj, float f12, float f13, void *mtx, cVec *src)
 {
-    unsigned char f[0x50];
+    cVec f[5];
     float v[8][4];
     float *pB;
     float *pC;
@@ -35,20 +35,20 @@ int func_002BC6C8(void *obj, float f12, float f13, void *mtx, cVec *src)
 
     VU0_SQC2_VF0(f, 0x0);
     VU0_SQC2_VF0(f, 0x10);
-    pC = (float *)(f + 0x20);
-    pB = (float *)(f + 0x10);
+    pC = &f[2].x;
+    pB = &f[1].x;
     VU0_SQC2_VF0(f, 0x20);
     ForwardVec3At30_147C60(f, obj);
-    pD = (float *)(f + 0x40);
-    *(float *)(f + 0x14) = f13;
+    pD = &f[4].x;
+    f[1].y = f13;
     VU0_LQC2(4, pB, 0x0);
     VU0_SQC2(4, pC, 0x20);
     sceVu0ApplyMatrix(pD, obj, pD);
     VU0_LQC2(4, pD, 0x0);
     VU0_SQC2(4, f, 0x30);
-    *(float *)(f + 0x10) = *(float *)(f + 0x30);
-    *(float *)(f + 0x14) = *(float *)(f + 0x34);
-    *(float *)(f + 0x18) = *(float *)(f + 0x38);
+    f[1].x = f[3].x;
+    f[1].y = f[3].y;
+    f[1].z = f[3].z;
     VU0_SQC2_VF0(f, 0x40);
     VU0_LQC2(4, pB, 0x0);
     VU0_LQC2(5, f, 0x0);
@@ -56,30 +56,30 @@ int func_002BC6C8(void *obj, float f12, float f13, void *mtx, cVec *src)
     VU0_SQC2(4, pC, 0x20);
     VU0_LQC2(4, pD, 0x0);
     VU0_SQC2(4, f, 0x30);
-    *(float *)(f + 0x20) = *(float *)(f + 0x30);
-    *(float *)(f + 0x24) = *(float *)(f + 0x34);
-    *(float *)(f + 0x28) = *(float *)(f + 0x38);
+    f[2].x = f[3].x;
+    f[2].y = f[3].y;
+    f[2].z = f[3].z;
     VU0_SQC2_VF0(f, 0x40);
     len = Tramp_001F7DF8_00101E28(pC);
     if (0.0f < len) {
         t = 1.0f / len;
-        *(float *)(f + 0x4C) = pC[3];
-        *(float *)(f + 0x40) = *(float *)(f + 0x20) * t;
-        *(float *)(f + 0x44) = pC[1] * t;
-        *(float *)(f + 0x48) = pC[2] * t;
+        f[4].w = pC[3];
+        f[4].x = f[2].x * t;
+        f[4].y = pC[1] * t;
+        f[4].z = pC[2] * t;
     }
     VU0_LQC2(4, pD, 0x0);
     VU0_SQC2(4, f, 0x30);
-    *(float *)(f + 0x20) = *(float *)(f + 0x30);
-    *(float *)(f + 0x24) = *(float *)(f + 0x34);
-    *(float *)(f + 0x28) = *(float *)(f + 0x38);
+    f[2].x = f[3].x;
+    f[2].y = f[3].y;
+    f[2].z = f[3].z;
     VU0_LQC2(4, f, 0x20);
     VU0_LOAD_SCALAR(5, f12);
     VU0_VMULX_XYZ(4, 4, 5);
     VU0_SQC2(4, f, 0x20);
-    VU0_VADD_XYZ_IP(f, 0x0, f + 0x20);
+    VU0_VADD_XYZ_IP(f, 0x0, &f[2]);
     VU0_LQC2(4, f, 0x10);
-    VU0_LQC2(5, f + 0x20, 0x0);
+    VU0_LQC2(5, &f[2], 0x0);
     VU0_VSUB_XYZ(4, 4, 5);
     VU0_SQC2(4, f, 0x10);
     f13 = f13 - (f12 + f12);
@@ -91,15 +91,15 @@ int func_002BC6C8(void *obj, float f12, float f13, void *mtx, cVec *src)
     } while (--n != -1);
     do {
         for (i = 0; i < 8; i++) {
-            pT = (float *)(f + 0x30);
+            pT = &f[3].x;
             VU0_LQC2(4, &src[i], 0x0);
             VU0_SQC2(4, f, 0x30);
             sceVu0ApplyMatrix(pT, mtx, pT);
             VU0_LQC2(4, pT, 0x0);
             VU0_SQC2(4, f, 0x20);
-            CopyVec3(v[i], (float *)(f + 0x20));
+            CopyVec3(v[i], &f[2].x);
         }
-        /* (cVec *): the points at f and f + 0x10 and the eight in v are 16-byte rows */
-        return func_002BC950((cVec *)f, (cVec *)(f + 0x10), f12, f13, (cVec *)v);
+        /* (cVec *): the points at f and &f[1] and the eight in v are 16-byte rows */
+        return func_002BC950(f, &f[1], f12, f13, (cVec *)v);
     } while (0);
 }

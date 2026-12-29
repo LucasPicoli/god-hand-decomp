@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/seqNode.h"
 
 extern char D_00583EC0[];
 extern char *D_00754C38;
-extern int D_00773250[];
 
 /* compiler: TBD ; extra keys: TBD */
 
@@ -129,15 +129,15 @@ char *func_00305FB0(char *a0, int a1) {
 
 
 __attribute__((section(".text.func_0037C6A0")))
-void func_0037C6A0(char *a0) {
-    char *m;
-    char *e;
-    char *d;
-    m = *(char **)(a0 + 0x8);
-    d = (char *)D_00773250[*(short *)(m + 0x1A)];
-    if (d != 0) {
-        e = *(char **)(d + 4) + (*(unsigned short *)(m + 0x6) << 5);
-        *(short *)(a0 + 0x38) = *(unsigned char *)(e + 0xC) * *(short *)(a0 + 0x38) / 127;
-        *(short *)(a0 + 0x3A) = *(unsigned char *)(e + 0xC) * *(short *)(a0 + 0x3A) / 127;
+void func_0037C6A0(SeqNode *n) {
+    SeqLink *link;
+    SndSeBankEnt *ent;
+    SndBankExt *ext;
+    link = (SeqLink *)n->parent;    /* parent is the node's channel (0x37BFD4) */
+    ext = D_00773250[link->bank];
+    if (ext != 0) {
+        ent = ext->ent + link->bankEnt;
+        n->steVol = ent->steScale * n->steVol / SNDSE_VOL_MAX;
+        n->srdVol = ent->steScale * n->srdVol / SNDSE_VOL_MAX;
     }
 }

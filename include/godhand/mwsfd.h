@@ -72,6 +72,14 @@ typedef char SudStmEnt_size_check[(sizeof(SudStmEnt) == 0x14) ? 1 : -1];
 
 #define MWSFD_SUD_NUM   8
 
+/* The handle's own memory pool (mwsfcre_OrgMalloc). */
+typedef struct MwsfdPool {
+    int on;                     /* 0x00 nonzero: func_00344568 takes buffers from it */
+    unsigned int size;          /* 0x04 */
+    unsigned int cur;           /* 0x08 next free address */
+    unsigned int used;          /* 0x0C */
+} MwsfdPool;
+
 typedef struct MwsfdHn {
     int used;                   /* 0x000 */
     int stat;                   /* 0x004 */
@@ -81,7 +89,12 @@ typedef struct MwsfdHn {
     void *stm;                  /* 0x040 the MWSTM stream reading a file or range */
     char unk44[4];
     void *lsc;                  /* 0x048 the LSC object queueing the files (LSC_OBJ, lsc.h) */
-    char unk4C[0x70 - 0x4C];
+    int compoReq;               /* 0x04C compo mode asked for, 0 for none (0x346D08) */
+    int compoMode;              /* 0x050 the one in use */
+    char unk54[0x5C - 0x54];
+    int reqSvrBdr;              /* 0x05C MWSFD_SetReqSvrBdrHn */
+    int forceSvrBdr;            /* 0x060 */
+    char unk64[0x70 - 0x64];
     signed char concat;         /* 0x070 the stream link switch (mwPlyLinkStm, 0x347EA0) */
     signed char stopReq;        /* 0x071 */
     signed char pause;          /* 0x072 */
@@ -121,10 +134,7 @@ typedef struct MwsfdHn {
     int unk1D0[4];              /* 0x1D0 */
     MwsfSubObj *sub1E0;         /* 0x1E0 */
     char unk1E4[0x1EC - 0x1E4];
-    int pool;                   /* 0x1EC nonzero: func_00344568 takes buffers from the own pool */
-    unsigned int poolSize;      /* 0x1F0 */
-    unsigned int poolCur;       /* 0x1F4 next free address */
-    unsigned int poolUsed;      /* 0x1F8 */
+    MwsfdPool pool;             /* 0x1EC */
     char unk1FC[0x200 - 0x1FC];
     int nbuf;                   /* 0x200 buffers out: func_00344568 adds, MWSFD_Free subtracts */
     void *buf[MWSFD_BUF_NUM];   /* 0x204 */

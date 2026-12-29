@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void *Gp_draw_poly4(void *v, int b, int c, void *d, int e, int f);
-
 #include "godhand/cScrSpriteDraw.h"
+#include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 #include "godhand/vu0.h"
 
 typedef struct Vtx {
@@ -26,7 +26,7 @@ void func_00160D50(void *arg) {
     Vtx *p1;
     Vtx *p2;
     Vtx *p3;
-    char *r;
+    GpPolyG4Pkt *r;               /* Gp_draw_poly4's packet starts the same way */
     int i;
 
     *(int *)ctx = 1;
@@ -60,9 +60,9 @@ void func_00160D50(void *arg) {
     vt[3].z = 0.0f;
     p3->w = 1.0f;
 
-    r = (char *)Gp_draw_poly4(vt, *(int *)(self + 0xED0), 1, ctx, 6, 5);
+    r = Gp_draw_poly4(vt, *(int *)(self + 0xED0), 1, ctx, 6, 5);
     if (r != 0) {
-        *(long *)(r + 0x40) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
 
     cScrSpriteDraw_drawInit(D_003C2FB0);

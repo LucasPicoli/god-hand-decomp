@@ -9,7 +9,7 @@ typedef struct MenuSndItem {
     char pad10[0x34 - 0x10];
     int flags;
     char pad38[0x9C - 0x38];
-    SndEntryParam nodeDesc;             /* 0x9C what BuildSoundNode_374DF8 copies into its node */
+    SndSeParam nodeDesc;             /* 0x9C what BuildSoundNode_374DF8 copies into its node */
 } MenuSndItem;
 
 extern void SdeSsqFadeSet(int a, int b, int c);

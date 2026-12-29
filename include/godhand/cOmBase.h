@@ -56,7 +56,7 @@ long cOmBase_canItemDrop(cOmBase *self);
 void cOmBase_dieCommon(cOmBase *self);
 /* Bit 3 of flags0. Retail returns it through a 64-bit load and shift (lwu, dsra at
  * 0x1B79D4). */
-long cOmBase_canCarry(void *self);
+long cOmBase_canCarry(cOmBase *self);
 /* When self is within dist of the player and the player faces it, sets action button 3. Does
  * nothing once COMBASE_F0_GONE is set. */
 void func_001B7EE0(void *self, float dist);

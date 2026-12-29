@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cRecordIndex.h"
+#include "godhand/cOmFadeProp.h"
 #include "godhand/cOmSub.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
@@ -178,151 +179,100 @@ void func_0011ECB0(void *a0)
 
 
 
-__attribute__((section(".text.func_001AD0D0")))
-void func_001AD0D0(void *a0)
+#define FADEPROP_MOVING       0x100     /* flags2: set while func_001AD5C8's move runs */
+#define FADEPROP_OPEN_ANGLE   0.959931076f  /* 55 degrees */
+
+static __inline__ cOmBase *getPart(cOmFadeProp *self, int i)
 {
-    cObj *s1 = a0;
-    unsigned char frame[0x10] __attribute__((aligned(16)));
-    int b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13;
-    unsigned char ok1, ok2, ok3, ok4, ok5, ok6, ok7, ok8, ok9, ok10, ok11, ok12, ok13;
-    int o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13;
-    int v;
-    int i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13;
+    int frame[3];
 
-    switch (s1->phase) {
+    return cOmBase_childAt(&self->base, frame, i);
+}
+
+static __inline__ void movePart(cOmFadeProp *self, float dist)
+{
+    cVec v;
+    float z;
+
+    v.x = 0.0f;
+    v.y = dist;
+    v.z = 0.0f;
+    v.w = 1.0f;
+    z = v.x;
+    /* cast: cOmBase starts with cObj's fields */
+    cOmSub_initMove1_pos(&self->move, (struct cObj *)self, -1, 0x3C, &v, 0.2f, z);
+    cOmSub_setVibration(&self->move, 0, 5, z, 1.0f, 2.0f);
+}
+
+/* Mode 1 of a cOmFadeProp: start its move and swing parts 1 and 2 open (phase 1, or phase 2
+ * without them), wait, then run the move and go to mode 3. */
+__attribute__((section(".text.func_001AD0D0")))
+void func_001AD0D0(cOmFadeProp *self)
+{
+    switch (self->base.phase) {
     case 0:
-        if (*(unsigned char *)((char *)s1 + 0x60D) == 1)
+        if (self->triggered == 1)
             break;
-        *(unsigned char *)((char *)s1 + 0x60E) = 1;
-        if (*(int *)((char *)s1 + 0x600) == 0) {
-            float *q = (float *)frame;
-            float z, one;
-
-            *(int *)frame = 0;
-            z = q[0];
-            q[1] = *(float *)((char *)s1 + 0x790);
-            q[2] = 0.0f;
-            q[3] = 1.0f;
-            /* casts: the move record is at 0x630, q points at a cVec */
-            cOmSub_initMove1_pos((cOmSub *)((char *)s1 + 0x630), s1, -1, 0x3C, (cVec *)q,
-                                 0.2f, z);
-            cOmSub_setVibration((cOmSub *)((char *)s1 + 0x630), 0, 5, z, 1.0f, 2.0f);
+        self->moving = 1;
+        if (self->slide == 0)
+            movePart(self, self->dist);
+        else
+            movePart(self, -self->dist);
+        self->base.flags2 &= ~FADEPROP_MOVING;
+        if (getPart(self, 1))
+            getPart(self, 1)->rot.y = 0.0f;
+        if (getPart(self, 2))
+            getPart(self, 2)->rot.y = 0.0f;
+        self->timer = 20;
+        self->turnSpeed = 0.03926991f;
+        if (getPart(self, 1) && getPart(self, 2)) {
+            self->base.phase = 1;
+            self->base.step = 0;
+            self->base.stepArg = 0;
         } else {
-            float *q = (float *)frame;
-            float z, one;
-
-            *(int *)frame = 0;
-            one = 1.0f;
-            z = q[0];
-            q[1] = -*(float *)((char *)s1 + 0x790);
-            q[2] = 0.0f;
-            q[3] = one;
-            /* casts: the move record is at 0x630, q points at a cVec */
-            cOmSub_initMove1_pos((cOmSub *)((char *)s1 + 0x630), s1, -1, 0x3C, (cVec *)q,
-                                 0.2f, z);
-            cOmSub_setVibration((cOmSub *)((char *)s1 + 0x630), 0, 5, z, one, 2.0f);
-        }
-        *(int *)((char *)s1 + 0x5B8) = *(int *)((char *)s1 + 0x5B8) & ~0x100;
-        i1 = 1;
-        ok1 = ((*(int *)frame = b1 = s1->partNum), (i1 < b1));
-        if (ok1) o1 = *(int *)(*(int *)((char *)s1 + 0x278) + i1 * 4); else o1 = 0;
-        if (o1 != 0) {
-            i2 = 1;
-            ok2 = ((*(int *)frame = b2 = s1->partNum), (i2 < b2));
-            if (ok2) o2 = *(int *)(*(int *)((char *)s1 + 0x278) + i2 * 4); else o2 = 0;
-            *(int *)(o2 + 0x104) = 0;
-        }
-        i3 = 2;
-        ok3 = ((*(int *)frame = b3 = s1->partNum), (i3 < b3));
-        if (ok3) o3 = *(int *)(*(int *)((char *)s1 + 0x278) + i3 * 4); else o3 = 0;
-        if (o3 != 0) {
-            i4 = 2;
-            ok4 = ((*(int *)frame = b4 = s1->partNum), (i4 < b4));
-            if (ok4) o4 = *(int *)(*(int *)((char *)s1 + 0x278) + i4 * 4); else o4 = 0;
-            *(int *)(o4 + 0x104) = 0;
-        }
-        *(short *)((char *)s1 + 0x61C) = 0x14;
-        *(float *)((char *)s1 + 0x798) = 0.03926991f;
-        i5 = 1;
-        ok5 = ((*(int *)frame = b5 = s1->partNum), (i5 < b5));
-        if (ok5) o5 = *(int *)(*(int *)((char *)s1 + 0x278) + i5 * 4); else o5 = 0;
-        if (o5 != 0) {
-            i6 = 2;
-            ok6 = ((*(int *)frame = b6 = s1->partNum), (i6 < b6));
-            if (ok6) v = *(int *)(*(int *)((char *)s1 + 0x278) + i6 * 4); else v = 0;
-            if (v != 0) {
-                v = 1;
-                goto set;
-            }
-        }
-        v = 2;
-    set:
-        {
-            volatile unsigned char *st = (volatile unsigned char *)s1;
-            st[0x2F6] = 0;
-            st[0x2F5] = v;
-            st[0x2F7] = 0;
+            self->base.phase = 2;
+            self->base.step = 0;
+            self->base.stepArg = 0;
         }
         /* fallthrough */
     case 1:
-        *(float *)((char *)s1 + 0x798) = *(float *)((char *)s1 + 0x798) + 0.052359879f;
-        i7 = 1;
-        ok7 = ((*(int *)frame = b7 = s1->partNum), (i7 < b7));
-        if (ok7) o7 = *(int *)(*(int *)((char *)s1 + 0x278) + i7 * 4); else o7 = 0;
-        *(float *)(o7 + 0x108) = *(float *)(o7 + 0x108) - *(float *)((char *)s1 + 0x798);
-        i8 = 2;
-        ok8 = ((*(int *)frame = b8 = s1->partNum), (i8 < b8));
-        if (ok8) o8 = *(int *)(*(int *)((char *)s1 + 0x278) + i8 * 4); else o8 = 0;
-        *(float *)(o8 + 0x108) = *(float *)(o8 + 0x108) + *(float *)((char *)s1 + 0x798);
-        i9 = 1;
-        ok9 = ((*(int *)frame = b9 = s1->partNum), (i9 < b9));
-        if (ok9) o9 = *(int *)(*(int *)((char *)s1 + 0x278) + i9 * 4); else o9 = 0;
-        if (*(float *)(o9 + 0x108) < -0.959931076f) {
-            i10 = 1;
-            ok10 = ((*(int *)frame = b10 = s1->partNum), (i10 < b10));
-            if (ok10) o10 = *(int *)(*(int *)((char *)s1 + 0x278) + i10 * 4); else o10 = 0;
-            *(float *)(o10 + 0x108) = -0.959931076f;
-            i11 = 2;
-            ok11 = ((*(int *)frame = b11 = s1->partNum), (i11 < b11));
-            if (ok11) o11 = *(int *)(*(int *)((char *)s1 + 0x278) + i11 * 4); else o11 = 0;
-            *(float *)(o11 + 0x108) = 0.959931076f;
-            *(float *)((char *)s1 + 0x798) = *(float *)((char *)s1 + 0x798) * -0.5f;
+        self->turnSpeed += 0.052359879f;
+        getPart(self, 1)->rot.z -= self->turnSpeed;
+        getPart(self, 2)->rot.z += self->turnSpeed;
+        if (getPart(self, 1)->rot.z < -FADEPROP_OPEN_ANGLE) {
+            getPart(self, 1)->rot.z = -FADEPROP_OPEN_ANGLE;
+            getPart(self, 2)->rot.z = FADEPROP_OPEN_ANGLE;
+            self->turnSpeed *= -0.5f;
         }
-        if (*(short *)((char *)s1 + 0x61C) < 0) {
-            i12 = 1;
-            ok12 = ((*(int *)frame = b12 = s1->partNum), (i12 < b12));
-            if (ok12) o12 = *(int *)(*(int *)((char *)s1 + 0x278) + i12 * 4); else o12 = 0;
-            *(float *)(o12 + 0x108) = -0.959931076f;
-            i13 = 2;
-            ok13 = ((*(int *)frame = b13 = s1->partNum), (i13 < b13));
-            if (ok13) o13 = *(int *)(*(int *)((char *)s1 + 0x278) + i13 * 4); else o13 = 0;
-            *(float *)(o13 + 0x108) = 0.959931076f;
-            *(short *)((char *)s1 + 0x61C) = 0xA;
-            s1->phase = 2;
-            s1->step = 0;
-            s1->stepArg = 0;
+        if (self->timer < 0) {
+            getPart(self, 1)->rot.z = -FADEPROP_OPEN_ANGLE;
+            getPart(self, 2)->rot.z = FADEPROP_OPEN_ANGLE;
+            self->timer = 10;
+            self->base.phase = 2;
+            self->base.step = 0;
+            self->base.stepArg = 0;
         }
-        *(short *)((char *)s1 + 0x61C) = *(unsigned short *)((char *)s1 + 0x61C) - 1;
+        self->timer--;
         break;
     case 2:
-        if (*(short *)((char *)s1 + 0x61C) < 0) {
-            s1->step = 0;
-            s1->stepArg = 0;
-            s1->phase = 3;
-            cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x84, a0, 0, 0, 0, 0);
+        if (self->timer < 0) {
+            self->base.step = 0;
+            self->base.stepArg = 0;
+            self->base.phase = 3;
+            /* cast: cOmBase starts with cObj's fields */
+            cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x84, (cObj *)self, 0, 0, 0, 0);
         }
-        *(short *)((char *)s1 + 0x61C) = *(unsigned short *)((char *)s1 + 0x61C) - 1;
+        self->timer--;
         break;
     case 3:
-        /* cast: the move record is at 0x630 */
-        if (cOmSub_move((cOmSub *)((char *)s1 + 0x630)) != 0)
+        if (cOmSub_move(&self->move) != 0)
             break;
-        *(unsigned char *)((char *)s1 + 0x60D) = 1;
-        s1->mode = 3;
-        *(unsigned char *)((char *)s1 + 0x60E) = 0;
-        s1->phase = 0;
-        s1->step = 0;
-        s1->stepArg = 0;
+        self->triggered = 1;
+        self->base.mode = 3;
+        self->moving = 0;
+        self->base.phase = 0;
+        self->base.step = 0;
+        self->base.stepArg = 0;
         break;
     }
 }

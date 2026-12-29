@@ -15,6 +15,7 @@
 
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMath.h"
 
 /* LANE X1 repair, wave 18.
  * CAUSE 1: the merged TU holds three fdlibm wrappers that each define
@@ -24,15 +25,6 @@
 /* ee-2.9-991111 matched TU. */
 
 extern float __ieee754_sqrtf(float);
-
-struct exc_sqrtf {
-	int type;
-	char *name;
-	double arg1;
-	double arg2;
-	double retval;
-	int err;
-};
 
 #define DOMAIN		1
 #define SING		2
@@ -54,14 +46,13 @@ struct exc_sqrtf {
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);	/* __errno */
 #define errno (*Obj0000_Get_D_003FA62C_3A4FB8())
 
-extern int matherr(void *e);	/* matherr */
 extern int isnanf(float);		/* isnanf  */
 
 __attribute__((section(".text.sqrtf")))
 float sqrtf(float x)			/* wrapper sqrtf */
 {
 	float z;
-	struct exc_sqrtf exc;
+	struct exception exc;
 	z = __ieee754_sqrtf(x);
 	if(_LIB_VERSION == _IEEE_ || isnanf(x)) return z;
 	if(x<(float)0.0) {

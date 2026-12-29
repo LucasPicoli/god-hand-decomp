@@ -1,12 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftim.h"
+#include "godhand/mwsfd.h"
 
 extern void sfmps_SetOption(void *a0);
 extern void sfmps_ProcPrep(void *a0);
-extern void func_00346968(void *a0, int *a1, int *a2);
-extern void mwPlyReleaseLp(void *a0);
-extern void SFPLY_MeasureFps(int *a0);
-extern int Obj34D8_SetGlobalEE0B8_IfField48(int *a0);
+extern void mwPlyReleaseLp(MwsfdHn *mw);
+extern void SFPLY_MeasureFps(SftimHn *hn);
+extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn);
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
 
@@ -14,15 +14,14 @@ extern int Obj34D8_SetGlobalEE0B8_IfField48(int *a0);
 
 
 __attribute__((section(".text.sfmps_ExecServerSub")))
-int sfmps_ExecServerSub(char *a0) {
+int sfmps_ExecServerSub(SftimHn *hn) {
     int r;
-    /* (SftimHn *): this function has the handle as a char * */
-    if (sfmps_GetTermDst((SftimHn *)a0) == 1)
+    if (sfmps_GetTermDst(hn) == 1)
         return 0;
-    sfmps_SetOption(a0);
-    r = sfmps_DecodeSomeUnit(a0);
-    if (*(int *)(a0 + 0x48) == 2)
-        sfmps_ProcPrep(a0);
+    sfmps_SetOption(hn);
+    r = sfmps_DecodeSomeUnit(hn);
+    if (hn->stat == 2)
+        sfmps_ProcPrep(hn);
     return r;
 }
 
@@ -30,15 +29,15 @@ int sfmps_ExecServerSub(char *a0) {
 
 
 __attribute__((section(".text.CheckReleasLpTiming")))
-void CheckReleasLpTiming(char *a0) {
-    int local0, local1;
-    func_00346968(a0, &local0, &local1);
-    if (local0 / local1 < *(int *)(a0 + 0x2FC) / 1000)
+void CheckReleasLpTiming(MwsfdHn *mw) {
+    int time, unit;
+    func_00346968(mw, &time, &unit);
+    if (time / unit < mw->lpTime / 1000)
         return;
-    if (*(int *)(a0 + 0x2E8) != 2)
+    if (mw->lpStat != 2)
         return;
-    mwPlyReleaseLp(a0);
-    *(int *)(a0 + 0x2E8) = 3;
+    mwPlyReleaseLp(mw);
+    mw->lpStat = 3;
 }
 
 /* MATCH via cygnus-2.96 +drop-freorder. */
@@ -49,14 +48,14 @@ void CheckReleasLpTiming(char *a0) {
 
 
 __attribute__((section(".text.sfply_ChkFin")))
-int sfply_ChkFin(int *a0)
+int sfply_ChkFin(SftimHn *hn)
 {
-    if (sfply_IsEtime(a0) != 0 ||
-        sfply_IsEtrg(a0) != 0 ||
-        sfply_IsStagnant(a0) != 0 ||
-        sfply_IsPlayTimeAutoStop(a0) != 0 ||
-        a0[0x18] != 0) {
-        return sfply_Fin(a0);
+    if (sfply_IsEtime(hn) != 0 ||
+        sfply_IsEtrg(hn) != 0 ||
+        sfply_IsStagnant(hn) != 0 ||
+        sfply_IsPlayTimeAutoStop(hn) != 0 ||
+        hn->stop != 0) {
+        return sfply_Fin(hn);
     }
     return 0;
 }
@@ -66,12 +65,12 @@ int sfply_ChkFin(int *a0)
 
 
 __attribute__((section(".text.sfply_Fin")))
-int sfply_Fin(int *a0)
+int sfply_Fin(SftimHn *hn)
 {
-    int v0 = sfply_TrStop(a0);
+    int v0 = sfply_TrStop(hn);
     if (v0 != 0) return v0;
-    a0[0x13] = 6;
-    SFPLY_MeasureFps(a0);
+    hn->phase = 6;
+    SFPLY_MeasureFps(hn);
     return 0;
 }
 
@@ -83,15 +82,15 @@ int sfply_Fin(int *a0)
 
 
 __attribute__((section(".text.SFD_Start")))
-int SFD_Start(int *a0)
+int SFD_Start(SftimHn *hn)
 {
     int r;
-    if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0)
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn) != 0)
         return SFLIB_SetErr(0, 0xFF000132);
-    if (GetArrayElemA0C_35A1C8(a0, 0x2F) == 1)
-        r = SFPL2_Standby(a0);
+    if (GetArrayElemA0C_35A1C8(hn, 0x2F) == 1)
+        r = SFPL2_Standby(hn);
     else
-        r = sfply_Start(a0);
-    a0[0x11] = 1;
+        r = sfply_Start(hn);
+    hn->dirty = 1;
     return r;
 }

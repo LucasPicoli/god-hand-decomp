@@ -31,11 +31,14 @@ typedef struct SndBank {
 
 /* One entry of a bank's extra block. */
 typedef struct SndSeBankEnt {
-    char unk00[0xB];
-    unsigned char unk0B;        /* 0x0B bits 2 and 3: 0 and 1 play in some output modes only (0x37C630) */
+    char unk00[0xA];
+    unsigned char trackNum;     /* 0x0A */
+    unsigned char unk0B;        /* 0x0B bits 2 and 3: 2 and 3 always give 0 from 0x37C630 */
     unsigned char steScale;     /* 0x0C scales steVol, 0..0x7F */
     unsigned char srdScale;     /* 0x0D scales srdVol, 0..0x7F */
-    char unk0E[0x20 - 0xE];
+    char unk0E[2];
+    unsigned char unk10;        /* 0x10 0 starts the sequence from 0 (0x3731C0) */
+    char unk11[15];             /* 0x11 */
 } SndSeBankEnt;
 typedef char SndSeBankEnt_size_check[sizeof(SndSeBankEnt) == 0x20 ? 1 : -1];
 

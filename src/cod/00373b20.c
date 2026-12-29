@@ -1,11 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sceMpeg.h"
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.func_00373B20")))
 int func_00373B20(void *o) {
-    int v = *(int*)((char*)o + 0x58);
-    int r = 1;
-    return r < v;
+    SndVoiceNode *n = o;
+    int one = 1; /* a local: retail loads it before count (0x373B20) */
+    return one < n->count;
 }
 
 __attribute__((section(".text.sceMpegGetPictureAbort")))

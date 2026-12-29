@@ -4,15 +4,6 @@
 
 extern float __ieee754_asinf(float);
 
-struct exception {
-	int type;
-	char *name;
-	double arg1;
-	double arg2;
-	double retval;
-	int err;
-};
-
 #define DOMAIN		1
 #define SING		2
 #define OVERFLOW	3
@@ -33,7 +24,6 @@ struct exception {
 extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);	/* __errno */
 #define errno (*Obj0000_Get_D_003FA62C_3A4FB8())
 
-extern int matherr(struct exception *);	/* matherr */
 extern int isnanf(float);		/* isnanf  */
 extern int finitef(float);		/* finitef */
 extern float func_003A19D8(float);		/* fabsf   */

@@ -1,19 +1,21 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/sndTiming.h"
+#include "godhand/SndSlot.h"
+#include "godhand/seqNode.h"
 
-extern unsigned char D_0076F050[];
-extern unsigned char D_00770850[];
-extern unsigned char D_0076CF20[];
+/* The cue functions here: a script command (slot->pc) starts or changes a cue of its slot. */
+void InitRandFields_3768B0(SndSlot *slot, SndCueSlot *cue);
+int BuildSlotEntry_376200(SndVoice *v);
 
 __attribute__((section(".text.GetSoundEntryStatus_375EF8")))
-int GetSoundEntryStatus_375EF8(void *a0) {
-    unsigned short *p;
+int GetSoundEntryStatus_375EF8(int id) {
+    SndSlot *slot;
     int r;
-    if (SndVoice_find(a0) != 0) return 1;
-    p = func_00376A90(a0);
-    if (!p) return 0;
+    if (SndVoice_find(id) != 0) return 1;
+    slot = func_00376A90(id);
+    if (!slot) return 0;
     r = 2;
-    if (*p & 0x100) r = 6;
+    if (slot->state & SND_SLOT_FADE) r = 6;
     return r;
 }
 
@@ -36,184 +38,182 @@ void ClearEventFlagsPending_375FA0(void) {
 
 __attribute__((section(".text.ClearPendingEntries_376008")))
 void ClearPendingEntries_376008(void) {
-    unsigned char *s0 = D_0076F050;
-    int s1 = 0x5F;
+    SndVoice *v = D_0076F050;
+    int i = SND_VOICE_NUM - 1;
     do {
-        if (*(unsigned short *)s0 != 0) {
-            if (*(unsigned char *)(s0 + 8) & 0x10) {
-                BuildSlotEntry_376200(s0);
+        if (v->active != 0) {
+            if (v->flags & SND_VOICE_FLAG_SKIP) {
+                BuildSlotEntry_376200(v);
             } else {
-                SndSlot_startFromDesc(s0);
+                SndSlot_startFromDesc(v);
             }
-            *(unsigned short *)s0 = 0;
+            v->active = 0;
         }
-        s0 += 0x40;
-    } while (--s1 >= 0);
+        v++;
+    } while (--i >= 0);
 }
 
 __attribute__((section(".text.BuildSlotEntry_376200")))
-int BuildSlotEntry_376200(void *a0) {
-    void *r;
-    r = func_00376A90(*(void **)((char *)a0 + 4));
-    if (r == 0) return -1;
-    if (*(short *)((char *)a0 + 0xA) == 0) {
-        SetSlotEntry_376260(r, a0);
+int BuildSlotEntry_376200(SndVoice *v) {
+    SndSlot *slot;
+    slot = func_00376A90(v->id);
+    if (slot == 0) return -1;
+    if (v->cmd == 0) {
+        SetSlotEntry_376260(slot, v);
     } else {
-        cmdParaChg(r, a0);
+        cmdParaChg(slot, v);
     }
     return 0;
 }
 
 __attribute__((section(".text.ClearInvalidEntry_376400")))
-void ClearInvalidEntry_376400(char *a0) {
-    if (func_0037D0A8(*(int*)(a0+4)) == 0) {
-        *(short*)(a0+0) = 0;
-        *(int*)(a0+4) = 0;
+void ClearInvalidEntry_376400(SndSlot *slot) {
+    if (func_0037D0A8(slot->id) == 0) {
+        slot->state = 0;
+        slot->id = 0;
     }
 }
 
 __attribute__((section(".text.BuildLinkedEntry_376510")))
-int BuildLinkedEntry_376510(char *a0, unsigned short *a1) {
-    unsigned short v1 = *a1;
-    if (v1 & 1) {
-        if ((v1 & 2) == 0) {
+int BuildLinkedEntry_376510(SndSlot *slot, SndCueSlot *cue) {
+    unsigned short flags = cue->flags;
+    if (flags & 1) {
+        if ((flags & SNDCUE_F_FIRED) == 0) {
             return 0;
         }
     }
-    *a1 = 1;
-    *(int*)((char*)a1 + 4) = SdeSndIdNew();
-    *(short*)((char*)a1 + 8) = *(unsigned short*)(a0 + 8);
-    *(short*)((char*)a1 + 0xA) = *(unsigned short*)(*(int*)(a0 + 0x30) + 6);
-    InitRandFields_3768B0((int)a0, a1);
+    cue->flags = 1;
+    cue->sndId = SdeSndIdNew();
+    cue->blkNo = slot->blkNo;
+    cue->reqNo = slot->pc->reqNo;
+    InitRandFields_3768B0(slot, cue);
     return 0;
 }
 
 __attribute__((section(".text.BuildMsgNode_376588")))
-int BuildMsgNode_376588(char *a0, char *a1) {
-    char *t1 = func_0037D170();
-    if (t1 == 0) {
+int BuildMsgNode_376588(SndSlot *slot, SndCueSlot *cue) {
+    SeqCmd *c = func_0037D170();
+    if (c == 0) {
         return 0;
     }
-    *(short*)(t1 + 0x0) = 1;
-    *(int*)(t1 + 0x4) = *(int*)(a1 + 4);
-    *(int*)(t1 + 0x8) = *(int*)(a0 + 4);
-    *(char*)(t1 + 0xC) = 0x10;
-    *(char*)(t1 + 0xD) = 4;
-    *(short*)(t1 + 0x10) = -1;
-    *(short*)(t1 + 0xE) = 0;
-    *(short*)(t1 + 0x12) = *(unsigned short*)(a0 + 2);
-    *(short*)(t1 + 0x14) = *(unsigned short*)(a1 + 2);
-    SdeSsqVexeComParaSet(a0, t1);
+    c->used = 1;
+    c->owner = cue->sndId;
+    c->slotId = slot->id;
+    c->flags = SEQCMD_F_STOP;
+    c->mask = 4;
+    c->arg = -1;
+    c->all = 0;
+    c->link = slot->workId;
+    c->trkId = cue->workId;
+    SdeSsqVexeComParaSet(slot, c);
     return 0;
 }
 
 __attribute__((section(".text.BuildHitMsgNode_376618")))
-int BuildHitMsgNode_376618(char *a0, char *a1) {
-    char *s0;
-    InitRandFields_3768B0(a0, a1);
-    s0 = func_0037D170();
-    if (s0 == 0) {
+int BuildHitMsgNode_376618(SndSlot *slot, SndCueSlot *cue) {
+    SeqCmd *c;
+    InitRandFields_3768B0(slot, cue);
+    c = func_0037D170();
+    if (c == 0) {
         return 0;
     }
-    *(short*)(s0 + 0x0) = 1;
-    *(int*)(s0 + 0x4) = *(int*)(a1 + 4);
-    *(int*)(s0 + 0x8) = *(int*)(a0 + 4);
-    *(char*)(s0 + 0xC) = 0x10;
-    *(char*)(s0 + 0xD) = 4;
-    *(short*)(s0 + 0xE) = 1;
-    *(short*)(s0 + 0x10) = 0;
-    *(short*)(s0 + 0x12) = *(unsigned short*)(a0 + 2);
-    *(short*)(s0 + 0x14) = *(unsigned short*)(a1 + 2);
-    SdeSsqVexeComParaSet(a0, s0);
-    *(short*)(s0 + 0x2A) = 0xD;
-    *(short*)(s0 + 0x30) = *(unsigned short*)(a1 + 0xC);
-    *(short*)(s0 + 0x32) = *(unsigned short*)(a1 + 0xC);
-    *(short*)(s0 + 0x34) = *(unsigned short*)(a1 + 0xE);
-    *(short*)(s0 + 0x3C) = *(unsigned short*)(a1 + 0x10);
+    c->used = 1;
+    c->owner = cue->sndId;
+    c->slotId = slot->id;
+    c->flags = SEQCMD_F_STOP;
+    c->mask = 4;
+    c->all = 1;
+    c->arg = 0;
+    c->link = slot->workId;
+    c->trkId = cue->workId;
+    SdeSsqVexeComParaSet(slot, c);
+    c->tbl.paraChg = 0xD;
+    c->tbl.steVol = cue->podVol;
+    c->tbl.srdVol = cue->podVol;
+    c->tbl.stePan = cue->podPan;
+    c->tbl.dopPch = cue->podPch;
     return 0;
 }
 
 __attribute__((section(".text.UpdatePendingFlags_376820")))
-void UpdatePendingFlags_376820(void *a0) {
-    char *s = (char *)a0;
-    if (*(unsigned short *)(s + 0x12) & 0x1) {
-        *(short *)(s + 0x24) = func_003780B0(*(short *)(s + 0x20), *(short *)(s + 0x18));
-        *(short *)(s + 0x26) = func_003780B0(*(short *)(s + 0x22), *(short *)(s + 0x18));
-        SdeSsqVregParaChange(a0, 1);
+void UpdatePendingFlags_376820(SndSlot *slot) {
+    if (slot->plChg & SNDSLOT_CHG_VOL) {
+        slot->plSteVol = func_003780B0(slot->steVol, slot->fade.cur);
+        slot->plSrdVol = func_003780B0(slot->srdVol, slot->fade.cur);
+        SdeSsqVregParaChange(slot, 1);
     }
-    if (*(unsigned short *)(s + 0x12) & 0x2) {
-        SdeSsqVregParaChange(a0, 2);
+    if (slot->plChg & SNDSLOT_CHG_PAN) {
+        SdeSsqVregParaChange(slot, 2);
     }
-    if (*(unsigned short *)(s + 0x12) & 0x4) {
-        SdeSsqVregParaChange(a0, 4);
+    if (slot->plChg & SNDSLOT_CHG_PCH) {
+        SdeSsqVregParaChange(slot, 4);
     }
-    *(short *)(s + 0x12) = 0;
+    slot->plChg = 0;
 }
 
 __attribute__((section(".text.InitRandFields_3768B0")))
-void InitRandFields_3768B0(void *a0, void *a1) {
-    char *s1 = (char *)a1;
-    char *c = *(char **)((char *)a0 + 0x30);
-    int s0;
-    *(short *)(s1 + 0xC) = *(unsigned short *)(c + 0x8);
-    *(short *)(s1 + 0xE) = *(unsigned short *)(c + 0xA);
-    *(short *)(s1 + 0x10) = *(unsigned short *)(c + 0xC);
-    s0 = *(short *)(c + 0xE);
-    if (s0 == 0) {
-        *(short *)(s1 + 0x12) = 0;
+void InitRandFields_3768B0(SndSlot *slot, SndCueSlot *cue) {
+    SndCueCmd *pc = slot->pc;
+    int max;
+    cue->podVol = pc->podVol;
+    cue->podPan = pc->podPan;
+    cue->podPch = pc->podPch;
+    max = pc->delayMax;
+    if (max == 0) {
+        cue->delay = 0;
         return;
     }
     {
         short result;
-        if (s0 < 0x11) {
-            result = (short)(SdeRndGet() % (s0 + 1));
+        if (max < 0x11) {
+            result = (short)(SdeRndGet() % (max + 1));
         } else {
             unsigned int x = (unsigned int)SdeRndGet();
-            int q = s0 / 16;
+            int q = max / 16;
             result = (short)((int)(x % 0x11u) * q);
         }
-        *(short *)(s1 + 0x12) = result;
+        cue->delay = result;
     }
 }
 
 __attribute__((section(".text.FindSlotEntry_376A10")))
-void *FindSlotEntry_376A10(void *a0) {
-    char *a1 = (char *)a0;
-    char *s0 = (char *)D_00770850 + (int)(*(signed char *)(a1 + 0x9)) * 0xE0;
-    if (*(unsigned short *)s0 == 0) {
-        return s0;
+SndSlot *FindSlotEntry_376A10(SndSsqParam *row) {
+    SndSlot *slot = &D_00770850[row->slotNo];
+    if (slot->state == 0) {
+        return slot;
     }
     {
-        int av = *(signed char *)(a1 + 0x8);
-        int bv = *(signed char *)(s0 + 0x10);
-        if (av < bv) {
-            return (void *)0;
+        int prio = row->prioNo;
+        int cur = slot->prioNo;
+        if (prio < cur) {
+            return 0;
         }
-        if (av == bv) {
-            if ((*(unsigned short *)(a1 + 0xE) & 0x20) == 0) {
-                return (void *)0;
+        if (prio == cur) {
+            if ((row->flags & SNDSE_FLAG_TAKE_SAME) == 0) {
+                return 0;
             }
         }
-        ClearSlotRefs_376AE0(s0, -1);
-        return s0;
+        ClearSlotRefs_376AE0(slot, -1);
+        return slot;
     }
 }
 
 __attribute__((section(".text.ClearSlotRefs_376AE0")))
-void ClearSlotRefs_376AE0(void *a0, int a1) {
-    int s2 = (int)(short)a1;
-    char *s = (char *)D_0076CF20;
-    char *end = (char *)D_0076CF20 + 0xF00;
+void ClearSlotRefs_376AE0(SndSlot *slot, int arg) {
+    short a = arg;
+    SeqNode *n = D_0076CF20;
+    SeqNode *end = D_0076CF20 + 48;
     do {
-        if (*(unsigned short *)s != 0) {
-            if (*(unsigned char *)(s + 0x5) & 0x4) {
-                if (*(int *)(s + 0x14) == *(int *)((char *)a0 + 0x4)) {
-                    func_0037D8B8(s, s2);
+        if (n->flags != 0) {
+            if (n->kind & 0x4) {
+                if (n->slotId == slot->id) {
+                    func_0037D8B8(n, a);
                 }
             }
         }
-        s += 0x50;
-    } while ((int)s < (int)end);
-    *(short *)a0 = 0;
-    *(int *)((char *)a0 + 0x4) = 0;
+        n++;
+        /* (int): a signed address compare, as retail makes */
+    } while ((int)n < (int)end);
+    slot->state = 0;
+    slot->id = 0;
 }

@@ -2,15 +2,15 @@
 #include "godhand/globals.h"
 #include "godhand/mwsfd.h"
 
-extern void *mwsfcre_OrgMalloc(MwsfdHn *hn, int size);
+extern void *mwsfcre_OrgMalloc(MwsfdHn *hn, unsigned int size);
 extern void *mwsfcre_UsrMalloc(int size);
 extern int mwsfcre_IncMallocCnt(void *a0);
 
 __attribute__((section(".text.func_00344568")))
 void *func_00344568(MwsfdHn *hn, int size)
 {
-    /* a pointer: reading hn->pool directly comes out 2 instructions short */
-    int *pool = &hn->pool;
+    /* a pointer: reading hn->pool.on directly comes out 2 instructions short */
+    MwsfdPool *pool = &hn->pool;
     void *p;
 
     if (hn->nbuf >= MWSFD_BUF_NUM) {
@@ -19,7 +19,7 @@ void *func_00344568(MwsfdHn *hn, int size)
     }
     if (size < 0)
         return 0;
-    if (*pool != 0)
+    if (pool->on != 0)
         p = mwsfcre_OrgMalloc(hn, size);
     else
         p = mwsfcre_UsrMalloc(size);

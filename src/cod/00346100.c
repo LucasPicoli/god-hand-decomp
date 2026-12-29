@@ -7,12 +7,13 @@
  * compile_units[].extern_double and scripts/ee-cc-wrap.py
  * _externalize_fp_literals.
  */
+#include "godhand/mwsfd.h"
 
 extern int MWSFD_SetFlowLimit(void *a0, int a1, int a2);
 
 __attribute__((section(".text.MWSFPLY_SetFlowLimit")))
-int MWSFPLY_SetFlowLimit(char *a0)
+int MWSFPLY_SetFlowLimit(MwsfdHn *mw)
 {
-    int s1 = *(int *)(a0 + 0x1C8);
-    return MWSFD_SetFlowLimit(a0, (int)((double)s1 * 0.8), s1);
+    int s1 = mw->stmBufSize;
+    return MWSFD_SetFlowLimit(mw, (int)((double)s1 * 0.8), s1);
 }

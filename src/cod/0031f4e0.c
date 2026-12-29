@@ -5,6 +5,7 @@
 #include "godhand/adxbObj.h"
 #include "godhand/adxsjd.h"
 #include "godhand/criFs.h"
+#include "godhand/mwsfd.h"
 
 extern void func_00324C50(void);
 extern void func_0032AF88(void);
@@ -17,8 +18,8 @@ extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
-extern void ADXT_Stop(int a);
-extern void viBufStopDMA(int a);
+extern void ADXT_Stop(void *adxt);
+extern int viBufStopDMA(ViBuf *b);
 extern void (*D_003D1418)(void);
 extern void (*D_003D141C)(void);
 extern void (*D_003D1424)(void);
@@ -27,7 +28,7 @@ extern int D_003EE078;
 extern int D_003EE07C;
 extern int D_003EE080;
 extern int D_003EE084;
-extern int GuardedCall_00329FD0_329F98(int a);
+extern int GuardedCall_00329FD0_329F98(void *adxt);
 extern void SFBUF_RingGetRead(int a, int b, int *p);
 extern void (*D_003F2000)(void);
 extern void (*D_003F2008)(void);
@@ -140,20 +141,20 @@ int MWSFLSC_IsFsStatErr(void) {
 }
 
 __attribute__((section(".text.SFADXT_Stop")))
-int SFADXT_Stop(char *a0) {
-    ADXT_Stop(**(int **)(a0 + 0x2004));
+int SFADXT_Stop(SftimHn *hn) {
+    ADXT_Stop(hn->aud.adxt->adxt);
     return 0;
 }
 
 __attribute__((section(".text.func_00356790")))
-int func_00356790(int a0, int a1, char *a2) {
-    viBufStopDMA(*(int *)(a2 + 0x1FC0) + 0x1198);
+int func_00356790(int a0, int a1, SftimHn *hn) {
+    viBufStopDMA(&hn->mpv.work->vid.vi);
     return 1;
 }
 
 __attribute__((section(".text.func_003567B8")))
-int func_003567B8(int a0, int a1, char *a2) {
-    viBufRestartDMA((int *)(*(int *)(a2 + 0x1FC0) + 0x1198));
+int func_003567B8(int a0, int a1, SftimHn *hn) {
+    viBufRestartDMA(&hn->mpv.work->vid.vi);
     return 1;
 }
 
@@ -204,9 +205,9 @@ void MWSFD_SetProhibitServer(int a0) {
 }
 
 __attribute__((section(".text.sfadxt_IsPrepEnd")))
-int sfadxt_IsPrepEnd(char *a0) {
-    int *p = *(int **)(a0 + 0x2004);
-    return GuardedCall_00329FD0_329F98(*p) == 3;
+int sfadxt_IsPrepEnd(SftimHn *hn) {
+    SfdAdxt *ax = hn->aud.adxt;
+    return GuardedCall_00329FD0_329F98(ax->adxt) == 3;
 }
 
 __attribute__((section(".text.SFBUF_RingGetDataSiz")))

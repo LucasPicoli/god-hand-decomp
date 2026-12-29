@@ -56,7 +56,7 @@ cGameObj *func_0012B328(cGameObj *self)
             continue;
         if ((cGameObj_idInRange(obj, CARRY_ID_FIRST, CARRY_ID_END) & 0xFF) == 0)
             continue;
-        if (!cOmBase_canCarry(obj))
+        if (!cOmBase_canCarry((cOmBase *)obj)) /* cast: ids CARRY_ID_* are map objects */
             continue;
         if (self->mode != 0)
             continue;

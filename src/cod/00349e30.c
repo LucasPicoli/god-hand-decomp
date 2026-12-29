@@ -4,11 +4,11 @@
 #include "godhand/CriServer.h"
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/mwsfd.h"
 
 extern void sfadxt_ExecServerSub(void);
 extern void sfbuf_InitSjUuid(void);
 extern void sfmps_ExecServerSub(void);
-extern void SFLIB_SetErr(void);
 extern void MPS_Destroy(void);
 extern void sfmpv_ExecServerSub(void);
 extern void MPV_Destroy(void);
@@ -24,8 +24,7 @@ extern int func_0036CD18(int);
 extern void sfxalp_InitLibWork(void);
 extern int func_0034C2D0(void *a0, int a1, void *a2, int a3);
 extern void func_0036CD48(void *a0);
-extern void SFD_SetOutVol(int a0, int a1);
-extern void func_0033F130(void *a0);
+extern void SFD_SetOutVol(SftimHn *hn, int a1);
 
 __attribute__((section(".text.func_00349E30")))
 void func_00349E30(void) { sfadxt_ExecServerSub(); }
@@ -37,7 +36,7 @@ __attribute__((section(".text.func_0034E1D8")))
 void func_0034E1D8(void) { sfmps_ExecServerSub(); }
 
 __attribute__((section(".text.func_0034FE78")))
-void func_0034FE78(void) { SFLIB_SetErr(); }
+int func_0034FE78(SftimHn *hn, int code) { return SFLIB_SetErr(hn, code); }
 
 __attribute__((section(".text.Tramp_MPS_Destroy_34FEE0")))
 void Tramp_MPS_Destroy_34FEE0(void) { MPS_Destroy(); }
@@ -92,10 +91,10 @@ __attribute__((section(".text.func_003B9DC8")))
 void func_003B9DC8(void) { Forward33B5C8_33B670(); }
 
 __attribute__((section(".text.sfadxt_GetTermSrc")))
-int sfadxt_GetTermSrc(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x200C)); }
+int sfadxt_GetTermSrc(SftimHn *hn) { return SFBUF_GetTermFlg(hn, hn->aud.ch); }
 
 __attribute__((section(".text.sfadxt_GetTermDst")))
-int sfadxt_GetTermDst(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x2010)); }
+int sfadxt_GetTermDst(SftimHn *hn) { return SFBUF_GetTermFlg(hn, hn->aud.out); }
 
 __attribute__((section(".text.func_0034C2A0")))
 int func_0034C2A0(struct SftimHn *hn, int ch, SfdRbSpan *span)
@@ -114,10 +113,10 @@ __attribute__((section(".text.SFBUF_RingAddRead")))
 void SFBUF_RingAddRead(struct SftimHn *hn, int ch, int len) { sfbuf_RingAddSub(hn, ch, len, 1); }
 
 __attribute__((section(".text.sfmpv_GetTermDst")))
-int sfmpv_GetTermDst(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x1FCC)); }
+int sfmpv_GetTermDst(SftimHn *hn) { return SFBUF_GetTermFlg(hn, hn->mpv.out); }
 
 __attribute__((section(".text.sfmpv_GetTermSrc")))
-int sfmpv_GetTermSrc(int *a0) { return SFBUF_GetTermFlg(a0, *(int *)((char *)a0 + 0x1FC8)); }
+int sfmpv_GetTermSrc(SftimHn *hn) { return SFBUF_GetTermFlg(hn, hn->mpv.ch); }
 
 __attribute__((section(".text.func_00357490")))
 int func_00357490(int a0) { return SFTRN_CallTrSetup(a0, 2); }
@@ -129,7 +128,7 @@ __attribute__((section(".text.func_0036C688")))
 void func_0036C688(char *a0) { func_0036CD48(*(void **)(a0 + 0x3B4)); }
 
 __attribute__((section(".text.func_0036CA38")))
-void func_0036CA38(int *a0, int a1) { SFD_SetOutVol(*(int *)((char *)a0 + 0x3C), a1); }
+void func_0036CA38(MwsfdHn *mw, int vol) { SFD_SetOutVol(mw->sfd, vol); }
 
 __attribute__((section(".text.func_003B9D48")))
 void func_003B9D48(void *a0, void *a1) { func_0033F130(a1); }

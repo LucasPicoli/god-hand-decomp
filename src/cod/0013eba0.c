@@ -1,11 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/bitWord.h"
+#include "godhand/cCockLastBossBar.h"
+#include "godhand/cGameObj.h"
+#include "godhand/gameWork.h"
+#include "godhand/cIDBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cOmBase.h"
 
-extern void cIDBase_trans(void *p);
-extern char D_00747A24[];
 extern void KillEffect(void *p, int a, int b);
 extern void espSys_effDataRelease(void *a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
@@ -13,33 +16,28 @@ extern char D_0042AA98[];
 extern char D_007419A0[];
 extern int cSnd_GetBgmData(int a0, int a1);
 extern int cSaveLoad_openLoad(void *p);
-extern char D_00747A2C[];
 extern char D_00747A88[];
 extern char D_003C2648[];
 extern int GuardedCall_00329FD0_329F98(void *h);
 extern void func_00381D60(void *a, void *b, void *c);
 
+/* Draw the last boss's bar when it has its data and a boss with hp left, is ready, no game flag
+ * stops the displays and the save state's bit 0 is clear. */
 __attribute__((section(".text.func_0013EBA0")))
-void func_0013EBA0(char *p)
+void func_0013EBA0(cCockLastBossBar *self)
 {
-    char *w;
-    char *g;
-    unsigned long fl;
-    unsigned long bit;
+    cGameObj *boss;
 
-    if (*(int *)(p + 0x94) == 0) return;
-    w = *(char **)(p + 0x9C);
-    if (w == 0) return;
-    fl = *(int *)D_00747A24;
-    bit = (fl >> 3) & 1;
-    if (bit) return;
-    g = D_00747A24;
-    if (*(int *)(g + 0x8) < 0) return;
-    if (*(short *)(w + 0x548) == 0) return;
-    if ((*(int *)(p + 0xA0) & 0x20000000) == 0) return;
+    if (self->data == 0) return;
+    boss = self->unk9C;
+    if (boss == 0) return;
+    if (TestBitOf(GAMEWORK_AT(flags), GAMEWORK_HIDE_UI_BIT)) return;
+    if (GAMEWORK_AT(unk58C) & GAMEWORK_58C_BIT31) return;
+    if (boss->hpMax == 0) return;
+    if ((self->unkA0 & COCKLASTBOSSBAR_F_READY) == 0) return;
     if (cCoreSave_getStateBit0(&D_00569B70) != 0) return;
-    if ((*(int *)(g + 0x60) & 0x80000) != 0) return;
-    cIDBase_trans(p);
+    if (GAMEWORK_AT(flags5E4) & 0x80000) return;
+    cIDBase_trans(&self->base);
 }
 
 typedef void (*Fn)(void *, int);
@@ -121,14 +119,14 @@ int cSnd_BgmNodeSet(cSndBgmNode *node, int bank, int reqNo, int state, unsigned 
 __attribute__((section(".text.func_00160F38")))
 int func_00160F38(char *p)
 {
-    char *g;
+    GameSys *g;
     unsigned long fx;
     unsigned long bit;
     int st;
 
-    g = D_00747A2C;
-    if ((*(int *)(g + 0x8) & 0x800) != 0) return 1;
-    fx = *(int *)(g + 0xC);
+    g = &D_00747A2C;
+    if ((g->flags & 0x800) != 0) return 1;
+    fx = g->flags598;
     if ((long)fx < 0) return 1;
     bit = (fx >> 6) & 1;
     if (bit) return 1;
@@ -143,7 +141,7 @@ zero:
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;
 clr:
-    *(int *)D_00747A24 = *(int *)D_00747A24 & -3;
+    D_00747A24 &= ~2;
     *(short *)(p + 0x52) = 0;
     return 1;
 }

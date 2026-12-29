@@ -29,7 +29,11 @@ typedef struct SndCueCmd {
     int wait;                   /* 0x00 updates to wait before the command runs */
     unsigned char kind;         /* 0x04 cue slot the command acts on */
     unsigned char sub;          /* 0x05 handler index */
-    char unk06[0x0A];
+    short reqNo;                /* 0x06 row of the bank's sound table */
+    short podVol;               /* 0x08 to 0x0C: the cue's fields of the same names (0x3768D0) */
+    short podPan;               /* 0x0A */
+    short podPch;               /* 0x0C */
+    short delayMax;             /* 0x0E the cue's delay is random, 0 to this */
 } SndCueCmd;                    /* 0x10 */
 
 typedef char SndCueSlot_chk_size[sizeof(SndCueSlot) == 0x14 ? 1 : -1];

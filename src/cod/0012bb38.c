@@ -190,33 +190,33 @@ done:
 __attribute__((section(".text.Mtx_checkLineDistance")))
 int Mtx_checkLineDistance(void *mtx, float k, float h, cVec *pt)
 {
-    char buf[0x40] __attribute__((aligned(16)));
+    cVec buf[4];
     float *v;
     float *d;
 
     VU0_SQC2_VF0(buf, 0x0);
-    v = (float *)(buf + 0x10);
-    *(int *)(buf + 0x10) = 0;
-    *(float *)(buf + 0x14) = h;
-    *(int *)(buf + 0x18) = 0;
+    v = &buf[1].x;
+    buf[1].x = 0.0f;
+    buf[1].y = h;
+    buf[1].z = 0.0f;
     v[3] = 1.0f;
     ForwardVec3At30_147C60(buf, mtx);
-    d = (float *)(buf + 0x30);
+    d = &buf[3].x;
     VU0_LQC2(4, v, 0x0);
     VU0_SQC2(4, buf, 0x30);
     sceVu0ApplyMatrix(d, mtx, d);
     VU0_LQC2(4, d, 0x0);
     VU0_SQC2(4, buf, 0x20);
     {
-        float x = *(float *)(buf + 0x20);
-        float y = *(float *)(buf + 0x24);
-        float z = *(float *)(buf + 0x28);
+        float x = buf[2].x;
+        float y = buf[2].y;
+        float z = buf[2].z;
 
-        *(float *)(buf + 0x10) = x;
-        *(float *)(buf + 0x14) = y;
-        *(float *)(buf + 0x18) = z;
+        buf[1].x = x;
+        buf[1].y = y;
+        buf[1].z = z;
     }
-    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, buf, (cVec *)v, 0) <= k;
 }
 
 /* Drop a probe line from half a unit above the point to 20 units below it; if it hits ground, return the hit height, else the point's own height. */

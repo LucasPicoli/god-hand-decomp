@@ -223,7 +223,7 @@ void func_001EBE00(DogRace *self, unsigned short idx, int flag);
 /* With flag set, set bits idx+1 and idx+6 of word 0x54; otherwise, when both of entry idx's
  * objects in the table at 0x1C4 exist, clear their word 0x104, recalculate their parts and clear
  * the two bits (idx below 5). */
-void func_001EBF50(char *p, unsigned short idx, void *flag);
+void func_001EBF50(DogRace *self, unsigned short idx, int flag);
 
 /* Copy the x, y and z of dog's object into pos, or the origin's when the dog has no
  * object. func_001EC388 inlines the same copy (0x1EC428-0x1EC480). */

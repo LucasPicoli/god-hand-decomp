@@ -75,7 +75,7 @@ void *ColiseumBattle__ctor(ColiseumBattle *self) {
 
     func_003A52F0(self, 0, 0x54);
     self->flags = 0;
-    func_001F2708(self->ui);
+    func_001F2708((IdUi *)self->ui); /* cast: ui is kept as bytes */
     self->deadMask = 0;
     p = self->vec[0];
     for (i = 8; i != -1; i--) {

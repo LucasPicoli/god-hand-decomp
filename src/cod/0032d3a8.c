@@ -5,7 +5,6 @@
 #include "godhand/sfpts.h"
 #include "godhand/newlibString.h"
 
-extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0, int a1);
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
 extern void sftim_GetVtimeTmr(void *, void *, int *, int *);
@@ -25,13 +24,14 @@ extern void mpslib_InitPack(void *a);
 extern void mpslib_InitSys(void *a);
 extern void mpslib_InitPket(void *a);
 extern void MPSDEC_DecHdMpeg1(void);
-extern void SFBUF_RingGetSj(char *a0, int a1, int *a2);
-extern void SFBUF_GetFlowCnt(int a0, int *a1, int *a2);
-extern long long SFBUF_UpdateFlowCnt(long long a0, int a1);
+extern void SFBUF_GetFlowCnt(SjObj *sj, int *a1, int *a2);
+extern void SFBUF_RingGetSj(SftimHn *hn, int ch, SjObj **sj);
+extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn, int vol);
+extern void sfadxt_GetFreeChunk(SjObj *sj, int size, SjChunk *ck);
+extern void sfadxt_PutDataChunk(SjObj *sj, int n, SjChunk *ck);
+extern void MEM_Copy(void *dst, void *src, int n);
+extern long SFBUF_UpdateFlowCnt(long total, int cnt);
 extern void MPS_GetSysHd(char *a0, char *a1, int a2);
-extern void sfadxt_GetFreeChunk(void *a0, int a1, int *out);
-extern void MEM_Copy(int a0, int a1, int a2);
-extern void sfadxt_PutDataChunk(void *a0, int a1, int *out);
 
 __attribute__((section(".text.aixp_start_track")))
 void aixp_start_track(AixpHn *hn) {
@@ -43,23 +43,18 @@ void aixp_start_track(AixpHn *hn) {
 }
 
 __attribute__((section(".text.SFD_SetOutVol")))
-void SFD_SetOutVol(int a0, int a1) {
-    int s0, s1;
-    int v0, v1;
-    s0 = a0;
-    v0 = Obj34D8_SetGlobalEE0B8_IfField48(a0, a1);
-    s1 = a1;
-    if (v0) {
+void SFD_SetOutVol(SftimHn *hn, int vol) {
+    void (*setVol)(SftimHn *hn, int vol);
+
+    if (Obj34D8_SetGlobalEE0B8_IfField48(hn, vol)) {
         SFLIB_SetErr(0, 0xFF0001A3);
         return;
     }
-    v0 = GetArrayElemA0C_35A1C8((void *)s0, 6); /* cast: this function has the handle as an int */
-    if (!v0) {
+    if (!GetArrayElemA0C_35A1C8(hn, 6)) {
         return;
     }
-    v0 = *(int *)(s0 + 0x2114);
-    v1 = *(int *)(v0 + 0xC);
-    ((void (*)(int, int))v1)(s0, s1);
+    setVol = hn->cb->fn0C;
+    setVol(hn, vol);
 }
 
 __attribute__((section(".text.sfpts_SetupPtsQue")))
@@ -116,29 +111,12 @@ int AIXP_Create(int a0, int a1, int a2, int a3) {
 }
 
 __attribute__((section(".text.sfply_EnoughAiData")))
-int sfply_EnoughAiData(int a0) {
-    int *s0;
-    int t;
-    int v0;
-    int v1;
-    int a1;
-    int *obj;
-    int *vt;
+int sfply_EnoughAiData(SftimHn *hn) {
+    SfdBufCh *buf = &hn->track[hn->aud.ch].buf;
+    SjObj *sj = buf->sup.sj;
+    int n = sj->vt->getNumData(sj, 1);
 
-    s0 = (int*)a0;
-    t = *(int*)((char*)s0 + 0x200C);
-    v0 = t << 3;
-    v0 -= t;
-    v0 <<= 2;
-    v0 += t;
-    v0 <<= 2;
-    s0 = (int*)((char*)s0 + v0 + 0x1320);
-    obj = *(int**)((char*)s0 + 4);
-    vt = *(int**)obj;
-    v0 = ((int(*)(int*, int))vt[9])(obj, 1);
-    a1 = *(int*)((char*)s0 + 0xC);
-    v1 = (a1 * 4 + a1) * 16 / 100;
-    if (v0 < v1) {
+    if (n < buf->sup.size * 5 * 16 / 100) {
         return 0;
     }
     return 1;
@@ -169,20 +147,19 @@ int sftim_IsAudioStagnant(void *a0) {
 }
 
 __attribute__((section(".text.sfmpv_CheckViBufSiz")))
-int sfmpv_CheckViBufSiz(void *a0) {
-    SftimHn *s0 = a0;
-    int s2;
-    int s1;
-    int v0;
-    int v1;
+int sfmpv_CheckViBufSiz(SftimHn *hn) {
+    int ch;
+    int size;
+    int used;
+    int need;
 
-    s2 = s0->mpv.ch;
-    s1 = SFBUF_GetRingBufSiz(s0, s2);
-    v0 = SFBUF_RingGetDataSiz(s0, s2);
-    v1 = *(int *)((char *)s0 + 0x28);
-    s1 -= v0;
-    if (s1 < v1) {
-        return SFLIB_SetErr(s0, 0xFF000F1C);
+    ch = hn->mpv.ch;
+    size = SFBUF_GetRingBufSiz(hn, ch);
+    used = SFBUF_RingGetDataSiz(hn, ch);
+    need = hn->prm.f28;
+    size -= used;
+    if (size < need) {
+        return SFLIB_SetErr(hn, 0xFF000F1C);
     }
     return 0;
 }
@@ -340,28 +317,26 @@ void *mpslib_InitHn(void *a0) {
 }
 
 __attribute__((section(".text.sfadxt_UpdateFlowCnt")))
-void sfadxt_UpdateFlowCnt(char *a0) {
-    int local;
-    int buf1;
-    int buf2;
-    int *base;
-    int s1;
+void sfadxt_UpdateFlowCnt(SftimHn *hn) {
+    SjObj *sj;
+    int cntA;
+    int cntB;
+    SfdAdxtStg *aud = &hn->aud;
+    SfdAdxt *ax = aud->adxt;
 
-    base = (int *)((int)a0 + 0x1FFC);
-    s1 = base[2];
-    SFBUF_RingGetSj(a0, base[4], &local);
+    SFBUF_RingGetSj(hn, aud->ch, &sj);
 
-    if (!local) return;
+    if (!sj) return;
 
-    SFBUF_GetFlowCnt(local, &buf1, &buf2);
+    SFBUF_GetFlowCnt(sj, &cntA, &cntB);
 
-    *(long long *)((char *)a0 + 0x9B8) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x9B8), buf1);
-    *(long long *)((char *)a0 + 0x9C0) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x9C0), buf2);
+    hn->f9B8 = SFBUF_UpdateFlowCnt(hn->f9B8, cntA);
+    hn->f9C0 = SFBUF_UpdateFlowCnt(hn->f9C0, cntB);
 
-    SFBUF_GetFlowCnt(*(int *)((int)s1 + 4), &buf1, &buf2);
+    SFBUF_GetFlowCnt(ax->sj, &cntA, &cntB);
 
-    *(long long *)((char *)a0 + 0x9D0) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x9D0), buf1);
-    *(long long *)((char *)a0 + 0x9D8) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x9D8), buf2);
+    hn->f9D0 = SFBUF_UpdateFlowCnt(hn->f9D0, cntA);
+    hn->f9D8 = SFBUF_UpdateFlowCnt(hn->f9D8, cntB);
 }
 
 __attribute__((section(".text.MPS_DecHd")))
@@ -378,48 +353,48 @@ void MPS_DecHd(int *a0, int a1, int *a2, int *a3, int *a4) {
 }
 
 __attribute__((section(".text.sfmps_GetStmNum")))
-void sfmps_GetStmNum(char *a0, int *out0, int *out4)
+void sfmps_GetStmNum(SftimHn *hn, int *out0, int *out4)
 {
     int lbuf[8];
-    int *s3;
-    char *s4;
-    int s0;
+    SfdSjTbl *mps;
+    void *h;
+    int i;
     int s1;
     int s2;
 
-    s0 = 0;
+    i = 0;
     s1 = 0;
     s2 = 0;
-    s3 = *(int **)((char *)a0 + 0x1F7C);
-    s4 = (char *)s3[0];
+    mps = hn->ch.sjTbl;
+    h = mps->mps;
     do {
-        MPS_GetSysHd(s4, (char *)lbuf, s0);
-        s0++;
+        MPS_GetSysHd(h, (char *)lbuf, i);
+        i++;
         if (lbuf[2] >= s1) s1 = lbuf[2];
         if (lbuf[3] >= s2) s2 = lbuf[3];
-    } while (s0 < 3);
-    s3[1] = s2;
-    s3[2] = s1;
+    } while (i < 3);
+    mps->f04 = s2;
+    mps->f08 = s1;
     *out0 = s1;
-    *out4 = s3[1];
+    *out4 = mps->f04;
 }
 
 __attribute__((section(".text.sfadxt_CopyData")))
-void sfadxt_CopyData(void *a0, int a1, int a2, int *a3)
+void sfadxt_CopyData(SftimHn *hn, char *data, int len, int *done)
 {
-    int local[2];
-    int *s1;
-    int s3;
-    int s0;
+    SjChunk ck;
+    SfdAdxt *ax;
+    SjObj *sj;
+    int n;
 
-    s1 = *(int **)((char *)a0 + 0x2004);
-    s3 = *(int *)((char *)s1 + 4);
-    sfadxt_GetFreeChunk((void *)s3, *(int *)((char *)s1 + 8), local);
-    s0 = local[1];
-    if (a2 < s0) s0 = a2;
-    if (0x19000 < s0) s0 = 0x19000;
-    MEM_Copy(local[0], a1, s0);
-    sfadxt_PutDataChunk((void *)s3, s0, local);
-    *(int *)((char *)s1 + 0x48) += s0;
-    *a3 = s0;
+    ax = hn->aud.adxt;
+    sj = ax->sj;
+    sfadxt_GetFreeChunk(sj, ax->para.f00, &ck);
+    n = ck.len;
+    if (len < n) n = len;
+    if (0x19000 < n) n = 0x19000;
+    MEM_Copy(ck.data, data, n);
+    sfadxt_PutDataChunk(sj, n, &ck);
+    ax->f48 += n;
+    *done = n;
 }

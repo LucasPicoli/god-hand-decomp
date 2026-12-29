@@ -3,13 +3,10 @@
 #include "godhand/DogRace.h"
 #include "godhand/cModelFn.h"
 
+/* Turn the scroll pair idx to a quarter turn each way, or with flag only set its two bits. */
 __attribute__((section(".text.func_001EBE00")))
 void func_001EBE00(DogRace *self, unsigned short idx, int flag) {
     int b1, b2, e;
-    char *tbl;
-    void **q;
-    void **q2;
-    void *m;
 
     if ((unsigned int)idx < 5) {
         e = idx * 2 + 1;
@@ -18,21 +15,13 @@ void func_001EBE00(DogRace *self, unsigned short idx, int flag) {
         if (flag != 0) {
             ClrBit(&self->unk54, b1);
             SetBit(&self->unk54, b2);
-        } else {
-            tbl = (char *)self->scroll; /* the table is stepped in bytes */
-            q = (void **)(tbl + idx * 8);
-            m = *q;
-            if (m != 0) {
-                q2 = (void **)(tbl + e * 4);
-                if (*q2 != 0) {
-                    *(float *)((char *)m + 0x104) = 1.5707964f;
-                    *(float *)((char *)*q2 + 0x104) = -1.5707964f;
-                    cModel_calcParts(*q);
-                    cModel_calcParts(*q2);
-                    SetBit(&self->unk54, b1);
-                    ClrBit(&self->unk54, b2);
-                }
-            }
+        } else if (self->scroll[idx * 2] != 0 && self->scroll[e] != 0) {
+            self->scroll[idx * 2]->rot.y = 1.5707964f;
+            self->scroll[e]->rot.y = -1.5707964f;
+            cModel_calcParts(self->scroll[idx * 2]);
+            cModel_calcParts(self->scroll[e]);
+            SetBit(&self->unk54, b1);
+            ClrBit(&self->unk54, b2);
         }
     }
 }

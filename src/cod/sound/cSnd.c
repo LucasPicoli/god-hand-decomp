@@ -3,7 +3,6 @@
 #include "godhand/cBgmData.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
-#define CSND_HIT(s) (*(cBgmHit **)((char *)(s) + 0x24))
 
 /* Plays a sound-effect slot on a free voice, at pos or, when pos is 0, at the origin. */
 __attribute__((section(".text.cSnd_SeCall")))
@@ -310,17 +309,17 @@ void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id)
     cBgmHitEnt *ent;
     unsigned int i;
 
-    if (CSND_HIT(self) == 0)
+    if (self->hit == 0)
         return;
     /* cast: the table starts with its tag, unk00 */
-    if (func_003A5678((const char *)CSND_HIT(self), D_0044D100) != 0)
+    if (func_003A5678((const char *)self->hit, D_0044D100) != 0)
         return;
-    if (CSND_HIT(self)->version != 1.3f)
+    if (self->hit->version != 1.3f)
         return;
-    if (CSND_HIT(self)->entNum == 0)
+    if (self->hit->entNum == 0)
         return;
-    ent = CSND_HIT(self)->ent;
-    for (i = 0; i < CSND_HIT(self)->entNum; i++) {
+    ent = self->hit->ent;
+    for (i = 0; i < self->hit->entNum; i++) {
         if (ent->id == id) {
             if (on == 1)
                 ent->flags |= 1;

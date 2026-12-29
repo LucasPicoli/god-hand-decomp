@@ -72,6 +72,6 @@ extern char D_0044E4E0[];
 extern char D_0044E518[];
 
 /* Create and set up the motion node's model; 0 on failure (002e63c0.c). */
-int func_002E63C0(char *self);
+int func_002E63C0(cObjGround *self);
 
 #endif /* GODHAND_COBJGROUND_H */

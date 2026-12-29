@@ -1,16 +1,17 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
+#include "godhand/newlibMath.h"
 
 extern void _sceFsSemInit(void);
 extern int WaitSema(int sema);
 
 __attribute__((section(".text.matherr")))
-int matherr(void *a0) {
-    long long p;
-    p = *(long long *)((char *)a0 + 0x8);
-    dpcmp(p, p);
-    return 0;
+int matherr(struct exception *x) {
+    int n = 0;
+
+    if (x->arg1 != x->arg1) return 0;
+    return n;
 }
 
 int type_info___eq(void *a0, void *a1);
@@ -60,19 +61,19 @@ int func_0032A9C0(AdxPly *adxt) {
 }
 
 __attribute__((section(".text.func_0032AAD8")))
-int func_0032AAD8(short *a0) {
+int func_0032AAD8(AdxPly *a0) {
     if (a0 == 0) {
         func_0033F130(D_004522E8);
         return 0;
     }
-    return *(short *)((char *)a0 + 0x40);
+    return a0->outvol;
 }
 
 __attribute__((section(".text.adxt_GetErrCode")))
-int adxt_GetErrCode(short *a0) {
+int adxt_GetErrCode(AdxPly *a0) {
     if (a0 == 0) {
         func_0033F130(D_004524D0);
         return -1;
     }
-    return *(short *)((char *)a0 + 0x60);
+    return a0->ercode;
 }

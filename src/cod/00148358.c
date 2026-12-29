@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/scrollLayer.h"
+#include "godhand/seqNode.h"
 
 extern char *D_00754C38;
 
@@ -30,21 +31,21 @@ void displayScrollLayer(int id, int on) {
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.vregInit")))
-void vregInit(char *d, char *s) {
-    *(unsigned short *)(d + 0x0) = *(unsigned short *)(s + 0x0);
-    *(unsigned char *)(d + 0x4) = *(unsigned char *)(s + 0xC);
-    *(unsigned char *)(d + 0x5) = *(unsigned char *)(s + 0xD);
-    *(unsigned short *)(d + 0x6) = 0;
-    *(int *)(d + 0xC) = 0;
-    *(int *)(d + 0x10) = *(int *)(s + 0x4);
-    *(int *)(d + 0x14) = *(int *)(s + 0x8);
-    *(unsigned short *)(d + 0x18) = *(unsigned short *)(s + 0x12);
-    *(unsigned short *)(d + 0x1A) = *(unsigned short *)(s + 0x14);
-    *(unsigned short *)(d + 0x1C) = *(unsigned short *)(s + 0x20);
-    *(unsigned short *)(d + 0x1E) = *(unsigned short *)(s + 0x22);
-    *(unsigned short *)(d + 0x20) = *(unsigned short *)(s + 0x24);
-    *(unsigned short *)(d + 0x22) = *(unsigned short *)(s + 0x2C);
-    *(unsigned short *)(d + 0x24) = *(unsigned short *)(s + 0x16);
+void vregInit(SeqNode *n, SeqCmd *c) {
+    n->flags = c->used;
+    n->cmdFlags = c->flags;
+    n->kind = c->mask;
+    n->sub = 0;
+    n->busy = 0;
+    n->owner = c->owner;
+    n->slotId = c->slotId;
+    n->link = c->link;
+    n->trkId = c->trkId;
+    n->bank = c->tbl.bank;
+    n->reqNo = c->tbl.reqNo;
+    n->smpNo = c->tbl.smpNo;
+    n->efx = c->tbl.efx;
+    n->plBitFlag = c->plBitFlag;
 }
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */

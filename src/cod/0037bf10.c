@@ -3,13 +3,6 @@
 #include "godhand/seqNode.h"
 #include "godhand/cSnd.h"
 
-extern char *SdeVmngOpenNml(void *a0);
-extern void func_0037C160(SeqLink *a0, SeqCmd *a1);
-extern void vregInit(SeqNode *a0, SeqCmd *a1);
-extern void func_0037C228(SeqNode *a0, SeqCmd *a1);
-extern void func_0037C2A8(SeqNode *a0, SeqCmd *a1);
-extern void vregPchSet(SeqNode *a0, SeqCmd *a1);
-extern int func_0037C630(SeqCmd *a0);
 extern int func_00373118(void *a0, int a1, SndBankExt *a2, int a3);
 extern int UpdateSequenceEntry_373298(void *a0, int a1);
 extern void func_003738A0(void *a0, int a1, float f12);
@@ -30,7 +23,7 @@ int func_0037BF10(SeqCmd *h)
     if (h->mask & SEQCMD_M_ALT)
         a = SdeVmngOpenForIss(&h->tbl);
     else
-        a = (SeqLink *)SdeVmngOpenNml(&h->tbl);
+        a = SdeVmngOpenNml(&h->tbl);
     if (a == 0)
         return -1;
     b = SdeVregOpen(h->tbl.chNo);

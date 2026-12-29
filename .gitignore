@@ -3400,7 +3400,6 @@
 !include/godhand/StmPos.h
 !include/godhand/StageBuf.h
 !include/godhand/SndVol.h
-!include/godhand/SndSlotInit.h
 !include/godhand/SndSlot.h
 !include/godhand/SndReq.h
 !include/godhand/SndCue.h
@@ -4675,6 +4674,7 @@
 !include/godhand/cSubScr.h
 !include/godhand/cOmTwoVol.h
 !include/godhand/quat.h
+!include/godhand/cSubScrMap.h
 !include/godhand/cSubScrMenu.h
 !include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h

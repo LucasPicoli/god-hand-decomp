@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/mwsfd.h"
 
-extern int MWSFSVM_Error(char *a0, int a1);
 
 __attribute__((section(".text.func_00345B88")))
-int func_00345B88(void *a0) {
-    int h = *(int *)((char *)a0 + 0x3C);
+int func_00345B88(MwsfdHn *mw) {
+    SftimHn *h = mw->sfd;
     int r;
     int ret;
     if (h == 0) {

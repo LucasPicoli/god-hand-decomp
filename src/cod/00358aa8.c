@@ -13,15 +13,6 @@ typedef struct SfdWritePtr {
     int f1C;
 } SfdWritePtr;
 
-typedef struct SfdSeekObj {
-    char unk000[0xDC4];
-    int fileSize;                           /* 0xDC4 */
-    int totTime0;                           /* 0xDC8 */
-    int totTime1;                           /* 0xDCC */
-    int byteRate;                           /* 0xDD0 */
-    int seekPos;                            /* 0xDD4 */
-} SfdSeekObj;
-
 extern void (*D_003EE2F8)(SfdUsrCb *cb);
 
 extern int SFD_GetWritePtr(SftimHn *hn, SfdWritePtr *wp);

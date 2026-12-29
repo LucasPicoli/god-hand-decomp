@@ -1416,7 +1416,7 @@ __attribute__((section(".text.Obj0000_Get_Field_5FC_NE_Zero_12C748")))
 int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0) { return *(int *)(a0 + 0x5FC) != 0; }
 
 __attribute__((section(".text.cCamManager_isCk_CamClass")))
-int cCamManager_isCk_CamClass(char *a0, int a1) { return a1 & *(int *)(a0 + 0x1028); }
+int cCamManager_isCk_CamClass(cCamManager *self, int a1) { return a1 & self->mode; }
 
 __attribute__((section(".text.Obj0000_Clear_Fields_94_9C_13C808")))
 void Obj0000_Clear_Fields_94_9C_13C808(char *a0) { *(int *)(a0 + 0x94) = 0; *(int *)(a0 + 0x9C) = 0; }
@@ -1472,8 +1472,8 @@ int Obj0000_Get_Byte_2F4_EQ_1_10B5B8(cObj *a0) {
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_15F4_Bit_400000_10B698")))
-int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(char *a0) {
-    int v = *(int*)(a0 + 0x15F4) & 0x400000;
+int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(pl00 *self) {
+    int v = self->unk15F4 & 0x400000;
     return v != 0;
 }
 
@@ -1788,32 +1788,34 @@ __attribute__((section(".text.NoOp_268500")))
 void NoOp_268500(void) {}
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D0_Bit_1_26ECC0")))
-int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D0) & 0x2) return 1;
+int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(cEm00 *self) {
+    if (self->emFlags & 0x2) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0")))
-int Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D0) & 0x100000) return 1;
+int Obj0000_IsSet_Field_16D0_Bit_100000_26F2F0(cEm00 *self) {
+    if (self->emFlags & 0x100000) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Field_16D4_Bit_4_26F308")))
-int Obj0000_IsSet_Field_16D4_Bit_4_26F308(void *a0) {
-    if (*(int *)((char *)a0 + 0x16D4) & 0x4) return 1;
+int Obj0000_IsSet_Field_16D4_Bit_4_26F308(void *obj) {
+    cEm00 *self = obj;
+
+    if (self->emFlags2 & 0x4) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_IsSet_Short_3AC_Bit_4_26F318")))
-int Obj0000_IsSet_Short_3AC_Bit_4_26F318(void *a0) {
-    if (*(unsigned short *)((char *)a0 + 0x3AC) & 0x4) return 1;
+int Obj0000_IsSet_Short_3AC_Bit_4_26F318(cEm00 *self) {
+    if (self->seqFlags & 0x4) return 1;
     return 0;
 }
 
 __attribute__((section(".text.Obj0000_Or_Field_16D0_Bit_20000000_272570")))
-void Obj0000_Or_Field_16D0_Bit_20000000_272570(void *a0) {
-    *(int *)((char *)a0 + 0x16D0) |= 0x20000000;
+void Obj0000_Or_Field_16D0_Bit_20000000_272570(cEm00 *self) {
+    self->emFlags |= 0x20000000;
 }
 
 __attribute__((section(".text.func_00273630")))
@@ -1823,17 +1825,19 @@ void func_00273630(cEm00 *self) {
 }
 
 __attribute__((section(".text.cEm00_setNoLost")))
-void cEm00_setNoLost(void *a0) {
-    *(int *)((char *)a0 + 0x16D4) |= 0x1000;
+void cEm00_setNoLost(cEm00 *self) {
+    self->emFlags2 |= 0x1000;
 }
 
 __attribute__((section(".text.Obj0000_Get_Byte_17C3_NZ_2_276468")))
-int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0) {
-    return *(unsigned char *)((char *)a0 + 0x17C3) != 0 ? 2 : 0;
+int Obj0000_Get_Byte_17C3_NZ_2_276468(void *obj) {
+    cEm00 *self = obj;
+
+    return self->unk17C3 != 0 ? 2 : 0;
 }
 
 __attribute__((section(".text.Obj0000_Get_Field_698_2767E0")))
-int Obj0000_Get_Field_698_2767E0(int a0) { return *(int*)((char*)a0 + 0x698); }
+struct cDamageTake *Obj0000_Get_Field_698_2767E0(cEm00 *self) { return self->take; }
 
 __attribute__((section(".text.NoOp_277F08")))
 void NoOp_277F08(void) {}
@@ -1851,9 +1855,9 @@ __attribute__((section(".text.NoOp_279930")))
 void NoOp_279930(void) {}
 
 __attribute__((section(".text.Obj0000_Or_Field_1560_Bit_2_And_Return_279C88")))
-int Obj0000_Or_Field_1560_Bit_2_And_Return_279C88(int a0) {
-    *(int*)((char*)a0 + 0x1560) |= 4;
-    return *(int*)((char*)a0 + 0x1560);
+int Obj0000_Or_Field_1560_Bit_2_And_Return_279C88(cEm00 *self) {
+    self->unk1560 |= 4;
+    return self->unk1560;
 }
 
 __attribute__((section(".text.NoOp_279E70")))
@@ -1863,7 +1867,7 @@ __attribute__((section(".text.NoOp_279F60")))
 void NoOp_279F60(void) {}
 
 __attribute__((section(".text.Obj0000_Get_Field_1580_27A128")))
-int Obj0000_Get_Field_1580_27A128(int a0) { return *(int*)((char*)a0 + 0x1580); }
+cEm00 *Obj0000_Get_Field_1580_27A128(cEm00 *self) { return self->target; }
 
 __attribute__((section(".text.NoOp_27CFF8")))
 void NoOp_27CFF8(void) {}
@@ -1878,11 +1882,13 @@ __attribute__((section(".text.NoOp_27D148")))
 void NoOp_27D148(void) {}
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0")))
-void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(char *a0) {
-    *(char *)(a0 + 0x2F4) = 0;
-    *(char *)(a0 + 0x2F5) = 2;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F7) = 0;
+void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(void *obj) {
+    cOmBase *self = obj;
+
+    self->mode = 0;
+    self->phase = 2;
+    self->step = 0;
+    self->stepArg = 0;
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DB08")))
@@ -1906,24 +1912,28 @@ void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *obj, char stepArg) {
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0")))
-void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0(char *a0, char a1) {
-    *(char *)(a0 + 0x2F7) = a1;
-    *(char *)(a0 + 0x2F5) = 0xA;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F4) = 0;
+void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0(void *obj, char stepArg) {
+    cOmBase *self = obj;
+
+    self->stepArg = stepArg;
+    self->phase = 0xA;
+    self->step = 0;
+    self->mode = 0;
 }
 
 __attribute__((section(".text.Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8")))
-void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8(char *a0) {
-    *(char *)(a0 + 0x2F4) = 0;
-    *(char *)(a0 + 0x2F5) = 3;
-    *(char *)(a0 + 0x2F6) = 0;
-    *(char *)(a0 + 0x2F7) = 0;
+void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8(void *obj) {
+    cOmBase *self = obj;
+
+    self->mode = 0;
+    self->phase = 3;
+    self->step = 0;
+    self->stepArg = 0;
 }
 
 __attribute__((section(".text.Obj0000_Get_Field_1560_Bit0_27DD00")))
-int Obj0000_Get_Field_1560_Bit0_27DD00(char *a0) {
-    return *(int *)(a0 + 0x1560) & 0x1;
+int Obj0000_Get_Field_1560_Bit0_27DD00(cEm00 *self) {
+    return self->unk1560 & 0x1;
 }
 
 __attribute__((section(".text.NoOp_27E4E0")))

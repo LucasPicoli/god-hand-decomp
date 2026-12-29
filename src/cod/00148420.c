@@ -25,15 +25,15 @@ void SeqTrack_copyPartTables(SeqTrackTbl *trk, unsigned short part)
         SeqNode *n = &D_0076CF20[i];
         if (n->flags == 0) continue;
         if ((n->kind & SEQNODE_KIND_LIVE) == 0) continue;
-        if (n->unk14 != trk->id) continue;
+        if (n->slotId != trk->id) continue;
         switch (part) {
         case SEQTRACK_PART_A:
-            n->unk26 = trk->tblA[n->unk1A / 2];
-            n->unk28 = trk->tblB[n->unk1A / 2];
+            n->plSteVol = trk->tblA[n->trkId / 2];
+            n->plSrdVol = trk->tblB[n->trkId / 2];
             n->sub |= SEQNODE_SUB_A;
             break;
         case SEQTRACK_PART_B:
-            n->unk2C = trk->tblC[n->unk1A % 2];
+            n->plStePan = trk->tblC[n->trkId % 2];
             n->sub |= SEQNODE_SUB_B;
             break;
         }

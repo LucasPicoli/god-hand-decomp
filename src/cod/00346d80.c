@@ -1,4 +1,4 @@
-extern int MWSFD_IsColAdjFile(void *, int);
+#include "godhand/mwsfd.h"
 extern int SUD_AnalyTypeCcs(char *, int);
 
 __attribute__((section(".text.MWSFD_IsColAdjFrame")))

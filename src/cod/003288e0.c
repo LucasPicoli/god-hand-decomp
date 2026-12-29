@@ -2,95 +2,101 @@
 #include "godhand/globals.h"
 #include "godhand/Obj3290Pool.h"
 
-extern void cvFsClose(int a0);
-extern void func_00330BB0(int a0, int a1, int a2);
+extern void cvFsClose(void *fp);
+extern int func_00330BB0(int *fp, int sct, int mode);
+extern int func_00330B48(int *fp);
+extern int cvFsGetStat(int *fp);
+extern int cvFsGetFileSize(const char *name);
+extern int *cvFsOpen(char *fname, int mode, int arg);
 
+/* One server step of a stream: carries out the stop, release and open requests while no read is
+ * out, then steps the reading. */
 __attribute__((section(".text.func_003288E0")))
-void func_003288E0(void *a0)
+void func_003288E0(ADXStm *stm)
 {
-    char *s0 = (char *)a0;
-    int s1;
-    int s2;
+    int nsct;
+    int size;
 
-    if (*(char *)(s0 + 0x2) == 0) {
-        if (*(char *)(s0 + 0x48) == 1) {
-            *(char *)(s0 + 0x48) = 0;
-            if (*(char *)(s0 + 0x47) == 0) {
-                *(char *)(s0 + 0x1) = 1;
+    if (stm->reading == 0) {
+        if (stm->stopReq == 1) {
+            stm->stopReq = 0;
+            if (stm->unk47 == 0) {
+                stm->stat = 1;
             }
         }
-        if (*(char *)(s0 + 0x46) == 1) {
-            int t = *(int *)(s0 + 0x8);
-            if (t != 0) {
-                *(int *)(s0 + 0x8) = 0;
-                cvFsClose(t);
+        if (stm->closeReq == 1) {
+            int *fd = stm->fd;
+            if (fd != 0) {
+                stm->fd = 0;
+                cvFsClose(fd);
             }
             Obj3290_Tramp_0033E678_9028();
-            *(char *)(s0 + 0x46) = 0;
-            *(char *)(s0 + 0x49) = 0;
+            stm->closeReq = 0;
+            stm->opened = 0;
             Obj3290_Tramp_0033E690_9040();
         }
         Obj3290_Tramp_0033E678_9028();
-        s1 = 0;
-        if (*(char *)(s0 + 0x45) == 1) {
-            if (*(char *)(s0 + 0x49) == 0) {
-                *(char *)(s0 + 0x49) = 1;
+        nsct = 0;
+        if (stm->openReq == 1) {
+            if (stm->opened == 0) {
+                stm->opened = 1;
                 Obj3290_Tramp_0033E690_9040();
-                s1 = 1;
-                if (*(int *)(s0 + 0x8) == 0) {
-                    int r = cvFsOpen(*(int *)(s0 + 0x50), *(int *)(s0 + 0x54), 0);
-                    *(int *)(s0 + 0x8) = r;
-                    if (r == 0) {
-                        func_0033F1A8(D_00451ED0, *(const char **)(s0 + 0x50));
-                        *(char *)(s0 + 0x1) = 4;
-                        *(char *)(s0 + 0x49) = 0;
-                        *(char *)(s0 + 0x45) = 0;
+                nsct = 1;
+                if (stm->fd == 0) {
+                    /* cast: the file system passes the directory on as an int */
+                    int *fd = cvFsOpen(stm->fname, (int)stm->dir, 0);
+                    stm->fd = fd;
+                    if (fd == 0) {
+                        func_0033F1A8(D_00451ED0, stm->fname);
+                        stm->stat = ADXSTM_STAT_ERR;
+                        stm->opened = 0;
+                        stm->openReq = 0;
                         return;
                     }
                 }
             }
-            if (*(char *)(s0 + 0x49) == 1) {
-                if (s1 == 0) {
+            if (stm->opened == 1) {
+                if (nsct == 0) {
                     Obj3290_Tramp_0033E690_9040();
                 }
-                if ((*(int *)(s0 + 0x44) & 0xFFFF00) == 0x10100) {
+                if (stm->openReq == 1 && stm->closeReq == 1) {
                     return;
                 }
                 {
-                    int v1;
-                    func_00330BB0(*(int *)(s0 + 0x8), 0, 2);
-                    s1 = func_00330B48(*(int *)(s0 + 0x8));
-                    s2 = s1 << 11;
-                    if (*(int *)(s0 + 0x54) == 0) {
-                        s2 = cvFsGetFileSize(*(int *)(s0 + 0x50));
+                    int ofst;
+                    func_00330BB0(stm->fd, 0, 2);
+                    nsct = func_00330B48(stm->fd);
+                    size = nsct << ADXSTM_SECTOR_SHIFT;
+                    if (stm->dir == 0) {
+                        size = cvFsGetFileSize(stm->fname);
                     }
-                    func_00330BB0(*(int *)(s0 + 0x8), 0, 0);
-                    if (*(int *)(s0 + 0x10) == 0x7FFFF800) {
-                        *(int *)(s0 + 0x10) = s2;
-                        *(int *)(s0 + 0x14) = s1;
+                    func_00330BB0(stm->fd, 0, 0);
+                    if (stm->size == 0x7FFFF800) {
+                        stm->size = size;
+                        stm->nsct = nsct;
                     }
-                    v1 = *(int *)(s0 + 0xC);
-                    if (s1 < v1) {
-                        *(int *)(s0 + 0xC) = s1;
-                        v1 = s1;
+                    ofst = stm->ofst;
+                    if (nsct < ofst) {
+                        stm->ofst = nsct;
+                        ofst = nsct;
                     }
-                    if (s1 < *(int *)(s0 + 0x14) + v1) {
-                        *(int *)(s0 + 0x14) = s1 - v1;
-                        *(int *)(s0 + 0x10) = (s1 - v1) << 11;
+                    if (nsct < stm->nsct + ofst) {
+                        stm->nsct = nsct - ofst;
+                        stm->size = (nsct - ofst) << ADXSTM_SECTOR_SHIFT;
                     }
-                    func_003280D8((ADXStm *)s0, 0);
-                    *(char *)(s0 + 0x45) = 0;
-                    if (cvFsGetStat(*(int *)(s0 + 0x8)) == 3) {
-                        int t2;
-                        func_0033F1A8(D_00451F00, *(const char **)(s0 + 0x50));
-                        t2 = *(int *)(s0 + 0x8);
-                        if (t2 != 0) {
-                            *(int *)(s0 + 0x8) = 0;
-                            cvFsClose(t2);
+                    func_003280D8(stm, 0);
+                    stm->openReq = 0;
+                    if (cvFsGetStat(stm->fd) == 3) {
+                        int *fd;
+                        func_0033F1A8(D_00451F00, stm->fname);
+                        fd = stm->fd;
+                        if (fd != 0) {
+                            stm->fd = 0;
+                            cvFsClose(fd);
                         }
-                        *(char *)(s0 + 0x49) = 0;
-                        *(char *)(s0 + 0x1) = 4;
-                        *(char *)(s0 + 0x45) = 0;
+                        stm->opened = 0;
+                        stm->stat = ADXSTM_STAT_ERR;
+                        stm->openReq = 0;
                         return;
                     }
                 }
@@ -98,16 +104,12 @@ void func_003288E0(void *a0)
         } else {
             Obj3290_Tramp_0033E690_9040();
         }
-        if (*(char *)(s0 + 0x47) == 1) {
-            *(char *)(s0 + 0x47) = 0;
+        if (stm->unk47 == 1) {
+            stm->unk47 = 0;
         }
     }
-    if (*(char *)(s0 + 0x1) == 2) {
-        if (*(char *)(s0 + 0x49) == 1) {
-            if (*(char *)(s0 + 0x45) == 0) {
-                /* s0 is the stream read through raw offsets above */
-                return adxstmf_stat_exec((ADXStm *)s0);
-            }
-        }
+    if (stm->stat != ADXSTM_STAT_BUSY || stm->opened != 1 || stm->openReq != 0) {
+        return;
     }
+    adxstmf_stat_exec(stm);
 }

@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftim.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/mwsfsvr.h"
 
-extern int *GetD003EC7E0_3452B0(int a0);
 extern int GetD003EE078_3463F8(void);
 extern void (*D_003EE07C)(int, int);
 extern int D_00760D84;
@@ -12,12 +12,13 @@ extern int SignalSema(int sema);
 /* MATCH via cygnus-2.96. */
 
 __attribute__((section(".text.MWSFD_SetReqSvrBdrHn")))
-void MWSFD_SetReqSvrBdrHn(int a0, int a1) {
-    int *p = GetD003EC7E0_3452B0(a0);
-    if (a0 != 0) {
-        *(int *)(a0 + 0x5C) = a1;
+void MWSFD_SetReqSvrBdrHn(MwsfdHn *mw, int on) {
+    MwsfsvrWork *work = GetD003EC7E0_3452B0();
+
+    if (mw != 0) {
+        mw->reqSvrBdr = on;
     }
-    *(int *)((char *)p + 0x24) = a1;
+    work->reqSvrBdr = on;
 }
 
 /* MATCH via cygnus-2.96. */

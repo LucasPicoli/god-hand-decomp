@@ -1,38 +1,37 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cIDBase.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void func_001F2D60(void *a0);
 extern void func_001F3118(void *a0);
-extern void func_001F32A0(void *a0);
 extern void CustomIDWork_Main(void *a0);
-extern void cIDBase_move(void *a0);
 
+/* One frame of the coliseum battle's id screen: its three animations, then the works and the
+ * display of each half. */
 __attribute__((section(".text.func_001F28F0")))
-void func_001F28F0(void *a0) {
-    char *p = (char *)a0;
-    char *q;
-    char *r;
+void func_001F28F0(IdUi *self)
+{
+    CustomIDWork *work;
+    cIDBaseObj *id2;
     int i;
     int j;
 
-    func_001F2D60(p);
-    func_001F3118(p);
-    func_001F32A0(p);
+    func_001F2D60(self);
+    func_001F3118(self);
+    func_001F32A0(self);
 
-    q = p + 0x60;
-    /* call in body + closes with bgez -> i >= 0 (padded loop) */
+    work = self->work;
     for (i = 0x11; i >= 0; i--) {
-        CustomIDWork_Main(q);
-        q += 0x7C;
+        CustomIDWork_Main(work);
+        work++;
     }
+    cIDBase_move(&self->id);
 
-    cIDBase_move(p + 0x10);
-
-    r = p + 0x930;
-    q = p + 0x980;
+    id2 = &self->id2;
+    work = self->sub;
     for (j = 2; j >= 0; j--) {
-        CustomIDWork_Main(q);
-        q += 0x7C;
+        CustomIDWork_Main(work);
+        work++;
     }
-
-    cIDBase_move(r);
+    cIDBase_move(id2);
 }

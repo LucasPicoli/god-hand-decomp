@@ -2,9 +2,9 @@
 #include "godhand/criFs.h"
 #include "godhand/devPath.h"
 #include "godhand/criAix.h"
+#include "godhand/sftim.h"
 
-extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
-extern void SFLIB_SetErr(int a0, int a1);
+extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn);
 
 __attribute__((section(".text.aixp_start_stm")))
 void aixp_start_stm(AixpHn *hn) {
@@ -35,11 +35,12 @@ int htci_is_inc_colon(const char *name) {
 }
 
 __attribute__((section(".text.SFD_SetMpvCond")))
-void SFD_SetMpvCond(int a0, int a1, int a2) {
-    int v1 = 0;
-    if (a0 != 0) {
-        if (Obj34D8_SetGlobalEE0B8_IfField48(a0)) { SFLIB_SetErr(0, 0xFF000181); return; }
-        v1 = *(int *)*(int *)((char *)a0 + 0x1FC0);
+void SFD_SetMpvCond(SftimHn *hn, int id, int val) {
+    struct MpvHandle *mpv = 0;
+
+    if (hn != 0) {
+        if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) { SFLIB_SetErr(0, 0xFF000181); return; }
+        mpv = hn->mpv.work->dec;
     }
-    if (MPV_SetCond(v1, a1, (a1 != 5) ? a2 : 0)) { SFLIB_SetErr(a0, 0xFF000F12); return; }
+    if (MPV_SetCond(mpv, id, (id != 5) ? val : 0)) { SFLIB_SetErr(hn, 0xFF000F12); return; }
 }

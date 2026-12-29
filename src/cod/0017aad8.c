@@ -10,8 +10,8 @@ extern int InitFields_1B6E90(void *);
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
-extern void *Gp_draw_polyFT4(void *v, unsigned int col, int n, void *tex,
-                             int t0, int t1, void *cfg, int t3, int extra);
+#include "godhand/drawPrim.h"
+#include "godhand/gpPoly.h"
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -31,20 +31,20 @@ static __inline__ void CopyVec3(float *d, float *s)
 __attribute__((section(".text.PokerId__Trans")))
 void PokerId__Trans(char *self)
 {
-    char cfg[0x50];
+    cScrTexCfg cfg;
     float v[4][4];
     float ta[4];
     float tb[4];
     float tmp[4];
     void *tex;
-    void *r;
+    GpPolyFT4Pkt *r;
     char *z;
     int i;
 
     func_001DEE20(self + 0x25B0);
     func_001DD1F8(self);
 
-    *(int *)(cfg + 0x0) = 1;
+    cfg.mode = SCR_TEX_RECT;
     z = (char *)v;
     i = 3;
     do {
@@ -66,14 +66,14 @@ void PokerId__Trans(char *self)
     SetVec4(v[2], ta[0], tb[1], 0.0f);
     SetVec4(v[3], tb[0], tb[1], 0.0f);
 
-    *(int *)(cfg + 0x4) = 0;
-    *(int *)(cfg + 0x8) = 0;
-    *(float *)(cfg + 0xC) = 1.0f;
-    *(float *)(cfg + 0x10) = 0.875f;
+    cfg.u0 = 0.0f;
+    cfg.v0 = 0.0f;
+    cfg.u1 = 1.0f;
+    cfg.v1 = 0.875f;
 
-    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, cfg, 0, 5);
+    r = Gp_draw_polyFT4(v, 0x80808080, 1, tex, D_003C11B0, 0x1CF0, &cfg, 0, 5);
     if (r != 0) {
-        *(long *)((char *)r + 0x1A0) = 0x3001D;
+        r->test.data = SCR_PKT_TAG;
     }
 }
 

@@ -1,29 +1,28 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.func_00375050")))
 int func_00375050(int handle, short fade) {
-    char *p;
-    char one;
+    SeqCmd *c;
 
-    p = func_0037D170();
-    if (p == 0) {
+    c = func_0037D170();
+    if (c == 0) {
         return -1;
     }
-    one = 1;
-    *(short *)(p + 0x0) = one;
-    *(int *)(p + 0x4) = handle;
-    *(int *)(p + 0x8) = 0;
-    p[0xC] = 0x10;
-    p[0xD] = one;
-    *(short *)(p + 0xE) = 0;
-    *(short *)(p + 0x10) = fade;
-    *(short *)(p + 0x12) = -1;
-    *(short *)(p + 0x14) = 0;
-    *(short *)(p + 0x16) = 0;
-    *(short *)(p + 0x18) = 0;
-    *(short *)(p + 0x1A) = 0;
-    *(short *)(p + 0x1C) = 0;
-    *(short *)(p + 0x1E) = 0;
+    c->used = 1;
+    c->owner = handle;
+    c->slotId = 0;
+    c->flags = SEQCMD_F_STOP;
+    c->mask = 1;
+    c->all = 0;
+    c->arg = fade;
+    c->link = -1;
+    c->trkId = 0;
+    c->plBitFlag = 0;
+    c->plSteVol = 0;
+    c->plSrdVol = 0;
+    c->plStePan = 0;
+    c->plDopPch = 0;
     return 0;
 }

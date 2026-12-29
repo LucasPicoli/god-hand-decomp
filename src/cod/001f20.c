@@ -54,32 +54,29 @@ void ArenaEm_stepIntro(ArenaEm *self)
 }
 
 __attribute__((section(".text.func_001F2708")))
-void *func_001F2708(void *a0) {
-    char *this = (char *)a0;
+IdUi *func_001F2708(IdUi *self) {
     CustomIDWork *p;
     int i;
 
-    *(int *)this = 0;
-    cIDBase(&((IdUi *)this)->id);      /* cast: this walks the IdUi as bytes */
+    self->flags = 0;
+    cIDBase(&self->id);
 
-    /* this is an IdUi (CustomIDPanel.h), kept as bytes here: work[] starts at 0x60 */
-    p = (CustomIDWork *)(this + 0x60);
+    p = self->work;
     /* `i != -1`, not `i >= 0`: retail materialises -1 and closes with bne. */
     for (i = 0x11; i != -1; i--) {
         CustomIDWork__ctor(p);
         p++;
     }
 
-    cIDBase(&((IdUi *)this)->id2);     /* cast: as above */
+    cIDBase(&self->id2);
 
-    /* IdUi.sub[] starts at 0x980 */
-    p = (CustomIDWork *)(this + 0x980);
+    p = self->sub;
     for (i = 2; i != -1; i--) {
         CustomIDWork__ctor(p);
         p++;
     }
 
-    return this;
+    return self;
 }
 
 extern void CustomIDWork_Initialize(void *p, void *w);
