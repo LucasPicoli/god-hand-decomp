@@ -34,8 +34,8 @@ void func_001E2240(void *a0) {
         break;
     case 1:
         SetEffect(1, 2, 0, 0, -1, EFFECT_FOLLOW_OWNER);
-        Slot2_selectMark((Slot1 *)s1, *(unsigned short *)(s1 + 0x494), 1, 1);
-        Slot2_setMarkLayers((Slot1 *)s1, 1, 1);
+        Slot1_selectMark((Slot1 *)s1, *(unsigned short *)(s1 + 0x494), 1, 1);
+        Slot1_setMarkLayers((Slot1 *)s1, 1, 1);
         cSnd_BgmEventStart(&D_005FEE00, 0x32, 0, 0);
         *(int *)(s1 + 0xC) = *(int *)(s1 + 0xC) + 1;
         break;
@@ -65,8 +65,8 @@ void func_001E2240(void *a0) {
         cCoreSave_addCasinoTicket(&D_00569B70, 1);
         Cockpit->item.ticketNumber =
             (short)cCoreSave_getCasinoTicketNum(&D_00569B70);
-        Slot2_selectMark((Slot1 *)s1, *(unsigned short *)(s1 + 0x494), 0, 0);
-        Slot2_setMarkLayers((Slot1 *)s1, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, *(unsigned short *)(s1 + 0x494), 0, 0);
+        Slot1_setMarkLayers((Slot1 *)s1, 0, 0);
         break;
     case 3:
         if ((D_00747640 & 0xF00000000L) != 0) {

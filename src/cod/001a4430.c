@@ -79,8 +79,8 @@ typedef struct { int w[SLOT2_MARK_NUM]; } MarkTbl;
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 
 /* Select a mark: store the selector (index below 5) in the blink word, arm the blink when armFlag is set, then show only the selected mark layer (showAll) or hide all five. */
-__attribute__((section(".text.Slot2_selectMark")))
-void Slot2_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag)
+__attribute__((section(".text.Slot1_selectMark")))
+void Slot1_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag)
 {
     MarkTbl tbl;
     int i;

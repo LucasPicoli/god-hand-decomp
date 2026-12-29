@@ -30,7 +30,7 @@ void SJX_Init(void)
         }
         D_003E8DE0 = (D_003E8DDC + 0x40) & ~0x3F;
         /* (char *): the buffer's address is kept in an int global */
-        D_003E9068 = func_00332178(0, (char *)D_003E8DD8, D_003E8DE0, D_003E906C);
+        D_003E9068 = DTX_Create(0, (char *)D_003E8DD8, D_003E8DE0, D_003E906C);
         if (D_003E9068 == 0) {
             ADXPS2_PrintfErr(D_00455DF8);
             while (1) {

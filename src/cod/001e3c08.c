@@ -42,8 +42,8 @@ void CostumeObj_applyPartMeshes(CostumeObj *self, int unused, int costume)
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
 
 
-__attribute__((section(".text.Slot2_setMarkLayers")))
-void Slot2_setMarkLayers(Slot1 *self, int show, int startLit)
+__attribute__((section(".text.Slot1_setMarkLayers")))
+void Slot1_setMarkLayers(Slot1 *self, int show, int startLit)
 {
     self->markFlag[5] = 0;
     if (startLit) {

@@ -123,8 +123,8 @@ void cModel_setBossMeshes(char *model, int unused, int level, float rate)
 extern int D_003BE130[MARK_NUM];        /* layer index of each mark */
 
 
-__attribute__((section(".text.Slot2_blinkMarkTick")))
-void Slot2_blinkMarkTick(Slot2 *self)
+__attribute__((section(".text.Slot1_blinkMarkTick")))
+void Slot1_blinkMarkTick(Slot2 *self)
 {
     unsigned short *blink = (unsigned short *)((char *)self + SLOT2_OFFSET_MARK);
     int *index = D_003BE130;

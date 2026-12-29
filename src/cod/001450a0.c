@@ -141,8 +141,8 @@ typedef struct Slot2Mark {
 #define MARK_PERIOD  8
 
 /* Mark at 0x4A8, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
-__attribute__((section(".text.Slot2_updateMarkAt4A8")))
-void Slot2_updateMarkAt4A8(Slot2Mark *self) {
+__attribute__((section(".text.Slot1_updateMarkAt4A8")))
+void Slot1_updateMarkAt4A8(Slot2Mark *self) {
     unsigned int flag = self->markFlag;
     if (flag & MARK_BLINK) {
         unsigned short next;    /* short: the store keeps retail's andi 0xFFFF */

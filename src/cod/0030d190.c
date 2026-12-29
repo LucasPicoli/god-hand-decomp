@@ -103,8 +103,8 @@ int SndSlot_startFromDesc(SndVoice *v)
 
 /* Timer 0's interrupt handler (0x30D1F8 installs it): count the call, flush the sound state when
  * the mode word is 1, then clear the timer's compare flag and enable interrupts; returns 0. */
-__attribute__((section(".text.IntrCtl_enableVblankStart")))
-int IntrCtl_enableVblankStart(void)
+__attribute__((section(".text.Timer0_intrHandler")))
+int Timer0_intrHandler(void)
 {
     D_00753D88++;
     if ((D_00747A18 ^ 1) == 0)

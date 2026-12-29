@@ -18,6 +18,6 @@ void SyncDCache(void *start, void *end);
 void func_003B0640(void *start, void *end);
 
 /* Host file seek with a 64-bit position; retail's text (0x4540D0) calls it sceLseek64. */
-long func_003B56A0(int fd, long pos, int whence);
+long sceLseek64(int fd, long pos, int whence);
 
 #endif /* GODHAND_EEKERNELFN_H */

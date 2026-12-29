@@ -39,12 +39,12 @@ void func_001DFDE0(Slot1 *self)
     self->phase = 0;
     self->markSel = 0;
     self->payMode = SLOT1_PAYMODE_ON;
-    MarkPanel_setMark(self, 0, 0, 0);
-    MarkPanel_setMark(self, 1, 0, 0);
-    MarkPanel_setMark(self, 2, 0, 0);
-    Slot2_setMarkLayersAt464(self, 0, 0);
-    Slot2_setMarkLayersAt46C(self, 0, 0);
-    Slot2_setMarkLayers(self, 0, 0);
+    Slot1_setMark(self, 0, 0, 0);
+    Slot1_setMark(self, 1, 0, 0);
+    Slot1_setMark(self, 2, 0, 0);
+    Slot1_setMarkLayersAt464(self, 0, 0);
+    Slot1_setMarkLayersAt46C(self, 0, 0);
+    Slot1_setMarkLayers(self, 0, 0);
     func_001E3D78(self, 0, 0);
     func_001E71B8(&self->ui, 0);
     /* the amount goes through a local: with the call written as the argument,

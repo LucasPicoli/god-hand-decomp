@@ -5,7 +5,7 @@
 
 extern char D_00453EE8[];
 
-/* While D_003D845C is set and req is reading, reads func_003999D0's result into D_003D8494, with
+/* While D_003D845C is set and req is reading, reads sceCdGetError's result into D_003D8494, with
  * D_003D8464 at 1 during the call (and between Forward33B568_33B6A0 and Forward33B5C8_33B6D0 when
  * D_003D8458 is 1). A result other than 0, -1 and 0x20 is stored in req->err and printed, and gives
  * 1; everything else gives 0. */
@@ -25,12 +25,12 @@ int func_003315D8(IopReq *req)
     if (D_003D8458 == 1) {
         Forward33B568_33B6A0();
         SRD_SetHistory(0x1400);
-        err = func_003999D0();
+        err = sceCdGetError();
         SRD_SetHistory(0x1401);
         Forward33B5C8_33B6D0();
     } else {
         SRD_SetHistory(0x1500);
-        err = func_003999D0();
+        err = sceCdGetError();
         SRD_SetHistory(0x1501);
     }
 

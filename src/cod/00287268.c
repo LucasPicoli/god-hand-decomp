@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* cEm00_stepGrowlWhileActive: an enemy that holds one pose and growls at random intervals
+/* cEma2_stepGrowlWhileActive: an enemy that holds one pose and growls at random intervals
  * while any actor is active. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -14,8 +14,8 @@ extern void cModel_calcNullPart(void *a0);
 extern int IsAnyActorActive_289418(void *a0);
 extern float fRand0_1(void);
 
-__attribute__((section(".text.cEm00_stepGrowlWhileActive")))
-void cEm00_stepGrowlWhileActive(cEma2 *self)
+__attribute__((section(".text.cEma2_stepGrowlWhileActive")))
+void cEma2_stepGrowlWhileActive(cEma2 *self)
 {
     int res;
     float t;

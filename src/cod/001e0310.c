@@ -10,7 +10,7 @@ extern void func_001E7888(char *a0, int a1);
 extern void func_001E78A8(char *a0, int a1);
 extern void func_001E78C8(char *a0, int a1);
 extern void func_001E78E8(char *a0, int a1);
-extern void Slot2_showLayersForMode(char *a0);
+extern void Slot1_showLayersForMode(char *a0);
 extern void func_001E3E40(char *a0, int a1, int a2, int a3);
 extern void MarkObj_setMarkFlag(char *a0, int a1, int a2);
 extern void CustomIDOwner_setColorMode(char *a0, int a1);
@@ -64,15 +64,15 @@ void func_001E0310(void *a0)
         func_001E78C8(s0, *(int *)(s1 + 0x3DC));
         func_001E78E8(s0, *(int *)(s1 + 0x3E0));
         *(unsigned short *)(s1 + 0x48E) = 0;
-        MarkPanel_setMark((Slot1 *)s1, 0, 0, 0);
-        MarkPanel_setMark((Slot1 *)s1, 1, 0, 0);
-        MarkPanel_setMark((Slot1 *)s1, 2, 0, 0);
-        Slot2_selectMark((Slot1 *)s1, 0, 0, 0);
-        Slot2_selectMark((Slot1 *)s1, 1, 0, 0);
-        Slot2_selectMark((Slot1 *)s1, 2, 0, 0);
-        Slot2_selectMark((Slot1 *)s1, 3, 0, 0);
-        Slot2_selectMark((Slot1 *)s1, 4, 0, 0);
-        Slot2_showLayersForMode(s1);
+        Slot1_setMark((Slot1 *)s1, 0, 0, 0);
+        Slot1_setMark((Slot1 *)s1, 1, 0, 0);
+        Slot1_setMark((Slot1 *)s1, 2, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, 0, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, 1, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, 2, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, 3, 0, 0);
+        Slot1_selectMark((Slot1 *)s1, 4, 0, 0);
+        Slot1_showLayersForMode(s1);
         func_001E3D78(s1, 0, 0);
         func_001E3E40(s1, 0, 0, 0);
         func_001E3E40(s1, 1, 0, 0);
@@ -138,7 +138,7 @@ void func_001E0310(void *a0)
                 }
                 *(unsigned short *)(s1 + 0x48E) += 1;
                 cCoreSave_subGold(&D_00569B70, *(int *)(s1 + 0x3C8));
-                Slot2_showLayersForMode(s1);
+                Slot1_showLayersForMode(s1);
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x15F, -1, -1, 0, 0);
                 return;
             }
@@ -148,7 +148,7 @@ void func_001E0310(void *a0)
                 }
                 *(unsigned short *)(s1 + 0x48E) -= 1;
                 cCoreSave_addGold(&D_00569B70, *(int *)(s1 + 0x3C8), 0);
-                Slot2_showLayersForMode(s1);
+                Slot1_showLayersForMode(s1);
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x161, -1, -1, 0, 0);
                 return;
             }

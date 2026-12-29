@@ -83,8 +83,8 @@ void cSnd_shutdown(cSnd *self)
 
 /* Sets up mark `mark` (0 to 2): clears its flag word, sets the start-lit bit
  * if startLit, and shows or hides its scroll layer; showing also sets the on bit. */
-__attribute__((section(".text.MarkPanel_setMark")))
-void MarkPanel_setMark(Slot1 *self, unsigned short mark, int show, int startLit)
+__attribute__((section(".text.Slot1_setMark")))
+void Slot1_setMark(Slot1 *self, unsigned short mark, int show, int startLit)
 {
     switch (mark) {
     case 0:

@@ -63,7 +63,7 @@ void PS2RNA_Init(void)
 
         D_003E0760 = (D_003E075C + 0x40) & -0x40;
         /* (char *): the buffer's address is kept in an int global */
-        D_003E31A8 = func_00332178(1, (char *)D_003E0758, D_003E0760, D_003E31AC);
+        D_003E31A8 = DTX_Create(1, (char *)D_003E0758, D_003E0760, D_003E31AC);
         if (D_003E31A8 == 0) {
             ADXPS2_PrintfErr(D_00455600);
             for (;;)

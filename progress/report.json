@@ -358134,14 +358134,14 @@
           "address": "4800"
         },
         {
-          "name": "Obj0000_Set_Short_202",
+          "name": "func_0016BCA0",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "4808"
         },
         {
-          "name": "Obj0000_Set_Short_204",
+          "name": "func_0016BCC0",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -379462,7 +379462,7 @@
           "address": "72"
         },
         {
-          "name": "Slot2_introStage",
+          "name": "Slot1_introStage",
           "size": "344",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -380632,7 +380632,7 @@
       ],
       "functions": [
         {
-          "name": "MarkPanel_setMark",
+          "name": "Slot1_setMark",
           "size": "256",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -381122,7 +381122,7 @@
           "address": "712"
         },
         {
-          "name": "Slot2_showLayersForMode",
+          "name": "Slot1_showLayersForMode",
           "size": "292",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -382024,7 +382024,7 @@
           "address": "304"
         },
         {
-          "name": "Slot2_updateMarkAt4A8",
+          "name": "Slot1_updateMarkAt4A8",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -385681,7 +385681,7 @@
           "address": "0"
         },
         {
-          "name": "cEm00_updateKnockDrift",
+          "name": "cEma2_updateKnockDrift",
           "size": "940",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -394954,7 +394954,7 @@
           "address": "440"
         },
         {
-          "name": "Slot2_updateMarkAt4C0",
+          "name": "Slot1_updateMarkAt4C0",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -395500,7 +395500,7 @@
           "address": "744"
         },
         {
-          "name": "cEm00_stepFadeOutAndRelease",
+          "name": "cEma2_stepFadeOutAndRelease",
           "size": "164",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -396375,14 +396375,14 @@
           "address": "432"
         },
         {
-          "name": "Slot2_blinkMarksAt4A2",
+          "name": "Slot1_blinkMarksAt4A2",
           "size": "196",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "680"
         },
         {
-          "name": "Slot2_setMarkLayersAt464",
+          "name": "Slot1_setMarkLayersAt464",
           "size": "168",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -396758,14 +396758,14 @@
           "address": "328"
         },
         {
-          "name": "Slot2_blinkMarksAt4A6",
+          "name": "Slot1_blinkMarksAt4A6",
           "size": "196",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "576"
         },
         {
-          "name": "Slot2_setMarkLayersAt46C",
+          "name": "Slot1_setMarkLayersAt46C",
           "size": "168",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -400050,7 +400050,7 @@
           "address": "0"
         },
         {
-          "name": "Slot2_blinkMarks",
+          "name": "Slot1_blinkMarks",
           "size": "196",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -404993,7 +404993,7 @@
           "address": "0"
         },
         {
-          "name": "Slot2_hideBankLayerIds",
+          "name": "Slot1_hideBankLayerIds",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -406800,7 +406800,7 @@
           "address": "336"
         },
         {
-          "name": "Slot2_stepMarkSelector",
+          "name": "Slot1_stepMarkSelector",
           "size": "304",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -420146,7 +420146,7 @@
           "address": "600"
         },
         {
-          "name": "Slot2_selectMark",
+          "name": "Slot1_selectMark",
           "size": "264",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -441450,7 +441450,7 @@
       ],
       "functions": [
         {
-          "name": "Slot2_blinkMarkTick",
+          "name": "Slot1_blinkMarkTick",
           "size": "208",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -441528,7 +441528,7 @@
           "address": "0"
         },
         {
-          "name": "Slot2_setMarkLayers",
+          "name": "Slot1_setMarkLayers",
           "size": "168",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -474957,7 +474957,7 @@
       ],
       "functions": [
         {
-          "name": "cEm00_stepPatrolAttackDrop",
+          "name": "cEma2_stepPatrolAttackDrop",
           "size": "1652",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -475170,7 +475170,7 @@
       ],
       "functions": [
         {
-          "name": "cEm00_stepGrowlWhileActive",
+          "name": "cEma2_stepGrowlWhileActive",
           "size": "336",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -517220,7 +517220,7 @@
       ],
       "functions": [
         {
-          "name": "IntrCtl_enableVblankStart",
+          "name": "Timer0_intrHandler",
           "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -546378,7 +546378,7 @@
       ],
       "functions": [
         {
-          "name": "func_00332178",
+          "name": "DTX_Create",
           "size": "408",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -619281,7 +619281,7 @@
       ],
       "functions": [
         {
-          "name": "func_003999D0",
+          "name": "sceCdGetError",
           "size": "152",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -633986,7 +633986,7 @@
       ],
       "functions": [
         {
-          "name": "setD4_CHCR",
+          "name": "setD3_CHCR_3BA978",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {},

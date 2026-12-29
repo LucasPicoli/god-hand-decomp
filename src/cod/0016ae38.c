@@ -52,10 +52,10 @@ void func_0016AE38(cSubScrShopMain *self)
         func_0016BC78(self);
         break;
     case 4:
-        Obj0000_Set_Short_202(self);
+        func_0016BCA0(self);
         break;
     case 5:
-        Obj0000_Set_Short_204(self);
+        func_0016BCC0(self);
         break;
     case 7:
         if (D_007474A0.rep & MENU_KEY_RIGHT) {

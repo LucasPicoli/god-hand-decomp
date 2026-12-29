@@ -12,8 +12,8 @@ extern int  D_003F866C;      /* _sceCd_scmd_semid */
 extern int _sceCd_scmd_prechk(int cmd);
 extern int SignalSema(int sema);
 
-__attribute__((section(".text.func_003999D0")))
-int func_003999D0(void)
+__attribute__((section(".text.sceCdGetError")))
+int sceCdGetError(void)
 {
     int *rd;
     int r;

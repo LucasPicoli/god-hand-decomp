@@ -56,8 +56,8 @@ EnemyRec *EnemyBase_constructAimQuad5(EnemyRec *self)
 /* sn-2.95.3-136 */
 
 /* Show or hide the four scroll layers of a slot machine mark; showing also sets the mark's flag word (bit 15 start lit, bit 14 on). */
-__attribute__((section(".text.Slot2_setMarkLayersAt464")))
-void Slot2_setMarkLayersAt464(Slot1 *self, int show, int startLit)
+__attribute__((section(".text.Slot1_setMarkLayersAt464")))
+void Slot1_setMarkLayersAt464(Slot1 *self, int show, int startLit)
 {
     self->markFlag[3] = 0;
     if (startLit) {
@@ -84,8 +84,8 @@ void Slot2_setMarkLayersAt464(Slot1 *self, int show, int startLit)
 #define BLINK_COUNT    0x3FFF
 #define BLINK_DELAY    8
 
-__attribute__((section(".text.Slot2_blinkMarksAt4A2")))
-void Slot2_blinkMarksAt4A2(Slot1 *self)
+__attribute__((section(".text.Slot1_blinkMarksAt4A2")))
+void Slot1_blinkMarksAt4A2(Slot1 *self)
 {
     unsigned short *blink = &self->markFlag[3];
     unsigned int v = *blink;

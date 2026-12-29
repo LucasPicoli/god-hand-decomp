@@ -38,7 +38,7 @@
 #define EMA2_F_KISS      0x100          /* ckKiss reads this bit */
 /* Bit 0x40 has no name yet. func_00284AF8 sets it for appearance 14 and for
  * setData.flags bit 0x10000000 (0x285168, 0x285644), func_00285C58 sets it
- * at 0x285D48, and cEm00_stepPatrolAttackDrop and cEm00_updateKnockDrift
+ * at 0x285D48, and cEma2_stepPatrolAttackDrop and cEma2_updateKnockDrift
  * skip their tests of the player distance at 0x618 while it is set
  * (0x285F9C, 0x286140, 0x286898). */
 

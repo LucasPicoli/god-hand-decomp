@@ -19,8 +19,8 @@ extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 #define EM_FADE_STEP       0.1f
 
 /* Phase 0: start the death and flash the body. Phase 1: slow the animation to a stop, then release the enemy. */
-__attribute__((section(".text.cEm00_stepFadeOutAndRelease")))
-void cEm00_stepFadeOutAndRelease(cEm00 *self) {
+__attribute__((section(".text.cEma2_stepFadeOutAndRelease")))
+void cEma2_stepFadeOutAndRelease(cEm00 *self) {
     self->hitFlash = EM_HIT_FLASH_FULL;
     switch (self->step) {
     case 0:
