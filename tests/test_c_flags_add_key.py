@@ -122,7 +122,7 @@ class TestValidation:
         with pytest.raises(cm.BuildError, match="both"):
             cfg.compile_units
 
-    def test_the_vocabulary_holds_exactly_five_flags_today(self):
+    def test_the_vocabulary_holds_exactly_these_flags_today(self):
         """Widening this set needs a measured case. If this test fails, the
         change owes the record an argument for the new member.
 
@@ -166,10 +166,15 @@ class TestValidation:
         retail doesn't have, and the flag removes it without touching
         `.text`. `func_001ABE80` is its first unit. When it joined, no C unit changed its
         `.text` with it (3,798 then) and 29 of the 135 ee-2.9 C++ units did, so
-        it stays per-TU."""
+        it stays per-TU.
+
+        `-f=-fexceptions` joined for libgcc2.c's exception code, which gcc
+        itself builds with it (gcc/Makefile.in). Five ee-2.9-991111 C units
+        carry it; `get_reg_addr` is 29 for 34 instructions without it."""
         assert cm.SUPPORTED_C_FLAG_ADDS == frozenset(
             {GCSE, "-f=-ffast-math", "-f=-fno-rtti", "-f=-ftrapv",
-             "-f=-fmove-all-movables", "-f=-fno-exceptions"})
+             "-f=-fmove-all-movables", "-f=-fno-exceptions",
+             "-f=-fexceptions"})
 
 
 # --------------------------------------------------------------------------- #

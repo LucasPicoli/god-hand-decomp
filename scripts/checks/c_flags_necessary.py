@@ -17,7 +17,8 @@ This gate closes that hole in both directions.  For every TU that carries a
 key it compiles the TU twice through ``compile.py``'s own ``_cc`` — once as
 the build does, once with that ONE key neutralised and every other per-TU
 setting left alone — and fails when the two objects are byte-identical.  A
-flag that changes nothing is not evidence.
+flag that changes nothing is not evidence.  A TU that compiles with its key and
+not without it needs the key.
 
 The gate does NOT prove the flag is retail's.  The ELF byte gate proves that.
 The two together say: retail's bytes need this flag on this TU, and every
@@ -171,15 +172,26 @@ def check(cfg: cpy.Config, log: cpy.Logger, verbose: bool = False,
                 a = _compile(
                     dataclasses.replace(unit, obj=tdp / f"{i}-with.o"),
                     cfg, log)
-                b = _compile(
-                    dataclasses.replace(unit, obj=tdp / f"{i}-without.o",
-                                        **{key: ()}),
-                    cfg, log)
             except (cpy.BuildError, OSError) as exc:
                 # The compiler tree is installed (checked above), so a failed
                 # compile is a broken tree or a broken TU — never a skip.
                 print(f"c_flags_necessary: VOID — {unit.rel}: the compile "
                       f"failed while the compiler tree is installed: {exc}",
+                      file=sys.stderr)
+                return 2
+            try:
+                b = _compile(
+                    dataclasses.replace(unit, obj=tdp / f"{i}-without.o",
+                                        **{key: ()}),
+                    cfg, log)
+            except cpy.BuildError:
+                # The same source compiled a moment ago with the key, so the
+                # key is what lets it compile: that is load-bearing.
+                print(f"  ✓ {unit.rel}  [{key}: {flags}] does not compile "
+                      f"without it")
+                continue
+            except OSError as exc:
+                print(f"c_flags_necessary: VOID — {unit.rel}: {exc}",
                       file=sys.stderr)
                 return 2
             if a == b:
@@ -199,8 +211,7 @@ def check(cfg: cpy.Config, log: cpy.Logger, verbose: bool = False,
               "evidence. Remove the key, or show the byte it moves.")
         return 1
     print(f"c_flags_necessary: OK — {len(todo)} per-TU flag key(s) over "
-          f"{len({str(u.rel) for u, _ in todo})} TU(s), every one changes its "
-          f"object")
+          f"{len({str(u.rel) for u, _ in todo})} TU(s), every one is needed")
     return 0
 
 

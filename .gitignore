@@ -812,11 +812,16 @@
 !src/cod/00320388.c
 !src/cod/003203b0.c
 !src/cod/00320418.c
+!src/cod/00320440.c
 !src/cod/00320718.c
 !src/cod/00320720.c
 !src/cod/003209d0.c
 !src/cod/00320ae0.c
 !src/cod/00320ae8.c
+!src/cod/00320e18.c
+!src/cod/00320ff8.c
+!src/cod/00321500.cc
+!include/godhand/exception.h
 !src/cod/00321268.c
 !src/cod/003217f0.c
 !src/cod/00321938.c

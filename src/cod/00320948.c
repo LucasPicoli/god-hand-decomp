@@ -25,7 +25,14 @@ Boston, MA 02111-1307, USA.  */
    This exception does not however invalidate any other reasons why
    the executable file might be covered by the GNU General Public License.  */
 
+/* get_reg_addr from EGCS gcc/libgcc2.c as of gcc-mirror e6cfb550ab17 (1998-12-08), line 3596.
+ * Differences: it isn't static, word_type is long, frame_state is FrameState, NULL is 0 and
+ * abort is func_003A7B48.
+ * gcc builds its L_eh part with -fexceptions (gcc/Makefile.in line 1045 there), and so do we. */
 #include "godhand/ehFrameObj.h"
+#include "godhand/newlibStdlib.h"
+
+static inline int in_reg_window(int reg, FrameState *udata) { return 0; }
 
 /* Follows registers saved in another register to the one saved in memory and returns its address,
  * cfa plus offset; aborts for any other kind. */
@@ -34,13 +41,13 @@ long *get_reg_addr(unsigned int reg, FrameState *udata, FrameState *sub_udata)
 {
     while (udata->saved[reg] == REG_SAVED_REG) {
         reg = udata->reg_or_offset[reg];
+        if (in_reg_window(reg, udata)) {
+            udata = sub_udata;
+            sub_udata = 0;
+        }
     }
-    if (udata->saved[reg] == REG_SAVED_OFFSET) {
-        /* the slot is a byte offset from the frame address */
+    if (udata->saved[reg] == REG_SAVED_OFFSET)
         return (long *)(udata->cfa + udata->reg_or_offset[reg]);
-    }
-    /* abort. Upstream ignores its result. gcc builds this file with -fexceptions (Makefile.in),
-     * which keeps this a jal (0x3209BC) instead of a tail call; returning the result, undeclared
-     * and so an int, does the same without the flag. */
-    return (long *)func_003A7B48();
+    else
+        func_003A7B48();
 }

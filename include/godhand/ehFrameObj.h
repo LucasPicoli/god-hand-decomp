@@ -93,8 +93,11 @@ static __inline__ void *get_reg(unsigned int reg, FrameState *udata, FrameState 
     /* the slot is 64 bits, the address its low word */
     return (void *)(int)*get_reg_addr(reg, udata, sub_udata);
 }
-/* Copy register `reg` from frame udata's save slot to target_udata's (libgcc2.c copy_reg);
- * returns what the copy returns. */
-void *copy_reg(unsigned int reg, FrameState *udata, FrameState *target_udata);
+/* Copy register `reg` from frame udata's save slot to target_udata's (libgcc2.c copy_reg). */
+void copy_reg(unsigned int reg, FrameState *udata, FrameState *target_udata);
+/* Find the handler for a throw at pc; *udata_p goes in as the throw's frame state and comes back as
+ * that of the frame the handler's frame called (libgcc2.c throw_helper). */
+struct eh_context;
+void *throw_helper(struct eh_context *eh, void *pc, FrameState *my_udata, FrameState **udata_p);
 
 #endif

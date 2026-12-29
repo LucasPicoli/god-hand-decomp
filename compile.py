@@ -357,7 +357,7 @@ class Config:
             # `score_candidate` cannot see it: compare() reads .text.<name> only.
             # The strip leaves the reference UNDEFINED; ten lcf rows resolve it
             # (config/SLUS_215.03.lcf, "g++ 2.x C++ vtables"). Same class as
-            # strip_cxx_frame and strip_eh_table: opt-in, C++ TUs only.
+            # strip_cxx_frame and strip_eh_table: opt-in. This one is for C++ TUs only.
             strip_vt = raw.get("strip_cxx_vtable", False)
             if not isinstance(strip_vt, bool):
                 raise BuildError(
@@ -1286,9 +1286,16 @@ SUPPORTED_COMPILERS = frozenset(
 # is the same with and without it in `.text`.
 # Census: compile each C and C++ unit as built and again with the flag, and
 # compare the bytes of its `.text` sections.
+#
+# `-f=-fexceptions` is for the units of libgcc2.c's exception code. gcc builds
+# that part of the file with it (gcc/Makefile.in, line 1045 at gcc-mirror
+# e6cfb550ab17), and with it a call that ends a function stays a `jal`:
+# `get_reg_addr` (0x3209BC) and `copy_reg` (0x320A2C). Without it gcc makes that
+# a tail call. The compiler then also emits a frame table into `.data`, which
+# retail's split data already has, so such a unit carries `strip_cxx_frame` too.
 SUPPORTED_C_FLAG_ADDS = frozenset(
     {"-f=-fno-gcse", "-f=-ffast-math", "-f=-fno-rtti", "-f=-ftrapv",
-     "-f=-fmove-all-movables", "-f=-fno-exceptions"})
+     "-f=-fmove-all-movables", "-f=-fno-exceptions", "-f=-fexceptions"})
 
 # Closed vocabulary for the per-TU `c_flags_drop` key (Config.compile_units).
 #
@@ -1368,7 +1375,8 @@ class CompileUnit:
     # closed — see SUPPORTED_C_FLAG_ADDS.
     c_flags_add: tuple = ()
     # Strip the unconditional C++ DWARF frame .data block from this TU's .o
-    # (the frame data is provided by the data splat instead). C++ TUs only.
+    # (the frame data is provided by the data splat instead). C++ TUs, and C
+    # TUs built with -fexceptions.
     strip_cxx_frame: bool = False
     # Strip cc1plus's emitted .gcc_except_table block (blob supplies the
     # retail EH entries). C++ TUs only.

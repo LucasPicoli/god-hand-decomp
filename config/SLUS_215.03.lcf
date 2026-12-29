@@ -257,6 +257,17 @@ __eq__C9type_infoRC9type_info = 0x0031EE40;
 __tfv = 0x0031FB98;
 _vt$7filebuf       = 0x0045D220;
 
+/* The exception classes' vtables, destructors and type function, as __check_eh_spec,
+ * __throw_bad_cast and __throw_bad_typeid (0x00321500) use them. */
+_vt$9exception      = 0x00451288;
+_vt$13bad_exception = 0x00451270;
+_vt$8bad_cast       = 0x00451020;
+_vt$10bad_typeid    = 0x00451008;
+_$_13bad_exception  = 0x00321818;
+_$_8bad_cast        = 0x0031F3C8;
+_$_10bad_typeid     = 0x0031F330;
+__tf13bad_exception = 0x00321860;
+
 /* Two mangled destructor names for addresses this repo names `func_...`, and
  * the mangled spelling of `terminate` (config/symbol_addrs.txt:6079). All three
  * come from the same relocation join. */

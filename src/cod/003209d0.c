@@ -25,16 +25,17 @@ Boston, MA 02111-1307, USA.  */
    This exception does not however invalidate any other reasons why
    the executable file might be covered by the GNU General Public License.  */
 
-#include "godhand/criStm.h"
+/* copy_reg from EGCS gcc/libgcc2.c as of gcc-mirror e6cfb550ab17 (1998-12-08), line 3635.
+ * Differences: it isn't static, word_type is long, frame_state is FrameState and NULL is 0.
+ * gcc builds its L_eh part with -fexceptions (gcc/Makefile.in line 1045 there), and so do we. */
 #include "godhand/ehFrameObj.h"
+#include "godhand/newlibStdlib.h"
 
 __attribute__((section(".text.copy_reg")))
-void *copy_reg(unsigned int reg, FrameState *udata, FrameState *target_udata)
+void copy_reg(unsigned int reg, FrameState *udata, FrameState *target_udata)
 {
-    long *from = get_reg_addr(reg, udata, 0);
-    long *to = get_reg_addr(reg, target_udata, 0);
-    /* __builtin_dwarf_reg_size: signed compares in retail (slti) */
-    int n = ((int)reg <= 30) ? 16 : ((int)reg <= 63) ? 4 : 8;
-    /* memcpy. Upstream is void; the result is returned for the reason given in get_reg_addr */
-    return func_003A5148(to, from, n);
+    long *preg = get_reg_addr(reg, udata, 0);
+    long *ptreg = get_reg_addr(reg, target_udata, 0);
+
+    memcpy(ptreg, preg, __builtin_dwarf_reg_size(reg));
 }

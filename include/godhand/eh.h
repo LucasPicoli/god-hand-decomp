@@ -63,14 +63,9 @@ struct eh_context *eh_context_static(void);
 /* The current thread's context. */
 struct eh_context *__get_eh_context(void);
 
-/* The address of the current thread's exception info. */
-cp_eh_info **__get_eh_info(void);
-
 /* The address of the current thread's dynamic handler chain. */
 void ***__get_dynamic_handler_chain(void);
 
-/* Call the installed terminate handler (__terminate_func); never returns. */
-void terminate(void) __attribute__((noreturn));
 #endif
 
 /* One region of an old-model exception table. */
@@ -112,8 +107,27 @@ void *find_exception_handler(void *pc, exception_descriptor *table, __eh_info *e
                              int rethrow, int *cleanup);
 /* The handler of the narrowest old-model region of `table` that covers pc, or 0. */
 void *old_find_exception_handler(void *pc, old_exception_table *table);
+/* The address of the current thread's exception info. */
+cp_eh_info **__get_eh_info(void);
+/* The caught exception's info. A catch block calls it, and __exception_info gets its type from
+ * this declaration. */
+cp_eh_info *__start_cp_handler(void);
+/* Call the installed unexpected handler (__unexpected_func); never returns. */
+void unexpected(void) __attribute__((noreturn));
+#ifndef __cplusplus
+/* Call the installed terminate handler (__terminate_func); never returns. cc1plus declares it. */
+void terminate(void) __attribute__((noreturn));
+#endif
 /* Calls __terminate_func. */
 void __terminate(void);
+/* Throw or rethrow the current exception (libgcc2.c): __throw and __rethrow with the DWARF 2
+ * unwinder, the __sj pair with setjmp and longjmp. */
+void __throw(void);
+void __rethrow(void *index);
+void __sjthrow(void) __attribute__((noreturn));
+void __sjpopnthrow(void) __attribute__((noreturn));
+/* 1 when the current exception's language matches it to the catch type `rtime`. */
+int __eh_rtime_match(void *rtime);
 /* libgcc's empty function. */
 void func_00320AE0(void);
 /* The thrown object, converted to the catch clause's type, or 0 (tinfo2.cc). */
