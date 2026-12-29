@@ -1,9 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* MPEG-2 picture_coding_extension() -- Sony libmpeg ext.c::_pictureCodingExtension */
-
-#define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 
 __attribute__((section(".text._pictureCodingExtension")))
 int _pictureCodingExtension(MpegDec *v)

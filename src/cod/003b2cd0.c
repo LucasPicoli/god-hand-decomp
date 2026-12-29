@@ -2,6 +2,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/timerCounter.h"
 #include "godhand/sif.h"
+#include "godhand/eeRegs.h"
 
 extern void  sceSifExecRequest(void *sd);
 extern void  SleepThread(void);
@@ -85,7 +86,7 @@ int StartTimerSystemTime(void)
     int mode;
 
     state = DIntr();
-    mode = *(volatile int *)0x10001010;
+    mode = T2_MODE;
     if (mode & 0x80) {
         if (state != 0) {
             EIntr();

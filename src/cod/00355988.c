@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/eeRegs.h"
 
 #include "godhand/sftim.h"
 
@@ -11,10 +12,6 @@ typedef struct {
 
 extern void scTag2(void *p, unsigned int a, unsigned int b, unsigned int c);
 extern void func_00355880(unsigned int chcr);   /* setD4_CHCR */
-
-#define D4_MADR (*(volatile unsigned int *) 0x1000B410)
-#define D4_QWC  (*(volatile unsigned int *) 0x1000B420)
-#define D4_TADR (*(volatile unsigned int *) 0x1000B430)
 
 __attribute__((section(".text.viBufReset")))
 int viBufReset(ViBuf *b)
@@ -49,7 +46,7 @@ int viBufReset(ViBuf *b)
                ((i << 11) + (int)b->base) & 0x0FFFFFFF, 3, 0x80);
     }
     scTag2((char *) b->tagp + i * 16, b->tagp & 0x0FFFFFFF, 2, 0);
-    qwc = (volatile unsigned int *) 0x1000B420;
+    qwc = &D4_QWC;
     madr = (int)b->base & 0x0FFFFFFF;
     tadr = b->tagp & 0x0FFFFFFF;
     *qwc = 0;

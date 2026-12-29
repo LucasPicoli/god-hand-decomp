@@ -1,13 +1,6 @@
 /* cygnus-2.96: IPU FIFO DMA restart. */
+#include "godhand/eeRegs.h"
 
-/* EE registers: IPU command and control, DMA channel 3 (from IPU), channel 4 (to IPU). */
-#define IPU_CMD     (*(volatile unsigned int *)0x10002000)
-#define IPU_CTRL    (*(volatile int *)0x10002010)
-#define D3_MADR     (*(volatile unsigned int *)0x1000B010)
-#define D3_QWC      (*(volatile unsigned int *)0x1000B020)
-#define D4_MADR     (*(volatile unsigned int *)0x1000B410)
-#define D4_QWC      (*(volatile unsigned int *)0x1000B420)
-#define D4_TADR     (*(volatile unsigned int *)0x1000B430)
 #include "godhand/sftim.h"
 
 extern void WaitSema(int s);
@@ -90,10 +83,10 @@ int viBufRestartDMA(ViBuf *vb)
         D3_QWC = vb->f30;
         setD3_CHCR(vb->f34 | 0x100);
     }
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     IPU_CMD = bp;
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     D4_MADR = madr;
     D4_TADR = addr;

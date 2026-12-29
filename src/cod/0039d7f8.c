@@ -1,15 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _slice0 */
-
-#define D3_QWC   (*(volatile unsigned int *)0x1000B020)
-#define D4_CHCR  (*(volatile unsigned int *)0x1000B400)
-#define D4_QWC   (*(volatile unsigned int *)0x1000B420)
-#define IPU_CTRL (*(volatile unsigned int *)0x10002010)
-#define IPU_BP   (*(volatile unsigned int *)0x10002020)
-#define IPU_TOP  (*(volatile long long *)0x10002030)
 
 extern void _waitIpuIdle(void *s);
 extern void _sceMpegStopIpuDma(void);
@@ -47,7 +41,7 @@ int _slice0(MpegDec *s, int nmb)
         ok = 1;
         s->mc[s->mcSet].skipped = 0;
         _waitIpuIdle(s);
-        while (D3_QWC != 0 && (IPU_CTRL & 0x4000) == 0) {
+        while (D3_QWC != 0 && (IPU_CTRL & IPU_CTRL_ECD) == 0) {
 
                 if (D4_QWC == 0 && (D4_CHCR & 0x100) == 0)
                     _sceMpegDispatchMpegCbNodata(s->mp);
@@ -71,7 +65,7 @@ int _slice0(MpegDec *s, int nmb)
             v = 0x20;
         }
         s->bitCount = v;
-        if ((IPU_CTRL & 0x4000) != 0) {
+        if ((IPU_CTRL & IPU_CTRL_ECD) != 0) {
             _sceMpegErrorBdec(s);
             ok = 0;
         }

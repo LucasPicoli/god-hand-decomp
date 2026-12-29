@@ -1,13 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
-#include "godhand/eetypes.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 */
-
-
-#define D2_CHCR (*(volatile unsigned int *)0x1000A000)
-#define D2_MADR (*(volatile unsigned int *)0x1000A010)
-#define D2_QWC  (*(volatile unsigned int *)0x1000A020)
 
 extern void func_003B1F28(const char *fmt);
 

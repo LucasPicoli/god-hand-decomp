@@ -1,17 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, output.o :: _cpr8 */
-
-#define D8_CHCR (*(volatile unsigned int *)0x1000D000)
-#define D8_MADR (*(volatile unsigned int *)0x1000D010)
-#define D8_QWC  (*(volatile unsigned int *)0x1000D020)
-#define D8_SADR (*(volatile unsigned int *)0x1000D080)
-#define D9_CHCR (*(volatile unsigned int *)0x1000D400)
-#define D9_MADR (*(volatile unsigned int *)0x1000D410)
-#define D9_QWC  (*(volatile unsigned int *)0x1000D420)
-#define D9_SADR (*(volatile unsigned int *)0x1000D480)
 
 __attribute__((section(".text._cpr8")))
 void _cpr8(MpegDec *dec, MpegPic *pic)

@@ -1,4 +1,5 @@
 /* sce302_libmpeg :: _sceMpegGetBits. */
+#include "godhand/eeRegs.h"
 
 extern void _waitIpuIdle(void *);
 extern long long _sceMpegWaitIpuIdle64(void *);
@@ -12,7 +13,7 @@ unsigned int _sceMpegNextBit(void *a0, int n)
 
     _waitIpuIdle(a0);
     if (*(int *)((char *)a0 + 0x828) != 0 || *(int *)((char *)a0 + 0x84C) < n) {
-        *(volatile int *)0x10002000 = 0x40000000;
+        IPU_CMD = 0x40000000;
         *(int *)((char *)a0 + 0x828) = 0;
         *(int *)((char *)a0 + 0x82C) = 0x40000000;
         *(int *)((char *)a0 + 0x848) = (int)_sceMpegWaitIpuIdle64(a0);
@@ -20,7 +21,7 @@ unsigned int _sceMpegNextBit(void *a0, int n)
     bits = (unsigned int)*(int *)((char *)a0 + 0x848) >> (0x20 - n);
     cmd = n | 0x40000000;
     *(int *)((char *)a0 + 0x84C) = 0x20;
-    *(volatile int *)0x10002000 = cmd;
+    IPU_CMD = cmd;
     op = cmd & 0xF0000000;
     *(int *)((char *)a0 + 0x82C) = op;
     if (op == 0x20000000) {

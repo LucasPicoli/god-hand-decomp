@@ -2,6 +2,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 extern void sceIpuSync(int, int);
 
@@ -11,24 +12,23 @@ void _clearEach(MpegDec *m) {
     m->cmdIdle = 1;
     m->dcReset = 0;
     oldstat = DIntr();
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 | 0x10000;
-    *(volatile unsigned int *)0x1000B000 = 0;
-    *(volatile unsigned int *)0x1000B400 = 0;
-    *(volatile unsigned int *)0x1000D400 = 0;
-    *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 & 0xFFFEFFFFU;
+    D_ENABLEW = D_ENABLER | 0x10000;
+    D3_CHCR = 0;
+    D4_CHCR = 0;
+    D9_CHCR = 0;
+    D_ENABLEW = D_ENABLER & 0xFFFEFFFFU;
     if (oldstat != 0) EIntr();
-    *(volatile unsigned int *)0x1000B020 = 0;
-    *(volatile unsigned int *)0x1000B420 = 0;
-    *(volatile unsigned int *)0x1000D420 = 0;
-    *(volatile unsigned int *)0x10002010 = 0x40000000;
+    D3_QWC = 0;
+    D4_QWC = 0;
+    D9_QWC = 0;
+    IPU_CTRL = IPU_CTRL_RST;
     sceIpuSync(0, 0);
 }
 
 __attribute__((section(".text._clearOnce")))
 void _clearOnce(MpegDec *m) {
     int mode;
-    *(volatile unsigned int *)0x10002010 =
-        (*(volatile unsigned int *)0x10002010 & 0xFF7FFFFFU) | 0x800000;
+    IPU_CTRL = (IPU_CTRL & 0xFF7FFFFFU) | 0x800000;
     mode = m->uncached_mode;
     if (mode == 0) {
         int spr = 0x70000000;
@@ -91,8 +91,8 @@ void receiveDataFromIPU(unsigned int addr, int size) {
     } else {
         addr &= 0x0FFFFFFFU;
     }
-    *(volatile unsigned int *)0x1000B010 = addr;
-    *(volatile unsigned int *)0x1000B020 = size >> 4;
-    *(volatile unsigned int *)0x1000B000 = 0x100;
+    D3_MADR = addr;
+    D3_QWC = size >> 4;
+    D3_CHCR = 0x100;
     if (oldstat != 0) EIntr();
 }

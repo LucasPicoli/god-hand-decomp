@@ -1,5 +1,6 @@
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
+#include "godhand/eeRegs.h"
 extern void SdeStrReport(void);
 extern void func_0037C930(void);
 extern void func_003754A8(SndTiming *sys);
@@ -26,7 +27,7 @@ void func_00375380(void)
         func_00375500();
         sys->unk84 = 0;
     }
-    start = *(volatile int *)0x10000800;
+    start = T1_COUNT;
     sys->frame++;
     SdeRndGet();
     SdeStrReport();
@@ -44,7 +45,7 @@ void func_00375380(void)
     for (i = 0; i < 3; i++) {
         func_00372CB0(&D_0076A600[i]);
     }
-    now = *(volatile int *)0x10000800;
+    now = T1_COUNT;
     if (now < start) {
         sys->time = 0;
     } else {

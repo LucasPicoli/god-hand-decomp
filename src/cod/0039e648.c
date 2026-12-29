@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 extern void _waitIpuIdle(void *s);
 extern long long _sceMpegWaitIpuIdle64(void *s);
@@ -84,12 +85,12 @@ int _sceMpegMbAddressIncrement(MpegDec *s)
     do {
         _waitIpuIdle(s);
         cmd = 0x30000000;
-        *(volatile unsigned int *)0x10002000 = cmd;
+        IPU_CMD = cmd;
         s->cmd = cmd;
         s->cmdIdle = 0;
         v = _sceMpegWaitIpuIdle64(s);
-        bp = *(volatile unsigned int *)0x10002020;
-        top = *(volatile long long *)0x10002030;
+        bp = IPU_BP;
+        top = IPU_TOP;
         s->bits = (int)top; /* cast: the low word of IPU_TOP */
         if (top < 0) {
             s->bitCount = (0x20 - (bp & 0x1F)) & 0x1F;

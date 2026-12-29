@@ -1,10 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* MPEG-2 sequence_extension() -- Sony libmpeg ext.c::_sequenceExtension */
-
-#define IPU_CTRL (*(volatile unsigned int *)0x10002010)
 
 __attribute__((section(".text._sequenceExtension")))
 void _sequenceExtension(MpegDec *v)

@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eetypes.h"
 #include "godhand/libgraph.h"
+#include "godhand/eeRegs.h"
 
 extern sceGsGParam *GetD003F8560_395388(void);
 extern u_long GsPutIMR(u_long imr);
@@ -16,10 +17,10 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmode)
     switch (mode) {
     case 0:
         gp = GetD003F8560_395388();
-        *(volatile u_long *)0x12001000 = 0x200;
+        GS_CSR = 0x200;
         gp->sceGsInterMode = inter;
         gp->sceGsOutMode = omode;
-        ver = (u_short)((*(volatile u_long *)0x12001000 >> 16) & 0xFF);
+        ver = (u_short)((GS_CSR >> 16) & 0xFF);
         gp->sceGsVersion = ver;
         GsPutIMR(0xFF00);
         gp->sceGsFFMode = (ffmode != 0);
@@ -32,14 +33,14 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmode)
         SetGsCrt(inter & 1, omode & 0xFF, ffmode & 1);
         break;
     case 1:
-        *(volatile u_long *)0x12001000 = 0x100;
+        GS_CSR = 0x100;
         break;
     case 5:
         gp = GetD003F8560_395388();
         gp->sceGsFFMode = (ffmode != 0);
         gp->sceGsInterMode = inter;
         gp->sceGsOutMode = omode;
-        ver = (u_short)((*(volatile u_long *)0x12001000 >> 16) & 0xFF);
+        ver = (u_short)((GS_CSR >> 16) & 0xFF);
         gp->sceGsVersion = ver;
         SetGsCrt(inter & 1, omode & 0xFF, ffmode & 1);
         break;

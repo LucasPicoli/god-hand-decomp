@@ -2270,7 +2270,7 @@ extern int D_00747AA8;
 extern int D_00747B14;
 extern char D_00747B20[];
 extern int D_00752CF0;
-extern int D_00752CF8; /* timer-0 counts MoveObj took */
+extern int D_00752CF8; /* timer 1 counts MoveObj took */
 extern int D_00752CFC;
 extern int D_00752D00;
 extern int D_00752D08;

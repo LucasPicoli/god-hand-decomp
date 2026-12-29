@@ -3,15 +3,13 @@
 /* cygnus-2.96 */
 
 #include "godhand/sftim.h"
+#include "godhand/eeRegs.h"
 
 extern int WaitSema(int sid);
 extern int SignalSema(int sid);
 extern void func_00355880(unsigned int chcr);
 extern int getFIFOindex(ViBuf *b, unsigned int madr);
 extern void scTag2(void *p, unsigned int a, unsigned int b, unsigned int c);
-
-#define D4_CHCR (*(volatile unsigned int *) 0x1000B400)
-#define D4_MADR (*(volatile unsigned int *) 0x1000B410)
 
 __attribute__((section(".text.viBufAddDMA")))
 int viBufAddDMA(ViBuf *b)

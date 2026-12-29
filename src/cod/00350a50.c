@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/mwsfd.h"
 #include "godhand/MpvHandle.h"
+#include "godhand/eeRegs.h"
 
 extern int WaitSema(int sid);
 extern int SignalSema(int sid);
@@ -40,16 +41,6 @@ int sfmpv_IsVbvEnough(SftimHn *hn)
 
 extern void func_00355880(unsigned int chcr);   /* setD4_CHCR */
 
-#define D3_CHCR    (*(volatile unsigned int *) 0x1000B000)
-#define D3_MADR    (*(volatile unsigned int *) 0x1000B010)
-#define D3_QWC     (*(volatile unsigned int *) 0x1000B020)
-#define D4_CHCR    (*(volatile unsigned int *) 0x1000B400)
-#define D4_MADR    (*(volatile unsigned int *) 0x1000B410)
-#define D4_QWC     (*(volatile unsigned int *) 0x1000B420)
-#define D4_TADR    (*(volatile unsigned int *) 0x1000B430)
-#define VIF1_STAT  (*(volatile unsigned int *) 0x10002010)
-#define VIF1_FBRST (*(volatile unsigned int *) 0x10002020)
-
 __attribute__((section(".text.viBufStopDMA")))
 int viBufStopDMA(ViBuf *b)
 {
@@ -60,14 +51,14 @@ int viBufStopDMA(ViBuf *b)
     b->f20 = D4_TADR;
     b->f24 = D4_QWC;
     b->f28 = D4_CHCR;
-    while ((VIF1_STAT & 0xF0) != 0) {
+    while ((IPU_CTRL & 0xF0) != 0) {
     }
     setD3_CHCR(0);
     b->f2C = D3_MADR;
     b->f30 = D3_QWC;
     b->f34 = D3_CHCR;
-    b->f38 = VIF1_FBRST;
-    b->f3C = VIF1_STAT;
+    b->f38 = IPU_BP;
+    b->f3C = IPU_CTRL;
     SignalSema(b->sema);
     return 1;
 }

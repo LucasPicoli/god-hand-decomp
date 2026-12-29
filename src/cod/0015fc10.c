@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 extern int sceGsSyncPath(int a0, int a1);
 extern void classCFILTER_TAG_initialize(void *);
@@ -31,12 +32,12 @@ void func_0015FC10(void) {
     } while (D_00566E30 != 0);
 
     base = &D_00747A2C;
-    D_00752D08 = *(volatile int *)0x10000800;
+    D_00752D08 = T1_COUNT;
 
     if ((base[1] & 0x04000000) == 0) {
         classCFILTER_TAG_initialize(&D_00586C00);
         classCFILTER_TAG_Filter_main(&D_00586C00);
     }
 
-    D_00752D08 = D_00752D08 - *(volatile int *)0x10000800;
+    D_00752D08 = D_00752D08 - T1_COUNT;
 }

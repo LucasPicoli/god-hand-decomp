@@ -8,6 +8,7 @@
 #include "godhand/cGame.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 extern float *cRoomJump_getRecord(cRoomJump *self, unsigned short id, unsigned char kind);
 extern int D_0061A990;
@@ -190,7 +191,7 @@ __attribute__((section(".text.cGame_gameLoop")))
 void cGame_gameLoop(cGame *self) {
     GameSys *sys = &D_00747A2C;
     GameWork *w;
-    int start = *(volatile int *)CGAME_TIMER_COUNT;
+    int start = T1_COUNT;
     int idle;
     D_00752CF0 = start;
     if ((sys->flags & 0x800) != 0) {
@@ -221,5 +222,5 @@ void cGame_gameLoop(cGame *self) {
     Move();
     D_005CAFF4 = 0;
     Trans();
-    D_00752CF0 = D_00752CF0 - *(volatile int *)CGAME_TIMER_COUNT;
+    D_00752CF0 = D_00752CF0 - T1_COUNT;
 }

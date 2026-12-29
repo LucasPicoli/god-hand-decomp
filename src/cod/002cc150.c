@@ -6,6 +6,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/gameWork.h"
+#include "godhand/eetypes.h"
 
 #define LISTEN_AT_CAMERA  0
 #define LISTEN_AT_PLAYER  1
@@ -14,9 +15,6 @@
 #define LISTEN_HEAD_HEIGHT  1.5f        /* the ear's height above the player's origin, and the point it faces */
 #define LISTEN_EAR_BACK     (-0.1f)     /* the ear sits just behind the player's head */
 #define LISTEN_HALF         0.5f        /* LISTEN_BETWEEN: halfway between the camera and the player */
-
-/* The SDK's quadword type: the listener copies the camera's eye with one lq/sq. */
-typedef int u_long128 __attribute__((mode(TI)));
 
 
 /* Set m to the identity matrix. */
@@ -72,6 +70,7 @@ void cSnd_UpdateListener(cSnd *self)
     }
     switch (mode) {
     case LISTEN_AT_CAMERA:
+        /* casts: retail copies the camera's eye as one quadword (lq, sq) */
         *(u_long128 *)&self->listenPos = *(u_long128 *)&D_005CAFF0->eye;
         func_0030A548(self->listenMtx, D_005CAFF0->mtx[5]);
         break;

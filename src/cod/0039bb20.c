@@ -2,19 +2,8 @@
 #include "godhand/gameWork.h"
 #include "godhand/eeKernel.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
-#define IPU_CMD     (*(volatile unsigned int *)0x10002000)
-#define IPU_CTRL    (*(volatile int *)0x10002010)
-#define D3_CHCR     (*(volatile unsigned int *)0x1000B000)
-#define D3_MADR     (*(volatile unsigned int *)0x1000B010)
-#define D3_QWC      (*(volatile unsigned int *)0x1000B020)
-#define D4_CHCR     (*(volatile unsigned int *)0x1000B400)
-#define D4_MADR     (*(volatile unsigned int *)0x1000B410)
-#define D4_QWC      (*(volatile unsigned int *)0x1000B420)
-#define D_STAT      (*(volatile unsigned int *)0x1000E010)
-
-#define IPU_CTRL_ECD    0x4000          /* error code detected */
-#define IPU_CTRL_RST    0x40000000
 #define IPU_CMD_CSC     0x70000000
 #define DMA_CH_IPU_FROM 3
 #define DMA_CH_IPU_TO   4
@@ -27,7 +16,7 @@ static __inline__ void MpegCsc_run(MpegDec *dec, unsigned int buf, int mbCount)
     unsigned int cmd;
     int oldstat;
 
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     oldstat = DIntr();
     D3_MADR = buf & 0x0FFFFFFF;
@@ -46,7 +35,7 @@ static __inline__ void MpegCsc_run(MpegDec *dec, unsigned int buf, int mbCount)
     _sceMpegDispatchMpegCallback(dec->mp, &cb.type);
     while (D3_CHCR >> 8 & 1)
         ;
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
 }
 
@@ -68,12 +57,12 @@ void _sceMpegCscStoreRefImage(MpegDec *dec, MpegPic *pic)
     if (IPU_CTRL & IPU_CTRL_ECD)
         IPU_CTRL = IPU_CTRL_RST;
     oneCmd = mbCount < 0x400;
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     IPU_CMD = 0;
     dec->cmdIdle = 1;
     dec->cmd = 0;
-    while (IPU_CTRL < 0)
+    while (IPU_BUSY)
         ;
     FlushCache(0);
     rest.qwc = mbCount * 0x18;

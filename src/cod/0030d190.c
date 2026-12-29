@@ -7,6 +7,7 @@
 #include "godhand/SndSlot.h"
 #include "godhand/sync.h"
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 /* Once the current slot's stream header is in, read its format into the slot info and rebuild the page. */
 __attribute__((section(".text.MenuCtl_readSlotStreamInfo")))
@@ -100,17 +101,15 @@ int SndSlot_startFromDesc(SndVoice *v)
     return 0;
 }
 
-#define EE_INTC_MASK  ((volatile unsigned int *)0x10000010)
-#define INTC_VBLANK_START_MASK  0x400   /* VBLANK start enable bit of the INTC mask */
-
-/* Count the call, flush the sound state when the mode word is 1, then unmask the INTC bit and enable interrupts; returns 0. */
+/* Timer 0's interrupt handler (0x30D1F8 installs it): count the call, flush the sound state when
+ * the mode word is 1, then clear the timer's compare flag and enable interrupts; returns 0. */
 __attribute__((section(".text.IntrCtl_enableVblankStart")))
 int IntrCtl_enableVblankStart(void)
 {
     D_00753D88++;
     if ((D_00747A18 ^ 1) == 0)
         func_002CA690(&D_005FEE00);
-    *EE_INTC_MASK |= INTC_VBLANK_START_MASK;
+    T0_MODE |= T_MODE_EQUF;
     GH_SYNC();
     GH_EI();
     return 0;

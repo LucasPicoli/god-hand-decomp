@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: _motionVector */
 
@@ -12,12 +13,12 @@ extern long long _sceMpegWaitIpuIdle64(void *s);
         long long top_;                                                 \
         unsigned int bp_;                                               \
         _waitIpuIdle(s);                                                \
-        *(volatile unsigned int *)0x10002000 = (cmd);                   \
+        IPU_CMD = (cmd);                                                \
         *(int *)(s + 0x828) = 0;                                        \
         *(int *)(s + 0x82C) = 0x30000000;                               \
         v_ = _sceMpegWaitIpuIdle64(s);                                  \
-        bp_ = *(volatile unsigned int *)0x10002020;                     \
-        top_ = *(volatile long long *)0x10002030;                       \
+        bp_ = IPU_BP;                                                   \
+        top_ = IPU_TOP;                                                 \
         *(int *)(s + 0x848) = (int)top_;                                \
         if (top_ < 0)                                                   \
             *(int *)(s + 0x84C) = (0 - (bp_ & 0x1F)) & 0x1F;            \

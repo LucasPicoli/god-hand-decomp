@@ -12,11 +12,6 @@
 #define TC_RUN              1       /* flags bit: counter is running */
 #define TC_HANDLER          2       /* flags bit: a handler is set */
 
-#define T2_COUNT (*(volatile unsigned int *)0x10001000)  /* cast: the register at this address */
-#define T2_MODE  (*(volatile unsigned int *)0x10001010)  /* cast: the register at this address */
-#define T2_MODE_EQUF    0x400   /* the compare value was reached; writing 1 clears it */
-#define T2_MODE_OVFF    0x800   /* the count overflowed; writing 1 clears it */
-
 /* volatile: these five are the state the library shares between interrupt handlers and its other
  * callers: timer 2's writes id, overflow, used and handling, and the SIF ones write id, serial and
  * used through iSetTimerAlarm (0x3B2DC8, 0x3B2F28). No access needs it to be correct: each runs in

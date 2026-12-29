@@ -1,15 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 — SCE libmpeg 3.0.2, mpc.o :: dmaRefImage */
 #include <godhand/sync.h>
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
-
-#define D9_CHCR (*(volatile unsigned int *)0x1000D400)
-#define D9_QWC  (*(volatile unsigned int *)0x1000D420)
-#define D9_TADR (*(volatile unsigned int *)0x1000D430)
-#define D9_SADR (*(volatile unsigned int *)0x1000D480)
 
 #define DMATAG(addr, id, qwc) \
     (((unsigned long long)((unsigned int)(addr) & 0x0FFFFFFF) << 32) | ((unsigned long long)(id) << 28) | (unsigned long long)(qwc))

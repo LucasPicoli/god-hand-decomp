@@ -3375,6 +3375,7 @@
 !include/godhand/devPath.h
 !include/godhand/ac3Hdr.h
 !include/godhand/timerCounter.h
+!include/godhand/eeRegs.h
 !include/godhand/sftrnHn.h
 !include/godhand/sfdSys.h
 !include/godhand/seqTrack.h

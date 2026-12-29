@@ -2,13 +2,9 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/eeRegs.h"
 
 /* MPEG-2 sequence_header() -- Sony libmpeg ext.c::_sequenceHeader */
-
-#define IPU_CMD  (*(volatile unsigned int *)0x10002000)
-#define D4_CHCR  (*(volatile unsigned int *)0x1000B400)
-#define D4_MADR  (*(volatile unsigned int *)0x1000B410)
-#define D4_QWC   (*(volatile unsigned int *)0x1000B420)
 
 __attribute__((section(".text._sequenceHeader")))
 void _sequenceHeader(MpegDec *v)

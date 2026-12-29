@@ -46,8 +46,6 @@ extern int (*D_003C81C0)(int arg);      /* user callback of the vsync step */
 extern char D_003C81D0[];               /* the safe server's 0x800-byte stack */
 extern unsigned short D_003C81C4;       /* GS BGCOLOR debug tint */
 
-#define GS_BGCOLOR (*(volatile unsigned long *)0x120000E0)
-
 extern void SleepThread_3252E0(void);
 extern void ExitDeleteThread(void);
 

@@ -5,10 +5,9 @@
 #include "godhand/cMovie.h"
 #include "godhand/sync.h"
 #include "godhand/vblank.h"
+#include "godhand/eeRegs.h"
 
-#define GS_CSR      ((volatile unsigned long *)0x12001000)
 #define GS_CSR_FIELD_SHIFT 13
-#define EE_T0_COUNT ((volatile int *)0x10000000)
 
 /* Sends the waiting packet once GIF is idle and at least limit vblanks have
  * passed. A macro, not an inline function: retail reads limit after the DMA
@@ -36,10 +35,10 @@ int func_0030B148(void)
         VBLANK_SEND_PACKET(0)
         if (D_003C3CD4 != 0) {
             D_003C3CD4 = 0;
-            *EE_T0_COUNT = 0;
+            T0_COUNT = 0;
         }
     }
-    D_007474A0.field = (*GS_CSR >> GS_CSR_FIELD_SHIFT) & 1;
+    D_007474A0.field = (GS_CSR >> GS_CSR_FIELD_SHIFT) & 1;
     GH_SYNC();
     GH_EI();
     return 1;

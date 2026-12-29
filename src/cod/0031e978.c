@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeKernel.h"
 #include "godhand/sif.h"
+#include "godhand/eeRegs.h"
 
 extern void __unpack_d(long long *, void *);
 extern void _waitIpuIdle(void);
@@ -31,7 +32,7 @@ void _sceMpegFlushBuf(char *a0, unsigned int a1) {
     unsigned int v;
     _waitIpuIdle();
     v = a1 | 0x40000000;
-    *(volatile unsigned int *)0x10002000 = v;
+    IPU_CMD = v;
     v = v & 0xF0000000;
     *(int *)(a0 + 0x82C) = v;
     if (v == 0x20000000) {

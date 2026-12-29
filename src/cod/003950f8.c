@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/vu0.h"
+#include "godhand/eeRegs.h"
 
 __attribute__((section(".text.sceGsSyncPath")))
 int sceGsSyncPath(void) {
@@ -9,22 +10,22 @@ int sceGsSyncPath(void) {
 
     do {
         unsigned int t;
-        t = *(volatile unsigned int *)0x10009000;
+        t = D1_CHCR;
         flags = 0;
         if (t & 0x100) {
             flags = 1;
         }
-        if (*(volatile unsigned int *)0x1000A000 & 0x100) {
+        if (D2_CHCR & 0x100) {
             flags |= 2;
         }
-        if (*(volatile unsigned int *)0x10003C00 & 3) {
+        if (VIF1_STAT & 3) {
             flags |= 4;
         }
         VU0_CFC2_NI(vi29, 29);
         if (vi29 & 0x100) {
             flags |= 8;
         }
-        if (*(volatile unsigned int *)0x10003020 & 0xC00) {
+        if (GIF_STAT & 0xC00) {
             flags |= 0x10;
         }
     } while (flags != 0);

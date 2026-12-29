@@ -3,6 +3,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/timerCounter.h"
 #include "godhand/newlibString.h"
+#include "godhand/eeRegs.h"
 
 extern TimerCounter D_00781C40[128];
 

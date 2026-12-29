@@ -5,8 +5,6 @@
 #include <godhand/sync.h>
 #include "godhand/eetypes.h"
 
-typedef int u_long128 __attribute__((mode(TI)));
-
 typedef struct {
     u_long NLOOP:15;
     u_long EOP:1;

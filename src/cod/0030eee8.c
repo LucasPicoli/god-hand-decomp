@@ -1,5 +1,5 @@
 /* sn-2.95.3-136: Move, the per-frame game update: runs every subsystem's move in order and records the elapsed
- * timer-0 counts of the first step and of the whole frame. */
+ * timer 1 counts of the first step and of the whole frame. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cScenario.h"
 #include "godhand/cSnd.h"
@@ -12,8 +12,7 @@
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
 #include "godhand/cCollisionScroll.h"
-
-#define T0_COUNT (*(volatile int *)0x10000800)
+#include "godhand/eeRegs.h"
 
 extern void *D_003C2648;
 extern void *D_003C23A4;
@@ -44,9 +43,9 @@ __attribute__((section(".text.Move")))
 void Move(void)
 {
     D_00752D44 = D_00752CF0;
-    D_00752CFC = T0_COUNT;
+    D_00752CFC = T1_COUNT;
     func_002B9D58(&D_005E8040);
-    D_00752CFC -= T0_COUNT;
+    D_00752CFC -= T1_COUNT;
     ListOwner_updateFollowFocus(&D_005CAE50);
     func_002D9BE0(D_0061A990);
     func_00296530(D_00586AF0);
@@ -71,5 +70,5 @@ void Move(void)
     func_001FE748(&D_00580D20);
     func_001FE748(&D_005864E0);
     InitSubsystemGroup_2CA518(&D_005FEE00);
-    D_00752D44 -= T0_COUNT;
+    D_00752D44 -= T1_COUNT;
 }

@@ -2,6 +2,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
+#include "godhand/eeRegs.h"
 
 extern unsigned char D_00766C28[0x48];
 extern void sceMpegInit(void);
@@ -61,14 +62,11 @@ void sfmpv_SetSkipTtu(SftimHn *hn)
 
 /* cygnus-2.96 matched TU. */
 
-#define D_ENABLER (*(volatile unsigned int *) 0x1000F520)
-#define D_ENABLEW (*(volatile unsigned int *) 0x1000F590)
-
 __attribute__((section(".text.func_00355880")))
 void func_00355880(unsigned int chcr) {
     DIntr();
     D_ENABLEW = D_ENABLER | 0x00010000;
-    *(volatile unsigned int *) 0x1000B400 = chcr;
+    D4_CHCR = chcr;
     D_ENABLEW = D_ENABLER & 0xFFFEFFFF;
     EIntr();
 }

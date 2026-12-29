@@ -1,14 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/eeRegs.h"
 
 /* ee-2.9-991111 */
 
 typedef struct {
     unsigned char b[0x14];
 } sceDmaEnv;
-
-#define D_CTRL (*(volatile unsigned int *)0x1000E000)
-#define D_STAT (*(volatile unsigned int *)0x1000E010)
 
 extern void memclr(sceDmaEnv *env, int size);
 extern int  sceDmaPutEnv(sceDmaEnv *env);

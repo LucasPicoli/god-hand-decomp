@@ -1,6 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eetypes.h"
 #include "godhand/libgraph.h"
+#include "godhand/eeRegs.h"
 
 extern sceGsGParam *GetD003F8560_395388(void);
 extern void VSync(void);
@@ -18,7 +19,7 @@ int sceGsSyncV(int mode)
         if (gp->sceGsInterMode != 1) {
             return 1;
         }
-        csr0 = (*(volatile u_long *)0x12001000 >> 13) & 1;
+        csr0 = (GS_CSR >> 13) & 1;
         return (int)csr0;
     } else {
         long csr1;

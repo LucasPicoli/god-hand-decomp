@@ -3,6 +3,8 @@
 #include "godhand/sync.h"
 #include "godhand/eeKernel.h"
 #include "godhand/eetypes.h"
+#include "godhand/eeRegs.h"
+
 
 __attribute__((section(".text.VSync")))
 void VSync(void)
@@ -10,16 +12,16 @@ void VSync(void)
     int stat;
 
     stat = DIntr();
-    *(volatile u_int *)0x1000F000 = 4;
+    INTC_STAT = 4;
     GH_SYNC();
     if (stat) {
         EIntr();
     }
-    while ((*(volatile u_int *)0x1000F000 & 4) == 0) {
+    while ((INTC_STAT & 4) == 0) {
         ;
     }
     stat = DIntr();
-    *(volatile u_int *)0x1000F000 = 4;
+    INTC_STAT = 4;
     GH_SYNC();
     if (stat) {
         EIntr();

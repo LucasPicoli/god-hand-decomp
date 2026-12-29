@@ -1,6 +1,7 @@
 /* ee-2.9-991111 TU. SetNextComp (libkernel timer): program the T2 compare register for the earliest pending alarm, or a short retry when it is already due. */
 #include "godhand/eetypes.h"
 #include "godhand/timerCounter.h"
+#include "godhand/eeRegs.h"
 
 __attribute__((section(".text.SetNextComp")))
 void SetNextComp(unsigned long now)
@@ -16,7 +17,7 @@ void SetNextComp(unsigned long now)
     mode = T2_MODE;
     if (a == 0) {
         SetT2_B0001020_3B6A20(0);
-        SetT2_B0001010_3B6A10(mode & ~T2_MODE_OVFF);
+        SetT2_B0001010_3B6A10(mode & ~T_MODE_OVFF);
         return;
     }
     t0 = alarmDue(a);
@@ -29,9 +30,9 @@ void SetNextComp(unsigned long now)
     }
     if ((long)(t0 - now) < 0x7333) {
         SetT2_B0001020_3B6A20(T2_COUNT + (int)(0x7333UL >> ((mode & 3) << 2)));
-        SetT2_B0001010_3B6A10(mode & ~T2_MODE_OVFF);
+        SetT2_B0001010_3B6A10(mode & ~T_MODE_OVFF);
         return;
     }
-    SetT2_B0001010_3B6A10(mode & ~T2_MODE_OVFF);
+    SetT2_B0001010_3B6A10(mode & ~T_MODE_OVFF);
     SetT2_B0001020_3B6A20((int)(t0 >> ((mode & 3) << 2)));
 }

@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/eeRegs.h"
 
 /* compiler: ee-2.9-991111 ; extra keys: none */
 __attribute__((section(".text.sceIpuSync")))
@@ -7,11 +8,11 @@ int sceIpuSync(int mode) {
     r = 0;
     switch (mode) {
     case 0:
-        while (*(volatile int *)0x10002010 < 0) ;
+        while (IPU_BUSY) ;
         r = 0;
         break;
     case 1:
-        r = (unsigned int)*(volatile int *)0x10002010 >> 31;
+        r = IPU_CTRL >> 31;
         break;
     }
     return r;
