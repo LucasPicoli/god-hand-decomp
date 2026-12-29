@@ -28,6 +28,9 @@
 /* Bits of cModel.objFlags (0x250) that cObj itself sets. */
 #define COBJ_F_SUSPEND      0x8000      /* the actor is suspended */
 #define COBJ_F_PACK_LOADED  0x2000000   /* the factory loaded the pack itself instead of finding it cached */
+/* Bits of a released object (bit 0x80000000) that func_0030F8B0 and ObjTrans step it out with. */
+#define COBJ_F_REMOVE       0x20000000  /* delete it on this pass (0x30F900) */
+#define COBJ_F_REMOVE_NEXT  0x40000000  /* set COBJ_F_REMOVE on this pass (0x30FA3C) */
 
 #define COBJ_FIELDS \
     CMODEL_FIELDS \

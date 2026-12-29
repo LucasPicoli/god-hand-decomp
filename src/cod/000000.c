@@ -1,3 +1,4 @@
+#include "godhand/drawPrim.h"
 #include "godhand/Sfd.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/DispMgr.h"
@@ -98,7 +99,7 @@ __attribute__((section(".text.NoOp_1415E0")))
 void NoOp_1415E0(DispMgr *self) {}
 
 __attribute__((section(".text.NoOp_141620")))
-void NoOp_141620(void) {}
+void NoOp_141620(DispMgr *self) {}
 
 __attribute__((section(".text.NoOp_146F90")))
 void NoOp_146F90(void) {}
@@ -124,10 +125,10 @@ int GetSeqSEBase(void *arg0) {
 }
 
 __attribute__((section(".text.Circle_line2")))
-void Circle_line2(void) {}
+void Circle_line2(const float *pos, float radius, unsigned int color, int a3, int a4) {}
 
 __attribute__((section(".text.drawArrow")))
-void drawArrow(void) {}
+void drawArrow(const cVec *from, const cVec *to, unsigned int color) {}
 
 __attribute__((section(".text.drawArrow3D")))
 void drawArrow3D(void) {}

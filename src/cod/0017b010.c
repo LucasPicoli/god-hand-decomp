@@ -3,6 +3,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cOmBase.h"
+#include "godhand/obj1A6F00.h"
 #include "godhand/sceVu0.h"
 #include "godhand/FileLoadRec.h"
 #include "godhand/globals.h"
@@ -11,7 +12,6 @@
 extern void *InitFields_1B6E90(void *self);
 #include "godhand/objField.h"
 #include "godhand/cDvd.h"
-extern void func_001A6FB0(void *self);
 extern char *Getplayer(void);
 extern void func_001A70D8(void *self, cVec *pos, float radius);
 extern char *FileNameFromObjId(char *out, int objId);
@@ -21,7 +21,6 @@ extern void cOl1b_setClose(void *self);
 extern void SetField_606_17AEA0(void *self);
 extern void func_0017AEB0(void *self);
 extern int cOl1b_isActive(void *self);
-extern void func_001B7EE0(void *self, float f12);
 
 #define MARK_NUM        7
 #define MARK_A_BASE     10              /* first entry of the left marks */
@@ -80,13 +79,6 @@ Obj1A5100 *func_001A5100(Obj1A5100 *self)
 
 #define WATCH_RADIUS  0.5f
 
-typedef struct Obj1A6F00 {
-    char unk000[0x80];
-    float mtx[16];                      /* 0x080 */
-    char unk0C0[0x600 - 0xC0];
-    float invMtx[16];                   /* 0x600 inverse of mtx */
-} Obj1A6F00;
-
 /* Rebuilds the inverse of the object's matrix, then feeds func_001A70D8 the
  * player's position and the position of every enemy in the room. */
 __attribute__((section(".text.func_001A6F00")))
@@ -95,7 +87,7 @@ void func_001A6F00(Obj1A6F00 *self)
     cEmSlot *slot;
     cVec pos;
     char *player;
-    sceVu0InversMatrix(self->invMtx, self->mtx);
+    sceVu0InversMatrix(self->invMtx, self->base.mtx);
     func_001A6FB0(self);
     player = Getplayer();
     VU0_LQC2(4, *(cVec **)(player + 0xF0), 0);

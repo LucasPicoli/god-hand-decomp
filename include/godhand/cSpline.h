@@ -20,4 +20,19 @@ typedef struct cSpline {
 
 typedef char cSpline_size_check[(sizeof(cSpline) == 0x40) ? 1 : -1];
 
+/* A Hermite curve: num points, each with its tangent. */
+typedef struct cHermiteCurve {
+    cVec *point;                        /* 0x0 */
+    cVec *tangent;                      /* 0x4 */
+    unsigned int num;                   /* 0x8 */
+} cHermiteCurve;
+
+typedef char cHermiteCurve_size_check[(sizeof(cHermiteCurve) == 0xC) ? 1 : -1];
+
+/* (0, 0, 0, 1) */
+extern cVec D_003BD880;
+
+/* *ret = the curve c at t (001646c0.cc). Returns ret. */
+cVec *func_001646C0(cVec *ret, cHermiteCurve *c, float t);
+
 #endif

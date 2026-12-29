@@ -15,4 +15,7 @@ float fRand1_1(void);
 /* A random float between minimum and maximum. */
 float frand(float minimum, float maximum);
 
+/* A random byte, 0 to 255. */
+int Rnd(void);
+
 #endif /* GODHAND_RAND_H */

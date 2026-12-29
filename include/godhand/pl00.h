@@ -12,6 +12,7 @@
 #define GODHAND_PL00_H
 
 #include "godhand/cGameObj.h"
+#include "godhand/cDamageGive.h"
 
 struct cEm00;
 
@@ -28,7 +29,7 @@ typedef struct pl00VtEnt {
 
 typedef struct pl00 {
     cGameObj base;
-    char unk5B0[0x5D8 - 0x5B0];
+    cDamageGiveVol hit[5];              /* 0x5B0 attack volumes, set up by func_0010A438 */
     int unk5D8;                         /* 0x5D8 4: turn toward unk15FC instead of running on */
     float unk5DC;                       /* 0x5DC the catch sets it to 1.25 with speedRate */
     unsigned short comboSlot;           /* 0x5E0 slot of the combo being run */
@@ -37,14 +38,32 @@ typedef struct pl00 {
     unsigned short comboStage;          /* 0x5E6 cleared when a combo starts */
     char unk5E8[0x5F2 - 0x5E8];
     unsigned short unk5F2;              /* 0x5F2 style: func_001269E0 picks each motion's records by it */
-    char unk5F4[0x600 - 0x5F4];
+    int unk5F4;                         /* 0x5F4 hits raise it; 0x82 knocks down (0x109F68) */
+    int unk5F8;                         /* 0x5F8 frames; unk5F4 clears at 0 (0x108D1C) */
+    int unk5FC;                         /* 0x5FC frames left; at 0, KillEffect kind 5 (0x108E18) */
     float unk600;                       /* 0x600 */
     float unk604;                       /* 0x604 its sign picks the side the run step turns to */
     float unk608;                       /* 0x608 how far the run step turns (past pi/6); past pi/2 the rush punch takes its 0x254 motions */
     float unk60C;                       /* 0x60C at 10000 or more the run step sets unk1602 to 2 */
-    char unk610[0x61F - 0x610];
+    float unk610;                       /* 0x610 the second stick's angle (0x108C98) */
+    float unk614;                       /* 0x614 |unk610| (0x108CB8) */
+    float unk618;                       /* 0x618 the second stick's squared length (0x108C54) */
+    unsigned char unk61C;               /* 0x61C 1 the frame unk60C passes 100 (0x108BB0) */
+    unsigned char unk61D;               /* 0x61D 1 the frame unk60C passes 10000 (0x108BF0) */
+    unsigned char unk61E;               /* 0x61E 1 the frame unk618 passes 100 (0x108CD4) */
     unsigned char unk61F;               /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
-    char unk620[0x630 - 0x620];
+    unsigned char unk620;               /* 0x620 1 while unk618 is past 100 (0x108D00) */
+    /* 0x621..0x628: frame counts func_00108AB0 counts down to 0 (0x108D20..0x108DBC); a pad
+     * button sets 0x621, 0x622, 0x625, 0x623 and 0x624 to 3 (0x108F24..0x108F88). */
+    signed char unk621;                 /* 0x621 */
+    signed char unk622;                 /* 0x622 */
+    signed char unk623;                 /* 0x623 */
+    signed char unk624;                 /* 0x624 */
+    signed char unk625;                 /* 0x625 */
+    signed char unk626;                 /* 0x626 */
+    signed char unk627;                 /* 0x627 */
+    signed char unk628;                 /* 0x628 */
+    char unk629[0x630 - 0x629];
     cVec unk630;                        /* 0x630 func_0012A578 scales the player's offset from this point */
     cGameObj *held;                     /* 0x640 the object the player holds, 0 while none */
     char unk644[4];
@@ -62,7 +81,9 @@ typedef struct pl00 {
                                          * step (0x1043DC); for a cloth with
                                          * pWindSin, times 0.8 plus the sine of
                                          * the joint's wind phase (0x104840) */
-    char unk678[0x690 - 0x678];
+    struct cDamageTake *damage;         /* 0x678 the hit the player took this frame, 0 if none */
+    int unk67C[3];                      /* 0x67C the collision ids of the hit at 0x678 (0x1093C8) */
+    char unk688[0x690 - 0x688];
     struct cEm00 *unk690;               /* 0x690 an enemy; func_00262AA8 compares it with the enemy it runs for */
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
     cGameObj *sub698;                   /* 0x698 */
@@ -91,7 +112,10 @@ typedef struct pl00 {
     char unk1600[2];
     char unk1602;                       /* 0x1602 set to 2 by the run step (see unk60C) */
     char unk1603;                       /* 0x1603 */
-    char unk1604[0x1614 - 0x1604];
+    float unk1604;                      /* 0x1604 taken off unk1608 each frame (0x10959C) */
+    float unk1608;                      /* 0x1608 added to pos.y each frame (0x1095A0) */
+    int unk160C;                        /* 0x160C quarter of a hit's power some kinds hold back */
+    float unk1610;                      /* 0x1610 scales the attack volumes' power (0x10A5D8) */
     unsigned char unk1614;              /* 0x1614 which of three counter motions runs next, 0 to 2 */
     signed char comboCount;             /* 0x1615 hits in the current combo */
     short comboTimer;                   /* 0x1616 frames left before the combo ends */
@@ -161,10 +185,10 @@ int func_00123938(void *a0, int a1);
  * tried in order; returns 1 and sets unk648 when one is found. obj stays
  * void *: callers hold the player as pl00 *, cGameObj * or cObjBase *. */
 int pl00_catchTarget(void *obj, int kind);
-/* Scan the five slots at 0x5B0 of the player (a0). With a1 set, 1 when any
- * slot holds an object. Otherwise 0 at the first slot in motion 0x2A2 or
- * 0x2A5, 1 at the first slot in a busy motion, else 0. */
-int func_0010B2E8(void *a0, int a1);
+/* Go through the objects the last hit of each of the player's (a0) five attack volumes struck.
+ * With flag set, 1 at the first. Otherwise 0 at the first that is enemy number 0x2A2 or 0x2A5, 1 at
+ * the first with actor id 0x200..0x2FF, 0x31F, 0x359, 0x35A, 0x35D, 0x3B3 or 0x440, else 0. */
+int func_0010B2E8(void *a0, int flag);
 
 struct cOmWeapon;
 

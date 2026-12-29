@@ -41,11 +41,15 @@ typedef struct EffDataHdr {
 typedef struct GameWork {
     char pad000[0x08];
     int padBtn;                 /* 0x08 face-button bits, 0x10-0x80 */
-    char pad00C[0x1A0 - 0x0C];
+    char pad00C[0xDF - 0x0C];
+    unsigned char unk0DF;       /* 0xDF func_00153158 reads it (0x153210) */
+    char pad0E0[0x1A0 - 0xE0];
     long trg;                   /* 0x1A0 pad trigger bits */
     long unk1A8;                /* 0x1A8 */
     long rep;                   /* 0x1B0 pad repeat bits */
-    char pad1B8[0x210 - 0x1B8];
+    char pad1B8[0x1F0 - 0x1B8];
+    signed char axis[4];        /* 0x1F0 two sticks' x and y, squared at 0x108B10 */
+    char pad1F4[0x210 - 0x1F4];
     int frame;                  /* 0x210 bit 0 picks the packet buffer */
     int field;                  /* 0x214 GS CSR FIELD bit, latched at each vblank */
     char pad218[0x270 - 0x218];
@@ -87,7 +91,12 @@ typedef struct GameWork {
     char pad5B2[0x5B4 - 0x5B2];
     unsigned short nextRoom;    /* 0x5B4 room the next jump goes to (cCoreSave saveStageA) */
     unsigned short unk5B6;      /* 0x5B6 (cCoreSave saveStageB) */
-    char pad5B8[0x5C0 - 0x5B8];
+    char pad5B8;
+    unsigned char kindA;        /* 0x5B9 jump point kind, current (lbu at 0x2A6AF4); the names of
+                                 * these three are cDoorWorld's (cDoor.h) */
+    unsigned char kindB;        /* 0x5BA */
+    unsigned char kindC;        /* 0x5BB previous kind */
+    char pad5BC[0x5C0 - 0x5BC];
     float startPos[3];          /* 0x5C0 player start point */
     char pad5CC[4];
     float startAngle;           /* 0x5D0 */
@@ -107,6 +116,9 @@ typedef struct GameWork {
 typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 
 extern GameWork D_007474A0;
+
+/* A room id's high byte, its area: retail reads it as a byte (lbu 0x2D0F60, 0x2A6B6C). */
+#define ROOM_AREA(room) (((unsigned char *)&(room))[1])
 
 /* A GameWork field read through its constant address, the way retail reaches
  * the words it also names with their own symbols (D_00747A24 is flags,
@@ -149,8 +161,8 @@ typedef struct GameSys {
     char unk04[4];
     unsigned int flags;         /* 0x08 */
     int flags598;               /* 0x0C GameWork.flags598; bit 31 is set while no stage is loaded */
-    char unk10[0x25 - 0x10];
-    unsigned char unk25;        /* 0x25 */
+    char unk10[0x24 - 0x10];
+    unsigned short room;        /* 0x24 GameWork.room */
     char unk26[0x4C - 0x26];
     int unk4C;                  /* 0x4C bit 0x04000000 pauses pad vibration */
     char unk50[8];
@@ -200,5 +212,8 @@ extern void SetPackedFields10And18_14FF60(int pkt, int *next);
 extern int sceGsSyncPath(int mode, int timeout);   /* GS path sync */
 extern void FlushCache(int op);
 extern void iFlushCache(int op);
+
+/* Pick the background mode; mode 1 also takes a fill colour (0030e0.c). */
+void Set_bg_mode(int mode, unsigned char r, unsigned char g, unsigned char b);
 
 #endif

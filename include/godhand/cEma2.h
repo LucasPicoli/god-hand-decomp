@@ -27,6 +27,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/emPhaseTable.h"
 
 #define EMA2_MESH_NUM  8                /* meshes it shows and hides */
 
@@ -43,17 +44,26 @@
 
 typedef struct cEma2 {
     cGameObj base;                      /* 0x0000 */
-    char unk5B0[0x600 - 0x5B0];
+    char unk5B0[0x5C0 - 0x5B0];
+    cVec home;                          /* 0x5C0 the point it turns to at the goal
+                                         * (func_002873B8) */
+    char unk5D0[0x600 - 0x5D0];
     float timer;                        /* 0x600 countdown: 30.0 from func_00284AF8 in appearance 9, counted down by func_00287E50 */
     float timer2;                       /* 0x604 second countdown, set and counted down with timer */
-    char unk608[0x670 - 0x608];
+    char unk608[0x618 - 0x608];
+    float playerDist;                   /* 0x618 squared distance to the player, ground plane */
+    char unk61C[0x623 - 0x61C];
+    unsigned char unk623;               /* 0x623 nonzero keeps CMODEL_F_SHOWN set */
+    char unk624[0x670 - 0x624];
     cDamageTake *damageTake;            /* 0x670 from cDamageManage_CreateDamageTake */
     int hitSphere[4];                   /* 0x674 damage spheres on four joints */
     char unk684[0x690 - 0x684];
     char shadow[0x10];                  /* 0x690 shadow record handed to KageInit, size not known */
     char unk6A0[0x1530 - 0x6A0];
     SET_EM_DATA setData;                /* 0x1530 the room record it was entered with */
-    char unk1564[0x1590 - 0x1564];
+    char unk1564[0x1570 - 0x1564];
+    cVec unk1570;                       /* 0x1570 the point func_002A7CA0 gives it to walk to */
+    char unk1580[0x1590 - 0x1580];
     cVec escPos;                        /* 0x1590 (x, y, z only) where it runs to */
     cVec goal;                          /* 0x15A0 where gotoSwitch sends it */
     unsigned int flags;                 /* 0x15B0 EMA2_F_* */
@@ -74,6 +84,8 @@ typedef struct cEma2 {
 #define EMA2_OFFSET(field) ((int)&((cEma2 *)0)->field)
 typedef char cEma2_chk_timer[EMA2_OFFSET(timer) == 0x600 ? 1 : -1];
 typedef char cEma2_chk_timer2[EMA2_OFFSET(timer2) == 0x604 ? 1 : -1];
+typedef char cEma2_chk_dist[EMA2_OFFSET(playerDist) == 0x618 ? 1 : -1];
+typedef char cEma2_chk_623[EMA2_OFFSET(unk623) == 0x623 ? 1 : -1];
 typedef char cEma2_chk_dmg[EMA2_OFFSET(damageTake) == 0x670 ? 1 : -1];
 typedef char cEma2_chk_sphere[EMA2_OFFSET(hitSphere) == 0x674 ? 1 : -1];
 typedef char cEma2_chk_shadow[EMA2_OFFSET(shadow) == 0x690 ? 1 : -1];
@@ -97,11 +109,19 @@ typedef char cEma2_chk_size[sizeof(cEma2) == 0x1610 ? 1 : -1];
  * data pack, swapping textures for enemy 0x2A7 when bit 0 of setData.seNo is
  * set; the model setup's result, or 0 when the texture is missing. */
 int func_00288DA8(cEma2 *self);
+/* The hit reaction func_002856C0 runs each frame. */
+void func_00285C58(cEma2 *self);
+/* func_002856C0 runs it after building the parts and IK (assembly). */
+void func_002890A0(cEma2 *self);
+/* Nonzero when the enemy may catch the player now (002894b8.c). */
+int cEma2_startHitCooldown(cEma2 *self);
 
 /* One of retail's three "cEma2" strings: the constructor stores D_00448A00,
  * cEmManage compares kindName with this one (0x292D60, 0x292E10), and
  * cEmWrap_StartEscape and cEmWrap_SetEscPos with D_0044A878 (0x2961A4,
  * 0x2961F8). */
 extern char D_0044A7A8[];
+
+extern EmPhaseTable D_003C03E0;         /* the per-mode handlers, three entries */
 
 #endif /* GODHAND_CEMA2_H */

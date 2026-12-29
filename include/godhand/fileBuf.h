@@ -28,6 +28,9 @@ typedef char FileBuf_size_check[sizeof(FileBuf) == 0x18 ? 1 : -1];
 extern FileBuf D_0061B280;
 extern char D_0061B298[];               /* the formatted text */
 
+/* Debug printf at cell (x, y) of an 8x8 grid. */
+void func_002E0DE8(short x, short y, int color, const char *fmt, ...);
+
 /* Set the character size to w by h; 8 by 8 when either is 0. */
 void Moji_size_set(int w, int h);
 

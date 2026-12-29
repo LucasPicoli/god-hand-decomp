@@ -51,7 +51,8 @@ typedef struct cOmWeapon {
      * func_001CA5C8 uses it as a sound countdown: 1.0 at the start (0x1CA688), lowered each frame,
      * back to 4.0 when it runs out (0x1CAF74) */
     float speed;                            /* 0x678 */
-    char unk67C[0x4];
+    float unk67C;                           /* 0x67C radians: func_001CD9C0's turn rate (0x1CDB8C);
+                                             * func_001CE068 steps it as an angle (0x1CE298) */
     /* the XZ distance from the thrower (0x1CA8EC); func_001CA5C8 keeps the weapon that far out
      * toward the player (0x1CAA24) */
     float throwerDist;                      /* 0x680 */
@@ -101,6 +102,10 @@ typedef char cOmWeapon_chk_piece[(int)&((cOmWeapon *)0)->piece == 0x6B0 ? 1 : -1
 void LineObj_checkWaterHit(cOmWeapon *self);
 /* Set unk66C to 450.0 (0x1D0AD0). */
 void func_001D0AD0(cOmWeapon *self);
+/* Nonzero when the weapon can be picked up (001d00.c). */
+int cOmWeapon_ckGetEnable(cOmWeapon *self);
+/* Let go of the weapon and send it toward the player (001cfe88.c). */
+void func_001CFE88(cOmWeapon *self, int alt);
 
 void Obj1D00_SetState6_Variant6_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_2_a1(cOmBase *self, int arg);

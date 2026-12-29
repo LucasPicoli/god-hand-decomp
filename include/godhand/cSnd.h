@@ -215,6 +215,8 @@ typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 
 cSndKindEnt *func_002D0B88(unsigned short id);
 int cSnd_BgmReqFromEnemies(void *self);
+/* Start the death demo's sound. */
+void cSnd_DieDemoStart(void *a0);
 /* Set the default system volumes and copy master and sub channels into the two triples. */
 void func_002C9E78(cSnd *self);
 /* Play sound-effect slot on a free voice, at pos or, when pos is 0, at the origin; 0 when the slot
@@ -241,6 +243,19 @@ void func_002CA690(cSnd *self);
 void cSnd_SetBgmState(cSnd *self, int state);
 /* Start BGM request reqNo: reuse its live node or claim a free one, then fade the rest. */
 void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3);
+/* Fade request reqNo's node to level over time; a weight of 0 or more also rescales its
+ * blend. */
+void cSnd_BgmEventFade(cSnd *self, int reqNo, float time, float level, float weight);
+/* Fade out every unfinished BGM node and flag it 0x100000; bring the flagged ones back. */
+void cSnd_BattleBgmAllPause(cSnd *self, float time);
+void cSnd_BgmFlaggedNodeKick(cSnd *self, float arg);
+/* Quiet the sound effects and BGM (001ddf08.c), and shut the sound data down (0013ed28.c). */
+void cSnd_quietAll(cSnd *self);
+void cSnd_shutdown(cSnd *self);
+/* 1 when nothing is stopped and no live looping sequence is unheld. Its unit views the
+ * object as a SeqSet. */
+struct SeqSet;
+int cSnd_isNoLoopVoice(struct SeqSet *self);
 /* Hit test of pos against the shapes of hitSet: 0 when there is no set (or it
  * has the wrong version, which drops it). Otherwise it walks the shapes from
  * node[num - 1] down to node[0], and the first live one that contains the

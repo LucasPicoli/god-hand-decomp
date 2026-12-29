@@ -9,7 +9,6 @@
 #include "godhand/cObjBase.h"
 
 extern void *SearchData(void *name, void *table, int which);
-extern int FindNodeByHit_2C2490(cSceAtManager *mgr, cVec *shape, float *out);
 extern int D_00747A2C;
 
 
@@ -98,7 +97,7 @@ int cEm00_areaHitCheck(cEm00 *self)
     bit3 = gameFlags >> GAME_FLAG_BIT3;
     if ((unsigned char)(bit3 & 1))
         return 0;
-    hit = FindNodeByHit_2C2490(&D_005FEA60, self->pos, (float *)((char *)self + EM_OFFSET_HITOUT));
+    hit = FindNodeByHit_2C2490(&D_005FEA60, self->pos, (cVec *)((char *)self + EM_OFFSET_HITOUT));
     if (hit == 1) {
         EM_HITCD(self) = HIT_COOLDOWN;
         if (((unsigned char *)&D_00747A2C)[0x25] == 5)

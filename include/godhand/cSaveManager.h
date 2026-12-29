@@ -34,6 +34,9 @@ typedef struct { cSaveQ16 m[8]; } cSaveSkillBlock;
 typedef struct { char b[8]; } cSave8;                                               /* flags word pair at 0x14 */
 typedef struct { unsigned char b[10]; } cSaveReel10 __attribute__((aligned(8)));   /* reelSlot[10] */
 typedef struct { short s[5]; } cSaveKills;                                          /* killEmNum[5], allKillEmNum[5] */
+/* fightingRingClear[4], copied with doubleword moves (ld at 0x2C00CC); without the alignment
+ * func_002C0038 is 177 for 169 instructions. */
+typedef struct { unsigned int w[4]; } __attribute__((aligned(8))) SaveRingBlock;
 
 /* One checkpoint snapshot. */
 typedef struct cSaveSlot {
@@ -52,5 +55,16 @@ typedef struct cSaveWorld {
     char unk5CC[4];
     float angle;                        /* 0x5D0 */
 } cSaveWorld;
+
+extern cSaveSlot *D_003C264C;           /* the checkpoint buffer */
+
+/* Put the snapshot src back (001be068.c). */
+void cSaveManager_getCheckPoint(cSaveSlot *src, int flag);
+/* Reload the checkpoint src but keep part of the live record: two different sets. */
+void func_002BF948(cSaveSlot *src);
+void func_002C0038(cSaveSlot *self);
+/* Load the checkpoint self (the bytes of a cSaveSlot) and keep part of the live record
+ * (002c0840.c). */
+void func_002C0840(char *self);
 
 #endif

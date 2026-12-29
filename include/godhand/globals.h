@@ -477,6 +477,7 @@ extern char D_0041B6A0[];
 extern int D_0041B710;
 extern char D_0041B730[];
 extern char D_0041B7D0[];
+extern char D_0041B940[]; /* "cEm00" */
 extern int D_0041B800;
 extern int D_0041C208;
 extern int D_0041D2C0;
@@ -826,6 +827,11 @@ extern char D_0042B190[];
 extern int D_0042B2F0[];
 extern char D_0042B6B8[];
 extern char D_0042B6E8[];
+extern char D_0042B7F0[]; /* "OFF" */
+extern char D_0042B860[]; /* "SLOW_MODE:%s" */
+extern char D_0042B870[]; /* "ON" */
+extern char D_0042B878[]; /* "ATARI    :%s" */
+extern char D_0042B888[]; /* ">" */
 extern char D_0042BAC0[];
 extern char D_0042BAE0[];
 extern char D_0042BB20[];
@@ -957,6 +963,24 @@ extern char D_00448DE8[];
 extern char D_00448DF0[];
 extern char D_00448E10[];
 extern char D_00448E18[];
+extern char D_00448F50[];               /* "RH_03" */
+extern char D_00448F70[];               /* "LH_03" */
+extern char D_0044A2B0[];               /* "magic-h" */
+extern char D_0044A2B8[];               /* "misso_h" */
+extern char D_0044A2C0[];               /* "misso_1" */
+extern char D_0044A2C8[];               /* "misso_2" */
+extern char D_0044A2D0[];               /* "misso_3" */
+extern char D_0044A2D8[];               /* "misso_4" */
+extern char D_0044A2E0[];               /* "dolil1" */
+extern char D_0044A2E8[];               /* "dolil2" */
+extern char D_0044A2F0[];               /* "Z_te_DR" */
+extern char D_0044A2F8[];               /* "A_te_DR" */
+extern char D_0044A300[];               /* "Z_te_DL" */
+extern char D_0044A308[];               /* "A_te_DL" */
+extern char D_0044A310[];               /* "RH_00a" */
+extern char D_0044A318[];               /* "RH_01a" */
+extern char D_0044A320[];               /* "LH_00a" */
+extern char D_0044A328[];               /* "LH_01a" */
 extern int D_00448F10;
 extern const char D_00448F30[]; /* "cEma6" */
 extern int D_0044A4F8;
@@ -1052,6 +1076,9 @@ extern char D_0044B4B8[];
 extern char D_0044B4D8[];
 extern char D_0044B4E0[];
 extern char D_0044B4E8[];
+extern char D_0044B4F0[];               /* "LH_00" */
+extern char D_0044B4F8[];               /* "LH_01" */
+extern char D_0044B500[];               /* "LH_02" */
 extern int D_0044B598;
 extern int D_0044B8B0;
 extern int D_0044BA68;
@@ -1732,6 +1759,17 @@ extern char D_0045B738[];
 extern char D_0045B740[];
 extern char D_0045B758[];
 extern char D_0045B760[];
+extern char D_0045B768[]; /* "-- TABLE PARAMETER --" */
+extern char D_0045B780[]; /* "NO-OPERATION" */
+extern char D_0045B790[]; /* "NOW    : %5d(%04XH)" */
+extern char D_0045B7A8[]; /* "MIN    : %5d(%04XH)" */
+extern char D_0045B7C0[]; /* "MAX    : %5d(%04XH)" */
+extern char D_0045B7D8[]; /* "----- CONTROLER -----" */
+extern char D_0045B7F0[]; /* "LR     : %5d(%04XH)" */
+extern char D_0045B808[]; /* "LR + R1: %5d(%04XH)" */
+extern char D_0045B820[]; /* "LR + { :   MIN / MAX" */
+extern char D_0045B838[]; /* "FLAG   :         %02XH" */
+extern char D_0045B850[]; /* "FLAG   :       %04XH" */
 extern char D_0045B868[];
 extern char D_0045B888[];
 extern char D_0045B8A8[];
@@ -1782,6 +1820,17 @@ extern char D_0045BDD0[];
 extern char D_0045BDD8[];
 extern char D_0045BDE0[];
 extern char D_0045BDE8[];
+extern char D_0045BF58[];
+extern char D_0045BF70[];
+extern char D_0045BF80[];
+extern char D_0045BF98[];
+extern char D_0045BFB0[];
+extern char D_0045BFC8[];
+extern char D_0045BFD8[];
+extern char D_0045BFE0[];
+extern char D_0045BFE8[];
+extern char D_0045BFF8[];
+extern char D_0045C010[];
 extern char D_0045C110[];
 extern char D_0045C118[];
 extern char D_0045C120[];

@@ -14,7 +14,7 @@ extern float Tramp_001F7DF8_00101E28(void *v);
  * b0 (0x20), b1 (0x30), the axis (0x40), a scratch vector (0x50) and the unit
  * direction (0x60). */
 __attribute__((section(".text.HitCheck_capsulePairFromMtx")))
-void HitCheck_capsulePairFromMtx(void *mtx, void *mtx2, float r0, float len0, float r1, float len1)
+int HitCheck_capsulePairFromMtx(void *mtx, float r0, float len0, void *mtx2, float r1, float len1)
 {
     unsigned char f[0x70];
     float *a1;
@@ -91,5 +91,5 @@ void HitCheck_capsulePairFromMtx(void *mtx, void *mtx2, float r0, float len0, fl
     *(float *)(f + 0x30) = *(float *)(f + 0x40);
     *(float *)(f + 0x34) = *(float *)(f + 0x44);
     *(float *)(f + 0x38) = *(float *)(f + 0x48);
-    func_002BC0F8(f, f + 0x10, r0, len0, b0, b1, r1, len1);
+    return func_002BC0F8(f, f + 0x10, r0, len0, b0, b1, r1, len1);
 }

@@ -7,7 +7,7 @@ extern unsigned char D_003C2554;
 extern void cNowLoading_taskBody(void);
 
 __attribute__((section(".text.cNowLoading_executeTask")))
-void cNowLoading_executeTask(void) {
+void cNowLoading_executeTask(void *self) {
     if (D_003C2554)
         return;
     D_003C2554 = 1;

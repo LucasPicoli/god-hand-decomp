@@ -12,7 +12,6 @@
 
 extern int cSnd_SeIsLoadOk(void *snd, int handle);
 extern unsigned int D_00747A84;
-extern char D_00586AF0[];
 extern unsigned int cEvent_getCutNo();
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 
@@ -165,10 +164,12 @@ int CutCmd_resolveCuts(CutCmd *self) {
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->first.w == CUT_CURRENT) ? cEvent_getCutNo(D_00586AF0) : self->rec->first.b;
-    self->cutLast = (self->rec->last.w == CUT_CURRENT) ? cEvent_getCutNo(D_00586AF0) : self->rec->last.b;
-    func_00297BA8(D_00586AF0, self->cutLast);
-    return cEvent_getCutNo(D_00586AF0) < self->cutFirst;
+    self->cutFirst = (self->rec->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+                     : self->rec->first.b;
+    self->cutLast = (self->rec->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+                    : self->rec->last.b;
+    func_00297BA8(&D_00586AF0, self->cutLast);
+    return cEvent_getCutNo(&D_00586AF0) < self->cutFirst;
 }
 
 extern int D_0071B7C0[];                /* bit set: slot in use */

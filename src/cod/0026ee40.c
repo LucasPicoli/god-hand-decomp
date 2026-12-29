@@ -1,10 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 
-extern int D_005864F0;
 
 __attribute__((section(".text.func_0026EE40")))
-void func_0026EE40(char *a0, int a1, int a2) {
+void func_0026EE40(cEm00 *self, int a1, int a2) {
     int lv;
 
     lv = cCoreSave_getGameLevel(&D_00569B70);
@@ -25,7 +26,7 @@ void func_0026EE40(char *a0, int a1, int a2) {
     if (a1 < 0) {
         a1 = 0;
     }
-    *(int *)(a0 + 0x16DC) = a1;
+    self->unk16DC = a1;
     lv = cCoreSave_getGameLevel(&D_00569B70);
     switch (lv) {
     case 1:

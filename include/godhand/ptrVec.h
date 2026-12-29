@@ -20,6 +20,10 @@ typedef struct PtrVecRef {
     PtrVec *v;                          /* 0 until the list is allocated */
 } PtrVecRef;
 
+/* Run func_003128B0 on the four global lists and func_002A9528 on D_00754C20 and D_00754C10
+ * (0030f5f0.c). */
+void func_0030F5F0(void);
+
 /* Entries in the list; 0 before it is allocated. */
 static __inline__ unsigned int PtrVecRef_size(PtrVecRef *l)
 {
@@ -46,6 +50,16 @@ static __inline__ int PtrVecRef_hasRoom(PtrVecRef *l)
 }
 
 extern PtrVecRef D_00754C30;            /* every registered object */
+extern PtrVecRef D_00754C50;            /* objects func_0031D3D0 adds (0x31D614) */
 extern PtrVecRef D_00754C58;            /* every other object */
+
+/* The first entry of [first, last) that equals *val, or last. tag is the iterator category
+ * of STL's __find, called by the inlined find: not read; retail's callers pass 0 (0x30F924,
+ * 0x30F960). */
+void **func_00312DB8(void **first, void **last, void **val, void *tag);
+
+/* One pass over the list of every object (D_00754C30): release those not yet released, and
+ * age, then delete and drop, the released ones. */
+void func_0030F8B0(void);
 
 #endif /* GODHAND_PTRVEC_H */

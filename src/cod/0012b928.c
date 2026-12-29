@@ -7,7 +7,7 @@ extern void cOmThrow_SetFall(void *p);
 
 
 __attribute__((section(".text.func_0012B928")))
-void func_0012B928(char *a0) {
+void func_0012B928(void *a0) {
     char *s0 = a0;
     char *p = *(char **)(s0 + 0x6A0);
     if (p != 0) {

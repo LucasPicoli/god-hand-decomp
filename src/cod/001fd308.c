@@ -1,4 +1,5 @@
 #include "godhand/cDamageGive.h"
+#include "godhand/rand.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 

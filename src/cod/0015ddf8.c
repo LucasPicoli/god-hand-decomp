@@ -1,37 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/tim2.h"
 
-/* A view of gsLoadImage.h's GsLoadImagePacket (0xB0 bytes): this loader
- * copies the prebuilt register set-up at 0x10..0x6F by quadword and patches
- * BITBLTBUF's destination word and reads the IMAGE tag's NLOOP as 32-bit
- * words, which the header's 64-bit fields don't give. */
-typedef union TexUpRegs {
-    long long qw[6];                    /* 128-bit in SN */
-    struct {
-        unsigned long gifTag[2];        /* 0x00 A+D, 4 registers */
-        unsigned int bitbltbufSrc;      /* 0x10 BITBLTBUF source half */
-        unsigned int bitbltbufDst;      /* 0x14 BITBLTBUF destination half (DBP in the low bits) */
-        char pad18[0x50 - 0x18];
-        unsigned int imageTagLo;        /* 0x50 IMAGE GIF tag, NLOOP in the low 15 bits */
-        char pad54[0x60 - 0x54];
-    } r;
-} TexUpRegs;
-
-typedef struct TexUpPacket {
-    unsigned long dmaTag;               /* 0x00 cnt, 6 qwords */
-    int vifFlush;                       /* 0x08 */
-    int vifDirect;                      /* 0x0C DIRECT 6 */
-    TexUpRegs regs;                     /* 0x10 */
-    unsigned long refTag;               /* 0x70 ref to the pixel data */
-    int vifNop;                         /* 0x78 */
-    int vifDirectImage;                 /* 0x7C DIRECT qwc */
-    unsigned long endTag;               /* 0x80 cnt, 2 qwords */
-    int endVifFlush;                    /* 0x88 */
-    int endVifDirect;                   /* 0x8C DIRECT 2 */
-    unsigned long endGifTag[2];         /* 0x90 A+D, 1 register */
-    unsigned long texflush;             /* 0xA0 */
-    unsigned long texflushAddr;         /* 0xA8 */
-} TexUpPacket;
 
 /* Build the two uploads of a prebuilt texture upload file into pkt[0] (its
  * first image, at tbp) and pkt[1] (its first CLUT, at cbp), relocating the

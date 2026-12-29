@@ -1,4 +1,5 @@
 #include "godhand/cCoreSave.h"
+#include "godhand/cModel.h"
 __attribute__((section(".text.ClearFields00And30_1EE768")))
 int ClearFields00And30_1EE768(int a0) {
     *(int*)((char*)a0 + 0x30) = 0;
@@ -13,14 +14,14 @@ int ClearField00_1F6CE0(int a0) {
 }
 
 __attribute__((section(".text.cBoundingBox")))
-int cBoundingBox(int a0) {
-    *(int*)((char*)a0 + 0x0) = 0;
-    *(int*)((char*)a0 + 0x4) = 0;
-    *(int*)((char*)a0 + 0x8) = 0;
-    *(int*)((char*)a0 + 0xC) = 0;
-    *(int*)((char*)a0 + 0x10) = 0;
-    *(int*)((char*)a0 + 0x14) = 0;
-    return a0;
+cBox *cBoundingBox(cBox *box) {
+    box->center[0] = 0.0f;
+    box->center[1] = 0.0f;
+    box->center[2] = 0.0f;
+    box->half[0] = 0.0f;
+    box->half[1] = 0.0f;
+    box->half[2] = 0.0f;
+    return box;
 }
 
 __attribute__((section(".text.cCoreSave_getBlock180")))

@@ -59,6 +59,8 @@ void InitNodePool_1FE2B8(cDamageManage *self);
 /* Runs cDvd_releaseAll and func_001FCDB8 on give and returns 1; returns 0
  * when give is 0 (ReleaseDamageGive__13cDamageManageP11cDamageGive). */
 int cDamageManage_ReleaseDamageGive(cDamageManage *self, cDamageGive *give);
+/* Release the live give and take records that belong to owner. */
+void func_001FE370(cDamageManage *self, struct cGameObj *owner);
 /* The take side of cDamageManage_ReleaseDamageGive: cDvd_releaseAll and
  * ResetObjectFields_1FCDE8 on take, then 1; 0 when take is 0. */
 int ClearAndResetFields_1FE278(cDamageManage *self, cDamageTake *take);

@@ -16,7 +16,6 @@ extern void cObjSimple_FollowParent(cObjSimple *self);
 extern void cModel_calcParts(cObjSimple *self);
 extern void cObjSimple_MoveBust(cObjSimple *self);
 extern void cObjSimple_MoveRing(cObjSimple *self);
-extern void cObjSimple_UpdateHandMesh(cObjSimple *self);
 
 /* Clear the gauge, then size it for the player and set the lv 1 threshold. */
 __attribute__((section(".text.cHeatSys_Initialize")))

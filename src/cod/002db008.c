@@ -6,7 +6,7 @@
  * by at most h + rb and their ground-plane distance is under ra + rb. On a hit the
  * ground-plane distance goes to *dist and a to *pos, when given. */
 __attribute__((section(".text.func_002DB008")))
-int func_002DB008(cVec *a, cVec *b, float *dist, cVec *pos, float ra, float h, float rb)
+int func_002DB008(cVec *a, cVec *b, float ra, float h, float rb, float *dist, cVec *pos)
 {
     CVEC_TEMPS;
     float len;

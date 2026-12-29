@@ -4,10 +4,10 @@
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
+#include "godhand/cSpline.h"
 
 extern void func_001645E0(void *a0);
 extern void Set_Field_0_4_8_1646B0(void *a0, void *a1, void *a2, int a3);
-extern void func_001646C0(void *a0, void *a1, float f);
 extern unsigned char *D_00586B28;
 extern char *D_003C23A4;
 
@@ -128,7 +128,8 @@ void func_00162C98(void *a0)
     }
 
     VU0_SQC2_VF0(v, 0);
-    func_001646C0(t, D_00567D70, *(float *)(s0 + 0x120));
+    /* casts: t holds a cVec, D_00567D70 the curve Set_Field_0_4_8_1646B0 fills */
+    func_001646C0((cVec *)t, (cHermiteCurve *)D_00567D70, *(float *)(s0 + 0x120));
     if (v != t) {
         v[0] = t[0];
         v[1] = t[1];

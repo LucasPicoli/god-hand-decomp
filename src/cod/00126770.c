@@ -24,7 +24,6 @@ extern void GetOrInitGlobal785878_1B8058(void);
 extern void func_002B64C0(int a0);
 extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
 extern void cScenario_sleepFrames(int a0);
-extern void func_001FE370(cDamageManage *a0, int a1);
 extern void *D_005CAFF0;
 extern void func_00138CA8(void *a0, void *a1, void *a2, int a3);
 
@@ -169,7 +168,7 @@ int func_00380AE8(MenuCtl *ctl, MenuInfo *info, void *page) {
 }
 
 __attribute__((section(".text.func_00126770")))
-void func_00126770(char *a0) {
+void func_00126770(void *a0) {
     char *s1 = a0;
     cSnd *s0;
     int v0, v1;
@@ -224,7 +223,8 @@ void cDvd_CheckWaitFrame(cDvd *self, int id) {
 __attribute__((section(".text.func_0028EB88")))
 void func_0028EB88(int a0, int a1) {
     *(int **)((char *)a0 + 0x214) = &D_0044A660;
-    func_001FE370(&D_00574380, a0);
+    /* (cGameObj *): a0 is the object, still typed int here */
+    func_001FE370(&D_00574380, (struct cGameObj *)a0);
     cCollisionSolidManage_ReleaseUnit(&D_00462FC0, (cGameObj *)a0);
     cGameObj__dtor((struct cGameObj *)a0, a1);
 }

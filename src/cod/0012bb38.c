@@ -3,6 +3,7 @@
 #include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cCollisionSolid.h"
 #include "godhand/BlackJack.h"
 #include "godhand/vu0.h"
 
@@ -178,7 +179,8 @@ done:
     SetFlagOnEntries7C_1D51B8(self, 6, m != 0);
 }
 
-/* True when the distance from the line, taken from the matrix position along its turned (0, h, 0) offset, is at most k. */
+/* True when the distance from pt to the line, taken from the matrix position along its turned (0,
+ * h, 0) offset, is at most k. */
 
 
 
@@ -186,7 +188,7 @@ done:
 
 
 __attribute__((section(".text.Mtx_checkLineDistance")))
-int Mtx_checkLineDistance(void *mtx, void *line, float k, float h)
+int Mtx_checkLineDistance(void *mtx, float k, float h, cVec *pt)
 {
     char buf[0x40] __attribute__((aligned(16)));
     float *v;
@@ -214,15 +216,12 @@ int Mtx_checkLineDistance(void *mtx, void *line, float k, float h)
         *(float *)(buf + 0x14) = y;
         *(float *)(buf + 0x18) = z;
     }
-    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k;
+    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k;
 }
 
 /* Drop a probe line from half a unit above the point to 20 units below it; if it hits ground, return the hit height, else the point's own height. */
 
 
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 #define PROBE_UP    0.5f
 #define PROBE_DOWN  20.0f

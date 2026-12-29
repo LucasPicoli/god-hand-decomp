@@ -4,7 +4,6 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/heapArena.h"
 
-void func_0031C5C0(void);
 void *func_00107E40(void *obj);
 
 __attribute__((section(".text.func_0031C4E0")))

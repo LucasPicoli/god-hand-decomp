@@ -21,7 +21,7 @@ typedef struct cDvdJob {
     int id;                             /* 0x04 handed back to the caller */
     int fileNo;                         /* 0x08 index of the file on the disc */
     char unk0C[0x60];                   /* 0x0C file lookup key */
-    int arg6C;                          /* 0x6C */
+    unsigned int arg6C;                 /* 0x6C sort key of func_00201290 (sltu, 0x20146C) */
     int arg70;                          /* 0x70 */
     int blockNum;                       /* 0x74 size in 0x800-byte blocks */
     int size;                           /* 0x78 size in bytes */
@@ -49,7 +49,10 @@ typedef char cDvd_chk_timer[(int)&((cDvd *)0)->timer == 0x1110 ? 1 : -1];
 extern cDvdJob *func_002017A8(cDvd *self);               /* take a free job */
 extern int func_00201788(cDvd *self);                    /* next job id */
 extern void func_00201228(cDvd *self, cDvdJob *job);     /* give a job back */
-extern void func_00201290(cDvd *self);                   /* start the next job */
+extern void func_00201290(cDvd *self);                   /* sort the jobs, start the first */
+void cDvd_startJobHeap(cDvd *self, cDvdJob *job);
+/* Drop the running job and give every queued job back. */
+void cDvd_cancelAll(cDvd *self);
 extern void func_00324008(void *heap);                   /* free the heap block */
 extern void FreeObjectSlot_2018F0(cDvd *self);
 extern cDvd D_00583F20;                                 /* the game's read queue */

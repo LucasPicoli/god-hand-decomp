@@ -5,15 +5,13 @@
 #include "godhand/player.h"
 #include "godhand/ScenarioStep.h"
 #include "godhand/globals.h"
+#include "godhand/cSaveManager.h"
 
 extern int D_00747A84;         /* GameWork flags5E4: system flags; the other work words are reached from its address as in the older TUs */
-extern int D_003C264C;
 extern char D_00583EC0[];               /* the door jump record */
 
 extern void func_002BF800(ScenarioStep *step);
 extern void Obj0000_Set_D_00747A80_Field_70_2BF780(ScenarioStep *step);
-extern void cSnd_BgmEventFade(void *snd, int reqNo, float time, float level, float weight);
-extern void func_002C0840(int a0);
 extern int func_001FFF30(void *door, unsigned short room, float *pos, unsigned char a3, float angle, int t0, unsigned char t1);
 
 #define SYS_STEP_HOLD 0x40000000
@@ -44,7 +42,7 @@ void ScenarioStep_runJumpKind(ScenarioStep *step)
             D_005FEE00.flagsAC |= 0x200000;
             D_00747A84 &= -0x4001;
             if (*(unsigned short *)(g + 0x5B4) == 0x100) {
-                func_002C0840(D_003C264C);
+                func_002C0840((char *)D_003C264C); /* it is defined on char * */
                 func_001FFF30(D_00583EC0, *(unsigned short *)(g + 0x5B4), Getplayer()->pos, 1, Getplayer()->rot.y, 0x80000000, 1);
             } else {
                 func_001FFF30(D_00583EC0, *(unsigned short *)(g + 0x5B4), Getplayer()->pos, 0, Getplayer()->rot.y, 0x80000000, 0);

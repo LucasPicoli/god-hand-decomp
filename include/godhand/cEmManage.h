@@ -48,6 +48,33 @@ struct cObj;
 #define EM_LINEUP_PHASE       0x41  /* func_00294488 */
 #define EM_JOINT_TIME         300.0f
 
+/* The item actors cEmManage_CreateItem draws, by what func_001C0678 does when the player takes one
+ * (its table D_00429AC0), but for the last three. Gold is doubled once the game has been cleared
+ * (0x1C2440). */
+#define ITEM_HP_20       0x3C1  /* a fifth of the player's full hp (0x1C1124) */
+#define ITEM_HP_30       0x3C8  /* three tenths (0x1C1034) */
+#define ITEM_HP_50       0x3D1  /* half (0x1C0F48) */
+#define ITEM_HP_FULL     0x3D0  /* all of it (0x1C0E90) */
+#define ITEM_GOLD_500    0x3C3  /* 0x1C179C */
+#define ITEM_GOLD_200    0x3C4  /* 0x1C17E0 */
+#define ITEM_GOLD_200_B  0x3D6  /* 0x1C1590 */
+#define ITEM_GOLD_1000   0x3D7  /* 0x1C15D4 */
+#define ITEM_GOLD_2000   0x3D8  /* 0x1C1618 */
+#define ITEM_GOD_1       0x3E0  /* one god item (0x1C121C) */
+#define ITEM_GOD_2       0x3E1  /* two (0x1C1294, 0x1C12A0) */
+#define ITEM_GOD_3       0x3DE  /* three (0x1C1318, 0x1C1324, 0x1C1330) */
+#define ITEM_HEAT        0x3E2  /* 120 on the heat gauge (0x1C13A8) */
+#define ITEM_PL_TIMER    0x3DF  /* the player's 600-frame timer at 0x5FC (0x12C71C) */
+/* These three hold what dropItem says, by func_001C0678's tests of it (0x1C1C38). */
+#define ITEM_GOD_REEL    0x3DA  /* god reel dropItem - 0x900 (0x1C1C60) */
+#define ITEM_SKILL       0x3DB  /* skill dropItem - 0xA00 (0x1C1CC8) */
+#define ITEM_GOLD_BOX    0x3DC  /* item 0x3D2, 3000 gold (0x1C1CA0, 0x1C1480) */
+
+/* Requests cEmManage_CreateItem takes besides an item actor. */
+#define ITEM_STANDIN_EM  0x9C0  /* enter a stand-in enemy (func_00292C28) */
+#define ITEM_DRAW        0x9C1  /* draw a kind, with no roll for whether it drops */
+#define ITEM_RANDOM      0xFFFF /* roll for a drop, then draw a kind */
+
 /* What a room's enemy table hands to EntryEm (the game's SET_EM_DATA). */
 typedef struct SET_EM_DATA {
     int objId;                      /* 0x00 actor to create and whose data to load */
@@ -103,7 +130,7 @@ typedef struct cEmManage {
     char unk519[7];
     cVec unk520;                    /* 0x520 position stored with unk530 */
     int unk530;                     /* 0x530 wait that goes with unk520 */
-    char unk534[4];
+    int dropMiss;                   /* 0x534 random drops missed in a row (0x2925F0) */
     signed char bigHitEffWait;      /* 0x538 SetBigHitEffWait */
     signed char unk539;             /* 0x539 wait, func_00292F18 */
     signed char unk53A;             /* 0x53A wait */
@@ -132,7 +159,8 @@ typedef struct cEmManage {
     unsigned char unk5A3;           /* 0x5A3 bits */
     unsigned char unk5A4;           /* 0x5A4 bits */
     unsigned char unk5A5;           /* 0x5A5 bits */
-    char unk5A6[6];
+    char unk5A6[2];
+    int lastItem;                   /* 0x5A8 the last kind CreateItem drew (0x2929A0) */
     cOmbb *unk5AC[COMBB_ROOM_NUM];  /* 0x5AC the room's bombs, filled by func_00294898 */
     char unk5B4;
     unsigned char unk5B5;           /* 0x5B5 */
@@ -145,12 +173,14 @@ typedef char SET_EM_DATA_chk_flags[(int)&((SET_EM_DATA *)0)->flags == 0x24 ? 1 :
 typedef char cEmSlot_chk_size[sizeof(cEmSlot) == 0x14 ? 1 : -1];
 typedef char cEmManage_chk_top[EMMANAGE_OFFSET(list.top) == 0x500 ? 1 : -1];
 typedef char cEmManage_chk_vec[EMMANAGE_OFFSET(unk520) == 0x520 ? 1 : -1];
+typedef char cEmManage_chk_miss[EMMANAGE_OFFSET(dropMiss) == 0x534 ? 1 : -1];
 typedef char cEmManage_chk_wait[EMMANAGE_OFFSET(bigHitEffWait) == 0x538 ? 1 : -1];
 typedef char cEmManage_chk_rate[EMMANAGE_OFFSET(speedRate) == 0x548 ? 1 : -1];
 typedef char cEmManage_chk_turn[EMMANAGE_OFFSET(turnBehind) == 0x550 ? 1 : -1];
 typedef char cEmManage_chk_no[EMMANAGE_OFFSET(nextNo) == 0x55C ? 1 : -1];
 typedef char cEmManage_chk_special[EMMANAGE_OFFSET(specialEm) == 0x574 ? 1 : -1];
 typedef char cEmManage_chk_flags[EMMANAGE_OFFSET(unk5A0) == 0x5A0 ? 1 : -1];
+typedef char cEmManage_chk_last[EMMANAGE_OFFSET(lastItem) == 0x5A8 ? 1 : -1];
 typedef char cEmManage_chk_5ac[EMMANAGE_OFFSET(unk5AC) == 0x5AC ? 1 : -1];
 typedef char cEmManage_chk_5b5[EMMANAGE_OFFSET(unk5B5) == 0x5B5 ? 1 : -1];
 
@@ -203,11 +233,29 @@ void *func_00291010(cEmManage *self, cVec *pos, float dir, float range, float an
  * GetTargetNear__9cEmManageG4cVecfffP4cObjUi. */
 struct cGameObj *cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range,
                                          float angle, struct cObj *skip, unsigned int flag);
+/* The nearest enemy that can be angered within 2 of pos in height, range on the ground plane and
+ * angle of heading dir, or 0. Retail: SetEmAnger__9cEmManageG4cVecfff. */
+struct cGameObj *cEmManage_SetEmAnger(cEmManage *self, cVec *pos, float dir, float range,
+                                      float angle);
 int cEmManage_DarkWorldCk(cEmManage *self);
 int func_00291FD8(cEmManage *self);
 void func_00291FE8(cEmManage *self, cVec *pos, int wait);
 void func_00292018(cEmManage *self, int wait);
 void cEmManage_SetSlotWait(cEmManage *self, int wait);
+/* What request stands for: below 0x900 itself, 0x900 to 0x93F ITEM_GOD_REEL, 0x9C2 ITEM_GOLD_BOX,
+ * the others from 0x940 to 0x9FF themselves, 0xA00 to 0xAFF ITEM_SKILL, and from 0xB00 up
+ * ITEM_RANDOM. self isn't read. */
+int func_00292048(cEmManage *self, int request);
+/* CreateItem__9cEmManageRC4cVec6eObjIdUi. Creates the item actor kind, or what an ITEM_* request
+ * asks for, at pos and returns it, or 0 when it creates none. mode only matters to ITEM_RANDOM's
+ * roll and to items drawn at random. 2 skips the roll. The gold a missed roll can give is
+ * ITEM_GOLD_200_B for 0, else ITEM_GOLD_200. A draw can turn into 1000 or 2000 gold for 0, else
+ * into 200 (500 for ITEM_DRAW), but after four continues it can't, except on hard (0x292804 to
+ * 0x2928BC).
+ * The callers pass 0, but for the 1 at 0x273EA4. */
+struct cGameObj *cEmManage_CreateItem(cEmManage *self, const cVec *pos, int kind,
+                                      unsigned int mode);
+cEmActor *func_00292C28(cEmManage *self, const cVec *pos);
 void cEmManage_setBigHitEff(cEmManage *self);
 void cEmManage_SetBigHitEffWait(cEmManage *self, int wait);
 int cEmManage_CkBigHitEffWait(cEmManage *self);

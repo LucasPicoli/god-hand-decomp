@@ -10,8 +10,8 @@
  * On a hit it writes the distance from the axis to *dist and the nearest axis
  * point to *onAxis when they are set; else 0. */
 __attribute__((section(".text.func_002DACE8")))
-int func_002DACE8(cVec *from, cVec *to, cVec *pt, float *dist, cVec *onAxis, float halfW, float halfH,
-                  float r)
+int func_002DACE8(cVec *from, cVec *to, cVec *pt, float halfW, float halfH, float r,
+                  float *dist, cVec *onAxis)
 {
     cVec d;
     cVec tmp;

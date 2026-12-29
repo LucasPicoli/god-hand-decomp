@@ -183,7 +183,10 @@ typedef struct cEm00Give {
 /* The method table at 0x214. Each method is a short delta, added to this
  * before the call, a short index and a pfn. */
 typedef struct cEm00Vt {
-    char unk00[0x60];
+    char unk00[0x58];
+    short unk5CDelta;                       /* 0x58 */
+    short pad5A;
+    void (*unk5C)(void *self);              /* 0x5C called each frame while mode is 4 */
     short suspendDelta;                     /* 0x60 */
     short pad62;
     void (*suspend)(void *self, int flag);  /* 0x64 */
@@ -373,7 +376,9 @@ typedef struct cEm00 {
     char unk1700[0x8];
     float pitch;                            /* 0x1708 body pitch toward the ground slope */
     float unk170C;                          /* 0x170C scaled by 10.0 into unk1710 on a hard hit */
-    int unk1710;                            /* 0x1710 cleared at the start of a step */
+    float unk1710;                          /* 0x1710 0.5 from func_00271EB0 (0x2722E0), ten times
+                                             * unk170C from func_0024F638 (0x24F8E8), cleared at the
+                                             * start of a step */
     float unk1714;                          /* 0x1714 */
     int unk1718;                            /* 0x1718 */
     float unk171C;                          /* 0x171C countdown by speedRate; func_00262AA8 refills it with 600 below level 3, else 300 */
@@ -385,7 +390,8 @@ typedef struct cEm00 {
     float unk1734;                          /* 0x1734 while positive, func_00262AA8 moves the enemy to phase 0x89 */
     char unk1738[0x8];
     float unk1740;                          /* 0x1740 */
-    char unk1744[0x8];
+    char unk1744[0x4];
+    float unk1748;                          /* 0x1748 countdown by speedRate */
     float unk174C;                          /* 0x174C set by game level (1500 down to 600) when emFlags2 bit 0x04000000 clears */
     float unk1750;                          /* 0x1750 set to 450 when emFlags2 bit 0x04000000 is set */
     char unk1754[0x10];
@@ -393,7 +399,9 @@ typedef struct cEm00 {
     float unk1768;                          /* 0x1768 */
     char unk176C[0x4];
     float unk1770;                          /* 0x1770 set to 15.0 by two of enemy 0x25B's attacks (func_0021A538) */
-    char unk1774[0x2C];
+    char unk1774[0x18];
+    struct cModelNode *tintMesh[3];         /* 0x178C meshes func_00268788 tints */
+    char unk1798[0x8];
     int unk17A0;                            /* 0x17A0 the object this enemy turns toward, cleared when its motion ends */
     char unk17A4[4];
     int unk17A8;                            /* 0x17A8 */
@@ -462,6 +470,11 @@ void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *self, char stepArg);
  * the ground plane, in front of the camera, or moving; else 0 (at
  * 0x20987C func_00208BE0 then sets bit 31 of unk258). */
 int cEm00_ckInView(cGameObj *self);
+/* The area hit: when self's position lies in an area unit, take hp off and enter mode 1 phase 7.
+ * 1 when it hit. */
+int cEm00_areaHitCheck(cEm00 *self);
+/* Start on the player motion a1 of those in a0's data. */
+void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);
 /* 1 after a cEm00_setGoto to the end of the first clear line of three, each reach + 0.5 deep in
@@ -614,5 +627,21 @@ char *func_0028D048(char *a0, int a1);
 /* 1 after starting a jump (phase CEM00_PHASE_JUMP) from the jump point area the enemy stands in,
  * else 0. */
 int func_0024BDA0(cEm00 *self);
+
+/* The whole state, step included. A helper is our guess. */
+static __inline__ void cEm00_setAction(cEm00 *self, int mode, int phase, int step, int stepArg)
+{
+    self->mode = mode;
+    self->phase = phase;
+    self->step = step;
+    self->stepArg = stepArg;
+}
+
+/* recA and recB = the motion pair of an action: the records at a and b of self's resource blob. */
+#define EM_MOTION_PAIR(self, recA, recB, a, b)                  \
+    {                                                           \
+        (recA) = EM_RES_REC(EM_RES(self), a);                   \
+        (recB) = EM_RES_REC(EM_RES(self), b);                   \
+    }
 
 #endif

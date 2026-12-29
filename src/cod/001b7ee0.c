@@ -2,10 +2,10 @@
 
 extern void *Getplayer(void);
 extern float capVu0LengthSq(void *a0);
-extern int Dest_ck(void *a0, void *a1, float f12, float f13);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern char D_00568288;
 
+#include "godhand/angle.h"
 #include "godhand/vu0.h"
 
 
@@ -47,7 +47,9 @@ void func_001B7EE0(void *a0, float fp12) {
             void *r2 = (*(vfn *)(vtb + 0x8C))((char *)o2 + *(short *)(vtb + 0x88));
             char *vtc = *(char **)(s2 + 0x214);
             void *r3 = (*(vfn *)(vtc + 0x6C))(s2 + *(short *)(vtc + 0x68));
-            if (Dest_ck(r1, r3, *(float *)((char *)r2 + 0x4), 1.3089969f) != 0) {
+            /* (float *): the virtual getters return untyped positions; r2 + 4 is the heading */
+            if (Dest_ck((float *)r1, *(float *)((char *)r2 + 0x4), (float *)r3,
+                        1.3089969f) != 0) {
                 cActionButton_set(&D_00568288, 3, 0x1B, 0x12, 0, 0, 0);
             }
         }

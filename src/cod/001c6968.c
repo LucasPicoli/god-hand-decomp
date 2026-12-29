@@ -2,11 +2,11 @@
 #include "godhand/cOmThrow.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjSimple.h"
+#include "godhand/cOmSub.h"
 
 extern void SubRec_initCenter(void *self, void *center, float highY, float lowY, float extra);
 extern float fRand1_1(void);
 extern void cModel_calcParts(void *a0);
-extern void SubInit_init(void *self, unsigned int count, void *a, void *b, float w, float h, int arg);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -65,8 +65,11 @@ void cObjSimple_SetParentInfo(cObjSimple *self, cObjSimple *parent, int idx,
 
 
 __attribute__((section(".text.cOmSub_initMove3_y")))
-void cOmSub_initMove3_y(char *a, unsigned char *obj, int idx, void *v, float highY, float lowY, float extra)
+void cOmSub_initMove3_y(cOmSub *self, struct cObj *owner, int idx, const cVec *dir, float highY,
+                        float lowY, float extra)
 {
+    char *a = (char *)self;             /* casts: the body works on both as bytes */
+    unsigned char *obj = (unsigned char *)owner;
     char hold[16];
     char *e;
 
@@ -113,7 +116,7 @@ void cOmSub_initMove3_y(char *a, unsigned char *obj, int idx, void *v, float hig
             }
         }
     }
-    SubRec_initCenter(a, v, highY, lowY, extra);
+    SubRec_initCenter(a, (void *)dir, highY, lowY, extra);
 }
 
 /* sn-2.95.3-136 matched TU. */
@@ -350,9 +353,10 @@ void func_001CFB28(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
 
 
 __attribute__((section(".text.func_001C6968")))
-void func_001C6968(char *a, int n, void *v, float w, float h)
+void func_001C6968(cOmSub *self, unsigned int frames, const cVec *travel, float easeIn,
+                   float easeOut)
 {
-    SubInit_init(a, n, v, a + 0x80, w, h, 1);
+    SubInit_init(self, frames, travel, &self->baseRot, easeIn, easeOut, 1);
 }
 
 /* sn-2.95.3-136 matched TU. */
@@ -360,7 +364,8 @@ void func_001C6968(char *a, int n, void *v, float w, float h)
 
 
 __attribute__((section(".text.func_001C6A60")))
-void func_001C6A60(char *a, int n, void *v, float w, float h, int fl)
+void func_001C6A60(cOmSub *self, unsigned int frames, const cVec *turn, float easeIn,
+                   float easeOut, unsigned int flags)
 {
-    SubInit_init(a, n, a + 0x70, v, w, h, fl | 2);
+    SubInit_init(self, frames, &self->basePos, turn, easeIn, easeOut, flags | 2);
 }

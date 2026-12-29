@@ -9,7 +9,7 @@
  * func_001612C8 builds it in place inside cSubScr at 0xC40 (addiu at
  * 0x1613C0): the vtable D_0041FDF8 at 0x70, cIDBase at 0xD0 and 0x210, and
  * savedRot zeroed. cSubScr.unkEDC follows at 0xEDC, so the record is at most
- * 0x29C bytes; unk286 puts its end at 0x287 or later. Field names are ours,
+ * 0x29C bytes; bought puts its end at 0x287 or later. Field names are ours,
  * taken from the methods that read and write them.
  */
 #ifndef GODHAND_CSUBSCRSHOPMAIN_H
@@ -23,6 +23,44 @@
 #define SHOP_SUB_ENT_NUM 37             /* entries of subBase */
 #define SHOP_INPUTS      5              /* combo inputs shown at once */
 #define SHOP_ID_KIND     10             /* the shop's id set */
+#define SHOP_ROWS        6              /* entries shown at once */
+
+/* subEnt indexes; a row's entry is the base plus the row. */
+#define SHOP_ROW_NAME    5              /* its b8B is the text colour (0x16A94C) */
+#define SHOP_ROW_PRICE   11             /* (0x16A8D0) */
+#define SHOP_ROW_NUMBER  24             /* scroll + row + 1 (0x16A5C4) */
+
+#define SHOP_KIND_TECHNIQUE 0           /* draw step func_00169358 */
+#define SHOP_KIND_REEL      1           /* draw step func_00169DF8 */
+#define SHOP_KIND_ITEM      2           /* draw step func_0016A4D8 */
+
+/* One god reel for sale (D_0042AD58), 0x14 bytes. */
+typedef struct ShopReel {
+    int reel;                           /* 0x00 god reel number (0x16B79C) */
+    char unk04[0x14 - 0x4];
+} ShopReel;
+typedef char ShopReel_size_check[sizeof(ShopReel) == 0x14 ? 1 : -1];
+
+/* One item for sale (D_0042AB60), 0x1C bytes. Fields as func_0016A4D8 reads them. */
+typedef struct ShopItem {
+    int item;                           /* 0x00 cCoreSave stock number (0x16B7DC) */
+    int needItem;                       /* 0x04 stock number needed first, 0x21 for none
+                                         * (0x16A6F8) */
+    int msg;                            /* 0x08 name message (0x16A8A8) */
+    int helpMsg;                        /* 0x0C (0x16AAF4) */
+    int price;                          /* 0x10 (0x16A8D0) */
+    int difficulty;                     /* 0x14 hidden above this game difficulty (0x16A6E0) */
+    unsigned char amount;               /* 0x18 how much buying it adds (0x16B850) */
+    signed char stage;                  /* 0x19 stage before the one to clear, -1 for none
+                                         * (0x16A928) */
+    char unk1A[2];
+} ShopItem;
+typedef char ShopItem_size_check[sizeof(ShopItem) == 0x1C ? 1 : -1];
+
+#define SHOP_REELS       31
+#define SHOP_ITEMS       18             /* (0x16A64C) */
+extern ShopReel D_0042AD58[SHOP_REELS];
+extern ShopItem D_0042AB60[SHOP_ITEMS];
 
 typedef struct cSubScrShopMain {
     cIDObj obj;                         /* 0x000 */
@@ -32,11 +70,13 @@ typedef struct cSubScrShopMain {
     cIDBaseObj subBase;                 /* 0x0D0 */
     char unk118[0x120 - 0x118];
     cIDBaseEnt *subEnt[SHOP_SUB_ENT_NUM]; /* 0x120 */
-    unsigned char unk1B4;               /* 0x1B4 */
-    char unk1B5[0x1D0 - 0x1B5];
-    short unk1D0;                       /* 0x1D0 */
-    short unk1D2;                       /* 0x1D2 */
-    unsigned char unk1D4;               /* 0x1D4 */
+    signed char kind;                   /* 0x1B4 SHOP_KIND_* (lb at 0x16B6C0) */
+    char unk1B5[3];
+    int rowNo[SHOP_ROWS];               /* 0x1B8 table entry shown on each row: D_0042AD58 for
+                                         * reels (0x16B78C), D_0042AB60 for items (0x16A868) */
+    short scroll;                       /* 0x1D0 first entry shown */
+    short cursor;                       /* 0x1D2 row the cursor is on */
+    signed char answer;                 /* 0x1D4 the yes/no question's: 0 yes, 1 no (0x16B684) */
     char unk1D5[0x1D8 - 0x1D5];
     cGameObj *player;                   /* 0x1D8 */
     cGameObj *jacket;                   /* 0x1DC */
@@ -52,8 +92,12 @@ typedef struct cSubScrShopMain {
     char unk280[0x282 - 0x280];
     short unk282;                       /* 0x282 */
     char unk284[0x286 - 0x284];
-    unsigned char unk286;               /* 0x286 */
+    unsigned char bought;               /* 0x286 bit 0: a technique, bit 1: a reel; cleared by
+                                         * step 3 */
 } cSubScrShopMain;
+
+/* Input step of the three shop lists; num is the number of entries (0016b1f8.c). */
+void func_0016B1F8(cSubScrShopMain *self, unsigned int num);
 
 typedef char cSubScrShopMain_subBase_check[(int)&((cSubScrShopMain *)0)->subBase == 0xD0 ? 1 : -1];
 typedef char
@@ -61,6 +105,6 @@ typedef char
 typedef char
     cSubScrShopMain_inputBase_check[(int)&((cSubScrShopMain *)0)->inputBase == 0x210 ? 1 : -1];
 typedef char cSubScrShopMain_input_check[(int)&((cSubScrShopMain *)0)->input == 0x26C ? 1 : -1];
-typedef char cSubScrShopMain_unk286_check[(int)&((cSubScrShopMain *)0)->unk286 == 0x286 ? 1 : -1];
+typedef char cSubScrShopMain_bought_check[(int)&((cSubScrShopMain *)0)->bought == 0x286 ? 1 : -1];
 
 #endif

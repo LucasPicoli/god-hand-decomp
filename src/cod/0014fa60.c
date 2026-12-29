@@ -89,7 +89,7 @@ void func_002A8718(cGameObj *self)
  * enemy, or 0 when no stand-in actor is loaded. The locals share one frame
  * at the stack pointer: the vector stores use it as their base. */
 __attribute__((section(".text.func_00292C28")))
-cEmActor *func_00292C28(cEmManage *self, cVec *pos)
+cEmActor *func_00292C28(cEmManage *self, const cVec *pos)
 {
     struct {
         SET_EM_DATA data;               /* 0x00 */

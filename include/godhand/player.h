@@ -35,4 +35,7 @@ extern cGameObj *CreateObj(int kind, int dataId);
 extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float max);
 extern void cHeatSys_SetHeatGage(cHeatSys *self, float heat);
 
+/* Put the player at the start point and reset the camera (0031c5c0.c). */
+void func_0031C5C0(void);
+
 #endif

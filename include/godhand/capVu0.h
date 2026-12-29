@@ -14,6 +14,15 @@ float capVu0MagnitudeXZ(const float *a0, const float *a1);
  * retail's capVu0MagnitudeSqXZ__FPCfT0. */
 float capVu0MagnitudeSqXZ(const float *a0, const float *a1);
 
+/* capVu0MagnitudeSqXZ on two cVecs. The helper is our guess: with &at.x written at the call,
+ * func_0012A610 is 174 for 177 instructions. */
+static __inline__ float distSqXZ(const cVec *a, const cVec *b)
+{
+    return capVu0MagnitudeSqXZ(&a->x, &b->x);
+}
+
+/* Length of v (x, y and z). */
+float capVu0Length(const float *v);
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);
 /* Distance between the points a0 and a1 (x, y and z). */

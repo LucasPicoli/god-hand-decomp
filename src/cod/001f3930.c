@@ -11,7 +11,6 @@ typedef struct { char b[0x28]; } T28;
 extern void ColiseumUi_StartFade(void *a0, int a1);
 extern void func_001F44E0(void *a0);
 extern void func_001F4068(void *a0, unsigned short a1, void *a2, int a3);
-extern void func_001F4248(void *a0, int a1);
 
 extern void MarkObj_setPulse(void *a0, int a1);
 extern int D_007474A0;
@@ -88,8 +87,8 @@ void func_001F3930(void *a0)
                               1);
             *(T28 *)(s1 + 0x37A8) =
                 *(T28 *)&D_003BE8B0[*(short *)(s1 + 0x37D0) * 0x28];
-            func_001F4248(s1, 1);
             /* s1 is the screen, still untyped here; its display is the object at idBase. */
+            func_001F4248((ColiseumEmSelect *)s1, 1);
             CustomIDWork_placeByIndex((ColiseumEmDisp *)(s1 + 0x60),
                                       *(unsigned short *)(s1 + 0x37D2), 1);
             func_001F55C0(s1 + 0x60, *(short *)(s1 + 0x37D6), 7,
@@ -100,7 +99,8 @@ void func_001F3930(void *a0)
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x161, -1, -1, 0, 0);
             *(int *)(s1 + 8) = *(int *)(s1 + 8) + 1;
         } else if (*(long *)(g + 0x1A0) & 0x10000000) {
-            if (func_001F4530(s1, *(short *)(s1 + 0x37A8),
+            /* cast: s1 is the screen */
+            if (func_001F4530((ColiseumEmSelect *)s1, *(short *)(s1 + 0x37A8),
                               *(unsigned short *)(s1 + 0x37AC)) != 0) {
                 cCoreSave_setBonus(&D_00569B70, *(short *)(s1 + 0x37D0));
                 D_00586AA4 = *(unsigned char *)(s1 + 0x37AE);

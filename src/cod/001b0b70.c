@@ -126,7 +126,6 @@ int BuildObjEntry_387160(short arg1, const void *src) {
 extern void InitUiIdWorksAndShowAll();
 extern void func_001F4B78();
 extern void func_001F4068();
-extern void func_001F4248();
 extern void MarkObj_setPulse();
 
 extern short D_00568240[];
@@ -165,8 +164,8 @@ void ColiseumEmSelect__Initialize(char *a0)
     func_001F4068(a0, 4, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 4], 1);
     func_001F4068(a0, 5, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 5], 1);
     func_001F4068(a0, 6, &D_003BE8B0[*(short *)(a0 + 0x37D4) + 6], 1);
-    func_001F4248(a0, 1);
     /* a0 is the screen, still untyped here; its display is the object at idBase. */
+    func_001F4248((ColiseumEmSelect *)a0, 1);
     CustomIDWork_placeByIndex((ColiseumEmDisp *)(a0 + 0x60), *(unsigned short *)(a0 + 0x37D2), 1);
     if (D_00747A2C & 0x200) {
         D_00569B70.data->flags |= 0x800000;

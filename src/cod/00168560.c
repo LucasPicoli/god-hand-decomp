@@ -12,7 +12,6 @@
 
 extern void cIDBase_resetAnim(cIDBaseObj *self);
 extern void cCamManager_setSubScrCamera(char *a0, unsigned char a1);
-extern cWorldLight D_00604700;
 
 /* Opens the skill shop's main screen: loads its id resource the first time,
  * resets the three displays and their entries, takes the sub screen camera
@@ -60,9 +59,9 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
     self->subEnt[0]->posX = self->subEnt[0]->src->posX - 350.0f;
     self->ent[3]->msg = 0x2000;
     self->ent[4]->msg = 0x2000;
-    self->unk1B4 = 0;
-    self->unk1D2 = 0;
-    self->unk1D0 = 0;
+    self->kind = 0;
+    self->cursor = 0;
+    self->scroll = 0;
     self->obj.state = 0;
     self->obj.step = 0;
     self->obj.unk5C = 0;
@@ -71,7 +70,7 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
     self->ent[8]->msg = 0x2004;
     self->ent[7]->msg = 0x2003;
     self->ent[9]->msg = 0x2004;
-    self->unk1D4 = 0;
+    self->answer = 0;
     for (i = 0; i < SHOP_INPUTS; i++) {
         self->inputTimer[i] = 0;
         self->input[i] = 0;
@@ -139,7 +138,7 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
     GAME_FLAG_WORDS.flags5E0 |= 0x10000000;
     GAME_FLAG_WORDS.flags5E0 |= 0x00800000;
     func_002D9778(&D_00604700);
-    self->unk286 = 0;
+    self->bought = 0;
     self->obj.state = 0;
     self->obj.step = 0;
     self->obj.unk5C = 0;

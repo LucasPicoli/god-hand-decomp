@@ -6,8 +6,8 @@
 #include "godhand/vu0.h"
 #include "godhand/Poker.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/cOmWeapon.h"
 
-extern void func_001CFE88(void *weapon, int arg);
 extern unsigned short D_00747A50;
 
 /* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
@@ -15,7 +15,7 @@ typedef struct EmWeaponHolder {
     char unk000[0x564];
     int emNo;                           /* 0x564 */
     char unk568[0x1A8];
-    void *weapon[EM_WEAPON_NUM];        /* 0x710 weapon handles, 0 = empty slot */
+    cOmWeapon *weapon[EM_WEAPON_NUM];      /* 0x710 weapon handles, 0 = empty slot */
 } EmWeaponHolder;
 
 /* Enemy 0x211: drop up to `count` of its held weapons, in slot order, and forget their handles. */

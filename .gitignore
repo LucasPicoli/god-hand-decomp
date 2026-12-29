@@ -224,6 +224,7 @@
 !src/cod/00124f60.c
 !src/cod/00126770.c
 !src/cod/0012a578.c
+!src/cod/0012a610.c
 !src/cod/0012ac28.c
 !src/cod/0012ac98.c
 !src/cod/0012c4f0.c
@@ -403,10 +404,12 @@
 !src/cod/001a6d68.c
 !src/cod/001a6dc8.c
 !src/cod/001a6ee0.c
+!src/cod/001a6fb0.cc
 !src/cod/001a8150.c
 !src/cod/001a8348.c
 !src/cod/001a86f8.c
 !src/cod/001a88b0.c
+!src/cod/001a9210.cc
 !src/cod/001a9688.c
 !src/cod/001aad88.c
 !src/cod/001ada70.c
@@ -467,6 +470,7 @@
 !src/cod/001fa908.c
 !src/cod/001fac00.c
 !src/cod/001fac98.c
+!src/cod/001fb1c0.c
 !src/cod/001fbeb8.c
 !src/cod/001fbf60.c
 !src/cod/001fc090.c
@@ -478,6 +482,7 @@
 !src/cod/001fc5e8.c
 !src/cod/001fc618.c
 !src/cod/001fc7c8.c
+!src/cod/001fc810.c
 !src/cod/001fcde8.c
 !src/cod/001fd2c0.c
 !src/cod/001fd308.c
@@ -503,6 +508,7 @@
 !src/cod/0026f1d8.c
 !src/cod/002717d0.c
 !src/cod/00271810.c
+!src/cod/00271eb0.cc
 !src/cod/00273eb8.c
 !src/cod/00273ee0.c
 !src/cod/002772.c
@@ -527,8 +533,10 @@
 !src/cod/00281d10.c
 !src/cod/00282080.c
 !src/cod/002831a0.c
+!src/cod/00284068.c
 !src/cod/00284a90.c
 !src/cod/00284af8.c
+!src/cod/002856c0.c
 !src/cod/00285c58.c
 !src/cod/002880c8.c
 !src/cod/002884e0.c
@@ -547,6 +555,7 @@
 !src/cod/00292ef0.c
 !src/cod/00292f38.c
 !src/cod/00292f50.c
+!src/cod/00293138.c
 !src/cod/00294968.c
 !src/cod/00294970.c
 !src/cod/002955f0.c
@@ -639,6 +648,7 @@
 !src/cod/002c0e60.c
 !src/cod/002c2070.c
 !src/cod/002c2138.c
+!src/cod/002c21a0.c
 !src/cod/002c23f0.c
 !src/cod/002c2468.c
 !src/cod/002c2470.c
@@ -694,6 +704,7 @@
 !src/cod/002f0058.c
 !src/cod/002f1750.c
 !src/cod/002f4230.c
+!src/cod/002f4290.c
 !src/cod/002f4b28.c
 !src/cod/002fbcc8.c
 !src/cod/002fbe08.c
@@ -767,6 +778,7 @@
 !src/cod/003183c0.c
 !src/cod/00319960.c
 !src/cod/00319968.c
+!src/cod/00319970.c
 !src/cod/0031a650.c
 !src/cod/0031bd78.c
 !src/cod/0031be58.c
@@ -1347,6 +1359,7 @@
 !src/cod/00166b60.c
 !src/cod/002755e0.c
 !src/cod/002740d8.c
+!src/cod/00274150.c
 !src/cod/00272688.c
 !src/cod/002b4ec8.c
 !src/cod/00309c30.c
@@ -1360,7 +1373,9 @@
 !src/cod/003b3ef8.c
 !src/cod/002a7ca0.c
 !src/cod/0015b0c0.c
+!src/cod/0015bcf0.c
 !src/cod/0015c928.c
+!src/cod/0015cd20.c
 !src/cod/002b8820.c
 !src/cod/003302b0.c
 !src/cod/00344bc0.c
@@ -1500,6 +1515,7 @@
 !src/cod/00155d60.c
 !src/cod/001ff028.c
 !src/cod/001e3218.c
+!src/cod/001e33b0.c
 !src/cod/00107e40.c
 !src/cod/001e6780.c
 !src/cod/001fab28.c
@@ -1871,11 +1887,14 @@
 !src/cod/0015a6a0.c
 !src/cod/0023b678.c
 !src/cod/0023f5c8.c
+!src/cod/0023fa88.cc
+!src/cod/00240548.cc
 !src/cod/00210ee8.c
 !src/cod/002c0cb0.c
 !src/cod/002dcd50.c
 !src/cod/0021a218.c
 !src/cod/00241500.c
+!src/cod/00241908.c
 !src/cod/002130c8.c
 !src/cod/001b0980.c
 !src/cod/002adf50.c
@@ -1921,7 +1940,9 @@
 !src/cod/00318570.c
 !src/cod/003187d8.c
 !src/cod/002c8b68.c
+!src/cod/002c8cf8.c
 !src/cod/002b6768.c
+!src/cod/002b6da0.c
 !src/cod/0039a140.c
 !src/cod/001e5268.c
 !src/cod/00122a50.c
@@ -1937,6 +1958,7 @@
 !src/cod/001b7380.c
 !src/cod/002170b8.c
 !src/cod/00217310.c
+!src/cod/00217560.c
 !src/cod/0022b790.c
 !src/cod/002c39b0.c
 !src/cod/001da2a8.c
@@ -1966,6 +1988,7 @@
 !src/cod/001a9720.c
 !src/cod/001b2648.c
 !src/cod/001b8990.c
+!src/cod/001b8a50.cc
 !src/cod/001bbb48.c
 !src/cod/001bdfa0.c
 !src/cod/00117600.c
@@ -1995,6 +2018,7 @@
 !src/cod/0038f020.c
 !src/cod/001705d0.c
 !src/cod/001cf3a8.c
+!src/cod/001cfe88.c
 !src/cod/00276808.c
 !src/cod/00175220.c
 !src/cod/001d5c38.c
@@ -2017,20 +2041,26 @@
 !src/cod/00148f28.c
 !src/cod/00150738.c
 !src/cod/002919c0.c
+!src/cod/00291b90.c
 !src/cod/002c7f88.c
 !src/cod/002e3480.c
 !src/cod/002f11f0.c
 !src/cod/002f9dc8.c
+!src/cod/002fa350.c
+!src/cod/002fa3e0.c
 !src/cod/0037cee0.c
 !src/cod/0037cf00.c
 !src/cod/001bd178.c
+!src/cod/001bd430.c
 !src/cod/00306fc0.c
 !src/cod/0017b940.c
+!src/cod/0017c028.cc
 !src/cod/001f8550.c
 !src/cod/00148f50.c
 !src/cod/0034bfa8.c
 !src/cod/00366918.c
 !src/cod/001fe1e0.c
+!src/cod/001fe370.c
 !src/cod/00376978.c
 !src/cod/002fb020.c
 !src/cod/001efd50.c
@@ -2047,13 +2077,16 @@
 !src/cod/002acd78.c
 !src/cod/003387c8.c
 !src/cod/002909b8.c
+!src/cod/00290a08.c
 !src/cod/00290868.c
 !src/cod/003b2de8.c
 !src/cod/0035ae18.c
 !src/cod/00378020.c
 !src/cod/001fb7d8.c
 !src/cod/001fb2d8.c
+!src/cod/001fb330.c
 !src/cod/00151630.c
+!src/cod/00152340.cc
 !src/cod/0036d630.c
 !src/cod/001e66c0.c
 !src/cod/002c9008.c
@@ -2061,6 +2094,7 @@
 !src/cod/002cbdc0.c
 !src/cod/002833d8.c
 !src/cod/00283aa8.c
+!src/cod/00283c70.cc
 !src/cod/00381010.c
 !src/cod/00148200.c
 !src/cod/0015fd18.c
@@ -2075,6 +2109,7 @@
 !src/cod/002cb198.c
 !src/cod/0031cf78.c
 !src/cod/0014b730.c
+!src/cod/0014b810.c
 !src/cod/0038fde8.c
 !src/cod/00201098.c
 !src/cod/003af118.c
@@ -2141,6 +2176,7 @@
 !src/cod/003a11f8.c
 !src/cod/0011a660.c
 !src/cod/002311a8.c
+!src/cod/00231300.c
 !src/cod/00231ac0.c
 !src/cod/00232500.c
 !src/cod/002ff748.c
@@ -2289,6 +2325,7 @@
 !src/cod/0022a3f8.c
 !src/cod/0022bd10.c
 !src/cod/002349f8.c
+!src/cod/00234d30.cc
 !src/cod/002376d0.c
 !src/cod/00238f10.c
 !src/cod/002397c0.c
@@ -2325,6 +2362,7 @@
 !src/cod/00239240.c
 !src/cod/00243fa0.c
 !src/cod/0024f050.c
+!src/cod/0024f638.cc
 !src/cod/002508d8.cc
 !src/cod/00298460.c
 !src/cod/002b1300.c
@@ -2338,6 +2376,8 @@
 !src/cod/00121ac0.c
 !src/cod/001d1770.c
 !src/cod/0011de30.c
+!src/cod/0011e1e0.c
+!src/cod/0011e748.c
 !src/cod/0013c950.c
 !src/cod/001db558.c
 !src/cod/0023a300.c
@@ -2809,6 +2849,7 @@
 !src/cod/002780c0.c
 !src/cod/001d4258.c
 !src/cod/00162c98.c
+!src/cod/001646c0.cc
 !src/cod/00163840.c
 !src/cod/001cb400.c
 !src/cod/001d9d28.c
@@ -2908,6 +2949,7 @@
 !src/cod/0038a398.cc
 !src/cod/0038a838.cc
 !src/cod/002726f8.c
+!src/cod/00272dd8.cc
 !src/cod/003b3f08.c
 !src/cod/003b3128.c
 !src/cod/003b6a30.c
@@ -2931,6 +2973,7 @@
 !src/cod/003217b8.cc
 !src/cod/00145410.c
 !src/cod/0014a338.c
+!src/cod/0014a3e8.cc
 !src/cod/001b7de8.c
 !src/cod/001ffe10.c
 !src/cod/002a7448.c
@@ -2960,6 +3003,7 @@
 !src/cod/001c9140.c
 !src/cod/0015fd98.c
 !src/cod/0012cf70.c
+!src/cod/0012d1a8.c
 !src/cod/0012d3c8.c
 !src/cod/001d0ea8.c
 !src/cod/002b0d68.c
@@ -3005,6 +3049,7 @@
 !src/cod/0010ebf8.c
 !src/cod/0010de70.c
 !src/cod/002e1730.c
+!src/cod/002e25b0.c
 !src/cod/001212d0.c
 !src/cod/0011d198.c
 !src/cod/001dddb0.c
@@ -3030,6 +3075,8 @@
 !src/cod/00160e78.c
 !src/cod/00183848.c
 !src/cod/00183980.cc
+!src/cod/001842b0.c
+!src/cod/001846d8.c
 !src/cod/0019f190.c
 !src/cod/002a02d0.c
 !src/cod/003854b0.c
@@ -3052,6 +3099,7 @@
 !src/cod/00102938.c
 !src/cod/0022af90.c
 !src/cod/00103370.c
+!src/cod/001034e0.c
 !src/cod/00111210.c
 !src/cod/00249ef8.c
 !src/cod/00247e60.c
@@ -3135,6 +3183,7 @@
 !src/cod/00101eb8.c
 !src/cod/001af680.c
 !src/cod/002897f0.c
+!src/cod/00289e38.c
 !src/cod/0028a2e8.c
 !src/cod/0012c540.c
 !src/cod/002801f8.c
@@ -3198,6 +3247,7 @@
 !src/cod/002cb6e0.c
 !src/cod/002cd638.c
 !src/cod/002d82a0.c
+!src/cod/002d8a10.c
 !src/cod/001f5a98.c
 !src/cod/002cf218.c
 !src/cod/002d1900.c
@@ -3226,6 +3276,8 @@
 !include/godhand/cOm5a.h
 !include/godhand/cMessDrawFont.h
 !include/godhand/cObjSimple.h
+!include/godhand/cFxModel.h
+!include/godhand/cObjGround.h
 !include/godhand/cOl21.h
 !include/godhand/cOl40.h
 !include/godhand/cOmBreak.h
@@ -3233,10 +3285,14 @@
 !include/godhand/ColiseumEmSelect.h
 !include/godhand/ColiseumEmDisp.h
 !include/godhand/cOm4f.h
+!include/godhand/cOmEntry.h
 !include/godhand/cOmb0.h
 !include/godhand/cOmBase.h
+!include/godhand/cOl1c.h
+!include/godhand/cOm57.h
 !include/godhand/cOmThrow.h
 !include/godhand/cOmbb.h
+!include/godhand/cOmGiveTake.h
 !include/godhand/cOmWeapon.h
 !include/godhand/cSaveLoad.h
 !include/godhand/cSceAtManager.h
@@ -3331,6 +3387,7 @@
 !include/godhand/mwPlyOpen.h
 !include/godhand/ehFrameObj.h
 !include/godhand/cloth.h
+!include/godhand/clothInit.h
 !include/godhand/criCbTbl.h
 !include/godhand/criDtr.h
 !include/godhand/ps2rna.h
@@ -3363,6 +3420,7 @@
 !include/godhand/EspDataBank.h
 !include/godhand/ADXStm.h
 !include/godhand/pl00.h
+!include/godhand/pl00Fn.h
 !include/godhand/cOl0e.h
 !include/godhand/cIDScreen3.h
 !include/godhand/cFontTex.h
@@ -3386,6 +3444,8 @@
 !include/godhand/cOmScripted.h
 !include/godhand/cFont.h
 !include/godhand/cNode.h
+!include/godhand/cModelMesh.h
+!include/godhand/cModelSetup.h
 !include/godhand/cCollisionSolid.h
 !include/godhand/cOmb2.h
 !include/godhand/classFADE.h
@@ -3396,6 +3456,7 @@
 !include/godhand/cOm60.h
 !include/godhand/cOm53.h
 !include/godhand/cMovie.h
+!include/godhand/cNowLoading.h
 !include/godhand/cMessCommon.h
 !include/godhand/cMc.h
 !include/godhand/cGame.h
@@ -3413,9 +3474,12 @@
 !include/godhand/cOm15.h
 !include/godhand/cOm1f.h
 !include/godhand/cEm00.h
+!include/godhand/cEm00Fn.h
 !include/godhand/cObj.h
 !include/godhand/cObjBase.h
+!include/godhand/cObjBaseFn.h
 !include/godhand/cGameObj.h
+!include/godhand/cGameObjFn.h
 !include/godhand/cEma2.h
 !include/godhand/cEma5.h
 !include/godhand/cEma6.h
@@ -3447,7 +3511,9 @@
 !src/cod/00290770.c
 !src/cod/00289328.c
 !src/cod/00287268.c
+!src/cod/002873b8.c
 !src/cod/0023d7d0.c
+!src/cod/0023e6b0.c
 !src/cod/0023f028.c
 !src/cod/0014a910.c
 !src/cod/0025b9f0.c
@@ -3458,6 +3524,7 @@
 !src/cod/00288f00.c
 !src/cod/00255eb0.c
 !src/cod/002920b0.c
+!src/cod/002923e8.c
 !src/cod/003388f8.c
 !src/cod/001b87a8.c
 !src/cod/00166730.c
@@ -3507,6 +3574,7 @@
 !src/cod/001a9588.c
 !src/cod/00126820.c
 !src/cod/001731b8.c
+!src/cod/00153158.cc
 !src/cod/00153808.c
 !src/cod/00154da0.c
 !src/cod/001a6098.c
@@ -3520,6 +3588,7 @@
 !src/cod/00172490.c
 !src/cod/00138648.c
 !src/cod/0013b450.c
+!src/cod/0013b5f0.c
 !src/cod/0027e7f0.c
 !src/cod/002c5bd8.c
 !src/cod/002c5ea8.c
@@ -3545,7 +3614,10 @@
 !src/cod/0012a2e0.c
 !src/cod/0012a3c0.c
 !src/cod/001b0f70.c
+!src/cod/001b1070.c
 !src/cod/0010a2c8.c
+!src/cod/0010a438.c
+!src/cod/0010b2e8.c
 !src/cod/001b0d30.c
 !src/cod/00160c48.c
 !src/cod/002b3ad0.c
@@ -3570,6 +3642,7 @@
 !src/cod/001c2da0.c
 !src/cod/001c3090.cc
 !src/cod/001df890.c
+!src/cod/001dfde0.c
 !src/cod/0014e5d0.c
 !src/cod/0014e690.c
 !src/cod/0014e818.c
@@ -3583,6 +3656,7 @@
 !src/cod/00126918.c
 !src/cod/001269e0.c
 !src/cod/001946e0.c
+!src/cod/001947c8.c
 !src/cod/00103760.c
 !src/cod/001038e0.cc
 !src/cod/00104010.cc
@@ -3624,6 +3698,7 @@
 !src/cod/001f6680.c
 !src/cod/001d5f50.c
 !src/cod/001496c0.c
+!src/cod/00149738.cc
 !src/cod/002f01b8.c
 !src/cod/00166540.c
 !src/cod/002b3240.c
@@ -3649,9 +3724,11 @@
 !src/cod/0017d488.c
 !src/cod/001816e8.c
 !src/cod/0012b2e0.c
+!src/cod/0012b328.c
 !src/cod/00143b70.c
 !src/cod/001365b8.c
 !src/cod/001c6c30.c
+!src/cod/001c6cb8.c
 !src/cod/001c7138.c
 !src/cod/002a71f0.c
 !src/cod/001482c0.c
@@ -3702,6 +3779,7 @@
 !src/cod/0016fd68.c
 !src/cod/00187838.c
 !src/cod/0028d500.c
+!src/cod/0028d7e8.c
 !src/cod/0017d6b0.c
 !src/cod/0012c7d0.c
 !src/cod/00129430.c
@@ -3793,6 +3871,7 @@
 !src/cod/003a9620.c
 !src/cod/001020f0.c
 !src/cod/00107f20.c
+!src/cod/00109928.c
 !src/cod/001299f0.c
 !src/cod/0013ecf0.c
 !src/cod/001415e8.c
@@ -3841,6 +3920,7 @@
 !src/cod/002a96d8.c
 !src/cod/002acbe8.c
 !src/cod/002ad288.c
+!src/cod/002ad2b8.cc
 !src/cod/002b12a0.c
 !src/cod/002b17f8.c
 !src/cod/002b2058.c
@@ -3860,6 +3940,8 @@
 !src/cod/002be4e8.c
 !src/cod/002be670.c
 !src/cod/002bf820.c
+!src/cod/002bf948.c
+!src/cod/002c0038.c
 !src/cod/002c2330.c
 !src/cod/002c3968.c
 !src/cod/002c4350.c
@@ -3872,6 +3954,7 @@
 !src/cod/002d51c0.c
 !src/cod/002d5790.c
 !src/cod/002e0d60.c
+!src/cod/002e0de8.c
 !src/cod/002e0f18.c
 !src/cod/002f1aa0.c
 !src/cod/002f1b60.c
@@ -3935,6 +4018,7 @@
 !src/cod/00318468.c
 !src/cod/0031ce38.c
 !src/cod/0030f5f0.c
+!src/cod/0030f8b0.c
 !src/cod/0031c1d0.c
 !src/cod/003741b0.c
 !src/cod/0037fcc8.c
@@ -4019,6 +4103,7 @@
 !src/cod/001fdfd8.c
 !src/cod/002009e8.c
 !src/cod/00201250.c
+!src/cod/00201290.cc
 !src/cod/0024c0f0.c
 !src/cod/0024c3c8.c
 !src/cod/0024da80.c
@@ -4030,6 +4115,7 @@
 !src/cod/002ac1c0.c
 !src/cod/002af380.c
 !src/cod/002afed0.c
+!src/cod/002b00a0.c
 !src/cod/002b0a58.c
 !src/cod/002b1090.c
 !src/cod/002b33d8.c
@@ -4038,6 +4124,7 @@
 !src/cod/002b4f38.c
 !src/cod/002b6688.c
 !src/cod/002b8d88.c
+!src/cod/002b8f48.cc
 !src/cod/002bb2d8.c
 !src/cod/002bdc00.c
 !src/cod/002bdf30.c
@@ -4059,6 +4146,7 @@
 !src/cod/002e0b78.c
 !src/cod/002e0c80.c
 !src/cod/002e63c0.c
+!src/cod/002e64b0.c
 !src/cod/002f2898.c
 !src/cod/002f6b40.c
 !src/cod/003057d0.c
@@ -4085,6 +4173,7 @@
 !src/cod/0031c238.c
 !src/cod/0031c350.c
 !src/cod/0031c4e0.c
+!src/cod/0031c5c0.c
 !src/cod/0031c950.c
 !src/cod/0031ca88.c
 !src/cod/0031cb80.c
@@ -4315,6 +4404,7 @@
 !src/cod/00378b58.c
 !src/cod/00378c48.c
 !src/cod/00379838.c
+!src/cod/00379910.c
 !src/cod/00379f00.c
 !src/cod/0037a020.c
 !src/cod/0037a0f0.c
@@ -4326,6 +4416,7 @@
 !src/cod/0037ad88.c
 !src/cod/0037b660.c
 !src/cod/0037b808.c
+!src/cod/0037bc90.c
 !src/cod/0037c330.c
 !src/cod/0037cce0.c
 !src/cod/0037ce20.c
@@ -4437,10 +4528,12 @@
 !src/cod/001bcfb0.c
 !src/cod/001bf8c8.c
 !src/cod/001c0450.c
+!src/cod/001c20d8.c
 !src/cod/001c2408.c
 !src/cod/001c9860.c
 !src/cod/001c9af0.c
 !src/cod/001cd800.c
+!src/cod/001cd9c0.c
 !src/cod/001d1330.c
 !src/cod/001d4980.c
 !src/cod/001d4df0.c
@@ -4464,6 +4557,7 @@
 !src/cod/0026b4e8.c
 !src/cod/0026b600.c
 !src/cod/0026bdd0.c
+!src/cod/0026db00.cc
 !src/cod/00273c38.c
 !src/cod/00275888.c
 !src/cod/00275da8.c
@@ -4478,6 +4572,7 @@
 !src/cod/00305c20.c
 !src/cod/00305e88.c
 !src/cod/00306528.c
+!src/cod/003066d0.c
 !src/cod/00306838.c
 !src/cod/00306900.c
 !src/cod/00312b00.c
@@ -4528,6 +4623,7 @@
 !include/godhand/cEmLinked.h
 !include/godhand/sndBank.h
 !include/godhand/regTbl.h
+!include/godhand/cRelSys.h
 !include/godhand/iopReq.h
 !include/godhand/libgraph.h
 !include/godhand/MpsDec.h
@@ -4579,15 +4675,21 @@
 !src/cod/00166bb8.c
 !src/cod/00167908.c
 !src/cod/0016ae38.c
+!src/cod/0016b1f8.c
 !src/cod/001b76d8.c
 !src/cod/001f0a28.c
 !src/cod/001f1148.c
 !src/cod/002006b8.c
 !include/godhand/cGrid.h
+!include/godhand/libm.h
 !include/godhand/drawPrim.h
+!include/godhand/drawQueue.h
 !include/godhand/cCockActButton.h
 !include/godhand/cSubScr.h
+!include/godhand/cOmTwoVol.h
+!include/godhand/quat.h
 !include/godhand/cSubScrMenu.h
+!include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h
 !include/godhand/cSubScrOption.h
 !include/godhand/cSubScrShopMain.h
@@ -4613,10 +4715,13 @@
 !src/cod/00294f70.c
 !src/cod/00295380.c
 !src/cod/00298d78.c
+!src/cod/00298ef8.c
+!src/cod/00298f88.c
 !src/cod/002998a0.c
 !src/cod/0029fde0.c
 !src/cod/002a4970.c
 !src/cod/002a5bb8.c
+!src/cod/002a67d0.c
 !src/cod/002b1890.c
 !src/cod/002b1c80.c
 !src/cod/002b1f80.c
@@ -4634,6 +4739,7 @@
 !src/cod/002da468.c
 !src/cod/002db0d0.c
 !src/cod/002df860.c
+!src/cod/002df950.cc
 !include/godhand/messPanel.h
 !src/cod/002f2250.c
 !src/cod/002f3f30.c
@@ -4652,6 +4758,7 @@
 !src/cod/003092e0.c
 !src/cod/0030b298.c
 !src/cod/0030da08.c
+!src/cod/0030dad8.c
 !src/cod/0030e660.c
 !src/cod/0030eee8.c
 !src/cod/0030f090.c
@@ -4698,6 +4805,7 @@
 !include/godhand/newlibMalloc.h
 !include/godhand/newlibMath.h
 !include/godhand/sndStream.h
+!include/godhand/springMesh.h
 !src/cod/0012cae0.c
 !src/cod/00352c78.c
 !src/cod/003224f8.c
@@ -4734,6 +4842,7 @@
 !src/cod/00382660.c
 !src/cod/00145460.c
 !src/cod/00155678.c
+!src/cod/00155800.c
 !src/cod/0015ddf8.c
 !src/cod/0015e708.c
 !src/cod/001b48e0.c
@@ -4768,6 +4877,7 @@
 !include/godhand/libpad.h
 !include/godhand/lineGeom.h
 !include/godhand/newlibStdio.h
+!include/godhand/newlibString.h
 !include/godhand/newlibStddef.h
 !include/godhand/newlibStdlib.h
 !include/godhand/sceDma.h
@@ -4800,6 +4910,7 @@
 !src/cod/002d34a8.c
 !src/cod/00100ce0.c
 !src/cod/001c26b8.c
+!src/cod/001c28a0.cc
 !src/cod/002bc470.c
 !src/cod/0025de58.c
 !include/godhand/globals.h
@@ -4843,7 +4954,9 @@
 !src/cod/001c7d50.c
 !src/cod/001c86e8.c
 !src/cod/00274d18.c
+!src/cod/00274fe8.c
 !src/cod/002beaa8.c
+!src/cod/002bebc8.c
 !src/cod/001aa510.c
 !src/cod/002f62f8.c
 !src/cod/003234d0.c
@@ -4862,6 +4975,7 @@
 !src/cod/0016dc18.c
 !src/cod/002b3190.c
 !src/cod/001f3df0.c
+!src/cod/001f4248.c
 !src/cod/001390b8.cc
 !src/cod/00383f50.c
 !src/cod/002b4028.c
@@ -4893,6 +5007,7 @@
 !src/cod/0036eb58.c
 !src/cod/002f7240.c
 !src/cod/00216078.c
+!src/cod/00216760.c
 !src/cod/00326890.c
 !src/cod/002f5020.cc
 !src/cod/001cc668.c
@@ -4903,6 +5018,7 @@
 !src/cod/0020da18.c
 !src/cod/00283688.c
 !src/cod/0027a320.c
+!src/cod/0027ae10.c
 !src/cod/002769a8.c
 !src/cod/001d8b98.c
 !src/cod/00242b68.c
@@ -4915,3 +5031,11 @@
 !include/godhand/fdlibm.h
 !include/godhand/sceFs.h
 !include/godhand/typeinfo.h
+!include/godhand/cOl29.h
+!include/godhand/cOmScrfix.h
+!include/godhand/cVecOps.h
+!include/godhand/espLight.h
+!include/godhand/fClamp.h
+!include/godhand/gpPoly.h
+!include/godhand/omBoxFollow.h
+!include/godhand/cOmBaseFn.h

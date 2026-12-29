@@ -62,7 +62,7 @@ typedef struct cEffectParam {
     cVec unk60;                         /* 0x60 zero */
     short unk70;                        /* 0x70 */
     short unk72;                        /* 0x72 */
-    char unk74;                         /* 0x74 */
+    unsigned char unk74;                /* 0x74 (lbu 0x30672C) */
     char unk75[3];
     int unk78;                          /* 0x78 */
     char unk7C[4];
@@ -187,5 +187,7 @@ void cObjBase_R0_scenario(struct cObjBase *self);
 void cObjBase_KageDraw(struct cObjBase *self);
 /* The base sequence SE id, the word at 0x424. */
 int GetSeqSEBase(void *arg0);
+/* The object in the list whose name, packed low byte first, is name, or 0 (0014fd98.c). */
+void *cObjBaseArray_SearchOM(char *list, long name);
 
 #endif

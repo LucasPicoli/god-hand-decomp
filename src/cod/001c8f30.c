@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
+#include "godhand/drawQueue.h"
 
 extern void __unpack_f(float *, int *);
 extern int D_007476B0;
@@ -30,9 +31,11 @@ unsigned int fptoui(float f12) {
 }
 
 __attribute__((section(".text.func_0031A600")))
-void func_0031A600(char *a0, int a1, int a2, int a3) {
-    if (a1 < 0xA) {
-        func_0014FF00(*(int *)(a0 + (((D_007476B0 & 1) << 2) + (a1 << 3)) + 0xB00), a2, a3, a3);
+void func_0031A600(void *queue, int kind, int prio, void *packet) {
+    if (kind < 0xA) {
+        /* casts: the queue is read as bytes; the packet is passed on as an int */
+        func_0014FF00(*(int *)((char *)queue + (((D_007476B0 & 1) << 2) + (kind << 3)) + 0xB00),
+                      prio, (int)packet, (int)packet);
     }
 }
 

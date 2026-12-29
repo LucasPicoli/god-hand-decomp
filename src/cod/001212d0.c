@@ -248,7 +248,7 @@ call1:
 
 
 __attribute__((section(".text.func_002BB760")))
-void func_002BB760(void *a0, void *a1, char *a2, float f12)
+int func_002BB760(cVec *a0, float f12, void *a1, cVec *a2)
 {
     unsigned char frame[0xA0];
 
@@ -268,7 +268,7 @@ void func_002BB760(void *a0, void *a1, char *a2, float f12)
     i = 0;
     d = (float *)frame;
     do {
-        VU0_LQC2(4, a2 + i * 0x10, 0x0);
+        VU0_LQC2(4, &a2[i], 0x0);
         VU0_SQC2(4, frame, 0x90);
         sceVu0ApplyMatrix(frame + 0x90, a1, frame + 0x90);
         VU0_LQC2(4, frame + 0x90, 0x0);
@@ -282,7 +282,7 @@ void func_002BB760(void *a0, void *a1, char *a2, float f12)
         i++;
     } while (i < 8);
     /* (cVec *): frame holds the eight points as 16-byte rows (the loop above) */
-    func_002BB868(a0, f12, (cVec *)frame);
+    return func_002BB868(a0, f12, (cVec *)frame);
 }
 
 /* sn-2.95.3-136 matched TU. */

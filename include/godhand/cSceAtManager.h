@@ -19,6 +19,13 @@
 #define SCEAT_ON_RESET     0xFF      /* argument the type handler gets */
 #define SCEAT_UNIT_TYPE_MARK  1          /* type of the placed units that carry a spawn record */
 
+/* What a type 3 unit (func_002C21A0) keeps at 0x5C, where most types keep a position. */
+typedef struct cSceAtFlagCmd {
+    unsigned char kind;                 /* 0x00 0 = D_00747A8C, 2 = the save record */
+    unsigned char on;                   /* 0x01 1 = set, else clear */
+    unsigned short bit;                 /* 0x02 0..63 */
+} cSceAtFlagCmd;
+
 typedef struct cSceAtUnit {
     unsigned int link;                  /* 0x00 tagged link to the next unit, see SCEAT_LINK_* */
     char unk04;
@@ -41,7 +48,10 @@ typedef struct cSceAtUnit {
     unsigned int frameFlags;            /* 0x50 see SCEAT_FRAME_* */
     char dmgType;                       /* 0x54 */
     char unk55[7];
-    float pos[3];                       /* 0x5C world position */
+    union {
+        float pos[3];                   /* 0x5C world position */
+        cSceAtFlagCmd flagCmd;          /* 0x5C type 3 (addiu at 0x2C21BC) */
+    };
     char unk68[0x11];
     unsigned char spawnIdx;             /* 0x79 index into the spawn table */
     unsigned char spawnOn;              /* 0x7A 1 = unit is placed from the table */
@@ -144,5 +154,18 @@ extern cSceAtManager D_005FEA60;
 extern char D_0044C230[];               /* name of the room data's jump point table */
 
 extern cSceAtTypeEnt D_003C2650[];
+
+/* Type 3's handler: set or clear one flag bit. */
+int func_002C21A0(cSceAtUnit *unit, int arg);
+
+/* Turn the unit with id on; 0 when the manager is disabled or has no such unit. */
+int cSceAtManager_SetEnable_2C2950(cSceAtManager *self, unsigned short id);
+/* Delete the eight objects at +0x74. Its unit views the manager as a SlotOwner. */
+struct SlotOwner;
+void SlotOwner_freeSlots(struct SlotOwner *self);
+
+/* The first enabled unit of type 0xB whose area pos is in: 1, with its position in out unless out
+ * is 0; else 0 (002c2138.c). */
+int FindNodeByHit_2C2490(cSceAtManager *self, const cVec *pos, cVec *out);
 
 #endif

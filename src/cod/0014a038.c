@@ -17,8 +17,6 @@ extern unsigned char D_00747A50[];
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
 extern void func_001501D0(cParts *part, int flags);
-extern void MtxInitTransVec(cParts *part, cVec *trans);
-extern void MtxMulRotVec(cParts *dst, cParts *src, cVec *rot, int order);
 extern void MtxMulScaleVec(cParts *dst, cParts *src, cVec *scale);
 extern void func_002BEDC8(cEmSetTable *table, int arg);
 extern void func_002BEDE8(cEmSetTable *table, int entryNum, cEmSetEntry *entry);
@@ -187,8 +185,8 @@ void cModel_calcPartsInline(cModel *self) {
             Adjust_theta_vec(&rot.x);
             flags = part->partFlags;
             if (((flags >> 3) & 1) == 0) {
-                MtxInitTransVec(part, part->anchor);
-                MtxMulRotVec(part, part, &rot, 0);
+                MtxInitTransVec(part->mtxLocal, &part->anchor->x);
+                MtxMulRotVec(part->mtxLocal, part->mtxLocal, &rot, 0);
                 MtxMulScaleVec(part, part, &part->scale);
             }
             flags = part->partFlags;

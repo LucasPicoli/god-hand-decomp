@@ -9,6 +9,8 @@
 
 /* mtx = a rotation by angle about y, no translation. */
 void MtxInitRotY(float *mtx, float angle);
+/* dst = src turned by angle about y. */
+void VecRotY(cVec *dst, const cVec *src, float angle);
 /* mtx = a rotation by rot's x, y and z about those axes, no translation; order picks which of the
  * six axis orders (0x147764, 0x147780). Any other order leaves the identity (0x147768). Retail's
  * MtxInitRotVec__FR7cMatrixRC4cVecUc. */
@@ -16,6 +18,11 @@ void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order);
 
 /* Set mtx's translation, row 3, to pos's x, y and z (0x147C44, 0x147C4C, 0x147C58); its w stays. */
 void CopyVec3ToField30_147C40(float *mtx, const cVec *pos);
+
+/* mtx = the translation by trans's x, y and z, no rotation. */
+void MtxInitTransVec(float *mtx, const float *trans);
+/* dst = src * the rotation by rot in axis order order (MtxInitRotVec). */
+void MtxMulRotVec(float *dst, const float *src, const cVec *rot, unsigned char order);
 
 /* dst = the inverse of src. */
 void MtxInverse(float *dst, float *src);
@@ -25,6 +32,8 @@ void sceVu0MulMatrix(void *m0, const void *m1, const void *m2);
 /* dst = a * b, through sceVu0MulMatrix; dst may be a or b (001b5160.c). Retail's
  * MtxMultiply__FR7cMatrixRC7cMatrixT1. */
 void MtxMultiply(float *dst, const float *a, const float *b);
+/* dst = src * the translation by trans (MtxInitTransVec). */
+void MtxMulTransVec(float *dst, const float *src, const float *trans);
 
 /* q (x, y, z, w) = the rotation of the 4x4 matrix m. */
 void func_0015A190(float *q, void *m);

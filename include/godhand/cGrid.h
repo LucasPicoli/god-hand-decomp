@@ -114,8 +114,10 @@ typedef struct cCollisionScrollSolid {
     cVec min;                           /* 0x10 bounds */
     cVec max;                           /* 0x20 */
     void *owner;                        /* 0x30 the object the body follows */
-    char unk34[0x20];                   /* 0x34 cleared */
-    int unk54;                          /* 0x54 cleared */
+    struct cGameObj *ids[8];            /* 0x34 cleared; the objects that touched it:
+                                         * func_001311A0 adds its argument once (0x13180C),
+                                         * func_001BD430 reads them */
+    unsigned int idNum;                 /* 0x54 cleared; entries in ids, added below 8 (0x1317B8) */
     float *mtx;                         /* 0x58 the owner's matrix */
     const void *vt;                     /* 0x5C vtable; D_0041D5A8 for the base */
     cVec pos;                           /* 0x60 */
@@ -124,7 +126,7 @@ typedef struct cCollisionScrollSolid {
     cVec unk90;                         /* 0x90 */
     union {
         struct {
-            char unkA0[8];
+            float size[2];              /* 0xA0 the sides, set at 0x12D0FC and 0x12D104 */
             cCollFace face;             /* 0xA8 */
             char unkB8[8];
             cVec corner[4];             /* 0xC0 */
@@ -139,6 +141,9 @@ typedef struct cCollisionScrollSolid {
 
 typedef char cCollisionScrollSolid_size_check[(sizeof(cCollisionScrollSolid) == 0x190) ? 1 : -1];
 typedef char cCollisionScrollSolid_board_size_check[(sizeof(((cCollisionScrollSolid *)0)->u.board) == 0x100 - 0xA0) ? 1 : -1];
+
+/* The unit square's corners, x and y at +-0.5 (CornerTables_init, 00103760.c). */
+extern cVec D_00462F00[4];
 
 /* 1 << n for n = 0..31; the board debug draw copies it to the stack. */
 extern const int D_0041D2E0[32];

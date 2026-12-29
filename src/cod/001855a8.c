@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cCollisionSolid.h"
 #include "godhand/lineGeom.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
@@ -144,9 +145,10 @@ void cOmBase_setDispModeLayers1E(cOmBase *self, int mode)
 
 
 
-/* True when the distance from the line, taken from the matrix position along its turned (0, h, 0) offset, is at most k0 + k1. */
+/* True when the distance from pt to the line, taken from the matrix position along its turned (0,
+ * h, 0) offset, is at most k0 + k1. */
 __attribute__((section(".text.Mtx_checkLineDistanceSum")))
-int Mtx_checkLineDistanceSum(void *line, void *mtx, float k0, float k1, float h)
+int Mtx_checkLineDistanceSum(cVec *pt, float k0, void *mtx, float k1, float h)
 {
     char buf[0x40] __attribute__((aligned(16)));
     float *v;
@@ -174,7 +176,7 @@ int Mtx_checkLineDistanceSum(void *line, void *mtx, float k0, float k1, float h)
         *(float *)(buf + 0x14) = y;
         *(float *)(buf + 0x18) = z;
     }
-    return LengthPositionToGivenLine(line, (cVec *)buf, (cVec *)v, 0) <= k0 + k1;
+    return LengthPositionToGivenLine(pt, (cVec *)buf, (cVec *)v, 0) <= k0 + k1;
 }
 
 /* sn-2.95.3-136 */

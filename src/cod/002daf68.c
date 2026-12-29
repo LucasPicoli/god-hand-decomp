@@ -6,7 +6,7 @@
  * *dist and a to *pos, when given. The root is FPU_SQRT_S: with __builtin_sqrtf and -ffast-math
  * cc1 schedules the radius add ahead of it, where retail takes the root first. */
 __attribute__((section(".text.func_002DAF68")))
-int func_002DAF68(cVec *a, cVec *b, float *dist, cVec *pos, float ra, float rb)
+int func_002DAF68(cVec *a, cVec *b, float ra, float rb, float *dist, cVec *pos)
 {
     CVEC_TEMPS;
     float len;

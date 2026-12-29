@@ -1,9 +1,8 @@
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
-typedef struct { char pad[0x10]; unsigned char type; } LookupEnt;
+#include "godhand/cRoomSave.h"
 
 extern int D_00747A30;
-extern LookupEnt *func_002C5028(cScenario *sc, unsigned short id);
 extern int func_003A6C58(char *buf, const char *fmt, ...);
 extern void func_002BE838(void *a0, char *name, int a2);
 
@@ -12,7 +11,7 @@ void func_002BE708(void *self, int arg)
 {
     char buf[64];
     unsigned short id = arg;
-    LookupEnt *e = func_002C5028(D_003C2F84, id);
+    cRoomSaveRow *e = func_002C5028(D_003C2F84, id);
     unsigned int hi;
     int lo;
 

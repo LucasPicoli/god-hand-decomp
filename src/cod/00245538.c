@@ -9,7 +9,6 @@
 extern void cObjBase_addNullSpeed(cObjBase *self, float scale);
 extern void cObjBase_addNullSpeed_Rotation(cObjBase *self, float scale);
 
-extern int FindNodeByHit_2C2490(cSceAtManager *self, void *shape, float *out);
 
 /* Walk to the goal point that FindNodeByHit_2C2490 gives. In step 0, when it
  * returns 1 the walk takes steps 2-3 instead. Steps 0-1 play the first motion;
@@ -24,7 +23,7 @@ void func_00245538(cEm00 *self)
     int mot;
     int sub;
 
-    if (self->step == 0 && FindNodeByHit_2C2490(&D_005FEA60, self->pos, &self->walkGoal.x) == 1) {
+    if (self->step == 0 && FindNodeByHit_2C2490(&D_005FEA60, self->pos, &self->walkGoal) == 1) {
         self->step = 2;
     }
     switch (self->step) {

@@ -1,16 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cModel.h"
+#include "godhand/cModelMesh.h"
+#include "godhand/cModelSetup.h"
+#include "godhand/cModelFn.h"
+#include "godhand/drawQueue.h"
 
 extern void Forward1494F8_149350(cModelNode *node);
 extern void func_001F8A88(cBox *box, float x0, float x1, float y0, float y1, float z0, float z1);
 extern int D_007476B0;
-extern char D_00754C80[];
-extern void func_0031A650(void *queue, int kind, int id, void *start, void *end);
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
-extern void func_0031A600(void *queue, int kind, int id, void *start);
-extern int cModel_getMeshNum(cModel *self);
-extern void func_00155D60(cModelNode *node, int value, int slot);
 
 /* Part number n of the model's part list, or 0 when the list is shorter. */
 __attribute__((section(".text.cModel_getPart")))
@@ -74,7 +72,6 @@ void cModel_queueNodeKind4(cModel *self, cModelNode *node) {
     }
 }
 
-#define CMODEL_NODE_SORTED 0x4080       /* dispFlags bits that pick draw kind 2 */
 
 /* Queue the model's own packet for this frame's parity. The first mesh's
  * flags pick the kind for a per-node model, as in func_0014B810. */
@@ -100,7 +97,7 @@ void cModel_queuePacket(cModel *self, short id) {
 
 /* Set value in both slots of every mesh node, by index. */
 __attribute__((section(".text.cObj_setMeshValue")))
-void cObj_setMeshValue(cModel *self, int value) {
+void cObj_setMeshValue(cModel *self, long value) {
     int num = cModel_getMeshNum(self);
     int i = 0;
     if (num > 0) {

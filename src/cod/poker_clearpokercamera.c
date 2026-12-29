@@ -3,7 +3,6 @@
 
 #include "godhand/cCamManager.h"
 
-extern void cCamManager_setPlCamera(void *, int);
 
 __attribute__((section(".text.Poker_ClearPokerCamera")))
 void Poker_ClearPokerCamera(void) {

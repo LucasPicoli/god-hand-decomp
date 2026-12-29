@@ -114,7 +114,7 @@ int func_00297B40(void) {
 }
 
 __attribute__((section(".text.func_00297B60")))
-int func_00297B60(void) {
+int func_00297B60(void *ev, void (*fn)(void)) {
     return func_0(func_0);
 }
 

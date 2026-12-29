@@ -163,7 +163,6 @@ typedef struct cOmLifeCounter {
 
 
 extern void cEm00_startStagger(cOmLifeCounter *self);
-extern void func_001B7EE0(cOmLifeCounter *self, float amount);
 extern void func_00173258(cOmLifeCounter *self);
 
 __attribute__((section(".text.cOmLifeCounter_checkHit")))

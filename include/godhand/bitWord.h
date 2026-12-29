@@ -26,6 +26,13 @@ static __inline__ unsigned char TestBitOf(unsigned long w, int b)
     return (w >> b) & 1;
 }
 
+/* Bit b of flags, b in range. Retail loads the byte that holds the bit (lbu 0x15 and dsrl 7 at
+ * 0x272144 and 0x272354), as the byte result gives; the helper is our guess. */
+static __inline__ unsigned char TestFlagBit(unsigned int flags, int b)
+{
+    return (flags >> b) & 1;
+}
+
 static __inline__ void SetBit(int *w, int b)
 {
     if ((unsigned int)b < 0x20) { /* (unsigned int): as in TestBit */

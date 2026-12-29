@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cNode.h"
+#include "godhand/cModel.h"
 #include "godhand/adxPly.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
@@ -88,8 +89,8 @@ int func_00150100(int a0) {
 }
 
 __attribute__((section(".text.cBoundingBox__dtor")))
-void cBoundingBox__dtor(int a0, int a1) {
-    if (a1 & 1) {
+void cBoundingBox__dtor(cBox *box, int mode) {
+    if (mode & 1) {
         __builtin_delete();
     }
 }
@@ -120,7 +121,7 @@ void cCollisionSolidManage_ReleaseUnit_289E10(void *a0) {
 }
 
 __attribute__((section(".text.func_00305B90")))
-void func_00305B90(void) {
+void func_00305B90(void *sys) {
     EmitterAllKill();
     EspAllKill();
 }

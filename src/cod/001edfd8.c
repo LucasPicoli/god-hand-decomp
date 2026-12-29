@@ -2,9 +2,8 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/cIDManager.h"
 #include "godhand/DogRace.h"
+#include "godhand/cCollisionSolid.h"
 
-extern void func_002BB760(void *a0, void *a1, void *pts);
-extern void func_002BD4B0(void *a0, void *a1, void *a2, void *pts);
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
@@ -78,7 +77,7 @@ void func_001EDFD8(DogRaceList *self)
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BBBA0")))
-void func_002BBBA0(void *a0, void *a1, float *ext)
+int func_002BBBA0(cVec *a0, float r, void *a1, cVec *size)
 {
     char buf[0x90];
     char *p;
@@ -100,7 +99,7 @@ void func_002BBBA0(void *a0, void *a1, float *ext)
         p += 0x10;
     } while (--i != -1);
 
-    VU0_LQC2(4, ext, 0x0);
+    VU0_LQC2(4, size, 0x0);
     VU0_SQC2(4, buf, 0x80);
     t = 0.5f;
     VU0_LQC2(4, buf, 0x80);
@@ -115,7 +114,7 @@ void func_002BBBA0(void *a0, void *a1, float *ext)
     v5 = (float *)(buf + 0x50);
     v6 = (float *)(buf + 0x60);
     v7 = (float *)(buf + 0x70);
-    w = ext[1];
+    w = size->y;
 
     {
         float xx = *(float *)(buf + 0x80);
@@ -170,14 +169,15 @@ void func_002BBBA0(void *a0, void *a1, float *ext)
         v7[2] = zz;
     }
 
-    func_002BB760(a0, a1, buf);
+    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
+    return func_002BB760(a0, r, a1, (cVec *)buf);
 }
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 
 __attribute__((section(".text.func_002BD6A8")))
-void func_002BD6A8(void *a0, void *a1, void *a2, float *ext)
+int func_002BD6A8(void *a0, cVec *a1, void *a2, cVec *size)
 {
     char buf[0x90];
     char *p;
@@ -199,7 +199,7 @@ void func_002BD6A8(void *a0, void *a1, void *a2, float *ext)
         p += 0x10;
     } while (--i != -1);
 
-    VU0_LQC2(4, ext, 0x0);
+    VU0_LQC2(4, size, 0x0);
     VU0_SQC2(4, buf, 0x80);
     t = 0.5f;
     VU0_LQC2(4, buf, 0x80);
@@ -214,7 +214,7 @@ void func_002BD6A8(void *a0, void *a1, void *a2, float *ext)
     v5 = (float *)(buf + 0x50);
     v6 = (float *)(buf + 0x60);
     v7 = (float *)(buf + 0x70);
-    w = ext[1];
+    w = size->y;
 
     {
         float xx = *(float *)(buf + 0x80);
@@ -269,5 +269,6 @@ void func_002BD6A8(void *a0, void *a1, void *a2, float *ext)
         v7[2] = zz;
     }
 
-    func_002BD4B0(a0, a1, a2, buf);
+    /* (cVec *): buf starts with the eight corners as 16-byte rows (the loop above) */
+    return func_002BD4B0(a0, a1, a2, (cVec *)buf);
 }
