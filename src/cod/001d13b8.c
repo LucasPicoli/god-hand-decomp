@@ -126,23 +126,6 @@ void BlackJack_UpdateAddBetMenu(BlackJack *self)
     }
 }
 
-
-#define GS_SET_FRAME(fbp, fbw, psm, fbmsk) \
-    ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmsk) << 32))
-#define GS_SET_TEX0(tbp, tbw, psm, tw, th, tcc, tfx, cbp, cpsm, csm, csa, cld) \
-    ((u_long)(tbp) | ((u_long)(tbw) << 14) | ((u_long)(psm) << 20) | ((u_long)(tw) << 26) | \
-     ((u_long)(th) << 30) | ((u_long)(tcc) << 34) | ((u_long)(tfx) << 35) | ((u_long)(cbp) << 37) | \
-     ((u_long)(cpsm) << 51) | ((u_long)(csm) << 55) | ((u_long)(csa) << 56) | ((u_long)(cld) << 61))
-#define GS_SET_SCISSOR(x0, x1, y0, y1) \
-    ((u_long)(x0) | ((u_long)(x1) << 16) | ((u_long)(y0) << 32) | ((u_long)(y1) << 48))
-#define GS_SET_UV(u, v) ((u_long)(u) | ((u_long)(v) << 16))
-#define GS_SET_XYZ(x, y, z) ((u_long)(x) | ((u_long)(y) << 16) | ((u_long)(z) << 32))
-
-
-
-
-
-
 __attribute__((section(".text.func_0029FFB0")))
 void func_0029FFB0(char *ctx, int p1, int p2, int xo, int yo)
 {

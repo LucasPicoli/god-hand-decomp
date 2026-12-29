@@ -7365,10 +7365,7 @@
     },
     {
       "path": "src/cod/0037e908.c",
-      "compiler": "sn-2.95.3-136",
-      "c_flags_add": [
-        "-f=-fno-gcse"
-      ]
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0037f4f8.c",
