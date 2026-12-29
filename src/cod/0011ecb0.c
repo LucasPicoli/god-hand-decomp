@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/cRecordIndex.h"
+#include "godhand/cOmSub.h"
 
 extern void cEmManage_SetPlCatched(void *a0);
 extern void CallWithAndClearField698_12AC28(void *a0);
@@ -24,7 +25,6 @@ extern unsigned int D_00747A24;
 extern unsigned short D_00747A50;
 extern char D_005864F0[];
 extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
-extern int cOmSub_move(void *a0);
 extern int D_00747A0C;
 
 typedef struct { int w[25]; } B100;
@@ -178,9 +178,6 @@ void func_0011ECB0(void *a0)
     }
 }
 
-extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0,
-                                 float f12, float f13);
-
 
 
 
@@ -209,7 +206,9 @@ void func_001AD0D0(void *a0)
             q[1] = *(float *)((char *)s1 + 0x790);
             q[2] = 0.0f;
             q[3] = 1.0f;
-            cOmSub_initMove1_pos((char *)s1 + 0x630, s1, -1, 0x3C, q, 0.2f, z);
+            /* casts: the move record is at 0x630, q points at a cVec */
+            cOmSub_initMove1_pos((cOmSub *)((char *)s1 + 0x630), s1, -1, 0x3C, (cVec *)q,
+                                 0.2f, z);
             cOmSub_setVibration((char *)s1 + 0x630, 0, 5, z, 1.0f, 2.0f);
         } else {
             float *q = (float *)frame;
@@ -221,7 +220,9 @@ void func_001AD0D0(void *a0)
             q[1] = -*(float *)((char *)s1 + 0x790);
             q[2] = 0.0f;
             q[3] = one;
-            cOmSub_initMove1_pos((char *)s1 + 0x630, s1, -1, 0x3C, q, 0.2f, z);
+            /* casts: the move record is at 0x630, q points at a cVec */
+            cOmSub_initMove1_pos((cOmSub *)((char *)s1 + 0x630), s1, -1, 0x3C, (cVec *)q,
+                                 0.2f, z);
             cOmSub_setVibration((char *)s1 + 0x630, 0, 5, z, one, 2.0f);
         }
         *(int *)((char *)s1 + 0x5B8) = *(int *)((char *)s1 + 0x5B8) & ~0x100;
@@ -316,7 +317,8 @@ void func_001AD0D0(void *a0)
         *(short *)((char *)s1 + 0x61C) = *(unsigned short *)((char *)s1 + 0x61C) - 1;
         break;
     case 3:
-        if (cOmSub_move((char *)s1 + 0x630) != 0)
+        /* cast: the move record is at 0x630 */
+        if (cOmSub_move((cOmSub *)((char *)s1 + 0x630)) != 0)
             break;
         *(unsigned char *)((char *)s1 + 0x60D) = 1;
         s1->mode = 3;

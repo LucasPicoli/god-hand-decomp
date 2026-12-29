@@ -1,126 +1,87 @@
 /* TU: cOmSub [object] - recovered C++ class. */
 #include "include_asm.h"
+#include "godhand/cOmBase.h"
 #include "godhand/cOmSub.h"
 
 struct cOmSub_move_entry { short off; short pad; int (*fn)(); };
 extern struct cOmSub_move_entry D_00429D80[3];
 
-extern void func_001C6968(void *a, int n, void *v, float w, float h);
-extern void func_001C6A60(void *a, int n, void *v, float w, float h, int fl);
-
 __attribute__((section(".text.cOmSub_move")))
-int cOmSub_move(char *a0) {
+int cOmSub_move(cOmSub *self) {
     struct cOmSub_move_entry tbl[3];
     int idx;
-    if (*(int *)(a0 + 0x8) == 0) return 0;
+    if (self->ent == 0) return 0;
     memcpy(tbl, D_00429D80, 0x18);
-    idx = *(unsigned char *)(a0 + 0x2);
-    return tbl[idx].fn(a0 + tbl[idx].off);
+    idx = self->type;
+    /* cast: off is the byte adjustment to self of a pointer to member */
+    return tbl[idx].fn((char *)self + tbl[idx].off);
 }
 
 __attribute__((section(".text.cOmSub_initMove1_pos")))
-void cOmSub_initMove1_pos(char *dst, char *obj, int idx, int a3, void *a4, float w, float h)
+void cOmSub_initMove1_pos(cOmSub *self, struct cObj *obj, int idx, unsigned int frames,
+                          const cVec *travel, float easeIn, float easeOut)
 {
-    char hold[16];
-    char *e;
+    /* cOmBase_childAt stores the child count here (0x1C68B8). As a plain int, one instruction short
+     * of retail (50 for 51); [3] is what matches. */
+    int frame[3];
+    cOmBase *ent;
 
     if (obj != 0) {
         if (idx >= 0) {
-            int cnt;
-            char *r;
+            /* without this local, one instruction short of retail (50 for 51). cast: childAt reads
+             * partNum and children, which cObj has at the same offsets (CMODEL_FIELDS) */
+            cOmBase *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
 
-            cnt = *((unsigned char *) (obj + 0x2B4));
-            *((int *) hold) = cnt;
-            if (idx < cnt) {
-                r = *((char **) (*((char **) (obj + 0x278)) + idx * 4));
-            } else {
-                r = 0;
-            }
-            e = r;
+            ent = child;
         } else {
-            e = obj;
+            ent = (cOmBase *)obj; /* cast: only cObj fields of ent are read below */
         }
-        if (e != 0) {
-            float *d;
-            float *s;
-
-            *((int *) (dst + 0x4)) = (int) obj;
-            *((int *) (dst + 0x8)) = (int) e;
-            if (idx >= 0) {
-                *((int *) (dst + 0x40)) = *((int *) (e + 0xD0));
-            } else {
-                *((int *) (dst + 0x40)) = *((int *) (e + 0xF0));
-            }
-            s = *((float **) (dst + 0x40));
-            d = (float *) (dst + 0x70);
-            if (d != s) {
-                *((float *) (dst + 0x70)) = s[0];
-                d[1] = s[1];
-                d[2] = s[2];
-            }
-            d = (float *) (dst + 0x80);
-            s = (float *) (e + 0x100);
-            if (d != s) {
-                *((float *) (dst + 0x80)) = *((float *) (e + 0x100));
-                d[1] = s[1];
-                d[2] = s[2];
-            }
+        if (ent != 0) {
+            self->obj = obj;
+            self->ent = ent;
+            if (idx >= 0)
+                self->pos = ent->anchor;
+            else
+                self->pos = ent->pos;
+            cVec_copy3(&self->basePos, self->pos);
+            cVec_copy3(&self->baseRot, &ent->rot);
         }
     }
-    func_001C6968(dst, a3, a4, w, h);
+    func_001C6968(self, frames, travel, easeIn, easeOut);
 }
 
 __attribute__((section(".text.cOmSub_initMove1_ang")))
-void cOmSub_initMove1_ang(char *dst, char *obj, int idx, int a3, void *a4, float w, float h, int a5)
+void cOmSub_initMove1_ang(cOmSub *self, struct cObj *obj, int idx, unsigned int frames,
+                          const cVec *turn, float easeIn, float easeOut, unsigned int flags)
 {
-    char hold[16];
-    char *e;
+    /* cOmBase_childAt stores the child count here (0x1C69AC). As a plain int, one instruction short
+     * of retail (52 for 53); [3] is what matches. */
+    int frame[3];
+    cOmBase *ent;
 
-    a5 |= 2;
+    flags |= 2;
     if (obj != 0) {
         if (idx >= 0) {
-            int cnt;
-            char *r;
+            /* without this local, one instruction short of retail (52 for 53). cast: childAt reads
+             * partNum and children, which cObj has at the same offsets (CMODEL_FIELDS) */
+            cOmBase *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
 
-            cnt = *((unsigned char *) (obj + 0x2B4));
-            *((int *) hold) = cnt;
-            if (idx < cnt) {
-                r = *((char **) (*((char **) (obj + 0x278)) + idx * 4));
-            } else {
-                r = 0;
-            }
-            e = r;
+            ent = child;
         } else {
-            e = obj;
+            ent = (cOmBase *)obj; /* cast: only cObj fields of ent are read below */
         }
-        if (e != 0) {
-            float *d;
-            float *s;
-
-            *((int *) (dst + 0x4)) = (int) obj;
-            *((int *) (dst + 0x8)) = (int) e;
-            if (idx >= 0) {
-                *((int *) (dst + 0x40)) = *((int *) (e + 0xD0));
-            } else {
-                *((int *) (dst + 0x40)) = *((int *) (e + 0xF0));
-            }
-            s = *((float **) (dst + 0x40));
-            d = (float *) (dst + 0x70);
-            if (d != s) {
-                *((float *) (dst + 0x70)) = s[0];
-                d[1] = s[1];
-                d[2] = s[2];
-            }
-            d = (float *) (dst + 0x80);
-            s = (float *) (e + 0x100);
-            if (d != s) {
-                *((float *) (dst + 0x80)) = *((float *) (e + 0x100));
-                d[1] = s[1];
-                d[2] = s[2];
-            }
+        if (ent != 0) {
+            self->obj = obj;
+            self->ent = ent;
+            if (idx >= 0)
+                self->pos = ent->anchor;
+            else
+                self->pos = ent->pos;
+            cVec_copy3(&self->basePos, self->pos);
+            cVec_copy3(&self->baseRot, &ent->rot);
         }
     }
-    func_001C6A60(dst, a3, a4, w, h, a5);
+    func_001C6A60(self, frames, turn, easeIn, easeOut, flags);
 }
 
 INCLUDE_ASM("nonmatching", cOmSub_setEndPos);

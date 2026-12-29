@@ -29,6 +29,12 @@ void *func_0015D168(struct cScrVtx *v, unsigned int color, int arg2, void *tex, 
  * tex is not read. */
 void *func_0015DB30(struct cScrVtx *v, unsigned int color, void *tex, struct cScrTexCfg *cfg, int kind, int prio);
 
+/* Retail's definitions of both are empty, so their types come from retail's names,
+ * Circle_line2__FPCffUibi (radius before colour; a3 is its bool, int in C) and
+ * drawArrow__FRC4cVecT0Ui. */
+void Circle_line2(const float *pos, float radius, unsigned int color, int a3, int a4);
+void drawArrow(const cVec *from, const cVec *to, unsigned int color);
+
 /* The line drawing attributes Gp_draw_line reads: flags and a TEST register value. */
 typedef struct LineAttr {
     int flags;                          /* 0x00 LINE_ATTR_* */

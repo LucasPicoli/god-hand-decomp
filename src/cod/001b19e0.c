@@ -1,4 +1,5 @@
 /* sn-2.95.3-136: reflection matrix and enemy timer (0x1B19E0..). */
+#include "godhand/cOmTwoVol.h"
 #include "godhand/cObjSimple.h"
 
 #include "godhand/cEmManage.h"

@@ -4,7 +4,7 @@
 __attribute__((section(".text.func_0017E4C8")))
 void func_0017E4C8(cOmQuarterTurn *self)
 {
-    float ang[4];
+    cVec ang;
 
     switch (self->base.phase) {
     case 0:
@@ -15,12 +15,13 @@ void func_0017E4C8(cOmQuarterTurn *self)
             self->base.stepArg = 0;
             break;
         }
-        ang[0] = 1.5707964f;
-        ang[1] = 0.0f;
-        ang[2] = 0.0f;
-        ang[3] = 1.0f;
-        cOmSub_initMove1_ang(self->move, (char *)self, 0, 0x5A, ang, 0.2f, 0.0f, 0);
-        cOmSub_setVibration(self->move, 5, 5, 2.0f, 0.5f, 2.0f);
+        ang.x = 1.5707964f;
+        ang.y = 0.0f;
+        ang.z = 0.0f;
+        ang.w = 1.0f;
+        /* cast: cOmBase starts with cObj's fields */
+        cOmSub_initMove1_ang(&self->move, (struct cObj *)self, 0, 0x5A, &ang, 0.2f, 0.0f, 0);
+        cOmSub_setVibration(&self->move, 5, 5, 2.0f, 0.5f, 2.0f);
         self->base.phase = 1;
         self->timer = 7;
         self->base.step = 0;
@@ -35,7 +36,7 @@ void func_0017E4C8(cOmQuarterTurn *self)
         self->timer -= 1;
         break;
     case 2:
-        if (cOmSub_move(self->move) == 0) {
+        if (cOmSub_move(&self->move) == 0) {
             self->timer = 15;
             self->base.phase = 3;
             self->turned = 0;

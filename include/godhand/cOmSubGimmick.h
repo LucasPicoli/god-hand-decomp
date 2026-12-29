@@ -8,10 +8,9 @@
 #define GODHAND_COMSUBGIMMICK_H
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 
-extern void cOmSub_initMove1_ang(char *dst, char *obj, int idx, int a3, void *a4, float f12, float f13, int a5);
 extern void cOmSub_setVibration(void *a0, int a1, int a2, float f12, float f13, float f14);
-extern int cOmSub_move(char *a0);
 
 /* A gimmick that swings two parts once when triggered. */
 typedef struct cOmDoubleSwing {
@@ -22,9 +21,13 @@ typedef struct cOmDoubleSwing {
     char unk602[0x604 - 0x602];
     short timer;                        /* 0x604 frames to wait before and after the swing */
     char unk606[0x610 - 0x606];
-    char moveA[0x770 - 0x610];          /* 0x610 cOmSub move work of entry 0 */
-    char moveB[0x140];                  /* 0x770 cOmSub move work of entry 2 */
+    cOmSub moveA;                       /* 0x610 move work of entry 0 */
+    char unk750[0x770 - 0x750];
+    cOmSub moveB;                       /* 0x770 move work of entry 2 */
 } cOmDoubleSwing;
+
+typedef char cOmDoubleSwing_moveA_check[(int)&((cOmDoubleSwing *)0)->moveA == 0x610 ? 1 : -1];
+typedef char cOmDoubleSwing_moveB_check[(int)&((cOmDoubleSwing *)0)->moveB == 0x770 ? 1 : -1];
 
 /* A gimmick that turns a quarter turn once when triggered. */
 typedef struct cOmQuarterTurn {
@@ -34,14 +37,17 @@ typedef struct cOmQuarterTurn {
     unsigned char turned;               /* 0x601 1 once the turn has run */
     short timer;                        /* 0x602 frames to wait before and after the turn */
     char unk604[0x610 - 0x604];
-    char move[0x140];                   /* 0x610 cOmSub move work */
+    cOmSub move;                        /* 0x610 */
 } cOmQuarterTurn;
+
+typedef char cOmQuarterTurn_move_check[(int)&((cOmQuarterTurn *)0)->move == 0x610 ? 1 : -1];
 
 /* A gimmick that turns once between two angles when triggered; func_001A49A8 turns it back. */
 typedef struct cOmFlap {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x600 - 0x5E0];
-    char move[0x760 - 0x600];           /* 0x600 cOmSub move work */
+    cOmSub move;                        /* 0x600 */
+    char unk740[0x760 - 0x740];
     unsigned char triggered;            /* 0x760 set by the trigger, cleared when the turn ends */
     unsigned char turned;               /* 0x761 1 once the turn has run */
     char unk762[0x794 - 0x762];
@@ -49,5 +55,7 @@ typedef struct cOmFlap {
     float angB;                         /* 0x798 angle at the other end */
     short timer;                        /* 0x79C frames to wait before and after the turn */
 } cOmFlap;
+
+typedef char cOmFlap_triggered_check[(int)&((cOmFlap *)0)->triggered == 0x760 ? 1 : -1];
 
 #endif

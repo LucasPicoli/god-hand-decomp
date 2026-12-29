@@ -256,7 +256,10 @@ struct cParts;
     struct cParts *link;                /* 0x14C */ \
     float extraYaw;                     /* 0x150 angle of the extra Y turn, when CPARTS_EXTRA_YAW is set */ \
     int partFlags;                      /* 0x154 CPARTS_* */ \
-    char unk158[0xBC]; \
+    float boneLen;                      /* 0x158 a bone's length (func_00153158, 0x153244) */ \
+    char unk15C[0x4]; \
+    cVec boneQuat;                      /* 0x160 a bone's quaternion (func_00153158, 0x153320) */ \
+    char unk170[0xA4]; \
     cVtEnt *vtable;                     /* 0x214 */ \
     char unk218[0x8];
 

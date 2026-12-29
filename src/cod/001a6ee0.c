@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 
 extern void func_001BC0A0(void);
 extern void func_001BD6B0(void);
-extern void cOmSub_move(void *);
 
 __attribute__((section(".text.Tramp_func_001B79B0_001A6EE0")))
 void Tramp_func_001B79B0_001A6EE0(cOmBase *self) { cOmBase_dieCommon(self); }
@@ -68,5 +68,6 @@ void Tramp_func_001B79B0_001B3658(cOmBase *self) { cOmBase_dieCommon(self); }
 __attribute__((section(".text.Tramp_func_001B79B0_001B38F0")))
 void Tramp_func_001B79B0_001B38F0(cOmBase *self) { cOmBase_dieCommon(self); }
 
+/* cast: the move record is at 0x610 */
 __attribute__((section(".text.cOmSub_move_1B38D0")))
-void cOmSub_move_1B38D0(void *a0) { cOmSub_move((char *)a0 + 0x610); }
+void cOmSub_move_1B38D0(void *a0) { cOmSub_move((cOmSub *)((char *)a0 + 0x610)); }

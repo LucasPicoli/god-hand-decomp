@@ -2,6 +2,7 @@
 #include "godhand/cOmThrow.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjSimple.h"
+#include "godhand/cOmSub.h"
 
 extern void SubRec_initCenter(void *self, void *center, float highY, float lowY, float extra);
 extern float fRand1_1(void);
@@ -350,9 +351,11 @@ void func_001CFB28(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
 
 
 __attribute__((section(".text.func_001C6968")))
-void func_001C6968(char *a, int n, void *v, float w, float h)
+void func_001C6968(cOmSub *self, unsigned int frames, const cVec *travel, float easeIn,
+                   float easeOut)
 {
-    SubInit_init(a, n, v, a + 0x80, w, h, 1);
+    /* cast: SubInit_init only reads the vector */
+    SubInit_init(self, frames, (cVec *)travel, &self->baseRot, easeIn, easeOut, 1);
 }
 
 /* sn-2.95.3-136 matched TU. */
@@ -360,7 +363,9 @@ void func_001C6968(char *a, int n, void *v, float w, float h)
 
 
 __attribute__((section(".text.func_001C6A60")))
-void func_001C6A60(char *a, int n, void *v, float w, float h, int fl)
+void func_001C6A60(cOmSub *self, unsigned int frames, const cVec *turn, float easeIn,
+                   float easeOut, unsigned int flags)
 {
-    SubInit_init(a, n, a + 0x70, v, w, h, fl | 2);
+    /* cast: SubInit_init only reads the vector */
+    SubInit_init(self, frames, &self->basePos, (cVec *)turn, easeIn, easeOut, flags | 2);
 }

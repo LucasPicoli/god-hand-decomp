@@ -1973,6 +1973,7 @@
 !src/cod/0038f020.c
 !src/cod/001705d0.c
 !src/cod/001cf3a8.c
+!src/cod/001cfe88.c
 !src/cod/00276808.c
 !src/cod/00175220.c
 !src/cod/001d5c38.c
@@ -2002,6 +2003,7 @@
 !src/cod/0037cee0.c
 !src/cod/0037cf00.c
 !src/cod/001bd178.c
+!src/cod/001bd430.c
 !src/cod/00306fc0.c
 !src/cod/0017b940.c
 !src/cod/001f8550.c
@@ -3204,6 +3206,7 @@
 !include/godhand/PanelObj.h
 !include/godhand/Slot2.h
 !include/godhand/cModel.h
+!include/godhand/cModelFn.h
 !include/godhand/cEmSetParam.h
 !include/godhand/ScrCmdObj.h
 !include/godhand/cObj30E0.h
@@ -3456,6 +3459,7 @@
 !src/cod/001a9588.c
 !src/cod/00126820.c
 !src/cod/001731b8.c
+!src/cod/00153158.cc
 !src/cod/00153808.c
 !src/cod/00154da0.c
 !src/cod/001a6098.c
@@ -3493,6 +3497,7 @@
 !src/cod/0012a2e0.c
 !src/cod/0012a3c0.c
 !src/cod/001b0f70.c
+!src/cod/001b1070.c
 !src/cod/0010a2c8.c
 !src/cod/001b0d30.c
 !src/cod/00160c48.c
@@ -3529,6 +3534,7 @@
 !src/cod/00126918.c
 !src/cod/001269e0.c
 !src/cod/001946e0.c
+!src/cod/001947c8.c
 !src/cod/00103760.c
 !src/cod/001038e0.cc
 !src/cod/00104010.cc
@@ -3596,6 +3602,7 @@
 !src/cod/00143b70.c
 !src/cod/001365b8.c
 !src/cod/001c6c30.c
+!src/cod/001c6cb8.c
 !src/cod/001c7138.c
 !src/cod/002a71f0.c
 !src/cod/001482c0.c
@@ -4365,10 +4372,12 @@
 !src/cod/001bcfb0.c
 !src/cod/001bf8c8.c
 !src/cod/001c0450.c
+!src/cod/001c20d8.c
 !src/cod/001c2408.c
 !src/cod/001c9860.c
 !src/cod/001c9af0.c
 !src/cod/001cd800.c
+!src/cod/001cd9c0.c
 !src/cod/001d1330.c
 !src/cod/001d4980.c
 !src/cod/001d4df0.c
@@ -4513,9 +4522,12 @@
 !src/cod/001f1148.c
 !src/cod/002006b8.c
 !include/godhand/cGrid.h
+!include/godhand/libm.h
 !include/godhand/drawPrim.h
 !include/godhand/cCockActButton.h
 !include/godhand/cSubScr.h
+!include/godhand/cOmTwoVol.h
+!include/godhand/quat.h
 !include/godhand/cSubScrMenu.h
 !include/godhand/cIDObj.h
 !include/godhand/cSubScrOption.h

@@ -48,7 +48,8 @@ typedef struct cOmWeapon {
     /* func_001CCA08 adds it to pos.y (0x1CCAD0); func_001CA5C8 uses it as a sound countdown:
      * 1.0 at the start (0x1CA688), lowered each frame, back to 4.0 when it runs out (0x1CAF74) */
     float speed;                            /* 0x678 */
-    char unk67C[0x4];
+    float unk67C;                           /* 0x67C radians: func_001CD9C0's turn rate (0x1CDB8C);
+                                             * func_001CE068 steps it as an angle (0x1CE298) */
     /* the XZ distance from the thrower (0x1CA8EC); func_001CA5C8 keeps the weapon that far out
      * toward the player (0x1CAA24) */
     float throwerDist;                      /* 0x680 */

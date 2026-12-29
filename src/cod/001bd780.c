@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmb2.h"
+#include "godhand/cOmSub.h"
 #include "godhand/cSnd.h"
 #include "godhand/CustomIDWork.h"
 
-extern void cOmSub_initMove1_pos(void *move, void *obj, int idx, int frames, cVec *pos, float a, float b);
 extern void cOmSub_initMove3_y(void *move, void *obj, int idx, cVec *dir, float a, float b, float c);
-extern int cOmSub_move(void *move);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *obj, int entry, int on);
@@ -44,7 +43,9 @@ void cOmb2_updateSlide(cOmb2Slide *self)
             v.y = self->slideY;
             v.z = 0.0f;
             v.w = 1.0f;
-            cOmSub_initMove1_pos(self->base.move, self, -1, SLIDE_FRAMES, &v, SLIDE_EASE, SLIDE_EASE);
+            /* casts: cOmb2 has the move record as bytes, and cOmBase starts with cObj's fields */
+            cOmSub_initMove1_pos((cOmSub *)self->base.move, (struct cObj *)self, -1, SLIDE_FRAMES,
+                                 &v, SLIDE_EASE, SLIDE_EASE);
         } else {
             v.x = 0.0f;
             v.y = 0.0f;
@@ -59,7 +60,8 @@ void cOmb2_updateSlide(cOmb2Slide *self)
         self->base.base.stepArg = 0;
         /* fallthrough */
     case 1:
-        if (cOmSub_move(self->base.move) != 0) {
+        /* cast: cOmb2 has the move record as bytes */
+        if (cOmSub_move((cOmSub *)self->base.move) != 0) {
             return;
         }
         self->base.base.stepArg = 0;

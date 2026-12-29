@@ -2,15 +2,12 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
+#include "godhand/cOmSub.h"
 
 extern float fRand1_1(void);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
-extern int cOmSub_move(void *a0);
 extern void cOmSub_setReverse(void *a0, int a1);
 extern void func_001B7EE0(void *a0, float f12);
-
-extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0,
-                                 float f12, float f13);
 
 
 
@@ -75,7 +72,9 @@ void func_00194D10(void *a0)
             q[1] = -2.2699999f;
             *(int *)(frame + 0x18) = 0;
             q[3] = 1.0f;
-            cOmSub_initMove1_pos((char *)s0 + 0x990, s0, 2, 7, q, 0.2f, 0.0f);
+            /* casts: the move record is at 0x990, q points at a cVec */
+            cOmSub_initMove1_pos((cOmSub *)((char *)s0 + 0x990), s0, 2, 7, (cVec *)q, 0.2f,
+                                 0.0f);
         }
         *(unsigned char *)((char *)s0 + 0xAF3) = 1;
         s0->step = 2;
@@ -84,7 +83,8 @@ void func_00194D10(void *a0)
     }
     case 2: {
         cOmBase *t1;
-        if (cOmSub_move((char *)s0 + 0x990) != 0)
+        /* cast: the move record is at 0x990 */
+        if (cOmSub_move((cOmSub *)((char *)s0 + 0x990)) != 0)
             break;
         SetEffect(0x177, 1, a0, 0, -1, EFFECT_FOLLOW_OWNER);
         i6 = 1;
@@ -116,7 +116,8 @@ void func_00194D10(void *a0)
         break;
     }
     case 4:
-        if (cOmSub_move((char *)s0 + 0x990) != 0)
+        /* cast: the move record is at 0x990 */
+        if (cOmSub_move((cOmSub *)((char *)s0 + 0x990)) != 0)
             break;
         *(unsigned char *)((char *)s0 + 0xAF3) = 0;
         s0->step = 5;

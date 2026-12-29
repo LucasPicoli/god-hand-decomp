@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_001AD5C8, two-phase gimmick move: on a trigger start the rise or the slide with its sound,
  * then run the move and reset the phase bytes when it ends. */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 #include "godhand/cSnd.h"
 
 #define GIMMICK_START_SE  0x82
@@ -16,14 +17,15 @@ typedef struct cOmGimmickMove {
     unsigned char triggered;            /* 0x60D set by the trigger, cleared when the move ends */
     unsigned char moving;               /* 0x60E */
     char unk60F[0x630 - 0x60F];
-    char move[0x790 - 0x630];           /* 0x630 cOmSub move work */
+    cOmSub move;                        /* 0x630 */
+    char unk770[0x790 - 0x770];
     float dist;                         /* 0x790 how far it rises or slides */
 } cOmGimmickMove;
 
+typedef char cOmGimmickMove_dist_check[(int)&((cOmGimmickMove *)0)->dist == 0x790 ? 1 : -1];
+
 extern void cOmSub_initMove3_y(char *mv, unsigned char *p, int a2, void *a3, float f12, float f13, float f14);
-extern void cOmSub_initMove1_pos(char *mv, char *p, int a2, int a3, void *pos, float f12, float f13);
 extern void cOmSub_setVibration(void *mv, int a1, int a2, float f12, float f13, float f14);
-extern int cOmSub_move(char *mv);
 
 static inline cOmBase *getPart(cOmGimmickMove *self, int i)
 {
@@ -42,8 +44,9 @@ static inline void movePart(cOmGimmickMove *self)
     v[2] = 0.0f;
     v[3] = 1.0f;
     z = v[0];
-    cOmSub_initMove1_pos(self->move, (char *)self, -1, 0x3C, v, 0.2f, z);
-    cOmSub_setVibration(self->move, 0, 5, z, 1.0f, 2.0f);
+    /* casts: cOmBase starts with cObj's fields, and the four floats are a cVec */
+    cOmSub_initMove1_pos(&self->move, (struct cObj *)self, -1, 0x3C, (cVec *)v, 0.2f, z);
+    cOmSub_setVibration(&self->move, 0, 5, z, 1.0f, 2.0f);
 }
 
 static inline void resetPart(cOmGimmickMove *self)
@@ -65,7 +68,8 @@ void func_001AD5C8(cOmGimmickMove *self)
         }
         self->moving = 1;
         if (self->slide == 0) {
-            cOmSub_initMove3_y(self->move, (unsigned char *)self, -1, &D_00747B00, -0.02f,
+            /* casts: initMove3_y takes both records as bytes */
+            cOmSub_initMove3_y((char *)&self->move, (unsigned char *)self, -1, &D_00747B00, -0.02f,
                                -self->dist, 0.2f);
         } else {
             movePart(self);
@@ -81,7 +85,7 @@ void func_001AD5C8(cOmGimmickMove *self)
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, GIMMICK_START_SE, (cObj *)self, 0, 0, 0, 0);
         /* fall through: the move starts this frame */
     case 1:
-        if (cOmSub_move(self->move))
+        if (cOmSub_move(&self->move))
             return;
         self->triggered = 0;
         self->moving = 0;

@@ -8,18 +8,19 @@ extern void func_001A4CF8(char *p);
 __attribute__((section(".text.func_001A47F8")))
 void func_001A47F8(cOmFlap *self)
 {
-    float ang[4];
+    cVec ang;
 
     switch (self->base.phase) {
     case 0:
         if (self->turned == 1)
             break;
-        ang[0] = self->angA - self->angB;
-        ang[1] = 0.0f;
-        ang[2] = 0.0f;
-        ang[3] = 1.0f;
-        cOmSub_initMove1_ang(self->move, (char *)self, 0, 0xC, ang, 0.2f, 0.0f, 0);
-        cOmSub_setVibration(self->move, 3, 3, 4.0f, 0.0f, 4.0f);
+        ang.x = self->angA - self->angB;
+        ang.y = 0.0f;
+        ang.z = 0.0f;
+        ang.w = 1.0f;
+        /* cast: cOmBase starts with cObj's fields */
+        cOmSub_initMove1_ang(&self->move, (struct cObj *)self, 0, 0xC, &ang, 0.2f, 0.0f, 0);
+        cOmSub_setVibration(&self->move, 3, 3, 4.0f, 0.0f, 4.0f);
         self->base.phase = 1;
         self->timer = 7;
         self->base.step = 0;
@@ -35,7 +36,7 @@ void func_001A47F8(cOmFlap *self)
         self->timer -= 1;
         break;
     case 2:
-        if (cOmSub_move(self->move) == 0) {
+        if (cOmSub_move(&self->move) == 0) {
             self->turned = 1;
             self->timer = 15;
             self->base.phase = 3;

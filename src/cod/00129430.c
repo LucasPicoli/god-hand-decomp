@@ -2,15 +2,14 @@
 
 #include "godhand/cOmb2.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmSub.h"
 #include "godhand/cSnd.h"
 #include "godhand/pl00.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 
-extern int cOmSub_move(void *move);
 extern void cOmSub_initMove3_y(void *dst, void *obj, int idx, int a3, float f12, float f13, float f14);
-extern void cOmSub_initMove1_pos(void *dst, void *obj, int idx, int a3, void *t0, float f12, float f13);
 extern int cOmBase_checkDamage(void *self, int damage);
 extern void cHeatSys_AddHeatGage(void *heat, int a1, float amount);
 extern int D_005CB000;
@@ -55,14 +54,18 @@ void cOmb2_stepMove(MoveObj *self)
             vec[1] = self->height;
             vec[2] = 0.0f;
             vec[3] = 1.0f;
-            cOmSub_initMove1_pos(self->base.move, self, -1, MOVE_FRAMES, vec, MOVE_DROP_SPEED, MOVE_DROP_SPEED);
+            /* casts: cOmb2 has the move record as bytes, cOmBase starts with cObj's fields, and
+             * the four floats are a cVec */
+            cOmSub_initMove1_pos((cOmSub *)self->base.move, (struct cObj *)self, -1, MOVE_FRAMES,
+                                 (cVec *)vec, MOVE_DROP_SPEED, MOVE_DROP_SPEED);
         }
         self->base.base.step = 0;
         self->running = 1;
         self->base.base.phase = MOVE_STEP_PHASE_RUN;
         self->base.base.stepArg = 0;
     case MOVE_STEP_PHASE_RUN:
-        if (cOmSub_move(self->base.move) != 0)
+        /* cast: cOmb2 has the move record as bytes */
+        if (cOmSub_move((cOmSub *)self->base.move) != 0)
             return;
         self->base.base.stepArg = 0;
         self->armed = 0;

@@ -149,6 +149,22 @@
     }
 
 
+/* d = the unit vector of *a, through tmp_ and ret_; needs sceVu0.h (cVec_unitOf; func_00275668) */
+#define CVEC_SET_UNIT(d, a)                                     \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        cVec_unitOf(&tmp_, a_);                                 \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        if (&(d) != r_) {                                       \
+            (d).x = ret_.x;                                     \
+            (d).y = ret_.y;                                     \
+            (d).z = ret_.z;                                     \
+        }                                                       \
+    }
+
 /* Vec v(fx, fy, fz); (the three-float constructor in place, w = 1). */
 #define CVEC_INIT_XYZ(v, fx, fy, fz)                            \
     {                                                           \
@@ -158,6 +174,21 @@
         v_->y = (fy);                                           \
         v_->z = (fz);                                           \
         v_->w = 1.0f;                                           \
+    }
+
+/* m * *a; (a matrix times a vector into the return slot, for a caller that
+ * passes &ret_ on). The caller declares sceVu0ApplyMatrix (sceVu0.h). */
+#define CVEC_APPLY(m, a)                                        \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        void *m_ = (m);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        sceVu0ApplyMatrix(t_, m_, t_);                          \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
     }
 
 /* d = m * *a; (a matrix times a vector: a copy of *a transformed in place by
@@ -182,6 +213,18 @@
         }                                                       \
     }
 
+/* cVec r = *a - *b; (operator- constructing r through the return slot, xyz) */
+#define CVEC_INIT_SUB(r, a, b)                                  \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
 /* cVec d(*s); (the copy constructor into a local: the whole quadword) */
 #define CVEC_COPY(d, s)                                         \
     {                                                           \
@@ -189,6 +232,19 @@
                                                                 \
         VU0_LQC2(4, s_, 0);                                     \
         VU0_SQC2_MEM(4, &(d), 0);                               \
+    }
+
+/* cVec r = *a * s; (the operator form that builds the product in tmp_) */
+#define CVEC_INIT_MUL_S(r, a, s)                                \
+    {                                                           \
+        float s_ = (s);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_);                       \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
     }
 
 /* *d = a x b, with w = 1. */

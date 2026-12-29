@@ -18,19 +18,27 @@
 #include "godhand/cVecType.h"
 
 #define COMSUB_PART_COUNT   8
+#define COMSUB_F_VIBRATE    0x8         /* flags: the record shakes its object */
 #define COMSUB_REVERSED     1           /* setReverse argument and state */
+
+struct cObj;
 
 typedef struct cOmSub {
     unsigned char mode;                 /* 0x00 cleared by setReverse */
     unsigned char reverse;              /* 0x01 1 while the path runs backwards */
     unsigned char type;                 /* 0x02 index into the move table */
-    char unk03;
+    unsigned char flags;                /* 0x03 COMSUB_F_VIBRATE */
     void *obj;                          /* 0x04 the object the record is bound to */
     void *ent;                          /* 0x08 the entry of obj it follows */
     void *part[COMSUB_PART_COUNT];      /* 0x0C model parts to recompute, 0 ends a slot */
-    char unk2C[0x70 - 0x2C];
-    cVec basePos;                       /* 0x70 the entry's position (initMove1_pos, 0x1C6910) */
-    cVec baseRot;                       /* 0x80 the entry's rotation (initMove1_pos, 0x1C6938) */
+    float time;                         /* 0x2C time into the move */
+    float length;                       /* 0x30 length of the move */
+    char unk34[0x40 - 0x34];
+    cVec *pos;                          /* 0x40 the position it moves: a child's anchor
+                                         * (0x1C68F0), or obj's own pos (0x1C68F4) */
+    char unk44[0x70 - 0x44];
+    cVec basePos;                       /* 0x70 *pos at the start (initMove1_pos, 0x1C6910) */
+    cVec baseRot;                       /* 0x80 ent's rot at the start (initMove1_pos, 0x1C6938) */
     cVec movePos;                       /* 0x90 travel added to basePos (0x1C7164) */
     cVec moveRot;                       /* 0xA0 travel added to baseRot (0x1C71AC) */
     cVec endPos;                        /* 0xB0 the walk's end (cOmSub_setEndPos, 0x1C77D8) */
@@ -44,11 +52,44 @@ typedef struct cOmSub {
     float endB;                         /* 0x13C */
 } cOmSub;
 
+/* Runs the move one step, through the table D_00429D80 by type. Returns 0 when nothing is bound
+ * (0x1C3FB0). For type 0, the one initMove1 sets, returns 1 while the move runs, and 0 on the step
+ * that ends it and on every call after that (0x1C5F08, table entry 0x429DBC). */
+int cOmSub_move(cOmSub *self);
+/* Bind the record to child idx of obj, or to obj itself when idx is negative (0x1C68A4), and start
+ * a move of frames frames by travel. easeIn and easeOut are the shares of the frames spent
+ * speeding up and slowing down (0x1C40A0, 0x1C40B0). With obj 0, or no such child, the binding
+ * stays as it was (0x1C689C, 0x1C68D8). The types are those of retail's name for it,
+ * initMove1_pos__6cOmSubP4cObjiUiRC4cVecff (0x40B32C). */
+void cOmSub_initMove1_pos(cOmSub *self, struct cObj *obj, int idx, unsigned int frames,
+                          const cVec *travel, float easeIn, float easeOut);
+/* The same for a turn, added to the rotation. flags is stored with bit 1 set (0x1C698C).
+ * initMove1_ang__6cOmSubP4cObjiUiRC4cVecffUi in retail (0x40BDF8). */
+void cOmSub_initMove1_ang(cOmSub *self, struct cObj *obj, int idx, unsigned int frames,
+                          const cVec *turn, float easeIn, float easeOut, unsigned int flags);
+/* The second half of initMove1_pos and initMove1_ang: start the move on the bound record
+ * (0x1C6950, 0x1C6A48). */
+void func_001C6968(cOmSub *self, unsigned int frames, const cVec *travel, float easeIn,
+                   float easeOut);
+void func_001C6A60(cOmSub *self, unsigned int frames, const cVec *turn, float easeIn,
+                   float easeOut, unsigned int flags);
+
+/* cOmSub with the vibration fields after the end pair. */
+typedef struct cOmSubVib {
+    cOmSub base;                        /* 0x000 */
+    float vibFrames;                    /* 0x140 */
+    float vibPeriod;                    /* 0x144 */
+    float vibX;                         /* 0x148 amplitude per axis */
+    float vibY;                         /* 0x14C */
+    float vibZ;                         /* 0x150 */
+} cOmSubVib;
+
 /* Set the walk's start and end from the base and the travel, in the direction reverse
  * picks (001c7138.c). */
 void func_001C7138(cOmSub *self);
 
 typedef char cOmSub_size_check[sizeof(cOmSub) == 0x140 ? 1 : -1];
+typedef char cOmSub_pos_check[(int)&((cOmSub *)0)->pos == 0x40 ? 1 : -1];
 typedef char cOmSub_basePos_check[(int)&((cOmSub *)0)->basePos == 0x70 ? 1 : -1];
 typedef char cOmSub_startRot_check[(int)&((cOmSub *)0)->startRot == 0xE0 ? 1 : -1];
 typedef char cOmSub_curA_check[(int)&((cOmSub *)0)->curA == 0x130 ? 1 : -1];

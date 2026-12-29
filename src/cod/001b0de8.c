@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* Set up an object with two damage-give volumes: clear its counters and 150 radius field, create a volume per slot (kinds 0 and 1), add a 3.0 sphere on its first child body to each and switch them off. Actor 0x360 is scaled 2.0. Returns 1. */
+#include "godhand/cOmTwoVol.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
@@ -13,26 +14,6 @@
 #define OM_SCALE(self, i)  (((float *)((char *)(self) + OM_OFFSET_SCALE))[i])
 #define OM_F2_SET          0x8
 #define OM_F2_CLEAR        0x40
-
-typedef struct cOmTwoVol {
-    cOmBase base;
-    char unk5E0[0x20];
-    int field600;                       /* 0x600 */
-    int field604;                       /* 0x604 */
-    char unk608[0x28];
-    float radius;                       /* 0x630 */
-    char unk634[0x1C];
-    int field650;                       /* 0x650 */
-    int field654;                       /* 0x654 */
-    int field658;                       /* 0x658 */
-    char unk65C[0xB];
-    unsigned char field667;             /* 0x667 */
-    int field668;                       /* 0x668 */
-    cDamageGive *giveA;                 /* 0x66C damage-give volume 0 */
-    cDamageGive *giveB;                 /* 0x670 damage-give volume 1 */
-    int sphereA;                        /* 0x674 */
-    int sphereB;                        /* 0x678 */
-} cOmTwoVol;
 
 __attribute__((section(".text.cOmTwoVol_init")))
 int cOmTwoVol_init(cOmTwoVol *self)
@@ -64,9 +45,9 @@ int cOmTwoVol_init(cOmTwoVol *self)
     vb[3] = 1.0f;
     self->sphereB = cDamageUnit_AddDamageCollSphere((cDamageUnit *)self->giveB, (const struct cMatrix *)((char *)child2 + 0x80), (const cVec *)vb, OMGIVE_SPHERE);
     cDamageUnit_SetDamageCollActive((cDamageUnit *)self->giveB, 0);
-    self->field650 = 0;
-    self->field654 = 0;
-    self->field658 = 0;
+    self->spin.x = 0.0f;
+    self->spin.y = 0.0f;
+    self->spin.z = 0.0f;
     if (self->base.actorId == OMGIVE_ACTOR_BIG) {
         OM_SCALE(self, 0) = OMGIVE_BIG_SCALE;
         OM_SCALE(self, 1) = OMGIVE_BIG_SCALE;

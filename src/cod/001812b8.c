@@ -2,11 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
-
-extern int cOmSub_move(void *a0);
-
-extern void cOmSub_initMove1_ang(void *a0, void *a1, int a2, int a3, void *t0,
-                                 float f12, float f13, int t1);
+#include "godhand/cOmSub.h"
 
 
 
@@ -40,7 +36,9 @@ void func_001812B8(void *a0)
             q[2] = 2.0943952f;
             q[3] = 1.0f;
             *(int *)(frame + 4) = 0;
-            cOmSub_initMove1_ang((char *)s1 + 0x610, s1, 1, 0xA, frame, q[0], q[0], 0);
+            /* casts: the move record is at 0x610, frame holds a cVec */
+            cOmSub_initMove1_ang((cOmSub *)((char *)s1 + 0x610), s1, 1, 0xA, (cVec *)frame,
+                                 q[0], q[0], 0);
         }
         i1 = 1;
         ok1 = ((*(int *)(frame + 0x10) = b1 = s1->partNum), (i1 < b1));
@@ -52,7 +50,7 @@ void func_001812B8(void *a0)
         goto dec;
     }
     case 2: {
-        char *s0 = (char *)s1 + 0x610;
+        cOmSub *s0 = (cOmSub *)((char *)s1 + 0x610); /* cast: the move record is at 0x610 */
         if (cOmSub_move(s0) != 0)
             break;
         {
@@ -61,14 +59,15 @@ void func_001812B8(void *a0)
             q[2] = -0.17453292f;
             q[3] = 1.0f;
             *(int *)(frame + 4) = 0;
-            cOmSub_initMove1_ang(s0, s1, 1, 2, frame, q[0], q[0], 0);
+            /* cast: frame holds a cVec */
+            cOmSub_initMove1_ang(s0, s1, 1, 2, (cVec *)frame, q[0], q[0], 0);
         }
         s1->stepArg = 0;
         s1->phase = 3;
         goto zero_2F6;
     }
     case 3: {
-        char *s0 = (char *)s1 + 0x610;
+        cOmSub *s0 = (cOmSub *)((char *)s1 + 0x610); /* cast: the move record is at 0x610 */
         cOmBase *t1b, *t1c;
         if (cOmSub_move(s0) != 0)
             goto dec;
@@ -78,7 +77,8 @@ void func_001812B8(void *a0)
             q[2] = -1.5707964f;
             q[3] = 1.0f;
             *(int *)(frame + 4) = 0;
-            cOmSub_initMove1_ang(s0, s1, 2, 6, frame, q[0], q[0], 0);
+            /* cast: frame holds a cVec */
+            cOmSub_initMove1_ang(s0, s1, 2, 6, (cVec *)frame, q[0], q[0], 0);
         }
         i2 = 2;
         ok2 = ((*(int *)(frame + 0x20) = b2 = s1->partNum), (i2 < b2));
@@ -98,7 +98,8 @@ void func_001812B8(void *a0)
         break;
     }
     case 4:
-        if (cOmSub_move((char *)s1 + 0x610) != 0)
+        /* cast: the move record is at 0x610 */
+        if (cOmSub_move((cOmSub *)((char *)s1 + 0x610)) != 0)
             break;
         *(unsigned char *)((char *)s1 + 0x771) = 1;
         s1->phase = 5;

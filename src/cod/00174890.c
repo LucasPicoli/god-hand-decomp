@@ -1,20 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern float D_00567FC0[];
-extern int cOmSub_move(void *a0);
 extern float D_00568020[];
 extern int cModel_getMeshPtr(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
 #include "godhand/cSnd.h"
+#include "godhand/cOmSub.h"
 #include "godhand/vu0.h"
 #include "godhand/cObj.h"
 
 
-
-extern void cOmSub_initMove1_ang(void *dst, void *obj, int idx, int a3, void *a4,
-                                 float f12, float f13, int a5);
 
 
 
@@ -62,7 +59,8 @@ void func_00180140(cObj *p)
                 VU0_SQC2(4, hold, 0x20);
                 VU0_LQC2(4, b20, 0);
                 VU0_SQC2(4, hold, 0x10);
-                cOmSub_initMove1_ang(q, p, i, 0x3C, a10, k, k, 0);
+                /* casts: q is one of the three move records, a10 a cVec */
+                cOmSub_initMove1_ang((cOmSub *)q, p, i, 0x3C, (cVec *)a10, k, k, 0);
             }
             i++;
             q += 0x160;
@@ -91,7 +89,8 @@ void func_00180140(cObj *p)
     r = (char *)p + 0x600;
     n = 2;
     do {
-        if (cOmSub_move(r) != 0) flag = one;
+        /* cast: r walks the three move records */
+        if (cOmSub_move((cOmSub *)r) != 0) flag = one;
         n--;
         r += 0x160;
     } while (n >= 0);
@@ -109,9 +108,6 @@ void func_00180140(cObj *p)
 #include "godhand/cDamageManage.h"
 
 
-
-extern void cOmSub_initMove1_ang(void *dst, void *obj, int idx, int a3, void *a4,
-                                 float f12, float f13, int a5);
 
 
 
@@ -159,7 +155,8 @@ void func_0017FF68(cObj *p)
                 VU0_SQC2(4, hold, 0x20);
                 VU0_LQC2(4, b20, 0);
                 VU0_SQC2(4, hold, 0x10);
-                cOmSub_initMove1_ang(q, p, i, 0x3C, a10, k, k, 0);
+                /* casts: q is one of the three move records, a10 a cVec */
+                cOmSub_initMove1_ang((cOmSub *)q, p, i, 0x3C, (cVec *)a10, k, k, 0);
             }
             i++;
             q += 0x160;
@@ -188,7 +185,8 @@ void func_0017FF68(cObj *p)
     r = (char *)p + 0x600;
     n = 2;
     do {
-        if (cOmSub_move(r) != 0) flag = one;
+        /* cast: r walks the three move records */
+        if (cOmSub_move((cOmSub *)r) != 0) flag = one;
         n--;
         r += 0x160;
     } while (n >= 0);

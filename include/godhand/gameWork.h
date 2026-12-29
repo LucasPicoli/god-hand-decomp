@@ -35,7 +35,9 @@ typedef struct EffDataHdr {
 typedef struct GameWork {
     char pad000[0x08];
     int padBtn;                 /* 0x08 face-button bits, 0x10-0x80 */
-    char pad00C[0x1A0 - 0x0C];
+    char pad00C[0xDF - 0x0C];
+    unsigned char unk0DF;       /* 0xDF func_00153158 reads it (0x153210) */
+    char pad0E0[0x1A0 - 0xE0];
     long trg;                   /* 0x1A0 pad trigger bits */
     long unk1A8;                /* 0x1A8 */
     long rep;                   /* 0x1B0 pad repeat bits */
@@ -64,7 +66,8 @@ typedef struct GameWork {
     int unk57C;                 /* 0x57C */
     int unk580;                 /* 0x580 */
     int flags;                  /* 0x584 GAMEWORK_* */
-    char pad588[0x590 - 0x588];
+    char pad588[0x58C - 0x588];
+    int unk58C;                 /* 0x58C D_00747A2C, GameSys.unk00 */
     /* 0x590, also read as D_00747A30: 0x2 mutes cSnd_SeCallGlobal, 0x800 turns off
      * the big hit effects (cEmManage_setBigHitEff, func_00271810), and 0x400 is
      * tested in 00296458.c, 00297450.c, 002ae4a8.c and 002be708.c. */
@@ -95,6 +98,7 @@ typedef struct GameWork {
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
     char pad610[0x620 - 0x610];
 } GameWork;                     /* 0x620 */
+typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 
 extern GameWork D_007474A0;
 
