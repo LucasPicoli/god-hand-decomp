@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cObjBase.h"
+#include "godhand/cEvent.h"
 
 extern char D_00754C58[];
-extern int *cObjBaseArray_SearchOM(char *arr, long mask);
-extern int D_00586AF0;
-extern void func_00297B60(void *a, void *b);
 extern void func_00298CF0(void);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU.
@@ -44,7 +43,7 @@ void func_00298C58(void)
     if (om != 0) {
         *(unsigned int *)((char *)om + 0x250) |= 2;
     }
-    func_00297B60(&D_00586AF0, (void *)&func_00298CF0);
+    func_00297B60(D_00586AF0, func_00298CF0);
 }
 
 /* SN ProDG ee-gcc 2.95.3 matched TU.

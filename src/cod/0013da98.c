@@ -1,24 +1,23 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/mtx.h"
 #include "godhand/Slot2.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cCockGameOver.h"
 #include "godhand/cTaskWork.h"
 
-extern void MtxInitRotY(void *a0);
-extern void Tramp_func_0030A2B0_001508D8(int, void *, int);
+extern void Tramp_func_0030A2B0_001508D8(cVec *, float *, cVec *);
 extern void func_001EC088(void *self);
-
-struct buf_00150888 { char b[0x40]; };
 
 /* Build a Y-axis rotation matrix from the angle and hand it to the matrix trampoline. */
 __attribute__((section(".text.VecRotY")))
-void VecRotY(int a0, int angle)
+void VecRotY(cVec *dst, cVec *src, float angle)
 {
-    struct buf_00150888 buf;
-    MtxInitRotY(&buf);
-    Tramp_func_0030A2B0_001508D8(a0, &buf, angle);
+    float mtx[16];
+
+    MtxInitRotY(mtx, angle);
+    Tramp_func_0030A2B0_001508D8(dst, mtx, src);
 }
 
 /* Advance to the next step once ent[0]'s animation has finished (IDENT_FLAG_ANIM_DONE). */

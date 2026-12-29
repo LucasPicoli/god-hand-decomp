@@ -123,7 +123,14 @@ typedef struct cEventWork {
 } cEventWork;
 extern cEventWork cEvent_work;
 
+/* The clearing callback of func_00298F88 (002990a0.c). */
+void func_002990A0(void);
+/* Its method only calls a stripped hook (jal 0 at 0x297B6C); ev and fn aren't read here. */
+int func_00297B60(void *ev, void (*fn)(void));
+
 /* An empty stub in retail: it takes the event and a cut number and calls nothing real. */
 int func_00297BA8(void *ev, int cut);
+
+extern char D_00586AF0[];               /* the game's cEvent */
 
 #endif

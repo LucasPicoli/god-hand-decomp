@@ -5,7 +5,6 @@
 extern int func_002D5580(cTaskManager *task, void *entry, void *arg, int slot);
 extern int SearchCameraData(const char *name);
 
-extern void *cObjBaseArray_SearchOM(char *arr, long mask);
 
 extern int D_00747A84;
 extern char D_00754C58[];
@@ -34,6 +33,7 @@ int cScenario_setCam(cScenario *self, const char *name) {
 #include "godhand/cOmBase.h"
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
+#include "godhand/cObjBase.h"
 
 __attribute__((section(".text.cScenario_taskExec")))
 /* Start entry(arg) as a script task in `slot`; returns its index or -1. */

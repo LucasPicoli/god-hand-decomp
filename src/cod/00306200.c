@@ -17,7 +17,9 @@ void *_MemoryAlloc(unsigned int size, unsigned int align, cHeap *heap) {
 }
 
 __attribute__((section(".text.KillEffect")))
-void KillEffect(int a0, int a1, int a2) {
+void KillEffect(const void *owner, int a1, int a2) {
+    int a0 = (int)owner;    /* the two handlers still take it as an int */
+
     if (a0 == 0 && a1 == -1) {
         return;
     }

@@ -120,7 +120,7 @@ typedef struct cCollisionScrollSolid {
     cVec unk90;                         /* 0x90 */
     union {
         struct {
-            char unkA0[8];
+            float size[2];              /* 0xA0 the sides, set at 0x12D0FC and 0x12D104 */
             cCollFace face;             /* 0xA8 */
             char unkB8[8];
             cVec corner[4];             /* 0xC0 */
@@ -135,6 +135,9 @@ typedef struct cCollisionScrollSolid {
 
 typedef char cCollisionScrollSolid_size_check[(sizeof(cCollisionScrollSolid) == 0x190) ? 1 : -1];
 typedef char cCollisionScrollSolid_board_size_check[(sizeof(((cCollisionScrollSolid *)0)->u.board) == 0x100 - 0xA0) ? 1 : -1];
+
+/* The unit square's corners, x and y at +-0.5 (CornerTables_init, 00103760.c). */
+extern cVec D_00462F00[4];
 
 /* 1 << n for n = 0..31; the board debug draw copies it to the stack. */
 extern const int D_0041D2E0[32];
@@ -163,7 +166,7 @@ void func_0012F4C8(char *self, unsigned int y0, unsigned int y1, unsigned int z0
                    unsigned int z1, unsigned int x0, unsigned int x1, int arg);
 /* Assembly; reads a0 and a1. func_0012ED60 passes each index entry of a cell's run
  * (0x12F054..0x12F068). */
-void func_0012F750(cGrid *self, unsigned short tri);
+void func_0012F750(cGrid *self, int tri);
 /* Assembly; reads a0..a3. */
 void func_00130700(cGrid *self, int *ids, unsigned int max, unsigned int *count);
 

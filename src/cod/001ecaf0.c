@@ -12,7 +12,6 @@ extern void SetCustomIDDispOneOrAll_1EE1C0(void *p, int n, int f);
 extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void CustomIDWork_setDispAllButEight(void *p, int a, int b);
 extern void func_003A52F0(void *dst, int val, int n);
-extern cRoomSaveData D_005E9CB8[ROOMSAVE_PAGE_NUM];
 
 /* Build the 0x6F custom-ID works of a UI object, then hide all of them (0 at 0x1F46BC). */
 

@@ -39,7 +39,9 @@ typedef struct GameWork {
     long trg;                   /* 0x1A0 pad trigger bits */
     long unk1A8;                /* 0x1A8 */
     long rep;                   /* 0x1B0 pad repeat bits */
-    char pad1B8[0x210 - 0x1B8];
+    char pad1B8[0x1F0 - 0x1B8];
+    signed char axis[4];        /* 0x1F0 two sticks' x and y, squared at 0x108B10 */
+    char pad1F4[0x210 - 0x1F4];
     int frame;                  /* 0x210 bit 0 picks the packet buffer */
     int field;                  /* 0x214 GS CSR FIELD bit, latched at each vblank */
     char pad218[0x270 - 0x218];

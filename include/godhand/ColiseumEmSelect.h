@@ -10,6 +10,8 @@
 #ifndef GODHAND_COLISEUMEMSELECT_H
 #define GODHAND_COLISEUMEMSELECT_H
 
+#include "godhand/ColiseumBattle.h"
+
 #define COLISEUMEM_ELEM_NUM 0x6F    /* CustomIDWork elements of the display */
 
 /* The display at idBase (0x60); its layout is in ColiseumEmDisp.h. */
@@ -20,9 +22,17 @@ typedef struct ColiseumEmSelect {
     int vtIndex;                /* 0x04 index into the D_003BF0A8 dispatch table */
     char unk008[0x60 - 8];
     char idBase[0x10];          /* 0x60 sub-object released at close */
-    char unk70[0x37D8 - 0x70];
+    char unk70[0x37A8 - 0x70];
+    ColiseumRing ring;          /* 0x37A8 the ring under the cursor (0x1F4268) */
+    char unk37D0[0x37D8 - 0x37D0];
     int *cardNode;              /* 0x37D8 heap node, 0 when none */
 } ColiseumEmSelect;
+
+/* Nonzero when the ring can be picked. a1 is compared unnarrowed (0x1F4580, 0x1F459C); a2 is
+ * masked to 16 bits (0x1F45B4). */
+int func_001F4530(ColiseumEmSelect *self, short ringNo, unsigned short stage);
+/* Show the rules of the ring under the cursor on the status panel. arg1 isn't read. */
+void func_001F4248(ColiseumEmSelect *self, int arg1);
 
 /* Methods of the display at idBase (0x60); each takes the display. */
 /* Release, move (after running the elements) or draw the ID base. */

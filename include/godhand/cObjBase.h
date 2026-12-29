@@ -187,5 +187,7 @@ void cObjBase_R0_scenario(struct cObjBase *self);
 void cObjBase_KageDraw(struct cObjBase *self);
 /* The base sequence SE id, the word at 0x424. */
 int GetSeqSEBase(void *arg0);
+/* The object in the list whose name, packed low byte first, is name, or 0 (0014fd98.c). */
+void *cObjBaseArray_SearchOM(char *list, long name);
 
 #endif

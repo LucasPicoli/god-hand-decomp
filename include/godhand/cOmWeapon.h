@@ -95,6 +95,8 @@ typedef char cOmWeapon_chk_waterHit[(int)&((cOmWeapon *)0)->waterHit == 0x688 ? 
 void LineObj_checkWaterHit(cOmWeapon *self);
 /* Set unk66C to 450.0 (0x1D0AD0). */
 void func_001D0AD0(cOmWeapon *self);
+/* Nonzero when the weapon can be picked up (001d00.c). */
+int cOmWeapon_ckGetEnable(cOmWeapon *self);
 
 void Obj1D00_SetState6_Variant6_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_2_a1(cOmBase *self, int arg);

@@ -5,7 +5,6 @@
 
 extern int cOmBase_checkDamage();
 extern void SetField_9E0_1AA500(void *self);
-extern void func_001B7EE0(void *self, float f);
 extern int cSnd_SeCall_2CBA48(void *a, int b, short c, void *d, void *e, void *f, unsigned int g, int h);
 extern unsigned char D_005FEE00[];
 

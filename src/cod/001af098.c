@@ -4,13 +4,13 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 extern int cOmBase_checkDamage(cOmBase *self, cDamageTake *hit);
-extern void func_001B7EE0(void *a0, float fp12);
 extern void func_001AEEA8(void *self, int a1);
 extern void func_001B0078(char *self);
 extern void func_001AEF40(char *self);
 
 #include "godhand/cModel.h"
 #include "godhand/emPhaseTable.h"
+#include "godhand/cOmBase.h"
 
 /* A gimmick that takes hits: it staggers on a hit and dies once its hp is gone.
  * func_001AEF40 shakes its z rotation. */

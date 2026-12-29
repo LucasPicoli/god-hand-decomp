@@ -67,7 +67,10 @@ typedef struct cGameObjVt {
     cVec *(*lockOn)(void *self);        /* 0x84 the object's position: cGameObj_getPos in cGameObj's
                                          * table (0x44AEAC); getLockOnPos (0x2A93BC) and
                                          * getHitCheckPos (0x2A947C) both call it */
-    char unk88[0xC0 - 0x88];
+    short getRotDelta;                  /* 0x88 */
+    short pad8A;
+    cVec *(*getRot)(void *self);        /* 0x8C cGameObj_getRot in cGameObj's table (0x44AEB4) */
+    char unk90[0xC0 - 0x90];
     short canAngerDelta;                /* 0xC0 */
     short padC2;
     int (*canAnger)(void *self);        /* 0xC4 nonzero if the enemy can be angered */

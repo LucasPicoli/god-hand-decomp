@@ -2,12 +2,12 @@
 
 /* sn-2.95.3-136, cloned from func_001B7EE0. */
 
+#include "godhand/angle.h"
 #include "godhand/vu0.h"
 
 extern void *Getplayer(void);
 extern float capVu0LengthSq(void *a0);
 extern float Adjust_theta(float angle);
-extern int Dest_ck(void *a0, void *a1, float f12, float f13);
 extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern void cOmBase_startCutTask(void);
 extern char D_00568288;
@@ -79,7 +79,10 @@ void cObj_spinAndOfferCut(void *a0)
             void *plScale = (*(vfn *)(vtb + VT_GET_SCALE + 4))((char *)plB + *(short *)(vtb + VT_GET_SCALE));
             char *vtc = *(char **)(s2 + OBJ_VT);
             void *selfAt = (*(vfn *)(vtc + VT_LOCK_ON + 4))(s2 + *(short *)(vtc + VT_LOCK_ON));
-            if (Dest_ck(plAt, selfAt, *(float *)((char *)plScale + 0x4), PROMPT_MAX_ANGLE) != 0) {
+            /* (float *): the virtual getters return untyped positions; plScale + 4 is the
+             * heading */
+            if (Dest_ck((float *)plAt, *(float *)((char *)plScale + 0x4), (float *)selfAt,
+                        PROMPT_MAX_ANGLE) != 0) {
                 cActionButton_set(&D_00568288, 4, 0x28, 0, (int)cOmBase_startCutTask, (int)s2, 0);
             }
         }

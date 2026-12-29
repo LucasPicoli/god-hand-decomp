@@ -13,7 +13,7 @@
  * D_00747A2C.unk00 set it also draws the segment with drawCircleLine, radius
  * r0 + 1 on a hit and r0 otherwise. */
 __attribute__((section(".text.func_002DAA40")))
-int func_002DAA40(cVec *from, cVec *to, cVec *pt, float *dist, cVec *onAxis, float r0, float r1)
+int func_002DAA40(cVec *from, cVec *to, cVec *pt, float r0, float r1, float *dist, cVec *onAxis)
 {
     cVec d;
     cVec tmp;

@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/angle.h"
 #include "godhand/cOmDoor.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cCamera.h"
@@ -7,8 +8,6 @@
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
-
-extern int Dest_ck(float *from, float *to, float cur, float max);
 
 /* While shut: once an actor has touched the door for 5 frames, start it
  * opening (DOOR_OPEN_NEAR or DOOR_OPEN_FAR by which side of the closed
@@ -51,7 +50,7 @@ void func_001BC300(cOmDoor *self)
         CVEC_COPY(toPlayer, &toEm);
         yaw = Adjust_theta(self->closedHeading + -DOOR_ANGLE_90);
         if (capVu0LengthSq(&toPlayer) < r2) {
-            if (Dest_ck(&self->base.pos->x, &Getplayer()->pos->x, yaw, DOOR_ANGLE_100) == 1)
+            if (Dest_ck(&self->base.pos->x, yaw, &Getplayer()->pos->x, DOOR_ANGLE_100) == 1)
                 return;
         }
         canClose = 1;
@@ -65,7 +64,7 @@ void func_001BC300(cOmDoor *self)
             VU0_ZERO_VSUB_XYZ_TO(&tmp, 0, self->base.pos, em->pos);
             CVEC_COPY(toEm, &tmp);
             if (capVu0LengthSq(&toEm) < r2) {
-                if (Dest_ck(&self->base.pos->x, &em->pos->x, yaw, DOOR_ANGLE_100) == 1) {
+                if (Dest_ck(&self->base.pos->x, yaw, &em->pos->x, DOOR_ANGLE_100) == 1) {
                     canClose = 0;
                     break;
                 }

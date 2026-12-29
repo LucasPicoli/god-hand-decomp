@@ -29,9 +29,8 @@ void InitStructDefaults_137AA0(char *a0) {
 }
 
 __attribute__((section(".text.MtxMulTransVec")))
-void MtxMulTransVec(int a0, int a1, int a2) {
+void MtxMulTransVec(float *dst, const float *src, const float *trans) {
     float buf[16];
-    MtxInitTransVec(buf, a2);
-    /* casts: this wrapper takes its matrices as ints */
-    MtxMultiply((float *)a0, (const float *)a1, buf);
+    MtxInitTransVec(buf, trans);
+    MtxMultiply(dst, src, buf);
 }

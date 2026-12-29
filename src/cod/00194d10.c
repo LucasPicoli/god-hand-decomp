@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
@@ -7,7 +8,6 @@ extern float fRand1_1(void);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
 extern int cOmSub_move(void *a0);
 extern void cOmSub_setReverse(void *a0, int a1);
-extern void func_001B7EE0(void *a0, float f12);
 
 extern void cOmSub_initMove1_pos(void *a0, void *a1, int a2, int a3, void *t0,
                                  float f12, float f13);

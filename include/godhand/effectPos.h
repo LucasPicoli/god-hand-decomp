@@ -12,4 +12,8 @@ struct cObj;
  * a void prototype (0x271CD0). */
 int SetEffectPos(int kind, int id, struct cObj *owner, const cVec *pos, float size, int handle);
 
+/* Stop owner's effects with handle id: mode 0 runs Slots_runHandlerForAll, 1
+ * ForEachSlotRunHandler, 2 both. Does nothing with no owner and id -1. */
+void KillEffect(const void *owner, int id, int mode);
+
 #endif /* GODHAND_EFFECTPOS_H */

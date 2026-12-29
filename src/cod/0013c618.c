@@ -3,6 +3,7 @@
 #include "godhand/cCockTutorial.h"
 #include "godhand/globals.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cOmBase.h"
 
 __attribute__((section(".text.ClearBytesAt74And79To7C_13C618")))
 void ClearBytesAt74And79To7C_13C618(char *a0) {
@@ -109,8 +110,8 @@ void SetEntryParams_1B1928(void *a0, int a1, short a2) {
 }
 
 __attribute__((section(".text.cOmBase_canCarry")))
-long long cOmBase_canCarry(void *a0) {
-    long long v = *(unsigned int *)((char *)a0 + 0x5B0);
+long cOmBase_canCarry(void *a0) {
+    long v = *(unsigned int *)((char *)a0 + 0x5B0);
     return (v >> 3) & 0x1;
 }
 

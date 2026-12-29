@@ -187,6 +187,10 @@ void cCoreSave_dropLevelPoint(cCoreSave *self);
 int cCoreSave_findFreeReelSlot(cCoreSave *self);
 int cCoreSave_findNextStage(cCoreSave *self);
 void cCoreSave_freeItem(cCoreSave *self, unsigned short id);
+/* Store position, yaw, extra and *flag in the used item record with serial (001fb1c0.c). */
+struct cVec;
+void func_001FB1C0(cCoreSave *self, unsigned short serial, struct cVec *pos, struct cVec *rot,
+                   int extra, unsigned char *flag);
 void cCoreSave_gameInit(cCoreSave *self);
 void cCoreSave_GameLevelUp(cCoreSave *self);
 int cCoreSave_getAddGold(cCoreSave *self, int i);
@@ -217,7 +221,7 @@ short cCoreSave_getKillNpcNum(cCoreSave *self);
 short cCoreSave_getGameLevelPoint(cCoreSave *self);
 float cCoreSave_getLevelProgress(cCoreSave *self);
 unsigned char cCoreSave_getPrevCostumeNo(cCoreSave *self);
-int cCoreSave_getReelItem(cCoreSave *self);
+unsigned char cCoreSave_getReelItem(cCoreSave *self);
 int cCoreSave_getReelSlot(cCoreSave *self, int slot);
 int cCoreSave_getSkill(cCoreSave *self, int id);
 unsigned char cCoreSave_getComboST(cCoreSave *self);

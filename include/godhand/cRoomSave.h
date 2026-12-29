@@ -78,6 +78,9 @@ typedef struct cRoomSaveRow {
     char unk04[0x10];
 } cRoomSaveRow;                         /* 0x14 */
 
+extern cRoomSaveRow D_003C26C0[];                       /* the room table */
+extern cRoomSaveData D_005E9CB8[ROOMSAVE_PAGE_NUM];     /* the saved pages */
+
 typedef struct cRoomSave {
     cRoomSaveData *data;                /* 0x0000 page of the current room */
     cRoomSaveData spare;                /* 0x0008 used when the room has no page */

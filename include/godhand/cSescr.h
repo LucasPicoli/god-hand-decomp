@@ -51,4 +51,14 @@ typedef struct cSescr {
     cVec work;                          /* 0x40 work vector */
 } cSescr;                               /* 0x50 */
 
+/* The four area tests At_ck picks by kind. Each takes its sizes, then where to put the distance
+ * and the nearest point of the source. */
+int func_002DAA40(cVec *from, cVec *to, cVec *pt, float r0, float r1, float *dist, cVec *onAxis);
+int func_002DACE8(cVec *from, cVec *to, cVec *pt, float halfW, float halfH, float r, float *dist,
+                  cVec *onAxis);
+int func_002DAF68(cVec *a, cVec *b, float ra, float rb, float *dist, cVec *pos);
+int func_002DB008(cVec *a, cVec *b, float ra, float h, float rb, float *dist, cVec *pos);
+/* At_ck__6cSescrP4cVecfT1. */
+int cSescr_At_ck(cSescr *self, cVec *target, float margin, cVec *out);
+
 #endif

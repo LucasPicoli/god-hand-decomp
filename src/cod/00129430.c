@@ -7,6 +7,7 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cOmGiveTake.h"
 
 extern int cOmSub_move(void *move);
 extern void cOmSub_initMove3_y(void *dst, void *obj, int idx, int a3, float f12, float f13, float f14);
@@ -84,18 +85,6 @@ void cOmb2_stepMove(MoveObj *self)
 #define TAKE_SPHERE       1.5f
 #define TAKE_OFFSET_Z     3.0f
 #define OM_F2_HIT_OFF     0x1       /* flags2 bit cleared once the volumes exist */
-
-typedef struct cOmGiveTake {
-    cOmBase base;
-    char unk5E0[0x40];
-    cDamageGive *give;          /* 0x620 */
-    cDamageTake *take;          /* 0x624 */
-} cOmGiveTake;
-
-
-
-
-
 
 /* Create the give volume (kind 3, a 2.5 sphere at the origin, hit kind 0x52, damage 20) and the take volume (a 1.5
  * sphere 3.0 up the first child), switch both off and clear bit 0 of flags2. Returns 1. */

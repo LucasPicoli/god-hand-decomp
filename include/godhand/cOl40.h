@@ -12,6 +12,9 @@
 #define GODHAND_COL40_H
 
 #include "godhand/cOmBase.h"
+#include "godhand/objField.h"
+
+#define OL40_DEBRIS_NUM 20
 
 typedef struct cOl40 {
     cOmBase base;                       /* 0x000 */
@@ -19,10 +22,12 @@ typedef struct cOl40 {
     struct cDamageTake *take[7];        /* 0x600 one per part */
     short partHp[7];                    /* 0x61C current, from D_00422F70 */
     short partHpMax[7];                 /* 0x62A maximum, from D_00422F70 */
-    char unk638[0x654 - 0x638];
+    float partTimer[7];                 /* 0x638 frames until the part can be hit again */
     unsigned char unk654[7];            /* 0x654 cleared by func_00183980 */
     unsigned char unk65B[7];            /* 0x65B cleared by func_00183980 */
-    char unk662[0xDF0 - 0x662];
+    short damage;                       /* 0x662 the last hit's strength (0x1847B8) */
+    char unk664[0x670 - 0x664];
+    cOmBreakDebris debris[OL40_DEBRIS_NUM]; /* 0x670 */
     cVec shakePos;                      /* 0xDF0 rest position of the shaken part */
     cVec shakeRot;                      /* 0xE00 rest rotation of the shaken part */
     float shakeY;                       /* 0xE10 height amplitude */
@@ -36,6 +41,33 @@ typedef char cOl40_size_check[(sizeof(cOl40) == 0x1CC0) ? 1 : -1];
 
 /* The part the shake moves. */
 #define OL40_SHAKE_PART 5
+
+/* The parts' starting hit points (00183980.cc). */
+extern const short D_00422F70[7];
+
+static __inline__ void cOl40_setPartHp(cOl40 *self, unsigned int idx, short hp)
+{
+    if (idx < 7) {
+        self->partHpMax[idx] = hp;
+        self->partHp[idx] = hp;
+    }
+}
+
+/* unk65B[1], nonzero once part 1 is dead. */
+unsigned char cOl40_isDead(unsigned char *self);
+/* The part damage. */
+void func_001846D8(cOl40 *self);
+/* One update each for parts 1 to 6. */
+void func_00184A40(void *self);
+void func_00184B60(void *self);
+void func_00184CE0(void *self);
+void func_00184E60(void *self);
+void func_00184FE0(void *self);
+void func_001850B0(void *self);
+/* Break the whole object. */
+void func_00185180(unsigned char *self);
+/* Set the shake amplitudes from the hit strength. */
+void func_00186598(void *self, float strength);
 
 /* Shake part 5 and let the amplitudes decay. */
 void func_00186398(cOl40 *self);

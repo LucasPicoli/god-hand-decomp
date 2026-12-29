@@ -36,6 +36,11 @@ static __inline__ float fpu_absInPlace(float x)
  * (int)f converts into a second register. Move the bits out with FPU_MFC1. */
 #define FPU_CVT_W_S(dst, src) __asm__ volatile("cvt.w.s %0, %1" : "=f"(dst) : "f"(src))
 
+/* cvt.s.w dst, src, with the int bits already in an FPU register: the other direction of
+ * FPU_CVT_W_S. Being volatile, it also keeps cc1 from moving a later constant load above it
+ * (0x1FB47C in cCoreSave_spawnItems). */
+#define FPU_CVT_S_W(dst, src) __asm__ volatile("cvt.s.w %0, %1" : "=f"(dst) : "f"(src))
+
 /* mfc1 dst, src: the raw bits of an FPU register into an integer register (0x2953C0 in
  * cEmSetParam_updateSetDataPos). */
 #define FPU_MFC1(dst, src) __asm__ volatile("mfc1 %0, %1" : "=r"(dst) : "f"(src))

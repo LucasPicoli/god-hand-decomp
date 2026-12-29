@@ -2,7 +2,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void KillEffect(void *a0, int a1, int a2);
 extern void sceVu0ApplyMatrix(void *a0, void *a1, void *a2);
 extern void cDamageUnit_SetDamageCollActive(int a0, int a1);
 extern void cDamageGive_SetDmgGiveHitVecDir(int a0, void *a1);

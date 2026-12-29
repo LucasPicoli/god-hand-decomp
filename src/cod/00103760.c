@@ -3,6 +3,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cGrid.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/rollObj.h"
 #include "godhand/ColiseumEmDisp.h"
@@ -12,7 +13,6 @@ extern void StoreVecFromFieldB0_2B6160(float *out, void *obj);
 extern void cNode_setTranslationFromWorld(void *self, float *pos);
 extern void func_002FBED0(void *self);
 extern int cOmBase_checkDamage(void *self, void *damage);
-extern void func_001B7EE0(void *self, float f);
 extern float capVu0LengthSq(void *v);
 extern cOmBase *Getplayer(void);
 extern void cModel_calcParts(void *model);
@@ -46,7 +46,6 @@ typedef struct Vec4 {
 } Vec4;
 
 extern Vec4 D_00462F40[8];              /* corners of the unit cube, centred on the origin */
-extern Vec4 D_00462F00[4];              /* corners of the unit square in the z = 0 plane */
 
 #define NO_CUT  0xFFFF
 
@@ -56,7 +55,7 @@ void CornerTables_init(int enable, int cut)
 {
     if (cut == NO_CUT && enable != 0) {
         Vec4 *cube = D_00462F40;
-        Vec4 *square = D_00462F00;
+        cVec *square = D_00462F00;
         cube->x = -0.5f;
         cube->y = 0.5f;
         cube->z = -0.5f;

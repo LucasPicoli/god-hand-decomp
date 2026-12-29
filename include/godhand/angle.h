@@ -23,4 +23,11 @@ static inline float absf(float x)
  * 0x1F7DE8), so p is 16-byte aligned and p[3] comes back unchanged. */
 void Adjust_theta_vec(float *p);
 
+/* 1 when the direction from from to to, in the xz plane, is within max of heading cur
+ * (002da2d0.c). */
+int Dest_ck(float *from, float cur, float *to, float max);
+
+/* The turn from heading cur to the direction from from to to, in the xz plane, within +-pi. */
+float func_002DA7A8(float *from, float *to, float cur);
+
 #endif

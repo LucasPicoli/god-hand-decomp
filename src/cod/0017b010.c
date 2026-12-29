@@ -21,7 +21,6 @@ extern void cOl1b_setClose(void *self);
 extern void SetField_606_17AEA0(void *self);
 extern void func_0017AEB0(void *self);
 extern int cOl1b_isActive(void *self);
-extern void func_001B7EE0(void *self, float f12);
 
 #define MARK_NUM        7
 #define MARK_A_BASE     10              /* first entry of the left marks */

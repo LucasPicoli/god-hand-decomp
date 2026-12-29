@@ -54,6 +54,16 @@ long cOmBase_canItemDrop(cOmBase *self);
 /* Release the object through ReleaseObj (retail dieCommon__7cOmBase). The
  * Tramp_func_001B79B0_* functions call it with their self. */
 void cOmBase_dieCommon(cOmBase *self);
+/* Bit 3 of flags0. Retail returns it through a 64-bit load and shift (lwu, dsra at
+ * 0x1B79D4). */
+long cOmBase_canCarry(void *self);
+/* When self is within dist of the player and the player faces it, sets action button 3. Does
+ * nothing once COMBASE_F0_GONE is set. */
+void func_001B7EE0(void *self, float dist);
+/* Out: the launch velocity that carries an object from start to end, peaking height above, under
+ * gravity (calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff; assembly). */
+void cOmBase_calcParabolaVector(cOmBase *self, cVec *out, const cVec *start, const cVec *end,
+                                float height, float gravity);
 /* cOmBase's initial method (slot 0x44 of its vtable at 0x428A20), which the
  * derived classes' own initial methods call first. It builds the model from
  * the pack; when that fails it releases the object and returns 0. Otherwise it

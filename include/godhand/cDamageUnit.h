@@ -97,6 +97,15 @@ KeySlot *func_002BB098(KeySlot *tbl);
 /* The value stored under key, or 0. */
 int func_002BB138(KeySlot *tbl, int key);
 
+#define CCOLLISION_HIT_MAX 20
+
+/* The units one unit was found touching (func_002B8F48). */
+typedef struct cCollisionHits {
+    struct cCollisionUnit *unit[CCOLLISION_HIT_MAX];    /* 0x00 */
+    float dist[CCOLLISION_HIT_MAX]; /* 0x50 squared distance between the shapes' positions */
+    unsigned int num;               /* 0xA0 */
+} cCollisionHits;                   /* 0xA4 */
+
 /* A record of the collision manager (cManager<cCollisionUnit>, D_005E8040):
  * its list link, its group and the shape it holds. The manager's element
  * size is 0x26C (InitVtableEntry_2B8AE0 passes it to func_002BA178), so the
@@ -110,8 +119,7 @@ typedef struct cCollisionUnit {
     int group;                      /* 0x10 layer bit number */
     KeySlot keyTable[4];            /* 0x14 */
     cCollisionShape *shape;         /* 0x34 the shape at 0xE0 */
-    char unk38[0xD8 - 0x38];
-    int unkD8;                      /* 0xD8 cleared by func_002B8AA8 */
+    cCollisionHits hits;            /* 0x38 its count, at 0xD8, is cleared by func_002B8AA8 */
     char unkDC[0xE0 - 0xDC];
     cCollisionShape body;           /* 0xE0 the shape this unit holds */
     char unk1F0[0x26C - 0x1F0];     /* the derived shape's own fields */
@@ -226,7 +234,7 @@ cCollisionUnit *create(cCollisionManager *pool, int kind);
 int func_002B8A30(cCollisionManager *self, unsigned int group);
 /* Put the unit in group and store the group's kind. */
 void func_002B8A70(cCollisionUnit *self, int group);
-/* Clear unkD8 and, when the unit is live, update its shape. */
+/* Clear the hit count and, when the unit is live, update its shape. */
 void func_002B8AA8(cCollisionUnit *self);
 /* func_002BA250, then func_002B8AA8 on every live unit, then func_002B8F48. */
 void func_002B9D58(cCollisionManager *self);

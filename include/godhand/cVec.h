@@ -191,6 +191,19 @@
         VU0_SQC2_MEM(4, &(d), 0);                               \
     }
 
+/* cVec r = *a * s; (the operator form that builds the product in tmp_) */
+#define CVEC_INIT_MUL_S(r, a, s)                                \
+    {                                                           \
+        float s_ = (s);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_);                       \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
 /* *d = a x b, with w = 1. */
 static __inline__ void cVec_cross(cVec *d, cVec *a, cVec *b)
 {
