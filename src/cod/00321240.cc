@@ -9,7 +9,6 @@
 #define EH_LANG_C_PLUS_PLUS 4
 #define CATCH_ALL_TYPE ((void *) -1)
 
-extern "C" cp_eh_info **__get_eh_info ();
 extern "C" void *__eh_alloc (unsigned int);
 extern "C" void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8 (void *);	/* __eh_free */
 extern "C" int __is_pointer__FPv (void *);	/* __is_pointer */

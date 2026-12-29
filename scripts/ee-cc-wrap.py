@@ -1797,7 +1797,8 @@ def main(argv: list[str]) -> int:
             # returns the text unchanged (measured on ``_$_3ios``, wave 31).
             if language == "c++" and args.strip_cxx_vtable:
                 _strip_cxx_vtable_from_s(s_path)
-            if language == "c++" and args.strip_cxx_frame:
+            # C units too: -fexceptions gives them the same block.
+            if args.strip_cxx_frame:
                 _strip_cxx_frame_from_s(s_path)
             if language == "c++" and args.strip_eh_table:
                 _strip_eh_table_from_s(s_path)

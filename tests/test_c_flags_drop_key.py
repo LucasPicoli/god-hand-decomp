@@ -281,6 +281,19 @@ class TestExitCodes:
         monkeypatch.setattr(cfn.cpy, "_cc", boom)
         assert cfn.check(cfg, cm.Logger(verbose=False)) == 2
 
+    def test_a_unit_that_only_compiles_with_its_flag_needs_it(
+            self, tmp_path, monkeypatch):
+        """cc1 crashes on 00320ff8.c without -fexceptions."""
+        cfg = _one_unit_cfg(tmp_path, monkeypatch, c_flags_add=[GCSE])
+
+        def fake_cc(unit, cfg_, log):
+            if not unit.c_flags_add:
+                raise cm.BuildError("cc1 died")
+            unit.obj.write_bytes(b"x")
+
+        monkeypatch.setattr(cfn.cpy, "_cc", fake_cc)
+        assert cfn.check(cfg, cm.Logger(verbose=False)) == 0
+
 
 # --------------------------------------------------------------------------- #
 # the control — without it the gate could pass for the wrong reason
