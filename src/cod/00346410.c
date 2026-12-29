@@ -64,8 +64,8 @@ void sfhds_SetHdrSeek(SftimHn *hn) {
 
 
 __attribute__((section(".text.viBufFlush")))
-void viBufFlush(int *a0) {
-    WaitSema(a0[16]);
-    a0[5] = ((a0[5] + 0x803) / 0x800) * 0x800;
-    SignalSema(a0[16]);
+void viBufFlush(ViBuf *b) {
+    WaitSema(b->sema);
+    b->wr = ((b->wr + 0x803) / 0x800) * 0x800;
+    SignalSema(b->sema);
 }

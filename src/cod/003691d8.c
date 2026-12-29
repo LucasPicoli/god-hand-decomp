@@ -35,3 +35,40 @@ int MPV_CheckDelim(unsigned char *b) {
     }
     return r;
 }
+
+/* Finds the first start code (00 00 01 xx) in the len bytes at buf whose MPV_CheckDelim bits are in
+ * mask. Returns its address, or 0 when there is none. */
+__attribute__((section(".text.MPV_SearchDelim")))
+Sint8 *MPV_SearchDelim(Sint8 *buf, int len, int mask)
+{
+    Sint8 *end = buf + len;
+    /* unsigned: retail's switch has no test for a value below 0 (0x3693C0-0x3693D8) */
+    unsigned int state = 0;
+    Sint8 c;
+
+    while (buf < end) {
+        c = *buf++;
+        switch (state) {
+        case 0:
+            if (c == 0)
+                state = 1;
+            break;
+        case 1:
+            state = (c == 0) ? 2 : 0;
+            break;
+        case 2:
+            if (c == 1)
+                state = 3;
+            else if (c != 0)
+                state = 0;
+            break;
+        case 3:
+            /* (unsigned char *): MPV_CheckDelim reads the bytes unsigned */
+            if (mask & MPV_CheckDelim((unsigned char *)(buf - 4)))
+                return buf - 4;
+            state = 0;
+            break;
+        }
+    }
+    return 0;
+}

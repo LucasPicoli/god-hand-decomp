@@ -80,8 +80,8 @@ int SFPTS_ReadPtsQue(SftimHn *hn, int ch, unsigned int pos, SfptsItem *out)
     out->pts = -1;
     que = &track->buf.ptsQue;
     buf = &track->buf;
-    base = buf->ringBase;
-    size = buf->ringSize;
+    base = buf->sup.buf;
+    size = buf->sup.size;
     if (que->buf == 0) {
         return 0;
     }

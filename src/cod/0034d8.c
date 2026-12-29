@@ -245,7 +245,6 @@ long sflib_InitLibWork(SfdSysInit *init)
         sys->words[i] = 0;
     return SFTRN_Init(D_003EE280, init->tbl);
 }
-INCLUDE_ASM("nonmatching", sflib_SetErrSub);
 extern int SFD_Destroy(void *hn);
 extern void func_0035A2A8(void *work);
 extern void func_0034BA80(void *rec);

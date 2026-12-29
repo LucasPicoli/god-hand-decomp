@@ -2,9 +2,7 @@
 
 /* cygnus-2.96 */
 
-typedef struct SupInfo { int f0; int f4; } SupInfo;
-
-extern int sfbuf_ChkSupSj(SupInfo *q);
+#include "godhand/sfbufCnt.h"
 
 extern int Obj35C0_IsIndexedSet_1F3C_C380(void *hn, int f);
 

@@ -2,6 +2,7 @@
 #include "godhand/MpvHandle.h"
 #include "godhand/criSj.h"
 #include "godhand/eeKernel.h"
+#include "godhand/sftim.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -21,8 +22,6 @@ extern void SFBUF_RingGetSj(int, int, int *);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
 extern long long SFBUF_UpdateFlowCnt(long long, int);
 extern void MWSFD_Free(int *a0, int a1);
-extern void sfmpv_NextTc(int *a0, int *a1);
-extern void SFTIM_Tc2Time(int *a0, int *a1, int *a2);
 extern int D_003EE278;
 extern int SuspendThread(int threadId);
 extern int Obj34D8_SetGlobalEE0B8_IfField48();
@@ -39,8 +38,6 @@ extern void Forward33B658_325C60(void);
 extern void PL2ENC_Destroy(void *);
 extern void PL2ENC_Finish(void *);
 extern void Forward33B670_325C78(void);
-extern int Thunk_func_0033B658(int *);
-extern int Thunk_func_0033B670(int *);
 extern void sfsee_UpdateEByteRate(int a0);
 extern void ADXT_Destroy(void *);
 extern int D_00459920[];
@@ -245,17 +242,20 @@ void mwsfcre_AllFree(void *a0) {
 }
 
 __attribute__((section(".text.sfmpv_CalcVideoTotTime")))
-int sfmpv_CalcVideoTotTime(int *a0) {
-    int buf[12];
-    int *s0;
-    s0 = (int*)((char*)a0 + 0xD6C);
-    if (*(int*)((char*)a0 + 0xD98) == 0) {
+int sfmpv_CalcVideoTotTime(SftimHn *hn) {
+    /* held: with hn->tim.rec[0].time in the return, 22 for 23 instructions */
+    SftimRec *first = &hn->tim.rec[0];
+    SftimTc tc;
+    int time;
+    int unit;
+
+    if (hn->tim.rec[1].valid == 0) {
         return 0;
     }
-    sfmpv_NextTc((int*)((char*)a0 + 0xD9C), buf);
-    buf[6] = 0;
-    SFTIM_Tc2Time(buf, (int*)((char*)buf + 0x20), (int*)((char*)buf + 0x24));
-    return *(int*)((char*)buf + 0x20) - *(int*)((char*)s0 + 0x24);
+    sfmpv_NextTc(&hn->tim.rec[1].tc, &tc);
+    tc.frameAdd = 0;
+    SFTIM_Tc2Time(&tc, &time, &unit);
+    return time - first->time;
 }
 
 __attribute__((section(".text.sftim_GetTimeVsync")))
@@ -463,7 +463,7 @@ void PL2LINK_DetachDolbyProLogicII(void *a0) {
 
 __attribute__((section(".text.SFBUF_RingGetDlm")))
 void SFBUF_RingGetDlm(char *a0, int a1, int *a2, int *a3) {
-    int local[4];
+    char local[16];
     char *entry;
     entry = a0 + 0x1338 + a1 * 116;
     Thunk_func_0033B658(local);

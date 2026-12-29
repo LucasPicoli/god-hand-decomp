@@ -21,7 +21,6 @@ typedef struct Sub {
 
 extern int sfmps_AutoVchPlay(void *hn, int t);
 extern void SFMPVP_Unput(void *hn, int n);
-extern void SFMPVP_SearchPsc(void *hn, char *data, int n);
 
 __attribute__((section(".text.sfmps_CopyVideo")))
 int sfmps_CopyVideo(void *hn, int t, char *data, int len, long pts)
@@ -68,7 +67,8 @@ store:
     if (r != 1) {
         SFMPVP_Unput(hn, len);
     } else {
-        SFMPVP_SearchPsc(hn, data, len);
+        /* (Sint8 *): the start code search takes signed bytes */
+        SFMPVP_SearchPsc(hn, (Sint8 *)data, len);
     }
     return r;
 }

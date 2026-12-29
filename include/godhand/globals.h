@@ -347,7 +347,6 @@ extern int D_003EE098;
 extern volatile int D_003EE09C;
 extern int D_003EE0A0;
 extern int D_003EE0A4;
-extern int D_003EE25C;
 extern int D_003EE278;
 extern int D_003EE2C0;
 extern int D_003EE2E8;

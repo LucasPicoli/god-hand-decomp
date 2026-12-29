@@ -340,4 +340,7 @@ extern char D_0045E640[];
 extern char D_0045E660[];
 extern char D_0045E680[];
 
+/* Ask the decoder behind o (an sceMpeg) to abort the picture. */
+void sceMpegGetPictureAbort(void *o);
+
 #endif /* GODHAND_SCEMPEG_H */

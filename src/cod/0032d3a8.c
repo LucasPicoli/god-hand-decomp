@@ -208,12 +208,12 @@ void SFMPVP_Destroy(void *a0) {
         return;
     }
     work = hn->work;
-    viBufDelete(&work->vi);
+    viBufDelete(&work->vid.vi);
     if (ReturnK_003EE2BC_00358A38_358A38() != 1) {
-        func_0039A998(&work->mpeg);
+        func_0039A998(&work->vid.mpeg);
         return;
     }
-    sceMpegReset(&work->mpeg);
+    sceMpegReset(&work->vid.mpeg);
     sfmpvp_SaveMpvp(hn);
 }
 

@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-extern int SFCON_IsEndcodeSkip(void *h);
+#include "godhand/Sfd.h"
 extern int SFCON_IsSystemEndcodeSkip(void *h);
 
 typedef struct H { char pad0[0x20]; int f20; } H;

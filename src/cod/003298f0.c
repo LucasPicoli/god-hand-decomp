@@ -25,10 +25,8 @@ extern SfdDecIds D_00766BD8;
 extern void sfmpv_InitFrmObj(StmSlot *s, int *ids, int n);
 extern void sfmpv_InitPicAtr(void *que);
 extern void sfmpv_InitComplementPts(void *win);
-extern void sfmpv_InitPicUsr(void *work);
 
 /* Fields of the handle that sftim.h does not name yet (offsets from the handle). */
-#define SFPLY_STATE(hn)   (*(int *)((char *)(hn) + 0x48))
 #define SFPLY_PAUSED(hn)  (*(int *)((char *)(hn) + 0x50))
 #define SFPLY_ERRF28(e)   (*(int *)((char *)(e) + 0x28))
 
@@ -59,7 +57,7 @@ int sfply_IsBpaOn(SftimHn *hn)
     if (SFPLY_PAUSED(hn) != 0) {
         return 0;
     }
-    if (SFPLY_STATE(hn) != 4) {
+    if (hn->stat != 4) {
         return 0;
     }
     if (sfply_IsAnyoneTerm(hn) != 0) {
@@ -198,9 +196,10 @@ int sfmpv_InitInf(void *hn, SfdDecMgr *mgr)
     mgr->unk110 = 0;
     mgr->unk114 = 0x7FFFFFFF;
     sfmpv_InitComplementPts(mgr->win);
-    sfmpv_InitPicUsr(mgr->work);
+    sfmpv_InitPicUsr(&mgr->usr);
     for (i = SFDDEC_SLOT_NUM - 1; i >= 0; i--) {
-        mgr->slot[i].unk54 = (int)&mgr->ent[i];
+        /* (int): the slot holds the address as an int */
+        mgr->slot[i].unk54 = (int)&mgr->usr.buf[i + 2];
     }
     return 0;
 }

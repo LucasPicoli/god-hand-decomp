@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sceMpeg.h"
 
 __attribute__((section(".text.func_00373B20")))
 int func_00373B20(void *o) {

@@ -280,6 +280,13 @@
       ]
     },
     {
+      "path": "src/cod/0034dde0.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/0035c0.c",
       "compiler": "cygnus-2.96"
     },
@@ -9283,7 +9290,10 @@
     },
     {
       "path": "src/cod/003691d8.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
     },
     {
       "path": "src/cod/0035a540.c",
@@ -11456,6 +11466,13 @@
       ]
     },
     {
+      "path": "src/cod/00353550.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/00353630.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -11509,7 +11526,10 @@
     },
     {
       "path": "src/cod/00356648.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
     },
     {
       "path": "src/cod/003562a0.c",
@@ -13246,6 +13266,13 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/0034c3a8.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/0035b0e8.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -13258,6 +13285,10 @@
       "c_flags_drop": [
         "-f=-freorder-blocks"
       ]
+    },
+    {
+      "path": "src/cod/0034c0a0.c",
+      "compiler": "cygnus-2.96"
     },
     {
       "path": "src/cod/0034d0a8.c",
@@ -13555,6 +13586,13 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/00359480.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/003353f8.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -13662,6 +13700,13 @@
     {
       "path": "src/cod/003504a0.c",
       "compiler": "cygnus-2.96"
+    },
+    {
+      "path": "src/cod/00350528.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
     },
     {
       "path": "src/cod/001793d0.c",
@@ -14354,7 +14399,10 @@
     },
     {
       "path": "src/cod/00356988.c",
-      "compiler": "cygnus-2.96"
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
     },
     {
       "path": "src/cod/0035f900.c",
@@ -16480,6 +16528,13 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/0034f8d0.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/003525f0.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -17189,6 +17244,13 @@
       "as": "sn"
     },
     {
+      "path": "src/cod/00350f48.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/0030b698.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -17391,6 +17453,10 @@
       ]
     },
     {
+      "path": "src/cod/00359730.c",
+      "compiler": "cygnus-2.96"
+    },
+    {
       "path": "src/cod/0035fc88.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -17453,6 +17519,13 @@
       ]
     },
     {
+      "path": "src/cod/00352aa0.c",
+      "compiler": "cygnus-2.96",
+      "c_flags_drop": [
+        "-f=-freorder-blocks"
+      ]
+    },
+    {
       "path": "src/cod/00336d08.c",
       "compiler": "cygnus-2.96",
       "c_flags_drop": [
@@ -17508,6 +17581,10 @@
     },
     {
       "path": "src/cod/00354a70.c",
+      "compiler": "cygnus-2.96"
+    },
+    {
+      "path": "src/cod/00354b40.c",
       "compiler": "cygnus-2.96"
     },
     {
@@ -25031,7 +25108,7 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x0034DDE0",
       "size": 64,
-      "tu": "src/cod/0034d8.c"
+      "tu": "src/cod/0034dde0.c"
     },
     {
       "name": "SFD_SetErrFn",
@@ -37899,7 +37976,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x0034C0A0",
       "size": 68,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/0034c0a0.c"
     },
     {
       "name": "sfbuf_SetSupSj",
@@ -38173,6 +38251,13 @@
       "tu": "src/cod/00356648.c"
     },
     {
+      "name": "mpegNodata",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x003566E8",
+      "size": 164,
+      "tu": "src/cod/00356648.c"
+    },
+    {
       "name": "sfpl2_TrPause",
       "unit": "asm/cod/000000",
       "vaddr": "0x003570D0",
@@ -38265,7 +38350,8 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x00359730",
       "size": 32,
-      "lib": true
+      "lib": true,
+      "tu": "src/cod/00359730.c"
     },
     {
       "name": "sfsee_IsMpsStream",
@@ -44147,6 +44233,13 @@
       "vaddr": "0x00356C58",
       "size": 12,
       "tu": "src/cod/00297fb8.c"
+    },
+    {
+      "name": "SFMPVP_SearchPsc",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00356C68",
+      "size": 532,
+      "tu": "src/cod/00356988.c"
     },
     {
       "name": "func_0035AA40",
@@ -55342,6 +55435,13 @@
       "tu": "src/cod/00336a40.c"
     },
     {
+      "name": "sfpts_WritePtsQueSub",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00359480",
+      "size": 148,
+      "tu": "src/cod/00359480.c"
+    },
+    {
       "name": "sfmps_ChkPrepFlg",
       "unit": "asm/cod/000000",
       "vaddr": "0x0034F718",
@@ -55895,6 +55995,13 @@
       "tu": "src/cod/00349e30.c"
     },
     {
+      "name": "sfbuf_RingAddSub",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0034C3A8",
+      "size": 332,
+      "tu": "src/cod/0034c3a8.c"
+    },
+    {
       "name": "sfmpv_GetTermDst",
       "unit": "asm/cod/000000",
       "vaddr": "0x003508C0",
@@ -56187,6 +56294,13 @@
       "vaddr": "0x00354B20",
       "size": 28,
       "tu": "src/cod/00322a38.c"
+    },
+    {
+      "name": "sfmpv_InitPicUsr",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00354B40",
+      "size": 84,
+      "tu": "src/cod/00354b40.c"
     },
     {
       "name": "func_0034B508",
@@ -71596,6 +71710,13 @@
       "tu": "src/cod/00353500.c"
     },
     {
+      "name": "sfmpv_IsEmptyBpic",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00353550",
+      "size": 224,
+      "tu": "src/cod/00353550.c"
+    },
+    {
       "name": "sfmpv_IsLate",
       "unit": "asm/cod/000000",
       "vaddr": "0x00353630",
@@ -72239,6 +72360,13 @@
       "vaddr": "0x00369270",
       "size": 256,
       "tu": "src/cod/00369270.c"
+    },
+    {
+      "name": "MPV_SearchDelim",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00369370",
+      "size": 264,
+      "tu": "src/cod/003691d8.c"
     },
     {
       "name": "MPV_IsEmptyBpic",
@@ -73352,6 +73480,13 @@
       "vaddr": "0x003504A0",
       "size": 132,
       "tu": "src/cod/003504a0.c"
+    },
+    {
+      "name": "func_00350528",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00350528",
+      "size": 208,
+      "tu": "src/cod/00350528.c"
     },
     {
       "name": "func_001793D0",
@@ -83770,6 +83905,13 @@
       "tu": "src/cod/00352888.c"
     },
     {
+      "name": "sfmpv_NextTc",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00352AA0",
+      "size": 248,
+      "tu": "src/cod/00352aa0.c"
+    },
+    {
       "name": "cMc_startLoadRunRelease",
       "unit": "asm/cod/000000",
       "vaddr": "0x002AE740",
@@ -84076,6 +84218,13 @@
       "vaddr": "0x0034F830",
       "size": 156,
       "tu": "src/cod/0034f7a0.c"
+    },
+    {
+      "name": "sfmps_IsPrepEnd",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0034F8D0",
+      "size": 96,
+      "tu": "src/cod/0034f8d0.c"
     },
     {
       "name": "sfmpv_SetHeadTtu",
@@ -87171,6 +87320,13 @@
       "vaddr": "0x00350C78",
       "size": 140,
       "tu": "src/cod/00350c78.c"
+    },
+    {
+      "name": "sfmpv_NeedSafeDlmRefresh",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00350F48",
+      "size": 444,
+      "tu": "src/cod/00350f48.c"
     },
     {
       "name": "IdGlow_setState",

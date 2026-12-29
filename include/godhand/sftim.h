@@ -19,16 +19,12 @@ typedef struct SfdErr {
     int nSkip;                  /* 0x04 pictures skipped (SFPLY_AddSkipPic) */
     int f08;                    /* 0x08 */
     int f0C;                    /* 0x0C */
-    char unk10[0x2C - 0x10];
+    int nEmptyB;                /* 0x10 empty B pictures (sfmpv_IsEmptyBpic, 0x3535BC) */
+    int nEmptyP;                /* 0x14 empty P pictures (0x353604) */
+    char unk18[0x2C - 0x18];
     int err;                    /* 0x2C */
 } SfdErr;
 typedef char SfdErr_size_check[(sizeof(SfdErr) == 0x30) ? 1 : -1];
-
-typedef struct SfdCnt {
-    char unk00[0xC];
-    int f0C;                    /* 0x0C */
-    int f10;                    /* 0x10 */
-} SfdCnt;
 
 typedef struct SfdPrf {
     char unk00[0x20];
@@ -131,10 +127,30 @@ typedef struct SfdChIds {
 } SfdChIds;
 typedef char SfdChIds_size_check[(sizeof(SfdChIds) == 0x20) ? 1 : -1];
 
+/* The seek record in the handle at 0x36B0 (0x358558). */
+typedef struct SfseeSub {
+    int unk00;
+    int unk04;
+    int unk08;
+} SfseeSub;
+
+typedef struct SfseeRec {
+    void *seekObj;              /* 0x00 */
+    SfseeSub sub;               /* 0x04 */
+} SfseeRec;
+typedef char SfseeRec_size_check[(sizeof(SfseeRec) == 0x10) ? 1 : -1];
+
 typedef struct SftimHn {
-    char unk000[0x38];
+    char unk000[0x08];
+    int prepSize;               /* 0x08 bytes to buffer before the start, if positive (0x34F8E4) */
+    char unk00C[0x2C - 0x0C];
+    int unk2C;                  /* 0x2C func_00350528 needs num >= unk2C + 4 (0x35054C) */
+    char unk30[0x38 - 0x30];
     int mode;                   /* 0x38 */
-    char unk03C[0x78 - 0x3C];
+    char unk03C[0x44 - 0x3C];
+    int dirty;                  /* 0x44 set by sfbuf_RingAddSub (0x34C4C4) */
+    int stat;                   /* 0x48 SFLIB_SetErr negates it when positive (0x34DDB8-0x34DDC4) */
+    char unk04C[0x78 - 0x4C];
     SfdHdInf hdr;              /* 0x78 */
     SfdMvInf mv;                /* 0x90C */
     char unk930[0x950 - 0x930];
@@ -142,7 +158,7 @@ typedef struct SftimHn {
     char unk980[0x9A8 - 0x980];
     long rtotSj;                /* 0x9A8 bytes read from the stream joint */
     char unk9B0[0x9F8 - 0x9B0];
-    struct SfdCnt cnt;          /* 0x9F8 */
+    SfdErrSlot errSlot;         /* 0x9F8 */
     int cond[0xC9];             /* 0xA0C GetArrayElemA0C_35A1C8 reads it by index */
     SftimWork tim;              /* 0xD30 */
     char unk11E8[0x12E0 - 0x11E8];
@@ -156,8 +172,7 @@ typedef struct SftimHn {
     char unk1FC4[4];
     int vidCh;                  /* 0x1FC8 track of the video stream */
     char unk1FCC[0x36B0 - 0x1FCC];
-    int f36B0;                  /* 0x36B0 */
-    char unk36B4[0x36C0 - 0x36B4];
+    SfseeRec see;               /* 0x36B0 */
     struct SfdPrf prf[4];       /* 0x36C0 decode time by picture type */
 } SftimHn;
 typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
@@ -173,13 +188,20 @@ typedef struct SfdUsrBuf {
     int len;                    /* 0x04 */
 } SfdUsrBuf;
 
-/* The picture user data area: buffer size, then buffer and stored length. */
+#define SFD_USR_NUM 18          /* picture user data buffers a work area has room for */
+
+/* The picture user data area (func_00350528 lays it out, sfmpv_InitPicUsr clears it): the caller's
+ * area, how many buffers it holds and the size of each, then the buffers. Retail indexes one array
+ * at 0x0C from entry 2 on (0x354B44 to 0x354B80, 0x3505BC to 0x3505CC). */
 typedef struct SfdUsrRec {
-    char unk00[0x8];
+    unsigned char *base;        /* 0x00 */
+    int num;                    /* 0x04 */
     int size;                   /* 0x08 */
-    SfdUsrBuf buf;              /* 0x0C */
+    SfdUsrBuf buf[SFD_USR_NUM]; /* 0x0C 0: the picture being read, 1: a copy of the
+                                 * last I or P picture's (0x35422C to 0x354248),
+                                 * 2 on: one per frame */
 } SfdUsrRec;
-typedef char SfdUsrRec_size_check[(sizeof(SfdUsrRec) == 0x14) ? 1 : -1];
+typedef char SfdUsrRec_size_check[(sizeof(SfdUsrRec) == 0x9C) ? 1 : -1];
 
 typedef struct SfdFrm {
     union {
@@ -234,7 +256,7 @@ typedef struct SfdFrmCfg {
     char *buf;                  /* 0x20 frame buffer area, or 0 */
 } SfdFrmCfg;
 
-/* The video input ring buffer (viBuf*), SfdWork.vi. */
+/* The video input ring buffer (viBuf*), SfdVidBlock.vi. */
 typedef struct ViBuf {
     /* 0x00 */ unsigned int base;
     /* 0x04 */ unsigned int tagp;
@@ -262,10 +284,41 @@ typedef struct ViBuf {
 } ViBuf;
 typedef char ViBuf_size_check[(sizeof(ViBuf) == 0x60) ? 1 : -1];
 
+/* The video control words, SfdVidBlock.ctl. */
+typedef struct SfdVibufCtl {
+    int state;                  /* 0x00 1 once the setup is done, 0 when video is off */
+    int pscPrev;                /* 0x04 picture start codes in the piece before the last */
+    int pscLast;                /* 0x08 picture start codes in the last piece searched */
+    int pscNum;                 /* 0x0C those of the pieces before that, less one for each picture
+                                 * decoded (sfmpvp_ConsumePsc, 0x356E94) */
+    unsigned char tail[3];      /* 0x10 last 3 bytes of the piece before */
+    char pad13;
+    int pending;                /* 0x14 1 while SFMPVP_DecodeFrmSj decodes a picture */
+    int endPut;                 /* 0x18 set to 1 when mpegNodata puts the end codes in (0x356748);
+                                 * SFMPVP_DecodeFrmSj then returns -3 */
+    int flushed;                /* 0x1C 1 once SFMPVP_Flush has flushed the ViBuf (0x3569C4) */
+    int flushArg;               /* 0x20 SFMPVP_Flush's arg (0x3569C0) */
+    char pad24[4];
+} SfdVibufCtl;
+typedef char SfdVibufCtl_size_check[(sizeof(SfdVibufCtl) == 0x28) ? 1 : -1];
+
+/* The video block at SfdWork 0x1128: the control words, the MPEG decoder object and the ring
+ * buffer. Retail reaches the ring buffer as the block's address + 0x70 (0x356524, 0x356530,
+ * 0x356C18). */
+typedef struct SfdVidBlock {
+    SfdVibufCtl ctl;            /* 0x00 */
+    sceMpeg mpeg;               /* 0x28 what SFMPVP_Destroy resets (0x35681C, 0x356838) */
+    ViBuf vi;                   /* 0x70 the video input ring buffer */
+} SfdVidBlock;
+typedef char SfdVidBlock_mpeg_check[((int)&((SfdVidBlock *)0)->mpeg == 0x28) ? 1 : -1];
+typedef char SfdVidBlock_vi_check[((int)&((SfdVidBlock *)0)->vi == 0x70) ? 1 : -1];
+typedef char SfdVidBlock_size_check[(sizeof(SfdVidBlock) == 0xD0) ? 1 : -1];
+
 typedef struct SfdWork {
     struct MpvHandle *dec;      /* 0x000 */
     SfdFrmCfg cfg;              /* 0x004 */
-    char unk028[0x30 - 0x28];
+    int bufLo;                  /* 0x028 first MPEG work buffer, aligned to 0x40 (0x356478) */
+    int bufHi;                  /* 0x02C its end, aligned (0x35647C) */
     char *frmBuf[16];           /* 0x030 each frame's buffer */
     char unk070[0x78 - 0x70];
     unsigned int f78;           /* 0x078 picture types to time */
@@ -291,12 +344,9 @@ typedef struct SfdWork {
     int unk17C;
     SfdFrm frm[16];             /* 0x180 frame pool */
     SfdUsrRec usrRec;           /* 0x1080 */
-    SfdUsrBuf usr;              /* 0x1094 */
-    char unk109C[0x1120 - 0x109C];
+    char unk111C[0x1120 - 0x111C];
     long time;                  /* 0x1120 */
-    char unk1128[0x1150 - 0x1128];
-    sceMpeg mpeg;               /* 0x1150 what SFMPVP_Destroy resets (0x35681C, 0x356838) */
-    ViBuf vi;                   /* 0x1198 the video input ring buffer */
+    SfdVidBlock vid;            /* 0x1128 */
     /* 0x11F8 what mpegError was last called with (0x356628): the callback's number, which is 0 for
      * an error (0x3564CC), or -1 after setup (0x35657C) */
     int cbType;
@@ -304,8 +354,7 @@ typedef struct SfdWork {
 } SfdWork;
 /* The handle has it at 0x23A8 (0x354670, 0x354684), and its next member at 0x35A8 (0x34AC88). */
 typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1200) ? 1 : -1];
-typedef char SfdWork_vi_check[((int)&((SfdWork *)0)->vi == 0x1198) ? 1 : -1];
-typedef char SfdWork_mpeg_check[((int)&((SfdWork *)0)->mpeg == 0x1150) ? 1 : -1];
+typedef char SfdWork_vid_check[((int)&((SfdWork *)0)->vid == 0x1128) ? 1 : -1];
 typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
 
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */
@@ -315,6 +364,7 @@ extern SfdFrm *SFMPVF_AllocFrm(SftimHn *hn);
 
 extern int D_00459730[];        /* picture/extension type by 3-bit code */
 extern int D_003EE2F0;          /* delimiter search error count */
+extern char D_00459748[0x10];   /* four sequence end codes */
 
 /* Drop-frame layout for one frame rate, in frames. */
 typedef struct SftimDf {
@@ -334,6 +384,9 @@ extern SftimDf D_00459710;      /* 59.94 */
 extern long long UTY_MulDivRound64(long long a, long long b, long long c);    /* a * b / c */
 
 extern void SFTIM_Tc2Time(SftimTc *tc, int *time, int *unit);
+/* Write the timecode one picture after src into dst, with NTSC drop-frame; dst->fieldA and
+ * dst->frameAdd are not written. */
+extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
 /* The audio start PTS as a sample offset at sample rate sfreq, pts * sfreq /
  * 90000, or -1 while it is unset; stores the last PTS and result in D_003EE308
  * and D_003EE310 and never reads them back. */
@@ -386,6 +439,29 @@ extern int sfmps_GetTermDst(SftimHn *hn);
 /* Flush the video input buffer, the first time only (0x3569B0); arg is stored at SfdWork + 0x1148
  * (0x3569C0). */
 extern void SFMPVP_Flush(SftimHn *hn, int arg);
+
+/* Searches the next len bytes of the video stream for picture start codes, which it counts, and
+ * sequence end codes, which flush the video input buffer unless the handle skips them. */
+extern void SFMPVP_SearchPsc(SftimHn *hn, Sint8 *buf, int len);
+/* Queue b's whole 2 KB blocks for DMA; 0 when b isn't active, else 1. */
+extern int viBufAddDMA(ViBuf *b);
+/* The free space of b in its two pieces, each an address and a byte count. */
+extern int viBufBeginPut(ViBuf *b, unsigned char **d0, int *n0, unsigned char **d1, int *n1);
+/* Copy src and then src2 into the pieces d0 and d1; 0 when they don't fit. */
+extern int copy2area(char *d0, int n0, char *d1, int n1, char *src, int len, char *src2, int len2);
+/* Count n bytes as written to b. */
+extern void viBufEndPut(ViBuf *b, int n);
+/* Copy len bytes from src into b and queue them; returns how many fitted. */
+extern int sfmpvp_PutVibuf(ViBuf *b, char *src, int len);
+/* Round the bytes waiting in b up to whole 2 KB blocks, after adding 4 (0x356318). */
+extern void viBufFlush(ViBuf *b);
+/* Set up the picture user data area over buf, num buffers of size bytes; a 0 buf, num or size
+ * clears it. 0, or the error code when num is below hn->unk2C + 4. */
+extern int func_00350528(SftimHn *hn, unsigned char *buf, int num, int size);
+/* Clears the picture user data area. */
+extern void sfmpv_InitPicUsr(SfdUsrRec *usr);
+/* Clears the seek record: no seek object, and its sub-record set to 0, -3, 1. */
+extern void SFSEE_InitHn(SfseeRec *see);
 
 /* The picture count callbacks (conditions 0x24 and 0x25). */
 typedef void (*SfdPicCntFn)(SftimHn *hn, int picType, SfdErr *inf);

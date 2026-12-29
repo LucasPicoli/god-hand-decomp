@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criDtr.h"
+#include "godhand/Sfd.h"
 
 extern int D_003E0710;
 extern int D_003E0708;
 extern void func_00337398(int);
 extern int DTX_CallUrpc(int, int *, int, int, int);
-extern int SFCON_IsEndcodeSkip();
 extern int D_00457308;
 extern int D_00457340;
 extern int GetArrayElemA0C_35A1C8(int, int);
@@ -42,7 +42,8 @@ void sfsee_ExecFinAnaly(int a) {
     int *r = (int *)(a + 0xDC4);
     int updated;
     obj = *(int **)(a + 0x36B0);
-    if (SFCON_IsEndcodeSkip() != 0) {
+    /* (void *): a is the handle's address */
+    if (SFCON_IsEndcodeSkip((void *)a) != 0) {
         return;
     }
     updated = 0;
@@ -75,7 +76,6 @@ void sfsee_ExecFinAnaly(int a) {
 
 int MWSFSVM_Error(void *);
 int MWSFD_GetUsePicUsr(void);
-int SFD_SetPicUsrBuf(int, int, int, int);
 
 __attribute__((section(".text.mwsfcre_AttachPicUsrBuf")))
 int mwsfcre_AttachPicUsrBuf(int a0) {
@@ -90,7 +90,9 @@ int mwsfcre_AttachPicUsrBuf(int a0) {
         return MWSFSVM_Error(&D_00457340);
     r = MWSFD_GetUsePicUsr();
     if (r == 1)
-        return SFD_SetPicUsrBuf(*(int *)(a0 + 0x3C), s1, s2, s3);
+        /* (struct SftimHn *), (unsigned char *): the handle and the buffer are held as ints here */
+        return SFD_SetPicUsrBuf((struct SftimHn *)*(int *)(a0 + 0x3C), (unsigned char *)s1, s2,
+                                s3);
     return r;
 }
 
@@ -136,7 +138,8 @@ int sfmpv_IsSkip(int a0, int a1) {
     p2 = *(int*)(q + 0x18);
     if (sfmpv_IsSeekSkip(a0) != 0) r = 1;
     else if (sfmpv_IsPtypeSkip(a0, p2) != 0) r = 1;
-    else if (sfmpv_IsEmptyBpic(a0, p2, a1) != 0) r = 1;
+    /* (struct SftimHn *), (SjChunk *): the handle and the chunk are ints here */
+    else if (sfmpv_IsEmptyBpic((struct SftimHn *)a0, p2, (SjChunk *)a1) != 0) r = 1;
     else if (sfmpv_IsDefect(a0, p2) != 0) r = 1;
     else r = (sfmpv_IsLate(a0, p2) != 0);
     sfmpv_UpdateDefect(a0, q, r);

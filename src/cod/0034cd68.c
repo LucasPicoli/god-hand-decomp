@@ -1,5 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/Sfd.h"
+
 extern void *GetArrayElemA0C_35A1C8(void *h, int n);
 
 __attribute__((section(".text.SFCON_IsSystemEndcodeSkip")))

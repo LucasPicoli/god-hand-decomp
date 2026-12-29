@@ -3,7 +3,7 @@
  * The record sits in the Sofdec handle at 0x23A8. It holds a copy of the
  * decoder configuration, the table of stream ids, a request queue, the
  * timing window and 16 stream slots (StmSlot, 0xF0 bytes each). Each slot
- * points at one 8-byte entry of the table at 0x109C.
+ * points at one of the picture user data buffers in usr (0x1080), from entry 2 on.
  *
  * Field names are ours; offsets are exact.
  */
@@ -11,6 +11,7 @@
 #define GODHAND_SFDDEC_H
 
 #include "godhand/criStm.h"
+#include "godhand/sftim.h"
 
 #define SFDDEC_SLOT_NUM     16
 #define SFDDEC_DEF_BUFCNT   5
@@ -20,10 +21,6 @@
 typedef struct SfdDecCfgA { int w[9]; } SfdDecCfgA;
 typedef struct SfdDecCfgB { int w[2]; } SfdDecCfgB;
 typedef struct SfdDecIds { int w[SFDDEC_SLOT_NUM]; } SfdDecIds;
-
-typedef struct SfdDecEnt {
-    int unk0, unk4;
-} SfdDecEnt;
 
 typedef struct SfdDecMgr {
     int unk00;                          /* 0x00 cleared */
@@ -46,11 +43,10 @@ typedef struct SfdDecMgr {
     int num;                            /* 0x178 */
     int unk17C;
     StmSlot slot[SFDDEC_SLOT_NUM];      /* 0x180 */
-    char work[0x109C - 0x1080];         /* 0x1080 */
-    SfdDecEnt ent[SFDDEC_SLOT_NUM];     /* 0x109C */
+    SfdUsrRec usr;                      /* 0x1080 */
 } SfdDecMgr;
 
 typedef char SfdDecMgr_chk_slot[((int)&((SfdDecMgr *)0)->slot == 0x180) ? 1 : -1];
-typedef char SfdDecMgr_chk_ent[((int)&((SfdDecMgr *)0)->ent == 0x109C) ? 1 : -1];
+typedef char SfdDecMgr_chk_usr[((int)&((SfdDecMgr *)0)->usr == 0x1080) ? 1 : -1];
 
 #endif

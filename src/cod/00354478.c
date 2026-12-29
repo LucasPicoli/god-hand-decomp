@@ -11,7 +11,6 @@ typedef struct SfdRingView {
 } SfdRingView;
 
 extern int SFBUF_RingGetRead(SfdRingView *sf, int sj, SfdRbSpan *r);
-extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 extern void sfmpv_RingAddRead(SfdRingView *sf, int n);
 
 __attribute__((section(".text.sfmpv_GoDdelim")))

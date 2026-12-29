@@ -963,6 +963,7 @@
 !src/cod/0034d318.c
 !src/cod/0034d8.c
 !src/cod/0034db60.c
+!src/cod/0034dde0.c
 !src/cod/0034e088.c
 !src/cod/0034e140.c
 !src/cod/0034e1b0.c
@@ -2537,6 +2538,7 @@
 !src/cod/003b7200.c
 !src/cod/002e7fa8.c
 !src/cod/00353500.c
+!src/cod/00353550.c
 !src/cod/00353630.c
 !src/cod/00355818.c
 !src/cod/0034f0e0.c
@@ -2850,8 +2852,10 @@
 !src/cod/0034ef68.c
 !src/cod/0035bba0.c
 !src/cod/0034c158.c
+!src/cod/0034c3a8.c
 !src/cod/0035b0e8.c
 !src/cod/0034bff8.c
+!src/cod/0034c0a0.c
 !src/cod/0034d0a8.c
 !src/cod/0035d988.c
 !src/cod/00355ac8.c
@@ -2895,6 +2899,7 @@
 !src/cod/00397780.c
 !src/cod/003979e0.c
 !src/cod/003592e8.c
+!src/cod/00359480.c
 !src/cod/003353f8.c
 !src/cod/00368df0.c
 !src/cod/00369020.c
@@ -2917,6 +2922,7 @@
 !src/cod/00337c88.c
 !src/cod/00337de0.c
 !src/cod/003504a0.c
+!src/cod/00350528.c
 !src/cod/001793d0.c
 !src/cod/0013eba0.c
 !src/cod/001dece0.c
@@ -3262,7 +3268,6 @@
 !include/godhand/cOmBreakable.h
 !include/godhand/adxHdr.h
 !include/godhand/SfdYuv.h
-!include/godhand/SfdVidSetup.h
 !include/godhand/SfdDec.h
 !include/godhand/sftimTrk.h
 !include/godhand/mwsfPlay.h
@@ -3289,7 +3294,6 @@
 !include/godhand/tweenSet.h
 !include/godhand/timerCounter.h
 !include/godhand/sftrnHn.h
-!include/godhand/sfdVidCtl.h
 !include/godhand/sfdSys.h
 !include/godhand/seqTrack.h
 !include/godhand/mwsfsvr.h
@@ -4177,23 +4181,27 @@
 !src/cod/0034e3a0.c
 !src/cod/0034f200.c
 !src/cod/0034f7a0.c
+!src/cod/0034f8d0.c
 !src/cod/0034fb70.c
 !src/cod/003505f8.c
 !src/cod/00350718.c
 !src/cod/00350be8.c
 !src/cod/00350c78.c
+!src/cod/00350f48.c
 !src/cod/003517d0.c
 !src/cod/00351c18.c
 !src/cod/00351cb0.c
 !src/cod/003525f0.c
 !src/cod/003526d0.c
 !src/cod/00352888.c
+!src/cod/00352aa0.c
 !src/cod/00352f40.c
 !src/cod/003533a8.c
 !src/cod/003537c0.c
 !src/cod/00353928.c
 !src/cod/003542b8.c
 !src/cod/00354a70.c
+!src/cod/00354b40.c
 !src/cod/00354d80.c
 !src/cod/00354e08.c
 !src/cod/00355130.c
@@ -4211,6 +4219,7 @@
 !src/cod/00358f68.c
 !src/cod/00359590.c
 !src/cod/00359628.c
+!src/cod/00359730.c
 !src/cod/00359f78.c
 !src/cod/0035a620.c
 !src/cod/0035af68.c
