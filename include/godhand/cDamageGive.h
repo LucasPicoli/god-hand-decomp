@@ -23,6 +23,25 @@ typedef struct cDamageGive {
 
 typedef char cDamageGive_size_check[(sizeof(cDamageGive) == 0x60) ? 1 : -1];
 
+/* One attack volume of an actor: the give (a cDamageUnit with the hit data
+ * after it, so both views name one object) and the id of its node, which
+ * cDamageUnit_AddDamageCollSphere returned. */
+typedef struct cDamageGiveVol {
+    union {
+        cDamageGive *give;
+        cDamageUnit *unit;
+    } u;                                /* 0x0 */
+    int node;                           /* 0x4 */
+} cDamageGiveVol;
+
+/* Sets cDamageGive 0x40 and 0x44 for an attack. Retail evaluates both
+ * arguments before either store, as an inline function does. */
+static __inline__ void cDamageGive_setParams(cDamageGive *self, short a, int b)
+{
+    self->unk40 = b;
+    self->unk44 = a;
+}
+
 /* Hand give to owner and set it up for kind; nothing on the spare. Returns 1. */
 int SetObjTargetAndActivate_1FD2C0(cDamageGive *self, int kind, struct cGameObj *owner);
 
@@ -31,5 +50,7 @@ void func_001FCDB8(cDamageGive *self);
 
 /* Copies x, y and z of vec into hitVec (SetDmgGiveHitVec__11cDamageGiveRC4cVec). */
 void cDamageGive_SetDmgGiveHitVec(cDamageGive *self, const cVec *vec);
+/* Store in hitVec the unit vector along heading dir->y in the ground plane. */
+void cDamageGive_SetDmgGiveHitVecDir(cDamageGive *self, cVec *dir);
 
 #endif

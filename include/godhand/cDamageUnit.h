@@ -36,14 +36,23 @@ typedef struct cCollisionShape {
     char unk00C[0x50 - 0xC];
     cVec ofs;                   /* 0x050 offset in mtx's space */
     cVec rot;                   /* 0x060 */
-    char unk070[0xC0 - 0x70];
+    struct cMatrix *unk70;      /* 0x070 the matrix the pair tests take (0x2B9408) */
+    char unk074[0xC0 - 0x74];
     cVec *pos;                  /* 0x0C0 the shape's world position */
-    char unk0C4[0x100 - 0xC4];
+    char unk0C4[0xE4 - 0xC4];
+    float unkE4;                /* 0x0E4 the radius the pairs are first tested with (0x2B9028) */
+    char unk0E8[0x100 - 0xE8];
     cDamageVtEnt *vt;           /* 0x100 */
     char unk104[0x110 - 0x104];
 } cCollisionShape;              /* 0x110: the deleting destructor func_002BAFE0 frees 0x110 (0x2BB000) */
 
 typedef char cCollisionShape_size_check[(sizeof(cCollisionShape) == 0x110) ? 1 : -1];
+
+/* A shape followed by a vector at 0x110, which the pair tests pass for some shapes (0x2B94E8). */
+typedef struct cCollisionShapeVec {
+    cCollisionShape base;
+    cVec unk110;                /* 0x110 */
+} cCollisionShapeVec;
 
 #define CCOLLISION_SHAPE_NOT_WORLD  0x2     /* flags bit 1 */
 
@@ -53,6 +62,10 @@ typedef char cCollisionShape_size_check[(sizeof(cCollisionShape) == 0x110) ? 1 :
 #define CCOLLISION_SHAPE_RECTBOX    4
 
 /* Slots of the shape's vtable. */
+#define CCOLLISION_SHAPE_GETRADIUS  2
+#define CCOLLISION_SHAPE_GETHEIGHT  4
+#define CCOLLISION_SHAPE_GETSIZE    6       /* returns a cVec */
+#define CCOLLISION_SHAPE_GETCENTER  8       /* returns a cVec * */
 #define CCOLLISION_SHAPE_SETRADIUS  3       /* sphere and cylinder */
 #define CCOLLISION_SHAPE_SETHEIGHT  5       /* cylinder; the rectbox sets size.y */
 #define CCOLLISION_SHAPE_SETSIZE    7       /* rectbox */
@@ -97,6 +110,15 @@ KeySlot *func_002BB098(KeySlot *tbl);
 /* The value stored under key, or 0. */
 int func_002BB138(KeySlot *tbl, int key);
 
+#define CCOLLISION_HIT_MAX 20
+
+/* The units one unit was found touching (func_002B8F48). */
+typedef struct cCollisionHits {
+    struct cCollisionUnit *unit[CCOLLISION_HIT_MAX];    /* 0x00 */
+    float dist[CCOLLISION_HIT_MAX]; /* 0x50 squared distance between the shapes' positions */
+    unsigned int num;               /* 0xA0 */
+} cCollisionHits;                   /* 0xA4 */
+
 /* A record of the collision manager (cManager<cCollisionUnit>, D_005E8040):
  * its list link, its group and the shape it holds. The manager's element
  * size is 0x26C (InitVtableEntry_2B8AE0 passes it to func_002BA178), so the
@@ -106,12 +128,12 @@ typedef struct cCollisionUnit {
     struct cCollisionUnit *next;    /* 0x04 the manager's list */
     const cDamageVtEnt *vt;         /* 0x08 */
     unsigned char kind;             /* 0x0C the group's kind (func_002B8A70) */
-    char unk0D[3];
+    unsigned char unk0D;            /* 0x0D bit 0: not added to other units' hits (0x2B9B94) */
+    char unk0E[2];
     int group;                      /* 0x10 layer bit number */
     KeySlot keyTable[4];            /* 0x14 */
     cCollisionShape *shape;         /* 0x34 the shape at 0xE0 */
-    char unk38[0xD8 - 0x38];
-    int unkD8;                      /* 0xD8 cleared by func_002B8AA8 */
+    cCollisionHits hits;            /* 0x38 its count, at 0xD8, is cleared by func_002B8AA8 */
     char unkDC[0xE0 - 0xDC];
     cCollisionShape body;           /* 0xE0 the shape this unit holds */
     char unk1F0[0x26C - 0x1F0];     /* the derived shape's own fields */
@@ -226,7 +248,7 @@ cCollisionUnit *create(cCollisionManager *pool, int kind);
 int func_002B8A30(cCollisionManager *self, unsigned int group);
 /* Put the unit in group and store the group's kind. */
 void func_002B8A70(cCollisionUnit *self, int group);
-/* Clear unkD8 and, when the unit is live, update its shape. */
+/* Clear the hit count and, when the unit is live, update its shape. */
 void func_002B8AA8(cCollisionUnit *self);
 /* func_002BA250, then func_002B8AA8 on every live unit, then func_002B8F48. */
 void func_002B9D58(cCollisionManager *self);
@@ -318,6 +340,28 @@ typedef struct cDamageTake {
 } cDamageTake;                  /* 0x70: the manager's take array has a 0x70 stride */
 
 typedef char cDamageTake_size_check[(sizeof(cDamageTake) == 0x70) ? 1 : -1];
+
+/* Attack kinds, as stored in cDamageUnit.kind. Retail switches on the kind
+ * as this (signed) enum: with an int index gcc 2.95 weighs small case values
+ * by character cost and builds a different compare tree (switching on kind itself, func_00109928
+ * is 623 for 616 instructions). */
+typedef enum cDamageKind {
+    DAMAGE_KIND_NONE = -1,
+    DAMAGE_KIND_37 = 0x37, DAMAGE_KIND_38 = 0x38, DAMAGE_KIND_39 = 0x39, DAMAGE_KIND_3A = 0x3A,
+    DAMAGE_KIND_3B = 0x3B, DAMAGE_KIND_3C = 0x3C, DAMAGE_KIND_3D = 0x3D, DAMAGE_KIND_3E = 0x3E,
+    DAMAGE_KIND_3F = 0x3F, DAMAGE_KIND_40 = 0x40, DAMAGE_KIND_41 = 0x41, DAMAGE_KIND_42 = 0x42,
+    DAMAGE_KIND_43 = 0x43, DAMAGE_KIND_44 = 0x44, DAMAGE_KIND_45 = 0x45, DAMAGE_KIND_46 = 0x46,
+    DAMAGE_KIND_48 = 0x48, DAMAGE_KIND_49 = 0x49, DAMAGE_KIND_4A = 0x4A, DAMAGE_KIND_4B = 0x4B,
+    DAMAGE_KIND_4C = 0x4C, DAMAGE_KIND_4D = 0x4D, DAMAGE_KIND_4E = 0x4E, DAMAGE_KIND_50 = 0x50,
+    DAMAGE_KIND_51 = 0x51, DAMAGE_KIND_52 = 0x52, DAMAGE_KIND_53 = 0x53, DAMAGE_KIND_54 = 0x54,
+    DAMAGE_KIND_55 = 0x55
+} cDamageKind;
+
+/* The attack kind of a hit, as the cDamageKind that retail switches on. */
+static __inline__ cDamageKind cDamageTake_kind(cDamageTake *take)
+{
+    return (cDamageKind)take->kind;
+}
 
 /* Hand take to owner and set it up for kind; nothing on the spare. Returns 1. */
 int SetTarget_1FD530(cDamageTake *self, struct cGameObj *owner, int kind);

@@ -462,6 +462,11 @@ void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *self, char stepArg);
  * the ground plane, in front of the camera, or moving; else 0 (at
  * 0x20987C func_00208BE0 then sets bit 31 of unk258). */
 int cEm00_ckInView(cGameObj *self);
+/* The area hit: when self's position lies in an area unit, take hp off and enter mode 1 phase 7.
+ * 1 when it hit. */
+int cEm00_areaHitCheck(cEm00 *self);
+/* Start on the player motion a1 of those in a0's data. */
+void cEm00_GetPlMotion(void *a0, int a1, float f12, float f13);
 /* 1 when self can see the player (kept in its flags; some kinds always see). */
 int func_0026F328(cEm00 *self);
 /* 1 after a cEm00_setGoto to the end of the first clear line of three, each reach + 0.5 deep in

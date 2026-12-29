@@ -85,6 +85,7 @@ DmgObj_stopDamageVolumes = 0x0010A2C8; // type:func
 Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408 = 0x0010A408; // type:func
 Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420 = 0x0010A420; // type:func
 func_0010A438 = 0x0010A438; // type:func
+func_0010B2E8 = 0x0010B2E8; // type:func
 Obj0000_Get_Byte_2F4_EQ_1_10B5B8 = 0x0010B5B8; // type:func
 IsStateVal6_10B5C8 = 0x0010B5C8; // type:func
 IsStateByteIdle_10B5F0 = 0x0010B5F0; // type:func

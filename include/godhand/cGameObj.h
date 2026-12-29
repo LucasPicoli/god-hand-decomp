@@ -260,6 +260,16 @@ static __inline__ void cGameObj_setState(struct cGameObj *self, unsigned char ph
     self->mode = 0;
 }
 
+/* The given mode, phase and step argument at step 0, stored in cEm00_setState's order, which
+ * cGameObj_setState's isn't. */
+static __inline__ void cGameObj_setPhase(struct cGameObj *self, int mode, int phase, int stepArg)
+{
+    self->mode = mode;
+    self->phase = phase;
+    self->step = 0;
+    self->stepArg = stepArg;
+}
+
 /* 1 when nothing blocks the line from the enemy's eye to a point ahead of it;
  * 0 when something does, or for enemy numbers 0x220 to 0x222. */
 int func_00273C38(struct cGameObj *self);

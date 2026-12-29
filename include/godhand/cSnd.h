@@ -205,6 +205,8 @@ typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 
 cSndKindEnt *func_002D0B88(unsigned short id);
 int cSnd_BgmReqFromEnemies(void *self);
+/* Start the death demo's sound. */
+void cSnd_DieDemoStart(void *a0);
 /* Set the default system volumes and copy master and sub channels into the two triples. */
 void func_002C9E78(cSnd *self);
 /* Play sound-effect slot on a free voice, at pos or, when pos is 0, at the origin; 0 when the slot
