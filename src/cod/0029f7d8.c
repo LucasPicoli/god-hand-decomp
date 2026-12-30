@@ -1,15 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
+#include "godhand/cFilterTag.h"
 
-/* GS register numbers used here beyond gsPacket.h. */
-#define GS_ZBUF_2     0x4F
-
-/* The filter's work buffer, in 64-word blocks; FRAME takes it in 2048-word pages. */
-#define FILTER_WORK_FBP   0xE00
-
-extern int D_003C1188;                  /* overlay texture width */
-extern int D_003C1194;                  /* overlay texture height */
 extern unsigned char D_003C3CC8;        /* overlay texture base, TEX0 tbp */
 extern unsigned char D_003C3CC9;        /* overlay texture pixel format, TEX0 psm */
 extern int D_003C11C0;                  /* log2 of the overlay texture height, TEX0 th */
@@ -25,7 +18,7 @@ void cFILTER_drawOverlayStrips(char *ctx)
 
     /* The added term is always zero; only combine can prove it, so 0xE00 >> 5
      * stays a separate constant from FRAME's mask, as retail builds it. */
-    fbp = (((unsigned int)ctx & 0xFF) >> 8) + FILTER_WORK_FBP;
+    fbp = (((unsigned int)ctx & 0xFF) >> 8) + FILTER_WORK_BP;
     PushEntryAtField10000_299868(ctx, GS_PRIM, 0x356);
     PushEntryAtField10000_299868(ctx, GS_FRAME_2,
                                  GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFF000000));

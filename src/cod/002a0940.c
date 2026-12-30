@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
+#include "godhand/cFilterTag.h"
 #include "godhand/gameWork.h"
 
 /* The draw context's filter words. Both are 64-bit flag sets. */
@@ -10,15 +11,6 @@
 #define FILTER_FADE_A(ctx)  (*(char *)((ctx) + 0x19AD8))
 #define FILTER_FADE_B(ctx)  (*(short *)((ctx) + 0x19ADA))
 
-/* The filter's work buffer, in 64-word blocks; FRAME takes it in 2048-word pages. */
-#define FILTER_WORK_FBP     0xE00
-
-#define GS_XYOFFSET_2       0x19
-#define GS_ZBUF_2           0x4F
-#define GS_REG_3B           0x3B
-
-extern void cFILTER_gif_tag_start(char *ctx, int a1, long a2);
-extern void cFILTER_gif_tag_end(char *ctx);
 extern void GifPacket_closeAndQueue(char *ctx);
 extern void func_00299DE0(char *ctx);
 extern void cFILTER_drawOverlayStrips(char *ctx);
@@ -28,7 +20,6 @@ extern void cFILTER_remapChannels(char *ctx);
 extern void func_0029DA70(char *ctx);
 extern void func_0029E8E0(char *ctx);
 extern void func_002A39A8(char *ctx);
-extern void func_0029E2C0(char *ctx);
 extern void func_002A0C60(char *ctx);
 extern void func_002A10E8(char *ctx);
 extern void func_002A1640(char *ctx);
@@ -64,9 +55,9 @@ void classCFILTER_TAG_Filter_main(char *ctx)
      * a variable in a saved register as retail keeps it. With the masked value
      * as a 32-bit temporary the set of fbp lands after the first call. */
     lo = (unsigned int)ctx & 0xFF;
-    fbp = (lo >> 8) + FILTER_WORK_FBP;
+    fbp = (lo >> 8) + FILTER_WORK_BP;
     cFILTER_gif_tag_start(ctx, 0, 0xE);
-    PushEntryAtField10000_299868(ctx, GS_REG_3B, 0x8000L << 24);
+    PushEntryAtField10000_299868(ctx, GS_TEXA, 0x8000L << 24);
     if (!(FILTER_PASSES(ctx) & 0x1000)) {
         if ((FILTER_PASSES(ctx) & 0x80) || (FILTER_EXTRA(ctx) & 2) ||
             (FILTER_PASSES(ctx) & 0x4018)) {

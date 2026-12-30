@@ -5,6 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/BlackJack.h"
 #include "godhand/globals.h"
+#include "godhand/cFilterTag.h"
 #include "godhand/mtx.h"
 
 extern void func_002A84A8(void *a0, int a1, int a2, int a3, float f12);
@@ -49,8 +50,8 @@ void CustomIDWork_SetNumber_1D5760(BlackJack *self, int number) {
 }
 
 __attribute__((section(".text.cFILTER_gif_tag_start")))
-void cFILTER_gif_tag_start(int a0, int a1, long a2) {
-    int *p = (int *)(a0 + 0x10000);
+void cFILTER_gif_tag_start(char *ctx, int a1, long a2) {
+    int *p = (int *)(ctx + 0x10000);
     int v1 = p[0];
     *(short *)((char *)p + 0x14) = (short)(a1 & 0xFF);
     p[1] = v1;
@@ -60,8 +61,8 @@ void cFILTER_gif_tag_start(int a0, int a1, long a2) {
 }
 
 __attribute__((section(".text.cFILTER_gif_tag_end")))
-void cFILTER_gif_tag_end(int a0) {
-    char *base = (char *)(a0 + 0x10000);
+void cFILTER_gif_tag_end(char *ctx) {
+    char *base = ctx + 0x10000;
     unsigned long v1 = *(unsigned short *)(base + 0x14);
     unsigned long v0 = *(unsigned int *)(base + 0x10);
     long *p = *(long **)(base + 4);

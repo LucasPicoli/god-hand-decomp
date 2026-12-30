@@ -13,7 +13,7 @@ __attribute__((section(".text._slice0")))
 int _slice0(MpegDec *s, int nmb)
 {
     int PMV[2][2][2];
-    int p1[4];
+    int p1[2][2];
     int p2[4];
     int mba;
     int ninc;
@@ -99,7 +99,7 @@ int _slice0(MpegDec *s, int nmb)
                 return 1;
             }
         } else {
-            if (_skipMB0(s, PMV, &v4C, p1, &v48) == 0) {
+            if (_skipMB0(s, PMV, &v4C, p1[0], &v48) == 0) {
                 s->fault = 0;
                 return 2;
             }

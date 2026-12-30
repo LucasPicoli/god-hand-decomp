@@ -3,12 +3,9 @@
 /* sn-2.95.3-136, as sn (sibling func_0029AC10). */
 
 #include "godhand/gsPacket.h"
+#include "godhand/cFilterTag.h"
 
-extern void cFILTER_gif_tag_start(int a0, int a1, long a2);
-extern void cFILTER_gif_tag_end(int a0);
 extern void func_00299BA0(char *a0, int a1, int *pal, int mode);
-extern void func_002A2ED0(char *a0, int *a1, int a2, unsigned int a3);
-extern int D_005A0780[];
 
 /* Which half of the double buffer the next strip reads; toggled after each pass. */
 #define BUF(ctx) (*(unsigned int *)((ctx) + 0x10018))
@@ -52,11 +49,11 @@ void cFILTER_remapChannels(char *ctx)
                        (D_00586B80 + D_003C118C + D_003C118C) << 4, 0xFFFF));
     }
     BUF(ctx) ^= 1;
-    func_002A2ED0(ctx + 0x141A4, D_005A0780, 0, 0x80808080);
+    func_002A2ED0(&((CFILTER_TAG *)ctx)->gradient[2], D_005A0780, 0, 0x80808080);
 
-    cFILTER_gif_tag_end((int)ctx);
+    cFILTER_gif_tag_end(ctx);
     func_00299BA0(ctx, 0x1C04, D_005A0780, 0);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 0, 0x356);
     PushEntryAtField10000_299868(ctx, 0x4D, GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFFFFFF00));
     PushEntryAtField10000_299868(ctx, 0x41, GS_SET_SCISSOR(0, D_003C1180 - 1, 0, D_003C118C - 1));
@@ -78,9 +75,9 @@ void cFILTER_remapChannels(char *ctx)
                        (D_00586B80 + D_003C118C) << 4, 0xFFFF));
     }
 
-    cFILTER_gif_tag_end((int)ctx);
+    cFILTER_gif_tag_end(ctx);
     func_00299BA0(ctx, 0x1C04, D_005A0780, 1);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 0, 0x356);
     PushEntryAtField10000_299868(ctx, 0x4D, GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFFFF00FF));
     PushEntryAtField10000_299868(ctx, 0x41, GS_SET_SCISSOR(0, D_003C1180 - 1, 0, D_003C118C - 1));
@@ -102,9 +99,9 @@ void cFILTER_remapChannels(char *ctx)
                        (D_00586B80 + D_003C118C) << 4, 0xFFFF));
     }
 
-    cFILTER_gif_tag_end((int)ctx);
+    cFILTER_gif_tag_end(ctx);
     func_00299BA0(ctx, 0x1C04, D_005A0780, 2);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 0, 0x356);
     PushEntryAtField10000_299868(ctx, 0x4D, GS_SET_FRAME(fbp >> 5, D_003C1180 / 64, 0, 0xFF00FFFF));
     PushEntryAtField10000_299868(ctx, 0x41, GS_SET_SCISSOR(0, D_003C1180 - 1, 0, D_003C118C - 1));

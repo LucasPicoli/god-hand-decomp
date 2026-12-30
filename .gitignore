@@ -89,6 +89,7 @@
 !/flake.nix
 !include/.gitkeep
 !include/godhand/cCoreSave.h
+!include/godhand/cFilterTag.h
 !include/godhand/cVec.h
 !include/godhand/cVecType.h
 !include/godhand/eesyscall.h
@@ -1148,6 +1149,7 @@
 !src/cod/0039ade0.c
 !src/cod/0039c390.c
 !src/cod/0039c5b8.c
+!src/cod/0039ccc0.c
 !src/cod/0039eb90.c
 !src/cod/003a1c78.c
 !src/cod/003a1df0.c
@@ -2828,6 +2830,7 @@
 !src/cod/003b0e68.c
 !src/cod/003b0ef8.c
 !src/cod/003b60e8.c
+!src/cod/003b6290.c
 !src/cod/0035a128.c
 !src/cod/0035d828.c
 !src/cod/00369270.c
@@ -4170,6 +4173,7 @@
 !src/cod/002bb2d8.c
 !src/cod/002bdc00.c
 !src/cod/002bdf30.c
+!src/cod/002be028.c
 !src/cod/002be708.c
 !src/cod/002c1540.c
 !src/cod/002c1ae0.c
@@ -4960,6 +4964,7 @@
 !src/cod/00195068.c
 !src/cod/001d7560.c
 !src/cod/00352258.c
+!src/cod/00352298.c
 !src/cod/003b2550.c
 !src/cod/002d34a8.c
 !src/cod/00100ce0.c
@@ -5056,6 +5061,7 @@
 !src/cod/001cca08.cc
 !src/cod/001ccde0.c
 !src/cod/0029ce70.c
+!src/cod/0029e2c0.c
 !src/cod/00256898.c
 !src/cod/0028e0e0.c
 !src/cod/001af230.c

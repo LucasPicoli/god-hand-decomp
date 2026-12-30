@@ -1,13 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
+#include "godhand/cFilterTag.h"
 #include "godhand/debugPrint.h"
 
-extern void cFILTER_gif_tag_start(int a0, int a1, long a2);
-extern void cFILTER_gif_tag_end(int a0);
-extern void func_00299A28(char *a0, int a1, int *pal);
-extern int D_003C1188;
-extern int D_003C1194;
 extern char D_0044AC88[];
 extern unsigned char D_004A5F00[];
 extern unsigned char D_004A6000[];
@@ -40,9 +36,9 @@ void func_00299DE0(char *ctx)
      * hold the zero in a stack slot for the last FRAME write, as retail does. */
     fbp = 0;
     if (fbp == 1 && ctx) {
-        cFILTER_gif_tag_end((int)ctx);
+        cFILTER_gif_tag_end(ctx);
     } else if (fbp && ctx) {
-        cFILTER_gif_tag_end((int)ctx);
+        cFILTER_gif_tag_end(ctx);
     }
     PushEntryAtField10000_299868(ctx, 0x3F, 0xFF);
     PushEntryAtField10000_299868(ctx, 0x46, 1);
@@ -103,9 +99,9 @@ void func_00299DE0(char *ctx)
         printf_2E0D60(8, 8, (d / 32) * 0x70 + 0x20, (d % 32 + 5) * 8, 2, 0x80FFFFFF,
                       D_0044AC88, d, D_004A6100);
     }
-    cFILTER_gif_tag_end((int)ctx);
+    cFILTER_gif_tag_end(ctx);
     func_00299A28(ctx, 0x1C04, D_004A6100);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 0x4F, GS_SET_ZBUF(0xF8, 0xA, 1));
     PushEntryAtField10000_299868(ctx, 0x4D,
         GS_SET_FRAME(D_003C11AC >> 5, D_003C1180 / 64, 0, 0xFFFFFF));
@@ -128,9 +124,9 @@ void func_00299DE0(char *ctx)
     for (c = 0; c < 0x100; c++) {
         D_004A6500[c] = D_004A5F00[(unsigned char)(D_004A6000[c] + 0x20)] << 24;
     }
-    cFILTER_gif_tag_end((int)ctx);
+    cFILTER_gif_tag_end(ctx);
     func_00299A28(ctx, 0x1C04, D_004A6500);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 7,
         GS_SET_TEX0(D_003C11AC, D_003C1180 / 64, 0x1B, 9, D_003C11B8, 1, 1, 0x1C04, 0, 0, 0, 1));
     for (k = 1; k < 7; k++) {

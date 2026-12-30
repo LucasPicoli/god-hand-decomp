@@ -1,16 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gsPacket.h"
+#include "godhand/cFilterTag.h"
 
-extern void cFILTER_gif_tag_start(int a0, int a1, long a2);
-extern void cFILTER_gif_tag_end(int a0);
-extern void func_00299A28(char *a0, int a1, int *pal);
 extern void func_0029FAD8(char *ctx, int p1, int p2);
 extern void func_0029FDE0(char *ctx, int p);
 extern void func_0029FFB0(char *ctx, int p1, int p2, int xo, int yo);
 extern void func_002A02D0(char *ctx, int p1, int p2, int xo, int yo, int fix);
-extern void func_002A2ED0(char *a0, int *a1, int a2, unsigned int a3);
-extern int D_005A0780[];
 
 /* Which half of the double buffer the next strip reads; toggled after each pass. */
 #define BUF(ctx) (*(unsigned int *)((ctx) + 0x10018))
@@ -87,10 +83,10 @@ void func_0029AC10(char *ctx)
         PushEntryAtField10000_299868(ctx, 5,
             GS_SET_XYZ(0x808 << 4, (D_00586B80 + D_003C11B4 + D_003C11B4) << 4, 0xFFFF));
     }
-    func_002A2ED0(ctx + 0x140DC, D_005A0780, 0, 0x80808080);
-    cFILTER_gif_tag_end((int)ctx);
+    func_002A2ED0(&((CFILTER_TAG *)ctx)->gradient[0], D_005A0780, 0, 0x80808080);
+    cFILTER_gif_tag_end(ctx);
     func_00299A28(ctx, 0x1C04, D_005A0780);
-    cFILTER_gif_tag_start((int)ctx, 0, 0xE);
+    cFILTER_gif_tag_start(ctx, 0, 0xE);
     PushEntryAtField10000_299868(ctx, 0, 0x356);
     PushEntryAtField10000_299868(ctx, 0x4D, GS_SET_FRAME(D_003C11AC >> 5, D_003C1180 / 128, 0, 0));
     PushEntryAtField10000_299868(ctx, 0x41,

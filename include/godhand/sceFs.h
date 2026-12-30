@@ -102,6 +102,7 @@ int sceOpen(const char *name, int flags, ...);
 int sceLseek(int fd, int offset, int whence);
 int sceRead(int fd, void *buf, int size);
 int sceClose(int fd);
+int sceFsReset(void);                  /* forget the IOP's file service */
 sceFsIob *new_iob(void);
 sceFsIob *get_iob(int fd);
 

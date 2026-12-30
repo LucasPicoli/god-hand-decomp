@@ -319,6 +319,13 @@ void _dualPrimeVector(MpegDec *dec, int DMV[][2], int *dmvector, int mvx, int mv
 /* Queue the forward and backward predictions of one macroblock through _getRef0. */
 void _getAllRefs(MpegDec *dec, int bx, int by, int mbType, int motionType, int PMV[2][2][2],
                  int mvfs[2][2], int *dmvector);
+/* Set up the set in use for the macroblock at address mba: queue and fetch its predictions unless
+ * it is intra, and point it at its place in the current picture. 0 on a bad motion_type. */
+int _motionComp0(MpegDec *dec, int mba, int ninc, int mbType, int motionType, int PMV[2][2][2],
+                 int mvfs[2][2], int *dmvector);
+/* Send the queued reference blocks to the scratchpad over channel 9. */
+void dmaRefImage(MpegDec *dec);
+extern char D_0045E6A0[];       /* _motionComp0's invalid motion_type message */
 
 /* Read, or only look at, the next n bits of the stream. */
 unsigned int _sceMpegNextBit(void *dec, int n);

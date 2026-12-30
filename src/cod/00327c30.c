@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/ADXStm.h"
-
-extern void SFTIM_Tc2Time(int, int *, int *);
+#include "godhand/sftim.h"
 
 /* Take the first free stream of the D_003D04C0 entries from D_003D04BC on and set it
  * up on fd, not rt; 0 when none is free. */
@@ -20,23 +19,21 @@ ADXStm *ADXSTMF_CreateCvfs(int *fd, int ofst, int size, SjObj *sj) {
     return e;
 }
 
-struct blk44 { int w[11]; };
-
+/* Set ft's time from its time code, counted from the start record's (rec[0]), and copy its record
+ * to the longest one (rec[1]) when its time is not below that. */
 __attribute__((section(".text.sfmpv_CalcFrmTtu")))
-void sfmpv_CalcFrmTtu(int a0, int a1)
+void sfmpv_CalcFrmTtu(SftimHn *hn, SfdFrm *ft)
 {
-    int tmp[2];
-    int *s1 = (int *)a1;
-    int *s0 = (int *)(a0 + 0xD30);
-    int diff, t1v;
+    SftimWork *tim = &hn->tim;
+    int time, unit;
+    int diff;
 
-    SFTIM_Tc2Time(a1 + 0x10, &tmp[0], &tmp[1]);
-    diff = tmp[0] - s0[0x18];
-    t1v = tmp[1];
-    s1[3] = 1;
-    s1[12] = diff;
-    s1[13] = t1v;
-    if (diff >= s0[0x23]) {
-        *(struct blk44 *)(a0 + 0xD98) = *(struct blk44 *)(a1 + 0xC);
+    SFTIM_Tc2Time(&ft->rec.tc, &time, &unit);
+    diff = time - tim->rec[0].time;
+    ft->rec.valid = 1;
+    ft->rec.time = diff;
+    ft->rec.unit = unit;
+    if (diff >= tim->rec[1].time) {
+        tim->rec[1] = ft->rec;
     }
 }
