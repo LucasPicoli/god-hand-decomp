@@ -48,6 +48,15 @@ void MtxMultiply(float *dst, const float *a, const float *b);
 /* dst = src * the translation by trans (MtxInitTransVec). */
 void MtxMulTransVec(float *dst, const float *src, const float *trans);
 
+/* dst = the length of each of m's first three rows, the scale of each axis, and w = 1
+ * (00148160.c). */
+void MtxGetScaleVec(void *dst, float *m);
+/* dst = (x, y, z, 1) (00150710.c). */
+void func_00150710(void *dst, float x, float y, float z);
+/* rot = the Euler angles (x, y, z, 1) of mtx's rotation for axis order 0 to 5; any other order is
+ * read as 0 (00147c88.c). mtx is untyped as MtxCopy's matrices are. */
+void func_00147C88(void *rot, void *mtx, unsigned char order);
+
 /* q (x, y, z, w) = the rotation of the 4x4 matrix m. */
 void func_0015A190(float *q, void *m);
 

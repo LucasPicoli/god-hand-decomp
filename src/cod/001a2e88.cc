@@ -15,7 +15,6 @@ extern "C" {
 #include "godhand/effectPos.h"
 #include "godhand/mtx.h"
 
-extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_001A37F0(void *a0, int a1);
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 

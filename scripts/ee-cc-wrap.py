@@ -441,6 +441,13 @@ _FP_DEST_RE = re.compile(
 #           Opt-in per TU, byte-verified on every TU that selects it.
 #   sqrt    The mirror of `div`: the same pad on `sqrt.s`/`rsqrt.s` ALONE, for
 #           a TU whose square roots are padded and whose divides are bare.
+#   divrun  A run of divides is padded once: a `div.s` whose previous real
+#           instruction in the same block is another `div.s` gets none from
+#           `fdiv`, `div`, `div1` or `fdivdep`.  It adds no nops of its own and
+#           leaves `sqrt.s`/`rsqrt.s` alone, so it is used beside `fdivdep`
+#           (and `div1`).  Retail shows it in func_00147C88 (div.s at
+#           0x00147D08 padded, 0x00147D0C bare) and in func_002F34B0
+#           (0x002F3B30 padded, 0x002F3B34 and 0x002F3B38 bare).
 #   libm    The retail libm objects' policy, and ONLY theirs.  Two changes to
 #           _materialize_hazard_nops: DELETE the first nop after the
 #           `mtc1`/`ctc1`/`li.s`/`li.d` family (the later nops of the run are
@@ -488,6 +495,7 @@ _FP_RULE_DIV = "div"
 _FP_RULE_DIV1 = "div1"
 _FP_RULE_SQRT = "sqrt"
 _FP_RULE_FDIVDEP = "fdivdep"
+_FP_RULE_DIVRUN = "divrun"
 _FP_RULE_CVTDIV = "cvtdiv"
 _FP_RULE_LIBM = "libm"
 _FP_RULE_LIBM_MTC1 = "libm-mtc1"
@@ -501,7 +509,7 @@ _FP_RULES_KNOWN = (_FP_RULE_MTC1, _FP_RULE_FDIV, _FP_RULE_DIV,
                    _FP_RULE_DIV1, _FP_RULE_SQRT, _FP_RULE_CVTDIV,
                    _FP_RULE_LIBM, _FP_RULE_LIBM_MTC1,
                    _FP_RULE_CMPFULL, _FP_RULE_CMPPAD, _FP_RULE_FPFENCE,
-                   _FP_RULE_FDIVDEP)
+                   _FP_RULE_FDIVDEP, _FP_RULE_DIVRUN)
 # `fdivdep`'s exemption: FP arithmetic (moves and converts included) whose
 # destination is a source of the `div.s` right after it.  `c.<cond>` writes
 # no FPR and the `mula.s`-style forms write ACC, so neither is a producer.
@@ -703,6 +711,7 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
     want_div = _FP_RULE_DIV in rules
     want_sqrt = _FP_RULE_SQRT in rules
     want_fdivdep = _FP_RULE_FDIVDEP in rules
+    want_divrun = _FP_RULE_DIVRUN in rules
     want_cvtdiv = _FP_RULE_CVTDIV in rules
     want_cmppad = _FP_RULE_CMPPAD in rules
     want_fpfence = _FP_RULE_FPFENCE in rules
@@ -746,6 +755,10 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
                       if prev_real is not None else None)
                 two_nop_site = not (dm and pm and pm.group(1) in
                                     (dm.group(1), dm.group(2)))
+            if (want_divrun and prev_real is not None
+                    and _DIV_ONLY_CLASS_RE.match(line)
+                    and _DIV_ONLY_CLASS_RE.match(prev_real)):
+                two_nop_site = one_nop_site = False
             is_fdiv_site = two_nop_site or one_nop_site
             if two_nop_site:
                 pad = 2

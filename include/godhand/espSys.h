@@ -213,17 +213,29 @@ typedef union espScale {
 } espScale;
 typedef char espScale_size_check[sizeof(espScale) == 0x28 ? 1 : -1];
 
+/* An effect node's colour; 1.0 is full. */
+typedef struct FxTrailColor {
+    float r, g, b, a;
+} FxTrailColor;
+
+struct FxTrailOwner;                    /* cFxTrail.h */
+struct cObjLink;                        /* cObjGround.h */
+
 /* An effect node. */
 typedef struct EspAnim {
     cNode base;                         /* 0x000 */
-    char unk0F4[0x110 - 0xF4];
+    char unk0F4[0x101 - 0xF4];
+    signed char lod;                    /* 0x101 3 and up: func_00151398 is asked with
+                                         * type 2, else 1 (0x2F386C) */
+    char unk102[0x110 - 0x102];
     espSpawn *data;                     /* 0x110 the record it was spawned from */
-    char unk114[0x11C - 0x114];
+    struct FxTrailOwner *owner;         /* 0x114 the node a draw follows, 0 for none */
+    int texArg;                         /* 0x118 the texture's name for func_00151398 */
     union {
         unsigned int flags;             /* ESP_ANIM_* (0x2FD0A4) */
         unsigned char byte[4];          /* EspAnim_step and func_002FBFB0 load byte 1 */
     } u;                                /* 0x11C */
-    char unk120[0x124 - 0x120];
+    struct cObjLink *link;              /* 0x120 0 when none */
     float vel[3];                       /* 0x124 */
     float unk130;                       /* ScaleObj_applyScale multiplies vel by it */
     float accel[3];                     /* 0x134 added to vel (0x2FC13C) */
@@ -232,7 +244,9 @@ typedef struct EspAnim {
     espScale scale;                     /* 0x144 */
     char unk16C[0x178 - 0x16C];
     float rotSpeed[3];                  /* 0x178 func_002FD530 adds it to the node's rotation */
-    char unk184[0x220 - 0x184];
+    char unk184[4];
+    FxTrailColor color;                 /* 0x188 */
+    char unk198[0x220 - 0x198];
     unsigned int seed;                  /* 0x220 */
     unsigned short frameIdx;            /* 0x224 */
     char unk226[2];
@@ -243,7 +257,13 @@ typedef struct EspAnim {
     char unk232[2];
     float time;                         /* 0x234 age in frames, stepped at 0x2FCA9C */
     short life;                         /* 0x238 in frames (0x2FD0BC) */
-    char unk23A[0x24C - 0x23A];
+    char unk23A[0x244 - 0x23A];
+    signed char cell;                   /* 0x244 current cell of the texture sheet (0x2F38F4) */
+    unsigned char cols;                 /* 0x245 cells per row */
+    unsigned char rows;                 /* 0x246 */
+    char unk247[3];
+    unsigned char nearStart;            /* 0x24A depth fade, in units of 2 (0x2F3654) */
+    unsigned char depthRange;           /* 0x24B its length at both ends (0x2F36CC) */
     unsigned char frameNum;             /* 0x24C */
     unsigned char frameNo;              /* 0x24D */
     char unk24E[2];
@@ -255,6 +275,8 @@ typedef char EspAnim_scaleMode_check[(int)&((EspAnim *)0)->scaleMode == 0x140 ? 
 typedef char EspAnim_accel_check[(int)&((EspAnim *)0)->accel == 0x134 ? 1 : -1];
 typedef char EspAnim_scale_check[(int)&((EspAnim *)0)->scale == 0x144 ? 1 : -1];
 typedef char EspAnim_time_check[(int)&((EspAnim *)0)->time == 0x234 ? 1 : -1];
+typedef char EspAnim_color_check[(int)&((EspAnim *)0)->color == 0x188 ? 1 : -1];
+typedef char EspAnim_nearStart_check[(int)&((EspAnim *)0)->nearStart == 0x24A ? 1 : -1];
 typedef char EspAnim_life_check[(int)&((EspAnim *)0)->life == 0x238 ? 1 : -1];
 typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
 

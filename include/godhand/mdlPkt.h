@@ -17,6 +17,13 @@ typedef union PktQw {
         unsigned long data;
         unsigned long addr;     /* GS register the A+D data goes to */
     } ad;
+    struct {
+        float s, t;             /* the ST register's data as floats (0x2F39AC) */
+    } st;
+    struct {
+        unsigned int rgba;
+        float q;                /* RGBAQ's Q, stored as a float over the data (0x2F3BF0) */
+    } rgbaq;
 } PktQw;
 
 /* A DMA tag's ADDR field (its upper word): the physical address of p. */

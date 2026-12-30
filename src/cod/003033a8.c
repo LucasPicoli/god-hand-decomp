@@ -48,7 +48,6 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
 }
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
-extern void func_00147C88(void *a0, void *a1, int a2);
 extern void func_002B6350(void *node, void *m);
 
 /* Push the position away from the origin, drop it, and add it to the velocity. */

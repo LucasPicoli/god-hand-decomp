@@ -3,9 +3,9 @@
 #include "godhand/cModel.h"
 #include "godhand/objField.h"
 #include "godhand/cModelSetup.h"
+#include "godhand/mtx.h"
 extern float fRand1_1(void);
 extern float fRand0_1(void);
-extern void func_00147C88(void *a0, void *a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
