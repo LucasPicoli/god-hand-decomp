@@ -27,7 +27,7 @@ typedef struct cDvdJob {
     int size;                           /* 0x78 size in bytes */
     int align;                          /* 0x7C buffer alignment argument */
     void *buf;                          /* 0x80 where the data lands */
-    void *heap;                         /* 0x84 owner of buf, 0 if none */
+    void *adxf;                         /* 0x84 ADXF handle of the file, 0 if none */
 } cDvdJob;                              /* 0x88 */
 
 typedef struct cDvd {
@@ -53,7 +53,7 @@ extern void func_00201290(cDvd *self);                   /* sort the jobs, start
 void cDvd_startJobHeap(cDvd *self, cDvdJob *job);
 /* Drop the running job and give every queued job back. */
 void cDvd_cancelAll(cDvd *self);
-extern void func_00324008(void *heap);                   /* free the heap block */
+extern void func_00324008(void *adxf);                   /* run when a running job is dropped */
 extern void FreeObjectSlot_2018F0(cDvd *self);
 extern cDvd D_00583F20;                                 /* the game's read queue */
 

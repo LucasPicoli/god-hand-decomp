@@ -26,7 +26,7 @@ __attribute__((section(".text.cModel_Trans_screen")))
 void cModel_Trans_screen(cModel *self) {
     char hold[16] __attribute__((aligned(16)));
     int parity = D_007476B0 & 1;
-    cMeshData *data;
+    cScrHeader *data;
     cModelNode *node;
     unsigned char i;
     int id;
@@ -44,7 +44,7 @@ void cModel_Trans_screen(cModel *self) {
         }
         data = node->data;
         *(int *)hold = (int)data;
-        multi = data->num >= 2;
+        multi = data->partNum >= 2;
         if (!multi) {
             CVCALL_FN(self, 4, cModelDrawFn)(CVCALL_THIS(self, 4), id, 0);
             do {

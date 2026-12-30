@@ -52,35 +52,19 @@ void CustomIDOwner_setTimeRow(void *self, unsigned short idx, int val, int show)
 #define STEP_BLEND_FRAMES 0x2D
 #define STEP_WAIT_FRAMES  2
 
-/* One animation node. */
-typedef struct AnimNode {
-    char unk00[0x2C];
-    int index;                          /* 0x2C animation index being played */
-    unsigned short counter;             /* 0x30 copy of the game counter */
-    short frames;                       /* 0x32 countdown */
-    unsigned char mode;                 /* 0x34 */
-    unsigned char step;                 /* 0x35 */
-    unsigned char busy;                 /* 0x36 1 while an animation runs */
-    char unk37;
-    int blendA;                         /* 0x38 */
-    int blendB;                         /* 0x3C */
-    int blendC;                         /* 0x40 */
-} AnimNode;
-
 #define GAME_FLAGS()    (Cockpit->screen.flags)
 
 /* Per-frame step of an animation node. */
 __attribute__((section(".text.AnimNode_stepPlayback")))
-int AnimNode_stepPlayback(AnimNode *self)
+int AnimNode_stepPlayback(cActionButtonEnt *self)
 {
     int idx;
 
-    if (self->busy == 1)
+    if (self->state == 1)
         return 0;
     self->index = 0x1F;
     if (self->frames <= 0) {
-        /* (cActionButtonEnt *): AnimNode is this file's own type for the cActionButtonEnt */
-        if (ReturnOne_1F6FA0((cActionButtonEnt *)self) == 0) {
+        if (ReturnOne_1F6FA0(self) == 0) {
             if (self->step == 1)
                 GAME_FLAGS() |= GAME_F_ANIM_DONE;
             self->step = 0;
@@ -94,7 +78,7 @@ int AnimNode_stepPlayback(AnimNode *self)
         if (self->step == 1)
             GAME_FLAGS() |= GAME_F_ANIM_DONE;
         self->index = idx;
-        self->busy = 1;
+        self->state = 1;
         self->frames = STEP_WAIT_FRAMES;
         return 1;
     }
@@ -102,10 +86,8 @@ int AnimNode_stepPlayback(AnimNode *self)
     case 0:
         if (idx != ANIM_NONE)
             return 1;
-        /* (int *): blendA holds it as an int; (unsigned short *): blendB holds it as an int;
-           (unsigned char *): blendC holds it as an int */
-        BlendSetup_load(&Cockpit->screen, (int *)self->blendA, (unsigned short *)self->blendB,
-            (unsigned char *)self->blendC, self->mode, self->counter);
+        BlendSetup_load(&Cockpit->screen, self->cmdTbl, self->idTbl,
+            self->argTbl, self->cmdNum, self->counter);
         self->step = self->step + 1;
         self->frames = STEP_BLEND_FRAMES;
         /* fall through */

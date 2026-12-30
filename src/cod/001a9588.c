@@ -7,6 +7,7 @@
 #include "godhand/cMessDrawFont.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cOmSub.h"
+#include "godhand/WaveObj.h"
 
 /* Enemy: set the position copy at 0x490, push it into the live position, then update the model. */
 
@@ -63,17 +64,10 @@ void Slot2_updateLineMark1(Slot2 *self) {
     }
 }
 
-/* Fill the wave table: entry 0 is 0, then pairs of -x and +x with x growing by `step` after each +x. */
-#define WAVE_TABLE_MAX  0x20
-
-/* The ripple object: only the entry count is read here. */
-typedef struct WaveObj {
-    char unk000[0x2BC];
-    unsigned int count;                 /* 0x2BC table entries to fill */
-} WaveObj;
-
 extern int D_0061B540[WAVE_TABLE_MAX];  /* wave heights */
 
+/* Fill the wave table: entry 0 is 0, then pairs of -x and +x with x growing by `step` after each
+ * +x. */
 __attribute__((section(".text.WaveObj_fillWaveTable")))
 void WaveObj_fillWaveTable(WaveObj *self, float step) {
     unsigned int i;

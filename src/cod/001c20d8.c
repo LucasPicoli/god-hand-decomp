@@ -35,15 +35,15 @@ int func_001C20D8(cOmEntry *self)
     cGameObjVt *vt;
     float range;
 
-    /* casts, here and below: cOmBase starts with cGameObj, and lockOnDelta adjusts this to the
-     * class that declares lockOn */
+    /* casts, here and below: cOmBase starts with cGameObj, and getPosDelta adjusts this to the
+     * class that declares getPos */
     vt = cGameObj_vt((cGameObj *)self);
     /* cast: the delta is in bytes */
-    copyVecArg(&me, vt->lockOn((char *)self + vt->lockOnDelta));
+    copyVecArg(&me, vt->getPos((char *)self + vt->getPosDelta));
     player = Getplayer();
     vt = cGameObj_vt(player);
     /* cast: the delta is in bytes */
-    copyVecArg(&pl, vt->lockOn((char *)player + vt->lockOnDelta));
+    copyVecArg(&pl, vt->getPos((char *)player + vt->getPosDelta));
     CVEC_ZERO(d);
     pl.y += GET_EYE_HEIGHT;
     /* with CVEC_SET_SUB for this and the copy, 101 instructions for 98 */

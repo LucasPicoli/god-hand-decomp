@@ -15,6 +15,7 @@
 #include "godhand/player.h"
 #include "godhand/cModelFn.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cVec.h"
 
 extern void func_002FBED0(void *self);
 
@@ -42,11 +43,7 @@ void CustomIDWork_placeByIndex(ColiseumEmDisp *self, unsigned short idx, int on)
     }
 }
 
-typedef struct Vec4 {
-    float x, y, z, w;
-} Vec4;
-
-extern Vec4 D_00462F40[8];              /* corners of the unit cube, centred on the origin */
+extern cVec D_00462F40[8];              /* corners of the unit cube, centred on the origin */
 
 #define NO_CUT  0xFFFF
 
@@ -55,7 +52,7 @@ __attribute__((section(".text.CornerTables_init")))
 void CornerTables_init(int enable, int cut)
 {
     if (cut == NO_CUT && enable != 0) {
-        Vec4 *cube = D_00462F40;
+        cVec *cube = D_00462F40;
         cVec *square = D_00462F00;
         cube->x = -0.5f;
         cube->y = 0.5f;

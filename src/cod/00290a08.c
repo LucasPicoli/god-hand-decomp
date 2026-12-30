@@ -67,7 +67,7 @@ cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range, floa
             cGameObj_vt(em)->ckTarget((char *)em + cGameObj_vt(em)->ckTargetDelta) == 0) {
             /* absf in its own statement: folded into the test or the subtraction, 1 word differs */
             dy = pos->y -
-                 cGameObj_vt(em)->getPos((char *)em + cGameObj_vt(em)->getPosDelta)->y;
+                 cGameObj_vt(em)->getLockOnPos((char *)em + cGameObj_vt(em)->getLockOnPosDelta)->y;
             dy = absf(dy);
             if (dy > 1.5f)
                 continue;
@@ -85,13 +85,15 @@ cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range, floa
         }
         dist = capVu0MagnitudeSqXZ(
             /* (char *): deltas in bytes, as above */
-            &pos->x, &cGameObj_vt(em)->getPos((char *)em + cGameObj_vt(em)->getPosDelta)->x);
+            &pos->x, &cGameObj_vt(em)->getLockOnPos
+                ((char *)em + cGameObj_vt(em)->getLockOnPosDelta)->x);
         if ((range + extra) * (range + extra) < dist)
             continue;
         /* absf in its own statement, here and for the other objects: nested around
          * Turn_dest at all three, 380 instructions for 385 */
         turn = Turn_dest(&pos->x, dir,
-                         &cGameObj_vt(em)->getPos((char *)em + cGameObj_vt(em)->getPosDelta)->x,
+                         &cGameObj_vt(em)->getLockOnPos
+                             ((char *)em + cGameObj_vt(em)->getLockOnPosDelta)->x,
                          3.1415927f);
         turn = absf(turn);
         if (angle < turn)
@@ -105,7 +107,8 @@ cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range, floa
         default:
             if (flag == 0 || flag == 2) {
                 /* (char *): deltas in bytes, as above */
-                cVec_copy3(&at, cGameObj_vt(em)->getPos((char *)em + cGameObj_vt(em)->getPosDelta));
+                cVec_copy3(&at, cGameObj_vt(em)->getLockOnPos
+                    ((char *)em + cGameObj_vt(em)->getLockOnPosDelta));
                 at.y += 1.0f;
                 if (ChkLine(&eye, &at, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, 1) != 0)
                     continue;
@@ -149,7 +152,8 @@ cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, float range, floa
         /* (char *): deltas in bytes; (cGameObj *): a cOmBase starts with cGameObj's fields */
         /* cVec_copy3 here: 390 for 385 instructions */
         CVEC_COPY(opos, cGameObj_vt((cGameObj *)o)
-                            ->getPos((char *)o + cGameObj_vt((cGameObj *)o)->getPosDelta));
+                            ->getLockOnPos((char *)o + cGameObj_vt((cGameObj *)o)
+                                ->getLockOnPosDelta));
         dist = capVu0MagnitudeSqXZ(&pos->x, &opos.x);
         {
             /* its own local: sharing dy with the enemy loop, 10 words differ */

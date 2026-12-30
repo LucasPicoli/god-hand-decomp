@@ -67,20 +67,20 @@ void func_00116A88(pl00 *self)
         self->base.stepArg = irand() & 1;
         if (self->base.stepArg) {
             /* (int): g++ warns on a float passed as int */
-            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->unk600 * 3.0f), 4,
+            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->power * 3.0f), 4,
                                                              0x2C, 0, 10);
             Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(
                 /* (int): as above */
-                self, (int)(self->unk600 * 20.0f), 4, 0x1D, 0, 10);
+                self, (int)(self->power * 20.0f), 4, 0x1D, 0, 10);
             func_002A8578(self, COBJ_PACK_ENTRY(&self->base, 0x69C),
                           COBJ_PACK_ENTRY(&self->base, 0x6A0), 3, 0.0f, 0, 0);
         } else {
             /* (int): as above */
-            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->unk600 * 3.0f), 4,
+            Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->power * 3.0f), 4,
                                                              0x2C, 0, 10);
             Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(
                 /* (int): as above */
-                self, (int)(self->unk600 * 20.0f), 4, 0x1D, 0, 10);
+                self, (int)(self->power * 20.0f), 4, 0x1D, 0, 10);
             func_002A8578(self, COBJ_PACK_ENTRY(&self->base, 0x800),
                           COBJ_PACK_ENTRY(&self->base, 0x804), 3, 0.0f, 0, 0);
         }

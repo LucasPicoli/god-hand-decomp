@@ -123,16 +123,10 @@ void func_0019B580(void *a0)
 
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBase.h"
-
-typedef struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
+#include "godhand/cVec.h"
 
 typedef struct Frame {
-    Vec4 a;               /* 0x00 */
+    cVec a;               /* 0x00 */
     cEffectParam s;                  /* 0x10 */
 } Frame;
 

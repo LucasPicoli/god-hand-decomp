@@ -4,19 +4,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
 #include "godhand/cModelFn.h"
+#include "godhand/cEmManage.h"
 
 #define EMSETUP_EMNO        0x23F
 #define EMSETUP_TURN_RATE   0.02f
-
-/* Where func_0028EBF0 places the model's parts. */
-typedef struct EmPlace {
-    char unk00[0x10];
-    cVec pos;                           /* 0x10 */
-    float rot;                          /* 0x20 */
-    char unk24[0xD];
-    unsigned char unk31;                /* 0x31 0xFF */
-    char unk32[0xE];
-} EmPlace;
 
 extern int func_00279F68(char *a0);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
@@ -25,17 +16,18 @@ extern void cParts_setRotationOrder(char *arg0, int arg1);
 __attribute__((section(".text.func_00279D88")))
 int func_00279D88(cEm00 *self)
 {
-    EmPlace place;
+    SET_EM_DATA place;                  /* where func_0028EBF0 places the model */
 
     VU0_SQC2_VF0(&place, 0x10);
-    place.unk31 = 0xFF;
+    place.entryNo = EM_ENTRY_NONE;
     self->emNo = EMSETUP_EMNO;
     place.pos.x = 0.0f;
     place.pos.y = 0.0f;
     place.pos.z = 0.0f;
     place.rot = 0.0f;
     if (func_00279F68((char *)self) != 0) {
-        func_0028EBF0((cGameObj *)self, (struct SET_EM_DATA *)&place, 0);
+        /* (cGameObj *): the base class, at 0x0 */
+        func_0028EBF0((cGameObj *)self, &place, 0);
         self->target = 0;
         self->watchArg = 0;
         /* (cModel *): cEm00 starts with the cGameObj fields */

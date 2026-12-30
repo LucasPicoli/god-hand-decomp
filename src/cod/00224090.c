@@ -17,39 +17,11 @@ extern int func_00275888(void *a0, float f);
 #include "godhand/cCamera.h"
 #include "godhand/cEmManage.h"
 
-typedef struct {
-    float f00;          /* 0x00 */
-    float f04;          /* 0x04 */
-    float f08;          /* 0x08 */
-    float f0C;          /* 0x0C */
-    char q10[0x10];     /* 0x10 sqc2 */
-    char q20[0x10];     /* 0x20 sqc2 */
-    float f30;          /* 0x30 */
-    float f34;          /* 0x34 */
-    float f38;          /* 0x38 */
-    float f3C;          /* 0x3C */
-    float f40;          /* 0x40 */
-    int i44;            /* 0x44 */
-    int i48;            /* 0x48 */
-    signed char b4C;    /* 0x4C */
-    signed char b4D;    /* 0x4D */
-    signed char b4E;    /* 0x4E */
-    unsigned char b4F;  /* 0x4F */
-    int i50;            /* 0x50 */
-    char pad54[0xC];    /* 0x54 */
-    char q60[0x10];     /* 0x60 sqc2 */
-    short h70;          /* 0x70 */
-    short h72;          /* 0x72 */
-    signed char b74;    /* 0x74 */
-    char pad75[3];      /* 0x75 */
-    int i78;            /* 0x78 */
-} S;
-
 __attribute__((section(".text.cEm00_stepLevelAttack")))
 void cEm00_stepLevelAttack(cEm00 *self)
 {
     char *s1 = (char *)self;
-    S s;
+    cEffectParam s;
     int s2, s0, gb;
     char *b1, *b2, *b3, *b4, *b5, *b6, *b7, *b8, *b9, *b10, *b11, *b12, *b13;
     char *p;
@@ -57,36 +29,36 @@ void cEm00_stepLevelAttack(cEm00 *self)
     char *bb, *pa;
     int xa, ya;
 
-    s.f00 = 1.0f;
-    s.f04 = 1.0f;
-    s.f08 = 1.0f;
-    s.f0C = 1.0f;
-    VU0_SQC2_VF0(&s, 0x10);
-    VU0_SQC2_VF0(&s, 0x20);
+    s.color.x = 1.0f;
+    s.color.y = 1.0f;
+    s.color.z = 1.0f;
+    s.color.w = 1.0f;
+    VU0_SQC2_VF0_MEM(&s.unk10, 0);
+    VU0_SQC2_VF0_MEM(&s.unk20, 0);
     {
-        float *q = &s.f30;
-        s.f30 = 1.0f;
+        float *q = &s.scale.x;
+        s.scale.x = 1.0f;
         q[1] = 1.0f;
         q[2] = 1.0f;
         q[3] = 1.0f;
     }
-    s.f40 = 1.0f;
-    s.b4C = -1;
-    s.b4F = 0xFF;
-    s.i44 = 0;
-    s.i48 = 0;
-    s.b4D = 0;
-    s.b4E = 0;
-    s.i50 = 0;
-    VU0_SQC2_VF0(&s, 0x60);
+    s.size = 1.0f;
+    s.unk4C = -1;
+    s.unk4F = 0xFF;
+    s.unk44 = 0;
+    s.flags = 0;
+    s.unk4D = 0;
+    s.unk4E = 0;
+    s.unk50 = 0;
+    VU0_SQC2_VF0_MEM(&s.unk60, 0);
     self->unk186A = 2;
     self->emFlags2 |= 0x400;
-    s.h70 = 0;
-    s.f40 = self->scale.y;
+    s.unk70 = 0;
+    s.size = self->scale.y;
     self->emFlags2 += 1; self->emFlags2 -= 1;
-    s.h72 = 0;
-    s.b74 = 0;
-    s.i78 = 0;
+    s.unk72 = 0;
+    s.unk74 = 0;
+    s.unk78 = 0;
     CheckSlotsShort2FEAndSetByte1864_262A10(self);
     switch (self->step) {
     case 0:

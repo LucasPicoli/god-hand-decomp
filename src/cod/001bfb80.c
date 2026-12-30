@@ -35,19 +35,6 @@ extern void LinkObj_callLockOn(void *self);
  * surface (flags at hit+4) has bit 0x400 (water), spawn effect 0x55 at the
  * hit point and play sound 0x50 at pos, then set waterHit. */
 
-
-typedef struct HitRec {
-    int unk0;
-    unsigned int surface;               /* 0x4 */
-} HitRec;
-
-/* What ChkLine fills in: the hit point, then the record of the surface it hit. */
-typedef struct LineHit {
-    cVec point;                         /* 0x00 */
-    HitRec *rec;                        /* 0x10 */
-    char unk14[0xC];
-} LineHit;
-
 #define SURFACE_WATER  0x400
 #define FRAME ((char *)&hit - 0x30)
 
@@ -59,10 +46,9 @@ void LineObj_checkWaterHit(cOmWeapon *self) {
         int one;
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
         if (ChkLine(&self->base.posA, self->base.pos, v, 0, 7, 0,
-                    (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0, 0, 0, one) != 0
-            && (hit.rec->surface & SURFACE_WATER) != 0) {
+                    &hit.rec, 1, 0, 0, 0, 0, one) != 0
+            && (hit.rec->flags & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
             cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
             self->waterHit = one;

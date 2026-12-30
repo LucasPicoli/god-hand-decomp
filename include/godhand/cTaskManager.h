@@ -23,7 +23,8 @@ typedef struct cTaskManager {
     char *works;                /* 0x00 array of TASKMGR_WORK_SIZE records */
     struct cTaskWork *cur;      /* 0x04 the record of the running task */
     int curNo;                  /* 0x08 its index, TASKMGR_NONE when idle */
-    char unk0C[0x20];
+    unsigned short count;       /* 0x0C number of records in works */
+    char unk0E[0x1E];
     int flags;                  /* 0x2C set at init; the owner keeps its own bits here */
     cTaskManagerVt *vt;         /* 0x30 */
 } cTaskManager;                 /* 0x34 */

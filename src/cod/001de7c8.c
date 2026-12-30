@@ -8,6 +8,7 @@
 #include "godhand/CustomIDPanel.h"
 #include "godhand/drawPrim.h"
 #include "godhand/Poker.h"
+#include "godhand/cVec.h"
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(cNode *node);
 extern float *func_002B6328(cNode *node);
@@ -114,16 +115,12 @@ void cNode_clearActiveRecursive(cNode *self)
 #define POLY_CTX_MODE   0x20
 #define POLY_CTX_REG    0x32001         /* register word at ctx + 0x30 */
 
-typedef struct Vtx {
-    float x, y, z, w;
-} Vtx;
-
 /* Draws one grey quad over the whole 512x448 screen. */
 __attribute__((section(".text.Gp_drawGreyScreenQuad")))
 void Gp_drawGreyScreenQuad(void *unused, int arg5, int arg6)
 {
     char ctx[0x50];
-    Vtx v[4];
+    cVec v[4];
     *(int *)ctx = POLY_CTX_MODE;
     *(long *)(ctx + 0x30) = POLY_CTX_REG;
     v[0].x = 0.0f;

@@ -8,10 +8,10 @@ void cDataHolder_systemInit(cDataSlot *slot) {
 
     slot->state = 0;
     slot->useCount = 0;
-    slot->unk0C = -1;
+    slot->result = -1;
     slot->data = 0;
     slot->flags = 0;
-    slot->unk1C = 0;
+    slot->handle = 0;
     slot->kind = 0xFFFF;
     slot->refKind[0] = CDATA_REF_NONE;
     slot->refKind[1] = CDATA_REF_NONE;
@@ -21,8 +21,8 @@ void cDataHolder_systemInit(cDataSlot *slot) {
 
     v = -1;
     for (i = 9; i >= 0; i--) {
-        slot->unk24[i] = v;
+        slot->seHandle[i] = v;
     }
 
-    slot->unk14 = 0;
+    slot->arg = 0;
 }

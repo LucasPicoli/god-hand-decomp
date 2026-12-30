@@ -15,9 +15,7 @@ static __inline__ void pl00_setSwing(pl00 *self, int a, int b, int c, int d)
     Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(self, a, b, c, 0, d);
 }
 
-struct WeaponCarrier;
-
-extern void WeaponCarrier_damageHeldWeapon(struct WeaponCarrier *self, int damage);
+extern void WeaponCarrier_damageHeldWeapon(pl00 *self, int damage);
 
 /* Swing of the held weapon. While a slot is in a busy motion
  * (func_0010B2E8) the weapon in sub698 takes 10 damage (stepArg 0) or 15
@@ -36,10 +34,10 @@ void func_001101A8(pl00 *self)
         switch (self->base.stepArg) {
         case 0:
         default:
-            WeaponCarrier_damageHeldWeapon((struct WeaponCarrier *)self, 10);
+            WeaponCarrier_damageHeldWeapon(self, 10);
             break;
         case 1:
-            WeaponCarrier_damageHeldWeapon((struct WeaponCarrier *)self, 15);
+            WeaponCarrier_damageHeldWeapon(self, 15);
             break;
         }
         if (self->sub698 != 0
@@ -244,9 +242,9 @@ void func_001101A8(pl00 *self)
             cGameObj *target = self->held;
             cVec *pos = self->base.pos;
 
-            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getPos(
-                    /* getPos takes the object, offset by getPosDelta */
-                    (char *)target + cGameObj_vt(target)->getPosDelta)->x) < 1.21f) {
+            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getLockOnPos(
+                    /* getLockOnPos takes the object, offset by its delta */
+                    (char *)target + cGameObj_vt(target)->getLockOnPosDelta)->x) < 1.21f) {
                 self->base.nullSpeed.x = 0.0f;
                 self->base.nullSpeed.z = 0.0f;
             }

@@ -7,6 +7,7 @@
 #include "godhand/cOmSized.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
+#include "godhand/heapList.h"
 
 extern void Esp_killByGroup(int a0);
 extern void func_00300C00(int a0, int a1);
@@ -18,20 +19,9 @@ extern void func_001BDD88(cOmSized *self, float f);
 
 #define POOLENT_SIZE  0x220     /* sizeof one pool entry */
 
-typedef struct EntPool {
-    char unk00[0x1C];
-    unsigned int used;                  /* 0x1C entries in use */
-    char unk20[4];
-    unsigned int usedMin;               /* 0x24 lowest value of used seen so far */
-} EntPool;
-
-
-
-
-
 /* Take an entry from the pool, count it, clear it and run its initialiser. Returns 0 when the pool is empty. */
 __attribute__((section(".text.EntPool_allocClearSmall")))
-void *EntPool_allocClearSmall(EntPool *self)
+void *EntPool_allocClearSmall(HeapList *self)
 {
     int ent = func_002A97A0(self);
     unsigned int n;
@@ -39,10 +29,10 @@ void *EntPool_allocClearSmall(EntPool *self)
     if (ent == 0) {
         return 0;
     }
-    n = self->used - 1;
-    self->used = n;
-    if (n < self->usedMin) {
-        self->usedMin = n;
+    n = self->freeNum - 1;
+    self->freeNum = n;
+    if (n < self->freeMin) {
+        self->freeMin = n;
     }
     func_003A52F0((void *)ent, 0, POOLENT_SIZE);
     return func_0014FF80((void *)ent);

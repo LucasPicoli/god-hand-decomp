@@ -103,11 +103,13 @@ typedef struct cMeshInfo {
     unsigned char alpha;                /* 0x58 nonzero: the node blends */
 } cMeshInfo;
 
-/* What a node's data pointer reaches. */
-typedef struct cMeshData {
-    char unk00[8];
-    unsigned short num;                 /* 0x08 the draw path switches on num >= 2 */
-} cMeshData;
+/* The head of a model script, what a node's data pointer reaches: where the part table is and
+ * how many parts. */
+typedef struct cScrHeader {
+    char unk00[4];
+    int partOfs;                        /* 0x04 offset of the part table from the header */
+    unsigned short partNum;             /* 0x08 the draw path switches on partNum >= 2 */
+} cScrHeader;
 
 /* One mesh of the model's mesh list. A node holds two draw packets, one per
  * frame parity, then its state. */
@@ -117,9 +119,9 @@ typedef struct cModelNode {
     unsigned int dispFlags;             /* 0x380 CMODEL_NODE_* */
     unsigned char unk384;               /* 0x384 */
     char unk385;
-    unsigned char meshNum;              /* 0x386 data->num at setup */
+    unsigned char meshNum;              /* 0x386 data->partNum at setup */
     char unk387;
-    struct cMeshData *data;             /* 0x388 */
+    struct cScrHeader *data;            /* 0x388 */
     float uvScroll[2];                  /* 0x38C */
     char unk394[0xC];
     float color[3];                     /* 0x3A0 r, g, b */
@@ -230,13 +232,6 @@ typedef struct cPartEntry {
     short link;                         /* 0x0C part index the part follows, or -1 */
     short parent;                       /* 0x0E parent part index, or -1 for the model */
 } cPartEntry;                           /* 0x10 */
-
-/* The head of a model script: where the part table is and how many parts. */
-typedef struct cScrHeader {
-    char unk00[4];
-    int partOfs;                        /* 0x04 offset of the part table from the header */
-    unsigned short partNum;             /* 0x08 */
-} cScrHeader;
 
 #ifdef __cplusplus
 /* The part table of a model script. A class with an empty destructor, so SN keeps the object in

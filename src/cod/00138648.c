@@ -7,6 +7,7 @@
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cOm59.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
 #include "godhand/sceVu0.h"
@@ -126,41 +127,21 @@ void cOmBase_setDispMode(cOmBase *self, int mode)
 #define OMOFF_FLAG_FADE_KILL  0x80000000
 #define OMOFF_STEP_OFF        2
 
-/* A collision body as this object sees it; flags is signed so the mask below is an addiu -2. */
-typedef struct cOmBodyRec {
-    int unk00;
-    int state;                          /* 0x04 */
-    int flags;                          /* 0x08 bit 0: body active */
-} cOmBodyRec;
-
-typedef struct cOmOffBody {
-    cOmBase base;
-    char unk5E0[0x24];
-    cDamageUnit *unit[2];               /* 0x604 damage volumes */
-    cOmBodyRec *solid[3];         /* 0x60C collision bodies */
-    char unk618[0x9D0 - 0x618];
-    unsigned int killFlags;             /* 0x9D0 bit 31: kill with the fade-out mode */
-} cOmOffBody;
-
-
-
-
-
-
-
 __attribute__((section(".text.cOmBase_switchOff")))
-void cOmBase_switchOff(cOmOffBody *self)
+void cOmBase_switchOff(cOm59 *self)
 {
-    if (self->unit[1] != 0)
-        cDamageUnit_SetDamageCollActive(self->unit[1], 0);
-    if (self->unit[0] != 0)
-        cDamageUnit_SetDamageCollActive(self->unit[0], 0);
-    if (self->solid[0] != 0)
-        self->solid[0]->flags &= ~1;
-    if (self->solid[1] != 0)
-        self->solid[1]->flags &= ~1;
-    if (self->solid[2] != 0)
-        self->solid[2]->flags &= ~1;
+    /* casts: a give and a take share cDamageUnit's head */
+    if (self->give != 0)
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give, 0);
+    if (self->take != 0)
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->take, 0);
+    /* (int): signed masks; on the unsigned flags the code differs from retail */
+    if (self->coll[0] != 0)
+        self->coll[0]->flags = (int)self->coll[0]->flags & ~1;
+    if (self->coll[1] != 0)
+        self->coll[1]->flags = (int)self->coll[1]->flags & ~1;
+    if (self->coll[2] != 0)
+        self->coll[2]->flags = (int)self->coll[2]->flags & ~1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     self->killFlags |= OMOFF_FLAG_FADE_KILL;
     KillEffect(self, 3, 2);

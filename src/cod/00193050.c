@@ -234,26 +234,9 @@ int cOmHitVolume_setupBox13x19x08(cOmHitVolume *self)
 #define SLOT_SE_NUM         10
 #define SLOT_SE_NONE        (-1)
 
-/* cDataSlot with the fields this reset uses spelled out (the header keeps 0x0C, 0x18, 0x1C and 0x24 as padding;
- * the names are in cDataSlot_fields.h for the orchestrator to merge). Same 0x5C bytes, same offsets. */
-typedef struct cDataSlotSe {
-    int state;                          /* 0x00 */
-    int useCount;                       /* 0x04 */
-    int flags;                          /* 0x08 */
-    int unk0C;                          /* 0x0C set to -1 on reset */
-    int *data;                          /* 0x10 heap node, 0 when none */
-    char unk14[4];
-    int unk18;                          /* 0x18 */
-    int unk1C;                          /* 0x1C */
-    int kind;                           /* 0x20 */
-    int seHandle[SLOT_SE_NUM];          /* 0x24 sound-effect handles */
-    char unk4C[0x10];
-} cDataSlotSe;
-typedef char cDataSlotSe_size[sizeof(cDataSlotSe) == CDATA_SLOT_SIZE ? 1 : -1];
-
 /* Resets the slot: frees its heap node, ends every sound effect it started and goes back to the idle state. */
 __attribute__((section(".text.cDataSlot_resetSeHandles")))
-void cDataSlot_resetSeHandles(cDataSlotSe *self)
+void cDataSlot_resetSeHandles(cDataSlot *self)
 {
     int i;
     self->useCount = 0;
@@ -262,8 +245,8 @@ void cDataSlot_resetSeHandles(cDataSlotSe *self)
         cHeap_free(cHeap_ownerOf(self->data), self->data);
     }
     self->data = 0;
-    self->unk0C = -1;
-    self->unk1C = 0;
+    self->result = -1;
+    self->handle = 0;
     self->unk18 = 0;
     for (i = 0; i < SLOT_SE_NUM; i++) {
         cSnd_CheckSeEnd(&D_005FEE00, self->seHandle[i]);

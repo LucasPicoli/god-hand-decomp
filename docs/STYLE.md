@@ -27,7 +27,7 @@ names.
 | Unrecovered function | descriptive `<Verb><Noun>` or `func_<addr>` | `ClearFields_13F2F8` |
 | Global data | `g`-prefixed where known, else `D_<addr>` | `D_0044BED0` |
 | Static / file-local | `s`-prefixed where known | `sFrameCount` |
-| Struct / typedef | PascalCase | `CGUnk_00180310_t` |
+| Struct / typedef | PascalCase | `ArrayObj` |
 
 ## Hard rules
 

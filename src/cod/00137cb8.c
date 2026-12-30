@@ -13,6 +13,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
+#include "godhand/cVec.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 extern void SlotList_selectPrev(void *self);
@@ -135,24 +136,16 @@ void MenuInput_stepPad(void *a0)
 
 /* Fill the seven-entry vector table D_00585040 with (x, 0, z, 1) points and reset the vector D_005850B0 to (0, 0, 0, 1). Runs only for the init code 0xFFFF and a non-null owner. */
 
-
-typedef struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
-
 __attribute__((section(".text.WayPoints_initTable")))
 void WayPoints_initTable(void *a0, int a1)
 {
-    Vec4 *pa;
+    cVec *pa;
     cVec *org;
 
     if (a1 != 0xFFFF) return;
     if (a0 == 0) return;
 
-    pa = (Vec4 *)D_00585040;
+    pa = (cVec *)D_00585040;
     org = &D_005850B0;
 
     pa->x = -1.157f;

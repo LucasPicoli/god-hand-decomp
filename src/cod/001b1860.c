@@ -78,24 +78,16 @@ void cDvd_init(cDvd *self) {
     self->cur = 0;
 }
 
-/* The enemy record: the number at 0x564 and the held weapons at 0x710. */
-typedef struct EmWeaponHolder {
-    char unk000[0x564];
-    int emNo;                           /* 0x564 */
-    char unk568[0x1A8];
-    cOmWeapon *weapon[EM_WEAPON_NUM];   /* 0x710 held weapons, 0 = empty slot */
-} EmWeaponHolder;
-
 /* Enemy 0x211: break each of its 8 held weapons and forget the handles. */
 __attribute__((section(".text.cEm_breakHeldWeapons")))
-void cEm_breakHeldWeapons(EmWeaponHolder *self) {
+void cEm_breakHeldWeapons(cEm00 *self) {
     unsigned int i;
     /* The xor spelling is what gives retail's xori + bnez; a plain == gives li + bne. */
     if ((self->emNo ^ EM_NO_WEAPON_HOLDER) == 0) {
         for (i = 0; i < EM_WEAPON_NUM; i++) {
-            if (self->weapon[i] != 0) {
-                cOmWeapon_SetBreak(self->weapon[i]);
-                self->weapon[i] = 0;
+            if (self->heldWeapon[i] != 0) {
+                cOmWeapon_SetBreak(self->heldWeapon[i]);
+                self->heldWeapon[i] = 0;
             }
         }
     }

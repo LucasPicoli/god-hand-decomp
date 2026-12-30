@@ -50,7 +50,7 @@ void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon)
         } else {
             cGameObj *h = self->held;
             cGameObjVt *vt = cGameObj_vt(h);
-            cVec *p = vt->getPos((char *)h + vt->getPosDelta);
+            cVec *p = vt->getLockOnPos((char *)h + vt->getLockOnPosDelta);
 
             to.x = p->x;
             to.y = p->y;

@@ -14,8 +14,8 @@ static __inline__ cVec *cOmHitVolume_lockOnPos(cOmHitVolume *self)
     /* the record starts with cGameObj's fields (cOmBase.h:37) */
     cGameObj *obj = (cGameObj *)self;
 
-    /* the method takes the object, offset by lockOnDelta */
-    return cGameObj_vt(obj)->lockOn((char *)obj + cGameObj_vt(obj)->lockOnDelta);
+    /* the method takes the object, offset by getPosDelta */
+    return cGameObj_vt(obj)->getPos((char *)obj + cGameObj_vt(obj)->getPosDelta);
 }
 
 /* Start the hit effect at the height of the last hit, HIT_EFFECT_DIST from the object's axis toward

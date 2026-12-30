@@ -1,27 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-typedef struct {
-    void *items;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-    int f14;
-    void *type;
-} ArrayObj;
-
-typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    int f0C;
-    int f10;
-    int f14;
-    short offset;
-    short f1A;
-    void (*free_fn)(void *, void *);
-} ArrayType;
+#include "godhand/arrayObj.h"
 
 __attribute__((section(".text.arrayFree")))
 int arrayFree(void *a0) {
@@ -34,7 +13,7 @@ int arrayFree(void *a0) {
     s0 = a0;
     items = s0->items;
     if (items == 0) return 0;
-    t = (ArrayType *)s0->type;
+    t = s0->type;
     off = t->offset;
     fn = t->free_fn;
     fn((char *)s0 + off, items);

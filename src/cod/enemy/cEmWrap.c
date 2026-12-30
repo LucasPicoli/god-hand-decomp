@@ -6,7 +6,6 @@
 #include "godhand/cEm00Fn.h"
 #include "godhand/cEmManage.h"
 #include "godhand/ColiseumBattle.h"
-struct vec4 { int a; float b; int c; float d; };
 extern void func_0026E7A0(int a0, float f);
 extern void cEm00_clearSetFlags(int a0);
 extern void cEma2_SetEscPos(int a0, int a1);
@@ -35,13 +34,13 @@ void cEmWrap_setPos_295A08(int *a0, int a1, float f12)
         fp(s0 + off, a1);
         {
             int a2 = *(int *)(s0 + 0x214);
-            struct vec4 v;
+            cVec v;
             short off2 = *(short *)(a2 + 0x78);
-            v.a = 0;
-            v.b = f12;
-            v.c = 0;
-            v.d = 1.0f;
-            (*(void (**)(int, struct vec4 *))(a2 + 0x7C))(s0 + off2, &v);
+            v.x = 0.0f;
+            v.y = f12;
+            v.z = 0.0f;
+            v.w = 1.0f;
+            (*(void (**)(int, cVec *))(a2 + 0x7C))(s0 + off2, &v);
         }
         cModel_calcParts(*(int *)((char *)a0 + 4));
     }

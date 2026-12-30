@@ -39,11 +39,4 @@ typedef struct cMcObj {
     unsigned int objFlags;              /* 0x250 */
 } cMcObj;
 
-/* The game object list D_00754C58: begin and end of an array of pointers. */
-typedef struct cMcObjList {
-    int unk0;
-    cMcObj **begin;                     /* 0x4 */
-    cMcObj **end;                       /* 0x8 */
-} cMcObjList;
-
 #endif

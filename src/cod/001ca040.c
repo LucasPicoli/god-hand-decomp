@@ -87,28 +87,13 @@ nohave:
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
 
-typedef struct EmParam {
-    /* 0x00 */ int f00;
-    /* 0x04 */ int f04;
-    /* 0x08 */ int f08;
-    /* 0x0C */ int f0C;
-    /* 0x10 */ float pos[4];
-    /* 0x20 */ float f20;
-    /* 0x24 */ unsigned int f24;
-    /* 0x28 */ int f28;
-    /* 0x2C */ int f2C;
-    /* 0x30 */ unsigned char f30;
-    /* 0x31 */ unsigned char f31;
-    /* 0x32 */ unsigned char f32[14];
-} EmParam;
-
 __attribute__((section(".text.func_00260278")))
 void func_00260278(char *this)
 {
     unsigned char frame[0x10] __attribute__((aligned(16)));
     float pos[4];
-    EmParam ep;
-    EmParam *e;
+    SET_EM_DATA ep;
+    SET_EM_DATA *e;
     char *o;
     int lim, b, obj;
     unsigned char ok;
@@ -137,19 +122,19 @@ void func_00260278(char *this)
     }
     VU0_SQC2_VF0(frame, 0x30);
     e = &ep;
-    e->f31 = 0xFF;
+    e->entryNo = 0xFF;
     if (id == 0x220) {
         unsigned int r;
-        ep.f31 = 0xFF;
-        ep.pos[0] = pos[0];
-        ep.pos[1] = pos[1];
-        ep.pos[2] = pos[2];
+        ep.entryNo = 0xFF;
+        ep.pos.x = pos[0];
+        ep.pos.y = pos[1];
+        ep.pos.z = pos[2];
         tmp = *(float *)(this + 0x104);
-        ep.f20 = tmp;
-        ep.f30 = 0x21;
-        ep.f00 = id;
-        ep.f24 = 0;
-        ep.f2C = 0;
+        ep.rot = tmp;
+        ep.appPattern = 0x21;
+        ep.objId = id;
+        ep.flags = 0;
+        ep.seNo = 0;
         r = irand();
         {
             unsigned int three = 3;
@@ -158,17 +143,16 @@ void func_00260278(char *this)
         switch (r) {
         case 0:
         default:
-            ep.f28 = id;
+            ep.seBank = id;
             break;
         case 1:
-            ep.f28 = 0x221;
+            ep.seBank = 0x221;
             break;
         case 2:
-            ep.f28 = 0x222;
+            ep.seBank = 0x222;
             break;
         }
-        /* (SET_EM_DATA *): EmParam is this file's own type for the SET_EM_DATA */
-        cEmManage_EntryEm(&D_005864F0, (SET_EM_DATA *)e, 0, this);
+        cEmManage_EntryEm(&D_005864F0, e, 0, this);
     }
 }
 

@@ -19,36 +19,26 @@
 #define MOVE_DROP_SPEED  0.2f
 #define MOVE_FRAMES      0x1E
 
-/* A map object that follows a move record (cOmb2 plus two flag bytes at 0x774 and 0x775 and a height at 0x770). */
-typedef struct MoveObj {
-    cOmb2 base;
-    float height;               /* 0x770 */
-    unsigned char armed;        /* 0x774 a move was requested */
-    unsigned char running;      /* 0x775 the move is running */
-    char unk776[2];
-    int pos;                    /* 0x778 non-zero: move to a position, else drop */
-} MoveObj;
-
 /* Phase 0 starts the requested move (to a position when 0x778 is set, else a drop along the height) and falls into
  * phase 1, which steps the move and, once it ends, clears the flags and the state bytes. */
 __attribute__((section(".text.cOmb2_stepMove")))
-void cOmb2_stepMove(MoveObj *self)
+void cOmb2_stepMove(cOmb2Slide *self)
 {
     switch (self->base.base.phase) {
     case MOVE_STEP_PHASE_START:
-        if (self->armed == 0) {
+        if (self->unk774 == 0) {
             self->base.base.stepArg = 0;
             goto reset;
         }
-        if (self->pos == 0) {
+        if (self->unk778 == 0) {
             cOmSub_initMove3_y(&self->base.move, (struct cObj *)self, -1, &D_00747B00,
                                MOVE_RISE_RATE,
-                               -self->height, MOVE_DROP_SPEED);
+                               -self->slideY, MOVE_DROP_SPEED);
         } else {
             float vec[4];
 
             vec[0] = 0.0f;
-            vec[1] = self->height;
+            vec[1] = self->slideY;
             vec[2] = 0.0f;
             vec[3] = 1.0f;
             /* casts: cOmBase starts with cObj's fields, and the four floats are a cVec */
@@ -63,7 +53,7 @@ void cOmb2_stepMove(MoveObj *self)
         if (cOmSub_move(&self->base.move) != 0)
             return;
         self->base.base.stepArg = 0;
-        self->armed = 0;
+        self->unk774 = 0;
         self->running = 0;
     reset:
         self->base.base.phase = 0;

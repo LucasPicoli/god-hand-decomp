@@ -6,6 +6,7 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEvent.h"
 #include "godhand/cutCmd.h"
+#include "godhand/arrayObj.h"
 
 extern unsigned int cEvent_getCutNo();
 extern void func_001C0450(cGameObj *self);
@@ -23,35 +24,13 @@ extern void ClearBytesAt74And79To7C_13C618(void *self);
 __attribute__((section(".text.cGameObj_getRaisedLockOnPos")))
 cVec *cGameObj_getRaisedLockOnPos(cGameObj *self)
 {
-    /* the method takes the object, offset by lockOnDelta */
-    cVec *src = cGameObj_vt(self)->lockOn((char *)self + cGameObj_vt(self)->lockOnDelta);
+    /* the method takes the object, offset by getPosDelta */
+    cVec *src = cGameObj_vt(self)->getPos((char *)self + cGameObj_vt(self)->getPosDelta);
     cVec *dst = GAMEOBJ_LOCKON_COPY(self);
     cVec_copy3(dst, src);
     GAMEOBJ_LOCKON_COPY_Y(self) = GAMEOBJ_LOCKON_COPY_Y(self) + 4.1f;
     return dst;
 }
-
-/* A counted array with an allocator type record; arrayFree releases the items. */
-typedef struct ArrayType {
-    int unk00[4];
-    short allocOfs;                         /* 0x10 this adjustment for the allocator */
-    short pad12;
-    void *(*alloc)(void *self, int size);   /* 0x14 */
-    int unk18[2];
-    short initOfs;                          /* 0x20 this adjustment for the initialiser */
-    short pad22;
-    void (*init)(void *self, void *items, int size);  /* 0x24 */
-} ArrayType;
-
-typedef struct ArrayObj {
-    void *items;        /* 0x00 */
-    int count;          /* 0x04 */
-    int elemSize;       /* 0x08 */
-    int unk0C;
-    int unk10;
-    int unk14;
-    ArrayType *type;    /* 0x18 */
-} ArrayObj;
 
 /* arrayAlloc: drop the old items, allocate room for n elements and run the type's initialiser over them. */
 __attribute__((section(".text.arrayAlloc")))

@@ -17,8 +17,8 @@ int cOmBreakable_setupSmallBox(cOmBreakable *em)
     void *give;
     int i, idx, lo, cnt1, cnt2;
     unsigned char ok1, ok2;
-    cOmBreakPiece *pieceA;
-    cOmBreakPiece *pieceB;
+    cParts *pieceA;
+    cParts *pieceB;
 
     func_001B6FB8(&em->base);
     size = &v[1];
@@ -68,12 +68,14 @@ int cOmBreakable_setupSmallBox(cOmBreakable *em)
         lo = 0;
         idx = 1;
         while (1) {
-            /* cOmBase_childAt written out twice: its count store into v[1] is a dead store retail keeps */
+            /* cOmBase_childAt written out twice: its count store into v[1] is a dead store
+             * retail keeps.
+             * (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
             ok1 = ((*(int *)&v[1] = cnt1 = em->base.partNum), (idx >= lo && i < cnt1));
-            if (ok1) pieceA = (cOmBreakPiece *)em->base.children[i]; else pieceA = 0;
+            if (ok1) pieceA = (cParts *)em->base.children[i]; else pieceA = 0;
             pieceA->partFlags |= COMBREAK_PART_NO_LOCAL;
             ok2 = ((*(int *)&v[1] = cnt2 = em->base.partNum), (idx >= lo && i < cnt2));
-            if (ok2) pieceB = (cOmBreakPiece *)em->base.children[i]; else pieceB = 0;
+            if (ok2) pieceB = (cParts *)em->base.children[i]; else pieceB = 0;
             pieceB->partFlags |= COMBREAK_PART_NO_PARENT;
             i++;
             idx++;

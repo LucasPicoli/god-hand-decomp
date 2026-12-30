@@ -157,21 +157,6 @@ void cMessDrawFont_setEnvInit(void *p)
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
 
-typedef struct EmParam {
-    /* 0x00 */ int f00;
-    /* 0x04 */ int f04;
-    /* 0x08 */ int f08;
-    /* 0x0C */ int f0C;
-    /* 0x10 */ float pos[4];
-    /* 0x20 */ float f20;
-    /* 0x24 */ unsigned int f24;
-    /* 0x28 */ int f28;
-    /* 0x2C */ int f2C;
-    /* 0x30 */ unsigned char f30;
-    /* 0x31 */ unsigned char f31;
-    /* 0x32 */ unsigned char f32[14];
-} EmParam;
-
 static inline void cpy3(float *d, float *s)
 {
     if (d != s) {
@@ -185,8 +170,8 @@ __attribute__((section(".text.func_002606E8")))
 void func_002606E8(unsigned char *p, int kind)
 {
     float pos[4];
-    EmParam ep;
-    EmParam *e;
+    SET_EM_DATA ep;
+    SET_EM_DATA *e;
     float tmp;
     int h;
 
@@ -218,25 +203,24 @@ void func_002606E8(unsigned char *p, int kind)
     e = &ep;
     VU0_SQC2_VF0(pos, 0x20);
     h = *(unsigned short *)(p + 0x2FE);
-    e->f31 = 0xFF;
-    ep.f00 = h;
-    cpy3(ep.pos, pos);
-    ep.f20 = tmp;
-    ep.f24 = 0x04080000;
-    ep.f28 = kind;
-    ep.f31 = 0xFF;
-    ep.f30 = 0;
-    ep.f2C = 0;
+    e->entryNo = 0xFF;
+    ep.objId = h;
+    cpy3(&ep.pos.x, pos);
+    ep.rot = tmp;
+    ep.flags = 0x04080000;
+    ep.seBank = kind;
+    ep.entryNo = 0xFF;
+    ep.appPattern = 0;
+    ep.seNo = 0;
     if (cCoreSave_getGameLevel(&D_00569B70) >= 2) {
         if ((irand() & 3) == 0) {
-            ep.f2C = 1;
+            ep.seNo = 1;
         }
         if (cCoreSave_getGameLevel(&D_00569B70) >= 5) {
-            ep.f2C = 1;
+            ep.seNo = 1;
         }
     }
-    /* (SET_EM_DATA *): EmParam is this file's own type for the SET_EM_DATA */
-    cEmManage_EntryEm(&D_005864F0, (SET_EM_DATA *)&ep, 0, p);
+    cEmManage_EntryEm(&D_005864F0, &ep, 0, p);
 }
 
 /* sn-2.95.3-136 matched TU. */

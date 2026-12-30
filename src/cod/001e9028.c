@@ -1,13 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* Advance the angle by step, clamp it against limit (above it for a positive limit, below it otherwise), then apply it. */
-typedef struct TurnObj {
-    char unk00[0xB8];
-    float angle;                        /* 0xB8 */
-} TurnObj;
+#include "godhand/turnObj.h"
 
 extern void cObj_setFloatAndVec(TurnObj *self, float angle);
 
+/* Advance the angle by step, clamp it against limit (above it for a positive limit, below it
+ * otherwise), then apply it. */
 __attribute__((section(".text.TurnObj_addAngleClamped")))
 void TurnObj_addAngleClamped(TurnObj *self, float step, float limit)
 {

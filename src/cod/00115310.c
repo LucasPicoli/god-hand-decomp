@@ -59,10 +59,13 @@ void func_00115310(pl00 *self)
         target = func_00291010(&D_005864F0, &pos, self->base.rot.y, 40.0f, 3.1415927f, 0, 0, 0);
         self->held = target;
         if (target != 0) {
-            at = cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta);
+            /* (char *): the method takes the object offset by its delta, in bytes; so below */
+            at = cGameObj_vt(target)->getLockOnPos
+                ((char *)target + cGameObj_vt(target)->getLockOnPosDelta);
             CVEC_PUT(&self->base.unk580, *at);
             from = self->base.pos;
-            at = cGameObj_vt(self->held)->getPos((char *)self->held + cGameObj_vt(self->held)->getPosDelta);
+            at = cGameObj_vt(self->held)->getLockOnPos
+                ((char *)self->held + cGameObj_vt(self->held)->getLockOnPosDelta);
             off = Turn_dest(&from->x, self->base.rot.y, &at->x, 3.1415927f);
             off = absf(off);
             if (off > 2.3561945f)

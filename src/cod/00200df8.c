@@ -15,8 +15,8 @@ void cDvd_cancelAll(cDvd *self) {
     int i;
     cur = self->cur;
     if (cur != 0) {
-        if (cur->heap != 0) {
-            func_00324008(cur->heap);
+        if (cur->adxf != 0) {
+            func_00324008(cur->adxf);
             FreeObjectSlot_2018F0(self);
         }
         self->cur = 0;
@@ -40,8 +40,8 @@ int cDvd_cancel(cDvd *self, int id) {
     cur = self->cur;
     if (cur == 0) return 0;
     if (cur->id == id) {
-        if (cur->heap != 0) {
-            func_00324008(cur->heap);
+        if (cur->adxf != 0) {
+            func_00324008(cur->adxf);
             FreeObjectSlot_2018F0(self);
         }
         self->cur = 0;

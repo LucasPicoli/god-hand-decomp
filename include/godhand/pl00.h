@@ -16,14 +16,6 @@
 
 struct cEm00;
 
-/* A method table entry of the objects the player forwards to: a g++ 2.x
- * this-adjust, the index, and the function. */
-typedef struct pl00VtEnt {
-    short delta;
-    short index;
-    void (*pfn)(void *self, int arg);
-} pl00VtEnt;
-
 /* Entry 12 of the table at 0x214 (offset 0x60) is setSuspend. */
 #define PL00_VT_SETSUSPEND  12
 
@@ -50,7 +42,7 @@ typedef struct pl00 {
     int unk5F4;                         /* 0x5F4 hits raise it; 0x82 knocks down (0x109F68) */
     int unk5F8;                         /* 0x5F8 frames; unk5F4 clears at 0 (0x108D1C) */
     int unk5FC;                         /* 0x5FC frames left; at 0, KillEffect kind 5 (0x108E18) */
-    float unk600;                       /* 0x600 */
+    float power;                        /* 0x600 1.0 to 2.4 by level (00108ab0.c) */
     float unk604;                       /* 0x604 its sign picks the side the run step turns to */
     float unk608;                       /* 0x608 how far the run step turns (past pi/6); past pi/2 the rush punch takes its 0x254 motions */
     float unk60C;                       /* 0x60C at 10000 or more the run step sets unk1602 to 2 */

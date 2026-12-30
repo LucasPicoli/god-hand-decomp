@@ -6,6 +6,7 @@
 #include "godhand/obj1A6F00.h"
 #include "godhand/sceVu0.h"
 #include "godhand/FileLoadRec.h"
+#include "godhand/cDataManager.h"
 #include "godhand/globals.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cOmBaseFn.h"
@@ -101,22 +102,22 @@ void func_001A6F00(Obj1A6F00 *self)
     }
 }
 
-/* Starts reading the file of object `objId`. Returns the buffer pointer, or 0
+/* Starts reading the file of object `kind`. Returns the buffer pointer, or 0
  * when the read could not start. */
 __attribute__((section(".text.FileLoadRec_start")))
-void *FileLoadRec_start(FileLoadRec *self, int objId, int arg)
+void *FileLoadRec_start(cDataSlot *self, int kind, void *buf)
 {
     char name[0x10];
     void *ret;
-    int result = func_003078E0(objId);
-    self->arg = arg;
-    FileNameFromObjId(name, objId);
-    self->handle = cDvd_ReadAlloc(&D_00583F20, name, &self->data, (void *)self->arg, 0, 0, 0, 0);
+    int result = func_003078E0(kind);
+    self->arg = buf;
+    FileNameFromObjId(name, kind);
+    self->handle = cDvd_ReadAlloc(&D_00583F20, name, &self->data, self->arg, 0, 0, 0, 0);
     if (self->handle != 0) {
         self->result = result;
         self->state = FILELOAD_STATE_READING;
         self->flags |= FILELOAD_FLAG_STARTED;
-        self->objId = objId;
+        self->kind = kind;
         ret = self->data;
     } else {
         ret = 0;

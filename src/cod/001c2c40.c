@@ -100,7 +100,7 @@ void CustomIDOwner_setScoreNumber(void *self, int number)
 }
 
 /* The counter at 0x60E and two method-table entries (this delta at 0xA8 and 0xB8, pfn after each)
- * that cEm00Vt does not name yet. */
+ * with no arguments but this (cGameObjVt names 0xA8 hit; 0xB8 is unnamed). */
 #define EM_COUNT60E(self)   (*(unsigned short *)((char *)(self) + 0x60E))
 #define EM_VT_CALL(self, ofs) \
     ((*(void (**)(void *))((char *)(self)->vtable + (ofs) + 4))((char *)(self) + *(short *)((char *)(self)->vtable + (ofs))))

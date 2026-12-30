@@ -161,6 +161,7 @@ void func_0028E420(void *a0)
 
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cVec.h"
 
 
 
@@ -212,8 +213,6 @@ void func_00288350(void *a0)
     }
 }
 
-struct sph { int a; float b; int c; float d; };
-
 __attribute__((section(".text.func_00101EB8")))
 int func_00101EB8(char *a0)
 {
@@ -223,7 +222,7 @@ int func_00101EB8(char *a0)
     int v3;
     int n;
     char *base;
-    struct sph *q;
+    cVec *q;
     float z;
     float *p;
     float *r;
@@ -236,11 +235,12 @@ int func_00101EB8(char *a0)
     cParts_setRotationOrder(s1, 4);
     cObjBase_KageInit(s1, (char *)s1 + 0x5C0, D_003C3F58);
     cCollisionSolidManage_CreateUnit(&D_00462FC0, (cGameObj *)s1, 5, 0.2f);
-    q = (struct sph *)(buf + 0x0);
+    /* (cVec *): buf is raw stack, this part of it a vector; so below */
+    q = (cVec *)(buf + 0x0);
     *(int *)(buf + 0x0) = 0;
-    q->b = 0.5f;
+    q->y = 0.5f;
     *(int *)(buf + 0x8) = 0;
-    q->d = 1.0f;
+    q->w = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     s1->hpMax = cCoreSave_getVitalMax(&D_00569B70);
     v3 = cCoreSave_getVital(&D_00569B70);
@@ -251,7 +251,7 @@ int func_00101EB8(char *a0)
     }
     *(cDamageTake **)((char *)s1 + 0x5B0) = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)s1, 0);
     if (*(int *)((char *)s1 + 0x5B0) != 0) {
-        struct sph *rr;
+        cVec *rr;
         n = s1->partNum;
         *(int *)(buf + 0x0) = n;
         {
@@ -262,11 +262,11 @@ int func_00101EB8(char *a0)
                 base = 0;
             }
         }
-        rr = (struct sph *)(buf + 0x0);
+        rr = (cVec *)(buf + 0x0);
         *(int *)(buf + 0x0) = 0;
         *(int *)(buf + 0x4) = 0;
         *(int *)(buf + 0x8) = 0;
-        rr->d = 1.0f;
+        rr->w = 1.0f;
         *(int *)((char *)s1 + 0x5B4) = cDamageUnit_AddDamageCollSphere(
             *(cDamageUnit **)((char *)s1 + 0x5B0), (const struct cMatrix *)(base + 0x80), (const cVec *)rr, 0.25f);
     }

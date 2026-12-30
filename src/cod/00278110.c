@@ -11,9 +11,8 @@ extern void func_002799B8(char *a0);
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cVec.h"
 extern void cParts_setRotationOrder(void *a0, int a1);
-
-struct sph { int a; float b; int c; float d; };
 
 __attribute__((section(".text.func_00278110")))
 int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
@@ -23,7 +22,7 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
     int v0;
     int n;
     char *base;
-    struct sph *q;
+    cVec *q;
     char *p;
 
     s1->emNo = a1->seBank; /* 0x28 holds the emNo; renaming seBank is its own change */
@@ -53,7 +52,7 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
     s1->hp = s1->hpMax = 1;
     *(int *)((char *)s1 + 0x670) = 0;
     if (s1->emNo != 0x232) {
-        struct sph *r;
+        cVec *r;
         *(cDamageTake **)((char *)s1 + 0x670) = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)s1, 1);
         n = s1->partNum;
         *(int *)(buf + 0x0) = n;
@@ -65,20 +64,21 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
                 base = 0;
             }
         }
-        r = (struct sph *)(buf + 0x10);
+        /* (cVec *): buf is raw stack, this part of it a vector; so below */
+        r = (cVec *)(buf + 0x10);
         *(int *)(buf + 0x10) = 0;
         *(int *)(buf + 0x14) = 0;
         *(int *)(buf + 0x18) = 0;
-        r->d = 1.0f;
+        r->w = 1.0f;
         *(int *)((char *)s1 + 0x674) = cDamageUnit_AddDamageCollSphere(
             *(cDamageUnit **)((char *)s1 + 0x670), (const struct cMatrix *)(base + 0x80), (const cVec *)r, 0.25f);
     }
     cCollisionSolidManage_CreateUnit(&D_00462FC0, (cGameObj *)s1, 5, 0.2f);
-    q = (struct sph *)(buf + 0x0);
+    q = (cVec *)(buf + 0x0);
     *(int *)(buf + 0x0) = 0;
-    q->b = 0.5f;
+    q->y = 0.5f;
     *(int *)(buf + 0x8) = 0;
-    q->d = 1.0f;
+    q->w = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     /* (cModel *): cGameObj starts with cModel's fields */
     *(void **)((char *)s1 + 0x156C) = cModel_getMeshPtr_14B730((cModel *)s1, D_00447CB8);

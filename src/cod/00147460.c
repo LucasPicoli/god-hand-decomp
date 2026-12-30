@@ -48,5 +48,5 @@ struct cModelNode *GetActiveState_149310(void) {
         return 0;
     }
     /* the cast: globals.h declares the pool as char[] */
-    return EntPool_allocClear((struct EntPool *)D_00466448);
+    return EntPool_allocClear((struct HeapList *)D_00466448);
 }

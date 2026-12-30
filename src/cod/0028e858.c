@@ -1,4 +1,5 @@
-/* sn-2.95.3-136: func_0028E858, event handler: reset this object and the player, play the event sound and cut,
+/* sn-2.95.3-136: func_0028E858, event handler: unsuspend this object and the player, play the
+ * event sound and cut,
  * then fade out and end the soft event (moving the scenario on with heading 0x43 when the flag at 0xBEC is
  * clear). */
 #include "godhand/cGameObj.h"
@@ -23,9 +24,9 @@ void func_0028E858(cGameObj *self)
     int se;
     cVec v;
 
-    cGameObj_vt(self)->reset((char *)self + cGameObj_vt(self)->resetDelta, 0);
+    cGameObj_vt(self)->setSuspend((char *)self + cGameObj_vt(self)->setSuspendDelta, 0);
     pl = Getplayer();
-    cGameObj_vt(pl)->reset((char *)pl + cGameObj_vt(pl)->resetDelta, 0);
+    cGameObj_vt(pl)->setSuspend((char *)pl + cGameObj_vt(pl)->setSuspendDelta, 0);
     se = cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0, (cObj *)self, 0, 0, 0, 0);
     cScenario_execUpCut(D_003C2F84, 0x3004, 0, 0, 0, 1);
     cSnd_SeFadeOut(&D_005FEE00, se, EVENT_FADE_TIME);

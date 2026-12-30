@@ -182,37 +182,8 @@ typedef struct cEm00Give {
 
 struct cIDBase;                             /* cIDBaseObj (cIDBase.h) */
 
-/* The method table at 0x214. Each method is a short delta, added to this
- * before the call, a short index and a pfn. */
-typedef struct cEm00Vt {
-    char unk00[0x58];
-    short unk5CDelta;                       /* 0x58 */
-    short pad5A;
-    void (*unk5C)(void *self);              /* 0x5C called each frame while mode is 4 */
-    short suspendDelta;                     /* 0x60 */
-    short pad62;
-    void (*suspend)(void *self, int flag);  /* 0x64 */
-    char unk68[8];
-    short setPosDelta;                      /* 0x70 */
-    short pad72;
-    void (*setPos)(void *self, void *pos);  /* 0x74 */
-    short setScaleDelta;                    /* 0x78 */
-    short pad7A;
-    void (*setScale)(void *self, void *scale); /* 0x7C */
-    short getPosDelta;                      /* 0x80 */
-    short pad82;
-    cVec *(*getPos)(void *self);            /* 0x84 pointer to the object's position */
-    short getScaleDelta;                    /* 0x88 */
-    short pad8A;
-    cVec *(*getScale)(void *self);          /* 0x8C */
-    char unk90[0xA8 - 0x90];
-    short hitDelta;                         /* 0xA8 */
-    short padAA;
-    int (*hit)(void *self, int power, void *attacker, int a, int b); /* 0xAC */
-} cEm00Vt;
-
 /* The method table at 0x214, typed. */
-#define CEM00_VT(self) ((cEm00Vt *)(self)->vtable)
+#define CEM00_VT(self) ((cGameObjVt *)(self)->vtable)
 
 /* Call method m of the object's table: the delta of entry m goes to this. */
 #define CEM00_VCALL0(self, m) \

@@ -7,15 +7,13 @@
 
 struct pl00;
 struct EmSlotObj;
-struct FxObj;
-struct DmgObj;
 
-/* The per-frame steps func_00108AB0 calls. Three definitions take types local to their units. */
+/* The per-frame steps func_00108AB0 calls. */
 void cEm00_updateSlotCooldown(struct EmSlotObj *self);
 void func_00123460(void *arg);
 void func_00109928(struct pl00 *self);
-void DmgObj_stopDamageVolumes(struct DmgObj *self);
-void FxObj_updateStateEffect(struct FxObj *self);
+void DmgObj_stopDamageVolumes(struct pl00 *self);
+void FxObj_updateStateEffect(struct pl00 *self);
 void func_001236E8(void *arg);
 void func_00123908(struct pl00 *self);
 void func_00123160(struct pl00 *self);

@@ -9,11 +9,11 @@ void func_0031D2F8(cModel *model, int idx)
 {
     cBox box;
     cModelNode *node;
-    cMeshData *data;
+    cScrHeader *data;
     int b;
 
     /* the cast: func_0031D2B8 stores the mesh data's address as an int */
-    data = (cMeshData *)D_007558A8[idx].a;
+    data = (cScrHeader *)D_007558A8[idx].a;
     b = D_007558A8[idx].b;
     if (data == 0) {
         return;

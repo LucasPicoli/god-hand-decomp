@@ -7,10 +7,7 @@
 #include "godhand/cModel.h"
 #include "godhand/cEmManage.h"
 
-typedef struct LineObjB LineObjB;
-
-/* Defined on 0017d488.c's own LineObjB view; the (LineObjB *) cast goes when that record is typed. */
-extern void LineObjB_checkWaterHit(LineObjB *self);
+extern void LineObjB_checkWaterHit(cOmThrow *self);
 
 /* Flight phase. Step 0 faces the object along vel and gives it 90 frames. Step
  * 1 spins child 0, moves by vel and falls; on a hit it sits 0.3 above the hit
@@ -70,7 +67,7 @@ void func_001C86E8(cOmThrow *self)
             self->life -= rate;
             if (self->life <= 0.0f)
                 func_001C8DD8(self);
-            LineObjB_checkWaterHit((LineObjB *)self);
+            LineObjB_checkWaterHit(self);
         }
         break;
     }

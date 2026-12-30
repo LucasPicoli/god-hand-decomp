@@ -14,12 +14,6 @@
 extern void cSaveManager_stageClear(void *self);
 extern void func_002CABE0(void *bus);
 
-
-typedef struct { char b[0x60]; } cDoorBoxAxes;
-typedef struct { cVec v[6]; } cDoorBoxVecs;
-
-
-
 static __inline__ void door_vec(cVec *v, float x, float y, float z, float w) {
     v->x = x;
     v->y = y;
@@ -29,14 +23,14 @@ static __inline__ void door_vec(cVec *v, float x, float y, float z, float w) {
 
 /* Register the door's solid box with the collision list: the box centre
  * is the door size plus a margin, the half extents are half the width and
- * height, and the axes are copied from the shared table. */
+ * height, and the six faces are copied from the shared table. */
 __attribute__((section(".text.cOmDoor_setObjCollision")))
 void cOmDoor_setObjCollision(cOmDoor *self) {
     cVec center;
     cVec half;
     cVec zero;
     float *mtx;
-    cDoorBoxVecs ax;
+    cCollBoxFaces faces;
     float sx = self->size[0];
     float sy = self->size[1];
 
@@ -44,11 +38,13 @@ void cOmDoor_setObjCollision(cOmDoor *self) {
     VU0_VADDX_XYZ_MEM(&center, 0, 0.1f);
     door_vec(&half, sx * -0.5f, sy * 0.5f, 0, 1.0f);
     door_vec(&zero, 0, 0, 0, 1.0f);
-    *(cDoorBoxAxes *)&ax = *(cDoorBoxAxes *)D_00429290;
+    /* cast: D_00429290 is declared as bytes (globals.h) */
+    faces = *(const cCollBoxFaces *)D_00429290;
     mtx = self->base.mtx;
     self->collision = func_0012EAD8(&D_005CAE50, self, mtx, &half, &zero,
-                                    &center, &ax.v[0], &ax.v[1], &ax.v[2], &ax.v[3],
-                                    &ax.v[4], &ax.v[5]);
+                                    &center, &faces.face[0], &faces.face[1], &faces.face[2],
+                                        &faces.face[3],
+                                    &faces.face[4], &faces.face[5]);
 }
 
 /* Game-loop state 2 handler: clear the checkpoint, silence the effect bus, go to state 3. */

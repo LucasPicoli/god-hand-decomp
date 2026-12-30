@@ -9,33 +9,7 @@ extern "C" {
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cCollisionScroll.h"
-
-typedef struct cOmb3 {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x600 - 0x5E0];
-    unsigned int unk600;                /* 0x600 */
-    cVec *pointTbl;                     /* 0x604 cOmb3::SetPointTbl's table */
-    unsigned short pointNum;            /* 0x608 its point count */
-    unsigned short nextPoint;           /* 0x60A cOmb3::SetNextPoint's index */
-    float unk60C;                       /* 0x60C */
-    int unk610;                         /* 0x610 */
-    float unk614;                       /* 0x614 */
-    float unk618;                       /* 0x618 */
-    float unk61C;                       /* 0x61C */
-    int unk620;                         /* 0x620 */
-    float unk624;                       /* 0x624 */
-    float unk628;                       /* 0x628 */
-    float unk62C;                       /* 0x62C */
-    int unk630;                         /* 0x630 */
-    float unk634;                       /* 0x634 */
-    int unk638;                         /* 0x638 */
-    char unk63C[0x648 - 0x63C];
-    int unk648;                         /* 0x648 */
-    cCollisionScrollSolid *coll;        /* 0x64C */
-    cDamageTake *take;                  /* 0x650 */
-    cDamageGive *give0;                 /* 0x654 */
-    cDamageGive *give1;                 /* 0x658 */
-} cOmb3;
+#include "godhand/cOmb3.h"
 
 extern const cCollBoxFaces D_00428718;
 
@@ -70,8 +44,8 @@ int func_001B3AB8(cOmb3 *self)
     self->base.hpMax = 75;
     self->base.hp = 75;
 
-    self->give0 = cDamageManage_CreateDamageGive(&D_00574380, 1, (struct cGameObj *)self);
-    if (self->give0 != 0) {
+    self->hitA = cDamageManage_CreateDamageGive(&D_00574380, 1, (struct cGameObj *)self);
+    if (self->hitA != 0) {
         cVec ofs;
         cOmBase *child;
 
@@ -84,23 +58,23 @@ int func_001B3AB8(cOmb3 *self)
             cVec rot;
 
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
-            cDamageUnit_AddDamageCollCylinder((cDamageUnit *)self->give0,
+            cDamageUnit_AddDamageCollCylinder((cDamageUnit *)self->hitA,
                                               (const struct cMatrix *)child->mtx,
                                               &ofs, &rot, size.y, size.x * 1.8f);
         }
-        self->give0->kind = 0x3E;
-        self->give0->power = 20;
-        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give0, 0);
+        self->hitA->kind = 0x3E;
+        self->hitA->power = 20;
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitA, 0);
         {
-            /* Through a local: self->give0-> at both stores is 365 words against retail's 363. */
-            cDamageGive *g = self->give0;
+            /* Through a local: self->hitA-> at both stores is 365 words against retail's 363. */
+            cDamageGive *g = self->hitA;
             g->unk44 = 0xF0;
             g->unk40 = 0;
         }
     }
 
-    self->give1 = cDamageManage_CreateDamageGive(&D_00574380, 0, (struct cGameObj *)self);
-    if (self->give1 != 0) {
+    self->hitB = cDamageManage_CreateDamageGive(&D_00574380, 0, (struct cGameObj *)self);
+    if (self->hitB != 0) {
         cVec ofs;
         cOmBase *child;
 
@@ -113,16 +87,16 @@ int func_001B3AB8(cOmb3 *self)
             cVec rot;
 
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
-            cDamageUnit_AddDamageCollCylinder((cDamageUnit *)self->give1,
+            cDamageUnit_AddDamageCollCylinder((cDamageUnit *)self->hitB,
                                               (const struct cMatrix *)child->mtx,
                                               &ofs, &rot, size.y, size.x * 1.8f);
         }
-        self->give1->kind = 0x2F;
-        self->give1->power = 20;
-        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give1, 0);
+        self->hitB->kind = 0x2F;
+        self->hitB->power = 20;
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitB, 0);
         {
-            /* Through a local: self->give1-> at both stores is 365 words against retail's 363. */
-            cDamageGive *g = self->give1;
+            /* Through a local: self->hitB-> at both stores is 365 words against retail's 363. */
+            cDamageGive *g = self->hitB;
             g->unk44 = 0xF0;
             g->unk40 = 0;
         }
@@ -145,26 +119,26 @@ int func_001B3AB8(cOmb3 *self)
     }
 
     self->base.flags2 |= 0x108;
-    self->pointTbl = 0;
-    self->pointNum = 0;
-    self->nextPoint = 0;
-    self->unk60C = 0.06666667f;
-    self->unk610 = 0;
-    self->unk614 = 0.0044444446f;
-    self->unk618 = 0.0044444446f;
+    self->nodes = 0;
+    self->nodeNum = 0;
+    self->node = 0;
+    self->speedMax = 0.06666667f;
+    self->speed = 0;
+    self->accel = 0.0044444446f;
+    self->decel = 0.0044444446f;
     self->unk61C = 0.62831855f;
     self->unk620 = 0;
     self->unk624 = 0.0418879f;
     self->unk628 = 0.0418879f;
     self->unk62C = 90.0f;
     self->unk630 = 0;
-    self->unk634 = 150.0f;
-    self->unk638 = 0;
+    self->waitBase = 150.0f;
+    self->wait = 0;
     self->base.mode = 0;
     self->base.phase = 0;
     self->base.step = 0;
-    self->unk648 = 0;
-    self->unk600 |= 4;
+    self->se = 0;
+    self->pathFlags |= 4;
 
     cOmBase_setMeshDispFromLayer(&self->base, 0, 1);
     cOmBase_setMeshDispFromLayer(&self->base, 1, 1);

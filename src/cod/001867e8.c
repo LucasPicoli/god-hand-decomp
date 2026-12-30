@@ -189,9 +189,6 @@ typedef struct DoorBoxHost {
     cCollisionScrollSolid *collision;   /* 0x77C collision body */
 } DoorBoxHost;
 
-typedef struct { char b[0x60]; } cDoorBoxAxes;
-typedef struct { cVec v[6]; } cDoorBoxVecs;
-
 static __inline__ void door_vec(cVec *v, float x, float y, float z, float w) {
     v->x = x;
     v->y = y;
@@ -201,14 +198,14 @@ static __inline__ void door_vec(cVec *v, float x, float y, float z, float w) {
 
 /* Register the door's solid box with the collision list: the box centre
  * is the door size plus a margin, the half extents are half the height,
- * and the axes are copied from the shared table. */
+ * and the six faces are copied from the shared table. */
 __attribute__((section(".text.cOmDoor_setObjCollisionCenterOnly")))
 void cOmDoor_setObjCollisionCenterOnly(DoorBoxHost *self) {
     cVec center;
     cVec half;
     cVec zero;
     float *mtx;
-    cDoorBoxVecs ax;
+    cCollBoxFaces faces;
     float sx = self->size[0];
     float sy = self->size[1];
 
@@ -216,11 +213,13 @@ void cOmDoor_setObjCollisionCenterOnly(DoorBoxHost *self) {
     VU0_VADDX_XYZ_MEM(&center, 0, 0.1f);
     door_vec(&half, 0, sy * 0.5f, 0, 1.0f);
     door_vec(&zero, 0, 0, 0, 1.0f);
-    *(cDoorBoxAxes *)&ax = *(cDoorBoxAxes *)D_004293C0;
+    /* cast: D_004293C0 is declared as bytes (globals.h) */
+    faces = *(const cCollBoxFaces *)D_004293C0;
     mtx = self->base.mtx;
     self->collision = func_0012EAD8(&D_005CAE50, self, mtx, &half, &zero,
-                                    &center, &ax.v[0], &ax.v[1], &ax.v[2], &ax.v[3],
-                                    &ax.v[4], &ax.v[5]);
+                                    &center, &faces.face[0], &faces.face[1], &faces.face[2],
+                                        &faces.face[3],
+                                    &faces.face[4], &faces.face[5]);
 }
 
 /* sn-2.95.3-136 */

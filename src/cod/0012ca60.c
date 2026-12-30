@@ -118,12 +118,12 @@ void func_0014D7D0(cModel *self)
 {
     char frame[0x10];
     cModelNode *node;
-    cMeshData *data;
+    cScrHeader *data;
     int multi;
 
     node = cModel_getMeshPtr(self, 0);
     *(int *)frame = (int)(data = node->data);
-    multi = data->num >= 2;
+    multi = data->partNum >= 2;
     if (multi) {
         self->layerForce = 0x16;
     } else {

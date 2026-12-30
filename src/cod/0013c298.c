@@ -6,6 +6,7 @@
 #include "godhand/cCockAlert.h"
 #include "godhand/cCockMess.h"
 #include "godhand/cSaveManager.h"
+#include "godhand/cTaskManager.h"
 
 extern void func_002BF708(ScenarioCursor *self);
 extern void SysFlags_saveAndFreeze(ScenarioCursor *self);
@@ -48,20 +49,12 @@ void OwnerObj_destroyOwned2(OwnerObj *self, int flags) {
     func_002FBE28(self, flags);
 }
 
-#define POOL_WORK_SIZE 0x58
-
-typedef struct TaskPool {
-    char *works;                        /* 0x00 */
-    char unk04[8];
-    unsigned short count;               /* 0x0C */
-} TaskPool;
-
-/* Run func_002D5790 on every work record of a pool: works array at +0, count at +0xC. */
+/* Run func_002D5790 on every work record of a pool: a cTaskManager's works and count. */
 __attribute__((section(".text.TaskPool_runAll")))
-void TaskPool_runAll(TaskPool *self) {
+void TaskPool_runAll(cTaskManager *self) {
     unsigned int i;
     for (i = 0; i < self->count; i++)
-        func_002D5790(self->works + i * POOL_WORK_SIZE);
+        func_002D5790(self->works + i * TASKMGR_WORK_SIZE);
 }
 
 /* Restart the animation and refill the 3 entry pointers at 0x90 from cIDBase_getIDWork. */

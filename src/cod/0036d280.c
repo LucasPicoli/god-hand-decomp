@@ -1,13 +1,6 @@
 /* cygnus-2.96: m2vlib_InitWork, fits as many 0x700-byte entries as the work area allows and clears them. */
 #include "godhand/newlibString.h"
-
-typedef struct {
-    char pad0[0x40];
-    int count;   /* 0x40 */
-    char *work;  /* 0x44 */
-} EntPool;
-
-extern EntPool D_0076A590;
+#include "godhand/M2vHn.h"
 
 __attribute__((section(".text.m2vlib_InitWork")))
 void *m2vlib_InitWork(int n, int work, unsigned int size)

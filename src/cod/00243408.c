@@ -9,8 +9,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 
-struct EmWeaponHolder;
-extern void EmWeaponHolder_dropWeapons(struct EmWeaponHolder *self, unsigned int count, int arg);
+extern void EmWeaponHolder_dropWeapons(cEm00 *self, unsigned int count, int arg);
 
 #define EM_BOB_STEP             0.17453292f /* 10 degrees per frame */
 #define EM_BOB_HEIGHT           0.02f
@@ -89,7 +88,7 @@ void func_00243408(cEm00 *self)
         if (self->seqFlags & (GAMEOBJ_MOTION_END | GAMEOBJ_MOTION_LOOP)) {
             if (self->timerA != 0) {
                 self->timerA = 0;
-                EmWeaponHolder_dropWeapons((struct EmWeaponHolder *)self, 1, 0);
+                EmWeaponHolder_dropWeapons(self, 1, 0);
             }
         } else {
             self->timerA = 1;
@@ -128,10 +127,10 @@ void func_00243408(cEm00 *self)
             if (self->timerA != 0) {
                 self->timerA = 0;
                 if (self->seqFlags & GAMEOBJ_MOTION_END) {
-                    EmWeaponHolder_dropWeapons((struct EmWeaponHolder *)self, 1, 0);
+                    EmWeaponHolder_dropWeapons(self, 1, 0);
                 }
                 if (self->seqFlags & GAMEOBJ_MOTION_LOOP) {
-                    EmWeaponHolder_dropWeapons((struct EmWeaponHolder *)self, 1, 0);
+                    EmWeaponHolder_dropWeapons(self, 1, 0);
                 }
             }
         } else {

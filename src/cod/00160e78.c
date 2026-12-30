@@ -12,6 +12,7 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/adxmThread.h"
+#include "godhand/cTaskWork.h"
 
 extern int cSaveLoad_openSave(void *p, int a1);
 extern char D_00747A88[];
@@ -195,24 +196,15 @@ void func_001EE6C8(char *a0, unsigned short a1) {
 }
 
 /* sn-2.95.3-136 matched TU. */
-struct s_002D5A48 {
-    int *field_0;
-    int field_4;
-    int pad_8;
-    short field_C;
-};
-
-
-
 
 __attribute__((section(".text.func_002D5990")))
-void func_002D5990(struct s_002D5A48 *a0)
+void func_002D5990(cTaskWork *a0)
 {
-    a0->field_C = 2;
-    if (a0->field_4 != -1) {
-        ChangeThreadPriority(a0->field_4, 1);
-        SignalSema(a0->field_0[10]);
-        a0->field_4 = -1;
+    a0->running = 2;
+    if (a0->tid != TASKWORK_NO_THREAD) {
+        ChangeThreadPriority(a0->tid, 1);
+        SignalSema(a0->owner[TASKWORK_SEMA_WORD]);
+        a0->tid = TASKWORK_NO_THREAD;
         ExitDeleteThread();
     }
 }

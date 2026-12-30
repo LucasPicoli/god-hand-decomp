@@ -3410,6 +3410,7 @@
 !include/godhand/cOmSetParam.h
 !include/godhand/cOmDamageBox.h
 !include/godhand/cOmBreakable.h
+!include/godhand/cOm59.h
 !include/godhand/adxHdr.h
 !include/godhand/SfdYuv.h
 !include/godhand/sftimTrk.h
@@ -5111,6 +5112,9 @@
 !src/cod/002a0940.c
 !src/cod/0029f7d8.c
 !include/godhand/StdStringInl.h
+!include/godhand/cAreaFx.h
+!include/godhand/turnObj.h
+!include/godhand/arrayObj.h
 !include/godhand/fdlibm.h
 !include/godhand/sceFs.h
 !include/godhand/typeinfo.h
