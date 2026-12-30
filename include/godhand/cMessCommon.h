@@ -43,6 +43,8 @@ typedef struct ScriptCmd {
 /* Length in script ticks of one command (definition in 0012cae0.c). */
 int cScriptCmd_getTicks(ScriptCmd *cmd);
 
+int cMessCommon_isHighCodeEnd(unsigned short code);    /* 0012b5c0.c */
+
 int func_002AF348(int value);           /* definition in 001e6780.c */
 int func_002AF380(unsigned short id);   /* definition in 002af380.c */
 

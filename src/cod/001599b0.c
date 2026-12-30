@@ -1,95 +1,69 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cMessDrawFont.h"
+#include "godhand/RecTrack.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 
 extern unsigned int cMessCommon_getCodeSize(unsigned int code);
-extern void func_002B04C0(cMessDrawFont *self, unsigned short *text, void *arg);
-extern float cMessDrawFont_measureCode(cMessDrawFont *self, unsigned short *text, void *arg);
-extern float func_002B0A58(cMessDrawFont *self, unsigned short *text, void *arg);
+extern float func_002B0A58(cMessDrawFont *self, unsigned short *text, float *scale);
 extern void cOmDoor_setObjCollision(void *self);
 
-/* Decode one record header: store the kind (bits 12..15 of the first word); kinds 1, 3 and 5 point the output at the record's table in the blob, reset it when the record has fewer than 2 entries, otherwise step to the first entry, read its first value and let QuantBox_decodeBounds start the decode; any other kind keeps the record's float. */
-#define REC_KIND_BYTES   1
-#define REC_KIND_SHORTS  3
-#define REC_KIND_SHORTS2 5
-
-typedef struct RecIn {
-    unsigned int hdr;                   /* 0x00 bits 12..15 kind, bits 16..31 entry count */
-    int dataOff;                        /* 0x04 */
-    union {
-        int off;                        /* 0x08 data offset from the blob */
-        float value;
-    } u;
-} RecIn;
-
-typedef struct RecOut {
-    unsigned char kind;                 /* 0x00 */
-    char unk01[3];
-    char *src;                          /* 0x04 data block */
-    char *cur;                          /* 0x08 current entry */
-    unsigned short pos;                 /* 0x0C */
-    unsigned short first;               /* 0x0E first entry value */
-    union {
-        int zero;
-        float value;
-    } u;                                /* 0x10 */
-} RecOut;
-
-extern void QuantBox_decodeBounds(RecOut *out);
-
+/* Decode one record header: store the kind (bits 12..15 of the first word). Kinds 1, 3 and 5 point
+ * the track at the record's keys in the blob, clear it when there are fewer than 2, and otherwise
+ * step to the first key and let QuantBox_decodeBounds read its values. Any other kind keeps the
+ * record's constant. */
 __attribute__((section(".text.RecDecode_readHeader")))
-void RecDecode_readHeader(RecOut *out, char *blob, RecIn *in)
+void RecDecode_readHeader(RecTrack *out, char *blob, RecHdr *in)
 {
     int kind = (in->hdr >> 12) & 0xF;
     char *p;
     char *q;
     out->kind = kind;
     switch ((unsigned char)kind) {
-    case REC_KIND_BYTES:
+    case RECTRACK_KIND_BYTES:
         p = blob + in->u.off;
         out->src = p;
         out->cur = p + 0xC;
-        if (((unsigned short *)in)[1] < 2) {
+        if (((unsigned short *)&in->hdr)[1] < 2) {
             goto clear;
         }
-        out->pos = 0;
+        out->t0 = 0;
         out->cur = p + 0x10;
-        out->first = *(unsigned char *)(p + 0x10);
+        out->t1 = *(unsigned char *)(p + 0x10);
         QuantBox_decodeBounds(out);
         break;
-    case REC_KIND_SHORTS:
+    case RECTRACK_KIND_SHORTS:
         p = blob + in->u.off;
         out->src = p;
         out->cur = p + 0x18;
-        if (((unsigned short *)in)[1] < 2) {
+        if (((unsigned short *)&in->hdr)[1] < 2) {
             goto clear;
         }
-        out->pos = 0;
+        out->t0 = 0;
         out->cur = p + 0x20;
-        out->first = *(unsigned short *)(p + 0x20);
+        out->t1 = *(unsigned short *)(p + 0x20);
         QuantBox_decodeBounds(out);
         break;
-    case REC_KIND_SHORTS2:
+    case RECTRACK_KIND_SHORTS2:
         q = blob + in->u.off;
         out->cur = q;
-        if (((unsigned short *)in)[1] < 2) {
+        if (((unsigned short *)&in->hdr)[1] < 2) {
             goto clear;
         }
-        out->pos = 0;
+        out->t0 = 0;
         out->cur = q + 0x10;
-        out->first = *(unsigned short *)(q + 0x10);
+        out->t1 = *(unsigned short *)(q + 0x10);
         QuantBox_decodeBounds(out);
         break;
     clear:
         out->kind = 0;
-        out->u.zero = 0;
+        out->v0 = 0.0f;
         break;
     case 0:
     default:
-        out->u.value = in->u.value;
+        out->v0 = in->u.value;
         break;
     }
 }
@@ -104,7 +78,8 @@ void RecDecode_readHeader(RecOut *out, char *blob, RecIn *in)
 
 
 __attribute__((section(".text.cMessDrawFont_measureText")))
-unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *text, void *arg, float *width, float *height)
+unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *text,
+                                          cMessDrawFrame *frame, float *width, float *height)
 {
     float w;
     float h;
@@ -116,8 +91,8 @@ unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *t
 plain:
     *width += self->unk2C[0] * self->zoomX;
 glyph:
-    do { w = cMessDrawFont_measureCode(self, text, arg); } while (0);
-    h = func_002B0A58(self, text, arg);
+    do { w = cMessDrawFont_measureCode(self, text, &frame->scale); } while (0);
+    h = func_002B0A58(self, text, &frame->scale);
     if (w != z) {
         *width += w;
     }
@@ -129,7 +104,7 @@ test:
     if ((*text >> 15) == 0) {
         goto plain;
     }
-    func_002B04C0(self, text, arg);
+    func_002B04C0(self, text, frame);
     if (cMessCommon_isHighCodeEnd(*text) == 0) {
         goto glyph;
     }

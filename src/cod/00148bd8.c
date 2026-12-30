@@ -7,6 +7,7 @@
 #include "godhand/debugPrint.h"
 #include "godhand/gameWork.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cFont.h"
 
 extern void func_001D5690(void *a0, int a1);
 extern void SetBlendField820_1D5B90(void *a0, int a1);
@@ -17,14 +18,14 @@ extern int D_004664A0;
 
 
 __attribute__((section(".text.func_002A52E8")))
-void func_002A52E8(int a0, unsigned int col)
+void func_002A52E8(cFont *self, unsigned int col)
 {
     char *p;
     float f;
     int q;
     long v;
 
-    p = func_002A4F30(a0, 0x30);
+    p = func_002A4F30((int)self, 0x30);
     if (p != 0) {
         f = 1.0f;
         q = *(int *)&f;

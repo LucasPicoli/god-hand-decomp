@@ -17,6 +17,11 @@ typedef struct cModelTexHead {
 
 /* Build self's mesh nodes from a model script and its texture file (00149738.cc). */
 int cModel_setupModel(cModel *self, cModelScript *script, char *tex, int arg, int kind);
+/* Put every part back in the script's base pose (00158198.cc). */
+#ifdef __cplusplus
+extern "C"
+#endif
+void func_00158198(cModel *self);
 /* Drop the model's meshes (00149be8.c) and parts (00149e60.c). */
 void cModel_removeMesh(cModel *self);
 void func_00149E60(cModel *self);

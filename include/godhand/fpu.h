@@ -50,6 +50,13 @@ static __inline__ float fpu_absInPlace(float x)
  * cEmSetParam_updateSetDataPos). */
 #define FPU_MFC1(dst, src) __asm__ volatile("mfc1 %0, %1" : "=r"(dst) : "f"(src))
 
+/* n + 1 unless a == b: the last step of rounding up, as retail has it (0x159B1C to 0x159B2C in
+ * func_00159AD0): c.eq.s, nop, then bc1tl over the addiu with a nop in its slot. No other bc1tl or
+ * bc1fl in the game has a nop slot, so we take it for hand-written assembly. */
+#define FPU_INC_IF_NE_S(n, a, b)                                                      \
+    __asm__ volatile(".set push\n.set noreorder\nc.eq.s %1, %2\nnop\nbc1tl 1f\nnop\n" \
+                     "addiu %0, %0, 1\n1:\n.set pop" : "+r"(n) : "f"(a), "f"(b))
+
 /* f truncated to an integer, 0 when f is negative. Retail converts in place, then moves the bits
  * out (cvt.w.s $f1, $f1 at 0x2D8094 in func_002D8070, then mfc1). Each caller's comment gives
  * its figure with another form at the call. */

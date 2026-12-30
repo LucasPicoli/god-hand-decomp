@@ -755,6 +755,7 @@ RoundFloat = 0x00157498; // type:func
 Forward1574F0_157540 = 0x00157540; // type:func
 setMotionInfo = 0x00157568; // type:func reflection
 moveMotion = 0x00157C18; // type:func reflection
+func_00158198 = 0x00158198; // type:func
 SetMotionStep = 0x00158288; // type:func
 func_001582A0 = 0x001582A0; // type:func
 GetField_2_158CC8 = 0x00158CC8; // type:func

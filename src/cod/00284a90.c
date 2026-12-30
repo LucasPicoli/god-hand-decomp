@@ -1,6 +1,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cIDManager.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cFont.h"
 
 extern int D_00448CA0;
 extern int D_00448E20;
@@ -46,15 +47,17 @@ void ResetAltStateVtable_289788(int a0, int a1) {
 }
 
 __attribute__((section(".text.BuildGifPacket_2A5930")))
-void BuildGifPacket_2A5930(int a0) {
+void BuildGifPacket_2A5930(cFont *self) {
     int *t0;
-    t0 = func_002A4F30(a0, 0x10);
+    /* (char *): the definition takes char * */
+    t0 = func_002A4F30((char *)self, 0x10);
     if (t0 != 0) {
         *(long *)((char *)t0 + 0x0) = 0x70000000;
         *(int *)((char *)t0 + 0x8) = 0x11000000;
         *(int *)((char *)t0 + 0xC) = 0;
-        func_0031A650(D_00754C80, *(int *)((char *)a0 + 0x2A060),
-                      *(int *)((char *)a0 + 0x2A064), *(void **)((char *)a0 + 0x2A050), t0);
+        /* (void *): state.kind is an int */
+        func_0031A650(D_00754C80, self->state.phase, self->state.phaseArg,
+                      (void *)self->state.kind, t0);
     }
 }
 

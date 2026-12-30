@@ -1,13 +1,12 @@
 #include "godhand/cMessDrawFontCode.h"
+#include "godhand/cMessDrawFont.h"
+#include "godhand/cMessCommon.h"
 
 extern unsigned short *cMessage_getRubyAddr(int mess, unsigned short id);
-extern unsigned short *func_002AFC48(cMessDrawFont *self, float x, float y, unsigned short *msg,
-                                     unsigned short *cur, unsigned short *ruby, float *scale, int left);
-extern float cMessDrawFont_measureCode(cMessDrawFont *self, unsigned short *text, float *scale);
-extern int cScriptCmd_getTicks(unsigned short *text);
 
 __attribute__((section(".text.func_002AFED0")))
-void func_002AFED0(cMessDrawFont *self, unsigned short id, float x, float y, float *scale, int n)
+void func_002AFED0(cMessDrawFont *self, unsigned short id, float x, float y, cMessDrawFrame *frame,
+                   int n)
 {
     unsigned short *p;
     unsigned short *msg;
@@ -24,13 +23,13 @@ void func_002AFED0(cMessDrawFont *self, unsigned short id, float x, float y, flo
                 break;
             }
         } else {
-            ruby = func_002AFC48(self, x, y, msg, p, ruby, scale, n - count);
+            ruby = func_002AFC48(self, x, y, msg, p, ruby, frame, n - count);
         }
-        w = cMessDrawFont_measureCode(self, p, scale);
+        w = cMessDrawFont_measureCode(self, p, &frame->scale);
         if (w != 0.0f) {
             x += w + self->unk2C[0] * self->zoomX;
         }
-        count += cScriptCmd_getTicks(p);
+        count += cScriptCmd_getTicks((ScriptCmd *)p);
         p += cMessCommon_getCodeSize(*p);
     }
 }

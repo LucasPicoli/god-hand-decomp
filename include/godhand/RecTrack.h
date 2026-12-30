@@ -27,4 +27,21 @@ typedef struct RecTrack {
     float tanOut;                       /* 0x1C */
 } RecTrack;
 
+/* The record header the cursor is set up from. */
+typedef struct RecHdr {
+    unsigned int hdr;                   /* 0x00 bits 12..15 kind, bits 16..31 entry count */
+    int dataOff;                        /* 0x04 */
+    union {
+        int off;                        /* 0x08 kinds 1, 3 and 5: data offset from the blob */
+        float value;                    /* 0x08 any other kind: the constant value */
+    } u;
+} RecHdr;
+
+/* Fill the cursor from the record header in (001599b0.c). */
+void RecDecode_readHeader(RecTrack *out, char *blob, RecHdr *in);
+/* Read the values at the cursor's key (00159da0.c). */
+void QuantBox_decodeBounds(RecTrack *self);
+/* The track's value at time t (00159ad0.c). */
+float func_00159AD0(RecTrack *self, char *blob, RecHdr *in, float t);
+
 #endif

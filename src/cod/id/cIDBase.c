@@ -1,4 +1,5 @@
 /* TU: cIDBase [id] - recovered C++ class. */
+#include "godhand/cFont.h"
 #include "godhand/vu0.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cIDBase.h"
@@ -10,7 +11,6 @@
  * scheduler floats the D_003C2384 load above them and the bytes change. */
 extern void cIDBase_clear(cIDBaseObj *self);
 extern int cIDBase_setWorkFromData(cIDBaseObj *self, void *data);
-extern void cIDBase_resetAnim(cIDBaseObj *self);
 /* Load resource `resNo` and build the entry table from it. 1 on success. */
 __attribute__((section(".text.cIDBase_initialize")))
 int cIDBase_initialize(cIDBaseObj *self, int resNo, int id)
@@ -62,11 +62,6 @@ void cIDBase_setDispFamily(cIDBaseObj *self, int id, int show)
 }
 
 extern void cIDBase_calcEntries(cIDBaseObj *self);
-extern void func_002ABDC0(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void cIDBase_stepMoveAnim(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002AC1C0(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void IdEnt_stepCurveRotation(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002AC378(cIDBaseObj *self, cIDBaseEnt *ent);
 /* One frame: lay out the entries, advance the frame counter (wraps at
  * IDBASE_FRAME_MAX), step each entry, and post a message once an icon entry
  * (kind 4) with a message id has been shown. */
@@ -106,7 +101,6 @@ void cIDBase_move(cIDBaseObj *self)
     }
 }
 
-extern void *D_003C2380;
 extern int D_005E7510;
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cMessDrawFont_setEnvInit(void *a0);
@@ -133,11 +127,12 @@ void cIDBase_trans(cIDBaseObj *self)
         int mode = *(int *)(g + 0x56C);
         if (mode == 0) {
             void *t = SearchData(self->packed, D_0044AF20, 0);
-            cFont_setTextureAddr(D_003C2380, 3, t, SearchData(self->packed, D_0044AF28, 0));
+            cFont_setTextureAddr(D_003C2380.font, 3, t, SearchData(self->packed, D_0044AF28, 0));
         } else if (mode >= 0) {
             if (mode < 7) {
                 void *t = SearchData(*(void **)(g + 0x558), D_0044AF20, 0);
-                cFont_setTextureAddr(D_003C2380, 3, t, SearchData(self->packed, D_0044AF28, 0));
+                cFont_setTextureAddr(D_003C2380.font, 3, t,
+                                     SearchData(self->packed, D_0044AF28, 0));
             }
         }
         *(void **)(D_003C23A4 + 0x8) = SearchData(self->packed, D_0044AF30, 0);

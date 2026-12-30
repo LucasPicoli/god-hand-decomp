@@ -12,7 +12,7 @@ float func_002B1168(cMessDrawFont *self, int id, float *scale)
     text = cMessage_getMessageAddr(D_003C23A4, id);
     goto check;
     do {
-        ch = (float)func_002A4B88(D_003C2380, *text) * (*scale * self->charH * self->zoomY);
+        ch = (float)func_002A4B88(D_003C2380.font, *text) * (*scale * self->charH * self->zoomY);
         if (h < ch) {
             h = ch;
         }

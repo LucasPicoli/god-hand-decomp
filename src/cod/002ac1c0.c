@@ -1,4 +1,5 @@
 /* sn-2.95.3-136: func_002AC1C0, cIDBase scale animation step: plays the source record's scale keys, looping or stopping at the last key. */
+#include "godhand/cIDBase.h"
 typedef struct {
     char unk0[8];
     short frame;
@@ -32,8 +33,9 @@ typedef struct {
 extern float Curve_sample(void *obj, int frame, int keyNum, void *part);
 
 __attribute__((section(".text.func_002AC1C0")))
-void func_002AC1C0(void *self, IdEntView *ent)
+void func_002AC1C0(cIDBaseObj *self, cIDBaseEnt *base)
 {
+    IdEntView *ent = (IdEntView *)base;
     IdSrcView *src = ent->src;
     int n;
     short last;

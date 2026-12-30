@@ -10,7 +10,6 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cIDBase.h"
 
-extern void cIDBase_resetAnim(void *self);
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
@@ -128,7 +127,7 @@ void IdDispObj_constructKind9(cSubScrBonus *self)
     if (func_00161500(&self->obj, D_0041F1F0) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
-        cIDBase_resetAnim(self);
+        cIDBase_resetAnim(&self->obj.base);
         self->obj.base.playing = 1;
         self->obj.result = 6;
         self->obj.state = 0;

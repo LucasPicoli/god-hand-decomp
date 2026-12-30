@@ -595,6 +595,7 @@
 !src/cod/002af688.c
 !src/cod/002af698.c
 !src/cod/002af720.c
+!src/cod/002af728.c
 !src/cod/002afc08.c
 !src/cod/002b22e0.c
 !src/cod/002b2580.c
@@ -1804,6 +1805,7 @@
 !scripts/checks/carve_allowlist.sh
 !src/cod/0014ff80.c
 !src/cod/001574f0.c
+!src/cod/00158198.cc
 !src/cod/003079c8.c
 !src/cod/002d6d80.c
 !src/cod/0027fbe8.c
@@ -1927,6 +1929,7 @@
 !src/cod/00172570.c
 !src/cod/00172850.cc
 !src/cod/002ac5b0.c
+!src/cod/002ac9b8.c
 !src/cod/002a48a8.c
 !src/cod/00138470.c
 !src/cod/001fa080.c
@@ -3651,6 +3654,7 @@
 !src/cod/0028d3d8.c
 !src/cod/001e3858.c
 !src/cod/001599b0.c
+!src/cod/00159ad0.c
 !src/cod/00140c88.c
 !src/cod/00140e58.c
 !src/cod/001410a8.c
@@ -4085,6 +4089,7 @@
 !src/cod/00138ca8.c
 !src/cod/0013d400.c
 !src/cod/00140718.c
+!src/cod/00140860.cc
 !src/cod/00143998.c
 !src/cod/00143be8.c
 !src/cod/00144c90.c

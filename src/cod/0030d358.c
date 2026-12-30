@@ -76,9 +76,9 @@ void func_0030D358(void)
         break;
     }
     cDvd_CheckWaitFrame(&D_00583F20, handle);
-    /* (struct FontWork *), (struct MenuObj *): cMessDrawFontCode.h declares D_003C2380 and
-     * D_003C23A4 int */
-    func_002A4970((struct FontWork *)D_003C2380);
+    /* (struct FontWork *): 002a4970.c has its own view of cFont. (struct MenuObj *):
+     * cMessDrawFontCode.h declares D_003C23A4 int */
+    func_002A4970((struct FontWork *)D_003C2380.font);
     cMenu_loadDataTables((struct MenuObj *)D_003C23A4);
     *D_003C2384 = D_003C2388;
     cIDManager_systemInit(D_003C2388, SearchData(D_007474A0.langData, D_00450540, 0));

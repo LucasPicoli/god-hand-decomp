@@ -12,7 +12,6 @@
 #include "godhand/cIDBase.h"
 #include "godhand/capVu0.h"
 
-extern void cIDBase_resetAnim(void *self);
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);
 extern void CustomIDWork_ResetMoveOffsetPos(void *work);
 extern void CustomIDWork_ResetColorAnim(void *work);
@@ -40,7 +39,7 @@ void IdDispObj_construct(cSubScrGodReel *self)
     if (func_00161500(&self->obj, D_0041F378) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
-        cIDBase_resetAnim(self);
+        cIDBase_resetAnim(&self->obj.base);
         self->obj.base.playing = 1;
         cIDBase_setPackedMessData(&self->obj.base, IDOBJ_KIND, 1);
         self->obj.state = 0;

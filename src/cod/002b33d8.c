@@ -12,7 +12,7 @@ void func_002B33D8(char *self)
 
     if (*(int *)(self + 0x1C) == 0)
         return;
-    r = func_002A4C00(D_003C2380, **(unsigned short **)(self + 0x8C));
+    r = func_002A4C00(D_003C2380.font, **(unsigned short **)(self + 0x8C));
     t = *(int *)(self + 0x14);
     if ((((unsigned long)t >> 1) & 1UL) != 1UL || (((unsigned long)t >> 2) & 1UL) == 1UL || (r & 1)) {
         *(int *)(self + 0x14) |= 2;

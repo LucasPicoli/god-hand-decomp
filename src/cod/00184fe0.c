@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cMessDrawFont.h"
 
 extern void cOmBase_setDispMode(void *a0, int a1);
 extern void cOmBase_setDispModeLayers2E(void *a0, int a1);
 extern void cSpline_setBasePoint(void *a0, void *a1);
 extern void cSpline_getPoint(void *a0, void *a1, float a2);
-extern int D_003C23B0;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -77,32 +77,27 @@ void func_002EDEA0(void *a0, void *a1, void *a2, int a3) {
 
 
 __attribute__((section(".text.func_002B04C0")))
-int func_002B04C0(void *a0, void *a1, void *a2) {
-    char *ctx = (char *)a0;
-    unsigned short *p = (unsigned short *)a1;
-    char *out = (char *)a2;
-    unsigned short v = *p;
+int func_002B04C0(cMessDrawFont *self, unsigned short *text, cMessDrawFrame *frame) {
+    unsigned short v = *text;
     if ((v >> 15) == 0) return 0;
     switch (v & 0xFF00) {
     case 0xB000:
-        *(float *)out = (float)p[1] / 100.0f;
+        frame->scale = (float)text[1] / 100.0f;
         return 1;
     case 0xB200:
-        *(int *)(out + 4) = (p[1] << 16) | p[2];
+        frame->colour = (text[1] << 16) | text[2];
         return 1;
     case 0xB300:
-        *(int *)(out + 4) = *(int *)((char *)&D_003C23B0
-            + *(int *)(ctx + 0x50) * 4 + *(int *)(ctx + 0x4C) * 20);
+        frame->colour = D_003C23B0[self->unk4C[0]][self->unk4C[1]];
         return 1;
     case 0xB600:
-        *(int *)(out + 4) = *(int *)((char *)&D_003C23B0
-            + p[1] * 4 + *(int *)(ctx + 0x4C) * 20);
+        frame->colour = D_003C23B0[self->unk4C[0]][text[1]];
         return 1;
     case 0xB700:
-        *(int *)(out + 8) |= 1;
+        frame->unk8 |= 1;
         return 1;
     case 0xB800:
-        *(unsigned int *)(out + 8) &= 0xFFFFFFFE;
+        frame->unk8 &= 0xFFFFFFFE;
         return 1;
     }
     return 0;

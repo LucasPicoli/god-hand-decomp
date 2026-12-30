@@ -22,7 +22,6 @@ extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/player.h"
 extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_0012A8D8(void *a0);
-extern void cIDBase_resetAnim();
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

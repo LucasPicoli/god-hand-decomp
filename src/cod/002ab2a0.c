@@ -5,11 +5,6 @@
 
 extern unsigned char *D_003C23A4;
 extern void func_002AB9A8(cIDBaseObj *self, int a1);
-extern void func_002ABC18(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002ABC30(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002ABCE8(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002ABD30(cIDBaseObj *self, cIDBaseEnt *ent);
-extern void func_002ABD78(cIDBaseObj *self, cIDBaseEnt *ent);
 
 /* Place the message window for a message entry: copy its position and scale
  * into the message record and tell the draw side which font to use. */

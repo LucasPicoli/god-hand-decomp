@@ -2,17 +2,17 @@
 
 /* sn-2.95.3-136 candidate. */
 
+#include "godhand/cFont.h"
+#include "godhand/cMessDrawFont.h"
 extern void *cMessage_getMessageAddr(void *a, int b);
 extern void *D_003C23A4;
-extern void *D_003C2380;
 extern int Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(void *obj, int id);
 
-extern void func_002A52E8(void *d, int a);
 extern void func_002A53A8(void *d, int w, float x, float y, float z);
 
 
 __attribute__((section(".text.func_002B0208")))
-void func_002B0208(char *obj, float *prm)
+void func_002B0208(cMessDrawFont *self, cMessDrawFrame *frame)
 {
     unsigned int n;
     unsigned int i;
@@ -25,29 +25,29 @@ void func_002B0208(char *obj, float *prm)
     float x;
     float y;
 
-    x = *(float *)(obj + 0x88);
-    lim = *(int *)(obj + 0x6C);
-    y = *(float *)(obj + 0x8C);
-    val = Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(obj, *(int *)(obj + 0x64));
+    x = self->unk88;
+    lim = self->charNum;
+    y = self->unk8C;
+    val = Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(self, (int)self->cursor);
     n = func_002AF348(val);
     p = 1;
     for (i = 1; i < n; i++) p *= 10;
-    if ((*(int *)obj & 1) != 0) {
-        y += (*(float *)(obj + 0x38) + 12.0f) * *(float *)(obj + 0x48);
+    if ((self->flags & 1) != 0) {
+        y += (self->unk34[1] + 12.0f) * self->zoomY;
     }
     while (p != 0) {
         d = val / p;
         lim += 0x1E;
         w = ((unsigned short *)cMessage_getMessageAddr(D_003C23A4, 4))[d];
-        *(float *)((char *)D_003C2380 + 0x2A068) = prm[0] * *(float *)(obj + 0x3C) * *(float *)(obj + 0x44);
-        *(float *)((char *)D_003C2380 + 0x2A06C) = prm[0] * *(float *)(obj + 0x40) * *(float *)(obj + 0x48);
-        func_002A52E8(D_003C2380, ((int *)prm)[1]);
-        func_002A53A8(D_003C2380, w, x, y, 65535.0f);
-        r = func_002A4B20(D_003C2380, w);
-        x += (float)r * (prm[0] * *(float *)(obj + 0x3C) * *(float *)(obj + 0x44))
-             + *(float *)(obj + 0x2C) * *(float *)(obj + 0x44);
+        D_003C2380.font->state.unk18 = frame->scale * self->charW * self->zoomX;
+        D_003C2380.font->state.unk1C = frame->scale * self->charH * self->zoomY;
+        func_002A52E8(D_003C2380.font, frame->colour);
+        func_002A53A8(D_003C2380.font, w, x, y, 65535.0f);
+        r = func_002A4B20(D_003C2380.font, w);
+        x += (float)r * (frame->scale * self->charW * self->zoomX)
+             + self->unk2C[0] * self->zoomX;
         val -= d * p;
-        if (*(int *)(obj + 0x1C) < lim) break;
+        if (self->drawLimit < lim) break;
         p /= 10;
     }
 }
