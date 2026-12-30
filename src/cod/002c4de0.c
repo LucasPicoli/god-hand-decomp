@@ -2,8 +2,8 @@
 #include "godhand/cScenario.h"
 #include "godhand/gameWork.h"
 #include "godhand/cObjBase.h"
+#include "godhand/ptrVec.h"
 
-extern char D_00754C58[];
 extern void func_00319520(int);
 
 __attribute__((section(".text.cScenario_runExitFunc")))
@@ -19,7 +19,8 @@ void cScenario_runExitFunc(cScenario *self) {
 __attribute__((section(".text.cScenario_isOmBreak_2C51E8")))
 /* isOmBreak for the object with this packed name. */
 int cScenario_isOmBreak_2C51E8(cScenario *self, long name) {
-    return cScenario_isOmBreak(self, cObjBaseArray_SearchOM(D_00754C58, name));
+    /* (char *): &D_00754C58 is a PtrVecRef * here; cObjBaseArray_SearchOM takes a char * */
+    return cScenario_isOmBreak(self, cObjBaseArray_SearchOM((char *)&D_00754C58, name));
 }
 
 __attribute__((section(".text.ForwardListEntries_2C5470")))

@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmManage.h"
-
-extern char D_0076A880[];
+#include "godhand/sndBank.h"
 
 __attribute__((section(".text.strrev")))
 char *strrev(char *s) {
@@ -32,7 +31,7 @@ void SdeRpcClientInit(void) {
     int done;
     int i;
 
-    base = D_0076A880;
+    base = (char *)&D_0076A880; /* (char *): base is a char * here, for its raw offsets */
     do {
         status = sceSifBindRpc(base + 0xDC, 0x19720317, 0);
         if (status < 0) {

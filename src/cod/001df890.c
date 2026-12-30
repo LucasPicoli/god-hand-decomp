@@ -13,13 +13,12 @@
 #include "godhand/cDvd.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/roomStart.h"
 
-extern short D_00568240[];
 extern void ColiseumEmSelect_close(void);
 extern void ColiseumUi_StartFade(void *self, int mode);
 extern void func_001F44E0(void *self);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
-extern int IsEntryActive_1C2490(int entry);
 extern void func_001DECE0(void *work);
 extern void func_002E83D8(int a0, int a1, int a2, int a3, int t0);
 
@@ -39,8 +38,8 @@ void ColiseumBattle_stepEmSelectStart(ColiseumBattle *self)
         break;
     case 1:
         if ((D_0074748C >> 2) & 1) {
-            D_00568240[8] = 0;
-            D_00568240[9] = 0;
+            D_00568240.rankA = 0;
+            D_00568240.rankB = 0;
             self->flags |= COLISEUM_FLAG_ENTERED;
             func_001F44E0(self);
             self->state = self->state + 1;

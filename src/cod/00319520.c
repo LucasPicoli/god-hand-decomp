@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cCamManager.h"
 
 extern void cParts_setRotationOrder(void *a0, int a1);
-extern void cModel_calcParts(void *a0);
 extern void VecRotVec(void *a0, void *a1, void *a2, int a3);
-extern char *D_005CAFF0;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -36,7 +36,7 @@ void func_00319520(char *self)
     }
     if ((*(int *)(*(char **)(self + 0x320) + 0x34) & 0x4000000) != 0) {
         float *d = (float *)(self + 0x100);
-        float *s = (float *)(D_005CAFF0 + 0x220);
+        float *s = &D_005CAFF0->rot.x;
 
         if (d != s) {
             d[0] = s[0];
@@ -45,14 +45,16 @@ void func_00319520(char *self)
         }
         cParts_setRotationOrder(self, 4);
         if ((*(int *)(self + 0x250) & 0x200000) == 0) {
-            cModel_calcParts(self);
+            /* (cModel *): self is a char * here, for its raw offsets */
+            cModel_calcParts((cModel *)self);
         }
     }
     if ((*(int *)(*(char **)(self + 0x320) + 0x34) & 0x2000000) != 0) {
-        *(float *)(self + 0x104) = *(float *)(D_005CAFF0 + 0x224);
+        *(float *)(self + 0x104) = D_005CAFF0->rot.y;
         cParts_setRotationOrder(self, 4);
         if ((*(int *)(self + 0x250) & 0x200000) == 0) {
-            cModel_calcParts(self);
+            /* (cModel *): self is a char * here, for its raw offsets */
+            cModel_calcParts((cModel *)self);
         }
     }
     fl = *(int *)(*(char **)(self + 0x320) + 0x34);
@@ -73,7 +75,7 @@ void func_00319520(char *self)
         b1 = buf + 0x10;
         VU0_LQC2(4, D_003BD8C0, 0x0);
         VU0_SQC2(4, buf, 0x20);
-        VecRotVec(b1, w, D_005CAFF0 + 0x220, 0);
+        VecRotVec(b1, w, &D_005CAFF0->rot, 0);
         {
             char *m = *(char **)(self + 0x320);
             float x;
@@ -114,7 +116,7 @@ void func_00319520(char *self)
         VU0_SQC2(4, buf, 0x50);
         {
             char *pf0 = *(char **)(self + 0xF0);
-            char *cam = D_005CAFF0 + 0x210;
+            cVec *cam = &D_005CAFF0->eye;
 
             VU0_SQC2_VF0(buf, 0x80);
             VU0_LQC2(4, pf0, 0x0);

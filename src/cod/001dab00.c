@@ -1,14 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cSnd.h"
+#include "godhand/Poker.h"
 
 extern int Casino_randRange(void *self, int lo, int hi);
-extern void func_001DBE18(void *a0, void *a1);
-extern void func_001D6EC8(void *a0, int a1);
-extern void func_001D6DD0(void *a0, int a1);
-extern void SetField_56_1DEBE8(void *a0, int a1);
-extern float D_00568160[];
-extern float D_005681C0[];
 
 static __inline__ unsigned char TickDown(int *p) {
     if (*p == 0) {
@@ -63,15 +58,17 @@ void Casino_stepSlotPick(char *s0) {
                 *(char **)(s0 + 0x3008) = p;
                 *(int *)(p + 4) &= ~1;
             } else {
-                func_001DBE18(s0, s0 + 0x3008);
+                /* (Poker *): s0 is the table, held as a char * */
+                func_001DBE18((Poker *)s0, &((Poker *)s0)->hand[1]);
             }
-            func_001D6EC8(*(char **)(s0 + 0x3008), 0);
+            /* (Poker *): s0 is the table, held as a char * */
+            func_001D6EC8(((Poker *)s0)->hand[1], 0);
             g1 = *(char **)*(char **)(s0 + 0x3008);
             *(int *)(g1 + 0x250) = *(int *)(g1 + 0x250) | 2;
             ob = *(char **)*(char **)(s0 + 0x3008);
             vt = *(char **)(ob + 0x214);
             fp = *(void (**)())(vt + 0x74);
-            fp(ob + *(short *)(vt + 0x70), D_00568160);
+            fp(ob + *(short *)(vt + 0x70), &D_00568160);
             *(unsigned char *)(s0 + 0x3025) = *(unsigned char *)(s0 + 0x3025) + 1;
         }
         break;
@@ -91,8 +88,8 @@ void Casino_stepSlotPick(char *s0) {
         float r1;
         char *d1;
         int n;
-        r0 = t * (D_005681C0[4] - D_00568160[0]) + D_00568160[0];
-        r1 = t * (D_005681C0[5] - D_00568160[1]) + D_00568160[1];
+        r0 = t * (D_005681C0[1].x - D_00568160.x) + D_00568160.x;
+        r1 = t * (D_005681C0[1].y - D_00568160.y) + D_00568160.y;
         d1 = *(char **)(*(char **)*(char **)(s0 + 0x3008) + 0xF0);
         *(float *)d1 = r0;
         {
@@ -111,7 +108,8 @@ void Casino_stepSlotPick(char *s0) {
     case 4:
         ok = TickDown((int *)(s0 + 0x3028));
         if (ok) {
-            func_001D6DD0(*(char **)(s0 + 0x3008), 1);
+            /* (Poker *): s0 is the table, held as a char * */
+            func_001D6DD0(((Poker *)s0)->hand[1], 1);
             cSnd_SeCall_2CBA48(&D_005FEE00, 2, 1, *(cObj **)*(char **)(s0 + 0x3008), 0, 0, 0, 0);
             *(unsigned char *)(s0 + 0x3025) = *(unsigned char *)(s0 + 0x3025) + 1;
         }

@@ -1,12 +1,11 @@
 /* ee-2.9-990721 matched TU. */
-
-extern char *D_00754C38;
+#include "godhand/sideCounter.h"
 
 __attribute__((section(".text.cScrArray_SearchScroll")))
 void *cScrArray_SearchScroll(void *a0, long key) {
-    char **end = *(char ***)(D_00754C38 + 0x8);
-    char **p = *(char ***)(D_00754C38 + 0x4);
-    char **lim;
+    void **end = D_00754C38.list.v->end;
+    void **p = D_00754C38.list.v->begin;
+    void **lim;
     char *s;
     if (p < end) {
         lim = end;

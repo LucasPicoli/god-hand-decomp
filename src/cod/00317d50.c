@@ -1,12 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 
+/* This file calls the constructor, whose name the typedef would take. */
+#define COBJBASE_NO_TYPEDEF
 #include "godhand/vu0.h"
 #include "godhand/cObj30E0.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
-
-extern int D_00747A34;
-extern void *cObjBase(void *self);
+#include "godhand/cObj21C0.h"
+#include "godhand/cObjBase.h"
 
 /* sn-2.95.3-136 with -fno-gcse (gcse hoists obj + 0x3000 above the first
  * loop and shares one -1 between the loops; retail does neither). Cloned
@@ -47,7 +48,8 @@ void *ObjFactory_create600(void)
         goto none;
     func_003A52F0(obj, 0, COBJ30E0_SIZE);
     self = obj;
-    cObjBase(self);
+    /* (struct cObjBase *): cObj30E0 derives from cObjBase */
+    cObjBase((struct cObjBase *)self);
     self->vt = D_0044B528;
     e = self->ent;
     n = COBJ30E0_ENT_NUM - 1;
@@ -133,7 +135,8 @@ void *ObjFactory_create30E0Default(void)
         goto none;
     func_003A52F0(obj, 0, COBJ30E0_SIZE);
     self = obj;
-    cObjBase(self);
+    /* (struct cObjBase *): cObj30E0 derives from cObjBase */
+    cObjBase((struct cObjBase *)self);
     self->vt = D_0044B528;
     e = self->ent;
     n = COBJ30E0_ENT_NUM - 1;

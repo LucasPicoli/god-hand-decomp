@@ -2,9 +2,9 @@
 #include "godhand/cObjBase.h"
 #include "godhand/objFactory.h"
 #include "godhand/globals.h"
+#include "godhand/sndTiming.h"
 
 extern char D_00450CE8[];
-extern char D_0076A790[];
 
 /* clone */
 
@@ -55,17 +55,17 @@ int func_00335B40(int *a0) {
 
 __attribute__((section(".text.sdeIssLumpProcess")))
 void sdeIssLumpProcess(void) {
-    unsigned char *base = D_0076A790;
-    unsigned short *p = (unsigned short *)(base + 0x22);
+    SndTiming *base = &D_0076A790;
+    unsigned short *p = &base->lumpFlag;
     unsigned short v;
     v = *p;
     if (v & 0x1) {
-        *(unsigned short *)(base + 0x22) = v & 0xFFFE;
+        base->lumpFlag = v & 0xFFFE;
         SeqNode_setSubByKind(1, 1);
-        v = *(unsigned short *)(base + 0x22);
+        v = base->lumpFlag;
     }
     if (v & 0x2) {
-        *(unsigned short *)(base + 0x22) = v & 0xFFFD;
+        base->lumpFlag = v & 0xFFFD;
         SeqNode_setSubByKind(1, 2);
     }
 }

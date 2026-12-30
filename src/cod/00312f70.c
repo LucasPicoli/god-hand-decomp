@@ -1,21 +1,16 @@
 /* sn-2.95.3-136 matched TU. */
 
+/* This file calls the constructors, whose names the typedefs would take. */
+#define CGAMEOBJ_NO_TYPEDEF
+#define COBJBASE_NO_TYPEDEF
 #include "godhand/cObj21C0.h"
 #include "godhand/vu0.h"
 #include "godhand/cObj20E0.h"
 #include "godhand/heapArena.h"
-
-extern void cGameObj(void *self);
-extern int D_00747A34;
-extern void cObjBase(void *self);
+#include "godhand/cGameObj.h"
+#include "godhand/globals.h"
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
-
-
-
-
-extern char D_00448890[];               /* method table of this 0x21C0 class */
-
 
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does; obj->tail as the base costs a register. */
@@ -39,7 +34,8 @@ void *ObjFactory_create27A(void)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
     self = obj;
-    cGameObj(self);
+    /* (struct cGameObj *): cObj21C0 derives from cGameObj */
+    cGameObj((struct cGameObj *)self);
     self->vt = D_00448890;
     e = self->ent;
     for (i = COBJ21C0_ENT_NUM - 1; i != -1; i--) {
@@ -63,12 +59,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-
-
-
-extern char D_00447AD0[];               /* method table of this 0x21C0 class */
-
-
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does; obj->tail as the base costs a register. */
 #define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
@@ -91,7 +81,8 @@ void *ObjFactory_create212(void)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
     self = obj;
-    cGameObj(self);
+    /* (struct cGameObj *): cObj21C0 derives from cGameObj */
+    cGameObj((struct cGameObj *)self);
     self->vt = D_00447AD0;
     e = self->ent;
     for (i = COBJ21C0_ENT_NUM - 1; i != -1; i--) {
@@ -115,12 +106,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-
-
-
-extern char D_00447F70[];               /* method table of this 0x21C0 class */
-
-
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does; obj->tail as the base costs a register. */
 #define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
@@ -143,7 +128,8 @@ void *ObjFactory_create253(void)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
     self = obj;
-    cGameObj(self);
+    /* (struct cGameObj *): cObj21C0 derives from cGameObj */
+    cGameObj((struct cGameObj *)self);
     self->vt = D_00447F70;
     e = self->ent;
     for (i = COBJ21C0_ENT_NUM - 1; i != -1; i--) {
@@ -167,12 +153,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-
-
-
-extern char D_00448028[];               /* method table of this 0x21C0 class */
-
-
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does; obj->tail as the base costs a register. */
 #define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
@@ -195,7 +175,8 @@ void *ObjFactory_create257(void)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
     self = obj;
-    cGameObj(self);
+    /* (struct cGameObj *): cObj21C0 derives from cGameObj */
+    cGameObj((struct cGameObj *)self);
     self->vt = D_00448028;
     e = self->ent;
     for (i = COBJ21C0_ENT_NUM - 1; i != -1; i--) {
@@ -219,12 +200,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-
-
-
-extern char D_00448948[];               /* method table of this 0x21C0 class */
-
-
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does; obj->tail as the base costs a register. */
 #define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
@@ -247,7 +222,8 @@ void *ObjFactory_create27F(void)
         goto none;
     func_003A52F0(obj, 0, COBJ21C0_SIZE);
     self = obj;
-    cGameObj(self);
+    /* (struct cGameObj *): cObj21C0 derives from cGameObj */
+    cGameObj((struct cGameObj *)self);
     self->vt = D_00448948;
     e = self->ent;
     for (i = COBJ21C0_ENT_NUM - 1; i != -1; i--) {
@@ -271,16 +247,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-
-
-
-
-
-extern char D_0041B6A0[];               /* method table of this class */
-
-
-
-
 /* The tail vector is stored through the object base with its offset in the
  * instruction, as retail does. */
 #define COBJ20E0_TAIL_OFS   ((int)&((cObj20E0 *)0)->tail)   /* 0x20B0 */
@@ -303,7 +269,8 @@ void *ObjFactory_create101(void)
         goto none;
     func_003A52F0(obj, 0, COBJ20E0_SIZE);
     self = obj;
-    cObjBase(self);
+    /* (struct cObjBase *): cObj20E0 derives from cObjBase */
+    cObjBase((struct cObjBase *)self);
     self->vt = D_0041B6A0;
     e = self->ent;
     for (i = COBJ20E0_ENT_NUM - 1; i != -1; i--) {

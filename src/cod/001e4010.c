@@ -6,6 +6,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/newlibString.h"
 #include "godhand/fileBuf.h"
+#include "godhand/menuCtl.h"
 
 extern void InitAllocBuffer_14FE08(void *a0, int a1);
 extern void func_0031A300(void *a0, int a1, void *a2);
@@ -13,7 +14,6 @@ extern void func_0031A320(void *a0, int a1);
 extern void SetCustomIDSlotNumber_1F4C40(void *a0, int a1, int a2, int a3);
 extern void NoOp_1F5098(void *a0, int a1, int a2, int a3);
 extern void SetCustomIDSlotNumberAlt_1F5210(void *a0, int a1, int a2, int a3);
-extern void func_00381CE0(void *a0, void *a1);
 extern void func_00380DC0(void *a0);
 extern void func_00381DC0(void *a0, void *a1, void *a2);
 extern void func_00381D38(void *a0, void *a1, void *a2);
@@ -178,7 +178,9 @@ int func_00381940(char *a0, char *a1)
         if ((*(int *)(s1 + 0x34) & 0xF0) != 0)
             *(char *)(s2 + 1) = 0;
     } else {
-        func_00381CE0(s0, s3);
+        /* (MenuCtl *): s0 is a char * here, for its raw offsets; (MenuSndInfo *): s3 is a char *
+           here, for its raw offsets */
+        func_00381CE0((MenuCtl *)s0, (MenuSndInfo *)s3);
         if ((*(int *)(s1 + 0x34) & 0x40) != 0) {
             *(char *)s0 = 0;
             *(int *)(s2 + 0x2C) = 0;
@@ -187,7 +189,9 @@ int func_00381940(char *a0, char *a1)
         if ((*(int *)(s1 + 0x34) & 0x20) != 0) {
             if ((*(int *)(s1 + 0x2C) & 2) != 0)
                 func_00380DC0(s0);
-            if (func_00381BC8(s0, s2) != 0)
+            /* (MenuCtl *): s0 is a char * here, for its raw offsets; (MenuSnd *): s2 is a char *
+               here, for its raw offsets */
+            if (func_00381BC8((MenuCtl *)s0, (MenuSnd *)s2) != 0)
                 goto done;
         }
         if ((*(int *)(s1 + 0x34) & 0x80) != 0)

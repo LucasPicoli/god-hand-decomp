@@ -3,7 +3,7 @@
 #include "godhand/cRoomSave.h"
 #include "godhand/mtx.h"
 #include "godhand/gameWork.h"
-extern unsigned char D_00586AB0;
+#include "godhand/cEmSetParam.h"
 extern int D_0044F4F8;
 extern int D_0044F6D8;
 
@@ -51,7 +51,7 @@ void ClearInputState_2C33D8(void *a0)
     int (*v0)();
     unsigned long v1;
     unsigned long b6;
-    D_00586AB0 = 0;
+    D_00586AB0.stopFlag = 0;
     v0 = *(int (**)())((char *)*(void **)(s0 + 0xD4) + 0x4);
     if (v0 != 0) {
         v0();

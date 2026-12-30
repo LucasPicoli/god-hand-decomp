@@ -2,8 +2,7 @@
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
-
-extern int D_0076A790[];
+#include "godhand/sndTiming.h"
 
 __attribute__((section(".text.func_00306FC0")))
 void func_00306FC0(void *unused, char *p) {
@@ -167,11 +166,13 @@ void SFTIM_GetTimeOneFrmVideo(char *p, int *o1, int *o2) {
 __attribute__((section(".text.SdeSndIdNew")))
 int SdeSndIdNew(void)
 {
-    int n = D_0076A790[6] + 1;
+    /* (int *): the id counter is the word at 0x18, four chars in SndTiming's unk18 */
+    int *w = (int *)&D_0076A790;
+    int n = w[6] + 1;
 
-    D_0076A790[6] = n;
+    w[6] = n;
     if (n == 0) {
-        D_0076A790[6] = 1;
+        w[6] = 1;
     }
-    return D_0076A790[6];
+    return w[6];
 }

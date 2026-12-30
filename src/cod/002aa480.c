@@ -3,8 +3,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
 #include "godhand/cMessage.h"
-
-extern char *D_00754C58;
+#include "godhand/ptrVec.h"
 
 /* Resolve each entry's parent: an entry whose parentRef (0x29) names the id
  * (0x28) of another entry points `parent` at that entry. */
@@ -57,7 +56,7 @@ void func_002B2080(cMessageWin *dst) {
 __attribute__((section(".text.cScenario_setOmSuspend")))
 /* Hold (1) or release (0) every placed object of id 0x300..0x4FF. */
 void cScenario_setOmSuspend(cScenario *self, int suspend) {
-    char **cur;
+    void **cur;
     char *o;
     long ok;
     int tmp;
@@ -65,8 +64,8 @@ void cScenario_setOmSuspend(cScenario *self, int suspend) {
     int st2;
     long t;
 
-    cur = *(char ***)(D_00754C58 + 4);
-    while ((unsigned int)cur < *(unsigned int *)(D_00754C58 + 8)) {
+    cur = D_00754C58.v->begin;
+    while (cur < D_00754C58.v->end) {
         o = *cur;
         st1 = *(unsigned short *)(o + 0x2FE);
         st2 = *(unsigned short *)(o + 0x2FE);

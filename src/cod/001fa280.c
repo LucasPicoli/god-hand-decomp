@@ -2,8 +2,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/roomStart.h"
 
-extern unsigned int D_00568240;
 extern unsigned int D_00747A84;
 
 /* Add (or with a negative value, remove) level points, scaled by the current
@@ -28,7 +28,7 @@ void cCoreSave_addGameLevelPoint(cCoreSave *self, int point)
         return;
     }
     if ((D_00569B70.data->flags & 0x4000000) != 0) {
-        v = D_00568240;
+        v = D_00568240.flags;
         if (((v >> 1) & 1) == 0) {
             return;
         }

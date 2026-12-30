@@ -3,13 +3,12 @@
 #include "godhand/cBgmData.h"
 #include "godhand/cDvd.h"
 #include "godhand/sndBank.h"
-
-extern int SdeSystemOutModeGet(int);
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.func_002CF258")))
 short func_002CF258(int a0, short *obj)
 {
-    if (SdeSystemOutModeGet(a0) == 2)
+    if (SdeSystemOutModeGet() == 2)
         return obj[0x9];   /* 0x12 */
     return obj[0x8];       /* 0x10 */
 }
@@ -17,7 +16,7 @@ short func_002CF258(int a0, short *obj)
 __attribute__((section(".text.func_002CF298")))
 short func_002CF298(short *obj)
 {
-    if (SdeSystemOutModeGet((int)obj) == 2)
+    if (SdeSystemOutModeGet() == 2)
         return obj[0x17];   /* 0x2E */
     return obj[0x16];       /* 0x2C */
 }

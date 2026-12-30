@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/regTbl.h"
+#include "godhand/sideCounter.h"
 
-extern int D_003F5520[];
-extern char *D_003F852C;
-extern char *D_00754C38;
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];
@@ -16,31 +15,31 @@ extern char D_0071B8C0[];
 
 __attribute__((section(".text.snInitDllSystem")))
 int snInitDllSystem(int *a0) {
-    char *p;
+    RegEnt *p;
     int n;
-    D_003F5520[1] = 0x31415926;
-    D_003F5520[0] = 0;
+    D_003F5520.check = 0x31415926;
+    D_003F5520.count = 0;
     if (a0 != 0) {
         *a0 = D_0040A420;
     }
-    n = *(int *)(D_003F852C + 0x10);
-    p = *(char **)(D_003F852C + 0xC);
+    n = D_003F852C->count;
+    p = D_003F852C->ents;
     if (n != 0) {
         do {
-            switch (*(unsigned char *)(p + 0xA)) {
+            switch (p->kind) {
             default:
                 return 7;
             case 0:
             case 1:
-                *(char *)(p + 0xB) = 0;
+                p->active = 0;
                 break;
             case 2:
             case 3:
             case 4:
-                *(char *)(p + 0xB) = 1;
+                p->active = 1;
                 break;
             }
-            p += 0xC;
+            p++;
         } while (--n != 0);
     }
     return 0;
@@ -51,11 +50,11 @@ int snInitDllSystem(int *a0) {
 
 __attribute__((section(".text.SetViewScrollIdAll")))
 void SetViewScrollIdAll(unsigned int *a0) {
-    char **a2;
+    void **a2;
     char *obj;
     unsigned int id;
-    a2 = *(char ***)((char *)D_00754C38 + 4);
-    if (a2 != *(char ***)((char *)D_00754C38 + 8)) {
+    a2 = D_00754C38.list.v->begin;
+    if (a2 != D_00754C38.list.v->end) {
         do {
             obj = *a2;
             id = *(unsigned char *)(obj + 0x2FD);
@@ -67,7 +66,7 @@ void SetViewScrollIdAll(unsigned int *a0) {
                 }
             }
             a2++;
-        } while (a2 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a2 != D_00754C38.list.v->end);
     }
 }
 
@@ -76,11 +75,11 @@ void SetViewScrollIdAll(unsigned int *a0) {
 
 __attribute__((section(".text.SetSuspendScrollLayerAll")))
 void SetSuspendScrollLayerAll(unsigned int *a0) {
-    char **a2;
+    void **a2;
     char *obj;
     unsigned int id;
-    a2 = *(char ***)((char *)D_00754C38 + 4);
-    if (a2 != *(char ***)((char *)D_00754C38 + 8)) {
+    a2 = D_00754C38.list.v->begin;
+    if (a2 != D_00754C38.list.v->end) {
         do {
             obj = *a2;
             id = *(unsigned char *)(obj + 0x2FD);
@@ -90,7 +89,7 @@ void SetSuspendScrollLayerAll(unsigned int *a0) {
                 *(int *)(obj + 0x250) &= 0xFFFF7FFF;
             }
             a2++;
-        } while (a2 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a2 != D_00754C38.list.v->end);
     }
 }
 

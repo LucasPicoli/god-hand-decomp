@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/Poker.h"
 
 extern void func_001DE858(void *a0, int a1);
 extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
 extern void func_001DD910(void *a0, int a1);
 extern void func_001DD9E0(void *a0, int a1);
-extern float D_00568170[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -58,7 +58,7 @@ void func_001DA2A8(void *a0)
         float *q;
         int i;
         p = (char **)(s0 + 0x3004);
-        q = D_00568170;
+        q = &D_00568170[0].x;
         for (i = 4; i >= 0; i--) {
             *(float *)(*(int *)(*(int *)(*p) + 0xF0)) =
                 -((15.0f - (float)*(int *)(s0 + 0x302C)) / 15.0f) + *q;

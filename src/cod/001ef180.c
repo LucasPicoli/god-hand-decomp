@@ -6,21 +6,20 @@
 #include "godhand/globals.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cCamera.h"
+#include "godhand/classFADE.h"
+#include "godhand/cScenario.h"
 
 
 extern void CustomIDOwner_setShown(char *a0, int a1);
 extern void DigitDisplay_setNumber(char *a0, int a1, int a2);
 extern void CustomIDOwner_setPanelState(char *a0, int a1);
 
-extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
 extern void cScenario_beginRoomJump_2C4548(char *p, int a1, float f, void *buf, int a3, unsigned int t0, int t1);
 extern void NoOp_1F0490(char *a0);
 extern void func_001F28F0(char *a0);
 extern void func_001F2990(char *a0);
-extern char D_00747470[];
 extern int D_00747A24[];
 extern long D_00747640;
-extern char *D_003C2F84;
 
 /* Result sequence after a fight: marks the ring cleared, pays the prize
 * out thousand by thousand, then fades to the next room. */
@@ -211,12 +210,13 @@ void ColiseumBattle_StepResult(ColiseumBattle *self)
             break;
         }
         DigitDisplay_setNumber(self->ui, 0, 0);
-        classFADE_start(D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
         self->state = self->state + 1;
         break;
     case 10:
         if (((D_0074748C >> 2) & 1) != 0) {
-            char *p = D_003C2F84;
+            /* (char *): cScenario does not name the fields at 0x0, 0x10 and 0x16 */
+            char *p = (char *)D_003C2F84;
             int h = *(unsigned short *)(p + 0x16);
             VU0_LQC2(4, p, 0x0);
             VU0_SQC2(4, buf, 0x0);

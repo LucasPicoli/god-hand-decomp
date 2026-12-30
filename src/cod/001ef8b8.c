@@ -4,11 +4,9 @@
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 #include "godhand/padWork.h"
+#include "godhand/cEmManage.h"
+#include "godhand/classFADE.h"
 
-extern char D_005864F0[];
-extern char D_00747470[];
-extern void classFADE_kill(void *p);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void ColiseumBattle_KillFade(ColiseumBattle *self);
 extern void ColiseumBattle_StartFade(ColiseumBattle *self, unsigned char mode);
 extern void func_001F28C0(void *ui);
@@ -31,10 +29,10 @@ void ColiseumBattle_DefeatAllEnemies(void)
     long ok;
     int k;
     int t;
-    char *arena = D_005864F0;
-    char *arenaEnd;  /* second address pseudo, as retail rebuilds it after the loop */
+    cEmManage *arenaEnd;  /* second address pseudo, as retail rebuilds it after the loop */
 
-    node = *(ColiseumEmNode **)(arena + 0x500);
+    /* (ColiseumEmNode *): this file's view of the enemy list's slots */
+    node = (ColiseumEmNode *)D_005864F0.list.top;
     while (node != 0) {
         em = node->em;
         if (em != 0) {
@@ -53,8 +51,8 @@ void ColiseumBattle_DefeatAllEnemies(void)
         }
         node = node->next;
     }
-    arenaEnd = D_005864F0;
-    arenaEnd[0x5B5] = 0;
+    arenaEnd = &D_005864F0;
+    arenaEnd->unk5B5 = 0;
 }
 
 /* sn-2.95.3-136 */
@@ -125,16 +123,16 @@ void ColiseumBattle_StartFade(ColiseumBattle *self, unsigned char mode)
     unsigned int f;
 
     if (((t >> 1) % 2L) != 0L) {
-        classFADE_kill(D_00747470);
+        classFADE_kill(&D_00747470);
         self->flags = (int)self->flags & ~COLISEUM_FLAG_FADE;
     }
     switch (mode) {
     case 0:
     default:
-        classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
         break;
     case 1:
-        classFADE_start(D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
         /* net no-op; its flag stores make jump2 share the two call tails, as retail does */
         self->flags++;
         self->flags--;

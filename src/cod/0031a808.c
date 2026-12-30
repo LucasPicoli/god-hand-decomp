@@ -1,24 +1,23 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libpad.h"
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 extern void func_0031B560(void *a, void *b, int c);
 extern void PadRec_update(void *a, void *b, void *c);
 extern void func_0031BB80(void *a);
-extern unsigned char D_007474A0[];
-extern unsigned int D_00747A78;
 
 __attribute__((section(".text.func_0031A808")))
 void func_0031A808(char *p) {
-    unsigned char *c0;
+    GameWork *c0;
     unsigned char *ctx;
     int r;
     int r2;
     int st;
     unsigned char *q;
 
-    c0 = D_007474A0;
-    if (*(int *)(c0 + 0x56C) == 0) {
+    c0 = &D_007474A0;
+    if (c0->language == 0) {
         D_003C3D38 = 0x800000000L;
         D_003C3D40 = 0x200000000L;
         D_003C3D48 = 0x100000000L;
@@ -27,7 +26,8 @@ void func_0031A808(char *p) {
         D_003C3D40 = 0x10;
         D_003C3D48 = 0x10;
     }
-    ctx = D_007474A0;
+    /* (unsigned char *): ctx is an unsigned char * here, for its raw offsets */
+    ctx = (unsigned char *)&D_007474A0;
 
     r = scePadGetState(0, 0);
     *(int *)(p + 0x140) = r;

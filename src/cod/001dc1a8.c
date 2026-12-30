@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/Poker.h"
 #include "godhand/cEvent.h"
+#include "godhand/ptrVec.h"
 
 extern void func_00297C88(void *ev, int id);
 extern cBgmData *cSnd_GetBgmData(void *snd, int idx);
@@ -71,14 +72,6 @@ void EventBgm_startByStageCount(void)
     }
 }
 
-typedef struct ObjList {
-    char unk00[4];
-    char **begin;                       /* 0x04 first object pointer */
-    char **end;                         /* 0x08 one past the last */
-} ObjList;
-
-extern ObjList *D_00754C58;             /* the room's object list */
-
 #define OBJ_FLAG_SKIP_A  0x8000
 #define OBJ_FLAG_SKIP_B  0x80000000
 #define ACTOR_ITEM_FIRST  0x300
@@ -102,9 +95,9 @@ static __inline__ long inrange(unsigned short k, int lo, int hi)
 __attribute__((section(".text.ObjList_findActor3D1")))
 char *ObjList_findActor3D1(void)
 {
-    char **p = D_00754C58->begin;
-    char **end = D_00754C58->end;
-    char **cur;
+    void **p = D_00754C58.v->begin;
+    void **end = D_00754C58.v->end;
+    void **cur;
     char *obj;
     unsigned short k;
 
