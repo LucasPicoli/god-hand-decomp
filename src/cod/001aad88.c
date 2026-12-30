@@ -3,8 +3,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/cGameObj.h"
 #include "godhand/newlibString.h"
+#include "godhand/sideCounter.h"
 
-extern char *D_00754C38;
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];
@@ -13,18 +13,19 @@ extern void func_00307060(char *a0);
 
 __attribute__((section(".text.setAlphaScrollLayer")))
 void setAlphaScrollLayer(int a0, float f12) {
-    char **a1;
+    void **a1;
     char *obj;
-    a1 = *(char ***)((char *)D_00754C38 + 4);
-    if (a1 != *(char ***)((char *)D_00754C38 + 8)) {
+    a1 = D_00754C38.list.v->begin;
+    if (a1 != D_00754C38.list.v->end) {
         do {
             obj = *a1;
             if (a0 == *(unsigned char *)(obj + 0x2FD)) {
                 *(float *)(obj + 0x24C) = f12;
-                *(float *)(*a1 + 0x31C) = f12;
+                /* (char *): the entry is an object, read by a raw offset */
+                *(float *)((char *)*a1 + 0x31C) = f12;
             }
             a1++;
-        } while (a1 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a1 != D_00754C38.list.v->end);
     }
 }
 

@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,9 +11,6 @@ extern void func_002799B8(char *a0);
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
 extern void cParts_setRotationOrder(void *a0, int a1);
 
 struct sph { int a; float b; int c; float d; };
@@ -45,9 +43,9 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
     v0 = *(int *)((char *)s1 + 0x304);
     func_002A8578(s1, *(int *)(v0 + 0xC) + v0, *(int *)(v0 + 0x10) + v0, 0, 0.0f, 0, 0);
     moveMotion(s1);
-    cModel_calcParts(s1);
+    cModel_calcParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     IK_InverseKinematics((char *)s1 + 0x448, s1);
-    cModel_calcWorldParts(s1);
+    cModel_calcWorldParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     *(unsigned char *)((char *)s1 + 0x616) = 1;
     *(char *)((char *)s1 + 0x531) = -1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
@@ -82,8 +80,9 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
     *(int *)(buf + 0x8) = 0;
     q->d = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
-    *(void **)((char *)s1 + 0x156C) = cModel_getMeshPtr_14B730(s1, D_00447CB8);
-    *(void **)((char *)s1 + 0x1570) = cModel_getMeshPtr_14B730(s1, D_00447CC0);
+    /* (cModel *): cGameObj starts with cModel's fields */
+    *(void **)((char *)s1 + 0x156C) = cModel_getMeshPtr_14B730((cModel *)s1, D_00447CB8);
+    *(void **)((char *)s1 + 0x1570) = cModel_getMeshPtr_14B730((cModel *)s1, D_00447CC0);
     p = *(char **)((char *)s1 + 0x156C);
     if (p != 0) {
         *(int *)(p + 0x380) |= 1;

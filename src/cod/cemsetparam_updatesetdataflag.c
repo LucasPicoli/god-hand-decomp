@@ -1,10 +1,10 @@
 #include "godhand/cEmSetParam.h"
 
 /* cEmSetParam_updateSetDataFlag — look up the set-data entry for id a1 in the
- * D_005E8658 table (cRoomSave_findEm); if found, store the user pointer a2 at its
+ * room save D_005E8658 (cRoomSave_findEm); if found, store the user pointer a2 at its
  * 0x8 field.  sn-2.95.3-136. */
 
-extern cEmSetEntry *cRoomSave_findEm(cEmSetTable *table, int id);
+extern cEmSetEntry *cRoomSave_findEm(cRoomSave *table, int id);
 
 /* Stores the flag word of entry id, if the table has that entry. */
 __attribute__((section(".text.cEmSetParam_updateSetDataFlag")))

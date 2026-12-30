@@ -3,16 +3,16 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/DispMgr.h"
 #include "godhand/newlibString.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/cSubScr.h"
+#include "godhand/ptrVec.h"
+#include "godhand/cEmSetParam.h"
 
-extern int D_003C23A4;
-extern int D_003BD930;
 extern void Trans_Clipmatrix_set(void);
-extern void ObjTrans(void);
 extern void func_002C3818(int);
 extern void func_002AF028(int);
 extern void TransEsp(void);
 extern void func_00160B90(int);
-extern unsigned char D_005E8658[];
 extern void func_002BECB0(void *, long);
 extern unsigned char D_0071B940[];
 extern unsigned char D_00741940[];
@@ -42,16 +42,16 @@ void Trans(void) {
     cScrSpriteDraw_drawInit(D_003C2FB0);
     ObjTrans();
     func_002C3818(D_003C2F84);
-    func_002AF028(D_003C23A4);
+    func_002AF028((int)D_003C23A4); /* (int): func_002AF028 takes it as an int */
     TransEsp();
     func_001410A8(Cockpit);
-    func_00160B90(D_003BD930);
+    func_00160B90((int)D_003BD930); /* (int): func_00160B90 takes it as an int */
 }
 
 __attribute__((section(".text.cScenario_setOmBreak")))
 /* Put the object with this name on the break list. */
 void cScenario_setOmBreak(cScenario *self, const char *name) {
-    unsigned char *p = D_005E8658;
+    cRoomSave *p = &D_005E8658;
     long acc = 0;
     int i = 0;
     if (*name != 0) {

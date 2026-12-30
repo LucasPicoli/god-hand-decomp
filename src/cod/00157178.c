@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void LinkObj_callLockOn(void *obj);
-extern int D_005CAFF0;
 
 /* sn-2.95.3-136 candidate. */
 
@@ -23,6 +22,7 @@ void GetPointCalcPointLine(float *p, float *q, float *r, float *out) {
 
 #include "godhand/vu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cCamManager.h"
 
 
 
@@ -44,7 +44,7 @@ void func_002F6F48(char *p) {
     save = *(float *)(p + 0x194);
 
     VU0_SQC2_VF0(buf, 0x0);
-    src = (float *)(D_005CAFF0 + 0x210);
+    src = &D_005CAFF0->eye.x;
     if ((float *)buf != src) {
         *(float *)(buf + 0x0) = src[0];
         *(float *)(buf + 0x4) = src[1];

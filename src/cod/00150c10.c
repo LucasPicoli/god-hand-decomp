@@ -1,4 +1,6 @@
 /* sn-2.95.3-136 */
+#include "godhand/TexChan.h"
+
 /* func_00150C10: place one bank header on the next free channels (mode 0 directly, mode 1 unless the
  * header is already loaded) and advance the cursor; returns the first channel, or -1 (sn-2.95.3-136) */
 
@@ -24,8 +26,6 @@ typedef struct BankCursor {
     int spu;                    /* 0x0C */
 } BankCursor;
 
-extern BankCh D_00747BA0[];
-
 extern int func_0030A298(int a0);
 extern void func_003090F8(unsigned char ch, char *hdr, char *addr, unsigned int spu);
 extern short func_00150D78(void *a0, int id);
@@ -44,7 +44,7 @@ int func_00150C10(BankCursor *c, char *str, int mode)
 
             func_003090F8(c->ch, str, c->addr, func_0030A298(c->spu));
             r = c->ch;
-            e = &D_00747BA0[r];
+            e = (BankCh *)(&D_00747BA0[r]); /* (BankCh *): &D_00747BA0[r] is a TexChan * here */
             c->count++;
             c->ch = r + e->nch;
             c->spu += e->blocks;
@@ -61,7 +61,7 @@ int func_00150C10(BankCursor *c, char *str, int mode)
                 func_00309D88(c->ch, str, c->addr, c->spu, 1);
                 func_0030A200(c->ch);
                 r = c->ch;
-                e = &D_00747BA0[r];
+                e = (BankCh *)(&D_00747BA0[r]); /* (BankCh *): &D_00747BA0[r] is a TexChan * here */
                 c->count++;
                 hdr = e->hdr;
                 c->ch = r + e->nch;

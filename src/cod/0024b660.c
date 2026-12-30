@@ -4,11 +4,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/cEmManage.h"
 
 extern void func_002832F8(void *a0, int a1);
-extern int moveMotion(void *a0);
 extern void func_00260278(void *a0);
-extern int D_005864F0;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -110,7 +109,7 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
             /* fallthrough */
         case 3: {
             int n;
-            char *tbl;
+            cEmManage *tbl;
             *(char *)(s2 + 0x617) = 1;
             moveMotion(s2);
             cObjBase_addNullSpeed_Rotation((cObjBase *)s2, 1.0f);
@@ -122,7 +121,7 @@ __attribute__((section(".text.func_0024B660"))) void func_0024B660(cEm00 *self)
                     *(unsigned char *)(s2 + 0x2F6) = 6;
                 }
             }
-            tbl = (char *)&D_005864F0;
+            tbl = &D_005864F0;
             n = func_002919C0(tbl, 0x220, 0x220);
             n += func_002919C0(tbl, 0x220, 0x221);
             n += func_002919C0(tbl, 0x220, 0x222);

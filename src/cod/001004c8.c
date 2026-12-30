@@ -9,7 +9,9 @@
 #include "godhand/cObj.h"
 #include "godhand/drawQueue.h"
 #include "godhand/gameWork.h"
-extern int D_005CAFF0;
+#include "godhand/cCamManager.h"
+#include "godhand/roomStart.h"
+#include "godhand/cObj21C0.h"
 extern char *D_00566E10;
 
 __attribute__((section(".text.UpdateField78_FromField90_146F70")))
@@ -116,13 +118,13 @@ void AddToActiveList_138F40(int *a0) {
         return;
     }
     v1 = *(int *)((char *)a0 + 0xFF0);
-    a3 = D_005CAFF0;
+    a3 = (int)D_005CAFF0; /* (int): a3 holds the address as an int */
     if (v1 == 0) {
         *(int *)((char *)a0 + 0x1028) = 1;
-        D_005CAFF0 = (int)a0;
+        D_005CAFF0 = (struct cCamera *)a0; /* (struct cCamera *): a0 is an int * here */
     } else {
         *(int *)((char *)a0 + 0x1028) = *(int *)((char *)a0 + 0x102C);
-        D_005CAFF0 = v1;
+        D_005CAFF0 = (struct cCamera *)v1; /* (struct cCamera *): v1 holds the address as an int */
     }
     *(int *)((char *)a0 + 0x102C) = a2;
     *(int *)((char *)a0 + 0xFF0) = a3;
@@ -243,9 +245,7 @@ void SetLinkedObjField2B_1D6D68(char *a0, int a1) {
 }
 
 extern int D_0042C320;
-extern int D_0061A990[];
 extern unsigned char D_005E85F8;
-extern unsigned int D_00747A34;
 extern int D_00747A80;
 extern unsigned char D_0041D5A8[];
 extern unsigned char D_0041D540[];
@@ -304,9 +304,10 @@ __attribute__((section(".text.cCoreSave_saveWorldTime")))
 /* Save the global world-time pair into the record. */
 void cCoreSave_saveWorldTime(cCoreSave *self) {
     int d0, d1;
-    d0 = D_0061A990[0];
+    /* the casts: roomStart.h has this block as char; the two times are its first words */
+    d0 = ((int *)D_0061A990)[0];
     self->data->worldTime = d0;
-    d1 = D_0061A990[1];
+    d1 = ((int *)D_0061A990)[1]; /* (int *): as above */
     self->data->worldTimeB = d1;
 }
 

@@ -10,14 +10,12 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/menuCtl.h"
+#include "godhand/adxPly.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_0041EBE8;
 extern void (*D_003C4908)(void);
-extern void ADXT_Stop(int a0);
-extern void func_0032B300(int a0, int a1);
-extern void ADXT_Destroy(int a0);
 extern void func_0031C900(int a0);
 
 /* The cObjBase part of the destructor: put this class's vtable back, then run
@@ -48,12 +46,13 @@ __attribute__((section(".text.func_00380EB0")))
 void func_00380EB0(MenuCtl *a0, MenuInfo *a1, MenuList *a2)
 {
     int t;
-    ADXT_Stop(*(int*)((char*)a1+0x30));
+    /* (AdxPly **): the player handle at 0x30, by raw offset; the same twice below */
+    ADXT_Stop(*(AdxPly **)((char*)a1+0x30));
     if (*(unsigned char*)((char*)a2+0x0) != 0) {
         *(char*)((char*)a2+0x0) = 0;
-        func_0032B300(*(int*)((char*)a1+0x30), 0);
+        func_0032B300(*(AdxPly **)((char*)a1+0x30), 0);
     }
-    ADXT_Destroy(*(int*)((char*)a1+0x30));
+    ADXT_Destroy(*(AdxPly **)((char*)a1+0x30));
     t = *(int*)((char*)a1+0x34);
     *(int*)((char*)a1+0x30) = 0;
     func_0031C900(t);

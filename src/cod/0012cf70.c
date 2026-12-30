@@ -3,10 +3,10 @@
 #include "godhand/cIDManager.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cModelFn.h"
+#include "godhand/ptrVec.h"
 
 extern void func_0032A6D0(void *x, int mode, short v);
-extern void *cModel_getMeshPtr(void *m, int i);
-extern void *D_00754C58;
 extern int D_0041D5A8;
 
 /* sn-2.95.3-136 candidate. */
@@ -85,7 +85,7 @@ static __inline__ long inrange(unsigned short k, int lo, int hi)
 __attribute__((section(".text.func_00308BC0")))
 void func_00308BC0(char *a0)
 {
-    char *m;
+    cModel *m;
     char *n;
     char **p;
     unsigned short k;
@@ -95,7 +95,7 @@ void func_00308BC0(char *a0)
 
     for (i = 0; i < 0x20; i++) {
         off = i * 4;
-        m = *(char **)(a0 + off);
+        m = *(cModel **)(a0 + off); /* (cModel **): a0 is a table of model pointers */
         if (m != 0) {
             n = (char *)cModel_getMeshPtr(m, 0);
             while (n != 0) {
@@ -105,8 +105,10 @@ void func_00308BC0(char *a0)
             }
         }
     }
-    p = *(char ***)((char *)D_00754C58 + 4);
-    while ((unsigned int)p < *(unsigned int *)((char *)D_00754C58 + 8)) {
+    /* (char **): the list entries are objects, read here by raw offsets */
+    p = (char **)D_00754C58.v->begin;
+    /* (char **): as for begin */
+    while (p < (char **)D_00754C58.v->end) {
         found = 0;
         k = *(unsigned short *)(*p + 0x2FE);
         if ((inrange(k, 0x100, 0x1FF) & 0xFF) || (inrange(k, 0x200, 0x300) & 0xFF) ||

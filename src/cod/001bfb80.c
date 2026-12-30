@@ -14,10 +14,11 @@
 #include "godhand/newlibString.h"
 #include "godhand/cIDManager.h"
 #include "godhand/ptrVec.h"
+#include "godhand/sideCounter.h"
+#include "godhand/cCollisionSolid.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
-extern char D_00754C38[];
 extern void PtrVec_create(void *counter, int value);
 extern void func_00150098(int step);
 extern void Forward149400_1492E8(int step);
@@ -50,12 +51,6 @@ typedef struct LineHit {
 #define SURFACE_WATER  0x400
 #define FRAME ((char *)&hit - 0x30)
 
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, void *a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
-
-
 __attribute__((section(".text.LineObj_checkWaterHit")))
 void LineObj_checkWaterHit(cOmWeapon *self) {
     LineHit hit;
@@ -64,7 +59,9 @@ void LineObj_checkWaterHit(cOmWeapon *self) {
         int one;
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        if (ChkLine(&self->base.posA, self->base.pos, v, 0, 7, 0, &hit.rec, 1, 0, 0, 0, 0, one) != 0
+        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
+        if (ChkLine(&self->base.posA, self->base.pos, v, 0, 7, 0,
+                    (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0, 0, 0, one) != 0
             && (hit.rec->surface & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
             cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
@@ -172,7 +169,7 @@ void System_initPools(void *self, int room) {
     int n;
     info = (PoolInfo *)SearchData(D_00747A4C, D_0044AD60, 0);
     PtrVec_create(&D_00754C30, info->count + info->extra);
-    PtrVec_create(D_00754C38, info->count);
+    PtrVec_create(&D_00754C38, info->count);
     PtrVec_create(&D_00754C50, SIZE_BUF);
     PtrVec_create(&D_00754C58, info->extra);
     n = info->count * ENTRY_SIZE + ENTRY_HEADER;

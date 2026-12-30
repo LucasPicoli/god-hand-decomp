@@ -12,13 +12,12 @@
 #include "godhand/cModelSetup.h"
 #include "godhand/cEm00Fn.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
-extern void func_002BEDC8(cEmSetTable *table, int arg);
-extern void func_002BEDE8(cEmSetTable *table, int entryNum, cEmSetEntry *entry);
+extern void func_002BEDC8(cRoomSave *table, int arg);
+extern void func_002BEDE8(cRoomSave *table, int entryNum, cEmSetEntry *entry);
 extern void cEmSetParam_resetRoom(cEmSetParam *self);
 extern void cEma2_setDamage(cEma2 *self);
 
@@ -29,7 +28,7 @@ extern void cEma2_setDamage(cEma2 *self);
 __attribute__((section(".text.cEm00_stepCircleTargetTurn")))
 void cEm00_stepCircleTargetTurn(cEm00 *self)
 {
-    cEm00 *player;
+    cGameObj *player;
     int res;
     int motion;
     char *r;
@@ -58,7 +57,7 @@ void cEm00_stepCircleTargetTurn(cEm00 *self)
         }
         if (ROOM_AREA(D_00747A50) == 5 && self->playerDist < 400.0f) {
             float d, ad;
-            cEm00 *q = Getplayer();
+            cGameObj *q = Getplayer();
 
             ad = (d = q->pos->y - self->pos->y);
             if (d < 0.0f) {
@@ -205,7 +204,7 @@ void cModel_calcPartsInline(cModel *self) {
 __attribute__((section(".text.cEmSetParam_loadSetFile")))
 int cEmSetParam_loadSetFile(cEmSetParam *self, cEmSetFile *file)
 {
-    if ((D_005E8658.block->flags & EMSET_LOADED) == 0) {
+    if ((D_005E8658.data->flags & EMSET_LOADED) == 0) {
         if (file == 0)
             return 0;
         self->file = file;
@@ -215,14 +214,14 @@ int cEmSetParam_loadSetFile(cEmSetParam *self, cEmSetFile *file)
         }
         if (file->entryNum == 0) {
             func_002BEDC8(&D_005E8658, 0);
-            D_005E8658.block->flags |= EMSET_LOADED;
+            D_005E8658.data->flags |= EMSET_LOADED;
             self->file = 0;
             return 0;
         }
         self->entry = file->entry;
         func_002BEDE8(&D_005E8658, file->entryNum, self->entry);
         cEmSetParam_resetRoom(self);
-        D_005E8658.block->flags |= EMSET_LOADED;
+        D_005E8658.data->flags |= EMSET_LOADED;
     }
     return 1;
 }

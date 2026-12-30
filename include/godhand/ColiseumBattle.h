@@ -73,9 +73,10 @@ typedef struct ColiseumRing {
     int bgm;                    /* 0x24 */
 } ColiseumRing;
 
-/* The block at D_00568240. Files that only use its flag words declare it themselves. */
+/* The block at D_00568240. */
 typedef struct ArenaResult {
-    char unk00[0x10];
+    unsigned int flags;                 /* 0x00 0x8 while a Kurohuku battle runs (0x2C4A94) */
+    char unk04[0x10 - 0x04];
     short rankA;                        /* 0x10 */
     short rankB;                        /* 0x12 */
     char unk14[4];

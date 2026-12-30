@@ -3,6 +3,7 @@
 #include "godhand/sfdSys.h"
 #include "godhand/SfdLibWork.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/mwsfd.h"
 /* Struct: CGObj34D8_t — vec3 at +0x24 (CopyVec3); reaches +0x1F44 — likely an accessor view into a large entity object. */
 
 /* ── Forward declarations for external called functions ──────────────────── */
@@ -11,7 +12,6 @@ extern void SJRBF_Finish(void);
 extern void SFPLY_Init(void);
 extern void SFHDS_Init(void);
 extern void func_0034D068(void);
-extern int  SFBUF_SetPrepFlg(char *a0, int a1, int a2);
 
 /* Internal forward decl (func_0034DD58 is defined later in this TU
  * but called by Obj34D8_Thunk_DD58 which appears first) */
@@ -68,7 +68,8 @@ void sfhds_SetMvInf(char *a0) {
 /* addiu a0,0x78; lw v1,0(a0); beqz v1,.L[delay:v0=0];
  * lw v1,4(a0); lw a0,8(a0); v0=v1*100+a0; jr; nop */
 __attribute__((section(".text.SFHDS_GetMuxVerNum")))
-int SFHDS_GetMuxVerNum(char *a0) {
+int SFHDS_GetMuxVerNum(void *hn) {
+    char *a0 = hn;
     int v1;
     int base;
     a0 += 0x78;
@@ -203,7 +204,8 @@ int ReturnZero_DFA0(void) { return 0; }
  * daddu v0,0,0; ld $ra; jr $ra; addiu $sp */
 __attribute__((section(".text.SFMEM_ExecServer")))
 int SFMEM_ExecServer(char *a0) {
-    SFBUF_SetPrepFlg(a0, *(int *)(a0 + 0x1F44), 1);
+    /* (SftimHn *): a0 is a char * here, for its raw offset */
+    SFBUF_SetPrepFlg((SftimHn *)a0, *(int *)(a0 + 0x1F44), 1);
     return 0;
 }
 

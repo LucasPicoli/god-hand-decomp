@@ -62,7 +62,8 @@ typedef struct cRoomSaveSlot {
 } cRoomSaveSlot;                        /* 0x10 */
 
 typedef struct cRoomSaveData {
-    char unk00[8];
+    unsigned int flags;                 /* 0x00 EMSET_LOADED (cEmSetParam.h) */
+    char unk04[4];
     unsigned char emNum;                /* 0x08 enemy records in use */
     char unk09[3];
     cRoomSaveEm em[ROOMSAVE_EM_NUM];    /* 0x0C */

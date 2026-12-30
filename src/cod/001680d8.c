@@ -1,6 +1,6 @@
 /* sn-2.95.3-136: func_001680D8, menu panel fade in/out plus the left/right arrow highlight. */
 #include "godhand/cIDMenuPanel.h"
-extern char *D_003BD930;
+#include "godhand/cSubScr.h"
 
 /* The marks' flags and x are written through their addresses: as cIDBaseEnt fields (an
  * unsigned word and a float) gcc orders the stores around the D_003BD930 load differently. */
@@ -45,19 +45,19 @@ void func_001680D8(cIDMenuPanel *self)
     case -1:
         ENT_FLAGS(self->backMark) &= ~IDENT_FLAG_NO_DRAW;
         ENT_FLAGS(self->cursor) |= IDENT_FLAG_NO_DRAW;
-        D_003BD930[0xEDD] = 0;
+        D_003BD930->mode = 0;
         break;
     case 0:
         ENT_FLAGS(self->backMark) |= IDENT_FLAG_NO_DRAW;
         ENT_FLAGS(self->cursor) &= ~IDENT_FLAG_NO_DRAW;
         ENT_POSX(self->cursor) = -184.0f;
-        D_003BD930[0xEDD] = 0;
+        D_003BD930->mode = 0;
         break;
     case 1:
         ENT_FLAGS(self->backMark) |= IDENT_FLAG_NO_DRAW;
         ENT_FLAGS(self->cursor) &= ~IDENT_FLAG_NO_DRAW;
         ENT_POSX(self->cursor) = 44.0f;
-        D_003BD930[0xEDD] = 1;
+        D_003BD930->mode = 1;
         break;
     }
     cIDBase_move(&self->head.base);

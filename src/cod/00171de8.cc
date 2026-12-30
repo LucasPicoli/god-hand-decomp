@@ -10,8 +10,7 @@ extern "C" {
 #include "godhand/cCollisionScroll.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
-
-extern void cModel_calcParts(cModel *self);
+#include "godhand/cModelFn.h"
 
 /* The record of the breakable object with vtable D_00420EF0, as
  * src/cod/00172850.cc types it, with the two fields this setup writes. */

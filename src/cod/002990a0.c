@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
+#include "godhand/ptrVec.h"
 
-extern char D_00754C58[];
-
-static inline void Clr(char *tbl, signed char *str) {
+static inline void Clr(PtrVecRef *tbl, signed char *str) {
     signed char *s;
     long acc = 0;
     int i = 0;
@@ -18,7 +17,8 @@ static inline void Clr(char *tbl, signed char *str) {
             if (i >= 8) break;
         } while (*s != 0);
     }
-    om = cObjBaseArray_SearchOM(tbl, acc);
+    /* (char *): cObjBaseArray_SearchOM takes the list as bytes */
+    om = cObjBaseArray_SearchOM((char *)tbl, acc);
     if (om != 0) {
         *(unsigned int *)((char *)om + 0x250) &= 0xFFFFFFFDU;
     }
@@ -26,6 +26,6 @@ static inline void Clr(char *tbl, signed char *str) {
 
 __attribute__((section(".text.func_002990A0")))
 void func_002990A0(void) {
-    Clr(D_00754C58, D_0044AC28);
-    Clr(D_00754C58, D_0044AC30);
+    Clr(&D_00754C58, D_0044AC28);
+    Clr(&D_00754C58, D_0044AC30);
 }

@@ -13,8 +13,7 @@ void cEmSetParam_updateSetDataPos(cEmSetParam *self, unsigned int no, float *pos
     cRoomSaveEm *em;
     float t;
 
-    /* cRoomSave *: cEmSetParam.h types the object cEmSetTable; it's the room save */
-    em = cRoomSave_findEm((cRoomSave *)&D_005E8658, no);
+    em = cRoomSave_findEm(&D_005E8658, no);
     if (em != 0) {
         t = pos[0] * EMSET_POS_PER_UNIT;
         FPU_CVT_W_S(t, t);

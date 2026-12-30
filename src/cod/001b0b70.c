@@ -11,6 +11,11 @@
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
 #include "godhand/gameWork.h"
+#include "godhand/cIDBase.h"
+#include "godhand/classFADE.h"
+#include "godhand/cScenario.h"
+#include "godhand/cObj21C0.h"
+#include "godhand/roomStart.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -67,14 +72,9 @@ void *GetPilotClassDesc2_2BA948(void) {
 /* ResetAnimState_1F5EF8: jal cIDBase_restartAnim + 4-arg jal classFADE_start + 1-arg jal
  *                cTaskWork_sleep via vtable; sets bytes 0..3 of $a0 struct;
  *                29 insns, 116 B. */
-extern void cIDBase_restartAnim(void *);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f, int g);
-extern int D_00747470;
-extern void *D_003C2F84;
-
 __attribute__((section(".text.ResetAnimState_1F5EF8")))
 void ResetAnimState_1F5EF8(unsigned char *this) {
-    cIDBase_restartAnim(this + 0x30);
+    cIDBase_restartAnim((cIDBaseObj *)(this + 0x30)); /* (cIDBaseObj *): the cIDBaseObj at 0x30 */
     this[0] = 1;
     this[1] = 1;
     this[2] = 0;
@@ -84,8 +84,6 @@ void ResetAnimState_1F5EF8(unsigned char *this) {
 }
 
 /* AllocZeroedBlock_313E50: 28 insns, 112 B — sq-prologue, no VU0, no jumptable. */
-extern int D_00747A34;
-
 __attribute__((section(".text.AllocZeroedBlock_313E50")))
 void *AllocZeroedBlock_313E50(void) {
     void *p;
@@ -129,21 +127,17 @@ extern void func_001F4B78();
 extern void func_001F4068();
 extern void MarkObj_setPulse();
 
-extern short D_00568240[];
-
 __attribute__((section(".text.ColiseumEmSelect__Initialize")))
 void ColiseumEmSelect__Initialize(ColiseumEmSelect *self)
 {
     char buf[0x40];
-    short *hd;
     int r;
     short a;
     short b;
 
-    hd = D_00568240;
     self->unk54 = 0;
-    a = hd[8];
-    b = hd[9];
+    a = D_00568240.rankA;
+    b = D_00568240.rankB;
     self->cursor = a;
     self->top = b;
     self->slot = a - b;

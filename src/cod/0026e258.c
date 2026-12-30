@@ -4,8 +4,7 @@
 #include "godhand/cVec.h"
 #include "godhand/fpu.h"
 #include "godhand/capVu0.h"
-
-extern char D_005864F0[];
+#include "godhand/cEmManage.h"
 
 /* Pick what an idle enemy does when it is out of reach of the player and not mid-attack: certain enemy numbers
  * start the phase 0x6D motion at once, some refuse, and the rest walk to a point 10 units from the player.
@@ -23,13 +22,13 @@ int cEm00_startIdleApproach(cEm00 *self)
     float scale;
     cVec *pt;
 
-    if (func_00291FD8(D_005864F0) == 0) {
+    if (func_00291FD8(&D_005864F0) == 0) {
         return 0;
     }
     if (0.0f < *(float *)((char *)self + 0x16C0)) {
         return 0;
     }
-    g = (cVec *)(D_005864F0 + 0x520);
+    g = &D_005864F0.unk520;
     CVEC_COPY(v, g);
     mag = capVu0MagnitudeSqXZ(&v.x, &self->pos->x);
     if (25.0f < mag) {

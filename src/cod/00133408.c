@@ -5,8 +5,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/gameWork.h"
-
-extern char D_005864F0[];
+#include "godhand/cEmManage.h"
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 
@@ -40,7 +39,6 @@ void func_0031BDC8(char *a0) {
 
 __attribute__((section(".text.func_00274F50")))
 int func_00274F50(cGameObj *a0) {
-    char *g;
     char *p;
     if ((a0->emNo ^ 0x21C) != 0) {
         return 0;
@@ -51,15 +49,16 @@ int func_00274F50(cGameObj *a0) {
     if (0.0f < *(float *)((char *)a0 + 0x1748)) {
         return 0;
     }
-    g = D_005864F0;
-    p = *(char **)(g + 0x56C);
+    /* (char *): p is a char * here, for its raw offsets */
+    p = (char *)D_005864F0.unk560[3];
     if (p == 0) {
         return 0;
     }
     if (*(short *)(p + 0x54A) <= 0) {
         return 0;
     }
-    p = *(char **)(g + 0x568);
+    /* (char *): as above */
+    p = (char *)D_005864F0.unk560[2];
     if (p == 0) {
         return 0;
     }

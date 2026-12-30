@@ -4,10 +4,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cModelFn.h"
+#include "godhand/sideCounter.h"
 
-extern void *cModel_getMeshPtr(void *m, int i);
-extern void *D_00754C38;
-extern void *D_00754C58;
 extern void *InitFields_1B6E90(void *this);
 #include "godhand/objField.h"
 extern unsigned char D_00424B68[];
@@ -299,9 +298,12 @@ void HideModelMgr_ResetHiddenModels(void)
     unsigned short k;
     long found;
 
-    p = *(char ***)((char *)D_00754C38 + 4);
-    while ((unsigned int)p < *(unsigned int *)((char *)D_00754C38 + 8)) {
-        n = (char *)cModel_getMeshPtr(*p, 0);
+    /* (char **): the list entries are objects, read here by raw offsets */
+    p = (char **)D_00754C38.list.v->begin;
+    /* (char **): as for begin */
+    while (p < (char **)D_00754C38.list.v->end) {
+        /* (cModel *): the list entry is a model object */
+        n = (char *)cModel_getMeshPtr((cModel *)*p, 0);
         while (n != 0) {
             *(unsigned int *)(n + 0x380) =
                 *(unsigned int *)(n + 0x380) & 0xFFFFFFFE;
@@ -309,8 +311,10 @@ void HideModelMgr_ResetHiddenModels(void)
         }
         p++;
     }
-    q = *(char ***)((char *)D_00754C58 + 4);
-    while ((unsigned int)q < *(unsigned int *)((char *)D_00754C58 + 8)) {
+    /* (char **): the list entries are objects, read here by raw offsets */
+    q = (char **)D_00754C58.v->begin;
+    /* (char **): as for begin */
+    while (q < (char **)D_00754C58.v->end) {
         found = 0;
         k = *(unsigned short *)(*q + 0x2FE);
         if ((inrange(k, 0x100, 0x1FF) & 0xFF) || (inrange(k, 0x200, 0x300) & 0xFF) ||

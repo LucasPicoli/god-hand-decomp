@@ -2,8 +2,8 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cEvent.h"
+#include "godhand/ptrVec.h"
 
-extern char D_00754C58[];
 extern void func_00298CF0(void);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU.
@@ -24,7 +24,7 @@ extern void func_00298CF0(void);
 __attribute__((section(".text.func_00298C58")))
 void func_00298C58(void)
 {
-    char *tbl = D_00754C58;
+    char *tbl = (char *)&D_00754C58; /* (char *): cObjBaseArray_SearchOM takes the list as bytes */
     signed char *str = s_Handcart_0044abe0;
     signed char *s;
     long acc = 0;
@@ -64,7 +64,7 @@ void func_00298C58(void)
 __attribute__((section(".text.func_00298CF0")))
 void func_00298CF0(void)
 {
-    char *tbl = D_00754C58;
+    char *tbl = (char *)&D_00754C58; /* (char *): cObjBaseArray_SearchOM takes the list as bytes */
     signed char *str = s_Handcart_0044abe0;
     signed char *s;
     long acc = 0;

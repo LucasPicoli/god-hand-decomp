@@ -1,6 +1,6 @@
 #include "godhand/globals.h"
-extern unsigned char D_005864F0[];
-extern int *D_003C2F84;
+#include "godhand/cEmManage.h"
+#include "godhand/cScenario.h"
 
 __attribute__((section(".text.GetOrInitSingleton785848_171020")))
 void *GetOrInitSingleton785848_171020(void) {
@@ -14,7 +14,7 @@ void *GetOrInitSingleton785848_171020(void) {
 __attribute__((section(".text.FindResolveActor_295978")))
 int FindResolveActor_295978(unsigned char *a0)
 {
-    int v0 = cEmManage_GetEm(D_005864F0, *a0);
+    int v0 = (int)cEmManage_GetEm(&D_005864F0, *a0); /* (int): v0 holds the address as an int */
     *(int *)((char *)a0 + 4) = v0;
     return v0 != 0;
 }
@@ -24,12 +24,12 @@ struct vec4 { int a; float b; int c; float d; };
 __attribute__((section(".text.UpdateSlotCurValues_295860")))
 int UpdateSlotCurValues_295860(char *a0)
 {
-    int *v1 = D_003C2F84;
+    cScenario *v1 = D_003C2F84;
     int s3;
     unsigned int s2;
     char *s0;
 
-    if (*(unsigned char *)((char *)v1 + 0x14) == 1) {
+    if (v1->extraGame == 1) {
         return 0;
     }
 

@@ -5,12 +5,13 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
+#include "godhand/stlAlloc.h"
+#include "godhand/regTbl.h"
 
 extern int read__7istreamPci(void);
 extern void get__7istreamRc(void);
 extern void __ls__7ostreamd(void);
 extern void __ls__7ostreami(void);
-extern int __ls__7ostreamPCc(void);
 extern int write__7ostreamPCci(void);
 extern void func_0038D070(void);
 extern void _IO_marker_delta(void);
@@ -22,7 +23,6 @@ extern void func_003B0390(int);
 extern void func_003B0450(int);
 extern void func_003B0388(int);
 extern void fseek(int);
-extern void patch(int, int, int);
 extern unsigned long GsGetIMR(void);
 extern int D_00466470;
 extern void func_001F6E18(int a0, int a1);
@@ -133,11 +133,15 @@ __attribute__((section(".text.func_0038A4E8")))
 void func_0038A4E8(void) { __ls__7ostreami(); }
 
 __attribute__((section(".text.Tramp_ostream___ls_38A548")))
-int Tramp_ostream___ls_38A548(void) { return __ls__7ostreamPCc(); }
+int Tramp_ostream___ls_38A548(void *os, const char *s) {
+    /* (int): the trampoline returns the stream as an int */
+    return (int)__ls__7ostreamPCc(os, s);
+}
 
 __attribute__((section(".text.Tramp_ostream___ls_38A568")))
-int Tramp_ostream___ls_38A568(void) {
-    return __ls__7ostreamPCc();
+int Tramp_ostream___ls_38A568(void *os, const char *s) {
+    /* (int): the trampoline returns the stream as an int */
+    return (int)__ls__7ostreamPCc(os, s);
 }
 
 __attribute__((section(".text.Tramp_write__7ostreamPCci_38A5C8")))
@@ -216,7 +220,7 @@ void func_00393720(int *a0) {
 }
 
 __attribute__((section(".text.patch_394328")))
-void patch_394328(int a0, int a1) {
+void patch_394328(unsigned char *a0, int a1) {
     patch(a0, a1, 0);
 }
 

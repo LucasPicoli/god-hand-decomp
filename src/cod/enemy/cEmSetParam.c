@@ -15,7 +15,7 @@ cEmActor *cEmSetParam_setEm(cEmSetParam *self, unsigned char no)
 {
     cEmSetEntry *entry;
 
-    if ((D_005E8658.block->flags & EMSET_LOADED) == 0)
+    if ((D_005E8658.data->flags & EMSET_LOADED) == 0)
         return 0;
     entry = cRoomSave_findEm(&D_005E8658, no);
     if (entry == 0)

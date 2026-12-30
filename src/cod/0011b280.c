@@ -4,15 +4,14 @@
 #include "godhand/pl00.h"
 #include "godhand/pl00Step.h"
 #include "godhand/cObjBaseFn.h"
-extern int moveMotion(void *a0);
+#include "godhand/gameWork.h"
 
-extern int D_007474A0;
 __attribute__((section(".text.func_0011B280")))
 void func_0011B280(void *a0){ char *s0=(char*)a0; int s2,s1;
  *(float*)(s0+0x54C)=15.0f;
  switch(*(unsigned char*)(s0+0x2F6)){
  case 0:
-  if(*(unsigned char*)(s0+0x2F7)!=0 || (D_007474A0&0xF0)!=0){
+  if(*(unsigned char*)(s0+0x2F7)!=0 || (D_007474A0.padHeld&0xF0)!=0){
    { char *v0=*(char**)(s0+0x304);
    s2=*(int*)(v0+0x51C)+(int)v0; s1=*(int*)(v0+0x520)+(int)v0; }
    Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(a0, 10,0x17,0x2A,0,10);

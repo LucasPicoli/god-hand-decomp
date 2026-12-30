@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
-
-extern int D_003C2F84;
+#include "godhand/cScenario.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -13,7 +12,7 @@ extern int D_003C2F84;
 __attribute__((section(".text.func_001633A0")))
 void func_001633A0(void *a0) {
     unsigned char sel;
-    if (*(unsigned char *)(D_003C2F84 + 0x14) != 0)
+    if (D_003C2F84->extraGame != 0)
         sel = D_00747A57;
     else
         sel = ROOM_AREA(D_00747A50);

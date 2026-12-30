@@ -10,10 +10,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/capVu0.h"
+#include "godhand/cCamManager.h"
 
 extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
-extern char *D_005CAFF0;
 
 #define EMFLAGS_NO_REACT   0x40000      /* emFlags: the enemy ignores the trigger */
 #define EM_NO_A            0x256
@@ -132,14 +132,14 @@ typedef struct ReachObj {
 } ReachObj;
 
 /* True when the object has no reach or the scaled distance from its anchor to
- * the reference point at D_005CAFF0 + 0x210 is within the reach. */
+ * the reference point at &D_005CAFF0->eye is within the reach. */
 __attribute__((section(".text.ReachObj_isWithinReach")))
 int ReachObj_isWithinReach(ReachObj *self)
 {
     float buf[8];
 
     StoreVecFromFieldB0_2B6160(buf, self);
-    VU0_LQC2(4, D_005CAFF0 + 0x210, 0);
+    VU0_LQC2(4, &D_005CAFF0->eye, 0);
     VU0_SQC2(4, buf, 0x10);
     if (self->reach == 0.0f)
         return 1;

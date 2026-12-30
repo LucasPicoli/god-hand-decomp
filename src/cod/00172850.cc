@@ -17,6 +17,7 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/cOmBaseRetire.h"
 
 
 #define VT_LOCKON_POS 16
@@ -45,7 +46,6 @@ typedef struct cOmBreakColl {
 /* const: a .rodata table; SN keeps its byte pairs out of reload paths (non-const: 102 words off). */
 extern const cOmPartGroup D_00420FA8[];
 
-extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_00173638(void *a0, int a1);
 extern void func_001736A8(char *p, unsigned int layer, int idx);
 
