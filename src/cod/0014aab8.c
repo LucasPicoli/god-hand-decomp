@@ -1,10 +1,10 @@
 #include "godhand/cModel.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_0014D0E8(cModel *self);
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void func_00153B00(cModel *self, cModelNode *node);
 extern void func_00155BE8(cModel *self, unsigned int flag, int bit);
 extern void cModel_setNodeMaterial(cModel *self, cModelNode *node);

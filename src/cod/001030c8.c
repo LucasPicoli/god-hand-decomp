@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #define COBJBASE_NO_TYPEDEF
 #include "godhand/cObjBase.h"
+#include "godhand/cObj21C0.h"
 
 #include "godhand/cTaskWork.h"
 #include "godhand/cTaskManager.h"
@@ -9,7 +10,6 @@
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
 
-extern int D_00747A34;
 extern void func_002D58E8(void *work, void *entry, int arg);
 extern void InitFields_1B6E90(void *);
 #include "godhand/objField.h"

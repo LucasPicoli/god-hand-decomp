@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cObjBase.h"
+#include "godhand/cScrSpriteDraw.h"
+#include "godhand/motion.h"
 
-extern unsigned int fptoui(float f);
-extern int moveMotion(cObjBase *self);
 extern void Quaternion_GetEulerXYZ(float *quat, cVec *euler);
 extern void func_001506F0(cVec *pos, cVec *v);
 

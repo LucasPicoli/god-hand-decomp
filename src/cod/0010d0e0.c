@@ -12,7 +12,6 @@
 #include "godhand/rand.h"
 
 extern void func_001268F0(void *a0);
-extern int moveMotion(void *a0);
 extern void pl00_addComboHit(void *a0);
 extern int D_00747A84;
 

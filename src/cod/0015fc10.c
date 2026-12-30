@@ -2,10 +2,10 @@
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
 #include "godhand/gameWork.h"
+#include "godhand/roomStart.h"
 
 extern void classCFILTER_TAG_initialize(void *);
 extern void classCFILTER_TAG_Filter_main(void *);
-extern char D_00586C00;
 
 /* sn-2.95.3-136 matched TU. The busy-wait do/while is a CALL-loop
    (jal sceGsSyncPath in the body) -> one errata pad nop

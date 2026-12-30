@@ -13,6 +13,7 @@
 #include "godhand/cModelSetup.h"
 #include "godhand/stageSet.h"
 #include "godhand/padWork.h"
+#include "godhand/cCamManager.h"
 
 extern char D_0041EA90[];
 extern void func_00150048(cModel *self, int flags);
@@ -20,11 +21,8 @@ extern void cOmDoor_setObjCollisionCenterOnly(cOmSized *self);
 extern void SetFlagBit_1BD698(cOmSized *self);
 extern void *cCamera_getScreenPos(cVec *out, void *camera, cVec *world);
 extern void CustomIDWork_SetLocalPosXY(void *work, int x, int y);
-extern cScenario *D_003C2F84;
-extern int cScenario_taskExec(cScenario *sc, void *fn, void *arg, int attr);
 extern void func_001BF8C8(void);
 extern unsigned int D_00747A84;
-extern void func_002FA350(float *frame);
 
 /* Destructor body of the model: installs its vtable, frees the packet block, drops meshes and parts, then runs the base destructor. */
 __attribute__((section(".text.cModel_destroy")))
@@ -77,9 +75,6 @@ int cOmSized_startLarge(cOmSized *self) {
     COMSIZED_SCRFLAGS(self) |= COMSIZED_SCR_READY;
     return 1;
 }
-
-extern void *D_005CAFF0;                /* the camera */
-
 
 #define MARKER_ELEM 5                   /* the start panel's marker element */
 

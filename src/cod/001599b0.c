@@ -5,9 +5,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern unsigned int cMessCommon_getCodeSize(unsigned int code);
-extern float func_002B0A58(cMessDrawFont *self, unsigned short *text, float *scale);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Decode one record header: store the kind (bits 12..15 of the first word). Kinds 1, 3 and 5 point

@@ -12,11 +12,10 @@
 #include "godhand/cEmManage.h"
 #include "godhand/Poker.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cEmSetParam.h"
+#include "godhand/classFADE.h"
 
-extern int D_005E8658;
 extern void func_002BECB0();
-extern int D_00747470;
-extern void classFADE_kill(void *p);
 extern void cGameObjSortEnt_unguardedLinearInsert();
 
 __attribute__((section(".text.func_0014FF00")))

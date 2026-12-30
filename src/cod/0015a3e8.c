@@ -3,7 +3,7 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmBase.h"
 #include "godhand/newlibMath.h"
-extern float capVu0Atan2(float y, float x);
+#include "godhand/capVu0.h"
 
 #define HALF_PI 1.5707964f
 

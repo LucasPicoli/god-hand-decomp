@@ -10,8 +10,6 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 
-extern int moveMotion(void *a0);
-
 #define WALK_STALL_FRAMES  2            /* stalled frames in a row that end the walk */
 
 __attribute__((section(".text.func_00114AC0")))

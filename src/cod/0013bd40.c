@@ -2,8 +2,6 @@
 #include "godhand/cCockActButton.h"
 #include "godhand/globals.h"
 
-extern void cIDBase_move(cIDBaseObj *self);
-
 /* Bit 0 of the active byte is clear. */
 static __inline__ int cCockActButton_isStopped(cCockActButton *self)
 {

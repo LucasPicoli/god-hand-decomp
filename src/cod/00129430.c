@@ -11,9 +11,7 @@
 #include "godhand/cOmGiveTake.h"
 #include "godhand/cOmBaseFn.h"
 #include "godhand/cModelSetup.h"
-
-extern void cHeatSys_AddHeatGage(void *heat, int a1, float amount);
-extern int D_005CB000;
+#include "godhand/player.h"
 
 #define MOVE_STEP_PHASE_START  0
 #define MOVE_STEP_PHASE_RUN    1

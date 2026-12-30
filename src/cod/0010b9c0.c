@@ -7,7 +7,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/rand.h"
 #include "godhand/pl00Fn.h"
-extern int moveMotion(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

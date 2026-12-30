@@ -8,7 +8,6 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/gameWork.h"
 extern void func_002DB770(void);
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_0011B5F8")))
 void func_0011B5F8(void *a0)

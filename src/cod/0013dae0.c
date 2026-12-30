@@ -1,8 +1,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/espSys.h"
 extern int D_00747A84;
-extern char D_007419A0[];
 
 __attribute__((section(".text.UpdateStateAndClearFlag_3734F0")))
 void UpdateStateAndClearFlag_3734F0(void *a0)

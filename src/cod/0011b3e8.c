@@ -5,9 +5,8 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/capVu0.h"
 
-extern float capVu0Atan2(float y, float x);
-extern int moveMotion(void *a0);
 #include "godhand/vu0.h"
 /* Phase machine of the enemy that turns toward the object its give 1 last hit
  * (the give's attacker): step 0 starts the motion and sets the facing angle from

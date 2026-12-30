@@ -7,6 +7,8 @@
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/capVu0.h"
+#include "godhand/cCamera.h"
 
 #define ACTOR_PARTNER    0x101      /* actorId of the object this function moves */
 #define SEQ_F_HOVER      0x800      /* player seqFlags bit that asks for the hover */
@@ -20,8 +22,6 @@ typedef struct cPartner {
 } cPartner;
 
 #include "godhand/mtx.h"
-extern float capVu0Sin(float a);
-extern float Adjust_theta(float a);
 
 /* While following the player with the hover bit set, place the hover offset
  * along the player's heading, scaled by a sine bob, then run the move. */

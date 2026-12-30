@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/capVu0.h"
 
-extern float capVu0Atan2(float y, float x);
 extern float func_003A19F8(float x);
 
 /* sn-2.95.3-136 matched TU. */

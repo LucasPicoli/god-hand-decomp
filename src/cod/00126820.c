@@ -10,11 +10,11 @@
 #include "godhand/heapArena.h"
 #include "godhand/libcdvd.h"
 #include "godhand/newlibString.h"
+#include "godhand/cIDBaseScreen.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void func_002B2438(cMessageWin *win);
-extern unsigned short D_003BD70C;
 extern unsigned int D_007474A8;
-extern int cMessCommon_getCodeSize(int code);
 
 /* Update every open message window unless the lock bit is set; a window of kind 7 is deleted. */
 

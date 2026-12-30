@@ -5,6 +5,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/eeKernel.h"
 
 extern char D_00429C80[];
 extern void SetField214PtrThenInit_1B6F38(int *, int);
@@ -13,7 +14,6 @@ extern int D_00785878;
 extern void GetOrInitGlobal785878_1B8058(void);
 extern void SetField_0_4_8_31EEA8(void *a, void *b, void *c);
 extern void GetOrInit_460D58_2B6528(void);
-extern int SignalSema(int sema);
 extern int SleepThread(void);
 
 __attribute__((section(".text.ResetField214FreeField180_1C2820")))

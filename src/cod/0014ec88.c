@@ -3,14 +3,13 @@
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cScrSpriteDraw.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
 float step, float start, int flags);
-
-extern unsigned int fptoui(float f);
 
 /* Phase 3: start the stored motion, play it until it ends and keep moving the
  * model by its null-part speed. */

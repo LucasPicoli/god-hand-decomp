@@ -4,8 +4,7 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cSpline.h"
-
-extern float capVu0Acos(float x);
+#include "godhand/capVu0.h"
 
 static __inline__ void RotMatrixOf(float m[4][4], float *ang)
 {

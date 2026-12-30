@@ -5,11 +5,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEma2.h"
 #include "godhand/effectPos.h"
+#include "godhand/player.h"
+#include "godhand/capVu0.h"
 
 extern unsigned int D_00747A84;
 extern void VecRotVec(float *out, float *in, float *rot, int order);
-extern cGameObj *Getplayer(void);
-extern float capVu0Atan2(float x, float z);
 
 /* Moves the object by its null-bone speed rotated about the y axis by yaw. */
 __attribute__((section(".text.cObjBase_MoveByNullSpeed")))

@@ -14,9 +14,6 @@
  * Edits this wave: int one = 1 hoisted, extern int pl00_catchTarget, stores 15C4/15B0 first. */
 /* func_0010E230 — 0x0010E230, 900 B — sn-2.95.3-136. */
 
-extern int  moveMotion(void *a0);
-
-
 static __inline__ long InMidRange(unsigned short k, int lo, int hi)
 {
     long c;

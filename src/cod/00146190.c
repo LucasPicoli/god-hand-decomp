@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern float D_0041E880[];
+#include "godhand/cIDBaseScreen.h"
 
 /* sn-2.95.3-136 matched TU. */
 

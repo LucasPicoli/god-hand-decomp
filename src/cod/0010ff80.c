@@ -9,7 +9,6 @@
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern float *cGameObj_findBurningPos(void *a0);
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_0010FF80")))
 void func_0010FF80(void *a0)

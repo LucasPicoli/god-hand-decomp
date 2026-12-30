@@ -8,14 +8,14 @@
 #include "godhand/cEma2.h"
 #include "godhand/capVu0.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cDataManager.h"
 
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void cModel_setNodeMaterial(cModel *self, cModelNode *node);
 extern void cModel_queueNodeKind6(cModel *self, cModelNode *node, short id);
 extern void cModel_queueNodeKind4(cModel *self, cModelNode *node, short id);
 extern void cModel_queuePacket(cModel *self, short id);
 extern void func_0014C5A0(cModel *self, short id);
-extern char D_005864E0[];
 
 typedef int (*cModelVoidFn)(void *self);
 typedef void (*cModelDrawFn)(void *self, int id, int arg);

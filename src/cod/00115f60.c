@@ -6,7 +6,6 @@ extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObj.h"
-extern int moveMotion(void *a0);
 __attribute__((section(".text.func_00115F60")))
 void func_00115F60(void *a0) {
     cGameObj *s0 = a0;

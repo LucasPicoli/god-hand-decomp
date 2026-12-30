@@ -7,17 +7,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
-
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
+#include "godhand/cEmManage.h"
 
 extern void func_00129578(void *a0);
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 
-extern int D_005864F0;
 __attribute__((section(".text.func_00113228")))
 void func_00113228(void *a0)
 {

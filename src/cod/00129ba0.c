@@ -7,12 +7,12 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDataManager.h"
 #include "godhand/sceVu0.h"
+#include "godhand/espSys.h"
 
 extern void __builtin_delete(void *p);
 extern char D_0044E538[];
 extern void func_002FBE28(void *self, int flags);
 extern char D_0044A528[];
-extern char D_007419A0[];
 extern void func_002A84A8(void *);
 extern void espSys_effDataRelease(void *, int);
 extern void NoOp_28E418(void *);

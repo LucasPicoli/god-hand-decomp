@@ -1,6 +1,7 @@
 #include "godhand/cModel.h"
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/pack.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -20,7 +21,6 @@ long key[1];                        /* 0x08 keyNum keys, then the groups */
 
 } cTexTable;
 
-extern int func_00152340(void *tex, long key);
 /* Fill the model's texture slot table from group n of tbl, looking each key
  * up in tex. Returns 1 when the table is valid and has that group. */
 __attribute__((section(".text.cModel_setTextureExchange")))

@@ -11,14 +11,14 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cScrSpriteDraw.h"
+#include "godhand/player.h"
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
 float step, float start, int flags);
 
-extern unsigned int fptoui(float f);
 extern char *func_002DDAB0(void *a0, int a1, float f);
-extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
 
 /* Phase 4: start the stored motion, play it until it ends and keep moving and

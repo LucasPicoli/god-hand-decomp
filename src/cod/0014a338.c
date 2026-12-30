@@ -4,6 +4,7 @@
 #include "godhand/cModel.h"
 #include "godhand/DispMgr.h"
 #include "godhand/heapArena.h"
+#include "godhand/cModelFn.h"
 
 extern void __builtin_delete(void *a0);
 extern void func_002B22E0(void *, int);
@@ -49,7 +50,6 @@ void cSndSeVoice_Stop(cSndSeVoice *v) {
 
 /* cModel_setMeshDisplay — sn-2.95.3-136 */
 
-extern cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
 /* Show or hide the mesh called name. Returns 0 when the model has no such
  * mesh. */
 __attribute__((section(".text.cModel_setMeshDisplay")))

@@ -9,7 +9,6 @@
 #include "godhand/pl00Fn.h"
 
 extern unsigned int D_00747A84;
-extern int moveMotion(void *a0);
 
 /* Updates one voice every frame: waits out its start delay, starts or retunes the sound, tracks the
    distance ratio, and frees the voice when its sound is gone. Each live frame ages the voice by one. */

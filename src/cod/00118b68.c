@@ -3,12 +3,8 @@
 /* func_00118B68, 1588 B, sn-2.95.3-136. Wave 2026-09-01 JB best + nested Duff do{}while(0) before case 4 and case 6 (0-mod-8 jtbl labels), per-site p/q locals, do{}while(0) on site-2 q, cross-block f15 for the 0xF stores. */
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_005864F0[];
 extern int D_007474A8;
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -18,6 +14,7 @@ extern int moveMotion(void *a0);
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/cEmManage.h"
 
 __attribute__((section(".text.func_00118B68")))
 void func_00118B68(void *a0)

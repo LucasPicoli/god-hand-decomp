@@ -4,8 +4,7 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
-
-extern void *Getplayer(void);
+#include "godhand/player.h"
 
 #define PLCAM_EASE  0.25f
 

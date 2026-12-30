@@ -12,7 +12,6 @@
 
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void func_001268F0(int *p);
-extern int moveMotion(void *a0);
 
 /* Thrown-down step of the player (a state of the pl00 table D_003BD0F0): on entry award the level points for a 0x200 actor held at
  * 0x640, stop the sound and start the knockdown motion and effect picked by stepArg;

@@ -2,10 +2,10 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cModelMesh.h"
+#include "godhand/cModelFn.h"
 
 extern unsigned char D_004292F0[];
 
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void func_00155D98(cModelNode *node, int a1, int a2);
 /* Call func_00155D98 on every mesh node of the model. */
 __attribute__((section(".text.ForwardToAllNodes_14D700")))

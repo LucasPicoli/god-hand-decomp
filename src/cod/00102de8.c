@@ -7,7 +7,6 @@
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
-extern int moveMotion(void *a0);
 extern char *func_002DDAB0(int a0, float f, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 

@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void *Getplayer(void);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/rand.h"
@@ -8,7 +7,7 @@ extern void *Getplayer(void);
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/pl00.h"
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

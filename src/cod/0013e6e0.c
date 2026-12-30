@@ -7,11 +7,11 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/gameWork.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void func_001E7470(SlotUi *self, int mark, int show);
 extern void func_001E7538(SlotUi *self, int mark, int show);
 extern void __builtin_delete(void *p);
-extern void CustomIDWork_SetDisp(CustomIDWork *self, int show);
 extern int FindFreeSlotIndex_140C58(DispMgr *mgr);
 
 /* Show or hide marks: index SLOTUI_MARK_NUM (or SLOTUI_BET_NUM for the bet
