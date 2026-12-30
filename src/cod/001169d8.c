@@ -128,16 +128,6 @@ int cEm00_startRoomHitAim(cEm00 *self)
     return 1;
 }
 
-/* A script runner: the channel byte at 0x2C, the next command pointer at
- * 0x8C and the next command's time at 0x90. */
-typedef struct ScriptRun {
-    char unk00[0x2C];
-    unsigned char channel;              /* 0x2C */
-    char unk2D[0x5F];
-    ScriptCmd *cmd;                     /* 0x8C */
-    int cmdTime;                        /* 0x90 */
-} ScriptRun;
-
 #define STEP_ADVANCE  0
 #define STEP_STOP     1
 #define STEP_DONE     2
@@ -146,7 +136,7 @@ typedef struct ScriptRun {
  * finished command until a wait command ends the run. Returns 0 when the
  * channel is busy or a step asks to stop, 1 otherwise. */
 __attribute__((section(".text.ScriptRun_runChannel")))
-int ScriptRun_runChannel(ScriptRun *run)
+int ScriptRun_runChannel(cMessageWin *run)
 {
     if (func_002AEDC0(D_003C23A4, run->channel) >= 2)
         return 0;

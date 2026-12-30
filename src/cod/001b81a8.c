@@ -34,50 +34,28 @@ int cObj_hideAndFlagMesh(cOmbb *self) {
     return 1;
 }
 
-#define MSG_WIN_NUM  16
-
-/* A message window as a node of the used and free lists. */
-typedef struct MsgNode {
-    unsigned short id;                  /* 0x00 */
-    short val;                          /* 0x02 */
-    struct MsgNode *prev;               /* 0x04 */
-    struct MsgNode *next;               /* 0x08 */
-    char unk0C[0xB0];
-} MsgNode;                              /* 0xBC */
-
-/* The window manager: list heads at 0x10 (used) and 0x14 (free), then the window pool. */
-typedef struct MsgMgr {
-    char unk00[0x10];
-    MsgNode *used;                      /* 0x10 */
-    MsgNode *freeList;                  /* 0x14 */
-    MsgNode win[MSG_WIN_NUM];           /* 0x18 */
-    short winOpen;                      /* 0xBD8 */
-} MsgMgr;
-
 #define WORLD_PACK(g)   (*(void **)((g) + 0x5AC))   /* the room data pack of D_007474A0 */
 #define WORLD_ROOM(g)   (*(int *)((g) + 0x56C))
 
 /* Look up the message pack, chain the 16 windows into one free list and start with the first one free. */
 __attribute__((section(".text.cMessage_initWinList")))
-void cMessage_initWinList(MsgMgr *self) {
-    MsgNode *node;
-    MsgNode *next;
+void cMessage_initWinList(cMessage *self) {
+    cMessageWin *node;
+    cMessageWin *next;
     char *g = (char *)&D_007474A0;
     int i;
     /* (char *): cMessage has no member here, so the field is written by raw offset */
     *(void **)((char *)D_003C23A4 + 4) = SearchData(WORLD_PACK(g), D_0044B100, WORLD_ROOM(g));
     node = &self->win[0];
-    for (i = MSG_WIN_NUM - 2; i >= 0; i--) {
+    for (i = CMESSAGE_WIN_NUM - 2; i >= 0; i--) {
         next = node + 1;
-        /* (cMessageWin *): MsgNode is this file's own type for the cMessageWin */
-        func_002B22E8((cMessageWin *)node, 0, (cMessageWin *)next, 0, 0);
+        func_002B22E8(node, 0, next, 0, 0);
         node = next;
     }
-    /* (cMessageWin *): MsgNode is this file's own type for the cMessageWin */
-    func_002B22E8((cMessageWin *)next, 0, 0, 0, 0);
-    self->freeList = &self->win[0];
-    self->used = 0;
-    self->winOpen = 1;
+    func_002B22E8(next, 0, 0, 0, 0);
+    self->free = &self->win[0];
+    self->head = 0;
+    self->serial = 1;
 }
 
 #define ARROW_PREV  0x22

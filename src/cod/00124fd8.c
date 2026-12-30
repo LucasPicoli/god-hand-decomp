@@ -12,6 +12,7 @@
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cDamageGive.h"
+#include "godhand/cMessage.h"
 
 extern int cEm00_ckDown(cGameObj *em);
 extern void func_002B4428(void *win, int a1, int a2);
@@ -47,18 +48,15 @@ void Trail_snapToSources(cDamageGive *self) {
     }
 }
 
-/* Window text word at 0x8C of the message window. */
-typedef struct MessWin {
-    char unk00[0x8C];
-    int text;                           /* 0x8C message stream */
-} MessWin;
+/* cast: the script is also a stream of 16-bit codes */
+#define WIN_TEXT(win) ((unsigned short *)(win)->cmd)
 
 /* Looks for one of the page-end control codes D2, D9 or DA in the text; if none is there, runs the default close. */
 __attribute__((section(".text.MessWin_closeIfNoEndCode")))
-void MessWin_closeIfNoEndCode(MessWin *win) {
-    if (func_002B45F8(win, win->text, MESS_END_D2) != 0) return;
-    if (func_002B45F8(win, win->text, MESS_END_D9) != 0) return;
-    if (func_002B45F8(win, win->text, MESS_END_DA) != 0) return;
+void MessWin_closeIfNoEndCode(cMessageWin *win) {
+    if (func_002B45F8(win, WIN_TEXT(win), MESS_END_D2) != 0) return;
+    if (func_002B45F8(win, WIN_TEXT(win), MESS_END_D9) != 0) return;
+    if (func_002B45F8(win, WIN_TEXT(win), MESS_END_DA) != 0) return;
     func_002B4428(win, 0, 0);
 }
 

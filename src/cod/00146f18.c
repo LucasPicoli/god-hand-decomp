@@ -7,6 +7,7 @@
 #include "godhand/cEvent.h"
 #include "godhand/cutCmd.h"
 #include "godhand/arrayObj.h"
+#include "godhand/cMessage.h"
 
 extern unsigned int cEvent_getCutNo();
 extern void func_001C0450(cGameObj *self);
@@ -47,24 +48,10 @@ int arrayAlloc(ArrayObj *a, int n)
     return 1;
 }
 
-/* A cutscene command object (same record as CutCmd in src/cod/001632e8.c). */
-typedef struct CutCmd {
-    char unk00[0x44];
-    unsigned char cutFirst;             /* 0x44 first cut */
-    char unk45[7];
-    unsigned char cutLast;              /* 0x4C last cut */
-    char unk4D[3];
-    int lastFrame;                      /* 0x50 frame at which the last cut ends */
-} CutCmd;
-
-
-
-
-
 /* CutCmd_isInRange: nonzero while the running cutscene is inside the command: not before its first cut,
  * and in its last cut only until the end frame. */
 __attribute__((section(".text.CutCmd_isInRange")))
-int CutCmd_isInRange(CutCmd *self)
+int CutCmd_isInRange(cMessageWin *self)
 {
     cEvent *ev = &D_00586AF0;
     float frame;

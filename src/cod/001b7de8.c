@@ -42,8 +42,8 @@ void cSndMemHeap_OpenRoot(cSndMemHeap *heap, int start, int size) {
 __attribute__((section(".text.func_002B3B70")))
 int func_002B3B70(char *a0) {
     if (func_002AEF90(D_003C23A4) == 0 ||
-        /* (struct MessWin *): a0 is a char * here, for its raw offsets */
-        func_002B45F8((struct MessWin *)a0, *(unsigned short **)(a0 + 0x8C), 0x8000) == 0)
+        /* (cMessageWin *): a0 is a char * here, for its raw offsets */
+        func_002B45F8((cMessageWin *)a0, *(unsigned short **)(a0 + 0x8C), 0x8000) == 0)
         MessWin_closeIfNoEndCode(a0);
     func_002B45E8(a0);
     *(char *)(a0 + 0xC) = 6;

@@ -44,7 +44,7 @@ void ChildOwner_releaseChild(ChildOwner *self)
 
 /* State 5 of the screen-corner panel: set three screen points, then rebuild the layout. */
 __attribute__((section(".text.CornerPanel_setPointsState5")))
-void CornerPanel_setPointsState5(Panel *self)
+void CornerPanel_setPointsState5(cMessageWin *self)
 {
     self->savedX = 0x100;
     self->savedY = 0x144;

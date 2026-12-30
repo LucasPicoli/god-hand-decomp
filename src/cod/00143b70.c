@@ -12,6 +12,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/debugPrint.h"
 #include "godhand/JukeBox.h"
+#include "godhand/cMessage.h"
 
 extern void cOl2b_setOpenFix(cOl2b *self);
 
@@ -78,25 +79,19 @@ void cRecordIndex_clearSkillIfLevel1(cRecordIndex *self, int i)
 #define PHASE_START 0
 #define PHASE_RUN   1
 
-/* A two-phase job: the phase byte at +0xD. */
-typedef struct PhaseJob {
-    char unk00[0xD];
-    unsigned char phase;                /* 0x0D */
-} PhaseJob;
+extern void func_002B41F0(cMessageWin *job);
 
-extern void func_002B41F0(PhaseJob *job);
-
-extern void ActorMove_endStep(PhaseJob *job);
+extern void ActorMove_endStep(cMessageWin *job);
 
 /* Start the job on phase 0 and move to the run phase; in the run phase
  * step it, and finish it once the step reports done. */
 __attribute__((section(".text.PhaseJob_step")))
-void PhaseJob_step(PhaseJob *job)
+void PhaseJob_step(cMessageWin *job)
 {
-    switch (job->phase) {
+    switch (job->state) {
     case PHASE_START:
         func_002B41F0(job);
-        job->phase++;
+        job->state++;
         /* fallthrough */
     case PHASE_RUN:
         if (func_002B4228(job) != 0)

@@ -55,37 +55,25 @@ int cOmBase_initSphereBody(cOmBase *self)
 
 #define STEP_TYPE_SCRIPT 2
 
-/* A script runner: the clock at 0x68, the step type at 0xC, the next
- * command pointer at 0x8C and the next command's time at 0x90. */
-typedef struct ScriptRun {
-    char unk00[0xC];
-    unsigned char type;                 /* 0x0C */
-    char unk0D[0x5B];
-    int clock;                          /* 0x68 */
-    char unk6C[0x20];
-    ScriptCmd *cmd;                     /* 0x8C */
-    int cmdTime;                        /* 0x90 */
-} ScriptRun;
-
-extern void func_002B33D8(ScriptRun *run);
+extern void func_002B33D8(cMessageWin *run);
 
 /* Run every command that is due (its time is not past the clock). A wait
  * command that accepts stops the run and moves the clock to its time. The
  * step runs as the loop's increment, so `continue` skips to the next command. */
 __attribute__((section(".text.ScriptRun_runDueCommands")))
-void ScriptRun_runDueCommands(ScriptRun *run)
+void ScriptRun_runDueCommands(cMessageWin *run)
 {
     for (;; func_002B4768(run, &run->cmdTime, &run->cmd)) {
-        if (run->cmdTime > run->clock)
+        if (run->cmdTime > run->timer)
             break;
-        if (run->type != STEP_TYPE_SCRIPT)
+        if (run->mode != STEP_TYPE_SCRIPT)
             break;
         if ((run->cmd->code >> 15) == 0) {
             func_002B33D8(run);
             continue;
         }
         if (ScrCmdObj_dispatchOpcode(run) != 0) {
-            run->clock = run->cmdTime;
+            run->timer = run->cmdTime;
             break;
         }
     }

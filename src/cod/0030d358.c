@@ -9,9 +9,6 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cMessDrawFontCode.h"
 
-struct MenuObj;
-
-extern void cMenu_loadDataTables(struct MenuObj *self);
 extern void cMc_taskBody(void);
 extern void func_002A5998(void);
 extern void func_0030D5C8(void);
@@ -75,8 +72,7 @@ void func_0030D358(void)
     }
     cDvd_CheckWaitFrame(&D_00583F20, handle);
     func_002A4970(D_003C2380.font);
-    /* (struct MenuObj *): cMenu_loadDataTables has its own type for the cMessage */
-    cMenu_loadDataTables((struct MenuObj *)D_003C23A4);
+    cMenu_loadDataTables(D_003C23A4);
     *D_003C2384 = D_003C2388;
     cIDManager_systemInit(D_003C2388, SearchData(D_007474A0.langData, D_00450540, 0));
     D_007474A0.flags |= 0x80000;

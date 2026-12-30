@@ -1,4 +1,5 @@
-/* sn-2.95.3-136: func_002B1890, draw a message panel's frame as a nine-slice box plus its pointer tail. */
+/* sn-2.95.3-136: func_002B1890, draw a message window's frame as a nine-slice box
+ * plus its pointer tail. */
 #include "godhand/cMessDrawFont.h"
 #include "godhand/messPanel.h"
 #include "godhand/cScrSpriteDraw.h"
@@ -7,7 +8,7 @@
 extern cMessDrawFont D_005E7510;
 
 __attribute__((section(".text.func_002B1890")))
-void func_002B1890(Panel *self)
+void func_002B1890(cMessageWin *self)
 {
     long t;
     float x0, y0, w, h;

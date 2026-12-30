@@ -8,38 +8,21 @@
 
 extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
 
-/* A message window as a node of the used and free lists. */
-typedef struct MsgNode {
-    unsigned short id;          /* 0x00 */
-    short val;                  /* 0x02 */
-    struct MsgNode *prev;       /* 0x04 */
-    struct MsgNode *next;       /* 0x08 */
-} MsgNode;
+extern void cMessageWin_close(cMessageWin *win);
 
-/* The window manager: list heads at 0x10 (used) and 0x14 (free). */
-typedef struct MsgMgr {
-    char unk00[0x10];
-    MsgNode *used;              /* 0x10 */
-    MsgNode *freeList;          /* 0x14 */
-} MsgMgr;
-
-extern void cMessageWin_close(MsgNode *win);
-
-/* cMessage_releaseWin: take a window off the used list (advancing the head when it is first), close it and
- * push it on the free list. Returns the window that followed it. */
+/* cMessage_releaseWin: take a window off the open list (advancing the head when it is first), close
+ * it and push it on the free list. Returns the window that followed it. */
 __attribute__((section(".text.cMessage_releaseWin")))
-MsgNode *cMessage_releaseWin(MsgMgr *self, MsgNode *win)
+cMessageWin *cMessage_releaseWin(cMessage *self, cMessageWin *win)
 {
-    MsgNode *next;
+    cMessageWin *next;
     if (win->prev == 0) {
-        self->used = win->next;
+        self->head = win->next;
     }
     cMessageWin_close(win);
-    /* (MsgNode *): the function returns a cMessageWin *; (cMessageWin *): MsgNode is this file's
-       own type for the cMessageWin */
-    next = (MsgNode *)func_002B2318((cMessageWin *)win);
-    func_002B22E8((cMessageWin *)win, 0, (cMessageWin *)self->freeList, 0, 0);
-    self->freeList = win;
+    next = func_002B2318(win);
+    func_002B22E8(win, 0, self->free, 0, 0);
+    self->free = win;
     return next;
 }
 

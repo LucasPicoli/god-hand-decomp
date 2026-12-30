@@ -1,4 +1,5 @@
 #include "godhand/cObjBase.h"
+#include "godhand/cMessage.h"
 typedef struct {
     unsigned short unk0;
     unsigned short lo;
@@ -7,19 +8,17 @@ typedef struct {
     char data[1];
 } EffCmd;
 
-typedef struct {
-    char pad[0x8C];
-    EffCmd *cmd;
-} EffCmdObj;
+/* cast: this command's record goes on past ScriptCmd */
+#define EFF_CMD(o) ((EffCmd *)(o)->cmd)
 
-extern void *func_002B4690(EffCmdObj *o, void *p);
+extern void *func_002B4690(cMessageWin *o, void *p);
 
 __attribute__((section(".text.func_002B3C20")))
-int func_002B3C20(EffCmdObj *o)
+int func_002B3C20(cMessageWin *o)
 {
-    void *p = func_002B4690(o, o->cmd->data);
-    int no = o->cmd->no + 1;
-    unsigned int tag = (o->cmd->hi << 16) | o->cmd->lo;
+    void *p = func_002B4690(o, EFF_CMD(o)->data);
+    int no = EFF_CMD(o)->no + 1;
+    unsigned int tag = (EFF_CMD(o)->hi << 16) | EFF_CMD(o)->lo;
 
     switch (tag) {
     case 0x45524F43:

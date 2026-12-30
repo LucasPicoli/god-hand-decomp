@@ -3372,7 +3372,6 @@
 !include/godhand/cModel.h
 !include/godhand/cModelFn.h
 !include/godhand/cEmSetParam.h
-!include/godhand/ScrCmdObj.h
 !include/godhand/cObj30E0.h
 !include/godhand/cMotCamera.h
 !include/godhand/SndSeParam.h

@@ -5,7 +5,7 @@
 /* 1 if text reaches a control code of kind (its high byte) before its end or
  * another 0x80xx code, scanning up to the first wait code; self is not read. */
 __attribute__((section(".text.func_002B45F8")))
-int func_002B45F8(struct MessWin *self, unsigned short *text, unsigned short kind)
+int func_002B45F8(cMessageWin *self, unsigned short *text, unsigned short kind)
 {
     unsigned short code;
 

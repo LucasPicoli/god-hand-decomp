@@ -1,15 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/ScrCmdObj.h"
-
+#include "godhand/cMessage.h"
 
 extern int cMessageWin_takeCode(void *);
 
 extern int ScrElem_selectModeByState(void *);
-
-
-
-
 
 extern int BgmObj_startEventAndArmTimer(void *);
 
@@ -30,8 +25,8 @@ extern int Obj2B28_ReturnZero_FF8(void *);
 
 /* Run the handler for the current command's opcode and return its status. */
 __attribute__((section(".text.ScrCmdObj_dispatchOpcode")))
-int ScrCmdObj_dispatchOpcode(ScrCmdObj *self) {
-    switch (*self->rec & SCRCMD_OP_MASK) {
+int ScrCmdObj_dispatchOpcode(cMessageWin *self) {
+    switch (self->cmd->code & MESS_CODE_KIND_MASK) {
     default:     return 0;
     case 0x8000: return func_002B3B70(self);
     case 0x8100: return func_002B3B70(self);
