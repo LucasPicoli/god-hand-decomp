@@ -43,7 +43,7 @@ void func_001D6D20(int a0, int a1) {
 }
 
 __attribute__((section(".text.func_002D5080")))
-void func_002D5080(long long *a0, int *a1, int *a2) {
+void func_002D5080(long *a0, int *a1, int *a2) {
     int one = 1;
     *a1 = one << ((int)((*(unsigned long*)a0 >> 26) & 0xF));
     *a2 = one << ((int)((*(unsigned long*)a0 >> 30) & 0xF));

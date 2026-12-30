@@ -34,8 +34,8 @@ int func_002FE0D8(EspSprtNode *self, EspQuadVtx *vtx);
 
 /* Write the ALPHA_1 register and its value for the node's blend mode (its byte 0x247) into the
  * qword at packet (003002b0.c). */
-void func_003002B0(char *self, char *packet);
+void func_003002B0(EspAnim *self, void *packet);
 /* Queue the node's packet at depth; end 0 means start alone (002ff748.c). */
-void func_002FF748(void *self, int depth, int start, int end);
+void func_002FF748(EspAnim *self, int depth, void *start, void *end);
 
 #endif

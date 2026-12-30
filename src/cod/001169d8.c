@@ -46,18 +46,12 @@ void EmWeaponHolder_dropWeapons(EmWeaponHolder *self, unsigned int count, int ar
 #define ACTBTN_ENT_UNK2C  0x2C
 #define ACTBTN_ENT_WORD(ent, off)  (*(int *)((char *)(ent) + (off)))
 
-/* The prompt manager: eight entries from 0x104. */
-typedef struct ActionButtonMgr {
-    char unk000[0x104];
-    cActionButtonEnt ent[ACTBTN_ENT_NUM];   /* 0x104 */
-} ActionButtonMgr;
-
-extern void func_001F77D0(ActionButtonMgr *self);
+extern void func_001F77D0(cActionButton *self);
 
 /* Reset the manager: clear its free list, then put all eight entries in
  * the unused state. */
 __attribute__((section(".text.cActionButton_resetEntries")))
-void cActionButton_resetEntries(ActionButtonMgr *self)
+void cActionButton_resetEntries(cActionButton *self)
 {
     cActionButtonEnt *ent;
     unsigned int i;

@@ -13,9 +13,9 @@ extern TexBuf D_004A4128[];
 
 /* The index of texture name in the bank, loaded if need be (00151398.c). */
 int func_00151398(char *bank, unsigned int name, int type);
-/* Texture id's TEX0 value for this frame; bank is the bank's address (001347e8.c). */
-long func_00151368(int bank, int id);
+/* Texture id's TEX0 value for this frame (001347e8.c). */
+long func_00151368(char *bank, int id);
 /* *w and *h = the texture size in the TEX0 value at tex0 (00126770.c). */
-void func_002D5080(long long *tex0, int *w, int *h);
+void func_002D5080(long *tex0, int *w, int *h);
 
 #endif

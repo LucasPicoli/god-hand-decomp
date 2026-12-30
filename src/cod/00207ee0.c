@@ -1,15 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDataManager.h"
 
-
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-/* What the offset word at off of the pack at address v points at. The integer sum gives retail's
- * operand order (0x207F3C); (void *): cDataManager_addPinnedData takes a pointer. */
-#define PACK_DATA(v, off)  ((void *)(*(int *)((v) + (off)) + (v)))
 
 __attribute__((section(".text.func_00207EE0")))
 void func_00207EE0(void *a0) {

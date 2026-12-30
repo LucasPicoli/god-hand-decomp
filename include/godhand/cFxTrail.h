@@ -22,7 +22,10 @@
 #define FXTRAIL_LIFE_SET     0x2          /* flags2: the trail has a fixed life */
 #define FXTRAIL_HIDDEN       0x00800000   /* flags: do not draw */
 #define FXTRAIL_USE_CAMERA   0x01000000   /* flags: project through the camera matrix */
-#define FXTRAIL_NO_ZTEST     0x00080000   /* flags: draw with the depth test off */
+#define FXTRAIL_ZTST_ALWAYS  0x1000       /* flags: the depth test always passes: ZTST is ALWAYS,
+                                           * not GEQUAL (0x2EC550, 0x2F37CC); the name is ours */
+#define FXTRAIL_NO_ZTEST     0x00080000   /* flags: write depth (ZMSK 0; 0x2EC854, 0x2F3820);
+                                           * despite the name, the test is FXTRAIL_ZTST_ALWAYS's */
 #define FXTRAIL_TWO_ROWS     0x4          /* flags2: the second edge comes from pts2 */
 #define FXTRAIL_TEXTURED     0x1          /* flags2: write texture coordinates */
 #define FXTRAIL_WIDE         0x8          /* flags2: 0x60-byte vertex records (wideA, wideB) */

@@ -4,39 +4,39 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cIDBase.h"
 
-/* Set up the screen: build the four displays, collect the entry pointers of the first three,
+/* Set up the bar: build the four displays, collect the entry pointers of the first three,
  * restart the animation of the main one and of the last, mark four entries and store the game level. */
 __attribute__((section(".text.cIDScreen4_initialize")))
-void cIDScreen4_initialize(cIDScreen4 *self)
+void cIDScreen4_initialize(cCockPlBar *self)
 {
     unsigned short i;
     cIDBaseObj *pc;
 
     cIDBase_initialize(&self->base, 1, 0);
-    cIDBase_initialize(&self->partA, 1, 0xC);
-    cIDBase_initialize(&self->partB, 1, 1);
-    cIDBase_initialize(&self->partC, 1, 0x14);
-    for (i = 0; i < IDSCREEN4_MAIN_ENT_NUM; i++) {
+    cIDBase_initialize(&self->gauge, 1, 0xC);
+    cIDBase_initialize(&self->frame, 1, 1);
+    cIDBase_initialize(&self->extra, 1, 0x14);
+    for (i = 0; i < PLBAR_ENT_NUM; i++) {
         cIDBase_initIDWork(self, i);
-        self->mainEnt[i] = cIDBase_getIDWork(&self->base, i);
+        self->ent[i] = cIDBase_getIDWork(&self->base, i);
     }
-    for (i = 0; i < IDSCREEN4_A_ENT_NUM; i++) {
-        cIDBase_initIDWork(&self->partA, i);
-        self->aEnt[i] = cIDBase_getIDWork(&self->partA, i);
+    for (i = 0; i < PLBAR_GAUGE_ENT_NUM; i++) {
+        cIDBase_initIDWork(&self->gauge, i);
+        self->gaugeEnt[i] = cIDBase_getIDWork(&self->gauge, i);
     }
-    for (i = 0; i < IDSCREEN4_B_ENT_NUM; i++) {
-        cIDBase_initIDWork(&self->partB, i);
-        self->bEnt[i] = cIDBase_getIDWork(&self->partB, i);
+    for (i = 0; i < PLBAR_FRAME_ENT_NUM; i++) {
+        cIDBase_initIDWork(&self->frame, i);
+        self->frameEnt[i] = cIDBase_getIDWork(&self->frame, i);
     }
     cIDBase_restartAnim(&self->base);
     self->base.playing = 1;
-    pc = &self->partC;
+    pc = &self->extra;
     cIDBase_restartAnim(pc);
     pc->playing = 1;
-    self->mainEnt[12]->flags |= IDSCREEN4_ENT_F_PULSE;
-    self->mainEnt[13]->flags |= IDSCREEN4_ENT_F_PULSE;
-    self->mainEnt[14]->flags |= IDSCREEN4_ENT_F_PULSE;
-    self->mainEnt[15]->flags |= IDSCREEN4_ENT_F_PULSE;
+    self->ent[12]->flags |= IDENT_FLAG_ANIM_DONE;
+    self->ent[13]->flags |= IDENT_FLAG_ANIM_DONE;
+    self->ent[14]->flags |= IDENT_FLAG_ANIM_DONE;
+    self->ent[15]->flags |= IDENT_FLAG_ANIM_DONE;
     self->level = cCoreSave_getGameLevel(&D_00569B70);
     self->unk26D = 1;
     self->unk26C = 0;

@@ -7,11 +7,10 @@
 #include "godhand/cOm57.h"
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/typeFn.h"
 
 extern int D_003C2F84;
 extern void cScenario__endSoftEvent(int a0);
-extern void func_003201F0();
-extern void func_0031F4A0();
 
 __attribute__((section(".text.func_00171A70")))
 int func_00171A70(char *a0, char *a1)
@@ -111,10 +110,11 @@ int func_00304BF8(char *a0) {
 
 __attribute__((section(".text.__is_pointer__FPv")))
 int __is_pointer__FPv(char *a0) {
-    int v0 = 0;
+    void *v0 = 0;
     if (a0 != 0) {
         char *p = *(char **)(a0 + 4);
-        v0 = __dynamic_cast(*(int *)(p + 4), func_003201F0, 1,
+        /* cast: vtable entry 0 is the type_info function, and p is untyped */
+        v0 = __dynamic_cast(*(TypeFn *)(p + 4), func_003201F0, 1,
                            a0 + *(short *)p, func_0031F4A0, a0);
     }
     return v0 != 0;

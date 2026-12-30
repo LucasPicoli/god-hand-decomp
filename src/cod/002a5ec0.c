@@ -175,8 +175,7 @@ void func_002A5EC0(cGame *self)
     cMessage_initWinList((struct MsgMgr *)D_003C23A4);
     /* (struct AtMgr *): func_002C0F90 has its own type for the cSceAtManager */
     func_002C0F90((struct AtMgr *)&D_005FEA60);
-    /* (struct ActionButtonMgr *): the reset takes its own type for the manager */
-    cActionButton_resetEntries((struct ActionButtonMgr *)&D_00568288);
+    cActionButton_resetEntries(&D_00568288);
     Obj0000_Set_Short_00_1FFE08(D_00583EC0);
     if (D_007474A0.room != 0x20)
         func_00290230(&D_005864F0);

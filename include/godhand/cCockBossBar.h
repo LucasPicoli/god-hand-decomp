@@ -14,17 +14,21 @@
 
 #include "godhand/cIDBase.h"
 
+struct cGameObj;
+
 #define COCKBOSSBAR_ENT_NUM   5
 #define COCKBOSSBAR_MSG_PACK  3         /* message pack number of the bar */
-#define COCKBOSSBAR_F_READY   0x20000000 /* unkA0: set by roomInit */
+#define COCKBOSSBAR_F_READY   0x20000000 /* flags: set by roomInit */
 
 typedef struct cCockBossBar {
     cIDBaseObj base;                    /* 0x00 */
     char unk48[0x94 - sizeof(cIDBaseObj)];
     void *data;                         /* 0x94 the loaded message pack, 0 before the first load */
     int readId;                         /* 0x98 disc read request */
-    void *unk9C;                        /* 0x9C the boss, 0 when there is none */
-    unsigned int unkA0;                 /* 0xA0 COCKBOSSBAR_F_READY */
+    struct cGameObj *boss;              /* 0x9C the enemy that puts itself here (0x206FCC), 0 when
+                                         * there is none; func_0013C950 reads its hp */
+    unsigned int flags;                 /* 0xA0 COCKBOSSBAR_F_READY; func_0013C950 sets bit 30 once
+                                         * it has set the bar up (0x13CD04) */
     float unkA4;                        /* 0xA4 set to 1.0 by roomInit */
     char unkA8[0xB4 - 0xA8];
     short unkB4;                        /* 0xB4 cleared by roomInit */
@@ -37,8 +41,8 @@ typedef char cCockBossBar_ent_check[(int)&((cCockBossBar *)0)->ent == 0xBC ? 1 :
 
 /* Move the bar; nothing until its data is loaded and a boss is set (0013c950.c). */
 void func_0013C950(char *self);
-/* Draw the bar when it has its data and a boss with hp left, is ready, neither game flag stops
- * the displays and the save state's bit 0 is clear (0013cf20.c). */
+/* Draw the bar when it has its data and a boss whose hpMax is set, is ready, neither game flag
+ * stops the displays and the save state's bit 0 is clear (0013cf20.c). */
 void IdDrawObj_transIfShown(cCockBossBar *self);
 
 #endif

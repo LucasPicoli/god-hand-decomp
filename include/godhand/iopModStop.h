@@ -26,6 +26,5 @@ extern int undefine_symbol(const char *name, unsigned short id);
 extern void snDllCacheFlush(void);
 extern void func_003951D0(void);
 extern void func_003951B0(void);
-extern int func_003A6A20(const char *fmt, ...);
 
 #endif

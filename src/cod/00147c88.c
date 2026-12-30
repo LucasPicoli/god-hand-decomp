@@ -27,7 +27,7 @@ static __inline__ float asinClamped(float x)
 __attribute__((section(".text.func_00147C88")))
 void func_00147C88(void *rot, void *src, unsigned char order)
 {
-    float *mtx = (float *)src;
+    float *mtx = src;
     cVec scale;
     float sx, sy, sz;
     float a, b, c;

@@ -79,8 +79,7 @@ void func_002DBB08(void);
 void func_002DC260(void *arg);
 void func_002DC5E0(void *arg);
 
-struct ActionButtonMgr;
 /* Clear the manager's entries (001169d8.c). */
-void cActionButton_resetEntries(struct ActionButtonMgr *self);
+void cActionButton_resetEntries(cActionButton *self);
 
 #endif

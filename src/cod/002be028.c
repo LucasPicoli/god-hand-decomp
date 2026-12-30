@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-#include "godhand/iopModStop.h"
+#include "godhand/newlibStdio.h"
 #include "godhand/libcdvd.h"
 #include "godhand/sceFs.h"
 #include "godhand/sif.h"

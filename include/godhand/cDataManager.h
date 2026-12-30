@@ -81,4 +81,7 @@ extern cDataManager D_00580D20;
 
 /* Pin buf, of the given kind, in the cache (001fe530.c). */
 int cDataManager_addPinnedData(cDataManager *self, int kind, void *buf);
+/* What the offset word at off of the pack at address v points at. The integer sum gives retail's
+ * operand order (0x207F3C, 0x28CF30); (void *): cDataManager_addPinnedData takes a pointer. */
+#define PACK_DATA(v, off)  ((void *)(*(int *)((v) + (off)) + (v)))
 #endif

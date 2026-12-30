@@ -175,6 +175,7 @@ long __sseek(void *cookie, long offset, int whence);
 int __sclose(void *cookie);
 size_t fread_3A6308(void *buf, size_t size, size_t count, FILE *fp);   /* fread */
 int ungetc(int c, FILE *fp);                                 /* ungetc */
+int func_003A6A20(const char *fmt, ...);                     /* printf */
 int func_003A6C58(char *buf, const char *fmt, ...);          /* sprintf */
 int vsprintf(char *buf, const char *fmt, va_list args);       /* args: the caller's va_list */
 int __svfscanf(FILE *fp, const char *fmt0, char *ap);              /* ap: the caller's va_list */

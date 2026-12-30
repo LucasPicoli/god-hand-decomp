@@ -24,8 +24,10 @@ typedef struct CFILTER_TAG {
 /* The filter's work buffer, in 64-word blocks; FRAME takes it in 2048-word pages. */
 #define FILTER_WORK_BP    0xE00
 
-extern int D_003C1188;                  /* overlay texture width */
-extern int D_003C1194;                  /* overlay texture height */
+/* The width and height, in pixels, of the overlay texture (0029f7d8.c) and of the other buffers the
+ * passes draw and read: the frame func_00299DE0 draws to and the source of func_0029E2C0. */
+extern int D_003C1188;
+extern int D_003C1194;
 extern int D_005A0780[];                /* the palette the gradient passes build */
 
 /* Open a GIF tag of A+D or register entries in the draw context, and close it. */

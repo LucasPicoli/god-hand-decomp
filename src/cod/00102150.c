@@ -25,7 +25,6 @@ extern void SlotList_selectPrev(void *a0);
 extern void func_001F6AF8(void *a0);
 extern void func_00294AD8(void *a0);
 extern void func_00125F38(void *a0);
-extern void func_00291D48(void *a0);
 extern void func_00292F68(void *a0);
 
 __attribute__((section(".text.func_00121798")))

@@ -72,9 +72,9 @@ static __inline__ void cCockPlBar__ctor(cCockPlBar *self)
 {
     cCockBase__ctor(self);
     cCock__setVt(self, D_0041E620);
-    cIDBase(&self->unkE0);
-    cIDBase(&self->unk190);
-    cIDBase(&self->unk210);
+    cIDBase(&self->gauge);
+    cIDBase(&self->frame);
+    cIDBase(&self->extra);
 }
 
 static __inline__ void cCockRader__ctor(cCockRader *self)

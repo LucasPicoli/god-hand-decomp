@@ -13,11 +13,11 @@ extern "C" {
 #include "godhand/newlibString.h"
 #include "godhand/sceVu0.h"
 
-/* Draw partB, then over it a textured arc of 33 points (the centre and 32 round it) that grows
- * with the level progress, queued through func_0015C410; then the main display and partA, and
- * partC while the vital is under a fifth of its maximum. */
+/* Draw the frame, then over it a textured arc of 33 points (the centre and 32 round it) that grows
+ * with the level progress, queued through func_0015C410; then the main display and the gauge,
+ * and the extra display while the vital is under a fifth of its maximum. */
 __attribute__((section(".text.func_001430E8")))
-void func_001430E8(cIDScreen4 *self)
+void func_001430E8(cCockPlBar *self)
 {
     cScrTexCfg cfg;
     cVec c;
@@ -28,7 +28,7 @@ void func_001430E8(cIDScreen4 *self)
     int i;
     GpPolyFT4Pkt *pkt;
 
-    cIDBase_trans(&self->partB);
+    cIDBase_trans(&self->frame);
     /* the step of one spoke at full progress: loaded here (0x14313C), scaled after the call
      * (0x1432C4) */
     turn = 0.115f;
@@ -82,7 +82,7 @@ void func_001430E8(cIDScreen4 *self)
 
         v->x = p.x * 0.9f + c.x;
         v->y = p.y + c.y;
-        s[i] = self->levelProgress * (((float)i - 1.0f) / 31.0f);
+        s[i] = self->levelProgress * ((i - 1.0f) / 31.0f);
         t[i] = 0.0f;
     }
     pkt = func_0015C410(vtx, s, t, SCR_FAN_VTX_NUM, 0x80808080, 1, tex,
@@ -91,10 +91,10 @@ void func_001430E8(cIDScreen4 *self)
         pkt->test.data = SCR_PKT_TAG;
     }
     cIDBase_trans(&self->base);
-    cIDBase_trans(&self->partA);
-    if ((float)cCoreSave_getVital(&D_00569B70) / (float)cCoreSave_getVitalMax(&D_00569B70)
-        < 0.2f) {
-        cIDBase_trans(&self->partC);
+    cIDBase_trans(&self->gauge);
+    /* (float): both are ints, and the ratio is a float */
+    if ((float)cCoreSave_getVital(&D_00569B70) / cCoreSave_getVitalMax(&D_00569B70) < 0.2f) {
+        cIDBase_trans(&self->extra);
     }
 }
 

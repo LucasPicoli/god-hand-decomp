@@ -3,24 +3,15 @@
 #include "godhand/cOl21.h"
 #include "godhand/rand.h"
 
-
-static __inline__ void cpy3(float *d, float *s) {
-    if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
-    }
-}
-
 /* Set up a straight run: start at the current position, aim from goal towards end at speed ang, and start a random fraction of the way along it (mirrored half the time). */
 __attribute__((section(".text.cOl21_initMove")))
-void cOl21_initMove(cOl21 *self, float *goal, float *end, float ang) {
+void cOl21_initMove(cOl21 *self, cVec *goal, cVec *end, float ang) {
     unsigned char frame[0x20];
     float r, k, dx, dz;
 
-    cpy3(self->start, &self->base.pos->x);
-    cpy3(self->goal, goal);
-    cpy3(self->end, end);
+    cVec_copy3(&self->start, self->base.pos);
+    cVec_copy3(&self->goal, goal);
+    cVec_copy3(&self->end, end);
 
     VU0_SQC2_VF0(frame, 0x10);
     VU0_LQC2(4, end, 0);
@@ -33,14 +24,14 @@ void cOl21_initMove(cOl21 *self, float *goal, float *end, float ang) {
     r = fRand0_1();
     k = ang * r;
     dx = *(float *)(frame + 0) / ang;
-    self->dir[1] = 0.0f;
+    self->dir.y = 0.0f;
     dz = *(float *)(frame + 8) / ang;
-    self->dir[0] = dx;
-    self->dir[2] = dz;
-    self->base.pos->x = goal[0] + self->dir[0] * k;
-    self->base.pos->z = goal[2] + self->dir[2] * k;
+    self->dir.x = dx;
+    self->dir.z = dz;
+    self->base.pos->x = goal->x + self->dir.x * k;
+    self->base.pos->z = goal->z + self->dir.z * k;
     if (((Rnd() ^ 1) & 1) != 0) {
-        self->dir[0] = -self->dir[0];
-        self->dir[2] = -self->dir[2];
+        self->dir.x = -self->dir.x;
+        self->dir.z = -self->dir.z;
     }
 }

@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/drawQueue.h"
+#include "godhand/cFxTrail.h"
+#include "godhand/espSprite.h"
 
 /* sn-2.95.3-136 candidate. */
 
@@ -7,14 +9,14 @@
 
 
 __attribute__((section(".text.func_002FF748")))
-void func_002FF748(void *a0, int a1, int a2, int a3)
+void func_002FF748(EspAnim *self, int a1, void *start, void *end)
 {
-    char *o = (char *)a0;
     int mode = 2;
 
-    if ((*(int *)(o + 0x11C) & 0x1000000) == 0) {
+    if ((self->u.flags & FXTRAIL_USE_CAMERA) == 0) {
         mode = 4;
-        switch ((signed char)(*(unsigned char *)(o + 0x101) + 2)) {
+        /* (signed char): retail sign-extends the sum as a byte (0x2FF780, 0x2FF784) */
+        switch ((signed char)(self->lod + 2)) {
         case 0:
             a1 = 0xC;
             break;
@@ -48,7 +50,7 @@ void func_002FF748(void *a0, int a1, int a2, int a3)
         }
     }
     {
-        int flags = *(int *)(o + 0x11C);
+        int flags = self->u.flags;
 
         if ((flags & 0x2000) != 0) {
             if ((flags & 0x4000) != 0) {
@@ -64,7 +66,7 @@ void func_002FF748(void *a0, int a1, int a2, int a3)
         }
     }
     {
-        int c = (signed char)*(unsigned char *)(o + 0x101);
+        int c = self->lod;
 
         if (c >= 3) {
             if (c == 3) {
@@ -76,5 +78,5 @@ void func_002FF748(void *a0, int a1, int a2, int a3)
             }
         }
     }
-    func_0031A650(&D_00754C80, mode, a1, (void *)a2, (void *)a3);
+    func_0031A650(&D_00754C80, mode, a1, start, end);
 }

@@ -122,73 +122,61 @@ void func_00308BC0(char *a0)
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/cGameObj.h"
 
-typedef struct { char b[0x10]; } Blob16;
-
+/* Construct a board body on obj: its matrix, obj's position and rotation, the two offsets, the two
+ * sides made positive and the face. */
 __attribute__((section(".text.func_0012CF70")))
-void *func_0012CF70(char *self, char *obj, float *mtx, cVec *v1, cVec *v2,
-                    float f12, float f13, const cCollFace *face)
+cCollisionScrollSolid *func_0012CF70(cCollisionScrollSolid *self, struct cGameObj *obj, float *mtx,
+                                     cVec *v1, cVec *v2, float f12, float f13,
+                                     const cCollFace *face)
 {
-    char *p;
+    cVec *p;
     float x;
     float y;
     int i;
 
-    *(int *)(self + 0x5C) = (int)&D_0041D5A8;
-    *(int *)(self + 0x8) = 0;
+    self->vt = &D_0041D5A8;
+    self->flags = 0;
     VU0_SQC2_VF0(self, 0x10);
     VU0_SQC2_VF0(self, 0x20);
-    *(int *)(self + 0x58) = 0;
-    *(int *)(self + 0x30) = 0;
-    *(int *)(self + 0x0) = 0;
-    *(int *)(self + 0x54) = 0;
-    func_003A52F0(self + 0x34, 0, 0x20);
-    *(int *)(self + 0x5C) = (int)&D_0041D580;
+    self->mtx = 0;
+    self->owner = 0;
+    self->next = 0;
+    self->idNum = 0;
+    func_003A52F0(self->ids, 0, sizeof(self->ids));
+    self->vt = &D_0041D580;
     VU0_SQC2_VF0(self, 0x60);
     VU0_SQC2_VF0(self, 0x70);
     VU0_SQC2_VF0(self, 0x80);
     VU0_SQC2_VF0(self, 0x90);
-    p = self + 0xC0;
+    p = self->u.board.corner;
     i = 3;
     do {
         VU0_SQC2_VF0(p, 0x0);
-        p += 0x10;
+        p++;
     } while (--i != -1);
-    *(float **)(self + 0x58) = mtx;
-    *(int *)(self + 0x4) = 1;
-    *(int *)(self + 0x30) = (int)obj;
+    self->mtx = mtx;
+    self->type = 1;
+    self->owner = obj;
 
-    {
-        float *d1 = (float *)(self + 0x60);
-        float *s1 = *(float **)(obj + 0xF0);
-        if (d1 != s1) { d1[0] = s1[0]; d1[1] = s1[1]; d1[2] = s1[2]; }
-    }
-    {
-        float *d2 = (float *)(self + 0x70);
-        if (d2 != &v1->x) { d2[0] = v1->x; d2[1] = v1->y; d2[2] = v1->z; }
-    }
-    {
-        float *d3 = (float *)(self + 0x80);
-        float *s3 = (float *)(obj + 0x100);
-        if (d3 != s3) { d3[0] = s3[0]; d3[1] = s3[1]; d3[2] = s3[2]; }
-    }
-    {
-        float *d4 = (float *)(self + 0x90);
-        if (d4 != &v2->x) { d4[0] = v2->x; d4[1] = v2->y; d4[2] = v2->z; }
-    }
+    cVec_copy3(&self->pos, obj->pos);
+    cVec_copy3(&self->unk70, v1);
+    cVec_copy3(&self->rot, &obj->rot);
+    cVec_copy3(&self->unk90, v2);
 
     x = f12;
     if (x < 0.0f) x = -x;
-    *(float *)(self + 0xA0) = x;
+    self->u.board.size[0] = x;
     y = f13;
     if (y < 0.0f) y = -y;
-    *(float *)(self + 0xA4) = y;
+    self->u.board.size[1] = y;
 
-    *(Blob16 *)(self + 0xA8) = *(const Blob16 *)face;
-    *(unsigned short *)(self + 0xB0) = 0xFFFF;
-    *(char *)(self + 0xB3) = 0;
-    *(char *)(self + 0xB2) = 0;
-    *(int *)(self + 0x8) = *(int *)(self + 0x8) | 5;
+    self->u.board.face = *face;
+    self->u.board.face.unk8 = 0xFFFF;
+    self->u.board.face.unkB = 0;
+    self->u.board.face.unkA = 0;
+    self->flags |= 5;
     return self;
 }
 

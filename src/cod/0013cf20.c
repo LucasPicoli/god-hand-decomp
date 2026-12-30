@@ -9,6 +9,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cCockBossBar.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cGameObj.h"
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
 
@@ -16,23 +17,17 @@ extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
 extern long func_001B8030(void *obj);
 
-/* The boss, as far as the bar's draw reads it. */
-typedef struct IdOwner {
-    char unk000[0x548];
-    short hp;                           /* 0x548 */
-} IdOwner;
-
-/* Draw the boss bar when it has its data and a boss with hp left, is ready, neither game flag
- * stops the displays and the save state's bit 0 is clear. */
+/* Draw the boss bar when it has its data and a boss whose hpMax is set, is ready, neither game
+ * flag stops the displays and the save state's bit 0 is clear. */
 __attribute__((section(".text.IdDrawObj_transIfShown")))
 void IdDrawObj_transIfShown(cCockBossBar *self)
 {
     if (self->data == 0) return;
-    if (self->unk9C == 0) return;
+    if (self->boss == 0) return;
     if (TestBitOf(GAMEWORK_AT(flags), GAMEWORK_HIDE_UI_BIT)) return;
     if (GAMEWORK_AT(unk58C) & GAMEWORK_58C_BIT31) return;
-    if (((IdOwner *)self->unk9C)->hp == 0) return; /* cast: unk9C is the boss */
-    if ((self->unkA0 & COCKBOSSBAR_F_READY) == 0) return;
+    if (self->boss->hpMax == 0) return;
+    if ((self->flags & COCKBOSSBAR_F_READY) == 0) return;
     if (cCoreSave_getStateBit0(&D_00569B70) != 0) return;
     cIDBase_trans(&self->base);
 }

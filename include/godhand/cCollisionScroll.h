@@ -276,8 +276,9 @@ cCollisionScrollSolid *func_0012EAD8(cCollisionScroll *self, void *obj, void *mt
  * can't be made. func_0012CF70 constructs it on func_0030F550(0x100). */
 cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, float *mtx, cVec *v1,
                                      cVec *v2, const cCollFace *face, float f12, float f13);
-void *func_0012CF70(char *self, char *obj, float *mtx, cVec *v1, cVec *v2, float f12, float f13,
-                    const cCollFace *face);
+cCollisionScrollSolid *func_0012CF70(cCollisionScrollSolid *self, struct cGameObj *obj, float *mtx,
+                                     cVec *v1, cVec *v2, float f12, float f13,
+                                     const cCollFace *face);
 
 /* Run method 3 of every body; with the follow flag set, call func_001325A0 with the camera's
  * focus or the player's position, then method 2 of every body. */

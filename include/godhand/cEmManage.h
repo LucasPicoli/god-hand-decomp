@@ -241,6 +241,8 @@ struct cGameObj *cEmManage_GetTargetNear(cEmManage *self, cVec *pos, float dir, 
 struct cGameObj *cEmManage_SetEmAnger(cEmManage *self, cVec *pos, float dir, float range,
                                       float angle);
 int cEmManage_DarkWorldCk(cEmManage *self);
+/* The dark world check (00291d48.c). */
+void func_00291D48(cEmManage *self);
 int func_00291FD8(cEmManage *self);
 void func_00291FE8(cEmManage *self, cVec *pos, int wait);
 void func_00292018(cEmManage *self, int wait);

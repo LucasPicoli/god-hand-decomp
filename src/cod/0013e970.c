@@ -45,7 +45,8 @@ void func_0013E970(cCockLastBossBar *self)
         self->ent[3]->sclY = self->drain;
         self->flags |= COCKLASTBOSSBAR_F_INIT;
     }
-    level = (float)self->boss->hp / (float)self->boss->hpMax * 2.0f;
+    /* (float): both are shorts, and the ratio is a float */
+    level = (float)self->boss->hp / self->boss->hpMax * 2.0f;
     if (self->last != level) {
         self->hold = COCKLASTBOSSBAR_HOLD;
     }

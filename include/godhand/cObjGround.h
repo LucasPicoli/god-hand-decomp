@@ -12,11 +12,17 @@
 #define GROUND_ON    0x1                /* on the ground (read as a bitfield in 002e6868.c) */
 #define GROUND_FADE  0x4                /* start the fade (set 0x2E66E0, cleared 0x2E6928) */
 
+/* cObjLink.flags: a mask, and the number of a bit retail shifts down to test (0x2E6AA4). The names
+ * are our guess. */
+#define LINK_SCALE     0x1              /* the link's scale multiplies the node's (0x2F35B4) */
+#define LINK_FADE_BIT  1                /* bit number: the link's factor multiplies the fade
+                                         * (0x2E6AB4) */
+
 /* The object a link at 0x120 points to. */
 typedef struct cObjLink {
     char unk00[4];
     float scale;                        /* 0x04 multiplies the node's scale (0x2F35B4) */
-    float factor;                       /* 0x08 */
+    float factor;                       /* 0x08 multiplies the fade */
     cObjSimple *owner;                  /* 0x0C */
     int flags;                          /* 0x10 LINK_* */
 } cObjLink;

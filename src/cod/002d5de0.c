@@ -14,7 +14,8 @@ void CustomIDWork_Main(CustomIDWork *self)
         float t;
 
         self->localCount++;
-        t = (float)self->localCount / (float)self->localTotal;
+        /* (float): both are unsigned shorts, and the ratio is a float */
+        t = (float)self->localCount / self->localTotal;
         if (TestBit(&self->localFlags, CIDW_ANIM_LINEAR_BIT))
             self->obj->localPos[0] =
                 self->localFrom[0] + (self->localTo[0] - self->localFrom[0]) * t;
@@ -31,7 +32,8 @@ void CustomIDWork_Main(CustomIDWork *self)
         if (TestBit(&self->offsFlags, CIDW_ANIM_LINEAR_BIT)
             || TestBit(&self->offsFlags, CIDW_OFFS_LINEAR_Y_BIT)) {
             self->offsCount++;
-            t = (float)self->offsCount / (float)self->offsTotal;
+            /* (float): both are unsigned shorts, and the ratio is a float */
+            t = (float)self->offsCount / self->offsTotal;
             if (TestBit(&self->offsFlags, CIDW_ANIM_LINEAR_BIT))
                 self->obj->offsetPos[0] =
                     self->offsFrom[0] + (self->offsTo[0] - self->offsFrom[0]) * t;
@@ -59,33 +61,30 @@ void CustomIDWork_Main(CustomIDWork *self)
 
         if (TestBit(&self->colorFlags, CIDW_ANIM_LINEAR_BIT)) {
             self->colorCount++;
-            t = (float)self->colorCount / (float)self->colorTotal;
+            /* (float): both are unsigned shorts, and the ratio is a float */
+            t = (float)self->colorCount / self->colorTotal;
             self->obj->color.r =
-                (int)(self->colorFrom.r + (self->colorTo.r - self->colorFrom.r) * t);
+                self->colorFrom.r + (self->colorTo.r - self->colorFrom.r) * t;
             self->obj->color.g =
-                (int)(self->colorFrom.g + (self->colorTo.g - self->colorFrom.g) * t);
+                self->colorFrom.g + (self->colorTo.g - self->colorFrom.g) * t;
             self->obj->color.b =
-                (int)(self->colorFrom.b + (self->colorTo.b - self->colorFrom.b) * t);
+                self->colorFrom.b + (self->colorTo.b - self->colorFrom.b) * t;
             self->obj->color.a =
-                (int)(self->colorFrom.a + (self->colorTo.a - self->colorFrom.a) * t);
+                self->colorFrom.a + (self->colorTo.a - self->colorFrom.a) * t;
             if (self->colorTotal <= self->colorCount)
                 self->colorFlags = 0;
         } else if (TestBit(&self->colorFlags, CIDW_ANIM_SINE_BIT)) {
             self->colorCount += self->colorTotal;
             if (self->colorCount >= CIDW_SINE_PERIOD)
                 self->colorCount -= CIDW_SINE_PERIOD;
-            self->obj->color.r = (int)(capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD) *
-                                            (self->colorTo.r - self->colorFrom.r) +
-                                        self->colorFrom.r);
-            self->obj->color.g = (int)(capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD) *
-                                            (self->colorTo.g - self->colorFrom.g) +
-                                        self->colorFrom.g);
-            self->obj->color.b = (int)(capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD) *
-                                            (self->colorTo.b - self->colorFrom.b) +
-                                        self->colorFrom.b);
-            self->obj->color.a = (int)(capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD) *
-                                            (self->colorTo.a - self->colorFrom.a) +
-                                        self->colorFrom.a);
+            self->obj->color.r = capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD)
+                                  * (self->colorTo.r - self->colorFrom.r) + self->colorFrom.r;
+            self->obj->color.g = capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD)
+                                  * (self->colorTo.g - self->colorFrom.g) + self->colorFrom.g;
+            self->obj->color.b = capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD)
+                                  * (self->colorTo.b - self->colorFrom.b) + self->colorFrom.b;
+            self->obj->color.a = capVu0Sin(self->colorCount * CIDW_DEG_TO_RAD)
+                                  * (self->colorTo.a - self->colorFrom.a) + self->colorFrom.a;
         }
     }
 
@@ -94,7 +93,8 @@ void CustomIDWork_Main(CustomIDWork *self)
 
         if (TestBit(&self->scaleFlags, CIDW_ANIM_LINEAR_BIT)) {
             self->scaleCount++;
-            t = (float)self->scaleCount / (float)self->scaleTotal;
+            /* (float): both are unsigned shorts, and the ratio is a float */
+            t = (float)self->scaleCount / self->scaleTotal;
             self->obj->scale[0] = self->scaleX[0] + (self->scaleX[1] - self->scaleX[0]) * t;
             self->obj->scale[1] = self->scaleY[0] + (self->scaleY[1] - self->scaleY[0]) * t;
             if (self->scaleTotal <= self->scaleCount)

@@ -8,6 +8,8 @@ typedef void *(*TypeFn)(void);
 
 void *cObj__tf(void);                   /* 0014e8d8.c */
 void *func_00319FC8(void);              /* objScroll's (00133888.c) */
+void *func_003201F0(void);              /* __pointer_type_info's (003201f0.c) */
+void *func_0031F4A0(void);              /* type_info's (0031f4a0.c) */
 
 /* from and address: the object's own type and its start, from vtable entry 0; sub and subptr: the
  * type the caller has it as. Returns the object as a to, or 0 (0031fae8.cc). */

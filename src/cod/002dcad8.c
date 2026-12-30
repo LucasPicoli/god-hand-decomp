@@ -15,7 +15,7 @@
 __attribute__((section(".text.SetActionJumpDown")))
 void SetActionJumpDown(void)
 {
-    pl00 *pl = (pl00 *)Getplayer();
+    pl00 *pl = (pl00 *)Getplayer();     /* cast: the player is a pl00, which begins with cGameObj */
     cVec from;
     cVec to;
     cVec hit;
