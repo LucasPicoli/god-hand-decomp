@@ -259,7 +259,8 @@ typedef struct { int w[4]; } vu0_q128_t;
 
 /* VU0_VADD_XYZ_IP with (v+off) named as an output operand too, which it is (as
  * VU0_ZERO_VSUB_XYZ_TO names its target). The callers of VU0_VADD_XYZ_IP are matched with the
- * input operand alone, so both stay; Cloth_AddWind and func_00137670 need this one. */
+ * input operand alone, so both stay; Cloth_AddWind, func_00137670, func_0024BF20 and
+ * SetActionJumpDown need this one. */
 #define VU0_VADD_XYZ_IP_TO(v, off, b)                                  \
     __asm__ __volatile__ (                                             \
         ".set push\n"                                                  \

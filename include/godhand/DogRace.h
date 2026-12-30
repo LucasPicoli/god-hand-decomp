@@ -191,7 +191,7 @@ void ScreenMarker_moveToWorldPos(DogRaceUi *self, cVec *world, int show);
 
 /* DogRaceList methods; the char * and void * ones are not typed yet. */
 /* Run the elements, then move the ID base. */
-void func_001EDF80(void *a0);
+void func_001EDF80(DogRaceList *self);
 /* Draw the background quad, then the ID base. */
 void func_001EDFD8(DogRaceList *self);
 /* Set element 0x12's (func_001EE2A8) or element 0x14's (func_001EE2C8) number. */

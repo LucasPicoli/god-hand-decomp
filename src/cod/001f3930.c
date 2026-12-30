@@ -102,6 +102,7 @@ void func_001F3930(ColiseumEmSelect *self)
         }
         break;
     }
-    func_001F4700(self->idBase);
+    /* (ColiseumEmDisp *): idBase is the display, kept as bytes */
+    func_001F4700((ColiseumEmDisp *)self->idBase);
     func_001F4758(self->idBase);
 }

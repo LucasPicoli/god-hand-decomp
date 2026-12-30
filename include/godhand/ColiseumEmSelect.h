@@ -47,7 +47,7 @@ void func_001F4248(ColiseumEmSelect *self, int arg1);
 /* Methods of the display at idBase (0x60); each takes the display. */
 /* Release, move (after running the elements) or draw the ID base. */
 void func_001F46E0(void *a0);
-void func_001F4700(void *a0);
+void func_001F4700(ColiseumEmDisp *self);
 void func_001F4758(void *a0);
 /* Show (on != 0) or hide element id, or every element when id is COLISEUMEM_ELEM_NUM. */
 void SetCustomIDDispOneOrAll_1F4778(ColiseumEmDisp *self, int id, int on);

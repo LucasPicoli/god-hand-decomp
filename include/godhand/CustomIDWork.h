@@ -8,7 +8,8 @@
  *   colour          flags 0x48, frames 0x58/0x5A   obj->color
  *   scale           flags 0x5C, frames 0x74/0x76   obj->scale[2]
  *
- * Flag bit 0 = running, bit 1 = linear blend, bit 2 = sine blend; the offset
+ * Flag bit 0 = running, bit 1 = linear blend, bit 2 = sine blend; the local
+ * position has no sine blend and its bit 2 is the linear blend of Y; the offset
  * animation has two more bits (3 and 4) for the Y axis. A blend runs for
  * `total` frames and clears its flag word when the counter reaches it.
  *
@@ -23,6 +24,13 @@
 #define CIDW_ANIM_SINE      0x04
 #define CIDW_OFFS_LINEAR_Y  0x08    /* offset animation only: linear on Y */
 #define CIDW_OFFS_SINE_Y    0x10    /* offset animation only: sine on Y */
+/* the same bits by number, as TestBit takes them */
+#define CIDW_ANIM_ON_BIT        0
+#define CIDW_ANIM_LINEAR_BIT    1
+#define CIDW_ANIM_SINE_BIT      2
+#define CIDW_LOCAL_LINEAR_Y_BIT 2   /* local position only: linear on Y (0x2D5E68) */
+#define CIDW_OFFS_LINEAR_Y_BIT  3
+#define CIDW_OFFS_SINE_Y_BIT    4
 #define CIDW_SINE_PERIOD    0xB4    /* sine phase wraps at 180 */
 #define CIDW_DEG_TO_RAD     0.017453292f
 
@@ -66,25 +74,25 @@ typedef char CustomIDObj_chk_number[(int)&((CustomIDObj *)0)->number == 0x84 ? 1
 typedef struct CustomIDWork {
     int unk00;
     CustomIDObj *obj;           /* 0x04 */
-    unsigned int localFlags;    /* 0x08 */
+    int localFlags;             /* 0x08 */
     float restPos[2];           /* 0x0C copied from the object on Initialize */
     float localFrom[2];         /* 0x14 */
     float localTo[2];           /* 0x1C */
     unsigned short localTotal;  /* 0x24 */
     unsigned short localCount;  /* 0x26 */
-    unsigned int offsFlags;     /* 0x28 */
+    int offsFlags;              /* 0x28 */
     float offsFrom[2];          /* 0x2C */
     float offsTo[2];            /* 0x34 */
     float offsAmp[2];           /* 0x3C sine amplitude */
     unsigned short offsTotal;   /* 0x44 */
     unsigned short offsCount;   /* 0x46 */
-    unsigned int colorFlags;    /* 0x48 */
+    int colorFlags;             /* 0x48 */
     COL restColor;              /* 0x4C */
     COL colorFrom;              /* 0x50 */
     COL colorTo;                /* 0x54 */
     unsigned short colorTotal;  /* 0x58 */
     unsigned short colorCount;  /* 0x5A */
-    unsigned int scaleFlags;    /* 0x5C */
+    int scaleFlags;             /* 0x5C */
     float restScale;            /* 0x60 */
     float scaleX[2];            /* 0x64 from, to */
     float scaleY[2];            /* 0x6C from, to */
@@ -97,6 +105,8 @@ typedef char CustomIDWork_size_check[(sizeof(CustomIDWork) == 0x7C) ? 1 : -1];
 
 /* Constructor: clears unk00 and the animation flags, and detaches the object. */
 CustomIDWork *CustomIDWork__ctor(CustomIDWork *self);
+/* Advance the position, offset, colour and scale animations by one frame. */
+void CustomIDWork_Main(CustomIDWork *self);
 /* Set the element's local X and stop its position animation. */
 void CustomIDWork_SetLocalPosX(CustomIDWork *self, int v);
 /* Blend the colour from its current value to `color`. */

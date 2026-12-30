@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/DogRace.h"
+#include "godhand/CustomIDWork.h"
 
-extern void CustomIDWork_Main(void *a0);
 
 __attribute__((section(".text.func_001ED680")))
 void func_001ED680(DogRaceUi *self) {

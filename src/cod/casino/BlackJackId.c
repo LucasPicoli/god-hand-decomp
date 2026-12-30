@@ -1,26 +1,24 @@
 /* TU: BlackJackId [casino] - recovered C++ class. */
 #include "include_asm.h"
+#include "godhand/BlackJack.h"
 
 extern void SetFlagOnEntries7C_1D51B8();
-extern void CustomIDWork_Main(void *a0);
-extern void cIDBase_move(void *a0);
 
 __attribute__((section(".text.BlackJackId_Move")))
-void BlackJackId_Move(void *a0) {
-    char *p = (char *)a0;
-    char *q;
+void BlackJackId_Move(BlackJack *self) {
+    CustomIDWork *p;
     int i;
 
-    q = p + 0x60;
+    p = self->elem;
     /* `i >= 0`: retail closes this loop with `bgez` (not `bne`), so the
        counter compares against zero, not a materialised -1. The loop body
        carries a call, so ee-as omits the R5900 short-loop pad → this needs
        --call-loop-pad to reinsert the nop before the closing branch. */
-    for (i = 0x2C; i >= 0; i--) {
-        CustomIDWork_Main(q);
-        q += 0x7C;
+    for (i = BLACKJACK_ELEM_NUM - 1; i >= 0; i--) {
+        CustomIDWork_Main(p);
+        p++;
     }
-    cIDBase_move(p + 0x10);
+    cIDBase_move(&self->id);
 }
 
 __attribute__((section(".text.BlackJackId_SetDefaultDisp")))

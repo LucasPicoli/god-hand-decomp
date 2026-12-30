@@ -29,12 +29,12 @@ void func_0013EBA0(cCockLastBossBar *self)
     cGameObj *boss;
 
     if (self->data == 0) return;
-    boss = self->unk9C;
+    boss = self->boss;
     if (boss == 0) return;
     if (TestBitOf(GAMEWORK_AT(flags), GAMEWORK_HIDE_UI_BIT)) return;
     if (GAMEWORK_AT(unk58C) & GAMEWORK_58C_BIT31) return;
     if (boss->hpMax == 0) return;
-    if ((self->unkA0 & COCKLASTBOSSBAR_F_READY) == 0) return;
+    if ((self->flags & COCKLASTBOSSBAR_F_READY) == 0) return;
     if (cCoreSave_getStateBit0(&D_00569B70) != 0) return;
     if (GAMEWORK_AT(flags5E4) & 0x80000) return;
     cIDBase_trans(&self->base);

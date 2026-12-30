@@ -36,7 +36,7 @@ typedef char SlotUi_node_check[((int)&((SlotUi *)0)->node == 0x678) ? 1 : -1];
  * displays and func_001E7440 draws the two cIDBases; SlotUi_release releases them and frees
  * node. */
 void func_001E71B8(SlotUi *self, int arg);
-void func_001E73C0(void *self);
+void func_001E73C0(SlotUi *self);
 void func_001E7440(char *self);
 void SlotUi_release(SlotUi *self);
 

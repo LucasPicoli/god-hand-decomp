@@ -15,7 +15,9 @@
 
 #define COCKLASTBOSSBAR_ENT_NUM   4
 #define COCKLASTBOSSBAR_MSG_PACK  0x1C  /* message pack number of the bar */
-#define COCKLASTBOSSBAR_F_READY   0x20000000 /* unkA0: set by roomInit */
+#define COCKLASTBOSSBAR_F_READY   0x20000000 /* flags: set by roomInit */
+#define COCKLASTBOSSBAR_F_INIT    0x40000000 /* flags: the bars have been set to full */
+#define COCKLASTBOSSBAR_HOLD      40         /* frames the marker holds after the level changes */
 
 typedef struct cCockLastBossBar {
     cIDBaseObj base;                    /* 0x00 */
@@ -27,14 +29,22 @@ typedef struct cCockLastBossBar {
     char unk7D[0x94 - 0x7D];
     void *data;                         /* 0x94 the loaded message pack, 0 before the first load */
     int readId;                         /* 0x98 disc read request */
-    void *unk9C;                        /* 0x9C the boss, 0 when there is none */
-    unsigned int unkA0;                 /* 0xA0 COCKLASTBOSSBAR_F_READY */
+    struct cGameObj *boss;              /* 0x9C the boss, 0 when there is none */
+    unsigned int flags;                 /* 0xA0 COCKLASTBOSSBAR_F_* */
     float unkA4;                        /* 0xA4 set to 1.0 by roomInit */
-    char unkA8[0xC0 - 0xA8];
-    cIDBaseEnt *ent[COCKLASTBOSSBAR_ENT_NUM];   /* 0xC0 display entries looked up by id 0..3 */
+    float drain;                        /* 0xA8 marker level, eases down to level */
+    float last;                         /* 0xAC level last frame */
+    float drainFrom;                    /* 0xB0 marker level just after the level changed */
+    float level;                        /* 0xB4 2 * hp / hpMax, one unit for each bar */
+    float drainPrev;                    /* 0xB8 marker level before the last easing step */
+    unsigned char drainAlpha;           /* 0xBC alpha of the two marker entries */
+    char unkBD;
+    unsigned short hold;                /* 0xBE frames left before the marker moves */
+    cIDBaseEnt *ent[COCKLASTBOSSBAR_ENT_NUM];   /* 0xC0 looked up by id 0..3: upper bar, upper
+                                                 * marker, lower bar, lower marker */
 } cCockLastBossBar;
 
-/* (assembly; the parameter as its caller passes it) */
+/* Follow the boss's hp with the two bars and their markers (0013e970.c). */
 void func_0013E970(cCockLastBossBar *self);
 /* Draw the bar (0013eba0.c). */
 void func_0013EBA0(cCockLastBossBar *self);

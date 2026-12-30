@@ -10,7 +10,6 @@ extern cHeatSys D_005CB000;
 extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float range);
 extern void cHeatSys_SetHeatGage(cHeatSys *self, float gage);
 extern void func_002A9C90(cHeatSys *self, float range);
-extern int func_001573C8(float *pt, cAreaVec4 *a, cAreaVec4 *b, cAreaVec4 *c, cAreaVec4 *d);
 extern void cModel_ScrollTexture(cObjSimple *self, float dt);
 extern void cObjSimple_FollowParent(cObjSimple *self);
 extern void cModel_calcParts(cObjSimple *self);
@@ -36,7 +35,7 @@ void cHeatSys_Initialize(cHeatSys *self)
 __attribute__((section(".text.cArea_HitCheckQuad")))
 int cArea_HitCheckQuad(cArea *self, float *pt)
 {
-    cAreaVec4 q[4] __attribute__((aligned(16)));
+    cVec q[4] __attribute__((aligned(16)));
     float top;
     VU0_SQC2_VF0(q, 0x0);
     VU0_SQC2_VF0(q, 0x10);

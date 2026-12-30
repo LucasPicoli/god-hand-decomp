@@ -19,7 +19,7 @@ void cCockLastBossBar_roomInit(cCockLastBossBar *self)
         cIDBase_initialize(&self->base, COCKLASTBOSSBAR_MSG_PACK, 0);
     }
     cIDBase_restartAnim(&self->base);
-    self->unkA0 = 0x20000000;
+    self->flags = 0x20000000;
     self->unkA4 = 1.0f;
     for (i = 0; i < COCKLASTBOSSBAR_ENT_NUM; i++) {
         self->ent[i] = cIDBase_getIDWork(&self->base, i);

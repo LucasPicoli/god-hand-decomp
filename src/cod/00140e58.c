@@ -26,7 +26,7 @@ static __inline__ int TrackSet_getCount(const TrackSet *self)
 
 static __inline__ void *cCockLastBossBar_getBoss(const cCockLastBossBar *self)
 {
-    return self->unk9C;
+    return self->boss;
 }
 
 /* Whether the boss bar, the track set and the last boss bar are showing. Retail sets 0 or 1 by
@@ -50,7 +50,7 @@ static __inline__ unsigned char DispMgr_isTrackOn(const DispMgr *self)
 static __inline__ unsigned char DispMgr_isLastBossBarOn(const DispMgr *self)
 {
     if (cCockLastBossBar_getBoss(&self->lastBossBar) != 0
-        && (self->lastBossBar.unkA0 & COCKLASTBOSSBAR_F_READY) != 0)
+        && (self->lastBossBar.flags & COCKLASTBOSSBAR_F_READY) != 0)
         return 1;
     return 0;
 }
