@@ -75,7 +75,7 @@ void func_0030D358(void)
     }
     cDvd_CheckWaitFrame(&D_00583F20, handle);
     func_002A4970(D_003C2380.font);
-    /* (struct MenuObj *): cMessDrawFontCode.h declares D_003C23A4 int */
+    /* (struct MenuObj *): cMenu_loadDataTables has its own type for the cMessage */
     cMenu_loadDataTables((struct MenuObj *)D_003C23A4);
     *D_003C2384 = D_003C2388;
     cIDManager_systemInit(D_003C2388, SearchData(D_007474A0.langData, D_00450540, 0));

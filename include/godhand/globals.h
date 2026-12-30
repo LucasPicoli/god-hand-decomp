@@ -265,9 +265,10 @@ extern volatile int D_003D848C;
 extern int D_003D8490;
 extern int D_003D84AC;
 extern int D_003D84B8;
-extern int D_003D84BC;
+extern int D_003D84BC; /* dtx_init_cnt in recvx-decomp (MIT) */
 extern const char* volatile D_003D90D0; /* "DVCI/PS2EE Ver.2.72 Build:..." banner pointer */
-extern int D_003D90D4;
+/* The dvCi error callback (func_00332808); hn is the file handle or 0. */
+extern void (*D_003D90D4)(int obj, const char *msg, void *hn);
 extern int D_003D90D8;
 extern int D_003D90DC;
 extern int D_003D90E0;
@@ -284,7 +285,7 @@ extern int D_003D9F70;
 extern int D_003D9F74;
 extern int D_003D9F78;
 extern int D_003DA390;
-extern int D_003DA4D0;
+extern void (*D_003DA4D0)(int obj, const char *msg); /* LSC error callback (LSC_CallErrFunc) */
 extern int D_003DA4D4;
 extern int D_003DA5F0;
 extern const char* volatile D_003DECF8; /* "MFCI/PS2EE Ver.1.15 Build:..." banner pointer */
@@ -363,7 +364,7 @@ extern int D_003EE2C0;
 extern int D_003EE2E8;
 extern int D_003EE2EC;
 extern int D_003EE2F4;
-extern int D_003EE304;
+extern void (*D_003EE304)(void *hn, int count); /* called by SFD_GetIdFrm */
 extern long D_003EE308;                 /* the last PTS SFTIM_GetAudioStartSample converted */
 extern int D_003EE310;                  /* its sample offset */
 extern int D_003EE314;
@@ -473,7 +474,7 @@ extern int D_003FC238;
 extern int D_003FC240[];
 extern int D_003FC50C;
 extern int D_003FC7A8;
-extern int D_003FC7AC;
+extern void (*D_003FC7AC)(int obj, const char *msg); /* AC3 error callback (func_003B9DE0) */
 extern int D_003FC7B0;
 extern void*D_003FC9B4;
 
@@ -486,7 +487,7 @@ extern int D_0041B598;
 extern int D_0041B638;
 extern char D_0041B6A0[];
 extern int D_0041B710;
-extern char D_0041B730[];
+extern char D_0041B730[]; /* method table ObjFactory_create103 stores at 0x214 */
 extern char D_0041B7D0[];
 extern char D_0041B940[]; /* "cEm00" */
 extern int D_0041B800;

@@ -62,6 +62,6 @@ static __inline__ void ActorMove_setPhase(ActorMove *self, int p0, int p1, int p
     self->phase3 = p3;
 }
 
-extern void func_002B21F0(ActorMove *self, int move);
+extern void func_002B21F0(ActorMove *self, unsigned short id);
 
 #endif

@@ -5,15 +5,14 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/globals.h"
 #include "godhand/rand.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/unkObj.h"
 
 extern void *sceSifAllocIopHeap(int size);
 extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
 extern int Forward2D2F78_2D3020(int a, int b, int c, int d);
 extern int Obj3290_Tramp_003313E0_9298(void *self);
 extern int Entry_releaseIfReady(void *self);
-extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
-extern char D_00427CD8[];
-extern void CustomIDWork_SetLocalPosY(CustomIDWork *work, int y);
 
 /* Allocate size bytes on the IOP heap, hand them to Forward2D2F78_2D3020 and store the block in *out on success; free it on failure. */
 __attribute__((section(".text.cSif_allocAndForward")))
@@ -134,7 +133,7 @@ int cOmBase_rollChance(ChanceObj *self, int level) {
     if ((self->flags & CHANCE_OFF) != 0) {
         return 0;
     }
-    tbl = *(DivTable *)D_00427CD8;
+    tbl = *(DivTable *)&D_00427CD8; /* the cast: RndRateTbl holds the same six ints */
     if (level == 1) {
         return 0;
     }

@@ -2,8 +2,8 @@
 
 #include "godhand/cIDBase.h"
 #include "godhand/rand.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern unsigned char *D_003C23A4;
 extern void func_002AB9A8(cIDBaseObj *self, int a1);
 
 /* Place the message window for a message entry: copy its position and scale

@@ -9,6 +9,7 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/gameWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
 /* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
 typedef struct EmWeaponHolder {
@@ -148,8 +149,6 @@ typedef struct ScriptRun {
 #define STEP_ADVANCE  0
 #define STEP_STOP     1
 #define STEP_DONE     2
-
-extern void *D_003C23A4;                /* script manager */
 
 /* Run the commands of a channel that is not busy: advance past each
  * finished command until a wait command ends the run. Returns 0 when the

@@ -6,14 +6,13 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/sideCounter.h"
 
 extern void CustomIDWork_Initialize(void *p, void *w);
-extern void CustomIDWork_SetDisp(void *p, int f);
-extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void func_001DEE60(void *p, int a, int b);
 extern int cScrArray_SearchScroll(void *p, long v);
 extern void HideModelMgr_ClearHiddenModelList(void *p);
-extern char D_00754C38[];
 extern void func_001FC810(void *n, void *buf, int cnt);
 
 /* The two heaps a buffer may come from, tried in order (rodata D_0044B288 and D_0044B28C). */
@@ -76,7 +75,7 @@ void func_00307A60(void *p)
             e = Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(&D_005CAE50, i);
             if (e != 0 && e->used != 0) {
                 /* the cast: a key not yet looked up is one 64-bit name */
-                r = cScrArray_SearchScroll((void *)D_00754C38, *(long *)e);
+                r = cScrArray_SearchScroll((void *)&D_00754C38, *(long *)e);
                 if (r != 0) {
                     e->key = r;
                     e->used = 0;

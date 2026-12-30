@@ -9,6 +9,7 @@
 #include "godhand/rand.h"
 #include "godhand/newlibString.h"
 #include "godhand/gameWork.h"
+#include "godhand/CustomIDPanel.h"
 
 extern char D_0061B7C0[];
 extern int D_0071B7C0[];
@@ -17,12 +18,6 @@ extern int D_0071B8C0[];
 extern void *func_002FACA8(int slot, int a1);
 extern void cSndSeVoice_Stop(cSndSeVoice *voice);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
-extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
-extern void CustomIDWork_SetOffsetPosX(CustomIDWork *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(CustomIDWork *work, int from, int to, int frames);
-extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
-extern void CustomIDWork_SetNoDisp(CustomIDWork *work, int hide);
-extern void CustomIDWork_SetChildNoDisp(CustomIDWork *work, int hide);
 
 #define ROOM_ARENA        0x501       /* D_00747A50 value of the room where this applies */
 #define EM_FLAG_16D8_ANY  0           /* unk16D8 must be nonzero */

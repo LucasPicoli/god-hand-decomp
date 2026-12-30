@@ -80,8 +80,6 @@ IdUi *func_001F2708(IdUi *self) {
 }
 
 extern void CustomIDWork_Initialize(void *p, void *w);
-extern void CustomIDWork_SetMessNo(void *p, int n);
-extern void SetCustomIDDispOneOrAll_1F29C0(void *p, int n, int f);
 extern void CustomIDOwner_setPanelState(void *p, int a);
 
 #define UI_MAIN_WORK_NUM  0x12

@@ -11,10 +11,10 @@
 #include "godhand/Poker.h"
 #include "godhand/cIDBase.h"
 #include "godhand/capVu0.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);
 extern void CustomIDWork_ResetMoveOffsetPos(void *work);
-extern void CustomIDWork_ResetColorAnim(void *work);
 
 /* The open method of cSubScrGodReel (retail's name, "14cSubScrGodReel"; vtable D_0041F388, slot +0x14): keeps the GameWork flags, loads "idsubscrgodreel" if it is not loaded yet, then, once it is loaded, sets the ID data, first animation and message; caches the 27 entries and clears bEC..bEF. */
 

@@ -21,6 +21,8 @@
 #include "godhand/IopXfer.h"
 #include "godhand/lsc.h"
 #include "godhand/mwsfd.h"
+#include "godhand/mwsfsvr.h"
+#include "godhand/cActionButton.h"
 #include "godhand/cObj.h"
 #include "godhand/cIDObj.h"
 #include "godhand/cDvd.h"
@@ -489,8 +491,8 @@ int GetD003E9D5C_33C718(void) {
 }
 
 __attribute__((section(".text.GetD003EC7E0_3452B0")))
-void *GetD003EC7E0_3452B0(void) {
-    return D_003EC7E0;
+MwsfsvrWork *GetD003EC7E0_3452B0(void) {
+    return (MwsfsvrWork *)D_003EC7E0; /* the cast: the header declares the storage untyped */
 }
 
 __attribute__((section(".text.GetD003EE078_3463F8")))
@@ -730,7 +732,7 @@ void Obj0000_Set_D_003D1410_And_D_003D1414_32AB58(int a0) {
 }
 
 __attribute__((section(".text.Obj0000_Set_D_003D90D4_D_003D90D8_3329D0")))
-void Obj0000_Set_D_003D90D4_D_003D90D8_3329D0(int a0, int a1) {
+void Obj0000_Set_D_003D90D4_D_003D90D8_3329D0(void (*a0)(int, const char *, void *), int a1) {
     D_003D90D4 = a0;
     D_003D90D8 = a1;
 }
@@ -798,7 +800,7 @@ void *Obj0000_Set_Field_80_372C68(void *arg0) {
 }
 
 __attribute__((section(".text.Obj0000_Set_D_003FC7AC_D_003FC7B0_3B9D98")))
-void Obj0000_Set_D_003FC7AC_D_003FC7B0_3B9D98(int a0, int a1) {
+void Obj0000_Set_D_003FC7AC_D_003FC7B0_3B9D98(void (*a0)(int, const char *), int a1) {
     D_003FC7AC = a0;
     D_003FC7B0 = a1;
 }
@@ -1290,7 +1292,7 @@ __attribute__((section(".text.Obj0000_Clear_Fields_640_648_124E58")))
 void Obj0000_Clear_Fields_640_648_124E58(char *a0) { *(int *)(a0 + 0x640) = 0; a0[0x648] = 0; }
 
 __attribute__((section(".text.ReturnOne_1F6FA0")))
-int ReturnOne_1F6FA0(void) { return 1; }
+int ReturnOne_1F6FA0(cActionButtonEnt *ent) { return 1; }
 
 __attribute__((section(".text.Obj0000_Set_Short_00_1FFE08")))
 void Obj0000_Set_Short_00_1FFE08(char *a0) { *(short *)a0 = 0; }

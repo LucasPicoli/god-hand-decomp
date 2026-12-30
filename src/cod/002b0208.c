@@ -4,8 +4,7 @@
 
 #include "godhand/cFont.h"
 #include "godhand/cMessDrawFont.h"
-extern void *cMessage_getMessageAddr(void *a, int b);
-extern void *D_003C23A4;
+#include "godhand/cMessDrawFontCode.h"
 extern int Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(cMessDrawFont *self, unsigned short *text);
 
 extern void func_002A53A8(void *d, int w, float x, float y, float z);

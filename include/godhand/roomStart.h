@@ -14,7 +14,7 @@ extern ArenaResult D_00568240;
 extern void *D_003C2648;
 extern char D_0061A990[];
 extern char D_00586C00[];
-extern char D_00583EC0[];
+extern char D_00583EC0[];               /* the door jump record cDoor_aimJump fills */
 extern char D_0044AD68[];               /* names SearchData looks up: D_0044AD68 to D_0044AD80 */
 extern char D_0044AD70[];
 extern char D_0044AD78[];

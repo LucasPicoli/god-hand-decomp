@@ -2,6 +2,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/cScenario.h"
 #include "godhand/globals.h"
+#include "godhand/cMessage.h"
 
 extern char *D_00754C58;
 
@@ -49,7 +50,7 @@ typedef struct {
 } Blk0BC;
 
 __attribute__((section(".text.func_002B2080")))
-void func_002B2080(void *dst) {
+void func_002B2080(cMessageWin *dst) {
     *(Blk0BC *)dst = *(Blk0BC *)D_005E7910;
 }
 

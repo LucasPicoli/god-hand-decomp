@@ -12,9 +12,8 @@
 #include "godhand/cSaveManager.h"
 #include "godhand/cEvent.h"
 #include "godhand/roomStart.h"
-extern void *D_003C23A4;
-extern char D_00580D20[];
-extern char D_005864E0[];
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/cDataManager.h"
 
 extern void WorkArea_clear(void *p);
 extern void cPadVib_init(void *p);
@@ -51,8 +50,8 @@ void func_002A5BB8(cGame *self)
     DispMgr_reset(Cockpit);
     NoOp_1FFE00(D_00583EC0);
     func_002BF130(D_003C2648);
-    ResetSlotArray_1FE6C8(D_00580D20, 0);
-    ResetSlotArray_1FE6C8(D_005864E0, &D_00754220);
+    ResetSlotArray_1FE6C8(&D_00580D20, 0);
+    ResetSlotArray_1FE6C8(&D_005864E0, &D_00754220);
     func_002C8EF8(&D_005FEC58);
     self->state = 2;
 }

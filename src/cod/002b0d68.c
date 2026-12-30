@@ -2,8 +2,7 @@
 
 #include "godhand/cFont.h"
 #include "godhand/cMessDrawFont.h"
-extern void *cMessage_getMessageAddr(void *a, int b);
-extern void *D_003C23A4;
+#include "godhand/cMessDrawFontCode.h"
 
 /* sn-2.95.3-136 candidate. */
 

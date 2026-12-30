@@ -50,7 +50,7 @@ extern void func_001FF090(cDataSlot *slot);              /* count one more use *
 extern void *FileLoadRec_start(cDataSlot *slot, int kind, void *buf);  /* start the load */
 extern int UpdateStateReady_1FF238(cDataSlot *slot);     /* 0 while loading */
 extern int ResetSlotState_1FF2E0(cDataSlot *slot, int arg);
-extern void cScenario_sleepFrames(int frames);                   /* wait */
+extern void cScenario_sleepFrames(unsigned short frames);        /* wait */
 extern void func_001FF110(cDataSlot *slot);              /* step the slot's state */
 extern int func_001FF6E0(cDataSlot *slot, int kind);     /* 1 when refKind lists kind */
 /* Empty every refKind entry equal to kind; 1 when one was and the other three were empty. */

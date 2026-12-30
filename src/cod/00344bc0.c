@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/SndSlot.h"
 #include "godhand/seqNode.h"
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.mwsffrm_CalcFrmCnt")))
 int mwsffrm_CalcFrmCnt(int a0, int a1, int a2) {
@@ -8,9 +9,9 @@ int mwsffrm_CalcFrmCnt(int a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.SFBUF_SetPrepFlg")))
-void SFBUF_SetPrepFlg(char *a0, int a1, int a2) {
+void SFBUF_SetPrepFlg(SftimHn *a0, int a1, int a2) {
     if (a1 != 8) {
-        char *p = a0 + a1*0x74;
+        char *p = (char *)a0 + a1*0x74; /* the cast: a byte offset to the track */
         *(int*)(p + 0x1318) = a2;
     }
 }

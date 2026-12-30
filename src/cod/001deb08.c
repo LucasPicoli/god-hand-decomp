@@ -29,7 +29,9 @@ void CustomIDPanel_pulseSlotColor(char *self, unsigned char slot, int on, int ba
                 (CustomIDWork *)(self + (tbl.w[slot] * IDWORK_SIZE + IDWORK_FIRST)),
                 COL_FROM_WORD(from.w), COL_FROM_WORD(*(unsigned int *)&to), PULSE_FRAMES);
         } else {
-            CustomIDWork_ResetColorAnim(self + (tbl.w[slot] * IDWORK_SIZE + IDWORK_FIRST));
+            /* untyped as above */
+            CustomIDWork_ResetColorAnim(
+                (CustomIDWork *)(self + (tbl.w[slot] * IDWORK_SIZE + IDWORK_FIRST)));
         }
     }
 }

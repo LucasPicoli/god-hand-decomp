@@ -8,19 +8,12 @@
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cGameObj.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void WakeupThread(int tid);
 extern void cTaskWork_kill(cTaskWork *self);
 extern char D_0041EAF0[];
-extern cDataManager D_005864E0;
-extern cDataManager D_00580D20;
-extern int cDataManager_isLoaded(cDataManager *self, int kind);
-extern void cDataManager_resetKind(cDataManager *self, int kind, int arg);
-extern void CustomIDWork_SetOffsetPosY(CustomIDWork *self, int y);
-extern void CustomIDWork_SetMoveOffsetPosY(CustomIDWork *self, int from, int to, int frames);
-extern void SetCustomIDDispOneOrAll_1DD258(void *self, int sel, int on);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
-extern int IsEntryActive_1C2490(int entry);
 
 /* The sleep counter at 0xE sits in cTaskWork's unnamed span; the thread parameters start at 0x20. */
 #define TASKWORK_COUNT(self)   (*(unsigned short *)((char *)(self) + 0xE))

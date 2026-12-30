@@ -2,14 +2,14 @@
 
 extern int D_00421FE8;
 extern int InitFields_1B6E90(void *self);
-extern void *D_003C23A4;
-extern void *cMessage_getMessageAddr(void *mgr, int id);
 extern void *cMessage_getRubyAddr(void *mgr, int id);
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cCockPrintData.h"
 #include "godhand/cIDBase.h"
+#include "godhand/ActorMove.h"
+#include "godhand/cMessDrawFontCode.h"
 
 __attribute__((section(".text.func_0017E0F8")))
 void *func_0017E0F8(void *a0) {
@@ -85,7 +85,7 @@ typedef struct S2B21F0 {
 } S2B21F0;
 
 __attribute__((section(".text.func_002B21F0")))
-void func_002B21F0(void *self, unsigned short id) {
+void func_002B21F0(ActorMove *self, unsigned short id) {
     char *s;
     char *msg;
     char *ruby;
