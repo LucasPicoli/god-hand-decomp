@@ -22,8 +22,6 @@ extern void func_0027A748(cEmLinked *self);
     (*(int *)((char *)(s) + 0x21B4)) /* which child of the link it rides on */
 #define EMLINK_VCALL_HELD   11
 
-typedef void (*EmLinkFn)(void *);
-
 static __inline__ unsigned char childOk(cOmBase *b, int *frame, int idx)
 {
     int n;

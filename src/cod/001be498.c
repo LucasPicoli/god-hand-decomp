@@ -22,13 +22,6 @@
 #define ORBIT_TURN_STEP  0.012271847f   /* pi / 256 */
 #define ORBIT_HALF_TURN  3.1415927f
 
-typedef struct OrbitFrame {
-    float mtx[16];
-    cVec at;
-    cVec diff;
-    cVec work;
-} OrbitFrame;
-
 #define ORBITFRAME_OFFSET(field) ((int)&((OrbitFrame *)0)->field)
 
 /* Moves the object toward the orbit point at angle around the anchor, blending the old

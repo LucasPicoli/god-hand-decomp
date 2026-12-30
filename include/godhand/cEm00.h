@@ -638,6 +638,26 @@ int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
 /* Raise the float at 0x15B4 to at least f12. */
 void func_0027DD10(void *a0, float f12);
 int func_0028C400(void *a0);
+
+/* The frame of the two functions that circle an enemy round the anchor point: the rotation, the
+ * orbit point, the offset from the anchor and its work copy. */
+typedef struct OrbitFrame {
+    float mtx[16];
+    cVec at;
+    cVec diff;
+    cVec work;
+} OrbitFrame;
+
+/* The frame of the two functions that swing a child part of an enemy. */
+typedef struct SwingFrame {
+    int count;                          /* cOmBase_childAt's dead store */
+    char unk04[0xC];
+    float inv[16];
+    cVec push;
+    cVec ret;
+    cVec tmp;
+} SwingFrame;
+
 /* Swing child part 0x1D of the hanging-accessory enemies. */
 void func_0028CB90(cEm00 *self);
 void func_0028CDD0(char *arg);

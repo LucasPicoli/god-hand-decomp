@@ -4,6 +4,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cSubScrOption.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
@@ -146,21 +147,6 @@ void IdDispObj_constructKind8(cSubScrOption *self)
  * stack record, solid collision and the hit sub-record. */
 #define OBJ_LIFE      1
 #define OBJ_SOLID_ID  7                 /* value of the solid-collision byte */
-
-/* The object past cOmBase: damage unit, collision box, solid byte and hit record. */
-typedef struct DoorLikeObj {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x20];
-    void *damage;                       /* 0x600 */
-    char unk604[0xC];
-    cVec box;                           /* 0x610 collision box size, xyz */
-    char unk620[4];
-    unsigned char solid;                /* 0x624 */
-    char unk625[3];
-    void *hitRec;                       /* 0x628 */
-    char unk62C[0x24];
-    char hitRecData[0x20];              /* 0x650 */
-} DoorLikeObj;
 
 __attribute__((section(".text.DoorBox_initWithBoxC")))
 int DoorBox_initWithBoxC(DoorLikeObj *self) {

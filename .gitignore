@@ -5127,3 +5127,4 @@
 !include/godhand/pl2enc.h
 !include/godhand/roomStart.h
 !include/godhand/typeFn.h
+!include/godhand/utyTmr.h

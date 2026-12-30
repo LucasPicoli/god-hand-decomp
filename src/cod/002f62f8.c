@@ -16,17 +16,6 @@ extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 #define FXTRAIL_K0A8  2L
 
 /* A trail bound to a part of its owner object. Fields past cFxTrail are this TU's. */
-typedef struct FxPartLink { char unk[0x220]; } FxPartLink;   /* the record a child's link points into */
-
-typedef struct FxPartTrailParam {
-    char unk00[0x13C];
-    float offset[3];                    /* 0x13C in centimetres */
-    float fadeIn;                       /* 0x148 */
-    char unk14C[0x20];
-    int part;                           /* 0x16C nonzero: follow a part of the owner */
-    int partIdx;                        /* 0x170 */
-} FxPartTrailParam;
-
 #define FXPT_NODE_FLAGS(t)  (*(unsigned int *)((char *)(t) + 0x104))  /* in cNode */
 #define FXPT_NODE_LINKED    0x80
 #define FXPT_OWNER(t)       (*(cOmBase **)((char *)(t) + 0x114))

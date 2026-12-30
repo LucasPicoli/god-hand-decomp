@@ -37,6 +37,8 @@ typedef char cEmLinked_chk_link[((int)&((cEmLinked *)0)->link == 0x21B0) ? 1 : -
         }                                                       \
     }
 
+typedef void (*EmLinkFn)(void *);
+
 /* Run the cloth of a linked enemy with its own pendulum records (00276e90.c). */
 void func_0027B240(char *self);
 void func_002844A0(char *self);

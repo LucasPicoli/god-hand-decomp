@@ -102,6 +102,19 @@ typedef struct cFxTrail {
     int life;                           /* 0x2E4 */
 } cFxTrail;
 
+/* The record a child's link points into. */
+typedef struct FxPartLink { char unk[0x220]; } FxPartLink;
+
+/* The parameters of a trail bound to a part of its owner. */
+typedef struct FxPartTrailParam {
+    char unk00[0x13C];
+    float offset[3];                    /* 0x13C in centimetres */
+    float fadeIn;                       /* 0x148 */
+    char unk14C[0x20];
+    int part;                           /* 0x16C nonzero: follow a part of the owner */
+    int partIdx;                        /* 0x170 */
+} FxPartTrailParam;
+
 typedef char cFxTrail_chk_pts[((int)&((cFxTrail *)0)->pts == 0x2BC) ? 1 : -1];
 typedef char cFxTrail_chk_flags[((int)&((cFxTrail *)0)->flags == 0x11C) ? 1 : -1];
 typedef char cFxTrail_chk_lod[((int)&((cFxTrail *)0)->lod == 0x101) ? 1 : -1];

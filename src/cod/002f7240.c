@@ -37,17 +37,6 @@ typedef struct FxTrailWideSeg {
 
 #define WSEG(base, i)  ((FxTrailWideSeg *)((base) + off))
 
-typedef struct FxPartLink { char unk[0x220]; } FxPartLink;
-
-typedef struct FxPartTrailParam {
-    char unk00[0x13C];
-    float offset[3];                    /* 0x13C in centimetres */
-    float fadeIn;                       /* 0x148 */
-    char unk14C[0x20];
-    int part;                           /* 0x16C nonzero: follow a part of the owner */
-    int partIdx;                        /* 0x170 */
-} FxPartTrailParam;
-
 #define FXPT_NODE_FLAGS(t)  (*(unsigned int *)((char *)(t) + 0x104))
 #define FXPT_NODE_LINKED    0x80
 #define FXPT_OWNER(t)       (*(cOmBase **)((char *)(t) + 0x114))

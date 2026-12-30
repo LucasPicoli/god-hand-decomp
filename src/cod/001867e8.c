@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
@@ -73,13 +74,6 @@ void cOmBase_tickModeTableB(cOmBase *self) {
 #define GRIP_RIGHT         0xA
 #define GRIP_LEFT          0x10
 
-typedef struct GripBuf {
-    cVec ofs;                           /* 0x00 grip offset */
-    cVec rot;                           /* 0x10 grip rotation */
-} GripBuf;
-
-
-
 __attribute__((section(".text.cOmBase_attachWeaponGripB")))
 void cOmBase_attachWeaponGripB(cOmBase *self, void *weapon, int left)
 {
@@ -141,21 +135,6 @@ void cOmBase_attachWeaponGripB(cOmBase *self, void *weapon, int left)
  * stack record, solid collision and the hit sub-record. */
 #define OBJ_LIFE      1
 #define OBJ_SOLID_ID  7                 /* value of the solid-collision byte */
-
-/* The object past cOmBase: damage unit, collision box, solid byte and hit record. */
-typedef struct DoorLikeObj {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x20];
-    void *damage;                       /* 0x600 */
-    char unk604[0xC];
-    cVec box;                           /* 0x610 collision box size, xyz */
-    char unk620[4];
-    unsigned char solid;                /* 0x624 */
-    char unk625[3];
-    void *hitRec;                       /* 0x628 */
-    char unk62C[0x24];
-    char hitRecData[0x20];              /* 0x650 */
-} DoorLikeObj;
 
 __attribute__((section(".text.DoorBox_initWithBoxA")))
 int DoorBox_initWithBoxA(DoorLikeObj *self) {

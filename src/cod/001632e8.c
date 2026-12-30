@@ -9,6 +9,7 @@
 #include "godhand/cEvent.h"
 #include "godhand/cSnd.h"
 #include "godhand/gameWork.h"
+#include "godhand/cutCmd.h"
 
 extern int cSnd_SeIsLoadOk(void *snd, int handle);
 extern unsigned int D_00747A84;
@@ -135,12 +136,6 @@ void GoldPanel_update(GoldPanel *self) {
 }
 
 #define CUT_CURRENT            0xFF             /* cut number meaning "the cut that is playing" */
-
-/* A cut number of a command record, as the game stores it: a halfword that the player also reads as a byte. */
-typedef union CutNo {
-    unsigned short w;
-    unsigned char b;
-} CutNo;
 
 typedef struct CutCmdRec {
     char unk00[2];

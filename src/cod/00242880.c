@@ -25,14 +25,6 @@ extern void Spawner_spawnChild(void *a0);
 
 
 
-typedef struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
-
-
 /* Phase machine on the step byte, 7 case labels. Calls VU0_SQC2_VF0,
  * cCollisionSolidManage_SetActive, func_002A8578, cCoreSave_getGameLevel, Spawner_spawnChild,
  * cSnd_SeCall_2CBA48 and 4 more. */

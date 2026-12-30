@@ -4,20 +4,7 @@
 #include "godhand/criStm.h"
 #include "godhand/newlibString.h"
 #include "godhand/criCbTbl.h"
-typedef struct MemFileReader {
-    char unk00;
-    signed char stat;                   /* 0x01 1 = idle, 2 = busy */
-    char unk02[2];
-    int sctSize;                        /* 0x04 */
-    char unk08[4];
-    int nsct;                           /* 0x0C file length in sectors */
-    int pos;                            /* 0x10 current sector */
-    int rdBytes;                        /* 0x14 */
-    int rdSct;                          /* 0x18 */
-    char map[0x14];                     /* 0x1C */
-    int off;                            /* 0x30 */
-    int size;                           /* 0x34 */
-} MemFileReader;
+#include "godhand/MemFile.h"
 
 extern void func_00336330(MemFileReader *h, char *msg);
 extern char *MemFile_readMapHeader(char *map, int *avail);

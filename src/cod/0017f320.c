@@ -2,6 +2,7 @@
 
 #include "godhand/Slot2.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/scrollLayer.h"
@@ -121,18 +122,6 @@ void Slot1_stepMarkSelector(Slot1 *self)
 
 /* Set up a door-like object: 1 life, a 2.13 by 3.78 by 0.2 hit box through the damage manager, the box size kept at 0x610, its collision object and the second body at 0x650. */
 #define DOORBOX_RING_OFFSET  0x650      /* second body inside the object */
-
-typedef struct DoorBoxObj {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x20];
-    void *damage;                       /* 0x600 */
-    char unk604[0xC];
-    float size[3];                      /* 0x610 */
-    char unk61C[8];
-    unsigned char hasBody;              /* 0x624 */
-    char unk625[3];
-    void *body;                         /* 0x628 */
-} DoorBoxObj;
 
 #define COMBASE_F2_BIT1  0x2            /* flags2 bit 1 */
 

@@ -11,6 +11,8 @@
 #ifndef GODHAND_MPSDEC_H
 #define GODHAND_MPSDEC_H
 
+#include "godhand/criSjIf.h"
+
 /* MPS_CheckDelim results: the start code at the pointer. */
 #define MPS_DELIM_PACK    0x10000   /* 00 00 01 BA */
 #define MPS_DELIM_SYSHDR  0x20000   /* 00 00 01 BB */
@@ -85,6 +87,19 @@ typedef struct MpsDec {
     void (*pktCb)(int obj, int streamId, long pts);     /* 0xF4 */
     int pktCbObj;                       /* 0xF8 */
 } MpsDec;
+
+/* One MPS handle: f0 is 1 while the slot is free. */
+typedef struct {
+    Sint32 f0;
+    Sint8  pad4[252];
+} MPS;
+
+/* The library work with its handles. */
+typedef struct {
+    Sint32 pad0[3];
+    Sint32 num;
+    MPS    hn[1];
+} MPSLIB;
 
 extern int MPS_CheckDelim(const unsigned char *p);
 extern int mpsdec_DecOneHd(MpsDec *d, unsigned char *p, int unused, int *len, int *kind);

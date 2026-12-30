@@ -46,8 +46,6 @@ extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
     (*(int *)((char *)(s) + 0x21B4)) /* which child of the link it rides on */
 #define EMLINK_VCALL_HELD   11
 
-typedef void (*EmLinkFn)(void *);
-
 static __inline__ unsigned char childOk(cOmBase *b, int *frame, int idx)
 {
     int n;

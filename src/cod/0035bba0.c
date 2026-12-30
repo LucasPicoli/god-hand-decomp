@@ -2,7 +2,6 @@
 
 /* cygnus-2.96 */
 
-typedef int (*TrFn)(int, int, int, int);
 typedef struct TrTbl { int w[15]; } TrTbl;
 
 extern int sftrn_CallTrEntry(TrTbl *tbl, int idx);

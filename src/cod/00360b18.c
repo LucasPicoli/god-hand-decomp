@@ -1,11 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-
-typedef struct Timer360 {
-    unsigned long long count;
-    unsigned short last;
-    unsigned short pad[3];
-} Timer360;
+#include "godhand/utyTmr.h"
 
 extern volatile unsigned int *D_0045A270[];
 /* The tick state is volatile: UTY_GetTmr can run inside another call of itself (D_00766CCC counts

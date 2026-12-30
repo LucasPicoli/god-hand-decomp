@@ -8,15 +8,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/fpu.h"
 
-typedef struct SwingFrame {
-    int count;                  /* cOmBase_childAt's dead store */
-    char unk04[0xC];
-    float inv[16];
-    cVec push;
-    cVec ret;
-    cVec tmp;
-} SwingFrame;
-
 #define SWING_PART  0x13
 #define SWING_MAX   0.5235988f
 

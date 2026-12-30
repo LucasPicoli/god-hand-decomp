@@ -19,7 +19,6 @@ static __inline__ int motionBlock_at(char *block, int ofs) {
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cObjBase_KageInit(void *a, void *b, void *c);
 
-struct sph { int a; float b; int c; float d; };
 /* Sets up the enemy from its room entry: copies the entry, clears the state
  * bytes, picks the motion set, builds the damage spheres and the solid
  * collision, looks up the eight meshes and rolls the item it drops.
