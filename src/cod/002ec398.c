@@ -36,6 +36,7 @@
 #include "godhand/cFxTrail.h"
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
+#include "godhand/texBank.h"
 
 #ifdef NON_MATCHING
 #define PK64(p, off)  (*(long *)((char *)(p) + (off)))
@@ -45,19 +46,8 @@
     ((long)((int)(r) & 0xFF) | ((long)((int)(g) & 0xFF) << 8) | ((long)((int)(b) & 0xFF) << 16) \
      | ((long)((int)(a) & 0xFF) << 24) | ((long)0x3F800000 << 32))
 
-/* One texture's GS state, one copy per packet buffer. */
-typedef struct TexBuf {
-    long buf[2];
-} TexBuf;
-extern TexBuf D_004A4128[];
-extern char D_004664A0[];
-
 extern void func_002EDF70(cFxTrail *self);
-extern int func_00307118(void *p);
 extern void func_003002B0(cFxTrail *self, void *pk);
-extern int func_00151398(void *mgr, int arg, int lod);
-extern long func_00151368(void *mgr, int id);
-extern void func_002D5080(void *tex, int *w, int *h);
 extern void func_002FF748(cFxTrail *self, int depth, void *pk, int arg);
 
 /* Retail keeps the D_007474A0 base in a register. */
@@ -137,7 +127,7 @@ static inline void drawA(cFxTrail *self, float fade)
     PK64(g, 0x30) = 0;
     PK64(g, 0x38) = 8;
     texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
-    PK64(g, 0x40) = func_00151368(D_004664A0, texId);
+    PK64(g, 0x40) = func_00151368((int)D_004664A0, texId);
     PK64(g, 0x48) = 6;
     if (self->param->flags & 0x1000)
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | 0x70;
@@ -368,7 +358,7 @@ static inline void drawA(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080((long long *)&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;
@@ -440,7 +430,7 @@ static inline void drawB(cFxTrail *self, float fade)
     PK64(g, 0x30) = 0;
     PK64(g, 0x38) = 8;
     texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
-    PK64(g, 0x40) = func_00151368(D_004664A0, texId);
+    PK64(g, 0x40) = func_00151368((int)D_004664A0, texId);
     PK64(g, 0x48) = 6;
     if (self->param->flags & 0x1000)
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | 0x70;
@@ -674,7 +664,7 @@ static inline void drawB(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080((long long *)&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;

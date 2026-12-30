@@ -2,8 +2,8 @@
 
 /* sn-2.95.3-136 */
 #include "godhand/fpu.h"
+#include "godhand/mtx.h"
 
-extern void func_00150710(void *dst, float x, float y, float z);
 
 /* The scale of each axis of m: the length of its first three rows, set into dst. */
 __attribute__((section(".text.MtxGetScaleVec")))

@@ -6,10 +6,10 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
 #include "godhand/gameWork.h"
+#include "godhand/mtx.h"
 
 extern float fRand1_1(void);
 extern float fRand0_1(void);
-extern void func_00147C88(void *a0, void *a1, int a2);
 extern int cSaveLoad_openSave(void *p, int a1);
 extern char D_00747A88[];
 extern char D_003C2648[];

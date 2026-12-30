@@ -17,7 +17,6 @@ typedef struct ObjFlags {
 } ObjFlags;
 
 extern void func_002FBED0(void *self);
-extern int func_00307118(void *p);
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);
 extern void func_002E7098(void *self);

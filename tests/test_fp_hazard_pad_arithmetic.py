@@ -144,3 +144,56 @@ def test_fdivdep_leaves_sqrt_and_noreorder_alone(wrap):
     assert _nops_before(mod._insert_ee_fp_hazard_nops(_MIXED_ASM, rules), "sqrt.s") == 0
     text = "\t.set noreorder\n\tmtc1\t$at,$f1\n\tdiv.s\t$f2,$f2,$f1"
     assert mod._insert_ee_fp_hazard_nops(text, rules) == text
+
+
+# --- the `divrun` rule: a run of divides is padded once ----------------------
+
+def _nop_runs(text, needle="div.s"):
+    """Nops directly above each `needle`, in order."""
+    lines = [ln.strip() for ln in text.split("\n")]
+    runs = []
+    for i, ln in enumerate(lines):
+        if ln.startswith(needle):
+            n = 0
+            while i - n > 0 and lines[i - n - 1] == "nop":
+                n += 1
+            runs.append(n)
+    return runs
+
+
+_DIV_A = "\tdiv.s\t$f12,$f12,$f21"
+_DIV_B = "\tdiv.s\t$f13,$f13,$f20"
+
+
+@pytest.mark.parametrize("wrap", WRAPS)
+@pytest.mark.parametrize("rules,lines,want", [
+    # func_00147C88 0x00147D08: only the first divide of the run is padded
+    ("fdivdep,div1,divrun", ["\tlwc1\t$f13,40($16)", _DIV_A, _DIV_B], [2, 0]),
+    ("fdivdep,div1", ["\tlwc1\t$f13,40($16)", _DIV_A, _DIV_B], [2, 2]),
+    # func_00147C88 0x00147D30: a divide that reads the neg.s above it, one nop
+    ("fdivdep,div1,divrun", ["\tneg.s\t$f12,$f12", _DIV_A, _DIV_B], [1, 0]),
+    # func_002F34B0 0x002F3B30: a run of three
+    ("fdivdep,divrun", ["\tlwc1\t$f3,12($sp)", _DIV_A, _DIV_B, _DIV_A], [2, 0, 0]),
+    ("fdiv,divrun", ["\tlwc1\t$f3,12($sp)", _DIV_A, _DIV_B], [2, 0]),
+    # anything between two divides, or a label, ends the run
+    ("fdivdep,divrun", [_DIV_A, "\tlwc1\t$f13,40($16)", _DIV_B], [2, 2]),
+    ("fdivdep,divrun", [_DIV_A, ".L1:", _DIV_B], [2, 2]),
+    # it adds nothing by itself
+    ("divrun", ["\tlwc1\t$f13,40($16)", _DIV_A, _DIV_B], [0, 0]),
+])
+def test_divrun_pads_a_run_of_divides_once(wrap, rules, lines, want):
+    mod = _load(wrap)
+    parsed = mod._parse_fp_hazard_rules(rules)
+    out = mod._insert_ee_fp_hazard_nops("\n".join(lines), parsed)
+    assert _nop_runs(out) == want
+    assert mod._insert_ee_fp_hazard_nops(out, parsed) == out   # idempotent
+
+
+@pytest.mark.parametrize("wrap", WRAPS)
+def test_divrun_is_off_by_default_and_leaves_sqrt_alone(wrap):
+    mod = _load(wrap)
+    assert "divrun" in mod._FP_RULES_KNOWN
+    assert "divrun" not in mod._FP_RULES_DEFAULT
+    text = "\n".join([_DIV_A, "\tsqrt.s\t$f1,$f2", "\tsqrt.s\t$f3,$f4"])
+    out = mod._insert_ee_fp_hazard_nops(text, mod._parse_fp_hazard_rules("fdiv,divrun"))
+    assert _nop_runs(out, "sqrt.s") == [2, 2]

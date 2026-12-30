@@ -12,8 +12,7 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/vecInline.h"
-
-extern void func_00147C88(void *a0, void *a1, int a2);
+#include "godhand/mtx.h"
 
 #define VT_LOCKON_POS 16
 

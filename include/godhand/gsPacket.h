@@ -31,6 +31,7 @@
 #define GS_TEST_1     0x47
 #define GS_TEST_2     0x48
 #define GS_FRAME_2    0x4D
+#define GS_ZBUF_1     0x4E
 #define GS_ZBUF_2     0x4F
 
 /* One A+D entry of a GIF packet: register data, then the register. */

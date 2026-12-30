@@ -20,7 +20,6 @@ extern "C" {
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void func_001769E0(void *a0, int a1);
 extern void func_00176A50(char *p, unsigned int layer, int idx);
-extern void func_00147C88(void *a0, void *a1, int a2);
 
 static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
 {

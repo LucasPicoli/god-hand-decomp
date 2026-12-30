@@ -27,10 +27,6 @@
 #define FXTRAIL_TEXTURED     0x1          /* flags2: write texture coordinates */
 #define FXTRAIL_WIDE         0x8          /* flags2: 0x60-byte vertex records (wideA, wideB) */
 
-typedef struct FxTrailColor {
-    float r, g, b, a;
-} FxTrailColor;
-
 /* The node a trail follows, seen from the trail's draw. */
 typedef struct FxTrailOwner {
     char unk000[0x24C];

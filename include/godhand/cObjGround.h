@@ -14,11 +14,15 @@
 
 /* The object a link at 0x120 points to. */
 typedef struct cObjLink {
-    char unk00[8];
+    char unk00[4];
+    float scale;                        /* 0x04 multiplies the node's scale (0x2F35B4) */
     float factor;                       /* 0x08 */
     cObjSimple *owner;                  /* 0x0C */
     int flags;                          /* 0x10 LINK_* */
 } cObjLink;
+
+/* Assembly. Callers that find the link's owner alive use the link only when this returns 1. */
+int func_00307118(void *link);
 
 /* The object: an effect node (EspAnim, espSys.h, has the shared fields). */
 typedef struct cObjGround {
