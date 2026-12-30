@@ -3,20 +3,11 @@
 #include "godhand/globals.h"
 #include "godhand/iopModStop.h"
 #include "godhand/newlibStdio.h"
-typedef struct {
-    char pad0[0x14];
-    int arg;              /* 0x14 */
-    void (*start)(void);  /* 0x18 */
-    char pad1C[0x4];
-    int res;              /* 0x20 */
-    int hasRes;           /* 0x24 */
-} IopModule;
-
-extern int check_dll(IopModule *m);
-extern int add_relmod(int arg, IopModule *m);
+extern int check_dll(RegTbl *m);
+extern int add_relmod(int arg, RegTbl *m);
 
 __attribute__((section(".text.snDllLoaded")))
-int snDllLoaded(IopModule *m, int *res)
+int snDllLoaded(RegTbl *m, int *res)
 {
     int r;
     int id;
@@ -27,14 +18,14 @@ int snDllLoaded(IopModule *m, int *res)
     if (r != 0)
         return r;
     func_003951C0();
-    r = relocate_dll((RegTbl *)m, (int)m);
+    r = relocate_dll(m, (int)m); /* (int): the base is an address, held as an int */
     if (r != 0) {
         func_003951D0();
         return r;
     }
-    if (res && m->hasRes)
-        *res = m->res;
-    id = add_relmod(m->arg, m);
+    if (res && m->ptrCount)
+        *res = (int)m->ptrs;        /* (int): the caller gets the address as an int */
+    id = add_relmod(m->unk14, m);
     r = id >= 0 ? 0 : 6;
     func_003951D0();
     if (r != 0)

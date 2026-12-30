@@ -3,19 +3,6 @@
 #include "godhand/eetypes.h"
 #include "godhand/eeRegs.h"
 
-typedef struct {
-    u_char sts;                         /* 0x00 */
-    u_char std;                         /* 0x01 */
-    u_char mfd;                         /* 0x02 */
-    u_char rcycle;                      /* 0x03 */
-    u_short express;                    /* 0x04 */
-    u_short notify;                     /* 0x06 */
-    u_short sqwc;                       /* 0x08 */
-    u_short tqwc;                       /* 0x0A */
-    void *rbadr;                        /* 0x0C */
-    u_int rbmsk;                        /* 0x10 */
-} sceDmaEnv;
-
 extern u_char D_0045E008[];
 extern u_char D_0045E018[];
 extern u_char D_0045E028[];

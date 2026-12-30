@@ -7,6 +7,7 @@
 #include "godhand/cEvent.h"
 #include "godhand/espSys.h"
 #include "godhand/messPanel.h"
+#include "godhand/menuCtl.h"
 
 extern void func_00297B20(void *a, void *b);
 extern void func_00297B40(void *a, void *b);
@@ -55,16 +56,11 @@ void CornerPanel_setPointsState5(Panel *self)
 }
 
 /* Run the step for the current state byte at 0x02: state 0 or state 1. */
-typedef struct StateObj {
-    char unk00[2];
-    unsigned char state;                /* 0x02 */
-} StateObj;
-
-extern void func_00385078(StateObj *self);
-extern void func_00385138(StateObj *self);
+extern void func_00385078(MenuCtl *self);
+extern void func_00385138(MenuCtl *self);
 
 __attribute__((section(".text.StateObj_runStep")))
-void StateObj_runStep(StateObj *self)
+void StateObj_runStep(MenuCtl *self)
 {
     switch (self->state) {
     case 0:

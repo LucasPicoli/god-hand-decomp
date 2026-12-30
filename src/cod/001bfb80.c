@@ -17,6 +17,7 @@
 #include "godhand/sideCounter.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/mwsfsvr.h"
+#include "godhand/StreamBuf.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
@@ -27,8 +28,8 @@ extern void mwPlySetTimerCh(int arg);
 extern void mwPlySetMallocFn(void *alloc, void *free, void *obj);
 extern void func_002B48A0(void);
 extern void func_002B48C8(void);
-extern void func_002D34A8(char *rec);
-extern int func_002D3210(char *rec);
+extern void func_002D34A8(StreamBuf *rec);
+extern int func_002D3210(StreamBuf *rec);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 extern void LinkObj_callLockOn(void *self);
 
@@ -181,26 +182,18 @@ void MoviePool_init(cMovie *self) {
     } while (i >= 0);
 }
 
-/* Step the cursor of a ring of 16 records (0xC0 bytes each, from 0x40 to
- * 0xC40) to the next record that func_002D3210 accepts (returns 1). Tries
- * at most 15 records; if none is accepted the cursor is cleared. Does nothing
- * when there is no cursor or the current record is already accepted; a record
+/* Step cur to the next of the table's 16 entries that func_002D3210 accepts (returns 1). Tries
+ * at most 15 entries; if none is accepted cur is cleared. Does nothing
+ * when cur is 0 or its entry is already accepted; an entry
  * that is accepted is announced again with func_002D34A8 and re-tested. */
-typedef struct Ring {
-    char *cur;                          /* 0x00 current record, 0 when none */
-} Ring;
-
-#define REC_SIZE    0xC0
-#define RING_START  0x40
-#define RING_END    0xC40
-#define RING_TRIES  16
+#define RING_TRIES  BANKTAB_ENTRY_NUM
 #define ACCEPTED    1
 
 __attribute__((section(".text.Ring_stepToAccepted")))
-void Ring_stepToAccepted(Ring *self) {
+void Ring_stepToAccepted(BankTable *self) {
     int tries;
-    char *end;
-    char *start;
+    StreamBuf *end;
+    StreamBuf *start;
     int accepted;
     if (self->cur == 0)
         return;
@@ -209,11 +202,11 @@ again:
     if (func_002D3210(self->cur) != 0)
         return;
     tries = 1;
-    end = (char *)self + RING_END;
-    start = (char *)self + RING_START;
+    end = self->entry + BANKTAB_ENTRY_NUM;
+    start = self->entry;
     accepted = ACCEPTED;
     do {
-        self->cur = self->cur + REC_SIZE;
+        self->cur = self->cur + 1;
         if (!(self->cur < end))
             self->cur = start;
         if (func_002D3210(self->cur) == accepted)

@@ -1,22 +1,11 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/loadfile.h"
 
 /* ee-2.9-991111 candidate: _sceSifLoadModuleBuffer (libkernl eeloadfile.c) */
 
 typedef struct { char b[0xFC]; } T252;
 
-typedef struct {
-    void *ptr;         /* 0x000 */
-    int  result;       /* 0x004 */
-    char name[0xFC];   /* 0x008 */
-    char args[0x1FC];  /* 0x104 */
-} LoadReq;
-
-
-
-
-
-extern LoadReq D_00781980;
 extern char    D_00781B80[];
 
 __attribute__((section(".text._sceSifLoadModuleBuffer")))
@@ -28,7 +17,7 @@ int _sceSifLoadModuleBuffer(void *ptr, int arglen, char *args, int *modres)
     if (func_003B5B80() != 0) {
         return 0xFFFEFFFC;
     }
-    D_00781980.ptr = ptr;
+    D_00781980.u.ptr = ptr;
     if (args != 0) {
         if (arglen >= 0xFD) {
             *(T252 *)D_00781980.args = *(T252 *)args;
@@ -46,7 +35,7 @@ int _sceSifLoadModuleBuffer(void *ptr, int arglen, char *args, int *modres)
     }
     {
         int res = D_00781980.result;
-        int sz  = (int)D_00781980.ptr;
+        int sz  = D_00781980.u.id;
         *modres = res;
         return sz;
     }

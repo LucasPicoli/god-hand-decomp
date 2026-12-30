@@ -3,45 +3,31 @@
  * if any is flagged); otherwise send the master value to the main object (sn-2.95.3-136) */
 
 #include "godhand/criAix.h"
+#include "godhand/menuCtl.h"
 
-typedef struct CtlList {
-    char pad0[8];
-    int count;                  /* 0x08 */
-    char pad0C[0x18 - 0xC];
-    unsigned char on[8];        /* 0x18 indexed from 1 */
-    void *obj;                  /* 0x20 */
-} CtlList;
-
-typedef struct ListCtl {
-    char pad0[8];
-    short vals[(0x64 - 8) / 2]; /* 0x08 [0] master, [1..] per channel */
-    void *obj64;                /* 0x64 */
-    char pad68[0xA4 - 0x68];
-    CtlList list;               /* 0xA4 */
-} ListCtl;
-
-extern int func_00383280(void *a0, CtlList *l);
+extern int func_00383280(void *a0, MenuSndInfo *l);
 
 __attribute__((section(".text.func_00383170")))
-void func_00383170(void *a0, ListCtl *c, unsigned char enable)
+void func_00383170(void *a0, MenuPage *c, unsigned char enable)
 {
-    CtlList *l;
+    MenuSndInfo *l;
     int i;
 
     if (enable) {
-        l = &c->list;
+        l = &c->aix;
         if (func_00383280(a0, l) != 0) {
-            for (i = 0; i < l->count; i++) {
-                if (l->on[i + 1])
-                    AIXP_SetTrackVol(l->obj, i, -0x3C0);
+            for (i = 0; i < l->track; i++) {
+                if (l->mute[i + 1])
+                    AIXP_SetTrackVol(l->ply, i, -0x3C0);
                 else
-                    AIXP_SetTrackVol(l->obj, i, c->vals[i + 1]);
+                    AIXP_SetTrackVol(l->ply, i, c->level[i + 1]);
             }
         } else {
-            for (i = 0; i < l->count; i++)
-                AIXP_SetTrackVol(l->obj, i, c->vals[i + 1]);
+            for (i = 0; i < l->track; i++)
+                AIXP_SetTrackVol(l->ply, i, c->level[i + 1]);
         }
     } else {
-        ADXT_SetOutVol(c->obj64, c->vals[0]);
+        /* (void *): MenuInfo keeps the player handle as an int */
+        ADXT_SetOutVol((void *)c->info.handle, c->level[0]);
     }
 }

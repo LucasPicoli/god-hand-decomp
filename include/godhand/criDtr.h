@@ -18,7 +18,7 @@ typedef struct DtrObj {
     SjObj *dst;                         /* 0x08 */
     SjChunk srcCk;                      /* 0x0C the chunk being sent, and where it goes */
     SjChunk dstCk;                      /* 0x14 */
-    IopXferDma dma;                     /* 0x1C */
+    sceSifDmaData dma;                  /* 0x1C */
     int dmaId;                          /* 0x2C */
     int srcLane;                        /* 0x30 SJ_LANE_FULL; never read by these functions */
     int dstLane;                        /* 0x34 SJ_LANE_FREE; likewise */

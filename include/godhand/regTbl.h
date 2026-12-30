@@ -30,7 +30,7 @@ typedef struct RegTbl {
     RegEnt *ents;               /* 0x0C */
     int count;                  /* 0x10 */
     int unk14;                  /* 0x14 */
-    int unk18;                  /* 0x18 */
+    void (*start)(void);        /* 0x18 called once the module is loaded (0x394EF8) */
     void (*fini)(void);         /* 0x1C called when the table is unregistered, if set */
     int *ptrs;                  /* 0x20 pointer table patched by base */
     int ptrCount;               /* 0x24 */

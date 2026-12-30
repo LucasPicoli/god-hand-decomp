@@ -1,26 +1,16 @@
 #include "godhand/SndEntry.h"
 #include "godhand/cSnd.h"
 #include "godhand/sndCmd.h"
-
-typedef struct MenuSndItem {
-    char pad00[7];
-    signed char kind;
-    char pad08[4];
-    int node;
-    char pad10[0x34 - 0x10];
-    int flags;
-    char pad38[0x9C - 0x38];
-    SndSeParam nodeDesc;             /* 0x9C what BuildSoundNode_374DF8 copies into its node */
-} MenuSndItem;
+#include "godhand/menuCtl.h"
 
 extern void SdeSsqFadeSet(int a, int b, int c);
-extern void func_0037A5F0(MenuSndItem *self);
-extern void func_0037A668(MenuSndItem *self);
+extern void func_0037A5F0(MenuActObj *self);
+extern void func_0037A668(MenuActObj *self);
 
 __attribute__((section(".text.func_0037A4C8")))
-int func_0037A4C8(MenuSndItem *self)
+int func_0037A4C8(MenuActObj *self)
 {
-    if (self->flags & 0x40) {
+    if (self->press & 0x40) {
         switch (self->kind) {
         case 0:
             func_00375050(0, -1);
@@ -34,10 +24,10 @@ int func_0037A4C8(MenuSndItem *self)
         }
         return 1;
     }
-    if (self->flags & 0x20) {
+    if (self->press & 0x20) {
         switch (self->kind) {
         case 0:
-            self->node = BuildSoundNode_374DF8(&self->nodeDesc, 0);
+            self->snd = BuildSoundNode_374DF8(&self->se, 0);
             break;
         case 1:
             func_0037A5F0(self);

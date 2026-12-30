@@ -3412,6 +3412,7 @@
 !include/godhand/cOmBreakable.h
 !include/godhand/cOm59.h
 !include/godhand/adxHdr.h
+!include/godhand/loadfile.h
 !include/godhand/SfdYuv.h
 !include/godhand/sftimTrk.h
 !include/godhand/mwsfPlay.h
@@ -3538,7 +3539,6 @@
 !include/godhand/ResPack.h
 !include/godhand/CriServer.h
 !include/godhand/SndEntry.h
-!include/godhand/MixChannel.h
 !include/godhand/StdString.h
 !include/godhand/stdarg.h
 !src/cod/001d2ee0.c
@@ -3872,7 +3872,6 @@
 !include/godhand/cutCmd.h
 !include/godhand/eh.h
 !include/godhand/espSys.h
-!include/godhand/flagList.h
 !include/godhand/gameWork.h
 !include/godhand/mdlPkt.h
 !include/godhand/menuCtl.h

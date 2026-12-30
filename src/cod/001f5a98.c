@@ -37,36 +37,36 @@ int JukeBox_Load(JukeBoxObj *self)
     game = D_007474A0;
     *(int *)(game + 0x10) = 1;
     self->bgmEvent = JUKEBOX_BGM_NONE;
-    self->unk08 = 10;
+    self->delay = 10;
     self->done = 0;
-    self->unk0C = 1;
-    self->unk20 = 0;
-    self->unk05 = 0;
+    self->cur = 1;
+    self->entry = 0;
+    self->bgmFirst = 0;
     if ((*(unsigned int *)(game + 0x588) & 0x8000000) != 0) {
-        self->unk10[0] = 1;
+        self->slot[0] = 1;
     } else {
-        self->unk10[0] = 0;
+        self->slot[0] = 0;
     }
     if ((D_00747A24[1] & 0x4000000) != 0) {
-        self->unk10[1] = 1;
+        self->slot[1] = 1;
     } else {
-        self->unk10[1] = 0;
+        self->slot[1] = 0;
     }
     if ((D_00747A24[1] & 0x2000000) != 0) {
-        self->unk10[2] = 1;
+        self->slot[2] = 1;
     } else {
-        self->unk10[2] = 0;
+        self->slot[2] = 0;
     }
     if ((D_00747A24[1] & 0x1000000) != 0) {
-        self->unk10[3] = 1;
+        self->slot[3] = 1;
     } else {
-        self->unk10[3] = 0;
+        self->slot[3] = 0;
     }
     SlotList_selectPrev(self);
     self->type = 0;
-    self->unk01 = 0;
-    self->unk02 = 0;
-    self->unk03 = 0;
+    self->state = 0;
+    self->step = 0;
+    self->stepArg = 0;
     return 1;
 }
 

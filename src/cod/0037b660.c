@@ -1,38 +1,32 @@
-/* sn-2.95.3-136: func_0037B660, per-frame actor update: a paused actor just toggles its blink
- * phase; otherwise dispatches to the special-state handlers or runs the normal update. */
-typedef struct {
-    char pad0[0x27];
-    unsigned char blink; /* 0x27 */
-    unsigned char blinkcnt; /* 0x28 */
-    char pad29[0x34 - 0x29];
-    int state; /* 0x34 */
-    int flags; /* 0x38 */
-} BlinkActor;
-extern void func_0037B720(BlinkActor *a);
-extern void func_0037B768(BlinkActor *a);
-extern int IsActorActiveOrReady_379EC0(BlinkActor *a);
-extern void func_0037A1F0(BlinkActor *a);
-extern int func_0037A4C8(BlinkActor *a);
-extern int func_0037B798(BlinkActor *a);
-extern int func_0037B808(BlinkActor *a);
-extern void func_0037A298(BlinkActor *a);
+/* sn-2.95.3-136: func_0037B660, one step of the effect page: trg bit 4 only moves to the other
+ * row's first column; otherwise runs the handler of a pressed button, or the normal update. */
+#include "godhand/menuCtl.h"
+
+extern void func_0037B720(MenuActObj *a);
+extern void func_0037B768(MenuActObj *a);
+extern int IsActorActiveOrReady_379EC0(MenuActObj *a);
+extern void func_0037A1F0(MenuActObj *a);
+extern int func_0037A4C8(MenuActObj *a);
+extern int func_0037B798(MenuActObj *a);
+extern int func_0037B808(MenuActObj *a);
+extern void func_0037A298(MenuActObj *a);
 
 __attribute__((section(".text.func_0037B660")))
-void func_0037B660(BlinkActor *a)
+void func_0037B660(MenuActObj *a)
 {
-    int state;
+    int press;
 
-    if (a->flags & 4) {
-        a->blinkcnt = 0;
-        a->blink ^= 1;
+    if (a->trg & 4) {
+        a->col = 0;
+        a->row ^= 1;
         return;
     }
-    state = a->state;
-    if (state & 0x10) {
+    press = a->press;
+    if (press & 0x10) {
         func_0037B720(a);
         return;
     }
-    if (state & 0x80) {
+    if (press & 0x80) {
         func_0037B768(a);
         return;
     }

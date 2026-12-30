@@ -19,7 +19,9 @@ int sceSifAllocIopHeap(int size)
         return 0;
     }
     D_00781840 = size;
-    if (sceSifCallRpc(D_007817C0, 1, 0, &D_00781840, 4, &D_00781800, 4, 0, 0) < 0) {
+    /* (sceSifClientData *): globals.h declares it as bytes */
+    if (sceSifCallRpc((sceSifClientData *)D_007817C0, 1, 0, &D_00781840, 4, &D_00781800, 4, 0, 0)
+        < 0) {
         return 0;
     }
     return D_00781800;

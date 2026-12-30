@@ -1,8 +1,8 @@
-/* include/godhand/seqTrack.h - a sound track (sn code at 0x377AC0).
+/* include/godhand/seqTrack.h - copying a channel's volumes and pans (sn code at 0x377AC0).
  *
- * A track owns three halfword tables at 0x60, 0x68 and 0x70. The copy routine walks the node pool
- * D_0076CF20 (seqNode.h) and, for each live kind-2 node owned by the track, loads one entry of each
- * table into the node. Field names are ours; offsets are exact.
+ * A channel (SndCh) has three halfword tables, tblA, tblB and tblC. The copy routine walks the
+ * node pool D_0076CF20 (seqNode.h) and, for each live kind-2 node owned by the channel, loads one
+ * entry of each table into the node. Field names are ours; offsets are exact.
  */
 #ifndef GODHAND_SEQTRACK_H
 #define GODHAND_SEQTRACK_H
@@ -15,14 +15,5 @@
 #define SEQTRACK_PART_B   2         /* part: one entry by index % 2 */
 #define SEQNODE_SUB_A     0x9       /* sub bits set once part A is copied */
 #define SEQNODE_SUB_B     0xA       /* sub bits set once part B is copied */
-
-typedef struct SeqTrackTbl {
-    char unk00[4];
-    int id;                             /* 0x04 */
-    char unk08[0x58];
-    unsigned short tblA[4];             /* 0x60 */
-    unsigned short tblB[4];             /* 0x68 */
-    unsigned short tblC[4];             /* 0x70 */
-} SeqTrackTbl;
 
 #endif

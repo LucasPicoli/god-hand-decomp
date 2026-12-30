@@ -1,18 +1,13 @@
 /* sn-2.95.3-136: rexeCmdExec, applies a channel command (copy params, update, key-off) to its 0xA0 channel. */
 #include "godhand/seqNode.h"
-typedef struct {
-    char pad0[0xA];
-    short cmd;   /* 0x0A */
-    short ch;    /* 0x0C */
-} ChanCmd;
-
-extern void CopyChannelParams_377378(SndCh *ch, ChanCmd *c);
-extern void cmdParaChg_377428(SndCh *ch, ChanCmd *c);
+#include "godhand/SndReq.h"
+extern void CopyChannelParams_377378(SndCh *ch, SndReq *c);
+extern void cmdParaChg_377428(SndCh *ch, SndReq *c);
 
 __attribute__((section(".text.rexeCmdExec")))
-int rexeCmdExec(ChanCmd *c)
+int rexeCmdExec(SndReq *c)
 {
-    SndCh *ch = &D_0076E910[c->ch];
+    SndCh *ch = &D_0076E910[c->workId];
 
     if (ch->flags == 0)
         return -1;

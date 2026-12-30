@@ -1,21 +1,18 @@
 /* cygnus-2.96: ac3cnv_alloc_hndl, return the first free slot of D_003FC7B8, or 0. The table has one slot;
  * retail still loops over it. */
-typedef struct WordSlot {
-    int word;
-    char pad[0x3C - 4];
-} WordSlot;
+#include "godhand/ac3Hdr.h"
 
-extern WordSlot D_003FC7B8[];
+extern Ac3CnvWork D_003FC7B8[];
 
 __attribute__((section(".text.ac3cnv_alloc_hndl")))
-WordSlot *ac3cnv_alloc_hndl(void)
+Ac3CnvWork *ac3cnv_alloc_hndl(void)
 {
-    WordSlot *p;
+    Ac3CnvWork *p;
     int i;
 
     for (i = 0; i < 1; i++) {
         p = &D_003FC7B8[i];
-        if (p->word == 0)
+        if (p->used == 0)
             break;
     }
     return i != 1 ? p : 0;

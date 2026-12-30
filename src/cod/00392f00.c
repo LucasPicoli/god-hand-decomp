@@ -2,15 +2,7 @@
 
 
 #include "godhand/libio.h"
-
-struct stat {
-    unsigned int st_dev;      /* 0x00 */
-    unsigned int st_mode;     /* 0x04 */
-    unsigned int st_nlink;    /* 0x08 */
-    unsigned int st_uid;      /* 0x0C */
-    long st_size;             /* 0x10 */
-    char _pad[0x58];          /* 0x18 */
-};
+#include "godhand/newlibStdio.h"
 
 extern void func_0038D140(struct _IO_FILE *fp);   /* _IO_unsave_markers */
 

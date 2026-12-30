@@ -111,4 +111,18 @@
 #define GS_CSR      (*(volatile u_long *)0x12001000)
 #define GS_BUSDIR   (*(volatile u_long *)0x12001040)
 
+/* The DMA environment sceDmaPutEnv packs into the registers. */
+typedef struct sceDmaEnv {
+    unsigned char sts;                  /* 0x00 */
+    unsigned char std;                  /* 0x01 */
+    unsigned char mfd;                  /* 0x02 */
+    unsigned char rcycle;               /* 0x03 */
+    unsigned short express;             /* 0x04 */
+    unsigned short notify;              /* 0x06 */
+    unsigned short sqwc;                /* 0x08 */
+    unsigned short tqwc;                /* 0x0A */
+    void *rbadr;                        /* 0x0C */
+    unsigned int rbmsk;                 /* 0x10 */
+} sceDmaEnv;
+
 #endif /* GODHAND_EEREGS_H */

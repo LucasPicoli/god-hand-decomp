@@ -6,6 +6,8 @@
 #define GODHAND_MENUCTL_H
 
 #include "godhand/fileBrowser.h"
+#include "godhand/SndEntry.h"
+#include "godhand/SndSeParam.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,7 +69,7 @@ typedef struct MenuSndInfo {
     int time;                   /* 0x14 TIME, in samples */
     unsigned char mute[5];      /* 0x18 MUTE per slot */
     char unk1D[0x20 - 0x1D];
-    void *ply;                  /* 0x20 player handle, as in SndTrkSet */
+    void *ply;                  /* 0x20 player handle */
     void *buf;                  /* 0x24 freed once the player stops (0x381CE0) */
 } MenuSndInfo;                  /* 0x28 */
 
@@ -199,30 +201,10 @@ extern MenuRowEnt D_003F21E8[];
 extern MenuRowEnt D_003F2368[];
 extern MenuRowEnt D_003F24D0[];
 
-/* The track set a sound option drives: its count and the player handle (0x24 bytes). */
-typedef struct SndTrkSet {
-    char unk00[8];
-    int count;                          /* 0x08 */
-    char unk0C[0x20 - 0x0C];
-    void *ply;                          /* 0x20 player handle */
-} SndTrkSet;
-
-/* The voice reference of a sound option (the handle at 0x30). */
-typedef struct SndVoiceRef {
-    char unk00[0x30];
-    void *voice;                        /* 0x30 voice handle */
-} SndVoiceRef;
-
-/* A stream's mixer page: the track picked and a left and a right volume per
- * track, [0] being the whole stream. */
+/* The two sound records of a MenuCtl, snd and sndInfo, passed as one. */
 typedef struct SndMixer {
-    char unk00[2];
-    unsigned char cur;                  /* 0x02 track picked, 0 for the whole stream */
-    char unk03[0x18 - 0x03];
-    short lvol[5];                      /* 0x18 */
-    short rvol[5];                      /* 0x22 */
-    char unk2C[0x30 - 0x2C];
-    SndTrkSet trk;                      /* 0x30 */
+    MenuSnd snd;                        /* 0x00 */
+    MenuSndInfo info;                   /* 0x30 */
 } SndMixer;
 
 int func_00382520(void *ctx, SndMixer *mix, unsigned char right);
@@ -281,9 +263,16 @@ typedef struct MenuValSlot {
 /* The sound debug menu's page object. */
 typedef struct MenuActObj {
     int unk00;                          /* 0x00 bit 0x10 tested at 0x37BE28 */
-    char unk04[3];
-    signed char kind;                   /* 0x07 which row table */
-    char unk08[0x1D];
+    char unk04;
+    signed char tblRow;                 /* 0x05 */
+    char unk06;
+    signed char kind;                   /* 0x07 which bank table and row table: SE, stream or SSQ */
+    char unk08[4];
+    int snd;                            /* 0x0C handle of the sound it started */
+    short count[3];                     /* 0x10 banks per kind */
+    short pick[3];                      /* 0x16 the bank picked, per kind */
+    short pos[3];                       /* 0x1C the entry in that bank, per kind */
+    signed char rowIdx[3];              /* 0x22 idx, kept per kind */
     signed char idx;                    /* 0x25 the row */
     char unk26;
     signed char row;                    /* 0x27 */
@@ -291,9 +280,14 @@ typedef struct MenuActObj {
     char sel;                           /* 0x29 */
     char unk2A[2];
     int hold;                           /* 0x2C pad words, as in MenuPad */
-    char unk30[8];
+    char unk30[4];
+    int press;                          /* 0x34 */
     unsigned int trg;                   /* 0x38 */
-    char unk3C[0x16C - 0x3C];
+    char unk3C[0x9C - 0x3C];
+    SndSeParam se;                      /* 0x9C the entry being edited, one record per kind */
+    SndStrRow str;                      /* 0xCC */
+    SndSsqParam ssq;                    /* 0x12C */
+    char unk15C[0x16C - 0x12C - sizeof(SndSsqParam)];
     MenuValSlot slot[2];                /* 0x16C */
 } MenuActObj;
 

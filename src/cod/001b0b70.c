@@ -16,6 +16,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cObj21C0.h"
 #include "godhand/roomStart.h"
+#include "godhand/SndReq.h"
 
 /* ──────────────────────────── small picks ─────────────────────────────── */
 
@@ -101,10 +102,10 @@ void *AllocZeroedBlock_313E50(void) {
 /* BuildObjEntry_387160: jal SdeStrExeOpen ; conditional ldl/ldr/sdl/sdr 0x20-byte
  *                memcpy loop; multiple sb/sh writes to allocated struct
  *                @ a2+0x10; 66 insns, 264 B. */
-extern void *SdeStrExeOpen(void);
 
 __attribute__((section(".text.BuildObjEntry_387160")))
 int BuildObjEntry_387160(short arg1, const void *src) {
+    /* (unsigned char *): the request is filled by raw offsets here */
     unsigned char *obj = (unsigned char *)SdeStrExeOpen();
     if (obj == 0) {
         return -1;

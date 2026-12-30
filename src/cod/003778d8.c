@@ -27,19 +27,19 @@ void SdeStrOrderMake(void)
             d->w4 = 0;
         } else {
             d->flags = s->flags;
-            d->b2 = s->unk0E;
+            d->b2 = s->prio;
             d->b3 = s->unk0F;
-            d->w4 = s->unk04;
+            d->w4 = s->handle;
             d->h8 = s->unk08;
             d->hA = s->unk0A;
             d->hC = s->unk0C;
             d->hE = s->unk12;
-            d->w10[0] = s->unk78[0];
-            d->w10[1] = s->unk78[1];
-            d->w10[2] = s->unk78[2];
-            d->w10[3] = s->unk78[3];
-            d->w10[4] = s->unk78[4];
-            d->w10[5] = s->unk78[5];
+            d->w10[0] = s->voiceNum;
+            d->w10[1] = s->unk7C[0];
+            d->w10[2] = s->unk7C[1];
+            d->w10[3] = s->unk7C[2];
+            d->w10[4] = s->unk7C[3];
+            d->w10[5] = s->unk7C[4];
         }
     }
 }

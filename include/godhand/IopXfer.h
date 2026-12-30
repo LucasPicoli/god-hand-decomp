@@ -8,6 +8,8 @@
 #ifndef GODHAND_IOPXFER_H
 #define GODHAND_IOPXFER_H
 
+#include "godhand/sif.h"
+
 #define IOPXFER_SLOTS       16
 #define IOPXFER_ALIGN_BUF   0x3F        /* buffer and size alignment mask */
 #define IOPXFER_ALIGN_DEST  0x1F        /* IOP address alignment mask */
@@ -18,13 +20,6 @@ typedef struct IopXferHdr {
     char unk00[0x3C];
     int seq;                            /* 0x3C */
 } IopXferHdr;
-
-typedef struct IopXferDma {
-    unsigned int data;                  /* 0x00 */
-    unsigned int addr;                  /* 0x04 */
-    unsigned int size;                  /* 0x08 */
-    unsigned int mode;                  /* 0x0C */
-} IopXferDma;
 
 typedef void (*IopXferCb)(int arg, char *buf, int size);
 
@@ -44,7 +39,7 @@ typedef struct IopXfer {
     int recvArg;                        /* 0x24 */
     IopXferCb fill;                     /* 0x28 */
     int fillArg;                        /* 0x2C */
-    IopXferDma dma;                     /* 0x30 */
+    sceSifDmaData dma;                  /* 0x30 */
     int id;                             /* 0x40 */
 } IopXfer;
 

@@ -1,18 +1,7 @@
-#include "godhand/sndBank.h"
-typedef struct MenuCursor {
-    char pad0[7];
-    signed char page;
-    char pad8[0xE];
-    short list[3];
-    short pos[8];
-    int flags;
-    char pad30[8];
-    int buttons;
-} MenuCursor;
-
+#include "godhand/menuCtl.h"
 
 __attribute__((section(".text.func_00379F00")))
-int func_00379F00(MenuCursor *c)
+int func_00379F00(MenuActObj *c)
 {
     short max;
     short id;
@@ -24,8 +13,8 @@ int func_00379F00(MenuCursor *c)
     int step;
 
     max = 0;
-    id = c->list[c->page];
-    switch (c->page) {
+    id = c->pick[c->kind];
+    switch (c->kind) {
     case 0:
         max = (short)D_0076DF10[id].id;
         break;
@@ -36,12 +25,12 @@ int func_00379F00(MenuCursor *c)
         max = (short)D_0076EA50[id].num;
         break;
     }
-    btn = c->buttons;
+    btn = c->trg;
     base = c->pos;
-    pp = &base[c->page];
+    pp = &base[c->kind];
     pos = *pp;
     old = pos;
-    step = (c->flags & 8) ? 10 : 1;
+    step = (c->hold & 8) ? 10 : 1;
     if (btn & 0x80000001)
         pos -= step;
     if (btn & 0x40000002)

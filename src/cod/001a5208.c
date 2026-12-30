@@ -4,30 +4,12 @@
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
 #include "godhand/cModelFn.h"
+#include "godhand/SndReq.h"
+#include "godhand/menuCtl.h"
 
 extern unsigned short D_003F2060[];
 
 /* sn-2.95.3-136: a list control stepping its per-slot values from pad flags. */
-typedef struct ListSub {
-    char unk00[4];
-    unsigned char slot;                 /* 0x04 slot being edited */
-    char unk05[3];
-    short val[5];                       /* 0x08 */
-    short idx[5];                       /* 0x12 */
-} ListSub;
-
-typedef struct ListCtl {
-    char unk00[0x370];
-    ListSub sub;                        /* 0x370 */
-} ListCtl;
-
-typedef struct ListPad {
-    char unk00[0x2C];
-    unsigned int mode;                  /* 0x2C bit 1: fast step */
-    char unk30[8];
-    int flags;                          /* 0x38 */
-} ListPad;
-
 #define LIST_FAST        0x2
 #define LIST_COARSE      0x40000000
 #define LIST_FINE_DOWN   0x8000
@@ -35,80 +17,54 @@ typedef struct ListPad {
 
 
 
-extern void func_00383A20(ListCtl *ctl, ListSub *sub);
+extern void func_00383A20(MenuCtl *ctl, MenuPage *sub);
 
 /* Steps the edited slot of the list control by one or ten and refreshes it. */
 __attribute__((section(".text.ListCtl_stepSlot")))
-void ListCtl_stepSlot(ListCtl *ctl, ListPad *pad)
+void ListCtl_stepSlot(MenuCtl *ctl, MenuPad *pad)
 {
-    ListSub *sub = &ctl->sub;
+    MenuPage *sub = &ctl->page;
     short step = 1;
     int flags;
 
-    if (pad->mode & LIST_FAST)
+    if (pad->hold & LIST_FAST)
         step = 10;
-    flags = pad->flags;
+    flags = pad->trg;
     if (flags < 0) {
-        if (ctl->sub.val[sub->slot] >= step - 0x3C0)
-            ctl->sub.val[sub->slot] = ctl->sub.val[sub->slot] - step;
+        if (ctl->page.level[sub->slot] >= step - 0x3C0)
+            ctl->page.level[sub->slot] = ctl->page.level[sub->slot] - step;
         else
-            ctl->sub.val[sub->slot] = -0x3C0;
+            ctl->page.level[sub->slot] = -0x3C0;
         goto settle;
     }
     if (flags & LIST_COARSE) {
-        if (ctl->sub.val[sub->slot] <= -step)
-            ctl->sub.val[sub->slot] = step + ctl->sub.val[sub->slot];
+        if (ctl->page.level[sub->slot] <= -step)
+            ctl->page.level[sub->slot] = step + ctl->page.level[sub->slot];
         else
-            ctl->sub.val[sub->slot] = 0;
+            ctl->page.level[sub->slot] = 0;
 settle: /* the duplicated tail was tried and is 4 B short (cross-jumped), so one shared label stays */
-        sub->idx[sub->slot] = func_003807E0(ctl, sub->val[sub->slot]);
+        sub->index[sub->slot] = func_003807E0(ctl, sub->level[sub->slot]);
     } else if (flags & LIST_FINE_DOWN) {
-        if (ctl->sub.idx[sub->slot] >= step)
-            ctl->sub.idx[sub->slot] = ctl->sub.idx[sub->slot] - step;
+        if (ctl->page.index[sub->slot] >= step)
+            ctl->page.index[sub->slot] = ctl->page.index[sub->slot] - step;
         else
-            ctl->sub.idx[sub->slot] = 0;
-        sub->val[sub->slot] = D_003F2060[sub->idx[sub->slot]];
+            ctl->page.index[sub->slot] = 0;
+        sub->level[sub->slot] = D_003F2060[sub->index[sub->slot]];
     } else {
         if ((flags & LIST_FINE_UP) == 0)
             return;
-        if (ctl->sub.idx[sub->slot] <= 0x7F - step)
-            ctl->sub.idx[sub->slot] = step + ctl->sub.idx[sub->slot];
+        if (ctl->page.index[sub->slot] <= 0x7F - step)
+            ctl->page.index[sub->slot] = step + ctl->page.index[sub->slot];
         else
-            ctl->sub.idx[sub->slot] = 0x7F;
-        sub->val[sub->slot] = D_003F2060[sub->idx[sub->slot]];
+            ctl->page.index[sub->slot] = 0x7F;
+        sub->level[sub->slot] = D_003F2060[sub->index[sub->slot]];
     }
     func_00383A20(ctl, sub);
 }
 
-/* sn-2.95.3-136: a sound message node built from a playing sound, one per voice pair. */
-typedef struct SndSrc {
-    char unk00[2];
-    unsigned short id;                  /* 0x02 */
-    int handle;                         /* 0x04 */
-    char unk08[6];
-    unsigned char prio;                 /* 0x0E */
-    char unk0F[3];
-    unsigned short flags;               /* 0x12 */
-    char unk14[4];
-    int slot[0x44 / 4];                 /* 0x18 node handle per voice */
-    unsigned short var5C;               /* 0x5C */
-    unsigned short var5E;               /* 0x5E */
-    unsigned short tab60[4];            /* 0x60 */
-    unsigned short tab68[4];            /* 0x68 */
-    unsigned short tab70[2];            /* 0x70 */
-} SndSrc;
-
-typedef struct SndRow {
-    char unk00[7];
-    unsigned char base;                 /* 0x07 */
-} SndRow;
-
-
-
-
 /* Queues a node for voice `voice` of the source; the node copies the source's per-voice tables. */
 __attribute__((section(".text.SndMsg_buildVoiceNode")))
-int SndMsg_buildVoiceNode(SndSrc *src, SndRow *row, unsigned int voice)
+int SndMsg_buildVoiceNode(SndCh *src, SndStartReq *row, unsigned int voice)
 {
     SeqCmd *c;
     int code;
@@ -127,27 +83,27 @@ int SndMsg_buildVoiceNode(SndSrc *src, SndRow *row, unsigned int voice)
     c->link = src->id;
     c->trkId = voice;
     c->plBitFlag = 0;
-    c->plSteVol = src->tab60[voice >> 1];
-    c->plSrdVol = src->tab68[voice >> 1];
+    c->plSteVol = src->tblA[voice >> 1];
+    c->plSrdVol = src->tblB[voice >> 1];
     code = 0x17;
-    c->plStePan = src->tab70[voice & 1];
+    c->plStePan = src->tblC[voice & 1];
     c->plDopPch = 0;
     c->tbl.bank = -1;
     c->tbl.reqNo = -1;
     c->tbl.smpNo = -1;
-    c->tbl.chNo = row->base + voice;
+    c->tbl.chNo = row->chNo + voice;
     c->tbl.poly = 0;
     c->tbl.prioNo = 0x7F;
     c->tbl.srdType = 0;
     c->tbl.paraChg = 0;
-    if (src->flags & 1)
+    if (src->unk12 & 1)
         c->tbl.efx = 1;
     else
         c->tbl.efx = 0;
     c->tbl.flags = code;
-    c->tbl.steVol = src->var5C;
-    c->tbl.srdVol = src->var5E;
-    c->tbl.stePan = src->tab70[voice & 1];
+    c->tbl.steVol = src->steVol;
+    c->tbl.srdVol = src->srdVol;
+    c->tbl.stePan = src->tblC[voice & 1];
     c->tbl.srdDir = 0;
     c->tbl.rndPchL = 0;
     c->tbl.rndPchH = 0;

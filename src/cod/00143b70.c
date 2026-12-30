@@ -11,6 +11,7 @@
 #include "godhand/cIDScreen3.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/debugPrint.h"
+#include "godhand/JukeBox.h"
 
 extern void cOl2b_setOpenFix(cOl2b *self);
 
@@ -31,22 +32,16 @@ void DebugView_printShown(DebugView *self)
     printf_2E0DA8(0x28, 0x12C, 0, 6, D_0044ACF0, self->shown);
 }
 
-/* A scene step: its stage byte at +4. */
-typedef struct FadeStep {
-    char unk00[4];
-    unsigned char stage;                /* 0x04 */
-} FadeStep;
-
 #define FADE_FRAMES 10
 
 /* Fade the screen to black over 10 frames, sleep the scenario task for as
- * long, then move the step to stage 1. */
+ * long, then mark the jukebox screen done. */
 __attribute__((section(".text.FadeStep_fadeOutAndAdvance")))
-void FadeStep_fadeOutAndAdvance(FadeStep *self)
+void FadeStep_fadeOutAndAdvance(JukeBoxObj *self)
 {
     classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000, FADE_FRAMES);
     cTaskWork_sleep(D_003C2F84->task.cur, FADE_FRAMES);
-    self->stage = 1;
+    self->done = 1;
 }
 
 /* Init the base, mark the object fixed and open, reset its sub-states and

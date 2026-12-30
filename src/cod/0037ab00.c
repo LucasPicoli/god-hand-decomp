@@ -1,21 +1,14 @@
-/* sn-2.95.3-136: func_0037AB00, state hook for the actor's sound slot at +0x12C (loop flag / replay event). */
+/* sn-2.95.3-136: func_0037AB00, what editing a row of the menu's SSQ record (0x12C) does: loop flag
+ * or replay event. */
 #include "godhand/SndSlot.h"
-
-typedef struct {
-    char pad0[0xC];
-    int snd;                 /* 0x0C the sequence's id */
-    char pad10[0x25 - 0x10];
-    signed char state;       /* 0x25 */
-    char pad26[0x12C - 0x26];
-    SndSsqParam slot;        /* 0x12C */
-} SndActor;
+#include "godhand/menuCtl.h"
 
 __attribute__((section(".text.func_0037AB00")))
-void func_0037AB00(SndActor *a)
+void func_0037AB00(MenuActObj *a)
 {
-    SndSsqParam *s = &a->slot;
+    SndSsqParam *s = &a->ssq;
 
-    switch (a->state) {
+    switch (a->idx) {
     case 3:
         if (a->snd != 0 && GetSoundEntryStatus_375EF8(a->snd) != 0) {
             s->paraChg = 1;

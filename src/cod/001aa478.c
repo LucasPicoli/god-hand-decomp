@@ -6,6 +6,7 @@
 #include "godhand/globals.h"
 #include "godhand/cModelFn.h"
 #include "godhand/player.h"
+#include "godhand/cSnd.h"
 
 extern void func_001C2378(void *self);
 extern void cOmBase_setMeshColorFromLayer(void *self, int layer, float r, float g, float b);
@@ -36,29 +37,14 @@ void cObj_setupAimStep2(AimObj *self, int a, int b, cVec *from, cVec *to) {
     cModel_calcParts((cModel *)self);
 }
 
-/* A node of a list of sequences. */
-typedef struct SeqNode {
-    char unk00[0x88];
-    struct SeqNode *next;               /* 0x88 */
-    char unk8C[0xC];
-    unsigned int flags;                 /* 0x98 */
-} SeqNode;
-
-/* A sequence set: a list head at 0x18 and a stop count at 0x1C. */
-typedef struct SeqSet {
-    char unk00[0x18];
-    SeqNode *head;                      /* 0x18 */
-    int stopCount;                      /* 0x1C */
-} SeqSet;
-
 #define SEQ_LOOPING   0x100
 #define SEQ_HELD      0x180000
 
 /* True when nothing is stopped and no live sequence has the looping flag without a held flag. */
 __attribute__((section(".text.cSnd_isNoLoopVoice")))
-int cSnd_isNoLoopVoice(SeqSet *self) {
-    int ok = self->stopCount == 0;
-    SeqNode *node = self->head;
+int cSnd_isNoLoopVoice(cSnd *self) {
+    int ok = self->voiceHead == 0;
+    cSndBgmNode *node = self->bgmHead;
     while (node != 0) {
         if (func_00373A50(node) != 0 && func_00373A58(node) == 0) {
             unsigned int flags = node->flags;

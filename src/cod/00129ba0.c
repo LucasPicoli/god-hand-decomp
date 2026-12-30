@@ -9,6 +9,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/espSys.h"
 #include "godhand/cActionButton.h"
+#include "godhand/JukeBox.h"
 
 extern void __builtin_delete(void *p);
 extern char D_0044E538[];
@@ -181,14 +182,8 @@ void Owner_spawnEffect(Owner *self)
  * the current index; if none, the highest filled slot above it. */
 #define SLOT_MAX 3
 
-typedef struct SlotList {
-    char unk00[0xC];
-    int cur;                            /* 0x0C current index */
-    void *slot[4];                      /* 0x10 */
-} SlotList;
-
 __attribute__((section(".text.SlotList_selectPrev")))
-void SlotList_selectPrev(SlotList *self) {
+void SlotList_selectPrev(JukeBoxObj *self) {
     int i = self->cur - 1;
     int j;
     for (; i >= 0; i--) {

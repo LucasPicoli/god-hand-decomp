@@ -14,6 +14,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 #include "godhand/cVec.h"
+#include "godhand/JukeBox.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 extern void SlotList_selectPrev(void *self);
@@ -76,18 +77,9 @@ int cOmDoor_initWithBox(DoorLikeObj *self) {
     return 1;
 }
 
-/* Menu input step: read the pad's pressed buttons and move the menu. A back button leaves for state 2 (sound 0x160); the two 0x2000000 / 0x1000000 buttons enter state 1 at entry 0 or 5; the two shoulder buttons page with SlotList_selectPrev / func_001F6AF8. Every move plays sound 0x15F. */
-
-/* The menu object: four state bytes, then the selected entry. */
-typedef struct MenuInput {
-    unsigned char state;                /* 0x00 */
-    unsigned char mode;                 /* 0x01 */
-    unsigned char step;                 /* 0x02 */
-    unsigned char stepArg;              /* 0x03 */
-    char unk04[0x1C];
-    int entry;                          /* 0x20 */
-} MenuInput;
-
+/* Menu input step: read the pad's pressed buttons and move the menu. A back button leaves (type
+ * 2, sound 0x160); the two 0x2000000 / 0x1000000 buttons enter state 1 at entry 0 or 5; the two
+ * shoulder buttons page with SlotList_selectPrev / func_001F6AF8. Every move plays sound 0x15F. */
 
 #define PAD_BACK          0x30000000
 #define PAD_FIRST         0x2000000
@@ -98,30 +90,29 @@ typedef struct MenuInput {
 #define MENU_SE_BACK      0x160
 
 __attribute__((section(".text.MenuInput_stepPad")))
-void MenuInput_stepPad(void *a0)
+void MenuInput_stepPad(JukeBoxObj *s0)
 {
-    MenuInput *s0 = (MenuInput *)a0;
     GameWork *pad = &D_007474A0;
     long b;
 
     if (pad->trg & PAD_BACK) {
-        s0->mode = 0;
+        s0->state = 0;
         s0->step = 0;
-        s0->state = 2;
+        s0->type = 2;
         s0->stepArg = 0;
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_BACK, -1, -1, 0, 0);
         return;
     }
     b = pad->rep;
     if (b & PAD_FIRST) {
-        s0->mode = 1;
+        s0->state = 1;
         s0->entry = 0;
         s0->step = 0;
         s0->stepArg = 0;
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_MOVE, -1, -1, 0, 0);
     } else if (b & PAD_LAST) {
         s0->entry = 5;
-        s0->mode = 1;
+        s0->state = 1;
         s0->step = 0;
         s0->stepArg = 0;
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_MOVE, -1, -1, 0, 0);

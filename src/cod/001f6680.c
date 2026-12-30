@@ -9,14 +9,14 @@ void func_001F6680(JukeBoxObj *self)
     int i;
 
     for (i = 0; i < 4; i++) {
-        int *flag = &self->unk10[i]; /* a pointer is our guess */
+        int *flag = &self->slot[i]; /* a pointer is our guess */
 
         if (*flag != 0) {
             cIDBase_getIDWork(&self->idBase, i)->flags &= ~IDENT_FLAG_HIDDEN;
         } else {
             cIDBase_getIDWork(&self->idBase, i)->flags |= IDENT_FLAG_HIDDEN;
         }
-        if (i == self->unk0C) {
+        if (i == self->cur) {
             cIDBase_getIDWork(&self->idBase, i + 4)->flags &= ~IDENT_FLAG_HIDDEN;
         } else {
             cIDBase_getIDWork(&self->idBase, i + 4)->flags |= IDENT_FLAG_HIDDEN;

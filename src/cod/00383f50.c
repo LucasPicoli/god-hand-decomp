@@ -4,35 +4,18 @@
 #include "godhand/menuCtl.h"
 #include "godhand/criAix.h"
 
-/* The channel picker of the two-track sound test: MenuSnd with the slot at
- * 0x04 and the levels at 0x08. */
-typedef struct MenuSnd2 {
-    char unk00[4];
-    unsigned char slot;                 /* 0x04 picked channel, 0 for all */
-    char unk05[3];
-    short level[5];                     /* 0x08 per-channel levels, 1-based */
-} MenuSnd2;
-
-/* The menu page that drives two sound-test tracks at once. */
-typedef struct MenuCtl2 {
-    char unk000[0x370];
-    MenuSnd2 snd;                       /* 0x370 */
-    char unk382[0x414 - 0x382];
-    MenuSndInfo trk[2];                 /* 0x414 */
-} MenuCtl2;
-
-extern int MixChannel_isUniformC(void *owner, void *mix);
+extern int MixChannel_isUniformC(void *owner, MenuPage *mix);
 #define MENUSND_MUTE_VOL  -0x3C0        /* volume sent for a muted channel */
 
 /* Sound test of a two-track list: on a button press flip the mute flag of the
  * picked channel in both tracks (channel 0 is the master and sets all four),
  * then send track 0's player the mute volume or the channel's level. */
 __attribute__((section(".text.MenuCtl2_toggleSndMute")))
-void MenuCtl2_toggleSndMute(MenuCtl2 *self, MenuPad *pad)
+void MenuCtl2_toggleSndMute(MenuCtl *self, MenuPad *pad)
 {
-    MenuSnd2 *snd = &self->snd;
-    MenuSndInfo *info = &self->trk[0];
-    MenuSndInfo *info2 = &self->trk[1];
+    MenuPage *snd = &self->page;
+    MenuSndInfo *info = &self->page.aix;
+    MenuSndInfo *info2 = &self->page.aix2;
     unsigned char *mute;
     unsigned char *mute2;
 
@@ -46,8 +29,8 @@ void MenuCtl2_toggleSndMute(MenuCtl2 *self, MenuPad *pad)
         int j;
 
         for (j = 0; j < 4; j++) {
-            self->trk[0].mute[1 + j] = info->mute[snd->slot];
-            self->trk[1].mute[1 + j] = info2->mute[snd->slot];
+            self->page.aix.mute[1 + j] = info->mute[snd->slot];
+            self->page.aix2.mute[1 + j] = info2->mute[snd->slot];
         }
     } else if (MixChannel_isUniformC(self, snd) != 0) {
         info->mute[0] = mute[snd->slot];

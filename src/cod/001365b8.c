@@ -5,8 +5,9 @@
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
 #include "godhand/rand.h"
+#include "godhand/StreamBuf.h"
 
-extern int func_002D3210(char *rec);
+extern int func_002D3210(StreamBuf *rec);
 extern int func_001361A0(void *a0, void *hit);
 
 #define SE_BUS_VOICE 2
@@ -85,36 +86,26 @@ int TickObj_stepToLimit(TickObj *self, unsigned int maxVal)
     return 0;
 }
 
-/* A ring of 16 records (0xC0 bytes each, from 0x40 to 0xC40) with a cursor. */
-typedef struct Ring {
-    char *cur;                          /* 0x00 current record, 0 when none */
-} Ring;
-
-#define REC_SIZE    0xC0
-#define RING_START  0x40
-#define RING_END    0xC40
-#define RING_TRIES  16
-
-
+#define RING_TRIES  BANKTAB_ENTRY_NUM
 
 /* Starting after the cursor, walk the ring (wrapping at the end) to the first
  * record func_002D3210 rejects; give up after 15 records and return the last
  * one. With no cursor, return the first record. */
 __attribute__((section(".text.Ring_findRejectedRecord")))
-char *Ring_findRejectedRecord(Ring *self)
+StreamBuf *Ring_findRejectedRecord(BankTable *self)
 {
-    char *p = (char *)self + RING_START;
-    char *end;
-    char *start;
+    StreamBuf *p = self->entry;
+    StreamBuf *end;
+    StreamBuf *start;
     int tries;
 
     if (self->cur != 0) {
         p = self->cur;
         tries = 1;
-        end = (char *)self + RING_END;
-        start = (char *)self + RING_START;
+        end = self->entry + BANKTAB_ENTRY_NUM;
+        start = self->entry;
         for (; tries < RING_TRIES; tries++) {
-            p += REC_SIZE;
+            p++;
             if (!(p < end))
                 p = start;
             if (func_002D3210(p) == 0)

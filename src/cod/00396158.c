@@ -3,71 +3,14 @@
 /* ee-2.9-991111 */
 
 #include <godhand/sync.h>
-#include "godhand/gsStoreImage.h"
-
-typedef struct {
-    u_long FBP:9;
-    u_long FBW:6;
-    u_long PSM:5;
-    u_long pad20:12;
-    u_long DBX:11;
-    u_long pad43:5;
-    u_long DBY:11;
-    u_long pad59:5;
-} sceGsDispFb;
-
-typedef struct {
-    u_long      pmode;
-    u_long      smode2;
-    sceGsDispFb dispfb;
-    u_long      display;
-    u_long      bgcolor;
-} sceGsDispEnv;
-
-typedef struct {
-    u_long FBP:9;
-    u_long FBW:6;
-    u_long pad15:1;
-    u_long PSM:6;
-    u_long pad22:10;
-    u_long FBMSK:32;
-} sceGsFrame;
-
-typedef struct {
-    sceGsFrame frame;
-    u_long     frameaddr;
-    u_long     rest[14];
-} sceGsDrawEnv;
-
-typedef struct { u_long r[12]; } sceGsClear;
-
-typedef struct {
-    sceGsDispEnv disp[2];
-    sceGifTag    giftag0;
-    sceGsDrawEnv draw1;
-    sceGsDrawEnv draw2;
-    sceGsClear   clear;
-    sceGifTag    giftag1;
-    sceGsDrawEnv draw1b;
-    sceGsDrawEnv draw2b;
-    sceGsClear   clearb;
-} sceGsDBuffDc;
-
-typedef struct {
-    short sceGsInterMode;
-    short sceGsOutMode;
-    short sceGsFFMode;
-    short sceGsVersion;
-    int  (*sceGsVSCfunc)(int);
-    int   sceGsVSCid;
-} __attribute__((aligned(8))) sceGsGParam;
+#include "godhand/libgraph.h"
 
 extern sceGsGParam *GetD003F8560_395388(void);
 extern short sceGszbufaddr(short psm, short w, short h);
 extern int sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h,
                               short dx, short dy);
 
-extern int sceGsSetDefDrawEnv2(sceGsDrawEnv *draw, short psm, short w, short h,
+extern int sceGsSetDefDrawEnv2(sceGsDrawEnv2 *draw, short psm, short w, short h,
                                short ztest, short zpsm);
 extern int sceGsSetDefClear(sceGsClear *cp, short ztest, short x, short y,
                             short w, short h, unsigned char r, unsigned char g,
@@ -118,7 +61,8 @@ adjust:
         fb = zbp >> 1;
         fbp = fb;
         db->disp[1].dispfb.FBP = fbp;
-        db->draw1.frame.FBP = fb;
-        db->draw2.frame.FBP = fb;
+        /* (sceGsFrame *): the FRAME registers' FBP field */
+        ((sceGsFrame *)&db->draw1.frame1)->FBP = fb;
+        ((sceGsFrame *)&db->draw2.frame2)->FBP = fb;
     }
 }

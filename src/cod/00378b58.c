@@ -1,35 +1,28 @@
-/* sn-2.95.3-136: func_00378B58, toggles the actor's facing pair (5/7) and keeps it only if the new motion starts. */
-typedef struct {
-    char pad0[5];
-    signed char dir;     /* 0x05 */
-    char pad6;
-    signed char side;    /* 0x07 */
-    char pad8[0x16 - 8];
-    short motion[15];    /* 0x16 */
-    int flags;           /* 0x34 */
-} SeqActor;
+/* sn-2.95.3-136: func_00378B58, switches the cursor between row and column 0 and 2, and back when
+ * SdeTblTestBlkNoCheck refuses the entry. */
+#include "godhand/menuCtl.h"
 
-extern int SdeTblTestBlkNoCheck(SeqActor *a, int motion, int mode);
+extern int SdeTblTestBlkNoCheck(MenuActObj *a, int idx, int dir);
 
 __attribute__((section(".text.func_00378B58")))
-int func_00378B58(SeqActor *a)
+int func_00378B58(MenuActObj *a)
 {
-    signed char dir;
-    signed char side;
+    signed char row;
+    signed char kind;
 
-    if ((a->flags & 0x0F000000) == 0)
+    if ((a->press & 0x0F000000) == 0)
         return 0;
-    dir = a->dir;
-    side = a->side;
-    if (dir == 0) {
-        a->side = a->dir = 2;
+    row = a->tblRow;
+    kind = a->kind;
+    if (row == 0) {
+        a->kind = a->tblRow = 2;
     } else {
-        a->dir = 0;
-        a->side = 0;
+        a->tblRow = 0;
+        a->kind = 0;
     }
-    if (SdeTblTestBlkNoCheck(a, a->motion[a->side], 1) < 0) {
-        a->dir = dir;
-        a->side = side;
+    if (SdeTblTestBlkNoCheck(a, a->pick[a->kind], 1) < 0) {
+        a->tblRow = row;
+        a->kind = kind;
         return 0;
     }
     return 1;

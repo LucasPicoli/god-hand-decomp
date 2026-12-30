@@ -44,7 +44,7 @@ typedef struct StreamBuf {
     unsigned int left;                  /* 0x74 bytes still to read */
     int spuPos;                         /* 0x78 SPU2 offset of the next transfer */
     unsigned int spuLeft;               /* 0x7C bytes still to send to SPU2 */
-    int unk80;
+    int key;                            /* 0x80 the bank it loads (BankTable_isKeyFree) */
     void *bufDst[2];                    /* 0x84 EE buffer per slot when dual, freed when done */
     int busy;                           /* 0x8C STREAMBUF_ST_SPU while a transfer is in flight */
     unsigned int spuLen;                /* 0x90 length of that transfer */
@@ -52,5 +52,15 @@ typedef struct StreamBuf {
 } StreamBuf;                            /* 0xC0 */
 
 typedef char StreamBuf_size_check[(sizeof(StreamBuf) == 0xC0) ? 1 : -1];
+
+#define BANKTAB_ENTRY_NUM  16
+
+/* The table of stream buffers at D_00603A40. */
+typedef struct BankTable {
+    StreamBuf *cur;                     /* 0x00 the buffer being loaded, 0 when idle */
+    char unk04[0x3C];
+    StreamBuf entry[BANKTAB_ENTRY_NUM]; /* 0x40 */
+    int nextId;                         /* 0xC40 the next request's id (func_002D3190) */
+} BankTable;
 
 #endif /* GODHAND_STREAMBUF_H */

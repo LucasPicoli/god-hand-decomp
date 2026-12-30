@@ -162,24 +162,41 @@ typedef char SndVoiceNode_size_check[sizeof(SndVoiceNode) == 0x84 ? 1 : -1];
 
 extern SndVoiceNode D_0076A600[3];
 
+/* One voice pair of a channel. */
+typedef struct SndChTrk {
+    short vol;                  /* 0x0 */
+    short unk2;
+    short unk4;
+    short unk6;
+} SndChTrk;
+
 /* A sound channel (0xA0 bytes); flags is nonzero while it is in use. */
 typedef struct SndCh {
     unsigned short flags;       /* 0x00 */
-    char unk02[2];
-    int unk04;                  /* 0x04 */
+    unsigned short id;          /* 0x02 */
+    int handle;                 /* 0x04 */
     unsigned short unk08;       /* 0x08 */
     unsigned short unk0A;       /* 0x0A */
     unsigned short unk0C;       /* 0x0C */
-    unsigned char unk0E;        /* 0x0E */
+    unsigned char prio;         /* 0x0E */
     unsigned char unk0F;        /* 0x0F */
-    char unk10[2];
+    short unk10;                /* 0x10 */
     unsigned short unk12;       /* 0x12 */
     unsigned short kind;        /* 0x14 indexes the channel handler table */
     short unk16;                /* 0x16 */
-    char unk18[0x78 - 0x18];
-    int unk78[6];               /* 0x78 */
+    int slot[8];                /* 0x18 node handle per voice */
+    SndChTrk trk[4];            /* 0x38 */
+    int unk58;                  /* 0x58 */
+    short steVol;               /* 0x5C */
+    short srdVol;               /* 0x5E */
+    unsigned short tblA[4];     /* 0x60 per voice pair */
+    unsigned short tblB[4];     /* 0x68 per voice pair */
+    unsigned short tblC[4];     /* 0x70 [0] and [1]: the pair's two voices */
+    unsigned int voiceNum;      /* 0x78 */
+    int unk7C[5];               /* 0x7C */
     char unk90[0x10];
 } SndCh;
+typedef char SndCh_size_check[sizeof(SndCh) == 0xA0 ? 1 : -1];
 
 extern SndCh D_0076E910[];
 
