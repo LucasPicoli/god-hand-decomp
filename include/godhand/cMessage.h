@@ -30,4 +30,8 @@ extern cMessageWin *func_002B2318(cMessageWin *win);
 extern void func_002B2080(cMessageWin *win);
 extern void func_002B22E8(cMessageWin *win, cMessageWin *prev, cMessageWin *next, short prio, int serial);
 
+struct MsgMgr;
+/* Set up the message windows for the room (001b81a8.c). */
+void cMessage_initWinList(struct MsgMgr *self);
+
 #endif

@@ -167,7 +167,7 @@ extern PoolInfo *D_00747A4C;
 
 
 __attribute__((section(".text.System_initPools")))
-void System_initPools(void) {
+void System_initPools(void *self, int room) {
     PoolInfo *info;
     int n;
     info = (PoolInfo *)SearchData(D_00747A4C, D_0044AD60, 0);

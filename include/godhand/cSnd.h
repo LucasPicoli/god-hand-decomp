@@ -443,4 +443,11 @@ int cSnd_ReserveSeSlot(cSnd *self, cSeBuf *buf);
 /* The slot from 0x14 to 0x33 that is alive and holds the bank image buf, or -1. */
 int cSnd_FindSeSlotById(cSnd *self, cSeBuf *buf);
 
+/* Change the music to the current stage's (002cf310.c). */
+void cSnd_BgmStageChange(cSnd *self);
+
+/* 00145410.c; func_002CABE8 is assembly. A room start passes D_005FEE00 to both. */
+void func_002CA8C8(void *a0);
+void func_002CABE8(cSnd *self);
+
 #endif /* GODHAND_CSND_H */

@@ -73,6 +73,15 @@ typedef struct ColiseumRing {
     int bgm;                    /* 0x24 */
 } ColiseumRing;
 
+/* The block at D_00568240. Files that only use its flag words declare it themselves. */
+typedef struct ArenaResult {
+    char unk00[0x10];
+    short rankA;                        /* 0x10 */
+    short rankB;                        /* 0x12 */
+    char unk14[4];
+    ColiseumRing pick;                  /* 0x18 the ring picked */
+} ArenaResult;
+
 typedef struct ColiseumBattle {
     char unk00[4];
     int mode;                   /* 0x004 handed back to the caller when done */

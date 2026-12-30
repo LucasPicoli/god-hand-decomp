@@ -577,6 +577,7 @@
 !src/cod/002a38e8.c
 !src/cod/002a3930.c
 !src/cod/002a4b88.c
+!src/cod/002a4fd8.c
 !src/cod/002a5b00.c
 !src/cod/002a7280.c
 !src/cod/002a8608.c
@@ -648,6 +649,7 @@
 !src/cod/002bf108.c
 !src/cod/002bf170.c
 !src/cod/002bf380.c
+!src/cod/002bf420.c
 !src/cod/002bf700.c
 !src/cod/002c0e20.c
 !src/cod/002c0e60.c
@@ -3455,6 +3457,7 @@
 !include/godhand/pl00Step.h
 !include/godhand/cOl0e.h
 !include/godhand/cIDScreen3.h
+!include/godhand/cFontPkt.h
 !include/godhand/cFontTex.h
 !include/godhand/cFlagList.h
 !include/godhand/cCockLastBossBar.h
@@ -4770,6 +4773,7 @@
 !src/cod/0029fde0.c
 !src/cod/002a4970.c
 !src/cod/002a5bb8.c
+!src/cod/002a5ec0.c
 !src/cod/002a67d0.c
 !src/cod/002b1890.c
 !src/cod/002b1c80.c
@@ -5093,3 +5097,4 @@
 !include/godhand/cOmBaseFn.h
 !include/godhand/stepObj.h
 !include/godhand/pl2enc.h
+!include/godhand/roomStart.h

@@ -40,7 +40,7 @@ void func_00297C80(cEvent *self, void (*onLoaded)(void)) {
 }
 
 __attribute__((section(".text.func_00299860")))
-void func_00299860(void) {
+void func_00299860(void *a0) {
 }
 
 /* The object's rotation array. */

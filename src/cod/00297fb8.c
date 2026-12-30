@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/heapArena.h"
+#include "godhand/cOmSetParam.h"
 
 __attribute__((section(".text.func_00297FB8")))
 void func_00297FB8(int a0, int a1, int a2) {
@@ -8,9 +9,9 @@ void func_00297FB8(int a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.func_002A7308")))
-void func_002A7308(int a0) {
-    *(int*)(a0 + 0x0) = 0;
-    *(int*)(a0 + 0x4) = 0;
+void func_002A7308(cOmSetParam *self) {
+    self->reader.hdr = 0;
+    self->reader.body = 0;
 }
 
 __attribute__((section(".text.func_002A9528")))

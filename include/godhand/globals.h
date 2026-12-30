@@ -170,7 +170,13 @@ extern char *D_003C3BC8[];
 extern char*D_003C3BF8[];
 extern char D_003C3C18[];
 extern u_long128 D_003C3CA0[2];          /* sent to VIF0 by func_0030ABD8 (0x30AC20, 0x30AC28) */
-extern int*D_003C3CC4;
+/* The data a room start pins: kind 0xFFFF ends the table, idx picks the buffer in D_00752C38. */
+typedef struct PinnedEnt {
+    int kind;
+    int idx;
+} PinnedEnt;
+extern PinnedEnt *D_003C3CC4;
+extern void *D_00752C38[];               /* two buffers for the pinned data */
 extern int D_003C3CCC;
 extern int D_003C3CF4;
 extern int D_003C3CF8;

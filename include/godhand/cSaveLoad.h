@@ -22,11 +22,4 @@ typedef struct cSaveLoad {
     unsigned char arg3;         /* 0x03 */
 } cSaveLoad;
 
-/* The last two words of the block, which retail also reaches as its own
- * symbol D_00747A84 (= D_00747A2C + 0x58). */
-typedef struct cSaveLoadTail {
-    int unk58;
-    unsigned int stateFlags;    /* 0x5C of the block */
-} cSaveLoadTail;
-
 #endif

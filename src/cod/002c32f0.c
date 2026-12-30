@@ -7,7 +7,7 @@ typedef struct {
     char pad51[0x58 - 0x51];
 } RoomObjEnt;
 
-typedef struct {
+typedef struct RoomObjList {
     char pad0[0x1C];
     RoomObjEnt *ents;
     char pad20[0xD4 - 0x20];

@@ -53,4 +53,8 @@ static __inline__ cHeap *cHeap_ownerOf(void *p)
     return ((cHeapBlk *)p - 1)->heap;
 }
 
+/* Build the object pools for the current room (001bfb80.c). Neither argument is read; retail
+ * passes both (0x2A6220, 0x2A6228). */
+void System_initPools(void *self, int room);
+
 #endif /* GODHAND_HEAPARENA_H */

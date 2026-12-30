@@ -31,7 +31,8 @@ typedef struct EffDataHdr {
     char unk00[4];
     int block1;                 /* 0x04 offset of the first system block */
     int block2;                 /* 0x08 offset of the second system block */
-    char unk0C[8];
+    char unk0C[4];
+    int unk10;                  /* 0x10 offset of the data func_00150C10 takes (0x2A633C) */
     int unk14;                  /* 0x14 offset of the first effect table */
     char unk18[4];
     int unk1C;                  /* 0x1C offset of the second effect table */
@@ -83,7 +84,8 @@ typedef struct GameWork {
     int unk57C;                 /* 0x57C */
     int unk580;                 /* 0x580 */
     int flags;                  /* 0x584 GAMEWORK_* */
-    char pad588[0x58C - 0x588];
+    int unk588;                 /* 0x588 bit 0x800000 makes a room start reload the player
+                                 * model (0x2A60A8) */
     int unk58C;                 /* 0x58C D_00747A2C, GameSys.unk00 */
     /* 0x590, also read as D_00747A30: 0x2 mutes cSnd_SeCallGlobal, 0x800 turns off
      * the big hit effects (cEmManage_setBigHitEff, func_00271810), and 0x400 is
@@ -108,15 +110,17 @@ typedef struct GameWork {
     float startPos[3];          /* 0x5C0 player start point */
     char pad5CC[4];
     float startAngle;           /* 0x5D0 */
-    char pad5D4[0x5D8 - 0x5D4];
+    short unk5D4;               /* 0x5D4 set to 0x14 when a room starts (0x2A6314) */
+    char pad5D6[2];
     int flags5D8;               /* 0x5D8 signed: FlashDriver_resetFlash tests it with bltz (0x1FD4C4) */
     char pad5DC[0x5E0 - 0x5DC];
     unsigned int flags5E0;      /* 0x5E0 */
     int flags5E4;               /* 0x5E4 */
     int flags5E8;               /* 0x5E8 */
-    char pad5EC[0x5F4 - 0x5EC];
+    int unk5EC[2];              /* 0x5EC cleared when a room starts */
     void *playerObj;            /* 0x5F4 */
-    char pad5F8[0x600 - 0x5F8];
+    int unk5F8;                 /* 0x5F8 */
+    char pad5FC[4];
     unsigned char pairNum;      /* 0x600 entries used in D_007558A8 */
     char pad601[0x60C - 0x601];
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
@@ -150,6 +154,16 @@ typedef char GameFlagWords_size_check[sizeof(GameFlagWords) == 0xC ? 1 : -1];
 
 #define GAME_FLAG_WORDS (*(GameFlagWords *)&D_00747A78)
 
+/* GameWork.flags5E4 and flags5E8 seen from D_00747A84, flags5E4 under its own symbol. Code that
+ * reaches them this way forms other words from that address too (0x2BF420). */
+typedef struct GameSysWords {
+    int flags5E4;               /* 0x5E4 */
+    int flags5E8;               /* 0x5E8 */
+} GameSysWords;
+typedef char GameSysWords_size_check[sizeof(GameSysWords) == 8 ? 1 : -1];
+
+#define GAME_SYS_WORDS (*(GameSysWords *)&D_007474A0.flags5E4)
+
 /* GameWork.flags5E0 (D_00747A80): while set, the 17 enemy clip tests from
  * 0x2684A0 to 0x28E9D0 (the first is slot 0x34 of D_004479C8) return 1
  * before testing anything else. */
@@ -167,10 +181,11 @@ static __inline__ int GameWork_isPal(void)
 typedef struct GameSys {
     int unk00;                  /* 0x00 bit 3 skips hit checks; bit 0x08000000 stops pad vibration;
                                  * bit 31 is GAMEWORK_58C_BIT31 */
-    char unk04[4];
+    int unk04;                  /* 0x04 GameWork.unk590 */
     unsigned int flags;         /* 0x08 */
     int flags598;               /* 0x0C GameWork.flags598; bit 31 is set while no stage is loaded */
-    char unk10[0x24 - 0x10];
+    char unk10[0x20 - 0x10];
+    void *pack;                 /* 0x20 GameWork.pack (0x2A648C) */
     unsigned short room;        /* 0x24 GameWork.room */
     char unk26[0x4C - 0x26];
     int unk4C;                  /* 0x4C bit 0x04000000 pauses pad vibration */

@@ -17,7 +17,7 @@ typedef struct {
     unsigned short count;
 } AtHdr;
 
-typedef struct {
+typedef struct AtMgr {
     AtHdr *h0;
     AtUnit *u0;
     AtHdr *h1;

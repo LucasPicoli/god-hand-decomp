@@ -4760,6 +4760,7 @@ func_002BF2D0 = 0x002BF2D0; // type:func
 func_002BF380 = 0x002BF380; // type:func
 ScenarioCursor_runStep = 0x002BF388; // type:func
 cScenarioCursor_reinit = 0x002BF3D0; // type:func
+func_002BF420 = 0x002BF420; // type:func
 StepRec_runKindHandler = 0x002BF478; // type:func
 ScenarioCursor_reinitStep2 = 0x002BF4C8; // type:func
 ScenarioStep_runJumpKind = 0x002BF568; // type:func

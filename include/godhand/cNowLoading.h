@@ -7,5 +7,7 @@ extern void *D_003C2558;
 
 /* Start the now-loading task once; self is not read. */
 void cNowLoading_executeTask(void *self);
+/* End the now-loading task; self is not read. */
+void cNowLoading_exitTask(void *self);
 
 #endif

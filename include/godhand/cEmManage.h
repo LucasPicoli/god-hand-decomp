@@ -289,4 +289,7 @@ int func_00294A68(cEmManage *self);
 int func_00294A78(cEmManage *self);
 void func_00294A88(cEmManage *self);
 
+/* cEmManage_reset (001b5160.c). */
+void func_00290230(cEmManage *self);
+
 #endif /* GODHAND_CEMMANAGE_H */

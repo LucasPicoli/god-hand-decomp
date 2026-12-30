@@ -63,4 +63,10 @@ void func_002A58A0(cFont *self, int value);                 /* 002a58a0.c */
 void func_002A58D8(cFont *self, unsigned int v);            /* 001e66c0.c */
 void BuildGifPacket_2A5930(cFont *self);                    /* 00284a90.c */
 
+/* Take amt bytes of the sprite memory of the font at o; 0 when they don't fit (001fd6b8.c). */
+unsigned int func_002A4F30(char *o, unsigned int amt);
+
+/* Load the message textures of the current language (00124fd8.c). */
+void cFont_setMessageTextures(cFont *self);
+
 #endif
