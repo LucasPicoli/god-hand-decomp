@@ -1592,6 +1592,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/002ba300.c",
+      "compiler": "sn-2.95.3-136",
+      "call_loop_pad": true
+    },
+    {
       "path": "src/cod/002ba570.c",
       "compiler": "cygnus-2.96"
     },
@@ -3976,6 +3981,11 @@
     {
       "path": "src/cod/001b6fb8.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/001b7220.c",
+      "compiler": "sn-2.95.3-136",
+      "call_loop_pad": true
     },
     {
       "path": "src/cod/003a6a20.c",
@@ -8169,6 +8179,11 @@
       ]
     },
     {
+      "path": "src/cod/002b6a40.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv"
+    },
+    {
       "path": "src/cod/002b6da0.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "fdiv"
@@ -8753,6 +8768,11 @@
     {
       "path": "src/cod/00291b90.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00291d48.c",
+      "compiler": "sn-2.95.3-136",
+      "call_loop_pad": true
     },
     {
       "path": "src/cod/002c7f88.c",
@@ -17658,6 +17678,12 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00192700.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "mtc1",
+      "call_loop_pad": true
+    },
+    {
       "path": "src/cod/00381ea0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -19647,6 +19673,20 @@
       ]
     },
     {
+      "path": "src/cod/001c3778.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
+      "path": "src/cod/001c3988.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
       "path": "src/cod/001df890.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -20312,6 +20352,11 @@
     {
       "path": "src/cod/0017d6b0.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/0017dcb8.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "mtc1"
     },
     {
       "path": "src/cod/0012c7d0.c",
@@ -42469,6 +42514,13 @@
       "tu": "src/cod/object/cOl21.c"
     },
     {
+      "name": "cOl21_createShapes",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0017DCB8",
+      "size": 716,
+      "tu": "src/cod/0017dcb8.c"
+    },
+    {
       "name": "cOl29_setOpenFix",
       "unit": "asm/cod/000000",
       "vaddr": "0x0017FA00",
@@ -42572,6 +42624,13 @@
       "vaddr": "0x001B71A0",
       "size": 128,
       "tu": "src/cod/object/cOmBase.c"
+    },
+    {
+      "name": "cOmBase_setMeshAlphaFromLayer",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001B7220",
+      "size": 92,
+      "tu": "src/cod/001b7220.c"
     },
     {
       "name": "cOmBase_setScrSollEnable",
@@ -51841,6 +51900,20 @@
       "vaddr": "0x001C3540",
       "size": 564,
       "tu": "src/cod/001c3540.cc"
+    },
+    {
+      "name": "func_001C3778",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001C3778",
+      "size": 528,
+      "tu": "src/cod/001c3778.cc"
+    },
+    {
+      "name": "func_001C3988",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001C3988",
+      "size": 528,
+      "tu": "src/cod/001c3988.cc"
     },
     {
       "name": "cCoreSave_setGameLevel5_1F9AF0",
@@ -67348,6 +67421,13 @@
       "tu": "src/cod/00173e60.c"
     },
     {
+      "name": "func_00192700",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00192700",
+      "size": 428,
+      "tu": "src/cod/00192700.c"
+    },
+    {
       "name": "func_00196978",
       "unit": "asm/cod/000000",
       "vaddr": "0x00196978",
@@ -75700,6 +75780,13 @@
       "tu": "src/cod/0013eba0.c"
     },
     {
+      "name": "create",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002BA300",
+      "size": 236,
+      "tu": "src/cod/002ba300.c"
+    },
+    {
       "name": "func_001C91B0",
       "unit": "asm/cod/000000",
       "vaddr": "0x001C91B0",
@@ -78808,6 +78895,13 @@
       "tu": "src/cod/001f8488.c"
     },
     {
+      "name": "cObjSimple_MoveBust",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002B6A40",
+      "size": 860,
+      "tu": "src/cod/002b6a40.c"
+    },
+    {
       "name": "cObjSimple_UpdateHandMesh",
       "unit": "asm/cod/000000",
       "vaddr": "0x002B6DA0",
@@ -79730,6 +79824,13 @@
       "vaddr": "0x00291B90",
       "size": 440,
       "tu": "src/cod/00291b90.c"
+    },
+    {
+      "name": "func_00291D48",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00291D48",
+      "size": 628,
+      "tu": "src/cod/00291d48.c"
     },
     {
       "name": "cEmManage_ReleaseEm",

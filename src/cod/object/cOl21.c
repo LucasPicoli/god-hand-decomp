@@ -18,7 +18,7 @@ void cOl21_initMove(cOl21 *self, float *goal, float *end, float ang) {
     unsigned char frame[0x20];
     float r, k, dx, dz;
 
-    cpy3(self->start, self->pos);
+    cpy3(self->start, &self->base.pos->x);
     cpy3(self->goal, goal);
     cpy3(self->end, end);
 
@@ -37,8 +37,8 @@ void cOl21_initMove(cOl21 *self, float *goal, float *end, float ang) {
     dz = *(float *)(frame + 8) / ang;
     self->dir[0] = dx;
     self->dir[2] = dz;
-    self->pos[0] = goal[0] + self->dir[0] * k;
-    self->pos[2] = goal[2] + self->dir[2] * k;
+    self->base.pos->x = goal[0] + self->dir[0] * k;
+    self->base.pos->z = goal[2] + self->dir[2] * k;
     if (((Rnd() ^ 1) & 1) != 0) {
         self->dir[0] = -self->dir[0];
         self->dir[2] = -self->dir[2];

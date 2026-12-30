@@ -15,8 +15,8 @@ extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
 /* sn-2.95.3-136 candidate. */
 
 __attribute__((section(".text.func_0012E990")))
-cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, int flags, float *v1,
-                                     float *v2, char *blob, float f12, float f13)
+cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, float *mtx, cVec *v1,
+                                     cVec *v2, const cCollFace *face, float f12, float f13)
 {
     cCollisionScrollSolid *q;
     cCollisionScrollSolid *p;
@@ -27,14 +27,14 @@ cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, int flag
             while (q->next != 0) {
                 q = q->next;
             }
-            p = func_0012CF70(func_0030F550(0x100), obj, flags, v1, v2, f12, f13, blob);
+            p = func_0012CF70(func_0030F550(0x100), obj, mtx, v1, v2, f12, f13, face);
             q->next = p;
             if (p != 0) {
                 self->bodyNum = self->bodyNum + 1;
                 return q->next;
             }
         } else {
-            p = func_0012CF70(func_0030F550(0x100), obj, flags, v1, v2, f12, f13, blob);
+            p = func_0012CF70(func_0030F550(0x100), obj, mtx, v1, v2, f12, f13, face);
             self->firstBody = p;
             if (p != 0) {
                 self->bodyNum = self->bodyNum + 1;

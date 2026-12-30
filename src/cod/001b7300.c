@@ -1,6 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmBaseRetire.h"
 #include "godhand/heapArena.h"
 #include "godhand/cCollisionScroll.h"
 

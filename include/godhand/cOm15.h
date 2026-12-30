@@ -23,6 +23,7 @@
 
 #define COM15_MODE_WAIT     1           /* 15 frames, then mode 0 (0x1926BC, 0x1926EC) */
 #define COM15_MODE_VANISH   2           /* fades out, then mode 3 (0x192748) */
+#define COM15_MODE_RELEASE  3           /* released (cOmBase_dieCommon) */
 
 typedef struct cOm15 {
     cOmBase base;                       /* 0x000 */
@@ -38,5 +39,8 @@ typedef char cOm15_chk_bodyHit[((int)&((cOm15 *)0)->bodyHit == 0x604) ? 1 : -1];
 
 /* Mode 0: react to the bits of bodyHit's hitFlags. */
 void func_00192588(cOm15 *self);
+/* Switch bodyHit off if there is one, hide the meshes of layer 0, show those of layer 0x40, set
+ * display bit 13 on those of layers 0 and 0x80, and set bit 13 of objFlags. */
+void cOmDamaged_switchOff(cOm15 *self);
 
 #endif

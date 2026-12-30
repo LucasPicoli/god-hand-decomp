@@ -156,7 +156,9 @@ typedef char cCollisionUnit_size_check[(sizeof(cCollisionUnit) == 0x26C) ? 1 : -
 
 /* The collision manager: the live units and, per layer, the groups that count. */
 typedef struct cCollisionManager {
-    char unk00[0xC];
+    char *units;                    /* 0x00 the unit array */
+    unsigned int num;               /* 0x04 units in it */
+    int unitSize;                   /* 0x08 bytes per unit */
     unsigned char releaseMode;      /* 0x0C CCOLLISION_RELEASE_* */
     char unk0D[3];
     cCollisionUnit *head;           /* 0x10 the live units */
@@ -170,7 +172,12 @@ typedef char cCollisionManager_size_check[(sizeof(cCollisionManager) == 0x5C) ? 
 typedef char cCollisionManager_releaseMode_check[
     ((int)&((cCollisionManager *)0)->releaseMode == 0x0C) ? 1 : -1];
 
+#define CCOLLISION_MANAGER_SETUP    4   /* vt[4](unit, unitSize, index), on the unit create found */
 #define CCOLLISION_MANAGER_RELEASE  6   /* vt[6] gives a unit back (func_002BAE98) */
+#define CCOLLISION_MANAGER_TAKE     7   /* vt[7](unit, kind); create gives up when it returns 0 */
+
+/* A unit with any of bits 0, 1, 9 and 10 set is not free to create. */
+#define COLL_UNIT_FLAGS_IN_USE      0x603
 
 /* cCollisionManager.releaseMode: how a unit is given back (0x2BAF04-0x2BAF80). */
 #define CCOLLISION_RELEASE_DESTROY  0   /* run its destructor and clear its flags */

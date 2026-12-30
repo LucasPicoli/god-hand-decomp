@@ -6,8 +6,6 @@
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 
-extern void func_0012EC58(char *a0, void *a1);
-extern char D_005CAE50[];
 extern char D_00747470[];
 extern void classFADE_kill(void *p);
 extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
@@ -26,12 +24,12 @@ void cOl21_releaseShapes(cOl21 *self) {
 
     for (i = 0; i < COL21_SHAPE_NUM; i++) {
         if (self->shape[i] != 0) {
-            func_0012EC58(D_005CAE50, self->shape[i]);
+            func_0012EC58(&D_005CAE50, self->shape[i]);
             self->shape[i] = 0;
         }
     }
     if (self->shapeExtra != 0) {
-        func_0012EC58(D_005CAE50, self->shapeExtra);
+        func_0012EC58(&D_005CAE50, self->shapeExtra);
         self->shapeExtra = 0;
     }
 }

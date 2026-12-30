@@ -230,6 +230,10 @@ void func_002D73E0(cWorldLight *self);
 
 /* Set the world light from preset no (assembly). */
 int cWorldLight_Light_curent_set(cWorldLight *self, int no);
+/* Set the lights from preset slot (002d8a10.c). */
+cWorldLightPreset *cWorldLight_loadPreset(cWorldLight *self, int slot);
+/* Fade to preset slot over frames frames; nothing while a fade is running (00201098.c). */
+void cWorldLight_startFade(cWorldLight *self, int slot, short frames);
 
 /* Reset the lights (002d6f40.c). */
 void func_002D6F40(cWorldLight *self);
