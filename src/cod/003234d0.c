@@ -4,12 +4,10 @@
 #include "godhand/globals.h"
 #include "godhand/adxfObj.h"
 #include "godhand/iopReq.h"
+#include "godhand/criStm.h"
 
 extern int dvci_get_fstate(char *name, CriFileStat *info);
 extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
-extern void ADXPS2_PrintfErr(char *fmt, char *dir);
-extern char D_003D9C90[];
-extern char D_00454328[];
 
 /* Returns the found flag of the named file, searching the disc for it once when
  * the cached state has not located it; 0 when the search fails. */

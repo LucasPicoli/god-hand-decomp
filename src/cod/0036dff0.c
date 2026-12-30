@@ -3,6 +3,7 @@
 #include "godhand/criSj.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/M2vHn.h"
+#include "godhand/criAix.h"
 typedef struct SfdCounters {
     char pad000[0x308];
     int f308;                           /* 0x308 */
@@ -19,7 +20,6 @@ extern char *parseUdsc(char *dec, char *p);
 extern char *parseEsc(char *dec, char *p);
 extern char *func_00372028(char *dec, char *p);
 extern char *parsePsc(char *dec, char *p);
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 __attribute__((section(".text.m2vhdec_ParseSj")))
 int m2vhdec_ParseSj(char *dec, SjObj *sj)

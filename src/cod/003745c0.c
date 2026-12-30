@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/criAix.h"
+#include "godhand/seqNode.h"
 
 extern char D_003F2060[];
-extern int SdeSystemOutModeGet(void);
 
 /* sn-2.95.3-136 matched TU. */
 

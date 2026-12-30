@@ -6,8 +6,6 @@ extern void Obj3260_Tramp_00337D20_D2A0(void);
 extern void ADXF_Finish(void);
 extern void ADXSTM_Finish(void);
 extern void LSC_Finish(void);
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
 extern void SVM_DelCbSvr(int a0, int a1);
 extern void ADXSJD_Finish(void);
 extern void func_0033F0F0(void);

@@ -3,7 +3,6 @@
 #include "godhand/adxmThread.h"
 #include "godhand/eeRegs.h"
 
-extern int adxm_ResumeThread(int tid);
 extern int WakeupThread(int tid);
 
 __attribute__((section(".text.adxm_safe_proc")))

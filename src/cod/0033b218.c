@@ -3,9 +3,9 @@
 #include "godhand/globals.h"
 #include "godhand/IopXfer.h"
 #include "godhand/newlibString.h"
+#include "godhand/criStm.h"
 extern void DTX_Init(void);
 extern int sceSifAllocIopHeap(int size);
-extern void ADXPS2_PrintfErr(const char *fmt, ...);
 extern void func_00332378(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
 extern void func_00332388(IopXfer *x, void (*fn)(void *obj, void *data), int arg);
 extern void sjx_rcvcbf(void *unused, void *p);

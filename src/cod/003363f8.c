@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/StageBuf.h"
+#include "godhand/newlibStdlib.h"
 
-extern unsigned int strlen(const char *s);
 extern void func_00336330(void *h, char *msg);
 extern long long Forward3A9228_336360(char *s, char **end, int base);
 

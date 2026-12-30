@@ -15,7 +15,6 @@ union Unaligned {
     void *p;
 } __attribute__((packed));
 
-extern unsigned int strlen(const char *s);
 extern unsigned char *decode_sleb128(unsigned char *p, int *val);
 
 __attribute__((section(".text.extract_cie_info")))

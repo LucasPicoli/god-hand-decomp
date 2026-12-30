@@ -1,11 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 */
-
-extern unsigned int _sceSifSendCmd(unsigned int fid, int mode, void *pkt, int pktsize,
-                                   void *src, void *dest, int size);
 
 __attribute__((section(".text.sceSifSendCmd")))
 unsigned int sceSifSendCmd(unsigned int fid, void *pkt, int pktsize,
@@ -15,9 +13,6 @@ unsigned int sceSifSendCmd(unsigned int fid, void *pkt, int pktsize,
 }
 
 /* ee-2.9-991111 */
-
-extern unsigned int _sceSifSendCmd(unsigned int fid, int mode, void *pkt, int pktsize,
-                                   void *src, void *dest, int size);
 
 __attribute__((section(".text.isceSifSendCmd")))
 unsigned int isceSifSendCmd(unsigned int fid, void *pkt, int pktsize,

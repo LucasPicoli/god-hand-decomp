@@ -6,8 +6,6 @@
 
 extern unsigned char D_00766C28[0x48];
 extern void sceMpegInit(void);
-extern int WaitSema(int sid);
-extern int SignalSema(int sid);
 
 /* cygnus-2.96 matched TU. */
 

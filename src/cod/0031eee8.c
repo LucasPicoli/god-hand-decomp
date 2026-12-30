@@ -2,9 +2,9 @@
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
 #include "godhand/newlibMath.h"
+#include "godhand/eeKernel.h"
 
 extern void _sceFsSemInit(void);
-extern int WaitSema(int sema);
 
 __attribute__((section(".text.matherr")))
 int matherr(struct exception *x) {

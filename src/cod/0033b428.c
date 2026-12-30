@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criStm.h"
 
 #include "godhand/criSjIf.h"
 
@@ -21,7 +22,6 @@ extern SJX_OBJ D_003E8DE8[32];
 
 
 extern int DTX_CallUrpc(int cmd, void *in, int nin, void *out, int nout);
-extern void ADXPS2_PrintfErr();
 
 __attribute__((section(".text.SJX_Create")))
 SJX SJX_Create(SJ sjsrc, SJ sjdst, Sint32 lin)

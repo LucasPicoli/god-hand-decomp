@@ -2,9 +2,8 @@
 #include "godhand/mwsfd.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/eeRegs.h"
+#include "godhand/eeKernel.h"
 
-extern int WaitSema(int sid);
-extern int SignalSema(int sid);
 extern void setD3_CHCR(unsigned int chcr);
 
 /* cygnus-2.96 matched TU. */

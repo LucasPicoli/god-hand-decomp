@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
-
-extern int strlen(const char *s);
+#include "godhand/newlibStdlib.h"
 
 /* Forward33C548_33D040 -- DEAD-HEAD BOUNDARY DEFECT.
  * The declared span starts 8 B too early; the TRUE entry is 0x0033D040.

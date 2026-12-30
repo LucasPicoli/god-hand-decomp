@@ -1,11 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
 #include "godhand/criFs.h"
+#include "godhand/devPath.h"
 
-extern void toUpperStr(char *s);
 extern char *getDevice(char *name);
-extern int strlen(const char *s);
-
 
 struct DEVENT { void *dev; char name[12]; };
 extern struct DEVENT D_00755E80[32];

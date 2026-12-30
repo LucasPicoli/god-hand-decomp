@@ -1,7 +1,6 @@
 /* cygnus-2.96: sfadxt_ExecServerSub, one decode step of an active movie handle. */
 #include "godhand/sftim.h"
 
-extern int GetArrayElemA0C_35A1C8(void *hn, int idx);
 extern int sfadxt_GetTermDst(void *hn);
 extern void func_00349EE8(void *hn);
 extern int sfadxt_ChkPrepFlg(SftimHn *hn);

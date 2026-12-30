@@ -3,9 +3,6 @@
 #include "godhand/newlibString.h"
 #include "godhand/adxPly.h"
 
-extern void Forward33B658_33E678(void);            /* ADXCRS_Lock  */
-extern void Forward33B670_33E690(void);            /* ADXCRS_Unlock */
-
 __attribute__((section(".text.ADXAMP_Destroy")))
 void ADXAMP_Destroy(AdxAmp *amp) {
     if (amp != 0) {

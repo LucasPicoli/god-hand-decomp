@@ -1,6 +1,7 @@
 /* cygnus-2.96: sfadxt_SetAdxtHd, fills the audio info record once the ADX decoder has its header: rate,
  * channels, bits and the derived per-frame size. */
 #include "godhand/mwsfd.h"
+#include "godhand/adxPly.h"
 typedef struct {
     int valid; /* 0x00 */
     int size; /* 0x04 */
@@ -13,7 +14,6 @@ extern AudInfo *sfadxt_GetHd(SftimHn *hn);
 extern int sfadxt_IsEndDecinfo(void *adxt);
 extern int func_0032A530(void *adxt);
 extern int func_0032A4A8(void *adxt);
-extern int func_0032A5B8(void *adxt);
 
 __attribute__((section(".text.sfadxt_SetAdxtHd")))
 void sfadxt_SetAdxtHd(SftimHn *hn)

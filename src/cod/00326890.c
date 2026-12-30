@@ -4,6 +4,7 @@
 #include "godhand/criSj.h"
 #include "godhand/adxsjd.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criAix.h"
 
 /* The ADX stream-joint decoder, as the header step sees it. */
 typedef struct AdxSjdHdrHn {
@@ -19,7 +20,6 @@ typedef struct AdxSjdHdrHn {
 } AdxSjdHdrHn;
 
 extern int GetD003E9D5C_33C718(void);
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 extern char D_00451E48[];
 extern char D_00451E68[];

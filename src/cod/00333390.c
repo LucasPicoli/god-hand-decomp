@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
-extern unsigned int strlen(const char *);
 extern int dvci_to_large_to_yen(char *);
 
 __attribute__((section(".text.dvci_conv_fname")))

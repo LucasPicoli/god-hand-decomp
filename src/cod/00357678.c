@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
-extern int GetArrayElemA0C_35A1C8(void *p, int idx);
 extern int Obj35C0_GetIndexed_1F34_C368(void *p, int idx);
 extern void SFSEE_FixAvPlay(void *p, int a, int v);
 

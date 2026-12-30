@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
-extern void *GetArrayElemA0C_35A1C8(void *h, int n);
 extern int sfaoap_OutputServer(void *h);
 extern void SFTRN_CallTrtTrif(void *h, int a, int b, int c, int d);
 

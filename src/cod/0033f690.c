@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxmThread.h"
 
 extern void ADXM_ExecSvrAll(void);
 extern void Forward33BC48_33BD90(void);
-extern void Forward33BC48_33BDA8(void);
 extern void Forward33BC48_33BDC0(void);
 
 /* ADXMNG_CallMainServerFunctions -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).

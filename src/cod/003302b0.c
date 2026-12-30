@@ -3,9 +3,6 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 
-extern int D_003E0710;
-extern int D_003E0708;
-
 __attribute__((section(".text.cvFsCallUsrErrFn")))
 void cvFsCallUsrErrFn(void *obj, const char *msg, int arg) {
     if (D_003D8404 != 0) {

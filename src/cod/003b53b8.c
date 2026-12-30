@@ -8,7 +8,6 @@
 
 extern int SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
-extern int WaitSema(int id);
 
 __attribute__((section(".text.func_003B53B8")))
 int func_003B53B8(int fd)

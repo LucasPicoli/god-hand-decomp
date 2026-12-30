@@ -1,5 +1,6 @@
 /* sn-2.95.3-136. */
-extern int func_00373A50(char *self);
+#include "godhand/seqNode.h"
+
 extern int func_00373B20(char *self);
 extern void func_00374720(char *self, float f, float g, int a1);
 extern void func_003740C8(char *self, float f, float g);

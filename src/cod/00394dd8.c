@@ -13,10 +13,7 @@ typedef struct {
 } IopModule;
 
 extern int check_dll(IopModule *m);
-extern void func_003951C0(void);
-extern void func_003951D0(void);
 extern int add_relmod(int arg, IopModule *m);
-extern void func_003951B0(void);
 
 __attribute__((section(".text.snDllLoaded")))
 int snDllLoaded(IopModule *m, int *res)

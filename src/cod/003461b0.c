@@ -2,10 +2,10 @@
  * (with an error) when it is longer than the buffer. */
 #include "godhand/globals.h"
 #include "godhand/mwsfd.h"
+#include "godhand/newlibStdlib.h"
+#include "godhand/criFs.h"
 
-extern unsigned int strlen(const char *s);
 extern void func_003A5DA0(char *dst, const char *src, int n);
-extern char *func_003A57C4(char *dst, const char *src);
 
 __attribute__((section(".text.MWSFPLY_RecordFname")))
 void MWSFPLY_RecordFname(MwsfdHn *mw, const char *fname)

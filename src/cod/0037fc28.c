@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 */
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
 
 extern int func_00323000(int ptid);
 extern void ADXF_Close(int adxf);
 extern int func_00323E80(int a0, int a1, int a2);
 extern void *func_0031C8B8(unsigned int size, unsigned int align);
-extern void func_003A6A20(const char *s);
 
 /* Once the partition has loaded, opens the selected file and starts reading
  * its first sector into a new buffer; reports and closes it when the buffer

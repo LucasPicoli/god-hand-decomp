@@ -2,9 +2,6 @@
 #include "godhand/adxPly.h"
 #include "godhand/adxsjd.h"
 
-extern int ADXSJD_GetLpStartOfst(void *sj);
-extern void Obj3270_SetField_3C(void *sj, int v);
-
 __attribute__((section(".text.adxt_eos_entry")))
 void adxt_eos_entry(char *self)
 {

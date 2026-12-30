@@ -2,10 +2,10 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/newlibStdlib.h"
 
 extern int D_003DA380[4];
 extern void func_003350F0(int *out, char *name, int tbl, int num);
-extern int strlen(const char *s);
 extern char *Obj0000_Get_D_00756080_3306C8(void);
 extern int isNeedDevName(char *name);
 

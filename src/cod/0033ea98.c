@@ -1,11 +1,10 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/criSjIf.h"
+#include "godhand/adxHdr.h"
 
 #define SWAP16(x)  ((((Uint16)(x)) >> 8) | ((((Uint16)(x)) << 8) & ~0xff))
 #define SWAP16B(p) (((Uint8 *)(p))[1] | ((*(Uint16 *)(p) << 8) & ~0xff))
-
-extern Sint32 ADX_DecodeInfoExVer(Sint8 *ibuf, Sint32 hdlen, Uint8 *ver, Uint8 *rev);
 
 __attribute__((section(".text.ADX_DecodeInfoExIdly")))
 Sint32 ADX_DecodeInfoExIdly(Sint8 *ibuf, Sint32 hdlen, Sint16 *idly0, Sint16 *idly1)

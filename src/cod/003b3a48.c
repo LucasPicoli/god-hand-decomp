@@ -1,9 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceFs.h"
-
-extern int WaitSema(int sema);
-extern int SignalSema(int sema);
+#include "godhand/eeKernel.h"
 
 __attribute__((section(".text.get_iob")))
 sceFsIob *get_iob(int fd) {

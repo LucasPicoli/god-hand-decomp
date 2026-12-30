@@ -3,10 +3,10 @@
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 extern int  sceSifCheckStatRpc(void *cd);
 extern void _sceCd_Poff_Intr(void *a, void *b);
-extern int SignalSema(int sema);
 extern int DeleteSema(int sema);
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdSyncS */
@@ -53,9 +53,6 @@ int sceCdSync(int mode)
 }
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: PowerOffCB */
-
-
-extern int  sceSifAddCmdHandler(int fid, void (*fn)(void *, void *), void *data);
 
 __attribute__((section(".text.PowerOffCB")))
 int PowerOffCB(void)

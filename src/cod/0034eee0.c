@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
-extern int GetArrayElemA0C_35A1C8(void *hn, int id);
 extern void sfmps_GetStmNum(void *hn, int *na, int *nv);
 
 __attribute__((section(".text.sfmps_AutoVchPlay")))

@@ -1,11 +1,11 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
+#include "godhand/criStm.h"
 extern int dvci_get_fstate(char *name, CriFileStat *info);
 extern int dvci_conv_fname(char *name, char *dir);
 extern int sceCdSync(int a);
 extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
-extern void ADXPS2_PrintfErr(char *fmt, char *dir);
 extern void func_00332808(void *obj, char *msg);
 
 __attribute__((section(".text.dvCiGetFileSize")))

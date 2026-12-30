@@ -4,11 +4,11 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
+#include "godhand/criStm.h"
 
 extern int Obj0000_Get_D_003EE34C_35FC28(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
 extern void dvci_conv_fname(char *name, char *dir);
-extern void ADXPS2_PrintfErr(char *fmt, int a);
 
 /* cygnus-2.96: Sfx_buildFrameRecord, builds the frame info block and the output frame record for a picture
  * source, then calls the stream's frame callback. */

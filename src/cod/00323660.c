@@ -2,12 +2,12 @@
 #include "godhand/criFs.h"
 #include "godhand/iopReq.h"
 #include "godhand/globals.h"
+#include "godhand/adxmThread.h"
 
 extern void adxf_SetCmdHstry(int a, int b, void *c, void *d, int e);
 extern void adxf_Close(void *a);
 extern void Forward33BC48_33BD18(void);
 extern void Forward33BC48_33BD30(void);
-extern void Forward33BC48_33BD48(void);
 extern void Forward33BC48_33BD60(void);
 extern void Forward33BC48_33BD90(void);
 extern int MWSFD_GetUsePicUsr(void);

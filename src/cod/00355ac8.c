@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/sftim.h"
-
-extern int WaitSema(int sid);
-extern int SignalSema(int sid);
+#include "godhand/eeKernel.h"
 
 __attribute__((section(".text.viBufBeginPut")))
 int viBufBeginPut(ViBuf *b, unsigned char **d0, int *n0,

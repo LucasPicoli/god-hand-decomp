@@ -1,7 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceMpeg.h"
+#include "godhand/sif.h"
 
-extern int SifGetReg(int reg);
 extern void Obj0000_Set_D_003FAE30_Field_10_Zero(void);
 extern void sceSifExecNotifyHandler(int a0, int a1);
 

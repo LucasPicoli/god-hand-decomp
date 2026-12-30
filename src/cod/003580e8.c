@@ -1,9 +1,8 @@
 /* cygnus-2.96: sfply_IsPlayTimeAutoStop, in mode 4 check whether timer 0x36 (started on first use with the
  * longest whole-second span the tick rate allows) has passed the current position. */
 #include "godhand/globals.h"
+#include "godhand/sftim.h"
 extern int SFTIM_GetTimeSub(void *self, int *pos, int *len);
-extern int GetArrayElemA0C_35A1C8(void *self, int idx);
-extern void SFSET_SetCond(void *self, int idx, int val);
 extern int func_0035AEC8(int limit, int scale, int pos, int len);
 
 __attribute__((section(".text.sfply_IsPlayTimeAutoStop")))

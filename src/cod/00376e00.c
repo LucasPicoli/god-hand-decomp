@@ -1,4 +1,5 @@
-extern void SdeVoiceExecute(void);
+#include "godhand/seqNode.h"
+
 extern void ClearPendingFlagEvents_376E38(void);
 extern void SndReq_runQueued(void);
 extern void SdeStrControl(void);

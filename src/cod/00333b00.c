@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/newlibStdlib.h"
 
-extern int strlen(const char *a0);
 extern void func_00336330(void *a0, void *a1);
 extern int D_004551B8;
 

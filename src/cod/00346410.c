@@ -2,12 +2,11 @@
 #include "godhand/sftim.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/mwsfsvr.h"
+#include "godhand/globals.h"
+#include "godhand/eeKernel.h"
 
 extern int GetD003EE078_3463F8(void);
 extern void (*D_003EE07C)(int, int);
-extern int D_00760D84;
-extern int WaitSema(int sema);
-extern int SignalSema(int sema);
 
 /* MATCH via cygnus-2.96. */
 

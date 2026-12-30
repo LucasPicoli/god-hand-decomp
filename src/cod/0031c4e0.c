@@ -3,8 +3,7 @@
 #include "godhand/player.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/heapArena.h"
-
-void *func_00107E40(void *obj);
+#include "godhand/objCtor.h"
 
 __attribute__((section(".text.func_0031C4E0")))
 void func_0031C4E0(void)

@@ -1,6 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
-extern int *D_003FA62C;
+#include "godhand/newlibStdio.h"
 extern int func_003AE188(int, int, ...);
 
 __attribute__((section(".text.__assert")))

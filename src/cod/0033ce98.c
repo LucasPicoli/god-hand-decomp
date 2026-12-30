@@ -1,8 +1,7 @@
 /* cygnus-2.96: stream/SFD/sound singletons. */
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
-
-extern void func_0033F130(const char *msg);
+#include "godhand/adxfObj.h"
 
 __attribute__((section(".text.func_0033CE98")))
 int func_0033CE98(ADX_BASIC *adxb)

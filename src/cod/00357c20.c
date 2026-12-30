@@ -1,3 +1,5 @@
+#include "godhand/sftim.h"
+
 typedef struct {
     char pad0[0x284];
     int unk284;
@@ -5,7 +7,6 @@ typedef struct {
 } SfdTimer;
 
 extern int sfply_IsAnyoneTerm(char *);
-extern int GetArrayElemA0C_35A1C8(char *, int);
 extern int sfply_EnoughViData(char *);
 extern int sfply_EnoughAiData(char *);
 extern int SFTIM_GetTime(char *, int *, int *);

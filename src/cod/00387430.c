@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned short D_0076E910;
+#include "godhand/seqNode.h"
 
 __attribute__((section(".text.SdeStrStatusGetByWorkId")))
 int SdeStrStatusGetByWorkId(short idx) {

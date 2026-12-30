@@ -5,8 +5,8 @@
 #include "godhand/libgraph.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/sif.h"
+#include "godhand/eeKernel.h"
 
-extern int SignalSema(int);
 extern sceSifClientData D_003F9810;
 extern int D_003F8668;
 extern void *GetD003F8560_395388(void);

@@ -1,8 +1,9 @@
 /* cygnus-2.96: Sofdec transfer build, video/audio/user streams (0x35BEF0). */
+#include "godhand/sftim.h"
+
 extern void sftrn_ConnBufTrn(char *a0, int a1, int a2);
 extern void Obj35C0_Set_a1_0_a2_C160(char *a0, int a1, int a2);
 extern int sftrn_BuildVideo(char *h, char *s);
-extern void SFSET_SetCond(char *a0, int a1, int a2);
 extern void sftrn_ConnTrnBufA(char *a0, int a1, int a2);
 extern void sftrn_BuildAudio(char *h, char *s);
 extern void sftrn_ConnTrnBufU(char *a0, int a1, int a2);

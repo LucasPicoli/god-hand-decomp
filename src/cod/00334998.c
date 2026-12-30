@@ -3,13 +3,13 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
 #include "godhand/criFs.h"
+#include "godhand/criStm.h"
 
 extern void func_00334008(HtCiHn *hn, char *msg);
 extern void CdSrd_finishRead(void);
 extern void htCiExecServer(void);
 extern int func_00334A90(HtCiHn *hn);
 extern void func_00333FD8(void);
-extern void ADXPS2_PrintfErr(char *msg);
 
 __attribute__((section(".text.htCiStopTr")))
 void htCiStopTr(HtCiHn *hn)

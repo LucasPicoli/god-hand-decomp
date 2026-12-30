@@ -1,6 +1,6 @@
 #include "godhand/criStm.h"
+#include "godhand/newlibStdlib.h"
 
-extern unsigned int strlen(const char *s);
 extern char D_00756080[];
 
 __attribute__((section(".text.getDefDev")))

@@ -4,7 +4,6 @@
 
 /* ee-2.9-991111 */
 
-extern int WaitSema(int id);
 extern int WakeupThread(int id);
 extern int RotateThreadReadyQueue(int id);
 extern int SuspendThread(int id);

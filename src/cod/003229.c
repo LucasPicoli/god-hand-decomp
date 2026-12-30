@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
 #include "godhand/criSjIf.h"
-extern void func_0033F130(const Sint8 *msg);  /* ADXERR_CallErrFunc1 */
+#include "godhand/adxfObj.h"
 extern const Sint8 D_00451390[];  /* "E9040801:...range outside..." */
 extern const Sint8 D_004513C8[];  /* "E9040802:...ptinfo NULL..."    */
 

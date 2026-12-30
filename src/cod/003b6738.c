@@ -1,13 +1,12 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/gameWork.h"
 
 /* ee-2.9-991111 */
 
 extern int PatchIsNeeded(void);
 extern void func_003B6668(int a0, int a1);
 extern void func_003B6678(int a0, void *a1, int a2);
-
-extern void FlushCache(int a0);
 
 __attribute__((section(".text.InitExecPS2")))
 void InitExecPS2(void)

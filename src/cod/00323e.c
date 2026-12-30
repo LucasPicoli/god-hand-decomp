@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
 #include "godhand/criSjIf.h"
-extern void func_0033F130(const Sint8 *msg);                     /* ADXERR_CallErrFunc1 */
+#include "godhand/adxfObj.h"
 extern Sint32 adxf_ReadNw32(void *adxf, Sint32 nsct, void *buf);
 extern const Sint8 D_004517C8[];  /* "E0120401:'buf' isn't 64byte alignment.(ADXF_ReadNw)" */
 

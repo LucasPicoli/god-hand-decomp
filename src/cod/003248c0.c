@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxfObj.h"
 
-extern void func_0033F130(void *a);
 extern void func_0032EBD8(void);
 extern void AIXSJD_ExecServer(void);
 

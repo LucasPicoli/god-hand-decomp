@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern int Obj35C0_GetIndexed_1F34_C368(void *hn, int id);
-extern int GetArrayElemA0C_35A1C8(void *hn, int id);
 
 __attribute__((section(".text.sfply_IsEtrg")))
 int sfply_IsEtrg(void *hn)

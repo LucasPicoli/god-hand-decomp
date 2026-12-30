@@ -4,7 +4,6 @@
 #include "godhand/sif.h"
 
 extern int   DeleteSema(int id);
-extern int   WaitSema(int id);
 
 __attribute__((section(".text.sceSifBindRpc")))
 int sceSifBindRpc(sceSifClientData *cd, unsigned int sid, unsigned int mode)

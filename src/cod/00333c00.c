@@ -1,5 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/criStm.h"
 typedef struct {
     int unk0;
     int unk4;
@@ -11,7 +12,6 @@ typedef struct {
 } FileLocTbl;
 
 extern FileLocTbl D_003D9DC0;
-extern void ADXPS2_PrintfErr(char *, int);
 extern int dvci_is_lsn_access_fname(char *);
 extern int dvci_get_adr_size(char *, int *, int *);
 extern void func_00333A10(FileLoc *, char *, void *, int);

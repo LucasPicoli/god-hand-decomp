@@ -1,5 +1,7 @@
 /* cygnus-2.96: sfply_AdjustEtrg, derives element 0x19 of the A0C array from the two enable flags
  * (1 = first only, 2 = second only, both = keep a set value or pick 3, neither = 3). */
+#include "godhand/sftim.h"
+
 typedef struct {
     char pad0[0x14];
     int on2; /* 0x14 */
@@ -9,9 +11,7 @@ typedef struct {
     char pad0[0xA0C];
     ElemEnableFlags flags; /* 0xA0C */
 } ElemArrayOwner;
-extern int GetArrayElemA0C_35A1C8(ElemArrayOwner *p, int idx);
 extern int Obj0000_Get_D_003EEA70_LT_2_360C40(void);
-extern void SFSET_SetCond(ElemArrayOwner *p, int idx, int val);
 
 __attribute__((section(".text.sfply_AdjustEtrg")))
 void sfply_AdjustEtrg(ElemArrayOwner *p)

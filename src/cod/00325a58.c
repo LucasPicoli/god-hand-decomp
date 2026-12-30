@@ -2,7 +2,6 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
 extern int WakeupThread(int tid);
-extern int adxm_ResumeThread(int tid);
 
 __attribute__((section(".text.func_00325A58")))
 void func_00325A58(void)

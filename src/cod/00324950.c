@@ -9,7 +9,6 @@
 
 extern char D_00451AC0[];
 extern void ADXCRS_Init(void);
-extern void Forward33B658_33E678(void);
 extern void SJUNI_Init(void);
 extern void SJRBF_Init(void);
 extern void SJMEM_Init(void);
@@ -20,7 +19,6 @@ extern void LSC_Init(void);
 extern void Obj3260_NoOp_D2B8(void *fn, int arg);
 extern void func_00335D18(void *fn, int arg);
 extern void ADXT_SetDefSvrFreq(int a0);
-extern void Forward33B670_33E690(void);
 extern void Forward33F130_3248C0(void);
 extern void func_00324910(void);
 extern void func_00324930(void);

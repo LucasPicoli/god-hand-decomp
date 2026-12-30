@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/newlibStdlib.h"
 
 /* ee-2.9-991111 matched TU. */
 
@@ -1255,7 +1256,6 @@ extern void _IO_flush_all_linebuffered __P ((void));
 /* ---- body ---- */
 /* <ctype.h>: newlib spells isspace as a lookup one past the base of the
    character-class table.  The table's live name is D_0045F039. */
-extern unsigned char D_0045F039[];
 #define _S 010
 #define isspace(c) (D_0045F039[(c)] & _S)
 

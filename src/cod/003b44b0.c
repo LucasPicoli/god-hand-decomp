@@ -7,7 +7,6 @@
 
 extern int SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
-extern int WaitSema(int id);
 
 __attribute__((section(".text.sceClose")))
 int sceClose(int fd)
