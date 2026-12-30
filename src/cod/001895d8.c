@@ -9,14 +9,13 @@
 #include "godhand/vu0.h"
 #include "godhand/cObj.h"
 #include "godhand/PanelObj.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cCamera.h"
+#include "godhand/cCollisionSolid.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
-extern void CustomIDWork_SetOffsetPosY(CustomIDWork *self, int y);
-extern void CustomIDWork_SetMoveOffsetPosY(CustomIDWork *self, int from, int to, int frames);
 extern void func_001DEE60(void *self, int sel, int on);
-extern float Turn_dest_dir(float cur, float dest, float speed);
-extern float Adjust_theta(float f12);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E6B88(void *obj, float y);
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
@@ -149,9 +148,6 @@ void cGameObjTurnB_stepTurn(cGameObjTurnB *self) {
         self->base.stepArg = 0;
     }
 }
-
-extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 #define DROP_UP     1.0f
 #define DROP_DOWN   11.0f

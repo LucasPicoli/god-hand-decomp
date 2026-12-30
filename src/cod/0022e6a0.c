@@ -11,13 +11,10 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
-
-extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
-extern cGameObj *Getplayer(void);
-extern float capVu0Atan2(float a, float b);
-extern void MtxInitRotY(void *a0, float angle);
-extern int moveMotion(void *a0);
-extern char D_00462FC0[];
+#include "godhand/cCollisionSolid.h"
+#include "godhand/player.h"
+#include "godhand/capVu0.h"
+#include "godhand/mtx.h"
 
 /* 0x1724 sits in cEm00.h's unk1724 byte run; it is a float here. */
 #define EM_F1724(self) (*(float *)((char *)(self) + 0x1724))
@@ -29,7 +26,8 @@ void cEm00_stepFollowTurnPhase38(cEm00 *self)
     char *myPos;
     char buf[0x70] __attribute__((aligned(16)));
 
-    cCollisionSolidManage_SetActive(D_00462FC0, self, 0);
+    /* (struct cGameObj *): cEm00 starts with cGameObj's fields */
+    cCollisionSolidManage_SetActive(&D_00462FC0, (struct cGameObj *)self, 0);
     EM_F1724(self) = 300.0f;
     self->emFlags2 |= 4;
     switch (self->step) {
@@ -124,7 +122,8 @@ void cEm00_stepFollowTurnPhase38(cEm00 *self)
                 *(float *)(buf + 0x8) = *(float *)(buf + 0x18);
             }
             ang = capVu0Atan2(*(float *)buf, *(float *)(buf + 0x8));
-            MtxInitRotY(buf + 0x20, ang);
+            /* (float *): buf is a char array here; MtxInitRotY takes a float * */
+            MtxInitRotY((float *)(buf + 0x20), ang);
             *(float *)(buf + 0x0) = 0.0f;
             *(float *)(buf + 0x4) = 0.0f;
             *(float *)(buf + 0x8) = 0.0f;

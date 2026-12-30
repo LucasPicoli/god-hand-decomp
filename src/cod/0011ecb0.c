@@ -10,13 +10,12 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
 #include "godhand/gameWork.h"
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
+#include "godhand/mtx.h"
+#include "godhand/cCamera.h"
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
-extern void MtxInitRotY(void *a0, float angle);
-extern float Adjust_theta(float f12);
-extern char D_005864F0[];
 extern int D_00747A0C;
 
 typedef struct { int w[25]; } B100;
@@ -62,7 +61,7 @@ void func_0011ECB0(void *a0)
     *(int *)((char *)s1 + 0x15F4) = *(int *)((char *)s1 + 0x15F4) | 0x2000;
     s3 = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     s1->objFlags = s1->objFlags | 0x10000;
     switch (s1->step) {
     case 0:
@@ -81,7 +80,8 @@ void func_0011ECB0(void *a0)
             *(float *)(frame + 0x50) = 0.0f;
             *(float *)(frame + 0x54) = (*(float **)((char *)s1 + 0xF0))[1];
             *(float *)(frame + 0x58) = 0.0f;
-            MtxInitRotY(frame, s1->rot.y);
+            /* (float *): frame is a char array here; MtxInitRotY takes a float * */
+            MtxInitRotY((float *)frame, s1->rot.y);
             d = *(float **)(s3 + 0xF0);
             if (d != (float *)(frame + 0x50)) {
                 d[0] = *(float *)(frame + 0x50);

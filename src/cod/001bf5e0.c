@@ -4,13 +4,12 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
+#include "godhand/player.h"
+#include "godhand/capVu0.h"
+#include "godhand/cCamera.h"
+#include "godhand/cActionButton.h"
 
-extern void *Getplayer(void);
-extern float capVu0LengthSq(void *a0);
-extern float Adjust_theta(float angle);
-extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern void cOmBase_startCutTask(cOmBase *self);
-extern char D_00568288;
 
 #define SPIN_STEP       0.10471976f     /* 6 degrees a frame */
 #define PROMPT_RADIUS_SQ 6.25f          /* 2.5 units */
@@ -46,8 +45,8 @@ void cObj_spinAndOfferCut(cOmCutPoint *self)
             cVec *at = cGameObj_vLockOn(obj);
 
             if (Dest_ck(&plAt->x, plRot->y, &at->x, PROMPT_MAX_ANGLE) != 0) {
-                /* casts: the button keeps the call and its argument as words */
-                cActionButton_set(&D_00568288, 4, 0x28, 0, (int)cOmBase_startCutTask, (int)self, 0);
+                /* (int): the button keeps the handler's argument as a word */
+                cActionButton_set(&D_00568288, 4, 0x28, 0, cOmBase_startCutTask, (int)self, 0);
             }
         }
         break;

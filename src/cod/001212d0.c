@@ -1,12 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern int  moveMotion(void *a0);
-extern int  D_00747A24;
-extern char D_005864F0[];
 extern unsigned short D_003F2060[];
-extern void ADXT_SetOutVol(int a0, int a1);
 
 /* func_001212D0 — 0x001212D0, 760 B — sn-2.95.3-136.
  * +0x2F6 phase machine, 0x694 object family; template src/cod/0011c348.c. */
@@ -20,6 +15,10 @@ extern void ADXT_SetOutVol(int a0, int a1);
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
+#include "godhand/gameWork.h"
+#include "godhand/adxPly.h"
 
 
 
@@ -54,7 +53,7 @@ void func_001212D0(void *a0)
     s0->objFlags |= 0x10000;
     s1 = *(char **)((char *)s0 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0:
     {
@@ -230,7 +229,7 @@ call1:
         *(short *)(p + 4) = D_003F2060[*(short *)(p + 6)];
     }
     if (*(int *)(q + 0x30) != 0) {
-        ADXT_SetOutVol(*(int *)(q + 0x30), *(short *)(p + 4));
+        ADXT_SetOutVol(*(AdxPly **)(q + 0x30), *(short *)(p + 4));
     }
 }
 

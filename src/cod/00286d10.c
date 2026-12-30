@@ -8,11 +8,10 @@
 #include "godhand/cGameObjFn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
 /* Phase machine on the step byte, 8 case labels. Calls capVu0MagnitudeSqXZ, func_002A74E0,
  * func_002A7CA0, func_002A8578, irand, cSnd_SeCall_2CBA48 and 4 more. */
 __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
@@ -78,7 +77,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
                 self->base.step = 2;
                 self->flags = self->flags | 0x200;
             }
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             if (f20 < 1.0f) {
                 float d;
@@ -107,7 +106,7 @@ __attribute__((section(".text.func_00286D10"))) void func_00286D10(cEma2 *self)
             if (moveMotion(self) != 0) {
                 self->base.step = 0;
             }
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             break;
     }

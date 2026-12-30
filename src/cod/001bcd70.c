@@ -4,10 +4,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cOmBreak.h"
 #include "godhand/vu0.h"
+#include "godhand/cDamageUnit.h"
+#include "godhand/cModelFn.h"
 
-extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
-extern void *cModel_getMeshPtr(void *a0, int a1);
-extern void cModel_calcParts(void *a0);
 extern void func_001BCB38(char *a0, int a1, float *a2, float *a3);
 
 #define PARTSBOX_MESH_LATE  0x2000      /* cModelNode.dispFlags bit set on both meshes */
@@ -31,10 +30,11 @@ void cOmPartsBox_placeParts(cOmPartsBox *self)
 
     if (self->damage != 0) cDamageUnit_SetDamageCollActive(self->damage, 0);
     knock = &self->base.knock;
-    ((cModelNode *)cModel_getMeshPtr(self, 1))->dispFlags |= CMODEL_NODE_HIDE;
-    ((cModelNode *)cModel_getMeshPtr(self, 0))->dispFlags &= ~CMODEL_NODE_HIDE;
-    ((cModelNode *)cModel_getMeshPtr(self, 0))->dispFlags |= PARTSBOX_MESH_LATE;
-    ((cModelNode *)cModel_getMeshPtr(self, 1))->dispFlags |= PARTSBOX_MESH_LATE;
+    /* (cModel *): cOmPartsBox starts with cModel's fields */
+    cModel_getMeshPtr((cModel *)self, 1)->dispFlags |= CMODEL_NODE_HIDE;
+    cModel_getMeshPtr((cModel *)self, 0)->dispFlags &= ~CMODEL_NODE_HIDE;
+    cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= PARTSBOX_MESH_LATE;
+    cModel_getMeshPtr((cModel *)self, 1)->dispFlags |= PARTSBOX_MESH_LATE;
     v = (float *)(frame + 0x20);
     i = 1;
     self->base.objFlags |= CMODEL_F_HIDDEN;
@@ -63,7 +63,7 @@ void cOmPartsBox_placeParts(cOmPartsBox *self)
         } while (0);
     }
 
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cOmPartsBox starts with cModel's fields */
     VU0_LQC2(4, knock, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;

@@ -3,10 +3,9 @@
 #include "godhand/ActorMove.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cOmBaseFn.h"
+#include "godhand/cSnd.h"
 
 extern void SetField_9E0_1AA500(void *self);
-extern int cSnd_SeCall_2CBA48(void *a, int b, short c, void *d, void *e, void *f, unsigned int g, int h);
-extern unsigned char D_005FEE00[];
 
 /* sn-2.95.3-136 */
 
@@ -105,7 +104,10 @@ void cOmHitObj_damageStep(cOmHitObj *self)
             int part;
             SetField_9E0_1AA500(self);
             part = HitObj_child(self, frame, HITOBJ_SE_PART);
-            cSnd_SeCall_2CBA48(&D_005FEE00, 2, HITOBJ_HIT_SE, self, 0, (void *)part, 0, 0);
+            /* (struct cObj *): cOmHitObj is this file's own type; the object starts with cObj's
+               fields */
+            cSnd_SeCall_2CBA48(&D_005FEE00, 2, HITOBJ_HIT_SE, (struct cObj *)self, 0,
+                (void *)part, 0, 0);
         }
     }
     tbl = D_00427C68;

@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmWeapon.h"
+#include "godhand/cModelFn.h"
+#include "godhand/rand.h"
 
-extern void cModel_calcParts(void *m);
 extern void cOmBase_setMeshColorFromLayer(void *a0, int a1, float r, float g, float b);
-extern float fRand0_1(void);
-extern float fRand1_1(void);
 
 /* sn-2.95.3-136 */
 
@@ -46,7 +45,7 @@ void func_001D0140(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->thrower = thrower;
         {
             cVec *d2 = &self->vel;
@@ -88,7 +87,7 @@ void func_001D0240(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->thrower = thrower;
         {
             cVec *d2 = &self->vel;
@@ -130,7 +129,7 @@ void func_001D0340(cOmWeapon *self)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->thrower = 0;
         self->base.mode = 0;
         self->base.phase = 0x14;
@@ -168,7 +167,7 @@ void func_001D0408(cOmWeapon *self)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->thrower = 0;
         self->base.mode = 0;
         self->base.phase = 0x15;
@@ -275,7 +274,7 @@ void func_001CFD60(cOmWeapon *self, cGameObj *target)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->target = target;
         /* Not vec3_set: 76 for 74 instructions with it. */
         self->orbit.x = 0.0f;

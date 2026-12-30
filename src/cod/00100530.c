@@ -5,13 +5,13 @@
 /* cGameObj_followTarget - per-frame parent/attach fix-up for a cModel-ish object.
  * Byte-matched with sn-2.95.3-136 (project c_flags, -f=-freorder-blocks on). */
 
-extern int D_00747A78;
-extern void cModel_calcParts(void *a0);
 extern void cPartner_moveHover(void *a0);
-extern void *Getplayer(void);
 
 #include "godhand/vu0.h"
 #include "godhand/cloth.h"
+#include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
 
 __attribute__((section(".text.cGameObj_followTarget")))
 void cGameObj_followTarget(void *a0)
@@ -145,7 +145,7 @@ joined:
     }
 
 tail:
-    cModel_calcParts(s0);
+    cModel_calcParts((cModel *)s0); /* (cModel *): s0 is a char * here, for its raw offsets */
     cPartner_moveHover(s0);
     if (*(unsigned short *)(s0 + 0x2FE) == 0x101) {
         char *g = (char *)Getplayer();

@@ -2,10 +2,9 @@
 #include "godhand/globals.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/springMesh.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 candidate. */
-
-extern void cModel_calcNullPart(void *o);
 
 __attribute__((section(".text.func_001717C0")))
 void func_001717C0(char *self, float *p1, float *p2)
@@ -44,7 +43,8 @@ void func_001717C0(char *self, float *p1, float *p2)
             e[2] = p2[2];
         }
     }
-    cModel_calcNullPart(self);
+    /* (cModel *): self is a char * here, for its raw offsets */
+    cModel_calcNullPart((cModel *)self);
     tbl = D_004209E8;
     q = (float *)(frame + 0x10);
     for (j = 0; j < 7; j++) {

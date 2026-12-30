@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
+#include "godhand/cActionButton.h"
+#include "godhand/cObj21C0.h"
 
-extern void cActionButton_set(void *, int, int, int, void *, void *, int);
-extern char D_00568288;
 extern void ActBtnHandler_Variant2(void);
 extern int D_00466470[];
-extern int D_00747A34;
 extern char D_00423338[];
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_00423E48[];
@@ -22,7 +21,8 @@ extern char D_00427E60[];
 
 __attribute__((section(".text.DogRace_SetActBtn")))
 void DogRace_SetActBtn(void *a0) {
-    cActionButton_set(&D_00568288, 4, 0x18, 0, (void *)&ActBtnHandler_Variant2, a0, 0);
+    /* (int): cActionButton_set takes it as an int */
+    cActionButton_set(&D_00568288, 4, 0x18, 0, ActBtnHandler_Variant2, (int)a0, 0);
 }
 
 /* clone */

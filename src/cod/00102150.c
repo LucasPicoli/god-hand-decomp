@@ -13,14 +13,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 extern void func_0012C540(void *a0, int a1);
 extern void func_00102418(void *a0);
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
 extern void SlotList_selectPrev(void *a0);
 extern void func_001F6AF8(void *a0);
 extern void func_00294AD8(void *a0);
@@ -295,9 +292,9 @@ void func_00102150(void *a0)
         }
     }
     cObjBase_SetSeqEffect((cObjBase *)s1);
-    cModel_calcParts(s1);
+    cModel_calcParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     IK_InverseKinematics(s1->ik, s1);
-    cModel_calcWorldParts(s1);
+    cModel_calcWorldParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     {
         cVec *s = s1->pos;
         cVec *d = &s1->posA;

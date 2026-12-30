@@ -4,6 +4,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/cloth.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/cEmManage.h"
 /* sn-2.95.3-136 matched TU. */
 
 typedef struct {
@@ -15,7 +16,6 @@ extern int D_00747A0C;
 extern void cCamera_reset(void *self);
 extern void ClearFields_1614D0(void *self);
 extern void Obj0000_Clear_Fields_50_To_7C_13C5C8(void *self);
-extern void func_002949C8(void *self);
 extern void func_002B4528(void *self, int value);
 extern void func_002D5918(void *self);
 extern void func_002D5990(void *self);
@@ -41,7 +41,8 @@ int func_00294998(char *self)
 {
     if (*(signed char *)(self + 0x53E) == 0)
         return 0;
-    func_002949C8(self);
+    /* (cEmManage *): self is a char * here, for its raw offsets */
+    func_002949C8((cEmManage *)self);
     return 1;
 }
 

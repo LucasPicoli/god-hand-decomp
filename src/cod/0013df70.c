@@ -2,9 +2,9 @@
 
 #include "godhand/cScenario.h"
 #include "godhand/cActionButton.h"
+#include "godhand/cIDBase.h"
 
 extern void cScenario_upCutTask(void);
-extern int cIDBase_initialize(void *self, int a1, int a2);
 extern void cActionButtonEnt_reset(void *ent);
 extern void TimedButton_tick(void *ent);
 
@@ -50,7 +50,8 @@ void IconSlots_initialize(char *self) {
 
     for (i = 0; i < ICON_SLOT_COUNT; i++) {
         off = i * ICON_SLOT_SIZE;
-        cIDBase_initialize(self + (off + ICON_SLOT_BASE), 1, 0x12);
+        /* (cIDBaseObj *): the cIDBaseObj at off + ICON_SLOT_BASE */
+        cIDBase_initialize((cIDBaseObj *)(self + (off + ICON_SLOT_BASE)), 1, 0x12);
         *(float *)(off + (int)self + ICON_SLOT_SCALE) = 0.00724635f;
         /* A no-op pair on off: the row address is formed in v0 and copied to s0, as retail does. */
         off++;

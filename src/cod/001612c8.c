@@ -5,22 +5,21 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEma2.h"
 #include "godhand/cIDBase.h"
+#include "godhand/ColiseumBattle.h"
+#include "godhand/classFADE.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/BlackJack.h"
 
 extern int D_00741940[];
 extern int D_00741960[];
 extern int D_00741980[];
 extern unsigned char D_0071B940[];
 extern void func_00302918(void *p);
-extern int IsEntryActive_1C2490(int a0);
 extern void SetField_630_1C2370(int a0);
-extern char D_00747470[];
-extern char *D_003C23A4;
 extern int D_00747A84;
 extern void cMessage_deleteAll(void *p);
 extern void cSnd_SeFadeOutHeldVoices(void *p);
 extern void func_00306140(void);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, int f, int g);
-extern void func_001D0C98(void *a0, int a1);
 extern void cRoomJump(void *a0);
 
 /* sn-2.95.3-136 */
@@ -99,9 +98,9 @@ __attribute__((section(".text.cScenario_endTask")))
 void cScenario_endTask(void)
 {
     int b;
-    char *f;
+    classFADE *f;
 
-    while (f = D_00747470, *(unsigned char *)(f + 0x1C) != 0)
+    while (f = &D_00747470, f->state != 0)
         cTaskWork_sleep(D_003C2F84->task.cur, 1);
     b = D_003C2F84->endFlagNo;
     if (b >= 0)
@@ -114,7 +113,7 @@ void cScenario_endTask(void)
         cScenario_taskExec(D_003C2F84, D_003C2F84->nextTask, D_003C2F84->nextTaskArg,
                            D_003C2F84->scriptTaskNo);
     if (D_003C2F84->fadeOnEnd != 0)
-        classFADE_start(D_00747470, 0, 8, 0, 0xFF000000U, 0, 0xF);
+        classFADE_start(&D_00747470, 0, 8, 0, 0xFF000000U, 0, 0xF);
     D_00747A84 &= ~0x10;
     /* A plain pointer load: through the struct it is scheduled above the
      * D_00747A84 store. */
@@ -141,7 +140,8 @@ void BlackJack_UpdateRevealDealerHand(char *s1)
         if (*(int *)(s1 + 0x180C) == 0) {
             for (i = 0; i < *(unsigned short *)(s1 + 0x17FE); i++) {
                 arr = (void ***)(s1 + 0x17E8) + i;
-                func_001D0C98(*arr, 1);
+                /* (unsigned char *): func_001D0C98 takes the card as bytes */
+                func_001D0C98((unsigned char *)*arr, 1);
                 cSnd_SeCall_2CBA48(&D_005FEE00, 2, 1, **arr, 0, 0, 0, 0);
             }
             *(int *)(s1 + 0x1808) += 1;

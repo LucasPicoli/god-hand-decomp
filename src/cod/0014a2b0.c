@@ -1,11 +1,11 @@
 #include "godhand/cModel.h"
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
+#include "godhand/CustomIDPanel.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
-extern void CustomIDWork_SetDisp(void *a0, int a1);
 extern void InitFields_1B6E90(void *a0);
 extern int D_00429C80;
 
@@ -80,21 +80,25 @@ void SetFlagOnEntries7C_1D51B8(char *base, int idx, int flag) {
         if (idx == 0x2D) {
             for (i = 0; i < 0x2D; i++) {
                 if (i != 0) {
-                    CustomIDWork_SetDisp(base + 0x60 + i * 0x7C, 1);
+                    /* (CustomIDWork *): the CustomIDWork at 0x60 + i * 0x7C */
+                    CustomIDWork_SetDisp((CustomIDWork *)(base + 0x60 + i * 0x7C), 1);
                 }
             }
         } else if (idx != 0) {
-            CustomIDWork_SetDisp(base + (idx * 0x7C + 0x60), 1);
+            /* (CustomIDWork *): the CustomIDWork at idx * 0x7C + 0x60 */
+            CustomIDWork_SetDisp((CustomIDWork *)(base + (idx * 0x7C + 0x60)), 1);
         }
     } else {
         if (idx == 0x2D) {
             for (i = 0; i < 0x2D; i++) {
                 if (i != 0) {
-                    CustomIDWork_SetDisp(base + 0x60 + i * 0x7C, 0);
+                    /* (CustomIDWork *): the CustomIDWork at 0x60 + i * 0x7C */
+                    CustomIDWork_SetDisp((CustomIDWork *)(base + 0x60 + i * 0x7C), 0);
                 }
             }
         } else if (idx != 0) {
-            CustomIDWork_SetDisp(base + (idx * 0x7C + 0x60), 0);
+            /* (CustomIDWork *): the CustomIDWork at idx * 0x7C + 0x60 */
+            CustomIDWork_SetDisp((CustomIDWork *)(base + (idx * 0x7C + 0x60)), 0);
         }
     }
 }

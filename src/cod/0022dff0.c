@@ -9,14 +9,10 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
-
-extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
-extern int moveMotion(void *a0);
-extern float Adjust_theta(float f12);
-extern void MtxInitRotY(void *a0, float f12);
-extern int cCoreSave_getGameLevel(void *a0);
-extern unsigned char D_00462FC0[];
-extern char D_00569B70[];
+#include "godhand/cCollisionSolid.h"
+#include "godhand/cCamera.h"
+#include "godhand/mtx.h"
+#include "godhand/cCoreSave.h"
 
 __attribute__((section(".text.cEm00_stepFollowFoe")))
 void cEm00_stepFollowFoe(cEm00 *self)
@@ -35,7 +31,8 @@ void cEm00_stepFollowFoe(cEm00 *self)
     foe = self->foe;
     VU0_SQC2_VF0(b, 0x0);
     self->emFlags2 = self->emFlags2 | 4;
-    cCollisionSolidManage_SetActive(D_00462FC0, self, 0);
+    /* (struct cGameObj *): cEm00 starts with cGameObj's fields */
+    cCollisionSolidManage_SetActive(&D_00462FC0, (struct cGameObj *)self, 0);
     self->unk1720 = 300.0f;
     switch (self->step) {
     case 0: {
@@ -249,7 +246,7 @@ tail:
         res = EM_RES(self);
         func_002A8578(self, EM_RES_REC(res, 0x217C), EM_RES_REC(res, 0x2180), 0, 0.0f, 0, 0);
         self->timer = 60.0f;
-        if (cCoreSave_getGameLevel(D_00569B70) == 5) {
+        if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
             self->timer = 45.0f;
         }
         self->step = self->step + 1;

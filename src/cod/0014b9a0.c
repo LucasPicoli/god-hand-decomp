@@ -4,13 +4,13 @@
 #include "godhand/sceVu0.h"
 #include "godhand/drawQueue.h"
 #include "godhand/cSpline.h"
+#include "godhand/RecTrack.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_00155BE8(void *this, int flag, int bit);
 extern void func_00155C68(void *a0, void *a1, int a2);
 extern void ClearFields_4_8_C_E_159998(int a0);
-extern void RecDecode_readHeader(void *a0, void *a1, void *a2);
 
 typedef struct { unsigned long lo; int w2; int w3; } Q;
 typedef int TI __attribute__((mode(TI)));
@@ -182,21 +182,24 @@ void func_001595F8(char *this)
     if ((*(int *)p & 0xFFF) == 0xFF) {
         q = p;
         p += 0xC;
-        RecDecode_readHeader(this + 0x1B4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1B4 */
+        RecDecode_readHeader((RecTrack *)(this + 0x1B4), hdr, (RecHdr *)q);
     } else {
         ClearFields_4_8_C_E_159998((int)(this + 0x1B4));
     }
     if ((*(int *)p & 0xFFF) == 0x1FF) {
         q = p;
         p += 0xC;
-        RecDecode_readHeader(this + 0x1D4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1D4 */
+        RecDecode_readHeader((RecTrack *)(this + 0x1D4), hdr, (RecHdr *)q);
     } else {
         ClearFields_4_8_C_E_159998((int)(this + 0x1D4));
     }
     if ((*(int *)p & 0xFFF) == 0x2FF) {
         q = p;
         p += 0xC;
-        RecDecode_readHeader(this + 0x1F4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1F4 */
+        RecDecode_readHeader((RecTrack *)(this + 0x1F4), hdr, (RecHdr *)q);
     } else {
         ClearFields_4_8_C_E_159998((int)(this + 0x1F4));
     }
@@ -237,7 +240,8 @@ void func_001595F8(char *this)
         if ((*(int *)p & 0xF00) != 0x300) goto clr1;
         q = p;
         p += 0xC;
-        RecDecode_readHeader(o2 + 0x1B4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1B4 */
+        RecDecode_readHeader((RecTrack *)(o2 + 0x1B4), hdr, (RecHdr *)q);
         goto n1;
 clr1:
         ClearFields_4_8_C_E_159998((int)(o2 + 0x1B4));
@@ -246,7 +250,8 @@ n1:
         if ((*(int *)p & 0xF00) != 0x400) goto clr2;
         q = p;
         p += 0xC;
-        RecDecode_readHeader(o2 + 0x1D4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1D4 */
+        RecDecode_readHeader((RecTrack *)(o2 + 0x1D4), hdr, (RecHdr *)q);
         goto n2;
 clr2:
         ClearFields_4_8_C_E_159998((int)(o2 + 0x1D4));
@@ -255,7 +260,8 @@ n2:
         if ((*(int *)p & 0xF00) != 0x500) goto clr3;
         q = p;
         p += 0xC;
-        RecDecode_readHeader(o2 + 0x1F4, hdr, q);
+        /* (RecHdr *): q is the header in the char * stream; (RecTrack *): the track at 0x1F4 */
+        RecDecode_readHeader((RecTrack *)(o2 + 0x1F4), hdr, (RecHdr *)q);
         goto n3;
 clr3:
         ClearFields_4_8_C_E_159998((int)(o2 + 0x1F4));

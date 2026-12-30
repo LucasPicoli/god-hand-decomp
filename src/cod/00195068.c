@@ -7,10 +7,9 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/effectPos.h"
+#include "godhand/cOmBaseRetire.h"
 extern void func_00188798(void *a0);
-extern void cDamageUnit_SetDamageCollActive(void *a0, int a1);
 extern void func_00195620(void *a0);
-extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 
 #include "godhand/objField.h"
@@ -63,7 +62,7 @@ void cOmBreakable_stepBreak(void *a0)
         KillEffect(s1, 1, 2);
         cEmManage_CreateItem(&D_005864F0, (cVec *)buf, 0xFFFF, 0);
         func_00195620(s1);
-        SetField5B0Bit2ClearBit8_1B7908(s1);
+        SetField5B0Bit2ClearBit8_1B7908(&s1->base);
         *(short *)((char *)s1 + 0xAF0) = 0x96;
         s1->base.phase = 1;
         s1->base.step = 0;

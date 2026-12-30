@@ -6,17 +6,15 @@
 #include "godhand/globals.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cEmManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void cOmBase_blinkTick(void *a0);
 extern void func_001AADE0(void *a0);
-extern void cModel_calcParts(void *a0);
-extern void cModel_calcWorldParts(void *a0);
-extern float cEmManage_GetSpeedRate(void *a0);
 #include "godhand/objField.h"
 #include "godhand/cGameObj.h"
 #include "godhand/angle.h"
-extern char D_005864F0[];
 
 struct Pmf { short delta; short index; union { void *fn; short vo; } u; };
 typedef struct { char b[0x18]; } Tbl32;
@@ -49,7 +47,7 @@ void func_001AA188(void *a0)
         return;
     }
     cCollisionSolidManage_ChkHit(&D_00462FC0, (cGameObj *)s2);
-    pr = cEmManage_GetSpeedRate(D_005864F0) * D_00747A14;
+    pr = cEmManage_GetSpeedRate(&D_005864F0) * D_00747A14;
     s2->speedRate = pr;
     SetMotionStep(s2, pr);
     *(Tbl32 *)frame = *(Tbl32 *)D_00427C50;
@@ -84,7 +82,7 @@ void func_001AA188(void *a0)
         one1 = 1;
         lim = -1000.0f;
         if (GetField_54_173900(e) == one1) {
-            rate = cEmManage_GetSpeedRate(D_005864F0);
+            rate = cEmManage_GetSpeedRate(&D_005864F0);
             VU0_LQC2(4, e20, 0);
             VU0_SQC2(4, frame, 0x30);
             VU0_LQC2(4, frame, 0x30);
@@ -127,6 +125,7 @@ void func_001AA188(void *a0)
         }
     }
     cObjBase_SetSeqEffect((cObjBase *)s2);
-    cModel_calcParts(s2);
-    cModel_calcWorldParts(s2);
+    /* (cModel *): cGameObj starts with cModel's fields */
+    cModel_calcParts((cModel *)s2);
+    cModel_calcWorldParts((cModel *)s2);
 }

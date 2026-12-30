@@ -6,11 +6,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cCollisionSolid.h"
 
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
-extern void CustomIDWork_SetOffsetPosX(void *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 
@@ -27,9 +27,6 @@ extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 
 /* The frame holds ChkLine's 0x30 bytes of outgoing arguments first; the vectors sit above them. */
 #define FRAME ((char *)&pos - 0x30)
-
-extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 __attribute__((section(".text.cOmBase_dropTestB")))
 void cOmBase_dropTestB(cOmBase *self)
@@ -116,16 +113,22 @@ void PanelHost_slideSidePanel(PanelHost *self, unsigned short mode)
         goto scrollIn;
     }
 hidden:
-    CustomIDWork_SetOffsetPosX((char *)self + PANEL_WORK, PANEL_X_HIDDEN);
+    /* (CustomIDWork *): the work entry PANEL_WORK bytes into self */
+    CustomIDWork_SetOffsetPosX((CustomIDWork *)((char *)self + PANEL_WORK), PANEL_X_HIDDEN);
     goto done;
 slideIn:
-    CustomIDWork_SetOffsetPosX((char *)self + PANEL_WORK, 0);
+    /* (CustomIDWork *): the work entry PANEL_WORK bytes into self */
+    CustomIDWork_SetOffsetPosX((CustomIDWork *)((char *)self + PANEL_WORK), 0);
     goto done;
 scrollOut:
-    CustomIDWork_SetMoveOffsetPosX((char *)self + PANEL_WORK, PANEL_X_HIDDEN, 0, PANEL_SLIDE_FRAMES);
+    /* (CustomIDWork *): the work entry PANEL_WORK bytes into self */
+    CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)((char *)self + PANEL_WORK), PANEL_X_HIDDEN, 0,
+        PANEL_SLIDE_FRAMES);
     goto done;
 scrollIn:
-    CustomIDWork_SetMoveOffsetPosX((char *)self + PANEL_WORK, 0, PANEL_X_HIDDEN, PANEL_SLIDE_FRAMES);
+    /* (CustomIDWork *): the work entry PANEL_WORK bytes into self */
+    CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)((char *)self + PANEL_WORK), 0, PANEL_X_HIDDEN,
+        PANEL_SLIDE_FRAMES);
 done:
     SetFlagOnEntries7C_1D51B8(self, 7, 0);
     SetFlagOnEntries7C_1D51B8(self, 8, m != 0);

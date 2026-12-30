@@ -8,10 +8,10 @@
 #include "godhand/DogRace.h"
 #include "godhand/cIDManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/CustomIDPanel.h"
 
-extern cModelNode *cModel_getMeshPtr_14B730(void *self, void *name);
-extern char *D_003C23A4;
-extern void CustomIDWork_SetNumber(CustomIDWork *work, int number);
 extern void CustomIDWork_setDispAllButEight(void *self, int id, int on);
 
 /* Set the bomb up hidden and unlit, hand it to the enemy manager, hide the mesh D_00428AF0 (CMODEL_NODE_HIDE) and clear the hiss handle. Returns 1. */
@@ -25,7 +25,8 @@ int cObj_hideAndFlagMesh(cOmbb *self) {
     self->bombKind = 0;
     self->base.objFlags = flags | CMODEL_F_HIDDEN;
     func_00294898(&D_005864F0, self);
-    mesh = cModel_getMeshPtr_14B730(self, D_00428AF0);
+    /* (cModel *): cOmbb starts with cModel's fields */
+    mesh = cModel_getMeshPtr_14B730((cModel *)self, D_00428AF0);
     if (mesh != 0) {
         mesh->dispFlags |= CMODEL_NODE_HIDE;
     }
@@ -56,8 +57,6 @@ typedef struct MsgMgr {
 #define WORLD_PACK(g)   (*(void **)((g) + 0x5AC))   /* the room data pack of D_007474A0 */
 #define WORLD_ROOM(g)   (*(int *)((g) + 0x56C))
 
-extern void func_002B22E8(MsgNode *node, MsgNode *prev, MsgNode *next, short val, unsigned short id);
-
 /* Look up the message pack, chain the 16 windows into one free list and start with the first one free. */
 __attribute__((section(".text.cMessage_initWinList")))
 void cMessage_initWinList(MsgMgr *self) {
@@ -65,14 +64,17 @@ void cMessage_initWinList(MsgMgr *self) {
     MsgNode *next;
     char *g = (char *)&D_007474A0;
     int i;
-    *(void **)(D_003C23A4 + 4) = SearchData(WORLD_PACK(g), D_0044B100, WORLD_ROOM(g));
+    /* (char *): cMessage has no member here, so the field is written by raw offset */
+    *(void **)((char *)D_003C23A4 + 4) = SearchData(WORLD_PACK(g), D_0044B100, WORLD_ROOM(g));
     node = &self->win[0];
     for (i = MSG_WIN_NUM - 2; i >= 0; i--) {
         next = node + 1;
-        func_002B22E8(node, 0, next, 0, 0);
+        /* (cMessageWin *): MsgNode is this file's own type for the cMessageWin */
+        func_002B22E8((cMessageWin *)node, 0, (cMessageWin *)next, 0, 0);
         node = next;
     }
-    func_002B22E8(next, 0, 0, 0, 0);
+    /* (cMessageWin *): MsgNode is this file's own type for the cMessageWin */
+    func_002B22E8((cMessageWin *)next, 0, 0, 0, 0);
     self->freeList = &self->win[0];
     self->used = 0;
     self->winOpen = 1;

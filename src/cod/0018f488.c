@@ -7,19 +7,19 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/cOmBase.h"
+#include "godhand/ColiseumBattle.h"
+#include "godhand/cEmSetParam.h"
+#include "godhand/adxPly.h"
 
-extern int IsEntryActive_1C2490(int a0);
 extern void SetField_630_1C2370(int a0);
 extern void ColiseumBattle_DefeatAllEnemies(void *a0);
 extern int ColiseumBattle_CountLiveEnemies(void *a0);
 extern void cEmSetParam_setEm(void *a0, int a1);
 extern void cEmWrap_StartAction(void *a0);
-extern char D_00586AB0[];
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void cOmBase_updateWithHitRecord(void *a0);
 extern void func_001B76D8(void *a0);
 extern unsigned short D_003F2060[];
-extern void ADXT_SetOutVol(int a0, int a1);
 extern void func_001E8E48(void *a0, void *a1);
 
 /* Phase-machine tick: drop the pending entry at +0x15B0 (stop it if still running), then run the handler of the 0..1 state byte. */
@@ -93,7 +93,7 @@ void ColiseumWaveDirectorB(void *a0) {
     case 1:
         if (*(int *)(s0 + 0xBA0) < 0x2EE && ColiseumBattle_CountLiveEnemies(s0) != 0) goto bail;
         buf[0] = st;
-        cEmSetParam_setEm(D_00586AB0, 1);
+        cEmSetParam_setEm(&D_00586AB0, 1);
         cEmWrap_StartAction(buf);
         *(int *)(s0 + 0xBA0) = 0;
         *(int *)(s0 + 0xB8C) = *(int *)(s0 + 0xB8C) + 1;
@@ -102,7 +102,7 @@ void ColiseumWaveDirectorB(void *a0) {
     case 2:
         if (*(int *)(s0 + 0xBA0) < 0x2EE && ColiseumBattle_CountLiveEnemies(s0) != 0) goto bail;
         buf[0] = st;
-        cEmSetParam_setEm(D_00586AB0, 2);
+        cEmSetParam_setEm(&D_00586AB0, 2);
         cEmWrap_StartAction(buf);
         *(int *)(s0 + 0xB8C) = *(int *)(s0 + 0xB8C) + 1;
         *(int *)(s0 + 0xB94) = *(int *)(s0 + 0xB94) + 1;
@@ -217,7 +217,7 @@ call1:
         *(short *)(p + 4) = D_003F2060[*(short *)(p + 6)];
     }
     if (*(int *)(q + 0x30) != 0) {
-        ADXT_SetOutVol(*(int *)(q + 0x30), *(short *)(p + 4));
+        ADXT_SetOutVol(*(AdxPly **)(q + 0x30), *(short *)(p + 4));
     }
 }
 

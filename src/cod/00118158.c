@@ -9,20 +9,17 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 
-extern unsigned char D_005864F0[];
 extern int D_007474A8;
 
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_00118158")))
 void func_00118158(cGameObj *s1)
 {
     float buf[4];
-    char *s0;
+    cEmManage *s0;
     char *s2;
     char *p1;
     char *q1;
@@ -32,7 +29,7 @@ void func_00118158(cGameObj *s1)
     s1->objFlags |= 0x10000;
     s2 = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    s0 = (char *)&D_005864F0;
+    s0 = &D_005864F0;
     cEmManage_SetPlCatched(s0);
     cEmManage_SetSlotWait(s0, 2);
     *(int *)((char *)s1 + 0x15F4) |= 0x80000;

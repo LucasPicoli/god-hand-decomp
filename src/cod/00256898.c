@@ -3,19 +3,12 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern void ReleaseField6ECByTag564_26B1E8(void *a0);
-
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCB8(void *a0, int a1);
-extern void ForwardAnimParamPairByIndex_27EA50(int a0, int a1);
-extern void func_002A8578(void *obj, int motA, int motB, int mode, float start, int sel, int keep);
-extern int cSnd_SeCall_2CBA48(void *a, int b, int c, void *d, int e, int f, int g, int h);
-extern int moveMotion(void *a0);
-extern int SetEffectPos(int kind, int id, void *owner, const void *pos, float size, int handle);
-extern float Adjust_theta(float f12);
-extern unsigned char D_005FEE00[];
-extern char D_005864F0[];
+#include "godhand/cEm00.h"
+#include "godhand/motion.h"
+#include "godhand/cSnd.h"
+#include "godhand/effectPos.h"
+#include "godhand/cCamera.h"
+#include "godhand/cEmManage.h"
 
 #include "godhand/vu0.h"
 
@@ -302,13 +295,15 @@ void cEm00_stepBlowDownLand(void *a0)
                 }
             } else if ((irand() & 1) != 0) {
                 int b = *(int *)(s2 + 0x304);
-                int q = *(int *)(s2 + 0x744);
+                /* (void **): s2 is read by raw offset, and the callee takes a void * */
+                void *q = *(void **)(s2 + 0x744);
                 p1 = *(int *)(b + 0x3780) + b;
                 p2 = *(int *)(b + 0x3784) + b;
                 if (q != 0) ForwardAnimParamPairByIndex_27EA50(q, 0x30);
             } else {
                 int b = *(int *)(s2 + 0x304);
-                int q = *(int *)(s2 + 0x744);
+                /* (void **): s2 is read by raw offset, and the callee takes a void * */
+                void *q = *(void **)(s2 + 0x744);
                 p1 = *(int *)(b + 0x3788) + b;
                 p2 = *(int *)(b + 0x378C) + b;
                 if (q != 0) ForwardAnimParamPairByIndex_27EA50(q, 0x31);
@@ -522,7 +517,8 @@ void cEm00_stepBlowDownLand(void *a0)
         }
         cSnd_SeCall_2CBA48(&D_005FEE00, 1,
                            (short)GetSeqSEBase(s2),
-                           s2, 0, 0, 0, 0);
+                           /* (struct cObj *): s2 is a char * here, for its raw offsets */
+                           (struct cObj *)s2, 0, 0, 0, 0);
         if (*(unsigned char *)(s2 + 0x2F7) != 0) {
             *(float *)(s2 + 0x600) = 7.0f;
         } else {
@@ -608,8 +604,9 @@ void cEm00_stepBlowDownLand(void *a0)
         if (*(int *)(s2 + 0x5F8) != 0) {
             *(int *)(s2 + 0x5F8) -= 1;
             if (*(int *)(s2 + 0x5F8) == 0) {
-                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x129, s2, 0, 0, 0, 0);
-                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x12A, s2, 0, 0, 0, 0);
+                /* (struct cObj *): s2 is a char * here, for its raw offsets */
+                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x129, (struct cObj *)s2, 0, 0, 0, 0);
+                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x12A, (struct cObj *)s2, 0, 0, 0, 0);
             }
         }
         if (*(int *)(s2 + 0x5FC) != 0) {
@@ -649,8 +646,10 @@ void cEm00_stepBlowDownLand(void *a0)
             }
         }
         *(float *)(frame + 0x14) = *(float *)(frame + 0x14) + 0.100000001f;
-        SetEffectPos(0, 0x30, 0, frame + 0x10, 1.0f, -1);
-        cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x112, s2, 0, 0, 0, 0);
+        /* (const cVec *): frame is a char array here; SetEffectPos takes a cVec * */
+        SetEffectPos(0, 0x30, 0, (const cVec *)(frame + 0x10), 1.0f, -1);
+        /* (struct cObj *): s2 is a char * here, for its raw offsets */
+        cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x112, (struct cObj *)s2, 0, 0, 0, 0);
         *(int *)(s2 + 0x5F4) = 0xF;
         *(unsigned char *)(s2 + 0x2F6) += 1;
     }

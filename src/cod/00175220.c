@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
+#include "godhand/cDamageUnit.h"
+#include "godhand/cModelFn.h"
 
-extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
-extern void *cModel_getMeshPtr(void *a0, int a1);
-extern void cModel_calcParts(void *a0);
 extern void func_00174FD0(char *a0, int a1, float *a2, float *a3);
 extern void func_0018BAC0(char *a0, int a1, float *a2, float *a3);
 extern void func_0018C8C8(char *a0, int a1, float *a2, float *a3);
@@ -11,7 +10,6 @@ extern void func_001997E8(char *a0, int a1, float *a2, float *a3);
 extern void func_0019F8D0(char *a0, int a1, float *a2, float *a3);
 extern void func_00188548(char *a0, int a1, float *a2, float *a3);
 extern void func_0018ADA8(char *a0, int a1, float *a2, float *a3);
-extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 extern void func_001953E8(char *a0, int a1, float *a2, float *a3);
 extern void func_001B55A0(void *a0);
 extern void func_001B4D08(char *a0, int a1, float *a2, float *a3);
@@ -51,10 +49,11 @@ void func_00175220(char *p)
     dmg = *(void **)(p + 0x650);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -77,7 +76,7 @@ void func_00175220(char *p)
         if (i < 13 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -136,10 +135,11 @@ void func_0018BD10(char *p)
     dmg = *(void **)(p + 0x650);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -162,7 +162,7 @@ void func_0018BD10(char *p)
         if (i < 9 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -221,10 +221,11 @@ void func_0018CB18(char *p)
     dmg = *(void **)(p + 0x650);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -247,7 +248,7 @@ void func_0018CB18(char *p)
         if (i < 9 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -306,10 +307,11 @@ void func_00199A38(char *p)
     dmg = *(void **)(p + 0x650);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -332,7 +334,7 @@ void func_00199A38(char *p)
         if (i < 9 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -391,10 +393,11 @@ void func_0019FB20(char *p)
     dmg = *(void **)(p + 0x650);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -417,7 +420,7 @@ void func_0019FB20(char *p)
         if (i < 13 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -476,10 +479,11 @@ void func_00188798(char *p)
     dmg = *(void **)(p + 0x604);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -502,7 +506,7 @@ void func_00188798(char *p)
         if (i < 6 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -561,10 +565,11 @@ void func_0018AFF8(char *p)
     dmg = *(void **)(p + 0x600);
     if (dmg != 0) cDamageUnit_SetDamageCollActive(dmg, 0);
     mesh = p + 0x5C0;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 1;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) &= 0xFFFFFFFE;
-    *(int *)((char *)cModel_getMeshPtr(p, 0) + 0x380) |= 0x2000;
-    *(int *)((char *)cModel_getMeshPtr(p, 1) + 0x380) |= 0x2000;
+    /* (cModel *): p is a char * here, for its raw offsets */
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 1;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) &= 0xFFFFFFFE;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 0) + 0x380) |= 0x2000;
+    *(int *)((char *)cModel_getMeshPtr((cModel *)p, 1) + 0x380) |= 0x2000;
     v = (float *)(frame + 0x20);
     i = 1;
     *(int *)(p + 0x250) |= 0x10000;
@@ -587,7 +592,7 @@ void func_0018AFF8(char *p)
         if (i < 8 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -678,7 +683,7 @@ void func_00195620(char *p)
         if (i < 9 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;
@@ -761,7 +766,7 @@ void func_001B4F48(char *p)
         if (i < 8 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, p + 0x5C0, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;

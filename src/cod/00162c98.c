@@ -6,11 +6,11 @@
 #include "godhand/globals.h"
 #include "godhand/cSpline.h"
 #include "godhand/cSubScrMap.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void func_001645E0(void *a0);
 extern void Set_Field_0_4_8_1646B0(void *a0, void *a1, void *a2, int a3);
 extern unsigned char *D_00586B28;
-extern char *D_003C23A4;
 
 static __inline__ int MakeId(unsigned short h)
 {
@@ -37,7 +37,8 @@ void func_00162C98(cSubScrMap *self)
     if ((unsigned int)id >= 0x20A4) {
         id = 0x20A3;
     }
-    *(unsigned short *)(D_003C23A4 + 0xBEE) = id;
+    /* (char *): cMessage has no member here, so the field is written by raw offset */
+    *(unsigned short *)((char *)D_003C23A4 + 0xBEE) = id;
     self->ent[25]->msg = 0x2022;
     self->ent[26]->msg = 0x2022;
     self->stage = 1;

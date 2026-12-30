@@ -9,6 +9,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
+#include "godhand/cEmManage.h"
 
 extern void *D_00747A4C;
 extern void cMessDrawFont_setBodyData(void *a0, void *a1, void *a2, void *a3);
@@ -24,9 +25,6 @@ extern void func_002AF6B8(void *a0, int a1);
 extern void func_002AF708(void *a0, int a1);
 extern void func_002AF710(void *a0, int a1, unsigned int a2);
 extern void func_002AF720(void *a0, float x);
-extern void cEmManage_EntryEm(void *, void *, int, void *);
-extern unsigned char D_005864F0[];
-extern int moveMotion(void *a0);
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
@@ -237,7 +235,8 @@ void func_002606E8(unsigned char *p, int kind)
             ep.f2C = 1;
         }
     }
-    cEmManage_EntryEm(D_005864F0, &ep, 0, p);
+    /* (SET_EM_DATA *): EmParam is this file's own type for the SET_EM_DATA */
+    cEmManage_EntryEm(&D_005864F0, (SET_EM_DATA *)&ep, 0, p);
 }
 
 /* sn-2.95.3-136 matched TU. */

@@ -6,10 +6,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/rand.h"
 
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
-extern float fRand0_1(void);
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, moveMotion, cModel_calcNullPart, Add_nullspeed, cSnd_SeCall_2CBA48 and 3 more. */
 __attribute__((section(".text.func_00287090"))) void func_00287090(cEma2 *self)
@@ -26,7 +25,7 @@ __attribute__((section(".text.func_00287090"))) void func_00287090(cEma2 *self)
             self->base.step = self->base.step + 1;
         case 1:
             moveMotion(self);
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             f = self->timer - self->base.speedRate;
             self->timer = f;
@@ -46,7 +45,7 @@ __attribute__((section(".text.func_00287090"))) void func_00287090(cEma2 *self)
             self->base.step = self->base.step + 1;
         case 3:
             moveMotion(self);
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             break;
     }

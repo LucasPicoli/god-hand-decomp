@@ -6,6 +6,7 @@
 #include "godhand/cEmSetParam.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cCockGameOver.h"
+#include "godhand/messPanel.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
@@ -262,8 +263,6 @@ typedef struct CornerPanel {
     short y2;                           /* 0xB0 */
 } CornerPanel;
 
-extern void func_002B1C80(CornerPanel *self);
-
 __attribute__((section(".text.CornerPanel_initState0")))
 void CornerPanel_initState0(CornerPanel *self)
 {
@@ -273,7 +272,7 @@ void CornerPanel_initState0(CornerPanel *self)
     self->y1 = 0x88;
     self->x2 = 0x100;
     self->y2 = 0x182;
-    func_002B1C80(self);
+    func_002B1C80((Panel *)self); /* (Panel *): CornerPanel is this file's own type for the Panel */
 }
 
 /* Give an enemy's current health to its room table entry as the entry's start health (1 if it is dead or negative). */

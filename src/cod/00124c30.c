@@ -14,15 +14,12 @@
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
 #include "godhand/adxPly.h"
+#include "godhand/cEmManage.h"
+#include "godhand/CustomIDPanel.h"
 
-extern int moveMotion(void *a0);
 extern void func_00280EB8(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern int cEmManage_ChkActiveEm(void *a0, void *a1);
-extern char D_005864F0[];
 extern void CustomIDWork_Initialize();
-extern void CustomIDWork_SetMessNo();
-extern void CustomIDWork_SetNumber();
 extern void SlotUi_showEndMarks();
 extern void func_00381D38(void *a0, void *a1, void *a2);
 extern void func_00380E88(void *a0, void *a1, void *a2);
@@ -132,7 +129,8 @@ __attribute__((section(".text.func_00124C30"))) void func_00124C30(char *s1, int
   {
     if (InRange(*((unsigned short *) (o + 0x2FE)), 0x200, 0x300) & 0xFF)
     {
-      if (cEmManage_ChkActiveEm(D_005864F0, o) == 0)
+      /* (cEmActor *): o is a char * here, for its raw offsets */
+      if (cEmManage_ChkActiveEm(&D_005864F0, (cEmActor *)o) == 0)
       {
         goto clr;
       }

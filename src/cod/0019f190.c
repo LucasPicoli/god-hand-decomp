@@ -2,12 +2,12 @@
 #include "godhand/cModel.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cOmSub.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern float D_00567FC0[];
 extern float D_00568020[];
-extern int cModel_getMeshPtr(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 /* sn-2.95.3-136, -f=-fno-gcse */
@@ -56,9 +56,11 @@ int func_0019F190(char *p)
     }
     *(short *)(p + 0x548) = 1;
     *(short *)(p + 0x54A) = 1;
-    mp = (char *)cModel_getMeshPtr(p, 0);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mp = (char *)cModel_getMeshPtr((cModel *)p, 0);
     *(int *)(mp + 0x380) |= 1;
-    mq = (char *)cModel_getMeshPtr(p, 1);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mq = (char *)cModel_getMeshPtr((cModel *)p, 1);
     *(int *)(mq + 0x380) &= 0xFFFFFFFE;
     i = 1;
     if (*(unsigned char *)(p + 0x2B4) != i) {

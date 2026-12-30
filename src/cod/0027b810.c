@@ -4,9 +4,7 @@
 #include "godhand/cDataManager.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
+#include "godhand/cModelFn.h"
 extern void cParts_setRotationOrder(void *a0, int a1);
 
 /* func_0027B810 - object/enemy Init.  MATCH (exact) under sn-2.95.3-136.
@@ -68,9 +66,9 @@ int func_0027B810(char *a0)
     *(int *)((char *)s1 + 0x1584) = 0;
     func_002A8578(s1, *(int *)(v0 + 0x10) + v0, *(int *)(v0 + 0x14) + v0, 0, 0.0f, 0, 0);
     moveMotion(s1);
-    cModel_calcParts(s1);
+    cModel_calcParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     IK_InverseKinematics((char *)s1 + 0x448, s1);
-    cModel_calcWorldParts(s1);
+    cModel_calcWorldParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     *(unsigned char *)((char *)s1 + 0x616) = 1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cParts_setRotationOrder(s1, 4);

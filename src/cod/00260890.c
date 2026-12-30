@@ -1,10 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_EntryEm(void *, void *, int, void *);
-extern unsigned char D_005864F0[];
-
 #include "godhand/vu0.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 
 
 
@@ -79,5 +77,6 @@ void func_00260890(cEm00 *self, int kind)
         ep.f30 = 0x16;
         break;
     }
-    cEmManage_EntryEm(D_005864F0, &ep, 0, self);
+    /* (SET_EM_DATA *): EmParam is this file's own type for the SET_EM_DATA */
+    cEmManage_EntryEm(&D_005864F0, (SET_EM_DATA *)&ep, 0, self);
 }

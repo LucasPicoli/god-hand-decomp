@@ -8,9 +8,9 @@
 #include "godhand/heapArena.h"
 #include "godhand/heapList.h"
 #include "godhand/Poker.h"
+#include "godhand/cDamageUnit.h"
+#include "godhand/cModelFn.h"
 
-extern int cDamageUnit_SetDamageCollActive(void *unit, int on);
-extern cModelNode *cModel_getMeshPtr(void *model, int idx);
 extern cBgmData *cSnd_GetBgmData(cSnd *self, int i);
 extern void cSeData_Update(void *se);
 extern void cBgmData_UpdateLoad(cBgmData *bgm);
@@ -35,8 +35,9 @@ void DamageObj_disableDamage(DamageObj *self)
     if (self->damageUnit != 0) {
         cDamageUnit_SetDamageCollActive(self->damageUnit, 0);
     }
-    cModel_getMeshPtr(self, 0)->dispFlags |= MESH_DISP_HIDE;
-    cModel_getMeshPtr(self, 0)->dispFlags |= MESH_DISP_TAGGED;
+    /* (cModel *): DamageObj is this file's own type; the object starts with cModel's fields */
+    cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= MESH_DISP_HIDE;
+    cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= MESH_DISP_TAGGED;
     self->base.objFlags |= OBJ_FLAG_NO_DAMAGE;
 }
 

@@ -5,8 +5,7 @@
 #include "godhand/cDvd.h"
 #include "godhand/cEm00.h"
 #include "godhand/cOmWeapon.h"
-
-extern void CustomIDWork_SetMessNo(void *work, int messNo);
+#include "godhand/CustomIDPanel.h"
 
 /* The rectangular box: the shape, then its size. */
 typedef struct cCollisionShapeRectbox {
@@ -40,7 +39,8 @@ extern void func_001E7538(UiPanel *self, int no, int on);   /* show or hide elem
 
 __attribute__((section(".text.UiPanel_setMessAndShow")))
 void UiPanel_setMessAndShow(UiPanel *self, int messNo, int on) {
-    CustomIDWork_SetMessNo(&self->work[1], messNo);
+    /* (CustomIDWork *): UiPanelWork is this file's own type for the CustomIDWork */
+    CustomIDWork_SetMessNo((CustomIDWork *)&self->work[1], messNo);
     func_001E7538(self, 0, on);
     func_001E7538(self, 1, on);
 }

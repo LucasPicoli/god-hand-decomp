@@ -9,6 +9,7 @@
 #include "godhand/cObjBase.h"
 #include "godhand/cIDManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
 
 typedef struct Owner2B2E80 {
@@ -126,8 +127,6 @@ typedef struct ScriptState {
     unsigned short half;        /* 0xBEE */
 } ScriptState;
 
-extern ScriptState *D_003C23A4;
-
 /* Length in script ticks of one command: 0x1E for plain data, 0 for most kinds, and for the wait kinds a count taken
  * from the command, the script state or the last set length (0x8700 sets it and takes no time). */
 __attribute__((section(".text.cScriptCmd_getTicks")))
@@ -152,9 +151,13 @@ int cScriptCmd_getTicks(ScriptCmd *cmd)
         default:
             return 0;
         case 0x9300:
-            return (func_002AF348(D_003C23A4->word[cmd->arg]) * CMD_FRAME_TICKS) & 0xFFFE;
+            /* (ScriptState *): the script tables are at 0xBDC in the message manager */
+            return (func_002AF348(
+                ((ScriptState *)D_003C23A4)->word[cmd->arg]) * CMD_FRAME_TICKS) & 0xFFFE;
         case 0x9400:
-            return (func_002AF380(D_003C23A4->half) * CMD_FRAME_TICKS) & 0xFFFE;
+            /* (ScriptState *): the script tables are at 0xBDC in the message manager */
+            return (func_002AF380(
+                ((ScriptState *)D_003C23A4)->half) * CMD_FRAME_TICKS) & 0xFFFE;
         case 0x8700:
             D_003C23A8 = cmd->arg;
             return 0;

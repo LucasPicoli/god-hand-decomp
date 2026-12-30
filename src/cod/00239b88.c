@@ -7,9 +7,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 #include "godhand/vu0.h"
 #define FRAME ((char *)va)
@@ -32,7 +30,7 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
             self->step += 1;
             /* fallthrough */
         case 1:
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0),
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos,
                                 self->speedRate * 0.19634955f);
             if (moveMotion(self) != 0) {
                 self->step += 1;
@@ -52,7 +50,7 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
             va[2] = -0.6f;
             va[0] = z;
             va[1] = z;
-            sceVu0ApplyMatrix(va, Getplayer() + 0x80, va);
+            sceVu0ApplyMatrix(va, Getplayer()->mtx, va);
             d = &self->unk580;
             if (d != (char *)va) {
                 float t0 = va[0];
@@ -158,11 +156,11 @@ __attribute__((section(".text.cEm00_stepChargePlayer"))) void cEm00_stepChargePl
             /* fallthrough */
         case 7:
             cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0),
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos,
                                 self->speedRate * 0.19634955f);
             if (moveMotion(self) != 0) {
                 if (func_00270DB0(self) != 0) {
-                    char *r = Getplayer();
+                    cGameObj *r = Getplayer();
                     self->mode = 0;
                     self->step = 0;
                     self->stepArg = 0;

@@ -5,11 +5,9 @@
 #include "godhand/motion.h"
 #include "godhand/rand.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
 
 /* Phase machine on the step byte, 2 case labels. Calls func_002A8578, cSnd_SeCall_2CBA48,
  * GetSeqSEBase, moveMotion. */
@@ -72,7 +70,7 @@ __attribute__((section(".text.func_002887D0"))) void func_002887D0(cEm00 *self)
                 self->step = 0;
                 self->stepArg = 0;
             }
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEm00 starts with cModel's fields */
             break;
     }
 }
@@ -121,7 +119,7 @@ __attribute__((section(".text.func_00288660"))) void func_00288660(cEm00 *self)
                 self->step = 0;
                 self->stepArg = 0;
             }
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEm00 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             break;
         }

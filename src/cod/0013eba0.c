@@ -9,16 +9,16 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cOmBase.h"
 #include "godhand/effectPos.h"
+#include "godhand/espSys.h"
+#include "godhand/roomStart.h"
+#include "godhand/adxPly.h"
 
 extern void espSys_effDataRelease(void *a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_0042AA98[];
-extern char D_007419A0[];
 extern int cSnd_GetBgmData(int a0, int a1);
 extern int cSaveLoad_openLoad(void *p);
 extern char D_00747A88[];
-extern char D_003C2648[];
-extern int GuardedCall_00329FD0_329F98(void *h);
 extern void func_00381D60(void *a, void *b, void *c);
 
 /* Draw the last boss's bar when it has its data and a boss with a non-zero hpMax, is ready, no
@@ -136,7 +136,7 @@ int func_00160F38(char *p)
     if (st == 1) goto chk;
     goto clr;
 zero:
-    cSaveLoad_openLoad(*(void **)D_003C2648);
+    cSaveLoad_openLoad(D_003C2648);
     *(unsigned short *)(p + 0x52) = *(unsigned short *)(p + 0x52) + 1;
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;

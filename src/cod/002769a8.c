@@ -8,9 +8,9 @@
 #include "godhand/vu0.h"
 #include "godhand/cVec.h"
 #include "godhand/cloth.h"
+#include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
 
-extern unsigned int D_00747A78;
-extern void cModel_calcParts(void *model);
 extern void func_00276DC8(cEmLinked *self);
 
 #define EMLINK_SYS_LOCK     0x40000000  /* D_00747A78: events hold the game */
@@ -122,6 +122,6 @@ void func_002769A8(cEmLinked *self)
             ((cModel *)self)->objFlags &= ~CMODEL_F_HIDDEN;
         }
     }
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cEmLinked starts with cModel's fields */
     func_00276DC8(self);
 }

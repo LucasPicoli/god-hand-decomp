@@ -2,10 +2,9 @@
 #include "godhand/globals.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/springMesh.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 candidate. */
-
-extern void cModel_calcNullPart(void *p);
 
 static __inline__ void SetVec4(float *d, float x, float y, float z)
 {
@@ -38,7 +37,7 @@ void cOl30_SetInitialPosition(char *p, float *a1, float *a2)
 
     CopyVec3(*(float **)(p + 0xF0), a1);
     CopyVec3((float *)(p + 0x100), a2);
-    cModel_calcNullPart(p);
+    cModel_calcNullPart((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     j = 0;
     do {
         k = 0;

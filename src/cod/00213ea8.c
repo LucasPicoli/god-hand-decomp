@@ -4,9 +4,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -219,7 +217,7 @@ __attribute__((section(".text.func_00213EA8"))) void func_00213EA8(cEm00 *self)
             *(unsigned char *)(p + 0x2F6) = *(unsigned char *)(p + 0x2F6) + 1;
         }
         case 1:
-            cGameObj_SetTgtTurn((cGameObj *)p, *(cVec **)(Getplayer() + 0xF0),
+            cGameObj_SetTgtTurn((cGameObj *)p, Getplayer()->pos,
                                 *(float *)(p + 0x5A8) * 0.09817477f);
             if (moveMotion(p) != 0) {
                 func_002705D8(p);

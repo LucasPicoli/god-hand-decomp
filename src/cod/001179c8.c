@@ -1,11 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_005864F0[];
 extern int D_007474A8;
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -16,6 +12,7 @@ extern int moveMotion(void *a0);
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/cEmManage.h"
 
 
 
@@ -43,14 +40,14 @@ __attribute__((section(".text.func_001179C8")))
 void func_001179C8(cGameObj *s1)
 {
     float buf[4];
-    char *s0;
+    cEmManage *s0;
     char *s2;
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
     s2 = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    s0 = (char *)&D_005864F0;
+    s0 = &D_005864F0;
     cEmManage_SetPlCatched(s0);
     cEmManage_SetSlotWait(s0, 2);
     *(int *)((char *)s1 + 0x15F4) |= 0x80000;

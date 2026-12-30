@@ -8,11 +8,11 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/DispMgr.h"
+#include "godhand/cModelFn.h"
+#include "godhand/espSys.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern void cModel_calcParts(void *self);
 extern int espSys_effDataRegist(void *table, int id, void *data);
-extern char D_007419A0[];
 extern void func_0013EE58(void *screen);
 extern void Forward2AAC28_13F070(void *screen);
 
@@ -73,7 +73,8 @@ void cOmBase_updateWithHitRecord(cOmHitHolder *self)
     else
         arg = f0;
     fp((int)(s0 + arg));
-    cModel_calcParts(self);
+    /* (cModel *): cOmHitHolder is this file's own type; the object starts with cModel's fields */
+    cModel_calcParts((cModel *)self);
     cVec_copy3(&self->base.posA, self->base.pos);
     cVec_copy3(&self->base.posB, &self->base.rot);
 }

@@ -8,11 +8,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/rand.h"
 
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
 extern int IsAnyActorActive_289418(void *a0);
-extern float fRand0_1(void);
 
 __attribute__((section(".text.cEma2_stepGrowlWhileActive")))
 void cEma2_stepGrowlWhileActive(cEma2 *self)
@@ -31,7 +30,7 @@ void cEma2_stepGrowlWhileActive(cEma2 *self)
     case 1:
         self->base.hitFlash = 3.0f;
         moveMotion(self);
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     }

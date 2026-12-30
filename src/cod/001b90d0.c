@@ -4,6 +4,8 @@
 #include "godhand/cOmHitVolumeSetup.h"
 #include "godhand/cDamageGive.h"
 #include "godhand/cModelSetup.h"
+#include "godhand/cModelFn.h"
+#include "godhand/rand.h"
 
 #define GIVE_BOX_KIND     0x41
 #define GIVE_SPHERE_KIND  0x2E
@@ -25,9 +27,6 @@ typedef struct cEmTwoGive {
     int unk62C;                         /* 0x62C 0 at setup */
 } cEmTwoGive;
 
-extern cModelNode *cModel_getMeshPtr(void *p, unsigned int i);
-extern float fRand1_1(void);
-
 __attribute__((section(".text.func_001B90D0")))
 int func_001B90D0(cEmTwoGive *self)
 {
@@ -43,7 +42,8 @@ int func_001B90D0(cEmTwoGive *self)
 
     func_001B6FB8(&self->base);
     for (i = 0; i < cModel_getMeshNum((cModel *)self); i++)
-        cModel_getMeshPtr(self, i)->dispFlags |= 1;
+        /* (cModel *): cEmTwoGive is this file's own type; the object starts with cModel's fields */
+        cModel_getMeshPtr((cModel *)self, i)->dispFlags |= 1;
     self->base.unk580.x = 0;
     self->base.unk580.y = 0;
     self->base.unk580.z = 0;

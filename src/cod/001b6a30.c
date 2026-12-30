@@ -2,11 +2,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern float cEmManage_GetSpeedRate(void *a0);
-extern int ChkLine(void *a0, int a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-extern char D_005864F0[];
-
 #include "godhand/cSnd.h"
 #include "godhand/cDamageGive.h"
 #include "godhand/sceVu0.h"
@@ -15,6 +10,8 @@ extern char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCollisionSolid.h"
 
 #define FRAME ((char *)mtx - 0x30)
 
@@ -97,7 +94,7 @@ void func_001B6A30(void *a0)
         int ph;
         int d;
 
-        rate = cEmManage_GetSpeedRate(D_005864F0);
+        rate = cEmManage_GetSpeedRate(&D_005864F0);
         vp = (char *)&mtx[1];
         VU0_LQC2(4, (char *)s1 + 0x610, 0);
         VU0_SQC2(4, FRAME, 0x40);
@@ -118,7 +115,7 @@ void func_001B6A30(void *a0)
         VU0_SQC2_VF0(FRAME, 0x30);
         hit = 0;
         eff = 0;
-        d = ChkLine((char *)s1 + 0x490, *(int *)((char *)s1 + 0xF0), v, 0, 7, 0, 0, 0, 0, 0, 0,
+        d = ChkLine((char *)s1 + 0x490, *(void **)((char *)s1 + 0xF0), v, 0, 7, 0, 0, 0, 0, 0, 0,
                     0, 1);
         if (d != 0) {
             hit = 1;

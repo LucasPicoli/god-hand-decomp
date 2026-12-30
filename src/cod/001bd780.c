@@ -4,13 +4,9 @@
 #include "godhand/cOmSub.h"
 #include "godhand/cSnd.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetOffsetPosX(void *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *obj, int entry, int on);
-extern void CustomIDWork_ResetColorAnim(void *work);
-extern void CustomIDWork_SetNumber(void *work, int n);
-extern void SetCustomIDDispOneOrAll_1F29C0(void *obj, int entry, int show);
 
 #define SLIDE_FRAMES   0x1E             /* frames of the slide-in */
 #define SLIDE_SE       0xBA             /* sound played when the slide starts */
@@ -97,25 +93,31 @@ void IdPanel_setSlideState(char *p, unsigned short mode)
         goto c3;
     }
 def:
-    CustomIDWork_SetOffsetPosX(p + PANEL_WORK, PANEL_HIDDEN_X);
+    /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+    CustomIDWork_SetOffsetPosX((CustomIDWork *)(p + PANEL_WORK), PANEL_HIDDEN_X);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_A, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_B, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_C, 0);
     return;
 c1:
-    CustomIDWork_SetOffsetPosX(p + PANEL_WORK, 0);
+    /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+    CustomIDWork_SetOffsetPosX((CustomIDWork *)(p + PANEL_WORK), 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_A, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_B, 1);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_C, 0);
     return;
 c2:
-    CustomIDWork_SetMoveOffsetPosX(p + PANEL_WORK, PANEL_HIDDEN_X, 0, PANEL_SLIDE_FRAMES);
+    /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+    CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(p + PANEL_WORK), PANEL_HIDDEN_X, 0,
+        PANEL_SLIDE_FRAMES);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_A, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_B, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_C, 1);
     return;
 c3:
-    CustomIDWork_SetMoveOffsetPosX(p + PANEL_WORK, 0, PANEL_HIDDEN_X, PANEL_SLIDE_FRAMES);
+    /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+    CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(p + PANEL_WORK), 0, PANEL_HIDDEN_X,
+        PANEL_SLIDE_FRAMES);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_A, 0);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_B, 1);
     SetFlagOnEntries7C_1D51B8(p, PANEL_ENTRY_C, 1);
@@ -138,7 +140,8 @@ void IdGlow_setState(char *p, unsigned char mode, int c1, int c2, int c3)
 {
     switch (mode) {
     case 0:
-        CustomIDWork_ResetColorAnim(p + GLOW_WORK);
+        /* (CustomIDWork *): the CustomIDWork at GLOW_WORK */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)(p + GLOW_WORK));
         SetFlagOnEntries7C_1D51B8(p, GLOW_ENTRY, 0);
         break;
     case 1:

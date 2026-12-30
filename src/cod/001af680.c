@@ -3,11 +3,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmSub.h"
+#include "godhand/cDamageUnit.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-extern void cDamageUnit_SetDamageCollActive(int a0, int a1);
 /* Phase machine on the step byte, 3 case labels. Calls cOmSub_initMove1_pos, cOmSub_setVibration,
  * func_002A8578, SetEffect, cSnd_SeCall_2CBA48, moveMotion and 3 more. */
 __attribute__((section(".text.func_001AF680"))) void func_001AF680(cEm00 *self)
@@ -45,7 +44,7 @@ __attribute__((section(".text.func_001AF680"))) void func_001AF680(cEm00 *self)
                 break;
             *(unsigned char *)(s1 + 0xAF0) = 0;
             if (*(int *)(s1 + 0x600) != 0)
-                cDamageUnit_SetDamageCollActive(*(int *)(s1 + 0x600), 0);
+                cDamageUnit_SetDamageCollActive(*(cDamageUnit **)(s1 + 0x600), 0);
             *(int *)(s1 + 0x250) = *(int *)(s1 + 0x250) | 2;
             *(int *)(s1 + 0x5B8) = *(int *)(s1 + 0x5B8) | 0x2000;
             if (*(int *)(s1 + 0xAF4) != 0) {

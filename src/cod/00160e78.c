@@ -7,18 +7,16 @@
 #include "godhand/eeKernel.h"
 #include "godhand/gameWork.h"
 #include "godhand/mtx.h"
+#include "godhand/rand.h"
+#include "godhand/roomStart.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/adxmThread.h"
 
-extern float fRand1_1(void);
-extern float fRand0_1(void);
 extern int cSaveLoad_openSave(void *p, int a1);
 extern char D_00747A88[];
-extern char D_003C2648[];
 extern void func_00381D38(void);
-extern void func_003A6A20(char *a0);
 extern void func_0031C900(int a0);
-extern void CustomIDWork_SetLocalPosY(char *a0, int a1);
-extern int SignalSema(int sema);
-extern void ExitDeleteThread(void);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -140,7 +138,7 @@ int func_00160E78(char *p)
     if (st == 1) goto chk;
     goto clr;
 zero:
-    cSaveLoad_openSave(*(void **)D_003C2648, 0);
+    cSaveLoad_openSave(D_003C2648, 0);
     *(unsigned short *)(p + 0x52) = *(unsigned short *)(p + 0x52) + 1;
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;
@@ -191,7 +189,8 @@ void func_001EE6C8(char *a0, unsigned short a1) {
     Blk1EE buf;
     if (a1 < 5) {
         buf = D_0042BDD8;
-        CustomIDWork_SetLocalPosY(a0 + 0xDF0, buf.w[a1]);
+        /* (CustomIDWork *): the CustomIDWork at 0xDF0 */
+        CustomIDWork_SetLocalPosY((CustomIDWork *)(a0 + 0xDF0), buf.w[a1]);
     }
 }
 

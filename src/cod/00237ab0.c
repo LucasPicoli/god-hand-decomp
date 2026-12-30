@@ -8,22 +8,12 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/cActionButton.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
 extern void func_002376C0(void);
-extern char D_00568288[];
 extern int D_007474A8;
-
-extern void cActionButton_set(void *a0, int a1, int a2,
-                                                       int a3, void *t0, void *t1,
-                                                       int t2);
-
-
-
-
-
 
 __attribute__((section(".text.func_00237AB0")))
 void func_00237AB0(void *a0)
@@ -79,26 +69,26 @@ void func_00237AB0(void *a0)
             case 0:
                 if ((D_007474A8 & 0xD0) != 0)
                     s0->unk56A = 0;
-                cActionButton_set(D_00568288, 0xB, 0x25,
-                                                           0, func_002376C0, s0, 0);
+                /* (int): cActionButton_set takes it as an int */
+                cActionButton_set(&D_00568288, 0xB, 0x25, 0, func_002376C0, (int)s0, 0);
                 break;
             case 1:
                 if ((D_007474A8 & 0xE0) != 0)
                     s0->unk56A = 0;
-                cActionButton_set(D_00568288, 0xB, 0x25,
-                                                           1, func_002376C0, s0, 0);
+                /* (int): cActionButton_set takes it as an int */
+                cActionButton_set(&D_00568288, 0xB, 0x25, 1, func_002376C0, (int)s0, 0);
                 break;
             case 2:
                 if ((D_007474A8 & 0xB0) != 0)
                     s0->unk56A = 0;
-                cActionButton_set(D_00568288, 0xB, 0x25,
-                                                           2, func_002376C0, s0, 0);
+                /* (int): cActionButton_set takes it as an int */
+                cActionButton_set(&D_00568288, 0xB, 0x25, 2, func_002376C0, (int)s0, 0);
                 break;
             case 3:
                 if ((D_007474A8 & 0x70) != 0)
                     s0->unk56A = 0;
-                cActionButton_set(D_00568288, 0xB, 0x25,
-                                                           3, func_002376C0, s0, 0);
+                /* (int): cActionButton_set takes it as an int */
+                cActionButton_set(&D_00568288, 0xB, 0x25, 3, func_002376C0, (int)s0, 0);
                 break;
             }
         }
