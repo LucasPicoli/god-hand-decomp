@@ -1,14 +1,13 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
+#include "godhand/SfdLibWork.h"
 
 /* cygnus-2.96 candidate: sftim_GetVtimeTmr */
 
-extern int GetArrayElemA0C_35A1C8(int, int);
-extern int D_003EE270;
-
 __attribute__((section(".text.sftim_GetVtimeTmr")))
-void sftim_GetVtimeTmr(int a0, int a1, int *a2, int *a3)
+void sftim_GetVtimeTmr(void *a0, int a1, int *a2, int *a3)
 {
-    int *dp = &D_003EE270;
+    int *dp = (int *)&D_003EE270; /* (int *): dp is an int * here, for its raw offsets */
     int t;
     if (GetArrayElemA0C_35A1C8(a0, 0x47) == 1) {
         t = *(volatile int *)(a1 + 0x2D0);

@@ -4,6 +4,7 @@
 #include "godhand/eetypes.h"
 #include "godhand/libcdvd.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdDiskReady_old */
 
@@ -12,12 +13,7 @@ extern volatile int D_003F866C;          /* _sceCd_scmd_semid */
 
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
-extern int  SignalSema(int sema);
 extern int  sceCdSyncS(int mode);
-extern void sceSifInitRpc(int mode);
-extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);   /* sceSifBindRpc */
-extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
-
 
 __attribute__((section(".text.sceCdDiskReady_old")))
 int sceCdDiskReady_old(int mode)
@@ -46,7 +42,8 @@ int sceCdDiskReady_old(int mode)
     } while (0);
     if (b < 0) {
         while (1) {
-            if (sceSifBindRpc(D_0077C610, 0x8000059A, 0) < 0) {
+            /* (sceSifClientData *): D_0077C610 is an int array here */
+            if (sceSifBindRpc((sceSifClientData *)D_0077C610, 0x8000059A, 0) < 0) {
                 if (D_003F8650 > 0)
                     func_003B1F28(D_0045E348);
                 for (i = 0x100000; i != -1; i--)
@@ -62,7 +59,9 @@ int sceCdDiskReady_old(int mode)
     }
     D_0077C650[0] = mode;
     func_003B2850(D_0077C650, 4);
-    if (sceSifCallRpc(D_0077C610, 0, 0, D_0077C650, 4, D_003F9840, 4, 0, 0) < 0) {
+    /* (sceSifClientData *): D_0077C610 is an int array here */
+    if (sceSifCallRpc((sceSifClientData *)D_0077C610, 0, 0, D_0077C650, 4, D_003F9840, 4, 0,
+        0) < 0) {
         SignalSema(D_003F866C);
         return (mode != 8) ? 6 : -1;
     }

@@ -1,17 +1,17 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/SfdLibWork.h"
 
 /* cygnus-2.96 candidate: SFTIM_IsExecTime */
 
 extern void SFTIM_GetTime(int a0, int *t0, int *t1);
 extern void sftim_IsTakeOffExecTime(int a0, int a1, int a2, int *a3);
 extern void sftim_IsGrExecTime(int a0, int *out, float cur, float t);
-extern int D_003EE270;
 
 __attribute__((section(".text.SFTIM_IsExecTime")))
 void SFTIM_IsExecTime(int a0, int a1, int a2, int *a3, int scale)
 {
     int t[2];
-    int *w = &D_003EE270;
+    int *w = (int *)&D_003EE270; /* (int *): w is an int * here, for its raw offsets */
     int m;
     int nt;
     int mode;

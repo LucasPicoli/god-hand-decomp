@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criDtr.h"
 #include "godhand/sftim.h"
+#include "godhand/criStm.h"
 
-extern int D_003E0710;
-extern int D_003E0708;
 extern void func_00337398(int);
 extern int DTX_CallUrpc(int, int *, int, int, int);
 extern int D_00457308;

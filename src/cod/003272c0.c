@@ -9,6 +9,9 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/ps2rna.h"
 #include "godhand/mwsfd.h"
+#include "godhand/globals.h"
+#include "godhand/adxPly.h"
+#include "godhand/sfdSys.h"
 
 extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
@@ -19,7 +22,6 @@ extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int a0, int a1);
 extern int M2VERR_SetCode(int a0, int a1);
 extern void func_0036DE80(int a0);
 extern volatile int D_003DA5D8;
-extern int D_003DA5F0;
 extern int D_003DA5F8;
 extern void func_00335DD0(void);
 extern void func_00335D18(int, int);
@@ -33,12 +35,8 @@ extern void mwrsc_WaitSprDmaEnd();
 extern int SprMem_save(int scratchpadOffset, int byteCount, void *destination);
 extern void MWDMA_WaitEnd(int a0);
 extern int SprMem_restore(void *source, int byteCount, int scratchpadOffset);
-extern int D_003EE080;
-extern int D_0075CC80;
-extern int D_00758C80;
 extern void func_00345B38(void *a0);
 extern void func_00345F48(void *a0, int a1);
-extern char D_004592D0[];
 extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);
@@ -53,9 +51,6 @@ extern void PS2RNA_ExecHndl(RnaObj *rna);
 extern void Obj0000_Decrement_D_003E3A80_338978(void);
 extern void DTR_ExecServer(void);
 extern void Forward332778_33B200(void);
-extern int D_003E0710;
-extern int D_003E0708;
-extern int GuardedCall_00329FD0_329F98();
 extern long long __muldi3(long long a, long long b);
 extern long long __divdi3(long long a, long long b);
 extern void adxsjd_decexec_start(void *a0);
@@ -64,7 +59,6 @@ extern void adxsjd_decexec_extra(void *a0);
 extern void sfset_SetCondAll(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
 extern void sfset_SetUsrCond(void *a0, int a1, int a2);
-extern int D_003EE0C0[];
 
 __attribute__((section(".text.sftim_UpdateTime")))
 void sftim_UpdateTime(int a0) {
@@ -548,7 +542,8 @@ int aixp_is_track_playing(int *a0) {
     i = 0;
     n = func_0032F4C8(a0[1]);
     for (i = 0; i < n; i++) {
-        r = GuardedCall_00329FD0_329F98(*ptr);
+        /* (AdxPly *): the handle is read out of an int array */
+        r = GuardedCall_00329FD0_329F98((AdxPly *)*ptr);
         ptr++;
         if (r == 6) {
             *((char *)a0 + 1) = 4;
@@ -672,7 +667,8 @@ int SFD_SetCond(SftimHn *hn, int id, int val)
 {
     if (!hn) {
         sfset_SetCondAll(id, val);
-        D_003EE0C0[id] = val;
+        /* (int *): without a handle the conditions are stored as words in defTbl */
+        ((int *)D_003EE0C0.defTbl)[id] = val;
     } else if (Obj34D8_SetGlobalEE0B8_IfField48(hn)) {
         return SFLIB_SetErr(0, 0xFF000112U);
     } else {

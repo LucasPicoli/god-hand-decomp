@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/libcdvd.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd005.o :: sceCdRead */
 
@@ -11,9 +12,6 @@ extern volatile int D_003F8668;          /* _sceCd_ncmd_semid */
 
 extern int  sceCdNcmdDiskReady(void);
 extern int  _sceCd_ncmd_prechk(int cmd);
-extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
-
-extern int  SignalSema(int sema);
 
 __attribute__((section(".text.sceCdRead")))
 int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mode)
@@ -62,7 +60,8 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mod
 
     D_003F86A0 = 1;
     D_003F8674 = 1;
-    if (sceSifCallRpc(D_003F9810, 1, 1, p, 0x18, 0, 0,
+    /* (sceSifClientData *): D_003F9810 is a char array here */
+    if (sceSifCallRpc((sceSifClientData *)D_003F9810, 1, 1, p, 0x18, 0, 0,
                       _sceCd_cd_read_intr, &D_003F9740) < 0) {
         D_003F86A0 = 0;
         D_003F8674 = 0;

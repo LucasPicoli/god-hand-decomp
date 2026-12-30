@@ -7,29 +7,24 @@
 #include "godhand/criFs.h"
 #include "godhand/mwsfd.h"
 #include "godhand/sfbufCnt.h"
+#include "godhand/adxPly.h"
+#include "godhand/globals.h"
+#include "godhand/newlibStdlib.h"
 
 extern void func_00324C50(void);
 extern void func_0032AF88(void);
 extern void func_0033F590(void);
 extern void SfdLib_init(void);
 extern void MwsfdSvr_leaveServer(void);
-extern void ADXT_Destroy(void);
 extern void sfadxt_WaitStart(int a, int b);
 extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
-extern void ADXT_Stop(void *adxt);
 extern int viBufStopDMA(ViBuf *b);
 extern void (*D_003D1418)(void);
-extern void (*D_003D141C)(void);
-extern void (*D_003D1424)(void);
 extern int D_00456900;
-extern int D_003EE078;
 extern int D_003EE07C;
-extern int D_003EE080;
-extern int D_003EE084;
-extern int GuardedCall_00329FD0_329F98(void *adxt);
 extern void (*D_003F2000)(void);
 extern void (*D_003F2008)(void);
 extern void (*D_003F2010)(void);
@@ -91,8 +86,8 @@ int MWSFD_GetProhibitServer(void) {
 }
 
 __attribute__((section(".text.func_0034B270")))
-int func_0034B270(void) {
-    ADXT_Destroy();
+int func_0034B270(AdxPly *adxt) {
+    ADXT_Destroy(adxt);
     return 0;
 }
 
@@ -126,7 +121,7 @@ int func_00360D50(void) {
 }
 
 __attribute__((section(".text.before__C9type_infoRC9type_info")))
-int before__C9type_infoRC9type_info(int *a0, int *a1) {
+int before__C9type_infoRC9type_info(const char **a0, const char **a1) {
     return (unsigned int)func_003A5678(*a0, *a1) >> 31;
 }
 
@@ -169,21 +164,24 @@ __attribute__((section(".text.func_00329870")))
 void func_00329870(void)
 {
     if (D_003D141C)
-        D_003D141C();
+        /* (void (*)(void)): D_003D141C is a void * in globals.h, and holds a hook */
+        ((void (*)(void))D_003D141C)();
 }
 
 __attribute__((section(".text.func_00329898")))
 void func_00329898(void)
 {
     if (D_003D1424)
-        D_003D1424();
+        /* (void (*)(void)): D_003D1424 is a void * in globals.h, and holds a hook */
+        ((void (*)(void))D_003D1424)();
 }
 
 __attribute__((section(".text.func_00336CE0")))
 void func_00336CE0(void)
 {
     if (D_003D1424)
-        D_003D1424();
+        /* (void (*)(void)): D_003D1424 is a void * in globals.h, and holds a hook */
+        ((void (*)(void))D_003D1424)();
 }
 
 __attribute__((section(".text.ADXB_CheckSpsd")))
@@ -307,16 +305,16 @@ void func_0036CF08(void) {
     }
 }
 
-long long func_003AD0C0(int a0, int b, int c);
 __attribute__((section(".text.atoi")))
-int atoi(int a0) {
-	return func_003AD0C0(a0, 0, 0xA);
+int atoi(const char *nptr) {
+	return func_003AD0C0(nptr, 0, 0xA);
 }
 
 __attribute__((section(".text.func_003B9AF8")))
 void func_003B9AF8(void) {
     if (D_003D141C) {
-        D_003D141C();
+        /* (void (*)(void)): D_003D141C is a void * in globals.h, and holds a hook */
+        ((void (*)(void))D_003D141C)();
     }
 }
 

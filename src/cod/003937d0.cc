@@ -1,8 +1,9 @@
 /* ee-2.9-991111 matched TU. */
+extern "C" {
+#include "godhand/newlibStdio.h"
+}
 
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */
-struct __sFILE; typedef struct __sFILE FILE;
-extern "C" { int fflush(FILE *); }
 /* LANE LB2 — a stand-in for the generated _G_config.h.
    Every macro and typedef here is transcribed from the generated copy the SCE
    EE runtime ships (_G_LIB_VERSION "2.8-ee-001003").  Nothing is added.

@@ -1,9 +1,11 @@
 /* ee-2.9-991111 matched TU. */
+extern "C" {
+#include "godhand/newlibStdio.h"
+}
 
 /* ee-2.9-991111 matched TU. */
 
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */
-struct __sFILE; typedef struct __sFILE FILE;
 extern "C" { unsigned int fwrite(const void *, unsigned int, unsigned int, FILE *); }
 /* LANE LB2 — a stand-in for the generated _G_config.h.
    Every macro and typedef here is transcribed from the generated copy the SCE
@@ -1337,11 +1339,6 @@ extern void _IO_flush_all_linebuffered __P ((void));
 /* <stdio.h>: newlib spells getc as an in-line refill test.  __srget lives at
    0x003A6C10 and fread at 0x003A6308; this repo names those addresses
    func_003A6C10 and fread_3A6308. */
-struct __sFILE { unsigned char *_p; int _r; };
-extern "C" {
-int func_003A6C10(FILE *);
-unsigned int fread_3A6308(void *, unsigned int, unsigned int, FILE *);
-}
 #define getc(p) (--(p)->_r < 0 ? func_003A6C10(p) : (int)(*(p)->_p++))
 #define fread(b, s, n, f) fread_3A6308(b, s, n, f)
 

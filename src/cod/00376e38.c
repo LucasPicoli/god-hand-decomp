@@ -1,19 +1,18 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
-
-extern unsigned short D_0076A790;
+#include "godhand/sndTiming.h"
 
 __attribute__((section(".text.ClearPendingFlagEvents_376E38")))
 void ClearPendingFlagEvents_376E38(void) {
-    unsigned short *p = &D_0076A790;
+    SndTiming *p = &D_0076A790;
     unsigned short v;
-    v = *(unsigned short*)((char*)p + 0x22);
+    v = p->lumpFlag;
     if (v & 0x4) {
-        *(unsigned short*)((char*)p + 0x22) = v & 0xFFFB;
+        p->lumpFlag = v & 0xFFFB;
         SeqNode_setSubByKind(2, 1);
     }
-    v = *(unsigned short*)((char*)p + 0x22);
+    v = p->lumpFlag;
     if (v & 0x8) {
-        *(unsigned short*)((char*)p + 0x22) = v & 0xFFF7;
+        p->lumpFlag = v & 0xFFF7;
         SeqNode_setSubByKind(2, 2);
     }
 }

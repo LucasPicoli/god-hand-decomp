@@ -3,6 +3,7 @@
 #include "godhand/libcdvd.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: sceCdLayerSearchFile */
 
@@ -18,12 +19,7 @@ extern struct sfdata D_0077C440;      /* _sf_data */
 
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
-extern int  SignalSema(int sema);
-extern void sceSifInitRpc(int mode);
 extern int  sceCdSync(int mode);
-extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);  /* sceSifBindRpc */
-extern void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
-
 
 __attribute__((section(".text.sceCdLayerSearchFile")))
 int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
@@ -48,7 +44,8 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     } while (0);
     if (b < 0) {
         while (1) {
-            if (sceSifBindRpc(D_0077C5C0, 0x80000597, 0) < 0) {
+            /* (sceSifClientData *): D_0077C5C0 is an int array here */
+            if (sceSifBindRpc((sceSifClientData *)D_0077C5C0, 0x80000597, 0) < 0) {
                 if (D_003F8650 > 0)
                     func_003B1F28(D_0045E1F0);
                 for (i = 0x100000; i != -1; i--)
@@ -73,7 +70,9 @@ int sceCdLayerSearchFile(sceCdlFILE *fp, const char *name, int layer)
     D_0077C440.layer = layer;
     D_0077C440.addr = &D_0077C440;
     func_003B2850(&D_0077C440, 0x12C);
-    if (sceSifCallRpc(D_0077C5C0, 0, 0, &D_0077C440, 0x12C, D_0077C580, 4, 0, 0) < 0) {
+    /* (sceSifClientData *): D_0077C5C0 is an int array here */
+    if (sceSifCallRpc((sceSifClientData *)D_0077C5C0, 0, 0, &D_0077C440, 0x12C, D_0077C580, 4, 0,
+        0) < 0) {
         SignalSema(D_003F8668);
         return 0;
     }

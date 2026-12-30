@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
+#include "godhand/mwsfd.h"
 
 extern void mwsfcre_AllFree(void *);
-extern void MWSFSVM_Error(void *);
 
 __attribute__((section(".text.ADXT_SetOutputMono")))
 void ADXT_SetOutputMono(int a0) {
@@ -126,18 +126,22 @@ __attribute__((section(".text.mwsfcre_MallocCompoWork")))
 int mwsfcre_MallocCompoWork(char *s0) {
     char *s1 = s0 + 8;
     int s2 = func_00346C10(*(int*)(s1 + 8), *(int*)(s1 + 0xC));
-    int r = func_00344568(s0, s2);
+    /* (int): r holds the address as an int; (MwsfdHn *): s0 is a char *, for its raw offsets */
+    int r = (int)func_00344568((MwsfdHn *)s0, s2);
     if (r == 0) {
-        MWSFSVM_Error(&D_00457650);
+        /* (const char *): the string is declared as an int here */
+        MWSFSVM_Error((const char *)&D_00457650);
         mwsfcre_AllFree(s0);
         return -1;
     }
     *(int*)(s0 + 0xAC) = r;
     *(int*)(s0 + 0xB0) = s2;
     if (MWSFTAG_IsUseAinfSj(s1) == 1) {
-        int r2 = func_00344568(s0, 0x20000);
+        /* (int): r2 holds the address as an int; (MwsfdHn *): s0 is a char * here */
+        int r2 = (int)func_00344568((MwsfdHn *)s0, 0x20000);
         if (r2 == 0) {
-            MWSFSVM_Error(&D_00457678);
+            /* (const char *): the string is declared as an int here */
+            MWSFSVM_Error((const char *)&D_00457678);
             mwsfcre_AllFree(s0);
             return -1;
         }

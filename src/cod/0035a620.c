@@ -1,11 +1,6 @@
 /* cygnus-2.96: SFTIM_VbIn, vblank-in: count the vblank and tick the timer of every active handle. */
-typedef struct {
-    int vcount;
-    char pad04[0x54 - 0x04];
-    void *hn[8];
-} SfdLibWork;
+#include "godhand/SfdLibWork.h"
 
-extern SfdLibWork D_003EE270;
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *hn);
 extern void sftim_HnVbIn(void *hn);
 

@@ -1,5 +1,5 @@
 #include "godhand/globals.h"
-extern char *GetD003EC7E0_3452B0(void);
+#include "godhand/mwsfsvr.h"
 extern int Forward3443E0_3443C8(void *p);
 extern void MWSFD_SetReqSvrBdrHn(int a0, int a1);
 extern int Forward33BBD8_348C78(void);
@@ -21,7 +21,7 @@ extern int Forward33BEC0_3489F0(void);
 __attribute__((section(".text.mwPlyFinishSfdFx")))
 void mwPlyFinishSfdFx(void)
 {
-    char *w = GetD003EC7E0_3452B0();
+    char *w = (char *)GetD003EC7E0_3452B0(); /* (char *): w is a char * here, for its raw offsets */
     int i;
     int n;
     int *p;

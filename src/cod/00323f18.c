@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
+#include "godhand/criSj.h"
 
 extern int DTX_CallUrpc(int a0, int a1, int a2, void *a3, int t0);
 extern int GetD003EE078_3463F8(void);
@@ -8,9 +9,7 @@ extern void mwrsc_WaitSprDmaEnd(void);
 extern int SprMem_save(int scratchpadOffset, int byteCount, void *destination);
 extern int SprMem_restore(void *source, int byteCount, int scratchpadOffset);
 extern void MWDMA_WaitEnd(int ch);
-extern void Forward33B658_33E678(void);
 extern void adxf_CloseSjStm(int *);
-extern void Forward33B670_33E690(void);
 
 /* Poll the URPC state once when not locked out: fetch the 8-byte reply into D_003E0748 and mark the poll done. */
 
@@ -80,7 +79,8 @@ __attribute__((section(".text.adxf_Stop")))
 int adxf_Stop(int *a0) {
     adxf_SetCmdHstry(5, 0, a0, -1, -1);
     if (a0 == 0) {
-        func_0033F130(&D_00451800);
+        /* (const char *): the string is declared as an int here */
+        func_0033F130((const char *)&D_00451800);
         return -3;
     }
     {
@@ -93,7 +93,8 @@ int adxf_Stop(int *a0) {
             return a0[5];
         }
         if (a0[1] == 0) {
-            func_0033F130(&D_00451828);
+            /* (const char *): the string is declared as an int here */
+            func_0033F130((const char *)&D_00451828);
             return -1;
         }
         ADXSTM_Stop(a0[1]);

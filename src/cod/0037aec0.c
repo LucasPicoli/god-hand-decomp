@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/fileBuf.h"
+#include "godhand/sndTiming.h"
 
 extern void func_00384350();
 extern void func_00384590();
@@ -10,7 +11,6 @@ extern void func_00384B10();
 extern char *D_003F2848[];
 extern char *D_003F2840[];
 extern char *D_003F2820[];
-extern short D_0076A790[];
 
 __attribute__((section(".text.func_00384198")))
 void func_00384198(unsigned char *a0)
@@ -121,7 +121,7 @@ __attribute__((section(".text.func_0037AEC0")))
 void func_0037AEC0(unsigned char *a0)
 {
     short *s0;
-    short *s1 = D_0076A790;
+    short *s1 = (short *)&D_0076A790; /* (short *): s1 is a short * here, for its raw offsets */
     int y;
     int k;
 

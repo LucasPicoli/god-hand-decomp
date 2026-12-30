@@ -1,4 +1,7 @@
 /* ee-2.9-991111 matched TU. */
+extern "C" {
+#include "godhand/newlibStdlib.h"
+}
 
 /* ee-2.9-991111 matched TU. */
 
@@ -1261,8 +1264,6 @@ struct LB2_jumps { char pad[0x30]; struct LB2_jt_ent __xsputn; };
 struct _IO_FILE_plus { char file[0x50]; struct LB2_jumps *vtable; };
 #define _IO_JUMPS(THIS) ((struct _IO_FILE_plus *) (THIS))->vtable
 #define _IO_sputn(FP, DATA, N) _IO_JUMPS(FP)->__xsputn.pfn (FP, DATA, N)
-extern "C" { unsigned int strlen(const char *); }
-
 /* Retail holds these literals once in the split .rodata blob. Reference
    the blob so this TU emits an EMPTY .rodata. */
 extern "C" {
