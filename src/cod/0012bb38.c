@@ -48,25 +48,10 @@ void FxObj_updateStateEffect(FxObj *self)
     }
 }
 
-/* Run the handler picked by the phase byte (one pointer-to-member record per phase), then rebuild the model parts. */
+extern cPmf D_003BDC60[];
 
-
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the vtable offset or function. */
-typedef struct PhaseMemFn {
-    short delta;
-    short index;
-    short vtOfs;
-    short pad6;
-} PhaseMemFn;
-
-typedef struct PhaseTbl {
-    PhaseMemFn e[1];
-} PhaseTbl;
-
-extern PhaseTbl D_003BDC60;
-
-
-
+/* Run the handler picked by the phase byte (one pointer-to-member record per phase), then rebuild
+   the model parts. */
 __attribute__((section(".text.func_001ADD20")))
 void func_001ADD20(cOmBase *self)
 {
@@ -77,16 +62,16 @@ void func_001ADD20(cOmBase *self)
     int type; int arg; int (*fp)(int); long entry;
 
     i8 = self->phase * 8;
-    e = (char *)&D_003BDC60 + i8;
+    e = (char *)D_003BDC60 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDC60 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDC60 + i8 + 4);
     }
-    f0 = D_003BDC60.e[self->phase].delta;
+    f0 = D_003BDC60[self->phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

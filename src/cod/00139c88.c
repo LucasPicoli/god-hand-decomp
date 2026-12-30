@@ -36,18 +36,11 @@ void cMc_taskBody(void) {
 /* Per-frame camera step: unless the system word D_00747A78 has bit 31 or bit
  * 23 set, run the state handler picked by the state word at 0x520 from a
  * copy of the 2-entry table D_0041D970 (entry layout as in the object state
- * tables: adjustment, selector, table offset), then compute the view rotation
+ * tables: delta, index, delta2 or function), then compute the view rotation
  * into a vector and copy it to 0x220. */
 
-typedef struct StateEntry {
-    short adjust;                       /* 0x0 */
-    short selector;                     /* 0x2 */
-    short tableOff;                     /* 0x4 */
-    short pad6;
-} StateEntry;
-
 typedef struct StateTable {
-    StateEntry e[2];
+    cPmf e[2];
 } StateTable;
 
 #define SYS_NO_CAMERA  0x800000
@@ -80,7 +73,7 @@ void cCamera_stepState(char *s1)
     } else {
         fp = *(int (**)(int))((char *)&tbl + i8 + 4);
     }
-    f0 = tbl.e[*(int *)(s1 + 0x520)].adjust;
+    f0 = tbl.e[*(int *)(s1 + 0x520)].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

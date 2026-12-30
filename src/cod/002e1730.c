@@ -4,10 +4,10 @@
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 
-struct VtEnt { short delta; short index; void *pfn; };
-
+/* Run o's method 16. casts: cVtEnt's pfn is untyped; 0xF0 is o's vtable pointer. */
 #define VCALL16(o) \
-    ((void (*)(void *))(*(struct VtEnt **)((o) + 0xF0))[16].pfn)((o) + (*(struct VtEnt **)((o) + 0xF0))[16].delta)
+    ((void (*)(void *))(*(cVtEnt **)((o) + 0xF0))[16].pfn) \
+        ((o) + (*(cVtEnt **)((o) + 0xF0))[16].delta)
 
 __attribute__((section(".text.func_002E1730")))
 void func_002E1730(void *a0)

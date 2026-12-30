@@ -15,7 +15,7 @@ void cDamageUnit_SetDamageCollRadius(cDamageUnit *self, int id, float radius)
     do {
         if (node->id == id) {
             cCollisionShape *shape = node->unit->shape;
-            cDamageVtEnt *ent = &shape->vt[CCOLLISION_SHAPE_SETRADIUS];
+            cVtEnt *ent = &shape->vt[CCOLLISION_SHAPE_SETRADIUS];
             ((void (*)(void *, float))ent->pfn)((char *)shape + ent->delta, radius);
             return;
         }

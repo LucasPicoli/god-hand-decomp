@@ -53,14 +53,6 @@ void Slot1_blinkMarks(Slot1 *self)
 #define OM_OFFSET_PHASE  0x2F5          /* phase byte, read through the raw offset as retail does */
 #define OM_PHASE(s)      (*(unsigned char *)((s) + OM_OFFSET_PHASE))
 
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the function or the vtable offset. */
-typedef struct PhaseMemFn {
-    short delta;                        /* 0x0 added to the object pointer */
-    short index;                        /* 0x2 vtable slot, -1 when 0x4 holds a plain function */
-    short vtOfs;                        /* 0x4 offset of the vtable pointer in the object */
-    short pad6;
-} PhaseMemFn;
-
 typedef struct { char b[0x10]; } PhaseTbl;
 
 extern PhaseTbl D_00448768;
@@ -68,7 +60,7 @@ extern PhaseTbl D_00448768;
 __attribute__((section(".text.cOmBase_runPhaseHandler")))
 void cOmBase_runPhaseHandler(char *s0)
 {
-    PhaseMemFn tbl[2];
+    cPmf tbl[2];
     char *e;
     int i8;
     int f0;

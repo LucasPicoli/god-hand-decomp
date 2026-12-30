@@ -50,14 +50,13 @@ next: ;
     }
 }
 
-struct Entry_00288930 { short f0; short f2; short f4; short f6; };
 typedef struct { char b[0x18]; } Blob18;
 extern Blob18 D_00448C78;
 
 __attribute__((section(".text.func_00288930")))
 void func_00288930(cEma2 *s0)
 {
-    struct Entry_00288930 tbl[3];
+    cPmf tbl[3];
     char *e;
     int i8;
     int f0;
@@ -84,7 +83,7 @@ void func_00288930(cEma2 *s0)
     } else {
         fp = *(int (**)(int))((char *)tbl + i8 + 4);
     }
-    f0 = tbl[s0->base.phase].f0;
+    f0 = tbl[s0->base.phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

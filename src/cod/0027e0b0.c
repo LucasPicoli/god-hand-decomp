@@ -18,16 +18,7 @@ extern void func_0027EDF0(void *self);
 #define PHASE_OBJ_STATE  0x2F4
 #define PHASE_OBJ_RATE   0x5A8         /* speed rate float, past what cOmBase names */
 
-/* One phase entry: this-adjust, method index (or negative: inline handler), table offset in the object. */
-typedef struct PhaseEnt {
-    short adjust;                       /* 0x00 */
-    short index;                        /* 0x02 */
-    short tableOff;                     /* 0x04 */
-    short unk06;
-} PhaseEnt;
-typedef struct PhaseTable { PhaseEnt e[1]; } PhaseTable;
-
-extern PhaseTable D_003BFE70;
+extern cPmf D_003BFE70[];
 
 /* The enemy past cOmBase: the speed rate, the squared distance to the player and the 0x448 IK block. */
 typedef struct PhaseEm {
@@ -56,16 +47,16 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     func_0027E228(self);
     cModel_ScrollTexture(self, *(float *)(s0 + PHASE_OBJ_RATE));
     i8 = *(unsigned char *)(s0 + PHASE_OBJ_STATE) * 8;
-    e = (char *)&D_003BFE70 + i8;
+    e = (char *)D_003BFE70 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BFE70 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BFE70 + i8 + 4);
     }
-    f0 = D_003BFE70.e[*(unsigned char *)(s0 + PHASE_OBJ_STATE)].adjust;
+    f0 = D_003BFE70[*(unsigned char *)(s0 + PHASE_OBJ_STATE)].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

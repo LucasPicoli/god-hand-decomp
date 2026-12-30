@@ -158,20 +158,12 @@ void func_001B55A0(HandleSet *self) {
 
 #define PHASE_NUM  1
 
-/* One phase entry: this-adjust, method index (or -1), table offset in the object, or the inline handler. */
-typedef struct PhaseEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler is inline */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} PhaseEnt;
-
 typedef struct { char b[0x8]; } PhaseTbl;
 extern PhaseTbl D_00448DF8;             /* the entry */
 
 __attribute__((section(".text.cEm00_tickPhaseDispatch1")))
 void cEm00_tickPhaseDispatch1(cEm00 *self) {
-    PhaseEnt tbl[PHASE_NUM];
+    cPmf tbl[PHASE_NUM];
     char *e;
     int i8;
     int f0;

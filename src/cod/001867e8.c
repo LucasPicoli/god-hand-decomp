@@ -18,25 +18,15 @@ extern void cOmDoor_setObjCollision(void *self);
 
 
 
-
-
-
 /* Mode tick: dispatch the handler named by the object's mode, then sync. An entry with a non-negative index takes the handler from a method table found through the object; a negative one holds it inline. */
 #define MODE_NUM  4
-
-typedef struct ModeEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler inline at +4 */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} ModeEnt;
 
 typedef struct { char b[0x20]; } ModeTbl;
 extern ModeTbl D_004236E0;              /* the four entries */
 
 __attribute__((section(".text.cOmBase_tickModeTableB")))
 void cOmBase_tickModeTableB(cOmBase *self) {
-    ModeEnt tbl[MODE_NUM];
+    cPmf tbl[MODE_NUM];
     char *e;
     int i8;
     int f0;

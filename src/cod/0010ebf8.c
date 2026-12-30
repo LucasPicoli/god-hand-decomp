@@ -17,8 +17,6 @@ extern void func_001B48E0(void *a0);
 extern void func_001B54E8(void *a0);
 extern void func_001B76D8(void *a0);
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 static __inline__ long inrange(unsigned short k, int lo, int hi)
 {
     long c;
@@ -243,9 +241,7 @@ void func_00241C18(void *a0)
     }
 }
 
-struct Entry_001B4068 { short f0; short f2; short f4; short f6; };
-struct Table_001B4068 { struct Entry_001B4068 e[1]; };
-extern struct Table_001B4068 D_003BDD38;
+extern cPmf D_003BDD38[];
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
@@ -285,16 +281,16 @@ void func_001B4068(void *a0)
         int type; int arg; int (*fp)(int); long entry;
 
         i8 = s0->mode * 8;
-        e = (char *)&D_003BDD38 + i8;
+        e = (char *)D_003BDD38 + i8;
         type = *(short *)(e + 2);
         if (type >= 0) {
             int base = *(int *)((char *)s0 + *(short *)(e + 4));
             entry = *(long *)(base + type * 8 - 8);
             fp = (int (*)(int))(int)(entry >> 32);
         } else {
-            fp = *(int (**)(int))((char *)&D_003BDD38 + i8 + 4);
+            fp = *(int (**)(int))((char *)D_003BDD38 + i8 + 4);
         }
-        f0 = D_003BDD38.e[s0->mode].f0;
+        f0 = D_003BDD38[s0->mode].delta;
         if (type >= 0)
             arg = (short)entry + f0;
         else

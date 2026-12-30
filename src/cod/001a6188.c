@@ -8,12 +8,7 @@ extern void func_001B76D8(void *a0);
 extern struct Table_1A D_004273C0;
 extern struct Table_1B D_00429258;
 
-struct Entry_1A { short f0; unsigned short type; unsigned short f4; short f6; };
-struct Table_1A { struct Entry_1A e[4]; };
-
-
-
-
+struct Table_1A { cPmf e[4]; };
 
 __attribute__((section(".text.func_001A6188")))
 void func_001A6188(void *a0)
@@ -36,7 +31,7 @@ void func_001A6188(void *a0)
     } else {
         fp = *(int (**)(int))((char *)&buf + i8 + 4);
     }
-    f0 = buf.e[s0->mode].f0;
+    f0 = buf.e[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -49,11 +44,7 @@ void func_001A6188(void *a0)
     func_001B76D8(s0);
 }
 
-struct Entry_1B { short f0; unsigned short type; unsigned short f4; short f6; };
-struct Table_1B { struct Entry_1B e[4]; };
-
-
-
+struct Table_1B { cPmf e[4]; };
 
 __attribute__((section(".text.func_001BC0A0")))
 void func_001BC0A0(void *a0)
@@ -79,7 +70,7 @@ void func_001BC0A0(void *a0)
     } else {
         fp = *(int (**)(int))((char *)&buf + i8 + 4);
     }
-    f0 = buf.e[s0->mode].f0;
+    f0 = buf.e[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

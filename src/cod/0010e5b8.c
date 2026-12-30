@@ -14,8 +14,6 @@
 #include "godhand/player.h"
 #include "godhand/gameWork.h"
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 static __inline__ long inrange(unsigned short k, int lo, int hi)
 {
     long c;
@@ -65,7 +63,7 @@ void func_0010E5B8(void *a0)
         *(int *)((char *)s1 + 0x15B4) = 0;
         e2 = *(char **)((char *)s1 + 0x640);
         if (e2 != 0) {
-            struct VtEnt *vt = *(struct VtEnt **)(e2 + 0x214);
+            cVtEnt *vt = *(cVtEnt **)(e2 + 0x214);
             float *pos = *(float **)((char *)s1 + 0xF0);
             void *r = ((void *(*)(void *))vt[13].pfn)(e2 + vt[13].delta);
             float d = capVu0MagnitudeXZ(pos, r) - 1.20000005f;
@@ -148,7 +146,7 @@ void func_0010E5B8(void *a0)
         {
             char *e = *(char **)((char *)s1 + 0x640);
             if (e != 0) {
-                struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
+                cVtEnt *vt = *(cVtEnt **)(e + 0x214);
                 cVec *pos = *(cVec **)((char *)s1 + 0xF0); /* the position pointer at 0xF0 */
                 void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
                 if (capVu0MagnitudeSqXZ(&pos->x, r) < 1.21000004f) {

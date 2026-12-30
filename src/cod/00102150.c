@@ -219,9 +219,7 @@ void func_00102418(void *a0)
     }
 }
 
-struct Entry_00102150 { short f0; short f2; short f4; short f6; };
-struct Table_00102150 { struct Entry_00102150 e[1]; };
-extern struct Table_00102150 D_003BC748;
+extern cPmf D_003BC748[];
 
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
@@ -250,16 +248,16 @@ void func_00102150(void *a0)
         int type; int arg; int (*fp)(int); long entry;
 
         i8 = s1->mode * 8;
-        e = (char *)&D_003BC748 + i8;
+        e = (char *)D_003BC748 + i8;
         type = *(short *)(e + 2);
         if (type >= 0) {
             int base = *(int *)((char *)s1 + *(short *)(e + 4));
             entry = *(long *)(base + type * 8 - 8);
             fp = (int (*)(int))(int)(entry >> 32);
         } else {
-            fp = *(int (**)(int))((char *)&D_003BC748 + i8 + 4);
+            fp = *(int (**)(int))((char *)D_003BC748 + i8 + 4);
         }
-        f0 = D_003BC748.e[s1->mode].f0;
+        f0 = D_003BC748[s1->mode].delta;
         if (type >= 0)
             arg = (short)entry + f0;
         else

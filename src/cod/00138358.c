@@ -104,20 +104,12 @@ void cOmDamaged_switchOff(cOm15 *self) {
 #define MODE_NUM  4
 #define ACTOR_NO_POST  0x381            /* this actor skips the first post step */
 
-/* One mode entry: this-adjust, method index (or negative: handler is inline), table offset in the object. */
-typedef struct ModeEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler inline at +4 */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} ModeEnt;
-
 typedef struct { char b[0x20]; } ModeTbl;
 extern ModeTbl D_00429C60;              /* the four entries */
 
 __attribute__((section(".text.cOmBase_tickModeTableSkip381")))
 void cOmBase_tickModeTableSkip381(cOmBase *self) {
-    ModeEnt tbl[MODE_NUM];
+    cPmf tbl[MODE_NUM];
     char *e;
     int i8;
     int f0;

@@ -6,7 +6,7 @@ __attribute__((section(".text.func_001FD9D8")))
 int func_001FD9D8(cDamageUnit *self, const struct cMatrix *mtx, const cVec *ofs,
                   const cVec *rot, const cVec *size)
 {
-    const cDamageVtEnt *ent;
+    const cVtEnt *ent;
     cDamageNode *node;
     cDamageNode *last;
     int result;

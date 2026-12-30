@@ -10,22 +10,8 @@
 extern int cCamManager_isCk_CamClass(void *mgr, int cls);
 extern void func_001325A0(void *self, cVec *pos);
 
-typedef struct VtEnt {
-    short delta;
-    short index;
-    void (*pfn)(void *self, int a, int b);
-} VtEnt;
-
-/* The same slot read as a one-argument method. */
-typedef struct VtEnt1 {
-    short delta;
-    short index;
-    void (*pfn)(void *self);
-} VtEnt1;
-
 /* A body's method table; cCollisionScroll.h leaves it untyped. */
-#define BODY_VT(n)  ((const VtEnt *)(n)->vt)
-#define BODY_VT1(n) ((const VtEnt1 *)(n)->vt)
+#define BODY_VT(n)  ((const cVtEnt *)(n)->vt)
 
 #define SYSFLAG_FOLLOW_CAM   0x8000000  /* GameSys.flags */
 #define CAMCLASS_FOLLOW      0x10
@@ -42,7 +28,8 @@ void ListOwner_updateFollowFocus(cCollisionScroll *self)
 
     n = self->firstBody;
     while (n != 0) {
-        BODY_VT1(n)[3].pfn((char *)n + BODY_VT(n)[3].delta);
+        /* cast: cVtEnt's pfn is untyped */
+        ((void (*)(void *))BODY_VT(n)[3].pfn)((char *)n + BODY_VT(n)[3].delta);
         n = n->next;
     }
     if ((D_00747A2C.flags & SYSFLAG_FOLLOW_CAM) != 0) {
@@ -62,7 +49,8 @@ void ListOwner_updateFollowFocus(cCollisionScroll *self)
         func_001325A0(self, &pos);
         n = self->firstBody;
         while (n != 0) {
-            BODY_VT(n)[2].pfn((char *)n + BODY_VT(n)[2].delta, 0, 0);
+            /* cast: cVtEnt's pfn is untyped */
+            ((void (*)(void *, int, int))BODY_VT(n)[2].pfn)((char *)n + BODY_VT(n)[2].delta, 0, 0);
             n = n->next;
         }
     }

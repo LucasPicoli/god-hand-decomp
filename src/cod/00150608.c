@@ -40,23 +40,21 @@ extern void func_0031C900(int);
 extern void SetFields_4_And_8_1FE6B8(void *, void *, int);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
-extern struct Table_00171200 D_003BD9F0;
-extern struct Table_0017BA28 D_003BDA40;
-extern struct Table_0017ED00 D_003BDA88;
-extern struct Table_00182A18 D_003BDB20;
-extern struct Table_001841E8 D_003BDB38;
-extern struct Table_00195F18 D_003BDB68;
-extern struct Table_001A85B8 D_003BDBD0;
-extern struct Table_001A8A70 D_003BDBF0;
-extern struct Table_001B3800 D_003BDD20;
-extern struct Table_001B6968 D_003BDD78;
-extern struct Table_001BD6B0 D_003BDDC8;
-extern struct Table_001BE950 D_003BDE08;
-extern struct Table_001BF518 D_003BDE30;
+extern cPmf D_003BD9F0[];
+extern cPmf D_003BDA40[];
+extern cPmf D_003BDA88[];
+extern cPmf D_003BDB20[];
+extern cPmf D_003BDB38[];
+extern cPmf D_003BDB68[];
+extern cPmf D_003BDBD0[];
+extern cPmf D_003BDBF0[];
+extern cPmf D_003BDD20[];
+extern cPmf D_003BDD78[];
+extern cPmf D_003BDDC8[];
+extern cPmf D_003BDE08[];
+extern cPmf D_003BDE30[];
 
 /* sn-2.95.3-136 matched TU. */
-
-
 
 __attribute__((section(".text.func_001D5360")))
 void func_001D5360(void *a0, unsigned char a1) {
@@ -472,14 +470,6 @@ void func_0028FF80(int enable, int id) {
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-struct Entry_00171200 { short f0; short f2; short f4; short f6; };
-struct Table_00171200 { struct Entry_00171200 e[1]; };
-
-
 __attribute__((section(".text.func_00171200")))
 void func_00171200(void *a0)
 {
@@ -490,16 +480,16 @@ void func_00171200(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BD9F0 + i8;
+    e = (char *)D_003BD9F0 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BD9F0 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BD9F0 + i8 + 4);
     }
-    f0 = D_003BD9F0.e[s0->mode].f0;
+    f0 = D_003BD9F0[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -510,14 +500,6 @@ void func_00171200(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_0017BA28 { short f0; short f2; short f4; short f6; };
-struct Table_0017BA28 { struct Entry_0017BA28 e[1]; };
-
 
 __attribute__((section(".text.func_0017BA28")))
 void func_0017BA28(void *a0)
@@ -529,16 +511,16 @@ void func_0017BA28(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDA40 + i8;
+    e = (char *)D_003BDA40 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDA40 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDA40 + i8 + 4);
     }
-    f0 = D_003BDA40.e[s0->mode].f0;
+    f0 = D_003BDA40[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -549,14 +531,6 @@ void func_0017BA28(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_0017ED00 { short f0; short f2; short f4; short f6; };
-struct Table_0017ED00 { struct Entry_0017ED00 e[1]; };
-
 
 __attribute__((section(".text.func_0017ED00")))
 void func_0017ED00(void *a0)
@@ -568,16 +542,16 @@ void func_0017ED00(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDA88 + i8;
+    e = (char *)D_003BDA88 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDA88 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDA88 + i8 + 4);
     }
-    f0 = D_003BDA88.e[s0->mode].f0;
+    f0 = D_003BDA88[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -588,14 +562,6 @@ void func_0017ED00(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_00182A18 { short f0; short f2; short f4; short f6; };
-struct Table_00182A18 { struct Entry_00182A18 e[1]; };
-
 
 __attribute__((section(".text.func_00182A18")))
 void func_00182A18(void *a0)
@@ -607,16 +573,16 @@ void func_00182A18(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDB20 + i8;
+    e = (char *)D_003BDB20 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDB20 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDB20 + i8 + 4);
     }
-    f0 = D_003BDB20.e[s0->mode].f0;
+    f0 = D_003BDB20[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -627,14 +593,6 @@ void func_00182A18(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001841E8 { short f0; short f2; short f4; short f6; };
-struct Table_001841E8 { struct Entry_001841E8 e[1]; };
-
 
 __attribute__((section(".text.func_001841E8")))
 void func_001841E8(void *a0)
@@ -646,16 +604,16 @@ void func_001841E8(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDB38 + i8;
+    e = (char *)D_003BDB38 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDB38 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDB38 + i8 + 4);
     }
-    f0 = D_003BDB38.e[s0->mode].f0;
+    f0 = D_003BDB38[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -666,14 +624,6 @@ void func_001841E8(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_00195F18 { short f0; short f2; short f4; short f6; };
-struct Table_00195F18 { struct Entry_00195F18 e[1]; };
-
 
 __attribute__((section(".text.func_00195F18")))
 void func_00195F18(void *a0)
@@ -685,16 +635,16 @@ void func_00195F18(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDB68 + i8;
+    e = (char *)D_003BDB68 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDB68 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDB68 + i8 + 4);
     }
-    f0 = D_003BDB68.e[s0->mode].f0;
+    f0 = D_003BDB68[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -705,14 +655,6 @@ void func_00195F18(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001A85B8 { short f0; short f2; short f4; short f6; };
-struct Table_001A85B8 { struct Entry_001A85B8 e[1]; };
-
 
 __attribute__((section(".text.func_001A85B8")))
 void func_001A85B8(void *a0)
@@ -724,16 +666,16 @@ void func_001A85B8(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDBD0 + i8;
+    e = (char *)D_003BDBD0 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDBD0 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDBD0 + i8 + 4);
     }
-    f0 = D_003BDBD0.e[s0->mode].f0;
+    f0 = D_003BDBD0[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -744,14 +686,6 @@ void func_001A85B8(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001A8A70 { short f0; short f2; short f4; short f6; };
-struct Table_001A8A70 { struct Entry_001A8A70 e[1]; };
-
 
 __attribute__((section(".text.func_001A8A70")))
 void func_001A8A70(void *a0)
@@ -763,16 +697,16 @@ void func_001A8A70(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDBF0 + i8;
+    e = (char *)D_003BDBF0 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDBF0 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDBF0 + i8 + 4);
     }
-    f0 = D_003BDBF0.e[s0->mode].f0;
+    f0 = D_003BDBF0[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -783,14 +717,6 @@ void func_001A8A70(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001B3800 { short f0; short f2; short f4; short f6; };
-struct Table_001B3800 { struct Entry_001B3800 e[1]; };
-
 
 __attribute__((section(".text.func_001B3800")))
 void func_001B3800(void *a0)
@@ -802,16 +728,16 @@ void func_001B3800(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDD20 + i8;
+    e = (char *)D_003BDD20 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDD20 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDD20 + i8 + 4);
     }
-    f0 = D_003BDD20.e[s0->mode].f0;
+    f0 = D_003BDD20[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -822,14 +748,6 @@ void func_001B3800(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001B6968 { short f0; short f2; short f4; short f6; };
-struct Table_001B6968 { struct Entry_001B6968 e[1]; };
-
 
 __attribute__((section(".text.func_001B6968")))
 void func_001B6968(void *a0)
@@ -841,16 +759,16 @@ void func_001B6968(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDD78 + i8;
+    e = (char *)D_003BDD78 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDD78 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDD78 + i8 + 4);
     }
-    f0 = D_003BDD78.e[s0->mode].f0;
+    f0 = D_003BDD78[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -861,14 +779,6 @@ void func_001B6968(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001BD6B0 { short f0; short f2; short f4; short f6; };
-struct Table_001BD6B0 { struct Entry_001BD6B0 e[1]; };
-
 
 __attribute__((section(".text.func_001BD6B0")))
 void func_001BD6B0(void *a0)
@@ -880,16 +790,16 @@ void func_001BD6B0(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDDC8 + i8;
+    e = (char *)D_003BDDC8 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDDC8 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDDC8 + i8 + 4);
     }
-    f0 = D_003BDDC8.e[s0->mode].f0;
+    f0 = D_003BDDC8[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -900,14 +810,6 @@ void func_001BD6B0(void *a0)
 }
 
 /* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-struct Entry_001BE950 { short f0; short f2; short f4; short f6; };
-struct Table_001BE950 { struct Entry_001BE950 e[1]; };
-
 
 __attribute__((section(".text.func_001BE950")))
 void func_001BE950(void *a0)
@@ -919,16 +821,16 @@ void func_001BE950(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDE08 + i8;
+    e = (char *)D_003BDE08 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDE08 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDE08 + i8 + 4);
     }
-    f0 = D_003BDE08.e[s0->mode].f0;
+    f0 = D_003BDE08[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -940,14 +842,6 @@ void func_001BE950(void *a0)
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-struct Entry_001BF518 { short f0; short f2; short f4; short f6; };
-struct Table_001BF518 { struct Entry_001BF518 e[1]; };
-
-
 __attribute__((section(".text.func_001BF518")))
 void func_001BF518(void *a0)
 {
@@ -958,16 +852,16 @@ void func_001BF518(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDE30 + i8;
+    e = (char *)D_003BDE30 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDE30 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDE30 + i8 + 4);
     }
-    f0 = D_003BDE30.e[s0->mode].f0;
+    f0 = D_003BDE30[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

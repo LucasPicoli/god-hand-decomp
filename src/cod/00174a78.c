@@ -6,8 +6,7 @@ extern void cOmBase_updateWithHitRecord(void *a0);
 extern void func_001B76D8(void *a0);
 extern struct Table_func_00174A78 D_004210B0;
 
-struct Entry_func_00174A78 { short f0; unsigned short type; unsigned short f4; short f6; };
-struct Table_func_00174A78 { struct Entry_func_00174A78 e[4]; };
+struct Table_func_00174A78 { cPmf e[4]; };
 
 __attribute__((section(".text.func_00174A78")))
 void func_00174A78(void *a0)
@@ -32,7 +31,7 @@ void func_00174A78(void *a0)
         } else {
             fp = *(int (**)(int))((char *)&buf + i8 + 4);
         }
-        f0 = buf.e[s0->mode].f0;
+        f0 = buf.e[s0->mode].delta;
         if (type >= 0)
             arg = (short)entry + f0;
         else

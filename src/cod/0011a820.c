@@ -184,18 +184,6 @@ void cGameObjTurn_stepTurn(cGameObjTurn *self) {
 
 #define PHASE_NUM  0x26
 
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the vtable offset or function. */
-typedef struct PhaseMemFn {
-    short delta;
-    short index;
-    short vtOfs;
-    short pad6;
-} PhaseMemFn;
-
-typedef struct PhaseTbl {
-    PhaseMemFn e[1];
-} PhaseTbl;
-
 /* A cOmBase object with a handler table indexed by its phase byte. */
 typedef struct cOmPhased {
     cOmBase base;
@@ -203,7 +191,7 @@ typedef struct cOmPhased {
     unsigned char unk1603;              /* 0x1603 */
 } cOmPhased;
 
-extern PhaseTbl D_003BD328;
+extern cPmf D_003BD328[];
 extern void Obj0000_Clear_Fields_640_648_124E58(cOmPhased *self);
 
 /* The player's mode-1 handler, entry 1 of the mode table D_003BD0B8. Reset the object, clamp the phase byte into the
@@ -227,16 +215,16 @@ void StepPlayerMode1ByPhase_11A820(cOmPhased *self)
         self->base.phase = 0;
     }
     i8 = self->base.phase * 8;
-    e = (char *)&D_003BD328 + i8;
+    e = (char *)D_003BD328 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BD328 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BD328 + i8 + 4);
     }
-    f0 = D_003BD328.e[self->base.phase].delta;
+    f0 = D_003BD328[self->base.phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

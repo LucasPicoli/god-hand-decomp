@@ -8,16 +8,7 @@ extern void func_001B76D8(void *a0);
 #define PHASE_OBJ_STATE   0x2F4         /* state byte: index into the phase table */
 #define PHASE_OBJ_RATE    0x5A8         /* speed rate float */
 
-/* One phase entry: this-adjust, method index (or negative: inline handler), table offset in the object. */
-typedef struct PhaseEnt {
-    short adjust;                       /* 0x00 */
-    short index;                        /* 0x02 */
-    short tableOff;                     /* 0x04 */
-    short unk06;
-} PhaseEnt;
-typedef struct PhaseTable { PhaseEnt e[1]; } PhaseTable;
-
-extern PhaseTable D_003BDDA8;
+extern cPmf D_003BDDA8[];
 
 #define PHASE_OBJ_COLL_A  0x600         /* damage collision units, switched off every tick */
 #define PHASE_OBJ_COLL_B  0x608
@@ -42,16 +33,16 @@ void EmPhaseCollOff_update(void *a0)
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     *(float *)(s0 + PHASE_OBJ_RATE) = rate;
     i8 = *(unsigned char *)(s0 + PHASE_OBJ_STATE) * 8;
-    e = (char *)&D_003BDDA8 + i8;
+    e = (char *)D_003BDDA8 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDDA8 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDDA8 + i8 + 4);
     }
-    f0 = D_003BDDA8.e[*(unsigned char *)(s0 + PHASE_OBJ_STATE)].adjust;
+    f0 = D_003BDDA8[*(unsigned char *)(s0 + PHASE_OBJ_STATE)].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

@@ -18,10 +18,9 @@ extern int cIDBase_release(void *idBase);
 
 /* Calls the object's own method at vtable slot 0x10, unless the object
  * has the 0x10000 flag set. */
-typedef struct VtEnt { short delta; short pad; void (*fn)(void *self); } VtEnt;
 typedef struct Obj002FBE88 {
     char unk000[0xF0];
-    VtEnt *vt;                          /* 0x0F0 method table; the call uses entry 2 */
+    cVtEnt *vt;                          /* 0x0F0 method table; the call uses entry 2 */
     char unk0F4[0x11C - 0xF4];
     unsigned int flags;                 /* 0x11C */
 } Obj002FBE88;
@@ -29,12 +28,13 @@ typedef struct Obj002FBE88 {
 __attribute__((section(".text.func_002FBE88")))
 void func_002FBE88(Obj002FBE88 *self)
 {
-    VtEnt *vt;
+    cVtEnt *vt;
     if (self->flags & 0x10000) {
         return;
     }
     vt = self->vt;
-    vt[2].fn((char *)self + vt[2].delta);
+    /* cast: cVtEnt's pfn is untyped */
+    ((void (*)(void *))vt[2].pfn)((char *)self + vt[2].delta);
 }
 
 /* Steps the manager's state, then moves the current camera unless the

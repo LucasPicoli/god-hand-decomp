@@ -24,14 +24,8 @@ typedef struct ProbeData {
 } ProbeData;
 
 /* A node with a method table at 0xF0 (index 10 is its refresh hook). */
-typedef struct ProbeVtEnt {
-    short delta;
-    short index;
-    void (*pfn)(void *self);
-} ProbeVtEnt;
-
 typedef struct ProbeNode {
-    cNode base;                 /* 0x000 base.vt is a ProbeVtEnt table */
+    cNode base;                 /* 0x000 base.vt is a cVtEnt table */
     char unkF4[0x1C];
     ProbeData *data;            /* 0x110 */
 } ProbeNode;
@@ -59,11 +53,12 @@ int ProbeNode_dropToGround(ProbeNode *self)
     cVec to;                            /* sp+0x50 */
     cVec hit;                           /* sp+0x60 */
     float depth;
-    ProbeVtEnt *vt;
+    cVtEnt *vt;
 
     depth = probeDepth(self->data->depth);
     vt = self->base.vt;
-    vt[10].pfn((char *)self + vt[10].delta);
+    /* cast: cVtEnt's pfn is untyped */
+    ((void (*)(void *))vt[10].pfn)((char *)self + vt[10].delta);
     StoreVecFromFieldB0_2B6160(&pos, self);
     VU0_LQC2(4, &pos, 0);
     VU0_SQC2(4, FRAME, 0x40);

@@ -14,17 +14,10 @@ extern void func_001C0450(void *);
 extern void cModel_ScrollTexture(void *a0, float f);
 extern void *SetField214PtrThenInit_1B6F38(void *a, void *b);
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001788A0 { short f0; short f2; short f4; short f6; };
-struct Table_func_001788A0 { struct Entry_func_001788A0 e[1]; };
+extern cPmf D_003BDA08[];
 
-
-
-
-extern struct Table_func_001788A0 D_003BDA08;
-
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseThenCalcPartsB")))
 void UpdatePhaseThenCalcPartsB(void *a0)
 {
@@ -35,16 +28,16 @@ void UpdatePhaseThenCalcPartsB(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDA08 + i8;
+    e = (char *)D_003BDA08 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDA08 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDA08 + i8 + 4);
     }
-    f0 = D_003BDA08.e[s0->mode].f0;
+    f0 = D_003BDA08[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -57,17 +50,10 @@ void UpdatePhaseThenCalcPartsB(void *a0)
     cModel_calcWorldParts((cModel *)s0);
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001B0468 { short f0; short f2; short f4; short f6; };
-struct Table_func_001B0468 { struct Entry_func_001B0468 e[1]; };
+extern cPmf D_003BDC98[];
 
-
-
-
-extern struct Table_func_001B0468 D_003BDC98;
-
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseWithHitCheck")))
 void UpdatePhaseWithHitCheck(void *a0)
 {
@@ -78,16 +64,16 @@ void UpdatePhaseWithHitCheck(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDC98 + i8;
+    e = (char *)D_003BDC98 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDC98 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDC98 + i8 + 4);
     }
-    f0 = D_003BDC98.e[s0->mode].f0;
+    f0 = D_003BDC98[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -98,16 +84,10 @@ void UpdatePhaseWithHitCheck(void *a0)
     func_001B76D8(s0);
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001C0378 { short f0; short f2; short f4; short f6; };
-struct Table_func_001C0378 { struct Entry_func_001C0378 e[1]; };
+extern cPmf D_003BDE40[];
 
-
-
-
-extern struct Table_func_001C0378 D_003BDE40;
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseConditionalSync")))
 void UpdatePhaseConditionalSync(void *a0)
 {
@@ -118,16 +98,16 @@ void UpdatePhaseConditionalSync(void *a0)
     int type; int arg; void (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDE40 + i8;
+    e = (char *)D_003BDE40 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (void (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(void (**)(int))((char *)&D_003BDE40 + i8 + 4);
+        fp = *(void (**)(int))((char *)D_003BDE40 + i8 + 4);
     }
-    f0 = D_003BDE40.e[s0->mode].f0;
+    f0 = D_003BDE40[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -140,20 +120,10 @@ void UpdatePhaseConditionalSync(void *a0)
     func_001B76D8(s0);
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001AEDB0 { short f0; short f2; short f4; short f6; };
-struct Table_func_001AEDB0 { struct Entry_func_001AEDB0 e[1]; };
+extern cPmf D_003BDC68[];
 
-
-
-
-extern struct Table_func_001AEDB0 D_003BDC68;
-
-
-
-
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseWithScroll")))
 void UpdatePhaseWithScroll(void *a0)
 {
@@ -165,16 +135,16 @@ void UpdatePhaseWithScroll(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDC68 + i8;
+    e = (char *)D_003BDC68 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDC68 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDC68 + i8 + 4);
     }
-    f0 = D_003BDC68.e[s0->mode].f0;
+    f0 = D_003BDC68[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

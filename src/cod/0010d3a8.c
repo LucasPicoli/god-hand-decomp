@@ -17,8 +17,6 @@
 
 extern int D_003BC7D0[][5];
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 #define F(o, T) (*(T *)((char *)s1 + (o)))
 /* pl00 fields the header does not name yet (inside its unk5E8 pad and past 0x1590). */
 #define MOVE        F(0x5E8, unsigned int)   /* the combo move being run */
@@ -54,7 +52,7 @@ void pl00_stepChargePunch(void *a0)
         e = (char *)pl->held;
         pl->unk1588 = 0.0f;
         if (e != 0) {
-            struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
+            cVtEnt *vt = *(cVtEnt **)(e + 0x214);
             float *pos = *(float **)((char *)s1 + 0xF0);
             void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
             float d = capVu0MagnitudeXZ(pos, r) - 1.20000005f;
@@ -244,7 +242,7 @@ void pl00_stepChargePunch(void *a0)
         {
             char *e = (char *)pl->held;
             if (e != 0 && s1->stepArg == 0) {
-                struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
+                cVtEnt *vt = *(cVtEnt **)(e + 0x214);
                 cVec *pos = *(cVec **)((char *)s1 + 0xF0); /* the position pointer at 0xF0 */
                 void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
                 if (capVu0MagnitudeSqXZ(&pos->x, r) < 1.21000004f) {

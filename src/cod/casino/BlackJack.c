@@ -15,12 +15,7 @@ void BlackJack_Release(void) {
     func_001D4F48();
 }
 
-typedef struct BlackJackStateEnt {
-    short delta;
-    short pad;
-    void (*fn)();
-} BlackJackStateEnt;
-extern BlackJackStateEnt D_003BDF58[];  /* replaces extern char D_003BDF58[] */
+extern cPmf D_003BDF58[];  /* replaces extern char D_003BDF58[] */
 /* Per-frame update: run the current state handler, then update both hands, the display and the id entries. */
 __attribute__((section(".text.BlackJack_Main")))
 void BlackJack_Main(BlackJack *self)
@@ -30,7 +25,7 @@ void BlackJack_Main(BlackJack *self)
     BlackJackCard **s3;
     int i = self->state;
     short off = D_003BDF58[i].delta;
-    void (*fn)() = D_003BDF58[i].fn;
+    void (*fn)() = D_003BDF58[i].u.pfn;
     fn((char *)self + off);
 
     s3 = self->handA;

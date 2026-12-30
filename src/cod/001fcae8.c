@@ -117,14 +117,6 @@ int cDamageNode_attachCylinder(cDamageNode *self, int group, const struct cMatri
 
 #define MODE_NUM  2
 
-/* One mode entry: this-adjust, method index (or negative: handler is inline), table offset in the object. */
-typedef struct ModeEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler inline at +4 */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} ModeEnt;
-
 typedef struct { char b[0x10]; } ModeTbl;
 extern ModeTbl D_00448C68;              /* the two entries */
 
@@ -132,7 +124,7 @@ extern ModeTbl D_00448C68;              /* the two entries */
 __attribute__((section(".text.cOmBase_tickPhaseTable288570")))
 void cOmBase_tickPhaseTable288570(cOmBase *self)
 {
-    ModeEnt tbl[MODE_NUM];
+    cPmf tbl[MODE_NUM];
     char *e;
     int i8;
     int f0;

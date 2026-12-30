@@ -16,13 +16,7 @@ typedef struct MenuScreen {
     int bgm;                /* 0x24 */
 } MenuScreen;
 
-typedef struct MenuStateFn {
-    short delta;
-    short pad;
-    void (*fn)(void *self);
-} MenuStateFn;
-
-extern MenuStateFn D_003BF0F8[];
+extern cPmf D_003BF0F8[];
 extern unsigned long D_00747640;
 extern void func_001F6758(MenuScreen *s);
 extern void CustomID_toggleBit29(MenuScreen *s);
@@ -31,7 +25,7 @@ extern int cSnd_BgmEvIsPlaying(void *snd, int ev);
 __attribute__((section(".text.func_001F5F70")))
 void func_001F5F70(MenuScreen *s)
 {
-    D_003BF0F8[s->state].fn((char *)s + D_003BF0F8[s->state].delta);
+    D_003BF0F8[s->state].u.pfn((char *)s + D_003BF0F8[s->state].delta);
     if (D_00747640 & 0x20000000) {
         s->sub = 0;
         s->state = 2;

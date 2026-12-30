@@ -158,12 +158,9 @@ void WrapObj_wrapIntoBox(WrapObj *self)
     func_002FBED0(self);
 }
 
-
 #define HP_DISPLAY_MAX  1000
 
-struct Entry_func_001B0838 { short f0; short f2; short f4; short f6; };
-struct Table_func_001B0838 { struct Entry_func_001B0838 e[1]; };
-extern struct Table_func_001B0838 D_003BDCB0;
+extern cPmf D_003BDCB0[];
 
 /* Phase tick: on a damage hit cap the displayed health at 1000, flash and play sound 0x2D and enter phase 1; then run the handler the phase picks from the table and the two shared post steps. */
 __attribute__((section(".text.HitPhaseObj_tickPhase")))
@@ -189,16 +186,16 @@ void HitPhaseObj_tickPhase(RollObj *self)
         self->base.stepArg = 0;
     }
     i8 = self->base.phase * 8;
-    e = (char *)&D_003BDCB0 + i8;
+    e = (char *)D_003BDCB0 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDCB0 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDCB0 + i8 + 4);
     }
-    f0 = D_003BDCB0.e[self->base.phase].f0;
+    f0 = D_003BDCB0[self->base.phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

@@ -115,18 +115,12 @@ void cObj_setFloatAndVec(SteerCtl *self, float x) {
     }
 }
 
-typedef struct VtEnt {
-    short delta;
-    short index;
-    void (*pfn)(cVec *out, void *self);
-} VtEnt;
-
 /* A node with a rotation matrix at 0x70, a virtual part at 0x100 and a position at 0x120. */
 typedef struct LiftNode {
     char unk000[0x70];
     void *mtx;                          /* 0x070 */
     char unk074[0x8C];
-    VtEnt *part;                        /* 0x100 */
+    cVtEnt *part;                        /* 0x100 */
     char unk104[0x1C];
     cVec pos;                           /* 0x120 */
 } LiftNode;
@@ -138,11 +132,13 @@ typedef struct LiftNode {
 __attribute__((section(".text.cNode_updateLiftedPos")))
 void cNode_updateLiftedPos(LiftNode *self) {
     cVec buf[3];
-    VtEnt *vt = self->part;
+    cVtEnt *vt = self->part;
     cVec *rot;
     void *mtx;
 
-    vt[PART_BOX_ENTRY].pfn(&buf[1], (char *)self + vt[PART_BOX_ENTRY].delta);
+    /* cast: cVtEnt's pfn is untyped; the method writes the vector its first argument points at */
+    ((void (*)(cVec *, void *))vt[PART_BOX_ENTRY].pfn)
+        (&buf[1], (char *)self + vt[PART_BOX_ENTRY].delta);
     rot = &buf[2];
     mtx = self->mtx;
     buf[0].x = 0.0f;
