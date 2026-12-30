@@ -5,12 +5,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
 
 /* func_0022ACE0 — 0x0022ACE0, 688 B — sn-2.95.3-136.
  * Template src/cod/00225e30.c (func_00225E30, jaccard 0.67). */
-
-extern int  Getplayer(void);
-extern int  moveMotion(void *a0);
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468, irand,
  * cCoreSave_getGameLevel, func_002A8578, Getplayer, cGameObj_SetTgtTurn and 7 more. */
@@ -60,10 +58,10 @@ __attribute__((section(".text.func_0022ACE0"))) void func_0022ACE0(cEm00 *self)
             *(int *)((char *)self + 0x16DC) = 0x64;
             *(int *)((char *)self + 0x16E0) = 0x96;
             if (self->timerA != 0) {
-                int q;
+                cGameObj *q;
                 self->timerA = self->timerA - 1;
                 q = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(q + 0xF0), self->speedRate * 0.19634954f);
+                cGameObj_SetTgtTurn((cGameObj *)self, q->pos, self->speedRate * 0.19634954f);
             }
             if (moveMotion(self))
                 func_002705D8(self);

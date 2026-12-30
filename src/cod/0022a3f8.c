@@ -4,13 +4,10 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
 extern void cObjBase_MoveByNullSpeed(void *a0, float f12, float f13);
-extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -107,7 +104,7 @@ __attribute__((section(".text.func_0022A3F8"))) void func_0022A3F8(cEm00 *self)
         }
             /* fallthrough */
         case 3: {
-            char *g;
+            cEmManage *g;
             if (*(float *)(s1 + 0x618) > 9.0f) {
                 void *self;
                 char *v0;
@@ -133,7 +130,7 @@ __attribute__((section(".text.func_0022A3F8"))) void func_0022A3F8(cEm00 *self)
                     *(unsigned char *)(s1 + 0x2F6) = 4;
                 }
             }
-            g = D_005864F0;
+            g = &D_005864F0;
             if (cEmManage_CkPlSorry(g) != 0 || cEmManage_CkPlCatched(g) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = 4;
             }

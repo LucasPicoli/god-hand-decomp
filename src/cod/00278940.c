@@ -2,11 +2,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 
 #include "godhand/vu0.h"
 
@@ -87,15 +85,16 @@ __attribute__((section(".text.func_00278940"))) void func_00278940(cEm00 *self)
             float *dp;
 
             if (900.0f < self->playerDist) {
-                char *o = Getplayer();
+                cGameObj *o = Getplayer();
 
-                cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(o + 0xF0),
+                cGameObj_SetTgtTurn((cGameObj *)self, o->pos,
                                     *(float *)((char *)self + 0x608) * self->speedRate);
             }
             SetMotionStep(self, self->speedRate * self->timer);
             moveMotion(self);
             {
-                char *o = Getplayer();
+                /* (char *): o is a char * here, for its raw offsets */
+                char *o = (char *)Getplayer();
                 float d = *(float *)((int)self->pos + 4) - *(float *)(*(int *)(o + 0xF0) + 4);
 
                 if (self->timer2 < d)

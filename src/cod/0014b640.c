@@ -16,14 +16,10 @@
 #include "godhand/rand.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
+#include "godhand/cCoreSave.h"
 
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
-extern void *Getplayer(void);
-extern int cCoreSave_getGameLevel(void *a0);
-extern float capVu0Atan2(float y, float x);
-extern char D_00569B70[];
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void Box_growToContain(cBox *dst, cBox *src);
 extern void cGameObjSortEnt_pushHeap(cGameObjSortEnt *first, int holeIndex, int topIndex, long val, void *tag);
 
@@ -90,7 +86,7 @@ void cEma2_updateKnockDrift(cEma2 *self)
             p2[2] = p2[2] * 0.99f + self->home.z * 0.01f;
         }
         moveMotion(self);
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         if ((self->flags & 0x40) != 0) {
             break;
@@ -147,7 +143,7 @@ void cEma2_updateKnockDrift(cEma2 *self)
             self->base.step = 0;
             self->base.stepArg = 0;
         }
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     }
@@ -175,7 +171,7 @@ void cEm00_stepWatchTargetAttack(cEm00 *self)
     unsigned char fr[0x20] __attribute__((aligned(16)));
     cVec *cpos;
     float d;
-    cEm00 *player;
+    cGameObj *player;
     cEm00 *target;
     cOmBase *child;
     int go;
@@ -214,12 +210,12 @@ void cEm00_stepWatchTargetAttack(cEm00 *self)
         if (0.5235988f < target->unk760) {
             go = 1;
         }
-        if (cCoreSave_getGameLevel(D_00569B70) >= 3) {
+        if (cCoreSave_getGameLevel(&D_00569B70) >= 3) {
             if (target->hp <= target->hpMax / 2) {
                 go = 1;
             }
         }
-        if (cCoreSave_getGameLevel(D_00569B70) >= 5) {
+        if (cCoreSave_getGameLevel(&D_00569B70) >= 5) {
             go = 1;
         }
         if (go == 0) {
@@ -252,10 +248,11 @@ void cEm00_stepWatchTargetAttack(cEm00 *self)
         if (!(ad < 0.5235988f)) {
             return;
         }
-        if (100.0f < target->playerDist && (irand() & 1) != 0 && cCoreSave_getGameLevel(D_00569B70) < 3) {
+        if (100.0f < target->playerDist && (irand() & 1) != 0 &&
+            cCoreSave_getGameLevel(&D_00569B70) < 3) {
             goto charge;
         }
-        if (cCoreSave_getGameLevel(D_00569B70) == 1) {
+        if (cCoreSave_getGameLevel(&D_00569B70) == 1) {
 charge:
             self->stepArg = 0;
             self->mode = 0;

@@ -6,22 +6,14 @@
 #include "godhand/capVu0.h"
 #include "godhand/rand.h"
 #include "godhand/sceVu0.h"
-
-extern char D_00462FC0[];
-extern char D_00585040[];
-extern char D_005FEE00[];
-extern char D_005864F0[];
-
-extern void cCollisionSolidManage_SetActive(void *a0, void *a1, int a2);
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern void func_002A8578(void *a0, int a1, int a2, float f12, int a3, int t0, int t1);
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cSnd_SeCall_2CBA48(void *a0, int a1, int a2, void *a3, int t0, int t1, int t2, int t3);
-
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
-extern float Adjust_theta(float f12);
+#include "godhand/cCollisionSolid.h"
+#include "godhand/globals.h"
+#include "godhand/cSnd.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cEm00.h"
+#include "godhand/motion.h"
+#include "godhand/player.h"
+#include "godhand/cCamera.h"
 
 /* cEm00 step machine on the step byte (0x2F6): picks the nearest point
  * from a table, picks the next action (0x56C) from the last one (0x56E),
@@ -35,7 +27,8 @@ void cEm00_stepPickAction(void *arg0)
     char *s1 = (char *)arg0;
 
     VU0_SQC2_VF0(buf, 0x0);
-    cCollisionSolidManage_SetActive(D_00462FC0, s1, 0);
+    /* (struct cGameObj *): s1 is a char * here, for its raw offsets */
+    cCollisionSolidManage_SetActive(&D_00462FC0, (struct cGameObj *)s1, 0);
     *(int *)(s1 + 0x16D0) |= 0x10000;
     switch (*(unsigned char *)(s1 + 0x2F6)) {
     case 0: {
@@ -49,7 +42,7 @@ void cEm00_stepPickAction(void *arg0)
         i = 0;
         v1 = *(char **)(s1 + 0x304);
         func_002A8578(s1, *(int *)(v1 + 0x2464) + (int)v1,
-                      *(int *)(v1 + 0x2468) + (int)v1, 0.0f, 3, gb, 0);
+                      *(int *)(v1 + 0x2468) + (int)v1, 3, 0.0f, gb, 0);
         *(short *)(s1 + 0x56E) = 0;
         p = D_00585040;
         do {
@@ -209,8 +202,9 @@ void cEm00_stepPickAction(void *arg0)
         }
         VU0_VSCALE_XYZ_MEM(s1, 0x590, 0.3f);
         *(float *)(s1 + 0x600) = 90.0f;
-        cSnd_SeCall_2CBA48(D_005FEE00, 1, 0x20, s1, 0, 0, 0, 0);
-        cSnd_SeCall_2CBA48(D_005FEE00, 1, 0x24, s1, 0, 0, 0, 0);
+        /* (struct cObj *): s1 is a char * here, for its raw offsets */
+        cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x20, (struct cObj *)s1, 0, 0, 0, 0);
+        cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x24, (struct cObj *)s1, 0, 0, 0, 0);
         *(unsigned char *)(s1 + 0x2F6) += 1;
     }
         /* fallthrough */
@@ -307,7 +301,7 @@ void cEm00_stepPickAction(void *arg0)
         VU0_SQC2(4, s1, 0x590);
         if (capVu0LengthSq(r) < 0.00039999999f) {
             int ok = 0;
-            char *g;
+            cEmManage *g;
             char *w;
 
             if ((irand() & 1) != 0
@@ -315,7 +309,7 @@ void cEm00_stepPickAction(void *arg0)
                 ok = 1;
             }
             w = (char *)Getplayer();
-            g = D_005864F0;
+            g = &D_005864F0;
             if (!(*(short *)(w + 0x54A) > 0)) {
                 ok = 0;
             }
@@ -326,7 +320,8 @@ void cEm00_stepPickAction(void *arg0)
                 ok = 0;
             }
             if (ok != 0) {
-                if (func_0026F328(s1) != 0 && (irand() & 1) != 0) {
+                /* (cEm00 *): s1 is a char * here, for its raw offsets */
+                if (func_0026F328((cEm00 *)s1) != 0 && (irand() & 1) != 0) {
                     *(unsigned char *)(s1 + 0x2F4) = 0;
                     *(unsigned char *)(s1 + 0x2F5) = 0x82;
                     *(unsigned char *)(s1 + 0x2F6) = 0;

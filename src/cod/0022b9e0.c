@@ -3,13 +3,11 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 
 /* Phase machine on the step byte, 6 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, Getplayer, cGameObj_SetTgtTurn, moveMotion, cObjBase_addNullSpeed_Rotation and 3
@@ -37,9 +35,9 @@ __attribute__((section(".text.func_0022B9E0"))) void func_0022B9E0(cEm00 *self)
         }
         case 1:
             if (*(unsigned char *)(p + 0x2F7) == 0) {
-                char *h = Getplayer();
+                cGameObj *h = Getplayer();
 
-                cGameObj_SetTgtTurn((cGameObj *)p, *(cVec **)(h + 0xF0), *(float *)(p + 0x5A8) * 0.19634955f);
+                cGameObj_SetTgtTurn((cGameObj *)p, h->pos, *(float *)(p + 0x5A8) * 0.19634955f);
             }
             if (moveMotion(p) != 0) {
                 *(unsigned char *)(p + 0x2F6) = *(unsigned char *)(p + 0x2F6) + 1;
@@ -66,11 +64,11 @@ __attribute__((section(".text.func_0022B9E0"))) void func_0022B9E0(cEm00 *self)
                 int t = *(int *)(p + 0x5F0);
 
                 if (t != 0) {
-                    char *h;
+                    cGameObj *h;
 
                     *(int *)(p + 0x5F0) = t - 1;
                     h = Getplayer();
-                    cGameObj_SetTgtTurn((cGameObj *)p, *(cVec **)(h + 0xF0),
+                    cGameObj_SetTgtTurn((cGameObj *)p, h->pos,
                                         *(float *)(p + 0x5A8) * 0.049087387f);
                 }
             }

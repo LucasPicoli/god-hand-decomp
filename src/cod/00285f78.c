@@ -13,11 +13,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/drawQueue.h"
+#include "godhand/ColiseumBattle.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
 
-extern int moveMotion(void *a0);
-extern int IsEntryActive_1C2490(int a0);
-extern void cModel_calcNullPart(void *a0);
-extern void *Getplayer(void);
 extern void cObj_setupAimStep2(void *a0, void *a1, int a2, void *a3, void *a4);
 
 __attribute__((section(".text.cEma2_stepPatrolAttackDrop")))
@@ -26,7 +25,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
     cVec fr[2] __attribute__((aligned(16)));
     int next;
     int item;
-    cEm00 *player;
+    cGameObj *player;
 
     if (self->base.step == 0 && (self->flags & 0x40) == 0 && self->playerDist < 100.0f) {
         float *q = (float *)self->base.pos;
@@ -56,7 +55,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
         if (moveMotion(self) != 0) {
             self->base.step = self->base.step + 1;
         }
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     case 2: {
@@ -69,7 +68,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
         self->flags = self->flags | 1;
         if (0.0f < self->base.tint.w) {
             moveMotion(self);
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
         }
         if ((self->flags & 0x40) != 0) {
@@ -109,7 +108,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
                 self->base.step = 6;
             }
         }
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     case 6: {
@@ -159,7 +158,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
             return;
         }
         moveMotion(self);
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     case 8: {
@@ -174,7 +173,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
         if (moveMotion(self) != 0) {
             self->base.step = self->base.step + 1;
         }
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         if ((self->base.seqFlags & 1) == 0) {
             return;
@@ -209,7 +208,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
         player = Getplayer();
         cGameObj_SetTgtTurn(&self->base, player->pos, self->base.speedRate * 0.049087386f);
         moveMotion(self);
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         if (self->unk15C4 != 0) {
             return;
@@ -228,7 +227,7 @@ void cEma2_stepPatrolAttackDrop(cEma2 *self)
         if (moveMotion(self) != 0) {
             self->base.step = 6;
         }
-        cModel_calcNullPart(self);
+        cModel_calcNullPart((cModel *)self); /* (cModel *): cEma2 starts with cModel's fields */
         Add_nullspeed((cObjBase *)self);
         break;
     }

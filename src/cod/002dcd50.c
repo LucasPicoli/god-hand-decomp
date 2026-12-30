@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCamera.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cActionButton.h"
+#include "godhand/cCollisionSolid.h"
 
-extern void *Getplayer(void);
-extern int cEmManage_CkPlCatched(void *a0);
-extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *a0);
-extern char D_005864F0[];
-extern char D_00568288;
 extern void func_002DD270();
 extern void func_002DD300();
 extern void func_002DD3C0();
@@ -20,30 +19,6 @@ extern void func_002DD9F0();
 
 /* sn-2.95.3-136 matched TU. */
 
-
-
-
-
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-extern void cActionButton_set(void *a0, int a1, int a2,
-                                                       int a3, void *t0,
-                                                       void *t1, int t2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 
@@ -57,21 +32,22 @@ void func_002DCD50(void *a0)
     float va[4], vb[4];
     char *s1 = (char *)a0;
     char *o;
-    char *g;
+    cEmManage *g;
     float th;
 
     o = (char *)Getplayer();
-    g = D_005864F0;
+    g = &D_005864F0;
     if (cEmManage_CkPlCatched(g) != 0) {
         return;
     }
     if (*(short *)(o + 0x54A) <= 0) {
         return;
     }
-    if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(o) != 0) {
+    /* (pl00 *): o is a char * here, for its raw offsets */
+    if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698((pl00 *)o) != 0) {
         return;
     }
-    if (*(int *)(g + 0x514) > 0) {
+    if (g->slotWait > 0) {
         return;
     }
     if (cEmManage_CkPlCatched(g) != 0) {
@@ -188,7 +164,8 @@ void func_002DCD50(void *a0)
         switch (w) {
         default:
             cActionButton_set(
-                &D_00568288, 0xA, 0xD, 0, (void *)&func_002DD300, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0xD, 0, (void *)&func_002DD300, (int)s1, 0);
             break;
         case 0x20F:
         case 0x210:
@@ -200,7 +177,8 @@ void func_002DCD50(void *a0)
         case 0x273:
         case 0x274:
             cActionButton_set(
-                &D_00568288, 0xA, 0xF, 0, (void *)&func_002DD3C0, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0xF, 0, (void *)&func_002DD3C0, (int)s1, 0);
             break;
         case 0x20A:
         case 0x20B:
@@ -211,28 +189,33 @@ void func_002DCD50(void *a0)
         case 0x247:
         case 0x24F:
             cActionButton_set(
-                &D_00568288, 0xA, 0x10, 0, (void *)&func_002DD480, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x10, 0, (void *)&func_002DD480, (int)s1, 0);
             break;
         case 0x246:
             switch (*(unsigned char *)(s1 + 0x621)) {
             default:
             case 0:
                 cActionButton_set(
-                    &D_00568288, 0xA, 0x26, 0, (void *)&func_002DD540, s1, 0);
+                    /* (int): s1 is a char * here, for its raw offsets */
+                    &D_00568288, 0xA, 0x26, 0, (void *)&func_002DD540, (int)s1, 0);
                 break;
             case 1:
                 cActionButton_set(
-                    &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, s1, 0);
+                    /* (int): s1 is a char * here, for its raw offsets */
+                    &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, (int)s1, 0);
                 break;
             }
         case 0x218:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, (int)s1, 0);
             break;
         case 0x278:
         case 0x279:
             cActionButton_set(
-                &D_00568288, 0xA, 0x26, 0, (void *)&func_002DD540, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x26, 0, (void *)&func_002DD540, (int)s1, 0);
             break;
         case 0x21A:
         case 0x21B:
@@ -252,7 +235,8 @@ void func_002DCD50(void *a0)
         case 0x252:
         case 0x25A:
             cActionButton_set(
-                &D_00568288, 0xA, 0x1A, 0, (void *)&func_002DD6C0, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x1A, 0, (void *)&func_002DD6C0, (int)s1, 0);
             break;
         case 0x209:
         case 0x213:
@@ -272,7 +256,8 @@ void func_002DCD50(void *a0)
         case 0x276:
         case 0x27E:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, (int)s1, 0);
             break;
         case 0x227:
         case 0x228:
@@ -289,29 +274,35 @@ void func_002DCD50(void *a0)
             default:
             case 0:
                 cActionButton_set(
-                    &D_00568288, 0xA, 0xD, 0, (void *)&func_002DD300, s1, 0);
+                    /* (int): s1 is a char * here, for its raw offsets */
+                    &D_00568288, 0xA, 0xD, 0, (void *)&func_002DD300, (int)s1, 0);
                 break;
             case 1:
                 cActionButton_set(
-                    &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, s1, 0);
+                    /* (int): s1 is a char * here, for its raw offsets */
+                    &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD270, (int)s1, 0);
                 break;
             }
             break;
         case 0x260:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD7B0, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD7B0, (int)s1, 0);
             break;
         case 0x264:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD870, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD870, (int)s1, 0);
             break;
         case 0x265:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD930, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD930, (int)s1, 0);
             break;
         case 0x26A:
             cActionButton_set(
-                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD9F0, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x12, 0, (void *)&func_002DD9F0, (int)s1, 0);
             break;
         case 0x205:
         case 0x206:
@@ -319,7 +310,8 @@ void func_002DCD50(void *a0)
         case 0x208:
         case 0x224:
             cActionButton_set(
-                &D_00568288, 0xA, 0x16, 0, (void *)&func_002DD600, s1, 0);
+                /* (int): s1 is a char * here, for its raw offsets */
+                &D_00568288, 0xA, 0x16, 0, (void *)&func_002DD600, (int)s1, 0);
             break;
         }
     }

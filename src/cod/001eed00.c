@@ -5,13 +5,11 @@
 #include "godhand/cCollisionScroll.h"
 #include "godhand/DispMgr.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/classFADE.h"
+#include "godhand/player.h"
 
-extern unsigned char D_00747470[];
 extern int D_00747A84;
 extern unsigned char D_00586AA5;
-extern int Getplayer(void);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
-extern void classFADE_kill(void *p);
 extern void GiveOwner_createGiveVolumes(ColiseumBattle *self);
 extern void ColiseumBattle_findNearEnemy(ColiseumBattle *self);
 extern void func_001F0498(ColiseumBattle *self, float v0, int id, float *vec);
@@ -31,7 +29,7 @@ __attribute__((section(".text.ColiseumBattle_Update")))
 void ColiseumBattle_Update(ColiseumBattle *self)
 {
     cCollisionScroll *layers;
-    char *player;
+    cGameObj *player;
     int done;
     int alive;
     int hp;
@@ -72,12 +70,12 @@ void ColiseumBattle_Update(ColiseumBattle *self)
                 GiveOwner_createGiveVolumes(self);
             }
         }
-        classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
         self->state = self->state + 1;
         break;
     case 1:
-        if (((D_00747470[0x1C] >> 2) & 1) != 0) {
-            classFADE_kill(D_00747470);
+        if (((D_00747470.state >> 2) & 1) != 0) {
+            classFADE_kill(&D_00747470);
             self->timer = 0x1E;
             self->state = self->state + 1;
         }
@@ -118,10 +116,10 @@ void ColiseumBattle_Update(ColiseumBattle *self)
             CustomID_setNumberAndShow(self->ui, self->ring.unk0A - self->unkB88, 1);
         }
         D_003BE710[self->ring.ringNo].pfn((char *)self + D_003BE710[self->ring.ringNo].delta);
-        player = (char *)Getplayer();
+        player = Getplayer();
         hp = 0;
         if (player != 0) {
-            hp = *(short *)(player + 0x54A);
+            hp = player->hp;
         }
         if (hp == 0) {
             break;
@@ -138,12 +136,12 @@ void ColiseumBattle_Update(ColiseumBattle *self)
             } else {
                 ColiseumBattle_PlCtrlOff(self, 1);
                 D_00586AA5 = 1;
-                *(float *)(player + 0x54C) = 1800.0f;
+                player->hitFlash = 1800.0f;
                 self->state = self->state + 2;
             }
         } else if (self->unkB88 >= self->ring.unk0A) {
             ColiseumBattle_PlCtrlOff(self, 1);
-            *(float *)(player + 0x54C) = 1800.0f;
+            player->hitFlash = 1800.0f;
             self->timer = 0x3C;
             self->state = self->state + 1;
         }

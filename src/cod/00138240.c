@@ -11,9 +11,8 @@
 #include "godhand/globals.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void func_0026EC60(void *a0);
 extern void cCamera_resetVib(struct cCamera *self);
 extern void cCamera__calcRotation(cVec *out, struct cCamera *self, cVec *a, cVec *b);
@@ -64,8 +63,8 @@ __attribute__((section(".text.cEm00_stepTurnToLinkedObject"))) void cEm00_stepTu
                 if (v1 != 0) {
                     cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(v1 + 0xF0), self->speedRate * 0.19634955f);
                 } else if (self->unk5F8 <= 0) {
-                    char *v0 = Getplayer();
-                    cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(v0 + 0xF0), self->speedRate * 0.19634955f);
+                    cGameObj *v0 = Getplayer();
+                    cGameObj_SetTgtTurn((cGameObj *)self, v0->pos, self->speedRate * 0.19634955f);
                 }
             }
             if (moveMotion(self) != 0) {

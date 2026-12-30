@@ -4,18 +4,14 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/cCamera.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cActionButton.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void cModel_calcParts(void *a0);
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
-extern char *Getplayer(void);
-extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
-extern int cEmManage_CkPlCatched(void *p);
-extern int D_005864F0;
-extern int D_00568288;
 extern void func_002DCA58(void);
-extern void cActionButton_set(void *a0, int a1, int a2, int a3, void *t0, int t1, int t2);
 extern void func_002DC898(void *arg);
 
 /* sn-2.95.3-136 matched TU. */
@@ -78,7 +74,7 @@ void func_00279C20(char *a0)
     *(float *)(a0 + 0x24C) = 1.0f;
     *(int *)(a0 + 0x250) = *(int *)(a0 + 0x250) & 0xFFFFFFEF;
     *(int *)(a0 + 0x1580) = 0;
-    cModel_calcParts(a0);
+    cModel_calcParts((cModel *)a0); /* (cModel *): a0 is a char * here, for its raw offsets */
 }
 
 /* sn-2.95.3-136 matched TU. */
@@ -139,24 +135,24 @@ __attribute__((section(".text.func_002DC670")))
 void func_002DC670(void *arg)
 {
     char *s1;
-    char *r;
-    char *g;
+    pl00 *r;
+    cEmManage *g;
 
     s1 = (char *) arg;
-    r = Getplayer();
-    if (*((short *) (r + 0x54A)) > 0) {
+    r = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
+    if (r->base.hp > 0) {
         if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(r) == 0) {
-            g = (char *) &D_005864F0;
-            if (*((int *) (g + 0x514)) <= 0) {
+            g = &D_005864F0;
+            if (g->slotWait <= 0) {
                 if (cEmManage_CkPlCatched(g) == 0) {
-                    r[0x2F5] = 0x17;
-                    r[0x2F7] = 1;
-                    r[0x2F4] = 0;
-                    r[0x2F6] = 0;
-                    *((float *) (r + 0x104)) = *((float *) (r + 0x104)) +
-                        (Turn_dest(*((void **) (r + 0xF0)), *((float *) (r + 0x104)),
+                    r->base.phase = 0x17;
+                    r->base.stepArg = 1;
+                    r->base.mode = 0;
+                    r->base.step = 0;
+                    r->base.rot.y = r->base.rot.y +
+                        (Turn_dest(&r->base.pos->x, r->base.rot.y,
                                    *((void **) (s1 + 0xF0)), 3.14159274f) + 3.14159274f);
-                    *((float *) (r + 0x104)) = Adjust_theta(*((float *) (r + 0x104)));
+                    r->base.rot.y = Adjust_theta(r->base.rot.y);
                 }
             }
         }
@@ -167,18 +163,18 @@ __attribute__((section(".text.func_002DD6C0")))
 void func_002DD6C0(void *arg)
 {
     char *s0;
-    char *r;
-    char *g;
+    pl00 *r;
+    cEmManage *g;
 
     s0 = (char *) arg;
-    r = Getplayer();
+    r = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (s0 == 0) {
         return;
     }
-    if (*((short *) (r + 0x54A)) > 0) {
+    if (r->base.hp > 0) {
         if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(r) == 0) {
-            g = (char *) &D_005864F0;
-            if (*((int *) (g + 0x514)) <= 0) {
+            g = &D_005864F0;
+            if (g->slotWait <= 0) {
                 if (cEmManage_CkPlCatched(g) == 0) {
                     *((float *) (s0 + 0x54C)) = 30.0f;
                     if (*((float *) (s0 + 0x770)) > 0.0f) {
@@ -205,21 +201,23 @@ __attribute__((section(".text.SetActionJumpUp")))
 void SetActionJumpUp(void)
 {
     float buf[8];
-    char *s0;
-    char *g;
+    pl00 *s0;
+    cEmManage *g;
     float *p;
     float t;
     float at;
 
-    s0 = Getplayer();
+    s0 = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     VU0_SQC2_VF0(buf, 0);
-    if (*((short *) (s0 + 0x54A)) > 0) {
+    if (s0->base.hp > 0) {
         if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(s0) == 0) {
-            g = (char *) &D_005864F0;
-            if (*((int *) (g + 0x514)) <= 0) {
+            g = &D_005864F0;
+            if (g->slotWait <= 0) {
                 if (cEmManage_CkPlCatched(g) == 0) {
-                    if (cSceAtManager_findJumpPoint(&D_005FEA60, *((cVec **) (s0 + 0xF0)), (cVec *) buf, buf + 4) != 0) {
-                        t = Turn_dest_dir(*((float *) (s0 + 0x104)), buf[4], 3.14159274f);
+                    /* (cVec *): the first four floats of buf are the position */
+                    if (cSceAtManager_findJumpPoint(&D_005FEA60, s0->base.pos, (cVec *)buf,
+                                                    buf + 4) != 0) {
+                        t = Turn_dest_dir(s0->base.rot.y, buf[4], 3.14159274f);
                         if (t < 0.0f) {
                             at = -t;
                         } else {
@@ -228,13 +226,13 @@ void SetActionJumpUp(void)
                         if (at > 1.30899692f) {
                             return;
                         }
-                        p = (float *) (s0 + 0x660);
+                        p = &s0->jumpPos.x;
                         if (p != buf) {
-                            *((float *) (s0 + 0x660)) = buf[0];
+                            s0->jumpPos.x = buf[0];
                             p[1] = buf[1];
                             p[2] = buf[2];
                         }
-                        *((float *) (s0 + 0x670)) = buf[4];
+                        s0->jumpAngle = buf[4];
                         t = 0.0f;
                         cActionButton_set(&D_00568288, 0x4, 0x8, 0, func_002DCA58, 0, 0);
                     }
@@ -249,18 +247,19 @@ void func_002DC740(void *arg)
 {
     char *s1;
     char *r;
-    char *g;
+    cEmManage *g;
     float d;
     float ad;
     float t;
     float at;
 
     s1 = (char *) arg;
-    r = Getplayer();
+    r = (char *)Getplayer(); /* (char *): r is a char * here, for its raw offsets */
     if (*((short *) (r + 0x54A)) > 0) {
-        if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(r) == 0) {
-            g = (char *) &D_005864F0;
-            if (*((int *) (g + 0x514)) <= 0) {
+        /* (pl00 *): r is a char * here, for its raw offsets */
+        if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698((pl00 *)r) == 0) {
+            g = &D_005864F0;
+            if (g->slotWait <= 0) {
                 if (cEmManage_CkPlCatched(g) == 0) {
                     if (capVu0MagnitudeSqXZ(*((void **) (s1 + 0xF0)),
                                             *((void **) (r + 0xF0))) > 4.0f) {

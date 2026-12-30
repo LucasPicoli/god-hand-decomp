@@ -4,9 +4,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* Phase machine on the step byte, 14 case labels. Calls CheckSlotsShort2FEAndSetByte1864_262A10,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, StoreMotionParamsBoth_2609A8, cCoreSave_getGameLevel,
@@ -57,10 +55,10 @@ __attribute__((section(".text.func_00228E18"))) void func_00228E18(cEm00 *self)
         /* fallthrough */
         case 1:
             if (self->timerA != 0) {
-                char *p;
+                cGameObj *p;
                 self->timerA = self->timerA - 1;
                 p = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(p + 0xF0), self->speedRate * 0.19634954f);
+                cGameObj_SetTgtTurn((cGameObj *)self, p->pos, self->speedRate * 0.19634954f);
             }
             if (moveMotion(self))
                 func_002705D8(self);
@@ -108,10 +106,10 @@ __attribute__((section(".text.func_00228E18"))) void func_00228E18(cEm00 *self)
         /* fallthrough */
         case 3:
             if (self->timerA != 0) {
-                char *p;
+                cGameObj *p;
                 self->timerA = self->timerA - 1;
                 p = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(p + 0xF0), self->speedRate * 0.19634954f);
+                cGameObj_SetTgtTurn((cGameObj *)self, p->pos, self->speedRate * 0.19634954f);
             }
             if (moveMotion(self))
                 func_002705D8(self);

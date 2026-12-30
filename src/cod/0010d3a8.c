@@ -12,13 +12,10 @@
 #include "godhand/pl00Step.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/effectPos.h"
+#include "godhand/player.h"
+#include "godhand/gameWork.h"
 
-extern int  moveMotion(void *a0);
-extern char *Getplayer(void);
-extern int D_007474A0;
 extern int D_003BC7D0[][5];
-extern char D_005CB000[];
-extern void cHeatSys_AddHeatGage(void *self, int force, float heat);
 
 struct VtEnt { short delta; short index; void *pfn; };
 
@@ -46,7 +43,7 @@ void pl00_stepChargePunch(void *a0)
         s1->hp = 1;
     if (func_0010B2E8(s1, 0) != 0 && MOVE == 0x5D) {
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x35, a0, 0, 0, 0, 0);
-        cHeatSys_AddHeatGage(D_005CB000, 0, 16.0f);
+        cHeatSys_AddHeatGage(&D_005CB000, 0, 16.0f);
     }
     switch (s1->step) {
     case 0:
@@ -155,7 +152,7 @@ void pl00_stepChargePunch(void *a0)
                     break;
                 }
             }
-            if (D_007474A0 & 0xD0) {
+            if (D_007474A0.padHeld & 0xD0) {
                 switch (MOVE) {
                 case 0x2E:
                 case 0x63:

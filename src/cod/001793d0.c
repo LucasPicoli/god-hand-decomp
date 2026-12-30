@@ -6,20 +6,20 @@
 #include "godhand/cObj.h"
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
+#include "godhand/espSys.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/player.h"
 
 extern void func_003057D0(void *a, int b, int c);
 extern void espSys_effDataRelease(void *a, int b);
 extern void SetField214PtrThenInit_1B6F38(void *a, void *b);
 extern char D_00422EB8[];
-extern char D_007419A0[];
 extern int FindEntryValue_1FF9C0(void *a, void *b, int c, int d);
 extern void cSeData_AddLoadBits(void *a, int b);
 extern char D_00580D40[];
 extern void CustomIDWork_Initialize(void *p, void *w);
-extern void CustomIDWork_SetDisp(void *p, int f);
 extern void CustomIDWork_SetNumber_1DD218(void *p, int n);
 extern void func_001DD238(void *p, int n);
-extern char *Getplayer(void);
 
 __attribute__((section(".text.func_001793D0")))
 void func_001793D0(cObj *p)
@@ -56,7 +56,7 @@ int func_00305908(void *a0, int a1, int a2)
     Slot *t;
     int i;
 
-    e = (char *)func_003058D8(a0, a1, a2);
+    e = (char *)func_003058D8(a0, a1);
     t = (Slot *)a0;
     if (e == 0) goto scan;
     *(int *)(e + 0xC) = *(int *)(e + 0xC) + 1;
@@ -142,8 +142,8 @@ void cCoreSave_snapshot(cCoreSave *p, int full)
         cCoreSave_saveGlobalToggle(p);
     }
     cCoreSave_updateVitalMax(p);
-    if (*(short *)(Getplayer() + 0x54A) > 0) {
-        cCoreSave_setVital(p, *(short *)(Getplayer() + 0x54A));
+    if (Getplayer()->hp > 0) {
+        cCoreSave_setVital(p, Getplayer()->hp);
     } else {
         cCoreSave_setVital(p, 1);
     }

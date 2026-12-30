@@ -1,9 +1,9 @@
-extern char *Getplayer(void);
+#include "godhand/player.h"
 
 __attribute__((section(".text.func_00270D00")))
 int func_00270D00(char *self)
 {
-    char *pl = Getplayer();
+    cGameObj *pl = Getplayer();
     float d;
     float t;
 
@@ -13,7 +13,8 @@ int func_00270D00(char *self)
     case 0x242:
         return 0;
     }
-    d = (*(float **)(pl + 0xF0))[1] - (*(float **)(self + 0xF0))[1];
+    /* (float **): self's position pointer, by raw offset */
+    d = pl->pos->y - (*(float **)(self + 0xF0))[1];
     if (d < 0.0f) {
         t = -d;
     } else {

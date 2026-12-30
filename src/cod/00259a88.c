@@ -7,9 +7,8 @@
 #include "godhand/cCamera.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
 
-extern int moveMotion(void *a0);
-extern char *Getplayer(void);
 extern void Obj1D00_SetState_7_E_a1(void *a0, int a1);
 extern void Obj1D00_SetState_7_10(void *a0);
 extern void Obj1D00_SetState_7_12(void *a0);
@@ -325,12 +324,13 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
         }
             /* fallthrough */
         case 5: {
-            char *g;
+            cGameObj *g;
             float t;
 
             *(int *)(s1 + 0x16D4) |= 0x80000;
             g = Getplayer();
-            t = Turn_dest(*(void **)(g + 0xF0), *(float *)(s1 + 0x104),
+            /* the casts: s1 is read by raw offset */
+            t = Turn_dest(&g->pos->x, *(float *)(s1 + 0x104),
                           *(void **)(s1 + 0xF0), *(float *)(s1 + 0x5A8) * 0.098174773f);
             *(float *)(s1 + 0x104) = *(float *)(s1 + 0x104) + t;
             *(float *)(s1 + 0x104) = Adjust_theta(*(float *)(s1 + 0x104));
@@ -442,9 +442,9 @@ __attribute__((section(".text.func_00259A88"))) void func_00259A88(cEm00 *self)
         }
             /* fallthrough */
         case 13: {
-            char *g = Getplayer();
+            cGameObj *g = Getplayer();
 
-            cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(g + 0xF0), *(float *)(s1 + 0x5A8) * 0.049087387f);
+            cGameObj_SetTgtTurn((cGameObj *)s1, g->pos, *(float *)(s1 + 0x5A8) * 0.049087387f);
             moveMotion(s1);
             *(float *)(s1 + 0x338) = *(float *)(s1 + 0x5A8) * -0.05f;
             cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);

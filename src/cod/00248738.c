@@ -1,21 +1,18 @@
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136, -f=-ffast-math, fp_hazard_rules sqrt,fdiv,mtc1. */
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern void func_002A8578(void *a0, int a1, int a2, float f, int a3, int t0, int t1);
-extern float Adjust_theta(float f12);
-extern void MtxInitRotY(void *m, float a);
-extern void *Getplayer(void);
-extern int cCoreSave_getGameLevel(void *a0);
-extern int moveMotion(void *a0);
-
-extern int D_00569B70;
 
 #include "godhand/vu0.h"
 #include "godhand/rand.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cEm00.h"
+#include "godhand/motion.h"
+#include "godhand/cCamera.h"
+#include "godhand/mtx.h"
+#include "godhand/player.h"
+#include "godhand/cCoreSave.h"
 
 /* cEm00 push step on the step byte (0x2F6): picks a push vector (0x580)
  * away from or toward the player, moves along it while the 0x600 timer runs,
@@ -38,7 +35,8 @@ void cEm00_stepPush(void *a0)
     case 0:
         if (*(float *)(s0 + 0x618) < 36.0f) {
             ang = Adjust_theta(*(float *)(s0 + 0x104) + 3.14159274f + fRand1_1() * 0.523598790f);
-            MtxInitRotY(buf, ang);
+            /* (float *): buf is a char array here; MtxInitRotY takes a float * */
+            MtxInitRotY((float *)buf, ang);
             *(int *)(buf + 0x40) = 0;
             *(float *)(buf + 0x48) = 1.0f;
             *(int *)(buf + 0x44) = 0;
@@ -81,12 +79,15 @@ void cEm00_stepPush(void *a0)
                         ang = *(float *)(s0 + 0x104) - 1.04719758f;
                     }
                     ang = Adjust_theta(ang);
-                    MtxInitRotY(buf, ang);
+                    /* (float *): buf is a char array here; MtxInitRotY takes a float * */
+                    MtxInitRotY((float *)buf, ang);
                 } else {
-                    MtxInitRotY(buf, *(float *)(s0 + 0x104));
+                    /* (float *): buf is a char array here; MtxInitRotY takes a float * */
+                    MtxInitRotY((float *)buf, *(float *)(s0 + 0x104));
                 }
             } else {
-                MtxInitRotY(buf, *(float *)(s0 + 0x104));
+                /* (float *): buf is a char array here; MtxInitRotY takes a float * */
+                MtxInitRotY((float *)buf, *(float *)(s0 + 0x104));
             }
             *(int *)(buf + 0x40) = 0;
             *(int *)(buf + 0x44) = 0;
@@ -116,7 +117,7 @@ void cEm00_stepPush(void *a0)
         *(float *)(s0 + 0x600) = ft;
         gb = Obj0000_Get_Byte_17C3_NZ_2_276468(s0) & 0xFFFF;
         v = *(int *)(s0 + 0x304);
-        func_002A8578(s0, *(int *)(v + 0x38B8) + v, *(int *)(v + 0x38BC) + v, 0.0f, 0xA, gb, 0);
+        func_002A8578(s0, *(int *)(v + 0x38B8) + v, *(int *)(v + 0x38BC) + v, 0xA, 0.0f, gb, 0);
         *(unsigned char *)(s0 + 0x2F6) += 1;
         /* fallthrough */
     case 1:
@@ -228,7 +229,8 @@ void cEm00_stepPush(void *a0)
         f8 = *(float *)(s0 + 0x600) - *(float *)(s0 + 0x5A8);
         *(float *)(s0 + 0x600) = f8;
         if (f8 <= 0.0f) {
-            if (func_00262AA8(s0) == 0) {
+            /* (cEm00 *): s0 is a char * here, for its raw offsets */
+            if (func_00262AA8((cEm00 *)s0) == 0) {
                 int c = *(unsigned char *)(s0 + 0x2F7);
                 *(unsigned char *)(s0 + 0x2F5) = 0x9C;
                 *(unsigned char *)(s0 + 0x2F7) = c;

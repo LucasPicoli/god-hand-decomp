@@ -5,12 +5,8 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
-extern char D_005864F0[];
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -128,7 +124,7 @@ __attribute__((section(".text.func_002284C8"))) void func_002284C8(cEm00 *self)
                 *(float *)(s1 + 0x104) = Adjust_theta(*(float *)(s1 + 0x104));
             }
             if (moveMotion(s1) != 0) {
-                char *g;
+                cEmManage *g;
                 *(int *)(s1 + 0x5F0) = 0xF;
                 switch (cCoreSave_getGameLevel(&D_00569B70)) {
                     case 1:
@@ -153,7 +149,7 @@ __attribute__((section(".text.func_002284C8"))) void func_002284C8(cEm00 *self)
                 if (*(short *)(s1 + 0x568) <= 0) {
                     *(unsigned char *)(s1 + 0x2F6) = 4;
                 }
-                g = D_005864F0;
+                g = &D_005864F0;
                 if (cEmManage_CkPlSorry(g) != 0 || cEmManage_CkPlCatched(g) != 0) {
                     *(unsigned char *)(s1 + 0x2F6) = 4;
                 }

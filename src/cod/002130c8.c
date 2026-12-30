@@ -6,11 +6,8 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern int moveMotion(void *a0);
-extern char *Getplayer(void);
-extern int cEmManage_CkPlCatched(void *a0);
-extern unsigned char D_005864F0[];
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -339,9 +336,9 @@ void func_002130C8(void *a0)
         break;
     }
 
-    if (*(short *)(Getplayer() + 0x54A) <= 0
-        || D_005864F0[0x5B5] != 0
-        || cEmManage_CkPlCatched(D_005864F0) != 0) {
+    if (Getplayer()->hp <= 0
+        || D_005864F0.unk5B5 != 0
+        || cEmManage_CkPlCatched(&D_005864F0) != 0) {
         func_002705D8(p);
     } else if (flag == 0 || func_00262AA8(a0) == 0) {
         if (*(int *)((char *)p + 0x16EC) > 0) {

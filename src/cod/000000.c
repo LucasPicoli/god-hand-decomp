@@ -30,11 +30,13 @@
 #include "godhand/criFs.h"
 #include "godhand/newlibString.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/eh.h"
+#include "godhand/newlibStdlib.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
 /* ------------------------------------------------------------------ */
-extern unsigned char *D_003C23A4;  /* 0x003C23A4: pointer in .data */
 extern char D_003C2555;                  /* 0x003C2555: 1-byte flag in .data */
 extern int D_00747A80;                   /* 0x00747A80: BSS word */
 extern cGameObj *D_00747A98;             /* 0x00747A98: the jacket object */
@@ -196,7 +198,8 @@ void UTY_MemsetByte(char *a0, int a1, unsigned int a2) {
 
 __attribute__((section(".text.GetField_BEE_2B1290")))
 unsigned short GetField_BEE_2B1290(void) {
-    return *(unsigned short *)(D_003C23A4 + 0xBEE);
+    /* (unsigned char *): a raw offset past cMessage's fields */
+    return *(unsigned short *)((unsigned char *)D_003C23A4 + 0xBEE);
 }
 
 __attribute__((section(".text.cNowLoading_exitTask")))
@@ -252,7 +255,7 @@ int Obj0000_Set_D_005FEAC0_2C23E0(cSceAtUnit *unit) {
 }
 
 __attribute__((section(".text.Getplayer")))
-int Getplayer(void) {
+cGameObj *Getplayer(void) {
     return D_00747A94;
 }
 
@@ -856,14 +859,13 @@ int Obj0000_Get_D_003EEA70_LT_2_360C40(void) {
     return (unsigned long long)D_003EEA70 < 2;
 }
 
-extern int D_003C4F00;
-
 __attribute__((section(".text.Obj0000_Swap_D_003C4F00_321218")))
 int Obj0000_Swap_D_003C4F00_321218(int a0) {
-    unsigned long v0 = D_003C4F00;
+    /* (int): the handler is returned as the word it is stored as */
+    unsigned long v0 = (int)D_003C4F00;
     int new_var;
     new_var = v0;
-    D_003C4F00 = a0;
+    D_003C4F00 = (eh_handler)a0; /* (eh_handler): the new handler arrives as an int */
     return new_var;
 }
 
@@ -1129,7 +1131,6 @@ void cCoreSave_setCounter88(cCoreSave *self, short v) {
 
 __attribute__((section(".text.Obj0000_Set_D_003FAE30_Field_10_Zero")))
 void Obj0000_Set_D_003FAE30_Field_10_Zero(void) {
-    extern char D_003FAE30[];
     *(int *)(D_003FAE30 + 0x10) = 0;
 }
 
@@ -1847,9 +1848,10 @@ void Forward33B658_3362E8(void) { Forward33B568_33B658(); }
 __attribute__((section(".text.Forward33B670_336300")))
 void Forward33B670_336300(void) { Forward33B5C8_33B670(); }
 
-extern int func_003A9228(void);
 __attribute__((section(".text.Forward3A9228_336360")))
-int Forward3A9228_336360(void) { return func_003A9228(); }
+unsigned long Forward3A9228_336360(const char *nptr, char **endptr, int base) {
+    return func_003A9228(nptr, endptr, base);
+}
 
 __attribute__((section(".text.Forward3A52F0_336588")))
 void Forward3A52F0_336588(void *hn) { func_003A52F0(hn, 0, 0x38); }

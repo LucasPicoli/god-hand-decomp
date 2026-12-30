@@ -2278,7 +2278,7 @@ extern int D_00747A3C;
 extern int D_00747A44;
 extern unsigned char D_00747A57;
 extern unsigned D_00747A8C[];
-extern int D_00747A94; /* 0x00747A94: BSS word */
+extern struct cGameObj *D_00747A94; /* GameWork.playerObj under its own symbol */
 extern int D_00747AA8;
 extern int D_00747B14;
 extern char D_00747B20[];

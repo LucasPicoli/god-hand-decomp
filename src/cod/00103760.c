@@ -11,11 +11,12 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cOmBaseFn.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/capVu0.h"
+#include "godhand/player.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cCamManager.h"
 
 extern void func_002FBED0(void *self);
-extern float capVu0LengthSq(void *v);
-extern cOmBase *Getplayer(void);
-extern void cModel_calcParts(void *model);
 
 #define POS_NUM  7                      /* positions per table */
 
@@ -119,16 +120,14 @@ void CornerTables_init(int enable, int cut)
     }
 }
 
-extern char *D_005CAFF0;                /* the player object */
-
 typedef struct WrapObj {
     char unk000[0x2B8];
     float radius;                       /* 0x2B8 half extent of the wrap box */
 } WrapObj;
 
-#define PLAYER_POS_OFFSET  0x210
-
-/* Place the object at its own position wrapped into a box of half extent `radius` around the player: a coordinate below the box jumps to the far side and one above it to the near side. Then run the base update. */
+/* Place the object at its own position wrapped into a box of half extent `radius` around the
+ * camera's eye: a coordinate below the box jumps to the far side and one above it to the near
+ * side. Then run the base update. */
 __attribute__((section(".text.WrapObj_wrapIntoBox")))
 void WrapObj_wrapIntoBox(WrapObj *self)
 {
@@ -139,7 +138,7 @@ void WrapObj_wrapIntoBox(WrapObj *self)
     float *dst;
 
     VU0_SQC2_VF0(center, 0);
-    src = (float *)(D_005CAFF0 + PLAYER_POS_OFFSET);
+    src = &D_005CAFF0->eye.x;
     if (center != src) {
         center[0] = src[0];
         center[1] = src[1];
@@ -271,7 +270,8 @@ void FollowObj_snapToPlayer(FollowObj *self, int mode)
     cVec_copy3(self->base.pos, Getplayer()->pos);
     cVec_copy3(&self->base.posA, self->base.pos);
     cVec_copy3(&self->base.rot, &Getplayer()->rot);
-    cModel_calcParts(self);
+    /* (cModel *): FollowObj is this file's own type; the object starts with cModel's fields */
+    cModel_calcParts((cModel *)self);
     switch (mode) {
     default:
     case 0:

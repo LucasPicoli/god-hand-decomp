@@ -4,12 +4,11 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cDvd.h"
 #include "godhand/globals.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
 
 extern void func_001C2378(void *self);
-extern void cModel_calcParts(void *self);
 extern void cOmBase_setMeshColorFromLayer(void *self, int layer, float r, float g, float b);
-extern cOmBase *Getplayer(void);
-extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *obj);
 extern void func_001C24E8(void *self);
 extern void func_002011B0(cDvd *self);
 
@@ -33,7 +32,8 @@ void cObj_setupAimStep2(AimObj *self, int a, int b, cVec *from, cVec *to) {
     cVec_copy3(&self->to, to);
     self->step = 2;
     func_001C2378(self);
-    cModel_calcParts(self);
+    /* (cModel *): AimObj is this file's own type; the object starts with cModel's fields */
+    cModel_calcParts((cModel *)self);
 }
 
 /* A node of a list of sequences. */
@@ -107,8 +107,9 @@ void cOmBase_blinkTick(BlinkObj *self) {
 /* When the player is alive, free and not caught, and self is not flagged off, run func_001C24E8 unless the table lookup hits. */
 __attribute__((section(".text.cPlayer_tryTrigger")))
 void cPlayer_tryTrigger(cOmBase *self) {
-    cOmBase *player = Getplayer();
-    if (player->hp > 0) {
+    /* (pl00 *): the player is a pl00, which starts with a cGameObj */
+    pl00 *player = (pl00 *)Getplayer();
+    if (player->base.hp > 0) {
         if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(player) == 0) {
             if (D_00586A04 <= 0) {
                 if (self != 0) {

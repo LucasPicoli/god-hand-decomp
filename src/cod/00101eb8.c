@@ -10,14 +10,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cModelSetup.h"
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
 
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
 extern void cEmBase_setTalkButton(void);
-extern int Getplayer(void);
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
 extern int cSnd_SeEndCk(void *a0, int a1);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cObjBase_KageInit(void *a0, void *a1, void *a2);
@@ -78,7 +74,7 @@ void func_002865F0(void *a0)
         (*(float **)((char *)s0 + 0xF0))[0] = (*(float **)((char *)s0 + 0xF0))[0] * 0.99f + *(float *)((char *)s0 + 0x5C0) * 0.01f;
         (*(float **)((char *)s0 + 0xF0))[2] = (*(float **)((char *)s0 + 0xF0))[2] * 0.99f + *(float *)((char *)s0 + 0x5C8) * 0.01f;
         moveMotion(s0);
-        cModel_calcNullPart(s0);
+        cModel_calcNullPart((cModel *)s0); /* (cModel *): cObj starts with cModel's fields */
         Add_nullspeed((cObjBase *)s0);
         break;
     }
@@ -118,7 +114,7 @@ void func_0028A560(void *a0)
         (*(float **)((char *)s0 + 0xF0))[2] = (*(float **)((char *)s0 + 0xF0))[2] * 0.99f + *(float *)((char *)s0 + 0x5C8) * 0.01f;
         *(int *)((char *)s0 + 0x15A0) = *(int *)((char *)s0 + 0x15A0) | 1;
         moveMotion(s0);
-        cModel_calcNullPart(s0);
+        cModel_calcNullPart((cModel *)s0); /* (cModel *): cGameObj starts with cModel's fields */
         Add_nullspeed((cObjBase *)s0);
         break;
     }
@@ -141,15 +137,15 @@ void func_0028E420(void *a0)
         func_002A8578(s0, *(int *)(v0 + 0xC) + v0, 0, 0, 0.0f, 0, 0);
         s0->step = s0->step + 1;
     case 1:
-        v0 = Getplayer();
+        v0 = (int)Getplayer(); /* (int): v0 holds the address as an int */
         cGameObj_SetTgtTurn((cGameObj *)s0, *(cVec **)(v0 + 0xF0), s0->speedRate * 0.09817477f);
         moveMotion(s0);
         break;
     }
     cObjBase_SetSeqEffect((cObjBase *)s0);
-    cModel_calcParts(s0);
+    cModel_calcParts((cModel *)s0); /* (cModel *): cGameObj starts with cModel's fields */
     IK_InverseKinematics((char *)s0 + 0x448, s0);
-    cModel_calcWorldParts(s0);
+    cModel_calcWorldParts((cModel *)s0); /* (cModel *): cGameObj starts with cModel's fields */
     func_002A87E8(s0, 0);
     if (cSnd_SeEndCk(&D_005FEE00, *(int *)((char *)s0 + 0x1550)) != 0) {
         *(int *)((char *)s0 + 0x1550) = cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0x12, a0, 0, 0, 0, 0);
@@ -188,7 +184,7 @@ void func_00288350(void *a0)
     }
     case 1:
         moveMotion(s0);
-        cModel_calcNullPart(s0);
+        cModel_calcNullPart((cModel *)s0); /* (cModel *): cObj starts with cModel's fields */
         Add_nullspeed((cObjBase *)s0);
         VU0_LQC2(4, *(char **)((char *)s0 + 0xF0), 0);
         VU0_SQC2(4, &buf, 0);
@@ -210,7 +206,7 @@ void func_00288350(void *a0)
             s0->step = 0;
             s0->stepArg = 0;
         }
-        cModel_calcNullPart(s0);
+        cModel_calcNullPart((cModel *)s0); /* (cModel *): cObj starts with cModel's fields */
         Add_nullspeed((cObjBase *)s0);
         break;
     }

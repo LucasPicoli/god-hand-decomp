@@ -1,22 +1,20 @@
 /* TU: CasinoWork [casino] - recovered C++ class. */
 #include "godhand/cCoreSave.h"
-extern int Getplayer(void);
-extern void cHeatSys_SetHeatGage(void *a0, float a1);
-extern int D_005CB000;
+#include "godhand/player.h"
 
 __attribute__((section(".text.CasinoWork_ResetWarmUpRoom")))
 void CasinoWork_ResetWarmUpRoom(int *a0)
 {
-    int obj;
+    cGameObj *obj;
     int i;
     int v;
 
     obj = Getplayer();
     v = a0[1];
-    if (v >= *(short *)(obj + 0x548)) {
-        *(short *)(obj + 0x54A) = *(unsigned short *)(obj + 0x548);
+    if (v >= obj->hpMax) {
+        obj->hp = obj->hpMax;
     } else {
-        *(short *)(obj + 0x54A) = v;
+        obj->hp = v;
     }
     cCoreSave_setVital(&D_00569B70, a0[1]);
     cHeatSys_SetHeatGage(&D_005CB000, *(float *)((char *)a0 + 0x8));

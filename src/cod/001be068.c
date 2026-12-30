@@ -8,12 +8,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
 #include "godhand/cRoomSave.h"
+#include "godhand/player.h"
+#include "godhand/roomStart.h"
 
-extern int moveMotion(void *a0);
-extern cSaveTail D_00755880;
-extern char D_00568240[];
 extern void func_0031C438(void);
-extern cGameObj *Getplayer(void);
 extern void cCoreSave_loadStageState(cCoreSave *self, int flag);
 extern void Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(void *p);
 
@@ -64,7 +62,8 @@ void cSaveManager_getCheckPoint(cSaveSlot *src, int flag) {
     *(cSaveCore *)D_00569B70.data = src->core;
     /* (cSaveRooms *): the seven pages are copied as one block */
     *(cSaveRooms *)D_005E9CB8 = src->rooms;
-    D_00755880 = src->tail;
+    /* (cSaveTail *): the tail block keeps the restart point as raw bytes */
+    *(cSaveTail *)&D_00755880 = src->tail;
     func_0031C438();
     D_007474A0.startPos[0] = Getplayer()->pos->x;
     D_007474A0.startPos[1] = Getplayer()->pos->y;
@@ -72,6 +71,6 @@ void cSaveManager_getCheckPoint(cSaveSlot *src, int flag) {
     D_007474A0.startAngle = Getplayer()->rot.y;
     cCoreSave_loadStageState(&D_00569B70, flag);
     if (flag) {
-        Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(D_00568240);
+        Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(&D_00568240);
     }
 }

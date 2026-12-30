@@ -4,11 +4,10 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void func_002DB770(void);
 
 #include "godhand/vu0.h"
@@ -33,7 +32,7 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
 {
     char *s1;
 
-    s1 = Getplayer();
+    s1 = (char *)Getplayer(); /* (char *): s1 is a char * here, for its raw offsets */
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     switch (self->step) {
         case 0: {
