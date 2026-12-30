@@ -3059,6 +3059,11 @@
       "compiler": "cygnus-2.96"
     },
     {
+      "path": "src/cod/0030abd8.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn"
+    },
+    {
       "path": "src/cod/0030a468.c",
       "compiler": "cygnus-2.96"
     },
@@ -4388,6 +4393,10 @@
     },
     {
       "path": "src/cod/0031a650.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/0031a6b0.c",
       "compiler": "sn-2.95.3-136"
     },
     {
@@ -8022,6 +8031,10 @@
     },
     {
       "path": "src/cod/00136030.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00136458.c",
       "compiler": "sn-2.95.3-136"
     },
     {
@@ -14881,6 +14894,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/physics/Cloth.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv"
+    },
+    {
       "path": "src/cod/00306c78.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -18619,6 +18637,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/002c1ae0.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn"
+    },
+    {
       "path": "src/cod/002e0c80.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -19760,6 +19783,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/0013ad90.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv"
+    },
+    {
       "path": "src/cod/0017b8f0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -19816,6 +19844,10 @@
     },
     {
       "path": "src/cod/001365b8.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00137670.c",
       "compiler": "sn-2.95.3-136"
     },
     {
@@ -22009,6 +22041,10 @@
       "compiler": "sn-2.95.3-136",
       "as": "sn",
       "fp_hazard_rules": "fdiv"
+    },
+    {
+      "path": "src/cod/002fd530.c",
+      "compiler": "sn-2.95.3-136"
     },
     {
       "path": "src/cod/0031afe0.c",
@@ -49531,6 +49567,13 @@
       "tu": "src/cod/0030aba0.c"
     },
     {
+      "name": "func_0030ABD8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0030ABD8",
+      "size": 96,
+      "tu": "src/cod/0030abd8.c"
+    },
+    {
       "name": "sceVu0DivVector",
       "unit": "asm/cod/000000",
       "vaddr": "0x0030A468",
@@ -56550,6 +56593,13 @@
       "vaddr": "0x0031A650",
       "size": 92,
       "tu": "src/cod/0031a650.c"
+    },
+    {
+      "name": "func_0031A6B0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0031A6B0",
+      "size": 104,
+      "tu": "src/cod/0031a6b0.c"
     },
     {
       "name": "SJ_SplitChunk",
@@ -66021,6 +66071,13 @@
       "vaddr": "0x00136030",
       "size": 368,
       "tu": "src/cod/00136030.c"
+    },
+    {
+      "name": "func_00136458",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00136458",
+      "size": 348,
+      "tu": "src/cod/00136458.c"
     },
     {
       "name": "func_00156BE8",
@@ -80682,6 +80739,13 @@
       "tu": "src/cod/00138358.c"
     },
     {
+      "name": "func_0013AD90",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0013AD90",
+      "size": 1516,
+      "tu": "src/cod/0013ad90.c"
+    },
+    {
       "name": "cCamera__calcRotation",
       "unit": "asm/cod/000000",
       "vaddr": "0x00138358",
@@ -87353,6 +87417,13 @@
       "tu": "src/cod/001365b8.c"
     },
     {
+      "name": "func_00137670",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00137670",
+      "size": 372,
+      "tu": "src/cod/00137670.c"
+    },
+    {
       "name": "SubRec_initCenter",
       "unit": "asm/cod/000000",
       "vaddr": "0x001C6C30",
@@ -89697,6 +89768,13 @@
       "vaddr": "0x002C1540",
       "size": 216,
       "tu": "src/cod/002c1540.c"
+    },
+    {
+      "name": "func_002C1AE0",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002C1AE0",
+      "size": 484,
+      "tu": "src/cod/002c1ae0.c"
     },
     {
       "name": "func_002E0C80",
@@ -92931,6 +93009,13 @@
       "vaddr": "0x002FD078",
       "size": 1204,
       "tu": "src/cod/002fd078.c"
+    },
+    {
+      "name": "func_002FD530",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002FD530",
+      "size": 220,
+      "tu": "src/cod/002fd530.c"
     },
     {
       "name": "PadRec_update",

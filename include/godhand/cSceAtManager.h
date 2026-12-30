@@ -35,7 +35,9 @@ typedef struct cSceAtUnit {
     unsigned char flags;                /* 0x34 bit 0: enabled */
     unsigned char type;                 /* 0x35 index into the handler table */
     unsigned short id;                  /* 0x36 SCEAT_UNIT_NO_ID until registered */
-    unsigned char param38;              /* 0x38 from cSceAtUnit_AtInit */
+    unsigned char param38;              /* 0x38 from cSceAtUnit_AtInit; func_002C1AE0 tests the
+                                         * first area when it is nonzero, and checks the player's
+                                         * yaw when bit 0x2 is set */
     unsigned char listNo;               /* 0x39 the manager's list it is linked in (0x2C0F90);
                                          * 8 at init */
     unsigned char actType;              /* 0x3A cSceAtUnit_ActTypeSet */
@@ -43,7 +45,13 @@ typedef struct cSceAtUnit {
     int dataC;                          /* 0x3C */
     int data40;                         /* 0x40 */
     char data44;                        /* 0x44 */
-    char unk45[9];
+    /* For func_002C1AE0; the angles are in 2-degree steps. */
+    signed char ang;                    /* 0x45 heading (0x2C1B24) */
+    signed char arc;                    /* 0x46 how far the player's yaw may be from it */
+    signed char angOfs;                 /* 0x47 added to it when flags has 0x20 */
+    struct cGameObj *obj;               /* 0x48 its yaw turns the heading (0x2C1B4C) */
+    short part;                         /* 0x4C the part of obj to take the yaw from, < 0 for
+                                         * obj itself (0x2C1B58) */
     unsigned char prevHitKind;          /* 0x4E hit kind before the last change */
     char unk4F;
     unsigned int frameFlags;            /* 0x50 see SCEAT_FRAME_* */
@@ -145,6 +153,14 @@ int FindEntityAtPosition_2C2638(cSceAtManager *self, void *shape, void *centerOu
 
 /* Age every unit's frame flags (SCEAT_FRAME_*). */
 void func_002C1540(cSceAtManager *self);
+
+/* ang brought back into -pi..pi by whole turns. self isn't read. Assembly. */
+float func_002C31D0(cSceAtManager *self, float ang);
+
+/* Whether the unit's area is hit at areaA (when param38 is nonzero) or else areaB, turned away
+ * again when param38 has bit 0x2 and the player's yaw is more than arc from the heading
+ * (002c1ae0.c). */
+int func_002C1AE0(cSceAtManager *self, cSceAtUnit *unit, float *areaA, float *areaB);
 
 /* out = the area of unit e. */
 void func_002C1D68(cSceAtManager *self, cArea *out, cSceAtUnit *e);

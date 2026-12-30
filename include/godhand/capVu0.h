@@ -25,6 +25,8 @@ static __inline__ float distSqXZ(const cVec *a, const cVec *b)
 float capVu0Length(const float *v);
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);
+/* a0.xyz = a1.xyz + a2.xyz; a0.w = a1.w (001f7ed8.c). */
+void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
 /* Distance between the points a0 and a1 (x, y and z). */
 float capVu0LengthAB(void *a0, void *a1);
 

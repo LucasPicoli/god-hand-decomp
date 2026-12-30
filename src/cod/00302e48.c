@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/angle.h"
-
-extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
-extern void func_002B6230(void *a0, void *a1);
+#include "godhand/cNode.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -257,6 +257,22 @@ typedef struct { int w[4]; } vu0_q128_t;
         : "m"(*(vu0_q128_t *)((char *)(v) + (off))), "r"((void *)(b))  \
         : "memory")
 
+/* VU0_VADD_XYZ_IP with (v+off) named as an output operand too, which it is (as
+ * VU0_ZERO_VSUB_XYZ_TO names its target). The callers of VU0_VADD_XYZ_IP are matched with the
+ * input operand alone, so both stay; Cloth_AddWind and func_00137670 need this one. */
+#define VU0_VADD_XYZ_IP_TO(v, off, b)                                  \
+    __asm__ __volatile__ (                                             \
+        ".set push\n"                                                  \
+        ".set noreorder\n"                                             \
+        "lqc2  $vf4, %0\n"                                             \
+        "lqc2  $vf5, 0(%2)\n"                                          \
+        "vadd.xyz $vf4, $vf4, $vf5\n"                                  \
+        "sqc2  $vf4, %0\n"                                             \
+        ".set pop\n"                                                   \
+        : "=m"(*(vu0_q128_t *)((char *)(v) + (off)))                   \
+        : "m"(*(vu0_q128_t *)((char *)(v) + (off))), "r"((void *)(b))  \
+        : "memory")
+
 /* VU0_VSUB_XYZ_IP(v, off, b): (v+off).xyz -= b.xyz, VU0_VADD_XYZ_IP with vsub. */
 #define VU0_VSUB_XYZ_IP(v, off, b)                                     \
     __asm__ __volatile__ (                                             \
@@ -595,5 +611,16 @@ typedef struct { int w[4]; } vu0_q128_t;
 #define VU0_CFC2_NI(out, ireg)                                         \
     __asm__ __volatile__(".set push\n.set noreorder\n"                \
         "cfc2.ni %0, $vi" #ireg "\n.set pop\n" : "=r"(out))
+
+/* Reset VU0: set bit 1 of FBRST ($vi28), through $8 as the other macros here do (0x30AC00 to
+ * 0x30AC08). The name is our guess. */
+#define VU0_RESET()                                                    \
+    __asm__ __volatile__ (                                             \
+        ".set push\n.set noreorder\n"                                  \
+        "cfc2.ni $8, $vi28\n"                                          \
+        "ori   $8, $8, 2\n"                                            \
+        "ctc2.ni $8, $vi28\n"                                          \
+        ".set pop\n"                                                   \
+        : : : "$8")
 
 #endif /* GODHAND_VU0_H */

@@ -13,6 +13,8 @@ typedef struct DrawList {
 typedef struct DrawQueue {
     char unk000[0xB00];
     DrawList *list[10][2];              /* 0xB00 by kind, and by the frame's half (D_007476B0) */
+    char unkB50[0xB58 - 0xB50];
+    unsigned char depthShift;           /* 0xB58 func_0031A6B0 shifts its depth right by it */
 } DrawQueue;
 
 extern char D_00754C80[];               /* the draw queue, a DrawQueue */

@@ -37,6 +37,6 @@ struct cPlCamera *cPlCamera(struct cPlCamera *self) {
     self->unk520 = 0;
     self->unk524 = 0;
     self->unk510 = 0;
-    self->unk514 = 0;
+    self->groundDrop = 0;
     return self;
 }

@@ -31,6 +31,11 @@
 /* cast: retail tests BUSY, bit 31 of IPU_CTRL, as the sign (bltz) */
 #define IPU_BUSY        ((int)IPU_CTRL < 0)
 
+/* VIF0 */
+#define VIF0_FBRST  (*(volatile u_int *)0x10003810)
+#define VIF0_ERR    (*(volatile u_int *)0x10003820)
+#define VIF0_MARK   (*(volatile u_int *)0x10003830)
+
 /* GIF and VIF1 */
 #define GIF_CTRL    (*(volatile u_int *)0x10003000)
 #define GIF_STAT    (*(volatile u_int *)0x10003020)
@@ -38,6 +43,7 @@
 #define VIF1_FBRST  (*(volatile u_int *)0x10003C10)
 
 /* FIFOs */
+#define VIF0_FIFO   (*(volatile u_long128 *)0x10004000)
 #define VIF1_FIFO   (*(volatile u_long128 *)0x10005000)
 #define IPU_in_FIFO (*(volatile u_long128 *)0x10007010)
 

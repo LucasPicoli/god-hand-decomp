@@ -235,4 +235,27 @@ void EmClothInit(int emNo, struct cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth);
  * to their heading. Nothing for a null self, pen or cloth. */
 void EmClothMove(int emNo, struct cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth);
 
+/* One node of a Cloth grid. The names are our guess. */
+typedef struct ClothNode {
+    cVec pos;                           /* 0x00 */
+    cVec push;                          /* 0x10 Cloth_AddWind adds to it (0x2AE354) */
+    char unk20[0x48 - 0x20];
+    unsigned char unk48;                /* 0x48 nonzero: Cloth_AddWind leaves the node (0x2AE2A8) */
+    char unk49[0x50 - 0x49];
+} ClothNode;
+
+typedef char ClothNode_chk_size[sizeof(ClothNode) == 0x50 ? 1 : -1];
+
+/* A grid of nodes, row by row: lastRow + 1 rows of lastCol + 1. */
+typedef struct Cloth {
+    int lastCol;                        /* 0x00 */
+    int lastRow;                        /* 0x04 */
+    char unk08[0x10 - 0x08];
+    ClothNode *node;                    /* 0x10 */
+} Cloth;
+
+/* Add wind, scaled by power and by cos(distance / range), to the push of every node with unk48
+ * clear that is nearer to center than range (physics/Cloth.c). */
+void Cloth_AddWind(Cloth *self, cVec *center, cVec *wind, float range, float power);
+
 #endif /* GODHAND_CLOTH_H */

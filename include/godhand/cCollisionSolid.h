@@ -226,6 +226,12 @@ int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *
 /* 1 when pt, a point on the plane of the triangle with corners tri[0], tri[1] and tri[2], lies
  * inside it, or when the test that fails is within 1e-6 of 0; else 0. */
 int func_00136030(cVec *tri, cVec *pt);
+/* 1 when the segment a0..a1 crosses the plane with normal a2 through point a3 (a2 need not be
+ * unit length); the crossing point goes to a4 when given (00135ec8.c). */
+int func_00135EC8(void *a0, void *a1, void *a2, void *a3, void *a4);
+/* func_00136458: 1 when the segment p0..p1 crosses triangle tri against its normal; the crossing
+ * point goes to out when given. */
+int func_00136458(cVec *p0, cVec *p1, cVec *tri, cVec *out);
 /* 1 when the capsule a0..a1 (radius r0, length len0) and the capsule b0..b1
  * (radius r1, length len1) touch, else 0 (002bc0f8.c; void *: 002bbdb8.c:135 and
  * 002bc470.c:94 pass byte frames and float pointers). */

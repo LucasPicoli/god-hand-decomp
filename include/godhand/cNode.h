@@ -53,6 +53,10 @@ void cNode_setLocalTranslation(cNode *self, const cVec *v);
 cVec *func_002B6310(cVec *out, cNode *self);
 cVec *CopyVec16From20_B62E0(cVec *out, cNode *self);
 
+/* *a0 = node a1's local rotation, all four components (002b62f8.c); returns a0. */
+void *func_002B62F8(void *a0, char *a1);
+/* Set node a0's local rotation to a1's x, y and z, after func_002B6400 (001c8f30.c). */
+void func_002B6230(char *a0, float *a1);
 /* Sets the node's local translation to pos minus its parent's world position. */
 void cNode_setTranslationFromParent(void *self, cVec *pos);
 

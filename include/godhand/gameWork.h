@@ -39,7 +39,8 @@ typedef struct EffDataHdr {
 
 /* The game work block. */
 typedef struct GameWork {
-    char pad000[0x08];
+    int padHeld;                /* 0x00 port 0's held buttons (0x13B0AC) */
+    char pad004[4];
     int padBtn;                 /* 0x08 face-button bits, 0x10-0x80 */
     char pad00C[0x90 - 0x0C];
     unsigned char unk090;       /* 0x90 the E3 menu runs only while it is nonzero (cE3_menu) */

@@ -225,7 +225,9 @@ typedef struct EspAnim {
     unsigned char scaleMode;            /* 0x140 ESP_SCALE_* */
     char unk141[3];
     espScale scale;                     /* 0x144 */
-    char unk16C[0x224 - 0x16C];
+    char unk16C[0x178 - 0x16C];
+    float rotSpeed[3];                  /* 0x178 func_002FD530 adds it to the node's rotation */
+    char unk184[0x224 - 0x184];
     unsigned short frameIdx;            /* 0x224 */
     char unk226[2];
     float frameT;                       /* 0x228 */
@@ -295,6 +297,10 @@ int EspAnim_step(EspAnim *self);
 /* Step the node's scale by scaleMode, or by the keyframes with ESP_ANIM_KEYSCALE. A node method:
  * its address is in 31 table words, the first at 0x44E0F4. */
 void func_002FD078(EspAnim *self);
+/* Add rotSpeed to the node's rotation and wrap the angles. It is scaled by D_00741DC0 *
+ * D_00747A14 first for a node on the clock (unless the record has ESP_DATA_PAUSE) and while
+ * bit 0x20000 of the system flags is set. */
+void func_002FD530(EspAnim *self);
 /* Set node up from self's record and a new seed (func_00300EF8). */
 void func_00300E30(espEmitter *self, EspAnim *node);
 /* Set node up, move it to a random point of a circle of radius rec->radius around its translation

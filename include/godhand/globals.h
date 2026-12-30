@@ -9,6 +9,8 @@
 #ifndef GODHAND_GLOBALS_H
 #define GODHAND_GLOBALS_H
 
+#include "godhand/eetypes.h"
+
 /* .text */
 extern char D_003BB168[]; /* nilRep */
 
@@ -59,6 +61,8 @@ extern float D_003BD480;
 extern float D_003BD488;
 extern float D_003BD48C;
 extern float D_003BD4A0;
+extern float D_003BD6D8;                /* added to the lock-on eye's distance (0x13B2CC) */
+extern float D_003BD6DC;                /* the lock-on camera's heading (0x13B068 to 0x13B14C) */
 extern unsigned char D_003BD6E0; /* swing direction of element 10: 1 swings up, 0 swings down */
 extern char D_003BD6F8[];
 extern char D_003BD718[];
@@ -165,6 +169,7 @@ extern int D_003C3BC0;
 extern char *D_003C3BC8[];
 extern char*D_003C3BF8[];
 extern char D_003C3C18[];
+extern u_long128 D_003C3CA0[2];          /* sent to VIF0 by func_0030ABD8 (0x30AC20, 0x30AC28) */
 extern int*D_003C3CC4;
 extern int D_003C3CCC;
 extern int D_003C3CF4;
