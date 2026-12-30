@@ -2,9 +2,9 @@
 #include "godhand/Slot2.h"
 #include "godhand/cMovie.h"
 #include "godhand/cOmBase.h"
-extern int D_007474A0[];
+#include "godhand/gameWork.h"
+#include "godhand/espSys.h"
 extern int D_0044CEE8;
-extern int D_007419A0;
 extern int D_0044E090;
 
 __attribute__((section(".text.InitObjectFields364_1398D0")))
@@ -92,7 +92,8 @@ int Tramp_003B4AD8_1F6E98(int a0, int a1)
 __attribute__((section(".text.func_002A71B0")))
 void func_002A71B0(void)
 {
-    D_007474A0[0x608 / 4] = SearchData(D_007474A0[0x5AC / 4], D_0044ADD8, 0);
+    /* (char *): GameWork has no member at 0x608 */
+    *(int *)((char *)&D_007474A0 + 0x608) = SearchData(D_007474A0.pack, D_0044ADD8, 0);
 }
 
 __attribute__((section(".text.InitVtableEntry_2B8AE0")))
@@ -154,8 +155,8 @@ void EffectEventEndProc(void)
 {
 	KillEventEsp();
 	KillEventEmitter();
-	espSys_sstClearSetFlag(&D_007419A0);
-	func_00305C20(&D_007419A0);
+	espSys_sstClearSetFlag(D_007419A0);
+	func_00305C20(D_007419A0);
 }
 
 __attribute__((section(".text.InitObjectVtable_2FBD98")))

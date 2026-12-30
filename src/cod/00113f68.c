@@ -11,23 +11,14 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/rand.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
+#include "godhand/classFADE.h"
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetPlSorry(void *a0);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern char D_005864F0[];
-extern int cEmManage_SetEmAnger(void *a0, void *a1, float f12, float f13, float f14);
-extern void cHeatSys_AddHeatGage(void *a0, int a1, float heat);
-extern int D_005CB000;
 extern unsigned int D_00747A80;
-extern char D_00747470[];
-extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
-extern void classFADE_kill(void *p);
 extern void Slot2_dispatchStep(void *p);
 extern void DogRace_Release(void *p);
 
@@ -39,9 +30,9 @@ void func_00113F68(void *a0)
     cGameObj *s1 = a0;
 
     s1->hitFlash = 30.0f;
-    cEmManage_SetSlotWait(D_005864F0, 2);
-    cEmManage_SetPlCatched(D_005864F0);
-    cEmManage_SetBigHitEffWait(D_005864F0, 2);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
+    cEmManage_SetPlCatched(&D_005864F0);
+    cEmManage_SetBigHitEffWait(&D_005864F0, 2);
     switch (s1->step) {
     case 0:
     {
@@ -62,7 +53,7 @@ void func_00113F68(void *a0)
     case 1:
         func_00124EC0(s1);
         if ((s1->seqFlags & 0x200) != 0) {
-            cEmManage_SetPlSorry(D_005864F0);
+            cEmManage_SetPlSorry(&D_005864F0);
         }
         if (moveMotion(s1) != 0) {
             pl00_clearMotionCam(s1, 0, 0);
@@ -126,7 +117,8 @@ void func_00114460(void *a0)
             s0->unk568 = 0;
             VU0_LQC2(4, *(char **)((char *)s0 + 0xF0), 0);
             VU0_SQC2(4, v, 0);
-            if (cEmManage_SetEmAnger(D_005864F0, v, s0->rot.y, 15.0f, 0.523598790f) != 0) {
+            /* (cVec *): v is a float array here; cEmManage_SetEmAnger takes a cVec * */
+            if (cEmManage_SetEmAnger(&D_005864F0, (cVec *)v, s0->rot.y, 15.0f, 0.523598790f) != 0) {
                 if (cCoreSave_getGameLevel(&D_00569B70) != 5) {
                     cHeatSys_AddHeatGage(&D_005CB000, 0, 12.0f);
                     cCoreSave_addGameLevelPoint(&D_00569B70, 0xFA);
@@ -142,9 +134,9 @@ void func_00114460(void *a0)
 
 /* sn-2.95.3-136 matched TU. */
 
-static __inline__ int FadeIsEnd(char *f)
+static __inline__ int FadeIsEnd(classFADE *f)
 {
-    return (*(unsigned char *)(f + 0x1C) >> 2) & 1;
+    return (f->state >> 2) & 1;
 }
 
 __attribute__((section(".text.func_001E9F68")))
@@ -152,8 +144,8 @@ void func_001E9F68(char *p)
 {
     cScenario_startSoftEvent(D_003C2F84, 0);
     D_00747A78 = D_00747A78 & 0xFDFFFFFF;
-    classFADE_start(D_00747470, 0, 0xA, 0, 0, 0xFF000000, 0xF);
-    while (!FadeIsEnd(D_00747470)) {
+    classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000, 0xF);
+    while (!FadeIsEnd(&D_00747470)) {
         cTaskWork_sleep(D_003C2F84->task.cur, 1);
     }
     DogRace_Load((DogRace *)p);
@@ -184,12 +176,12 @@ void func_001E9F68(char *p)
     D_00747A80 &= 0xEFFFFFFF;
     D_00747A80 &= 0xF7FFFFFF;
     DogRace_Release(p);
-    classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000, 0, 0xF);
-    while (!FadeIsEnd(D_00747470)) {
+    classFADE_start(&D_00747470, 0, 0xA, 0, 0xFF000000, 0, 0xF);
+    while (!FadeIsEnd(&D_00747470)) {
         cTaskWork_sleep(D_003C2F84->task.cur, 1);
     }
     cSnd_BgmFlaggedNodeKick(&D_005FEE00, 20.0f);
-    classFADE_kill(D_00747470);
+    classFADE_kill(&D_00747470);
     cSceAtManager_SetEnable_2C2950(&D_005FEA60, *(unsigned short *)(p + 0x1B0));
     cScenario__endSoftEvent(D_003C2F84);
     cTaskWork_exit(D_003C2F84->task.cur);

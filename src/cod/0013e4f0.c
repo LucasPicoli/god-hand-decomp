@@ -5,9 +5,11 @@
 #include "godhand/adxm.h"
 #include "godhand/adxInit.h"
 #include "godhand/newlibString.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/seqNode.h"
+#include "godhand/gameWork.h"
 
 extern void func_00326020(int a0);
-extern void func_003A6A20(const char *s);
 extern void ADX_InitHandlers(void *p);
 extern int ADXPS2_LoadFcacheDvd(void *p);
 extern void Obj3260_Tramp_00336E88_D148(int a0, int a1);
@@ -16,9 +18,7 @@ extern void AIXP_Init(void);
 extern void Obj3290_SetGlobal_D003D1400(int a0);
 extern void func_0032BAF0(const char *s);
 extern void Obj3290_Tramp_003313F0_9278(int a0);
-extern int SdeSystemOutModeGet(void);
 extern void ADXT_SetOutputMono(int a0);
-extern char D_00747A24[];
 extern int D_0071B7C0[];
 extern int D_0071B840[];
 extern int D_0071B8C0[];
@@ -79,10 +79,10 @@ void func_0013E4F0(cCockItem *self)
     unsigned long fl;
     unsigned long bit;
 
-    fl = *(int *)D_00747A24;
+    fl = D_00747A24;
     bit = (fl >> 3) & 1;
     if (bit) return;
-    g = D_00747A24;
+    g = (char *)&D_00747A24; /* (char *): g is a char * here, for its raw offsets */
     if (*(int *)(g + 0x8) < 0) return;
     if (self->ent[0] == 0) return;
     if (cCoreSave_getKeyCardNum(&D_00569B70) > 0) {

@@ -17,8 +17,8 @@
 #include "godhand/cVecType.h"
 #include "godhand/padWork.h"
 #include "godhand/DispMgr.h"
+#include "godhand/roomStart.h"
 
-extern int D_00568240;
 extern unsigned int D_00747A80;
 
 /* The game-over panel has played all its steps. Retail sets 0 or 1 by a branch and keeps the low
@@ -67,7 +67,9 @@ void func_001410A8(DispMgr *self)
                     self->overWait = 30;
                     self->overState = 10;
                 } else {
-                    if (TestBit(&D_00568240, 3)) { /* the Kurohuku battle is running */
+                    /* (const int *): TestBit takes the word as an int; bit 3 is set while the
+                     * Kurohuku battle is running */
+                    if (TestBit((const int *)&D_00568240.flags, 3)) {
                         classFADE_start(&D_00747470, 0, 10, 0, 0, 0xFF000000, 30);
                         self->overWait = 30;
                         self->overState = 20;

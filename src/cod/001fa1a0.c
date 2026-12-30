@@ -22,7 +22,7 @@ void cCoreSave_dropLevelPoint(cCoreSave *self)
     }
     global = D_00569B70.data;
     if ((global->flags & 0x4000000) != 0) {
-        v = *(unsigned int *)&D_00568240;
+        v = D_00568240.flags;
         if (((v >> 1) & 1) == 0) {
             return;
         }

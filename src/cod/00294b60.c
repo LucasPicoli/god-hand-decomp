@@ -6,7 +6,7 @@
 __attribute__((section(".text.cEmSetParam_rewriteDataSet")))
 void cEmSetParam_rewriteDataSet(cEmSetParam *self, cEmSetFile *file)
 {
-    D_005E8658.block->flags &= ~EMSET_LOADED;
+    D_005E8658.data->flags &= ~EMSET_LOADED;
     cEmSetParam_loadSetFile(self, file);
 }
 

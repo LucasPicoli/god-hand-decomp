@@ -6,8 +6,7 @@
 #include "godhand/cOmHitVolumeSetup.h"
 #include "godhand/cOmTwin.h"
 #include "godhand/cModel.h"
-
-extern cOmBase *CreateObj(int id, int a1);
+#include "godhand/player.h"
 
 __attribute__((section(".text.cOmTwin_setup")))
 int cOmTwin_setup(cOmTwin *self)
@@ -24,8 +23,9 @@ int cOmTwin_setup(cOmTwin *self)
     cOmTwinPart *obj1, *obj2;
 
     func_001B6FB8(&self->base);
-    self->partA = CreateObj(COMTWIN_KIND, 0xFFFF);
-    self->partB = CreateObj(COMTWIN_KIND, 0xFFFF);
+    /* (cOmBase *): the function returns a cGameObj * */
+    self->partA = (cOmBase *)CreateObj(COMTWIN_KIND, 0xFFFF);
+    self->partB = (cOmBase *)CreateObj(COMTWIN_KIND, 0xFFFF);
     /* One vt local per arm: a shared function-scope local changes the bytes. */
     part = (cOmTwinPart *)self->partA;
     if (part != 0) {

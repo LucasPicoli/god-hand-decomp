@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/gameWork.h"
-
-extern int D_003C2F84;
+#include "godhand/cScenario.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -12,7 +11,7 @@ __attribute__((section(".text.func_00162B18")))
 void func_00162B18(void *a0) {
     unsigned char v1val, t0;
     unsigned int a2;
-    if (*(unsigned char *)(D_003C2F84 + 0x14) != 0) {
+    if (D_003C2F84->extraGame != 0) {
         GameWork *g = &D_007474A0;
 
         t0    = ROOM_AREA(g->unk5B6);

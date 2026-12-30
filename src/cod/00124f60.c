@@ -3,8 +3,8 @@
 #include "godhand/objField.h"
 #include "godhand/rand.h"
 #include "godhand/cCamManager.h"
+#include "godhand/mtx.h"
 extern void cPlCamera_setCamUpdate(void *a0);
-extern void func_00150710(float a, float b, float c);
 
 __attribute__((section(".text.pl00_clearMotionCam")))
 void pl00_clearMotionCam(void *a0, int a1, int a2) {
@@ -30,5 +30,5 @@ float fRand0_1(void) {
 
 __attribute__((section(".text.ForwardVec3At30_147C60")))
 void ForwardVec3At30_147C60(void *a0, float *a1) {
-    func_00150710(a1[12], a1[13], a1[14]);
+    func_00150710(a0, a1[12], a1[13], a1[14]);
 }

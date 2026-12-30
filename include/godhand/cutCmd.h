@@ -5,8 +5,9 @@
 #ifndef GODHAND_CUTCMD_H
 #define GODHAND_CUTCMD_H
 
-#define CUT_CURRENT            0xFF
+#define CUT_CURRENT            0xFF     /* cut number meaning "the cut that is playing" */
 
+/* A cut number of a command record: a halfword that the player also reads as a byte. */
 typedef union CutNo {
     unsigned short w;
     unsigned char b;

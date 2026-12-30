@@ -5,28 +5,13 @@
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
 #include "godhand/gameWork.h"
+#include "godhand/cCoreSave.h"
+#include "godhand/espSys.h"
+#include "godhand/globals.h"
+#include "godhand/cModelFn.h"
 
-/* The save record as this setup reads it: a clear-flag word at 0x14 whose
- * bit per enemy kind says the kind was already cleared. */
-typedef struct ClearRec {
-    char unk00[0x14];
-    unsigned char clear14;              /* 0x14 */
-    unsigned char clear15;              /* 0x15 */
-} ClearRec;
-
-typedef struct ClearRecW {
-    char unk00[0x14];
-    int word14;                         /* 0x14 */
-} ClearRecW;
-
-extern ClearRec *D_00569B70;
-extern char D_007419A0[];
-extern char D_003C3F68[];
 extern void espSys_effDataRegist(void *sys, int no, void *data);
 extern int cModel_setupFromPack(void *self);
-extern void cModel_calcParts(void *m);
-extern void IK_InverseKinematics(void *a, void *b);
-extern void cModel_calcWorldParts(void *m);
 extern void cParts_setRotationOrder(void *m, int order);
 extern void cObjBase_KageInit(void *a, void *b, void *c);
 
@@ -59,31 +44,32 @@ int cEma6_setupFromRoomEntry(char *self, SET_EM_DATA *data, int arg)
     espSys_effDataRegist(D_007419A0, EM_SETUP_EFF, (void *)(*(int *)(m + 0x10) + (int)m));
     switch (D_00747A50) {
     case 0x105:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x4000)
+        if (D_00569B70.data->flags & 0x4000)
             return 0;
         break;
     case 0x102:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x2000)
+        if (D_00569B70.data->flags & 0x2000)
             return 0;
         break;
     case 0x204:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x1000)
+        if (D_00569B70.data->flags & 0x1000)
             return 0;
         break;
     case 0x300:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x800)
+        if (D_00569B70.data->flags & 0x800)
             return 0;
         break;
     case 0x404:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x400)
+        if (D_00569B70.data->flags & 0x400)
             return 0;
         break;
     case 0x503:
-        if (((ClearRecW *)D_00569B70)->word14 & 0x200)
+        if (D_00569B70.data->flags & 0x200)
             return 0;
         break;
     case 0x607: {
-        unsigned long byte = D_00569B70->clear15;
+        /* (unsigned char *): retail reads flags' second byte alone */
+        unsigned long byte = ((unsigned char *)&D_00569B70.data->flags)[1];
         long set = byte & 1;
 
         if (set == 0)
@@ -91,11 +77,12 @@ int cEma6_setupFromRoomEntry(char *self, SET_EM_DATA *data, int arg)
         return 0;
     }
     case 0x701:
-        if (((unsigned long)((ClearRecW *)D_00569B70)->word14 >> 7) & 1)
+        /* (unsigned long): retail shifts the flag word as 64 bits (0x28E2FC) */
+        if (((unsigned long)D_00569B70.data->flags >> 7) & 1)
             return 0;
         break;
     case 0x802: {
-        unsigned long word = ((ClearRecW *)D_00569B70)->word14;
+        unsigned long word = D_00569B70.data->flags;
         unsigned long bit = word >> 6;
         long set = bit & 1;
 
@@ -113,9 +100,11 @@ int cEma6_setupFromRoomEntry(char *self, SET_EM_DATA *data, int arg)
     *(float *)(self + 0x110) = *(float *)(self + 0x114) = *(float *)(self + 0x118) = EM_HALF;
     func_002A8578(self, (void *)(*(int *)(m + 0xC) + (int)m), 0, 0, 0.0f, 0, 0);
     moveMotion(self);
-    cModel_calcParts(self);
+    /* (cModel *): self is a char * here, for its raw offsets */
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(self + 0x448, self);
-    cModel_calcWorldParts(self);
+    /* (cModel *): self is a char * here, for its raw offsets */
+    cModel_calcWorldParts((cModel *)self);
     *(unsigned int *)(self + 0x258) |= 0x80000000;
     cParts_setRotationOrder(self, 4);
     *(char *)(self + 0x531) = 0;

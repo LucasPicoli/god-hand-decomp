@@ -13,15 +13,13 @@ extern "C" {
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
+#include "godhand/cCollisionScroll.h"
+#include "godhand/cOmBaseRetire.h"
 
 
 /* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
  * Adjust_theta_vec is 2 words off. */
 #define DEBRIS_ROT_OFF ((int)&((cOmBreakDebris *)0)->rot)
-
-extern char D_005CAE50[];
-extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
-extern void func_0012EC58(void *pool, void *handle);
 
 /* long f2 from an unsigned read: int f2 = self->flags2 is 2 words off. */
 static __inline__ long omBase_flag2Bit(cOmBase *self, int bit)
@@ -112,7 +110,8 @@ void func_001BC748(cOmPartsBox *self)
         cOmPartsBox_placeParts(self);
         SetField5B0Bit2ClearBit8_1B7908(&self->base);
         if (self->coll != 0) {
-            func_0012EC58(&D_005CAE50, self->coll);
+            /* (cCollisionScrollSolid *): coll (void * in cOmBreak.h) is the body being released */
+            func_0012EC58(&D_005CAE50, (cCollisionScrollSolid *)self->coll);
             self->coll = 0;
         }
         self->base.phase = 1;

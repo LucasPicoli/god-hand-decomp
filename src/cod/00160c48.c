@@ -4,12 +4,11 @@
 #include "godhand/cNode.h"
 #include "godhand/gsPacket.h"
 #include "godhand/capVu0.h"
+#include "godhand/cCamManager.h"
 
-extern float Adjust_theta(float f12);
 extern void func_002FBED0(cNode *node);
 extern void StoreVecFromFieldB0_2B6160(void *dst, cNode *node);
 extern void *cCamera_getScreenPos(void *out, void *cam, void *vec);
-extern void *D_005CAFF0;
 extern unsigned char D_0061B644;
 
 extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);     /* create one piece */

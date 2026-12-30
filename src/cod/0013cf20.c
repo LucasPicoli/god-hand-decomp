@@ -12,6 +12,8 @@
 #include "godhand/cGameObj.h"
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
+#include "godhand/unkObj.h"
+#include "godhand/ptrVec.h"
 
 extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
@@ -59,22 +61,18 @@ void ScrollLayer_hideAtEnd(int mode, float value)
     }
 }
 
-extern int D_00427CD8[6];               /* chance divisor per level */
-
-typedef struct { int w[6]; } DivTable;
-
 #define LEVEL_ALWAYS  3                 /* levels below this always succeed */
 
 /* Chance roll: levels 0..2 always succeed, higher levels succeed one time in the level's divisor. */
 __attribute__((section(".text.Level_rollChance")))
 int Level_rollChance(int unused, int level)
 {
-    DivTable tbl = *(DivTable *)D_00427CD8;
+    RndRateTbl tbl = D_00427CD8;
 
     if (level < LEVEL_ALWAYS) {
         return 1;
     }
-    return Rnd() % tbl.w[level] == 0;
+    return Rnd() % tbl.rate[level] == 0;
 }
 
 /* Offsets of entry words the header does not name yet. */
@@ -126,14 +124,6 @@ void cNode_setTranslationFromParent(void *self, cVec *pos)
     func_002B6230(self, &ret_.x);
 }
 
-typedef struct ObjList {
-    char unk00[4];
-    char **begin;                       /* 0x04 first object pointer */
-    char **end;                         /* 0x08 one past the last */
-} ObjList;
-
-extern ObjList *D_00754C58;             /* the room's object list */
-
 #define ACTOR_ITEM_FIRST  0x300         /* item actor ids are 0x300..0x4FF */
 #define ACTOR_ITEM_END    0x500
 
@@ -160,7 +150,8 @@ int getItemNumInRoom(void)
     char **p;
     unsigned short k;
 
-    for (p = D_00754C58->begin; p != D_00754C58->end; p++) {
+    /* (char **): the list entries are objects, read here by raw offsets */
+    for (p = (char **)D_00754C58.v->begin; p != (char **)D_00754C58.v->end; p++) {
         k = *(unsigned short *)(*p + 0x2FE);
         if (inrange(k, ACTOR_ITEM_FIRST, ACTOR_ITEM_END) & 0xFF) {
             if (func_001B8030(*p) == 1) {

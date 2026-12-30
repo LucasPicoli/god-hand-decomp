@@ -2,8 +2,8 @@
 #include "godhand/cIDObj.h"
 #include "godhand/cModel.h"
 #include "godhand/cSubScr.h"
+#include "godhand/gameWork.h"
 
-extern int D_00747A2C;
 extern void func_00160D50(void *);
 
 __attribute__((section(".text.func_00160B90")))
@@ -13,7 +13,7 @@ void func_00160B90(cSubScr *self)
     cIDObj *screen;
     short t;
 
-    base = &D_00747A2C;
+    base = (int *)&D_00747A2C; /* (int *): base is an int * here, for its raw offsets */
     if (base[0] < 0) {
         return;
     }

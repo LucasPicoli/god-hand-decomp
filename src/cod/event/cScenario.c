@@ -2,15 +2,15 @@
 #include "godhand/cScenario.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cObjBase.h"
+#include "godhand/ptrVec.h"
+#include "godhand/roomStart.h"
+#include "godhand/gameWork.h"
+#include "godhand/cEmSetParam.h"
 
 extern int func_002D5580(cTaskManager *task, void *entry, void *arg, int slot);
 extern int SearchCameraData(const char *name);
 
 extern int D_00747A84;
-extern char D_00754C58[];
-extern char D_00583EC0[];
-extern int D_00747A24;
-extern char D_005E8658[];
 extern int ForwardCheckedRequest_2BED60();
 
 __attribute__((section(".text.cScenario_waitEventStartOk")))
@@ -121,7 +121,6 @@ void cScenario_endCasinoBattle(void)
     *flags = *flags & ~0x04000000;
 }
 
-extern unsigned int D_00568240;
 extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angle, void *pos, int a3, unsigned int t0, int t1);
 
 /* cScenario_beginKurohukuBattle: start the Kurohuku battle: mark it in D_00568240, remember the return
@@ -135,7 +134,7 @@ void cScenario_beginKurohukuBattle(void)
     cVec *d;
     float one;
 
-    D_00568240 = D_00568240 | 0x8;
+    D_00568240.flags = D_00568240.flags | 0x8;
     ret.x = 4.2f;
     ret.y = 0.0f;
     ret.z = -44.2f;
@@ -182,7 +181,7 @@ void cScenario_endKurohukuBattle(RoomJumpTarget *target)
     VU0_SQC2(4, pos, 0);
     angle = target->angle;
     func_002C02E8(D_003C264C);
-    x = D_00568240;
+    x = D_00568240.flags;
     t = (x >> 4) & 1;
     if (t != 0) {
         cScenario_beginRoomJump_2C4548(D_003C2F84, room, angle, pos, 0, 2, 1);
@@ -190,10 +189,10 @@ void cScenario_endKurohukuBattle(RoomJumpTarget *target)
         cScenario_beginRoomJump_2C4548(D_003C2F84, room, angle, pos, 0, 0, 1);
     }
     D_00747A24 = D_00747A24 & 0xF7FFFFFF;
-    v = D_00568240;
+    v = D_00568240.flags;
     v = v & ~0x8;
     v = v & ~0x10;
-    D_00568240 = v;
+    D_00568240.flags = v;
 }
 
 /* The object name is packed into a 64-bit key one byte at a time, then looked
@@ -203,7 +202,8 @@ __attribute__((section(".text.cScenario_isOmBreak_2C5168")))
 /* isOmBreak for the object with this name. */
 int cScenario_isOmBreak_2C5168(cScenario *self, const char *name)
 {
-    char *arr = D_00754C58;
+    /* (char *): cObjBaseArray_SearchOM takes the list as char * */
+    char *arr = (char *)&D_00754C58;
     long acc = 0;
     int i = 0;
     if (*name != 0) {
@@ -221,7 +221,7 @@ __attribute__((section(".text.cScenario_isOmBreak_2C5220")))
 /* Break-list check of entry `no` under this name. */
 int cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *name)
 {
-    char *arr = D_005E8658;
+    cRoomSave *arr = &D_005E8658;
     long acc = 0;
     int i = 0;
     if (*name != 0) {
@@ -239,6 +239,6 @@ __attribute__((section(".text.cScenario_isOmBreak_2C5288")))
 /* Break-list check of entry `no` under a packed name. */
 int cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name)
 {
-    return ForwardCheckedRequest_2BED60(D_005E8658, no, name);
+    return ForwardCheckedRequest_2BED60(&D_005E8658, no, name);
 }
 

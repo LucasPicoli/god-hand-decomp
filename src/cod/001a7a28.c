@@ -1,19 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern float cEmManage_GetSpeedRate(void *a0);
-extern char D_005864F0[];
-
-/* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCollisionSolid.h"
 
 #define FRAME ((char *)va - 0x30)
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
-
-
 
 __attribute__((section(".text.func_001A7A28")))
 void func_001A7A28(void *a0)
@@ -146,7 +137,7 @@ void func_001A7A28(void *a0)
     return;
 L1:
     {
-    char *mg = D_005864F0;
+    cEmManage *mg = &D_005864F0;
     k = 0.17453292f;
     *(float *)(p2 + 0x100) = *(float *)(p2 + 0x100) + cEmManage_GetSpeedRate(mg) * k;
     *(float *)(p5 + 0x108) = *(float *)(p5 + 0x108) + cEmManage_GetSpeedRate(mg) * k;
@@ -170,7 +161,7 @@ L2:
     return;
 L3:
     {
-    char *mg = D_005864F0;
+    cEmManage *mg = &D_005864F0;
     k = 0.0872664601f;
     *(float *)(p2 + 0x100) = *(float *)(p2 + 0x100) - cEmManage_GetSpeedRate(mg) * k;
     *(float *)(p5 + 0x108) = *(float *)(p5 + 0x108) - cEmManage_GetSpeedRate(mg) * k;

@@ -9,18 +9,12 @@
 #include "godhand/pl00Step.h"
 #include "godhand/cFont.h"
 #include "godhand/cMessDrawFont.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern int D_005864F0;
-extern void cHeatSys_AddHeatGage(void *a0, float a1, int a2);
-extern int D_005CB000;
 extern int func_002A53A8(void *a0, int a1, float f12, float f13, float f14);
 extern void func_002B1300(void *a0, float f12, float f13, float f14);
 
@@ -86,9 +80,9 @@ void func_00113768(void *a0)
     if ((s1->seqFlags & 1) && *(int *)((char *)s1 + 0x15B0) != 0) {
         *(int *)((char *)s1 + 0x15B0) = 0;
         if (s1->stepArg) {
-            cHeatSys_AddHeatGage(&D_005CB000, 80.0f, 1);
+            cHeatSys_AddHeatGage(&D_005CB000, 1, 80.0f);
         } else {
-            cHeatSys_AddHeatGage(&D_005CB000, 30.0f, 1);
+            cHeatSys_AddHeatGage(&D_005CB000, 1, 30.0f);
         }
     }
     /* (pl00 *): s1 is the player, held here as a cGameObj */

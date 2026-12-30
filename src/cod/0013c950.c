@@ -1,11 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cIDBase_move(void *a0);
-extern int D_00747A24[];
+#include "godhand/cIDBase.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-
 
 
 __attribute__((section(".text.func_0013C950")))
@@ -25,9 +23,9 @@ void func_0013C950(char *self)
     if (*(int *)(self + 0x94) == 0) return;
     p = *(char **)(self + 0x9C);
     if (p == 0) return;
-    t = D_00747A24[0];
+    t = D_00747A24;
     if ((((unsigned long)t >> 3) & 1UL) == 1UL) return;
-    g = D_00747A24;
+    g = &D_00747A24;
     if (g[2] < 0) return;
     n = *(short *)(p + 0x548);
     if (n == 0) return;
@@ -217,5 +215,6 @@ void func_0013C950(char *self)
         break;
     }
     *(char *)(*(int *)(self + 0xC4) + 0x8B) = *(unsigned char *)(self + 0xB8) - 1;
-    cIDBase_move(self);
+    /* (cIDBaseObj *): self starts with a cIDBase, and is read here by raw offsets */
+    cIDBase_move((cIDBaseObj *)self);
 }

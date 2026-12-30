@@ -5,10 +5,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cOmBase.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cCamera.h"
+#include "godhand/mtx.h"
+#include "godhand/cCollisionSolid.h"
 
 extern int cSnd_SeFadeOut(void *snd, int handle, short fade);
-extern float Adjust_theta(float theta);
-extern void MtxInitRotY(float *mtx, float angle);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E6B88(void *obj, float y);
 
@@ -209,11 +210,6 @@ void cGameObj_placeBeforeAnchor(cGameObj *self, float angle)
 
 /* The frame holds ChkLine's 0x30 bytes of outgoing arguments first; the vectors sit above them. */
 #define FRAME ((char *)&pos - 0x30)
-
-
-extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
 
 __attribute__((section(".text.cOmBase_dropTest")))
 void cOmBase_dropTest(cOmBase *self)

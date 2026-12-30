@@ -7,6 +7,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/sceVu0.h"
 #include "godhand/rand.h"
+#include "godhand/roomStart.h"
 
 extern void ModeObj_pollInputBits(void *self);
 extern void func_00164238(void *self);
@@ -113,14 +114,13 @@ void cCollisionSolid_updateBounds(cCollisionSolidObj *self)
     self->flags = (int)self->flags & ~CSOLID_FLAG_HIT;
 }
 
-extern int D_0061A990;                  /* a counter that changes every frame */
-
 /* A pseudo-random number in lo..hi, mixed from the frame counter, the gold
  * and a random draw. */
 __attribute__((section(".text.Casino_randRange")))
 int Casino_randRange(void *self, int lo, int hi)
 {
-    unsigned int seed = D_0061A990;
+    /* (int *): roomStart.h has this block as char; the counter is its first word */
+    unsigned int seed = *(int *)D_0061A990;
     int gold = cCoreSave_getGold(&D_00569B70);
     int r = irand();
     int base = lo - 1;

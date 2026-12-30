@@ -1,19 +1,18 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/scrollLayer.h"
 #include "godhand/seqNode.h"
-
-extern char *D_00754C38;
+#include "godhand/sideCounter.h"
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 
 
 __attribute__((section(".text.displayScrollLayer")))
 void displayScrollLayer(int id, int on) {
-    char **a2;
+    void **a2;
     char *obj;
     unsigned int n;
-    a2 = *(char ***)((char *)D_00754C38 + 4);
-    if (a2 != *(char ***)((char *)D_00754C38 + 8)) {
+    a2 = D_00754C38.list.v->begin;
+    if (a2 != D_00754C38.list.v->end) {
         do {
             obj = *a2;
             n = *(unsigned char *)(obj + 0x2FD);
@@ -25,7 +24,7 @@ void displayScrollLayer(int id, int on) {
                 }
             }
             a2++;
-        } while (a2 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a2 != D_00754C38.list.v->end);
     }
 }
 

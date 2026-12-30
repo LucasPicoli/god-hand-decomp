@@ -10,9 +10,11 @@
 #include "godhand/cloth.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cCamManager.h"
+#include "godhand/cCollisionSolid.h"
 
-extern unsigned int D_00747A78;
-extern void cModel_calcParts(void *model);
 extern void func_00283AA8(cEmLinked *self);
 /* Declared void here, so this file can't include cNode.h: with the header's cVec * return,
  * cEffEmitter_spawnEffect has 7 words that differ (of 205). */
@@ -20,7 +22,6 @@ extern void CopyVec16From20_B62E0(void *dst, void *self);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern void func_002FBED0(void *self);
 extern void *cCamera_getScreenPos(void *dst, void *camera, void *world);
-extern void *D_005CAFF0;
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 
 /* sn-2.95.3-136 */
@@ -145,7 +146,7 @@ void cEmLinked_followLink(cEmLinked *self)
             ((cModel *)self)->objFlags &= ~CMODEL_F_HIDDEN;
         }
     }
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cEmLinked starts with cModel's fields */
     func_00283AA8(self);
 }
 
@@ -189,12 +190,6 @@ typedef struct Frame {
     cVec d;             /* 0xD0 */
     float m[16];        /* 0xE0 */
 } Frame;
-
-/* Declared void here: the void* the definition returns would hold $v0 across the 0x2C0 test
- * (198/205). */
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* Every period-th tick, start the emitter's effect at its position, its screen
  * position or the floor below it, then run the object's per-tick update. */

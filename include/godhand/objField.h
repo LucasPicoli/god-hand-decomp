@@ -49,8 +49,7 @@ extern void CopyVec3ToField30_173938(char *rec, float *src);
 extern void CopyVec3ToField40_173968(char *rec, float *src);
 
 /* Write the translation row of the 4x4 matrix mtx (floats 12 to 14) to dst.
- * The body passes only the three floats: dst reaches func_00150710 untouched
- * in $a0. */
+ * dst reaches func_00150710 untouched in $a0. */
 extern void ForwardVec3At30_147C60(void *dst, float *mtx);
 
 #endif

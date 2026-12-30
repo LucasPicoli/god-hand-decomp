@@ -6,12 +6,12 @@
 #include "godhand/fileBuf.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/menuCtl.h"
+#include "godhand/seqNode.h"
 
 extern const char D_0045C210[] __attribute__((aligned(8)));
 extern char D_0077BE80[] __attribute__((aligned(8)));
 extern const char D_0045C208[];
 extern void func_0032D9B8(void *, char *, int);
-extern char D_0076E910[];
 extern char D_0076B340[];
 extern void func_00379838(char *);
 extern void func_00151990(char *w, unsigned int name, char *pa, char *pb, int type);
@@ -195,7 +195,8 @@ void func_0037EDA8(char *self)
 __attribute__((section(".text.func_00379BC0")))
 void func_00379BC0(void)
 {
-    char *e = D_0076E910;
+    /* (char *): read by raw offsets, most of them unnamed in SndCh */
+    char *e = (char *)D_0076E910;
     char *b = D_0076B340;
 
     func_002E0DE8(0x19, 0x3, 8, D_0045B868, *(unsigned short *)(e + 0x0), *(unsigned short *)(e + 0x14));

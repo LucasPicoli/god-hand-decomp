@@ -5,6 +5,8 @@
 #include "godhand/heapArena.h"
 #include "godhand/eeKernel.h"
 #include "godhand/cEvent.h"
+#include "godhand/cutCmd.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void func_002FBED0(void *self);
 extern void Pos_followGround(void *self);
@@ -16,8 +18,6 @@ extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
 extern void func_00194558(void *self);
 extern unsigned int cEvent_getCutNo();
-extern float cEvent_getCutFrame(void *ev);
-extern void CustomIDWork_SetDisp(char *work, int on);
 
 #define MODE_FLAG_PAUSED   0x1          /* modeFlags: the state machine is held */
 #define MODE_FLAG_SET_RATE 0x4          /* modeFlags: copy rateByte into animRate once */
@@ -179,14 +179,6 @@ void cOmBase_tickPhaseTable194558(cOmBase *self)
 
 extern unsigned int D_00747A84;         /* system flags */
 
-#define CUT_CURRENT            0xFF             /* cut number meaning "the cut that is playing" */
-
-/* A cut number of a command record, as the game stores it: a halfword that the player also reads as a byte. */
-typedef union CutNo {
-    unsigned short w;
-    unsigned char b;
-} CutNo;
-
 typedef struct CutFrameRec {
     char unk00[2];
     CutNo firstCut;                     /* 0x02 */
@@ -247,19 +239,25 @@ void CustomIDWork_setDispAllButEight(char *self, int id, int on)
         if (id == IDWORK_ALL) {
             for (i = 0; i < IDWORK_ALL; i++) {
                 if (i != IDWORK_SKIP)
-                    CustomIDWork_SetDisp(self + IDWORK_FIRST + i * IDWORK_SIZE, 1);
+                    /* (CustomIDWork *): self is the work table in bytes */
+                    CustomIDWork_SetDisp((CustomIDWork *)(self + IDWORK_FIRST + i * IDWORK_SIZE),
+                                         1);
             }
         } else if (id != IDWORK_SKIP) {
-            CustomIDWork_SetDisp(self + (id * IDWORK_SIZE + IDWORK_FIRST), 1);
+            /* (CustomIDWork *): self is the work table in bytes */
+            CustomIDWork_SetDisp((CustomIDWork *)(self + (id * IDWORK_SIZE + IDWORK_FIRST)), 1);
         }
     } else {
         if (id == IDWORK_ALL) {
             for (i = 0; i < IDWORK_ALL; i++) {
                 if (i != IDWORK_SKIP)
-                    CustomIDWork_SetDisp(self + IDWORK_FIRST + i * IDWORK_SIZE, 0);
+                    /* (CustomIDWork *): self is the work table in bytes */
+                    CustomIDWork_SetDisp((CustomIDWork *)(self + IDWORK_FIRST + i * IDWORK_SIZE),
+                                         0);
             }
         } else if (id != IDWORK_SKIP) {
-            CustomIDWork_SetDisp(self + (id * IDWORK_SIZE + IDWORK_FIRST), 0);
+            /* (CustomIDWork *): self is the work table in bytes */
+            CustomIDWork_SetDisp((CustomIDWork *)(self + (id * IDWORK_SIZE + IDWORK_FIRST)), 0);
         }
     }
 }
