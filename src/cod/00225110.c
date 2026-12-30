@@ -2,34 +2,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCollisionSolid.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
-extern unsigned char D_005864F0[];
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
-
-
-
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
-
-
-
-
-
 
 #include "godhand/vu0.h"
 
@@ -167,7 +144,7 @@ __attribute__((section(".text.func_00225110"))) void func_00225110(cEm00 *self)
                     *(int *)(s1 + 0x5F0) = 1;
                 }
             }
-            if (cEmManage_CkPlSorry(D_005864F0) != 0 || cEmManage_CkPlCatched(D_005864F0) != 0) {
+            if (cEmManage_CkPlSorry(&D_005864F0) != 0 || cEmManage_CkPlCatched(&D_005864F0) != 0) {
                 *(char *)(s1 + 0x1864) = 1;
             }
             if (*(unsigned char *)(s1 + 0x1864) != 0) {

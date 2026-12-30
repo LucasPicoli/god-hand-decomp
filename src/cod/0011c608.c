@@ -1,10 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
-extern char D_005864F0[];
-extern int D_00747A24;
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -14,6 +10,9 @@ extern int D_00747A24;
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
+#include "godhand/gameWork.h"
 
 
 
@@ -47,7 +46,7 @@ void func_0011C608(void *a0)
     s0->hitFlash = 5.0f;
     s1 = *(char **)((char *)s0 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0: {
         float z;

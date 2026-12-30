@@ -7,13 +7,13 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cGame.h"
-extern char D_00568240[];
+#include "godhand/roomStart.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
+#include "godhand/gameWork.h"
 extern void cWorldTime_gameInit(void *w);
-extern void cEmManage_reset(void *m);
 extern void cHeatSys_Initialize(void *h);
 extern void Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(void *p);
-
-extern char D_005864F0[];               /* enemy manager */
 
 #define ACTION_SPECIAL  0x211           /* action id this count applies to */
 
@@ -27,26 +27,12 @@ int cOmBase_countGroupsInAction211(cOmBase *self)
     if ((self->emNo ^ ACTION_SPECIAL) != 0) {
         return 0;
     }
-    n = func_002919C0(D_005864F0, self->actorId, 0x200);
-    n += func_002919C0(D_005864F0, self->actorId, 0x203);
-    n += func_002919C0(D_005864F0, self->actorId, 0x227);
-    n += func_002919C0(D_005864F0, self->actorId, 0x22A);
+    n = func_002919C0(&D_005864F0, self->actorId, 0x200);
+    n += func_002919C0(&D_005864F0, self->actorId, 0x203);
+    n += func_002919C0(&D_005864F0, self->actorId, 0x227);
+    n += func_002919C0(&D_005864F0, self->actorId, 0x22A);
     return n;
 }
-
-extern char D_0061A990[];               /* cWorldTime */
-extern char D_005864F0[];               /* cEmManage */
-
-extern char D_005CB000[];               /* cHeatSys */
-
-extern int D_00747A24;                  /* system state flags */
-
-
-
-
-
-
-
 
 #define SYS_FLAG_NEW_GAME  0x10
 
@@ -58,10 +44,10 @@ void GameInitObj_start(cGame *self)
     D_00747A24 |= SYS_FLAG_NEW_GAME;
     cCamManager_setPlCamera(&D_00463050, 0);
     self->state = 1;
-    cEmManage_reset(D_005864F0);
+    cEmManage_reset(&D_005864F0);
     func_001FDEA8(&D_00574380);
-    cHeatSys_Initialize(D_005CB000);
-    Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(D_00568240);
+    cHeatSys_Initialize(&D_005CB000);
+    Obj0000_Clear_Fields_00_08_0C_0E_10_12_1F6CF8(&D_00568240);
     cCoreSave_gameInit(&D_00569B70);
     self->rate = 0.5f;
 }

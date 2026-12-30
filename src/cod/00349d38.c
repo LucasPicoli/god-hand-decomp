@@ -1,12 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
+#include "godhand/sfdSys.h"
+#include "godhand/sftim.h"
 
 extern void Obj0000_PreDec_D_003FC50C_3B9D80(void);
 extern void ADXT_Finish(void);
 extern void ADXT_Init(void);
 extern void Obj0000_PostInc_D_003FC50C_3B9D68(void);
-extern void UTY_MemsetDword(void *dst, int val, int n);
-extern int D_00760D90[];
 extern void Obj35C0_SetField_4_C538(int a0, int sw);
 
 __attribute__((section(".text.SFADXT_Finish")))
@@ -22,7 +22,7 @@ int SFADXT_Init(void)
 {
     ADXT_Init();
     Obj0000_PostInc_D_003FC50C_3B9D68();
-    UTY_MemsetDword(D_00760D90, 0, 7);
+    UTY_MemsetDword(&D_00760D90, 0, 7);
     return 0;
 }
 

@@ -11,12 +11,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
+#include "godhand/gameWork.h"
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern int  moveMotion(void *a0);
-extern int  D_00747A24;
-extern char D_005864F0[];
 
 __attribute__((section(".text.func_0011D198")))
 void func_0011D198(void *a0)
@@ -30,7 +29,7 @@ void func_0011D198(void *a0)
     s1->objFlags |= 0x10000;
     s0 = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
     case 0:
     {

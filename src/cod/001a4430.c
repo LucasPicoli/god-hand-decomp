@@ -10,6 +10,8 @@
 #include "godhand/Slot1.h"
 #include "godhand/heapArena.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cEmSetParam.h"
+#include "godhand/padWork.h"
 
 extern void cOm4f_setOpenCloseRot(void *self, float a, float b);
 extern void cOm4f_setCloseFix(void *self);
@@ -19,11 +21,9 @@ extern void Obj3260_Tramp_00337C88_D208(void);
 extern void Forward3443E0_3443C8(int handle);
 extern void sndDrv_start(void);
 extern void func_003A11F8(void);
-extern int IsEntryActive_1C2490(int entry);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern void cEmSetParam_setEm(void *param, int slot);
 extern void cEmWrap_StartAction(void *act);
-extern char D_00586AB0[];
 
 #define OM4F_LIFE        0x270F         /* hit points, max and current */
 #define OM4F_SPHERE_R    0.5f           /* hit sphere radius */
@@ -149,15 +149,6 @@ void ResHolder_release(cMovieTrack *self)
     self->id5C = RES_NONE;
 }
 
-extern char D_005E8140[];               /* request queue */
-
-
-
-
-
-
-
-
 #define REQ_FILE_NUM  7                 /* length of the fourth request's name list */
 #define REQ_LAST_NUM  0x13
 
@@ -195,21 +186,21 @@ void ColiseumBattle_spawnWaitingEnemies(ColiseumBattle *self)
     case COLI_WAVE_STEP_SPAWN:
         if (self->unkC64[0] != 0 && IsEntryActive_1C2490(self->unkC64[0]) != 0) {
             buf[0] = 0;
-            cEmSetParam_setEm(D_00586AB0, 0);
+            cEmSetParam_setEm(&D_00586AB0, 0);
             cEmWrap_StartAction(buf);
             self->enemyNum = self->enemyNum + 1;
             self->unkC64[0] = 0;
         }
         if (self->unkC64[1] != 0 && IsEntryActive_1C2490(self->unkC64[1]) != 0) {
             buf[0] = 1;
-            cEmSetParam_setEm(D_00586AB0, 1);
+            cEmSetParam_setEm(&D_00586AB0, 1);
             cEmWrap_StartAction(buf);
             self->enemyNum = self->enemyNum + 1;
             self->unkC64[1] = 0;
         }
         if (self->unkC64[2] != 0 && IsEntryActive_1C2490(self->unkC64[2]) != 0) {
             buf[0] = 2;
-            cEmSetParam_setEm(D_00586AB0, 2);
+            cEmSetParam_setEm(&D_00586AB0, 2);
             cEmWrap_StartAction(buf);
             self->enemyNum = self->enemyNum + 1;
             self->unkC64[2] = 0;

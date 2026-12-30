@@ -2,6 +2,7 @@
 
 /* Once a frame: when an end was requested and the cutscene allows it, fade out, start the end task and kill the script task. 1 when the scenario ends. */
 #include "godhand/cScenario.h"
+#include "godhand/classFADE.h"
 
 #define SCEN_LOCK_END      0x20000000   /* D_00747A84 bit: scenario end blocked */
 #define SCEN_FADING        0x10         /* D_00747A84 bit: a fade is running (also set here) */
@@ -11,8 +12,6 @@
 #define SCEN_FADE_BLACK    0xFF000000U
 
 extern unsigned int D_00747A84;
-extern char D_00747470[];
-extern void classFADE_start(void *fade, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void cTaskWork_kill(cTaskWork *work);
 
 __attribute__((section(".text.cScenario_checkEnd")))
@@ -36,7 +35,7 @@ int cScenario_checkEnd(cScenario *self) {
         return 0;
     }
     D_00747A84 = flags | SCEN_FADING;
-    classFADE_start(D_00747470, 0, 8, 0, 0, SCEN_FADE_BLACK, 0xF);
+    classFADE_start(&D_00747470, 0, 8, 0, 0, SCEN_FADE_BLACK, 0xF);
     cScenario_taskExec_2C3890(self, cScenario_endTask, 0);
     cTaskWork_kill((cTaskWork *)(D_003C2F84->task.works + D_003C2F84->scriptTaskNo * TASKMGR_WORK_SIZE));
     self->endReq = 0;

@@ -2,14 +2,12 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
 extern void cEm00_orbitAnchorBlend(void *a0, float f);
-extern void *Getplayer(void);
-extern int cEmManage_CkPlCatched(void *a0);
-extern char D_005864F0[];
 
 /* Phase machine on the step byte, 4 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, cGameObj_startPhase3, func_002831C8, moveMotion, cObjBase_addNullSpeed_Rotation and 3
@@ -112,7 +110,7 @@ __attribute__((section(".text.func_0022AF90"))) void func_0022AF90(cEm00 *self)
             if (*(short *)((char *)Getplayer() + 0x54A) <= 0) {
                 return;
             }
-            if (cEmManage_CkPlCatched(D_005864F0) != 0) {
+            if (cEmManage_CkPlCatched(&D_005864F0) != 0) {
                 return;
             }
             f = *(float *)(s1 + 0x618);

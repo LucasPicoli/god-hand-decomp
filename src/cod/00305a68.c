@@ -2,12 +2,12 @@
 #include "godhand/globals.h"
 #include "godhand/espSys.h"
 #include "godhand/cIDManager.h"
+#include "godhand/EspDataBank.h"
 typedef struct EspSys {
     char pad000[0x41C];
     unsigned char active;
 } EspSys;
 
-extern char D_00741DC8[];
 extern void EmitterAllKill(void);
 extern void EspAllKill(void);
 extern void func_003057A0(EspSys *self);
@@ -27,7 +27,7 @@ void func_00305A68(EspSys *self)
     EspAllKill();
     func_003057A0(self);
     func_00305BC0(self);
-    func_00306A88(D_00741DC8);
+    func_00306A88(&D_00741DC8);
     espSys_effDataRegist(self, 0, (void *)(D_007474A0.effData->unk14 + (int)D_007474A0.effData));
     espSys_effDataRegist(self, 0x58, (void *)(D_007474A0.effData->unk1C + (int)D_007474A0.effData));
     espSys_effDataRegist(self, 4, (void *)(D_007474A0.effData->unk14 + (int)D_007474A0.effData));

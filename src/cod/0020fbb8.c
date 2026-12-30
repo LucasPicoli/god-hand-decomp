@@ -5,15 +5,14 @@
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 extern int cEmManage_ckEnemyActiveNear(void *a0, void *a1, float f12);
 extern int cEmManage_ckEmNear(void *a0, void *a1, void *a2, float f12);
 extern void cEm00_clearSetFlags(int a0);
-extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -1143,10 +1142,11 @@ __attribute__((section(".text.func_0020FBB8"))) void func_0020FBB8(cEm00 *self)
                 if (*(int *)(s1 + 0x16D0) & 0x200000) {
                     GameWork *g = &D_007474A0;
                     if ((g->frame & 7) == (*(int *)(s1 + 0x17D0) & 7)) {
-                        if (cEmManage_ckEnemyActiveNear(D_005864F0, *(void **)(s1 + 0xF0), 4.0f) != 0) {
+                        if (cEmManage_ckEnemyActiveNear(&D_005864F0, *(void **)(s1 + 0xF0),
+                                                        4.0f) != 0) {
                             *(unsigned char *)(s1 + 0x2F6) = 2;
                         }
-                        if (cEmManage_ckEmNear(D_005864F0, *(void **)(s1 + 0xF0), s1, 3.0f) != 0) {
+                        if (cEmManage_ckEmNear(&D_005864F0, *(void **)(s1 + 0xF0), s1, 3.0f) != 0) {
                             *(unsigned char *)(s1 + 0x2F6) = 2;
                         }
                     }

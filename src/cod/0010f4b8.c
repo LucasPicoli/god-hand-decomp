@@ -10,13 +10,11 @@
 #include "godhand/cGameObjFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/cEmManage.h"
 
-extern int moveMotion(void *a0);
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
 extern void func_0027D670(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern char D_005864F0[];
 
 __attribute__((section(".text.func_0025B5A8")))
 void func_0025B5A8(void *a0){ char *s0=(char*)a0;
@@ -128,7 +126,7 @@ void func_0010F4B8(void *a0)
     /* (pl00 *): s0 is the player, held here as a cGameObj */
     func_0010A438((pl00 *)s0);
     if (s0->seqFlags & 0x100) {
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
     }
     if (func_00123938(s0, 1) != 0) {
         if (s0->stepArg == 0)

@@ -3,13 +3,11 @@
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 extern void cEm00_orbitAnchorBlend(void *a0, float f);
-extern char D_005CB000[];
 
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, moveMotion, cObjBase_addNullSpeed_Rotation,
@@ -105,11 +103,11 @@ __attribute__((section(".text.func_00249960"))) void func_00249960(cEm00 *self)
                 one = 1.0f;
                 cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
                 cObjBase_addNullSpeed((cObjBase *)self, one);
-                hs = (unsigned char *)D_005CB000;
+                hs = (unsigned char *)&D_005CB000;
                 break;
         } while (0);
         default:
-            hs = (unsigned char *)D_005CB000;
+            hs = (unsigned char *)&D_005CB000;
             break;
     }
 

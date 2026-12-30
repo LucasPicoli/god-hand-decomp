@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/cDataManager.h"
 
 extern char D_005686D0[];
-extern char D_00580D20[];
 extern void SetFields_4_And_8_1FE6B8(void *dst, void *src, int count);
 
 __attribute__((section(".text.Slot2_SetSlotLayer")))
@@ -129,5 +129,5 @@ void func_001FF780(int enable, int id) {
         ;
     }
 
-    SetFields_4_And_8_1FE6B8(D_00580D20, D_0057F060, 0x50);
+    SetFields_4_And_8_1FE6B8(&D_00580D20, D_0057F060, 0x50);
 }

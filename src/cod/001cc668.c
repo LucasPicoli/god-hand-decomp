@@ -5,9 +5,7 @@
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 #include "godhand/effectPos.h"
-
-extern float cEmManage_GetSpeedRate(void *a0);
-extern char D_005864F0[];
+#include "godhand/cEmManage.h"
 
 #define FALL_SPIN       0.87266463f     /* 50 degrees, the spin step of parts 0..2 */
 #define FALL_DRIFT_Z    0.05f
@@ -91,7 +89,7 @@ void cOmFall_stepFall(cOmFall *self)
     float drag;
     float f;
 
-    speed = cEmManage_GetSpeedRate(D_005864F0);
+    speed = cEmManage_GetSpeedRate(&D_005864F0);
     switch (self->base.step) {
     case 0:
         KillEffect(self, 8, 2);

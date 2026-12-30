@@ -8,19 +8,20 @@
 #include "godhand/cDvd.h"
 #include "godhand/cWorldLight.h"
 #include "godhand/texBank.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/heapList.h"
+#include "godhand/roomStart.h"
+#include "godhand/player.h"
+#include "godhand/cDataManager.h"
 
 extern void SetFlagOnEntries7C_1D51B8(void *a0, int a1, int a2);
-extern void SetCustomIDDispOneOrAll_1DD258(void *a0, int a1, int a2);
 extern int D_00466470;
-extern void func_002A9790(void *);
 extern void EntryTable_constructPairs(void *);
 extern void func_001612C8(void *);
-extern int D_00568240;
 extern void ClearField00_1F6CE0(void *);
 extern int D_00580D40;
 extern void InitSlotTable_1FF800(void *);
 extern void GetSelf_200AB0(void *);
-extern int D_005CB000;
 extern void func_002A98A8(void *);
 extern int D_005E6900;
 extern void func_002AE3D0(void *);
@@ -37,7 +38,6 @@ extern void func_0032E040(int, int);
 extern void func_0032D6F0(int);
 extern void func_0031C900(int);
 extern void SetFields_4_And_8_1FE6B8(void *, void *, int);
-extern char D_005864E0[];
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
 extern struct Table_00171200 D_003BD9F0;
@@ -467,7 +467,7 @@ void func_0028FF80(int enable, int id) {
     if (enable == 0) return;
     i = 0x20;
     while (i--) { ; }
-    SetFields_4_And_8_1FE6B8(D_005864E0, D_00585960, 0x20);
+    SetFields_4_And_8_1FE6B8(&D_005864E0, D_00585960, 0x20);
 }
 
 /* sn-2.95.3-136 matched TU. */

@@ -5,11 +5,11 @@
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
-extern void *Getplayer(void);
 extern void func_001D0408(void *a0);
 extern int getItemNumInRoom(void);
-extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -183,7 +183,7 @@ void func_002705D8(void *a0)
         case 0x21F:
             if (9.0f < *(float *)((char *)s0 + 0x618)) {
                 if (*(float *)((char *)s0 + 0x16E4) <= 0.0f) {
-                    if ((unsigned int)func_002919C0(D_005864F0, s0->actorId, 0x21F) < 2) {
+                    if ((unsigned int)func_002919C0(&D_005864F0, s0->actorId, 0x21F) < 2) {
                         s0->mode = 0;
                         s0->phase = 0x8B;
                         s0->step = 0;

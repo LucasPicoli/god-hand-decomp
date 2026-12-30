@@ -12,18 +12,10 @@
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
 #include "godhand/gameWork.h"
-
-extern int moveMotion(void *a0);
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-extern void cEmManage_setBigHitEff(void *a0);
-
-
-
-
+#include "godhand/cCollisionSolid.h"
+#include "godhand/cEmManage.h"
 
 extern void func_0027DB50(int a0, int a1);
-extern unsigned char D_005864F0[];
 
 /* Fields cEm00.h does not name yet. Offsets are from the record start. */
 #define EM_AT(T, self, off) (*(T *)((char *)(self) + (off)))
@@ -107,7 +99,7 @@ void cEm00_hitReaction(void *a0)
             int sa = self->stepArg;
             if (sa < 5) {
                 if (sa >= 3) {
-                    cEmManage_setBigHitEff(D_005864F0);
+                    cEmManage_setBigHitEff(&D_005864F0);
                     func_002717D0(self);
                 }
             }

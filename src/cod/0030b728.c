@@ -7,18 +7,17 @@
 #include "godhand/newlibString.h"
 #include "godhand/drawQueue.h"
 #include "godhand/cNowLoading.h"
-extern char D_00586C00[];
-extern void *D_003BD930;
-extern char D_00569B70[];
-extern char D_005E8658[];
+#include "godhand/roomStart.h"
+#include "godhand/cSubScr.h"
+#include "godhand/cCoreSave.h"
+#include "godhand/cEmSetParam.h"
+#include "godhand/newlibStdio.h"
 
-extern int func_003A6A20(const char *fmt, ...);
 extern void func_00299348(void *p);
 extern void func_0031A338(void *p);
 extern void func_00306D10(void);
 extern void func_003077B0(void *p);
 extern void func_0015FD98(void *p);
-extern void cCoreSave_systemInit(void *p);
 extern void cRoomSave_systemInit(void *p);
 extern void func_0031C348(void);
 extern void ClearWordPair_201AD0(void *p);
@@ -40,8 +39,8 @@ void func_0030B728(void)
     func_0030CF10();
     func_003077B0(&D_00747470);
     func_0015FD98(D_003BD930);
-    cCoreSave_systemInit(D_00569B70);
-    cRoomSave_systemInit(D_005E8658);
+    cCoreSave_systemInit(&D_00569B70);
+    cRoomSave_systemInit(&D_005E8658);
     func_0031C348();
     if (D_007474A0.debugFlags & 0x800)
         ClearWordPair_201AD0(D_00585038);

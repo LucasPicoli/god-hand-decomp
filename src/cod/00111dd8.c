@@ -6,17 +6,12 @@
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/cEmManage.h"
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void func_0012BC00(void *a0, int a1, int a2);
-extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -48,9 +43,9 @@ void func_00111DD8(void *a0)
     cGameObj *s1 = a0;
 
     s1->hitFlash = 30.0f;
-    cEmManage_SetSlotWait(D_005864F0, 2);
-    cEmManage_SetPlCatched(D_005864F0);
-    cEmManage_SetBigHitEffWait(D_005864F0, 2);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
+    cEmManage_SetPlCatched(&D_005864F0);
+    cEmManage_SetBigHitEffWait(&D_005864F0, 2);
     *(int *)((char *)s1 + 0x15F4) |= 0x200;
     switch (s1->step) {
     case 0:
@@ -68,7 +63,7 @@ void func_00111DD8(void *a0)
         t = *(int *)((char *)s1 + 0x304);
         func_002A8578(s1, *(int *)(t + 0x20) + t, *(int *)(t + 0x24) + t,
                       3, 0.0f, 0, 0);
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
         *(int *)((char *)s1 + 0x15B0) = 1;
         (s1->step)++;
     }
@@ -109,7 +104,7 @@ void func_00111DD8(void *a0)
         }
     }
     if ((s1->seqFlags & 0x100) != 0) {
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
     }
     if ((s1->seqFlags & 1) != 0) {
         cSnd *g = &D_005FEE00;
