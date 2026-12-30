@@ -11,11 +11,8 @@
 #include "godhand/pl00Step.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/effectPos.h"
-
-extern int  moveMotion(void *a0);
-
-extern char *Getplayer(void);
-extern int D_007474A0;
+#include "godhand/player.h"
+#include "godhand/gameWork.h"
 
 struct VtEnt { short delta; short index; void *pfn; };
 
@@ -107,7 +104,7 @@ void func_0010E5B8(void *a0)
                 *(int *)((char *)s1 + 0x15B4) = 1;
                 InitRenderStruct_2A8608(s1, 0, 0x31, 2, 2, 0);
             }
-            if ((D_007474A0 & 0xD0) != 0) {
+            if ((D_007474A0.padHeld & 0xD0) != 0) {
                 float sp = 0.0250000004f;
                 s1->speedRate = sp;
                 *(float *)((char *)s1 + 0x5DC) = sp;

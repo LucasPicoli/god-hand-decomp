@@ -9,20 +9,18 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
+#include "godhand/roomStart.h"
+#include "godhand/cScenario.h"
+#include "godhand/cSubScr.h"
+#include "godhand/player.h"
 
 extern float *cRoomJump_getRecord(cRoomJump *self, unsigned short id, unsigned char kind);
-extern int D_0061A990;
-extern void *D_003C2F84;
 extern void cWorldTime_getGlobalHMS(void *clock, int a, unsigned int *out, int b);
 extern void cScenario_debugPrint(void *printer, char *fmt, int value);
 extern void cE3_setEnding(cE3 *self, int kind);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
-extern void *D_003BD930;
 extern void cE3_exec(void *e3);
 extern void func_002A6FF8(cGame *self);
-extern void *Getplayer(void);
-extern int pl00_CkSubScreen(void *player);
-extern void cSubScr_SubScrOn(void *scr, int a, int b, int c);
 extern void Move(void);
 extern void Trans(void);
 
@@ -70,11 +68,13 @@ void cE3_stepMenuClock(cE3 *self) {
     }
     if (w->unk58C < 0) return;
     if ((signed char)self->cursor > 0) {
-        cWorldTime_getGlobalHMS(&D_0061A990, 0, hms, 0);
+        cWorldTime_getGlobalHMS(D_0061A990, 0, hms, 0);
         if (hms[0] >= (signed char)self->cursor) {
             cE3_setEnding(self, 1);
         }
-        cScenario_debugPrint(D_003C2F84, D_0042C7D0, (signed char)self->cursor * 0x708 - D_0061A990);
+        /* (int *): the clock's first word is read as an int */
+        cScenario_debugPrint(D_003C2F84, D_0042C7D0,
+                             (signed char)self->cursor * 0x708 - *(int *)D_0061A990);
     }
     cheat = D_00747A24;
     if (((cheat >> 3) & 1UL) == 1UL) {
@@ -207,7 +207,8 @@ void cGame_gameLoop(cGame *self) {
                 if ((w->flags5E4 & 0x4000) == 0) {
                     if ((w->flags5E4 & 0x2000000) == 0) {
                         if ((w->flags5D8 & 0x2000000) == 0) {
-                            if (pl00_CkSubScreen(Getplayer()) == idle) {
+                            /* (pl00 *): the player is a pl00, which starts with a cGameObj */
+                            if (pl00_CkSubScreen((pl00 *)Getplayer()) == idle) {
                                 cSubScr_SubScrOn(D_003BD930, 0, 0, 0);
                             }
                         }

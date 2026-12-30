@@ -9,14 +9,8 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern int moveMotion(void *a0);
-extern char *Getplayer(void);
-extern void Obj293_OrByte_5A3(void *a0, int a1);
-extern void Obj293_OrByte_5A4(void *a0, int a1);
-extern void Obj293_OrByte_5A5_1(void *a0);
-extern void Obj293_ClearBytes_5A0_5A3(void *a0);
-extern int D_005864F0;
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -105,7 +99,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             }
             *(float *)(s1 + 0x600) = *(float *)(s1 + 0x600) - *(float *)(s1 + 0x5A8);
             if (s2 == 0 || *(float *)(s1 + 0x600) <= 0.0f) {
-                char *g = (char *)&D_005864F0;
+                cEmManage *g = &D_005864F0;
 
                 Obj293_ClearBytes_5A0_5A3(g);
                 func_002705D8(s1);
@@ -118,7 +112,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             func_002A8578(s1, EM_RES_REC((int)b, 0x1A98), EM_RES_REC((int)b, 0x1A9C), 0xA, 0.0f, 0,
                           0);
             {
-                char *g = (char *)&D_005864F0;
+                cEmManage *g = &D_005864F0;
 
                 if (*(int *)(s1 + 0x564) == 0x214) {
                     Obj293_OrByte_5A3(g, 1);
@@ -169,7 +163,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             }
         L784:
             {
-                char *g = (char *)&D_005864F0;
+                cEmManage *g = &D_005864F0;
 
                 Obj293_ClearBytes_5A0_5A3(g);
             }
@@ -183,7 +177,7 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
             break;
         case 6: {
             char *b;
-            char *g = (char *)&D_005864F0;
+            cEmManage *g = &D_005864F0;
 
             if (*(int *)(s1 + 0x564) == 0x214) {
                 Obj293_OrByte_5A4(g, 1);
@@ -252,16 +246,17 @@ __attribute__((section(".text.func_0022C3F8"))) void func_0022C3F8(cEm00 *self)
                 theta = Adjust_theta(*(float *)(s1 + 0x104) + 3.14159274f);
                 {
                     float *o = &self->pos->x;
-                    char *r = Getplayer();
+                    cGameObj *r = Getplayer();
 
-                    turn = Turn_dest(o, theta, *(void **)(r + 0xF0), 3.14159274f);
+                    turn = Turn_dest(o, theta, &r->pos->x, 3.14159274f);
                 }
                 if (irand() & 1) {
                     if (-0.785398185f < turn) {
                         if (turn < -0.261799395f) {
                             char *g = (char *)&D_005864F0;
 
-                            Obj293_OrByte_5A5_1(g);
+                            /* (cEmManage *): g is a char * here, for its raw offsets */
+                            Obj293_OrByte_5A5_1((cEmManage *)g);
                             *(float *)(g + 0x59C) = Adjust_theta(theta + turn);
                         }
                     }

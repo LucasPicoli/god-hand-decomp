@@ -5,12 +5,10 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
 extern void Obj0000_Set_Field_424_1595E8(void *a, int b);
-extern char D_005864F0[];
-extern char *Getplayer();
-extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(void *p);
-extern int cEmManage_CkPlCatched(void *p);
 
 __attribute__((section(".text.func_00282EC0")))
 int func_00282EC0(char *a0) {
@@ -27,14 +25,14 @@ int func_00282EC0(char *a0) {
 
 __attribute__((section(".text.func_002DD7B0")))
 void func_002DD7B0(cGameObj *a0) {
-    char *o;
-    char *g;
-    o = Getplayer();
+    pl00 *o;
+    cEmManage *g;
+    o = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (a0 == 0) return;
-    if (*(short *)(o + 0x54A) <= 0) return;
+    if (o->base.hp <= 0) return;
     if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(o) != 0) return;
-    g = D_005864F0;
-    if (*(int *)(g + 0x514) > 0) return;
+    g = &D_005864F0;
+    if (g->slotWait > 0) return;
     if (cEmManage_CkPlCatched(g) != 0) return;
     *(char *)((char *)a0 + 0x2F6) = 0;
     *(char *)((char *)a0 + 0x2F7) = 0;
@@ -47,14 +45,14 @@ void func_002DD7B0(cGameObj *a0) {
 
 __attribute__((section(".text.func_002DD870")))
 void func_002DD870(cGameObj *a0) {
-    char *o;
-    char *g;
-    o = Getplayer();
+    pl00 *o;
+    cEmManage *g;
+    o = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (a0 == 0) return;
-    if (*(short *)(o + 0x54A) <= 0) return;
+    if (o->base.hp <= 0) return;
     if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(o) != 0) return;
-    g = D_005864F0;
-    if (*(int *)(g + 0x514) > 0) return;
+    g = &D_005864F0;
+    if (g->slotWait > 0) return;
     if (cEmManage_CkPlCatched(g) != 0) return;
     *(char *)((char *)a0 + 0x2F6) = 0;
     *(char *)((char *)a0 + 0x2F7) = 0;
@@ -67,14 +65,14 @@ void func_002DD870(cGameObj *a0) {
 
 __attribute__((section(".text.func_002DD930")))
 void func_002DD930(cGameObj *a0) {
-    char *o;
-    char *g;
-    o = Getplayer();
+    pl00 *o;
+    cEmManage *g;
+    o = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (a0 == 0) return;
-    if (*(short *)(o + 0x54A) <= 0) return;
+    if (o->base.hp <= 0) return;
     if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(o) != 0) return;
-    g = D_005864F0;
-    if (*(int *)(g + 0x514) > 0) return;
+    g = &D_005864F0;
+    if (g->slotWait > 0) return;
     if (cEmManage_CkPlCatched(g) != 0) return;
     *(char *)((char *)a0 + 0x2F6) = 0;
     *(char *)((char *)a0 + 0x2F7) = 0;
@@ -87,14 +85,14 @@ void func_002DD930(cGameObj *a0) {
 
 __attribute__((section(".text.func_002DD9F0")))
 void func_002DD9F0(cGameObj *a0) {
-    char *o;
-    char *g;
-    o = Getplayer();
+    pl00 *o;
+    cEmManage *g;
+    o = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (a0 == 0) return;
-    if (*(short *)(o + 0x54A) <= 0) return;
+    if (o->base.hp <= 0) return;
     if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(o) != 0) return;
-    g = D_005864F0;
-    if (*(int *)(g + 0x514) > 0) return;
+    g = &D_005864F0;
+    if (g->slotWait > 0) return;
     if (cEmManage_CkPlCatched(g) != 0) return;
     *(char *)((char *)a0 + 0x2F6) = 0;
     *(char *)((char *)a0 + 0x2F7) = 0;

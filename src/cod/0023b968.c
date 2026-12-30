@@ -5,11 +5,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int Getplayer(void);
-extern int moveMotion(void *a0);
 extern void Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DAF0(int a0);
 extern void Obj2810_SetState_1_a1(int a0, int a1);
 extern void SetBytes2F4Mode1_283188(int a0, int a1);
@@ -628,8 +627,8 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
             int t = *(int *)(s3 + 0x564);
 
             if (t < 0x264 || (t >= 0x266 && t != 0x26A)) {
-                int r = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.19634955f);
+                cGameObj *r = Getplayer();
+                cGameObj_SetTgtTurn((cGameObj *)s3, r->pos, *(float *)(s3 + 0x5A8) * 0.19634955f);
             }
             if (moveMotion(s3) != 0) {
                 func_002705D8(s3);
@@ -670,9 +669,9 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
         case 5:
         L26C:
             {
-                int r = Getplayer();
+                cGameObj *r = Getplayer();
 
-                cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.09817477f);
+                cGameObj_SetTgtTurn((cGameObj *)s3, r->pos, *(float *)(s3 + 0x5A8) * 0.09817477f);
                 if (moveMotion(s3) != 0) {
                     *(unsigned char *)(s3 + 0x2F6) += 1;
                 }
@@ -695,9 +694,9 @@ __attribute__((section(".text.func_0023B968"))) void func_0023B968(cEm00 *self)
         }
             /* fallthrough */
         case 7: {
-            int r = Getplayer();
+            cGameObj *r = Getplayer();
 
-            cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)s3, r->pos, *(float *)(s3 + 0x5A8) * 0.09817477f);
             if (moveMotion(s3) != 0) {
                 cObjBase_addNullSpeed_Rotation((cObjBase *)s3, 1.0f);
                 cObjBase_addNullSpeed((cObjBase *)s3, 1.0f);

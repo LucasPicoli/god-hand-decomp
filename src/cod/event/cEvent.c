@@ -5,17 +5,16 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cScenario.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/classFADE.h"
+#include "godhand/player.h"
 extern unsigned int D_00747A84;
-extern char D_00747470[];
 
 extern void cEvent_initEnv(cEvent *, int);
-extern char *Getplayer(void);
-extern void classFADE_start(char *, int, int, int, int, int, int);
 /* Start the cutscene `no`: take the player's position and angle, lock the
  * player's camera state and fade in unless the fade bit is set. */
 __attribute__((section(".text.cEvent_playStart")))
 void cEvent_playStart(cEvent *self, int no) {
-    char *player;
+    cGameObj *player;
     float *src;
     float *dst;
     unsigned long b;
@@ -25,22 +24,22 @@ void cEvent_playStart(cEvent *self, int no) {
     *(char *)((char *)self + CEVENT_OFFSET(skipOk)) = 0;
     *(int *)((char *)self + CEVENT_OFFSET(flags)) |= CEVENT_F_ACTIVE;
     player = Getplayer();
-    src = *(float **)(player + 0xF0);
+    src = &player->pos->x;
     dst = self->pos;
     if (dst != src) {
         dst[0] = src[0];
         dst[1] = src[1];
         dst[2] = src[2];
     }
-    self->angle = *(float *)(player + 0x104);
-    *(float *)(player + 0x54C) = 60.0f;
+    self->angle = player->rot.y;
+    player->hitFlash = 60.0f;
     self->state = 0;
     self->phase = 0;
     self->unk06 = 0;
     self->unk07 = 0;
     b = D_00586B34;
     if (((b >> 3) & 1) == 0) {} else {
-        classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000, 0xFF000000, 0);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0xFF000000, 0xFF000000, 0);
     }
 }
 

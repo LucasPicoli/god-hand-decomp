@@ -8,18 +8,17 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void func_002DB770(void);
 
 /* Phase machine on the step byte, 9 case labels. Calls Getplayer, cCollisionSolidManage_SetActive,
  * func_002A8578, cCoreSave_getGameLevel, VU0_VADD_XYZ_IP, moveMotion and 4 more. */
 __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
 {
-    char *s1 = Getplayer();
+    char *s1 = (char *)Getplayer(); /* (char *): s1 is a char * here, for its raw offsets */
     char *p;
     char *q;
     int b;

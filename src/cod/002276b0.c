@@ -4,9 +4,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -48,10 +46,10 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
         }
             /* fallthrough */
         case 1: {
-            char *v0;
+            cGameObj *v0;
             self->emFlags2 |= 0x20000;
             v0 = Getplayer();
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(v0 + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, v0->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self) != 0) {
                 self->step += 1;
             }
@@ -71,10 +69,10 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
         }
             /* fallthrough */
         case 3: {
-            char *v0;
+            cGameObj *v0;
             self->emFlags2 |= 0x20000;
             v0 = Getplayer();
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(v0 + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, v0->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self) != 0) {
                 self->step = 4;
             }
@@ -168,10 +166,10 @@ __attribute__((section(".text.func_002276B0"))) void func_002276B0(cEm00 *self)
         }
             /* fallthrough */
         case 9: {
-            char *v0;
+            cGameObj *v0;
             self->emFlags2 |= 0x20000;
             v0 = Getplayer();
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(v0 + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, v0->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self) != 0) {
                 func_002705D8(self);
             }

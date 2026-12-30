@@ -4,11 +4,10 @@
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int Getplayer(void);
-extern int moveMotion(void *a0);
 extern void func_0026ECD0(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
@@ -195,9 +194,9 @@ __attribute__((section(".text.func_0023B678"))) void func_0023B678(cEm00 *self)
         }
             /* fallthrough */
         case 1: {
-            int r = Getplayer();
+            cGameObj *r = Getplayer();
 
-            cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.19634955f);
+            cGameObj_SetTgtTurn((cGameObj *)s3, r->pos, *(float *)(s3 + 0x5A8) * 0.19634955f);
             if (moveMotion(s3) != 0 || (*(unsigned short *)(s3 + 0x3AC) & 0x10) != 0) {
                 if (func_00262AA8(s3) == 0) {
                     func_002705D8(s3);

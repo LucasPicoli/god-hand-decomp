@@ -28,6 +28,9 @@ extern int pl00_CkSubScreen(pl00 *pl);
 /* The same test, but 1 at once when unk15F4 bit 0x400 is set. */
 extern int func_0012BAF0(pl00 *pl);
 
+/* The player, 0 when there is none. It is always a pl00, which starts with a cGameObj:
+ * func_0031C4E0 sets it to a new pl00 (0x31C560, 0x31C598), whose initial, func_00107F58, stores
+ * itself again (0x108024). func_002A5EC0 clears it (0x2A6188). */
 extern cGameObj *Getplayer(void);
 /* The jacket object (D_00747A98), 0 when there is none. */
 extern cGameObj *GetJacket(void);

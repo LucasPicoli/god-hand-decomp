@@ -6,11 +6,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
-
-/* sn-2.95.3-136 matched TU. */
-
-extern int Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -240,10 +236,10 @@ __attribute__((section(".text.func_0023AFD8"))) void func_0023AFD8(cEm00 *self)
             *(int *)(s3 + 0x16D0) |= 0x2000;
             c = *(int *)(s3 + 0x5F0);
             if (c != 0) {
-                int r;
+                cGameObj *r;
                 *(int *)(s3 + 0x5F0) = c - 1;
                 r = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)s3, *(cVec **)(r + 0xF0), *(float *)(s3 + 0x5A8) * 0.39269909f);
+                cGameObj_SetTgtTurn((cGameObj *)s3, r->pos, *(float *)(s3 + 0x5A8) * 0.39269909f);
             }
             moveMotion(s3);
             {

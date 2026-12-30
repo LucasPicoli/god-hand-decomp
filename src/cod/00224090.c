@@ -5,24 +5,17 @@
  * 0x960, 0x964 or 0x968) and arms the 0x5D0..0x5D8 limits, step 3 turns to the
  * player. The motion records stay raw reads off the 0x304 pack, as in the
  * landed siblings. */
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-extern int cCoreSave_getGameLevel(void *a0);
-extern void func_0027DD10(void *a0, float f);
 extern int func_00275888(void *a0, float f);
-extern void *Getplayer(void);
-extern float Turn_dest(void *a0, void *a1, float f12, float f13);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
-extern void func_002705D8(void *a0);
-extern int D_00569B70;
-extern char D_005864F0[];
 
 #include "godhand/cEm00.h"
 #include "godhand/rand.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 #include "godhand/vu0.h"
+#include "godhand/cCoreSave.h"
+#include "godhand/player.h"
+#include "godhand/cCamera.h"
+#include "godhand/cEmManage.h"
 
 typedef struct {
     float f00;          /* 0x00 */
@@ -208,7 +201,8 @@ void cEm00_stepLevelAttack(cEm00 *self)
         /* fallthrough */
     case 3:
         p = *(char **)(s1 + 0xF0);
-        t = Turn_dest(p, *(void **)((char *)Getplayer() + 0xF0), self->rot.y, 3.14159274f);
+        /* (float *): p holds the position pointer here */
+        t = Turn_dest((float *)p, self->rot.y, &Getplayer()->pos->x, 3.14159274f);
         t2 = t;
         if (t < 0.0f) {
             t2 = -t;
@@ -265,7 +259,7 @@ void cEm00_stepLevelAttack(cEm00 *self)
         if (*(int *)(*(char **)(s1 + 0x670) + 0x34) != 0) {
             self->step = 4;
         }
-        if (cEmManage_CkPlSorry(D_005864F0) != 0 || cEmManage_CkPlCatched(D_005864F0) != 0) {
+        if (cEmManage_CkPlSorry(&D_005864F0) != 0 || cEmManage_CkPlCatched(&D_005864F0) != 0) {
             self->step = 4;
         }
         if (moveMotion(self) != 0) {

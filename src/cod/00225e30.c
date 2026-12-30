@@ -5,9 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern int Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* Phase machine on the step byte, 12 case labels. Calls CheckSlotsShort2FEAndSetByte1864_262A10,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, StoreMotionParamsBoth_2609A8, cCoreSave_getGameLevel, irand,
@@ -70,10 +68,10 @@ __attribute__((section(".text.func_00225E30"))) void func_00225E30(cEm00 *self)
         /* fallthrough */
         case 1:
             if (*(int *)(s1 + 0x5F0) != 0) {
-                int q;
+                cGameObj *q;
                 *(int *)(s1 + 0x5F0) = *(int *)(s1 + 0x5F0) - 1;
                 q = Getplayer();
-                cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(q + 0xF0), *(float *)(s1 + 0x5A8) * 0.19634954f);
+                cGameObj_SetTgtTurn((cGameObj *)s1, q->pos, *(float *)(s1 + 0x5A8) * 0.19634954f);
             }
             if (moveMotion(s1))
                 func_002705D8(s1);

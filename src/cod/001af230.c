@@ -8,15 +8,11 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cSnd.h"
 #include "godhand/cOmSub.h"
-
-extern void func_002A8578(void *a0, int a1, int a2, float f12, int a3, int t0, int t1);
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
-extern float fRand0_1(void);
-extern float capVu0LengthSq(void *a0);
-extern float Turn_dest(void *a0, void *a1, float f12, float f13);
-extern float Adjust_theta(float f12);
-extern void cDamageUnit_SetDamageCollActive(cDamageUnit *a0, int a1);
+#include "godhand/motion.h"
+#include "godhand/player.h"
+#include "godhand/rand.h"
+#include "godhand/capVu0.h"
+#include "godhand/cCamera.h"
 
 typedef struct cOmAttacker {
     char unk000[0x100];
@@ -58,7 +54,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
     cVec *pv;
     cVec *e;
     cVec *spos;
-    cEm00 *player;
+    cGameObj *player;
     float r;
     float ay;
     float z;
@@ -133,7 +129,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             self->timer = 0x1E;
             spos = ((cEm00 *)self)->pos;
             player = Getplayer();
-            turn = Turn_dest(spos, player->pos, self->rot.y, 3.14159274f);
+            turn = Turn_dest(&spos->x, self->rot.y, &player->pos->x, 3.14159274f);
             self->rot.y = self->rot.y + turn;
             self->rot.y = Adjust_theta(self->rot.y);
             /* cast: the record starts with the cObj the enemies share */

@@ -5,8 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -25,7 +24,7 @@ __attribute__((section(".text.func_00243FA0")))
 void func_00243FA0(cGameObj *s0)
 {
     int b;
-    char *o;
+    cGameObj *o;
     float *p;
     float t;
 
@@ -39,7 +38,7 @@ void func_00243FA0(cGameObj *s0)
         *(char *)((char *)s0 + 0x2F6) = s0->step + 1;
     case 1:
         o = Getplayer();
-        cGameObj_SetTgtTurn((cGameObj *)s0, *(cVec **)(o + 0xF0),
+        cGameObj_SetTgtTurn((cGameObj *)s0, o->pos,
                                          s0->speedRate * 0.19634954f);
         if (moveMotion(s0) != 0)
             *(char *)((char *)s0 + 0x2F6) = s0->step + 1;
@@ -56,7 +55,7 @@ void func_00243FA0(cGameObj *s0)
     case 3:
         if (64.0f < *(float *)((char *)s0 + 0x618)) {
             o = Getplayer();
-            cGameObj_SetTgtTurn((cGameObj *)s0, *(cVec **)(o + 0xF0),
+            cGameObj_SetTgtTurn((cGameObj *)s0, o->pos,
                                              s0->speedRate *
                                                  0.09817477f);
         }
@@ -107,7 +106,7 @@ void func_00243FA0(cGameObj *s0)
         *(char *)((char *)s0 + 0x2F6) = s0->step + 1;
     case 7:
         o = Getplayer();
-        cGameObj_SetTgtTurn((cGameObj *)s0, *(cVec **)(o + 0xF0),
+        cGameObj_SetTgtTurn((cGameObj *)s0, o->pos,
                                          s0->speedRate * 0.19634954f);
         if (moveMotion(s0) != 0) {
             *(char *)((char *)s0 + 0x2F4) = 0;
