@@ -250,21 +250,21 @@ cCollisionUnit *cCollisionManager_checkNearCollision(cCollisionManager *self, in
 #define PHASE_HELD       7
 #define HELD_TIMER       0x12C
 
-typedef struct FollowObj {
+typedef struct SnapObj {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0xED0];
     int stateFlags;                     /* 0x14B0 */
     int timer;                          /* 0x14B4 */
-} FollowObj;
+} SnapObj;
 
 /* Snap the object to the player's position, then enter phase 7 (held, with a timer) when mode is 1 and phase 6 (released) otherwise. */
 __attribute__((section(".text.FollowObj_snapToPlayer")))
-void FollowObj_snapToPlayer(FollowObj *self, int mode)
+void FollowObj_snapToPlayer(SnapObj *self, int mode)
 {
     cVec_copy3(self->base.pos, Getplayer()->pos);
     cVec_copy3(&self->base.posA, self->base.pos);
     cVec_copy3(&self->base.rot, &Getplayer()->rot);
-    /* (cModel *): FollowObj is this file's own type; the object starts with cModel's fields */
+    /* (cModel *): SnapObj is this file's own type; the object starts with cModel's fields */
     cModel_calcParts((cModel *)self);
     switch (mode) {
     default:

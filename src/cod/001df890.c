@@ -147,21 +147,22 @@ int cEm00_startHitUnitAim(cEm00 *self)
     return 1;
 }
 
-/* A menu panel record; the flag word at 0x11C has bit 0x800000 set once its setup has run. */
-typedef struct Panel {
+/* The effect esp06: Panel_setupOnce is in its method table D_0044E6D8 (0x44E704), and its type-info
+ * function func_002E9AF0 registers "5esp06". */
+typedef struct esp06 {
     char unk000[0x11C];
-    unsigned int state;         /* 0x11C */
-} Panel;
+    unsigned int state;         /* 0x11C bit 0x800000: no setup needed */
+} esp06;
 
-extern void func_002E9808(Panel *self, int a1, int a2, int a3);
-extern void func_002E8B38(Panel *self, int a1, int a2);
+extern void func_002E9808(esp06 *self, int a1, int a2, int a3);
+extern void func_002E8B38(esp06 *self, int a1, int a2);
 
-extern void func_002E8EE8(Panel *self, int a1, int a2, int a3);
+extern void func_002E8EE8(esp06 *self, int a1, int a2, int a3);
 
 /* Panel_setupOnce: one-time panel setup, skipped once bit 0x800000 of the state word is set. Runs three
  * calls on column 4 with modes 2, 1 and 0, then the border, two ramp calls and the last cell. */
 __attribute__((section(".text.Panel_setupOnce")))
-void Panel_setupOnce(Panel *self)
+void Panel_setupOnce(esp06 *self)
 {
     if ((self->state & 0x800000) == 0) {
         func_002E9808(self, 4, 12, 2);

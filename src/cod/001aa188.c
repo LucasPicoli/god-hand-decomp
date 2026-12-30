@@ -16,7 +16,7 @@ extern void func_001AADE0(void *a0);
 #include "godhand/cGameObj.h"
 #include "godhand/angle.h"
 
-typedef struct { char b[0x18]; } Tbl32;
+typedef struct { char b[0x18]; } Tbl24;
 
 __attribute__((section(".text.func_001AA188")))
 void func_001AA188(void *a0)
@@ -49,7 +49,7 @@ void func_001AA188(void *a0)
     pr = cEmManage_GetSpeedRate(&D_005864F0) * D_00747A14;
     s2->speedRate = pr;
     SetMotionStep(s2, pr);
-    *(Tbl32 *)frame = *(Tbl32 *)D_00427C50;
+    *(Tbl24 *)frame = *(Tbl24 *)D_00427C50;
     pm = (cPmf *)frame + s2->mode;
     ix = pm->index;
     if (ix >= 0) {

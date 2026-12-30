@@ -6,6 +6,7 @@
 #include "godhand/globals.h"
 #include "godhand/rand.h"
 #include "godhand/StreamBuf.h"
+#include "godhand/CurveKey.h"
 
 extern int func_002D3210(StreamBuf *rec);
 extern int func_001361A0(void *a0, void *hit);
@@ -31,28 +32,19 @@ void VoiceFighter_playHitVoice(VoiceFighter *self)
     cSnd_SeCall_2CBA48(&D_005FEE00, SE_BUS_VOICE, SE_NO_GRUNT, (cObj *)self, 0, 0, 0, 0);
 }
 
-#define KEYREC_SIZE 0xC
-
-/* One step of a key table: the threshold at +8, 0xC bytes per record. */
-typedef struct KeyRec {
-    char unk00[8];
-    short key;                          /* 0x08 */
-    char unk0A[2];
-} KeyRec;
-
 /* Index of the last record whose key is below `key`: -1 when even the first
  * is not, n when all of them are. The owner argument is not used. */
 __attribute__((section(".text.KeyRec_findSegment")))
-int KeyRec_findSegment(void *owner, short key, int n, KeyRec *rec)
+int KeyRec_findSegment(void *owner, short key, int n, HermiteKey *rec)
 {
     int i;
 
     if (n == 0)
         return -1;
-    if (!(rec[0].key < key))
+    if (!(rec[0].time < key))
         return -1;
     for (i = 1; i < n; i++) {
-        if (!(rec[i].key < key)) {
+        if (!(rec[i].time < key)) {
             i--;
             break;
         }

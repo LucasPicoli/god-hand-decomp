@@ -28,10 +28,10 @@ int dvCiSeek(DvCiHn *hn, int off, int whence)
 
 struct H2 { char pad[4]; SjObj *f4; };
 struct E { signed char f0; signed char f1; char pad2[2]; struct H2 *f4; char f8[8]; };
-struct SJX { int n; char pad[0xC]; struct E e[1]; };
+struct SjxPkt { int n; char pad[0xC]; struct E e[1]; };
 
 __attribute__((section(".text.sjx_rcvcbf")))
-void sjx_rcvcbf(void *unused, struct SJX *p)
+void sjx_rcvcbf(void *unused, struct SjxPkt *p)
 {
     int i, n;
     if (p == 0) for (;;) ;

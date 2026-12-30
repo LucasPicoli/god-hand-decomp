@@ -10,7 +10,7 @@
 #include "godhand/roomStart.h"
 #include "godhand/cSubScrMap.h"
 
-extern void ModeObj_pollInputBits(void *self);
+extern void ModeObj_pollInputBits(cSubScrMap *self);
 extern void func_00164238(void *self);
 extern void func_001643F8(void *self);
 

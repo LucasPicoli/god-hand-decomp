@@ -8,6 +8,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/Slot1.h"
+#include "godhand/cSubScrMap.h"
 
 extern void func_001415E8(void *self, int arg);
 
@@ -103,24 +104,20 @@ void MarkObj_setMarkFlag(Slot1 *self, unsigned short mark, int lit) {
     }
 }
 
-/* Per-frame check of the 64-bit pad word D_007474A0.trg: bit 29 puts the
- * object's mode (0x60) to 10; bit 21 plays sound 0x161 and resets the mode to -1. */
-typedef struct ModeObj {
-    char unk00[0x60];
-    int mode;                           /* 0x60 */
-} ModeObj;
+/* Per-frame check of the 64-bit pad word D_007474A0.trg: bit 29 sets the
+ * stage map's result to 10; bit 21 plays sound 0x161 and sets the result to -1 (none). */
 
 #define INPUT_BIT_MODE     0x20000000
 #define INPUT_BIT_SOUND    0x200000
 
 __attribute__((section(".text.ModeObj_pollInputBits")))
-void ModeObj_pollInputBits(ModeObj *self) {
+void ModeObj_pollInputBits(cSubScrMap *self) {
     GameWork *in = &D_007474A0;
     if (in->trg & INPUT_BIT_MODE)
-        self->mode = 10;
+        self->obj.result = 10;
     if (in->trg & INPUT_BIT_SOUND) {
         cSnd_SeCall_2CB8A0(&D_005FEE00, 0, 0x161, -1, -1, 0, 0);
-        self->mode = -1;
+        self->obj.result = -1;
     }
 }
 
