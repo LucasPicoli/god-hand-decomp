@@ -10,6 +10,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/sftim.h"
 #include "godhand/sceMpeg.h"
+#include "godhand/sif.h"
 
 extern void func_003182D8(int a, int b);
 extern void func_0031CE90(int a, int b);
@@ -274,12 +275,11 @@ void func_00165E88(void *a0) {
     cIDBase_trans(a0);
 }
 
-void func_002BE028(void *a0);
 void System_bringUp(void *a0);
 
 __attribute__((section(".text.func_002BDFF8")))
 void func_002BDFF8(void *a0) {
-    func_002BE028(a0);
+    func_002BE028();
     System_bringUp(a0);
 }
 

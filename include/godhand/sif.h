@@ -184,6 +184,23 @@ int sceSifBindRpc(sceSifClientData *cd, unsigned int sid, unsigned int mode);
 int sceSifCallRpc(sceSifClientData *cd, unsigned int fno, unsigned int mode, void *send, int ssize,
                   void *recv, int rsize, void (*efunc)(void *), void *epara);
 
+/* The IOP's reboot (0x3B6240..0x3B6290), and the services reset around it. */
+/* Restart the IOP with the module image name; 0 when name is too long or the request fails. */
+int sceSifRebootIop(const char *name);
+/* Send the IOP the reset request arg. */
+int sceSifResetIop(char *arg, int mode);
+int sceSifSyncIop(void);                /* nonzero once the IOP is back up */
+void sceSifExitRpc(void);
+int sceSifLoadFileReset(void);
+int sceSifInitIopHeap(void);
+/* The game's own: reboot the IOP and set its services up again. */
+void func_002BE028(void);
+
+extern char D_00460340[];               /* "rom0:UDNL ", the reboot request's prefix */
+extern char D_00460350[];               /* "too long parameter '%s'\n" */
+extern char D_0044C008[];               /* "cdrom0:\\MODULES\\IOPRP310.IMG;1" */
+extern char D_0044C028[];               /* "Error:sceSifInitIopHeap Error\n" */
+
 /* A free packet of pktTable, marked as in use, or 0; and give one back. */
 sceSifRpcPkt *_sceRpcGetPacket(sceSifRpcState *s);
 void func_003B2B70(sceSifRpcPkt *pkt);  /* _sceRpcFreePacket */

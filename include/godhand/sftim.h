@@ -119,10 +119,9 @@ typedef struct SftimWork {
     int extClockArg2;           /* 0x2E8 */
     int unk2EC;
     SftrnHn tst;                /* 0x2F0 */
-    SftimFld fld[1];            /* 0x4B0, indexed by channel */
-    char unk4B4[0x4B8 - 0x4B4]; /* audioPts makes the record 8-aligned */
+    SftimFld fld[64];           /* 0x4B0, by frame offset (0x3522F0 fills 64 slots) */
 } SftimWork;
-typedef char SftimWork_size_check[(sizeof(SftimWork) == 0x4B8) ? 1 : -1];
+typedef char SftimWork_size_check[(sizeof(SftimWork) == 0x5B0) ? 1 : -1];
 
 /* The movie info: picture size and rates from the first picture header. */
 typedef struct SfdMvInf {
@@ -543,7 +542,6 @@ typedef struct SftimHn {
     int condSet[SFD_COND_NUM];  /* 0xB9C the conditions a reset puts back (sfply_ResetHn) */
     int unkD2C;
     SftimWork tim;              /* 0xD30 */
-    char unk11E8[0x12E0 - 0x11E8];
     SfdUsrCb usrCb;             /* 0x12E0 */
     char unk12EC[0x1310 - 0x12EC];
     SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
@@ -686,6 +684,11 @@ extern int SFPTS_WritePtsQue(SftimHn *hn, int ch, const SfptsItem *item, int *fu
 /* Picture header decode. */
 extern int sfmpv_ChkMpvErr(SftimHn *hn, int st, int n, int code);
 extern void sfmpv_ReadPtsQue(SftimHn *hn, MpvPicAtr *pic, Sint8 *psc, long *pts, long *time, int update);
+/* The time code the picture header carries. */
+extern void sfmpv_ReadTcode(MpvPicAtr *pic, SftimTc *tc);
+/* A frame's times from its time code, and from those its presentation and display times. */
+extern void sfmpv_CalcFrmTtu(SftimHn *hn, SfdFrm *ft);
+extern void sfmpv_CalcFrmTime(SftimHn *hn, SfdFrm *ft);
 extern void sfmpv_CalcRepeatField(SftimHn *hn, MpvPicAtr *pic, int update);
 extern void sfmpv_ReformTc(SftimHn *hn, MpvPicAtr *info, long time, int update);
 extern int sfmpv_DetectTcErr(SftimHn *hn, MpvPicAtr *info);

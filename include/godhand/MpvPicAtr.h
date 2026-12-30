@@ -24,7 +24,9 @@ typedef struct MpvPicAtr {
     int f30;                    /* 0x30 */
     char unk34[0x38 - 0x34];
     int f38;                    /* 0x38 */
-    char unk3C[0x57 - 0x3C];
+    char unk3C[0x54 - 0x3C];
+    signed char f54;            /* 0x54 fields to repeat, the time code's fieldA (0x352DF8) */
+    char unk55[0x57 - 0x55];
     signed char f57;            /* 0x57 */
     unsigned int picStruct;     /* 0x58 0 none, 1-2 field, 3 frame */
     char unk5C[0x68 - 0x5C];

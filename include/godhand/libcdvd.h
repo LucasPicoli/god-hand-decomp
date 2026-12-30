@@ -47,6 +47,9 @@ extern int D_003F8650;          /* the debug level: above 0 the library prints i
 extern CdReadCmd D_003F8740;    /* _sceCd_ncmdsdata */
 extern CdReadData D_003F9740;   /* _sceCd_rd_intr_data */
 
+/* Set the CD library up (mode 0), and tell it which kind of disc to expect (media). */
+int sceCdInit(int mode);
+int sceCdMmode(int media);
 /* Start reading sectors sectors from lbn into buf; returns 0 when it can't. */
 int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mode);
 /* Look name up on the disc (on the given layer of a dual-layer one) and fill fp; 0 when it can't.

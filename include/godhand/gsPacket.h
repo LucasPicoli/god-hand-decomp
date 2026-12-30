@@ -21,6 +21,8 @@
 #define GS_AD         0x0E               /* GIF REGS: the data names its register (A+D) */
 #define GS_TEX1_1     0x14
 #define GS_TEX1_2     0x15
+#define GS_XYOFFSET_2 0x19
+#define GS_TEXA       0x3B
 #define GS_TEXFLUSH   0x3F
 #define GS_TEXFLUSH_DATA  0xFF          /* the GS ignores TEXFLUSH's value; the game writes 0xFF */
 #define GS_SCISSOR_2  0x41
@@ -29,6 +31,7 @@
 #define GS_TEST_1     0x47
 #define GS_TEST_2     0x48
 #define GS_FRAME_2    0x4D
+#define GS_ZBUF_2     0x4F
 
 /* One A+D entry of a GIF packet: register data, then the register. */
 typedef struct GsAd {
