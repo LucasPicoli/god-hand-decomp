@@ -58,6 +58,12 @@ struct cCamera {
 /* The type is only ever written `struct cCamera`: the constructor function has the same name. */
 
 extern float Adjust_theta(float angle);
+/* Adjust_theta on *theta. Our guess: with the assignment written out, func_0013AD90 has 5 words
+ * other than retail's (of 379), the store at 0x13B124 moving down. */
+static __inline__ void wrapThetaInPlace(float *theta)
+{
+    *theta = Adjust_theta(*theta);
+}
 /* The signed yaw step from cur toward the XZ direction from -> to, at most max. */
 float Turn_dest(const float *from, float cur, const float *to, float max);
 /* The yaw and pitch steps from (curYaw, curPitch) toward from -> to, at most maxYaw and

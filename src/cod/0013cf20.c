@@ -14,7 +14,6 @@
 
 extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
-extern void func_002B6230(void *self, void *v);
 extern long func_001B8030(void *obj);
 
 /* The boss, as far as the bar's draw reads it. */
@@ -131,7 +130,7 @@ void cNode_setTranslationFromParent(void *self, cVec *pos)
         CVEC_FROM_RET(parentPos);
     }
     CVEC_SUB(pos, &parentPos);
-    func_002B6230(self, &ret_);
+    func_002B6230(self, &ret_.x);
 }
 
 typedef struct ObjList {

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/cNode.h"
+#include "godhand/capVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
@@ -46,11 +47,8 @@ static __inline__ void vecSet(cVec *d, float x, float y, float z)
     d->w = 1.0f;
 }
 
-extern void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
-extern void *func_002B62F8(void *a0, char *a1);
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 extern void func_00147C88(void *a0, void *a1, int a2);
-extern void func_002B6230(char *a0, float *a1);
 extern void func_002B6350(void *node, void *m);
 
 /* Push the position away from the origin, drop it, and add it to the velocity. */

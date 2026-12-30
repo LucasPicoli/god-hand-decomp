@@ -310,6 +310,19 @@
         VU0_SQC2_MEM(4, &(r), 0);                               \
     }
 
+/* CVEC_INIT_SUB_SPLIT with r's address bound after a's: retail forms both before the zero store
+ * (0x136490, 0x136494 in func_00136458). */
+#define CVEC_INIT_SUB_SPLIT_BOUND(r, t, a, b)                   \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *r_ = &(r);                                        \
+                                                                \
+        VU0_SQC2_VF0_MEM(&(t), 0);                              \
+        VU0_VSUB_XYZ_MEM(&(t), 0, a_, b);                       \
+        VU0_LQC2(4, &(t), 0);                                   \
+        VU0_SQC2_MEM(4, r_, 0);                                 \
+    }
+
 /* d = *a - *b; as CVEC_SET_SUB, with b's address formed first and the difference stored through a
  * pointer to ret_ (in a register before the subtraction at 0x23FD5C and 0x240CD8). */
 #define CVEC_SET_SUB_BOUND(d, a, b)                             \

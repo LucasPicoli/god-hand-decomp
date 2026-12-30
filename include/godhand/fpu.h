@@ -65,4 +65,12 @@ static __inline__ unsigned int fpu_truncNonNeg(float f)
     return r;
 }
 
+/* fpu_truncNonNeg of *f. Our guess, standing in for a helper that takes its argument by reference:
+ * with fpu_truncNonNeg(v.w * 10.0f) func_0031A6B0 has 6 words other than retail's (of 26), in
+ * the registers from 0x31A6D4 to 0x31A6FC. */
+static __inline__ unsigned int fpu_truncNonNegAt(const float *f)
+{
+    return fpu_truncNonNeg(*f);
+}
+
 #endif

@@ -51,9 +51,11 @@ struct cPlCamera {
     int followMode;                     /* 0x4F0 index into the follow routine table */
     char unk4F4[0x500 - 0x4F4];
     cVec goal;                          /* 0x500 position of the target last frame */
-    int unk510;                         /* 0x510 cleared by the constructor */
-    int unk514;                         /* 0x514 */
-    char unk518[4];
+    float unk510;                       /* 0x510 raises the lock-on target and widens its fov;
+                                         * cleared by the constructor */
+    float groundDrop;                   /* 0x514 smoothed drop of the ground ahead, added to the
+                                         * lock-on eye's height (0x13AFE8) */
+    int unk518;                         /* 0x518 the lock-on chase counts it down (0x13ADC0) */
     int unk51C;                         /* 0x51C cleared by setCamUpdate */
     int unk520;                         /* 0x520 */
     int unk524;                         /* 0x524 */

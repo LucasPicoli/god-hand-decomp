@@ -34,7 +34,6 @@ typedef struct espEmitVt {
 extern void func_00302918(int *a0);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void func_00147C88(void *a0, void *a1, int a2);
-extern void func_002B6230(char *a0, float *a1);
 extern void func_002FA350(float *time);
 extern void *PullEsp(int a0);
 extern void UpdateObjByIndexedOp_2FBE50(void *a0);
