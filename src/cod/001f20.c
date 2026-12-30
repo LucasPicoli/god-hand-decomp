@@ -1,6 +1,7 @@
 
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/ColiseumBattle.h"
 
 /* -- PERMANENT (bnel/beql) — stay in monolithic asm/cod/000000 ------------ */
 /* func_001F20F8 (beql+bnel, 0x324 B) stays in monolithic — PERMANENT.      */
@@ -31,24 +32,18 @@ __attribute__((section(".text.Obj1F20_NoOp_2690")))
 void Obj1F20_NoOp_2690(void) {}
 
 /* -- Call-chain (nonmatching) --------------------------------------------- */
-/* Arena enemy intro: step 0 defeats every enemy and moves on, step 1 moves to the last step. */
-typedef struct ArenaEm {
-    char unk000[0xB94];
-    int introStep;                      /* 0xB94 */
-} ArenaEm;
-
-extern void ColiseumBattle_DefeatAllEnemies(ArenaEm *self);
+extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 
 __attribute__((section(".text.ArenaEm_stepIntro")))
-void ArenaEm_stepIntro(ArenaEm *self)
+void ArenaEm_stepIntro(ColiseumBattle *self)
 {
-    switch (self->introStep) {
+    switch (self->phase) {
     case 0:
         ColiseumBattle_DefeatAllEnemies(self);
-        self->introStep = self->introStep + 1;
+        self->phase = self->phase + 1;
         break;
     case 1:
-        self->introStep = 2;
+        self->phase = 2;
         break;
     }
 }

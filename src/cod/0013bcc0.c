@@ -7,6 +7,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/gameWork.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/Slot1.h"
 
 extern void func_001415E8(void *self, int arg);
 
@@ -83,26 +84,19 @@ void cHookList_callAll(char *self) {
 /* Set the mark flag word of scroll mark `mark` (0 to 2): `lit` writes the
  * mark number into bits 11 up and sets bit 15; otherwise clear it and, for
  * marks 0 and 1, hide the line layer. */
-typedef struct MarkObj {
-    char unk000[0x480];
-    int lineLayer;                      /* 0x480 */
-    char unk484[0x3C];
-    unsigned short markFlag;            /* 0x4C0 */
-} MarkObj;
-
 __attribute__((section(".text.MarkObj_setMarkFlag")))
-void MarkObj_setMarkFlag(MarkObj *self, unsigned short mark, int lit) {
+void MarkObj_setMarkFlag(Slot1 *self, unsigned short mark, int lit) {
     if (mark < 3) {
         if (lit) {
-            self->markFlag = (mark << 11) | 0x8000;
+            self->markFlag4C0 = (mark << 11) | 0x8000;
         } else {
-            self->markFlag = 0;
+            self->markFlag4C0 = 0;
             switch (mark) {
             case 0:
-                displayScrollLayer(self->lineLayer, 0);
+                displayScrollLayer(self->layer[0x20], 0);
                 break;
             case 1:
-                displayScrollLayer(self->lineLayer, 0);
+                displayScrollLayer(self->layer[0x20], 0);
                 break;
             }
         }

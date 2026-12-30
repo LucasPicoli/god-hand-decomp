@@ -171,38 +171,18 @@ void cOmBase_tickPhaseTable194558(cOmBase *self)
 
 extern unsigned int D_00747A84;         /* system flags */
 
-typedef struct CutFrameRec {
-    char unk00[2];
-    CutNo firstCut;                     /* 0x02 */
-    unsigned short firstFrame;          /* 0x04 */
-    CutNo lastCut;                      /* 0x06 */
-    unsigned short lastFrame;           /* 0x08 */
-} CutFrameRec;
-
-typedef struct CutFrameCmd {
-    char unk00[0x44];
-    unsigned char cutFirst;             /* 0x44 resolved first cut */
-    char unk45[3];
-    int frameFirst;                     /* 0x48 */
-    unsigned char cutLast;              /* 0x4C resolved last cut */
-    char unk4D[3];
-    int frameLast;                      /* 0x50 */
-    char unk54[0x38];
-    CutFrameRec *rec;                   /* 0x8C */
-} CutFrameCmd;
-
 /* Resolve the first and last cut and frame of the command (0xFF means the current cut). Returns 1 while the playing position is before the first cut and frame; 0 when no cutscene runs. */
 __attribute__((section(".text.CutFrameCmd_resolveBefore")))
-int CutFrameCmd_resolveBefore(CutFrameCmd *self)
+int CutFrameCmd_resolveBefore(CutFrmCmd *self)
 {
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->firstCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-        : self->rec->firstCut.b;
+    self->cutFirst = (self->rec->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->first.b;
     self->frameFirst = self->rec->firstFrame;
-    self->cutLast = (self->rec->lastCut.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-        : self->rec->lastCut.b;
+    self->cutLast = (self->rec->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : self->rec->last.b;
     self->frameLast = self->rec->lastFrame;
     if (cEvent_getCutNo(&D_00586AF0) < self->cutFirst) {
         return 1;

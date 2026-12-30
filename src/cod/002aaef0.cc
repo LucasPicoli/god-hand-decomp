@@ -16,7 +16,7 @@ extern "C" {
  * else the mode) and the font; and draws a quad of the entry's size times its draw scale, at its
  * draw position and rotation, with texel window f70, scale f80, its colour and anchor b89. */
 extern "C" __attribute__((section(".text.cIDBase_transTex")))
-void cIDBase_transTex(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent)
+void cIDBase_transTex(cIDBaseObj *self, cScrSpriteDraw *draw, cIDBaseEnt *ent)
 {
     void *tex;
 
@@ -30,12 +30,11 @@ void cIDBase_transTex(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent)
     else
         draw->colorNo = self->mode;
     draw->fontNo = ent->h8E;
-    /* (cScrSpriteDraw *): cIDBaseDraw is the id display's view of the draw state.
-     * Two calls of cIDBaseEnt_size: retail stores the size twice (0x10($sp) and 0x20($sp)).
+    /* Two calls of cIDBaseEnt_size: retail stores the size twice (0x10($sp) and 0x20($sp)).
      * With one call bound to a local, 60 for 64 instructions.
      * The parameter order is part of the match: with colour and mode declared right after tex,
      * 7 words differ (of 64). */
-    func_002C5EA8((cScrSpriteDraw *)draw, tex, ent->drawX, ent->drawY, cIDBaseEnt_size(ent).x,
+    func_002C5EA8(draw, tex, ent->drawX, ent->drawY, cIDBaseEnt_size(ent).x,
                   cIDBaseEnt_size(ent).y, ent->drawRot, ent->f70[0], ent->f70[1], ent->f70[2],
                   ent->f70[3], ent->color.word, ent->b89, ent->f80);
 }

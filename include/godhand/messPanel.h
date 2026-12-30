@@ -39,11 +39,12 @@ typedef struct Panel {
     char unkA0[0xA4 - 0xA0];
     unsigned char kind;                 /* 0xA4 */
     char unkA5;
-    unsigned short savedX;              /* 0xA6 start pose position */
-    unsigned short savedY;              /* 0xA8 */
-    char unkAA[4];
-    unsigned short curX;                /* 0xAE position */
-    unsigned short curY;                /* 0xB0 */
+    short savedX;                       /* 0xA6 start pose position */
+    short savedY;                       /* 0xA8 */
+    short x1;                           /* 0xAA second of the three corner panel points */
+    short y1;                           /* 0xAC */
+    short curX;                         /* 0xAE position */
+    short curY;                         /* 0xB0 */
 } Panel;
 
 extern void func_002B1890(Panel *self);

@@ -54,13 +54,15 @@ typedef struct Slot2 {
     Slot2Panel panel;               /* 0x310 */
     int betCost;                    /* 0x368 gold per bet level */
     int unk36C[6];                  /* 0x36C prize per line */
-    char unk384[0x44];
+    char unk384[0x1C];
+    int layerId[10];                /* 0x3A0 scroll layer ids; D_0042BAF0 lists the marks.
+                                     * Slot2_hideLayerIds runs on over lineLayer and 0x3CC */
     int lineLayer;                  /* 0x3C8 layer shown for the line marks */
     char unk3CC[4];
     unsigned short slotId;          /* 0x3D0 */
     unsigned short betLv;           /* 0x3D2 */
     int jackpotLine;                /* 0x3D4 prize line 2..5 */
-    unsigned char pattern;          /* 0x3D8 reel pattern, 0..4 */
+    unsigned char pattern;          /* 0x3D8 reel pattern, 0..4; also the lit layer mark */
     char unk3D9[3];
     int camera;                     /* 0x3DC camera record in use */
     unsigned short markFlag[5];     /* 0x3E0 bit 15 = start lit, bit 14 = on */
@@ -75,6 +77,7 @@ typedef struct Slot2 {
 } Slot2;                            /* at least 0xA82 */
 
 /* Fails to compile if a field drifts from the offset retail uses. */
+typedef char Slot2_layerId_check[(int)&((Slot2 *)0)->layerId == 0x3A0 ? 1 : -1];
 typedef char Slot2_layer_check[(int)&((Slot2 *)0)->layer == 0x400 ? 1 : -1];
 typedef char Slot2_seId_check[(int)&((Slot2 *)0)->seId == 0x3EC ? 1 : -1];
 typedef char Slot2_menuSel_check[(int)&((Slot2 *)0)->menuSel == 0xA80 ? 1 : -1];

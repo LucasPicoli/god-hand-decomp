@@ -10,6 +10,7 @@
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/cOmBaseFn.h"
 #include "godhand/player.h"
+#include "godhand/ColiseumBattle.h"
 
 extern void *InitFields_1B6E90(void *self);
 #include "godhand/objField.h"
@@ -127,15 +128,10 @@ extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);   /* c
 
 #define MARKER_KIND  0x3ED
 
-typedef struct Obj1F08B8 {
-    char unk000[0xC64];
-    char *marker[3];                    /* 0xC64 the three pieces */
-} Obj1F08B8;
-
 /* Creates three markers: one in front (z = 5), one in the middle and one
  * behind (z = -5), each at x = y = 0. */
 __attribute__((section(".text.func_001F08B8")))
-void func_001F08B8(Obj1F08B8 *self)
+void func_001F08B8(ColiseumBattle *self)
 {
     cVec v;
     float zero;
@@ -144,17 +140,17 @@ void func_001F08B8(Obj1F08B8 *self)
     v.z = 5.0f;
     v.w = 1.0f;
     zero = v.x;                       /* the angle is the x just stored, read back from the stack */
-    self->marker[0] = func_001F0498(self, MARKER_KIND, &v, zero);
+    self->piece[0] = func_001F0498(self, MARKER_KIND, &v, zero);
     v.x = zero;
     v.y = zero;
     v.z = zero;
     v.w = 1.0f;
-    self->marker[1] = func_001F0498(self, MARKER_KIND, &v, zero);
+    self->piece[1] = func_001F0498(self, MARKER_KIND, &v, zero);
     v.x = zero;
     v.y = zero;
     v.z = -5.0f;
     v.w = 1.0f;
-    self->marker[2] = func_001F0498(self, MARKER_KIND, &v, zero);
+    self->piece[2] = func_001F0498(self, MARKER_KIND, &v, zero);
 }
 
 #define OL1B_MODE_OPEN   1              /* GetField_601 value of an open door */

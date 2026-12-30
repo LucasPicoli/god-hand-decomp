@@ -14,6 +14,8 @@
 
 #include "godhand/SlotUi.h"
 
+struct cGameObj;
+
 #define SLOT1_LINE_NUM     6         /* winning lines, one prize each */
 #define SLOT1_PAYMODE_ON   9         /* payMode while the payout runs */
 #define SLOT1_MARK_ARMED   0x8000    /* markFlag, selFlag: blinking */
@@ -31,23 +33,29 @@ typedef struct Slot1 {
     int coinUnit;                   /* 0x028 gold per paid coin */
     int coinNum;                    /* 0x02C coins still to pay */
     char unk30[0x24];
-    int endFlag;                    /* 0x054 SLOT1_END_* bits, by number */
+    int endFlag;                    /* 0x054 SLOT1_END_* bits, by number; 0x200 = layers shown */
     char reel[0x374];               /* 0x058 reel records, the first one at 0x58 */
     int prize[SLOT1_LINE_NUM];      /* 0x3CC prize per winning line */
     char unk3E4[0x400 - 0x3E4];
     int layer[0x23];                /* 0x400 scroll layer ids. The marks use [0x12] to [0x14] (one
                                      * each, Slot1_setMark), [0xC] and [0x1F] with a pair from
-                                     * [0x19] on, and those D_0042B8D0 lists */
+                                     * [0x19] on, and those D_0042B8D0 lists. The mark at 0x4A8
+                                     * shows [0xC], the one at 0x4C0 [0x20] */
     unsigned short atId;            /* 0x48C scene trigger turned back on when the machine closes */
     unsigned short markSel;         /* 0x48E */
     int payMode;                    /* 0x490 set to SLOT1_PAYMODE_ON while a prize is paid out */
     unsigned short slotId;          /* 0x494 */
     char unk496[0x49C - 0x496];
     unsigned short markFlag[6];     /* 0x49C SLOT1_MARK_*, and the frames since the last flip */
-    char unk4A8[4];
+    unsigned short markFlag4A8;     /* 0x4A8 SLOT1_MARK_*, and the frames since the last flip */
+    char unk4AA[2];
     unsigned short selFlag;         /* 0x4AC the same for the five marks of D_0042B8D0, with the
                                      * picked one in bits 11 to 13 */
-    char unk4AE[0x4C2 - 0x4AE];
+    char unk4AE[2];
+    struct cGameObj *objA;          /* 0x4B0 */
+    struct cGameObj *objB;          /* 0x4B4 */
+    char unk4B8[0x4C0 - 0x4B8];
+    unsigned short markFlag4C0;     /* 0x4C0 like markFlag4A8; bit 11 up can hold a mark number */
     short unk4C2;                   /* 0x4C2 */
     char unk4C4[4];
     int seId;                       /* 0x4C8 sound handle of the payout loop */
@@ -67,6 +75,9 @@ typedef char Slot1_reel_check[(int)&((Slot1 *)0)->reel == 0x58 ? 1 : -1];
 typedef char Slot1_atId_check[(int)&((Slot1 *)0)->atId == 0x48C ? 1 : -1];
 typedef char Slot1_layer_check[(int)&((Slot1 *)0)->layer == 0x400 ? 1 : -1];
 typedef char Slot1_markFlag_check[(int)&((Slot1 *)0)->markFlag == 0x49C ? 1 : -1];
+typedef char Slot1_markFlag4A8_check[(int)&((Slot1 *)0)->markFlag4A8 == 0x4A8 ? 1 : -1];
+typedef char Slot1_objA_check[(int)&((Slot1 *)0)->objA == 0x4B0 ? 1 : -1];
+typedef char Slot1_markFlag4C0_check[(int)&((Slot1 *)0)->markFlag4C0 == 0x4C0 ? 1 : -1];
 typedef char Slot1_selFlag_check[(int)&((Slot1 *)0)->selFlag == 0x4AC ? 1 : -1];
 typedef char Slot1_unk4C2_check[(int)&((Slot1 *)0)->unk4C2 == 0x4C2 ? 1 : -1];
 typedef char Slot1_ui_check[(int)&((Slot1 *)0)->ui == 0x4D0 ? 1 : -1];

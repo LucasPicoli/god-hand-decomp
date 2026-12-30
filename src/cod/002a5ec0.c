@@ -67,7 +67,7 @@ void func_002A5EC0(cGame *self)
     func_003A52F0(D_007474A0.unk5EC, 0, 8);
     if (GAMEWORK_AT(debugFlags) & 0x800) {
         if (D_007474A0.flags & 0x200)
-            Cockpit->nowLoading.unkBE = 0x3101;
+            Cockpit->nowLoading.msg = 0x3101;
     }
     if (!(GAMEWORK_AT(flags) & 0x4000000))
         self->unk004 = 0;
@@ -127,8 +127,7 @@ void func_002A5EC0(cGame *self)
     D_007474A0.playerObj = 0;
     D_007474A0.unk5F8 = 0;
     func_002D9BC8(D_0061A990);
-    /* (struct RoomObjList *): func_002C32F0 has its own type for the scenario object */
-    func_002C32F0((struct RoomObjList *)D_003C2F84);
+    func_002C32F0(D_003C2F84);
     /* (char *): ForwardVtableCall_138210 takes the camera as bytes */
     ForwardVtableCall_138210((char *)D_005CAFF0);
     func_002CA8C8(&D_005FEE00);
@@ -167,8 +166,7 @@ void func_002A5EC0(cGame *self)
     /* (int): the header plus an offset, as 002a5bb8.c forms its blocks */
     func_00150C10((struct BankCursor *)D_004664A0,
                   (char *)(D_007474A0.effData->unk10 + (int)D_007474A0.effData), 1);
-    /* (struct Thing *): func_0015FEE0 has its own type for the cSubScr */
-    func_0015FEE0((struct Thing *)D_003BD930);
+    func_0015FEE0(D_003BD930);
     func_00299860(D_00586C00);
     cFont_setMessageTextures(D_003C2380.font);
     /* (struct MsgMgr *): cMessage_initWinList has its own type for the cMessage */
@@ -221,7 +219,7 @@ void func_002A5EC0(cGame *self)
     if (D_007474A0.room != 0x20)
         Getplayer()->hitFlash = 30.0f;
     if ((D_007474A0.debugFlags & 0x800) && (GAMEWORK_AT(flags) & 0x200))
-        Cockpit->nowLoading.unkBE = -1;
+        Cockpit->nowLoading.msg = -1;
     GAMEWORK_AT(flags) &= ~0x200;
     GAMEWORK_AT(flags) &= ~0x40;
     GAMEWORK_AT(flags) &= ~0x4000000;

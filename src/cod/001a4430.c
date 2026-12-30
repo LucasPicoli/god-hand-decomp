@@ -74,8 +74,6 @@ int cOm4f_construct(Om4fObj *self)
 #define SLOT2_MARK_NUM      5
 #define SLOT2_SEL_SHIFT     11          /* selector sits in bits 11..13 of the blink word */
 
-typedef struct { int w[SLOT2_MARK_NUM]; } MarkTbl;
-
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 
 /* Select a mark: store the selector (index below 5) in the blink word, arm the blink when armFlag is set, then show only the selected mark layer (showAll) or hide all five. */

@@ -17,7 +17,7 @@
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
 extern void func_002BEDC8(cRoomSave *table, int arg);
-extern void func_002BEDE8(cRoomSave *table, int entryNum, cEmSetEntry *entry);
+extern void func_002BEDE8(cRoomSave *table, int entryNum, cRoomSaveEm *entry);
 extern void cEmSetParam_resetRoom(cEmSetParam *self);
 extern void cEma2_setDamage(cEma2 *self);
 

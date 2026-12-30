@@ -9,6 +9,7 @@
 #include "godhand/globals.h"
 #include "godhand/effectPos.h"
 #include "godhand/cScenario.h"
+#include "godhand/ColiseumBattle.h"
 
 extern void cEm00_setEm65Separate(cEmActor *em);
 extern void SetField214PtrThenInit_1B6F38(void *obj, int flag);
@@ -19,27 +20,19 @@ extern void SetField214PtrThenInit_1B6F38(void *obj, int flag);
 
 #define ARENA_BOSS_WAIT_FRAMES  0xBF
 
-typedef struct ArenaEm {
-    char unk000[0xB94];
-    int introStep;                      /* 0xB94 */
-    char unkB98[8];
-    int timer;                          /* 0xBA0 frames left in the step */
-} ArenaEm;
-
-
-extern void ColiseumBattle_DefeatAllEnemies(ArenaEm *self);
+extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 
 __attribute__((section(".text.ArenaEm_stepBossIntro")))
-void ArenaEm_stepBossIntro(ArenaEm *self)
+void ArenaEm_stepBossIntro(ColiseumBattle *self)
 {
     cEmWrap h;
     int vitalMax;
     int vital;
     h.entryNo = 0;
-    switch (self->introStep) {
+    switch (self->phase) {
     case 0:
         ColiseumBattle_DefeatAllEnemies(self);
-        self->introStep = self->introStep + 1;
+        self->phase = self->phase + 1;
         break;
     case 1:
         vitalMax = cEmWrap_GetVitalMax(&h);
@@ -50,15 +43,15 @@ void ArenaEm_stepBossIntro(ArenaEm *self)
         cScenario_startSoftEvent(D_003C2F84, 0);
         cEmWrap_setSuspend(&h, 0);
         cEm00_setEm65Separate(cEmManage_GetEm(&D_005864F0, h.entryNo));
-        self->timer = ARENA_BOSS_WAIT_FRAMES;
-        self->introStep = self->introStep + 1;
+        self->phaseTimer = ARENA_BOSS_WAIT_FRAMES;
+        self->phase = self->phase + 1;
         break;
     case 2:
-        if (self->timer == 0) {
+        if (self->phaseTimer == 0) {
             cScenario__endSoftEvent(D_003C2F84);
-            self->introStep = self->introStep + 1;
+            self->phase = self->phase + 1;
         } else {
-            self->timer = self->timer - 1;
+            self->phaseTimer = self->phaseTimer - 1;
         }
         break;
     }

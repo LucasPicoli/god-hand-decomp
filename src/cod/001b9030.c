@@ -44,21 +44,17 @@ void cEmSetParam_resetRoom(cEmSetParamRoom *self)
 
 /* Show or hide the payline mark layers: refresh the marks, then switch four of the five layer ids on, or only the middle one when `all` is 0. */
 
-/* Five layer ids at 0x3A0, not named in Slot2.h. Retail re-reads each from self, so no pointer local. */
-#define SLOT2_OFFSET_MARK_LAYER  0x3A0
-#define SLOT2_MARK_LAYER(self, n) (*(int *)((char *)(self) + SLOT2_OFFSET_MARK_LAYER + 4 * (n)))
-
 __attribute__((section(".text.Slot2_showMarkLayers")))
 void Slot2_showMarkLayers(Slot2 *self, int all)
 {
     Slot2_hideLayerIds(self);
     if (all) {
-        displayScrollLayer(SLOT2_MARK_LAYER(self, 0), 1);
-        displayScrollLayer(SLOT2_MARK_LAYER(self, 2), 1);
-        displayScrollLayer(SLOT2_MARK_LAYER(self, 3), 1);
-        displayScrollLayer(SLOT2_MARK_LAYER(self, 4), 1);
+        displayScrollLayer(self->layerId[0], 1);
+        displayScrollLayer(self->layerId[2], 1);
+        displayScrollLayer(self->layerId[3], 1);
+        displayScrollLayer(self->layerId[4], 1);
     } else {
-        displayScrollLayer(SLOT2_MARK_LAYER(self, 1), 1);
+        displayScrollLayer(self->layerId[1], 1);
     }
 }
 

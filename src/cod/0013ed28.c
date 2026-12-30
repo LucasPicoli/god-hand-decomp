@@ -237,6 +237,6 @@ void cCockLoading_setup(cCockLoading *self)
     }
     self->barX = barEnt->posX;
     self->barLen = COCKLOADING_BAR_LEN;
-    self->unkB0 = 0;
+    self->slide = 0;
     self->unkBC = 0;
 }

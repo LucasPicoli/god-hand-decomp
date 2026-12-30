@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSubScr.h"
 
 __attribute__((section(".text.HideModelMgr_ClearHiddenModelList")))
 void HideModelMgr_ClearHiddenModelList(int *list) {
@@ -9,22 +10,15 @@ void HideModelMgr_ClearHiddenModelList(int *list) {
     }
 }
 
-typedef struct Thing {
-    unsigned char pad0[0xEE8];
-    int arr[9];
-    unsigned char pad1[0x9];
-    unsigned char flag;
-} Thing;
-
 __attribute__((section(".text.func_0015FEE0")))
-void func_0015FEE0(Thing *t) {
+void func_0015FEE0(cSubScr *t) {
     int v = -1;
     int i;
 
     for (i = 8; i >= 0; i--) {
-        t->arr[i] = v;
+        t->stack[i] = v;
     }
-    t->flag = 0;
+    t->depth = 0;
 }
 
 typedef struct Node {

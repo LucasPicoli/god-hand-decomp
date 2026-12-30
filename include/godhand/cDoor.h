@@ -25,6 +25,13 @@ typedef struct cRoomJump {
     int tbl;                            /* 0x00 table address, from D_00747A44 */
 } cRoomJump;
 
+/* A record of the room jump table, as cRoomJump_findRecord returns it. */
+typedef struct RoomJumpRec {
+    unsigned short id;                  /* 0x00 jump point id */
+    unsigned char count;                /* 0x02 records in the group */
+    unsigned char first;                /* 0x03 index of the group's first record */
+} RoomJumpRec;                          /* 0x04 */
+
 /* Where a jump lands: a position, a heading and the jump point it came from. */
 typedef struct cDoorPoint {
     float pos[3];                       /* 0x00 */

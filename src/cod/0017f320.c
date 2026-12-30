@@ -15,45 +15,39 @@ extern void cOmDoor_setObjCollision(void *self);
 
 
 
-/* Show the scroll layers for the bet level (Slot2.betLv): 0 shows none, 1 shows layer 0, 2 shows layers 0 to 2, 3 shows all five. */
-#define SLOT2_OFFSET_LAYER_0  0x3B4     /* layer ids, not named in Slot2.h */
-#define SLOT2_OFFSET_LAYER_1  0x3B8
-#define SLOT2_OFFSET_LAYER_2  0x3C0
-#define SLOT2_OFFSET_LAYER_3  0x3BC
-#define SLOT2_OFFSET_LAYER_4  0x3C4
-#define SLOT2_LAYER(self, off) (*(int *)((char *)(self) + (off)))
-
+/* Show the scroll layers for the bet level (Slot2.betLv): 0 shows none, 1 shows
+ * layerId[5], 2 shows [5], [6] and [8], 3 shows all five. */
 __attribute__((section(".text.Slot2_showLayersForBetLv")))
 void Slot2_showLayersForBetLv(Slot2 *self)
 {
     switch (self->betLv) {
     case 0:
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_0), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_1), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_2), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_3), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_4), 0);
+        displayScrollLayer(self->layerId[5], 0);
+        displayScrollLayer(self->layerId[6], 0);
+        displayScrollLayer(self->layerId[8], 0);
+        displayScrollLayer(self->layerId[7], 0);
+        displayScrollLayer(self->layerId[9], 0);
         break;
     case 1:
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_0), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_1), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_2), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_3), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_4), 0);
+        displayScrollLayer(self->layerId[5], 1);
+        displayScrollLayer(self->layerId[6], 0);
+        displayScrollLayer(self->layerId[8], 0);
+        displayScrollLayer(self->layerId[7], 0);
+        displayScrollLayer(self->layerId[9], 0);
         break;
     case 2:
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_0), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_1), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_2), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_3), 0);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_4), 0);
+        displayScrollLayer(self->layerId[5], 1);
+        displayScrollLayer(self->layerId[6], 1);
+        displayScrollLayer(self->layerId[8], 1);
+        displayScrollLayer(self->layerId[7], 0);
+        displayScrollLayer(self->layerId[9], 0);
         break;
     case 3:
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_0), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_1), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_2), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_3), 1);
-        displayScrollLayer(SLOT2_LAYER(self, SLOT2_OFFSET_LAYER_4), 1);
+        displayScrollLayer(self->layerId[5], 1);
+        displayScrollLayer(self->layerId[6], 1);
+        displayScrollLayer(self->layerId[8], 1);
+        displayScrollLayer(self->layerId[7], 1);
+        displayScrollLayer(self->layerId[9], 1);
         break;
     }
 }
@@ -68,8 +62,6 @@ void Slot2_showLayersForBetLv(Slot2 *self)
 #define BLINK_COUNT    0x3FF
 #define BLINK_DELAY    8
 #define MARK_NUM       5
-
-typedef struct { int w[MARK_NUM]; } MarkTbl;
 
 extern MarkTbl D_0042B8D0;              /* layer index of each mark */
 

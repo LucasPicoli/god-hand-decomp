@@ -99,7 +99,7 @@ __attribute__((section(".text.cEmBase_checkDeadFlag")))
 int cEmBase_checkDeadFlag(cEm00 *self)
 {
     int entryNo = self->entryNo;
-    cEmSetEntry *entry;
+    cRoomSaveEm *entry;
     int dead;
     if (entryNo == 0xFF) {
         return 0;
@@ -108,7 +108,7 @@ int cEmBase_checkDeadFlag(cEm00 *self)
     if (entry == 0) {
         dead = 1;
     } else {
-        dead = entry->done == EMSET_ENTRY_DONE;
+        dead = entry->dead == EMSET_ENTRY_DONE;
     }
     return dead;
 }

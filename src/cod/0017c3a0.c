@@ -33,20 +33,14 @@ void CustomIDOwner_setBob(void *self, int sel)
     }
 }
 
-typedef struct IdOwner {
-    int flags;                 /* 0x000 bit 1: the ID display is shown */
-    char unk04[0x91C];
-    int unk920;                /* 0x920 */
-    int unk924;                /* 0x924 */
-} IdOwner;
-
-/* CustomIDOwner_setShown: show or hide the ID display (flag bit 1) and clear the two 0x920 counters. */
+/* CustomIDOwner_setShown: show or hide the ID display (flag bit 1) and clear the state and timer
+ * of anim[1]. */
 __attribute__((section(".text.CustomIDOwner_setShown")))
-void CustomIDOwner_setShown(IdOwner *self, int on)
+void CustomIDOwner_setShown(IdUi *self, int on)
 {
     SetCustomIDDispOneOrAll_1F29C0(self, 2, on);
-    self->unk920 = 0;
-    self->unk924 = 0;
+    self->anim[1].state = 0;
+    self->anim[1].timer = 0;
     if (on != 0) {
         self->flags |= 2;
     } else {

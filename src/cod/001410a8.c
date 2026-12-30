@@ -140,8 +140,7 @@ void func_001410A8(DispMgr *self)
                     cSnd_SeFadeVoicesByKey(&D_005FEE00, key, 10);
                 }
                 D_00747A24 &= ~(1 << GAMEWORK_HIDE_UI_BIT);
-                /* cast: the definition's view of cScenario */
-                cScenario_endExtraGame((struct RoomJumpTarget *)D_003C2F84);
+                cScenario_endExtraGame(D_003C2F84);
                 self->overState++;
                 break;
             case 20:
@@ -160,8 +159,7 @@ void func_001410A8(DispMgr *self)
                     cSnd_SeFadeVoicesByKey(&D_005FEE00, key, 10);
                 }
                 D_00747A24 &= ~(1 << GAMEWORK_HIDE_UI_BIT);
-                /* cast: as above */
-                cScenario_endKurohukuBattle((struct RoomJumpTarget *)D_003C2F84);
+                cScenario_endKurohukuBattle(D_003C2F84);
                 self->overState++;
                 break;
             }

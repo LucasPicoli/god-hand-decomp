@@ -20,8 +20,9 @@
 #define ROOMSAVE_FREE_NUM   0x10
 #define ROOMSAVE_NO_PAGE    0xFFFF      /* table end, and "room has no page" */
 
-/* One remembered enemy: the placement as the room file gives it, packed
- * into shorts (position in 1/20 units, heading in 1/100 degrees). */
+/* One enemy placement, in the room file (cEmSetFile) and as the room save
+ * remembers it: packed into shorts (position in 1/20 units, heading in
+ * 1/100 degrees). */
 typedef struct cRoomSaveEm {
     short pos[3];                       /* 0x00 */
     short rot;                          /* 0x06 */
@@ -30,10 +31,10 @@ typedef struct cRoomSaveEm {
     unsigned char appPattern;           /* 0x10 */
     unsigned char seBank;               /* 0x11 */
     unsigned char objNo;                /* 0x12 */
-    unsigned char id;                   /* 0x13 key the game looks the enemy up by */
-    unsigned char dead;                 /* 0x14 1 once the enemy was killed */
+    unsigned char entryNo;              /* 0x13 cEmManage_GetEm's key */
+    unsigned char dead;                 /* 0x14 1 once killed; EMSET_ENTRY_DONE: skip the entry */
     char unk15;
-    short vital;                        /* 0x16 */
+    short vital;                        /* 0x16 starting health, 0 keeps the default */
 } cRoomSaveEm;                          /* 0x18 */
 
 /* One placement as it comes from the room file (0x40 bytes), in floats. */
@@ -51,6 +52,7 @@ typedef struct cRoomSaveSrc {
     char unk2C[0x14];
 } cRoomSaveSrc;                         /* 0x40 */
 
+typedef char cRoomSaveEm_chk_vital[(int)&((cRoomSaveEm *)0)->vital == 0x16 ? 1 : -1];
 typedef char cRoomSaveEm_size_check[(sizeof(cRoomSaveEm) == 0x18) ? 1 : -1];
 typedef char cRoomSaveSrc_size_check[(sizeof(cRoomSaveSrc) == 0x40) ? 1 : -1];
 
@@ -76,7 +78,8 @@ typedef struct cRoomSaveData {
 typedef struct cRoomSaveRow {
     unsigned short room;                /* 0x00 room id, ROOMSAVE_NO_PAGE ends the table */
     unsigned short page;                /* 0x02 page index, ROOMSAVE_NO_PAGE = none */
-    char unk04[0x0C];
+    char unk04[8];
+    void (*move)(void);                 /* 0x0C cScenario_move runs it every frame */
     unsigned char type;                 /* 0x10 (lbu, func_002BE708) */
     char unk11[3];
 } cRoomSaveRow;                         /* 0x14 */

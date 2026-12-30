@@ -60,12 +60,6 @@ void cScenario_beginRoomJump(int a0, unsigned char a1, unsigned char a2, int a3,
 }
 
 
-/* The scenario keeps the return point of a battle at its start: a position, a heading (0x10) and a room
- * number (0x16). */
-#define SCENARIO_RETURN_POS(s)    ((cVec *)(s))
-#define SCENARIO_RETURN_ANGLE(s)  (*(float *)((char *)(s) + 0x10))
-#define SCENARIO_RETURN_ROOM(s)   (*(short *)((char *)(s) + 0x16))
-
 extern void cSaveManager_setCheckPoint(cSaveSlot *dst, int a1, int a2, int a3);
 
 /* cGameObj method 0x88, called right after the lock-on position: the player's rotation vector. */
@@ -102,9 +96,10 @@ void cScenario_beginCasinoBattle(void)
     v = Player_rotVec(Getplayer());
     VU0_LQC2(4, v, 0);
     VU0_SQC2(4, saved, 0x10);
-    SCENARIO_RETURN_ROOM(D_003C2F84) = 0;
-    cVec_copy3(SCENARIO_RETURN_POS(D_003C2F84), &saved[0]);
-    SCENARIO_RETURN_ANGLE(D_003C2F84) = saved[1].y;
+    /* (short *), (float *): as member stores, these two are scheduled differently from retail */
+    *(short *)&D_003C2F84->roomNo = 0;
+    cVec_copy3(&D_003C2F84->pos, &saved[0]);
+    *(float *)&D_003C2F84->angle = saved[1].y;
     cSaveManager_setCheckPoint(D_003C264C, 0, 0, 0);
     D_00747A24 = D_00747A24 | 0x8000000;
 }
@@ -140,9 +135,10 @@ void cScenario_beginKurohukuBattle(void)
     ret.z = -44.2f;
     one = 1.0f;
     ret.w = one;
-    SCENARIO_RETURN_ROOM(D_003C2F84) = 0;
-    cVec_copy3(SCENARIO_RETURN_POS(D_003C2F84), &ret);
-    SCENARIO_RETURN_ANGLE(D_003C2F84) = -1.5707964f;
+    /* (short *), (float *): as in cScenario_beginCasinoBattle */
+    *(short *)&D_003C2F84->roomNo = 0;
+    cVec_copy3(&D_003C2F84->pos, &ret);
+    *(float *)&D_003C2F84->angle = -1.5707964f;
     cSaveManager_setCheckPoint(D_003C264C, 0, 0, 0);
     D_00747A24 = D_00747A24 | 0x8000000;
     d = &dest;
@@ -153,21 +149,13 @@ void cScenario_beginKurohukuBattle(void)
     cScenario_beginRoomJump_2C4548(D_003C2F84, 0x4F, 0.0f, d, 0, 0x80000000, 1);
 }
 
-/* A room-jump target: the arrival position, the heading and the room number. */
-typedef struct RoomJumpTarget {
-    float pos[4];               /* 0x00 */
-    float angle;                /* 0x10 */
-    char unk14[2];
-    unsigned short roomNo;      /* 0x16 */
-} RoomJumpTarget;
-
 extern void func_002C02E8(cSaveSlot *self);
 
 /* cScenario_endKurohukuBattle: leave the Kurohuku battle: jump to the target room (fade-in kind 2 when bit 4
  * of D_00568240 is set, 0 otherwise), clear bit 0x8000000 of D_00747A24, then clear the battle bits 0x8 and
  * 0x10 of D_00568240. */
 __attribute__((section(".text.cScenario_endKurohukuBattle")))
-void cScenario_endKurohukuBattle(RoomJumpTarget *target)
+void cScenario_endKurohukuBattle(cScenario *target)
 {
     float pos[4];
     unsigned short room;

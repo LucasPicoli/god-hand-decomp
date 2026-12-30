@@ -8,6 +8,7 @@
 #include "godhand/cModelSetup.h"
 #include "godhand/cModelMesh.h"
 #include "godhand/cModelFn.h"
+#include "godhand/ColiseumBattle.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
@@ -179,37 +180,27 @@ void objScroll_Set_test(cModel *self, long value) {
 #define ARENA_WAIT_FRAMES  0x708
 #define ARENA_DOWN_NEEDED  2
 
-typedef struct ArenaEm {
-    char unk000[0xB88];
-    int downNum;                        /* 0xB88 enemies knocked down this wave */
-    int waveNum;                        /* 0xB8C waves started */
-    char unkB90[4];
-    int introStep;                      /* 0xB94 */
-    char unkB98[8];
-    int timer;                          /* 0xBA0 frames left to wait */
-} ArenaEm;
-
-extern void ColiseumBattle_DefeatAllEnemies(ArenaEm *self);
+extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 
 __attribute__((section(".text.ArenaEm_stepSecondWave")))
-void ArenaEm_stepSecondWave(ArenaEm *self)
+void ArenaEm_stepSecondWave(ColiseumBattle *self)
 {
     char buf[0x10];
-    switch (self->introStep) {
+    switch (self->phase) {
     case 0:
         ColiseumBattle_DefeatAllEnemies(self);
-        self->timer = ARENA_WAIT_FRAMES;
-        self->introStep = self->introStep + 1;
+        self->phaseTimer = ARENA_WAIT_FRAMES;
+        self->phase = self->phase + 1;
         break;
     case 1:
-        if (self->downNum >= ARENA_DOWN_NEEDED || self->timer == 0) {
+        if (self->downNum >= ARENA_DOWN_NEEDED || self->phaseTimer == 0) {
             buf[0] = 1;
             cEmSetParam_setEm(&D_00586AB0, 1);
             cEmWrap_StartAction(buf);
-            self->waveNum = self->waveNum + 1;
-            self->introStep = self->introStep + 1;
+            self->enemyNum = self->enemyNum + 1;
+            self->phase = self->phase + 1;
         } else {
-            self->timer = self->timer - 1;
+            self->phaseTimer = self->phaseTimer - 1;
         }
         break;
     }

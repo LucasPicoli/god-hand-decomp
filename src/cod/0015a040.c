@@ -12,6 +12,7 @@
 #include "godhand/cIDBase.h"
 #include "godhand/capVu0.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/ColiseumEmDisp.h"
 
 extern void CustomIDWork_SetMoveOffsetPosXSin(void *work, int kind, int frames);
 extern void CustomIDWork_ResetMoveOffsetPos(void *work);
@@ -165,28 +166,27 @@ void Quaternion_AddRotationAxis(cVec *q, cVec *axis, float angle)
     q->w = (axis->x * old.x + axis->y * old.y + axis->z * old.z) * -s + c * old.w;
 }
 
-/* Turn the pulsing selection mark on or off: on starts the sine move of the offset work and the sine colour fade between a grey 0x80 and a grey 0xC0 colour, off resets both. */
-typedef struct MarkObj {
-    char unk000[0x440];
-    CustomIDWork moveWork;              /* 0x440 the mark offset */
-    CustomIDWork colorWork;             /* 0x4BC the mark colour */
-} MarkObj;
+#define MARK_MOVE_ELEM      8           /* elem[] at 0x440, the mark offset */
+#define MARK_COLOR_ELEM     9           /* elem[] at 0x4BC, the mark colour */
 
+/* Turn the pulsing selection mark on or off: on starts the sine move of the offset work and the
+ * sine colour fade between a grey 0x80 and a grey 0xC0 colour, off resets both. */
 __attribute__((section(".text.MarkObj_setPulse")))
-void MarkObj_setPulse(MarkObj *self, int on)
+void MarkObj_setPulse(ColiseumEmDisp *self, int on)
 {
     int base;
     int peak;
     int from;
     int to;
     if (on) {
-        CustomIDWork_SetMoveOffsetPosXSin(&self->moveWork, 3, 0x10);
+        CustomIDWork_SetMoveOffsetPosXSin(&self->elem[MARK_MOVE_ELEM], 3, 0x10);
         from = (((((((base & ~0xFF) | 0x80) & ~0xFF00) | 0x8000) & ~0xFF0000) | 0x800000) & ~0xFF000000) | 0x80000000;
         to = (((((((peak & ~0xFF) | 0xC0) & ~0xFF00) | 0xC000) & ~0xFF0000) | 0xC00000) & ~0xFF000000) | 0x80000000;
-        CustomIDWork_SetColorAnimSin(&self->colorWork, COL_FROM_WORD(from), COL_FROM_WORD(to), 4);
+        CustomIDWork_SetColorAnimSin(&self->elem[MARK_COLOR_ELEM], COL_FROM_WORD(from),
+                                     COL_FROM_WORD(to), 4);
     } else {
-        CustomIDWork_ResetMoveOffsetPos(&self->moveWork);
-        CustomIDWork_ResetColorAnim(&self->colorWork);
+        CustomIDWork_ResetMoveOffsetPos(&self->elem[MARK_MOVE_ELEM]);
+        CustomIDWork_ResetColorAnim(&self->elem[MARK_COLOR_ELEM]);
     }
 }
 
