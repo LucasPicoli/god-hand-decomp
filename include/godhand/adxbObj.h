@@ -160,6 +160,18 @@ typedef char ADX_BASIC_decCbLen_check[(int)&((ADX_BASIC *)0)->decCbLen == 0xF4 ?
 
 extern ADX_BASIC D_003E9D60[ADXB_NUM];
 
+/* The default key of an encrypted stream. */
+extern Sint16 D_003E9D54, D_003E9D56, D_003E9D58;
+/* Makes the three key values from len characters of str. */
+extern int SKG_GenerateKey(char *str, int len, Sint16 *k0, Sint16 *km, Sint16 *ka);
+/* The sprintf format "%08X": the sample count as the string a key is generated from. */
+extern char D_004568F8[];
+/* Gives the key of a stream whose header has version ver and flags flags: zeros below version 4 or
+ * with flags below 8, one generated from the sample count from 0x10, else the handle's own. Returns
+ * 0. */
+extern int func_0033D090(ADX_BASIC *adxb, Uint8 ver, Uint8 flags, Sint32 nsmpl, Sint16 *k0,
+                         Sint16 *km, Sint16 *ka);
+
 /* A free decoder for up to maxnch channels, its output ring set, or 0 when none is left. */
 extern ADX_BASIC *ADXB_Create(int maxnch, Sint16 *pcmbuf, int pcmbsize, int pcmbdist);
 /* The default getwrfunc: the write position and room of obj (an ADX_BASIC), and its ring. */

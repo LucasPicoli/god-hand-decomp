@@ -181,6 +181,7 @@ D_003C054A      = 0x3C054A;
 D_003C2555      = 0x3C2555;
 D_003C3CC9      = 0x3C3CC9;
 D_003C532F      = 0x3C532F;
+D_003D13E0      = 0x3D13E0;
 D_003E0766      = 0x3E0766;
 D_003E9D56      = 0x3E9D56;
 D_003F215E      = 0x3F215E;
@@ -278,6 +279,8 @@ terminate__Fv      = 0x003211E0;
 memset             = 0x003A52F0;
 /* newlib's memcpy, by name: called as func_003A5148 it is not the builtin. */
 memcpy             = 0x003A5148;
+/* memcmp, which the compiler calls by name for a discarded read of a volatile array. */
+memcmp             = 0x003A50B4;
 __muldi3           = 0x0031DE10;
 
 SECTIONS

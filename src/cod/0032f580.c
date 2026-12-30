@@ -6,11 +6,6 @@ extern char D_00453010[];
 extern int func_003A50B4(const void *s1, const void *s2, unsigned int n);
 extern void aixsjd_create_dummy_header(unsigned char *a0);
 
-#define RD_U16_BE(p) (((unsigned int)(p)[0] << 8) | (unsigned int)(p)[1])
-#define RD_U32_BE(p) \
-    (((unsigned int)(p)[0] << 24) | ((unsigned int)(p)[1] << 16) | \
-     ((unsigned int)(p)[2] << 8) | (unsigned int)(p)[3])
-
 /* Parses an AIX container header ('AIXF') into info. Returns -1 when len < 0x1800
  * or the footer signature does not match, 0 (after clearing info via aixsjd_create_dummy_header)
  * when the magic is not 'AIXF', and chunkSize + 8 on success. */

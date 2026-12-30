@@ -903,6 +903,7 @@
 !src/cod/0032f528.c
 !src/cod/0032f580.c
 !src/cod/0032f938.c
+!src/cod/0032f988.c
 !src/cod/00330cf0.c
 !src/cod/003312b0.c
 !src/cod/003320.c
@@ -1499,6 +1500,7 @@
 !src/cod/00359168.c
 !src/cod/00359270.c
 !src/cod/003634e0.c
+!src/cod/00363528.c
 !src/cod/00365ec0.c
 !src/cod/00366110.c
 !src/cod/00366368.c
@@ -2226,6 +2228,7 @@
 !src/cod/0036ccc8.c
 !src/cod/00333fa0.c
 !src/cod/0033d040.c
+!src/cod/0033d090.c
 !src/cod/00335b88.c
 !src/cod/003388b0.c
 !src/cod/002d5ca8.c
@@ -2982,6 +2985,7 @@
 !src/cod/003b6a30.c
 !src/cod/0035d800.c
 !src/cod/00340318.c
+!src/cod/003404b0.c
 !src/cod/00331200.c
 !src/cod/0033b428.c
 !src/cod/003b0468.c
@@ -5075,3 +5079,4 @@
 !include/godhand/omBoxFollow.h
 !include/godhand/cOmBaseFn.h
 !include/godhand/stepObj.h
+!include/godhand/pl2enc.h
