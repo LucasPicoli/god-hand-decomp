@@ -1,13 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/criAix.h"
+#include "godhand/adxm.h"
 
 struct ADX_BASIC;
 extern int ADXB_GetAinfLen(struct ADX_BASIC *self);
 extern short ADXB_GetDefOutVol(struct ADX_BASIC *self);
-extern void Obj33F8_Tramp_0033B658_FC70(void);
-extern int Obj33F8_Tramp_0033B670_FC88(void);
-extern int D_003D1E70[];
 
 /* AINF volume offset while the stream prepares or plays; 0 otherwise or without AINF. */
 __attribute__((section(".text.ADXSJD_GetDefOutVol")))
@@ -22,7 +21,7 @@ int ADXSJD_GetDefOutVol(char *a0) {
 }
 
 __attribute__((section(".text.AIXSJD_Init")))
-int AIXSJD_Init(void) {
+void AIXSJD_Init(void) {
     int v;
     Obj33F8_Tramp_0033B658_FC70();
     v = D_003D1E68;
@@ -31,5 +30,5 @@ int AIXSJD_Init(void) {
         v = D_003D1E68;
     }
     D_003D1E68 = v + 1;
-    return Obj33F8_Tramp_0033B670_FC88();
+    Obj33F8_Tramp_0033B670_FC88();
 }

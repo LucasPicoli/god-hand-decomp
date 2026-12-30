@@ -1,13 +1,13 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/eeKernel.h"
+#include "godhand/sftim.h"
+#include "godhand/SfdLibWork.h"
+#include "godhand/criAix.h"
 
 extern int iReferThreadStatus(int, int *);
 extern void iWakeupThread_3B0A40(int);
 extern int MPSLIB_CheckHn(int);
-extern int GetArrayElemA0C_35A1C8(int, int);
 extern int WakeupThread(int thid);
-extern int D_003EE270;
-extern void SJ_SplitChunk(void *a0, int a1, void *a2, void *a3);
 
 __attribute__((section(".text.func_00325240")))
 void func_00325240(int a0) {
@@ -30,7 +30,7 @@ void MPS_SetPesFn(int a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.sftim_ResetVtimeTmr")))
-void sftim_ResetVtimeTmr(int a0, int a1) {
+void sftim_ResetVtimeTmr(void *a0, int a1) {
     if (GetArrayElemA0C_35A1C8(a0, 0x47) == 1)
         *(int *)(a1 + 0x2D0) = *(volatile int *)(a1 + 0x2A8);
     else
@@ -51,7 +51,7 @@ void func_00325290(int a0) {
 __attribute__((section(".text.sftim_IsTakeOffExecTime")))
 void sftim_IsTakeOffExecTime(int a0, int a1, int a2, int *a3) {
     volatile int *t0 = (volatile int *)(a0 + 0xD30);
-    int *dp = &D_003EE270;
+    int *dp = (int *)&D_003EE270; /* (int *): dp is an int * here, for its raw offsets */
     if (t0[0xB3] < 0) {
         t0[0xB3] = 0;
         *a3 = 1;
@@ -93,7 +93,8 @@ void sfadxt_PutDataChunk(int *thisp, int flag, void *arg) {
     if (flag == 0) {
         (*(VFN)(*(int *)(*(char **)thisp + 0x1C)))(thisp);
     } else {
-        SJ_SplitChunk(arg, flag, arg, buf);
+        /* (SjChunk *): buf is an int array here */
+        SJ_SplitChunk(arg, flag, arg, (SjChunk *)buf);
         (*(VFN)(*(int *)(*(char **)thisp + 0x20)))(thisp, 1, arg);
         (*(VFN)(*(int *)(*(char **)thisp + 0x1C)))(thisp, 0, buf);
     }

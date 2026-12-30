@@ -1,18 +1,8 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/libpad.h"
 
 /* ee-2.9-991111 */
-
-typedef struct {
-    unsigned char pad0[0x10];
-    int           open;
-    unsigned char pad14[0x8];
-} PadInfoT;
-
-extern PadInfoT D_0077C110[2][4];
-
-
-
 
 __attribute__((section(".text.scePadRead")))
 int scePadRead(int port, int slot, unsigned char *data)
@@ -21,7 +11,8 @@ int scePadRead(int port, int slot, unsigned char *data)
 
     if (D_0077C110[port][slot].open == 0)
         return 0;
-    scePadGetDmaStr(port, slot, buf);
+    /* (PadData *): buf is read by raw offset below */
+    scePadGetDmaStr(port, slot, (PadData *)buf);
     func_003A5148(data, buf, *(int *)(buf + 0x60));
     return *(int *)(buf + 0x60);
 }

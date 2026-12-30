@@ -1,10 +1,9 @@
 /* cygnus-2.96 matched TU. */
-
-extern int GuardedCall_00329FD0_329F98();
+#include "godhand/adxPly.h"
 
 __attribute__((section(".text.MWADX_GetStat")))
-int MWADX_GetStat(void) {
-    switch (GuardedCall_00329FD0_329F98()) {
+int MWADX_GetStat(AdxPly *adxt) {
+    switch (GuardedCall_00329FD0_329F98(adxt)) {
     case 0:
         return 0;
     case 1:

@@ -1,9 +1,9 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
+#include "godhand/gameWork.h"
 
-extern void sceSifInitRpc(int mode);
-extern void FlushCache(int mode);
 extern unsigned char D_0077C900[];
 extern int D_003FA300;
 extern int D_003FA304;
@@ -25,7 +25,8 @@ int func_003A11F8(void)
 
 	sceSifInitRpc(0);
 	while (1) {
-		if (sceSifBindRpc(D_0077C900, 0x80000701, 0) < 0) {
+		/* (sceSifClientData *): D_0077C900 is an unsigned char array here */
+		if (sceSifBindRpc((sceSifClientData *)D_0077C900, 0x80000701, 0) < 0) {
 			func_003B1F28(D_0045E998);
 			return -1;
 		}

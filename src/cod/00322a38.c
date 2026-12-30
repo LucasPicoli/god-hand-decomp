@@ -2,6 +2,8 @@
 #include "godhand/MpvHandle.h"
 #include "godhand/Sfd.h"
 #include "godhand/sftim.h"
+#include "godhand/adxPly.h"
+#include "godhand/sfdSys.h"
 
 extern void UTY_MemcpyByte(int, int, int);
 extern char D_00766C28[];
@@ -9,8 +11,6 @@ extern void func_0036D7E0(int);
 extern char D_003F2048[];
 extern void func_0032A6D0(int);
 extern void SFBUF_SetTermFlg(int, int, int);
-extern void ADXT_SetOutVol(int);
-extern void UTY_MemsetDword(int, int, int);
 extern void func_0032A838(int);
 extern void func_0032B830(int);
 extern void func_0032AAA0(int);
@@ -67,7 +67,10 @@ __attribute__((section(".text.func_0034B568")))
 void func_0034B568(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000c03); }
 
 __attribute__((section(".text.func_00349BE8")))
-void func_00349BE8(int a0) { ADXT_SetOutVol((*(int *)((char *)(*(int *)((char *)a0 + 0x2004)) + 0x0))); }
+void func_00349BE8(int a0, int vol) {
+    /* (AdxPly **): a0 is an address held as an int; 0x2004 leads to the player handle */
+    ADXT_SetOutVol((*(AdxPly **)((char *)(*(int *)((char *)a0 + 0x2004)) + 0x0)), vol);
+}
 
 __attribute__((section(".text.func_0034FF78")))
 void func_0034FF78(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000d0b); }
@@ -79,7 +82,7 @@ __attribute__((section(".text.func_00354DC8")))
 void func_00354DC8(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000f0d); }
 
 __attribute__((section(".text.sfmpv_InitPicAtr")))
-void sfmpv_InitPicAtr(int a0, int a1, int a2) { UTY_MemsetDword(a0, (-1), 0x20); }
+void sfmpv_InitPicAtr(void *a0, int a1, int a2) { UTY_MemsetDword(a0, (-1), 0x20); }
 
 __attribute__((section(".text.func_0034B508")))
 void func_0034B508(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000c03); }

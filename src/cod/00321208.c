@@ -1,17 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-extern char D_0076A7D4[];
-extern void (*D_003C4908)(void);
-
-/* LANE X1 repair, wave 18.
- * CAUSE: integrate_batch._rehome hoists every `extern ...;` line above the
- * typedef it names, so `typedef struct {...} T20; extern T20 D_...[];` gave
- * "parse error before `D_0076B040'" and cc1 exit 33 in the merged TU.
- * REPAIR: the extern lines name no local type; the struct tag stays in the
- * body block and the base pointers are cast once. Byte-exact, no .rodata. */
-
-
+#include "godhand/seqNode.h"
+#include "godhand/eh.h"
 
 struct S374B00 { char b[0x20]; };
 
@@ -37,15 +27,7 @@ void SdeEfxOrderMake(void) {
  *
  * Byte-exact over the TRUE span only.  score_candidate compares the
  * DECLARED span and reports a clean length miss of 10 words.
- * Land it after the boundary moves.
- *
- * LANE X1 repair, wave 18.
- * CAUSE: integrate_batch._rehome hoists every `extern ...;` line above the
- * typedef it names, so `typedef void (*vfp)(void); extern vfp D_003C4908;`
- * gave "parse error before `D_003C4908'" and cc1 exit 33 in the merged TU.
- * REPAIR: the extern spells the function-pointer type itself and names no
- * typedef. The typedef stays for the signature and carries a unique name so
- * a second body can share the TU. Byte-exact, no .rodata. */
+ * Land it after the boundary moves. */
 
 
 typedef void (*vfp321208)(void);
@@ -54,6 +36,6 @@ __attribute__((section(".text.func_00321208")))
 vfp321208 func_00321208(vfp321208 func) {
     vfp321208 old;
     old = D_003C4908;
-    D_003C4908 = func;
+    D_003C4908 = (eh_handler)func; /* (eh_handler): func is a vfp321208, which lacks noreturn */
     return old;
 }

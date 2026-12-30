@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/mwsfsvr.h"
 
 extern int M2VERR_SetCode();
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2();
-extern int GetD003EC7E0_3452B0();
 
 /* clone */
 
@@ -23,7 +23,7 @@ void M2V_Destroy(void *a0)
 
 __attribute__((section(".text.MWSFSVR_SetMwsfdSvrFlg")))
 void MWSFSVR_SetMwsfdSvrFlg(int a0) {
-    char *p = GetD003EC7E0_3452B0();
+    char *p = (char *)GetD003EC7E0_3452B0(); /* (char *): p is a char * here, for its raw offsets */
     *(int *)(p + 0x58) = a0;
 }
 

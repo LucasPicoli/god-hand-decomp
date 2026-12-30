@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/seqNode.h"
 
 /* sn-2.95.3-136 candidate. */
 
@@ -70,17 +71,13 @@ typedef struct Rq {
     int f64;
 } Rq;
 
-extern Ch D_0076E910[];
-
-
-
 __attribute__((section(".text.rexeCtlOpen")))
 int rexeCtlOpen(Rq *r)
 {
     Ch *c;
     unsigned int i;
 
-    c = &D_0076E910[r->idx];
+    c = (Ch *)(&D_0076E910[r->idx]); /* (Ch *): this file's own view of a SndCh */
     if (c->used != 0)
         return -1;
     c->used = 1;

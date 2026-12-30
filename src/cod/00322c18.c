@@ -2,12 +2,11 @@
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
 #include "godhand/sftim.h"
+#include "godhand/ADXStm.h"
+#include "godhand/mwsfd.h"
 
-extern void ADXSTM_StopNw(void *a0);
 extern void func_0033F590(void);
 extern void func_00335950(void);
-extern int GetField0OrZero_346828(int a0);
-extern int MWSFSVM_Error(char *a0, int a1);
 
 __attribute__((section(".text.adxf_LoadPtFmgLongNwEx")))
 int adxf_LoadPtFmgLongNwEx(int a0, int a1, int a2, int a3, int t0, int t1) {
@@ -32,11 +31,12 @@ void LSC_Destroy(void *a0) {
 }
 
 __attribute__((section(".text.mwPlyReleaseSeamless")))
-int mwPlyReleaseSeamless(int a0) {
-    if (GetField0OrZero_346828(a0) == 1) {
-        return mwPlyLinkStm(a0, 0);
+void mwPlyReleaseSeamless(MwsfdHn *mw) {
+    if (GetField0OrZero_346828(mw) == 1) {
+        mwPlyLinkStm(mw, 0);
+        return;
     }
-    return MWSFSVM_Error(D_00459008, 0);
+    MWSFSVM_Error(D_00459008, 0);
 }
 
 __attribute__((section(".text.SFMPS_Destroy")))

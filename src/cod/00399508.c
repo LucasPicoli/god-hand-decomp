@@ -4,6 +4,7 @@
 #include "godhand/eetypes.h"
 #include "godhand/libcdvd.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111: sceCdDiskReady. Binds the scmd RPC client when it is not bound (retrying with a delay loop),
  * then sends the mode word and returns the reply, or 6 / -1 on failure. */
@@ -13,13 +14,7 @@ extern volatile int D_003F8670;  /* _sceCd_dr_semid */
 
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
-extern int  SignalSema(int sema);
-extern void sceSifInitRpc(int mode);
 extern int  sceCdDiskReady_old(int mode);            /* sceCdDiskReady_old */
-extern int  sceSifBindRpc(void *cd, unsigned int sid, int mode);   /* sceSifBindRpc */
-extern void func_003B2850(void *p, int size);   /* sceSifWriteBackDCache */
-
-
 __attribute__((section(".text.sceCdDiskReady")))
 int sceCdDiskReady(int mode)
 {
@@ -40,7 +35,8 @@ int sceCdDiskReady(int mode)
         D_003F8690++;   /* no-op pair: it moves the local allocation, see the record */
         D_003F8690--;
         while (1) {
-            if (sceSifBindRpc(D_0077C610, 0x8000059C, 0) < 0) {
+            /* (sceSifClientData *): D_0077C610 is an int array here */
+            if (sceSifBindRpc((sceSifClientData *)D_0077C610, 0x8000059C, 0) < 0) {
                 if (D_003F8650 > 0)
                     func_003B1F28(D_0045E348);
                 for (i = 0x100000; i != -1; i--)
@@ -66,7 +62,9 @@ int sceCdDiskReady(int mode)
         EIntr();
     D_0077C650[0] = mode;
     func_003B2850(D_0077C650, 4);
-    if (sceSifCallRpc(D_0077C610, 0, 0, D_0077C650, 4, D_003FA0C0, 4, 0, 0) < 0) {
+    /* (sceSifClientData *): D_0077C610 is an int array here */
+    if (sceSifCallRpc((sceSifClientData *)D_0077C610, 0, 0, D_0077C650, 4, D_003FA0C0, 4, 0,
+        0) < 0) {
         SignalSema(D_003F8670);
         return (mode != 8) ? 6 : -1;
     }

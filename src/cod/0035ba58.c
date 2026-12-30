@@ -1,15 +1,15 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sfdSys.h"
 
 extern int Obj0000_Get_D_003EEA70_LT_2_360C40(void);
 extern long Obj0000_Get_D_003EEA70_360C58(void);
 extern void *D_003EE0B8;
-extern char D_003EE0C0[];
 extern long D_00766C80;
 
 __attribute__((section(".text.func_0035BA58")))
 int func_0035BA58(void) {
     int r = Obj0000_Get_D_003EEA70_LT_2_360C40();
-    char *base = D_003EE0C0;
+    char *base = (char *)&D_003EE0C0; /* (char *): base is a char * here, for its raw offsets */
 
     if (r == 0) {
         D_00766C80 = Obj0000_Get_D_003EEA70_360C58();

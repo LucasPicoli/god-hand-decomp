@@ -1,10 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
+#include "godhand/ps2rna.h"
 
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
-extern void Obj3260_Tramp_00338338_D338(int a0, int a1);
 /* The vsync counter, volatile in adxmThread.h. Not here: retail loads it with a plain %lo
  * (0x32B3C0, 0x32B3C4), where a volatile read builds the full address first. With the header's
  * declaration adxt_Pause is 76 for 75 instructions. */
@@ -42,9 +40,9 @@ void adxt_Pause(AdxPly *adxt, int mode)
     adxt->pause = mode;
     if (kind == ADXT_STAT_PLAYING || kind == ADXT_STAT_DECEND) {
         if (mode == 1) {
-            Obj3260_Tramp_00338338_D338((int)adxt->rna, 0);
+            Obj3260_Tramp_00338338_D338(adxt->rna, 0);
         } else {
-            Obj3260_Tramp_00338338_D338((int)adxt->rna, 1);
+            Obj3260_Tramp_00338338_D338(adxt->rna, 1);
             adxt->baseVsync = D_003C7418;
         }
         saved = D_003D1408;
