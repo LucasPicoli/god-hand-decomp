@@ -3,6 +3,7 @@
 #include "godhand/MpvHandle.h"
 #include "godhand/sftim.h"
 #include "godhand/ADXStm.h"
+#include "godhand/adxfObj.h"
 
 extern int D_00455920;
 extern int D_00455950;
@@ -109,44 +110,32 @@ int MPV_SetCond(MpvHandle *hn, int a1, int a2) {
     return 0;
 }
 
-typedef struct {
-    char _0;
-    signed char state;   /* 0x1 */
-    char _2;
-    signed char b3;      /* 0x3 */
-    int w4;              /* 0x4 */
-    int _8, _c, _10;
-    int w14;             /* 0x14 */
-    int _18, _1c;
-    int w20;             /* 0x20 */
-} S;
-
-int func_00328140(int);
+int func_00328140(ADXStm *);
 void adxf_CloseSjStm(void *);
 
 __attribute__((section(".text.adxf_ExecOne")))
-void adxf_ExecOne(S *s) {
+void adxf_ExecOne(AdxfObj *s) {
     signed char b3;
-    if (s->state == 2) {
+    if (s->kind == 2) {
         int r, d;
-        s->state = func_00328098((ADXStm *)s->w4); /* (ADXStm *): w4 holds it as an int */
-        r = func_00328140(s->w4);
-        d = r - s->w14;
-        s->w20 = d;
-        if ((unsigned)((unsigned char)s->state - 3) < 2u) {
-            s->w14 += d;
+        s->kind = func_00328098(s->stm);
+        r = func_00328140(s->stm);
+        d = r - s->unk14;
+        s->unk20 = d;
+        if ((unsigned)((unsigned char)s->kind - 3) < 2u) {
+            s->unk14 += d;
             adxf_CloseSjStm(s);
         }
     }
-    b3 = s->b3;
+    b3 = s->flag03;
     if (b3 == 1) {
-        int t = func_00328098((ADXStm *)s->w4); /* (ADXStm *): w4 holds it as an int */
+        int t = func_00328098(s->stm);
         if (t == b3) {
-            int r = func_00328140(s->w4);
-            s->w20 = r - s->w14;
+            int r = func_00328140(s->stm);
+            s->unk20 = r - s->unk14;
             adxf_CloseSjStm(s);
-            s->state = t;
-            s->b3 = 0;
+            s->kind = t;
+            s->flag03 = 0;
         }
     }
 }

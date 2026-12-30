@@ -33,6 +33,7 @@
 #include "godhand/cMessDrawFontCode.h"
 #include "godhand/eh.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/criSjIf.h"
 
 /* ------------------------------------------------------------------ */
 /* Externs unified across the 7-function D_0044BED0 cluster.          */
@@ -1152,17 +1153,13 @@ void mwsfcre_InitMemMng(unsigned char *a0, unsigned char *a1)
     } while (i >= 0);
 }
 
-typedef struct {
-    void **vtbl;
-} ObjVT;
-
 __attribute__((section(".text.Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680")))
-int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(ObjVT *obj, int a1, int a2) {
-    int local[2];
+int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(SjObj *obj, int a1, int a2) {
+    SjChunk local;
     int s1 = (unsigned int)a1 < 1U;
-    ((void (*)(ObjVT *, int, int, int *))obj->vtbl[6])(obj, a1, a2, local);
-    ((void (*)(ObjVT *, int, int *))obj->vtbl[8])(obj, s1, local);
-    return local[1];
+    obj->vt->getChunk(obj, a1, a2, &local);
+    obj->vt->putChunk(obj, s1, &local);
+    return local.len;
 }
 
 /* Set up fp as one of the standard streams (newlib's findfp.c). */
@@ -2051,71 +2048,5 @@ void cObjSimple_R0_Init(cObjSimple *self) {
     self->step = 0;
     self->stepArg = 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

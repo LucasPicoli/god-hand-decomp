@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftimTrk.h"
 
 typedef struct Obj {
     void *f0;
@@ -6,22 +7,17 @@ typedef struct Obj {
     int f30;
 } Obj;
 
-typedef struct Tm2 {
-    long long t;
-    long long f;
-} Tm2;
-
 extern void sfadxt_DoPause(void *hn, int sw);
 extern int sfadxt_IsEndDecinfo(void *ax);
 
 extern void sfadxt_GetTimeOneFrmAudio(void *hn, int *tm, int sfreq);
 
-extern void SFTST_GoNextFrame(void *p, Tm2 *t2);
+extern void SFTST_GoNextFrame(void *p, SftimStamp *t2);
 
 __attribute__((section(".text.SFADXT_Pause")))
 int SFADXT_Pause(void *hn, unsigned int sw)
 {
-    Tm2 t2;
+    SftimStamp t2;
     int tm;
     Obj *p;
     void *ax;
@@ -45,8 +41,8 @@ int SFADXT_Pause(void *hn, unsigned int sw)
             sfadxt_GetTimeOneFrmAudio(hn, &tm, sfreq);
             n = tm + p->f30;
             r = func_0032B4E8(ax, n);
-            t2.t = tm;
-            t2.f = sfreq;
+            t2.time = tm;
+            t2.unit = sfreq;
             p->f30 = n - r;
             SFTST_GoNextFrame((char *)hn + 0x1020, &t2);
         }

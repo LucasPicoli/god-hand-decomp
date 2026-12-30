@@ -128,22 +128,22 @@ extern void SFXA_MakeAlp3110Tbl(int a, int b, void *c);
 extern void SFXA_MakeAlp3211Tbl(int a, int b, void *c);
 
 __attribute__((section(".text.SFX_SetClipping")))
-void SFX_SetClipping(void *self, SfxCtxArg *b, int c, int d, int e, int f)
+void SFX_SetClipping(void *self, SfxInf *b, int c, int d, int e, int f)
 {
-    b->unk44 = e;
-    b->unk48 = f;
+    b->width = e;
+    b->height = f;
     SFX_ShiftYccPtrByPix(b, c, d);
 }
 
 /* SFX_MakeTable mode for stream types 0x41, 0x51 and 0x61: 4 builds the 3110 alpha table, 5 the
  * 3211 one. Type 0x51 gives 4, type 0x61 gives 5, any other type 4 if unk94 is 0x51, else 5. */
 __attribute__((section(".text.SFX_DecideTableAlph3")))
-int SFX_DecideTableAlph3(SfxTypeView *a, SfxModeView *b)
+int SFX_DecideTableAlph3(SfxHn *a, SfxInf *b)
 {
     int mode;
 
-    if (a->unk4 == 0x51) return 4;
-    if (a->unk4 == 0x61) return 5;
+    if (a->type == 0x51) return 4;
+    if (a->type == 0x61) return 5;
     if (b->unk94 == 0x51) return 4;
     mode = 5; /* a plain `return 5` does not match */
     return mode;
@@ -156,37 +156,37 @@ void SFX_MakeTable(void *a, void *b, int mode)
 }
 
 __attribute__((section(".text.sfxcnv_MakeZTbl")))
-void sfxcnv_MakeZTbl(SfxCtx *a, SfxCtxArg *b)
+void sfxcnv_MakeZTbl(SfxHn *a, SfxInf *b)
 {
     SFXZ_MakeCnvZTbl(a->unk24, b->unk4C, a->unk38);
 }
 
 __attribute__((section(".text.func_0035EDC8")))
-void func_0035EDC8(SfxCtx *a)
+void func_0035EDC8(SfxHn *a)
 {
     SFXCNV_MakeCcirFromY(a->unk38);
 }
 
 __attribute__((section(".text.func_0035EE98")))
-void func_0035EE98(SfxCtx *a, SfxCtxArg *b)
+void func_0035EE98(SfxHn *a, SfxInf *b)
 {
     SFXA_MakeAlpLumiTbl(a->unk30, b->unk4C, a->unk38);
 }
 
 __attribute__((section(".text.func_0035EEB8")))
-void func_0035EEB8(SfxCtx *a, SfxCtxArg *b)
+void func_0035EEB8(SfxHn *a, SfxInf *b)
 {
     SFXA_MakeAlp3110Tbl(a->unk30, b->unk4C, a->unk38);
 }
 
 __attribute__((section(".text.func_0035EED8")))
-void func_0035EED8(SfxCtx *a, SfxCtxArg *b)
+void func_0035EED8(SfxHn *a, SfxInf *b)
 {
     SFXA_MakeAlp3211Tbl(a->unk30, b->unk4C, a->unk38);
 }
 
 __attribute__((section(".text.sfxcnv_MakeColAdjTbl")))
-void sfxcnv_MakeColAdjTbl(SfxCtx *a)
+void sfxcnv_MakeColAdjTbl(SfxHn *a)
 {
     void (*fn)(void *) = a->unk70;
     void *arg = a->unk38;
@@ -203,9 +203,9 @@ void SFXCNV_MakeCcirFromY(unsigned char *t)
 }
 
 __attribute__((section(".text.sfxcnv_IsCnvUpHalf")))
-int sfxcnv_IsCnvUpHalf(SfxTypeView *a)
+int sfxcnv_IsCnvUpHalf(SfxHn *a)
 {
-    switch (a->unk4) {
+    switch (a->type) {
     case 0x11: case 0x31: case 0x41: case 0x51: case 0x61:
     case 0x71: case 0xF1: case 0x111: case 0x1001:
         return 0;
@@ -218,12 +218,12 @@ int sfxcnv_IsCnvUpHalf(SfxTypeView *a)
 }
 
 __attribute__((section(".text.func_0035EF78")))
-void func_0035EF78(SfxTypeView *a, SfxModeView *b, int c)
+void func_0035EF78(SfxHn *a, SfxInf *b, int c)
 {
-    int type = a->unk4;
+    int type = a->type;
 
     if (type == 0)
-        a->unk4 = func_0035F830(b, D_00459ED8);
+        a->type = func_0035F830(b, D_00459ED8);
     switch (type) {
     case 0x11:
         if (b->unk90 != 1) {

@@ -1,6 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criFs.h"
+#include "godhand/MemFile.h"
 #include "godhand/criCbTbl.h"
 
 extern const char D_004551B8[];
@@ -27,13 +28,13 @@ int func_00336A08(int *hn)
 }
 
 __attribute__((section(".text.func_00336AC0")))
-int func_00336AC0(int *hn)
+int func_00336AC0(MemFileReader *hn)
 {
     if (hn == 0) {
         func_00336330(hn, D_004551B8);
         return 0;
     }
-    return hn[5];
+    return hn->rdBytes;
 }
 
 __attribute__((section(".text.func_003367C0")))
@@ -57,26 +58,8 @@ void mfCiClose(signed char *hn)
     }
 }
 
-typedef struct {
-    signed char f0;
-    signed char f1;
-    char pad2[2];
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    char f1C[4];
-} MFH;
-
-
-
-
-
-
 __attribute__((section(".text.mfCiSeek")))
-int mfCiSeek(MFH *hn, int off, int whence)
+int mfCiSeek(MemFileReader *hn, int off, int whence)
 {
     int pos, len;
     if (hn == 0) {
@@ -84,14 +67,14 @@ int mfCiSeek(MFH *hn, int off, int whence)
         return 0;
     }
     Forward33B658_3362E8();
-    if (whence == 0) hn->f10 = off;
-    else if (whence == 2) hn->f10 = hn->fC + off;
-    else if (whence == 1) hn->f10 = hn->f10 + off;
-    len = hn->fC;
-    pos = hn->f10;
+    if (whence == 0) hn->pos = off;
+    else if (whence == 2) hn->pos = hn->nsct + off;
+    else if (whence == 1) hn->pos = hn->pos + off;
+    len = hn->nsct;
+    pos = hn->pos;
     if (pos >= len) pos = len;
     if (pos < 0) pos = 0;
-    hn->f10 = pos;
+    hn->pos = pos;
     Forward33B670_336300();
-    return hn->f10;
+    return hn->pos;
 }

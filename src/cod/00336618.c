@@ -1,28 +1,14 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criFs.h"
+#include "godhand/MemFile.h"
 
-typedef struct {
-    signed char f0;
-    signed char f1;
-    char pad2[2];
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    char f1C[4];
-} MFH;
-
-
-
-extern void mfci_reset_hn(MFH *hn);
+extern void mfci_reset_hn(MemFileReader *hn);
 
 __attribute__((section(".text.mfCiOpen")))
-MFH *mfCiOpen(const char *fname, int a1, int a2)
+MemFileReader *mfCiOpen(const char *fname, int a1, int a2)
 {
-    MFH *hn;
+    MemFileReader *hn;
     if (fname == 0) {
         func_00336330((void *)fname, D_00455090);
         return 0;
@@ -36,7 +22,7 @@ MFH *mfCiOpen(const char *fname, int a1, int a2)
         func_00336330(0, D_004550E0);
         return 0;
     }
-    func_003A57C4(hn->f1C, fname);
+    func_003A57C4(hn->fname, fname);
     mfci_reset_hn(hn);
     return hn;
 }

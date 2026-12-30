@@ -15,21 +15,22 @@
 #define MEMFILE_CTL_QUERY     0x191   /* always 1 */
 
 typedef struct MemFileReader {
-    char unk00;
+    signed char used;                   /* 0x00 0 = free handle */
     signed char stat;                   /* 0x01 1 = idle, 2 = busy */
     char unk02[2];
     int sctSize;                        /* 0x04 */
-    char unk08[4];
+    int fsize;                          /* 0x08 file length in bytes */
     int nsct;                           /* 0x0C file length in sectors */
     int pos;                            /* 0x10 current sector */
     int rdBytes;                        /* 0x14 */
     int rdSct;                          /* 0x18 */
-    char map[0x14];                     /* 0x1C */
+    char fname[0x14];                   /* 0x1C the name mfCiOpen copies; it describes the map */
     int off;                            /* 0x30 */
     int size;                           /* 0x34 */
 } MemFileReader;                        /* 0x38 */
 
-extern int mfCiGetFileSize(MemFileReader *h);
+/* Takes the file name (mfci_reset_hn, 0x3365BC to 0x3365C0); mfCiOptFn1 passes the handle. */
+extern int mfCiGetFileSize(char *fname);
 extern int func_00336AC0(MemFileReader *h);
 
 #endif

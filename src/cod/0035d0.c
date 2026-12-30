@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "godhand/sftim.h"
 #include "godhand/globals.h"
+#include "godhand/sfh.h"
 /* Struct: CGObj35D0_t — header words +0x0..+0xC (ClearFields/SetFields); reaches +0x20D8 — likely a large entity object. */
 
 /* ── Forward declarations for within-TU functions called before definition ── */
@@ -16,9 +17,7 @@ extern void SFBUF_VfrmAddRead(char *a0, int a1, int a2, int a3);
 
 /* ── External globals ───────────────────────────────────────────────────── */
 extern int  D_00766C9C;     /* reference counter for D5C8/D530 logic       */
-typedef struct SfhLib { int f0; int nobj; int f8; } SfhLib;
-extern SfhLib D_00766C90;   /* sfh_objinf: 3 int fields                      */
-
+extern SfhLib D_00766C90;   /* sfh_objinf                                    */
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D048 — return 1                                                   */
@@ -399,7 +398,7 @@ __attribute__((section(".text.SFH_Destroy")))
 void SFH_Destroy(char *o)
 {
     Obj35D0_ClearFields_0_4_8_C_D728(o);
-    D_00766C90.nobj--;
+    D_00766C90.cnt--;
 }
 
 /* ════════════════════════════════════════════════════════════════════════ */

@@ -2,40 +2,6 @@
  * MPS header, the video info or the ADX info, store them and continue. */
 #include "godhand/sftim.h"
 
-typedef struct MpsInfo {
-    int set;                    /* 0x00 */
-    int rate;                   /* 0x04 */
-    int ch;                     /* 0x08 */
-} MpsInfo;
-
-typedef struct MpsAud {
-    int on;                     /* 0x00 */
-    char pad4[8];
-    int rate;                   /* 0x0C */
-    char pad10[0x24];
-    int scale;                  /* 0x34 */
-} MpsAud;
-
-typedef struct MpsWork {
-    int done;                   /* 0x000 */
-    int rate;                   /* 0x004 */
-    int ch;                     /* 0x008 */
-    MpsAud aud;                 /* 0x00C */
-    char pad44[0x8A0 - 0x44];
-    MpsInfo mps;                /* 0x8A0 */
-    char pad8AC[0xAD0 - 0x8AC];
-    MpsInfo vid;                /* 0xAD0 */
-    char padADC[0xD0C - 0xADC];
-    MpsInfo adx;                /* 0xD0C */
-    char padD18[0xDC4 - 0xD18];
-    int num;                    /* 0xDC4 */
-} MpsWork;
-
-typedef struct MpsHn {
-    char pad0[0x36B0];
-    MpsWork *work;              /* 0x36B0 */
-} MpsHn;
-
 extern int sfsee_IsAudioAnalyzing(int a0, int a1, int a2);
 extern int sfsee_IsVideoAnalyzing(void *a0, int *a1, int *a2);
 extern int sfsee_IsMpsStream(void *h);
@@ -43,9 +9,9 @@ extern int UTY_MulDiv(int a, int b, int c);
 extern void sfsee_UpdateEByteRate(int a0);
 
 __attribute__((section(".text.sfsee_ExecHeadAnaly")))
-void sfsee_ExecHeadAnaly(MpsHn *sfd)
+void sfsee_ExecHeadAnaly(SftimHn *sfd)
 {
-    MpsWork *w = sfd->work;
+    SfdSeekObj *w = sfd->see.seekObj;
     MpsAud *aud = &w->aud;
     MpsInfo *mps = &w->mps;
     MpsInfo *vid = &w->vid;
@@ -70,8 +36,8 @@ void sfsee_ExecHeadAnaly(MpsHn *sfd)
             rate = mps->rate;
         } else if (aud->rate > 0) {
             int scale = aud->scale;
-            if (w->num > 0 && scale > 0)
-                rate = UTY_MulDiv(w->num, 1000, scale);
+            if (w->fileSize > 0 && scale > 0)
+                rate = UTY_MulDiv(w->fileSize, 1000, scale);
             else
                 rate = aud->rate;
         } else if (SFHDS_GetMuxVerNum(sfd) < 108) {

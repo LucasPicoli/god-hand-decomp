@@ -13,18 +13,24 @@
 #define ADXFOBJ_STATE_USED 1
 #define ADXFOBJ_DEF_PARAM  0x200
 
+struct ADXStm;                          /* ADXStm.h */
+struct SjObj;                           /* criSjIf.h */
+
 typedef struct AdxfObj {
     signed char used;                   /* 0x00 0 = free slot */
-    signed char kind;                   /* 0x01 */
-    signed char flag02;                 /* 0x02 */
+    signed char kind;                   /* 0x01 also the state: 1 or 3 open, 2 busy */
+    signed char flag02;                 /* 0x02 adxf_CloseSjStm does nothing when nonzero */
     signed char flag03;                 /* 0x03 */
-    void *buf;                          /* 0x04 allocated ADXFOBJ_BUF_LEN bytes */
-    int unk08;                          /* 0x08 */
-    char unk0C[0xC];
+    struct ADXStm *stm;                 /* 0x04 the handle's stream */
+    struct SjObj *sj;                   /* 0x08 the joint of the read under way, 0 if none */
+    int unk0C;
+    int unk10;
+    int unk14;                          /* 0x14 */
     int unk18;                          /* 0x18 */
     int unk1C;                          /* 0x1C */
     int unk20;                          /* 0x20 */
-    char unk24[8];
+    void *buf;                          /* 0x24 the read's buffer */
+    int size;                           /* 0x28 and its size in bytes */
     int param;                          /* 0x2C */
     char unk30[0x14];
 } AdxfObj;                              /* 0x44 */

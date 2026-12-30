@@ -1,20 +1,19 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 */
 
-typedef struct { int f[16]; } Cd;
 typedef struct { char b[4]; } T4;
 
 
-
-extern Cd D_00781B80;
+extern sceSifClientData D_00781B80;
 extern char D_00781980[];
 
 __attribute__((section(".text._lf_bind")))
 int _lf_bind(void)
 {
-    Cd *cd;
+    sceSifClientData *cd;
     int i;
 
     if (D_003FAEF8 < 0) {
@@ -22,7 +21,7 @@ retry:
         cd = &D_00781B80;
         if (sceSifBindRpc(cd, 0x80000006, 0) < 0)
             return -1;
-        if (cd->f[9] != 0) {
+        if (cd->server != 0) {
             D_003FAEF8 = 0;
             if (sceSifCallRpc(cd, 0xFF, 0, 0, 0, D_00781980, 4, 0, 0) < 0)
                 return 0xFFFEFFFF;

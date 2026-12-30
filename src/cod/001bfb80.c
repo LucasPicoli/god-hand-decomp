@@ -16,6 +16,7 @@
 #include "godhand/ptrVec.h"
 #include "godhand/sideCounter.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/mwsfsvr.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
@@ -125,21 +126,6 @@ typedef struct PoolInfo {
 
 extern PoolInfo *D_00747A4C;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.System_initPools")))
 void System_initPools(void *self, int room) {
     PoolInfo *info;
@@ -161,28 +147,14 @@ void System_initPools(void *self, int room) {
  * counters, hand the movie library a 59.94 fps setup record, set it up with
  * the allocator hooks func_002B48A0 and func_002B48C8, then free the three
  * tracks and clear the three player handles. */
-typedef struct MovieSetup {
-    float fps;                          /* 0x00 */
-    int a;                              /* 0x04 */
-    int b;                              /* 0x08 */
-    int c;                              /* 0x0C */
-    int rest[4];                        /* 0x10 cleared by the memset */
-} MovieSetup;
-
 #define MOVIE_FPS   59.94f
 
 
-
-extern void mwPlyInitSfdFx(MovieSetup *setup);
-
-
-
-
-
+extern void mwPlyInitSfdFx(SfdInitPrm *setup);
 
 __attribute__((section(".text.MoviePool_init")))
 void MoviePool_init(cMovie *self) {
-    MovieSetup setup;
+    SfdInitPrm setup;
     int *slot;
     cMovieTrack *node;
     int i;
@@ -193,10 +165,10 @@ void MoviePool_init(cMovie *self) {
     i = MOVIE_TRACK_NUM - 1;
     self->track = D_005E7E30;
     func_003A52F0(&setup, 0, 0x20);
-    setup.fps = MOVIE_FPS;
-    setup.a = 1;
-    setup.b = 1;
-    setup.c = 0;
+    setup.time.fps = MOVIE_FPS;
+    setup.time.num = 1;
+    setup.time.latency = 1;
+    setup.time.decSvr = SFD_DEC_SVR_IDLE;
     mwPlyInitSfdFx(&setup);
     mwPlySetTimerCh(-1);
     mwPlySetMallocFn((void *)func_002B48A0, (void *)func_002B48C8, 0);
@@ -223,9 +195,6 @@ typedef struct Ring {
 #define RING_END    0xC40
 #define RING_TRIES  16
 #define ACCEPTED    1
-
-
-
 
 __attribute__((section(".text.Ring_stepToAccepted")))
 void Ring_stepToAccepted(Ring *self) {
@@ -259,8 +228,6 @@ again:
  * point, pass the point to cNode_setTranslationFromWorld, run the lock-on call, then pass
  * the base vector to cNode_setTranslationFromWorld. */
 
-
-
 typedef struct AimFrame {
     cVec base;                          /* sp+0x00 */
     cVec point;                         /* sp+0x10 */
@@ -268,11 +235,6 @@ typedef struct AimFrame {
     cVec third;                         /* sp+0x30 */
     cVec sum;                           /* sp+0x40 */
 } AimFrame;
-
-
-
-
-
 
 __attribute__((section(".text.LockOn_aimAtTarget")))
 void LockOn_aimAtTarget(void *self)

@@ -5,14 +5,13 @@
 #include "godhand/sfxlib.h"
 
 __attribute__((section(".text.sfxcnv_MakeDstBufInf")))
-void sfxcnv_MakeDstBufInf(SfxStm *stm, SfxInf *inf, void *buf, SfxTbl *tbl, int idx)
+void sfxcnv_MakeDstBufInf(SfxHn *stm, SfxInf *inf, void *buf, SfxTbl *tbl, int idx)
 {
     int pitch;
 
     tbl->ent[idx].buf = buf;
     tbl->ent[idx].width = inf->width;
-    /* cast: sfxcnv_IsCnvUpHalf reads only the stream type, the word at 0x4 */
-    if (sfxcnv_IsCnvUpHalf((SfxTypeView *)stm) == 1) {
+    if (sfxcnv_IsCnvUpHalf(stm) == 1) {
         tbl->ent[idx].height = inf->height / 2;
     } else {
         tbl->ent[idx].height = inf->height;

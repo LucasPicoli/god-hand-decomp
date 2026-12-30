@@ -1,22 +1,18 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpsDec.h"
-
-typedef struct {
-    unsigned char pad0[0x28];
-    int hdr_size;                       /* +0x28 */
-} SfMps;
+#include "godhand/sftim.h"
 
 extern int sfmps_IsZero(const unsigned char *p, int n);   /* sfmps_IsZero */
-extern int sfmps_IsEndOfRingBuf(SfMps *mps, const unsigned char *p);
+extern int sfmps_IsEndOfRingBuf(SftimHn *mps, const unsigned char *p);
 
 __attribute__((section(".text.sfmps_SkipNext")))
-void sfmps_SkipNext(SfMps *mps, const unsigned char *p, int len, int *out)
+void sfmps_SkipNext(SftimHn *mps, const unsigned char *p, int len, int *out)
 {
     int n;
     int cnt;
 
     *out = 0;
-    n = mps->hdr_size;
+    n = mps->prm.f28;
     if (len >= n + 3) {
         if (sfmps_IsZero(p, n)) {
             *out = n;

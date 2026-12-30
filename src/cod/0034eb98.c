@@ -2,51 +2,27 @@
  * the data on. */
 #include "godhand/sftim.h"
 
-typedef struct {
-    char pad0[0x10];
-    long tmin0;
-    long tmin1;
-    char pad20[8];
-    int last;
-    char pad2C[4];
-    int first;
-    char pad34[4];
-    int mark;
-} SfdAudioTime;
-
-typedef struct {
-    char pad0[8];
-    SfdAudioTime *tm;
-    char padC[0xC];
-    int audio;                  /* 0x18 as SfdChIds.audio */
-} SfdAudioCh;
-
-typedef struct {
-    char pad0[0x1F74];
-    SfdAudioCh ch;
-} SfdAudioView;
-
 __attribute__((section(".text.sfmps_CopyAudio")))
-int sfmps_CopyAudio(SfdAudioView *s, int t, char *src, int len, long pts)
+int sfmps_CopyAudio(SftimHn *s, int t, char *src, int len, long pts)
 {
-    SfdAudioCh *ch;
-    SfdAudioTime *tm;
+    SfdChIds *ch;
+    SfdSjTbl *tm;
     int v;
 
     if (GetArrayElemA0C_35A1C8(s, 6) == 0) {
         return 1;
     }
     ch = &s->ch;
-    tm = ch->tm;
+    tm = ch->sjTbl;
     if (tm->mark == -1) {
         tm->mark = t;
     }
-    if (tm->first == -1) {
-        tm->first = t;
+    if (tm->f30 == -1) {
+        tm->f30 = t;
     }
     v = GetArrayElemA0C_35A1C8(s, 0x1E);
     if (v != -1) {
-        if (GetArrayElemA0C_35A1C8(s, 0x37) != 0 ? t < tm->last : t == tm->first) {
+        if (GetArrayElemA0C_35A1C8(s, 0x37) != 0 ? t < tm->last : t == tm->f30) {
             tm->mark = v;
         }
     }
@@ -55,9 +31,8 @@ int sfmps_CopyAudio(SfdAudioView *s, int t, char *src, int len, long pts)
         return 1;
     }
     if (pts >= 0) {
-        tm->tmin0 = (pts < tm->tmin0) ? pts : tm->tmin0;
-        tm->tmin1 = (pts < tm->tmin1) ? pts : tm->tmin1;
+        tm->clock = (pts < tm->clock) ? pts : tm->clock;
+        tm->now = (pts < tm->now) ? pts : tm->now;
     }
-    /* (SftimHn *): SfdAudioView is this file's view of the handle */
-    return sfmps_CopyDstBuft((SftimHn *)s, ch->audio, src, len, pts);
+    return sfmps_CopyDstBuft(s, ch->audio, src, len, pts);
 }

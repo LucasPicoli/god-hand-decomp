@@ -2,32 +2,8 @@
 
 /* libgcc frame.c (gcc 2.95.2) fde_merge: merge two sorted FDE vectors into the first,
  * walking both from the back. Transcribed from the upstream source. */
-typedef int sword __attribute__ ((mode (SI)));
-typedef unsigned int uword __attribute__ ((mode (SI)));
-typedef unsigned int uaddr __attribute__ ((mode (pointer)));
-typedef int saddr __attribute__ ((mode (pointer)));
+#include "godhand/ehFrameSort.h"
 typedef unsigned int size_t;
-
-struct dwarf_fde {
-  uword length;
-  sword CIE_delta;
-  void *pc_begin;
-  uaddr pc_range;
-} __attribute__ ((packed, aligned (__alignof__ (void *))));
-
-typedef struct dwarf_fde fde;
-
-typedef struct fde_vector
-{
-  fde **array;
-  size_t count;
-} fde_vector;
-
-static __inline__ saddr
-fde_compare (fde *x, fde *y)
-{
-  return (saddr)x->pc_begin - (saddr)y->pc_begin;
-}
 
 /* Merge V1 and V2, both sorted, and put the result into V1. */
 __attribute__((section(".text.fde_merge")))

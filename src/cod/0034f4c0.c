@@ -3,35 +3,16 @@
 #include "godhand/MpsDec.h"
 #include "godhand/sftim.h"
 
-typedef struct {
-    char pad0[0x3C];
-    int ended;            /* 0x3C */
-} SfdEndCtx;
-
-typedef struct {
-    char pad0[0x8];
-    SfdEndCtx *ctx;       /* 0x8 */
-    char padC[0x4];
-    int arg;              /* 0x10 */
-    char pad14[0xC];
-    int ofs;              /* 0x20 */
-} SfdEndSub;
-
-typedef struct {
-    char pad0[0x1F74];
-    SfdEndSub sub;        /* 0x1F74 */
-} SfdEndView;
-
-extern int SFBUF_GetRTot(SfdEndView *w, int arg);
-extern int sfmps_IsEffectiveEndcode(SfdEndView *w, int code);
-extern void sfmps_ShortSupply(SfdEndView *w, int *out);
+extern int SFBUF_GetRTot(SftimHn *w, int arg);
+extern int sfmps_IsEffectiveEndcode(SftimHn *w, int code);
+extern void sfmps_ShortSupply(SftimHn *w, int *out);
 
 __attribute__((section(".text.sfmps_ChkSupply")))
-int sfmps_ChkSupply(SfdEndView *w, unsigned char *buf, int len, int len2)
+int sfmps_ChkSupply(SftimHn *w, unsigned char *buf, int len, int len2)
 {
-    SfdEndSub *s = &w->sub;
-    SfdEndCtx *c = s->ctx;
-    int arg = s->arg;
+    SfdChIds *s = &w->ch;
+    SfdSjTbl *c = s->sjTbl;
+    int arg = s->sj;
     int code;
     int r;
 
@@ -40,16 +21,15 @@ int sfmps_ChkSupply(SfdEndView *w, unsigned char *buf, int len, int len2)
         if (code == MPS_DELIM_END) {
             if (s->ofs < 0)
                 s->ofs = SFBUF_GetRTot(w, arg) + 4;
-            c->ended = 1;
+            c->f3C = 1;
         } else if (code != 0) {
-            c->ended = 0;
+            c->f3C = 0;
         }
     } else {
         code = 0;
     }
     if (sfmps_IsEffectiveEndcode(w, code)) {
-        /* (SftimHn *): SfdEndView is this file's view of the handle */
-        sfmps_SetTermDst((SftimHn *)w, 1);
+        sfmps_SetTermDst(w, 1);
         return 0;
     }
     if (len2 < 4) {

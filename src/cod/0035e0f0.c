@@ -1,16 +1,15 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sfh.h"
 
-typedef struct Obj { int f0; void *tbl; } Obj;
-
-extern int isEffectiveVer(Obj *o);
+extern int isEffectiveVer(SfhObj *o);
 extern void *searchStmId(void *tbl, int id);
 
 __attribute__((section(".text.getElemInfPtr")))
-void *getElemInfPtr(Obj *o, int id)
+void *getElemInfPtr(SfhObj *o, int id)
 {
     void *tbl;
 
-    tbl = o->tbl;
+    tbl = o->buf;
     if (isEffectiveVer(o) == 0) return 0;
     return searchStmId(tbl, id);
 }

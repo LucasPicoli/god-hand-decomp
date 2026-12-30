@@ -26,11 +26,12 @@ typedef struct MwsfdFrmInf {
 /* The creation parameters func_00343340 builds a handle from. */
 typedef struct MwsfdCrePrm {
     int ftype;                  /* 0x00 file type: 1, 2 or 3 */
-    int unk04;                  /* 0x04 */
+    int size;                   /* 0x04 sizes the stream buffers: size / 8 bytes each */
     int w;                      /* 0x08 frame width */
     int h;                      /* 0x0C frame height */
     int nfrm;                   /* 0x10 frame buffers */
-    int unk14[3];               /* 0x14 */
+    int nstm;                   /* 0x14 streams, at least 1 is assumed */
+    int unk18[2];               /* 0x18 */
     int unk20;                  /* 0x20 0 or 0x101: the tag joint is used (MWSFTAG_IsUseAinfSj) */
     int fmt;                    /* 0x24 buffer format, as mwsfcre_ConvBufFmtFromMwsfd takes it */
 } MwsfdCrePrm;
@@ -172,23 +173,6 @@ typedef char MwsfdHn_chk_slot[((int)&((MwsfdHn *)0)->slot == 0x284) ? 1 : -1];
 typedef char MwsfdHn_chk_kg[((int)&((MwsfdHn *)0)->kg == 0x2D0) ? 1 : -1];
 typedef char MwsfdHn_chk_lpMode[((int)&((MwsfdHn *)0)->lpMode == 0x2E4) ? 1 : -1];
 typedef char MwsfdHn_size_check[(sizeof(MwsfdHn) == 0x304) ? 1 : -1];
-
-typedef enum { MWSFSFX_VAL_0 } MwsfsfxVal;
-
-typedef struct MwsfsfxFrmInf {
-    MwsfsfxVal fmtA;            /* 0x00 */
-    MwsfsfxVal fmtB;            /* 0x04 */
-    void *w08;
-    void *w0C;
-    void *w10;
-    MwsfsfxVal flagA;           /* 0x14 */
-    MwsfsfxVal flagB;           /* 0x18 */
-} MwsfsfxFrmInf;
-
-typedef struct MwsfsfxFrm {
-    char unk00[0x60];
-    MwsfsfxFrmInf frm;          /* 0x60 */
-} MwsfsfxFrm;
 
 /* Report an error: fmt and its arguments, as vsprintf writes them (0x348BE0). */
 extern void MWSFSVM_Error(const char *fmt, ...);

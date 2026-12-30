@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
 #include "godhand/criStm.h"
+#include "godhand/libcdvd.h"
 
 extern int Obj0000_Get_D_003EE34C_35FC28(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
@@ -13,67 +14,22 @@ extern void dvci_conv_fname(char *name, char *dir);
 /* cygnus-2.96: Sfx_buildFrameRecord, builds the frame info block and the output frame record for a picture
  * source, then calls the stream's frame callback. */
 
-
-typedef struct SfdFrmSrc {
-    unsigned int type;                  /* 0x00 */
-    void *y_ptr;                        /* 0x04 */
-    int y_height;                       /* 0x08 */
-    int y_pitch;                        /* 0x0C */
-    char pad10[0x34];
-    int width;                          /* 0x44 */
-} SfdFrmSrc;
-
-typedef struct SfdFrmInf {
-    unsigned int type;                  /* 0x00 */
-    char *y_ptr;                        /* 0x04 */
-    int y_width;                        /* 0x08 */
-    int y_pitch;                        /* 0x0C */
-    int y_height;                       /* 0x10 */
-    char *u_ptr;                        /* 0x14 */
-    int u_width;                        /* 0x18 */
-    int u_pitch;                        /* 0x1C */
-    int u_height;                       /* 0x20 */
-    char *v_ptr;                        /* 0x24 */
-    int v_width;                        /* 0x28 */
-    int v_pitch;                        /* 0x2C */
-    int v_height;                       /* 0x30 */
-    char pad34[0x30];
-} SfdFrmInf;
-
-typedef struct FrmTim {
-    int time;                           /* 0x00 */
-    int rate;                           /* 0x04 */
-    int pad8[6];
-} FrmTim;
-
 typedef struct FrmRec {
     int unk0;                           /* 0x00 */
     char *y_ptr;                        /* 0x04 */
-    int y_height;                       /* 0x08 */
-    int y_pitch;                        /* 0x0C */
+    int width;                          /* 0x08 */
+    int height;                         /* 0x0C */
     int stride;                         /* 0x10 */
     char pad14[0x5C];
 } FrmRec;
 
-typedef struct Sfx Sfx;
-struct Sfx {
-    char pad0[8];
-    int pitch;                          /* 0x08 */
-    char pad0C[0x38 - 0x0C];
-    int time;                           /* 0x38 */
-    char pad3C[0x6C - 0x3C];
-    void (*cbfn)(SfdFrmInf *inf, FrmRec *frm, FrmTim *tim); /* 0x6C */
-};
-
-extern void sfxcnv_MakeCftSrcBuf(Sfx *sfx, void *src, SfdFrmInf *inf);
-
-
+extern void sfxcnv_MakeCftSrcBuf(SfxHn *sfx, SfxInf *src, SfxPlaneInf *inf);
 
 /* Pointer locals for the plane cursors are required: they make gcc form one address pseudo each. */
 __attribute__((section(".text.Sfx_buildFrameRecord")))
-void Sfx_buildFrameRecord(Sfx *sfx, SfdFrmSrc *src, SfdFrmSrc *frmsrc)
+void Sfx_buildFrameRecord(SfxHn *sfx, SfxInf *src, SfxTbl *frmsrc)
 {
-    SfdFrmInf inf;
+    SfxPlaneInf inf;
     FrmRec frm;
     FrmTim tim;
     char **yp;
@@ -87,39 +43,39 @@ void Sfx_buildFrameRecord(Sfx *sfx, SfdFrmSrc *src, SfdFrmSrc *frmsrc)
     up = &inf.u_ptr;
     vp = &inf.v_ptr;
     fp = &frm.y_ptr;
-    switch (src->type) {
+    switch (src->kind) {
     case 3:
         half = inf.y_height * inf.y_pitch / 2;
         *yp += half;
         *up += half / 2;
         *vp += half / 2;
-        frm.y_height = frmsrc->y_height;
-        frm.y_pitch = frmsrc->y_pitch;
-        *fp = frmsrc->y_ptr;
-        if (sfx->pitch != 0)
-            frm.stride = sfx->pitch;
+        frm.width = frmsrc->ent[0].width;
+        frm.height = frmsrc->ent[0].height;
+        *fp = frmsrc->ent[0].buf;
+        if (sfx->outPitch != 0)
+            frm.stride = sfx->outPitch;
         else
             frm.stride = inf.y_width << 2;
         break;
     case 1:
     case 2:
-        *fp = frmsrc->y_ptr;
-        frm.y_height = frmsrc->y_height;
-        frm.y_pitch = frmsrc->y_pitch;
-        if (sfx->pitch == 0)
+        *fp = frmsrc->ent[0].buf;
+        frm.width = frmsrc->ent[0].width;
+        frm.height = frmsrc->ent[0].height;
+        if (sfx->outPitch == 0)
             frm.stride = inf.y_width << 2;
         else
-            frm.stride = sfx->pitch;
+            frm.stride = sfx->outPitch;
         break;
     default:
         SFXLIB_Error(sfx, src, D_00459F60);
     }
     if (Obj0000_Get_D_003EE34C_35FC28() == 1)
-        tim.time = sfx->time;
+        tim.time = (int)sfx->unk38;    /* cast: the word is a pointer to the table builders */
     else
         tim.time = 0;
-    if (sfx->cbfn != 0)
-        sfx->cbfn(&inf, &frm, &tim);
+    if (sfx->cbfn2 != 0)
+        sfx->cbfn2(&inf, &frm, &tim);
 }
 
 /* cygnus-2.96: search_fstate, resolves every file named in a file-list table on the disc. Each hit
@@ -127,37 +83,19 @@ void Sfx_buildFrameRecord(Sfx *sfx, SfdFrmSrc *src, SfdFrmSrc *frmsrc)
  * the number resolved and reports the failures through the log. */
 
 
-typedef struct FlLayout {
-    char *tbl;                  /* 0x00 */
-    int num;                    /* 0x04 */
-    int nameBase;               /* 0x08 name block offset, in 8-byte units */
-    int nameStride;             /* 0x0C name stride less 1 */
-} FlLayout;
-
-extern FlLayout D_003D9DC0;
-
-
-
-
-
-
-
-
-
-
-
+extern LineTable D_003D9DC0;
 
 __attribute__((section(".text.search_fstate")))
 int search_fstate(char *tbl, int num)
 {
-    CriFileStat info;
+    sceCdlFILE info;
     int fail = 0;
     int ok = 0;
     int i;
     char *name;
 
     for (i = 0; i < num; i++) {
-        name = tbl + ((D_003D9DC0.nameBase << 3) + (D_003D9DC0.nameStride * i + i));
+        name = tbl + ((D_003D9DC0.nmax << 3) + (D_003D9DC0.width * i + i));
         if (name[0] == 0)
             continue;
         dvci_conv_fname(name, D_003D9EE8);
@@ -169,8 +107,8 @@ int search_fstate(char *tbl, int num)
         if (dvCiCdSearchFile(&info, D_003D9EE8) == 1) {
             SRD_SetHistory(0x9501);
             ok++;
-            ((int *)tbl)[i * 2] = info.unk00;
-            ((int *)tbl)[i * 2 + 1] = info.found;
+            ((int *)tbl)[i * 2] = info.lsn;
+            ((int *)tbl)[i * 2 + 1] = info.size;
             ADXPS2_PrintfWarn(D_004544F8, name);
         } else {
             SRD_SetHistory(0x9502);

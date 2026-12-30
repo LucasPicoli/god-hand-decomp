@@ -12,6 +12,7 @@
 #include "godhand/MpvPicAtr.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/sftrnHn.h"
+#include "godhand/mwsfPlay.h"
 
 struct MpvHandle;
 
@@ -158,12 +159,14 @@ typedef struct SfdSjTbl {
     long now;                   /* 0x018 the largest long until known */
     int unk20;
     int curVch;                 /* 0x024 video stream of the last piece (sfmps_CopyVideo) */
-    int unk28;
+    int last;                   /* 0x028 audio: the last time mark (sfmps_CopyAudio) */
     int firstVch;               /* 0x02C the first one met, -1 before */
-    int f30;                    /* 0x030 */
+    int f30;                    /* 0x030 audio: the first time mark (sfmps_CopyAudio); also
+                                 * copied into the player's record */
     int playVch;                /* 0x034 the one decoded, -1 until chosen */
-    int unk38;
-    int f3C;                    /* 0x03C what sfmps_ShortSupply ends the channels with */
+    int mark;                   /* 0x038 audio: the mark whose data is handed on */
+    int f3C;                    /* 0x03C what sfmps_ShortSupply ends the channels with, and
+                                 * sfmps_ChkSupply's end-code flag */
     void *sj[0x44];             /* 0x040 */
     int unk150;                 /* 0x150 */
     int unk154;                 /* 0x154 */
@@ -182,8 +185,10 @@ typedef struct SfdChIds {
     int video;                  /* 0x14 sfmps_CopyVideo writes to it (0x34EE64) */
     int audio;                  /* 0x18 sfmps_CopyAudio writes to it (0x34EC94) */
     int other;                  /* 0x1C */
+    int ofs;                    /* 0x20 read total just past the end code, negative until seen
+                                 * (sfmps_ChkSupply, 0x34F520 to 0x34F53C) */
 } SfdChIds;
-typedef char SfdChIds_size_check[(sizeof(SfdChIds) == 0x20) ? 1 : -1];
+typedef char SfdChIds_size_check[(sizeof(SfdChIds) == 0x24) ? 1 : -1];
 
 /* The seek record in the handle at 0x36B0 (0x358558). */
 typedef struct SfseeSub {
@@ -192,9 +197,34 @@ typedef struct SfseeSub {
     int unk08;
 } SfseeSub;
 
+/* A rate and channel count, once set. */
+typedef struct MpsInfo {
+    int set;                    /* 0x00 */
+    int rate;                   /* 0x04 */
+    int ch;                     /* 0x08 */
+} MpsInfo;
+
+typedef struct MpsAud {
+    int on;                     /* 0x00 */
+    char pad4[8];
+    int rate;                   /* 0x0C */
+    char pad10[0x24];
+    int scale;                  /* 0x34 */
+} MpsAud;
+
 /* The seek object (the first 0xDD8 bytes; its size isn't known). */
 typedef struct SfdSeekObj {
-    char unk000[0xDAC];
+    int done;                   /* 0x000 set once the head is analyzed (sfsee_ExecHeadAnaly) */
+    int rate;                   /* 0x004 */
+    int ch;                     /* 0x008 */
+    MpsAud aud;                 /* 0x00C */
+    char unk044[0x8A0 - 0x44];
+    MpsInfo mps;                /* 0x8A0 */
+    char unk8AC[0xAD0 - 0x8AC];
+    MpsInfo vid;                /* 0xAD0 */
+    char unkADC[0xD0C - 0xADC];
+    MpsInfo adx;                /* 0xD0C */
+    char unkD18[0xDAC - 0xD18];
     int headPos;                /* 0xDAC stream position the first time below belongs to */
     int time;                   /* 0xDB0 */
     int unit;                   /* 0xDB4 */
@@ -403,11 +433,24 @@ typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 :
 
 /* The info SFMPV_GetRead gives for a picture. */
 typedef struct SfdFrmInf {
-    char unk00[0x14];
+    int fmtA;                   /* 0x00 */
+    int w04;
+    int w08;
+    int w0C;
+    int fmtB;                   /* 0x10 */
     int time;                   /* 0x14 */
-    int unit;                   /* 0x18 */
-    char unk1C[0x80 - 0x1C];
+    int unit;                   /* 0x18 time scale */
+    int fmtC;                   /* 0x1C */
+    int w20;                    /* 0x20 copied to the playback record's head */
+    int w24;                    /* 0x24 */
+    int w28;                    /* 0x28 */
+    int stm;                    /* 0x2C the stream it belongs to */
+    int timeB;                  /* 0x30 */
+    int timeA;                  /* 0x34 */
+    char unk38[0x48 - 0x38];
+    MwsfTail tail;              /* 0x48 copied to the playback record 0x50 */
 } SfdFrmInf;
+typedef char SfdFrmInf_size_check[(sizeof(SfdFrmInf) == 0x80) ? 1 : -1];
 
 /* What the handle keeps for one picture handed out: whether it is out, and its info. */
 typedef struct SfdVfrm {
@@ -550,7 +593,7 @@ typedef struct SftimHn {
     int memCh;                  /* 0x1F44 track the memory reader writes (SFMEM_ExecServer) */
     char unk1F48[0x1F74 - 0x1F48];
     SfdChIds ch;                /* 0x1F74 */
-    char unk1F94[0x1FB8 - 0x1F94];
+    char unk1F98[0x1FB8 - 0x1F98];
     SfdMpvStg mpv;              /* 0x1FB8 */
     SfdAdxtStg aud;             /* 0x1FFC */
     char unk2040[0x20D8 - 0x2040];

@@ -1,18 +1,17 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/Sfd.h"
+#include "godhand/mwsfd.h"
 extern int SFCON_IsSystemEndcodeSkip(void *h);
 
-typedef struct H { char pad0[0x20]; int f20; } H;
-
 __attribute__((section(".text.MWSFTAG_IsUseAinfSj")))
-int MWSFTAG_IsUseAinfSj(H *h)
+int MWSFTAG_IsUseAinfSj(MwsfdCrePrm *h)
 {
     int ret;
 
-    if (h->f20 != 0) {
+    if (h->unk20 != 0) {
         ret = 0;
-        if (h->f20 != 0x101) goto out;
+        if (h->unk20 != 0x101) goto out;
     }
     ret = 1;
 out:

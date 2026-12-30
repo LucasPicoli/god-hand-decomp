@@ -28,13 +28,22 @@ typedef struct MwsfsvrTiming {
     SfdDecSvr decSvr;                   /* 0x0C */
 } MwsfsvrTiming;
 
+/* mwPlyInitSfdFx's parameters. */
+typedef struct SfdInitPrm {
+    MwsfsvrTiming time;                 /* 0x00 frame timing, 59.94 per second by default */
+    int f10;                            /* 0x10 */
+    int f14;
+    int f18;
+    int f1C;
+} SfdInitPrm;
+
 typedef struct MwsfsvrWork {
     char unk00[4];
     MwsfsvrTiming time;                 /* 0x04 */
     char unk14[0x24 - 0x14];
     int reqSvrBdr;                      /* 0x24 (MWSFD_GetReqSvrBdrLib) */
-    void *alloc;                        /* 0x28 */
-    void *freep;                        /* 0x2C */
+    void *(*alloc)(void *obj, int n);   /* 0x28 mwPlySetMallocFn */
+    void (*freep)(void *obj, void *p);  /* 0x2C */
     void *obj;                          /* 0x30 */
     char unk34[4];
     int active;                         /* 0x38 */

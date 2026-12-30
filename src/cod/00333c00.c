@@ -1,11 +1,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/criStm.h"
-typedef struct {
-    int unk0;
-    int unk4;
-} FileLoc;
-
+#include "godhand/libcdvd.h"
 typedef struct {
     int unk0;
     int unk4;
@@ -14,27 +10,27 @@ typedef struct {
 extern FileLocTbl D_003D9DC0;
 extern int dvci_is_lsn_access_fname(char *);
 extern int dvci_get_adr_size(char *, int *, int *);
-extern void func_00333A10(FileLoc *, char *, void *, int);
+extern void func_00333A10(sceCdlFILE *, char *, void *, int);
 
 __attribute__((section(".text.dvci_get_fstate")))
-int dvci_get_fstate(char *name, FileLoc *res)
+int dvci_get_fstate(char *name, sceCdlFILE *res)
 {
     int buf[2];
 
     if (func_003A5678(D_004545B0, name) == 0) {
-        res->unk4 = -1;
-        res->unk0 = 0;
+        res->size = -1;
+        res->lsn = 0;
         ADXPS2_PrintfErr(D_004545B8, 0x2E);
         return 1;
     }
     if (dvci_is_lsn_access_fname(name) == 1) {
         dvci_get_adr_size(name, &buf[0], &buf[1]);
-        res->unk0 = buf[0];
-        res->unk4 = buf[1] << 11;
+        res->lsn = buf[0];
+        res->size = buf[1] << 11;
         return 0;
     }
-    res->unk0 = 0;
-    res->unk4 = 0;
+    res->lsn = 0;
+    res->size = 0;
     if (D_003D9DC0.unk0 != 0) {
         func_00333A10(res, name, (void *)D_003D9DC0.unk0, D_003D9DC0.unk4);
     }

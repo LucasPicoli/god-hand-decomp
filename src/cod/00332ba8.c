@@ -3,8 +3,8 @@
 
 extern const char D_00454458[];
 extern const char D_00454960[];
-extern struct E_htci D_003D9FE0[13];
-extern struct E_cvfs D_003D9150[40];
+extern HtCiHn D_003D9FE0[13];
+extern DvCiHn D_003D9150[40];
 
 __attribute__((section(".text.func_00333130")))
 int func_00333130(signed char *hn)
@@ -42,13 +42,10 @@ int htci_filesize_lower(void *hn)
     return (int)(Forward334310_334B20(hn) & 0xFFFFFFFFLL);
 }
 
-struct E_htci { char used; char pad[47]; };
-
-
 __attribute__((section(".text.htci_alloc")))
-struct E_htci *htci_alloc(void)
+HtCiHn *htci_alloc(void)
 {
-    struct E_htci *ret = 0;
+    HtCiHn *ret = 0;
     int i;
     for (i = 0; i < 13; i++) {
         if (D_003D9FE0[i].used == 0) ret = &D_003D9FE0[i];
@@ -56,13 +53,10 @@ struct E_htci *htci_alloc(void)
     return ret;
 }
 
-struct E_cvfs { char used; char pad[71]; };
-
-
 __attribute__((section(".text.dvci_alloc")))
-struct E_cvfs *dvci_alloc(void)
+DvCiHn *dvci_alloc(void)
 {
-    struct E_cvfs *ret = 0;
+    DvCiHn *ret = 0;
     int i;
     for (i = 0; i < 40; i++) {
         if (D_003D9150[i].used == 0) ret = &D_003D9150[i];

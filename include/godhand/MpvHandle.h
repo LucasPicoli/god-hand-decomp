@@ -67,6 +67,16 @@ typedef char MpvErr_size_check[(sizeof(MpvErr) == 0x14) ? 1 : -1];
  * group of pictures (0x36AEA0) or picture (0x36B118). That this is an enum is our guess. */
 typedef enum MpvUdCh { MPV_UDCH_0, MPV_UDCH_SHC, MPV_UDCH_GSC, MPV_UDCH_PSC } MpvUdCh;
 
+/* The library's work, D_00766CE8 (mpvlib_InitWork). */
+typedef struct MpvLibWork {
+    char unk00[0x4C];
+    int chbuf;                          /* 0x4C */
+    int pool;                           /* 0x50 */
+    int num;                            /* 0x54 handles in work */
+    char *work;                         /* 0x58 the handles, 0x440 bytes each */
+} MpvLibWork;
+typedef char MpvLibWork_size_check[(sizeof(MpvLibWork) == 0x5C) ? 1 : -1];
+
 typedef struct MpvHandle {
     char unk000[0x188];
     int stat;                   /* 0x188 MPV_HN_* */

@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criCbTbl.h"
+#include "godhand/criSjIf.h"
 
 extern struct SJXE D_003E8DE8[0x20];
 extern void Forward33B658_3389F8(void);
@@ -10,19 +11,13 @@ extern char D_003D8D40[];
 extern int GetField_F_33CE80(int h);
 
 typedef struct T8 { char b[8]; } T8;
-struct SJVT { char pad[0x18]; int (*f18)(void *, int, int, void *); };
-struct SJ { struct SJVT *vt; };
-struct SJXE { signed char f0; char f1; short f2; struct SJ *f4; int f8; int fC; int f10; };
+struct SJXE { signed char f0; char f1; short f2; SjObj *f4; int f8; int fC; int f10; };
 struct ENT { char f0; char f1; short f2; int f4; char f8[8]; };
-
-
-
-
 
 __attribute__((section(".text.sjx_sndcbf")))
 void sjx_sndcbf(void *unused, int *out)
 {
-    char buf[0x10];
+    SjChunk buf[2];             /* only [0] is used; the second keeps the frame size */
     struct SJXE *e;
     int base = (int)out + 0x10;
     struct ENT *q;
@@ -35,11 +30,11 @@ void sjx_sndcbf(void *unused, int *out)
         if (e->f0 != 1) { i++; continue; }
         q = (struct ENT *)(n * 0x10 + base);
         for (;;) {
-            struct SJ *sj;
+            SjObj *sj;
             if (n == 0x80) goto done;
             sj = e->f4;
-            sj->vt->f18(sj, e->fC, 0x7FFFFFFF, buf);
-            if (*(int *)(buf + 4) == 0) break;
+            sj->vt->getChunk(sj, e->fC, 0x7FFFFFFF, buf);
+            if (buf[0].len == 0) break;
             q->f0 = 0;
             n++;
             w = e->f10;
@@ -71,14 +66,11 @@ int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout)
     return D_007562C0[0];
 }
 
-typedef struct OBJ OBJ;
-struct OVT { char pad[0x18]; void (*f18)(OBJ *, int, int, void *); };
-struct OBJ { struct OVT *vt; };
 struct S {
     int f0;
     int f4;
     int f8;
-    OBJ *fC[4];
+    SjObj *fC[4];
     int f1C;
     int f20;
     int f24, f28, f2C, f30, f34, f38;
@@ -86,24 +78,21 @@ struct S {
     int f40;
 };
 
-
-
-
-
 __attribute__((section(".text.adxsjd_get_wr")))
 int adxsjd_get_wr(struct S *p, int *o1, int *o2, int *o3)
 {
     int i = 0;
-    OBJ *sj0 = p->fC[0];
+    SjObj *sj0 = p->fC[0];
     int *r = &p->f1C;
-    OBJ **q = p->fC;
-    OBJ *o;
+    SjObj **q = p->fC;
+    SjObj *o;
     int t, u;
 
     while (i < func_0033CE98(p->f4)) {
         o = *q;
         q++;
-        o->vt->f18(o, 0, 0x4000, r);
+        /* (SjChunk *): the chunks are written over the words from f1C on */
+        o->vt->getChunk(o, 0, 0x4000, (SjChunk *)r);
         r += 2;
         i++;
     }

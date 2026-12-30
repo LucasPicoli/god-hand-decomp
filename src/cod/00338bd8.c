@@ -2,26 +2,24 @@
 #include "godhand/globals.h"
 #include "godhand/criSj.h"
 
-struct SJMEM { void *f0; int f4; void *f8; char padC[8]; int f14; int f18;
-               void *f1C; void *f20; };
-extern struct SJMEM D_003E3AD0[0x20];
-extern void sjmem_Reset(struct SJMEM *e);
+extern SjMem D_003E3AD0[0x20];
+extern void sjmem_Reset(SjMem *e);
 
 __attribute__((section(".text.sjmem_Create")))
-struct SJMEM *sjmem_Create(int a, int b)
+SjMem *sjmem_Create(int a, int b)
 {
     int i;
-    struct SJMEM *e;
-    for (i = 0; i < 0x20; i++) if (D_003E3AD0[i].f4 == 0) break;
+    SjMem *e;
+    for (i = 0; i < 0x20; i++) if (D_003E3AD0[i].used == 0) break;
     if (i == 0x20) return 0;
     e = &D_003E3AD0[i];
-    e->f4 = 1;
-    e->f0 = D_003E3A98;
-    e->f14 = a;
-    e->f18 = b;
-    e->f8 = D_004558F0;
-    e->f1C = (void *)Forward340AE8_338A28;
-    e->f20 = e;
+    e->used = 1;
+    e->vtbl = D_003E3A98;
+    e->base = (Sint8 *)a;    /* cast: the buffer address comes in as an int */
+    e->size = b;
+    e->uuid = D_004558F0;
+    e->cb = (void *)Forward340AE8_338A28;
+    e->cbobj = e;
     sjmem_Reset(e);
     return e;
 }

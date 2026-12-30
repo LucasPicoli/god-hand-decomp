@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftim.h"
+#include "godhand/criSjIf.h"
 
 __attribute__((section(".text.dvci_getnumtr_upper")))
 int dvci_getnumtr_upper(char *a0) {
@@ -52,15 +53,11 @@ out:
 	return a0;
 }
 
-typedef struct {
-    void **vtbl;
-} ObjVT;
-
 __attribute__((section(".text.func_0036BDA0")))
-int func_0036BDA0(ObjVT *obj, int a1, int a2) {
-    int local[2];
+int func_0036BDA0(SjObj *obj, int a1, int a2) {
+    SjChunk local;
     int s1 = (unsigned int)a1 < 1U;
-    ((void (*)(ObjVT *, int, int, int *))obj->vtbl[6])(obj, a1, a2, local);
-    ((void (*)(ObjVT *, int, int *))obj->vtbl[8])(obj, s1, local);
-    return local[1];
+    obj->vt->getChunk(obj, a1, a2, &local);
+    obj->vt->putChunk(obj, s1, &local);
+    return local.len;
 }

@@ -3,30 +3,16 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
 #include "godhand/eeKernelFn.h"
-typedef struct CdReadHn {
-    char pad00[2];
-    signed char stat;                   /* 0x02 */
-    char pad03[5];
-    int fsize;                          /* 0x08 */
-    int ofs;                            /* 0x0C */
-    int rqsct;                          /* 0x10 */
-    int rdsct;                          /* 0x14 */
-    void *buf;                          /* 0x18 */
-    IopReq *srd;                        /* 0x1C */
-    int top;                            /* 0x20 */
-    char pad24[0x44 - 0x24];
-    unsigned char mode[3];              /* 0x44 a sceCdRMode */
-} CdReadHn;
-
+#include "godhand/criFs.h"
 extern char D_00454458[];
-extern void func_00332808(CdReadHn *hn, char *msg);
+extern void func_00332808(DvCiHn *hn, char *msg);
 extern int sceCdSync(int mode);
 extern void CdSrd_finishRead(void);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 __attribute__((section(".text.dvCiReqRd")))
-int dvCiReqRd(CdReadHn *hn, int nsct, void *buf)
+int dvCiReqRd(DvCiHn *hn, int nsct, void *buf)
 {
     IopReq *srd;
     int ret;
@@ -50,28 +36,27 @@ int dvCiReqRd(CdReadHn *hn, int nsct, void *buf)
         return 0;
     }
     srd = SRD_Create();
-    hn->srd = srd;
+    hn->req = srd;
     if (srd == 0)
         return 0;
-    hn->mode[0] = D_003D9DD0[0];
-    hn->mode[1] = D_003D9DD0[1];
-    hn->mode[2] = D_003D9DD0[2];
+    hn->mode.trycount = D_003D9DD0[0];
+    hn->mode.spindlctrl = D_003D9DD0[1];
+    hn->mode.datapattern = D_003D9DD0[2];
     hn->buf = buf;
-    hn->rqsct = MIN(nsct, hn->fsize - hn->ofs);
+    hn->rqsct = MIN(nsct, hn->fsct - hn->ofs);
     func_003B0640(buf, (char *)buf + hn->rqsct * 2048 - 1);
-    /* cast: the mode is copied by bytes above */
-    if (SRD_ReqRdDvd(hn->srd, hn->top + hn->ofs, hn->rqsct, hn->buf,
-                     (sceCdRMode *)hn->mode) == 0) {
-        SRD_Destroy(hn->srd);
+    if (SRD_ReqRdDvd(hn->req, hn->file.lsn + hn->ofs, hn->rqsct, hn->buf,
+                     &hn->mode) == 0) {
+        SRD_Destroy(hn->req);
         return 0;
     }
     if (D_003D9DD4 == 1) {
         sceCdSync(0);
         SRD_WaitForExecServer();
         CdSrd_finishRead();
-        SRD_WaitComplete(hn->srd);
-        SRD_Destroy(hn->srd);
-        hn->srd = 0;
+        SRD_WaitComplete(hn->req);
+        SRD_Destroy(hn->req);
+        hn->req = 0;
         hn->rdsct = nsct;
         hn->stat = 1;
         ret = hn->rqsct;

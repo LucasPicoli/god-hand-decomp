@@ -1,27 +1,17 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criSjIf.h"
 
 /* cygnus-2.96 matched TU. */
 
-typedef struct SfMps SfMps;
-
-typedef struct {
-    unsigned char pad0[0x24];
-    int (*GetSjSize)(SfMps *mps, int ch);
-} SjIf;
-
-struct SfMps {
-    SjIf *vt;
-};
-
-extern int sfmps_ExecCopySj(SfMps *mps, void *dst, int len);
+extern int sfmps_ExecCopySj(SjObj *mps, void *dst, int len);
 
 __attribute__((section(".text.sfmps_CopySj")))
-int sfmps_CopySj(SfMps *mps, void *dst, int len)
+int sfmps_CopySj(SjObj *mps, void *dst, int len)
 {
     int n;
 
-    if (mps->vt->GetSjSize(mps, 0) < len)
+    if (mps->vt->getNumData(mps, 0) < len)
         return 0;
     n = sfmps_ExecCopySj(mps, dst, len);
     if (n == 0)

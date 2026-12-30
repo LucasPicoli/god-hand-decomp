@@ -2,13 +2,7 @@
  * terminated, CR/LF stripped) and convert them; the first table built is remembered. */
 
 #include "godhand/criStm.h"
-
-typedef struct LineTable {
-    char *out;                          /* 0x0 */
-    int count;                          /* 0x4 */
-    int nmax;                           /* 0x8 */
-    int width;                          /* 0xC */
-} LineTable;
+#include "godhand/criFs.h"
 
 extern LineTable D_003D9DC0;
 
@@ -62,11 +56,11 @@ int analysis_flist(char *out, char *buf, int size, int nmax, int width)
                 break;
         }
     }
-    if (D_003D9DC0.out == 0) {
+    if (D_003D9DC0.tbl == 0) {
         D_003D9DC0.width = width;
-        D_003D9DC0.out = out;
+        D_003D9DC0.tbl = out;
         D_003D9DC0.nmax = nmax;
-        D_003D9DC0.count = n;
+        D_003D9DC0.num = n;
     }
     return n;
 }

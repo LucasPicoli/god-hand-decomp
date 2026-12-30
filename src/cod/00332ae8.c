@@ -2,23 +2,24 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
 #include "godhand/criStm.h"
-extern int dvci_get_fstate(char *name, CriFileStat *info);
+#include "godhand/libcdvd.h"
+extern int dvci_get_fstate(char *name, sceCdlFILE *info);
 extern int dvci_conv_fname(char *name, char *dir);
 extern int sceCdSync(int a);
-extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
+extern int dvCiCdSearchFile(sceCdlFILE *info, char *dir);
 extern void func_00332808(void *obj, char *msg);
 
 __attribute__((section(".text.dvCiGetFileSize")))
 int dvCiGetFileSize(char *name)
 {
-    CriFileStat info;
+    sceCdlFILE info;
 
     if (name == 0) {
         func_00332808(name, D_004542F8);
         return 0;
     }
     dvci_get_fstate(name, &info);
-    if (info.found == 0) {
+    if (info.size == 0) {
         dvci_conv_fname(name, D_003D9C90);
         SRD_SetHistory(0x8200);
         sceCdSync(0);
@@ -29,5 +30,5 @@ int dvCiGetFileSize(char *name)
             return 0;
         }
     }
-    return info.found;
+    return info.size;
 }

@@ -2,26 +2,21 @@
  * attached stream object and clears the handle, with trace callbacks before and after. */
 #include "godhand/newlibString.h"
 #include "godhand/ADXStm.h"
+#include "godhand/adxfObj.h"
 
-typedef struct {
-    signed char used; /* 0x00 */
-    signed char stat; /* 0x01 */
-    char pad2[2];
-    void *stm; /* 0x04 */
-} StmHandle;
 extern void adxf_SetCmdHstry(int kind, int phase, void *hn, int a, int b);
-extern int adxf_Stop(StmHandle *hn);
+extern int adxf_Stop(AdxfObj *hn);
 extern void ADXSTM_ReleaseFile(void *stm);
 
 __attribute__((section(".text.adxf_Close")))
-void adxf_Close(StmHandle *hn)
+void adxf_Close(AdxfObj *hn)
 {
-    void *stm;
+    ADXStm *stm;
 
     adxf_SetCmdHstry(3, 0, hn, -1, -1);
     if (hn == 0)
         return;
-    if (hn->stat == 2)
+    if (hn->kind == 2)
         adxf_Stop(hn);
     stm = hn->stm;
     if (stm != 0) {

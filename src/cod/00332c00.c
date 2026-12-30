@@ -7,37 +7,17 @@
 #define SECTOR_SHIFT  11
 #define SECTOR_MASK   0x7FF
 
-typedef struct CdFileInfo {
-    int unk0;
-    unsigned int size;                  /* 0x04 */
-} CdFileInfo;
-
-typedef struct CdFileHn {
-    char used;                          /* 0x00 */
-    char sized;                         /* 0x01 the size came with the lookup */
-    char unk02;                         /* 0x02 */
-    char pad03;
-    unsigned int size;                  /* 0x04 */
-    unsigned int sectors;               /* 0x08 */
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    CdFileInfo info;                /* 0x20 */
-} CdFileHn;
-
 extern void func_00332808(void *dev, char *msg);
-extern CdFileHn *dvci_alloc(void);
-extern int dvci_get_fstate(void *dev, CdFileInfo *info);
+extern DvCiHn *dvci_alloc(void);
+extern int dvci_get_fstate(void *dev, sceCdlFILE *info);
 extern void dvci_conv_fname(void *dev, char *name);
 extern int sceCdSync(int mode);
-extern int dvCiCdSearchFile(CdFileInfo *info, char *name);
+extern int dvCiCdSearchFile(sceCdlFILE *info, char *name);
 
 __attribute__((section(".text.dvCiOpen")))
-CdFileHn *dvCiOpen(void *dev, void *arg, int mode)
+DvCiHn *dvCiOpen(void *dev, void *arg, int mode)
 {
-    CdFileHn *f;
+    DvCiHn *f;
     int kind;
     unsigned int size;
 
@@ -54,14 +34,14 @@ CdFileHn *dvCiOpen(void *dev, void *arg, int mode)
         func_00332808(0, D_004543D0);
         return 0;
     }
-    kind = dvci_get_fstate(dev, &f->info);
-    if (f->info.size == 0) {
+    kind = dvci_get_fstate(dev, &f->file);
+    if (f->file.size == 0) {
         dvci_conv_fname(dev, D_003D9C90);
         ADXPS2_PrintfErr(D_00454400, D_003D9C90);
         SRD_SetHistory(0x8300);
         sceCdSync(0);
         SRD_SetHistory(0x8301);
-        if (dvCiCdSearchFile(&f->info, D_003D9C90) == 0) {
+        if (dvCiCdSearchFile(&f->file, D_003D9C90) == 0) {
             func_00332808(0, D_00454428);
             Forward3A52F0_332BE0(f);
             return 0;
@@ -70,17 +50,17 @@ CdFileHn *dvCiOpen(void *dev, void *arg, int mode)
     } else {
         f->sized = 1;
     }
-    size = f->info.size;
-    f->sectors = (size + SECTOR_MASK) >> SECTOR_SHIFT;
+    size = f->file.size;
+    f->fsct = (size + SECTOR_MASK) >> SECTOR_SHIFT;
     f->used = 1;
-    f->size = size;
-    f->unk0C = 0;
-    f->unk18 = 0;
-    f->unk10 = 0;
-    f->unk14 = 0;
-    f->unk02 = 0;
-    f->unk1C = 0;
+    f->fsize = size;
+    f->ofs = 0;
+    f->buf = 0;
+    f->rqsct = 0;
+    f->rdsct = 0;
+    f->stat = 0;
+    f->req = 0;
     if (kind == 1)
-        f->sectors = 0x7FFFFFFF;
+        f->fsct = 0x7FFFFFFF;
     return f;
 }
