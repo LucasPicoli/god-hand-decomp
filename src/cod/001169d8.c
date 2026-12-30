@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/stepObj.h"
 #include "godhand/cActionButton.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cEm00.h"
@@ -140,11 +141,6 @@ int cEm00_startRoomHitAim(cEm00 *self)
     return 1;
 }
 
-/* A script command: the high bit of its first halfword marks a wait command. */
-typedef struct ScriptCmd {
-    unsigned short word;                /* 0x00 */
-} ScriptCmd;
-
 /* A script runner: the channel byte at 0x2C, the next command pointer at
  * 0x8C and the next command's time at 0x90. */
 typedef struct ScriptRun {
@@ -161,8 +157,6 @@ typedef struct ScriptRun {
 
 extern void *D_003C23A4;                /* script manager */
 
-extern void func_002B4768(ScriptRun *run, int *time, ScriptCmd **cmd);
-
 /* Run the commands of a channel that is not busy: advance past each
  * finished command until a wait command ends the run. Returns 0 when the
  * channel is busy or a step asks to stop, 1 otherwise. */
@@ -172,7 +166,7 @@ int ScriptRun_runChannel(ScriptRun *run)
     if (func_002AEDC0(D_003C23A4, run->channel) >= 2)
         return 0;
     for (;;) {
-        if ((run->cmd->word >> 15) == 0)
+        if ((run->cmd->code >> 15) == 0)
             return 1;
         switch (func_002B2638(run)) {
         case STEP_ADVANCE:

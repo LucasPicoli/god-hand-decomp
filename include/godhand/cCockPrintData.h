@@ -27,11 +27,16 @@ typedef struct cCockPrintData {
     char unk0F8[0x100 - 0xF8];
     float posYOfs[COCKPRINT_SLOT_NUM];      /* 0x100 */
     unsigned int number[COCKPRINT_SLOT_NUM]; /* 0x140 the number each slot shows */
-    char unk180[0x1A0 - 0x180];
+    short timer[COCKPRINT_SLOT_NUM];        /* 0x180 frames a popup still waits */
     unsigned char alpha[COCKPRINT_SLOT_NUM]; /* 0x1A0 */
     unsigned char on[COCKPRINT_SLOT_NUM];   /* 0x1B0 1: the slot is drawn */
-    char mode;                              /* 0x1C0 */
-    char unk1C1[0x1D0 - 0x1C1];
+    /* The mode byte is written with sb (0x143650, 0x143960) and tested through a 64-bit load of
+     * the same place (ld, 0x1438FC). The union is our guess at how. */
+    union {
+        char mode;                          /* 0x1C0 */
+        unsigned long modeQ;                /* its doubleword, for the test */
+    };
+    char unk1C8[0x1D0 - 0x1C8];
 } cCockPrintData;                           /* 0x1D0 */
 
 typedef char cCockPrintData_vtable_check[((int)&((cCockPrintData *)0)->vtable == 0x80) ? 1 : -1];

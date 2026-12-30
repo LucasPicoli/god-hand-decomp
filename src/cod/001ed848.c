@@ -5,7 +5,6 @@
 #include "godhand/cCamManager.h"
 #include "godhand/cCamera.h"
 
-extern void CustomIDWork_SetScaleAnimNormal(void *a0, int a1, float a2, float a3);
 extern void CustomIDWork_SetDisp(void *a0, int a1);
 
 /* Set the three colour bytes of x to 0x80 one at a time and clear alpha; retail keeps every
@@ -33,7 +32,7 @@ void func_001ED848(DogRaceUi *self) {
             CustomIDWork *w0 = &self->elem[0];
             CustomIDWork_SetColorAnimNormal_2D68D8(w0, COL_FROM_WORD(GREY(c1)),
                                                    COL_FROM_WORD(GREY(c0) | 0x80000000), 0x14);
-            CustomIDWork_SetScaleAnimNormal(w0, 0xA, 6.0f, 1.5f);
+            CustomIDWork_SetScaleAnimNormal(w0, 6.0f, 1.5f, 0xA);
             CustomIDWork_SetDisp(w0, 1);
             self->introStep += 1;
             self->introTimer = 0x1E;
@@ -46,7 +45,7 @@ void func_001ED848(DogRaceUi *self) {
                 w1 = &self->elem[1];
                 CustomIDWork_SetColorAnimNormal_2D68D8(w1, COL_FROM_WORD(GREY(c2)),
                                                        COL_FROM_WORD(GREY(c3) | 0x80000000), 0x14);
-                CustomIDWork_SetScaleAnimNormal(w1, 0xA, 6.0f, 1.5f);
+                CustomIDWork_SetScaleAnimNormal(w1, 6.0f, 1.5f, 0xA);
                 CustomIDWork_SetDisp(w1, 1);
                 self->introStep += 1;
                 self->introTimer = 0x1E;
@@ -64,7 +63,7 @@ void func_001ED848(DogRaceUi *self) {
                 w2 = &self->elem[2];
                 CustomIDWork_SetColorAnimNormal_2D68D8(w2, COL_FROM_WORD(GREY(c4)),
                                                        COL_FROM_WORD(GREY(c5) | 0x80000000), 0x14);
-                CustomIDWork_SetScaleAnimNormal(w2, 0xA, 6.0f, 1.5f);
+                CustomIDWork_SetScaleAnimNormal(w2, 6.0f, 1.5f, 0xA);
                 CustomIDWork_SetDisp(w2, 1);
                 self->introStep += 1;
                 self->introTimer = 0x1E;

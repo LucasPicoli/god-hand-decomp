@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/stepObj.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cObjBase.h"
@@ -54,11 +55,6 @@ int cOmBase_initSphereBody(cOmBase *self)
 
 #define STEP_TYPE_SCRIPT 2
 
-/* A script step record: the high bit of its first halfword picks the kind. */
-typedef struct ScriptCmd {
-    unsigned short word;                /* 0x00 bit 15 set = wait command */
-} ScriptCmd;
-
 /* A script runner: the clock at 0x68, the step type at 0xC, the next
  * command pointer at 0x8C and the next command's time at 0x90. */
 typedef struct ScriptRun {
@@ -73,8 +69,6 @@ typedef struct ScriptRun {
 
 extern void func_002B33D8(ScriptRun *run);
 
-extern void func_002B4768(ScriptRun *run, int *time, ScriptCmd **cmd);
-
 /* Run every command that is due (its time is not past the clock). A wait
  * command that accepts stops the run and moves the clock to its time. The
  * step runs as the loop's increment, so `continue` skips to the next command. */
@@ -86,7 +80,7 @@ void ScriptRun_runDueCommands(ScriptRun *run)
             break;
         if (run->type != STEP_TYPE_SCRIPT)
             break;
-        if ((run->cmd->word >> 15) == 0) {
+        if ((run->cmd->code >> 15) == 0) {
             func_002B33D8(run);
             continue;
         }

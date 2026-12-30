@@ -8,6 +8,14 @@
 struct cScrVtx;
 struct cScrTexCfg;
 
+/* The draw context Gp_draw_poly4 takes. */
+typedef struct PolyCtx {
+    int mode;                           /* 0x00 */
+    char pad04[0x30 - 4];
+    long prim;                          /* 0x30 GS PRIM register value */
+    char pad38[0x48 - 0x38];
+} PolyCtx;
+
 /* Queue a four-vertex polygon packet; returns the packet, or 0 when the queue is full. */
 extern void *Gp_draw_poly4(void *v, int color, int count, void *ctx, int a5, int a6);
 

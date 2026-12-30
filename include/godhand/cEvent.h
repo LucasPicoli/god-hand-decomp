@@ -138,6 +138,9 @@ int func_00297BA8(void *ev, int cut);
 
 extern cEvent D_00586AF0;               /* the game's cEvent */
 
+/* Clear the first byte of the current cut's entry; self is not read. */
+void cEvent_clearCutEntry(cEvent *self);
+
 /* The object of that kind and number; self is not read. Its finder is a stripped hook. */
 struct cObj *cEvent_getObjPtr(cEvent *self, unsigned short kind, unsigned char no);
 

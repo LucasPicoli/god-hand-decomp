@@ -2983,6 +2983,7 @@ cActionButton_resetEntries = 0x001F72C0; // type:func
 func_001F7360 = 0x001F7360; // type:func
 Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0 = 0x001F75B0; // type:func
 cActionButton_updateEntries = 0x001F75D0; // type:func
+func_001F7680 = 0x001F7680; // type:func
 Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800 = 0x001F7800; // type:func
 cActionButton_set = 0x001F7858; // type:func
 cActionButton_setCommandList = 0x001F7900; // type:func

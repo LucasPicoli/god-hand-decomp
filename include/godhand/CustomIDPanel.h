@@ -64,6 +64,10 @@ typedef char IdUi_sub_check[((int)&((IdUi *)0)->sub == 0x980) ? 1 : -1];
 
 /* Constructor of the coliseum battle's panel; returns self. */
 IdUi *func_001F2708(IdUi *self);
+/* The first two animations: each does nothing while its flags bit (0, 1) is clear
+ * (001f2d60.c, 001f3118.c). */
+void func_001F2D60(IdUi *self);
+void func_001F3118(IdUi *self);
 /* Fade element 4 in, then pulse its alpha; nothing while flags bit 2 is clear (001f32a0.c). */
 void func_001F32A0(IdUi *self);
 

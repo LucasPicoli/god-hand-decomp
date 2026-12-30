@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_0030A650(void *, void *, float);
-extern void sceVu0RotMatrix(void *, void *, const void *);
 
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
@@ -44,7 +43,7 @@ void MtxInitRotVec(float *mtx, const cVec *rot, unsigned char order) {
         sceVu0RotMatrixY(mtx, mtx, rot->y);
         break;
     case 5:
-        sceVu0RotMatrix(mtx, mtx, rot);
+        sceVu0RotMatrix(mtx, mtx, &rot->x);
         break;
     }
 }

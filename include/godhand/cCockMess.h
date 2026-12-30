@@ -36,6 +36,10 @@ void func_0013F118(cCockMess *self);
  * cIDBase_getIDWork. Slot 0x1C of the method table at 0x41E138. */
 void cCockMess_refillEntries(cCockMess *self);
 
+/* Set the message number, the first entry's position and the third entry's base alpha;
+ * nothing while a number is already set. */
+void cCockMess_SetMessNo(cCockMess *self, unsigned short no, unsigned char a2, float x, float y);
+
 /* Give the first two entries the message number at 0x9C, unless it is COCKMESS_MESS_NONE, then
  * move the display (0013f070.c). */
 void UpdateLinkedFieldsAndMove_13F1C0(void *self);

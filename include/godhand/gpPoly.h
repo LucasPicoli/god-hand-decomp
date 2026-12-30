@@ -6,6 +6,9 @@
 #include "godhand/gsPacket.h"
 #include "godhand/sceVu0.h"
 #include "godhand/tim2.h"
+#include "godhand/cVecType.h"
+
+struct cScrTexCfg;
 
 /* A float read as its bit pattern (the Q of RGBAQ). */
 typedef union FloatBits {
@@ -59,6 +62,13 @@ typedef struct GpPolyG4Pkt {
         GsAd xyz;
     } vtx[4];                           /* 0x60 */
 } GpPolyG4Pkt;                          /* 0xE0 */
+
+/* Assembly (0x15C410): builds and queues a textured fan of the n vertices v; s[i] and t[i] are
+ * vertex i's ST data (0x15C6F4, 0x15C440, 0x15C7E0..0x15C80C). Returns the packet, or 0. The
+ * parameters are as func_00146328 passes them. */
+GpPolyFT4Pkt *func_0015C410(cVec *v, float *s, float *t, int n, unsigned int color, int arg5,
+                            void *tex, int drawMode, int arg8, struct cScrTexCfg *cfg,
+                            int colorNo, int fontNo);
 
 /* The two helpers: with the libvu0 calls written in the builders' loops, the compiler walks a
  * pointer through the output array where retail adds i * 16 to a kept base (0x15BF3C and 0x15BF90,

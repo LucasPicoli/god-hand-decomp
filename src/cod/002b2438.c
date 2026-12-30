@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/stepObj.h"
 
 extern void func_002B3078(void *a0);
-extern void StepObj_stepTimer(void *a0);
-extern void func_002B3D70(void *a0);
 extern void func_002B3EC8(void *a0);
 extern void ScriptRun_choiceWrap(void *a0);
 extern void PhaseJob_step(void *a0);
@@ -23,10 +22,10 @@ void func_002B2438(char *a0)
         func_002B3078(a0);
         break;
     case 2:
-        StepObj_stepTimer(a0);
+        StepObj_stepTimer((ScriptStepObj *)a0);
         break;
     case 3:
-        func_002B3D70(a0);
+        func_002B3D70((ScriptStepObj *)a0);
         break;
     case 4:
         func_002B3EC8(a0);

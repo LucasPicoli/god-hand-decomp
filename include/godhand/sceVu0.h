@@ -51,6 +51,8 @@ void func_0030A548(void *dst, const void *src);
 void sceVu0CopyVector(void *v0, void *v1);
 /* m0 = m1 turned by ry about the y axis. */
 void sceVu0RotMatrixY(void *m0, void *m1, float ry);
+/* dst = src turned by ang[0], ang[1] and ang[2] (0030a870.c). */
+void sceVu0RotMatrix(void *dst, void *src, const float *ang);
 /* m0 = m1 turned by rx; sceVu0RotMatrix applies rot[0] with it (0x30A870). */
 void func_0030A700(void *m0, void *m1, float rx);
 /* m0 = the inverse of the rigid-body matrix m1. */

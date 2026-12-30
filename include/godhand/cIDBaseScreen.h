@@ -66,7 +66,7 @@ typedef struct cIDBaseScreen {
     char unk424[0xC];
     cIDBaseScreenRow extraA;            /* 0x430 */
     cIDBaseScreenRow extraB;            /* 0x480 */
-    unsigned short timer;               /* 0x4D0 */
+    short timer;                        /* 0x4D0 read with lh (0x1463F0) */
 } cIDBaseScreen;
 
 typedef char cIDBaseScreen_row_check[((int)&((cIDBaseScreen *)0)->row == 0x100) ? 1 : -1];

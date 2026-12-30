@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/stepObj.h"
 
 extern void func_002B45D0(void *self);
 extern void func_002B45D8(void *self);
@@ -13,21 +14,9 @@ typedef struct FrameClock {
 
 extern FrameClock *D_003C23A4;
 
-typedef struct StepObj {
-    char unk00[0xD];
-    unsigned char state;                /* 0xD */
-    char unk0E[6];
-    unsigned int flags;                 /* 0x14 */
-    char unk18[0x1C];
-    int wait;                           /* 0x34 */
-    char unk38[0x30];
-    int timer;                          /* 0x68 */
-    float rate;                         /* 0x6C */
-} StepObj;
-
 /* Runs the object's start step once, then its per-frame step; advances the timer by the frame length (times 10 while the fast mode is on and no wait is set). */
 __attribute__((section(".text.StepObj_stepTimer")))
-void StepObj_stepTimer(StepObj *self) {
+void StepObj_stepTimer(ScriptStepObj *self) {
     int add;
 
     switch (self->state) {

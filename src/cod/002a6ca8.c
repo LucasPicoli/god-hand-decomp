@@ -9,16 +9,7 @@
 #include "godhand/cGame.h"
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
-
-/* The draw context Gp_draw_poly4 takes. */
-typedef struct PolyCtx {
-    int mode;                           /* 0x00 */
-    char pad04[0x30 - 4];
-    long prim;                          /* 0x30 GS PRIM register value */
-    char pad38[0x48 - 0x38];
-} PolyCtx;
-
-extern void *Gp_draw_poly4(cVec *v, int color, int count, PolyCtx *ctx, int a5, int a6);
+#include "godhand/drawPrim.h"
 
 /* While the disc state is counting down, draw a black full-screen quad each frame.
  * The caller passes the game object; it is not read. */
