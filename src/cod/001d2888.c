@@ -6,10 +6,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/cFilterTag.h"
 #include "godhand/gsPacket.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern unsigned int D_00747A84;
 extern long D_00747640;
-extern unsigned char *D_003C23A4;
 extern void SetFlagEntries5And6_1D5650(void *a0, int a1);
 extern void SetBlendField2CC_1D5AE8(void *a0, int a1);
 extern void SetFlagEntries7And8_1D5610(void *a0, int a1);
@@ -65,7 +65,8 @@ void func_002B3EC8(unsigned char *a0)
     }
     if (D_00747640 & 0x10000000L) {
         k = *(short *)(s0 + 0x94);
-        *(short *)(D_003C23A4 + 0xBEC) = k;
+        /* (char *): cMessage has no member here, so the field is written by raw offset */
+        *(short *)((char *)D_003C23A4 + 0xBEC) = k;
         cSnd_SeCallGlobal(s0, 0, 0x15E, 0);
         *(int *)(s0 + 0x14) = *(int *)(s0 + 0x14) & ~1;
         *(int *)(s0 + 0x14) = *(int *)(s0 + 0x14) & ~0x20;

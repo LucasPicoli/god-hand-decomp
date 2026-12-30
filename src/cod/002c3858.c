@@ -3,13 +3,13 @@
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void cTaskPool_killAll(cTaskManager *task);
 extern void cCamManager_setMotCamera(void *a0, int a1);
 extern void cMotCamera_setMotion(void *a0, int a1, int a2, int a3, float f12, int t0, int t1);
 extern void cCamera_move(void *a0);
 extern void cPlCamera_setCamUpdate(void *a0, int a1);
-extern int D_003C23A4;
 extern void cMessage_deleteMessNo(int a0, int a1);
 extern void setPlayerPos(void *p, float w);
 extern int SearchCameraData(const char *name);
@@ -89,7 +89,8 @@ __attribute__((section(".text.cScenario_endMess")))
 /* Close the message this scenario put up, if any. */
 void cScenario_endMess(cScenario *self) {
     if (self->messNo != SCENARIO_NO_MESS) {
-        cMessage_deleteMessNo(D_003C23A4, self->messNo);
+        /* (int): cMessage_deleteMessNo takes it as an int */
+        cMessage_deleteMessNo((int)D_003C23A4, self->messNo);
         self->messNo = SCENARIO_NO_MESS;
     }
 }

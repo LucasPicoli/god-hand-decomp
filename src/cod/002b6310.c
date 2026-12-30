@@ -3,12 +3,11 @@
 #include "godhand/adxPly.h"
 #include "godhand/ac3Hdr.h"
 #include "godhand/sjFeedCtl.h"
+#include "godhand/globals.h"
+#include "godhand/mwsfsvr.h"
 
-extern void (*D_003FC7AC)(int, const char *);
-extern int D_003FC7B0;
 extern void NoOp_33E6A8(int a0);
 extern int NoOp_33E6B0(void);
-extern int *GetD003EC7E0_3452B0(int a0);
 extern void Obj3290_Tramp_0033E6A8_9070(int a0);
 extern int Obj3290_Tramp_0033E6B0_9088(void);
 
@@ -35,7 +34,8 @@ void ADXT_Stop(AdxPly *adxt) {
 
 __attribute__((section(".text.MWSFLIB_SetErrCode")))
 int MWSFLIB_SetErrCode(int a0) {
-    int *p = GetD003EC7E0_3452B0(a0);
+    /* (int *): 0x68 is inside MwsfsvrWork's unnamed bytes */
+    int *p = (int *)GetD003EC7E0_3452B0();
     *(int *)((char *)p + 0x68) = a0;
     return a0;
 }

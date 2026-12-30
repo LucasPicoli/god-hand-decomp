@@ -5,11 +5,9 @@
 #include "godhand/motion.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
@@ -36,7 +34,7 @@ __attribute__((section(".text.func_00244708"))) void func_00244708(cEm00 *self)
             cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x64, (cObj *)self, 0, 0, 0, 0);
             self->step++;
         case 1: {
-            float *p = (float *)(*(char **)(Getplayer() + 0xF0));
+            float *p = &Getplayer()->pos->x;
             if (&buf.x != p) {
                 buf.x = p[0];
                 buf.y = p[1];
@@ -88,7 +86,8 @@ __attribute__((section(".text.func_001CEF28"))) void func_001CEF28(cEm00 *self)
             self->step++;
         case 1:
             moveMotion(self);
-            if (capVu0MagnitudeSqXZ(*(void **)(Getplayer() + 0xF0), (void *)self->pos) < 4.0f)
+            /* (const float *): a cVec is four floats */
+            if (capVu0MagnitudeSqXZ((const float *)(Getplayer()->pos), (void *)self->pos) < 4.0f)
                 self->unk568 = 1;
             if (self->unk568 != 0) {
                 t = *(float *)((char *)self + 0x674) - sp;

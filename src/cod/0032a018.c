@@ -1,6 +1,6 @@
 #include "godhand/adxPly.h"
 #include "godhand/adxsjd.h"
-extern int Obj3260_Tramp_003383B0_D358(int);
+#include "godhand/ps2rna.h"
 
 __attribute__((section(".text.adxt_GetTimeSfreq2")))
 void adxt_GetTimeSfreq2(AdxPly *adxt, int *pos, int *rate)
@@ -11,7 +11,7 @@ void adxt_GetTimeSfreq2(AdxPly *adxt, int *pos, int *rate)
     if ((unsigned int)(stat - ADXT_STAT_PLAYING) < 2) {
         *rate = Obj3270_GetVia4_Obj33C8_14_7788(adxt->sjd);
         t = Obj3270_GetField_2C(adxt->sjd);
-        n = Obj3260_Tramp_003383B0_D358((int)adxt->rna);
+        n = Obj3260_Tramp_003383B0_D358(adxt->rna);
         *pos = t - (n - adxt->sub + adxt_GetNumSmplObuf(adxt, 0)) + adxt->base;
     } else if ((signed char)stat == ADXT_STAT_PLAYEND) {
         *pos = Obj3270_GetVia4_Obj33C8_18_77E8(adxt->sjd);

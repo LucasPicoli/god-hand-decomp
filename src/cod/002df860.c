@@ -3,8 +3,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cloth.h"
 #include "godhand/cEmLinked.h"
-
-extern void MtxInitRotY(void *a0, float angle);
+#include "godhand/mtx.h"
 
 #define EM_CLOTH_DRIFT_FIRST  0x270     /* enemy numbers 0x270..0x274 */
 #define EM_CLOTH_DRIFT_LAST   0x274
@@ -22,7 +21,8 @@ void EmClothMove(int emNo, cObj *self, PEN_INFO *pen, CLOTH_INFO *cloth)
     cVec_zero(&drift);
     if (emNo <= EM_CLOTH_DRIFT_LAST) {
         if (emNo >= EM_CLOTH_DRIFT_FIRST) {
-            MtxInitRotY(mtx, self->rot.y);
+            /* (float *): mtx is a float array here; MtxInitRotY takes a float * */
+            MtxInitRotY((float *)mtx, self->rot.y);
             drift.x = 0.02f;
             drift.y = 0.02f;
             drift.z = -0.02f;

@@ -4,6 +4,7 @@
 #include "godhand/Slot1.h"
 #include "godhand/SlotUi.h"
 #include "godhand/gameWork.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void Slot1_blinkMarkTick(int a0);
 extern void Slot1_updateMarkAt4A8(int a0);
@@ -12,7 +13,6 @@ extern void Slot1_updateMarkAt4C0(int a0);
 extern void func_001E4610(int a0);
 extern void func_001E79E8(int a0);
 extern void func_001E7EA0(int a0);
-extern void CustomIDWork_SetNumber(int a0, int a1);
 
 __attribute__((section(".text.func_001E0210")))
 void func_001E0210(Slot1 *self)
@@ -37,7 +37,8 @@ void func_001E0210(Slot1 *self)
     func_001E7EA0(a0 + 0x160);
     func_001E7EA0(a0 + 0x268);
     v = cCoreSave_getGold(&D_00569B70);
-    CustomIDWork_SetNumber(a0 + 0x520, v);
+    /* (CustomIDWork *): the CustomIDWork at 0x520 */
+    CustomIDWork_SetNumber((CustomIDWork *)(a0 + 0x520), v);
     func_001E73C0(&self->ui);
     func_001E7440((char *)&self->ui);  /* it is defined on char * */
     if (D_00747A2C.unk00 & 0x200)

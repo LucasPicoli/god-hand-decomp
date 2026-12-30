@@ -1,4 +1,5 @@
 #include "godhand/globals.h"
+#include "godhand/sfdSys.h"
 typedef struct {
     char pad0[0x4C];
     int chbuf; /* 0x4C */
@@ -7,7 +8,6 @@ typedef struct {
     int work; /* 0x58 */
 } ChMgr;
 extern ChMgr D_00766CE8;
-extern void UTY_MemsetDword(int dst, int c, int n);
 extern void func_0036C438(int pool, int size);
 extern void UTY_MemcpyDword(ChMgr *mgr, char *name, unsigned int n);
 
@@ -18,7 +18,8 @@ void mpvlib_InitWork(int num, int addr)
     int chbuf;
     int pool;
 
-    UTY_MemsetDword(work, 0, (num * 0x118) + 0x800);
+    /* (void *): work holds the address as an int */
+    UTY_MemsetDword((void *)work, 0, (num * 0x118) + 0x800);
     chbuf = work + num * 0x440;
     pool = chbuf + 0x420;
     func_0036C438(pool, 0x1BE0);

@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 /* 0x37E908, file browser: open the picked .adx in the current slot and start it. */
 #include "godhand/menuCtl.h"
+#include "godhand/adxPly.h"
 
 extern const char D_0045C208[];                 /* "" */
 #define STDSTRING_EMPTY D_0045C208
 #include "godhand/StdStringInl.h"
 
-extern void ADXT_SetOutVol(int, int);
 extern void func_0032A6D0(int, int, int);        /* ADXT_SetOutPan */
 extern void ADXT_StartFname(int, const char *);
 extern unsigned short D_003F2060[];              /* output volume by index, 127 the loudest */
@@ -41,7 +41,7 @@ void func_0037E908(MenuCtl *self)
     }
     slot->unk06 = 127;
     slot->unk04 = D_003F2060[slot->unk06];
-    ADXT_SetOutVol(info->handle, slot->unk04);
+    ADXT_SetOutVol((AdxPly *)info->handle, slot->unk04); /* (AdxPly *): handle holds it as an int */
     slot->unk08 = -128;
     slot->unk0A = -128;
     func_0032A6D0(info->handle, 0, slot->unk08);

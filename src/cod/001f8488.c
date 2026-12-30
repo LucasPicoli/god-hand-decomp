@@ -5,14 +5,12 @@
 #include "godhand/vu0.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cloth.h"
+#include "godhand/player.h"
+#include "godhand/cModelFn.h"
 
-extern cHeatSys D_005CB000;
-extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float range);
-extern void cHeatSys_SetHeatGage(cHeatSys *self, float gage);
 extern void func_002A9C90(cHeatSys *self, float range);
 extern void cModel_ScrollTexture(cObjSimple *self, float dt);
 extern void cObjSimple_FollowParent(cObjSimple *self);
-extern void cModel_calcParts(cObjSimple *self);
 extern void cObjSimple_MoveBust(cObjSimple *self);
 extern void cObjSimple_MoveRing(cObjSimple *self);
 
@@ -70,7 +68,7 @@ void cObjSimple_Update(cObjSimple *self)
     cModel_ScrollTexture(self, 1.0f);
     if (self->parentOn)
         cObjSimple_FollowParent(self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cObjSimple starts with cModel's fields */
     if (self->kageObj)
         cObjBase_KageDraw((cObjBase *)self);
     if (self->pendulumOn)

@@ -3,6 +3,7 @@
 #include "godhand/menuCtl.h"
 #include "godhand/heapArena.h"
 #include "godhand/sceFs.h"
+#include "godhand/adxPly.h"
 
 extern const char D_0045C208[];                 /* "" */
 #define STDSTRING_EMPTY D_0045C208
@@ -10,7 +11,6 @@ extern const char D_0045C208[];                 /* "" */
 #include "godhand/newlibStdio.h"
 
 extern void func_00385A20(void *);
-extern void ADXT_SetOutVol(int, int);
 extern void func_0032A6D0(int, int, int);        /* ADXT_SetOutPan */
 extern void func_0032BDC0(int, void *, int);
 extern unsigned short D_003F2060[];              /* output volume by index, 127 the loudest */
@@ -90,7 +90,7 @@ void func_0037F4F8(MenuCtl *self)
     }
     list->unk06 = 127;
     list->unk04 = D_003F2060[list->unk06];
-    ADXT_SetOutVol(info->handle, list->unk04);
+    ADXT_SetOutVol((AdxPly *)info->handle, list->unk04); /* (AdxPly *): handle holds it as an int */
     list->unk08 = -128;
     list->unk0A = -128;
     func_0032A6D0(info->handle, 0, list->unk08);

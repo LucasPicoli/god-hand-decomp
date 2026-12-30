@@ -3,9 +3,9 @@
 #include "include_asm.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/cModelFn.h"
 
 extern void func_001CF3A8(void *a0);
-extern void cModel_calcParts(void *a0);
 
 static inline void cpy3(float *d, float *s)
 {
@@ -50,7 +50,7 @@ void cOmWeapon_setParent(cOmWeapon *self, cGameObj *par, unsigned int idx, const
     self->unk664 = 0;
     self->base.phase = 1;
     func_001CF3A8(self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
     cCollisionScroll_SetCollEnableByName(&D_005CAE50, self->base.modelHandle, 0);
     if (self->base.actorId != 0x369) return;
     if (par == 0) return;

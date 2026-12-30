@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
-
-extern void MEM_Copy(int a0, int a1, int a2);
+#include "godhand/sfdSys.h"
 
 __attribute__((section(".text.sfmps_SetMpsRaw")))
-void sfmps_SetMpsRaw(int a0, int a1, int a2, int a3) {
+void sfmps_SetMpsRaw(int a0, int a1, const void *a2, int a3) {
     int buf[8];
     char *s0;
     char *p;
@@ -29,5 +28,5 @@ void sfmps_SetMpsRaw(int a0, int a1, int a2, int a3) {
     } else {
         return;
     }
-    MEM_Copy((int)q, a2, n);
+    MEM_Copy(q, a2, n);
 }

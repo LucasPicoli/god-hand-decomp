@@ -7,10 +7,10 @@
 #include "godhand/criFs.h"
 #include "godhand/iopReq.h"
 #include "godhand/criAix.h"
+#include "godhand/sftim.h"
 
 /* cygnus-2.96 matched TU. */
 
-extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int a0);
 extern void sfply_ExecOne(int a0);
 extern void Forward33E6A8_324880(void);
@@ -51,7 +51,7 @@ int MWSST_CreateCoreHn(int a0, int a1, int a2) {
 
 __attribute__((section(".text.SFAOAP_SetSpeed")))
 void SFAOAP_SetSpeed(int a0, int a1) {
-    if (GetArrayElemA0C_35A1C8(a0, 6) != 0) {
+    if (GetArrayElemA0C_35A1C8((void *)a0, 6) != 0) { /* (void *): a0 holds the address as an int */
         int *p = *(int**)((char*)a0 + 0x2114);
         void (*fn)(int, int) = (void (*)(int, int))p[5];
         if (fn != 0)

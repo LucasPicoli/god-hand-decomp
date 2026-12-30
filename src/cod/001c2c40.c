@@ -3,10 +3,10 @@
 #include "godhand/cEm00.h"
 #include "godhand/CustomIDWork.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cMessage.h"
 
 extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
-extern void CustomIDWork_SetNumber(CustomIDWork *self, int number);
-extern void CustomIDWork_SetOffsetPosX(CustomIDWork *self, int x);
 
 /* A message window as a node of the used and free lists. */
 typedef struct MsgNode {
@@ -25,8 +25,6 @@ typedef struct MsgMgr {
 
 extern void cMessageWin_close(MsgNode *win);
 
-extern void func_002B22E8(MsgNode *node, MsgNode *prev, MsgNode *next, short val, unsigned short id);
-
 /* cMessage_releaseWin: take a window off the used list (advancing the head when it is first), close it and
  * push it on the free list. Returns the window that followed it. */
 __attribute__((section(".text.cMessage_releaseWin")))
@@ -37,8 +35,10 @@ MsgNode *cMessage_releaseWin(MsgMgr *self, MsgNode *win)
         self->used = win->next;
     }
     cMessageWin_close(win);
-    next = func_002B2318(win);
-    func_002B22E8(win, 0, self->freeList, 0, 0);
+    /* (MsgNode *): the function returns a cMessageWin *; (cMessageWin *): MsgNode is this file's
+       own type for the cMessageWin */
+    next = (MsgNode *)func_002B2318((cMessageWin *)win);
+    func_002B22E8((cMessageWin *)win, 0, (cMessageWin *)self->freeList, 0, 0);
     self->freeList = win;
     return next;
 }

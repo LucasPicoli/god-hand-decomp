@@ -1,12 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/adxPly.h"
+#include "godhand/sftim.h"
 
 extern void ADXT_SetSvrFreq(void *a0, int a1);
-extern void func_00329D38(void *a0, int a1);
 extern void sfadxt_GetTime(void);
 extern void SFTIM_SetTimeFn(void *a0, int a1, int a2);
-extern void SFSET_SetCond(void *a0, int a1, int a2);
 extern void func_00335CD8(int a0);
 extern void func_003355C0(void *a0, int a1);
 extern void func_00335CE0(void);
@@ -23,7 +23,7 @@ void PL2ENC_SetFrequency(void *enc, int sfreq) {
 }
 
 __attribute__((section(".text.MWADX_StartSj")))
-void MWADX_StartSj(void *obj, int a1) {
+void MWADX_StartSj(void *obj, SjObj *a1) {
     ADXT_SetSvrFreq(obj, 0x14);
     func_00329D38(obj, a1);
 }

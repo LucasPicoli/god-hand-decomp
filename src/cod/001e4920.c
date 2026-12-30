@@ -7,16 +7,15 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/SlotUi.h"
 #include "godhand/gameWork.h"
+#include "godhand/cScenario.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
-extern char *D_003C2F84;
 extern void Slot2_Execute(void);
-extern void *cMessage_getMessageAddr(void *mgr, int id);
 extern void *cMessage_getRubyAddr(void *mgr, int id);
 extern void cMessDrawFont_setBodyData(cMessDrawFont *a0, void *a1, void *a2, void *a3);
 extern void cMessDrawFont_setRubyData(cMessDrawFont *a0, void *a1, void *a2);
 extern void cMessDrawFont_setDrawCounter(cMessDrawFont *a0, int a1, int a2);
-extern void *D_003C23A4;
 extern void Slot2_blinkMark(Slot2 *a0);
 extern void Slot2_updateLineMark1(Slot2 *a0);
 extern void Slot2_updateLineMark2(Slot2 *a0);
@@ -24,7 +23,6 @@ extern void Slot2_updateLineMark3(Slot2 *a0);
 extern void Slot2_blinkMarkSet(Slot2 *a0);
 extern void func_001E79E8(void *a0);
 extern void func_001E8830(void *a0);
-extern void CustomIDWork_SetNumber(void *a0, int a1);
 extern void func_001E6938(Slot2 *a0);
 
 /* Slot2 action-button handler: reset the slot's entity state, then run the
@@ -127,7 +125,8 @@ void Slot2_update(Slot2 *self) {
     func_001E8830(&self->reel[1]);
     func_001E8830(&self->reel[2]);
     t = cCoreSave_getGold(&D_00569B70);
-    CustomIDWork_SetNumber(self->customId, t);
+    /* (CustomIDWork *): self->customId is a char array here */
+    CustomIDWork_SetNumber((CustomIDWork *)self->customId, t);
     func_001E73C0(layer);
     func_001E7440(layer);
     if (D_00747A2C.unk00 & 0x200) {

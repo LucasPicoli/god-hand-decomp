@@ -1,7 +1,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/CustomIDWork.h"
-
-extern void CustomIDWork_ResetColorAnim(void *p);
+#include "godhand/CustomIDPanel.h"
 
 __attribute__((section(".text.SetBlendField5F4_1C2C00")))
 void SetBlendField5F4_1C2C00(void *a0)
@@ -34,7 +33,8 @@ void SetBlendField5B4_1D57A0(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x5B4), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x5B4);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x5B4));
     }
 }
 
@@ -49,7 +49,8 @@ void SetBlendField4BC_1D5848(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x4BC), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x4BC);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x4BC));
     }
 }
 
@@ -64,7 +65,8 @@ void SetBlendField6AC_1D58F0(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x6AC), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x6AC);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x6AC));
     }
 }
 
@@ -79,7 +81,8 @@ void SetBlendField105C_1D5998(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x105C), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x105C);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x105C));
     }
 }
 
@@ -94,7 +97,8 @@ void SetBlendField3C4_1D5A40(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x3C4), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x3C4);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x3C4));
     }
 }
 
@@ -109,7 +113,8 @@ void SetBlendField2CC_1D5AE8(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x2CC), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x2CC);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x2CC));
     }
 }
 
@@ -124,7 +129,8 @@ void SetBlendField820_1D5B90(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x820), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x820);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x820));
     }
 }
 
@@ -139,7 +145,8 @@ void SetBlendField1D4_1DDB10(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x1D4), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x1D4);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x1D4));
     }
 }
 
@@ -154,7 +161,8 @@ void SetBlendField348_1DDBB8(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x348), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x348);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x348));
     }
 }
 
@@ -169,7 +177,8 @@ void SetBlendField4BCColor_1DDC60(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x4BC), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x4BC);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x4BC));
     }
 }
 
@@ -184,6 +193,7 @@ void SetBlendField630_1DDD08(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x630), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x630);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x630));
     }
 }

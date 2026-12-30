@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern int Forward349480_349468(int a0);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
 extern long long SFBUF_UpdateFlowCnt(long long, int);
-extern int GetArrayElemA0C_35A1C8(int a0, int a1);
 
 /* MATCH via cygnus-2.96. */
 
@@ -34,8 +34,8 @@ void sfmps_UpdateFlowCnt(int *a0) {
 
 
 __attribute__((section(".text.sfmps_SetOption")))
-int sfmps_SetOption(int a0) {
-    int e = **(int **)(a0 + 0x1F7C);
+int sfmps_SetOption(void *a0) {
+    int e = **(int **)((char *)a0 + 0x1F7C);
     int r55 = GetArrayElemA0C_35A1C8(a0, 0x55);
     int r56 = GetArrayElemA0C_35A1C8(a0, 0x56);
     return MPS_SetSystemFn(e, r55, r56);

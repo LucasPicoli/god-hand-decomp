@@ -2,6 +2,7 @@
  * for the current 0x48-byte page, then refresh the selected entry's model info (and the ADX stream counters when the
  * 0x3 toggle is on) and redraw the window frame. */
 #include "godhand/menuCtl.h"
+#include "godhand/adxPly.h"
 extern void func_00380DC0(MenuCtl *a0);
 extern int MenuCtl_pollStreamAndRefresh(void *a0, void *a1, void *a2);
 extern void func_00380F10(void *a0, void *a1, void *a2);
@@ -11,7 +12,6 @@ extern void func_00381010(MenuCtl *a0, MenuPad *a1, unsigned char a2);
 extern void func_00381070(void *a0, void *a1);
 extern void func_00381478(void *a0);
 extern void func_00380678(void *a0, int a1, int a2, int a3, int a4);
-extern int GuardedCall_00329FD0_329F98(int a0);
 extern void func_0032A160(int a0, int *a1, void *a2);
 extern int func_0032B6E0(int a0);
 extern float func_0032AE10(int a0);
@@ -62,7 +62,8 @@ int func_003808A0(MenuCtl *self, MenuPad *arg)
         func_00381070(self, arg);
         slot = &self->slot[self->slotNo];
         if (snd->handle != 0)
-            slot->status = GuardedCall_00329FD0_329F98(snd->handle);
+            /* (AdxPly *): handle holds it as an int */
+            slot->status = GuardedCall_00329FD0_329F98((AdxPly *)snd->handle);
         else
             slot->status = -1;
         if (slot->status >= 0) {

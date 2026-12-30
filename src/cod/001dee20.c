@@ -4,11 +4,9 @@
 #include "godhand/cCamManager.h"
 #include "godhand/PanelObj.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/CustomIDPanel.h"
 
-extern int CustomIDWork_SetNumber();
-extern int CustomIDWork_ResetColorAnim();
 extern int cCamManager_setSubScrCamera();
-extern int CustomIDWork_SetDisp();
 
 /* clone */
 
@@ -42,7 +40,8 @@ void func_001DF048(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x158), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x158);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x158));
     }
 }
 
@@ -61,7 +60,8 @@ void func_001DF0F0(void *a0, int a1, int a2)
         CustomIDWork_SetColorAnimSin((CustomIDWork *)((char *)a0 + 0x250), COL_FROM_WORD(x),
                                      COL_FROM_WORD(y), 3);
     } else {
-        CustomIDWork_ResetColorAnim((char *)a0 + 0x250);
+        /* (CustomIDWork *): the same record */
+        CustomIDWork_ResetColorAnim((CustomIDWork *)((char *)a0 + 0x250));
     }
 }
 
@@ -149,21 +149,25 @@ void func_001E7470(char *a0, int a1, int a2)
 		if (a1 == 0xA) {
 			p = a0 + 0x50;
 			for (i = 0x9; i >= 0; i--) {
-				CustomIDWork_SetDisp(p, 1);
+				/* (CustomIDWork *): p is a char * here, for its raw offsets */
+				CustomIDWork_SetDisp((CustomIDWork *)p, 1);
 				p += 0x7C;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x50), 1);
+			/* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x50 */
+			CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x50)), 1);
 		}
 	} else {
 		if (a1 == 0xA) {
 			p = a0 + 0x50;
 			for (i = 0x9; i >= 0; i--) {
-				CustomIDWork_SetDisp(p, 0);
+				/* (CustomIDWork *): p is a char * here, for its raw offsets */
+				CustomIDWork_SetDisp((CustomIDWork *)p, 0);
 				p += 0x7C;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x50), 0);
+			/* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x50 */
+			CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x50)), 0);
 		}
 	}
 }
@@ -181,21 +185,25 @@ void func_001E7538(char *a0, int a1, int a2)
 		if (a1 == 0x2) {
 			p = a0 + 0x580;
 			for (i = 0x1; i >= 0; i--) {
-				CustomIDWork_SetDisp(p, 1);
+				/* (CustomIDWork *): p is a char * here, for its raw offsets */
+				CustomIDWork_SetDisp((CustomIDWork *)p, 1);
 				p += 0x7C;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x580), 1);
+			/* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x580 */
+			CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x580)), 1);
 		}
 	} else {
 		if (a1 == 0x2) {
 			p = a0 + 0x580;
 			for (i = 0x1; i >= 0; i--) {
-				CustomIDWork_SetDisp(p, 0);
+				/* (CustomIDWork *): p is a char * here, for its raw offsets */
+				CustomIDWork_SetDisp((CustomIDWork *)p, 0);
 				p += 0x7C;
 			}
 		} else {
-			CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x580), 0);
+			/* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x580 */
+			CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x580)), 0);
 		}
 	}
 }

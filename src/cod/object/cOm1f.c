@@ -1,7 +1,6 @@
 /* TU: cOm1f [object] - recovered C++ class. */
 #include "godhand/cOm1f.h"
-
-extern void cModel_calcParts(cOm1f *self);
+#include "godhand/cModelFn.h"
 
 /* Switch between the two set types: clear the child's mesh flag bits and
  * rebuild the parts, then show the mesh layer for the type and (type 0)
@@ -12,7 +11,7 @@ void cOm1f_changeSetType(cOm1f *self, int type) {
     if (cOmBase_childAt(&self->base, (int *)frame, 1) != 0) {
         ((cOm1fChild *)cOmBase_childAt(&self->base, (int *)frame, 1))->meshFlags &= ~COM1F_CHILD_FLAG_A;
         ((cOm1fChild *)cOmBase_childAt(&self->base, (int *)frame, 1))->meshFlags &= ~COM1F_CHILD_FLAG_B;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOm1f starts with cModel's fields */
     }
     switch (type) {
     case 0:

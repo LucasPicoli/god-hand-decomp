@@ -10,13 +10,15 @@
 #include "godhand/cDvd.h"
 #include "godhand/cIDManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/cCamManager.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/cCollisionSolid.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
-extern char *D_005CAFF0;
 extern void func_001582A0(void *self, void *link, float f12, float f13, int a2, int a3, int t0);
 extern void cParts_setRotationOrder(void *self, int order);
-extern void cModel_calcParts(void *self);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern char D_005E6900[];
@@ -66,9 +68,6 @@ typedef struct DataPair {
     void *tex;                          /* 0xC */
 } DataPair;
 
-extern DataPair *D_003C23A4;
-
-
 #define MENU_TIMER_INIT  900
 
 typedef struct MenuObj {
@@ -81,8 +80,10 @@ typedef struct MenuObj {
 __attribute__((section(".text.cMenu_loadDataTables")))
 void cMenu_loadDataTables(MenuObj *self) {
     GameWork *sys = &D_007474A0;
-    D_003C23A4->data = SearchData(sys->langData, D_0044B100, 0);
-    D_003C23A4->tex = SearchData(sys->langData, D_0044B100, 1);
+    /* (DataPair *): the message manager's words at 0x0 and 0xC */
+    ((DataPair *)D_003C23A4)->data = SearchData(sys->langData, D_0044B100, 0);
+    /* (DataPair *): the message manager's words at 0x0 and 0xC */
+    ((DataPair *)D_003C23A4)->tex = SearchData(sys->langData, D_0044B100, 1);
     self->timer = MENU_TIMER_INIT;
     self->state = 0;
 }
@@ -117,7 +118,7 @@ void PartObj_refresh(PartObj *self) {
             func_001582A0(self, self->link, 1.0f, 0.0f, 0, 0, 0);
         if ((self->flags & PART_FLAG_FOLLOW) != 0) {
             float *dst = self->pos;
-            float *src = (float *)(D_005CAFF0 + 0x220);
+            float *src = &D_005CAFF0->rot.x;
             if (dst != src) {
                 dst[0] = src[0];
                 dst[1] = src[1];
@@ -125,7 +126,8 @@ void PartObj_refresh(PartObj *self) {
             }
             cParts_setRotationOrder(self, 4);
         }
-        cModel_calcParts(self);
+        /* (cModel *): PartObj is a view of a model's fields */
+        cModel_calcParts((cModel *)self);
     }
 }
 
@@ -180,11 +182,6 @@ void GiveOwner_createGiveVolumes(GiveOwner *self) {
 #define DROP_UP     1.0f
 #define DROP_DOWN   11.0f
 #define GROUNDED    0x2
-
-
-extern int ChkLine(void *a0, void *a1, void *a2, void *a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
 
 #define FRAME ((char *)&pos - 0x30)
 

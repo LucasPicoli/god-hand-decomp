@@ -3,10 +3,9 @@
 #include "godhand/ColiseumEmDisp.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/DogRace.h"
+#include "godhand/CustomIDPanel.h"
 
 extern int cIDBase_release();
-extern int CustomIDWork_SetDisp();
-extern int CustomIDWork_SetNumber();
 
 /* clone */
 
@@ -91,7 +90,10 @@ void func_001F4758(void *a0)
 
 
 __attribute__((section(".text.func_001F4B78")))
-void func_001F4B78(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x158); }
+void func_001F4B78(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x158 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x158), number);
+}
 
 /* clone */
 
