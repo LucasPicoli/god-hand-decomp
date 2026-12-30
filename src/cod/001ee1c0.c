@@ -1,8 +1,7 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 #include "godhand/cIDManager.h"
 #include "godhand/cObjBase.h"
-
-extern void CustomIDWork_SetDisp(char *p, int v);
+#include "godhand/CustomIDPanel.h"
 
 __attribute__((section(".text.Add_nullspeed")))
 void Add_nullspeed(cObjBase *self)
@@ -33,19 +32,23 @@ void SetCustomIDDispOneOrAll_1EE1C0(char *a0, int a1, int a2)
         if (a1 == 0x1D) {
             for (i = 0; i < 0x1D; i++) {
                 if (i != 0)
-                    CustomIDWork_SetDisp(a0 + 0x60 + i * 0x7C, 1);
+                    /* (CustomIDWork *): the CustomIDWork at 0x60 + i * 0x7C */
+                    CustomIDWork_SetDisp((CustomIDWork *)(a0 + 0x60 + i * 0x7C), 1);
             }
         } else if (a1 != 0) {
-            CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x60), 1);
+            /* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x60 */
+            CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x60)), 1);
         }
     } else {
         if (a1 == 0x1D) {
             for (i = 0; i < 0x1D; i++) {
                 if (i != 0)
-                    CustomIDWork_SetDisp(a0 + 0x60 + i * 0x7C, 0);
+                    /* (CustomIDWork *): the CustomIDWork at 0x60 + i * 0x7C */
+                    CustomIDWork_SetDisp((CustomIDWork *)(a0 + 0x60 + i * 0x7C), 0);
             }
         } else if (a1 != 0) {
-            CustomIDWork_SetDisp(a0 + (a1 * 0x7C + 0x60), 0);
+            /* (CustomIDWork *): the CustomIDWork at a1 * 0x7C + 0x60 */
+            CustomIDWork_SetDisp((CustomIDWork *)(a0 + (a1 * 0x7C + 0x60)), 0);
         }
     }
 }

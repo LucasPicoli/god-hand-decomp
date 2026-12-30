@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/CustomIDWork.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetOffsetPosX(void *a0, int a1);
-extern void CustomIDWork_SetMoveOffsetPosX(void *a0, int a1, int a2, int a3);
 extern void SetFlagOnEntries7C_1D51B8(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
@@ -18,19 +17,23 @@ void func_001D6850(void *a0, int a1, int a2, int a3) {
     switch (a1 & 0xFFFF) {
     default:
     case 0:
-        CustomIDWork_SetOffsetPosX(s0 + 0xC00, -0x1C2);
+        /* (CustomIDWork *): the CustomIDWork at 0xC00 */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + 0xC00), -0x1C2);
         SetFlagOnEntries7C_1D51B8(s0, 0x18, 0);
         break;
     case 1:
-        CustomIDWork_SetOffsetPosX(s0 + 0xC00, 0);
+        /* (CustomIDWork *): the CustomIDWork at 0xC00 */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + 0xC00), 0);
         SetFlagOnEntries7C_1D51B8(s0, 0x18, 1);
         break;
     case 2:
-        CustomIDWork_SetMoveOffsetPosX(s0 + 0xC00, -0x1C2, 0, 0x14);
+        /* (CustomIDWork *): the CustomIDWork at 0xC00 */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + 0xC00), -0x1C2, 0, 0x14);
         SetFlagOnEntries7C_1D51B8(s0, 0x18, 1);
         break;
     case 3:
-        CustomIDWork_SetMoveOffsetPosX(s0 + 0xC00, 0, 0x1C2, 0x14);
+        /* (CustomIDWork *): the CustomIDWork at 0xC00 */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + 0xC00), 0, 0x1C2, 0x14);
         SetFlagOnEntries7C_1D51B8(s0, 0x18, 1);
         break;
     case 4: {

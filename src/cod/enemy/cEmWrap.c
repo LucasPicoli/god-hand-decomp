@@ -4,8 +4,9 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/cEmManage.h"
+#include "godhand/ColiseumBattle.h"
 struct vec4 { int a; float b; int c; float d; };
-extern unsigned char D_005864F0[];
 extern void func_0026E7A0(int a0, float f);
 extern void cEm00_clearSetFlags(int a0);
 extern void cEma2_SetEscPos(int a0, int a1);
@@ -54,7 +55,6 @@ int *cEmWrap_getRot(cEmWrap *self)
     return FindResolveActor_295978(self) ? (int *)self->actor->rot : (int *)&D_00747B00;
 }
 
-extern int cEmManage_ReleaseEm();
 /* Give the actor back to the enemy manager. */
 __attribute__((section(".text.cEmWrap_release")))
 int cEmWrap_release(cEmWrap *self)
@@ -65,7 +65,7 @@ int cEmWrap_release(cEmWrap *self)
     }
     actor = self->actor;
     if (actor != 0) {
-        return cEmManage_ReleaseEm(D_005864F0, actor);
+        return cEmManage_ReleaseEm(&D_005864F0, actor);
     }
     return 0;
 }
@@ -106,7 +106,6 @@ void cEmWrap_setDead(cEmWrap *self)
     }
 }
 
-extern int cEmBase_checkDeadFlag();
 /* 1 when the handle is dead or the actor's dead flag is set. */
 __attribute__((section(".text.cEmWrap_isDead")))
 int cEmWrap_isDead(cEmWrap *self)
@@ -114,7 +113,9 @@ int cEmWrap_isDead(cEmWrap *self)
     if (FindResolveActor_295978(self) == 0) {
         return 1;
     }
-    return cEmBase_checkDeadFlag(self->actor);
+    /* (struct cEm00 *): self->actor is a cEmActor * here; cEmBase_checkDeadFlag takes a struct
+       cEm00 * */
+    return cEmBase_checkDeadFlag((struct cEm00 *)self->actor);
 }
 
 /* Start the actor's current action through its method table. */

@@ -2,8 +2,8 @@
 #include "godhand/cCamManager.h"
 #include "godhand/cCamera.h"
 #include "godhand/DogRace.h"
+#include "godhand/CustomIDPanel.h"
 
-extern int CustomIDWork_SetNumber();
 extern int cCamManager_setSubScrCamera();
 extern int cIDBase_release();
 
@@ -11,37 +11,55 @@ extern int cIDBase_release();
 
 
 __attribute__((section(".text.func_001E7848")))
-void func_001E7848(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x1C4); }
+void func_001E7848(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x1C4 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x1C4), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001E7868")))
-void func_001E7868(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x240); }
+void func_001E7868(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x240 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x240), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001E7888")))
-void func_001E7888(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x2BC); }
+void func_001E7888(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x2BC */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x2BC), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001E78A8")))
-void func_001E78A8(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x338); }
+void func_001E78A8(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x338 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x338), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001E78C8")))
-void func_001E78C8(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x3B4); }
+void func_001E78C8(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x3B4 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x3B4), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001E78E8")))
-void func_001E78E8(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x430); }
+void func_001E78E8(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x430 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x430), number);
+}
 
 /* clone */
 

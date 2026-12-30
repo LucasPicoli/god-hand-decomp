@@ -1,12 +1,11 @@
 /* TU: cMc - recovered C++ class. */
-extern void *D_003C23A4;
-extern void ObjTrans(void);
 extern void func_002AF028(void *);
 #include "godhand/cMc.h"
 #include "godhand/DispMgr.h"
+#include "godhand/cMessDrawFontCode.h"
+#include "godhand/ptrVec.h"
+#include "godhand/cCamManager.h"
 
-extern void *D_005CAFF0;
-extern cMcObjList *D_00754C58;
 extern void cCamera_move(void *cam);
 extern void MoveEffect(void);
 extern void cMessage_updateAll(void *p);
@@ -23,7 +22,8 @@ void cMc_Move(cMc *self) {
     MoveEffect();
     cMessage_updateAll(D_003C23A4);
     func_00140E58(Cockpit);
-    for (p = D_00754C58->begin; p != D_00754C58->end; p++) {
+    /* (cMcObjList *): the vector's begin and end, with its entries typed as cMcObj */
+    for (p = ((cMcObjList *)D_00754C58.v)->begin; p != ((cMcObjList *)D_00754C58.v)->end; p++) {
         obj = *p;
         if ((obj->objFlags & MCOBJ_FLAG_SUSPEND) == 0) {
             if ((obj->objFlags & MCOBJ_FLAG_SKIP) == 0) {

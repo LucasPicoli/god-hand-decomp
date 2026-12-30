@@ -3,11 +3,8 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/DispMgr.h"
 #include "godhand/ColiseumEmSelect.h"
-
-extern void CustomIDWork_SetNumber(CustomIDWork *work, int n);
-extern void CustomIDWork_SetMessNo(CustomIDWork *work, int messNo);
-extern int ReturnOne_1F6FA0(void *self);
-extern void BlendSetup_load(void *table, int a, int b, int c, int d, int e);
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cActionButton.h"
 
 #define TIME_ROW_NUM       7          /* rows in the table */
 #define TIME_DISP_FIRST    0x2D       /* three display entries per row, from here */
@@ -82,7 +79,8 @@ int AnimNode_stepPlayback(AnimNode *self)
         return 0;
     self->index = 0x1F;
     if (self->frames <= 0) {
-        if (ReturnOne_1F6FA0(self) == 0) {
+        /* (cActionButtonEnt *): AnimNode is this file's own type for the cActionButtonEnt */
+        if (ReturnOne_1F6FA0((cActionButtonEnt *)self) == 0) {
             if (self->step == 1)
                 GAME_FLAGS() |= GAME_F_ANIM_DONE;
             self->step = 0;
@@ -104,7 +102,10 @@ int AnimNode_stepPlayback(AnimNode *self)
     case 0:
         if (idx != ANIM_NONE)
             return 1;
-        BlendSetup_load(&Cockpit->screen, self->blendA, self->blendB, self->blendC, self->mode, self->counter);
+        /* (int *): blendA holds it as an int; (unsigned short *): blendB holds it as an int;
+           (unsigned char *): blendC holds it as an int */
+        BlendSetup_load(&Cockpit->screen, (int *)self->blendA, (unsigned short *)self->blendB,
+            (unsigned char *)self->blendC, self->mode, self->counter);
         self->step = self->step + 1;
         self->frames = STEP_BLEND_FRAMES;
         /* fall through */

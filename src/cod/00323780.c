@@ -7,7 +7,6 @@
 
 extern struct S2 { int a; int b; } D_00457B10;
 extern int func_00345848;
-extern void MWSFSVM_Error();
 extern int Cmp_a1_Eq_0x37B0(int *, int);
 extern char D_003DA5F8;
 extern void adxf_Close(int a0);
@@ -76,7 +75,8 @@ int mwPlySfdInit(int a0)
     sp.b = a0;
 
     if (Cmp_a1_Eq_0x37B0(&D_00457BD8, 0x37B0) != 1) {
-        MWSFSVM_Error(&D_00457BE0);
+        /* (const char *): the string is declared as an int here */
+        MWSFSVM_Error((const char *)&D_00457BE0);
         return -1;
     }
 
@@ -119,8 +119,6 @@ void LSC_Finish(void)
 int Forward328098_349B88(int);
 void MWSTM_SetFileRange(int, int, int, int, int);
 int Forward3281C8_349B48(int);
-int MWSFLIB_SetErrCode();
-void MWSFSVM_Error();
 
 __attribute__((section(".text.mwsfsvr_StartStream")))
 int mwsfsvr_StartStream(void *a0)

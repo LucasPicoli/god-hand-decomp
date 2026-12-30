@@ -5,12 +5,10 @@
 #include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
 #include "godhand/rand.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCamera.h"
+#include "godhand/cDataManager.h"
 
-extern unsigned char D_005864F0[];
-extern float cEmManage_GetSpeedRate(void *a0);
-extern float Adjust_theta(float f12);
-extern int D_005864E0[];
-extern void cEmManage_EntryEm(void *, void *, int, void *);
 extern char D_005850C0[];
 
 /* sn-2.95.3-136 matched TU. */
@@ -133,8 +131,8 @@ void func_00260278(char *this)
     *(int *)pos = 0;
     sceVu0ApplyMatrix(pos, (void *)(obj + 0x80), pos);
     pos[1] = pos[1] - 1.0f;
-    for (i = 0; i < cDataManager_countReady(D_005864E0); i++) {
-        id = cDataManager_getReadyKind(D_005864E0, i);
+    for (i = 0; i < cDataManager_countReady(&D_005864E0); i++) {
+        id = cDataManager_getReadyKind(&D_005864E0, i);
         if (id == 0x220) break;
     }
     VU0_SQC2_VF0(frame, 0x30);
@@ -169,7 +167,8 @@ void func_00260278(char *this)
             ep.f28 = 0x222;
             break;
         }
-        cEmManage_EntryEm(D_005864F0, e, 0, this);
+        /* (SET_EM_DATA *): EmParam is this file's own type for the SET_EM_DATA */
+        cEmManage_EntryEm(&D_005864F0, (SET_EM_DATA *)e, 0, this);
     }
 }
 

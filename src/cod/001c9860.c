@@ -2,10 +2,10 @@
  * timer, run the current phase handler, update the model, keep the follow positions in step and
  * die when the object falls out of the stage. */
 #include "godhand/cEmManage.h"
+#include "godhand/cModelFn.h"
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void cModel_ScrollTexture(void *a0, float f);
 extern void func_001CF3A8(char *self);
-extern void cModel_calcParts(void *a0);
 
 #include "godhand/cModel.h"
 #include "godhand/emPhaseTable.h"
@@ -57,7 +57,8 @@ void func_001C9860(cOmFallGimmick *self)
 
     cModel_ScrollTexture(self, self->base.speedRate);
     func_001CF3A8((char *)self);
-    cModel_calcParts(self);
+    /* (cModel *): cOmFallGimmick is this file's own type; the object starts with cModel's fields */
+    cModel_calcParts((cModel *)self);
 
     vec3_copy(&self->base.posA.x, &self->base.pos->x);
     vec3_copy(&self->base.posB.x, &self->base.rot.x);

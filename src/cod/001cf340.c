@@ -4,10 +4,10 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cCollisionScroll.h"
-
-extern void cModel_calcParts(void *model);
-extern char *Getplayer(void);
-extern void MtxInitRotY(void *a0, float angle);
+#include "godhand/cModelFn.h"
+#include "godhand/player.h"
+#include "godhand/mtx.h"
+#include "godhand/cCollisionSolid.h"
 
 /* Reset a weapon to its resting state: release the hold bit, normal anim rate, state bytes cleared and phase 2. */
 __attribute__((section(".text.cOmWeapon_resetHold")))
@@ -21,9 +21,6 @@ void cOmWeapon_resetHold(cOmWeapon *self) {
     self->base.stepArg = 0;
     cCollisionScroll_SetCollEnableByName(&D_005CAE50, self->base.modelHandle, 0);
 }
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* The ChkLine call reserves the first 0x30 bytes of the frame for outgoing
  * arguments, so the stack vector f sits at sp+0x30. Retail's sqc2 uses sp as
@@ -75,7 +72,7 @@ void cOmWeapon_setFall(cOmWeapon *self) {
         body2->rot.x = 0.0f;
         body2->rot.y = 0.0f;
         body2->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->base.mode = 0;
         self->base.phase = 0;
         self->base.step = 0;
@@ -117,7 +114,7 @@ void cOmWeapon_dropToGround(cOmWeapon *self) {
         body2->rot.x = 0.0f;
         body2->rot.y = 0.0f;
         body2->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->base.step = 4;
         self->base.mode = 0;
         self->base.phase = 0;
@@ -154,7 +151,7 @@ void cOmWeapon_kickOff(cOmWeapon *self) {
     self->fallSpeed = 0.065f;
     self->parent = 0;
     mtx = &f[8];
-    MtxInitRotY(mtx, *(float *)(Getplayer() + 0x104));
+    MtxInitRotY(mtx, Getplayer()->rot.y);
     self->vel.x = 0.1f;
     self->vel.y = 0.05f;
     self->vel.z = -0.1f;
@@ -166,7 +163,7 @@ void cOmWeapon_kickOff(cOmWeapon *self) {
         body2->rot.x = 0.0f;
         body2->rot.y = 0.0f;
         body2->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         self->base.phase = 0x13;
         self->base.mode = 0;
         self->base.step = 0;

@@ -3,9 +3,8 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjSimple.h"
 #include "godhand/cOmSub.h"
-
-extern float fRand1_1(void);
-extern void cModel_calcParts(void *a0);
+#include "godhand/rand.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -217,7 +216,7 @@ void cOmWeapon_setThrow(cOmWeapon *self, const cVec *v, cGameObj *thrower)
         body->rot.x = 0.0f;
         body->rot.y = 0.0f;
         body->rot.z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         d = &self->vel;
         s = v;
         if (d != s) {
@@ -280,7 +279,7 @@ void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v)
         body->rot.y = 0.0f;
         body->rot.z =
             fRand1_1() * 0.5235987901687622f + 0.5235987901687622f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         d = &self->vel;
         s = v;
         if (d != s) {
@@ -334,7 +333,7 @@ void func_001CFB28(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
         body->anchor->x = 0.0f;
         body->anchor->y = 0.0f;
         body->anchor->z = 0.0f;
-        cModel_calcParts(self);
+        cModel_calcParts((cModel *)self); /* (cModel *): cOmWeapon starts with cModel's fields */
         {
             cVec *d2 = &self->vel;
             if (d2 != vel) { d2->x = vel->x; d2->y = vel->y; d2->z = vel->z; }

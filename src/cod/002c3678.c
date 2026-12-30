@@ -2,8 +2,8 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/cScenario.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
-extern char *Getplayer(void);
 extern void cTaskManager_runTasksWithWait(cTaskManager *task);
 
 __attribute__((section(".text.cScenario_move")))
@@ -17,7 +17,7 @@ void cScenario_move(cScenario *self)
         if (Getplayer() != 0) {
             long t = (unsigned int)self->task.flags;
             if (((t >> 1) & 1) == 0) {
-                if (*(short *)(Getplayer() + 0x54A) <= 0) {
+                if (Getplayer()->hp <= 0) {
                     /* Stored through an int: as a struct store, the
                      * D_003C2F84 load below is scheduled above it. */
                     *(int *)&self->task.flags = self->task.flags | SCENARIO_F_PL_DEAD;
@@ -25,7 +25,7 @@ void cScenario_move(cScenario *self)
                     *(int *)(g + 0x5E0) = *(int *)(g + 0x5E0) | 0x100000;
                 }
             } else {
-                if (*(short *)(Getplayer() + 0x54A) > 0) {
+                if (Getplayer()->hp > 0) {
                     self->task.flags = self->task.flags & ~SCENARIO_F_PL_DEAD;
                     *(int *)(g + 0x5E0) = *(int *)(g + 0x5E0) & 0xFFEFFFFF;
                 }

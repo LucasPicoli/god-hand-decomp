@@ -10,12 +10,12 @@
 #include "godhand/DispMgr.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void func_001D4DF0(BlackJack *self);
 extern void BlackJackId_SetDefaultDisp(BlackJack *self);
 extern void func_001D5780(BlackJack *self, int gold);
-extern unsigned char *D_003C23A4;
 extern int D_005E7510;
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);
@@ -192,7 +192,8 @@ int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int id)
             cFont_setTextureAddr(D_003C2380.font, 3, t, SearchData(packed, D_0044AF28, 0));
         }
     }
-    *(void **)(D_003C23A4 + 0x8) = SearchData(packed, D_0044AF30, 0);
+    /* (char *): cMessage has no member here, so the field is written by raw offset */
+    *(void **)((char *)D_003C23A4 + 0x8) = SearchData(packed, D_0044AF30, 0);
     cMessDrawFont_setEnvInit(&D_005E7510);
     func_002AF6A8(&D_005E7510, 2, 0);
     return 1;

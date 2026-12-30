@@ -6,6 +6,7 @@
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
 /* The stores go through a raw byte offset: through the struct fields the
  * scheduler floats the D_003C2384 load above them and the bytes change. */
@@ -37,7 +38,6 @@ void cIDBase_restartAnim(cIDBaseObj *self)
 }
 #include "include_asm.h"
 
-extern unsigned char *D_003C23A4;
 extern int cMessage_create(int a0, int a1, int a2, int a3, int t0);
 
 /* Constructor: clear the two vectors at 0x20 and 0x30, then the common init. */
@@ -134,7 +134,8 @@ void cIDBase_trans(cIDBaseObj *self)
                                      SearchData(self->packed, D_0044AF28, 0));
             }
         }
-        *(void **)(D_003C23A4 + 0x8) = SearchData(self->packed, D_0044AF30, 0);
+        /* (char *): cMessage has no member here, so the field is written by raw offset */
+        *(void **)((char *)D_003C23A4 + 0x8) = SearchData(self->packed, D_0044AF30, 0);
     }
     cMessDrawFont_setEnvInit(&D_005E7510);
     func_002AF6A8(&D_005E7510, 2, 0);

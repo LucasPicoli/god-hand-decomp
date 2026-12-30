@@ -2,9 +2,8 @@
 #include "godhand/globals.h"
 #include "godhand/PanelObj.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetOffsetPosX(void *a0, int a1);
-extern void CustomIDWork_SetMoveOffsetPosX(void *a0, int a1, int a2, int a3);
 extern void func_001DEE60(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */
@@ -32,18 +31,24 @@ void func_001DF528(char *s3, unsigned char idx, unsigned short mode) {
         switch (mode) {
         default:
         case 0:
-            CustomIDWork_SetOffsetPosX(s3 + (arr.w[idx] * 0x7C + 0x60), -0x1C2);
+            /* (CustomIDWork *): the CustomIDWork at arr.w[idx] * 0x7C + 0x60 */
+            CustomIDWork_SetOffsetPosX((CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60)), -0x1C2);
             break;
         case 1:
-            CustomIDWork_SetOffsetPosX(s3 + (arr.w[idx] * 0x7C + 0x60), 0);
+            /* (CustomIDWork *): the CustomIDWork at arr.w[idx] * 0x7C + 0x60 */
+            CustomIDWork_SetOffsetPosX((CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60)), 0);
             func_001DEE60(s3, arr.w[idx], 1);
             break;
         case 2:
-            CustomIDWork_SetMoveOffsetPosX(s3 + (arr.w[idx] * 0x7C + 0x60), -0x1C2, 0, 0xA);
+            /* (CustomIDWork *): the CustomIDWork at arr.w[idx] * 0x7C + 0x60 */
+            CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60)),
+                -0x1C2, 0, 0xA);
             func_001DEE60(s3, arr.w[idx], 1);
             break;
         case 3:
-            CustomIDWork_SetMoveOffsetPosX(s3 + (arr.w[idx] * 0x7C + 0x60), 0, 0x1C2, 0xA);
+            /* (CustomIDWork *): the CustomIDWork at arr.w[idx] * 0x7C + 0x60 */
+            CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60)), 0,
+                0x1C2, 0xA);
             func_001DEE60(s3, arr.w[idx], 1);
             break;
         case 4: {
@@ -55,7 +60,8 @@ void func_001DF528(char *s3, unsigned char idx, unsigned short mode) {
             q = (CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60));
             CustomIDWork_SetColorAnimNormal_2D68D8(q, COL_FROM_WORD(ca), COL_FROM_WORD(cb), 8);
             }
-            CustomIDWork_SetOffsetPosX(s3 + (arr.w[idx] * 0x7C + 0x60), 0);
+            /* (CustomIDWork *): the CustomIDWork at arr.w[idx] * 0x7C + 0x60 */
+            CustomIDWork_SetOffsetPosX((CustomIDWork *)(s3 + (arr.w[idx] * 0x7C + 0x60)), 0);
             func_001DEE60(s3, arr.w[idx], 1);
             break;
         }

@@ -3,12 +3,10 @@
 #include "godhand/iopReq.h"
 #include "godhand/eeKernelFn.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/criStm.h"
+#include "godhand/globals.h"
 
-extern int D_003E0710;
-extern int D_003E0708;
-extern int D_003E0748[];
 extern int DTX_CallUrpc(int a0, int a1, int a2, void *a3, int t0);
-extern int (*D_007588B8)(void);
 extern char D_00453430;
 extern char D_00453450;
 extern char D_00454130;
@@ -31,7 +29,8 @@ int SVM_TestAndSet(int *a0) {
     int r;
     int t;
     if (D_007588B8 != 0) {
-        r = D_007588B8();
+        /* (int (*)(void)): the int holds a function pointer, called with jalr in retail */
+        r = ((int (*)(void))D_007588B8)();
     } else {
         Forward33B568_33B658();
         t = *a0;

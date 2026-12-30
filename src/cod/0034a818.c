@@ -2,6 +2,7 @@
  * 0xFF000C07..09, reset the sub-object at the end states and stop on error or completion. */
 #include "godhand/sftim.h"
 #include "godhand/globals.h"
+#include "godhand/adxPly.h"
 
 typedef struct DecStm {
     int sj;                             /* 0x00 */
@@ -9,7 +10,6 @@ typedef struct DecStm {
     int busy;                           /* 0x48 */
 } DecStm;
 
-extern int GuardedCall_00329FD0_329F98(int a);
 extern int func_0032B0B0(int sj);
 extern void Obj35C0_SetField_C_C540(void *obj, int v);
 extern void sfadxt_SetTermDst(char *hn, int stop);
@@ -27,7 +27,8 @@ void sfadxt_ChkTermFlg(char *hn, int keep)
 
     st = *(DecStm **)(hn + 0x2004);
     sj = st->sj;
-    stat = GuardedCall_00329FD0_329F98(sj);
+    /* (AdxPly *): sj holds the address as an int */
+    stat = GuardedCall_00329FD0_329F98((AdxPly *)sj);
     err = func_0032B0B0(sj);
     if (err != 0)
         D_00760DAC = err;

@@ -2,10 +2,9 @@
 
 #include "godhand/CustomIDWork.h"
 #include "godhand/ColiseumEmDisp.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetDisp(CustomIDWork *self, int show);
 extern struct T32 D_0042B5B0;
-extern int CustomIDWork_SetNumber(int a0, int a1);
 
 /* a0 is the poker table, which Poker.h types (Poker, with CustomIDWork elem[POKER_ELEM_NUM] at
  * 0x60). It stays char * because its callers hold the table as char *, void * or int. */
@@ -71,13 +70,14 @@ struct T32 { int v[8]; };
 
 
 __attribute__((section(".text.SetCustomIDNumberIndexed_1DD648")))
-int SetCustomIDNumberIndexed_1DD648(int a0, unsigned int a1, int a2) {
+void SetCustomIDNumberIndexed_1DD648(int a0, unsigned int a1, int a2) {
     unsigned int i = a1 & 0xFFFF;
     if (i < 8) {
         struct T32 buf;
         int t;
         buf = D_0042B5B0;
         t = buf.v[i] * 0x7C + 0x60;
-        return CustomIDWork_SetNumber(a0 + t, a2);
+        /* (CustomIDWork *): a0 + t is the address of the record, as an int */
+        CustomIDWork_SetNumber((CustomIDWork *)(a0 + t), a2);
     }
 }

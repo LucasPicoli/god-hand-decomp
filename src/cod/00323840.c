@@ -1,5 +1,6 @@
 /* cygnus-2.96: adxf_SetAfsFileInfo, opens a sound stream by id: queries its layout, starts the voice, and records the loop points. */
 #include "godhand/ADXStm.h"
+#include "godhand/adxf.h"
 
 typedef struct {
     char unk0[4];
@@ -16,7 +17,6 @@ typedef struct {
     int loopStart2;
 } SndStm;
 
-extern int adxf_GetFnameRangeEx(int id, int arg, char *buf, int *addr, int *size, int *loopStart, int *loopEnd);
 extern int Obj0000_Get_D_003EB308_Plus10_By_Index_324808(int id);
 extern void ADXSTM_ReleaseFile(int voice);
 
@@ -30,7 +30,8 @@ int adxf_SetAfsFileInfo(SndStm *s, int id, int arg)
     int loopEnd;
     int bank;
 
-    if (adxf_GetFnameRangeEx(id, arg, buf, &addr, &size, &loopStart, &loopEnd) < 0)
+    /* (void **): &addr is an int * here; adxf_GetFnameRangeEx takes a void ** */
+    if (adxf_GetFnameRangeEx(id, arg, buf, (void **)&addr, &size, &loopStart, &loopEnd) < 0)
         return -3;
     s->size = size;
     s->addr = addr;

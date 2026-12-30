@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/stepObj.h"
 #include "godhand/gameWork.h"
+#include "godhand/cSnd.h"
+#include "godhand/cMessDrawFontCode.h"
 
 /* sn-2.95.3-136, as=sn */
-
-extern void cSnd_SeCallGlobal(void *unused, int slot, short key, void *voice);
-extern unsigned char *D_003C23A4;       /* the script manager */
 
 #define PAD_PREV    0x1000001000000L    /* pad edges that move the cursor back */
 #define PAD_NEXT    0x2000002000000L    /* pad edges that move the cursor on */
@@ -72,7 +71,8 @@ void ScriptRun_choiceWrap(ScriptChoice *run)
 stored:
     g2 = (char *)&D_007474A0;
     if (PAD_EDGE(g2) & PAD_OK) {
-        *(short *)(D_003C23A4 + SCRIPT_CHOICE) = pick;
+        /* (unsigned char *): a raw offset past cMessage's fields */
+        *(short *)((unsigned char *)D_003C23A4 + SCRIPT_CHOICE) = pick;
         cSnd_SeCallGlobal(run, 0, SE_OK, 0);
         run->flags &= ~1;
         run->flags &= ~0x20;

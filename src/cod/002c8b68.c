@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern char *Getplayer(void);
-
 extern int cSnd_SeFadeOut(void *a0, int a1, short a2);
 
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cSescr.h"
+#include "godhand/player.h"
 
 
 
@@ -27,8 +26,8 @@ void func_002C8B68(char *a0)
     char buf[0x10];
 
     VU0_SQC2_VF0(buf, 0x0);
-    /* casts: the record, the player's position and the buffer are untyped here */
-    cSescr_At_ck((cSescr *)s0, *(cVec **)(Getplayer() + 0xF0), 1.5f, (cVec *)buf);
+    /* casts: the record and the buffer are untyped here */
+    cSescr_At_ck((cSescr *)s0, Getplayer()->pos, 1.5f, (cVec *)buf);
     switch (*(unsigned char *)(s0 + 0x13)) {
     case 0:
         if (*(unsigned char *)(s0 + 0xC) & 2) {

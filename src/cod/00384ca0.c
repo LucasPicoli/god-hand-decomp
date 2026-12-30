@@ -4,6 +4,7 @@
 #include "godhand/menuCtl.h"
 #include "godhand/globals.h"
 #include "godhand/fileBuf.h"
+#include "godhand/adxPly.h"
 extern void func_00380DC0(MenuCtl *a0);
 extern int MenuCtl_pollStreamAndRefresh(void *a0, void *a1, void *a2);
 extern void func_00380F10(void *a0, void *a1, void *a2);
@@ -13,7 +14,6 @@ extern void func_00380678(void *a0, int a1, int a2, int a3, int a4);
 extern int func_00384EC8(MenuCtl *a0, MenuList *a1);
 extern void func_00384FA8(void *a0, void *a1);
 extern void func_003854B0(MenuCtl *a0);
-extern int GuardedCall_00329FD0_329F98(int a0);
 extern void func_0032A160(int a0, int *a1, void *a2);
 extern int func_0032B6E0(int a0);
 extern float func_0032AE10(int a0);
@@ -67,7 +67,8 @@ int func_00384CA0(MenuCtl *self, MenuPad *arg)
         }
         func_00384FA8(self, arg);
         if (s2->handle != 0)
-            s1->status = GuardedCall_00329FD0_329F98(s2->handle);
+            /* (AdxPly *): handle holds it as an int */
+            s1->status = GuardedCall_00329FD0_329F98((AdxPly *)s2->handle);
         else
             s1->status = -1;
         if (s1->status >= 0) {

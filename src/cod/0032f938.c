@@ -5,6 +5,7 @@
 #include "godhand/sync.h"
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/sftim.h"
 
 extern void ADXPS2_ResumeIdleThrd(void);
 extern void func_00325FA8(void);
@@ -17,7 +18,6 @@ extern void sfxzmv_InitHn(int);
 extern int D_003EE800;
 extern void sfxalp_InitHn(int);
 extern int D_003F1EC8;
-extern int GetArrayElemA0C_35A1C8(int, int);
 extern int SFH_AnlyMaxFrmNum(int, int *);
 extern void Obj33F8_Init_D003EB858_F888(void);
 extern int func_0033C520(void);
@@ -34,7 +34,7 @@ void ADXB_Init(void)
 
 
 __attribute__((section(".text.func_0034B8D8")))
-int func_0034B8D8(int value)
+int func_0034B8D8(void *value)
 {
     GetArrayElemA0C_35A1C8(value, 6);
     return 0;

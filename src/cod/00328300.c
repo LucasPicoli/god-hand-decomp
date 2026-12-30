@@ -5,8 +5,7 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/eeKernelFn.h"
 #include "godhand/iopReq.h"
-
-extern int Obj3270_GetVia4_0033CE98_77A0(int a0);
+#include "godhand/adxsjd.h"
 
 __attribute__((section(".text.adxstm_StopNw")))
 void adxstm_StopNw(ADXStm *stm) {
@@ -24,7 +23,7 @@ void adxstm_StopNw(ADXStm *stm) {
 
 __attribute__((section(".text.adxt_set_outpan")))
 int adxt_set_outpan(void *a0) {
-    if (Obj3270_GetVia4_0033CE98_77A0(*(int*)((char*)a0 + 4)) == 1) {
+    if (Obj3270_GetVia4_0033CE98_77A0(*(void **)((char*)a0 + 4)) == 1) {
         return func_0032A6D0(a0, 0, *(short*)((char*)a0 + 0x42));
     } else {
         func_0032A6D0(a0, 0, *(short*)((char*)a0 + 0x42));

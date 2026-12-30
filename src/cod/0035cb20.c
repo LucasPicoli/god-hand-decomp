@@ -1,9 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
-
-extern void func_003A57C4(int a0, char *a1);
-extern int strlen(const char *s);
+#include "godhand/criFs.h"
+#include "godhand/newlibStdlib.h"
 
 /* sftst_DebInit -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
  * The declared span starts 8 B too early. The TRUE ENTRY is 0x0035CB20.
@@ -38,7 +37,8 @@ void sftst_DebInit(void) {
     if (D_003EE320 != 0) {
         func_003A52F0((void *)D_003EE320, 0, D_003EE31C);
         D_003EE328 = D_003EE320;
-        func_003A57C4(D_003EE320, buf.b);
+        /* (char *): D_003EE320 holds the address as an int */
+        func_003A57C4((char *)D_003EE320, buf.b);
         D_003EE328 = D_003EE328 + strlen(buf.b);
         D_003EE32C = D_003EE328;
     }

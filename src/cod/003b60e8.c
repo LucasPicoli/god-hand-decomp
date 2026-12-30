@@ -1,4 +1,5 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/sif.h"
 
 /* ee-2.9-991111 */
 
@@ -23,10 +24,6 @@ typedef struct resetpkt {
 extern ResetPkt D_00781BC0;
 extern void sceSifExecNotifyHandler(int a, int b);
 extern void SifStopDma(void);
-extern unsigned int SifGetReg(unsigned int reg);
-extern void SifSetReg(unsigned int reg, unsigned int val);
-extern int SifSetDma(SifDmaTransfer *t, int count);
-extern void func_003B2850(void *p, int len);
 
 __attribute__((section(".text.sceSifResetIop")))
 int sceSifResetIop(char *arg, int mode)
@@ -53,7 +50,8 @@ int sceSifResetIop(char *arg, int mode)
     dma.attr = 0x44;
     func_003B2850(&D_00781BC0, 0x68);
     SifSetReg(4, 0x40000);
-    if (SifSetDma(&dma, 1) != 0) {
+    /* (sceSifDmaData *): SifDmaTransfer is this file's own type for the sceSifDmaData */
+    if (SifSetDma((sceSifDmaData *)&dma, 1) != 0) {
         SifSetReg(4, 0x10000);
         SifSetReg(4, 0x20000);
         SifSetReg(0x80000002, 0);

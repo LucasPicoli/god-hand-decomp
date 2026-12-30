@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetOffsetPosY(void *work, int y);
-extern void CustomIDWork_SetMoveOffsetPosY(void *work, int from, int to, int frames);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 
 #define PANEL_WORK       0x105C         /* CustomIDWork of the sliding panel */
@@ -14,22 +13,28 @@ void PanelWork_setMode(char *self, int mode) {
     switch (mode & 0xFFFF) {
     default:
     case 0:
-        CustomIDWork_SetOffsetPosY(self + PANEL_WORK, PANEL_Y_HIDDEN);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetOffsetPosY((CustomIDWork *)(self + PANEL_WORK), PANEL_Y_HIDDEN);
         SetFlagOnEntries7C_1D51B8(self, 0x21, 0);
         SetFlagOnEntries7C_1D51B8(self, 0x22, 0);
         break;
     case 1:
-        CustomIDWork_SetOffsetPosY(self + PANEL_WORK, 0);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetOffsetPosY((CustomIDWork *)(self + PANEL_WORK), 0);
         SetFlagOnEntries7C_1D51B8(self, 0x21, 0);
         SetFlagOnEntries7C_1D51B8(self, 0x22, 1);
         break;
     case 2:
-        CustomIDWork_SetMoveOffsetPosY(self + PANEL_WORK, PANEL_Y_HIDDEN, 0, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetMoveOffsetPosY((CustomIDWork *)(self + PANEL_WORK), PANEL_Y_HIDDEN, 0,
+            PANEL_SLIDE_FRAMES);
         SetFlagOnEntries7C_1D51B8(self, 0x21, 0);
         SetFlagOnEntries7C_1D51B8(self, 0x22, 1);
         break;
     case 3:
-        CustomIDWork_SetMoveOffsetPosY(self + PANEL_WORK, 0, PANEL_Y_HIDDEN, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetMoveOffsetPosY((CustomIDWork *)(self + PANEL_WORK), 0, PANEL_Y_HIDDEN,
+            PANEL_SLIDE_FRAMES);
         break;
     }
 }

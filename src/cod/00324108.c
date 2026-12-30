@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/sftim.h"
+#include "godhand/ADXStm.h"
 
 extern int D_00455920;
 extern int D_00455950;
@@ -120,7 +121,6 @@ typedef struct {
     int w20;             /* 0x20 */
 } S;
 
-int func_00328098(int);
 int func_00328140(int);
 void adxf_CloseSjStm(void *);
 
@@ -129,7 +129,7 @@ void adxf_ExecOne(S *s) {
     signed char b3;
     if (s->state == 2) {
         int r, d;
-        s->state = func_00328098(s->w4);
+        s->state = func_00328098((ADXStm *)s->w4); /* (ADXStm *): w4 holds it as an int */
         r = func_00328140(s->w4);
         d = r - s->w14;
         s->w20 = d;
@@ -140,7 +140,7 @@ void adxf_ExecOne(S *s) {
     }
     b3 = s->b3;
     if (b3 == 1) {
-        int t = func_00328098(s->w4);
+        int t = func_00328098((ADXStm *)s->w4); /* (ADXStm *): w4 holds it as an int */
         if (t == b3) {
             int r = func_00328140(s->w4);
             s->w20 = r - s->w14;

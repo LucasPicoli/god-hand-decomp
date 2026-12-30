@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/mwsfsvr.h"
-
-extern int func_00328098(int handle);
+#include "godhand/ADXStm.h"
 
 __attribute__((section(".text.MWSFD_GetUsePicUsr")))
 int MWSFD_GetUsePicUsr(void) {
@@ -19,7 +18,7 @@ int MWSFD_GetReqSvrBdrLib(void) {
 }
 
 __attribute__((section(".text.Forward328098_349B88")))
-int Forward328098_349B88(int a0) {
+int Forward328098_349B88(ADXStm *a0) {
     return func_00328098(a0);
 }
 

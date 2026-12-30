@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/PanelObj.h"
 #include "godhand/Poker.h"
+#include "godhand/CustomIDPanel.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0();
-extern int CustomIDWork_SetNumber();
 extern int SetFlagOnEntries7C_1D51B8();
 extern int cIDBase_release();
 
@@ -21,19 +21,28 @@ void func_001C90B0(void *a0) {
 
 
 __attribute__((section(".text.func_001D5780")))
-void func_001D5780(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x250); }
+void func_001D5780(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x250 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x250), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001D6A30")))
-void func_001D6A30(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0xD74); }
+void func_001D6A30(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0xD74 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0xD74), number);
+}
 
 /* clone */
 
 
 __attribute__((section(".text.func_001D6A50")))
-void func_001D6A50(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0xE6C); }
+void func_001D6A50(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0xE6C */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0xE6C), number);
+}
 
 /* clone */
 
@@ -72,7 +81,10 @@ void func_001DD1F8(void *a0)
 
 
 __attribute__((section(".text.func_001DD238")))
-void func_001DD238(void *a0) { CustomIDWork_SetNumber((char *)a0 + 0x820); }
+void func_001DD238(void *a0, int number) {
+    /* (CustomIDWork *): a0 is untyped; the ID work record is at 0x820 */
+    CustomIDWork_SetNumber((CustomIDWork *)((char *)a0 + 0x820), number);
+}
 
 /* clone */
 

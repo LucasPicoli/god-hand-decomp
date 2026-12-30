@@ -4,6 +4,7 @@
 #include "godhand/sftim.h"
 #include "godhand/sfpts.h"
 #include "godhand/newlibString.h"
+#include "godhand/sfdSys.h"
 
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
@@ -14,7 +15,6 @@ extern void func_0039A998(void *a0);
 extern void sfmpvp_SaveMpvp(void *a0);
 extern unsigned char D_003F1AC8[];
 extern unsigned char *D_003F1ABC;
-extern void UTY_MemsetDword(int a0, int a1, int a2);
 extern void func_00368E68(int a0);
 extern int D_003F1A98;
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(void *);
@@ -29,7 +29,6 @@ extern void SFBUF_RingGetSj(SftimHn *hn, int ch, SjObj **sj);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn, int vol);
 extern void sfadxt_GetFreeChunk(SjObj *sj, int size, SjChunk *ck);
 extern void sfadxt_PutDataChunk(SjObj *sj, int n, SjChunk *ck);
-extern void MEM_Copy(void *dst, void *src, int n);
 extern long SFBUF_UpdateFlowCnt(long total, int cnt);
 extern void MPS_GetSysHd(char *a0, char *a1, int a2);
 
@@ -223,7 +222,7 @@ int mpslib_InitLibWork(int a0, int a1) {
     s0 = &D_003F1A98;
     s1 = a0;
     *s0 = v0;
-    UTY_MemsetDword(v0, 0, (s1 << 6) + 4);
+    UTY_MemsetDword((void *)v0, 0, (s1 << 6) + 4); /* (void *): v0 holds the address as an int */
     func_00368E68(*s0);
     v0 = *s0;
     *(int *)(v0 + 0xC) = s1;

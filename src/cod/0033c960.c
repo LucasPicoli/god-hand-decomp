@@ -2,9 +2,9 @@
 #include "godhand/globals.h"
 #include "godhand/adxHdr.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criSj.h"
 
 extern int (*D_003E9D48)(int a0, void *a1);
-extern void func_0033F1A8(void *a0, void *a1);
 
 __attribute__((section(".text.ADXB_DecodeHeaderAdx")))
 int ADXB_DecodeHeaderAdx(ADX_BASIC *adxb, Sint8 *ibuf, Sint32 ibuflen)
@@ -24,7 +24,7 @@ int ADXB_DecodeHeaderAdx(ADX_BASIC *adxb, Sint8 *ibuf, Sint32 ibuflen)
     }
     if (adxb->code >= 5) {
         if (adxb->ahx == 0) {
-            func_0033F1A8(&D_00456888, &D_004568A8);
+            func_0033F1A8(D_00456888, D_004568A8);
             return -1;
         }
         adxb->bps = 8;

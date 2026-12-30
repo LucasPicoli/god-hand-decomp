@@ -1,5 +1,6 @@
 /* cygnus-2.96: AC3LINK_DetachAc3, shuts the stream's decoder down (under the lock) and resets the object. */
-extern void ADXT_Stop(char *obj);
+#include "godhand/adxPly.h"
+
 extern void Forward33B658_325C60(void);
 extern void AC3CNV_Stop(int dec);
 extern void AC3CNV_Destroy(int dec);
@@ -14,7 +15,7 @@ void AC3LINK_DetachAc3(char *obj)
     char *st;
     int dec;
 
-    ADXT_Stop(obj);
+    ADXT_Stop((AdxPly *)obj); /* (AdxPly *): obj is a char * here, for its raw offsets */
     st = *(char **)(*(char **)(obj + 4) + 4);
     dec = *(int *)(st + 0xC0);
     if (dec == 0)

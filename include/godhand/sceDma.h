@@ -26,9 +26,8 @@ unsigned int CheckAddress(unsigned int addr);
 int sceDmaSync(volatile sceDmaChan *chan, int mode, int timeout);
 /* sceDmaSend: start a chain transfer at the tag. */
 void sceDmaSend(sceDmaChan *chan, void *tag);
-/* 00346510.c and 003465e8.c keep their own declarations of sceDmaRecvN and sceDmaSendN, with a
- * local view of the channel that reaches SADR at 0x80: their channel comes from sceDmaGetChan's
- * untyped table, not from a sceDmaChan. */
+/* 00346510.c and 003465e8.c keep a local view of the channel that reaches SADR at 0x80, and cast
+ * it for these two: their channel comes from sceDmaGetChan's untyped table. */
 /* sceDmaSendN: send qwc quadwords from addr. */
 void sceDmaSendN(sceDmaChan *chan, void *addr, int qwc);
 /* sceDmaRecvN: receive qwc quadwords into addr. */
