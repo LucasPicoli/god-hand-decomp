@@ -8,11 +8,11 @@
 #include "godhand/newlibString.h"
 #include "godhand/fileBuf.h"
 #include "godhand/sif.h"
+#include "godhand/seqNode.h"
 
 extern void ADXT_ClearErrCode_32B118(int handle);
 extern void func_00377BC8(void);
 extern void SdeRpcClientInit(void);
-extern char D_0076A9C0[];
 extern char D_0076B1C0[];
 
 /* Poll the page's stream and refresh the list. Returns 3 or 4 (3 when the poll says -1), 0 when idle. */

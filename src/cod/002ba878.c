@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/heapArena.h"
+#include "godhand/capVu0.h"
 
-extern float capVu0LengthSq(void *a0);
 extern void cNode_clearActiveRecursive(void *self);
 
 typedef void (*UpdateFn)(void *self);

@@ -1,11 +1,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/cEmManage.h"
 
 /* func_001CB828 — refresh speed-rate field then a +0x2F6 phase machine (record field 0xC,
  * mode 0) stepping moveMotion.  sn-2.95.3-136. */
-extern int moveMotion(void *a0);
-extern float cEmManage_GetSpeedRate(void *a0);
-extern int D_005864F0;
 /* Phase machine on the step byte, 2 case labels. Calls cEmManage_GetSpeedRate, SetMotionStep,
  * func_002A8578, moveMotion. */
 __attribute__((section(".text.func_001CB828"))) void func_001CB828(cEm00 *self)

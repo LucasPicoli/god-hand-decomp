@@ -21,8 +21,6 @@ void Obj30E0_NoOp_E558(void) {}
 
 /* ── 2 × call_chain (nonmatching — T1 will match) ────────────────────────── */
 
-extern void *func_002D50C0(void *a0);
-
 __attribute__((section(".text.func_0030E568")))
 void func_0030E568(int a0, int a1) {
     if (a1 == 0xFFFF && a0 != 0) {

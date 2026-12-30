@@ -4,8 +4,8 @@
 #include "godhand/objCtor.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
+#include "godhand/cObj21C0.h"
 
-extern int D_00747A34;
 extern void cSndMemHeap_ResetFirstBlk(void *);
 
 /* A slot is available when it is unset (-1), has no owner, or its entry is alive. */

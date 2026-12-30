@@ -8,11 +8,11 @@
 #include "godhand/cFxModel.h"
 #include "godhand/cObjGround.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/motion.h"
 
 extern void func_002FBED0(void *self);
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
-extern int moveMotion(void *self);
 
 static inline int linkOn(FxModelNode *self)
 {

@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cOmSub.h"
+#include "godhand/cModelFn.h"
 
 struct cOmSub_move_entry { short off; short pad; int (*fn)(); };
 extern struct cOmSub_move_entry D_00429D80[3];
@@ -89,8 +90,6 @@ INCLUDE_ASM("nonmatching", cOmSub_setEndPos);
 /* Set the walking direction of the move record (1 = backwards): store the
  * flag, load the current pair from the end pair (swapped when reversed), run
  * the two recompute steps, then recalculate the model parts. */
-
-extern void cModel_calcParts(void *model);
 
 __attribute__((section(".text.cOmSub_setReverse")))
 void cOmSub_setReverse(cOmSub *self, int reverse) {

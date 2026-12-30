@@ -5,6 +5,8 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
+#include "godhand/cObj21C0.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_00322F58(void);
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
@@ -14,8 +16,6 @@ extern void cBgmData_Reset(cBgmData *);
 extern void cBgmData_Relocate(cBgmData *);
 extern void cBgmData_AddLoadBits(cBgmData *, int);
 extern char D_00603A40[];
-extern unsigned int D_00747A34;
-extern void func_003A6A20(char *, int, int, int);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern void cSeData_SelectHeap(cSeData *);
 extern void cSeData_SetFailed(cSeData *);

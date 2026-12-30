@@ -2,9 +2,7 @@
 
 #include "godhand/cSpline.h"
 #include "godhand/vu0.h"
-
-extern void sceVu0ScaleVectorXYZ(cVec *out, cVec *in, float s);
-extern void sceVu0AddVector(cVec *out, cVec *a, cVec *b);
+#include "godhand/sceVu0.h"
 
 /* Evaluate the cubic at t into *out: ((c3 * t + c2) * t + c1) * t + c0, w = 1. */
 __attribute__((section(".text.cSpline_getPoint")))

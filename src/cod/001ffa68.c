@@ -1,6 +1,7 @@
 /* sn-2.95.3-136: func_001FFA68, look a path up in a node table: normalise it to lower-case backslash form, then walk it one strtok component at a time. */
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/criFs.h"
 typedef struct PathNode {
     unsigned char type;                 /* 0x0 1 = directory, 2 = file, 3 = end of list, 0 = none */
     char unk1[3];
@@ -18,7 +19,6 @@ typedef struct PathTable {
 #define _U 01
 #define isupper(c) (D_0045F039[(c)] & _U)
 
-extern char *func_003A57C4(char *d, const char *s);
 extern char *func_003A9470(char *s, const char *delim);
 
 __attribute__((section(".text.func_001FFA68")))

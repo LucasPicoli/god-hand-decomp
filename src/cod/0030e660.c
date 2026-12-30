@@ -3,9 +3,8 @@
 #include "godhand/eeRegs.h"
 #include "godhand/eeKernelFn.h"
 #include "godhand/gsStoreImage.h"
+#include "godhand/lensFlare.h"
 
-extern unsigned long Tramp_GsGetIMR_3964A0(void);
-extern unsigned long func_00396008(unsigned long newMask);
 extern u_long128 D_003C3CE0;
 
 /* The game's copy of libgraph sceGsExecStoreImage: read a GS image back through the GIF/VIF1 path into dstaddr; -1 on a timeout. */

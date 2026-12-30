@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cSaveManager.h"
+#include "godhand/cCamera.h"
 
 extern unsigned int D_00747A84[];
 extern void cMc_loadRunRelease(void);
@@ -11,7 +12,6 @@ extern void ADXF_Close(void *);
 extern void func_002BF708(void *);
 extern void SysFlags_saveAndFreeze(void *);
 extern void func_002C0A08(void *);
-extern float Adjust_theta(float f12);
 extern void cTaskWork_kill(void *work);
 
 /* Start the memory card load/run/release task: set the pending flag

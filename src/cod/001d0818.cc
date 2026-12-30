@@ -5,8 +5,7 @@ extern "C" {
 #include "godhand/cModel.h"
 #include "godhand/cSnd.h"
 #include "godhand/rand.h"
-
-extern void cModel_calcParts(cModel *self);
+#include "godhand/cModelFn.h"
 
 /* Break the weapon. A held weapon first takes its holder's position; then it
  * is let go (no parent, see-through cleared, fully opaque) with fallSpeed

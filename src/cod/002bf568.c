@@ -6,9 +6,9 @@
 #include "godhand/ScenarioStep.h"
 #include "godhand/globals.h"
 #include "godhand/cSaveManager.h"
+#include "godhand/roomStart.h"
 
 extern int D_00747A84;         /* GameWork flags5E4: system flags; the other work words are reached from its address as in the older TUs */
-extern char D_00583EC0[];               /* the door jump record */
 
 extern void func_002BF800(ScenarioStep *step);
 extern void Obj0000_Set_D_00747A80_Field_70_2BF780(ScenarioStep *step);

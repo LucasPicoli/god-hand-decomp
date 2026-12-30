@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libio.h"
-
-extern unsigned int D_00747A34;
+#include "godhand/cObj21C0.h"
 
 __attribute__((section(".text.func_002A9800")))
 void func_002A9800(char *o, int idx) {

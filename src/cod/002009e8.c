@@ -1,7 +1,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cVecType.h"
+#include "godhand/roomStart.h"
 extern int *cRoomJump(void *a0);
-extern unsigned char D_00583EC0[];
 
 static inline void setVec4(cVec *v, float x, float y, float z)
 {

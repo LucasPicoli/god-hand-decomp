@@ -5,11 +5,9 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
-
-extern struct cGameObj *Getplayer(void);
+#include "godhand/player.h"
 
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
-extern unsigned char D_005CB010;        /* nonzero: counters off */
 
 /* Bit 0x8000 or 0x4000 of flags59C: a special battle. */
 #define GAMESTATE_MODE(g)   (GAMESYS_WORK(g)->flags59C)

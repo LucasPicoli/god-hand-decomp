@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU (--call-loop-pad). */
 #include "godhand/cCoreSave.h"
+#include "godhand/cObj21C0.h"
 
 /* Put an item in the first empty unlocked slot. 1 on success. */
 __attribute__((section(".text.cCoreSave_addGodItem")))
@@ -42,8 +43,6 @@ void cCoreSave_setGodReel(cCoreSave *self, int no) {
  * unlocks every reel. The TU opts into --call-loop-pad: retail's assembler
  * padded the backward `beq` over the 4-word `j $31` return block to the
  * R5900 short-loop minimum, which our ee-as does not do over a jump. */
-extern int D_00747A34;
-
 __attribute__((section(".text.cCoreSave_ckGodReel")))
 int cCoreSave_ckGodReel(cCoreSave *self, int no) {
     cCoreSaveData *data = self->data;

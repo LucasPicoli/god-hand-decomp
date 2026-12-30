@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cScrSpriteDraw.h"
 
 extern float func_001E9078(void *self);
-extern unsigned int fptoui(float f);
 
 #define FULL_TURN  360.0f
 

@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCoreSave.h"
-
-extern char D_00583EC0[];
+#include "godhand/roomStart.h"
 
 extern void SetField_1C_2009B0(void *, cCoreSaveSpawnArg *);
 

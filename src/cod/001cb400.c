@@ -1,14 +1,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
-
-extern float cEmManage_GetSpeedRate(void *a0);
-extern int moveMotion(void *a0);
-extern int D_005864F0;
 
 /* Phase machine on the step byte, 30 case labels. Calls cEmManage_GetSpeedRate, SetMotionStep,
  * func_002A8578, InitRenderStruct_2A8608, moveMotion. */

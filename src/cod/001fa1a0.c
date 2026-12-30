@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
-
-extern unsigned int D_00568240;
+#include "godhand/roomStart.h"
 
 __attribute__((section(".text.cCoreSave_dropLevelPoint")))
 /* Drop the level points to the start of the level below the current one.

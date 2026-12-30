@@ -3,8 +3,8 @@
 #include "godhand/cIDBase.h"
 #include "godhand/capVu0.h"
 #include "godhand/cMessDrawFont.h"
+#include "godhand/cCamera.h"
 
-extern float Adjust_theta(float f12);
 extern cMessDrawFont D_005E7510;
 extern int D_00747A0C;
 extern void func_002AB9A8(cIDBaseObj *self, int a1);

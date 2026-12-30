@@ -4,12 +4,10 @@
 #include "godhand/cGame.h"
 #include "godhand/gameWork.h"
 #include "include_asm.h"
+#include "godhand/cScenario.h"
+#include "godhand/classFADE.h"
+#include "godhand/player.h"
 
-extern void *D_003C2F84;
-extern int D_00747470;               /* fade obj base */
-extern void classFADE_start(void *p, int b, int c, int d, int e, unsigned int f, int g);
-extern void classFADE_kill(void *p);
-extern void *Getplayer(void);
 extern void pl00_reset(void *p);
 extern void func_001F6B78(void *p, int a);
 extern void func_001F6C40(void *p, int a);

@@ -2,7 +2,7 @@
 #include "godhand/criStm.h"
 #include "godhand/objFactory.h"
 #include "godhand/objCtor.h"
-extern int D_00747A34;
+#include "godhand/cObj21C0.h"
 extern char *InitFields_1B6E90(char *a0);
 
 __attribute__((section(".text.ForwardInitBuffer_314390")))

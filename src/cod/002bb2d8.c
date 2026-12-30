@@ -1,4 +1,5 @@
 #include "godhand/mtx.h"
+#include "godhand/capVu0.h"
 
 typedef struct XformNode {
     char unk00[4];
@@ -14,8 +15,6 @@ typedef struct XformNode {
     float world_mtx[4][4];      /* 0x80 */
     float *pos;                 /* 0xC0 */
 } XformNode;
-
-extern float capVu0LengthSq(float *v);
 
 __attribute__((section(".text.func_002BB2D8")))
 void func_002BB2D8(XformNode *n)

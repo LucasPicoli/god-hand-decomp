@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cEmSetParam.h"
 
 extern void ColiseumBattle_DefeatAllEnemies(void *a);
 extern void cEmSetParam_setEm(void *a, int b);
 extern void cEmWrap_StartAction(void *a);
-extern char D_00586AB0[];
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/gsPacket.h"
-
-extern char D_00586C00[];
+#include "godhand/roomStart.h"
 
 /* sn-2.95.3-136 matched TU. */
 

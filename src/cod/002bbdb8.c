@@ -2,11 +2,10 @@
 
 /* sn-2.95.3-136 */
 
-extern void ForwardVec3At30_147C60(void *dst, void *src);
-
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/objField.h"
 
 /* Builds two capsules from two matrices, both pulled in by their radius, and
  * tests them against each other. Capsule 0 runs from mtx's origin along its

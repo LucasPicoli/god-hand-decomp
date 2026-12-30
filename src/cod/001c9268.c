@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 extern int espSys_effDataRegist(void *a0, int a1, void *a2);
-extern int D_007419A0;
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,6 +9,7 @@ extern int D_007419A0;
 #include "godhand/cOmWeapon.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cObj.h"
+#include "godhand/espSys.h"
 
 
 

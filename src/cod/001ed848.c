@@ -4,8 +4,7 @@
 #include "godhand/DogRace.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cCamera.h"
-
-extern void CustomIDWork_SetDisp(void *a0, int a1);
+#include "godhand/CustomIDPanel.h"
 
 /* Set the three colour bytes of x to 0x80 one at a time and clear alpha; retail keeps every
  * step. */

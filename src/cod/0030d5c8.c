@@ -7,9 +7,9 @@
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/gameWork.h"
 
 extern void FileNameFromObjId(char *buf, int id);
-extern int D_00747A24;
 
 /* sn-2.95.3-136 matched TU. */
 

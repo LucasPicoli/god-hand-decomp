@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/CustomIDPanel.h"
 
 typedef struct { int w[5]; } Blk1DD;
 extern Blk1DD D_0042B5D0;
-extern void SetCustomIDDispOneOrAll_1DD258(void *a0, int a1, int a2);
 
 __attribute__((section(".text.func_001DDAB0")))
 void func_001DDAB0(void *a0, unsigned char a1, int a2) {

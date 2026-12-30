@@ -1,5 +1,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/libpad.h"
+#include "godhand/padWork.h"
 typedef struct PadVibSlot {
     unsigned char flags;
     char pad1[3];
@@ -16,7 +17,6 @@ typedef struct PadVibWork {
     unsigned char enable;
 } PadVibWork;
 
-extern void classPAD_WORK_Pad_act_all_stop(PadVibWork *w);
 extern void func_0031BC98(PadVibWork *w, int i);
 extern void func_0031BD78(PadVibWork *w, int i);
 

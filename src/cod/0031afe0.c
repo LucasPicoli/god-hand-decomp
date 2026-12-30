@@ -5,9 +5,9 @@
 #include "godhand/gameWork.h"
 #include "godhand/fileBuf.h"
 #include "godhand/menuCtl.h"
+#include "godhand/cObj21C0.h"
 
 extern int D_00747A0C;
-extern unsigned int D_00747A34;
 extern void func_0031B410(void *ctx, void *out);
 extern void func_0031B4B8(void *ctx, void *out);
 extern void func_0031B2E0(void *ctx, void *out);

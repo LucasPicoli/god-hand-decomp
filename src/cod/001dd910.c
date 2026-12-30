@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern void SetCustomIDDispOneOrAll_1DD258(void *a0, int a1, int a2);
+#include "godhand/CustomIDPanel.h"
 
 __attribute__((section(".text.func_001DD910")))
 void func_001DD910(void *a0, unsigned char a1) {

@@ -5,14 +5,14 @@
 #include "godhand/cArea.h"
 #include "godhand/fileBuf.h"
 #include "godhand/menuCtl.h"
+#include "godhand/globals.h"
 
 extern void func_00379838(char *);
-extern char D_0045B350[], D_0045B360[], D_0045B370[], D_0045B388[], D_0045B3A0[];
-extern char D_0045B3B8[], D_0045B3D0[], D_0045B3E8[], D_0045B400[], D_0045B418[];
-extern char D_0045B430[], D_0045B448[], D_0045B460[], D_0045B478[], D_0045B490[];
-extern char D_0045B4A8[], D_0045B4C0[], D_0045B4D8[], D_0045B4F0[], D_0045B508[];
-extern char D_0045B520[], D_0045B538[], D_0045B550[], D_0045B560[], D_0045B578[];
-extern char D_0045B590[], D_0045B5A8[];
+extern char D_0045B370[];
+extern char D_0045B3B8[], D_0045B3D0[];
+extern char D_0045B430[], D_0045B490[];
+extern char D_0045B4A8[], D_0045B4D8[];
+extern char D_0045B538[];
 extern void func_001F88A8(cArea *o, float *s, float x, float y, float z, unsigned char t);
 
 /* sn-2.95.3-136, cloned from func_003794D0. */
