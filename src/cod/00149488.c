@@ -4,28 +4,20 @@
 #include "godhand/gameWork.h"
 #include "godhand/cMessDrawFont.h"
 #include "godhand/cEmManage.h"
+#include "godhand/heapList.h"
+#include "godhand/cDataManager.h"
 
 extern unsigned short GetField_BEE_2B1290(void);
 extern int cOl30_SetInitialPosition(void *self, void *dst, void *pos);
 
-typedef struct InitRec {
-    int state;                          /* 0x00 */
-    int mode;                           /* 0x04 */
-    int unk08;
-    int result;                         /* 0x0C return of func_003078E0(src) */
-    int param;                          /* 0x10 */
-    char unk14[0xC];
-    int src;                            /* 0x20 */
-} InitRec;
-
-/* Start the record: mode 1, convert the source, keep the parameter, state 2. */
+/* Start the slot: one use, convert the kind, keep the buffer, state 2. */
 __attribute__((section(".text.InitRec_start")))
-void InitRec_start(InitRec *self, int src, int param)
+void InitRec_start(cDataSlot *self, int kind, void *buf)
 {
-    self->mode = 1;
-    self->result = func_003078E0(src);
-    self->param = param;
-    self->src = src;
+    self->useCount = 1;
+    self->result = func_003078E0(kind);
+    self->data = buf;
+    self->kind = kind;
     self->state = 2;
 }
 
@@ -92,16 +84,9 @@ void cOl30_setPosAndPlace(cOl30Obj *self, Vec3 *src)
 
 #define POOLENT_SIZE  0x480     /* sizeof one pool entry */
 
-typedef struct EntPool {
-    char unk00[0x1C];
-    unsigned int used;                  /* 0x1C entries in use */
-    char unk20[4];
-    unsigned int usedMin;               /* 0x24 lowest value of used seen so far */
-} EntPool;
-
 /* Take an entry from the pool, count it, clear it and run its initialiser. Returns 0 when the pool is empty. */
 __attribute__((section(".text.EntPool_allocClear")))
-void *EntPool_allocClear(EntPool *self)
+void *EntPool_allocClear(HeapList *self)
 {
     int ent = func_002A97A0(self);
     unsigned int n;
@@ -109,16 +94,14 @@ void *EntPool_allocClear(EntPool *self)
     if (ent == 0) {
         return 0;
     }
-    n = self->used - 1;
-    self->used = n;
-    if (n < self->usedMin) {
-        self->usedMin = n;
+    n = self->freeNum - 1;
+    self->freeNum = n;
+    if (n < self->freeMin) {
+        self->freeMin = n;
     }
     func_003A52F0((void *)ent, 0, POOLENT_SIZE);
     return func_00148358((void *)ent);
 }
-
-typedef struct { char b[8]; } SysFlags8;
 
 typedef struct FlagSaveObj {
     char unk00[0x74];

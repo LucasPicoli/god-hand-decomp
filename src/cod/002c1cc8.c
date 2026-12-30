@@ -4,30 +4,15 @@
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 
-
-
-
-typedef struct {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
-
-typedef struct {
-    char pad0[0xF0];
-    Vec4 *pos;
-} Obj;
-
 __attribute__((section(".text.func_002C1CC8")))
 int func_002C1CC8(void) {
-    Vec4 v[2];
-    Obj *obj;
-    Vec4 *src;
+    cVec v[2];
+    cGameObj *obj;
+    cVec *src;
     char *p;
     int i;
 
-    obj = (Obj *)Getplayer();
+    obj = Getplayer();
 
     p = (char *)v;
     for (i = 1; i != -1; i--) {

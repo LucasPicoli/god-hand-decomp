@@ -10,8 +10,8 @@
 
 extern void func_00154A90(cModelNode *node, void *buf, int c);
 extern void func_00155358(cModelNode *node, void *buf, int c);
-extern void func_00148F50(cModelNode *node, cMeshData **data, void *box);
-extern void func_001490B0(cModelNode *node, cMeshData **data, void *box);
+extern void func_00148F50(cModelNode *node, cScrHeader **data, void *box);
+extern void func_001490B0(cModelNode *node, cScrHeader **data, void *box);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -54,9 +54,10 @@ void SeqTrack_copyPartTables(SeqTrackTbl *trk, unsigned short part)
 
 
 __attribute__((section(".text.cModelNode_setupAlloc")))
-int cModelNode_setupAlloc(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box, void *arena)
+int cModelNode_setupAlloc(cModelNode *node, cScrHeader *data, int b, int flags, int n, void *box,
+    void *arena)
 {
-    cMeshData *ref;
+    cScrHeader *ref;
     void *buf;
     unsigned short num;
     int big;
@@ -67,13 +68,13 @@ int cModelNode_setupAlloc(cModelNode *node, cMeshData *data, int b, int flags, i
     node->tag = 0;
     node->data = data;
     ref = data;
-    num = data->num;
+    num = data->partNum;
     node->meshNum = num;
     if (node->pktBuf != 0) {
         /* cModel.pktBuf is an int (cModel.h) */
         cHeap_free(cHeap_ownerOf((void *)node->pktBuf), (void *)node->pktBuf);
     }
-    big = ref->num >= 2;
+    big = ref->partNum >= 2;
     if (big) {
         int size = func_00155138(node);
         if (arena == 0) {

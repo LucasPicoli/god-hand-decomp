@@ -1,35 +1,23 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
-
-typedef struct {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec4;
-
-
-
-
-
-
+#include "godhand/cVec.h"
 
 __attribute__((section(".text.func_00164980")))
 void func_00164980(void *a0, int a1) {
-    Vec4 *pa;
+    cVec *pa;
     float *q;
-    Vec4 *pb;
-    Vec4 *pc;
-    Vec4 *pd;
+    cVec *pb;
+    cVec *pc;
+    cVec *pd;
 
     if (a1 != 0xFFFF) return;
     if (a0 == 0) return;
 
-    pa = (Vec4 *)D_00567D80;
+    pa = (cVec *)D_00567D80;
     q = (float *)D_00567D70;
-    pb = (Vec4 *)D_00567E80;
-    pc = (Vec4 *)D_00567F80;
-    pd = (Vec4 *)D_00567FA0;
+    pb = (cVec *)D_00567E80;
+    pc = (cVec *)D_00567F80;
+    pd = (cVec *)D_00567FA0;
 
     q[0] = 0.0f;
     q[1] = 0.0f;

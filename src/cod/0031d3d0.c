@@ -22,7 +22,7 @@ static __inline__ objScroll *toObjScroll(cGameObj *obj)
 }
 
 __attribute__((section(".text.func_0031D3D0")))
-void func_0031D3D0(cMeshInfo *set, cMeshData *mesh, int idx, unsigned char hide)
+void func_0031D3D0(cMeshInfo *set, cScrHeader *mesh, int idx, unsigned char hide)
 {
     MeshPair pair;
     cBox box;

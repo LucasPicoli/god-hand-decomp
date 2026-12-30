@@ -11,17 +11,9 @@
 #include "godhand/gameWork.h"
 #include "godhand/cMessDrawFontCode.h"
 
-/* The enemy record: the number at 0x564 and the weapon handle array at 0x710. */
-typedef struct EmWeaponHolder {
-    char unk000[0x564];
-    int emNo;                           /* 0x564 */
-    char unk568[0x1A8];
-    cOmWeapon *weapon[EM_WEAPON_NUM];      /* 0x710 weapon handles, 0 = empty slot */
-} EmWeaponHolder;
-
 /* Enemy 0x211: drop up to `count` of its held weapons, in slot order, and forget their handles. */
 __attribute__((section(".text.EmWeaponHolder_dropWeapons")))
-void EmWeaponHolder_dropWeapons(EmWeaponHolder *self, unsigned int count, int arg)
+void EmWeaponHolder_dropWeapons(cEm00 *self, unsigned int count, int arg)
 {
     unsigned int i;
     unsigned int dropped;
@@ -31,10 +23,10 @@ void EmWeaponHolder_dropWeapons(EmWeaponHolder *self, unsigned int count, int ar
         dropped = 0;
         if (count != 0) {
             do {
-                if (self->weapon[i] != 0) {
+                if (self->heldWeapon[i] != 0) {
                     dropped++;
-                    func_001CFE88(self->weapon[i], arg);
-                    self->weapon[i] = 0;
+                    func_001CFE88(self->heldWeapon[i], arg);
+                    self->heldWeapon[i] = 0;
                 }
                 i++;
             } while (i < EM_WEAPON_NUM && dropped < count);
@@ -44,7 +36,7 @@ void EmWeaponHolder_dropWeapons(EmWeaponHolder *self, unsigned int count, int ar
 
 #define ACTBTN_ENT_NUM    8
 #define ACTBTN_ENT_UNK0C  0xC
-#define ACTBTN_ENT_UNK2C  0x2C
+#define ACTBTN_ENT_INDEX  0x2C
 #define ACTBTN_ENT_WORD(ent, off)  (*(int *)((char *)(ent) + (off)))
 
 extern void func_001F77D0(cActionButton *self);
@@ -69,12 +61,12 @@ void cActionButton_resetEntries(cActionButton *self)
         ent->kind = 0;
         ent->unk20 = 0;
         ent->matrix = 0;
-        ACTBTN_ENT_WORD(ent, ACTBTN_ENT_UNK2C) = 0x1F;
-        ent->unk30 = 0;
+        ACTBTN_ENT_WORD(ent, ACTBTN_ENT_INDEX) = 0x1F;
+        ent->counter = 0;
         ent->cmdNum = 0;
-        ent->unk35 = 0;
-        ent->unk32 = 0;
-        ent->unk36 = 0;
+        ent->step = 0;
+        ent->frames = 0;
+        ent->state = 0;
         ent->cmdTbl = 0;
         ent->idTbl = 0;
         ent->argTbl = 0;

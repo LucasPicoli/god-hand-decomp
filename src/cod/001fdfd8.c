@@ -1,6 +1,6 @@
 #include "godhand/cDamageManage.h"
 
-extern void Trail_snapToSources(void *a0);
+extern void Trail_snapToSources(cDamageGive *self);
 extern void FlashDriver_resetFlash(void *a0);
 extern void func_001FCF20(void *a0);
 extern void cDamageUnit_UpdateDamageCollFlash(void *a0);

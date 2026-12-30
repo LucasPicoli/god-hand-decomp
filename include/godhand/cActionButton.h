@@ -40,12 +40,12 @@ typedef struct cActionButtonEnt {
     int unk20;                          /* 0x20 */
     int kind;                           /* 0x24 */
     void *matrix;                       /* 0x28 the matrix the prompt is drawn with */
-    int unk2C;                          /* 0x2C */
-    unsigned short unk30;               /* 0x30 */
-    short unk32;                        /* 0x32 */
+    int index;                          /* 0x2C animation index being played */
+    unsigned short counter;             /* 0x30 copy of the screen's list position */
+    short frames;                       /* 0x32 countdown */
     unsigned char cmdNum;               /* 0x34 commands in the tables */
-    unsigned char unk35;                /* 0x35 */
-    unsigned char unk36;                /* 0x36 */
+    unsigned char step;                 /* 0x35 */
+    unsigned char state;                /* 0x36 1 while the countdown runs */
     char unk37[1];
     int *cmdTbl;                        /* 0x38 */
     unsigned short *idTbl;              /* 0x3C */

@@ -21,7 +21,7 @@ static __inline__ cVec *get_pos(void *obj)
 {
     cGameObjVt *vt = cGameObj_vt((cGameObj *)obj); /* cast: as above */
     /* (char *): the delta is in bytes */
-    return vt->lockOn((char *)obj + vt->lockOnDelta);
+    return vt->getPos((char *)obj + vt->getPosDelta);
 }
 
 static __inline__ cVec *get_rot(void *obj)

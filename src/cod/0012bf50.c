@@ -8,6 +8,7 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEmManage.h"
 #include "godhand/pl00.h"
+#include "godhand/cIDBaseScreen.h"
 
 extern cGameObj *InitFields_1B6E90(cGameObj *self);
 #include "godhand/objField.h"
@@ -37,27 +38,18 @@ cGameObj *cGameObj_constructSubclassA(cGameObj *self) {
     return self;
 }
 
-/* Motion blend record: a table of up to 0x23 words copied in from a source table. */
-typedef struct BlendWork {
-    char unk00[0x90];
-    unsigned int flags;                 /* 0x90 */
-    char unk94[0x2A8 - 0x94];
-    int table[0x23];                    /* 0x2A8 copied from the source table */
-    short tableNum;                     /* 0x334 words in use, at most 0x23 */
-} BlendWork;
-
 #define BLENDWORK_TABLE_READY 0x40000000        /* flags: the table holds fresh data */
 #define BLENDWORK_TABLE_MAX   0x23
 
 /* Copy num words from src into the table (clamped to the table size) and mark the table ready. */
 __attribute__((section(".text.BlendWork_copyTable")))
-void BlendWork_copyTable(BlendWork *self, void *src, short num) {
+void BlendWork_copyTable(cIDBaseScreen *self, void *src, short num) {
     if (num >= BLENDWORK_TABLE_MAX + 1) {
-        self->tableNum = BLENDWORK_TABLE_MAX;
+        self->texNum = BLENDWORK_TABLE_MAX;
     } else {
-        self->tableNum = num;
+        self->texNum = num;
     }
-    func_003A5148(self->table, src, self->tableNum << 2);
+    func_003A5148(self->tex, src, self->texNum << 2);
     self->flags |= BLENDWORK_TABLE_READY;
 }
 

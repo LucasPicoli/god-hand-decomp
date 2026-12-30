@@ -17,33 +17,25 @@ extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, fl
 extern void cPlayer_tryTrigger(void);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 #include "godhand/objField.h"
+#include "godhand/pl00.h"
 
 /* Keep effect 4 running while the object is in mode 1, phase 6 (read as one 64-bit state word); kill it when it leaves that state. */
 #define FX_STATE_MASK    0xFFFF00000000L    /* mode (0x2F4) and phase (0x2F5) */
 #define FX_STATE_ACTIVE  0x60100000000L     /* mode 1, phase 6 */
-#define FX_F_RUNNING     0x40               /* fxFlags bit 6: effect 4 is running */
+#define FX_F_RUNNING     0x40               /* unk15F4 bit 6: effect 4 is running */
 #define FX_ID            4
 
-typedef struct FxObj {
-    char unk000[0x2F0];
-    long stateWord;                     /* 0x2F0 low word unknown, high word holds mode and phase */
-    char unk2F8[0x12FC];
-    int fxFlags;                        /* 0x15F4 */
-} FxObj;
-
-
-
-
 __attribute__((section(".text.FxObj_updateStateEffect")))
-void FxObj_updateStateEffect(FxObj *self)
+void FxObj_updateStateEffect(pl00 *self)
 {
-    if ((self->stateWord & FX_STATE_MASK) == FX_STATE_ACTIVE) {
-        if ((self->fxFlags & FX_F_RUNNING) == 0) {
-            self->fxFlags |= FX_F_RUNNING;
+    /* (long *): the word at 0x2F0 and the state bytes after it, read with one ld */
+    if ((*(const long *)&self->base.unk2F0 & FX_STATE_MASK) == FX_STATE_ACTIVE) {
+        if ((self->unk15F4 & FX_F_RUNNING) == 0) {
+            self->unk15F4 |= FX_F_RUNNING;
             SetEffectParts(0, FX_ID, self, 4, 0.0f, 0.0f, 0.0f, 1.0f, 4);
         }
-    } else if ((self->fxFlags & FX_F_RUNNING) != 0) {
-        self->fxFlags &= ~FX_F_RUNNING;
+    } else if ((self->unk15F4 & FX_F_RUNNING) != 0) {
+        self->unk15F4 &= ~FX_F_RUNNING;
         KillEffect(self, FX_ID, 2);
     }
 }

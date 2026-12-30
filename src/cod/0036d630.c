@@ -1,10 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-extern struct D0076A590 {
-    char pad[0x40];
-    int n;
-    char *tbl;
-} D_0076A590;
+#include "godhand/M2vHn.h"
 
 __attribute__((section(".text.m2vlib_SetCondAll")))
 void m2vlib_SetCondAll(int idx, int val)
@@ -13,8 +9,8 @@ void m2vlib_SetCondAll(int idx, int val)
     char *q;
     int n;
 
-    n = D_0076A590.n;
-    p = D_0076A590.tbl;
+    n = D_0076A590.count;
+    p = D_0076A590.work;
     if (n <= 0) return;
     q = p + idx * 4 + 0x18;
     do {

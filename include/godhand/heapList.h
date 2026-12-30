@@ -11,11 +11,11 @@ typedef struct HeapList {
     int entrySize;                      /* 0x04 */
     int num;                            /* 0x08 */
     int align;                          /* 0x0C */
-    char unk10[0x8];
+    char unk10[0x8];                    /* 0x10 free list head, 0x14 used list head */
     int unk18;                          /* 0x18 entry count */
-    int unk1C;                          /* 0x1C entry count */
+    unsigned int freeNum;               /* 0x1C free entries */
     int size;                           /* 0x20 bytes in block */
-    int capacity;                       /* 0x24 entries block holds */
+    unsigned int freeMin;               /* 0x24 lowest freeNum seen so far */
 } HeapList;
 
 extern void func_002A9790(void *list);              /* empties the list */

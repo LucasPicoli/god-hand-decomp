@@ -4,6 +4,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/player.h"
 #include "godhand/vu0.h"
+#include "godhand/cAreaFx.h"
 
 /* One hit region of an area list. */
 typedef struct cAreaZone {
@@ -43,18 +44,6 @@ typedef struct cAreaFxData {
     int tableOfs;                       /* 0x10 offset of the table, from 0x10 past the data */
 } cAreaFxData;
 
-/* An object that starts and stops numbered effects as the player moves through zones. */
-typedef struct cAreaFx {
-    char unk000[0x400];
-    cAreaFxData *fx;                    /* 0x400 */
-    cAreaZoneList *zones;               /* 0x404 */
-    unsigned int enable;                /* 0x408 one bit per effect number */
-    unsigned int zoneMask;              /* 0x40C zone bits the effects may use */
-    unsigned int inside;                /* 0x410 one bit per zone the player is in */
-    unsigned int started;               /* 0x414 effects already started, see func_00305E88 */
-    int triggered;                      /* 0x418 */
-} cAreaFx;
-
 /* The two stack vectors: the test point and the lock-on point it is copied from. */
 typedef struct cAreaFxFrame {
     cVec pos;
@@ -92,8 +81,8 @@ void func_00305C20(cAreaFx *self)
         VU0_SQC2_VF0(&f.pos, 0);
         player = Getplayer();
         vt = cGameObj_vt(player);
-        /* the method takes the object, offset by lockOnDelta */
-        src = vt->lockOn((char *)player + vt->lockOnDelta);
+        /* the method takes the object, offset by getPosDelta */
+        src = vt->getPos((char *)player + vt->getPosDelta);
         VU0_LQC2(4, src, 0);
         VU0_SQC2(4, &f, AREAFX_FRAME_OFFSET(lockOn));
         cVec_copy3(&f.pos, &f.lockOn);

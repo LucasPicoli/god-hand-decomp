@@ -146,14 +146,14 @@ void func_001B8A50(cOmGiveTake *self)
                 }
                 /* (cGameObj *): upcast; (char *): the virtual call's delta is in bytes */
                 cSnd_SeCall(sndSys(), 0, 0x5B,
-                            &cGameObj_vt((cGameObj *)self)->lockOn((char *)self +
+                            &cGameObj_vt((cGameObj *)self)->getPos((char *)self +
                                 /* (cGameObj *): the same upcast */
-                                cGameObj_vt((cGameObj *)self)->lockOnDelta)->x, 0, 0);
+                                cGameObj_vt((cGameObj *)self)->getPosDelta)->x, 0, 0);
                 /* (cGameObj *), (char *): as above */
                 cSnd_SeCall(sndSys(), 2, 0x17,
-                            &cGameObj_vt((cGameObj *)self)->lockOn((char *)self +
+                            &cGameObj_vt((cGameObj *)self)->getPos((char *)self +
                                 /* (cGameObj *): the same upcast */
-                                cGameObj_vt((cGameObj *)self)->lockOnDelta)->x, 0, 0);
+                                cGameObj_vt((cGameObj *)self)->getPosDelta)->x, 0, 0);
                 SetEffectPos(0, 0x14, 0, &hit, 1.0f, -1);
                 if (self->take != 0) {
                     cDamageUnit_SetDamageCollActive((cDamageUnit *)self->take, 0);

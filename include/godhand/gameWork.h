@@ -154,6 +154,12 @@ typedef char GameFlagWords_size_check[sizeof(GameFlagWords) == 0xC ? 1 : -1];
 
 #define GAME_FLAG_WORDS (*(GameFlagWords *)&D_00747A78)
 
+/* The 8 bytes at D_00747A78 (flags5D8 and pad5DC), copied whole: one ldl/ldr and sdl/sdr pair
+ * (SysFlags_saveAndFreeze, func_002BF800). */
+typedef struct {
+    char b[8];
+} SysFlags8;
+
 /* GameWork.flags5E4 and flags5E8 seen from D_00747A84, flags5E4 under its own symbol. Code that
  * reaches them this way forms other words from that address too (0x2BF420). */
 typedef struct GameSysWords {

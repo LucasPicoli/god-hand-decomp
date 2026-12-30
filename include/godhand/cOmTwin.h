@@ -12,15 +12,13 @@
 
 #define COMTWIN_KIND            0x3B6
 #define COMTWIN_PART_LIVE       0x80000000      /* part state word bit cleared at setup */
-#define COMTWIN_CHILD_FLAG_A    0x08            /* mesh flag A, as cOm1f */
-#define COMTWIN_CHILD_FLAG_B    0x10            /* mesh flag B, as cOm1f */
+#define COMTWIN_CHILD_FLAG_A    0x08            /* cParts.partFlags bit A, as cOm1f */
+#define COMTWIN_CHILD_FLAG_B    0x10            /* cParts.partFlags bit B, as cOm1f */
 #define COMTWIN_MAX_CHILDREN    6
 
 /* A helper object as the setup sees it: its g++ 2.x vtable at 0x214 and a state word. */
 typedef struct cOmTwinPart {
-    char unk000[0x154];
-    int meshFlags;                      /* 0x154 */
-    char unk158[0x62C - 0x158];
+    char unk000[0x62C];
     unsigned int state;                 /* 0x62C */
 } cOmTwinPart;
 

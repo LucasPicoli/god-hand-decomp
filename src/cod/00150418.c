@@ -45,8 +45,8 @@ void func_001504B0(HeapList *self, int num)
     func_002A96D8((int *)self, (int)_MemoryAlloc(size, LIST_ALIGN, D_003C3CF0),
                   LIST_CHILD_SIZE, num, LIST_ALIGN);
     self->unk18 = num;
-    self->unk1C = num;
-    self->capacity = num;
+    self->freeNum = num;
+    self->freeMin = num;
     self->size = size;
 }
 

@@ -39,8 +39,8 @@ void pl00_throwHeldWeapon(pl00 *self)
             cGameObj *h = self->held;
             cGameObjVt *vt = cGameObj_vt(h);
 
-            /* getPos takes the object, offset by getPosDelta */
-            p = vt->getPos((char *)h + vt->getPosDelta);
+            /* getLockOnPos takes the object, offset by its delta */
+            p = vt->getLockOnPos((char *)h + vt->getLockOnPosDelta);
             aim.x = p->x;
             aim.y = p->y;
             aim.z = p->z;
@@ -54,8 +54,8 @@ void pl00_throwHeldWeapon(pl00 *self)
                 cGameObj *h = self->held;
                 cGameObjVt *vt = cGameObj_vt(h);
 
-                /* getPos takes the object, offset by getPosDelta */
-                p = vt->getPos((char *)h + vt->getPosDelta);
+                /* getLockOnPos takes the object, offset by its delta */
+                p = vt->getLockOnPos((char *)h + vt->getLockOnPosDelta);
                 aim.x = p->x;
                 aim.y = p->y;
                 aim.z = p->z;

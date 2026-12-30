@@ -31,9 +31,9 @@ int cModel_setupModel(cModel *self, cModelScript *script, char *tex, int arg, in
     cBox box;
     cModelNode *node;
     cMeshInfo *info;
-    cMeshData *data;
+    cScrHeader *data;
     int i;
-    cMeshData *d;               /* held: passed to the test directly, 228 for 230 */
+    cScrHeader *d;               /* held: passed to the test directly, 228 for 230 */
     int mode;
     int found;
 
@@ -59,7 +59,7 @@ int cModel_setupModel(cModel *self, cModelScript *script, char *tex, int arg, in
 
         /* (int): the offsets are from the script and from each info */
         info = (cMeshInfo *)(script->meshOfs[i] + (int)script);
-        data = (cMeshData *)(info->dataOfs + (int)info); /* the same */
+        data = (cScrHeader *)(info->dataOfs + (int)info); /* the same */
         if (i == 0) {
             cModel_removeMesh(self);
             func_00149E60(self);

@@ -1,16 +1,9 @@
-typedef struct {
-    char pad[0x84];
-    int id;
-} StmIdObj;
+#include "godhand/cDvd.h"
 
-typedef struct {
-    StmIdObj *p;
-} StmIdRef;
-
-extern int func_003244C8(int);
+extern int func_003244C8(void *);
 
 __attribute__((section(".text.func_002018D0")))
-int func_002018D0(StmIdRef *outer)
+int func_002018D0(cDvd *self)
 {
-    return func_003244C8(outer->p->id);
+    return func_003244C8(self->cur->adxf);
 }

@@ -37,7 +37,7 @@ __attribute__((section(".text.cModel_Trans")))
 void cModel_Trans(cModel *self) {
     int parity = D_007474A0.frame & 1;
     cModelNode *node;
-    cMeshData *data;
+    cScrHeader *data;
     int depth;
     int start;
     int pastLod;

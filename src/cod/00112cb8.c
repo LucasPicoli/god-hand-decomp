@@ -118,9 +118,9 @@ void func_00112CB8(pl00 *self)
         if (self->held != 0) {
             cGameObj *target = self->held;
             cVec *pos = self->base.pos;
-            float dist = capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getPos(
-                    /* getPos takes the object, offset by getPosDelta */
-                    (char *)target + cGameObj_vt(target)->getPosDelta)->x);
+            float dist = capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getLockOnPos(
+                    /* getLockOnPos takes the object, offset by its delta */
+                    (char *)target + cGameObj_vt(target)->getLockOnPosDelta)->x);
 
             if (dist < 1.21f) {
                 self->base.nullSpeed.x = 0.0f;

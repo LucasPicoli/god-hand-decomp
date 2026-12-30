@@ -26,13 +26,13 @@ void func_00158198(cModel *self);
 void cModel_removeMesh(cModel *self);
 void func_00149E60(cModel *self);
 /* 0 on failure. Assembly. */
-int func_00149C20(cModel *self, cMeshData *data);
+int func_00149C20(cModel *self, cScrHeader *data);
 /* Set up one mesh node from its mesh data; 0 on failure (00148420.c). */
-int cModelNode_setupAlloc(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box,
+int cModelNode_setupAlloc(cModelNode *node, cScrHeader *data, int b, int flags, int n, void *box,
                           void *arena);
 /* The same with the node's packet data at buf; returns the end of it (001485a0.c). */
-int func_001485A0(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box, int buf);
-/* What cModel_setupModel ends with, by the first mesh's cMeshData.num (below 2, or 2 and up);
+int func_001485A0(cModelNode *node, cScrHeader *data, int b, int flags, int n, void *box, int buf);
+/* What cModel_setupModel ends with, by the first mesh's cScrHeader.partNum (below 2, or 2 and up);
  * 0 on failure. Assembly. */
 int func_0014C328(cModel *self);
 int func_0014BFE0(cModel *self);
@@ -51,12 +51,13 @@ void func_0014D828(cModel *self, struct cWorldLight *light);
 unsigned char cModel_getMeshNum(cModel *self);
 
 #ifdef __cplusplus
-/* Whether the mesh data's num is 2 or more (our name). Retail stores the pointer and never reads it
- * back (0x1499B0, 0x14A7B4), as binding a cMeshData * to this reference does; num is read through a
+/* Whether the script header's partNum is 2 or more (our name). Retail stores the
+ * pointer and never reads it back (0x1499B0, 0x14A7B4), as binding a cScrHeader * to this
+ * reference does; the count is read through a
  * reference so that the store stays ahead of the read (0x1499B4, 0x14A7B8). */
-static __inline__ int cMeshData_isMulti(const cMeshData *const &d)
+static __inline__ int cMeshData_isMulti(const cScrHeader *const &d)
 {
-    const unsigned short &num = d->num;
+    const unsigned short &num = d->partNum;
 
     return num >= 2;
 }

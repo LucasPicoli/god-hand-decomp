@@ -299,20 +299,13 @@ void func_001F44E0(int a0)
     *(int *)((char *)a0 + 0x54) &= ~2;
 }
 
-typedef struct {
-    unsigned int lo;
-    int hi;
-} Elem;
-
-
-
 __attribute__((section(".text.func_002A9210")))
-void func_002A9210(Elem *a0, Elem *a1, int a2, int a3) {
-    Elem tmp;
+void func_002A9210(cGameObjSortEnt *a0, cGameObjSortEnt *a1, int a2, int a3) {
+    cGameObjSortEnt tmp;
 
     while (a0 != a1) {
         tmp = *a0;
-        cGameObjSortEnt_unguardedLinearInsert(a0, ((long)tmp.hi << 32) | tmp.lo, a3);
+        cGameObjSortEnt_unguardedLinearInsert(a0, cGameObjSortEnt_pack(&tmp), a3);
         a0 = a0 + 1;
     }
 }

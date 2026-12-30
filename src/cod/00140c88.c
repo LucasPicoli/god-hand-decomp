@@ -14,6 +14,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cObj21C0.h"
 #include "godhand/cModelFn.h"
+#include "godhand/cDamageUnit.h"
 
 extern int LoadEntryByValue_1FFD00(char *table, char *name, void *dest);
 extern void Obj0000_Clear_Fields_94_9C_13C808(void *p);
@@ -21,49 +22,39 @@ extern void ClearFields_A0_250_358_13F2F8(void *p);
 extern void ClearFields94And9C_13E7D8(void *p);
 extern void ClearFields_B0_AC_147018(void *p);
 
-/* Reset a hit-flash driver: drop its nine state flags, clear its fields, and (unless bit 31 of the system flags is set) fade its target's hit flash down by speed * frame rate, not below the driver's floor. */
-
-typedef struct FlashDriver {
-    char unk00[0x10];
-    cVec floor;                         /* 0x10 floor.y is the lowest hit flash */
-    char unk20[0x10];
-    cEm00 *target;                      /* 0x30 */
-    int unk34;                          /* 0x34 */
-    char unk38[8];
-    int unk40;                          /* 0x40 */
-    short unk44;                        /* 0x44 */
-    char unk46[0x1A];
-    int flags;                          /* 0x60 */
-} FlashDriver;
+/* Reset a hit-flash driver: drop its nine state flags, clear its fields, and (unless bit 31 of
+ * the system flags is set) fade its owner's hit flash down by speed * frame rate, not below the
+ * floor, hitVec.y. */
 
 __attribute__((section(".text.FlashDriver_resetFlash")))
-void FlashDriver_resetFlash(FlashDriver *self)
+void FlashDriver_resetFlash(cDamageTake *self)
 {
     cVec *floor;
-    self->flags &= ~0x1;
-    self->flags &= ~0x2;
-    self->flags &= ~0x4;
-    self->flags &= ~0x8;
-    self->flags &= ~0x10;
-    self->flags &= ~0x20;
-    self->flags &= ~0x80;
-    self->flags &= ~0x100;
-    self->flags &= ~0x200;
-    self->unk34 = 0;
+    /* (int): signed masks; on the unsigned hitFlags the code differs from retail. */
+    self->hitFlags = (int)self->hitFlags & ~0x1;
+    self->hitFlags = (int)self->hitFlags & ~0x2;
+    self->hitFlags = (int)self->hitFlags & ~0x4;
+    self->hitFlags = (int)self->hitFlags & ~0x8;
+    self->hitFlags = (int)self->hitFlags & ~0x10;
+    self->hitFlags = (int)self->hitFlags & ~0x20;
+    self->hitFlags = (int)self->hitFlags & ~0x80;
+    self->hitFlags = (int)self->hitFlags & ~0x100;
+    self->hitFlags = (int)self->hitFlags & ~0x200;
+    self->attacker = 0;
     self->unk40 = -1;
     self->unk44 = 0;
-    floor = &self->floor;
+    floor = &self->hitVec;
     floor->x = 0;
     floor->y = 0;
     floor->z = 0;
     if (GAMEWORK_AT(flags5D8) >= 0) {
-        cEm00 *t = self->target;
+        cGameObj *t = self->owner;
         if (t != 0) {
             float lowest = floor->y;
             if (t->hitFlash != lowest) {
                 t->hitFlash = t->hitFlash - t->speedRate * GAMEWORK_AT(timeScale);
-                if (self->target->hitFlash < lowest) {
-                    self->target->hitFlash = lowest;
+                if (self->owner->hitFlash < lowest) {
+                    self->owner->hitFlash = lowest;
                 }
             }
         }

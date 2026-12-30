@@ -4,6 +4,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cMessDrawFontCode.h"
+#include "godhand/cVec.h"
 
 extern void cTaskPool_killAll(cTaskManager *task);
 extern void cCamManager_setMotCamera(void *a0, int a1);
@@ -99,31 +100,30 @@ __attribute__((section(".text.cScenario_moveObjPos")))
 /* Place a game object at (x, y, z) facing `angle`; the player goes
  * through setPlayerPos. */
 void cScenario_moveObjPos(cScenario *self, char *gameObj, float x, float y, float z, float angle) {
-    typedef struct { float a, b, c, d; } Vec4;
     char *obj = gameObj;
-    Vec4 s1;
+    cVec s1;
     if ((*(unsigned short*)(obj + 0x2FE) ^ 0x100) != 0) {
         char *vt;
-        s1.d = 1.0f;
+        s1.w = 1.0f;
         vt = *(char**)(obj + 0x214);
-        s1.a = x; s1.b = y; s1.c = z;
-        (*(void(**)(char*, Vec4*))(vt + 0x74))(obj + *(short*)(vt + 0x70), &s1);
+        s1.x = x; s1.y = y; s1.z = z;
+        (*(void(**)(char*, cVec*))(vt + 0x74))(obj + *(short*)(vt + 0x70), &s1);
         {
-            Vec4 s2;
-            Vec4 *q = &s2;
+            cVec s2;
+            cVec *q = &s2;
             char *vt2 = *(char**)(obj + 0x214);
-            void (*fp2)(char*, Vec4*);
+            void (*fp2)(char*, cVec*);
             char *arg2;
             arg2 = obj + *(short*)(vt2 + 0x78);
-            s2.b = angle;
-            s2.a = 0;
-            s2.c = 0;
-            q->d = 1.0f;
-            fp2 = *(void(**)(char*, Vec4*))(vt2 + 0x7C);
+            s2.y = angle;
+            s2.x = 0;
+            s2.z = 0;
+            q->w = 1.0f;
+            fp2 = *(void(**)(char*, cVec*))(vt2 + 0x7C);
             fp2(arg2, q);
         }
     } else {
-        s1.a = x; s1.b = y; s1.c = z; s1.d = 1.0f;
+        s1.x = x; s1.y = y; s1.z = z; s1.w = 1.0f;
         setPlayerPos(&s1, angle);
     }
 }

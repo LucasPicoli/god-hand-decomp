@@ -4,28 +4,18 @@
 #include "godhand/drawPrim.h"
 #include "godhand/gpPoly.h"
 #include "godhand/vu0.h"
-
-typedef struct Vtx {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vtx;
-
-
-
-
+#include "godhand/cVec.h"
 
 __attribute__((section(".text.func_00160D50")))
 void func_00160D50(void *arg) {
     char ctx[0x50];
-    Vtx vt[4];
+    cVec vt[4];
     char *self = (char *)arg;
     char *q;
-    Vtx *p0;
-    Vtx *p1;
-    Vtx *p2;
-    Vtx *p3;
+    cVec *p0;
+    cVec *p1;
+    cVec *p2;
+    cVec *p3;
     GpPolyG4Pkt *r;               /* Gp_draw_poly4's packet starts the same way */
     int i;
 

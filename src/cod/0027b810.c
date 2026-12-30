@@ -33,8 +33,7 @@ extern void cParts_setRotationOrder(void *a0, int a1);
 #include "godhand/cDamageManage.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/cGameObj.h"
-
-struct sph { int a; float b; int c; float d; };
+#include "godhand/cVec.h"
 
 __attribute__((section(".text.func_0027B810")))
 int func_0027B810(char *a0)
@@ -44,7 +43,7 @@ int func_0027B810(char *a0)
     int v0;
     int n;
     char *base;
-    struct sph *q;
+    cVec *q;
 
     VU0_SQC2_VF0(buf, 0x10);
     s1->emNo = 0x263;
@@ -75,7 +74,7 @@ int func_0027B810(char *a0)
     s1->hp = s1->hpMax = 1;
     *(int *)((char *)s1 + 0x670) = 0;
     if (s1->emNo != 0x263) {
-        struct sph *r;
+        cVec *r;
         *(cDamageTake **)((char *)s1 + 0x670) = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)s1, 1);
         n = s1->partNum;
         *(int *)(buf + 0x40) = n;
@@ -87,20 +86,21 @@ int func_0027B810(char *a0)
                 base = 0;
             }
         }
-        r = (struct sph *)(buf + 0x50);
+        /* (cVec *): buf is raw stack, this part of it a vector; so below */
+        r = (cVec *)(buf + 0x50);
         *(int *)(buf + 0x50) = 0;
         *(int *)(buf + 0x54) = 0;
         *(int *)(buf + 0x58) = 0;
-        r->d = 1.0f;
+        r->w = 1.0f;
         *(int *)((char *)s1 + 0x674) = cDamageUnit_AddDamageCollSphere(
             *(cDamageUnit **)((char *)s1 + 0x670), (const struct cMatrix *)(base + 0x80), (const cVec *)r, 0.25f);
     }
     cCollisionSolidManage_CreateUnit(&D_00462FC0, (cGameObj *)s1, 5, 0.2f);
-    q = (struct sph *)(buf + 0x40);
+    q = (cVec *)(buf + 0x40);
     *(int *)(buf + 0x40) = 0;
-    q->b = 0.5f;
+    q->y = 0.5f;
     *(int *)(buf + 0x48) = 0;
-    q->d = 1.0f;
+    q->w = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     v0 = *(int *)((char *)s1 + 0x304);
     /* (void *): the pack address is kept as an int here */

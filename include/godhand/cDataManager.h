@@ -25,14 +25,14 @@ typedef struct cDataSlot {
                                          *      3 a use counted, 4 last use released, 5 released,
                                          *      8 idle (SLOT_STATE_IDLE); func_001FF110 sets 6 and 7 */
     int useCount;                       /* 0x04 */
-    int flags;                          /* 0x08 */
-    int unk0C;                          /* 0x0C -1 after cDataHolder_systemInit */
+    int flags;                          /* 0x08 bit 0 the read was started, bit 2 CDATA_FLAG_BUSY */
+    int result;                         /* 0x0C func_003078E0(kind); -1 after systemInit */
     void *data;                         /* 0x10 load address of the data */
-    int unk14;                          /* 0x14 */
+    void *arg;                          /* 0x14 passed on to cDvd_ReadAlloc */
     int unk18;                          /* 0x18 */
-    int unk1C;                          /* 0x1C */
+    int handle;                         /* 0x1C cDvd_ReadAlloc's handle, 0 if it failed */
     int kind;                           /* 0x20 numeric id of the data */
-    int unk24[10];                      /* 0x24 -1 after cDataHolder_systemInit */
+    int seHandle[10];                   /* 0x24 sound-effect handles, -1 when none */
     int refKind[CDATA_SLOT_REF_NUM];    /* 0x4C kind numbers listed on the slot */
 } cDataSlot;                            /* 0x5C */
 typedef char cDataSlot_chk_refKind[((int)&((cDataSlot *)0)->refKind == 0x4C) ? 1 : -1];

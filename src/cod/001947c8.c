@@ -66,8 +66,8 @@ void func_001947C8(OmBoxFollow *self)
     part = cOmBase_childAt(&self->base, frame, 1);
     CVEC_COPY(pos, part->pos)
     pl = Getplayer();
-    /* cast: lockOnDelta adjusts this to the class that declares lockOn */
-    CVEC_COPY(target, cGameObj_vt(pl)->lockOn((char *)pl + cGameObj_vt(pl)->lockOnDelta))
+    /* cast: getPosDelta adjusts this to the class that declares getPos */
+    CVEC_COPY(target, cGameObj_vt(pl)->getPos((char *)pl + cGameObj_vt(pl)->getPosDelta))
     if (target.x < self->xMin - 1.0f || self->xMax + 1.0f < target.x
         || target.z < self->zMin - 1.0f || self->zMax + 1.0f < target.z) {
         cVec_copy3(&target, &self->home);

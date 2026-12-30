@@ -35,8 +35,10 @@ void func_0010F720(pl00 *self)
     case 0:
         self->comboSlot = 0;
         self->comboSet = 0;
-        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->unk600 * 5.0f), 0x1A, 0x2B, 0, 0xA);
-        Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(self, (int)(self->unk600 * 5.0f), 0x1A, 0x2B, 0, 0xA);
+        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(self, (int)(self->power * 5.0f), 0x1A,
+            0x2B, 0, 0xA);
+        Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(self, (int)(self->power * 5.0f),
+            0x1A, 0x2B, 0, 0xA);
         self->unk1684 = 0;
         func_002A8578(self, EM_RES_REC(EM_RES(&self->base), 0x1E0), EM_RES_REC(EM_RES(&self->base), 0x1E4), 3, 0.0f, 0, 0);
         self->unk15B0 = 0;
@@ -46,9 +48,10 @@ void func_0010F720(pl00 *self)
         target = self->held;
         if (target != 0) {
             cVec *pos = self->base.pos;
-            /* getPos takes the object, offset by getPosDelta */
+            /* getLockOnPos takes the object, offset by its delta */
             cVec *tpos =
-                cGameObj_vt(target)->getPos((char *)target + cGameObj_vt(target)->getPosDelta);
+                cGameObj_vt(target)->getLockOnPos
+                    ((char *)target + cGameObj_vt(target)->getLockOnPosDelta);
             float dist = capVu0MagnitudeXZ(&pos->x, &tpos->x) - 0.5f;
 
             if (dist > 0.0f && dist < 2.5f)
@@ -75,9 +78,9 @@ void func_0010F720(pl00 *self)
         if (target != 0) {
             cVec *pos = self->base.pos;
 
-            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getPos(
-                    /* getPos takes the object, offset by getPosDelta */
-                    (char *)target + cGameObj_vt(target)->getPosDelta)->x) < 0.64000005f)
+            if (capVu0MagnitudeSqXZ(&pos->x, &cGameObj_vt(target)->getLockOnPos(
+                    /* getLockOnPos takes the object, offset by its delta */
+                    (char *)target + cGameObj_vt(target)->getLockOnPosDelta)->x) < 0.64000005f)
                 self->base.nullSpeed.z = 0.0f;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);

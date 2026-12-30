@@ -11,18 +11,12 @@
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/Slot1.h"
+#include "godhand/cEmManage.h"
 
 extern void func_001DEE60(void *ui, int sub, int on);
 
-/* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
-
-#define EM_AIM_FREE       0xFF          /* aim.target: no target */
-
-/* The aim block at 0x1530. */
-typedef struct EnemyAim {
-    char unk00[0x31];
-    unsigned char target;               /* 0x31 */
-} EnemyAim;
+/* Enemy constructor: base setup, method table, no entry number, zeroed vectors and the type
+ * name. */
 
 typedef struct EnemyRec {
     char unk000[0x214];
@@ -30,7 +24,7 @@ typedef struct EnemyRec {
     char unk218[0x294];
     const char *name;                   /* 0x4AC type name string */
     char unk4B0[0x1080];
-    EnemyAim aim;                       /* 0x1530 */
+    SET_EM_DATA setData;                /* 0x1530 the room record it was entered with */
 } EnemyRec;
 
 extern const unsigned char D_00448E20[];    /* method table */
@@ -39,12 +33,12 @@ extern void *func_0028EB00(void *self);     /* enemy base constructor */
 __attribute__((section(".text.EnemyBase_constructAimQuad")))
 EnemyRec *EnemyBase_constructAimQuad(EnemyRec *self)
 {
-    EnemyAim *aim;
+    SET_EM_DATA *setData;
     func_0028EB00(self);
     self->vt = D_00448E20;
-    aim = &self->aim;
+    setData = &self->setData;
     VU0_SQC2_VF0(self, 0x1540);
-    aim->target = EM_AIM_FREE;
+    setData->entryNo = EM_ENTRY_NONE;
     VU0_SQC2_VF0(self, 0x1570);
     VU0_SQC2_VF0(self, 0x1580);
     VU0_SQC2_VF0(self, 0x1590);

@@ -65,20 +65,12 @@ float Ang_mult_late(float a, float b, float c) {
     return Adjust_theta(base + diff * c);
 }
 
-/* Kill every task record of a pool: works array at +0, count at +0xC. */
-#define POOL_WORK_SIZE 0x58
-
-typedef struct TaskPool {
-    char *works;                        /* 0x00 */
-    char unk04[8];
-    unsigned short count;               /* 0x0C */
-} TaskPool;
-
+/* Kill every task record of a pool: a cTaskManager's works and count. */
 __attribute__((section(".text.cTaskPool_killAll")))
-void cTaskPool_killAll(TaskPool *self) {
+void cTaskPool_killAll(cTaskManager *self) {
     int i;
     for (i = 0; i < self->count; i++)
-        cTaskWork_kill(self->works + i * POOL_WORK_SIZE);
+        cTaskWork_kill(self->works + i * TASKMGR_WORK_SIZE);
 }
 
 /* Reset a panel to its start pose: copy the saved position to the current one, set the text

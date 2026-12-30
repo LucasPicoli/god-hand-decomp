@@ -11,6 +11,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
+#include "godhand/cDamageGive.h"
 
 extern int cEm00_ckDown(cGameObj *em);
 extern void func_002B4428(void *win, int a1, int a2);
@@ -34,38 +35,15 @@ int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target) {
     return 0;
 }
 
-/* One link of a trail: its current point, the point one step back, and the object that owns the next step. */
-typedef struct TrailLink TrailLink;
-
-typedef struct TrailSource {
-    char unk00[0x34];
-    struct { char unk00[0xC0]; cVec *pos; } *model;   /* 0x34 */
-} TrailSource;
-
-struct TrailLink {
-    cVec cur;                           /* 0x00 */
-    cVec prev;                          /* 0x10 */
-    char unk20[4];
-    TrailLink *next;                    /* 0x24 */
-    TrailSource *source;                /* 0x28 */
-};
-
-typedef struct Trail {
-    char unk00[0x34];
-    int shift;                          /* 0x34 */
-    char unk38[4];
-    TrailLink *head;                    /* 0x3C */
-} Trail;
-
-/* Pulls every link onto its source's position and keeps the old point in prev. */
+/* Pulls every node onto its unit's position and keeps the old point in posB. */
 __attribute__((section(".text.Trail_snapToSources")))
-void Trail_snapToSources(Trail *self) {
-    TrailLink *link = self->head;
-    self->shift = 0;
-    while (link != 0) {
-        cVec_copy3(&link->cur, link->source->model->pos);
-        cVec_copy3(&link->prev, &link->cur);
-        link = link->next;
+void Trail_snapToSources(cDamageGive *self) {
+    cDamageNode *node = self->nodes;
+    self->attacker = 0;
+    while (node != 0) {
+        cVec_copy3(&node->posA, node->unit->shape->pos);
+        cVec_copy3(&node->posB, &node->posA);
+        node = node->next;
     }
 }
 

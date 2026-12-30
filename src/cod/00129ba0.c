@@ -8,6 +8,7 @@
 #include "godhand/cDataManager.h"
 #include "godhand/sceVu0.h"
 #include "godhand/espSys.h"
+#include "godhand/cActionButton.h"
 
 extern void __builtin_delete(void *p);
 extern char D_0044E538[];
@@ -20,24 +21,17 @@ extern void func_0028EB88(void *, int);
 
 /* Tick down the button's countdown (0x32) while its state (0x36) is 1;
  * when the countdown is spent, call cActionButtonEnt_reset. */
-typedef struct TimedButton {
-    char unk00[0x32];
-    short timer;                        /* 0x32 frames left */
-    char unk34[2];
-    unsigned char state;                /* 0x36 */
-} TimedButton;
-
 #define BUTTON_STATE_COUNTING  1
 
-extern void cActionButtonEnt_reset(TimedButton *self);
+extern void cActionButtonEnt_reset(cActionButtonEnt *self);
 
 __attribute__((section(".text.TimedButton_tick")))
-void TimedButton_tick(TimedButton *self) {
+void TimedButton_tick(cActionButtonEnt *self) {
     if (self->state == BUTTON_STATE_COUNTING) {
-        if (self->timer <= 0) {
+        if (self->frames <= 0) {
             cActionButtonEnt_reset(self);
         } else {
-            self->timer = (unsigned short)self->timer - 1;
+            self->frames = (unsigned short)self->frames - 1;
         }
     }
 }

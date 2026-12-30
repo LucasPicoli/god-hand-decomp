@@ -12,7 +12,7 @@
 extern char D_00586AA5;
 extern void cEmWrap_StartAction(void *act);
 
-/* Start the 6 frame stagger: remember the enemy's scale height, then play the two start sounds. */
+/* Start the 6 frame stagger: remember the enemy's y rotation, then play the two start sounds. */
 
 #define EM_STAGGER_FRAMES   6
 #define EM_SE_STAGGER_A     0x2D        /* sound 2/0x2D */
@@ -21,16 +21,16 @@ extern void cEmWrap_StartAction(void *act);
 /* The enemy record with the stagger fields at 0xDA0, past what cEm00.h names. */
 typedef struct EmStagger {
     char unk000[0x214];
-    cEm00Vt *vtable;                    /* 0x214 */
+    cGameObjVt *vtable;                    /* 0x214 */
     char unk218[0xB88];
     short staggerTime;                  /* 0xDA0 frames left */
     char unkDA2[2];
-    float staggerHeight;                /* 0xDA4 scale y when the stagger began */
+    float staggerHeight;                /* 0xDA4 rot.y when the stagger began */
 } EmStagger;
 
 __attribute__((section(".text.cEm00_startStagger")))
 void cEm00_startStagger(EmStagger *self) {
-    self->staggerHeight = CEM00_VCALL0(self, getScale)->y;
+    self->staggerHeight = CEM00_VCALL0(self, getRot)->y;
     self->staggerTime = EM_STAGGER_FRAMES;
     cSnd_SeCall_2CBA48(&D_005FEE00, 2, EM_SE_STAGGER_A, (cObj *)self, 0, 0, 0, 0);
     cSnd_SeCall_2CBA48(&D_005FEE00, 0, EM_SE_STAGGER_B, (cObj *)self, 0, 0, 0, 0);

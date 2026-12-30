@@ -13,12 +13,6 @@
 
 #include "godhand/cOmBreakable.h"
 
-/* The power word of the player object that sizes the give sphere. */
-typedef struct cOmDamageBoxPlayer {
-    char unk000[0x600];
-    float power;                        /* 0x600 */
-} cOmDamageBoxPlayer;
-
 typedef struct cOmDamageBox {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x74];

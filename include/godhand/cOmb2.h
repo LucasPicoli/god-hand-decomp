@@ -27,4 +27,19 @@ typedef struct cOmb2 {
 
 typedef char cOmb2_move_check[((int)&((cOmb2 *)0)->move == 0x610) ? 1 : -1];
 
+/* A cOmb2 subclass (member-function table D_003BDDC8: cOmb2_updateSlide and cOmb2_stepMove)
+ * that moves once along y when asked. */
+typedef struct cOmb2Slide {
+    cOmb2 base;                         /* 0x000 */
+    float slideY;                       /* 0x770 distance to move along y */
+    unsigned char unk774;               /* 0x774 cOmb2_updateSlide sets it once the slide has
+                                         * played; cOmb2_stepMove moves while it is set and
+                                         * clears it after */
+    unsigned char running;              /* 0x775 the move is running */
+    char unk776[2];
+    int unk778;                         /* 0x778 picks the move: nonzero drops in
+                                         * cOmb2_updateSlide, goes to a position in
+                                         * cOmb2_stepMove */
+} cOmb2Slide;
+
 #endif

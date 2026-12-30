@@ -196,6 +196,15 @@ typedef struct M2vHandle {
     M2vSeq seq;                         /* 0x160 */
 } M2vHandle;
 
+/* The M2V library's work at D_0076A590. */
+typedef struct M2vLibWork {
+    char unk00[0x40];                   /* 0x00 condition table, copied to each handle at 0x18 */
+    int count;                          /* 0x40 handles in work */
+    char *work;                         /* 0x44 the handles, 0x640 bytes apart */
+} M2vLibWork;
+
+extern M2vLibWork D_0076A590;
+
 /* The header parsers' helpers. calcHvSize and calcPictureCodingExt are
  * defined on int * (0033d198.c, 00323a00.c). */
 extern void calcHvSize(int *s);

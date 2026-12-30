@@ -142,13 +142,13 @@ cDvdJob *cDvd_takeFreeJob(cDvd *self) {
     return 0;
 }
 
-/* Allocate the heap block for a job from its file number. On failure wipe the running job and start the next one;
- * otherwise apply the job's args to the new block. */
+/* Open the ADXF handle of a job from its file number. On failure wipe the running job and
+ * start the next one; otherwise apply the job's args to the new handle. */
 __attribute__((section(".text.cDvd_startJobHeap")))
 void cDvd_startJobHeap(cDvd *self, cDvdJob *job) {
-    void *heap = func_00323918(0, job->fileNo);
-    job->heap = heap;
-    if (heap == 0) {
+    void *adxf = func_00323918(0, job->fileNo);
+    job->adxf = adxf;
+    if (adxf == 0) {
         func_003A52F0(self->cur, 0, sizeof(cDvdJob));
         self->cur = 0;
         self->queueNum = 1;
@@ -156,7 +156,7 @@ void cDvd_startJobHeap(cDvd *self, cDvdJob *job) {
         return;
     }
     if (job->arg70 != 0) {
-        func_00324258((int)heap, job->arg70, 0);
+        func_00324258((int)adxf, job->arg70, 0);
     }
-    func_00323E80((int)job->heap, job->blockNum, (int)job->buf);
+    func_00323E80((int)job->adxf, job->blockNum, (int)job->buf);
 }

@@ -1,23 +1,9 @@
 #include "godhand/mtx.h"
 #include "godhand/capVu0.h"
-
-typedef struct XformNode {
-    char unk00[4];
-    unsigned char flags;        /* 0x04 bit 0: has a local transform, bit 1: parent isn't the world matrix */
-    char unk05[3];
-    float (*parent)[4];         /* 0x08 */
-    char unk0C[4];
-    float local[4][4];          /* 0x10 */
-    cVec ofs;                   /* 0x50 */
-    cVec rot;                   /* 0x60 */
-    float (*mtx)[4];            /* 0x70 */
-    char unk74[0xC];
-    float world_mtx[4][4];      /* 0x80 */
-    float *pos;                 /* 0xC0 */
-} XformNode;
+#include "godhand/cDamageUnit.h"
 
 __attribute__((section(".text.func_002BB2D8")))
-void func_002BB2D8(XformNode *n)
+void func_002BB2D8(cCollisionShape *n)
 {
     long t;
 
@@ -25,16 +11,19 @@ void func_002BB2D8(XformNode *n)
         n->flags |= 1;
         t = n->flags;
         if ((t >> 1) % 2UL == 1) {
-            n->mtx = n->world_mtx;
-            n->pos = n->world_mtx[3];
+            /* casts: the matrices are float[4][4] here, unk70 is a cMatrix * and pos a cVec * */
+            n->unk70 = (struct cMatrix *)n->world_mtx;
+            n->pos = (cVec *)n->world_mtx[3];
         } else {
-            n->pos = n->local[3];
-            n->mtx = n->local;
+            /* casts: as above */
+            n->pos = (cVec *)n->local[3];
+            n->unk70 = (struct cMatrix *)n->local;
         }
     } else {
         n->flags &= ~1;
-        n->pos = n->parent[3];
-        n->mtx = n->parent;
+        /* casts: mtx, the matrix followed, is a const cMatrix *; its row 3 is the position */
+        n->pos = (cVec *)((float (*)[4])n->mtx)[3];
+        n->unk70 = (struct cMatrix *)n->mtx;
     }
     MtxInitRotVec(n->local[0], &n->rot, 0);
     CopyVec3ToField30_147C40(n->local[0], &n->ofs);

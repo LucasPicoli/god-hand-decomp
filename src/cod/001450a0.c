@@ -9,6 +9,7 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/Slot1.h"
+#include "godhand/cIDBaseScreen.h"
 
 extern void func_0();
 extern cMc D_005E6900;
@@ -19,27 +20,18 @@ extern void cIDBase_release(int a0);
 extern void func_00161590(int a0);
 
 /* sn-2.95.3-136 */
-/* Motion blend record: a table of up to 0x23 halfwords copied in from a source table. */
-typedef struct BlendWork {
-    char unk00[0x90];
-    unsigned int flags;                 /* 0x90 */
-    char unk94[0x36C - 0x94];
-    short table[0x23];                  /* 0x36C copied from the source table */
-    short tableNum;                     /* 0x3B2 halfwords in use, at most 0x23 */
-} BlendWork;
-
 #define BLENDWORK_TABLE_READY 0x40000000        /* flags: the table holds fresh data */
 #define BLENDWORK_TABLE_MAX   0x23
 
 /* Copy num halfwords from src into the table (clamped to the table size) and mark the table ready. */
 __attribute__((section(".text.BlendWork_copyShortTable")))
-void BlendWork_copyShortTable(BlendWork *self, void *src, short num) {
+void BlendWork_copyShortTable(cIDBaseScreen *self, void *src, short num) {
     if (num >= BLENDWORK_TABLE_MAX + 1) {
-        self->tableNum = BLENDWORK_TABLE_MAX;
+        self->listNum = BLENDWORK_TABLE_MAX;
     } else {
-        self->tableNum = num;
+        self->listNum = num;
     }
-    func_003A5148(self->table, src, self->tableNum << 1);
+    func_003A5148(self->item, src, self->listNum << 1);
     self->flags |= BLENDWORK_TABLE_READY;
 }
 

@@ -7,6 +7,7 @@
 #include "godhand/cFont.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cOmBaseFn.h"
+#include "godhand/heapList.h"
 
 extern void cOm53_setRiseWaitTime(cOm53 *self, int frames);
 extern void cOm53_setDownPos(cOm53 *self, float x);
@@ -68,18 +69,13 @@ typedef struct VtOwner {
     cVtEnt *vt;                          /* 0x214 */
 } VtOwner;
 
-typedef struct ObjList {
-    char unk00[0x1C];
-    int count;                          /* 0x1C */
-} ObjList;
-
-extern void func_002A9800(ObjList *list, VtOwner *obj);
+extern void func_002A9800(HeapList *list, VtOwner *obj);
 
 /* Queues obj on the list: counts it, runs its virtual method in slot 1 with mode 2, then moves it to the list front. */
 __attribute__((section(".text.ObjList_queueObj")))
-void ObjList_queueObj(ObjList *list, VtOwner *obj) {
+void ObjList_queueObj(HeapList *list, VtOwner *obj) {
     if (obj != 0) {
-        list->count++;
+        list->freeNum++;
         /* cast: cVtEnt's pfn is untyped */
         ((int (*)(void *, int))obj->vt[1].pfn)((char *)obj + obj->vt[1].delta, 2);
         func_002A9800(list, obj);

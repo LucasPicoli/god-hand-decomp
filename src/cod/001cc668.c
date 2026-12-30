@@ -19,14 +19,6 @@ typedef struct SpinRec {
     float move[4];                      /* 0x10 added to the part's position */
 } SpinRec;
 
-/* A part as the fall step moves it. */
-typedef struct FallPart {
-    char unk000[0xD0];
-    float *pos;                         /* 0x0D0 */
-    char unk0D4[0x100 - 0xD4];
-    float rot[4];                       /* 0x100 */
-} FallPart;
-
 /* The breakable object this step drops. */
 typedef struct cOmFall {
     cOmBase base;                       /* 0x000 */
@@ -50,18 +42,19 @@ static __inline__ long inRange(int v, int lo, int hi)
 }
 
 /* Part idx, or 0 when out of range (variable index: the flag form). */
-static __inline__ FallPart *partAt(cOmFall *self, int *frame, int idx)
+static __inline__ cParts *partAt(cOmFall *self, int *frame, int idx)
 {
     int n;
 
     *frame = n = self->base.partNum;
     if (inRange(idx, 0, n) & 0xFF)
-        return (FallPart *)self->base.children[idx];
+        /* (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
+        return (cParts *)self->base.children[idx];
     return 0;
 }
 
 /* Part idx, or 0 when out of range (constant index). */
-static __inline__ FallPart *partAtK(cOmFall *self, int *frame, int idx)
+static __inline__ cParts *partAtK(cOmFall *self, int *frame, int idx)
 {
     unsigned char ok;
     int n;
@@ -69,7 +62,8 @@ static __inline__ FallPart *partAtK(cOmFall *self, int *frame, int idx)
     *frame = n = self->base.partNum;
     ok = idx >= 0 && idx < n;
     if (ok)
-        return (FallPart *)self->base.children[idx];
+        /* (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
+        return (cParts *)self->base.children[idx];
     return 0;
 }
 
@@ -101,21 +95,21 @@ void cOmFall_stepFall(cOmFall *self)
         case 0x3A8: case 0x3A9: case 0x3AA: case 0x3AB: case 0x3AD: case 0x3AE:
         case 0x3AF: case 0x3B4: case 0x3B7:
             {
-                FallPart *part = partAtK(self, (int *)buf, 1);
+                cParts *part = partAtK(self, (int *)buf, 1);
 
                 if (part != 0) {
-                    part->rot[0] += speed * FALL_SPIN;
-                    part->pos[2] += speed * FALL_DRIFT_Z;
-                    part->pos[0] += speed * FALL_DRIFT_X;
+                    part->rot.x += speed * FALL_SPIN;
+                    part->anchor->z += speed * FALL_DRIFT_Z;
+                    part->anchor->x += speed * FALL_DRIFT_X;
                 }
             }
             {
-                FallPart *part = partAtK(self, (int *)buf, 2);
+                cParts *part = partAtK(self, (int *)buf, 2);
 
                 if (part != 0) {
-                    part->rot[0] += speed * -FALL_SPIN;
-                    part->pos[2] -= speed * FALL_DRIFT_Z;
-                    part->pos[0] += speed * FALL_DRIFT_X;
+                    part->rot.x += speed * -FALL_SPIN;
+                    part->anchor->z -= speed * FALL_DRIFT_Z;
+                    part->anchor->x += speed * FALL_DRIFT_X;
                 }
             }
             self->base.pos->y += self->dropSpeed;
@@ -123,10 +117,10 @@ void cOmFall_stepFall(cOmFall *self)
             break;
         default:
             {
-                FallPart *part = partAtK(self, (int *)buf, 0);
+                cParts *part = partAtK(self, (int *)buf, 0);
 
                 if (part != 0)
-                    part->rot[0] += speed * FALL_SPIN;
+                    part->rot.x += speed * FALL_SPIN;
             }
             self->base.pos->y += self->dropSpeed;
             self->dropSpeed -= FALL_DROP_DECAY;
@@ -135,7 +129,7 @@ void cOmFall_stepFall(cOmFall *self)
             drag = FALL_DROP_DECAY;
             i = 0;
             do {
-                FallPart *part;
+                cParts *part;
 
                 part = partAt(self, (int *)buf, i + 1);
                 idx = i + 1;
@@ -146,14 +140,14 @@ void cOmFall_stepFall(cOmFall *self)
                 VU0_SQC2(4, buf, 0x20);
                 VU0_VSCALE_XYZ_MEM(buf, 0x20, speed);
                 VU0_LQC2_SQC2_MEM(4, buf + 0x10, buf + 0x20);
-                rot = part->rot;
-                VU0_VADD_XYZ_IP(part->rot, 0, buf + 0x10);
+                rot = &part->rot.x;
+                VU0_VADD_XYZ_IP(&part->rot.x, 0, buf + 0x10);
                 Adjust_theta_vec(rot);
                 VU0_LQC2(4, rec->move, 0);
                 VU0_SQC2(4, buf, 0x10);
                 VU0_VSCALE_XYZ_MEM(buf, 0x10, speed);
                 VU0_LQC2_SQC2_MEM(4, buf, buf + 0x10);
-                VU0_VADD_XYZ_IP(part->pos, 0, buf);
+                VU0_VADD_XYZ_IP(&part->anchor->x, 0, buf);
                 rec->move[1] -= speed * drag;
                 i = idx;
             } while (i < 7);

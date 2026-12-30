@@ -10,6 +10,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/Slot1.h"
+#include "godhand/cModel.h"
 
 extern void WakeupThread(int tid);
 extern void cTaskWork_kill(cTaskWork *self);
@@ -142,40 +143,35 @@ void ColiseumBattle_stepEntryWait5(ColiseumBattle *self)
     }
 }
 
-/* A box as centre and half-extents. */
-typedef struct Box {
-    float x, y, z;              /* 0x00 centre */
-    float hx, hy, hz;           /* 0x0C half-extents */
-} Box;
-
-extern void func_001F8A88(Box *self, float minX, float maxX, float minY, float maxY, float minZ, float maxZ);
+extern void func_001F8A88(cBox *self, float minX, float maxX, float minY, float maxY, float minZ,
+                          float maxZ);
 
 /* Box_growToContain: grow the box to contain another box, by taking the lower and upper bound on each axis. */
 __attribute__((section(".text.Box_growToContain")))
-Box *Box_growToContain(Box *self, Box *other)
+cBox *Box_growToContain(cBox *self, cBox *other)
 {
     float minX, maxX, minY, maxY, minZ, maxZ;
     float t;
 
-    t = self->x - self->hx;
-    minX = other->x - other->hx;
+    t = self->center[0] - self->half[0];
+    minX = other->center[0] - other->half[0];
     if (t < minX) minX = t;
-    t = self->x + self->hx;
-    maxX = other->x + other->hx;
+    t = self->center[0] + self->half[0];
+    maxX = other->center[0] + other->half[0];
     if (maxX < t) maxX = t;
 
-    t = self->y - self->hy;
-    minY = other->y - other->hy;
+    t = self->center[1] - self->half[1];
+    minY = other->center[1] - other->half[1];
     if (t < minY) minY = t;
-    t = self->y + self->hy;
-    maxY = other->y + other->hy;
+    t = self->center[1] + self->half[1];
+    maxY = other->center[1] + other->half[1];
     if (maxY < t) maxY = t;
 
-    t = self->z - self->hz;
-    minZ = other->z - other->hz;
+    t = self->center[2] - self->half[2];
+    minZ = other->center[2] - other->half[2];
     if (t < minZ) minZ = t;
-    t = self->z + self->hz;
-    maxZ = other->z + other->hz;
+    t = self->center[2] + self->half[2];
+    maxZ = other->center[2] + other->half[2];
     if (maxZ < t) maxZ = t;
 
     func_001F8A88(self, minX, maxX, minY, maxY, minZ, maxZ);

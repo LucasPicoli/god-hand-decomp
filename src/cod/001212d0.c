@@ -277,32 +277,28 @@ int func_002BB760(cVec *a0, float f12, void *a1, cVec *a2)
 
 /* sn-2.95.3-136 matched TU. */
 
-typedef struct T {
-    int a;
-    float k;
-} T;
-
-extern void cGameObjSortEnt_partialSort(T *first, T *last, T *mid, T *dummy, void *comp);
-
+extern void cGameObjSortEnt_partialSort(cGameObjSortEnt *first, cGameObjSortEnt *last,
+    cGameObjSortEnt *mid, cGameObjSortEnt *dummy, void *comp);
 
 static __inline__ unsigned char fcmp(float a, float b)
 {
     return a < b;
 }
 
-static __inline__ T *median(T *a, T *b, T *c)
+static __inline__ cGameObjSortEnt *median(cGameObjSortEnt *a, cGameObjSortEnt *b,
+    cGameObjSortEnt *c)
 {
-    if (fcmp(a->k, b->k)) {
-        if (fcmp(b->k, c->k)) {
+    if (fcmp(a->key, b->key)) {
+        if (fcmp(b->key, c->key)) {
             return b;
-        } else if (fcmp(a->k, c->k)) {
+        } else if (fcmp(a->key, c->key)) {
             return c;
         } else {
             return a;
         }
-    } else if (fcmp(a->k, c->k)) {
+    } else if (fcmp(a->key, c->key)) {
         return a;
-    } else if (fcmp(b->k, c->k)) {
+    } else if (fcmp(b->key, c->key)) {
         return c;
     } else {
         return b;
@@ -310,10 +306,11 @@ static __inline__ T *median(T *a, T *b, T *c)
 }
 
 __attribute__((section(".text.func_002A8EF0")))
-void func_002A8EF0(T *first, T *last, T *dummy, int depth, void *comp)
+void func_002A8EF0(cGameObjSortEnt *first, cGameObjSortEnt *last, cGameObjSortEnt *dummy,
+    int depth, void *comp)
 {
-    T *cut;
-    T pivot;
+    cGameObjSortEnt *cut;
+    cGameObjSortEnt pivot;
 
     while (last - first > 16) {
         if (depth == 0) {
@@ -323,8 +320,7 @@ void func_002A8EF0(T *first, T *last, T *dummy, int depth, void *comp)
         --depth;
         pivot = *median(first, first + (last - first) / 2, last - 1);
         cut = cGameObjSortEnt_unguardedPartition(first, last,
-                            ((long)*(int *)((char *)&pivot + 4) << 32)
-                                | *(unsigned int *)&pivot,
+                            cGameObjSortEnt_pack(&pivot),
                             comp);
         func_002A8EF0(cut, last, 0, depth, comp);
         last = cut;

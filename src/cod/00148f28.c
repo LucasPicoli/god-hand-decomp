@@ -19,6 +19,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cSpline.h"
 #include "godhand/cModelFn.h"
+#include "godhand/cActionButton.h"
 
 extern void func_001F8A88(void *a0, float x0, float x1, float y0, float y1, float z0, float z1);
 extern void cModel_setLayerDisplay(int a0, int a1, int a2);
@@ -517,15 +518,10 @@ void func_001D0108(cOmWeapon *self) {
     self->base.tint.w = 1.0f;
 }
 
-struct Node {
-    char pad[4];
-    struct Node *next;
-};
-
 __attribute__((section(".text.func_001F7820")))
-void func_001F7820(char *base, struct Node *target) {
-    struct Node *p = (struct Node *)(base + 0xF4);
-    struct Node *q;
+void func_001F7820(char *base, cActionButtonEnt *target) {
+    cActionButtonEnt *p = (cActionButtonEnt *)(base + 0xF4); /* cast: the list head */
+    cActionButtonEnt *q;
 
     while (p != 0) {
         q = p->next;

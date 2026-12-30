@@ -22,8 +22,8 @@ void cMc_Move(cMc *self) {
     MoveEffect();
     cMessage_updateAll(D_003C23A4);
     func_00140E58(Cockpit);
-    /* (cMcObjList *): the vector's begin and end, with its entries typed as cMcObj */
-    for (p = ((cMcObjList *)D_00754C58.v)->begin; p != ((cMcObjList *)D_00754C58.v)->end; p++) {
+    /* (cMcObj **): PtrVec holds void *, this list's entries are cMcObj */
+    for (p = (cMcObj **)D_00754C58.v->begin; p != (cMcObj **)D_00754C58.v->end; p++) {
         obj = *p;
         if ((obj->objFlags & MCOBJ_FLAG_SUSPEND) == 0) {
             if ((obj->objFlags & MCOBJ_FLAG_SKIP) == 0) {

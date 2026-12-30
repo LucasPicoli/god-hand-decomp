@@ -16,6 +16,8 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cDamageGive.h"
+#include "godhand/cCollisionScroll.h"
 
 #define PATH_REVERSE 0x1                /* pathFlags: walking the nodes backward */
 #define PATH_LOOP    0x2                /* pathFlags: turn around at either end */
@@ -23,7 +25,7 @@
 typedef struct cOmb3 {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x600 - 0x5E0];
-    int pathFlags;                      /* 0x600 PATH_* */
+    unsigned int pathFlags;             /* 0x600 PATH_* (lwu at 0x1B5354) */
     cVec *nodes;                        /* 0x604 */
     unsigned short nodeNum;             /* 0x608 */
     unsigned short node;                /* 0x60A the node it walks to */
@@ -31,14 +33,20 @@ typedef struct cOmb3 {
     float speed;                        /* 0x610 distance walked per frame */
     float accel;                        /* 0x614 speed gained per frame while speeding up */
     float decel;                        /* 0x618 speed lost per frame while slowing down */
-    char unk61C[0x634 - 0x61C];
+    float unk61C;                       /* 0x61C */
+    int unk620;                         /* 0x620 */
+    float unk624;                       /* 0x624 */
+    float unk628;                       /* 0x628 */
+    float unk62C;                       /* 0x62C */
+    int unk630;                         /* 0x630 */
     float waitBase;                     /* 0x634 frames to wait at full size, before the random part */
     float wait;                         /* 0x638 frames left at full size */
     char unk63C[0x648 - 0x63C];
     int se;                             /* 0x648 handle of the running sound */
-    char unk64C[0x654 - 0x64C];
-    cDamageUnit *hitA;                  /* 0x654 damage units, active only at full size */
-    cDamageUnit *hitB;                  /* 0x658 */
+    cCollisionScrollSolid *coll;        /* 0x64C scroll-collision box on part 0 */
+    cDamageTake *take;                  /* 0x650 */
+    cDamageGive *hitA;                  /* 0x654 damage gives, active only at full size */
+    cDamageGive *hitB;                  /* 0x658 */
     char unk65C[0x970 - 0x65C];
 } cOmb3;
 

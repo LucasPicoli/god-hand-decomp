@@ -7,6 +7,7 @@
 #include "godhand/vu0.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cOmThrow.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 
@@ -53,45 +54,25 @@ int DoorObj_construct1B(DoorObj *self) {
 /* Once per object (flag byte 0x640): cast a line from the object's position
  * (0x490) along a zeroed direction; when the hit surface (flags at hit+4)
  * has bit 0x400 (water), spawn effect 0x55 at the hit point and play sound
- * 0x50 on the owner, then set the flag. */
-typedef struct LineObjB {
-    char unk000[0xF0];
-    void *owner;                        /* 0xF0 */
-    char unk0F4[0x39C];
-    char pos[0x1B0];                    /* 0x490 */
-    unsigned char done;                 /* 0x640 */
-} LineObjB;
-
-typedef struct HitRec {
-    int unk0;
-    unsigned int surface;               /* 0x4 */
-} HitRec;
-
-/* What ChkLine fills in: the hit point, then the record of the surface it hit. */
-typedef struct LineHit {
-    cVec point;                         /* 0x00 */
-    HitRec *rec;                        /* 0x10 */
-    char unk14[0xC];
-} LineHit;
+ * 0x50 at the position (0xF0), then set the flag. */
 
 #define SURFACE_WATER  0x400
 #define FRAME ((char *)&hit - 0x30)
 
 __attribute__((section(".text.LineObjB_checkWaterHit")))
-void LineObjB_checkWaterHit(LineObjB *self) {
+void LineObjB_checkWaterHit(cOmThrow *self) {
     LineHit hit;
-    if (self->done == 0) {
+    if (self->unk640 == 0) {
         cVec *v = &hit.point;
         int one;
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
-        if (ChkLine(self->pos, self->owner, v, 0, 7, 0, (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0,
+        if (ChkLine(&self->base.posA, self->base.pos, v, 0, 7, 0, &hit.rec, 1, 0, 0,
             0, 0, one) != 0
-            && (hit.rec->surface & SURFACE_WATER) != 0) {
+            && (hit.rec->flags & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
-            cSnd_SeCall(&D_005FEE00, 2, 0x50, self->owner, 0, 0);
-            self->done = one;
+            cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
+            self->unk640 = one;
         }
     }
 }

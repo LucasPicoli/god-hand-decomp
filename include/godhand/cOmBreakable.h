@@ -18,12 +18,6 @@
 #define COMBREAK_PART_NO_PARENT 0x10    /* piece partFlags: skip the multiply by the parent */
 #define COMBREAK_MESH_HIDE      0x01    /* mesh node dispFlags: not drawn */
 
-/* A piece, seen through the one word the setup sets. */
-typedef struct cOmBreakPiece {
-    char unk000[0x154];
-    int partFlags;                      /* 0x154 COMBREAK_PART_* */
-} cOmBreakPiece;
-
 typedef struct cOmBreakable {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x22];

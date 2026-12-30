@@ -818,9 +818,9 @@ extern int D_00428C08;
 extern int D_00428CD0;
 extern int D_00429178;
 extern int D_00429240;
-extern char D_00429290[]; /* six unit vectors of the door box */
+extern char D_00429290[]; /* the six face records of the door box (a cCollBoxFaces) */
 extern int D_004293A0;
-extern char D_004293C0[]; /* six unit vectors of the door box */
+extern char D_004293C0[]; /* the six face records of the door box (a cCollBoxFaces) */
 extern int D_004294D0;
 extern int D_004294F0;
 extern int D_004295A0;

@@ -53,8 +53,10 @@ void func_0010EBF8(void *a0)
             if (inrange(e->actorId, 0x200, 0x300) & 0xFF)
                 cCoreSave_addGameLevelPoint(&D_00569B70, 0x14);
         }
-        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(a0, (int)(s1->unk600 * 10.0f), 0xB, 0xA, 0, 0xA);
-        Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, (int)(s1->unk600 * 10.0f), 0xB, 0xA, 0, 0xA);
+        Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(a0, (int)(s1->power * 10.0f), 0xB, 0xA,
+            0, 0xA);
+        Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, (int)(s1->power * 10.0f), 0xB,
+            0xA, 0, 0xA);
         t = (int)s1->base.pack;
         func_002A8578(s1, *(int *)(t + 0x100) + t, *(int *)(t + 0x108) + t, 5, 0.0f, 0, 0);
         s1->unk15C4 = 0.0f;
@@ -88,7 +90,7 @@ void func_0010EBF8(void *a0)
         if (e != 0) {
             cGameObjVt *vt = cGameObj_vt(e);
             cVec *pos = s1->base.pos;
-            cVec *r = vt->getPos((char *)e + vt->getPosDelta);
+            cVec *r = vt->getLockOnPos((char *)e + vt->getLockOnPosDelta);
             if (capVu0MagnitudeSqXZ(&pos->x, &r->x) < 1.21000004f) {
                 s1->base.nullSpeed.x = 0.0f;
                 s1->base.nullSpeed.z = 0.0f;

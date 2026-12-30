@@ -59,11 +59,12 @@ void ColiseumBattle_stepEnemyWaves(ColiseumBattle *self)
     }
 }
 
-/* Call setSuspend(on) on obj through its method table. */
+/* Call setSuspend(on) on obj through its method table. (void (*)(void *, int)): cVtEnt's pfn is
+ * untyped. */
 #define PL00_FORWARD_SUSPEND(obj, on) \
     do { \
-        pl00VtEnt *ent_ = &((pl00VtEnt *)(obj)->vtable)[PL00_VT_SETSUSPEND]; \
-        ent_->pfn((char *)(obj) + ent_->delta, (on)); \
+        cVtEnt *ent_ = &(obj)->vtable[PL00_VT_SETSUSPEND]; \
+        ((void (*)(void *, int))ent_->pfn)((char *)(obj) + ent_->delta, (on)); \
     } while (0)
 
 /* Set (on == 1) or clear the suspend bits of the player, then pass the state on to the jacket and to the three objects
@@ -81,10 +82,11 @@ void pl00_setSuspend(pl00 *self, int on)
         self->base.scrFlags &= ~GAMEOBJ_SCR_SUSPEND;
     if (GetJacket() != 0) {
         cGameObj *jacket = GetJacket();
-        pl00VtEnt *ent = &((pl00VtEnt *)jacket->vtable)[PL00_VT_SETSUSPEND];
+        cVtEnt *ent = &jacket->vtable[PL00_VT_SETSUSPEND];
         int arg = on;   /* a copy of on: puts the argument move ahead of the delta load, as in retail */
 
-        ent->pfn((char *)jacket + ent->delta, arg);
+        /* cast: as PL00_FORWARD_SUSPEND */
+        ((void (*)(void *, int))ent->pfn)((char *)jacket + ent->delta, arg);
     }
     if (self->sub698 != 0)
         PL00_FORWARD_SUSPEND(self->sub698, on);
@@ -96,18 +98,6 @@ void pl00_setSuspend(pl00 *self, int on)
 
 #define SURFACE_WATER  0x400
 #define FRAME ((char *)&hit - 0x30)
-
-typedef struct HitRec {
-    int unk0;
-    unsigned int surface;               /* 0x4 */
-} HitRec;
-
-/* What ChkLine fills in: the hit point, then the record of the surface it hit. */
-typedef struct LineHit {
-    cVec point;                         /* 0x00 */
-    HitRec *rec;                        /* 0x10 */
-    char unk14[0xC];
-} LineHit;
 
 /* A game object that can splash: past the base part it keeps a vertical speed and a once-only flag. */
 typedef struct SplashObj {
@@ -140,10 +130,9 @@ void cGameObj_checkWaterSplash(SplashObj *self)
 
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
-        if (ChkLine(&self->base.posA, pos, v, 0, 7, 0, (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0,
+        if (ChkLine(&self->base.posA, pos, v, 0, 7, 0, &hit.rec, 1, 0, 0,
             0, 0, one) != 0
-            && (hit.rec->surface & SURFACE_WATER) != 0) {
+            && (hit.rec->flags & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
             cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);
             self->splashed = one;

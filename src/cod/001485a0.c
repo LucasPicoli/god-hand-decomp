@@ -5,13 +5,13 @@ extern int func_00155138(cModelNode *node);
 extern int func_00155248(cModelNode *node);
 extern void func_00154A90(cModelNode *node, int buf, int c);
 extern void func_00155358(cModelNode *node, int buf, int c);
-extern void func_00148F50(cModelNode *node, cMeshData **data, void *box);
-extern void func_001490B0(cModelNode *node, cMeshData **data, void *box);
+extern void func_00148F50(cModelNode *node, cScrHeader **data, void *box);
+extern void func_001490B0(cModelNode *node, cScrHeader **data, void *box);
 
 __attribute__((section(".text.func_001485A0")))
-int func_001485A0(cModelNode *node, cMeshData *data, int b, int flags, int n, void *box, int buf)
+int func_001485A0(cModelNode *node, cScrHeader *data, int b, int flags, int n, void *box, int buf)
 {
-    cMeshData *ref;
+    cScrHeader *ref;
     int big;
     unsigned short num;
 
@@ -21,9 +21,9 @@ int func_001485A0(cModelNode *node, cMeshData *data, int b, int flags, int n, vo
     node->tag = 0;
     node->data = data;
     ref = data;
-    num = data->num;
+    num = data->partNum;
     node->meshNum = num;
-    big = data->num >= 2;
+    big = data->partNum >= 2;
     if (big) {
         int size = func_00155138(node);
         node->pktBuf = buf;

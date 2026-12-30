@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDamageManage.h"
 #include "godhand/player.h"
+#include "godhand/cDamageUnit.h"
 
 extern char D_00426F88[];
 extern void SetField214PtrThenInit_1B6F38(void *self, void *a1);
@@ -17,17 +18,6 @@ typedef struct VObj {
     char unk000[0x214];
     cVtEnt *vt;                          /* 0x214 */
 } VObj;
-
-typedef struct ShapeRec {
-    char unk000[0x100];
-    cVtEnt *vt;                          /* 0x100 */
-} ShapeRec;
-
-typedef struct HitRec {
-    unsigned int type;                  /* 0x00 */
-    char unk04[0x30];
-    ShapeRec *shape;                    /* 0x34 */
-} HitRec;
 
 typedef struct FollowObj {
     char unk000[0x214];
@@ -53,14 +43,14 @@ typedef struct FollowObj {
 __attribute__((section(".text.FollowObj_getHitPos")))
 void *FollowObj_getHitPos(FollowObj *self)
 {
-    HitRec *hit;
+    cCollisionUnit *hit;
     float *src;
     float *dst;
     float floor;
     if (self->link != 0) {
         hit = func_001FD8D8(self->link, self->key);
-        if (hit != 0 && ((hit->type & HIT_TYPE_MASK) ^ HIT_TYPE_BOTH) == 0) {
-            ShapeRec *shape = hit->shape;
+        if (hit != 0 && ((hit->flags & HIT_TYPE_MASK) ^ HIT_TYPE_BOTH) == 0) {
+            cCollisionShape *shape = hit->shape;
             cVtEnt *ent = &shape->vt[VT_SHAPE_POS];
             dst = self->pos;
             /* cast: cVtEnt's pfn is untyped; the method returns the position */

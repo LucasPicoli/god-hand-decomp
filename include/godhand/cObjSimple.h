@@ -23,11 +23,6 @@ typedef struct cObjSimpleVec3 {
     float x, y, z;
 } cObjSimpleVec3;
 
-/* A 16-byte vector (x, y, z, w); w is 1.0 for a position. */
-typedef struct cObjSimpleVec {
-    float x, y, z, w;
-} cObjSimpleVec __attribute__((aligned(16)));
-
 struct cObjSimple {
     COBJBASE_FIELDS                 /* 0x000..0x4D0 */
     unsigned char texChangeOn;      /* 0x4D0 */
@@ -53,7 +48,7 @@ struct cObjSimple {
     cVec bustPrevPos;               /* 0x2FE0 last frame's */
     unsigned char ringFlag;         /* 0x2FF0 */
     char unk2FF1[0x3000 - 0x2FF1];
-    cObjSimpleVec ringPos[2];       /* 0x3000 two ring anchors */
+    cVec ringPos[2];                /* 0x3000 two ring anchors */
     char unk3020[0x3080 - 0x3020];
     float swing[8];                 /* 0x3080 per-limb swing offset, indexed like the child table */
     float swingAccum;               /* 0x30A0 time-scaled input shared by all limbs */

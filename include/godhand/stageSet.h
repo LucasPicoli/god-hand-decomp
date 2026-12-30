@@ -20,19 +20,19 @@ struct cModel;
 struct cModelNode;
 struct cModelScript;
 struct cMeshInfo;
-struct cMeshData;
+struct cScrHeader;
 struct cBox;
 
 /* Build the stage object of descriptor idx from its mesh data (0031d3d0.c). */
-extern void func_0031D3D0(struct cMeshInfo *set, struct cMeshData *mesh, int idx,
+extern void func_0031D3D0(struct cMeshInfo *set, struct cScrHeader *mesh, int idx,
                           unsigned char hide);
 /* Build every object of a set-data group; returns how many (0031d2b8.c). */
 extern int func_0031D658(struct cModelScript *grp, unsigned char hide);
 
-struct EntPool;
+struct HeapList;
 
 /* Take an entry from the pool, cleared; 0 when it is empty (00149488.c). */
-extern void *EntPool_allocClear(struct EntPool *self);
+extern void *EntPool_allocClear(struct HeapList *self);
 /* A new mesh node, 0 when none is free (00147460.c). */
 extern struct cModelNode *GetActiveState_149310(void);
 extern struct cBox *cBoundingBox(struct cBox *box); /* C++ ctor, returns this (001ee768.c) */

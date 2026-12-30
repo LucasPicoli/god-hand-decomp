@@ -23,7 +23,7 @@
 #include "godhand/cObjBaseFn.h"
 
 /* The player's per-frame update: read the two sticks and the pad buttons, count down the frame
- * timers, set the speed scale unk600 by level, pick the enemy at unk690, run the handler of the
+ * timers, set the scale power by level, pick the enemy at unk690, run the handler of the
  * current mode from D_003BD0B8, keep the player against walls and on the floor, lower child part 0
  * with the ground's slope, and pass hp and vital to the save. */
 __attribute__((section(".text.func_00108AB0")))
@@ -116,30 +116,30 @@ void func_00108AB0(pl00 *self)
     }
     if ((D_00569B70.data->flags & 0x4000000) || D_003C2F84->extraGame != 0)
         lv = D_005864F0.unk5B4;
-    self->unk600 = 1.0f;
+    self->power = 1.0f;
     switch (lv) {
     case 1:
         break;
     case 2:
-        self->unk600 = 1.2f;
+        self->power = 1.2f;
         break;
     case 3:
-        self->unk600 = 1.4f;
+        self->power = 1.4f;
         break;
     case 4:
-        self->unk600 = 1.6f;
+        self->power = 1.6f;
         break;
     case 5:
-        self->unk600 = 1.8f;
+        self->power = 1.8f;
         break;
     case 6:
-        self->unk600 = 2.0f;
+        self->power = 2.0f;
         break;
     case 7:
-        self->unk600 = 2.2f;
+        self->power = 2.2f;
         break;
     case 8:
-        self->unk600 = 2.4f;
+        self->power = 2.4f;
         break;
     }
     if (D_007474A0.padBtn & 0x80)
@@ -222,7 +222,7 @@ void func_00108AB0(pl00 *self)
     self->unk15F4 &= 0xFE000076;
     cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 1);
     self->base.objFlags &= ~0x10000;
-    DmgObj_stopDamageVolumes((struct DmgObj *)self);
+    DmgObj_stopDamageVolumes(self);
     self->unk1610 = 1.0f;
     EM_PHASE_RUN(&D_003BD0B8, self, self->base.mode);
     if (D_005CB000.mode != 0)
@@ -238,7 +238,7 @@ void func_00108AB0(pl00 *self)
             cDamageUnit_SetDamageCollActive_1FD610((char *)self->damage, self->unk67C[2], 1);
         }
     }
-    FxObj_updateStateEffect((struct FxObj *)self);
+    FxObj_updateStateEffect(self);
     func_001236E8(self);
     func_00123908(self);
     CVEC_ZERO(ret_);

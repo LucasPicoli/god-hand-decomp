@@ -136,8 +136,8 @@ cActionButtonEnt *cActionButton_setCommandList(cActionButton *self, int priority
     ent->unk10 = 0;
     ent->unk14 = 0;
     ent->priority = priority;
-    ent->unk35 = 0;
-    ent->unk30 = 0;
+    ent->step = 0;
+    ent->counter = 0;
     ent->cmdNum = num;
     for (i = 0; i < num; i++) {
         ent->cmdTbl[i] = list[i].cmd;

@@ -9,6 +9,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cEmManage.h"
+#include "godhand/turnObj.h"
 
 extern void cCamera_getScreenPos(cVec *out, void *camera, cVec *pos);
 extern void LinkObj_callLockOn(void *node);
@@ -81,29 +82,16 @@ void cOmBase_stepDrift(DriftObj *self) {
     }
 }
 
-/* The object a controller steers: a vector at 0x340. */
-typedef struct SteerTarget {
-    char unk000[0x340];
-    cVec dir;                           /* 0x340 */
-} SteerTarget;
-
-/* A controller: a target object at 0 and the last x value at 0xB8. */
-typedef struct SteerCtl {
-    SteerTarget *target;                /* 0x00 */
-    char unk04[0xB4];
-    float x;                            /* 0xB8 */
-} SteerCtl;
-
 /* Store x, and when there is a target set its direction to (x, 0, 0) and run func_0031A088 unless that direction is zero. */
 __attribute__((section(".text.cObj_setFloatAndVec")))
-void cObj_setFloatAndVec(SteerCtl *self, float x) {
+void cObj_setFloatAndVec(TurnObj *self, float x) {
     SteerTarget *target = self->target;
     cVec v;
 
     if (target == 0) {
         return;
     }
-    self->x = x;
+    self->angle = x;
     v.w = 1.0f;
     v.x = x;
     v.y = 0.0f;

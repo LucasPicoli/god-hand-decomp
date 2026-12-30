@@ -107,8 +107,7 @@ void func_002A67D0(cGame *self)
         Forward149378_1492C8();
         func_002A9528(&D_00754240);
         InitPools_1FDFA8(&D_00574380);
-        /* (struct RecPool *): its unit's view of the collision manager */
-        RecPool_dispatchUsed((struct RecPool *)&D_005E8040);
+        RecPool_dispatchUsed(&D_005E8040);
         arrayFree(&D_005E8040);
         func_002D73E0(&D_00604700);
         D_007474A0.unk5B6 = D_007474A0.room;

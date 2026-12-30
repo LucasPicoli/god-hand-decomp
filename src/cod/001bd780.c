@@ -13,26 +13,19 @@ extern void SetFlagOnEntries7C_1D51B8(void *obj, int entry, int on);
 #define SLIDE_EASE     0.2f
 #define SLIDE_DECAY    (-0.02f)
 
-typedef struct cOmb2Slide {
-    cOmb2 base;                         /* 0x000 */
-    float slideY;                       /* 0x770 distance to slide along y */
-    unsigned char done;                 /* 0x774 the slide has been played */
-    unsigned char playing;              /* 0x775 */
-    char unk776[2];
-    int slideDown;                      /* 0x778 nonzero: slide the other way */
-} cOmb2Slide;
-
-/* Slide a door-like object once: phase 0 starts the move (straight in, or down when slideDown is set), plays the sound and goes to phase 1; phase 1 waits for the move to end, then marks it done and resets the state bytes. */
+/* Slide a door-like object once: phase 0 starts the move (straight in, or down when unk778 is
+ * set), plays the sound and goes to phase 1; phase 1 waits for the move to end, then marks it
+ * done and resets the state bytes. */
 __attribute__((section(".text.cOmb2_updateSlide")))
 void cOmb2_updateSlide(cOmb2Slide *self)
 {
     cVec v;
     switch (self->base.base.phase) {
     case 0:
-        if (self->done == 1) {
+        if (self->unk774 == 1) {
             return;
         }
-        if (self->slideDown == 0) {
+        if (self->unk778 == 0) {
             v.x = 0.0f;
             v.y = self->slideY;
             v.z = 0.0f;
@@ -50,7 +43,7 @@ void cOmb2_updateSlide(cOmb2Slide *self)
         }
         cSnd_SeCall_2CB8A0(&D_005FEE00, 2, SLIDE_SE, -1, -1, 0, 0);
         self->base.base.step = 0;
-        self->playing = 1;
+        self->running = 1;
         self->base.base.phase = 1;
         self->base.base.stepArg = 0;
         /* fallthrough */
@@ -59,11 +52,11 @@ void cOmb2_updateSlide(cOmb2Slide *self)
             return;
         }
         self->base.base.stepArg = 0;
-        self->playing = 0;
+        self->running = 0;
         self->base.base.mode = 0;
         self->base.base.phase = 0;
         self->base.base.step = 0;
-        self->done = 1;
+        self->unk774 = 1;
         break;
     }
 }

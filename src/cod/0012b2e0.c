@@ -4,6 +4,9 @@
 #include "godhand/cRecordIndex.h"
 #include "godhand/cMessage.h"
 #include "godhand/cOmWeapon.h"
+#include "godhand/heapList.h"
+#include "godhand/ScenarioCursor.h"
+#include "godhand/pl00.h"
 
 extern int cOmWeapon_SetDamage(struct cOmWeapon *self, int dt);
 extern void func_002B2400(cMessageWin *win);
@@ -20,19 +23,14 @@ int cRecordIndex_isSlotSkillLevel1(cRecordIndex *self, int i)
     return cCoreSave_getSkill(&D_00569B70, self->index[i]) == 1;
 }
 
-/* Object that carries one weapon: the handle sits at 0x698. */
-typedef struct WeaponCarrier {
-    char unk000[0x698];
-    void *weapon;                       /* 0x698 carried weapon, 0 = none */
-} WeaponCarrier;
-
-/* Take damage off the carried weapon; when that wrecks it, break it and let go. */
+/* Take damage off the carried weapon (sub698); when that wrecks it, break it and let go. */
 __attribute__((section(".text.WeaponCarrier_damageHeldWeapon")))
-void WeaponCarrier_damageHeldWeapon(WeaponCarrier *self, int damage)
+void WeaponCarrier_damageHeldWeapon(pl00 *self, int damage)
 {
-    if (self->weapon != 0 && cOmWeapon_SetDamage(self->weapon, damage) != 0) {
-        cOmWeapon_SetBreak(self->weapon);
-        self->weapon = 0;
+    /* (cOmWeapon *): sub698 is typed cGameObj *; it holds weapons and partners */
+    if (self->sub698 != 0 && cOmWeapon_SetDamage((cOmWeapon *)self->sub698, damage) != 0) {
+        cOmWeapon_SetBreak((cOmWeapon *)self->sub698);
+        self->sub698 = 0;
     }
 }
 
@@ -51,20 +49,14 @@ void cMessage_closeMessNo8(cMessage *self, int messNo)
     }
 }
 
-/* A list that counts the entries it has released. */
-typedef struct EntCounter {
-    char unk00[0x1C];
-    int released;                       /* 0x1C */
-} EntCounter;
-
-extern void func_002A9800(EntCounter *list, void *entry);
+extern void func_002A9800(HeapList *list, void *entry);
 
 /* Destroy entry (mode 2), count it, then hand it back to the list. */
 __attribute__((section(".text.EntCounter_releaseEntry")))
-void EntCounter_releaseEntry(EntCounter *list, void *entry)
+void EntCounter_releaseEntry(HeapList *list, void *entry)
 {
     if (entry != 0) {
-        list->released++;
+        list->freeNum++;
         BufHolder_deletingDtor(entry, 2);
         func_002A9800(list, entry);
     }
@@ -95,20 +87,14 @@ void SlotOwner_freeSlots(SlotOwner *self)
 #define STEP_KIND_A 1
 #define STEP_KIND_B 2
 
-/* A step record: the kind byte at +1 chooses which handler runs. */
-typedef struct StepRec {
-    char unk00;
-    signed char kind;                   /* 0x01 */
-} StepRec;
+extern void ScenarioCursor_reinitStep2(ScenarioCursor *rec);
+extern void func_002BF518(ScenarioCursor *rec);
 
-extern void ScenarioCursor_reinitStep2(StepRec *rec);
-extern void func_002BF518(StepRec *rec);
-
-/* Run the handler for the record's kind; other kinds do nothing. */
+/* Run the handler for the cursor's step; other steps do nothing. */
 __attribute__((section(".text.StepRec_runKindHandler")))
-void StepRec_runKindHandler(StepRec *rec)
+void StepRec_runKindHandler(ScenarioCursor *rec)
 {
-    switch (rec->kind) {
+    switch (rec->step) {
     case STEP_KIND_A:
         ScenarioCursor_reinitStep2(rec);
         break;

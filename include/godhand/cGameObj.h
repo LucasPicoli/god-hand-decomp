@@ -49,28 +49,34 @@ typedef struct cGameObjVt {
     short moveDelta;                    /* 0x50 */
     short pad52;
     void (*move)(void *self);           /* 0x54 the per-frame update MoveObj calls */
-    char unk58[0x60 - 0x58];
-    short resetDelta;                   /* 0x60 */
+    short unk5CDelta;                   /* 0x58 */
+    short pad5A;
+    void (*unk5C)(void *self);          /* 0x5C called each frame while an enemy's mode is 4 */
+    short setSuspendDelta;              /* 0x60 */
     short pad62;
-    void (*reset)(void *self, int arg); /* 0x64 */
-    short getPosDelta;                  /* 0x68 */
+    void (*setSuspend)(void *self, int flag); /* 0x64 cGameObj_setSuspend (D_0044AE28) */
+    short getLockOnPosDelta;            /* 0x68 */
     short pad6A;
-    cVec *(*getPos)(void *self);        /* 0x6C the object's current position */
+    cVec *(*getLockOnPos)(void *self);  /* 0x6C cGameObj_getLockOnPos in cGameObj's table */
     short setPosDelta;                  /* 0x70 */
     short pad72;
     void (*setPos)(void *self, cVec *pos); /* 0x74 cGameObj_setPos in cGameObj's table */
     short setRotDelta;                  /* 0x78 */
     short pad7A;
     void (*setRot)(void *self, cVec *rot); /* 0x7C cGameObj_setRot in cGameObj's table */
-    short lockOnDelta;                  /* 0x80 */
+    short getPosDelta;                  /* 0x80 */
     short pad82;
-    cVec *(*lockOn)(void *self);        /* 0x84 the object's position: cGameObj_getPos in cGameObj's
+    cVec *(*getPos)(void *self);        /* 0x84 the object's position: cGameObj_getPos in cGameObj's
                                          * table (0x44AEAC); getLockOnPos (0x2A93BC) and
                                          * getHitCheckPos (0x2A947C) both call it */
     short getRotDelta;                  /* 0x88 */
     short pad8A;
     cVec *(*getRot)(void *self);        /* 0x8C cGameObj_getRot in cGameObj's table (0x44AEB4) */
-    char unk90[0xC0 - 0x90];
+    char unk90[0xA8 - 0x90];
+    short hitDelta;                     /* 0xA8 */
+    short padAA;
+    int (*hit)(void *self, int power, void *attacker, int a, int b); /* 0xAC */
+    char unkB0[0xC0 - 0xB0];
     short canAngerDelta;                /* 0xC0 */
     short padC2;
     int (*canAnger)(void *self);        /* 0xC4 nonzero if the enemy can be angered */
@@ -150,19 +156,20 @@ static __inline__ cGameObjVt *cGameObj_vt(const struct cGameObj *self)
     return (cGameObjVt *)self->vtable;
 }
 
-/* The virtual getters of a cVec, called through the table. (char *): a delta is in bytes. */
+/* The virtual getters of a cVec, called through the table. (char *): a delta is in bytes.
+ * vGetPos calls getLockOnPos (0x6C) and vLockOn calls getPos (0x84). */
 static __inline__ cVec *cGameObj_vGetPos(struct cGameObj *self)
 {
     cGameObjVt *vt = cGameObj_vt(self);
 
-    return vt->getPos((char *)self + vt->getPosDelta);
+    return vt->getLockOnPos((char *)self + vt->getLockOnPosDelta);
 }
 
 static __inline__ cVec *cGameObj_vLockOn(struct cGameObj *self)
 {
     cGameObjVt *vt = cGameObj_vt(self);
 
-    return vt->lockOn((char *)self + vt->lockOnDelta);
+    return vt->getPos((char *)self + vt->getPosDelta);
 }
 
 static __inline__ cVec *cGameObj_vGetRot(struct cGameObj *self)
@@ -201,7 +208,7 @@ typedef char cGameObj_chk_name[GAMEOBJ_OFFSET(name) == 0x538 ? 1 : -1];
 typedef char cGameObj_chk_size[sizeof(struct cGameObj) == 0x5B0 ? 1 : -1];
 typedef char cGameObjVt_chk_setPos[(int)&((cGameObjVt *)0)->setPos == 0x74 ? 1 : -1];
 typedef char cGameObjVt_chk_setRot[(int)&((cGameObjVt *)0)->setRot == 0x7C ? 1 : -1];
-typedef char cGameObjVt_chk_lockOn[(int)&((cGameObjVt *)0)->lockOn == 0x84 ? 1 : -1];
+typedef char cGameObjVt_chk_getPos[(int)&((cGameObjVt *)0)->getPos == 0x84 ? 1 : -1];
 
 /* The sort uses insertion sort alone below this many entries. */
 #define GAMEOBJ_SORT_THRESHOLD 16

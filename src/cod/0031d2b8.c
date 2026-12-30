@@ -21,7 +21,7 @@ int func_0031D658(cModelScript *grp, unsigned char hide)
     for (i = 0; i < grp->meshNum; i++) {
         /* (int): the offsets are from the group and from each descriptor */
         info = (cMeshInfo *)(grp->meshOfs[i] + (int)grp);
-        func_0031D3D0(info, (cMeshData *)(info->dataOfs + (int)info), i, hide); /* the same */
+        func_0031D3D0(info, (cScrHeader *)(info->dataOfs + (int)info), i, hide); /* the same */
     }
     return grp->meshNum;
 }

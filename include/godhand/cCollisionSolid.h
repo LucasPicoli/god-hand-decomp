@@ -324,6 +324,14 @@ struct AK_HIT_INFO {
     unsigned int flags;                     /* 0x04 func_00271EB0 tests mask 2 (0x272114) */
 };
 typedef char AK_HIT_INFO_flags_check[((int)&((struct AK_HIT_INFO *)0)->flags == 0x4) ? 1 : -1];
+
+/* The pair a ChkLine caller keeps: the hit point, then the record of the surface it hit. */
+typedef struct LineHit {
+    cVec point;                             /* 0x00 */
+    struct AK_HIT_INFO *rec;                /* 0x10 */
+    char unk14[0xC];
+} LineHit;
+
 struct cCollisionScroll;
 
 /* The line test between two points (assembly); on a hit the unit surface normal goes to normal

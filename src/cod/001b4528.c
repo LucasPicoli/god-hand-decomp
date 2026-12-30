@@ -16,7 +16,8 @@
  * to full size (its damage units switch on), wait waitBase plus
  * min(Rnd(), 6) * 10 frames (Rnd() is 0..255, so usually 60 more), then
  * shrink it (damage units off at the smallest size) and slow down; at a stop
- * the sound ends and the mode goes back to 0. Walks the path every frame. */
+ * the sound ends and the mode goes back to 0. Walks the path every frame.
+ * The (cDamageUnit *) casts: a give starts with cDamageUnit's head. */
 __attribute__((section(".text.func_001B4528")))
 void func_001B4528(cOmb3 *self)
 {
@@ -54,10 +55,10 @@ void func_001B4528(cOmb3 *self)
             if (cOmBase_childAt(&self->base, frame, BLADE_CHILD)->scale.x > 1.0f) {
                 cOmBase_childAt(&self->base, frame, BLADE_CHILD)->scale.x = 1.0f;
                 if (self->hitA != 0) {
-                    cDamageUnit_SetDamageCollActive(self->hitA, 1);
+                    cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitA, 1);
                 }
                 if (self->hitB != 0) {
-                    cDamageUnit_SetDamageCollActive(self->hitB, 1);
+                    cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitB, 1);
                 }
                 self->base.phase = 2;
             }
@@ -77,10 +78,10 @@ void func_001B4528(cOmb3 *self)
         if (cOmBase_childAt(&self->base, frame, BLADE_CHILD)->scale.x < BLADE_SIZE_MIN) {
             cOmBase_childAt(&self->base, frame, BLADE_CHILD)->scale.x = BLADE_SIZE_MIN;
             if (self->hitA != 0) {
-                cDamageUnit_SetDamageCollActive(self->hitA, 0);
+                cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitA, 0);
             }
             if (self->hitB != 0) {
-                cDamageUnit_SetDamageCollActive(self->hitB, 0);
+                cDamageUnit_SetDamageCollActive((cDamageUnit *)self->hitB, 0);
             }
         }
         self->speed -= self->decel;

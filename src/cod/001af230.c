@@ -18,7 +18,7 @@ typedef struct cOmAttacker {
     char unk000[0x100];
     cVec rot;                           /* 0x100 */
     char unk110[0x104];
-    cEm00Vt *vtable;                        /* 0x214 */
+    cGameObjVt *vtable;                        /* 0x214 */
     char unk218[0x38];
     int objFlags;                       /* 0x250 */
     char unk254[0xA0];
@@ -135,7 +135,7 @@ void cOmAttacker_moveCharge(cOmAttacker *self)
             /* cast: the record starts with the cObj the enemies share */
             self->seHandle =
                 cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x106, (struct cObj *)self, 0, 0, 0, 0);
-            e = CEM00_VCALL0(self, getScale);
+            e = CEM00_VCALL0(self, getRot);
             self->scaleZ = e->z;
             self->step = 3;
             self->stepArg = 0;

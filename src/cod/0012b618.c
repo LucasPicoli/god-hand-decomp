@@ -7,10 +7,11 @@
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
 
-/* The held object's position, through its getPos method. */
+/* The held object's position, through its getLockOnPos method. */
 #define HELD_POS(self) \
-    /* getPos takes the object, offset by getPosDelta (as 0010f720.c:53-55) */ \
-    cGameObj_vt((self)->held)->getPos((char *)(self)->held + cGameObj_vt((self)->held)->getPosDelta)
+    /* getLockOnPos takes the object, offset by its delta (as 0010f720.c:51) */ \
+    cGameObj_vt((self)->held)->getLockOnPos( \
+        (char *)(self)->held + cGameObj_vt((self)->held)->getLockOnPosDelta)
 
 /* The player throws sub6A0, from 1.6 above the player. When it holds an object whose
  * actor id is outside 0x200-0x2FF, it aims 1.0 above that object's position; inside

@@ -27,11 +27,13 @@ typedef struct cCollisionShape {
     unsigned char flags;        /* 0x004 bit 1: mtx isn't the world matrix */
     char unk005[3];
     const struct cMatrix *mtx;  /* 0x008 the matrix it follows */
-    char unk00C[0x50 - 0xC];
+    char unk00C[0x10 - 0xC];
+    float local[4][4];          /* 0x010 the matrix built from rot and ofs (func_002BB2D8) */
     cVec ofs;                   /* 0x050 offset in mtx's space */
     cVec rot;                   /* 0x060 */
     struct cMatrix *unk70;      /* 0x070 the matrix the pair tests take (0x2B9408) */
-    char unk074[0xC0 - 0x74];
+    char unk074[0x80 - 0x74];
+    float world_mtx[4][4];      /* 0x080 what unk70 points at when flags bit 1 is set */
     cVec *pos;                  /* 0x0C0 the shape's world position */
     char unk0C4[0xE4 - 0xC4];
     float unkE4;                /* 0x0E4 the radius the pairs are first tested with (0x2B9028) */
@@ -182,10 +184,9 @@ typedef char cCollisionManager_releaseMode_check[
 
 extern cCollisionManager D_005E8040;
 
-/* func_002A67D0 calls both on D_005E8040 (0x2A6AB8-0x2A6AD0): hand every used record to the
- * pool's handler, then free the array. Their units view it as a RecPool and an ArrayObj. */
-struct RecPool;
-void RecPool_dispatchUsed(struct RecPool *self);
+/* func_002A67D0 calls both on D_005E8040 (0x2A6AB8-0x2A6AD0): give every used unit back, then
+ * free the array. arrayFree's unit views it as an ArrayObj. */
+void RecPool_dispatchUsed(cCollisionManager *self);
 int arrayFree(void *self);
 
 /* Bit 0 set and bit 9 clear: the unit is taken and not given back. */

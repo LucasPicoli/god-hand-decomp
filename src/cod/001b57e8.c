@@ -20,7 +20,7 @@ int cOmTwin_setup(cOmTwin *self)
     int i;
     int n, lo, b1, b2;
     unsigned char ok1, ok2;
-    cOmTwinPart *obj1, *obj2;
+    cParts *obj1, *obj2;
 
     func_001B6FB8(&self->base);
     /* (cOmBase *): the function returns a cGameObj * */
@@ -76,11 +76,12 @@ int cOmTwin_setup(cOmTwin *self)
         n = 1;
         while (1) {
             ok1 = ((*(int *)&v[1] = b1 = self->base.partNum), (n >= lo && i < b1));
-            if (ok1) obj1 = (cOmTwinPart *)self->base.children[i]; else obj1 = 0;
-            obj1->meshFlags |= COMTWIN_CHILD_FLAG_A;
+            /* (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
+            if (ok1) obj1 = (cParts *)self->base.children[i]; else obj1 = 0;
+            obj1->partFlags |= COMTWIN_CHILD_FLAG_A;
             ok2 = ((*(int *)&v[1] = b2 = self->base.partNum), (n >= lo && i < b2));
-            if (ok2) obj2 = (cOmTwinPart *)self->base.children[i]; else obj2 = 0;
-            obj2->meshFlags |= COMTWIN_CHILD_FLAG_B;
+            if (ok2) obj2 = (cParts *)self->base.children[i]; else obj2 = 0;
+            obj2->partFlags |= COMTWIN_CHILD_FLAG_B;
             i++;
             n++;
             if (!(i < COMTWIN_MAX_CHILDREN && self->base.partNum != i)) break;

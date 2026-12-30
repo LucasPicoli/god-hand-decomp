@@ -77,7 +77,7 @@ int Level_rollChance(int unused, int level)
 
 /* Offsets of entry words the header does not name yet. */
 #define ACTBTN_ENT_UNK0C  0xC
-#define ACTBTN_ENT_UNK2C  0x2C
+#define ACTBTN_ENT_INDEX  0x2C
 #define ACTBTN_ENT_WORD(ent, off)  (*(int *)((char *)(ent) + (off)))
 
 /* Reset an entry to an unused prompt: register it with the manager, drop the in-use bit and clear every field. */
@@ -88,18 +88,18 @@ void cActionButtonEnt_reset(cActionButtonEnt *self)
     self->flags &= ~ACTBTN_ENT_USED;
     ACTBTN_ENT_WORD(self, ACTBTN_ENT_UNK0C) = 1;
     self->life = ACTBTN_DEFAULT_LIFE - 1;
-    ACTBTN_ENT_WORD(self, ACTBTN_ENT_UNK2C) = 0x1F;
+    ACTBTN_ENT_WORD(self, ACTBTN_ENT_INDEX) = 0x1F;
     self->unk10 = 0;
     self->unk14 = 0;
     self->priority = 0;
     self->kind = 0;
     self->unk20 = 0;
     self->matrix = 0;
-    self->unk30 = 0;
+    self->counter = 0;
     self->cmdNum = 0;
-    self->unk35 = 0;
-    self->unk32 = 0;
-    self->unk36 = 0;
+    self->step = 0;
+    self->frames = 0;
+    self->state = 0;
     self->cmdTbl = 0;
     self->idTbl = 0;
     self->argTbl = 0;

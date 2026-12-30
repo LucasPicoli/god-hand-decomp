@@ -2,6 +2,7 @@
 
 #include "godhand/cOmDamageBox.h"
 #include "godhand/player.h"
+#include "godhand/pl00.h"
 #include "godhand/cDamageManage.h"
 
 /* Set up a 0.872 x 1.34 damage-take cylinder and a radius 2.5 damage-give sphere sized by the player's power, 50 hit points, and flag every piece. */
@@ -14,11 +15,11 @@ int cOmDamageBox_setupGuard(cOmDamageBox *em)
     float *ov;
     void *slot;
     void *give;
-    cOmDamageBoxPlayer *pl;
+    pl00 *pl;
     int i, idx, lo, cnt1, cnt2;
     unsigned char ok1, ok2;
-    cOmBreakPiece *pieceA;
-    cOmBreakPiece *pieceB;
+    cParts *pieceA;
+    cParts *pieceB;
 
     func_001B6FB8(&em->base);
     ofs = &v[2];
@@ -37,7 +38,8 @@ int cOmDamageBox_setupGuard(cOmDamageBox *em)
     give = cDamageManage_CreateDamageGive(&D_00574380, 3, (cGameObj *)em);
     em->dmgGive = give;
     if (give != 0) {
-        pl = (cOmDamageBoxPlayer *)Getplayer();
+        /* (pl00 *): Getplayer returns a cGameObj *, and the player is a pl00 */
+        pl = (pl00 *)Getplayer();
         ov = &v[3].x;
         v[3].x = 0.0f;
         v[3].y = 0.0f;
@@ -67,12 +69,14 @@ int cOmDamageBox_setupGuard(cOmDamageBox *em)
         lo = 0;
         idx = 1;
         while (1) {
-            /* cOmBase_childAt written out twice: its count store into v[1] is a dead store retail keeps */
+            /* cOmBase_childAt written out twice: its count store into v[1] is a dead store
+             * retail keeps.
+             * (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
             ok1 = ((*(int *)&v[1] = cnt1 = em->base.partNum), (idx >= lo && i < cnt1));
-            if (ok1) pieceA = (cOmBreakPiece *)em->base.children[i]; else pieceA = 0;
+            if (ok1) pieceA = (cParts *)em->base.children[i]; else pieceA = 0;
             pieceA->partFlags |= COMBREAK_PART_NO_LOCAL;
             ok2 = ((*(int *)&v[1] = cnt2 = em->base.partNum), (idx >= lo && i < cnt2));
-            if (ok2) pieceB = (cOmBreakPiece *)em->base.children[i]; else pieceB = 0;
+            if (ok2) pieceB = (cParts *)em->base.children[i]; else pieceB = 0;
             pieceB->partFlags |= COMBREAK_PART_NO_PARENT;
             i++;
             idx++;

@@ -7,6 +7,7 @@
 #include "godhand/globals.h"
 #include "godhand/cCollisionScroll.h"
 #include "godhand/ColiseumBattle.h"
+#include "godhand/pl00.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
@@ -43,48 +44,36 @@ void ArenaEm_stepWave(ColiseumBattle *self)
 }
 
 /* Switch off the five damage volumes of the object: clear each unit's hit kind, deactivate it, shrink its radius to 0 and clear its damage word. Does nothing unless all five exist. */
-#define DMG_PAIR_NUM  5
-
-typedef struct DmgPair {
-    cDamageUnit *unit;                  /* +0x00 */
-    int radiusId;                       /* +0x04 node id handed to SetDamageCollRadius */
-} DmgPair;
-
-typedef struct DmgObj {
-    char unk000[0x5B0];
-    DmgPair pair[DMG_PAIR_NUM];         /* 0x5B0 */
-} DmgObj;
-
 __attribute__((section(".text.DmgObj_stopDamageVolumes")))
-void DmgObj_stopDamageVolumes(DmgObj *self)
+void DmgObj_stopDamageVolumes(pl00 *self)
 {
     float zero;
-    if (self->pair[0].unit == 0) return;
-    if (self->pair[1].unit == 0) return;
-    if (self->pair[2].unit == 0) return;
-    if (self->pair[3].unit == 0) return;
-    if (self->pair[4].unit == 0) return;
+    if (self->hit[0].u.unit == 0) return;
+    if (self->hit[1].u.unit == 0) return;
+    if (self->hit[2].u.unit == 0) return;
+    if (self->hit[3].u.unit == 0) return;
+    if (self->hit[4].u.unit == 0) return;
     zero = 0.0f;
-    self->pair[0].unit->kind = 0;
-    cDamageUnit_SetDamageCollActive(self->pair[0].unit, 0);
-    cDamageUnit_SetDamageCollRadius(self->pair[0].unit, self->pair[0].radiusId, zero);
-    self->pair[0].unit->power = 0;
-    self->pair[1].unit->kind = 0;
-    cDamageUnit_SetDamageCollActive(self->pair[1].unit, 0);
-    cDamageUnit_SetDamageCollRadius(self->pair[1].unit, self->pair[1].radiusId, zero);
-    self->pair[1].unit->power = 0;
-    self->pair[2].unit->kind = 0;
-    cDamageUnit_SetDamageCollActive(self->pair[2].unit, 0);
-    cDamageUnit_SetDamageCollRadius(self->pair[2].unit, self->pair[2].radiusId, zero);
-    self->pair[2].unit->power = 0;
-    self->pair[3].unit->kind = 0;
-    cDamageUnit_SetDamageCollActive(self->pair[3].unit, 0);
-    cDamageUnit_SetDamageCollRadius(self->pair[3].unit, self->pair[3].radiusId, zero);
-    self->pair[3].unit->power = 0;
-    self->pair[4].unit->kind = 0;
-    cDamageUnit_SetDamageCollActive(self->pair[4].unit, 0);
-    cDamageUnit_SetDamageCollRadius(self->pair[4].unit, self->pair[4].radiusId, zero);
-    self->pair[4].unit->power = 0;
+    self->hit[0].u.unit->kind = 0;
+    cDamageUnit_SetDamageCollActive(self->hit[0].u.unit, 0);
+    cDamageUnit_SetDamageCollRadius(self->hit[0].u.unit, self->hit[0].node, zero);
+    self->hit[0].u.unit->power = 0;
+    self->hit[1].u.unit->kind = 0;
+    cDamageUnit_SetDamageCollActive(self->hit[1].u.unit, 0);
+    cDamageUnit_SetDamageCollRadius(self->hit[1].u.unit, self->hit[1].node, zero);
+    self->hit[1].u.unit->power = 0;
+    self->hit[2].u.unit->kind = 0;
+    cDamageUnit_SetDamageCollActive(self->hit[2].u.unit, 0);
+    cDamageUnit_SetDamageCollRadius(self->hit[2].u.unit, self->hit[2].node, zero);
+    self->hit[2].u.unit->power = 0;
+    self->hit[3].u.unit->kind = 0;
+    cDamageUnit_SetDamageCollActive(self->hit[3].u.unit, 0);
+    cDamageUnit_SetDamageCollRadius(self->hit[3].u.unit, self->hit[3].node, zero);
+    self->hit[3].u.unit->power = 0;
+    self->hit[4].u.unit->kind = 0;
+    cDamageUnit_SetDamageCollActive(self->hit[4].u.unit, 0);
+    cDamageUnit_SetDamageCollRadius(self->hit[4].u.unit, self->hit[4].node, zero);
+    self->hit[4].u.unit->power = 0;
 }
 
 /* Take a free unit from the pool and build a cylinder in it: the group, the shape (vtable D_0044BCA0), state 2, then the radius and the height through the shape's methods 3 and 5. A unit that isn't free goes back through the pool's method 6. Returns the unit, or 0. */
