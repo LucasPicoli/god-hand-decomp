@@ -6,6 +6,7 @@
 #include "godhand/cObj.h"
 #include "godhand/cObjBase.h"
 #include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
@@ -15,7 +16,6 @@ extern int func_002DDAB0(void *a0, int a1, float f);
 extern int moveMotion(void *a0);
 extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
 __attribute__((section(".text.func_00277C48")))
@@ -245,7 +245,8 @@ void func_00110E98(void *a0)
         if (*(int *)((char *)s0 + 0x640) != 0) {
             *(unsigned char *)((char *)s0 + 0x648) = 0x14;
         }
-        InvokeVirtualAtField214AndForward_124E68(s0, 0.19634954f);
+        /* (pl00 *): s0 is the player, held here as a cObjBase */
+        InvokeVirtualAtField214AndForward_124E68((pl00 *)s0, 0.19634954f);
         if (moveMotion(s0) != 0) {
             Obj0000_Clear_Fields_640_648_124E58(s0);
             s0->mode = 0;

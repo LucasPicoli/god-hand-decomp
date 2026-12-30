@@ -15,6 +15,7 @@ void func_00158198(cModel *self)
          * added as integers (0x1581C0, 0x1581C8); either as a char pointer is 9 words off. */
         const cMeshInfo *mesh = (const cMeshInfo *)(((cModelScript *)self->script)->meshOfs[0]
                                                     + (int)self->script);
+        /* (cScrHeader *), (int): the integer sum above, as an address */
         ScrPartTable table((cScrHeader *)(mesh->dataOfs + (int)mesh));
 
         i = 0;

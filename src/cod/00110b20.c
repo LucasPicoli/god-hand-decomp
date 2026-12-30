@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmWeapon.h"
@@ -12,7 +13,6 @@
 extern int GetField_68C_1D0C10(char *a0);
 extern void Obj0000_Set_Field_68C_Zero_1D0C18(int *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 
 /* The player's take-weapon step. Every frame it sets bit 0x100000 of
  * unk15F4. Step 0 picks the take motion that fits the partner in sub698 (a
@@ -78,7 +78,7 @@ void func_00110B20(pl00 *self)
     case 1:
         if (self->held != 0)
             self->unk648 = 0x14;
-        InvokeVirtualAtField214AndForward_124E68((char *)self, 0.19634955f);
+        InvokeVirtualAtField214AndForward_124E68(self, 0.19634955f);
         if (moveMotion(self) != 0) {
             Obj0000_Clear_Fields_640_648_124E58((char *)self);
             self->base.mode = 0;

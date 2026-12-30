@@ -22,7 +22,7 @@ void cvFsError(const char *msg)
 }
 
 __attribute__((section(".text.cvFsAddDev")))
-void cvFsAddDev(char *name, void *openfn)
+void cvFsAddDev(char *name, void *openfn, int arg)     /* arg: 0, not read */
 {
     CvFsDevIf *dev;
     void (*initfn)(CvFsErrFn, int);

@@ -6,6 +6,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cEm00.h"
 
 extern unsigned char D_005864F0[];
@@ -15,7 +16,6 @@ extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 
@@ -69,7 +69,8 @@ void func_0011A2C0(void *a0)
         cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1)) {
         pl00_clearMotionCam(s1, 0, 0);
     } else if (s1->seqFlags & 0x100) {

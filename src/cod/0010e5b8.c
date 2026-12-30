@@ -8,12 +8,11 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/effectPos.h"
 
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 
 extern char *Getplayer(void);
 extern int D_007474A0;
@@ -90,7 +89,8 @@ void func_0010E5B8(void *a0)
     {
         if (s1->unk568 != 0) {
             s1->unk568 = *(unsigned short *)((char *)s1 + 0x568) - 1;
-            InvokeVirtualAtField214AndForward_124E68(s1, 0.196349546f);
+            /* (pl00 *): s1 is the player, held here as a cGameObj */
+            InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.196349546f);
         }
         if (*(int *)((char *)s1 + 0x640) != 0)
             *(char *)((char *)s1 + 0x648) = 0x14;
@@ -172,7 +172,8 @@ void func_0010E5B8(void *a0)
         Obj0000_Set_Fields_1668_1660_1670_1678_1680_10A408(a0, 0x10, 8, 0x14, 0, 0xA);
         Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, 0x10, 8, 0x14, 0, 0xA);
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (s1->seqFlags & 0x10) {
         if (*(short *)((char *)s1 + 0x5F0) != 0) {
             *(short *)((char *)s1 + 0x5F0) = *(unsigned short *)((char *)s1 + 0x5F0) - 1;

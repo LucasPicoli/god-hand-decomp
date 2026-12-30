@@ -23,7 +23,9 @@ void func_002A4FD8(cFont *self, int slotIdx)
     }
 
     res = self->slot[slotIdx].res;
+    /* (char *), (cFontTexEnt *): the lists are byte offsets from the resource */
     image = (cFontTexEnt *)((char *)res + res->offA);
+    /* the same casts */
     clut = (cFontTexEnt *)((char *)res + res->offB);
 
     /* imageTagLo starts the image's GIF tag: the ref tag sends it and the pixels after it */
@@ -38,6 +40,7 @@ void func_002A4FD8(cFont *self, int slotIdx)
     pkt->image.u.qw[2] = s->qw[2];
     pkt->image.u.qw[3] = s->qw[3];
     pkt->image.u.qw[4] = s->qw[4];
+    /* (unsigned int), (unsigned long): the DMA tag holds the address as 28 bits from bit 32 */
     pkt->image.refTag = ((s->r.imageTagLo & 0x7FFF) + 1) | 0x30000000 |
                         ((unsigned long)((unsigned int)&s->r.imageTagLo & 0x0FFFFFFF) << 32);
     pkt->image.vifFlushImage = 0x11000000;
@@ -61,6 +64,7 @@ void func_002A4FD8(cFont *self, int slotIdx)
     pkt->clut.u.qw[2] = s->qw[2];
     pkt->clut.u.qw[3] = s->qw[3];
     pkt->clut.u.qw[4] = s->qw[4];
+    /* (unsigned int), (unsigned long): the DMA tag holds the address as 28 bits from bit 32 */
     pkt->clut.refTag = ((s->r.imageTagLo & 0x7FFF) + 1) | 0x30000000 |
                        ((unsigned long)((unsigned int)&s->r.imageTagLo & 0x0FFFFFFF) << 32);
     pkt->clut.vifFlushImage = 0x11000000;

@@ -61,7 +61,7 @@ void func_0010F720(pl00 *self)
         func_002DB7A8();
         if (self->held != 0)
             self->unk648 = 30;
-        InvokeVirtualAtField214AndForward_124E68((char *)self, 0.1308997f);
+        InvokeVirtualAtField214AndForward_124E68(self, 0.1308997f);
         if (moveMotion(self) != 0) {
             target = self->held;
             if (target != 0 && self->unk15B8 > 0 && cGameObj_isDownedEnemy(&self->base, target) != 0)
@@ -135,7 +135,7 @@ void func_0010F720(pl00 *self)
         func_00124EC0(self);
         if (self->held != 0)
             self->unk648 = 30;
-        InvokeVirtualAtField214AndForward_124E68((char *)self, 0.1308997f);
+        InvokeVirtualAtField214AndForward_124E68(self, 0.1308997f);
         if (moveMotion(self) != 0) {
             if (self->unk15B8 > 0)
                 self->base.step = 2;

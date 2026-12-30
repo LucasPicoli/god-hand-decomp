@@ -58,6 +58,7 @@ void cDamageUnit_SetDamageCollActive_1FD610(char *a0, int id, int on) {
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.func_002A58D8")))
 void func_002A58D8(cFont *self, unsigned int v) {
+    /* (char *): read by offset; with cFont's members the best form is 4 words off (of 22) */
     char *a0 = (char *)self;
     char *p;
     int s;

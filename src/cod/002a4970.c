@@ -1,17 +1,12 @@
 /* sn-2.95.3-136: func_002A4970, binds the font textures from the game data pack: three texture/palette pairs
  * (slots 0, 1, 4) for language 0, two (slots 0, 4) for languages 1-6, then clears the font's pending count. */
+#include "godhand/cFont.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
-typedef struct FontWork {
-    char pad00000[0x2A08C];
-    int pending;                        /* 0x2A08C */
-} FontWork;
-
-extern void cFont_setTextureAddr(FontWork *font, int slot, void *tex, void *clut);
 
 __attribute__((section(".text.func_002A4970")))
-void func_002A4970(FontWork *font)
+void func_002A4970(cFont *font)
 {
     GameWork *gw;
 
@@ -32,5 +27,5 @@ void func_002A4970(FontWork *font)
         cFont_setTextureAddr(font, 4, SearchData(gw->langData, D_0044ACE0, 0), SearchData(gw->langData, D_0044ACE8, 1));
         break;
     }
-    font->pending = 0;
+    font->state.pending = 0;
 }

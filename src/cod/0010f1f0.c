@@ -10,6 +10,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/fileBuf.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
@@ -19,10 +20,8 @@ extern void func_00129578(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void func_0010A438(void *a0);
 extern char D_005864F0[];
 extern void func_00380720(void *a0, int a1, int a2, int *a3, int *t0, int *t1, int *t2);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 
 /* cWorldLight_Init_SatanLight — 0x002D98C0, 640 B — sn-2.95.3-136.
  * b3: pointer locals for the two vec4 fields + source order mirrors
@@ -184,7 +183,8 @@ void func_00112318(void *a0)
         cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if ((s1->seqFlags & 0x100) != 0) {
         cEmManage_SetSpeedRate(D_005864F0, 0.1f);
     }
@@ -332,7 +332,8 @@ void func_0010F1F0(void *a0)
         /* fallthrough */
     case 1:
         func_00124EC0(s1);
-        InvokeVirtualAtField214AndForward_124E68(s1, 0.13089969754219055f);
+        /* (pl00 *): s1 is the player, held here as a cGameObj */
+        InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.13089969754219055f);
         if (moveMotion(s1) != 0) {
             func_00129630(s1);
             *(char *)((char *)s1 + 0x2F4) = 0;
@@ -348,7 +349,8 @@ void func_0010F1F0(void *a0)
     if ((s1->seqFlags & 0x100) != 0) {
         cEmManage_SetSpeedRate(D_005864F0, 0.1f);
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1) != 0) {
         func_00129630(s1);
         pl00_clearMotionCam(s1, 1, 0);

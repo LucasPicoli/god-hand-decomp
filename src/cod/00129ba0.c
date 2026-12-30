@@ -5,6 +5,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/player.h"
 #include "godhand/heapArena.h"
+#include "godhand/cDataManager.h"
 #include "godhand/sceVu0.h"
 
 extern void __builtin_delete(void *p);
@@ -16,8 +17,6 @@ extern void func_002A84A8(void *);
 extern void espSys_effDataRelease(void *, int);
 extern void NoOp_28E418(void *);
 extern void func_0028EB88(void *, int);
-extern char D_00580D20[];
-extern void cDataManager_addPinnedData(void *mgr, int id, void *data);
 
 /* Tick down the button's countdown (0x32) while its state (0x36) is 1;
  * when the countdown is spent, call cActionButtonEnt_reset. */
@@ -158,7 +157,7 @@ void Owner_spawnEffect(Owner *self)
     float spin;
     cVec *up;
     float *mtx;
-    cDataManager_addPinnedData(D_00580D20, FX_ID, (void *)(self->data->length + (int)self->data));
+    cDataManager_addPinnedData(&D_00580D20, FX_ID, (void *)(self->data->length + (int)self->data));
     fx = CreateObj(FX_ID, 0xFFFF);
     if (fx != 0) {
         VU0_SQC2_VF0(FRAME, 0x0);

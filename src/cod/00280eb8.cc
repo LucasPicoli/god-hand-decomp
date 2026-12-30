@@ -18,7 +18,7 @@ extern "C" {
  * multiplies once (0x281188..0x2811B8), then stores the rotation from $zero (0x28121C): one
  * multiply written after picking the factor keeps the normalize's 0.0f in a register for those
  * stores. So the multiply is in both arms, from one source line. The const reference is our
- * guess. */
+ * guess: with s by value it is 236 for 233 instructions. */
 static __inline__ void vec_scale(cVec *v, const float &s)
 {
     CVEC_MUL_SCALAR(*v, s);

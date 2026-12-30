@@ -28,4 +28,7 @@ typedef struct ScenarioStep {
 
 typedef char ScenarioStep_size_check[(sizeof(ScenarioStep) == 0xD) ? 1 : -1];
 
+/* End the run step: go on as a jump or as step kind 5 (002bf420.c). */
+void func_002BF420(ScenarioStep *self);
+
 #endif

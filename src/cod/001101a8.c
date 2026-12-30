@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
@@ -17,8 +18,6 @@ static __inline__ void pl00_setSwing(pl00 *self, int a, int b, int c, int d)
 struct WeaponCarrier;
 
 extern void WeaponCarrier_damageHeldWeapon(struct WeaponCarrier *self, int damage);
-extern void func_0010A438(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 
 /* Swing of the held weapon. While a slot is in a busy motion
  * (func_0010B2E8) the weapon in sub698 takes 10 damage (stepArg 0) or 15
@@ -234,7 +233,7 @@ void func_001101A8(pl00 *self)
         if (self->held != 0) {
             self->unk648 = 0x14;
         }
-        InvokeVirtualAtField214AndForward_124E68((char *)self, 0.19634955f);
+        InvokeVirtualAtField214AndForward_124E68(self, 0.19634955f);
         if (moveMotion(self) != 0) {
             self->base.mode = 0;
             self->base.phase = 0;

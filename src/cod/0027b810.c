@@ -1,14 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cDataManager.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
 extern void cModel_calcParts(void *a0);
 extern void IK_InverseKinematics(void *a0, void *a1);
 extern void cModel_calcWorldParts(void *a0);
 extern void cParts_setRotationOrder(void *a0, int a1);
-extern int cDataManager_addPinnedData(void *a0, int a1, int a2);
-extern char D_005864E0[];
 
 /* func_0027B810 - object/enemy Init.  MATCH (exact) under sn-2.95.3-136.
  *
@@ -106,7 +105,8 @@ int func_0027B810(char *a0)
     q->d = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     v0 = *(int *)((char *)s1 + 0x304);
-    cDataManager_addPinnedData(&D_005864E0, 0x369, *(int *)(v0 + 0xC) + v0);
+    /* (void *): the pack address is kept as an int here */
+    cDataManager_addPinnedData(&D_005864E0, 0x369, (void *)(*(int *)(v0 + 0xC) + v0));
     {
         cGameObj *obj = CreateObj(0x369, 0xFFFF);
         *(cGameObj **)((char *)s1 + 0x15B0) = obj;

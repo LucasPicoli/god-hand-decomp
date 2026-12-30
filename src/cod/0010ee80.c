@@ -6,6 +6,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 /* func_0010EE80 — 0x0010EE80, 880 B — sn-2.95.3-136.
  * +0x2F6 phase machine; template src/cod/00111750.c. */
@@ -15,11 +16,9 @@ extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 
 extern void func_00129578(void *a0);
 
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern void func_0010A438(void *a0);
 
 extern int  D_00747A0C;
 extern char D_005864F0[];
@@ -82,7 +81,8 @@ void func_0010EE80(void *a0)
         /* fallthrough */
     case 1:
         func_00124EC0(s1);
-        InvokeVirtualAtField214AndForward_124E68(s1, 0.13089969754219055f);
+        /* (pl00 *): s1 is the player, held here as a cGameObj */
+        InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.13089969754219055f);
         if (moveMotion(s1) != 0) {
             func_00129630(s1);
             *(char *)((char *)s1 + 0x2F4) = 0;
@@ -98,7 +98,8 @@ void func_0010EE80(void *a0)
     if ((s1->seqFlags & 0x100) != 0) {
         cEmManage_SetSpeedRate(D_005864F0, 0.1f);
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1) != 0) {
         func_00129630(s1);
         pl00_clearMotionCam(s1, 1, 0);

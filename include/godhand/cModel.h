@@ -234,6 +234,7 @@ struct ScrPartTable {
     cScrHeader *hdr;
     ScrPartTable(cScrHeader *h) : hdr(h) {}
     ~ScrPartTable() {}
+    /* (int), (cPartEntry *): the offset is added as an integer, see above */
     cPartEntry *part(int i) const { return (cPartEntry *)(hdr->partOfs + (int)hdr) + i; }
 };
 #endif

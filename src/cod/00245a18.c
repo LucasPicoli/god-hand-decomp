@@ -77,8 +77,7 @@ void func_00245A18(cEm00 *self)
             self->stepArg = irand() % n;
             for (i = 0; i < n; i++) {
                 if (self->stepArg != i) {
-                    /* (unsigned char *): func_00260890 takes the enemy as bytes */
-                    func_00260890((unsigned char *)self, i);
+                    func_00260890(self, i);
                 }
             }
             self->step = 2;
@@ -160,14 +159,14 @@ void func_00245A18(cEm00 *self)
             break;
         default:
         case 1:
-            self->timerA = (int)(self->timerA * 0.75f);
+            self->timerA = self->timerA * 0.75f;
             break;
         case 2:
-            self->timerA = (int)(self->timerA * 0.8f);
+            self->timerA = self->timerA * 0.8f;
             break;
         case 3:
         case 4:
-            self->timerA = (int)(self->timerA * 0.9f);
+            self->timerA = self->timerA * 0.9f;
             break;
         }
         self->timer = self->rot.y;

@@ -82,7 +82,7 @@ int func_002B04C0(cMessDrawFont *self, unsigned short *text, cMessDrawFrame *fra
     if ((v >> 15) == 0) return 0;
     switch (v & 0xFF00) {
     case 0xB000:
-        frame->scale = (float)text[1] / 100.0f;
+        frame->scale = text[1] / 100.0f;
         return 1;
     case 0xB200:
         frame->colour = (text[1] << 16) | text[2];

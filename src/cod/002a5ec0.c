@@ -127,7 +127,9 @@ void func_002A5EC0(cGame *self)
     D_007474A0.playerObj = 0;
     D_007474A0.unk5F8 = 0;
     func_002D9BC8(D_0061A990);
+    /* (struct RoomObjList *): func_002C32F0 has its own type for the scenario object */
     func_002C32F0((struct RoomObjList *)D_003C2F84);
+    /* (char *): ForwardVtableCall_138210 takes the camera as bytes */
     ForwardVtableCall_138210((char *)D_005CAFF0);
     func_002CA8C8(&D_005FEE00);
     func_002BF150(D_003C2648);
@@ -143,10 +145,12 @@ void func_002A5EC0(cGame *self)
     ClearInputState_2C33D8(D_003C2F84);
     func_002CABE8(&D_005FEE00);
     func_002B8B50(&D_005E8040);
+    /* (struct EspSys *): espSys.h declares the effect system as bytes */
     func_00305A68((struct EspSys *)D_007419A0);
     func_002993A0(D_00586C00);
     func_002D6F40(&D_00604700);
     func_001509A0(D_004664A0);
+    /* (char *): cHookList_callAll takes the display manager as bytes */
     cHookList_callAll((char *)Cockpit);
     func_001FDF88(&D_00574380);
     func_00134690(&D_00462FC0);
@@ -157,16 +161,21 @@ void func_002A5EC0(cGame *self)
     func_0031C4E0();
     D_007474A0.flags598 &= ~0x40;
     D_007474A0.flags5E4 &= ~0x8000;
+    /* (char *): func_002BF8F8 takes the checkpoint buffer as bytes */
     func_002BF8F8((char *)D_003C264C);
     D_007474A0.unk5D4 = 0x14;
     /* (int): the header plus an offset, as 002a5bb8.c forms its blocks */
     func_00150C10((struct BankCursor *)D_004664A0,
                   (char *)(D_007474A0.effData->unk10 + (int)D_007474A0.effData), 1);
+    /* (struct Thing *): func_0015FEE0 has its own type for the cSubScr */
     func_0015FEE0((struct Thing *)D_003BD930);
     func_00299860(D_00586C00);
     cFont_setMessageTextures(D_003C2380.font);
+    /* (struct MsgMgr *): the header that declares D_003C23A4 gives it another type */
     cMessage_initWinList((struct MsgMgr *)D_003C23A4);
+    /* (struct AtMgr *): func_002C0F90 has its own type for the cSceAtManager */
     func_002C0F90((struct AtMgr *)&D_005FEA60);
+    /* (struct ActionButtonMgr *): roomStart.h declares the manager as bytes */
     cActionButton_resetEntries((struct ActionButtonMgr *)D_00568288);
     Obj0000_Set_Short_00_1FFE08(D_00583EC0);
     if (D_007474A0.room != 0x20)

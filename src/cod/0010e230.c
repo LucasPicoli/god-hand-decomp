@@ -6,6 +6,7 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 /* L1 w34 parked: 216/225 EXACT, insn delta -1, needs --assembler sn (ps2eeas supplies the mtc1 nop
  * at .L0010E2EC). Residue: flag copy daddu $a0,$v0 (R allocated $v0 here), beqzl for beqz at
@@ -13,9 +14,7 @@
  * Edits this wave: int one = 1 hoisted, extern int pl00_catchTarget, stores 15C4/15B0 first. */
 /* func_0010E230 — 0x0010E230, 900 B — sn-2.95.3-136. */
 
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int  moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 
 
 static __inline__ long InMidRange(unsigned short k, int lo, int hi)
@@ -101,7 +100,8 @@ void func_0010E230(void *a0)
 
         if (s1->unk568 != 0) {
             s1->unk568 = *(unsigned short *)((char *)s1 + 0x568) - 1;
-            InvokeVirtualAtField214AndForward_124E68(s1, 0.19634954f);
+            /* (pl00 *): s1 is the player, held here as a cGameObj */
+            InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.19634954f);
         }
         if ((s1->seqFlags & 0x10) == 0)
             *(char *)((char *)s1 + 0x1603) = 2;
@@ -138,7 +138,8 @@ void func_0010E230(void *a0)
     default:
         break;
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1) != 0)
         pl00_clearMotionCam(s1, 1, 0);
 }

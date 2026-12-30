@@ -8,10 +8,10 @@ extern void MtxInitRotY(void *a0, float angle);
 extern void cOmWeapon_resetHold(void *a0);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern int moveMotion(void *a0);
 extern void func_0012A8D8(void *a0);
 extern char D_005864F0[];

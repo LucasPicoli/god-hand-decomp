@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criStm.h"
+#include "godhand/criAix.h"
 #include "godhand/adxbObj.h"
 #include "godhand/sync.h"
 #include "godhand/globals.h"
@@ -122,15 +123,15 @@ void *sfmpv_GetHd(char *self)
 }
 
 __attribute__((section(".text.aixsjd_create_dummy_header")))
-void aixsjd_create_dummy_header(unsigned char *a0) {
-    func_003A52F0(a0, 0, 0x18B8);
-    *(int *)(a0 + 0x210) = 1;
-    *(int *)(a0 + 0x1894) = 1;
-    *(short *)(a0 + 0x189A) = 1;
-    *(short *)(a0 + 0x1898) = 0;
-    *(short *)(a0 + 0x189C) = 0;
-    *(short *)(a0 + 0x189E) = 0;
-    a0[0xC] = 1;
+void aixsjd_create_dummy_header(AixInfo *info) {
+    func_003A52F0(info, 0, sizeof(AixInfo));
+    info->nPhrases = 1;
+    info->nLoop = 1;
+    info->loops[0].f02 = 1;
+    info->loops[0].f00 = 0;
+    info->loops[0].f04 = 0;
+    info->loops[0].f06 = 0;
+    info->nOut = 1;
 }
 
 __attribute__((section(".text.sfadxt_GetNchSfreq")))

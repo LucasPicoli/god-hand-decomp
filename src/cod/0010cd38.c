@@ -2,6 +2,7 @@
 
 #include "godhand/cEm00.h"
 #include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cObjBase.h"
@@ -9,7 +10,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 
-extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 extern void func_001268F0(int *p);
 extern int moveMotion(void *a0);
@@ -99,7 +99,7 @@ void func_0010CD38(pl00 *self)
                 self->unk15F4 |= 0x8000;
             }
         }
-        InvokeVirtualAtField214AndForward_124E68((char *)self, 0.19634954f);
+        InvokeVirtualAtField214AndForward_124E68(self, 0.19634954f);
         if (moveMotion(self) != 0) {
             self->base.mode = 0;
             self->base.phase = 0;

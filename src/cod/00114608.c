@@ -8,10 +8,10 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern void func_0012CC70(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
 extern void FreeFieldObject_1267F8(void *a0);
@@ -65,7 +65,8 @@ void func_00114608(void *a0)
     }
     /* fallthrough */
     case 1:
-        InvokeVirtualAtField214AndForward_124E68(s1, 0.19634954f);
+        /* (pl00 *): s1 is the player, held here as a cGameObj */
+        InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.19634954f);
         if (*(int *)((char *)s1 + 0x640) != 0) {
             *(unsigned char *)((char *)s1 + 0x648) = 0x14;
             func_0012CC70(s1);

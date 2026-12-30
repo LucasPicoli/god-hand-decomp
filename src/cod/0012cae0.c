@@ -2,7 +2,7 @@
 
 #include "godhand/cEm00.h"
 #include "godhand/cSceAtManager.h"
-#include "godhand/cFontTex.h"
+#include "godhand/cFont.h"
 #include "godhand/cMessCommon.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
@@ -164,16 +164,11 @@ int cScriptCmd_getTicks(ScriptCmd *cmd)
     }
 }
 
-/* The slot table starts at the beginning of the cFont record. */
-typedef struct cFontTexOwner {
-    cFontTexSlot slot[1];
-} cFontTexOwner;
-
 /* Registers texture `res` with its `info` in slot `idx`, after checking that
  * every size and count in both is nonzero, and turns the offsets in the two
  * entry lists into addresses once (the CFONTTEX_FIXED flag marks it done). */
 __attribute__((section(".text.cFont_setTextureAddr")))
-void cFont_setTextureAddr(cFontTexOwner *self, int idx, cFontTexRes *res, cFontTexInfo *info)
+void cFont_setTextureAddr(cFont *self, int idx, cFontTexRes *res, cFontTexInfo *info)
 {
     cFontTexEnt *ent;
     char *base;

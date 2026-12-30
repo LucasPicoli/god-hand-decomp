@@ -88,6 +88,14 @@ int func_002B12A0(unsigned short *p);                                       /* 0
 /* Draws the current page; outW and outH may be 0 (002af728.c). */
 void cMessDrawFont_draw(cMessDrawFont *self, float *outW, float *outH);
 
+/* Draw message id at x, y up to its n-th character (002afed0.c). */
+void func_002AFED0(cMessDrawFont *self, unsigned short id, float x, float y, cMessDrawFrame *frame,
+                   int n);
+/* func_002AFED0 at unk88, unk8C, for the characters left to drawLimit (00149488.c). */
+void PosObj_forwardSpan(cMessDrawFont *self, cMessDrawFrame *frame);
+/* Draw the number the code at the cursor names, digit by digit (002b0208.c). */
+void func_002B0208(cMessDrawFont *self, cMessDrawFrame *frame);
+
 /* Draws the message command's quad when the halfword after it equals unk54 (002b00a0.c). */
 void func_002B00A0(cMessDrawFont *self, cMessDrawFrame *frame);
 

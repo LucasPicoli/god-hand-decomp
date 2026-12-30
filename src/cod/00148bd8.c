@@ -25,7 +25,8 @@ void func_002A52E8(cFont *self, unsigned int col)
     int q;
     long v;
 
-    p = func_002A4F30((int)self, 0x30);
+    /* (char *): func_002A4F30 takes the font as bytes */
+    p = func_002A4F30((char *)self, 0x30);
     if (p != 0) {
         f = 1.0f;
         q = *(int *)&f;
