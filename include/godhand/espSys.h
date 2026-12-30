@@ -385,4 +385,10 @@ extern char D_0044E1B8[];
 extern char D_0044E1E0[];
 extern char D_0044E218[];               /* "esp02:[C6] is invalid( C6:%d )" */
 
+struct EspSys;
+/* The effect system's and the effect works' resets (00305a68.c, 001aad88.c, 0015fba8.c). */
+void func_00305A68(struct EspSys *self);
+void InitEspWork(void);
+void InitEmitterWork(void);
+
 #endif

@@ -95,4 +95,7 @@ typedef char cRoomSave_size_check[(sizeof(cRoomSave) == 0x1660) ? 1 : -1];
 /* The row of D_003C26C0 for room, or 0; unused is not read. */
 cRoomSaveRow *func_002C5028(void *unused, unsigned short room);
 
+/* Run the room's save row for room id arg (002be708.c). */
+void func_002BE708(void *self, int arg);
+
 #endif

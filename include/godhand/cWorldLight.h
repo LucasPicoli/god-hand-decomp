@@ -228,4 +228,10 @@ void func_002D81A0(cWorldLight *self, cVec *lightMtx, unsigned long *fogcol);
 /* Clear every light and free the lights each preset still owns (002d73e0.c). */
 void func_002D73E0(cWorldLight *self);
 
+/* Set the world light from preset no (assembly). */
+int cWorldLight_Light_curent_set(cWorldLight *self, int no);
+
+/* Reset the lights (002d6f40.c). */
+void func_002D6F40(cWorldLight *self);
+
 #endif

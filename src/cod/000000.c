@@ -198,7 +198,7 @@ unsigned short GetField_BEE_2B1290(void) {
 }
 
 __attribute__((section(".text.cNowLoading_exitTask")))
-void cNowLoading_exitTask(void) {
+void cNowLoading_exitTask(void *self) {
     D_003C2555 = 1;
 }
 

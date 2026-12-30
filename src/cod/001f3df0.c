@@ -3,6 +3,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cVecType.h"
 #include "godhand/ColiseumEmSelect.h"
+#include "godhand/ColiseumBattle.h"
 
 extern unsigned char D_0074748C;        /* pause state, bit 2 = menu open */
 extern void ColiseumEmSelect_close(ColiseumEmSelect *self);
@@ -11,14 +12,6 @@ extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angl
 
 #define PAUSE_MENU_OPEN    2            /* bit of D_0074748C */
 #define JUMP_FADE          0x80000000
-
-typedef struct ArenaResult {
-    char unk00[0x10];
-    short rankA;                        /* 0x10 */
-    short rankB;                        /* 0x12 */
-    char unk14[4];
-    ColiseumRing pick;                  /* 0x18 the ring picked */
-} ArenaResult;
 
 extern ArenaResult D_00568240;
 

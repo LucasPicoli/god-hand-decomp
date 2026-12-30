@@ -10,6 +10,8 @@
 #ifndef GODHAND_CFONTTEX_H
 #define GODHAND_CFONTTEX_H
 
+#include "godhand/tim2.h"
+
 #define CFONTTEX_FIXED       0x80000000   /* flags: offsets already turned into addresses */
 #define CFONTTEX_ENT_SIZE    0x10
 
@@ -27,6 +29,8 @@ typedef struct cFontTexRes {
     int offB;                           /* 0x0C offset of the second entry list */
     unsigned short numA;                /* 0x10 entries in the first list */
     unsigned short numB;                /* 0x12 entries in the second list */
+    char unk14[0x20 - 0x14];
+    GsTex0 tex0;                        /* 0x20 the TEX0 to draw with (ld 0x2A51EC) */
 } cFontTexRes;
 
 typedef struct cFontTexInfo {

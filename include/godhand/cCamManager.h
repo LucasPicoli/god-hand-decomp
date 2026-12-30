@@ -40,4 +40,10 @@ extern struct cCamera *D_005CAFF0;     /* the current camera */
 /* Make the player camera current, unless mode is 1 or 0x10 already. */
 void cCamManager_setPlCamera(cCamManager *self, unsigned char a1);
 
+/* Give the area camera manager at a0 the data block a1, both as addresses (00137ae8.c). */
+int cAreaCamManager_SetData(int a0, int a1);
+
+/* Call through the vtable of the object at a0 (00102ee0.c). */
+void ForwardVtableCall_138210(char *a0);
+
 #endif

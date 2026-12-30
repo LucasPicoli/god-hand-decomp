@@ -53,7 +53,7 @@ void GameInitObj_start(cGame *self);
 void func_002A5BB8(cGame *self);
 /* State 2: clear the stage save state, go to state 3. */
 void GameLoop_stageClearToState3(cGame *self);
-/* State 3: start a room (assembly). */
+/* State 3: start a room, go to state 4 (002a5ec0.c). */
 void func_002A5EC0(cGame *self);
 /* State 5: leave the scene. */
 void func_002A67D0(cGame *self);
@@ -67,5 +67,8 @@ void *func_002A5AD0(cGame *self);
 
 /* One frame of the game state (cGame::gameLoop). */
 void cGame_gameLoop(cGame *self);
+
+/* A room start's reset of self (00156488.c). */
+void func_002A6C78(void *self);
 
 #endif

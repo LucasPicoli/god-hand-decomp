@@ -82,4 +82,10 @@ extern cEmSetParam D_00586AB0;
 
 void cEmSetParam_updateSetDataVital(cEmSetParam *self, int id, int vital);   /* definition in 00294b60.c */
 
+/* Forget the room's set file (cemsetparam_roominit.c). */
+void cEmSetParam_roomInit(cEmSetParam *self);
+/* Check the room's set file, and create its enemies when it checks out. */
+int cEmSetParam_loadSetFile(cEmSetParam *self, cEmSetFile *file);
+void cEmSetParam_setEmData(cEmSetParam *self, cEmSetFile *file);
+
 #endif /* GODHAND_CEMSETPARAM_H */

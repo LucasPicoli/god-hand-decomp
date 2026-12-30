@@ -16,7 +16,6 @@ extern void cEvent_startCreateWork();
 extern int cEvent_isEndCreateWork();
 extern int func_0();
 extern void cSnd_BgmEvFadeDefault();
-extern void cNowLoading_exitTask();
 
 extern int cEvent_isLoadEnd(cEvent *);
 extern int cEvent_isLoadEndAfterCut(cEvent *);

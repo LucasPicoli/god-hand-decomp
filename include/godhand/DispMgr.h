@@ -160,4 +160,7 @@ void NoOp_141620(DispMgr *self);
 /* Reset the cockpit's work records. work is the DispMgr, as bytes. */
 void cPlayer_resetWorkRecords(char *work);
 
+/* Call every hook object of the list in o (0013bcc0.c). */
+void cHookList_callAll(char *self);
+
 #endif

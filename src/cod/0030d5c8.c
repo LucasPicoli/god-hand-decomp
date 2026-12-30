@@ -2,15 +2,14 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
+#include "godhand/player.h"
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 
 extern void FileNameFromObjId(char *buf, int id);
-extern void func_0030D8E0(int a0);
 extern int D_00747A24;
-extern char D_00752C38[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -20,7 +19,7 @@ void func_0030D5C8(void) {
     int h;
     int v;
     int i;
-    int *p;
+    PinnedEnt *p;
 
     {
         int a = D_00747A24;
@@ -52,24 +51,22 @@ void func_0030D5C8(void) {
         if ((c & 0x400) == 0) {
         p = D_003C3CC4;
         i = 0;
-        if (p[0] != 0xFFFF) {
+        if (p->kind != 0xFFFF) {
             do {
                 cDvd_CheckWaitFrame(&D_00583F20, h);
                 i++;
-                FileNameFromObjId(buf, p[0]);
-                /* (void **): ReadAlloc's out-parameter; D_00752C38 is declared as bytes */
-                h = cDvd_ReadAlloc(&D_00583F20, buf, (void **)(D_00752C38 + (p[1] << 2)),
+                FileNameFromObjId(buf, p->kind);
+                h = cDvd_ReadAlloc(&D_00583F20, buf, &D_00752C38[p->idx],
                                    &D_00754200, h, 0, 0, 0);
-                p = D_003C3CC4 + i * 2;
-            } while (p[0] != 0xFFFF);
+                p = D_003C3CC4 + i;
+            } while (p->kind != 0xFFFF);
         }
         cDvd_CheckWaitFrame(&D_00583F20, h);
         }
     }
     if ((D_00747A24 & 0x10000) == 0) {
-        /* D_00752C38 holds two buffer pointers, but is declared as bytes */
-        *(void **)D_00752C38 = _MemoryAlloc(0x1E6800, 0x40, &D_00754200);
-        *(void **)(D_00752C38 + 4) = _MemoryAlloc(0x19800, 0x40, &D_00754200);
+        D_00752C38[0] = _MemoryAlloc(0x1E6800, 0x40, &D_00754200);
+        D_00752C38[1] = _MemoryAlloc(0x19800, 0x40, &D_00754200);
         switch (cCoreSave_getCostumeNo(&D_00569B70)) {
         case 0:
         default:

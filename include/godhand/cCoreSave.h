@@ -287,4 +287,6 @@ void cCoreSave_subGold(cCoreSave *self, int amount);
 void cCoreSave_systemInit(cCoreSave *self);
 void cCoreSave_updateVitalMax(cCoreSave *self);
 
+/* Create the objects of the items remembered for the current room (001fb330.c). */
+void cCoreSave_spawnItems(cCoreSave *self);
 #endif /* GODHAND_CCORESAVE_H */

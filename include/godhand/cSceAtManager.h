@@ -190,4 +190,8 @@ void SlotOwner_freeSlots(struct SlotOwner *self);
  * is 0; else 0 (002c2138.c). */
 int FindNodeByHit_2C2490(cSceAtManager *self, const cVec *pos, cVec *out);
 
+struct AtMgr;
+/* Rebuild the room's trigger lists (002c0f90.c). */
+void func_002C0F90(struct AtMgr *self);
+
 #endif

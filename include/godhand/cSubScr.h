@@ -75,4 +75,8 @@ struct cIDObj *Obj0000_Call_func_0015FD18_Field_48_161288(cSubScr *self);
 /* func_0015FF10 on the sub screen. */
 void Tramp_func_0015FF10_001612A8_1612A8(void *self);
 
+struct Thing;
+/* A room start passes D_003BD930 (0015fee0.c). */
+void func_0015FEE0(struct Thing *t);
+
 #endif /* GODHAND_CSUBSCR_H */

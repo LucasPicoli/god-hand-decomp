@@ -47,4 +47,10 @@ typedef struct cOmSetParam {
 typedef char cOmSetEntry_chk_size[sizeof(cOmSetEntry) == OMSET_ENTRY_SIZE ? 1 : -1];
 typedef char cOmSetEntry_chk_key[(int)&((cOmSetEntry *)0)->key0 == 0x30 ? 1 : -1];
 
+/* Create one object for every entry of the placement block data (assembly). */
+void cOmSetParam_setOmData(cOmSetParam *self, void *data);
+
+/* Unbind the reader (00297fb8.c). */
+void func_002A7308(cOmSetParam *self);
+
 #endif /* GODHAND_COMSETPARAM_H */

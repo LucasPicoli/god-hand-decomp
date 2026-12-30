@@ -58,4 +58,7 @@ void func_002C0038(cSaveSlot *self);
  * (002c0840.c). */
 void func_002C0840(char *self);
 
+/* Set a check point unless saving is locked (001ffe10.c). */
+void func_002BF8F8(char *a0);
+
 #endif

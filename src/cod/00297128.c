@@ -23,7 +23,6 @@ extern void func_0();
 extern void ClearDisplayText_2974F0(cEvent *);
 extern void cEmSetParam_setEmAll(char *);
 extern void classFADE_start(char *, int, int, int, int, int, int);
-extern void cNowLoading_exitTask(void *self);
 
 /* Start reading the cutscene's display text; mark the record once the data
  * pointer has been filled in. */

@@ -79,4 +79,6 @@ void cDataManager_clear(cDataManager *self);
 extern cDataManager D_005864E0;
 extern cDataManager D_00580D20;
 
+/* Pin buf, of the given kind, in the cache (001fe530.c). */
+int cDataManager_addPinnedData(cDataManager *self, int kind, void *buf);
 #endif

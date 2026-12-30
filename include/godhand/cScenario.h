@@ -146,4 +146,10 @@ void cScenario_endExtraGame(struct RoomJumpTarget *target);
 /* Leave the Kurohuku battle (event/cScenario.c). */
 void cScenario_endKurohukuBattle(struct RoomJumpTarget *target);
 
+struct RoomObjList;
+/* Calls a room start makes on D_003C2F84 (002c32f0.c, 002c2138.c, 002bb1f0.c). */
+void func_002C32F0(struct RoomObjList *o);
+void ResetActorState_2C3440(void *a0);
+void ClearInputState_2C33D8(void *a0);
+
 #endif /* GODHAND_CSCENARIO_H */

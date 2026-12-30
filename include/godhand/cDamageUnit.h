@@ -432,4 +432,7 @@ int func_001FCBA0(cDamageNode *self);
 #define CDAMAGE_TYPE_TAKE        2
 #define CDAMAGE_UNIT_NEWNODE     2      /* vt[2] of cDamageUnit returns a free node */
 
+/* A room start passes D_005E8040 (002b8b50.c). */
+void func_002B8B50(void *p);
+
 #endif
