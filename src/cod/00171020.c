@@ -19,8 +19,6 @@ int FindResolveActor_295978(unsigned char *a0)
     return v0 != 0;
 }
 
-struct vec4 { int a; float b; int c; float d; };
-
 __attribute__((section(".text.UpdateSlotCurValues_295860")))
 int UpdateSlotCurValues_295860(char *a0)
 {

@@ -104,6 +104,13 @@ void LineObj_checkWaterHit(cOmWeapon *self);
 void func_001D0AD0(cOmWeapon *self);
 /* Nonzero when the weapon can be picked up (001d00.c). */
 int cOmWeapon_ckGetEnable(cOmWeapon *self);
+
+/* How a holder holds a weapon. */
+typedef struct GripBuf {
+    cVec ofs;                           /* 0x00 grip offset */
+    cVec rot;                           /* 0x10 grip rotation */
+} GripBuf;
+
 /* Let go of the weapon and send it toward the player (001cfe88.c). */
 void func_001CFE88(cOmWeapon *self, int alt);
 

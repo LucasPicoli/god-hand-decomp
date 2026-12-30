@@ -3,11 +3,6 @@
 
 /* cygnus-2.96 matched TU. */
 
-typedef struct {
-    unsigned int addr;
-    int size;
-} SjBlk;
-
 typedef struct SfMps SfMps;
 
 typedef struct {

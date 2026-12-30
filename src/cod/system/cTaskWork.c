@@ -2,12 +2,6 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/eeKernel.h"
 #include "godhand/adxmThread.h"
-struct s_002D5A48 {
-    int *field_0;
-    int field_4;
-    int pad_8;
-    short field_C;
-};
 
 /* Called by the task itself: mark it stopped, wake the manager and leave the thread. */
 __attribute__((section(".text.cTaskWork_exit")))

@@ -10,12 +10,6 @@
 #define GRIP_RIGHT         0xA
 #define GRIP_LEFT          0x10
 
-typedef struct GripBuf {
-    cVec ofs;                           /* 0x00 grip offset */
-    cVec rot;                           /* 0x10 grip rotation */
-} GripBuf;
-
-
 __attribute__((section(".text.cOmBase_attachWeaponGrip")))
 void cOmBase_attachWeaponGrip(cOmBase *self, void *weapon, int left)
 {

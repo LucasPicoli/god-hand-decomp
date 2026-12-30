@@ -1,17 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-#include "godhand/criSjIf.h"
-
-typedef struct {
-    Sint32 f0;
-    Sint8  pad4[252];
-} MPS;
-
-typedef struct {
-    Sint32 pad0[3];
-    Sint32 num;
-    MPS    hn[1];
-} MPSLIB;
+#include "godhand/MpsDec.h"
 
 extern MPSLIB *D_003F1A98;
 

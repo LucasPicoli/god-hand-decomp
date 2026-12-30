@@ -1,26 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 /* func_001BBF68 stays undeclared on purpose: an implicit int declaration keeps retail's jal slot store. */
-
-/* A door object: the fields the constructor sets. */
-typedef struct DoorObj {
-    char unk000[0x548];
-    short life;                         /* 0x548 */
-    short lifeMax;                      /* 0x54A */
-    char unk54C[0x6C];
-    unsigned int flags;                 /* 0x5B8 */
-    char unk5BC[0x54];
-    float size[3];                      /* 0x610 */
-    char unk61C[8];
-    unsigned char hasBody;              /* 0x624 */
-    char unk625[3];
-    void *body;                         /* 0x628 */
-    char unk62C[0x24];
-    char bodyRec[1];                    /* 0x650 */
-} DoorObj;
 
 #define DOOR_FLAG_BOX  0x2
 

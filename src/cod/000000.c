@@ -1117,10 +1117,6 @@ void Obj0000_Set_Field_11C_Triple(unsigned char *a0, int a1, int a2, int a3, int
     entry[2] = a4;
 }
 
-typedef struct CGUnk_00180310
-{
-  unsigned char unk[0xA28];
-} CGUnk_00180310_t;
 __attribute__((section(".text.cCoreSave_setCounter88")))
 /* Set counter88; values from 1000 up are ignored. */
 void cCoreSave_setCounter88(cCoreSave *self, short v) {

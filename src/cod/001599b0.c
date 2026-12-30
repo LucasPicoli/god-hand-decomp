@@ -3,6 +3,7 @@
 #include "godhand/cMessDrawFont.h"
 #include "godhand/RecTrack.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmDoor.h"
 #include "godhand/vu0.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cMessDrawFontCode.h"
@@ -139,18 +140,6 @@ void cOmBase_startKnockStep(cOmBase *self)
 
 
 #define DOORBOX_RING_OFFSET  0x650      /* second body inside the object */
-
-typedef struct DoorBoxObj {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x20];
-    void *damage;                       /* 0x600 */
-    char unk604[0xC];
-    float size[3];                      /* 0x610 */
-    char unk61C[8];
-    unsigned char hasBody;              /* 0x624 */
-    char unk625[3];
-    void *body;                         /* 0x628 */
-} DoorBoxObj;
 
 #define COMBASE_F2_BIT1  0x2            /* flags2 bit 1 */
 
