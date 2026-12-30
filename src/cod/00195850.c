@@ -2,6 +2,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/player.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cOmBreak.h"
 
 extern char D_00426F88[];
 extern void SetField214PtrThenInit_1B6F38(void *self, void *a1);
@@ -85,28 +86,18 @@ void *FollowObj_getHitPos(FollowObj *self)
     }
 }
 
-/* Destructor of the object with vtable D_00426F88: set the vtable, release the
- * two owned objects at 0x600 and 0x604, then run the base destructor. */
-
-
-
-
-
-typedef struct OwnerObj {
-    char unk000[0x214];
-    void *vt;                           /* 0x214 */
-    char unk218[0x3E8];
-    void *owned[2];                     /* 0x600 */
-} OwnerObj;
+/* Destructor of cOm47 (cOmPartBreak): set the vtable D_00426F88, release the damage units of its
+ * two parts, then run the base destructor. */
 
 __attribute__((section(".text.OwnerObj_destroyOwnedPair")))
-void OwnerObj_destroyOwnedPair(OwnerObj *self, void *a1) {
-    void **p = self->owned;
+void OwnerObj_destroyOwnedPair(cOmPartBreak *self, void *a1) {
+    cDamageUnit **p = self->partHit;
     int i;
-    self->vt = D_00426F88;
+    self->base.vtable = (cVtEnt *)D_00426F88; /* cast: the table is declared as bytes here */
     for (i = 1; i >= 0; i--, p++) {
         if (*p != 0) {
-            ClearAndResetFields_1FE278(&D_00574380, *p);
+            /* (cDamageTake *): partHit is typed as its base, cDamageUnit */
+            ClearAndResetFields_1FE278(&D_00574380, (cDamageTake *)*p);
             *p = 0;
         }
     }

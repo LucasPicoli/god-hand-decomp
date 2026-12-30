@@ -1,23 +1,22 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
+#include "godhand/lsc.h"
 
 extern const char D_00454458[];
 extern int ResumeThread(int thid);
 
-struct LSC { char f0; signed char f1; char pad[0x1A]; int f1C; int f20; int f24; };
-
 __attribute__((section(".text.LSC_ResetEntry")))
-void LSC_ResetEntry(struct LSC *p)
+void LSC_ResetEntry(LSC_OBJ *p)
 {
     if (p == 0) {
         LSC_CallErrFunc(D_00454C78);
         return;
     }
-    if (p->f1 != 0) return;
-    p->f1C = 0;
-    p->f20 = 0;
-    p->f24 = 0;
+    if (p->stat != 0) return;
+    p->wpos = 0;
+    p->rpos = 0;
+    p->nstm = 0;
 }
 
 __attribute__((section(".text.func_00332E68")))

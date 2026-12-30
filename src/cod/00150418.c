@@ -3,6 +3,7 @@
 #include "godhand/heapList.h"
 #include "godhand/cMessage.h"
 #include "godhand/cModel.h"
+#include "godhand/CurveKey.h"
 
 typedef struct Child150418 {
     char unk000[0x214];
@@ -80,19 +81,12 @@ cMessageWin *Queue_insertSorted(cMessage *self, short key)
     return entry;
 }
 
-/* One key of a Hermite curve: the value and two more words. */
-typedef struct CurveKey {
-    float value;                        /* 0x0 */
-    float unk4;
-    float unk8;
-} CurveKey;                             /* 0xC */
-
-extern float func_002AC5B0(void *curve, short t, int idx, CurveKey *keys);
+extern float func_002AC5B0(void *curve, short t, int idx, HermiteKey *keys);
 
 /* Samples the curve at time t: the value between the key found for t and the
  * next one, eased by func_002AC5B0. 0 if t is before the first key. */
 __attribute__((section(".text.Curve_sample")))
-float Curve_sample(void *curve, short t, int unused, CurveKey *keys)
+float Curve_sample(void *curve, short t, int unused, HermiteKey *keys)
 {
     int idx;
     float result;

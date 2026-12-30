@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMalloc.h"
 #include "godhand/StdString.h"
+#include "godhand/fileBrowser.h"
 
 extern void InitObjectFull_3806D8(void *);
 
@@ -14,12 +15,6 @@ typedef struct Pair {
     int x;
 } Pair;
 
-typedef struct Vec {
-    StdString *start;
-    StdString *finish;
-    StdString *eos;
-} Vec;
-
 typedef struct PVec {
     Pair *start;
     Pair *finish;
@@ -29,7 +24,7 @@ typedef struct PVec {
 typedef struct Sub {
     StdString m0;
     StdString m4;
-    Vec v8;
+    StringVector v8;
     PVec v14;
 } Sub;
 
@@ -46,7 +41,7 @@ void func_0037DC88(char *self, int in_chrg)
     p = *(Sub **)(self + 0x10);
     if (p != 0) {
         PVec *pv = &p->v14;
-        Vec *sv = &p->v8;
+        StringVector *sv = &p->v8;
         Pair *q;
         Pair *qe;
         StdString *r;
@@ -121,7 +116,7 @@ void func_0037DC88(char *self, int in_chrg)
 
         /* v8.deallocate() */
         {
-            StdString *en = sv->eos;
+            StdString *en = sv->end_of_storage;
             StdString *st = sv->start;
             int cap = en - st;
             if (cap != 0) {

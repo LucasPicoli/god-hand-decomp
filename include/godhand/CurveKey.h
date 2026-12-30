@@ -16,6 +16,17 @@ typedef struct CurveKey {
     float tanOut;                       /* 0xC */
 } CurveKey;                             /* 0x10 */
 
+/* A key of the 12-byte kind, whose tangents are fixed point, 0x1000 = 1 (0x2AC5B0). */
+typedef struct HermiteKey {
+    float value;                        /* 0x0 */
+    short tanIn;                        /* 0x4 */
+    short tanOut;                       /* 0x6 */
+    short time;                         /* 0x8 */
+    char unk0A[2];
+} HermiteKey;                           /* 0xC */
+
+typedef char HermiteKey_chk_size[sizeof(HermiteKey) == 0xC ? 1 : -1];
+
 typedef struct CurveTrack {
     char unk00[2];
     unsigned short count;               /* 0x2 number of keys */

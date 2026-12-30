@@ -79,15 +79,15 @@ void OwnerObj_destroyOwned(OwnerObj *self, int flags) {
     func_002FBE28(self, flags);
 }
 
-/* Tear down an effect object: restore its vtable, release the effect data,
+/* The destructor of the enemy cEmad: restore its vtable, release the effect data,
  * stop the sound handle at 0x1550 if one is set, then run the no-op hook and
- * the base teardown. */
-typedef struct EffObj {
+ * the base destructor. Its type-info function func_0028EAB0 registers "5cEmad". */
+typedef struct cEmad {
     char unk000[0x214];
     void *vt;                           /* 0x214 */
     char unk218[0x1338];
     int seHandle;                       /* 0x1550 */
-} EffObj;
+} cEmad;
 
 #define EFFDATA_SLOT  0xD7
 
@@ -101,7 +101,7 @@ typedef struct EffObj {
 
 
 __attribute__((section(".text.EffObj_teardown")))
-void EffObj_teardown(EffObj *self, int flag) {
+void EffObj_teardown(cEmad *self, int flag) {
     self->vt = D_0044A528;
     func_002A84A8(self);
     espSys_effDataRelease(D_007419A0, EFFDATA_SLOT);
@@ -124,14 +124,14 @@ typedef struct DataRef {
     int length;                         /* 0x310 */
 } DataRef;
 
-typedef struct Owner {
+typedef struct FxOwner {
     char unk000[0x80];
     float mtx[16];                      /* 0x80 */
     char unkC0[0x40];
     cVec rot;                           /* 0x100 */
     char unk110[0x1F4];
     DataRef *data;                      /* 0x304 */
-} Owner;
+} FxOwner;
 
 #define FX_ID          0x3BF
 #define FX_OFFSET_Y    3.0f
@@ -143,7 +143,7 @@ typedef struct Owner {
 #define FRAME ((char *)&off - 0x0)
 
 __attribute__((section(".text.Owner_spawnEffect")))
-void Owner_spawnEffect(Owner *self)
+void Owner_spawnEffect(FxOwner *self)
 {
     cVec off;                           /* sp+0x00 */
     cVec w;                             /* sp+0x10 */

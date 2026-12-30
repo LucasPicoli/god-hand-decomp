@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmHitVolume.h"
 #include "godhand/cSnd.h"
 #include "godhand/cBgmData.h"
 #include "godhand/effectPos.h"
@@ -57,30 +58,25 @@ void cSnd_updateLoads(cSnd *self)
 /* Virtual method at 0x80/0x84 of the method table that returns the object's position vector. */
 typedef float *(*GetPosFn)(void *);
 
-#define VT_GETPOS_DELTA  0x80   /* this adjustment of the position method */
-#define VT_GETPOS_FN     0x84   /* the position method */
+#define VT_GETPOS  16           /* the position method (0x80) */
 
-typedef struct EffObj {
-    char unk000[0x214];
-    char *vt;                           /* 0x214 method table */
-    char unk218[0x3D4];
-    int effNo;                          /* 0x5EC effect number */
-} EffObj;
-
-/* Start effect kind 1 at the object's position. */
+/* cOm49's method at 0xB4 of its table D_00427148 (0x4271FC): start effect kind 1 at the object's
+ * position. */
 __attribute__((section(".text.EffObj_startEffectAtPos")))
-void EffObj_startEffectAtPos(EffObj *self)
+void EffObj_startEffectAtPos(cOmHitVolume *self)
 {
     cVec pos __attribute__((aligned(16)));
     float *p;
     VU0_SQC2_VF0(&pos, 0);
-    p = (*(GetPosFn *)(self->vt + VT_GETPOS_FN))((char *)self + *(short *)(self->vt + VT_GETPOS_DELTA));
+    /* cast: cVtEnt's pfn is untyped; the method returns the position */
+    p = ((GetPosFn)self->base.vtable[VT_GETPOS].pfn)((char *)self +
+                                                     self->base.vtable[VT_GETPOS].delta);
     if (&pos.x != p) {
         pos.x = p[0];
         pos.y = p[1];
         pos.z = p[2];
     }
-    SetEffectPos(1, self->effNo, 0, &pos, 1.0f, -1);
+    SetEffectPos(1, self->unk5EC, 0, &pos, 1.0f, -1);
 }
 
 typedef struct ScrollObj {
