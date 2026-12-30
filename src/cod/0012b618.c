@@ -49,7 +49,7 @@ void func_0012B618(pl00 *self)
              * (of 195); frame[1] in place of frame[4] gives 193 for 195 instructions. */
             int frame[4];
             cGameObj *held;
-            cOmBase *body;
+            cParts *body;
             int cnt;
 
             held = self->held;

@@ -24,7 +24,7 @@ void func_001C86E8(cOmThrow *self)
     cVec step;
     cVec scaled;
     float rate;
-    cOmBase *spin;
+    cParts *spin;
 
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     CVEC_ZERO(to);

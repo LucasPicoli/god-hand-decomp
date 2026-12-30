@@ -4,15 +4,15 @@
 #include "godhand/pl00.h"
 
 void cCamManager_setPartsCamera(void *cam, int mode);
-void cPartsCamera_SetParts(void *parts, pl00 *obj, cOmBase *a2, cOmBase *a3);
+void cPartsCamera_SetParts(void *parts, pl00 *obj, cParts *a2, cParts *a3);
 
 __attribute__((section(".text.func_00124EC0")))
 void func_00124EC0(pl00 *self)
 {
     cCamManager *cam;
     void *parts;
-    cOmBase *a;
-    cOmBase *b;
+    cParts *a;
+    cParts *b;
     int n;
     int lim;
     int spill[2];

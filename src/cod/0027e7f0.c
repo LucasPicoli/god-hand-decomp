@@ -19,7 +19,7 @@ void cEm00_attachToTarget(cEm00 *self, cEm00 *target) {
     float *rot;
     float *work;
     cVec *pos;
-    cOmBase *child;
+    cParts *child;
     int count;
 
     self->tint.w = 1.0f;

@@ -11,7 +11,7 @@
     {                                                                         \
         int i = (N);                                                          \
         int n;                                                                \
-        cOmBase *ep;                                                          \
+        cParts *ep;                                                           \
         cVec *dp;                                                             \
         if (((*((int *) hold) = n = self->partNum), (i < n)))                 \
             ep = self->children[N];                                           \
@@ -27,7 +27,7 @@
     {                                                                         \
         int i = (N);                                                          \
         int n;                                                                \
-        cOmBase *ep;                                                          \
+        cParts *ep;                                                           \
         cVec *dp;                                                             \
         if (((*((int *) hold) = n = self->partNum), (i < n)))                 \
             ep = self->children[N];                                           \
@@ -43,7 +43,7 @@
 #define COBJSIMPLE_RESET_OUT0()                                               \
     {                                                                         \
         int n;                                                                \
-        cOmBase *ep;                                                          \
+        cParts *ep;                                                           \
         cVec *dp;                                                             \
         if (((*((int *) hold) = n = self->partNum), (n != 0)))                \
             ep = self->children[0];                                           \
@@ -58,7 +58,7 @@
 #define COBJSIMPLE_RESET_E00()                                                \
     {                                                                         \
         int n;                                                                \
-        cOmBase *ep;                                                          \
+        cParts *ep;                                                           \
         cVec *dp;                                                             \
         if (((*((int *) hold) = n = self->partNum), (n != 0)))                \
             ep = self->children[0];                                           \
@@ -86,7 +86,7 @@ void cObjSimple_FollowParent(cObjSimple *self)
         cObjSimple *o = self->parentObj;
         int n = o->partNum;
         int ok = 0;
-        cOmBase *ep;
+        cParts *ep;
         cVec *dd;
         cVec *ss;
 

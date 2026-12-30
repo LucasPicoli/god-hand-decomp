@@ -163,7 +163,7 @@ typedef struct CLOTH_INFO {
     float windSin;              /* 0x48 the wind's phase, radians */
     float stretchy;             /* 0x4C share of a length error corrected at once (0x105374) */
     float unk50;                /* 0x50 */
-    struct cOmBase **pPtbl;     /* 0x54 parts by joint number, instead of the children of
+    struct cParts **pPtbl;      /* 0x54 parts by joint number, instead of the children of
                                  * the object being stepped (0x1049F8) */
     struct cObj *owner;         /* 0x58 */
     unsigned int flag;          /* 0x5C CLOTH_F_* */

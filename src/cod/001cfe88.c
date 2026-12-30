@@ -27,7 +27,7 @@ void func_001CFE88(cOmWeapon *self, int alt)
     CVEC_TEMPS;
     cGameObj *pl;
     cGameObj *holder;
-    cOmBase *body;
+    cParts *body;
 
     pl = Getplayer();
     CVEC_ZERO(dir);

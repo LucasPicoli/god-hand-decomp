@@ -20,9 +20,9 @@ int cOmTwoVol_init(cOmTwoVol *self)
 {
     float vb[4] __attribute__((aligned(16)));
     float va[4] __attribute__((aligned(16)));
-    cOmBase *child;
+    cParts *child;
     float *pa;
-    cOmBase *child2;
+    cParts *child2;
 
     func_001B6FB8(&self->base);
     self->field600 = 0;

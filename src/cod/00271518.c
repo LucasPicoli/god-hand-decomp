@@ -30,7 +30,7 @@ typedef struct HitPointFrame {
 
 /* The child at idx of b, or 0. The part count is stored at frame (retail keeps
  * the dead store) inside the test, as the house helper of cOmBase does. */
-static __inline__ cOmBase *HitPoint_child(cOmBase *b, int idx, int *frame)
+static __inline__ cParts *HitPoint_child(cOmBase *b, int idx, int *frame)
 {
     int cnt;
 

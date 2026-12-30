@@ -34,7 +34,7 @@ void func_00271810(cEm00 *self)
     cEffectParam param;
     int frame[3];               /* cOmBase_childAt's dead count store: 12 bytes at sp+0x90 */
     cGameObj *pl;
-    cOmBase *part;
+    cParts *part;
 
     pl = Getplayer();
     cVec_zero(&pos);

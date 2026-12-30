@@ -28,7 +28,7 @@ void func_00275DA8(cEm265 *self)
 {
     SphOfs q;
     unsigned int i;
-    cOmBase *child;
+    cParts *child;
 
     if ((self->base.emNo ^ EM_NO_265) != 0)
         return;

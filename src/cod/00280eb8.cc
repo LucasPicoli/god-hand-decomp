@@ -39,7 +39,7 @@ void func_00280EB8(cGameObj *self, int arg1, int side)
     cVec off;
     cVec dst;
     cGameObj *obj;
-    cOmBase *part;
+    cParts *part;
 
     obj = CreateObj(PL_THROWN_KIND, 0xFFFF);
     if (obj == 0)
@@ -54,7 +54,7 @@ void func_00280EB8(cGameObj *self, int arg1, int side)
     speed.y = 0.0f;
     {
         int frame[3]; /* cGameObj_childAt's dead store (0x280F54) */
-        cOmBase *root = cGameObj_childAt(self, frame, 0);
+        cParts *root = cGameObj_childAt(self, frame, 0);
 
         if (root != 0) {
             float mtx[16];

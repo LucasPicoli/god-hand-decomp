@@ -32,7 +32,7 @@ void func_001A57A8(void *a0)
     case 0: {
         float *r;
         int cnt, idx;
-        cOmBase *tt;
+        cParts *tt;
         unsigned char ok;
         VU0_SQC2_VF0(buf, 0x0);
         vt = s1->vtable;
@@ -48,7 +48,7 @@ void func_001A57A8(void *a0)
         do { } while (0);
         ok = ((*(int *)(buf + 0x10) = cnt), (idx >= 0 && idx < cnt));
         if (ok) tt = s1->children[idx]; else tt = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x95, a0, 0, (cParts *)tt, 0, 0);
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x95, a0, 0, tt, 0, 0);
         if (*(int *)((char *)s1 + 0x620) != 0) {
             cDamageUnit_SetDamageCollActive(*(void **)((char *)s1 + 0x620), 0);
         }

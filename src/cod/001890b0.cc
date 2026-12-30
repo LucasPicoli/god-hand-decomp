@@ -37,7 +37,7 @@ int func_001890B0(cOmBreakTwo *self)
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
         self->bodyHit = cDamageManage_CreateDamageGive(&D_00574380, 2, (cGameObj *)self);
         if (self->bodyHit != 0) {
-            cOmBase *child = cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0);
+            cParts *child = cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0);
             {
                 cVec rot;
 
@@ -97,7 +97,7 @@ int func_001890B0(cOmBreakTwo *self)
         ForwardVec3At30_147C60(&base,
                                cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->mtxLocal);
         for (k = 0; k < n; k++) {
-            cOmBase *child = cOmBase_childAtRange(&self->base, D_004236C0[5].first + k, 0);
+            cParts *child = cOmBase_childAtRange(&self->base, D_004236C0[5].first + k, 0);
             {
                 cVec pos;
                 cVec ret;

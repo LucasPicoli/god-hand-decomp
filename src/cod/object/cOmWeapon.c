@@ -23,8 +23,8 @@ void cOmWeapon_setParent(cOmWeapon *self, cGameObj *par, unsigned int idx, const
     unsigned char frame[0x10] __attribute__((aligned(16)));
     int b, b2;
     unsigned char ok, ok2;
-    cOmBase *part;
-    cOmBase *body;
+    cParts *part;
+    cParts *body;
     cVec *anchor;
 
     ok = ((*(int *)frame = b = par->partNum), ((int)idx >= 0 && (int)idx < b));
@@ -37,7 +37,7 @@ void cOmWeapon_setParent(cOmWeapon *self, cGameObj *par, unsigned int idx, const
     body->rot.x = 0.0f;
     body->rot.y = 0.0f;
     body->rot.z = 0.0f;
-    body->parent = (struct cParts *)part;
+    body->parent = part;
     cVec_copy3(anchor, heldPos);
     cVec_copy3(&body->rot, heldRot);
     self->parentIdx = idx;

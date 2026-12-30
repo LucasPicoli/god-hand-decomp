@@ -79,21 +79,21 @@ void func_00194D10(void *a0)
         break;
     }
     case 2: {
-        cOmBase *t1;
+        cParts *t1;
         if (cOmSub_move((cOmSub *)((char *)s0 + 0x990)) != 0)
             break;
         SetEffect(0x177, 1, a0, 0, -1, EFFECT_FOLLOW_OWNER);
         i6 = 1;
         ok6 = ((*(int *)frame = b6 = s0->partNum), (i6 < b6));
-        if (ok6) t1 = (*(cOmBase ***)((char *)s0 + 0x278))[i6]; else t1 = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB6, a0, 0, (cParts *)t1, 0, 0);
+        if (ok6) t1 = s0->children[i6]; else t1 = 0;
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB6, a0, 0, t1, 0, 0);
         *(short *)((char *)s0 + 0xAF0) = 0x3C;
         s0->step = 3;
         s0->stepArg = 0;
         break;
     }
     case 3: {
-        cOmBase *t1;
+        cParts *t1;
         int t = *(unsigned short *)((char *)s0 + 0xAF0) - 1;
         *(short *)((char *)s0 + 0xAF0) = t;
         if ((short)t >= 0)
@@ -105,8 +105,8 @@ void func_00194D10(void *a0)
         }
         i7 = 1;
         ok7 = ((*(int *)frame = b7 = s0->partNum), (i7 < b7));
-        if (ok7) t1 = (*(cOmBase ***)((char *)s0 + 0x278))[i7]; else t1 = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB7, a0, 0, (cParts *)t1, 0, 0);
+        if (ok7) t1 = s0->children[i7]; else t1 = 0;
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB7, a0, 0, t1, 0, 0);
         s0->stepArg = 0;
         s0->step = 4;
         break;

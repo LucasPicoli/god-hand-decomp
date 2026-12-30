@@ -48,7 +48,7 @@ void func_001CBA28(cOmWeapon *self)
     int frame[4];   /* retail stores partNum here and never reads it (0x1CBA90) */
     cVec back;
     CVEC_TEMPS;
-    cOmBase *part;
+    cParts *part;
 
     CVEC_ZERO(to);
     CVEC_COPY(from, self->base.pos);

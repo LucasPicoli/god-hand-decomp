@@ -20,7 +20,7 @@ void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon)
     cVec from;
     cVec to;
     CVEC_TEMPS;
-    cOmBase *part;
+    cParts *part;
     int cnt;
 
     if (weapon == 0)
@@ -36,7 +36,7 @@ void pl00_throwWeapon(pl00 *self, cOmWeapon *weapon)
     CVEC_ASSIGN(from, part->pos);
     if (self->held != 0) {
         cGameObj *held;
-        cOmBase *hpart;
+        cParts *hpart;
 
         CVEC_ZERO(to);
         held = self->held;

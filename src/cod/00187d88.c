@@ -69,13 +69,12 @@ int cOmBreakable_setupSmallBox(cOmBreakable *em)
         idx = 1;
         while (1) {
             /* cOmBase_childAt written out twice: its count store into v[1] is a dead store
-             * retail keeps.
-             * (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
+             * retail keeps. */
             ok1 = ((*(int *)&v[1] = cnt1 = em->base.partNum), (idx >= lo && i < cnt1));
-            if (ok1) pieceA = (cParts *)em->base.children[i]; else pieceA = 0;
+            if (ok1) pieceA = em->base.children[i]; else pieceA = 0;
             pieceA->partFlags |= COMBREAK_PART_NO_LOCAL;
             ok2 = ((*(int *)&v[1] = cnt2 = em->base.partNum), (idx >= lo && i < cnt2));
-            if (ok2) pieceB = (cParts *)em->base.children[i]; else pieceB = 0;
+            if (ok2) pieceB = em->base.children[i]; else pieceB = 0;
             pieceB->partFlags |= COMBREAK_PART_NO_PARENT;
             i++;
             idx++;

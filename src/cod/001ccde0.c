@@ -33,7 +33,7 @@ void cOmWeapon_moveSpinThrow(cOmWeapon *self)
     int frame[4];   /* the child accessor's copy of partNum lands here */
     cVec step;
     cVec scaled;
-    cOmBase *part;
+    cParts *part;
     int cnt;
 
     CVEC_ZERO(to);

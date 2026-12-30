@@ -136,11 +136,11 @@ void cEm_heldByPlayerPhase(void *a0)
             unsigned char ok;
             int cnt;
             int idx = 4;
-            cGameObj *s1;
+            cParts *s1;
 
             ok = ((*(int *)frame = cnt = s0->partNum),
                   (idx < cnt));
-            if (ok) s1 = (cGameObj *)s0->children[idx];
+            if (ok) s1 = s0->children[idx];
             else s1 = 0;
             if (s1 != 0) {
                 VU0_SQC2_VF0(frame, 0x10);

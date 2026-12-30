@@ -85,8 +85,8 @@ CLOTH_AT_INFO *penClothAtMake(cObj *owner, ClothSphere *sph, unsigned int n)
         int noA = sph->boneA;
         int noB = sph->boneB;
         float blend = sph->blend;
-        cOmBase *pa = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noA, 0);
-        cOmBase *pb = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noB, 0);
+        cParts *pa = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noA, 0);
+        cParts *pb = cOmBase_childAtRangeFrame((cOmBase *)owner, &f.count, noB, 0);
 
         /* p0 = boneA's matrix times ofsA */
         {

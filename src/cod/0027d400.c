@@ -28,7 +28,7 @@ __attribute__((section(".text.cEm00_swingTipPart")))
 void cEm00_swingTipPart(cEm00 *self)
 {
     SwingFrame f;
-    cOmBase *part;
+    cParts *part;
     cVec *tip;
     float len;
     float a;

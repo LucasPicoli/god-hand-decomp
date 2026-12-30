@@ -42,7 +42,7 @@ void func_00108AB0(pl00 *self)
     float k;
     unsigned char lv;
     int flags;
-    cOmBase *child;
+    cParts *child;
     if (GAMEWORK_AT(flags5D8) < 0)
         return;
     if (cDamageManage_CkHitStop(&D_00574380) != 0)

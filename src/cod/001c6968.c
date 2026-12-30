@@ -21,7 +21,7 @@ void cObjSimple_SetParentInfo(cObjSimple *self, cObjSimple *parent, int idx,
         return;
     }
     if (idx != -1) {
-        cOmBase *e;
+        cParts *e;
         int ok;
         int cnt;
 
@@ -127,7 +127,7 @@ __attribute__((section(".text.cOmThrow_SetThrow")))
 void cOmThrow_SetThrow(cOmThrow *self, const cVec *v)
 {
     char hold[16];
-    cOmBase *body;
+    cParts *body;
     int cnt;
     cVec *d;
     const cVec *s;
@@ -181,7 +181,7 @@ void cOmWeapon_setThrow(cOmWeapon *self, const cVec *v, cGameObj *thrower)
 {
     char hold[16];
     cGameObj *par;
-    cOmBase *body;
+    cParts *body;
     int cnt;
 
     par = self->parent;
@@ -243,7 +243,7 @@ void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v)
 {
     char hold[16];
     cGameObj *par;
-    cOmBase *body;
+    cParts *body;
     int cnt;
 
     par = self->parent;
@@ -312,7 +312,7 @@ void func_001CFB28(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
 
     holder = self->parent;
     if (holder != 0) {

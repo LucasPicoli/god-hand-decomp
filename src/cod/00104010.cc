@@ -24,7 +24,7 @@ extern const char D_0041B7E8[];         /* "pl00" */
 /* The part of joint no: from cloth's own table when it has one, else self's child. no is a
  * reference, so the joint number is read again in each arm (0x1049D4, 0x1049F4); by value, 2156
  * for 2175 instructions. */
-static __inline__ cOmBase *partAt(cObj *self, CLOTH_INFO *cloth, int *frame,
+static __inline__ cParts *partAt(cObj *self, CLOTH_INFO *cloth, int *frame,
                                   const unsigned char &no)
 {
     if (cloth->pPtbl != 0) {
@@ -233,8 +233,8 @@ static __inline__ void copyNormal(cVec *d, const PEN_INFO *p)
 __attribute__((section(".text.PenClothMove")))
 void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
 {
-    cOmBase *parts;
-    cOmBase *parts2;
+    cParts *parts;
+    cParts *parts2;
     PEN_INFO *w;
     PEN_INFO *q;
     float mtx[4][4] __attribute__((aligned(16)));   /* aligned like the vectors below */
@@ -276,7 +276,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
     floor = self->pos->y;
     /* the first child, through its own local: into parts directly, 62 words differ (of 2175) */
     {
-        cOmBase *p;
+        cParts *p;
 
         f.count = self->partNum;
         if (f.count != 0) {
@@ -414,7 +414,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
                          * p, 2170 for 2175 instructions; q instead of up, 2173 for 2175 */
                         q = &pen[no];
                         {
-                            cOmBase *p;
+                            cParts *p;
 
                             PART_AT(p, no)
                         }

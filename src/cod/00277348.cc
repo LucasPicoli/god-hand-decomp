@@ -41,7 +41,7 @@ static __inline__ void npc_setState(EmNpcView *self, unsigned char mode, unsigne
     self->stepArg = stepArg;
 }
 
-static __inline__ cOmBase *childAt(cOmBase *b, int idx)
+static __inline__ cParts *childAt(cOmBase *b, int idx)
 {
     if (cOmBase_inRange(idx, 0, b->partNum) & 0xFF) {
         return b->children[idx];
@@ -76,7 +76,7 @@ int func_00277348(EmNpcView *self, SET_EM_DATA *data, void *parent)
     npc_setHp(self, 1);
     self->damageTake = 0;
     if (self->emNo != 0x230) {
-        cOmBase *child;
+        cParts *child;
 
         self->damageTake = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)self, 1);
         child = childAt((cOmBase *)self, 1);

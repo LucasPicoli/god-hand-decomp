@@ -65,7 +65,7 @@ void func_001C3090(cOmHitVolume *self, unsigned int no, cVec *vel, cVec *spin)
              * function scope: 19 words off. */
             cVec lock __attribute__((aligned(16)));
             cVec at;
-            cOmBase *part;
+            cParts *part;
             float d;
             float s;
 

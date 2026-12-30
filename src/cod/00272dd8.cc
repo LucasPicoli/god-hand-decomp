@@ -73,8 +73,8 @@ void func_00272DD8(cEm00 *self)
     default:
         return;
     }
-    /* (cOmBase *): an enemy starts with cOmBase's fields; (cParts *): its children are parts. */
-    part = (cParts *)cOmBase_childAtRange((cOmBase *)self, idx, 0);
+    /* (cOmBase *): an enemy starts with cOmBase's fields */
+    part = cOmBase_childAtRange((cOmBase *)self, idx, 0);
     if (part == 0)
         return;
     /* Declared here: at the top, the helper's count goes to another stack slot (33 words differ of

@@ -36,7 +36,7 @@ int func_001756D8(cOmBreakPart *self)
 
         self->bodyHit = (cDamageUnit *)cDamageManage_CreateDamageGive(&D_00574380, 2, (struct cGameObj *)self);
         if (self->bodyHit != 0) {
-            cOmBase *child = cOmBase_childAtRange(&self->base, D_00421290[2].first, 0);
+            cParts *child = cOmBase_childAtRange(&self->base, D_00421290[2].first, 0);
             cVec rot;
 
             cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -61,7 +61,7 @@ int func_001756D8(cOmBreakPart *self)
             self->partHit[1] = (cDamageUnit *)cDamageManage_CreateDamageTake(&D_00574380, (struct cGameObj *)self, 2);
 
             if (self->partHit[0] != 0) {
-                cOmBase *child = cOmBase_childAtRange(&self->base, D_00421290[0].first, 0);
+                cParts *child = cOmBase_childAtRange(&self->base, D_00421290[0].first, 0);
                 cVec rot;
 
                 cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -71,7 +71,7 @@ int func_001756D8(cOmBreakPart *self)
                 self->partHit[0]->flags |= 1;
             }
             if (self->partHit[1] != 0) {
-                cOmBase *child = cOmBase_childAtRange(&self->base, D_00421290[1].first, 0);
+                cParts *child = cOmBase_childAtRange(&self->base, D_00421290[1].first, 0);
                 cVec rot;
 
                 cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);

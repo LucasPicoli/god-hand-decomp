@@ -13,10 +13,10 @@ typedef struct EmAimFrame {
 
 /* cOmBase_childAt with the result in a local: the shared form loads the child straight
  * into its final register, where retail goes through a temporary. */
-static __inline__ cOmBase *em_child(cOmBase *b, int *frame, int idx)
+static __inline__ cParts *em_child(cOmBase *b, int *frame, int idx)
 {
     int n;
-    cOmBase *c;
+    cParts *c;
 
     *frame = n = b->partNum;
     if (idx >= 0 && idx < n) {
@@ -33,7 +33,7 @@ cVec *func_00275978(cEm00 *self)
 {
     cGameObj *pl = Getplayer();
     EmAimFrame f;
-    cOmBase *part;
+    cParts *part;
     float best;
 
     VU0_SQC2_VF0_MEM(&f.ofs, 0);

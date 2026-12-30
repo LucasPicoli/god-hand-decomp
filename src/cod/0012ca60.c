@@ -32,7 +32,7 @@ __attribute__((section(".text.func_001B8720")))
 cVec *func_001B8720(cOmbb *self)
 {
     int frame[4];
-    cOmBase *e;
+    cParts *e;
 
     e = cOmBase_childAt(&self->base, frame, 0);
     if (e == 0) {

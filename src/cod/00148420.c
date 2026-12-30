@@ -169,7 +169,7 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     box->take = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)box, 1);
     owner = box;
     if (box->take != 0) {
-        cOmBase *child = cOmBase_childAt(&box->base, frame, 0);
+        cParts *child = cOmBase_childAt(&box->base, frame, 0);
         cDamageUnit_AddDamageCollSphere((cDamageUnit *)box->take,
                                         (const struct cMatrix *)child->mtx, &center, 0.7f);
         box->take->flags |= 1;

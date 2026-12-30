@@ -31,7 +31,7 @@ static __inline__ unsigned char childOk(cOmBase *b, int *frame, int idx)
 /* Child idx of b, or 0 when idx is out of range; the count goes to *frame. */
 static __inline__ cParts *partAt(cOmBase *b, int *frame, int idx)
 {
-    return childOk(b, frame, idx) ? (cParts *)b->children[idx] : 0;
+    return childOk(b, frame, idx) ? b->children[idx] : 0;
 }
 
 /* Per-frame follow step of an enemy that rides a linked object. While no event

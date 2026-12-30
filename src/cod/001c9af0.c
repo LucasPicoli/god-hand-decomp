@@ -32,7 +32,7 @@ void func_001C9AF0(cOmWeapon *self)
     cVec from;
     cVec hit;
     float rate;
-    cOmBase *body;
+    cParts *body;
 
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     body = cOmBase_childAt(&self->base, frame, 0);

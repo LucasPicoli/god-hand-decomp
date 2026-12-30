@@ -240,7 +240,7 @@ static __inline__ int cGameObj_actorIdFrom280(const struct cGameObj *obj)
 /* cOmBase_childAt for any game object: child number idx, or 0 when idx is out
  * of range. Writes the child count to *frame, a dead store that retail keeps
  * at the bottom of the stack frame. */
-static __inline__ struct cOmBase *cGameObj_childAt(struct cGameObj *b, int *frame, int idx)
+static __inline__ struct cParts *cGameObj_childAt(struct cGameObj *b, int *frame, int idx)
 {
     int n;
 

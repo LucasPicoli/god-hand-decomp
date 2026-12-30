@@ -35,7 +35,7 @@ void func_00109928(pl00 *self)
     cGameObj *attacker;
     cGameObj *owner;
     cGameObj *em;
-    cOmBase *child;
+    cParts *child;
     int frame[3];
     int power;
 

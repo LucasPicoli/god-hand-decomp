@@ -64,7 +64,7 @@ void func_001CA5C8(cOmWeapon *self)
     cVec to;
     cVec from;
     cVec hit;
-    cOmBase *part;
+    cParts *part;
 
     CVEC_ZERO(aim);
     CVEC_ZERO(dir);

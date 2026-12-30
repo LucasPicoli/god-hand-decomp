@@ -44,17 +44,17 @@ void cOl2b_setFire(char *p)
 {
     unsigned char frame[0x10] __attribute__((aligned(16)));
     int b;
-    cOmBase *obj;
+    cParts *obj;
     int idx;
 
     if (*(unsigned char *)(p + 0xA29) != 0) return;
     SetEffect(1, 3, (cObj *)p, 0, -1, EFFECT_FOLLOW_OWNER);
     idx = 2;
     if ((*(int *)frame = b = *(unsigned char *)(p + 0x2B4)), (idx >= 0 && idx < b))
-        obj = (*(cOmBase ***)(p + 0x278))[idx];
+        obj = (*(cParts ***)(p + 0x278))[idx];
     else
         obj = 0;
-    cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDD, (cObj *)p, 0, (cParts *)obj, 0, 0);
+    cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDD, (cObj *)p, 0, obj, 0, 0);
     b = 1;
     *(unsigned char *)(p + 0xA29) = b;
 }

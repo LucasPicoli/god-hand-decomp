@@ -68,18 +68,16 @@ void func_001ADDF8(cOmOpenClosePair *self)
             self->base.step = 0;
         } else {
             if (self->member[0] != 0 && self->member[0]->flags >= 0) {
-                cOmBase *child = cOmBase_childAt(&self->member[0]->base, frame0, 1);
-                cVec_set4(&ret_, ((cParts *)child)->mtx[12], ((cParts *)child)->mtx[13],
-                          ((cParts *)child)->mtx[14], 1.0f);
+                cParts *child = cOmBase_childAt(&self->member[0]->base, frame0, 1);
+                cVec_set4(&ret_, child->mtx[12], child->mtx[13], child->mtx[14], 1.0f);
                 cVec_copy3(&memberPos[0], &ret_);
                 self->memberDistSq[0] = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &memberPos[0].x);
             } else {
                 self->memberDistSq[0] = 5000.0f;
             }
             if (self->member[1] != 0 && self->member[1]->flags >= 0) {
-                cOmBase *child = cOmBase_childAt(&self->member[1]->base, frame1, 1);
-                cVec_set4(&ret_, ((cParts *)child)->mtx[12], ((cParts *)child)->mtx[13],
-                          ((cParts *)child)->mtx[14], 1.0f);
+                cParts *child = cOmBase_childAt(&self->member[1]->base, frame1, 1);
+                cVec_set4(&ret_, child->mtx[12], child->mtx[13], child->mtx[14], 1.0f);
                 cVec_copy3(&memberPos[1], &ret_);
                 self->memberDistSq[1] = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &memberPos[1].x);
             } else {

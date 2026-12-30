@@ -22,7 +22,7 @@ void func_0027CB58(cEm00 *self)
 {
     int frame[3];
     cEm00 *target;
-    cOmBase *part;
+    cParts *part;
     cGameObj *player;
 
     target = self->target;

@@ -202,6 +202,7 @@ void func_0025D678(void *a0)
 
             ok = ((f.childCount = n = s0->partNum), (idx < n));
             if (ok) {
+                /* cast: s1 also holds the player, above; only mtx is read here */
                 s1 = (cGameObj *)s0->children[4];
             } else {
                 s1 = 0;

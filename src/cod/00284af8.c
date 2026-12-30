@@ -52,7 +52,7 @@ int func_00284AF8(cEma2 *self, SET_EM_DATA *data, void *arg)
      * separate int count is 4 instructions short (732 for 736). */
     cVec held __attribute__((aligned(16)));
     cVec ofs __attribute__((aligned(16)));
-    cOmBase *child;
+    cParts *child;
     unsigned int roll;
 
     SET_EM_DATA_copy(&self->setData, data);

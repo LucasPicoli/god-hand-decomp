@@ -20,7 +20,7 @@ void cOmPartsBox_placeParts(cOmPartsBox *self)
     unsigned char frame[0x30] __attribute__((aligned(16)));
     int i, n;
     unsigned int j;
-    cOmBase *obj1, *obj2;
+    cParts *obj1, *obj2;
     int b1, b2, t;
     int lo, m1, m2;
     unsigned char ok1, ok2;

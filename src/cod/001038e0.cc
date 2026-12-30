@@ -76,8 +76,8 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
     cVec tmp __attribute__((aligned(16)));
     cVec tmp2 __attribute__((aligned(16)));
     unsigned int i;
-    cOmBase *parts;
-    cOmBase *child;
+    cParts *parts;
+    cParts *child;
     PEN_INFO *w;
     unsigned char no;
 
@@ -150,7 +150,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
         } else {
             /* through c: assigned to child directly, 108 words differ (of 456) */
             {
-                cOmBase *c = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
+                cParts *c = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
 
                 child = c;
             }
@@ -183,7 +183,7 @@ void PenClothSet(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen, float minLen, flo
         /* the lookup's result is unread; without this, 454 for 456 instructions; as a bare call,
          * 26 words differ (of 456); assigned to parts, 462 for 456 instructions */
         {
-            cOmBase *p = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
+            cParts *p = cOmBase_childAtRangeFrame((cOmBase *)self, &f.count, no, 0);
 
             (void)p;    /* unread; the cast only stops -Wall's unused warning */
         }

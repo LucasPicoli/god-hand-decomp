@@ -61,7 +61,7 @@ typedef struct DoorObj {
     char unk5BC[0x54];
     float size[3];                      /* 0x610 */
     char unk61C[8];
-    unsigned char hasBody;              /* 0x624 */
+    signed char hasBody;                /* 0x624 */
     char unk625[3];
     void *body;                         /* 0x628 */
     char unk62C[0x24];
@@ -76,7 +76,7 @@ typedef struct DoorBoxObj {
     char unk604[0xC];
     float size[3];                      /* 0x610 */
     char unk61C[8];
-    unsigned char hasBody;              /* 0x624 */
+    signed char hasBody;                /* 0x624 */
     char unk625[3];
     void *body;                         /* 0x628 */
 } DoorBoxObj;
@@ -89,7 +89,7 @@ typedef struct DoorLikeObj {
     char unk604[0xC];
     cVec box;                           /* 0x610 collision box size, xyz */
     char unk620[4];
-    unsigned char solid;                /* 0x624 */
+    signed char solid;                  /* 0x624 */
     char unk625[3];
     void *hitRec;                       /* 0x628 */
     char unk62C[0x24];

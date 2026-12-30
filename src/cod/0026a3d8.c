@@ -3,7 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cModel.h"
 
-static inline cOmBase *getPart(cEm00 *self, int i)
+static inline cParts *getPart(cEm00 *self, int i)
 {
     int frame[3];
 
@@ -16,7 +16,7 @@ static inline cOmBase *getPart(cEm00 *self, int i)
 __attribute__((section(".text.func_0026A3D8")))
 void func_0026A3D8(cEm00 *self)
 {
-    cOmBase *child;
+    cParts *child;
     float d;
 
     child = getPart(self, 1);

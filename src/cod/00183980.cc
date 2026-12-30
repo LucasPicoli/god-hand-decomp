@@ -41,7 +41,7 @@ static __inline__ void setVital(cOmBase *b, int n)
     }
 }
 
-static __inline__ cOmBase *getShakePart(cOmBase *b)
+static __inline__ cParts *getShakePart(cOmBase *b)
 {
     if (cOmBase_inRange(OL40_SHAKE_PART, 0, b->partNum)) {
         return b->children[OL40_SHAKE_PART];
@@ -191,7 +191,7 @@ int func_00183980(cOl40 *self)
 
     if (getShakePart(&self->base) != 0) {
         cVec tmp;
-        cOmBase *c = getShakePart(&self->base);
+        cParts *c = getShakePart(&self->base);
 
         cVec_set4(&tmp, c->mtxLocal[12], c->mtxLocal[13], c->mtxLocal[14], 1.0f);
         cVec_copy3(&self->shakePos, &tmp);

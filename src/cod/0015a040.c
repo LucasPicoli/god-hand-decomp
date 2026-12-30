@@ -60,8 +60,6 @@ void IdDispObj_construct(cSubScrGodReel *self)
 
 /* Visit every task record as cTaskManager_runAllMatching does, but a step may ask to wait: when it leaves a frame count in the wait field, sleep the running task that long and visit the same record again. */
 
-#define TASKMGR_NUM_OFFSET   0xC        /* an unsigned short the header leaves in unk0C */
-#define TASKMGR_NUM(self)    (*(unsigned short *)((char *)(self) + TASKMGR_NUM_OFFSET))
 #define TASKMGR_WAIT_OFFSET  0x34       /* an unsigned short just past the header's last field */
 #define TASKMGR_WAIT(self)   (*(unsigned short *)((char *)(self) + TASKMGR_WAIT_OFFSET))
 
@@ -74,7 +72,7 @@ void cTaskManager_runTasksWithWait(cTaskManager *self)
     int off;
     TASKMGR_WAIT(self) = 0;
     i = 0;
-    if (TASKMGR_NUM(self) != 0) {
+    if (self->count != 0) {
         off = 0;
         do {
             cTaskWork *work = (cTaskWork *)(self->works + off);
@@ -102,7 +100,7 @@ void cTaskManager_runTasksWithWait(cTaskManager *self)
         next:
             i++;
             off += TASKMGR_WORK_SIZE;
-        } while (i < TASKMGR_NUM(self));
+        } while (i < self->count);
     }
     self->cur = 0;
     self->curNo = TASKMGR_NONE;

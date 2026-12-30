@@ -19,12 +19,12 @@ void func_00186398(cOl40 *self)
         return;
     }
     {
-        cOmBase *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
+        cParts *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
 
         vec4_set_point(&pos.x, part->mtxLocal[12], part->mtxLocal[13], part->mtxLocal[14]);
     }
     {
-        cOmBase *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
+        cParts *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
 
         CVEC_COPY(rot, &part->rot);
     }
@@ -36,12 +36,12 @@ void func_00186398(cOl40 *self)
     self->shakeRotX *= 0.9f;
     self->shakeRotZ *= 0.9f;
     {
-        cOmBase *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
+        cParts *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
 
         CVEC_PUT(part->anchor, pos);
     }
     {
-        cOmBase *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
+        cParts *part = cOmBase_childAt(&self->base, frame, OL40_SHAKE_PART);
 
         CVEC_ASSIGN_ARG(part->rot, rot);
     }
