@@ -67,25 +67,6 @@ typedef char cPlCamera_size_check[(sizeof(struct cPlCamera) == 0x530) ? 1 : -1];
 
 /* The type is only ever written `struct cPlCamera`: the constructor function has the same name. */
 
-/* A g++ 2.x pointer to member function: `delta` adjusts `this`; a
- * non-negative `index` selects a virtual table slot (1 based, 8 bytes each,
- * read through the table pointer at this + vo), a negative one holds the
- * function address directly. */
-typedef struct cPlCamVtEnt {
-    short delta;
-    short index;
-    void *pfn;
-} cPlCamVtEnt;
-
-typedef struct cPlCamPmf {
-    short delta;
-    short index;
-    union {
-        void *fn;                       /* index < 0 */
-        short vo;                       /* index >= 0: offset of the table pointer */
-    } u;
-} cPlCamPmf;
-
 /* Start the zoom-out mode from src (0010c930.c). */
 void cPlCamera_SetNormalZoomOutMode(struct cPlCamera *self, cPlCamPose *src, int snap);
 

@@ -41,7 +41,6 @@ void func_0013EBA0(cCockLastBossBar *self)
 }
 
 typedef void (*Fn)(void *, int);
-typedef struct { short delta; short index; void *pfn; } VtEnt;
 
 __attribute__((section(".text.func_002BA250")))
 int func_002BA250(char *p)
@@ -49,7 +48,7 @@ int func_002BA250(char *p)
     unsigned int i;
     char *e;
     int f;
-    VtEnt *vt;
+    cVtEnt *vt;
 
     for (i = 0; i < (unsigned int)*(int *)(p + 0x4); i++) {
         e = *(char **)(p + 0x0) + *(int *)(p + 0x8) * i;
@@ -57,7 +56,7 @@ int func_002BA250(char *p)
         if ((f & 0x603) != 0) {
             if ((f & 0x400) != 0) {
                 if (e != 0) {
-                    vt = *(VtEnt **)(e + 0x8);
+                    vt = *(cVtEnt **)(e + 0x8);
                     ((Fn)vt[1].pfn)(e + vt[1].delta, 3);
                 }
                 *(int *)e = 0;

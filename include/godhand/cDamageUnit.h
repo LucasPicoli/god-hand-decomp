@@ -11,15 +11,9 @@
 #ifndef GODHAND_CDAMAGEUNIT_H
 #define GODHAND_CDAMAGEUNIT_H
 
-#include "godhand/cVecType.h"
+#include "godhand/cModel.h"
 
 struct cGameObj;
-
-typedef struct cDamageVtEnt {
-    short delta;                /* added to this before the call */
-    short index;
-    void *pfn;
-} cDamageVtEnt;
 
 /* Retail's matrix type, cMatrix (MtxInitRotY__FR7cMatrixf and others). Only
  * its address is passed here, so no layout yet. */
@@ -42,7 +36,7 @@ typedef struct cCollisionShape {
     char unk0C4[0xE4 - 0xC4];
     float unkE4;                /* 0x0E4 the radius the pairs are first tested with (0x2B9028) */
     char unk0E8[0x100 - 0xE8];
-    cDamageVtEnt *vt;           /* 0x100 */
+    cVtEnt *vt;                 /* 0x100 */
     char unk104[0x110 - 0x104];
 } cCollisionShape;              /* 0x110: the deleting destructor func_002BAFE0 frees 0x110 (0x2BB000) */
 
@@ -73,10 +67,10 @@ typedef struct cCollisionShapeVec {
 
 /* The base vtable, which the constructor stores, and the vtables of the
  * three shapes the pool creators build. */
-extern cDamageVtEnt D_0044BED0[];       /* cCollisionShape */
-extern cDamageVtEnt D_0044BCA0[];       /* cCollisionShapeCylinder */
-extern cDamageVtEnt D_0044BB20[];       /* cCollisionShapeRectbox */
-extern cDamageVtEnt D_0044BD60[];       /* cCollisionShapeSphere */
+extern cVtEnt D_0044BED0[];             /* cCollisionShape */
+extern cVtEnt D_0044BCA0[];             /* cCollisionShapeCylinder */
+extern cVtEnt D_0044BB20[];             /* cCollisionShapeRectbox */
+extern cVtEnt D_0044BD60[];             /* cCollisionShapeSphere */
 
 /* The shape's operator delete; the deleting destructor func_002BAFE0 passes
  * sizeof(cCollisionShape). */
@@ -126,7 +120,7 @@ typedef struct cCollisionHits {
 typedef struct cCollisionUnit {
     unsigned int flags;             /* 0x00 bit 1 = active */
     struct cCollisionUnit *next;    /* 0x04 the manager's list */
-    const cDamageVtEnt *vt;         /* 0x08 */
+    const cVtEnt *vt;               /* 0x08 */
     unsigned char kind;             /* 0x0C the group's kind (func_002B8A70) */
     unsigned char unk0D;            /* 0x0D bit 0: not added to other units' hits (0x2B9B94) */
     char unk0E[2];
@@ -163,7 +157,7 @@ typedef struct cCollisionManager {
     char unk0D[3];
     cCollisionUnit *head;           /* 0x10 the live units */
     char unk14[4];
-    const cDamageVtEnt *vt;         /* 0x18 */
+    const cVtEnt *vt;               /* 0x18 */
     unsigned int mask[16];          /* 0x1C per layer, a bit per group that counts */
 } cCollisionManager;                /* 0x5C up to the masks; the real size isn't known */
 
@@ -334,7 +328,7 @@ typedef char cDamageNode_size_check[(sizeof(cDamageNode) == 0x30) ? 1 : -1];
     unsigned char live;         /* 0x4A in use */                               \
     char unk4B;                                                                 \
     int power;                  /* 0x4C hit strength, 0 when parked */          \
-    const cDamageVtEnt *vt      /* 0x50 vtable */
+    const cVtEnt *vt            /* 0x50 vtable */
 
 /* The head a give and a take share. */
 typedef struct cDamageUnit {

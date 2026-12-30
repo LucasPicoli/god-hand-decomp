@@ -108,17 +108,12 @@ int func_002BD200(void *a0, float r, float h, void *a1, cVec *size)
 
 /* sn-2.95.3-136 candidate. */
 
-struct VtEnt { short delta; short index; void *pfn; };
-
-
-
-
 __attribute__((section(".text.func_0015FD98")))
 void func_0015FD98(char *self)
 {
     char *q;
     char *p;
-    struct VtEnt *vt;
+    cVtEnt *vt;
     int *r;
     int i;
     int j;
@@ -139,7 +134,7 @@ void func_0015FD98(char *self)
     do {
         p = *(char **)q;
         if (p != 0) {
-            vt = *(struct VtEnt **)(p + 0x70);
+            vt = *(cVtEnt **)(p + 0x70);
             ((void (*)(void *))vt[1].pfn)(p + vt[1].delta);
         }
         i--;

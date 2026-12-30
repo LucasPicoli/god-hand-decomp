@@ -106,20 +106,12 @@ void cGiveOwner_destruct(cGiveOwner *self, int flag) {
 
 #define PHASE_NUM  2
 
-/* One phase entry: this-adjust, method index (or -1), table offset in the object, or the inline handler. */
-typedef struct PhaseEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler is inline */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} PhaseEnt;
-
 typedef struct { char b[0x10]; } PhaseTbl;
 extern PhaseTbl D_00448170;             /* the two entries */
 
 __attribute__((section(".text.cEm00_tickPhaseDispatch2")))
 void cEm00_tickPhaseDispatch2(cEm00 *self) {
-    PhaseEnt tbl[PHASE_NUM];
+    cPmf tbl[PHASE_NUM];
     char *e;
     int i8;
     int f0;

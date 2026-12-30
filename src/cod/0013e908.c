@@ -63,16 +63,9 @@ void Add_nullspeedDir(cObjBase *self, float yaw) {
     sceVu0ApplyMatrix(self->pos, f.mtx, &self->nullSpeed);
 }
 
-/* One g++ 2.x vtable entry: this-adjust, index, function. */
-typedef struct VtEnt {
-    short delta;
-    short index;
-    int (*pfn)(void *self, int arg);
-} VtEnt;
-
 typedef struct VtOwner {
     char unk000[0x214];
-    VtEnt *vt;                          /* 0x214 */
+    cVtEnt *vt;                          /* 0x214 */
 } VtOwner;
 
 typedef struct ObjList {
@@ -87,7 +80,8 @@ __attribute__((section(".text.ObjList_queueObj")))
 void ObjList_queueObj(ObjList *list, VtOwner *obj) {
     if (obj != 0) {
         list->count++;
-        obj->vt[1].pfn((char *)obj + obj->vt[1].delta, 2);
+        /* cast: cVtEnt's pfn is untyped */
+        ((int (*)(void *, int))obj->vt[1].pfn)((char *)obj + obj->vt[1].delta, 2);
         func_002A9800(list, obj);
     }
 }

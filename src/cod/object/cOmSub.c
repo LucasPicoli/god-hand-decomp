@@ -4,18 +4,17 @@
 #include "godhand/cOmSub.h"
 #include "godhand/cModelFn.h"
 
-struct cOmSub_move_entry { short off; short pad; int (*fn)(); };
-extern struct cOmSub_move_entry D_00429D80[3];
+extern cPmf D_00429D80[3];
 
 __attribute__((section(".text.cOmSub_move")))
 int cOmSub_move(cOmSub *self) {
-    struct cOmSub_move_entry tbl[3];
+    cPmf tbl[3];
     int idx;
     if (self->ent == 0) return 0;
     memcpy(tbl, D_00429D80, 0x18);
     idx = self->type;
-    /* cast: off is the byte adjustment to self of a pointer to member */
-    return tbl[idx].fn((char *)self + tbl[idx].off);
+    /* casts: the method returns an int; delta is a byte adjustment to self */
+    return ((int (*)(void *))tbl[idx].u.pfn)((char *)self + tbl[idx].delta);
 }
 
 __attribute__((section(".text.cOmSub_initMove1_pos")))

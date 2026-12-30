@@ -188,23 +188,14 @@ void Pos_followGroundB(char *self)
 }
 
 /* Run the state handler of the object: the state byte (0x2F4) indexes a copy
- * of the 4-entry table D_004235D0. An entry holds a this-adjustment (0), a
- * selector (2) and a table offset (4). A selector >= 0 reads the handler from
- * the object's own table (entry selector - 1 of the table at self + offset,
+ * of the 4-entry table D_004235D0. An entry holds a this-adjustment
+ * (delta), an index and a table offset (u.delta2). An index >= 0 reads the handler
+ * from the object's own table (entry index - 1 of the table at self + offset,
  * pointer in the high word, adjustment in the low half), otherwise the
  * handler is the pointer stored at entry + 4. Then run func_001B76D8. */
 
-
-
-typedef struct StateEntry {
-    short adjust;                       /* 0x0 */
-    short selector;                     /* 0x2 */
-    short tableOff;                     /* 0x4 */
-    short pad6;
-} StateEntry;
-
 typedef struct StateTable {
-    StateEntry e[4];
+    cPmf e[4];
 } StateTable;
 
 extern StateTable D_004235D0;
@@ -233,7 +224,7 @@ void StateObj_runHandlerB(void *a0)
     } else {
         fp = *(int (**)(int))((char *)&tbl + i8 + 4);
     }
-    f0 = tbl.e[s0->mode].adjust;
+    f0 = tbl.e[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

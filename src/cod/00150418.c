@@ -2,17 +2,11 @@
 #include "godhand/heapArena.h"
 #include "godhand/heapList.h"
 #include "godhand/cMessage.h"
-
-/* A g++ 2.x method table entry: delta and function pointer. */
-typedef struct VtEntA {
-    short delta;                        /* 0x0 */
-    short index;
-    void (*pfn)(void *self, int flags); /* 0x4 */
-} VtEntA;
+#include "godhand/cModel.h"
 
 typedef struct Child150418 {
     char unk000[0x214];
-    VtEntA *vt;                         /* 0x214 */
+    cVtEnt *vt;                         /* 0x214 */
 } Child150418;
 
 #define LIST_CHILD_SIZE  0x220
@@ -28,8 +22,9 @@ void List_destroyChildren(HeapList *self)
     int *block;
     while (child != 0) {
         Child150418 *next = (Child150418 *)func_002A9860((int)self, (int)child);
-        VtEntA *ent = &child->vt[1];
-        ent->pfn((char *)child + ent->delta, DELETE_FLAG);
+        cVtEnt *ent = &child->vt[1];
+        /* cast: cVtEnt's pfn is untyped */
+        ((void (*)(void *, int))ent->pfn)((char *)child + ent->delta, DELETE_FLAG);
         child = next;
     }
     block = self->block;

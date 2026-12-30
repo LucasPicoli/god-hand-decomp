@@ -13,13 +13,8 @@ extern void func_001415E8(void *self, int arg);
 /* Run an entry's update hook from the type table D_003BF0E0 (g++ 2.x
  * delta/index/pfn entries, indexed by the type byte at +0), set the screen
  * state to 10, then move and draw the inner display at +0x30. */
-typedef struct HookEnt {
-    short delta;                        /* added to the object before the call */
-    short index;
-    void (*pfn)(void *self);
-} HookEnt;
 
-extern HookEnt D_003BF0E0[];
+extern cPmf D_003BF0E0[];
 
 #define SCREEN_STATE_ENTRY_RUN 10
 
@@ -27,7 +22,7 @@ __attribute__((section(".text.Entry_runHookAndDraw")))
 void Entry_runHookAndDraw(JukeBoxObj *self) {
     int type = self->type;
     int delta = D_003BF0E0[type].delta;
-    D_003BF0E0[type].pfn((char *)self + delta);
+    D_003BF0E0[type].u.pfn((char *)self + delta);
     D_005CAE40 = SCREEN_STATE_ENTRY_RUN;
     cIDBase_move(&self->idBase);
     cIDBase_trans(&self->idBase);

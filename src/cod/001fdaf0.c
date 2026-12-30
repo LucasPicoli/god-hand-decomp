@@ -6,7 +6,7 @@ __attribute__((section(".text.cDamageUnit_AddDamageCollSphere")))
 int cDamageUnit_AddDamageCollSphere(cDamageUnit *self, const struct cMatrix *mtx,
                                     const cVec *ofs, float radius)
 {
-    const cDamageVtEnt *ent;
+    const cVtEnt *ent;
     cDamageNode *node;
     cDamageNode *last;
     int result;

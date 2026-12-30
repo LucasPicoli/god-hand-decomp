@@ -17,7 +17,7 @@ typedef struct cCollisionShapeRectbox {
  * size in, then call the shape's virtual update (vt[10]). */
 __attribute__((section(".text.cCollisionShapeRectbox_setSize")))
 void cCollisionShapeRectbox_setSize(cCollisionShapeRectbox *self, const cVec *size) {
-    cDamageVtEnt *ent;
+    cVtEnt *ent;
     cVec_copy3(&self->size, size);
     ent = &self->base.vt[CCOLLISION_SHAPE_UPDATE];
     ((void (*)(void *))ent->pfn)((char *)self + ent->delta);

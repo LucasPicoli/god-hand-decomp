@@ -237,8 +237,6 @@ void func_00112A48(void *a0)
     }
 }
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 __attribute__((section(".text.func_00111A20")))
 void func_00111A20(void *a0)
 {
@@ -306,7 +304,7 @@ void func_00111A20(void *a0)
         if ((s1->seqFlags & 0x100) != 0) {
             char *e = *(char **)((char *)s1 + 0x640);
             if (e != 0) {
-                struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
+                cVtEnt *vt = *(cVtEnt **)(e + 0x214);
                 float *pos = *(float **)((char *)s1 + 0xF0);
                 void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
                 if (capVu0MagnitudeSqXZ(pos, r) < 1.21000004f) {

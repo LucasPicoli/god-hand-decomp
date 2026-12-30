@@ -88,20 +88,7 @@ void cMessDrawFont_setMessage(cMessDrawFont *self, int id) {
 /* Slot2 per-frame update: dispatch the current screen through the state
  * table, tick the sub-objects, and refresh the clock and the layer. */
 
-
-typedef struct Slot2VtEnt { short delta; short pad; void *pfn; } Slot2VtEnt;
-
-typedef struct { Slot2VtEnt e[1]; } Slot2VtTbl;
-extern Slot2VtTbl D_003BE140;
-
-
-
-
-
-
-
-
-
+extern cPmf D_003BE140[];
 
 
 
@@ -110,11 +97,11 @@ extern Slot2VtTbl D_003BE140;
 
 __attribute__((section(".text.Slot2_update")))
 void Slot2_update(Slot2 *self) {
-    Slot2VtTbl *vt = &D_003BE140;
     void *layer = self->layer;
     int t;
 
-    ((void (*)(void *))vt->e[self->state].pfn)((char *)self + vt->e[self->state].delta);
+    /* cast: delta is a byte adjustment to self */
+    D_003BE140[self->state].u.pfn((char *)self + D_003BE140[self->state].delta);
     Slot2_blinkMark(self);
     Slot2_updateLineMark1(self);
     Slot2_updateLineMark2(self);

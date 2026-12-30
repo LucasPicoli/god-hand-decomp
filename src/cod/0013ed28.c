@@ -126,15 +126,7 @@ void Slot1_setMark(Slot1 *self, unsigned short mark, int show, int startLit)
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
 #define OM_MODE(s)      (*(unsigned char *)((s) + OM_OFFSET_MODE))
 
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the vtable offset or function. */
-typedef struct PhaseMemFn {
-    short delta;
-    short index;
-    short vtOfs;
-    short pad6;
-} PhaseMemFn;
-
-extern PhaseMemFn D_003BDD88[];
+extern cPmf D_003BDD88[];
 
 /* Per-frame update: run the handler picked by the mode byte (one
  * pointer-to-member record), rebuild the model parts and copy the live

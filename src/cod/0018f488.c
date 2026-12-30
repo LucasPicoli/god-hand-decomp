@@ -24,16 +24,13 @@ extern void func_001E8E48(void *a0, void *a1);
 
 /* Phase-machine tick: drop the pending entry at +0x15B0 (stop it if still running), then run the handler of the 0..1 state byte. */
 
-
-
-struct Entry_func_0028A8D0 { short f0; short f2; short f4; short f6; };
 typedef struct { char b[0x10]; } Blob10;
 extern Blob10 D_00448E00;
 
 __attribute__((section(".text.UpdateStateTableWithPendingEntry")))
 void UpdateStateTableWithPendingEntry(cObj *s0)
 {
-    struct Entry_func_0028A8D0 tbl[2];
+    cPmf tbl[2];
     char *e;
     int i8;
     int f0;
@@ -60,7 +57,7 @@ void UpdateStateTableWithPendingEntry(cObj *s0)
     } else {
         fp = *(int (**)(int))((char *)tbl + i8 + 4);
     }
-    f0 = tbl[s0->phase].f0;
+    f0 = tbl[s0->phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -116,13 +113,9 @@ bail:
 /* Phase-machine tick: when flag bit 2 is clear run the state handler, skip the sync step if bit 1 is set, then the shared post-update; else run the alternate update. */
 
 
-
-
-
 extern struct Table_173 D_00423E10;
 
-struct Entry_173 { short f0; unsigned short type; unsigned short f4; short f6; };
-struct Table_173 { struct Entry_173 e[4]; };
+struct Table_173 { cPmf e[4]; };
 
 __attribute__((section(".text.UpdatePhaseWithFlagGate")))
 void UpdatePhaseWithFlagGate(void *a0)
@@ -147,7 +140,7 @@ void UpdatePhaseWithFlagGate(void *a0)
         } else {
             fp = *(int (**)(int))((char *)&buf + i8 + 4);
         }
-        f0 = buf.e[s0->mode].f0;
+        f0 = buf.e[s0->mode].delta;
         if (type >= 0)
             arg = (short)entry + f0;
         else

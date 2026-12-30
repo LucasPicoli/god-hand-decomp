@@ -74,11 +74,7 @@ void CustomIDWork_setSlotMessAndPosY(char *self, unsigned char msgSlot, unsigned
     }
 }
 
-/* One row of the mode table: this adjust, method index (or -1), table offset in the object, or the inline handler. */
-struct Entry_func_0017D6B0 { short f0; short f2; short f4; short f6; };
-struct Table_func_0017D6B0 { struct Entry_func_0017D6B0 e[1]; };
-
-extern struct Table_func_0017D6B0 D_003BDA58;
+extern cPmf D_003BDA58[];
 
 #define OBJ_TIMER_OFFSET  0x608         /* seconds left in the current mode */
 
@@ -96,16 +92,16 @@ void cEmObj_tickModeTimer(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDA58 + i8;
+    e = (char *)D_003BDA58 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDA58 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDA58 + i8 + 4);
     }
-    f0 = D_003BDA58.e[s0->mode].f0;
+    f0 = D_003BDA58[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

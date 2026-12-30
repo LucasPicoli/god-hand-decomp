@@ -39,7 +39,7 @@ int cDamageUnit_AddDamageCollCylinder(cDamageUnit *self, const struct cMatrix *m
                                       const cVec *ofs, const cVec *rot,
                                       float height, float radius)
 {
-    const cDamageVtEnt *ent;
+    const cVtEnt *ent;
     cDamageNode *node;
     cDamageNode *p;
     int r;

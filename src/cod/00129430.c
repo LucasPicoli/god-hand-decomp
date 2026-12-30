@@ -119,8 +119,6 @@ int cOmGiveTake_init(cOmGiveTake *self)
 #define OBJ_DAMAGE_OFFSET  0x600     /* damage-take record handle */
 #define OM_F0_HIT          0x1       /* flags0 bit 0: the object was hit */
 
-/* One row of the phase table: this adjust, method index (or -1), table offset in the object, or the inline handler. */
-struct Entry_func_001BC1C8 { short f0; short f2; short f4; short f6; };
 typedef struct { char b[0x18]; } Blob18;
 extern Blob18 D_00429278;
 
@@ -130,7 +128,7 @@ __attribute__((section(".text.cOmBase_tickPhaseWithHit")))
 void cOmBase_tickPhaseWithHit(cOmBase *self)
 {
     cOmBase *s0 = self;
-    struct Entry_func_001BC1C8 tbl[3];
+    cPmf tbl[3];
     char *e;
     int i8;
     int f0;
@@ -148,7 +146,7 @@ void cOmBase_tickPhaseWithHit(cOmBase *self)
     } else {
         fp = *(int (**)(int))((char *)tbl + i8 + 4);
     }
-    f0 = tbl[s0->phase].f0;
+    f0 = tbl[s0->phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

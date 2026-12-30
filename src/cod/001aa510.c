@@ -52,14 +52,7 @@ typedef struct cOmHitObj {
     int take;                           /* 0x604 damage record for cOmBase_checkDamage */
 } cOmHitObj;
 
-/* One state handler: an adjust added to self, a vtable slot (or -1) and a plain function. */
-typedef struct HitObjState { short adj; short slot; int fn; } HitObjState;
-typedef struct HitObjStates { HitObjState e[5]; } HitObjStates;
-
-
-
-
-
+typedef struct HitObjStates { cPmf e[5]; } HitObjStates;
 
 extern HitObjStates D_00427C68;
 
@@ -121,7 +114,7 @@ void cOmHitObj_damageStep(cOmHitObj *self)
     } else {
         fp = *(int (**)(int))((char *)&tbl + i8 + 4);
     }
-    adj = tbl.e[self->base.phase].adj;
+    adj = tbl.e[self->base.phase].delta;
     if (slot >= 0)
         arg = (short)entry + adj;
     else

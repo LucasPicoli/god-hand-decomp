@@ -92,16 +92,10 @@ void KillEffectWithFlag(const cObj *owner, int id, int mode, unsigned char a3) {
     }
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001AC838 { short f0; short f2; short f4; short f6; };
-struct Table_func_001AC838 { struct Entry_func_001AC838 e[1]; };
+extern cPmf D_003BDC18[];
 
-
-
-
-extern struct Table_func_001AC838 D_003BDC18;
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseWithPostStepA")))
 void UpdatePhaseWithPostStepA(void *a0)
 {
@@ -112,16 +106,16 @@ void UpdatePhaseWithPostStepA(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDC18 + i8;
+    e = (char *)D_003BDC18 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDC18 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDC18 + i8 + 4);
     }
-    f0 = D_003BDC18.e[s0->mode].f0;
+    f0 = D_003BDC18[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -132,16 +126,10 @@ void UpdatePhaseWithPostStepA(void *a0)
     func_001B76D8(s0);
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_00180FD0 { short f0; short f2; short f4; short f6; };
-struct Table_func_00180FD0 { struct Entry_func_00180FD0 e[1]; };
+extern cPmf D_003BDAF8[];
 
-
-
-
-extern struct Table_func_00180FD0 D_003BDAF8;
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseWithPostStepB")))
 void UpdatePhaseWithPostStepB(void *a0)
 {
@@ -152,16 +140,16 @@ void UpdatePhaseWithPostStepB(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDAF8 + i8;
+    e = (char *)D_003BDAF8 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDAF8 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDAF8 + i8 + 4);
     }
-    f0 = D_003BDAF8.e[s0->mode].f0;
+    f0 = D_003BDAF8[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else
@@ -172,17 +160,10 @@ void UpdatePhaseWithPostStepB(void *a0)
     func_001B76D8(s0);
 }
 
-/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
-struct Entry_func_001B5A58 { short f0; short f2; short f4; short f6; };
-struct Table_func_001B5A58 { struct Entry_func_001B5A58 e[1]; };
+extern cPmf D_003BDD60[];
 
-
-
-
-extern struct Table_func_001B5A58 D_003BDD60;
-
-
-
+/* Phase-machine tick: run the handler picked by the state byte, then the shared post-update
+   steps. */
 __attribute__((section(".text.UpdatePhaseThenCalcParts")))
 void UpdatePhaseThenCalcParts(void *a0)
 {
@@ -193,16 +174,16 @@ void UpdatePhaseThenCalcParts(void *a0)
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDD60 + i8;
+    e = (char *)D_003BDD60 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDD60 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDD60 + i8 + 4);
     }
-    f0 = D_003BDD60.e[s0->mode].f0;
+    f0 = D_003BDD60[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

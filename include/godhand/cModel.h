@@ -208,8 +208,9 @@ typedef struct cVtEnt8 {
     void (*pfn)(void *self);            /* 0x4 */
 } __attribute__((aligned(8))) cVtEnt8;
 
-/* A g++ 2.x pointer to member function: the this-adjust, then the function
- * itself or, for a virtual function, its vtable offset. */
+/* A g++ 2.x pointer to member function. delta adjusts this. A negative index
+ * means u.pfn is the function; otherwise index is a vtable slot (1 based) and
+ * u.delta2 the offset of the vtable pointer in the object. */
 typedef struct cPmf {
     short delta;                        /* 0x0 */
     short index;                        /* 0x2 */

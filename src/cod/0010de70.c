@@ -8,8 +8,6 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 __attribute__((section(".text.func_0010DE70")))
 void func_0010DE70(void *a0)
 {
@@ -96,7 +94,7 @@ void func_0010DE70(void *a0)
         }
         e = *(char **)((char *)s1 + 0x640);
         if (e != 0 && s1->stepArg != 0) {
-            struct VtEnt *vt = *(struct VtEnt **)(e + 0x214);
+            cVtEnt *vt = *(cVtEnt **)(e + 0x214);
             float *pos = *(float **)((char *)s1 + 0xF0);
             void *r = ((void *(*)(void *))vt[13].pfn)(e + vt[13].delta);
             if (capVu0MagnitudeSqXZ(pos, r) < 1.95999992f) {

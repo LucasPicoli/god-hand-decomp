@@ -146,21 +146,22 @@ __attribute__((section(".text.cOmBase_callPhaseRoutine")))
 void cOmBase_callPhaseRoutine(cOmBase *self) {
     char frame[0x10];
     char *s2 = (char *)self;
-    cPlCamPmf *pm;
-    cPlCamVtEnt *vt;
+    cPmf *pm;
+    cVtEnt *vt;
     void *fn;
     long ve;
     int ix, off8;
     char *q4;
     int dl;
     int *new_var;
-    cPlCamPmf *pm3;
+    cPmf *pm3;
 
     *(PmfTbl *)frame = *(PmfTbl *)D_004275A0;
-    pm = (cPlCamPmf *)frame + self->phase;
+    pm = (cPmf *)frame + self->phase;
     ix = pm->index;
     if (ix >= 0) {
-        vt = *(cPlCamVtEnt **)(s2 + pm->u.vo);
+        /* cast: delta2 is where the object keeps its vtable pointer */
+        vt = *(cVtEnt **)(s2 + pm->u.delta2);
         ve = *(long *)((char *)vt + (ix - 1) * 8);
         fn = (void *)(int)(ve >> 32);
     } else {
@@ -168,7 +169,7 @@ void cOmBase_callPhaseRoutine(cOmBase *self) {
         off8 = self->phase * 8;
         fn = *(void **)(q4 + off8);
     }
-    dl = (pm3 = (cPlCamPmf *)frame + self->phase)->delta;
+    dl = (pm3 = (cPmf *)frame + self->phase)->delta;
     new_var = &dl;
     dl = (ix >= 0) ? (short)ve + (*new_var) : dl;
     ((void (*)(void *))fn)(s2 + dl);
@@ -176,26 +177,17 @@ void cOmBase_callPhaseRoutine(cOmBase *self) {
 
 /* sn-2.95.3-136 */
 
-
 /* Phase tick: wrap the phase byte to 0..1, then call the handler the phase's table entry names. An entry with a
  * non-negative index takes the handler from a method table found through the object; a negative one holds it inline. */
 
 #define PHASE_NUM  2
-
-/* One phase entry: this-adjust, method index (or -1), table offset in the object, or the inline handler. */
-typedef struct PhaseEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler is inline */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} PhaseEnt;
 
 typedef struct { char b[0x10]; } PhaseTbl;
 extern PhaseTbl D_00447D28;             /* the two entries */
 
 __attribute__((section(".text.cEm00_tickPhaseDispatchB")))
 void cEm00_tickPhaseDispatchB(cEm00 *self) {
-    PhaseEnt tbl[PHASE_NUM];
+    cPmf tbl[PHASE_NUM];
     char *e;
     int i8;
     int f0;

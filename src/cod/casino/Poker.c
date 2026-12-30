@@ -110,12 +110,7 @@ void Poker_SetDefaultDisp(int a0) {
     SetCustomIDNumberIndexed_1DD648(a0, 7, 0x2);
 }
 
-typedef struct PokerStateEnt {
-    short delta;
-    short pad;
-    void (*fn)();
-} PokerStateEnt;
-extern PokerStateEnt D_003BE000[];  /* replaces extern char D_003BE000[] */
+extern cPmf D_003BE000[];  /* replaces extern char D_003BE000[] */
 /* Per-frame update: run the current state handler, then update the hand and the display. */
 __attribute__((section(".text.Poker_Main")))
 void Poker_Main(Poker *self)
@@ -125,7 +120,7 @@ void Poker_Main(Poker *self)
     BlackJackCard **s3;
     int i = self->state;
     short off = D_003BE000[i].delta;
-    void (*fn)() = D_003BE000[i].fn;
+    void (*fn)() = D_003BE000[i].u.pfn;
     fn((char *)self + off);
 
     s3 = self->hand;

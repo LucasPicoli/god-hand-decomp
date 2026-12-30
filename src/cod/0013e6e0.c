@@ -31,12 +31,11 @@ void SlotUi_showEndMarks(SlotUi *self)
 
 /* A part's size is the sum of two measurements asked of its child object
  * through the child's method table. */
-typedef struct ChildVtEnt { short delta; short pad; float (*fn)(void *self); } ChildVtEnt;
 typedef struct ChildVt {
     char unk00[0x10];
-    ChildVtEnt first;                   /* 0x10 */
+    cVtEnt first;                       /* 0x10 */
     char unk18[8];
-    ChildVtEnt second;                  /* 0x20 */
+    cVtEnt second;                      /* 0x20 */
 } ChildVt;
 
 typedef struct Part2BA7B8 {
@@ -49,8 +48,10 @@ typedef struct Part2BA7B8 {
 __attribute__((section(".text.func_002BA7B8")))
 void func_002BA7B8(Part2BA7B8 *self)
 {
-    float a = self->child->second.fn((char *)self + self->child->second.delta);
-    float b = self->child->first.fn((char *)self + self->child->first.delta);
+    /* casts: cVtEnt's pfn is untyped; both methods return a float */
+    float a = ((float (*)(void *))self->child->second.pfn)
+        ((char *)self + self->child->second.delta);
+    float b = ((float (*)(void *))self->child->first.pfn)((char *)self + self->child->first.delta);
     self->size = a + b;
 }
 

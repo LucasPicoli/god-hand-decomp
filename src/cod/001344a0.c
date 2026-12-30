@@ -21,14 +21,6 @@ extern void Forward2AAC28_13F070(void *screen);
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
 #define OM_MODE(s)      (*(unsigned char *)((s) + OM_OFFSET_MODE))
 
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the vtable offset or function. */
-typedef struct PhaseMemFn {
-    short delta;
-    short index;
-    short vtOfs;
-    short pad6;
-} PhaseMemFn;
-
 typedef struct { char b[8]; } PhaseTbl;
 
 typedef struct cOmHitHolder {
@@ -42,7 +34,7 @@ extern PhaseTbl D_00429DD0;
 __attribute__((section(".text.cOmBase_updateWithHitRecord")))
 void cOmBase_updateWithHitRecord(cOmHitHolder *self)
 {
-    PhaseMemFn tbl[1];
+    cPmf tbl[1];
     char *e;
     char *s0 = (char *)self;
     int i8;

@@ -18,14 +18,6 @@ extern void func_001E7470(void *self, int entry, int on);
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
 #define OM_MODE(s)      (*(unsigned char *)((s) + OM_OFFSET_MODE))
 
-/* One pointer-to-member record, g++ 2.x layout: this adjust, vtable index (-1 for a plain function) and the vtable offset or function. */
-typedef struct PhaseMemFn {
-    short delta;
-    short index;
-    short vtOfs;
-    short pad6;
-} PhaseMemFn;
-
 /* A cOmBase with a local-space offset and a world-space vector after the base record. */
 typedef struct cOmOffsetObj {
     cOmBase base;
@@ -34,7 +26,7 @@ typedef struct cOmOffsetObj {
     cVec worldOffset;                   /* 0x780 the same offset rotated into world space; [1] drops by 1 per tick */
 } cOmOffsetObj;
 
-extern PhaseMemFn D_003BDB78[];
+extern cPmf D_003BDB78[];
 
 /* Per-frame update: run the handler picked by the mode byte, rotate the
  * local offset by the orientation matrix into the world offset, lower its

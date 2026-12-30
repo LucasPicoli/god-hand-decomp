@@ -11,7 +11,6 @@ extern void func_001B76D8(void *a0);
 #include "godhand/cObj.h"
 #include "godhand/angle.h"
 
-struct Pmf { short delta; short index; union { void *fn; short vo; } u; };
 typedef struct { char b[0x20]; } Tbl32;
 
 __attribute__((section(".text.func_001771E0")))
@@ -19,7 +18,7 @@ void func_001771E0(void *a0)
 {
     char frame[0x80] __attribute__((aligned(16)));
     cObj *s2 = a0;
-    struct Pmf *pm;
+    cPmf *pm;
     cVtEnt *vt;
     void *fn;
     long ve;
@@ -28,7 +27,7 @@ void func_001771E0(void *a0)
     char *th;
     int dl;
     int *new_var;
-    struct Pmf *pm3;
+    cPmf *pm3;
     unsigned short n2;
     int i;
     int one1;
@@ -42,10 +41,10 @@ void func_001771E0(void *a0)
         return;
     }
     *(Tbl32 *)frame = *(Tbl32 *)D_004212B0;
-    pm = (struct Pmf *)frame + s2->mode;
+    pm = (cPmf *)frame + s2->mode;
     ix = pm->index;
     if (ix >= 0) {
-        vt = *(cVtEnt **)((char *)s2 + pm->u.vo);
+        vt = *(cVtEnt **)((char *)s2 + pm->u.delta2);
         ve = *(long *)((char *)vt + (ix - 1) * 8);
         fn = (void *)(int)(ve >> 32);
     } else {
@@ -53,7 +52,7 @@ void func_001771E0(void *a0)
         off8 = s2->mode * 8;
         fn = *(void **)(q4 + off8);
     }
-    dl = (pm3 = (struct Pmf *)frame + s2->mode)->delta;
+    dl = (pm3 = (cPmf *)frame + s2->mode)->delta;
     new_var = &dl;
     dl = (ix >= 0) ? (short)ve + (*new_var) : dl;
     th = (char *)s2 + dl;

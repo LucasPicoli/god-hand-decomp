@@ -41,11 +41,7 @@ next: ;
     }
 }
 
-/* One row of the mode table: this adjust, method index (or -1), table offset in the object, or the inline handler. */
-struct Entry_func_001B0F70 { short f0; short f2; short f4; short f6; };
-struct Table_func_001B0F70 { struct Entry_func_001B0F70 e[1]; };
-
-extern struct Table_func_001B0F70 D_003BDCC0;
+extern cPmf D_003BDCC0[];
 
 /* Mode tick: unless a hit stop is running, refresh the speed rate, run the handler of the mode's table row, then the shared post-update steps. */
 __attribute__((section(".text.ModeDispatch_tickWithHitStop")))
@@ -63,16 +59,16 @@ void ModeDispatch_tickWithHitStop(void *a0)
     rate = cEmManage_GetSpeedRate(&D_005864F0);
     s0->speedRate = rate;
     i8 = s0->mode * 8;
-    e = (char *)&D_003BDCC0 + i8;
+    e = (char *)D_003BDCC0 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)((char *)s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BDCC0 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BDCC0 + i8 + 4);
     }
-    f0 = D_003BDCC0.e[s0->mode].f0;
+    f0 = D_003BDCC0[s0->mode].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

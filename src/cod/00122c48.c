@@ -143,10 +143,7 @@ void cGameObj_pickDropItem(cGameObj *self)
     }
 }
 
-/* One row of the phase table: this adjustment, a data-block selector and the method (or an index). */
-struct Entry_func_00122C48 { short f0; short f2; short f4; short f6; };
-struct Table_func_00122C48 { struct Entry_func_00122C48 e[1]; };
-extern struct Table_func_00122C48 D_003BD458;
+extern cPmf D_003BD458[];
 
 /* The player's mode-2 handler, entry 2 of the mode table D_003BD0B8. Clear the 0x640 and 0x698 links, update the base,
  * force phase 0 when the phase byte (0x2F5) is 2 or more, then call the method the phase table names for it. */
@@ -169,16 +166,16 @@ void StepPlayerMode2ByPhase_122C48(cEm00 *self)
         self->phase = 0;
     }
     i8 = self->phase * 8;
-    e = (char *)&D_003BD458 + i8;
+    e = (char *)D_003BD458 + i8;
     type = *(short *)(e + 2);
     if (type >= 0) {
         int base = *(int *)(s0 + *(short *)(e + 4));
         entry = *(long *)(base + type * 8 - 8);
         fp = (int (*)(int))(int)(entry >> 32);
     } else {
-        fp = *(int (**)(int))((char *)&D_003BD458 + i8 + 4);
+        fp = *(int (**)(int))((char *)D_003BD458 + i8 + 4);
     }
-    f0 = D_003BD458.e[self->phase].f0;
+    f0 = D_003BD458[self->phase].delta;
     if (type >= 0)
         arg = (short)entry + f0;
     else

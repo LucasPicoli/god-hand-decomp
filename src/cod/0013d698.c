@@ -50,27 +50,14 @@ void IconScreen_stepGrow(cCockGameOver *self) {
 /* Mode tick: if the object is active, count the 0x602 timer down, call the handler the current mode's table entry names
  * (a method table entry, or an inline handler for a negative index), then run the two shared post steps. */
 
-
 #define MODE_NUM  4
-
-/* One mode entry: this-adjust, method index (or negative: handler is inline), table offset in the object. */
-typedef struct ModeEnt {
-    short delta;                        /* 0x0 added to this before the call */
-    short index;                        /* 0x2 slot in the method table, negative: handler inline at +4 */
-    short tblOff;                       /* 0x4 where the method table pointer sits in the object */
-    short pad6;
-} ModeEnt;
 
 typedef struct { char b[0x20]; } ModeTbl;
 extern ModeTbl D_00423318;              /* the four entries */
 
-
-
-
-
 __attribute__((section(".text.cOmBase_tickModeTable")))
 void cOmBase_tickModeTable(cOmBase *self) {
-    ModeEnt tbl[MODE_NUM];
+    cPmf tbl[MODE_NUM];
     char *e;
     int i8;
     int f0;

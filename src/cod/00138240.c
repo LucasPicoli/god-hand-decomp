@@ -103,21 +103,22 @@ __attribute__((section(".text.cPlCamera_callFollow")))
 void cPlCamera_callFollow(struct cPlCamera *self) {
     char frame[0x10];
     char *s2 = (char *)self;
-    cPlCamPmf *pm;
-    cPlCamVtEnt *vt;
+    cPmf *pm;
+    cVtEnt *vt;
     void *fn;
     long ve;
     int ix, off8;
     char *q4;
     int dl;
     int *new_var;
-    cPlCamPmf *pm3;
+    cPmf *pm3;
 
     *(cPlCamTbl *)frame = *(cPlCamTbl *)D_0041DBA0;
-    pm = (cPlCamPmf *)frame + self->followMode;
+    pm = (cPmf *)frame + self->followMode;
     ix = pm->index;
     if (ix >= 0) {
-        vt = *(cPlCamVtEnt **)(s2 + pm->u.vo);
+        /* cast: delta2 is where the object keeps its vtable pointer */
+        vt = *(cVtEnt **)(s2 + pm->u.delta2);
         ve = *(long *)((char *)vt + (ix - 1) * 8);
         fn = (void *)(int)(ve >> 32);
     } else {
@@ -125,7 +126,7 @@ void cPlCamera_callFollow(struct cPlCamera *self) {
         off8 = self->followMode * 8;
         fn = *(void **)(q4 + off8);
     }
-    dl = (pm3 = (cPlCamPmf *)frame + self->followMode)->delta;
+    dl = (pm3 = (cPmf *)frame + self->followMode)->delta;
     new_var = &dl;
     dl = (ix >= 0) ? (short)ve + (*new_var) : dl;
     ((void (*)(void *))fn)(s2 + dl);

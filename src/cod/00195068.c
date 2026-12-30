@@ -17,14 +17,12 @@ extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 #include "godhand/cOmBreakable.h"
 #include "godhand/angle.h"
 
-struct VtEnt { short delta; short index; void *pfn; };
-
 __attribute__((section(".text.cOmBreakable_stepBreak")))
 void cOmBreakable_stepBreak(void *a0)
 {
     char buf[0x80] __attribute__((aligned(16)));
     cOmBreakable *s1 = a0;
-    struct VtEnt *vt;
+    cVtEnt *vt;
     int i;
     int off;
     int one1;
