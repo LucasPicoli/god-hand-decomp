@@ -15,4 +15,7 @@ cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
 /* Mesh node n of the model's list; the first node when the list is shorter. */
 cModelNode *cModel_getMeshPtr(cModel *self, int n);
 
+/* Set, or clear when clear is 1, display flag 0x2000 on every mesh node of one layer. */
+void SetField380Bit2000ForTag_1B7300(void *model, int layer, int clear);
+
 #endif /* GODHAND_CMODELFN_H */

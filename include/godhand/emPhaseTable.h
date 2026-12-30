@@ -44,6 +44,7 @@ typedef struct EmPhaseTable { EmPhaseEnt e[1]; } EmPhaseTable;
         fn_((char *)(self) + delta_);                                               \
     }
 
+extern EmPhaseTable D_003BD0B8;          /* the player's mode table */
 extern EmPhaseTable D_003BDB18;
 extern EmPhaseTable D_003BDC40;
 extern EmPhaseTable D_003BDC80;

@@ -34,7 +34,7 @@ typedef struct cOmOpenClose {
     int attackGiveId;                   /* 0x61C id of the volume the attack flashes */
     int giveId;                         /* 0x620 id of the volume to flash when it opens */
     char unk624[0x9A0 - 0x624];
-    void *unk9A0;                       /* 0x9A0 */
+    void *unk9A0;                       /* 0x9A0 the cOmOpenClosePair driving it, 0 when none */
     char unk9A4[0x9D0 - 0x9A4];
     int flags;                          /* 0x9D0 OPENCLOSE_* */
     int timer;                          /* 0x9D4 set when a mode ends: 30 once closed, 60 after the attack */
@@ -43,5 +43,29 @@ typedef struct cOmOpenClose {
     char unk9E0[0x9E8 - 0x9E0];
     int unk9E8;                         /* 0x9E8 frames into the attack's last motion */
 } cOmOpenClose;
+
+/* The object that drives a pair of cOmOpenClose members, turning to the player and picking which
+ * one attacks (func_001ADDF8, table D_00427F48). Our name. */
+typedef struct cOmOpenClosePair {
+    cOmBase base;                       /* 0x000 */
+    char unk5E0[0x600 - 0x5E0];
+    int flags;                          /* 0x600 */
+    cOmOpenClose *member[2];            /* 0x604 */
+    unsigned char unk60C;               /* 0x60C cleared every update (0x1ADE94) */
+    char unk60D[3];
+    int cur;                            /* 0x610 the member picked */
+    float playerDistSq;                 /* 0x614 */
+    float memberDistSq[2];              /* 0x618 */
+    int se;                             /* 0x620 sound handle */
+} cOmOpenClosePair;
+
+/* 1 when both members are gone or flagged 0x80000000, or either is opening (001ae630.c). */
+int func_001AE630(char *o);
+/* 0, 1 or 2 by the pair's playerDistSq: up to 200, up to 320, past it (001ae700.c). */
+int func_001AE700(void *a0);
+void func_001ADDF8(cOmOpenClosePair *self);
+
+/* The angle func_001ADDF8 adds to the pair's heading each frame in step 4 (0.104719758). */
+extern float D_00428018;
 
 #endif

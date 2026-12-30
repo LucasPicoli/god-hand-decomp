@@ -280,6 +280,9 @@ static __inline__ int fxKind_isSet(int kind)
     return kind != FX_KIND_NONE;
 }
 
+/* The object's speed rate scaled by the table entry for the game level (00138fc8.c). */
+float cGameObj_getLevelSpeedScale(struct cGameObj *self);
+
 /* cGameObj::SetTgtTurn: turn rot.y toward target by at most rate (scaled by
  * D_007479FC), through Turn_dest and Adjust_theta. */
 void cGameObj_SetTgtTurn(struct cGameObj *self, const cVec *target, float rate);
@@ -397,6 +400,15 @@ static __inline__ void cGameObj_setHpClamped(struct cGameObj *self, int hp)
         self->hp = self->hpMax;
     else
         self->hp = hp;
+}
+
+/* o's world position, the translation row of its matrix, into out; returns out. A helper is our
+ * guess: retail builds the vector while evaluating the second operand of a subtraction
+ * (0x28F184..0x28F1A8). */
+static __inline__ cVec *cGameObj_getWorldPos(cVec *out, const struct cGameObj *o)
+{
+    cVec_set4(out, o->mtx[12], o->mtx[13], o->mtx[14], 1.0f);
+    return out;
 }
 
 #endif /* GODHAND_CGAMEOBJ_H */

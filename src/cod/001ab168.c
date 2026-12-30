@@ -18,7 +18,6 @@ struct ChanceObj;
 extern void cDamageUnit_SetDamageCollFlashActiveById(char *unit, int id, int on, short time);
 extern int Level_rollChance(int unused, int level);
 extern int cOmBase_rollChance(struct ChanceObj *self, int level);
-extern int func_001AE700(void *a0);
 
 /* The attack (mode 1), by base.step. 0 starts attack stepArg's first motion
  * and a wind-up count (D_00427CA8 by game level, clamped to 5), which sets
