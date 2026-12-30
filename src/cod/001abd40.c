@@ -133,7 +133,7 @@ void func_002999D0(char *a0, long a1, long a2) {
 }
 
 __attribute__((section(".text.func_00373B30")))
-int func_00373B30(int *a0) {
-    if (!func_00373A50(a0)) return 0;
-    return a0[22];
+int func_00373B30(void *node) {
+    if (!func_00373A50(node)) return 0;
+    return ((int *)node)[22];
 }

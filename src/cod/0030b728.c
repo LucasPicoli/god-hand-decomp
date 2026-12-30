@@ -1,4 +1,5 @@
 /* sn-2.95.3-136: func_0030B728, game system start-up: clears the shared system block, initialises the subsystems and queues the boot tasks. */
+#include "godhand/scrTex.h"
 #include "godhand/classFADE.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
@@ -15,7 +16,6 @@ extern int func_003A6A20(const char *fmt, ...);
 extern void func_00299348(void *p);
 extern void func_0031A338(void *p);
 extern void func_00306D10(void);
-extern void func_0030CF10(void);
 extern void func_003077B0(void *p);
 extern void func_0015FD98(void *p);
 extern void cCoreSave_systemInit(void *p);

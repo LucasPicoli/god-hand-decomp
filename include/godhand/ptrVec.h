@@ -6,6 +6,8 @@
 #ifndef GODHAND_PTRVEC_H
 #define GODHAND_PTRVEC_H
 
+#include "godhand/newlibString.h"
+
 /* The alignment the vectors and their storage are allocated with. */
 #define PTRVEC_ALIGN 0x10
 
@@ -23,6 +25,21 @@ typedef struct PtrVecRef {
 /* Run func_003128B0 on the four global lists and func_002A9528 on D_00754C20 and D_00754C10
  * (0030f5f0.c). */
 void func_0030F5F0(void);
+
+/* The inlined g++ 2.x copy of [first, last) to result. A helper
+ * of its own: written into PtrVec_erase, func_0030F8B0 is 125 for 121 instructions. */
+static __inline__ void PtrVec_copyTail(void **first, void **last, void **result)
+{
+    func_003A51F4(result, first, (last - first) * sizeof(void *));
+}
+
+/* The inlined vector::erase of one entry: copy the tail down, then drop the end. */
+static __inline__ void PtrVec_erase(PtrVec *v, void **pos)
+{
+    if (pos + 1 != v->end)
+        PtrVec_copyTail(pos + 1, v->end, pos);
+    --v->end;
+}
 
 /* Entries in the list; 0 before it is allocated. */
 static __inline__ unsigned int PtrVecRef_size(PtrVecRef *l)
@@ -61,5 +78,7 @@ void **func_00312DB8(void **first, void **last, void **val, void *tag);
 /* One pass over the list of every object (D_00754C30): release those not yet released, and
  * age, then delete and drop, the released ones. */
 void func_0030F8B0(void);
+/* Each frame: age, delete and drop the released objects; call the others (0030f650.c). */
+void ObjTrans(void);
 
 #endif /* GODHAND_PTRVEC_H */

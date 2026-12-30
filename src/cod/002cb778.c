@@ -7,7 +7,6 @@
 
 extern int D_00747A34;
 extern void cSndMemHeap_ResetFirstBlk(void *);
-extern int cSndMemHeap_Alloc(int, int);
 
 /* A slot is available when it is unset (-1), has no owner, or its entry is alive. */
 __attribute__((section(".text.cSnd_SeIsLoaded")))

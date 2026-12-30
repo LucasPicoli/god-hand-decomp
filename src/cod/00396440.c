@@ -1,8 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
-#include "godhand/eetypes.h"
+#include "godhand/gsStoreImage.h"
 typedef struct { u_long r[5]; } sceGsDispEnv;
-typedef struct { u_long r[2]; } sceGifTag;
 typedef struct {
     sceGsDispEnv disp[2];
     sceGifTag    giftag0;

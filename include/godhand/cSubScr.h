@@ -57,6 +57,15 @@ typedef char cSubScr_kind_check[(int)&((cSubScr *)0)->kind == 0x48 ? 1 : -1];
 #define SUBSCR_SCREEN03(ss)  ((cSubScrMap *)((char *)(ss) + 0x730))
 
 extern cSubScr *D_003BD930;
+
+/* 1 when the first sub screen opened is of kind 0. Our guess: func_002CAF28 makes the test a
+ * byte before branching (0x2CAF78..0x2CAF88). */
+static __inline__ unsigned char cSubScr_isBase0(cSubScr *self)
+{
+    if (self->stack[0] == 0)
+        return 1;
+    return 0;
+}
 extern void cSubScr_SubScrOn(cSubScr *self, int kind, unsigned char sel, unsigned char arg);
 void func_0015FF10(void *self);
 /* The screen listed under kind, or 0 (0015fd18.c). */

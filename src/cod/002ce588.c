@@ -54,8 +54,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndSeParam *e)
         }
     }
     if ((D_00747A84 & SYSFLAG_SUBSCR_ON) && v->obj != 0) {
-        e->steVol = (e->steVol * sndSys()->f68);
-        e->srdVol = (e->srdVol * sndSys()->f68);
+        e->steVol = (e->steVol * sndSys()->scale[2]);
+        e->srdVol = (e->srdVol * sndSys()->scale[2]);
         if (e->steVol > 0x80) {
             e->steVol = 0x80;
         }
@@ -65,8 +65,8 @@ int cSndSeVoice_Play(cSndSeVoice *v, SndSeParam *e)
         v->stateFlags |= 0x80000;
     }
     if (v->stateFlags & 2) {
-        e->steVol = (e->steVol * sndSys()->f60);
-        e->srdVol = (e->srdVol * sndSys()->f60);
+        e->steVol = (e->steVol * sndSys()->scale[0]);
+        e->srdVol = (e->srdVol * sndSys()->scale[0]);
         if (e->steVol > 0x80) {
             e->steVol = 0x80;
         }

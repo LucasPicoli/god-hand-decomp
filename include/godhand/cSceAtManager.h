@@ -170,6 +170,9 @@ int cSceAtManager_findJumpPoint(cSceAtManager *self, cVec *pos, cVec *point, flo
 
 extern cSceAtManager D_005FEA60;
 
+/* 0 when bit is set in the bit array at p + 0x68, else 1 (002919c0.c). */
+int func_002C3190(char *p, unsigned char bit);
+
 extern char D_0044C230[];               /* name of the room data's jump point table */
 
 extern cSceAtTypeEnt D_003C2650[];

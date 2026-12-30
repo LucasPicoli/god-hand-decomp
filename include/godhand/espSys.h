@@ -152,6 +152,11 @@ typedef struct espSpawn {
             signed char fixedLife;          /* 0x18E */
         } trail;
         struct {
+            char unk16C[0x18C - 0x16C];
+            unsigned char atTarget;         /* 0x18C EspJitterNode: at the camera's target,
+                                             * else at its eye */
+        } jitter;
+        struct {
             char unk16C[0x18E - 0x16C];
             signed char motionNo;           /* 0x18E from 1, 0 for none */
             unsigned char effect;           /* 0x18F FxModelNode.effect */
@@ -227,7 +232,8 @@ typedef struct EspAnim {
     espScale scale;                     /* 0x144 */
     char unk16C[0x178 - 0x16C];
     float rotSpeed[3];                  /* 0x178 func_002FD530 adds it to the node's rotation */
-    char unk184[0x224 - 0x184];
+    char unk184[0x220 - 0x184];
+    unsigned int seed;                  /* 0x220 */
     unsigned short frameIdx;            /* 0x224 */
     char unk226[2];
     float frameT;                       /* 0x228 */
@@ -251,6 +257,19 @@ typedef char EspAnim_scale_check[(int)&((EspAnim *)0)->scale == 0x144 ? 1 : -1];
 typedef char EspAnim_time_check[(int)&((EspAnim *)0)->time == 0x234 ? 1 : -1];
 typedef char EspAnim_life_check[(int)&((EspAnim *)0)->life == 0x238 ? 1 : -1];
 typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
+
+/* A node placed at the camera plus a random offset of up to data->ofsX on each axis (002f6cf8.c).
+ * The name is our guess. */
+typedef struct EspJitterNode {
+    EspAnim anim;                       /* 0x000 */
+    char unk254[0x2B0 - 0x254];
+    int atTarget;                       /* 0x2B0 data->u.jitter.atTarget */
+    unsigned int seed;                  /* 0x2B4 */
+    float range;                        /* 0x2B8 |data->ofsX| */
+    float rangeY;                       /* 0x2BC |data->ofsY|, stored and not read here */
+} EspJitterNode;
+
+int func_002F6CF8(EspJitterNode *self);
 
 /* The node an emitter rides on. */
 typedef struct espAnchor {

@@ -2,45 +2,9 @@
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/gsStoreImage.h"
 
 /* sceGsExecStoreImage - libgraph graphdev.c */
-
-typedef struct {
-    u_long SBP:14;
-    u_long pad14:2;
-    u_long SBW:6;
-    u_long pad22:2;
-    u_long SPSM:6;
-    u_long pad30:2;
-    u_long DBP:14;
-    u_long pad46:2;
-    u_long DBW:6;
-    u_long pad54:2;
-    u_long DPSM:6;
-    u_long pad62:2;
-} sceGsBitbltbuf;
-
-typedef struct {
-    u_long RRW:12;
-    u_long pad12:20;
-    u_long RRH:12;
-    u_long pad44:20;
-} sceGsTrxreg;
-
-typedef struct {
-    u_int          vifcode[4];
-    u_long         giftag[2];
-    sceGsBitbltbuf bitbltbuf;
-    long           bitbltbufaddr;
-    u_long         trxpos;
-    long           trxposaddr;
-    sceGsTrxreg    trxreg;
-    long           trxregaddr;
-    u_long         finish;
-    long           finishaddr;
-    u_long         trxdir;
-    long           trxdiraddr;
-} sceGsStoreImage;
 
 extern u_int GsGetIMR(void);           /* u_int here: the syscall's 64-bit return adds an instruction to this body */
 extern u_int GsPutIMR(u_int imr);
@@ -65,9 +29,9 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     int j;
 
     hh = 0;
-    w = sp->trxreg.RRW;
-    h = sp->trxreg.RRH;
-    psm = sp->bitbltbuf.SPSM;
+    w = sp->trxreg & 0xFFF;
+    h = (sp->trxreg >> 32) & 0xFFF;
+    psm = (sp->bitbltbuf >> 24) & 0x3F;
     switch (psm) {
     case 0:
     case 48:
@@ -151,7 +115,7 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
 
     if (mod != 0) {
         *(u_long *)((u_int)&sp->trxreg | 0x20000000) =
-            (u_long)(int)sp->trxreg.RRW | ((u_long)hh << 32);
+            (u_long)(int)(sp->trxreg & 0xFFF) | ((u_long)hh << 32);
     }
 
     while (D1_CHCR & 0x100) {

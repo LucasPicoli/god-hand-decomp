@@ -3,7 +3,6 @@
 #include "godhand/cSnd.h"
 
 extern void func_0037D680(SeqNode *self);
-extern void func_003738A0(void *node, int a1, float w);
 
 __attribute__((section(".text.func_0037CCE0")))
 void func_0037CCE0(SeqNode *self)

@@ -91,6 +91,9 @@ extern int D_003C11BC;                  /* log2 of the frame buffer height, TEX0
 extern unsigned int D_003C11C8;         /* size of one frame buffer, in 64-word blocks */
 extern int D_00586B80;                  /* GS window y of the screen's top row */
 
+/* TEX0's TW for a width of w pixels (00309d40.c). */
+int func_00309D40(int w);
+
 void PushEntryAtField10000_299868(char *ctx, long reg, long data);
 
 #endif

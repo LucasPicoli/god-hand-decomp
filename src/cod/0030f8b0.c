@@ -1,22 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cObj.h"
-#include "godhand/newlibString.h"
+#include "godhand/ptrVec.h"
 #include "godhand/sideCounter.h"
-
-/* The inlined g++ 2.x copy of [first, last) to result. A helper
- * of its own: written into PtrVec_erase, 125 for 121 instructions. */
-static __inline__ void copy_tail(void **first, void **last, void **result)
-{
-    func_003A51F4(result, first, (last - first) * sizeof(void *));
-}
-
-/* The inlined vector::erase of one entry: copy the tail down, then drop the end. */
-static __inline__ void PtrVec_erase(PtrVec *v, void **pos)
-{
-    if (pos + 1 != v->end)
-        copy_tail(pos + 1, v->end, pos);
-    --v->end;
-}
 
 /* One pass over D_00754C30. An object with objFlags bit 0x80000000 clear goes to ReleaseObj
  * and is looked at again. One with COBJ_F_REMOVE is dropped from the list for actor id 0

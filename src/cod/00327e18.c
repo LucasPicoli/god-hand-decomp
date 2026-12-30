@@ -95,8 +95,8 @@ void UTY_MemsetDword(int *a0, int a1, unsigned int a2) {
 }
 
 __attribute__((section(".text.func_00373A58")))
-int func_00373A58(int *a0) {
-    int v = *(int*)((char*)a0 + 0x4C) & 2;
+int func_00373A58(void *node) {
+    int v = *(int*)((char*)node + 0x4C) & 2;
     return v != 0;
 }
 

@@ -12,7 +12,8 @@ typedef struct S3738A0 {
 
 
 __attribute__((section(".text.func_003738A0")))
-void func_003738A0(S3738A0 *p, int idx, float val) {
+void func_003738A0(void *node, int idx, float val) {
+    S3738A0 *p = node;
     int i;
 
     if (func_00373A50(p, idx)) {

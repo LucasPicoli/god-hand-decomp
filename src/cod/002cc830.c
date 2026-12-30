@@ -22,7 +22,7 @@ int cSndBgmNode_ApplyReq(cSndBgmNode *node, cSndBgmReq *req, int flags)
         node->link = (int *)cSnd_GetBgmLinkPtr(&D_005FEE00, req->wordB);
         break;
     case 2:
-        node->entry = (int *)cSnd_GetBgmEntryPtr(&D_005FEE00, req->wordA);
+        node->entry = (cBgmEntry *)cSnd_GetBgmEntryPtr(&D_005FEE00, req->wordA);
         node->link = (int *)cSnd_GetBgmLinkPtr(&D_005FEE00, req->wordB);
         break;
     case 1:
