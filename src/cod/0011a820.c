@@ -19,11 +19,7 @@ extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
 extern void mwPlyStartAfs(int handle, int a1, int found);
 
-typedef struct IdxTable {
-    int w[5];
-} IdxTable;
-
-extern IdxTable D_0042B5D0;             /* element number for each of the five slots */
+extern CustomIDSlotTbl D_0042B5D0;             /* element number for each of the five slots */
 
 
 
@@ -33,7 +29,7 @@ extern IdxTable D_0042B5D0;             /* element number for each of the five s
 /* Starts (on) or resets (off) the pulsing scale animation of the element slot maps to; slots above 4 do nothing. */
 __attribute__((section(".text.CustomIDWork_pulseSlot")))
 void CustomIDWork_pulseSlot(char *self, unsigned char slot, int on) {
-    IdxTable tbl;
+    CustomIDSlotTbl tbl;
 
     if (slot < 5) {
         tbl = D_0042B5D0;

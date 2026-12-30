@@ -288,7 +288,7 @@ cRoomSaveEm *cRoomSave_findEm(cRoomSave *self, unsigned int id) {
     if (id == 0xFF) return 0;
     for (i = 0; i < func_002BEDD8(self); i++) {
         em = cRoomSave_getEm(self, i);
-        if (em != 0 && em->id == id) return em;
+        if (em != 0 && em->entryNo == id) return em;
     }
     return 0;
 }

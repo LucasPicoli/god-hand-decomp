@@ -28,14 +28,13 @@ void IconScreen_waitChildDone(cCockGameOver *self)
     }
 }
 
-#define SLOT2_OFFSET_LAYER_IDS  0x3A0   /* scroll layer ids, not named in Slot2.h */
-#define SLOT2_LAYER_ID_NUM      12
+#define SLOT2_LAYER_ID_NUM      12      /* layerId[], then lineLayer and 0x3CC */
 
 /* Hide every scroll layer of the machine's layer id table. */
 __attribute__((section(".text.Slot2_hideLayerIds")))
 void Slot2_hideLayerIds(Slot2 *self)
 {
-    int *id = (int *)((char *)self + SLOT2_OFFSET_LAYER_IDS);
+    int *id = self->layerId;
     int i;
 
     for (i = SLOT2_LAYER_ID_NUM - 1; i >= 0; i--) {
@@ -43,20 +42,15 @@ void Slot2_hideLayerIds(Slot2 *self)
     }
 }
 
-typedef struct StepObj {
-    int unk00;
-    int step;                           /* 0x04 index into the handler table */
-} StepObj;
-
 /* Call the handler for the current step (8 byte entries: short delta, handler at +4), then run the shared update. */
 __attribute__((section(".text.Slot2_dispatchStep")))
-void Slot2_dispatchStep(StepObj *self)
+void Slot2_dispatchStep(DogRace *self)
 {
     int i = self->step;
     short off = *(short *)(D_003BE528 + i * 8);
     void (*fn)() = *(void (**)())(D_003BE528 + i * 8 + 4);
     fn((int)self + off);
-    func_001EC088((DogRace *)self);
+    func_001EC088(self);
 }
 
 /* Task body: call the stored function (with its argument when kind is 1), then end the task. */

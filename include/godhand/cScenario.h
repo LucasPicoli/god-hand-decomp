@@ -20,6 +20,8 @@
 
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/cRoomSave.h"
+#include "godhand/cVecType.h"
 
 struct cOmBase;
 
@@ -45,23 +47,20 @@ typedef struct cScenarioTaskData {
     int owner;                    /* 0x4 */
 } cScenarioTaskData;
 
-/* The room script the scenario runs. */
-typedef struct cScenarioScript {
-    char unk00[0xC];
-    void (*move)(void);           /* 0x0C run every frame by cScenario_move */
-} cScenarioScript;
-
 typedef struct cScenario {
-    char unk00[0x14];
+    cVec pos;                     /* 0x00 where to come back to after the extra game or a battle */
+    float angle;                  /* 0x10 the heading there */
     unsigned char extraGame;      /* 0x14 the extra game is running */
-    char unk15[0x1A - 0x15];
+    char unk15;
+    unsigned short roomNo;        /* 0x16 the room to come back to */
+    char unk18[2];
     unsigned char unk1A;          /* 0x1A nonzero: func_002BFC80 keeps level points, gold, vital,
                                    * the heat gauge and God items over the checkpoint load */
     char unk1B[0x1C - 0x1B];
     cTaskManager task;            /* 0x1C script steps; flags holds SCENARIO_F_* */
     char unk50[4];
     cScenarioTaskData taskData[16]; /* 0x54 one per task slot, cleared at start */
-    cScenarioScript *script;      /* 0xD4 */
+    cRoomSaveRow *script;         /* 0xD4 the room's row of D_003C26C0 */
     unsigned short upCutNo;       /* 0xD8 execUpCut: cut number */
     char unkDA[2];
     int upCutCam;                 /* 0xDC execUpCut: camera data, 0 for none */
@@ -139,16 +138,13 @@ int cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name);
 void cScenario_setOmBreak(cScenario *self, const char *name);
 void cScenario_setOmBreak_2C5318(cScenario *self, long name);
 
-/* The head of cScenario as the two functions below declare it. */
-struct RoomJumpTarget;
 /* Leave the extra game (0017d6b0.c). */
-void cScenario_endExtraGame(struct RoomJumpTarget *target);
+void cScenario_endExtraGame(cScenario *target);
 /* Leave the Kurohuku battle (event/cScenario.c). */
-void cScenario_endKurohukuBattle(struct RoomJumpTarget *target);
+void cScenario_endKurohukuBattle(cScenario *target);
 
-struct RoomObjList;
 /* Calls a room start makes on D_003C2F84 (002c32f0.c, 002c2138.c, 002bb1f0.c). */
-void func_002C32F0(struct RoomObjList *o);
+void func_002C32F0(cScenario *o);
 void ResetActorState_2C3440(void *a0);
 void ClearInputState_2C33D8(void *a0);
 

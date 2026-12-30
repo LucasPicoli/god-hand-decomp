@@ -7,6 +7,7 @@
 #include "godhand/mtx.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/drawPrim.h"
+#include "godhand/Poker.h"
 
 extern float *CallThenReturnPlusB0_002B6420_2B61B0(cNode *node);
 extern float *func_002B6328(cNode *node);
@@ -14,34 +15,30 @@ extern float *func_002B6328(cNode *node);
 #define SLIDE_OFFSET_X  (-0xDC)         /* x offset of the panel when hidden */
 #define SLIDE_FRAMES    10
 
+#define SLIDE_ELEM      19              /* Poker elem[] that slides, at 0x994 */
 #define PANEL_HIDE      0               /* any unknown mode hides too */
 #define PANEL_SHOW      1
 #define PANEL_SLIDE_OUT 2
 #define PANEL_SLIDE_IN  3
 
-typedef struct Panel1DE7C8 {
-    char unk000[0x994];
-    CustomIDWork panel;                 /* 0x994 */
-} Panel1DE7C8;
-
 /* Moves the panel by mode: PANEL_SHOW puts it in place, PANEL_SLIDE_OUT and
  * PANEL_SLIDE_IN slide it, anything else hides it at once. */
 __attribute__((section(".text.Panel_slide")))
-void Panel_slide(Panel1DE7C8 *self, unsigned char mode)
+void Panel_slide(Poker *self, unsigned char mode)
 {
     switch (mode) {
     case PANEL_HIDE:
     default:
-        CustomIDWork_SetOffsetPosX(&self->panel, SLIDE_OFFSET_X);
+        CustomIDWork_SetOffsetPosX(&self->elem[SLIDE_ELEM], SLIDE_OFFSET_X);
         break;
     case PANEL_SHOW:
-        CustomIDWork_SetOffsetPosX(&self->panel, 0);
+        CustomIDWork_SetOffsetPosX(&self->elem[SLIDE_ELEM], 0);
         break;
     case PANEL_SLIDE_OUT:
-        CustomIDWork_SetMoveOffsetPosX(&self->panel, SLIDE_OFFSET_X, 0, SLIDE_FRAMES);
+        CustomIDWork_SetMoveOffsetPosX(&self->elem[SLIDE_ELEM], SLIDE_OFFSET_X, 0, SLIDE_FRAMES);
         break;
     case PANEL_SLIDE_IN:
-        CustomIDWork_SetMoveOffsetPosX(&self->panel, 0, SLIDE_OFFSET_X, SLIDE_FRAMES);
+        CustomIDWork_SetMoveOffsetPosX(&self->elem[SLIDE_ELEM], 0, SLIDE_OFFSET_X, SLIDE_FRAMES);
         break;
     }
 }

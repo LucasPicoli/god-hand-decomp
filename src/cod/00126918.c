@@ -14,6 +14,7 @@
 #include "godhand/mtx.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/padWork.h"
+#include "godhand/cIDBaseScreen.h"
 
 extern void Forward33F690_325DD8(void);
 extern void cSnd_flushPendingSe(cSnd *self);
@@ -114,16 +115,10 @@ void SlotIds_sendSetup(SlotIds *self)
 
 #define BLEND_CUR_MAX  0x23             /* highest valid cur value */
 
-typedef struct BlendSetup {
-    char unk000[0x422];
-    short cur;                          /* 0x422 current entry, 0..0x23 */
-    char unk424[0xAC];
-    unsigned short extra;               /* 0x4D0 */
-} BlendSetup;
-
 /* Load the three tables and the default table, then store `start - 1` as the current entry (clamped to 0..0x23; before the first entry wraps to num - 1). */
 __attribute__((section(".text.BlendSetup_load")))
-void BlendSetup_load(BlendSetup *self, void *tblA, void *tblB, void *tblC, short num, unsigned short start)
+void BlendSetup_load(cIDBaseScreen *self, void *tblA, void *tblB, void *tblC, short num,
+                     unsigned short start)
 {
     int idx;
 
@@ -139,7 +134,7 @@ void BlendSetup_load(BlendSetup *self, void *tblA, void *tblB, void *tblC, short
     } else {
         self->cur = idx;
     }
-    self->extra = D_003BD70C;
+    self->timer = D_003BD70C;
 }
 
 #define COMBO_ENTRY_WORDS  5            /* 0x14 bytes */

@@ -77,7 +77,7 @@ void ColiseumBattle_spawnWave(ColiseumBattle *self) {
         self->phase = self->phase + 1;
         break;
     case 1:
-        if (self->unkB88 >= 2) {
+        if (self->downNum >= 2) {
             act[0][0] = 2;
             cEmWrap_StartAction(act[0]);
             act[2][0] = 3;

@@ -59,7 +59,7 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
     self->state = 0;
     self->unk0C = 0;
     t = ColiseumBattle_CountLiveEnemies(self);
-    self->unkB88 = 0;
+    self->downNum = 0;
     self->enemyNum = t;
     ColiseumBattle_ApplyRingRules(self);
     if (self->ring.timeLimit != 0) ColiseumBattle_SetCountdown(self);

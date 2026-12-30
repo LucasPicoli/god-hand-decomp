@@ -12,19 +12,10 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cScenario.h"
 
-/* A room-jump return record: the position and heading to come back to, and the room. */
-typedef struct RoomJumpTarget {
-    cVec pos;                   /* 0x00 */
-    float angle;                /* 0x10 */
-    unsigned char pending;      /* 0x14 */
-    char unk15;
-    unsigned short roomNo;      /* 0x16 */
-} RoomJumpTarget;
-
 #define GAMEWORK_F_EXTRA_GAME   0x8000000   /* flags: an extra game is running */
 
 extern void cSaveManager_setCheckPoint(cSaveSlot *dst, int a1, int a2, int a3);
-extern void cScenario_beginRoomJump_2C4548(RoomJumpTarget *self, int room, float angle, void *pos,
+extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angle, void *pos,
                                            int a3, unsigned int t0, int t1);
 
 typedef cVec *(*PosFn)(void *);
@@ -34,14 +25,14 @@ static __inline__ cVec *objPos(cGameObj *o) { return CVCALL_FN(o, 16, PosFn)(CVC
 static __inline__ cVec *objRot(cGameObj *o) { return CVCALL_FN(o, 17, PosFn)(CVCALL_THIS(o, 17)); }
 
 __attribute__((section(".text.cScenario_beginExtraGame")))
-void cScenario_beginExtraGame(RoomJumpTarget *self, unsigned short no, cVec *pos, float angle)
+void cScenario_beginExtraGame(cScenario *self, unsigned short no, cVec *pos, float angle)
 {
     float v[4];
     GameWork *g;
 
-    if (self->pending != 0) return;
+    if (self->extraGame != 0) return;
     cEmManage_ReleaseEmAll(&D_005864F0);
-    self->pending = 1;
+    self->extraGame = 1;
     g = &D_007474A0;
     self->roomNo = g->room;
     /* The do-while(0) block gives the room number one more reference so it takes $s0 ahead of self,
@@ -49,8 +40,7 @@ void cScenario_beginExtraGame(RoomJumpTarget *self, unsigned short no, cVec *pos
     do {
         cVec_copy3(&self->pos, objPos(Getplayer()));
         self->angle = objRot(Getplayer())->y;
-        /* (cScenario *): RoomJumpTarget is this file's own type for the cScenario */
-        cScenario_runRoomExitFunc((cScenario *)self);
+        cScenario_runRoomExitFunc(self);
         cSaveManager_setCheckPoint(D_003C264C, 0, 0, 0);
         g->flags |= GAMEWORK_F_EXTRA_GAME;
         VU0_LQC2(4, pos, 0);

@@ -2,6 +2,9 @@
 #ifndef GODHAND_SCROLLLAYER_H
 #define GODHAND_SCROLLLAYER_H
 
+/* Indices of five mark layers, copied whole from rodata. */
+typedef struct { int w[5]; } MarkTbl;
+
 /* Shows (on != 0) or hides layer id. */
 void displayScrollLayer(int id, int on);
 

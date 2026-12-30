@@ -6,6 +6,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/ColiseumBattle.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
@@ -14,37 +15,28 @@ extern void cEmWrap_StartAction(void *wrap);
 
 #define ARENA_WAIT_FRAMES  0x12C
 
-typedef struct ArenaEm {
-    char unk000[0xB8C];
-    int waveNum;                        /* 0xB8C waves started */
-    char unkB90[4];
-    int introStep;                      /* 0xB94 */
-    char unkB98[8];
-    int timer;                          /* 0xBA0 frames left to wait */
-} ArenaEm;
-
-extern void ColiseumBattle_DefeatAllEnemies(ArenaEm *self);
-extern int ColiseumBattle_CountLiveEnemies(ArenaEm *self);
+extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
+extern int ColiseumBattle_CountLiveEnemies(ColiseumBattle *self);
 
 __attribute__((section(".text.ArenaEm_stepWave")))
-void ArenaEm_stepWave(ArenaEm *self)
+void ArenaEm_stepWave(ColiseumBattle *self)
 {
     char buf[0x10];
-    switch (self->introStep) {
+    switch (self->phase) {
     case 0:
         ColiseumBattle_DefeatAllEnemies(self);
-        self->timer = ARENA_WAIT_FRAMES;
-        self->introStep = self->introStep + 1;
+        self->phaseTimer = ARENA_WAIT_FRAMES;
+        self->phase = self->phase + 1;
         break;
     case 1:
-        if (ColiseumBattle_CountLiveEnemies(self) == 0 || self->timer == 0) {
+        if (ColiseumBattle_CountLiveEnemies(self) == 0 || self->phaseTimer == 0) {
             buf[0] = 2;
             cEmSetParam_setEm(&D_00586AB0, 2);
             cEmWrap_StartAction(buf);
-            self->waveNum = self->waveNum + 1;
-            self->introStep = self->introStep + 1;
+            self->enemyNum = self->enemyNum + 1;
+            self->phase = self->phase + 1;
         } else {
-            self->timer = self->timer - 1;
+            self->phaseTimer = self->phaseTimer - 1;
         }
         break;
     }

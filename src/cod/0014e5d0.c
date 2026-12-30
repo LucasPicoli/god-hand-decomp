@@ -9,6 +9,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/Slot1.h"
 
 extern void WakeupThread(int tid);
 extern void cTaskWork_kill(cTaskWork *self);
@@ -181,47 +182,28 @@ Box *Box_growToContain(Box *self, Box *other)
     return self;
 }
 
-/* A screen that owns eight scroll layers and two game objects (0x4B0 and 0x4B4). */
-typedef struct LayerScreen {
-    char unk000[0x54];
-    int flags;                  /* 0x054 bit 0x200: layers shown */
-    char unk058[0x454 - 0x58];
-    int layer454;               /* 0x454 scroll layer ids */
-    int layer458;
-    int layer45C;
-    int layer460;
-    char unk464[0x484 - 0x464];
-    int layer484;
-    int layer488;
-    char unk48C[0x4B0 - 0x48C];
-    cGameObj *objA;             /* 0x4B0 */
-    cGameObj *objB;             /* 0x4B4 */
-} LayerScreen;
-
-
-
 /* LayerScreen_hideLayers: with both objects present, hide every layer and clear the shown flag; for sel 1 also
  * zero the objects' x positions and show the two main layers again. */
 __attribute__((section(".text.LayerScreen_hideLayers")))
-void LayerScreen_hideLayers(LayerScreen *self, unsigned char sel)
+void LayerScreen_hideLayers(Slot1 *self, unsigned char sel)
 {
     if (sel < 2) {
         if (self->objA == 0) return;
         if (self->objB == 0) return;
-        displayScrollLayer(self->layer454, 0);
-        displayScrollLayer(self->layer458, 0);
-        displayScrollLayer(self->layer45C, 0);
-        displayScrollLayer(self->layer460, 0);
-        displayScrollLayer(self->layer484, 0);
-        displayScrollLayer(self->layer488, 0);
-        self->flags &= ~0x200;
+        displayScrollLayer(self->layer[0x15], 0);
+        displayScrollLayer(self->layer[0x16], 0);
+        displayScrollLayer(self->layer[0x17], 0);
+        displayScrollLayer(self->layer[0x18], 0);
+        displayScrollLayer(self->layer[0x21], 0);
+        displayScrollLayer(self->layer[0x22], 0);
+        self->endFlag &= ~0x200;
         if (sel == 0) return;
         if (sel == 1) {
             self->objA->pos->x = 0.0f;
             self->objB->pos->x = 0.0f;
-            displayScrollLayer(self->layer454, 1);
-            displayScrollLayer(self->layer484, 1);
-            self->flags |= 0x200;
+            displayScrollLayer(self->layer[0x15], 1);
+            displayScrollLayer(self->layer[0x21], 1);
+            self->endFlag |= 0x200;
         }
     }
 }

@@ -94,8 +94,8 @@ typedef struct ColiseumBattle {
     char unk58[8];
     char ui[COLISEUM_UI_SIZE];  /* 0x060 embedded result UI object */
     ColiseumRing ring;          /* 0xB60 */
-    int unkB88;                 /* 0xB88 */
-    int enemyNum;               /* 0xB8C live enemies at the start */
+    int downNum;                /* 0xB88 enemies knocked down: enemyNum less the live ones */
+    int enemyNum;               /* 0xB8C enemies spawned so far */
     int unkB90;                 /* 0xB90 */
     int phase;                  /* 0xB94 */
     float countdown;            /* 0xB98 frames left on the clock */
@@ -107,7 +107,10 @@ typedef struct ColiseumBattle {
     char unkBB0[0x20];
     unsigned char vec[9][16];   /* 0xBD0 cleared by the constructor */
     int unkC60;
-    int unkC64[30];             /* 0xC64 cleared by Initialize; [0..2] wave enemy entries */
+    union {                     /* 0xC64 cleared by Initialize */
+        int unkC64[30];         /* wave enemy entries */
+        char *piece[30];        /* objects the ring hooks create */
+    };
 } ColiseumBattle;
 
 extern ColiseumEmNode *D_005869F0;      /* live enemy list head */

@@ -8,6 +8,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/rand.h"
 #include "godhand/roomStart.h"
+#include "godhand/cSubScrMap.h"
 
 extern void ModeObj_pollInputBits(void *self);
 extern void func_00164238(void *self);
@@ -19,16 +20,11 @@ extern void func_001643F8(void *self);
 #define SCREEN_PHASE_RUN2   2           /* 2 and 3 */
 #define SCREEN_PHASE_RUN3   3
 
-typedef struct Screen164140 {
-    char unk00[0x64];
-    unsigned char phase;                /* 0x64 */
-} Screen164140;
-
 /* Runs the update for the screen's current phase. */
 __attribute__((section(".text.ModeObj_updatePhase")))
-void ModeObj_updatePhase(Screen164140 *self)
+void ModeObj_updatePhase(cSubScrMap *self)
 {
-    switch (self->phase) {
+    switch (self->obj.sel) {
     case SCREEN_PHASE_POLL:
         ModeObj_pollInputBits(self);
         break;

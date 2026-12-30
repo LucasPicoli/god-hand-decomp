@@ -21,8 +21,8 @@ void func_002B1890(Panel *self)
     font = &D_005E7510;
     spr = &D_005E75A0;
     w = font->sizeW + self->frameW * 24.0f;
-    x0 = (float)(short)self->savedX - 12.0f;
-    y0 = (float)(short)self->savedY - 12.0f;
+    x0 = (float)self->savedX - 12.0f;
+    y0 = (float)self->savedY - 12.0f;
     h = font->sizeH + self->frameH * 24.0f;
     spr->cell = D_003C2478;
     x1 = x0 + 21.0f;

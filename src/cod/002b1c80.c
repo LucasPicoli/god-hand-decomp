@@ -42,17 +42,17 @@ void func_002B1C80(Panel *m)
     cMessDrawFont_setDrawCounter(&D_005E7510, m->unk84, m->unk68);
     func_002ACC28(&D_005E7510, 4, 0);
     if (m->kind == 2) {
-        cMessDrawFont_setDrawPos(&D_005E7510, 0, (float)(short)m->curX, (float)(short)m->curY);
+        cMessDrawFont_setDrawPos(&D_005E7510, 0, (float)m->curX, (float)m->curY);
         func_002AF698(&D_005E7510, m->scaleA, m->scaleB);
         func_002AF668(&D_005E7510, (float)m->ofsX, (float)m->ofsY);
         func_002AF6A8(&D_005E7510, m->align, 0);
     } else if (m->kind == 3) {
-        cMessDrawFont_setDrawPos(&D_005E7510, 0, (float)(short)m->curX, (float)(short)m->curY);
+        cMessDrawFont_setDrawPos(&D_005E7510, 0, (float)m->curX, (float)m->curY);
         func_002AF698(&D_005E7510, m->scaleA, m->scaleB);
         func_002AF668(&D_005E7510, (float)m->ofsX, (float)m->ofsY);
         func_002AF6A8(&D_005E7510, 4, 0);
     } else {
-        cMessDrawFont_setDrawPos(&D_005E7510, 3, (float)(short)m->curX, (float)(short)m->curY);
+        cMessDrawFont_setDrawPos(&D_005E7510, 3, (float)m->curX, (float)m->curY);
         func_002AF6A8(&D_005E7510, 4, 0);
         if (D_00747A0C == 0)
             func_002AF698(&D_005E7510, 0.9f, 1.0f);

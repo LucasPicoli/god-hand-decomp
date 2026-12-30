@@ -56,15 +56,8 @@ typedef union cIDColor {
     unsigned char c[4];         /* r, g, b, a */
 } cIDColor;
 
-/* Scratch sprite-draw state that trans() builds once per frame (initialised
- * by cScrSpriteDraw_drawInit) and passes to the sprite draw methods. */
-typedef struct cIDBaseDraw {
-    char unk00[0x28];
-    int colorNo;                /* 0x28 colour table index */
-    int fontNo;                 /* 0x2C */
-    short unk30;                /* 0x30 cleared by trans() */
-    char unk32[0xE];
-} cIDBaseDraw;                  /* 0x40 */
+/* cScrSpriteDraw.h: the draw state trans() builds once per frame. */
+struct cScrSpriteDraw;
 
 typedef struct cIDBaseEnt cIDBaseEnt;
 typedef struct cIDBaseSrc cIDBaseSrc;
@@ -95,16 +88,30 @@ struct cIDBaseSrc {
     unsigned char b58;          /* 0x58 */
     signed char layer;          /* 0x59 */
     unsigned short h5A;         /* 0x5A */
-    char unk5C[4];
+    signed char uvStop;         /* 0x5C */
+    signed char unk5D;
+    signed char stopA;          /* 0x5E */
+    signed char stopC;          /* 0x5F */
     float f60;                  /* 0x60 */
-    char unk64;
+    signed char stopD;          /* 0x64 */
     signed char b65;            /* 0x65 */
     unsigned char kind;         /* 0x66 */
-    char unk67[9];
+    char unk67;
+    unsigned char uvMode;       /* 0x68 0 fwd, 1 ping-pong, 2 rev, 3 rev ping-pong */
+    unsigned char uvRate;       /* 0x69 frames per cell */
+    unsigned char uvCols;       /* 0x6A */
+    unsigned char uvRows;       /* 0x6B */
+    char unk6C[4];
     char partB[0xC0];           /* 0x70 */
-    char partA[0x84];           /* 0x130 */
-    char partC[0x64];           /* 0x1B4 */
-    char partD[0x64];           /* 0x218 */
+    char partA[0x80];           /* 0x130 */
+    short framesA;              /* 0x1B0 */
+    char unk1B2[2];
+    char partC[0x60];           /* 0x1B4 */
+    short framesC;              /* 0x214 */
+    char unk216[2];
+    char partD[0x60];           /* 0x218 */
+    short framesD;              /* 0x278 */
+    char unk27A[2];
     char partE[0x64];           /* 0x27C */
 };                              /* 0x2E0 */
 
@@ -203,9 +210,9 @@ void cIDBase_move(cIDBaseObj *self);
 void cIDBase_trans(cIDBaseObj *self);
 
 /* cIDBase_trans's draw routines for a number, a text and a texture entry. */
-void cIDBase_transSprite(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent);
+void cIDBase_transSprite(cIDBaseObj *self, struct cScrSpriteDraw *draw, cIDBaseEnt *ent);
 void cIDBase_transText(cIDBaseObj *self, cIDBaseEnt *ent);
-void cIDBase_transTex(cIDBaseObj *self, cIDBaseDraw *draw, cIDBaseEnt *ent);
+void cIDBase_transTex(cIDBaseObj *self, struct cScrSpriteDraw *draw, cIDBaseEnt *ent);
 
 /* The active entry whose id is `id`. With no entry table, or no such entry,
  * the spare entry at D_005CB300. */
@@ -239,7 +246,6 @@ void func_002AC9B8(cIDBaseObj *self, cIDBaseEnt *ent, unsigned short setBits);
 
 typedef char cIDBaseEnt_size_check[sizeof(cIDBaseEnt) == IDBASE_ENT_SIZE ? 1 : -1];
 typedef char cIDBaseSrc_size_check[sizeof(cIDBaseSrc) == IDBASE_SRC_SIZE ? 1 : -1];
-typedef char cIDBaseDraw_size_check[sizeof(cIDBaseDraw) == 0x40 ? 1 : -1];
 
 /* Re-initialise entry idx of an ID work (the record type is not known yet). */
 void cIDBase_initIDWork(void *a0, int idx);

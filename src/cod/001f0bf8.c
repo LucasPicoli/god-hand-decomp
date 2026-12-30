@@ -2,19 +2,15 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
+#include "godhand/ColiseumBattle.h"
 
 extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);   /* create one piece */
 
 #define PIECE_KIND  0x3EC
 
-typedef struct Obj1F0BF8 {
-    char unk000[0xC64];
-    char *piece[3];                     /* 0xC64 the three pieces */
-} Obj1F0BF8;
-
 /* Create three pieces at fixed offsets from the owner: (2.9, 0, 5.4), (3.0, 0, -4.55) and (-5.4, 0, -1.0), all with angle 0. */
 __attribute__((section(".text.Obj_spawnThreePieces")))
-void Obj_spawnThreePieces(Obj1F0BF8 *self)
+void Obj_spawnThreePieces(ColiseumBattle *self)
 {
     cVec v;
     float zero;

@@ -17,24 +17,16 @@ extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angl
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
 
-typedef struct RoomJumpTarget {
-    float pos[4];               /* 0x00 */
-    float angle;                /* 0x10 */
-    unsigned char pending;      /* 0x14 */
-    char unk15;
-    unsigned short roomNo;      /* 0x16 */
-} RoomJumpTarget;
-
 __attribute__((section(".text.cScenario_endExtraGame")))
-void cScenario_endExtraGame(RoomJumpTarget *target)
+void cScenario_endExtraGame(cScenario *target)
 {
     float pos[4];
     unsigned short room;
     float angle;
     int dead;
 
-    if (target->pending == 1) {
-        target->pending = 0;
+    if (target->extraGame == 1) {
+        target->extraGame = 0;
         room = target->roomNo;
         VU0_LQC2(4, target, 0);
         VU0_SQC2(4, pos, 0);

@@ -113,14 +113,14 @@ extern void cIDBase_transPanel(cIDBaseObj *self, cIDBaseEnt *ent);
 __attribute__((section(".text.cIDBase_trans")))
 void cIDBase_trans(cIDBaseObj *self)
 {
-    int draw[0x10];
+    cScrSpriteDraw draw;
     int layer;
     int i;
 
     if (self->hide != 0) return;
     if (self->ent == 0) return;
-    cScrSpriteDraw_drawInit((cScrSpriteDraw *)draw); /* draw holds the 0x34-byte draw state */
-    ((cIDBaseDraw *)draw)->unk30 = 0;
+    cScrSpriteDraw_drawInit(&draw);
+    draw.clip = 0;
     if (self->packed != 0) {
         char *g = (char *)&D_007474A0;
         int mode = *(int *)(g + 0x56C);
@@ -165,7 +165,7 @@ void cIDBase_trans(cIDBaseObj *self)
             if (flags & m27) continue;
             switch (ent->kind) {
             case IDENT_KIND_SPRITE:
-                cIDBase_transSprite(self, (cIDBaseDraw *)draw, ent);
+                cIDBase_transSprite(self, &draw, ent);
                 break;
             case IDENT_KIND_TEXT:
                 cIDBase_transText(self, ent);
@@ -177,7 +177,7 @@ void cIDBase_trans(cIDBaseObj *self)
                 cIDBase_transPanel(self, ent);
                 break;
             default:
-                cIDBase_transTex(self, (cIDBaseDraw *)draw, ent);
+                cIDBase_transTex(self, &draw, ent);
                 break;
             }
         }

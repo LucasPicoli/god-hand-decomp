@@ -198,8 +198,6 @@ void WayPoints_initTable(void *a0, int a1)
 /* Blink counter of the five mark layers: once armed (bit 15), count frames; after 8 frames rewrite the blink word (flip bit 14, keep the select bits 11 to 13) and show the select-th layer on or off with the on bit, or hide all five. */
 
 
-#define SLOT2_OFFSET_BLINK2   0x3E8     /* blink word, not named in Slot2.h */
-#define SLOT2_OFFSET_MARKS    0x3A0     /* layer ids, not named in Slot2.h */
 #define BLINK_ARMED    0x8000
 #define BLINK_ON       0x4000
 #define BLINK_SELECT   0x3800
@@ -207,22 +205,19 @@ void WayPoints_initTable(void *a0, int a1)
 #define BLINK_DELAY    8
 #define MARK_NUM       5
 
-typedef struct { int w[MARK_NUM]; } MarkTbl;
-
 extern MarkTbl D_0042BAF0;              /* layer index of each mark */
 
 
 __attribute__((section(".text.Slot2_blinkMarkSet")))
 void Slot2_blinkMarkSet(Slot2 *self)
 {
-    unsigned short *blink = (unsigned short *)((char *)self + SLOT2_OFFSET_BLINK2);
+    unsigned short *blink = &self->markFlag[4];
     unsigned int v = *blink;
     MarkTbl tbl;
     unsigned short w;
     int sel;
     int i;
     int *p;
-    char *layers;
 
     if (v & BLINK_ARMED) {
         v = v + 1;
@@ -233,18 +228,16 @@ void Slot2_blinkMarkSet(Slot2 *self)
             sel = (w >> 11) & 7;
             *blink = w;
             if (w & BLINK_ON) {
-                layers = (char *)self + SLOT2_OFFSET_MARKS;
                 i = 0;
                 p = tbl.w;
                 for (; i < MARK_NUM; i++) {
-                    displayScrollLayer(*(int *)(layers + (*p << 2)), i == sel);
+                    displayScrollLayer(self->layerId[*p], i == sel);
                     p++;
                 }
             } else {
-                layers = (char *)self + SLOT2_OFFSET_MARKS;
                 p = tbl.w;
                 for (i = MARK_NUM - 1; i >= 0; i--) {
-                    displayScrollLayer(*(int *)(layers + (*p << 2)), 0);
+                    displayScrollLayer(self->layerId[*p], 0);
                     p++;
                 }
             }

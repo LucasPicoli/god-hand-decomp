@@ -10,6 +10,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/Slot1.h"
 
 extern void func_001DEE60(void *ui, int sub, int on);
 
@@ -54,14 +55,6 @@ EnemyRec *EnemyBase_constructAimQuad(EnemyRec *self)
 
 /* sn-2.95.3-136 */
 
-/* The scroll-layer mark at 0x4C0 of the Slot2 object; the fields are not in Slot2.h yet. */
-typedef struct Slot2Mark {
-    char unk00[0x480];
-    int markLayer;                      /* 0x480 layer shown for this mark */
-    char unk484[0x4C0 - 0x484];
-    unsigned short markFlag;            /* 0x4C0 bit 15 = start lit, bit 14 = on */
-} Slot2Mark;
-
 #define MARK_BLINK   0x8000     /* markFlag: start lit, counting */
 #define MARK_ON      0x4000     /* markFlag: line shown */
 #define MARK_COUNT   0x3FFF     /* markFlag: frames since the last flip */
@@ -70,19 +63,19 @@ typedef struct Slot2Mark {
 
 /* Mark at 0x4C0, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
 __attribute__((section(".text.Slot1_updateMarkAt4C0")))
-void Slot1_updateMarkAt4C0(Slot2Mark *self) {
-    unsigned int flag = self->markFlag;
+void Slot1_updateMarkAt4C0(Slot1 *self) {
+    unsigned int flag = self->markFlag4C0;
     if (flag & MARK_BLINK) {
         unsigned short next;    /* short: the store keeps retail's andi 0xFFFF */
         flag = flag + 1;
-        self->markFlag = flag;
+        self->markFlag4C0 = flag;
         if ((flag & MARK_COUNT) >= MARK_PERIOD) {
             next = (~flag & MARK_ON) | (flag & MARK_KEEP) | MARK_BLINK;
-            self->markFlag = next;
+            self->markFlag4C0 = next;
             if (next & MARK_ON) {
-                displayScrollLayer(self->markLayer, 1);
+                displayScrollLayer(self->layer[0x20], 1);
             } else {
-                displayScrollLayer(self->markLayer, 0);
+                displayScrollLayer(self->layer[0x20], 0);
             }
         }
     }

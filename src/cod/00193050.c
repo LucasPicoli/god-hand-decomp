@@ -9,13 +9,7 @@
 
 extern void cSnd_CheckSeEnd(cSnd *snd, int handle);
 
-/* The jump table: groups of 0x30-byte records, found through a header at the table address. */
-typedef struct RecGroup {
-    char unk00[2];
-    unsigned char count;                /* 0x02 records in the group */
-    unsigned char first;                /* 0x03 index of the group's first record */
-} RecGroup;
-
+/* The jump table: 0x30-byte records, found through a header at the table address. */
 typedef struct RecTable {
     char unk00[8];
     int recOfs;                         /* 0x08 byte offset of the record array */
@@ -29,7 +23,7 @@ typedef struct RecTable {
 __attribute__((section(".text.cRoomJump_getRecord")))
 void *cRoomJump_getRecord(cRoomJump *self, unsigned short group, unsigned char n)
 {
-    RecGroup *grp = cRoomJump_findRecord(self, group);
+    RoomJumpRec *grp = cRoomJump_findRecord(self, group);
     char *rec = 0;
     if (grp != 0 && n < grp->count) {
         char *tbl = (char *)self->tbl;

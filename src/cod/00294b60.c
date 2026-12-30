@@ -14,7 +14,7 @@ void cEmSetParam_rewriteDataSet(cEmSetParam *self, cEmSetFile *file)
 __attribute__((section(".text.cEmSetParam_updateSetDataVital")))
 void cEmSetParam_updateSetDataVital(cEmSetParam *self, int id, int vital)
 {
-    cEmSetEntry *entry = cRoomSave_findEm(&D_005E8658, id);
+    cRoomSaveEm *entry = cRoomSave_findEm(&D_005E8658, id);
 
     if (entry != 0) {
         if (vital > 0)

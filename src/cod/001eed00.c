@@ -108,12 +108,12 @@ void ColiseumBattle_Update(ColiseumBattle *self)
     case 4:
         alive = ColiseumBattle_CountLiveEnemies(self);
         /* int-pointee store: keeps this ahead of the D_00747A84 load, as retail orders them */
-        *(int *)&self->unkB88 = self->enemyNum - alive;
+        *(int *)&self->downNum = self->enemyNum - alive;
         bits = D_00747A84;
         if (((bits >> 6) % 2UL) != 0UL) {
-            CustomID_setNumberAndShow(self->ui, self->ring.unk0A - self->unkB88, 0);
+            CustomID_setNumberAndShow(self->ui, self->ring.unk0A - self->downNum, 0);
         } else {
-            CustomID_setNumberAndShow(self->ui, self->ring.unk0A - self->unkB88, 1);
+            CustomID_setNumberAndShow(self->ui, self->ring.unk0A - self->downNum, 1);
         }
         D_003BE710[self->ring.ringNo].pfn((char *)self + D_003BE710[self->ring.ringNo].delta);
         player = Getplayer();
@@ -126,7 +126,7 @@ void ColiseumBattle_Update(ColiseumBattle *self)
         }
         if (self->ring.timeLimit != 0) {
             if (self->countdown != 0.0f) {
-                if (self->unkB88 >= self->ring.unk0A) {
+                if (self->downNum >= self->ring.unk0A) {
                     ColiseumBattle_PlCtrlOff(self, 1);
                     self->timer = 0x3C;
                     self->state = self->state + 1;
@@ -139,7 +139,7 @@ void ColiseumBattle_Update(ColiseumBattle *self)
                 player->hitFlash = 1800.0f;
                 self->state = self->state + 2;
             }
-        } else if (self->unkB88 >= self->ring.unk0A) {
+        } else if (self->downNum >= self->ring.unk0A) {
             ColiseumBattle_PlCtrlOff(self, 1);
             player->hitFlash = 1800.0f;
             self->timer = 0x3C;

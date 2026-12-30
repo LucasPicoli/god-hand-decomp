@@ -1,5 +1,5 @@
 /* sn-2.95.3-136: func_001F20F8, coliseum wave step: defeat every enemy, then whenever the ring
- * is clear, spawn the next of four waves 45 frames apart while unkB88 is below ring.unk0A. */
+ * is clear, spawn the next of four waves 45 frames apart while downNum is below ring.unk0A. */
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/roomStart.h"
@@ -41,7 +41,7 @@ void func_001F20F8(ColiseumBattle *self)
         COLISEUM_PHASE(self) += 1;
         break;
     case 1:
-        if (self->unkB88 >= self->ring.unk0A)
+        if (self->downNum >= self->ring.unk0A)
             break;
         if (ColiseumBattle_CountLiveEnemies(self) != 0)
             break;

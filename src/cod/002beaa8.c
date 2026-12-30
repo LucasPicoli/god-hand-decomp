@@ -3,11 +3,6 @@
 #include "godhand/cDoor.h"
 
 /* The room jump table cRoomJump.tbl points at: a count, then count 4-byte records. */
-typedef struct RoomJumpRec {
-    unsigned short id;                  /* 0x00 jump point id */
-    unsigned short unk02;
-} RoomJumpRec;                          /* 0x04 */
-
 typedef struct RoomJumpTbl {
     unsigned int count;                 /* 0x00 */
     char unk04[0xC];

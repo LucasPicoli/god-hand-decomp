@@ -3,6 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/capVu0.h"
 #include "godhand/cCamera.h"
+#include "godhand/ColiseumBattle.h"
 
 /* sn-2.95.3-136, fp_hazard_rules=mtc1 */
 
@@ -49,14 +50,9 @@ extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);     /*
 #define RING_OBJ      0x3EC
 #define DEG_TO_RAD    0.017453292f
 
-typedef struct RingOwner {
-    char unk000[0xC64];
-    char *piece[RING_NUM];              /* 0xC64 the pieces placed on the ring */
-} RingOwner;
-
 /* Place six pieces (object 0x3EC) evenly on a circle of radius 8 around the origin and keep them in the owner. */
 __attribute__((section(".text.Ring_spawnSixPieces")))
-void Ring_spawnSixPieces(RingOwner *self) {
+void Ring_spawnSixPieces(ColiseumBattle *self) {
     int i;
     for (i = 0; i < RING_NUM; i++) {
         cVec pos;

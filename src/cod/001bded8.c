@@ -42,28 +42,16 @@ void ChildOwner_releaseChild(ChildOwner *self)
 }
 
 /* State 5 of the screen-corner panel: set three screen points, then rebuild the layout. */
-typedef struct CornerPanel {
-    char unk00[0xA4];
-    unsigned char state;                /* 0xA4 switch index of the panel update */
-    char unkA5;
-    short x0;                           /* 0xA6 */
-    short y0;                           /* 0xA8 */
-    short x1;                           /* 0xAA */
-    short y1;                           /* 0xAC */
-    short x2;                           /* 0xAE */
-    short y2;                           /* 0xB0 */
-} CornerPanel;
-
 __attribute__((section(".text.CornerPanel_setPointsState5")))
-void CornerPanel_setPointsState5(CornerPanel *self)
+void CornerPanel_setPointsState5(Panel *self)
 {
-    self->x0 = 0x100;
-    self->y0 = 0x144;
+    self->savedX = 0x100;
+    self->savedY = 0x144;
     self->x1 = 0x1E0;
     self->y1 = 0x78;
-    self->x2 = 0x100;
-    self->y2 = 0x144;
-    func_002B1C80((Panel *)self); /* (Panel *): CornerPanel is this file's own type for the Panel */
+    self->curX = 0x100;
+    self->curY = 0x144;
+    func_002B1C80(self);
 }
 
 /* Run the step for the current state byte at 0x02: state 0 or state 1. */
