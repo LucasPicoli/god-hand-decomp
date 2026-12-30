@@ -94,7 +94,7 @@ void __sjthrow(void)
 
 /* Run cleanups on the dynamic cleanup stack for the current dynamic handler, then pop the handler
  * off the dynamic handler stack, and then throw. */
-__attribute__((section(".text.__sjthrow")))
+__attribute__((section(".text.__sjpopnthrow")))
 void __sjpopnthrow(void)
 {
     struct eh_context *eh = (*get_eh_context)();
@@ -140,7 +140,7 @@ void __sjpopnthrow(void)
 }
 
 /* Support code for all exception region-based exception handling. */
-__attribute__((section(".text.__sjthrow")))
+__attribute__((section(".text.__eh_rtime_match")))
 int __eh_rtime_match(void *rtime)
 {
     void *info;
