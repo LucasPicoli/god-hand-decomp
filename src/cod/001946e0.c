@@ -6,6 +6,7 @@
 #include "godhand/eeKernel.h"
 #include "godhand/cEvent.h"
 #include "godhand/cutCmd.h"
+#include "godhand/cMessage.h"
 #include "godhand/CustomIDPanel.h"
 
 extern void func_002FBED0(void *self);
@@ -171,25 +172,28 @@ void cOmBase_tickPhaseTable194558(cOmBase *self)
 
 extern unsigned int D_00747A84;         /* system flags */
 
+/* cast: this command's record goes on past ScriptCmd */
+#define CUT_FRM_REC(self) ((CutFrmRec *)(self)->cmd)
+
 /* Resolve the first and last cut and frame of the command (0xFF means the current cut). Returns 1 while the playing position is before the first cut and frame; 0 when no cutscene runs. */
 __attribute__((section(".text.CutFrameCmd_resolveBefore")))
-int CutFrameCmd_resolveBefore(CutFrmCmd *self)
+int CutFrameCmd_resolveBefore(cMessageWin *self)
 {
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-        : self->rec->first.b;
-    self->frameFirst = self->rec->firstFrame;
-    self->cutLast = (self->rec->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-        : self->rec->last.b;
-    self->frameLast = self->rec->lastFrame;
+    self->cutFirst = (CUT_FRM_REC(self)->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : CUT_FRM_REC(self)->first.b;
+    self->firstFrame = CUT_FRM_REC(self)->firstFrame;
+    self->cutLast = (CUT_FRM_REC(self)->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+        : CUT_FRM_REC(self)->last.b;
+    self->lastFrame = CUT_FRM_REC(self)->lastFrame;
     if (cEvent_getCutNo(&D_00586AF0) < self->cutFirst) {
         return 1;
     }
     {
         float now = cEvent_getCutFrame(&D_00586AF0);
-        if ((float)self->frameFirst <= now) {
+        if ((float)self->firstFrame <= now) {
             return 0;
         }
         return 1;

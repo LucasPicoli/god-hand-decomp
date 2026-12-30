@@ -36,32 +36,32 @@ cCollisionShape *cCollisionShape_construct(cCollisionShape *self, const struct c
     return self;
 }
 
-/* Reset an actor's motion state: flag it (bit 12 of 0x14), run func_002B22E0
- * with the animation id, store the mode byte and clear the work fields, set
- * the two ids to -1, run func_002B21F0 with the move number, then clear the
+/* Reset a message window's script state: flag it (bit 12 of 0x14), run func_002B22E0
+ * with the animation id, store the channel byte and clear the work fields, set
+ * codeNum and voiceId to -1, run func_002B21F0 with the move number, then clear the
  * four phase bytes at 0xC to 0xF. */
 #define ACT_FLAG_RESET  0x1000
 
-extern void func_002B22E0(ActorMove *self, int arg);
+extern void func_002B22E0(cMessageWin *self, int arg);
 
 __attribute__((section(".text.ActorMove_resetMotion")))
-void ActorMove_resetMotion(ActorMove *self, unsigned short move, unsigned char mode, int arg) {
+void ActorMove_resetMotion(cMessageWin *self, unsigned short move, unsigned char mode, int arg) {
     self->flags |= ACT_FLAG_RESET;
     func_002B22E0(self, arg);
-    self->mode = mode;
-    self->unk1C = 0;
+    self->channel = mode;
+    self->voice = 0;
     self->unk2D = 0;
-    self->unkB2 = 0;
-    self->unk2E = 0;
-    self->unk44 = 0;
-    self->unk4C = 0;
-    self->unk50 = 0;
-    self->idA = self->idB = -1;
+    self->count = 0;
+    self->hold = 0;
+    self->cutFirst = 0;
+    self->cutLast = 0;
+    self->lastFrame = 0;
+    self->codeNum = self->voiceId = -1;
     func_002B21F0(self, move);
-    self->phase0 = 0;
-    self->phase1 = 0;
-    self->phase2 = 0;
-    self->phase3 = 0;
+    self->mode = 0;
+    self->state = 0;
+    self->sub = 0;
+    self->unk0F = 0;
 }
 
 /* Start the stun effect: play sound 10 from the global sound object, set the

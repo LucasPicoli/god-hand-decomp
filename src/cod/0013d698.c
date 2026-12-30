@@ -239,7 +239,7 @@ void cIDBase_stepMoveAnim(cIDBaseObj *obj, cIDBaseEnt *ent)
 
 /* State 0 of the screen-corner panel: set three screen points, then rebuild the layout. */
 __attribute__((section(".text.CornerPanel_initState0")))
-void CornerPanel_initState0(Panel *self)
+void CornerPanel_initState0(cMessageWin *self)
 {
     self->savedX = 0x100;
     self->savedY = 0x182;

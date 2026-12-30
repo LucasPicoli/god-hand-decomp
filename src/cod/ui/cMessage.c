@@ -1,6 +1,5 @@
 #include "godhand/cMessage.h"
 extern cMessageWin *cMessage_searchWorkId(cMessage *self, unsigned short workId);
-extern cMessageWin *cMessage_releaseWin(cMessage *self, cMessageWin *win);
 /* Delete the window with this work id. 1 if it existed. */
 __attribute__((section(".text.cMessage_deleteWorkId")))
 int cMessage_deleteWorkId(cMessage *self, unsigned short workId)

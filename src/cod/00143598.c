@@ -85,7 +85,7 @@ typedef struct S2B21F0 {
 } S2B21F0;
 
 __attribute__((section(".text.func_002B21F0")))
-void func_002B21F0(ActorMove *self, unsigned short id) {
+void func_002B21F0(cMessageWin *self, unsigned short id) {
     char *s;
     char *msg;
     char *ruby;

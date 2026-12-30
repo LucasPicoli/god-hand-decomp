@@ -1,5 +1,6 @@
-/* sn-2.95.3-136: func_002B1C80, draw a message panel's text: skip the ruby records already past the
- * shown text, set the font up by the panel kind and draw it (twice, with the outline, unless kind 2). */
+/* sn-2.95.3-136: func_002B1C80, draw a message window's text: skip the ruby records already
+ * past the shown text, set the font up by the window kind and draw it (twice, with the outline,
+ * unless kind 2). */
 #include "godhand/cMessDrawFont.h"
 #include "godhand/messPanel.h"
 
@@ -19,7 +20,7 @@ extern void func_002AF6E0(char *f, int a);
 extern void func_002AF708(void *f, int a);
 
 __attribute__((section(".text.func_002B1C80")))
-void func_002B1C80(Panel *m)
+void func_002B1C80(cMessageWin *m)
 {
     unsigned short *r;
     long t;
@@ -31,15 +32,16 @@ void func_002B1C80(Panel *m)
     while ((r = m->ruby) != 0) {
         if (r[0] == 0xFFFF)
             m->ruby = 0;
-        else if (m->body + r[0] < m->bodyEnd)
+        else if (m->body + r[0] < m->nextCode)
             m->ruby = r + (r[2] + 3);
         else
             break;
     }
     cMessDrawFont_setEnvInit(&D_005E7510);
-    cMessDrawFont_setBodyData(&D_005E7510, m->body, m->bodyEnd, m->unk8C);
+    /* (int): setBodyData takes the command pointer as a word */
+    cMessDrawFont_setBodyData(&D_005E7510, m->body, m->nextCode, (int)m->cmd);
     cMessDrawFont_setRubyData(&D_005E7510, m->rubyTop, m->ruby);
-    cMessDrawFont_setDrawCounter(&D_005E7510, m->unk84, m->unk68);
+    cMessDrawFont_setDrawCounter(&D_005E7510, m->penB, m->timer);
     func_002ACC28(&D_005E7510, 4, 0);
     if (m->kind == 2) {
         cMessDrawFont_setDrawPos(&D_005E7510, 0, (float)m->curX, (float)m->curY);
@@ -63,7 +65,8 @@ void func_002B1C80(Panel *m)
     func_002AF6E0(&D_005E7510, 0);
     t = m->flags;
     if ((((unsigned long)t >> 5) & 1UL) == 1UL)  /* PANEL_F_COLOUR */
-        func_002AF708(&D_005E7510, m->unk94);
+        /* (short): the panel reads the word at 0x94 as a signed colour */
+        func_002AF708(&D_005E7510, (short)m->cursor);
     cMessDrawFont_draw(&D_005E7510, 0, 0);
     if (m->kind != 2) {
         func_002AF6E0(&D_005E7510, 1);

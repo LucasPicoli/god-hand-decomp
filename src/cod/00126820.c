@@ -16,34 +16,23 @@
 extern void func_002B2438(cMessageWin *win);
 extern unsigned int D_007474A8;
 
-/* Update every open message window unless the lock bit is set; a window of kind 7 is deleted. */
-
+/* Update every open message window unless the lock bit is set; a window in mode 7 is deleted. */
 
 #define MESS_LOCK        0x80000        /* D_00747A78 bit: windows frozen */
-#define MESS_KIND_ONESHOT  7            /* window kind that goes away after its update */
-
-/* The window past its link: the kind byte at 0x0C. */
-typedef struct cMessageWinKind {
-    cMessageWin base;                   /* 0x00 */
-    unsigned char kind;                 /* 0x0C */
-} cMessageWinKind;
-
-
-
-
+#define MESS_KIND_ONESHOT  7            /* window mode that goes away after its update */
 
 __attribute__((section(".text.cMessage_updateAll")))
 void cMessage_updateAll(cMessage *self) {
-    cMessageWinKind *win;
+    cMessageWin *win;
     if (D_00747A78 & MESS_LOCK) return;
-    win = (cMessageWinKind *)self->head;
+    win = self->head;
     while (win) {
-        func_002B2438(&win->base);
+        func_002B2438(win);
         /* xor spelling: retail tests with xori + branch, a plain == hoists the 7 into a register */
-        if ((win->kind ^ MESS_KIND_ONESHOT) == 0) {
-            win = (cMessageWinKind *)cMessage_releaseWin(self, &win->base);
+        if ((win->mode ^ MESS_KIND_ONESHOT) == 0) {
+            win = cMessage_releaseWin(self, win);
         } else {
-            win = (cMessageWinKind *)win->base.next;
+            win = win->next;
         }
     }
 }
@@ -147,45 +136,25 @@ void FileLoader_readWholeFile(FileLoader *self) {
     sceCdSync(0);
 }
 
-/* Message window: take one printable code at the read cursor, advance the pen and the cursor, drop two flags, redraw. */
-
-
+/* Message window: take the code at cmd, set the timer to cmdTime plus its ticks, note the next
+ * code, drop two flags, redraw. */
 
 #define MWIN_FLAG_A  0x2        /* flags bit cleared after a code is taken */
 #define MWIN_FLAG_B  0x4        /* flags bit cleared after a code is taken */
 
-/* The window past its link: kind, flags, pen, cursor. */
-typedef struct MessWin {
-    cMessageWin base;                   /* 0x00 */
-    char unk0C[8];
-    int flags;                          /* 0x14 */
-    char unk18[0x18];
-    unsigned char codeNum;              /* 0x30 codes taken so far */
-    char unk31[0x37];
-    int penA;                           /* 0x68 */
-    char unk6C[0x10];
-    unsigned short *nextCode;           /* 0x7C code after the one taken */
-    char unk80[4];
-    int penB;                           /* 0x84 */
-    char unk88[4];
-    unsigned short *cursor;             /* 0x8C read cursor */
-    int pen;                            /* 0x90 pen position before the code */
-} MessWin;
-
-
-
-extern void MessWin_closeIfNoEndCode(MessWin *self);
-extern void func_002B45E8(MessWin *self);
+extern void MessWin_closeIfNoEndCode(cMessageWin *self);
+extern void func_002B45E8(cMessageWin *self);
 
 __attribute__((section(".text.cMessageWin_takeCode")))
-int cMessageWin_takeCode(MessWin *self) {
+int cMessageWin_takeCode(cMessageWin *self) {
     int pen;
     int size;
-    pen = self->pen + cScriptCmd_getTicks(self->cursor);
-    size = cMessCommon_getCodeSize(*self->cursor);
-    self->penA = pen;
+    pen = self->cmdTime + cScriptCmd_getTicks(self->cmd);
+    size = cMessCommon_getCodeSize(self->cmd->code);
+    self->timer = pen;
     self->penB = pen;
-    self->nextCode = self->cursor + size;
+    /* cast: the script is also a stream of 16-bit codes */
+    self->nextCode = (unsigned short *)self->cmd + size;
     self->codeNum++;
     self->flags &= ~MWIN_FLAG_A;
     self->flags &= ~MWIN_FLAG_B;

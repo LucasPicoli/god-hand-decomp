@@ -169,8 +169,7 @@ void func_002A5EC0(cGame *self)
     func_0015FEE0(D_003BD930);
     func_00299860(D_00586C00);
     cFont_setMessageTextures(D_003C2380.font);
-    /* (struct MsgMgr *): cMessage_initWinList has its own type for the cMessage */
-    cMessage_initWinList((struct MsgMgr *)D_003C23A4);
+    cMessage_initWinList(D_003C23A4);
     /* (struct AtMgr *): func_002C0F90 has its own type for the cSceAtManager */
     func_002C0F90((struct AtMgr *)&D_005FEA60);
     cActionButton_resetEntries(&D_00568288);

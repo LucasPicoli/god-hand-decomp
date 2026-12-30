@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSubScr.h"
+#include "godhand/cMessage.h"
 
 __attribute__((section(".text.HideModelMgr_ClearHiddenModelList")))
 void HideModelMgr_ClearHiddenModelList(int *list) {
@@ -21,26 +22,14 @@ void func_0015FEE0(cSubScr *t) {
     t->depth = 0;
 }
 
-typedef struct Node {
-    unsigned char pad0[0x8];
-    struct Node *next;
-    unsigned char pad1[0x20];
-    unsigned char key;
-} Node;
-
-typedef struct Obj {
-    unsigned char pad0[0x10];
-    Node *head;
-} Obj;
-
 __attribute__((section(".text.func_002AEDC0")))
-int func_002AEDC0(Obj *o, unsigned char key) {
-    Node *n;
+int func_002AEDC0(cMessage *self, unsigned char key) {
+    cMessageWin *n;
     int count;
 
     count = 0;
-    for (n = o->head; n != 0; n = n->next) {
-        if (n->key == key) {
+    for (n = self->head; n != 0; n = n->next) {
+        if (n->channel == key) {
             count++;
         }
     }

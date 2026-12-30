@@ -57,34 +57,17 @@ void cScenario_startSoftTask(void *self) {
 }
 
 /* Look the menu data up twice in the table D_0044B100 (which 0, which 1) and
- * keep both in D_003C23A4; then set the object's timer to 900 and clear its
+ * keep both in D_003C23A4; then set the manager's 0xBDA to 900 and clear its
  * state byte. */
-
-
-
-typedef struct DataPair {
-    void *data;                         /* 0x0 */
-    char unk4[8];
-    void *tex;                          /* 0xC */
-} DataPair;
 
 #define MENU_TIMER_INIT  900
 
-typedef struct MenuObj {
-    char unk0000[0xBDA];
-    short timer;                        /* 0xBDA */
-    char unkBDC[0x14];
-    unsigned char state;                /* 0xBF0 */
-} MenuObj;
-
 __attribute__((section(".text.cMenu_loadDataTables")))
-void cMenu_loadDataTables(MenuObj *self) {
+void cMenu_loadDataTables(cMessage *self) {
     GameWork *sys = &D_007474A0;
-    /* (DataPair *): the message manager's words at 0x0 and 0xC */
-    ((DataPair *)D_003C23A4)->data = SearchData(sys->langData, D_0044B100, 0);
-    /* (DataPair *): the message manager's words at 0x0 and 0xC */
-    ((DataPair *)D_003C23A4)->tex = SearchData(sys->langData, D_0044B100, 1);
-    self->timer = MENU_TIMER_INIT;
+    D_003C23A4->data = SearchData(sys->langData, D_0044B100, 0);
+    D_003C23A4->tex = SearchData(sys->langData, D_0044B100, 1);
+    self->unkBDA = MENU_TIMER_INIT;
     self->state = 0;
 }
 

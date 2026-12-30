@@ -22,10 +22,12 @@ void func_002B2438(char *a0)
         func_002B3078(a0);
         break;
     case 2:
-        StepObj_stepTimer((ScriptStepObj *)a0);
+        /* (cMessageWin *): a0 is a char * here, for its raw offsets */
+        StepObj_stepTimer((cMessageWin *)a0);
         break;
     case 3:
-        func_002B3D70((ScriptStepObj *)a0);
+        /* (cMessageWin *): a0 is a char * here, for its raw offsets */
+        func_002B3D70((cMessageWin *)a0);
         break;
     case 4:
         func_002B3EC8(a0);

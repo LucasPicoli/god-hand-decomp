@@ -17,7 +17,6 @@
 
 extern void WorkArea_clear(void *p);
 extern void cPadVib_init(void *p);
-extern void cMenu_loadDataTables(void *p);
 extern void func_0015FD98(char *self);
 extern void ResetObjectState_2962B0(void *p);
 extern void NoOp_1FFE00(void *p);

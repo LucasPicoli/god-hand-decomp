@@ -14,27 +14,11 @@
 #define SE_OK       0x15E
 #define SCRIPT_CHOICE  0xBEC            /* script manager word the choice goes to */
 
-/* A script runner (ScriptRun in src/cod/001169d8.c) on a choice command. */
-typedef struct ScriptChoice {
-    char unk00[0xC];
-    unsigned char mode;                 /* 0x0C */
-    unsigned char phase;                /* 0x0D */
-    unsigned char step;                 /* 0x0E */
-    unsigned char stepArg;              /* 0x0F */
-    char unk10[4];
-    int flags;                          /* 0x14 */
-    char unk18[0x8C - 0x18];
-    ScriptCmd *cmd;                     /* 0x8C */
-    int cmdTime;                        /* 0x90 */
-    unsigned short cursor;              /* 0x94 the picked entry */
-    unsigned short count;               /* 0x96 entries */
-} ScriptChoice;
-
 /* Choice with wrap-around: the pad moves the cursor through the entries,
  * wrapping at both ends, with a sound when it moves; the confirm edge hands the
  * choice to the script manager and ends the command. */
 __attribute__((section(".text.ScriptRun_choiceWrap")))
-void ScriptRun_choiceWrap(ScriptChoice *run)
+void ScriptRun_choiceWrap(cMessageWin *run)
 {
     char *g;
     char *g2;
@@ -58,10 +42,10 @@ void ScriptRun_choiceWrap(ScriptChoice *run)
     raw = run->cursor;
     cur = (short)run->cursor;
     if (cur < 0) {
-        pick = run->count - 1;
+        pick = run->entryNum - 1;
     } else {
         pick = 0;
-        if ((short)run->count - 1 >= cur) {
+        if ((short)run->entryNum - 1 >= cur) {
             pick = raw;
             run->cursor = pick;
             goto stored; /* one store after an if/else gives movz */
@@ -79,8 +63,8 @@ stored:
         run->flags |= 0x400;
         func_002B4768(run, &run->cmdTime, &run->cmd);
         run->mode = 2;
-        run->phase = 0;
-        run->step = 0;
-        run->stepArg = 0;
+        run->state = 0;
+        run->sub = 0;
+        run->unk0F = 0;
     }
 }

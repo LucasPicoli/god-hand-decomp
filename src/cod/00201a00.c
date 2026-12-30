@@ -76,7 +76,7 @@ void cTaskPool_killAll(cTaskManager *self) {
 /* Reset a panel to its start pose: copy the saved position to the current one, set the text
  * scale to 1.0 and the text offset to (1, -20), then draw the text and the frame. */
 __attribute__((section(".text.Panel_resetToStartPose")))
-void Panel_resetToStartPose(Panel *self) {
+void Panel_resetToStartPose(cMessageWin *self) {
     self->curX = self->savedX;
     self->curY = self->savedY;
     self->scaleA = 1.0f;

@@ -127,25 +127,11 @@ void cOmTwoGive_destroy(cOmTwoGive *self, void *arg)
 #define MWIN_FLAG_OPEN   0x1000         /* flags bit 12: window is open */
 #define MWIN_STATE_IDLE  7
 
-/* The window past its link: four state bytes, flags and the voice. */
-typedef struct MessWin {
-    cMessageWin base;                   /* 0x00 */
-    unsigned char state;                /* 0x0C */
-    unsigned char stateB;               /* 0x0D */
-    unsigned char stateC;               /* 0x0E */
-    unsigned char stateD;               /* 0x0F */
-    char unk10[4];
-    int flags;                          /* 0x14 */
-    char unk18[4];
-    int voice;                          /* 0x1C sound voice, 0 when none */
-    int voiceId;                        /* 0x20 handle of that voice, -1 when none */
-} MessWin;
-
-extern void func_002B4428(MessWin *self, int a1, int a2);
-extern void func_002B45E8(MessWin *self);
+extern void func_002B4428(cMessageWin *self, int a1, int a2);
+extern void func_002B45E8(cMessageWin *self);
 
 __attribute__((section(".text.cMessageWin_close")))
-void cMessageWin_close(MessWin *self)
+void cMessageWin_close(cMessageWin *self)
 {
     if ((self->flags & MWIN_FLAG_OPEN) == 0)
         return;
@@ -160,8 +146,8 @@ void cMessageWin_close(MessWin *self)
         func_002AEF98(D_003C23A4);
     func_002B45E8(self);
     self->flags &= ~MWIN_FLAG_OPEN;
-    self->state = MWIN_STATE_IDLE;
-    self->stateB = 0;
-    self->stateC = 0;
-    self->stateD = 0;
+    self->mode = MWIN_STATE_IDLE;
+    self->state = 0;
+    self->sub = 0;
+    self->unk0F = 0;
 }

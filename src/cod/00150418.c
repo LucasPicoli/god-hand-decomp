@@ -50,40 +50,22 @@ void func_001504B0(HeapList *self, int num)
     self->size = size;
 }
 
-/* A queue entry; the list is kept sorted by key, highest first. */
-typedef struct Entry2AEE40 {
-    char unk00[2];
-    short key;                          /* 0x02 */
-    char unk04[4];
-    struct Entry2AEE40 *next;           /* 0x08 */
-} Entry2AEE40;
-
-typedef struct Queue2AEE40 {
-    char unk000[0x10];
-    Entry2AEE40 *head;                  /* 0x010 first entry of the sorted list */
-    Entry2AEE40 *freeList;              /* 0x014 unused entries */
-    char unk018[0xBD8 - 0x18];
-    unsigned short serial;              /* 0xBD8 counts inserts, wraps before 0xFFFF */
-} Queue2AEE40;
-
 /* Takes an entry off the free list and links it into the sorted list at the
  * place for `key`. Returns the entry, or 0 when the free list is empty. */
 __attribute__((section(".text.Queue_insertSorted")))
-Entry2AEE40 *Queue_insertSorted(Queue2AEE40 *self, short key)
+cMessageWin *Queue_insertSorted(cMessage *self, short key)
 {
-    Entry2AEE40 *entry = self->freeList;
-    Entry2AEE40 *prev;
-    Entry2AEE40 *cur;
+    cMessageWin *entry = self->free;
+    cMessageWin *prev;
+    cMessageWin *cur;
     if (entry == 0) {
         return 0;
     }
-    /* (Entry2AEE40 *): the function returns a cMessageWin *; (cMessageWin *): Entry2AEE40 is this
-       file's own type for the cMessageWin */
-    self->freeList = (Entry2AEE40 *)func_002B2318((cMessageWin *)entry);
-    func_002B2080((cMessageWin *)entry);
+    self->free = func_002B2318(entry);
+    func_002B2080(entry);
     prev = 0;
     cur = self->head;
-    while (cur != 0 && key < cur->key) {
+    while (cur != 0 && key < cur->prio) {
         prev = cur;
         cur = prev->next;
     }
@@ -91,8 +73,7 @@ Entry2AEE40 *Queue_insertSorted(Queue2AEE40 *self, short key)
     if (self->serial == 0xFFFF) {
         self->serial = 0;
     }
-    /* (cMessageWin *): Entry2AEE40 is this file's own type for the cMessageWin */
-    func_002B22E8((cMessageWin *)entry, (cMessageWin *)prev, (cMessageWin *)cur, key, self->serial);
+    func_002B22E8(entry, prev, cur, key, self->serial);
     if (prev == 0) {
         self->head = entry;
     }

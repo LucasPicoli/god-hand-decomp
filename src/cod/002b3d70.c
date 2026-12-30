@@ -15,7 +15,7 @@
  * flags 0x80 and 1, moves on to the next command (func_002B4768), sets mode 2 and state, sub and
  * the byte at 0x0F to 0, and clears the cut entry if an event is running. */
 __attribute__((section(".text.func_002B3D70")))
-void func_002B3D70(ScriptStepObj *self)
+void func_002B3D70(cMessageWin *self)
 {
     switch (self->state) {
     case 0:

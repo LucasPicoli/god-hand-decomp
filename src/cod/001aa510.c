@@ -14,11 +14,11 @@ extern void SetField_9E0_1AA500(void *self);
    goes to the end phase, a restart command runs its move, anything else clears
    the phase. */
 __attribute__((section(".text.ActorMove_endStep")))
-void ActorMove_endStep(ActorMove *self) {
+void ActorMove_endStep(cMessageWin *self) {
     int fi = self->flags;
     unsigned long f = fi;
     unsigned long ending;
-    unsigned short *cmd;
+    ScriptCmd *cmd;
 
     self->flags = fi & ~ACTORMOVE_FLAG_STEP;
     ending = (f >> ACTORMOVE_BIT_ENDING) & 1;
@@ -26,13 +26,13 @@ void ActorMove_endStep(ActorMove *self) {
         ActorMove_setPhase(self, ACTORMOVE_PHASE_END, 0, 0, 0);
         return;
     }
-    cmd = self->script;
-    switch (cmd[0] & ACTORMOVE_CMD_TYPE) {
+    cmd = self->cmd;
+    switch (cmd->code & ACTORMOVE_CMD_TYPE) {
     case ACTORMOVE_CMD_END:
         ActorMove_setPhase(self, ACTORMOVE_PHASE_END, 0, 0, 0);
         break;
     case ACTORMOVE_CMD_RESTART:
-        func_002B21F0(self, cmd[1]);
+        func_002B21F0(self, cmd->arg);
     default:
         ActorMove_setPhase(self, 0, 0, 0, 0);
         break;

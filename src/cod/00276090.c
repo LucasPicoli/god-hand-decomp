@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
+#include "godhand/cMessage.h"
 
 __attribute__((section(".text.func_00276090")))
 void func_00276090(int *a0, int a1) {
@@ -50,16 +51,10 @@ void *func_002AED40(void *a0, int a1) {
     return 0;
 }
 
-typedef struct Node_00276090 {
-    int pad0;
-    struct Node_00276090 *prev;
-    struct Node_00276090 *next;
-} Node_00276090;
-
 __attribute__((section(".text.func_002B2318")))
-Node_00276090 *func_002B2318(Node_00276090 *a0) {
-    Node_00276090 *prev;
-    Node_00276090 *next;
+cMessageWin *func_002B2318(cMessageWin *a0) {
+    cMessageWin *prev;
+    cMessageWin *next;
     prev = a0->prev;
     if (prev != 0) {
         prev->next = a0->next;

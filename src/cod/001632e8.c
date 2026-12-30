@@ -10,6 +10,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/gameWork.h"
 #include "godhand/cutCmd.h"
+#include "godhand/cMessage.h"
 
 extern int cSnd_SeIsLoadOk(void *snd, int handle);
 extern unsigned int D_00747A84;
@@ -143,26 +144,19 @@ typedef struct CutCmdRec {
     CutNo last;                         /* 0x4 last cut of the command */
 } CutCmdRec;
 
-/* A cutscene command object. */
-typedef struct CutCmd {
-    char unk00[0x44];
-    unsigned char cutFirst;             /* 0x44 resolved first cut */
-    char unk45[7];
-    unsigned char cutLast;              /* 0x4C resolved last cut */
-    char unk4D[0x8C - 0x4D];
-    CutCmdRec *rec;                     /* 0x8C */
-} CutCmd;
+/* cast: this command's record goes on past ScriptCmd */
+#define CUT_REC(self) ((CutCmdRec *)(self)->cmd)
 
 /* Resolve the first and last cut of the command (0xFF means the current cut). Returns nonzero if the current cut is before the first one. Does nothing, returning 0, while no cutscene runs. */
 __attribute__((section(".text.CutCmd_resolveCuts")))
-int CutCmd_resolveCuts(CutCmd *self) {
+int CutCmd_resolveCuts(cMessageWin *self) {
     if ((D_00747A84 & SYSFLAG_EVENT_RUNNING) == 0) {
         return 0;
     }
-    self->cutFirst = (self->rec->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-                     : self->rec->first.b;
-    self->cutLast = (self->rec->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
-                    : self->rec->last.b;
+    self->cutFirst = (CUT_REC(self)->first.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+                     : CUT_REC(self)->first.b;
+    self->cutLast = (CUT_REC(self)->last.w == CUT_CURRENT) ? cEvent_getCutNo(&D_00586AF0)
+                    : CUT_REC(self)->last.b;
     func_00297BA8(&D_00586AF0, self->cutLast);
     return cEvent_getCutNo(&D_00586AF0) < self->cutFirst;
 }

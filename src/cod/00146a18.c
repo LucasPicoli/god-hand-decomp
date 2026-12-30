@@ -51,10 +51,8 @@ void func_00146A18(cCockScroll *self)
         }
         break;
     case COCKSCROLL_STEP_SHOW:
-        /* the short at 0xBEE is ScriptState.half (0012cae0.c), which
-         * GetField_BEE_2B1290 also reads; raw because cMessage has no
-         * member there yet and ScriptState is local to 0012cae0.c */
-        *(unsigned short *)((char *)D_003C23A4 + 0xBEE) = self->msgQueue[0];
+        /* GetField_BEE_2B1290 also reads this halfword */
+        D_003C23A4->half = self->msgQueue[0];
         self->work[2]->msg = 0x30F0;
         self->work[2]->flags &= ~IDENT_FLAG_NO_DRAW;
         if (--self->timer < 0) {

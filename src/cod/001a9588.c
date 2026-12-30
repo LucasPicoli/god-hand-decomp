@@ -8,6 +8,7 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cOmSub.h"
 #include "godhand/WaveObj.h"
+#include "godhand/cMessage.h"
 
 /* Enemy: set the position copy at 0x490, push it into the live position, then update the model. */
 
@@ -86,41 +87,26 @@ void WaveObj_fillWaveTable(WaveObj *self, float step) {
 
 /* Start the background music event named by the object's record, then arm its 30 frame timer. */
 
-
-
-/* The scene record: its second halfword is the event number. */
-typedef struct BgmRec {
-    unsigned short unk00;
-    unsigned short event;               /* 0x02 */
-} BgmRec;
-
-typedef struct BgmObj {
-    char unk00[0x2E];
-    short timer;                        /* 0x2E */
-    char unk30[0x5C];
-    BgmRec *rec;                        /* 0x8C */
-} BgmObj;
-
 __attribute__((section(".text.BgmObj_startEventAndArmTimer")))
-int BgmObj_startEventAndArmTimer(BgmObj *self) {
-    int event = self->rec->event;
+int BgmObj_startEventAndArmTimer(cMessageWin *self) {
+    int event = self->cmd->arg;
     cSnd_BgmEventStart(&D_005FEE00, event, 0, 0);
     /* Every arm arms the same timer; retail keeps the four-way compare tree. */
     switch (event) {
     case 6:
-        self->timer = 0x1E;
+        self->hold = 0x1E;
         break;
     case 0xB:
-        self->timer = 0x1E;
+        self->hold = 0x1E;
         break;
     case 0x2E:
-        self->timer = 0x1E;
+        self->hold = 0x1E;
         break;
     case 0x2F:
-        self->timer = 0x1E;
+        self->hold = 0x1E;
         break;
     default:
-        self->timer = 0x1E;
+        self->hold = 0x1E;
         break;
     }
     return 0;

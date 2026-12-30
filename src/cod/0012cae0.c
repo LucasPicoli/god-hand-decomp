@@ -11,33 +11,11 @@
 #include "godhand/gameWork.h"
 #include "godhand/cMessDrawFontCode.h"
 
-
-typedef struct Owner2B2E80 {
-    char unk000[0x304];
-    void *packed;                       /* 0x304 */
-} Owner2B2E80;
-
-typedef struct SeTrack2B2E80 {
-    char unk00[0x18];
-    Owner2B2E80 *owner;                 /* 0x18 */
-    void *data;                         /* 0x1C the sound data in use */
-    int slot;                           /* 0x20 reserved sound slot */
-    char unk24[0xC];
-    unsigned char count;                /* 0x30 */
-    char unk31[0x7C - 0x31];
-    int copyB;                          /* 0x7C */
-    char unk80[4];
-    int copyA;                          /* 0x84 */
-    unsigned short key;                 /* 0x88 */
-    int src8C;                          /* 0x8C */
-    int src90;                          /* 0x90 */
-} SeTrack2B2E80;
-
-/* Switches the track to the sound data found for its owner: ends the old
- * voice, reserves a slot for the new data, then resets the track's key and
- * copies its two source words. */
+/* Switches the window's voice to the sound data found for its owner: ends the old
+ * voice, reserves a slot for the new data, then resets 0x88, copies cmd and
+ * cmdTime to nextCode and penB and counts the code. */
 __attribute__((section(".text.cSndSeTrack_switchSoundData")))
-void cSndSeTrack_switchSoundData(SeTrack2B2E80 *self)
+void cSndSeTrack_switchSoundData(cMessageWin *self)
 {
     void *data;
     if (self->owner == 0) {
@@ -45,24 +23,27 @@ void cSndSeTrack_switchSoundData(SeTrack2B2E80 *self)
     } else {
         data = SearchData(self->owner->packed, D_0044B1E0, 0);
     }
-    if (data != self->data) {
-        if (self->data != 0) {
-            cSndSeVoice_CheckEnd(&D_005FEE00, self->slot);
+    /* (void *): voice holds the sound data's address as a word */
+    if (data != (void *)self->voice) {
+        if (self->voice != 0) {
+            cSndSeVoice_CheckEnd(&D_005FEE00, self->voiceId);
         }
         if (data != 0) {
-            self->slot = cSnd_ReserveSeSlot(&D_005FEE00, data);
+            self->voiceId = cSnd_ReserveSeSlot(&D_005FEE00, data);
         }
-        self->data = data;
+        /* (int): the same word */
+        self->voice = (int)data;
     }
     /* both arms are identical: the owner test only keeps retail's reload of the owner pointer */
     if (self->owner != 0) {
-        self->key = 0xFFFF;
+        self->unk88 = 0xFFFF;
     } else {
-        self->key = 0xFFFF;
+        self->unk88 = 0xFFFF;
     }
-    self->copyA = self->src90;
-    self->copyB = self->src8C;
-    self->count++;
+    self->penB = self->cmdTime;
+    /* (unsigned short *): the command is a run of 16-bit codes */
+    self->nextCode = (unsigned short *)self->cmd;
+    self->codeNum++;
 }
 
 #define GAME_FLAG_BIT3    3             /* bit of D_00747A2C.unk00 that blocks the hit */
@@ -119,16 +100,9 @@ int cEm00_areaHitCheck(cEm00 *self)
 #define CMD_FRAME_TICKS    0x1E     /* script ticks per frame */
 #define CMD_SEC_TICKS      0x384    /* script ticks per second */
 
-/* The script state: tables of words (from 0xBDC) and halves (from 0xBEE). */
-typedef struct ScriptState {
-    char unk000[0xBDC];
-    int word[4];                /* 0xBDC */
-    char unkBEC[2];
-    unsigned short half;        /* 0xBEE */
-} ScriptState;
-
 /* Length in script ticks of one command: 0x1E for plain data, 0 for most kinds, and for the wait kinds a count taken
- * from the command, the script state or the last set length (0x8700 sets it and takes no time). */
+ * from the command, the message manager or the last set length (0x8700 sets it and takes no
+ * time). */
 __attribute__((section(".text.cScriptCmd_getTicks")))
 int cScriptCmd_getTicks(ScriptCmd *cmd)
 {
@@ -151,13 +125,11 @@ int cScriptCmd_getTicks(ScriptCmd *cmd)
         default:
             return 0;
         case 0x9300:
-            /* (ScriptState *): the script tables are at 0xBDC in the message manager */
             return (func_002AF348(
-                ((ScriptState *)D_003C23A4)->word[cmd->arg]) * CMD_FRAME_TICKS) & 0xFFFE;
+                D_003C23A4->word[cmd->arg]) * CMD_FRAME_TICKS) & 0xFFFE;
         case 0x9400:
-            /* (ScriptState *): the script tables are at 0xBDC in the message manager */
             return (func_002AF380(
-                ((ScriptState *)D_003C23A4)->half) * CMD_FRAME_TICKS) & 0xFFFE;
+                D_003C23A4->half) * CMD_FRAME_TICKS) & 0xFFFE;
         case 0x8700:
             D_003C23A8 = cmd->arg;
             return 0;
