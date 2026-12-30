@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/seqNode.h"
 
-extern unsigned short D_0076E910;
 extern unsigned short D_0076B340;
 
 __attribute__((section(".text.SdeStrReport")))

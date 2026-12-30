@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/criSjIf.h"
+#include "godhand/newlibStdlib.h"
 
-extern Sint32 strlen(const Sint8 *s);
 extern Sint8 D_007588D0[32];
 
 __attribute__((section(".text.ADXERR_ItoA")))

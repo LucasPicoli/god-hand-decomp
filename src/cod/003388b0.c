@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/criStm.h"
 
-extern int D_003E0710;
-extern int D_003E0708;
 extern char D_00455870[];
-extern void ADXPS2_PrintfErr(char *a0);
 
 /* func_003388B0 -- DEAD-HEAD BOUNDARY DEFECT.
  * The declared span starts 24 B too early; the TRUE entry is 0x003388B0.

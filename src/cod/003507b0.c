@@ -1,10 +1,9 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 /* cygnus-2.96 matched TU. */
 
 typedef struct SfMpv SfMpv;
-
-extern int GetArrayElemA0C_35A1C8(SfMpv *p, int idx);
 
 extern void SFD_SetMpvCond(SfMpv *p, int n, int cond);
 

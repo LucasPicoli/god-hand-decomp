@@ -1,5 +1,6 @@
 #include "godhand/SndEntry.h"
 #include "godhand/cSnd.h"
+#include "godhand/sndCmd.h"
 
 typedef struct MenuSndItem {
     char pad00[7];
@@ -13,7 +14,6 @@ typedef struct MenuSndItem {
 } MenuSndItem;
 
 extern void SdeSsqFadeSet(int a, int b, int c);
-extern void SdeStrFadeSet2(int a, int b, int c, int d);
 extern void func_0037A5F0(MenuSndItem *self);
 extern void func_0037A668(MenuSndItem *self);
 

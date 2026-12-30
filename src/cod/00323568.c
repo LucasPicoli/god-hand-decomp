@@ -3,13 +3,12 @@
 #include "godhand/criStm.h"
 #include "godhand/criFs.h"
 #include "godhand/adxPly.h"
+#include "godhand/devPath.h"
 
 extern void func_00330910(void *a0);
 extern void ADXSTM_ReleaseFile(int a0);
 extern void (*D_003D1420)(AdxPly *adxt);
 extern void func_00335950(struct LSC_OBJ *lsc);
-extern unsigned int strlen(const char *a0);
-extern void toUpperStr(char *a0);
 extern int isExistDev(char *a0, int a1);
 extern char D_00756080[];
 

@@ -1,10 +1,10 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
+#include "godhand/gameWork.h"
 
 extern void func_003B6850(int, int);
 extern void func_003B6860(int, void *, int);
-extern void FlushCache(int);
 extern void func_003B7B30(int, int);
 
 __attribute__((section(".text.InitAlarm")))

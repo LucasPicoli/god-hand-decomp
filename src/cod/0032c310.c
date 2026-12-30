@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
 #include "godhand/adxsjd.h"
+#include "godhand/criAix.h"
 
 extern int ADX_DecodeFooter(Sint8 *ibuf, Sint32 ibuflen, Sint16 *dlen);
 extern int ADX_ScanInfoCode(Sint8 *buf, Sint32 size, Sint16 *out);
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 /* The input joint reached the end of one file while linked play is on: skip the footer and the
  * filler up to the next ADX header, then restart the decoder on it. Without a next header the link

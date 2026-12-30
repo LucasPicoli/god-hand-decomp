@@ -7,6 +7,8 @@
 #include "godhand/newlibStdio.h"
 #include "godhand/criAix.h"
 #include "godhand/mwsfd.h"
+#include "godhand/adxmThread.h"
+#include "godhand/globals.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -16,16 +18,12 @@ extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);
 extern void Forward33BC48_33BD18(void);
 extern void Forward33BC48_33BD30(void);
-extern void Forward33BC48_33BD48(void);
 extern void Forward33BC48_33BD60(void);
-extern void Forward33BC48_33BD78(void);
 extern void Forward33BC48_33BD90(void);
-extern void Forward33BC48_33BDA8(void);
 extern void Forward33BC48_33BDC0(void);
 extern void SFBUF_GetFlowCnt(int, int *, int *);
 extern long SFBUF_UpdateFlowCnt(long, int);
 extern void MWSFD_Free(MwsfdHn *mw, void *buf);
-extern int D_003EE278;
 extern int SuspendThread(int threadId);
 extern int Obj34D8_SetGlobalEE0B8_IfField48();
 extern void (*D_003E9D28)(int);
@@ -42,7 +40,6 @@ extern void Forward33B670_325C78(void);
 extern void SFBUF_RingGetSj(SftimHn *hn, int ch, int *sj);
 extern void SFTIM_GetTime(SftimHn *hn, int *time, int *unit);
 extern void sfsee_UpdateEByteRate(SftimHn *hn);
-extern int D_00459920[];
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *a0);
 extern void M2VERR_SetCode(int a0, unsigned int a1);
 

@@ -2,6 +2,7 @@
  * output SJ. */
 #include "godhand/criSj.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criAix.h"
 struct AdxSjDecHn {
     int f0;
     void *f4;
@@ -18,7 +19,6 @@ struct AdxSjDecHn {
 extern int func_0033D2B8(void *sj);
 extern int func_0033D2C0(void *sj);
 extern int func_003279A0(struct AdxSjDecHn *hn);
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 
 __attribute__((section(".text.adxsjd_decexec_end")))
 void adxsjd_decexec_end(struct AdxSjDecHn *hn)

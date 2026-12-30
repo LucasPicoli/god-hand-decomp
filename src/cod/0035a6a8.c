@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 extern void sftim_CntupHnVbIn(void *p);
-extern int GetArrayElemA0C_35A1C8(void *p, int idx);
 extern void sftim_UpdateTime(void *p);
 
 __attribute__((section(".text.sftim_HnVbIn")))

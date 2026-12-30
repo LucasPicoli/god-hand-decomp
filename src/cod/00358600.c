@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sfdSys.h"
 
-extern void UTY_MemsetDword(int *a0, int a1, int a2);
 extern void sfply_InitFlowCnt(int *a0);
 
 /* MATCH via cygnus-2.96. */

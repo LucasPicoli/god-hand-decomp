@@ -2,7 +2,6 @@
 #include "godhand/adxPly.h"
 #include "godhand/adxbObj.h"
 
-extern void ADXT_Stop(AdxPly *adxt);
 extern void func_00336CE0(AdxPly *adxt);
 extern void PL2ENC_Init(int);
 extern void Forward33B658_325C60(void);

@@ -6,7 +6,6 @@
 #include "godhand/newlibString.h"
 
 extern char D_0076B1C0[];
-extern void sdeEfxWorkClear(void);
 extern void sdeIssWorkClear(void);
 extern void sdeStrWorkClear(void);
 extern void func_00377E28(void);

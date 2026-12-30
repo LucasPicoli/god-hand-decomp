@@ -4,10 +4,10 @@
 #include "godhand/adxPd.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/newlibString.h"
+#include "godhand/adxfObj.h"
 
 /* ── Forward declarations ───────────────────────────────────────────────── */
 extern void ADX_GetCoefficient();          /* K&R: fp args, complex signature    */
-extern void func_0033F130(const char *msg);
 
 /* ── Branched functions — T0 attempt failed (wrong code size) ────────────── */
 extern int Obj0000_Get_D_003C80A4_NE_0_325620(void);

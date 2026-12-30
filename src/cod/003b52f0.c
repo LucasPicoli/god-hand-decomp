@@ -2,13 +2,11 @@
 #include "godhand/globals.h"
 #include "godhand/sceDir.h"
 #include "godhand/sceFs.h"
+#include "godhand/eeKernel.h"
 
 /* ee-2.9-991111 */
 
 extern int SignalSema_3B3EF8(void);
-
-extern int WaitSema(int semid);
-extern int SignalSema(int semid);
 
 __attribute__((section(".text.sceDopen")))
 int sceDopen(const char *name)

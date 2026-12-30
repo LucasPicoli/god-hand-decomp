@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU — CRI libadxe (ADX error-message helpers),
    recovered from recvx-decomp (CC0) and re-matched under ee-gcc 2.96. */
 #include "godhand/criSj.h"
+#include "godhand/newlibStdlib.h"
 
 #include "godhand/criSjIf.h"
 
-extern unsigned int strlen(const char *);                    /* libc strlen  @ 0x003A58DC */
 extern char *strncat(char *, const char *, unsigned int);    /* libc strncat @ 0x003A5A20 */
 extern void ADXERR_ItoA(Sint32 val, Sint8 *str, Sint32 len); /* CRI ADXERR_ItoA @ 0x0033F240 */
 extern const Sint8 D_00456938[];                             /* the literal " " in retail .rodata */

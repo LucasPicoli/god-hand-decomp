@@ -4,7 +4,6 @@
 #include "godhand/sftim.h"
 
 extern void sfmpv_SetTermDst(void *a0, int a1);
-extern void SFSET_SetCond(void *a0, int a1, int a2);
 
 __attribute__((section(".text.sfmpv_ChkTermFlg")))
 void sfmpv_ChkTermFlg(SftimHn *hn) {

@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criAix.h"
 #include "godhand/devPath.h"
+#include "godhand/newlibString.h"
 
 extern char D_00453010[];
-extern int func_003A50B4(const void *s1, const void *s2, unsigned int n);
 
 /* Parses an AIX container header ('AIXF') into info. Returns -1 when len < 0x1800
  * or the footer signature does not match, 0 (after clearing info via aixsjd_create_dummy_header)

@@ -1,6 +1,5 @@
 #include "godhand/globals.h"
-extern void Forward33B658_33E678(void);
-extern void Forward33B670_33E690(void);
+#include "godhand/criSj.h"
 extern void CdSrd_finishRead(void);
 extern void func_00328C30(void);
 extern void ADXSTM_ExecServer(void);

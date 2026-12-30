@@ -71,9 +71,6 @@ extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);                    /* __errno *
 
 extern void func_0038D140(struct _IO_FILE *fp);     /* _IO_unsave_markers */
 
-extern const char D_0045D7E0[16];   /* blanks */
-extern const char D_0045D7F0[16];   /* zeroes */
-
 #define EOF (-1)
 #define NULL 0
 #define u_char unsigned char
@@ -86,7 +83,6 @@ extern const char D_0045D7F0[16];   /* zeroes */
 typedef char *_IO_va_list;
 #define va_arg(ap, type) (*(type *)((ap += 8) - 8))
 
-extern unsigned char D_0045F039[];          /* _ctype_ + 1 */
 #define isspace(c) (D_0045F039[(int)(c)] & 8)
 #define isupper(c) (D_0045F039[(int)(c)] & 1)
 

@@ -7,8 +7,6 @@ extern int func_003B4158(void);
 
 extern int SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
-extern int WaitSema(int id);
-extern int SignalSema(int id);
 
 __attribute__((section(".text.sceOpen")))
 int sceOpen(const char *name, int flags, ...)

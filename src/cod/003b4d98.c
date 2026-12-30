@@ -5,12 +5,8 @@
 #include "godhand/sceFs.h"
 #include "godhand/eeKernel.h"
 
-extern void func_003B2850(void *p, int size);
-
 extern void SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
-extern int WaitSema(int id);
-extern int SignalSema(int id);
 
 extern void *D_0077FF88;
 extern volatile int D_003FAE58[32];    /* the async slot table: a semaphore id, or -1 when free */

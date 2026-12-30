@@ -7,7 +7,6 @@
 #include "godhand/sif.h"
 
 extern int   DeleteSema(int id);
-extern int   WaitSema(int id);
 
 __attribute__((section(".text.sceSifCallRpc")))
 int sceSifCallRpc(sceSifClientData *cd, unsigned int fno, unsigned int mode, void *send, int ssize,

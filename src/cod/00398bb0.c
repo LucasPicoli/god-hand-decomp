@@ -6,7 +6,6 @@
 
 extern void cmd_sem_init(void);
 extern int  PollSema(int sema);
-extern int  SignalSema(int sema);
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd000.o :: _sceCd_ncmd_prechk */
 

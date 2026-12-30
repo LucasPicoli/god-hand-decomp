@@ -1,3 +1,5 @@
+#include "godhand/sftim.h"
+
 typedef struct SfdSync {
     char pad0[0xBB0];
     int audioPos;
@@ -18,7 +20,6 @@ extern void sftrn_BuildSystem(SfdSync *sfd, SfdSyncCond *c);
 extern int sftrn_BuildVideo(SfdSync *sfd, SfdSyncCond *c);
 extern void sftrn_BuildAudio(SfdSync *sfd, SfdSyncCond *c);
 extern void sftrn_BuildUsr(SfdSync *sfd, SfdSyncCond *c);
-extern void SFSET_SetCond(SfdSync *sfd, int tr, int v);
 
 __attribute__((section(".text.sftrn_BuildAll")))
 int sftrn_BuildAll(SfdSync *sfd, SfdSyncCond *c)

@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
 typedef int (*Meth)(void *obj, int sw);
 
@@ -8,8 +9,6 @@ typedef struct Stm {
     int f8;
     int fC;
 } Stm;
-
-extern int GetArrayElemA0C_35A1C8(void *hn, int id);
 
 __attribute__((section(".text.sfply_EnoughViData")))
 int sfply_EnoughViData(void *hn)

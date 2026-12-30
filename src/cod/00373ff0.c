@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/seqNode.h"
 
 extern short D_003F2060[];
-extern int SdeSystemOutModeGet(void);
 
 /* sn-2.95.3-136 matched TU. */
 

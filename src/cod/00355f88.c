@@ -1,10 +1,9 @@
 /* cygnus-2.96: IPU FIFO DMA restart. */
 #include "godhand/eeRegs.h"
+#include "godhand/eeKernel.h"
 
 #include "godhand/sftim.h"
 
-extern void WaitSema(int s);
-extern void SignalSema(int s);
 extern int getFIFOindex(ViBuf *vb, unsigned int p);
 extern void setD3_CHCR(unsigned int v);
 extern void func_00355880(unsigned int tag);

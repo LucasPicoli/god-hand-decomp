@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/criFs.h"
 
 typedef struct {
     signed char f0;
@@ -16,7 +17,6 @@ typedef struct {
 
 
 
-extern void func_003A57C4(char *dst, const char *src);
 extern void mfci_reset_hn(MFH *hn);
 
 __attribute__((section(".text.mfCiOpen")))

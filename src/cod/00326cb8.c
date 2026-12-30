@@ -3,6 +3,7 @@
 #include "godhand/criSj.h"
 #include "godhand/adxsjd.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criAix.h"
 typedef struct {
     char f0;
     char st;
@@ -27,7 +28,6 @@ typedef struct {
 
 extern int func_003279A0(AdxSjHdrHn *hn);
 extern int ADX_DecodeFooter(char *p, int len, short *out);
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 extern void func_0033D218(void *sj);
 
 __attribute__((section(".text.adxsjd_decexec_start")))

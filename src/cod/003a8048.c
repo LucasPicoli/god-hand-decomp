@@ -3,9 +3,6 @@
 #include "godhand/eeKernel.h"
 #include "godhand/newlibMalloc.h"
 
-extern int WaitSema(int sema);
-extern int SignalSema(int sema);
-
 /* SCE newlib __malloc_lock (0x003A8048). */
 
 

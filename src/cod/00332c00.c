@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/criFs.h"
 #include "godhand/iopReq.h"
+#include "godhand/criStm.h"
 #define SECTOR_SHIFT  11
 #define SECTOR_MASK   0x7FF
 
@@ -30,7 +31,6 @@ extern void func_00332808(void *dev, char *msg);
 extern CdFileHn *dvci_alloc(void);
 extern int dvci_get_fstate(void *dev, CdFileInfo *info);
 extern void dvci_conv_fname(void *dev, char *name);
-extern void ADXPS2_PrintfErr(const char *fmt, ...);
 extern int sceCdSync(int mode);
 extern int dvCiCdSearchFile(CdFileInfo *info, char *name);
 

@@ -3,8 +3,6 @@
 
 #include "godhand/sftim.h"
 
-extern int WaitSema(int sid);
-extern int SignalSema(int sid);
 extern int DeleteSema(int sid);
 extern void func_00355880(unsigned int chcr);   /* setD4_CHCR */
 

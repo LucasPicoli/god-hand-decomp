@@ -2,10 +2,7 @@
 
 /* cygnus-2.96 */
 #include "godhand/sjFeedCtl.h"
-
-
-extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
-
+#include "godhand/criAix.h"
 
 extern void ac3cnv_create_iec_header(SjFeedCtl *feed);
 

@@ -3,8 +3,6 @@
 #include "godhand/adxInit.h"
 
 /* ── External forward declarations ──────────────────────────────────────── */
-extern void Forward33B658_33E678(void);   /* target of Obj3290_Tramp_0033E678_9028 trampoline     */
-extern void Forward33B670_33E690(void);   /* target of Obj3290_Tramp_0033E690_9040 trampoline     */
 extern void SVM_TestAndSet(void);   /* target of Obj3290_Tramp_0033BF18_9058 trampoline     */
 extern void NoOp_33E6A8(void);   /* target of Obj3290_Tramp_0033E6A8_9070 trampoline     */
 extern void NoOp_33E6B0(void);   /* target of Obj3290_Tramp_0033E6B0_9088 trampoline     */

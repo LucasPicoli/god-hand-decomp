@@ -4,10 +4,10 @@
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
 #include "godhand/adxPly.h"
+#include "godhand/adxm.h"
 
 extern int NoOp_33E6A8();
 extern int NoOp_33E6B0();
-extern int D_003D1E70[];
 extern void AIXSJD_ExecHndl();
 extern void Forward33B658_3389F8(void);
 extern void Forward33B670_338A10(void);

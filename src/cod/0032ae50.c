@@ -1,7 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
-
-extern void func_0033F130(char *msg);
+#include "godhand/adxfObj.h"
 
 /* cygnus-2.96 matched TU. */
 

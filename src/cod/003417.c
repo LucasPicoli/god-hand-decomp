@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU — CRI libadxe, recovered from recvx-decomp (CC0). */
 
 #include "godhand/adxbObj.h"
+#include "godhand/newlibString.h"
 
-extern Sint32 func_003A50B4(const void *a, const void *b, unsigned n);  /* memcmp */
 extern const Sint8 D_00457050[];  /* ".snd" */
 extern const Sint8 D_00457058[];  /* ".sd"  */
 

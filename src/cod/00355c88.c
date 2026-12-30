@@ -4,9 +4,8 @@
 
 #include "godhand/sftim.h"
 #include "godhand/eeRegs.h"
+#include "godhand/eeKernel.h"
 
-extern int WaitSema(int sid);
-extern int SignalSema(int sid);
 extern void func_00355880(unsigned int chcr);
 extern int getFIFOindex(ViBuf *b, unsigned int madr);
 extern void scTag2(void *p, unsigned int a, unsigned int b, unsigned int c);

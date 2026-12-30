@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/eetypes.h"
 #include "godhand/sif.h"
+#include "godhand/eeKernel.h"
 
 /* ee-2.9-991111 — SCE libcdvd 3.0.2, cdvd018.o :: sceCdBreak */
 
@@ -10,7 +11,6 @@ extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern volatile int D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int SignalSema(int sema);
 
 __attribute__((section(".text.sceCdBreak")))
 int sceCdBreak(void)

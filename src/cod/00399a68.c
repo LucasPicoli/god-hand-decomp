@@ -12,7 +12,6 @@ extern char D_003FA1C0;      /* _sceCd_cd_scmd (sceSifClientData; pass &) */
 extern int  D_003F866C;      /* _sceCd_scmd_semid */
 
 extern int _sceCd_scmd_prechk(int cmd);
-extern int SignalSema(int sema);
 
 __attribute__((section(".text.func_00399A68")))
 int func_00399A68(void)

@@ -2,8 +2,8 @@
  * and the header reader, then reset the play state and buffers and mark it playing. */
 #include "godhand/mwsfd.h"
 #include "godhand/globals.h"
+#include "godhand/mwsfsvr.h"
 
-extern int GetD003EC7E0_3452B0(void);
 extern int MWSFCRE_ResetSfdHn(MwsfdHn *);
 extern void MWSST_Reset(MwsfdHn *, int);
 extern void MWSFTAG_ResetAinfSj(MwsfdHn *);

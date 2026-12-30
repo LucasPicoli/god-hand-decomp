@@ -1,5 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
+#include "godhand/criStm.h"
 typedef struct {
     char pad0[2];
     char state;
@@ -14,7 +15,6 @@ extern void func_00332808(CdStreamCtl *, char *);
 extern void CdSrd_finishRead(void);
 extern void dvCiExecServer(void);
 extern int func_00333130(CdStreamCtl *);
-extern void ADXPS2_PrintfErr(char *);
 
 __attribute__((section(".text.dvCiStopTr")))
 void dvCiStopTr(CdStreamCtl *o)

@@ -1,13 +1,13 @@
 /* cygnus-2.96: SFD ring-buffer write and per-channel term / done checks (0x34F200..). */
 
 #include "godhand/sftim.h"
+#include "godhand/sfdSys.h"
 
 typedef struct SfdUsrPts {
     long pts;                   /* 0x00 */
     int len;                    /* 0x08 */
 } SfdUsrPts;
 
-extern int MEM_Copy(void *dst, const void *src, int n);
 extern int (*D_003EE2FC)(SfdUsrCb *cb, SfdUsrPts *pts);
 
 __attribute__((section(".text.sfmps_CopyDstBuft")))

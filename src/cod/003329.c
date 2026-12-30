@@ -3,8 +3,7 @@
    Matches only with -freorder-blocks disabled (see compile_config.json). */
 
 #include "godhand/criSjIf.h"
-
-extern unsigned int strlen(const char *);   /* EE-vectorized libc strlen @ 0x003A58DC */
+#include "godhand/newlibStdlib.h"
 
 /* Upper-cases a path and flips '/' to '\\' (DVD "large" / yen-slash form). */
 __attribute__((section(".text.dvci_to_large_to_yen")))

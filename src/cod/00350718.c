@@ -1,6 +1,7 @@
 /* cygnus-2.96: sfmpv_ExecServerSub, per-frame movie step: skipped while element 5 is unset or
  * the handle is idle. */
-extern int GetArrayElemA0C_35A1C8(char *hn, int i);
+#include "godhand/sftim.h"
+
 extern int sfmpv_GetTermDst(char *hn);
 extern void sfmpv_SetCondY16(char *hn);
 extern void sfmpv_ProcessAuxShc(char *hn);

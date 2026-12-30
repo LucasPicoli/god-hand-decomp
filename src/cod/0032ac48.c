@@ -2,9 +2,8 @@
 
 #include "godhand/SndVol.h"
 #include "godhand/globals.h"
-
-extern void func_0033F130(char *msg);
-extern void func_00328C80(void *voice, int a, int b);
+#include "godhand/adxfObj.h"
+#include "godhand/ADXStm.h"
 
 /* Scale the volume limit by `rate` over `frames` steps of `a1`: the limit follows the scaled value
  * down but never rises above the current volume. A null object reports an error. */

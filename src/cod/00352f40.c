@@ -1,13 +1,12 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvDec.h"
+#include "godhand/sfdSys.h"
 
 typedef struct MpvPara {
     void *src;
     int len;
     MpvWork *w;
 } MpvPara;
-
-extern int MEM_Copy(MpvWork *w, void *src, int len);
 
 __attribute__((section(".text.sfmpv_SetMpvHd")))
 void sfmpv_SetMpvHd(SftimHn *hn, int rate, MpvPara *para)

@@ -1,15 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/newlibString.h"
+#include "godhand/criStm.h"
+#include "godhand/globals.h"
 
-extern int D_003E0710;
-extern int D_003E0708;
 extern char D_004558C8[];
-extern void ADXPS2_PrintfErr(char *a0);
-extern int D_003E3AC8;
 extern char D_003E3AD0[];
-extern int D_003E3FB0;
 extern char D_003E3FB8[];
-extern int D_003E7FE8;
 extern char D_003E7FF0[];
 
 /* Refresh the entry at D_004558C8 unless the mode flag is 1 and the counter is not positive; always return 0. */

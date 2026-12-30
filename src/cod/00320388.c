@@ -10,16 +10,12 @@
 #include "godhand/mwsfd.h"
 
 extern int D_007588C0[2];
-extern int D_003DECFC;
-extern int D_003DED00;
 extern void (*D_007588C8[2])();
 extern void (*D_003E9D24)(int);
 extern void (*D_003E9D2C)(int);
 extern void (*D_003DA4C4)(int, int);
 extern int D_003DA4C8;
 extern int D_003DA4CC;
-extern int D_00760DB0;
-extern int D_00760DB4;
 extern void Forward33E6A8_324880();
 extern int Forward33E6B0_324898(void);
 extern int Obj0000_Get_D_003EB308_Plus10_By_Index_324808(int);
@@ -35,14 +31,10 @@ extern void func_00335CE0(void);
 extern void Forward33B658_3389F8(int);
 extern void Forward33B670_338A10(void);
 extern void (*D_003EADB8)(void *, void *);
-extern void *D_003EADBC;
 extern char D_003EADC0[];
 extern int SFD_Standby(int a0);
 extern char D_00457E88[];
 extern int D_00457EA8;
-extern int D_003EB838;
-extern int D_003EB834;
-extern int D_003C529C;
 extern void func_0034B8C8(void *a0);
 extern void adxstm_start_sub(void *a0);
 

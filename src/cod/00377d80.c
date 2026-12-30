@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/sndBank.h"
 #include "godhand/newlibString.h"
-
-extern char D_0076E590[];
-extern char D_0076E910[];
+#include "godhand/SndReq.h"
+#include "godhand/seqNode.h"
 
 typedef struct E1 {
     unsigned char pad0[2];

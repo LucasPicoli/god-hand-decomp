@@ -1,3 +1,5 @@
+#include "godhand/sftim.h"
+
 typedef struct SfdPlySub {
     void *dec;          /* 0x00 */
     char unk4[0x70];
@@ -19,7 +21,6 @@ typedef struct SfdPly {
 } SfdPly;
 
 extern int MPV_GetLinkFlg(void *dec, int *eos, int *term);
-extern int GetArrayElemA0C_35A1C8(SfdPly *ply, int idx);
 
 __attribute__((section(".text.sfmpv_UpdateDefect")))
 void sfmpv_UpdateDefect(SfdPly *ply, SfdPlyFrm *frm, int mode)
