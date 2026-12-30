@@ -63,13 +63,7 @@ static __inline__ void DispMgr_moveMess(DispMgr *self, unsigned char on)
         UpdateLinkedFieldsAndMove_13F1C0(&self->mess);
 }
 
-/* Set a flag of the gold display and of the banner. Two helpers are our guess; retail forms the
- * display's address first and reads the flags from it (0x140F68, 0x140FF4). */
-static __inline__ void cCockPrintData_setMode(cCockPrintData *self, int bit)
-{
-    self->mode |= bit;
-}
-
+/* Set a flag of the banner; the helper is our guess (0x140FF4). */
 static __inline__ void cCockScroll_setFlag(cCockScroll *self, int bit)
 {
     self->flags |= bit;

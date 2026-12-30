@@ -27,6 +27,15 @@ typedef struct pl00VtEnt {
 /* Entry 12 of the table at 0x214 (offset 0x60) is setSuspend. */
 #define PL00_VT_SETSUSPEND  12
 
+/* func_00108AB0's: the value unk15F0 takes, the one it takes while unk5D8 is 4, and how far child
+ * part 0 is lowered, eased each frame (0x1093A4, 0x10962C). */
+extern float D_003BD468;
+extern float D_003BD46C;
+extern float D_003BD470;
+/* The two debug print formats of func_00108AB0, for unk15F8 and unk15FC. */
+extern char D_0041B900[];
+extern char D_0041B910[];
+
 typedef struct pl00 {
     cGameObj base;
     cDamageGiveVol hit[5];              /* 0x5B0 attack volumes, set up by func_0010A438 */
@@ -104,12 +113,15 @@ typedef struct pl00 {
     int unk15BC;                        /* 0x15BC frames to the rush punch's shout, 0 while none */
     float stepScale;                    /* 0x15C0 scale on nullSpeed x and z while a knockdown motion runs */
     float unk15C4;                      /* 0x15C4 */
-    char unk15C8[0x15F0 - 0x15C8];
+    char unk15C8[0x15D0 - 0x15C8];
+    float unk15D0;                      /* 0x15D0 frames, func_00108AB0 counts it down (0x108DC0) */
+    char unk15D4[0x15F0 - 0x15D4];
     float unk15F0;                      /* 0x15F0 the run step sets it from D_003BD484 */
     int unk15F4;                        /* 0x15F4 flag word */
-    char unk15F8[0x15FC - 0x15F8];
+    float unk15F8;                      /* 0x15F8 the camera's heading (0x109078) */
     float unk15FC;                      /* 0x15FC heading turned toward while unk5D8 is 4 */
-    char unk1600[2];
+    char unk1600;                       /* 0x1600 frames, counted down by func_00108AB0 */
+    char unk1601;                       /* 0x1601 frames, counted down by func_00108AB0 */
     char unk1602;                       /* 0x1602 set to 2 by the run step (see unk60C) */
     char unk1603;                       /* 0x1603 */
     float unk1604;                      /* 0x1604 taken off unk1608 each frame (0x10959C) */

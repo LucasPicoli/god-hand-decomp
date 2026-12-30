@@ -54,7 +54,10 @@ typedef struct cScenarioScript {
 typedef struct cScenario {
     char unk00[0x14];
     unsigned char extraGame;      /* 0x14 the extra game is running */
-    char unk15[0x1C - 0x15];
+    char unk15[0x1A - 0x15];
+    unsigned char unk1A;          /* 0x1A nonzero: func_002BFC80 keeps level points, gold, vital,
+                                   * the heat gauge and God items over the checkpoint load */
+    char unk1B[0x1C - 0x1B];
     cTaskManager task;            /* 0x1C script steps; flags holds SCENARIO_F_* */
     char unk50[4];
     cScenarioTaskData taskData[16]; /* 0x54 one per task slot, cleared at start */

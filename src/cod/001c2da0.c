@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
+#include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEmManage.h"
 #include "godhand/mtx.h"
@@ -23,7 +24,6 @@ typedef struct cOmBreakDyn {
     short timer;                        /* 0x60E */
 } cOmBreakDyn;
 
-extern void func_001C3540(cOmBreakDyn *self);
 extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 
 static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
@@ -84,7 +84,7 @@ void func_001C2DA0(cOmBreakDyn *self)
     case 0:
         CVCALL_FN(&self->base, 22, void (*)(void *))(CVCALL_THIS(&self->base, 22));
         CVCALL_FN(&self->base, 24, void (*)(void *))(CVCALL_THIS(&self->base, 24));
-        func_001C3540(self);
+        func_001C3540((cOmHitVolume *)self);
         SetField5B0Bit2ClearBit8_1B7908(&self->base);
         if (self->bodyHit != 0) {
             cDamageUnit_SetDamageCollFlashActive((char *)self->bodyHit, 1, 4);

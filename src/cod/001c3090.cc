@@ -6,6 +6,7 @@ extern "C" {
  * by-value test: 63 words off. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/cOmHitVolume.h"
 #include "godhand/cModel.h"
 #include "godhand/cVec.h"
 #include "godhand/objField.h"
@@ -15,16 +16,6 @@ extern "C" {
 extern void func_00147C88(void *a0, void *a1, int a2);
 
 #define VT_LOCKON_POS 16
-
-typedef struct cOmShatter {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x608 - 0x5E0];
-    cOmBreakDebris *piece;             /* 0x608 */
-    signed char shattered;              /* 0x60C */
-    char unk60D;
-    short timer;                        /* 0x60E */
-    char unk610[0x620 - 0x610];
-} cOmShatter;                           /* 0x620 */
 
 static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
 {
@@ -45,7 +36,7 @@ static __inline__ void piece_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, 
  * returns early when no is out of range or the child pointer is null. Actor 800 uses tighter
  * horizontal jitter, and actors 0x403..0x405 damp launch speed by height above the lock-on point. */
 __attribute__((section(".text.func_001C3090")))
-void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
+void func_001C3090(cOmHitVolume *self, unsigned int no, cVec *vel, cVec *spin)
 {
     /* cOmBase_childAtRangeFrame's dead count store at sp+0 (sw at 0x1C30C8 and six more);
      * frame[1]: 164 words off. */
@@ -108,8 +99,8 @@ void func_001C3090(cOmShatter *self, unsigned int no, cVec *vel, cVec *spin)
     v.z += fRand1_1() * 0.1f;
     if (cOmBase_childAtRangeFrame(&self->base, frame, no, 0) == 0)
         return;
-    piece_launch(&self->piece[no], cOmBase_childAtRangeFrame(&self->base, frame, no, 0)->mtx,
-                 &p, &v, -0.02f);
+    piece_launch(&((cOmBreakDebris *)self->table)[no],
+                 cOmBase_childAtRangeFrame(&self->base, frame, no, 0)->mtx, &p, &v, -0.02f);
 }
 
 }

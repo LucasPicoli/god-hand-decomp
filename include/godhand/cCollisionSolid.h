@@ -318,7 +318,9 @@ int cCollisionSolidManage_ChkHit(cCollisionSolidManage *self, struct cGameObj *o
 
 /* The record a line test (ChkCollScrWall, ChkLine) hands back for a hit (retail's name). */
 struct AK_HIT_INFO {
-    char unk00[4];
+    unsigned short kind;                    /* 0x00 of the ground hit; goes to cGameObj.groundKind
+                                             * (0x109534, 0x102300). The name is our guess. */
+    char unk02[2];
     unsigned int flags;                     /* 0x04 func_00271EB0 tests mask 2 (0x272114) */
 };
 typedef char AK_HIT_INFO_flags_check[((int)&((struct AK_HIT_INFO *)0)->flags == 0x4) ? 1 : -1];

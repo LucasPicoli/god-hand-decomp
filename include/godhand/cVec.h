@@ -261,6 +261,19 @@
         VU0_SQC2_MEM(4, &(r), 0);                               \
     }
 
+/* cVec r = *a - *b; as CVEC_INIT_SUB, with r's address formed before a's and b's and r stored
+ * through it (a0 = &r at 0x28F148 and 0x28F5EC, ahead of the two source addresses). */
+#define CVEC_INIT_SUB_AT(r, a, b)                               \
+    {                                                           \
+        cVec *r_ = &(r);                                        \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, r_, 0);                                 \
+    }
+
 /* cVec d(*s); (the copy constructor into a local: the whole quadword) */
 #define CVEC_COPY(d, s)                                         \
     {                                                           \

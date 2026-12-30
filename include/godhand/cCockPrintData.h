@@ -47,4 +47,11 @@ typedef char cCockPrintData_size_check[(sizeof(cCockPrintData) == 0x1D0) ? 1 : -
  * (0x18). Slot 0x14 of D_0041E668 (0x41E67C). */
 void func_00143558(cCockPrintData *self);
 
+/* Set a flag of the display. A helper is our guess; retail forms the display's address first and
+ * reads the flags from it (0x140F68). */
+static __inline__ void cCockPrintData_setMode(cCockPrintData *self, int bit)
+{
+    self->mode |= bit;
+}
+
 #endif /* GODHAND_CCOCKPRINTDATA_H */

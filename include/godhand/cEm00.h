@@ -180,6 +180,8 @@ typedef struct cEm00Give {
  * While it is set, func_00269B50 holds neckYaw at 0. */
 #define CEM00_FLAG2_NECK_OFF 0x80000000
 
+struct cIDBase;                             /* cIDBaseObj (cIDBase.h) */
+
 /* The method table at 0x214. Each method is a short delta, added to this
  * before the call, a short index and a pfn. */
 typedef struct cEm00Vt {
@@ -256,11 +258,18 @@ typedef struct cEm00 {
     unsigned char unk61F;                   /* 0x61F while set, the hit countdown at 0x568 also sets unk15F4 bit 0x8000 */
     char unk620[0xC];
     unsigned short unk62C;                  /* 0x62C */
-    char unk62E[0x12];
+    char unk62E[2];
+    float unk630;                           /* 0x630 HUD bar entry 2 width, eases to hp / hpMax */
+    float unk634;                           /* 0x634 hp, a float, when the bar last saw it change */
+    float unk638;                           /* 0x638 width of bar entry 3, unk630 at that change */
+    float unk63C;                           /* 0x63C alpha of bar entries 2 and 3, decays by 0.7 */
     unsigned short entryNo;                 /* 0x640 the room table's number for it */
-    char unk642[0x6];
+    char unk642[2];
+    float unk644;                           /* 0x644 HUD bar alpha, faded while unk62C bit 4 */
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
-    char unk649[0x27];
+    char unk649[0x17];
+    struct cIDBase *barAnim;                /* 0x660 the enemy's HUD bar (0x28F260, 0x28F9AC) */
+    char unk664[0xC];
     cEm00Give give[5];                      /* 0x670 the attack volumes, set up by func_002022D0 */
     struct cDamageTake *take;               /* 0x698 the take record the enemy's hits arrive in */
     int sphereId[5];                        /* 0x69C sphere ids, -1 once the take is released */
@@ -497,6 +506,10 @@ void func_002714B0(cEm00 *self);
 /* Creates the object held in hand slot no. */
 void func_0026A638(cEm00 *self, int no);
 int func_0025FE30(cEm00 *self, int flags, int force);
+
+/* Place, fade and draw the enemy's HUD bar, barAnim, at pos (0028f108.c, 0028f5b0.c). */
+void func_0028F108(cEm00 *self, cVec *pos);
+void func_0028F5B0(cEm00 *self, cVec *pos);
 void func_0026B600(cEm00 *self);
 void func_0026BEF0(cEm00 *self, int kind, int arg);
 /* 1 when it switched the enemy to another action, else 0. */

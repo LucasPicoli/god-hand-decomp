@@ -5,6 +5,23 @@
 #ifndef GODHAND_PL00FN_H
 #define GODHAND_PL00FN_H
 
+struct pl00;
+struct EmSlotObj;
+struct FxObj;
+struct DmgObj;
+
+/* The per-frame steps func_00108AB0 calls. Three definitions take types local to their units. */
+void cEm00_updateSlotCooldown(struct EmSlotObj *self);
+void func_00123460(void *arg);
+void func_00109928(struct pl00 *self);
+void DmgObj_stopDamageVolumes(struct DmgObj *self);
+void FxObj_updateStateEffect(struct FxObj *self);
+void func_001236E8(void *arg);
+void func_00123908(struct pl00 *self);
+void func_00123160(struct pl00 *self);
+/* Switch volume id of the damage unit a0, and drop the link of a0 (the player here). */
+void cDamageUnit_SetDamageCollActive_1FD610(char *a0, int id, int on);
+void ClearLinkedTarget_12CC00(char *a0);
 /* Reset the camera for the player a0. With a2 bit 0 clear, only when unk15F4 bit 1 is set, which
  * it clears. a1 isn't read. */
 void pl00_clearMotionCam(void *a0, int a1, int a2);
