@@ -8,6 +8,8 @@
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
 #include "godhand/cIDBase.h"
+#include "godhand/sftim.h"
+#include "godhand/sceMpeg.h"
 
 extern void func_003182D8(int a, int b);
 extern void func_0031CE90(int a, int b);
@@ -18,8 +20,6 @@ extern void EspAllKill(void);
 extern void sdeIssLumpProcess(void);
 extern void SdeVoiceExecute(void);
 extern void FlushCache(int mode);
-extern int sceIpuStopDMA(int chan);
-extern int sceIpuRestartDMA(int chan);
 extern void Deci2Call(int a, int *b);
 extern void cIDParam_initialize(void *a);
 extern void Setup_00309028_309028(void *a0);
@@ -48,8 +48,8 @@ void func_0031CE98(void) {
 }
 
 __attribute__((section(".text.sfadxt_RingAddRead")))
-int sfadxt_RingAddRead(int a0, int a1) {
-    return SFBUF_RingAddRead(a0, *(int *)((char *)a0 + 0x200C), a1);
+int sfadxt_RingAddRead(SftimHn *hn, int len) {
+    return SFBUF_RingAddRead(hn, hn->aud.ch, len);
 }
 
 __attribute__((section(".text.sfmpv_RingAddRead")))
@@ -139,14 +139,14 @@ void snDllCacheFlush(void) {
 }
 
 __attribute__((section(".text.func_0039AE50")))
-int func_0039AE50(char *a0) {
-    sceIpuStopDMA(*(int *)(a0 + 0x40) + 0x68);
+int func_0039AE50(sceMpeg *mp) {
+    sceIpuStopDMA(&mp->sys->ipuDma);
     return 1;
 }
 
 __attribute__((section(".text.func_0039AE78")))
-int func_0039AE78(char *a0) {
-    sceIpuRestartDMA(*(int *)(a0 + 0x40) + 0x68);
+int func_0039AE78(sceMpeg *mp) {
+    sceIpuRestartDMA(&mp->sys->ipuDma);
     return 1;
 }
 

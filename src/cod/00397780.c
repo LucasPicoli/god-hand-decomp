@@ -1,7 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
-
-extern void (*D_003F85D0)(int port);
+#include "godhand/libpad.h"
 
 #include "godhand/gp.h"
 
@@ -26,12 +25,6 @@ void _sceCd_Poff_Intr(void)
 #include <godhand/sync.h>
 
 
-typedef struct {
-    int f0;
-    int f4;
-    int f8;
-    int port;
-} PadDmaData;
 
 
 

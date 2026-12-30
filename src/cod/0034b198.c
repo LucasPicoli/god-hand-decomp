@@ -10,7 +10,7 @@ extern void UTY_FinishTmr(void);
 __attribute__((section(".text.SFADXT_Destroy")))
 int SFADXT_Destroy(SftimHn *hn)
 {
-    SfdAdxt *ax = hn->aud.adxt;
+    SfdAdxt *ax = (SfdAdxt *)hn->aud.adxt;
     void *adxt = ax->adxt;
     SjObj *sj = ax->sj;
     int ret;

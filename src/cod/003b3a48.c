@@ -2,7 +2,6 @@
 #include "godhand/globals.h"
 #include "godhand/sceFs.h"
 
-extern void _sceFsIobSemaMK(void);
 extern int WaitSema(int sema);
 extern int SignalSema(int sema);
 

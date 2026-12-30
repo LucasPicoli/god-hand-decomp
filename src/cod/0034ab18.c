@@ -23,7 +23,7 @@ void sfadxt_SetAdxtHd(SftimHn *hn)
 
     if (inf == 0 || inf->valid != 0)
         return;
-    adxt = hn->aud.adxt->adxt;
+    adxt = ((SfdAdxt *)hn->aud.adxt)->adxt;
     if (sfadxt_IsEndDecinfo(adxt) == 0)
         return;
     inf->rate = func_0032A530(adxt);

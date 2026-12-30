@@ -17,14 +17,18 @@ typedef struct MpvPicAtr {
     int ofs;                    /* 0x14 frame offset, also the channel */
     unsigned int picType;       /* 0x18 1 I, 2 P, 3 B */
     int drop;                   /* 0x1C */
-    char unk20[0x30 - 0x20];
+    int hour;                   /* 0x20 the group of pictures' time code (mpvhdec_DecGscSj) */
+    int min;                    /* 0x24 */
+    int sec;                    /* 0x28 */
+    int pic;                    /* 0x2C */
     int f30;                    /* 0x30 */
     char unk34[0x38 - 0x34];
     int f38;                    /* 0x38 */
     char unk3C[0x57 - 0x3C];
     signed char f57;            /* 0x57 */
     unsigned int picStruct;     /* 0x58 0 none, 1-2 field, 3 frame */
-    char unk5C[0x6C - 0x5C];
+    char unk5C[0x68 - 0x5C];
+    int unk68;                  /* 0x68 mpvhdec_DecGscSj clears it (0x36AED4) */
     signed char progressive;    /* 0x6C */
     char unk6D[0x80 - 0x6D];
 } MpvPicAtr;

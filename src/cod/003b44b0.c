@@ -37,7 +37,7 @@ int sceClose(int fd)
     D_0077FFC0.close.sema = sid;
     q->dst = &result;
     q->size = 4;
-    r = sceFsSifCallRpc(D_007816C0, 1, 0, q, 0x14, D_00780C00, 4, 0, 0, 0);
+    r = sceFsSifCallRpc(&D_007816C0, 1, 0, q, 0x14, D_00780C00, 4, 0, 0, 0);
     if (r < 0) {
         DeleteSema(sid);
         SignalSema_3B3EF8();

@@ -199,4 +199,7 @@ extern void ADXAMP_Destroy(AdxAmp *amp);
 /* Count one resynchronisation of the vsync clock (D_003D1428). */
 extern int Obj0000_PostInc_D_003D1428_32A148(void);
 
+/* 1 when data begins with an ADX header, whose size goes to hdrsize. */
+extern int ADXT_IsHeader(unsigned short *data, int len, int *hdrsize);
+
 #endif

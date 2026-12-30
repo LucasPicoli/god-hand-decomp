@@ -1,22 +1,17 @@
 /* cygnus-2.96 matched TU. */
 
-typedef struct {
-    unsigned int f0;
-    unsigned int f4;
-    unsigned int f8;
-    unsigned int fC;
-} SfMpv;
+#include "godhand/Sfd.h"
 
 __attribute__((section(".text.sfmpv_CalcDistance")))
-unsigned int sfmpv_CalcDistance(SfMpv *p, unsigned int v) {
-    unsigned int lo0 = p->f0;
-    unsigned int r;
-    if (v >= lo0 && v < lo0 + p->f4) {
-        r = v - lo0;
-    } else if (v >= p->f8 && v < p->f8 + p->fC) {
-        r = (v - p->f8) + p->f4;
+int sfmpv_CalcDistance(SfdRbSpan *r, char *p)
+{
+    int d;
+    if (p >= r->ptr0 && p < r->ptr0 + r->len0) {
+        d = p - r->ptr0;
+    } else if (p >= r->ptr1 && p < r->ptr1 + r->len1) {
+        d = (p - r->ptr1) + r->len0;
     } else {
-        r = 0;
+        d = 0;
     }
-    return r;
+    return d;
 }

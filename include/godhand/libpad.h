@@ -69,6 +69,31 @@ typedef struct {
     int rest[26];
 } PadSifAlign;
 
+/* The same buffer as scePadInit2 fills it, with a pointer at 0x10. */
+typedef struct {
+    int cmd;
+    int port;
+    int slot;
+    int a;
+    void *data;
+    int c;
+    int rest[26];
+} PadSifInit;
+
+/* What the IOP sends with SIF command 0x80000019. */
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+    int port;                           /* 0x0C */
+} PadDmaData;
+
+/* Called with the port by _pad_intr_hdr; scePadInit2 clears it. */
+extern void (*D_003F85D0)(int port);
+extern int D_003F85D4;                  /* sent with the init command */
+/* The handler of SIF command 0x80000019. */
+void _pad_intr_hdr(volatile PadDmaData *dd);
+
 extern PadInfoT D_0077C110[2][4];
 extern PadCmd D_0077C200[2][4];         /* each slot's command block */
 extern PadSif D_0077C300;

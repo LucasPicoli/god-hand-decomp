@@ -4,8 +4,7 @@
 #include "godhand/sync.h"
 #include "godhand/gp.h"
 #include "godhand/globals.h"
-
-typedef struct { void (*fn)(void *); void *arg; } PoffCb;
+#include "godhand/sceFs.h"
 
 __attribute__((section(".text._sceFs_Poff_Intr")))
 void _sceFs_Poff_Intr(int a0, PoffCb *cb)

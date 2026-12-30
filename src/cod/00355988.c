@@ -45,10 +45,10 @@ int viBufReset(ViBuf *b)
         scTag2((char *) b->tagp + i * 16,
                ((i << 11) + (int)b->base) & 0x0FFFFFFF, 3, 0x80);
     }
-    scTag2((char *) b->tagp + i * 16, b->tagp & 0x0FFFFFFF, 2, 0);
+    scTag2((char *) b->tagp + i * 16, (unsigned int)b->tagp & 0x0FFFFFFF, 2, 0);
     qwc = &D4_QWC;
     madr = (int)b->base & 0x0FFFFFFF;
-    tadr = b->tagp & 0x0FFFFFFF;
+    tadr = (unsigned int)b->tagp & 0x0FFFFFFF;
     *qwc = 0;
     D4_MADR = madr;
     D4_TADR = tadr;

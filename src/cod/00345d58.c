@@ -5,7 +5,6 @@
 extern void MWSFD_SetProhibitServer(int a0);
 extern void func_00345DF0(void *a0);
 extern void mw_sfd_start_ex(void *a0);
-extern void MWSFCRE_SetSupplySj(void *a0);
 extern void Forward345D58_345D40(void *a0, int a1);
 extern void MWSFPLY_ReqStartAfs(void *a0, int a1, int a2);
 extern void func_0036CA38(void *a0, int a1);
@@ -28,10 +27,10 @@ void mwply_StartSj(MwsfdHn *mw, SjObj *sj) {
     MWSFD_SetProhibitServer(1);
     func_00345DF0(mw);
     mw->playSj = sj;
-    mw->unk1D0[1] = 0;
-    mw->unk1D0[0] = 2;
-    mw->unk1D0[2] = 0;
-    mw->unk1D0[3] = 0;
+    mw->sjBuf = 0;
+    mw->sjKind = SUP_KIND_USER;
+    mw->sjSize = 0;
+    mw->sjExtra = 0;
     mw_sfd_start_ex(mw);
     MWSFD_SetProhibitServer(0);
     MWSFCRE_SetSupplySj(mw);

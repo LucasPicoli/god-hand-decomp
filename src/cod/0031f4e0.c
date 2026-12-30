@@ -6,6 +6,7 @@
 #include "godhand/adxsjd.h"
 #include "godhand/criFs.h"
 #include "godhand/mwsfd.h"
+#include "godhand/sfbufCnt.h"
 
 extern void func_00324C50(void);
 extern void func_0032AF88(void);
@@ -29,7 +30,6 @@ extern int D_003EE07C;
 extern int D_003EE080;
 extern int D_003EE084;
 extern int GuardedCall_00329FD0_329F98(void *adxt);
-extern void SFBUF_RingGetRead(int a, int b, int *p);
 extern void (*D_003F2000)(void);
 extern void (*D_003F2008)(void);
 extern void (*D_003F2010)(void);
@@ -142,7 +142,7 @@ int MWSFLSC_IsFsStatErr(void) {
 
 __attribute__((section(".text.SFADXT_Stop")))
 int SFADXT_Stop(SftimHn *hn) {
-    ADXT_Stop(hn->aud.adxt->adxt);
+    ADXT_Stop(((SfdAdxt *)hn->aud.adxt)->adxt);
     return 0;
 }
 
@@ -206,15 +206,15 @@ void MWSFD_SetProhibitServer(int a0) {
 
 __attribute__((section(".text.sfadxt_IsPrepEnd")))
 int sfadxt_IsPrepEnd(SftimHn *hn) {
-    SfdAdxt *ax = hn->aud.adxt;
+    SfdAdxt *ax = (SfdAdxt *)hn->aud.adxt;
     return GuardedCall_00329FD0_329F98(ax->adxt) == 3;
 }
 
 __attribute__((section(".text.SFBUF_RingGetDataSiz")))
-int SFBUF_RingGetDataSiz(int a0, int a1) {
-    int buf[8];
-    SFBUF_RingGetRead(a0, a1, buf);
-    return buf[1] + buf[3];
+int SFBUF_RingGetDataSiz(SftimHn *hn, int ch) {
+    SfdRbSpan span;
+    SFBUF_RingGetRead(hn, ch, &span);
+    return span.len0 + span.len1;
 }
 
 __attribute__((section(".text.CFT_SetMaxAlpha")))

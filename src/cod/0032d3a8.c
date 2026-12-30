@@ -322,7 +322,7 @@ void sfadxt_UpdateFlowCnt(SftimHn *hn) {
     int cntA;
     int cntB;
     SfdAdxtStg *aud = &hn->aud;
-    SfdAdxt *ax = aud->adxt;
+    SfdAdxt *ax = (SfdAdxt *)aud->adxt;
 
     SFBUF_RingGetSj(hn, aud->ch, &sj);
 
@@ -380,14 +380,14 @@ void sfmps_GetStmNum(SftimHn *hn, int *out0, int *out4)
 }
 
 __attribute__((section(".text.sfadxt_CopyData")))
-void sfadxt_CopyData(SftimHn *hn, char *data, int len, int *done)
+void sfadxt_CopyData(SftimHn *hn, void *data, int len, int *done)
 {
     SjChunk ck;
     SfdAdxt *ax;
     SjObj *sj;
     int n;
 
-    ax = hn->aud.adxt;
+    ax = (SfdAdxt *)hn->aud.adxt;
     sj = ax->sj;
     sfadxt_GetFreeChunk(sj, ax->para.f00, &ck);
     n = ck.len;

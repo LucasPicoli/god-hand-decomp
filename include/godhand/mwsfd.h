@@ -20,18 +20,6 @@ typedef struct MwsfdFrmInf {
     unsigned int flagB;         /* 0x18 */
 } MwsfdFrmInf;
 
-/* A sub-object the handle owns; destroy is vtable slot 3. */
-typedef struct MwsfSubObj MwsfSubObj;
-
-typedef struct MwsfSubVtbl {
-    void *unk00[3];
-    void (*destroy)(MwsfSubObj *self);  /* 0x0C */
-} MwsfSubVtbl;
-
-struct MwsfSubObj {
-    MwsfSubVtbl *vt;
-};
-
 /* Most buffers func_00344568 records on one handle. */
 #define MWSFD_BUF_NUM   0x20
 
@@ -131,9 +119,15 @@ typedef struct MwsfdHn {
     void *stmBuf;               /* 0x1C4 stream buffer */
     int stmBufSize;             /* 0x1C8 stream buffer size less stmExtra */
     int stmExtra;               /* 0x1CC SjRbf.extra of the ring buffer: 0x800 or D_003EC7CC */
-    int unk1D0[4];              /* 0x1D0 */
-    MwsfSubObj *sub1E0;         /* 0x1E0 */
-    char unk1E4[0x1EC - 0x1E4];
+    /* 0x1D0 to 0x1DC: the supply record's kind, buffer, size and extra size for a joint that is
+     * neither of the two below (MWSFCRE_SetSupplySj) */
+    int sjKind;                 /* a SupKind, read as an int (0x343044) */
+    unsigned int sjBuf;
+    int sjSize;
+    int sjExtra;
+    SjObj *sub1E0;              /* 0x1E0 a joint the handle destroys with itself */
+    unsigned int sub1E0Buf;     /* 0x1E4 its buffer (0x343020) */
+    int sub1E0Size;             /* 0x1E8 and its size (0x343018) */
     MwsfdPool pool;             /* 0x1EC */
     char unk1FC[0x200 - 0x1FC];
     int nbuf;                   /* 0x200 buffers out: func_00344568 adds, MWSFD_Free subtracts */
@@ -255,7 +249,18 @@ extern void mwsftag_GetSFXinfFromAinf(MwsfdHn *mw);
 /* 1 when mw was created for file type 2. */
 extern int func_003472D8(MwsfdHn *mw);
 
+/* The work sizes mwPlyCalcWorkSfd adds up: the stream buffers', the frame buffers' and three
+ * others, whose sum func_00342E50 returns, and func_00342E80's file-name buffer. */
+extern void mwsfcre_CalcWorkStmBuf(MwsfdCrePrm *prm, int *sbuf, int *abuf, int *vbuf, int *wk1,
+                                   int *wk2, int *wk3);
+extern void mwsfcre_CalcWorkFrmBuf(MwsfdCrePrm *prm, int *frm0, int *frm1);
+extern int func_00342E50(MwsfdCrePrm *prm, int *size0, int *size1, int *size2);
+extern int func_00342E80(void);
+/* Gives mw->playSj to the SFD handle as its supply. */
+extern void MWSFCRE_SetSupplySj(MwsfdHn *mw);
+
 /* The SFD calls it makes. */
+extern int SFD_SetSupplySj(SftimHn *hn, SupInfo *q);
 extern int SFD_SetConcatPlay(SftimHn *hn);
 extern int SFD_GetTime(SftimHn *hn, int *time, int *tunit);
 extern int SFD_GetHnStat(SftimHn *hn);

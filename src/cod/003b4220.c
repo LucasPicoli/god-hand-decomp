@@ -3,9 +3,7 @@
 #include "godhand/sceFs.h"
 #include "godhand/eeKernel.h"
 
-extern void sceFsInit(void);
 extern int func_003B4158(void);
-extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
 
 extern int SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
@@ -56,7 +54,7 @@ int sceOpen(const char *name, int flags, ...)
     q->dst = &result;
     q->sema = sid;
     q->size = 4;
-    r = sceFsSifCallRpc(D_007816C0, 0, 0, &D_0077FFC0, 0x418, D_00780C00, 4, 0, 0, 0);
+    r = sceFsSifCallRpc(&D_007816C0, 0, 0, &D_0077FFC0, 0x418, D_00780C00, 4, 0, 0, 0);
     if (r < 0) {
         DeleteSema(sid);
         SignalSema_3B3EF8();

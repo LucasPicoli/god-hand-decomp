@@ -170,8 +170,9 @@ typedef struct SfdSjTbl {
     int unk154;                 /* 0x154 */
 } SfdSjTbl;
 
-/* Channel ids of the SFD ring buffer; SFD_CH_NONE when absent. */
-#define SFD_CH_NONE 8
+/* Channel ids of the SFD ring buffer; SFD_CH_NONE when absent. That this is an enum is our guess,
+ * from the load of SfdMpvStg.ch after the store at 0x350D38. */
+typedef enum SfdCh { SFD_CH_NONE = 8 } SfdCh;
 
 typedef struct SfdChIds {
     int prep;                   /* 0x00 */
@@ -303,7 +304,7 @@ typedef struct SfdFrmBufs {
 /* The video input ring buffer (viBuf*), SfdVidBlock.vi. */
 typedef struct ViBuf {
     /* 0x00 */ unsigned char *base;
-    /* 0x04 */ unsigned int tagp;
+    /* 0x04 */ void *tagp;               /* DMA tags, uncached */
     /* 0x08 */ int nblk;
     /* 0x0C */ int rd;
     /* 0x10 */ int rdofs;
@@ -451,7 +452,7 @@ typedef struct SfdAdxt {
     int f34;                    /* 0x34 */
     int lead;                   /* 0x38 audio samples played ahead of the video */
     /* 0x3C next step, sfadxt_CopyData once in sync */
-    void (*step)(void *a0, int a1, int a2, int *a3);
+    void (*step)(struct SftimHn *hn, void *data, int len, int *done);
     int f40;                    /* 0x40 sfadxt_GetHd gives no header once it is positive */
     int svrFreq;                /* 0x44 the rate last given to ADXT_SetSvrFreq, -1 before */
     int f48;                    /* 0x48 */
@@ -468,7 +469,7 @@ typedef struct SfdMpvStg {
     int term;                   /* 0x04 */
     SfdWork *work;              /* 0x08 */
     void *trif;                 /* 0x0C */
-    int ch;                     /* 0x10 track of the video stream */
+    SfdCh ch;                   /* 0x10 track of the video stream */
     int out;                    /* 0x14 */
     char unk18[0x20 - 0x18];
     int seekOfs;                /* 0x20 where the first picture after a seek is, negative until
@@ -480,7 +481,9 @@ typedef char SfdMpvStg_size_check[(sizeof(SfdMpvStg) == 0x44) ? 1 : -1];
 typedef struct SfdAdxtStg {
     int prep;                   /* 0x00 */
     int term;                   /* 0x04 */
-    SfdAdxt *adxt;              /* 0x08 */
+    /* 0x08 the address of the stage's SfdAdxt. An int, because retail reads it after the store
+     * through the int pointer before it (0x34A434, 0x34A444) */
+    int adxt;
     void *trif;                 /* 0x0C */
     int ch;                     /* 0x10 track of the audio stream */
     int out;                    /* 0x14 track the decoded audio goes to */
@@ -600,6 +603,24 @@ extern void SFD_SetAdxtPara(SfdAdxtPara *para);
 
 extern int SfdTrack_callIfIdle(SftimHn *hn, int trno, int arg1, int arg2);
 
+
+/* The ADXT stage (sfadxt_*). */
+extern int sfadxt_RingGetRead(SftimHn *hn, Sint8 **data, Sint32 *len);
+extern int sfadxt_RingAddRead(SftimHn *hn, int len);
+extern void sfadxt_UpdateFlowCnt(SftimHn *hn);
+/* Hand the waiting data to the current step and take out what it used; its size goes to size. */
+extern int sfadxt_SupplyData(SftimHn *hn, int *size);
+/* The three steps SfdAdxt.step takes. */
+extern void func_0034A400(SftimHn *hn, void *data, int size, int *done);
+extern void sfadxt_AdjustSync(SftimHn *hn, void *data, int len, int *done);
+extern void sfadxt_CopyData(SftimHn *hn, void *data, int len, int *done);
+extern char *sfadxt_SearchAlign(void *hn, char *buf, int len);
+
+/* The video stage's ring (sfmpv_*). */
+extern int sfmpv_CheckViBufSiz(SftimHn *hn);
+/* How many bytes of the ring can be decoded, and what ends them. */
+extern int sfmpv_GetActiveSize(SftimHn *h, int *dist, int *code, int *flag);
+
 /* Frame-pool lock guard enter/leave (16-byte guard on the caller stack). */
 extern void Thunk_func_0033B658(void *guard);
 extern void Thunk_func_0033B670(void *guard);
@@ -705,6 +726,8 @@ extern void SFMPVP_Flush(SftimHn *hn, int arg);
 extern void SFMPVP_SearchPsc(SftimHn *hn, Sint8 *buf, int len);
 /* Queue b's whole 2 KB blocks for DMA; 0 when b isn't active, else 1. */
 extern int viBufAddDMA(ViBuf *b);
+/* Empty b and set its DMA tags up again. */
+extern int viBufReset(ViBuf *b);
 /* The free space of b in its two pieces, each an address and a byte count. */
 extern int viBufBeginPut(ViBuf *b, unsigned char **d0, int *n0, unsigned char **d1, int *n1);
 /* Copy src and then src2 into the pieces d0 and d1; 0 when they don't fit. */

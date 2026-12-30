@@ -41,20 +41,20 @@ short sceGszbufaddr(short a, short b, short c) {
 }
 
 __attribute__((section(".text.sceIpuStopDMA")))
-void sceIpuStopDMA(void *s) {
+void sceIpuStopDMA(sceIpuDMA *d) {
     func_003BA9F0(1);
-    *(int *)((char *)s + 0x00) = D4_MADR;
-    *(int *)((char *)s + 0x04) = D4_TADR;
-    *(int *)((char *)s + 0x08) = D4_QWC;
-    *(int *)((char *)s + 0x0C) = D4_CHCR;
+    d->d4madr = D4_MADR;
+    d->d4tadr = D4_TADR;
+    d->d4qwc = D4_QWC;
+    d->d4chcr = D4_CHCR;
     while ((IPU_CTRL & 0xF0) != 0)
         ;
     setD3_CHCR_3BA978(0);
-    *(int *)((char *)s + 0x10) = D3_MADR;
-    *(int *)((char *)s + 0x14) = D3_QWC;
-    *(int *)((char *)s + 0x18) = D3_CHCR;
-    *(int *)((char *)s + 0x1C) = IPU_BP;
-    *(int *)((char *)s + 0x20) = IPU_CTRL;
+    d->d3madr = D3_MADR;
+    d->d3qwc = D3_QWC;
+    d->d3chcr = D3_CHCR;
+    d->ipubp = IPU_BP;
+    d->ipuctrl = IPU_CTRL;
 }
 
 __attribute__((section(".text.sceMpegGetPicture")))

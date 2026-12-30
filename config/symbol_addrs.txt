@@ -7244,6 +7244,7 @@ sfadxt_CopyData = 0x0034A038; // type:func
 sfadxt_AdjustSync = 0x0034A0F0; // type:func
 sfadxt_AdjDiscard = 0x0034A358; // type:func
 func_0034A3E0 = 0x0034A3E0; // type:func
+func_0034A400 = 0x0034A400; // type:func
 sfadxt_SearchAlign = 0x0034A4C0; // type:func
 sfadxt_ExcludeSilence = 0x0034A5E0; // type:func
 sfadxt_GetNchSfreq = 0x0034A6F8; // type:func

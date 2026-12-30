@@ -8,17 +8,17 @@ extern int SFTIM_GetVideoStartSample(int a0, int a1, int *a2);
 extern Sint32 sfadxt_AdjDiscard(Sint8 *buf, Sint32 size, Sint32 *pFound);
 extern Sint32 ADXT_IsEndcode(Sint8 *adr, Sint32 siz, Sint32 *endsiz);
 extern int func_0034A3E0(void *sf, int nch, int len);
-extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 
 __attribute__((section(".text.sfadxt_AdjustSync")))
 void sfadxt_AdjustSync(SftimHn *sf, void *data, int len, int *out)
 {
     SftimWork *buf = &sf->tim;
-    SfdAdxt *ax = sf->aud.adxt;
+    SfdAdxt *ax;
     int nch, ntr, flag, end, tmp;
     int pos0, pos1, d, n, rem, done;
 
     *out = 0;
+    ax = (SfdAdxt *)sf->aud.adxt;
     if (sfadxt_GetNchSfreq((int)sf, &nch, &ntr) != 0) {
         ax->step = sfadxt_CopyData;
         return;

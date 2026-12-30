@@ -5,7 +5,6 @@
 
 /* ee-2.9-991111 */
 
-extern void sceFsInit(void);
 extern int SignalSema_3B3EF8(void);
 
 extern int WaitSema(int semid);

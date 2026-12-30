@@ -42,6 +42,24 @@ struct AdxPly;
 
 #define AINF_PAN_DEFAULT    (-128)      /* no pan offset set */
 
+/* The body of a WAV "fmt " chunk. */
+typedef struct WavFmtChunk {
+    Sint16 format;                      /* 0x00 */
+    Sint16 channels;                    /* 0x02 */
+    Sint32 rate;                        /* 0x04 */
+    Sint32 bytesPerSec;                 /* 0x08 */
+    Sint16 align;                       /* 0x0C */
+    Sint16 bits;                        /* 0x0E */
+} WavFmtChunk;
+
+extern char *D_003EADA0;                /* "RIFF" */
+extern char *D_003EADA4;                /* "data" */
+/* Reads the header of the WAV file at ibuf into the decoder's fields, and the data's offset into
+ * dlen; -1 when it isn't one the decoder takes. */
+extern int ADX_DecodeInfoWav(Sint8 *ibuf, Sint32 ibuflen, Sint16 *dlen, Sint8 *code, Sint8 *bps,
+                             Sint8 *blklen, Sint8 *nch, Sint32 *sfreq, Sint32 *total_nsmpl,
+                             Sint32 *blknsmpl, Sint16 *cdctype);
+
 /* What one decode pass works on. */
 typedef struct AdxDecPara {
     Sint8 *ibuf;                        /* 0x00 input data */

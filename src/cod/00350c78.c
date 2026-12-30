@@ -1,6 +1,7 @@
 /* cygnus-2.96: sfmpv_DecodeSomePic, decode chunks until stopped (+0x60), an error, or no more data;
  * then flush. Returns the last error. */
-extern int sfmpv_GetActiveSize(char *self, int *data, int *len, int *arg);
+#include "godhand/sftim.h"
+
 extern int sfmpv_DecodeOneUnit(char *self, int data, int len, int arg, int *more);
 extern void sfmpv_UpdateFlowCnt(char *self);
 
@@ -11,7 +12,7 @@ int sfmpv_DecodeSomePic(char *self)
     int r = 0;
 
     while (*(int *)(self + 0x60) == 0) {
-        r = sfmpv_GetActiveSize(self, &data, &len, &arg);
+        r = sfmpv_GetActiveSize((SftimHn *)self, &data, &len, &arg);
         if (r != 0)
             break;
         r = sfmpv_DecodeOneUnit(self, data, len, arg, &more);

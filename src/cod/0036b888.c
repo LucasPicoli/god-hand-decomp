@@ -20,7 +20,7 @@ int mpvhdec_AnalyUd(MpvHandle *hn, char *data, int n)
             break;
     }
     err = (i == n - 3) ? -1 : 0;
-    if (cur == 1)
+    if (cur == MPV_UDCH_SHC)
         r = mpvhdec_DecSeqUdsc(hn, data, i);
     sj = hn->ch[cur].sj;
     if (sj != 0) {
@@ -35,7 +35,7 @@ int mpvhdec_AnalyUd(MpvHandle *hn, char *data, int n)
         if (hn->ch[cur].cb != 0)
             hn->ch[cur].cb(hn->ch[cur].arg, cur);
     }
-    if (cur == 3 && hn->usr.buf != 0) {
+    if (cur == MPV_UDCH_PSC && hn->usr.buf != 0) {
         hn->usr.len = i < hn->usr.size ? i : hn->usr.size;
         func_003A5148(hn->usr.buf, data, hn->usr.len);
     }

@@ -13,10 +13,14 @@
 #define SFD_ERR_TRACK_NOT_READY  0xFF000401  /* error raised for a track that is not set up */
 #define SFD_TRIF_IDLE_CALL       0xB         /* track-interface call made on a track that is not set up */
 
+/* What a supply is: 0 the ring buffer sfbuf_CreateSj makes, 1 MwsfdHn.sub1E0's, 2 a joint the
+ * caller gave (mwply_StartSj). The names, and that this is an enum, are our guess. */
+typedef enum SupKind { SUP_KIND_RING, SUP_KIND_1, SUP_KIND_USER } SupKind;
+
 /* A supply record. sfbuf_CreateSj (0x34BCC0) fills one: f0 = 0, the SJ object from func_003395A0,
  * the ring buffer and its size, the extra size, f14 = 0. */
 typedef struct SupInfo {
-    int f0;                             /* 0x00 */
+    SupKind f0;                         /* 0x00 */
     SjObj *sj;                          /* 0x04 the SJ object */
     unsigned int buf;                   /* 0x08 address of the ring buffer (0x359564) */
     int size;                           /* 0x0C its bytes, without the extra ones (0x359558) */
@@ -29,7 +33,7 @@ typedef char SupInfo_size_check[(sizeof(SupInfo) == 0x18) ? 1 : -1];
  * (SFBUF_AddRtotSj, SFBUF_GetWTot, SFBUF_SetUoch). */
 typedef struct SfdBufCh {
     SupInfo sup;                        /* 0x00 copied in by sfbuf_SetSupSj (0x34C190-0x34C1C0) */
-    int conti[2];                       /* 0x18 the continuity record (sfbuf_ResetConti) */
+    char *conti[2];                     /* 0x18 the continuity record (sfbuf_ResetConti) */
     int wtot;                           /* 0x20 bytes written, or negative when not counted */
     int rtotSj;                         /* 0x24 bytes read, or negative when not counted */
     SfptsQue ptsQue;                    /* 0x28 time stamps of the data in the buffer */
@@ -107,5 +111,11 @@ extern int sfmpv_IsEmptyBpic(struct SftimHn *hn, int ptype, SjChunk *ck);
 /* Search r for a delimiter whose MPV_CheckDelim bits are in mask: its address, or 0.
  * *found gets its bits, 0 when none. */
 extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
+/* The same searched from the end. */
+extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, int *found);
+/* The bytes of r before p, 0 when p isn't in r. */
+extern int sfmpv_CalcDistance(SfdRbSpan *r, char *p);
+/* 1 when the delimiter at ptr leaves nothing safe to refresh from. */
+extern int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, char *ptr);
 
 #endif

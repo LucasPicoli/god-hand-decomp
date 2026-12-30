@@ -3,7 +3,6 @@
 #include "godhand/sftim.h"
 
 extern void UTY_InitTmr(int v);
-extern void sfadxt_CopyData(void *a0, int a1, int a2, int *a3);
 
 __attribute__((section(".text.sfadxt_InitInf")))
 int sfadxt_InitInf(SftimHn *hn, SfdAdxt *ax)
