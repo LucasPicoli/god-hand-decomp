@@ -3,9 +3,9 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/seqNode.h"
 #include "godhand/sndTiming.h"
+#include "godhand/cModelFn.h"
 
 extern unsigned short D_003F2060[];
-extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136: a list control stepping its per-slot values from pad flags. */
 typedef struct ListSub {

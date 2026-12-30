@@ -4,18 +4,11 @@
  * overlay at 0x170, the rows at 0x290) and a full-screen backdrop quad. */
 #include "godhand/cIDBase.h"
 #include "godhand/vu0.h"
+#include "godhand/cIDManager.h"
 
 #define GAUGE_ROWS          5
 #define GAUGE_ROW_STEP      0x1A        /* pixels between rows */
 #define GAUGE_OVERLAY_ON    1
-
-extern int D_003C2388;
-extern int D_003C11B0;
-extern void *cIDManager_getTexAddr(int a, int b, int c);
-
-
-
-
 
 #include "godhand/cScrSpriteDraw.h"
 #include "godhand/drawPrim.h"

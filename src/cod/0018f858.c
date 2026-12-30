@@ -8,6 +8,7 @@
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
+#include "godhand/cOmBaseRetire.h"
 
 extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
@@ -24,7 +25,6 @@ typedef struct cOmBreakSlide {
 } cOmBreakSlide;                        /* 0x920 */
 
 extern void func_0018FE60(char *p);
-extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 
 static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
 {

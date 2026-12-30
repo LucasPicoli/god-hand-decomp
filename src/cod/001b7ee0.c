@@ -4,11 +4,9 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cVec.h"
 #include "godhand/vu0.h"
-
-extern void *Getplayer(void);
-extern float capVu0LengthSq(void *a0);
-extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
-extern char D_00568288;
+#include "godhand/player.h"
+#include "godhand/capVu0.h"
+#include "godhand/cActionButton.h"
 
 __attribute__((section(".text.func_001B7EE0")))
 void func_001B7EE0(void *a0, float dist) {

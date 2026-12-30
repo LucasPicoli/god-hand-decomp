@@ -7,10 +7,10 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/cOl1c.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void CustomIDWork_SetMoveOffsetPosYSin(CustomIDWork *self, int amp, unsigned short frames);
 extern void CustomIDWork_ResetMoveOffsetPos(CustomIDWork *self);
-extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int sel, int on);
 extern int cSnd_SeFadeOut(cSnd *self, int handle, short fade);
 extern unsigned int D_00747A30;
 

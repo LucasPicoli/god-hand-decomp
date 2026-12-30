@@ -4,8 +4,7 @@
 #include "godhand/objField.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/mtx.h"
-extern float fRand1_1(void);
-extern float fRand0_1(void);
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"

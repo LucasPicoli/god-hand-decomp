@@ -8,9 +8,8 @@
 #include "godhand/effectPos.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
-extern void *Getplayer(void);
 extern int func_002DDAB0(void *a0, int a1, float f);
 
 __attribute__((section(".text.func_00279750")))

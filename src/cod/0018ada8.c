@@ -3,8 +3,7 @@
 #include "godhand/cModel.h"
 #include "godhand/objField.h"
 #include "godhand/mtx.h"
-extern float fRand1_1(void);
-extern float fRand0_1(void);
+#include "godhand/rand.h"
 
 #include "godhand/vu0.h"
 

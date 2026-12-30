@@ -8,10 +8,10 @@
 #include "godhand/heapArena.h"
 #include "godhand/cOmBaseFn.h"
 #include "godhand/cRelSys.h"
+#include "godhand/rand.h"
 
 extern void cRelSys_unlinkNoFree(void *a0, int a1);
 extern void cDataSlot_resetSeHandles(cDataSlot *slot);
-extern float fRand1_1(void);
 
 /* Hit reaction: when the damage check reports a hit, go to state 2 and mark the object active. */
 

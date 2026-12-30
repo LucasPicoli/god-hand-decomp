@@ -10,8 +10,7 @@ extern "C" {
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cModel.h"
-
-extern void cModel_calcParts(cModel *self);
+#include "godhand/cModelFn.h"
 
 /* A helper, not self->base.partNum in the loop test: the plain read is
  * 301 words against retail's 287. */

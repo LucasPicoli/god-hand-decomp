@@ -10,7 +10,6 @@
 
 extern cActionButtonEnt *func_001F7798(cActionButton *self);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
-extern int D_00747A34;
 
 __attribute__((section(".text.SetField214PtrThenInit_1B6F38")))
 void SetField214PtrThenInit_1B6F38(void *self, int flags) {

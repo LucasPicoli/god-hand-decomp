@@ -3,7 +3,7 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cModel.h"
 #include "godhand/vecInline.h"
-extern float fRand1_1(void);
+#include "godhand/rand.h"
 
 /* A model whose y is shaken for a while, then put back. */
 typedef struct cOmShakeY {

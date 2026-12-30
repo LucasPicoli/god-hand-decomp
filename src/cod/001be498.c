@@ -6,15 +6,8 @@
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 #include "godhand/mtx.h"
-
-extern float fRand1_1(void);
-extern float fRand0_1(void);
-extern void Obj0000_Set_Byte_54(void *a0, int a1);
-extern void Obj0000_Set_Field_50_173998(void *rec, void *value);
-extern void ForwardVec3At30_147C60(void *a0, float *a1);
-extern void CopyVec3ToField20_173908(char *a0, float *a1);
-extern void CopyVec3ToField30_173938(char *a0, float *a1);
-extern void CopyVec3ToField40_173968(char *a0, float *a1);
+#include "godhand/rand.h"
+#include "godhand/objField.h"
 
 /* sn-2.95.3-136 */
 

@@ -5,11 +5,11 @@
 #include "godhand/cSubScrMap.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
+#include "godhand/gameWork.h"
 
 extern void func_00162B18();
 extern void func_00162C98();
 extern void func_001630E8();
-extern int D_00747A24;
 
 __attribute__((section(".text.func_001627D8")))
 void func_001627D8(cSubScrMap *self) {

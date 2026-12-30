@@ -2,8 +2,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cOmBreak.h"
 #include "godhand/vu0.h"
+#include "godhand/cModelFn.h"
 
-extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
 extern void func_001A34C0(char *a0, int a1, float *a2, float *a3, int groupIdx);
 
 static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }

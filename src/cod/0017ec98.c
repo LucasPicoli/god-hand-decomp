@@ -4,9 +4,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cObjBase.h"
+#include "godhand/espSys.h"
 
 extern int espSys_effDataRegist(void *table, int id, void *data);
-extern char D_007419A0[];
 
 #define EFFDATA_ID 0x27D
 

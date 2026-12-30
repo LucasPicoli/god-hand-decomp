@@ -8,7 +8,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBaseFn.h"
-extern int moveMotion(void *a0);
 extern void VecRotVec(float *out, float *in, float *rot, int order);
 
 /* A gimmick that plays one attack motion with its damage volume on, off and on again,

@@ -1,8 +1,7 @@
 /* sn-2.95.3-136: cOmDoor_setOpen, start a door swinging one way or the other: the open heading is
  * 90 or 100 degrees from the closed one. Nothing happens when the door is open, locked or busy. */
 #include "godhand/cOmDoor.h"
-
-extern float Adjust_theta(float angle);
+#include "godhand/cCamera.h"
 
 __attribute__((section(".text.cOmDoor_setOpen")))
 void cOmDoor_setOpen(cOmDoor *self, long kind, int instant)

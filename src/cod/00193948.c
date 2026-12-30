@@ -1,10 +1,10 @@
 #include "godhand/globals.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/espSys.h"
 extern int D_00785798;
 #include "godhand/objField.h"
 #include "godhand/cDamageManage.h"
 extern int D_00424B68;
-extern int D_007419A0;
 extern int D_00785878;
 
 __attribute__((section(".text.GetBInstance_193948")))

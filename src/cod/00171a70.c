@@ -8,9 +8,7 @@
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
 #include "godhand/typeFn.h"
-
-extern int D_003C2F84;
-extern void cScenario__endSoftEvent(int a0);
+#include "godhand/cScenario.h"
 
 __attribute__((section(".text.func_00171A70")))
 int func_00171A70(char *a0, char *a1)

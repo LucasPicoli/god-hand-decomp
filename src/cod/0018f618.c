@@ -4,6 +4,7 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cCamera.h"
+#include "godhand/rand.h"
 
 /* An object that rocks about its x axis when hit. */
 typedef struct cOmRocker {
@@ -24,8 +25,6 @@ typedef struct cOmRockerFrame {
 } cOmRockerFrame;
 
 #define ROCKER_FRAME_OFFSET(field) ((int)&((cOmRockerFrame *)0)->field)
-
-extern float fRand1_1(void);
 
 /* Rocks the object: on the hit, aim along the knock direction; then three damped swings back and forth. */
 __attribute__((section(".text.func_0018F618")))
