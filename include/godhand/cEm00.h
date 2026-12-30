@@ -239,9 +239,8 @@ typedef struct cEm00 {
     char unk5B8[0x8];
     cVec home;                              /* 0x5C0 the point the position is eased toward */
     cVec posB;                              /* 0x5D0 the point the turn aims at (cOmBase posB) */
-    short unk5E0;                           /* 0x5E0 cleared with unk5E2 when a motion starts */
-    short unk5E2;                           /* 0x5E2 cleared every frame while stepVar.count runs */
-    char unk5E4[0xC];
+    cVec unk5E0;                            /* 0x5E0 func_00252070: how far the body is thrown per frame (0x252E3C);
+                                             * func_00218C48 and func_00217980: a copy of the vector at 0x16A0 or 0x1690 */
     int timerA;                             /* 0x5F0 countdown of the turn toward the target, one per frame */
     int timerB;                             /* 0x5F4 second counter */
     int unk5F8;                             /* 0x5F8 set again when moveFlags bit 0 is clear; the first set bit calls the effect once */
@@ -360,7 +359,7 @@ typedef struct cEm00 {
     cVec unk16A0;                           /* 0x16A0 */
     cVec unk16B0;                           /* 0x16B0 the point the turn aims at when hitKind is 12 */
     float slideTime;                        /* 0x16C0 countdown of the knock-back slide, zeroed when it ends */
-    int hitKind;                            /* 0x16C4 which hit this reaction answers, 0 to 16 */
+    unsigned int hitKind;                   /* 0x16C4 which hit this reaction answers, 0 to 16 */
     float keepLength;                       /* 0x16C8 cEmWrap_SetKeepLength's; 30.0 at first */
     char unk16CC[0x4];
     int emFlags;                            /* 0x16D0 */
@@ -578,6 +577,11 @@ static __inline__ void Em_endFlinchDown(cEm00 *self)
 }
 
 typedef char cEm00_size_check[(sizeof(cEm00) == 0x1980) ? 1 : -1];
+/* The offset of a cEm00 field, for the vu0.h macros that take a base and an offset. */
+#define EM00_OFFSET(field) ((int)&((cEm00 *)0)->field)
+
+typedef char cEm00_chk_unk5E0[((int)&((cEm00 *)0)->unk5E0 == 0x5E0) ? 1 : -1];
+typedef char cEm00_chk_timerA[((int)&((cEm00 *)0)->timerA == 0x5F0) ? 1 : -1];
 typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
 typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
 typedef char cEm00_chk_sphereId[((int)&((cEm00 *)0)->sphereId == 0x69C) ? 1 : -1];
@@ -643,6 +647,8 @@ char *func_0028D048(char *a0, int a1);
 /* 1 after starting a jump (phase CEM00_PHASE_JUMP) from the jump point area the enemy stands in,
  * else 0. */
 int func_0024BDA0(cEm00 *self);
+/* Tested before func_0024BDA0 at the end of a move; the callers leave when it is not 0. */
+int func_0024BB68(cEm00 *self);
 
 /* The whole state, step included. A helper is our guess. */
 static __inline__ void cEm00_setAction(cEm00 *self, int mode, int phase, int step, int stepArg)

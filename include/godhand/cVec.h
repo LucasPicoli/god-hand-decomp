@@ -105,6 +105,32 @@
         VU0_SQC2_MEM(4, &ret_, 0);                              \
     }
 
+/* a - b; as CVEC_SUB, with tmp_ zeroed in a statement of its own: in func_00218C48 retail puts a's
+ * address in $a0 (0x2194C4) and then loads b's into $v1 (0x2194F0, 0x21950C), before the zero store
+ * (0x219510). With CVEC_SUB, 5 words differ (of 1395). */
+#define CVEC_SUB_SPLIT(a, b)                                    \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+    }
+
+/* a - b; as CVEC_SUB, with b's address formed first: in func_00218C48 retail loads b (pos) at
+ * 0x219660 and forms a (&posB) at 0x219664. With CVEC_SUB, 4 words differ (of 1395). */
+#define CVEC_SUB_BOUND(a, b)                                    \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+    }
+
 /* a + b; (operator+ into the return slot, for a caller that reads ret_) */
 #define CVEC_ADD(a, b)                                          \
     {                                                           \
@@ -338,6 +364,19 @@
         VU0_VSCALE_XYZ_MEM(&(t), 0, s_);                        \
         VU0_LQC2(4, t_, 0);                                     \
         VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* cVec r = *a * s; as CVEC_INIT_MUL_S_BOUND, with each copy one load-and-store statement: in
+ * func_00218C48 retail forms t's address (0x219814) ahead of a's (0x219818), and copies at 0x21981C
+ * and 0x219838. With CVEC_INIT_MUL_S_BOUND, 2 words differ (of 1395). */
+#define CVEC_INIT_MUL_S_COPY(r, t, a, s)                        \
+    {                                                           \
+        float s_ = (s);                                         \
+        cVec *t_ = &(t);                                        \
+                                                                \
+        VU0_LQC2_SQC2_MEM(4, &(t), a);                          \
+        VU0_VSCALE_XYZ_MEM(&(t), 0, s_);                        \
+        VU0_LQC2_SQC2_MEM(4, &(r), t_);                         \
     }
 
 /* cVec r = *a - *b; with t zeroed and subtracted in two statements and only a's address loaded

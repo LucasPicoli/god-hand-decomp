@@ -5124,3 +5124,6 @@
 !include/godhand/stepObj.h
 !include/godhand/pl2enc.h
 !include/godhand/roomStart.h
+!include/godhand/typeFn.h
+!src/cod/00218c48.c
+!src/cod/0031d3d0.c

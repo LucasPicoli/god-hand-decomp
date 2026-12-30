@@ -25,8 +25,6 @@ extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
 #define EM_UNK1710_OFFSET 0x1710    /* int, cleared when the step starts */
 #define EM_FLAGS1644_OFFSET 0x1644  /* int flag word, bit 0x800000 keeps the body down */
 #define EM_SUBA_OFFSET 0x740        /* child object started with a variant number */
-#define EM_TURNTO_OFFSET 0x5D0      /* cVec: where the body is thrown from */
-#define EM_STEPVEC_OFFSET 0x5E0     /* cVec: per-frame step of the throw */
 #define EM_VEC(self, off) ((cVec *)((char *)(self) + (off)))
 
 
@@ -416,7 +414,7 @@ void func_00252070(void *a0)
             break;
         }
         InitRenderStruct_2A8608((cGameObj *)self, 0x58, 8, 0, 2, 0);
-        cVec_copy3(EM_VEC(self, EM_TURNTO_OFFSET), (cVec *)self->pos);
+        cVec_copy3(&self->posB, (cVec *)self->pos);
         if (self->hp <= 0 && !(self->emFlags2 & 0x1000)
             && (func_00273D30(self), (self->emNo != 0x21F || !(self->emFlags2 & 0x100000)))) {
             func_00273630(self);
@@ -476,17 +474,17 @@ void func_00252070(void *a0)
         break;
     case 2:
         self->timer = 30.0f;
-        VU0_ZERO_VSUB_XYZ_MEM(FRAME, 0x40, EM_VEC(self, EM_TURNTO_OFFSET), self->pos);
+        VU0_ZERO_VSUB_XYZ_MEM(FRAME, 0x40, &self->posB, self->pos);
         VU0_LQC2(4, &vecB, 0);
         VU0_SQC2(4, FRAME, 0x30);
-        cVec_copy3(EM_VEC(self, EM_STEPVEC_OFFSET), &vecA);
-        VU0_VSCALE_XYZ_MEM(self, 0x5E0, 1.0f / self->timer);
+        cVec_copy3(&self->unk5E0, &vecA);
+        VU0_VSCALE_XYZ_MEM(self, EM00_OFFSET(unk5E0), 1.0f / self->timer);
         self->step++;
     case 3:
         self->emFlags |= 0x20000;
         self->emFlags |= 0x10000;
         self->hitFlash = 3.0f;
-        VU0_VADD_XYZ_PTR(self->pos, self->pos, EM_VEC(self, EM_STEPVEC_OFFSET));
+        VU0_VADD_XYZ_PTR(self->pos, self->pos, &self->unk5E0);
         pA = &vecA;
         VU0_SQC2_VF0(FRAME, 0x30);
         VU0_SQC2_VF0(FRAME, 0x40);

@@ -77,16 +77,29 @@ typedef struct cBox {
 /* Draw layer a node of an unforced model sorts into (see cModel_nodeLayer). */
 #define CMODEL_LAYER_AUTO   0xFE        /* cModel.layerForce: pick per node */
 
-/* A mesh descriptor from the model script: what a node's info pointer reaches. */
+/* A mesh descriptor from the model script: what a node's info pointer reaches. A stage object
+ * (objScroll) is set up from one too: func_0031D3D0 stores the same pointer in the node's info
+ * (0x31D4B4) and the object's set (0x31D4BC). */
 typedef struct cMeshInfo {
     int dataOfs;                        /* 0x00 offset of the mesh data from this record */
     char unk04[4];
     long name;                          /* 0x08 up to 8 chars packed low byte first */
-    char unk10[0x24];
-    unsigned int flags;                 /* 0x34 CMODEL_MESH_* */
-    char unk38[0xB];
+    float scale[3];                     /* 0x10 */
+    float rot[3];                       /* 0x1C radians */
+    float pos[3];                       /* 0x28 */
+    union {
+        unsigned int flags;             /* 0x34 CMODEL_MESH_* */
+        unsigned char flagByte[4];
+    };
+    char unk38[0x6];
+    unsigned short uvSpeedU;            /* 0x3E F16 */
+    unsigned short uvSpeedV;            /* 0x40 F16 */
+    char unk42;
     unsigned char layer;                /* 0x43 */
-    char unk44[0x14];
+    float life;                         /* 0x44 seconds */
+    unsigned short fadeIn;              /* 0x48 F16 */
+    char unk4A[2];
+    float startRot[3];                  /* 0x4C degrees */
     unsigned char alpha;                /* 0x58 nonzero: the node blends */
 } cMeshInfo;
 

@@ -166,6 +166,9 @@ typedef struct cEmManage {
     unsigned char unk5B5;           /* 0x5B5 */
 } cEmManage;
 
+/* The nearest cEma2 within radius of pos, or 0 (0014a038.c). */
+struct cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
+
 #define EMMANAGE_OFFSET(field) ((int)&((cEmManage *)0)->field)
 typedef char SET_EM_DATA_chk_size[sizeof(SET_EM_DATA) == 0x34 ? 1 : -1];
 typedef char SET_EM_DATA_chk_pos[(int)&((SET_EM_DATA *)0)->pos == 0x10 ? 1 : -1];
