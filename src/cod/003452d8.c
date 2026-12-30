@@ -3,15 +3,6 @@
 #include "godhand/mwsfd.h"
 #include "godhand/mwsfsvr.h"
 
-/* Sofdec init parameters: copied whole into a local before use. Names are ours. */
-typedef struct SfdInitPrm {
-    MwsfsvrTiming time;         /* 0x00 frame timing, 59.94 per second by default */
-    int f10;                    /* 0x10 */
-    int f14;
-    int f18;
-    int f1C;
-} SfdInitPrm;
-
 extern char D_00457B20[];
 extern const char D_00457A80[];           /* "\nMWSFD/PS2EE Ver.3.65 Build:..." */
 extern char D_00457B48[];

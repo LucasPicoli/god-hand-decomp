@@ -1,18 +1,10 @@
 /* cygnus-2.96 matched TU. */
 
 #include "godhand/criSjIf.h"
-
-typedef struct {
-    Sint32 mode;
-    Sint32 size;
-    Sint32 rsv1;
-    Sint32 rsv2;
-    Sint32 rsv3;
-    Sint32 nstm;
-} MWSFCRE_PRM;
+#include "godhand/mwsfd.h"
 
 __attribute__((section(".text.mwsfcre_CalcWorkStmBuf")))
-void mwsfcre_CalcWorkStmBuf(MWSFCRE_PRM *prm, Sint32 *sbuf, Sint32 *abuf,
+void mwsfcre_CalcWorkStmBuf(MwsfdCrePrm *prm, Sint32 *sbuf, Sint32 *abuf,
                             Sint32 *vbuf, Sint32 *wk1, Sint32 *wk2, Sint32 *wk3)
 {
     Sint32 nstm;
@@ -21,7 +13,7 @@ void mwsfcre_CalcWorkStmBuf(MWSFCRE_PRM *prm, Sint32 *sbuf, Sint32 *abuf,
     nstm = prm->nstm;
     size = prm->size;
     if (nstm <= 0) nstm = 1;
-    if (prm->mode == 2) {
+    if (prm->ftype == 2) {
         Sint32 nsct = size / 16384;
         *sbuf = nsct * nstm * 2048;
         *abuf = 0;
@@ -29,7 +21,7 @@ void mwsfcre_CalcWorkStmBuf(MWSFCRE_PRM *prm, Sint32 *sbuf, Sint32 *abuf,
         *wk1 = 0;
         *wk2 = 0;
         *wk3 = 0;
-    } else if (prm->mode == 3) {
+    } else if (prm->ftype == 3) {
         Sint32 nsct2 = size / 16384;
         *sbuf = nsct2 * nstm * 2048;
         *abuf = 0;

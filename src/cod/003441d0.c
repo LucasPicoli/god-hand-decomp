@@ -2,7 +2,7 @@
 #include "godhand/mwsfd.h"
 #include "godhand/mwsfsvr.h"
 
-/* mwsfd create check: -1 when prm->unk14[1] is 0 and the server work has no alloc or no freep
+/* mwsfd create check: -1 when prm->unk18[0] is 0 and the server work has no alloc or no freep
  * function, else 0. */
 __attribute__((section(".text.mwsfcre_IsOkUsrMalloc")))
 int mwsfcre_IsOkUsrMalloc(MwsfdCrePrm *prm)
@@ -11,7 +11,7 @@ int mwsfcre_IsOkUsrMalloc(MwsfdCrePrm *prm)
 
     int ret = 0;
 
-    if (prm->unk14[1] == 0) {
+    if (prm->unk18[0] == 0) {
         /* two tests: as one || test, 21 for 20 instructions */
         if (work->alloc == 0)
             ret = -1;

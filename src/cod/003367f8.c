@@ -47,7 +47,7 @@ int mfCiReqRd(MemFileReader *h, int nsct, char *buf)
     h->off = off;
     h->size = size;
     h->stat = 2;
-    base = MemFile_readMapHeader(h->map, &avail);
+    base = MemFile_readMapHeader(h->fname, &avail);
     m = avail - h->off;
     cp = h->size;
     if (m < cp)

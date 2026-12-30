@@ -1,5 +1,6 @@
 /* cygnus-2.96: Sofdec frame-info conversion to the SFX layout (0x347008..). */
 #include "godhand/mwsfd.h"
+#include "godhand/sfxlib.h"
 #include "godhand/globals.h"
 
 int func_00347080(MwsfdHn *hn);
@@ -7,7 +8,7 @@ int func_003470F0(MwsfdHn *hn);
 int func_00347160(unsigned int flag);
 
 __attribute__((section(".text.mwsfsfx_SetFrmDetail")))
-void mwsfsfx_SetFrmDetail(MwsfdHn *hn, MwsfsfxFrm *sfx)
+void mwsfsfx_SetFrmDetail(MwsfdHn *hn, SfxInf *sfx)
 {
     MwsfsfxFrmInf *out = &sfx->frm;
     MwsfdFrmInf *frm;

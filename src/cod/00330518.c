@@ -2,24 +2,18 @@
 #include "godhand/criStm.h"
 #include "godhand/globals.h"
 #include "godhand/devPath.h"
+#include "godhand/criFs.h"
 
 extern char *getDevice(char *name);
 
-struct H_zp {
-    int f0, f4;
-    long long f8;
-    int f10, f14, f18, f1C;
-    char *f20;
-    int f24;
-};
-
 __attribute__((section(".text.htci_zero_padding")))
-void htci_zero_padding(struct H_zp *hn)
+void htci_zero_padding(HtCiHn *hn)
 {
-    long long tot = ((long long)hn->f1C + hn->f24) << 11;
-    if ((unsigned long long)hn->f8 < (unsigned long long)tot) {
-        int rest = (int)(tot - hn->f8);
-        func_003A52F0(hn->f20 + (hn->f24 << 11) - rest, 0, rest);
+    long long tot = ((long long)hn->ofs + hn->rqsct) << 11;
+    if ((unsigned long long)hn->fsize < (unsigned long long)tot) {
+        int rest = (int)(tot - hn->fsize);
+        /* (char *): buf is a void pointer, stepped in bytes */
+        func_003A52F0((char *)hn->buf + (hn->rqsct << 11) - rest, 0, rest);
     }
 }
 

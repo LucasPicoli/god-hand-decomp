@@ -1,7 +1,7 @@
 /* include/godhand/sfdSys.h - the Sofdec system block at D_003EE0C0 (CRI libsfd, src/cod/0034d8.c).
  *
  * Its init routine copies a 0x190-byte default table in, then takes the
- * caller's init record (a 64-bit pair and a pointer). Field names are ours,
+ * caller's init record (8 bytes: the table and an int). Field names are ours,
  * taken from that routine; offsets are exact. A field nobody has named yet
  * stays as unkNNN padding.
  */
@@ -19,8 +19,8 @@ typedef struct SfdSysPair { char b[8]; } SfdSysPair;    /* byte-aligned 8-byte c
 typedef struct SfdSysInit {
     void *tbl;                          /* 0x00 transport table */
     int arg;                            /* 0x04 */
-    char unk08[0x38];
 } SfdSysInit;
+typedef char SfdSysInit_size_check[sizeof(SfdSysInit) == 0x8 ? 1 : -1];
 
 typedef struct SfdSys {
     char defTbl[SFDSYS_DEF_LEN];        /* 0x000 */

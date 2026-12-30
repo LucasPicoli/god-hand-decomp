@@ -4,25 +4,25 @@
 #include "godhand/SfdYuv.h"
 #include "godhand/cftRaw.h"
 
-extern void Obj35E8_SetField_68(SfxStm *stm, void *fn);
-extern void Obj35E8_SetField_6C(SfxStm *stm, void *fn);
-extern void Obj35E8_SetField_70(SfxStm *stm, void *fn);
-extern void Obj35E8_SetIndirect_30_18(SfxStm *stm, void *fn);
-extern void Obj35E8_SetIndirect_30_1C(SfxStm *stm, void *fn);
-extern void Obj35E8_SetIndirect_30_20(SfxStm *stm, void *fn);
-extern void func_0035EF78(SfxStm *stm, SfxInf *inf, int c);
+extern void Obj35E8_SetField_68(SfxHn *stm, void *fn);
+extern void Obj35E8_SetField_6C(SfxHn *stm, void *fn);
+extern void Obj35E8_SetField_70(SfxHn *stm, void *fn);
+extern void Obj35E8_SetIndirect_30_18(SfxHn *stm, void *fn);
+extern void Obj35E8_SetIndirect_30_1C(SfxHn *stm, void *fn);
+extern void Obj35E8_SetIndirect_30_20(SfxHn *stm, void *fn);
+extern void func_0035EF78(SfxHn *stm, SfxInf *inf, int c);
 
 extern void func_00366840(int a0, int a1, int a2);
 extern void CFT_Argb8888mbToA256V(int *p);
 extern void CFT_MakeArgb8888ColAdjTbl(void *dst);
 
 __attribute__((section(".text.func_0035F698")))
-void func_0035F698(SfxStm *stm, SfxInf *inf, int c)
+void func_0035F698(SfxHn *stm, SfxInf *inf, int c)
 {
     void *fn = 0;
     void *dec;
 
-    stm->f50 = 0;
+    stm->rate = 0;
     dec = 0;
     if (inf->kind == 1) {
         dec = (void *)CFT_Ycc420mbToArgb8888mb;

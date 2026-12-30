@@ -3,6 +3,8 @@
 #ifndef GODHAND_CRIFS_H
 #define GODHAND_CRIFS_H
 
+#include "godhand/libcdvd.h"
+
 extern char D_003DA250[];         /* the path htCiIsExistFile, htCiGetFileSize64 and htCiOpen
                                    * build with htci_conv_fname */
 extern char D_003DA398[];         /* root directory path */
@@ -42,12 +44,14 @@ extern char *func_003A57C4(char *dst, const char *src);
 /* Appends src to dst (strcat). */
 extern char *func_003A53A8(char *dst, const char *src);
 
-/* What the file lookup at 0x333C00 fills in (0x30 bytes). */
-typedef struct CriFileStat {
-    int unk00;
-    int found;                  /* 0x04 nonzero once the file is located */
-    char unk08[0x30 - 0x08];
-} CriFileStat;
+/* A file list as analysis_flist builds it: num entries of 8 bytes (first sector, bytes) at tbl,
+ * then from 8 * nmax the names, width + 1 bytes each. */
+typedef struct LineTable {
+    char *tbl;                  /* 0x00 */
+    int num;                    /* 0x04 */
+    int nmax;                   /* 0x08 */
+    int width;                  /* 0x0C */
+} LineTable;
 
 struct IopReq;      /* iopReq.h */
 
@@ -68,6 +72,24 @@ typedef struct HtCiHn {
     struct IopReq *req;         /* 0x2C the read request, 0 when none is out */
 } HtCiHn;
 typedef char HtCiHn_size_check[sizeof(HtCiHn) == 0x30 ? 1 : -1];
+
+/* A file handle of the disc device (dvCi). */
+typedef struct DvCiHn {
+    char used;                  /* 0x00 */
+    char sized;                 /* 0x01 1 when the size came from the file list */
+    signed char stat;           /* 0x02 0 stopped, 1 done, 2 reading */
+    char unk03;
+    unsigned int fsize;         /* 0x04 file size in bytes */
+    int fsct;                   /* 0x08 the same in sectors, rounded up */
+    int ofs;                    /* 0x0C next sector to read */
+    int rqsct;                  /* 0x10 sectors asked for */
+    int rdsct;                  /* 0x14 sectors read */
+    void *buf;                  /* 0x18 destination of the read */
+    struct IopReq *req;         /* 0x1C the read request, 0 when none is out */
+    sceCdlFILE file;            /* 0x20 where the file is on the disc */
+    sceCdRMode mode;            /* 0x44 */
+} DvCiHn;
+typedef char DvCiHn_size_check[sizeof(DvCiHn) == 0x48 ? 1 : -1];
 
 /* Clear a file handle of the disc (0x48 bytes), the host (0x30) and the memory (0x38) device. */
 extern void Forward3A52F0_332BE0(void *hn);

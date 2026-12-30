@@ -24,13 +24,12 @@ extern int D_0071B840[];
 extern int D_0071B8C0[];
 extern unsigned char D_0061B7C0[];
 
-struct SA { void *f0; int f4; int f8; int fC; };
 struct SC { void *f0; int f4; void *f8; int fC; };
 
 __attribute__((section(".text.func_002CA220")))
 void func_002CA220(void)
 {
-    struct SA a;
+    AdxInitCfg a;
     AdxDvdCfg b;
     struct SC c;
     AdxmInitArg d;
@@ -38,8 +37,8 @@ void func_002CA220(void)
     func_00326020(2);
     func_003A6A20(D_0044CDE0);
     func_003A52F0(&a, 0, sizeof(a));
-    a.f0 = D_0044CE00;
-    a.f4 = 0;
+    a.fmt = D_0044CE00;
+    a.mode = 0;
     ADX_InitHandlers(&a);
     func_003A52F0(&b, 0, sizeof(b));
     b.rootDir = 0;

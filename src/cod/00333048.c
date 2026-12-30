@@ -1,23 +1,15 @@
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
 #include "godhand/criStm.h"
-typedef struct {
-    char pad0[2];
-    char state;
-    char pad3[0x14 - 3];
-    int unk14;
-    char pad18[4];
-    void *unk1C;
-} CdStreamCtl;
-
+#include "godhand/criFs.h"
 extern char D_00454458[];
-extern void func_00332808(CdStreamCtl *, char *);
+extern void func_00332808(DvCiHn *, char *);
 extern void CdSrd_finishRead(void);
 extern void dvCiExecServer(void);
-extern int func_00333130(CdStreamCtl *);
+extern int func_00333130(DvCiHn *);
 
 __attribute__((section(".text.dvCiStopTr")))
-void dvCiStopTr(CdStreamCtl *o)
+void dvCiStopTr(DvCiHn *o)
 {
     int n;
 
@@ -26,17 +18,17 @@ void dvCiStopTr(CdStreamCtl *o)
         func_00332808(o, D_00454458);
         return;
     }
-    if ((unsigned char)o->state < 2) {
+    if ((unsigned char)o->stat < 2) {
         return;
     }
-    if (o->unk1C != 0) {
-        SRD_Break(o->unk1C);
+    if (o->req != 0) {
+        SRD_Break(o->req);
     }
     for (;;) {
         CdSrd_finishRead();
         dvCiExecServer();
         func_00333130(o);
-        if (o->state != 2) {
+        if (o->stat != 2) {
             break;
         }
         n++;
@@ -45,6 +37,6 @@ void dvCiStopTr(CdStreamCtl *o)
             break;
         }
     }
-    o->state = 0;
-    o->unk14 = 0;
+    o->stat = 0;
+    o->rdsct = 0;
 }

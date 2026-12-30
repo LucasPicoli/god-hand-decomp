@@ -24,14 +24,14 @@ int mfCiOptFn1(MemFileReader *hn, int id)
     case 0xCA:
         break;
     /* The handle itself is passed (0x336B80), though mfCiGetFileSize reads its argument as the
-     * name string (MemFile_readMapHeader; mfci_reset_hn passes hn->map). */
+     * name string (MemFile_readMapHeader; mfci_reset_hn passes hn->fname), hence (char *). */
     case MEMFILE_CTL_SIZE_A:
-        r = mfCiGetFileSize(hn);
+        r = mfCiGetFileSize((char *)hn);
         break;
     case 0xCC:
         break;
     case MEMFILE_CTL_SIZE_B:
-        r = mfCiGetFileSize(hn);
+        r = mfCiGetFileSize((char *)hn);    /* (char *): as above */
         break;
     case MEMFILE_CTL_OPEN:
         break;

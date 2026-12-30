@@ -3,7 +3,7 @@
 #include "godhand/devPath.h"
 #include "godhand/globals.h"
 
-extern struct FL_htci D_003D9DC0;
+extern LineTable D_003D9DC0;
 extern struct FL_htci2 D_003DA380;
 
 struct B4_htci { char b[4]; };
@@ -51,16 +51,13 @@ void htci_conv_fname(const char *name, char *path)
     }
 }
 
-struct FL_htci { char *tbl; int num; int f8; int fC; };
-
-
 __attribute__((section(".text.func_00333A10")))
 void func_00333A10(int *out, char *name, char *tbl, int num)
 {
     int i;
 
     for (i = 0; i < num; i++) {
-        if (func_003334C8(name, tbl + ((D_003D9DC0.f8 << 3) + (D_003D9DC0.fC * i + i))) == 0) {
+        if (func_003334C8(name, tbl + ((D_003D9DC0.nmax << 3) + (D_003D9DC0.width * i + i))) == 0) {
             out[0] = ((int *)tbl)[i * 2];
             out[1] = ((int *)tbl)[i * 2 + 1];
             return;

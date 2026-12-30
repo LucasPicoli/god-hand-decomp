@@ -1,20 +1,21 @@
 #include "godhand/criFs.h"
 #include "godhand/globals.h"
 #include "godhand/iopReq.h"
-extern int dvci_get_fstate(char *file, CriFileStat *st);
+#include "godhand/libcdvd.h"
+extern int dvci_get_fstate(char *file, sceCdlFILE *st);
 extern int dvci_conv_fname(char *file, char *dst);
 extern int sceCdSync(int a0);
-extern int dvCiCdSearchFile(CriFileStat *st, char *dst);
+extern int dvCiCdSearchFile(sceCdlFILE *st, char *dst);
 
 __attribute__((section(".text.dvCiIsExistFile")))
 int dvCiIsExistFile(char *file)
 {
-    CriFileStat st;
+    sceCdlFILE st;
 
     if (file == 0)
         return 0;
     dvci_get_fstate(file, &st);
-    if (st.found == 0) {
+    if (st.size == 0) {
         dvci_conv_fname(file, D_003D9C90);
         SRD_SetHistory(0x8100);
         sceCdSync(0);

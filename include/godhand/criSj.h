@@ -9,9 +9,9 @@
 
 /* The memory stream joint (SJMEM). */
 typedef struct SjMem {
-    int unk00;
+    void *vtbl;                 /* 0x00 */
     int used;                   /* 0x04 */
-    int unk08;
+    void *uuid;                 /* 0x08 */
     int dataLen;                /* 0x0C bytes of data available */
     int readPos;                /* 0x10 offset of the next read from base */
     Sint8 *base;                /* 0x14 */
@@ -19,6 +19,7 @@ typedef struct SjMem {
     void (*cb)(void *obj, int ev);  /* 0x1C error callback */
     void *cbobj;                /* 0x20 */
 } SjMem;
+typedef char SjMem_size_check[(sizeof(SjMem) == 0x24) ? 1 : -1];
 
 /* A recorded tag chunk; set is 1 once ck holds the chunk. */
 typedef struct SjTagRec {

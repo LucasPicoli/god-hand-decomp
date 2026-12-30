@@ -2,56 +2,39 @@
  * restart its transfer. */
 #include "godhand/criDtr.h"
 #include "godhand/criSj.h"
-typedef struct {
-    char pad0[8];
-    SjObj *sj;                  /* 0x08 */
-} AdxSjCh;
-typedef struct {
-    char pad00[8];
-    AdxSjCh *ch[2];               /* 0x08 */
-    DtrObj *dtr[2];             /* 0x10 */
-    char pad18[0x2C - 0x18];
-    int blk;                    /* 0x2C */
-    char pad30[0x52 - 0x30];
-    signed char nch;            /* 0x52 */
-    char pad53[0x58 - 0x53];
-    signed char stat;           /* 0x58 */
-    char pad59[2];
-    char f5B;                   /* 0x5B */
-} AdxSjdView;
-
+#include "godhand/ps2rna.h"
 __attribute__((section(".text.PS2RNA_ExecHndl")))
-void PS2RNA_ExecHndl(AdxSjdView *o)
+void PS2RNA_ExecHndl(RnaObj *o)
 {
     SjChunk ck;
     int cnt;
     int i;
     SjObj *sj;
 
-    if (o->stat != 1)
+    if (o->unk58 != 1)
         return;
     cnt = 0;
     for (i = 0; i < o->nch; i++) {
         if (func_00340128(o->dtr[i]) != 1) {
-            sj = o->ch[i]->sj;
-            if (sj->vt->getNumData(sj, 0) == o->blk)
+            sj = o->ent[i]->obj;
+            if (sj->vt->getNumData(sj, 0) == o->unk2C)
                 cnt++;
         }
     }
     if (cnt != o->nch)
         return;
     for (i = 0; i < o->nch; i++) {
-        sj = o->ch[i]->sj;
+        sj = o->ent[i]->obj;
         sj->vt->getChunk(sj, 0, 0x7FFFFFFF, &ck);
-        o->ch[i]->sj->vt->putChunk(o->ch[i]->sj, 0, &ck);
-        sj = o->ch[i]->sj;
+        o->ent[i]->obj->vt->putChunk(o->ent[i]->obj, 0, &ck);
+        sj = o->ent[i]->obj;
         sj->vt->getChunk(sj, 0, 0x7FFFFFFF, &ck);
-        if (ck.len != o->blk)
+        if (ck.len != o->unk2C)
             for (;;)
                 ;
-        sj = o->ch[i]->sj;
+        sj = o->ent[i]->obj;
         sj->vt->putChunk(sj, 0, &ck);
-        o->f5B = 0;
+        o->discardsw = 0;
         DTR_Start(o->dtr[i]);
     }
 }

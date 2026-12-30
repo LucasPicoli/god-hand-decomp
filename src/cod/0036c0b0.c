@@ -1,15 +1,9 @@
 #include "godhand/globals.h"
 #include "godhand/sfdSys.h"
-typedef struct {
-    char pad0[0x4C];
-    int chbuf; /* 0x4C */
-    int pool; /* 0x50 */
-    int num; /* 0x54 */
-    int work; /* 0x58 */
-} ChMgr;
-extern ChMgr D_00766CE8;
+#include "godhand/MpvHandle.h"
+extern MpvLibWork D_00766CE8;
 extern void func_0036C438(int pool, int size);
-extern void UTY_MemcpyDword(ChMgr *mgr, char *name, unsigned int n);
+extern void UTY_MemcpyDword(MpvLibWork *mgr, char *name, unsigned int n);
 
 __attribute__((section(".text.mpvlib_InitWork")))
 void mpvlib_InitWork(int num, int addr)
@@ -27,5 +21,5 @@ void mpvlib_InitWork(int num, int addr)
     D_00766CE8.chbuf = chbuf;
     D_00766CE8.pool = pool;
     D_00766CE8.num = num;
-    D_00766CE8.work = work;
+    D_00766CE8.work = (char *)work;    /* cast: work holds the address as an int */
 }

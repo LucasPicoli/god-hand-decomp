@@ -2,36 +2,12 @@
 
 #include "godhand/criSjIf.h"
 
-typedef struct _sj_obj {
-    struct _sj_vtbl *vtbl;
-} SJ_OBJ, *SJ;
-
-typedef struct {
-    Uint8 *data;
-    Sint32 len;
-} SJCK;
-
-struct _sj_vtbl {
-    void (*QueryInterface)();
-    void (*AddRef)();
-    void (*Release)();
-    void (*Destroy)();
-    void *(*GetUuid)();
-    void (*Reset)();
-    void (*GetChunk)(SJ, Sint32, Sint32, SJCK *);
-    void (*UngetChunk)(SJ, Sint32, SJCK *);
-    void (*PutChunk)();
-    Sint32 (*GetNumData)(SJ, Sint32);
-    Sint32 (*IsGetChunk)();
-    void (*EntryErrFunc)();
-};
-
-#define SJ_GetNumData(sj, t)        ((sj)->vtbl->GetNumData((sj), (t)))
-#define SJ_GetChunk(sj, t, n, ck)   ((sj)->vtbl->GetChunk((sj), (t), (n), (ck)))
-#define SJ_UngetChunk(sj, t, ck)    ((sj)->vtbl->UngetChunk((sj), (t), (ck)))
+#define SJ_GetNumData(sj, t)        ((sj)->vt->getNumData((sj), (t)))
+#define SJ_GetChunk(sj, t, n, ck)   ((sj)->vt->getChunk((sj), (t), (n), (ck)))
+#define SJ_UngetChunk(sj, t, ck)    ((sj)->vt->ungetChunk((sj), (t), (ck)))
 
 __attribute__((section(".text.sfbuf_PeekChunk")))
-Sint32 sfbuf_PeekChunk(SJ sj, Sint32 type, SJCK *ck1, SJCK *ck2)
+Sint32 sfbuf_PeekChunk(SjObj *sj, Sint32 type, SjChunk *ck1, SjChunk *ck2)
 {
     Sint32 ndata;
 

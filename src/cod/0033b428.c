@@ -4,16 +4,12 @@
 
 #include "godhand/criSjIf.h"
 
-typedef struct _sj_obj {
-    struct _sj_vtbl *vtbl;
-} SJ_OBJ, *SJ;
-
 typedef struct sjx_obj {
     Sint8 used;
     Sint8 rsv;
     Sint16 xid;
-    SJ sjsrc;
-    SJ sjdst;
+    SjObj *sjsrc;
+    SjObj *sjdst;
     Sint32 lin;
     void *iopsjx;
 } SJX_OBJ, *SJX;
@@ -24,7 +20,7 @@ extern SJX_OBJ D_003E8DE8[32];
 extern int DTX_CallUrpc(int cmd, void *in, int nin, void *out, int nout);
 
 __attribute__((section(".text.SJX_Create")))
-SJX SJX_Create(SJ sjsrc, SJ sjdst, Sint32 lin)
+SJX SJX_Create(SjObj *sjsrc, SjObj *sjdst, Sint32 lin)
 {
     SJX sjx;
     Sint32 i;

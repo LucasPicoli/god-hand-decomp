@@ -8,16 +8,6 @@ extern unsigned char D_0077C900[];
 extern int D_003FA300;
 extern int D_003FA304;
 
-typedef struct {
-	char	pad[0x24];
-	int	server;		/* 0x24 */
-} Cd;
-
-
-
-
-
-
 __attribute__((section(".text.func_003A11F8")))
 int func_003A11F8(void)
 {
@@ -32,7 +22,8 @@ int func_003A11F8(void)
 		}
 		for (i = 10000; i != -1; i--)
 			;
-		if (((Cd *)D_0077C900)->server != 0)
+		/* (sceSifClientData *): as above */
+		if (((sceSifClientData *)D_0077C900)->server != 0)
 			break;
 	}
 	D_003FA300 = 0;

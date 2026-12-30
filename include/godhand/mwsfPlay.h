@@ -1,6 +1,6 @@
 /* include/godhand/mwsfPlay.h - the playback record MWSF builds at start (cygnus code at 0x344948).
  *
- * func_00344948 turns the caller's play request (MwsfPlayReq) into the
+ * func_00344948 turns the picture info SFD_GetIdFrm gives (SfdFrmInf, sftim.h) into the
  * playback record the server keeps (MwsfPlayRec): it converts the format
  * codes, scales the frame times by the stream rate, and copies the request's
  * trailing block of 64-bit words unchanged.
@@ -15,28 +15,9 @@ typedef struct MwsfTail {
     long w[7];
 } MwsfTail;
 
-typedef struct MwsfPlayReq {
-    int fmtA;                           /* 0x00 */
-    int w04;
-    int w08;
-    int w0C;
-    int fmtB;                           /* 0x10 */
-    int unk14;
-    int unitA;                          /* 0x18 time scale */
-    int fmtC;                           /* 0x1C */
-    int w20;                            /* 0x20 copied to the record head */
-    int w24;                            /* 0x24 */
-    int w28;                            /* 0x28 */
-    int timeC;                          /* 0x2C */
-    int timeB;                          /* 0x30 */
-    int timeA;                          /* 0x34 */
-    char unk38[0x48 - 0x38];
-    MwsfTail tail;                      /* 0x48 copied to the record 0x50 */
-} MwsfPlayReq;
-
 typedef struct MwsfPlayRec {
     int w00;                            /* 0x00 */
-    char unk04[4];
+    int unk04;                          /* 0x04 func_003447A8 puts the frame id here */
     int fmtC;                           /* 0x08 */
     int a0C;                            /* 0x0C */
     int a10;                            /* 0x10 */
@@ -47,7 +28,7 @@ typedef struct MwsfPlayRec {
     int scaledB;                        /* 0x24 */
     int timeA;                          /* 0x28 */
     int unitA;                          /* 0x2C */
-    int timeC;                          /* 0x30 */
+    int stm;                            /* 0x30 the stream it belongs to */
     int scaledA;                        /* 0x34 */
     int timeB;                          /* 0x38 */
     int w3C;                            /* 0x3C */

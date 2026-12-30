@@ -1,14 +1,12 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/MpvHandle.h"
 
-extern unsigned char D_00766CE8[];
-
-typedef struct { char pad[0x54]; int n; char *p; } S0036C518;
-
+extern MpvLibWork D_00766CE8;
 
 __attribute__((section(".text.mpvlib_SetCondAll")))
 void mpvlib_SetCondAll(int idx, int val) {
-    int n = ((S0036C518 *)D_00766CE8)->n;
-    char *p = ((S0036C518 *)D_00766CE8)->p;
+    int n = D_00766CE8.num;
+    char *p = D_00766CE8.work;
     if (n > 0) {
         int off = idx * 4 + 0x190;
         do {

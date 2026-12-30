@@ -1,42 +1,26 @@
 /* cygnus-2.96: stream reset; reports a null handle or a closed stream, else rewinds and clears counters. */
 #include "godhand/globals.h"
+#include "godhand/criSj.h"
 extern int D_00455A80;
 extern int D_00455AB0;
 extern int func_00339458(void *a0, void *a1);
 
-typedef struct {
-    int field_0;
-    int field_4;
-    int field_8;
-    int field_C;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1C;
-    int field_20;
-    int field_24;
-    int field_28;
-    int field_2C;
-    int field_30;
-    int field_34;
-} Stream38;
-
 __attribute__((section(".text.sjrbf_Reset")))
-void sjrbf_Reset(Stream38 *a0) {
+void sjrbf_Reset(SjRbf *a0) {
     if (a0 == 0) {
         func_00339458(&D_00455AD0, &D_00455A80);
         return;
     }
-    if (a0->field_4 == 0) {
+    if (a0->used == 0) {
         func_00339458(&D_00455AE0, &D_00455AB0);
         return;
     }
-    a0->field_10 = a0->field_20;
-    a0->field_C = 0;
-    a0->field_14 = 0;
-    a0->field_18 = 0;
-    a0->field_28 = 0;
-    a0->field_2C = 0;
-    a0->field_30 = 0;
-    a0->field_34 = 0;
+    a0->free = a0->size;
+    a0->data = 0;
+    a0->freePos = 0;
+    a0->dataPos = 0;
+    a0->flow[0][0] = 0;
+    a0->flow[0][1] = 0;
+    a0->flow[1][0] = 0;
+    a0->flow[1][1] = 0;
 }

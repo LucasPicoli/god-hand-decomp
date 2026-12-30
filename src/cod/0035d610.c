@@ -1,17 +1,15 @@
 /* cygnus-2.96 */
+#include "godhand/sfh.h"
 
-typedef struct Obj { int w[4]; } Obj;
-typedef struct Lib { int num; int cnt; Obj *tbl; } Lib;
-
-extern Lib D_00766C90;
-extern int Obj35D0_IsField0Zero_D7A8(Obj *o);
-extern void Obj35D0_SetFields_1_a1_a2_D740(Obj *o, void *a, void *b);
+extern SfhLib D_00766C90;
+extern int Obj35D0_IsField0Zero_D7A8(SfhObj *o);
+extern void Obj35D0_SetFields_1_a1_a2_D740(SfhObj *o, void *a, void *b);
 
 __attribute__((section(".text.SFH_Create")))
-Obj *SFH_Create(void *a, void *b)
+SfhObj *SFH_Create(void *a, void *b)
 {
-    Obj *obj = 0;
-    Obj *tbl;
+    SfhObj *obj = 0;
+    SfhObj *tbl;
     int num;
     int cnt;
     int i;

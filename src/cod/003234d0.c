@@ -5,19 +5,20 @@
 #include "godhand/adxfObj.h"
 #include "godhand/iopReq.h"
 #include "godhand/criStm.h"
+#include "godhand/libcdvd.h"
 
-extern int dvci_get_fstate(char *name, CriFileStat *info);
-extern int dvCiCdSearchFile(CriFileStat *info, char *dir);
+extern int dvci_get_fstate(char *name, sceCdlFILE *info);
+extern int dvCiCdSearchFile(sceCdlFILE *info, char *dir);
 
-/* Returns the found flag of the named file, searching the disc for it once when
- * the cached state has not located it; 0 when the search fails. */
+/* Returns the size of the named file, searching the disc for it once when
+ * the cached state has none; 0 when the search fails. */
 __attribute__((section(".text.dvci_getfilesize32")))
 int dvci_getfilesize32(char *name)
 {
-    CriFileStat info;
+    sceCdlFILE info;
 
     dvci_get_fstate(name, &info);
-    if (info.found == 0) {
+    if (info.size == 0) {
         dvci_conv_fname(name, D_003D9C90);
         SRD_SetHistory(0x8400);
         sceCdSync(0);
@@ -27,10 +28,10 @@ int dvci_getfilesize32(char *name)
             return 0;
         }
     }
-    return info.found;
+    return info.size;
 }
 
-/* Take a free pool slot, give it a buffer and initialise it. 0 on failure. */
+/* Take a free pool slot, give it a stream and initialise it. 0 on failure. */
 __attribute__((section(".text.adxf_CreateAdxFs")))
 AdxfObj *adxf_CreateAdxFs(void) {
     AdxfObj *obj = adxf_AllocAdxFs();
@@ -38,8 +39,8 @@ AdxfObj *adxf_CreateAdxFs(void) {
         func_0033F130(D_004515E8);
         return 0;
     }
-    obj->buf = func_00327D00(0, ADXFOBJ_BUF_LEN);
-    if (obj->buf == 0) {
+    obj->stm = func_00327D00(0, ADXFOBJ_BUF_LEN);
+    if (obj->stm == 0) {
         func_0033F130(D_00451620);
         return 0;
     }
@@ -50,7 +51,7 @@ AdxfObj *adxf_CreateAdxFs(void) {
     obj->unk1C = 0;
     obj->unk20 = 0;
     obj->flag02 = 0;
-    obj->unk08 = 0;
+    obj->sj = 0;
     obj->flag03 = 0;
     obj->param = ADXFOBJ_DEF_PARAM;
     return obj;

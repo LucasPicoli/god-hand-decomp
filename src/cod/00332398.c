@@ -2,38 +2,9 @@
  * start the next DMA to the IOP. */
 #include "godhand/globals.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/IopXfer.h"
 
-typedef struct {
-    char pad0[0x3C];
-    int seq;
-} IopXferHdr;
-
-typedef struct {
-    unsigned int data;
-    unsigned int addr;
-    unsigned int size;
-    unsigned int mode;
-} SifDmaData;
-
-typedef struct {
-    signed char b0;
-    signed char state;
-    char pad2[6];
-    int count;
-    char *buf;
-    int size;
-    IopXferHdr *hdr;
-    unsigned int dest;
-    unsigned int dsize;
-    void (*recv)(int arg, char *buf, int size);
-    int recvArg;
-    void (*fill)(int arg, char *buf, int size);
-    int fillArg;
-    SifDmaData dma;
-    int id;
-} IopXfer;
-
-extern int func_003B2148(SifDmaData *dma, int n);
+extern int func_003B2148(IopXferDma *dma, int n);
 
 __attribute__((section(".text.DTX_ExecHndl")))
 void DTX_ExecHndl(IopXfer *x)

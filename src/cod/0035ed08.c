@@ -4,7 +4,7 @@
 #include "godhand/sfxlib.h"
 
 __attribute__((section(".text.sfxcnv_IsNeedUpdateTbl")))
-int sfxcnv_IsNeedUpdateTbl(SfxCtx *sfx, unsigned int mode)
+int sfxcnv_IsNeedUpdateTbl(SfxHn *sfx, unsigned int mode)
 {
     int need = 1;
 

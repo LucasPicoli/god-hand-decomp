@@ -1,23 +1,22 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/sceDma.h"
+#include "godhand/fpBit.h"
 
 extern void __unpack_d(void *a0, void *a1);
 extern float __make_fp(int class, unsigned int sign, int exp, unsigned int frac);
 
-struct fp32 { int a; int b; int c; int d; long long e; long long f; };
-
 __attribute__((section(".text.dptofp")))
 float dptofp(double a0)
 {
-    struct fp32 buf;
+    fp_number_type buf;
     long long frac;
     unsigned int sffrac;
     __unpack_d(&a0, &buf);
-    frac = buf.e;
+    frac = buf.fraction.ll;
     sffrac = (unsigned int)(frac >> 30);
     if (frac & 0x3FFFFFFF)
         sffrac |= 1;
-    return __make_fp(buf.a, buf.b, buf.c, sffrac);
+    return __make_fp(buf.class, buf.sign, buf.normal_exp, sffrac);
 }
 
 __attribute__((section(".text.sceDmaSendN")))

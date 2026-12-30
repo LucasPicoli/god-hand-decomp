@@ -2,14 +2,8 @@
 #include "godhand/MpvDec.h"
 #include "godhand/sfdSys.h"
 
-typedef struct MpvPara {
-    void *src;
-    int len;
-    MpvWork *w;
-} MpvPara;
-
 __attribute__((section(".text.sfmpv_SetMpvHd")))
-void sfmpv_SetMpvHd(SftimHn *hn, int rate, MpvPara *para)
+void sfmpv_SetMpvHd(SftimHn *hn, int rate, SjChunk *para)
 {
     MpvDec *m;
     SftimWork *tim;
@@ -25,7 +19,7 @@ void sfmpv_SetMpvHd(SftimHn *hn, int rate, MpvPara *para)
     w = &m->work;
     w->size = len;
     tim = &hn->tim;
-    MEM_Copy(w, para->src, len);
+    MEM_Copy(w, para->data, len);
     if (rate == 0x3FFFF) {
         m->rate = 0;
         m->on = 0;

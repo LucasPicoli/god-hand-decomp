@@ -2,17 +2,11 @@
  * split it into lines; returns the bytes used. */
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
+#include "godhand/criFs.h"
 #define WORK_SIZE  0x1000
 
 extern char D_007563C0[WORK_SIZE];
-typedef struct DevTblEnt {
-    void *unk0;                         /* 0x00 */
-    int unk4;                           /* 0x04 */
-    int unk8;                           /* 0x08 */
-    int unkC;                           /* 0x0C */
-} DevTblEnt;
-
-extern DevTblEnt D_003D9DC0;            /* the open table; Tramp_003A52F0_00333AD8 clears it */
+extern LineTable D_003D9DC0;            /* the open table; Tramp_003A52F0_00333AD8 clears it */
 
 extern void Tramp_003A52F0_00333AD8(void);
 extern void ADXPS2_PrintfWarn(char *fmt, ...);
@@ -27,7 +21,7 @@ unsigned int dvCiLoadFcache(char *name, void *buf, unsigned int size, int unit)
     unsigned int per;
 
     func_003A52F0(D_007563C0, 0, WORK_SIZE);
-    if (D_003D9DC0.unk0 != 0)
+    if (D_003D9DC0.tbl != 0)
         Tramp_003A52F0_00333AD8();
     if (name == 0 || buf == 0 || size == 0)
         Tramp_003A52F0_00333AD8();

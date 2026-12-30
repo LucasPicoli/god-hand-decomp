@@ -2,7 +2,7 @@
 #include "godhand/MpvHandle.h"
 #include "godhand/seqNode.h"
 
-extern int D_00766CE8[];
+extern MpvLibWork D_00766CE8;
 extern int D_0076A590[];
 
 __attribute__((section(".text.UTY_CmpTime")))
@@ -23,7 +23,8 @@ void MPV_GetPicUsr(MpvHandle *hn, char **buf, int *len)
 }
 
 __attribute__((section(".text.mpvlib_InitObjTbl")))
-void mpvlib_InitObjTbl(void){int i;int n=D_00766CE8[0x15];char *p=(char*)D_00766CE8[0x16];for(i=0;i<n;i++){*(int*)(p+0x188)=1;p+=0x440;}}
+void mpvlib_InitObjTbl(void){int i;int n=D_00766CE8.num;
+char *p=D_00766CE8.work;for(i=0;i<n;i++){*(int*)(p+0x188)=1;p+=0x440;}}
 
 __attribute__((section(".text.m2vlib_InitObjTbl")))
 void m2vlib_InitObjTbl(void){int i;int n=D_0076A590[0x10];char *p=(char*)D_0076A590[0x11];for(i=0;i<n;i++){*(int*)(p+0x0)=1;p+=0x640;}}

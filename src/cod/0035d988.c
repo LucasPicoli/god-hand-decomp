@@ -1,23 +1,21 @@
 /* cygnus-2.96 matched TU. */
 
 /* cygnus-2.96 */
+#include "godhand/sfh.h"
 
-typedef struct Hdr { int f0; void *f4; unsigned int f8; int fC; } Hdr;
-
-
-extern void *getElemInfPtr(Hdr *h, int id);
+extern void *getElemInfPtr(SfhObj *h, int id);
 extern int isEnableAudFtr(int id, void *p);
 extern int isEnableVidFtr(int id, void *p);
 
 __attribute__((section(".text.SFH_IsEffFtrInf")))
-int SFH_IsEffFtrInf(Hdr *h, int id, int *out)
+int SFH_IsEffFtrInf(SfhObj *h, int id, int *out)
 {
     int b;
     void *p;
     int kind;
 
     b = id & 0xFF;
-    if (h->fC < 0x6E) return 0;
+    if (h->ver < 0x6E) return 0;
     kind = chkStmId(b);
     switch (kind) {
     case 0xC0:

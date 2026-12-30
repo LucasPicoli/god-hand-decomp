@@ -1,24 +1,19 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/Obj3290Pool.h"
 #include "godhand/adxbObj.h"
+#include "godhand/criSjIf.h"
 
-typedef struct SJ SJ;
-struct SJVT { char pad[0x24]; int (*f24)(SJ *, int); };
-struct SJ { struct SJVT *vt; };
-struct STM { char pad0[4]; SJ *f4; char pad8[0x10]; int f18; int f1C;
+struct STM { char pad0[4]; SjObj *f4; char pad8[0x10]; int f18; int f1C;
              char pad20[0x20]; int f40; };
 
-
-
-
 __attribute__((section(".text.adxstm_SetSj")))
-void adxstm_SetSj(struct STM *stm, SJ *sj)
+void adxstm_SetSj(struct STM *stm, SjObj *sj)
 {
     int n;
     stm->f4 = sj;
     Obj3290_Tramp_0033E678_9028();
-    n = sj->vt->f24(sj, 0);
-    n = n + sj->vt->f24(sj, 1);
+    n = sj->vt->getNumData(sj, 0);
+    n = n + sj->vt->getNumData(sj, 1);
     stm->f40 = n;
     Obj3290_Tramp_0033E690_9040();
     stm->f18 = stm->f40;
@@ -26,9 +21,6 @@ void adxstm_SetSj(struct STM *stm, SJ *sj)
 }
 
 struct SJD { char pad0[4]; void *f4; char pad8[0x24]; int f2C; int f30; int f34; };
-
-
-
 
 __attribute__((section(".text.adxsjd_decexec_extra")))
 void adxsjd_decexec_extra(struct SJD *hn)

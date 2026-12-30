@@ -2,15 +2,12 @@
 
 /* cygnus-2.96, -freorder-blocks dropped. Donor sj_utl.o SJ_SearchTag. */
 #include "godhand/criSjIf.h"
-typedef struct { Sint8 *data; Sint32 len; } SJCK;
-typedef struct { Sint8 *data; Sint32 len; } SJTAG;
-
 
 extern Sint32 sj_hexstr_to_val(Sint8 *s);
-extern void SJ_GetTagContent(Sint8 *p, SJTAG *out);
+extern void SJ_GetTagContent(Sint8 *p, SjChunk *out);
 
 __attribute__((section(".text.SJ_SearchTag")))
-Sint8 *SJ_SearchTag(SJCK *ck, Sint8 *tag, Sint8 *endtag, SJTAG *tagck)
+Sint8 *SJ_SearchTag(SjChunk *ck, Sint8 *tag, Sint8 *endtag, SjChunk *tagck)
 {
     Sint8 *p;
     Sint8 *end;

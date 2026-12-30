@@ -4,8 +4,9 @@
 #include "godhand/sftim.h"
 #include "godhand/mwsfd.h"
 #include "godhand/newlibString.h"
+#include "godhand/sfdSys.h"
 
-extern struct S2 { int a; int b; } D_00457B10;
+extern SfdSysInit D_00457B10;
 extern int func_00345848;
 extern int Cmp_a1_Eq_0x37B0(int *, int);
 extern char D_003DA5F8;
@@ -69,10 +70,10 @@ int mpvhdec_GetCodec(MpvHandle *hn, SjChunk *ck)
 __attribute__((section(".text.mwPlySfdInit")))
 int mwPlySfdInit(int a0)
 {
-    struct S2 sp;
+    SfdSysInit sp;
 
     sp = D_00457B10;
-    sp.b = a0;
+    sp.arg = a0;
 
     if (Cmp_a1_Eq_0x37B0(&D_00457BD8, 0x37B0) != 1) {
         /* (const char *): the string is declared as an int here */
