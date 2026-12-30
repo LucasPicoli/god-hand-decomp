@@ -4,9 +4,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
+#include "godhand/rand.h"
 
 
-extern float fRand1_1(void);
 extern void cObjBase_MoveByNullSpeed(void *a0, float f12, float f13);
 
 __attribute__((section(".text.func_001BBC08")))

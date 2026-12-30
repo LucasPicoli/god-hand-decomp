@@ -6,9 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cMessCommon.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern unsigned int cMessCommon_getCodeSize(unsigned int code);
-extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float Curve_sample(void *a0, int a1, int a2, int a3);
 
 /* Find the tallest glyph on a line: walk the codes until an end code, ask func_002B0BE0 for each

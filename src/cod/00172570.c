@@ -1,9 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float capVu0LengthSq(void *a0);
-
-/* sn-2.95.3-136 matched TU. */
-
 
 
 
@@ -11,6 +7,7 @@ extern float capVu0LengthSq(void *a0);
 #include "godhand/vu0.h"
 #include "godhand/cObj.h"
 #include "godhand/player.h"
+#include "godhand/capVu0.h"
 
 typedef void *(*vfn)(void *);
 

@@ -6,9 +6,7 @@
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
-
-extern float fRand1_1(void);
-extern float fRand0_1(void);
+#include "godhand/rand.h"
 
 __attribute__((section(".text.func_00186038")))
 void func_00186038(char *a0, int a1)

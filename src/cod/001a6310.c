@@ -4,6 +4,7 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cCamera.h"
+#include "godhand/rand.h"
 
 /* The second rocking object class: the same swing as cOmRocker (0x18F618) with its fields 0x50 lower. */
 typedef struct cOmRockerLow {
@@ -24,8 +25,6 @@ typedef struct cOmRockerLowFrame {
 } cOmRockerLowFrame;
 
 #define ROCKER_FRAME_OFFSET(field) ((int)&((cOmRockerLowFrame *)0)->field)
-
-extern float fRand1_1(void);
 
 /* Rocks the object: on the hit, aim along the knock direction; then three damped swings back and forth. */
 __attribute__((section(".text.func_001A6310")))

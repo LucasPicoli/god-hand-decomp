@@ -2,9 +2,8 @@
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cSceAtManager.h"
+#include "godhand/cScenario.h"
 
-extern void cScenario_taskExec(void *a0, void *a1, void *a2, int a3);
-extern char *D_003C2F84;
 extern void func_001E9F68(void);
 extern int D_007858B8;
 extern void func_001C8F30(void);

@@ -3,8 +3,7 @@
 #include "godhand/cOm60.h"
 #include "godhand/cSnd.h"
 #include "godhand/cObjBase.h"
-
-extern float capVu0Atan2(float y, float x);
+#include "godhand/capVu0.h"
 
 /* The held bit cleared as an unsigned mask: retail builds it with lui+ori,
  * where ~0x10 would give a one-instruction addiu. */

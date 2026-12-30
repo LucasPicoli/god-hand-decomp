@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/gameWork.h"
 
 extern int D_00747A0C;
-extern int D_00747A24;
 extern float D_0041F630[][4];
 
 /* sn-2.95.3-136 matched TU. */

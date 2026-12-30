@@ -16,8 +16,8 @@ extern "C" {
 #include "godhand/rand.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
+#include "godhand/cOmBaseRetire.h"
 
-extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 extern void SetSlotDeadBitB_198A58(int a0, unsigned int a1);
 extern void func_00198AC8(char *p, unsigned int layer, int idx);
 

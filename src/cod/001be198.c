@@ -6,6 +6,7 @@
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
+#include "godhand/cOmBaseRetire.h"
 
 typedef struct cOmBreakEight {
     cOmBase base;                       /* 0x000 */
@@ -15,7 +16,6 @@ typedef struct cOmBreakEight {
 } cOmBreakEight;
 
 extern void func_001BE740(char *p);
-extern void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self);
 
 static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
 {

@@ -6,11 +6,11 @@
 #include "godhand/cMc.h"
 #include "godhand/heapArena.h"
 #include "godhand/padWork.h"
+#include "godhand/player.h"
 
 extern void func_002B4A50(cMovie *self);
 extern void cE3_stepMenuClock(cE3 *self);
 extern void cE3_runDemo(cE3 *self);
-extern void *Getplayer(void);
 extern unsigned int D_00747A84;
 extern void func_0();
 extern char cEvent_nullStr00[];

@@ -7,7 +7,6 @@
 #include "godhand/motion.h"
 #include "godhand/cOmOpenClose.h"
 #include "godhand/cObjBaseFn.h"
-extern int moveMotion(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActiveById(char *unit, int id, int on, short time);
 
 __attribute__((section(".text.func_001AB730")))

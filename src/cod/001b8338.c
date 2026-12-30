@@ -1,11 +1,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
-
-/* sn-2.95.3-136 matched TU. */
-
-extern float cEmManage_GetSpeedRate(void *a0);
-extern int moveMotion(void *a0);
-extern int D_005864F0;
+#include "godhand/cEmManage.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 

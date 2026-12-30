@@ -6,9 +6,6 @@
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 
-extern char D_00747470[];
-extern void classFADE_kill(void *p);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void ColiseumBattle_KillFade(ColiseumBattle *self);
 extern void ColiseumBattle_StartFade(ColiseumBattle *self, unsigned char mode);
 extern void func_001F28C0(void *ui);

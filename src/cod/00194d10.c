@@ -4,8 +4,8 @@
 #include "godhand/cObj.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cOmSub.h"
+#include "godhand/rand.h"
 
-extern float fRand1_1(void);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
 
 

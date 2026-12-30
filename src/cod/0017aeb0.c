@@ -4,9 +4,9 @@
 #include "godhand/cEmLinked.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/rand.h"
+#include "godhand/player.h"
 
-extern float fRand1_1(void);
-extern void *Getplayer(void);
 #include "godhand/motion.h"
 #include "godhand/cCamera.h"
 #include "godhand/cObj.h"
@@ -17,7 +17,6 @@ extern void *Getplayer(void);
 extern void Obj1D00_SetState_7_1C(int a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
-extern int moveMotion(void *a0);
 extern void func_002DC390(void *a0);
 
 __attribute__((section(".text.func_0027A600")))

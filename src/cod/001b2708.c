@@ -7,8 +7,8 @@
 #include "godhand/globals.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/cModelMesh.h"
+#include "godhand/cModelFn.h"
 
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
 

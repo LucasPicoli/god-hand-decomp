@@ -8,8 +8,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/capVu0.h"
 #include "godhand/rand.h"
-
-extern void cModel_calcParts(cModel *self);
+#include "godhand/cModelFn.h"
 
 /* Set up a thrown cOmbe projectile: velocity and facing from speed, the owner,
  * the effect, timer and extra speed for its type (0 and unknown types get the

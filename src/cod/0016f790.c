@@ -1,9 +1,9 @@
 /* sn-2.95.3-136: func_0016F790, enemy setup with a 2.6 x 1.5 x 1.2 damage-take volume, the enemy work defaults,
  * and effect data 0x259 registered from the resource at 0x304. */
 #include "godhand/cOmHitVolumeSetup.h"
+#include "godhand/espSys.h"
 
 extern void espSys_effDataRegist(void *self, int id, void *data);
-extern char D_007419A0[];
 
 __attribute__((section(".text.func_0016F790")))
 int func_0016F790(cOmHitVolume *em)

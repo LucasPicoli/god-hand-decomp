@@ -9,12 +9,11 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/rand.h"
 
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern int cIDBase_release(int a0);
 extern void func_00161590(int a0);
-extern float fRand1_1(void);
-extern int moveMotion(void *a0);
 
 /* Fill the 11 trail-sprite records of the table at D_00585240: each is a 0x30-byte record holding two kind bytes, a position pair and two vectors with the same Y. */
 

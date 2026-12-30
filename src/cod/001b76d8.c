@@ -2,6 +2,7 @@
 #include "godhand/cModel.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vecInline.h"
+#include "godhand/cModelFn.h"
 
 #define COMBASE_F2_KEEP_HIDE  9                 /* flags2 bit: stay hidden */
 #define COMBASE_F2_RECALC_BIT 4                 /* flags2 bit: rebuild the parts */
@@ -12,7 +13,6 @@
 
 extern unsigned int D_00747A84;
 extern void cModel_ScrollTexture(cModel *self, float f);
-extern void cModel_calcParts(cModel *self);
 
 static inline long cOmBase_flag2Bit(cOmBase *self, int bit)
 {

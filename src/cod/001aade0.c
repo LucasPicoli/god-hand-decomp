@@ -1,12 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float Adjust_theta(float);
-
-/* sn-2.95.3-136 matched TU. */
-
 
 
 #include "godhand/vu0.h"
+#include "godhand/cCamera.h"
 
 __attribute__((section(".text.func_001AADE0")))
 void func_001AADE0(void *a0)
