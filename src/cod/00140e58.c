@@ -16,7 +16,7 @@
  * (0x140F4C). */
 static __inline__ void *cCockBossBar_getBoss(const cCockBossBar *self)
 {
-    return self->unk9C;
+    return self->boss;
 }
 
 static __inline__ int TrackSet_getCount(const TrackSet *self)
@@ -35,7 +35,7 @@ static __inline__ void *cCockLastBossBar_getBoss(const cCockLastBossBar *self)
 static __inline__ unsigned char DispMgr_isBossBarOn(const DispMgr *self)
 {
     if (cCockBossBar_getBoss(&self->bossBar) != 0
-        && (self->bossBar.unkA0 & COCKBOSSBAR_F_READY) != 0)
+        && (self->bossBar.flags & COCKBOSSBAR_F_READY) != 0)
         return 1;
     return 0;
 }

@@ -8,10 +8,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/drawQueue.h"
 #include "godhand/cFont.h"
+#include "godhand/texBank.h"
 
 extern void func_001D5690(void *a0, int a1);
 extern void SetBlendField820_1D5B90(void *a0, int a1);
-extern int D_004664A0;
 
 /* sn-2.95.3-136, as=sn */
 
@@ -153,7 +153,7 @@ void func_00148BD8(char *a0, int a1, int a2, int a3)
 
     L[0] = *(char **)(s3 + 0x388);
     n = *(unsigned short *)(L[0] + 0xA);
-    h = func_00151398((int)&D_004664A0, a2, a1);
+    h = func_00151398(D_004664A0, a2, a1);
     flag = D_007476B0 & 1;
     for (i = 0; i < n; i++) {
         int idx = i * 4;
@@ -163,7 +163,7 @@ void func_00148BD8(char *a0, int a1, int a2, int a3)
             unsigned long q;
             unsigned long t;
 
-            q = func_00151368((int)&D_004664A0, h);
+            q = func_00151368(D_004664A0, h);
             *(long *)(o + 0x20) = q;
             t = q >> 37;
             t &= 0x3FFF;

@@ -2,6 +2,7 @@
 #include "godhand/regTbl.h"
 #include "godhand/globals.h"
 #include "godhand/iopModStop.h"
+#include "godhand/newlibStdio.h"
 typedef struct {
     char pad0[0x14];
     int arg;              /* 0x14 */
@@ -16,7 +17,6 @@ extern void func_003951C0(void);
 extern void func_003951D0(void);
 extern int add_relmod(int arg, IopModule *m);
 extern void func_003951B0(void);
-extern int func_003A6A20(const char *fmt, ...);
 
 __attribute__((section(".text.snDllLoaded")))
 int snDllLoaded(IopModule *m, int *res)

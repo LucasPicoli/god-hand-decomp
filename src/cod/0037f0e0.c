@@ -6,7 +6,7 @@
 extern const char D_0045C208[];                 /* "" */
 #define STDSTRING_EMPTY D_0045C208
 #include "godhand/StdStringInl.h"
-#include "godhand/iopModStop.h"
+#include "godhand/newlibStdio.h"
 
 extern void UpdateChildAndFreeSoundHandle(void *);
 extern int func_003229D0(int, const char *, int, void *);

@@ -4,6 +4,7 @@
 #include "godhand/cMessCommon.h"
 #include "godhand/globals.h"
 #include "godhand/drawQueue.h"
+#include "godhand/texBank.h"
 
 extern int D_00568288;
 extern void cActionButton_set(int *a0, int a1, int a2, int a3, int t0, int t1, int t2);
@@ -34,11 +35,12 @@ void func_002FBE28(int a0) {
 }
 
 __attribute__((section(".text.func_00151368")))
-long func_00151368(int a0, int a1) {
+long func_00151368(char *a0, int a1) {
     int v0 = D_007476B0 & 0x1;
     a0 = a0 + 0x3DC88;
     a0 = a0 + ((v0 << 3) + (a1 << 4));
-    return *(long*)((char*)a0);
+    /* cast: a0 is now the address of a 64-bit TEX0 value */
+    return *(long*)a0;
 }
 
 __attribute__((section(".text.func_002DB7A8")))

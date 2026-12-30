@@ -14,6 +14,7 @@
 
 #include "godhand/cIDBase.h"
 #include "godhand/cIDBaseScreen.h"
+#include "godhand/cIDScreen4.h"
 #include "godhand/cCockActButton.h"
 #include "godhand/cCockAlert.h"
 #include "godhand/cCockBossBar.h"
@@ -58,20 +59,6 @@ typedef struct DispMgrSlot {
     int unk8;
 } DispMgrSlot;                          /* 0xC */
 
-/* The player bar (cCockPlBar, registered as kind 3). */
-typedef struct cCockPlBar {
-    DispMgrSub head;                    /* 0x000 */
-    char unk084[0x90 - sizeof(DispMgrSub)];
-    unsigned int flags;                 /* 0x090 bit 24 set by cHeatSys_AddHeatGage at 120 heat */
-    char unk094[0xE0 - 0x94];
-    cIDBaseObj unkE0;                   /* 0x0E0 built by func_00141678, as the two below */
-    char unk128[0x190 - 0xE0 - sizeof(cIDBaseObj)];
-    cIDBaseObj unk190;                  /* 0x190 */
-    char unk1D8[0x210 - 0x190 - sizeof(cIDBaseObj)];
-    cIDBaseObj unk210;                  /* 0x210 */
-    char unk258[0x280 - 0x210 - sizeof(cIDBaseObj)];
-} cCockPlBar;                           /* 0x280 */
-
 /* The radar, retail's cCockRader: its table D_0041E6C8 is stored at DispMgr+0x760 (0x1417D4),
  * the vtable word of the record at 0x6E0. */
 typedef struct cCockRader {
@@ -115,7 +102,6 @@ typedef struct DispMgr {
     short overWait;                     /* 0x23BE frames left in the step */
 } DispMgr;                              /* 0x23C0 */
 
-typedef char cCockPlBar_size_check[(sizeof(cCockPlBar) == 0x280) ? 1 : -1];
 typedef char DispMgr_nowLoading_check[((int)&((DispMgr *)0)->nowLoading == 0x3A0) ? 1 : -1];
 typedef char DispMgr_plBar_check[((int)&((DispMgr *)0)->plBar == 0x460) ? 1 : -1];
 typedef char cCockRader_size_check[(sizeof(cCockRader) == 0x5E0) ? 1 : -1];

@@ -7,12 +7,12 @@
 #include "godhand/cObj.h"
 #include "godhand/cDvd.h"
 #include "godhand/cWorldLight.h"
+#include "godhand/texBank.h"
 
 extern void SetFlagOnEntries7C_1D51B8(void *a0, int a1, int a2);
 extern void SetCustomIDDispOneOrAll_1DD258(void *a0, int a1, int a2);
 extern int D_00466470;
 extern void func_002A9790(void *);
-extern int D_004664A0;
 extern void EntryTable_constructPairs(void *);
 extern void func_001612C8(void *);
 extern int D_00568240;
@@ -263,7 +263,7 @@ void func_00150608(int a0, int a1) {
 __attribute__((section(".text.func_001523F8")))
 void func_001523F8(int a0, int a1) {
     if (a1 == 0xFFFF && a0 != 0) {
-        EntryTable_constructPairs(&D_004664A0);
+        EntryTable_constructPairs(D_004664A0);
     }
 }
 

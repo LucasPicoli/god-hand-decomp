@@ -19,7 +19,7 @@ void cCockBossBar_roomInit(cCockBossBar *self)
         cIDBase_initialize(&self->base, COCKBOSSBAR_MSG_PACK, 0);
     }
     cIDBase_restartAnim(&self->base);
-    self->unkA0 = 0x20000000;
+    self->flags = COCKBOSSBAR_F_READY;
     self->unkA4 = 1.0f;
     self->unkB4 = 0;
     self->unkB8 = 0;

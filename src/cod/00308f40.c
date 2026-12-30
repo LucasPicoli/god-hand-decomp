@@ -7,9 +7,9 @@
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
 #include "godhand/fileBuf.h"
+#include "godhand/sif.h"
 
 extern void ADXT_ClearErrCode_32B118(int handle);
-extern int sceSifInitRpc(int mode);
 extern void func_00377BC8(void);
 extern void SdeRpcClientInit(void);
 extern char D_0076A9C0[];

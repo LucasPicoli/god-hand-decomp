@@ -35,6 +35,7 @@ cCollisionUnit *create(cCollisionManager *pool, int kind)
         ((void (*)(void *, cCollisionUnit *, int, unsigned int))
              pool->vt[CCOLLISION_MANAGER_SETUP].pfn)(
             (char *)pool + pool->vt[CCOLLISION_MANAGER_SETUP].delta, unit, pool->unitSize, i);
+        /* casts: as in the call above */
         if (((int (*)(void *, cCollisionUnit *, int))pool->vt[CCOLLISION_MANAGER_TAKE].pfn)(
                 (char *)pool + pool->vt[CCOLLISION_MANAGER_TAKE].delta, unit, kind) == 0) {
             return 0;

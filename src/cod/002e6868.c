@@ -6,7 +6,6 @@
 #include "godhand/cObjBaseFn.h"
 
 #define GROUND_FADE_DEFAULT  0x1E       /* fade length when fadeInit is 0 */
-#define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
 #define MOT_HIDDEN           2          /* motion objFlags bit set when it is not synced */
 
 /* The low bits of the ground word at 0x2DC. */
@@ -95,7 +94,7 @@ void func_002E6868(cObjGround *self)
         }
         if (linkOn(self) == 1) {
             q = self->link;
-            if ((q->flags >> 1) & 1)
+            if ((q->flags >> LINK_FADE_BIT) & 1)
                 scale *= q->factor;
         }
         self->mot->tint.w *= scale;

@@ -34,8 +34,7 @@ void func_00291D48(cEmManage *self)
         if (em == 0) {
             continue;
         }
-        /* cast: an enemy begins with cGameObj's fields */
-        no = ((cGameObj *)em)->emNo;
+        no = em->emNo;
         if ((no >= 0x220 && no <= 0x223) || no == 0x209 || no == 0x260 || no == 0x263 ||
             no == 0x266) {
             found = 1;

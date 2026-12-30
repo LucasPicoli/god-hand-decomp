@@ -7,7 +7,7 @@
 #include "godhand/sceDir.h"
 
 extern "C" {
-#include "godhand/iopModStop.h"
+#include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
 
 __attribute__((section(".text.func_00386700")))

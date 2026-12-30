@@ -17,25 +17,11 @@ extern void func_00148250(void *a0, float a, float b);
 extern void Mtx4_setRotZ(float *m, float a);
 extern void func_001491D0(void *a0, void *a1);
 
-/* The object an effect follows. */
-typedef struct espModelOwner {
-    char unk00[0x250];
-    int objFlags;                       /* 0x250 negative once the object is gone */
-} espModelOwner;
-
-/* The link from an effect to the object it follows. */
-typedef struct espModelLink {
-    char unk00[8];
-    float alpha;                        /* 0x08 */
-    espModelOwner *owner;               /* 0x0C */
-    int flags;                          /* 0x10 bit 1: scale the effect's alpha by alpha */
-} espModelLink;
-
 /* An effect drawn with a model: a texture that scrolls, waves and turns. */
 typedef struct espModel {
     cNode base;                         /* 0x000 */
     char unk0F4[0x120 - 0xF4];
-    espModelLink *link;                 /* 0x120 */
+    cObjLink *link;                     /* 0x120 */
     char unk124[0x188 - 0x124];
     float color[4];                     /* 0x188 */
     char unk198[0x24C - 0x198];
@@ -59,7 +45,7 @@ typedef struct espModel {
 /* Whether the object the effect follows is still there; drops the link once it is gone. */
 static __inline__ int espModel_linkAlive(espModel *self)
 {
-    espModelLink *link = self->link;
+    cObjLink *link = self->link;
 
     if (link != 0) {
         if (link->owner->objFlags >= 0) {
@@ -110,8 +96,8 @@ void func_002F2250(espModel *self)
         alpha = 1.0f;
         if (self->frameNum != 0)
             alpha = (float)(self->frameNum - self->frameNo) / (float)self->frameNum;
-        if (espModel_linkAlive(self) == 1 && (self->link->flags >> 1 & 1) != 0)
-            alpha *= self->link->alpha;
+        if (espModel_linkAlive(self) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1) != 0)
+            alpha *= self->link->factor;
         self->model->tint.x = self->color[0];
         self->model->tint.y = self->color[1];
         self->model->tint.z = self->color[2];

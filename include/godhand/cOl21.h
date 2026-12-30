@@ -27,10 +27,10 @@ typedef struct cOl21 {
     char unk5E0[0x608 - 0x5E0];
     float collRadius;                   /* 0x608 */
     char unk60C[4];
-    float start[4];                     /* 0x610 where the run starts */
-    float goal[4];                      /* 0x620 */
-    float end[4];                       /* 0x630 */
-    float dir[4];                       /* 0x640 unit direction on the ground plane, x and z used */
+    cVec start;                         /* 0x610 where the run starts */
+    cVec goal;                          /* 0x620 */
+    cVec end;                           /* 0x630 */
+    cVec dir;                           /* 0x640 unit direction on the ground plane, x and z used */
     char unk650[4];
     cCollisionScrollSolid *shape[COL21_SHAPE_NUM];  /* 0x654 collision bodies, 0 when free */
     cCollisionScrollSolid *shapeExtra;  /* 0x674 */

@@ -9,8 +9,6 @@
 #include "godhand/cObjGround.h"
 #include "godhand/cObjBaseFn.h"
 
-#define LINK_SCALES          2          /* link flags bit: the link's factor scales the fade */
-
 extern void func_002FBED0(void *self);
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
@@ -78,7 +76,7 @@ void cObjBlend_stepBlendAndSync(FxModelNode *self)
     }
     if (linkOn(self) == 1) {
         q = self->link;
-        if ((q->flags >> 1) & 1)
+        if ((q->flags >> LINK_FADE_BIT) & 1)
             scale *= q->factor;
     }
     self->model->tint.w *= scale;

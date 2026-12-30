@@ -82,7 +82,7 @@ void func_001661D8(cSubScrMenu *self)
 
         v->x = p.x * 0.9f + c.x;
         v->y = p.y + c.y;
-        s[i] = self->levelProgress * (((float)i - 1.0f) / 31.0f);
+        s[i] = self->levelProgress * ((i - 1.0f) / 31.0f);
         t[i] = 0.0f;
     }
     pkt = func_0015C410(vtx, s, t, SCR_FAN_VTX_NUM, 0x80808080, 1, tex,

@@ -37,6 +37,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
 #include "godhand/texBank.h"
+#include "godhand/espSprite.h"
 
 #ifdef NON_MATCHING
 #define PK64(p, off)  (*(long *)((char *)(p) + (off)))
@@ -47,8 +48,6 @@
      | ((long)((int)(a) & 0xFF) << 24) | ((long)0x3F800000 << 32))
 
 extern void func_002EDF70(cFxTrail *self);
-extern void func_003002B0(cFxTrail *self, void *pk);
-extern void func_002FF748(cFxTrail *self, int depth, void *pk, int arg);
 
 /* Retail keeps the D_007474A0 base in a register. */
 static inline GameWork *game(void)
@@ -118,16 +117,17 @@ static inline void drawA(cFxTrail *self, float fade)
     PK64(pk, 0x10) = (0x8172L << 45) | 0x8007;
     PK32(g, 8) = 0xE;
     PK32(g, 0xC) = 0;
-    if (self->flags & 0x1000)
+    if (self->flags & FXTRAIL_ZTST_ALWAYS)
         PK64(g, 0x10) = 0x3000D;
     else
         PK64(g, 0x10) = 0x5000D;
     PK64(g, 0x18) = 0x47;
-    func_003002B0(self, g + 0x20);
+    /* cast: a trail begins with EspAnim's fields */
+    func_003002B0((EspAnim *)self, g + 0x20);
     PK64(g, 0x30) = 0;
     PK64(g, 0x38) = 8;
     texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
-    PK64(g, 0x40) = func_00151368((int)D_004664A0, texId);
+    PK64(g, 0x40) = func_00151368(D_004664A0, texId);
     PK64(g, 0x48) = 6;
     if (self->param->flags & 0x1000)
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | 0x70;
@@ -358,7 +358,7 @@ static inline void drawA(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080((long long *)&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;
@@ -390,7 +390,8 @@ static inline void drawA(cFxTrail *self, float fade)
         PK64(e, 8) = 0x4E;
         PK64(e, 0x10) = ((long)(D_003C1180 / 64) << 16) | 0x70;
         PK64(e, 0x18) = 0x4C;
-        func_002FF748(self, depth, pk, 0);
+        /* cast: a trail begins with EspAnim's fields */
+        func_002FF748((EspAnim *)self, depth, pk, 0);
     }
     }
 }
@@ -421,16 +422,17 @@ static inline void drawB(cFxTrail *self, float fade)
     PK64(pk, 0x10) = (0x8152L << 45) | 0x8007;
     PK32(g, 8) = 0xE;
     PK32(g, 0xC) = 0;
-    if (self->flags & 0x1000)
+    if (self->flags & FXTRAIL_ZTST_ALWAYS)
         PK64(g, 0x10) = 0x3000D;
     else
         PK64(g, 0x10) = 0x5000D;
     PK64(g, 0x18) = 0x47;
-    func_003002B0(self, g + 0x20);
+    /* cast: a trail begins with EspAnim's fields */
+    func_003002B0((EspAnim *)self, g + 0x20);
     PK64(g, 0x30) = 0;
     PK64(g, 0x38) = 8;
     texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
-    PK64(g, 0x40) = func_00151368((int)D_004664A0, texId);
+    PK64(g, 0x40) = func_00151368(D_004664A0, texId);
     PK64(g, 0x48) = 6;
     if (self->param->flags & 0x1000)
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | 0x70;
@@ -664,7 +666,7 @@ static inline void drawB(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080((long long *)&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;
@@ -694,7 +696,8 @@ static inline void drawB(cFxTrail *self, float fade)
         PK64(e, 8) = 0x4E;
         PK64(e, 0x10) = ((long)(D_003C1180 / 64) << 16) | 0x70;
         PK64(e, 0x18) = 0x4C;
-        func_002FF748(self, depth, pk, 0);
+        /* cast: a trail begins with EspAnim's fields */
+        func_002FF748((EspAnim *)self, depth, pk, 0);
     }
     }
 }
@@ -720,7 +723,7 @@ void func_002EC398(cFxTrail *self)
     }
     if (linkOn(self) == 1) {
         q = self->link;
-        if ((q->flags >> 1) & 1)
+        if ((q->flags >> LINK_FADE_BIT) & 1)
             fade *= q->factor;
     }
 

@@ -7,7 +7,7 @@
 extern const char D_0045C208[];                 /* "" */
 #define STDSTRING_EMPTY D_0045C208
 #include "godhand/StdStringInl.h"
-#include "godhand/iopModStop.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_00385A20(void *);
 extern void ADXT_SetOutVol(int, int);

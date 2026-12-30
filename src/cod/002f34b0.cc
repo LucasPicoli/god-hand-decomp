@@ -9,6 +9,7 @@ extern "C" {
 #include "godhand/fpu.h"
 #include "godhand/gameWork.h"
 #include "godhand/gsPacket.h"
+#include "godhand/GsImageObj.h"
 #include "godhand/mdlPkt.h"
 #include "godhand/drawQueue.h"
 #include "godhand/texBank.h"
@@ -78,7 +79,7 @@ void func_002F34B0(EspSprtNode *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(&self->anim) == 1 && (self->anim.link->flags & 1)) {
+        if (linkOn(&self->anim) == 1 && (self->anim.link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
@@ -109,7 +110,8 @@ void func_002F34B0(EspSprtNode *self)
         if (depth < start)
             return;
         if (depth < end)
-            fade = (float)(depth - start) / (float)(self->anim.depthRange * 2);
+            /* (float): ints on both sides, and the ratio is a float */
+            fade = (float)(depth - start) / (self->anim.depthRange * 2);
     }
     start = (self->farEnd - self->anim.depthRange) * 2;
     if (self->farEnd) {
@@ -118,12 +120,13 @@ void func_002F34B0(EspSprtNode *self)
             return;
         if (start < depth) {
             /* Retail takes abs.s in place, before it forms the divisor (0x2F36C8). */
-            fade = fpu_absInPlace((float)(depth - end)) / (float)(self->anim.depthRange * 2);
+            fade = fpu_absInPlace(depth - end) / (self->anim.depthRange * 2);
         }
     }
     if (self->anim.frameNum)
-        fade *= (float)(self->anim.frameNum - self->anim.frameNo) / (float)self->anim.frameNum;
-    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> 1) & 1))
+        /* (float): both are integers here too */
+        fade *= (float)(self->anim.frameNum - self->anim.frameNo) / self->anim.frameNum;
+    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
         fade *= self->anim.link->factor;
 
     PktQw *p = (PktQw *)PostInc_D_00566E10_0015B0F0_15B0F0(0x140);
@@ -143,7 +146,7 @@ void func_002F34B0(EspSprtNode *self)
         p->s.w8 = GS_AD;
         p->s.wC = 0;
         p++;
-        if (self->anim.u.flags & 0x1000)
+        if (self->anim.u.flags & FXTRAIL_ZTST_ALWAYS)
             p->ad.data = GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_ALWAYS);
         else
             p->ad.data = GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_GEQUAL);
@@ -153,24 +156,25 @@ void func_002F34B0(EspSprtNode *self)
             zmsk = 0;
         else
             zmsk = 1;
-        p->ad.data = GS_SET_ZBUF(0xF8, 0x3A, zmsk);
+        p->ad.data = GS_SET_ZBUF(0xF8, GS_PSM_Z16S, zmsk);
         p->ad.addr = GS_ZBUF_1;
         p++;
-        func_003002B0((char *)self, (char *)p);
+        func_003002B0(&self->anim, p);
         p++;
         p->ad.data = 0;
         p->ad.addr = GS_CLAMP_1;
         p++;
         texId = func_00151398(D_004664A0, self->anim.texArg, (self->anim.lod >= 3) ? 2 : 1);
-        p->ad.data = func_00151368((int)D_004664A0, texId);
+        p->ad.data = func_00151368(D_004664A0, texId);
         p->ad.addr = GS_TEX0_1;
         p++;
 
-        func_002D5080((long long *)&D_004A4128[texId].buf[D_007474A0.frame & 1], &texW, &texH);
-        du = (float)(texW / self->anim.cols) / (float)texW;
-        dv = (float)(texH / self->anim.rows) / (float)texH;
-        u0 = (float)(self->anim.cell % self->anim.cols) * du;
-        v0 = (float)(self->anim.cell / self->anim.cols) * dv;
+        func_002D5080(&D_004A4128[texId].buf[D_007474A0.frame & 1], &texW, &texH);
+        /* (float): ints on both sides again; the inner division stays one of ints */
+        du = (float)(texW / self->anim.cols) / texW;
+        dv = (float)(texH / self->anim.rows) / texH;
+        u0 = (self->anim.cell % self->anim.cols) * du;
+        v0 = (self->anim.cell / self->anim.cols) * dv;
         if (self->anim.u.flags & FXTRAIL_FLIP_A) {
             u0 += du;
             du = -du;
@@ -190,14 +194,16 @@ void func_002F34B0(EspSprtNode *self)
         if (self->anim.owner && !noOwnerAlpha(self->anim.u.flags)) {
             FxTrailOwner *o = self->anim.owner;
 
-            col.a *= o->alpha * ((float)o->fadeA / 255.0f) * ((float)o->fadeB / 255.0f)
-                     * ((float)o->fadeC / 255.0f);
+            col.a *= o->alpha * (o->fadeA / 255.0f) * (o->fadeB / 255.0f) * (o->fadeC / 255.0f);
         } else {
             col.a *= fade;
         }
+        /* (unsigned char): the fields are bytes and the macro does not mask them; retail does
+         * (andi 0xFF, 0x2F3B98 to 0x2F3BB0) */
         rgba = GS_SET_RGBAQ((unsigned char)col.r, (unsigned char)col.g, (unsigned char)col.b,
                             (unsigned char)col.a, 0);
 
+        /* (unsigned long): Q is the upper half of the 64-bit value, and u has only 32 bits */
         p->ad.data = rgba | ((unsigned long)D_0061B7A8[0].u << 32);
         p->rgbaq.q = D_0061B7A8[0].f;
         p->ad.addr = GS_RGBAQ;
@@ -209,6 +215,7 @@ void func_002F34B0(EspSprtNode *self)
         p->st.t = v0 * D_0061B7A8[1].f;
         p->ad.addr = GS_ST;
         p++;
+        /* (unsigned long): as for the first corner */
         p->ad.data = rgba | ((unsigned long)D_0061B7A8[1].u << 32);
         p->rgbaq.q = D_0061B7A8[1].f;
         p->ad.addr = GS_RGBAQ;
@@ -220,6 +227,7 @@ void func_002F34B0(EspSprtNode *self)
         p->st.t = (v0 + dv) * D_0061B7A8[2].f;
         p->ad.addr = GS_ST;
         p++;
+        /* (unsigned long): as for the first corner */
         p->ad.data = rgba | ((unsigned long)D_0061B7A8[2].u << 32);
         p->rgbaq.q = D_0061B7A8[2].f;
         p->ad.addr = GS_RGBAQ;
@@ -231,6 +239,7 @@ void func_002F34B0(EspSprtNode *self)
         p->st.t = (v0 + dv) * D_0061B7A8[3].f;
         p->ad.addr = GS_ST;
         p++;
+        /* (unsigned long): as for the first corner */
         p->ad.data = rgba | ((unsigned long)D_0061B7A8[3].u << 32);
         p->rgbaq.q = D_0061B7A8[3].f;
         p->ad.addr = GS_RGBAQ;
@@ -238,9 +247,9 @@ void func_002F34B0(EspSprtNode *self)
         p->ad.data = GS_SET_XYZ(D_0061B6A0[3].x, D_0061B6A0[3].y, D_0061B6A0[3].z >> 4);
         p->ad.addr = GS_XYZ2;
         p++;
-        p->ad.data = GS_SET_ZBUF(0xF8, 0x3A, 0);
+        p->ad.data = GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0);
         p->ad.addr = GS_ZBUF_1;
-        func_002FF748(self, depth, (int)head, 0);
+        func_002FF748(&self->anim, depth, head, 0);
     }
 }
 
