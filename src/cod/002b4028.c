@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/stepObj.h"
 #include "godhand/gameWork.h"
 
 /* sn-2.95.3-136, as=sn */
@@ -15,7 +16,6 @@ extern unsigned char *D_003C23A4;       /* the script manager */
 #define SCRIPT_CHOICE  0xBEC            /* script manager word the choice goes to */
 
 /* A script runner (ScriptRun in src/cod/001169d8.c) on a choice command. */
-typedef struct ScriptCmd ScriptCmd;
 typedef struct ScriptChoice {
     char unk00[0xC];
     unsigned char mode;                 /* 0x0C */
@@ -30,8 +30,6 @@ typedef struct ScriptChoice {
     unsigned short cursor;              /* 0x94 the picked entry */
     unsigned short count;               /* 0x96 entries */
 } ScriptChoice;
-
-extern void func_002B4768(ScriptChoice *run, int *time, ScriptCmd **cmd);
 
 /* Choice with wrap-around: the pad moves the cursor through the entries,
  * wrapping at both ends, with a sound when it moves; the confirm edge hands the

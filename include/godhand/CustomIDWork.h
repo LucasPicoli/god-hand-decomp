@@ -108,6 +108,9 @@ void CustomIDWork_SetColorAnimNormal_2D68D8(CustomIDWork *self, COL from, COL to
 void CustomIDWork_SetColorAnimSin(CustomIDWork *self, COL from, COL to, unsigned short frames);
 /* Blend the scale's X from `from` to `to`; Y holds the object's current scale. */
 void func_002D69A8(CustomIDWork *self, float from, float to, unsigned short frames);
+/* Blend the scale from `from` to `to`. */
+void CustomIDWork_SetScaleAnimNormal(CustomIDWork *self, float from, float to,
+                                     unsigned short frames);
 /* Set the object's texture rectangle; nothing when no object is attached. */
 void func_002D65F8(CustomIDWork *self, float u0, float v0, float u1, float v1);
 

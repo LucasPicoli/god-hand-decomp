@@ -2,8 +2,6 @@
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
 
-extern void func_001F2D60(void *a0);
-extern void func_001F3118(void *a0);
 extern void CustomIDWork_Main(void *a0);
 
 /* One frame of the coliseum battle's id screen: its three animations, then the works and the

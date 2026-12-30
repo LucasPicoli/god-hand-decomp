@@ -12,7 +12,7 @@ int cEvent_getCutNo(void) {
 
 /* Clear the first byte of the current cut's entry. */
 __attribute__((section(".text.cEvent_clearCutEntry")))
-void cEvent_clearCutEntry(void) {
+void cEvent_clearCutEntry(cEvent *self) {
     cEvent_work.cutTable[cEvent_work.cutNo * 16] = 0;
 }
 

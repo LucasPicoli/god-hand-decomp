@@ -454,6 +454,8 @@
 !src/cod/001ee768.c
 !src/cod/001f20.c
 !src/cod/001f29c0.c
+!src/cod/001f2d60.c
+!src/cod/001f3118.c
 !src/cod/001f32a0.c
 !src/cod/001f7bd8.c
 !src/cod/001f7df8.c
@@ -1534,6 +1536,7 @@
 !src/cod/001346c8.c
 !src/cod/003738a0.c
 !src/cod/00143598.c
+!src/cod/00143670.c
 !src/cod/002c8ef8.c
 !src/cod/001f7a30.c
 !src/cod/0031a718.c
@@ -1729,6 +1732,7 @@
 !src/cod/001d6700.c
 !src/cod/001d6850.c
 !src/cod/001f7050.c
+!src/cod/001f7680.c
 !src/cod/001f7e28.c
 !src/cod/001fa1a0.c
 !src/cod/001fa558.c
@@ -2003,6 +2007,7 @@
 !src/cod/001bdfa0.c
 !src/cod/00117600.c
 !src/cod/00146190.c
+!src/cod/00146328.cc
 !src/cod/002412a8.c
 !src/cod/003745c0.c
 !src/cod/00260890.c
@@ -4125,6 +4130,7 @@
 !src/cod/002b1090.c
 !src/cod/002b33d8.c
 !src/cod/002b3c20.c
+!src/cod/002b3d70.c
 !src/cod/002b4428.c
 !src/cod/002b4f38.c
 !src/cod/002b6688.c
@@ -4575,6 +4581,7 @@
 !src/cod/0028ebf0.c
 !src/cod/002988a8.c
 !src/cod/002a6ca8.c
+!src/cod/002a6da8.c
 !src/cod/002e6868.c
 !src/cod/00305c20.c
 !src/cod/00305e88.c
@@ -4985,6 +4992,7 @@
 !src/cod/002b3190.c
 !src/cod/001f3df0.c
 !src/cod/001f4248.c
+!src/cod/001f4530.c
 !src/cod/001390b8.cc
 !src/cod/00383f50.c
 !src/cod/002b4028.c
@@ -5048,3 +5056,4 @@
 !include/godhand/kagePacket.h
 !include/godhand/omBoxFollow.h
 !include/godhand/cOmBaseFn.h
+!include/godhand/stepObj.h

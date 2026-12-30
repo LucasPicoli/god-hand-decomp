@@ -38,9 +38,9 @@ typedef struct ColiseumEmSelect {
 /* The rings there are to pick from. */
 extern ColiseumRing D_003BE8B0[];
 
-/* Nonzero when the ring can be picked. a1 is compared unnarrowed (0x1F4580, 0x1F459C); a2 is
- * masked to 16 bits (0x1F45B4). */
-int func_001F4530(ColiseumEmSelect *self, short ringNo, unsigned short stage);
+/* Nonzero when the ring can be picked. ringNo is compared unnarrowed (0x1F4580, 0x1F459C); stage
+ * is narrowed to 16 bits where it is used (0x1F45B4). */
+int func_001F4530(ColiseumEmSelect *self, int ringNo, int stage);
 /* Show the rules of the ring under the cursor on the status panel. arg1 isn't read. */
 void func_001F4248(ColiseumEmSelect *self, int arg1);
 

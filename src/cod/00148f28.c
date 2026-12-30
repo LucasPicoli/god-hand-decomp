@@ -219,7 +219,8 @@ void CustomIDWork_SetNoDisp(CustomIDWork *self, int hide)
 
 /* Starts a scale blend from `from` to `to` over `frames` frames (X and Y alike). */
 __attribute__((section(".text.CustomIDWork_SetScaleAnimNormal")))
-void CustomIDWork_SetScaleAnimNormal(CustomIDWork *self, unsigned short frames, float from, float to) {
+void CustomIDWork_SetScaleAnimNormal(CustomIDWork *self, float from, float to,
+                                     unsigned short frames) {
     if (self->obj == 0) {
         return;
     }

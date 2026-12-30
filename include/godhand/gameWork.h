@@ -42,7 +42,9 @@ typedef struct GameWork {
     int padHeld;                /* 0x00 port 0's held buttons (0x13B0AC) */
     char pad004[4];
     int padBtn;                 /* 0x08 face-button bits, 0x10-0x80 */
-    char pad00C[0x90 - 0x0C];
+    char pad00C[0x14 - 0x0C];
+    unsigned char unk14;        /* 0x14 func_002A6DA8 does nothing while it is set (0x2A6E58) */
+    char pad015[0x90 - 0x15];
     unsigned char unk090;       /* 0x90 the E3 menu runs only while it is nonzero (cE3_menu) */
     char pad091[0x98 - 0x91];
     unsigned int edge;          /* 0x98 buttons that went down this frame */
@@ -111,7 +113,8 @@ typedef struct GameWork {
     char pad5DC[0x5E0 - 0x5DC];
     unsigned int flags5E0;      /* 0x5E0 */
     int flags5E4;               /* 0x5E4 */
-    char pad5E8[0x5F4 - 0x5E8];
+    int flags5E8;               /* 0x5E8 */
+    char pad5EC[0x5F4 - 0x5EC];
     void *playerObj;            /* 0x5F4 */
     char pad5F8[0x600 - 0x5F8];
     unsigned char pairNum;      /* 0x600 entries used in D_007558A8 */

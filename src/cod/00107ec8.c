@@ -6,14 +6,15 @@ extern void cPlBase__dtor(void *a0, int flags);
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cCockMess.h"
 
 __attribute__((section(".text.cCockMess_SetMessNo")))
-void cCockMess_SetMessNo(char *a0, unsigned short a1, unsigned char a2, float f12, float f13) {
-    if (*(int *)(a0 + 0x9C) == 0xFFFF) {
-        *(int *)(a0 + 0x9C) = a1;
-        *(float *)(*(char **)(a0 + 0x90) + 0x38) = f12;
-        *(float *)(*(char **)(a0 + 0x90) + 0x3C) = f13;
-        *(char *)(*(char **)(a0 + 0x98) + 0x4F) = a2;
+void cCockMess_SetMessNo(cCockMess *self, unsigned short no, unsigned char a2, float x, float y) {
+    if (self->messNo == COCKMESS_MESS_NONE) {
+        self->messNo = no;
+        self->ent[0]->posX = x;
+        self->ent[0]->posY = y;
+        self->ent[2]->colorBase.c[3] = a2;
     }
 }
 

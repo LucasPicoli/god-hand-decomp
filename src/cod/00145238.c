@@ -29,7 +29,6 @@ void func_00145238(cIDBaseScreen *self)
     unsigned short i;
     float a;
     float b;
-    int n;
 
     switch (self->phase) {
     case 0:
@@ -52,9 +51,7 @@ void func_00145238(cIDBaseScreen *self)
         cIDBase_move(&self->row[i].id);
     }
     if (self->phase != 2) return;
-    n = self->timer - 1;
-    self->timer = n;
-    if ((short)n < 0) {
+    if (--self->timer < 0) {
         self->timer = 0;
     }
     w = &self->extraA.id;
@@ -65,7 +62,7 @@ void func_00145238(cIDBaseScreen *self)
     p = cIDBase_getIDWork(w, 0);
     b = D_0041E898[1];
     p->posY = b;
-    cIDBase_getIDWork(w, 1)->rotSpeed = (float)(short)self->timer * 6.28f / (float)D_003BD70C;
+    cIDBase_getIDWork(w, 1)->rotSpeed = (float)self->timer * 6.28f / (float)D_003BD70C;
     cIDBase_getIDWork(w, 2)->msg = 0x30F2;
     cIDBase_getIDWork(x, 0)->posX = a;
     cIDBase_getIDWork(x, 0)->posY = b;

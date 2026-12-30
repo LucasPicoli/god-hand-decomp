@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/stepObj.h"
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 
-extern void func_002B4768(unsigned char *, unsigned char *, unsigned char *);
 extern unsigned int D_00747A84;
 extern long D_00747640;
 extern unsigned char *D_003C23A4;
@@ -71,7 +71,7 @@ void func_002B3EC8(unsigned char *a0)
         *(int *)(s0 + 0x14) = *(int *)(s0 + 0x14) & ~1;
         *(int *)(s0 + 0x14) = *(int *)(s0 + 0x14) & ~0x20;
         *(int *)(s0 + 0x14) = *(int *)(s0 + 0x14) | 0x400;
-        func_002B4768(s0, s0 + 0x90, s0 + 0x8C);
+        func_002B4768(s0, (int *)(s0 + 0x90), (ScriptCmd **)(s0 + 0x8C));
         *(char *)(s0 + 0xC) = 2;
         *(char *)(s0 + 0xD) = 0;
         *(char *)(s0 + 0xE) = 0;
