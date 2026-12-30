@@ -51,6 +51,7 @@ void cMessDrawFont_draw(cMessDrawFont *self, float *outW, float *outH)
     cMessDrawFont_measureLineHeight(self, self->cursor, &frame, &lineH);
     y = self->unk8C;
     while (self->charNum <= self->drawLimit
+           /* (unsigned short *): gcc warns when a void * is ordered against cursor */
            && (self->bodyEnd == 0 || (unsigned short *)self->bodyEnd >= self->cursor)
            && (*self->cursor & 0xFF00) != 0x8000) {
         if (newLine) {

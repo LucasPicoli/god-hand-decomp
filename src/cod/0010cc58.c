@@ -4,7 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObj.h"
 #include "godhand/pl00.h"
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
+#include "godhand/pl00Step.h"
 
 __attribute__((section(".text.UpdateStatePhase2F6_10CC58")))
 void UpdateStatePhase2F6_10CC58(void *a0) {
@@ -25,7 +25,8 @@ void UpdateStatePhase2F6_10CC58(void *a0) {
         v1 = *(int *)((char *)s0 + 0x15B0);
         if (v1 != 0) {
             *(int *)((char *)s0 + 0x15B0) = v1 - 1;
-            InvokeVirtualAtField214AndForward_124E68(s0, 0.19634954f);
+            /* (pl00 *): s0 is the player, held here as a cObj */
+            InvokeVirtualAtField214AndForward_124E68((pl00 *)s0, 0.19634954f);
         }
         if (moveMotion(s0) != 0) {
             s0->mode = 0;

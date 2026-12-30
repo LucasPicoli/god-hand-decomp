@@ -8,9 +8,6 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cOmSub.h"
 
-extern void func_002B0208(cMessDrawFont *self, void *cmd);
-extern void PosObj_forwardSpan(cMessDrawFont *self, void *cmd);
-
 /* Enemy: set the position copy at 0x490, push it into the live position, then update the model. */
 
 

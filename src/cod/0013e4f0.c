@@ -4,6 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/adxm.h"
 #include "godhand/adxInit.h"
+#include "godhand/newlibString.h"
 
 extern void func_00326020(int a0);
 extern void func_003A6A20(const char *s);

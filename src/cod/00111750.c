@@ -11,6 +11,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cEm00Fn.h"
 
 extern void cEm00_armAttackVolume(void *a0);
@@ -22,9 +23,7 @@ extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_00129630(void *a0);
-extern void func_0010A438(void *a0);
 extern char D_005864F0[];
 
 /* sn-2.95.3-136 matched TU. */

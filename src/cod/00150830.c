@@ -28,7 +28,10 @@ void cScenario_beginRoomJumpForce(int a0, unsigned short a1, int a2, unsigned ch
 }
 
 __attribute__((section(".text.func_0016BC78")))
-void func_0016BC78(cSubScrShopMain *self) { func_0016B1F8(self, D_005FEC58.limit); }
+void func_0016BC78(cSubScrShopMain *self)
+{
+    func_0016B1F8(self, cRecordIndex_getLimit(&D_005FEC58));
+}
 
 __attribute__((section(".text.func_002ACCD8")))
 int func_002ACCD8(void *a0) { return func_003A52F0(a0, 0, 0x100); }

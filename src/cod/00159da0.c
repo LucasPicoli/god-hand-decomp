@@ -16,13 +16,16 @@ void QuantBox_decodeBounds(RecTrack *self)
         break;
     case 1: {
         unsigned short *r;
+        /* (unsigned short *): src is a char pointer; this kind's header is halfwords */
         float sx = func_00156508(((unsigned short *)self->src)[0]);
         float sy;
         T16 cp;
         int in[4];
         unsigned char *q;
         unsigned char *q4;
+        /* (unsigned short *): the same */
         sy = func_00156508(((unsigned short *)self->src)[1]);
+        /* (unsigned short *): the same */
         r = (unsigned short *)self->src;
         in[0] = r[2];
         r++;    /* no-op pair: gives the range pointer two more references, */
@@ -32,6 +35,7 @@ void QuantBox_decodeBounds(RecTrack *self)
         in[3] = r[5];
         cp = *(T16 *)in;
         func_00156550((float *)in, &cp);
+        /* (unsigned char *): the key values are unsigned bytes, cur is a char pointer */
         q = (unsigned char *)self->cur;
         q4 = q - 4;
         self->v1 = (float)q[1] * sy + sx;

@@ -17,7 +17,6 @@ extern void BlackJackId_SetDefaultDisp(BlackJack *self);
 extern void func_001D5780(BlackJack *self, int gold);
 extern unsigned char *D_003C23A4;
 extern int D_005E7510;
-extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
 extern void cMessDrawFont_setEnvInit(void *a0);
 extern void func_002AF6A8(void *a0, int a1, int a2);
 

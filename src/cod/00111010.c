@@ -5,11 +5,11 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int moveMotion(void *a0);
 extern void cHeatSys_SetHeatMode(void *a0, int a1);
-extern void func_0010A438(void *a0);
 extern unsigned char D_005CB000[];
 extern void cEmManage_SetSpeedRate(void *a0, float f12);
 extern char D_005864F0[];
@@ -59,7 +59,8 @@ void func_00114120(void *a0)
             func_0012B928(s1);
         }
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1) == 0) {
         s1->seqFlags |= 0x800;
         *(float *)((char *)s1 + 0x674) = 0.05f;
@@ -111,7 +112,8 @@ void func_00111010(void *a0)
         cObjBase_addNullSpeed((cObjBase *)s0, one);
         break;
     }
-    func_0010A438(s0);
+    /* (pl00 *): s0 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s0);
     if (s0->seqFlags & 0x100) {
         cEmManage_SetSpeedRate(D_005864F0, 0.05f);
     }

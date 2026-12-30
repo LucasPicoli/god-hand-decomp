@@ -7,12 +7,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cEm00.h"
 
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern int moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 extern void func_00129EB0(void *a0);
 extern unsigned char D_005864F0[];
 extern void cEmManage_SetPlCatched(void *a0);
@@ -83,7 +83,8 @@ void func_0010FE18(void *a0){ char *s0=(char*)a0; int v0;
   cObjBase_addNullSpeed_Rotation((cObjBase *)s0,1.0f);
   cObjBase_addNullSpeed((cObjBase *)s0,1.0f);
  }
- func_0010A438(s0);
+ /* (pl00 *): s0 is the player, held here as a char * */
+ func_0010A438((pl00 *)s0);
  if((*(unsigned short*)(s0+0x3AC)&3)!=0 && *(int*)(s0+0x15B0)!=0){
   *(int*)(s0+0x15B0)=0; func_00129EB0(s0); }
  func_00123938(s0,1); }

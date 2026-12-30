@@ -9,11 +9,11 @@
 #include "godhand/pl00.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 extern int moveMotion(void *a0);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
 extern void func_0012A8D8(void *a0);
 
 __attribute__((section(".text.func_0028A9E8")))
@@ -75,7 +75,8 @@ void func_00114CB8(void *a0)
         s0->step += 1;
     }
     case 1:
-        InvokeVirtualAtField214AndForward_124E68(s0, 0.19634954f);
+        /* (pl00 *): s0 is the player, held here as a cObjBase */
+        InvokeVirtualAtField214AndForward_124E68((pl00 *)s0, 0.19634954f);
         if (moveMotion(s0) != 0) {
             *(char *)((char *)s0 + 0x2F4) = 0;
             *(char *)((char *)s0 + 0x2F5) = 0;

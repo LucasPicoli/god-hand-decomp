@@ -6,6 +6,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cFont.h"
 #include "godhand/cMessDrawFont.h"
 
@@ -14,7 +15,6 @@ extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void func_0010A438(void *a0);
 extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
@@ -91,7 +91,8 @@ void func_00113768(void *a0)
             cHeatSys_AddHeatGage(&D_005CB000, 30.0f, 1);
         }
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if (func_00123938(s1, 1) != 0) {
         func_00129630(s1);
         pl00_clearMotionCam(s1, 0, 0);
@@ -159,7 +160,7 @@ unsigned short *func_002AFC48(cMessDrawFont *self, float x, float y, unsigned sh
     else
     {
       func_002A53A8(D_003C2380.font, *a2, x, y, 65535.0f);
-      if ((unsigned int)frame->unk8 & 1)
+      if (frame->unk8 & 1)
       {
         ;
         func_002A53A8(D_003C2380.font, *a2, x + 1.0f, y + 1.0f, 65535.0f);

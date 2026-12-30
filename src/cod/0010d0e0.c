@@ -3,6 +3,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/vu0.h"
 #include "godhand/cMovie.h"
 #include "godhand/motion.h"
@@ -11,7 +12,6 @@
 #include "godhand/rand.h"
 
 extern void func_001268F0(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
 extern int moveMotion(void *a0);
 extern void pl00_addComboHit(void *a0);
 extern int D_00747A84;

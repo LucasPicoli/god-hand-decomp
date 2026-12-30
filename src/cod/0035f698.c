@@ -2,6 +2,7 @@
 
 #include "godhand/sfxlib.h"
 #include "godhand/SfdYuv.h"
+#include "godhand/cftRaw.h"
 
 extern void Obj35E8_SetField_68(SfxStm *stm, void *fn);
 extern void Obj35E8_SetField_6C(SfxStm *stm, void *fn);
@@ -11,7 +12,6 @@ extern void Obj35E8_SetIndirect_30_1C(SfxStm *stm, void *fn);
 extern void Obj35E8_SetIndirect_30_20(SfxStm *stm, void *fn);
 extern void func_0035EF78(SfxStm *stm, SfxInf *inf, int c);
 
-extern int CFT_Ycc420mbToArgb8888mb(int a0, int a1, int *a2);
 extern void func_00366840(int a0, int a1, int a2);
 extern void CFT_Argb8888mbToA256V(int *p);
 extern void CFT_MakeArgb8888ColAdjTbl(void *dst);

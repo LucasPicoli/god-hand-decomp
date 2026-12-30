@@ -9,12 +9,11 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
-extern void func_0010A438(void *a0);
 extern void func_00129578(void *this);
 extern void func_00129630(void *this);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 
 /* The player's god-hand roulette finisher. Every frame it holds the enemies
  * (hit flash 30, slot wait, catch) and sets bit 0x200 of unk15F4. Once a
@@ -128,7 +127,7 @@ void func_00112CB8(pl00 *self)
                 self->base.nullSpeed.z = 0.0f;
             }
             if (dist < 9.0f)
-                InvokeVirtualAtField214AndForward_124E68((char *)self, 0.19634955f);
+                InvokeVirtualAtField214AndForward_124E68(self, 0.19634955f);
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);

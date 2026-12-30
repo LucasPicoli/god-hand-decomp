@@ -16,7 +16,7 @@
 #include "godhand/cFontTex.h"
 
 #define CFONT_STATE_OFFSET  0x2A050     /* start of cFontState inside cFont */
-#define CFONT_SLOT_NUM      4           /* texture slots the callers use, at least */
+#define CFONT_SLOT_NUM      5           /* texture slots, at least: func_002A4970 fills slot 4 */
 
 typedef struct cFontState {
     int kind;                           /* 0x00 (0x2A050) */
@@ -35,15 +35,16 @@ typedef struct cFontState {
     float scaleY;                       /* 0x30 */
     float unk34;                        /* 0x34 */
     float unk38;                        /* 0x38 */
+    int pending;                        /* 0x3C (0x2A08C) cleared by func_002A4970 */
 } cFontState;
 
 typedef struct cFont {
     cFontTexSlot slot[CFONT_SLOT_NUM];  /* 0x00000 loaded textures (cFont_setTextureAddr) */
-    char unk040[CFONT_STATE_OFFSET - 0x40];
+    char unk050[CFONT_STATE_OFFSET - 0x50];
     cFontState state;                   /* 0x2A050 */
 } cFont;
 
-typedef char cFont_state_check[(sizeof(cFont) == CFONT_STATE_OFFSET + 0x3C) ? 1 : -1];
+typedef char cFont_state_check[(sizeof(cFont) == CFONT_STATE_OFFSET + 0x40) ? 1 : -1];
 
 /* The pointer to the instance, kept in a struct. The struct is our guess; what shows it is that
  * cMessDrawFont_draw loads the pointer again after each store through it (0x2AF854, 0x2AF87C,
@@ -65,6 +66,11 @@ void BuildGifPacket_2A5930(cFont *self);                    /* 00284a90.c */
 
 /* Take amt bytes of the sprite memory of the font at o; 0 when they don't fit (001fd6b8.c). */
 unsigned int func_002A4F30(char *o, unsigned int amt);
+
+/* Put a font texture and its info record in a slot (0012cae0.c). */
+void cFont_setTextureAddr(cFont *self, int idx, cFontTexRes *res, cFontTexInfo *info);
+/* Load the font textures of the current language (002a4970.c). */
+void func_002A4970(cFont *font);
 
 /* Load the message textures of the current language (00124fd8.c). */
 void cFont_setMessageTextures(cFont *self);

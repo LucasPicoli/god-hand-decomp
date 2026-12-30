@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEmManage.h"
+#include "godhand/cEmSetParam.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/globals.h"
 #include "godhand/cRecordIndex.h"
@@ -19,8 +20,6 @@ extern void ClearField00_1F6CE0(void *);
 extern int D_00580D40;
 extern void InitSlotTable_1FF800(void *);
 extern void GetSelf_200AB0(void *);
-extern int D_00586AB0;
-extern void cEmSetParam_roomInit(void *);
 extern int D_005CB000;
 extern void func_002A98A8(void *);
 extern int D_005E6900;

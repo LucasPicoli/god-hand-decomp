@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cDataManager.h"
 #include "godhand/cEm00.h"
 
-extern int cDataManager_addPinnedData(void *a0, int a1, int a2);
-extern char D_005864E0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -10,57 +9,61 @@ extern char D_005864E0[];
 
 
 
+/* What the offset word at off of the pack at address v points at. The integer sum gives retail's
+ * operand order (0x28CF30); (void *): cDataManager_addPinnedData takes a pointer. */
+#define PACK_DATA(v, off)  ((void *)(*(int *)((v) + (off)) + (v)))
+
 __attribute__((section(".text.func_0028CED8")))
 void func_0028CED8(void *a0) {
     char *s1 = (char *)a0;
     switch (*(int *)(s1 + 0x564)) {
     case 0x279: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x27A, *(int *)(v + 0x6C) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x27A, PACK_DATA(v, 0x6C));
     }
     /* fallthrough */
     case 0x252: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x253, *(int *)(v + 0x5C) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x253, PACK_DATA(v, 0x5C));
         {
             int w = *(int *)(s1 + 0x304);
-            cDataManager_addPinnedData(D_005864E0, 0x369, *(int *)(w + 0x60) + w);
+            cDataManager_addPinnedData(&D_005864E0, 0x369, PACK_DATA(w, 0x60));
         }
         break;
     }
     case 0x256: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x257, *(int *)(v + 0x58) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x257, PACK_DATA(v, 0x58));
         break;
     }
     case 0x21E: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x36C, *(int *)(v + 0x70) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x36C, PACK_DATA(v, 0x70));
         break;
     }
     case 0x213:
     case 0x217: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x36F, *(int *)(v + 0x64) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x36F, PACK_DATA(v, 0x64));
         {
             int w = *(int *)(s1 + 0x304);
-            cDataManager_addPinnedData(D_005864E0, 0x37A, *(int *)(w + 0x64) + w);
+            cDataManager_addPinnedData(&D_005864E0, 0x37A, PACK_DATA(w, 0x64));
         }
         break;
     }
     case 0x22F: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x370, *(int *)(v + 0x74) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x370, PACK_DATA(v, 0x74));
         break;
     }
     case 0x21B: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x37F, *(int *)(v + 0x78) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x37F, PACK_DATA(v, 0x78));
         break;
     }
     case 0x22D: {
         int v = *(int *)(s1 + 0x304);
-        cDataManager_addPinnedData(D_005864E0, 0x37F, *(int *)(v + 0x78) + v);
+        cDataManager_addPinnedData(&D_005864E0, 0x37F, PACK_DATA(v, 0x78));
         break;
     }
     case 0x208:

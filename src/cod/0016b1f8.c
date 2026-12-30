@@ -210,12 +210,13 @@ void func_0016B1F8(cSubScrShopMain *self, unsigned int num)
                         func_002C9BF8(&D_005FEC58, self->scroll + self->cursor);
                         func_002C90A0(&D_005FEC58, 2);
                         func_002C9950(&D_005FEC58);
-                        if (D_005FEC58.limit < self->scroll + SHOP_ROWS && self->scroll != 0)
+                        if (cRecordIndex_getLimit(&D_005FEC58) < self->scroll + SHOP_ROWS
+                            && self->scroll != 0)
                             self->scroll--;
                         {
                             /* One load of limit for both uses (0x16BA7C); without it, 674 for 672
                              * instructions. */
-                            unsigned int limit = D_005FEC58.limit;
+                            unsigned int limit = cRecordIndex_getLimit(&D_005FEC58);
 
                             if (self->cursor >= limit) {
                                 self->cursor = limit - 1;

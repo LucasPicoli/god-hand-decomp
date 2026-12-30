@@ -2,10 +2,10 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
+#include "godhand/cMessDrawFont.h"
 
 extern float cEmManage_GetSpeedRate(void *manager);
 extern unsigned short GetField_BEE_2B1290(void);
-extern void func_002AFED0(void *self, int a, int b, int c, float x, float y);
 extern int cOl30_SetInitialPosition(void *self, void *dst, void *pos);
 
 typedef struct InitRec {
@@ -49,23 +49,14 @@ int CountdownObj_tickIsSpent(CountdownObj *self)
     return self->timeLeft <= 0.0f;
 }
 
-typedef struct PosObj {
-    char unk00[0x1C];
-    int endTime;                        /* 0x1C */
-    char unk20[0x4C];
-    int startTime;                      /* 0x6C */
-    char unk70[0x18];
-    float posX;                         /* 0x88 */
-    float posY;                         /* 0x8C */
-} PosObj;
-
-/* Forward the object, the current field value and the elapsed span to func_002AFED0 together with the two position floats. */
+/* Draw the message whose id is at 0xBEE of D_003C23A4 (0x2B1290), for the characters left to
+ * drawLimit. */
 __attribute__((section(".text.PosObj_forwardSpan")))
-void PosObj_forwardSpan(PosObj *self, int arg)
+void PosObj_forwardSpan(cMessDrawFont *self, cMessDrawFrame *frame)
 {
-    int span = self->endTime - self->startTime;
-    int field = GetField_BEE_2B1290();
-    func_002AFED0(self, field, arg, span, self->posX, self->posY);
+    int left = self->drawLimit - self->charNum;
+    unsigned short id = GetField_BEE_2B1290();
+    func_002AFED0(self, id, self->unk88, self->unk8C, frame, left);
 }
 
 typedef struct Vec3 {

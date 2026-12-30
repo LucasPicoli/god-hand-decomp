@@ -24,14 +24,15 @@ void func_00306FC0(void *unused, char *p) {
 
 
 __attribute__((section(".text.func_00330E70")))
-void func_00330E70(int a, int b)
+void func_00330E70(void *fn, int arg)
 {
-    if (a == 0) {
+    if (fn == 0) {
         D_003D8404 = 0;
         D_003D8408 = 0;
     } else {
-        D_003D8404 = a;
-        D_003D8408 = b;
+        /* (int): globals.h has the callback's address as an int */
+        D_003D8404 = (int)fn;
+        D_003D8408 = arg;
     }
 }
 

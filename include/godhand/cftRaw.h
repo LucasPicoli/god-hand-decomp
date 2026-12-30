@@ -33,5 +33,7 @@ extern void cftraw_CnvMbRAW8toARGB(char *src, char *dst, SfdYuvTab *tab);
 
 /* Convert a whole frame, macroblock by macroblock. */
 extern void func_00363528(CftSrc *src, CftDst *dst, SfdYuvTab *tab);
+/* func_00363528 with *tab, or the default table when *tab is 0 (003634e0.c). */
+extern void CFT_Ycc420mbToArgb8888mb(CftSrc *src, CftDst *dst, SfdYuvTab **tab);
 
 #endif

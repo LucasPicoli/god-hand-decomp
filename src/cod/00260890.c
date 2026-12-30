@@ -4,6 +4,7 @@ extern void cEmManage_EntryEm(void *, void *, int, void *);
 extern unsigned char D_005864F0[];
 
 #include "godhand/vu0.h"
+#include "godhand/cEm00.h"
 
 
 
@@ -33,7 +34,7 @@ static inline void cpy3(float *d, float *s)
 }
 
 __attribute__((section(".text.func_00260890")))
-void func_00260890(unsigned char *p, int kind)
+void func_00260890(cEm00 *self, int kind)
 {
     float pos[4];
     EmParam ep;
@@ -41,23 +42,23 @@ void func_00260890(unsigned char *p, int kind)
     float tmp;
     int h;
 
-    if ((*(int *)(p + 0x564) ^ 0x21F) != 0) {
+    if ((self->emNo ^ 0x21F) != 0) {
         return;
     }
 
     VU0_SQC2_VF0(pos, 0);
-    cpy3(pos, *(float **)(p + 0xF0));
+    cpy3(pos, &self->pos->x);
 
     e = &ep;
-    tmp = *(float *)(p + 0x104);
+    tmp = self->rot.y;
     VU0_SQC2_VF0(pos, 0x20);
-    h = *(unsigned short *)(p + 0x2FE);
+    h = self->actorId;
     e->f31 = 0xFF;
     ep.f00 = h;
     cpy3(ep.pos, pos);
     ep.f20 = tmp;
     ep.f24 = 0x040C0000;
-    ep.f28 = *(int *)(p + 0x564);
+    ep.f28 = self->emNo;
     ep.f31 = 0xFF;
     ep.f2C = 0;
     switch (kind) {
@@ -78,5 +79,5 @@ void func_00260890(unsigned char *p, int kind)
         ep.f30 = 0x16;
         break;
     }
-    cEmManage_EntryEm(D_005864F0, &ep, 0, p);
+    cEmManage_EntryEm(D_005864F0, &ep, 0, self);
 }

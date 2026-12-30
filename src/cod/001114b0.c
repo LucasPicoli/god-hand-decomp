@@ -8,6 +8,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 extern void *Getplayer(void);
 extern int moveMotion(void *a0);
@@ -18,7 +19,6 @@ extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
-extern void func_0010A438(void *a0);
 extern char D_005864F0[];
 
 __attribute__((section(".text.func_002256C8")))
@@ -136,7 +136,8 @@ void func_001114B0(void *a0)
         cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if ((s1->seqFlags & 0x100) != 0) {
         cEmManage_SetSpeedRate(D_005864F0, 0.05f);
     }
@@ -206,7 +207,8 @@ void func_001125A0(void *a0)
         cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         break;
     }
-    func_0010A438(s1);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    func_0010A438((pl00 *)s1);
     if ((s1->seqFlags & 0x100) != 0) {
         cEmManage_SetSpeedRate(D_005864F0, 0.1f);
     }

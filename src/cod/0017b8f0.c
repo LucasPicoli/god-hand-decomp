@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
-#include "godhand/ScenarioCursor.h"
+#include "godhand/ScenarioStep.h"
 #include "godhand/Slot2.h"
 #include "godhand/cGameObj.h"
 #include "godhand/globals.h"
@@ -12,7 +12,6 @@
 extern unsigned int D_00747A84[];
 extern void cMc_loadRunReleaseB(void);
 extern void cScenarioCursor_reinit(ScenarioCursor *self);
-extern void func_002BF420(ScenarioCursor *self);
 extern void func_002AD288(void *sub, int mode);
 extern void SetField214PtrThenInit_1B6F38(cGameObj *self, int flags);
 
@@ -52,7 +51,8 @@ void ScenarioCursor_runStep(ScenarioCursor *self)
         cScenarioCursor_reinit(self);
         break;
     case SCENARIOCURSOR_STEP_RUN:
-        func_002BF420(self);
+        /* (ScenarioStep *): the cursor is the first four bytes of the whole step record */
+        func_002BF420((ScenarioStep *)self);
         break;
     }
 }

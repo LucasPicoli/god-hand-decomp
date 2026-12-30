@@ -10,9 +10,8 @@
 
 /* The big-endian fields of an AIX stream. */
 #define RD_U16_BE(p) (((unsigned int)(p)[0] << 8) | (unsigned int)(p)[1])
-#define RD_U32_BE(p) \
-    (((unsigned int)(p)[0] << 24) | ((unsigned int)(p)[1] << 16) | \
-     ((unsigned int)(p)[2] << 8) | (unsigned int)(p)[3])
+/* (unsigned int): a first byte of 0x80 or more shifted by 24 does not fit an int */
+#define RD_U32_BE(p) (((unsigned int)(p)[0] << 24) | ((p)[1] << 16) | ((p)[2] << 8) | (p)[3])
 
 /* The header of one packet, as func_0032FC38 uses it. */
 typedef struct AixHdr {
@@ -65,6 +64,9 @@ typedef struct AixInfo {
     AixLoop loops[4];           /* 0x1898 */
 } AixInfo;
 typedef char AixInfo_size_check[(sizeof(AixInfo) == 0x18B8) ? 1 : -1];
+
+/* Clear info, then set one output track, one phrase and one loop (0032f938.c). */
+void aixsjd_create_dummy_header(AixInfo *info);
 
 typedef struct AixDmx {
     char unk00;

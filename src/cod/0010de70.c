@@ -6,9 +6,8 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f);
+#include "godhand/pl00Step.h"
 extern int  moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 
 
 struct VtEnt { short delta; short index; void *pfn; };
@@ -85,7 +84,8 @@ void func_0010DE70(void *a0)
 
         if (s1->unk568 != 0) {
             s1->unk568 = *(unsigned short *)((char *)s1 + 0x568) - 1;
-            InvokeVirtualAtField214AndForward_124E68(s1, 0.392699093f);
+            /* (pl00 *): s1 is the player, held here as a cGameObj */
+            InvokeVirtualAtField214AndForward_124E68((pl00 *)s1, 0.392699093f);
         }
         if (*(int *)((char *)s1 + 0x640) != 0)
             *(char *)((char *)s1 + 0x648) = 0x14;
@@ -115,7 +115,8 @@ void func_0010DE70(void *a0)
     }
     if (*(int *)((char *)s1 + 0x15BC) > 0) {
         *(int *)((char *)s1 + 0x15BC) = *(int *)((char *)s1 + 0x15BC) - 1;
-        func_0010A438(s1);
+        /* (pl00 *): s1 is the player, held here as a cGameObj */
+        func_0010A438((pl00 *)s1);
     }
     if (func_00123938(s1, 1) != 0)
         pl00_clearMotionCam(s1, 1, 0);

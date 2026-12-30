@@ -1,4 +1,6 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
+#include "godhand/pl00.h"
+#include "godhand/pl00Step.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
@@ -61,14 +63,10 @@ void cTaskWork_sleep(cTaskWork *self, unsigned short frames)
 }
 
 __attribute__((section(".text.InvokeVirtualAtField214AndForward_124E68")))
-void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12)
+void InvokeVirtualAtField214AndForward_124E68(pl00 *self, float maxTurn)
 {
-    char *a1 = *(char **)(a0 + 0x640);
-    if (a1 != 0) {
-        char *v1 = *(char **)(a1 + 0x214);
-        short off = *(short *)(v1 + 0x68);
-        cVec *(*fn)(char *) = *(cVec *(**)(char *))(v1 + 0x6C);
-        cVec *r = fn(a1 + off);
-        cGameObj_SetTgtTurn((cGameObj *)a0, r, f12);
+    cGameObj *held = self->held;
+    if (held != 0) {
+        cGameObj_SetTgtTurn(&self->base, cGameObj_vGetPos(held), maxTurn);
     }
 }

@@ -6,13 +6,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
-extern void func_0010A438(void *a0);
 extern int moveMotion(void *a0);
 extern void func_00129630(void *a0);
 extern void cEmManage_SetSpeedRate(void *a0, float a1);
@@ -41,7 +41,8 @@ void func_00113A20(void *a0)
         Obj0000_Set_Fields_166C_1664_1674_167C_Short_1682_10A420(a0, 5, 0x17, 0x2A, 0, 0xA);
         *(char *)((char *)s1 + 0x1684) = 1;
         s1->seqFlags |= 1;
-        func_0010A438(s1);
+        /* (pl00 *): s1 is the player, held here as a cGameObj */
+        func_0010A438((pl00 *)s1);
         if (s1->stepArg) {
             char *q = s1->pack;
             p1 = *(int *)(q + 0x294) + (int)q;

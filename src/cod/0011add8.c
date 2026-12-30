@@ -4,12 +4,12 @@ extern float capVu0Atan2(float y, float x);
 extern float Adjust_theta(float f12);
 #include "godhand/cSnd.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
 extern int moveMotion(void *a0);
-extern void func_0010A438(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -216,7 +216,8 @@ void func_0011ADD8(void *a0)
         cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
         if (func_00123938(s1, 1) == 0) {
-            func_0010A438(s1);
+            /* (pl00 *): s1 is the player, held here as a cGameObj */
+            func_0010A438((pl00 *)s1);
         }
         break;
     }
