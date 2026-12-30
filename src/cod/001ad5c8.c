@@ -9,7 +9,7 @@
 #define GIMMICK_END_SE    0x83
 #define GIMMICK_MOVING    0x100         /* flags2 bit set while the move runs */
 
-static inline cOmBase *getPart(cOmFadeProp *self, int i)
+static inline cParts *getPart(cOmFadeProp *self, int i)
 {
     int frame[3];
 

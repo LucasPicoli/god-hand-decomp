@@ -32,8 +32,8 @@ void cOmWeapon_resetHold(cOmWeapon *self) {
 __attribute__((section(".text.cOmWeapon_setFall")))
 void cOmWeapon_setFall(cOmWeapon *self) {
     float f[16] __attribute__((aligned(16)));
-    cOmBase *body;
-    cOmBase *body2;
+    cParts *body;
+    cParts *body2;
     cVec *d;
     int n, n2;
     float y2;
@@ -84,8 +84,8 @@ void cOmWeapon_setFall(cOmWeapon *self) {
 __attribute__((section(".text.cOmWeapon_dropToGround")))
 void cOmWeapon_dropToGround(cOmWeapon *self) {
     float f[8] __attribute__((aligned(16)));
-    cOmBase *body;
-    cOmBase *body2;
+    cParts *body;
+    cParts *body2;
     int n2;
     unsigned char ok2;
     cVec *d;
@@ -127,8 +127,8 @@ __attribute__((section(".text.cOmWeapon_kickOff")))
 void cOmWeapon_kickOff(cOmWeapon *self) {
     float f[24] __attribute__((aligned(16)));
     float *mtx;
-    cOmBase *body;
-    cOmBase *body2;
+    cParts *body;
+    cParts *body2;
     int n2;
     unsigned char ok2;
     cVec *d;

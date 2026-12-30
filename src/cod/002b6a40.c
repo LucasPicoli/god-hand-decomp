@@ -26,8 +26,8 @@ void cObjSimple_MoveBust(cObjSimple *self)
     float inv[16];
     cVec v;
     CVEC_TEMPS;
-    cOmBase *root;
-    cOmBase *bust;
+    cParts *root;
+    cParts *bust;
     float tilt;
     float len;
     float rate;

@@ -20,7 +20,7 @@ void func_0028A2E8(cEma5 *self)
 {
     cDamageTake *take;
     int hp;
-    cOmBase *part;
+    cParts *part;
 
     if (self->base.hp <= 0)
         return;

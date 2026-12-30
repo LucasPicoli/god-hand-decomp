@@ -102,9 +102,9 @@ void cOmThrow_SetParent(cGameObj *p, char *parent)
 {
     float buf[8];
     float *sph;
-    cOmBase *n;
+    cParts *n;
     int flag;
-    cOmBase *obj;
+    cParts *obj;
 
     {
         cVtEnt *vt = p->vtable;

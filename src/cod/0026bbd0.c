@@ -14,7 +14,7 @@ void func_0026BBD0(cEm00 *self, cOmWeapon *w)
     float m[16];
     cVec pos;
     cVec dir;
-    cOmBase *hand;
+    cParts *hand;
 
     if (w == 0) {
         return;

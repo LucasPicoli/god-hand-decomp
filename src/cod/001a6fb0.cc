@@ -12,7 +12,7 @@ __attribute__((section(".text.func_001A6FB0")))
 void func_001A6FB0(Obj1A6F00 *self)
 {
     unsigned int i;
-    cOmBase *p;
+    cParts *p;
 
     /* unsigned: retail tests with sltiu (int: 1 word differs). */
     for (i = 1; i < 32; i++) {

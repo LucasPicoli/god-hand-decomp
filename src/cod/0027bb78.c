@@ -23,7 +23,7 @@ extern void cEm00_swingTipPart(char *self);
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 
-static inline cOmBase *getPart0(cEm00 *self)
+static inline cParts *getPart0(cEm00 *self)
 {
     int frame[3];
 
@@ -34,7 +34,7 @@ __attribute__((section(".text.func_0027BB78")))
 void func_0027BB78(cEm00 *self)
 {
     cEm00 *parent = self->target;
-    cOmBase *part;
+    cParts *part;
     float t;
     float ang;
 

@@ -33,8 +33,8 @@ void func_0027AE10(cEmLinked *self)
             cVec d;
             int frame[3];
             CVEC_TEMPS;
-            cOmBase *theirs;
-            cOmBase *mine;
+            cParts *theirs;
+            cParts *mine;
 
             CVEC_ZERO(d);
             /* (cOmBase *), here and below: both start with cOmBase's fields; (struct cObj *),
@@ -59,8 +59,8 @@ void func_0027AE10(cEmLinked *self)
     }
     if (self->link != 0) {
         int frame[3];
-        cOmBase *theirs;
-        cOmBase *mine;
+        cParts *theirs;
+        cParts *mine;
 
         theirs = cOmBase_childAtIdx((cOmBase *)self->link, frame, self->linkPart);
         if (theirs != 0) {

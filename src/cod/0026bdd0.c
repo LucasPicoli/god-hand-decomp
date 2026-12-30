@@ -23,7 +23,7 @@ __attribute__((section(".text.func_0026BDD0")))
 void func_0026BDD0(cGameObj *self, cOmWeapon *weapon)
 {
     DropFrame f;
-    cOmBase *child;
+    cParts *child;
 
     if (weapon == 0) {
         return;

@@ -248,7 +248,7 @@ extern cPmf D_003BDD38[];
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cOmBase.h"
 
-static __inline__ cOmBase *GetChild(cOmBase *p, int idx, char *fr)
+static __inline__ cParts *GetChild(cOmBase *p, int idx, char *fr)
 {
     int cnt;
 

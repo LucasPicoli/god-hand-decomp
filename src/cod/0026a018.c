@@ -26,7 +26,7 @@ void cEm00_turnHeadToPlayer(cEm00 *self)
         cVec ang;
         int frame[4];   /* the child accessor's copy of partNum lands here */
         CVEC_TEMPS;
-        cOmBase *head;
+        cParts *head;
         float yaw;
         float len;
 

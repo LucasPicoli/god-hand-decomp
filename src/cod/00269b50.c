@@ -6,7 +6,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/player.h"
 
-static inline cOmBase *getPart(cEm00 *self, int i)
+static inline cParts *getPart(cEm00 *self, int i)
 {
     int frame[3];
 
@@ -24,7 +24,7 @@ void func_00269B50(cEm00 *self)
     cVec target;
     float rate;
     float d;
-    cOmBase *child;
+    cParts *child;
 
     VU0_SQC2_VF0_MEM(&target, 0);
     switch (self->emNo) {

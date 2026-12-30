@@ -102,7 +102,7 @@ void func_001AA6C0(void *a0)
     case 0: {
         float *src;
         int b;
-        cOmBase *part;
+        cParts *part;
         KillEffect(s1, 0xB, 0);
         KillEffectWithFlag(s1, 3, 2, 0x1E);
         VU0_SQC2_VF0(&buf, 0);
@@ -120,7 +120,7 @@ void func_001AA6C0(void *a0)
             else
                 part = 0;
         }
-        cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x5B, a0, 0, (cParts *)part, 0, 0);
+        cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0x5B, a0, 0, part, 0, 0);
         {
             int i = 5;
             if ((hold[0] = b = s1->partNum), i < b)
@@ -128,7 +128,7 @@ void func_001AA6C0(void *a0)
             else
                 part = 0;
         }
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, (cParts *)part, 0, 0);
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, part, 0, 0);
         func_001AAB10(s1);
         SetField5B0Bit2ClearBit8_1B7908(s1);
         *(short *)((char *)s1 + 0x600) = 0x1E;

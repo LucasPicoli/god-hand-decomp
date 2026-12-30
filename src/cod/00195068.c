@@ -35,7 +35,7 @@ void cOmBreakable_stepBreak(void *a0)
     switch (s1->base.phase) {
     case 0: {
         int cnt, part;
-        cOmBase *tt;
+        cParts *tt;
         unsigned char ok;
         if (*(int *)((char *)s1 + 0xB20) != 0) {
             cSnd_SeStop(&D_005FEE00, *(int *)((char *)s1 + 0xB20));
@@ -54,9 +54,9 @@ void cOmBreakable_stepBreak(void *a0)
             int two = 2;
             cnt = s1->base.partNum;
             ok = ((*(int *)(buf + 0x10) = cnt), (two < cnt));
-            if (ok) tt = (*(cOmBase ***)((char *)s1 + 0x278))[2]; else tt = 0;
+            if (ok) tt = s1->base.children[2]; else tt = 0;
         }
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, (cParts *)tt, 0, 0);
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, tt, 0, 0);
         KillEffect(s1, 1, 2);
         cEmManage_CreateItem(&D_005864F0, (cVec *)buf, 0xFFFF, 0);
         func_00195620(s1);

@@ -46,6 +46,6 @@ void func_001B48E0(cOmSpinner *self)
         }
         break;
     }
-    child = (cParts *)cOmBase_childAt(&self->base, frame, 0);
+    child = cOmBase_childAt(&self->base, frame, 0);
     child->rot.y += self->speed * cEmManage_GetSpeedRate(&D_005864F0) * D_007474A0.timeScale;
 }

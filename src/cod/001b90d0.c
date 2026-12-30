@@ -37,7 +37,7 @@ int func_001B90D0(cEmTwoGive *self)
     cDamageGive *d;
     cDamageGive *e;
     cDamageGive *q;
-    cOmBase *part;
+    cParts *part;
     int n;
 
     func_001B6FB8(&self->base);

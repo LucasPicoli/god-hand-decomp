@@ -14,7 +14,7 @@ __attribute__((section(".text.cObjSimple_UpdateHandMesh")))
 void cObjSimple_UpdateHandMesh(cObjSimple *self)
 {
     int frame[3];                  /* cOmBase_childAt's dead count store */
-    cOmBase *hand;
+    cParts *hand;
     /* (cModel *): a cObjSimple starts with cModel's fields */
     cModel *model = (cModel *)self;
 

@@ -304,7 +304,7 @@ typedef struct cParts {
     int unk258; \
     cModelNode *meshHead;               /* 0x25C */ \
     cBox box;                           /* 0x260 around every mesh */ \
-    struct cOmBase **children;          /* 0x278 */ \
+    struct cParts **children;           /* 0x278 */ \
     float blend;                        /* 0x27C */ \
     char *script;                       /* 0x280 the model script header */ \
     int texSet;                         /* 0x284 */ \

@@ -92,16 +92,13 @@ void ColiseumBattle_spawnWave(ColiseumBattle *self) {
 
 /* Visit every task record: make it the current one and run the step for each whose attr bits cover the manager's flags. */
 
-#define TASKMGR_NUM_OFFSET  0xC         /* an unsigned short the header leaves in unk0C */
-#define TASKMGR_NUM(self)   (*(unsigned short *)((char *)(self) + TASKMGR_NUM_OFFSET))
-
 extern void cTaskWork_step(cTaskWork *work);     /* run one task's step */
 
 __attribute__((section(".text.cTaskManager_runAllMatching")))
 void cTaskManager_runAllMatching(cTaskManager *self) {
     unsigned int i;
     int off;
-    if (TASKMGR_NUM(self) != 0) {
+    if (self->count != 0) {
         i = 0;
         off = 0;
         do {
@@ -124,7 +121,7 @@ void cTaskManager_runAllMatching(cTaskManager *self) {
         next:
             i++;
             off += TASKMGR_WORK_SIZE;
-        } while (i < TASKMGR_NUM(self));
+        } while (i < self->count);
     }
     self->cur = 0;
     self->curNo = TASKMGR_NONE;

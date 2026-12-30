@@ -132,10 +132,10 @@ void func_0017FDA0(cObj *p)
             int lim = 1;
             int b2;
             unsigned char ok2;
-            cOmBase *e2;
+            cParts *e2;
             ok2 = ((*(int *)hold = b2 = p->partNum), (lim < b2));
-            if (ok2) e2 = (*(cOmBase ***)((char *)p + 0x278))[1]; else e2 = 0;
-            cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDF, (cObj *)p, 0, (cParts *)e2, 0, 0);
+            if (ok2) e2 = p->children[1]; else e2 = 0;
+            cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDF, (cObj *)p, 0, e2, 0, 0);
         }
         ((char *)p)[0xA28] = 1;
         ((char *)p)[0x2F5] = 1;

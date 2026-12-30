@@ -20,7 +20,7 @@ void func_00283AA8(cEmLinked *self)
         int childNum;
     } f;
     cGameObj *link;
-    cOmBase *part;
+    cParts *part;
     float angle;
 
     self->cloth.flag = CLOTH_F_NO_FLOOR;

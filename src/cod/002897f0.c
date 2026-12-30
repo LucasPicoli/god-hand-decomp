@@ -30,7 +30,7 @@ int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
     cVec first;
     cVec *offset;
     char *motion;
-    cOmBase *child;
+    cParts *child;
     int n;
     unsigned int roll;
 

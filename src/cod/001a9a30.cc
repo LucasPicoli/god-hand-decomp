@@ -42,7 +42,7 @@ int func_001A9A30(cOm59 *self)
     self->take = cDamageManage_CreateDamageTake(&D_00574380, (struct cGameObj *)self, 1);
     if (self->take != 0) {
         int frame[3];                  /* cOmBase_childAt's dead count store */
-        cOmBase *child = cOmBase_childAt(&self->base, frame, 4);
+        cParts *child = cOmBase_childAt(&self->base, frame, 4);
         cVec rot;
 
         cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -55,7 +55,7 @@ int func_001A9A30(cOm59 *self)
 
     self->give = cDamageManage_CreateDamageGive(&D_00574380, 2, (struct cGameObj *)self);
     if (self->give != 0) {
-        cOmBase *child;
+        cParts *child;
 
         {
             int frame[3];                  /* cOmBase_childAt's dead count store */
@@ -91,7 +91,7 @@ int func_001A9A30(cOm59 *self)
         /* The manager through a local: &D_00462FC0 at each call is 392 words
          * against retail's 393. */
         cCollisionSolidManage *solid = &D_00462FC0;
-        cOmBase *child;
+        cParts *child;
 
         cCollisionSolidManage_CreateUnit(solid, (struct cGameObj *)self, 0, 1.0f);
         {

@@ -39,7 +39,7 @@ int func_001ABE80(cOm5a *self)
     self->take = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)self, 1);
     if (self->take != 0) {
         int frame[3];
-        cOmBase *child = cOmBase_childAt(&self->base, frame, 0);
+        cParts *child = cOmBase_childAt(&self->base, frame, 0);
 
         cDamageUnit_AddDamageCollSphere((cDamageUnit *)self->take,
                                         (const struct cMatrix *)child->mtx, &center, 0.7f);
@@ -74,7 +74,7 @@ int func_001ABE80(cOm5a *self)
         self->give = cDamageManage_CreateDamageGive(&D_00574380, 2, (cGameObj *)self);
         if (self->give != 0) {
             int frame[3];
-            cOmBase *child = cOmBase_childAt(&self->base, frame, 0);
+            cParts *child = cOmBase_childAt(&self->base, frame, 0);
 
             om5a_vec(&brot, 0.0f, 0.0f, 0.0f, 1.0f);
             func_001FD9D8((cDamageUnit *)self->give, (const struct cMatrix *)child->mtx,

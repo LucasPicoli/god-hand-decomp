@@ -19,7 +19,7 @@ __attribute__((section(".text.cOmWeapon_SetBreak")))
 void cOmWeapon_SetBreak(cOmWeapon *self)
 {
     int frame[3]; /* 12 bytes at sp+0x0 for the child count's dead stores (sw at 0x1D08A8 and 0x1D0A1C) */
-    cOmBase *body;
+    cParts *body;
     cOmWeaponPiece *piece;
     unsigned int i;
 

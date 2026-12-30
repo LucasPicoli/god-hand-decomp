@@ -24,17 +24,17 @@ void cOmSub_initMove1_pos(cOmSub *self, struct cObj *obj, int idx, unsigned int 
     /* cOmBase_childAt stores the child count here (0x1C68B8). As a plain int, one instruction short
      * of retail (50 for 51); [3] is what matches. */
     int frame[3];
-    cOmBase *ent;
+    cParts *ent;
 
     if (obj != 0) {
         if (idx >= 0) {
             /* without this local, one instruction short of retail (50 for 51). cast: childAt reads
              * partNum and children, which cObj has at the same offsets (CMODEL_FIELDS) */
-            cOmBase *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
+            cParts *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
 
             ent = child;
         } else {
-            ent = (cOmBase *)obj; /* cast: only cObj fields of ent are read below */
+            ent = (cParts *)obj; /* cast: cObj starts with the cParts fields read below */
         }
         if (ent != 0) {
             self->obj = obj;
@@ -57,18 +57,18 @@ void cOmSub_initMove1_ang(cOmSub *self, struct cObj *obj, int idx, unsigned int 
     /* cOmBase_childAt stores the child count here (0x1C69AC). As a plain int, one instruction short
      * of retail (52 for 53); [3] is what matches. */
     int frame[3];
-    cOmBase *ent;
+    cParts *ent;
 
     flags |= 2;
     if (obj != 0) {
         if (idx >= 0) {
             /* without this local, one instruction short of retail (52 for 53). cast: childAt reads
              * partNum and children, which cObj has at the same offsets (CMODEL_FIELDS) */
-            cOmBase *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
+            cParts *child = cOmBase_childAt((cOmBase *)obj, frame, idx);
 
             ent = child;
         } else {
-            ent = (cOmBase *)obj; /* cast: only cObj fields of ent are read below */
+            ent = (cParts *)obj; /* cast: cObj starts with the cParts fields read below */
         }
         if (ent != 0) {
             self->obj = obj;

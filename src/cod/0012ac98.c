@@ -20,8 +20,8 @@ void pl00_throwHeldWeapon(pl00 *self)
     cVec from;
     cVec aim;
     CVEC_TEMPS;
-    cOmBase *part;
-    cOmBase *body;
+    cParts *part;
+    cParts *body;
     cVec *p;
 
     if (self->sub698 == 0)

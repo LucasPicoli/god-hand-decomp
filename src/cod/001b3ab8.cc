@@ -29,7 +29,7 @@ int func_001B3AB8(cOmb3 *self)
     if (self->take != 0) {
         cVec ofs;
         int frame[3];                  /* cOmBase_childAt's dead count store */
-        cOmBase *child;
+        cParts *child;
         cVec rot;
 
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -47,7 +47,7 @@ int func_001B3AB8(cOmb3 *self)
     self->hitA = cDamageManage_CreateDamageGive(&D_00574380, 1, (struct cGameObj *)self);
     if (self->hitA != 0) {
         cVec ofs;
-        cOmBase *child;
+        cParts *child;
 
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
         {
@@ -76,7 +76,7 @@ int func_001B3AB8(cOmb3 *self)
     self->hitB = cDamageManage_CreateDamageGive(&D_00574380, 0, (struct cGameObj *)self);
     if (self->hitB != 0) {
         cVec ofs;
-        cOmBase *child;
+        cParts *child;
 
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
         {
@@ -107,7 +107,7 @@ int func_001B3AB8(cOmb3 *self)
         cVec rot;
         cCollBoxFaces faces;
         int frame[3];                  /* cOmBase_childAt's dead count store */
-        cOmBase *child;
+        cParts *child;
 
         cVec_set4(&ofs, 0.0f, size.y * 0.5f, 0.0f, 1.0f);
         cVec_set4(&rot, 0.0f, 0.0f, 0.0f, 1.0f);

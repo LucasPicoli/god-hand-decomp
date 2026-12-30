@@ -173,7 +173,7 @@ void cEm00_stepWatchTargetAttack(cEm00 *self)
     float d;
     cGameObj *player;
     cEm00 *target;
-    cOmBase *child;
+    cParts *child;
     int go;
     float yaw;
     float ad;

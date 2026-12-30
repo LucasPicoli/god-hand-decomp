@@ -27,7 +27,7 @@ void func_00276478(cEm00 *self)
 {
     cVec eye;
     int frame[3];
-    cOmBase *child;
+    cParts *child;
     int flags;
     unsigned long word;
     unsigned long bit;

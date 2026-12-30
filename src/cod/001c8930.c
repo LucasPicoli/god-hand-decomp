@@ -22,7 +22,7 @@ void func_001C8930(cOmThrow *self)
     int frame[3]; /* 12 bytes at sp+0x0 for cOmBase_childAt's dead store (sw at 0x1C8960) */
     CVEC_TEMPS;
     float rate = cEmManage_GetSpeedRate(&D_005864F0);
-    cOmBase *child = cOmBase_childAt(&self->base, frame, 0);
+    cParts *child = cOmBase_childAt(&self->base, frame, 0);
     float len;
 
     switch (self->base.step) {

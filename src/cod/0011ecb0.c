@@ -176,7 +176,7 @@ void func_0011ECB0(void *a0)
 #define FADEPROP_MOVING       0x100     /* flags2: set while func_001AD5C8's move runs */
 #define FADEPROP_OPEN_ANGLE   0.959931076f  /* 55 degrees */
 
-static __inline__ cOmBase *getPart(cOmFadeProp *self, int i)
+static __inline__ cParts *getPart(cOmFadeProp *self, int i)
 {
     int frame[3];
 

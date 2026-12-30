@@ -317,7 +317,7 @@ void cEm00_stepKnockBack(cEm00 *self)
              * is 1508 for 1510 instructions; 2, 3 and 4 match. */
             int frame[3];
             /* (cGameObj *): the enemy starts with cGameObj's fields. */
-            struct cOmBase *part = cGameObj_childAt((cGameObj *)self, frame, 0);
+            cParts *part = cGameObj_childAt((cGameObj *)self, frame, 0);
 
             part->rot.z += self->speedRate * 0.52359879f;
             part->rot.z = Adjust_theta(part->rot.z);

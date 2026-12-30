@@ -9,7 +9,7 @@ void func_001CF3A8(cOmWeapon *self)
     char hold[16];
     cGameObj *par;
     cGameObj *o2;
-    cOmBase *part;
+    cParts *part;
     int idx;
     int cnt;
     int ok;

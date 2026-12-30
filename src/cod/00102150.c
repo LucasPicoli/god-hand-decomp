@@ -173,7 +173,7 @@ void func_00102418(void *a0)
     default:
     {
         int cnt;
-        cOmBase *obj;
+        cParts *obj;
         int idx;
 
         idx = 4;

@@ -27,7 +27,7 @@ void func_001D0140(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
 
     holder = self->parent;
     if (holder != 0) {
@@ -69,7 +69,7 @@ void func_001D0240(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
 
     holder = self->parent;
     if (holder != 0) {
@@ -111,7 +111,7 @@ void func_001D0340(cOmWeapon *self)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
 
     holder = self->parent;
     if (holder != 0) {
@@ -149,7 +149,7 @@ void func_001D0408(cOmWeapon *self)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
 
     holder = self->parent;
     if (holder != 0) {
@@ -255,7 +255,7 @@ void func_001CFD60(cOmWeapon *self, cGameObj *target)
     unsigned char frame[0x10];
     cGameObj *holder;
     cVec *d;
-    cOmBase *body;
+    cParts *body;
     float f;
 
     holder = self->parent;

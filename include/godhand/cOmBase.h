@@ -91,7 +91,7 @@ long func_001B79E0(cOmBase *self);
 /* Child number idx of an object, or 0 when idx is out of range. Writes the
  * child count to *frame, a dead store that retail keeps at the bottom of the
  * stack frame. */
-static __inline__ cOmBase *cOmBase_childAt(cOmBase *b, int *frame, int idx)
+static __inline__ cParts *cOmBase_childAt(cOmBase *b, int *frame, int idx)
 {
     int n;
 
@@ -107,7 +107,7 @@ static __inline__ cOmBase *cOmBase_childAt(cOmBase *b, int *frame, int idx)
  * as cGameObj_idInRange does. The flag is long because under SN a 64-bit flag
  * keeps the store a plain move and puts the andi 0xFF at the test; an int flag
  * costs 2 instructions. */
-static __inline__ cOmBase *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
+static __inline__ cParts *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
 {
     int n;
     long in = 0;
@@ -149,7 +149,7 @@ static __inline__ long cOmBase_inRange(const int &v, const int &lo, const int &h
 
 /* Child number idx of b, or 0 when idx is below lo or past the last. A helper is our guess; retail
  * stores the part count and never reads it back (0x1C2904, 0x272E5C), as the reference does. */
-static __inline__ cOmBase *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
+static __inline__ cParts *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
 {
     if (cOmBase_inRange(idx, lo, b->partNum) & 0xFF) {
         return b->children[idx];
@@ -161,7 +161,7 @@ static __inline__ cOmBase *cOmBase_childAtRange(cOmBase *b, int idx, int lo)
  * stores in one stack slot: with cOmBase_childAtRange, func_00171DE8 is 15 words off (of 249),
  * func_001C3090 36 (of 299) and cOmWeapon_SetBreak 94 (of 174). The cloth functions pass a cObj,
  * which has partNum and children at the same offsets, hence their casts. */
-static __inline__ cOmBase *cOmBase_childAtRangeFrame(cOmBase *b, int *frame, int idx, int lo)
+static __inline__ cParts *cOmBase_childAtRangeFrame(cOmBase *b, int *frame, int idx, int lo)
 {
     int n = b->partNum;
 

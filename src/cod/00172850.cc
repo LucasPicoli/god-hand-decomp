@@ -171,7 +171,7 @@ void func_00172850(cOmBreakColl *self)
                         CPARTS_NO_PARENT;
                     {
                         int idx = D_00420FA8[3].first + i;
-                        cOmBase *p = cOmBase_childAtRange(&self->base, idx, 0);
+                        cParts *p = cOmBase_childAtRange(&self->base, idx, 0);
 
                         debris_launch(&self->debris[idx], p->mtx, &ofs, &spin, -0.02f);
                     }
@@ -179,7 +179,7 @@ void func_00172850(cOmBreakColl *self)
             }
             {
                 int idx;
-                cOmBase *p;
+                cParts *p;
                 {
                     cOmBase_childAtRange(&self->base, D_00420FA8[1].first, 0)->partFlags |=
                         CPARTS_NO_LOCAL;
@@ -255,7 +255,7 @@ void func_00172850(cOmBreakColl *self)
         rootMtx = cOmBase_childAtRange(&self->base, D_00420FA8[1].first, 0)->mtx;
         for (i = D_00420FA8[3].first; i < (unsigned int)(D_00420FA8[3].first + D_00420FA8[3].num); i++) {
             MtxMultiply(cOmBase_childAtRange(&self->base, i, 0)->mtx, rootMtx,
-                        ((cParts *)cOmBase_childAtRange(&self->base, i, 0))->mtxLocal);
+                        cOmBase_childAtRange(&self->base, i, 0)->mtxLocal);
         }
         func_001736A8((char *)self, 1, 3);
         self->timer = 25;

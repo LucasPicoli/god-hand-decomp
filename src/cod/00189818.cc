@@ -106,7 +106,7 @@ void func_00189818(cOmBreakTwo *self)
             spin.z += fRand1_1() * 0.01f;
             if (self->lastPart == 0) {
                 int idx;
-                cOmBase *p;
+                cParts *p;
 
                 func_0018A3E8((char *)self, 0, 3);
                 cOmBase_childAtRange(&self->base, D_004236C0[1].first, 0)->partFlags |=
@@ -118,7 +118,7 @@ void func_00189818(cOmBreakTwo *self)
                 debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             } else {
                 int idx;
-                cOmBase *p;
+                cParts *p;
 
                 func_0018A3E8((char *)self, 1, 4);
                 cOmBase_childAtRange(&self->base, D_004236C0[0].first, 0)->partFlags |=
@@ -131,7 +131,7 @@ void func_00189818(cOmBreakTwo *self)
             }
             {
                 int idx;
-                cOmBase *p;
+                cParts *p;
 
                 cOmBase_childAtRange(&self->base, D_004236C0[2].first, 0)->partFlags |=
                     CPARTS_NO_LOCAL;

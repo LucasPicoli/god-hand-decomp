@@ -49,7 +49,7 @@ int func_001AE928(cOm5d *self)
         self->take = cDamageManage_CreateDamageTake(&D_00574380, (struct cGameObj *)self, 1);
         if (self->take != 0) {
             int frame[3];                  /* cOmBase_childAt's dead count store */
-            cOmBase *child = cOmBase_childAt(&self->base, frame, 0);
+            cParts *child = cOmBase_childAt(&self->base, frame, 0);
 
             cDamageUnit_AddDamageCollCylinder((cDamageUnit *)self->take,
                                               (const struct cMatrix *)child->mtx,
@@ -81,7 +81,7 @@ int func_001AE928(cOm5d *self)
             /* The manager through a local: &D_00462FC0 at each call is 95 words off. */
             cCollisionSolidManage *solid = &D_00462FC0;
             int frame[3];                  /* cOmBase_childAt's dead count store */
-            cOmBase *child;
+            cParts *child;
             cVec sphereOfs;
 
             cCollisionSolidManage_CreateUnit(solid, (struct cGameObj *)self, 1, 0.3f);

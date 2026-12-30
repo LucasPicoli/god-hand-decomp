@@ -19,7 +19,7 @@ void func_0012BC00(cGameObj *self, int type, unsigned int side)
     cVec speed;
     int frame[3];
     cGameObj *obj;
-    cOmBase *hand;
+    cParts *hand;
 
     obj = CreateObj(PL_THROWN_KIND, 0xFFFF);
     if (obj == 0)

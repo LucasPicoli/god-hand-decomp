@@ -33,11 +33,10 @@ void func_0017C028(cOl1c *self, cVec *pos, cVec *rot)
                  * (0x17C104): int frame[3] is 37 words off (of 221). */
                 int frame[4];
                 cVec point;
-                cOmBase *part = cOmBase_childAtIdx(&self->base, frame, D_00421AD0[j / 2] + i);
+                cParts *part = cOmBase_childAtIdx(&self->base, frame, D_00421AD0[j / 2] + i);
 
-                /* (cParts *) twice: a child's record starts with cParts' fields */
-                cParts_calcLocal((cParts *)part);
-                func_001501D0((cParts *)part, self->base.objFlags);
+                cParts_calcLocal(part);
+                func_001501D0(part, self->base.objFlags);
                 cVec_set4(&point, part->mtx[12], part->mtx[13], part->mtx[14], 1.0f);
                 cVec_copy3(&SpringMesh_node(&self->mesh, j, i)->pos, &point);
             }

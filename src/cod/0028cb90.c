@@ -22,7 +22,7 @@ __attribute__((section(".text.func_0028CB90")))
 void func_0028CB90(cEm00 *self)
 {
     SwingFrame f;
-    cOmBase *part;
+    cParts *part;
     float len;
     float a;
 

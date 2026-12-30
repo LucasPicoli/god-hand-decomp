@@ -19,7 +19,7 @@ typedef struct cOmSphereTake {
 
 extern void func_0017B5E0(unsigned char *p);
 
-static inline cOmBase *GetChild(cOmSphereTake *self)
+static inline cParts *GetChild(cOmSphereTake *self)
 {
     int frame[3];
 

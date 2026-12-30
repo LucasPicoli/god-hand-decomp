@@ -48,8 +48,7 @@ static __inline__ cParts *partAt(cOmFall *self, int *frame, int idx)
 
     *frame = n = self->base.partNum;
     if (inRange(idx, 0, n) & 0xFF)
-        /* (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
-        return (cParts *)self->base.children[idx];
+        return self->base.children[idx];
     return 0;
 }
 
@@ -62,8 +61,7 @@ static __inline__ cParts *partAtK(cOmFall *self, int *frame, int idx)
     *frame = n = self->base.partNum;
     ok = idx >= 0 && idx < n;
     if (ok)
-        /* (cParts *): children is typed cOmBase **, its entries are parts (0x14C0E0) */
-        return (cParts *)self->base.children[idx];
+        return self->base.children[idx];
     return 0;
 }
 

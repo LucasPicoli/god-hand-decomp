@@ -53,7 +53,7 @@ void func_001947C8(OmBoxFollow *self)
     /* cOmBase_childAt's dead store of the child count (sp+0, 0x1947F4). As a plain int,
      * 304 for 313 instructions. */
     int frame[3];
-    cOmBase *part;
+    cParts *part;
     cGameObj *pl;
     cVec pos;
     cVec target;
@@ -77,11 +77,10 @@ void func_001947C8(OmBoxFollow *self)
     switch ((long)self->base.step) {
     case 0:
         if (self->se == 0) {
-            cOmBase *src = cOmBase_childAt(&self->base, frame, 1);
+            cParts *src = cOmBase_childAt(&self->base, frame, 1);
 
-            /* Casts: the object and its part, as the sound call takes them. */
-            self->se = cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB5, (struct cObj *)self, 0,
-                                           (struct cParts *)src, 0, 0);
+            /* (struct cObj *): the object, as the sound call takes it. */
+            self->se = cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xB5, (struct cObj *)self, 0, src, 0, 0);
         }
         self->timer = 30;
         self->base.step = 1;

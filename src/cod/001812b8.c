@@ -28,7 +28,7 @@ void func_001812B8(void *a0)
         s1->stepArg = 0;
         /* fallthrough */
     case 1: {
-        cOmBase *t1a;
+        cParts *t1a;
         if (*(short *)((char *)s1 + 0x608) >= 0)
             goto dec;
         frame[0].x = 0.0f;
@@ -39,8 +39,8 @@ void func_001812B8(void *a0)
                              frame[0].x, 0);
         i1 = 1;
         ok1 = ((*(int *)&frame[1] = b1 = s1->partNum), (i1 < b1));
-        if (ok1) t1a = (*(cOmBase ***)((char *)s1 + 0x278))[i1]; else t1a = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDC, a0, 0, (cParts *)t1a, 0, 0);
+        if (ok1) t1a = s1->children[i1]; else t1a = 0;
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDC, a0, 0, t1a, 0, 0);
         s1->phase = 2;
         s1->step = 0;
         s1->stepArg = 0;
@@ -61,7 +61,7 @@ void func_001812B8(void *a0)
     }
     case 3: {
         cOmSub *sub = (cOmSub *)((char *)s1 + 0x610);
-        cOmBase *t1b, *t1c;
+        cParts *t1b, *t1c;
         if (cOmSub_move(sub) != 0)
             goto dec;
         frame[0].x = 0.0f;
@@ -71,12 +71,12 @@ void func_001812B8(void *a0)
         cOmSub_initMove1_ang(sub, s1, 2, 6, frame, frame[0].x, frame[0].x, 0);
         i2 = 2;
         ok2 = ((*(int *)&frame[2] = b2 = s1->partNum), (i2 < b2));
-        if (ok2) t1b = (*(cOmBase ***)((char *)s1 + 0x278))[i2]; else t1b = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDD, a0, 0, (cParts *)t1b, 0, 0);
+        if (ok2) t1b = s1->children[i2]; else t1b = 0;
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDD, a0, 0, t1b, 0, 0);
         i3 = 2;
         ok3 = ((*(int *)&frame[2] = b3 = s1->partNum), (i3 < b3));
-        if (ok3) t1c = (*(cOmBase ***)((char *)s1 + 0x278))[i3]; else t1c = 0;
-        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDE, a0, 0, (cParts *)t1c, 0, 0);
+        if (ok3) t1c = s1->children[i3]; else t1c = 0;
+        cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xDE, a0, 0, t1c, 0, 0);
         SetEffect(1, 1, a0, 0, -1, EFFECT_FOLLOW_OWNER);
         s1->phase = 4;
         s1->step = 0;

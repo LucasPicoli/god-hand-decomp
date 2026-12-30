@@ -35,7 +35,7 @@ void func_0026DB00(cEm00 *self, int type, int side)
     cGameObj *obj;
     /* part serves every lookup but case 6's second, which retail keeps in v0 (part2 below): with
      * part there too, 4 words of 470 differ */
-    cOmBase *part;
+    cParts *part;
     float yaw;
     int throwType;
 
@@ -180,7 +180,7 @@ void func_0026DB00(cEm00 *self, int type, int side)
         break;
     }
     case 6: {
-        cOmBase *part2;
+        cParts *part2;
 
         {
             int frame[3];

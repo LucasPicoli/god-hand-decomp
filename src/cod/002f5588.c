@@ -16,7 +16,7 @@ cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self)
     cVec from;                      /* sp+0x10 */
     int frame[3];                   /* cOmBase_childAtIdx's dead count store, sp+0x20 */
     cVec to;                        /* sp+0x30 */
-    cOmBase *p;
+    cParts *p;
 
     CVEC_COPY(half, &D_00747B00);
     p = cOmBase_childAtIdx(self->partner, frame, self->rec->lock);

@@ -87,7 +87,7 @@ int func_001A26C0(cOmPartBreak *self)
                                cOmBase_childAtRange(&self->base, D_00427040[2].first, 0)->mtxLocal);
 
         for (k = 0; k < n; k++) {
-            cOmBase *child = cOmBase_childAtRange(&self->base, D_00427040[5].first + k, 0);
+            cParts *child = cOmBase_childAtRange(&self->base, D_00427040[5].first + k, 0);
             cVec pos;
             cVec ret;
             cVec diff;

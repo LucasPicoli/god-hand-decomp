@@ -21,7 +21,7 @@ void func_00285C58(cEma2 *self)
 {
     cDamageTake *take;
     cGameObj *attacker;
-    cOmBase *child;
+    cParts *child;
     long flags;
     int setsGoto;
     int vital;
