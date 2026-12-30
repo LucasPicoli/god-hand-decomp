@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxInit.h"
 
 /* CRI MFCI (PS2EE Ver.1.15) file-system interface getter. */
 
@@ -12,7 +13,6 @@ void **mfCiGetInterface(void)
 }
 
 /* CRI DVCI (PS2EE Ver.2.72) CD/DVD file-system interface getter. */
-extern void dvCiSetRootDir(char *dirname); /* DVCI: set the root directory */
 
 /* Touches the build banner, resets the DVCI root directory, and returns the DVCI function table. */
 __attribute__((section(".text.dvCiGetInterface")))

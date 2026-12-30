@@ -1,6 +1,6 @@
-#include "include_asm.h"
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
+#include "godhand/adxInit.h"
 
 /* ── External forward declarations ──────────────────────────────────────── */
 extern void Forward33B658_33E678(void);   /* target of Obj3290_Tramp_0033E678_9028 trampoline     */
@@ -17,9 +17,29 @@ extern void GetD003D848C_3313E0(void);   /* target of Obj3290_Tramp_003313E0_929
 /* call_chain — 6 functions (deferred)                    */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-/* ADXPS2_SetupDvdFs: 0x100 B, complex multi-jal init; calls func_003A50B4 ×2,
- * func_00330E70, cvFsAddDev ×2, cvFsSetDefDev, dvCiSetRdMode, j dvCiSetRootDir */
-INCLUDE_ASM("nonmatching", ADXPS2_SetupDvdFs);
+/* CRI libadxe (ADXPS2): register the "MFS" (mfCi) and "CDV" (dvCi) file devices, make "CDV" the
+ * default, and set the DVCI read mode and root directory from cfg (zeros without one). */
+__attribute__((section(".text.ADXPS2_SetupDvdFs")))
+void ADXPS2_SetupDvdFs(AdxDvdCfg *cfg)
+{
+    /* The version text is read and thrown away: retail calls memcmp(x, x, size in bits) at
+     * 0x3290DC (0x80) and 0x3290F8 (0xE8), which is what the compiler makes of a discarded read
+     * of a volatile array. */
+    D_003D13D0;
+    D_003D13E0;
+    func_00330E70(Obj3290_TrampViaA1_0033F130_90A0, 0);
+    cvFsAddDev(D_00451F30, mfCiGetInterface, 0);
+    func_00330E70(Obj3290_TrampViaA1_0033F130_90A0, 0);
+    cvFsAddDev(D_00451F38, dvCiGetInterface, 0);
+    cvFsSetDefDev(D_00451F38);
+    if (cfg != 0) {
+        dvCiSetRdMode(cfg->unk08, cfg->unk0C, cfg->unk10, cfg->unk04);
+        dvCiSetRootDir(cfg->rootDir);
+    } else {
+        dvCiSetRdMode(0, 0, 0, 0);
+        dvCiSetRootDir(0);
+    }
+}
 
 /* ADXPS2_LoadFcacheDvd: 0x5C B, branched call: lw args from *a0, jal dvCiLoadFcache */
 

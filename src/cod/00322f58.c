@@ -7,6 +7,7 @@
 #include "godhand/newlibString.h"
 #include "godhand/adxbObj.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/pl2enc.h"
 
 extern void NoOp_33E6A8(void);
 extern void func_00329AF0(void);
@@ -24,7 +25,6 @@ extern void SJCRS_Finish(void);
 extern void SJCRS_Init(void);
 extern void ResetBufferOnFirstEnterA(void);
 extern void func_003396F8(int);
-extern void func_003404B0(int);
 extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern void adxstm_Stop(int);
 extern void Obj3290_Tramp_0033E6B0_9088(void);

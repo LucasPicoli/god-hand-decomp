@@ -6,20 +6,11 @@
 #include "godhand/globals.h"
 
 
-extern inline int aix_be32(const unsigned char *p)
-{
-    return (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
-}
-
-extern inline int aix_be16(const unsigned char *p)
-{
-    return (p[0] << 8) | p[1];
-}
-
 __attribute__((section(".text.func_0032FA68")))
 int func_0032FA68(unsigned char *p)
 {
-    switch ((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]) {
+    /* (int): retail compares the tag as signed (slt, 0x32FA98) */
+    switch ((int)RD_U32_BE(p)) {
     case 0x41495845:
     case 0x41495846:
     case 0x41495850:

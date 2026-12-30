@@ -3,11 +3,11 @@
 #include "godhand/cCockItem.h"
 #include "godhand/globals.h"
 #include "godhand/adxm.h"
+#include "godhand/adxInit.h"
 
 extern void func_00326020(int a0);
 extern void func_003A6A20(const char *s);
 extern void ADX_InitHandlers(void *p);
-extern void ADXPS2_SetupDvdFs(void *p);
 extern int ADXPS2_LoadFcacheDvd(void *p);
 extern void Obj3260_Tramp_00336E88_D148(int a0, int a1);
 extern void ADXT_Init(void);
@@ -24,14 +24,13 @@ extern int D_0071B8C0[];
 extern unsigned char D_0061B7C0[];
 
 struct SA { void *f0; int f4; int f8; int fC; };
-struct SB { int f0; int f4; int f8; int fC; int f10; };
 struct SC { void *f0; int f4; void *f8; int fC; };
 
 __attribute__((section(".text.func_002CA220")))
 void func_002CA220(void)
 {
     struct SA a;
-    struct SB b;
+    AdxDvdCfg b;
     struct SC c;
     AdxmInitArg d;
 
@@ -42,11 +41,11 @@ void func_002CA220(void)
     a.f4 = 0;
     ADX_InitHandlers(&a);
     func_003A52F0(&b, 0, sizeof(b));
-    b.f0 = 0;
-    b.f4 = 0;
-    b.f8 = 0;
-    b.fC = 0;
-    b.f10 = 0;
+    b.rootDir = 0;
+    b.unk04 = 0;
+    b.unk08 = 0;
+    b.unk0C = 0;
+    b.unk10 = 0;
     ADXPS2_SetupDvdFs(&b);
     func_003A52F0(&c, 0, sizeof(c));
     c.f0 = D_0044CE10;

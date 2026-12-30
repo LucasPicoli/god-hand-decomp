@@ -1,10 +1,11 @@
 /* cygnus-2.96: derive the three 16-bit key words from a key string through the log/exp tables in
  * D_00456080, once per seed. */
 #include "godhand/globals.h"
+#include "godhand/adxbObj.h"
 extern void func_0033C520(void);
 
 __attribute__((section(".text.SKG_GenerateKey")))
-int SKG_GenerateKey(signed char *str, int len, short *k0, short *k1, short *k2)
+int SKG_GenerateKey(char *str, int len, short *k0, short *k1, short *k2)
 {
     int i;
     short a;

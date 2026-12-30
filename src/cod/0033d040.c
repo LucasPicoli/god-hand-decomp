@@ -1,9 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/adxbObj.h"
 
 extern int strlen(const char *s);
-extern char D_003E9D54[];
-extern char D_003E9D56[];
-extern char D_003E9D58[];
 
 /* Forward33C548_33D040 -- DEAD-HEAD BOUNDARY DEFECT.
  * The declared span starts 8 B too early; the TRUE entry is 0x0033D040.
@@ -25,5 +23,5 @@ extern char D_003E9D58[];
 
 __attribute__((section(".text.Forward33C548_33D040")))
 int Forward33C548_33D040(char *a0) {
-    return SKG_GenerateKey(a0, strlen(a0), D_003E9D54, D_003E9D56, D_003E9D58);
+    return SKG_GenerateKey(a0, strlen(a0), &D_003E9D54, &D_003E9D56, &D_003E9D58);
 }

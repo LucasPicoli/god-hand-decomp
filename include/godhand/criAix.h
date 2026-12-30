@@ -8,13 +8,20 @@
 #include "godhand/criSj.h"
 #include "godhand/adxPly.h"
 
+/* The big-endian fields of an AIX stream. */
+#define RD_U16_BE(p) (((unsigned int)(p)[0] << 8) | (unsigned int)(p)[1])
+#define RD_U32_BE(p) \
+    (((unsigned int)(p)[0] << 24) | ((unsigned int)(p)[1] << 16) | \
+     ((unsigned int)(p)[2] << 8) | (unsigned int)(p)[3])
+
+/* The header of one packet, as func_0032FC38 uses it. */
 typedef struct AixHdr {
-    int f0;                     /* 0x00 */
-    int f4;                     /* 0x04 */
-    unsigned char f8;           /* 0x08 */
-    unsigned char f9;           /* 0x09 */
-    short fA;                   /* 0x0A */
-    int fC;                     /* 0x0C */
+    int id;                     /* 0x00 'AIXP' data or 'AIXE' end of phrase (0x41495845) */
+    int size;                   /* 0x04 the packet's bytes after this field */
+    unsigned char trno;         /* 0x08 output track */
+    unsigned char unk09;        /* 0x09 */
+    short len;                  /* 0x0A data bytes */
+    int unk0C;                  /* 0x0C func_0032FC38 returns it */
 } AixHdr;
 
 /* One output track of an AIX file. */
@@ -159,6 +166,10 @@ extern void AIXSJD_GetPhMediaInf(AixDmx *dmx, int phno, int *ofs, int *len);
 extern void AIXSJD_Start(AixDmx *dmx);
 
 extern int aixsjd_parse_file_header(unsigned char *ptr, int len, AixInfo *info);
+/* The message "E2003043001 : Packet header parsing failed." */
+extern char D_00453048[];
+/* Reads the 0x10 byte packet header at ptr into hdr. Returns 0x10, or 0 when len is short. */
+extern int aixsjd_parse_packet_header(unsigned char *ptr, unsigned int len, AixHdr *hdr);
 extern void SJ_SplitChunk(SjChunk *ck, int len, SjChunk *head, SjChunk *tail);
 /* Demultiplexes packets; func_003301B0 calls it again when it returns -1. */
 extern int func_0032FC38(AixDmx *dmx);
