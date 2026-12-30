@@ -1985,6 +1985,7 @@
 !src/cod/002c39b0.c
 !src/cod/001da2a8.c
 !src/cod/002457d0.c
+!src/cod/00245a18.c
 !src/cod/0028fb88.c
 !src/cod/0012c0f8.c
 !src/cod/0024abc0.c
@@ -2160,6 +2161,7 @@
 !src/cod/001bc300.c
 !src/cod/00174890.c
 !src/cod/00280be0.c
+!src/cod/00280eb8.cc
 !src/cod/0017fda0.c
 !src/cod/001ca040.c
 !src/cod/0017aeb0.c
@@ -3217,6 +3219,7 @@
 !src/cod/002897f0.c
 !src/cod/00289e38.c
 !src/cod/0028a2e8.c
+!src/cod/0028a780.c
 !src/cod/0012c540.c
 !src/cod/002801f8.c
 !src/cod/0027c790.c
@@ -3446,6 +3449,7 @@
 !include/godhand/ADXStm.h
 !include/godhand/pl00.h
 !include/godhand/pl00Fn.h
+!include/godhand/pl00Step.h
 !include/godhand/cOl0e.h
 !include/godhand/cIDScreen3.h
 !include/godhand/cFontTex.h
@@ -3759,6 +3763,7 @@
 !src/cod/002a71f0.c
 !src/cod/001482c0.c
 !src/cod/001169d8.c
+!src/cod/00116a88.cc
 !src/cod/001468b0.c
 !src/cod/001f7cc8.c
 !src/cod/0017ec98.c
@@ -4682,6 +4687,7 @@
 !include/godhand/vecInline.h
 !include/godhand/cOmSubGimmick.h
 !include/godhand/cIDMenuPanel.h
+!include/godhand/cComboEdit.h
 !include/godhand/menuKey.h
 !include/godhand/heapList.h
 !src/cod/00338848.c
@@ -4714,6 +4720,7 @@
 !src/cod/0016ae38.c
 !src/cod/0016b1f8.c
 !src/cod/001b76d8.c
+!src/cod/001b7c48.c
 !src/cod/001f0a28.c
 !src/cod/001f1148.c
 !src/cod/002006b8.c
@@ -5011,6 +5018,7 @@
 !src/cod/00330fe8.c
 !src/cod/0013df70.c
 !src/cod/0016dc18.c
+!src/cod/0016df38.c
 !src/cod/002b3190.c
 !src/cod/001f3df0.c
 !src/cod/001f4248.c

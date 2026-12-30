@@ -18,7 +18,6 @@
 #define ROOM_CATCH_AT_ORIGIN 0x4E   /* the catch happens at the origin */
 #define ROOM_CATCH_FIXED     0x602  /* the catch happens at a fixed point */
 
-extern void func_002DB7A8(void);
 
 /* The player's caught state, a pl00 state (entry 0x3BD2F4 of the state table
  * D_003BD0F0). em is the enemy that caught the player (unk694). Step 0 puts

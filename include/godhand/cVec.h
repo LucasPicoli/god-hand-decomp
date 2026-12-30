@@ -121,8 +121,8 @@
 /* d = a - b; (operator- into the return slot, then operator=, xyz only) */
 #define CVEC_SET_SUB(d, a, b)                                   \
     {                                                           \
-        cVec *a_ = (a);                                         \
-        cVec *b_ = (b);                                         \
+        const cVec *a_ = (a);                                   \
+        const cVec *b_ = (b);                                   \
         cVec *r_ = &ret_;                                       \
                                                                 \
         VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                \

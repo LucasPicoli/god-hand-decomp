@@ -28,7 +28,7 @@ typedef struct cRecordEntry {
     unsigned short stage;           /* 0x12 stage required to unlock, 0 = none */
     unsigned short unk14;           /* 0x14 func_002C8EF8 copies unk18 here (first record) */
     char unk16[2];
-    unsigned short unk18;           /* 0x18 */
+    short unk18;                    /* 0x18 the technique id the combo editor reads (lh) */
     short needSkill;                /* 0x1A prerequisite skill id, -1 = none */
     char unk1C[8];
 } cRecordEntry;
@@ -65,6 +65,30 @@ int func_002C8EF8(cRecordIndex *self);
  * has no stage, or any clear); mode 4 builds no index and resets every level-2
  * record to -1. */
 void func_002C90A0(cRecordIndex *self, unsigned char mode);
+/* The record of list entry i, or 0 with no table or when i is out of range (002c9008.c). */
+cRecordEntry *func_002C9008(cRecordIndex *self, int i);
+/* Take the skill off entry i at level 1 (00143b70.c). */
+void cRecordIndex_clearSkillIfLevel1(cRecordIndex *self, int i);
+
+/* The x scales of the category titles, per language. */
+typedef struct cRecordTitleScl {
+    float f[10];
+} cRecordTitleScl;
+
+typedef struct cRecordTitleSclTbl {
+    cRecordTitleScl lang[5];
+    float unkC8[8];
+} cRecordTitleSclTbl;
+
+extern cRecordTitleSclTbl D_0041F250;
+
+/* The number of records the current list mode shows. A getter is our guess: retail forms the
+ * object's address and reads 0x10 off it (0x16E260, 0x16E264). */
+static __inline__ unsigned int cRecordIndex_getLimit(cRecordIndex *self)
+{
+    return self->limit;
+}
+
 /* Sort the first limit entries of index by the records' signed halfword at 0x14
  * (002c9950.c). */
 void func_002C9950(cRecordIndex *self);

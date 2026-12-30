@@ -333,22 +333,8 @@ typedef struct {
     char *parts[64];
 } Owner;
 
-typedef struct {
-    float f[10];
-} TblEnt;
-
-typedef struct {
-    TblEnt a[5];
-    float b[8];
-} Tbl;
-
-
-
-extern Tbl D_0041F250;
-
-
 #define PART(bit, idv, fexpr)                                           \
-    if ((*(int *)(t + 0xC) & (bit)) && n < 2) {                         \
+    if ((t->u.flags & (bit)) && n < 2) {                                \
         *(short *)(s->parts[n + 0xF] + 0x90) = (idv);                                  \
         *(short *)(s->parts[n + 0x11] + 0x90) = (idv);                                 \
         *(float *)(s->parts[n + 0xF] + 0x40) = (fexpr);                               \
@@ -359,27 +345,27 @@ __attribute__((section(".text.func_0016BCE0")))
 void func_0016BCE0(Owner *s, unsigned short a1)
 {
     unsigned char n = 0;
-    char *t;
+    cRecordEntry *t;
 
     t = func_002C9008(&D_005FEC58, a1);
     if (t == 0)
         return;
-    PART(0x10, 0x30C7, D_0041F250.a[D_00747A0C].f[1])
-    if ((*(int *)(t + 0xC) & 0x20) && n < 2) {
+    PART(0x10, 0x30C7, D_0041F250.lang[D_00747A0C].f[1])
+    if ((t->u.flags & 0x20) && n < 2) {
         *(short *)(s->parts[n + 0xF] + 0x90) = 0x30C8;
         *(short *)(s->parts[n + 0x11] + 0x90) = 0x30C8;
-        *(float *)(s->parts[n + 0xF] + 0x40) = D_0041F250.a[D_00747A0C].f[2];
+        *(float *)(s->parts[n + 0xF] + 0x40) = D_0041F250.lang[D_00747A0C].f[2];
         *(int *)(s->parts[n + 0x29] + 0x2C) &= ~0x8000000;
         n++;
     }
-    PART(0x40, 0x30C9, D_0041F250.a[D_00747A0C].f[3])
-    PART(0x80, 0x30CA, D_0041F250.a[D_00747A0C].f[4])
-    PART(0x100, 0x30CB, D_0041F250.b[D_00747A0C])
-    PART(0x200, 0x30CC, D_0041F250.a[D_00747A0C].f[6])
-    PART(0x400, 0x30CD, D_0041F250.a[D_00747A0C].f[7])
-    PART(0x800, 0x30CE, D_0041F250.a[D_00747A0C].f[8])
-    PART(0x1000, 0x30CF, D_0041F250.a[D_00747A0C].f[9])
-    PART(0x8, 0x30C6, D_0041F250.a[D_00747A0C].f[0])
+    PART(0x40, 0x30C9, D_0041F250.lang[D_00747A0C].f[3])
+    PART(0x80, 0x30CA, D_0041F250.lang[D_00747A0C].f[4])
+    PART(0x100, 0x30CB, D_0041F250.unkC8[D_00747A0C])
+    PART(0x200, 0x30CC, D_0041F250.lang[D_00747A0C].f[6])
+    PART(0x400, 0x30CD, D_0041F250.lang[D_00747A0C].f[7])
+    PART(0x800, 0x30CE, D_0041F250.lang[D_00747A0C].f[8])
+    PART(0x1000, 0x30CF, D_0041F250.lang[D_00747A0C].f[9])
+    PART(0x8, 0x30C6, D_0041F250.lang[D_00747A0C].f[0])
     if (n != 0)
         *(int *)(s->parts[0xF] + 0x2C) &= ~0x8000000;
     if (n >= 2)

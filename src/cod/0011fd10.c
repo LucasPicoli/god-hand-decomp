@@ -10,6 +10,7 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00.h"
 
@@ -18,10 +19,7 @@ extern int D_007474A8;
 
 extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void func_002DB7A8(void);
 extern int moveMotion(void *a0);
-extern void InvokeVirtualAtField214AndForward_124E68(void *a0, float f12);
-extern void func_0010A438(void *a0);
 
 __attribute__((section(".text.func_0011FD10")))
 void func_0011FD10(void *a0)

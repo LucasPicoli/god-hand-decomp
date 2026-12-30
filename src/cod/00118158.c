@@ -16,7 +16,6 @@ extern int D_007474A8;
 extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void func_002DB7A8(void);
 extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_00118158")))

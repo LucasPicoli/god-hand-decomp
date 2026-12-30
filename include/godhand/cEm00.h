@@ -460,6 +460,8 @@ typedef struct cEm00 {
 
 /* Starts the hit volume of the current attack; the kind word at 0x1870 picks the setup. */
 void func_00260B30(cEm00 *self);
+/* p is the enemy, as bytes (00260890.c). */
+void func_00260890(unsigned char *p, int kind);
 /* 1, and sets unk1864, when one of the linked hit records' attackers is the player. */
 int CheckSlotsShort2FEAndSetByte1864_262A10(cEm00 *self);
 /* Fills both attack parameter sets (0x1870 and 0x1884) with the same values. */

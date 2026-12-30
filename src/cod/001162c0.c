@@ -11,7 +11,6 @@ extern void cEmManage_SetPlCatched(void *a0);
 #include "godhand/cGameObj.h"
 #include "godhand/capVu0.h"
 extern int moveMotion(void *a0);
-extern void func_002DB7A8(void);
 extern char D_005864F0[];
 extern int D_007474A8;
 extern int D_00747A24;

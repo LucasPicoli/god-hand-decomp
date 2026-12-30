@@ -1736,9 +1736,15 @@ def _cc(unit: CompileUnit, cfg: Config, log: Logger) -> None:
         # objcopy refuses, and leaves the file as it was, when a kept section
         # calls into `.text`. Only a c_flags_necessary probe compile does that;
         # the link would reject such an object anyway.
-        subprocess.run([cfg.tool("mipsel_objcopy"), "--remove-section=.text",
-                        "--remove-section=.rel.text", str(unit.obj)],
-                       check=False, capture_output=True)
+        argv = [cfg.tool("mipsel_objcopy"), "--remove-section=.text",
+                "--remove-section=.rel.text"]
+        if unit.assembler == "sn":
+            # ps2eeas writes these two markers as LOCAL symbols in the
+            # undefined section. objcopy would turn them into GLOBAL
+            # references that nothing defines.
+            argv += ["--strip-symbol=gcc2_compiled.",
+                     "--strip-symbol=__gnu_compiled_cplusplus"]
+        subprocess.run([*argv, str(unit.obj)], check=False, capture_output=True)
     # Apply section flag overrides to the C TU's .o too.  When INCLUDE_ASM
     # pulls a carved function into the TU's .text, that .text needs the
     # SHF_WRITE bit (PS2 retail flag W|A|X) just like the asm .o files;
