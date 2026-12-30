@@ -12,8 +12,6 @@
 extern void CustomIDWork_SetOffsetPosX(void *work, int x);
 extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
-extern void func_002B0480(cMessDrawFont *self, float *frame);
-extern unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *text, float *frame, float *w, float *h);
 extern int cMessCommon_getCodeSize(unsigned int code);
 extern int cMessCommon_isPageEndCode(unsigned short code);
 
@@ -193,14 +191,14 @@ void cOmLifeCounter_checkHit(cOmLifeCounter *self)
 __attribute__((section(".text.cMessDrawFont_measurePage")))
 void cMessDrawFont_measurePage(cMessDrawFont *self, unsigned short *text, float *maxW, float *sumH)
 {
-    float frame[4];                     /* sp+0x00 layout state */
+    cMessDrawFrame frame;               /* sp+0x00 layout state */
     float w;                            /* sp+0x10 */
     float h;                            /* sp+0x14 */
 
     *maxW = 0;
     *sumH = 0;
-    func_002B0480(self, frame);
-    while (text = cMessDrawFont_measureText(self, text, frame, &w, &h),
+    func_002B0480(self, &frame);
+    while (text = cMessDrawFont_measureText(self, text, &frame, &w, &h),
            (*maxW < w ? (*maxW = w, 0) : 0),
            *sumH += h,
            cMessCommon_isPageEndCode(*text) == 0) {

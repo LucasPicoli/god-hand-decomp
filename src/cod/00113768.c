@@ -6,6 +6,8 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/cFont.h"
+#include "godhand/cMessDrawFont.h"
 
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void cEmManage_SetPlCatched(void *a0);
@@ -19,10 +21,8 @@ extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern int D_005864F0;
 extern void cHeatSys_AddHeatGage(void *a0, float a1, int a2);
 extern int D_005CB000;
-extern void func_002A52E8(void *a0, int a1);
 extern int func_002A53A8(void *a0, int a1, float f12, float f13, float f14);
 extern void func_002B1300(void *a0, float f12, float f13, float f14);
-extern char *D_003C2380;
 
 __attribute__((section(".text.func_00113768")))
 void func_00113768(void *a0)
@@ -102,7 +102,10 @@ void func_00113768(void *a0)
     }
 }
 
-__attribute__((section(".text.func_002AFC48"))) unsigned short *func_002AFC48(char *o, unsigned short *a1, unsigned short *a2, unsigned short *a3, char *t0, float x, float y)
+__attribute__((section(".text.func_002AFC48")))
+unsigned short *func_002AFC48(cMessDrawFont *self, float x, float y, unsigned short *a1,
+                              unsigned short *a2, unsigned short *a3, cMessDrawFrame *frame,
+                              int left)
 {
   unsigned short *r;
   int fl;
@@ -125,42 +128,42 @@ __attribute__((section(".text.func_002AFC48"))) unsigned short *func_002AFC48(ch
   r = a3;
 
   done:
-  fl = *((int *) o);
+  fl = self->flags;
 
   if (fl & 1)
   {
-    y = y + (((*((float *) (o + 0x38))) + 12.0f) * (*((float *) (o + 0x48))));
+    y = y + ((self->unk34[1] + 12.0f) * self->zoomY);
   }
   if ((fl >> 1) & 1)
   {
-    func_002A52E8(D_003C2380, 0xFF000000);
-    *((float *) (D_003C2380 + 0x2A068)) = ((*((float *) t0)) * (*((float *) (o + 0x3C)))) * (*((float *) (o + 0x44)));
-    *((float *) (D_003C2380 + 0x2A06C)) = ((*((float *) t0)) * (*((float *) (o + 0x40)))) * (*((float *) (o + 0x48)));
+    func_002A52E8(D_003C2380.font, 0xFF000000);
+    D_003C2380.font->state.unk18 = (frame->scale * self->charW) * self->zoomX;
+    D_003C2380.font->state.unk1C = (frame->scale * self->charH) * self->zoomY;
     if (func_002B12A0(a2) == 0)
     {
-      func_002A53A8(D_003C2380, *a2, x + 2.0f, y + 2.0f, 65535.0f);
+      func_002A53A8(D_003C2380.font, *a2, x + 2.0f, y + 2.0f, 65535.0f);
     }
   }
   else
   {
-    func_002A52E8(D_003C2380, *((int *) (t0 + 4)));
-    *((float *) (D_003C2380 + 0x2A068)) = ((*((float *) t0)) * (*((float *) (o + 0x3C)))) * (*((float *) (o + 0x44)));
-    *((float *) (D_003C2380 + 0x2A06C)) = ((*((float *) t0)) * (*((float *) (o + 0x40)))) * (*((float *) (o + 0x48)));
+    func_002A52E8(D_003C2380.font, frame->colour);
+    D_003C2380.font->state.unk18 = (frame->scale * self->charW) * self->zoomX;
+    D_003C2380.font->state.unk1C = (frame->scale * self->charH) * self->zoomY;
     if (func_002B12A0(a2) != 0)
     {
-      if ((*((int *) (o + 0x4C))) != 3)
+      if (self->unk4C[0] != 3)
       {
-        func_002B1300(a2, x, y, ((*((float *) t0)) * (*((float *) (o + 0x40)))) * (*((float *) (o + 0x48))));
+        func_002B1300(a2, x, y, (frame->scale * self->charH) * self->zoomY);
       }
     }
     else
     {
-      func_002A53A8(D_003C2380, *a2, x, y, 65535.0f);
-      if ((*((unsigned int *) (t0 + 8))) & 1)
+      func_002A53A8(D_003C2380.font, *a2, x, y, 65535.0f);
+      if ((unsigned int)frame->unk8 & 1)
       {
         ;
-        func_002A53A8(D_003C2380, *a2, x + 1.0f, y + 1.0f, 65535.0f);
-        func_002A53A8(D_003C2380, *a2, x + 1.0f, y - 1.0f, 65535.0f);
+        func_002A53A8(D_003C2380.font, *a2, x + 1.0f, y + 1.0f, 65535.0f);
+        func_002A53A8(D_003C2380.font, *a2, x + 1.0f, y - 1.0f, 65535.0f);
       }
     }
   }

@@ -214,6 +214,22 @@ cIDBaseEnt *cIDBase_getIDWork(cIDBaseObj *self, int id);
 /* Fill display entry `ent` from source record `src`. */
 void cIDBase_initEntry(cIDBaseObj *self, cIDBaseSrc *src, cIDBaseEnt *ent);
 
+/* Reset every entry's animation: clear the frame counter, give flagged entries new jitter and run
+ * each entry's reset steps (002ab2a0.c). */
+void cIDBase_resetAnim(cIDBaseObj *self);
+
+/* The per-entry animation steps: cIDBase_resetAnim, cIDBase_move and func_002AC9B8 run them. */
+void func_002ABC18(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002ABC30(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002ABCE8(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002ABD30(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002ABD78(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002ABDC0(cIDBaseObj *self, cIDBaseEnt *ent);
+void cIDBase_stepMoveAnim(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002AC1C0(cIDBaseObj *self, cIDBaseEnt *ent);
+void IdEnt_stepCurveRotation(cIDBaseObj *self, cIDBaseEnt *ent);
+void func_002AC378(cIDBaseObj *self, cIDBaseEnt *ent);
+
 /* Restart entry `ent`: clear the display's frame counter, b1D and b1E, then
  * return if `ent` is 0. Otherwise clear the entry's jitter, step each of its
  * animators once, and set (setBits nonzero) or clear its flag bits

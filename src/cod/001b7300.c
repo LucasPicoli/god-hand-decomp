@@ -9,7 +9,6 @@ extern char D_005E8658[];
 extern void func_002BECB0(void *a0, long a1);
 extern void func_001B7BB8(void *a0);
 extern void cIDBase_clear(int a0);
-extern void cIDBase_resetAnim(int a0);
 
 /* Retire the object: unhide it, release its model and collision, drop its item and mark it gone. */
 __attribute__((section(".text.SetField5B0Bit2ClearBit8_1B7908")))

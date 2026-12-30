@@ -10,7 +10,6 @@
 #include "godhand/Slot1.h"
 #include "godhand/cIDBase.h"
 
-extern void cIDBase_resetAnim(void *self);
 extern void cOmDoor_setObjCollision(void *self);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
@@ -124,7 +123,7 @@ void IdDispObj_constructKind8(cSubScrOption *self)
     if (func_00161500(&self->obj, D_0041FA90) != 0) {
         cIDManager_setIDData(*D_003C2384, IDOBJ_KIND, self->obj.resHandle);
         cIDBase_initialize(&self->obj.base, IDOBJ_KIND, 0);
-        cIDBase_resetAnim(self);
+        cIDBase_resetAnim(&self->obj.base);
         cIDBase_setPackedMessData(&self->obj.base, IDOBJ_KIND, 2);
         cIDBase_initialize(&self->sub, IDOBJ_KIND, 1);
         cIDBase_resetAnim(&self->sub);

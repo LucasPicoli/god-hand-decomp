@@ -224,6 +224,20 @@ typedef struct cScrHeader {
     unsigned short partNum;             /* 0x08 */
 } cScrHeader;
 
+#ifdef __cplusplus
+/* The part table of a model script. A class with an empty destructor, so SN keeps the object in
+ * memory: retail stores its one pointer at sp+0 (0x1581CC) and reloads it every pass (0x1581E0),
+ * and func_00149C20 does the same (0x149C4C, 0x149C90). The class is our guess. part() adds the
+ * offset as an integer (addu at 0x1581F0). Without the destructor func_00158198 is 57 for 60
+ * instructions. */
+struct ScrPartTable {
+    cScrHeader *hdr;
+    ScrPartTable(cScrHeader *h) : hdr(h) {}
+    ~ScrPartTable() {}
+    cPartEntry *part(int i) const { return (cPartEntry *)(hdr->partOfs + (int)hdr) + i; }
+};
+#endif
+
 /* The head of a whole model script: the mesh descriptors are found through
  * a table of offsets. */
 typedef struct cModelScript {

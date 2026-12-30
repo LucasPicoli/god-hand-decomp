@@ -38,7 +38,7 @@ typedef struct cMessDrawFont {
     int unk5C;                      /* 0x5C */
     float unk60;                    /* 0x60 */
     unsigned short *cursor;         /* 0x64 read cursor in the body */
-    char *rubyCursor;               /* 0x68 read cursor in the ruby */
+    unsigned short *rubyCursor;     /* 0x68 read cursor in the ruby */
     int charNum;                    /* 0x6C characters consumed */
     float sizeW;                    /* 0x70 laid out width */
     float sizeH;                    /* 0x74 laid out height */
@@ -57,6 +57,36 @@ typedef struct cMessDrawFrame {
     int colour;                     /* 0x4 packed RGBA */
     int unk8;                       /* 0x8 */
 } cMessDrawFrame;
+
+/* Lay a page out: the widest line's width and the lines' height (00172490.c). */
+void cMessDrawFont_measurePage(cMessDrawFont *self, unsigned short *text, float *maxW,
+                               float *sumH);
+/* The tallest glyph on the line, stored through out; returns the line's end (00167fa8.c). */
+unsigned short *cMessDrawFont_measureLineHeight(cMessDrawFont *self, unsigned short *text,
+                                                cMessDrawFrame *frame, float *out);
+/* One line's width and height; returns its end (001599b0.c). */
+unsigned short *cMessDrawFont_measureText(cMessDrawFont *self, unsigned short *text,
+                                          cMessDrawFrame *frame, float *width, float *height);
+void cMessDrawFont_execCommand(cMessDrawFont *self, void *cmd);             /* 001a9588.c */
+/* One code's advance width (002b0908.c). */
+float cMessDrawFont_measureCode(cMessDrawFont *self, unsigned short *text, float *arg);
+int cMessDrawFont_isListedCode(void *unused, unsigned short *code);         /* 00134458.c */
+/* The packed colours, by the two words at unk4C. */
+extern int D_003C23B0[][5];
+/* Set the draw settings to their start values (002afc08.c). */
+void func_002B0480(cMessDrawFont *self, cMessDrawFrame *frame);
+/* Apply a size or colour code to the draw settings; 0 for any other code (00184fe0.c). */
+int func_002B04C0(cMessDrawFont *self, unsigned short *text, cMessDrawFrame *frame);
+/* Draw the ruby text that starts at cur (00113768.c). */
+unsigned short *func_002AFC48(cMessDrawFont *self, float x, float y, unsigned short *msg,
+                              unsigned short *cur, unsigned short *ruby, cMessDrawFrame *frame,
+                              int left);
+/* func_002AFC48 at the pen, for the code at the cursor (002afc08.c). */
+unsigned short *func_002AFC08(cMessDrawFont *self, cMessDrawFrame *frame);
+int func_002B12A0(unsigned short *p);                                       /* 002b12a0.c */
+
+/* Draws the current page; outW and outH may be 0 (002af728.c). */
+void cMessDrawFont_draw(cMessDrawFont *self, float *outW, float *outH);
 
 /* Draws the message command's quad when the halfword after it equals unk54 (002b00a0.c). */
 void func_002B00A0(cMessDrawFont *self, cMessDrawFrame *frame);

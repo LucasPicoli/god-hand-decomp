@@ -2,6 +2,7 @@
 #include "godhand/cRoomSave.h"
 #include "godhand/cEmManage.h"
 #include "godhand/heapArena.h"
+#include "godhand/cFont.h"
 
 extern char D_0044BAB0[];
 extern int D_00747A88;
@@ -75,14 +76,14 @@ unsigned char func_002A4C00(char *p, unsigned short i)
 }
 
 __attribute__((section(".text.func_002A4FA0")))
-void func_002A4FA0(char *base) {
-    char *p = base + 0x28000;
+void func_002A4FA0(cFont *self) {
     int v;
 
-    *(int *)(p + 0x205C) = 5;
-    v = (*(int *)(p + 0x2054) + 0xF) & 0xFFFFFFF0;
-    *(int *)(p + 0x2054) = v;
-    *(int *)(p + 0x2050) = v;
+    self->state.mode = 5;
+    /* (int), (char *): the end is rounded up to 16 as a number, and kind holds the same one */
+    v = ((int)self->state.cur + 0xF) & 0xFFFFFFF0;
+    self->state.cur = (char *)v;
+    self->state.kind = v;
 }
 
 /* One free block over the whole arena: the header at its base, owned by the arena. */

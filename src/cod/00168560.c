@@ -10,7 +10,6 @@
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
 
-extern void cIDBase_resetAnim(cIDBaseObj *self);
 extern void cCamManager_setSubScrCamera(char *a0, unsigned char a1);
 
 /* Opens the skill shop's main screen: loads its id resource the first time,

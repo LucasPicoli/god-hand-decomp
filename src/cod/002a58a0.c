@@ -1,8 +1,8 @@
-extern void func_002A58D8(void *, unsigned int);
+#include "godhand/cFont.h"
 
 __attribute__((section(".text.func_002A58A0")))
-void func_002A58A0(char *p, int value)
+void func_002A58A0(cFont *self, int value)
 {
-    *(int *)(p + 0x2A060) = value;
-    func_002A58D8(p, 0xFFFFFFFF);
+    self->state.phase = value;
+    func_002A58D8(self, 0xFFFFFFFF);
 }

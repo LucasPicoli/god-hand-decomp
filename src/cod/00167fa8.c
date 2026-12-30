@@ -5,33 +5,35 @@
 #include "godhand/cIDObj.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cMessCommon.h"
 
 extern unsigned int cMessCommon_getCodeSize(unsigned int code);
-extern int cMessCommon_isHighCodeEnd(unsigned short code);
-extern int func_002B04C0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *arg);
 extern float Curve_sample(void *a0, int a1, int a2, int a3);
 
-/* Find the tallest glyph on a line: walk the codes until an end code, ask func_002B0BE0 for each code's height, and keep the largest in the running maximum; each new maximum also stores arg[0] scaled by charH and zoomY to *out. Returns the end-code position. */
+/* Find the tallest glyph on a line: walk the codes until an end code, ask func_002B0BE0 for each
+ * code's height, and keep the largest. Each new maximum also stores the scale in *frame times charH
+ * and zoomY to *out. Returns the end code's position. */
 __attribute__((section(".text.cMessDrawFont_measureLineHeight")))
-unsigned short *cMessDrawFont_measureLineHeight(cMessDrawFont *self, unsigned short *text, float *arg, float *out)
+unsigned short *cMessDrawFont_measureLineHeight(cMessDrawFont *self, unsigned short *text,
+                                                cMessDrawFrame *frame, float *out)
 {
     float best = 0.0f;
     float h;
     *out = best;
     goto test;
 glyph:
-    h = func_002B0BE0(self, text, arg);
+    h = func_002B0BE0(self, text, &frame->scale);
     if (best < h) {
         best = h;
-        *out = *arg * self->charH * self->zoomY;
+        *out = frame->scale * self->charH * self->zoomY;
     }
     text += cMessCommon_getCodeSize(*text);
 test:
     if ((*text >> 15) == 0) {
         goto glyph;
     }
-    func_002B04C0(self, text, arg);
+    func_002B04C0(self, text, frame);
     if (cMessCommon_isHighCodeEnd(*text) == 0) {
         goto glyph;
     }
@@ -118,8 +120,9 @@ typedef struct MoveCurveEnt {
 
 /* Step an entry's curve-driven rotation: skip when held or finished, wrap or finish at the last key frame, sample the curve at the current frame into rotSpeed (as degrees) and advance the step counter unless held. */
 __attribute__((section(".text.IdEnt_stepCurveRotation")))
-void IdEnt_stepCurveRotation(void *curves, MoveCurveEnt *ent)
+void IdEnt_stepCurveRotation(cIDBaseObj *self, cIDBaseEnt *base)
 {
+    MoveCurveEnt *ent = (MoveCurveEnt *)base;
     MoveCurveSrc *src = ent->src;
     unsigned int flags = src->flags;
     unsigned int m;
@@ -149,7 +152,7 @@ void IdEnt_stepCurveRotation(void *curves, MoveCurveEnt *ent)
             return;
         }
     }
-    t = Curve_sample(curves, ent->frame, n, ent->curveArg);
+    t = Curve_sample(self, ent->frame, n, ent->curveArg);
     ent->rotSpeed = t * MOVE_DEG_FULL;
     bits = ent->flags;
     if (((bits >> 5) & 1) == 0) {

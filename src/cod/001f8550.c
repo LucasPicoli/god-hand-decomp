@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cArea.h"
+#include "godhand/cIDBase.h"
 
 /* sn-2.95.3-136 matched TU.
  * compile_units: {"path": "src/cod/001f8550.c", "compiler": "sn-2.95.3-136",
@@ -46,7 +47,8 @@ ret:
  * instruction of the loop tail in retail's order. Do not flatten them. */
 
 __attribute__((section(".text.func_002ABC30")))
-void func_002ABC30(int unused, char *p) {
+void func_002ABC30(cIDBaseObj *self, cIDBaseEnt *ent) {
+    char *p = (char *)ent;
     char *q = *(char **)(p + 0x1C);
     int n0 = *(short *)(q + 0x6C);
     int n2 = *(short *)(q + 0x6E);

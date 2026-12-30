@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cFont.h"
 #include "godhand/BlackJack.h"
 #include "godhand/cIDManager.h"
 #include "godhand/player.h"
@@ -14,7 +15,6 @@ extern void cOmTrump_Initialize(BlackJackCardObj *obj, int rank);
 extern void func_001D4DF0(BlackJack *self);
 extern void BlackJackId_SetDefaultDisp(BlackJack *self);
 extern void func_001D5780(BlackJack *self, int gold);
-extern void *D_003C2380;
 extern unsigned char *D_003C23A4;
 extern int D_005E7510;
 extern void cFont_setTextureAddr(void *a0, int a1, void *a2, void *a3);
@@ -186,11 +186,11 @@ int cIDBase_setPackedMessData(cIDBaseObj *self, int resNo, int id)
     mode = *(int *)(g + 0x56C);
     if (mode == 0) {
         void *t = SearchData(packed, D_0044AF20, 0);
-        cFont_setTextureAddr(D_003C2380, 3, t, SearchData(packed, D_0044AF28, 0));
+        cFont_setTextureAddr(D_003C2380.font, 3, t, SearchData(packed, D_0044AF28, 0));
     } else if (mode >= 0) {
         if (mode < 7) {
             void *t = SearchData(*(void **)(g + 0x558), D_0044AF20, 0);
-            cFont_setTextureAddr(D_003C2380, 3, t, SearchData(packed, D_0044AF28, 0));
+            cFont_setTextureAddr(D_003C2380.font, 3, t, SearchData(packed, D_0044AF28, 0));
         }
     }
     *(void **)(D_003C23A4 + 0x8) = SearchData(packed, D_0044AF30, 0);

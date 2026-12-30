@@ -1,6 +1,6 @@
 /* include/godhand/cFont.h - cFont, the font texture and text sprite pool.
  *
- * The one instance is D_003C2380. The record is large (a texture table and
+ * The one instance is D_003C2380.font. The record is large (a texture table and
  * two sprite buffers); the part we know starts at 0x2A050, the "state"
  * block: a bump allocator (cur, end) for sprite memory plus the draw
  * settings of the text being laid out (colour, layer, scale).
@@ -13,7 +13,10 @@
 #ifndef GODHAND_CFONT_H
 #define GODHAND_CFONT_H
 
+#include "godhand/cFontTex.h"
+
 #define CFONT_STATE_OFFSET  0x2A050     /* start of cFontState inside cFont */
+#define CFONT_SLOT_NUM      4           /* texture slots the callers use, at least */
 
 typedef struct cFontState {
     int kind;                           /* 0x00 (0x2A050) */
@@ -22,7 +25,9 @@ typedef struct cFontState {
     int mode;                           /* 0x0C */
     int phase;                          /* 0x10 */
     int phaseArg;                       /* 0x14 */
-    char unk18[0xC];
+    float unk18;                        /* 0x18 cMessDrawFont_draw: scale * charW * zoomX */
+    float unk1C;                        /* 0x1C cMessDrawFont_draw: scale * charH * zoomY */
+    int unk20;                          /* 0x20 cMessDrawFont_draw stores 9 */
     int colour;                         /* 0x24 packed RGBA, 0x80808080 is neutral */
     short layer;                        /* 0x28 */
     char unk2A[2];
@@ -33,10 +38,29 @@ typedef struct cFontState {
 } cFontState;
 
 typedef struct cFont {
-    char unk000[CFONT_STATE_OFFSET];
+    cFontTexSlot slot[CFONT_SLOT_NUM];  /* 0x00000 loaded textures (cFont_setTextureAddr) */
+    char unk040[CFONT_STATE_OFFSET - 0x40];
     cFontState state;                   /* 0x2A050 */
 } cFont;
 
 typedef char cFont_state_check[(sizeof(cFont) == CFONT_STATE_OFFSET + 0x3C) ? 1 : -1];
+
+/* The pointer to the instance, kept in a struct. The struct is our guess; what shows it is that
+ * cMessDrawFont_draw loads the pointer again after each store through it (0x2AF854, 0x2AF87C,
+ * 0x2AF89C), which SN does when the pointer is a member. */
+typedef struct cFontHolder {
+    cFont *font;
+} cFontHolder;
+extern cFontHolder D_003C2380;
+
+/* Set the text draw state: colour, layer, three scales, then func_002A58A0(self, a3) and
+ * func_002A58D8(self, t0) (0013e908.c). */
+void cFont_setDrawState(cFont *self, unsigned int colour, int layer, int a3, unsigned int t0,
+                        float scaleX, float f13, float f14);
+void func_002A4FA0(cFont *self);                            /* 002919c0.c */
+void func_002A52E8(cFont *self, unsigned int colour);       /* 00148bd8.c */
+void func_002A58A0(cFont *self, int value);                 /* 002a58a0.c */
+void func_002A58D8(cFont *self, unsigned int v);            /* 001e66c0.c */
+void BuildGifPacket_2A5930(cFont *self);                    /* 00284a90.c */
 
 #endif

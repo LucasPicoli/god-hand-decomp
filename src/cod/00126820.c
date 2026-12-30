@@ -13,7 +13,6 @@
 
 extern void func_002B2438(cMessageWin *win);
 extern unsigned short D_003BD70C;
-extern void cIDBase_resetAnim(void *id);
 extern unsigned int D_007474A8;
 extern int cMessCommon_getCodeSize(int code);
 
@@ -91,10 +90,10 @@ void ScrObj_reset(ScrObj *self) {
     unsigned short i;
     func_00144C90(self);
     for (i = 0; i < SCR_SLOT_NUM; i++) {
-        cIDBase_resetAnim(&self->slot[i]);
+        cIDBase_resetAnim(&self->slot[i].id);
     }
-    cIDBase_resetAnim(&self->extraA);
-    cIDBase_resetAnim(&self->extraB);
+    cIDBase_resetAnim(&self->extraA.id);
+    cIDBase_resetAnim(&self->extraB.id);
     SCR_STORE(short, self->unk41E, 0);
     SCR_STORE(short, self->unk420, 0);
     SCR_STORE(int, self->unk90, 0);
