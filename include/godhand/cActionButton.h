@@ -33,7 +33,7 @@ typedef struct cActionButtonEnt {
     struct cActionButtonEnt *next;      /* 0x04 */
     char unk08[4];
     int unk0C;                          /* 0x0C */
-    int unk10;                          /* 0x10 callback */
+    void (*unk10)();                    /* 0x10 callback */
     int unk14;                          /* 0x14 callback argument */
     int priority;                       /* 0x18 */
     int life;                           /* 0x1C */
@@ -57,6 +57,15 @@ typedef struct cActionButton {
     char head[0x10];                    /* 0xF4 entry list heads */
     cActionButtonEnt ent[8];            /* 0x104 */
 } cActionButton;
+
+extern cActionButton D_00568288;        /* the action button manager */
+
+/* Take a free entry of self and fill it; handler is the callback stored at unk10, a5 its
+ * argument. Nothing happens when every entry is in use. */
+void cActionButton_set(cActionButton *self, int priority, int life, int a3, void (*handler)(),
+                       int a5, int kind);
+/* The jump-down button's handler: puts the player in mode 0x32 while up, free and not caught. */
+void func_002DCCD0(void);
 
 extern int ReturnOne_1F6FA0(cActionButtonEnt *ent);
 extern void BlendSetup_load(void *anim, int *cmdTbl, unsigned short *idTbl,

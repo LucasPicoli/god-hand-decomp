@@ -84,7 +84,9 @@ typedef struct pl00 {
                                          * and stores it here (0x17D9A0), and
                                          * PenClothMove moves the player's cloth
                                          * by it (0x10437C) */
-    char unk660[0x674 - 0x660];
+    cVec jumpPos;                       /* 0x660 where the jump-down starts, set by
+                                         * SetActionJumpDown (0x2DCC6C) */
+    float jumpAngle;                    /* 0x670 and the heading it faces (0x2DCC8C) */
     float clothPush;                    /* 0x674 how far PenClothMove pushes the
                                          * player's cloth away from pos in XZ each
                                          * step (0x1043DC); for a cloth with
@@ -153,6 +155,8 @@ typedef char pl00_chk_timer[((int)&((pl00 *)0)->comboTimer == 0x1616) ? 1 : -1];
 typedef char pl00_chk_comboSlot[((int)&((pl00 *)0)->comboSlot == 0x5E0) ? 1 : -1];
 typedef char pl00_chk_held[((int)&((pl00 *)0)->held == 0x640) ? 1 : -1];
 typedef char pl00_chk_clothCarry[((int)&((pl00 *)0)->clothCarry == 0x650) ? 1 : -1];
+typedef char pl00_chk_jumpPos[((int)&((pl00 *)0)->jumpPos == 0x660) ? 1 : -1];
+typedef char pl00_chk_jumpAngle[((int)&((pl00 *)0)->jumpAngle == 0x670) ? 1 : -1];
 typedef char pl00_chk_clothPush[((int)&((pl00 *)0)->clothPush == 0x674) ? 1 : -1];
 typedef char pl00_chk_stepScale[((int)&((pl00 *)0)->stepScale == 0x15C0) ? 1 : -1];
 typedef char pl00_chk_1620[((int)&((pl00 *)0)->unk1620 == 0x1620) ? 1 : -1];
@@ -184,6 +188,8 @@ int ComboObj_startNext(pl00 *self);
  * reached the set's size. */
 int func_0012C000(pl00 *self, unsigned int set);
 
+/* 1 when bit 0x400000 of the flag word at 0x15F4 is set, else 0 (000000.c). */
+int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(pl00 *self);
 /* 1 when bit 0x1000 of the flag word at 0x15F4 is set, else 0. */
 int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self);
 /* 1 when bit 0x100000 of the flag word at 0x15F4 is set, else 0. */

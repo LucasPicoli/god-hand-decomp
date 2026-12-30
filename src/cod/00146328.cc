@@ -10,8 +10,6 @@ extern "C" {
 #include "godhand/newlibString.h"
 #include "godhand/sceVu0.h"
 
-#define SCR_FAN_VTX_NUM 0x21
-
 /* In phase 2 (retail 0x146370): draws extraA, then a fan of 33 vertices round the centre c
  * = (posX + 1.0, posY) of extraA's entry 0 (0x1463C4..0x146434): c, c + (0, -26.0), and 31
  * more, the offset turned by timer * 6.284 / D_003BD70C / 31 each time and scaled by 0.9 in

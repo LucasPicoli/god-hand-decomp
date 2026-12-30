@@ -34,6 +34,7 @@ typedef struct cScrSpriteDraw {
  * (x, y, depth, 1.0), where the depth is the draw state's clip value. */
 #define SCR_BASE_HEIGHT  448.0f         /* layout height the draw coordinates assume */
 #define SCR_PKT_TAG      0x3001D        /* GS TEST_1 value written into the returned packet */
+#define SCR_FAN_VTX_NUM  0x21           /* points of a level arc: the centre and 32 round it */
 
 /* One sprite record: which texture, its texel window, and its size. */
 typedef struct cScrSprite {

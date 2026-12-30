@@ -47,7 +47,7 @@ typedef char cCockGameOver_size_check[sizeof(cCockGameOver) == 0x3A0 ? 1 : -1];
 /* Restart the panel: go to step 0 and set up both displays' entries (0013d400.c). */
 void func_0013D400(cCockGameOver *self);
 /* One frame of the panel: run its step and move it (0013d540.c). */
-void func_0013D540(void *self);
+void func_0013D540(cCockGameOver *self);
 /* Draw the panel: the second display only while the save flag 0x04000000 is set (0013dae0.c). */
 void func_0013DAE0(void *self);
 /* Load both displays from id resource 1 (items 3 and 0x20) and go to step 0.

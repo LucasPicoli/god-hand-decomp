@@ -8,6 +8,7 @@
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibString.h"
 #include "godhand/cIDBase.h"
+#include "godhand/cSubScrMenu.h"
 #include "godhand/sftim.h"
 #include "godhand/sceMpeg.h"
 #include "godhand/sif.h"
@@ -266,8 +267,6 @@ int func_003B1E68(int a0, int a1, int a2) {
 	}
 	return 1;
 }
-
-void func_001661D8(void *a0);
 
 __attribute__((section(".text.func_00165E88")))
 void func_00165E88(void *a0) {

@@ -1,3 +1,4 @@
+#include "godhand/cArea.h"
 #include "godhand/cOmBase.h"
 
 /* 1 when pt lies inside the quad a-b-c-d on the XZ plane. */

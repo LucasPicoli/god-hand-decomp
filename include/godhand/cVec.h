@@ -249,6 +249,21 @@
         }                                                       \
     }
 
+/* cVec r = *a + *b; (operator+ constructing r: a copy of *a in tmp_ with *b added in place,
+ * read back through a pointer to tmp_ formed before the load, 0x1F86B4). */
+#define CVEC_INIT_ADD(r, a, b)                                  \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *b_ = (b);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VADD_XYZ_IP(&tmp_, 0, b_);                          \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
 /* cVec r = *a - *b; (operator- constructing r through the return slot, xyz) */
 #define CVEC_INIT_SUB(r, a, b)                                  \
     {                                                           \
@@ -293,6 +308,20 @@
         VU0_SQC2_MEM(4, &tmp_, 0);                              \
         VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_);                       \
         VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* cVec r = *a * s; as CVEC_INIT_MUL_S, read back through a pointer to tmp_, with s read after
+ * the copy of *a (0.25 is loaded at 0x1F8718, after the sqc2 at 0x1F8714). */
+#define CVEC_INIT_MUL_S_LATE(r, a, s)                           \
+    {                                                           \
+        cVec *a_ = (a);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VSCALE_XYZ_MEM(&tmp_, 0, s);                        \
+        VU0_LQC2(4, t_, 0);                                     \
         VU0_SQC2_MEM(4, &(r), 0);                               \
     }
 

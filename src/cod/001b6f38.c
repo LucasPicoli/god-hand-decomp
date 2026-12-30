@@ -42,14 +42,15 @@ void ReleaseField6ECByTag564_26B1E8(void *a0)
 /* Take a free entry and set its life, kind, flags and priority, then let
  * the manager sort it in by priority. */
 __attribute__((section(".text.cActionButton_set")))
-void cActionButton_set(cActionButton *self, int priority, int life, int a3, int a4, int a5, int kind)
+void cActionButton_set(cActionButton *self, int priority, int life, int a3, void (*handler)(),
+                       int a5, int kind)
 {
     cActionButtonEnt *ent = func_001F7798(self);
     if (ent != 0) {
         ent->life = life;
         ent->unk20 = a3;
         ent->flags |= ACTBTN_ENT_USED;
-        ent->unk10 = a4;
+        ent->unk10 = handler;
         ent->unk14 = a5;
         ent->kind = kind;
         ent->priority = priority;

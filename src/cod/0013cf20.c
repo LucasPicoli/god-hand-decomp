@@ -82,8 +82,6 @@ int Level_rollChance(int unused, int level)
     return Rnd() % tbl.w[level] == 0;
 }
 
-extern char D_00568288[];               /* the cActionButton manager */
-
 /* Offsets of entry words the header does not name yet. */
 #define ACTBTN_ENT_UNK0C  0xC
 #define ACTBTN_ENT_UNK2C  0x2C
@@ -93,7 +91,7 @@ extern char D_00568288[];               /* the cActionButton manager */
 __attribute__((section(".text.cActionButtonEnt_reset")))
 void cActionButtonEnt_reset(cActionButtonEnt *self)
 {
-    func_001F7820(D_00568288, self);
+    func_001F7820(&D_00568288, self);
     self->flags &= ~ACTBTN_ENT_USED;
     ACTBTN_ENT_WORD(self, ACTBTN_ENT_UNK0C) = 1;
     self->life = ACTBTN_DEFAULT_LIFE - 1;

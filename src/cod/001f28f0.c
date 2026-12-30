@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/CustomIDWork.h"
 
-extern void CustomIDWork_Main(void *a0);
 
 /* One frame of the coliseum battle's id screen: its three animations, then the works and the
  * display of each half. */

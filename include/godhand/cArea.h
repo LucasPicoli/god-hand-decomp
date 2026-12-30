@@ -13,6 +13,8 @@
 #ifndef GODHAND_CAREA_H
 #define GODHAND_CAREA_H
 
+#include "godhand/cVecType.h"
+
 #define CAREA_TYPE_QUAD    1
 #define CAREA_TYPE_CIRCLE  2
 
@@ -33,10 +35,8 @@ typedef struct cArea {
 
 typedef char cArea_size_check[sizeof(cArea) == 0x30 ? 1 : -1];
 
-/* A 4-float vector as VU0 sees it: the hit test passes corners as float[4]. */
-typedef struct cAreaVec4 {
-    float x, y, z, w;
-} cAreaVec4;
+/* 1 when pt (x, y, z) lies inside the quad a-b-c-d on the XZ plane. */
+int func_001573C8(float *pt, cVec *a, cVec *b, cVec *c, cVec *d);
 
 /* 1 if the area holds the point pt (x, y, z). */
 int cArea_HitCheck_1F83E8(cArea *self, float *pt);

@@ -53,7 +53,10 @@ typedef struct cSubScrMenu {
     cIDBaseObj items;                               /* 0x180 */
     char unk1C8[0x1D0 - 0x1C8];
     cIDBaseEnt *itemEnt[SUBSCR_MENU_ITEM_NUM];      /* 0x1D0 god items 0..5, reel items 7..12 */
-    char unk21C[0x230 - 0x21C];
+    char unk21C[0x220 - 0x21C];
+    float levelProgress;                            /* 0x220 from cCoreSave_getLevelProgress
+                                                     * (0x1663D0) */
+    char unk224[0x230 - 0x224];
     cIDBaseObj level;                               /* 0x230 */
     char unk278[0x280 - 0x278];
     cIDBaseEnt *levelEnt[SUBSCR_MENU_LEVEL_NUM];    /* 0x280 */
@@ -67,6 +70,8 @@ typedef struct cSubScrMenu {
     signed char stageNum;                           /* 0x2A4 stages open */
 } cSubScrMenu;
 
+typedef char cSubScrMenu_progress_check[(int)&((cSubScrMenu *)0)->levelProgress == 0x220
+                                        ? 1 : -1];
 typedef char cSubScrMenu_data_check[(int)&((cSubScrMenu *)0)->data == 0x298 ? 1 : -1];
 typedef char cSubScrMenu_stageNum_check[(int)&((cSubScrMenu *)0)->stageNum == 0x2A4 ? 1 : -1];
 
@@ -79,5 +84,8 @@ extern char D_0041F6A0[];
 
 /* Free the kept file, read `name` into it again and wait for the read. */
 void FileHolder_reload(cSubScrMenu *self, const char *name);
+
+/* Draw the level progress arc and the three displays (001661d8.cc). */
+void func_001661D8(cSubScrMenu *self);
 
 #endif
