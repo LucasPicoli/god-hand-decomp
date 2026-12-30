@@ -1,9 +1,9 @@
 #include "godhand/cCockGameOver.h"
 #include "godhand/cIDBase.h"
 #include "godhand/CustomIDWork.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void CustomIDWork_Initialize(CustomIDWork *cw, cIDBaseEnt *w);
-extern void CustomIDWork_SetDisp(CustomIDWork *cw, int on);
 
 __attribute__((section(".text.func_0013D400")))
 void func_0013D400(cCockGameOver *obj)

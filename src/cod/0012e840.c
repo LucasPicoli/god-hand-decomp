@@ -5,8 +5,8 @@
 #include "godhand/cCollisionScroll.h"
 #include "godhand/cCamManager.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
 extern int cCamManager_isCk_CamClass(void *mgr, int cls);
 extern void func_001325A0(void *self, cVec *pos);
 

@@ -5,9 +5,9 @@
 #include "godhand/gameWork.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cEvent.h"
+#include "godhand/cutCmd.h"
 
 extern unsigned int cEvent_getCutNo();
-extern float cEvent_getCutFrame();
 extern void func_001C0450(cGameObj *self);
 extern int D_00423E48;
 #include "godhand/objField.h"

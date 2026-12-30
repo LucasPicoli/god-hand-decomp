@@ -6,8 +6,8 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
+#include "godhand/debugPrint.h"
 
-extern void printf_2E0DA8(int x, int y, int a2, int a3, char *fmt, ...);
 extern void func_002D9458(void *dst, void *src);
 extern void *sceSifAllocIopHeap(int size);
 extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);

@@ -4,7 +4,6 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00Fn.h"
-extern int moveMotion(void *a0);
 extern void func_0012C540(void *a0, int a1);
 
 /* sn-2.95.3-136 candidate. */

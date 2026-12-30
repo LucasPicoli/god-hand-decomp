@@ -6,10 +6,8 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern unsigned int D_00747A24;
+#include "godhand/player.h"
+#include "godhand/gameWork.h"
 
 __attribute__((section(".text.func_00103370")))
 void func_00103370(void *a0)

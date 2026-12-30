@@ -3,8 +3,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
 #include "godhand/cMessDrawFont.h"
+#include "godhand/cEmManage.h"
 
-extern float cEmManage_GetSpeedRate(void *manager);
 extern unsigned short GetField_BEE_2B1290(void);
 extern int cOl30_SetInitialPosition(void *self, void *dst, void *pos);
 
@@ -28,8 +28,6 @@ void InitRec_start(InitRec *self, int src, int param)
     self->src = src;
     self->state = 2;
 }
-
-extern int D_005864F0;                  /* enemy manager */
 
 /* An object with a countdown past cOmBase. */
 typedef struct CountdownObj {

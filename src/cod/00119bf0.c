@@ -1,12 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern unsigned char D_005864F0[];
 extern int D_007474A8;
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern float Adjust_theta(float f12);
-extern int moveMotion(void *a0);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -17,6 +12,8 @@ extern int moveMotion(void *a0);
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCamera.h"
 
 
 

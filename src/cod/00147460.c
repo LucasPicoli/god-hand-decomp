@@ -3,11 +3,11 @@
 #include "godhand/stageSet.h"
 #include "godhand/cIDBase.h"
 #include "godhand/drawQueue.h"
+#include "godhand/cObj21C0.h"
 
 extern void func_00155AE8(int pkt, int id, int buf);
 extern char D_0041DCC8[];
 extern void __builtin_delete(void);
-extern int D_00747A34;
 
 __attribute__((section(".text.ForwardIfStateActive_147460")))
 void ForwardIfStateActive_147460(char *a0) {

@@ -6,6 +6,7 @@
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/gameWork.h"
 
 extern unsigned int D_00747A84[];
 extern cMc D_005E6900;
@@ -14,7 +15,6 @@ extern void cMc_DllLoad(cMc *self, int pump);
 extern void cMc_DllRelease(cMc *self);
 extern void func_002D5958(void *task, void *fn);
 extern void func_0030DA08(void);
-extern int D_00747A78;
 extern void cCamera__calcRotation(cVec *out, void *self, void *a, void *b);
 extern void ScrollObj_advanceScroll(void *self);
 

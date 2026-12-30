@@ -1,7 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void SetCustomIDDispOneOrAll_1F29C0(void *, int, int);
 extern void *InitFields_1B6E90(void *a0);
 extern int D_00428928;
 extern void func_00380E88(void *, void *, void *);

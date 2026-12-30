@@ -2,6 +2,7 @@
  * fade in colour 0 on every part, then colour 1 on the second part's third entry, then stop. */
 #include "godhand/cIDBase.h"
 #include "godhand/globals.h"
+#include "godhand/cIDBaseScreen.h"
 
 typedef struct EffPartSlot {
     cIDBaseEnt *a;            /* 0x00 */
@@ -24,8 +25,6 @@ typedef struct EffPartObj {
     short f41E;                 /* 0x41E */
     short step;                 /* 0x420 */
 } EffPartObj;
-
-extern float D_0041E880[];
 
 __attribute__((section(".text.func_00145FC8")))
 void func_00145FC8(EffPartObj *self)

@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern unsigned int D_004A5D80[];
+#include "godhand/mdlPkt.h"
 
 __attribute__((section(".text.func_00155BE8")))
 void func_00155BE8(char *arg0, int arg1, int arg2) {

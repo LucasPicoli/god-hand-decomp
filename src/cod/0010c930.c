@@ -10,15 +10,12 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
 #include "godhand/gameWork.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
 extern void cPlCamera_setCamUpdate(struct cPlCamera *self, int snap);
-extern int moveMotion(void *a0);
 extern void cEm00_startJumpSetup(void *a0);
-extern unsigned char D_005864F0[];
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern void *Getplayer(void);
 
 /* sn-2.95.3-136 matched TU. */
 

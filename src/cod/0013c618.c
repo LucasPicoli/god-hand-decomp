@@ -4,6 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cOmBase.h"
+#include "godhand/StageBuf.h"
 
 __attribute__((section(".text.ClearBytesAt74And79To7C_13C618")))
 void ClearBytesAt74And79To7C_13C618(char *a0) {
@@ -224,8 +225,6 @@ int Forward35F900_346BF8(void){ return SFX_Finish(); }
 
 __attribute__((section(".text.Forward35F970_346C18")))
 int Forward35F970_346C18(void){ return SFX_Create(); }
-
-extern void SFX_Destroy(int a0);
 
 __attribute__((section(".text.Forward35FB88_346C30")))
 void Forward35FB88_346C30(int a0) {

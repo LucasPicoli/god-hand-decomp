@@ -9,11 +9,8 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
 #include "godhand/cOmBaseFn.h"
+#include "godhand/cCamera.h"
 
-extern int  moveMotion(void *a0);
-extern float capVu0Atan2(float y, float x);
-extern float Turn_dest_dir(float f12, float f13, float f14);
-extern float Adjust_theta(float f12);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void StunObj_startStun(void *a0);
 extern void func_001B48E0(void *a0);

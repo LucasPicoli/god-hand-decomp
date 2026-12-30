@@ -9,13 +9,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/cEmManage.h"
 
-extern unsigned char D_005864F0[];
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_0012CC70(void *a0);
-extern void cEmManage_SetSpeedRate(void *a0, float f12);
 extern void FreeFieldObject_1267F8(void *a0);
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_00114608")))
 void func_00114608(void *a0)

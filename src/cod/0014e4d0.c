@@ -1,8 +1,8 @@
 #include "godhand/cModel.h"
+#include "godhand/cModelFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern cModelNode *cModel_getMeshPtr(cModel *self, int idx);
 extern void func_00149220(cModelNode *node, float f);
 
 /* Scroll the texture of every mesh node by f. */

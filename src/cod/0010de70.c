@@ -7,8 +7,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
-extern int  moveMotion(void *a0);
-
 
 struct VtEnt { short delta; short index; void *pfn; };
 

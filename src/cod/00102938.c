@@ -9,14 +9,14 @@
 #include "godhand/cObj.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
+#include "godhand/cScrSpriteDraw.h"
+#include "godhand/player.h"
+#include "godhand/cCamera.h"
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
 
 float step, float start, int flags);
 
-extern unsigned int fptoui(float f);
-extern void *Getplayer(void);
-extern float Adjust_theta(float f12);
 extern void func_001034E0(void *a0);
 
 /* Phase 2: start the stored motion and play it while turning the model toward

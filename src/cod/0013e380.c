@@ -7,10 +7,10 @@
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
 #include "godhand/newlibString.h"
+#include "godhand/cObj21C0.h"
 
 extern void func_002B2580(char *self);
 extern void cSndSeTrack_switchSoundData(char *self);
-extern int D_00747A34;
 
 /* Slot1 end-of-game stage: on the first call run the end hook, then flag the game as over. */
 #define SLOT_STEP(s)     (*(int *)((s) + 0x08))

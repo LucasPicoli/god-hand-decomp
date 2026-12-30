@@ -7,9 +7,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/globals.h"
 #include "godhand/cModelFn.h"
+#include "godhand/capVu0.h"
 
 extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
-extern float capVu0LengthSq(void *v);
 
 #define EM_NO_TEX_SWAP      0x251
 #define EM_FLAGS2_SWAPPED   0x10

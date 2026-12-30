@@ -1,14 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float capVu0Atan2(float y, float x);
-extern float Adjust_theta(float f12);
-extern void *Getplayer(void);
 #include "godhand/cSnd.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
-extern int moveMotion(void *a0);
-extern int D_00747A24;
+#include "godhand/capVu0.h"
+#include "godhand/cCamera.h"
+#include "godhand/player.h"
+#include "godhand/gameWork.h"
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"

@@ -10,11 +10,10 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 /* sn-2.95.3-136 matched TU. */
 
 extern int func_002DDAB0(void *a0, int a1, float f);
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 extern void func_001034E0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 

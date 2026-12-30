@@ -10,9 +10,9 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/adxbObj.h"
 #include "godhand/ADXStm.h"
+#include "godhand/eeKernel.h"
 
 extern int D_00747A0C;
-extern char D_00468CF0[];
 
 /* cygnus-2.96 */
 __attribute__((section(".text.CasinoWork_SetWarmUpRoom")))

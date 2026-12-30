@@ -11,8 +11,7 @@
 #include "godhand/cObjBase.h"
 #include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
-
-extern void *Getplayer(void);
+#include "godhand/player.h"
 
 /* Build the view matrix: take the eye and the target through the model
  * matrix, find the view direction (target minus the untransformed eye) and

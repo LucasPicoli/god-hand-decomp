@@ -2,11 +2,11 @@
  * and places it at pos. */
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
+#include "godhand/capVu0.h"
 typedef float Mtx44[4][4];
 typedef float Vec4[4];
 
 extern float D_003C3C40[4][4];
-extern float capVu0Atan2(float y, float x);
 extern void func_0030A650(void *dst, void *src, float rx);
 extern void sceVu0TransposeMatrix(void *dst, void *src);
 

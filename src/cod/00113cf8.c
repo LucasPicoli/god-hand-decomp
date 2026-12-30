@@ -1,8 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
 extern void Owner_spawnEffect(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/motion.h"
@@ -10,10 +7,7 @@ extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObj.h"
 #include "godhand/pl00.h"
-extern int moveMotion(void *a0);
-
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
-extern int D_005864F0;
+#include "godhand/cEmManage.h"
 
 __attribute__((section(".text.func_00113CF8")))
 void func_00113CF8(void *a0)

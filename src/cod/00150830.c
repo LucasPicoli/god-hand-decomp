@@ -6,8 +6,8 @@
 #include "godhand/mtx.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/roomStart.h"
 
-extern char D_00583EC0[];
 extern void cDoor_aimJump();
 extern void func_001FFF30();
 extern void cRelSys_loadSlot(void *, int);

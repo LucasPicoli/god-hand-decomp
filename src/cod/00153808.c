@@ -7,8 +7,7 @@
 #include "godhand/mtx.h"
 #include "godhand/heapArena.h"
 #include "godhand/cModelSetup.h"
-
-extern unsigned int D_00747A34;
+#include "godhand/cObj21C0.h"
 
 /* Aim one IK link: put the part on the model's matrix, pull its position onto `target`, then rebuild its local matrix from the parent's inverse. */
 __attribute__((section(".text.cModel_aimIkPart")))

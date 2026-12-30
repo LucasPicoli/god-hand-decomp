@@ -8,16 +8,11 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
 #include "godhand/cEm00.h"
-
-extern unsigned char D_005864F0[];
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern int moveMotion(void *a0);
-
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
 
 __attribute__((section(".text.func_0011A2C0")))
 void func_0011A2C0(void *a0)

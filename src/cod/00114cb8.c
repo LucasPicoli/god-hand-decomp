@@ -11,7 +11,6 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
 
-extern int moveMotion(void *a0);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_0012A8D8(void *a0);

@@ -5,8 +5,7 @@
 #include "godhand/vu0.h"
 #include "godhand/angle.h"
 #include "godhand/sceVu0.h"
-
-extern int D_005CAFF0;                  /* the camera manager's live camera */
+#include "godhand/cCamManager.h"
 
 #define PLCAM_FOV_SET  31.0f
 #define PLCAM_UPDATE_OFS 0x51C         /* cleared word; only a raw store matches (aliases D_005CAFF0) */

@@ -10,14 +10,10 @@
 #include "godhand/rand.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/effectPos.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cCamera.h"
 
-extern int moveMotion(void *a0);
-extern unsigned char D_005864F0[];
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern float Adjust_theta(float f12);
-extern void cEmManage_SetSpeedRate(void *a0, float f12);
 
 __attribute__((section(".text.func_00278690")))
 void func_00278690(void *a0)

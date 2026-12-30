@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 */
 #include "include_asm.h"
+#include "godhand/mtx.h"
 
 #include "godhand/cGameObj.h"
 #include "godhand/cCamera.h"
@@ -8,8 +9,6 @@
 
 #define HOLD_FACE_TARGET  0
 #define HOLD_FACE_HOLDER  1
-
-extern void MtxInitRotY(void *mtx, float angle);
 
 /* dst = m * v, through a work copy. */
 static __inline__ void cVec_transform(cVec *dst, cVec *v, float *m)
