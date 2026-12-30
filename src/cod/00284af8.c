@@ -14,6 +14,7 @@
 #include "godhand/vecInline.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
 
 /* The address of record off of the enemy's data pack, as a motion or its sequence. */
 #define EMA2_MOTION(self, off)  ((char *)EM_RES_REC(EM_RES(&(self)->base), off))
@@ -21,12 +22,8 @@
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
                          float step, float start, int flags);
-extern void cModel_calcParts(cModel *self);
-extern void IK_InverseKinematics(void *ik, void *self);
-extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
-extern cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
 extern char D_00448A08[];               /* "z_mask00" */
 extern char D_00448A18[];               /* "z_mask01" */
 extern char D_00448A28[];               /* "RH_00" */

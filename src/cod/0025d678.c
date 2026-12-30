@@ -7,9 +7,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
-extern int moveMotion(void *a0);
-extern float fRand1_1(void);
-extern float fRand0_1(void);
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 

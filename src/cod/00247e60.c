@@ -8,7 +8,6 @@
 #include "godhand/cObj.h"
 #include "godhand/cObjBaseFn.h"
 
-extern int moveMotion(void *a0);
 extern void func_00275DA8(void *a0);
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,

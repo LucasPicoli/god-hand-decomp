@@ -9,13 +9,10 @@
 #include "godhand/player.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/cModelFn.h"
 
-extern void cModel_calcParts(cModel *self);
-extern void IK_InverseKinematics(void *ik, void *self);
-extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
-extern cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
 extern void pl01__SetParent(void *a0, void *a1, int a2);
 extern void func_00283BE8(char *p, char *q, int idx);
 extern void cEm53_SetParent(char *p, char *q, int idx);

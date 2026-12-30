@@ -1,10 +1,6 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
-
-/* sn-2.95.3-136 matched TU. */
-
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 

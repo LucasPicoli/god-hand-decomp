@@ -2,8 +2,8 @@
 #include "godhand/cDataManager.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cEvent.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
 extern void pl00_reset(void *p);
 extern int D_00586B30[];
 

@@ -6,11 +6,9 @@
 #include "godhand/rand.h"
 #include "godhand/drawQueue.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
 
 /* Phase machine on the step byte, 223 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * ForwardAnimParamPairByIndex_27EA50, func_002A8578, moveMotion, cObjBase_addNullSpeed_Rotation,

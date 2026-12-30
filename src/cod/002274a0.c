@@ -5,8 +5,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
 
-extern int moveMotion(void *a0);
-
 /* sn-2.95.3-136 matched TU. */
 
 

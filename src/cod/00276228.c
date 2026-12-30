@@ -4,10 +4,8 @@
 #include "godhand/cModel.h"
 #include "godhand/cEm00.h"
 #include "godhand/vecInline.h"
+#include "godhand/cModelFn.h"
 
-extern void cModel_calcParts(cModel *self);
-extern void IK_InverseKinematics(void *ik, void *self);
-extern void cModel_calcWorldParts(cModel *self);
 extern void func_001CF3A8(cOmWeapon *self);
 extern void func_001C2378(char *self);
 extern void func_0027D300(char *self);

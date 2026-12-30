@@ -10,9 +10,6 @@
 #include "godhand/cEm00Fn.h"
 #include "godhand/cObjBase.h"
 
-
-extern int moveMotion(void *a0);
-
 #define SEL(hi, lo)                                                            \
     if ((*(unsigned short *)(s1 + 0x3AC) & 0x200) != 0) {                      \
         int b_ = *(int *)(s1 + 0x304);                                         \

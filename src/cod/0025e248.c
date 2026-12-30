@@ -5,11 +5,9 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
+#include "godhand/rand.h"
 extern void func_00281560(int a0, int a1);
 extern void func_00283438(int a0, int a1);
-extern int moveMotion(void *a0);
-extern float fRand1_1(void);
-extern float fRand0_1(void);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

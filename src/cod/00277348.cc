@@ -8,10 +8,8 @@ extern "C" {
 #include "godhand/cDamageManage.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cModelFn.h"
 
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcParts(cModel *self);
-extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 
 /* This unit's view of the NPC enemy (no class name in retail). */

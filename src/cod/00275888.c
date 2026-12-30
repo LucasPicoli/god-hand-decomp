@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 */
 #include "include_asm.h"
+#include "godhand/cCollisionSolid.h"
 
 #include "godhand/cGameObj.h"
 #include "godhand/sceVu0.h"
@@ -7,9 +8,6 @@
 
 #define EYE_HEIGHT      0.5f
 #define LINE_HIT_MASK   0x124
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* Nonzero when something blocks the line from the object's eye to dist ahead of it. */
 __attribute__((section(".text.func_00275888")))

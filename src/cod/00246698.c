@@ -6,7 +6,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
 extern void func_002744E0(void *a0);
 extern void func_001D0340(void *a0);
 extern void func_001D0408(void *a0);

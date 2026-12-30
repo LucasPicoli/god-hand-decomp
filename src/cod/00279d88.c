@@ -3,6 +3,7 @@
 #include "godhand/cModel.h"
 #include "godhand/cEm00.h"
 #include "godhand/vu0.h"
+#include "godhand/cModelFn.h"
 
 #define EMSETUP_EMNO        0x23F
 #define EMSETUP_TURN_RATE   0.02f
@@ -18,9 +19,6 @@ typedef struct EmPlace {
 } EmPlace;
 
 extern int func_00279F68(char *a0);
-extern void cModel_calcParts(cModel *self);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(cModel *self);
 extern void cParts_setRotationOrder(char *arg0, int arg1);
 
 /* Set up enemy 0x23F: load its model, place the parts at the origin and turn its collision on. */

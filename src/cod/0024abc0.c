@@ -5,7 +5,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 
-extern int moveMotion(void *a0);
 extern void func_002DC4B8(void *a0);
 extern void func_0026DB00(void *a0, int a1, int a2);
 

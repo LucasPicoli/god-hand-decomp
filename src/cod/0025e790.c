@@ -4,12 +4,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/effectPos.h"
+#include "godhand/cDamageUnit.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
 extern void Obj0000_Set_Bytes_2F4_2F7_2F5_2F6_27DCD0(int a0, int a1);
-extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 

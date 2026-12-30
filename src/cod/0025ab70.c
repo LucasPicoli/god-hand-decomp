@@ -8,8 +8,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 
-extern int moveMotion(void *a0);
-
 __attribute__((section(".text.cEm00_stepMotionThenTimedEnd")))
 void cEm00_stepMotionThenTimedEnd(cEm00 *self)
 {

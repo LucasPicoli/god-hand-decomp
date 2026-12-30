@@ -6,9 +6,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/rand.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 candidate TU. */
 

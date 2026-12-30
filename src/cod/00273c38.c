@@ -2,14 +2,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
+#include "godhand/cCollisionSolid.h"
 
 #define EYE_HEIGHT      0.5f
 #define EYE_REACH       -6.0f
 #define EM_NO_BLIND_LO  0x220
 #define EM_NO_BLIND_HI  0x223
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* Nonzero when nothing blocks the line from the enemy's eye to a point ahead of it. */
 __attribute__((section(".text.func_00273C38")))

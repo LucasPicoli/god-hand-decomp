@@ -11,7 +11,6 @@
 #define PITCH_MIN        0.01f   /* smaller pitches snap to 0 */
 
 extern float Pos_probeGroundBelow(cVec *pos);
-extern float capVu0Atan2(float y, float x);
 
 /* Tilt the body to the slope of the ground under the front and the back of it. */
 __attribute__((section(".text.func_0026EB20")))

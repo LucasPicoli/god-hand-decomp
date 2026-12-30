@@ -11,6 +11,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
 
 #define MOVE_F_PART_B     0x8000        /* moveFlags: show part B rather than part A */
 #define PART_F_HIDE       1             /* bit of a part's flag word at 0x380 */
@@ -23,9 +24,6 @@
 
 extern void func_00278570(char *self);
 extern void func_00279B20(char *self);
-extern void cModel_calcParts(cModel *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(cModel *a0);
 
 __attribute__((section(".text.func_00278390")))
 void func_00278390(cEm00 *self)

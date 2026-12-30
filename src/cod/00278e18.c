@@ -8,8 +8,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 
-extern int moveMotion(void *a0);
-
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 

@@ -4,9 +4,8 @@
  * get-up motion, step 1 and 3 wait for it to end. */
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
+#include "godhand/player.h"
 
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 extern void func_00281470(int a0, unsigned char a1);
 
 

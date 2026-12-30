@@ -7,8 +7,6 @@
  * the 0x1346C8/0x134608 handler, then a +0x2F6 phase machine (record fields
  * 0x168/0x16C, mode 3) stepping moveMotion.  sn-2.95.3-136. */
 
-extern int moveMotion(void *a0);
-
 /* Phase machine on the step byte, 2 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, moveMotion. */
 __attribute__((section(".text.func_002880C8"))) void func_002880C8(cEma2 *self)

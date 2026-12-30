@@ -6,13 +6,9 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
-
-extern void func_002A8578(void *a0, int a1, int a2, int a3, float f, int a5, int a6);
-extern int moveMotion(void *a0);
-extern void func_002705D8(void *a0);
-extern void *Getplayer(void);
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
+#include "godhand/motion.h"
+#include "godhand/player.h"
+#include "godhand/cCollisionSolid.h"
 
 #define FRAME ((char *)va - 0x30)
 

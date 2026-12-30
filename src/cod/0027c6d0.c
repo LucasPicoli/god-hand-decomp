@@ -7,8 +7,6 @@
  * step moveMotion and reset the 0x2F4..0x2F7 phase block when done.  sn-2.95.3-136.
  * (cSnd_SeCall_2CBA48 declared int-returning so SN keeps the record ptr in v1.) */
 
-extern int moveMotion(void *a0);
-
 /* Phase machine on the step byte, 2 case labels. Calls cSnd_SeCall_2CBA48, func_002A8578,
  * moveMotion. */
 __attribute__((section(".text.func_0027C6D0"))) void func_0027C6D0(cEm00 *self)

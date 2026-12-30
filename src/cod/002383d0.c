@@ -8,11 +8,9 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
 extern int D_007474A8;
-
-extern int Getplayer();
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_002383D0")))
 void func_002383D0(cEm00 *self)

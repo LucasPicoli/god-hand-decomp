@@ -5,6 +5,7 @@
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
 #define THROW_TURN_LIMIT  1.0471976f
 #define THROW_SPEED       0.3f
@@ -16,8 +17,6 @@ typedef struct cEmCarrier {
     char unk5B0[0x700 - 0x5B0];
     cOmWeapon *held;            /* 0x700 the weapon it carries, or 0 */
 } cEmCarrier;
-
-extern void MtxInitRotY(void *a0, float angle);
 
 /* Throws the carried weapon toward the player, turned at most 60 degrees from the enemy's heading. */
 __attribute__((section(".text.func_0026B4E8")))

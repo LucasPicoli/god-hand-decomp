@@ -13,7 +13,6 @@
 #include "godhand/cEm00Fn.h"
 #include "godhand/cGameObjFn.h"
 
-extern int moveMotion(void *a0);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(int a0);
 extern void func_001D0B30(int a0, float a1);
 extern void cEm00_armAttackVolume(void *a0);

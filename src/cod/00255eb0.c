@@ -10,11 +10,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
-
-
-extern int moveMotion(void *a0);
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
+#include "godhand/cCollisionSolid.h"
 
 #define FRAME ((char *)va - 0x30)
 

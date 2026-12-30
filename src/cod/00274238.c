@@ -3,10 +3,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/cGameObj.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 */
-
-extern float fRand0_1(void);
 
 __attribute__((section(".text.func_00274238")))
 void func_00274238(cEm00 *self, unsigned char kind) {

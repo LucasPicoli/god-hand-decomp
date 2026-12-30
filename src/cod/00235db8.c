@@ -3,14 +3,13 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* func_00235DB8, 980 B, sn-2.95.3-136. Wave 2026-08-31 V1 E + block-local base per if/else arm with the argument sums in the arms (x, y at function scope). */
 /* sn-2.95.3-136 matched TU. */
 
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void func_002DB770(void);
 
 #include "godhand/vu0.h"

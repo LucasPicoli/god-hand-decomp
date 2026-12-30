@@ -10,16 +10,13 @@
 #include "godhand/vecInline.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cCamera.h"
 
 #define DEG_TO_RAD        0.017453292f
 
 extern void func_00281B40(char *self);
 extern void func_00283070(char *self);
-extern void cModel_calcParts(cModel *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(cModel *a0);
-extern float capVu0Sin(float f12);
-extern float Adjust_theta(float angle);
 extern void cModel_ScrollTexture(cModel *a0, float f);
 
 #include "godhand/emPhaseTable.h"

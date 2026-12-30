@@ -6,6 +6,7 @@ extern void LinkObj_callLockOn(void *a0);
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cNode.h"
+#include "godhand/cCollisionSolid.h"
 
 
 
@@ -80,11 +81,6 @@ void func_00280BE0(char *p, char *par, int idx, float *v0p, float *v1p)
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
-
 
 #define FRAME ((char *)v - 0x30)
 

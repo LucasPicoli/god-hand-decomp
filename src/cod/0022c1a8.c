@@ -5,9 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 extern void func_0026BDD0(void *a0, int a1);
 

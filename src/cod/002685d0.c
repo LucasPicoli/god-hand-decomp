@@ -1,18 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern int cEmManage_DarkWorldCk(void *a0);
-extern unsigned char D_005864F0[];
-
-/* sn-2.95.3-136 candidate. */
-
-
-
-
-
-
 #include "godhand/vu0.h"
 #include "godhand/effectPos.h"
 #include "godhand/cObjBase.h"
+#include "godhand/cEmManage.h"
 
 
 __attribute__((section(".text.func_002685D0")))

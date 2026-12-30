@@ -8,9 +8,8 @@
 #include "godhand/cCamManager.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
 extern void cCamManager_setPartsCamera(void *cam, int mode);
 extern void cPartsCamera_SetParts(void *parts, void *obj, int a2, int a3);
 

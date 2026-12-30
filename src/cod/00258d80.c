@@ -7,7 +7,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
 extern void func_0026ECD0(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
