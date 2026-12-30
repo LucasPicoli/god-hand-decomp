@@ -1,4 +1,4 @@
-extern int moveMotion(void *);
+#include "godhand/motion.h"
 
 __attribute__((section(".text.func_001CA1F8")))
 void func_001CA1F8(unsigned char *self)

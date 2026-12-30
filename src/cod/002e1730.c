@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern float capVu0Sin(float f12);
-
 #include "godhand/cNode.h"
 #include "godhand/vu0.h"
+#include "godhand/capVu0.h"
 
 struct VtEnt { short delta; short index; void *pfn; };
 

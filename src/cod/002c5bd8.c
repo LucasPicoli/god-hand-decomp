@@ -5,8 +5,6 @@
 #include "godhand/gpPoly.h"
 #include "godhand/gsPacket.h"
 
-extern unsigned int fptoui(float f12);
-
 /* Draw a flat quad at (x, y) of size (w, h) in the packed colour, with the
  * draw state's shift, scales and per-channel colour scales applied. */
 __attribute__((section(".text.cScrSpriteDraw_drawPolyF")))

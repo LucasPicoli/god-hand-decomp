@@ -1,8 +1,8 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sftrnHn.h"
+#include "godhand/adxPly.h"
 
-extern int GuardedCall_00329FD0_329F98(void *hn);
 extern void func_0032A160(void *hn, int *ntime, int *tunit);
 extern int Obj0000_Get_D_003EEA70_360C58(void);
 extern void sfbuf_DestroySjSub(void *sj, int kind);

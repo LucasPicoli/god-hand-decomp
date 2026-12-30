@@ -1,8 +1,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
+#include "godhand/roomStart.h"
 
-extern char D_0061A990[];
 extern void cWorldTime_setGlobalTime(void *wt, unsigned int t);
 extern void func_002D9D48(void *wt, int t);
 

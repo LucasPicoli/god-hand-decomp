@@ -4,21 +4,12 @@
 #include "godhand/vu0.h"
 #include "godhand/heapArena.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/cObj21C0.h"
+#include "godhand/globals.h"
 
-extern int D_00747A34;
 extern void cPlBase(void *self);
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
-
-
-
-
-
-
-extern char D_0041B730[];               /* method table of this class */
-
-
-
 
 /* Allocates and zeroes a 0x14C0-byte player object, runs the cPlBase
  * constructor, sets its method table and zeroes its two vectors. 0 when the

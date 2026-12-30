@@ -2,8 +2,7 @@
 
 #include "godhand/cOmBase.h"
 #include "godhand/capVu0.h"
-
-extern float Adjust_theta(float f12);
+#include "godhand/cCamera.h"
 
 /* sn-2.95.3-136, fp_hazard_rules=mtc1 */
 

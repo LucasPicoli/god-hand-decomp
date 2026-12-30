@@ -2,8 +2,7 @@
 #include "godhand/angle.h"
 #include "godhand/cNode.h"
 #include "godhand/capVu0.h"
-
-extern float Adjust_theta(float a);
+#include "godhand/cCamera.h"
 
 /* Scale the object's rotation by its param record's damping factor, add the drift step per axis, wrap each angle, then store the rotation back. */
 __attribute__((section(".text.cGameObj_dampAndWrapRotation")))

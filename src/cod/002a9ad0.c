@@ -2,9 +2,9 @@
 
 #include "godhand/cHeatSys.h"
 #include "godhand/effectPos.h"
+#include "godhand/player.h"
 
 extern void cHeatSys_UpdateHeatLv(cHeatSys *self);
-extern void *Getplayer(void);
 
 /* Recompute lv (0, 1 or 2) from the cur / max ratio. */
 __attribute__((section(".text.cHeatSys_UpdateHeatLv")))

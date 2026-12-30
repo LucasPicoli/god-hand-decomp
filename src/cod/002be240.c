@@ -2,6 +2,7 @@
  * against the archive directory, DMA the hit into IOP heap and load from there; otherwise load from the path. */
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
+#include "godhand/newlibStdio.h"
 
 typedef struct PackEnt {
     char name[0x10];
@@ -30,7 +31,6 @@ typedef struct ArchiveOwner {
 } ArchiveOwner;
 
 extern char *func_003A93A8(char *s, int c);
-extern int func_003A6A20(char *fmt, ...);
 extern void *sceSifAllocIopHeap(int size);
 extern unsigned int func_003B2148(DmaReq *req, int n);
 extern int SifDmaStat(unsigned int id);

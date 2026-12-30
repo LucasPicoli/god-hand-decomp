@@ -7,11 +7,11 @@
 #include "godhand/cNode.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cCamManager.h"
+#include "godhand/cEmManage.h"
 
 extern void cCamera_getScreenPos(cVec *out, void *camera, cVec *pos);
 extern void LinkObj_callLockOn(void *node);
-extern void *D_005CAFF0;
-extern float cEmManage_GetSpeedRate(void *manager);
 
 #define NODE_LOCKED     0x01000000      /* LockNode.flags: the node is locked on */
 
@@ -41,8 +41,6 @@ void cNode_lockOnScreen(LockNode *node) {
         cNode_setLocalTranslation(&node->base, &orig);
     }
 }
-
-extern int D_005864F0;                  /* enemy manager */
 
 /* An actor that drifts: a velocity pair at 0x630 and 0x674 and a countdown at 0x660 past cOmBase. */
 typedef struct DriftObj {

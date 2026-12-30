@@ -1,12 +1,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern float cEmManage_GetSpeedRate(void *a0);
-extern int moveMotion(void *a0);
-extern int D_005864F0;
 
 /* func_001CB030 — refresh the +0x5A8 speed-rate field from the +0x600 owner, then a
  * 16-phase +0x2F6 machine over record +0x304.  sn-2.95.3-136. */

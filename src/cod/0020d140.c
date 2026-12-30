@@ -2,8 +2,8 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEm00.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
 extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(void *a0);
 
 __attribute__((section(".text.func_0020D140")))

@@ -3,8 +3,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cCamera.h"
 #include "godhand/capVu0.h"
-
-extern cGameObj *Getplayer(void);
+#include "godhand/player.h"
 
 #define NEAR_SQ   0.5f        /* closer than this (squared): counts as in front */
 #define FAR_SQ    2.0f        /* farther than this: not in front */

@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
-extern int Getplayer(void);
 extern void SeEmitter_update(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

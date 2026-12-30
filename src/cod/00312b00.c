@@ -5,7 +5,7 @@
 #include "godhand/FileLoadRec.h"
 #include "godhand/objFactory.h"
 #include "godhand/cModelSetup.h"
-extern cModelNode *cModel_getMeshPtr(cModel *self, int n);
+#include "godhand/cModelFn.h"
 
 __attribute__((section(".text.func_00312B00")))
 cObj *func_00312B00(int id, int dataId)

@@ -6,6 +6,7 @@
 #include "godhand/cMovie.h"
 #include "godhand/globals.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/tim2.h"
 typedef struct {
     int size;
     int f4;
@@ -36,7 +37,6 @@ typedef struct {
 extern void func_003A5DA0(void *dst, void *src, int n);
 extern int mwPlyCalcWorkCprmSfd(void *cp);
 extern void func_002D45B0(cMovieTrack *p, int i);
-extern int Tim2CalcBufWidth(unsigned int a, int w);
 extern int func_00343E28(int *cp);
 extern int mwPlyFxSetLumiPrm(void *h, int a, int b, int c);
 extern void Obj3260_Tramp_00337C00_D1F0(void);

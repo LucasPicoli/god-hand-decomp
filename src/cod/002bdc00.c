@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: func_002BDC00, step a pad vibration sequence (cPadVib). */
 #include "godhand/gameWork.h"
+#include "godhand/padWork.h"
 typedef struct {
     int active;
     unsigned char *motor;
@@ -12,7 +13,6 @@ typedef struct {
     unsigned int accum;
 } PadVibSeq;
 
-extern char D_005E8140[];
 extern int func_002BDDE0(PadVibSeq *self, void *seq, int motor, float t);
 extern int func_002BDD90(PadVibSeq *self);
 extern void classPAD_WORK_Pad_act_set(char *o, unsigned int v, unsigned int w);

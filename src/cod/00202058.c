@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cEm00.h"
+#include "godhand/espSys.h"
 
 extern void func_002A84A8(void *a0);
 extern void espSys_effDataRelease(void *a0, int a1);
 extern void func_0028EB88(void *a0, void *a1);
-extern char D_007419A0[];
 extern char D_004479C8[];
 
 /* sn-2.95.3-136 matched TU. */

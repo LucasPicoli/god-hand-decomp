@@ -4,16 +4,14 @@
 #include "godhand/cVecType.h"
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/ColiseumBattle.h"
+#include "godhand/roomStart.h"
 
-extern unsigned char D_0074748C;        /* pause state, bit 2 = menu open */
 extern void ColiseumEmSelect_close(ColiseumEmSelect *self);
 extern void cScenario_beginRoomJump_2C4548(cScenario *self, int room, float angle, cVec *pos,
                                            int a3, unsigned int t0, int t1);
 
 #define PAUSE_MENU_OPEN    2            /* bit of D_0074748C */
 #define JUMP_FADE          0x80000000
-
-extern ArenaResult D_00568240;
 
 /* Once the menu is open: hand the pick to the scenario, close the arena select and
  * jump to the picked room at its own arrival point. */

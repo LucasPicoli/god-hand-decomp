@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void *Getplayer(void);
-
 #include "godhand/vu0.h"
 #include "godhand/gameWork.h"
+#include "godhand/player.h"
 
 
 

@@ -2,8 +2,7 @@
 #include "godhand/cGame.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
-
-extern unsigned int D_00747A24;
+#include "godhand/gameWork.h"
 
 __attribute__((section(".text.func_002A5998")))
 void func_002A5998(void) {

@@ -5,9 +5,9 @@
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cDvd.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void CustomIDWork_Initialize(void *w, void *id);
-extern void CustomIDWork_SetDisp(void *w, int show);
 extern void func_001D5780(void *self, int n);
 extern void func_001D6A30(void *self, int n);
 extern void func_001D6A50(void *self, int n);

@@ -1,10 +1,9 @@
 #include "godhand/vu0.h"
+#include "godhand/lensFlare.h"
 
 typedef struct {
     char bytes[16];
 } QWord;
-
-extern QWord D_0061B660;
 
 /* Zero the quadword D_0061B660 when type is 0xFFFF and enabled is set. */
 __attribute__((section(".text.func_002F1AA0")))

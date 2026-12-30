@@ -24,7 +24,6 @@ extern void func_002A0C60(char *ctx);
 extern void func_002A10E8(char *ctx);
 extern void func_002A1640(char *ctx);
 extern void func_002A1BF8(char *ctx);
-extern int D_00747A24;                  /* GameWork.flags under its own symbol */
 
 /* Bit 5 of GameWork.flags. Retail tests it as a 64-bit value (dsrl). */
 static __inline__ unsigned long gameFlagBit5(void)
