@@ -31,6 +31,9 @@ void CallWithAndClearField698_12AC28(void *a0);
 void func_0012B928(void *a0);
 /* Set up the parts camera for the player a0. The definition takes a type local to its unit. */
 void func_00124EC0(void *a0);
+/* Show the action button prompt of command 0xB, called each frame while the player can press
+ * it (001347e8.c). */
+void func_002DB7A8(void);
 /* Take a1, scaled by game level and difficulty, off the hp of the player a0; returns the hp. */
 short func_0012C0F8(void *a0, int a1);
 /* Pad vibration of kind a1. a0 isn't read. */

@@ -11,17 +11,6 @@ typedef struct {
     char *parts[64];
 } Owner;
 
-typedef struct {
-    float f[10];
-} TblEnt;
-
-typedef struct {
-    TblEnt a[5];
-    float b[8];
-} Tbl;
-
-
-extern Tbl D_0041F250;
 extern int D_00747A0C;
 extern void cCamera_reset(void *self);
 extern void ClearFields_1614D0(void *self);
@@ -236,7 +225,7 @@ void func_002D58E8(char *self, int arg1, int arg2)
 #define PART(bit, idv, k)                                                   \
     if ((*(int *)(t + 0xC) & (bit)) && n < 2) {                             \
         *(short *)(s->parts[n + 0x2B] + 0x90) = (idv);                      \
-        *(float *)(s->parts[n + 0x2B] + 0x40) = D_0041F250.a[D_00747A0C].f[k]; \
+        *(float *)(s->parts[n + 0x2B] + 0x40) = D_0041F250.lang[D_00747A0C].f[k]; \
         *(int *)(s->parts[n + 0x29] + 0x2C) &= ~0x8000000;                  \
         n++;                                                                \
     }

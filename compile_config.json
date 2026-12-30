@@ -8314,6 +8314,17 @@
       ]
     },
     {
+      "path": "src/cod/00245a18.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0043D490",
+        "D_0043D4B0",
+        "D_0043D4D0",
+        "D_0043D4F0",
+        "D_0043D510"
+      ]
+    },
+    {
       "path": "src/cod/0028fb88.c",
       "compiler": "sn-2.95.3-136",
       "extern_jtbl": [
@@ -9178,6 +9189,15 @@
     {
       "path": "src/cod/00280be0.c",
       "compiler": "sn-2.95.3-136"
+    },
+    {
+      "path": "src/cod/00280eb8.cc",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn",
+      "fp_hazard_rules": "fdiv",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
     },
     {
       "path": "src/cod/001ca040.c",
@@ -16149,6 +16169,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/0028a780.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/0012c540.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
@@ -19993,6 +20017,20 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00116a88.cc",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn",
+      "fp_hazard_rules": "fdiv",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ],
+      "extern_jtbl": [
+        "D_0041C290",
+        "D_0041C2B0",
+        "D_0041C2D0"
+      ]
+    },
+    {
       "path": "src/cod/001468b0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -21310,6 +21348,11 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/001b7c48.c",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdivdep,sqrt"
+    },
+    {
       "path": "src/cod/001f0a28.c",
       "compiler": "sn-2.95.3-136",
       "extern_jtbl": [
@@ -22572,6 +22615,14 @@
       "path": "src/cod/0016dc18.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
+    },
+    {
+      "path": "src/cod/0016df38.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn",
+      "extern_jtbl": [
+        "D_0041FF00"
+      ]
     },
     {
       "path": "src/cod/002b3190.c",
@@ -59393,6 +59444,13 @@
       "tu": "src/cod/0014ff00.c"
     },
     {
+      "name": "cOmBase_calcParabolaVector",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001B7C48",
+      "size": 412,
+      "tu": "src/cod/001b7c48.c"
+    },
+    {
       "name": "func_001BFFE0",
       "unit": "asm/cod/000000",
       "vaddr": "0x001BFFE0",
@@ -66596,6 +66654,13 @@
       "tu": "src/cod/002457d0.c"
     },
     {
+      "name": "func_00245A18",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00245A18",
+      "size": 1644,
+      "tu": "src/cod/00245a18.c"
+    },
+    {
       "name": "func_0028FB88",
       "unit": "asm/cod/000000",
       "vaddr": "0x0028FB88",
@@ -67504,6 +67569,13 @@
       "vaddr": "0x00280DB8",
       "size": 256,
       "tu": "src/cod/001cf3a8.c"
+    },
+    {
+      "name": "func_00280EB8",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00280EB8",
+      "size": 932,
+      "tu": "src/cod/00280eb8.cc"
     },
     {
       "name": "func_00283070",
@@ -81759,6 +81831,13 @@
       "tu": "src/cod/0010a2c8.c"
     },
     {
+      "name": "func_0028A780",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0028A780",
+      "size": 336,
+      "tu": "src/cod/0028a780.c"
+    },
+    {
       "name": "ArenaEm_stepBossIntro",
       "unit": "asm/cod/000000",
       "vaddr": "0x001F2540",
@@ -87863,6 +87942,13 @@
       "tu": "src/cod/001169d8.c"
     },
     {
+      "name": "func_00116A88",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00116A88",
+      "size": 2936,
+      "tu": "src/cod/00116a88.cc"
+    },
+    {
       "name": "ScriptRun_runChannel",
       "unit": "asm/cod/000000",
       "vaddr": "0x002B2588",
@@ -93882,6 +93968,13 @@
       "vaddr": "0x0016DC18",
       "size": 796,
       "tu": "src/cod/0016dc18.c"
+    },
+    {
+      "name": "func_0016DF38",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0016DF38",
+      "size": 3752,
+      "tu": "src/cod/0016df38.c"
     },
     {
       "name": "EaseStep_advance",

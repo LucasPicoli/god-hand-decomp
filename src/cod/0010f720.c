@@ -8,11 +8,9 @@
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/pl00Step.h"
 
-extern void func_0010A438(void *a0);
-extern void func_002DB7A8(void);
 extern int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target);
-extern void InvokeVirtualAtField214AndForward_124E68(char *a0, float f12);
 
 /* The player's rush punch. Step 0 sets the blend records, starts the rush
  * motion and a lunge toward the held target (0.15 per unit of XZ distance

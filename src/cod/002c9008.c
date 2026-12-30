@@ -1,22 +1,22 @@
 /* ee-2.9-991111 matched TU. */
+#include "godhand/cRecordIndex.h"
 
-/* compiler: ee-2.9-991111 ; extra keys: none */
 __attribute__((section(".text.func_002C9008")))
-void *func_002C9008(char *a0, int i) {
-    char *base;
-    char *e;
+cRecordEntry *func_002C9008(cRecordIndex *self, int i)
+{
+    cRecordEntry *base;
     int m;
     unsigned int n;
-    base = *(char **)a0;
+
+    base = self->table;
     if (base == 0) return 0;
-    m = *(int *)(a0 + 0x10);
+    m = self->limit;
     if (m == 0) return 0;
     if (m < i) return 0;
-    n = *(unsigned int *)(a0 + 0xC);
+    n = self->count;
     if (n == 0) return 0;
     if ((unsigned int)i < n) {
-        e = a0 + i;
-        return base + e[0x14] * 0x24;
+        return &base[self->index[i]];
     }
     return 0;
 }

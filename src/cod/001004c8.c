@@ -1,4 +1,5 @@
 #include "godhand/cCoreSave.h"
+#include "godhand/cComboEdit.h"
 #include "godhand/cOmBase.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cSubScrOption.h"
@@ -164,23 +165,16 @@ void SetFlagOnChildren_167EE8(cSubScrOptionT *self)
 }
 
 __attribute__((section(".text.GetTypeDefaultValue_16EDE0")))
-int GetTypeDefaultValue_16EDE0(int a0)
+void GetTypeDefaultValue_16EDE0(cComboEdit *self)
 {
-    int v0;
-    switch (*(unsigned char *)((char *)a0 + 0x64)) {
-    default:
-        v0 = 0xA;
-        break;
+    switch (self->unk64) {
     case 0:
-        v0 = -1;
-        *(int *)((char *)a0 + 0x60) = v0;
+        self->head.result = -1;
         break;
     case 1:
-        v0 = 0xA;
-        *(int *)((char *)a0 + 0x60) = v0;
+        self->head.result = 10;
         break;
     }
-    return v0;
 }
 
 __attribute__((section(".text.SetActorLink_1B7118")))

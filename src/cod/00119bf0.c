@@ -6,7 +6,6 @@ extern void cEmManage_SetPlCatched(void *a0);
 extern void cEmManage_SetSlotWait(void *a0, int a1);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern float Adjust_theta(float f12);
-extern void func_002DB7A8(void);
 extern int moveMotion(void *a0);
 
 #include "godhand/cCollisionSolid.h"
