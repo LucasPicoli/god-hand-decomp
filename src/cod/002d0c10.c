@@ -15,7 +15,8 @@ int cSnd_IsEnemyAlive(cSnd *self, int kind)
         em = node->em;
         if (em != 0 && (cGameObj_idInRange((cGameObj *)em, COLISEUM_EM_KIND_FIRST, COLISEUM_EM_KIND_END) & 0xFF)) {
             if (!(cGameObj_idInRange((cGameObj *)em, COLISEUM_EM_KIND_BOSS, COLISEUM_EM_KIND_END) & 0xFF)
-                && !cEmBase_checkDeadFlag(em) && em->kind == kind) {
+                /* ColiseumEm is the battle's view of the cEm00 */
+                && !cEmBase_checkDeadFlag((struct cEm00 *)em) && em->kind == kind) {
                 return 1;
             }
         }

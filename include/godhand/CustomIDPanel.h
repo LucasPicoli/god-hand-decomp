@@ -19,21 +19,24 @@ typedef struct { int w[8]; } CustomIDSlotTbl8;
 typedef struct { int w[5][2]; } CustomIDDigitTbl;
 typedef struct { unsigned int r:8, g:8, b:8, a:8; } CustomIDColor;
 
-extern void CustomIDWork_SetOffsetPosX(void *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
-extern void CustomIDWork_SetOffsetPosY(void *work, int y);
-extern void CustomIDWork_SetMoveOffsetPosY(void *work, int from, int to, int frames);
-extern void CustomIDWork_SetScaleAnimSin(void *work, int frames, float from, float to);
-extern void CustomIDWork_ResetScaleAnim(void *work);
-extern void CustomIDWork_ResetColorAnim(void *work);
+extern void CustomIDWork_SetOffsetPosX(CustomIDWork *work, int x);
+extern void CustomIDWork_SetMoveOffsetPosX(CustomIDWork *work, int from, int to,
+                                           unsigned short frames);
+extern void CustomIDWork_SetOffsetPosY(CustomIDWork *work, int y);
+extern void CustomIDWork_SetMoveOffsetPosY(CustomIDWork *work, int from, int to,
+                                           unsigned short frames);
+extern void CustomIDWork_SetScaleAnimSin(CustomIDWork *work, unsigned short frames, float from,
+                                        float to);
+extern void CustomIDWork_ResetScaleAnim(CustomIDWork *work);
+extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
 extern void CustomIDWork_SetDisp(CustomIDWork *work, int disp);
-extern void CustomIDWork_SetLocalPosY(void *work, int y);
-extern void CustomIDWork_SetMessNo(void *work, int no);
-extern void CustomIDWork_SetNumber(void *work, int n);
+extern void CustomIDWork_SetLocalPosY(CustomIDWork *work, int y);
+extern void CustomIDWork_SetMessNo(CustomIDWork *work, int no);
+extern void CustomIDWork_SetNumber(CustomIDWork *work, int n);
 extern void SetCustomIDDispOneOrAll_1DD258(char *self, int id, int disp);
 extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int id, int disp);
-extern void CustomIDWork_SetNoDisp(void *work, int noDisp);
-extern void CustomIDWork_SetChildNoDisp(void *work, int noDisp);
+extern void CustomIDWork_SetNoDisp(CustomIDWork *work, int noDisp);
+extern void CustomIDWork_SetChildNoDisp(CustomIDWork *work, int noDisp);
 
 extern CustomIDSlotTbl8 D_0042B678;
 extern CustomIDSlotTbl8 D_0042B698;

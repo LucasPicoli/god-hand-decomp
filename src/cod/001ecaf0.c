@@ -6,11 +6,10 @@
 #include "godhand/DogRace.h"
 #include "godhand/ColiseumEmDisp.h"
 #include "godhand/newlibString.h"
+#include "godhand/CustomIDPanel.h"
 
 extern void CustomIDWork_Initialize(void *p, void *w);
-extern void CustomIDWork_SetDisp(void *p, int f);
 extern void SetCustomIDDispOneOrAll_1EE1C0(void *p, int n, int f);
-extern void CustomIDWork_SetMessNo(void *p, int n);
 extern void CustomIDWork_setDispAllButEight(void *p, int a, int b);
 
 /* Build the 0x6F custom-ID works of a UI object, then hide all of them (0 at 0x1F46BC). */

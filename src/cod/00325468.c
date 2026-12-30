@@ -5,19 +5,15 @@
 #include "godhand/lsc.h"
 #include "godhand/newlibStdio.h"
 #include "godhand/sftim.h"
+#include "godhand/globals.h"
 
-extern int D_003CF9D8;
 extern unsigned char D_003CA9D0[];
 extern void adxm_fs_proc(void);
-extern volatile int D_003C8144;
 extern void *getElemInfPtr(void *, int);
 extern int isEnableVidFtr(int, void *);
 extern char D_003DA4D8[];
-extern void (*D_003DA4D0)(int, void *);
-extern int D_003DA4D4;
 extern void adxm_vsync_proc(void);
 extern char D_003C99D0[];
-extern volatile int D_003C8140;
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *);
 
 __attribute__((section(".text.SFCON_UpdateConcatTime")))

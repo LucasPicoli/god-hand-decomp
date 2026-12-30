@@ -2,8 +2,6 @@
 #include "godhand/cDataManager.h"
 #include "godhand/gameWork.h"
 
-extern void cScenario_sleepFrames(int a0);
-
 /* sn-2.95.3-136 matched TU. */
 
 

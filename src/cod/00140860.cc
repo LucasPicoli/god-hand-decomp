@@ -28,7 +28,8 @@ void func_00140860(TrackSet *self)
         int gone;
 
         if (objId(self->obj[i]) >= 0x200 && objId(self->obj[i]) < 0x300) {
-            if (cEmBase_checkDeadFlag(self->obj[i])
+            /* ids 0x200 to 0x2FF are enemies, cEm00s */
+            if (cEmBase_checkDeadFlag((cEm00 *)self->obj[i])
                 || (GAMEWORK_AT(flags5E4) & SYSFLAG_EVENT_RUNNING)) {
                 gone = 1;
             } else {

@@ -4,10 +4,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/cObj.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void __builtin_delete(void *p);
 extern char D_0044EE38[];
-extern unsigned short *cMessage_getMessageAddr(void *table, int id);
 
 /* Destroy hook of the enemy class with vtable D_004481A8: release the collision unit, then the owned child object. */
 typedef struct EnemyOwner {
@@ -74,8 +74,6 @@ void HolderObj_destroyOwned(HolderObj *self, int flag)
 /* 1 when the character code is one of the 10 codes listed in message 4, else 0. */
 #define MESS_BREAK_LIST_ID   4
 #define MESS_BREAK_LIST_NUM  10
-
-extern void *D_003C23A4;                /* message table */
 
 __attribute__((section(".text.cMessDrawFont_isListedCode")))
 int cMessDrawFont_isListedCode(void *unused, unsigned short *code)

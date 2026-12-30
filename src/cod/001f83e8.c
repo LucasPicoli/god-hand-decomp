@@ -3,6 +3,7 @@
 #include "godhand/cArea.h"
 #include "godhand/cEmManage.h"
 #include "godhand/libio.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void func_00380EB0(void);
 extern void func_00381D60(void);
@@ -69,13 +70,15 @@ cOmbb *func_002948C8(cEmManage *self, unsigned int no) {
 }
 
 __attribute__((section(".text.cMessage_getMessageAddr")))
-int cMessage_getMessageAddr(int a0, unsigned int a1) {
+unsigned short *cMessage_getMessageAddr(cMessage *self, unsigned short id) {
+    int a0 = (int)self; /* the tables' addresses are ints here; cMessage has no member for them */
+    unsigned int a1 = id;
     int v0;
     int v1;
-    a1 = a1 & 0xFFFF;
     v0 = a1 >> 12;
     a1 = a1 & 0xFFF;
     a0 = a0 + v0 * 4;
     v1 = *(int *)a0;
-    return v1 + *(int *)(v1 + (a1 << 3) + 4);
+    /* the cast: an entry's word 4 is its text's offset in the table */
+    return (unsigned short *)(v1 + *(int *)(v1 + (a1 << 3) + 4));
 }

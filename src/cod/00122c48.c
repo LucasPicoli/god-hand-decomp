@@ -7,6 +7,8 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/cDataManager.h"
+#include "godhand/rand.h"
 
 extern void *cSnd_GetBgmData(cSnd *self, int bank);
 extern void cSnd_SeLoadFile(cSnd *self, int bank, char *name);
@@ -15,13 +17,11 @@ extern void cBgmData_Reset(void *bgm);
 extern int cBgmData_LoadNumbered(void *bgm, int a1, int a2);
 extern int cBgmData_IsEmpty(void *bgm);
 extern int cBgmData_IsReady(void *bgm);
-extern void cScenario_sleepFrames(int frames);
 extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
 extern void cOmDoor_setObjCollisionCenterOnly(void *self);
 extern void SetFlagBit_1BD698(void *self);
 extern void func_001BDD88(void *self, float f);
-extern float fRand0_1(void);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
 /* cSnd_LoadStartupBanks: load the sound banks 0 and 3 from disc and the first BGM, waiting a frame at a time until

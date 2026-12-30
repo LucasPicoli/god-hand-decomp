@@ -9,18 +9,15 @@
 #include "godhand/effectPos.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/mwsfd.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/criFs.h"
+#include "godhand/cCamera.h"
 
-extern void CustomIDWork_SetScaleAnimSin(CustomIDWork *work, unsigned short frames, float from, float to);
-extern void CustomIDWork_ResetScaleAnim(CustomIDWork *work);
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
 extern unsigned int D_00747A84;
-extern void func_002FA350(float *frame);
 extern char D_00580D40[];
-extern void func_003A57C4(void *dst, const void *src);
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
 extern void mwPlyStartAfs(int handle, int a1, int found);
-extern float Turn_dest_dir(float cur, float dest, float speed);
-extern float Adjust_theta(float f12);
 
 typedef struct IdxTable {
     int w[5];

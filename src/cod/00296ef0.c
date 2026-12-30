@@ -53,6 +53,6 @@ int cEvent_isLoadEndAfterCut(cEvent *self) {
 
 /* Frame the current cut is on. */
 __attribute__((section(".text.cEvent_getCutFrame")))
-float cEvent_getCutFrame(void) {
+float cEvent_getCutFrame(void *ev) {
     return cEvent_work.cutFrame;
 }

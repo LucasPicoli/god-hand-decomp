@@ -16,11 +16,8 @@
 #include "godhand/cEvent.h"
 #include "godhand/cWorldLight.h"
 #include "godhand/ptrVec.h"
-
-extern void *D_003C2648;
-extern void *D_003C23A4;
-extern char D_0061A990[];
-extern char D_00583EC0[];
+#include "godhand/roomStart.h"
+#include "godhand/cMessDrawFontCode.h"
 
 extern void func_002D9BE0(void *p);
 extern void func_00296530(void *p);

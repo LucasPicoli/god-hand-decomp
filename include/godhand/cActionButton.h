@@ -69,7 +69,7 @@ void func_002DCCD0(void);
 
 extern int ReturnOne_1F6FA0(cActionButtonEnt *ent);
 extern void BlendSetup_load(void *anim, int *cmdTbl, unsigned short *idTbl,
-                          unsigned char *argTbl, int cmdNum, int start);
+                          unsigned char *argTbl, short cmdNum, unsigned short start);
 
 /* Set action button 0xB (handler func_002DBB90) while the player is up, free and not caught. */
 void func_002DBB08(void);

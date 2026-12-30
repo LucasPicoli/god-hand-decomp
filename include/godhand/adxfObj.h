@@ -32,7 +32,7 @@ typedef struct AdxfObj {
 extern AdxfObj D_003EAEC8[ADXFOBJ_NUM];
 extern AdxfObj *adxf_AllocAdxFs(void);
 extern void *func_00327D00(int a, int len);
-extern void func_0033F130(const char *msg);
+extern void func_0033F130(const char *msg); /* ADXERR_CallErrFunc1 in recvx-decomp (MIT) */
 extern char D_004515E8[];
 extern char D_00451620[];
 

@@ -2,7 +2,7 @@
 #include "godhand/cMessDrawFont.h"
 #include "godhand/cMessCommon.h"
 
-extern unsigned short *cMessage_getRubyAddr(int mess, unsigned short id);
+extern unsigned short *cMessage_getRubyAddr(cMessage *self, unsigned short id);
 
 __attribute__((section(".text.func_002AFED0")))
 void func_002AFED0(cMessDrawFont *self, unsigned short id, float x, float y, cMessDrawFrame *frame,

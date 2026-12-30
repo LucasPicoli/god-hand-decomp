@@ -7,16 +7,15 @@
 #include "godhand/globals.h"
 #include "godhand/cFilterTag.h"
 #include "godhand/mtx.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cActionButton.h"
 
 extern void func_002A84A8(void *a0, int a1, int a2, int a3, float f12);
 extern int setMotionInfo(void *a0, int a1, int a2, int a3, float f12, float f13, int t0);
 extern void func_002B6400(void *a0);
-extern void CustomIDWork_SetNumber(void *self, int number);
 extern int SetField214PtrThenInit_1B6F38(void *obj);
 extern char *InitFields_1B6E90(char *a0);
 extern int func_00305908(void *self, int id, void *data);
-extern void cActionButton_set(void *a0, int a1, int a2, int a3, int a4, int a5, int a6);
-extern char D_00568288;
 
 __attribute__((section(".text.func_002A8578")))
 void func_002A8578(void *obj, int motA, int motB, int mode, float start, int sel, int keep) {

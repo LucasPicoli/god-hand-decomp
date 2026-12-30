@@ -1,16 +1,15 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/ADXStm.h"
 #include "godhand/adxPly.h"
+#include "godhand/globals.h"
 
-extern void (*D_003D90D4)(int a0, int a1, int a2);
-extern int D_003D90D8;
 extern void Obj3290_Tramp_0033E6A8_9070(void);
 extern void Obj3290_Tramp_0033E6B0_9088(void);
 extern void NoOp_33E6A8(void);
 extern int NoOp_33E6B0(void);
 
 __attribute__((section(".text.func_00332808")))
-void func_00332808(int a0, int a1) {
+void func_00332808(void *a0, const char *a1) {
     if (D_003D90D4 != 0) {
         D_003D90D4(D_003D90D8, a1, a0);
     }
@@ -75,8 +74,8 @@ int SFBUF_GetTermFlg(int *a0, int a1) {
 }
 
 __attribute__((section(".text.UTY_MemsetDword")))
-void UTY_MemsetDword(int *a0, int a1, unsigned int a2) {
-    int *p = a0 + a2;
+void UTY_MemsetDword(void *a0, int a1, unsigned int a2) {
+    int *p = (int *)a0 + a2; /* the cast: any record is cleared, a word at a time */
     unsigned int rem = a2 & 0xF;
     if (rem != 0) {
         do {

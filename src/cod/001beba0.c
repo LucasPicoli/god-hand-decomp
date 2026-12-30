@@ -194,9 +194,8 @@ void func_001BEBA0(cOmea *self)
     case 4:
         if (cOmea_tick(&self->timer)) {
             if (self->item != 0) {
-                /* (cMessage *): cMessDrawFontCode.h declares D_003C23A4 int */
                 ReleaseObj((cObj *)self->item);
-                cMessage_deleteMessNo((cMessage *)D_003C23A4, 0x30F0);
+                cMessage_deleteMessNo(D_003C23A4, 0x30F0);
             }
             self->base.phase = 10;
         }

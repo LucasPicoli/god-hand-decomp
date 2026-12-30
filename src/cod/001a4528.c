@@ -8,11 +8,11 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/PanelObj.h"
 #include "godhand/sceVu0.h"
+#include "godhand/CustomIDPanel.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
 extern void func_001B76D8(void *self);
 extern long D_00747640;
-extern void CustomIDWork_ResetColorAnim(CustomIDWork *work);
 extern void func_001E7470(void *self, int entry, int on);
 
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */

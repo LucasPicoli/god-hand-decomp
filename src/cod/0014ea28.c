@@ -9,6 +9,7 @@
 #include "godhand/cDvd.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/menuCtl.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -44,7 +45,7 @@ void __terminate(void) {
 }
 
 __attribute__((section(".text.func_00380EB0")))
-void func_00380EB0(int a0, int a1, int a2)
+void func_00380EB0(MenuCtl *a0, MenuInfo *a1, MenuList *a2)
 {
     int t;
     ADXT_Stop(*(int*)((char*)a1+0x30));

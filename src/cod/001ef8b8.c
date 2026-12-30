@@ -43,7 +43,8 @@ void ColiseumBattle_DefeatAllEnemies(void)
             if (ok & 0xFF) {
                 ok = 0; if (k >= 0x2A0) { t = (k < 0x300); ok = t; }
                 if (!(ok & 0xFF)) {
-                    if (cEmBase_checkDeadFlag(em) != 1) {
+                    /* ColiseumEm is this battle's view of the cEm00 */
+                    if (cEmBase_checkDeadFlag((struct cEm00 *)em) != 1) {
                         vt = em->vt;
                         vt[COLISEUM_EM_VSLOT_DEFEAT].pfn((char *)em + vt[COLISEUM_EM_VSLOT_DEFEAT].delta);
                     }
@@ -81,7 +82,8 @@ int ColiseumBattle_CountLiveEnemies(ColiseumBattle *self)
             if (ok & 0xFF) {
                 ok = 0; if (k >= 0x2A0) { t = (k < 0x300); ok = t; }
                 if (!(ok & 0xFF)) {
-                    if (cEmBase_checkDeadFlag(em) != 1) {
+                    /* ColiseumEm is this battle's view of the cEm00 */
+                    if (cEmBase_checkDeadFlag((struct cEm00 *)em) != 1) {
                         /* the read through a pointer gives retail's addu operand order (found by the permuter) */
                         {
                             int *count = &alive;

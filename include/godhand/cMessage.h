@@ -28,7 +28,8 @@ typedef struct cMessage {
 
 extern cMessageWin *func_002B2318(cMessageWin *win);
 extern void func_002B2080(cMessageWin *win);
-extern void func_002B22E8(cMessageWin *win, cMessageWin *prev, cMessageWin *next, short prio, int serial);
+extern void func_002B22E8(cMessageWin *win, cMessageWin *prev, cMessageWin *next, short prio,
+                          unsigned short serial);
 
 struct MsgMgr;
 /* Set up the message windows for the room (001b81a8.c). */

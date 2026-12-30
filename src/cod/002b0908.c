@@ -2,10 +2,8 @@
 
 #include "godhand/cFont.h"
 #include "godhand/cMessDrawFont.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern void *cMessage_getMessageAddr(void *a, int b);
-extern unsigned int cMessCommon_getCodeSize(unsigned int code);
-extern void *D_003C23A4;
 extern float func_002B12D8(void);
 extern int Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(cMessDrawFont *self, unsigned short *text);
 extern unsigned short GetField_BEE_2B1290(cMessDrawFont *self);

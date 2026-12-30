@@ -13,8 +13,9 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/effectPos.h"
+#include "godhand/gameWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern int D_00747A24;
 extern void Slot2_hideLayerIds(Slot2 *self);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
 extern void func_002AEF98(void *pool);
@@ -143,8 +144,6 @@ typedef struct MessWin {
     int voice;                          /* 0x1C sound voice, 0 when none */
     int voiceId;                        /* 0x20 handle of that voice, -1 when none */
 } MessWin;
-
-extern char *D_003C23A4;                /* window slot pool */
 
 extern void func_002B4428(MessWin *self, int a1, int a2);
 extern void func_002B45E8(MessWin *self);

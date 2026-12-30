@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/adxInit.h"
 
-extern void htCiSetRootDir(int a0);
 extern void setDevName(int a0);
 
 /* htCiGetInterface -- DEAD-HEAD BOUNDARY DEFECT.
