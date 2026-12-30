@@ -11,12 +11,12 @@
 #include "godhand/menuCtl.h"
 #include "godhand/newlibString.h"
 #include "godhand/stepObj.h"
+#include "godhand/typeFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 extern char D_0041EBE8[];
 extern void *cObj__ctor(void *self);
-extern void cObj__tf(void);
 extern void SetField_0_4_8_31EEA8(void *a0, void *a1, void *a2);
 extern int D_004292F0;
 extern void *InitFields_1B6E90(void *a0);

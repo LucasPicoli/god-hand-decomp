@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 /* func_00218C48: an enemy's knock-back slide (phase 0x13). fp_hazard_rules "fdiv": retail has two
- * nops before the square root (0x2196BC) and before the divide (0x219730); without it, 1392 for
+ * nops before the square root (0x2196BC) and before the divide (0x219730); without it, 1391 for
  * 1395 instructions. */
 
 #include "godhand/angle.h"
@@ -395,7 +395,8 @@ void func_00218C48(cEm00 *self)
         self->tint.w = 1.0f;
         self->objFlags &= ~GAMEOBJ_OBJ_SEE_THROUGH;
         sel = Obj0000_Get_Byte_17C3_NZ_2_276468(self);
-        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BE8), EM_RES_REC(EM_RES(self), 0x1BEC), 2, 0.0f, sel, 0);
+        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BE8), EM_RES_REC(EM_RES(self), 0x1BEC),
+                      2, 0.0f, sel, 0);
         self->step++;
         /* fall through */
     case 3:
@@ -423,7 +424,7 @@ void func_00218C48(cEm00 *self)
             len = sqrtf(capVu0LengthSq(&self->home));
             if (10.0f < len)
                 len = 10.0f;
-            /* home = home's unit vector, through the return slot */
+            /* scale home to length 1, through the return slot */
             cVec_unitOf(&tmp_, &self->home);
             CVEC_COPY(ret_, &tmp_);
             cVec_copy3(&self->home, &ret_);
@@ -453,7 +454,8 @@ void func_00218C48(cEm00 *self)
                 self->unk17C3 = 0;
             sel = Obj0000_Get_Byte_17C3_NZ_2_276468(self);
         }
-        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BF0), EM_RES_REC(EM_RES(self), 0x1BF4), 2, 0.0f, sel, 0);
+        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BF0), EM_RES_REC(EM_RES(self), 0x1BF4),
+                      2, 0.0f, sel, 0);
         self->step++;
         /* fall through */
     case 7:
@@ -477,7 +479,8 @@ void func_00218C48(cEm00 *self)
         break;
     case 8:
         sel = Obj0000_Get_Byte_17C3_NZ_2_276468(self);
-        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BC0), EM_RES_REC(EM_RES(self), 0x1BC4), 0xA, 0.0f, sel, 0);
+        func_002A8578(self, EM_RES_REC(EM_RES(self), 0x1BC0), EM_RES_REC(EM_RES(self), 0x1BC4),
+                      0xA, 0.0f, sel, 0);
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         default:
         case 1:

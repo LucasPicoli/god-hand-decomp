@@ -239,8 +239,9 @@ typedef struct cEm00 {
     char unk5B8[0x8];
     cVec home;                              /* 0x5C0 the point the position is eased toward */
     cVec posB;                              /* 0x5D0 the point the turn aims at (cOmBase posB) */
-    cVec unk5E0;                            /* 0x5E0 func_00252070: how far the body is thrown per frame (0x252E3C);
-                                             * func_00218C48 and func_00217980: a copy of the vector at 0x16A0 or 0x1690 */
+    cVec unk5E0;                            /* 0x5E0 how far the body is thrown per frame
+                                             * (0x252E3C), or a copy of the vector at 0x1690 or
+                                             * 0x16A0 (0x217FB0, 0x2194D0) */
     int timerA;                             /* 0x5F0 countdown of the turn toward the target, one per frame */
     int timerB;                             /* 0x5F4 second counter */
     int unk5F8;                             /* 0x5F8 set again when moveFlags bit 0 is clear; the first set bit calls the effect once */

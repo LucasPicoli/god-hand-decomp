@@ -42,7 +42,7 @@
     unsigned char phase;                /* 0x2F5 */ \
     unsigned char step;                 /* 0x2F6 */ \
     unsigned char stepArg;              /* 0x2F7 */ \
-    int unk2F8;                         /* 0x2F8 func_0031D3D0 stores a stage object's index here (0x31D504) */ \
+    int unk2F8;                         /* 0x2F8 a stage object's index (0x31D504) */ \
     unsigned char unk2FC;               /* 0x2FC low 3 bits are compared with D_007476B0 */ \
     unsigned char unk2FD;               /* 0x2FD a stage object's cMeshInfo.layer (0x31D510) */ \
     unsigned short actorId;             /* 0x2FE actor type id, 0x100..0x1FE is the player range */ \

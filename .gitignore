@@ -1995,6 +1995,7 @@
 !src/cod/002170b8.c
 !src/cod/00217310.c
 !src/cod/00217560.c
+!src/cod/00218c48.c
 !src/cod/0022b790.c
 !src/cod/002c39b0.c
 !src/cod/001da2a8.c
@@ -4246,6 +4247,7 @@
 !src/cod/0031cb80.c
 !src/cod/0031d2b8.c
 !src/cod/0031d2f8.c
+!src/cod/0031d3d0.c
 !src/cod/0031d6e8.c
 !src/cod/0031da48.c
 !src/cod/0031ef18.c
@@ -5125,5 +5127,3 @@
 !include/godhand/pl2enc.h
 !include/godhand/roomStart.h
 !include/godhand/typeFn.h
-!src/cod/00218c48.c
-!src/cod/0031d3d0.c
