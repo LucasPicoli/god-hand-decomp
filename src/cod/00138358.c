@@ -5,6 +5,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOm15.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/Poker.h"
 #include "godhand/cIDBase.h"
@@ -83,17 +84,11 @@ cVec *cCamera__calcRotation(cVec *out, struct cCamera *self, cVec *a, cVec *b) {
 
 #define OBJ_FLAG_OFF  0x10000           /* objFlags: the object is switched off */
 
-/* A map object with a damage unit past the base record. */
-typedef struct cOmDamaged {
-    cOmBase base;                       /* 0x000 */
-    char unk5E0[0x24];
-    cDamageUnit *damage;                /* 0x604 */
-} cOmDamaged;
-
 __attribute__((section(".text.cOmDamaged_switchOff")))
-void cOmDamaged_switchOff(cOmDamaged *self) {
-    if (self->damage != 0) {
-        cDamageUnit_SetDamageCollActive(self->damage, 0);
+void cOmDamaged_switchOff(cOm15 *self) {
+    if (self->bodyHit != 0) {
+        /* cast: a take record begins with cDamageUnit's fields */
+        cDamageUnit_SetDamageCollActive((cDamageUnit *)self->bodyHit, 0);
     }
     cOmBase_setMeshDispFromLayer(self, 0, 0);
     cOmBase_setMeshDispFromLayer(self, 0x40, 1);

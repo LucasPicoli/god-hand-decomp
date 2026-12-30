@@ -13,6 +13,7 @@
 #define GODHAND_COBJSIMPLE_H
 
 #include "godhand/cObjBase.h"
+#include "godhand/cVecType.h"
 
 #define COBJSIMPLE_STATE_ACTIVE  4   /* mode at which the object's virtual hook runs */
 
@@ -45,11 +46,11 @@ struct cObjSimple {
     char clothAnchor[0x2FA0 - 0x2F20];  /* 0x2F20 */
     unsigned char bustFlag;         /* 0x2FA0 */
     char unk2FA1[0x2FB0 - 0x2FA1];
-    cObjSimpleVec bustVel;          /* 0x2FB0 bust velocity, kept in the child's local frame */
+    cVec bustVel;                   /* 0x2FB0 bust velocity, kept in the child's local frame */
     float bustSwing;                /* 0x2FC0 bust swing angle rate */
     char unk2FC4[0x2FD0 - 0x2FC4];
-    cObjSimpleVec bustPos;          /* 0x2FD0 this frame's anchor position */
-    cObjSimpleVec bustPrevPos;      /* 0x2FE0 last frame's */
+    cVec bustPos;                   /* 0x2FD0 this frame's anchor position */
+    cVec bustPrevPos;               /* 0x2FE0 last frame's */
     unsigned char ringFlag;         /* 0x2FF0 */
     char unk2FF1[0x3000 - 0x2FF1];
     cObjSimpleVec ringPos[2];       /* 0x3000 two ring anchors */

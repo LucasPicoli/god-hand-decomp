@@ -4,7 +4,6 @@
 #include "godhand/cOmFadeProp.h"
 
 extern void cOmBase_setMeshColorFromLayer(void *model, int layer, float r, float g, float b);
-extern void cOmBase_setMeshAlphaFromLayer(void *model, int layer, float alpha);
 
 /* Update the prop's meshes. State 0: layer 1 while not active, else layer 2,
  * 3 or 4 by the damage taken (below 20, below 40, more), or layer 5 tinted

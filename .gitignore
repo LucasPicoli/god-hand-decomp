@@ -428,6 +428,7 @@
 !src/cod/001b6680.c
 !src/cod/001b6f38.c
 !src/cod/001b6fb8.c
+!src/cod/001b7220.c
 !src/cod/001b7300.c
 !src/cod/001b8108.c
 !src/cod/001b8648.c
@@ -623,6 +624,7 @@
 !src/cod/002b6310.c
 !src/cod/002b9db8.c
 !src/cod/002ba1b0.c
+!src/cod/002ba300.c
 !src/cod/002ba3f0.c
 !src/cod/002ba458.c
 !src/cod/002ba468.c
@@ -1971,6 +1973,7 @@
 !src/cod/002c8b68.c
 !src/cod/002c8cf8.c
 !src/cod/002b6768.c
+!src/cod/002b6a40.c
 !src/cod/002b6da0.c
 !src/cod/0039a140.c
 !src/cod/001e5268.c
@@ -2073,6 +2076,7 @@
 !src/cod/00150738.c
 !src/cod/002919c0.c
 !src/cod/00291b90.c
+!src/cod/00291d48.c
 !src/cod/002c7f88.c
 !src/cod/002e3480.c
 !src/cod/002f11f0.c
@@ -3679,6 +3683,8 @@
 !src/cod/001c2da0.c
 !src/cod/001c3090.cc
 !src/cod/001c3540.cc
+!src/cod/001c3778.cc
+!src/cod/001c3988.cc
 !src/cod/001df890.c
 !src/cod/001dfde0.c
 !src/cod/0014e5d0.c
@@ -3823,6 +3829,7 @@
 !src/cod/0028d500.c
 !src/cod/0028d7e8.c
 !src/cod/0017d6b0.c
+!src/cod/0017dcb8.c
 !src/cod/0012c7d0.c
 !src/cod/00129430.c
 !src/cod/002c3500.c
@@ -4114,6 +4121,7 @@
 !src/cod/00191b98.c
 !src/cod/00192270.cc
 !src/cod/00192588.c
+!src/cod/00192700.c
 !src/cod/00192a98.c
 !src/cod/00193800.c
 !src/cod/00193a80.c
@@ -5101,6 +5109,7 @@
 !include/godhand/kagePacket.h
 !include/godhand/omBoxFollow.h
 !include/godhand/cOmBaseFn.h
+!include/godhand/cOmBaseRetire.h
 !include/godhand/stepObj.h
 !include/godhand/pl2enc.h
 !include/godhand/roomStart.h

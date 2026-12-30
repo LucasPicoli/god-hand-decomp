@@ -121,12 +121,13 @@ void func_00308BC0(char *a0)
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/vu0.h"
+#include "godhand/cCollisionScroll.h"
 
 typedef struct { char b[0x10]; } Blob16;
 
 __attribute__((section(".text.func_0012CF70")))
-void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
-                    float f12, float f13, char *blob)
+void *func_0012CF70(char *self, char *obj, float *mtx, cVec *v1, cVec *v2,
+                    float f12, float f13, const cCollFace *face)
 {
     char *p;
     float x;
@@ -153,7 +154,7 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
         VU0_SQC2_VF0(p, 0x0);
         p += 0x10;
     } while (--i != -1);
-    *(int *)(self + 0x58) = flags;
+    *(float **)(self + 0x58) = mtx;
     *(int *)(self + 0x4) = 1;
     *(int *)(self + 0x30) = (int)obj;
 
@@ -164,7 +165,7 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
     }
     {
         float *d2 = (float *)(self + 0x70);
-        if (d2 != v1) { d2[0] = v1[0]; d2[1] = v1[1]; d2[2] = v1[2]; }
+        if (d2 != &v1->x) { d2[0] = v1->x; d2[1] = v1->y; d2[2] = v1->z; }
     }
     {
         float *d3 = (float *)(self + 0x80);
@@ -173,7 +174,7 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
     }
     {
         float *d4 = (float *)(self + 0x90);
-        if (d4 != v2) { d4[0] = v2[0]; d4[1] = v2[1]; d4[2] = v2[2]; }
+        if (d4 != &v2->x) { d4[0] = v2->x; d4[1] = v2->y; d4[2] = v2->z; }
     }
 
     x = f12;
@@ -183,7 +184,7 @@ void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2,
     if (y < 0.0f) y = -y;
     *(float *)(self + 0xA4) = y;
 
-    *(Blob16 *)(self + 0xA8) = *(Blob16 *)blob;
+    *(Blob16 *)(self + 0xA8) = *(const Blob16 *)face;
     *(unsigned short *)(self + 0xB0) = 0xFFFF;
     *(char *)(self + 0xB3) = 0;
     *(char *)(self + 0xB2) = 0;

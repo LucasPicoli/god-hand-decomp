@@ -46,8 +46,14 @@ typedef struct cOmBase {
 
 typedef char cOmBase_size_check[(sizeof(cOmBase) == 0x5E0) ? 1 : -1];
 
+/* Move the object: copy newPos into posA and the live position, and set bit 4 of flags2. */
+void func_001B7E50(cOmBase *self, cVec *newPos);
+/* Turn the object: copy newRot into rot and set bit 4 of flags2. */
+void func_001B7EA8(cOmBase *self, const cVec *newRot);
 /* Show (show 1) or hide (any other value) every mesh node on the given layer. */
 void cOmBase_setMeshDispFromLayer(void *model, int layer, int show);
+/* Set the alpha of every mesh node on the given layer. */
+void cOmBase_setMeshAlphaFromLayer(void *model, int layer, float alpha);
 /* 1 when the object drops an item: not gone, not marked no-drop (0x9C3), and
  * either an explicit item or one of the actor types that drop one by default. */
 long cOmBase_canItemDrop(cOmBase *self);

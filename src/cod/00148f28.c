@@ -139,9 +139,11 @@ void cOl21_setCollisionActive(cOl21 *self, int active, float radius) {
     int i;
 
     for (i = 0; i < COL21_SHAPE_NUM; i++) {
-        cOl21Shape *q = self->shape[i];
+        cCollisionScrollSolid *q = self->shape[i];
 
-        if (active == 1) q->flags |= 1; else q->flags &= ~1;
+        /* cast: a signed mask, as in 001a9a30.cc; flags &= ~1 on the unsigned word is
+         * 19 for 17 instructions */
+        if (active == 1) q->flags |= 1; else q->flags = (int)q->flags & ~1;
     }
     self->collRadius = radius;
 }
@@ -413,15 +415,9 @@ int func_001B2548(cGameObj *p)
 }
 
 __attribute__((section(".text.func_001B7EA8")))
-void func_001B7EA8(char *p, float *src) {
-    float *dst = (float *)(p + 0x100);
-
-    if (dst != src) {
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-    }
-    *(int *)(p + 0x5B8) |= 0x10;
+void func_001B7EA8(cOmBase *self, const cVec *newRot) {
+    cVec_copy3(&self->rot, newRot);
+    self->flags2 |= COMBASE_FLAG_FALL;
 }
 
 /* sn-2.95.3-136 */

@@ -216,7 +216,7 @@ typedef struct cCollBoxFaces {
 typedef struct cCollisionScrollSolid {
     struct cCollisionScrollSolid *next; /* 0x00 */
     int type;                           /* 0x04 */
-    unsigned int flags;                 /* 0x08 */
+    unsigned int flags;                 /* 0x08 bit 0 set while the body is active */
     char unk0C[4];
     cVec min;                           /* 0x10 bounds */
     cVec max;                           /* 0x20 */
@@ -274,10 +274,10 @@ cCollisionScrollSolid *func_0012EAD8(cCollisionScroll *self, void *obj, void *mt
 
 /* Adds a board body for obj at the end of the list and returns it; 0 when obj is 0 or the body
  * can't be made. func_0012CF70 constructs it on func_0030F550(0x100). */
-cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, int flags, float *v1,
-                                     float *v2, char *blob, float f12, float f13);
-void *func_0012CF70(char *self, char *obj, int flags, float *v1, float *v2, float f12, float f13,
-                    char *blob);
+cCollisionScrollSolid *func_0012E990(cCollisionScroll *self, void *obj, float *mtx, cVec *v1,
+                                     cVec *v2, const cCollFace *face, float f12, float f13);
+void *func_0012CF70(char *self, char *obj, float *mtx, cVec *v1, cVec *v2, float f12, float f13,
+                    const cCollFace *face);
 
 /* Run method 3 of every body; with the follow flag set, call func_001325A0 with the camera's
  * focus or the player's position, then method 2 of every body. */
