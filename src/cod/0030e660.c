@@ -2,31 +2,15 @@
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
 #include "godhand/eeKernelFn.h"
-
-/* The sceGsStoreImage packet of 003958d8.c with BITBLTBUF and TRXREG held as whole register
- * words: this copy masks SPSM, RRW and RRH out of them itself. */
-typedef struct GsStoreImageWords {
-    u_int          vifcode[4];
-    u_long         giftag[2];
-    u_long         bitbltbuf;
-    long           bitbltbufaddr;
-    u_long         trxpos;
-    long           trxposaddr;
-    u_long         trxreg;
-    long           trxregaddr;
-    u_long         finish;
-    long           finishaddr;
-    u_long         trxdir;
-    long           trxdiraddr;
-} GsStoreImageWords;
+#include "godhand/gsStoreImage.h"
 
 extern unsigned long Tramp_GsGetIMR_3964A0(void);
-extern u_long func_00396008(u_long newMask);
+extern unsigned long func_00396008(unsigned long newMask);
 extern u_long128 D_003C3CE0;
 
 /* The game's copy of libgraph sceGsExecStoreImage: read a GS image back through the GIF/VIF1 path into dstaddr; -1 on a timeout. */
 __attribute__((section(".text.func_0030E660")))
-int func_0030E660(GsStoreImageWords *sp, u_long128 *dstaddr)
+int func_0030E660(sceGsStoreImage *sp, u_long128 *dstaddr)
 {
     u_char buf[16] __attribute__((aligned(16)));
     int w, h;

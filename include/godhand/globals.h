@@ -160,7 +160,7 @@ extern int D_003C3118;
 extern char D_003C3560[];
 extern unsigned D_003C3B60[8]; /* the debug text colours */
 extern unsigned char D_003C3BB0;
-extern int D_003C3BB4;
+extern float D_003C3BB4;
 extern int D_003C3BB8;
 extern int D_003C3BC0;
 /* Data file names: [0] null, [1] etc/core.dat, [2] etc/core.bin (system),

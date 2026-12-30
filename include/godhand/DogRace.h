@@ -25,6 +25,8 @@ struct cCamera;
 
 /* Bits of DogRaceDog.flags (0x30). */
 #define DOGRACE_DOG_F_RUNNING 0x2   /* the dog has started running */
+#define DOGRACE_DOG_F_CHANGED 0x4   /* its motion step is set to stats.changeStep (0x1EBB40) */
+#define DOGRACE_DOG_F_TRIPPED 0x8   /* it has fallen (0x1EBDCC) */
 
 /* A dog's stat record, one row of the 0x24-byte table entry it spawns from. */
 typedef struct DogRaceStats {
@@ -34,9 +36,12 @@ typedef struct DogRaceStats {
                                  * becomes 30, and below 16 it becomes 30 with a chance of
                                  * 2 * grade in 100; each point takes 10 off the dog's power */
     float speed;                /* 0x08 scaled by speedRate at spawn */
-    float stamina;              /* 0x0C */
-    float luck;                 /* 0x10 scaled by speedRate at spawn */
-    float unk14;                /* 0x14 may be rolled again at spawn */
+    float changeZ;              /* 0x0C the dog's motion step changes once its z is at or below
+                                 * this minus 30 (func_001EBA20) */
+    float changeStep;           /* 0x10 the motion step set there; scaled by speedRate at
+                                 * spawn */
+    float unk14;                /* 0x14 may be rolled again at spawn; a dog trips once its z is
+                                 * below this, never when 0 (0x1EBCDC, 0x1EBDB0) */
     unsigned int burstChance;   /* 0x18 percent */
     float rateMin;              /* 0x1C bounds of the speed roll */
     float rateMax;              /* 0x20 */
@@ -48,7 +53,7 @@ typedef struct DogRaceDog {
     char pad05[3];
     DogRaceStats stats;         /* 0x08 */
     int odds10;                 /* 0x2C payout odds times 10 (pays odds10 * bet / 10) */
-    int flags;                  /* 0x30 DOGRACE_DOG_F_* */
+    unsigned int flags;         /* 0x30 DOGRACE_DOG_F_* */
     int unk34;
     int power;                  /* 0x38 sort key, strongest first */
     float speedRate;            /* 0x3C */
@@ -237,6 +242,14 @@ static __inline__ void DogRaceDog_getPos(DogRaceDog *dog, cVec *pos)
         cVec_set4(&origin, 0.0f, 0.0f, 0.0f, 1.0f);
         cVec_copy3(pos, &origin);
     }
+}
+
+/* Flag bit b of the dog; unsigned char, as DogRaceDog_startWait returns (001ebb78.c). The
+ * helper is our guess; retail loads the word with lwu and shifts it with dsra (0x1EBA58,
+ * 0x1EBA5C). */
+static __inline__ unsigned char DogRaceDog_ckFlag(DogRaceDog *dog, int b)
+{
+    return ((long)dog->flags >> b) & 1;
 }
 
 /* Count the timer down; 1 once it has run out. */

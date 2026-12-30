@@ -77,4 +77,7 @@ void *func_002B60D0(void *a0, void *a1);
  * and func_003028E8. */
 void func_002B6568(void *a0, int a1);
 
+/* Set the node's local translation so that it is at pos (x, y, z) in the world (00126918.c). */
+void cNode_setTranslationFromWorld(void *self, float *pos);
+
 #endif

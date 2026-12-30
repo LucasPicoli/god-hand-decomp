@@ -70,7 +70,7 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
     r = frand(dog->stats.rateMin, dog->stats.rateMax);
     dog->speedRate = r;
     dog->stats.speed = dog->stats.speed * r;
-    dog->stats.luck = dog->stats.luck * r;
+    dog->stats.changeStep = dog->stats.changeStep * r;
     rem = irand() % 100;
     if (dog->stats.burstChance >= rem) {
         dog->stats.unk14 = frand(-43.0f, -25.0f);
@@ -79,7 +79,7 @@ int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats) {
     dog->flags = 0;
     dog->power = (int)(dog->stats.speed * 100.0f)
                - dog->stats.grade * 10
-               + (int)(dog->stats.stamina * 10.0f)
-               + (int)(dog->stats.luck * 100.0f);
+               + (int)(dog->stats.changeZ * 10.0f)
+               + (int)(dog->stats.changeStep * 100.0f);
     return 1;
 }

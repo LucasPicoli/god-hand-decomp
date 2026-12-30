@@ -55,7 +55,9 @@ __attribute__((section(".text.cSeData_IsBankIdle")))
 int cSeData_IsBankIdle(cSeData *d) { return func_00375128(d->bankId) == 0; }
 
 __attribute__((section(".text.cSeData_HeapAlloc")))
-int cSeData_HeapAlloc(cSeData *d) { return cSndMemHeap_Alloc((int)d->head); }
+int cSeData_HeapAlloc(cSeData *d, int size) {
+    return cSndMemHeap_Alloc((cSndMemHeap *)d->head, size);
+}
 
 __attribute__((section(".text.cSeData_HeapFree")))
 int cSeData_HeapFree(int *a0) { return cSndMemHeap_Free(a0[3]); }
@@ -91,10 +93,10 @@ int cSnd_GetBgmEntryPtr(int *a0, int a1) {
 }
 
 __attribute__((section(".text.func_002D05B8")))
-int func_002D05B8(int *a0, int a1) {
-    int *p = (int *)a0[0xC];
+short *func_002D05B8(cSnd *self, int idx) {
+    int *p = self->unk30;
     if (!p) return 0;
-    return p[7] + (a1 << 1);
+    return (short *)(p[7] + (idx << 1));
 }
 
 /* Set the playback attribute word and apply it. */

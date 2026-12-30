@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cNode.h"
 #include "godhand/cSnd.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
@@ -11,7 +12,6 @@
 #include "godhand/cOmBaseFn.h"
 #include "godhand/cCollisionScroll.h"
 
-extern void cNode_setTranslationFromWorld(void *self, float *pos);
 extern void func_002FBED0(void *self);
 extern float capVu0LengthSq(void *v);
 extern cOmBase *Getplayer(void);

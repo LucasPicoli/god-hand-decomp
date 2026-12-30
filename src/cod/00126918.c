@@ -12,7 +12,6 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/sceVu0.h"
 
-extern void func_002CAF28(cSnd *self);
 extern void Forward33F690_325DD8(void);
 extern void cSnd_flushPendingSe(cSnd *self);
 extern void cSnd_updateLoads(cSnd *self);

@@ -3,7 +3,6 @@
 extern float capVu0LengthSq(void *a0);
 extern float capVu0Atan2(float y, float x);
 extern void UpdateObjByIndexedOp_2FBE50(void *self);
-extern void cNode_setTranslationFromWorld(void *self, void *v);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -147,5 +146,5 @@ void func_002E28F0(void *arg, float thr) {
                             *(float *)(self + 0x12C) = 0.0f;
         }
     }
-    cNode_setTranslationFromWorld(self, &fr.a);
+    cNode_setTranslationFromWorld(self, &fr.a.x);
 }

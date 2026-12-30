@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cNode.h"
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
@@ -27,7 +28,6 @@ extern void func_002B48C8(void);
 extern void func_002D34A8(char *rec);
 extern int func_002D3210(char *rec);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void cNode_setTranslationFromWorld(void *self, void *v);
 extern void LinkObj_callLockOn(void *self);
 
 /* Once per weapon (waterHit): cast a line from posA to pos; when the hit
@@ -314,7 +314,7 @@ void LockOn_aimAtTarget(void *self)
     VU0_VADD_XYZ_IP(&fr.sum, 0, &fr.third);
     VU0_LQC2(4, sum, 0);
     VU0_SQC2(4, &fr, 0x10);
-    cNode_setTranslationFromWorld(self, &fr.point);
+    cNode_setTranslationFromWorld(self, &fr.point.x);
     LinkObj_callLockOn(self);
-    cNode_setTranslationFromWorld(self, &fr.base);
+    cNode_setTranslationFromWorld(self, &fr.base.x);
 }

@@ -37,4 +37,7 @@ typedef char ScrTex_size_check[sizeof(ScrTex) == 0xB0 ? 1 : -1];
 
 extern ScrTex D_00752780[SCRTEX_NUM];
 
+/* Fill the five slots (0030cf10.c). */
+void func_0030CF10(void);
+
 #endif

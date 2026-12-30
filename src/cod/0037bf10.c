@@ -5,7 +5,6 @@
 
 extern int func_00373118(void *a0, int a1, SndBankExt *a2, int a3);
 extern int UpdateSequenceEntry_373298(void *a0, int a1);
-extern void func_003738A0(void *a0, int a1, float f12);
 extern void func_003735E0(void *a0, int a1, float f12, float f13);
 
 __attribute__((section(".text.func_0037BF10")))

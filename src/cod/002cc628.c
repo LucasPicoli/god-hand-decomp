@@ -3,7 +3,6 @@
 
 extern void SetSequenceBlendWeight_3739A0(void *a0, int a1, float f);
 extern void cSndBgmNode_Fade(void *a0);
-extern void func_002CCD80(void *a0);
 extern void cSndBgmNode_Run(void *a0);
 extern void cSndBgmNode_Update(void *a0);
 extern void func_00372CB0(void *a0);
@@ -28,7 +27,7 @@ void cSndBgmNode_StepState(cSndBgmNode *node) {
     if (cSndBgmNode_IsActive(node) != 0) {
         if (func_00373A50(node) == 1) {
             for (i = 0; i < func_00373B30(node); i++)
-                SetSequenceBlendWeight_3739A0(node, 0, D_005FEE00.f6C);
+                SetSequenceBlendWeight_3739A0(node, 0, D_005FEE00.scale[3]);
         }
         switch (node->state) {
         case 3:

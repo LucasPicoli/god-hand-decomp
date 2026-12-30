@@ -68,6 +68,9 @@ void *cIDManager_getTexAddr_2ACE28(cIDManager *self, unsigned int idx);
 /* Take a run of n pool buffers, clear it, and queue a job that owns it;
  * 0 when n is 0 or fewer than n buffers are left. */
 void *cIDManager_allocBufRun(cIDManager *self, int n, int tag, int arg);
+/* Give back the last run handed out if it is buf and its job was queued under tag; 1 when it
+ * was. arg is not read. */
+int func_002ACF30(cIDManager *self, void *buf, int tag, int arg);
 /* Empty the job queue and the buffer pool, clear the pairs
  * (func_002ACCD8) and look data up into pair 1. */
 void cIDManager_systemInit(cIDManager *self, unsigned int *data);

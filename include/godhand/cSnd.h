@@ -89,11 +89,22 @@ typedef struct cSndBgmReq {
     unsigned short wordB;       /* 0xE */
 } cSndBgmReq;                   /* 0x10 */
 
+/* One entry of the BGM entry table (cSnd_GetBgmEntryPtr). */
+typedef struct cBgmEntry {
+    int unk00;                  /* 0x00 times the node's weight, plus unk08: the row of weights */
+    char unk04[4];
+    int unk08;                  /* 0x08 */
+    float unk0C;                /* 0x0C fade time, in frames */
+} cBgmEntry;                    /* 0x10 */
+
 /* One BGM sequence node. The sequence state sits first, then our fields. */
 typedef struct cSndBgmNode {
     char unk00[0x18];
     float unk18;                /* 0x18 the three fields func_00373A78 reads */
-    float unk1C[15];            /* 0x1C one per track, unk58 of them in use */
+    float unk1C[6];             /* 0x1C one per track, unk58 of them in use */
+    float unk34;                /* 0x34 func_002CCD80 fades to its weights over this many frames
+                                 * when flags bit 1 is set (0x2CCEC8) */
+    char unk38[0x20];
     int unk58;                  /* 0x58 */
     char unk5C[2];
     unsigned char started;      /* 0x5E */
@@ -111,7 +122,7 @@ typedef struct cSndBgmNode {
     short wordA;                /* 0xA0 */
     short wordB;                /* 0xA2 */
     int *link;                  /* 0xA4 */
-    int *entry;                 /* 0xA8 */
+    struct cBgmEntry *entry;    /* 0xA8 */
     int matchWt;                /* 0xAC saveWt must equal this before the node may start */
     int state2;                 /* 0xB0 2 = finished */
     int wait;                   /* 0xB4 countdown, frames */
@@ -120,7 +131,8 @@ typedef struct cSndBgmNode {
     int prevWt;                 /* 0xC0 */
     float volume;               /* 0xC4 */
     float fadeTime;             /* 0xC8 */
-    char unkCC[0x10];
+    float target[2];            /* 0xCC one per track: the weight to reach */
+    float step[2];              /* 0xD4 and what is added to it each frame */
 } cSndBgmNode;                  /* 0xDC */
 
 /* The sound memory heap hands out chunks tracked by a doubly linked list of blocks.
@@ -145,6 +157,13 @@ struct cSndMemHeap {
     cSndMemHeap *parent;        /* 0x38C */
 };                              /* 0x390 */
 
+/* The first block with room for size bytes behind it, and an unused block entry; 0 when there is
+ * none. */
+cSndMemBlk *cSndMemHeap_FindFitBlk(cSndMemHeap *heap, unsigned int size);
+cSndMemBlk *cSndMemHeap_FindUnusedBlk(cSndMemHeap *heap);
+/* Take size bytes from the heap; the chunk's address, or 0 (002cd7c8.c). */
+int cSndMemHeap_Alloc(cSndMemHeap *heap, int size);
+
 typedef struct cSnd {
     float unk00[3];             /* 0x00 master volumes, set by func_002C9E78 */
     float unk0C[3];             /* 0x0C sub volumes, set by func_002C9E78 */
@@ -153,7 +172,9 @@ typedef struct cSnd {
     struct HitSet *hitSet;      /* 0x20 shapes cSndSeVoice_ckHitSet tests a point against (HitNode.h) */
     struct cBgmHit *hit;        /* 0x24 BGM hit table */
     int unk28;                  /* 0x28 cleared by func_002CB070 */
-    char unk2C[8];
+    char unk2C[4];
+    int *unk30;                 /* 0x30 a block of table addresses; word 7 is the BGM weight
+                                 * table (func_002D05B8) */
     cSndSeVoice *voicePool;     /* 0x34 CSND_VOICE_NUM voices */
     cSndBgmNode *bgmPool;       /* 0x38 CSND_BGM_NODE_NUM nodes */
     cSeData *seEntry;           /* 0x3C sound-effect slot table */
@@ -165,12 +186,13 @@ typedef struct cSnd {
     char unk54[4];
     int bgmDefAttr;             /* 0x58 its default (cSnd_SetBgmDefAttr) */
     char unk5C[4];
-    float f60;                  /* 0x60 volume scale of a voice with stateFlags bit 0x2 */
-    float f64;                  /* 0x64 volume scale of a voice with stateFlags bit 0x4 (and not 0x80000) */
-    float f68;                  /* 0x68 volume scale of an object's voice while flags5E4 bit 0x8000000 is set */
-    float f6C;                  /* 0x6C weight BGM nodes are blended with */
-    float f70;                  /* 0x70 volume scale of a voice with stateFlags bit 0x20 */
-    char unk74[0x28];
+    /* Volume scales, each stepped toward its target by func_002CAF28. */
+    float scale[5];             /* 0x60 [0] a voice with stateFlags bit 0x2, [1] one with bit 0x4
+                                 * (and not 0x80000), [2] an object's voice while flags5E4 bit
+                                 * 0x8000000 is set, [3] the weight BGM nodes are blended with,
+                                 * [4] a voice with stateFlags bit 0x20 */
+    float scaleTarget[5];       /* 0x74 */
+    float scaleStep[5];         /* 0x88 */
     float f9C;                  /* 0x9C fade ratio, 0..1 */
     char unkA0[4];
     int fA4;                    /* 0xA4 cleared on resume */
@@ -185,7 +207,7 @@ typedef struct cSnd {
     int curBank;                /* 0x118 bank of the BGM now playing, unbiased */
     int curReq;                 /* 0x11C its request number */
     int curWt;                  /* 0x120 its stored weight */
-    char unk124[4];
+    float unk124;               /* 0x124 fade time when func_002CCB58 gives 1 (0x2CCF10) */
     int f128;                   /* 0x128 */
     char unk12C[8];
     int f134;                   /* 0x134 countdown frames */
@@ -218,6 +240,12 @@ typedef char cSndMemHeap_size_check[sizeof(cSndMemHeap) == 0x390 ? 1 : -1];
 typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 
 cSndKindEnt *func_002D0B88(unsigned short id);
+/* The BGM attribute word (bgmAttr). */
+int cSnd_GetBgmAttr(cSnd *self);
+/* Row idx of the BGM weight table (shorts), or 0 when no table is loaded. */
+short *func_002D05B8(cSnd *self, int idx);
+/* One BGM node's state machine, with weights that follow its entry's row (002ccd80.c). */
+void func_002CCD80(cSndBgmNode *node);
 int cSnd_BgmReqFromEnemies(void *self);
 /* Start the death demo's sound. */
 void cSnd_DieDemoStart(cSnd *self);
@@ -298,6 +326,18 @@ cSndBgmNode *cSnd_AllocBgmNode(cSnd *self);
 void UpdateSequenceNodeWeighted_373560(void *node, int track, float weight);
 /* The weight of track, and the node's word at 0x50. */
 float GetSequenceBlendWeight_373938(void *node, int track);
+/* Set bits of the sequence's flags, or clear them. */
+void SetSequenceFlags_373810(void *node, int bits);
+void ClearFlagBits_373858(void *node, unsigned int bits);
+/* The sequence's track count; 1 when bit 0x2 of its flags is set. */
+int func_00373B30(void *node);
+int func_00373A58(void *node);
+/* Set the weight of track idx, of every track when idx is below 0. */
+void func_003738A0(void *node, int idx, float weight);
+/* Update the node's saved weight; 1 when it plays the current request. */
+int func_002CCB58(cSndBgmNode *node);
+/* Start the node's sequence; 0 when it can't. */
+int cSndBgmNode_Start(cSndBgmNode *node);
 void SetSequenceParam_373A18(void *node, int param);
 /* The node playing request reqNo of bank (without the 0x80 its bank field adds), or 0. */
 cSndBgmNode *cSnd_FindBgmNode(cSnd *self, int bank, int reqNo);
@@ -339,6 +379,19 @@ int cSndSeVoice_Setup(cSndSeVoice *v, short key0, short key1, int flags, int del
 int cSndSeVoice_CheckEnd(cSnd *self, int idx);
 void cSndSeVoice_Link(cSndSeVoice *voice);
 void cSndSeVoice_Unlink(cSndSeVoice *voice);
+
+/* Set the scale targets for the game's state, then step each of the five scales one step
+ * (002caf28.c). */
+void func_002CAF28(cSnd *self);
+
+/* Set a scale's target and the step func_002CAF28 moves it by, 0.1 a call. Our guess: with the
+ * members written directly, func_002CAF28 loads D_003BD930 before its stores; retail loads it
+ * after them (0x2CAF5C..0x2CAF6C). */
+static __inline__ void cSnd_setFade(float *target, float *step, float value)
+{
+    *target = value;
+    *step = 0.1f;
+}
 
 /* The game's one sound manager. */
 extern cSnd D_005FEE00;

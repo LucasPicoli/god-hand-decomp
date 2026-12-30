@@ -3,7 +3,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/sceVu0.h"
 
-extern void ClearFlagBits_373858(cSndBgmNode *node, int bits);
 extern int IsSequenceFlagSet_3737C8(cSndBgmNode *node, int bits);
 extern int GetSequenceResult_373770(cSndBgmNode *node);
 extern void cSndBgmNode_Unlink(cSndBgmNode *node);

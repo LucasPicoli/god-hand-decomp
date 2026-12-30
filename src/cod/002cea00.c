@@ -72,14 +72,14 @@ int func_002CEA00(cSndSeVoice *v, SndSeParam *e)
      * elsewhere (lw 0x18, lw 0x1C), so both fields stay words. A word read
      * here: 4 words off; v->optFlags & 6 below: 404 words against 406, 9 off. */
     if ((*(unsigned long *)&v->stateFlags & 0x80004L) == 4) {
-        e->steVol = (e->steVol * sndSys()->f64);
-        e->srdVol = (e->srdVol * sndSys()->f64);
+        e->steVol = (e->steVol * sndSys()->scale[1]);
+        e->srdVol = (e->srdVol * sndSys()->scale[1]);
         e->paraChg |= 0xB;
         v->flags |= 2;
     }
     if (v->stateFlags & 0x20) {
-        e->steVol = (e->steVol * sndSys()->f70);
-        e->srdVol = (e->srdVol * sndSys()->f70);
+        e->steVol = (e->steVol * sndSys()->scale[4]);
+        e->srdVol = (e->srdVol * sndSys()->scale[4]);
         e->paraChg |= 0xB;
         v->flags |= 2;
     }

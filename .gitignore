@@ -92,6 +92,8 @@
 !include/godhand/cVec.h
 !include/godhand/cVecType.h
 !include/godhand/eesyscall.h
+!include/godhand/gsStoreImage.h
+!include/godhand/lensFlare.h
 !include/godhand/mmi.h
 !include/godhand/mul64.h
 !include/godhand/vblank.h
@@ -664,6 +666,7 @@
 !src/cod/002c4de0.c
 !src/cod/002c54e8.c
 !src/cod/002cabe0.c
+!src/cod/002caf28.c
 !src/cod/002cb070.c
 !src/cod/002cb200.c
 !src/cod/002cb278.c
@@ -705,6 +708,7 @@
 !src/cod/002efb40.c
 !src/cod/002f0058.c
 !src/cod/002f1750.c
+!src/cod/002f1758.c
 !src/cod/002f4230.c
 !src/cod/002f4290.c
 !src/cod/002f4b28.c
@@ -1602,7 +1606,9 @@
 !src/cod/001ea830.cc
 !src/cod/001eb030.c
 !src/cod/001eb7b8.cc
+!src/cod/001eba20.c
 !src/cod/001ebb78.c
+!src/cod/001ebc58.c
 !src/cod/001fe428.c
 !src/cod/002908c0.c
 !src/cod/002c9c88.c
@@ -3232,6 +3238,7 @@
 !src/cod/001a4f38.c
 !src/cod/001f38a0.c
 !src/cod/002ace48.c
+!src/cod/002acf30.c
 !src/cod/001fea48.c
 !src/cod/00200df8.c
 !src/cod/001e4920.c
@@ -3264,10 +3271,12 @@
 !src/cod/002cbba0.c
 !src/cod/002cc578.c
 !src/cod/002cca78.c
+!src/cod/002ccd80.c
 !src/cod/002cd310.c
 !src/cod/002cb5b8.c
 !src/cod/002cb6e0.c
 !src/cod/002cd638.c
+!src/cod/002cd7c8.c
 !src/cod/002d82a0.c
 !src/cod/002d8a10.c
 !src/cod/001f5a98.c
@@ -4032,6 +4041,7 @@
 !src/cod/00318468.c
 !src/cod/0031ce38.c
 !src/cod/0030f5f0.c
+!src/cod/0030f650.c
 !src/cod/0030f8b0.c
 !src/cod/0031c1d0.c
 !src/cod/003741b0.c
@@ -4165,6 +4175,7 @@
 !src/cod/002e64b0.c
 !src/cod/002f2898.c
 !src/cod/002f6b40.c
+!src/cod/002f6cf8.c
 !src/cod/003057d0.c
 !src/cod/00305a68.c
 !src/cod/00306030.c
@@ -4175,6 +4186,7 @@
 !src/cod/0030b698.c
 !src/cod/0030b728.c
 !src/cod/0030caa0.c
+!src/cod/0030cf10.c
 !src/cod/0030d1f8.c
 !src/cod/0030ecf8.c
 !src/cod/0030f228.c

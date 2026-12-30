@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: func_002D3D88, movie player setup: allocate the decoder work, the two stream buffers and
  * the output image, create the player, and attach the effect buffer when the high flag bit is set. */
+#include "godhand/gsPacket.h"
 #include "godhand/heapArena.h"
 #include "godhand/criStm.h"
 #include "godhand/cMovie.h"
@@ -36,7 +37,6 @@ extern void func_003A5DA0(void *dst, void *src, int n);
 extern int mwPlyCalcWorkCprmSfd(void *cp);
 extern void func_002D45B0(cMovieTrack *p, int i);
 extern int Tim2CalcBufWidth(unsigned int a, int w);
-extern int func_00309D40(int n);
 extern int func_00343E28(int *cp);
 extern int mwPlyFxSetLumiPrm(void *h, int a, int b, int c);
 extern void Obj3260_Tramp_00337C00_D1F0(void);
