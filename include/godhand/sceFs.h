@@ -2,6 +2,8 @@
 #ifndef GODHAND_SCEFS_H
 #define GODHAND_SCEFS_H
 
+#include "godhand/sif.h"
+
 /* One open file or directory; a descriptor is an index into the table (0x3B5390). */
 typedef struct sceFsIob {
     int fd;                     /* 0x0 the IOP's descriptor */
@@ -77,6 +79,24 @@ typedef union sceFsPkt {
 
 extern sceFsPkt D_0077FFC0;
 extern sceFsIob D_007814C0[32]; /* the descriptor table */
+/* The power-off callback record, the data of SIF command 0x80000013. */
+typedef struct PoffCb {
+    void (*fn)(void *);
+    void *arg;
+} PoffCb;
+
+extern PoffCb D_00781740;
+extern char D_00781700[];       /* the data of SIF command 0x80000011 */
+extern sceSifClientData D_007816C0;     /* the file server's client */
+extern void *D_0077FF80[2];     /* the two reply buffers' addresses, sent once bound */
+extern char D_00780C40[][0x440];        /* the reply buffers */
+extern int D_003FAEE0;          /* 1 when the IOP side answers version 2 */
+extern void _sceFs_Rcv_Intr(void *pkt, void *data);
+extern void _sceFs_Poff_Intr(int a0, PoffCb *cb);
+extern void _sceFsIobSemaMK(void);
+extern int sceFsSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, void *recv,
+                           int rsize, void *end, void *earg, int nowait);
+int sceFsInit(void);
 extern int _sceFsWaitS(int cmd);
 int sceOpen(const char *name, int flags, ...);
 int sceLseek(int fd, int offset, int whence);

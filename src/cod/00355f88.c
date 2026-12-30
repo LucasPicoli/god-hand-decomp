@@ -43,7 +43,7 @@ int viBufRestartDMA(ViBuf *vb)
     tag = vb->f28 | 0x100;
     if (madr < (unsigned int)vb->base) {
         sz = vb->nblk << 11;
-        addr = vb->tagp & 0x0FFFFFFF;
+        addr = (unsigned int)vb->tagp & 0x0FFFFFFF;
         qwc = ((unsigned int)vb->base - madr) >> 4;
         madr += sz;
         if (cur == (unsigned int)vb->base || cur == (unsigned int)vb->base + sz)
@@ -67,7 +67,7 @@ int viBufRestartDMA(ViBuf *vb)
             a = base + (vb->f1C - base) % (unsigned int)(n << 11);
             b = base + (((vb->rd + vb->rdofs) % n) << 11);
             qwc = (base + (i0 << 11) - madr) >> 4;
-            addr = ((i0 << 4) + vb->tagp) & 0x0FFFFFFF;
+            addr = ((i0 << 4) + (unsigned int)vb->tagp) & 0x0FFFFFFF;
             id2 = 3;
             if (a == b)
                 id2 = 0;

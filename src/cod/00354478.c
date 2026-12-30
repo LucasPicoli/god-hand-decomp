@@ -1,8 +1,8 @@
 /* cygnus-2.96: find the next MPEG delimiter in the stream's ring, advance past the bytes before it,
  * and count them as data when any of the first three is nonzero. */
+#include "godhand/sfbufCnt.h"
 #include "godhand/sftim.h"
 
-extern int SFBUF_RingGetRead(SftimHn *hn, int ch, SfdRbSpan *r);
 extern void sfmpv_RingAddRead(SftimHn *hn, int n);
 
 __attribute__((section(".text.sfmpv_GoDdelim")))

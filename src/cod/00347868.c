@@ -7,7 +7,6 @@
 extern void Forward345D58_345D40(MwsfdHn *mw, SjObj *sj);
 extern void MWSFPLY_SetFlowLimit(void *a0);
 extern void func_003358B8(void *lsc);
-extern void MWSFCRE_SetSupplySj(void *a0);
 extern void SFX_SetClipping(void *a0, int a1, int a2, int a3, int a4, int a5);
 
 __attribute__((section(".text.mwPlyStartSeamless")))

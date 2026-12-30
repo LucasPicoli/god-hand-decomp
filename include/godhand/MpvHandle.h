@@ -63,6 +63,10 @@ typedef struct MpvErr {
 } MpvErr;
 typedef char MpvErr_size_check[(sizeof(MpvErr) == 0x14) ? 1 : -1];
 
+/* Which of MpvHandle.ch the user data goes to, by the header being decoded: sequence (0x36A7E0),
+ * group of pictures (0x36AEA0) or picture (0x36B118). That this is an enum is our guess. */
+typedef enum MpvUdCh { MPV_UDCH_0, MPV_UDCH_SHC, MPV_UDCH_GSC, MPV_UDCH_PSC } MpvUdCh;
+
 typedef struct MpvHandle {
     char unk000[0x188];
     int stat;                   /* 0x188 MPV_HN_* */
@@ -92,10 +96,13 @@ typedef struct MpvHandle {
     int unk3A8;                 /* 0x3A8 */
     char unk3AC[0x3B4 - 0x3AC];
     int dev;                    /* 0x3B4 M2V handle */
-    int cur;                    /* 0x3B8 user data channel */
+    MpvUdCh cur;                /* 0x3B8 user data channel */
     SfdSjCh ch[4];              /* 0x3BC user data channels */
     MpvPicUsr usr;              /* 0x3EC */
-    char unk3F8[0x408 - 0x3F8];
+    char unk3F8[4];
+    int unk3FC;                 /* 0x3FC mpvhdec_DecGscSj clears it and the next */
+    int unk400;                 /* 0x400 */
+    char unk404[4];
     int stopReq;                /* 0x408 */
     char unk40C[0x440 - 0x40C];
 } MpvHandle;

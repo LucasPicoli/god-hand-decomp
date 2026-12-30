@@ -5,7 +5,6 @@
 
 /* ee-2.9-991111 */
 
-extern void sceFsInit(void);
 extern int SignalSema_3B3EF8(void);
 extern int DeleteSema(int id);
 extern int WaitSema(int id);
@@ -39,7 +38,7 @@ int func_003B5120(const char *name, int cmd)
     q->dst = &result;
     q->sema = sid;
     q->size = 4;
-    r = sceFsSifCallRpc(D_007816C0, cmd, 0, &D_0077FFC0, i + 0xD, D_00780C00, 4, 0, 0, 0);
+    r = sceFsSifCallRpc(&D_007816C0, cmd, 0, &D_0077FFC0, i + 0xD, D_00780C00, 4, 0, 0, 0);
     if (r < 0) {
         DeleteSema(sid);
         SignalSema_3B3EF8();

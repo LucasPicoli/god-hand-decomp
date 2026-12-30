@@ -1591,6 +1591,7 @@ extern char D_00457040[]; /* "FORM" */
 extern char D_00457048[]; /* "AIFF" */
 extern char D_00457140[];
 extern char D_004571D8[];
+extern char D_00457208[];
 extern char D_004573B8[];
 extern char D_004573D8[];
 extern char D_00457410[];
@@ -2357,7 +2358,6 @@ extern char*D_0077E524;
 extern char*D_0077E52C;
 extern int D_0077E6C0[];
 extern char D_00780C00[];
-extern char D_007816C0[];
 extern char D_007816E8[];
 extern void*D_00781780;
 extern char D_007817C0[];

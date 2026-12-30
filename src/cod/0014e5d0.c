@@ -10,7 +10,6 @@
 #include "godhand/scrollLayer.h"
 
 extern void WakeupThread(int tid);
-extern void WaitSema(int sema);
 extern void cTaskWork_kill(cTaskWork *self);
 extern char D_0041EAF0[];
 extern cDataManager D_005864E0;

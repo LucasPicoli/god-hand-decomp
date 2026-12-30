@@ -2,8 +2,9 @@
 #include "godhand/cSnd.h"
 #include "godhand/criStm.h"
 #include "godhand/sftim.h"
+#include "godhand/sfbufCnt.h"
 
-extern int func_0034C2D0(void *, void *, void *, int);
+extern int func_0034C2D0(void *, int, void *, int);
 
 __attribute__((section(".text.SFMPVP_IsSceMpegUsed")))
 int SFMPVP_IsSceMpegUsed(SftimHn *hn) {
@@ -27,7 +28,10 @@ void *MEM_Copy(void *dst, const void *src, int n) {
 }
 
 __attribute__((section(".text.SFBUF_RingGetRead")))
-int SFBUF_RingGetRead(void *a0, void *a1, void *a2) { return func_0034C2D0(a0, a1, a2, 1); }
+int SFBUF_RingGetRead(SftimHn *hn, int ch, SfdRbSpan *span)
+{
+    return func_0034C2D0(hn, ch, span, 1);
+}
 
 __attribute__((section(".text.SFTIM_GetTime")))
 int SFTIM_GetTime(void *a0, void *a1, void *a2) {

@@ -5,8 +5,6 @@
 #include "godhand/sceFs.h"
 #include "godhand/eeKernel.h"
 
-extern void sceFsInit(void);
-extern int sceFsSifCallRpc(void *, int, int, void *, int, void *, int, int, int, int);
 extern void func_003B2850(void *p, int size);
 
 extern void SignalSema_3B3EF8(void);
@@ -89,7 +87,7 @@ int sceIoctl(int fd, int req, void *arg)
         q->dst = &result;
         q->size = 4;
         func_003B2850(&D_0077FFC0, 0x420);
-        r = sceFsSifCallRpc(D_007816C0, 5, 0, &D_0077FFC0, 0x420, D_00780C00, 4, 0, 0, 0);
+        r = sceFsSifCallRpc(&D_007816C0, 5, 0, &D_0077FFC0, 0x420, D_00780C00, 4, 0, 0, 0);
         if (r < 0) {
             DeleteSema(sid);
             SignalSema_3B3EF8();

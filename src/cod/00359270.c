@@ -1,8 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/SfdYuv.h"
+#include "godhand/Sfd.h"
+#include "godhand/sfbufCnt.h"
+
+struct SftimHn;
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int *a0);
-extern int SFBUF_SetSupplySj(int *a0, int a1);
 extern void SFTIM_SetTimeFn(int *a0, int a1);
 extern void SFSET_SetCond(int *a0, int a1, int a2);
 extern void Obj35E8_SetField_68(int *a0, void *a1);
@@ -21,12 +24,12 @@ extern void CFT_MakeArgb8888ColAdjTbl(void);
 
 
 __attribute__((section(".text.SFD_SetSupplySj")))
-int SFD_SetSupplySj(int *a0, int a1)
+int SFD_SetSupplySj(struct SftimHn *hn, SupInfo *q)
 {
-    if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0) {
+    if (Obj34D8_SetGlobalEE0B8_IfField48((int *)hn) != 0) {
         return SFLIB_SetErr(0, 0xFF000139);
     }
-    return SFBUF_SetSupplySj(a0, a1);
+    return SFBUF_SetSupplySj(hn, q);
 }
 
 /* MATCH via cygnus-2.96. */

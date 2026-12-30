@@ -29,14 +29,14 @@ void aixp_set_track_lnk_sw(AixpHn *hn, int sw) {
 }
 
 __attribute__((section(".text.SFBUF_RingSetDlm")))
-void SFBUF_RingSetDlm(char *a0, int a1, int a2, int a3) {
+void SFBUF_RingSetDlm(SftimHn *hn, int ch, char *pos, char *end) {
     char local[0x10];
-    int *e;
+    char **conti;
 
-    e = (int *)(a0 + a1 * 116 + 0x1338);
+    conti = hn->track[ch].buf.conti;
     Thunk_func_0033B658(local);
-    e[0] = a2;
-    e[1] = a3;
+    conti[0] = pos;
+    conti[1] = end;
     Thunk_func_0033B670(local);
 }
 

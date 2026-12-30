@@ -103,6 +103,24 @@ typedef struct MpegCb {
     void *gp;                   /* 0x8 the $gp func was registered with */
 } MpegCb;
 
+/* The registers sceIpuStopDMA (0x3BAA68) saves. */
+typedef struct {
+    unsigned int d4madr;  /* 0x00 */
+    unsigned int d4tadr;  /* 0x04 */
+    unsigned int d4qwc;   /* 0x08 */
+    unsigned int d4chcr;  /* 0x0C */
+    unsigned int d3madr;  /* 0x10 */
+    unsigned int d3qwc;   /* 0x14 */
+    unsigned int d3chcr;  /* 0x18 */
+    unsigned int ipubp;   /* 0x1C */
+    unsigned int ipuctrl; /* 0x20 */
+} sceIpuDMA;
+typedef char sceIpuDMA_size_check[sizeof(sceIpuDMA) == 0x24 ? 1 : -1];
+
+/* Stop the IPU and its DMA channels, saving their registers, and start them again. */
+void sceIpuStopDMA(sceIpuDMA *d);
+void sceIpuRestartDMA(sceIpuDMA *d);
+
 /* The decoder state at sceMpeg's sys. sceMpegCreate keeps 0x19A0 bytes for it (0x399EAC). Members
  * spelled with underscores are MPEG-2 syntax elements, set by the header parsers from 0x3A0330 to
  * 0x3A1100. */
@@ -111,7 +129,9 @@ typedef struct MpegDec {
     int seqFrameNum;            /* 0x004 pictures since the start or the last flush */
     int state;                  /* 0x008 0 after a reset, 1 decoding, 2 a picture was shown */
     MpegCb cb[7];               /* 0x00C by callback type */
-    char unk060[0x8C - 0x60];
+    int unk060;                 /* 0x060 0x800 bytes of the pool (0x399FA8) */
+    int unk064;                 /* 0x064 */
+    sceIpuDMA ipuDma;           /* 0x068 saved while the IPU is stopped (0x39AE58) */
     int interpolate;            /* 0x08C make up a missing pts */
     long ptsStep;               /* 0x090 added to lastPts, halved, per field period */
     int lastPts;                /* 0x098 */
@@ -245,6 +265,22 @@ typedef struct MpegCbData {
     char unk18[0x20 - 0x18];
 } MpegCbData;
 typedef char MpegCbData_size_check[sizeof(MpegCbData) == 0x20 ? 1 : -1];
+
+/* Set up mp over size bytes at work; 0 when they are too few or misaligned. */
+int sceMpegCreate(sceMpeg *mp, unsigned char *work, int size);
+/* Set pool up over size bytes at base. */
+void func_0039ADA8(MpegPool *pool, unsigned int base, unsigned int size);
+/* Set pool->start to pool->cur; returns it. */
+int func_0039ADC0(MpegPool *pool);
+/* The callbacks sceMpegCreate installs as types 2 and 3: stop and restart the IPU's DMA. */
+int func_0039AE50(sceMpeg *mp);
+int func_0039AE78(sceMpeg *mp);
+void _clearOnce(MpegDec *dec);
+int sceMpegClearRefBuff(sceMpeg *mp);
+
+extern char D_0045E418[];       /* sceMpegCreate: the first residual buffer is misaligned */
+extern char D_0045E440[];       /* the second */
+extern char D_0045E468[];       /* the work area is too small */
 
 /* _sceMpegError: report msg through the decoder's callback, or print it when m has none. */
 void _sceMpegError(void *m, const char *msg);

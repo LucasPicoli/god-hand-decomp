@@ -2,6 +2,7 @@
 #include "godhand/criStm.h"
 #include "godhand/eeKernel.h"
 #include "godhand/sif.h"
+#include "godhand/sceFs.h"
 
 /* The read reply after the 0x14-byte header: the unaligned head and tail
  * byte counts, the caller's buffers and the bytes. The record and command
@@ -20,9 +21,7 @@ typedef char sceFsReadData_size_check[sizeof(sceFsReadData) == 0x90 ? 1 : -1];
 #define SCEFS_CMD_DREAD    11
 #define SCEFS_CMD_GETSTAT  12
 
-extern int D_003FAEE0;
 extern int D_003FAED8;
-extern char D_00780C40[][0x440];
 extern volatile int D_003FAE58[32];   /* semaphore slots, shared with the threads that
                                        * wait on them; without volatile the body is 3
                                        * instructions short (234 for 237) */

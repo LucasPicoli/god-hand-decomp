@@ -1,18 +1,6 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/eeRegs.h"
-
-/* The registers sceIpuStopDMA (0x3BAA68) saves. */
-typedef struct {
-    u_int d4madr;  /* 0x00 */
-    u_int d4tadr;  /* 0x04 */
-    u_int d4qwc;   /* 0x08 */
-    u_int d4chcr;  /* 0x0C */
-    u_int d3madr;  /* 0x10 */
-    u_int d3qwc;   /* 0x14 */
-    u_int d3chcr;  /* 0x18 */
-    u_int ipubp;   /* 0x1C */
-    u_int ipuctrl; /* 0x20 */
-} sceIpuDMA;
+#include "godhand/sceMpeg.h"
 
 extern void func_003BA9F0(u_int chcr);
 extern void setD3_CHCR_3BA978(u_int v);

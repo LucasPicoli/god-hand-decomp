@@ -52,6 +52,8 @@ int ChangeThreadPriority(int tid, int prio);
 
 /* The new semaphore's id, negative on failure. */
 int CreateSema(struct SemaParam *param);
+int WaitSema(int sema);
+int SignalSema(int sema);
 /* The requests iWakeupThread_3B0A40 leaves for topThread (0x3B0878), a ring of 512. */
 typedef struct ThreadReqEnt {
     unsigned char cmd;          /* 0 wake up, 1 rotate the ready queue, 2 suspend */

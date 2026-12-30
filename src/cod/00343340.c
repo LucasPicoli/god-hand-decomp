@@ -24,10 +24,6 @@ extern char D_00457270[];
 extern char D_004572A0[];
 extern char D_004572C8[];
 
-extern void mwsfcre_CalcWorkStmBuf(MwsfdCrePrm *prm, int *a1, int *a2, int *a3, int *a4, int *a5, int *a6);
-extern void mwsfcre_CalcWorkFrmBuf(MwsfdCrePrm *prm, int *a1, int *a2);
-extern void func_00342E50(MwsfdCrePrm *prm, int *a1, int *a2, int *a3);
-extern int func_00342E80(void);
 extern int mwsfcre_MallocRfb(MwsfdHn *hn, MwsfdCrePrm *prm, int *rfb);
 extern int mwsfcre_IsPlayAudio(int ftype);
 extern void mwsfcre_AllFree(void *a0);

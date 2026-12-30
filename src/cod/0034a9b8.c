@@ -2,22 +2,17 @@
 #include "godhand/Sfd.h"
 
 #include "godhand/criSjIf.h"
-
-typedef struct {
-    Sint8  pad0[8204];
-    Sint32 f8204;
-} SFD;
-
-
+#include "godhand/sftim.h"
+#include "godhand/sfbufCnt.h"
 
 __attribute__((section(".text.sfadxt_RingGetRead")))
-Sint32 sfadxt_RingGetRead(SFD *sfd, Sint8 **pdata, Sint32 *plen)
+int sfadxt_RingGetRead(SftimHn *hn, Sint8 **data, Sint32 *len)
 {
     SfdRbSpan ck;
     Sint32 r;
 
-    r = SFBUF_RingGetRead(sfd, sfd->f8204, &ck);
-    *pdata = ck.ptr0;
-    *plen = ck.len0;
+    r = SFBUF_RingGetRead(hn, hn->aud.ch, &ck);
+    *data = ck.ptr0;
+    *len = ck.len0;
     return r;
 }

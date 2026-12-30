@@ -455,9 +455,9 @@ void PL2LINK_DetachDolbyProLogicII(void *a0) {
 }
 
 __attribute__((section(".text.SFBUF_RingGetDlm")))
-void SFBUF_RingGetDlm(SftimHn *hn, int ch, int *a2, int *a3) {
+void SFBUF_RingGetDlm(SftimHn *hn, int ch, char **a2, char **a3) {
     char guard[16];
-    int *conti;
+    char **conti;
 
     conti = hn->track[ch].buf.conti;
     Thunk_func_0033B658(guard);

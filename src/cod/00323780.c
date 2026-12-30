@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/sftim.h"
+#include "godhand/mwsfd.h"
 #include "godhand/newlibString.h"
 
 extern struct S2 { int a; int b; } D_00457B10;
@@ -18,29 +19,26 @@ extern int MPS_SetErrFn();
 extern void func_0034FE78();
 
 __attribute__((section(".text.sfadxt_ChkPrepFlg")))
-int sfadxt_ChkPrepFlg(int a0)
+int sfadxt_ChkPrepFlg(SftimHn *hn)
 {
-    int *v0;
-    int s0, s2;
+    SfdAdxtStg *aud = &hn->aud;
+    int out = aud->out;
+    int ch = aud->ch;
     int r;
 
-    v0 = (int *)((char *)a0 + 0x1FFC);
-    s2 = *(int *)((char *)v0 + 0x14);
-    s0 = *(int *)((char *)v0 + 0x10);
-
-    r = SFBUF_GetPrepFlg(a0, s2);
+    r = SFBUF_GetPrepFlg(hn, out);
     if (r == 1)
         return r;
 
-    r = SFBUF_GetPrepFlg(a0, s0);
+    r = SFBUF_GetPrepFlg(hn, ch);
     if (r != 1)
         return r;
 
-    r = sfadxt_IsPrepEnd(a0);
+    r = sfadxt_IsPrepEnd(hn);
     if (r == 0)
         return r;
 
-    return SFBUF_SetPrepFlg(a0, s2, 1);
+    SFBUF_SetPrepFlg(hn, out, 1);       /* no value to return (0x34A7C4) */
 }
 
 __attribute__((section(".text.mpvhdec_GetCodec")))
@@ -123,7 +121,6 @@ void MWSTM_SetFileRange(int, int, int, int, int);
 int Forward3281C8_349B48(int);
 int MWSFLIB_SetErrCode();
 void MWSFSVM_Error();
-void MWSFCRE_SetSupplySj(void *);
 
 __attribute__((section(".text.mwsfsvr_StartStream")))
 int mwsfsvr_StartStream(void *a0)
