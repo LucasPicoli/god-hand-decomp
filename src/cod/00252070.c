@@ -12,12 +12,9 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/cGameObjFn.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmBase_checkDeadFlag(void *a0);
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
+#include "godhand/player.h"
+#include "godhand/ColiseumBattle.h"
+#include "godhand/cCollisionSolid.h"
 
 /* Fields cEm00.h does not name yet. Offsets are from the record start. */
 #define EM_AT(T, self, off) (*(T *)((char *)(self) + (off)))
@@ -67,8 +64,9 @@ void func_00252070(void *a0)
                     if (d < 0.0f) {
                         d = -d;
                     }
-                    if (tgt == Getplayer()) {
-                        self->rot.y = Adjust_theta(((cEm00 *)Getplayer())->rot.y + 3.14159274f);
+                    /* (char *): tgt is a char * here, for its raw offsets */
+                    if (tgt == (char *)Getplayer()) {
+                        self->rot.y = Adjust_theta(Getplayer()->rot.y + 3.14159274f);
                     } else {
                         cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(tgt + 0xF0), 3.14159274f);
                     }

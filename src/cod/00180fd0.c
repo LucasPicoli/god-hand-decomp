@@ -4,10 +4,9 @@
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
 #include "godhand/effectPos.h"
+#include "godhand/classFADE.h"
+#include "godhand/cModelFn.h"
 
-extern char D_00747470[];
-extern void classFADE_kill(void *p);
-extern void classFADE_start(void *p, int b, int c, int d, unsigned int e, unsigned int f, int g);
 extern void func_00300D20(int a0, int a1);
 extern void Esp_killByGroupPair(int a0, int a1);
 extern void func_002FBA60(const cObj *owner, int id, int a2);
@@ -15,8 +14,6 @@ extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
 extern void cOmShake_updateHeight(void *);
 extern void cOmBase_shakeHeight(void *);
-extern void cModel_calcParts(void *);
-extern void cModel_calcWorldParts(void *);
 
 /* Start a screen fade (mode 0 fades to black, mode 1 from black): stop a running fade first, then flag a fade as running. */
 
@@ -32,16 +29,16 @@ void ColiseumUi_StartFade(ColiseumBattle *self, unsigned char mode)
     unsigned int f;
 
     if (((t >> 1) % 2L) != 0L) {
-        classFADE_kill(D_00747470);
+        classFADE_kill(&D_00747470);
         self->flags = (int)self->flags & ~COLISEUM_FLAG_FADE;
     }
     switch (mode) {
     case 0:
     default:
-        classFADE_start(D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0xFF000000u, 0, 0xF);
         break;
     case 1:
-        classFADE_start(D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
+        classFADE_start(&D_00747470, 0, 0xA, 0, 0, 0xFF000000u, 0xF);
         /* net no-op; its flag stores make jump2 share the two call tails, as retail does */
         self->flags++;
         self->flags--;
@@ -212,7 +209,8 @@ void UpdatePhaseThenCalcParts(void *a0)
         arg = f0;
     fp((int)((char *)s0 + arg));
     func_002A87E8(s0, 0);
-    cModel_calcParts(s0);
-    cModel_calcWorldParts(s0);
+    /* (cModel *): cGameObj starts with cModel's fields */
+    cModel_calcParts((cModel *)s0);
+    cModel_calcWorldParts((cModel *)s0);
     func_001B76D8(s0);
 }

@@ -4,15 +4,12 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
 extern int func_00275888(void *a0, float f);
-extern unsigned char D_005864F0[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #define FRAME ((char *)va)
@@ -154,7 +151,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
         case 1:
             if (*(int *)(s1 + 0x5F0) != 0) {
                 *(int *)(s1 + 0x5F0) -= 1;
-                cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(Getplayer() + 0xF0),
+                cGameObj_SetTgtTurn((cGameObj *)s1, Getplayer()->pos,
                                     *(float *)(s1 + 0x5A8) * 0.19634955f);
             }
             if (moveMotion(s1) != 0)
@@ -237,7 +234,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             }
             if (*(unsigned char *)(s1 + 0x1864) != 0)
                 *(unsigned char *)(s1 + 0x2F6) = 6;
-            if (cEmManage_CkPlSorry(D_005864F0) != 0 || cEmManage_CkPlCatched(D_005864F0) != 0)
+            if (cEmManage_CkPlSorry(&D_005864F0) != 0 || cEmManage_CkPlCatched(&D_005864F0) != 0)
                 *(unsigned char *)(s1 + 0x2F6) = 6;
             if (func_00275888(s1, 2.0f) != 0) {
                 *(unsigned char *)(s1 + 0x2F6) = 6;
@@ -328,7 +325,7 @@ __attribute__((section(".text.func_002236E8"))) void func_002236E8(cEm00 *self)
             /* fallthrough */
         case 9:
             if (*(unsigned short *)(s1 + 0x3AC) & 0x10) {
-                cGameObj_SetTgtTurn((cGameObj *)s1, *(cVec **)(Getplayer() + 0xF0),
+                cGameObj_SetTgtTurn((cGameObj *)s1, Getplayer()->pos,
                                     *(float *)(s1 + 0x5A8) * 0.392699093f);
             }
             if (moveMotion(s1) != 0)

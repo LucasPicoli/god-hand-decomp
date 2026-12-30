@@ -3,13 +3,10 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
-extern void cEmManage_ReleaseEm(void *a0, void *a1);
-extern char D_005864F0[];
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, Getplayer, cGameObj_SetTgtTurn, moveMotion, func_002705D8 and 4 more. */
@@ -100,7 +97,8 @@ __attribute__((section(".text.func_00277D38"))) void func_00277D38(cEm00 *self)
         case 3:
             if (moveMotion(self) != 0) {
                 func_0028FB08(self);
-                cEmManage_ReleaseEm(D_005864F0, self);
+                /* (cEmActor *): self is a cEm00 * here; cEmManage_ReleaseEm takes a cEmActor * */
+                cEmManage_ReleaseEm(&D_005864F0, (cEmActor *)self);
                 break;
             }
             one = 1.0f;

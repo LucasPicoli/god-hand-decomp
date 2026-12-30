@@ -1,9 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/heapArena.h"
 #include "godhand/heapList.h"
-
-extern void func_002B2080(void *node);
-extern void func_002B22E8(void *node, void *prev, void *next, int key, unsigned short serial);
+#include "godhand/cMessage.h"
 
 /* A g++ 2.x method table entry: delta and function pointer. */
 typedef struct VtEntA {
@@ -84,8 +82,10 @@ Entry2AEE40 *Queue_insertSorted(Queue2AEE40 *self, short key)
     if (entry == 0) {
         return 0;
     }
-    self->freeList = func_002B2318(entry);
-    func_002B2080(entry);
+    /* (Entry2AEE40 *): the function returns a cMessageWin *; (cMessageWin *): Entry2AEE40 is this
+       file's own type for the cMessageWin */
+    self->freeList = (Entry2AEE40 *)func_002B2318((cMessageWin *)entry);
+    func_002B2080((cMessageWin *)entry);
     prev = 0;
     cur = self->head;
     while (cur != 0 && key < cur->key) {
@@ -96,7 +96,8 @@ Entry2AEE40 *Queue_insertSorted(Queue2AEE40 *self, short key)
     if (self->serial == 0xFFFF) {
         self->serial = 0;
     }
-    func_002B22E8(entry, prev, cur, key, self->serial);
+    /* (cMessageWin *): Entry2AEE40 is this file's own type for the cMessageWin */
+    func_002B22E8((cMessageWin *)entry, (cMessageWin *)prev, (cMessageWin *)cur, key, self->serial);
     if (prev == 0) {
         self->head = entry;
     }

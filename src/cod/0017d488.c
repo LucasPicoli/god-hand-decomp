@@ -4,11 +4,10 @@
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "godhand/vu0.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cCollisionSolid.h"
 
 extern void cOmDoor_setObjCollision(void *self);
-extern void CustomIDWork_SetOffsetPosY(void *work, int y);
-extern void CustomIDWork_SetMoveOffsetPosY(void *work, int from, int to, int frames);
-extern void SetCustomIDDispOneOrAll_1DD258(void *self, int entry, int on);
 
 /* func_001BBF68 stays undeclared on purpose: an implicit int declaration keeps retail's jal slot store. */
 
@@ -67,9 +66,6 @@ int DoorObj_construct1B(DoorObj *self) {
     return 1;
 }
 
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, void *a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
 /* Once per object (flag byte 0x640): cast a line from the object's position
  * (0x490) along a zeroed direction; when the hit surface (flags at hit+4)
  * has bit 0x400 (water), spawn effect 0x55 at the hit point and play sound
@@ -105,7 +101,9 @@ void LineObjB_checkWaterHit(LineObjB *self) {
         int one;
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        if (ChkLine(self->pos, self->owner, v, 0, 7, 0, &hit.rec, 1, 0, 0, 0, 0, one) != 0
+        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
+        if (ChkLine(self->pos, self->owner, v, 0, 7, 0, (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0,
+            0, 0, one) != 0
             && (hit.rec->surface & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
             cSnd_SeCall(&D_005FEE00, 2, 0x50, self->owner, 0, 0);
@@ -124,22 +122,28 @@ void PanelWork_setModeB(char *self, unsigned char mode) {
     switch (mode) {
     default:
     case 0:
-        CustomIDWork_SetOffsetPosY(self + PANEL_WORK, PANEL_Y_HIDDEN);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetOffsetPosY((CustomIDWork *)(self + PANEL_WORK), PANEL_Y_HIDDEN);
         SetCustomIDDispOneOrAll_1DD258(self, 0x11, 0);
         SetCustomIDDispOneOrAll_1DD258(self, 0x12, 0);
         break;
     case 1:
-        CustomIDWork_SetOffsetPosY(self + PANEL_WORK, 0);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetOffsetPosY((CustomIDWork *)(self + PANEL_WORK), 0);
         SetCustomIDDispOneOrAll_1DD258(self, 0x11, 1);
         SetCustomIDDispOneOrAll_1DD258(self, 0x12, 1);
         break;
     case 2:
-        CustomIDWork_SetMoveOffsetPosY(self + PANEL_WORK, PANEL_Y_HIDDEN, 0, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetMoveOffsetPosY((CustomIDWork *)(self + PANEL_WORK), PANEL_Y_HIDDEN, 0,
+            PANEL_SLIDE_FRAMES);
         SetCustomIDDispOneOrAll_1DD258(self, 0x11, 1);
         SetCustomIDDispOneOrAll_1DD258(self, 0x12, 1);
         break;
     case 3:
-        CustomIDWork_SetMoveOffsetPosY(self + PANEL_WORK, 0, PANEL_Y_HIDDEN, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_WORK */
+        CustomIDWork_SetMoveOffsetPosY((CustomIDWork *)(self + PANEL_WORK), 0, PANEL_Y_HIDDEN,
+            PANEL_SLIDE_FRAMES);
         SetCustomIDDispOneOrAll_1DD258(self, 0x11, 1);
         SetCustomIDDispOneOrAll_1DD258(self, 0x12, 1);
         break;

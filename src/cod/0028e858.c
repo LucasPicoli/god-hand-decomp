@@ -9,10 +9,9 @@
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 #include "godhand/cTaskWork.h"
+#include "godhand/cMessDrawFontCode.h"
 
 #define EVENT_FADE_TIME  15
-
-extern char *D_003C23A4;
 
 extern int cSnd_SeFadeOut(void *a0, int a1, short a2);
 extern void cScenario_beginExtraGame(cScenario *self, int no, cVec *pos, float arg);
@@ -30,7 +29,8 @@ void func_0028E858(cGameObj *self)
     se = cSnd_SeCall_2CBA48(&D_005FEE00, 1, 0, (cObj *)self, 0, 0, 0, 0);
     cScenario_execUpCut(D_003C2F84, 0x3004, 0, 0, 0, 1);
     cSnd_SeFadeOut(&D_005FEE00, se, EVENT_FADE_TIME);
-    if (*(short *)(D_003C23A4 + 0xBEC) == 0) {
+    /* (char *): cMessage has no member here, so the field is read by raw offset */
+    if (*(short *)((char *)D_003C23A4 + 0xBEC) == 0) {
         classFADE_start(&D_00747470, 0, 10, 0, 0, 0xFF000000, EVENT_FADE_TIME);
         cTaskWork_sleep(D_003C2F84->task.cur, EVENT_FADE_TIME);
         cScenario__endSoftEvent(D_003C2F84);

@@ -2,22 +2,22 @@
 #include "godhand/motion.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 
 /* sn-2.95.3-136 matched TU. */
 
-extern char *Getplayer(void);
 extern void cEm00_orbitAnchorBlend(void *a0, float f12);
-extern float fRand0_1(void);
-extern int moveMotion(void *a0);
 
 /* Phase machine on the step byte, 6 case labels. Calls capVu0MagnitudeSqXZ, Getplayer,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, func_00281260, ClearBytes2F4To2F7_283170 and 6
  * more. */
 __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
 {
-    capVu0MagnitudeSqXZ(*(void **)(Getplayer() + 0xF0), &D_005850B0.x);
+    /* (const float *): a cVec is four floats */
+    capVu0MagnitudeSqXZ((const float *)(Getplayer()->pos), &D_005850B0.x);
     self->emFlags = self->emFlags | 0x30400;
     switch (self->step) {
         case 0: {

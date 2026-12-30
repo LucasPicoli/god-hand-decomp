@@ -5,10 +5,8 @@
 #include "godhand/globals.h"
 #include "godhand/drawQueue.h"
 #include "godhand/texBank.h"
-
-extern int D_00568288;
-extern void cActionButton_set(int *a0, int a1, int a2, int a3, int t0, int t1, int t2);
-extern int cModel_getMeshPtr(int a0, int a1);
+#include "godhand/cActionButton.h"
+#include "godhand/cModelFn.h"
 
 __attribute__((section(".text.cSnd_GetBgmData")))
 int cSnd_GetBgmData(int a0, int a1) {
@@ -80,7 +78,7 @@ int func_001E8E48(int a0, int a1) {
 }
 
 __attribute__((section(".text.func_001BFB28")))
-int func_001BFB28(int a0){
+int func_001BFB28(cModel *a0){
     int *v0;
     int *v1;
     v0 = (int *)cModel_getMeshPtr(a0, 0);

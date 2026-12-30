@@ -7,11 +7,10 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 #include "godhand/cIDBase.h"
-
-extern cOmBase *Getplayer(void);
-extern void SetCustomIDDispOneOrAll_1F29C0(void *self, int id, int on);
-extern void CustomIDWork_SetNumber(void *work, int value);
-extern int ChkLine(cVec *from, cVec *to, cVec *hit, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+#include "godhand/player.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cCollisionSolid.h"
+#include "godhand/cModelFn.h"
 
 /* A cOmBase-derived enemy that keeps its squared distance to the player at 0x618. */
 typedef struct cEmNear {
@@ -21,7 +20,6 @@ typedef struct cEmNear {
 } cEmNear;
 
 extern void func_00279FF0(cEmNear *self);
-extern void cModel_calcParts(cEmNear *self);
 
 /* Per-frame update unless the game is frozen: measure the distance to the player, update the AI, rebuild the parts, copy the position. */
 __attribute__((section(".text.cEmNear_updateNearPlayer")))
@@ -29,7 +27,8 @@ void cEmNear_updateNearPlayer(cEmNear *self) {
     if ((D_00747A78 & GAMEFLAG_FREEZE) == 0) {
         self->playerDistSq = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->base.pos->x);
         func_00279FF0(self);
-        cModel_calcParts(self);
+        /* (cModel *): cEmNear is this file's own type; the object starts with cModel's fields */
+        cModel_calcParts((cModel *)self);
         cVec_copy3(&self->base.posA, self->base.pos);
     }
 }
@@ -42,7 +41,8 @@ void DigitDisplay_setNumber(char *self, int on, int value) {
     SetCustomIDDispOneOrAll_1F29C0(self, 0xF, on);
     SetCustomIDDispOneOrAll_1F29C0(self, 0x10, on);
     SetCustomIDDispOneOrAll_1F29C0(self, 0x11, on);
-    CustomIDWork_SetNumber(self + 0x728, value);
+    /* (CustomIDWork *): the CustomIDWork at 0x728 */
+    CustomIDWork_SetNumber((CustomIDWork *)(self + 0x728), value);
 }
 
 /* Builds the id set (kind 4): collects the 13 element works and copies the first one's position. */

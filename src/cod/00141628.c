@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cOmBase.h"
+#include "godhand/DispMgr.h"
 
 extern void cOmDoor_setObjCollision(void *self);
 extern void ClearField90_13E400(void *);
@@ -8,7 +9,6 @@ extern void ResetBlendFields_13C930(void *);
 extern void ResetAnimSlotArray_13F510(void *);
 extern void IdHolder_releaseAnim(void *);
 extern void ClearActiveSlot_147188(void *);
-extern void cCockPlBar_initData(void *);
 
 /* Set up a door object: 1 life (0x548, 0x54A), a 2.5 by 3.7 by 0.2 box kept
  * at 0x610, its collision object, a body at 0x650 and flag bit 1 in 0x5B8.
@@ -92,5 +92,6 @@ void cPlayer_resetWorkRecords(char *work) {
     ResetAnimSlotArray_13F510(work + WORK_ANIM_SLOTS_OFFSET);
     IdHolder_releaseAnim(work + WORK_UNK2220_OFFSET);
     ClearActiveSlot_147188(work + WORK_ACTIVE_OFFSET);
-    cCockPlBar_initData(work + WORK_COCKBAR_OFFSET);
+    /* (cCockPlBar *): the cCockPlBar at WORK_COCKBAR_OFFSET */
+    cCockPlBar_initData((cCockPlBar *)(work + WORK_COCKBAR_OFFSET));
 }

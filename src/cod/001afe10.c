@@ -4,10 +4,9 @@
 #include "godhand/cModel.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
+#include "godhand/cDamageUnit.h"
+#include "godhand/cModelFn.h"
 
-extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
-extern void SetField380Bit2000ForTag_1B7300(void *a0, int a1, int a2);
-extern void cModel_calcParts(void *a0);
 extern void func_001AFBD0(char *a0, int a1, float *a2, float *a3);
 
 __attribute__((section(".text.SwitchToSecondPose")))
@@ -61,7 +60,7 @@ void SwitchToSecondPose(char *p)
         if (i < 9 && *(unsigned char *)(p + 0x2B4) != i) goto loop;
     }
 
-    cModel_calcParts(p);
+    cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
     VU0_LQC2(4, mesh, 0);
     VU0_SQC2(4, frame, 0x10);
     *(float *)(frame + 0x20) = 0.0f;

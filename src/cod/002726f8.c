@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
 
 /* sn-2.95.3-136 */
 
-extern void MtxInitRotY(void *a0, float angle);
 extern int D_00747A0C;
 
 #include "godhand/cModel.h"
@@ -65,7 +65,8 @@ void func_002726F8(void *a0)
     *(int *)(s2 + 0x154) |= CPARTS_NO_MOTION_POS | CPARTS_NO_PARENT | CPARTS_NO_LOCAL;
     VU0_SQC2_VF0(frame, 0x50);
     m = frame + 0x10;
-    MtxInitRotY(m, *(float *)(s3 + 0x104));
+    /* (float *): m is the matrix inside the char buffer frame */
+    MtxInitRotY((float *)m, *(float *)(s3 + 0x104));
     tmp = frame + 0x70;
     *(float *)(frame + 0x54) = 0.4f;
     *(float *)(frame + 0x58) = -0.1f;

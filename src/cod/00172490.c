@@ -8,11 +8,10 @@
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cOmBaseFn.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern void CustomIDWork_SetOffsetPosX(void *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
-extern int cMessCommon_getCodeSize(unsigned int code);
 extern int cMessCommon_isPageEndCode(unsigned short code);
 
 /* Blink counter of the mark lights: once armed (bit 15), count frames; after 8 frames flip the on/off bit (bit 14) every frame and show the layer set that matches. */
@@ -115,22 +114,29 @@ void PokerUi_slidePanel(void *ui, int mode)
     switch (mode & 0xFF) {
     default:
     case 0:
-        CustomIDWork_SetOffsetPosX(s0 + POKERUI_OFFSET_PANEL, POKERUI_PANEL_OFF_X);
+        /* (CustomIDWork *): the CustomIDWork at POKERUI_OFFSET_PANEL */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + POKERUI_OFFSET_PANEL),
+            POKERUI_PANEL_OFF_X);
         func_001DEE60(s0, POKERUI_SUB_A, 0);
         func_001DEE60(s0, POKERUI_SUB_B, 0);
         break;
     case 1:
-        CustomIDWork_SetOffsetPosX(s0 + POKERUI_OFFSET_PANEL, 0);
+        /* (CustomIDWork *): the CustomIDWork at POKERUI_OFFSET_PANEL */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + POKERUI_OFFSET_PANEL), 0);
         func_001DEE60(s0, POKERUI_SUB_A, 0);
         func_001DEE60(s0, POKERUI_SUB_B, 1);
         break;
     case 2:
-        CustomIDWork_SetMoveOffsetPosX(s0 + POKERUI_OFFSET_PANEL, POKERUI_PANEL_OFF_X, 0, POKERUI_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at POKERUI_OFFSET_PANEL */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + POKERUI_OFFSET_PANEL),
+            POKERUI_PANEL_OFF_X, 0, POKERUI_SLIDE_FRAMES);
         func_001DEE60(s0, POKERUI_SUB_A, 0);
         func_001DEE60(s0, POKERUI_SUB_B, 1);
         break;
     case 3:
-        CustomIDWork_SetMoveOffsetPosX(s0 + POKERUI_OFFSET_PANEL, 0, POKERUI_PANEL_OFF_X, POKERUI_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at POKERUI_OFFSET_PANEL */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + POKERUI_OFFSET_PANEL), 0,
+            POKERUI_PANEL_OFF_X, POKERUI_SLIDE_FRAMES);
         break;
     }
 }

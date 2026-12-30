@@ -11,6 +11,9 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/sceVu0.h"
+#include "godhand/mtx.h"
+#include "godhand/newlibStdlib.h"
+#include "godhand/padWork.h"
 
 extern void Forward33F690_325DD8(void);
 extern void cSnd_flushPendingSe(cSnd *self);
@@ -20,8 +23,6 @@ extern int cSnd_SeFadeOut(cSnd *self, int handle, short fade);
 extern char D_00603A40[];
 extern void cNode_clearActiveRecursive(void *self);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(void *parent);
-extern void MtxInverse(void *dst, void *src);
-extern int strlen(const char *s);
 extern void BlendWork_copyShortTable(void *self, void *src, short num);
 extern void BlendWork_copyTable(void *self, void *src, short num);
 extern void func_001451A0(void *self, void *src, short num);
@@ -66,7 +67,8 @@ void cNode_setTranslationFromWorld(void *self, float *pos)
     cNode_clearActiveRecursive(self);
     parent = func_002B5E50(self);
     if (parent != 0) {
-        MtxInverse(frame, (void *)CallThenReturnPlusB0_002B6420_2B61B0(parent));
+        /* (float *): frame is a cVec array here; MtxInverse takes a float * */
+        MtxInverse((float *)frame, (void *)CallThenReturnPlusB0_002B6420_2B61B0(parent));
         vec = &frame[5];
     } else {
         VU0_VMOVE_XYZW(4, 0);
@@ -86,9 +88,6 @@ void cNode_setTranslationFromWorld(void *self, float *pos)
     VU0_SQC2(4, frame, 0x40);
     cNode_setLocalTranslation(self, &frame[4]);
 }
-
-extern char D_005E8140[];               /* request queue */
-
 
 typedef struct { char b[10]; } Str10;
 

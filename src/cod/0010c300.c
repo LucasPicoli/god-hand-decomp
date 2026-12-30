@@ -1,16 +1,14 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/pl00.h"
+#include "godhand/cCamera.h"
+#include "godhand/cModelFn.h"
 
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
-extern float Adjust_theta(float f12);
-extern int moveMotion(void *a0);
 extern void cEm00_startJumpSetup(void *a0);
 
-extern float Turn_dest_dir(float f12, float f13, float f14);
-extern void cModel_calcNullPart(void *a0);
 extern void Add_nullspeedDir(void *a0, float f12);
 __attribute__((section(".text.func_0010C300")))
 void func_0010C300(void *a0)
@@ -79,7 +77,8 @@ void func_0010C300(void *a0)
             s0->rot.y = s0->rot.y + v;
             s0->rot.y = Adjust_theta(s0->rot.y);
             moveMotion(s0);
-            cModel_calcNullPart(s0);
+            /* (cModel *): cGameObj starts with cModel's fields */
+            cModel_calcNullPart((cModel *)s0);
             Add_nullspeedDir(s0, *(float *)((char *)s0 + 0x15FC));
         }
         break;

@@ -7,6 +7,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cIDBaseScreen.h"
+#include "godhand/ActorMove.h"
 
 extern void cOmBase_setMeshColorFromLayer(void *a0, int a1, float r, float g, float b);
 extern void BlockOwner_dtor(void *self, int flags);
@@ -41,34 +42,7 @@ cCollisionShape *cCollisionShape_construct(cCollisionShape *self, const struct c
  * four phase bytes at 0xC to 0xF. */
 #define ACT_FLAG_RESET  0x1000
 
-typedef struct ActorMove {
-    char unk00[0xC];
-    unsigned char phase0;               /* 0x0C */
-    unsigned char phase1;               /* 0x0D */
-    unsigned char phase2;               /* 0x0E */
-    unsigned char phase3;               /* 0x0F */
-    char unk10[4];
-    unsigned int flags;                 /* 0x14 */
-    char unk18[4];
-    int unk1C;                          /* 0x1C */
-    int idB;                            /* 0x20 */
-    char unk24[8];
-    unsigned char mode;                 /* 0x2C */
-    unsigned char unk2D;                /* 0x2D */
-    short unk2E;                        /* 0x2E */
-    signed char idA;                    /* 0x30 */
-    char unk31[0x13];
-    unsigned char unk44;                /* 0x44 */
-    char unk45[7];
-    unsigned char unk4C;                /* 0x4C */
-    char unk4D[3];
-    int unk50;                          /* 0x50 */
-    char unk54[0x5E];
-    unsigned char unkB2;                /* 0xB2 */
-} ActorMove;
-
 extern void func_002B22E0(ActorMove *self, int arg);
-extern void func_002B21F0(ActorMove *self, int move);
 
 __attribute__((section(".text.ActorMove_resetMotion")))
 void ActorMove_resetMotion(ActorMove *self, unsigned short move, unsigned char mode, int arg) {

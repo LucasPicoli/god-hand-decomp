@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/roomStart.h"
+#include "godhand/cMessDrawFontCode.h"
 
-extern unsigned char D_00583EC0[];
 extern unsigned char *D_00586B28;
-extern unsigned char *D_003C23A4;
 
 static inline void setxy(unsigned char *p, float a, float b)
 {
@@ -85,7 +85,8 @@ void func_001630E8(unsigned char *p)
     }
     *(float *)(p + 0x128) = *(float *)(r + 0x38);
     *(float *)(p + 0x12C) = *(float *)(r + 0x3C);
-    *(unsigned short *)(D_003C23A4 + 0xBEE) = t;
+    /* (char *): cMessage has no member here, so the field is written by raw offset */
+    *(unsigned short *)((char *)D_003C23A4 + 0xBEE) = t;
     *(unsigned short *)(*(unsigned char **)(p + 0xE4) + 0x90) = 0x2022;
     *(unsigned short *)(*(unsigned char **)(p + 0xE8) + 0x90) = 0x2022;
 }

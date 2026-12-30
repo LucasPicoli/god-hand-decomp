@@ -6,9 +6,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
+#include "godhand/cModelFn.h"
 
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, moveMotion, cModel_calcNullPart, Add_nullspeed, func_0028FB08 and 2 more. */
@@ -27,7 +25,7 @@ __attribute__((section(".text.func_00288178"))) void func_00288178(cEm00 *self)
             self->step++;
         case 1:
             moveMotion(self);
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEm00 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             if ((self->gotoFlags & 8) != 0) {
                 self->hp = 0;
@@ -51,7 +49,7 @@ __attribute__((section(".text.func_00288178"))) void func_00288178(cEm00 *self)
                 self->phase = 2;
                 self->stepArg = 0;
             }
-            cModel_calcNullPart(self);
+            cModel_calcNullPart((cModel *)self); /* (cModel *): cEm00 starts with cModel's fields */
             Add_nullspeed((cObjBase *)self);
             break;
     }

@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cModel_calcParts(void *a0);
 extern void func_00100870(void *a0);
 extern char *D_00747A98;
 
@@ -13,6 +12,7 @@ extern char *D_00747A98;
 #include "godhand/cCollisionScroll.h"
 #include "godhand/cModelSetup.h"
 #include "godhand/cSpline.h"
+#include "godhand/cModelFn.h"
 
 
 
@@ -186,7 +186,7 @@ int func_00100378(char *p)
                 d[2] = D_003BD880.z;
             }
         }
-        cModel_calcParts(p);
+        cModel_calcParts((cModel *)p); /* (cModel *): p is a char * here, for its raw offsets */
         func_00100870(p);
         D_00747A98 = p;
     }

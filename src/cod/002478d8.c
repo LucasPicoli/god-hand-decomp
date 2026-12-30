@@ -4,11 +4,9 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cActionButton.h"
 
-extern int moveMotion(void *a0);
-extern void cActionButton_set(void *, int, int, int, void *, void *, int);
 extern void InitStateBytes_2478B8(void);
-extern char D_00568288;
 __attribute__((section(".text.cEm00_stepSetGrabPrompt")))
 void cEm00_stepSetGrabPrompt(cEm00 *self)
 {
@@ -51,7 +49,9 @@ void cEm00_stepSetGrabPrompt(cEm00 *self)
             }
             if (self->playerDist < lim) {
                 self->stepArg = 1;
-                cActionButton_set(&D_00568288, 7, 0x2A, 0, (void *)InitStateBytes_2478B8, self, 0);
+                /* (int): cActionButton_set takes it as an int */
+                cActionButton_set(&D_00568288, 7, 0x2A, 0, InitStateBytes_2478B8,
+                    (int)self, 0);
                 return;
             }
         }

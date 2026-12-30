@@ -9,12 +9,13 @@
 #include "godhand/heapArena.h"
 #include "godhand/padWork.h"
 #include "godhand/newlibString.h"
+#include "godhand/player.h"
+#include "godhand/ColiseumBattle.h"
+#include "godhand/capVu0.h"
+#include "godhand/cActionButton.h"
+#include "godhand/cCollisionSolid.h"
 
 extern void func_0031B410(void *ctx, void *out);
-extern void *Getplayer(void);
-extern int cEmBase_checkDeadFlag(void *em);
-extern float capVu0LengthSq(void *v);
-extern void cActionButton_set(void *a0, int a1, int a2, int a3, int t0, int t1, int t2);
 extern void cScenario_startSoftTask(void *self);
 
 /* libgcc2 runtime: the default terminate handler. */
@@ -99,16 +100,6 @@ typedef cVec *(*vfn)(void *);
 #define VCALL(o, slot) ((*(vfn *)(*(char **)((char *)(o) + 0x214) + (slot) + 4)) \
                         ((char *)(o) + *(short *)(*(char **)((char *)(o) + 0x214) + (slot))))
 
-
-
-
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
-
-extern char D_00568288;   /* the action button */
-
 /* Sets the talk button (which starts this enemy's soft task) when no scenario
  * step is running, the enemy is alive, the player is within 3 m and 2 m of
  * height, faces it within 110 degrees, and nothing blocks the line. */
@@ -164,5 +155,5 @@ void cEmBase_setTalkButton(void *self)
             return;
     }
     cActionButton_set(&D_00568288, ACTBTN_TALK, ACTBTN_TALK_ICON, 0,
-                      (int)cScenario_startSoftTask, (int)self, 0);
+                      cScenario_startSoftTask, (int)self, 0);
 }

@@ -60,6 +60,7 @@
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/cCamera.h"
 typedef signed char        s8;
 typedef unsigned char      u8;
 typedef signed short       s16;
@@ -76,10 +77,8 @@ extern s32 func_00270D00(void *a0);
 extern s32 IsByte2F5Eq7_WhenByte2F4Zero_10B670(void *a0);
 extern s32 func_0012C4F0(void *a0);
 extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
-extern f32 Turn_dest(void *from, f32 cur, void *to, f32 max);
 extern s32 Obj0000_Get_Field_1560_Bit0_27DD00(void *a0);
 extern s32 getItemNumInRoom(void);
-extern f32 capVu0Atan2(f32 y, f32 x);
 extern s32 ObjList_findActor3D1(void *a0);
 extern s32 Obj2810_GetField1560_Bit0(void *a0);
 extern s32 func_00294488(void *self);
@@ -373,7 +372,9 @@ block_70:
             goto ret0;
         }
     }
-    wallTurn = Turn_dest(self->pos, self->rot.y, &self->wallPoint, 3.1415927f);
+    /* (const float *): a cVec is four floats */
+    wallTurn = Turn_dest((const float *)self->pos, self->rot.y, (const float *)&self->wallPoint,
+        3.1415927f);
     if (wallTurn < 0.0f) {
         wallTurn = -wallTurn;
     }
@@ -618,7 +619,8 @@ block_70:
         }
     }
     plPos = Getplayer()->pos;
-    plTurn = Turn_dest(plPos, Getplayer()->rot.y, self->pos, 3.1415927f);
+    /* (const float *): a cVec is four floats */
+    plTurn = Turn_dest(plPos, Getplayer()->rot.y, (const float *)self->pos, 3.1415927f);
     if (plTurn < 0.0f) {
         plTurn = -plTurn;
     }

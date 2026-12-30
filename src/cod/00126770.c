@@ -12,6 +12,9 @@
 #include "godhand/newlibString.h"
 #include "godhand/stepObj.h"
 #include "godhand/typeFn.h"
+#include "godhand/CustomIDPanel.h"
+#include "godhand/cDataManager.h"
+#include "godhand/cCamManager.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -24,9 +27,6 @@ extern int D_007859B8;
 extern int D_00785878;
 extern void GetOrInitGlobal785878_1B8058(void);
 extern void func_002B64C0(int a0);
-extern void SetCustomIDDispOneOrAll_1DD258(int a0, int a1, int a2);
-extern void cScenario_sleepFrames(int a0);
-extern void *D_005CAFF0;
 extern void func_00138CA8(void *a0, void *a1, void *a2, int a3);
 
 __attribute__((section(".text.func_001D6D20")))
@@ -202,7 +202,7 @@ void func_00143A90(cCockPrintData *self) {
 }
 
 __attribute__((section(".text.func_001DD5A0")))
-void func_001DD5A0(int a0, int a1) {
+void func_001DD5A0(char *a0, int a1) {
     SetCustomIDDispOneOrAll_1DD258(a0, 0x25, a1);
     SetCustomIDDispOneOrAll_1DD258(a0, 0x26, a1);
     SetCustomIDDispOneOrAll_1DD258(a0, 0x27, a1);

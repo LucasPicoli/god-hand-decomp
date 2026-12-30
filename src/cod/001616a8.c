@@ -9,9 +9,8 @@
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cIDBase.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetOffsetPosX(void *work, int x);
-extern void CustomIDWork_SetMoveOffsetPosX(void *work, int from, int to, int frames);
 extern void func_001DEE60(void *ui, int sub, int on);
 
 /* Enemy constructor: base setup, method table, aim lock byte, zeroed vectors and the type name. */
@@ -205,22 +204,28 @@ void Panel_slideSidePanelArrows(void *ui, int mode)
     switch (mode & 0xFF) {
     default:
     case 0:
-        CustomIDWork_SetOffsetPosX(s0 + PANEL_OFFSET_WORK, PANEL_OFF_X);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_OFFSET_WORK */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + PANEL_OFFSET_WORK), PANEL_OFF_X);
         func_001DEE60(s0, PANEL_SUB_A, 0);
         func_001DEE60(s0, PANEL_SUB_B, 0);
         break;
     case 1:
-        CustomIDWork_SetOffsetPosX(s0 + PANEL_OFFSET_WORK, 0);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_OFFSET_WORK */
+        CustomIDWork_SetOffsetPosX((CustomIDWork *)(s0 + PANEL_OFFSET_WORK), 0);
         func_001DEE60(s0, PANEL_SUB_A, 0);
         func_001DEE60(s0, PANEL_SUB_B, 1);
         break;
     case 2:
-        CustomIDWork_SetMoveOffsetPosX(s0 + PANEL_OFFSET_WORK, PANEL_OFF_X, 0, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_OFFSET_WORK */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + PANEL_OFFSET_WORK), PANEL_OFF_X, 0,
+            PANEL_SLIDE_FRAMES);
         func_001DEE60(s0, PANEL_SUB_A, 0);
         func_001DEE60(s0, PANEL_SUB_B, 1);
         break;
     case 3:
-        CustomIDWork_SetMoveOffsetPosX(s0 + PANEL_OFFSET_WORK, 0, PANEL_OFF_X, PANEL_SLIDE_FRAMES);
+        /* (CustomIDWork *): the CustomIDWork at PANEL_OFFSET_WORK */
+        CustomIDWork_SetMoveOffsetPosX((CustomIDWork *)(s0 + PANEL_OFFSET_WORK), 0, PANEL_OFF_X,
+            PANEL_SLIDE_FRAMES);
         break;
     }
 }

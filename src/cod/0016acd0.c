@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSubScrShopMain.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cOmBaseRetire.h"
+#include "godhand/capVu0.h"
 
 extern void func_0019BA08(void *a0, int a1, int a2);
-extern void SetField5B0Bit2ClearBit8_1B7908(int a0);
-extern float capVu0Atan2(float y, float x);
 extern void DamageObj_disableDamage(void *a0);
 extern void func_00373FA0(void *a0);
 extern void func_0032BDC0(void *a0, int a1, int a2);
@@ -80,7 +80,9 @@ void func_0019B580(void *a0)
             break;
         }
         func_0019BA08(s0, 1, 3);
-        SetField5B0Bit2ClearBit8_1B7908((int)s0);
+        /* (cOmBase *): s0 is a cGameObj * here; SetField5B0Bit2ClearBit8_1B7908 takes a cOmBase *
+           */
+        SetField5B0Bit2ClearBit8_1B7908((cOmBase *)s0);
         s0->phase = 1;
         *(short *)((char *)s0 + 0xA90) = 0x1E;
         s0->step = 0;
@@ -190,7 +192,7 @@ void func_001BFD28(void *a0)
         SetEffect(0, 0x1C, 0, &fr.s, -1, EFFECT_FOLLOW_OWNER);
         CVCALL_FN(s0, 21, void (*)(void *))(CVCALL_THIS(s0, 21));
         DamageObj_disableDamage(s0);
-        SetField5B0Bit2ClearBit8_1B7908((int)s0);
+        SetField5B0Bit2ClearBit8_1B7908(s0);
         s0->phase = 1;
         *(short *)((char *)s0 + 0x604) = 0x1E;
         s0->step = 0;

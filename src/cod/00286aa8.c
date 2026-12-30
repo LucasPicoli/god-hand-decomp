@@ -4,9 +4,7 @@
 #include "godhand/cEma2.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern int moveMotion(void *a0);
-extern void cModel_calcNullPart(void *a0);
+#include "godhand/cModelFn.h"
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObjFn.h"
@@ -83,7 +81,8 @@ __attribute__((section(".text.func_00286AA8"))) void func_00286AA8(cEma2 *self)
             }
             if (0.0f < self->base.tint.w) {
                 moveMotion(self);
-                cModel_calcNullPart(self);
+                /* (cModel *): cEma2 starts with cModel's fields */
+                cModel_calcNullPart((cModel *)self);
                 Add_nullspeed((cObjBase *)self);
             }
             if (self->setData.appPattern != 5) {

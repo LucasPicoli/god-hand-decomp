@@ -2,8 +2,7 @@
 
 #include "godhand/cOmBreakable.h"
 #include "godhand/cDamageManage.h"
-
-extern cModelNode *cModel_getMeshPtr(cOmBreakable *self, int idx);
+#include "godhand/cModelFn.h"
 
 /* Set up a breakable with a 0.6 x 1.5 x 0.6 damage-take box and a radius 1 damage-give sphere, one hit point, and hide its first mesh while it is whole. */
 __attribute__((section(".text.cOmBreakable_setupSmallBox")))
@@ -61,8 +60,9 @@ int cOmBreakable_setupSmallBox(cOmBreakable *em)
     }
     em->base.hp = em->base.hpMax = 1;
     em->wait = 30;
-    cModel_getMeshPtr(em, 0)->dispFlags |= COMBREAK_MESH_HIDE;
-    cModel_getMeshPtr(em, 1)->dispFlags &= ~COMBREAK_MESH_HIDE;
+    /* (cModel *): cOmBreakable starts with cModel's fields */
+    cModel_getMeshPtr((cModel *)em, 0)->dispFlags |= COMBREAK_MESH_HIDE;
+    cModel_getMeshPtr((cModel *)em, 1)->dispFlags &= ~COMBREAK_MESH_HIDE;
     i = COMBREAK_PIECE_FIRST;
     if (em->base.partNum != i) {
         lo = 0;

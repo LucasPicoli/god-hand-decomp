@@ -6,10 +6,8 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cWorldLight.h"
+#include "godhand/cModelFn.h"
 
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cWorldLight_Init_SatanLight(void *a0, void *a1);
 struct sph { int a; float b; int c; float d; };
@@ -43,9 +41,9 @@ int func_0027EF10(char *a0)
     *(int *)((char *)s1 + 0x1584) = 0;
     func_002A8578(s1, *(int *)(v0 + 0xC) + v0, *(int *)(v0 + 0x10) + v0, 0, 0.0f, 0, 0);
     moveMotion(s1);
-    cModel_calcParts(s1);
+    cModel_calcParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     IK_InverseKinematics((char *)s1 + 0x448, s1);
-    cModel_calcWorldParts(s1);
+    cModel_calcWorldParts((cModel *)s1); /* (cModel *): cGameObj starts with cModel's fields */
     s1->objFlags = s1->objFlags | 0x10000;
     s1->life = 0x1770;
     *(unsigned char *)((char *)s1 + 0x616) = 1;

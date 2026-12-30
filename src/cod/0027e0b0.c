@@ -6,17 +6,14 @@
 #include "godhand/capVu0.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
+#include "godhand/cModelFn.h"
 
-extern float cEmManage_GetSpeedRate(void *mgr);
-extern cOmBase *Getplayer(void);
 extern void func_0027E228(void *self);
 extern void cModel_ScrollTexture(void *self, float f);
 extern void func_0027E950(void *self);
-extern void cModel_calcParts(void *self);
-extern void IK_InverseKinematics(void *ik, void *self);
-extern void cModel_calcWorldParts(void *self);
 extern void func_0027EDF0(void *self);
-extern char D_005864F0[];
 
 #define PHASE_OBJ_STATE  0x2F4
 #define PHASE_OBJ_RATE   0x5A8         /* speed rate float, past what cOmBase names */
@@ -52,7 +49,7 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     if ((D_00747A78 & GAMEFLAG_FREEZE) != 0) {
         return;
     }
-    rate = cEmManage_GetSpeedRate(D_005864F0);
+    rate = cEmManage_GetSpeedRate(&D_005864F0);
     *(float *)(s0 + PHASE_OBJ_RATE) = rate;
     SetMotionStep(self, rate);
     self->playerDistSq = capVu0MagnitudeSqXZ(&Getplayer()->pos->x, &self->base.pos->x);
@@ -76,9 +73,11 @@ void EmPhase_updateNearPlayer(PhaseEm *self)
     fp((int)(s0 + arg));
     cObjBase_SetSeqEffect((cObjBase *)self);
     func_0027E950(self);
-    cModel_calcParts(self);
+    /* (cModel *): PhaseEm is this file's own type; the object starts with cModel's fields */
+    cModel_calcParts((cModel *)self);
     IK_InverseKinematics(s0 + 0x448, self);
-    cModel_calcWorldParts(self);
+    /* (cModel *): PhaseEm is this file's own type; the object starts with cModel's fields */
+    cModel_calcWorldParts((cModel *)self);
     func_0027EDF0(self);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
     cVec_copy3(&self->base.posA, self->base.pos);

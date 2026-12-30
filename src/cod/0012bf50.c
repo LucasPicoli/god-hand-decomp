@@ -6,14 +6,14 @@
 #include "godhand/cMc.h"
 #include "godhand/cEvent.h"
 #include "godhand/cDamageUnit.h"
+#include "godhand/cEmManage.h"
+#include "godhand/pl00.h"
 
 extern cGameObj *InitFields_1B6E90(cGameObj *self);
 #include "godhand/objField.h"
 #include "godhand/cTaskManager.h"
 #include "godhand/cTaskWork.h"
 extern int D_00427400;
-extern int D_005864F0;
-extern int cEmManage_CkPlCatched(void *p);
 extern void func_0();
 extern cMc D_005E6900;
 extern void cMc_DllLoad(cMc *self, int pump);
@@ -72,8 +72,6 @@ typedef struct Pl00 {
     unsigned char btnFlags;             /* 0x15F5 bit 0: the attack button is enabled (bit 8 of the 0x15F4 word) */
 } Pl00;
 
-extern int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(Pl00 *p);
-
 /* Nonzero if the player may start an attack action: alive, free, not caught, and the button flag is on. */
 __attribute__((section(".text.pl00_ckAtkActBtnEnable")))
 int pl00_ckAtkActBtnEnable(Pl00 *self) {
@@ -83,7 +81,8 @@ int pl00_ckAtkActBtnEnable(Pl00 *self) {
     if (self->hp <= 0) {
         return 0;
     }
-    if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(self) != 0) {
+    /* (pl00 *): Pl00 is this file's own type for the pl00 */
+    if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698((pl00 *)self) != 0) {
         return 0;
     }
     if (cEmManage_CkPlCatched(&D_005864F0) != 0) {

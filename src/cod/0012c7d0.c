@@ -9,6 +9,7 @@
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"
 #include "godhand/player.h"
+#include "godhand/cCollisionSolid.h"
 
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 extern int ColiseumBattle_CountLiveEnemies(ColiseumBattle *self);
@@ -93,9 +94,6 @@ void pl00_setSuspend(pl00 *self, int on)
         PL00_FORWARD_SUSPEND(self->sub6A8, on);
 }
 
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, void *a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
-
 #define SURFACE_WATER  0x400
 #define FRAME ((char *)&hit - 0x30)
 
@@ -142,7 +140,9 @@ void cGameObj_checkWaterSplash(SplashObj *self)
 
         VU0_SQC2_VF0(FRAME, 0x30);
         one = 1;
-        if (ChkLine(&self->base.posA, pos, v, 0, 7, 0, &hit.rec, 1, 0, 0, 0, 0, one) != 0
+        /* (struct AK_HIT_INFO **): &hit.rec is a HitRec ** here */
+        if (ChkLine(&self->base.posA, pos, v, 0, 7, 0, (struct AK_HIT_INFO **)&hit.rec, 1, 0, 0,
+            0, 0, one) != 0
             && (hit.rec->surface & SURFACE_WATER) != 0) {
             SetEffectPos(0, 0x55, 0, v, 1.0f, -1);
             cSnd_SeCall(&D_005FEE00, 2, 0x50, &self->base.pos->x, 0, 0);

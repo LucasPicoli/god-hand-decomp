@@ -7,18 +7,15 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/rand.h"
+#include "godhand/cModelFn.h"
 
 extern int func_0028AC58(cEma5 *self);
-extern cModelNode *cModel_getMeshPtr_14B730(void *model, char *name);
 
 /* The int stored at byte ofs of the motion block, plus the block address. */
 static __inline__ int motionBlock_at(char *block, int ofs) {
     return *(int *)(block + ofs) + (int)block;
 }
 
-extern void cModel_calcParts(void *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(void *a0);
 extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cObjBase_KageInit(void *a, void *b, void *c);
 
@@ -70,9 +67,9 @@ int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
         break;
     }
     moveMotion(self);
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cEma5 starts with cModel's fields */
     IK_InverseKinematics(self->base.ik, self);
-    cModel_calcWorldParts(self);
+    cModel_calcWorldParts((cModel *)self); /* (cModel *): cEma5 starts with cModel's fields */
     cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
     cVec_copy3(&self->escPos, self->base.pos);
     cParts_setRotationOrder(self, 4);
@@ -152,14 +149,15 @@ int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
     self->unk15A8 = 0.0f;
     self->unk15A4 = 0.02f;
     self->unk15AC = fRand0_1() * 90.0f + 90.0f;
-    self->mesh[0] = cModel_getMeshPtr_14B730(self, D_00448DB8);
-    self->mesh[1] = cModel_getMeshPtr_14B730(self, D_00448DC0);
-    self->mesh[2] = cModel_getMeshPtr_14B730(self, D_00448DC8);
-    self->mesh[3] = cModel_getMeshPtr_14B730(self, D_00448DD0);
-    self->mesh[4] = cModel_getMeshPtr_14B730(self, D_00448DD8);
-    self->mesh[5] = cModel_getMeshPtr_14B730(self, D_00448DE0);
-    self->mesh[6] = cModel_getMeshPtr_14B730(self, D_00448DE8);
-    self->mesh[7] = cModel_getMeshPtr_14B730(self, D_00448DF0);
+    /* (cModel *): cEma5 starts with cModel's fields */
+    self->mesh[0] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DB8);
+    self->mesh[1] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DC0);
+    self->mesh[2] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DC8);
+    self->mesh[3] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DD0);
+    self->mesh[4] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DD8);
+    self->mesh[5] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DE0);
+    self->mesh[6] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DE8);
+    self->mesh[7] = cModel_getMeshPtr_14B730((cModel *)self, D_00448DF0);
     cModelNode_hide(self->mesh[0]);
     cModelNode_hide(self->mesh[1]);
     cModelNode_hide(self->mesh[2]);

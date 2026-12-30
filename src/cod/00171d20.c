@@ -5,14 +5,12 @@
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/cModelFn.h"
+#include "godhand/cEmManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
-extern void cModel_calcParts(void *);
-extern void cModel_calcWorldParts(void *);
 extern void func_001C0450(void *);
-extern float cEmManage_GetSpeedRate(void *a0);
-extern char D_005864F0[];
 extern void cModel_ScrollTexture(void *a0, float f);
 extern void *SetField214PtrThenInit_1B6F38(void *a, void *b);
 
@@ -54,8 +52,9 @@ void UpdatePhaseThenCalcPartsB(void *a0)
     fp((int)((char *)s0 + arg));
     func_002A87E8(s0, 0);
     func_001B76D8(s0);
-    cModel_calcParts(s0);
-    cModel_calcWorldParts(s0);
+    /* (cModel *): cGameObj starts with cModel's fields */
+    cModel_calcParts((cModel *)s0);
+    cModel_calcWorldParts((cModel *)s0);
 }
 
 /* Phase-machine tick: run the handler picked by the state byte, then the shared post-update steps. */
@@ -181,7 +180,7 @@ void UpdatePhaseWithScroll(void *a0)
     else
         arg = f0;
     fp((int)((char *)s0 + arg));
-    rate = cEmManage_GetSpeedRate(D_005864F0);
+    rate = cEmManage_GetSpeedRate(&D_005864F0);
     s0->speedRate = rate;
     cModel_ScrollTexture(s0, rate);
     cCollisionSolidManage_ChkHit(&D_00462FC0, (cGameObj *)s0);

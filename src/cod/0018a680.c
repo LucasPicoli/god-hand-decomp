@@ -1,8 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cModel.h"
 #include "godhand/cDamageManage.h"
-
-extern int cModel_getMeshPtr(void *a0, int a1);
+#include "godhand/cModelFn.h"
 
 /* Spawn the damage-take volume of a multi-part object, show the second mesh and hide the first, then flag every other part with 0x8 and 0x10. */
 
@@ -57,9 +56,11 @@ int SpawnDamageVolumeAndFlagParts_A(char *p)
     }
     *(short *)(p + 0x548) = 1;
     *(short *)(p + 0x54A) = 1;
-    mp = (char *)cModel_getMeshPtr(p, 0);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mp = (char *)cModel_getMeshPtr((cModel *)p, 0);
     *(int *)(mp + 0x380) |= 1;
-    mq = (char *)cModel_getMeshPtr(p, 1);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mq = (char *)cModel_getMeshPtr((cModel *)p, 1);
     *(int *)(mq + 0x380) &= 0xFFFFFFFE;
     i = 1;
     if (*(unsigned char *)(p + 0x2B4) != i) {
@@ -133,9 +134,11 @@ int SpawnDamageVolumeAndFlagParts_B(char *p)
     }
     *(short *)(p + 0x548) = 1;
     *(short *)(p + 0x54A) = 1;
-    mp = (char *)cModel_getMeshPtr(p, 0);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mp = (char *)cModel_getMeshPtr((cModel *)p, 0);
     *(int *)(mp + 0x380) |= 1;
-    mq = (char *)cModel_getMeshPtr(p, 1);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mq = (char *)cModel_getMeshPtr((cModel *)p, 1);
     *(int *)(mq + 0x380) &= 0xFFFFFFFE;
     i = 1;
     if (*(unsigned char *)(p + 0x2B4) != i) {
@@ -207,9 +210,11 @@ int SpawnCylinderDamageAndFlagPartsB(char *p)
     }
     *(short *)(p + 0x548) = 1;
     *(short *)(p + 0x54A) = 1;
-    mp = (char *)cModel_getMeshPtr(p, 0);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mp = (char *)cModel_getMeshPtr((cModel *)p, 0);
     *(int *)(mp + 0x380) |= 1;
-    mq = (char *)cModel_getMeshPtr(p, 1);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mq = (char *)cModel_getMeshPtr((cModel *)p, 1);
     *(int *)(mq + 0x380) &= 0xFFFFFFFE;
     i = 1;
     if (*(unsigned char *)(p + 0x2B4) != i) {
@@ -281,9 +286,11 @@ int SpawnCylinderDamageAndFlagPartsA(char *p)
     }
     *(short *)(p + 0x548) = 1;
     *(short *)(p + 0x54A) = 1;
-    mp = (char *)cModel_getMeshPtr(p, 0);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mp = (char *)cModel_getMeshPtr((cModel *)p, 0);
     *(int *)(mp + 0x380) |= 1;
-    mq = (char *)cModel_getMeshPtr(p, 1);
+    /* (cModel *): p is a char * here, for its raw offsets */
+    mq = (char *)cModel_getMeshPtr((cModel *)p, 1);
     *(int *)(mq + 0x380) &= 0xFFFFFFFE;
     i = 1;
     if (*(unsigned char *)(p + 0x2B4) != i) {

@@ -9,14 +9,12 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/cEmManage.h"
+#include "godhand/cOmBaseRetire.h"
 
-extern unsigned char D_005864F0[];
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 extern void KillEffectWithFlag(void *a0, int a1, int a2, int a3);
 extern void func_001AAB10(void *a0);
-extern void SetField5B0Bit2ClearBit8_1B7908(int a0);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 #include "godhand/motion.h"
@@ -132,7 +130,7 @@ void func_001AA6C0(void *a0)
         }
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, (cParts *)part, 0, 0);
         func_001AAB10(s1);
-        SetField5B0Bit2ClearBit8_1B7908((int)s1);
+        SetField5B0Bit2ClearBit8_1B7908(s1);
         *(short *)((char *)s1 + 0x600) = 0x1E;
         s1->phase = 1;
         s1->step = 0;

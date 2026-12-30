@@ -5,12 +5,8 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
-
-extern unsigned char D_005864F0[];
-extern char *Getplayer(void);
-extern int moveMotion(void *a0);
-extern int cEmManage_CkPlSorry(void *a0);
-extern int cEmManage_CkPlCatched(void *a0);
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -66,7 +62,8 @@ __attribute__((section(".text.func_0022A8D0"))) void func_0022A8D0(cEm00 *self)
             float th;
 
             *(int *)(s1 + 0x16D0) = *(int *)(s1 + 0x16D0) | 0x800000;
-            t = Turn_dest(e, *(float *)(s1 + 0x600), *(void **)(Getplayer() + 0xF0),
+            /* (const float *): a cVec is four floats */
+            t = Turn_dest(e, *(float *)(s1 + 0x600), (const float *)(Getplayer()->pos),
                           *(float *)(s1 + 0x5A8) * 0.09817477f);
             th = *(float *)(s1 + 0x600) + t;
             *(float *)(s1 + 0x600) = th;
@@ -112,10 +109,11 @@ __attribute__((section(".text.func_0022A8D0"))) void func_0022A8D0(cEm00 *self)
             void *e = *(void **)(s1 + 0xF0);
             float t;
             float th;
-            char *g;
+            cEmManage *g;
 
             *(int *)(s1 + 0x16D0) = *(int *)(s1 + 0x16D0) | 0x800000;
-            t = Turn_dest(e, *(float *)(s1 + 0x600), *(void **)(Getplayer() + 0xF0),
+            /* (const float *): a cVec is four floats */
+            t = Turn_dest(e, *(float *)(s1 + 0x600), (const float *)(Getplayer()->pos),
                           *(float *)(s1 + 0x5A8) * 0.09817477f);
             th = *(float *)(s1 + 0x600) + t;
             *(float *)(s1 + 0x600) = th;
@@ -130,7 +128,7 @@ __attribute__((section(".text.func_0022A8D0"))) void func_0022A8D0(cEm00 *self)
                     *(char *)(s1 + 0x2F6) = 4;
                 }
             }
-            g = (char *)&D_005864F0;
+            g = &D_005864F0;
             if (cEmManage_CkPlSorry(g) != 0) {
                 *(char *)(s1 + 0x2F6) = 4;
             } else if (cEmManage_CkPlCatched(g) != 0) {

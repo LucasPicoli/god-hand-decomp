@@ -5,12 +5,13 @@
 #include "godhand/globals.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cEvent.h"
+#include "godhand/espSys.h"
+#include "godhand/messPanel.h"
 
 extern void func_00297B20(void *a, void *b);
 extern void func_00297B40(void *a, void *b);
 extern void ScrollLayer_hideAtEnd(void);
 extern void func_00298460(void);
-extern char D_007419A0[];
 extern void espSys_effDataRelease(void *sys, int effNo);
 extern void SetField214PtrThenInit_1B6F38(cGameObj *self, int flag);
 
@@ -53,8 +54,6 @@ typedef struct CornerPanel {
     short y2;                           /* 0xB0 */
 } CornerPanel;
 
-extern void func_002B1C80(CornerPanel *self);
-
 __attribute__((section(".text.CornerPanel_setPointsState5")))
 void CornerPanel_setPointsState5(CornerPanel *self)
 {
@@ -64,7 +63,7 @@ void CornerPanel_setPointsState5(CornerPanel *self)
     self->y1 = 0x78;
     self->x2 = 0x100;
     self->y2 = 0x144;
-    func_002B1C80(self);
+    func_002B1C80((Panel *)self); /* (Panel *): CornerPanel is this file's own type for the Panel */
 }
 
 /* Run the step for the current state byte at 0x02: state 0 or state 1. */

@@ -6,8 +6,8 @@
 #include "godhand/scrollLayer.h"
 #include "godhand/cIDBase.h"
 #include "godhand/gameWork.h"
+#include "godhand/CustomIDPanel.h"
 
-extern void CustomIDWork_SetMessNo(void *work, int messNo);
 extern void func_001415E8(void *self, int arg);
 
 /* Run an entry's update hook from the type table D_003BF0E0 (g++ 2.x
@@ -45,8 +45,10 @@ __attribute__((section(".text.CustomIDWork_setSlotMessNo")))
 void CustomIDWork_setSlotMessNo(char *self, unsigned short slot, int messNo) {
     if (slot < SLOT_COUNT) {
         int off = slot * WORK_SIZE;
-        CustomIDWork_SetMessNo(self + (off + BANK_A_OFFSET), messNo);
-        CustomIDWork_SetMessNo(self + (off + BANK_B_OFFSET), messNo);
+        /* (CustomIDWork *): the CustomIDWork at off + BANK_A_OFFSET; (CustomIDWork *): the
+           CustomIDWork at off + BANK_B_OFFSET */
+        CustomIDWork_SetMessNo((CustomIDWork *)(self + (off + BANK_A_OFFSET)), messNo);
+        CustomIDWork_SetMessNo((CustomIDWork *)(self + (off + BANK_B_OFFSET)), messNo);
     }
 }
 

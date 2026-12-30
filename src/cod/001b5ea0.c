@@ -4,14 +4,13 @@
 #include "godhand/effectPos.h"
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
+#include "godhand/cOmBaseRetire.h"
+#include "godhand/cEmManage.h"
 extern void func_00188798(void *a0);
-extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
-extern float cEmManage_GetSpeedRate(void *a0);
 #include "godhand/objField.h"
 #include "godhand/cOmTwin.h"
 #include "godhand/angle.h"
-extern char D_005864F0[];
 extern void func_001B6458(void *a0);
 
 __attribute__((section(".text.func_001B5EA0")))
@@ -55,7 +54,7 @@ void func_001B5EA0(void *a0)
         SetEffectPos(0, 0x11, 0, &buf.pos, 1.0f, -1);
         cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0x87, a0, 0, 0, 0, 0);
         func_001B6458(s1);
-        SetField5B0Bit2ClearBit8_1B7908(s1);
+        SetField5B0Bit2ClearBit8_1B7908(&s1->base);
         s1->base.phase = 1;
         *(int *)((char *)s1 + 0x850) = 0x1E;
         s1->base.step = 0;
@@ -105,7 +104,7 @@ void func_001B5EA0(void *a0)
         one1 = 1;
         lim = -1000.0f;
         if (GetField_54_173900(e) == one1) {
-            rate = cEmManage_GetSpeedRate(D_005864F0);
+            rate = cEmManage_GetSpeedRate(&D_005864F0);
             VU0_LQC2(4, e20, 0);
             VU0_SQC2(4, &buf, 0x20);
             VU0_LQC2(4, &buf, 0x20);

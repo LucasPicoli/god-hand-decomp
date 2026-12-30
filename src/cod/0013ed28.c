@@ -9,6 +9,7 @@
 #include "godhand/cCockLoading.h"
 #include "godhand/PanelObj.h"
 #include "godhand/scrollLayer.h"
+#include "godhand/cModelFn.h"
 
 extern void func_002E8038(WaveObj *self, float width);
 extern void WaveObj_fillWaveTable(WaveObj *self, float step);
@@ -17,7 +18,6 @@ extern void cSndMemHeap_Close(void *heap);
 extern char D_006036A0[];
 extern char D_00603310[];
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern void cModel_calcParts(void *self);
 
 /* Copies the wave settings from the parameter block, clamps the entry count
  * to 1..32 (0 or less gives 25), builds the smoothing table from the squared
@@ -166,7 +166,7 @@ void cOmBase_updatePhaseAndCalcParts(cOmBase *self)
     else
         arg = f0;
     fp((int)(s0 + arg));
-    cModel_calcParts(self);
+    cModel_calcParts((cModel *)self); /* (cModel *): cOmBase starts with cModel's fields */
     cVec_copy3(&self->posA, self->pos);
     cVec_copy3(&self->posB, &self->rot);
 }

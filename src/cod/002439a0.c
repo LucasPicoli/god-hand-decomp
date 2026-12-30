@@ -4,13 +4,12 @@
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
+#include "godhand/capVu0.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int Getplayer(void);
-extern int moveMotion(void *a0);
 extern void EmWeaponHolder_dropWeapons(void *a0, int a1, int a2);
-extern float capVu0Sin(float f12);
 
 /* Phase machine on the step byte, 12 case labels. Calls cCollisionSolidManage_SetActive,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, cGameObj_SetTgtTurn, Getplayer, moveMotion and
@@ -34,7 +33,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         }
         /* fallthrough */
         case 1:
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self))
                 self->step++;
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
@@ -54,7 +53,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         /* fallthrough */
         case 3: {
             float d;
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             moveMotion(self);
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
@@ -74,7 +73,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         }
         /* fallthrough */
         case 5:
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self))
                 self->step++;
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
@@ -104,7 +103,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         }
         /* fallthrough */
         case 7:
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             moveMotion(self);
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
@@ -128,7 +127,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         }
         /* fallthrough */
         case 9:
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             if (moveMotion(self))
                 self->step++;
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
@@ -144,7 +143,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         /* fallthrough */
         case 11: {
             float d;
-            cGameObj_SetTgtTurn((cGameObj *)self, *(cVec **)(Getplayer() + 0xF0), self->speedRate * 0.09817477f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.09817477f);
             moveMotion(self);
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
