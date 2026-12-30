@@ -3,11 +3,10 @@
 #include "include_asm.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/roomStart.h"
+#include "godhand/cObj21C0.h"
 
-extern int D_0061A990[];
-extern int D_00747A34;              /* cheat flags */
-
-extern void func_002D9D48(int *a0, int a1);
+extern void func_002D9D48(void *a0, int a1);
 
 /* Game level 1..5 from the level points. Level 4 is never reported: a
  * player past the third threshold is shown as level 5. */

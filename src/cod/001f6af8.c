@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
 #include "godhand/seqNode.h"
-
-extern char D_00583EC0[];
-extern char *D_00754C38;
+#include "godhand/roomStart.h"
+#include "godhand/sideCounter.h"
 
 /* compiler: TBD ; extra keys: TBD */
 
@@ -32,11 +31,11 @@ void cCoreSave_saveSpawn(cCoreSave *self) {
 
 __attribute__((section(".text.GetViewScrollIdAll")))
 void GetViewScrollIdAll(unsigned int *a0) {
-    char **a1;
+    void **a1;
     char *obj;
     unsigned int id;
-    a1 = *(char ***)((char *)D_00754C38 + 4);
-    if (a1 != *(char ***)((char *)D_00754C38 + 8)) {
+    a1 = D_00754C38.list.v->begin;
+    if (a1 != D_00754C38.list.v->end) {
         do {
             obj = *a1;
             id = *(unsigned char *)(obj + 0x2FD);
@@ -46,7 +45,7 @@ void GetViewScrollIdAll(unsigned int *a0) {
                 }
             }
             a1++;
-        } while (a1 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a1 != D_00754C38.list.v->end);
     }
 }
 

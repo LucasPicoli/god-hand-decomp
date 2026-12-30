@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/libpad.h"
 #include "godhand/globals.h"
+#include "godhand/newlibStdio.h"
+#include "godhand/sndBank.h"
 
-extern void func_003A6A20(const char *s);
 extern int sceSifCheckStatRpc(void *cd);
-extern unsigned char D_0076A880[];
 
 __attribute__((section(".text.func_0031A718")))
 void func_0031A718(char *buf) {
@@ -42,7 +42,8 @@ void func_0031A718(char *buf) {
 
 __attribute__((section(".text.func_003758E8")))
 int func_003758E8(int arg0) {
-    unsigned char *base = D_0076A880;
+    /* (unsigned char *): base is an unsigned char * here, for its raw offsets */
+    unsigned char *base = (unsigned char *)&D_0076A880;
     void *cd = base + 0xDC;
     int i;
 

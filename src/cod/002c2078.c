@@ -3,6 +3,7 @@
 #include "godhand/cDoor.h"
 #include "godhand/gameWork.h"
 #include "godhand/cScenario.h"
+#include "godhand/roomStart.h"
 typedef struct {
     char pad0[2];
     unsigned char room; /* 0x2 */
@@ -13,7 +14,6 @@ typedef struct {
     unsigned char door; /* 0x1D */
     unsigned char lock; /* 0x1E */
 } DoorInfo;
-extern cDoor D_00583EC0;
 extern int cDoor_getJumpData(cDoor *jd, unsigned char door, unsigned char room, unsigned char a, int b, unsigned char c);
 extern void cDoor_setDoorJump(cDoor *jd);
 
@@ -26,7 +26,7 @@ int func_002C2078(char *obj)
 
     if ((((unsigned long)flags >> 3) & 1UL) == 1UL)
         return 0;
-    jd = &D_00583EC0;
+    jd = (cDoor *)D_00583EC0; /* (cDoor *): D_00583EC0 is a char array here */
     if (cDoor_getJumpData(jd, info->door, info->room, 2, 0, 0) == 0)
         return 0;
     switch (info->lock) {
@@ -40,6 +40,6 @@ int func_002C2078(char *obj)
         if (jd->point[0].id != 0xFFFF)
             info->func = 0;
     }
-    cDoor_setDoorJump(&D_00583EC0);
+    cDoor_setDoorJump((cDoor *)D_00583EC0); /* (cDoor *): D_00583EC0 is a char array here */
     return 0;
 }

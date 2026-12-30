@@ -1,18 +1,19 @@
 #include "godhand/cObj.h"
 #include "godhand/cGameObj.h"
 #include "godhand/gameWork.h"
+#include "godhand/sideCounter.h"
 /* sn-2.95.3-136 matched TU. */
 
-extern char *D_00754C38;
-extern char *D_00754C30;
 extern char D_0061B644;
 
 __attribute__((section(".text.setColorScrollLayer")))
 void setColorScrollLayer(int id, float r, float g, float b) {
     char **a2;
     unsigned int n;
-    a2 = *(char ***)((char *)D_00754C38 + 4);
-    if (a2 != *(char ***)((char *)D_00754C38 + 8)) {
+    /* (char **): the list entries are objects, read here by raw offsets */
+    a2 = (char **)D_00754C38.list.v->begin;
+    /* (char **): the list end, to compare with a2 */
+    if (a2 != (char **)D_00754C38.list.v->end) {
         do {
             n = *(unsigned char *)(*a2 + 0x2FD);
             if (id == n) {
@@ -24,7 +25,8 @@ void setColorScrollLayer(int id, float r, float g, float b) {
                 *(float *)(*a2 + 0x318) = b;
             }
             a2++;
-        } while (a2 != *(char ***)((char *)D_00754C38 + 8));
+        /* (char **): the list end, to compare with a2 */
+        } while (a2 != (char **)D_00754C38.list.v->end);
     }
 }
 
@@ -73,15 +75,15 @@ void func_001D0090(cObj *o, int v) {
 
 __attribute__((section(".text.func_002FA470")))
 void func_002FA470(int susp) {
-    char **cur;
+    void **cur;
     char *o;
     long ok;
     int tmp;
     int st1;
     int st2;
 
-    cur = *(char ***)(D_00754C30 + 4);
-    while (cur != *(char ***)(D_00754C30 + 8)) {
+    cur = D_00754C30.v->begin;
+    while (cur != D_00754C30.v->end) {
         o = *cur;
         st1 = *(unsigned short *)(o + 0x2FE);
         st2 = *(unsigned short *)(o + 0x2FE);
@@ -106,13 +108,13 @@ void func_002FA470(int susp) {
 
 __attribute__((section(".text.setScrollFlagScrollLayer")))
 void setScrollFlagScrollLayer(int layer, unsigned int id, int on) {
-    char **a2;
+    void **a2;
     char *obj;
     unsigned int w;
     unsigned int bit;
 
-    a2 = *(char ***)((char *)D_00754C38 + 4);
-    if (a2 != *(char ***)((char *)D_00754C38 + 8)) {
+    a2 = D_00754C38.list.v->begin;
+    if (a2 != D_00754C38.list.v->end) {
         bit = 0x80000000 >> (id & 0x1F);
         w = (id >> 5) * 4;
         do {
@@ -126,7 +128,7 @@ void setScrollFlagScrollLayer(int layer, unsigned int id, int on) {
                 }
             }
             a2++;
-        } while (a2 != *(char ***)((char *)D_00754C38 + 8));
+        } while (a2 != D_00754C38.list.v->end);
     }
 }
 

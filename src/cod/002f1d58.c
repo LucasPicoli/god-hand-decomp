@@ -4,8 +4,8 @@
 #include "godhand/espSys.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cModelMesh.h"
+#include "godhand/EspDataBank.h"
 
-extern int D_00741DC8;
 extern void ForwardToAllNodes_14D700(void *a0, long a1, int a2);
 extern void func_0014D7D0(void *a0);
 
@@ -142,7 +142,8 @@ go:
     {
         int n = *(int *)((char *)o + 0x2B8);
         if (n != 0) {
-            if (func_00306CC8(&D_00741DC8, o->modelNo, n - 1, &res) == 0) {
+            /* (void **): &D_00741DC8 is an EspDataBank * here; func_00306CC8 takes a void ** */
+            if (func_00306CC8((void **)&D_00741DC8, o->modelNo, n - 1, &res) == 0) {
                 func_002D9F68(o, D_0044EDE8);
             }
             *(int *)(*(char **)((char *)o + 0x2B0) + 0x4D0) = res;

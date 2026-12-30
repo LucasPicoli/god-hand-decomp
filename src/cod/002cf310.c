@@ -5,6 +5,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/cDvd.h"
 #include "godhand/sndBank.h"
+#include "godhand/gameWork.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern cBgmHead *cBgmData_GetHeadPtr(cBgmData *);
@@ -18,25 +19,18 @@ extern void cSeData_SetFailed(cSeData *);
 extern void cSeData_AddLoadBits(cSeData *, int);
 extern void cSeData_RegisterBank(cSeData *);
 
-extern struct cSndEnv {
-    char unk00[0x5B0];
-    unsigned short stageNo;     /* 0x5B0 */
-} D_007474A0;
-
-
-
 /* Switch to the bgm of the current stage: fade the other requests, reset the control state. */
 __attribute__((section(".text.cSnd_BgmStageChange")))
 void cSnd_BgmStageChange(cSnd *self)
 {
     cSndBgmNode *node;
-    int keep = cSnd_GetStageBgmReq(self, D_007474A0.stageNo);
+    int keep = cSnd_GetStageBgmReq(self, D_007474A0.room);
 
     for (node = self->bgmHead; node != 0; node = node->next) {
         if (node->state2 != 2 && node->reqNo != keep)
             cSndBgmNode_FadeOut(node, 15.0f);
     }
-    if (D_007474A0.stageNo != 0x20 && D_007474A0.stageNo != 0x23) {
+    if (D_007474A0.room != 0x20 && D_007474A0.room != 0x23) {
         self->flagsB0 |= 0x200000;
         self->flagsAC |= 0x200000;
         self->f128 = -2;

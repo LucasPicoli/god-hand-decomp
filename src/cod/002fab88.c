@@ -3,8 +3,8 @@
 #include "godhand/newlibString.h"
 #include "godhand/cIDManager.h"
 #include "godhand/stageSet.h"
+#include "godhand/gameWork.h"
 
-extern unsigned char D_007474A0[];
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];
@@ -31,21 +31,21 @@ void func_0031D1B0(void)
     void *base;
     void *r;
     int flag;
-    unsigned char *w;
+    GameWork *w;
 
-    D_007474A0[0x600] = 0;
+    D_007474A0.pairNum = 0;
     for (n = 32; n != 0; n--) {
         D_007558A8[n - 1].a = 0;
         D_007558A8[n - 1].b = 0;
         D_007559A8[n - 1] = 0;
     }
-    w = D_007474A0;
-    base = SearchData(*(void **)(w + 0x5AC), D_00450EF0, 0);
+    w = &D_007474A0;
+    base = SearchData(w->pack, D_00450EF0, 0);
     flag = 1;
     r = SearchData(base, D_00450EF8, 0);
-    *(void **)(w + 0x5FC) = r;
+    w->unk5FC = r;
     if (r == 0) {
-        *(void **)(w + 0x5FC) = SearchData(base, D_00450F00, 0);
+        w->unk5FC = SearchData(base, D_00450F00, 0);
         flag = 0;
     }
     i = 0;

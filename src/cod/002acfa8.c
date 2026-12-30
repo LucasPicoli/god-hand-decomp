@@ -3,10 +3,10 @@
 #include "godhand/cIDManager.h"
 #include "godhand/cDvd.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/criFs.h"
 
 extern signed char D_00747A0C;
 extern void func_003A52F0(void *a0, int a1, int a2);
-extern void func_003A57C4(void *a0, void *a1);
 
 __attribute__((section(".text.cIDManager_getLocalFileName")))
 int cIDManager_getLocalFileName(cIDManager *self, char *out, char *name, signed char lang) {

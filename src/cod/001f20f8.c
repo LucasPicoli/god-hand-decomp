@@ -2,12 +2,12 @@
  * is clear, spawn the next of four waves 45 frames apart while unkB88 is below ring.unk0A. */
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cEmSetParam.h"
+#include "godhand/roomStart.h"
 extern void ColiseumBattle_DefeatAllEnemies(void *self);
 extern int ColiseumBattle_CountLiveEnemies(void *a0);
 extern int cRoomSave_clearEmDeadFlag(void *a0, int a1);
 extern void cEmSetParam_setEm(void *a0, int a1);
 extern void cEmWrap_StartAction(cEmWrap *a0);
-extern int D_00568240;
 
 /* Step 0 advances the phase through its address: as a field store, gcc schedules it
  * apart from the D_00568240 update and the code changes. */
@@ -36,7 +36,7 @@ void func_001F20F8(ColiseumBattle *self)
     switch (st) {
     case 0:
         ColiseumBattle_DefeatAllEnemies(self);
-        D_00568240 |= 6;
+        D_00568240.flags |= 6;
         self->phaseTimer = 45;
         COLISEUM_PHASE(self) += 1;
         break;

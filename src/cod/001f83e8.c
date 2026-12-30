@@ -4,14 +4,14 @@
 #include "godhand/cEmManage.h"
 #include "godhand/libio.h"
 #include "godhand/cMessDrawFontCode.h"
+#include "godhand/menuCtl.h"
 
-extern void func_00380EB0(void);
 extern void func_00381D60(void);
 
 __attribute__((section(".text.func_00380E88")))
-void func_00380E88(int a0, int *a1) {
-    if (*(int*)((char*)a1 + 0x30) != 0) {
-        func_00380EB0();
+void func_00380E88(MenuCtl *ctl, MenuInfo *info, MenuList *list) {
+    if (info->handle != 0) {
+        func_00380EB0(ctl, info, list);
     }
 }
 

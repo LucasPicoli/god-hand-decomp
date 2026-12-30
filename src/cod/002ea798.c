@@ -1,10 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern char *D_005CAFF0;
 
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
+#include "godhand/cCamManager.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -19,7 +19,7 @@ float func_002EA798(void *arg) {
     float r;
 
     StoreVecFromFieldB0_2B6160(buf, s0);
-    VU0_LQC2(4, D_005CAFF0 + 0x210, 0);
+    VU0_LQC2(4, &D_005CAFF0->eye, 0);
     VU0_SQC2(4, buf, 0x10);
     if (*(float *)(s0 + 0x2C8) != 0.0f) {
         float k = 1000.0f;

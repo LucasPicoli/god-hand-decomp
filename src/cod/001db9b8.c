@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
 #include "godhand/PanelObj.h"
+#include "godhand/Poker.h"
 
 extern void SetCustomIDNumberIndexed_1DD648(void *a0, int a1, int a2);
 extern void func_001DD5A0(void *a0, int a1);
@@ -16,7 +17,6 @@ extern void func_001DD770(void *a0, int a1);
 extern void func_001DD840(void *a0, int a1);
 extern void func_001DD910(void *a0, int a1);
 extern void func_001DD9E0(void *a0, int a1);
-extern float D_005681C0[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -80,8 +80,8 @@ void func_001DB9B8(void *a0)
         char *p;
         int n;
         d = -((15.0f - (float)*(int *)(s1 + 0x302C)) / 15.0f);
-        *(float *)(*(int *)(**(int **)(s1 + 0x3004) + 0xF0)) = d + D_005681C0[0];
-        *(float *)(*(int *)(**(int **)(s1 + 0x3008) + 0xF0)) = d + D_005681C0[4];
+        *(float *)(*(int *)(**(int **)(s1 + 0x3004) + 0xF0)) = d + D_005681C0[0].x;
+        *(float *)(*(int *)(**(int **)(s1 + 0x3008) + 0xF0)) = d + D_005681C0[1].x;
         n = *(int *)(s1 + 0x302C);
         if (n == 0) {
             p = s1 + 0x25B0;
