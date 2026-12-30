@@ -24,29 +24,29 @@ static __inline__ void objScroll_copyVec3(cVec *dst, const cVec *src)
  * 224 instructions, and the bit-26/25/5 test 216 for 224 (count_diff on objScroll_init).
  * unsigned long is 64-bit under SN: retail tests these bits with dsrl; int gives srl, 1 word
  * off each. */
-static __inline__ unsigned long ScrollSet_hasDrawMode3(const ScrollSet *set)
+static __inline__ unsigned long cMeshInfo_hasDrawMode3(const cMeshInfo *set)
 {
-    unsigned long b = set->u.flagByte[1];
+    unsigned long b = set->flagByte[1];
 
     return b >> 7;
 }
 
-static __inline__ int ScrollSet_hasBit26(int flags)
+static __inline__ int cMeshInfo_hasBit26(int flags)
 {
     return flags & 0x4000000;
 }
 
-static __inline__ int ScrollSet_hasBit25(int flags)
+static __inline__ int cMeshInfo_hasBit25(int flags)
 {
     return flags & 0x2000000;
 }
 
-static __inline__ unsigned long ScrollSet_isHidden(unsigned long flags)
+static __inline__ unsigned long cMeshInfo_isHidden(unsigned long flags)
 {
     return (flags >> 4) & 1;    /* CMODEL_MESH_HIDDEN */
 }
 
-static __inline__ unsigned long ScrollSet_hasBit5(unsigned long flags)
+static __inline__ unsigned long cMeshInfo_hasBit5(unsigned long flags)
 {
     return (flags >> 5) & 1;
 }
@@ -74,28 +74,28 @@ int objScroll_init(objScroll *self)
     func_00319CC0(self, 10);
     D_007474A0.frame--;
     func_00319E00(self);
-    if (self->set->u.flags & CMODEL_MESH_FAR)
+    if (self->set->flags & CMODEL_MESH_FAR)
         func_0031D2F8((cModel *)self, 0);
-    if (self->set->u.flags & 0x40000) {
+    if (self->set->flags & 0x40000) {
         self->objFlags |= CMODEL_F_HIDDEN;
         /* (cModel *): COBJ_FIELDS starts with the cModel's fields. */
         cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= 0x2000;
     }
-    if (self->set->u.flags & 0x80000000) {
+    if (self->set->flags & 0x80000000) {
         cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= 0x4000; /* upcast, as above */
         self->drawPrio = 1;
     }
-    if (self->set->u.flags & CMODEL_MESH_SPECIAL) {
+    if (self->set->flags & CMODEL_MESH_SPECIAL) {
         self->drawKind = 3;
         self->id = 4;
         self->drawPrio = 1;
     }
-    if (ScrollSet_hasDrawMode3(self->set)) {
+    if (cMeshInfo_hasDrawMode3(self->set)) {
         self->drawKind = 3;
         self->id = 3;
         self->drawPrio = 1;
     }
-    if (self->set->u.flags & CMODEL_MESH_TO_BIT23)
+    if (self->set->flags & CMODEL_MESH_TO_BIT23)
         cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= 0x800000; /* upcast, as above */
     self->uvSpeed[0] = F16toF32(self->set->uvSpeedU);
     self->uvSpeed[1] = F16toF32(self->set->uvSpeedV);
@@ -104,20 +104,20 @@ int objScroll_init(objScroll *self)
     self->fadeLen = self->life * 15 / 100;
     self->texFlags |= 0x40000000;
     self->fadeIn = F16toF32(self->set->fadeIn);
-    cVec_set4(&rot, self->set->rot[0] * 0.017453292f, self->set->rot[1] * 0.017453292f,
-              self->set->rot[2] * 0.017453292f, 1.0f);
+    cVec_set4(&rot, self->set->startRot[0] * 0.017453292f, self->set->startRot[1] * 0.017453292f,
+              self->set->startRot[2] * 0.017453292f, 1.0f);
     cVec_copy3(&self->startRot, &rot);
     func_0031A0B8(self, 3);
     if (rot.x != 0.0f || rot.y != 0.0f || rot.z != 0.0f)
         func_0031A088((char *)self, 3); /* defined on char * */
     /* globals.h declares D_003BD890 as float[]; it is read here as one vector. */
     objScroll_copyVec3(&self->unk310, (const cVec *)D_003BD890);
-    if (ScrollSet_isHidden(self->set->u.flags))
+    if (cMeshInfo_isHidden(self->set->flags))
         cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= CMODEL_NODE_HIDE; /* upcast, as above */
     {
-        int fl = self->set->u.flags;
+        int fl = self->set->flags;
 
-        if (ScrollSet_hasBit26(fl) || ScrollSet_hasBit25(fl) || ScrollSet_hasBit5(fl))
+        if (cMeshInfo_hasBit26(fl) || cMeshInfo_hasBit25(fl) || cMeshInfo_hasBit5(fl))
             self->bits[0] |= 0x20000000;
     }
     return 1;

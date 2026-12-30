@@ -51,7 +51,7 @@ void ObjTrans(void)
             obj->objFlags = flags | COBJ_F_MOVED;
             obj = *it;
             if (!(obj->objFlags & COBJ_F_SLOT3)) {
-                if (func_002C3190((char *)&D_005FEA60, obj->unk2FD[0])) {
+                if (func_002C3190((char *)&D_005FEA60, obj->unk2FD)) {
                     obj = *it;
                     CVCALL_FN(obj, 2, void (*)(void *))(CVCALL_THIS(obj, 2));
                 }

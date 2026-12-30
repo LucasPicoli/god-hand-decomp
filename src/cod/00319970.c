@@ -31,7 +31,7 @@ void func_00319970(objScroll *self)
     if (!moving)
         return;
     step = D_007474A0.timeScale * D_00754C48;
-    if (!(self->set->u.flags & 0x10000)) {
+    if (!(self->set->flags & 0x10000)) {
         int i;
         int n;
         cModelNode *m;
@@ -44,7 +44,7 @@ void func_00319970(objScroll *self)
             /* unsigned frame: retail divides with divu. s and t hold the speed: with
              * self->uvSpeed[] read at each use, 218 for 211 instructions; with t's product written
              * in the cosine, 39 words differ (of 211) */
-            if (!(self->set->u.flags & 0x800)) {
+            if (!(self->set->flags & 0x800)) {
                 float s = self->uvSpeed[0];
                 m->uvScroll[0] += s * step;
                 if (s < 0.0f) {
@@ -61,7 +61,7 @@ void func_00319970(objScroll *self)
                                      (float)(((unsigned int)D_007474A0.frame) % 3600) *
                                      0.017453292f * t)) * 0.5f;
             }
-            if (!(self->set->u.flags & 0x400)) {
+            if (!(self->set->flags & 0x400)) {
                 float s = self->uvSpeed[1];
                 m->uvScroll[1] += s * step;
                 if (s < 0.0f) {

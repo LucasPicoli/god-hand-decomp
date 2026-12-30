@@ -13,7 +13,6 @@
 extern int cEmManage_ckEmNear(cEmManage *self, cVec *pos, cEmActor *skip, float radius);
 extern int cEmManage_ckEnemyActiveNear(cEmManage *self, cVec *pos, float radius);
 extern void cEmManage_damageEma2Near(cEmManage *self, cVec *pos);
-extern struct cEma2 *cEmManage_findEma2Near(cEmManage *self, cVec *pos, float radius);
 
 /* Ends the guard: half the time phase 0x6B, else func_002705D8 picks the next action. */
 static inline void Em_leaveGuard(cEm00 *self)

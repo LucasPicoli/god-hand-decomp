@@ -120,7 +120,7 @@ typedef struct GameWork {
     int unk5EC[2];              /* 0x5EC cleared when a room starts */
     void *playerObj;            /* 0x5F4 */
     int unk5F8;                 /* 0x5F8 */
-    char pad5FC[4];
+    void *unk5FC;               /* 0x5FC the stage's "T3L" or "TM3" data, set by func_0031D1B0 */
     unsigned char pairNum;      /* 0x600 entries used in D_007558A8 */
     char pad601[0x60C - 0x601];
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */

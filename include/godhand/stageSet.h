@@ -1,10 +1,9 @@
 /* include/godhand/stageSet.h - stage set-data mesh placement (0x31D1B0..0x31D6E0).
  *
- * A set-data group holds a count at 0x08 and offsets to its records from
- * 0x10; each record starts with the offset of its mesh. func_0031D3D0 builds
- * one object per record. Records flagged 0x400000 also queue a mesh pair
- * (D_007558A8, count in GameWork.pairNum) that func_0031D2F8 later adds
- * to a model.
+ * A set-data group has a model script's layout (cModelScript): the number of its mesh descriptors
+ * and an offset to each. func_0031D3D0 builds one object per descriptor. One flagged 0x400000 also
+ * queues a mesh pair (D_007558A8, count in GameWork.pairNum) that func_0031D2F8 later adds to a
+ * model.
  */
 #ifndef GODHAND_STAGESET_H
 #define GODHAND_STAGESET_H
@@ -14,24 +13,21 @@ typedef struct MeshPair {
     int b;
 } MeshPair;
 
-typedef struct SetData {
-    char unk00[0x10];
-    float pos[3];               /* 0x10 */
-    float rot[3];               /* 0x1C */
-    float scale[3];             /* 0x28 */
-    unsigned int flags;         /* 0x34 */
-    char unk38[0xB];
-    unsigned char unk43;        /* 0x43 */
-} SetData;
-
 extern MeshPair D_007558A8[];   /* 32 entries */
 
 extern void func_0031D2B8(int a, int b);
-extern void func_0031D3D0(SetData *set, int mesh, int idx, unsigned char hide);
-extern int func_0031D658(char *grp, unsigned char hide);
 struct cModel;
 struct cModelNode;
+struct cModelScript;
+struct cMeshInfo;
+struct cMeshData;
 struct cBox;
+
+/* Build the stage object of descriptor idx from its mesh data (0031d3d0.c). */
+extern void func_0031D3D0(struct cMeshInfo *set, struct cMeshData *mesh, int idx,
+                          unsigned char hide);
+/* Build every object of a set-data group; returns how many (0031d2b8.c). */
+extern int func_0031D658(struct cModelScript *grp, unsigned char hide);
 
 struct EntPool;
 
