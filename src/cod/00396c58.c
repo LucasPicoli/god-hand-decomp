@@ -1,22 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
 #include "godhand/sync.h"
-#include "godhand/eetypes.h"
-
-typedef struct {
-    u_long testa;
-    long   testaaddr;
-    u_long prim;
-    long   primaddr;
-    u_long rgbaq;
-    long   rgbaqaddr;
-    u_long xyz2a;
-    long   xyz2aaddr;
-    u_long xyz2b;
-    long   xyz2baddr;
-    u_long testb;
-    long   testbaddr;
-} sceGsClear;
+#include "godhand/libgraph.h"
 
 #define SCE_GS_TEST_1   (0x47)
 #define SCE_GS_PRIM     (0x00)

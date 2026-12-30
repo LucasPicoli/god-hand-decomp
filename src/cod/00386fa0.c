@@ -1,33 +1,14 @@
 /* sn-2.95.3-136: SdeStrOpen, queues a copy of a 0x60-byte request in a new node unless the id is
  * already busy or the request is flagged; returns the node's handle. */
 #include "godhand/seqNode.h"
-
-typedef struct SndReq {
-    char pad0[6];
-    unsigned char kind;                 /* 0x06 */
-    char pad7[7];
-    unsigned short flags;               /* 0x0E */
-    char pad10[0x50];
-} SndReq;
-
-typedef struct SndReqNode {
-    short used;                         /* 0x00 */
-    int handle;                         /* 0x04 */
-    unsigned char kind;                 /* 0x08 */
-    unsigned char state;                /* 0x09 */
-    short link;                         /* 0x0A */
-    short id;                           /* 0x0C */
-    char pad0E[2];
-    SndReq req;                      /* 0x10 */
-} SndReqNode;
+#include "godhand/SndReq.h"
 
 extern int SdeStrStatusGetByWorkId(short id);
-extern SndReqNode *SdeStrExeOpen(void);
 
 __attribute__((section(".text.SdeStrOpen")))
-int SdeStrOpen(short id, SndReq *req)
+int SdeStrOpen(short id, SndStartReq *req)
 {
-    SndReqNode *n;
+    SndReq *n;
 
     if (SdeStrStatusGetByWorkId(id) != 0)
         return 0;
@@ -38,10 +19,10 @@ int SdeStrOpen(short id, SndReq *req)
         return 0;
     n->used = 1;
     n->handle = SdeSndIdNew();
-    n->kind = req->kind;
+    n->flags = req->prio;
     n->state = 2;
-    n->link = -1;
-    n->id = id;
-    n->req = *req;
+    n->cmd = -1;
+    n->workId = id;
+    n->u.start = *req;
     return n->handle;
 }

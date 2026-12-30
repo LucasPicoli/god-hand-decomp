@@ -8,6 +8,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/mtx.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/StreamBuf.h"
 
 extern int cSnd_SeFadeOut(void *snd, int handle, short fade);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
@@ -95,28 +96,22 @@ void ScaleObj_applyScale(ScaleObj *self)
 }
 
 /* Queue a new request: take a free job, give it the next id and fill it in, make it the head when the queue was empty. Returns the id, 0 when no job is free. */
-typedef struct ReqJob ReqJob;
-
-typedef struct ReqQueue {
-    ReqJob *head;                       /* 0x00 first job in the queue, 0 when empty */
-} ReqQueue;
-
-extern ReqJob *Ring_findRejectedRecord(ReqQueue *self);               /* take a free job */
-extern int func_002D3190(ReqQueue *self);                   /* next request id */
-extern void func_002D3240(ReqJob *job, int kind, int a2, int a3, int a4, int id);
+extern StreamBuf *Ring_findRejectedRecord(BankTable *self);               /* take a free job */
+extern int func_002D3190(BankTable *self);                   /* next request id */
+extern void func_002D3240(StreamBuf *job, int kind, int a2, int a3, int a4, int id);
 
 __attribute__((section(".text.ReqQueue_push")))
-int ReqQueue_push(ReqQueue *self, int kind, int a2, int a3, int a4)
+int ReqQueue_push(BankTable *self, int kind, int a2, int a3, int a4)
 {
-    ReqJob *job;
+    StreamBuf *job;
     int id;
     job = Ring_findRejectedRecord(self);
     if (job == 0)
         return 0;
     id = func_002D3190(self);
     func_002D3240(job, kind, a2, a3, a4, id);
-    if (self->head == 0)
-        self->head = job;
+    if (self->cur == 0)
+        self->cur = job;
     return id;
 }
 

@@ -1,11 +1,12 @@
+#include "godhand/SndReq.h"
+
 extern int SdeStrStatusGetByWorkId(int a0);
-extern void *SdeStrExeOpen(void);
 
 __attribute__((section(".text.SdeStrPlay")))
 int SdeStrPlay(short id)
 {
     int st;
-    char *node;
+    SndReq *node;
 
     st = SdeStrStatusGetByWorkId(id);
     if (st & 8)
@@ -13,11 +14,11 @@ int SdeStrPlay(short id)
     node = SdeStrExeOpen();
     if (node == 0)
         return -1;
-    *(short *)(node + 0xC) = id;
-    *(short *)(node + 0) = 1;
-    node[8] = 0x10;
-    node[9] = 2;
-    *(short *)(node + 0xA) = 2;
-    *(int *)(node + 4) = 0;
+    node->workId = id;
+    node->used = 1;
+    node->flags = SNDREQ_F_COMMAND;
+    node->state = 2;
+    node->cmd = 2;
+    node->handle = 0;
     return 0;
 }

@@ -78,8 +78,7 @@ void func_002A67D0(cGame *self)
         break;
     case 2:
         func_0030F8B0();
-        /* (struct SeqSet *): its unit's view of the sound manager */
-        if (cSnd_isNoLoopVoice((struct SeqSet *)&D_005FEE00) == 1) {
+        if (cSnd_isNoLoopVoice(&D_005FEE00) == 1) {
             D_005CAC90.unk001[0]++;
         } else {
             func_001FE748(&D_00580D20);

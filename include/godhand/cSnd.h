@@ -287,10 +287,8 @@ void cSnd_BgmFlaggedNodeKick(cSnd *self, float arg);
 /* Quiet the sound effects and BGM (001ddf08.c), and shut the sound data down (0013ed28.c). */
 void cSnd_quietAll(cSnd *self);
 void cSnd_shutdown(cSnd *self);
-/* 1 when nothing is stopped and no live looping sequence is unheld. Its unit views the
- * object as a SeqSet. */
-struct SeqSet;
-int cSnd_isNoLoopVoice(struct SeqSet *self);
+/* 1 when nothing is stopped and no live looping sequence is unheld. */
+int cSnd_isNoLoopVoice(cSnd *self);
 /* Hit test of pos against the shapes of hitSet: 0 when there is no set (or it
  * has the wrong version, which drops it). Otherwise it walks the shapes from
  * node[num - 1] down to node[0], and the first live one that contains the

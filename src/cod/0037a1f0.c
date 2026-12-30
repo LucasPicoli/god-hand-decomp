@@ -1,40 +1,27 @@
 /* sn-2.95.3-136: func_0037A1F0, applies the per-mode position to the active sub-object and latches the
  * mode's flag byte. */
-#include "godhand/sndBank.h"
+#include "godhand/menuCtl.h"
 
-typedef struct {
-    char pad0[7];
-    signed char mode; /* 0x07 */
-    char pad8[0x16 - 0x8];
-    short x[3]; /* 0x16 */
-    short y[3]; /* 0x1C */
-    unsigned char flag[3]; /* 0x22 */
-    unsigned char curflag; /* 0x25 */
-    char pad26[0x9C - 0x26];
-    char obj0[0xCC - 0x9C]; /* 0x9C */
-    SndStrRow obj1; /* 0xCC */
-    char obj2[4]; /* 0x12C */
-} ModeSel;
 extern int SdeIssTblGet(int x, int y, void *obj);
 extern int SdeSsqTblGet(int x, int y, void *obj);
 
 __attribute__((section(".text.func_0037A1F0")))
-void func_0037A1F0(ModeSel *m)
+void func_0037A1F0(MenuActObj *m)
 {
-    int mode = m->mode;
-    int x = m->x[mode];
-    int y = m->y[mode];
+    int mode = m->kind;
+    int x = m->pick[mode];
+    int y = m->pos[mode];
 
     switch (mode) {
     case 0:
-        SdeIssTblGet(x, y, m->obj0);
+        SdeIssTblGet(x, y, &m->se);
         break;
     case 1:
-        SdeStrTblGet(x, y, &m->obj1);
+        SdeStrTblGet(x, y, &m->str);
         break;
     case 2:
-        SdeSsqTblGet(x, y, m->obj2);
+        SdeSsqTblGet(x, y, &m->ssq);
         break;
     }
-    m->curflag = m->flag[m->mode];
+    m->idx = m->rowIdx[m->kind];
 }

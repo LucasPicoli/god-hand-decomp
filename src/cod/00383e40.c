@@ -1,37 +1,26 @@
-/* sn-2.95.3-136: func_00383E40, pick the next menu step from the mode bits and the pending flags. */
-typedef struct {
-    char pad0[3];
-    unsigned char mode;
-} MenuStepState;
+/* sn-2.95.3-136: func_00383E40, pick the next menu step from the page's flags and the player that
+ * is up. */
+#include "godhand/menuCtl.h"
 
-typedef struct {
-    char pad000[0x370];
-    MenuStepState st;
-    char pad374[0x3D4 - 0x374];
-    int pendingB;
-    char pad3D8[0x434 - 0x3D8];
-    int pendingA;
-} MenuStep;
-
-extern void func_00383EB0(MenuStep *self, char *ctrl);
-extern void MenuCtl2_toggleSndMute(MenuStep *self, char *ctrl);
+extern void func_00383EB0(MenuCtl *self, MenuPad *pad);
+extern void MenuCtl2_toggleSndMute(MenuCtl *self, MenuPad *pad);
 
 __attribute__((section(".text.func_00383E40")))
-void func_00383E40(MenuStep *self, char *ctrl)
+void func_00383E40(MenuCtl *self, MenuPad *pad)
 {
-    MenuStepState *st = &self->st;
+    MenuPage *page = &self->page;
 
-    if (st->mode & 1) {
-        if (self->pendingA != 0) {
-            MenuCtl2_toggleSndMute(self, ctrl);
+    if (page->flags & 1) {
+        if (self->page.aix.ply != 0) {
+            MenuCtl2_toggleSndMute(self, pad);
             return;
         }
-    } else if (self->pendingB != 0) {
-        func_00383EB0(self, ctrl);
+    } else if (self->page.info.handle != 0) {
+        func_00383EB0(self, pad);
         return;
     }
-    if (st->mode & 2)
-        MenuCtl2_toggleSndMute(self, ctrl);
+    if (page->flags & 2)
+        MenuCtl2_toggleSndMute(self, pad);
     else
-        func_00383EB0(self, ctrl);
+        func_00383EB0(self, pad);
 }

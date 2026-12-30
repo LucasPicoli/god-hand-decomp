@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/sif.h"
 
 typedef struct PackEnt {
     char name[0x10];
@@ -18,13 +19,6 @@ typedef struct PackHdr {
     PackEnt ent[1]; /* 0x10 */
 } PackHdr;
 
-typedef struct DmaReq {
-    unsigned int data;
-    unsigned int addr;
-    unsigned int size;
-    unsigned int mode;
-} DmaReq;
-
 typedef struct ArchiveOwner {
     char pad000[0x4C0];
     PackHdr *pack; /* 0x4C0 */
@@ -32,7 +26,7 @@ typedef struct ArchiveOwner {
 
 extern char *func_003A93A8(char *s, int c);
 extern void *sceSifAllocIopHeap(int size);
-extern unsigned int func_003B2148(DmaReq *req, int n);
+extern unsigned int func_003B2148(sceSifDmaData *req, int n);
 extern int SifDmaStat(unsigned int id);
 extern int func_003B5E50(void *iop, int a1, int a2);
 extern int sceSifLoadModule(const char *path, int a1, int a2);
@@ -42,7 +36,7 @@ static inline int ctype_tolower(int c) { return (D_0045F039[c] & 1) ? c + 0x20 :
 __attribute__((section(".text.func_002BE240")))
 int func_002BE240(ArchiveOwner *self, char *path, int a2, int a3)
 {
-    DmaReq req;
+    sceSifDmaData req;
     char *name;
     PackEnt *e;
     int i, n, j;
@@ -69,8 +63,8 @@ int func_002BE240(ArchiveOwner *self, char *path, int a2, int a3)
                     func_003A6A20(D_0044C088);
                     break;
                 }
-                req.data = (unsigned int)src;
-                req.addr = (unsigned int)buf;
+                req.data = src;
+                req.addr = buf;
                 req.size = e->size;
                 req.mode = 0;
                 id = func_003B2148(&req, 1);

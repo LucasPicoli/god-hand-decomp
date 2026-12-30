@@ -24,4 +24,16 @@ extern char D_004609D8[];
 /* Pass msg to the error callback D_003FC7AC, when one is set (002b6310.c). */
 extern void func_003B9DE0(const char *msg);
 
+/* The AC3 converter's work record (D_003FC7B8, one slot; ac3cnv_alloc_hndl steps 0x3C bytes). */
+typedef struct Ac3CnvWork {
+    int used;                           /* 0x00 0 = free */
+    int unk04;
+    void *buf;                          /* 0x08 */
+    int size;                           /* 0x0C of buf */
+    char unk10[0x18 - 0x10];
+    int state;                          /* 0x18 */
+    char unk1C[0x3C - 0x1C];
+} Ac3CnvWork;
+typedef char Ac3CnvWork_size_check[sizeof(Ac3CnvWork) == 0x3C ? 1 : -1];
+
 #endif

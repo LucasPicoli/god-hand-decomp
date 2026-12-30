@@ -18,14 +18,14 @@ extern void func_001490B0(cModelNode *node, cScrHeader **data, void *box);
 
 /* Copy one table entry of the track into each running kind-2 node it owns; part picks the table. */
 __attribute__((section(".text.SeqTrack_copyPartTables")))
-void SeqTrack_copyPartTables(SeqTrackTbl *trk, unsigned short part)
+void SeqTrack_copyPartTables(SndCh *trk, unsigned short part)
 {
     int i;
     for (i = 0; i < SEQNODE_NUM; i++) {
         SeqNode *n = &D_0076CF20[i];
         if (n->flags == 0) continue;
         if ((n->kind & SEQNODE_KIND_LIVE) == 0) continue;
-        if (n->slotId != trk->id) continue;
+        if (n->slotId != trk->handle) continue;
         switch (part) {
         case SEQTRACK_PART_A:
             n->plSteVol = trk->tblA[n->trkId / 2];

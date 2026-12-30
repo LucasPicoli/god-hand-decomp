@@ -3,46 +3,32 @@
 #include "godhand/cSnd.h"
 #include "godhand/JukeBox.h"
 
-typedef struct MenuScreen {
-    unsigned char unk0;
-    unsigned char state;    /* 0x01 */
-    unsigned char sub;      /* 0x02 */
-    unsigned char step;     /* 0x03 */
-    unsigned char unk4;
-    unsigned char bgmFirst; /* 0x05 */
-    char unk6[2];
-    int delay;              /* 0x08 */
-    char unkC[0x18];
-    int bgm;                /* 0x24 */
-} MenuScreen;
-
 extern cPmf D_003BF0F8[];
 extern unsigned long D_00747640;
-extern void func_001F6758(MenuScreen *s);
-extern void CustomID_toggleBit29(MenuScreen *s);
+extern void func_001F6758(JukeBoxObj *s);
+extern void CustomID_toggleBit29(JukeBoxObj *s);
 extern int cSnd_BgmEvIsPlaying(void *snd, int ev);
 
 __attribute__((section(".text.func_001F5F70")))
-void func_001F5F70(MenuScreen *s)
+void func_001F5F70(JukeBoxObj *s)
 {
     D_003BF0F8[s->state].u.pfn((char *)s + D_003BF0F8[s->state].delta);
     if (D_00747640 & 0x20000000) {
-        s->sub = 0;
-        s->state = 2;
         s->step = 0;
+        s->state = 2;
+        s->stepArg = 0;
     }
-    /* (JukeBoxObj *): MenuScreen is this file's view of it */
-    func_001F6680((JukeBoxObj *)s);
+    func_001F6680(s);
     func_001F6758(s);
     CustomID_toggleBit29(s);
     if (--s->delay < 0) {
         if (s->bgmFirst != 0) {
-            if (s->bgm != -2) {
+            if (s->bgmEvent != -2) {
                 s->bgmFirst = 0;
-                cSnd_BgmEventStart(&D_005FEE00, s->bgm, 0, 0);
+                cSnd_BgmEventStart(&D_005FEE00, s->bgmEvent, 0, 0);
             }
-        } else if (s->bgm != -2 && cSnd_BgmEvIsPlaying(&D_005FEE00, s->bgm) == 0) {
-            cSnd_BgmEventStart(&D_005FEE00, s->bgm, 0, 0);
+        } else if (s->bgmEvent != -2 && cSnd_BgmEvIsPlaying(&D_005FEE00, s->bgmEvent) == 0) {
+            cSnd_BgmEventStart(&D_005FEE00, s->bgmEvent, 0, 0);
         }
     }
 }

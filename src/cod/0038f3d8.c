@@ -2,6 +2,7 @@
 
 #include "godhand/libio.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/newlibStdio.h"
 
 extern void func_0038C768(struct _IO_FILE *f, char *b, char *eb, int a); /* _IO_setb */
 extern int _IO_free_backup_area(struct _IO_FILE *fp);      /* _IO_free_backup_area */
@@ -15,17 +16,6 @@ extern int *Obj0000_Get_D_003FA62C_3A4FB8(void);                    /* __errno *
 #define ESPIPE 29
 
 extern void func_0038D140(struct _IO_FILE *fp);     /* _IO_unsave_markers */
-
-struct stat {
-    unsigned int st_dev;      /* 0x00 */
-    unsigned int st_mode;     /* 0x04 */
-    unsigned int st_nlink;    /* 0x08 */
-    unsigned int st_uid;      /* 0x0C */
-    long st_size;             /* 0x10 */
-    char _pad18[0x30];        /* 0x18 */
-    long st_blksize;          /* 0x48 */
-    char _pad50[0x20];        /* 0x50 */
-};
 
 extern void (*D_003F5518)(void);   /* _IO_cleanup_registration_needed */
 extern int func_003B0448(int fd);  /* isatty */

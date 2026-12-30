@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/PanelObj.h"
+#include "godhand/StreamBuf.h"
 
 extern void func_001DEE60(PanelObj *self, int element, int show);
 
@@ -58,27 +59,12 @@ void Slot2Part_stepWait(Slot2Part *self)
 }
 
 /* 1 when no loaded bank entry uses this key (a zero key, or an idle table, counts as free); 0 when the current or any live entry holds it. */
-#define BANKTAB_ENTRY_NUM  16
-
-typedef struct BankEntry {
-    unsigned int flags;                 /* 0x00 bit 0: entry in use */
-    char unk04[0x7C];
-    int key;                            /* 0x80 */
-    char unk84[0x3C];
-} BankEntry;                            /* 0xC0 */
-
-typedef struct BankTable {
-    BankEntry *cur;                     /* 0x00 entry being loaded, 0 when idle */
-    char unk04[0x3C];
-    BankEntry entry[BANKTAB_ENTRY_NUM]; /* 0x40 */
-} BankTable;
-
-extern int func_002D3210(BankEntry *entry);     /* entry in use */
+extern int func_002D3210(StreamBuf *entry);     /* entry in use */
 
 __attribute__((section(".text.BankTable_isKeyFree")))
 int BankTable_isKeyFree(BankTable *self, int key)
 {
-    BankEntry *e;
+    StreamBuf *e;
     int i;
     if (key == 0) {
         return 1;

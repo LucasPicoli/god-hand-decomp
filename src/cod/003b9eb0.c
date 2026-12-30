@@ -3,21 +3,13 @@
 #include "godhand/globals.h"
 #include "godhand/ac3Hdr.h"
 #include "godhand/newlibString.h"
-typedef struct {
-    int used; /* 0x00 */
-    int pad4;
-    void *buf; /* 0x08 */
-    int size; /* 0x0C */
-    char pad10[0x18 - 0x10];
-    int state; /* 0x18 */
-} WorkRec;
-extern WorkRec *ac3cnv_alloc_hndl(void);
-extern void ac3cnv_reset(WorkRec *w);
+extern Ac3CnvWork *ac3cnv_alloc_hndl(void);
+extern void ac3cnv_reset(Ac3CnvWork *w);
 
 __attribute__((section(".text.AC3CNV_Create")))
-WorkRec *AC3CNV_Create(void *buf, int size)
+Ac3CnvWork *AC3CNV_Create(void *buf, int size)
 {
-    WorkRec *w;
+    Ac3CnvWork *w;
 
     if (buf == 0) {
         func_003B9DE0(D_00460888);

@@ -2,6 +2,8 @@
 #ifndef GODHAND_LIBPAD_H
 #define GODHAND_LIBPAD_H
 
+#include "godhand/sif.h"
+
 /* One of a pad's two DMA frames (0x80 bytes); the IOP fills them alternately, the larger frame count is current. */
 typedef struct PadData {
     unsigned char data[0x50];           /* 0x00 button data and actuator settings */
@@ -40,12 +42,6 @@ typedef struct {
     int unk14;
     int unk18;
 } PadInfoT;
-
-/* A SIF RPC client (0x28 bytes), with the field these units read. */
-typedef struct {
-    unsigned char pad0[0x24];
-    int server;                         /* 0x24 nonzero once bound */
-} SifRpcClientData;
 
 /* The RPC buffer (D_0077C300, 128 bytes): command, port, slot, then arguments and results. */
 typedef struct {
@@ -97,7 +93,8 @@ void _pad_intr_hdr(volatile PadDmaData *dd);
 extern PadInfoT D_0077C110[2][4];
 extern PadCmd D_0077C200[2][4];         /* each slot's command block */
 extern PadSif D_0077C300;
-extern SifRpcClientData D_0077C0C0[2];  /* the pad RPC clients, bound to servers 0x80000100 and 0x80000101 */
+/* the pad RPC clients, bound to servers 0x80000100 and 0x80000101 */
+extern sceSifClientData D_0077C0C0[2];
 
 /* Copy the current DMA frame into buf (if not null); returns the current frame. */
 PadData *scePadGetDmaStr(int port, int slot, PadData *buf);

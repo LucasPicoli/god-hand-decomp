@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cDataManager.h"
+#include "godhand/cSnd.h"
 
 extern char D_005686D0[];
 extern void SetFields_4_And_8_1FE6B8(void *dst, void *src, int count);
@@ -45,26 +46,12 @@ void func_001F77D0(Pool *pool) {
     q->flags = 0;
 }
 
-typedef struct Node {
-    char pad0[0x88];
-    struct Node *next;
-    char pad8C[0xC];
-    int flags;
-    char pad9C[0x28];
-    float value;
-} Node;
-
-typedef struct Owner {
-    char pad0[0x18];
-    Node *head;
-} Owner;
-
 __attribute__((section(".text.cSnd_SetBgmFadeOutTimeAll")))
-void cSnd_SetBgmFadeOutTimeAll(Owner *owner, float value) {
-    Node *n;
+void cSnd_SetBgmFadeOutTimeAll(cSnd *owner, float value) {
+    cSndBgmNode *n;
 
-    for (n = owner->head; n != 0; n = n->next) {
-        n->value = value;
+    for (n = owner->bgmHead; n != 0; n = n->next) {
+        n->volume = value;
         n->flags |= 4;
     }
 }

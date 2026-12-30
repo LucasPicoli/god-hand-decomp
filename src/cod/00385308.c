@@ -8,7 +8,8 @@ extern void func_0032A6D0(void *adxt, int which, int val);
 __attribute__((section(".text.func_00385308")))
 void func_00385308(unsigned char *p, MenuPad *pad, unsigned char which)
 {
-    SndVoiceRef *snd = (SndVoiceRef *)(p + 0x484);
+    /* cast: list.work of the MenuCtl at p, which is a byte pointer here for its raw offsets */
+    MenuInfo *info = (MenuInfo *)(p + 0x484);
     short *v;
     int idx;
 
@@ -26,8 +27,8 @@ void func_00385308(unsigned char *p, MenuPad *pad, unsigned char which)
             *v = *v - 1;
         else
             *v = VOICE_OFS_OFF;
-        if (snd->voice != 0)
-            func_0032A6D0(snd->voice, idx, *v);
+        if (info->handle != 0) /* (void *): MenuInfo keeps the player handle as an int */
+            func_0032A6D0((void *)info->handle, idx, *v);
     }
     if (pad->trg & 0x2000) {
         if (*v == VOICE_OFS_OFF)
@@ -36,7 +37,7 @@ void func_00385308(unsigned char *p, MenuPad *pad, unsigned char which)
             *v = *v + 1;
         else
             *v = VOICE_OFS_OFF;
-        if (snd->voice != 0)
-            func_0032A6D0(snd->voice, idx, *v);
+        if (info->handle != 0) /* (void *): MenuInfo keeps the player handle as an int */
+            func_0032A6D0((void *)info->handle, idx, *v);
     }
 }

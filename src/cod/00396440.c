@@ -1,13 +1,7 @@
 /* ee-2.9-991111 matched TU. */
 
-#include "godhand/gsStoreImage.h"
-typedef struct { u_long r[5]; } sceGsDispEnv;
-typedef struct {
-    sceGsDispEnv disp[2];
-    sceGifTag    giftag0;
-    unsigned char pad0[0x160];
-    sceGifTag    giftag1;
-} sceGsDBuffDc;
+#include "godhand/libgraph.h"
+
 extern int sceGsPutDispEnv(sceGsDispEnv *disp);
 extern int sceGsPutDrawEnv(sceGifTag *giftag);
 __attribute__((section(".text.sceGsSwapDBuff")))

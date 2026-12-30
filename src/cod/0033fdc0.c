@@ -6,7 +6,7 @@
 #include "godhand/criStm.h"
 #include "godhand/criAix.h"
 
-extern int func_003B2148(IopXferDma *dma, int ch);
+extern int func_003B2148(sceSifDmaData *dma, int ch);
 
 __attribute__((section(".text.DTR_ExecHndl")))
 void DTR_ExecHndl(DtrObj *x)
@@ -68,9 +68,9 @@ void DTR_ExecHndl(DtrObj *x)
             ;
     }
     SyncDCache(b0.data, b0.data + b0.len - 1);
-    /* (int): the DMA packet holds both addresses as words. */
-    x->dma.data = (int)b0.data & 0x0FFFFFFF;
-    x->dma.addr = (int)b1.data;     /* (int): as above */
+    /* (int), (void *): the address is masked as a word */
+    x->dma.data = (void *)((int)b0.data & 0x0FFFFFFF);
+    x->dma.addr = b1.data;
     x->dma.size = b0.len;
     x->dma.mode = 0;
     x->dmaId = func_003B2148(&x->dma, 1);

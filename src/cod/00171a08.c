@@ -9,6 +9,7 @@
 #include "godhand/globals.h"
 #include "godhand/heapArena.h"
 #include "godhand/effectPos.h"
+#include "godhand/JukeBox.h"
 
 extern void cDvd_pollJob(cDvd *self);
 extern void func_00201250(cDvd *self);
@@ -57,18 +58,10 @@ void cHeapOwner_deletingDtor(HeapOwner *self, int flags) {
 
 #define IDWORK_HIGHLIGHT  10            /* id of the entry whose hidden bit follows the mode byte */
 
-/* An ID screen: a mode byte at 1 and the id base at 0x30. */
-typedef struct IdModeScreen {
-    char unk00;
-    unsigned char mode;                 /* 0x01 */
-    char unk02[0x2E];
-    cIDBaseObj idBase;                  /* 0x30 */
-} IdModeScreen;
-
 /* Show the highlight entry when the mode is 2, else hide it. */
 __attribute__((section(".text.CustomID_toggleBit29")))
-void CustomID_toggleBit29(IdModeScreen *self) {
-    if (self->mode == 2) {
+void CustomID_toggleBit29(JukeBoxObj *self) {
+    if (self->state == 2) {
         cIDBaseEnt *ent = cIDBase_getIDWork(&self->idBase, IDWORK_HIGHLIGHT);
         ent->flags &= ~IDENT_FLAG_HIDDEN;
     } else {

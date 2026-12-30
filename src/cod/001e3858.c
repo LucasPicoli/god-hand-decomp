@@ -5,34 +5,12 @@
 #include "godhand/globals.h"
 #include "godhand/scrollLayer.h"
 #include "godhand/cModelSetup.h"
+#include "godhand/StreamBuf.h"
 
-/* Start the next read of a streaming buffer into slot `slot`: size it as what is left (or the smaller of the chunk limit and what is left when double buffered), point the slot's record at the next bytes, start the transfer and move the cursor. With nothing left the slot is marked done (3). */
-typedef struct StreamRec {
-    int src;                            /* 0x00 address of the next bytes */
-    int dst;                            /* 0x04 where they go */
-    int len;                            /* 0x08 length of this read */
-    int zero;                           /* 0x0C */
-} StreamRec;
-
-typedef struct StreamBuf {
-    unsigned int flags;                 /* 0x00 bit 1: a read has started */
-    int dual;                           /* 0x04 nonzero: two buffers, dst from bufDst[] */
-    int srcBase;                        /* 0x08 start of the source data */
-    int dstBase;                        /* 0x0C start of the single destination */
-    int state[4];                       /* 0x10 per slot, 3 = nothing left */
-    char unk20[0x20];
-    StreamRec rec[2];                   /* 0x40 */
-    int handle[2];                      /* 0x60 transfer id per slot */
-    unsigned int limit;                 /* 0x68 largest read */
-    char unk6C[4];
-    int pos;                            /* 0x70 bytes already read */
-    unsigned int left;                  /* 0x74 bytes still to read */
-    char unk78[0xC];
-    int bufDst[2];                      /* 0x84 destination per slot when dual */
-} StreamBuf;
-
-
-
+/* Start the next read of a streaming buffer into slot `slot`: size it as what is left (or the
+ * smaller of the chunk limit and what is left when double buffered), point the slot's record at
+ * the next bytes, start the transfer and move the cursor. With nothing left the slot is marked
+ * done (3). */
 __attribute__((section(".text.StreamBuf_startRead")))
 void StreamBuf_startRead(StreamBuf *self, int slot)
 {
@@ -55,7 +33,8 @@ void StreamBuf_startRead(StreamBuf *self, int slot)
     if (self->dual == 0) {
         self->rec[slot].dst = self->dstBase + self->pos;
     } else {
-        self->rec[slot].dst = self->bufDst[slot];
+        /* (int): dst is an int, bufDst holds pointers */
+        self->rec[slot].dst = (int)self->bufDst[slot];
     }
     self->rec[slot].len = n;
     self->rec[slot].zero = 0;

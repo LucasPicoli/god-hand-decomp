@@ -2,6 +2,7 @@
 
 #include "godhand/cOmHitVolume.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/menuCtl.h"
 
 extern void func_00383708(void *self);
 extern void func_003837E8(void *self);
@@ -12,16 +13,11 @@ extern void func_00383848(void *self);
 #define OBJ_PHASE_B 1
 #define OBJ_PHASE_C 2
 
-typedef struct PhaseObj {
-    char unk00[2];
-    unsigned char phase;                /* 0x02 */
-} PhaseObj;
-
 /* Runs the update for the object's current phase. */
 __attribute__((section(".text.PhaseObj_updatePhase")))
-void PhaseObj_updatePhase(PhaseObj *self)
+void PhaseObj_updatePhase(MenuCtl *self)
 {
-    switch (self->phase) {
+    switch (self->state) {
     case OBJ_PHASE_A:
         func_00383708(self);
         break;

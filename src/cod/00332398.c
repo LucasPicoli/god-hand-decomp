@@ -4,7 +4,7 @@
 #include "godhand/eeKernelFn.h"
 #include "godhand/IopXfer.h"
 
-extern int func_003B2148(IopXferDma *dma, int n);
+extern int func_003B2148(sceSifDmaData *dma, int n);
 
 __attribute__((section(".text.DTX_ExecHndl")))
 void DTX_ExecHndl(IopXfer *x)
@@ -27,8 +27,9 @@ void DTX_ExecHndl(IopXfer *x)
     x->hdr->seq = x->count;
     SyncDCache(x->buf, x->buf + x->size - 1);
     func_003B0640(x->buf, x->buf + x->size + 0x3F);
-    x->dma.data = (unsigned int)x->buf & 0x0FFFFFFF;
-    x->dma.addr = x->dest;
+    /* (unsigned int), (void *): the address is masked as a word; dest is an IOP address */
+    x->dma.data = (void *)((unsigned int)x->buf & 0x0FFFFFFF);
+    x->dma.addr = (void *)x->dest;
     x->dma.size = x->dsize;
     x->dma.mode = 0;
     while ((x->id = func_003B2148(&x->dma, 1)) == 0) {

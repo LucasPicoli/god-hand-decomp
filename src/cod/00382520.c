@@ -6,20 +6,20 @@
 __attribute__((section(".text.func_00382520")))
 int func_00382520(void *ctx, SndMixer *mix, unsigned char right)
 {
-    SndTrkSet *trk = &mix->trk;
+    MenuSndInfo *trk = &mix->info;
     short *vol;
     short *sel;
     int i;
 
     if (right) {
-        vol = mix->rvol;
-        sel = &mix->rvol[mix->cur];
+        vol = mix->snd.panR;
+        sel = &mix->snd.panR[mix->snd.slot];
     } else {
-        vol = mix->lvol;
-        sel = &mix->lvol[mix->cur];
+        vol = mix->snd.panL;
+        sel = &mix->snd.panL[mix->snd.slot];
     }
-    for (i = 0; i < trk->count; i++) {
-        if (i != mix->cur - 1 && vol[i + 1] != *sel) {
+    for (i = 0; i < trk->track; i++) {
+        if (i != mix->snd.slot - 1 && vol[i + 1] != *sel) {
             return 0;
         }
     }

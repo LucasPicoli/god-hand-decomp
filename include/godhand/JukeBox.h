@@ -18,18 +18,18 @@
 #define JUKEBOX_BGM_NONE    (-2)
 
 typedef struct JukeBoxObj {
-    unsigned char type;         /* 0x00 index into the hook table D_003BF0E0 */
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
+    unsigned char type;         /* 0x00 index into the hook table D_003BF0E0; 2 fades out */
+    unsigned char state;        /* 0x01 index into D_003BF0F8 */
+    unsigned char step;         /* 0x02 */
+    unsigned char stepArg;      /* 0x03 */
     unsigned char done;         /* 0x04 set when the player leaves */
-    unsigned char unk05;
+    unsigned char bgmFirst;     /* 0x05 the picked BGM has not been started yet */
     char pad06[2];
-    int unk08;                  /* 0x08 starts at 10 */
-    int unk0C;                  /* 0x0C starts at 1 */
-    int unk10[4];               /* 0x10 one flag per list: [0] mirrors a bit of the save flags,
+    int delay;                  /* 0x08 frames before the BGM starts; starts at 10 */
+    int cur;                    /* 0x0C the list shown; starts at 1 */
+    int slot[4];                /* 0x10 one flag per list: [0] mirrors a bit of the save flags,
                                  * [1] to [3] D_00747A24 bits 26, 25 and 24 */
-    int unk20;                  /* 0x20 */
+    int entry;                  /* 0x20 the picked entry */
     int bgmEvent;               /* 0x24 id of the running BGM event */
     char unk28[8];
     cIDBaseObj idBase;          /* 0x30 */

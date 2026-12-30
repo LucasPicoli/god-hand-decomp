@@ -12,8 +12,8 @@ extern int func_00381B38(MenuCtl *self, MenuSndInfo *info, MenuSnd *snd);
 extern void func_0032DE88(void *ply, int a1);
 extern void func_0032DEF8(void *ply, int a1);
 extern void func_0032DF70(void *ply, int a1, int a2);
-extern void func_003821D8(MenuCtl *self, MenuSnd *snd);
-extern void func_003825A8(MenuCtl *self, MenuSnd *snd);
+extern void func_003821D8(MenuCtl *self, SndMixer *mix);
+extern void func_003825A8(MenuCtl *self, SndMixer *mix);
 extern void func_0032D9B8(void *ply, char *name, int a2);
 extern int func_0032E040(void *ply, int a1);
 extern FileName D_0045C7F0;
@@ -36,8 +36,9 @@ int func_00381BC8(MenuCtl *self, MenuSnd *snd)
     func_0032DE88(info->ply, 1);
     func_0032DEF8(info->ply, 1);
     func_0032DF70(info->ply, 1, 1);
-    func_003821D8(self, snd);
-    func_003825A8(self, snd);
+    /* (SndMixer *): snd and the sndInfo after it, passed as one */
+    func_003821D8(self, (SndMixer *)snd);
+    func_003825A8(self, (SndMixer *)snd);
     d = &D_0077BF80;
     d->a = D_0045C7F0.a;
     d->b = D_0045C7F0.b;

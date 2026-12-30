@@ -3,13 +3,6 @@
 
 /* ee-2.9-991111 */
 
-typedef struct sifdma {
-    void *src;
-    void *dest;
-    int size;
-    int attr;
-} SifDmaTransfer;
-
 typedef struct resetpkt {
     unsigned int psize : 8;
     unsigned int dsize : 24;
@@ -28,7 +21,7 @@ extern void SifStopDma(void);
 __attribute__((section(".text.sceSifResetIop")))
 int sceSifResetIop(char *arg, int mode)
 {
-    SifDmaTransfer dma;
+    sceSifDmaData dma;
     unsigned int iopaddr;
     int i;
 
@@ -44,14 +37,13 @@ int sceSifResetIop(char *arg, int mode)
     D_00781BC0.fcode = 0x80000003;
     D_00781BC0.dsize = 0;
     D_00781BC0.psize = 0x68;
-    dma.src = &D_00781BC0;
-    dma.dest = (void *)iopaddr;
+    dma.data = &D_00781BC0;
+    dma.addr = (void *)iopaddr;     /* (void *): an IOP address, given as an int */
     dma.size = 0x68;
-    dma.attr = 0x44;
+    dma.mode = 0x44;
     func_003B2850(&D_00781BC0, 0x68);
     SifSetReg(4, 0x40000);
-    /* (sceSifDmaData *): SifDmaTransfer is this file's own type for the sceSifDmaData */
-    if (SifSetDma((sceSifDmaData *)&dma, 1) != 0) {
+    if (SifSetDma(&dma, 1) != 0) {
         SifSetReg(4, 0x10000);
         SifSetReg(4, 0x20000);
         SifSetReg(0x80000002, 0);

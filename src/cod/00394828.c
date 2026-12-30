@@ -32,8 +32,9 @@ int relocate_dll(RegTbl *tbl, int base)
         tbl->ents = (RegEnt *)((char *)tbl->ents + base);
     if (tbl->unk14 != 0)
         tbl->unk14 += base;
-    if (tbl->unk18 != 0)
-        tbl->unk18 += base;
+    if (tbl->start != 0)
+        /* (void (*)(void)), (char *): base is in bytes */
+        tbl->start = (void (*)(void))((char *)tbl->start + base);
     if (tbl->fini != 0)
         tbl->fini = (void (*)(void))((char *)tbl->fini + base);
     if (tbl->ptrs != 0)

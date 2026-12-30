@@ -4,10 +4,6 @@
 
 /* ee-2.9-991111 */
 
-typedef struct {
-    unsigned char b[0x14];
-} sceDmaEnv;
-
 extern void memclr(sceDmaEnv *env, int size);
 extern int  sceDmaPutEnv(sceDmaEnv *env);
 

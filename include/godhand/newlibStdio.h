@@ -126,7 +126,9 @@ struct stat {
     unsigned int st_mode;       /* 0x04 */
     char unk8[8];
     long st_size;               /* 0x10 */
-    char unk18[88];
+    char unk18[0x48 - 0x18];
+    long st_blksize;            /* 0x48 */
+    char unk50[0x70 - 0x50];
 };
 
 #define S_IFMT  0170000

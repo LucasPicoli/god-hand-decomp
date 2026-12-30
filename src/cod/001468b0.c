@@ -11,6 +11,7 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/capVu0.h"
 #include "godhand/cCamManager.h"
+#include "godhand/reachObj.h"
 
 extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
@@ -124,12 +125,6 @@ void cCockScroll_reset(cCockScroll *self)
     cIDBase_getIDWork(part, 0)->posY = COCKSCROLL_TOP;
     self->timer = COCKSCROLL_SHOW_TIME;
 }
-
-/* A trigger object with a reach (a float at 0x2B8); 0 means it always fires. */
-typedef struct ReachObj {
-    char unk000[0x2B8];
-    float reach;                        /* 0x2B8 */
-} ReachObj;
 
 /* True when the object has no reach or the scaled distance from its anchor to
  * the reference point at &D_005CAFF0->eye is within the reach. */
