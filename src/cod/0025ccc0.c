@@ -5,7 +5,6 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-extern int moveMotion(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cGameObj.h"

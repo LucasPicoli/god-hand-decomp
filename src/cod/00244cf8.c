@@ -4,11 +4,9 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/drawQueue.h"
 #include "godhand/cGameObjFn.h"
+#include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 
 /* Phase machine on the step byte, 4 case labels. Calls cCollisionSolidManage_SetActive,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, moveMotion, func_002A74E0, Getplayer and 4

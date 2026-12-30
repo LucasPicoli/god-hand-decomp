@@ -7,8 +7,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 
-extern int moveMotion(void *a0);
-
 /* Phase machine on the step byte, 6 case labels. Calls irand, Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, cGameObj_SetTgtTurn, moveMotion, cObjBase_addNullSpeed_Rotation and 5 more. */
 __attribute__((section(".text.func_00215D40"))) void func_00215D40(cEm00 *self)

@@ -4,6 +4,7 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
+#include "godhand/mtx.h"
 
 #define HAND_CHILD   10
 #define DROP_SPEED   0.1f
@@ -16,8 +17,6 @@ typedef struct DropFrame {
     cVec hand;
     cVec vel;
 } DropFrame;
-
-extern void MtxInitRotY(void *a0, float angle);
 
 /* Puts the weapon at the enemy's hand and lets it go straight ahead. */
 __attribute__((section(".text.func_0026BDD0")))

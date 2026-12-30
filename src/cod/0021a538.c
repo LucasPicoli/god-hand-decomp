@@ -38,18 +38,17 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/rand.h"
+#include "godhand/player.h"
+#include "godhand/cOmWeapon.h"
+#include "godhand/cCamera.h"
 
 /* The game level, 1..CORESAVE_LEVEL_NUM; the top level swaps in a harder second motion. */
 #define GAME_LEVEL()   cCoreSave_getGameLevel(&D_00569B70)
 #define AT_TOP_LEVEL() (GAME_LEVEL() == CORESAVE_LEVEL_NUM)
 
-extern void *Getplayer(void);
 extern int func_0012C4F0(void *a0);
 extern void Obj1D00_SetState_7_C_a1(void *self, int arg);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
-extern void SetOrientByType_26AF20(void *a0, int a1, unsigned int a2);
-extern float Adjust_theta(float angle);
-extern float Turn_dest(const float *from, float cur, const float *to, float max);
 
 typedef signed char        s8;
 typedef unsigned char      u8;

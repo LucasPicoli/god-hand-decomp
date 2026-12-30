@@ -7,7 +7,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void Spawner_spawnChild(void *a0);
-extern int moveMotion(void *a0);
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"

@@ -8,7 +8,6 @@
  * the 0x17C3 getter); phase 0 also fires two func_002606E8 events (0x200, 0x203).
  * Shared tail steps moveMotion (func_002705D8 on completion) + 1.0f vectors. sn-2.95.3-136. */
 
-extern int moveMotion(void *a0);
 extern void func_002606E8(void *a0, int a1);
 
 /* Phase machine on the step byte, 2 case labels. Calls cCollisionSolidManage_SetActive,

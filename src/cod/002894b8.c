@@ -5,12 +5,7 @@
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 #include "godhand/gameWork.h"
-
-extern cGameObj *Getplayer(void);
-
-
-
-
+#include "godhand/player.h"
 
 #define EMA2_COOLDOWN  30.0f            /* hitFlash value that makes the enemy untouchable */
 

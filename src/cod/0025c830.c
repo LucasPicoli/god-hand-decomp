@@ -7,8 +7,6 @@
 #include "godhand/player.h"
 #include "godhand/cObjBaseFn.h"
 
-extern int moveMotion(void *a0);
-
 __attribute__((section(".text.func_0025C830")))
 void func_0025C830(void *a0)
 {

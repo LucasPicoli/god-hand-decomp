@@ -6,7 +6,6 @@
 #include "godhand/newlibStdio.h"
 
 extern unsigned int D_00747A84;
-extern char D_00747470[];
 extern int D_00747A30;
 extern char D_0044A920[];
 extern char D_0044A940[];

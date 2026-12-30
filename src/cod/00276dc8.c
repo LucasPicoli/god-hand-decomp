@@ -5,8 +5,7 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cEmLinked.h"
-
-extern void MtxInitRotY(void *mtx, float angle);
+#include "godhand/mtx.h"
 
 /* Take the push direction from the link's heading when it can push, then run the step. */
 __attribute__((section(".text.func_00276DC8")))

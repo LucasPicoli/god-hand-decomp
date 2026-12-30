@@ -5,7 +5,6 @@
 /* func_00278878 — sets +0x54C=3.0f, then a +0x2F6 phase machine (record fields
  * 0x1C/0x20, mode 2); on moveMotion completion it re-arms the phase block to
  * 0x2F5=2, then adds the 1.0f-scaled vectors.  sn-2.95.3-136. */
-extern int moveMotion(void *a0);
 /* Phase machine on the step byte, 2 case labels. Calls func_002A8578, moveMotion,
  * cObjBase_addNullSpeed_Rotation, cObjBase_addNullSpeed. */
 __attribute__((section(".text.func_00278878"))) void func_00278878(cEm00 *self)

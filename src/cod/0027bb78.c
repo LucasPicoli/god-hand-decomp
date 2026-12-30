@@ -11,15 +11,13 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cModelFn.h"
 
 #define TURN_SPEED        0.049087387f  /* pi/64 a frame, scaled by speedRate */
 
 extern void func_0027BDD8(char *self);
 extern void func_0027D300(char *self);
 extern void cEm00_swingTipPart(char *self);
-extern void cModel_calcParts(cModel *a0);
-extern void IK_InverseKinematics(void *a0, void *a1);
-extern void cModel_calcWorldParts(cModel *a0);
 
 #include "godhand/emPhaseTable.h"
 #include "godhand/gameWork.h"

@@ -7,8 +7,6 @@
  * getter); phase 0 clears +0x1864. Shared tail steps moveMotion, adds the
  * 1.0f-scaled vectors, and re-arms 0x2F5=0x25 when +0x618 < 484.0f.  sn-2.95.3-136. */
 
-extern int moveMotion(void *a0);
-
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, moveMotion, cObjBase_addNullSpeed_Rotation, cObjBase_addNullSpeed. */
 __attribute__((section(".text.func_00227BB0"))) void func_00227BB0(cEm00 *self)

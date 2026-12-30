@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void *Getplayer();
-extern unsigned int fptoui(float f12);
 #include "godhand/motion.h"
+#include "godhand/player.h"
+#include "godhand/cScrSpriteDraw.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 

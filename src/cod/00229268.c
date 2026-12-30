@@ -5,9 +5,7 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cEm00Fn.h"
-
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
+#include "godhand/player.h"
 
 /* Phase machine on the step byte, 7 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * StoreMotionParamsBoth_2609A8, func_002A8578, cCoreSave_getGameLevel, func_0026EE40, Getplayer and

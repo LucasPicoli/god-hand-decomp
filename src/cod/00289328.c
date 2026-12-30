@@ -2,10 +2,8 @@
 
 #include "godhand/cEma2.h"
 #include "godhand/vu0.h"
-
-extern cGameObj *Getplayer(void);
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
+#include "godhand/player.h"
+#include "godhand/cCollisionSolid.h"
 
 /* The stack record starts at the first local, which sits above ChkLine's 0x30 bytes of
  * outgoing arguments; the vector stores want the stack pointer as their base. */

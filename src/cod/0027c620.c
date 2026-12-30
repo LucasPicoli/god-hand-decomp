@@ -6,7 +6,6 @@
  * fires func_002A8578 and registers a render struct (InitRenderStruct_2A8608,
  * 0xBC/0x1C, flags from +0x15B0), advances; both phases step moveMotion and reset
  * the 0x2F4..0x2F7 phase block when done.  sn-2.95.3-136. */
-extern int moveMotion(void *a0);
 /* Phase machine on the step byte, 2 case labels. Calls func_002A8578, InitRenderStruct_2A8608,
  * moveMotion. */
 __attribute__((section(".text.func_0027C620"))) void func_0027C620(cEm00 *self)

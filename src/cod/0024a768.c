@@ -16,7 +16,6 @@ extern int Obj2B28_ReturnZero_FD0(void *);
 extern int Obj2B28_CopyU16_8C2_To38_ReturnZero(void *);
 extern int Obj2B28_ReturnZero_FF0(void *);
 extern int Obj2B28_ReturnZero_FF8(void *);
-extern int moveMotion(void *a0);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 candidate. */

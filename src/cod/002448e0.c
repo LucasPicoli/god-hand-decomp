@@ -5,11 +5,7 @@
 #include "godhand/effectPos.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-/* sn-2.95.3-136 matched TU. */
-
-extern int moveMotion(void *a0);
-extern float fRand0_1(void);
+#include "godhand/rand.h"
 
 /* sn-2.95.3-136 matched TU. */
 

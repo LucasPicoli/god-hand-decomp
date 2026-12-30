@@ -2,13 +2,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
+#include "godhand/cCollisionSolid.h"
 
 #define SEE_EYE_HEIGHT    1.0f
 #define SEE_FLAG_PLAYER   0x200000
 #define SEE_HIT_MASK      0x10
-
-extern int ChkLine(void *a0, void *a1, void *a2, int a3, int a4, int a5, int a6,
-                   int a7, int a8, int a9, int a10, int a11, int a12);
 
 /* Whether the enemy sees the player, kept in its flags. Some kinds always see. */
 __attribute__((section(".text.func_0026F328")))

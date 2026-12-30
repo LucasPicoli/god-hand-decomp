@@ -8,7 +8,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/effectPos.h"
 
-extern int moveMotion(void *a0);
 extern void func_001D0108(cOmWeapon *self);
 
 /* Down step: start the down motion, kill the effects, then settle onto the

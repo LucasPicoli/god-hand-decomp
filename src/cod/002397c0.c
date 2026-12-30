@@ -4,7 +4,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
-extern int moveMotion(void *a0);
 extern void func_002DB770(void);
 
 #include "godhand/vu0.h"

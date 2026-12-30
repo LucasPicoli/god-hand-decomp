@@ -2,11 +2,6 @@
 
 /* sn-2.95.3-136 */
 
-extern void ForwardAnimParamPairByIndex_27EA50(void *a0, int a1);
-extern int moveMotion(void *a0);
-extern float fRand1_1(void);
-extern float fRand0_1(void);
-
 #include "godhand/cCollisionSolid.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
@@ -16,6 +11,7 @@ extern float fRand0_1(void);
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/player.h"
+#include "godhand/rand.h"
 
 /* Held-by-player phase of an enemy, stepped on its 0x2F6 sub-phase (0 to 5).
  * The enemy copies the player's motion step, plays three motion pairs from

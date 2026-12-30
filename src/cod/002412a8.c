@@ -4,8 +4,6 @@
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 
-extern int moveMotion(void *a0);
-
 #include "godhand/vu0.h"
 
 /* Phase machine on the step byte, 4 case labels. Calls aligned, func_002A8578, moveMotion,

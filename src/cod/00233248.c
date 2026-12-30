@@ -6,9 +6,8 @@
 #include "godhand/cCamera.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/player.h"
 
-extern void *Getplayer(void);
-extern int moveMotion(void *a0);
 extern int Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
 
 /* sn-2.95.3-136 matched TU. */

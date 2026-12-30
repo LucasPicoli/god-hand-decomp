@@ -5,10 +5,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cDamageUnit.h"
 
-extern int cDamageUnit_SetDamageCollActive(void *a0, int a1);
-extern int moveMotion(void *a0);
-extern void *Getplayer(void);
 extern void func_0026DB00(void *a0, int a1, int a2);
 
 /* Phase machine on the step byte, 2 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,

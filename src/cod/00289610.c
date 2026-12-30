@@ -2,9 +2,8 @@
 
 #include "godhand/cEma2.h"
 #include "godhand/motion.h"
-
-extern void *Getplayer(void);
-extern unsigned int fptoui(float f12);
+#include "godhand/player.h"
+#include "godhand/cScrSpriteDraw.h"
 
 /* Starts a motion on the player from the data block of this enemy's model:
  * the two tables at 0x160 and 0x164 give the motion's start and end. */

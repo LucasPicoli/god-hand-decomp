@@ -5,20 +5,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-
-/* sn-2.95.3-136 candidate. */
-
-
-
-
-
-
-
-
-
-
-
 /* Phase machine on the step byte, 31 case labels. Calls Obj0000_Get_Byte_17C3_NZ_2_276468,
  * func_002A8578, cSnd_SeCall_2CBA48, GetSeqSEBase, moveMotion, func_002705D8 and 2 more. */
 __attribute__((section(".text.func_002311A8"))) void func_002311A8(cEm00 *self)

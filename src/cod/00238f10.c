@@ -9,7 +9,6 @@
 #include "godhand/effectPos.h"
 #include "godhand/gameWork.h"
 
-extern int moveMotion(void *a0);
 extern void func_002DB770(void);
 
 __attribute__((section(".text.func_00238F10")))

@@ -6,8 +6,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int moveMotion(void *a0);
-
 /* Phase machine on the step byte, 6 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, cSnd_SeCall_2CBA48, GetSeqSEBase, moveMotion, cObjBase_addNullSpeed_Rotation and 2
  * more. */

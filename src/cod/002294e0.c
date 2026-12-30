@@ -12,8 +12,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
 
-extern int Obj0000_Get_Byte_17C3_NZ_2_276468(void *a0);
-
 #define EM_GRAB_TURN_RATE   0.19634955f     /* pi / 16 per frame, scaled by the speed rate */
 #define EM_GRAB_FAR         99999.9f        /* posB before the first frame of the hold */
 #define EM_GRAB_HOLD_TIME   5               /* frames of step 7 before the hold ends */

@@ -6,7 +6,6 @@
 /* func_002387B8 — runs the 0x1346C8 handler and sets +0x54C=3.0f, then a +0x2F6
  * phase machine (record fields 0x36D0/0x36D4, mode 0); phase 0 also clears +0x1864.
  * moveMotion-done reset re-arms 0x2F5=0x6C; 1.0f vector tail.  sn-2.95.3-136. */
-extern int moveMotion(void *a0);
 /* Phase machine on the step byte, 2 case labels. Calls cCollisionSolidManage_SetActive,
  * func_002A8578, moveMotion, cObjBase_addNullSpeed_Rotation, cObjBase_addNullSpeed. */
 __attribute__((section(".text.func_002387B8"))) void func_002387B8(cEm00 *self)

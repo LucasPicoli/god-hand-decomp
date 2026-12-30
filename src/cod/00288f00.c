@@ -5,8 +5,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/capVu0.h"
 #include "godhand/gameWork.h"
-
-extern cGameObj *Getplayer(void);
+#include "godhand/player.h"
 
 /* 65/73 words exact (89.0%), sn-2.95.3-136 with fp_hazard_rules mtc1, insn delta +3. Shape aligned; retail cross-jumps the mode/phase/step tail of the two no-flag arms (mode constant set in the branch delay slot), this body keeps them apart. A local mode variable made it worse (54/73). */
 
