@@ -1,5 +1,6 @@
 #include "godhand/cRoomSave.h"
 #include "godhand/gameWork.h"
+#include "godhand/cEmSetParam.h"
 
 typedef struct {
     char pad0[0x50];
@@ -15,7 +16,6 @@ typedef struct RoomObjList {
 } RoomObjList;
 
 extern unsigned int D_00747A84;
-extern char D_005E8658[];
 extern void cTaskPool_killAll(void *);
 extern void func_002BEBC8(void *, int);
 
@@ -35,5 +35,5 @@ void func_002C32F0(RoomObjList *o)
     while (o->room->room != ROOMSAVE_NO_PAGE && o->room->room != D_007474A0.room) {
         o->room++;
     }
-    func_002BEBC8(D_005E8658, D_007474A0.room);
+    func_002BEBC8(&D_005E8658, D_007474A0.room);
 }

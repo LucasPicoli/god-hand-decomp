@@ -4,9 +4,9 @@
 #include "godhand/cOmBaseRetire.h"
 #include "godhand/heapArena.h"
 #include "godhand/cCollisionScroll.h"
+#include "godhand/cEmSetParam.h"
 
 extern int D_00747A84;
-extern char D_005E8658[];
 extern void func_002BECB0(void *a0, long a1);
 extern void func_001B7BB8(void *a0);
 extern void cIDBase_clear(int a0);
@@ -20,7 +20,7 @@ void SetField5B0Bit2ClearBit8_1B7908(cOmBase *self) {
             self->flags2 = self->flags2 & ~COMBASE_FLAG_HIDDEN;
         }
     }
-    func_002BECB0(D_005E8658, self->name);
+    func_002BECB0(&D_005E8658, self->name);
     cCollisionScroll_SetCollEnableByName(&D_005CAE50, self->modelHandle, 0);
     cCollisionSolidManage_ReleaseUnit(&D_00462FC0, (cGameObj *)self);
     func_001B7BB8(self);

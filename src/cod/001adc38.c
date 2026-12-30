@@ -1,11 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void func_001B76D8(void *a0);
-extern float cEmManage_GetSpeedRate(void *a0);
-extern char D_005864F0[];
 
 /* One phase entry: this-adjust, method index (or negative: inline handler), table offset in the object. */
 typedef struct PhaseEnt {
@@ -29,7 +28,7 @@ void EmPhaseScroll_update(void *a0)
     float rate;
     int type; int arg; int (*fp)(int); long entry;
     if (ClearField5B4IfFlagUnset_1B76B0((int)s0) == 0) return;
-    rate = cEmManage_GetSpeedRate(D_005864F0) * D_00747A14;
+    rate = cEmManage_GetSpeedRate(&D_005864F0) * D_00747A14;
     s0->speedRate = rate;
     i8 = s0->mode * 8;
     e = (char *)&D_003BDC50 + i8;

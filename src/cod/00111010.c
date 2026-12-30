@@ -6,13 +6,11 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/player.h"
+#include "godhand/cEmManage.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern int moveMotion(void *a0);
 extern void cHeatSys_SetHeatMode(void *a0, int a1);
-extern unsigned char D_005CB000[];
-extern void cEmManage_SetSpeedRate(void *a0, float f12);
-extern char D_005864F0[];
 
 __attribute__((section(".text.func_00114120")))
 void func_00114120(void *a0)
@@ -51,7 +49,7 @@ void func_00114120(void *a0)
         break;
     }
     if (s1->seqFlags & 1) {
-        char *hs = (char *)D_005CB000;
+        char *hs = (char *)&D_005CB000;
         if (*(unsigned char *)(hs + 0x10) == 0) {
             cHeatSys_SetHeatMode(hs, 1);
             *(int *)((char *)s1 + 0x15F4) = (*(int *)((char *)s1 + 0x15F4) | 0x10) & ~0x20;
@@ -115,7 +113,7 @@ void func_00111010(void *a0)
     /* (pl00 *): s0 is the player, held here as a cGameObj */
     func_0010A438((pl00 *)s0);
     if (s0->seqFlags & 0x100) {
-        cEmManage_SetSpeedRate(D_005864F0, 0.05f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.05f);
     }
     if (func_00123938(s0, 1) != 0) {
         pl00_clearMotionCam(s0, 1, 0);

@@ -4,11 +4,8 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
-
-extern void cEmManage_SetPlCatched(void *a0);
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern int moveMotion(void *a0);
-extern char D_005864F0[];
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -37,8 +34,8 @@ void func_00122A50(void *a0) {
     s1->hitFlash = 5.0f;
     o = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
-    cEmManage_SetSlotWait(D_005864F0, 2);
+    cEmManage_SetPlCatched(&D_005864F0);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
     *(int *)((char *)s1 + 0x15F4) = *(int *)((char *)s1 + 0x15F4) | 0x80000;
     switch (s1->step) {
     case 0:

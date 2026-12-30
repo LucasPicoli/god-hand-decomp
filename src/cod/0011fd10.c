@@ -13,13 +13,11 @@
 #include "godhand/pl00Step.h"
 #include "godhand/rand.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
 
-extern unsigned char D_005864F0[];
 extern int D_007474A8;
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 
 __attribute__((section(".text.func_0011FD10")))
 void func_0011FD10(void *a0)
@@ -36,7 +34,7 @@ void func_0011FD10(void *a0)
     s1 = *(char **)((char *)s0 + 0x694);
     *(char **)((char *)s0 + 0x640) = s1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0: {
         float v;

@@ -5,8 +5,8 @@
 #include "godhand/newlibString.h"
 #include "godhand/cNowLoading.h"
 #include "godhand/gameWork.h"
+#include "godhand/classFADE.h"
 
-extern int cEvent_nullHookI();
 extern void func_0();
 extern void func_00297CB0(void *, char *);
 extern void func_00297CF8(void *, char *);
@@ -20,10 +20,8 @@ extern void func_00297EF0(void *, char *);
 extern void func_00297F38(void *, char *);
 extern void func_00297F80(void *, char *);
 extern void func_00297FC8(void *, char *);
-extern char D_00747470[];
 extern void cEvent_endPlay(cEvent *);
 extern void cEvent_startReleaseObj(cEvent *);
-extern void classFADE_start(char *, int, int, int, int, int, int);
 
 /* Start the cutscene's work area; if either stripped check fails, flag the
  * record so the player skips the create step. */
@@ -96,7 +94,7 @@ void cEvent_updateRelease(cEvent *self) {
     case 0:
         t = D_00586B34;
         if (((t >> 6) & 1) == 0) {
-            classFADE_start(D_00747470, 0, 8, 0, 0xFF000000, 0xFF000000, 0);
+            classFADE_start(&D_00747470, 0, 8, 0, 0xFF000000, 0xFF000000, 0);
             Set_bg_mode(1, 0, 0, 0);
             cNowLoading_executeTask(D_003C2558);
         }

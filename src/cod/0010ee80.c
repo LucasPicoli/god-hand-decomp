@@ -7,21 +7,16 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/cEmManage.h"
 
 /* func_0010EE80 — 0x0010EE80, 880 B — sn-2.95.3-136.
  * +0x2F6 phase machine; template src/cod/00111750.c. */
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
-
 extern void func_00129578(void *a0);
 
-extern int  moveMotion(void *a0);
 extern void func_00129630(void *a0);
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
 
 extern int  D_00747A0C;
-extern char D_005864F0[];
 
 __attribute__((section(".text.func_0010EE80")))
 void func_0010EE80(void *a0)
@@ -29,8 +24,8 @@ void func_0010EE80(void *a0)
     cGameObj *s1 = a0;
 
     s1->hitFlash = 30.0f;
-    cEmManage_SetSlotWait(D_005864F0, 2);
-    cEmManage_SetBigHitEffWait(D_005864F0, 2);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
+    cEmManage_SetBigHitEffWait(&D_005864F0, 2);
     *(int *)((char *)s1 + 0x15F4) |= 0x200;
     if (s1->step != 0 &&
         *(unsigned char *)((char *)s1 + 0x649) == 0 &&
@@ -96,7 +91,7 @@ void func_0010EE80(void *a0)
         break;
     }
     if ((s1->seqFlags & 0x100) != 0) {
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
     }
     /* (pl00 *): s1 is the player, held here as a cGameObj */
     func_0010A438((pl00 *)s1);

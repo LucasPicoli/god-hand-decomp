@@ -8,11 +8,7 @@
 #include "godhand/cCamera.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
-
-extern int moveMotion(void *a0);
-
-extern int cCoreSave_getGameLevel(void *a0);
-extern char D_00569B70[];
+#include "godhand/cCoreSave.h"
 
 __attribute__((section(".text.cEm00_stepMotionByEmNo")))
 void cEm00_stepMotionByEmNo(cEm00 *self)
@@ -401,7 +397,7 @@ start:
         return;
     }
     go = 1;
-    switch (cCoreSave_getGameLevel(D_00569B70)) {
+    switch (cCoreSave_getGameLevel(&D_00569B70)) {
     default:
         if (self->unk16D8 != 0) {
             go = 0;

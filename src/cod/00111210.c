@@ -10,16 +10,11 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEmManage.h"
+#include "godhand/gameWork.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern int moveMotion(void *a0);
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern int D_00747A24;
-extern char D_005864F0[];
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetBigHitEffWait(void *a0, int a1);
-extern void cEmManage_SetSpeedRate(void *a0, float a1);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
 
@@ -176,7 +171,7 @@ void func_001209A0(void *a0)
     s0->objFlags |= 0x10000;
     s1 = *(char **)((char *)s0 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0:
     {
@@ -238,9 +233,9 @@ void func_00111210(void *a0)
     cGameObj *s1 = a0;
 
     s1->hitFlash = 30.0f;
-    cEmManage_SetSlotWait(D_005864F0, 2);
-    cEmManage_SetPlCatched(D_005864F0);
-    cEmManage_SetBigHitEffWait(D_005864F0, 2);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
+    cEmManage_SetPlCatched(&D_005864F0);
+    cEmManage_SetBigHitEffWait(&D_005864F0, 2);
     *(int *)((char *)s1 + 0x15F4) |= 0x200;
     if (s1->step != 0 &&
         *(unsigned char *)((char *)s1 + 0x649) == 0 &&
@@ -264,7 +259,7 @@ void func_00111210(void *a0)
         func_002A8578(s1, *(int *)(t + 0x19C) + t, *(int *)(t + 0x1A0) + t,
                       3, 0.0f, 0, 0);
         func_00129578(s1);
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
         (s1->step)++;
     }
         /* fallthrough */
@@ -285,7 +280,7 @@ void func_00111210(void *a0)
     /* (pl00 *): s1 is the player, held here as a cGameObj */
     func_0010A438((pl00 *)s1);
     if ((s1->seqFlags & 0x100) != 0) {
-        cEmManage_SetSpeedRate(D_005864F0, 0.1f);
+        cEmManage_SetSpeedRate(&D_005864F0, 0.1f);
     }
     if ((s1->seqFlags & 1) != 0) {
         cSnd *g = &D_005FEE00;

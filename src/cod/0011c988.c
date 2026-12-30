@@ -1,11 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int moveMotion(void *a0);
 extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
-extern char D_005864F0[];
-extern char D_005CB000[];
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -37,6 +33,9 @@ extern char D_005CB000[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEmManage.h"
+#include "godhand/motion.h"
+#include "godhand/player.h"
 
 __attribute__((section(".text.func_0011C988")))
 void func_0011C988(void *a0)
@@ -49,7 +48,7 @@ void func_0011C988(void *a0)
     s1->objFlags |= 0x10000;
     s2 = *(char **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
     case 0: {
         float z;
@@ -131,7 +130,7 @@ void func_0011C988(void *a0)
         }
         func_00124EC0(s1);
         moveMotion(s1);
-        cHeatSys_SubHeatGage(D_005CB000, 0, *(float *)((char *)s1 + 0x15C0));
+        cHeatSys_SubHeatGage(&D_005CB000, 0, *(float *)((char *)s1 + 0x15C0));
         if (*(int *)((char *)s1 + 0x15B0) != 0) {
             *(int *)((char *)s1 + 0x15B0) = *(int *)((char *)s1 + 0x15B0) - 1;
         } else {

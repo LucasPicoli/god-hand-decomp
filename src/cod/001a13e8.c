@@ -3,14 +3,13 @@
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 #include "godhand/globals.h"
+#include "godhand/cEmManage.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *a0);
 extern void func_001B76D8(void *a0);
-extern float cEmManage_GetSpeedRate(void *a0);
 #include "godhand/objField.h"
 #include "godhand/cObj.h"
 #include "godhand/angle.h"
-extern char D_005864F0[];
 
 struct Pmf { short delta; short index; union { void *fn; short vo; } u; };
 typedef struct { char b[0x20]; } Tbl32;
@@ -72,7 +71,7 @@ void func_001A13E8(void *a0)
         one1 = 1;
         lim = -1000.0f;
         if (GetField_54_173900(e) == one1) {
-            rate = cEmManage_GetSpeedRate(D_005864F0);
+            rate = cEmManage_GetSpeedRate(&D_005864F0);
             VU0_LQC2(4, e20, 0);
             VU0_SQC2(4, frame, 0x30);
             VU0_LQC2(4, frame, 0x30);

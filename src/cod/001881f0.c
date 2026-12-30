@@ -4,18 +4,16 @@
 #include "godhand/globals.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cOmBaseRetire.h"
+#include "godhand/cEmManage.h"
 
 #include "godhand/motion.h"
 #include "godhand/rand.h"
-extern int moveMotion(void *a0);
 extern void func_00279C20(void *a0);
 extern void func_00188798(void *a0);
-extern void SetField5B0Bit2ClearBit8_1B7908(void *a0);
 extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
-extern float cEmManage_GetSpeedRate(void *a0);
 #include "godhand/objField.h"
 #include "godhand/cObj.h"
-extern char D_005864F0[];
 
 __attribute__((section(".text.func_00278C30")))
 void func_00278C30(void *a0)
@@ -165,7 +163,7 @@ void func_001881F0(void *a0)
         one1 = 1;
         lim = -1000.0f;
         if (GetField_54_173900(e) == one1) {
-            rate = cEmManage_GetSpeedRate(D_005864F0);
+            rate = cEmManage_GetSpeedRate(&D_005864F0);
             VU0_LQC2(4, e20, 0);
             VU0_SQC2(4, &buf, 0x20);
             VU0_LQC2(4, &buf, 0x20);

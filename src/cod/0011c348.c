@@ -1,10 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetPlCatched(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
-extern int moveMotion(void *a0);
-extern int D_00747A24;
-extern char D_005864F0[];
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/rand.h"
@@ -14,6 +10,8 @@ extern char D_005864F0[];
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
+#include "godhand/cEmManage.h"
+#include "godhand/gameWork.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -52,7 +50,7 @@ void func_00121E88(void *a0)
     s1->base.hitFlash = 5.0f;
     s0 = s1->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     s1->base.objFlags |= 0x10000;
     switch (s1->base.step) {
     case 0:
@@ -158,7 +156,7 @@ void func_0011C348(void *a0)
     s1->base.objFlags |= 0x10000;
     s0 = s1->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->base.step) {
     case 0:
     {

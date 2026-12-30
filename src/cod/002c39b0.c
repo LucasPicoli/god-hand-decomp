@@ -4,12 +4,12 @@
 #include "godhand/gameWork.h"
 #include "godhand/padWork.h"
 #include "godhand/pl00Fn.h"
+#include "godhand/cEmManage.h"
+#include "godhand/player.h"
 
 extern int D_00747A84;
-extern char D_005864F0[];
 extern void HideModelMgr_ResetHiddenModels(void *a0);
 extern void HideModelMgr_ClearHiddenModelList(void *a0);
-extern void *Getplayer(void);
 extern void cEmManage_suspendRange(void *a0, int a1);
 extern void func_002FA470(int a0);
 
@@ -52,7 +52,7 @@ void cScenario_startSoftEvent(cScenario *self, int type)
                 *(int *)(g2 + 0xC) = *(int *)(g2 + 0xC) | 0x04000000;
                 HideModelMgr_ResetHiddenModels(D_00747B20);
                 HideModelMgr_ClearHiddenModelList(D_00747B20);
-                cEmManage_suspendRange(D_005864F0, 1);
+                cEmManage_suspendRange(&D_005864F0, 1);
                 cScenario_setOmSuspend(self, 1);
                 func_002FA470(1);
                 p = (char *)Getplayer();

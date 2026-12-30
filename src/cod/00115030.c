@@ -1,10 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void cEmManage_SetSlotWait(void *a0, int a1);
-extern void cEmManage_SetPlCatched(char *a0);
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void MtxInitRotY(void *a0, float angle);
 extern void cOmWeapon_resetHold(void *a0);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/pl00Fn.h"
@@ -12,9 +9,9 @@ extern void cOmWeapon_resetHold(void *a0);
 #include "godhand/cObjBaseFn.h"
 #include "godhand/sceVu0.h"
 #include "godhand/motion.h"
-extern int moveMotion(void *a0);
+#include "godhand/cEmManage.h"
+#include "godhand/mtx.h"
 extern void func_0012A8D8(void *a0);
-extern char D_005864F0[];
 
 /* SN ProDG ee-gcc 2.95.3 matched TU — func_00115030.
  *
@@ -69,8 +66,8 @@ void func_00115030(void *a0) {
     int p2;
 
     s1->base.hitFlash = 5.0f;
-    cEmManage_SetSlotWait(D_005864F0, 2);
-    cEmManage_SetPlCatched(D_005864F0);
+    cEmManage_SetSlotWait(&D_005864F0, 2);
+    cEmManage_SetPlCatched(&D_005864F0);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     switch (s1->base.step) {
     case 0:
