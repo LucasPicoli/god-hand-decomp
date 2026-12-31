@@ -15,9 +15,12 @@ static __inline__ void stSet(GsAdSt *st, float s, float t)
 
 /* Queue a textured sprite over the two corners v[0] and v[1]. tex is a kind-0
  * TIM2 file, uploaded at tbp and cbp. cfg, when not 0, sets the texel window
- * and the edge cuts. Returns the packet, or 0 when the heap is full. */
-__attribute__((section(".text.func_0015D6E8")))
-void *func_0015D6E8(cScrVtx *v, unsigned int color, int arg2, void *tex, int tbp,
+ * and the edge cuts. Returns the packet, or 0 when the heap is full.
+ * cScrSpriteDraw_drawTex calls it when the file starts with TIM2 magic
+ * (jal at 0x2C5E2C). arg2 is not read; the caller passes 0, and retail does
+ * not save $a2. */
+__attribute__((section(".text.Gp_draw_tim2Sprite")))
+void *Gp_draw_tim2Sprite(cScrVtx *v, unsigned int color, int arg2, void *tex, unsigned int tbp,
                     int cbp, cScrTexCfg *cfg, int kind, int prio)
 {
     sceVu0IVECTOR xy[2];
@@ -33,7 +36,7 @@ void *func_0015D6E8(cScrVtx *v, unsigned int color, int arg2, void *tex, int tbp
     }
     func_0015E0A0(pkt, tex, tbp, cbp, &tex0);
     pkt->dmaTag = 0x1000000D;
-    pkt->vifFlush = 0x11000000;
+    pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x5000000D;
     pkt->envTag[0] = 0x1000000000000006;
     pkt->envTag[1] = 0xE;
@@ -75,8 +78,8 @@ void *func_0015D6E8(cScrVtx *v, unsigned int color, int arg2, void *tex, int tbp
     pkt->st1.s = 1.0f;
     pkt->st1.t = 1.0f;
     pkt->st1.addr = GS_ST;
-    pkt->endTag = 0x70000000;
-    pkt->endVifFlush = 0x11000000;
+    pkt->endTag = DMATAG_END;
+    pkt->endVifFlush = VIF_FLUSH;
     pkt->endVifNop = 0;
     if (cfg != 0) {
         if (cfg->mode & SCR_TEX_RECT) {
