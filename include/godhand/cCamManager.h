@@ -40,6 +40,9 @@ struct cCamera;
  * 0x2F4170), which the compiler does for an array entry and not for a plain pointer variable. */
 extern struct cCamera *D_005CAFF0[1];
 
+/* a1 & mode (000000.c). */
+int cCamManager_isCk_CamClass(cCamManager *self, int a1);
+
 /* Make the player camera current, unless mode is 1 or 0x10 already. */
 void cCamManager_setPlCamera(cCamManager *self, unsigned char a1);
 

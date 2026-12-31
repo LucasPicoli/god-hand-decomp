@@ -7,7 +7,7 @@
 #include "godhand/motion.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cObjBaseFn.h"
-extern void cEm00_startJumpSetup(void *a0);
+#include "godhand/player.h"
 
 extern void Add_nullspeedDir(void *a0, float f12);
 __attribute__((section(".text.func_0010C300")))
@@ -89,6 +89,7 @@ void func_0010C300(void *a0)
         }
     }
     if (func_00123938(s0, 0) == 0) {
-        cEm00_startJumpSetup(s0);
+        /* (struct cEm00 *): the callee takes the player through this type */
+        cEm00_startJumpSetup((struct cEm00 *)s0);
     }
 }
