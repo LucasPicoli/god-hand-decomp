@@ -10,9 +10,9 @@
 #include "godhand/cModelSetup.h"
 #include "godhand/cIDManager.h"
 #include "godhand/mtx.h"
+#include "godhand/cModelFn.h"
 
 extern void cOmBase_setTexChange(void *a0, int a1);
-extern void cParts_setRotationOrder(void *a0, int a1);
 extern void cNode_updateWorldMatrix(void *a0);
 
 __attribute__((section(".text.func_001B6FB8")))

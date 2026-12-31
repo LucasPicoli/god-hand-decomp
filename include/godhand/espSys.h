@@ -73,6 +73,9 @@ extern int EffEventIsCutDataExist(unsigned int id);
 extern void *espSys_getEffT32Addr(void *sys, int kind, int idx);
 extern char D_007419A0[];               /* the effect system */
 
+/* Register effect data under id. */
+void espSys_effDataRegist(void *sys, int id, void *data);
+
 /* Kill every emitter and effect; sys is not read. */
 void func_00305B90(void *sys);
 

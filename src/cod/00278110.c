@@ -12,7 +12,6 @@ extern void func_002799B8(char *a0);
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cVec.h"
-extern void cParts_setRotationOrder(void *a0, int a1);
 
 __attribute__((section(".text.func_00278110")))
 int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)

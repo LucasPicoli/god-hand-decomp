@@ -28,8 +28,6 @@ extern void cOmBase_setDispModeLayers1E(cOmBase *self, int mode);
 extern void func_00185910(void *arg0, int arg1);
 extern void SetMeshLayerAndPlayEffect(void *arg0, int arg1);
 extern void cOmBase_setDispModeLayers2E(cOmBase *self, int mode);
-extern void espSys_effDataRegist(void *self, int id, void *data);
-extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
 
 static __inline__ void setVital(cOmBase *b, int n)
 {

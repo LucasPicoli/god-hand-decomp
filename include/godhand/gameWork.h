@@ -190,7 +190,8 @@ typedef struct GameSys {
     int unk04;                  /* 0x04 GameWork.unk590 */
     unsigned int flags;         /* 0x08 */
     int flags598;               /* 0x0C GameWork.flags598; bit 31 is set while no stage is loaded */
-    char unk10[0x20 - 0x10];
+    int flags59C;               /* 0x10 GameWork.flags59C (0x206EC8) */
+    char unk14[0x20 - 0x14];
     void *pack;                 /* 0x20 GameWork.pack (0x2A648C) */
     unsigned short room;        /* 0x24 GameWork.room */
     char unk26[0x4C - 0x26];

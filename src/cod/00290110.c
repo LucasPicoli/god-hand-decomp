@@ -4,7 +4,7 @@
 #include "godhand/rand.h"
 
 /* Empties every slot and clears the room state: the list, the waits, the
- * kept actors and the flags. The speed rate goes back to 1.0 and unk53F
+ * kept actors and the flags. The speed rate goes back to 1.0 and tick
  * gets a new random number 0..4. */
 __attribute__((section(".text.cEmManage_reset")))
 void cEmManage_reset(cEmManage *self) {
@@ -25,7 +25,7 @@ void cEmManage_reset(cEmManage *self) {
     self->kindNum = 0;
     self->nextNo = 0;
     self->speedRate = EM_SPEED_RATE_NORMAL;
-    self->unk53F = irand() % 5;
+    self->tick = irand() % 5;
     special = self->specialEm;
     self->unk53E = 0;
     self->unk540 = 0;

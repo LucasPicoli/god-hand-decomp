@@ -16,8 +16,6 @@
 #include "godhand/capVu0.h"
 #include "godhand/mtx.h"
 
-/* 0x1724 sits in cEm00.h's unk1724 byte run; it is a float here. */
-#define EM_F1724(self) (*(float *)((char *)(self) + 0x1724))
 /* turn rate: speedRate radians times 30 degrees */
 #define TURN_30DEG 0.5235988f
 __attribute__((section(".text.cEm00_stepFollowTurnPhase38")))
@@ -28,7 +26,7 @@ void cEm00_stepFollowTurnPhase38(cEm00 *self)
 
     /* (struct cGameObj *): cEm00 starts with cGameObj's fields */
     cCollisionSolidManage_SetActive(&D_00462FC0, (struct cGameObj *)self, 0);
-    EM_F1724(self) = 300.0f;
+    self->unk1724 = 300.0f;
     self->emFlags2 |= 4;
     switch (self->step) {
     case 0: {

@@ -10,13 +10,9 @@
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 #include "godhand/cModelFn.h"
+#include "godhand/cEm00Fn.h"
 
-extern void cParts_setRotationOrder(char *arg0, int arg1);
-extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
 extern void pl01__SetParent(void *a0, void *a1, int a2);
-extern void func_00283BE8(char *p, char *q, int idx);
-extern void cEm53_SetParent(char *p, char *q, int idx);
-extern void cEm57_SetParent(char *p, char *q, int idx);
 extern char D_00448F38[];               /* "RH_00" */
 extern char D_00448F40[];               /* "RH_01" */
 extern char D_00448F48[];               /* "RH_02" */
@@ -338,7 +334,7 @@ int func_0028B190(cEma6 *self, SET_EM_DATA *data, void *arg)
     }
     self->weapon[4] = 0;
     if (self->setData.flags & 0x200) {
-        func_0028D138((cEm00 *)self, (cOmWeapon *)func_0028D048((char *)self, 0x369), 0x369);
+        func_0028D138(self, (cOmWeapon *)func_0028D048((char *)self, 0x369), 0x369);
     }
 
     self->child[3] = 0;

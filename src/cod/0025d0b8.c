@@ -97,7 +97,7 @@ void func_0025D0B8(cEm00 *self)
             if (self->hp <= 0) {
                 if (self->emFlags2 & 0x100000)
                     cEm00_setState(self, 2, 2, 0);
-                else if (self->flags1644 & 0x800000)
+                else if (self->setData.flags & 0x800000)
                     cEm00_setState(self, 2, 3, 0);
                 else if (func_0025FE30(self, 0x1000000, 0) != 0)
                     cEm00_setState(self, 2, 2, 0);
@@ -113,7 +113,7 @@ void func_0025D0B8(cEm00 *self)
         cObjBase_addNullSpeed_Rotation((struct cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((struct cObjBase *)self, 1.0f);
         if ((self->seqFlags & 0x10) && self->hp <= 0) {
-            if (self->flags1644 & 0x800000)
+            if (self->setData.flags & 0x800000)
                 cEm00_setState(self, 2, 3, 0);
             else if (func_0025FE30(self, 0x1000000, 0) != 0)
                 cEm00_setState(self, 2, 2, 0);

@@ -4,8 +4,6 @@
 #include "godhand/cOmHitVolumeSetup.h"
 #include "godhand/espSys.h"
 
-extern void espSys_effDataRegist(void *sys, int id, void *data);
-
 __attribute__((section(".text.func_0016F4A8")))
 int func_0016F4A8(cOmHitVolume *self)
 {

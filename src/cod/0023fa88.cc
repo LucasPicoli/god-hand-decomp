@@ -29,7 +29,8 @@ extern "C" {
  * line from posA, 0.5 up, to pos that hits sets pos.y to the hit's and goes to step 4
  * (0x23FF64..0x240024). While timer2 lasts it sets unk617 (0x240028).
  * Step 4 starts the third pair like step 2. Step 5, at the motion's end: with stepArg and
- * unk1650 12 it goes to mode 0, phase 0x78 (0x240158..0x240180), else calls func_002705D8.
+ * setData.appPattern 12 it goes to mode 0, phase 0x78 (0x240158..0x240180), else calls
+ * func_002705D8.
  * Step 6 starts the motion at 0x1BE8 with sound 10; step 7 holds hitFlash at 3 and moves on at
  * the motion's end. Step 8 makes the enemy see-through at alpha 0, turns to unk6E0 and sets
  * unk580 to a third of unk6D0 less pos, with timer 3 and sound 0x21 (0x240264..0x240340); step 9
@@ -254,7 +255,7 @@ void func_0023FA88(cEm00 *self)
             self->emFlags |= EMFLAG_NO_SOLID;
         }
         if (moveMotion(self)) {
-            if (self->stepArg != 0 && self->unk1650 == 12) {
+            if (self->stepArg != 0 && self->setData.appPattern == 12) {
                 cEm00_setState(self, 0, 0x78, 0);
                 return;
             }

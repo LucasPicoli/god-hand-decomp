@@ -16,8 +16,6 @@ static __inline__ int motionBlock_at(char *block, int ofs) {
     return *(int *)(block + ofs) + (int)block;
 }
 
-extern void cParts_setRotationOrder(void *a0, int a1);
-extern void cObjBase_KageInit(void *a, void *b, void *c);
 
 /* Sets up the enemy from its room entry: copies the entry, clears the state
  * bytes, picks the motion set, builds the damage spheres and the solid
@@ -72,7 +70,8 @@ int func_002897F0(cEma5 *self, SET_EM_DATA *data, void *arg)
     cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
     cVec_copy3(&self->escPos, self->base.pos);
     cParts_setRotationOrder(self, 4);
-    cObjBase_KageInit(self, self->shadow, D_003C3F68);
+    /* (cObjBase *), (char *): the parameter types; the record starts with cObjBase's fields */
+    cObjBase_KageInit((cObjBase *)self, (char *)self->shadow, D_003C3F68);
     self->damageTake = cDamageManage_CreateDamageTake(&D_00574380, &self->base, 1);
 
     /* Four damage spheres, each centred on a joint of the model. */

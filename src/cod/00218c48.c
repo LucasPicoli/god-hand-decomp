@@ -678,7 +678,7 @@ void func_00218C48(cEm00 *self)
             case 0x20F: case 0x210: case 0x211: case 0x226:
             case 0x270: case 0x271: case 0x272: case 0x273: case 0x274:
                 self->emFlags &= ~0x20000000;
-                self->unk1650 = 4;
+                self->setData.appPattern = 4;
                 cEm00_setState(self, 0, 1, 0);
                 break;
             }

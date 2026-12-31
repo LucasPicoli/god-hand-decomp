@@ -138,7 +138,7 @@ typedef struct cEmManage {
     signed char plCatched;          /* 0x53C SetPlCatched */
     signed char plSorry;            /* 0x53D SetPlSorry */
     signed char unk53E;
-    unsigned char unk53F;           /* 0x53F reset: a random number 0..4 */
+    signed char tick;               /* 0x53F count, signed (0x294A28); reset: random 0..4 */
     signed char unk540;             /* 0x540 wait */
     signed char unk541;             /* 0x541 wait */
     short unk542;                   /* 0x542 wait, func_00294A88 */
@@ -272,6 +272,9 @@ void func_00292F70(cEmManage *self, cVec *pos);
 void cEmManage_SetSpeedRate(cEmManage *self, float rate);
 float cEmManage_GetSpeedRate(cEmManage *self);
 int cEmManage_getNextNo(cEmManage *self);
+/* Draw a limit in 0..maxVal-1; one call in four first zeroes tick. 1 once tick has reached the
+ * limit (tick is zeroed), else count up and 0 (001365b8.c). */
+int TickObj_stepToLimit(cEmManage *self, unsigned int maxVal);
 void Obj293_SetByte_53A_2(cEmManage *self);
 void cEmManage_SetPlBombHit(cEmManage *self);
 int cEmManage_CkPlBombHit(cEmManage *self);

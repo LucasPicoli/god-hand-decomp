@@ -10,6 +10,8 @@
 void cModel_calcParts(cModel *self);
 void cModel_calcWorldParts(cModel *self);
 void cModel_calcNullPart(cModel *self);
+/* Set the model's rotation order (cModel.rotOrder). */
+void cParts_setRotationOrder(void *self, int order);
 void IK_InverseKinematics(void *ik, void *self);
 cModelNode *cModel_getMeshPtr_14B730(cModel *self, char *name);
 /* Mesh node n of the model's list; the first node when the list is shorter. */

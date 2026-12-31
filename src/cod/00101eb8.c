@@ -15,8 +15,6 @@
 
 extern void cEmBase_setTalkButton(void);
 extern int cSnd_SeEndCk(void *a0, int a1);
-extern void cParts_setRotationOrder(void *a0, int a1);
-extern void cObjBase_KageInit(void *a0, void *a1, void *a2);
 
 __attribute__((section(".text.func_002826C8")))
 void func_002826C8(void *a0)
@@ -233,7 +231,8 @@ int func_00101EB8(char *a0)
     }
     s1->texFlags = s1->texFlags | 0x8000000;
     cParts_setRotationOrder(s1, 4);
-    cObjBase_KageInit(s1, (char *)s1 + 0x5C0, D_003C3F58);
+    /* (cObjBase *): the record starts with cObjBase's fields */
+    cObjBase_KageInit((cObjBase *)s1, (char *)s1 + 0x5C0, D_003C3F58);
     cCollisionSolidManage_CreateUnit(&D_00462FC0, (cGameObj *)s1, 5, 0.2f);
     /* (cVec *): buf is raw stack, this part of it a vector; so below */
     q = (cVec *)(buf + 0x0);

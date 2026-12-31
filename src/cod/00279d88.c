@@ -10,7 +10,6 @@
 #define EMSETUP_TURN_RATE   0.02f
 
 extern int func_00279F68(char *a0);
-extern void cParts_setRotationOrder(char *arg0, int arg1);
 
 /* Set up enemy 0x23F: load its model, place the parts at the origin and turn its collision on. */
 __attribute__((section(".text.func_00279D88")))

@@ -135,4 +135,9 @@ void cOmWeapon_loadEffectParamsByType(void *a0, cOmWeapon *weapon, unsigned int 
 /* Hand weapon to self's right or left hand with self's kind's grip. */
 void cOmBase_attachWeaponGrip(cOmBase *self, void *weapon, int left);
 
+/* Set the four state bytes: mode 0, phase 0xA, step 0, stepArg 0. */
+void cOmWeapon_setWing(cOmBase *self);
+/* Put weapon in the object's left or right hand. */
+void cOmBase_attachWeaponGripB(cOmBase *self, void *weapon, int left);
+
 #endif

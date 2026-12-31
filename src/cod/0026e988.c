@@ -1,8 +1,8 @@
 /* sn-2.95.3-136: cEm00_setGoto. */
 #include "godhand/cOmWeapon.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 
-extern void cEm00_setAlphaMode(void *a0, char a1);
 extern void func_001D0408(cOmWeapon *a0);
 
 /* Starts a goto toward pos: copies the target, sets the slide time and hit kind, and drops the held effect. */

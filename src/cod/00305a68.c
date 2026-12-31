@@ -13,7 +13,6 @@ extern void EspAllKill(void);
 extern void func_003057A0(EspSys *self);
 extern void func_00305BC0(EspSys *self);
 extern void func_00306A88(void *p);
-extern void espSys_effDataRegist(EspSys *self, int id, void *data);
 extern void func_00305C10(EspSys *self, void *data);
 extern void func_00305C18(EspSys *self, void *data);
 

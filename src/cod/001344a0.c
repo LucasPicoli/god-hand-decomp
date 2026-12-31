@@ -12,7 +12,6 @@
 #include "godhand/espSys.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(void *self);
-extern int espSys_effDataRegist(void *table, int id, void *data);
 extern void func_0013EE58(void *screen);
 extern void Forward2AAC28_13F070(void *screen);
 

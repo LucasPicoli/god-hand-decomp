@@ -53,10 +53,10 @@ void cCamManager_update(cCamManager *self)
 __attribute__((section(".text.cEm00_clearSetFlags")))
 void cEm00_clearSetFlags(cEm00 *self)
 {
-    unsigned int flags = self->flags1644;
+    unsigned int flags = self->setData.flags;
     flags &= ~0x10000000;
     flags &= ~0x8000;
-    self->flags1644 = flags;
+    self->setData.flags = flags;
     cEmSetParam_updateSetDataFlag(&D_00586AB0, self->entryNo, flags);
 }
 

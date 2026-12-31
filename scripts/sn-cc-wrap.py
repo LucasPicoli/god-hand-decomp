@@ -881,6 +881,9 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
 # this pass, and that makes the outer one long enough.  ee-as doesn't pad an
 # inner loop that holds a COP1 compare or an mtc1, so that nest stays as it is.
 # Checked against ee-as output.
+#
+# ps2eeas (`as: sn`) pads no loop at all, not even a plain one that ee-as pads
+# (func_002022D0's at 0x207D28), so on that route this pass pads those too.
 _SHORT_LOOP_MIN_PRE = 4
 
 # Conditional branches only.  An unconditional `b` backward is not the
@@ -939,7 +942,7 @@ def _insn_words(stripped: str, macro_on: bool) -> int:
     return 1
 
 
-def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
+def _plan_call_loop_pads(lines: list[str], plain: bool = False) -> dict[int, int]:
     """Map {index of a branch line -> how many nops to insert before it}.
 
     A loop qualifies when its body (target label .. branch, exclusive) contains
@@ -950,6 +953,7 @@ def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
     anywhere else ee-as may fill it, so the size isn't known and the loop is left.
     So is a loop whose body holds another loop: once the inner one has its pad,
     from ee-as or from this pass, the outer one is long enough.
+    With *plain*, a loop without a call or branch qualifies too (ps2eeas).
     """
     labels: dict[str, int] = {}
     macro_at: list[bool] = []
@@ -1040,25 +1044,26 @@ def _plan_call_loop_pads(lines: list[str]) -> dict[int, int]:
                   and not (fenced and tail == ["nop"])
                   and not parts[0].startswith("bc1") and parts[0][-1] != "l")
         min_pre = _SHORT_LOOP_MIN_PRE + (1 if steals else 0)
-        if multi_block or not has_branch or words >= min_pre:
+        if multi_block or not (has_branch or plain) or words >= min_pre:
             continue
         plan[i] = min_pre - words
     return plan
 
 
-def _insert_call_loop_pads(text: str) -> str:
+def _insert_call_loop_pads(text: str, plain: bool = False) -> str:
     """Insert the R5900 short-loop pad ee-as omits for loops that hold a branch
-    or a call.
+    or a call, or for every short loop with *plain*.
 
     Idempotent: the nops this adds are themselves counted on a second pass, so
     an already-padded loop is at the minimum and gets nothing more.
 
     Sweeps until nothing changes: the first sweep's pads can leave a loop one
     short (see `steals` in _plan_call_loop_pads).
+    *plain* is for ps2eeas, which pads no loop.
     """
     lines = text.split("\n")
     for _ in range(16):
-        plan = _plan_call_loop_pads(lines)
+        plan = _plan_call_loop_pads(lines, plain)
         if not plan:
             break
         out: list[str] = []
@@ -1241,7 +1246,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
              "loops whose body contains a call (jal/jalr) or any other branch "
              "(b, a conditional exit, an epilogue j $31); retail's assembler "
              "padded them. Pads to 4 insns before the branch, and leaves a loop "
-             "that holds another loop alone. Opt-in per-TU "
+             "that holds another loop alone. With --assembler=sn, plain loops "
+             "too: ps2eeas pads none. Opt-in per-TU "
              "and byte-verified (the prebuilt-library band at 0x32xxxx-0x33xxxx "
              "is genuinely unpadded, so this must never be global). Twin of "
              "ee-cc-wrap.py's flag. See compile_units[].call_loop_pad.",
@@ -1457,7 +1463,7 @@ def main(argv: list[str]) -> int:
         # so it must run after every pass that can add one. Numerize-invariant
         # (it inspects only mnemonics and labels).
         if args.call_loop_pad:
-            s_text = _insert_call_loop_pads(s_text)
+            s_text = _insert_call_loop_pads(s_text, args.assembler == "sn")
         # Last, so no pass above reads the check records as code.
         s_text += "".join(retail_checks)
         s_num_path.write_text(_numerize(s_text))

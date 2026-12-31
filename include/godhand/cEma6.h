@@ -42,7 +42,8 @@ typedef struct cEma6 {
     cVec unk1590;                       /* 0x1590 set to (0, 0, 0, 1) by the constructor */
     char unk15A0[0x1610 - 0x15A0];
     cVec unk1610;                       /* 0x1610 set to (0, 0, 0, 1) by the constructor */
-    char unk1620[0x1638 - 0x1620];
+    char unk1620[0x1634 - 0x1620];
+    struct cOmWeapon *unk1634;          /* 0x1634 weapon of any kind but 0x369 (func_0028D138) */
     struct cOmWeapon *weapon[EMA6_WEAPON_NUM]; /* 0x1638 weapons func_0028B190 creates by enemy number: 0 and 1 go in the hands; func_0028D138 keeps kind 0x369 in 4 */
     cGameObj *child[EMA6_CHILD_NUM];    /* 0x164C child 0 to 3: the objects enemies 0x279, 0x252, 0x256 and 0x2FF carry */
     char unk165C[0x1660 - 0x165C];
@@ -54,10 +55,13 @@ typedef char cEma6_chk_set[EMA6_OFFSET(setData) == 0x1510 ? 1 : -1];
 typedef char cEma6_chk_mesh[EMA6_OFFSET(mesh) == 0x1550 ? 1 : -1];
 typedef char cEma6_chk_1590[EMA6_OFFSET(unk1590) == 0x1590 ? 1 : -1];
 typedef char cEma6_chk_1610[EMA6_OFFSET(unk1610) == 0x1610 ? 1 : -1];
+typedef char cEma6_chk_1634[EMA6_OFFSET(unk1634) == 0x1634 ? 1 : -1];
 typedef char cEma6_chk_weapon[EMA6_OFFSET(weapon) == 0x1638 ? 1 : -1];
 typedef char cEma6_chk_child[EMA6_OFFSET(child) == 0x164C ? 1 : -1];
 typedef char cEma6_chk_size[sizeof(cEma6) == 0x1660 ? 1 : -1];
 
+/* Put weapon in the enemy's hand and keep it as weapon[4] (kind 0x369) or unk1634 (0028d138.c). */
+void func_0028D138(cEma6 *self, struct cOmWeapon *weapon, int kind);
 /* Shows the hand meshes the current motion asks for and hides the others (0028d7e8.c). */
 void func_0028D7E8(cEma6 *self);
 

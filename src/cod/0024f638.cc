@@ -383,7 +383,7 @@ void func_0024F638(cEm00 *self)
                     cEm00_setState(self, 2, 2, 0);
                     break;
                 default:
-                    if (self->flags1644 & CEM00_FLAG1644_STAY_DOWN) {
+                    if (self->setData.flags & CEM00_SET_STAY_DOWN) {
                         cEm00_setState(self, 2, 3, 0);
                     } else if (func_0025FE30(self, 0x1000000, 0) != 0) {
                         cEm00_setState(self, 2, 2, 0);
@@ -403,7 +403,7 @@ void func_0024F638(cEm00 *self)
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if ((self->seqFlags & CEM00_SEQ_FALL_FRAME) && self->hp <= 0) {
-                if (self->flags1644 & CEM00_FLAG1644_STAY_DOWN) {
+                if (self->setData.flags & CEM00_SET_STAY_DOWN) {
                     cEm00_setState(self, 2, 3, 0);
                 } else if (self->emFlags2 & CEM00_FLAG2_DEATH_EFFECT) {
                     cEm00_setState(self, 2, 2, 0);

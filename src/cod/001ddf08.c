@@ -21,7 +21,7 @@ extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
 
 #define ROOM_ARENA        0x501       /* D_00747A50 value of the room where this applies */
 #define EM_FLAG_16D8_ANY  0           /* unk16D8 must be nonzero */
-#define EM_F1644_ARMED    0x10000
+#define EM_SET_FLAG_ARMED    0x10000
 #define FIND_RADIUS       10.0f
 #define GOTO_MODE         0x10
 #define GOTO_SPEED        300.0f
@@ -42,7 +42,7 @@ int cEm00_startGotoToNearEma2(cEm00 *self)
         return 0;
     if (self->unk16D8 == 0)
         return 0;
-    if ((self->flags1644 & EM_F1644_ARMED) == 0)
+    if ((self->setData.flags & EM_SET_FLAG_ARMED) == 0)
         return 0;
     target = cEmManage_findEma2Near(&D_005864F0, self->pos, FIND_RADIUS);
     if (target == 0)

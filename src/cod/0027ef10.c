@@ -9,8 +9,6 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cVec.h"
 
-extern void cParts_setRotationOrder(void *a0, int a1);
-extern void cWorldLight_Init_SatanLight(void *a0, void *a1);
 __attribute__((section(".text.func_0027EF10")))
 int func_0027EF10(char *a0)
 {
@@ -82,7 +80,7 @@ int func_0027EF10(char *a0)
     q->w = 1.0f;
     cCollisionSolidManage_CreateSphere(&D_00462FC0, (cGameObj *)s1, (const struct cMatrix *)((char *)s1 + 0x80), (const cVec *)q, 0.5f);
     *(int *)((char *)s1 + 0x2D0) = *(int *)((char *)s1 + 0x2D0) & 0xBFFFFFFF;
-    cWorldLight_Init_SatanLight(&D_00604700, s1);
+    cWorldLight_Init_SatanLight(&D_00604700, (int)s1); /* (int): the lights' owner key */
     *(char *)((char *)s1 + 0x617) = 1;
     *(float *)((char *)s1 + 0x1564) = 0.02f;
     *(int *)((char *)s1 + 0x1568) = 0;

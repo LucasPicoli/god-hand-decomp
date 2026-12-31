@@ -83,6 +83,11 @@ typedef struct cGameObjVt {
     short ckTargetDelta;                /* 0xC8 */
     short padCA;
     int (*ckTarget)(void *self);        /* 0xCC nonzero: skip the height test of GetTargetNear */
+    char unkD0[0xD8 - 0xD0];
+    short startActionDelta;             /* 0xD8 */
+    short padDA;
+    void (*startAction)(void *self);    /* 0xDC cEmWrap_StartAction's method; func_002022D0 calls
+                                         * it (0x204AE8) when setData.flags has bit 0x80000 */
 } cGameObjVt;
 
 /* One effect the object has started: the entries of its seqData effect
