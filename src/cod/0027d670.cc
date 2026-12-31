@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: plain C is 293 for 286 instructions, and the scale helper takes a reference. */
+/* C++: compiled without exceptions (-fno-exceptions); as plain C, 293 for 286 instructions,
+ * and the scale helper takes a reference. */
 extern "C" {
 #include "godhand/cEm00.h"
 #include "godhand/cGameObj.h"
@@ -11,16 +12,19 @@ extern "C" {
 #include "godhand/vecInline.h"
 #include "godhand/sceVu0.h"
 
+#define EM_THROWN_KIND 0x3BE            /* CreateObj kind of the thrown object (cOmbe) */
+
 /* v *= s. With s by value, 292 for 286 instructions. */
 static __inline__ void vec_scale(cVec *v, const float &s)
 {
     CVEC_MUL_SCALAR(*v, s);
 }
 
-/* Throw a cOmbe from this enemy. side 0 aims at the player; side 1 aims near him.
- * The held object at gotoFlags, when it has a child, is the launch point. */
-__attribute__((section(".text.func_0027D670")))
-void func_0027D670(cEm00 *self, int side, int unused)
+/* Called from func_0027C2B8 (jal at 0x27C43C).
+ * Throw a cOmbe from this enemy. side 0 aims at the player; side 1 aims near him.
+ * The held object at heldObj, when it has a child, is the launch point. */
+__attribute__((section(".text.cEm00_throwHeld")))
+void cEm00_throwHeld(cEm00 *self, int side, int unused) /* not read; callers pass 0 (0010f4b8.c) */
 {
     cVec pos;
     cVec speed;
@@ -29,7 +33,7 @@ void func_0027D670(cEm00 *self, int side, int unused)
     cGameObj *obj;
     int type;
 
-    obj = CreateObj(0x3BE, 0xFFFF);
+    obj = CreateObj(EM_THROWN_KIND, 0xFFFF);
     if (obj == 0) {
         return;
     }
@@ -53,9 +57,8 @@ void func_0027D670(cEm00 *self, int side, int unused)
             pos.y = 1.3f;
             pos.z = 0.3f;
             cVec_applyMatrix(&pos, self->mtx);
-            if (self->gotoFlags != 0) {
-                /* (cGameObj *): gotoFlags holds the held object's pointer (0x27D740). */
-                part = cGameObj_childAt((cGameObj *)self->gotoFlags, frame, 0);
+            if (self->heldObj != 0) {
+                part = cGameObj_childAt(self->heldObj, frame, 0);
                 if (part != 0) {
                     pos.x = 0.0f;
                     pos.y = 0.0f;
@@ -99,9 +102,8 @@ void func_0027D670(cEm00 *self, int side, int unused)
             pos.y = 1.3f;
             pos.z = 0.3f;
             cVec_applyMatrix(&pos, self->mtx);
-            if (self->gotoFlags != 0) {
-                /* (cGameObj *): gotoFlags holds the held object's pointer (0x27D8C0). */
-                part = cGameObj_childAt((cGameObj *)self->gotoFlags, frame, 0);
+            if (self->heldObj != 0) {
+                part = cGameObj_childAt(self->heldObj, frame, 0);
                 if (part != 0) {
                     pos.x = 0.0f;
                     pos.y = 0.0f;
@@ -136,11 +138,12 @@ void func_0027D670(cEm00 *self, int side, int unused)
         break;
     }
     }
+    /* The vtable holds a delta and a function; this is the object plus that delta. */
     cGameObj_vt(obj)->initial((char *)obj + cGameObj_vt(obj)->initialDelta);
     cVec_copy3(obj->pos, &pos);
     cVec_copy3(&obj->posA, obj->pos);
     vec3_set(&obj->rot.x, 0.0f, 0.0f, 0.0f);
-    /* (cOmbe *): CreateObj returns the new object, and kind 0x3BE is a cOmbe.
+    /* (cOmbe *): CreateObj returns the new object, and kind EM_THROWN_KIND is a cOmbe.
      * (cGameObj *): cEm00 starts with cGameObj's fields. */
     cOmbe_SetSpeed((cOmbe *)obj, (cGameObj *)self, &speed, type);
 }
