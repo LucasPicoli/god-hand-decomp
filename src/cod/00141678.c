@@ -198,11 +198,11 @@ static __inline__ void cCockMiddleBoss__ctor(TrackSet *self)
         }
     }
     {
-        cVec *part = self->unk270;
+        TrackRow *part = self->unk270;
         int i;
 
         for (i = TRACK_SLOT_NUM - 1; i != -1; i--) {
-            cVec__ctor(part);
+            cVec__ctor(&part->pos);
             part++;
         }
     }
