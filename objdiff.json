@@ -1914,9 +1914,108 @@
       }
     },
     {
+      "name": "asm/cod/000000.part10148",
+      "target_path": "expected/build/asm/cod/000000.part10148.o",
+      "base_path": "build/asm/cod/000000.part10148.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10149",
+      "target_path": "expected/build/asm/cod/000000.part10149.o",
+      "base_path": "build/asm/cod/000000.part10149.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
       "name": "asm/cod/000000.part1015",
       "target_path": "expected/build/asm/cod/000000.part1015.o",
       "base_path": "build/asm/cod/000000.part1015.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10150",
+      "target_path": "expected/build/asm/cod/000000.part10150.o",
+      "base_path": "build/asm/cod/000000.part10150.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10151",
+      "target_path": "expected/build/asm/cod/000000.part10151.o",
+      "base_path": "build/asm/cod/000000.part10151.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10152",
+      "target_path": "expected/build/asm/cod/000000.part10152.o",
+      "base_path": "build/asm/cod/000000.part10152.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10153",
+      "target_path": "expected/build/asm/cod/000000.part10153.o",
+      "base_path": "build/asm/cod/000000.part10153.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10154",
+      "target_path": "expected/build/asm/cod/000000.part10154.o",
+      "base_path": "build/asm/cod/000000.part10154.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10155",
+      "target_path": "expected/build/asm/cod/000000.part10155.o",
+      "base_path": "build/asm/cod/000000.part10155.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ]
+      }
+    },
+    {
+      "name": "asm/cod/000000.part10156",
+      "target_path": "expected/build/asm/cod/000000.part10156.o",
+      "base_path": "build/asm/cod/000000.part10156.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
@@ -117622,6 +117721,18 @@
       }
     },
     {
+      "name": "src/cod/001601d8",
+      "target_path": "expected/build/src/cod/001601d8.o",
+      "base_path": "build/src/cod/001601d8.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
       "name": "src/cod/00160b90",
       "target_path": "expected/build/src/cod/00160b90.o",
       "base_path": "build/src/cod/00160b90.o",
@@ -128337,6 +128448,18 @@
       }
     },
     {
+      "name": "src/cod/001ff858",
+      "target_path": "expected/build/src/cod/001ff858.o",
+      "base_path": "build/src/cod/001ff858.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
       "name": "src/cod/001ffa68",
       "target_path": "expected/build/src/cod/001ffa68.o",
       "base_path": "build/src/cod/001ffa68.o",
@@ -128556,6 +128679,18 @@
       "name": "src/cod/00202058",
       "target_path": "expected/build/src/cod/00202058.o",
       "base_path": "build/src/cod/00202058.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/002022d0",
+      "target_path": "expected/build/src/cod/002022d0.o",
+      "base_path": "build/src/cod/002022d0.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
@@ -130332,6 +130467,18 @@
       "name": "src/cod/0024b660",
       "target_path": "expected/build/src/cod/0024b660.o",
       "base_path": "build/src/cod/0024b660.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/0024bb68",
+      "target_path": "expected/build/src/cod/0024bb68.o",
+      "base_path": "build/src/cod/0024bb68.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
@@ -138573,6 +138720,18 @@
       }
     },
     {
+      "name": "src/cod/002d3750",
+      "target_path": "expected/build/src/cod/002d3750.o",
+      "base_path": "build/src/cod/002d3750.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
       "name": "src/cod/002d3d88",
       "target_path": "expected/build/src/cod/002d3d88.o",
       "base_path": "build/src/cod/002d3d88.o",
@@ -139676,6 +139835,18 @@
       }
     },
     {
+      "name": "src/cod/002f12b8",
+      "target_path": "expected/build/src/cod/002f12b8.o",
+      "base_path": "build/src/cod/002f12b8.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
       "name": "src/cod/002f1750",
       "target_path": "expected/build/src/cod/002f1750.o",
       "base_path": "build/src/cod/002f1750.o",
@@ -140567,6 +140738,18 @@
       "name": "src/cod/00303a20",
       "target_path": "expected/build/src/cod/00303a20.o",
       "base_path": "build/src/cod/00303a20.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/00303a30",
+      "target_path": "expected/build/src/cod/00303a30.o",
+      "base_path": "build/src/cod/00303a30.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
@@ -142328,6 +142511,18 @@
       "name": "src/cod/0031b410",
       "target_path": "expected/build/src/cod/0031b410.o",
       "base_path": "build/src/cod/0031b410.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/0031b560",
+      "target_path": "expected/build/src/cod/0031b560.o",
+      "base_path": "build/src/cod/0031b560.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
@@ -163110,6 +163305,18 @@
       "name": "src/cod/003b2048",
       "target_path": "expected/build/src/cod/003b2048.o",
       "base_path": "build/src/cod/003b2048.o",
+      "metadata": {
+        "auto_generated": true,
+        "progress_categories": [
+          "engine"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "src/cod/003b2080",
+      "target_path": "expected/build/src/cod/003b2080.o",
+      "base_path": "build/src/cod/003b2080.o",
       "metadata": {
         "auto_generated": true,
         "progress_categories": [
