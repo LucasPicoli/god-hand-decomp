@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cHeatSys.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 
 /* Level 1 once cur reaches threshold, else 0. Stores and returns lv. */
 __attribute__((section(".text.cHeatSys_GetHeatLv")))
@@ -16,16 +18,16 @@ int cHeatSys_GetHeatLv(cHeatSys *self) {
 }
 
 __attribute__((section(".text.func_0028ED78")))
-void func_0028ED78(int a0) {
-    if (*(int*)((char*)a0 + 0x5B4) > 0) {
-        float diff = *(float*)((char*)a0 + 0x5B8) - *(float*)((char*)a0 + 0x5A8);
-        *(float*)((char*)a0 + 0x5B8) = diff;
+void func_0028ED78(cEm00 *self) {
+    if (self->unk5B4 > 0) {
+        float diff = self->unk5B8 - self->speedRate;
+        self->unk5B8 = diff;
         if (diff <= 0.0f) {
-            *(int*)((char*)a0 + 0x5B4) = *(int*)((char*)a0 + 0x5B4) - 0x1E;
-            *(float*)((char*)a0 + 0x5B8) = 90.0f;
+            self->unk5B4 = self->unk5B4 - 0x1E;
+            self->unk5B8 = 90.0f;
         }
-        if (*(int*)((char*)a0 + 0x5B4) < 0) {
-            *(int*)((char*)a0 + 0x5B4) = 0;
+        if (self->unk5B4 < 0) {
+            self->unk5B4 = 0;
         }
     }
 }

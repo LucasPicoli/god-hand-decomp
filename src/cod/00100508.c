@@ -53,8 +53,8 @@ void InitZeroAndSetup_12E800(cCollisionScroll *self) {
     self->data = 0;
     self->layers = 0;
     self->groups = 0;
-    self->unk0C = 0;
-    self->unk10 = 0;
+    self->verts = 0;
+    self->normals = 0;
     self->entries = 0;
     self->cells = 0;
     self->index = 0;

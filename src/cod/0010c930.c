@@ -14,7 +14,6 @@
 #include "godhand/player.h"
 
 extern void cPlCamera_setCamUpdate(struct cPlCamera *self, int snap);
-extern void cEm00_startJumpSetup(void *a0);
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 matched TU. */
@@ -87,7 +86,8 @@ void func_0010C930(void *a0)
         break;
     }
     if (func_00123938(s0, 0) == 0) {
-        cEm00_startJumpSetup(s0);
+        /* (cEm00 *): the callee takes the player through this type */
+        cEm00_startJumpSetup((cEm00 *)s0);
     }
 }
 

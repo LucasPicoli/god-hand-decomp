@@ -122,7 +122,7 @@ void NoOp_100318(void) {}
  * slot the build-time lcf reserves for it (per-function .text sections
  * are needed for multi-carve TUs). */
 __attribute__((section(".text.cPlBase_Initialize")))
-int cPlBase_Initialize(void) { return 1; }
+int cPlBase_Initialize(pl00 *self) { return 1; }
 
 /* 10 matched candidates */
 __attribute__((section(".text.Obj0000_Set_Field_424_1595E8")))

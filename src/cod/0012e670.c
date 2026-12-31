@@ -59,8 +59,8 @@ void func_0012E670(cCollisionScroll *self)
     }
     self->data->layers = SCROLL_TABLE(self, layers);
     self->data->groups = SCROLL_TABLE(self, groups);
-    self->data->unk08 = SCROLL_TABLE(self, unk08);
-    self->data->unk0C = SCROLL_TABLE(self, unk0C);
+    self->data->verts = SCROLL_TABLE(self, verts);
+    self->data->normals = SCROLL_TABLE(self, normals);
     self->data->entries = SCROLL_TABLE(self, entries);
     self->data->cells = SCROLL_TABLE(self, cells);
     self->data->index = SCROLL_TABLE(self, index);
@@ -68,8 +68,8 @@ void func_0012E670(cCollisionScroll *self)
 
     self->layers = self->data->layers;
     self->groups = self->data->groups;
-    self->unk0C = self->data->unk08;
-    self->unk10 = self->data->unk0C;
+    self->verts = self->data->verts;
+    self->normals = self->data->normals;
     self->entries = self->data->entries;
     self->cells = self->data->cells;
     self->index = self->data->index;

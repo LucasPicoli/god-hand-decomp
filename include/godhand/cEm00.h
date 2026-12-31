@@ -52,6 +52,7 @@ typedef struct cEm00Atk {
 #define EM_NO_TWIN_A         0x220
 #define EM_NO_TWIN_B         0x221
 #define EM_NO_TWIN_C         0x222
+#define EM_NO_SCREEN_GHOST   0x26A
 #define EM_WEAPON_NUM        8
 
 /* The address of a record in the resource blob. The blob starts with a
@@ -217,8 +218,11 @@ typedef struct cEm00 {
     CGAMEOBJ_FIELDS                         /* 0x000..0x5AC, through cEmBase */
     char unk5AC[0x4];
     int unk5B0;                             /* 0x5B0 flag word of the derived enemy, bit 0 is set when the step ends */
-    int unk5B4;                             /* 0x5B4 */
-    char unk5B8[0x8];
+    int unk5B4;                             /* 0x5B4 func_0028ED78 takes 30 off each time unk5B8
+                                             * runs out, down to 0 */
+    float unk5B8;                           /* 0x5B8 countdown by speedRate, refilled with 90
+                                             * (0x28ED78) */
+    char unk5BC[0x4];
     cVec home;                              /* 0x5C0 the point the position is eased toward */
     cVec posB;                              /* 0x5D0 the point the turn aims at (cOmBase posB) */
     cVec unk5E0;                            /* 0x5E0 how far the body is thrown per frame
@@ -393,7 +397,11 @@ typedef struct cEm00 {
     float unk1750;                          /* 0x1750 set to 450 when emFlags2 bit 0x04000000 is set */
     float unk1754;                          /* 0x1754 0 at entry */
     float unk1758;                          /* 0x1758 0 at entry */
-    char unk175C[0x8];
+    float unk175C;                          /* 0x175C at game levels 1 and 2, counts up by
+                                             * speedRate while unk16D8 equals the level
+                                             * (0x20F538); zeroed past 150 and otherwise */
+    float unk1760;                          /* 0x1760 countdown by speedRate (0x209350), set to 90
+                                             * when unk175C passes 150 (0x20F548) */
     float unk1764;                          /* 0x1764 */
     float unk1768;                          /* 0x1768 */
     char unk176C[0x4];

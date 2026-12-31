@@ -223,6 +223,7 @@ cEmActor *cEmManage_GetEm(cEmManage *self, unsigned char entryNo);
 void cEmManage_ReleaseEmAll(cEmManage *self);
 int cEmManage_findFreeSlot(cEmManage *self);
 int cEmManage_countKind(cEmManage *self, int kind);
+int cEmManage_countEmNearerPlayer(cEmManage *self, cEmActor *skip);
 int cEmManage_ChkActiveEm(cEmManage *self, cEmActor *em);
 int func_002919C0(cEmManage *self, int unused, int emNo);
 /* Search for a target in front of pos within range and angle, skipping skip

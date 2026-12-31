@@ -14,6 +14,7 @@
 #include "godhand/cSceAtManager.h"
 #include "godhand/gameWork.h"
 #include "godhand/roomStart.h"
+#include "godhand/espSys.h"
 
 extern void ColiseumEmSelect_close(void);
 extern void ColiseumUi_StartFade(void *self, int mode);
@@ -147,24 +148,16 @@ int cEm00_startHitUnitAim(cEm00 *self)
     return 1;
 }
 
-/* The effect esp06: Panel_setupOnce is in its method table D_0044E6D8 (0x44E704), and its type-info
- * function func_002E9AF0 registers "5esp06". */
-typedef struct esp06 {
-    char unk000[0x11C];
-    unsigned int state;         /* 0x11C bit 0x800000: no setup needed */
-} esp06;
-
 extern void func_002E9808(esp06 *self, int a1, int a2, int a3);
 extern void func_002E8B38(esp06 *self, int a1, int a2);
 
-extern void func_002E8EE8(esp06 *self, int a1, int a2, int a3);
-
-/* Panel_setupOnce: one-time panel setup, skipped once bit 0x800000 of the state word is set. Runs three
- * calls on column 4 with modes 2, 1 and 0, then the border, two ramp calls and the last cell. */
+/* Panel_setupOnce: one-time panel setup, skipped once bit 0x800000 of the node's flags is set.
+ * Runs three calls on column 4 with modes 2, 1 and 0, then the border, two ramp calls and the last
+ * cell. */
 __attribute__((section(".text.Panel_setupOnce")))
 void Panel_setupOnce(esp06 *self)
 {
-    if ((self->state & 0x800000) == 0) {
+    if ((self->anim.u.flags & 0x800000) == 0) {
         func_002E9808(self, 4, 12, 2);
         func_002E9808(self, 4, 12, 1);
         func_002E9808(self, 4, 12, 0);

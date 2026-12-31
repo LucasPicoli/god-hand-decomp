@@ -7,7 +7,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/capVu0.h"
 
-#define EM_NO_SCREEN_GHOST   0x26A
 #define SYSFLAG_SCENE_HIDE   0x20000000
 #define EMFLAG_SECOND_PART   0x1000000
 #define GHOST_RATE           0.3f

@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/ColiseumBattle.h"
+#include "godhand/cEm00.h"
 #include "godhand/cSnd.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
@@ -100,34 +102,20 @@ StreamBuf *Ring_findRejectedRecord(BankTable *self)
     return p;
 }
 
-/* The record func_001F00E8 acts on: the name key at 0x4AC, the hit count at
- * 0x54A and a float at 0x16CC. */
-typedef struct NamedHit {
-    char unk0000[0x4AC];
-    int nameKey;                        /* 0x4AC */
-    char unk4B0[0x9A];
-    short hits;                         /* 0x54A */
-    char unk54C[0x1180];
-    float level;                        /* 0x16CC */
-} NamedHit;
+#define RADIUS_MARGIN  0.1f
+#define RADIUS_OTHER   0.5f
 
-
-
-extern void func_001F00E8(void *owner, NamedHit *rec, float level);
-
-#define LEVEL_BASE_STEP  0.1f
-#define LEVEL_LISTED     0.5f
-
-/* For a record that has been hit: a listed name gets the fixed level, any
- * other name gets its own level plus a small step. */
+/* func_001F00E8 on an object that is alive (hp above 0): for a "cEm00", by its class name, with
+ * its own unk16CC plus 0.1, else with radius 0.5. */
 __attribute__((section(".text.NamedHit_applyLevel")))
-void NamedHit_applyLevel(void *owner, NamedHit *rec)
+void NamedHit_applyLevel(ColiseumBattle *self, cGameObj *obj)
 {
-    if (rec != 0 && rec->hits > 0) {
-        if (func_003A5678(D_0042BE90, rec->nameKey) == 0)
-            func_001F00E8(owner, rec, rec->level + LEVEL_BASE_STEP);
+    if (obj != 0 && obj->hp > 0) {
+        /* cast: the name says it is a cEm00 */
+        if (func_003A5678(D_0042BE90, obj->kindName) == 0)
+            func_001F00E8(self, obj, ((cEm00 *)obj)->unk16CC + RADIUS_MARGIN);
         else
-            func_001F00E8(owner, rec, LEVEL_LISTED);
+            func_001F00E8(self, obj, RADIUS_OTHER);
     }
 }
 

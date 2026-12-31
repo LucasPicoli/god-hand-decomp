@@ -9,8 +9,8 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/pl00Step.h"
+#include "godhand/player.h"
 
-extern int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target);
 
 /* The player's rush punch. Step 0 sets the blend records, starts the rush
  * motion and a lunge toward the held target (0.15 per unit of XZ distance

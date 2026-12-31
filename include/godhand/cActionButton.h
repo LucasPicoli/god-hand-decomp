@@ -15,6 +15,10 @@
 #ifndef GODHAND_CACTIONBUTTON_H
 #define GODHAND_CACTIONBUTTON_H
 
+#include "godhand/cVecType.h"
+
+struct cGameObj;
+
 #define ACTBTN_ENT_USED    1            /* bit 0 of flags: the entry is in use */
 #define ACTBTN_DEFAULT_LIFE 0x32
 #define ACTBTN_DEFAULT_KIND 3
@@ -87,6 +91,16 @@ void func_002DBB08(void);
  * func_002DC670 (func_002DC5E0). */
 void func_002DC260(void *arg);
 void func_002DC5E0(void *arg);
+
+/* Offer the stamp on the enemy target while the player is up, free and not caught: button 0xA,
+ * handler func_002DBCA0 (002dba00.c). */
+void SetActionStamp(struct cGameObj *target);
+/* Offer what lies at pos while the player is up, free and not caught: button 7, or 8 when
+ * func_002DB7E0(pos) is nonzero (002dba88.c). The handler is func_002DBE08 (func_002DBD40),
+ * func_002DC078 (func_002DBFB0) or func_002DC1D0 (func_002DC108). */
+void func_002DBD40(cVec *pos);
+void func_002DBFB0(cVec *pos);
+void func_002DC108(cVec *pos);
 
 /* Clear the manager's entries (001169d8.c). */
 void cActionButton_resetEntries(cActionButton *self);

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cCoreSave.h"
+#include "godhand/pl00.h"
 
 
 /* sn-2.95.3-136 matched TU. */
@@ -9,7 +10,7 @@
 
 
 __attribute__((section(".text.pl01__SetParent")))
-void pl01__SetParent(void *a0, void *a1, int a2)
+void pl01__SetParent(cGameObj *a0, cGameObj *a1, int a2)
 {
     unsigned char frame[0x10] __attribute__((aligned(16)));
     char *s0 = (char *)a0;
