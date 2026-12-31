@@ -30,7 +30,7 @@ typedef struct cCockPlBar {
     char unk084[0x90 - 0x84];
     unsigned int flags;                 /* 0x090 bit 24 set by cHeatSys_AddHeatGage at 120 heat;
                                          * cleared on reset */
-    char unk094[4];
+    int vital;                          /* 0x094 the vital shown last frame (0x1420F4) */
     cIDBaseEnt *ent[PLBAR_ENT_NUM];     /* 0x098 */
     cIDBaseObj gauge;                   /* 0x0E0 */
     char unk128[0x130 - 0x128];
@@ -52,9 +52,10 @@ typedef struct cCockPlBar {
     float heatShown;                    /* 0x268 */
     unsigned char unk26C;               /* 0x26C cleared at setup */
     unsigned char unk26D;               /* 0x26D set to 1 at setup */
-    char unk26E;
+    unsigned char heatAlpha;            /* 0x26E the heat flash's alpha, 0..0x4C (0x1425D0) */
     unsigned char unk26F;               /* 0x26F cleared on reset */
-    char unk270[0x280 - 0x270];
+    int heatSe;                         /* 0x270 the heat-rising sound's handle (0x142750) */
+    char unk274[0x280 - 0x274];
 } cCockPlBar;                           /* 0x280 */
 
 #define PLBAR_OFFSET(field) ((int)&((cCockPlBar *)0)->field)

@@ -36,4 +36,7 @@ void cHeatSys_AddHeatGage(cHeatSys *self, int force, float heat);
 /* The gauge's fill: cur / max, or 0 when max is 0. */
 float cHeatSys_GetHeatRatio(cHeatSys *self);
 
+/* lv recomputed: 1 once cur reaches threshold, else 0; stored and returned. */
+int cHeatSys_GetHeatLv(cHeatSys *self);
+
 #endif

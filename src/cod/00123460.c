@@ -11,7 +11,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
-extern int cHeatSys_GetHeatLv(void *a0);
 extern void cOmWeapon_kickOff(int a0);
 
 __attribute__((section(".text.func_00123460")))
