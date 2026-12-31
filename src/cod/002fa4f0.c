@@ -1,5 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/gsPacket.h"
+
 static inline void put(unsigned char **pp, long v)
 {
     unsigned char *q = *pp;

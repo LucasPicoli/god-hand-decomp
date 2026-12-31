@@ -32,6 +32,7 @@
 #define GS_TEST_1     0x47
 #define GS_TEST_2     0x48
 #define GS_PABE       0x49
+#define GS_FRAME_1    0x4C
 #define GS_FRAME_2    0x4D
 #define GS_ZBUF_1     0x4E
 #define GS_ZBUF_2     0x4F
@@ -80,20 +81,47 @@ typedef struct GsAd {
 #define GS_ZTST_ALWAYS  1               /* TEST's ZTST: every pixel passes */
 #define GS_ZTST_GEQUAL  2               /* TEST's ZTST: pixels with Z >= the buffer's pass */
 
+#define GS_Q_ONE  0x3F800000            /* RGBAQ's Q: 1.0f */
+
 /* PRIM's value (the field names are ps2sdk's). */
 #define GS_SET_PRIM(prim, iip, tme, fge, abe, aa1, fst, ctxt, fix) \
     ((unsigned long)(prim) | ((unsigned long)(iip) << 3) | ((unsigned long)(tme) << 4) | \
      ((unsigned long)(fge) << 5) | ((unsigned long)(abe) << 6) | ((unsigned long)(aa1) << 7) | \
      ((unsigned long)(fst) << 8) | ((unsigned long)(ctxt) << 9) | ((unsigned long)(fix) << 10))
+#define GS_PRIM_TRISTRIP 4
 #define GS_PRIM_SPRITE  6
 
 /* The GS window coordinate of the screen's horizontal centre. */
 #define GS_WINDOW_CENTER  0x800
 
 /* Fields of a packet's DMA tag and GIF tag */
+#define DMATAG_CNT    0x10000000        /* id "cnt" */
 #define DMATAG_END    0x70000000        /* id "end"; the low bits are the quadword count */
 #define GIFTAG_EOP    0x8000
 #define GIFTAG_NREG1  (1UL << 60)
+
+/* VIF codes, as the doubleword in front of GIF data: n quadwords straight to the GIF. */
+#define VIF_DIRECT(n) ((0x50000000UL | (n)) << 32)
+#define VIF_FLUSH     0x11000000UL      /* the lower word's code; 0 there is a NOP */
+
+/* A DMA tag, as far as func_002E8EE8 writes it afterwards. */
+typedef struct DmaTag {
+    unsigned short qwc;                 /* quadwords after the tag */
+} DmaTag;
+
+/* A textured four-corner strip in a REGLIST packet, by doubleword: the GIF tag and its register
+ * list, PRIM, TEX0 and each corner's UV, RGBAQ and XYZ2. An end tag follows it. */
+#define GS_STRIP_GIFTAG         0
+#define GS_STRIP_REGS           1
+#define GS_STRIP_PRIM           2
+#define GS_STRIP_TEX0           3
+#define GS_STRIP_UV(i)          (4 + (i) * 3)
+#define GS_STRIP_RGBAQ(i)       (5 + (i) * 3)
+#define GS_STRIP_XYZ(i)         (6 + (i) * 3)
+#define GS_STRIP_DWORDS         16
+#define GS_STRIP_GIFTAG_VALUE   0xE400000000000001UL    /* REGLIST, 14 registers, one loop */
+#define GS_STRIP_REG_LIST       0x513513D13D1360UL      /* PRIM, TEX0, then UV, RGBAQ, XYZ2 */
+#define GS_STRIP_END_TAG        0x0400000000008000UL    /* an empty REGLIST tag with EOP */
 
 extern int D_003C1180;                  /* screen width */
 extern int D_003C118C;                  /* screen height */
@@ -113,5 +141,8 @@ extern int D_00586B80;                  /* GS window y of the screen's top row *
 int func_00309D40(int w);
 
 void PushEntryAtField10000_299868(char *ctx, long reg, long data);
+
+/* Write kind's ALPHA_1 value and the register number at *pp (002fa4f0.c). */
+void func_002FA4F0(unsigned char **pp, unsigned char kind);
 
 #endif
