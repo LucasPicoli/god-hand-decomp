@@ -29,7 +29,7 @@ cCollisionScroll *func_0012E5C8(cCollisionScroll *self) {
     self->layers = 0;
     self->groups = 0;
     self->entries = 0;
-    self->unk0C = 0;
+    self->verts = 0;
     self->cells = 0;
     self->index = 0;
     self->firstBody = 0;

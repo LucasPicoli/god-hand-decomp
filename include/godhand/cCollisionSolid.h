@@ -223,6 +223,8 @@ void func_00135348(cVec *out, cVec *center, cVec *a, cVec *b, cVec *c);
 /* Nonzero when the sphere at center with radius touches triangle a, b, c; on a
  * hit, copies the closest point on the triangle into hit if hit is non-null. */
 int SphereTriangle(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *hit);
+/* The same for the quad a b c d, tested as the triangles a b d and b c d (00135d50.c). */
+int SphereSquare(cVec *center, float radius, cVec *a, cVec *b, cVec *c, cVec *d, cVec *hit);
 /* 1 when pt, a point on the plane of the triangle with corners tri[0], tri[1] and tri[2], lies
  * inside it, or when the test that fails is within 1e-6 of 0; else 0. */
 int func_00136030(cVec *tri, cVec *pt);
@@ -232,6 +234,9 @@ int func_00135EC8(void *a0, void *a1, void *a2, void *a3, void *a4);
 /* func_00136458: 1 when the segment p0..p1 crosses triangle tri against its normal; the crossing
  * point goes to out when given. */
 int func_00136458(cVec *p0, cVec *p1, cVec *tri, cVec *out);
+/* func_00135EC8 then func_001361A0: 1 when the segment a0..a1 crosses the quad shape, whose
+ * normal is a3; the crossing point goes to out when given (001365b8.c). */
+int HitProbe_probeHitPoint(void *a0, void *a1, void *shape, void *a3, float *out);
 /* 1 when the capsule a0..a1 (radius r0, length len0) and the capsule b0..b1
  * (radius r1, length len1) touch, else 0 (002bc0f8.c; void *: 002bbdb8.c:135 and
  * 002bc470.c:94 pass byte frames and float pointers). */
