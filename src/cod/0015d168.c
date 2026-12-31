@@ -17,8 +17,8 @@ static __inline__ void stSet(GsAdSt *st, float s, float t)
 /* Queue a textured sprite over the two corners v[0] and v[1]. tex is uploaded at
  * tbp and cbp; cfg, when not 0, sets the texel window, the edge cuts and TEST.
  * Returns the packet, or 0 when the heap is full or the file kind is 3. */
-__attribute__((section(".text.func_0015D168")))
-void *func_0015D168(cScrVtx *v, unsigned int color, int arg2, void *tex, unsigned int tbp,
+__attribute__((section(".text.Gp_draw_texSprite")))
+void *Gp_draw_texSprite(cScrVtx *v, unsigned int color, int arg2, void *tex, unsigned int tbp,
                     int cbp, cScrTexCfg *cfg, int kind, int prio)
 {
     sceVu0IVECTOR xy[2];
@@ -55,7 +55,7 @@ void *func_0015D168(cScrVtx *v, unsigned int color, int arg2, void *tex, unsigne
         return 0;
     }
     pkt->dmaTag = 0x1000000D;
-    pkt->vifFlush = 0x11000000;
+    pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x5000000D;
     pkt->envTag[0] = 0x1000000000000006;
     pkt->envTag[1] = 0xE;
@@ -97,8 +97,8 @@ void *func_0015D168(cScrVtx *v, unsigned int color, int arg2, void *tex, unsigne
     pkt->st1.s = 1.0f;
     pkt->st1.t = 1.0f;
     pkt->st1.addr = GS_ST;
-    pkt->endTag = 0x70000000;
-    pkt->endVifFlush = 0x11000000;
+    pkt->endTag = DMATAG_END;
+    pkt->endVifFlush = VIF_FLUSH;
     pkt->endVifNop = 0;
     if (cfg != 0) {
         if (cfg->mode & SCR_TEX_RECT) {
