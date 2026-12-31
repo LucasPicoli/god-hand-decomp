@@ -73,7 +73,8 @@ void func_00114608(void *a0)
         if (s1->seqFlags & 0x100) {
             if (*(int *)((char *)s1 + 0x15B4) != 0) {
                 if (*(int *)((char *)s1 + 0x165C) == 0)
-                    *(int *)((char *)s1 + 0x165C) = func_00125048(s1);
+                    /* (pl00 *): s1 is the player; (int): the entry is kept as a word */
+                    *(int *)((char *)s1 + 0x165C) = (int)func_00125048((pl00 *)s1);
                 if (*(int *)((char *)s1 + 0x15B0) != 0) {
                     *(int *)((char *)s1 + 0x15B0) = *(int *)((char *)s1 + 0x15B0) - 1;
                     if (*(int *)((char *)s1 + 0x161C) == 0)
