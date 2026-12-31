@@ -4283,6 +4283,7 @@ func_002A3930 = 0x002A3930; // type:func
 func_002A4950 = 0x002A4950; // type:func
 func_002A4970 = 0x002A4970; // type:func
 func_002A4B88 = 0x002A4B88; // type:func
+func_002A4BA0 = 0x002A4BA0; // type:func
 cFont_setTextureAddr = 0x002A4CB0; // type:func reflection
 DebugView_printShown = 0x002A4DF8; // type:func
 cFont_setDrawState = 0x002A4E58; // type:func
