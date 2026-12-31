@@ -35,10 +35,12 @@ void *Gp_draw_texSprite(struct cScrVtx *v, unsigned int color, int arg2, void *t
 
 /* Queue a textured sprite over the two corners v[0] and v[1] from a kind-0 TIM2
  * file, with the UV rectangle in cfg; returns the packet, or 0 when the heap is
- * full. cScrSpriteDraw_drawTex passes D_003C11B0 as tbp and its own colorNo and
- * fontNo. */
-void *func_0015D6E8(struct cScrVtx *v, unsigned int color, int arg2, void *tex, int tbp,
-                    int cbp, struct cScrTexCfg *cfg, int kind, int prio);
+ * full. cScrSpriteDraw_drawTex calls it when the file starts with TIM2 magic
+ * (jal at 0x2C5E2C) and passes D_003C11B0 as tbp and its own colorNo and fontNo.
+ * tbp is unsigned, as on the twin Gp_draw_texSprite. func_0015E0A0 takes int tbp
+ * (tim2.h); the unsigned argument still matches. arg2 is not read. */
+void *Gp_draw_tim2Sprite(struct cScrVtx *v, unsigned int color, int arg2, void *tex,
+                    unsigned int tbp, int cbp, struct cScrTexCfg *cfg, int kind, int prio);
 
 /* Queue a flat sprite over the corners v[0] and v[1] in the packed colour color,
  * with cfg's texel window and TEST value when cfg asks for them; kind and prio
