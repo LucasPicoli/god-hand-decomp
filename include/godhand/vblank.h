@@ -10,4 +10,7 @@ extern int D_00753D84;
 /* The packet the handler sends to GIF (0x1000 bytes). */
 extern char D_00752D80[];
 
+/* The end-of-frame display: builds that packet (0030b870.c); half != 0 draws one field. */
+void func_0030B870(int half);
+
 #endif /* GODHAND_VBLANK_H */

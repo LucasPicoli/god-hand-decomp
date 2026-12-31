@@ -2,9 +2,8 @@
 
 #include "godhand/gsPacket.h"
 #include "godhand/cFilterTag.h"
+#include "godhand/globals.h"
 
-extern unsigned char D_003C3CC8;        /* overlay texture base, TEX0 tbp */
-extern unsigned char D_003C3CC9;        /* overlay texture pixel format, TEX0 psm */
 extern int D_003C11C0;                  /* log2 of the overlay texture height, TEX0 th */
 
 /* Filter pass: draw the overlay texture over the work buffer as a full-screen

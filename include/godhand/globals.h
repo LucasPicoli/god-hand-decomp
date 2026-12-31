@@ -150,6 +150,11 @@ extern int D_003C0530[];
 extern unsigned char D_003C0548[3]; /* flags of the three event stages already done */
 extern char D_003C0550[];
 extern float D_003C1190; /* quad bottom edge */
+/* Screen settings func_0030B870 writes, full screen / one field. */
+extern int D_003C1198;                  /* 512 / 256 */
+extern float D_003C119C;                /* 512.0 / 256.0 */
+extern float D_003C11A0;                /* 256.0 / 128.0 */
+extern int D_003C11C4;                  /* 448; written for the full screen only */
 extern int D_003C238C;
 extern unsigned short D_003C23A8; /* the wait length the last 0x8700 command set */
 extern unsigned D_003C254C; /* the frame colour */
@@ -176,8 +181,11 @@ typedef struct PinnedEnt {
     int idx;
 } PinnedEnt;
 extern PinnedEnt *D_003C3CC4;
+extern unsigned char D_003C3CC8;        /* buffer base: FRAME fbp (0x30BAA0), TEX0 tbp (0029f7d8) */
+extern unsigned char D_003C3CC9;        /* its pixel format */
 extern void *D_00752C38[];               /* two buffers for the pinned data */
 extern int D_003C3CCC;
+extern unsigned char D_003C3CD8;        /* texture v shift per field, 1/16 texel */
 extern int D_003C3CF4;
 extern int D_003C3CF8;
 extern int D_003C3D00;
