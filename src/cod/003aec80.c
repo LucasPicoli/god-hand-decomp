@@ -18,18 +18,9 @@
  ***************************************************************/
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec __i2b (0x003AEC80). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern _Bigint *_Balloc(void *ptr, int k);
 
 __attribute__((section(".text._i2b")))
 _Bigint *_i2b(void *ptr, int i)

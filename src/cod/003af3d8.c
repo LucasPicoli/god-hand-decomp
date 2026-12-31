@@ -18,31 +18,16 @@
  ***************************************************************/
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec _b2d (0x003AF3D8).  Bignum -> double. */
-
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-typedef union { double d; unsigned int i[2]; } U;
-
-extern int func_003AEB38(unsigned int);   /* __hi0bits */
-
-#define Ebits 11
-#define Exp_1 0x3ff00000
 
 __attribute__((section(".text._b2d")))
 double _b2d(_Bigint *a, int *e)
 {
     unsigned int *xa, *xa0, w, y, z;
     int k;
-    U d;
+    union double_union d;
 
     xa0 = a->_x;
     xa = xa0 + a->_wds;

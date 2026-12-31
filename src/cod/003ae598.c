@@ -19,6 +19,7 @@
 #include "godhand/globals.h"
 #include "godhand/criStm.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/newlibMprec.h"
 
 extern int write(int fd, const void *buf, int n);
 
@@ -101,17 +102,6 @@ int ungetc(int c, register FILE *fp)
 }
 
 /* newlib mprec __multadd (0x003AE8F8). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern _Bigint *_Balloc(void *ptr, int k);
-extern void _Bfree(void *ptr, _Bigint *v);
 
 __attribute__((section(".text._multadd")))
 _Bigint *_multadd(void *ptr, _Bigint *b, int m, int a)

@@ -19,21 +19,9 @@
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/globals.h"
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec __pow5mult (0x003AEEC0). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern void _Bfree(void *ptr, _Bigint *v);
-extern _Bigint *_multadd(void *ptr, _Bigint *b, int m, int a);  /* __multadd  */
-extern _Bigint *_i2b(void *ptr, int i);                     /* __i2b      */
-extern _Bigint *_multiply(void *ptr, _Bigint *a, _Bigint *b);    /* __multiply */
 
 #define P5S(p) (*(_Bigint **)((char *)(p) + 0x48))
 

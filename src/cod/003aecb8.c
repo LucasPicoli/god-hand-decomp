@@ -18,22 +18,9 @@
  ***************************************************************/
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec __multiply (0x003AECB8). */
-
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern _Bigint *_Balloc(void *ptr, int k);
-
-#define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)(b), \
-                         ((unsigned short *)a)[0] = (unsigned short)(c), a++)
 
 __attribute__((section(".text._multiply")))
 _Bigint *_multiply(void *ptr, _Bigint *a, _Bigint *b)

@@ -1,7 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 __attribute__((section(".text._Balloc")))
-void *_Balloc(void *a0, int a1)
+_Bigint *_Balloc(void *a0, int a1)
 {
     void *s0;
     int s1;
