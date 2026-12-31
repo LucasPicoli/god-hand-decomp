@@ -6,18 +6,11 @@
 #include "godhand/cEm00Fn.h"
 #include "godhand/rand.h"
 
-extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
-
 #define EMFLAG2_ALWAYS_COUNTER  0x4000000
 #define EMMOVE_NO_COUNTER       0x100
 #define COUNTER_TURN_MAX        2.3561945f
 #define PHASE_COUNTER           0x0A
 #define PHASE_TWIN_COUNTER      0x12
-
-static __inline__ int cDamageTake_getKind(cDamageTake *t)
-{
-    return t->kind;
-}
 
 static __inline__ int Em_rollCounter(cEm00 *self, int kind)
 {

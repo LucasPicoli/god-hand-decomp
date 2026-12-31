@@ -1,5 +1,6 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cOmWeapon.h"
@@ -7,8 +8,6 @@
 #include "godhand/player.h"
 
 /* sn-2.95.3-136 matched TU. */
-
-extern void func_0026ECD0(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 

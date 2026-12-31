@@ -363,6 +363,14 @@ static __inline__ cDamageKind cDamageTake_kind(cDamageTake *take)
     return (cDamageKind)take->kind;
 }
 
+/* The attack kind as an int, for switches on kinds cDamageKind does not name. Retail subtracts the
+ * first case from it in 32 bits (lh, addiu at 0x20B030); switching on the short field itself
+ * subtracts in 16 (lhu, addiu, sll, sra). */
+static __inline__ int cDamageTake_getKind(cDamageTake *take)
+{
+    return take->kind;
+}
+
 /* Hand take to owner and set it up for kind; nothing on the spare. Returns 1. */
 int SetTarget_1FD530(cDamageTake *self, struct cGameObj *owner, int kind);
 

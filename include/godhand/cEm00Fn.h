@@ -59,4 +59,29 @@ void func_002831A0(void *obj);
 /* Set the enemy's timing values for the game level; a1 goes to unk16DC (0026ee40.c). */
 void func_0026EE40(cEm00 *self, int a1, int a2);
 
+/* The first tests of a hit reaction (func_0020A178). Nonzero ends it. */
+int func_0020CD00(cEm00 *self);
+int func_0020D398(cEm00 *self);
+/* 1 after rolling a counter attack as the enemy is hit (0020da18.c). */
+int cEm00_rollCounterOnHit(cEm00 *self);
+/* 1 after putting the enemy in mode 1, phase 0x17, for a wall close behind it (0024bf20.c). */
+int func_0024BF20(cEm00 *self);
+/* Always 0; self is not read. */
+int ReturnZero_20D138(cEm00 *self);
+/* The hit reactions of enemies 0x275 and 0x276, 0x223, and 0x26A. */
+int func_0020DCF0(cEm00 *self);
+int func_0020E480(cEm00 *self);
+int func_0020EF08(cEm00 *self);
+/* Nudges the yaw of parts 1 and 2 (00146978.c). */
+void func_0026A338(char *o);
+/* Once unk16E8 of the enemy a0 passes its limit (a1 nonzero: at once), restarts it and sets the
+ * wait unk16EC by game level (0026ecd0.c). */
+void func_0026ECD0(void *a0, int a1);
+/* 1 for some enemy numbers (00272688.c). */
+int func_00272688(char *a0);
+/* Adds d to unk5B4 of the enemy a0, kept from 0 to 100000 (0015fd18.c). */
+void func_0028ED28(void *a0, int d);
+/* Nonzero when the word at 0x5FC of a0 is. */
+int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
+
 #endif /* GODHAND_CEM00FN_H */

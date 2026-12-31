@@ -1,10 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
-
-extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -1,16 +1,13 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cCamera.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cSnd.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
 #include "godhand/player.h"
 #include "godhand/cCollisionSolid.h"
-
-/* sn-2.95.3-136 matched TU. */
-
-extern void func_0026ECD0(void *a0, int a1);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -47,7 +44,7 @@ __attribute__((section(".text.func_002557F8"))) void func_002557F8(cEm00 *self)
             int gb, w;
             *(int *)(s1 + 0x1710) = 0;
             *(float *)(s1 + 0x5C4) = 0.233999997f;
-            if (func_002740D8(s1) != 0) {
+            if (func_002740D8(self) != 0) {
                 if (irand() & 1) {
                     *(char *)(s1 + 0x17C3) = 1;
                 } else {
@@ -361,7 +358,7 @@ __attribute__((section(".text.func_002557F8"))) void func_002557F8(cEm00 *self)
             char *o;
             int n;
             if (moveMotion(s1) != 0) {
-                if (cEm00_startHitUnitAim(s1) != 0) {
+                if (cEm00_startHitUnitAim(self) != 0) {
                     return;
                 }
                 func_002705D8(s1);
@@ -375,7 +372,7 @@ __attribute__((section(".text.func_002557F8"))) void func_002557F8(cEm00 *self)
             if (n != 0) {
                 *(int *)(s1 + 0x5F0) = n - 1;
             } else {
-                if (cEm00_startHitUnitAim(s1) != 0) {
+                if (cEm00_startHitUnitAim(self) != 0) {
                     return;
                 }
                 func_00262AA8(self);
