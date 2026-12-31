@@ -5,7 +5,6 @@
 
 extern int MWSST_GetStat(MwsfdSlot *s);
 extern void func_00345B38(MwsfdHn *o);
-extern void func_00345F48(MwsfdHn *o, int mode);
 extern void MWSST_Pause(MwsfdSlot *s, int a);
 
 __attribute__((section(".text.func_00348E18")))

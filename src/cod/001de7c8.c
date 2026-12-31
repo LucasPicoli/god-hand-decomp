@@ -10,7 +10,6 @@
 #include "godhand/Poker.h"
 #include "godhand/cVec.h"
 
-extern float *CallThenReturnPlusB0_002B6420_2B61B0(cNode *node);
 extern float *func_002B6328(cNode *node);
 
 #define SLIDE_OFFSET_X  (-0xDC)         /* x offset of the panel when hidden */

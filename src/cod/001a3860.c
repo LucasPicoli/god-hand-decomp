@@ -6,7 +6,6 @@
 
 extern void func_001A34C0(char *a0, int a1, float *a2, float *a3, int groupIdx);
 
-static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
 static __inline__ int getGroupFirst(int g) { return D_00427040[g].first; }
 static __inline__ int getGroupNum(int g) { return D_00427040[g].num; }
 /* idx shifted as unsigned, as retail does (srl); signed: 1 word off. */

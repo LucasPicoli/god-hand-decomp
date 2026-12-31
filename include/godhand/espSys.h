@@ -102,6 +102,37 @@ extern void func_00306FC0(char *self, espMemNode *node);
 
 #define ESP_SPAWN_STRIDE  0x2F0
 
+/* The part of a spawn record that sets up the emitter itself. func_00303A30 copies it whole
+ * (0x303AC0 to 0x303B74). */
+typedef struct espSpawnEmit {
+    char unk00[4];
+    int unk04;                          /* 0x04 the emitter's unk18A is twice this */
+    char unk08[4];
+    float rot[3];                       /* 0x0C the emitter's rotation */
+    char unk18[4];
+    float unk1C[3];                     /* 0x1C */
+    char unk28[0x3C - 0x28];
+    float unk3C[3];                     /* 0x3C */
+    char unk48[4];
+    float unk4C[3];                     /* 0x4C */
+    char unk58[0x6C - 0x58];
+    float trans[3];                     /* 0x6C the emitter's translation */
+    char unk78[4];
+    float unk7C[3];                     /* 0x7C */
+    char unk88[0x98 - 0x88];
+    float dir[3];                       /* 0x98 */
+    float speed;                        /* 0xA4 along dir */
+    float unkA8;                        /* 0xA8 */
+    float unkAC;                        /* 0xAC */
+    /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the
+     * pair as a value and its speed (0x304BC8, 0x30433C). */
+    float radius;                       /* 0xB0 of the circle nodes start on (0x304FC0) */
+    float speedScale;                   /* 0xB4 multiplies espSpawn.speed (0x3050E0) */
+    char unkB8[0xF0 - 0xB8];
+} espSpawnEmit;
+typedef char espSpawnEmit_size_check[sizeof(espSpawnEmit) == 0xF0 ? 1 : -1];
+typedef char espSpawnEmit_dir_check[(int)&((espSpawnEmit *)0)->dir == 0x98 ? 1 : -1];
+
 /* A spawn record: what an emitter spawns, and the settings its nodes keep a pointer to. */
 typedef struct espSpawn {
     unsigned char flags0;               /* 0x000 bit 7: the emitter follows nothing */
@@ -113,7 +144,10 @@ typedef struct espSpawn {
     float speed;                        /* 0x0A0 (0x3050B8) */
     char unk0A4[0xBE - 0xA4];
     signed char lock;                   /* 0x0BE */
-    char unk0BF[0x128 - 0xBF];
+    char unk0BF;
+    unsigned short delay;               /* 0x0C0 the emitter's delay (0x30298C) */
+    unsigned short unk0C2;              /* 0x0C2 the emitter's unk188 */
+    char unk0C4[0x128 - 0xC4];
     unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
     char unk129[0x12E - 0x129];
     unsigned char modelNo;              /* 0x12E (0x2E64D0, 0x2F4408, 0x2F1D98) */
@@ -162,12 +196,9 @@ typedef struct espSpawn {
             unsigned char effect;           /* 0x18F FxModelNode.effect */
         } model;
     } u;
-    char unk194[0x248 - 0x194];
-    /* The next two are named for func_00304F80's emitters; those of table 0x44FC98 step the pair as
-     * a value and its speed (0x304BC8, 0x30433C). */
-    float radius;                       /* 0x248 of the circle nodes start on (0x304FC0) */
-    float speedScale;                   /* 0x24C multiplies speed (0x3050E0) */
-    char unk250[0x28C - 0x250];
+    char unk194[0x198 - 0x194];
+    espSpawnEmit emit;                  /* 0x198 */
+    char unk288[0x28C - 0x288];
     short t32Kind;                      /* 0x28C resource kind of the T32 table (0x2F1B60) */
     unsigned char unk28E;               /* 0x28E nonzero: the seed comes from func_0031D098 */
     char unk28F[0x293 - 0x28F];
@@ -181,8 +212,7 @@ typedef char espSpawn_size_check[sizeof(espSpawn) == ESP_SPAWN_STRIDE ? 1 : -1];
 typedef char espSpawn_dir_check[(int)&((espSpawn *)0)->dir == 0x94 ? 1 : -1];
 typedef char espSpawn_speed_check[(int)&((espSpawn *)0)->speed == 0xA0 ? 1 : -1];
 typedef char espSpawn_espNo_check[(int)&((espSpawn *)0)->espNo == 0x133 ? 1 : -1];
-typedef char espSpawn_radius_check[(int)&((espSpawn *)0)->radius == 0x248 ? 1 : -1];
-typedef char espSpawn_speedScale_check[(int)&((espSpawn *)0)->speedScale == 0x24C ? 1 : -1];
+typedef char espSpawn_emit_check[(int)&((espSpawn *)0)->emit == 0x198 ? 1 : -1];
 typedef char espSpawn_unk28E_check[(int)&((espSpawn *)0)->unk28E == 0x28E ? 1 : -1];
 typedef char espSpawn_eventId_check[(int)&((espSpawn *)0)->eventId == 0x2A0 ? 1 : -1];
 
@@ -324,28 +354,31 @@ void func_00300EF8(EspAnim *node, struct espEmitter *emitter, espSpawn *rec,
                    cEffectParam *param, int no, cGameObj *owner, int t2, int t3, int s0,
                    int s1, int s2, int s3, int s4);
 
-/* The node an emitter rides on. */
-typedef struct espAnchor {
-    char unk00[0x80];
-    float mtx[4][4];                    /* 0x80 world matrix, translation in row 3 */
-} espAnchor;
-
 /* An emitter: one of the 0x100 slots MoveEmitter moves, spawning particles of kind rec->espNo. */
 typedef struct espEmitter {
     cNode base;                         /* 0x000 */
     char unk0F4[0x100 - 0xF4];
     espSpawn *rec;                      /* 0x100 */
-    espAnchor *parent;                  /* 0x104 */
+    cParts *parent;                     /* 0x104 the part or model it rides on */
     cGameObj *owner;                    /* 0x108 */
     int unk10C;                         /* 0x10C */
     int unk110;                         /* 0x110 */
     unsigned int flags;                 /* 0x114 */
     unsigned int flags2;                /* 0x118 */
-    char unk11C[0x180 - 0x11C];
+    float vel[3];                       /* 0x11C emit.dir at length emit.speed */
+    float unk128[3];                    /* 0x128 emit.unk1C */
+    char unk134[0x14C - 0x134];
+    float unk14C[3];                    /* 0x14C emit.unk3C */
+    float unk158[3];                    /* 0x158 emit.unk4C */
+    float unk164[3];                    /* 0x164 emit.unk7C */
+    char unk170[0x174 - 0x170];
+    float unk174;                       /* 0x174 emit.unkA8 */
+    float unk178;                       /* 0x178 -emit.unkAC */
+    char unk17C[0x180 - 0x17C];
     float time;                         /* 0x180 */
     char unk184[2];
     short delay;                        /* 0x186 frames before it starts */
-    char unk188[2];
+    short unk188;                       /* 0x188 */
     short unk18A;
     short unk18C;                       /* 0x18C */
     unsigned short unk18E;              /* 0x18E */
@@ -355,7 +388,8 @@ typedef struct espEmitter {
     cEffectParam param;
     int seed;                           /* 0x220 func_00300E30 draws a new one for each node */
     unsigned short life;                /* 0x224 0: no limit */
-    char unk226[2];
+    unsigned char unk226;               /* 0x226 the owner's mode (0x30417C) */
+    unsigned char unk227;               /* 0x227 and its phase */
     float age;                          /* 0x228 */
     char unk22C[0x260 - 0x22C];
 } espEmitter;                           /* 0x260, the slots at D_0071B940 */
@@ -372,10 +406,18 @@ void func_002FD078(EspAnim *self);
  * D_00747A14 first for a node on the clock (unless the record has ESP_DATA_PAUSE) and while
  * bit 0x20000 of the system flags is set. */
 void func_002FD530(EspAnim *self);
+/* 1 when the record has the flag. The helper is our guess. */
+static __inline__ int espEmitter_recFlag(espEmitter *self, unsigned int bit)
+{
+    return (self->rec->flags & bit) != 0;
+}
+/* Keep rec, and set the start delay and the word after it from the record and param.unk4D. */
+void func_00302988(espEmitter *self, espSpawn *rec);
 /* Set node up from self's record and a new seed (func_00300EF8). */
 void func_00300E30(espEmitter *self, EspAnim *node);
-/* Set node up, move it to a random point of a circle of radius rec->radius around its translation
- * and set its velocity along that direction and rec->dir[1], at rec->speed * rec->speedScale.
+/* Set node up, move it to a random point of a circle of radius rec->emit.radius around its
+ * translation and set its velocity along that direction and rec->dir[1], at rec->speed *
+ * rec->emit.speedScale.
  * Class espEmitter01's version of func_00300E30 (0x44FD2C, in its vtable D_0044FCF8). */
 void func_00304F80(espEmitter *self, EspAnim *node);
 /* Set the end frame to len frames after the current one: always for mode 1,

@@ -1980,10 +1980,9 @@ int Forward345D58_345D40(int a0, int a1, int a2, int a3) {
     return mwply_StartSj(a0, a1, a2, a3);
 }
 
-extern int func_00345EE0(int a0, int a1, int a2, int a3);
 __attribute__((section(".text.Forward345EE0_345EC8")))
-int Forward345EE0_345EC8(int a0, int a1, int a2, int a3) {
-    return func_00345EE0(a0, a1, a2, a3);
+int Forward345EE0_345EC8(MwsfdHn *mw) {
+    return func_00345EE0(mw);
 }
 
 extern int mwsfrsc_InitVal(int a0, int a1, int a2, int a3);

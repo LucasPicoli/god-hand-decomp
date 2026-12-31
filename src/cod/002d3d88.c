@@ -37,11 +37,11 @@ typedef struct {
 extern void func_003A5DA0(void *dst, void *src, int n);
 extern int mwPlyCalcWorkCprmSfd(void *cp);
 extern void func_002D45B0(cMovieTrack *p, int i);
-extern int func_00343E28(int *cp);
+extern struct MwsfdHn *func_00343E28(int *cp);
 extern int mwPlyFxSetLumiPrm(void *h, int a, int b, int c);
 extern void Obj3260_Tramp_00337C00_D1F0(void);
 extern int func_003481D8(void);
-extern int Forward3428A0_342870(int a0, int a1, int a2);
+extern int Forward3428A0_342870(struct MwsfdHn *a0, int a1, int a2);
 
 __attribute__((section(".text.func_002D3D88")))
 int func_002D3D88(cMovieTrack *p)
@@ -124,7 +124,7 @@ int func_002D3D88(cMovieTrack *p)
         return 0;
     }
     if (p->f28 == 0x31)
-        mwPlyFxSetLumiPrm((void *)p->handle, p->lumi0, p->lumi1, (p->flags >> 4) & 1);
+        mwPlyFxSetLumiPrm(p->handle, p->lumi0, p->lumi1, (p->flags >> 4) & 1);
     if (p->flags < 0) {
         Obj3260_Tramp_00337C00_D1F0();
         n = func_003481D8();

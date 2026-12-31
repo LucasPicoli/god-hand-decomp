@@ -19,7 +19,8 @@ extern int cSnd_BgmEvStart(int a0, int a1, int a2, int a3);
 /* sn-2.95.3-136 */
 
 __attribute__((section(".text.func_002D4B08")))
-void func_002D4B08(void *a0, int a1, int a2, int a3, int t0, int t1)
+void func_002D4B08(cMovieTrack *a0, int a1, int a2, int a3, int t0, int t1,
+                   int unused)  /* func_002D3750 passes the height again (t2, 0x2D3964) */
 {
     int nx;
     int ny;
