@@ -108,11 +108,15 @@ extern int SFD_SetPicUsrBuf(struct SftimHn *hn, unsigned char *buf, int num, int
 /* Nonzero for a B picture (ptype 3) or P picture (ptype 2) that the MPV check finds empty, and
  * counts it. 0 for other types and, without checking, while condition 7 is set. */
 extern int sfmpv_IsEmptyBpic(struct SftimHn *hn, int ptype, SjChunk *ck);
+/* MPV_CheckDelim results. The enum is our guess: with int *found, 5 words of
+ * sfmpv_BsearchDelim differ (0x351354). */
+typedef enum MpvDelim { MPV_DELIM_NONE = 0 } MpvDelim;
+
 /* Search r for a delimiter whose MPV_CheckDelim bits are in mask: its address, or 0.
  * *found gets its bits, 0 when none. */
 extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 /* The same searched from the end. */
-extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, int *found);
+extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);
 /* The bytes of r before p, 0 when p isn't in r. */
 extern int sfmpv_CalcDistance(SfdRbSpan *r, char *p);
 /* 1 when the delimiter at ptr leaves nothing safe to refresh from. */

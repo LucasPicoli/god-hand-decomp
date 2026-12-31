@@ -143,6 +143,8 @@ extern int func_00369FB8(MpvHandle *hn, SjObj *sj);
 
 /* Start codes. */
 extern Sint8 *MPV_SearchDelim(Sint8 *buf, int len, int mask);
+/* The last start code in the n bytes ending at ptr whose bits are in mask (0x351398). */
+extern char *MPV_BsearchDelim(char *ptr, int n, int mask);
 extern int MPV_CheckDelim(unsigned char *b);
 extern unsigned int MPV_GoNextDelimSj(SjObj *sj);
 
