@@ -86,6 +86,17 @@ typedef char cObjSimple_chk_one[COBJSIMPLE_OFS(oneBodyFlag) == 0x4D8 ? 1 : -1];
 typedef char cObjSimple_chk_kage[COBJSIMPLE_OFS(kageObj) == 0x4DC ? 1 : -1];
 typedef char cObjSimple_chk_pendOn[COBJSIMPLE_OFS(pendulumOn) == 0x1390 ? 1 : -1];
 
+/* Limb child index, signed (lw at 0x2B811C). -1 means no child. */
+extern int D_003C2560[8];
+/* Scale when lean or swing is above 0 (lwc1 at 0x2B81E8, 0x2B8224). */
+extern float D_003C2580[8];
+/* Scale when lean or swing is not above 0 (lwc1 at 0x2B81E8, 0x2B8224). */
+extern float D_003C25A0[8];
+/* Low clamp of the swung x (lwc1 at 0x2B8298). */
+extern float D_003C25C0[8];
+/* High clamp of the swung x (lwc1 at 0x2B82C4). */
+extern float D_003C25E0[8];
+
 /* Show the hand meshes for the bend of the hand part (002b6da0.c). */
 void cObjSimple_UpdateHandMesh(cObjSimple *self);
 /* Swing one limb by lean and swing (0x2B7D24). limb is unsigned (sltiu at 0x2B80FC). */
