@@ -259,7 +259,8 @@ typedef struct cEm00 {
     char unk642[2];
     float unk644;                           /* 0x644 HUD bar alpha, faded while unk62C bit 4 */
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
-    char unk649[0x17];
+    char unk649[0x7];
+    cVec barPos;                            /* 0x650 where the HUD bar is (0x28EF6C, 0x28F074) */
     struct cIDBase *barAnim;                /* 0x660 the enemy's HUD bar (0x28F260, 0x28F9AC) */
     char unk664[0xC];
     cEm00Give give[5];                      /* 0x670 the attack volumes, set up by func_002022D0 */
@@ -528,6 +529,8 @@ void func_002714B0(cEm00 *self);
 void func_0026A638(cEm00 *self, int no);
 int func_0025FE30(cEm00 *self, int flags, int force);
 
+/* Place the HUD bar over the enemy, ease barPos toward that point, and draw it. */
+void func_0028EDD0(cEm00 *self);
 /* Place, fade and draw the enemy's HUD bar, barAnim, at pos (0028f108.c, 0028f5b0.c). */
 void func_0028F108(cEm00 *self, cVec *pos);
 void func_0028F5B0(cEm00 *self, cVec *pos);
@@ -601,6 +604,8 @@ typedef char cEm00Atk_size_check[(sizeof(cEm00Atk) == 0x14) ? 1 : -1];
 #define EM00_OFFSET(field) ((int)&((cEm00 *)0)->field)
 
 typedef char cEm00_chk_unk5E0[((int)&((cEm00 *)0)->unk5E0 == 0x5E0) ? 1 : -1];
+typedef char cEm00_chk_barPos[((int)&((cEm00 *)0)->barPos == 0x650) ? 1 : -1];
+typedef char cEm00_chk_barAnim[((int)&((cEm00 *)0)->barAnim == 0x660) ? 1 : -1];
 typedef char cEm00_chk_timerA[((int)&((cEm00 *)0)->timerA == 0x5F0) ? 1 : -1];
 typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
 typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
