@@ -109,7 +109,7 @@ static __inline__ void cEffectParam_init(cEffectParam *p)
     float quat[4];                      /* 0x340 orientation as a quaternion */ \
     char unk350[0x10]; \
     cVec nullRotSpeed;                  /* 0x360 rotation speed of the null part */ \
-    char unk370[0x10]; \
+    cVec motScale;                      /* 0x370 the motion's root scale (func_00158328) */ \
     char unk380[0x10]; \
     char unk390[0x10]; \
     char unk3A0[0xC]; \
