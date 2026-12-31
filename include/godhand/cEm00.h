@@ -443,8 +443,13 @@ typedef struct cEm00 {
     unsigned char unk186B;                  /* 0x186B a scalar byte */
     char unk186C[0x4];
     cEm00Atk atk[2];                        /* 0x1870 attack parameter sets, for func_00260B30 */
-    char unk1898[0xA8];
-    float unk1940;                          /* 0x1940 set to -0.05 by a hit (func_0020A178) */
+    char unk1898[0x8];
+    /* 0x18A0 the last positions of the four part pairs whose sway func_0026F478 computes */
+    cVec swayPos[8];
+    float sway[8];              /* 0x1920 the sway angle of joint 0 to 7 (func_00270160) */
+    /* 0x1940 set to -0.05 by a hit (func_0020A178), added to the sway by func_00270160, cleared by
+     * func_0026F478 */
+    float unk1940;
     char unk1944[0x20];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
      * kinds and cEm00_Release releases with ReleaseObj; 0 for other enemies. */
@@ -456,6 +461,10 @@ typedef struct cEm00 {
     char unk1978[0x8];
 } cEm00;
 
+/* The sway of enemies 0x250 and 0x251 (0026f478.cc). */
+void func_0026F478(cEm00 *self);
+/* Adds the sway rx and ry to joint no (0 to 7) and poses its part. */
+void func_00270160(cEm00 *self, unsigned int no, float rx, float ry);
 /* Starts the hit volume of the current attack; the kind of the atk[] set in use picks the setup. */
 void func_00260B30(cEm00 *self);
 /* When self is enemy 0x21F: enter another at its position; kind (0 to 4) picks the byte at 0x30 of
