@@ -11,7 +11,6 @@ extern void MWSFTAG_InitTagInf(MwsfdHn *);
 extern void Obj0000_Init_Fields_B4_B8_BC_Entries(MwsfdHn *);
 extern void func_00345D10(MwsfdHn *);
 extern void func_00345AF8(MwsfdHn *);
-extern void func_00345F48(MwsfdHn *, int);
 extern void MWSST_Pause(char *, int);
 extern void MWSST_StartSj(char *);
 

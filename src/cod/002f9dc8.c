@@ -7,6 +7,7 @@
 #include "godhand/cNode.h"
 #include "godhand/mtx.h"
 #include "godhand/espNodeFn.h"
+#include "godhand/espSys.h"
 
 
 /* sn-2.95.3-136 */
@@ -52,18 +53,15 @@ void func_002F9DC8(char *p)
 }
 
 __attribute__((section(".text.func_00302988")))
-void func_00302988(char *p, char *q) {
+void func_00302988(espEmitter *self, espSpawn *rec) {
     unsigned short t;
-    int b;
 
-    *(char **)(p + 0x100) = q;
-    *(short *)(p + 0x186) =
-        *(unsigned short *)(q + 0xC0) + *(unsigned char *)(p + 0x1ED);
-    t = *(unsigned short *)(q + 0xC2);
-    *(short *)(p + 0x188) = t;
+    self->rec = rec;
+    self->delay = rec->delay + self->param.unk4D;
+    t = rec->unk0C2;
+    self->unk188 = t;
     if ((short)t > 0) {
-        b = *(unsigned char *)(p + 0x1ED);
-        *(short *)(p + 0x188) = t + b;
+        self->unk188 = t + self->param.unk4D;
     }
 }
 

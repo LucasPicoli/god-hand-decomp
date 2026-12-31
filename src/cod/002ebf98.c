@@ -1,12 +1,10 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/cNode.h"
 #include "godhand/cFxTrail.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
-
-
-extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 
 #define SEG(base, i)  ((FxTrailSeg *)((base) + ((i) << 6)))
 #define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */

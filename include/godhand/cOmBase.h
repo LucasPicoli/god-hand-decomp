@@ -88,6 +88,13 @@ void cOmBase_tickModeTableSkip381(cOmBase *self);
 /* Nonzero when the object can be picked up (0014ff00.c). */
 long func_001B79E0(cOmBase *self);
 
+/* The part count. A helper is our guess: its unsigned char result is what makes retail compute the
+ * compare with it apart from another one with partNum itself (0x303FB4 in func_00303A30). */
+static __inline__ unsigned char getPartNum(cOmBase *b)
+{
+    return b->partNum;
+}
+
 /* Child number idx of an object, or 0 when idx is out of range. Writes the
  * child count to *frame, a dead store that retail keeps at the bottom of the
  * stack frame. */

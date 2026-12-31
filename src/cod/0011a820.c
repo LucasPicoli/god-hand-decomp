@@ -18,7 +18,6 @@ extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, fl
 extern unsigned int D_00747A84;
 extern char D_00580D40[];
 extern int FindEntryValue_1FF9C0(char *table, char *name, int *size, char *key);
-extern void mwPlyStartAfs(int handle, int a1, int found);
 
 extern CustomIDSlotTbl D_0042B5D0;             /* element number for each of the five slots */
 

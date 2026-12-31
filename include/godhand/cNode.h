@@ -68,6 +68,8 @@ void func_002B5EC0(char *n);
 void func_002B5D58(void *arg, void *parent);
 /* Child n, counted from the first. */
 void *func_002B5E90(void *obj, int n);
+/* Update the node's world matrix and return it (0x2B61B0, 00200cb0.c). */
+float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 /* *a0 = node a1's world scale (func_002B6080) or rotation (func_002B60D0),
  * read from its updated world matrix. Both return a0. */
 void *func_002B6080(void *a0, void *a1);

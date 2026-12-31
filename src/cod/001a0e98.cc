@@ -15,13 +15,11 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 
-/* A helper, not self->base.partNum in the loop test: the plain read is
- * 353 words against retail's 339. */
-static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
-
 /* cOm46's setup: a give box on the body (group 2), two take boxes with 1 hit
  * point each, layers 0..2 shown and 0x40..0x42 hidden, groups 3..5 detached,
- * and group 5's parts placed relative to group 2. Returns 1. */
+ * and group 5's parts placed relative to group 2. Returns 1.
+ * getPartNum(), not self->base.partNum in the loop test: the plain read is
+ * 353 words against retail's 339. */
 __attribute__((section(".text.func_001A0E98")))
 int func_001A0E98(cOmBreakPart20 *self)
 {

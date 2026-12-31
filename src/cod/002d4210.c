@@ -7,8 +7,7 @@ int func_002D4210(cMovieTrack *track)
 {
     int result = 0;
     if (track->handle != 0) {
-        /* cMovieTrack.handle holds the player's MwsfdHn pointer as an int. */
-        result = mwPlyGetStat((MwsfdHn *)track->handle);
+        result = mwPlyGetStat(track->handle);
         track->status = result;
     }
     return result;

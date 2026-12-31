@@ -42,7 +42,7 @@ typedef struct espSpawnVt {
 cObj *getEventObjPtr(unsigned int id);
 /* Take an emitter of that kind from the pool; 0 when none is free. Assembly. */
 espEmitter *func_00300458(int kind);
-/* Set the emitter up for one record; 0 on failure. Assembly. */
+/* Set the emitter up for one record; 0 when the part it asks for doesn't exist (00303a30.cc). */
 int func_00303A30(espEmitter *h, espSpawn *rec, cObj *obj, cObj *follow, cEffectParam *param,
                   int kind, int handle, unsigned short id);
 /* Return an emitter to the pool (002909b8.c). */

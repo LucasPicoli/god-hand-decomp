@@ -23,7 +23,6 @@ extern void Ring_stepToAccepted(void *p);
 extern int cSnd_SeFadeOut(cSnd *self, int handle, short fade);
 extern char D_00603A40[];
 extern void cNode_clearActiveRecursive(void *self);
-extern int CallThenReturnPlusB0_002B6420_2B61B0(void *parent);
 extern void BlendWork_copyShortTable(void *self, void *src, short num);
 extern void BlendWork_copyTable(void *self, void *src, short num);
 extern void func_001451A0(void *self, void *src, short num);
@@ -69,7 +68,7 @@ void cNode_setTranslationFromWorld(void *self, float *pos)
     parent = func_002B5E50(self);
     if (parent != 0) {
         /* (float *): frame is a cVec array here; MtxInverse takes a float * */
-        MtxInverse((float *)frame, (void *)CallThenReturnPlusB0_002B6420_2B61B0(parent));
+        MtxInverse((float *)frame, CallThenReturnPlusB0_002B6420_2B61B0(parent));
         vec = &frame[5];
     } else {
         VU0_VMOVE_XYZW(4, 0);

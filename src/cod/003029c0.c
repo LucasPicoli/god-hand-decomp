@@ -33,17 +33,11 @@ typedef struct espEmitVt {
 } espEmitVt;
 
 extern void func_00302918(int *a0);
-extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void *PullEsp(int a0);
 extern int func_002B5E58(void *self);
 extern void func_002B5CF0(void *a0, void *a1);
 extern int func_002B5E50(void *a0);
 extern int func_003035D0(espEmitter *self);
-
-static __inline__ int espEmitter_recFlag(espEmitter *self, unsigned int bit)
-{
-    return (self->rec->flags & bit) != 0;
-}
 
 /* An effect emitter's frame: follow its owner, place itself, count its age
  * and emit the particles due this frame. */
@@ -82,7 +76,8 @@ void func_003029C0(espEmitter *self)
             if (self->parent != 0) {
                 if (self->rec->flags & 0x400000) {
                     MtxCopy(m, self->owner->mtx);
-                    cVec_set4(&v, self->parent->mtx[3][0], self->parent->mtx[3][1], self->parent->mtx[3][2], 1.0f);
+                    cVec_set4(&v, self->parent->mtx[12], self->parent->mtx[13],
+                              self->parent->mtx[14], 1.0f);
                     m[3][0] = v.x;
                     m[3][1] = v.y;
                     m[3][2] = v.z;
@@ -94,7 +89,7 @@ void func_003029C0(espEmitter *self)
                 MtxMultiply(&rm[0].x, tm[0], &rm[0].x);
                 MtxMultiply(m[0], m[0], &rm[0].x);
             } else {
-                MtxCopy(m, (void *)CallThenReturnPlusB0_002B6420_2B61B0((int)self));
+                MtxCopy(m, CallThenReturnPlusB0_002B6420_2B61B0(self));
             }
             VU0_SQC2_VF0_MEM(&v, 0);
             func_00147C88(&v, m, 0);

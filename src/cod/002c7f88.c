@@ -5,6 +5,8 @@
 
 #include "godhand/fileBuf.h"
 #include "godhand/gsPacket.h"
+#include "godhand/cMovie.h"
+#include "godhand/mwsfPlay.h"
 
 __attribute__((section(".text.func_002C7F88")))
 int func_002C7F88(unsigned char *p){unsigned int v;if(p==0)return 0;v=p[0]|(p[1]<<8)|(p[2]<<16)|(p[3]<<24);return (v^0x514553)==0;}
@@ -37,12 +39,12 @@ cSndBgmNode *cSnd_FindBgmNode(cSnd *self, int bank, int reqNo)
 
 /* sn-2.95.3-136 */
 __attribute__((section(".text.func_002D42B0")))
-int func_002D42B0(char *p)
+int func_002D42B0(cMovieTrack *track)
 {
-    if (*(int *)p == 0) {
+    if (track->handle == 0) {
         return 0;
     }
-    return *(int *)(*(char **)(p + 0x8) + 0x24);
+    return track->work->scaledB;
 }
 
 __attribute__((section(".text.func_002D65F8")))

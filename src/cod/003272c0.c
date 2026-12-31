@@ -36,7 +36,6 @@ extern int SprMem_save(int scratchpadOffset, int byteCount, void *destination);
 extern void MWDMA_WaitEnd(int a0);
 extern int SprMem_restore(void *source, int byteCount, int scratchpadOffset);
 extern void func_00345B38(void *a0);
-extern void func_00345F48(void *a0, int a1);
 extern void sfbuf_PeekChunk(void *buf, int a1, void *out0, void *out1);
 extern int D_00766CE8[];
 extern void MPS_GetPackHd(int a0, int *a1);

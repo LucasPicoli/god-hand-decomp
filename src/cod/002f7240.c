@@ -3,13 +3,12 @@
 /* cFxPartTrail_setupWide: cFxPartTrail setup for the two-row wide trail: colour, part lookup,
  * segment buffers and per-segment weights. */
 /* sn-2.95.3-136 candidate. */
+#include "godhand/cNode.h"
 #include "godhand/cFxTrail.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
-
-extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 
 #define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
 #define FXTRAIL_K68   1L

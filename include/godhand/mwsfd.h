@@ -203,7 +203,23 @@ extern int Forward345250_344F18(MwsfdHn *mw);
 extern int MWSFD_GetTotalFrmNum(MwsfdHn *mw);
 extern int MWSFD_IsColAdjFile(MwsfdHn *mw, int no);
 extern int MWSFD_GetFxType(MwsfdHn *mw, int no);
+struct MwsfPlayRec;                     /* mwsfPlay.h */
 extern int mwPlyGetStat(MwsfdHn *mw);
+extern void mwPlyStartAfs(MwsfdHn *mw, int patid, int fid);
+extern void mwPlySetOutVol(MwsfdHn *mw, int vol);
+/* Get the next frame into inf; 1 when there is one (003447a8.c). */
+extern int func_003447A8(MwsfdHn *mw, int *size, struct MwsfPlayRec *inf);
+/* Give frame no back to the player (00344e88.c). */
+extern int mwPlyRelFrm(MwsfdHn *mw, int no);
+/* Stop the player (0032ef00.c). */
+extern int func_00345EE0(MwsfdHn *mw);
+extern void func_00345F48(MwsfdHn *mw, int sw);
+/* MWSFSFX_SetOutBufSize with a last argument of 0. */
+extern int Forward347218_3471F0(MwsfdHn *mw, int pitch, int h);
+/* Convert the frame frm into dst through the handle's SFX. */
+extern void func_003498E8(MwsfdHn *mw, struct MwsfPlayRec *frm, void *dst);
+/* func_00349988 with the frame's a0C and a10 as the size. */
+extern int Forward349988_349960(MwsfdHn *mw, struct MwsfPlayRec *frm, void *dst);
 extern int func_003468B8(MwsfdHn *mw);
 extern void func_00346968(MwsfdHn *mw, int *time, int *tunit);
 extern void MWSFPLY_RecordFname(MwsfdHn *mw, const char *fname);

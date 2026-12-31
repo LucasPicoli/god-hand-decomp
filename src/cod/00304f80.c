@@ -6,7 +6,8 @@
 #include "godhand/sceVu0.h"
 
 /* Sets node up with func_00300E30, moves it to a random point of a circle around its translation
- * (the record's radius) and sends it off that way, with the record's own y, at speed * speedScale.
+ * (the record's emit.radius) and sends it off that way, with the record's own y, at speed
+ * times emit.speedScale.
  * A direction of length 0 gives no velocity (0x30506C).
  * What matches, with the distance without it: the pointer tmpp (10 words differ, of 114), and the
  * locals r (113 for 114 instructions), rec (115 for 114) and s (6 words differ). */
@@ -25,7 +26,7 @@ void func_00304F80(espEmitter *self, EspAnim *node)
     espSpawn *rec;
 
     func_00300E30(self, node);
-    r = self->rec->radius;
+    r = self->rec->emit.radius;
     MtxInitRotY(mtx, fRand1_1() * 3.1415927f);
 
     cVec_set4(&dir, 0.0f, 0.0f, r, 1.0f);
@@ -47,7 +48,7 @@ void func_00304F80(espEmitter *self, EspAnim *node)
     CVEC_COPY(unit, tmpp);
     CVEC_MUL_SCALAR(unit, s);
     CVEC_COPY(center, &unit);
-    s = rec->speedScale;
+    s = rec->emit.speedScale;
     CVEC_COPY(unit, &center);
     CVEC_MUL_SCALAR(unit, s);
     CVEC_COPY(ret, &unit);

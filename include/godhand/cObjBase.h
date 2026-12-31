@@ -54,7 +54,7 @@ typedef struct cEffectParam {
     int unk44;                          /* 0x44 */
     int flags;                          /* 0x48 EFFECT_PARAM_* */
     signed char unk4C;                  /* 0x4C -1 */
-    char unk4D;
+    unsigned char unk4D;                /* 0x4D (lbu 0x30298C) */
     char unk4E;
     unsigned char unk4F;                /* 0x4F 0xFF */
     int unk50;                          /* 0x50 */
@@ -63,7 +63,8 @@ typedef struct cEffectParam {
     short unk70;                        /* 0x70 */
     short unk72;                        /* 0x72 */
     unsigned char unk74;                /* 0x74 (lbu 0x30672C) */
-    char unk75[3];
+    unsigned char unk75;                /* 0x75 (lbu 0x303F60) */
+    short unk76;                        /* 0x76 (lhu 0x303F68) */
     int unk78;                          /* 0x78 */
     char unk7C[4];
 } cEffectParam;                         /* 0x80 */

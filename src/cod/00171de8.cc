@@ -33,8 +33,6 @@ extern const cCollBoxFaces D_00420E30;
 
 #define BREAKCOLL_HP 200
 
-static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
-
 /* Setup: a take box on the body (group 2, 1 hit point), 200 hits, a
  * collision box of the base size plus 0.1, layers 0 and 1 shown and 0x40 and
  * 0x41 hidden, the parts rebuilt, and groups 2 and 3 detached from their

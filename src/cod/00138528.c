@@ -26,21 +26,23 @@ void InitStateBytes_2478B8(unsigned char *a0) {
 }
 
 __attribute__((section(".text.StoreMotionParams_2609E0")))
-void StoreMotionParams_2609E0(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10) {
-    *(int*)((char *)self+0x1874) = time;
-    *(int*)((char *)self+0x1870) = kind;
-    *(int*)((char *)self+0x1878) = dmgKind;
-    *(int*)((char *)self+0x187C) = unk0C;
-    *(short*)((char *)self+0x1880) = unk10;
+void StoreMotionParams_2609E0(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+        short unk10) {
+    self->atk[0].power = power;
+    self->atk[0].kind = kind;
+    self->atk[0].dmgKind = dmgKind;
+    self->atk[0].unk0C = unk0C;
+    self->atk[0].unk10 = unk10;
 }
 
 __attribute__((section(".text.Set_Fields_1884_1894_2609F8")))
-void Set_Fields_1884_1894_2609F8(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10) {
-    *(int*)((char *)self+0x1888) = time;
-    *(int*)((char *)self+0x1884) = kind;
-    *(int*)((char *)self+0x188C) = dmgKind;
-    *(int*)((char *)self+0x1890) = unk0C;
-    *(short*)((char *)self+0x1894) = unk10;
+void Set_Fields_1884_1894_2609F8(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+        short unk10) {
+    self->atk[1].power = power;
+    self->atk[1].kind = kind;
+    self->atk[1].dmgKind = dmgKind;
+    self->atk[1].unk0C = unk0C;
+    self->atk[1].unk10 = unk10;
 }
 
 __attribute__((section(".text.ClearFields_1614D0")))
@@ -202,17 +204,17 @@ void Forward33B790_340AE8(const char *msg) {
     SVM_CallErr1(msg);
 }
 
-/* writes both the StoreMotionParams_2609E0 and Set_Fields_1884_1894_2609F8 field blocks. */
 __attribute__((section(".text.StoreMotionParamsBoth_2609A8")))
-void StoreMotionParamsBoth_2609A8(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10) {
-    *(int*)((char *)self+0x1874) = time;
-    *(int*)((char *)self+0x1870) = kind;
-    *(int*)((char *)self+0x1878) = dmgKind;
-    *(int*)((char *)self+0x187C) = unk0C;
-    *(short*)((char *)self+0x1880) = unk10;
-    *(int*)((char *)self+0x1888) = time;
-    *(int*)((char *)self+0x1884) = kind;
-    *(int*)((char *)self+0x188C) = dmgKind;
-    *(int*)((char *)self+0x1890) = unk0C;
-    *(short*)((char *)self+0x1894) = unk10;
+void StoreMotionParamsBoth_2609A8(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+        short unk10) {
+    self->atk[0].power = power;
+    self->atk[0].kind = kind;
+    self->atk[0].dmgKind = dmgKind;
+    self->atk[0].unk0C = unk0C;
+    self->atk[0].unk10 = unk10;
+    self->atk[1].power = power;
+    self->atk[1].kind = kind;
+    self->atk[1].dmgKind = dmgKind;
+    self->atk[1].unk0C = unk0C;
+    self->atk[1].unk10 = unk10;
 }

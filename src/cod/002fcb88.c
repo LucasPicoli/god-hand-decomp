@@ -6,7 +6,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
 
-extern float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 
 /* When the countdown has run out, turns the node's velocity (and its acceleration, when accelFlag
  * says so) by the parent's world matrix, then detaches the node from the parent. */

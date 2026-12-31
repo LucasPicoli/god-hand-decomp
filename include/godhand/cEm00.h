@@ -37,6 +37,16 @@ typedef struct cEm00Give {
     int colIdx;
 } cEm00Give;
 
+/* One of the enemy's two attack parameter sets. func_00260B30 reads atk[1] when bit 0x2
+ * of seqFlags is set and atk[0] when only bit 0x1 is (0x260B78 to 0x260BA8). */
+typedef struct cEm00Atk {
+    int kind;                       /* 0x00 picks the hit volumes' setup (table D_00443FF0) */
+    int power;                      /* 0x04 stored in the give's power once scaled (0x260E04) */
+    int dmgKind;                    /* 0x08 stored in the give's attack kind (0x260DFC) */
+    int unk0C;                      /* 0x0C stored in the give's unk40 (0x260D08) */
+    short unk10;                    /* 0x10 stored in the give's unk44 (0x260D04) */
+} cEm00Atk;
+
 #define EM_NO_WEAPON_HOLDER  0x211    /* emNo of the enemy that holds heldWeapon[] */
 #define EM_NO_TWIN_A         0x220
 #define EM_NO_TWIN_B         0x221
@@ -418,7 +428,8 @@ typedef struct cEm00 {
     unsigned char unk186A;                  /* 0x186A */
     unsigned char unk186B;                  /* 0x186B a scalar byte */
     char unk186C[0x4];
-    char unk1870[0xF4];
+    cEm00Atk atk[2];                        /* 0x1870 attack parameter sets, for func_00260B30 */
+    char unk1898[0xCC];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
      * kinds and cEm00_Release releases with ReleaseObj; 0 for other enemies. */
     struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */
@@ -429,18 +440,21 @@ typedef struct cEm00 {
     char unk1978[0x8];
 } cEm00;
 
-/* Starts the hit volume of the current attack; the kind word at 0x1870 picks the setup. */
+/* Starts the hit volume of the current attack; the kind of the atk[] set in use picks the setup. */
 void func_00260B30(cEm00 *self);
 /* When self is enemy 0x21F: enter another at its position; kind (0 to 4) picks the byte at 0x30 of
  * the entry data, 0x12 to 0x16 (00260890.c). */
 void func_00260890(cEm00 *self, int kind);
 /* 1, and sets unk1864, when one of the linked hit records' attackers is the player. */
 int CheckSlotsShort2FEAndSetByte1864_262A10(cEm00 *self);
-/* Fills both attack parameter sets (0x1870 and 0x1884) with the same values. */
-void StoreMotionParamsBoth_2609A8(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10);
-/* The first and the second half of StoreMotionParamsBoth_2609A8. */
-void StoreMotionParams_2609E0(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10);
-void Set_Fields_1884_1894_2609F8(cEm00 *self, int time, int kind, int dmgKind, int unk0C, short unk10);
+/* Fills both attack parameter sets, atk[0] and atk[1], with the same values. */
+void StoreMotionParamsBoth_2609A8(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+                                  short unk10);
+/* atk[0] alone and atk[1] alone. */
+void StoreMotionParams_2609E0(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+                              short unk10);
+void Set_Fields_1884_1894_2609F8(cEm00 *self, int power, int kind, int dmgKind, int unk0C,
+                                 short unk10);
 /* The next three take any enemy: callers pass cEm00s and their 0x740 and
  * 0x744 children, which for kind 0x264 are a cEm63 and a cEm66. */
 /* Starts the motion pair index of the enemy resource. */
@@ -549,6 +563,7 @@ static __inline__ void Em_endFlinchDown(cEm00 *self)
 }
 
 typedef char cEm00_size_check[(sizeof(cEm00) == 0x1980) ? 1 : -1];
+typedef char cEm00Atk_size_check[(sizeof(cEm00Atk) == 0x14) ? 1 : -1];
 /* The offset of a cEm00 field, for the vu0.h macros that take a base and an offset. */
 #define EM00_OFFSET(field) ((int)&((cEm00 *)0)->field)
 
@@ -562,6 +577,7 @@ typedef char cEm00_chk_unk73C[((int)&((cEm00 *)0)->unk73C == 0x73C) ? 1 : -1];
 typedef char cEm00_chk_subA[((int)&((cEm00 *)0)->subA == 0x740) ? 1 : -1];
 typedef char cEm00_chk_unk754[((int)&((cEm00 *)0)->unk754 == 0x754) ? 1 : -1];
 typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
+typedef char cEm00_chk_atk[((int)&((cEm00 *)0)->atk == 0x1870) ? 1 : -1];
 typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
 typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
 typedef char cEm00_chk_clothPen[((int)&((cEm00 *)0)->clothPen == 0x1860) ? 1 : -1];

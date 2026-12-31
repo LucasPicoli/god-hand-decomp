@@ -5,6 +5,8 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cOmBase.h"
 #include "godhand/StageBuf.h"
+#include "godhand/mwsfd.h"
+#include "godhand/mwsfPlay.h"
 
 __attribute__((section(".text.ClearBytesAt74And79To7C_13C618")))
 void ClearBytesAt74And79To7C_13C618(char *a0) {
@@ -232,7 +234,9 @@ void Forward35FB88_346C30(int a0) {
 }
 
 __attribute__((section(".text.Forward347218_3471F0")))
-int Forward347218_3471F0(int a0, int a1, int a2){ return MWSFSFX_SetOutBufSize(a0, a1, a2, 0); }
+int Forward347218_3471F0(MwsfdHn *mw, int pitch, int h){
+    return MWSFSFX_SetOutBufSize(mw, pitch, h, 0);
+}
 
 __attribute__((section(".text.Forward33BEC0_3489F0")))
 int Forward33BEC0_3489F0(void){ return SVM_Finish(); }
@@ -275,8 +279,8 @@ int Forward349590_349578(void *hn) {
 }
 
 __attribute__((section(".text.Forward349988_349960")))
-int Forward349988_349960(int a0, int a1, int a2, int a3) {
-    return func_00349988(a0, a1, a2, 0, 0, *(int*)((char*)a1 + 0xC), *(int*)((char*)a1 + 0x10));
+int Forward349988_349960(MwsfdHn *mw, MwsfPlayRec *frm, void *dst) {
+    return func_00349988(mw, frm, dst, 0, 0, frm->a0C, frm->a10);
 }
 
 __attribute__((section(".text.Forward327D00_349AA0")))

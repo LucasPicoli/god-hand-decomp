@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/adxf.h"
+#include "godhand/cMovie.h"
 
 extern void Forward33E6A8_324880(void);
 extern int Forward33E6B0_324898(void);
 extern void MWSST_SetIfTbl(void *a0, int a1);
-extern void Forward345EE0_345EC8(int a0);
 
 /* MATCH via cygnus-2.96. */
 
@@ -30,7 +30,7 @@ int ADXF_GetFnameRangeEx(int ptid, int flid, char *fname, void **dir, int *ofst,
 
 
 __attribute__((section(".text.mwPlyAttachAdx")))
-int mwPlyAttachAdx(int a0, int a1, int a2, int a3)
+int mwPlyAttachAdx(struct MwsfdHn *a0, int a1, int a2, int a3)
 {
     MWSST_SetIfTbl(&D_003EC668, 0);
     Forward345EE0_345EC8(a0);

@@ -12,14 +12,12 @@ extern "C" {
 #include "godhand/cModel.h"
 #include "godhand/cModelFn.h"
 
-/* A helper, not self->base.partNum in the loop test: the plain read is
- * 301 words against retail's 287. */
-static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
-
 /* cOl12's setup: a give box on the body (group 2), a take box on each
  * support (groups 0 and 1) with 1 hit point each, layers 0..2 shown and
  * 0x40..0x42 hidden, the parts rebuilt, and groups 3..5 detached from their
- * local and parent matrices. Returns 1. */
+ * local and parent matrices. Returns 1.
+ * getPartNum(), not self->base.partNum in the loop test: the plain read is
+ * 301 words against retail's 287. */
 __attribute__((section(".text.func_001756D8")))
 int func_001756D8(cOmBreakPart *self)
 {

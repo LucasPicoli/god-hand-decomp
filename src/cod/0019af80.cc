@@ -16,13 +16,11 @@ typedef struct cOm2d {
     cDamageTake *take;                  /* 0x600 */
 } cOm2d;
 
-/* A helper, not self->base.partNum in the loop test: the plain read is
- * 149 words against retail's 137. */
-static __inline__ unsigned char getPartNum(cOmBase *b) { return b->partNum; }
-
 /* cOm2d's setup: a take box with 1 hit point, layers 0 and 1 shown and 0x40
  * and 0x41 hidden, and groups 2 and 3 detached from their local and parent
- * matrices. Returns 1. */
+ * matrices. Returns 1.
+ * getPartNum(), not self->base.partNum in the loop test: the plain read is
+ * 149 words against retail's 137. */
 __attribute__((section(".text.func_0019AF80")))
 int func_0019AF80(cOm2d *self)
 {

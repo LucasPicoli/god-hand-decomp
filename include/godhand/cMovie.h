@@ -24,16 +24,25 @@
 #define MOVIE_TRACK_IMAGE   0x08        /* allocate a plain output image */
 #define MOVIE_TRACK_LUMI    0x10        /* luminance effect argument */
 #define MOVIE_TRACK_TEXIMG  0x40        /* output image with a texture header */
+/* cMovieTrack.flags bit func_002D3750 reads: pad bit MOVIE_SKIP_PAD releases the track once the
+ * frame's scaledB is above 30. The names are ours. */
+#define MOVIE_TRACK_SKIP    0x40000000
+#define MOVIE_SKIP_PAD      0x800000
+
+#define MOVIE_IMG_HDR       0x40        /* bytes of the texture header before a TEXIMG image */
+
+struct MwsfdHn;                         /* mwsfd.h */
+struct MwsfPlayRec;                     /* mwsfPlay.h */
 
 /* One movie track: the stream player handle, the heap buffers it owns, the
  * player setup and the effect buffer. ResHolder_release frees and resets it. */
 typedef struct cMovieTrack {
-    int handle;                         /* 0x00 stream player, 0 while the track is free */
+    struct MwsfdHn *handle;             /* 0x00 stream player, 0 while the track is free */
     void *buf04;                        /* 0x04 heap buffer */
-    void *work;                         /* 0x08 decoder work */
+    struct MwsfPlayRec *work;           /* 0x08 the frame func_003447A8 fills in */
     void *stm[2];                       /* 0x0C stream buffers */
     void *img;                          /* 0x14 output image */
-    int cell18;                         /* 0x18 */
+    char *cell18;                       /* 0x18 the pixels of the current frame */
     short w;                            /* 0x1C picture size */
     short h;                            /* 0x1E */
     char unk20[8];
@@ -45,10 +54,14 @@ typedef struct cMovieTrack {
     int flags;                          /* 0x3C MOVIE_TRACK_* bits */
     short lumi0;                        /* 0x40 luminance parameters, 31 and 100 after a release */
     short lumi1;                        /* 0x42 */
-    char unk44[0x14];
+    float vol;                          /* 0x44 player volume, an index into D_003F2060 */
+    float volBase;                      /* 0x48 what vol returns to, before volScale */
+    float volScale;                     /* 0x4C */
+    float volFrames;                    /* 0x50 frames left of the move to volBase * volScale */
+    char unk54[4];
     int id58;                           /* 0x58 */
     int id5C;                           /* 0x5C */
-    int unk60;                          /* 0x60 func_002D42E0 sets it to 1 */
+    int unk60;                          /* 0x60 0 playing, 1 to be released, 2 released */
     char unk64[0x40];
     int status;                         /* 0xA4 the last mwPlyGetStat result */
     void *fxbuf;                        /* 0xA8 effect buffer, only when flags < 0 */
@@ -57,12 +70,25 @@ typedef struct cMovieTrack {
 extern cMovieTrack D_005E7E30[MOVIE_TRACK_NUM]; /* the track table MoviePool_init installs */
 
 extern void ResHolder_release(cMovieTrack *track);
+/* Stop the player (func_00345EE0). */
+extern int Forward345EE0_345EC8(struct MwsfdHn *mw);
 /* If the track holds a player, release it (Forward345EE0_345EC8), then ResHolder_release. */
 void FreeResourceNode_2D3710(cMovieTrack *track);
 /* If the track holds a player, set unk60 to 1. */
 void func_002D42E0(cMovieTrack *track);
 /* The player's mwPlyGetStat status, also kept in status; 0 when the track holds no player. */
 int func_002D4210(cMovieTrack *track);
+/* 0 when the track holds no player, else the frame's scaledB. */
+int func_002D42B0(cMovieTrack *track);
+/* Get the next frame into work and release the one before; 1 when there is a frame, else 0. */
+int func_002D4248(cMovieTrack *track);
+/* Draw the current frame from the stream buffers (retail asm, not yet C). */
+void func_002D4340(cMovieTrack *track);
+/* Copy the w by h image at src to dst in 16x16 blocks (func_002D4C20); pitch is the bytes of
+ * one row. The last argument is not read. */
+void func_002D4B08(cMovieTrack *track, int src, int w, int h, int dst, int pitch, int unused);
+/* One frame of a track: status, picture, volume and release. */
+void func_002D3750(cMovieTrack *track);
 void cMovieTrack_stop(cMovieTrack *track);
 
 /* 1 while the track holds a player. The unsigned char result is what makes
@@ -92,6 +118,12 @@ typedef struct cMovie {
 } cMovie;                               /* 0x21C */
 
 extern cMovie D_005E79D0;
+
+extern long D_00747640;                 /* pad bits; MOVIE_SKIP_PAD is read here */
+extern short D_003F2060[];              /* output volume by index */
+extern char D_0044D160[];               /* func_002D3750's debug lines: no frame, */
+extern char D_0044D170[];               /* a frame with a buffer, */
+extern char D_0044D178[];               /* a frame without one */
 
 /* The movie calls: cMovie_Start returns a clip handle, and the next three find the track
  * playing that handle (func_002B4F98) and act on it. With no such track, cMovie_haltActive

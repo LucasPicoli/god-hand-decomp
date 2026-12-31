@@ -16,9 +16,9 @@
 extern void cOm4f_setOpenCloseRot(void *self, float a, float b);
 extern void cOm4f_setCloseFix(void *self);
 extern void cOm4f_setEventMode(void *self, int mode);
-extern void Forward342910_342888(int handle);
+extern void Forward342910_342888(struct MwsfdHn *handle);
 extern void Obj3260_Tramp_00337C88_D208(void);
-extern void Forward3443E0_3443C8(int handle);
+extern void Forward3443E0_3443C8(struct MwsfdHn *handle);
 extern void sndDrv_start(void);
 extern void func_003A11F8(void);
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
