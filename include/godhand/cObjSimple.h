@@ -48,7 +48,8 @@ struct cObjSimple {
     cVec bustPrevPos;               /* 0x2FE0 last frame's */
     unsigned char ringFlag;         /* 0x2FF0 */
     char unk2FF1[0x3000 - 0x2FF1];
-    cVec ringPos[4];                /* 0x3000 four ring anchors (0x2B7CD0, 0x2B8030) */
+    cVec ringPos[4];                /* 0x3000 four ring anchors (stores 0x2B7CC0, 0x2B7CF8,
+                                     * 0x2B7FF8, 0x2B8030) */
     char unk3040[0x3080 - 0x3040];
     float swing[8];                 /* 0x3080 per-limb swing offset, indexed like the child table */
     float swingAccum;               /* 0x30A0 time-scaled input shared by all limbs */
@@ -90,5 +91,7 @@ typedef char cObjSimple_chk_pendOn[COBJSIMPLE_OFS(pendulumOn) == 0x1390 ? 1 : -1
 void cObjSimple_UpdateHandMesh(cObjSimple *self);
 /* Swing one limb by lean and swing (0x2B7D24). limb is unsigned (sltiu at 0x2B80FC). */
 void cObjSimple_SwingLimb(cObjSimple *self, unsigned int limb, float lean, float swing);
+/* The prop's ring sway (0x2B79E0). cObjSimple_Update calls it when ringFlag is set (0x2B69EC). */
+void cObjSimple_MoveRing(cObjSimple *self);
 
 #endif
