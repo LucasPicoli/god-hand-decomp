@@ -21,7 +21,6 @@ extern void func_00102418(void *a0);
 extern void SlotList_selectPrev(void *a0);
 extern void func_001F6AF8(void *a0);
 extern void func_00294AD8(void *a0);
-extern void func_00125F38(void *a0);
 extern void func_00292F68(void *a0);
 
 __attribute__((section(".text.func_00121798")))
@@ -479,7 +478,8 @@ void cEmManage_Main(cEmManage *self)
         self->unk5A1 = 0;
         self->unk5A2 = 0;
     }
-    func_00125F38(Getplayer());
+    /* (pl00 *): the player object starts with cGameObj (pl00.h, base). */
+    func_00125F38((pl00 *)Getplayer());
     slot = self->list.top;
     if (slot != 0) {
         GameWork *g = &D_007474A0;

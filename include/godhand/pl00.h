@@ -14,6 +14,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cDamageGive.h"
 
+struct cActionButtonEnt;
 struct cEm00;
 struct cModelNode;
 
@@ -146,7 +147,9 @@ typedef struct pl00 {
     char unk161A[0x161C - 0x161A];
     int unk161C;                        /* 0x161C */
     int unk1620;                        /* 0x1620 sound handle, stopped with cSnd_SeStop */
-    char unk1624[0x1660 - 0x1624];
+    char unk1624[0x165C - 0x1624];
+    struct cActionButtonEnt *prompt;    /* 0x165C the catch prompt, 0 once answered; index is the
+                                         * command chosen (0x125F80) */
     int unk1660[2];                     /* 0x1660 [0] blend record 0, [1] blend record 1 */
     int moveA;                          /* 0x1668 the move being run (blend record 0) */
     int moveB;                          /* 0x166C blend record 1 */
@@ -174,6 +177,7 @@ typedef char pl00_chk_1620[((int)&((pl00 *)0)->unk1620 == 0x1620) ? 1 : -1];
 typedef char pl00_chk_694[((int)&((pl00 *)0)->unk694 == 0x694) ? 1 : -1];
 typedef char pl00_chk_15C4[((int)&((pl00 *)0)->unk15C4 == 0x15C4) ? 1 : -1];
 typedef char pl00_chk_161C[((int)&((pl00 *)0)->unk161C == 0x161C) ? 1 : -1];
+typedef char pl00_chk_prompt[((int)&((pl00 *)0)->prompt == 0x165C) ? 1 : -1];
 typedef char pl00_chk_1684[((int)&((pl00 *)0)->unk1684 == 0x1684) ? 1 : -1];
 
 /* Names in the player's pack: the model "MD", the texture "TM3", "T3L" or "T32" (tried in that
