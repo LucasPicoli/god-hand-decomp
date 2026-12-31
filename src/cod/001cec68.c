@@ -33,7 +33,7 @@ void cNode_lockOnScreen(LockNode *node) {
 
     func_002B6310(&orig, &node->base);
     StoreVecFromFieldB0_2B6160(&field, node);
-    cCamera_getScreenPos(&screen, D_005CAFF0, &field);
+    cCamera_getScreenPos(&screen, D_005CAFF0[0], &field);
     if (0.0f < screen.z) {
         node->flags &= ~NODE_LOCKED;
         cNode_setLocalTranslation(&node->base, &screen);

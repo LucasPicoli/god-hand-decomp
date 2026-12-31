@@ -14,13 +14,12 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/espNodeFn.h"
 
 extern void func_00283AA8(cEmLinked *self);
 /* Declared void here, so this file can't include cNode.h: with the header's cVec * return,
  * cEffEmitter_spawnEffect has 7 words that differ (of 205). */
 extern void CopyVec16From20_B62E0(void *dst, void *self);
-extern void UpdateObjByIndexedOp_2FBE50(void *self);
-extern void func_002FBED0(void *self);
 extern void *cCamera_getScreenPos(void *dst, void *camera, void *world);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 
@@ -232,7 +231,7 @@ void cEffEmitter_spawnEffect(cEffEmitter *self)
         if (self->onScreen == 1) {
             *(Blob16 *)&f.e.scale = self->scale;
             StoreVecFromFieldB0_2B6160(&f.a, self);
-            cCamera_getScreenPos(&f.b, D_005CAFF0, &f.a);
+            cCamera_getScreenPos(&f.b, D_005CAFF0[0], &f.a);
             f.e.unk20.x = f.b.x;
             f.e.unk20.y = f.b.y;
             f.e.unk20.z = 0.0f;

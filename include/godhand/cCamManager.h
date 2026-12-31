@@ -4,7 +4,7 @@
  * at 0x530), the camera that was current before the last switch (0xFF0), and
  * a mode word (0x1028) that says which camera is current. The setXxxCamera
  * methods in camera/cCamManager.c switch the mode and publish the new camera
- * in the global D_005CAFF0.
+ * in D_005CAFF0[0].
  *
  * Field names are ours, taken from the methods that read and write them.
  * Offsets are exact. A field we can't name yet stays as unkNNN padding.
@@ -35,7 +35,10 @@ typedef struct cCamManager {
 extern cCamManager D_00463050;         /* the game's camera manager */
 
 struct cCamera;
-extern struct cCamera *D_005CAFF0;     /* the current camera */
+/* The current camera. It is declared as a one-entry array (our guess at the declaration): retail
+ * reads it again after each store through a pointer (0x13B9E4 after 0x13B9E0, 0x2F4178 after
+ * 0x2F4170), which the compiler does for an array entry and not for a plain pointer variable. */
+extern struct cCamera *D_005CAFF0[1];
 
 /* Make the player camera current, unless mode is 1 or 0x10 already. */
 void cCamManager_setPlCamera(cCamManager *self, unsigned char a1);

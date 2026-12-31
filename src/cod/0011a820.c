@@ -12,6 +12,7 @@
 #include "godhand/CustomIDPanel.h"
 #include "godhand/criFs.h"
 #include "godhand/cCamera.h"
+#include "godhand/espNodeFn.h"
 
 extern int SetEffectParts(int kind, int id, void *owner, int part, float f12, float f13, float f14, float f15, int t0);
 extern unsigned int D_00747A84;
@@ -74,7 +75,6 @@ void ChargeObj_updateAuraEffect(ChargeObj *self) {
 
 /* EspAnim, espSpawn and their flags come from espSys.h. */
 
-extern void UpdateObjByIndexedOp_2FBE50(EspAnim *self);
 
 /* Advances the frame counter by one tick (or through func_002FA350), stores the frame index, and runs the indexed update once the index has reached the frame count. */
 __attribute__((section(".text.EspAnim_step")))

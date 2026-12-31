@@ -2,22 +2,7 @@
 
 /* ee-2.9-991111 */
 #include "godhand/gp.h"
-
-typedef struct {
-    void *func;
-    void *data;
-    void *gp;
-} SifCmdHandlerData;
-
-typedef struct {
-    char pad0[0xC];
-    SifCmdHandlerData *sys_cmd_handlers;
-    int sys_cmd_handlers_max;
-    SifCmdHandlerData *usr_cmd_handlers;
-    int usr_cmd_handlers_max;
-} SifCmdData;
-
-extern SifCmdData D_0077E518;
+#include "godhand/sif.h"
 
 __attribute__((section(".text.sceSifAddCmdHandler")))
 void sceSifAddCmdHandler(unsigned int fid, void *func, void *data)

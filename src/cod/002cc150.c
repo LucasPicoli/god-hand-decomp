@@ -71,8 +71,8 @@ void cSnd_UpdateListener(cSnd *self)
     switch (mode) {
     case LISTEN_AT_CAMERA:
         /* casts: retail copies the camera's eye as one quadword (lq, sq) */
-        *(u_long128 *)&self->listenPos = *(u_long128 *)&D_005CAFF0->eye;
-        func_0030A548(self->listenMtx, D_005CAFF0->mtx[5]);
+        *(u_long128 *)&self->listenPos = *(u_long128 *)&D_005CAFF0[0]->eye;
+        func_0030A548(self->listenMtx, D_005CAFF0[0]->mtx[5]);
         break;
     case LISTEN_AT_PLAYER:
         ear.x = 0.0f;
@@ -103,9 +103,9 @@ void cSnd_UpdateListener(cSnd *self)
         sceVu0CameraMatrix(self->listenMtx, &eye, &d, &up);
         break;
     case LISTEN_BETWEEN:
-        sceVu0AddVector(&self->listenPos, &D_005CAFF0->eye, pl->pos);
+        sceVu0AddVector(&self->listenPos, &D_005CAFF0[0]->eye, pl->pos);
         sceVu0ScaleVectorXYZ(&self->listenPos, &self->listenPos, LISTEN_HALF);
-        func_0030A548(self->listenMtx, D_005CAFF0->mtx[5]);
+        func_0030A548(self->listenMtx, D_005CAFF0[0]->mtx[5]);
         break;
     }
 }

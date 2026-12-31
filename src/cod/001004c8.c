@@ -118,13 +118,14 @@ void AddToActiveList_138F40(int *a0) {
         return;
     }
     v1 = *(int *)((char *)a0 + 0xFF0);
-    a3 = (int)D_005CAFF0; /* (int): a3 holds the address as an int */
+    a3 = (int)D_005CAFF0[0]; /* (int): a3 holds the address as an int */
     if (v1 == 0) {
         *(int *)((char *)a0 + 0x1028) = 1;
-        D_005CAFF0 = (struct cCamera *)a0; /* (struct cCamera *): a0 is an int * here */
+        D_005CAFF0[0] = (struct cCamera *)a0; /* (struct cCamera *): a0 is an int * here */
     } else {
         *(int *)((char *)a0 + 0x1028) = *(int *)((char *)a0 + 0x102C);
-        D_005CAFF0 = (struct cCamera *)v1; /* (struct cCamera *): v1 holds the address as an int */
+        /* (struct cCamera *): v1 holds the address as an int */
+        D_005CAFF0[0] = (struct cCamera *)v1;
     }
     *(int *)((char *)a0 + 0x102C) = a2;
     *(int *)((char *)a0 + 0xFF0) = a3;

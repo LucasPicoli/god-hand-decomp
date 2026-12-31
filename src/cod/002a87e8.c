@@ -40,11 +40,11 @@ void func_002A87E8(cGameObj *self, cVec *ref)
         playerCam = &D_00463050.player.base;
         player = Getplayer();
         VU0_SQC2_VF0(&eye, 0);
-        if (D_005CAFF0 == 0)
+        if (D_005CAFF0[0] == 0)
             return;
         if (ref == 0)
             ref = self->pos;
-        cVec_copy3(&eye, &D_005CAFF0->eye);
+        cVec_copy3(&eye, &D_005CAFF0[0]->eye);
         FPU_SQRT_S(camDist, (eye.x - player->pos->x) * (eye.x - player->pos->x)
                             + (eye.z - player->pos->z) * (eye.z - player->pos->z));
         FPU_SQRT_S(refDist, (eye.x - ref->x) * (eye.x - ref->x)
@@ -54,7 +54,7 @@ void func_002A87E8(cGameObj *self, cVec *ref)
         if (cGameObj_idInRange(self, 0x200, 0x300) & 0xFF) {
             if (ref->y + 1.7f < eye.y)
                 fade = 1.0f;
-            if (D_005CAFF0 != playerCam)
+            if (D_005CAFF0[0] != playerCam)
                 fade = 1.0f;
         }
         if (camDist <= refDist || 1.0f <= fade) {

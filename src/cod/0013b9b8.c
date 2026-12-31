@@ -8,7 +8,6 @@
 #include "godhand/cCamManager.h"
 
 #define PLCAM_FOV_SET  31.0f
-#define PLCAM_UPDATE_OFS 0x51C         /* cleared word; only a raw store matches (aliases D_005CAFF0) */
 
 static __inline__ void plcam_vec(cVec *v, float x, float y, float z, float w) {
     v->x = x;
@@ -32,12 +31,12 @@ void cPlCamera_setCamUpdate(struct cPlCamera *self, int snap) {
         cVec rot;                       /* 0x70 */
         cVec up;                        /* 0x80 */
     } f;
-    if (D_005CAFF0 == 0) return;
-    *(int *)((char *)self + PLCAM_UPDATE_OFS) = 0;
+    if (D_005CAFF0[0] == 0) return;
+    self->unk51C = 0;
     if (snap != 0) {
-        cVec_copy3(&self->base.eye, &((struct cCamera *)D_005CAFF0)->eye);
-        cVec_copy3(&self->base.target, &((struct cCamera *)D_005CAFF0)->target);
-        self->base.fov = ((struct cCamera *)D_005CAFF0)->fov;
+        cVec_copy3(&self->base.eye, &((struct cCamera *)D_005CAFF0[0])->eye);
+        cVec_copy3(&self->base.target, &((struct cCamera *)D_005CAFF0[0])->target);
+        self->base.fov = ((struct cCamera *)D_005CAFF0[0])->fov;
         return;
     }
     VU0_SQC2_VF0(&f, 0x40);

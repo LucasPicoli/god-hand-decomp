@@ -21,16 +21,27 @@
 #define PAD_DIR_B_POS      0x01
 #define PAD_DIR_B_NEG      0x02
 
-/* One raw controller sample. */
+/* One raw controller sample, as func_0031B560 fills it. */
 typedef struct PadSample {
-    unsigned int held;                  /* 0x00 raw button word 0 */
-    char unk04[0x14];
-    unsigned int heldB;                 /* 0x18 raw button word 1 */
-    unsigned int heldC;                 /* 0x1C raw button word 2 */
-    char unk20[0x40];
-    unsigned char analog[0x14];         /* 0x60 analog bytes; the last four are the stick axes */
-    float stickX;                       /* 0x74 */
-    float stickY;                       /* 0x78 */
+    unsigned int held;                  /* 0x00 raw button word 0, the stick directions included */
+    unsigned int prev;                  /* 0x04 held of the previous frame */
+    unsigned int trg;                   /* 0x08 bits that came on */
+    unsigned int rel;                   /* 0x0C bits that went off */
+    int stickDpad;                      /* 0x10 nonzero: the left stick also sets the d-pad bits */
+    unsigned char ready;                /* 0x14 func_0031AF40's result */
+    char unk15[3];
+    unsigned int heldB;                 /* 0x18 raw button word 1: pressed, then repeated after 10
+                                         * frames and every 2 (twice that when the game work's
+                                         * unk569 is 1, 0x31B9CC) */
+    unsigned int heldC;                 /* 0x1C raw button word 2: the same, after 6 frames */
+    signed char repWait[32];            /* 0x20 frames to the next heldB repeat, per bit */
+    signed char repWaitFast[32];        /* 0x40 the same for heldC */
+    unsigned char stick[4];             /* 0x60 stick bytes: right x, y, left x, y */
+    unsigned char press[12];            /* 0x64 button pressures */
+    signed char axis[4];                /* 0x70 left x, y, right x, y after func_0031AF70 (stick
+                                         * has the right one first) */
+    float angle;                        /* 0x74 left stick direction */
+    float camAngle;                     /* 0x78 the same, turned by the camera's heading */
 } PadSample;
 
 typedef struct PadRec {
@@ -47,8 +58,8 @@ typedef struct PadRec {
     unsigned long setB;                 /* 0x40 mapped from heldB */
     char unk48[0x20];
     unsigned char analog[0x14];         /* 0x68 */
-    float stickX;                       /* 0x7C */
-    float stickY;                       /* 0x80 */
+    float angle;                        /* 0x7C copy of PadSample.angle */
+    float camAngle;                     /* 0x80 copy of PadSample.camAngle */
 } PadRec;                              /* 0x84 used, rounded to 8 */
 
 /* Byte offset of a PadRec or PadSample field, for the bodies that only match with a raw cast: a typed

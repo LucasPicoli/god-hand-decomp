@@ -10,6 +10,7 @@
 #include "godhand/cOmWeapon.h"
 #include "godhand/gameWork.h"
 #include "godhand/cMessDrawFontCode.h"
+#include "godhand/espNodeFn.h"
 
 /* Enemy 0x211: drop up to `count` of its held weapons, in slot order, and forget their handles. */
 __attribute__((section(".text.EmWeaponHolder_dropWeapons")))
@@ -166,7 +167,6 @@ typedef struct UvScroll {
     float dv;                           /* 0x2C4 per-call step of v */
 } UvScroll;
 
-extern void func_002FBED0(UvScroll *self);
 
 /* Step u and v by their speeds, fold both back into -2..2, then run the base update. */
 __attribute__((section(".text.UvScroll_step")))

@@ -10,5 +10,5 @@ __attribute__((section(".text.func_00138C70")))
 void func_00138C70(void *a0) {
     *(int *)((char *)a0 + 0x1028) = 1;
     func_00139090(a0);
-    D_005CAFF0 = a0;
+    D_005CAFF0[0] = a0;
 }

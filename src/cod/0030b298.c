@@ -5,6 +5,7 @@
 #include "godhand/globals.h"
 #include "godhand/cRelSys.h"
 #include "godhand/padWork.h"
+#include "godhand/pathTable.h"
 
 /* The game work (D_007474A0) as the boot code sees it: only word fields, so 4-byte aligned. */
 typedef struct BootWork {
@@ -40,7 +41,6 @@ extern int sceGsSyncV(int mode);
 extern int func_0030B148(void);
 extern int sceGsSyncVCallback(void *handler);
 extern void func_0030D1F8(void);
-extern int func_001FF858(void *a0, void *a1);
 extern void func_002BE6E8(void *obj);
 
 static inline int isPal(BootWork *s)
@@ -90,7 +90,7 @@ void func_0030B298(void)
     }
     sceGsSyncVCallback(func_0030B148);
     func_0030D1F8();
-    func_001FF858(D_00580D40, D_004504D8);
+    func_001FF858((PathTable *)D_00580D40, D_004504D8); /* the table is declared as bytes */
     g->unk569 = 2;
     D_00752D3C = 0;
     func_002BE6E8(D_005E8640);

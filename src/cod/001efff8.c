@@ -101,7 +101,7 @@ void PartObj_refresh(PartObj *self) {
             func_001582A0(self, self->link, 1.0f, 0.0f, 0, 0, 0);
         if ((self->flags & PART_FLAG_FOLLOW) != 0) {
             float *dst = self->pos;
-            float *src = &D_005CAFF0->rot.x;
+            float *src = &D_005CAFF0[0]->rot.x;
             if (dst != src) {
                 dst[0] = src[0];
                 dst[1] = src[1];

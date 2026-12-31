@@ -11,11 +11,11 @@
 #include "godhand/Poker.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cModelFn.h"
+#include "godhand/espNodeFn.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *self, int i);
 extern void cSeData_Update(void *se);
 extern void cBgmData_UpdateLoad(cBgmData *bgm);
-extern void func_002FBED0(void *self);
 extern void BufHolder_deletingDtor(int entry, int mode);
 
 #define MESH_DISP_HIDE      0x0001      /* node is not drawn */

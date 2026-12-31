@@ -51,6 +51,6 @@ int SetEffect(int kind, int id, cObj *owner, cEffectParam *param, int handle, cO
     if (((sys >> SYSFLAG_SOFT_EVENT_BIT) & 1) == 1 && kind != EFFKIND_SST) {
         param->flags |= 2;
     }
-    return func_003066D0(est->num, (espSpawn *)next, owner, follow, param, kind,
+    return func_003066D0(est->body.num, (espSpawn *)next, owner, follow, param, kind,
                          handle, id);
 }

@@ -31,7 +31,7 @@ extern void func_00379838(char *);
 #define PAD_SYS_MASKALT 0x800           /* D_00747A34: use the second mask table */
 
 /* Analog byte i of the sample and of the record (the record's block starts at 0x68, the sample's at 0x60). */
-#define PAD_A_IN(i)   (*((unsigned char *)in + PADSAMPLE_OFFSET(analog) + (i)))
+#define PAD_A_IN(i)   (*((unsigned char *)in + PADSAMPLE_OFFSET(stick) + (i)))
 #define PAD_A_OUT(i)  (*((unsigned char *)out + PADREC_OFFSET(analog) + (i)))
 
 __attribute__((section(".text.PadRec_update")))
@@ -129,8 +129,8 @@ void PadRec_update(void *ctx, char *out, char *in)
     PAD_A_OUT(0x11) = PAD_A_IN(0x11);
     PAD_A_OUT(0x12) = PAD_A_IN(0x12);
     PAD_A_OUT(0x13) = PAD_A_IN(0x13);
-    *(float *)(out + PADREC_OFFSET(stickX)) = *(float *)(in + PADSAMPLE_OFFSET(stickX));
-    *(float *)(out + PADREC_OFFSET(stickY)) = *(float *)(in + PADSAMPLE_OFFSET(stickY));
+    *(float *)(out + PADREC_OFFSET(angle)) = *(float *)(in + PADSAMPLE_OFFSET(angle));
+    *(float *)(out + PADREC_OFFSET(camAngle)) = *(float *)(in + PADSAMPLE_OFFSET(camAngle));
     func_0031B2E0(ctx, out);
 }
 

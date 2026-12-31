@@ -86,7 +86,7 @@ void ScreenMarker_moveToWorldPos(DogRaceUi *self, cVec *world, int show) {
         cVec tmp;                       /* 0x10 */
     } f;
 
-    void *camera = D_005CAFF0;
+    void *camera = D_005CAFF0[0];
 
     if (camera != 0) {
         VU0_SQC2_VF0(&f, 0x0);

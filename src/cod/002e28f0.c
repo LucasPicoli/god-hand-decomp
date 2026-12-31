@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void UpdateObjByIndexedOp_2FBE50(void *self);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -9,6 +8,7 @@ extern void UpdateObjByIndexedOp_2FBE50(void *self);
 #include "godhand/cObjBase.h"
 #include "godhand/cNode.h"
 #include "godhand/capVu0.h"
+#include "godhand/espNodeFn.h"
 
 
 

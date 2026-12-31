@@ -44,7 +44,7 @@ void func_002F6F48(char *p) {
     save = *(float *)(p + 0x194);
 
     VU0_SQC2_VF0(buf, 0x0);
-    src = &D_005CAFF0->eye.x;
+    src = &D_005CAFF0[0]->eye.x;
     if ((float *)buf != src) {
         *(float *)(buf + 0x0) = src[0];
         *(float *)(buf + 0x4) = src[1];

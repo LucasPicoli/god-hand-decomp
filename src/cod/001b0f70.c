@@ -2,8 +2,8 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
+#include "godhand/espNodeFn.h"
 
-extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void DamagePairObj_clearHits(void *a0);
 extern void func_001B1938(void *a0);

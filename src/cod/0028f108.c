@@ -26,7 +26,7 @@ void func_0028F108(cEm00 *self, cVec *pos)
 {
     cIDBaseEnt *w[3];
     cGameObj *pl = Getplayer();
-    struct cCamera *cam = D_005CAFF0;
+    struct cCamera *cam = D_005CAFF0[0];
     cVec d;
     {
         cVec tmp_;

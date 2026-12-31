@@ -2,16 +2,6 @@
 
 #include "godhand/sif.h"
 
-/* The DMA descriptors as this function fills them: four plain words. With
- * sceSifDmaData's pointer fields the stores take another alias set and the
- * scheduler moves the D_0077E520 load and the mode store (61 against 57 words). */
-typedef struct SifDmaWords {
-    unsigned int data;
-    unsigned int addr;
-    unsigned int size;
-    unsigned int mode;
-} SifDmaWords;
-
 #define SIF_CMD_PKT_MIN  0x10           /* a packet is 16 to 112 bytes */
 #define SIF_CMD_PKT_MAX  0x70
 
@@ -44,7 +34,7 @@ unsigned int _sceSifSendCmd(unsigned int fid, int mode, void *pkt, int pktsize,
         hdr->daddr = 0;
     }
     dma[n].data = (unsigned int)pkt;
-    dma[n].addr = (unsigned int)D_0077E520;
+    dma[n].addr = (unsigned int)D_0077E518.iopbuf;
     dma[n].size = pktsize;
     hdr->fcode = fid;
     hdr->psize = pktsize;

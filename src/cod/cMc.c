@@ -18,7 +18,7 @@ __attribute__((section(".text.cMc_Move")))
 void cMc_Move(cMc *self) {
     cMcObj **p;
     cMcObj *obj;
-    cCamera_move(D_005CAFF0);
+    cCamera_move(D_005CAFF0[0]);
     MoveEffect();
     cMessage_updateAll(D_003C23A4);
     func_00140E58(Cockpit);

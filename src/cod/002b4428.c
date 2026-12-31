@@ -21,10 +21,10 @@ int func_002B4428(char *self, int on, int cam)
     if (on == 0) {
         func_002B45B0(self);
         /* (CamSave *): the whole camera record is copied as one block */
-        *(CamSave *)D_005CAFF0 = D_005E75B0;
+        *(CamSave *)D_005CAFF0[0] = D_005E75B0;
     } else if (*(int *)(self + 0xB4) == 0) {
         /* (CamSave *): the whole camera record is copied as one block */
-        D_005E75B0 = *(CamSave *)D_005CAFF0;
+        D_005E75B0 = *(CamSave *)D_005CAFF0[0];
     }
     *(int *)(self + 0x40) = cam;
     *(int *)(self + 0xB4) = on;

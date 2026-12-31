@@ -7,6 +7,7 @@
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 #include "godhand/espSpawn.h"
+#include "godhand/espNodeFn.h"
 
 typedef struct espEmitVt {
     char unk00[0x18];
@@ -34,7 +35,6 @@ typedef struct espEmitVt {
 extern void func_00302918(int *a0);
 extern int CallThenReturnPlusB0_002B6420_2B61B0(int a0);
 extern void *PullEsp(int a0);
-extern void UpdateObjByIndexedOp_2FBE50(void *a0);
 extern int func_002B5E58(void *self);
 extern void func_002B5CF0(void *a0, void *a1);
 extern int func_002B5E50(void *a0);
@@ -89,8 +89,8 @@ void func_003029C0(espEmitter *self)
                 } else {
                     MtxCopy(m, self->parent->mtx);
                 }
-                MtxInitRotVec(&rm[0].x, &self->rot, 0);
-                MtxInitTransVec(tm[0], &self->trans.x);
+                MtxInitRotVec(&rm[0].x, &self->param.unk10, 0);
+                MtxInitTransVec(tm[0], &self->param.unk20.x);
                 MtxMultiply(&rm[0].x, tm[0], &rm[0].x);
                 MtxMultiply(m[0], m[0], &rm[0].x);
             } else {
@@ -135,7 +135,7 @@ void func_003029C0(espEmitter *self)
 
                 ((espEmitVt *)self->base.vt)->add((char *)self + ((espEmitVt *)self->base.vt)->addDelta, esp);
                 evt = (espEmitVt *)esp->vt;
-                if (evt->emit((char *)esp + evt->emitDelta, &self->emitPos) == 0)
+                if (evt->emit((char *)esp + evt->emitDelta, &self->param.color) == 0)
                     UpdateObjByIndexedOp_2FBE50(esp);
             }
         }

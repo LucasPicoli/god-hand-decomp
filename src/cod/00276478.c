@@ -42,11 +42,11 @@ void func_00276478(cEm00 *self)
             word = flags;
             bit = (word >> 6) & 1;
             if (bit == 0) {
-                if (D_005CAFF0 == 0) {
+                if (D_005CAFF0[0] == 0) {
                     return;
                 }
                 VU0_SQC2_VF0_MEM(&eye, 0);
-                cVec_copy3(&eye, &D_005CAFF0->eye);
+                cVec_copy3(&eye, &D_005CAFF0[0]->eye);
                 near = 0;
                 child = cOmBase_childAt((cOmBase *)self, frame, 16);
                 if (child != 0 && capVu0MagnitudeSqXZ(&child->pos->x,

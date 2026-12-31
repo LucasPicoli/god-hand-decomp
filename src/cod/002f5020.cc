@@ -7,6 +7,7 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
+#include "godhand/espNodeFn.h"
 
 /* A node that eases toward a target point over a frame count. */
 typedef struct EaseNode {
@@ -36,7 +37,6 @@ extern void func_002F4DC8(EaseNode *self, cVec *target);
 /* Declared void here, so this file can't include cNode.h: with the header's cVec * return, $v0 is
  * taken at the call, the next address temporary moves to $v1 and 2 words differ (of 193). */
 extern void func_002B6310(cVec *out, EaseNode *self);
-extern void func_002FBED0(EaseNode *self);
 /* Local because of func_002B6310 above. */
 extern void cNode_setLocalTranslation(EaseNode *self, cVec *v);
 

@@ -8,9 +8,8 @@
 #include "godhand/cModelSetup.h"
 #include "godhand/capVu0.h"
 #include "godhand/cObjGround.h"
+#include "godhand/espNodeFn.h"
 
-extern void UpdateObjByIndexedOp_2FBE50(void *a0);
-extern void func_002FBED0(int a0);
 extern int func_002FB060(char *a0);
 extern void func_00148200(void *a0, float x, float y);
 extern void func_00148250(void *a0, float a, float b);
@@ -79,7 +78,7 @@ void func_002F2250(espModel *self)
         UpdateObjByIndexedOp_2FBE50(self);
         return;
     }
-    func_002FBED0((int)self);
+    func_002FBED0(self);
     if (func_002FB060((char *)self) != 0) {
         CopyVec16From20_B62E0(&scale, &self->base);
         scale.z = scale.x;

@@ -2,6 +2,32 @@
 #ifndef GODHAND_PADWORK_H
 #define GODHAND_PADWORK_H
 
+#include "godhand/PadRec.h"
+
+/* One port's part of the pad work. */
+typedef struct PadPortWork {
+    unsigned char dma[0x100];           /* 0x000 scePadPortOpen's buffer (0031a718.c) */
+    unsigned char data[0x20];           /* 0x100 what scePadRead fills (0031a808.c) */
+    char unk120[0x380 - 0x120];
+} PadPortWork;
+
+/* The start of the pad work (classPAD_WORK): the two ports. */
+typedef struct PadWork {
+    PadPortWork port[2];                /* 0x000 */
+} PadWork;
+
+/* The pad update of one controller: buttons and their edges, stick axes, pressures, stick angles
+ * and repeat bits into st. mode 0 reads a neutral pad, 2 port 1, else port 0, after
+ * func_0031BDC8 when mode is 1. */
+void func_0031B560(PadWork *work, PadSample *st, int mode);
+/* Nonzero when the word at 0x154 (mode 1) or 0x4AC (mode 2) of the pad work is set; 0 for
+ * another mode. */
+int func_0031AF40(void *a0, int a1);
+/* A stick byte (0x80 at rest) as a signed offset, 0 inside the dead zone of -63 to 63. */
+int func_0031AF70(signed char raw);
+/* While bit 0x20 of D_00747A78 is set, overwrite port 0's data with the next recorded sample. */
+void func_0031BDC8(char *a0);
+
 /* The pad work object. */
 extern unsigned char D_005E8140[];
 

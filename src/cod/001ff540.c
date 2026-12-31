@@ -3,6 +3,7 @@
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
 #include "godhand/heapArena.h"
+#include "godhand/pathTable.h"
 
 extern int D_00580D40;
 
@@ -45,8 +46,8 @@ int *InitSlotTable_1FF800(int *a0) {
 }
 
 __attribute__((section(".text.AllocSlotEntry_1FFC60")))
-void *AllocSlotEntry_1FFC60(int a0, int a1) {
-    int s1 = func_00323618(a1, 0);
+char *AllocSlotEntry_1FFC60(PathTable *self, char *name) {
+    int s1 = func_00323618((int)name, 0); /* the address as a word */
     int s0 = func_003243C8(s1);
     void *s2 = _MemoryAlloc(s0 << 11, 0x40, &D_00754200);
     func_00323E80(s1, s0, s2);

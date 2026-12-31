@@ -33,7 +33,7 @@ void ColiseumBattle_StepResult(ColiseumBattle *self)
 
     switch (self->state) {
     case 0:
-        cSnd_SeCall(&D_005FEE00, 0, 0x35, &D_005CAFF0->eye.x, 0, 0);
+        cSnd_SeCall(&D_005FEE00, 0, 0x35, &D_005CAFF0[0]->eye.x, 0, 0);
         CustomIDOwner_setShown(self->ui, 1);
         self->timer = 0x3C;
         self->state = self->state + 1;

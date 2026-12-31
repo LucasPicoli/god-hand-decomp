@@ -36,7 +36,7 @@ void func_00319520(char *self)
     }
     if ((*(int *)(*(char **)(self + 0x320) + 0x34) & 0x4000000) != 0) {
         float *d = (float *)(self + 0x100);
-        float *s = &D_005CAFF0->rot.x;
+        float *s = &D_005CAFF0[0]->rot.x;
 
         if (d != s) {
             d[0] = s[0];
@@ -50,7 +50,7 @@ void func_00319520(char *self)
         }
     }
     if ((*(int *)(*(char **)(self + 0x320) + 0x34) & 0x2000000) != 0) {
-        *(float *)(self + 0x104) = D_005CAFF0->rot.y;
+        *(float *)(self + 0x104) = D_005CAFF0[0]->rot.y;
         cParts_setRotationOrder(self, 4);
         if ((*(int *)(self + 0x250) & 0x200000) == 0) {
             /* (cModel *): self is a char * here, for its raw offsets */
@@ -75,7 +75,7 @@ void func_00319520(char *self)
         b1 = buf + 0x10;
         VU0_LQC2(4, D_003BD8C0, 0x0);
         VU0_SQC2(4, buf, 0x20);
-        VecRotVec(b1, w, &D_005CAFF0->rot, 0);
+        VecRotVec(b1, w, &D_005CAFF0[0]->rot, 0);
         {
             char *m = *(char **)(self + 0x320);
             float x;
@@ -116,7 +116,7 @@ void func_00319520(char *self)
         VU0_SQC2(4, buf, 0x50);
         {
             char *pf0 = *(char **)(self + 0xF0);
-            cVec *cam = &D_005CAFF0->eye;
+            cVec *cam = &D_005CAFF0[0]->eye;
 
             VU0_SQC2_VF0(buf, 0x80);
             VU0_LQC2(4, pf0, 0x0);

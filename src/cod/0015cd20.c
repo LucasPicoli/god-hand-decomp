@@ -40,7 +40,7 @@ void *Gp_draw_polyG4(void *verts, unsigned int *colors, int screen, int kind, in
     if (screen == 0) {
         int i; /* a counter per loop; one shared by both, 15 words differ (of 274) */
 
-        func_0030A548(m, D_005CAFF0);
+        func_0030A548(m, D_005CAFF0[0]);
         for (i = 4; i != 0; i--) {
             gpProject(xy[i - 1], m, v[i - 1]);
         }
