@@ -127,6 +127,8 @@ void Obj1D00_SetState_7_1A_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_A(cOmBase *self);
 void Obj1D00_SetState_7_16(cOmBase *self);
 int Obj1D00_GetField_665(cOmWeapon *self);
+/* A dropped weapon: spin, sink, and fade out (001ce6c8.c). */
+void func_001CE6C8(cOmWeapon *self);
 /* Circle the thrown weapon round its target, state 0xC: row 12 of D_003BDE98 (word 0x3BDEFC). */
 void cOmWeapon_moveCircleTarget(cOmWeapon *self);
 /* Throw a weapon at target with a random arc and spin and enter state 0xC. */
