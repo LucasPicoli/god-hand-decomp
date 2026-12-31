@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: as plain C, 445 for 443 instructions. */
+/* C++: compiled without exceptions (-fno-exceptions); as plain C, 445 for 443 instructions. */
 extern "C" {
 
 #include "godhand/cObjSimple.h"
@@ -37,8 +37,8 @@ static __inline__ float Obj_partMovedXZ(const cParts *p, cVec *from)
     return capVu0MagnitudeXZ(&a.x, &from->x);
 }
 
-/* 2 * (d . e - 0.5), clamped to -1..1. The doubling is a statement of its own: in one expression
- * with the - 0.5f, 30 words differ (of 443) (0x2B7C44 to 0x2B7C48). */
+/* 2 * (d . e - 0.5), clamped to -1..1. The doubling is a statement of its own: as
+ * (d . e - 0.5f) * 2.0f, 30 words differ (of 443) (0x2B7C44 to 0x2B7C48). */
 static __inline__ float Obj_swayBend(const cVec *d, const cVec *e)
 {
     float c;
