@@ -267,6 +267,18 @@
         VU0_SQC2_MEM(4, &ret_, 0);                              \
     }
 
+/* m * *a; as CVEC_APPLY, with no pointer to tmp_ bound: in func_001CE068 one register (s0) holds
+ * &tmp_ for the subtraction, this and the scale (0x1CE304, 0x1CE408, 0x1CE484). With CVEC_APPLY,
+ * 410 instructions for 407. */
+#define CVEC_APPLY_DIRECT(m, a)                                 \
+    {                                                           \
+        VU0_LQC2(4, (a), 0);                                    \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        sceVu0ApplyMatrix(&tmp_, (m), &tmp_);                   \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+    }
+
 /* d = m * *a; (a matrix times a vector: a copy of *a transformed in place by
  * sceVu0ApplyMatrix, returned through its return slot, then operator=, xyz
  * only). The caller declares sceVu0ApplyMatrix (sceVu0.h). */
@@ -347,6 +359,18 @@
         VU0_LQC2(4, a_, 0);                                     \
         VU0_SQC2_MEM(4, &tmp_, 0);                              \
         VU0_VSCALE_XYZ_MEM(&tmp_, 0, s_);                       \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* cVec r = *a * s; as CVEC_INIT_MUL_S, with neither a nor s bound to a local: func_001CE068 moves
+ * s straight from the register that holds it (mfc1 $t0, $f21 at 0x1CE474). With CVEC_INIT_MUL_S,
+ * 408 instructions for 407. */
+#define CVEC_INIT_MUL_S_DIRECT(r, a, s)                         \
+    {                                                           \
+        VU0_LQC2(4, (a), 0);                                    \
+        VU0_SQC2_MEM(4, &tmp_, 0);                              \
+        VU0_VSCALE_XYZ_MEM(&tmp_, 0, (s));                      \
         VU0_LQC2(4, &tmp_, 0);                                  \
         VU0_SQC2_MEM(4, &(r), 0);                               \
     }
@@ -444,6 +468,21 @@
         VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, (a), b_);               \
         VU0_LQC2(4, t_, 0);                                     \
         VU0_SQC2_MEM(4, r_, 0);                                 \
+        cVec_copy3(&(d), &ret_);                                \
+    }
+
+/* d = *a - *b; as CVEC_SET_SUB_BOUND_VIA_T, with tmp_ zeroed in a statement of its own and b's
+ * address formed first: in func_001CE068 retail loads b (pos) at 0x1CE300 and forms &tmp_ at
+ * 0x1CE304, ahead of the zero store. With CVEC_SET_SUB_BOUND_VIA_T, 2 words differ (of 407). */
+#define CVEC_SET_SUB_SPLIT_VIA_T(d, a, b)                       \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+        cVec *t_ = &tmp_;                                       \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, (a), b_);                    \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
         cVec_copy3(&(d), &ret_);                                \
     }
 
