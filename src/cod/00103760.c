@@ -43,8 +43,6 @@ void CustomIDWork_placeByIndex(ColiseumEmDisp *self, unsigned short idx, int on)
     }
 }
 
-extern cVec D_00462F40[8];              /* corners of the unit cube, centred on the origin */
-
 #define NO_CUT  0xFFFF
 
 /* When the cut is unset and enable is nonzero, fill the corner tables of the unit cube and the unit square. */

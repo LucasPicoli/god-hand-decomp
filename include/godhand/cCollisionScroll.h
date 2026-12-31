@@ -271,9 +271,14 @@ typedef char cCollisionScrollSolid_board_check[
 
 /* The unit square's corners, x and y at +-0.5 (CornerTables_init, 00103760.c). */
 extern cVec D_00462F00[4];
+/* The unit cube's corners, x, y and z at +-0.5 (CornerTables_init, 00103760.c). */
+extern cVec D_00462F40[8];
 
 /* 1 << n for n = 0..31; the board debug draw copies it to the stack. */
 extern const int D_0041D2E0[32];
+
+/* Recompute a box body's eight corners and its axis-aligned bounds. */
+void func_0012DCB8(cCollisionScrollSolid *self);
 
 /* Debug draw of a board's outline, and with fill set its face filled. */
 void func_0012D3C8(cCollisionScrollSolid *self, int mode, int fill);
