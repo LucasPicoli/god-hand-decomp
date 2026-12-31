@@ -89,6 +89,24 @@ typedef struct GpTexSpritePkt {
 } GpTexSpritePkt;                       /* 0x250 */
 typedef char GpTexSpritePkt_size_check[sizeof(GpTexSpritePkt) == 0x250 ? 1 : -1];
 
+/* The triangle packet: the drawing environment and one GIF list of the
+ * colour and three vertices. Retail allocates 0xA0 bytes (0x15B4F4). */
+typedef struct GpPoly3Pkt {
+    unsigned long dmaTag;               /* 0x00 */
+    unsigned int vifFlush;              /* 0x08 */
+    unsigned int vifDirect;             /* 0x0C */
+    unsigned long envTag[2];            /* 0x10 */
+    GsAd texflush;                      /* 0x20 */
+    GsAd alpha;                         /* 0x30 */
+    GsAd test;                          /* 0x40 */
+    unsigned long primTag[2];           /* 0x50 */
+    GsAd rgbaq;                         /* 0x60 */
+    GsAd xyz0;                          /* 0x70 */
+    GsAd xyz1;                          /* 0x80 */
+    GsAd xyz2;                          /* 0x90 */
+} GpPoly3Pkt;                           /* 0xA0 */
+typedef char GpPoly3Pkt_size_check[sizeof(GpPoly3Pkt) == 0xA0 ? 1 : -1];
+
 /* The flat sprite packet: the drawing environment and one GIF list of the
  * colour and the two corners with their texel positions. */
 typedef struct GpFlatSpritePkt {

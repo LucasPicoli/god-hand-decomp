@@ -98,6 +98,8 @@ void *Gp_draw_polyFT4(void *verts, unsigned int color, int screen, void *tex,
                       unsigned int tbp, int cbp, struct cScrTexCfg *cfg, int kind, int prio);
 /* The same without a texture, one colour per vertex (0015cd20.c). */
 void *Gp_draw_polyG4(void *verts, unsigned int *colors, int screen, int kind, int prio);
+/* A flat triangle of three vertices (0x15B4D8). */
+void *Gp_draw_poly3(void *verts, unsigned int color, int screen, int kind, int prio);
 
 /* Queue one grey quad over the whole screen (001de7c8.c). */
 void Gp_drawGreyScreenQuad(void *unused, int arg5, int arg6);
