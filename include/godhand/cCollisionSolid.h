@@ -132,6 +132,8 @@ typedef char cCollisionSolidBox_world_check[((int)&((cCollisionSolidBox *)0)->wo
 int func_00136A88(const cCollisionSolidBoxWorld *a, const cCollisionSolidBoxWorld *b, float *reach);
 /* The point of box closest to p, into *out (assembly; the parameters as func_00134E18 passes them). */
 void func_00137670(const cVec *p, const cCollisionSolidBoxWorld *box, cVec *out);
+/* Segment vs sphere at center. 1 on a hit; hit, if given, gets first contact (0x2ADFD4). */
+int func_001377E8(cVec *start, cVec *end, cVec *center, float radius, cVec *hit);
 /* Nonzero when the boxes of full sizes sizeA and sizeB, standing on the origins of mtxA and
  * mtxB, overlap (func_00136A88). */
 int cCollisionSolid_boxesOverlap(void *mtxA, cVec *sizeA, void *mtxB, cVec *sizeB);
