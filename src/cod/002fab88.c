@@ -15,14 +15,6 @@ extern int D_00741960[];
 extern int D_00741980[];
 extern unsigned char D_0071B940[];
 
-
-
-
-
-
-
-
-
 __attribute__((section(".text.func_0031D1B0")))
 void func_0031D1B0(void)
 {
