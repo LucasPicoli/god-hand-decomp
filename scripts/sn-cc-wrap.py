@@ -468,6 +468,15 @@ _FP_DEST_RE = re.compile(
 #           (and `div1`).  Retail shows it in func_00147C88 (div.s at
 #           0x00147D08 padded, 0x00147D0C bare) and in func_002F34B0
 #           (0x002F3B30 padded, 0x002F3B34 and 0x002F3B38 bare).
+#   divli   One nop, not two, before a `div.s` whose operand the `li.s` right
+#           above it loads: `fdiv`, `div` and `fdivdep` leave such a site at
+#           one, the load's own nop.  The exception is a `li.s` that is the
+#           first instruction after a conditional branch, with no label between
+#           them: that divide keeps both nops.  Retail's game code has 83
+#           divides fed by the `li.s` right above, and the rule fits 82: 67 of
+#           the 68 after a branch carry two (`if (len > eps) 1.0f / len`), all
+#           15 others carry one (func_00300EF8 at 0x00301C08).  ChkLine at
+#           0x00131F78 is the one it misses.  It adds nothing by itself.
 #   libm    The retail libm objects' policy, and ONLY theirs.  Two changes to
 #           _materialize_hazard_nops: DELETE the first nop after the
 #           `mtc1`/`ctc1`/`li.s`/`li.d` family (the later nops of the run are
@@ -522,6 +531,7 @@ _FP_RULE_CMPPAD = "cmppad"
 _FP_RULE_FPFENCE = "fpfence"
 _FP_RULE_FDIVDEP = "fdivdep"
 _FP_RULE_DIVRUN = "divrun"
+_FP_RULE_DIVLI = "divli"
 # Either name selects the mtc1-drop and compare-slot halves; only `libm` also
 # selects the FTOI->mfc1 pad.
 _FP_RULES_LIBM_ANY = frozenset((_FP_RULE_LIBM, _FP_RULE_LIBM_MTC1))
@@ -529,13 +539,15 @@ _FP_RULES_KNOWN = (_FP_RULE_MTC1, _FP_RULE_FDIV, _FP_RULE_DIV,
                    _FP_RULE_DIV1, _FP_RULE_SQRT, _FP_RULE_CVTDIV,
                    _FP_RULE_LIBM, _FP_RULE_LIBM_MTC1,
                    _FP_RULE_CMPFULL, _FP_RULE_CMPPAD, _FP_RULE_FPFENCE,
-                   _FP_RULE_FDIVDEP, _FP_RULE_DIVRUN)
+                   _FP_RULE_FDIVDEP, _FP_RULE_DIVRUN, _FP_RULE_DIVLI)
 # `fdivdep`'s exemption: FP arithmetic (moves and converts included) whose
 # destination is a source of the `div.s` right after it.  `c.<cond>` writes
 # no FPR and the `mula.s`-style forms write ACC, so neither is a producer.
 _FDIVDEP_PRODUCER_RE = re.compile(
     r"^\s*(?:abs|neg|sqrt|rsqrt|mov|cvt|trunc|round|ceil|floor|add|sub|mul|div"
     r"|madd|msub|nmadd|nmsub|max|min)\.[a-z0-9.]+\s+(\$f\d+)")
+# The FPR a `li.s` loads (`divli`).
+_LI_S_DEST_RE = re.compile(r"^\s*li\.s\s+(\$f\d+)\s*,")
 # What the bare `--fp-hazard-nops` flag has always meant.  Do not change it.
 _FP_RULES_DEFAULT = frozenset((_FP_RULE_MTC1, _FP_RULE_CVTDIV))
 
@@ -754,6 +766,7 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
     want_sqrt = _FP_RULE_SQRT in rules
     want_fdivdep = _FP_RULE_FDIVDEP in rules
     want_divrun = _FP_RULE_DIVRUN in rules
+    want_divli = _FP_RULE_DIVLI in rules
     want_cvtdiv = _FP_RULE_CVTDIV in rules
     want_cmppad = _FP_RULE_CMPPAD in rules
     want_fpfence = _FP_RULE_FPFENCE in rules
@@ -765,6 +778,10 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
     set_stack: list[bool] = []
     prev_mtc1_dest: str | None = None
     prev_real: str | None = None  # last real instruction of the current block (fdivdep)
+    # `divli`: "slot" while the next instruction is a conditional branch's delay
+    # slot, "first" while it is the first one after the branch, else "".
+    after_branch = ""
+    prev_opens_block = False  # prev_real is the first instruction after a branch
     for i, line in enumerate(lines):
         s = line.strip()
         toks = _set_directive_tokens(s)
@@ -777,6 +794,7 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
             if s.endswith(":"):  # label = basic-block boundary, breaks adjacency
                 prev_mtc1_dest = None
                 prev_real = None
+                after_branch = ""
             continue
         if reorder:
             pad = 0
@@ -801,6 +819,12 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
                     and _DIV_ONLY_CLASS_RE.match(line)
                     and _DIV_ONLY_CLASS_RE.match(prev_real)):
                 two_nop_site = one_nop_site = False
+            if (want_divli and two_nop_site and prev_real is not None
+                    and not prev_opens_block):
+                dm = _DIV_SRC_RE.match(line)
+                lm = _LI_S_DEST_RE.match(prev_real)
+                if dm and lm and lm.group(1) in (dm.group(1), dm.group(2)):
+                    two_nop_site, one_nop_site = False, True
             is_fdiv_site = two_nop_site or one_nop_site
             if two_nop_site:
                 pad = 2
@@ -842,6 +866,13 @@ def _insert_ee_fp_hazard_nops(text: str, rules=None) -> str:
         prev_mtc1_dest = m.group(1) if (m and reorder) else None
         if s != "nop":
             prev_real = line if reorder else None
+            prev_opens_block = after_branch == "first"
+        if s.split()[0] in _COND_BRANCHES:
+            after_branch = "first" if reorder else "slot"
+        elif after_branch == "slot":
+            after_branch = "first"
+        elif s != "nop":
+            after_branch = ""
 
     out: list[str] = []
     for i, line in enumerate(lines):
