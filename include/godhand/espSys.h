@@ -198,6 +198,13 @@ typedef struct espSpawn {
             signed char motionNo;           /* 0x18E from 1, 0 for none */
             unsigned char effect;           /* 0x18F FxModelNode.effect */
         } model;
+        struct {
+            int shape;                      /* 0x16C EspSweepNode's settings (0x2F28B8) */
+            int axis;                       /* 0x170 (0x2F28C4) */
+            char unk174[0x18C - 0x174];
+            unsigned char num;              /* 0x18C (0x2F28EC) */
+            signed char random;             /* 0x18D nonzero sets it (0x2F290C) */
+        } sweep;
     } u;
     char unk194[0x198 - 0x194];
     espSpawnEmit emit;                  /* 0x198 */
@@ -260,7 +267,9 @@ typedef struct EspAnim {
     char unk0F4[0x101 - 0xF4];
     signed char lod;                    /* 0x101 3 and up: func_00151398 is asked with
                                          * type 2, else 1 (0x2F386C) */
-    char unk102[0x104 - 0x102];
+    char unk102;
+    signed char unk103;                 /* 0x103 -1: func_002F2898 takes the node's position from
+                                         * func_002B6310 (0x2F2934) */
     int effFlags;                       /* 0x104 given to the nodes it spawns (0x2F15C4) */
     cGameObj *killOwner;                /* 0x108 KillEffect's owner: func_002FEB80 releases the
                                          * node when it and killId match (0x2FEB88) */
@@ -453,6 +462,10 @@ typedef struct LinkObj {
 /* *dst = half the vector from the partner part rec->lock names to the partner part
  * self->part names (world positions); returns dst. */
 cVec *LinkObj_halfSpan(cVec *dst, LinkObj *self);
+
+/* Call the lock-on hook unless LINKOBJ_F_SKIP is set, or the partner is hidden and
+ * LINKOBJ_F_VISIBLE_BIT is clear. */
+void LinkObj_callLockOn(LinkObj *self);
 
 /* The node: EspAnim and its own fields. "esp02" is the name its messages print. */
 typedef struct Esp02Node {

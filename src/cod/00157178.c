@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void LinkObj_callLockOn(void *obj);
 
 /* sn-2.95.3-136 candidate. */
 
@@ -23,6 +22,7 @@ void GetPointCalcPointLine(float *p, float *q, float *r, float *out) {
 #include "godhand/vu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cCamManager.h"
+#include "godhand/espSys.h"
 
 
 
@@ -76,6 +76,7 @@ void func_002F6F48(char *p) {
         }
     }
     *(float *)(p + 0x194) = *(float *)(p + 0x194) * scale;
-    LinkObj_callLockOn(p);
+    /* (LinkObj *): this file reads the node through an untyped pointer. */
+    LinkObj_callLockOn((LinkObj *)p);
     *(float *)(p + 0x194) = save;
 }

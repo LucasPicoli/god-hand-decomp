@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cDataManager.h"
+#include "godhand/rand.h"
 
 /* 1 if the slot holds data: counted in use, or loaded and not reserved. */
 __attribute__((section(".text.func_001FF0D8")))

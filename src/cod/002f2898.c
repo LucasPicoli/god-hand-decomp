@@ -1,43 +1,8 @@
-/* sn-2.95.3-136: func_002F2898, enemy action setup from its parameter block: copies counts, range and offsets, resolves the start position. */
-#include "godhand/cNode.h"
-#include "godhand/cObjSimple.h"
-#include "godhand/cOmBase.h"
+/* sn-2.95.3-136: func_002F2898, sets up a sweep effect node from its spawn record: the shape, the
+ * number of steps, the height and extent, and the start position. */
+#include "godhand/espSweep.h"
 #include "godhand/globals.h"
-#include "godhand/espSys.h"
 #include "godhand/cObjBaseFn.h"
-typedef struct {
-    char pad0[0x13C];
-    float range;          /* 0x13C */
-    char pad140[0x8];
-    cObjSimpleVec3 ofs;        /* 0x148 */
-    char pad154[0x18];
-    int kind;             /* 0x16C */
-    int arg;              /* 0x170 */
-    char pad174[0x18];
-    unsigned char count;  /* 0x18C */
-    signed char track;    /* 0x18D */
-} EmActPrm;
-
-typedef struct {
-    cNode base;           /* 0x000 */
-    char padF4[0xF];
-    signed char node;     /* 0x103 */
-    char pad104[0xC];
-    EmActPrm *prm;       /* 0x110 */
-    char pad114[0x10C];
-    char work[0x90];      /* 0x220 */
-    int kind;             /* 0x2B0 */
-    int arg;              /* 0x2B4 */
-    int count;            /* 0x2B8 */
-    char pad2BC[0x4];
-    cVec pos;             /* 0x2C0 */
-    unsigned char track;  /* 0x2D0 */
-    char pad2D1[0x3];
-    int handle;           /* 0x2D4 */
-    float range;          /* 0x2D8 */
-    char pad2DC[0x4];
-    cVec ofs;        /* 0x2E0 */
-} EmAct;
 
 extern int func_0031D098(void *work);
 
@@ -50,40 +15,41 @@ static inline void setVec4(cVec *d, float x, float y, float z)
 }
 
 __attribute__((section(".text.func_002F2898")))
-int func_002F2898(EmAct *a)
+int func_002F2898(EspSweepNode *a)
 {
-    EmActPrm *p = a->prm;
+    espSpawn *p = a->anim.data;
     cVec v;
-    int kind;
+    int shape;
 
-    a->range = p->range;
-    a->kind = p->kind;
-    a->arg = p->arg;
-    if (a->kind >= 3) {
-        func_002D9F68(a, D_0044EED0, a->kind);
+    a->height = p->ofsX;
+    a->shape = p->u.sweep.shape;
+    a->axis = p->u.sweep.axis;
+    if (a->shape >= 3) {
+        func_002D9F68(a, D_0044EED0, a->shape);
         return 0;
     }
-    if (a->kind == 0)
-        a->count = p->count + 1;
+    if (a->shape == 0)
+        a->num = p->u.sweep.num + 1;
     else
-        a->count = p->count;
+        a->num = p->u.sweep.num;
 
-    a->track = a->prm->track != 0;
-    setVec4(&a->ofs, a->prm->ofs.x, a->prm->ofs.y, a->prm->ofs.z);
+    a->random = a->anim.data->u.sweep.random != 0;
+    setVec4(&a->extent, a->anim.data->unk144[1], a->anim.data->unk144[2],
+            a->anim.data->unk144[3]);
 
-    if (a->node == -1)
-        func_002B6310(&v, &a->base);
+    if (a->anim.unk103 == -1)
+        func_002B6310(&v, &a->anim.base);
     else
         StoreVecFromFieldB0_2B6160(&v, a);
-    cVec_copy3(&a->pos, &v);
+    cVec_copy3(&a->center, &v);
 
-    if (a->track)
-        a->handle = func_0031D098(a->work);
+    if (a->random)
+        a->seed = func_0031D098(&a->anim.seed);
 
-    kind = a->kind;
-    if (kind == 1 && a->count == 0) {
+    shape = a->shape;
+    if (shape == 1 && a->num == 0) {
         func_002D9F68(a, D_0044EEE8, 0);
-        a->count = kind;
+        a->num = shape;
     }
     return 1;
 }
