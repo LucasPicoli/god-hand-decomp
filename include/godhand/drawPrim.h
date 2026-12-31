@@ -31,6 +31,13 @@ void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
 void *func_0015D168(struct cScrVtx *v, unsigned int color, int arg2, void *tex, unsigned int tbp,
                     int cbp, struct cScrTexCfg *cfg, int kind, int prio);
 
+/* Queue a textured sprite over the two corners v[0] and v[1] from a kind-0 TIM2
+ * file, with the UV rectangle in cfg; returns the packet, or 0 when the heap is
+ * full. cScrSpriteDraw_drawTex passes D_003C11B0 as tbp and its own colorNo and
+ * fontNo. */
+void *func_0015D6E8(struct cScrVtx *v, unsigned int color, int arg2, void *tex, int tbp,
+                    int cbp, struct cScrTexCfg *cfg, int kind, int prio);
+
 /* Queue a flat sprite over the corners v[0] and v[1] in the packed colour color,
  * with cfg's texel window and TEST value when cfg asks for them; kind and prio
  * say where it is queued. Returns the packet, or 0 when the buffer is full.
