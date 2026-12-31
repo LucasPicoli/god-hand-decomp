@@ -113,7 +113,7 @@ typedef struct GameWork {
     short unk5D4;               /* 0x5D4 set to 0x14 when a room starts (0x2A6314) */
     char pad5D6[2];
     int flags5D8;               /* 0x5D8 signed: FlashDriver_resetFlash tests it with bltz (0x1FD4C4) */
-    char pad5DC[0x5E0 - 0x5DC];
+    int unk5DC;                 /* 0x5DC bit 0x100000 holds the sub screen's step 5 (0x160450) */
     unsigned int flags5E0;      /* 0x5E0 */
     int flags5E4;               /* 0x5E4 */
     int flags5E8;               /* 0x5E8 */

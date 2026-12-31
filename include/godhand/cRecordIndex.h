@@ -24,9 +24,10 @@ typedef struct cRecordEntry {
         unsigned int flags;         /* 0x0C bit 0: owned from the start */
         unsigned char flagByte;     /* 0x0C byte view: func_002C90A0 reads it with lbu (the word: 2 words off) */
     } u;
-    char unk10[2];
+    unsigned short msgNo;           /* 0x10 the technique's name is message 0x304E + msgNo
+                                     * (func_0016C730, lhu at 0x16CBDC); the name is ours */
     unsigned short stage;           /* 0x12 stage required to unlock, 0 = none */
-    unsigned short unk14;           /* 0x14 func_002C8EF8 copies unk18 here (first record) */
+    short unk14;                    /* 0x14 func_002C8EF8 copies unk18 here (first record) */
     char unk16[2];
     short unk18;                    /* 0x18 the technique id the combo editor reads (lh) */
     short needSkill;                /* 0x1A prerequisite skill id, -1 = none */
@@ -67,6 +68,9 @@ int func_002C8EF8(cRecordIndex *self);
 void func_002C90A0(cRecordIndex *self, unsigned char mode);
 /* The record of list entry i, or 0 with no table or when i is out of range (002c9008.c). */
 cRecordEntry *func_002C9008(cRecordIndex *self, int i);
+/* Record number i itself (not looked up through index[]), or 0 with no table or when i is out of
+ * range (001fe1e0.c). */
+cRecordEntry *func_002C9060(cRecordIndex *self, unsigned int i);
 /* Take the skill off entry i at level 1 (00143b70.c). */
 void cRecordIndex_clearSkillIfLevel1(cRecordIndex *self, int i);
 

@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSubScr.h"
 #include "godhand/cModel.h"
 #include "godhand/objField.h"
 #include "godhand/vu0.h"
@@ -120,7 +121,7 @@ int cSnd_EmSeFind(cSnd *self, int objId)
 
 
 __attribute__((section(".text.func_00160E78")))
-int func_00160E78(char *p)
+int func_00160E78(cSubScr *self)
 {
     GameSys *g;
     unsigned long fx;
@@ -134,18 +135,18 @@ int func_00160E78(char *p)
     bit = (fx >> 6) & 1;
     if (bit) return 1;
 
-    st = *(short *)(p + 0x52);
+    st = self->step;
     if (st == 0) goto zero;
     if (st == 1) goto chk;
     goto clr;
 zero:
     cSaveLoad_openSave(D_003C2648, 0);
-    *(unsigned short *)(p + 0x52) = *(unsigned short *)(p + 0x52) + 1;
+    self->step++;
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;
 clr:
     D_00747A24 = D_00747A24 & -3;
-    *(short *)(p + 0x52) = 0;
+    self->step = 0;
     return 1;
 }
 

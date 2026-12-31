@@ -14,8 +14,7 @@
 #include "godhand/effectPos.h"
 #include "godhand/player.h"
 #include "godhand/gameWork.h"
-
-extern int D_003BC7D0[][5];
+#include "godhand/globals.h"
 
 #define F(o, T) (*(T *)((char *)s1 + (o)))
 /* pl00 fields the header does not name yet (inside its unk5E8 pad and past 0x1590). */

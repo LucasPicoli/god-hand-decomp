@@ -4,6 +4,7 @@
 #include "godhand/cDamageManage.h"
 #include "godhand/globals.h"
 #include "godhand/espSys.h"
+#include "godhand/cRecordIndex.h"
 
 __attribute__((section(".text.func_001FE1E0")))
 cDamageGive *func_001FE1E0(cDamageManage *self) {
@@ -104,7 +105,19 @@ char *func_002B4FE8(char *base, int key) {
 }
 
 __attribute__((section(".text.func_002C9060")))
-int func_002C9060(int a0,unsigned int a1){int p=*(int*)a0;if(p==0)return 0;{unsigned int n=*(unsigned int*)(a0+0xC);if(n==0)return 0;if(a1<n)return p+a1*0x24;return 0;}}
+cRecordEntry *func_002C9060(cRecordIndex *self, unsigned int i)
+{
+    unsigned int n;
+
+    if (self->table == 0)
+        return 0;
+    n = self->count;
+    if (n == 0)
+        return 0;
+    if (i < n)
+        return &self->table[i];
+    return 0;
+}
 
 /* Finds the block that holds the chunk at this address. */
 __attribute__((section(".text.cSndMemHeap_FindBlk")))
