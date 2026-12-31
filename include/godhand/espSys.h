@@ -378,6 +378,18 @@ typedef struct Esp19Node {
 
 void func_002F12B8(Esp19Node *self);
 
+/* The effect "5esp06" of the type info func_002E9AF0 registers. Panel_setupOnce is in its method
+ * table D_0044E6D8 (0x44E704). */
+typedef struct esp06 {
+    EspAnim anim;                       /* 0x000 */
+    char unk254[0x2B0 - 0x254];
+    int split;                          /* 0x2B0 nonzero: func_002E8EE8 draws two half strips */
+} esp06;
+typedef char esp06_split_check[(int)&((esp06 *)0)->split == 0x2B0 ? 1 : -1];
+
+/* Queue the packet that adds a screen buffer back onto the frame (002e8ee8.c). */
+void func_002E8EE8(esp06 *self, int kind, int prio, int useSecond);
+
 /* Set the node's life in frames. The helper is our guess: with the assignment in place
  * func_002F12B8 is 3 words off (of 294). */
 static __inline__ void EspAnim_setLife(EspAnim *self, int life)
