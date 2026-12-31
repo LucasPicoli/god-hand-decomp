@@ -22,7 +22,7 @@
  * node at the object with its colour. Returns 0 when groundMode is 3 or more, wallMode 4 or
  * more, disabled is set, an EST block is missing or bad, a kind is GROUND_NONE with its c5 or c6
  * byte 0, func_002E63C0 returns 0, or mot is 0; else 1. req is the request at the emitter's
- * 0x1A0, as func_003041B8 passes it (0x304778). */
+ * 0x1A0, as espEmitter_updateRing passes it (0x304778). */
 __attribute__((section(".text.func_002E64B0")))
 int func_002E64B0(cObjGround *self, cEffectParam *param)
 {
