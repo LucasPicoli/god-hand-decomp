@@ -30,7 +30,7 @@ typedef struct Slot2Reel {
     char unkC4[0x24];
 } Slot2Reel;                        /* 0xE8 */
 
-typedef struct Slot2Panel {         /* the prize board at +0x310 */
+typedef struct Slot2Panel {         /* the prize board at +0x310; Slot1 has one at +0x370 */
     int unk00;
     int state;                      /* 0x04 */
     int step;                       /* 0x08 */
