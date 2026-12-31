@@ -11,11 +11,12 @@
 
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
+#include "godhand/pl00.h"
 #include "godhand/player.h"
 #include "godhand/cOmWeapon.h"
 
 __attribute__((section(".text.pl00_setPaper")))
-void pl00_setPaper(void *a0) {
+void pl00_setPaper(pl00 *a0) {
     char *s0 = (char *)a0;
     cVec buf[2];
     cCoreSave *w;
@@ -77,7 +78,7 @@ void pl00_setPaper(void *a0) {
             buf[1].x = 0.0f;
             buf[1].y = 0.0f;
             buf[1].z = 0.0f;
-            cOmWeapon_setParent(*(cOmWeapon **)(s0 + 0x6A8), a0, 2, &buf[0], &buf[1]);
+            cOmWeapon_setParent(*(cOmWeapon **)(s0 + 0x6A8), &a0->base, 2, &buf[0], &buf[1]);
         }
     }
 }
