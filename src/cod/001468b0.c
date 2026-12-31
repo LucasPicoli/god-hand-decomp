@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/cCockScroll.h"
@@ -13,7 +14,6 @@
 #include "godhand/cCamManager.h"
 #include "godhand/reachObj.h"
 
-extern void func_0026ECD0(cEm00 *self, int flag);
 extern float ESLib_ESHermite(float t, float p0, float p1, float m0, float m1);
 
 #define EMFLAGS_NO_REACT   0x40000      /* emFlags: the enemy ignores the trigger */

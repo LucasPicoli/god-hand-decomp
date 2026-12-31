@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cEmManage.h"
@@ -10,8 +11,6 @@
 #include "godhand/rand.h"
 #include "godhand/sceVu0.h"
 #include "godhand/effectPos.h"
-
-extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
 
 /* An enemy's hit effects. A take of kind 0x55 plays sound 0x12B. Enemies
  * 0x207, 0x240, 0x249, 0x24A and 0x24E, and any other enemy hit by a take of

@@ -2,12 +2,11 @@
 
 /* sn-2.95.3-136 */
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cDamageUnit.h"
 #include "godhand/rand.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
-
-extern int Obj0000_Get_Field_5FC_NE_Zero_12C748(char *a0);
 
 /* Bit 0x8000 or 0x4000 of flags59C: a special battle. */
 #define GAMESTATE_MODE(g)   (GAMESYS_WORK(g)->flags59C)

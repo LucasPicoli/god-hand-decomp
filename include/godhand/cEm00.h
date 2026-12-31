@@ -155,7 +155,7 @@ typedef struct cEm00Atk {
     }
 
 /* Bits of emFlags (0x16D0). */
-#define EMFLAG_ARMOR         0x1000      /* while set, a hit that leaves hp above 0 gets no hit reaction (func_0020A178, 0x20A3E8) */
+#define EMFLAG_ARMOR         0x1000      /* set: kinds 0x2E, 0x2F ignored (0x20A3E8) */
 #define EMFLAG_NO_SOLID      0x10000     /* set with the solid collision turned off (func_00243408 every frame, func_00210EE8) */
 #define EMFLAG_RUSH          0x800000    /* set every frame of an attack's approach steps; func_00208BE0 and func_0020A178 test it */
 
@@ -376,7 +376,7 @@ typedef struct cEm00 {
                                              * unk170C from func_0024F638 (0x24F8E8), cleared at the
                                              * start of a step */
     float unk1714;                          /* 0x1714 */
-    int unk1718;                            /* 0x1718 */
+    float unk1718;                          /* 0x1718 countdown by speedRate, refilled with 15 */
     float unk171C;                          /* 0x171C countdown by speedRate; func_00262AA8 refills it with 600 below level 3, else 300 */
     float unk1720;                          /* 0x1720 */
     float unk1724;                          /* 0x1724 countdown; func_00273EE0 tests it run out */
@@ -385,7 +385,7 @@ typedef struct cEm00 {
     float unk1730;                          /* 0x1730 */
     float unk1734;                          /* 0x1734 while positive, func_00262AA8 moves the enemy to phase 0x89 */
     float unk1738;                          /* 0x1738 */
-    char unk173C[0x4];
+    float unk173C;                          /* 0x173C > 0: guard calls func_00274238 */
     float unk1740;                          /* 0x1740 */
     char unk1744[0x4];
     float unk1748;                          /* 0x1748 countdown by speedRate */
@@ -409,7 +409,8 @@ typedef struct cEm00 {
     int counterVital;                       /* 0x17AC hp a counter attack restores, capped at hpMax (func_0020A178 saves hp here before kind 0x54 zeroes it); 0 or less: no counter */
     char unk17B0[0x1];
     unsigned char unk17B1;                  /* 0x17B1 index passed to func_002948C8 */
-    char unk17B2[0x6];
+    char unk17B2[0x2];
+    int unk17B4;                            /* 0x17B4 the last hit's power (func_0020A178) */
     unsigned char counterChance;            /* 0x17B8 on game level 2 and up; func_00253DE8: 1 counters half the time, 2 two times in three; func_0020DA18: 1 gives 1 in 6, 2 gives 1 in 4 */
     unsigned char counterReady;             /* 0x17B9 nonzero lets the enemy start a counter attack */
     unsigned char unk17BA;                  /* 0x17BA 0, 2 or 3 by enemy number (func_002022D0) */
@@ -424,7 +425,7 @@ typedef struct cEm00 {
     unsigned char unk17C3;                  /* 0x17C3 */
     int hitSeSlot;                          /* 0x17C4 sound-effect slot func_00208BE0 plays when a hit lands, -1 for none */
     short hitSeKey;                         /* 0x17C8 its key */
-    unsigned short unk17CA;                 /* 0x17CA 30 before a motion ends */
+    short unk17CA;                          /* 0x17CA 30 before a motion ends */
     float unk17CC;                          /* 0x17CC set to 150.0 by func_0026F120, tested positive by func_0026F1D8 */
     /* 0x17D0 cEmManage_getNextNo's number; its low 3 bits pick the frames periodic checks run on
      * (D_007476B0 & 7 for func_00272588) */
@@ -434,7 +435,7 @@ typedef struct cEm00 {
     struct PEN_INFO *clothPen;              /* 0x1860 cloth pendulum records (func_00271410) */
     unsigned char unk1864;                  /* 0x1864 */
     unsigned char unk1865;                  /* 0x1865 */
-    char unk1866[0x1];
+    unsigned char unk1866;                  /* 0x1866 */
     unsigned char hitCount;                 /* 0x1867 the hits taken in a row, counted up to 4 */
     char unk1868[0x1];
     signed char unk1869;                    /* 0x1869 picks the start point of func_0026BBD0's throw, counted down to 0 there */
@@ -442,7 +443,9 @@ typedef struct cEm00 {
     unsigned char unk186B;                  /* 0x186B a scalar byte */
     char unk186C[0x4];
     cEm00Atk atk[2];                        /* 0x1870 attack parameter sets, for func_00260B30 */
-    char unk1898[0xCC];
+    char unk1898[0xA8];
+    float unk1940;                          /* 0x1940 set to -0.05 by a hit (func_0020A178) */
+    char unk1944[0x20];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
      * kinds and cEm00_Release releases with ReleaseObj; 0 for other enemies. */
     struct cObj *obj212;                    /* 0x1964 kind 0x212 (a cEm12), for enemy 0x211 */

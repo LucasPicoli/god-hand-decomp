@@ -1301,7 +1301,7 @@ __attribute__((section(".text.GetField_110C_2019F8")))
 int GetField_110C_2019F8(cDvd *self) { return self->state; }
 
 __attribute__((section(".text.ReturnZero_20D138")))
-int ReturnZero_20D138(void) { return 0; }
+int ReturnZero_20D138(cEm00 *self) { return 0; }
 
 __attribute__((section(".text.NoOp_1F1B18")))
 void NoOp_1F1B18(void) {}
