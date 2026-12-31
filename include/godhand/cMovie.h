@@ -28,6 +28,9 @@
  * frame's scaledB is above 30. The names are ours. */
 #define MOVIE_TRACK_SKIP    0x40000000
 #define MOVIE_SKIP_PAD      0x800000
+/* cMovieTrack.flags bit func_002D3C78 reads once the player is set up: when it is clear, the
+ * player is paused at once (func_00345F48 with 1, at 0x2D3D64). The name is ours. */
+#define MOVIE_TRACK_NOPAUSE 0x02
 
 #define MOVIE_IMG_HDR       0x40        /* bytes of the texture header before a TEXIMG image */
 
@@ -119,11 +122,21 @@ typedef struct cMovie {
 
 extern cMovie D_005E79D0;
 
+/* The constructors of the manager and of a track; each returns its argument. */
+void *func_002B48F0(void *a0);
+void *func_002D36E8(void *a0);
+
 extern long D_00747640;                 /* pad bits; MOVIE_SKIP_PAD is read here */
 extern short D_003F2060[];              /* output volume by index */
 extern char D_0044D160[];               /* func_002D3750's debug lines: no frame, */
 extern char D_0044D170[];               /* a frame with a buffer, */
 extern char D_0044D178[];               /* a frame without one */
+extern char D_0044B290[];               /* the clips' files: "movie/clover.sfd", */
+extern char D_0044B2A8[];               /* "movie/staff.sfd", */
+extern char D_0044B2B8[];               /* "movie/public.sfd", */
+extern char D_0044B2D0[];               /* "movie/order.sfd", */
+extern char D_0044B2E0[];               /* "movie/e3.sfd", */
+extern char D_0044B2F0[];               /* "movie/staff_us.sfd" */
 
 /* The movie calls: cMovie_Start returns a clip handle, and the next three find the track
  * playing that handle (func_002B4F98) and act on it. With no such track, cMovie_haltActive
@@ -148,13 +161,26 @@ void func_002B4A30(cMovie *self);
 extern volatile int D_003C3CD4;
 
 /* One clip description in the tables D_005E7BF0 (normal) and D_005E7D10
- * (when D_00747A0C is set), 0x30 bytes each. */
+ * (when D_00747A0C is set), 0x30 bytes each. func_002D3C78 copies the fields from 0x04 on
+ * into the track that plays the clip: one with a cMovieTrack field's name goes to that field. */
 #define MOVIE_CLIP_LOCK_PAD  0x20       /* flags: hold the pad while the clip plays */
 
 typedef struct cMovieClip {
     const char *name;                   /* 0x00 cMovieTrack_start copies it into the track */
-    char unk04[0x28];
-    unsigned int flags;                 /* 0x2C */
+    short w;                            /* 0x04 (0x2D3C90) */
+    short h;                            /* 0x06 (0x2D3C98) */
+    short unk08;                        /* 0x08 to the track's 0x20 (0x2D3CA0) */
+    short unk0A;                        /* 0x0A to the track's 0x22 (0x2D3CA8) */
+    short scrW;                         /* 0x0C the screen size in both tables (0x2B50A8), */
+    short scrH;                         /* 0x0E to the track's 0x24 and 0x26 (0x2D3CB0) */
+    int f34;                            /* 0x10 (0x2D3CD8) */
+    int f28;                            /* 0x14 (0x2D3CC0) */
+    int f2C;                            /* 0x18 (0x2D3CC8) */
+    int f30;                            /* 0x1C (0x2D3CD0) */
+    int f38;                            /* 0x20 (0x2D3CE0) */
+    int vol;                            /* 0x24 the track's vol and volBase (0x2D3D08), or */
+    int volMode2;                       /* 0x28 this when SdeSystemOutModeGet() is 2 (0x2D3CF8) */
+    unsigned int flags;                 /* 0x2C MOVIE_CLIP_LOCK_PAD, and the track's (0x2D3D18) */
 } cMovieClip;                           /* 0x30 */
 
 extern cMovieClip D_005E7BF0[];
@@ -174,5 +200,6 @@ int cMovieTrack_start(cMovieTrack *track, const char **clip);
 
 typedef char cMovieTrack_size_check[(sizeof(cMovieTrack) == 0xAC) ? 1 : -1];
 typedef char cMovie_size_check[(sizeof(cMovie) == 0x21C) ? 1 : -1];
+typedef char cMovieClip_size_check[(sizeof(cMovieClip) == 0x30) ? 1 : -1];
 
 #endif
