@@ -59,9 +59,9 @@ void func_0027C2B8(void *a0){ char *s0=(char*)a0; int v0; float f;
    f=*(float*)(s0+0x600)-*(float*)(s0+0x5A8);
    *(float*)(s0+0x600)=f;
    if(f<=0.0f){ *(float*)(s0+0x600)=6.0f;
-    func_0027D670(s0,*(unsigned char*)(s0+0x2F7),0); } }
+    cEm00_throwHeld(s0,*(unsigned char*)(s0+0x2F7),0); } }
   else if(*(int*)(s0+0x5F0)!=0){ *(int*)(s0+0x5F0)=0;
-    func_0027D670(s0,*(unsigned char*)(s0+0x2F7),0); }
+    cEm00_throwHeld(s0,*(unsigned char*)(s0+0x2F7),0); }
  } else *(int*)(s0+0x5F0)=1;
 }
 
