@@ -106,8 +106,10 @@ typedef struct cCollisionScroll {
     cVec dir;                           /* 0xD0 unit vector from segFrom to segTo (0x12EEE0) */
     cVec from;                          /* 0xE0 segment start (0x12EDC8) */
     cVec to;                            /* 0xF0 segment end (0x12EE0C) */
-    cVec unk100;                        /* 0x100 */
-    char unk110[0x10];
+    cVec center;                        /* 0x100 of the ball searched for, as given (0x132240);
+                                         * the tests take its y (0x13061C, 0x13170C) */
+    float radius;                       /* 0x110 of the ball searched for (0x1322A4) */
+    char unk114[0xC];
     cVec hitPos;                        /* 0x120 copied to hit (0x12F184) */
     cVec hitNormal;                     /* 0x130 its unit vector goes to normal (0x12F1A4) */
     int room;                           /* 0x140 entries hitFaces can still take, counted
@@ -298,7 +300,24 @@ void func_0012F4C8(cCollisionScroll *self, unsigned int y0, unsigned int y1, uns
 /* Assembly; reads a0 and a1. func_0012ED60 passes each index entry of a cell's run
  * (0x12F054..0x12F068). */
 void func_0012F750(cCollisionScroll *self, int tri);
+/* Assembly; reads a0 and a1. func_001321D8 passes each index entry of a cell's run
+ * (0x1323D4..0x132494). */
+void func_0012FC20(cCollisionScroll *self, int tri);
+/* Assembly; reads a0 and a1. Tests the ball against the collision bodies (from 0x1311E4) and
+ * adds id to a body it touches (0x13180C). func_001321D8 calls it after the grid (0x1324D8). */
+void func_001311A0(cCollisionScroll *self, struct cGameObj *id);
 /* Assembly; reads a0..a3. */
 void func_00130700(cCollisionScroll *self, int *ids, unsigned int max, unsigned int *count);
+int func_001321D8(cCollisionScroll *self, struct cGameObj *id, cVec *pos, cVec *outPos, int mask,
+                  int exclude, void *hitFaces, int room, float radius, unsigned int *outCount);
+
+/* The run that starts n entries after list. The 16-bit count is our guess. With unsigned int, or
+ * unsigned char like the cells' counts, 7 words differ (of 241) in func_001321D8, all stack slots
+ * (0x132220 to 0x132540). With list + count[0] + count[1] written as a sum, 10 words differ there
+ * and 3 (of 329) in func_0012ED60. */
+static __inline__ unsigned short *cGrid_runAt(unsigned short *list, unsigned short n)
+{
+    return list + n;
+}
 
 #endif /* GODHAND_CCOLLISIONSCROLL_H */
