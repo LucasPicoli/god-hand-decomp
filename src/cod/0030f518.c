@@ -2,9 +2,9 @@
 #include "godhand/fpu.h"
 #include "godhand/rand.h"
 
-/* A random float from 0 to 1: the top 31 bits of the next random number, times 1 / 2^31. */
-__attribute__((section(".text.func_0030F518")))
-float func_0030F518(void)
+/* A random float in [0, 1): the top 31 bits of the next random number, times 1 / 2^31. */
+__attribute__((section(".text.Rand_nextFloat")))
+float Rand_nextFloat(void)
 {
     float f;
 

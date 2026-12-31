@@ -46,9 +46,11 @@ static __inline__ float fpu_absInPlace(float x)
  * (0x1FB47C in cCoreSave_spawnItems). */
 #define FPU_CVT_S_W(dst, src) __asm__ volatile("cvt.s.w %0, %1" : "=f"(dst) : "f"(src))
 
-/* dst = (float)n through $f4, for func_0030F518 only (0x30F52C, 0x30F530). Of retail's 1,149
- * mtc1 and cvt.s.w pairs, 1,148 write the result back to the same register; this one goes from
- * $f4 to $f1, so we take it for hand-written assembly. */
+/* dst = (float)n through $f4: mtc1 then cvt.s.w, one conversion as FPU_TO_INT is.
+ * Used only by Rand_nextFloat (0x30F52C, 0x30F530). Of retail's 1,149 mtc1 and
+ * cvt.s.w pairs, 1,148 write the result back to the same register; this one goes
+ * from $f4 to $f1. With an "=&f" scratch instead, cc1 picks $f1: 2 words differ
+ * (of 13). $f4 in the text is a measured pin, as $8 is in VU0_LOAD_SCALAR. */
 #define FPU_FROM_INT_F4(dst, n)                    \
     __asm__ volatile("mtc1 %1, $f4\n\t"            \
                      "cvt.s.w %0, $f4" : "=f"(dst) : "r"(n) : "$f4")

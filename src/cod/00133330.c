@@ -3,6 +3,7 @@
 #include "godhand/cCollisionScroll.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/rand.h"
 
 /* compiler: sn-2.95.3-136 ; extra keys: none */
 __attribute__((section(".text.cCollisionScroll_SetLayerCollEnable")))
