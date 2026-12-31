@@ -7,8 +7,8 @@
 #include "godhand/cComboEdit.h"
 
 #define COMBOEDIT_ROWS      8           /* technique rows shown at once */
-#define COMBOEDIT_ROW_ENT   9           /* ent[] index of the first row */
-#define COMBOEDIT_CAT_ENT   21          /* ent[] index of the category title */
+#define COMBOEDIT_ROW_ENT   9           /* listEnt[] index of the first row */
+#define COMBOEDIT_CAT_ENT   21          /* listEnt[] index of the category title */
 #define COMBOEDIT_CAT_NUM   11
 #define COMBOEDIT_KIND_SET  0xD         /* entry kind of a technique already in a combo */
 #define MENU_KEY_SLOTS      0x40000000L /* trg bit: set the combo slot count to 4 or 5 */
@@ -127,58 +127,61 @@ void func_0016DF38(cComboEdit *self)
             switch (self->category) {
             case 0:
                 func_002C90A0(&D_005FEC58, 0);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30F9;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = self->ent[COMBOEDIT_CAT_ENT]->src->sclX;
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30F9;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX =
+                    self->listEnt[COMBOEDIT_CAT_ENT]->src->sclX;
                 break;
             case 1:
                 func_002C90A0(&D_005FEC58, 5);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30FA;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = self->ent[COMBOEDIT_CAT_ENT]->src->sclX;
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30FA;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX =
+                    self->listEnt[COMBOEDIT_CAT_ENT]->src->sclX;
                 break;
             case 2:
                 func_002C90A0(&D_005FEC58, 6);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30FB;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = self->ent[COMBOEDIT_CAT_ENT]->src->sclX;
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30FB;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX =
+                    self->listEnt[COMBOEDIT_CAT_ENT]->src->sclX;
                 break;
             case 3:
                 func_002C90A0(&D_005FEC58, 7);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30C6;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[0];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30C6;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[0];
                 break;
             case 4:
                 func_002C90A0(&D_005FEC58, 8);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30C7;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[1];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30C7;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[1];
                 break;
             case 5:
                 func_002C90A0(&D_005FEC58, 9);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30C8;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[2];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30C8;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[2];
                 break;
             case 6:
                 func_002C90A0(&D_005FEC58, 10);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30C9;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[3];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30C9;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[3];
                 break;
             case 7:
                 func_002C90A0(&D_005FEC58, 13);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30CC;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[6];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30CC;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[6];
                 break;
             case 8:
                 func_002C90A0(&D_005FEC58, 14);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30CD;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[7];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30CD;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[7];
                 break;
             case 9:
                 func_002C90A0(&D_005FEC58, 15);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30CE;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[8];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30CE;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[8];
                 break;
             case 10:
                 func_002C90A0(&D_005FEC58, 16);
-                self->ent[COMBOEDIT_CAT_ENT]->msg = 0x30CF;
-                self->ent[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[9];
+                self->listEnt[COMBOEDIT_CAT_ENT]->msg = 0x30CF;
+                self->listEnt[COMBOEDIT_CAT_ENT]->sclX = D_0041F250.lang[D_007474A0.language].f[9];
                 break;
             }
             func_002C9950(&D_005FEC58);
@@ -263,12 +266,12 @@ void func_0016DF38(cComboEdit *self)
         }
         if (D_007474A0.trg & MENU_KEY_OK) {
             if (self->toggle == 0 && cCoreSave_getComboMax(&D_00569B70, 0) <= self->cursor
-                && self->ent[self->row + COMBOEDIT_ROW_ENT]->b8B == COMBOEDIT_KIND_SET) {
+                && self->listEnt[self->row + COMBOEDIT_ROW_ENT]->b8B == COMBOEDIT_KIND_SET) {
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_BACK, -1, -1, 0, 0);
                 break;
             }
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_OK, -1, -1, 0, 0);
-            if (self->ent[self->row + COMBOEDIT_ROW_ENT]->b8B == COMBOEDIT_KIND_SET) {
+            if (self->listEnt[self->row + COMBOEDIT_ROW_ENT]->b8B == COMBOEDIT_KIND_SET) {
                 found = 0;
                 for (i = 0; i < cCoreSave_getComboMax(&D_00569B70, 0); i++) {
                     r = func_002C9008(&D_005FEC58, self->top + self->row);

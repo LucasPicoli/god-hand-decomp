@@ -9,7 +9,6 @@
 
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(void *self);
 extern void AddToActiveList_138F40(void *list, int arg);
-extern void pl00_SubscreenMode(void *player, int mode);
 extern void Forward2D9458_2D98A0(void *p);
 extern int cIDBase_release(void *idBase);
 extern void func_00161590(void *self);

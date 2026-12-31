@@ -54,7 +54,7 @@ extern char D_003BC770[];
 extern char D_003BC7B0[];
 extern char D_003BC7B8[];
 extern float D_003BC7C0;
-extern int D_003BC7D0[]; /* combo table, 0x14 bytes per combo, first word used */
+extern int D_003BC7D0[][5]; /* combo table: the inputs of each combo, 0 ends them */
 extern char D_003BD0F0[];
 extern float D_003BD478;
 extern float D_003BD480;

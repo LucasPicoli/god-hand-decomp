@@ -137,8 +137,6 @@ void BlendSetup_load(cIDBaseScreen *self, void *tblA, void *tblB, void *tblC, sh
     self->timer = D_003BD70C;
 }
 
-#define COMBO_ENTRY_WORDS  5            /* 0x14 bytes */
-
 /* Start the next combo of the current set: wrap to slot 0 of set 0 once the slot passes the set's size, look up the combo, load its first word as the move, start it and advance the slot. Returns the combo id. */
 __attribute__((section(".text.ComboObj_startNext")))
 int ComboObj_startNext(pl00 *self)
@@ -154,7 +152,7 @@ int ComboObj_startNext(pl00 *self)
     cCoreSave_getComboLv(&D_00569B70, self->comboSet, self->comboSlot);
     self->comboTicks = 0;
     self->comboStage = 0;
-    move = D_003BC7D0[combo * COMBO_ENTRY_WORDS];
+    move = D_003BC7D0[combo][0];
     self->moveB = move;
     self->moveA = move;
     func_001269E0(self, combo, 0);

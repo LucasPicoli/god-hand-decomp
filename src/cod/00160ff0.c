@@ -5,6 +5,7 @@
 #include "godhand/cMovie.h"
 #include "godhand/globals.h"
 #include "godhand/padWork.h"
+#include "godhand/cSubScr.h"
 
 /* Two lock-flag words of the game work: 0x5D8 (D_00747A78, the system flags) and 0x5E0
  * (D_00747A80). They are written through the address because retail addresses both from
@@ -12,23 +13,13 @@
 #define GW_SYSFLAGS   (*(int *)((char *)&D_007474A0 + 0x5D8))
 #define GW_LOCKFLAGS  (*(int *)((char *)&D_007474A0 + 0x5E0))
 
-/* The event that plays a movie. */
-typedef struct cEvMovie {
-    char unk000[0xB9C];
-    signed char movieNo;                /* 0xB9C the movie played is movieNo + 2 */
-} cEvMovie;
-
-/* The step short at 0x52 is used through its address: as a cEvMovie field, gcc orders the
- * stores at the end of step 0 differently. */
-#define EVMOVIE_STEP(self)  (*(short *)((char *)(self) + 0x52))
-
 __attribute__((section(".text.func_00160FF0")))
-int func_00160FF0(cEvMovie *self)
+int func_00160FF0(cSubScr *self)
 {
     int id;
     int *hp;
 
-    switch (EVMOVIE_STEP(self)) {
+    switch (self->step) {
     case 0:
         id = self->movieNo + 2;
         hp = &D_00566E40;
@@ -51,12 +42,14 @@ int func_00160FF0(cEvMovie *self)
         *hp = cMovie_Start(&D_005E79D0, id, 0);
         D_00566E44 = 5;
         GW_LOCKFLAGS |= 0x2000000;
-        EVMOVIE_STEP(self)++;
+        /* through its address: with a plain ++ the stores before it come out in another order,
+         * 8 words differ (of 166) */
+        (*&self->step)++;
     case 1:
         if (--D_00566E44 > 0)
             return 0;
         cMovie_haltActive(&D_005E79D0, D_00566E40);
-        EVMOVIE_STEP(self)++;
+        self->step++;
     case 2:
         if (cMovie_GetStatus(&D_005E79D0, D_00566E40))
             return 0;
@@ -78,7 +71,7 @@ int func_00160FF0(cEvMovie *self)
         GW_SYSFLAGS &= ~0x40000;
         GW_SYSFLAGS &= ~0x2000000;
         classFADE_start(&D_00747470, 0, 10, 0, 0xFF000000, 0xFF000000, 0);
-        EVMOVIE_STEP(self) = 0;
+        self->step = 0;
     }
     return 1;
 }

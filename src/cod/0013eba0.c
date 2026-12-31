@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cSubScr.h"
 #include "godhand/bitWord.h"
 #include "godhand/cCockLastBossBar.h"
 #include "godhand/cGameObj.h"
@@ -116,7 +117,7 @@ int cSnd_BgmNodeSet(cSndBgmNode *node, int bank, int reqNo, int state, unsigned 
 }
 
 __attribute__((section(".text.func_00160F38")))
-int func_00160F38(char *p)
+int func_00160F38(cSubScr *self)
 {
     GameSys *g;
     unsigned long fx;
@@ -130,18 +131,18 @@ int func_00160F38(char *p)
     bit = (fx >> 6) & 1;
     if (bit) return 1;
 
-    st = *(short *)(p + 0x52);
+    st = self->step;
     if (st == 0) goto zero;
     if (st == 1) goto chk;
     goto clr;
 zero:
     cSaveLoad_openLoad(D_003C2648);
-    *(unsigned short *)(p + 0x52) = *(unsigned short *)(p + 0x52) + 1;
+    self->step++;
 chk:
     if ((*(int *)D_00747A88 & 0x40000000) != 0) return 0;
 clr:
     D_00747A24 &= ~2;
-    *(short *)(p + 0x52) = 0;
+    self->step = 0;
     return 1;
 }
 

@@ -27,7 +27,6 @@ extern void cWorldLight_Move(void *p);
 extern void MoveObj(void);
 extern void NoOp_1352F0(void *p);
 extern void func_002BF2D0(char *p);
-extern void func_001601D8(void *p);
 extern void MoveEffect(void);
 extern void func_001FFE10(void *p);
 extern void cCamManager_update(void *p);

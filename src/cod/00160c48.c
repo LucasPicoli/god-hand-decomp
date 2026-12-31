@@ -6,6 +6,7 @@
 #include "godhand/capVu0.h"
 #include "godhand/cCamManager.h"
 #include "godhand/espNodeFn.h"
+#include "godhand/cSubScr.h"
 
 extern void StoreVecFromFieldB0_2B6160(void *dst, cNode *node);
 extern void *cCamera_getScreenPos(void *out, void *cam, void *vec);
@@ -36,15 +37,7 @@ void Ring_spawnPieces(void *self) {
     }
 }
 
-/* A fading overlay: state, a colour word whose top byte is the alpha, and a tick counter. */
-typedef struct FadeOverlay {
-    char unk000[0xED0];
-    unsigned int color;                 /* 0xED0 low 24 bits rgb, top byte alpha */
-    unsigned char state;                /* 0xED4 FADE_* */
-    char unkED5[3];
-    int tick;                           /* 0xED8 counts up while a fade runs */
-} FadeOverlay;
-
+/* The states of the sub screen's overlay (cSubScr 0xED0..0xED8). */
 #define FADE_IDLE      0                /* nothing shown */
 #define FADE_HOLD      1                /* fully shown */
 #define FADE_IN        2                /* alpha rises with tick */
@@ -55,24 +48,24 @@ typedef struct FadeOverlay {
 
 /* Advance the fade one tick: set the alpha from the tick count and switch state when the fade ends. */
 __attribute__((section(".text.FadeOverlay_tick")))
-void FadeOverlay_tick(FadeOverlay *self) {
-    if (self->state == FADE_IDLE) return;
-    if (self->state == FADE_HOLD) return;
-    if (self->state == FADE_IN) {
-        int t = self->tick;
+void FadeOverlay_tick(cSubScr *self) {
+    if (self->fadeState == FADE_IDLE) return;
+    if (self->fadeState == FADE_HOLD) return;
+    if (self->fadeState == FADE_IN) {
+        int t = self->fadeTick;
         self->color = (self->color & FADE_RGB_MASK) | ((int)((float)t * 0.25f * FADE_ALPHA_MAX) << 24);
         if (t == FADE_TICKS) {
-            self->state = FADE_IDLE;
+            self->fadeState = FADE_IDLE;
         }
     }
-    if (self->state == FADE_OUT) {
-        int t = self->tick;
+    if (self->fadeState == FADE_OUT) {
+        int t = self->fadeTick;
         self->color = (self->color & FADE_RGB_MASK) | ((int)((1.0f - (float)t * 0.25f) * FADE_ALPHA_MAX) << 24);
         if (t == FADE_TICKS) {
-            self->state = FADE_HOLD;
+            self->fadeState = FADE_HOLD;
         }
     }
-    self->tick = self->tick + 1;
+    self->fadeTick = self->fadeTick + 1;
 }
 
 /* A node that keeps its last screen position. */

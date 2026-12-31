@@ -5,15 +5,11 @@
 #include "godhand/cloth.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cEmManage.h"
+#include "godhand/gameWork.h"
 #include "godhand/padWork.h"
+#include "godhand/cComboEdit.h"
 /* sn-2.95.3-136 matched TU. */
 
-typedef struct {
-    char pad0[0x80];
-    char *parts[64];
-} Owner;
-
-extern int D_00747A0C;
 extern void cCamera_reset(void *self);
 extern void ClearFields_1614D0(void *self);
 extern void Obj0000_Clear_Fields_50_To_7C_13C5C8(void *self);
@@ -226,19 +222,19 @@ void func_002D58E8(char *self, int arg1, int arg2)
     func_002D5918(self);
 }
 
-#define PART(bit, idv, k)                                                   \
-    if ((*(int *)(t + 0xC) & (bit)) && n < 2) {                             \
-        *(short *)(s->parts[n + 0x2B] + 0x90) = (idv);                      \
-        *(float *)(s->parts[n + 0x2B] + 0x40) = D_0041F250.lang[D_00747A0C].f[k]; \
-        *(int *)(s->parts[n + 0x29] + 0x2C) &= ~0x8000000;                  \
-        n++;                                                                \
+#define PART(bit, idv, k)                                                    \
+    if ((t->u.flags & (bit)) && n < 2) {                                     \
+        s->ent[n + 0x2B]->msg = (idv);                                       \
+        s->ent[n + 0x2B]->sclX = D_0041F250.lang[D_007474A0.language].f[k];  \
+        s->ent[n + 0x29]->flags &= ~0x8000000;                               \
+        n++;                                                                 \
     }
 
 __attribute__((section(".text.func_0016EE10")))
-void func_0016EE10(Owner *s, unsigned short a1)
+void func_0016EE10(cComboEdit *s, unsigned short a1)
 {
     unsigned char n = 0;
-    char *t;
+    cRecordEntry *t;
 
     t = func_002C9060(&D_005FEC58, a1);
     if (t == 0)

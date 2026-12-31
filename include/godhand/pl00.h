@@ -218,4 +218,9 @@ void pl00_throwHeldWeapon(pl00 *self);
  * nothing, then clear sub6A0. Does nothing when sub6A0 is 0 (0012b618.c). */
 void func_0012B618(pl00 *self);
 
+/* Nonzero mode hands the player to the sub screen, 0 takes it back (0010b888.c). */
+void pl00_SubscreenMode(pl00 *self, int mode);
+/* Show motion on the player in the sub screen (0010b888.c). */
+void pl00_SubscreenMotSet(pl00 *self, int motion);
+
 #endif
