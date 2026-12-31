@@ -317,7 +317,10 @@ typedef struct cEm00 {
     char unk158C[0x4];
     cVec unk1590;                           /* 0x1590 */
     cVec gotoPos;                           /* 0x15A0 goal of a goto, see cEma2_gotoSwitch */
-    int gotoFlags;                          /* 0x15B0 bit 0x80 is set by cEma2_gotoSwitch */
+    union {                                 /* 0x15B0 flags, or the held object (0x27D740) */
+        int gotoFlags;                      /* bit 0x80 is set by cEma2_gotoSwitch */
+        cGameObj *heldObj;                  /* held object pointer in the throw */
+    };
     union {
         int count;                          /* attacks left, or stalled walk frames */
         float time;                         /* a timer, counted down by frames */
@@ -682,7 +685,7 @@ typedef struct SwingFrame {
 } SwingFrame;
 
 /* Throw a cOmbe from this enemy: side 0 toward the player, side 1 near him (0x27D670). */
-void func_0027D670(cEm00 *self, int side, int unused);
+void cEm00_throwHeld(cEm00 *self, int side, int unused);
 /* Swing child part 0x1D of the hanging-accessory enemies. */
 void func_0028CB90(cEm00 *self);
 void func_0028CDD0(char *arg);
