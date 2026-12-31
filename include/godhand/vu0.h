@@ -624,4 +624,55 @@ typedef struct { int w[4]; } vu0_q128_t;
         ".set pop\n"                                                   \
         : : : "$8")
 
+/* capVu0Atan2 moves |x| through $t0 and |y| through $t1 (0x1F824C, 0x1F8250),
+ * then into VU0 after the three table loads (0x1F8260, 0x1F8264), and reads the
+ * polynomial back through $t0 (0x1F82C0, 0x1F82C4). With "=r" operands cc1 picks
+ * $v1, $a0 and $v0. $8 is $t0 and $9 is $t1. */
+#define VU0_MFC1_T0(f)                                                 \
+    __asm__ __volatile__("mfc1 $8, %0" : : "f"(f) : "$8")
+#define VU0_MFC1_T1(f)                                                 \
+    __asm__ __volatile__("mfc1 $9, %0" : : "f"(f) : "$9")
+#define VU0_QMTC2_NI_T0(reg)                                           \
+    __asm__ __volatile__(".set push\n.set noreorder\n"                \
+        "qmtc2.ni $8, $vf" #reg "\n.set pop\n" : : : "$8")
+#define VU0_QMTC2_NI_T1(reg)                                           \
+    __asm__ __volatile__(".set push\n.set noreorder\n"                \
+        "qmtc2.ni $9, $vf" #reg "\n.set pop\n" : : : "$9")
+#define VU0_QMFC2_NI_T0(reg)                                           \
+    __asm__ __volatile__("qmfc2.ni $8, $vf" #reg : : : "$8")
+#define VU0_MTC1_T0(f)                                                 \
+    __asm__ __volatile__("mtc1 $8, %0" : "=f"(f) : : "$8")
+
+/* x-field arithmetic used by capVu0Atan2 (0x1F8268 to 0x1F82BC). */
+#define VU0_VADD_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vadd.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VSUB_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vsub.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VMUL_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmul.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VDIV_X_X(num, den)                                         \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vdiv Q, $vf" #num "x, $vf" #den "x\n.set pop\n")
+#define VU0_VMULAX_X(s1, s2)                                           \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmulax.x ACC, $vf" #s1 ", $vf" #s2 "x\n.set pop\n")
+#define VU0_VMADDAX_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddax.x ACC, $vf" #s1 ", $vf" #s2 "x\n.set pop\n")
+#define VU0_VMADDAY_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmadday.x ACC, $vf" #s1 ", $vf" #s2 "y\n.set pop\n")
+#define VU0_VMADDAZ_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddaz.x ACC, $vf" #s1 ", $vf" #s2 "z\n.set pop\n")
+#define VU0_VMADDAW_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddaw.x ACC, $vf" #s1 ", $vf" #s2 "w\n.set pop\n")
+#define VU0_VMADDW_X(dst, s1, s2)                                      \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddw.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "w\n.set pop\n")
+
 #endif /* GODHAND_VU0_H */
