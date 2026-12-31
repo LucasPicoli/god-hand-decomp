@@ -676,6 +676,9 @@ char *func_0028D048(char *a0, int a1);
 int func_0024BDA0(cEm00 *self);
 /* Tested before func_0024BDA0 at the end of a move; the callers leave when it is not 0. */
 int func_0024BB68(cEm00 *self);
+/* 1 when the player is at most 0.1 away in height from self; 0 also for enemies 0x20B, 0x221
+ * and 0x242. */
+int func_00270D00(cEm00 *self);
 
 /* The whole state, step included. A helper is our guess. */
 static __inline__ void cEm00_setAction(cEm00 *self, int mode, int phase, int step, int stepArg)
