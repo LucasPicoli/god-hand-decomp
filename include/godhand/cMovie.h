@@ -123,8 +123,13 @@ typedef struct cMovie {
 extern cMovie D_005E79D0;
 
 /* The constructors of the manager and of a track; each returns its argument. */
-void *func_002B48F0(void *a0);
-void *func_002D36E8(void *a0);
+cMovie *func_002B48F0(cMovie *a0);
+cMovieTrack *func_002D36E8(cMovieTrack *a0);
+/* Static initialiser of the movie objects: when priority is 0xFFFF and
+ * initialize is nonzero (0x2B5054, 0x2B505C), builds D_005E79D0 (0x2B506C),
+ * fills D_005E7BF0 and D_005E7D10, and builds the three tracks of D_005E7E30
+ * (loop at 0x2B5A90). Called from func_002B5C00 (0x2B5C0C). */
+void cMovie_initialize(int initialize, int priority);
 
 extern long D_00747640;                 /* pad bits; MOVIE_SKIP_PAD is read here */
 extern short D_003F2060[];              /* output volume by index */

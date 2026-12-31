@@ -7,6 +7,7 @@
 #include "godhand/newlibString.h"
 #include "godhand/stlAlloc.h"
 #include "godhand/regTbl.h"
+#include "godhand/cMovie.h"
 
 extern int read__7istreamPci(void);
 extern void get__7istreamRc(void);
@@ -468,11 +469,9 @@ int func_002B4880(void) {
     return func_002B4850(1, 0xFFFF);
 }
 
-int func_002B5028(int a, int b);
-
 __attribute__((section(".text.func_002B5C00")))
-int func_002B5C00(void) {
-    return func_002B5028(1, 0xFFFF);
+void func_002B5C00(void) {
+    cMovie_initialize(1, 0xFFFF);
 }
 
 __attribute__((section(".text.func_002BAE40")))

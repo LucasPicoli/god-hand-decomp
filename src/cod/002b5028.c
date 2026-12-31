@@ -2,9 +2,12 @@
 #include "godhand/cMovie.h"
 #include "godhand/gsPacket.h"
 
-/* Static initialiser: builds the movie manager, fills both clip tables and builds the tracks. */
-__attribute__((section(".text.func_002B5028")))
-void func_002B5028(int initialize, int priority)
+/* Static initialiser: runs only when priority is 0xFFFF and initialize is
+ * nonzero (0x2B5054, 0x2B505C); otherwise it returns without writing the
+ * manager, the clip tables or the tracks. When it runs it builds the movie
+ * manager, fills both clip tables and builds the tracks. */
+__attribute__((section(".text.cMovie_initialize")))
+void cMovie_initialize(int initialize, int priority)
 {
     if (priority == 0xFFFF && initialize != 0) {
         cMovieClip *clip;
@@ -14,9 +17,10 @@ void func_002B5028(int initialize, int priority)
 
         func_002B48F0(&D_005E79D0);
         /* Each clip is built apart, cleared first (memset at 0x2B5084), and copied into its
-         * table through a walking pointer ($s0, 0x2B510C). unk08 and unk0A are left out: that
-         * is what makes the compiler clear the clip. With the two zeros written: 566 for 687
-         * instructions. With indexed stores and no pointer: 675 for 687. */
+         * table through a walking pointer ($s0, 0x2B510C). Retail copies each 0x30-byte clip
+         * with ldl/ldr and sdl/sdr (first copy 0x2B5124 to 0x2B5180). unk08 and unk0A are
+         * left out: that is what makes the compiler clear the clip. With the two zeros
+         * written: 566 for 687 instructions. With indexed stores and no pointer: 675 for 687. */
         clip = D_005E7BF0;
         *clip = (cMovieClip){
             .name = D_0044B290, .w = 640, .h = 448, .scrW = D_003C1180, .scrH = D_003C118C,
