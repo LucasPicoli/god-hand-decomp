@@ -73,7 +73,6 @@ typedef float              f32;
 #endif
 extern s32 D_00747A84;
 extern s32 D_00747A0C;
-extern s32 func_00270D00(void *a0);
 extern s32 IsByte2F5Eq7_WhenByte2F4Zero_10B670(void *a0);
 extern s32 func_0012C4F0(void *a0);
 extern s32 Obj1D00_IsSet_Byte_2F4_EqFour_Byte_2F5_1D0B08(void *a0);
