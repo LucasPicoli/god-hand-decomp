@@ -1,20 +1,7 @@
 /* cygnus-2.96: sfply_InitTmrInf, clear the header, init the five channel blocks and the master
  * block, and zero the trailing counters. */
 #include "godhand/sfdSys.h"
-
-typedef struct {
-    char body[0x20];
-} ChBlock;
-
-typedef struct {
-    ChBlock ch[5];
-    ChBlock master;
-    long c0;
-    long c8;
-    long d0;
-    int d8;
-    int dc;
-} ChSet;
+#include "godhand/sftim.h"
 
 extern void func_0035BB40(ChBlock *b);
 

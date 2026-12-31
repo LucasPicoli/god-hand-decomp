@@ -13,10 +13,6 @@ extern void SFPLY_Init(void);
 extern void SFHDS_Init(void);
 extern void func_0034D068(void);
 
-/* Internal forward decl (func_0034DD58 is defined later in this TU
- * but called by Obj34D8_Thunk_DD58 which appears first) */
-extern void func_0034DD58(SfdErrSlot *slot);
-
 /* ── Extern globals ───────────────────────────────────────────────────────── */
 extern char *D_003EE0B8;   /* set by Obj34D8_SetGlobalEE0B8_IfField48 */
 

@@ -1,15 +1,4 @@
-typedef struct SfdRange {
-    int pos;
-    int len;
-} SfdRange;
-
-typedef struct SfdRangeHdr {
-    int unk0;
-    int size;
-    SfdRange rng;
-    char pad10[0x18];
-    int unit;
-} SfdRangeHdr;
+#include "godhand/sftim.h"
 
 typedef struct SfdBufPtr {
     int w[8];

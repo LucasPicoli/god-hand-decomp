@@ -122,7 +122,7 @@ __attribute__((section(".text.func_00357490")))
 int func_00357490(int a0) { return SFTRN_CallTrSetup(a0, 2); }
 
 __attribute__((section(".text.func_003587D0")))
-int func_003587D0(int a0) { return SFTRN_CallTrSetup(a0, 3); }
+int func_003587D0(SftimHn *hn) { return SFTRN_CallTrSetup(hn, 3); }
 
 __attribute__((section(".text.func_0036C688")))
 void func_0036C688(char *a0) { func_0036CD48(*(void **)(a0 + 0x3B4)); }
