@@ -18,19 +18,46 @@
 #define GODHAND_CCOLLISIONSCROLL_H
 
 #include "godhand/cOmBase.h"
+#include "godhand/cVecType.h"
 
 #define COLLSCROLL_NAME_LEN    8        /* layer names are packed into one 64-bit word */
+#define COLLSCROLL_ENTRY_QUAD  1        /* bit of ScrollEntry.flags: four corners (0x12FA58) */
 #define COLLSCROLL_ENTRY_OFF   2        /* bit of ScrollEntry.flags: entry is disabled */
 #define COLLSCROLL_ENTRY_TESTED 4       /* bit of ScrollEntry.flags: this search has tested it
                                          * (set at 0x12F7AC, cleared by func_0012F600) */
+
+/* One face of a collision body. */
+typedef struct cCollFace {
+    unsigned short colorClass;          /* 0x0 picks the debug outline's and fill's colour */
+    unsigned short kind;                /* 0x2 face kind bits */
+    int attr;                           /* 0x4 face attribute bits */
+    unsigned short unk8;                /* 0x8 */
+    unsigned char unkA;                 /* 0xA */
+    unsigned char unkB;                 /* 0xB */
+    char unkC[4];
+} cCollFace;
+
+typedef char cCollFace_size_check[(sizeof(cCollFace) == 0x10) ? 1 : -1];
+
+/* A vertex or face normal of the mesh. */
+typedef struct cCollVtx {
+    float x, y, z;
+} cCollVtx;
+
+/* Copy a mesh vertex into x, y and z of d. An inline is our guess. */
+static __inline__ void cVec_fromVtx(cVec *d, const cCollVtx *s) {
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
 
 /* The stage's collision file. The eight tables are offsets from its start until func_0012E670
  * turns them into addresses. */
 typedef struct ScrollData {
     struct ScrollLayer *layers;         /* 0x00 */
-    char *groups;                       /* 0x04 */
-    char *unk08;                        /* 0x08 */
-    char *unk0C;                        /* 0x0C */
+    cCollFace *groups;                  /* 0x04 */
+    cCollVtx *verts;                    /* 0x08 */
+    cCollVtx *normals;                  /* 0x0C */
     struct ScrollEntry *entries;        /* 0x10 */
     struct cGridCell *cells;            /* 0x14 */
     unsigned short *index;              /* 0x18 */
@@ -61,8 +88,12 @@ typedef struct ScrollLayer {
     signed char name[COLLSCROLL_NAME_LEN]; /* 0x0C zero-padded, not terminated at 8 */
 } ScrollLayer;                          /* 0x14 */
 
+/* A triangle of the mesh, or a quad when COLLSCROLL_ENTRY_QUAD is set. */
 typedef struct ScrollEntry {
-    char unk00[0xC];
+    unsigned short v[4];                /* 0x00 indices into verts; v[3] only for a quad */
+    unsigned short normal;              /* 0x08 index into normals (0x12F7CC) */
+    unsigned short bounds;              /* 0x0A 2-bit picks of the corner with min x, max x,
+                                         * min y, max y, min z, max z (0x12F8B8..0x12F980) */
     unsigned short group;               /* 0x0C index into cCollisionScroll.groups */
     char unk0E[2];
     unsigned int flags;                 /* 0x10 COLLSCROLL_ENTRY_* */
@@ -82,9 +113,9 @@ typedef char cGridCell_size_check[(sizeof(cGridCell) == 8) ? 1 : -1];
 typedef struct cCollisionScroll {
     ScrollData *data;                   /* 0x00 0 until a stage is loaded */
     ScrollLayer *layers;                /* 0x04 */
-    char *groups;                       /* 0x08 16-byte records, kind byte at +0xD */
-    char *unk0C;                        /* 0x0C */
-    char *unk10;                        /* 0x10 */
+    cCollFace *groups;                  /* 0x08 the faces' records, kind byte at +0xD */
+    cCollVtx *verts;                    /* 0x0C (0x12F8D0) */
+    cCollVtx *normals;                  /* 0x10 (0x12F7D4) */
     ScrollEntry *entries;               /* 0x14 */
     cGridCell *cells;                   /* 0x18 cell (y, z, x) is cells[(y * num[1] + z) * num[2]
                                          * + x] (0x12EFB0..0x12F014) */
@@ -189,20 +220,6 @@ ScrollKey *Obj0000_Get_Field_20_Plus_A1_Shifted3_1333B8(cCollisionScroll *self, 
 void cCollisionScroll_SetCollEnableByName(cCollisionScroll *self, long name, int on);
 void cCollisionScroll_SetLayerCollEnable(cCollisionScroll *self, unsigned char kind, int on);
 
-
-/* One face of a collision body. */
-typedef struct cCollFace {
-    unsigned short colorClass;          /* 0x0 picks the debug outline's and fill's colour */
-    unsigned short kind;                /* 0x2 face kind bits */
-    int attr;                           /* 0x4 face attribute bits */
-    unsigned short unk8;                /* 0x8 */
-    unsigned char unkA;                 /* 0xA */
-    unsigned char unkB;                 /* 0xB */
-    char unkC[4];
-} cCollFace;
-
-typedef char cCollFace_size_check[(sizeof(cCollFace) == 0x10) ? 1 : -1];
-
 /* The six faces func_0012EAD8 copies into a box body (face[0..5] at 0xB0);
  * the box objects' setups copy them from a 0x60-byte table first. */
 typedef struct cCollBoxFaces {
@@ -297,11 +314,11 @@ int func_0012F288(cCollisionScroll *self, cVec *boxMin, cVec *boxMax);
 void func_0012F600(cCollisionScroll *self, cGridCell *cell, int mask);
 void func_0012F4C8(cCollisionScroll *self, unsigned int y0, unsigned int y1, unsigned int z0,
                    unsigned int z1, unsigned int x0, unsigned int x1, int arg);
-/* Assembly; reads a0 and a1. func_0012ED60 passes each index entry of a cell's run
- * (0x12F054..0x12F068). */
+/* The segment search's test of mesh triangle tri; func_0012ED60 passes each index entry of a
+ * cell's run (0x12F054..0x12F068). */
 void func_0012F750(cCollisionScroll *self, int tri);
-/* Assembly; reads a0 and a1. func_001321D8 passes each index entry of a cell's run
- * (0x1323D4..0x132494). */
+/* The ball search's test of mesh triangle or quad tri; func_001321D8 passes each index entry of a
+ * cell's run (0x1323D4..0x132494). */
 void func_0012FC20(cCollisionScroll *self, int tri);
 /* Assembly; reads a0 and a1. Tests the ball against the collision bodies (from 0x1311E4) and
  * adds id to a body it touches (0x13180C). func_001321D8 calls it after the grid (0x1324D8). */
