@@ -38,4 +38,7 @@ void func_003002B0(EspAnim *self, void *packet);
 /* Queue the node's packet at depth; end 0 means start alone (002ff748.c). */
 void func_002FF748(EspAnim *self, int depth, void *start, void *end);
 
+/* Draw the effect sprite node (002f34b0.cc). */
+void func_002F34B0(EspSprtNode *self);
+
 #endif
