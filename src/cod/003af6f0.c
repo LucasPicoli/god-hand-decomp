@@ -1,26 +1,15 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/newlibMalloc.h"
 #include "godhand/newlibString.h"
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec __ratio (0x003AF6F0). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-typedef union { double d; unsigned int i[2]; } U;
-
-extern double _b2d(_Bigint *a, int *e);
 extern double dpdiv(double a, double b);   /* __divdf3 */
 
 __attribute__((section(".text._ratio")))
 double _ratio(_Bigint *a, _Bigint *b)
 {
-    U da, db;
+    union double_union da, db;
     int k, ka, kb;
 
     da.d = _b2d(a, &ka);

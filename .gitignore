@@ -2352,6 +2352,7 @@
 !src/cod/003af570.c
 !src/cod/003af6f0.c
 !src/cod/003a8048.c
+!src/cod/003a80e8.c
 !src/cod/003ae1d0.c
 !src/cod/0015a878.c
 !src/cod/0015a9a0.cc
@@ -4969,6 +4970,7 @@
 !include/godhand/libio.h
 !include/godhand/libpad.h
 !include/godhand/lineGeom.h
+!include/godhand/newlibMprec.h
 !include/godhand/newlibStdio.h
 !include/godhand/newlibString.h
 !include/godhand/newlibStddef.h

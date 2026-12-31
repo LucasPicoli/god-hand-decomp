@@ -2,6 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
 #include "godhand/newlibMalloc.h"
+#include "godhand/newlibMprec.h"
 
 /* SCE newlib __malloc_lock (0x003A8048). */
 
@@ -35,20 +36,6 @@ void __malloc_unlock(void *r)
 }
 
 /* newlib mprec __mdiff (0x003AF180). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern _Bigint *_Balloc(void *ptr, int k);
-extern int func_003AF118(_Bigint *a, _Bigint *b);          /* __mcmp  */
-
-#define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)(b), \
-                         ((unsigned short *)a)[0] = (unsigned short)(c), a++)
 
 __attribute__((section(".text.__mdiff")))
 _Bigint *__mdiff(void *ptr, _Bigint *a, _Bigint *b)

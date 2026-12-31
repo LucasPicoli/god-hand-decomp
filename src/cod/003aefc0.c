@@ -18,19 +18,9 @@
  ***************************************************************/
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec __lshift (0x003AEFC0). */
-typedef struct _Bigint {
-    struct _Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    unsigned int _x[1];
-} _Bigint;
-
-extern _Bigint *_Balloc(void *ptr, int k);
-extern void _Bfree(void *ptr, _Bigint *v);
 
 __attribute__((section(".text._lshift")))
 _Bigint *_lshift(void *ptr, _Bigint *b, int k)

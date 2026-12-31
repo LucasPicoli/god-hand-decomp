@@ -18,20 +18,15 @@
  ***************************************************************/
 
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/newlibMprec.h"
 
 /* newlib mprec _ulp (0x003AF310). */
-typedef union { double d; unsigned int i[2]; } U;
-
-#define Exp_mask  0x7ff00000
-#define Exp_msk1  0x100000
-#define Exp_shift 20
-#define P         53
 
 __attribute__((section(".text._ulp")))
 double _ulp(double _x)
 {
     int L;
-    U x, a;
+    union double_union x, a;
 
     x.d = _x;
     L = (x.i[1] & Exp_mask) - (P - 1) * Exp_msk1;
