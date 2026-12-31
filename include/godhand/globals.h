@@ -2313,7 +2313,7 @@ extern int D_00752D00;
 extern int D_00752D08;
 extern int D_00752D3C;
 extern int D_00752D44;
-extern volatile int D_00753D88;
+extern volatile unsigned int D_00753D88; /* timer 0 interrupts; compared unsigned (0x30AE28) */
 extern unsigned D_00754250[624];
 extern float D_00754C48;
 extern int D_00755800;

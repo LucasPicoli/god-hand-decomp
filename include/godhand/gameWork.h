@@ -71,13 +71,14 @@ typedef struct GameWork {
     EffDataHdr *effData;        /* 0x550 effect data file */
     void *sysData;              /* 0x554 system data file */
     void *langData;             /* 0x558 language data file */
-    char pad55C[0x564 - 0x55C];
+    float frameStep;            /* 0x55C 1.0 at 30 FPS, 0.5 at 60 (0x30AEEC, 0x30AF14) */
+    int unk560;                 /* 0x560 4 at 30 FPS, 2 at 60 (0x30AEF0, 0x30AF18) */
     int frameShift;             /* 0x564 0 at 30 FPS, 1 at 60: frame counts shift left by it */
-    char pad568;
+    unsigned char frameRate;    /* 0x568 30 or 60 (0x30AEF4, 0x30AF10) */
     unsigned char unk569;       /* 0x569 */
     char pad56A[2];
     int language;               /* 0x56C */
-    char pad570[0x574 - 0x570];
+    int frameWait;              /* 0x570 ticks the main loop waits for before a frame (0x30AD80) */
     float timeScale;            /* 0x574 speed multiplier, 1.0 at boot */
     int mode;                   /* 0x578 1 = PAL */
     int unk57C;                 /* 0x57C */
@@ -121,7 +122,9 @@ typedef struct GameWork {
     int unk5F8;                 /* 0x5F8 */
     void *unk5FC;               /* 0x5FC the stage's "T3L" or "TM3" data, set by func_0031D1B0 */
     unsigned char pairNum;      /* 0x600 entries used in D_007558A8 */
-    char pad601[0x60C - 0x601];
+    char pad601[0x604 - 0x601];
+    float frameRand;            /* 0x604 a random float in [-1, 1), new each frame (0x30B020) */
+    char pad608[0x60C - 0x608];
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
     char pad610[0x620 - 0x610];
 } GameWork;                     /* 0x620 */

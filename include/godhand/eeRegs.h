@@ -12,6 +12,7 @@
 #define T0_MODE     (*(volatile u_int *)0x10000010)
 #define T0_COMP     (*(volatile u_int *)0x10000020)
 #define T1_COUNT    (*(volatile u_int *)0x10000800)
+#define T1_MODE     (*(volatile u_int *)0x10000810)
 #define T2_COUNT    (*(volatile u_int *)0x10001000)
 #define T2_MODE     (*(volatile u_int *)0x10001010)
 #define T3_MODE     (*(volatile u_int *)0x10001810)
