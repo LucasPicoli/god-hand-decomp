@@ -33,5 +33,5 @@ void cScrSheet_drawCellBox(cScrSheet *sheet, int idx, unsigned int color, float 
     v[1].y = y1;
     v[1].z = 65535.0f;
     v[1].w = 1.0f;
-    func_0015D168(v, color, 1, data, 0x3B00, 0x1CF0, &cfg, 6, 2);
+    Gp_draw_texSprite(v, color, 1, data, 0x3B00, 0x1CF0, &cfg, 6, 2);
 }
