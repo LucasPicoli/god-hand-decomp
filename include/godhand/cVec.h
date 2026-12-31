@@ -533,6 +533,22 @@ static __inline__ void cVec_copy4(cVec *d, const cVec *s)
         cVec_copy3(&(d), &ret_);                                \
     }
 
+/* d = *a - *b; as CVEC_SET_SUB_BOUND_VIA_T, with tmp_ zeroed in a statement of its own, a bound
+ * to a local too, and the copy to ret_ one load-and-store statement through r_ (0x2FDAF4 to
+ * 0x2FDB2C in func_002FD610). With CVEC_SET_SUB_BOUND_VIA_T, 6 words differ (of 448). */
+#define CVEC_SET_SUB_BOUND_COPY(d, a, b)                        \
+    {                                                           \
+        cVec *t_ = &tmp_;                                       \
+        cVec *b_ = (b);                                         \
+        cVec *a_ = (a);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2_SQC2_MEM(4, r_, t_);                           \
+        cVec_copy3(&(d), &ret_);                                \
+    }
+
 /* d = *a - *b; as CVEC_SET_SUB, with tmp_ zeroed in a statement of its own (0x1CFF48, 0x1CFF68 in
  * func_001CFE88: a's address is loaded before tmp_'s is formed). */
 #define CVEC_SET_SUB_SPLIT(d, a, b)                             \

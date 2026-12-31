@@ -91,6 +91,8 @@ extern void func_00306FC0(char *self, espMemNode *node);
  * the clock function func_002FA350, and runs its indexed update when the
  * frame index reaches the end. */
 #define ESP_DATA_PAUSE   0x2000         /* espSpawn.flags: nodes ignore ESP_ANIM_CLOCK (0x2FD1C0) */
+#define ESP_DATA_SWING   0x200000       /* espSpawn.flags: the node swings (func_002FD610) */
+#define ESP_DATA_SWING_KEEP 0x100000    /* offset and swing are not taken back first */
 #define SYSFLAG_SLOWMO   0x20000        /* bit of GameWork.flags5E4 */
 
 /* Bits of EspAnim.u.flags. */
@@ -216,7 +218,14 @@ typedef struct espSpawn {
                                          * (0x2E66C8) */
     char unk294[0x2A0 - 0x294];
     unsigned int eventId;               /* 0x2A0 packed id of the event object */
-    char unk2A4[ESP_SPAWN_STRIDE - 0x2A4];
+    /* The swing of a node of a record with ESP_DATA_SWING (func_002FD610). */
+    float swingSize[3];                 /* 0x2A4 reach on x, y and z */
+    signed char swingSpin[3];           /* 0x2B0 times the angle speed: each angle's step */
+    char unk2B3;
+    signed char swingSpeedRate;         /* 0x2B4 thousandths the angle speed grows by a step */
+    signed char swingAmpRate;           /* 0x2B5 thousandths the amplitude grows by a step */
+    short swingAmpAdd;                  /* 0x2B6 thousandths added to the amplitude a step */
+    char unk2B8[ESP_SPAWN_STRIDE - 0x2B8];
 } espSpawn;
 typedef char espSpawn_size_check[sizeof(espSpawn) == ESP_SPAWN_STRIDE ? 1 : -1];
 typedef char espSpawn_dir_check[(int)&((espSpawn *)0)->dir == 0x94 ? 1 : -1];
@@ -340,6 +349,23 @@ typedef struct EspJitterNode {
 } EspJitterNode;
 
 int func_002F6CF8(EspJitterNode *self);
+
+/* A node that swings: the sine of angle[0] and the cosines of angle[1] and angle[2], times
+ * amp and data->swingSize, are its offset from its path (func_002FD610). The name is our
+ * guess. */
+typedef struct EspSwingNode {
+    EspAnim anim;                       /* 0x000 */
+    char unk254[0x260 - 0x254];
+    float angle[3];                     /* 0x260 */
+    float amp;                          /* 0x26C */
+    float angleSpeed;                   /* 0x270 */
+    char unk274[0x280 - 0x274];
+    cVec step;                          /* 0x280 the next step's offset less this one's */
+    cVec offset;                        /* 0x290 what the clock added since the last step */
+} EspSwingNode;
+
+/* Add the node's velocity to its position and, for a record with ESP_DATA_SWING, swing it. */
+void func_002FD610(EspSwingNode *self);
 
 /* A node that spawns the records of another effect (002f12b8.cc). "esp19" is the name its
  * messages print. */
