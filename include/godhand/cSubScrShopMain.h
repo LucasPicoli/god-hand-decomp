@@ -37,7 +37,10 @@
 /* One god reel for sale (D_0042AD58), 0x14 bytes. */
 typedef struct ShopReel {
     int reel;                           /* 0x00 god reel number (0x16B79C) */
-    char unk04[0x14 - 0x4];
+    char unk04[0x10 - 0x4];
+    signed char stage;                  /* 0x10 stage before the one to clear, -1 for none
+                                         * (0x168CB0) */
+    char unk11[3];
 } ShopReel;
 typedef char ShopReel_size_check[sizeof(ShopReel) == 0x14 ? 1 : -1];
 
