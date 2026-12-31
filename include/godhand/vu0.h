@@ -624,24 +624,34 @@ typedef struct { int w[4]; } vu0_q128_t;
         ".set pop\n"                                                   \
         : : : "$8")
 
-/* capVu0Atan2 moves |x| through $t0 and |y| through $t1 (0x1F824C, 0x1F8250),
- * then into VU0 after the three table loads (0x1F8260, 0x1F8264), and reads the
- * polynomial back through $t0 (0x1F82C0, 0x1F82C4). With "=r" operands cc1 picks
- * $v1, $a0 and $v0. $8 is $t0 and $9 is $t1. */
-#define VU0_MFC1_T0(f)                                                 \
-    __asm__ __volatile__("mfc1 $8, %0" : : "f"(f) : "$8")
-#define VU0_MFC1_T1(f)                                                 \
-    __asm__ __volatile__("mfc1 $9, %0" : : "f"(f) : "$9")
-#define VU0_QMTC2_NI_T0(reg)                                           \
-    __asm__ __volatile__(".set push\n.set noreorder\n"                \
-        "qmtc2.ni $8, $vf" #reg "\n.set pop\n" : : : "$8")
-#define VU0_QMTC2_NI_T1(reg)                                           \
-    __asm__ __volatile__(".set push\n.set noreorder\n"                \
-        "qmtc2.ni $9, $vf" #reg "\n.set pop\n" : : : "$9")
-#define VU0_QMFC2_NI_T0(reg)                                           \
-    __asm__ __volatile__("qmfc2.ni $8, $vf" #reg : : : "$8")
-#define VU0_MTC1_T0(f)                                                 \
-    __asm__ __volatile__("mtc1 $8, %0" : "=f"(f) : : "$8")
+/* mfc1 $8 / mfc1 $9, three lqc2s of tbl, then qmtc2.ni $vf7 / $vf8.
+ * Retail capVu0Atan2 keeps that order at 0x1F824C to 0x1F8264, with |x| in
+ * $t0 and |y| in $t1. Split mfc1 / lqc2 / qmtc2 statements: 110 for 109
+ * instructions. VU0_LOAD_SCALAR pairs after the loads: 6 words differ (of 109).
+ * $8 is $t0 and $9 is $t1. One C-operand block: cc1 picks $a0 and $v1, 9 words
+ * differ (of 109). */
+#define VU0_MFC1_LQC2_QMTC2(tbl, f0, f1)                               \
+    __asm__ __volatile__(                                              \
+        ".set push\n.set noreorder\n"                                  \
+        "mfc1 $8, %1\n"                                                \
+        "mfc1 $9, %2\n"                                                \
+        "lqc2 $vf4, 0(%0)\n"                                           \
+        "lqc2 $vf5, 0x10(%0)\n"                                        \
+        "lqc2 $vf6, 0x20(%0)\n"                                        \
+        "qmtc2.ni $8, $vf7\n"                                          \
+        "qmtc2.ni $9, $vf8\n"                                          \
+        ".set pop\n"                                                   \
+        :                                                              \
+        : "r"(tbl), "f"(f0), "f"(f1)                                   \
+        : "$8", "$9", "memory")
+
+/* qmfc2.ni $8, $vf<reg> then mtc1 $8 into a float. Retail capVu0Atan2 reads
+ * the polynomial back that way at 0x1F82C0 and 0x1F82C4, through $t0. Split
+ * qmfc2 / mtc1 still matches. With a C GPR operand cc1 picks $v0: 2 words
+ * differ (of 109). */
+#define VU0_QMFC2_NI_MTC1(fout, reg)                                   \
+    __asm__ __volatile__("qmfc2.ni $8, $vf" #reg "\n\tmtc1 $8, %0"     \
+        : "=f"(fout) : : "$8")
 
 /* x-field arithmetic used by capVu0Atan2 (0x1F8268 to 0x1F82BC). */
 #define VU0_VADD_X(dst, s1, s2)                                        \

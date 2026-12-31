@@ -12,7 +12,6 @@ float capVu0Atan2(float y, float x)
     float ax;
     float ay;
     float r;
-    float *tbl;
 
     ax = __builtin_fabsf(x);
     if (ax < 1.0e-5f) {
@@ -36,16 +35,7 @@ float capVu0Atan2(float y, float x)
         return 0.0f;
     }
 
-    /* Address formed once (0x1F8200, 0x1F8248); our guess at a local.
-     * Without tbl: 110 for 109 instructions. */
-    tbl = D_0042C350;
-    VU0_MFC1_T0(ax);
-    VU0_MFC1_T1(ay);
-    VU0_LQC2(4, tbl, 0);
-    VU0_LQC2(5, tbl, 0x10);
-    VU0_LQC2(6, tbl, 0x20);
-    VU0_QMTC2_NI_T0(7);
-    VU0_QMTC2_NI_T1(8);
+    VU0_MFC1_LQC2_QMTC2(D_0042C350, ax, ay);
     VU0_VADD_X(9, 7, 8);
     VU0_VSUB_X(8, 8, 7);
     VU0_VDIV_X_X(8, 9);
@@ -68,8 +58,7 @@ float capVu0Atan2(float y, float x)
     VU0_VMUL_X(7, 7, 8);
     VU0_VMADDAW_X(7, 5);
     VU0_VMADDW_X(7, 6, 0);
-    VU0_QMFC2_NI_T0(7);
-    VU0_MTC1_T0(r);
+    VU0_QMFC2_NI_MTC1(r, 7);
 
     if (x < 0.0f) {
         if (y < 0.0f) {
