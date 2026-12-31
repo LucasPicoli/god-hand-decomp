@@ -53,7 +53,7 @@ void func_00140860(TrackSet *self)
             self->unk2D4[i] = 1.0f;
             self->unk2E8[i] = 1.0f;
             self->unk2FC[i] = 0;
-            self->unk370[i] = 0;
+            self->tex[i] = 0;
             self->state[i] = 0;
             for (j = i; j < self->count; j++) {
                 if (j != self->count - 1) {
@@ -62,10 +62,10 @@ void func_00140860(TrackSet *self)
                     self->unk2D4[j] = self->unk2D4[j + 1];
                     self->unk2E8[j] = self->unk2E8[j + 1];
                     self->unk2FC[j] = self->unk2FC[j + 1];
-                    self->unk370[j] = self->unk370[j + 1];
+                    self->tex[j] = self->tex[j + 1];
                     self->unk308[j] = self->unk308[j + 1];
                     self->state[j] = self->state[j + 1];
-                    cVec_copy3(&self->unk270[j], &self->unk270[j + 1]);
+                    cVec_copy3(&self->unk270[j].pos, &self->unk270[j + 1].pos);
                 } else {
                     func_00140718(self, 0, 1);
                 }

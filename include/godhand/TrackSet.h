@@ -18,6 +18,9 @@
 
 #define TRACK_SLOT_NUM     5
 #define TRACKSET_READY     0x80000000   /* flags: set by cCockMiddleBoss_roomInit (0x13F4DC) */
+#define TRACK_STATE_SHOWN_BIT 30        /* state: the slot's icon and bar are set up (lui 0x4000 at
+                                         * 0x1400F4); bit 31 is tested by sign (bltz at 0x13F6B8) */
+#define TRACK_STATE_SHOWN  (1 << TRACK_STATE_SHOWN_BIT)
 
 struct cOmBase;
 
@@ -27,16 +30,29 @@ typedef struct TrackSlot {
     char unk48[0x50 - sizeof(cIDBaseObj)];
 } TrackSlot;
 
-/* 16 bytes copied as one, unaligned (ldl/ldr at 0x140A84). */
+/* A slot icon's rectangle, the four floats func_0013F5D0 gives the display entry's f70 (0x140150
+ * to 0x140184). Copied as one, unaligned (ldl/ldr at 0x140A84). */
 typedef struct TrackSlotRec {
-    char unk0[0x10];
+    float unk0;
+    float unk4;
+    float unk8;
+    float unkC;
 } TrackSlotRec;
+
+/* A slot's position, on a quadword boundary, which puts the whole TrackSet on one: retail forms the
+ * record plus the row's offset first (0x140310) and reads y at 0x274 from there (0x14031C). The
+ * boundary is on this wrapper because on a cVec typedef it would align every cVec in SN C++. */
+typedef struct TrackRow {
+    cVec pos;
+} __attribute__((aligned(16))) TrackRow;
 
 typedef struct TrackSet {
     cIDBaseObj base;                    /* 0x000 (cIDBase_initialize at 0x13F40C) */
     char unk048[0x90 - sizeof(cIDBaseObj)];
     unsigned int flags;                 /* 0x090 TRACKSET_READY */
-    char unk094[0xA0 - 0x94];
+    float unk94;                        /* 0x094 the window's x (swc1 at 0x1403F4) */
+    float unk98;                        /* 0x098 the window's y (swc1 at 0x140408) */
+    char unk09C[0xA0 - 0x9C];
     void *data;                         /* 0x0A0 id data, 0 until loaded (0x13F364, 0x13F3B4) */
     char unk0A4[4];
     int state[TRACK_SLOT_NUM];          /* 0x0A8 */
@@ -44,7 +60,7 @@ typedef struct TrackSet {
     TrackSlot slot[TRACK_SLOT_NUM];     /* 0x0C0 */
     struct cOmBase *obj[TRACK_SLOT_NUM]; /* 0x250 */
     char unk264[0x270 - 0x264];
-    cVec unk270[TRACK_SLOT_NUM];        /* 0x270 one vector per slot */
+    TrackRow unk270[TRACK_SLOT_NUM];    /* 0x270 one vector per slot */
     float unk2C0[TRACK_SLOT_NUM];       /* 0x2C0 */
     float unk2D4[TRACK_SLOT_NUM];       /* 0x2D4 */
     float unk2E8[TRACK_SLOT_NUM];       /* 0x2E8 */
@@ -54,7 +70,8 @@ typedef struct TrackSet {
     unsigned char count;                /* 0x358 slots in use */
     char unk359[3];
     TrackSlot *slotPtr[TRACK_SLOT_NUM]; /* 0x35C */
-    int unk370[TRACK_SLOT_NUM];         /* 0x370 cleared by roomInit (0x13F498) */
+    void *tex[TRACK_SLOT_NUM];          /* 0x370 the icon's texture (sw at 0x13F738); cleared by
+                                         * roomInit (0x13F498) */
     signed char wait;                   /* 0x384 func_00140718 returns while it is nonzero */
     char unk385[0x390 - 0x385];
 } TrackSet;                             /* 0x390: func_00141678 builds it at DispMgr+0x1E90 and
@@ -76,7 +93,7 @@ void func_00140638(TrackSet *self);
 void func_00140718(TrackSet *self, int sel, int force);
 /* Take the finished actors out of the slots (00140860.cc). */
 void func_00140860(TrackSet *self);
-/* (assembly; the parameter as its caller passes it) */
+/* Update the gauges of the tracked bosses for one frame. */
 void func_0013F5D0(TrackSet *self);
 
 #endif
