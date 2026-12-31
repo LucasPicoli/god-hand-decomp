@@ -154,7 +154,7 @@ typedef struct espSpawn {
     signed char lock;                   /* 0x0BE */
     char unk0BF;
     unsigned short delay;               /* 0x0C0 the emitter's delay (0x30298C) */
-    unsigned short unk0C2;              /* 0x0C2 the emitter's unk188 */
+    unsigned short unk0C2;              /* 0x0C2 the emitter's emitEnd */
     char unk0C4[0x128 - 0xC4];
     unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
     char unk129[0x12E - 0x129];
