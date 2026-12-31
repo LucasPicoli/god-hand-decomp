@@ -13,10 +13,22 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/vu0.h"
 
-/* Turn toward the player, hop away or toward him, then halve the push and hop again.
- * The wait after the hop is set by game level. */
-__attribute__((section(".text.func_00248058")))
-void func_00248058(cEm00 *self)
+/* Reached through slot 0x3BF6AC of the enemy step table; no jal.
+ * Steps 0 to 5 (sltiu 6, table D_0043D770 at 0x248088). Step 0 clears unk1864
+ * (0x2480B0), starts the motion when stepArg is 0 (0x2480C0), sets timer 60
+ * and falls into step 1 (0x248100). Step 1 turns toward the player. When
+ * timer runs out: playerDist > 16 and unk1768 <= 0 enter phase 0x9F
+ * (0x2481B4); otherwise step 2. While timer remains, a nonzero func_00262AA8
+ * returns (0x2481E0); unk760 > pi/2 sets emFlags2 bit 0 and phase 8
+ * (0x24820C). Step 2: playerDist < 36 hops away on a random yaw (0x248228);
+ * otherwise hops along facing, shortened and sometimes +/- 60 degrees
+ * (0x2482FC). Step 3 applies the hop. Step 4 halves it and, when
+ * playerDist < 12.25, sets the wait from game level (table D_0043D790:
+ * 30, 20 or 10 at 0x2485E4, 0x2485F4, 0x248604). Step 5 applies the hop
+ * and decays it; when timer runs out and func_00262AA8 is 0, step returns
+ * to 0 (0x248704, 0x248714). */
+__attribute__((section(".text.cEm00_stepHop")))
+void cEm00_stepHop(cEm00 *self)
 {
     float mtx[16];
     cVec ofs;
