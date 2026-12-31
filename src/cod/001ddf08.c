@@ -10,6 +10,7 @@
 #include "godhand/newlibString.h"
 #include "godhand/gameWork.h"
 #include "godhand/CustomIDPanel.h"
+#include "godhand/espNodeFn.h"
 
 extern char D_0061B7C0[];
 extern int D_0071B7C0[];
