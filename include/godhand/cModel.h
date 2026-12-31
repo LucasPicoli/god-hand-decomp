@@ -18,6 +18,7 @@
 #ifndef GODHAND_CMODEL_H
 #define GODHAND_CMODEL_H
 
+#include "godhand/RecTrack.h"
 #include "godhand/cVecType.h"
 #include "godhand/vu0.h"                /* cMtxMulVu0 */
 
@@ -30,10 +31,9 @@ typedef struct cBox {
 } cBox;                                 /* 0x18 */
 
 /* Bits of cParts.partFlags (0x154). The motion apply (func_00158328) tests
- * 0x100 and 0x8000 through byte 0x155 (lbu); read them as
- * ((unsigned char *)&part->partFlags)[1] there, not as a bitfield. On that
- * byte they are & 1 and >> 7, not the masks below. It also reads 0x8000 as
- * a word (0x1586C0), and a set 0x8000 sets 0x200000 there. */
+ * them with cParts_has, which the compiler turns into a load of byte 0x155 for
+ * 0x100 and 0x8000 (lbu at 0x158918 and 0x1589F0). It also reads 0x8000 as a word
+ * (0x1586C0), and a set 0x8000 sets 0x200000 there. */
 #define CPARTS_NO_MOTION        0x01     /* skip every motion channel of the part */
 #define CPARTS_NO_LOCAL         0x08     /* skip the local matrix build */
 #define CPARTS_NO_PARENT        0x10     /* skip the multiply by the parent */
@@ -42,8 +42,18 @@ typedef struct cBox {
 #define CPARTS_NO_MOTION_POS    0x200    /* skip the translation channels (0..2) */
 #define CPARTS_NO_MOTION_SCALE  0x400    /* skip the scale channels (6..8) */
 #define CPARTS_EXTRA_YAW        0x800    /* turn the part's matrix by extraYaw about the Y axis (func_001501D0) */
+#define CPARTS_IK_ROOT          0x2000   /* first of an IK chain of three parts (0x152AC0) */
 #define CPARTS_ZERO_UNKEYED_ROT 0x8000   /* zero each rotation component no channel keys this frame */
 #define CPARTS_NO_BLEND         0x100000 /* leave the part out of the blend */
+/* The IK names are ours, read from IK_InverseKinematics. */
+#define CPARTS_IK_ANCHOR_TARGET 0x200000 /* on the third part: take the target from its anchor
+                                          * (0x152B04) */
+#define CPARTS_IK_PENDING       0x400000 /* on the first: to solve; IK clears it (0x152AF4) */
+#define CPARTS_NO_MIRROR        0x800000 /* a mirrored motion neither swaps nor negates the part */
+/* A mirrored motion does not negate the part's y and z rotations. func_00107F58 sets one on each
+ * of two parts (0x1080D8, 0x108118); how the two differ is not known. */
+#define CPARTS_NO_MIRROR_ROT    0x1000000
+#define CPARTS_NO_MIRROR_ROT2   0x2000000
 
 /* Bits of cModel.objFlags (0x250). */
 #define CMODEL_F_SHOWN      0x02        /* skip the view test: always drawn */
@@ -283,13 +293,20 @@ struct cParts;
     float boneLen;                      /* 0x158 a bone's length (func_00153158, 0x153244) */ \
     char unk15C[0x4]; \
     cVec boneQuat;                      /* 0x160 a bone's quaternion (func_00153158, 0x153320) */ \
-    char unk170[0xA4]; \
+    char unk170[0x44]; \
+    RecTrack track[3];                  /* 0x1B4 motion curve cursors (func_00158328) */ \
     cVtEnt *vtable;                     /* 0x214 */ \
     char unk218[0x8];
 
 typedef struct cParts {
     CPARTS_FIELDS
 } cParts;
+
+/* Nonzero when the part has a bit of mask set in partFlags. The name is ours. */
+static __inline__ int cParts_has(cParts *p, int mask)
+{
+    return (p->partFlags & mask) != 0;
+}
 
 #define CMODEL_FIELDS \
     CPARTS_FIELDS \

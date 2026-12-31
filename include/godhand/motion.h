@@ -15,6 +15,18 @@ typedef struct MotionParam {
     int unk04[2];
 } MotionParam;                  /* 0x0C */
 
+/* MotionParam.sub: the channel a parameter drives (func_00158328 stores each one's value).
+ * Unsigned, as sub is: retail tests kind and sub as one masked word (0x158600). */
+#define MOTION_CH_POS_X    0U
+#define MOTION_CH_POS_Y    1U
+#define MOTION_CH_POS_Z    2U
+#define MOTION_CH_ROT_X    3U
+#define MOTION_CH_ROT_Y    4U
+#define MOTION_CH_ROT_Z    5U
+#define MOTION_CH_SCALE_X  6U
+#define MOTION_CH_SCALE_Y  7U
+#define MOTION_CH_SCALE_Z  8U
+
 typedef struct MotionData {
     char pad00[6];
     unsigned char nParam;       /* 0x06 */
@@ -23,6 +35,8 @@ typedef struct MotionData {
 } MotionData;
 
 typedef float (*MotionParamFn)(MotionData *mot, MotionParam *prm);
+/* The handlers read the frame in $f12 (func_00158CD0). */
+typedef float (*MotionParamTimeFn)(MotionData *mot, MotionParam *prm, float t);
 
 extern MotionParamFn D_003BD910[];
 
