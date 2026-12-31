@@ -65,7 +65,6 @@ void cCamera_calcViewMatrix(struct cCamera *self) {
 
 
 
-extern void NamedHit_applyLevel(ColiseumBattle *self, void *obj);    /* weigh one object as the nearest */
 
 __attribute__((section(".text.ColiseumBattle_findNearEnemy")))
 void ColiseumBattle_findNearEnemy(ColiseumBattle *self) {
@@ -86,7 +85,8 @@ void ColiseumBattle_findNearEnemy(ColiseumBattle *self) {
             k = em->kind;
             ok = 0; if (k >= COLISEUM_EM_KIND_FIRST) { t = (k < COLISEUM_EM_KIND_END); ok = t; }
             if (ok & 0xFF) {
-                NamedHit_applyLevel(self, em);
+                /* cast: ColiseumEm is a partial view of the object */
+                NamedHit_applyLevel(self, (cGameObj *)em);
             }
         }
         node = node->next;

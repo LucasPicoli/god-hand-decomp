@@ -10,7 +10,8 @@
  * Method names are the game's own, from the symbol table in the retail ELF.
  * Field names are ours, taken from the methods that read and write them.
  * Offsets are exact. A field we can't name yet keeps its offset as its name
- * (unkNN). The entry record is cRoomSaveEm (cRoomSave.h).
+ * (unkNN). The file's records are cRoomSaveSrc; the room save keeps each as a cRoomSaveEm
+ * (func_002BEDE8, cRoomSave.h).
  */
 #ifndef GODHAND_CEMSETPARAM_H
 #define GODHAND_CEMSETPARAM_H
@@ -35,7 +36,7 @@ typedef struct cEmSetFile {
     int tag;                        /* 0x00 EMSET_TAG */
     int entryNum;                   /* 0x04 */
     int unk08;
-    cRoomSaveEm entry[1];           /* 0x0C */
+    cRoomSaveSrc entry[1];          /* 0x0C 0x40 apart (0x2BEEE4) */
 } cEmSetFile;
 
 typedef struct cEmSetParam {
@@ -43,7 +44,7 @@ typedef struct cEmSetParam {
     char unk01[3];
     int unk04;                      /* 0x04 room number, read by func_00294F70 */
     cEmSetFile *file;               /* 0x08 the file validated by func_00294B98 */
-    cRoomSaveEm *entry;             /* 0x0C its entry array */
+    cRoomSaveSrc *entry;            /* 0x0C its entry array */
 } cEmSetParam;
 
 #define EMSETPARAM_OFFSET(field) ((int)&((cEmSetParam *)0)->field)

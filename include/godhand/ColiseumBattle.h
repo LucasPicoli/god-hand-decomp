@@ -121,4 +121,14 @@ extern int IsEntryActive_1C2490(int entry);
 extern ColiseumVtEnt D_003BE570[];
 extern ColiseumVtEnt D_003BE710[];
 
+struct cGameObj;
+/* Takes the next of six damage units in unkBB0, counted by the int at 0xBC8: when it is set, plays
+ * an effect and two sounds at pos and arms it there with dir as its hit vector (0x1EFED0). */
+void func_001EFED0(ColiseumBattle *self, struct cVec *pos, struct cVec *dir);
+/* Line test from (0, 1, 0) towards obj; a hit within radius of it goes to func_001EFED0
+ * (001f00e8.c). */
+void func_001F00E8(ColiseumBattle *self, struct cGameObj *obj, float radius);
+/* func_001F00E8 on obj when it is alive (001365b8.c). */
+void NamedHit_applyLevel(ColiseumBattle *self, struct cGameObj *obj);
+
 #endif
