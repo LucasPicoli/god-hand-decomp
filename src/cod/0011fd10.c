@@ -17,7 +17,6 @@
 
 extern int D_007474A8;
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 __attribute__((section(".text.func_0011FD10")))
 void func_0011FD10(void *a0)

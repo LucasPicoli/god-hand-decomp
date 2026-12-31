@@ -4,7 +4,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_007474A8;
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"

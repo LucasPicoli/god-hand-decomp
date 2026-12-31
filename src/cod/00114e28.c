@@ -12,7 +12,6 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cOmBaseRetire.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void KillEffectWithFlag(void *a0, int a1, int a2, int a3);
 extern void func_001AAB10(void *a0);
 extern void func_001268F0(void *a0);

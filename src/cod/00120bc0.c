@@ -10,7 +10,6 @@
 #include "godhand/motion.h"
 #include "godhand/gameWork.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 __attribute__((section(".text.func_00120BC0")))
 void func_00120BC0(void *a0)
 {

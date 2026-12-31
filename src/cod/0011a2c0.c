@@ -11,7 +11,6 @@
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
 __attribute__((section(".text.func_0011A2C0")))

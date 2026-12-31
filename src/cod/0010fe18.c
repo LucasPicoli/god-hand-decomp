@@ -15,7 +15,6 @@
 extern void func_001268F0(void *a0);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129EB0(void *a0);
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void cEma2_startPlayerMotion(void *a0, int a1, float f12, float f13);
 
 __attribute__((section(".text.func_001160A0")))

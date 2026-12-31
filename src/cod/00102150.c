@@ -15,7 +15,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/cModelFn.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void func_0012C540(void *a0, int a1);
 extern void func_00102418(void *a0);
 extern void SlotList_selectPrev(void *a0);

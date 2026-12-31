@@ -44,5 +44,7 @@ short func_0012C0F8(void *a0, int a1);
 void func_0012C348(void *a0, unsigned int a1);
 /* End the player a0's action button unit and stop its two sounds. */
 void func_00126770(void *a0);
+/* Put held at offset from self, turned by self's rot.y, and face them (001299f0.c). */
+void func_001299F0(void *self, void *held, void *offset, int how, float turn);
 
 #endif

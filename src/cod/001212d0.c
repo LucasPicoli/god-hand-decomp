@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
 extern unsigned short D_003F2060[];
 
 /* func_001212D0 — 0x001212D0, 760 B — sn-2.95.3-136.

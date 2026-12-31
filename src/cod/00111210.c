@@ -14,7 +14,6 @@
 #include "godhand/gameWork.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
 

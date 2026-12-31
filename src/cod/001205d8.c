@@ -10,7 +10,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 matched TU. */
 

@@ -15,7 +15,6 @@
 #include "godhand/mtx.h"
 #include "godhand/cCamera.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern int D_00747A0C;
 
 typedef struct { int w[25]; } B100;

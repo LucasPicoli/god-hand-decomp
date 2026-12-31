@@ -11,7 +11,6 @@
 #include "godhand/cEmManage.h"
 
 extern int D_007474A8;
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 __attribute__((section(".text.func_00119750")))
 void func_00119750(void *a0)
