@@ -48,8 +48,8 @@ struct cObjSimple {
     cVec bustPrevPos;               /* 0x2FE0 last frame's */
     unsigned char ringFlag;         /* 0x2FF0 */
     char unk2FF1[0x3000 - 0x2FF1];
-    cVec ringPos[2];                /* 0x3000 two ring anchors */
-    char unk3020[0x3080 - 0x3020];
+    cVec ringPos[4];                /* 0x3000 four ring anchors (0x2B7CD0, 0x2B8030) */
+    char unk3040[0x3080 - 0x3040];
     float swing[8];                 /* 0x3080 per-limb swing offset, indexed like the child table */
     float swingAccum;               /* 0x30A0 time-scaled input shared by all limbs */
     int followSel;                  /* 0x30A4 which set of children func_002B6FE8 resets (0 to 5) */
@@ -88,5 +88,7 @@ typedef char cObjSimple_chk_pendOn[COBJSIMPLE_OFS(pendulumOn) == 0x1390 ? 1 : -1
 
 /* Show the hand meshes for the bend of the hand part (002b6da0.c). */
 void cObjSimple_UpdateHandMesh(cObjSimple *self);
+/* Swing one limb by lean and swing (0x2B7D24). limb is unsigned (sltiu at 0x2B80FC). */
+void cObjSimple_SwingLimb(cObjSimple *self, unsigned int limb, float lean, float swing);
 
 #endif
