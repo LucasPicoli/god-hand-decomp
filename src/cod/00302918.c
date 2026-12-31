@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
+#include "godhand/espSys.h"
 
 extern int NoOp_33E6A8(AdxPly *adxt, int vol);
 extern int NoOp_33E6B0(void);

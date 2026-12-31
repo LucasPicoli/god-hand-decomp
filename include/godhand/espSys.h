@@ -487,7 +487,7 @@ void func_00302918(int *a0);
 /* How many particles the emitter should spawn this frame. */
 int func_003035D0(espEmitter *self);
 /* A ring emitter's frame (0x3041B8). */
-void func_003041B8(espEmitter *self);
+void espEmitter_updateRing(espEmitter *self);
 /* Finish one particle after its emit hook. */
 void func_002FCD60(EspAnim *self);
 
