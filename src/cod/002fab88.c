@@ -4,6 +4,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/stageSet.h"
 #include "godhand/gameWork.h"
+#include "godhand/espSys.h"
 
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
@@ -13,7 +14,6 @@ extern int D_00741940[];
 extern int D_00741960[];
 extern int D_00741980[];
 extern unsigned char D_0071B940[];
-extern void func_00302918(void *p);
 
 
 

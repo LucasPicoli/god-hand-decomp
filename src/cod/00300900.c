@@ -1,10 +1,10 @@
 #include "godhand/vu0.h"
+#include "godhand/espSys.h"
 
 extern int D_00741940[];
 extern int D_00741960[];
 extern int D_00741980[];
 extern unsigned char D_0071B940[];
-extern void func_00302918(void *p);
 
 __attribute__((section(".text.KillEventEmitter")))
 void KillEventEmitter(void)

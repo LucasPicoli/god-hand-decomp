@@ -9,36 +9,6 @@
 #include "godhand/espSpawn.h"
 #include "godhand/espNodeFn.h"
 
-typedef struct espEmitVt {
-    char unk00[0x18];
-    short emitDelta;                    /* 0x18 */
-    short pad1A;
-    int (*emit)(void *self, cVec *pos); /* 0x1C */
-    char unk20[0x30 - 0x20];
-    short addDelta;                     /* 0x30 */
-    short pad32;
-    void (*add)(void *self, void *child);
-    short upd0Delta;                    /* 0x38 */
-    short pad3A;
-    void (*upd0)(void *self);
-    short upd1Delta;                    /* 0x40 */
-    short pad42;
-    void (*upd1)(void *self);
-    short upd2Delta;                    /* 0x48 */
-    short pad4A;
-    void (*upd2)(void *self);
-    short upd3Delta;                    /* 0x50 */
-    short pad52;
-    void (*upd3)(void *self);
-} espEmitVt;
-
-extern void func_00302918(int *a0);
-extern void *PullEsp(int a0);
-extern int func_002B5E58(void *self);
-extern void func_002B5CF0(void *a0, void *a1);
-extern int func_002B5E50(void *a0);
-extern int func_003035D0(espEmitter *self);
-
 /* An effect emitter's frame: follow its owner, place itself, count its age
  * and emit the particles due this frame. */
 __attribute__((section(".text.func_003029C0")))

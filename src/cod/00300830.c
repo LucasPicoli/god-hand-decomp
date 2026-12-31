@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: kill every live emitter slot (EmitterAllKill, 0x300848);
  * same loop as Esp_killByGroup without the group mask. */
+#include "godhand/espSys.h"
 
 #define EMITTER_SLOT_NUM   0x100
 #define EMITTER_SLOT_SIZE  0x260
@@ -8,7 +9,6 @@ extern int D_00741940[];                /* bit set: slot in use */
 extern int D_00741960[];                /* bit set: slot paused */
 extern int D_00741980[];                /* bit set: slot hidden */
 extern unsigned char D_0071B940[];      /* the 0x100 emitter slots, 0x260 bytes each */
-extern void func_00302918(void *p);
 
 __attribute__((section(".text.EmitterAllKill")))
 void EmitterAllKill(void) {
