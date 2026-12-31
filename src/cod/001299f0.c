@@ -3,6 +3,7 @@
 #include "godhand/mtx.h"
 
 #include "godhand/cGameObj.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cCamera.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
