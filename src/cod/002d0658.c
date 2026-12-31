@@ -1,29 +1,23 @@
 /* sn-2.95.3-136: func_002D0658, sets the volume of BGM table entry `id` (0 = default), fading all others. */
+#include "godhand/cSnd.h"
 #include "godhand/gameWork.h"
+
 typedef struct {
     unsigned short id;
     short vol;
     char unk4[8];
 } BgmEnt;
 
-typedef struct {
-    char unk0[0x30];
-    int active;
-    char unk34[0x24];
-    int curVol;
-} SndCtx;
-
-extern BgmEnt *func_002D05D8(SndCtx *snd, int group, int *count);
-extern void cSnd_SetBgmFadeOutTimeAll(SndCtx *snd, float t);
+extern BgmEnt *func_002D05D8(cSnd *snd, int group, int *count);
 
 __attribute__((section(".text.func_002D0658")))
-void func_002D0658(SndCtx *snd, int vol, int id, float t)
+void func_002D0658(cSnd *snd, int vol, int id, float t)
 {
     BgmEnt *e;
     int count;
     int i;
 
-    if (snd->active == 0)
+    if (snd->unk30 == 0)
         return;
     if (vol == 0)
         vol = (int)0x80000000;
@@ -35,7 +29,7 @@ void func_002D0658(SndCtx *snd, int vol, int id, float t)
         if (e->id == id) {
             e->vol = vol;
             if (id == D_007474A0.room)
-                snd->curVol = vol;
+                snd->bgmDefAttr = vol;
             return;
         }
     }

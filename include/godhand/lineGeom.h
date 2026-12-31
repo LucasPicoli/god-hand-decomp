@@ -43,5 +43,8 @@ cVec *Triangle_edgePerp(cVec *out, cVec *a, cVec *b, cVec *c);
 float func_00156AC0(cVec *a0, cVec *a1, cVec *a2);
 /* *a0 = a3 + unit(a4 - a3) * func_00156AC0(a1, a2, a3); returns a0. */
 cVec *func_00156BE8(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *a4);
+/* The distance from the point a2 to the segment a0-a1; the nearest point goes to *out when out
+ * is not 0 (00157220.c). */
+float GetDistCalcPointSegment(void *a0, void *a1, void *a2, float *out);
 
 #endif /* GODHAND_LINEGEOM_H */

@@ -3,16 +3,12 @@
 #include "godhand/cOmBreak.h"
 #include "godhand/vu0.h"
 #include "godhand/cModelFn.h"
+#include "godhand/bitWord.h"
 
 extern void func_001A34C0(char *a0, int a1, float *a2, float *a3, int groupIdx);
 
 static __inline__ int getGroupFirst(int g) { return D_00427040[g].first; }
 static __inline__ int getGroupNum(int g) { return D_00427040[g].num; }
-/* idx shifted as unsigned, as retail does (srl); signed: 1 word off. */
-static __inline__ void bit_set(unsigned int *bits, int idx)
-{
-    bits[(unsigned int)idx >> 5] |= 0x80000000u >> (idx & 0x1F);
-}
 
 /* Break a prop section: mark the layer broken, swap mesh visibility to layer|0x40,
  * scale the knock-back velocity (by 0.01 and 0.099999994 added to y while hitNew
@@ -25,7 +21,7 @@ void func_001A3860(cOmPartBreak *self, int layer, int groupIdx)
     cVec rot;
     int i;
 
-    bit_set(self->broken, layer);
+    SetBitArray(self->broken, layer);
     cOmBase_setMeshDispFromLayer(&self->base, layer, 0);
     cOmBase_setMeshDispFromLayer(&self->base, layer | 0x40, 1);
     SetField380Bit2000ForTag_1B7300(&self->base, layer, 0);
