@@ -5,7 +5,9 @@
 #include "godhand/newlibString.h"
 #include "godhand/vu0.h"
 
-/* Line i of the set, or 0 when i is outside 0..lineNum. The helper is our guess. */
+/* Line i of the set, or 0 when i is outside 0..lineNum (0x2A80E0). The helper is our guess.
+ * long in and (in & 0xFF): retail andi 0xFF at 0x2A80E0. With int: 279 for 283.
+ * With a plain test: 277 for 283. i >= 0: retail bltz at 0x2A80D0. */
 static __inline__ PathLine *PathLineSet_line(PathLineSet *set, int i)
 {
     long in = 0;
@@ -21,8 +23,10 @@ static __inline__ PathLine *PathLineSet_line(PathLineSet *set, int i)
     return &set->lines[i];
 }
 
-/* Point i of the set, or 0 when i is outside 0..ptNum. The helper is our guess.
- * i > -1: retail tests the index with slti (0x2A811C). With i >= 0: 277 for 283. */
+/* Point i of the set, or 0 when i is outside 0..ptNum (0x2A8134). The helper is our guess.
+ * i > -1: retail tests the index with slti (0x2A811C). With i >= 0: 277 for 283.
+ * long in and (in & 0xFF): retail andi 0xFF at 0x2A8134. With int: 279 for 283.
+ * With a plain test: 277 for 283. */
 static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
 {
     long in = 0;
@@ -38,10 +42,13 @@ static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
     return &set->pts[i];
 }
 
-/* Nearest path line to pos. Keeps the four nearest, and when check is set drops
- * any ChkLine finds blocked. Returns the nearest one left, or 0. */
-__attribute__((section(".text.func_002A8038")))
-PathLine *func_002A8038(cVec *pos, int check)
+/* Called from func_002A74E0 (jal at 0x2A79D4) with check 1.
+ * Nearest path line to pos. Keeps the four nearest. When check is 0, the ChkLine
+ * pass is skipped (beqz $s4 at 0x2A821C). When check is set, drops any ChkLine
+ * finds blocked. A null point from the helper is not tested (0x2A82C0). Returns
+ * the nearest one left, or 0. */
+__attribute__((section(".text.PathLine_findNearest")))
+PathLine *PathLine_findNearest(cVec *pos, int check)
 {
     float dist[4];
     PathLine *near[4];
@@ -104,17 +111,18 @@ PathLine *func_002A8038(cVec *pos, int check)
             b = PathLineSet_point(set, near[i]->b);
             LengthPositionToGivenLine(pos, &a->pos, &b->pos, &end);
             if (end == LENPOS_NEAR_A) {
-                if (ChkLine(pos, a, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
+                /* ChkLine mode 7 and mask 0x60; no header name for this pair. */
+                if (ChkLine(pos, &a->pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
                     continue;
                 }
             } else if (end == LENPOS_NEAR_B) {
-                if (ChkLine(pos, b, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
+                if (ChkLine(pos, &b->pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
                     continue;
                 }
             } else {
                 Triangle_edgePerp(&foot, &a->pos, &b->pos, pos);
                 /* Retail stores &sum at 0x2A8238 and reloads it at 0x2A8384.
-                 * Without the pointer: 281 for 283. Set before the loop: 8 words differ. */
+                 * Without the pointer: 281 for 283. Set before the second loop: 8 words differ. */
                 sump = &sum;
                 VU0_LQC2(4, pos, 0);
                 VU0_SQC2_MEM(4, &sum, 0);
@@ -122,9 +130,7 @@ PathLine *func_002A8038(cVec *pos, int check)
                 VU0_LQC2(4, sump, 0);
                 VU0_SQC2_MEM(4, &dir, 0);
                 func_00156BE8(&ret, &a->pos, &b->pos, pos, &dir);
-                foot.x = ret.x;
-                foot.y = ret.y;
-                foot.z = ret.z;
+                cVec_copy3(&foot, &ret);
                 if (ChkLine(pos, &foot, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
                     continue;
                 }
