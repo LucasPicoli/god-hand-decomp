@@ -19,7 +19,7 @@ float func_002EA798(void *arg) {
     float r;
 
     StoreVecFromFieldB0_2B6160(buf, s0);
-    VU0_LQC2(4, &D_005CAFF0->eye, 0);
+    VU0_LQC2(4, &D_005CAFF0[0]->eye, 0);
     VU0_SQC2(4, buf, 0x10);
     if (*(float *)(s0 + 0x2C8) != 0.0f) {
         float k = 1000.0f;

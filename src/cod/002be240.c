@@ -31,8 +31,6 @@ extern int SifDmaStat(unsigned int id);
 extern int func_003B5E50(void *iop, int a1, int a2);
 extern int sceSifLoadModule(const char *path, int a1, int a2);
 
-static inline int ctype_tolower(int c) { return (D_0045F039[c] & 1) ? c + 0x20 : c; }
-
 __attribute__((section(".text.func_002BE240")))
 int func_002BE240(ArchiveOwner *self, char *path, int a2, int a3)
 {

@@ -227,7 +227,11 @@ typedef struct EspAnim {
     char unk0F4[0x101 - 0xF4];
     signed char lod;                    /* 0x101 3 and up: func_00151398 is asked with
                                          * type 2, else 1 (0x2F386C) */
-    char unk102[0x110 - 0x102];
+    char unk102[0x104 - 0x102];
+    int effFlags;                       /* 0x104 given to the nodes it spawns (0x2F15C4) */
+    cGameObj *killOwner;                /* 0x108 KillEffect's owner: func_002FEB80 releases the
+                                         * node when it and killId match (0x2FEB88) */
+    int killId;                         /* 0x10C and its id (0x2FEB94) */
     espSpawn *data;                     /* 0x110 the record it was spawned from */
     struct FxTrailOwner *owner;         /* 0x114 the node a draw follows, 0 for none */
     int texArg;                         /* 0x118 the texture's name for func_00151398 */
@@ -257,7 +261,9 @@ typedef struct EspAnim {
     char unk232[2];
     float time;                         /* 0x234 age in frames, stepped at 0x2FCA9C */
     short life;                         /* 0x238 in frames (0x2FD0BC) */
-    char unk23A[0x244 - 0x23A];
+    short effKind;                      /* 0x23A the kind of its effect (0x2F15CC) */
+    unsigned short effNo;               /* 0x23C and its number (0x2F15E4) */
+    char unk23E[0x244 - 0x23E];
     signed char cell;                   /* 0x244 current cell of the texture sheet (0x2F38F4) */
     unsigned char cols;                 /* 0x245 cells per row */
     unsigned char rows;                 /* 0x246 */
@@ -293,6 +299,31 @@ typedef struct EspJitterNode {
 
 int func_002F6CF8(EspJitterNode *self);
 
+/* A node that spawns the records of another effect (002f12b8.cc). "esp19" is the name its
+ * messages print. */
+typedef struct Esp19Node {
+    EspAnim anim;                       /* 0x000 */
+    char unk254[0x2B0 - 0x254];
+    int dataKind;                       /* 0x2B0 kind of the effect whose records are spawned */
+    int dataNo;                         /* 0x2B4 and its number, from 0 */
+} Esp19Node;
+
+void func_002F12B8(Esp19Node *self);
+
+/* Set the node's life in frames. The helper is our guess: with the assignment in place
+ * func_002F12B8 is 3 words off (of 294). */
+static __inline__ void EspAnim_setLife(EspAnim *self, int life)
+{
+    self->life = life;
+}
+
+struct espEmitter;
+/* Set a new node up from a spawn record. owner goes to its 0x114, t2 to killOwner and t3 to killId
+ * (0x300F54 to 0x300F5C). Assembly. */
+void func_00300EF8(EspAnim *node, struct espEmitter *emitter, espSpawn *rec,
+                   cEffectParam *param, int no, cGameObj *owner, int t2, int t3, int s0,
+                   int s1, int s2, int s3, int s4);
+
 /* The node an emitter rides on. */
 typedef struct espAnchor {
     char unk00[0x80];
@@ -319,10 +350,9 @@ typedef struct espEmitter {
     short unk18C;                       /* 0x18C */
     unsigned short unk18E;              /* 0x18E */
     char unk190[0x1A0 - 0x190];
-    cVec emitPos;                       /* 0x1A0 */
-    cVec rot;                           /* 0x1B0 */
-    cVec trans;                         /* 0x1C0 */
-    char unk1D0[0x220 - 0x1D0];
+    /* 0x1A0 passed to func_00300EF8 (0x300EAC); unk10 is a rotation and unk20 a translation in
+     * 003029c0.c */
+    cEffectParam param;
     int seed;                           /* 0x220 func_00300E30 draws a new one for each node */
     unsigned short life;                /* 0x224 0: no limit */
     char unk226[2];

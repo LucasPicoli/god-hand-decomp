@@ -83,7 +83,7 @@ void func_001F2D60(IdUi *self)
                                                    COL_FROM_WORD(*(unsigned int *)&white), 10);
             CustomIDWork_SetScaleAnimNormal(&self->work[0], 1.0f, 2.5f, 10);
             CustomIDWork_SetScaleAnimNormal(&self->work[1], 1.0f, 2.0f, 10);
-            cSnd_SeCall(&D_005FEE00, 2, 0x105, &D_005CAFF0->eye.x, 0, 0);
+            cSnd_SeCall(&D_005FEE00, 2, 0x105, &D_005CAFF0[0]->eye.x, 0, 0);
             self->anim[0].timer = 10;
             self->anim[0].state++;
         } else {

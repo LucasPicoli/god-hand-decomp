@@ -11,11 +11,11 @@
 #include "godhand/gameWork.h"
 #include "godhand/cutCmd.h"
 #include "godhand/cMessage.h"
+#include "godhand/espNodeFn.h"
 
 extern int cSnd_SeIsLoadOk(void *snd, int handle);
 extern unsigned int D_00747A84;
 extern unsigned int cEvent_getCutNo();
-extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 
 #define EM_HIT_FLASH_FULL  3.0f
 #define EM_FADE_STEP       0.1f

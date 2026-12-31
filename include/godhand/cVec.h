@@ -446,4 +446,16 @@ static __inline__ void cVec_cross(cVec *d, cVec *a, cVec *b)
     d->w = 1.0f;
 }
 
+/* cVec r = *a - *b; as CVEC_INIT_SUB_SPLIT, with only t's address formed before the zero store and
+ * the difference read back through it (0x2F147C, 0x2F1498 in func_002F12B8). */
+#define CVEC_INIT_SUB_SPLIT_VIA_T(r, t, a, b)                   \
+    {                                                           \
+        cVec *t_ = &(t);                                        \
+                                                                \
+        VU0_SQC2_VF0_MEM(&(t), 0);                              \
+        VU0_VSUB_XYZ_MEM(&(t), 0, a, b);                        \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
 #endif /* GODHAND_CVEC_H */

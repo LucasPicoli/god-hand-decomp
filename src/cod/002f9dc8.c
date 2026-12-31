@@ -6,9 +6,8 @@
 #include "godhand/seqNode.h"
 #include "godhand/cNode.h"
 #include "godhand/mtx.h"
+#include "godhand/espNodeFn.h"
 
-extern void UpdateObjByIndexedOp_2FBE50(void *a0);
-extern void func_002FBED0(void *self);
 
 /* sn-2.95.3-136 */
 

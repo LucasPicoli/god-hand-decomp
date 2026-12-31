@@ -134,7 +134,7 @@ int ReachObj_isWithinReach(ReachObj *self)
     float buf[8];
 
     StoreVecFromFieldB0_2B6160(buf, self);
-    VU0_LQC2(4, &D_005CAFF0->eye, 0);
+    VU0_LQC2(4, &D_005CAFF0[0]->eye, 0);
     VU0_SQC2(4, buf, 0x10);
     if (self->reach == 0.0f)
         return 1;

@@ -13,6 +13,16 @@ typedef struct sceSifDmaData {
     int mode;                           /* 0xC SIF_DMA_* */
 } sceSifDmaData;
 
+/* The same descriptor as four plain words. _sceSifSendCmd and func_003B2080 fill theirs this way:
+ * with sceSifDmaData's pointer fields the stores take another alias set and are scheduled
+ * differently. The name is ours. */
+typedef struct SifDmaWords {
+    unsigned int data;                  /* 0x0 */
+    unsigned int addr;                  /* 0x4 */
+    unsigned int size;                  /* 0x8 */
+    unsigned int mode;                  /* 0xC */
+} SifDmaWords;
+
 #define SIF_DMA_INT_O  0x04             /* interrupt the IOP when the transfer ends */
 #define SIF_DMA_ERT    0x40             /* end-of-transfer tag */
 
@@ -151,13 +161,37 @@ typedef struct sceSifRpcState {
     sceSifQueueData *activeQueue;       /* 0x28 */
 } sceSifRpcState;
 
-extern void *D_0077E520;                /* IOP address of the command buffer */
+/* One command handler slot. */
+typedef struct SifCmdHandlerData {
+    void *func;                         /* 0x0 */
+    void *data;                         /* 0x4 */
+    void *gp;                           /* 0x8 */
+} SifCmdHandlerData;
+
+/* The command state sceSifInitCmd sets up; the layout is that of ps2sdk's sifcmd.c. */
+typedef struct SifCmdData {
+    void *pktbuf;                       /* 0x00 where packets from the IOP arrive (0x3B2720) */
+    void *unk04;                        /* 0x04 */
+    void *iopbuf;                       /* 0x08 IOP address of the command buffer (0x3B2380) */
+    SifCmdHandlerData *sys_cmd_handlers;    /* 0x0C */
+    int sys_cmd_handlers_max;           /* 0x10 */
+    SifCmdHandlerData *usr_cmd_handlers;    /* 0x14 */
+    int usr_cmd_handlers_max;           /* 0x18 */
+    int *sregs;                         /* 0x1C */
+} SifCmdData;
+typedef char SifCmdData_size_check[sizeof(SifCmdData) == 0x20 ? 1 : -1];
+
+extern SifCmdData D_0077E518;
+extern char D_00460040[];               /* the 16-byte packet func_003B2080 sends */
 extern int D_003FAE54;                  /* nonzero once sceSifInitRpc has run */
 extern char D_0077E740[SIF_RPC_TABLE_LEN * 64];    /* RPC packet table */
 extern char D_0077EF40[SIF_RPC_TABLE_LEN * 64];    /* RPC receive-data table */
 extern char D_0077F740[SIF_RPC_TABLE_LEN * 64];    /* RPC client table */
 extern sceSifRpcState D_0077FF40;
 
+/* Copy the n transfers of list (fewer than 32) and add one sending D_00460040 to the IOP's command
+ * buffer. */
+unsigned int func_003B2080(sceSifDmaData *list, int n, int intr);
 unsigned int SifSetDma(sceSifDmaData *dma, int count);
 unsigned int isceSifSetDma(sceSifDmaData *dma, int count);
 unsigned int SifGetReg(unsigned int reg);

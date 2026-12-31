@@ -2,18 +2,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/criFs.h"
-typedef struct PathNode {
-    unsigned char type;                 /* 0x0 1 = directory, 2 = file, 3 = end of list, 0 = none */
-    char unk1[3];
-    char *name;                         /* 0x4 */
-    struct PathNode *child;       /* 0x8 */
-} PathNode;                       /* 0xC */
-
-typedef struct PathTable {
-    PathNode *root;               /* 0x00 */
-    char unk04[0x15];
-    char alias[1];                      /* 0x19 */
-} PathTable;
+#include "godhand/pathTable.h"
 
 /* newlib ctype: the class table one past its base; bit 0 is upper case. */
 #define _U 01

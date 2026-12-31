@@ -8,9 +8,9 @@
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 
-extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
+#include "godhand/espNodeFn.h"
 extern void func_003039E8(void *slot, const cObj *owner, int id);
 
 /* sn-2.95.3-136 */

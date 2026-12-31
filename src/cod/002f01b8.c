@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/capVu0.h"
 #include "godhand/cCamera.h"
+#include "godhand/espNodeFn.h"
 
 /* A wobble effect record: three oscillators, each with an amplitude, an output, an angle and an angle step. */
 typedef struct EspWobble {
@@ -19,7 +20,6 @@ typedef struct EspWobble {
     float step2;                        /* 0x2DC */
 } EspWobble;
 
-extern void func_002FBED0(EspWobble *self);
 
 /* Steps the three oscillators: the first uses sine, the other two cosine; an oscillator with a zero step is left alone. */
 __attribute__((section(".text.EspWobble_step")))

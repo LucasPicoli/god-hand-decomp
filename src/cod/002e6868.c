@@ -4,6 +4,7 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/cNode.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/espNodeFn.h"
 
 #define GROUND_FADE_DEFAULT  0x1E       /* fade length when fadeInit is 0 */
 #define MOT_HIDDEN           2          /* motion objFlags bit set when it is not synced */
@@ -15,11 +16,9 @@ typedef struct ObjFlags {
     unsigned char b2 : 1;
 } ObjFlags;
 
-extern void func_002FBED0(void *self);
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);
 extern void func_002E7098(void *self);
-extern void UpdateObjByIndexedOp_2FBE50(void *self);
 extern int func_002FB060(char *self);
 
 static inline int notGround(cObjGround *self)

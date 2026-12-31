@@ -1,11 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/espNodeFn.h"
 #include "godhand/espSys.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdio.h"
 
 extern void func_002FBFB0(int a0);
-extern void UpdateObjByIndexedOp_2FBE50(int a0);
 
 __attribute__((section(".text.cSnd_SeCall_2CBA48")))
 int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, cParts *part, unsigned int a6, int a7) {
@@ -47,13 +47,13 @@ int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, 
 }
 
 __attribute__((section(".text.func_002FBED0")))
-void func_002FBED0(int a0) {
-    int s0 = a0;
-    if (func_002B5E50(a0)) {
+void func_002FBED0(void *self) {
+    int s0 = (int)self; /* this body works on the address as an int */
+    if (func_002B5E50(s0)) {
         int v = *(int*)(s0 + 0x114);
         if (v) {
             if (*(int*)(v + 0x250) < 0) {
-                UpdateObjByIndexedOp_2FBE50(s0);
+                UpdateObjByIndexedOp_2FBE50(self);
             }
         }
     }

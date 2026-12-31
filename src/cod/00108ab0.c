@@ -168,7 +168,7 @@ void func_00108AB0(pl00 *self)
     }
     cEm00_updateSlotCooldown((struct EmSlotObj *)self);
     CVEC_ZERO(dir);
-    CVEC_SET_SUB(dir, &D_005CAFF0->target, &D_005CAFF0->eye);
+    CVEC_SET_SUB(dir, &D_005CAFF0[0]->target, &D_005CAFF0[0]->eye);
     {
         float dz = dir.z;           /* retail loads z before x (0x109064, 0x10906C) */
 

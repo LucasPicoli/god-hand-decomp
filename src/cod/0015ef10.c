@@ -19,7 +19,7 @@ static __inline__ int projectPoint(const cVec *pos)
     out = 0;
     cVec_zero(&v);
     /* (void *) drops const: sceVu0ApplyMatrix takes void * (sceVu0.h). */
-    sceVu0ApplyMatrix(&v, D_005CAFF0->mtx[0], (void *)pos);
+    sceVu0ApplyMatrix(&v, D_005CAFF0[0]->mtx[0], (void *)pos);
     if (v.w < 0.1f)
         out = LINE_PT_OUT;
     sceVu0DivVector(&v, &v, v.w);

@@ -39,8 +39,8 @@ void ListOwner_updateFollowFocus(cCollisionScroll *self)
         pos.z = 0.0f;
         pos.w = 1.0f;
         if (cCamManager_isCk_CamClass(&D_00463050, CAMCLASS_FOLLOW) != 0) {
-            if (D_005CAFF0 != 0) {
-                cVec_copy3(&pos, &D_005CAFF0->target);
+            if (D_005CAFF0[0] != 0) {
+                cVec_copy3(&pos, &D_005CAFF0[0]->target);
             }
         } else if (pl != 0) {
             src = *(cVec **)((char *)pl + 0xF0);

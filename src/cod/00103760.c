@@ -16,8 +16,8 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cVec.h"
+#include "godhand/espNodeFn.h"
 
-extern void func_002FBED0(void *self);
 
 #define POS_NUM  7                      /* positions per table */
 
@@ -135,7 +135,7 @@ void WrapObj_wrapIntoBox(WrapObj *self)
     float *dst;
 
     VU0_SQC2_VF0(center, 0);
-    src = &D_005CAFF0->eye.x;
+    src = &D_005CAFF0[0]->eye.x;
     if (center != src) {
         center[0] = src[0];
         center[1] = src[1];

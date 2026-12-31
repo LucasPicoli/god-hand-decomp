@@ -83,7 +83,7 @@ void *Gp_draw_polyFT4(void *verts, unsigned int color, int screen, void *tex, un
     if (!screen) {
         int i; /* a counter per loop; one shared by both, 15 words differ (of 455) */
 
-        func_0030A548(m, D_005CAFF0);
+        func_0030A548(m, D_005CAFF0[0]);
         for (i = 4; i != 0; i--) {
             gpProject(xyz[i - 1], m, v[i - 1]);
         }

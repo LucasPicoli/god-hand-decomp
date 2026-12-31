@@ -5,7 +5,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/cCamManager.h"
 
-extern void func_002FBED0(void *this);
 
 /* sn-2.95.3-136 */
 
@@ -60,6 +59,7 @@ int func_002F3020(char *this) {
 
 /* sn-2.95.3-136, no extra flags. Widening target (0x2B4/0x278 screen). */
 #include "godhand/vu0.h"
+#include "godhand/espNodeFn.h"
 
 
 
@@ -127,7 +127,7 @@ void func_002F6BB8(char *this) {
     cVec *u;
     float t;
 
-    VU0_LQC2(4, &D_005CAFF0->eye, 0);
+    VU0_LQC2(4, &D_005CAFF0[0]->eye, 0);
     VU0_SQC2(4, frame, 0x0);
     p = this + 0x2B0;
     q = &frame[1];

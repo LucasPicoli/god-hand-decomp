@@ -181,7 +181,7 @@ static inline void drawA(cFxTrail *self, float fade)
         float (*m)[4] = mtx;
 
         if (useMtx) {
-            MtxCopy(m, D_005CAFF0);
+            MtxCopy(m, D_005CAFF0[0]);
         } else {
             unitMatrix(m);
             m[3][0] = (float)(0x800 - D_003C1180 / 2);
@@ -189,7 +189,7 @@ static inline void drawA(cFxTrail *self, float fade)
         }
     }
     CopyVec16From20_B62E0(&scl, &self->base);
-    VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0->eye);
+    VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0[0]->eye);
     CVEC_ZERO(side);
     CVEC_ZERO(up);
     CVEC_ZERO(fwd);
@@ -210,7 +210,7 @@ static inline void drawA(cFxTrail *self, float fade)
         cVec *pr, *pd;
         {
             cVec *a_ = pp;
-            cVec *b_ = &D_005CAFF0->eye;
+            cVec *b_ = &D_005CAFF0[0]->eye;
             cVec *r_ = &rC0;
             VU0_ZERO_VSUB_XYZ_MEM(&rC0, 0, a_, b_);
             VU0_LQC2(4, r_, 0);
@@ -489,7 +489,7 @@ static inline void drawB(cFxTrail *self, float fade)
         float (*m)[4] = mtx;
 
         if (useMtx) {
-            MtxCopy(m, D_005CAFF0);
+            MtxCopy(m, D_005CAFF0[0]);
         } else {
             unitMatrix(m);
             m[3][0] = (float)(0x800 - D_003C1180 / 2);
@@ -497,7 +497,7 @@ static inline void drawB(cFxTrail *self, float fade)
         }
     }
     CopyVec16From20_B62E0(&scl, &self->base);
-    VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0->eye);
+    VU0_LQC2_SQC2_MEM(4, &cam, &D_005CAFF0[0]->eye);
     CVEC_ZERO(side);
     CVEC_ZERO(up);
     CVEC_ZERO(fwd);
@@ -518,7 +518,7 @@ static inline void drawB(cFxTrail *self, float fade)
         cVec *pr, *pd;
         {
             cVec *a_ = pp;
-            cVec *b_ = &D_005CAFF0->eye;
+            cVec *b_ = &D_005CAFF0[0]->eye;
             cVec *r_ = &rC0;
             VU0_ZERO_VSUB_XYZ_MEM(&rC0, 0, a_, b_);
             VU0_LQC2(4, r_, 0);

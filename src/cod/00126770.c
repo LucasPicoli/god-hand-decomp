@@ -249,10 +249,10 @@ void cCamManager_setPartsCamera(void *a0, int a1)
         return;
     s2 = (char*)s0 + 0x920;
     if (a3 != 0) {
-        func_00138CA8(s0, s2, D_005CAFF0, a3);
+        func_00138CA8(s0, s2, D_005CAFF0[0], a3);
     }
     *(int*)((char*)s0 + 0x102C) = *(int*)((char*)s0 + 0x1028);
-    *(void**)((char*)s0 + 0xFF0) = D_005CAFF0;
-    D_005CAFF0 = s2;
+    *(void**)((char*)s0 + 0xFF0) = D_005CAFF0[0];
+    D_005CAFF0[0] = s2;
     *(int*)((char*)s0 + 0x1028) = 0x40;
 }

@@ -17,11 +17,16 @@
 #define ESP_SPAWN_NO_OWNER    -1      /* lock: no owner needed */
 #define ESP_SPAWN_LOCK_OWNER  -4      /* lock: the owner must be gone */
 
-/* The head of an effect's EST data (func_00306030); its spawn records follow. */
+/* What follows the magic word of an effect's EST data; the spawn records follow it. */
+typedef struct estBody {
+    int num;                            /* 0x00 number of records */
+    char unk04[8];
+} estBody;                              /* 0x0C */
+
+/* The head of an effect's EST data (func_00306030). */
 typedef struct estHeader {
     int magic;                          /* 0x00 EST_MAGIC */
-    int num;                            /* 0x04 number of records */
-    char unk08[8];
+    estBody body;                       /* 0x04 */
 } estHeader;
 typedef char estHeader_size_check[sizeof(estHeader) == 0x10 ? 1 : -1];
 

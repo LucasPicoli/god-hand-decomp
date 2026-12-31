@@ -30,7 +30,7 @@ void func_001334A8(cVec *pts, int quad, int color)
     }
     for (i = 0; i < n; i++) {
         VU0_SQC2_VF0_MEM(&s, 0);
-        sceVu0ApplyMatrix(&s, D_005CAFF0, &v[i]);
+        sceVu0ApplyMatrix(&s, D_005CAFF0[0], &v[i]);
         if (s.w == 0.0f) {
             return;
         }

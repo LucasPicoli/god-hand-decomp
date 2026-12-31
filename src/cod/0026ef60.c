@@ -36,8 +36,8 @@ int cEm00_ckInView(cGameObj *self)
 
     VU0_SQC2_VF0_MEM(&f.eye, 0);
     VU0_SQC2_VF0_MEM(&f.dir, 0);
-    cVec_copy3(&f.eye, &D_005CAFF0->eye);
-    VU0_ZERO_VSUB_XYZ_MEM(&f.work, 0, &D_005CAFF0->target, &f.eye);
+    cVec_copy3(&f.eye, &D_005CAFF0[0]->eye);
+    VU0_ZERO_VSUB_XYZ_MEM(&f.work, 0, &D_005CAFF0[0]->target, &f.eye);
     VU0_LQC2(4, &f.work, 0);
     VU0_SQC2(4, &f, VIEWFRAME_OFFSET(diff));
     f.dir.x = f.diff.x;

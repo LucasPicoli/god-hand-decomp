@@ -129,7 +129,7 @@ void func_002A5EC0(cGame *self)
     func_002D9BC8(D_0061A990);
     func_002C32F0(D_003C2F84);
     /* (char *): ForwardVtableCall_138210 takes the camera as bytes */
-    ForwardVtableCall_138210((char *)D_005CAFF0);
+    ForwardVtableCall_138210((char *)D_005CAFF0[0]);
     func_002CA8C8(&D_005FEE00);
     func_002BF150(D_003C2648);
     while (!cMovie_isIdle(&D_005E79D0))

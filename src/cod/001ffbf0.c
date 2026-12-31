@@ -1,11 +1,12 @@
 #include "godhand/globals.h"
+#include "godhand/pathTable.h"
 __attribute__((section(".text.LoadAndWaitReady_1FFBF0")))
-void LoadAndWaitReady_1FFBF0(char *a0, int a1){
-	if (func_00322AF8(0, a1, 0, &D_00580D80) == 0) {
-		*(char *)(a0 + 0x18) = 1;
+void LoadAndWaitReady_1FFBF0(PathTable *self, char *name){
+	if (func_00322AF8(0, (int)name, 0, &D_00580D80) == 0) { /* the address as a word */
+		self->busy = 1;
 		while (func_00323000(0) != 3) {
 			sceGsSyncV(0);
 		}
-		*(char *)(a0 + 0x18) = 0;
+		self->busy = 0;
 	}
 }

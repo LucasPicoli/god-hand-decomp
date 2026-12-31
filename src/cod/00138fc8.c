@@ -44,7 +44,7 @@ void cCamManager_update(cCamManager *self)
 {
     cAreaCamManager_easeCamera(&self->areaCam, &self->player);
     if (!(self->mode & CAMMGR_MODE_NO_MOVE)) {
-        cCamera_move(D_005CAFF0);
+        cCamera_move(D_005CAFF0[0]);
     }
 }
 

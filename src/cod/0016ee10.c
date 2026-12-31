@@ -5,6 +5,7 @@
 #include "godhand/cloth.h"
 #include "godhand/cTaskWork.h"
 #include "godhand/cEmManage.h"
+#include "godhand/padWork.h"
 /* sn-2.95.3-136 matched TU. */
 
 typedef struct {
@@ -22,8 +23,10 @@ extern void func_002D5990(void *self);
 extern int snDllLoaded(void *value, int mode);
 
 __attribute__((section(".text.func_0031AF70")))
-int func_0031AF70(int value)
+int func_0031AF70(signed char raw)
 {
+    int value = raw;
+
     value <<= 24;
     value -= 0x80000000;
     value >>= 24;

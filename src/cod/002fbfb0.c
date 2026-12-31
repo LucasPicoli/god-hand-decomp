@@ -1,8 +1,8 @@
 /* sn-2.95.3-136 */
+#include "godhand/espNodeFn.h"
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 
-void UpdateObjByIndexedOp_2FBE50(void *a0);
 int func_002FC1A0(EspAnim *self);
 
 /* (cVtEnt *): cNode.vt is a void *; an effect node's table holds cVtEnt entries. */

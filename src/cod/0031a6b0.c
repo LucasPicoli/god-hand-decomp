@@ -15,7 +15,7 @@ int func_0031A6B0(void *queue, cVec *pos)
     unsigned int level;
     float depth;
 
-    sceVu0ApplyMatrix(&v, D_005CAFF0->mtx[0], pos);
+    sceVu0ApplyMatrix(&v, D_005CAFF0[0]->mtx[0], pos);
     depth = v.w * 10.0f;
     level = fpu_truncNonNegAt(&depth);
     return level >> ((DrawQueue *)queue)->depthShift;

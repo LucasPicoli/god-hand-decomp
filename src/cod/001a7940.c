@@ -8,11 +8,11 @@
 #include "godhand/cObj.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/espNodeFn.h"
 
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
-extern void UpdateObjByIndexedOp_2FBE50(void *slot);
 
 /* sn-2.95.3-136 */
 

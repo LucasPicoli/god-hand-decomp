@@ -12,6 +12,12 @@ struct _reent;
 extern unsigned char D_0045F039[];      /* _ctype_ + 1: bit 1 upper, 2 lower, 4 digit, 8 space */
 extern int D_003FAE28;                  /* __mb_cur_max */
 
+/* newlib's tolower through that table; the name is ours. */
+static __inline__ int ctype_tolower(int c)
+{
+    return (D_0045F039[c] & 1) ? c + 0x20 : c;
+}
+
 int func_003A5678(const char *a, const char *b);                                        /* strcmp */
 /* memcpy: the printf units call it by its library name, which gets the builtin. */
 void *memcpy(void *dst, const void *src, size_t n);

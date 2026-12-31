@@ -50,7 +50,7 @@ void func_001ED848(DogRaceUi *self) {
                 self->introTimer = 0x1E;
             } else {
                 if (self->introTimer == 0xF) {
-                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0->eye.x, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0[0]->eye.x, 0, 0);
                 }
                 self->introTimer -= 1;
             }
@@ -68,7 +68,7 @@ void func_001ED848(DogRaceUi *self) {
                 self->introTimer = 0x1E;
             } else {
                 if (self->introTimer == 0xF) {
-                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0->eye.x, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0[0]->eye.x, 0, 0);
                 }
                 self->introTimer -= 1;
             }
@@ -81,7 +81,7 @@ void func_001ED848(DogRaceUi *self) {
                 self->introTimer = 0x1E;
             } else {
                 if (self->introTimer == 0xF) {
-                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0->eye.x, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 2, 0xB0, &D_005CAFF0[0]->eye.x, 0, 0);
                 }
                 self->introTimer -= 1;
             }
@@ -95,7 +95,7 @@ void func_001ED848(DogRaceUi *self) {
                 self->introTimer = 0xA;
             } else {
                 if (self->introTimer == 0x14) {
-                    cSnd_SeCall(&D_005FEE00, 2, 0xB1, &D_005CAFF0->eye.x, 0, 0);
+                    cSnd_SeCall(&D_005FEE00, 2, 0xB1, &D_005CAFF0[0]->eye.x, 0, 0);
                 }
                 self->introTimer -= 1;
             }

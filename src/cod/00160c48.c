@@ -5,8 +5,8 @@
 #include "godhand/gsPacket.h"
 #include "godhand/capVu0.h"
 #include "godhand/cCamManager.h"
+#include "godhand/espNodeFn.h"
 
-extern void func_002FBED0(cNode *node);
 extern void StoreVecFromFieldB0_2B6160(void *dst, cNode *node);
 extern void *cCamera_getScreenPos(void *out, void *cam, void *vec);
 extern unsigned char D_0061B644;
@@ -91,7 +91,7 @@ void cScreenNode_updateScreenPos(cScreenNode *self) {
 
     func_002FBED0(&self->base);
     StoreVecFromFieldB0_2B6160(world, &self->base);
-    cCamera_getScreenPos(scr, D_005CAFF0, world);
+    cCamera_getScreenPos(scr, D_005CAFF0[0], world);
     D_0061B644 = 1;
     if (scr[0] <= 0.0f) {
         scr[0] = 1.0f;

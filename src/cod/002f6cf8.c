@@ -31,9 +31,9 @@ int func_002F6CF8(EspJitterNode *self)
     self->atTarget = atTarget;
     CVEC_ZERO(pos);
     if (atTarget) {
-        cVec_copy3(&pos, &D_005CAFF0->target);
+        cVec_copy3(&pos, &D_005CAFF0[0]->target);
     } else {
-        cVec_copy3(&pos, &D_005CAFF0->eye);
+        cVec_copy3(&pos, &D_005CAFF0[0]->eye);
     }
     dx = func_0031D168(&self->seed, -self->range, self->range);
     dy = func_0031D168(&self->seed, -self->range, self->range);

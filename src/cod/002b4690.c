@@ -16,7 +16,7 @@ int func_002B4690(void) {
     int id = cScenario_getObjIdFromStr(D_003C2F84);
     if (id == 0xFFFF)
         return 0;
-    p = (char *)D_005CAFF0 + 0x210;
+    p = (char *)D_005CAFF0[0] + 0x210;
     VU0_LQC2(4, p, 0);
     VU0_SQC2(4, buf, 0);
     return func_002DB0D0(id, buf, -1.0f);

@@ -2,8 +2,8 @@
 #include "godhand/libpad.h"
 #include "godhand/globals.h"
 #include "godhand/gameWork.h"
+#include "godhand/padWork.h"
 
-extern void func_0031B560(void *a, void *b, int c);
 extern void PadRec_update(void *a, void *b, void *c);
 extern void func_0031BB80(void *a);
 
@@ -147,7 +147,8 @@ tail0:
         *(unsigned short *)(p + 0x102) = ~v;
         *(unsigned int *)(p + 0x104) = ~w;
     }
-    func_0031B560(p, ctx, 1);
+    /* (PadWork *), (PadSample *): this body holds both as byte pointers */
+    func_0031B560((PadWork *)p, (PadSample *)ctx, 1);
     PadRec_update(p, ctx + 0x178, ctx);
 
     r = scePadGetState(1, 0);
@@ -270,10 +271,11 @@ tail1:
         *(unsigned short *)(p + 0x482) = ~v;
         *(unsigned int *)(p + 0x484) = ~w;
     }
+    /* (PadWork *), (PadSample *): as above */
     if (D_00747A78 & 0x1000000) {
-        func_0031B560(p, ctx + 0x7C, 0);
+        func_0031B560((PadWork *)p, (PadSample *)(ctx + 0x7C), 0);
     } else {
-        func_0031B560(p, ctx + 0x7C, 0);
+        func_0031B560((PadWork *)p, (PadSample *)(ctx + 0x7C), 0);
     }
     func_0031BB80(p);
 }
