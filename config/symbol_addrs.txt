@@ -4532,6 +4532,7 @@ func_002B3EC8 = 0x002B3EC8; // type:func
 ScriptRun_choiceWrap = 0x002B4028; // type:func
 PhaseJob_step = 0x002B4188; // type:func
 func_002B41F0 = 0x002B41F0; // type:func
+func_002B4228 = 0x002B4228; // type:func
 ActorMove_endStep = 0x002B42F0; // type:func
 func_002B4390 = 0x002B4390; // type:func
 MessWin_closeIfNoEndCode = 0x002B43B0; // type:func

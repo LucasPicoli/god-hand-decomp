@@ -2,9 +2,6 @@
 
 #include "godhand/cMessage.h"
 
-/* A six-frame ease step on a message window: its frame counter and the frame size it drives. */
-#define EASE_STEP_FRAMES 6
-
 /* Advance one frame: easeIn = t*t, easeOut = 2t - t*t with t = frame / 6;
    easeOut goes to frameW and frameH.
    Returns 1 on the last frame. */
