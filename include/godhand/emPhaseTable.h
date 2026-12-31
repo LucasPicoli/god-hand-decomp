@@ -45,6 +45,7 @@ extern EmPhaseTable D_003BDC40;
 extern EmPhaseTable D_003BDC80;
 extern EmPhaseTable D_003BDCE0;
 extern EmPhaseTable D_003BDE88;
+extern EmPhaseTable D_003BF1C8;          /* the enemy's phase table */
 extern EmPhaseTable D_003BFB00;
 extern EmPhaseTable D_003BFE00;
 extern EmPhaseTable D_003BFE98;

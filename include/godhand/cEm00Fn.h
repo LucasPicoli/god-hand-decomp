@@ -9,6 +9,11 @@
 
 /* Nonzero makes func_00274FE8 and func_0024F638 leave the next state alone. */
 int cEm00_startHitUnitAim(cEm00 *self);
+/* Step the enemy's fade-in (001632e8.c). */
+int cEm00_stepFadeIn(cEm00 *self);
+void func_00276478(cEm00 *self);
+/* Runs the unk5B8 countdown (00178980.c). */
+void func_0028ED78(cEm00 *self);
 /* Nonzero sends func_00274FE8 to the counter phase (assembly). */
 int func_00274150(cEm00 *self);
 /* 1 while the enemy's unk17CC is above 0. */

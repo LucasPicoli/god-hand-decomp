@@ -1,5 +1,6 @@
 #include "godhand/cModel.h"
 #include "godhand/cEm00.h"
+#include "godhand/cEm00Fn.h"
 #include "godhand/cOmWeapon.h"
 #include "godhand/effectPos.h"
 typedef void (*Pfn)(void *self);
@@ -8,8 +9,6 @@ extern void ClearField630_SetField2F6_1C2318(void *a0);
 extern void func_001D0108(void *a0);
 extern void cEm_breakHeldWeapons(void *a0);
 extern void func_001D0408(void *a0);
-extern int cEm00_stepFadeIn(void *a0);
-extern void func_00276478(void *a0);
 
 __attribute__((section(".text.func_0024C0F0")))
 void func_0024C0F0(cEm00 *self)
