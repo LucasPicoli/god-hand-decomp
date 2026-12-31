@@ -63,6 +63,32 @@ typedef struct GpPolyG4Pkt {
     } vtx[4];                           /* 0x60 */
 } GpPolyG4Pkt;                          /* 0xE0 */
 
+/* The textured sprite packet: the texture upload, the drawing environment and
+ * one GIF list of the colour and the two corners with their texel positions. */
+typedef struct GpTexSpritePkt {
+    GsLoadImagePacket upload[2];        /* 0x000 image and CLUT, from the TIM2 loaders */
+    unsigned long dmaTag;               /* 0x160 */
+    unsigned int vifFlush;              /* 0x168 */
+    unsigned int vifDirect;             /* 0x16C */
+    unsigned long envTag[2];            /* 0x170 */
+    GsAd texflush;                      /* 0x180 */
+    GsAd alpha;                         /* 0x190 */
+    GsAd test;                          /* 0x1A0 */
+    GsAd clamp;                         /* 0x1B0 */
+    GsAd tex0;                          /* 0x1C0 */
+    GsAd tex1;                          /* 0x1D0 */
+    unsigned long primTag[2];           /* 0x1E0 */
+    GsAd rgbaq;                         /* 0x1F0 */
+    GsAdSt st0;                         /* 0x200 */
+    GsAd xyz0;                          /* 0x210 */
+    GsAdSt st1;                         /* 0x220 */
+    GsAd xyz1;                          /* 0x230 */
+    unsigned long endTag;               /* 0x240 */
+    unsigned int endVifFlush;           /* 0x248 */
+    unsigned int endVifNop;             /* 0x24C */
+} GpTexSpritePkt;                       /* 0x250 */
+typedef char GpTexSpritePkt_size_check[sizeof(GpTexSpritePkt) == 0x250 ? 1 : -1];
+
 /* Assembly (0x15C410): builds and queues a textured fan of the n vertices v; s[i] and t[i] are
  * vertex i's ST data (0x15C6F4, 0x15C440, 0x15C7E0..0x15C80C). Returns the packet, or 0. The
  * parameters are as func_00146328 passes them. */
