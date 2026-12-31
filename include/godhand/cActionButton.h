@@ -22,8 +22,7 @@
 /* One command of a list. */
 typedef struct COMMAND_LIST {
     int cmd;                            /* 0x00 */
-    unsigned short id;                  /* 0x04 */
-    char unk06[2];
+    int id;                             /* 0x04 the command; the tables keep its low half */
     unsigned char arg;                  /* 0x08 */
     char unk09[3];
 } COMMAND_LIST;                         /* 0xC */
@@ -66,6 +65,16 @@ void cActionButton_set(cActionButton *self, int priority, int life, int a3, void
                        int a5, int kind);
 /* The jump-down button's handler: puts the player in mode 0x32 while up, free and not caught. */
 void func_002DCCD0(void);
+
+/* Take a free entry, give it priority, matrix and the first num commands of list, and register
+ * it. Returns the entry, or 0 when every entry is in use (0x1F7944). */
+cActionButtonEnt *cActionButton_setCommandList(cActionButton *self, int priority, void *matrix,
+                                               COMMAND_LIST *list, unsigned int num);
+
+/* The command ids func_00125048 offers the player, in three groups. */
+extern int D_003BD4A8[19];
+extern int D_003BD4F8[8];
+extern int D_003BD518[2];
 
 extern int ReturnOne_1F6FA0(cActionButtonEnt *ent);
 extern void BlendSetup_load(void *anim, int *cmdTbl, unsigned short *idTbl,

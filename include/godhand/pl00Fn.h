@@ -7,7 +7,11 @@
 
 struct pl00;
 struct EmSlotObj;
+struct cActionButtonEnt;
 
+/* Offer the player's random command list; returns the action button entry, or 0 when none is
+ * free. */
+struct cActionButtonEnt *func_00125048(struct pl00 *self);
 /* The per-frame steps func_00108AB0 calls. */
 void cEm00_updateSlotCooldown(struct EmSlotObj *self);
 void func_00123460(void *arg);
