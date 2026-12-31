@@ -7,10 +7,10 @@
 #include "godhand/espSys.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/motion.h"
+#include "godhand/rand.h"
 
 extern void ForwardToAllNodes_14D700(void *self, long mask, int flag);
 
-extern float func_0031D108(unsigned int *seed);
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
 

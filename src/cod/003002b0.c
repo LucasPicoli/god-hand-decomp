@@ -50,7 +50,7 @@ void func_003002B0(EspAnim *self, void *packet) {
         break;
     default:
         /* (unsigned char): as above (lbu, 0x3003C8) */
-        func_002D9F68(self, D_0044FA38, (unsigned char)self->unk102[0], t);
+        func_002D9F68(self, D_0044FA38, (unsigned char)self->unk102, t);
         break;
     }
     w[1] = 0x42;

@@ -1,4 +1,4 @@
-extern float func_0031D108(unsigned int *);
+#include "godhand/rand.h"
 
 __attribute__((section(".text.func_0031D168")))
 float func_0031D168(unsigned int *seed, float minimum, float maximum)

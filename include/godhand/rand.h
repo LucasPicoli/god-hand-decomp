@@ -18,6 +18,9 @@ float frand(float minimum, float maximum);
 /* A random byte, 0 to 255. */
 int Rnd(void);
 
+/* A random float in [-1, 1), stepping *seed. */
+float func_0031D108(unsigned int *seed);
+
 /* A value from minimum to maximum, stepping *seed. */
 float func_0031D168(unsigned int *seed, float minimum, float maximum);
 

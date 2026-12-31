@@ -429,6 +429,53 @@
         VU0_SQC2_MEM(4, &(r), 0);                               \
     }
 
+/* cVec r = *a - *b; as CVEC_INIT_SUB_SPLIT, with only b's address bound and r copied from t by one
+ * load-and-store statement: in func_002F2A00 b's address is formed before the zero store (0x2F2A58)
+ * and takes $a1 in the second ring (0x2F2C20). With CVEC_INIT_SUB_AT, 12 words differ (of 360). */
+#define CVEC_INIT_SUB_SPLIT_COPY(r, t, a, b)                    \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+                                                                \
+        VU0_SQC2_VF0_MEM(&(t), 0);                              \
+        VU0_VSUB_XYZ_MEM(&(t), 0, a, b_);                       \
+        VU0_LQC2_SQC2_MEM(4, &(r), &(t));                       \
+    }
+
+/* cVec r(v += *b); (operator+= returns *this, which is copied through its address: the line loop
+ * of func_002F2A00 forms &v ahead of b, 0x2F2F0C and 0x2F2F10. With CVEC_ADD_TO and CVEC_COPY in
+ * that loop, 4 words differ (of 360).) */
+#define CVEC_INIT_ADD_ASSIGN(r, v, b)                           \
+    {                                                           \
+        cVec *v_ = &(v);                                        \
+                                                                \
+        VU0_VADD_XYZ_IP(&(v), 0, b);                            \
+        VU0_LQC2_SQC2_MEM(4, &(r), v_);                         \
+    }
+
+/* cVec r = *a / s; (xyz; the product is built in t and read back through a pointer formed before
+ * s is loaded (0x2F2E74, 0x2F2E78), and 1 / s is taken after the copy of *a (0x2F2EC4). With
+ * CVEC_INIT_MUL_S_COPY and 1.0f / s, 20 words differ (of 360) in func_002F2A00.) */
+#define CVEC_INIT_DIV_S(r, t, a, s)                             \
+    {                                                           \
+        cVec *t_ = &(t);                                        \
+        float s_ = (s);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_LQC2(4, a_, 0);                                     \
+        VU0_SQC2_MEM(4, &(t), 0);                               \
+        VU0_VSCALE_XYZ_MEM(&(t), 0, 1.0f / s_);                 \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, &(r), 0);                               \
+    }
+
+/* *d = *s; (all four components). A function is our guess: with it the two rings of
+ * func_002F2A00 share their last copy (0x2F2DDC). With CVEC_COPY, 362 instructions for 360. */
+static __inline__ void cVec_copy4(cVec *d, const cVec *s)
+{
+    VU0_LQC2(4, s, 0);
+    VU0_SQC2_MEM(4, d, 0);
+}
+
 /* CVEC_INIT_SUB_SPLIT with r's address bound after a's: retail forms both before the zero store
  * (0x136490, 0x136494 in func_00136458). */
 #define CVEC_INIT_SUB_SPLIT_BOUND(r, t, a, b)                   \

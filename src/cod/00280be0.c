@@ -1,12 +1,12 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void LinkObj_callLockOn(void *a0);
 
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/vu0.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cNode.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/espSys.h"
 
 
 
@@ -137,6 +137,7 @@ void func_002F9E80(char *this)
         fac = one - (d - lim) / *(float *)(this + 0x2BC);
     }
     *(float *)(this + 0x194) = *(float *)(this + 0x194) * fac;
-    LinkObj_callLockOn(this);
+    /* (LinkObj *): this file reads the node through an untyped pointer. */
+    LinkObj_callLockOn((LinkObj *)this);
     *(float *)(this + 0x194) = sv;
 }

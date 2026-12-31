@@ -10,9 +10,9 @@
 #include "godhand/cCamManager.h"
 #include "godhand/cEmManage.h"
 #include "godhand/turnObj.h"
+#include "godhand/espSys.h"
 
 extern void cCamera_getScreenPos(cVec *out, void *camera, cVec *pos);
-extern void LinkObj_callLockOn(void *node);
 
 #define NODE_LOCKED     0x01000000      /* LockNode.flags: the node is locked on */
 
@@ -37,7 +37,8 @@ void cNode_lockOnScreen(LockNode *node) {
     if (0.0f < screen.z) {
         node->flags &= ~NODE_LOCKED;
         cNode_setLocalTranslation(&node->base, &screen);
-        LinkObj_callLockOn(node);
+        /* (LinkObj *): the local type leaves out the fields the hook reads. */
+        LinkObj_callLockOn((LinkObj *)node);
         node->flags |= NODE_LOCKED;
         cNode_setLocalTranslation(&node->base, &orig);
     }

@@ -15,6 +15,7 @@
 #include "godhand/padWork.h"
 #include "godhand/cIDBase.h"
 #include "godhand/drawQueue.h"
+#include "godhand/espSys.h"
 
 extern void func_0028CE70(void);
 extern void func_002B4560(void);
@@ -172,12 +173,10 @@ void func_002E1710(void)
     func_002FBED0();
 }
 
-void LinkObj_callLockOn(void);
-
 __attribute__((section(".text.func_002E28D0")))
-void func_002E28D0(void)
+void func_002E28D0(LinkObj *self)
 {
-    LinkObj_callLockOn();
+    LinkObj_callLockOn(self);
 }
 
 void func_002FBED0(void);

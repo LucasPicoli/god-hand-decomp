@@ -31,7 +31,6 @@ extern void func_002B48C8(void);
 extern void func_002D34A8(StreamBuf *rec);
 extern int func_002D3210(StreamBuf *rec);
 extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
-extern void LinkObj_callLockOn(void *self);
 
 /* Once per weapon (waterHit): cast a line from posA to pos; when the hit
  * surface (flags at hit+4) has bit 0x400 (water), spawn effect 0x55 at the
