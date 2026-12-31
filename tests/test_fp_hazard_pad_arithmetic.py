@@ -197,3 +197,37 @@ def test_divrun_is_off_by_default_and_leaves_sqrt_alone(wrap):
     text = "\n".join([_DIV_A, "\tsqrt.s\t$f1,$f2", "\tsqrt.s\t$f3,$f4"])
     out = mod._insert_ee_fp_hazard_nops(text, mod._parse_fp_hazard_rules("fdiv,divrun"))
     assert _nop_runs(out, "sqrt.s") == [2, 2]
+
+
+# --- the `divli` rule: a divide fed by the li.s above it takes one nop -------
+
+_LI = "\tli.s\t$f1,1.0"
+_DIV_LI = "\tdiv.s\t$f1,$f1,$f2"
+_BRANCH = ["\t.set\tnoreorder", "\tbc1f\t$L62", "\tl.s\t$f4,16($sp)", "\t.set\treorder"]
+
+
+@pytest.mark.parametrize("wrap", WRAPS)
+@pytest.mark.parametrize("rules,lines,want", [
+    # func_00300EF8 0x00301C08: only the load's own nop
+    ("fdiv,divli", ["\tadd.s\t$f3,$f3,$f4", _LI, _DIV_LI], [1]),
+    ("fdivdep,divli", [_LI, "\tdiv.s\t$f2,$f2,$f1"], [1]),
+    ("fdiv", ["\tadd.s\t$f3,$f3,$f4", _LI, _DIV_LI], [2]),
+    # cPartner_moveHover 0x00100DCC: the first instruction after a branch
+    ("fdiv,divli", _BRANCH + [_LI, _DIV_LI], [2]),
+    ("fdiv,divli", ["\tbc1f\t$L62", _LI, _DIV_LI], [2]),
+    # func_00307B28 0x00308250: a label between the branch and the li.s
+    ("fdiv,divli", _BRANCH + ["$L70:", _LI, _DIV_LI], [1]),
+    # the li.s is the second instruction after the branch
+    ("fdiv,divli", _BRANCH + ["\tadd.s\t$f3,$f3,$f4", _LI, _DIV_LI], [1]),
+    # the li.s doesn't feed the divide, or isn't right above it
+    ("fdiv,divli", ["\tli.s\t$f5,1.0", _DIV_LI], [2]),
+    ("fdiv,divli", [_LI, "\tadd.s\t$f3,$f3,$f4", _DIV_LI], [2]),
+    # it adds nothing by itself
+    ("divli", [_LI, _DIV_LI], [0]),
+])
+def test_divli_gives_a_divide_fed_by_li_s_one_nop(wrap, rules, lines, want):
+    mod = _load(wrap)
+    parsed = mod._parse_fp_hazard_rules(rules)
+    out = mod._insert_ee_fp_hazard_nops("\n".join(lines), parsed)
+    assert _nop_runs(out) == want
+    assert mod._insert_ee_fp_hazard_nops(out, parsed) == out

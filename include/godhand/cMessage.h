@@ -114,6 +114,11 @@ extern cMessageWin *cMessage_releaseWin(cMessage *self, cMessageWin *win);
 extern void func_002B22E8(cMessageWin *win, cMessageWin *prev, cMessageWin *next, short prio,
                           unsigned short serial);
 
+/* The six-frame ease a window opens and closes with: it drives easeIn, frameW and frameH. */
+#define EASE_STEP_FRAMES 6
+/* One frame of the closing ease; 1 on the last one (002b4228.c). */
+int func_002B4228(cMessageWin *self);
+
 /* The number of open windows on a channel (0015fee0.c). */
 int func_002AEDC0(cMessage *self, unsigned char key);
 /* Look up the manager's two data words and reset 0xBDA and state (001efff8.c). */
