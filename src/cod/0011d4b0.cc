@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: plain C is 352 for 351 instructions. */
+/* C++: compiled without exceptions (-fno-exceptions); as plain C, 352 for 351 instructions. */
 extern "C" {
 
 #include "godhand/pl00.h"
@@ -24,11 +24,17 @@ static __inline__ float ofs_y(float *v)
     return v[1];
 }
 
-/* The player's step while an enemy holds it. */
-__attribute__((section(".text.func_0011D4B0")))
-void func_0011D4B0(pl00 *s1)
+/* Reached through slot 0x3BD3A4 of the player step table; no jal.
+ * The player's step while an enemy holds it. Step 0 places the player and
+ * the holder, or calls func_001299F0 when the holder is null (0x11D74C).
+ * A second enemy from unk560[0] is placed when it is alive; hp <= 0 clears
+ * that pointer (0x11D4F0). Step 1 waits for the motion, then returns to play
+ * or, when hp <= 0, starts the death path (0x11D890, 0x11D970). */
+__attribute__((section(".text.pl00_stepHeld")))
+void pl00_stepHeld(pl00 *s1)
 {
-    /* unk560 is cEmActor; this writes mode, phase and step at 0x2F4 (0x11D814). */
+    /* unk560 is cEmActor. stepArg is stored at 0x11D814; mode, phase and step
+     * at 0x11D818, 0x11D820 and 0x11D830. */
     cEm00 *em2 = (cEm00 *)D_005864F0.unk560[0];
     cEm00 *s0 = s1->unk694;
 
@@ -106,7 +112,8 @@ void func_0011D4B0(pl00 *s1)
             ofs[0] = -0.605f;
             ofs[2] = -0.0731f;
             ofs[3] = 1.0f;
-            func_001299F0(s1, s0, ofs, 0, ofs_y(ofs));
+            /* (cGameObj *): pl00 and cEm00 start with cGameObj. (cVec *): ofs is four floats. */
+            func_001299F0((cGameObj *)s1, (cGameObj *)s0, (cVec *)ofs, 0, ofs_y(ofs));
         }
         if (em2 != 0) {
             float mtx[16];
