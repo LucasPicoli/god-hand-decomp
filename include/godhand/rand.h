@@ -2,7 +2,10 @@
 #ifndef GODHAND_RAND_H
 #define GODHAND_RAND_H
 
-/* A random float in [0, 1) (assembly). */
+/* The next random 32-bit number (Mersenne Twister). */
+unsigned int func_0030F348(void);
+
+/* A random float in [0, 1). */
 float func_0030F518(void);
 
 /* A random whole number. unsigned: retail divides it with divu. */

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: func_0030F348, Mersenne Twister genrand_int32 (N 624, M 397). */
 #include "godhand/globals.h"
+#include "godhand/rand.h"
 extern void func_0030F2B0(unsigned int s);
 
 __attribute__((section(".text.func_0030F348")))
