@@ -887,6 +887,17 @@ extern char D_0042C7A0[];
 extern char D_0042C7B8[];
 extern char D_0042C7D0[];
 extern unsigned char D_0042C7F0[];
+extern char D_0042C9E0[];              /* "RH_00" */
+extern char D_0042C9E8[];              /* "RH_01" */
+extern char D_0042C9F0[];              /* "RH_02" */
+extern char D_0042C9F8[];              /* "LH_00" */
+extern char D_0042CA00[];              /* "LH_01" */
+extern char D_0042CA08[];              /* "LH_02" */
+extern char D_0042CA10[];              /* "HD_00" */
+extern char D_0042CA18[];              /* "HD_00_mip" */
+extern char D_0042CA28[];              /* "HD_01" */
+extern char D_0042CA30[];              /* "body" */
+extern char D_0042CA38[];              /* "niku" */
 extern char D_0042CA40[];
 extern char D_0042CA48[];
 extern char D_0042CA58[];
@@ -898,9 +909,14 @@ extern char D_0042CA90[];
 extern char D_0042CA98[];
 extern char D_0042CAA0[];
 extern char D_0042CAA8[];
+extern char D_0042CAB0[];              /* "z_hana" */
 extern char D_0042CAB8[];
 extern char D_0042CAC8[];
-extern int D_0042CAD0;
+extern char D_0042CAD0[];              /* "z_02" */
+extern char D_0042CAD8[];              /* "RB" */
+extern char D_0042CAE0[];              /* "RB_mip" */
+extern char D_0042CAE8[];              /* "LB" */
+extern char D_0042CAF0[];              /* "LB_mip" */
 extern char D_0042FD50[];
 extern char D_0042FD58[];
 extern char D_004365A8[];
@@ -2298,6 +2314,7 @@ extern char*D_00755840;
 extern int D_007558A0[];
 extern int D_007559A8[];
 extern short D_00755BC0;
+extern short D_00755BC4;
 extern int D_00755BC8;
 extern unsigned char D_00755BD0[];
 extern int D_00755C08; /* set once the context is initialised */

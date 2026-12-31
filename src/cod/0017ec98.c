@@ -6,8 +6,6 @@
 #include "godhand/cObjBase.h"
 #include "godhand/espSys.h"
 
-extern int espSys_effDataRegist(void *table, int id, void *data);
-
 #define EFFDATA_ID 0x27D
 
 

@@ -45,7 +45,7 @@ __attribute__((section(".text.func_00247B18"))) void func_00247B18(cEm00 *self)
                 cEm00_attachToTarget(*(void **)(s1 + 0x744), s1);
             }
             *(float *)(s1 + 0x1768) = 600.0f;
-            v = cModel_getMeshPtr_14B730(s1, &D_0042CAD0);
+            v = cModel_getMeshPtr_14B730(s1, D_0042CAD0);
             if (v != 0) {
                 *(int *)(v + 0x380) = *(int *)(v + 0x380) & 0xFFFFFFFE;
             }

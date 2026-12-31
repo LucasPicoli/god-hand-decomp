@@ -3,8 +3,6 @@
 #include "godhand/cOmHitVolumeSetup.h"
 #include "godhand/espSys.h"
 
-extern void espSys_effDataRegist(void *self, int id, void *data);
-
 static inline void setState(cOmHitVolume *em, int v)
 {
     em->base.hpMax = v;

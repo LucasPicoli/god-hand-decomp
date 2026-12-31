@@ -3,8 +3,6 @@
  * (group 6) via espSys_effDataRegist.  sn-2.95.3-136. */
 #include "godhand/espSys.h"
 
-extern int espSys_effDataRegist(void *, int, void *);
-
 __attribute__((section(".text.EffEventDataRegist")))
 void EffEventDataRegist(void *a0) {
     char *p;

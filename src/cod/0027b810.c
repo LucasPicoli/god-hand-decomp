@@ -5,7 +5,6 @@
 #include "godhand/motion.h"
 #include "godhand/player.h"
 #include "godhand/cModelFn.h"
-extern void cParts_setRotationOrder(void *a0, int a1);
 
 /* func_0027B810 - object/enemy Init.  MATCH (exact) under sn-2.95.3-136.
  *

@@ -469,7 +469,8 @@ class Config:
             entry["fp_hazard_rules"] = fp_rules
             # Per-TU opt-in: insert the R5900 short-loop errata pad ee-as omits
             # for backward loops containing a call (jal/jalr) or another
-            # branch. Retail's assembler padded them. Opt-in rather than global because the
+            # branch; with as "sn", for plain loops too, since ps2eeas pads
+            # none. Retail's assembler padded them. Opt-in rather than global because the
             # prebuilt-library band at 0x32xxxx-0x33xxxx is genuinely UNPADDED
             # (__do_global_ctors, DTX_Destroy, func_003[23]xxxx match today
             # BECAUSE they are unpadded), so retail is not internally
@@ -1403,7 +1404,8 @@ class CompileUnit:
     # flag's default set. A non-None value implies fp_hazard_nops.
     fp_hazard_rules: str | None = None
     # Insert the R5900 short-loop errata pad ee-as omits for backward loops
-    # that hold a call or another branch (--call-loop-pad). Opt-in per-TU; byte-verified.
+    # that hold a call or another branch, and with assembler "sn" for plain loops
+    # too (--call-loop-pad). Opt-in per-TU; byte-verified.
     call_loop_pad: bool = False
 
 

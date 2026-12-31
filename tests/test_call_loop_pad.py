@@ -112,3 +112,20 @@ def test_wrappers_agree():
     for lines, _ in CASES.values():
         a, b = (w._insert_call_loop_pads("\n".join(lines)) for w in WRAPPERS)
         assert a == b
+
+
+@pytest.mark.parametrize("wrapper", WRAPPERS, ids=["sn", "ee"])
+def test_plain_loop_for_ps2eeas(wrapper):
+    # func_002022D0, 0x207D28: ps2eeas pads no loop, so the pass pads a plain one too
+    lines = ["$L1:", "\tsw\t$0,0($2)", "\taddu\t$3,$3,-1"] + _fenced("bgez\t$3,$L1", "addu\t$2,$2,-4")
+    text = "\n".join(lines)
+    padded = wrapper._insert_call_loop_pads(text, True)
+    assert padded.count("\tnop") == 2
+    assert wrapper._insert_call_loop_pads(padded, True) == padded
+    assert wrapper._insert_call_loop_pads(text) == text
+
+
+def test_wrappers_agree_plain():
+    for lines, _ in CASES.values():
+        a, b = (w._insert_call_loop_pads("\n".join(lines), True) for w in WRAPPERS)
+        assert a == b

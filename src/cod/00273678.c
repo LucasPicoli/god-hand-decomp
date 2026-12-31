@@ -78,7 +78,7 @@ void cEm00_setSitChair(cEm00 *a0, float *a1, float f12) {
         v0[2] = d[2];
     }
     a0->rot.y = f12;
-    a0->unk1650 = 5;
+    a0->setData.appPattern = 5;
     a0->phase = 1;
     a0->mode = 0;
     a0->step = 0;

@@ -31,6 +31,31 @@ void func_0026B240(cEm00 *self, void *obj, int id, int arg);
 /* Set keepPos to pos. */
 void func_0026E7A8(cEm00 *self, const cVec *pos);
 
+/* Pin the resource entries the enemy's number needs in the data manager. */
+void func_00207EE0(void *self);
+/* Load the enemy's data for its number; 0 when it fails. */
+int func_00208268(void *self);
+/* Make and set up the cloth pendulum records of the enemies that have cloth. */
+void func_00271410(char *self);
+/* Set the object's alpha mode. */
+void cEm00_setAlphaMode(void *self, char mode);
+void cEm00_setNoLost(cEm00 *self);
+void func_0026EB00(char *self);
+/* While in action 0x211, create the child object 0x3B8 and keep it at 0x730. */
+void Spawner_spawnChild(char *self);
+/* Each hands companion object obj to its parent enemy and attaches it to part idx. */
+void cEm12_SetParent(char *obj, char *parent, int idx);
+void cEm53_SetParent(char *obj, char *parent, int idx);
+void cEm57_SetParent(char *obj, char *parent, int idx);
+void func_00283BE8(char *obj, char *parent, int idx);
+void func_002844C0(char *obj, char *parent, int idx);
+/* As above, with the offset va and rotation vb. */
+void func_0027D1D0(char *obj, char *parent, int idx, float *va, float *vb);
+void func_0027E6B8(char *obj, char *parent, int idx, float *va, float *vb);
+void func_00280BE0(char *obj, char *parent, int idx, float *va, float *vb);
+void func_00282F40(char *obj, char *parent, int idx, float *va, float *vb);
+/* Set the byte at 0x15B0 of obj to 1. */
+void func_002831A0(void *obj);
 /* Set the enemy's timing values for the game level; a1 goes to unk16DC (0026ee40.c). */
 void func_0026EE40(cEm00 *self, int a1, int a2);
 

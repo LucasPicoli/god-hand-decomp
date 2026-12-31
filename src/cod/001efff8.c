@@ -18,7 +18,6 @@
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
 extern void func_001582A0(void *self, void *link, float f12, float f13, int a2, int a3, int t0);
-extern void cParts_setRotationOrder(void *self, int order);
 extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern char D_005E6900[];

@@ -191,4 +191,7 @@ int GetSeqSEBase(void *arg0);
 /* The object in the list whose name, packed low byte first, is name, or 0 (0014fd98.c). */
 void *cObjBaseArray_SearchOM(char *list, long name);
 
+/* Set up the object's two shadow work areas at work from shadowData. */
+void cObjBase_KageInit(struct cObjBase *self, char *work, void *shadowData);
+
 #endif

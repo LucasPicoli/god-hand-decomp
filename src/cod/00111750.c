@@ -356,7 +356,7 @@ void func_0025C5D8(void *a0)
         }
         if (moveMotion(s0) != 0) {
             if (s0->hp <= 0) {
-                if ((s0->flags1644 & 0x800000) != 0) {
+                if ((s0->setData.flags & 0x800000) != 0) {
                     s0->mode = 2;
                     s0->phase = 3;
                     s0->step = 0;

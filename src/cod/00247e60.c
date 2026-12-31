@@ -64,7 +64,7 @@ __attribute__((section(".text.func_00247E60"))) void func_00247E60(cEm00 *self)
             s.unk74 = 0;
             s.unk78 = 0;
             SetEffect(0xBD, 0x19, (cObj *)self, &s, 1, EFFECT_FOLLOW_OWNER);
-            v = cModel_getMeshPtr_14B730(self, &D_0042CAD0);
+            v = cModel_getMeshPtr_14B730(self, D_0042CAD0);
             if (v != 0) {
                 *(int *)(v + 0x380) = *(int *)(v + 0x380) & 0xFFFFFFFE;
             }

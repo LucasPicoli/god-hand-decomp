@@ -8,8 +8,6 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cVec.h"
 
-extern void cParts_setRotationOrder(void *a0, int a1);
-
 __attribute__((section(".text.func_0027DE60")))
 int func_0027DE60(char *a0)
 {

@@ -238,4 +238,7 @@ void cWorldLight_startFade(cWorldLight *self, int slot, short frames);
 /* Reset the lights (002d6f40.c). */
 void func_002D6F40(cWorldLight *self);
 
+/* Add the three lights of the Satan fight; key is the owner key they carry. */
+void cWorldLight_Init_SatanLight(cWorldLight *self, int key);
+
 #endif

@@ -7,6 +7,7 @@
 #include "godhand/rand.h"
 #include "godhand/StreamBuf.h"
 #include "godhand/CurveKey.h"
+#include "godhand/cEmManage.h"
 
 extern int func_002D3210(StreamBuf *rec);
 extern int func_001361A0(void *a0, void *hit);
@@ -52,19 +53,11 @@ int KeyRec_findSegment(void *owner, short key, int n, HermiteKey *rec)
     return i;
 }
 
-/* An object with a signed tick counter at 0x53F. */
-typedef struct TickObj {
-    char unk000[0x53F];
-    signed char tick;                   /* 0x53F */
-} TickObj;
-
-
-
 /* Draw a limit in 0..maxVal-1. One call in four resets the tick first. Once
  * the tick has reached the limit, reset it and return 1; otherwise count it
  * up and return 0. */
 __attribute__((section(".text.TickObj_stepToLimit")))
-int TickObj_stepToLimit(TickObj *self, unsigned int maxVal)
+int TickObj_stepToLimit(cEmManage *self, unsigned int maxVal)
 {
     unsigned char limit = irand() % maxVal;
 

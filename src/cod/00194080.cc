@@ -13,8 +13,6 @@ extern "C" {
 #include "godhand/cObjBase.h"
 #include "godhand/espSys.h"
 
-extern void espSys_effDataRegist(void *self, int id, void *data);
-
 /* cOm1f's setup: a give box and a take box on part 2, 120 hit points, a solid
  * sphere on part 2, layer 0x42 hidden, parts 3..8 detached, set type 0,
  * effect data 0x177 registered and an effect started, state bytes cleared.

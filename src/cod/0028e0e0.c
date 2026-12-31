@@ -10,10 +10,7 @@
 #include "godhand/globals.h"
 #include "godhand/cModelFn.h"
 
-extern void espSys_effDataRegist(void *sys, int no, void *data);
 extern int cModel_setupFromPack(void *self);
-extern void cParts_setRotationOrder(void *m, int order);
-extern void cObjBase_KageInit(void *a, void *b, void *c);
 
 #define EM_SETUP_COPY   0x1510      /* the room entry is kept here */
 #define EM_SETUP_EFF    0xD7
@@ -108,7 +105,8 @@ int cEma6_setupFromRoomEntry(char *self, SET_EM_DATA *data, int arg)
     *(unsigned int *)(self + 0x258) |= 0x80000000;
     cParts_setRotationOrder(self, 4);
     *(char *)(self + 0x531) = 0;
-    cObjBase_KageInit(self, self + 0x670, D_003C3F68);
+    /* (cObjBase *): the record starts with cObjBase's fields */
+    cObjBase_KageInit((cObjBase *)self, self + 0x670, D_003C3F68);
     SetEffect(EM_SETUP_EFF, 1, self, 0, -1, -1);
     *(int *)(self + 0x1550) = 0;
     return 1;

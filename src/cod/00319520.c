@@ -3,7 +3,6 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cCamManager.h"
 
-extern void cParts_setRotationOrder(void *a0, int a1);
 extern void VecRotVec(void *a0, void *a1, void *a2, int a3);
 
 /* sn-2.95.3-136 matched TU. */

@@ -10,8 +10,6 @@ extern "C" {
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cModelFn.h"
 
-extern void cParts_setRotationOrder(char *arg0, int arg1);
-
 /* This unit's view of the NPC enemy (no class name in retail). */
 typedef struct EmNpcView {
     CGAMEOBJ_FIELDS                     /* 0x000..0x5AC */

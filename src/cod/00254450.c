@@ -422,7 +422,7 @@ void cEm00_hitReaction(void *a0)
                     self->step = 0;
                     self->phase = 2;
                     self->stepArg = 0;
-                } else if (self->flags1644 & 0x800000) {
+                } else if (self->setData.flags & 0x800000) {
                     self->step = 0;
                     self->mode = 2;
                     self->phase = 3;
@@ -450,7 +450,7 @@ void cEm00_hitReaction(void *a0)
                     self->step = 0;
                     self->phase = 2;
                     self->stepArg = 0;
-                } else if (self->flags1644 & 0x800000) {
+                } else if (self->setData.flags & 0x800000) {
                     self->step = 0;
                     self->mode = 2;
                     self->phase = 3;

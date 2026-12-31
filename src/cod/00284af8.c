@@ -22,8 +22,6 @@
 
 extern int setMotionInfo(cObjBase *self, char *motion, SEQ_DATA_HEADER_1 *seqData, unsigned int blendLen,
                          float step, float start, int flags);
-extern void cParts_setRotationOrder(char *arg0, int arg1);
-extern void cObjBase_KageInit(cObjBase *self, char *work, void *shadowData);
 extern char D_00448A08[];               /* "z_mask00" */
 extern char D_00448A18[];               /* "z_mask01" */
 extern char D_00448A28[];               /* "RH_00" */
