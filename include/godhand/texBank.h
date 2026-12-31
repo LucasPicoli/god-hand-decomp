@@ -48,7 +48,8 @@ typedef char ImageUpPkt_dst_check[(int)&((ImageUpPkt *)0)->u.r.bitbltbufDst == 0
 typedef char ImageUpPkt_endTag_check[(int)&((ImageUpPkt *)0)->endTag == 0x7C ? 1 : -1];
 typedef char ImageUpPkt_size_check[sizeof(ImageUpPkt) == 0xC0 ? 1 : -1];
 
-/* The image upload list: a count, then one slot per upload holding a packet for each frame buffer. */
+/* The image upload list: a count, then one slot per upload with a packet
+ * for each frame buffer. */
 typedef struct ImageUpList {
     char unk00[0x3C];
     int num;                            /* 0x3C uploads queued (lw at 0x150DF8) */
@@ -58,7 +59,8 @@ typedef struct ImageUpList {
 typedef char ImageUpList_num_check[(int)&((ImageUpList *)0)->num == 0x3C ? 1 : -1];
 typedef char ImageUpList_slot_check[(int)&((ImageUpList *)0)->slot == 0x40 ? 1 : -1];
 
-/* Queue one image or CLUT upload from blk. mode 0 adds dbp to the copied TBP; mode 1 writes dbp | 0x10000. */
+/* Queue one image or CLUT upload from blk. mode 0 adds dbp to the copied TBP;
+ * mode 1 writes dbp | 0x10000. */
 int func_00150DC8(ImageUpList *list, TexUpBlock *blk, int dbp, int mode, int kind);
 
 #endif
