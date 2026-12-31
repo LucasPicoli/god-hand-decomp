@@ -2848,6 +2848,7 @@ ColiseumBattle_UpdateCountdown = 0x001EFD70; // type:func
 ColiseumBattle_PlCtrlOff = 0x001EFE70; // type:func
 func_001EFED0 = 0x001EFED0; // type:func
 GiveOwner_createGiveVolumes = 0x001EFFF8; // type:func
+func_001F00E8 = 0x001F00E8; // type:func
 NamedHit_applyLevel = 0x001F0360; // type:func
 ColiseumBattle_findNearEnemy = 0x001F03E8; // type:func
 NoOp_1F0490 = 0x001F0490; // type:func
