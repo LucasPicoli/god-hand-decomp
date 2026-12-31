@@ -12,7 +12,6 @@ extern void func_002A9C90(cHeatSys *self, float range);
 extern void cModel_ScrollTexture(cObjSimple *self, float dt);
 extern void cObjSimple_FollowParent(cObjSimple *self);
 extern void cObjSimple_MoveBust(cObjSimple *self);
-extern void cObjSimple_MoveRing(cObjSimple *self);
 
 /* Clear the gauge, then size it for the player and set the lv 1 threshold. */
 __attribute__((section(".text.cHeatSys_Initialize")))
