@@ -39,4 +39,8 @@ int cTaskManager_execute(cTaskManager *self, void (*fn)(void), int pri);
  * task runs or index is TASKMGR_NONE. */
 void func_002D5440(cTaskManager *self, int index);
 
+/* Visit every task record: make it the current one and run the step for each whose attr bits
+ * cover the manager's flags. */
+void cTaskManager_runAllMatching(cTaskManager *self);
+
 #endif

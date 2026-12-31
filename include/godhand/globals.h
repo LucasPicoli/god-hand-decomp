@@ -184,6 +184,10 @@ extern PinnedEnt *D_003C3CC4;
 extern unsigned char D_003C3CC8;        /* buffer base: FRAME fbp (0x30BAA0), TEX0 tbp (0029f7d8) */
 extern unsigned char D_003C3CC9;        /* its pixel format */
 extern void *D_00752C38[];               /* two buffers for the pinned data */
+/* Timer 1 ticks the main loop subtracts each frame (0x30AD20). */
+extern int D_00752CE4;
+/* Run the global constructors once (0031db50.c). */
+void __main(void);
 extern int D_003C3CCC;
 extern unsigned char D_003C3CD8;        /* texture v shift per field, 1/16 texel */
 extern int D_003C3CF4;

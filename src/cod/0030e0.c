@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "godhand/gameWork.h"
 #include "godhand/cTaskManager.h"
+#include "godhand/vblank.h"
 
 /* ── 5 × accessor void stubs (jr $ra; nop — matched) ──────────────────── */
 

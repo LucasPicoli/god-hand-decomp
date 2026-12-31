@@ -5,6 +5,7 @@
 #include "godhand/gsPacket.h"
 #include "godhand/drawQueue.h"
 #include "godhand/globals.h"
+#include "godhand/vblank.h"
 
 /* Build and queue the screen effect's packet; nothing when no packet room is left. */
 __attribute__((section(".text.func_0030DAD8")))

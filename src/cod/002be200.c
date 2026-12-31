@@ -1,4 +1,5 @@
 #include "godhand/cDvd.h"
+#include "godhand/padWork.h"
 extern void func_0031A808(void *);
 
 __attribute__((section(".text.func_002BE200")))

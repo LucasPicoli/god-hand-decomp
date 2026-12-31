@@ -1,9 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/libgraph.h"
 
 extern void cSndSeVoice_Stop(void *node);
-extern void cSnd_update(void *this);
-extern void sceGsSyncV(int a);
 extern void cSnd_resetAll(void *this);
 extern void cSndMemHeap_Close(void *a);
 extern void AIXP_Finish(void);
@@ -59,7 +58,8 @@ void func_002CA040(void *this) {
     func_002CB070(this);
     func_00375050(0, 0);
     while (SdeIssEndCheck() == 1) {
-        cSnd_update(this);
+        /* (cSnd *): this is the sound manager as bytes. */
+        cSnd_update((cSnd *)this);
         sceGsSyncV(0);
     }
     cSnd_resetAll(this);

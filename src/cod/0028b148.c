@@ -2,6 +2,7 @@
 #include "godhand/cScenario.h"
 #include "godhand/cNode.h"
 #include "godhand/mtx.h"
+#include "godhand/vblank.h"
 
 extern char D_0044A408[];
 extern int cTaskManager_execute_2D54F0(cTaskManager *task, void *entry, void *arg, int slot);

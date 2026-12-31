@@ -127,6 +127,9 @@ typedef struct sceGsGParam {
 } __attribute__((aligned(8))) sceGsGParam;
 typedef char sceGsGParam_size_check[sizeof(sceGsGParam) == 0x10 ? 1 : -1];
 
+/* Wait for the next vblank; mode is not read. Returns the GS FIELD bit. */
+int sceGsSyncV(int mode);
+
 int sceGsSetDefDrawEnv(sceGsDrawEnv1 *draw, short psm, short w, short h, short ztest, short zpsm);
 void sceGsSetHalfOffset(sceGsDrawEnv1 *draw, short centerx, short centery, short halfoff);
 /* sceGsSetHalfOffset for context 2's xyoffset2. */

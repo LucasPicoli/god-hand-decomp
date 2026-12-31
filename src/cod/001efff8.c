@@ -26,7 +26,6 @@ extern void sceDmaReset(int a0);
 extern void func_0030ABD8(void);
 extern void sceGsResetPath(void);
 extern void sceGsResetGraph(int mode, int inter, int omode, int ffmode);
-extern void sceGsSyncV(int mode);
 extern void cDvd_init(void *dvd);
 extern void func_002C9D20(void *snd);
 extern void SlotIds_sendSetup(void *card);
