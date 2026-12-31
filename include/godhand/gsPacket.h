@@ -12,6 +12,7 @@
 #define GS_RGBAQ      0x01
 #define GS_ST         0x02
 #define GS_UV         0x03
+#define GS_XYZF2      0x04
 #define GS_XYZ2       0x05
 #define GS_TEX0_1     0x06
 #define GS_TEX0_2     0x07
@@ -30,6 +31,7 @@
 #define GS_ALPHA_2    0x43
 #define GS_TEST_1     0x47
 #define GS_TEST_2     0x48
+#define GS_PABE       0x49
 #define GS_FRAME_2    0x4D
 #define GS_ZBUF_1     0x4E
 #define GS_ZBUF_2     0x4F
@@ -78,8 +80,20 @@ typedef struct GsAd {
 #define GS_ZTST_ALWAYS  1               /* TEST's ZTST: every pixel passes */
 #define GS_ZTST_GEQUAL  2               /* TEST's ZTST: pixels with Z >= the buffer's pass */
 
+/* PRIM's value (the field names are ps2sdk's). */
+#define GS_SET_PRIM(prim, iip, tme, fge, abe, aa1, fst, ctxt, fix) \
+    ((unsigned long)(prim) | ((unsigned long)(iip) << 3) | ((unsigned long)(tme) << 4) | \
+     ((unsigned long)(fge) << 5) | ((unsigned long)(abe) << 6) | ((unsigned long)(aa1) << 7) | \
+     ((unsigned long)(fst) << 8) | ((unsigned long)(ctxt) << 9) | ((unsigned long)(fix) << 10))
+#define GS_PRIM_SPRITE  6
+
 /* The GS window coordinate of the screen's horizontal centre. */
 #define GS_WINDOW_CENTER  0x800
+
+/* Fields of a packet's DMA tag and GIF tag */
+#define DMATAG_END    0x70000000        /* id "end"; the low bits are the quadword count */
+#define GIFTAG_EOP    0x8000
+#define GIFTAG_NREG1  (1UL << 60)
 
 extern int D_003C1180;                  /* screen width */
 extern int D_003C118C;                  /* screen height */

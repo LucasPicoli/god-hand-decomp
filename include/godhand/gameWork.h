@@ -7,6 +7,8 @@
 #ifndef GODHAND_GAMEWORK_H
 #define GODHAND_GAMEWORK_H
 
+#include "godhand/libgraph.h"
+
 #define GAMEWORK_HIDE_UI_BIT    3           /* flags: the displays draw nothing */
 #define GAMEWORK_PLAYER_READY   0x00010000  /* flags: the player object exists */
 #define GAMEWORK_SKIP_PKT_1_3   0x02000000  /* flags: packets 1-3 left out of the chain */
@@ -62,13 +64,10 @@ typedef struct GameWork {
     char pad1F4[0x210 - 0x1F4];
     int frame;                  /* 0x210 bit 0 picks the packet buffer */
     int field;                  /* 0x214 GS CSR FIELD bit, latched at each vblank */
-    char pad218[0x270 - 0x218];
-    unsigned long long bgA : 15;     /* 0x270 background mode, 0x10 or 0x16 (Set_bg_mode) */
-    unsigned long long : 49;
-    char pad278[0x3E0 - 0x278];
-    unsigned long long bgB : 15;     /* 0x3E0 the same mode in the second packet buffer */
-    unsigned long long : 49;
-    char pad3E8[0x550 - 0x3E8];
+    char pad218[0x220 - 0x218];
+    sceGsDBuffDc db;            /* 0x220 the display's double buffer (sceGsSwapDBuff, 0x30CB10);
+                                 * the NLOOP of its GIF tags at 0x270 and 0x3E0 is the background
+                                 * mode, 0x10 or 0x16 (Set_bg_mode) */
     EffDataHdr *effData;        /* 0x550 effect data file */
     void *sysData;              /* 0x554 system data file */
     void *langData;             /* 0x558 language data file */
@@ -126,6 +125,7 @@ typedef struct GameWork {
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
     char pad610[0x620 - 0x610];
 } GameWork;                     /* 0x620 */
+typedef char GameWork_effData_check[(int)&((GameWork *)0)->effData == 0x550 ? 1 : -1];
 typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 
 extern GameWork D_007474A0;

@@ -2,7 +2,7 @@
  * and swap the GS double buffer. */
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
-extern void func_0030B870(int a0);
+#include "godhand/vblank.h"
 extern int sceGsSwapDBuff(void *db, int field);
 extern void func_0030CB30(void);
 
