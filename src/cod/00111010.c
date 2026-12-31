@@ -8,9 +8,9 @@
 #include "godhand/pl00Step.h"
 #include "godhand/player.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cHeatSys.h"
 
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
-extern void cHeatSys_SetHeatMode(void *a0, int a1);
 
 __attribute__((section(".text.func_00114120")))
 void func_00114120(void *a0)
@@ -51,7 +51,7 @@ void func_00114120(void *a0)
     if (s1->seqFlags & 1) {
         char *hs = (char *)&D_005CB000;
         if (*(unsigned char *)(hs + 0x10) == 0) {
-            cHeatSys_SetHeatMode(hs, 1);
+            cHeatSys_SetHeatMode(&D_005CB000, 1);
             *(int *)((char *)s1 + 0x15F4) = (*(int *)((char *)s1 + 0x15F4) | 0x10) & ~0x20;
             CallWithAndClearField698_12AC28(s1);
             func_0012B928(s1);

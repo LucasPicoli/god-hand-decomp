@@ -32,13 +32,11 @@ void SetActionKickBomb(void)
 }
 
 __attribute__((section(".text.SetActionStamp")))
-void SetActionStamp(void *arg)
+void SetActionStamp(cGameObj *target)
 {
-    char *s0;
     pl00 *r;
     cEmManage *g;
 
-    s0 = (char *) arg;
     r = (pl00 *)Getplayer(); /* (pl00 *): the player is a pl00, which starts with a cGameObj */
     if (r->base.hp > 0) {
         if (Obj0000_IsSet_Field_15F4_Bit_400000_10B698(r) == 0) {
@@ -46,7 +44,7 @@ void SetActionStamp(void *arg)
             if (g->slotWait <= 0) {
                 if (cEmManage_CkPlCatched(g) == 0) {
                     /* (int): the callee takes the address as an int */
-                    cActionButton_set(&D_00568288, 0xA, 0x4, 0, func_002DBCA0, (int)s0, 0);
+                    cActionButton_set(&D_00568288, 0xA, 0x4, 0, func_002DBCA0, (int)target, 0);
                 }
             }
         }

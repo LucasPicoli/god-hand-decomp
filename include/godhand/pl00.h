@@ -68,7 +68,8 @@ typedef struct pl00 {
     cVec unk630;                        /* 0x630 func_0012A578 scales the player's offset from this point */
     cGameObj *held;                     /* 0x640 the object the player holds, 0 while none */
     char unk644[4];
-    signed char unk648;                 /* 0x648 set to 0x14 while an object is held; read signed (lb) */
+    signed char unk648;                 /* 0x648 set to 0x14 while an object is held, 0x3C by
+                                         * func_00123938 (0x123CA8); read signed (lb) */
     unsigned char unk649;               /* 0x649 */
     char unk64A[0x650 - 0x64A];
     cVec clothCarry;                    /* 0x650 how far something moved the player:
@@ -93,7 +94,8 @@ typedef struct pl00 {
     cGameObj *unk69C;                   /* 0x69C copied into sub698 */
     struct cOmThrow *sub6A0;            /* 0x6A0 the object the player carries to throw; while set,
                                          * func_0012A108 offers no bomb */
-    char unk6A4[4];
+    cGameObj *unk6A4;                   /* 0x6A4 what the player can pick up: func_0012B328's
+                                         * result (0x124364) */
     cGameObj *sub6A8;                   /* 0x6A8 */
     char unk6AC[0x1588 - 0x6AC];
     float unk1588;                      /* 0x1588 */
@@ -193,8 +195,8 @@ int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self);
 int Obj0000_IsSet_Field_15F4_Bit_100000_12CA48(pl00 *self);
 /* 1 when bit 0x1000000 of the flag word at 0x15F4 is set, else 0. */
 int Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8(pl00 *self);
-/* Spend heat gauge through cHeatSys and switch to heat mode when the flags
- * allow; nonzero when it switched. a0 is the player. */
+/* Choose the player's (a0) next action from the pad and switch to it (00123938.c); 1 when it
+ * switched or cEm00_startRoomHitAim took over, else 0. */
 int func_00123938(void *a0, int a1);
 /* Pick the enemy the player (obj) catches: kind selects the ranges and angles
  * tried in order; returns 1 and sets unk648 when one is found. obj stays

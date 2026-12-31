@@ -38,6 +38,17 @@ extern cGameObj *CreateObj(int kind, int dataId);
 extern void cHeatSys_UpdateHeatMax(cHeatSys *self, float max);
 extern void cHeatSys_SetHeatGage(cHeatSys *self, float heat);
 
+struct cEm00;
+struct cOmWeapon;
+int cEm00_startRoomHitAim(struct cEm00 *self);
+void cEm00_startJumpSetup(struct cEm00 *self);
+int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target);
+void func_00129CC8(pl00 *self);
+void func_0012A108(pl00 *self);
+struct cOmWeapon *func_0012A610(cGameObj *self);
+cGameObj *func_0012B328(cGameObj *self);
+int IsSpecialConditionMet_12C758(char *a0);
+
 /* Put the player at the start point and reset the camera (0031c5c0.c). */
 void func_0031C5C0(void);
 

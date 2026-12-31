@@ -7,10 +7,10 @@
 #include "godhand/effectPos.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
+#include "godhand/cHeatSys.h"
 
 /* sn-2.95.3-136 matched TU. */
 
-extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 extern void cOmWeapon_kickOff(int a0);
 
 __attribute__((section(".text.func_00123460")))
@@ -53,7 +53,7 @@ void func_00123460(void *arg)
                 if (f1 & 0x80000) {
                     g = g * 0.25f;
                 }
-                cHeatSys_SubHeatGage(h, 1, g * s0->speedRate);
+                cHeatSys_SubHeatGage(&D_005CB000, 1, g * s0->speedRate);
             }
         }
     }

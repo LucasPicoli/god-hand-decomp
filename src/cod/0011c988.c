@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
-extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -36,6 +35,7 @@ extern int cHeatSys_SubHeatGage(void *a0, int a1, float f12);
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 #include "godhand/player.h"
+#include "godhand/cHeatSys.h"
 
 __attribute__((section(".text.func_0011C988")))
 void func_0011C988(void *a0)

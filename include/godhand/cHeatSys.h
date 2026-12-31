@@ -39,4 +39,12 @@ float cHeatSys_GetHeatRatio(cHeatSys *self);
 /* lv recomputed: 1 once cur reaches threshold, else 0; stored and returned. */
 int cHeatSys_GetHeatLv(cHeatSys *self);
 
+/* Store mode and put the floor at cur - threshold (not below 0); a nonzero mode also kills the
+ * player's effect kind 3 (002a9ad0.c). */
+void cHeatSys_SetHeatMode(cHeatSys *self, unsigned char mode);
+
+/* Take amount from the gauge, not below floor. With check set, 1 when cur is then at the floor;
+ * else 0 (002a9ad0.c). */
+int cHeatSys_SubHeatGage(cHeatSys *self, int check, float amount);
+
 #endif

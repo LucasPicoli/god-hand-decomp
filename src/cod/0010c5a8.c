@@ -8,10 +8,10 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cModelFn.h"
+#include "godhand/player.h"
 
 extern float D_003BD484;
 extern void Add_nullspeedDir(cObjBase *self, float yaw);
-extern void cEm00_startJumpSetup(cEm00 *self);
 extern void Obj0000_Clear_Fields_640_648_124E58(char *a0);
 
 /* The player's run step. Every frame hp is kept at 1 or more and clothPush is

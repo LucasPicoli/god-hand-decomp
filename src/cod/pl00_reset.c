@@ -9,8 +9,8 @@
 #include "godhand/pl00Fn.h"
 #include "godhand/cModelFn.h"
 #include "godhand/player.h"
+#include "godhand/cHeatSys.h"
 extern void func_001CF3A8(void *a0);
-extern void cHeatSys_SetHeatMode(void *a0, int a1);
 
 __attribute__((section(".text.pl00_reset")))
 void pl00_reset(void *a0)
