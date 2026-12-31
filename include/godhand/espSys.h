@@ -348,10 +348,14 @@ typedef struct EspJitterNode {
     int atTarget;                       /* 0x2B0 data->u.jitter.atTarget */
     unsigned int seed;                  /* 0x2B4 */
     float range;                        /* 0x2B8 |data->ofsX| */
-    float rangeY;                       /* 0x2BC |data->ofsY|, stored and not read here */
+    float rangeY;                       /* 0x2BC |data->ofsY|; EspJitterNode_placeGrid reads it
+                                         * (lwc1 at 0x2F3208) */
 } EspJitterNode;
 
 int func_002F6CF8(EspJitterNode *self);
+/* Place the jitter node on a grid along the view line, then put it back
+ * (method-table word at 0x44EFCC). */
+void EspJitterNode_placeGrid(EspJitterNode *self);
 
 /* A node that swings: the sine of angle[0] and the cosines of angle[1] and angle[2], times
  * amp and data->swingSize, are its offset from its path (func_002FD610). The name is our
