@@ -15,6 +15,7 @@
 #include "godhand/cDamageGive.h"
 
 struct cEm00;
+struct cModelNode;
 
 /* Entry 12 of the table at 0x214 (offset 0x60) is setSuspend. */
 #define PL00_VT_SETSUSPEND  12
@@ -37,7 +38,9 @@ typedef struct pl00 {
     unsigned short comboSet;            /* 0x5E2 combo set */
     unsigned short comboTicks;          /* 0x5E4 cleared when a combo starts */
     unsigned short comboStage;          /* 0x5E6 cleared when a combo starts */
-    char unk5E8[0x5F2 - 0x5E8];
+    int unk5E8;                         /* 0x5E8 set to 0x72 at setup (0x108944) */
+    int unk5EC;                         /* 0x5EC set to 0x72 at setup (0x10893C) */
+    char unk5F0[0x5F2 - 0x5F0];
     unsigned short unk5F2;              /* 0x5F2 style: func_001269E0 picks each motion's records by it */
     int unk5F4;                         /* 0x5F4 hits raise it; 0x82 knocks down (0x109F68) */
     int unk5F8;                         /* 0x5F8 frames; unk5F4 clears at 0 (0x108D1C) */
@@ -67,7 +70,7 @@ typedef struct pl00 {
     char unk629[0x630 - 0x629];
     cVec unk630;                        /* 0x630 func_0012A578 scales the player's offset from this point */
     cGameObj *held;                     /* 0x640 the object the player holds, 0 while none */
-    char unk644[4];
+    int unk644;                         /* 0x644 cleared at setup (0x1088D4) */
     signed char unk648;                 /* 0x648 set to 0x14 while an object is held, 0x3C by
                                          * func_00123938 (0x123CA8); read signed (lb) */
     unsigned char unk649;               /* 0x649 */
@@ -86,8 +89,10 @@ typedef struct pl00 {
                                          * pWindSin, times 0.8 plus the sine of
                                          * the joint's wind phase (0x104840) */
     struct cDamageTake *damage;         /* 0x678 the hit the player took this frame, 0 if none */
-    int unk67C[3];                      /* 0x67C the collision ids of the hit at 0x678 (0x1093C8) */
-    char unk688[0x690 - 0x688];
+    int unk67C[4];                      /* 0x67C ids of the take's four spheres (0x108238 to
+                                         * 0x108338); func_00108AB0 switches the first three
+                                         * (0x1093C8) */
+    cGameObj *jacket;                   /* 0x68C object 0x101, hung on part 0x11 (0x108068) */
     struct cEm00 *unk690;               /* 0x690 an enemy; func_00262AA8 compares it with the enemy it runs for */
     struct cEm00 *unk694;               /* 0x694 the enemy that has caught the player (cEmManage_SetPlCatched) */
     cGameObj *sub698;                   /* 0x698 */
@@ -97,7 +102,14 @@ typedef struct pl00 {
     cGameObj *unk6A4;                   /* 0x6A4 what the player can pick up: func_0012B328's
                                          * result (0x124364) */
     cGameObj *sub6A8;                   /* 0x6A8 */
-    char unk6AC[0x1588 - 0x6AC];
+    char unk6AC[0x6B0 - 0x6AC];
+    char shadowWork[2][0x750];          /* 0x6B0 cObjBase_KageInit's two shadow work areas
+                                         * (0x108098) */
+    struct cModelNode *meshGh;          /* 0x1550 mesh GH_00, 0 in costumes 1, 3, 5 and 7 */
+    struct cModelNode *meshRh[4];       /* 0x1554 meshes RH_00 to RH_03 */
+    struct cModelNode *meshLh[4];       /* 0x1564 meshes LH_00 to LH_03 */
+    struct cModelNode *meshGha;         /* 0x1574 mesh GHA_00 */
+    char unk1578[0x1588 - 0x1578];
     float unk1588;                      /* 0x1588 */
     char unk158C[0x4];
     cVec unk1590;                       /* 0x1590 where the player was on the walk step's last
@@ -163,6 +175,38 @@ typedef char pl00_chk_694[((int)&((pl00 *)0)->unk694 == 0x694) ? 1 : -1];
 typedef char pl00_chk_15C4[((int)&((pl00 *)0)->unk15C4 == 0x15C4) ? 1 : -1];
 typedef char pl00_chk_161C[((int)&((pl00 *)0)->unk161C == 0x161C) ? 1 : -1];
 typedef char pl00_chk_1684[((int)&((pl00 *)0)->unk1684 == 0x1684) ? 1 : -1];
+
+/* Names in the player's pack: the model "MD", the texture "TM3", "T3L" or "T32" (tried in that
+ * order), and the meshes "GH_00", "GHA_00", "RH_00" to "RH_03", "LH_00" to "LH_03", "cort",
+ * "L_arm", "GHA_01", "ZglabR" and "ZglabL". */
+extern char D_0041B808[];
+extern char D_0041B810[];
+extern char D_0041B818[];
+extern char D_0041B820[];
+extern char D_0041B828[];
+extern char D_0041B830[];
+extern char D_0041B838[];
+extern char D_0041B840[];
+extern char D_0041B848[];
+extern char D_0041B850[];
+extern char D_0041B858[];
+extern char D_0041B860[];
+extern char D_0041B868[];
+extern char D_0041B870[];
+extern char D_0041B878[];
+extern char D_0041B880[];
+extern char D_0041B888[];
+extern char D_0041B890[];
+extern char D_0041B898[];
+/* 000000.c; returns 1 and does not read self. Passing no argument, func_00107F58 has 2 words
+ * differing (of 726), at 0x107F60. */
+int cPlBase_Initialize(pl00 *self);
+/* Hang the jacket object obj on parent's part `part` (00100ed8.c). */
+void pl01__SetParent(cGameObj *obj, cGameObj *parent, int part);
+/* Make the paper object, 0x376, in sub6A8 unless there is one (0012c8d8.c). */
+void pl00_setPaper(pl00 *self);
+/* Set the player up: model, jacket, collision and damage volumes, meshes and starting state. */
+int func_00107F58(pl00 *self);
 
 /* Release the object the player holds (held, 0x640) when the hold count at
  * 0x648 has run out, or by the object's actorId (0x2FE): for ids 0x200..0x2FF

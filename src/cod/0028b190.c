@@ -11,8 +11,8 @@
 #include "godhand/gameWork.h"
 #include "godhand/cModelFn.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/pl00.h"
 
-extern void pl01__SetParent(void *a0, void *a1, int a2);
 extern char D_00448F38[];               /* "RH_00" */
 extern char D_00448F40[];               /* "RH_01" */
 extern char D_00448F48[];               /* "RH_02" */

@@ -25,14 +25,6 @@
 #include "godhand/cVec.h"
 #include "godhand/sceVu0.h"
 
-/* The room's area byte. A helper taking the block's address: retail forms &D_007474A0
- * and reads 0x5B1 from it (0x2023EC, 0x202A20, 0x206F5C); with ROOM_AREA(D_007474A0.room) at
- * every site, 5878 for 5891 instructions. */
-static __inline__ int gameWork_roomArea(GameWork *w)
-{
-    return ROOM_AREA(w->room);
-}
-
 /* The inline helpers below are our guess. Retail puts every case's vector and child count in one
  * slot, sp+0x80 (sw 0x204E60, 0x204E80), as gcc 2.95 does for locals of inline functions. */
 
