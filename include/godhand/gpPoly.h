@@ -89,6 +89,26 @@ typedef struct GpTexSpritePkt {
 } GpTexSpritePkt;                       /* 0x250 */
 typedef char GpTexSpritePkt_size_check[sizeof(GpTexSpritePkt) == 0x250 ? 1 : -1];
 
+/* The flat sprite packet: the drawing environment and one GIF list of the
+ * colour and the two corners with their texel positions. */
+typedef struct GpFlatSpritePkt {
+    unsigned long dmaTag;               /* 0x00 */
+    unsigned int vifFlush;              /* 0x08 */
+    unsigned int vifDirect;             /* 0x0C */
+    unsigned long envTag[2];            /* 0x10 */
+    GsAd test;                          /* 0x20 */
+    unsigned long primTag[2];           /* 0x30 */
+    GsAd rgbaq;                         /* 0x40 */
+    GsAdSt st0;                         /* 0x50 */
+    GsAd xyz0;                          /* 0x60 */
+    GsAdSt st1;                         /* 0x70 */
+    GsAd xyz1;                          /* 0x80 */
+    unsigned long endTag;               /* 0x90 */
+    unsigned int endVifFlush;           /* 0x98 */
+    unsigned int endVifNop;             /* 0x9C */
+} GpFlatSpritePkt;                      /* 0xA0 */
+typedef char GpFlatSpritePkt_size_check[sizeof(GpFlatSpritePkt) == 0xA0 ? 1 : -1];
+
 /* Assembly (0x15C410): builds and queues a textured fan of the n vertices v; s[i] and t[i] are
  * vertex i's ST data (0x15C6F4, 0x15C440, 0x15C7E0..0x15C80C). Returns the packet, or 0. The
  * parameters are as func_00146328 passes them. */
