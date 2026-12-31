@@ -29,6 +29,9 @@ extern char D_00752D80[];
 /* The end-of-frame display: builds that packet (0030b870.c); half != 0 draws one field. */
 void func_0030B870(int half);
 
+/* The game's main: _start calls it (0x100238) and passes $v0 on (0x100240). */
+int Game_run(void);
+
 /* Boot and frame helpers the main loop calls. */
 void Obj30E0_NoOp_E538(void);
 void Obj30E0_NoOp_E540(void);
