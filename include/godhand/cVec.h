@@ -131,6 +131,20 @@
         VU0_SQC2_MEM(4, &ret_, 0);                              \
     }
 
+/* a - b; as CVEC_SUB_SPLIT, with b's address formed first: in func_0022E9E8 retail loads b (pos)
+ * at 0x22EAB4 and forms a at 0x22EAB8, ahead of the zero store (0x22EABC). With CVEC_SUB_SPLIT,
+ * 4 words differ (of 812). */
+#define CVEC_SUB_SPLIT_BOUND(a, b)                              \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+        cVec *a_ = (a);                                         \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a_, b_);                     \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+    }
+
 /* a + b; (operator+ into the return slot, for a caller that reads ret_) */
 #define CVEC_ADD(a, b)                                          \
     {                                                           \
