@@ -8,9 +8,7 @@
 #include "godhand/cObjBase.h"
 
 extern void func_001E6ED8(Slot2 *a0, int a1, int a2);
-extern void Slot2_setLineMark(Slot2 *a0, int a1, int a2);
 extern void func_001E8E48(void *a0, void *a1);
-extern void func_001E6C80(Slot2 *a0, int a1, int a2);
 
 /* Slot2 payout stage, first line prize: pay out coin by coin until a button
  * is pressed or the coins run out. */

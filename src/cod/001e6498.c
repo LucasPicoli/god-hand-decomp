@@ -10,7 +10,6 @@
 #define PAD_SKIP_BUTTONS     0xF00000000L
 
 extern void func_001E6ED8(Slot2 *self, int on, int lit);
-extern void func_001E6E10(Slot2 *self, int on, int lit);
 extern int func_001E8E48(void *reel, void *pos);
 
 /* Slot2 payout stage, jackpot line: light the line, then pay out ten gold at a time until a button is pressed or the coins run out. */

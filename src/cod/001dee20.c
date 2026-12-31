@@ -132,7 +132,7 @@ void func_001E6870(Slot2 *self, float *a1, float *a2) {
 
 
 __attribute__((section(".text.func_001E6910")))
-void func_001E6910(void) {
+void func_001E6910(Slot2 *self) {
     cCamManager_setPlCamera(&D_00463050, 0);
 }
 

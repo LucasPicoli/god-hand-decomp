@@ -11,7 +11,6 @@
 #include "godhand/cMessDrawFontCode.h"
 #include "godhand/CustomIDPanel.h"
 
-extern void Slot2_Execute(void);
 extern void *cMessage_getRubyAddr(void *mgr, int id);
 extern void cMessDrawFont_setBodyData(cMessDrawFont *a0, void *a1, void *a2, void *a3);
 extern void cMessDrawFont_setRubyData(cMessDrawFont *a0, void *a1, void *a2);
