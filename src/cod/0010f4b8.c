@@ -13,7 +13,6 @@
 #include "godhand/cEmManage.h"
 
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
-extern void func_0027D670(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
 __attribute__((section(".text.func_0025B5A8")))
