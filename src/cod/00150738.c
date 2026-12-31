@@ -101,12 +101,12 @@ void cSceAtManager_AtDataReset(cSceAtManager *self, cSceAtUnit *unit)
 
 /* cygnus-2.96 */
 __attribute__((section(".text.cSnd_SetBgmLevel")))
-void cSnd_SetBgmLevel(char *p, float lv, int a, int b, int c)
+void cSnd_SetBgmLevel(cSnd *self, int bank, int reqNo, int weight, float time)
 {
-    *(int *)(p + 0x118) = a;
-    *(int *)(p + 0x11C) = b;
-    *(int *)(p + 0x120) = c;
-    *(float *)(p + 0x124) = lv;
+    self->curBank = bank;
+    self->curReq = reqNo;
+    self->curWt = weight;
+    self->unk124 = time;
 }
 
 __attribute__((section(".text.func_00150738")))

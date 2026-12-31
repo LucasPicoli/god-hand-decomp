@@ -100,10 +100,10 @@ short *func_002D05B8(cSnd *self, int idx) {
 
 /* Set the playback attribute word and apply it. */
 __attribute__((section(".text.cSnd_SetBgmAttr")))
-int cSnd_SetBgmAttr(cSnd *self, int attr)
+void cSnd_SetBgmAttr(cSnd *self, int attr, float time)
 {
     self->bgmAttr = attr;
-    return cSnd_SetBgmFadeOutTimeAll(self);
+    cSnd_SetBgmFadeOutTimeAll(self, time);
 }
 
 /* The table header of a loaded bgm data record, or 0. */
@@ -131,10 +131,10 @@ int cBgmData_IsReadDone(cBgmData *d) {
 
 /* Set the default attribute word and make it current. */
 __attribute__((section(".text.cSnd_SetBgmDefAttr")))
-int cSnd_SetBgmDefAttr(cSnd *self, int attr)
+void cSnd_SetBgmDefAttr(cSnd *self, int attr, float time)
 {
     self->bgmDefAttr = attr;
-    return cSnd_SetBgmAttr(self, attr);
+    cSnd_SetBgmAttr(self, attr, time);
 }
 
 /* Add bits to the default attribute word and to the current one. */

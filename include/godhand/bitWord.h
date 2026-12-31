@@ -53,4 +53,15 @@ static __inline__ int TestBitArray(const unsigned int *bits, unsigned int i)
     return (bits[i >> 5] & (0x80000000U >> (i & 0x1F))) != 0;
 }
 
+/* Set or clear bit i of such an array. */
+static __inline__ void SetBitArray(unsigned int *bits, unsigned int i)
+{
+    bits[i >> 5] |= 0x80000000U >> (i & 0x1F);
+}
+
+static __inline__ void ClrBitArray(unsigned int *bits, unsigned int i)
+{
+    bits[i >> 5] &= ~(0x80000000U >> (i & 0x1F));
+}
+
 #endif /* GODHAND_BITWORD_H */

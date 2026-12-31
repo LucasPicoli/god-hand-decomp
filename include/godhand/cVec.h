@@ -432,6 +432,21 @@
         cVec_copy3(&(d), &ret_);                                \
     }
 
+/* d = *a - *b; as CVEC_SET_SUB_BOUND, with tmp_ read back through a pointer formed first and a
+ * not bound to a local: retail forms &tmp_, b's address and &ret_ before the subtraction (0x2D29D8
+ * to 0x2D29E0 in func_002D22F0). With CVEC_SET_SUB and cVec_copy3, 8 words differ (of 585). */
+#define CVEC_SET_SUB_BOUND_VIA_T(d, a, b)                       \
+    {                                                           \
+        cVec *t_ = &tmp_;                                       \
+        const cVec *b_ = (b);                                   \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, (a), b_);               \
+        VU0_LQC2(4, t_, 0);                                     \
+        VU0_SQC2_MEM(4, r_, 0);                                 \
+        cVec_copy3(&(d), &ret_);                                \
+    }
+
 /* d = *a - *b; as CVEC_SET_SUB, with tmp_ zeroed in a statement of its own (0x1CFF48, 0x1CFF68 in
  * func_001CFE88: a's address is loaded before tmp_'s is formed). */
 #define CVEC_SET_SUB_SPLIT(d, a, b)                             \

@@ -39,6 +39,10 @@ typedef struct cVec cVecQuad __attribute__((aligned(16)));
 #define CSND_BGM_FLAG_ALL_PAUSED        0x100000
 #define CSND_BGM_FLAG_HELD_BACK         0x200000    /* set when a HELD node is brought back */
 #define CSND_BGM_FLAG_ALL_PAUSED_BACK   0x400000    /* set when ALL_PAUSED is brought back */
+/* As func_002D22F0 uses them; the names are ours. */
+#define CSND_BGM_FLAG_AREA_FADED        0x4000      /* faded out by an area (0x2D2798) */
+#define CSND_BGM_MASK_HELD              0x1FF00     /* any of these keeps an area from fading the
+                                                     * node back in (0x2D2AD4) */
 #define CSND_BGM_NODE_FINISHED          2           /* cSndBgmNode.state2 */
 #define CSND_F_BGM_DUCK                 0x400000    /* cSnd.flagsAC: duck the current request */
 
@@ -183,7 +187,7 @@ typedef struct cSnd {
     int f48;                    /* 0x48 */
     char unk4C[4];
     int bgmAttr;                /* 0x50 the BGM attribute word (cSnd_SetBgmAttr) */
-    char unk54[4];
+    int bgmAttrPrev;            /* 0x54 bgmAttr as func_002D22F0 found it (0x2D2338) */
     int bgmDefAttr;             /* 0x58 its default (cSnd_SetBgmDefAttr) */
     char unk5C[4];
     /* Volume scales, each stepped toward its target by func_002CAF28. */
@@ -194,7 +198,7 @@ typedef struct cSnd {
     float scaleTarget[5];       /* 0x74 */
     float scaleStep[5];         /* 0x88 */
     float f9C;                  /* 0x9C fade ratio, 0..1 */
-    char unkA0[4];
+    float unkA0;                /* 0xA0 what scaleStep[0] is set to each frame (0x2D2330) */
     int fA4;                    /* 0xA4 cleared on resume */
     char unkA8[4];
     unsigned int flagsAC;       /* 0xAC */
@@ -240,6 +244,25 @@ typedef char cSndMemHeap_size_check[sizeof(cSndMemHeap) == 0x390 ? 1 : -1];
 typedef char cSnd_size_check[sizeof(cSnd) == 0x3140 ? 1 : -1];
 
 cSndKindEnt *func_002D0B88(unsigned short id);
+/* Set the BGM attribute word; every node gets `time` (cSnd_SetBgmFadeOutTimeAll; 002cf258.c). */
+void cSnd_SetBgmAttr(cSnd *self, int attr, float time);
+/* Set or clear bits of the attribute word; the new word. */
+int cSnd_AddBgmAttr(cSnd *self, int bits);
+int cSnd_ClearBgmAttr(cSnd *self, int bits);
+/* The same for the default word, then for the current one. */
+void cSnd_SetBgmDefAttr(cSnd *self, int attr, float time);
+int cSnd_AddBgmDefAttr(cSnd *self, int bits);
+int cSnd_ClearBgmDefAttr(cSnd *self, int bits);
+void cSnd_SetBgmFadeOutTimeAll(cSnd *owner, float value);
+/* Store the BGM bank, request, weight and fade time (00150738.c). The time comes last: retail
+ * loads the three ints before f12 (0x2D2624 to 0x2D263C). */
+void cSnd_SetBgmLevel(cSnd *self, int bank, int reqNo, int weight, float time);
+/* Set or clear the hit flag of the hit table entries with this id (cSnd.c). */
+void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id);
+/* Set the sequence's level target to level; with now 1, the level too (00373158.c). */
+void SetSequenceBlendWeight_3739A0(void *node, int now, float level);
+/* Step the BGM areas of the hit table (002d22f0.c). */
+void func_002D22F0(cSnd *self);
 /* The BGM attribute word (bgmAttr). */
 int cSnd_GetBgmAttr(cSnd *self);
 /* Row idx of the BGM weight table (shorts), or 0 when no table is loaded. */

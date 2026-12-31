@@ -311,8 +311,7 @@ void cSnd_BgmHitBeSet(cSnd *self, int on, unsigned short id)
 
     if (self->hit == 0)
         return;
-    /* cast: the table starts with its tag, unk00 */
-    if (func_003A5678((const char *)self->hit, D_0044D100) != 0)
+    if (func_003A5678(self->hit->magic, D_0044D100) != 0)
         return;
     if (self->hit->version != 1.3f)
         return;
