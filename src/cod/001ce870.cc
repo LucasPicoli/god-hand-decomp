@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: compiled as plain C, 254 for 253 instructions and the frame is 0x110. */
+/* C++: compiled as plain C, 254 for 253 instructions and the frame is 0x120. */
 extern "C" {
 
 #include "godhand/cOmWeapon.h"
@@ -11,9 +11,16 @@ extern "C" {
 #include "godhand/fpu.h"
 #include "godhand/sceVu0.h"
 
-/* A kicked weapon: aim at a nearby enemy, fly under gravity, and spin part 0. */
-__attribute__((section(".text.func_001CE870")))
-void func_001CE870(cOmWeapon *self)
+/* Phase 0x14 of D_003BDE98 (word 0x3BDF3C). func_001D0340 lets go of the holder
+ * and enters that state (001ad818.c). Step 0 sets a default velocity, looks for
+ * a nearby cEma2, and when one is found aims at a point 1.8 above it (0x1CE8F4
+ * to 0x1CEAF8). Step 0 then takes the XZ length of vel and does not use it
+ * (0x1CEAFC). Step 0 falls through to step 1 (0x1CEB54). Step 1 spins part 0,
+ * moves pos by vel, applies gravity, and counts life down. When life expires it
+ * looks up a nearby cEma2 again and calls func_002896B0 (0x1CEC10), then sets
+ * mode 1. Any other step returns (0x1CE8EC). */
+__attribute__((section(".text.cOmWeapon_arcNearEnemy")))
+void cOmWeapon_arcNearEnemy(cOmWeapon *self)
 {
     float rate = cEmManage_GetSpeedRate(&D_005864F0);
     cParts *part;
@@ -30,6 +37,8 @@ void func_001CE870(cOmWeapon *self)
             cEma2 *em;
             float len;
 
+            /* cVec_set4: 255 for 253 instructions. cVec_copy3 of a set4 local:
+             * 260 for 253. */
             self->vel.x = 0.0f;
             self->vel.y = 0.0f;
             self->vel.z = 0.1f;
@@ -41,6 +50,7 @@ void func_001CE870(cOmWeapon *self)
                  * (0x1CE944). Without it, 252 for 253 instructions. */
                 cVec spare;
                 cVec target;
+                /* Function-scope CVEC_TEMPS: 251 for 253 instructions. */
                 CVEC_TEMPS;
                 float frames;
 
@@ -64,7 +74,7 @@ void func_001CE870(cOmWeapon *self)
                     float dy = self->vel.y;
                     float fall;
 
-                    /* absf: 255 for 253 instructions. */
+                    /* absf: 250 for 253 instructions. */
                     if (dy < 0.0f)
                         dy = -dy;
                     /* One nop before this divide (0x1CEA0C). A plain / : 254 for 253. */
