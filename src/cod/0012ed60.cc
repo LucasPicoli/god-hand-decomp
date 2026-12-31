@@ -10,19 +10,9 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
-/* The run that starts n entries after list. Written out at its call, 1 word differs (of 329). */
-static __inline__ unsigned short *cGrid_runAt(unsigned short *list, unsigned int n)
+/* Test the n triangles listed from tri on. */
+static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *tri, unsigned int n)
 {
-    return list + n;
-}
-
-/* Test the n triangles listed from list[start] on. With a pointer to the run in place of list
- * and start, 3 words differ (of 329). */
-static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *list,
-                                     unsigned int start, unsigned int n)
-{
-    unsigned short *tri = list + start;
-
     while (n-- != 0) {
         func_0012F750(self, *tri++);
     }
@@ -104,14 +94,15 @@ int func_0012ED60(cCollisionScroll *self, cVec *from, cVec *to, cVec *hit, cVec 
                     }
                     list = &self->index[cell->first];
                     if (self->mask & 1) {
-                        cGrid_testRun(self, list, 0, cell->count[0]);
+                        cGrid_testRun(self, list, cell->count[0]);
                     }
                     if (self->mask & 2) {
-                        cGrid_testRun(self, list, cell->count[0], cell->count[1]);
+                        cGrid_testRun(self, cGrid_runAt(list, cell->count[0]), cell->count[1]);
                     }
-                    /* With list + count[0] + count[1] as the start, 10 words differ (of 329). */
                     if (self->mask & 4) {
-                        cGrid_testRun(self, cGrid_runAt(list, cell->count[0]), cell->count[1],
+                        cGrid_testRun(self,
+                                      cGrid_runAt(cGrid_runAt(list, cell->count[0]),
+                                                  cell->count[1]),
                                       cell->count[2]);
                     }
                 }

@@ -20,7 +20,7 @@ cCollisionScroll *func_0012E5C8(cCollisionScroll *self) {
     VU0_SQC2_VF0_MEM(&self->dir, 0);
     VU0_SQC2_VF0_MEM(&self->from, 0);
     VU0_SQC2_VF0_MEM(&self->to, 0);
-    VU0_SQC2_VF0_MEM(&self->unk100, 0);
+    VU0_SQC2_VF0_MEM(&self->center, 0);
     VU0_SQC2_VF0_MEM(&self->hitPos, 0);
     VU0_SQC2_VF0_MEM(&self->hitNormal, 0);
     VU0_SQC2_VF0_MEM(&self->unk150, 0);
