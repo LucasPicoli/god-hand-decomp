@@ -17286,6 +17286,9 @@
     {
       "path": "src/cod/00253048.cc",
       "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ],
       "fp_hazard_rules": "fdiv",
       "extern_jtbl": [
         "D_0043FF80",
