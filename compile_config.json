@@ -7269,7 +7269,7 @@
       ]
     },
     {
-      "path": "src/cod/classFADE.cc",
+      "path": "src/cod/00307208.cc",
       "compiler": "sn-2.95.3-136",
       "as": "sn",
       "c_flags_add": [
@@ -44095,42 +44095,42 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x00307208",
       "size": 384,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "func_00307388",
       "unit": "asm/cod/000000",
       "vaddr": "0x00307388",
       "size": 856,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "classFADE_kill",
       "unit": "asm/cod/000000",
       "vaddr": "0x003076E0",
       "size": 56,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "classFADE_status",
       "unit": "asm/cod/000000",
       "vaddr": "0x00307718",
       "size": 68,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "classFADE_setOt",
       "unit": "asm/cod/000000",
       "vaddr": "0x00307760",
       "size": 76,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "func_003077B0",
       "unit": "asm/cod/000000",
       "vaddr": "0x003077B0",
       "size": 56,
-      "tu": "src/cod/classFADE.cc"
+      "tu": "src/cod/00307208.cc"
     },
     {
       "name": "func_003077E8",

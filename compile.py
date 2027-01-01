@@ -1299,7 +1299,7 @@ SUPPORTED_COMPILERS = frozenset(
 # class that way (0x307208 to 0x307874): each function keeps a frame pointer,
 # arguments go to the stack and are read back for each use, and every branch and
 # return has a nop in its delay slot. It comes after the `-O2` every unit gets,
-# and cc1 takes the last one. Only `classFADE.cc` and `003077e8.c` may take it;
+# and cc1 takes the last one. Only `00307208.cc` and `003077e8.c` may take it;
 # at `-O2` none of their eight functions matches.
 SUPPORTED_C_FLAG_ADDS = frozenset(
     {"-f=-fno-gcse", "-f=-ffast-math", "-f=-fno-rtti", "-f=-ftrapv",
