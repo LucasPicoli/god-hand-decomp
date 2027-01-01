@@ -5,7 +5,7 @@
 
 /* MPV_CheckDelim results: the start code at the pointer. The bits are also combined into masks.
  * That they are an enum is our guess: with int *found, 5 words of sfmpv_BsearchDelim differ
- * (0x351354). */
+ * (of 89). */
 typedef enum MpvDelim {
     MPV_DLM_NONE       = 0,
     MPV_DLM_SLICE_NEXT = 0x01,  /* slice of a later row */
