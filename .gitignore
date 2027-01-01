@@ -1243,7 +1243,7 @@
 !src/cod/cgameobj_gethitcheckpos.c
 !src/cod/cgameobj_getlockonpos.c
 !src/cod/cgameobj_setsuspend.c
-!src/cod/classFADE.c
+!src/cod/classFADE.cc
 !src/cod/cmessage_ckmessage.c
 !src/cod/cmessage_closemessno.c
 !src/cod/cmovie_stop.c

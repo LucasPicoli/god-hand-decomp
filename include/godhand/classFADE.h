@@ -14,22 +14,41 @@
 #define GODHAND_CLASSFADE_H
 
 #define FADE_STATE_DONE_BIT   2         /* bit of `state` that is set when the fade has run out */
+#define FADE_STATE_RUN        1         /* drawn each frame; start sets it (0x307254) */
+#define FADE_STATE_HOLD       2         /* the last colour stays on when time is up (0x3073FC) */
+#define FADE_STATE_DONE       (1 << FADE_STATE_DONE_BIT)
+#define FADE_STATE_ON_TOP     8         /* drawn with ZTST ALWAYS (0x3075C0) */
+#define FADE_STATE_ON_TOP2    0x10      /* the same (0x30759C) */
+
+/* A packed colour, and its bytes as the step reads them (0x307424..0x307540). */
+typedef union FadeColor {
+    unsigned int word;
+    unsigned char c[4];                 /* r, g, b, a */
+} FadeColor;
 
 typedef struct classFADE {
-    long tag;                           /* 0x00 GS primitive tag for the fade sprite (by type) */
-    short x;                            /* 0x08 screen rectangle, 12.4 fixed */
-    short y;                            /* 0x0A */
-    short w;                            /* 0x0C */
-    short h;                            /* 0x0E */
-    int col;                            /* 0x10 colour faded from */
-    int col2;                           /* 0x14 colour faded to */
+    long alpha;                         /* 0x00 GS ALPHA_1 value, by type (0x3075E8) */
+    unsigned short x;                   /* 0x08 centre, 12.4 fixed; unsigned: lhu at 0x30761C */
+    unsigned short y;                   /* 0x0A (lhu at 0x30762C) */
+    unsigned short w;                   /* 0x0C half the width (lhu at 0x307654) */
+    unsigned short h;                   /* 0x0E half the height (lhu at 0x307664) */
+    FadeColor col;                      /* 0x10 colour faded from */
+    FadeColor col2;                     /* 0x14 colour faded to */
     unsigned short time;                /* 0x18 frames, shifted by the frame-rate scale */
     unsigned short count;               /* 0x1A frames run */
     unsigned char state;                /* 0x1C 0 idle, bit 2 set once the fade has finished */
-    unsigned char kind;                 /* 0x1D */
+    unsigned char kind;                 /* 0x1D taken from the depth 0xFFFF (0x30763C) */
     short unk1E;
     unsigned int otMin;                 /* 0x20 ordering table range, first */
     unsigned int otMax;                 /* 0x24 and last */
+#ifdef __cplusplus
+    /* The methods (classFADE.cc). C code calls them through the prototypes below. */
+    void start(unsigned int kind, unsigned int state, unsigned int type, unsigned int col,
+               unsigned int col2, unsigned int time) __asm__("classFADE_start");
+    void kill() __asm__("classFADE_kill");
+    int status() __asm__("classFADE_status");
+    void setOt(int ot, int pri) __asm__("classFADE_setOt");
+#endif
 } classFADE;
 
 extern classFADE D_00747470;
