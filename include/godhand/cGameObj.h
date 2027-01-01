@@ -376,6 +376,9 @@ int func_0028EBF0(struct cGameObj *self, struct SET_EM_DATA *data, void *parent)
 /* Kill the effects of self's sequence data and the one in effNo; effNo goes
  * back to -1 and effArg to 2. */
 void func_002A8718(struct cGameObj *self);
+/* 1 when target is within range of the object on the ground plane, else 0. capVu0MagnitudeSqXZ
+ * gives the squared distance, and range is compared with that as it is (0017e058.c). */
+int cGameObj_isWithinRangeXZ(struct cGameObj *self, cVec *target, float range);
 
 /* One step of the tint alpha: down when dist, a squared distance, is over 900 (30 units), else up.
  * Down starts from at most 1.0 and is see-through; at 0.15 or below, alpha 0 and CMODEL_F_SHOWN

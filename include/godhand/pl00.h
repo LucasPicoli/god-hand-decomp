@@ -247,6 +247,10 @@ int func_0012C000(pl00 *self, unsigned int set);
 
 /* 1 when bit 0x400000 of the flag word at 0x15F4 is set, else 0 (000000.c). */
 int Obj0000_IsSet_Field_15F4_Bit_400000_10B698(pl00 *self);
+/* 1 when bit 0x80 of the flag word at 0x15F4 is set, else 0 (000000.c). */
+unsigned long Obj0000_Get_Byte_15F4_Bit7_12CEF0(pl00 *self);
+/* Keep carry, what the player was just moved by (00107de0.c). */
+void StoreVec3Field_12CDF0(pl00 *self, const cVec *carry);
 /* 1 when bit 0x1000 of the flag word at 0x15F4 is set, else 0. */
 int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self);
 /* 1 when bit 0x100000 of the flag word at 0x15F4 is set, else 0. */
