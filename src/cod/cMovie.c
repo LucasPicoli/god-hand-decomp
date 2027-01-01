@@ -23,7 +23,7 @@ int cMovie_Start(cMovie *self, int id, int arg)
     } else {
         clip = &D_005E7D10[id];
     }
-    cMovieTrack_start(track, &clip->name);
+    cMovieTrack_start(track, clip);
     self->player[no] = func_002B4F78(self);
     if (clip->flags & MOVIE_CLIP_LOCK_PAD) {
         self->busyMask |= 1 << no;
