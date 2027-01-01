@@ -11,8 +11,6 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cGameObjFn.h"
 
-extern int func_00275888(cGameObj *self, float dist);
-
 #define FACING_MAX          0.5235988f  /* 30 degrees */
 #define FX_KIND_ENEMY       0x58
 #define FX_GRAB_MISS        0x1C
