@@ -25,7 +25,7 @@ void pl00_clearMotionCam(void *a0, int a1, int a2) {
 
 __attribute__((section(".text.fRand0_1")))
 float fRand0_1(void) {
-    return func_0030F518();
+    return Rand_nextFloat();
 }
 
 __attribute__((section(".text.ForwardVec3At30_147C60")))
