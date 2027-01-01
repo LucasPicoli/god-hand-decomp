@@ -31,6 +31,7 @@ void func_003563B8(SftimHn *hn)
     }
     size = cfg->maxW * cfg->maxH * 9 / 2 + 0x2800;
     if (w->mpegBuf.p[0] == 0) {
+        /* (int): ALIGN64 rounds the buffer address as an int (lw 0x35643C). */
         end = ALIGN64((int)cfg->unk10);
         w->mpegBuf.p[0] = end;
         end = ALIGN64(end + size);
@@ -44,6 +45,7 @@ void func_003563B8(SftimHn *hn)
     tags = ALIGN64(buf + 0x80000);
     ent = ALIGN64(tags + 0x1010);
     if (ReturnK_003EE2BC_00358A38_358A38() != 1) {
+        /* (unsigned char *): sceMpegCreate takes the work area as bytes. */
         sceMpegCreate(mp, (unsigned char *)work, size);
         /* (MpegCbFunc): the callbacks take their data as the handle */
         sceMpegAddCallback(mp, SFD_MPEG_CB_ERROR, (MpegCbFunc)mpegError, hn);
@@ -53,6 +55,7 @@ void func_003563B8(SftimHn *hn)
     } else {
         sfmpvp_RestoreMpvp(hn);
     }
+    /* (unsigned char *), (void *): viBufCreate takes bytes, then the tables as void *. */
     viBufCreate(&vid->vi, (unsigned char *)buf, (void *)tags, 0x100, (void *)ent, 0x200);
     viBufAddDMA(&vid->vi);
     viBufStopDMA(&vid->vi);

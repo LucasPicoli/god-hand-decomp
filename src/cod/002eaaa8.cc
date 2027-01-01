@@ -47,7 +47,9 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
         MtxCopy(mtx, CallThenReturnPlusB0_002B6420_2B61B0(self));
         mtx[0] *= -0.1f;
         mtx[5] *= -0.1f;
+        /* (float): the window centre is an int converted to float (cvt.s.w 0x2EAB64). */
         mtx[12] += (float)(GS_WINDOW_CENTER - D_003C1180 / 2);
+        /* (float): D_00586B80 is an int converted to float (cvt.s.w 0x2EAB28). */
         mtx[13] += (float)D_00586B80;
         mtx[14] = 65535.0f;
     } else {
@@ -129,6 +131,7 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
     }
 
     if (self->unk254 != 0.0f) {
+        /* (int): retail converts zOfs to an int and adds it to z (cvt.w.s 0x2EAE9C). */
         vtx->z += (int)zOfs;
     }
     if (vtx->z < 0) {

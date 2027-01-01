@@ -16,6 +16,8 @@ static __inline__ void cSubScrMenu_setGlow(cSubScrMenu *self)
 {
     cIDBaseEnt *glow = self->ent[29];
 
+    /* (float), (unsigned char), (int): the alphas are bytes; retail converts them, scales, and
+     * converts the sum back (cvt.s.w 0x165CF4, 0x165D14; cvt.w.s 0x165D20). */
     glow->colorBase.c[3] = (int)((float)self->ent[23]->colorBase.c[3] / 128.0f * 64.0f
                                  + (float)(unsigned char)(glow->src->colorBase >> 24));
 }
@@ -38,6 +40,7 @@ void func_00165638(cSubScrMenu *self)
     unsigned int stageIdx;
     unsigned int rank;
 
+    /* (float): the row height is a short converted to float (cvt.s.w 0x1656A8). */
     self->ent[5]->posY = (float)D_003BD9D8[self->obj.state];
     for (i = 0; i < SUBSCR_MENU_ROWS; i++) {
         self->ent[i]->flags |= IDENT_FLAG_NO_DRAW;
@@ -72,6 +75,7 @@ void func_00165638(cSubScrMenu *self)
      * words differ (of 531). */
     count = cCoreSave_getKillEmNum(&D_00569B70, 1) + cCoreSave_getKillEmNum(&D_00569B70, 2)
           + cCoreSave_getKillEmNum(&D_00569B70, 3) + cCoreSave_getKillEmNum(&D_00569B70, 5);
+    /* (float): kill counts are ints converted to float (cvt.s.w 0x1658B8 to 0x165914). */
     rank = ((float)cCoreSave_getKillEmNum(&D_00569B70, 1)
             + (float)cCoreSave_getKillEmNum(&D_00569B70, 2) * 2.0f
             + (float)cCoreSave_getKillEmNum(&D_00569B70, 3) * 3.0f
@@ -193,6 +197,7 @@ void func_00165638(cSubScrMenu *self)
     }
     self->ent[19]->number = self->stageSel;
     self->ent[22]->msg = self->stageSel + STATUS_MSG_STAGE;
+    /* (float): stageSel and stageNum are chars converted to float (0x165E24, 0x165E34). */
     self->ent[20]->rotSpeed = (float)self->stageSel / ((float)self->stageNum + 1.0f) * 6.2870002f;
     func_001661A0(self);
     cIDBase_move(&self->obj.base);

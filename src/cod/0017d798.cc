@@ -75,6 +75,7 @@ void func_0017D798(cOl21 *self)
         if (cGameObj_isWithinRangeXZ((cGameObj *)self, pl->pos, OL21_CARRY_DIST)) {
             VU0_VADD_XYZ_IP_TO(pl->pos, 0, &move);
             cVec_copy3(&pl->posA, pl->pos);
+            /* (pl00 *): StoreVec3Field_12CDF0 writes the player's posA (0x12CE00). */
             StoreVec3Field_12CDF0((pl00 *)pl, &move);
         }
         if (self->pulled == 0) {
@@ -110,6 +111,7 @@ void func_0017D798(cOl21 *self)
                 }
                 cVec_copy3(&pl->posA, pl->pos);
             }
+            /* Set even when the player is outside OL21_PULL_DIST (sb 0x17DA98). */
             self->pulled = 1;
         }
     }

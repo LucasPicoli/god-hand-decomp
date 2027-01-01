@@ -32,7 +32,7 @@ typedef struct cOl21 {
     cVec goal;                          /* 0x620 */
     cVec end;                           /* 0x630 */
     cVec dir;                           /* 0x640 unit direction on the ground plane, x and z used */
-    unsigned char pulled;               /* 0x650 set once the player has been moved (0x17D9A8) */
+    unsigned char pulled;               /* 0x650 set to 1 after the pull test (sb 0x17DA98) */
     char unk651[3];
     cCollisionScrollSolid *shape[COL21_SHAPE_NUM];  /* 0x654 collision bodies, 0 when free */
     cCollisionScrollSolid *shapeExtra;  /* 0x674 */

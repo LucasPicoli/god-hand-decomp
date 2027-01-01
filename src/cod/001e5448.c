@@ -60,6 +60,7 @@ void Slot2_StopReels(Slot2 *self)
         self->jackpotLine = 9;
         /* sizeof makes the test unsigned (0x1E55A4 sltiu); i < 3 is signed (0x1E554C slti). */
         for (i = 0; i < sizeof(draw.odds) / sizeof(draw.odds[0]); i++) {
+            /* (int): retail converts the random float to an int (cvt.w.s 0x1E553C). */
             if ((int)frand(0.0f, draw.odds[i]) == 0) {
                 if (i < 3) {
                     self->jackpotLine = tbl.line[i];

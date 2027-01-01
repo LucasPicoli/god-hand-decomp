@@ -21,7 +21,7 @@
 
 /* A paired enemy's joint attack, one step of the step byte per call (jump table D_00438CF0). The
  * partner is the other enemy of D_005864F0.unk560: entry 1 for enemy 0x214, else entry 0. Every
- * call sets emFlags2 bit 4; step 11 goes to 12 once unk5A2 of the manager is set.
+ * call sets emFlags2 with 0x4 (0x22CC00); step 11 goes to 12 once unk5A2 of the manager is set.
  * 0: starts the motion and a sound, sets a timer of 150 and runs on into 1.
  * 1: turns and moves toward unk580, going on to 2 within 1 of it; without a partner, or when the
  *    timer runs out, clears the manager's bytes and calls func_002705D8.
