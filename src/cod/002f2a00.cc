@@ -30,12 +30,11 @@ static __inline__ void ringOffset(cVec *out, float (*m)[4], cVec *v)
 __attribute__((section(".text.EspSweepNode_move")))
 void EspSweepNode_move(EspSweepNode *self)
 {
-    cVec pos;
-    cVec dir;
-
     if (self->shape == 0) {
         if (self->axis == 0) {
-            func_002B6310(&pos, &self->anim.base);
+            cVec pos = func_002B6310(&self->anim.base);
+            cVec dir;
+
             /* tmp_ has a block of its own, so p takes its stack slot (0x2F2A5C, 0x2F2A7C). With
              * one tmp_ for the whole function, 205 words differ (of 360). */
             {
@@ -80,7 +79,9 @@ void EspSweepNode_move(EspSweepNode *self)
                 cNode_setLocalTranslation(&self->anim.base, &np);
             }
         } else if (self->axis == 1) {
-            func_002B6310(&pos, &self->anim.base);
+            cVec pos = func_002B6310(&self->anim.base);
+            cVec dir;
+
             {
                 cVec tmp_;
 
@@ -124,10 +125,11 @@ void EspSweepNode_move(EspSweepNode *self)
             }
         }
     } else {
+        cVec pos = func_002B6310(&self->anim.base);
+        cVec dir;
         cVec step;
         unsigned int i;
 
-        func_002B6310(&pos, &self->anim.base);
         CVEC_ZERO(dir);
         CVEC_ZERO(step);
         {

@@ -132,7 +132,7 @@ void func_00304940(cFxDrift *self)
     p.z = self->pos[2];
     p.w = 1.0f;
     VU0_SQC2_VF0_MEM(&v, 0);
-    func_002B6310(&d, &self->base);
+    d = func_002B6310(&self->base);
     v.x = d.x;
     v.y = d.y;
     v.z = d.z;

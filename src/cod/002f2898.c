@@ -38,7 +38,7 @@ int func_002F2898(EspSweepNode *a)
             a->anim.data->unk144[3]);
 
     if (a->anim.unk103 == -1)
-        func_002B6310(&v, &a->anim.base);
+        v = func_002B6310(&a->anim.base);
     else
         StoreVecFromFieldB0_2B6160(&v, a);
     cVec_copy3(&a->center, &v);

@@ -1,25 +1,26 @@
 #include "godhand/cNode.h"
+#include "godhand/cVec.h"
+#include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 #include "godhand/cObjBaseFn.h"
 
 __attribute__((section(".text.func_002F6258")))
 void *func_002F6258(void *out, void *node, void *add)
 {
-    cVec buf[3];
-    cVec *work;
+    cVec pos;
+    cVec ret_;
+    cVec tmp_;
+    cVec *t_;
 
-    func_002B6310(buf, node);
-    work = &buf[2];
-    VU0_LQC2(4, buf, 0);
-    VU0_SQC2(4, buf, 0x20);
-    VU0_VADD_XYZ_IP(buf, 0x20, add);
-    VU0_LQC2(4, work, 0);
-    VU0_SQC2(4, buf, 0x10);
-    cNode_setLocalTranslation(node, &buf[1]);
-    StoreVecFromFieldB0_2B6160(work, node);
-    cNode_setLocalTranslation(node, buf);
-    VU0_LQC2(4, work, 0);
-    VU0_SQC2(4, out, 0);
+    pos = func_002B6310(node);
+    t_ = &tmp_;
+    CVEC_COPY(tmp_, &pos);
+    CVEC_ADD_TO(tmp_, add);
+    CVEC_COPY(ret_, t_);
+    cNode_setLocalTranslation(node, &ret_);
+    StoreVecFromFieldB0_2B6160(t_, node);
+    cNode_setLocalTranslation(node, &pos);
+    VU0_LQC2_SQC2_MEM(4, out, t_);
     return out;
 }
 
