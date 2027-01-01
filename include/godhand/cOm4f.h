@@ -31,4 +31,17 @@ typedef struct cOm4f {
 typedef char cOm4f_chk_active[((int)&((cOm4f *)0)->active == 0x760) ? 1 : -1];
 typedef char cOm4f_chk_door[((int)&((cOm4f *)0)->door == 0x790) ? 1 : -1];
 
+/* 1 while the door stands open. */
+unsigned char cOm4f_isOpen(cOm4f *self);
+/* Nonzero while a move is in progress. */
+unsigned int cOm4f_isActive(cOm4f *self);
+/* Open or close the partner door to match this one. */
+void cOm4f_syncDoor(cOm4f *self);
+/* The action button's handlers: each passes its argument on to the setter it is named after
+ * (0x1A4B98, 0x1A4BB8). */
+void Tramp_cOm4f_setOpen_1A4B90(void);
+void Tramp_cOm4f_setClose_1A4BB0(void);
+/* Offer the button that opens or closes the door to a player who stands close and faces it. */
+void func_001A4650(cOm4f *self);
+
 #endif

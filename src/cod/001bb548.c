@@ -91,7 +91,7 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
         break;
     case 23:
         SetEffect(0x6F, 0x03, (cObj *)self, 0, 0, EFFECT_FOLLOW_OWNER);
-        self->unk618 = 3.0f;
+        self->dropTimer = 3.0f;
         break;
     case 20:
     case 21:
@@ -106,8 +106,8 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
                            (cObj *)self, (cObj *)owner, 0, 0, 0);
         /* fall through */
     case 24:
-        self->unk618 = 3.0f;
-        self->unk61C = 10;
+        self->dropTimer = 3.0f;
+        self->dropCount = 10;
         break;
     case 29:
         self->timer = 15.0f;
@@ -115,7 +115,7 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
     case 17:
         SetEffect(0xBD, 0x02, (cObj *)self, 0, 0, EFFECT_FOLLOW_OWNER);
         self->timer = 60.0f;
-        self->unk628 = 0.013f;
+        self->fallAccel = 0.013f;
         break;
     case 5:
         SetEffect(0xC8, 0x01, (cObj *)self, 0, 0, EFFECT_FOLLOW_OWNER);
@@ -174,8 +174,8 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
         self->timer = 150.0f;
         break;
     case 44:
-        self->unk618 = 3.0f;
-        self->unk61C = 20;
+        self->dropTimer = 3.0f;
+        self->dropCount = 20;
         self->timer = 150.0f;
         break;
     case 46:
@@ -183,8 +183,8 @@ void cOmbe_SetSpeed(cOmbe *self, cGameObj *owner, const cVec *speed, int type)
         self->timer = 150.0f;
         break;
     case 45:                            /* 44's body again: retail's table sends 44 and 45 to one block (0x1BB9A4), but one shared arm is 36 words off */
-        self->unk618 = 3.0f;
-        self->unk61C = 20;
+        self->dropTimer = 3.0f;
+        self->dropCount = 20;
         self->timer = 150.0f;
         break;
     }

@@ -1371,8 +1371,9 @@ int Obj0000_IsSet_Field_15F4_Bit_1000000_12CED8(pl00 *self) {
 }
 
 __attribute__((section(".text.Obj0000_Get_Byte_15F4_Bit7_12CEF0")))
-unsigned long long Obj0000_Get_Byte_15F4_Bit7_12CEF0(char *a0) {
-    unsigned long long v = *(unsigned char*)(a0 + 0x15F4);
+unsigned long Obj0000_Get_Byte_15F4_Bit7_12CEF0(pl00 *self) {
+    /* (unsigned char *): retail loads the word's low byte only (lbu at 0x12CEF0). */
+    unsigned long v = *(unsigned char *)&self->unk15F4;
     return v >> 7;
 }
 
