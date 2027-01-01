@@ -15,7 +15,6 @@
 #include "godhand/vblank.h"
 
 extern void func_00299348(void *p);
-extern void func_003077B0(void *p);
 extern void func_0015FD98(void *p);
 extern void cRoomSave_systemInit(void *p);
 extern void func_0031C348(void);

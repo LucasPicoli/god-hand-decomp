@@ -202,6 +202,14 @@ typedef char GameSysWords_size_check[sizeof(GameSysWords) == 8 ? 1 : -1];
 /* GameWork.flags5E0: while set, cEm00_drawHudBar draws no bar (0x28EE0C). func_0015FF10 keeps it
  * when it puts the word the sub screen saved back (0x15FF8C, 0x15FF9C). */
 #define FLAGS5E0_NO_ENEMY_BAR 0x00040000
+/* Bit number of GameWork.flags5E0, from the top: while set, the screen fade stands still
+ * (0x3073A8). */
+#define FLAGS5E0_BIT_NO_FADE  14
+
+/* 1 when bit n of the bit array at bits is set; bit 0 is the top bit of the first word. */
+unsigned char func_00307878(unsigned int *bits, unsigned int n);
+/* func_00307878 on GameWork.flags5E0 (003077e8.c). */
+int func_003077E8(unsigned int n);
 
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 
