@@ -38,6 +38,8 @@ void func_002BE200(void *self);
 
 /* Stop key input: sets D_00747A78 bit 0x2000000 and clears the pad state (0028e580.c). */
 void KeyStop(void);
+/* Start an actuator entry of the pad work o (001d0090.c). */
+void classPAD_WORK_Pad_act_set(char *o, unsigned int v, unsigned int w);
 /* Stop every actuator entry (00156488.c). */
 void classPAD_WORK_Pad_act_all_stop(void *self);
 

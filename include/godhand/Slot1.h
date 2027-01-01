@@ -26,6 +26,8 @@ struct cGameObj;
 #define SLOT1_MARK_ON      0x4000    /* markFlag, selFlag: shown */
 #define SLOT1_END_OVER     0         /* endFlag bit: the game is over (0x1E00A0) */
 #define SLOT1_END_SLOW     4         /* endFlag bit: the debug menu's SLOW_MODE (0x1E3484 dsra 4) */
+#define SLOT1_END_HALF     8         /* endFlag bit: a bonus comes once in n / 2 games, not n
+                                      * (0x1E0944 dsra 8); the intro clears it */
 
 /* One reel. Its constructor shares InitStructAndSubfields_1E8DA8 with Slot2Reel's (0x1E7E24,
  * 0x1E87A4); the record is longer. The field names are ours. */
@@ -130,6 +132,17 @@ typedef struct Slot1DebugNames {
 
 extern Slot1DebugNames D_0042B840;
 
+/* The bonus each of the four odds draws: one each for the first three, then four to pick from
+ * (0x1E09E4). */
+typedef struct Slot1BonusTbl {
+    int kind[7];
+} Slot1BonusTbl;
+
+extern const Slot1BonusTbl D_0042B718;
+
+/* 0 when the reel's first word is set (0x1E8E4C); else copies three floats to pos and returns 1. */
+int func_001E8E48(void *reel, void *pos);
+
 /* Set mark's (0 to 2) flag word and show or hide its scroll layer. */
 void Slot1_setMark(Slot1 *self, unsigned short mark, int show, int startLit);
 /* The same for the four scroll layers of a mark. */
@@ -148,6 +161,8 @@ void func_001E3D78(void *self, int show, int startLit);
 void func_001E32E8(Slot1 *self, float *eye, float *at);
 /* One frame of the running game. */
 void func_001E0210(Slot1 *self);
+/* Draw the bonus and start the three reels. */
+void func_001E0840(Slot1 *self);
 /* Back to the player camera; self is not read. */
 void func_001E3388(void *self);
 /* Slot1's task and its debug menu. */
