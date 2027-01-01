@@ -44218,7 +44218,7 @@
       "name": "classFADE_start",
       "unit": "asm/cod/000000",
       "vaddr": "0x00307208",
-      "size": 384,
+      "size": 380,
       "tu": "src/cod/00307208.cc"
     },
     {
@@ -44253,7 +44253,7 @@
       "name": "func_003077B0",
       "unit": "asm/cod/000000",
       "vaddr": "0x003077B0",
-      "size": 56,
+      "size": 52,
       "tu": "src/cod/00307208.cc"
     },
     {
@@ -44267,7 +44267,7 @@
       "name": "func_00307840",
       "unit": "asm/cod/000000",
       "vaddr": "0x00307840",
-      "size": 56,
+      "size": 52,
       "tu": "src/cod/003077e8.c"
     },
     {
