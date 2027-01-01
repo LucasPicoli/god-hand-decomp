@@ -352,6 +352,8 @@ typedef struct EspJitterNode {
     float rangeY;                       /* 0x2BC |data->ofsY|; EspJitterNode_placeGrid reads it
                                          * (lwc1 at 0x2F3208) */
 } EspJitterNode;
+typedef char EspJitterNode_atTarget_check[(int)&((EspJitterNode *)0)->atTarget == 0x2B0 ? 1 : -1];
+typedef char EspJitterNode_rangeY_check[(int)&((EspJitterNode *)0)->rangeY == 0x2BC ? 1 : -1];
 
 int func_002F6CF8(EspJitterNode *self);
 /* Place the jitter node on a grid along the view line, then put it back
