@@ -86,6 +86,9 @@ void func_001D0240(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void cOmWeapon_SetBreak(cOmWeapon *self);
 /* Let the weapon drop (001cf340.c). */
 void cOmWeapon_setFall(cOmWeapon *self);
+/* Throw the weapon with velocity v for thrower: let go of the holder, aim the collision
+ * body and enter state 3 (001c6968.c). */
+void cOmWeapon_setThrow(cOmWeapon *self, const cVec *v, struct cGameObj *thrower);
 /* Throw the weapon with velocity v, as the player throws it: like setThrow, with a random
  * spin on the collision body and state 5 (retail setThrowPL__9cOmWeaponRC4cVec). */
 void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
