@@ -35,13 +35,13 @@ __attribute__((section(".text.func_001177F8")))
 void func_001177F8(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s2;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s2;
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     cEmManage_SetSlotWait(&D_005864F0, 2);
@@ -51,12 +51,12 @@ void func_001177F8(void *a0)
     case 0:
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[0] = -0.329299986f;
-        buf[1] = 0.0f;
-        buf[2] = 1.66460001f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.x = -0.329299986f;
+        buf.y = 0.0f;
+        buf.z = 1.66460001f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(s1, s2, &buf, 0, v);
         cEm00_GetPlMotion(s2, 0x39, v, v);
         cCoreSave_addGameLevelPoint(&D_00569B70, 0x64);
         *(short *)((char *)s1 + 0x56E) = 0xF;
@@ -64,10 +64,10 @@ void func_001177F8(void *a0)
         /* fallthrough */
     case 1:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s2 != 0) {
-            char *d;
-            char *e = s2 + 0x550;
+            cVec *d;
+            cVec *e = &s2->vel;
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            d = *(char **)((char *)s1 + 0xF0);
+            d = s1->pos;
             VU0_VADD_XYZ_IP(d, 0, e);
         }
         func_00124EC0(s1);

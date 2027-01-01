@@ -40,27 +40,27 @@ __attribute__((section(".text.func_0011DE30")))
 void func_0011DE30(void *a0)
 {
     cGameObj *s0 = a0;
-    char *s1;
+    cEm00 *s1;
 
     s0->hitFlash = 5.0f;
-    s1 = *(char **)((char *)s0 + 0x694);
+    s1 = *(cEm00 **)((char *)s0 + 0x694);
     s0->objFlags = s0->objFlags | 0x10000;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
         CallWithAndClearField698_12AC28(s0);
         func_0012B928(s0);
-        buf[0] = 0.1473f;
-        buf[1] = 0.0f;
-        buf[2] = 1.406f;
-        buf[3] = 1.0f;
-        z = buf[1];
-        func_001299F0(s0, s1, buf, 0, z);
+        buf.x = 0.1473f;
+        buf.y = 0.0f;
+        buf.z = 1.406f;
+        buf.w = 1.0f;
+        z = buf.y;
+        func_001299F0(s0, s1, &buf, 0, z);
         cEm00_GetPlMotion(s1, 0x15, z, z);
         *(int *)((char *)s0 + 0x15B0) = 1;
         *(int *)((char *)s0 + 0x15B4) = 0;
@@ -71,13 +71,13 @@ void func_0011DE30(void *a0)
         /* fallthrough */
     case 1:
         if (*(short *)((char *)s0 + 0x56E) != 0 && s1 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
 
             *(short *)((char *)s0 + 0x56E) = *(unsigned short *)((char *)s0 + 0x56E) - 1;
-            p = *(char **)((char *)s0 + 0xF0);
+            p = s0->pos;
              
-            q = s1 + 0x550;
+            q = &s1->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s0);
@@ -100,7 +100,7 @@ void func_0011DE30(void *a0)
             && *(int *)((char *)s0 + 0x15B4) <= 0) {
             *(int *)((char *)s0 + 0x15B4) = 5;
             if (s1 != 0) {
-                func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 10.0f));
+                func_0012C0F8(s0, (int)(s1->unk76C * 10.0f));
                 if (s0->hp < 2)
                     s0->hp = 1;
             }
@@ -111,7 +111,7 @@ void func_0011DE30(void *a0)
             *(int *)((char *)s0 + 0x15B0) = 0;
             cCoreSave_addGameLevelPoint(&D_00569B70, -0x140);
             if (s1 != 0)
-                func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 20.0f));
+                func_0012C0F8(s0, (int)(s1->unk76C * 20.0f));
             if (s0->hp <= 0) {
                 s0->hp = 0;
                 cSnd_DieDemoStart(&D_005FEE00);

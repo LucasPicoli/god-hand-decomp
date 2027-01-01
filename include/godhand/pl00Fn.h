@@ -9,6 +9,7 @@
 #include "godhand/cVecType.h"
 
 struct pl00;
+struct cEm00;
 struct EmSlotObj;
 struct cActionButtonEnt;
 
@@ -48,6 +49,6 @@ void func_0012C348(void *a0, unsigned int a1);
 /* End the player a0's action button unit and stop its two sounds. */
 void func_00126770(void *a0);
 /* Put held at offset from self, turned by self's rot.y, and face them (001299f0.c). */
-void func_001299F0(cGameObj *self, cGameObj *held, cVec *offset, int how, float turn);
+void func_001299F0(cGameObj *self, struct cEm00 *held, cVec *offset, int how, float turn);
 
 #endif

@@ -36,7 +36,7 @@ void func_00121798(void *a0)
     switch (s0->base.step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
         CallWithAndClearField698_12AC28(s0);
@@ -52,12 +52,12 @@ void func_00121798(void *a0)
                 q->z = p->z;
             }
         }
-        buf[1] = 0.0f;
-        buf[0] = -0.128133342f;
-        z = buf[1];
-        buf[2] = 0.870266676f;
-        buf[3] = 1.0f;
-        func_001299F0(s0, s1, buf, 0, z);
+        buf.y = 0.0f;
+        buf.x = -0.128133342f;
+        z = buf.y;
+        buf.z = 0.870266676f;
+        buf.w = 1.0f;
+        func_001299F0(&s0->base, s1, &buf, 0, z);
         cEm00_GetPlMotion(s1, 0x2E, z, z);
         s0->unk15B0 = 1;
         s0->base.unk56E = 0xF;
