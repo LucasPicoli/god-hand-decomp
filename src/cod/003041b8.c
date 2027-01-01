@@ -32,8 +32,7 @@ void espEmitter_updateRing(espEmitter *self)
         self->flags &= ~0x1000000;
     if (self->owner != 0 && self->owner->objFlags < 0) {
         self->unk18A = 0;
-        /* func_00302918 takes int *; the emitter's flags sit at 0x114. */
-        func_00302918((int *)self);
+        func_00302918(self);
     }
     if (((self->rec->flags & ESP_DATA_PAUSE) == 0 && (self->flags & 0x1000000))
         || (D_007474A0.flags5E4 & SYSFLAG_SLOWMO))
@@ -42,8 +41,7 @@ void espEmitter_updateRing(espEmitter *self)
         self->age += 1.0f;
     /* (float): life is unsigned short (0x3042EC cvt.s.w). */
     if (self->life != 0 && (float)self->life <= self->age) {
-        /* func_00302918 takes int *; the emitter's flags sit at 0x114. */
-        func_00302918((int *)self);
+        func_00302918(self);
         return;
     }
     /* (float): delay is short (0x30431C lh, 0x304328 cvt.s.w). */
