@@ -29,9 +29,9 @@ void aixp_set_track_lnk_sw(AixpHn *hn, int sw) {
 }
 
 __attribute__((section(".text.SFBUF_RingSetDlm")))
-void SFBUF_RingSetDlm(SftimHn *hn, int ch, char *pos, char *end) {
+void SFBUF_RingSetDlm(SftimHn *hn, int ch, Sint8 *pos, Sint8 *end) {
     char local[0x10];
-    char **conti;
+    Sint8 **conti;
 
     conti = hn->track[ch].buf.conti;
     Thunk_func_0033B658(local);

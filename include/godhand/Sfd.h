@@ -34,7 +34,7 @@ typedef char SupInfo_size_check[(sizeof(SupInfo) == 0x18) ? 1 : -1];
  * (SFBUF_AddRtotSj, SFBUF_GetWTot, SFBUF_SetUoch). */
 typedef struct SfdBufCh {
     SupInfo sup;                        /* 0x00 copied in by sfbuf_SetSupSj (0x34C190-0x34C1C0) */
-    char *conti[2];                     /* 0x18 the continuity record (sfbuf_ResetConti) */
+    Sint8 *conti[2];                    /* 0x18 the continuity record (sfbuf_ResetConti) */
     int wtot;                           /* 0x20 bytes written, or negative when not counted */
     int rtotSj;                         /* 0x24 bytes read, or negative when not counted */
     SfptsQue ptsQue;                    /* 0x28 time stamps of the data in the buffer */
@@ -117,9 +117,9 @@ extern int sfmpv_IsEmptyBpic(struct SftimHn *hn, int ptype, SjChunk *ck);
 /* Search r for a delimiter whose MPV_CheckDelim bits are in mask: its address, or 0.
  * *found gets its bits, 0 when none. found stays int *: the function is still assembly, and
  * 00350d08.c, 00350f48.c and 00354478.c pass it int locals. */
-extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
+extern Sint8 *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 /* The same searched from the end. */
-extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);
+extern Sint8 *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);
 /* The bytes of r before p, 0 when p isn't in r. */
 extern int sfmpv_CalcDistance(SfdRbSpan *r, Sint8 *p);
 /* 1 when the delimiter at ptr leaves nothing safe to refresh from. */
