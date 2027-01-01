@@ -13,6 +13,7 @@
 #include "godhand/pl00.h"
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
+#include "godhand/lensFlare.h"
 #include "godhand/adxbObj.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/cCollisionSolid.h"

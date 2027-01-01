@@ -12,10 +12,9 @@
 #include "godhand/cCoreSave.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/newlibStdio.h"
+#include "godhand/vblank.h"
 
 extern void func_00299348(void *p);
-extern void func_0031A338(void *p);
-extern void func_00306D10(void);
 extern void func_003077B0(void *p);
 extern void func_0015FD98(void *p);
 extern void cRoomSave_systemInit(void *p);
@@ -34,7 +33,8 @@ void func_0030B728(void)
     D_007474A0.room = GAMEWORK_ROOM_NOPLAYER;
     D_007474A0.timeScale = 1.0f;
     func_00299348(D_00586C00);
-    func_0031A338(D_00754C80);
+    /* (DmaPktSet *): D_00754C80 is the draw queue as bytes; func_0031A338 writes set->pkt. */
+    func_0031A338((DmaPktSet *)D_00754C80);
     func_00306D10();
     func_0030CF10();
     func_003077B0(&D_00747470);

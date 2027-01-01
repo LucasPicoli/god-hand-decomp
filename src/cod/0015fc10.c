@@ -3,6 +3,7 @@
 #include "godhand/eeRegs.h"
 #include "godhand/gameWork.h"
 #include "godhand/roomStart.h"
+#include "godhand/vblank.h"
 
 extern void classCFILTER_TAG_initialize(void *);
 extern void classCFILTER_TAG_Filter_main(void *);

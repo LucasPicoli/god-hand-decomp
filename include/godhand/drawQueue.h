@@ -24,6 +24,8 @@ void func_0014FF00(DrawList *list, unsigned int prio, void *start, void *end);
 
 /* Take size bytes from this frame's packet heap; 0 when it is full. */
 void *PostInc_D_00566E10_0015B0F0_15B0F0(int size);
+/* Pick this frame's packet-heap half (0015b0c0.c). */
+void func_0015B0C0(void);
 
 /* Link one packet into queue list kind at priority prio; kinds of 10 and up are dropped. */
 void func_0031A600(void *queue, int kind, int prio, void *packet);

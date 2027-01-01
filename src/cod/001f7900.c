@@ -111,7 +111,7 @@ void cE3_runDemo(cE3 *self) {
         }
         break;
     case 2:
-        D_00747A24 = (D_00747A24 & ~8) | 0x8000;
+        D_00747A24 = (D_00747A24 & ~8) | GAMEWORK_SOFT_RESET;
         break;
     }
 }

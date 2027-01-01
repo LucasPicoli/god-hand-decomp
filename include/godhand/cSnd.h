@@ -368,6 +368,9 @@ int cSnd_GetStageBgmReq(cSnd *self, unsigned short stage);
 void cSnd_BgmEventStop(cSnd *self, int keep);
 /* Per-frame BGM update. */
 void cSnd_BgmControl(cSnd *self);
+/* Per-frame sound update: run every sub-update, then fade out and clear each SeStop handle
+ * that is set. */
+void cSnd_update(cSnd *self);
 /* The stage's BGM control, called by cSnd_BgmControl. */
 void func_002D0EA0(cSnd *self);
 

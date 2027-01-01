@@ -12,6 +12,7 @@
 #include "godhand/cCamManager.h"
 #include "godhand/roomStart.h"
 #include "godhand/cObj21C0.h"
+#include "godhand/rand.h"
 extern char *D_00566E10;
 
 __attribute__((section(".text.UpdateField78_FromField90_146F70")))
@@ -551,8 +552,6 @@ void SetField198AndForward_12E640(int *a0, int a1) {
         __builtin_delete(a0);
     }
 }
-
-extern int func_0030F348(void);
 
 __attribute__((section(".text.irand")))
 unsigned int irand(void) { return func_0030F348(); }

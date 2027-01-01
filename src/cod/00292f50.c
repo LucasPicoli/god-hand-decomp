@@ -4,6 +4,6 @@
 
 __attribute__((section(".text.fRand1_1")))
 float fRand1_1(void) {
-    float f = func_0030F518() - 0.5f;
+    float f = Rand_nextFloat() - 0.5f;
     return f + f;
 }

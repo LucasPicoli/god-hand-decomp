@@ -16,12 +16,6 @@
 
 extern void cOl2b_setOpenFix(cOl2b *self);
 
-/* Debug overlay owner: the value shown on screen sits at 0x2A08C. */
-typedef struct DebugView {
-    char unk00000[0x2A08C];
-    int shown;                          /* 0x2A08C */
-} DebugView;
-
 extern void func_002A4ED8(DebugView *self);
 
 /* Refresh the view, reset the text size and print the shown value at (0x28, 0x12C). */

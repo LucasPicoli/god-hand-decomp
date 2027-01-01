@@ -32,6 +32,8 @@ float capVu0LengthAB(void *a0, void *a1);
 
 /* Angle of (x, y) from the x axis, in radians. */
 float capVu0Atan2(float y, float x);
+/* Polynomial coefficients for capVu0Atan2, three quadwords (0x1F8254 to 0x1F825C). */
+extern float D_0042C350[12];
 /* Sine of x, in radians. */
 float capVu0Sin(float x);
 /* Cosine of x, in radians. */

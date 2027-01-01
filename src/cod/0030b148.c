@@ -9,19 +9,6 @@
 
 #define GS_CSR_FIELD_SHIFT 13
 
-/* Sends the waiting packet once GIF is idle and at least limit vblanks have
- * passed. A macro, not an inline function: retail reads limit after the DMA
- * test, where an inline function reads it before the call. With limit 0 the
- * test always passes, and retail still reads the counter. */
-#define VBLANK_SEND_PACKET(limit)                                               \
-    {                                                                           \
-        if (D_00753D84 != 0 && sceDmaSync(DMA_GIF_CHAN, 1, 0) == 0              \
-            && D_00753D80 >= (limit)) {                                         \
-            sceDmaSend(DMA_GIF_CHAN, D_00752D80);                               \
-            D_00753D84 = 0;                                                     \
-        }                                                                       \
-    }
-
 /* Vblank handler: counts the vblank, sends the waiting packet, steps the sound
  * (NTSC) or restarts timer 0 after a movie start (PAL), and latches the field. */
 __attribute__((section(".text.func_0030B148")))

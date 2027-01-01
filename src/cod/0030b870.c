@@ -100,7 +100,7 @@
 
 /* With argument 0, full height: the source image (D_003C1180 by D_003C118C, or D_003C11A4
  * by D_003C11A8 in PAL) is drawn as sprite strips, one opaque pass, then outside PAL two blended
- * passes D_003C3CD0 (1/16 pixel) higher and lower. While flags5D8 bit 0x8000 is set it draws
+ * passes D_003C3CD0 (1/16 pixel) higher and lower. While flags5D8 has GAMEFLAG_OPAQUE_ONLY it draws
  * the opaque pass only, in a fixed colour. With any other argument it draws one field at half
  * height in 32-pixel columns: an opaque pass and the two blended passes. */
 __attribute__((section(".text.func_0030B870")))
@@ -149,7 +149,7 @@ void func_0030B870(int half)
         D_003C1188 = texW;
         D_003C1194 = texH;
 
-        if (!(GAMEWORK_AT(flags5D8) & 0x8000)) {
+        if (!(GAMEWORK_AT(flags5D8) & GAMEFLAG_OPAQUE_ONLY)) {
             dmaTag = p++;
             *p++ = 0;
             gifTag = p++;

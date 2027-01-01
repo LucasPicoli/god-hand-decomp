@@ -22,4 +22,7 @@ unsigned long func_00396008(unsigned long newMask);
 /* Dim or brighten the flare by how much of it is covered (002f1758.c). */
 void func_002F1758(void);
 
+/* Nonzero when D_0061B670 is set (000000.c). */
+int Obj0000_Get_Byte_D_0061B670(void);
+
 #endif
