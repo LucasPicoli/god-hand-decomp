@@ -7,7 +7,6 @@
 extern void cMessage_closeMessNo8(cMessage *self, int kind);
 extern void ActorMove_resetMotion(cMessageWin *win, int messNo, int kind, void *owner);
 extern void cArea_AreaGetCenterPos(void *area, float *pos);
-extern unsigned char cOm4f_isOpen(cOm4f *self);
 extern int GetField_774_1BDD90(void *door);
 extern int GetField_775_1BDD98(void *door);
 extern void cOmDoor2_setOpen(void *door);
