@@ -6980,7 +6980,7 @@
 003580E8,sfply_IsPlayTimeAutoStop
 003581E0,sfply_Fin
 003582C0,sfply_ChkCrePara
-00358368,func_00358368
+00358368,sfply_CreateHn
 00358598,sfply_InitMvInf
 00358600,sfply_InitPlyInf
 00358688,sfply_InitTmrInf

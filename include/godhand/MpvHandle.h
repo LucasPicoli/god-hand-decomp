@@ -13,6 +13,7 @@
 #define GODHAND_MPVHANDLE_H
 
 #include "godhand/criSjIf.h"
+#include "godhand/MpvDelim.h"
 #include "godhand/MpvPicAtr.h"
 
 /* MpvHandle.stat */
@@ -22,17 +23,6 @@
 /* MpvHandle.codec, 0 until mpvhdec_GetCodec has seen a sequence header. */
 #define MPV_CODEC_M1V       1
 #define MPV_CODEC_M2V       2
-
-/* MPV_CheckDelim results: the start code at the pointer. */
-#define MPV_DLM_SLICE       0x03    /* slice of row 1; a slice of any row tests (r & MPV_DLM_SLICE) */
-#define MPV_DLM_SLICE_NEXT  0x01    /* slice of a later row */
-#define MPV_DLM_SLICE_TOP   0x02    /* slice of row 1 only */
-#define MPV_DLM_PSC         0x04    /* picture */
-#define MPV_DLM_GSC         0x08    /* group of pictures */
-#define MPV_DLM_ESC         0x10    /* extension */
-#define MPV_DLM_UDSC        0x20    /* user data */
-#define MPV_DLM_SHC         0x40    /* sequence header */
-#define MPV_DLM_SEC         0x80    /* sequence end */
 
 /* One stream-joint output channel of the user data writers (mpvhdec_AnalyUd, m2vhdec_AnalyUd). */
 typedef struct SfdSjCh {

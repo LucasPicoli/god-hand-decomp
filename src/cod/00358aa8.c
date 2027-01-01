@@ -120,7 +120,7 @@ int sfply_ResetHn(SftimHn *hn)
     }
 
     MEM_Copy(tmpBuf, hn->condSet, SFDSYS_DEF_LEN);
-    hn = func_00358368(&prm, 0);
+    hn = sfply_CreateHn(&prm, 0);
     if (hn == 0) {
         return SFLIB_SetErr(0, 0xFF000202);
     }
