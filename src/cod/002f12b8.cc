@@ -27,11 +27,6 @@ void func_002F12B8(Esp19Node *self)
     const estBody *body;
     espSpawn *rec;
     int num, i;
-    cVec pos;
-    cVec end;
-    cVec first;
-    cVec start;
-    cVec dir;
 
     func_002FBED0(self);
     est = (int *)func_00306030(D_007419A0, self->dataKind, self->dataNo + 1); /* as words */
@@ -48,7 +43,11 @@ void func_002F12B8(Esp19Node *self)
     body = (const estBody *)est; /* what follows the magic */
     num = body->num;
     rec = (espSpawn *)(body + 1); /* the records */
-    func_002B6310(&pos, &self->anim.base);
+    cVec pos = func_002B6310(&self->anim.base);
+    cVec end;
+    cVec first;
+    cVec start;
+    cVec dir;
     cVec_set4(&end, 256.0f, 224.0f, 0.0f, 1.0f);
     CVEC_ZERO(first);
     cVec_set4(&start, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -85,7 +84,6 @@ void func_002F12B8(Esp19Node *self)
             continue;
         }
         {
-            cVec nodePos;
             cEffectParam param;
             cVtEnt *vt;
 
@@ -108,7 +106,7 @@ void func_002F12B8(Esp19Node *self)
                 UpdateObjByIndexedOp_2FBE50(node);
                 continue;
             }
-            func_002B6310(&nodePos, &node->base);
+            cVec nodePos = func_002B6310(&node->base);
             if (i == 0) {
                 cVec_copy3(&first, &nodePos);
                 cNode_setLocalTranslation(&node->base, &start);

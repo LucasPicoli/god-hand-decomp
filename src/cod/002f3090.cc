@@ -21,9 +21,7 @@ extern "C" {
 __attribute__((section(".text.EspJitterNode_placeGrid")))
 void EspJitterNode_placeGrid(EspJitterNode *self)
 {
-    cVec p;
-
-    func_002B6310(&p, &self->anim.base);
+    cVec p = func_002B6310(&self->anim.base);
     cVec r;
 
     /* Per-block tmp_: CVEC_TEMPS is 266 for 264; the frame record is 265 for 264. */

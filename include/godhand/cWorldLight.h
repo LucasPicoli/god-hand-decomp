@@ -204,7 +204,53 @@ typedef char cWorldLight_lightDir_check[WORLDLIGHT_OFFSET(lightDir) == 0x161A0 ?
 #define WORLDLIGHT_RAW(self, T, field) \
     (*(T *)((char *)(self) + WORLDLIGHT_OFFSET(field)))
 
+/* Copies the xyz of a vector unless both are the same vector. */
+static __inline__ void cWorldLight_CopyVec3(float *d, float *s)
+{
+    if (d != s) {
+        d[0] = s[0];
+        d[1] = s[1];
+        d[2] = s[2];
+    }
+}
+
+/* Copies one light record field by field. */
+static __inline__ void cWorldLight_CopyRec(cWorldLightRec *d, cWorldLightRec *s)
+{
+    int *dp;
+    int *sp;
+    int n;
+
+    d->state = s->state;
+    d->id = s->id;
+    d->unk04 = s->unk04;
+    cWorldLight_CopyVec3(d->v10, s->v10);
+    cWorldLight_CopyVec3(d->v20, s->v20);
+    cWorldLight_CopyVec3(d->v30, s->v30);
+    d->f40 = s->f40;
+    d->f44 = s->f44;
+    d->f48 = s->f48;
+    dp = d->owner;
+    n = 1;
+    sp = s->owner;
+    do {
+        *dp = *sp;
+        sp++;
+        dp++;
+    } while (--n != -1);
+    d->key = s->key;
+    d->flags = s->flags;
+    d->f5C = s->f5C;
+    d->f5E = s->f5E;
+    d->f60 = s->f60;
+    d->f61 = s->f61;
+    d->f62 = s->f62;
+}
+
 extern cWorldLight D_00604700;          /* the world light */
+
+/* A light id from 0xFFFF down; 0 when it finds none (001ae630.c). */
+unsigned int func_002D93E8(cWorldLight *self);
 
 /* Add a copy of src to the live lights; 0 when src is unused (id 0) or all are taken. */
 int cWorldLight_Set_LightData(cWorldLight *self, cWorldLightRec *src);

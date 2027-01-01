@@ -147,7 +147,9 @@ typedef struct espSpawn {
     unsigned char flags1;               /* 0x001 bit 7: a node's y scale follows x (0x2FD13C) */
     char unk002[2];
     unsigned int flags;                 /* 0x004 ESP_DATA_PAUSE */
-    char unk008[0x94 - 0x8];
+    char unk008[0x7C - 0x8];
+    float unk07C[3];                    /* 0x07C a light's place (0x2E79CC) */
+    char unk088[0x94 - 0x88];
     float dir[3];                       /* 0x094 func_00304F80 reads y (0x305044) */
     float speed;                        /* 0x0A0 (0x3050B8) */
     char unk0A4[0xBE - 0xA4];
@@ -168,7 +170,9 @@ typedef struct espSpawn {
     float ofsY;                         /* 0x140 (0x2E651C) */
     float unk144[4];                    /* 0x144 cFxModel_setup reads ofsX to unk144[3] as rates of
                                          * its texture motion (0x2F472C to 0x2F4770) */
-    char unk154[0x16C - 0x154];
+    float unk154;                       /* 0x154 (0x2E77C0) */
+    float unk158;                       /* 0x158 (0x2E77C8) */
+    char unk15C[0x16C - 0x15C];
     /* What follows differs by node class. ground is what "esp02" and "esp04" (cObjGround) keep
      * there (func_002E25B0, 0x2E64D8 to 0x2E6598); their messages name the GND and WALL effects,
      * C5 and C6. trail is cFxTrail's, model FxModelNode's (0x2F4410, 0x2F4418). */
@@ -210,8 +214,27 @@ typedef struct espSpawn {
             unsigned char num;              /* 0x18C (0x2F28EC) */
             signed char random;             /* 0x18D nonzero sets it (0x2F290C) */
         } sweep;
+        struct {                            /* EspLight's settings (func_002E7750) */
+            unsigned short state;           /* 0x16C */
+            char unk16E[2];
+            unsigned short id;              /* 0x170 */
+            char unk172[2];
+            int owner[2];                   /* 0x174 */
+            char unk17C[0x18C - 0x17C];
+            unsigned char unk18C;           /* 0x18C to EspLight.unk2C4, and so on */
+            unsigned char unk18D;
+            unsigned char unk18E;
+            unsigned char unk18F;
+            unsigned char unk190;
+            unsigned char unk191;
+            unsigned char follow;           /* 0x192 */
+            unsigned char renew;            /* 0x193 */
+            unsigned char level;            /* 0x194 from 1 */
+            signed char newId;              /* 0x195 nonzero: take a free light id */
+            unsigned char turnY;            /* 0x196 */
+            unsigned char unk197;           /* 0x197 */
+        } light;
     } u;
-    char unk194[0x198 - 0x194];
     espSpawnEmit emit;                  /* 0x198 */
     char unk288[0x28C - 0x288];
     short t32Kind;                      /* 0x28C resource kind of the T32 table (0x2F1B60) */

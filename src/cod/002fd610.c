@@ -31,7 +31,7 @@ void EspSwingNode_move(EspSwingNode *self)
     cVec *offset;
 
     cVec_set4(&vel, self->anim.vel[0], self->anim.vel[1], self->anim.vel[2], 1.0f);
-    func_002B6310(&pos, &self->anim.base);
+    pos = func_002B6310(&self->anim.base);
     CVEC_ZERO(a);
     CVEC_ZERO(b);
     if ((!(self->anim.data->flags & ESP_DATA_PAUSE) && (self->anim.u.byte[1] & ESP_ANIM_CLOCK_B1))

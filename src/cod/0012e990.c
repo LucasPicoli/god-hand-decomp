@@ -207,49 +207,6 @@ static __inline__ void LightCopy(Light *d, Light *s)
     d->f62 = s->f62;
 }
 
-/* Copies the xyz of a vector unless both are the same vector. */
-static __inline__ void cWorldLight_CopyVec3(float *d, float *s)
-{
-    if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
-    }
-}
-
-/* Copies one light record field by field. */
-static __inline__ void cWorldLight_CopyRec(cWorldLightRec *d, cWorldLightRec *s)
-{
-    int *dp;
-    int *sp;
-    int n;
-
-    d->state = s->state;
-    d->id = s->id;
-    d->unk04 = s->unk04;
-    cWorldLight_CopyVec3(d->v10, s->v10);
-    cWorldLight_CopyVec3(d->v20, s->v20);
-    cWorldLight_CopyVec3(d->v30, s->v30);
-    d->f40 = s->f40;
-    d->f44 = s->f44;
-    d->f48 = s->f48;
-    dp = d->owner;
-    n = 1;
-    sp = s->owner;
-    do {
-        *dp = *sp;
-        sp++;
-        dp++;
-    } while (--n != -1);
-    d->key = s->key;
-    d->flags = s->flags;
-    d->f5C = s->f5C;
-    d->f5E = s->f5E;
-    d->f60 = s->f60;
-    d->f61 = s->f61;
-    d->f62 = s->f62;
-}
-
 /* Frees every light with this id and owner key, then closes the gap in the
  * array. row is the object shifted by i lights: retail adds i * 0x70 to self
  * before the 0x80 field offset, so light[0] is read through it. */

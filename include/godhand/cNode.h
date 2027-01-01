@@ -48,9 +48,9 @@ typedef char cNode_vt_check[(int)&((cNode *)0)->vt == 0xF0 ? 1 : -1];
  * setLocalTranslation__5cNodeRC4cVec. */
 void cNode_setLocalScale(cNode *self, const cVec *v);
 void cNode_setLocalTranslation(cNode *self, const cVec *v);
-/* *out = the node's local translation (func_002B6310) or local scale (CopyVec16From20_B62E0),
- * all four components. Both return out. */
-cVec *func_002B6310(cVec *out, cNode *self);
+/* The node's local translation, all four components (002e7750.cc). */
+cVec func_002B6310(cNode *self);
+/* *out = the node's local scale, all four components. Returns out. */
 cVec *CopyVec16From20_B62E0(cVec *out, cNode *self);
 
 /* *a0 = node a1's local rotation, all four components (002b62f8.c); returns a0. */
