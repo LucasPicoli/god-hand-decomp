@@ -73,6 +73,9 @@ typedef struct HtCiHn {
 } HtCiHn;
 typedef char HtCiHn_size_check[sizeof(HtCiHn) == 0x30 ? 1 : -1];
 
+/* A short busy wait, between two polls of a stream that stops (00333fd8.c). */
+void func_00333FD8(void);
+
 /* A file handle of the disc device (dvCi). */
 typedef struct DvCiHn {
     char used;                  /* 0x00 */
