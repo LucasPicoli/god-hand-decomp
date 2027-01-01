@@ -555,6 +555,7 @@
 !src/cod/00288da0.c
 !src/cod/00289028.c
 !src/cod/00289038.c
+!src/cod/002890a0.c
 !src/cod/0028b0.c
 !src/cod/0028e0.c
 !src/cod/0028fdd0.c
@@ -2429,6 +2430,7 @@
 !src/cod/0022a8d0.c
 !src/cod/0022b358.c
 !src/cod/0022c3f8.c
+!src/cod/0022cbc8.c
 !src/cod/0022fae0.c
 !src/cod/00233738.c
 !src/cod/00233dd8.c
@@ -3407,6 +3409,7 @@
 !include/godhand/cModel.h
 !include/godhand/cModelFn.h
 !include/godhand/cEmSetParam.h
+!include/godhand/cEmSetPos.h
 !include/godhand/cObj30E0.h
 !include/godhand/cMotCamera.h
 !include/godhand/SndSeParam.h
@@ -3627,6 +3630,7 @@
 !src/cod/002c6840.c
 !src/cod/001ecaf0.c
 !src/cod/00252070.c
+!src/cod/00253048.cc
 !src/cod/00253de8.c
 !src/cod/002478d8.c
 !src/cod/00239b88.c
@@ -4851,8 +4855,10 @@
 !src/cod/002831c8.c
 !src/cod/00288da8.c
 !src/cod/0028ac58.c
+!src/cod/0028ae18.c
 !src/cod/00294f70.c
 !src/cod/00295380.c
+!src/cod/00295510.cc
 !src/cod/00298d78.c
 !src/cod/00298ef8.c
 !src/cod/00298f88.c

@@ -55,6 +55,11 @@ static __inline__ float fpu_absInPlace(float x)
     __asm__ volatile("mtc1 %1, $f4\n\t"            \
                      "cvt.s.w %0, $f4" : "=f"(dst) : "r"(n) : "$f4")
 
+/* dst = (float)n, moved and converted in dst's own register as one step (0x295540 to 0x295548 in
+ * cEmSetParam_getSetDataPos). There the three results are in $f3, $f2 and $f0; with a separate
+ * mtc1 and FPU_CVT_S_W they are not, and 10 words differ (of 47). */
+#define FPU_FROM_INT(dst, n) __asm__ volatile("mtc1 %1, %0\n\tcvt.s.w %0, %0" : "=f"(dst) : "r"(n))
+
 /* mfc1 dst, src: the raw bits of an FPU register into an integer register (0x2953C0 in
  * cEmSetParam_updateSetDataPos). */
 #define FPU_MFC1(dst, src) __asm__ volatile("mfc1 %0, %1" : "=r"(dst) : "f"(src))
