@@ -12,7 +12,7 @@ struct cScrTexCfg;
 typedef struct PolyCtx {
     int mode;                           /* 0x00 POLYCTX_* */
     char pad04[0x30 - 4];
-    long test;                          /* 0x30 TEST_1 value (0x15BC38, register 0x47 at 0x15B95C) */
+    long test;                          /* 0x30 TEST_1 value (0x15BC38, 0x47 at 0x15B95C) */
     long alpha;                         /* 0x38 ALPHA_1 value (0x15BC50, 0x42 at 0x15B950) */
     char pad40[0x48 - 0x40];
 } PolyCtx;

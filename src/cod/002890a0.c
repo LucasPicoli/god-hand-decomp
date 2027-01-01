@@ -48,7 +48,8 @@ void func_002890A0(cEma2 *self)
             dir.x = ret_.x;
             dir.y = ret_.y;
             dir.z = ret_.z;
-            /* The bare sqrt.s (0x2891C4); __builtin_sqrtf adds a check: 167 for 161 instructions. */
+            /* The bare sqrt.s (0x2891C4); __builtin_sqrtf adds a check: 167 for 161
+             * instructions. */
             FPU_SQRT_S(dist, dir.x * dir.x + dir.z * dir.z);
             pitch = -capVu0Atan2(dir.y, dist);
             if (pitch > PITCH_MAX) {
