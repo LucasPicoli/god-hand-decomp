@@ -3,7 +3,6 @@
 #include "godhand/sftim.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/globals.h"
-extern void func_003563B8(SftimHn *hn);
 extern MpvHandle *MPV_Create(void);
 extern int MPV_SetErrFunc(MpvHandle *mpv, int (*cb)(int a0, int a1), SftimHn *hn);
 extern int func_00354D68(MpvHandle *mpv);

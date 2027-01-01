@@ -7592,6 +7592,7 @@ viBufFlush = 0x003562F8; // type:func
 Obj0000_Set_D_003EE2F4_356348 = 0x00356348; // type:func
 SFMPVP_IsSceMpegUsed = 0x00356358; // type:func
 SFMPVP_Init = 0x00356368; // type:func
+func_003563B8 = 0x003563B8; // type:func
 func_003565D0 = 0x003565D0; // type:func
 mpegError = 0x003565E0; // type:func
 sfmpvp_PutVibuf = 0x00356648; // type:func

@@ -21,7 +21,7 @@ __attribute__((section(".text.func_0034B9E0")))
 void func_0034B9E0(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000a01); }
 
 __attribute__((section(".text.sfmpvp_RestoreMpvp")))
-void sfmpvp_RestoreMpvp(int a0, int a1, int a2) { UTY_MemcpyByte(((*(int *)((char *)a0 + 0x1fc0)) + 0x1150), D_00766C28, 0x48); }
+void sfmpvp_RestoreMpvp(SftimHn *hn) { UTY_MemcpyByte(&hn->mpv.work->vid.mpeg, D_00766C28, sizeof(sceMpeg)); }
 
 __attribute__((section(".text.func_0034E048")))
 void func_0034E048(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000501); }
