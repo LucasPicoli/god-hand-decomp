@@ -54,7 +54,7 @@ void func_002E7E10(EspLight *p)
         /* (cVec *): v10 is a float[4] in the record. */
         d = (cVec *)l->v10;
         cVec_copy3(d, &buf[1]);
-        cNode_setLocalTranslation(&p->node, buf);
+        cNode_setLocalTranslation(&p->anim.base, buf);
     } else if (p->renew != 0) {
         StoreVecFromFieldB0_2B6160(buf, p);
         /* (cVec *): v10 is a float[4] in the record. */

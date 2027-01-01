@@ -38,7 +38,7 @@ void *cEmWrap_getPos(void *a0) {
 extern void func_002FBE28(void *obj, void *a1);
 __attribute__((section(".text.InitObjVtableAndRegister_2E76F8")))
 void InitObjVtableAndRegister_2E76F8(EspLight *obj, void *a1) {
-    obj->node.vt = &D_0044E640;
+    obj->anim.base.vt = &D_0044E640;
     cWorldLight_Del_LightData(&D_00604700, obj->lightId, obj->lightKey);
     func_002FBE28(obj, a1);
 }

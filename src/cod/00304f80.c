@@ -32,7 +32,7 @@ void func_00304F80(espEmitter *self, EspAnim *node)
     cVec_set4(&dir, 0.0f, 0.0f, r, 1.0f);
     sceVu0ApplyMatrix(&dir, mtx, &dir);
 
-    func_002B6310(&center, &node->base);
+    center = func_002B6310(&node->base);
     tmpp = &tmp;
     CVEC_COPY(tmp, &dir);
     CVEC_ADD_TO(tmp, &center);

@@ -3,6 +3,7 @@
 /* sn-2.95.3-136 */
 extern "C" {
 
+#include "godhand/cNode.h"
 #include "godhand/cVec.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
@@ -11,7 +12,8 @@ extern "C" {
 
 /* A node that eases toward a target point over a frame count. */
 typedef struct EaseNode {
-    char unk000[0x110];
+    cNode node;                         /* 0x000 */
+    char unk0F4[0x110 - sizeof(cNode)];
     unsigned char *motion;              /* 0x110 its byte 0x18C is the frame count */
     char unk114[0x22E - 0x114];
     short frame;                        /* 0x22E current frame */
@@ -34,11 +36,6 @@ typedef struct EaseNode {
     } while (0); } while (0); } while (0)
 
 extern void func_002F4DC8(EaseNode *self, cVec *target);
-/* Declared void here, so this file can't include cNode.h: with the header's cVec * return, $v0 is
- * taken at the call, the next address temporary moves to $v1 and 2 words differ (of 193). */
-extern void func_002B6310(cVec *out, EaseNode *self);
-/* Local because of func_002B6310 above. */
-extern void cNode_setLocalTranslation(EaseNode *self, cVec *v);
 
 /* Eases the node toward its target: on the start frame it records the
  * distance to the target; while frames remain it places the node on the
@@ -50,12 +47,12 @@ void func_002F5020(EaseNode *self)
 {
     if (self->startFrame == self->frame) {
         cVec t;
-        cVec p;
-        CVEC_TEMPS;
 
         CVEC_ZERO(t);
         func_002F4DC8(self, &t);
-        func_002B6310(&p, self);
+        cVec p = func_002B6310(&self->node);
+        CVEC_TEMPS;
+
         {
             cVec *t_ = &tmp_;
             cVec *r_ = &ret_;
@@ -70,10 +67,6 @@ void func_002F5020(EaseNode *self)
     if (self->startFrame < self->frame) {
         cVec t;
         cVec v;
-        cVec p;
-        CVEC_TEMPS;
-        cVec u;
-        cVec w;
         float f;
         float len;
         float scale;
@@ -85,7 +78,11 @@ void func_002F5020(EaseNode *self)
         func_002F4DC8(self, &t);
         self->startFrame = self->motion[0x18C];
         CVEC_ZERO(v);
-        func_002B6310(&p, self);
+        cVec p = func_002B6310(&self->node);
+        CVEC_TEMPS;
+        cVec u;
+        cVec w;
+
         t_ = &tmp_;
         r_ = &ret_;
         VU0_ZERO_VSUB_XYZ_MEM(&tmp_, 0, &t, &p);
@@ -131,7 +128,7 @@ void func_002F5020(EaseNode *self)
             p.y = tmp_.y;
             p.z = tmp_.z;
         }
-        cNode_setLocalTranslation(self, &p);
+        cNode_setLocalTranslation(&self->node, &p);
     }
 }
 
