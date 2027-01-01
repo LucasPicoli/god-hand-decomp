@@ -18,7 +18,7 @@
 
 
 
-/* Phase machine on the step byte, 70 case labels. Calls irand, func_0026A638,
+/* Phase machine on the step byte, 70 case labels. Calls irand, cEm00_createHeld,
  * Obj0000_Get_Byte_17C3_NZ_2_276468, func_002A8578, moveMotion, func_002705D8 and 4 more. */
 __attribute__((section(".text.func_0023F5C8"))) void func_0023F5C8(cEm00 *self)
 {
@@ -188,7 +188,7 @@ __attribute__((section(".text.func_0023F5C8"))) void func_0023F5C8(cEm00 *self)
                     int b = *(int *)(p + 0x304);
                     s1v = EM_RES_REC(b, 0xFD4);
                     s0v = EM_RES_REC(b, 0xFD8);
-                    func_0026A638(self, 0);
+                    cEm00_createHeld(self, 0);
                 } break;
 
                 case 0x210:

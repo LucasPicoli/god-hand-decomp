@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: vec_scale takes a reference. Plain C with CVEC_MUL_SCALAR is 6 words off (of 169). */
+/* SN C++: vec_scale takes a reference. Plain C with CVEC_MUL_SCALAR: 6 words differ (of 169). */
 extern "C" {
 #include "godhand/cEm00.h"
 #include "godhand/cEm00Fn.h"
@@ -18,13 +18,13 @@ static __inline__ void vec_scale(cVec *v, const float &s)
     CVEC_MUL_SCALAR(*v, s);
 }
 
-/* Throw weapon at the player from the enemy's child idx: aim at a jittered point 1.5 above
- * the player, with a faster throw on game level 5. type is the weapon's model id and is not
- * read. */
-__attribute__((section(".text.func_0026B240")))
-void func_0026B240(cEm00 *self, void *obj, int type, int idx)
+/* Throw weapon obj at the player from the enemy's child idx: aim at a jittered point 1.5 above
+ * the player, with a faster throw on game level 5. Nothing happens when obj is 0 (0x26B264) or
+ * the enemy has no such child (0x26B2A0). type, the weapon's CreateObj kind, is not read. */
+__attribute__((section(".text.cEm00_throwWeaponAtPlayer")))
+void cEm00_throwWeaponAtPlayer(cEm00 *self, void *obj, int type, int idx)
 {
-    int frame[3];
+    int frame[3];                       /* cOmBase_childAtIdx's dead count store (0x26B278) */
     cVec target;
     cVec dir;
     CVEC_TEMPS;
@@ -32,7 +32,7 @@ void func_0026B240(cEm00 *self, void *obj, int type, int idx)
     cParts *hand;
     float speed;
 
-    /* (cOmWeapon *): the caller hands a weapon from func_0026AA30 (0x217938). */
+    /* (cOmWeapon *): the callers pass func_0026AA30's weapon (0x217920, 0x217938). */
     weapon = (cOmWeapon *)obj;
     if (weapon == 0) {
         return;

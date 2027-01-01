@@ -5,10 +5,10 @@
 #include "godhand/sceVu0.h"
 
 /* Normalize unk480 and ease unk1758 toward the slope, then lower child 0's anchor. */
-__attribute__((section(".text.func_00275668")))
-void func_00275668(cEm00 *self)
+__attribute__((section(".text.cEm00_lowerOnSlope")))
+void cEm00_lowerOnSlope(cEm00 *self)
 {
-    int frame[3];
+    int frame[3];                       /* cOmBase_childAt's dead count store (0x2756EC) */
     CVEC_TEMPS;
     cParts *body;
     float max;
@@ -37,7 +37,7 @@ void func_00275668(cEm00 *self)
     case 0x260:
     case 0x264:
     case 0x265:
-    case 0x26A:
+    case EM_NO_SCREEN_GHOST:
     case 0x270:
     case 0x271:
     case 0x272:
@@ -71,6 +71,7 @@ void func_00275668(cEm00 *self)
         if (max < sink) {
             sink = max;
         }
+        /* 0x2757E8; what these bits of the motion mean isn't known, so they have no name */
         if (self->seqFlags & 0x42C) {
             sink = 0.0f;
         }

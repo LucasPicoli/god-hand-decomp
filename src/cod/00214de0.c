@@ -486,7 +486,7 @@ void func_00214DE0(cEm00 *self)
     switch (self->emNo) {
     case 0x20F:
         if (self->unk1714 <= 0.0f && (self->seqFlags & EMMOVE_THROW_FRAME)) {
-            func_0026A638(self, 0);
+            cEm00_createHeld(self, 0);
             EmThrower_throwHeld(self, 0, 0);
         }
         break;

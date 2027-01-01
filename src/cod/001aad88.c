@@ -1,4 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cOm60.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/cGameObj.h"
@@ -102,21 +103,21 @@ void cOm59_setParent(void *a0, int a1, int a2, float *a3, float *t0) {
 }
 
 __attribute__((section(".text.func_001B15C8")))
-void func_001B15C8(void *a0, int a1, int a2, float *a3, float *t0) {
-    float *d1 = (float*)((char*)a0 + 0x610);
+void func_001B15C8(cOm60 *self, int parent, int part, float *ofs, float *rot) {
+    float *d1 = (float*)((char*)self + 0x610);
     float *d2;
-    *(int*)((char*)a0 + 0x600) = a1;
-    *(int*)((char*)a0 + 0x604) = a2;
-    if (d1 != a3) {
-        d1[0] = a3[0];
-        d1[1] = a3[1];
-        d1[2] = a3[2];
+    *(int*)((char*)self + 0x600) = parent;
+    *(int*)((char*)self + 0x604) = part;
+    if (d1 != ofs) {
+        d1[0] = ofs[0];
+        d1[1] = ofs[1];
+        d1[2] = ofs[2];
     }
-    d2 = (float*)((char*)a0 + 0x620);
-    if (d2 != t0) {
-        d2[0] = t0[0];
-        d2[1] = t0[1];
-        d2[2] = t0[2];
+    d2 = (float*)((char*)self + 0x620);
+    if (d2 != rot) {
+        d2[0] = rot[0];
+        d2[1] = rot[1];
+        d2[2] = rot[2];
     }
 }
 
