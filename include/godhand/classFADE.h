@@ -40,7 +40,7 @@ typedef struct classFADE {
     unsigned char kind;                 /* 0x1D taken from the depth 0xFFFF (0x30763C) */
     short unk1E;
     unsigned int otMin;                 /* 0x20 ordering table range, first */
-    unsigned int otMax;                 /* 0x24 and last */
+    unsigned int otMax;                 /* 0x24 and last (sw 0x307784) */
 #ifdef __cplusplus
     /* The methods (00307208.cc). C code calls them through the prototypes below. */
     void start(unsigned int kind, unsigned int state, unsigned int type, unsigned int col,
@@ -52,6 +52,7 @@ typedef struct classFADE {
     void func_003077B0() __asm__("func_003077B0");
 #endif
 } classFADE;
+typedef char classFADE_size_check[(sizeof(classFADE) == 0x28) ? 1 : -1];
 
 extern classFADE D_00747470;
 

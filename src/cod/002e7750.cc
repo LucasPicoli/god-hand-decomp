@@ -124,11 +124,13 @@ int func_002E7750(EspLight *self)
                   self->anim.data->unk07C[2], 1.0f);
         cWorldLight_CopyVec3(rec.v10, &c.x);
     }
-    rec.f5E = self->unk2D0 * 100.0f;
+    /* (unsigned short): retail converts the float and stores a halfword (0x2E7AD0, 0x2E7AE0). */
+    rec.f5E = (unsigned short)(self->unk2D0 * 100.0f);
     rec.owner[WORLDLIGHT_OWNER_IDX] = self->recOwner[0];
     rec.owner[WORLDLIGHT_OWNER_USE] = self->recOwner[1];
     rec.f5C = F32toF16(self->unk2D4);
-    rec.f61 = self->unk2D8 * 100.0f;
+    /* (unsigned char): retail converts the float and stores a byte (0x2E7AF4, 0x2E7B00). */
+    rec.f61 = (unsigned char)(self->unk2D8 * 100.0f);
     rec.f62 = F32toF16(self->unk2DC);
     rec.flags = 0;
     if (self->unk2C4)

@@ -88,6 +88,7 @@ void classFADE::func_00307388()
         diff = col2.c[3] - a;
         a += count * diff / time;
         count++;
+        /* Jump into this arm: retail branches here from the finished fade (0x307444). */
 draw:
         func_00307840(&ctx);
         ctx.mode = POLYCTX_TEST | POLYCTX_ALPHA;

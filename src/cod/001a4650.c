@@ -52,6 +52,7 @@ void func_001A4650(cOm4f *self)
                         cActionButton_set(&D_00568288, 4, DOOR_BUTTON_OPEN, 0,
                                           Tramp_cOm4f_setOpen_1A4B90, (int)self, 0);
                     } else {
+                        /* (int): the button keeps the handler's argument as an int. */
                         cActionButton_set(&D_00568288, 4, DOOR_BUTTON_CLOSE, 0,
                                           Tramp_cOm4f_setClose_1A4BB0, (int)self, 0);
                     }
