@@ -85,6 +85,9 @@ void srd_exec_hst(IopReq *srd);
 void SRD_WaitForExecServer(void);
 void SRD_WaitComplete(IopReq *srd);
 
+/* A short busy wait, between two polls of a request (003312b8.c). */
+void func_003312B8(void);
+
 /* Asks the server to cancel the request. */
 void SRD_Break(IopReq *srd);
 
