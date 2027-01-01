@@ -35,6 +35,8 @@ extern cHeap D_00754240;
 extern cHeap D_00754C10;
 extern cHeap D_00754C20;
 
+/* Place the arenas; with a0 1 all but the first. */
+void func_0030ECF8(int a0);
 void func_002A9528(cHeap *self);    /* constructor: clears the first two words */
 void Arena_init(cHeap *self, void *base, unsigned int size, int user);
 void func_002A94F0(cHeap *self);    /* one free block over the whole arena */

@@ -147,5 +147,7 @@ void cScenario_endKurohukuBattle(cScenario *target);
 void func_002C32F0(cScenario *o);
 void ResetActorState_2C3440(void *a0);
 void ClearInputState_2C33D8(void *a0);
+/* End every task of the scenario a0 and clear its byte at 0x14. */
+void ClearActorList_2C32C0(void *a0);
 
 #endif /* GODHAND_CSCENARIO_H */

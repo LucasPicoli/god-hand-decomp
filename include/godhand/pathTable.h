@@ -31,6 +31,8 @@ typedef struct PathHead {
     int nodesOfs;                       /* 0xC */
 } PathHead;
 
+extern PathTable D_00580D40;            /* the game's path table */
+
 extern char D_0042C6B0[];               /* "Release" */
 extern char D_0042C6B8[];               /* "_DATA.AFS" */
 extern char D_0042C6C8[];               /* "GodHand.fst" */

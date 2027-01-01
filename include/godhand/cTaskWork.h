@@ -36,6 +36,8 @@ typedef char cTaskWork_chk_arg[(int)&((cTaskWork *)0)->arg == 0x18 ? 1 : -1];
 typedef char cTaskWork_chk_kind[(int)&((cTaskWork *)0)->kind == 0x1E ? 1 : -1];
 typedef char cTaskWork_chk_attr[(int)&((cTaskWork *)0)->attr == 0x50 ? 1 : -1];
 
+/* Stop the task: clear running, then end its thread. */
+void cTaskWork_kill(cTaskWork *self);
 /* Called by the task itself: sleep for frames frames, waking the manager first
  * (retail sleep__9cTaskWorkUs). */
 void cTaskWork_sleep(cTaskWork *self, unsigned short frames);
