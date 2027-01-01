@@ -198,9 +198,9 @@ void func_002A5EC0(cGame *self)
     work = GAMESYS_WORK(sys);
     cam_setArea(&D_00463050, SearchData(work->pack, D_0044AD78, 0));
     ResetActorState_2C3440(D_003C2F84);
-    func_0031BE78(self->path);
+    func_0031BE78(&self->path);
     if (!(sys->flags598 & 0x80000))
-        func_0031C1D0(self->path, SearchData(work->pack, D_0044AD80, 0));
+        func_0031C1D0(&self->path, SearchData(work->pack, D_0044AD80, 0));
     self->rate = 0.5f;
     work->unk569 = 2;
     self->state = 4;

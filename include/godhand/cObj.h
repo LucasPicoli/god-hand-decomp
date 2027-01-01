@@ -82,6 +82,8 @@ void func_00319E00(void *a0);
 void func_0031D2F8(cModel *model, int idx);
 void func_0031A0B8(void *a0, unsigned int a1);
 void func_0031A088(char *a0, unsigned int a1);
+/* Sets the enemy's step to 2 when it is idle in phase 8 (001bd178.c). */
+void func_002896B0(cObj *p);
 
 /* Whether the actor id of obj lies in [lo, hi), as a long flag. The retail
  * range tests build the flag with a branch and a copy, then mask it with 0xFF

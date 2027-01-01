@@ -13,7 +13,6 @@
 #include "godhand/cEmManage.h"
 
 extern void SetBytes2F4Mode10_2833C0(void *a0, int a1);
-extern void func_0027D670(void *a0, int a1, int a2);
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 
 __attribute__((section(".text.func_0025B5A8")))
@@ -37,33 +36,53 @@ void func_0025B5A8(void *a0){ char *s0=(char*)a0;
   break; } }
 
 __attribute__((section(".text.func_0027C2B8")))
-void func_0027C2B8(void *a0){ char *s0=(char*)a0; int v0; float f;
- *(int*)(s0+0x1560)|=3;
- switch(*(unsigned char*)(s0+0x2F6)){
- case 0:
-  *(unsigned char*)(s0+0x2F7)=irand()&1;
-  if(*(unsigned char*)(s0+0x2F7)){ v0=*(int*)(s0+0x304);
-   func_002A8578(s0,*(int*)(v0+0x18)+v0,*(int*)(v0+0x1C)+v0,5,0.0f,0,0);
-   InitRenderStruct_2A8608((cGameObj *)s0,0xBC,0x1E,0,2,(void *)(*(int*)(s0+0x15B0))); }
-  else { v0=*(int*)(s0+0x304);
-   func_002A8578(s0,*(int*)(v0+0x20)+v0,*(int*)(v0+0x24)+v0,5,0.0f,0,0);
-   InitRenderStruct_2A8608((cGameObj *)s0,0xBC,0x1F,0,2,(void *)(*(int*)(s0+0x15B0))); }
-  *(int*)(s0+0x5F0)=1;
-  *(int*)(s0+0x600)=0;
-  *(unsigned char*)(s0+0x2F6)=*(unsigned char*)(s0+0x2F6)+1;
- case 1:
-  if(moveMotion(s0)!=0){ *(unsigned char*)(s0+0x2F4)=0; *(unsigned char*)(s0+0x2F5)=0;
-   *(unsigned char*)(s0+0x2F6)=0; *(unsigned char*)(s0+0x2F7)=0; }
- }
- if(*(unsigned short*)(s0+0x3AC)&1){
-  if(*(unsigned char*)(s0+0x2F7)){
-   f=*(float*)(s0+0x600)-*(float*)(s0+0x5A8);
-   *(float*)(s0+0x600)=f;
-   if(f<=0.0f){ *(float*)(s0+0x600)=6.0f;
-    func_0027D670(s0,*(unsigned char*)(s0+0x2F7),0); } }
-  else if(*(int*)(s0+0x5F0)!=0){ *(int*)(s0+0x5F0)=0;
-    func_0027D670(s0,*(unsigned char*)(s0+0x2F7),0); }
- } else *(int*)(s0+0x5F0)=1;
+void func_0027C2B8(cEm00 *self)
+{
+    char *v0;
+    float f;
+
+    self->unk1560 |= 3;
+    switch (self->step) {
+    case 0:
+        self->stepArg = irand() & 1;
+        if (self->stepArg) {
+            v0 = self->pack;
+            func_002A8578(self, *(int *)(v0 + 0x18) + (int)v0, *(int *)(v0 + 0x1C) + (int)v0,
+                          5, 0.0f, 0, 0);
+            InitRenderStruct_2A8608((cGameObj *)self, 0xBC, 0x1E, 0, 2, self->heldObj);
+        } else {
+            v0 = self->pack;
+            func_002A8578(self, *(int *)(v0 + 0x20) + (int)v0, *(int *)(v0 + 0x24) + (int)v0,
+                          5, 0.0f, 0, 0);
+            InitRenderStruct_2A8608((cGameObj *)self, 0xBC, 0x1F, 0, 2, self->heldObj);
+        }
+        self->timerA = 1;
+        self->timer = 0.0f;
+        self->step = self->step + 1;
+        /* fallthrough */
+    case 1:
+        if (moveMotion(self) != 0) {
+            self->mode = 0;
+            self->phase = 0;
+            self->step = 0;
+            self->stepArg = 0;
+        }
+    }
+    if (self->seqFlags & 1) {
+        if (self->stepArg) {
+            f = self->timer - self->speedRate;
+            self->timer = f;
+            if (f <= 0.0f) {
+                self->timer = 6.0f;
+                cEm00_throwHeld(self, self->stepArg, 0);
+            }
+        } else if (self->timerA != 0) {
+            self->timerA = 0;
+            cEm00_throwHeld(self, self->stepArg, 0);
+        }
+    } else {
+        self->timerA = 1;
+    }
 }
 
 static __inline__ long inr(unsigned short k, int lo, int hi)

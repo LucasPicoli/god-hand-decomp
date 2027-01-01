@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -44,25 +43,25 @@ __attribute__((section(".text.func_0011BAF8")))
 void func_0011BAF8(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s0;
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
 
     switch (s1->step) {
     case 0:
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xCF, a0, 0, 0, 0, 0);
-        buf[0] = -0.167f;
-        buf[1] = 0.0f;
-        buf[2] = 1.0176f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s0, buf, 0, v);
+        buf.x = -0.167f;
+        buf.y = 0.0f;
+        buf.z = 1.0176f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(s1, s0, &buf, 0, v);
         cEm00_GetPlMotion(s0, 0, v, v);
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
@@ -72,10 +71,10 @@ void func_0011BAF8(void *a0)
         /* fallthrough */
     case 1:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s0 != 0) {
-            char *d;
-            char *e = s0 + 0x550;
+            cVec *d;
+            cVec *e = &s0->vel;
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            d = *(char **)((char *)s1 + 0xF0);
+            d = s1->pos;
             VU0_VADD_XYZ_IP(d, 0, e);
         }
         func_00124EC0(s1);
@@ -111,7 +110,7 @@ void func_0011BAF8(void *a0)
                 cCoreSave *s2 = &D_00569B70;
                 cCoreSave_addGameLevelPoint(s2, -0x140);
                 if (s0 != 0) {
-                    func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 30.0f));
+                    func_0012C0F8(s1, (int)(s0->unk76C * 30.0f));
                 }
                 if (s1->hp <= 0) {
                     cSnd *g = &D_005FEE00;

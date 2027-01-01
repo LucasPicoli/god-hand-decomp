@@ -133,10 +133,13 @@ typedef struct espSpawnEmit {
      * pair as a value and its speed (0x304BC8, 0x30433C). */
     float radius;                       /* 0xB0 of the circle nodes start on (0x304FC0) */
     float speedScale;                   /* 0xB4 multiplies espSpawn.speed (0x3050E0) */
-    char unkB8[0xF0 - 0xB8];
+    char unkB8[0xC0 - 0xB8];
+    float sizeTo;                       /* 0xC0 size rate at the end of the emit (0x304570) */
+    char unkC4[0xF0 - 0xC4];
 } espSpawnEmit;
 typedef char espSpawnEmit_size_check[sizeof(espSpawnEmit) == 0xF0 ? 1 : -1];
 typedef char espSpawnEmit_dir_check[(int)&((espSpawnEmit *)0)->dir == 0x98 ? 1 : -1];
+typedef char espSpawnEmit_sizeTo_check[(int)&((espSpawnEmit *)0)->sizeTo == 0xC0 ? 1 : -1];
 
 /* A spawn record: what an emitter spawns, and the settings its nodes keep a pointer to. */
 typedef struct espSpawn {
@@ -151,7 +154,7 @@ typedef struct espSpawn {
     signed char lock;                   /* 0x0BE */
     char unk0BF;
     unsigned short delay;               /* 0x0C0 the emitter's delay (0x30298C) */
-    unsigned short unk0C2;              /* 0x0C2 the emitter's unk188 */
+    unsigned short unk0C2;              /* 0x0C2 the emitter's emitEnd */
     char unk0C4[0x128 - 0xC4];
     unsigned char kind;                 /* 0x128 emitter kind to pull from the pool */
     char unk129[0x12E - 0x129];
@@ -342,13 +345,20 @@ typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
 typedef struct EspJitterNode {
     EspAnim anim;                       /* 0x000 */
     char unk254[0x2B0 - 0x254];
-    int atTarget;                       /* 0x2B0 data->u.jitter.atTarget */
+    unsigned int atTarget;              /* 0x2B0 data->u.jitter.atTarget; compared unsigned (sltu
+                                         * at 0x2F3450) */
     unsigned int seed;                  /* 0x2B4 */
     float range;                        /* 0x2B8 |data->ofsX| */
-    float rangeY;                       /* 0x2BC |data->ofsY|, stored and not read here */
+    float rangeY;                       /* 0x2BC |data->ofsY|; EspJitterNode_placeGrid reads it
+                                         * (lwc1 at 0x2F3208) */
 } EspJitterNode;
+typedef char EspJitterNode_atTarget_check[(int)&((EspJitterNode *)0)->atTarget == 0x2B0 ? 1 : -1];
+typedef char EspJitterNode_rangeY_check[(int)&((EspJitterNode *)0)->rangeY == 0x2BC ? 1 : -1];
 
 int func_002F6CF8(EspJitterNode *self);
+/* Place the jitter node on a grid along the view line, then put it back
+ * (method-table word at 0x44EFCC). */
+void EspJitterNode_placeGrid(EspJitterNode *self);
 
 /* A node that swings: the sine of angle[0] and the cosines of angle[1] and angle[2], times
  * amp and data->swingSize, are its offset from its path (func_002FD610). The name is our
@@ -428,7 +438,7 @@ typedef struct espEmitter {
     float time;                         /* 0x180 */
     char unk184[2];
     short delay;                        /* 0x186 frames before it starts */
-    short unk188;                       /* 0x188 */
+    short emitEnd;                      /* 0x188 last emit frame (0x304590) */
     short unk18A;
     short unk18C;                       /* 0x18C */
     unsigned short unk18E;              /* 0x18E */
@@ -441,9 +451,52 @@ typedef struct espEmitter {
     unsigned char unk226;               /* 0x226 the owner's mode (0x30417C) */
     unsigned char unk227;               /* 0x227 and its phase */
     float age;                          /* 0x228 */
-    char unk22C[0x260 - 0x22C];
+    char unk22C[0x240 - 0x22C];
+    float ringR;                        /* 0x240 ring radius (0x3045FC) */
+    float ringVel;                      /* 0x244 (0x30433C) */
+    float ringAcc;                      /* 0x248 (0x304340) */
+    float ringDamp;                     /* 0x24C (0x304344) */
+    float sizeRate;                     /* 0x250 (0x3045D0) */
+    unsigned char ringAxis;             /* 0x254 0 z, 1 x, 2 y (0x3045F0) */
+    char unk255[0x260 - 0x255];
 } espEmitter;                           /* 0x260, the slots at D_0071B940 */
 typedef char espEmitter_size_check[sizeof(espEmitter) == 0x260 ? 1 : -1];
+typedef char espEmitter_ringR_check[(int)&((espEmitter *)0)->ringR == 0x240 ? 1 : -1];
+typedef char espEmitter_ringAxis_check[(int)&((espEmitter *)0)->ringAxis == 0x254 ? 1 : -1];
+typedef char espEmitter_emitEnd_check[(int)&((espEmitter *)0)->emitEnd == 0x188 ? 1 : -1];
+
+/* The emitter method table: delta and function pairs, as cGameObjVt. */
+typedef struct espEmitVt {
+    char unk00[0x18];
+    short emitDelta;                    /* 0x18 */
+    short pad1A;
+    int (*emit)(void *self, cVec *pos); /* 0x1C */
+    char unk20[0x30 - 0x20];
+    short addDelta;                     /* 0x30 */
+    short pad32;
+    void (*add)(void *self, void *child);
+    short upd0Delta;                    /* 0x38 */
+    short pad3A;
+    void (*upd0)(void *self);
+    short upd1Delta;                    /* 0x40 */
+    short pad42;
+    void (*upd1)(void *self);
+    short upd2Delta;                    /* 0x48 */
+    short pad4A;
+    void (*upd2)(void *self);
+    short upd3Delta;                    /* 0x50 */
+    short pad52;
+    void (*upd3)(void *self);
+} espEmitVt;
+
+/* Mark the emitter finished (0x40000000 at 0x114). */
+void func_00302918(espEmitter *self);
+/* How many particles the emitter should spawn this frame. */
+int func_003035D0(espEmitter *self);
+/* A ring emitter's frame (0x3041B8). */
+void espEmitter_updateRing(espEmitter *self);
+/* Finish one particle after its emit hook. */
+void func_002FCD60(EspAnim *self);
 
 /* Step *frame, an effect's frame time, forward or back by the global step, in hundredths. */
 void func_002FA350(float *frame);

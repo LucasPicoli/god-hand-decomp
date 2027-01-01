@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/adxPly.h"
+#include "godhand/espSys.h"
 
 extern int NoOp_33E6A8(AdxPly *adxt, int vol);
 extern int NoOp_33E6B0(void);
@@ -12,6 +13,6 @@ void ADXT_SetOutVol(AdxPly *adxt, int vol) {
 }
 
 __attribute__((section(".text.func_00302918")))
-void func_00302918(int *a0){
-    *(int *)((char *)a0 + 0x114) |= 0x40000000;
+void func_00302918(espEmitter *self) {
+    self->flags |= 0x40000000;
 }

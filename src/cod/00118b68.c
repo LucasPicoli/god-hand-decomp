@@ -4,7 +4,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_007474A8;
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -20,8 +19,8 @@ __attribute__((section(".text.func_00118B68")))
 void func_00118B68(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s2;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s2;
+    cVec buf __attribute__((aligned(16)));
     short f15;
     char *p1;
     char *q1;
@@ -30,7 +29,7 @@ void func_00118B68(void *a0)
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     cEmManage_SetSlotWait(&D_005864F0, 2);
@@ -40,12 +39,12 @@ void func_00118B68(void *a0)
         float v;
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = 0.005f;
-        buf[2] = 1.5413f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = 0.005f;
+        buf.z = 1.5413f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 0, v);
         cEm00_GetPlMotion(s2, 0x45, v, v);
         cCoreSave_addGameLevelPoint(&D_00569B70, 0x64);
         s1->unk56A = 1;
@@ -55,8 +54,8 @@ void func_00118B68(void *a0)
     case 1:
         func_002DB7A8();
         if (s2 != 0) {
-            char *q = s2 + 0x550;
-            char *p = *(char **)((char *)s1 + 0xF0);
+            cVec *q = &s2->vel;
+            cVec *p = s1->pos;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);
@@ -67,12 +66,12 @@ void func_00118B68(void *a0)
         break;
     case 2: {
         float v;
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.051f;
-        buf[2] = 0.1946f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 1, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.051f;
+        buf.z = 0.1946f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 1, v);
         cEm00_GetPlMotion(s2, 0x46, v, v);
         s1->unk568 = 0x5A;
         *(int *)((char *)s1 + 0x15B0) = 0;
@@ -84,10 +83,10 @@ void func_00118B68(void *a0)
     case 3:
         func_002DB7A8();
         if (s2 != 0) {
-            char *q;
-            char *p;
-             p = *(char **)((char *)s1 + 0xF0);
-            q = s2 + 0x550;
+            cVec *q;
+            cVec *p;
+             p = s1->pos;
+            q = &s2->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         if (s1->unk568 != 0)
@@ -158,7 +157,7 @@ void func_00118B68(void *a0)
         func_00124EC0(s1);
         if (moveMotion(s1) && s1->unk568 <= 0) {
             s1->step = 4;
-            if (s2 != 0 && *(short *)(s2 + 0x54A) < 0x1F)
+            if (s2 != 0 && s2->hp < 0x1F)
                 s1->step = 6;
         }
         cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
@@ -168,12 +167,12 @@ void func_00118B68(void *a0)
     
     case 4: {
         float v;
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.051f;
-        buf[2] = 0.2174f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 1, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.051f;
+        buf.z = 0.2174f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 1, v);
         cEm00_GetPlMotion(s2, 0x47, v, v);
         f15 = 0xF;
         *(short *)((char *)s1 + 0x56E) = f15;
@@ -204,12 +203,12 @@ void func_00118B68(void *a0)
     
     case 6: {
         float v;
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.051f;
-        buf[2] = 0.2174f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 1, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.051f;
+        buf.z = 0.2174f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 1, v);
         cEm00_GetPlMotion(s2, 0x48, v, v);
         f15 = 0xF;
         *(short *)((char *)s1 + 0x56E) = f15;

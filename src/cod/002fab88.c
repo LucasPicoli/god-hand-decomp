@@ -4,6 +4,7 @@
 #include "godhand/cIDManager.h"
 #include "godhand/stageSet.h"
 #include "godhand/gameWork.h"
+#include "godhand/espSys.h"
 
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
@@ -12,16 +13,7 @@ extern char D_0071B8C0[];
 extern int D_00741940[];
 extern int D_00741960[];
 extern int D_00741980[];
-extern unsigned char D_0071B940[];
-extern void func_00302918(void *p);
-
-
-
-
-
-
-
-
+extern espEmitter D_0071B940[];
 
 __attribute__((section(".text.func_0031D1B0")))
 void func_0031D1B0(void)
@@ -86,7 +78,7 @@ void *func_002FAB88(int a0)
 __attribute__((section(".text.func_00300AE8")))
 void func_00300AE8(int a0, int a1)
 {
-    char *p;
+    espEmitter *p;
     int i;
     unsigned int mask;
     int w;
@@ -97,12 +89,12 @@ void func_00300AE8(int a0, int a1)
         if ((D_00741940[w] & mask) == 0) goto next;
         if ((D_00741960[w] & mask) != 0) goto next;
         if ((D_00741980[w] & mask) != 0) goto next;
-        p = (char *)D_0071B940 + i * 0x260;
+        p = &D_0071B940[i];
         if (a1 == 0) {
-            if (*(short *)(p + 0x18C) == a0) goto call;
+            if (p->unk18C == a0) goto call;
         }
         if (a1 != 1) goto next;
-        if (*(short *)(p + 0x18C) == a0) goto next;
+        if (p->unk18C == a0) goto next;
 call:
         func_00302918(p);
 next: ;

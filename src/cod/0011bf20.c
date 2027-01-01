@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 candidate. */
 #include "godhand/cCollisionSolid.h"
@@ -43,26 +42,26 @@ __attribute__((section(".text.func_0011BF20")))
 void func_0011BF20(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
+    cEm00 *s0;
     cCoreSave *s2;
-    char *q;
-    float v[4];
+    cVec *q;
+    cVec v;
     float z;
 
     s1->objFlags |= 0x10000;
     s1->hitFlash = 5.0f;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
     case 0:
         cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xCF, a0, 0, 0, 0, 0);
-        v[1] = 0.0f;
-        v[0] = -0.0437f;
-        v[2] = 1.227f;
-        v[3] = 1.0f;
-        z = v[1];
-        func_001299F0(s1, s0, v, 0, z);
+        v.y = 0.0f;
+        v.x = -0.0437f;
+        v.z = 1.227f;
+        v.w = 1.0f;
+        z = v.y;
+        func_001299F0(s1, s0, &v, 0, z);
         cEm00_GetPlMotion(s0, 3, z, z);
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
@@ -72,9 +71,9 @@ void func_0011BF20(void *a0)
     case 1:
         if (*(short *)((char *)s1 + 0x56E) != 0) {
             if (s0 != 0) {
-                char *pv = s0 + 0x550;
+                cVec *pv = &s0->vel;
                 *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-                q = *(char **)((char *)s1 + 0xF0);
+                q = s1->pos;
                 VU0_VADD_XYZ_IP(q, 0x0, pv);
             }
         }
@@ -114,7 +113,7 @@ void func_0011BF20(void *a0)
         s2 = &D_00569B70;
         cCoreSave_addGameLevelPoint(s2, -0x140);
         if (s0 != 0) {
-            func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 50.0f));
+            func_0012C0F8(s1, (int)(s0->unk76C * 50.0f));
         }
         if (s1->hp <= 0) {
             cSnd *snd = &D_005FEE00;

@@ -10,7 +10,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/motion.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -39,13 +38,13 @@ __attribute__((section(".text.func_001205D8")))
 void func_001205D8(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s0;
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
 
@@ -53,12 +52,12 @@ void func_001205D8(void *a0)
     case 0:
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[0] = -0.1346f;
-        buf[1] = 0.0f;
-        buf[2] = 0.7623f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s0, buf, 0, v);
+        buf.x = -0.1346f;
+        buf.y = 0.0f;
+        buf.z = 0.7623f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(s1, s0, &buf, 0, v);
         cEm00_GetPlMotion(s0, 0x23, v, v);
         *(short *)((char *)s1 + 0x56E) = 0x3C;
         *(int *)((char *)s1 + 0x15B0) = 1;
@@ -80,7 +79,7 @@ void func_001205D8(void *a0)
         if ((s1->seqFlags & 1) != 0 && *(int *)((char *)s1 + 0x15B4) != 0) {
             *(int *)((char *)s1 + 0x15B4) = 0;
             if (s0 != 0) {
-                func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 5.0f));
+                func_0012C0F8(s1, (int)(s0->unk76C * 5.0f));
             }
             func_0012C348(s1, 2);
         } else {
@@ -89,7 +88,7 @@ void func_001205D8(void *a0)
         if ((s1->seqFlags & 2) != 0 && *(int *)((char *)s1 + 0x15B0) != 0) {
             *(int *)((char *)s1 + 0x15B0) = 0;
             if (s0 != 0) {
-                func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 10.0f));
+                func_0012C0F8(s1, (int)(s0->unk76C * 10.0f));
             }
             if (s1->hp <= 0) {
                 s1->hp = 1;

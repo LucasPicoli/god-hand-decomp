@@ -17,22 +17,21 @@
 
 extern int D_007474A8;
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 __attribute__((section(".text.func_0011FD10")))
 void func_0011FD10(void *a0)
 {
     cGameObj *s0 = a0;
     cVec buf;
-    char *s1;
+    cEm00 *s1;
     int f1;
     int f2;
     int lim;
 
     *(char *)((char *)s0 + 0x648) = 0x1E;
     s0->objFlags = s0->objFlags | 0x10000;
-    s1 = *(char **)((char *)s0 + 0x694);
-    *(char **)((char *)s0 + 0x640) = s1;
+    s1 = *(cEm00 **)((char *)s0 + 0x694);
+    *(cEm00 **)((char *)s0 + 0x640) = s1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
@@ -77,11 +76,11 @@ void func_0011FD10(void *a0)
     }
     case 1:
         if (*(short *)((char *)s0 + 0x56E) != 0 && s1 != 0) {
-            char *p;
-            char *q;
-            p = *(char **)((char *)s0 + 0xF0);
+            cVec *p;
+            cVec *q;
+            p = s0->pos;
             *(short *)((char *)s0 + 0x56E) = *(unsigned short *)((char *)s0 + 0x56E) - 1;
-            q = s1 + 0x550;
+            q = &s1->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         s0->hitFlash = 5.0f;
@@ -90,7 +89,7 @@ void func_0011FD10(void *a0)
         cObjBase_addNullSpeed_Rotation((cObjBase *)s0, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if (s1 != 0) {
-            if ((*(unsigned short *)(s1 + 0x3AC) & 3) != 0) {
+            if ((s1->seqFlags & 3) != 0) {
                 switch (irand() % 3) {
                 default:
                 case 0: {
@@ -150,7 +149,7 @@ void func_0011FD10(void *a0)
         if (s1 == 0) {
             break;
         }
-        func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 12.0f));
+        func_0012C0F8(s0, (int)(s1->unk76C * 12.0f));
         break;
     case 2: {
         float v;
@@ -269,10 +268,10 @@ void func_0011FD10(void *a0)
     }
     case 5:
         if (*(short *)((char *)s0 + 0x56E) != 0 && s1 != 0) {
-            char *q = s1 + 0x550;
-            char *p;
+            cVec *q = &s1->vel;
+            cVec *p;
             *(short *)((char *)s0 + 0x56E) = *(unsigned short *)((char *)s0 + 0x56E) - 1;
-            p = *(char **)((char *)s0 + 0xF0);
+            p = s0->pos;
             VU0_VADD_XYZ_IP(p, 0x0, q);
         }
         if (*(short *)((char *)s0 + 0x56C) != 0) {

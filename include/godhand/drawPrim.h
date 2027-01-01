@@ -27,9 +27,20 @@ void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
 
 /* Queue a textured quad over the two corners v[0] and v[1] from the texture image tex,
  * with the UV rectangle in cfg; returns the packet, or 0 when the queue is full.
- * cScrSpriteDraw_drawTex passes D_003C11B0 as drawMode and its own colorNo and fontNo. */
-void *func_0015D168(struct cScrVtx *v, unsigned int color, int arg2, void *tex, int drawMode, int arg5,
-                    struct cScrTexCfg *cfg, int colorNo, int fontNo);
+ * The last two args are the queue kind and prio (drawQueue.h). cScrSpriteDraw_drawTex
+ * passes colorNo and fontNo (jal 0x2C5E64); cScrSheet_drawCellBox passes 6 and 2
+ * (jal 0x2B2040). */
+void *Gp_draw_texSprite(struct cScrVtx *v, unsigned int color, int arg2, void *tex,
+                        unsigned int tbp, int cbp, struct cScrTexCfg *cfg, int kind, int prio);
+
+/* Queue a textured sprite over the two corners v[0] and v[1] from a kind-0 TIM2
+ * file, with the UV rectangle in cfg; returns the packet, or 0 when the heap is
+ * full. cScrSpriteDraw_drawTex calls it when the file starts with TIM2 magic
+ * (jal at 0x2C5E2C) and passes D_003C11B0 as tbp and its own colorNo and fontNo.
+ * tbp is unsigned, as on the twin Gp_draw_texSprite. func_0015E0A0 takes int tbp
+ * (tim2.h); the unsigned argument still matches. arg2 is not read. */
+void *Gp_draw_tim2Sprite(struct cScrVtx *v, unsigned int color, int arg2, void *tex,
+                    unsigned int tbp, int cbp, struct cScrTexCfg *cfg, int kind, int prio);
 
 /* Queue a flat sprite over the corners v[0] and v[1] in the packed colour color,
  * with cfg's texel window and TEST value when cfg asks for them; kind and prio

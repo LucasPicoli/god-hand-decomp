@@ -68,6 +68,14 @@ void func_002B5EC0(char *n);
 void func_002B5D58(void *arg, void *parent);
 /* Child n, counted from the first. */
 void *func_002B5E90(void *obj, int n);
+/* The node's parent, or 0 (0x2B5E50). */
+int func_002B5E50(void *a0);
+/* How many children the node has (0x2B5E58). */
+int func_002B5E58(cNode *self);
+/* Detach every child onto a1, then unlink the node (0x2B5CF0). */
+void func_002B5CF0(void *a0, void *a1);
+/* Copy mtx into the node's world matrix (0x2B6350). */
+void func_002B6350(cNode *self, const void *mtx);
 /* Update the node's world matrix and return it (0x2B61B0, 00200cb0.c). */
 float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
 /* *a0 = node a1's world scale (func_002B6080) or rotation (func_002B60D0),

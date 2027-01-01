@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -39,23 +38,23 @@ __attribute__((section(".text.func_0011C608")))
 void func_0011C608(void *a0)
 {
     cGameObj *s0 = a0;
-    char *s1;
-    float v[4] __attribute__((aligned(16)));
+    cEm00 *s1;
+    cVec v __attribute__((aligned(16)));
 
     s0->objFlags |= 0x10000;
     s0->hitFlash = 5.0f;
-    s1 = *(char **)((char *)s0 + 0x694);
+    s1 = *(cEm00 **)((char *)s0 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0: {
         float z;
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = -0.0746000037f;
-        v[2] = 0.637199998f;
-        v[3] = 1.0f;
-        func_001299F0(s0, s1, v, 0, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = -0.0746000037f;
+        v.z = 0.637199998f;
+        v.w = 1.0f;
+        func_001299F0(s0, s1, &v, 0, z);
         CallWithAndClearField698_12AC28(s0);
         func_0012B928(s0);
         cEm00_GetPlMotion(s1, 7, z, z);
@@ -66,10 +65,10 @@ void func_0011C608(void *a0)
     /* fallthrough */
     case 1:
         if (*(short *)((char *)s0 + 0x56E) != 0 && s1 != 0) {
-            char *q = s1 + 0x550;
-            char *p;
+            cVec *q = &s1->vel;
+            cVec *p;
             *(short *)((char *)s0 + 0x56E) = *(unsigned short *)((char *)s0 + 0x56E) - 1;
-            p = *(char **)((char *)s0 + 0xF0);
+            p = s0->pos;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s0);
@@ -80,12 +79,12 @@ void func_0011C608(void *a0)
         break;
     case 2: {
         float z;
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = -0.0746000037f;
-        v[2] = 0.637199998f;
-        v[3] = 1.0f;
-        func_001299F0(s0, s1, v, 0, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = -0.0746000037f;
+        v.z = 0.637199998f;
+        v.w = 1.0f;
+        func_001299F0(s0, s1, &v, 0, z);
         cEm00_GetPlMotion(s1, 8, z, z);
         *(int *)((char *)s0 + 0x15B0) = 5;
         s0->step = s0->step + 1;
@@ -100,7 +99,7 @@ void func_0011C608(void *a0)
             *(int *)((char *)s0 + 0x15B0) = t;
             if (t == 0) {
                 if (s1 != 0)
-                    func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 10.0f));
+                    func_0012C0F8(s0, (int)(s1->unk76C * 10.0f));
                 func_0012C348(s0, 0);
             }
         }

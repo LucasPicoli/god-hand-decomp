@@ -80,12 +80,12 @@ void memcpyalpha(unsigned char *dst, unsigned char *src, unsigned int n) {
 }
 
 __attribute__((section(".text.func_002B5E58")))
-int func_002B5E58(cNode *this) {
+int func_002B5E58(cNode *self) {
     cNode *p;
     int n;
 
     n = 0;
-    p = this->child;
+    p = self->child;
     if (p != 0) {
         n = 1;
         for (p = p->next; p != 0; p = p->next) {

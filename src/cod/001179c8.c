@@ -1,7 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_007474A8;
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
@@ -39,13 +38,13 @@ extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 __attribute__((section(".text.func_001179C8")))
 void func_001179C8(cGameObj *s1)
 {
-    float buf[4];
+    cVec buf;
     cEmManage *s0;
-    char *s2;
+    cEm00 *s2;
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     s0 = &D_005864F0;
     cEmManage_SetPlCatched(s0);
@@ -58,12 +57,12 @@ void func_001179C8(cGameObj *s1)
 
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.181799993f;
-        buf[2] = 1.17859995f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.181799993f;
+        buf.z = 1.17859995f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 0, v);
         cEm00_GetPlMotion(s2, 0x3A, v, v);
         cCoreSave_addGameLevelPoint(&D_00569B70, 0x64);
         s1->unk56A = 1;
@@ -73,11 +72,11 @@ void func_001179C8(cGameObj *s1)
     case 1:
         func_002DB7A8();
         if (s2 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
 
-            q = s2 + 0x550;
-            p = *(char **)((char *)s1 + 0xF0);
+            q = &s2->vel;
+            p = s1->pos;
             VU0_VADD_XYZ_IP(p, 0x0, q);
         }
         func_00124EC0(s1);
@@ -91,12 +90,12 @@ void func_001179C8(cGameObj *s1)
     {
         float v;
 
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.233600006f;
-        buf[2] = 1.21519995f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 1, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.233600006f;
+        buf.z = 1.21519995f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 1, v);
         cEm00_GetPlMotion(s2, 0x3B, v, v);
         s1->unk568 = 0x5A;
         (s1->step)++;
@@ -108,11 +107,11 @@ void func_001179C8(cGameObj *s1)
     case 3:
         func_002DB7A8();
         if (s2 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
 
-            q = s2 + 0x550;
-            p = *(char **)((char *)s1 + 0xF0);
+            q = &s2->vel;
+            p = s1->pos;
             VU0_VADD_XYZ_IP(p, 0x0, q);
         }
         if (s1->unk568 != 0) {
@@ -177,12 +176,12 @@ void func_001179C8(cGameObj *s1)
     {
         float v;
 
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = -0.254200011f;
-        buf[2] = 1.16869998f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 1, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = -0.254200011f;
+        buf.z = 1.16869998f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 1, v);
         cEm00_GetPlMotion(s2, 0x3C, v, v);
         *(short *)((char *)s1 + 0x56E) = 0xF;
         (s1->step)++;
@@ -191,13 +190,13 @@ void func_001179C8(cGameObj *s1)
     case 5:
         if (*(short *)((char *)s1 + 0x56E) != 0) {
             if (s2 != 0) {
-                char *p;
-                char *q;
+                cVec *p;
+                cVec *q;
 
                 *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-                p = *(char **)((char *)s1 + 0xF0);
+                p = s1->pos;
                  
-                q = (char *)s1 + 0x550;
+                q = &s1->vel;
                 VU0_VADD_XYZ_IP(p, 0x0, q);
             }
         }
@@ -222,7 +221,7 @@ void func_001179C8(cGameObj *s1)
             unsigned char ok;
             char *e;
 
-            ok = ((*(int *)buf = b = s1->partNum), (lo < b));
+            ok = ((*(int *)&buf = b = s1->partNum), (lo < b));
             if (ok) {
                 e = *(char **)(*(int *)((char *)s1 + 0x278) + 0x5C);
             } else {

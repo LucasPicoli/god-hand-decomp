@@ -15,6 +15,43 @@
 #ifndef GODHAND_CGAME_H
 #define GODHAND_CGAME_H
 
+#include "godhand/cVecType.h"
+
+/* One point of the stage path. PathLine_findNearest reads pos and steps 0x20 (0x2A8148). */
+typedef struct PathLinePt {
+    cVec pos;                           /* 0x00 */
+    char unk10[0x10];
+} PathLinePt;                           /* 0x20 */
+
+/* One line between two path points. Bit 30 keeps the line on; bit 31 alone turns it off
+ * (0x2A8104, 0x2A8110). */
+typedef struct PathLine {
+    unsigned short a;                   /* 0x00 first point (lhu at 0x2A8118) */
+    unsigned short b;                   /* 0x02 second point (lhu at 0x2A8150) */
+    char unk4[4];
+    int flags;                          /* 0x08 */
+} PathLine;                             /* 0x0C */
+
+/* The stage path block at cGame.path. PathFinding writes 0x0, 0x4 and 0xC (0x31BE58).
+ * func_0031BE78 zeros 0x8, 0x10 and 0x18 (0x31BE78). The loader writes 0x14 and 0x18
+ * (func_0031C238). cGame.rate sits at 0x1AC, so the block is 0x20. */
+typedef struct PathLineSet {
+    char unk00[4];
+    PathLine *lines;                    /* 0x04 (lw at 0x2A80F4) */
+    int lineNum;                        /* 0x08 (lw at 0x2A80BC) */
+    PathLinePt *pts;                    /* 0x0C (lw at 0x2A813C) */
+    int ptNum;                          /* 0x10 (lw at 0x2A8128) */
+    char unk14[4];                      /* 0x14 loader p14 (func_0031C238) */
+    int n18;                            /* 0x18 loader n18; zeroed at 0x31BE78 */
+    char unk1C[4];
+} PathLineSet;                          /* 0x20 */
+
+typedef char PathLine_flags_check[(int)&((PathLine *)0)->flags == 0x8 ? 1 : -1];
+typedef char PathLine_size_check[sizeof(PathLine) == 0x0C ? 1 : -1];
+typedef char PathLinePt_size_check[sizeof(PathLinePt) == 0x20 ? 1 : -1];
+typedef char PathLineSet_pts_check[(int)&((PathLineSet *)0)->pts == 0xC ? 1 : -1];
+typedef char PathLineSet_size_check[sizeof(PathLineSet) == 0x20 ? 1 : -1];
+
 typedef struct cGame {
     unsigned char state;                /* 0x000 the game state func_002A5998 switches on
                                          * (lbu at 0x2A5A08): 0 GameInitObj_start, 1
@@ -29,14 +66,31 @@ typedef struct cGame {
                                          * the game-over panel (lw at 0x13D968); cleared
                                          * when a room starts (sw $zero at 0x2A5F70) */
     char unk008[0x18C - 0x8];
-    char path[0x1AC - 0x18C];           /* 0x18C the block func_002A5AD0 hands to PathFinding */
+    PathLineSet path;                   /* 0x18C the block func_002A5AD0 hands to PathFinding
+                                         * (addiu $a0, $s0, 0x18C at 0x2A5AE4); PathLine_findNearest
+                                         * forms it at 0x2A804C */
     float rate;                         /* 0x1AC set to 0.5 by GameInitObj_start (swc1 at 0x2A5BA4) */
     short subScrWait;                   /* 0x1B0 frames left before the sub screen may open */
     short heapWait;                     /* 0x1B2 frames left before the active heap is released */
 } cGame;
 
+typedef char cGame_path_check[(int)&((cGame *)0)->path == 0x18C ? 1 : -1];
+typedef char cGame_rate_check[(int)&((cGame *)0)->rate == 0x1AC ? 1 : -1];
+typedef char cGame_size_check[sizeof(cGame) == 0x1B4 ? 1 : -1];
+
 /* The game object; func_002A5998 runs its state machine. */
 extern cGame D_005CAC90;
+
+/* Four starting distances copied whole, and the distance written when a line is blocked
+ * (0x2A8090, 0x2A8228). */
+extern const float D_0044AE10[4];
+extern const float D_0044AE20;
+
+/* Nearest path line to pos. func_002A74E0 calls it with check 1 (jal at 0x2A79D4).
+ * When check is set, drop a line ChkLine finds blocked. Returns 0 when none is left. */
+PathLine *PathLine_findNearest(cVec *pos, int check);
+/* Clear 0x0, 0x4 and 0xC of the path block and return it (0x31BE5C, 0x31BE60, 0x31BE68). */
+void *PathFinding(PathLineSet *set);
 
 /* func_002A5998's loop on D_005CAC90: func_002A5B00 once before it,
  * func_002A6CA8 and func_002A6DA8 every frame before the switch, then the

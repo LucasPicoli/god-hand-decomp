@@ -12,7 +12,6 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cOmBaseRetire.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern void KillEffectWithFlag(void *a0, int a1, int a2, int a3);
 extern void func_001AAB10(void *a0);
 extern void func_001268F0(void *a0);
@@ -34,7 +33,7 @@ void func_001215C8(void *a0)
 {
     pl00 *s1 = a0;
     cEm00 *s2;
-    float buf[4] __attribute__((aligned(16)));
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->base.hitFlash = 5.0f;
@@ -47,12 +46,12 @@ void func_001215C8(void *a0)
     case 0:
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[0] = -0.257099986f;
-        buf[1] = 0.0f;
-        buf[2] = 1.64129996f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.x = -0.257099986f;
+        buf.y = 0.0f;
+        buf.z = 1.64129996f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(&s1->base, s2, &buf, 0, v);
         cEm00_GetPlMotion(s2, 0x2D, v, v);
         s1->unk15B0 = 1;
         s1->base.unk56E = 0xF;

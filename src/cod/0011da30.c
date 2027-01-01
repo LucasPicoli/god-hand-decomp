@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -41,11 +40,11 @@ __attribute__((section(".text.func_0011DA30")))
 void func_0011DA30(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
-    float buf[4];
+    cEm00 *s0;
+    cVec buf;
 
     s1->hitFlash = 5.0f;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     s1->objFlags = s1->objFlags | 0x10000;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
@@ -56,19 +55,19 @@ void func_0011DA30(void *a0)
 
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        buf[0] = -0.1148f;
-        buf[2] = 1.013f;
-        buf[3] = 1.0f;
-        z = buf[1];
-        func_001299F0(s1, s0, buf, 0, z);
+        buf.y = 0.0f;
+        buf.x = -0.1148f;
+        buf.z = 1.013f;
+        buf.w = 1.0f;
+        z = buf.y;
+        func_001299F0(s1, s0, &buf, 0, z);
         cEm00_GetPlMotion(s0, 0x13, z, z);
         *(int *)((char *)s1 + 0x15B0) = 1;
         *(int *)((char *)s1 + 0x15B4) = 1;
         *(short *)((char *)s1 + 0x56E) = 0xF;
         cCoreSave_addGameLevelPoint(&D_00569B70, -0x140);
         if (s0 != 0) {
-            func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 50.0f));
+            func_0012C0F8(s1, (int)(s0->unk76C * 50.0f));
             if (s1->hp <= 0)
                 s1->hp = 1;
         }
@@ -78,13 +77,13 @@ void func_0011DA30(void *a0)
         /* fallthrough */
     case 1:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s0 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
 
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            p = *(char **)((char *)s1 + 0xF0);
+            p = s1->pos;
              
-            q = s0 + 0x550;
+            q = &s0->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);
@@ -106,7 +105,7 @@ void func_0011DA30(void *a0)
                 *(int *)((char *)s1 + 0x15B0) = 0;
                 cCoreSave_addGameLevelPoint(&D_00569B70, -0x140);
                 if (s0 != 0)
-                    func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 50.0f));
+                    func_0012C0F8(s1, (int)(s0->unk76C * 50.0f));
                 if (s1->hp <= 0) {
                     s1->hp = 0;
                     cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xD6, a0, 0, 0, 0, 0);
@@ -132,12 +131,12 @@ void func_0011DA30(void *a0)
         /* fallthrough */
     case 3:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s0 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
 
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            p = *(char **)((char *)s1 + 0xF0);
-            q = s0 + 0x550;
+            p = s1->pos;
+            q = &s0->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);

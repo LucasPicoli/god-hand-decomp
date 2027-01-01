@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float a4);
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cGameObjFn.h"
 #include "godhand/rand.h"
@@ -55,13 +54,13 @@ void func_00121E88(void *a0)
     switch (s1->base.step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
 
-        buf[0] = -0.416f;
-        buf[1] = 0.0f;
-        buf[2] = -0.4255f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s0, buf, 0, 3.14159274f);
+        buf.x = -0.416f;
+        buf.y = 0.0f;
+        buf.z = -0.4255f;
+        buf.w = 1.0f;
+        func_001299F0(&s1->base, s0, &buf, 0, 3.14159274f);
         cEm00_GetPlMotion(s0, 0x32, 0.0f, 0.0f);
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
@@ -160,15 +159,15 @@ void func_0011C348(void *a0)
     switch (s1->base.step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
-        buf[1] = 0.0f;
-        z = buf[1];
-        buf[0] = -0.5068f;
-        buf[2] = 0.1395f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s0, buf, 0, z);
+        buf.y = 0.0f;
+        z = buf.y;
+        buf.x = -0.5068f;
+        buf.z = 0.1395f;
+        buf.w = 1.0f;
+        func_001299F0(&s1->base, s0, &buf, 0, z);
         cEm00_GetPlMotion(s0, 6, z, z);
         s1->unk15B0 = 1;
         CallWithAndClearField698_12AC28(s1);

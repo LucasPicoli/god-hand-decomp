@@ -11,18 +11,17 @@
 #include "godhand/cEmManage.h"
 
 extern int D_007474A8;
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 
 __attribute__((section(".text.func_00119750")))
 void func_00119750(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s2;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s2;
+    cVec buf __attribute__((aligned(16)));
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     cEmManage_SetSlotWait(&D_005864F0, 2);
@@ -32,12 +31,12 @@ void func_00119750(void *a0)
         float v;
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        v = buf[1];
-        buf[0] = 0.0085f;
-        buf[2] = 3.0808f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.y = 0.0f;
+        v = buf.y;
+        buf.x = 0.0085f;
+        buf.z = 3.0808f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s2, &buf, 0, v);
         cEm00_GetPlMotion(s2, 0x4C, v, v);
         cCoreSave_addGameLevelPoint(&D_00569B70, 0x64);
         s1->unk56A = 1;
@@ -47,8 +46,8 @@ void func_00119750(void *a0)
     case 1:
         func_002DB7A8();
         if (s2 != 0) {
-            char *q = s2 + 0x550;
-            char *p = *(char **)((char *)s1 + 0xF0);
+            cVec *q = &s2->vel;
+            cVec *p = s1->pos;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);
@@ -68,8 +67,8 @@ void func_00119750(void *a0)
     case 3:
         func_002DB7A8();
         if (s2 != 0) {
-            char *q = s2 + 0x550;
-            char *p = *(char **)((char *)s1 + 0xF0);
+            cVec *q = &s2->vel;
+            cVec *p = s1->pos;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         if (s1->unk568 != 0)
@@ -150,11 +149,11 @@ void func_00119750(void *a0)
     /* fallthrough */
     case 5:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s2 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            p = *(char **)((char *)s1 + 0xF0);
-            q = (char *)s1 + 0x550;
+            p = s1->pos;
+            q = &s1->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);

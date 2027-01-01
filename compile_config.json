@@ -1685,6 +1685,12 @@
       ]
     },
     {
+      "path": "src/cod/003041b8.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn",
+      "fp_hazard_rules": "fdivdep"
+    },
+    {
       "path": "src/cod/00305c10.c",
       "compiler": "cygnus-2.96"
     },
@@ -5068,6 +5074,10 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/002a8038.c",
+      "compiler": "sn-2.95.3-136"
+    },
+    {
       "path": "src/cod/0015b0c0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -5083,6 +5093,16 @@
     },
     {
       "path": "src/cod/0015cd20.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn"
+    },
+    {
+      "path": "src/cod/0015d168.c",
+      "compiler": "sn-2.95.3-136",
+      "as": "sn"
+    },
+    {
+      "path": "src/cod/0015d6e8.c",
       "compiler": "sn-2.95.3-136",
       "as": "sn"
     },
@@ -9661,6 +9681,14 @@
       "extern_jtbl": [
         "D_0044B510"
       ]
+    },
+    {
+      "path": "src/cod/002b79e0.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ],
+      "fp_hazard_rules": "fdiv"
     },
     {
       "path": "src/cod/002faca8.c",
@@ -15681,6 +15709,13 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/0011d4b0.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
       "path": "src/cod/001dddb0.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -15961,6 +15996,15 @@
       "path": "src/cod/00247e60.c",
       "compiler": "sn-2.95.3-136",
       "fp_hazard_rules": "mtc1"
+    },
+    {
+      "path": "src/cod/00248058.c",
+      "compiler": "sn-2.95.3-136",
+      "extern_jtbl": [
+        "D_0043D770",
+        "D_0043D790"
+      ],
+      "fp_hazard_rules": "fdiv"
     },
     {
       "path": "src/cod/00113cf8.c",
@@ -19845,6 +19889,14 @@
       "fp_hazard_rules": "fdiv,divli"
     },
     {
+      "path": "src/cod/002f3090.cc",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv,mtc1",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
       "path": "src/cod/002f34b0.cc",
       "compiler": "sn-2.95.3-136",
       "as": "sn",
@@ -21551,6 +21603,14 @@
       "fp_hazard_rules": "fdiv"
     },
     {
+      "path": "src/cod/001ce870.cc",
+      "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
+    },
+    {
       "path": "src/cod/001d4980.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -23060,6 +23120,14 @@
     {
       "path": "src/cod/0027d400.c",
       "compiler": "sn-2.95.3-136",
+      "fp_hazard_rules": "fdiv"
+    },
+    {
+      "path": "src/cod/0027d670.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ],
       "fp_hazard_rules": "fdiv"
     },
     {
@@ -32563,6 +32631,20 @@
       "vaddr": "0x0015CD20",
       "size": 1096,
       "tu": "src/cod/0015cd20.c"
+    },
+    {
+      "name": "Gp_draw_texSprite",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0015D168",
+      "size": 1408,
+      "tu": "src/cod/0015d168.c"
+    },
+    {
+      "name": "Gp_draw_tim2Sprite",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0015D6E8",
+      "size": 1092,
+      "tu": "src/cod/0015d6e8.c"
     },
     {
       "name": "SetFlagOnChildren_167EE8",
@@ -47981,6 +48063,13 @@
       "tu": "src/cod/00303a30.cc"
     },
     {
+      "name": "espEmitter_updateRing",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x003041B8",
+      "size": 1656,
+      "tu": "src/cod/003041b8.c"
+    },
+    {
       "name": "func_00305C10",
       "unit": "asm/cod/000000",
       "vaddr": "0x00305C10",
@@ -52501,6 +52590,13 @@
       "vaddr": "0x002F3070",
       "size": 28,
       "tu": "src/cod/001b5160.c"
+    },
+    {
+      "name": "EspJitterNode_placeGrid",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002F3090",
+      "size": 1056,
+      "tu": "src/cod/002f3090.cc"
     },
     {
       "name": "func_002F34B0",
@@ -59354,6 +59450,13 @@
       "vaddr": "0x002A7CA0",
       "size": 44,
       "tu": "src/cod/002a7ca0.c"
+    },
+    {
+      "name": "PathLine_findNearest",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002A8038",
+      "size": 1132,
+      "tu": "src/cod/002a8038.c"
     },
     {
       "name": "func_0015B0C0",
@@ -71760,6 +71863,13 @@
       "tu": "src/cod/002b6fe8.c"
     },
     {
+      "name": "cObjSimple_MoveRing",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x002B79E0",
+      "size": 1772,
+      "tu": "src/cod/002b79e0.cc"
+    },
+    {
       "name": "func_002FACA8",
       "unit": "asm/cod/000000",
       "vaddr": "0x002FACA8",
@@ -77361,6 +77471,13 @@
       "tu": "src/cod/0011d198.c"
     },
     {
+      "name": "pl00_stepHeld",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0011D4B0",
+      "size": 1404,
+      "tu": "src/cod/0011d4b0.cc"
+    },
+    {
       "name": "ColiseumBattle_Initialize",
       "unit": "asm/cod/000000",
       "vaddr": "0x001EEA38",
@@ -77912,6 +78029,13 @@
       "vaddr": "0x00247E60",
       "size": 500,
       "tu": "src/cod/00247e60.c"
+    },
+    {
+      "name": "cEm00_stepHop",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x00248058",
+      "size": 1756,
+      "tu": "src/cod/00248058.c"
     },
     {
       "name": "func_00113CF8",
@@ -92629,6 +92753,13 @@
       "tu": "src/cod/001ce068.c"
     },
     {
+      "name": "cOmWeapon_arcNearEnemy",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x001CE870",
+      "size": 1012,
+      "tu": "src/cod/001ce870.cc"
+    },
+    {
       "name": "func_001D4980",
       "unit": "asm/cod/000000",
       "vaddr": "0x001D4980",
@@ -94860,6 +94991,13 @@
       "vaddr": "0x0027D400",
       "size": 624,
       "tu": "src/cod/0027d400.c"
+    },
+    {
+      "name": "cEm00_throwHeld",
+      "unit": "asm/cod/000000",
+      "vaddr": "0x0027D670",
+      "size": 1144,
+      "tu": "src/cod/0027d670.cc"
     },
     {
       "name": "mwSfdExecSvrHndl",

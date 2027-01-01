@@ -126,6 +126,9 @@ void Obj1D00_SetState_7_16(cOmBase *self);
 int Obj1D00_GetField_665(cOmWeapon *self);
 /* Circle the thrown weapon round its target, state 0xC: row 12 of D_003BDE98 (word 0x3BDEFC). */
 void cOmWeapon_moveCircleTarget(cOmWeapon *self);
+/* Released weapon, state 0x14: row 20 of D_003BDE98 (word 0x3BDF3C). Step 0 aims
+ * at a nearby enemy; step 1 flies; any other step returns. */
+void cOmWeapon_arcNearEnemy(cOmWeapon *self);
 /* Throw a weapon at target with a random arc and spin and enter state 0xC. */
 void func_001CFD60(cOmWeapon *self, struct cGameObj *target);
 /* Hand weapon a1 to parent a0 with the hold offsets of type a2 (two loaders with the same table). */

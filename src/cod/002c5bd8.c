@@ -49,7 +49,7 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
     cScrVtx v[2];
     cScrTexCfg cfg;
     unsigned int a, b, g, r;
-    /* func_0015D6E8 and func_0015D168 return a packet with GpPolyFT4Pkt's head */
+    /* Gp_draw_tim2Sprite and Gp_draw_texSprite return a packet with GpPolyFT4Pkt's head */
     GpPolyFT4Pkt *pkt;
     float k = (float)D_003C118C / SCR_BASE_HEIGHT;
     float x0 = x + self->shiftX;
@@ -76,8 +76,10 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
     r = SCR_CHAN(color, 0, self->redScale);
     color = (a << 24) | (b << 16) | (g << 8) | r;
     if (*(int *)tex == SCR_TIM2_MAGIC)
-        pkt = func_0015D6E8(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg, self->colorNo, self->fontNo);
+        pkt = Gp_draw_tim2Sprite(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg,
+                                 self->colorNo, self->fontNo);
     else
-        pkt = func_0015D168(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg, self->colorNo, self->fontNo);
+        pkt = Gp_draw_texSprite(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg,
+                                self->colorNo, self->fontNo);
     if (pkt != 0) pkt->test.data = SCR_PKT_TAG;
 }

@@ -15,7 +15,6 @@
 #include "godhand/mtx.h"
 #include "godhand/cCamera.h"
 
-extern void func_001299F0(void *a0, void *a1, void *a2, int a3, float f12);
 extern int D_00747A0C;
 
 typedef struct { int w[25]; } B100;
@@ -52,14 +51,14 @@ __attribute__((section(".text.func_0011ECB0")))
 void func_0011ECB0(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s3;
+    cEm00 *s3;
     int flag = 0;
     char frame[0x90] __attribute__((aligned(16)));
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
     *(int *)((char *)s1 + 0x15F4) = *(int *)((char *)s1 + 0x15F4) | 0x2000;
-    s3 = *(char **)((char *)s1 + 0x694);
+    s3 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     s1->objFlags = s1->objFlags | 0x10000;
@@ -82,7 +81,7 @@ void func_0011ECB0(void *a0)
             *(float *)(frame + 0x58) = 0.0f;
             /* (float *): frame is a char array here; MtxInitRotY takes a float * */
             MtxInitRotY((float *)frame, s1->rot.y);
-            d = *(float **)(s3 + 0xF0);
+            d = &s3->pos->x;
             if (d != (float *)(frame + 0x50)) {
                 d[0] = *(float *)(frame + 0x50);
                 d[1] = *(float *)(frame + 0x54);
@@ -97,7 +96,7 @@ void func_0011ECB0(void *a0)
             sceVu0ApplyMatrix(t, frame, t);
             VU0_LQC2(4, t, 0);
             VU0_SQC2(4, frame, 0x70);
-            d = *(float **)(s3 + 0xF0);
+            d = &s3->pos->x;
             VU0_LQC2(4, frame + 0x70, 0);
             VU0_SQC2(4, frame, 0x80);
             VU0_VADD_XYZ_IP(frame, 0x80, d);
@@ -109,17 +108,18 @@ void func_0011ECB0(void *a0)
                 d[1] = *(float *)(frame + 0x64);
                 d[2] = *(float *)(frame + 0x68);
             }
-            *(float *)(s3 + 0x104) = s1->rot.y + 3.1415927f;
-            *(float *)(s3 + 0x104) = Adjust_theta(*(float *)(s3 + 0x104));
+            s3->rot.y = s1->rot.y + 3.1415927f;
+            s3->rot.y = Adjust_theta(s3->rot.y);
         } else {
-            float *buf = (float *)frame;
+            /* (cVec *): frame is a char array here; func_001299F0 takes a cVec * */
+            cVec *buf = (cVec *)frame;
             float y;
 
-            buf[0] = -0.0706f;
-            buf[1] = 0.0f;
-            buf[2] = 3.9432f;
-            buf[3] = 1.0f;
-            y = buf[1];
+            buf->x = -0.0706f;
+            buf->y = 0.0f;
+            buf->z = 3.9432f;
+            buf->w = 1.0f;
+            y = buf->y;
             func_001299F0(s1, s3, buf, 0, y);
         }
         cEm00_GetPlMotion(s3, 0x1B, 0.0f, 0.0f);
@@ -150,14 +150,14 @@ void func_0011ECB0(void *a0)
             && *(int *)((char *)s1 + 0x15B4) <= 0) {
             *(int *)((char *)s1 + 0x15B4) = 5;
             if (s3 != 0)
-                func_0012C0F8(s1, (int)(*(float *)(s3 + 0x76C) * 12.0f));
+                func_0012C0F8(s1, (int)(s3->unk76C * 12.0f));
             func_0012C348(s1, 2);
         }
         if ((s1->seqFlags & 2) != 0
             && *(int *)((char *)s1 + 0x15B0) != 0) {
             *(int *)((char *)s1 + 0x15B0) = 0;
             if (s3 != 0)
-                func_0012C0F8(s1, (int)(*(float *)(s3 + 0x76C) * 12.0f));
+                func_0012C0F8(s1, (int)(s3->unk76C * 12.0f));
             if (s1->hp <= 0) {
                 s1->hp = 0;
                 cSnd_DieDemoStart(&D_005FEE00);

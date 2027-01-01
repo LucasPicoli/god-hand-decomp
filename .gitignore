@@ -744,6 +744,7 @@
 !src/cod/00302918.c
 !src/cod/00303a20.c
 !src/cod/00303a30.cc
+!src/cod/003041b8.c
 !src/cod/00304938.c
 !src/cod/00305a18.c
 !src/cod/00305c10.c
@@ -1402,10 +1403,13 @@
 !src/cod/001dee60.c
 !src/cod/003b3ef8.c
 !src/cod/002a7ca0.c
+!src/cod/002a8038.c
 !src/cod/0015b0c0.c
 !src/cod/0015bcf0.c
 !src/cod/0015c928.c
 !src/cod/0015cd20.c
+!src/cod/0015d168.c
+!src/cod/0015d6e8.c
 !src/cod/002b8820.c
 !src/cod/003302b0.c
 !src/cod/00344bc0.c
@@ -2246,6 +2250,7 @@
 !src/cod/0023aad0.c
 !src/cod/00100870.c
 !src/cod/002b6fe8.c
+!src/cod/002b79e0.cc
 !src/cod/002faca8.c
 !src/cod/0020d140.c
 !src/cod/00122e90.c
@@ -3119,6 +3124,7 @@
 !src/cod/002e25b0.c
 !src/cod/001212d0.c
 !src/cod/0011d198.c
+!src/cod/0011d4b0.cc
 !src/cod/001dddb0.c
 !src/cod/00376f18.c
 !src/cod/00182ff8.c
@@ -3170,6 +3176,7 @@
 !src/cod/00111210.c
 !src/cod/00249ef8.c
 !src/cod/00247e60.c
+!src/cod/00248058.c
 !src/cod/00113cf8.c
 !src/cod/00247b18.c
 !src/cod/0014ec88.c
@@ -4235,6 +4242,7 @@
 !src/cod/002e64b0.c
 !src/cod/002f2898.c
 !src/cod/002f2a00.cc
+!src/cod/002f3090.cc
 !include/godhand/espSweep.h
 !src/cod/002f34b0.cc
 !src/cod/002f6b40.c
@@ -4629,6 +4637,7 @@
 !src/cod/001cd800.c
 !src/cod/001cd9c0.c
 !src/cod/001ce068.c
+!src/cod/001ce870.cc
 !src/cod/001d1330.c
 !src/cod/001d4980.c
 !src/cod/001d4df0.c
@@ -5085,6 +5094,7 @@
 !src/cod/00262aa8.c
 !src/cod/001deb08.c
 !src/cod/0027d400.c
+!src/cod/0027d670.cc
 !src/cod/00330fe8.c
 !src/cod/0013df70.c
 !src/cod/0016dc18.c

@@ -2,7 +2,9 @@
 #include "include_asm.h"
 #include "godhand/mtx.h"
 
+#include "godhand/cEm00.h"
 #include "godhand/cGameObj.h"
+#include "godhand/pl00Fn.h"
 #include "godhand/cCamera.h"
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
@@ -25,7 +27,7 @@ static __inline__ void cVec_transform(cVec *dst, cVec *v, float *m)
 /* Puts the holder at an offset in front of the held object and faces them toward each
  * other, then stops both. With HOLD_FACE_HOLDER only the held object turns. */
 __attribute__((section(".text.func_001299F0")))
-void func_001299F0(cGameObj *self, cGameObj *held, cVec *offset, int how, float turn)
+void func_001299F0(cGameObj *self, cEm00 *held, cVec *offset, int how, float turn)
 {
     float mtx[16] __attribute__((aligned(16)));
     cVec at;

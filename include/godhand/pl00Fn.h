@@ -1,11 +1,15 @@
 /* include/godhand/pl00Fn.h - player (pl00) functions more than one unit calls.
  *
- * Many units still declare these themselves, some with another return or parameter type, so
- * they aren't in pl00.h. */
+ * Many units still declare some of these themselves, some with another return or
+ * parameter type, so they aren't in pl00.h. */
 #ifndef GODHAND_PL00FN_H
 #define GODHAND_PL00FN_H
 
+#include "godhand/cGameObj.h"
+#include "godhand/cVecType.h"
+
 struct pl00;
+struct cEm00;
 struct EmSlotObj;
 struct cActionButtonEnt;
 
@@ -44,5 +48,7 @@ short func_0012C0F8(void *a0, int a1);
 void func_0012C348(void *a0, unsigned int a1);
 /* End the player a0's action button unit and stop its two sounds. */
 void func_00126770(void *a0);
+/* Put held at offset from self, turned by self's rot.y, and face them (001299f0.c). */
+void func_001299F0(cGameObj *self, struct cEm00 *held, cVec *offset, int how, float turn);
 
 #endif

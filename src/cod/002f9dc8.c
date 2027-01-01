@@ -59,9 +59,9 @@ void func_00302988(espEmitter *self, espSpawn *rec) {
     self->rec = rec;
     self->delay = rec->delay + self->param.unk4D;
     t = rec->unk0C2;
-    self->unk188 = t;
+    self->emitEnd = t;
     if ((short)t > 0) {
-        self->unk188 = t + self->param.unk4D;
+        self->emitEnd = t + self->param.unk4D;
     }
 }
 
