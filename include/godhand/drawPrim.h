@@ -8,13 +8,20 @@
 struct cScrVtx;
 struct cScrTexCfg;
 
-/* The draw context Gp_draw_poly4 takes. */
+/* The draw context Gp_draw_poly4 takes: register values the packet uses in place of its own. */
 typedef struct PolyCtx {
-    int mode;                           /* 0x00 */
+    int mode;                           /* 0x00 POLYCTX_* */
     char pad04[0x30 - 4];
-    long prim;                          /* 0x30 GS PRIM register value */
-    char pad38[0x48 - 0x38];
+    long test;                          /* 0x30 TEST_1 value (0x15BC38, register 0x47 at 0x15B95C) */
+    long alpha;                         /* 0x38 ALPHA_1 value (0x15BC50, 0x42 at 0x15B950) */
+    char pad40[0x48 - 0x40];
 } PolyCtx;
+
+#define POLYCTX_TEST    0x20            /* the packet's TEST_1 is ctx->test (0x15BC2C) */
+#define POLYCTX_ALPHA   0x40            /* the packet's ALPHA_1 is ctx->alpha (0x15BC44) */
+
+/* Start a draw context with no register values of its own; returns self (003077e8.c). */
+PolyCtx *func_00307840(PolyCtx *self);
 
 /* Queue a four-vertex polygon packet; returns the packet, or 0 when the queue is full. */
 extern void *Gp_draw_poly4(void *v, int color, int count, void *ctx, int a5, int a6);
@@ -22,8 +29,8 @@ extern void *Gp_draw_poly4(void *v, int color, int count, void *ctx, int a5, int
 /* Queue a quad of half sizes hw and hh at depth z through Gp_draw_poly4: turned by angle about z,
  * scaled to the screen, then centred on the screen position (x, y). With flags bit 0 set, the
  * middle of its left edge is at (x, y) instead of its centre. */
-void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
-                   float x, float y, float z, float hw, float hh, float angle);
+void func_0015C928(float x, float y, float z, float hw, float hh, int color, float angle,
+                   void *ctx, int a5, int a6, unsigned int flags);
 
 /* Queue a textured quad over the two corners v[0] and v[1] from the texture image tex,
  * with the UV rectangle in cfg; returns the packet, or 0 when the queue is full.

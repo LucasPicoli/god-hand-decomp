@@ -53,8 +53,8 @@ void func_002A6DA8(cGame *self)
         /* retail stores the 0 before the clear (0x2A6ECC) */
         ctx.mode = 0;
         func_003A52F0(&ctx, 0, sizeof(ctx));
-        ctx.mode |= 0x20;
-        ctx.prim = 0x30000;
+        ctx.mode |= POLYCTX_TEST;
+        ctx.test = 0x30000;
         vt[0].y = vt[2].y = vt[0].x = vt[1].x = 0.0f;
         vt[2].x = vt[3].x = D_003C1184;
         vt[1].y = vt[3].y = D_003C1190;

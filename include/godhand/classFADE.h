@@ -45,9 +45,11 @@ typedef struct classFADE {
     /* The methods (classFADE.cc). C code calls them through the prototypes below. */
     void start(unsigned int kind, unsigned int state, unsigned int type, unsigned int col,
                unsigned int col2, unsigned int time) __asm__("classFADE_start");
+    void func_00307388() __asm__("func_00307388");
     void kill() __asm__("classFADE_kill");
     int status() __asm__("classFADE_status");
     void setOt(int ot, int pri) __asm__("classFADE_setOt");
+    void func_003077B0() __asm__("func_003077B0");
 #endif
 } classFADE;
 
@@ -63,5 +65,7 @@ extern int classFADE_status(classFADE *self);
 extern void classFADE_setOt(classFADE *self, int ot, int pri);
 /* Step the fade (0x307388). */
 void func_00307388(classFADE *self);
+/* Does nothing; system start-up calls it on D_00747470 (0x30B798). */
+void func_003077B0(classFADE *self);
 
 #endif

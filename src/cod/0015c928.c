@@ -47,8 +47,8 @@
  * (0x15CA40). cVec_copy3's self-check stays only on q[0] (0x15CA70, 0x15CBF4), where it never
  * skips; the compiler folds it on q[1] to q[3]. func_00307388 calls it (0x3076A4). */
 __attribute__((section(".text.func_0015C928")))
-void func_0015C928(int color, void *ctx, int a5, int a6, unsigned int flags,
-                   float x, float y, float z, float hw, float hh, float angle)
+void func_0015C928(float x, float y, float z, float hw, float hh, int color, float angle,
+                   void *ctx, int a5, int a6, unsigned int flags)
 {
     cVec q[4];
     cVec rv;
