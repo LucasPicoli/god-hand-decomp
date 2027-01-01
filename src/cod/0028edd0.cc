@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: plain C is 28 words off. */
+/* SN C++: step and tmp_ are declared mid-function. Plain C with them at the top: 28 words differ
+ * (of 205). */
 extern "C" {
 #include "godhand/cEm00.h"
 #include "godhand/cObjBase.h"
