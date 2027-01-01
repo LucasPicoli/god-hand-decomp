@@ -170,11 +170,17 @@ class TestValidation:
 
         `-f=-fexceptions` joined for libgcc2.c's exception code, which gcc
         itself builds with it (gcc/Makefile.in). Five ee-2.9-991111 C units
-        carry it; `get_reg_addr` is 29 for 34 instructions without it."""
+        carry it; `get_reg_addr` is 29 for 34 instructions without it.
+
+        `-f=-O0` joined for the screen fade (0x307208 to 0x307874), which
+        retail built without optimisation: each function keeps a frame
+        pointer, reads its arguments back from the stack and leaves a `nop`
+        in every delay slot. Two units carry it, `00307208.cc` and
+        `003077e8.c`; `classFADE_start` is 62 for 95 instructions at `-O2`."""
         assert cm.SUPPORTED_C_FLAG_ADDS == frozenset(
             {GCSE, "-f=-ffast-math", "-f=-fno-rtti", "-f=-ftrapv",
              "-f=-fmove-all-movables", "-f=-fno-exceptions",
-             "-f=-fexceptions"})
+             "-f=-fexceptions", "-f=-O0"})
 
 
 # --------------------------------------------------------------------------- #
