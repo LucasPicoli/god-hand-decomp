@@ -67,7 +67,8 @@ float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *scale)
         if (self->flags & 1)
             w += (self->unk34[1] + 12.0f) * self->zoomY;
     } else {
-        w = (float)func_002A4BA0(D_003C2380.font, *text) * (*scale * self->charH * self->zoomY);
+        w = (float)cFont_getGlyphHeight(D_003C2380.font, *text)
+            * (*scale * self->charH * self->zoomY);
         if (self->flags & 1)
             w += (self->unk34[1] + 12.0f) * self->zoomY;
     }

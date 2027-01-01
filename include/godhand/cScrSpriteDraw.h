@@ -48,7 +48,7 @@ typedef struct cScrSprite {
     float h;                            /* 0x18 */
 } cScrSprite;                           /* 0x1C */
 
-/* Bits of cScrTexCfg.mode (func_0015DB30 tests them). */
+/* Bits of cScrTexCfg.mode (Gp_draw_flatSprite tests them). */
 #define SCR_TEX_RECT  0x01              /* use the texel window u0..v1 */
 #define SCR_TEX_CUT1  0x04              /* pull vertex 1 toward vertex 0 by cutX, cutY (0x15C208) */
 #define SCR_TEX_CUT0  0x08              /* pull vertex 0 toward vertex 1 by cutX, cutY (0x15C2C0) */

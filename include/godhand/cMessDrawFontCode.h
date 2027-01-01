@@ -1,7 +1,7 @@
 /* include/godhand/cMessDrawFontCode.h - per-code glyph height of cMessDrawFont.
  *
  * func_002B0A58 and func_002B0BE0 are one body on the font's two metrics
- * (func_002A4B88 and func_002A4BA0). cMessDrawFont.unk34[1] (0x38) is the
+ * (func_002A4B88 and cFont_getGlyphHeight). cMessDrawFont.unk34[1] (0x38) is the
  * ruby band height they add when flags & 1.
  */
 #ifndef GODHAND_CMESSDRAWFONTCODE_H
@@ -14,7 +14,7 @@
 extern float func_002B0A58(cMessDrawFont *self, unsigned short *text, float *scale);
 extern float func_002B0BE0(cMessDrawFont *self, unsigned short *text, float *scale);
 extern int func_002A4B88(cFont *font, int code);
-extern int func_002A4BA0(cFont *font, unsigned short code);
+extern int cFont_getGlyphHeight(cFont *font, unsigned short code);
 extern cMessage *D_003C23A4;    /* the message manager */
 extern unsigned short *cMessage_getMessageAddr(cMessage *self, unsigned short id);
 extern int cMessCommon_getCodeSize(unsigned int code);

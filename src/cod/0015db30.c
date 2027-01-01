@@ -10,8 +10,9 @@
  * color. cfg, when not 0, sets the texel window and TEST. tex is not read.
  * kind and prio say where the packet is queued. Returns the packet, or 0
  * when the heap is full. */
-__attribute__((section(".text.func_0015DB30")))
-void *func_0015DB30(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *cfg, int kind, int prio)
+__attribute__((section(".text.Gp_draw_flatSprite")))
+void *Gp_draw_flatSprite(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *cfg, int kind,
+                         int prio)
 {
     sceVu0IVECTOR xy[2];
     FloatBits q;
@@ -25,7 +26,7 @@ void *func_0015DB30(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *cfg, 
         return 0;
     }
     pkt->dmaTag = 0x10000008;
-    pkt->vifFlush = 0x11000000;
+    pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x50000008;
     pkt->envTag[0] = 0x1000000000000001;
     pkt->envTag[1] = 0xE;
@@ -53,8 +54,8 @@ void *func_0015DB30(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *cfg, 
     pkt->st1.s = 1.0f;
     pkt->st1.t = 1.0f;
     pkt->st1.addr = GS_ST;
-    pkt->endTag = 0x70000000;
-    pkt->endVifFlush = 0x11000000;
+    pkt->endTag = DMATAG_END;
+    pkt->endVifFlush = VIF_FLUSH;
     pkt->endVifNop = 0;
     if (cfg != 0) {
         if (cfg->mode & SCR_TEX_TEST) {

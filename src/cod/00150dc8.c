@@ -6,14 +6,14 @@
 
 /* Append a CLUT or image upload from blk to the packet list and queue it.
  * mode 0 adds dbp to the copied TBP; mode 1 writes dbp | 0x10000. */
-__attribute__((section(".text.func_00150DC8")))
-int func_00150DC8(ImageUpList *list, TexUpBlock *blk, int dbp, int mode, int kind)
+__attribute__((section(".text.ImageUpList_addBlock")))
+int ImageUpList_addBlock(ImageUpList *list, TexUpBlock *blk, int dbp, int mode, int kind)
 {
     int n;
     ImageUpPkt *p;
     TexUpRegs *s;
 
-    if (mode >= 0 && (D_00747A2C.unk00 & 0x800))
+    if (mode >= 0 && (D_00747A2C.unk00 & SYS_NO_IMAGEUP))
         return -1;
     n = list->num;
     if (n == IMAGEUP_MAX)
@@ -22,7 +22,8 @@ int func_00150DC8(ImageUpList *list, TexUpBlock *blk, int dbp, int mode, int kin
     list->num = n + 1;
     /* (TexUpRegs *): blk->data is the block's prebuilt GS register set-up */
     s = (TexUpRegs *)blk->data;
-    /* DMA tag written before the VIF word (0x150E5C, 0x150E74). vif first is 107 for 104. */
+    /* The tag is written first here; retail stores the VIF word (0x150E5C), then the tag
+     * (0x150E74). With vif first, 107 for 104 instructions. */
     p->tag0 = ((unsigned long)((unsigned int)&p->dataTag & 0x0FFFFFFF) << 32) | 0x20000005;
     p->vif = 0x50000005;
     p->u.qw[1] = s->qw[1];

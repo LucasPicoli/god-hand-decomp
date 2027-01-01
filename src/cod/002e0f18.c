@@ -65,7 +65,7 @@ void func_002E0F18(char *str, int x, int y, unsigned int color, int depth)
                     cfg.mode = SCR_TEX_RECT | SCR_TEX_TEST;
                     cfg.test = GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, GS_ZTST_GEQUAL);
                 }
-                func_0015DB30(v, color, 0, &cfg, 8, 1);
+                Gp_draw_flatSprite(v, color, 0, &cfg, 8, 1);
                 D_0061B280.drawn++;
             }
             x += D_0061B280.charW;

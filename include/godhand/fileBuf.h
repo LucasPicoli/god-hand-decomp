@@ -41,7 +41,7 @@ int sp_char_ck(signed char c);
 /* Draw str from (x, y), one 8x8 font cell per character, in color (below
  * 0x10: an index into the debug colour table) at depth 0xFFFF - depth;
  * '\n' goes to the next line. An index with bit 3 set keeps
- * func_0015DB30's default TEST (alpha and depth test); any other color
+ * Gp_draw_flatSprite's default TEST (alpha and depth test); any other color
  * draws with the depth test alone. */
 void func_002E0F18(char *str, int x, int y, unsigned int color, int depth);
 
