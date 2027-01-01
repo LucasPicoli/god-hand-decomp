@@ -8,7 +8,6 @@
 #include "godhand/cMovie.h"
 
 extern void func_001E87E0(void *dst, void *a, void *b, int n);
-extern void Slot2_showMarkLayers(void *a0, int a1);
 extern void func_00186038(char *a0, int a1);
 extern int cSnd_GetBgmData(int a0, int a1);
 extern int cBgmData_GetHeadPtr(int *a0);

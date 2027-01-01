@@ -7,7 +7,6 @@
 #include "godhand/gameWork.h"
 
 extern void func_001E6ED8(void *a0, int a1, int a2);
-extern void func_001E6D48(void *a0, int a1, int a2);
 extern void UiPanel_setMessAndShow(void *a0, int a1, int a2);
 
 /* sn-2.95.3-136 matched TU. */

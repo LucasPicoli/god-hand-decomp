@@ -107,23 +107,23 @@ void func_001E3388(void *self) {
 /* Slot2 camera set-up: switch to the sub-screen camera, remember its record
  * and copy the two view positions into it. */
 __attribute__((section(".text.func_001E6870")))
-void func_001E6870(Slot2 *self, float *a1, float *a2) {
+void func_001E6870(Slot2 *self, float *eye, float *at) {
     float *dst1;
     float *dst2;
 
     cCamManager_setSubScrCamera(&D_00463050, 0);
     self->camera = (int)&D_00463050.subScr;
     dst1 = &D_00463050.subScr.eye.x;
-    if (a1 != dst1) {
-        dst1[0] = a1[0];
-        dst1[1] = a1[1];
-        dst1[2] = a1[2];
+    if (eye != dst1) {
+        dst1[0] = eye[0];
+        dst1[1] = eye[1];
+        dst1[2] = eye[2];
     }
     dst2 = (float *)(self->camera + 0x200);
-    if (dst2 != a2) {
-        dst2[0] = a2[0];
-        dst2[1] = a2[1];
-        dst2[2] = a2[2];
+    if (dst2 != at) {
+        dst2[0] = at[0];
+        dst2[1] = at[1];
+        dst2[2] = at[2];
     }
 }
 
@@ -131,8 +131,9 @@ void func_001E6870(Slot2 *self, float *a1, float *a2) {
 
 
 
+/* Back to the player camera. self is not read; Slot2_Execute passes it (0x1E4CB4). */
 __attribute__((section(".text.func_001E6910")))
-void func_001E6910(void) {
+void func_001E6910(Slot2 *self) {
     cCamManager_setPlCamera(&D_00463050, 0);
 }
 
