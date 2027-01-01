@@ -23,11 +23,11 @@ void func_003029C0(espEmitter *self)
         self->flags &= ~0x1000000;
     if (espEmitter_recFlag(self, 0x40000) || espEmitter_recFlag(self, 0x8000)) {
         if (self->owner != 0 && self->owner->mode == 2)
-            func_00302918((int *)self);
+            func_00302918(self);
     }
     if (self->owner != 0 && self->owner->objFlags < 0) {
         self->unk18A = 0;
-        func_00302918((int *)self);
+        func_00302918(self);
     }
     if ((float)self->delay <= self->time) {
         unsigned long alone = self->rec->flags0;
@@ -71,7 +71,7 @@ void func_003029C0(espEmitter *self)
         self->flags |= 0x800000;
     }
     if (self->flags & 0x40000000) {
-        if (func_002B5E58(self) == 0) {
+        if (func_002B5E58(&self->base) == 0) {
             func_002B5CF0(self, (void *)func_002B5E50(self));
             func_003005D8(self);
         }
@@ -86,7 +86,7 @@ void func_003029C0(espEmitter *self)
     else
         self->age += 1.0f;
     if (self->life != 0 && (short)(int)self->age >= self->life) {
-        func_00302918((int *)self);
+        func_00302918(self);
         return;
     }
     {

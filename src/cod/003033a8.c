@@ -174,7 +174,7 @@ void func_00304A48(cFxDrift *self)
     if (self->holder != 0) {
         MtxCopy(work, self->holder->mtx);
         MtxMultiply(m[0], &work[0].x, m[0]);
-        func_002B6350(self, m);
+        func_002B6350(&self->base, m);
     }
     func_002B6080(&work[0], self);
     VU0_SQC2_VF0_MEM(&work[1], 0);
