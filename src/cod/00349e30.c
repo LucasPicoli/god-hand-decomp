@@ -121,8 +121,9 @@ int sfmpv_GetTermSrc(SftimHn *hn) { return SFBUF_GetTermFlg(hn, hn->mpv.ch); }
 __attribute__((section(".text.func_00357490")))
 int func_00357490(int a0) { return SFTRN_CallTrSetup(a0, 2); }
 
+/* (int): SFTRN_CallTrSetup takes the handle as int (0035c0.c). */
 __attribute__((section(".text.func_003587D0")))
-int func_003587D0(int a0) { return SFTRN_CallTrSetup(a0, 3); }
+int func_003587D0(SftimHn *hn) { return SFTRN_CallTrSetup((int)hn, 3); }
 
 __attribute__((section(".text.func_0036C688")))
 void func_0036C688(char *a0) { func_0036CD48(*(void **)(a0 + 0x3B4)); }

@@ -8,6 +8,7 @@
 #define GODHAND_SFD_H
 
 #include "godhand/criSjIf.h"
+#include "godhand/MpvDelim.h"
 #include "godhand/sfpts.h"
 
 #define SFD_ERR_TRACK_NOT_READY  0xFF000401  /* error raised for a track that is not set up */
@@ -109,10 +110,11 @@ extern int SFD_SetPicUsrBuf(struct SftimHn *hn, unsigned char *buf, int num, int
  * counts it. 0 for other types and, without checking, while condition 7 is set. */
 extern int sfmpv_IsEmptyBpic(struct SftimHn *hn, int ptype, SjChunk *ck);
 /* Search r for a delimiter whose MPV_CheckDelim bits are in mask: its address, or 0.
- * *found gets its bits, 0 when none. */
+ * *found gets its bits, 0 when none. found stays int *: the function is still assembly, and
+ * 00350d08.c, 00350f48.c and 00354478.c pass it int locals. */
 extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 /* The same searched from the end. */
-extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, int *found);
+extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);
 /* The bytes of r before p, 0 when p isn't in r. */
 extern int sfmpv_CalcDistance(SfdRbSpan *r, char *p);
 /* 1 when the delimiter at ptr leaves nothing safe to refresh from. */

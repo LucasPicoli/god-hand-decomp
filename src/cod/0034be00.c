@@ -61,10 +61,11 @@ int SFCON_WriteTotSmplQue(SftimHn *hn, int tot, int hz) {
 }
 
 __attribute__((section(".text.SFTRN_InitHn")))
-int SFTRN_InitHn(void *a0, char *a1, int **a2) {
-    int *s3 = *a2;
+int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3) {
+    /* the first word of the create record is the transport table (0x35BCD8). */
+    int *s3 = *(int **)prm;
     int *q = s3;
-    char *p = a1;
+    char *p = trn;
     int i;
     for (i = 8; i >= 0; i--) {
         *(int *)(p + 8) = 0;
@@ -72,7 +73,7 @@ int SFTRN_InitHn(void *a0, char *a1, int **a2) {
         p += 0x44;
         q++;
     }
-    if (sftrn_BuildAll(a0, s3))
-        return SFLIB_SetErr(a0, 0xFF000302);
+    if (sftrn_BuildAll(hn, s3))
+        return SFLIB_SetErr(hn, 0xFF000302);
     return 0;
 }

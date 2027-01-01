@@ -5,8 +5,6 @@
 extern void *D_003EE2C4[8];
 extern int sfply_ChkCrePara(int a0);
 extern int sfply_SearchFreeHn(void);
-extern void *func_00358368(int a0, int a1);
-
 __attribute__((section(".text.SFD_Create")))
 void *SFD_Create(int a0, int a1)
 {
@@ -21,7 +19,8 @@ void *SFD_Create(int a0, int a1)
         SFLIB_SetErr(0, 0xFF000206);
         return 0;
     }
-    hn = func_00358368(a0, a1);
+    /* SFD_Create still takes the create record as int (0x358290). */
+    hn = sfply_CreateHn((SfdCrePrm *)a0, a1);
     tbl[i] = hn;
     return hn;
 }

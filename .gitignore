@@ -1028,6 +1028,7 @@
 !src/cod/00350040.c
 !src/cod/003506d8.c
 !src/cod/00351108.c
+!src/cod/00351350.c
 !src/cod/003520b0.c
 !src/cod/00352dc0.c
 !src/cod/003534b0.c
@@ -4450,6 +4451,7 @@
 !src/cod/00357c20.c
 !src/cod/003580e8.c
 !src/cod/00358228.c
+!src/cod/00358368.c
 !src/cod/00358688.c
 !src/cod/00358f68.c
 !src/cod/00359590.c
@@ -4739,6 +4741,7 @@
 !include/godhand/iopReq.h
 !include/godhand/libgraph.h
 !include/godhand/MpsDec.h
+!include/godhand/MpvDelim.h
 !include/godhand/MpvHandle.h
 !include/godhand/MpvPicAtr.h
 !include/godhand/criSjIf.h
