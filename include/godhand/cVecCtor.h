@@ -21,6 +21,9 @@ struct cVecCtor : public cVec {
         z = z_;
         w = w_;
     }
+    /* A copy goes through $vf4 (0x29559C, 0x2955B0 in cEmSetParam_getSetDataPos). */
+    cVecCtor(const cVec &v) { VU0_LQC2_SQC2_MEM(4, this, &v); }
+    cVecCtor(const cVecCtor &v) { VU0_LQC2_SQC2_MEM(4, this, &v); }
 };
 
 #endif /* GODHAND_CVECCTOR_H */

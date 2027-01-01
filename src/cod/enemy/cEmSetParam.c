@@ -4,7 +4,6 @@
 
 INCLUDE_ASM("nonmatching", cEmSetParam_setEmAll);
 
-extern cRoomSaveEm *cRoomSave_findEm();
 extern cEmActor *func_002951B0(cEmSetParam *self, cRoomSaveEm *entry);
 
 /* Creates the enemy of entry no, unless the table is not loaded, the entry
@@ -29,25 +28,22 @@ cEmActor *cEmSetParam_setEm(cEmSetParam *self, unsigned char no)
     return func_002951B0(self, entry);
 }
 
-/* Stores the heading f (radians) in the current entry, in room-file units. */
+/* Stores the heading f (radians) in entry no, in room-file units. */
 __attribute__((section(".text.cEmSetParam_updateSetDataRot")))
-void cEmSetParam_updateSetDataRot(float f) {
-    cRoomSaveEm *entry = cRoomSave_findEm(&D_005E8658);
+void cEmSetParam_updateSetDataRot(cEmSetParam *self, unsigned int no, float f) {
+    cRoomSaveEm *entry = cRoomSave_findEm(&D_005E8658, no);
     if (entry != 0) {
         entry->rot = (short)(int)(f * EMSET_ROT_PER_RAD);
     }
 }
 
 
-/* Stores how the current entry's enemy appears. */
+/* Stores how the enemy of entry no appears. */
 __attribute__((section(".text.cEmSetParam_updateSetDataAppPattern")))
-void cEmSetParam_updateSetDataAppPattern(int a, int b, unsigned char c) {
-    cRoomSaveEm *entry = cRoomSave_findEm(&D_005E8658);
+void cEmSetParam_updateSetDataAppPattern(cEmSetParam *self, unsigned int no, unsigned char c) {
+    cRoomSaveEm *entry = cRoomSave_findEm(&D_005E8658, no);
     c = c & 0xFF;
     if (entry != 0) {
         entry->appPattern = c;
     }
 }
-
-
-INCLUDE_ASM("nonmatching", cEmSetParam_getSetDataPos);
