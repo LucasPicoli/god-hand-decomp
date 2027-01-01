@@ -5,34 +5,28 @@
 #include "godhand/sceVu0.h"
 
 /* Whether two boxes overlap: transform each one's eight corners, then 1 when a
- * corner of either lies in the other. The two transform loops share i ($s3 at
- * 0x2BD51C and 0x2BD5A8); the tests use j and k ($s1 at 0x2BD600, $s0 at
- * 0x2BD638). One i for every loop: 26 words differ (of 124). j for both tests:
- * 6 words. The counters are unsigned: retail's tests are sltiu (0x2BD56C). As
- * int: 122 for 124 instructions. Each corner is copied with
- * VU0_LQC2_SQC2_MEM (0x2BD528). Split lqc2 then sqc2: 6 words. The copy back
- * is cVec_copy3 (the dest == &ret_ test at 0x2BD548). CVEC_FROM_RET: 126 for
- * 124. CVEC_SET_APPLY: 126 for 124. The corners are zeroed counting down from
- * 7 (0x2BD4B4). Counting up: 122 for 124. CVEC_TEMPS sits between a and b
- * (ret_ at 0x80, tmp_ at 0x90, b at 0xA0). After b: 14 words differ. */
-__attribute__((section(".text.func_002BD4B0")))
-int func_002BD4B0(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB)
+ * corner of either lies in the other, else 0. */
+__attribute__((section(".text.cCollisionSolid_boxCornersOverlap")))
+int cCollisionSolid_boxCornersOverlap(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB)
 {
     cVec a[8];
-    CVEC_TEMPS;
+    CVEC_TEMPS;                         /* between a and b: sp+0x80 and sp+0x90, b at sp+0xA0 */
     cVec b[8];
     cVec *p;
     int n;
-    unsigned int i;
-    unsigned int j;
-    unsigned int k;
+    /* unsigned: retail tests them with sltiu (0x2BD56C) */
+    unsigned int i;                     /* both transform loops ($s3, 0x2BD51C and 0x2BD5A8) */
+    unsigned int j;                     /* A's corners in B ($s1, 0x2BD600) */
+    unsigned int k;                     /* B's corners in A ($s0, 0x2BD638) */
 
+    /* counts down from 7, as retail does (0x2BD4B4) */
     p = a;
     for (n = 7; n != -1; n--) {
         CVEC_ZERO(*p);
         p++;
     }
     for (i = 0; i < 8; i++) {
+        /* each copy is one load-and-store pair (0x2BD528); CVEC_SET_APPLY splits them */
         VU0_LQC2_SQC2_MEM(4, &tmp_, &cornerA[i]);
         sceVu0ApplyMatrix(&tmp_, mtxA, &tmp_);
         VU0_LQC2_SQC2_MEM(4, &ret_, &tmp_);
