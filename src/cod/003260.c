@@ -56,7 +56,8 @@ extern int SJRMT_GetNumData(void *sj, int id);
 __attribute__((section(".text.ADXPS2_GetNumDataSjtmp")))
 int ADXPS2_GetNumDataSjtmp(AdxPly *adxt, int ch)
 {
-    StmEnt *psj = adxt->rna->ent[ch];
+    RnaObj *rna = adxt->rna;
+    StmEnt *psj = rna->ent[ch];
     SjObj *sj = psj->obj;
 
     /* (unsigned): retail halves the byte count with a logical shift */
@@ -66,7 +67,8 @@ int ADXPS2_GetNumDataSjtmp(AdxPly *adxt, int ch)
 __attribute__((section(".text.ADXPS2_GetNumDataSjiop")))
 int ADXPS2_GetNumDataSjiop(AdxPly *adxt, int ch)
 {
-    StmEnt *psj = adxt->rna->ent[ch];
+    RnaObj *rna = adxt->rna;
+    StmEnt *psj = rna->ent[ch];
 
     /* (unsigned): as above */
     return (unsigned int)SJRMT_GetNumData(psj->f4, SJ_LANE_FULL) >> 1;

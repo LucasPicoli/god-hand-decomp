@@ -7332,6 +7332,7 @@ SFBUF_SetUoch = 0x0034C208; // type:func
 SFBUF_GetUoch = 0x0034C250; // type:func
 func_0034C2A0 = 0x0034C2A0; // type:func
 SFBUF_RingGetRead = 0x0034C2B8; // type:func
+func_0034C2D0 = 0x0034C2D0; // type:func
 func_0034C378 = 0x0034C378; // type:func
 SFBUF_RingAddRead = 0x0034C390; // type:func
 sfbuf_RingAddSub = 0x0034C3A8; // type:func

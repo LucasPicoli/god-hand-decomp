@@ -16,7 +16,6 @@ extern void func_0032AF88(void);
 extern void func_0033F590(void);
 extern void SfdLib_init(void);
 extern void MwsfdSvr_leaveServer(void);
-extern void sfadxt_WaitStart(int a, int b);
 extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
@@ -92,7 +91,7 @@ int func_0034B270(AdxPly *adxt) {
 }
 
 __attribute__((section(".text.SFADXT_Start")))
-int SFADXT_Start(int a0) {
+int SFADXT_Start(void *a0) {
     sfadxt_WaitStart(a0, 0);
     return 0;
 }

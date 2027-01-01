@@ -111,7 +111,12 @@ typedef struct SftimWork {
     char unk28C[0x2A8 - 0x28C];
     int vsync;                  /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs */
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
-    char unk2B0[0x2D4 - 0x2B0];
+    char unk2B0[0x2CC - 0x2B0];
+    /* 0x2CC the time since take-off, in the units of vsync: below 0 until sftim_IsTakeOffExecTime
+     * first asks. Volatile, because the vblank handler adds to it (0x35A74C) and a reader loads it
+     * again for its second use (0x35B868, 0x35B888). */
+    volatile int takeOffTime;
+    char unk2D0[0x2D4 - 0x2D0];
     void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
     int lastPos;                /* 0x2D8 last position read, -5 before the first */
     int total;                  /* 0x2DC running total of positions read */
@@ -472,20 +477,22 @@ typedef struct SfdAdxtPara {
 } SfdAdxtPara;
 typedef char SfdAdxtPara_size_check[(sizeof(SfdAdxtPara) == 0x1C) ? 1 : -1];
 
-/* The callback table the ADXT side installs. */
+/* The callback table the ADXT side installs (SFADXT_Create, 0x34AD5C). The handles are void *, as
+ * are SfdAdxt.adxt, SfdAdxt.sj, SftimHn.cb and AdxPly.rna: retail loads rna (0x34AD64) only after
+ * the stores of the other three, so it took them for one type. */
 typedef struct SfCbTbl {
-    int id;                     /* 0x00 */
+    void *rna;                  /* 0x00 the ADXT handle's RNA output (0x34AD64) */
     void *fn04;                 /* 0x04 */
     void *fn08;                 /* 0x08 */
     void *fn0C;                 /* 0x0C */
     void *fn10;                 /* 0x10 */
-    void *fn14;                 /* 0x14 */
+    void (*setSpeed)(struct SftimHn *hn, int speed); /* 0x14 SFADXT_SetSpeed */
 } SfCbTbl;
 
 /* The ADXT side of the handle, its record at 0x35A8. */
 typedef struct SfdAdxt {
     void *adxt;                 /* 0x00 the ADXT handle */
-    SjObj *sj;                  /* 0x04 its stream joint */
+    void *sj;                   /* 0x04 its stream joint, an SjObj */
     SfdAdxtPara para;           /* 0x08 what it was created with */
     int f24;                    /* 0x24 */
     int f28;                    /* 0x28 */
@@ -599,7 +606,7 @@ typedef struct SftimHn {
     char unk2040[0x20D8 - 0x2040];
     int vomCh;                  /* 0x20D8 track the video output reads */
     char unk20DC[0x2114 - 0x20DC];
-    SfCbTbl *cb;                /* 0x2114 */
+    void *cb;                   /* 0x2114 the audio output's callbacks, an SfCbTbl */
     int unk2118;
     int aomCh;                  /* 0x211C track the audio output reads */
     char unk2120[0x2150 - 0x2120];
@@ -646,6 +653,18 @@ extern int SfdTrack_callIfIdle(SftimHn *hn, int trno, int arg1, int arg2);
 
 
 /* The ADXT stage (sfadxt_*). */
+/* Takes the handle's ADXT parameters into ax; 0, or an error when no buffer was given. */
+extern int sfadxt_InitInf(SftimHn *hn, SfdAdxt *ax);
+/* A new ADXT handle for these parameters, or 0. */
+extern void *sfadxt_CreateEx(SfdAdxtPara *para);
+extern void sfadxt_WaitStart(void *hn, int sw);
+extern void sfadxt_SetTimeFn(void *hn);
+/* What SFADXT_Create puts in SfCbTbl. */
+extern void func_00349BA8(int hn);
+extern void func_00349BC8(int hn);
+extern void func_00349BE8(int hn, int vol);
+extern void func_00349C08(int hn);
+extern void SFADXT_SetSpeed(SftimHn *hn, int speed);
 extern int sfadxt_RingGetRead(SftimHn *hn, Sint8 **data, Sint32 *len);
 extern int sfadxt_RingAddRead(SftimHn *hn, int len);
 extern void sfadxt_UpdateFlowCnt(SftimHn *hn);
@@ -713,6 +732,8 @@ extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
  * 90000, or -1 while it is unset; stores the last PTS and result in D_003EE308
  * and D_003EE310 and never reads them back. */
 extern int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
+/* Whether the vblank handler should advance tim->takeOffTime. */
+extern int sftim_IsVbinStIncre(SftimHn *hn, SftimWork *tim);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);      /* SFSET_GetCond */
 extern int SFLIB_SetErr(SftimHn *hn, int code);
 extern int SFHDS_GetMuxVerNum(void *hn);

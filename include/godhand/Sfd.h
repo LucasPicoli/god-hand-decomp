@@ -63,15 +63,18 @@ typedef struct SfdUsrCb {
 } SfdUsrCb;
 
 /* The free or filled part of a track's ring buffer, as two runs, because it may wrap: ptr1 and len1
- * are the part after the wrap. func_0034C2D0 zeroes the words up to 0x18 (0x34C30C), so the record
- * is at least 0x1C bytes. The word at 0x1C isn't proven: 0x20 is the room the record has on
- * sfmps_CopyDstBuft's stack (0x34F20C, 0x34F2A4). */
+ * are the part after the wrap. Each run is an SjChunk's two words (0x34C344 to 0x34C360), so the
+ * pointers have its type; sfmpv_GoDdelim reads the bytes signed (0x35458C). func_0034C2D0 zeroes
+ * the words up to 0x18 (0x34C30C), so the record is at least 0x1C bytes. The word at 0x1C isn't
+ * proven: 0x20 is the room the record has on sfmps_CopyDstBuft's stack (0x34F20C, 0x34F2A4). */
 typedef struct SfdRbSpan {
-    char *ptr0;                         /* 0x00 */
+    Sint8 *ptr0;                        /* 0x00 */
     int len0;                           /* 0x04 */
-    char *ptr1;                         /* 0x08 */
+    Sint8 *ptr1;                        /* 0x08 */
     int len1;                           /* 0x0C */
-    int unk10;
+    /* 0x10 a pointer: its zero is stored after the load of the int at 0x34C314, as ptr1's is, and
+     * the ints' before it */
+    void *unk10;
     int tag;                            /* 0x14 */
     int unk18;
     int unk1C;
@@ -94,6 +97,8 @@ struct SftimHn;
 
 /* The ring buffer of track ch: func_0034C2D0 (0x34C2B0) and sfbuf_RingAddSub (0x34C388) with a last
  * argument of 0. tag isn't read: 0x34F354 passes it, and 0x34C37C puts 0 in its register. */
+/* What track ch has in lane (SJ_LANE_FREE or SJ_LANE_FULL), in span; 0. */
+extern int func_0034C2D0(struct SftimHn *hn, int ch, SfdRbSpan *span, int lane);
 extern int func_0034C2A0(struct SftimHn *hn, int ch, SfdRbSpan *span);
 extern int func_0034C378(struct SftimHn *hn, int ch, int len, int tag);
 /* Keep code in the slot if it holds none yet, and report a nonzero code to the slot's callback. */
@@ -116,8 +121,8 @@ extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 /* The same searched from the end. */
 extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);
 /* The bytes of r before p, 0 when p isn't in r. */
-extern int sfmpv_CalcDistance(SfdRbSpan *r, char *p);
+extern int sfmpv_CalcDistance(SfdRbSpan *r, Sint8 *p);
 /* 1 when the delimiter at ptr leaves nothing safe to refresh from. */
-extern int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, char *ptr);
+extern int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, Sint8 *ptr);
 
 #endif

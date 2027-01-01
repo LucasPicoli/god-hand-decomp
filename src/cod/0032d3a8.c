@@ -43,6 +43,7 @@ void aixp_start_track(AixpHn *hn) {
 
 __attribute__((section(".text.SFD_SetOutVol")))
 void SFD_SetOutVol(SftimHn *hn, int vol) {
+    SfCbTbl *cb;
     void (*setVol)(SftimHn *hn, int vol);
 
     if (Obj34D8_SetGlobalEE0B8_IfField48(hn, vol)) {
@@ -52,7 +53,8 @@ void SFD_SetOutVol(SftimHn *hn, int vol) {
     if (!GetArrayElemA0C_35A1C8(hn, 6)) {
         return;
     }
-    setVol = hn->cb->fn0C;
+    cb = hn->cb;
+    setVol = cb->fn0C;
     setVol(hn, vol);
 }
 
