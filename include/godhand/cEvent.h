@@ -138,6 +138,9 @@ int func_00297BA8(void *ev, int cut);
 
 extern cEvent D_00586AF0;               /* the game's cEvent */
 
+/* Free the event's loaded data. */
+void cEvent_freeData(cEvent *self);
+
 /* Clear the first byte of the current cut's entry; self is not read. */
 void cEvent_clearCutEntry(cEvent *self);
 

@@ -102,7 +102,7 @@ typedef struct GameWork {
     int debugFlags;             /* 0x594 */
     int flags598;               /* 0x598 */
     int flags59C;               /* 0x59C */
-    char pad5A0[4];
+    int unk5A0;                 /* 0x5A0 cleared by a soft reset (0x30B660) */
     int jumpTbl;                /* 0x5A4 the room's jump table */
     char pad5A8[0x5AC - 0x5A8];
     void *pack;                 /* 0x5AC room data pack */

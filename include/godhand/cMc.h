@@ -20,6 +20,11 @@ typedef struct cMc {
     void *dll;                          /* 0x04 heap block that holds the module */
 } cMc;
 
+extern cMc D_005E6900;                  /* the game's cMc */
+
+/* Free the module and clear loaded. */
+void cMc_DllRelease(cMc *self);
+
 /* What the per-frame move loop reads of a game object: its method table
  * (g++ 2.x delta and function pointer at 0x50 and 0x54) and its flag word. */
 #define MCOBJ_FLAG_SUSPEND  0x8000

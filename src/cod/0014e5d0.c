@@ -13,7 +13,6 @@
 #include "godhand/cModel.h"
 
 extern void WakeupThread(int tid);
-extern void cTaskWork_kill(cTaskWork *self);
 extern char D_0041EAF0[];
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 

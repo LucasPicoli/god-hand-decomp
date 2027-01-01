@@ -16,9 +16,7 @@ extern cGameObj *InitFields_1B6E90(cGameObj *self);
 #include "godhand/cTaskWork.h"
 extern int D_00427400;
 extern void func_0();
-extern cMc D_005E6900;
 extern void cMc_DllLoad(cMc *self, int pump);
-extern void cMc_DllRelease(cMc *self);
 
 /* Constructor of a game object subclass: base init, method table, seven cleared quadwords at 0x610, tag the block at 0x630. */
 __attribute__((section(".text.cGameObj_constructSubclassA")))

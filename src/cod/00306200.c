@@ -5,7 +5,6 @@
 #include "godhand/effectPos.h"
 
 extern unsigned char D_003C3CFC;
-extern void func_0030ECF8(int a0);
 
 __attribute__((section(".text._MemoryAlloc")))
 void *_MemoryAlloc(unsigned int size, unsigned int align, cHeap *heap) {

@@ -29,7 +29,6 @@ typedef struct BootWork {
     char pad5B2[0x620 - 0x5B2];
 } BootWork;
 
-extern char D_00580D40[];
 
 extern void func_0030D258(void);
 extern void func_0030ECF8(int a0);
@@ -90,7 +89,7 @@ void func_0030B298(void)
     }
     sceGsSyncVCallback(func_0030B148);
     func_0030D1F8();
-    func_001FF858((PathTable *)D_00580D40, D_004504D8); /* the table is declared as bytes */
+    func_001FF858(&D_00580D40, D_004504D8);
     g->unk569 = 2;
     D_00752D3C = 0;
     func_002BE6E8(D_005E8640);

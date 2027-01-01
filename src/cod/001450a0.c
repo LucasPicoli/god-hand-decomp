@@ -12,9 +12,7 @@
 #include "godhand/cIDBaseScreen.h"
 
 extern void func_0();
-extern cMc D_005E6900;
 extern void cMc_DllLoad(cMc *self, int pump);
-extern void cMc_DllRelease(cMc *self);
 extern void Obj0000_Set_D_007474A0_Fields_5D8_5E0(int a0);
 extern void cIDBase_release(int a0);
 extern void func_00161590(int a0);
