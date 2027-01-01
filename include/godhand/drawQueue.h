@@ -24,6 +24,8 @@ void func_0014FF00(DrawList *list, unsigned int prio, void *start, void *end);
 
 /* Take size bytes from this frame's packet heap; 0 when it is full. */
 void *PostInc_D_00566E10_0015B0F0_15B0F0(int size);
+/* The same, through a trampoline; Gp_draw_poly3 calls this one (0x15B518). */
+void *Tramp_func_0015B0F0_0015B080_15B080(int size);
 /* Pick this frame's packet-heap half (0015b0c0.c). */
 void func_0015B0C0(void);
 

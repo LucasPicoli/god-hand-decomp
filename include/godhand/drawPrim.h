@@ -46,7 +46,8 @@ void *Gp_draw_tim2Sprite(struct cScrVtx *v, unsigned int color, int arg2, void *
  * with cfg's texel window and TEST value when cfg asks for them; kind and prio
  * say where it is queued. Returns the packet, or 0 when the buffer is full.
  * tex is not read. */
-void *func_0015DB30(struct cScrVtx *v, unsigned int color, void *tex, struct cScrTexCfg *cfg, int kind, int prio);
+void *Gp_draw_flatSprite(struct cScrVtx *v, unsigned int color, void *tex, struct cScrTexCfg *cfg,
+                         int kind, int prio);
 
 /* Retail's definitions of both are empty, so their types come from retail's names,
  * Circle_line2__FPCffUibi (radius before colour; a3 is its bool, int in C) and
@@ -102,6 +103,8 @@ void *Gp_draw_polyFT4(void *verts, unsigned int color, int screen, void *tex,
                       unsigned int tbp, int cbp, struct cScrTexCfg *cfg, int kind, int prio);
 /* The same without a texture, one colour per vertex (0015cd20.c). */
 void *Gp_draw_polyG4(void *verts, unsigned int *colors, int screen, int kind, int prio);
+/* A flat triangle of three vertices (0x15B4D8). */
+void *Gp_draw_poly3(void *verts, unsigned int color, int screen, int kind, int prio);
 
 /* Queue one grey quad over the whole screen (001de7c8.c). */
 void Gp_drawGreyScreenQuad(void *unused, int arg5, int arg6);

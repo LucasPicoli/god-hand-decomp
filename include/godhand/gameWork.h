@@ -247,6 +247,9 @@ extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 
 /* Bit of D_00747A2C.unk00: Draw_Line_sc and Draw_Line2 draw nothing while it is set. */
 #define SYS_NO_LINES    0x40000000
+/* Bit of D_00747A2C.unk00: while set, ImageUpList_addBlock, func_00150F68 and func_00151168 queue
+ * no upload for a mode of 0 or more and return -1 (0x150DEC, 0x150F90, 0x151198). */
+#define SYS_NO_IMAGEUP  0x800
 
 /* Bits of flags5D8 (D_00747A78). */
 /* While set, func_0030B870 draws the opaque pass only, in a fixed colour (0x30BA6C,

@@ -6,8 +6,6 @@
 #include "godhand/sceVu0.h"
 #include "godhand/drawPrim.h"
 
-extern void *Gp_draw_poly3(void *v, int color, int count, int a4, int a5);
-
 __attribute__((section(".text.func_001334A8")))
 void func_001334A8(cVec *pts, int quad, int color)
 {
