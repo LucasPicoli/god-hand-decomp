@@ -3,8 +3,6 @@
 #include "godhand/cRoomSave.h"
 #include "godhand/fpu.h"
 
-extern cRoomSaveEm *cRoomSave_findEm(cRoomSave *self, unsigned int id);
-
 /* Stores pos into the room-save record of enemy no, in 1/20 units, if the room has a record
  * for it. */
 __attribute__((section(".text.cEmSetParam_updateSetDataPos")))

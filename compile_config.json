@@ -22093,6 +22093,14 @@
       "compiler": "sn-2.95.3-136"
     },
     {
+      "path": "src/cod/00295510.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ],
+      "fp_hazard_rules": "mtc1"
+    },
+    {
       "path": "src/cod/00298d78.c",
       "compiler": "sn-2.95.3-136"
     },
@@ -43601,7 +43609,7 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x00295510",
       "size": 188,
-      "tu": "src/cod/enemy/cEmSetParam.c"
+      "tu": "src/cod/00295510.cc"
     },
     {
       "name": "cEvent_playStartWait",

@@ -96,6 +96,9 @@ typedef struct cRoomSave {
 typedef char cRoomSaveData_size_check[(sizeof(cRoomSaveData) == 0x1650) ? 1 : -1];
 typedef char cRoomSave_size_check[(sizeof(cRoomSave) == 0x1660) ? 1 : -1];
 
+/* The record of the enemy with entry number id, or 0 (00168080.c). */
+cRoomSaveEm *cRoomSave_findEm(cRoomSave *self, unsigned int id);
+
 /* The row of D_003C26C0 for room, or 0; unused is not read. */
 cRoomSaveRow *func_002C5028(void *unused, unsigned short room);
 
