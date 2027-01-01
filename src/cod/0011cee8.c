@@ -56,15 +56,15 @@ void func_0011CEE8(void *a0)
     switch (s1->base.step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
 
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        buf[0] = 0.0463999994f;
-        buf[2] = 0.625100017f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s0, buf, 0, 3.14159274f);
+        buf.y = 0.0f;
+        buf.x = 0.0463999994f;
+        buf.z = 0.625100017f;
+        buf.w = 1.0f;
+        func_001299F0(&s1->base, s0, &buf, 0, 3.14159274f);
         cEm00_GetPlMotion(s0, 0xF, 0.0f, 0.0f);
         s1->unk15B0 = 1;
         s1->base.unk56E = 0xF;
@@ -170,15 +170,15 @@ void func_00122140(void *a0)
     switch (s1->base.step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
-        buf[1] = 0.0f;
-        z = buf[1];
-        buf[0] = 0.0174f;
-        buf[2] = 0.5424f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s0, buf, 0, z);
+        buf.y = 0.0f;
+        z = buf.y;
+        buf.x = 0.0174f;
+        buf.z = 0.5424f;
+        buf.w = 1.0f;
+        func_001299F0(&s1->base, s0, &buf, 0, z);
         cEm00_GetPlMotion(s0, 0x33, z, z);
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
