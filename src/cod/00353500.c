@@ -4,7 +4,6 @@
 #include "godhand/sftim.h"
 #include "godhand/eeRegs.h"
 
-extern unsigned char D_00766C28[0x48];
 extern void sceMpegInit(void);
 
 /* cygnus-2.96 matched TU. */
@@ -16,7 +15,7 @@ void SFMPVP_Init(void)
 {
     if (D_003EE2F4 != 0) {
         sceMpegInit();
-        UTY_MemsetByte(D_00766C28, 0, 0x48);
+        UTY_MemsetByte(&D_00766C28, 0, sizeof(sceMpeg));
     }
 }
 

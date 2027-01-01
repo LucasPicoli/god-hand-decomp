@@ -10,13 +10,13 @@ int sfmpv_GetActiveSize(SftimHn *h, int *dist, int *code, int *flag)
 {
     SfdRbSpan cur;
     int delim;
-    char *pos;
-    char *end;
+    Sint8 *pos;
+    Sint8 *end;
     int kind;
     int ch;
     int r;
     int d;
-    char *p;
+    Sint8 *p;
     ch = h->mpv.ch;
     *dist = 0;
     *code = 0;
@@ -48,7 +48,7 @@ int sfmpv_GetActiveSize(SftimHn *h, int *dist, int *code, int *flag)
         return 0;
     SFBUF_RingGetDlm(h, ch, &pos, &end);
     if (sfmpv_NeedSafeDlmRefresh(&cur, delim, pos)) {
-        char *e;
+        Sint8 *e;
         pos = 0;
         if (cur.len1 == 0)
             e = cur.ptr0 + cur.len0;

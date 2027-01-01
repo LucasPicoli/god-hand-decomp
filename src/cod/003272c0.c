@@ -330,7 +330,7 @@ int sfset_IsCondValid(char *a0, int a1, int a2)
 
 __attribute__((section(".text.sfbuf_ResetConti")))
 void sfbuf_ResetConti(SfdBufCh *buf) {
-    char **conti = buf->conti;
+    Sint8 **conti = buf->conti;
     SjChunk ck1;
     SjChunk ck2;
     unsigned int pos;

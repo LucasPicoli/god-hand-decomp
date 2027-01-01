@@ -632,7 +632,7 @@ typedef struct SftimHn {
     void (*readCb)(void *obj, char *ptr, int len);  /* 0x37A0 */
     void *readCbObj;            /* 0x37A4 */
     int readPos;                /* 0x37A8 */
-    char *lastRead;             /* 0x37AC */
+    Sint8 *lastRead;            /* 0x37AC start of the last data offered to readCb (0x34E43C) */
 } SftimHn;
 typedef char SftimHn_dirty_check[((int)&((SftimHn *)0)->dirty == 0x44) ? 1 : -1];
 typedef char SftimHn_hdr_check[((int)&((SftimHn *)0)->hdr == 0x78) ? 1 : -1];
@@ -810,7 +810,9 @@ extern int mpegError(void *mp, void *cb, SftimHn *hn);
 extern int mpegNodata(void *mp, MpegCbData *cb, SftimHn *hn);
 extern int func_00356790(int mp, int cb, SftimHn *hn);
 extern int func_003567B8(int mp, int cb, SftimHn *hn);
-/* Copies the decoder object back that sfmpvp_SaveMpvp kept. */
+/* Keep hn's decoder object in D_00766C28 (0x356878), and copy it back from there. */
+extern sceMpeg D_00766C28;
+extern void sfmpvp_SaveMpvp(SftimHn *hn);
 extern void sfmpvp_RestoreMpvp(SftimHn *hn);
 /* Set b up: nblk 2 KB blocks at base, its DMA tags at tagp, and nent entries at ent. */
 extern int viBufCreate(ViBuf *b, unsigned char *base, void *tagp, int nblk, void *ent, int nent);

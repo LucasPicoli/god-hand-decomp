@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sfdSys.h"
 
 /* UTY_MemcpyByte -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
  * The declared span starts 56 B too early. The TRUE ENTRY is 0x003669B0.
@@ -16,11 +17,13 @@
  * today's monolith.
  */
 __attribute__((section(".text.UTY_MemcpyByte")))
-void UTY_MemcpyByte(char *d, signed char *s, unsigned int n) {
+void UTY_MemcpyByte(void *dst, const void *src, unsigned int n) {
+    char *d = dst;
+    const signed char *s = src;
     unsigned int r = n & 0x1F;
     if (r != 0) {
         do {
-            *d++ = *(unsigned char *)s++;
+            *d++ = *(const unsigned char *)s++;
         } while (--r != 0);
     }
     n >>= 5;
