@@ -3,8 +3,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/padWork.h"
 
-extern void classPAD_WORK_Pad_act_set(char *o, unsigned int v, unsigned int w);
-
 __attribute__((section(".text.func_0012C348")))
 void func_0012C348(void *a0, unsigned int a1) {
     if (D_00747A2C.unk00 & 0x8000000) {

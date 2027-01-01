@@ -7,7 +7,6 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBase.h"
 
-extern void func_001E8E48(void *a0, void *a1);
 extern void func_001E7470(int a0, int a1, int a2);
 
 /* Slot1 payout stage, prize line 3: pay out coin by coin until a button is pressed or the coins run out. */

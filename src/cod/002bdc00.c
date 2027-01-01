@@ -15,7 +15,6 @@ typedef struct {
 
 extern int func_002BDDE0(PadVibSeq *self, void *seq, int motor, float t);
 extern int func_002BDD90(PadVibSeq *self);
-extern void classPAD_WORK_Pad_act_set(char *o, unsigned int v, unsigned int w);
 extern void cPadVib_stopSeq(PadVibSeq *self);
 
 __attribute__((section(".text.func_002BDC00")))
