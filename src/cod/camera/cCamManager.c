@@ -39,19 +39,16 @@ void cCamManager_setMotCamera(char *a0, unsigned char a1)
 
 
 __attribute__((section(".text.cCamManager_setSubScrCamera")))
-void cCamManager_setSubScrCamera(char *a0, unsigned char a1)
+void cCamManager_setSubScrCamera(cCamManager *self, unsigned char a1)
 {
-    if (*(int *)(a0 + 0x1028) != 0x80 && *(int *)(a0 + 0x1028) != 0x10) {
+    if (self->mode != CAMMGR_MODE_SUBSCR && self->mode != 0x10) {
         if (a1) {
-            func_00138CA8(a0, a0 + 0xC90, D_005CAFF0[0], a1);
+            func_00138CA8(self, &self->subScr, D_005CAFF0[0], a1);
         }
-        *(int *)(a0 + 0x102C) = *(int *)(a0 + 0x1028);
-        /* (cCamManager *): a0 is the manager, held as a char * */
-        ((cCamManager *)a0)->prevCamera = D_005CAFF0[0];
-        /* (struct cCamera *): the camera inside the manager */
-        D_005CAFF0[0] = (struct cCamera *)(a0 + 0xC90);
-        cCamera_reset(a0 + 0xC90);
-        *(int *)(a0 + 0x1028) = 0x80;
+        self->prevMode = self->mode;
+        self->prevCamera = D_005CAFF0[0];
+        D_005CAFF0[0] = &self->subScr;
+        cCamera_reset(&self->subScr);
+        self->mode = CAMMGR_MODE_SUBSCR;
     }
 }
-
