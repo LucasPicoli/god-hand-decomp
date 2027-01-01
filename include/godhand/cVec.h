@@ -571,6 +571,25 @@ static __inline__ void cVec_copy4(cVec *d, const cVec *s)
         }                                                       \
     }
 
+/* d = *a - *b; as CVEC_SET_SUB_SPLIT, with only b's address bound: in func_00253048 retail loads b
+ * (pos) at 0x253B74, ahead of &ret_ and the zero store. With CVEC_SET_SUB, 2 words differ (of
+ * 872); with CVEC_SET_SUB_SPLIT, 871 instructions for 872. */
+#define CVEC_SET_SUB_SPLIT_B(d, a, b)                           \
+    {                                                           \
+        cVec *b_ = (b);                                         \
+        cVec *r_ = &ret_;                                       \
+                                                                \
+        VU0_SQC2_VF0_MEM(&tmp_, 0);                             \
+        VU0_VSUB_XYZ_MEM(&tmp_, 0, a, b_);                      \
+        VU0_LQC2(4, &tmp_, 0);                                  \
+        VU0_SQC2_MEM(4, &ret_, 0);                              \
+        if (&(d) != r_) {                                       \
+            (d).x = ret_.x;                                     \
+            (d).y = ret_.y;                                     \
+            (d).z = ret_.z;                                     \
+        }                                                       \
+    }
+
 /* *d = a x b, with w = 1. */
 static __inline__ void cVec_cross(cVec *d, cVec *a, cVec *b)
 {

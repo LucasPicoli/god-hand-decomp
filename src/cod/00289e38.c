@@ -64,7 +64,7 @@ void func_00289E38(cEma5 *self)
             cVec hit;
 
             CVEC_ZERO(hit);
-            if (func_001329C0(&self->base, &hit, 0, &floorInfo, 10.0f) != 0)
+            if (func_001329C0(&self->base, 10.0f, &hit, 0, &floorInfo) != 0)
                 y = hit.y;
             self->unk15A8 -= self->unk15A4;
             self->base.pos->y += self->unk15A8;

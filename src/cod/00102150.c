@@ -276,7 +276,7 @@ void func_00102150(void *a0)
         s1->groundKind = 0;
         y = s1->pos->y;
         VU0_SQC2_VF0(&buf, 0);
-        if (func_001329C0(a0, &buf, 0, &hit, 20.0f) != 0) {
+        if (func_001329C0(a0, 20.0f, &buf, 0, &hit) != 0) {
             y = buf.y;
             s1->groundKind = hit->kind;
         }

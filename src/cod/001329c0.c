@@ -24,7 +24,7 @@ static __inline__ float cVec_length(cVec *v)
  * hit, the unit surface normal to normal when it is set, and the hit record to *out when out is
  * set. Returns 1 on a hit, else 0. */
 __attribute__((section(".text.func_001329C0")))
-int func_001329C0(cGameObj *self, cVec *hit, cVec *normal, struct AK_HIT_INFO **out, float drop)
+int func_001329C0(cGameObj *self, float drop, cVec *hit, cVec *normal, struct AK_HIT_INFO **out)
 {
     cVec from;
     cVec to;

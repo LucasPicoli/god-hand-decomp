@@ -371,8 +371,9 @@ int ChkCollScrWall(struct cGameObj *obj, float radius, cVec *hit, unsigned int a
  * or more across the ground since posA, the line starts at another height: 1.0 above the last
  * floor found walking from posA in 1.5 steps (1.0 above posA when none). The hit point goes to
  * hit, the unit surface normal to normal when it is set, and the hit record to *out when out is
- * set. 1 on a hit, else 0. */
-int func_001329C0(struct cGameObj *self, cVec *hit, cVec *normal, struct AK_HIT_INFO **out,
-                  float drop);
+ * set. 1 on a hit, else 0. drop comes second, as in ChkCollScrWall: callers load $f12 ahead of
+ * $a3 (0x253CE0, 0x253CE8). */
+int func_001329C0(struct cGameObj *self, float drop, cVec *hit, cVec *normal,
+                  struct AK_HIT_INFO **out);
 
 #endif

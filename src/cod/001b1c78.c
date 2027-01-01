@@ -55,7 +55,7 @@ void func_001B1C78(cOmGimmick *self)
 
         if (((floor >> 4) & 1) == 1) {
             VU0_SQC2_VF0(&hit, 0);
-            if (func_001329C0((cGameObj *)self, &hit, 0, 0, GIM_FLOOR_RANGE) != 0) {
+            if (func_001329C0((cGameObj *)self, GIM_FLOOR_RANGE, &hit, 0, 0) != 0) {
                 self->base.pos->y = hit.y;
             }
         }
