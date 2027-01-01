@@ -43,6 +43,7 @@ typedef char cCollFace_size_check[(sizeof(cCollFace) == 0x10) ? 1 : -1];
 typedef struct cCollVtx {
     float x, y, z;
 } cCollVtx;
+typedef char cCollVtx_size_check[(sizeof(cCollVtx) == 0xC) ? 1 : -1];
 
 /* Copy a mesh vertex into x, y and z of d. An inline is our guess. */
 static __inline__ void cVec_fromVtx(cVec *d, const cCollVtx *s) {
@@ -74,6 +75,9 @@ typedef struct ScrollData {
     unsigned short num[3];              /* 0x60 grid cells per axis */
 } ScrollData;
 typedef char ScrollData_chk_num[(int)&((ScrollData *)0)->num == 0x60 ? 1 : -1];
+typedef char ScrollData_chk_groups[(int)&((ScrollData *)0)->groups == 0x4 ? 1 : -1];
+typedef char ScrollData_chk_verts[(int)&((ScrollData *)0)->verts == 0x8 ? 1 : -1];
+typedef char ScrollData_chk_normals[(int)&((ScrollData *)0)->normals == 0xC ? 1 : -1];
 
 /* A record of the table at cCollisionScroll.keys. */
 typedef struct ScrollKey {
@@ -165,6 +169,9 @@ typedef struct cCollisionScroll {
 } cCollisionScroll;
 
 #define COLLSCROLL_OFS(f) ((int)&((cCollisionScroll *)0)->f)
+typedef char cCollisionScroll_chk_groups[COLLSCROLL_OFS(groups) == 0x8 ? 1 : -1];
+typedef char cCollisionScroll_chk_verts[COLLSCROLL_OFS(verts) == 0xC ? 1 : -1];
+typedef char cCollisionScroll_chk_normals[COLLSCROLL_OFS(normals) == 0x10 ? 1 : -1];
 typedef char cCollisionScroll_chk_cells[COLLSCROLL_OFS(cells) == 0x18 ? 1 : -1];
 typedef char cCollisionScroll_chk_index[COLLSCROLL_OFS(index) == 0x1C ? 1 : -1];
 typedef char cCollisionScroll_chk_min[COLLSCROLL_OFS(min) == 0x30 ? 1 : -1];
@@ -173,6 +180,8 @@ typedef char cCollisionScroll_chk_segTo[COLLSCROLL_OFS(segTo) == 0xC0 ? 1 : -1];
 typedef char cCollisionScroll_chk_dir[COLLSCROLL_OFS(dir) == 0xD0 ? 1 : -1];
 typedef char cCollisionScroll_chk_from[COLLSCROLL_OFS(from) == 0xE0 ? 1 : -1];
 typedef char cCollisionScroll_chk_to[COLLSCROLL_OFS(to) == 0xF0 ? 1 : -1];
+typedef char cCollisionScroll_chk_center[COLLSCROLL_OFS(center) == 0x100 ? 1 : -1];
+typedef char cCollisionScroll_chk_radius[COLLSCROLL_OFS(radius) == 0x110 ? 1 : -1];
 typedef char cCollisionScroll_chk_hitPos[COLLSCROLL_OFS(hitPos) == 0x120 ? 1 : -1];
 typedef char cCollisionScroll_chk_hitNormal[COLLSCROLL_OFS(hitNormal) == 0x130 ? 1 : -1];
 typedef char cCollisionScroll_chk_room[COLLSCROLL_OFS(room) == 0x140 ? 1 : -1];
@@ -201,6 +210,8 @@ typedef char cCollisionScroll_chk_vt[COLLSCROLL_OFS(vt) == 0x198 ? 1 : -1];
 
 typedef char cCollisionScroll_chk_layer[sizeof(ScrollLayer) == 0x14 ? 1 : -1];
 typedef char cCollisionScroll_chk_entry[sizeof(ScrollEntry) == 0x14 ? 1 : -1];
+typedef char ScrollEntry_chk_normal[(int)&((ScrollEntry *)0)->normal == 0x8 ? 1 : -1];
+typedef char ScrollEntry_chk_bounds[(int)&((ScrollEntry *)0)->bounds == 0xA ? 1 : -1];
 
 /* The stage's collision set. */
 extern cCollisionScroll D_005CAE50;
@@ -323,21 +334,23 @@ void func_0012F4C8(cCollisionScroll *self, unsigned int y0, unsigned int y1, uns
 /* The segment search's test of mesh triangle tri; func_0012ED60 passes each index entry of a
  * cell's run (0x12F054..0x12F068). */
 void func_0012F750(cCollisionScroll *self, int tri);
-/* The ball search's test of mesh triangle or quad tri; func_001321D8 passes each index entry of a
- * cell's run (0x1323D4..0x132494). */
-void func_0012FC20(cCollisionScroll *self, int tri);
+/* The ball search's test of mesh triangle or quad tri; cCollisionScroll_searchBall passes each
+ * index entry of a cell's run (0x1323D4..0x132494). */
+void cCollisionScroll_testBallTri(cCollisionScroll *self, int tri);
 /* Assembly; reads a0 and a1. Tests the ball against the collision bodies (from 0x1311E4) and
- * adds id to a body it touches (0x13180C). func_001321D8 calls it after the grid (0x1324D8). */
+ * adds id to a body it touches (0x13180C). cCollisionScroll_searchBall calls it after the grid
+ * (0x1324D8). */
 void func_001311A0(cCollisionScroll *self, struct cGameObj *id);
 /* Assembly; reads a0..a3. */
 void func_00130700(cCollisionScroll *self, int *ids, unsigned int max, unsigned int *count);
-int func_001321D8(cCollisionScroll *self, struct cGameObj *id, cVec *pos, cVec *outPos, int mask,
-                  int exclude, void *hitFaces, int room, float radius, unsigned int *outCount);
+int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVec *pos,
+                                cVec *outPos, int mask, int exclude, void *hitFaces, int room,
+                                float radius, unsigned int *outCount);
 
 /* The run that starts n entries after list. The 16-bit count is our guess. With unsigned int, or
- * unsigned char like the cells' counts, 7 words differ (of 241) in func_001321D8, all stack slots
- * (0x132220 to 0x132540). With list + count[0] + count[1] written as a sum, 10 words differ there
- * and 3 (of 329) in func_0012ED60. */
+ * unsigned char like the cells' counts, 7 words differ (of 241) in cCollisionScroll_searchBall,
+ * all stack slots (0x132220 to 0x132540). With list + count[0] + count[1] written as a sum, 10
+ * words differ there and 3 (of 329) in func_0012ED60. */
 static __inline__ unsigned short *cGrid_runAt(unsigned short *list, unsigned short n)
 {
     return list + n;

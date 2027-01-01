@@ -6,6 +6,7 @@ extern unsigned short D_003F2060[];
  * +0x2F6 phase machine, 0x694 object family; template src/cod/0011c348.c. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
+#include "godhand/pl00.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/sceVu0.h"
 #include "godhand/cObjBaseFn.h"
@@ -50,7 +51,8 @@ void func_001212D0(void *a0)
 
     s0->hitFlash = 5.0f;
     s0->objFlags |= 0x10000;
-    s1 = *(cEm00 **)((char *)s0 + 0x694);
+    /* (pl00 *): s0 is the player, held here as a cGameObj */
+    s1 = ((pl00 *)s0)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {

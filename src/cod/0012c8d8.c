@@ -78,7 +78,8 @@ void pl00_setPaper(pl00 *a0) {
             buf[1].x = 0.0f;
             buf[1].y = 0.0f;
             buf[1].z = 0.0f;
-            cOmWeapon_setParent(*(cOmWeapon **)(s0 + 0x6A8), &a0->base, 2, &buf[0], &buf[1]);
+            /* (cOmWeapon *): cOmWeapon_setParent takes the object in sub6A8 as a weapon */
+            cOmWeapon_setParent((cOmWeapon *)a0->sub6A8, &a0->base, 2, &buf[0], &buf[1]);
         }
     }
 }

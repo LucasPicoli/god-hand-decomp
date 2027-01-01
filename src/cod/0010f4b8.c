@@ -38,7 +38,6 @@ void func_0025B5A8(void *a0){ char *s0=(char*)a0;
 __attribute__((section(".text.func_0027C2B8")))
 void func_0027C2B8(cEm00 *self)
 {
-    char *v0;
     float f;
 
     self->unk1560 |= 3;
@@ -46,13 +45,11 @@ void func_0027C2B8(cEm00 *self)
     case 0:
         self->stepArg = irand() & 1;
         if (self->stepArg) {
-            v0 = self->pack;
-            func_002A8578(self, *(int *)(v0 + 0x18) + (int)v0, *(int *)(v0 + 0x1C) + (int)v0,
+            func_002A8578(self, COBJ_PACK_ENTRY(self, 0x18), COBJ_PACK_ENTRY(self, 0x1C),
                           5, 0.0f, 0, 0);
             InitRenderStruct_2A8608((cGameObj *)self, 0xBC, 0x1E, 0, 2, self->heldObj);
         } else {
-            v0 = self->pack;
-            func_002A8578(self, *(int *)(v0 + 0x20) + (int)v0, *(int *)(v0 + 0x24) + (int)v0,
+            func_002A8578(self, COBJ_PACK_ENTRY(self, 0x20), COBJ_PACK_ENTRY(self, 0x24),
                           5, 0.0f, 0, 0);
             InitRenderStruct_2A8608((cGameObj *)self, 0xBC, 0x1F, 0, 2, self->heldObj);
         }

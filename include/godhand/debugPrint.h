@@ -13,6 +13,7 @@ typedef struct DebugView {
     char unk00000[0x2A08C];
     int shown;                          /* 0x2A08C */
 } DebugView;
+typedef char DebugView_shown_check[(int)&((DebugView *)0)->shown == 0x2A08C ? 1 : -1];
 
 /* Refresh the view, reset the text size and print the shown value at (0x28, 0x12C). */
 void DebugView_printShown(DebugView *self);

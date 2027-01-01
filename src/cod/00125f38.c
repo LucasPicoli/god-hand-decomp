@@ -62,8 +62,8 @@ static __inline__ float catchRangeSq(cGameObj *held)
  * that turn, the player faces the object (an object with id 0x200 to 0x2FF and a number other
  * than 0x264, 0x265 and 0x26A faces the player too) and is placed at the command's offset from
  * it in XZ. */
-__attribute__((section(".text.func_00125F38")))
-void func_00125F38(pl00 *self)
+__attribute__((section(".text.pl00_runPromptCommand")))
+void pl00_runPromptCommand(pl00 *self)
 {
     cVec off;
     cActionButtonEnt *prompt;

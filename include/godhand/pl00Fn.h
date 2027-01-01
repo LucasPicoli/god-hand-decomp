@@ -26,7 +26,7 @@ void func_001236E8(void *arg);
 void func_00123908(struct pl00 *self);
 void func_00123160(struct pl00 *self);
 /* Runs the grab move chosen at the catch prompt (0x125F38). */
-void func_00125F38(struct pl00 *self);
+void pl00_runPromptCommand(struct pl00 *self);
 /* Switch volume id of the damage unit a0, and drop the link of a0 (the player here). */
 void cDamageUnit_SetDamageCollActive_1FD610(char *a0, int id, int on);
 void ClearLinkedTarget_12CC00(char *a0);

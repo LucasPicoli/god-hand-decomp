@@ -7,6 +7,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/pl00.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cEm00.h"
 #include "godhand/cEmManage.h"
@@ -26,7 +27,8 @@ void func_00118158(cGameObj *s1)
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
-    s2 = *(cEm00 **)((char *)s1 + 0x694);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    s2 = ((pl00 *)s1)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     s0 = &D_005864F0;
     cEmManage_SetPlCatched(s0);

@@ -48,6 +48,8 @@ typedef struct ImageUpPkt {
 } ImageUpPkt;                           /* 0xC0 */
 
 typedef char ImageUpPkt_dst_check[(int)&((ImageUpPkt *)0)->u.r.bitbltbufDst == 0x24 ? 1 : -1];
+typedef char ImageUpPkt_giftag_check[(int)&((ImageUpPkt *)0)->giftag == 0x60 ? 1 : -1];
+typedef char ImageUpPkt_dataTag_check[(int)&((ImageUpPkt *)0)->dataTag == 0x70 ? 1 : -1];
 typedef char ImageUpPkt_endTag_check[(int)&((ImageUpPkt *)0)->endTag == 0x7C ? 1 : -1];
 typedef char ImageUpPkt_size_check[sizeof(ImageUpPkt) == 0xC0 ? 1 : -1];
 

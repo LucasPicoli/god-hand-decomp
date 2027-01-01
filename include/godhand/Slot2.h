@@ -79,6 +79,7 @@ typedef struct Slot2 {
 
 /* Fails to compile if a field drifts from the offset retail uses. */
 typedef char Slot2_layerId_check[(int)&((Slot2 *)0)->layerId == 0x3A0 ? 1 : -1];
+typedef char Slot2_endFlag_check[(int)&((Slot2 *)0)->endFlag == 0x54 ? 1 : -1];
 typedef char Slot2_layer_check[(int)&((Slot2 *)0)->layer == 0x400 ? 1 : -1];
 typedef char Slot2_seId_check[(int)&((Slot2 *)0)->seId == 0x3EC ? 1 : -1];
 typedef char Slot2_menuSel_check[(int)&((Slot2 *)0)->menuSel == 0xA80 ? 1 : -1];

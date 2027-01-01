@@ -25,7 +25,7 @@ void Slot2_Execute(Slot2 *self)
     int gold;
 
     cScenario_startSoftEvent(D_003C2F84, 0);
-    D_00747A78 &= ~0x02000000;
+    D_00747A78 &= ~GAMEFLAG_KEY_STOP;
     cSnd_BattleBgmAllPause(&D_005FEE00, 20.0f);
     classFADE_start(&D_00747470, 0, 10, 0, 0, 0xFF000000, SLOT2_FADE_TIME);
     while ((D_00747470.state >> FADE_STATE_DONE_BIT & 1) == 0) {

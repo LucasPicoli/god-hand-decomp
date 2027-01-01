@@ -108,10 +108,10 @@ void EspJitterNode_placeGrid(EspJitterNode *self)
         }
         VU0_VSUB_XYZ_IP(&r, 0, &c);
         CVEC_MUL_SCALAR(r, inv);
-        /* Retail keeps the low 16 bits of each axis (0x2F33B4). */
-        r.x = (short)r.x * scale; /* low 16 bits of the axis (0x2F33B4) */
-        r.y = (short)r.y * scale; /* low 16 bits of the axis (0x2F33B4) */
-        r.z = (short)r.z * scale; /* low 16 bits of the axis (0x2F33B4) */
+        /* (short): retail keeps the low 16 bits of each axis (0x2F33B4, 0x2F33B8, 0x2F33C0). */
+        r.x = (short)r.x * scale;
+        r.y = (short)r.y * scale;
+        r.z = (short)r.z * scale;
         CVEC_ADD_TO(r, &c);
         CVEC_MUL_SCALAR(r, 0.1f);
         {

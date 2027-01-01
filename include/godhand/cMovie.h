@@ -210,5 +210,9 @@ int cMovieTrack_start(cMovieTrack *track, const char **clip);
 typedef char cMovieTrack_size_check[(sizeof(cMovieTrack) == 0xAC) ? 1 : -1];
 typedef char cMovie_size_check[(sizeof(cMovie) == 0x21C) ? 1 : -1];
 typedef char cMovieClip_size_check[(sizeof(cMovieClip) == 0x30) ? 1 : -1];
+typedef char cMovieClip_scrW_check[(int)&((cMovieClip *)0)->scrW == 0xC ? 1 : -1];
+typedef char cMovieClip_f34_check[(int)&((cMovieClip *)0)->f34 == 0x10 ? 1 : -1];
+typedef char cMovieClip_vol_check[(int)&((cMovieClip *)0)->vol == 0x24 ? 1 : -1];
+typedef char cMovieClip_flags_check[(int)&((cMovieClip *)0)->flags == 0x2C ? 1 : -1];
 
 #endif

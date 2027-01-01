@@ -107,9 +107,9 @@ int cOm60_ckParent(cOm60 *self) {
 
 __attribute__((section(".text.SetEntryParams_1B1928")))
 void SetEntryParams_1B1928(cOm60 *self, int on, short se) {
-    *(int *)((char *)self + 0x660) = on;
-    *(short *)((char *)self + 0x664) = se;
-    *(char *)((char *)self + 0x666) = 0;
+    self->unk660 = on;
+    self->unk664 = se;
+    self->hitFlag = 0;
 }
 
 __attribute__((section(".text.cOmBase_canCarry")))

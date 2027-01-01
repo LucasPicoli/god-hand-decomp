@@ -1,4 +1,4 @@
-/* sn-2.95.3-136 */
+/* sn-2.95.3-136 matched TU. */
 /* SN C++ for cVecCtor: retail constructs the vectors, the arrays by loops counting down to -1
  * (0x12FCD8, 0x12FFF8, 0x130300). */
 #include "godhand/cVecCtor.h"
@@ -93,7 +93,8 @@ static __inline__ void cVec_copyXYZ(cVec *d, const cVec *s)
         cVec_copy3(&(dst), &ret); \
     }
 
-/* The ball search's test of mesh triangle or quad tri (func_001321D8 calls it, 0x1323E0).
+/* The ball search's test of mesh triangle or quad tri (cCollisionScroll_searchBall calls it,
+ * 0x1323E0).
  * Returns at once when the entry is off or already tested, else marks it tested; returns when its
  * face has an excluded attribute, when func_0012F288 finds no cells for the ball's box, when the
  * entry's bounds miss the box of the search, when no direction from the centre to a corner is
@@ -101,8 +102,8 @@ static __inline__ void cVec_copyXYZ(cVec *d, const cVec *s)
  * cells changed (func_0012F4C8). On a touch, sets hitPos at radius from the touch point at
  * center's height (the distance measured in x and z), logs the face while there is room and sets
  * hit. */
-__attribute__((section(".text.func_0012FC20")))
-void func_0012FC20(cCollisionScroll *self, int tri)
+__attribute__((section(".text.cCollisionScroll_testBallTri")))
+void cCollisionScroll_testBallTri(cCollisionScroll *self, int tri)
 {
     ScrollEntry *entry = &self->entries[tri];
     cCollFace *face = &self->groups[entry->group];

@@ -9,7 +9,7 @@
 static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *tri, unsigned int n)
 {
     while (n-- != 0) {
-        func_0012FC20(self, *tri++);
+        cCollisionScroll_testBallTri(self, *tri++);
     }
 }
 
@@ -19,9 +19,10 @@ static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *tri
  * position in outPos and the number of faces put in hitFaces in *outCount (each optional). While
  * bit 0x8000000 of D_00747A2C.flags is set, the ball is then drawn at pos, red after a hit and
  * blue otherwise. */
-__attribute__((section(".text.func_001321D8")))
-int func_001321D8(cCollisionScroll *self, struct cGameObj *id, cVec *pos, cVec *outPos, int mask,
-                  int exclude, void *hitFaces, int room, float radius, unsigned int *outCount)
+__attribute__((section(".text.cCollisionScroll_searchBall")))
+int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVec *pos,
+                                cVec *outPos, int mask, int exclude, void *hitFaces, int room,
+                                float radius, unsigned int *outCount)
 {
     cVec lo;
     cVec hi;

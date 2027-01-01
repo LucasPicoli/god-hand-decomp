@@ -100,7 +100,7 @@ typedef struct pl00 {
     cGameObj *unk69C;                   /* 0x69C copied into sub698 */
     struct cOmThrow *sub6A0;            /* 0x6A0 the object the player carries to throw; while set,
                                          * func_0012A108 offers no bomb */
-    cGameObj *unk6A4;                   /* 0x6A4 what the player can pick up: func_0012B328's
+    cGameObj *carryTarget;              /* 0x6A4 what the player can pick up: func_0012B328's
                                          * result (0x124364) */
     cGameObj *sub6A8;                   /* 0x6A8 */
     char unk6AC[0x6B0 - 0x6AC];
@@ -165,16 +165,26 @@ typedef char pl00_chk_sub6A8[((int)&((pl00 *)0)->sub6A8 == 0x6A8) ? 1 : -1];
 typedef char pl00_chk_combo[((int)&((pl00 *)0)->comboCount == 0x1615) ? 1 : -1];
 typedef char pl00_chk_timer[((int)&((pl00 *)0)->comboTimer == 0x1616) ? 1 : -1];
 typedef char pl00_chk_comboSlot[((int)&((pl00 *)0)->comboSlot == 0x5E0) ? 1 : -1];
+typedef char pl00_chk_5E8[((int)&((pl00 *)0)->unk5E8 == 0x5E8) ? 1 : -1];
 typedef char pl00_chk_held[((int)&((pl00 *)0)->held == 0x640) ? 1 : -1];
+typedef char pl00_chk_648[((int)&((pl00 *)0)->unk648 == 0x648) ? 1 : -1];
 typedef char pl00_chk_clothCarry[((int)&((pl00 *)0)->clothCarry == 0x650) ? 1 : -1];
 typedef char pl00_chk_jumpPos[((int)&((pl00 *)0)->jumpPos == 0x660) ? 1 : -1];
 typedef char pl00_chk_jumpAngle[((int)&((pl00 *)0)->jumpAngle == 0x670) ? 1 : -1];
 typedef char pl00_chk_clothPush[((int)&((pl00 *)0)->clothPush == 0x674) ? 1 : -1];
+typedef char pl00_chk_67C[((int)&((pl00 *)0)->unk67C == 0x67C) ? 1 : -1];
+typedef char pl00_chk_jacket[((int)&((pl00 *)0)->jacket == 0x68C) ? 1 : -1];
 typedef char pl00_chk_1590[((int)&((pl00 *)0)->unk1590 == 0x1590) ? 1 : -1];
 typedef char pl00_chk_15B0[((int)&((pl00 *)0)->unk15B0 == 0x15B0) ? 1 : -1];
 typedef char pl00_chk_stepScale[((int)&((pl00 *)0)->stepScale == 0x15C0) ? 1 : -1];
 typedef char pl00_chk_1620[((int)&((pl00 *)0)->unk1620 == 0x1620) ? 1 : -1];
 typedef char pl00_chk_694[((int)&((pl00 *)0)->unk694 == 0x694) ? 1 : -1];
+typedef char pl00_chk_carryTarget[((int)&((pl00 *)0)->carryTarget == 0x6A4) ? 1 : -1];
+typedef char pl00_chk_shadowWork[((int)&((pl00 *)0)->shadowWork == 0x6B0) ? 1 : -1];
+typedef char pl00_chk_meshGh[((int)&((pl00 *)0)->meshGh == 0x1550) ? 1 : -1];
+typedef char pl00_chk_meshRh[((int)&((pl00 *)0)->meshRh == 0x1554) ? 1 : -1];
+typedef char pl00_chk_meshLh[((int)&((pl00 *)0)->meshLh == 0x1564) ? 1 : -1];
+typedef char pl00_chk_meshGha[((int)&((pl00 *)0)->meshGha == 0x1574) ? 1 : -1];
 typedef char pl00_chk_15C4[((int)&((pl00 *)0)->unk15C4 == 0x15C4) ? 1 : -1];
 typedef char pl00_chk_161C[((int)&((pl00 *)0)->unk161C == 0x161C) ? 1 : -1];
 typedef char pl00_chk_prompt[((int)&((pl00 *)0)->prompt == 0x165C) ? 1 : -1];

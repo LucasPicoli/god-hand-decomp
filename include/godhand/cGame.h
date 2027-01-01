@@ -50,6 +50,10 @@ typedef char PathLine_flags_check[(int)&((PathLine *)0)->flags == 0x8 ? 1 : -1];
 typedef char PathLine_size_check[sizeof(PathLine) == 0x0C ? 1 : -1];
 typedef char PathLinePt_size_check[sizeof(PathLinePt) == 0x20 ? 1 : -1];
 typedef char PathLineSet_pts_check[(int)&((PathLineSet *)0)->pts == 0xC ? 1 : -1];
+typedef char PathLineSet_lines_check[(int)&((PathLineSet *)0)->lines == 0x4 ? 1 : -1];
+typedef char PathLineSet_lineNum_check[(int)&((PathLineSet *)0)->lineNum == 0x8 ? 1 : -1];
+typedef char PathLineSet_ptNum_check[(int)&((PathLineSet *)0)->ptNum == 0x10 ? 1 : -1];
+typedef char PathLineSet_n18_check[(int)&((PathLineSet *)0)->n18 == 0x18 ? 1 : -1];
 typedef char PathLineSet_size_check[sizeof(PathLineSet) == 0x20 ? 1 : -1];
 
 typedef struct cGame {

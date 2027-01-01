@@ -11,8 +11,6 @@
 #include "godhand/mtx.h"
 #include "godhand/rand.h"
 
-#define EM_TURN_RATE_FAST       0.19634955f /* pi / 16 per frame at full speed */
-
 /* cVec_copy3 whose self test is given its own pointer to the source: retail forms &dir at
  * 0x229B68, before the scale, only compares with it (0x229B90), and reads dir through $sp
  * (0x229B94 to 0x229BA4). With cVec_copy3(&self->home, &dir), or with &dir passed for test in
@@ -26,15 +24,15 @@ static __inline__ void cVec_copy3From(cVec *d, const cVec *test, const cVec *s)
     }
 }
 
-/* Jump away from the player. Step 0 starts the motion pair at 0x3740/0x3744 and picks a direction
- * in the player's frame: ten units back with a random sideways part up to 2 when ChkLine reports a
- * hit on the line from just above the player to 10 units ahead, ten forward with up to 5
- * otherwise. It keeps a seventeenth of that in home, sets a timer of 31 and runs on into step 1.
- * Step 1 sets EMFLAG_RUSH while the timer runs and calls func_002705D8 when the motion ends;
- * while seqFlags bit 0x20 is set it also turns toward the player and moves by home times the speed
- * rate. Steps 0 and 1 end by adding the null speed and starting the hit volume; other steps do
- * nothing. unk186A is set to 2 on every call. The casts to cGameObj and cObjBase are there because
- * cEm00 starts with those classes' fields. */
+/* Jump along or against the player's facing. Step 0 starts the motion pair at 0x3740/0x3744 and
+ * picks a direction in the player's frame: ten units back with a random sideways part up to 2
+ * when ChkLine reports a hit on the line from just above the player to 10 units ahead, ten
+ * forward with up to 5 otherwise. It keeps a seventeenth of that in home, sets a timer of 31 and
+ * runs on into step 1. Step 1 sets EMFLAG_RUSH while the timer runs and calls func_002705D8 when
+ * the motion ends; while seqFlags bit 0x20 is set it also turns toward the player and moves by
+ * home times the speed rate. Steps 0 and 1 end by adding the null speed and starting the hit
+ * volume; other steps do nothing. unk186A is set to 2 on every call. The casts to cGameObj and
+ * cObjBase are there because cEm00 starts with those classes' fields. */
 __attribute__((section(".text.func_002299C0")))
 void func_002299C0(cEm00 *self)
 {

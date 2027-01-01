@@ -27,8 +27,8 @@ static __inline__ void ringOffset(cVec *out, float (*m)[4], cVec *v)
  * other axis does nothing. Each step also moves it up or down by a random amount up to height.
  * random 1 gives a random start angle and random steps. Any other shape is a line: num equal
  * steps from pos - extent to pos + extent. */
-__attribute__((section(".text.func_002F2A00")))
-void func_002F2A00(EspSweepNode *self)
+__attribute__((section(".text.EspSweepNode_move")))
+void EspSweepNode_move(EspSweepNode *self)
 {
     cVec pos;
     cVec dir;
