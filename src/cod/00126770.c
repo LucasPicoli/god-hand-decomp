@@ -1,6 +1,7 @@
 #define COBJBASE_NO_TYPEDEF
 #include "godhand/cMessDrawFontCode.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cNode.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cSnd.h"
 #include "godhand/DispMgr.h"
@@ -146,9 +147,9 @@ void cIDBase_initIDWork(void *a0, int idx)
 }
 
 __attribute__((section(".text.func_002B6328")))
-int func_002B6328(int a0) {
-    func_002B64C0(a0);
-    return a0 + 0x50;
+float *func_002B6328(void *node) {
+    func_002B64C0((int)node); /* (int): its extern above takes an int */
+    return (float *)((cNode *)node)->matLocal; /* (float *): declared as bytes */
 }
 
 __attribute__((section(".text.func_00380AE8")))

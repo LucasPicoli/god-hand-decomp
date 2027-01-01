@@ -78,6 +78,8 @@ void func_002B5CF0(void *a0, void *a1);
 void func_002B6350(cNode *self, const void *mtx);
 /* Update the node's world matrix and return it (0x2B61B0, 00200cb0.c). */
 float *CallThenReturnPlusB0_002B6420_2B61B0(void *node);
+/* Update the node's local matrix and return it (0x2B6328, 00126770.c). */
+float *func_002B6328(void *node);
 /* *a0 = node a1's world scale (func_002B6080) or rotation (func_002B60D0),
  * read from its updated world matrix. Both return a0. */
 void *func_002B6080(void *a0, void *a1);
