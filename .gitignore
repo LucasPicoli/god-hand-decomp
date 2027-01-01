@@ -1245,7 +1245,6 @@
 !src/cod/cgameobj_gethitcheckpos.c
 !src/cod/cgameobj_getlockonpos.c
 !src/cod/cgameobj_setsuspend.c
-!src/cod/classFADE.c
 !src/cod/cmessage_ckmessage.c
 !src/cod/cmessage_closemessno.c
 !src/cod/cmovie_stop.c
@@ -1836,6 +1835,7 @@
 !src/cod/0014ff80.c
 !src/cod/001574f0.c
 !src/cod/00158198.cc
+!src/cod/003077e8.c
 !src/cod/003079c8.c
 !src/cod/002d6d80.c
 !src/cod/0027fbe8.c
@@ -5207,6 +5207,7 @@
 !src/cod/00100530.c
 !src/cod/002a0940.c
 !src/cod/0029f7d8.c
+!src/cod/00307208.cc
 !include/godhand/StdStringInl.h
 !include/godhand/cAreaFx.h
 !include/godhand/turnObj.h

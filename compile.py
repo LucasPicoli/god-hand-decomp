@@ -1294,9 +1294,17 @@ SUPPORTED_COMPILERS = frozenset(
 # `get_reg_addr` (0x3209BC) and `copy_reg` (0x320A2C). Without it gcc makes that
 # a tail call. The compiler then also emits a frame table into `.data`, which
 # retail's split data already has, so such a unit carries `strip_cxx_frame` too.
+#
+# `-f=-O0` builds a unit without optimisation. Retail built the screen fade's
+# class that way (0x307208 to 0x307874): each function keeps a frame pointer,
+# arguments go to the stack and are read back for each use, and every branch and
+# return has a nop in its delay slot. It comes after the `-O2` every unit gets,
+# and cc1 takes the last one. Only `00307208.cc` and `003077e8.c` may take it;
+# at `-O2` none of their eight functions matches.
 SUPPORTED_C_FLAG_ADDS = frozenset(
     {"-f=-fno-gcse", "-f=-ffast-math", "-f=-fno-rtti", "-f=-ftrapv",
-     "-f=-fmove-all-movables", "-f=-fno-exceptions", "-f=-fexceptions"})
+     "-f=-fmove-all-movables", "-f=-fno-exceptions", "-f=-fexceptions",
+     "-f=-O0"})
 
 # Closed vocabulary for the per-TU `c_flags_drop` key (Config.compile_units).
 #

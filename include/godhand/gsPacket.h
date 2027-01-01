@@ -80,6 +80,7 @@ typedef struct GsAd {
 
 #define GS_ZTST_ALWAYS  1               /* TEST's ZTST: every pixel passes */
 #define GS_ZTST_GEQUAL  2               /* TEST's ZTST: pixels with Z >= the buffer's pass */
+#define GS_ZTST_GREATER 3               /* TEST's ZTST: pixels with Z > the buffer's pass */
 
 #define GS_Q_ONE  0x3F800000            /* RGBAQ's Q: 1.0f */
 
