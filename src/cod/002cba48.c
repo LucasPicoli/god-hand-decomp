@@ -49,7 +49,7 @@ int cSnd_SeCall_2CBA48(cSnd *self, int slot, short key, cObj *obj, cObj *owner, 
 __attribute__((section(".text.func_002FBED0")))
 void func_002FBED0(void *self) {
     int s0 = (int)self; /* this body works on the address as an int */
-    if (func_002B5E50(s0)) {
+    if (func_002B5E50(self)) {
         int v = *(int*)(s0 + 0x114);
         if (v) {
             if (*(int*)(v + 0x250) < 0) {

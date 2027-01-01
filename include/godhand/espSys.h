@@ -483,7 +483,7 @@ typedef struct espEmitVt {
 } espEmitVt;
 
 /* Mark the emitter finished (0x40000000 at 0x114). */
-void func_00302918(int *a0);
+void func_00302918(espEmitter *self);
 /* How many particles the emitter should spawn this frame. */
 int func_003035D0(espEmitter *self);
 /* A ring emitter's frame (0x3041B8). */
