@@ -8,6 +8,7 @@
 #define GODHAND_SFD_H
 
 #include "godhand/criSjIf.h"
+#include "godhand/MpvDelim.h"
 #include "godhand/sfpts.h"
 
 #define SFD_ERR_TRACK_NOT_READY  0xFF000401  /* error raised for a track that is not set up */
@@ -108,12 +109,9 @@ extern int SFD_SetPicUsrBuf(struct SftimHn *hn, unsigned char *buf, int num, int
 /* Nonzero for a B picture (ptype 3) or P picture (ptype 2) that the MPV check finds empty, and
  * counts it. 0 for other types and, without checking, while condition 7 is set. */
 extern int sfmpv_IsEmptyBpic(struct SftimHn *hn, int ptype, SjChunk *ck);
-/* MPV_CheckDelim results. The enum is our guess: with int *found, 5 words of
- * sfmpv_BsearchDelim differ (0x351354). */
-typedef enum MpvDelim { MPV_DELIM_NONE = 0 } MpvDelim;
-
 /* Search r for a delimiter whose MPV_CheckDelim bits are in mask: its address, or 0.
- * *found gets its bits, 0 when none. */
+ * *found gets its bits, 0 when none. found stays int *: the function is still assembly, and
+ * 00350d08.c, 00350f48.c and 00354478.c pass it int locals. */
 extern char *sfmpv_SearchDelim(SfdRbSpan *r, int mask, int *found);
 /* The same searched from the end. */
 extern char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found);

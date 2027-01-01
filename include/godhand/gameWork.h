@@ -198,6 +198,9 @@ typedef char GameSysWords_size_check[sizeof(GameSysWords) == 8 ? 1 : -1];
  * 0x2684A0 to 0x28E9D0 (the first is slot 0x34 of D_004479C8) return 1
  * before testing anything else. */
 #define FLAGS5E0_ENEMY_CLIP 0x40000000
+/* GameWork.flags5E0: while set, cEm00_drawHudBar draws no bar (0x28EE0C). func_0015FF10 keeps it
+ * when it puts the word the sub screen saved back (0x15FF8C, 0x15FF9C). */
+#define FLAGS5E0_NO_ENEMY_BAR 0x00040000
 
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 
@@ -241,17 +244,6 @@ static __inline__ unsigned char GameFlag_test(unsigned int flags, unsigned int m
 
 extern int D_00747A24;          /* D_007474A0.flags under its own symbol */
 extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
-
-/* GameWork.flags and flags5E0 seen from D_00747A24. func_0028EDD0 forms that
- * address (0x28EE00) and reads flags5E0 at +0x5C (0x28EE04). */
-typedef struct GameFlagsFrom24 {
-    int flags;                  /* 0x584 */
-    char pad04[0x5C - 0x4];
-    unsigned int flags5E0;      /* 0x5E0 */
-} GameFlagsFrom24;
-typedef char GameFlagsFrom24_size_check[sizeof(GameFlagsFrom24) == 0x60 ? 1 : -1];
-
-#define GAME_FLAGS_FROM_24 (*(GameFlagsFrom24 *)&D_00747A24)
 
 /* Bit of D_00747A2C.unk00: Draw_Line_sc and Draw_Line2 draw nothing while it is set. */
 #define SYS_NO_LINES    0x40000000

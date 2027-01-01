@@ -10,8 +10,8 @@
 
 /* Recompute a box's corners and bounds: the unit cube scaled by the box's extent, moved by the
  * owner's matrix and unk90 (flag bit 2) or by pos and rot, then by unk70 in either case. */
-__attribute__((section(".text.func_0012DCB8")))
-void func_0012DCB8(cCollisionScrollSolid *self)
+__attribute__((section(".text.cCollisionScrollSolid_updateBox")))
+void cCollisionScrollSolid_updateBox(cCollisionScrollSolid *self)
 {
     float m[4][4];
     cVec *c;
@@ -30,6 +30,7 @@ void func_0012DCB8(cCollisionScrollSolid *self)
     }
     for (i = 0; i < 8; i++) {
         c = &self->u.box.corner[i];   /* indexed at each use: 145 for 131 instructions */
+        /* No vec3_set: retail stores x before it loads y (0x12DD84, 0x12DD88). */
         c->x = D_00462F40[i].x * self->u.box.extent.x;
         c->y = D_00462F40[i].y * self->u.box.extent.y;
         c->z = D_00462F40[i].z * self->u.box.extent.z;

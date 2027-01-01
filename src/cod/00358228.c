@@ -20,7 +20,7 @@ void *SFD_Create(int a0, int a1)
         return 0;
     }
     /* SFD_Create still takes the create record as int (0x358290). */
-    hn = func_00358368((SfdCrePrm *)a0, a1);
+    hn = sfply_CreateHn((SfdCrePrm *)a0, a1);
     tbl[i] = hn;
     return hn;
 }

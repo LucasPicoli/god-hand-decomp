@@ -72,9 +72,9 @@ void func_0022B358(cEm00 *self)
         cObjBase_addNullSpeed((cObjBase *)s0, 1.0f);
         if ((s0->seqFlags & 1) != 0) {
             if (s0->unk17C3 != 0)
-                func_0026A638(self, 1);
+                cEm00_createHeld(self, 1);
             else
-                func_0026A638(self, 0);
+                cEm00_createHeld(self, 0);
         }
         break;
     case 2:

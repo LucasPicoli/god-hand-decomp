@@ -42,7 +42,7 @@ __attribute__((section(".text.func_0022A258"))) void func_0022A258(cEm00 *self)
                     self->timerA = 0;
                     r = func_0026AA30(self, 0x37E);
                     if (r != 0) {
-                        func_0026B240(self, r, 0x37E, 0xE);
+                        cEm00_throwWeaponAtPlayer(self, r, 0x37E, 0xE);
                     }
                 }
             } else {
@@ -53,7 +53,7 @@ __attribute__((section(".text.func_0022A258"))) void func_0022A258(cEm00 *self)
                     self->timerB = 0;
                     r = func_0026AA30(self, 0x37E);
                     if (r != 0) {
-                        func_0026B240(self, r, 0x37E, 0x12);
+                        cEm00_throwWeaponAtPlayer(self, r, 0x37E, 0x12);
                     }
                 }
             } else {

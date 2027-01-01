@@ -41,9 +41,11 @@ typedef char cOm60_end_check[((int)&((cOm60 *)0)->seHandle == 0x668) ? 1 : -1];
 /* Let go of the object with velocity dir; time above 0 sets the flight timer. */
 void cOm60_setThrow(cOm60 *self, cVec *dir, float time);
 
-/* Store the held flag, the SE id and clear hitFlag (0x1B1928). */
-void SetEntryParams_1B1928(void *a0, int a1, short a2);
-/* Attach the object to parent at part, with offset a3 and rotation t0 (0x1B15C8). */
-void func_001B15C8(void *a0, int a1, int a2, float *a3, float *t0);
+/* Set the word at 0x660 to on and the one at 0x664 to se, and clear hitFlag (0x1B1928).
+ * cEm00_createHeld passes 1 and GetSeqSEBase's value plus 0x11 (0x26A7C4, 0x26A7D0). */
+void SetEntryParams_1B1928(cOm60 *self, int on, short se);
+/* Attach the object to child part of parent, at offset ofs and rotation rot (0x1B15C8). parent is
+ * an int, as the field is. */
+void func_001B15C8(cOm60 *self, int parent, int part, float *ofs, float *rot);
 
 #endif

@@ -87,7 +87,7 @@ typedef char cObjSimple_chk_one[COBJSIMPLE_OFS(oneBodyFlag) == 0x4D8 ? 1 : -1];
 typedef char cObjSimple_chk_kage[COBJSIMPLE_OFS(kageObj) == 0x4DC ? 1 : -1];
 typedef char cObjSimple_chk_pendOn[COBJSIMPLE_OFS(pendulumOn) == 0x1390 ? 1 : -1];
 
-/* Limb child index, signed (lw at 0x2B811C). -1 means no child. */
+/* The child each limb swings: 30 to 35, 40 and 41. Signed (lw at 0x2B811C). */
 extern int D_003C2560[8];
 /* Scale when lean or swing is above 0 (lwc1 at 0x2B81E8, 0x2B8224). */
 extern float D_003C2580[8];
