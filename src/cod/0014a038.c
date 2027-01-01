@@ -92,7 +92,7 @@ void cEm00_stepCircleTargetTurn(cEm00 *self)
             self->unk5F8 = 0;
             r = func_0026AA30(self, 0x365);
             if (r != 0) {
-                func_0026B240(self, r, 0x365, 0xA);
+                cEm00_throwWeaponAtPlayer(self, r, 0x365, 0xA);
             }
         }
     } else {
@@ -103,7 +103,7 @@ void cEm00_stepCircleTargetTurn(cEm00 *self)
             self->timerC = 0;
             r = func_0026AA30(self, 0x365);
             if (r != 0) {
-                func_0026B240(self, r, 0x365, 0x10);
+                cEm00_throwWeaponAtPlayer(self, r, 0x365, 0x10);
             }
         }
     } else {

@@ -124,10 +124,10 @@ void func_00217560(cEm00 *self)
             self->unk1864 = 1;
             p = func_0026AA30(self, 0x365);
             if (p != 0)
-                func_0026B240(self, p, 0x365, 10);
+                cEm00_throwWeaponAtPlayer(self, p, 0x365, 10);
             p = func_0026AA30(self, 0x365);
             if (p != 0)
-                func_0026B240(self, p, 0x365, 0x10);
+                cEm00_throwWeaponAtPlayer(self, p, 0x365, 0x10);
         }
         break;
     }

@@ -198,6 +198,9 @@ typedef char GameSysWords_size_check[sizeof(GameSysWords) == 8 ? 1 : -1];
  * 0x2684A0 to 0x28E9D0 (the first is slot 0x34 of D_004479C8) return 1
  * before testing anything else. */
 #define FLAGS5E0_ENEMY_CLIP 0x40000000
+/* GameWork.flags5E0: while set, cEm00_drawHudBar draws no bar (0x28EE0C). func_0015FF10 keeps it
+ * when it puts the word the sub screen saved back (0x15FF8C, 0x15FF9C). */
+#define FLAGS5E0_NO_ENEMY_BAR 0x00040000
 
 #define GAMEWORK_MODE_PAL 1             /* GameWork.mode */
 

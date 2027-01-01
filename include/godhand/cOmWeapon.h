@@ -86,6 +86,9 @@ void func_001D0240(cOmWeapon *self, const cVec *vel, struct cGameObj *thrower);
 void cOmWeapon_SetBreak(cOmWeapon *self);
 /* Let the weapon drop (001cf340.c). */
 void cOmWeapon_setFall(cOmWeapon *self);
+/* Throw the weapon with velocity v for thrower: let go of the holder, aim the collision
+ * body and enter state 3 (001c6968.c). */
+void cOmWeapon_setThrow(cOmWeapon *self, const cVec *v, struct cGameObj *thrower);
 /* Throw the weapon with velocity v, as the player throws it: like setThrow, with a random
  * spin on the collision body and state 5 (retail setThrowPL__9cOmWeaponRC4cVec). */
 void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v);
@@ -124,6 +127,9 @@ void Obj1D00_SetState_7_1A_a1(cOmBase *self, int arg);
 void Obj1D00_SetState_6_A(cOmBase *self);
 void Obj1D00_SetState_7_16(cOmBase *self);
 int Obj1D00_GetField_665(cOmWeapon *self);
+/* A dropped weapon, state 0x13: spin, sink and fade out. Row 19 of D_003BDE98 (word 0x3BDF34).
+ * Steps 0 and 1 only. */
+void cOmWeapon_moveSinkFade(cOmWeapon *self);
 /* Circle the thrown weapon round its target, state 0xC: row 12 of D_003BDE98 (word 0x3BDEFC). */
 void cOmWeapon_moveCircleTarget(cOmWeapon *self);
 /* Released weapon, state 0x14: row 20 of D_003BDE98 (word 0x3BDF3C). Step 0 aims

@@ -259,7 +259,8 @@ typedef struct cEm00 {
     char unk642[2];
     float unk644;                           /* 0x644 HUD bar alpha, faded while unk62C bit 4 */
     unsigned char unk648;                   /* 0x648 set to 0x14 while the 0x640 link is held */
-    char unk649[0x17];
+    char unk649[0x7];
+    cVec barPos;                            /* 0x650 where the HUD bar is (0x28EF6C, 0x28F074) */
     struct cIDBase *barAnim;                /* 0x660 the enemy's HUD bar (0x28F260, 0x28F9AC) */
     char unk664[0xC];
     cEm00Give give[5];                      /* 0x670 the attack volumes, set up by func_002022D0 */
@@ -272,7 +273,7 @@ typedef struct cEm00 {
     cVec unk6D0;                            /* 0x6D0 goal of phases 0x74 (jump) to 0x76 and 0x7A of
                                              * D_003BF1C8, and of phase 0x17 of D_003BF738 */
     float unk6E0;                           /* 0x6E0 copied to the facing angle (rot.y) at the start of a step */
-    struct cOm60 *held[2];                  /* 0x6E4 objects held in the hands, made by func_0026A638 */
+    struct cOm60 *held[2];                  /* 0x6E4 held in the hands, made by cEm00_createHeld */
     struct cOmWeapon *unk6EC;               /* 0x6EC weapon released by ReleaseField6ECByTag564_26B1E8; any kind func_0026AB20 doesn't slot */
     struct cOmWeapon *weapon366;            /* 0x6F0 weapon of kind 0x366 (func_0026AB20) */
     struct cOmWeapon *weapon36D;            /* 0x6F4 weapon of kind 0x36D (func_0026AB20; 00212c08.c passes it to Obj1D00_ClearState_9) */
@@ -528,9 +529,13 @@ void NoOp_208260(cEm00 *self);
 /* Frees the cloth's pendulum records (clothPen) and clears the word. */
 void func_002714B0(cEm00 *self);
 /* Creates the object held in hand slot no. */
-void func_0026A638(cEm00 *self, int no);
+void cEm00_createHeld(cEm00 *self, int no);
 int func_0025FE30(cEm00 *self, int flags, int force);
 
+/* Draw the shadow and, unless one of the tests at 0x28EDF4 to 0x28EE48 ends it, the enemy's HUD
+ * bar, with barPos eased toward the enemy. Slot 7 of D_004479C8 (word 0x447A04) and of the other
+ * enemy tables. */
+void cEm00_drawHudBar(cEm00 *self);
 /* Place, fade and draw the enemy's HUD bar, barAnim, at pos (0028f108.c, 0028f5b0.c). */
 void func_0028F108(cEm00 *self, cVec *pos);
 void func_0028F5B0(cEm00 *self, cVec *pos);
@@ -604,6 +609,8 @@ typedef char cEm00Atk_size_check[(sizeof(cEm00Atk) == 0x14) ? 1 : -1];
 #define EM00_OFFSET(field) ((int)&((cEm00 *)0)->field)
 
 typedef char cEm00_chk_unk5E0[((int)&((cEm00 *)0)->unk5E0 == 0x5E0) ? 1 : -1];
+typedef char cEm00_chk_barPos[((int)&((cEm00 *)0)->barPos == 0x650) ? 1 : -1];
+typedef char cEm00_chk_barAnim[((int)&((cEm00 *)0)->barAnim == 0x660) ? 1 : -1];
 typedef char cEm00_chk_timerA[((int)&((cEm00 *)0)->timerA == 0x5F0) ? 1 : -1];
 typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
 typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
@@ -686,6 +693,8 @@ typedef struct SwingFrame {
 
 /* Throw a cOmbe from this enemy: side 0 toward the player, side 1 near him (0x27D670). */
 void cEm00_throwHeld(cEm00 *self, int side, int unused);
+/* Normalize unk480 and ease unk1758, then lower child 0's anchor by that amount (0x209AA4). */
+void cEm00_lowerOnSlope(cEm00 *self);
 /* Swing child part 0x1D of the hanging-accessory enemies. */
 void func_0028CB90(cEm00 *self);
 void func_0028CDD0(char *arg);
