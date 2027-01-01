@@ -24,8 +24,8 @@ extern int remove_relmod(RegTbl *m);
 extern void func_003951C0(void);
 extern int undefine_symbol(const char *name, unsigned short id);
 extern void snDllCacheFlush(void);
-/* An empty hook. int: snDllUnload keeps the next address out of $v0 right after the call (0x394FEC);
- * with void, 2 words differ there (of 72). */
+/* An empty hook. int: snDllUnload keeps the next address out of $v0 right after the call
+ * (0x394FEC); with void, 2 words differ there (of 72). */
 extern int func_003951D0(void);
 extern void func_003951B0(void);
 /* Unregister a loaded module. 0, IOPMOD_ERR_UNKNOWN or IOPMOD_ERR_UNLINK. */
