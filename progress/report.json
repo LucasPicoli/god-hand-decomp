@@ -372755,7 +372755,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_00125F38",
+          "name": ".text.pl00_runPromptCommand",
           "size": "2104",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -372763,7 +372763,7 @@
       ],
       "functions": [
         {
-          "name": "func_00125F38",
+          "name": "pl00_runPromptCommand",
           "size": "2104",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -377122,7 +377122,7 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0012FC20",
+          "name": ".text.cCollisionScroll_testBallTri",
           "size": "2784",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -377130,7 +377130,7 @@
       ],
       "functions": [
         {
-          "name": "func_0012FC20",
+          "name": "cCollisionScroll_testBallTri",
           "size": "2784",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -377180,14 +377180,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_001321D8",
+          "name": ".text.cCollisionScroll_searchBall",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_001321D8",
+          "name": "cCollisionScroll_searchBall",
           "size": "964",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -463367,14 +463367,14 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_00217980",
+          "name": ".text.cEm00_stepVanish",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "func_00217980",
+          "name": "cEm00_stepVanish",
           "size": "4808",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -475006,7 +475006,7 @@
           "metadata": {}
         },
         {
-          "name": ".text.func_0026F478",
+          "name": ".text.cEm00_swayParts",
           "size": "3300",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -475014,7 +475014,7 @@
       ],
       "functions": [
         {
-          "name": "func_0026F478",
+          "name": "cEm00_swayParts",
           "size": "3300",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -519670,7 +519670,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_002F2A00",
+          "name": ".text.EspSweepNode_move",
           "size": "1440",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -519678,7 +519678,7 @@
       ],
       "functions": [
         {
-          "name": "func_002F2A00",
+          "name": "EspSweepNode_move",
           "size": "1440",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -521897,7 +521897,7 @@
       },
       "sections": [
         {
-          "name": ".text.func_002FD610",
+          "name": ".text.EspSwingNode_move",
           "size": "1792",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -521905,7 +521905,7 @@
       ],
       "functions": [
         {
-          "name": "func_002FD610",
+          "name": "EspSwingNode_move",
           "size": "1792",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
