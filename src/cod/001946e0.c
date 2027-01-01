@@ -9,10 +9,10 @@
 #include "godhand/cMessage.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/espNodeFn.h"
+#include "godhand/espSys.h"
 
 extern void Pos_followGround(void *self);
 extern void cOmBase_dropTestB(void *self);
-extern void func_002E2E00(void *self);
 extern void func_002D5768(void *entry, int src, int id, void *owner);
 extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
@@ -49,7 +49,7 @@ void ModeObj_update(ModeObj *self)
             cOmBase_dropTestB(self);
             return;
         case 2:
-            func_002E2E00(self);
+            func_002E2E00((Esp02Node *)self);   /* ModeObj is this unit's view of the same node */
             return;
         default:
             UpdateObjByIndexedOp_2FBE50(self);

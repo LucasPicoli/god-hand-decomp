@@ -38,11 +38,19 @@ typedef struct cObjGround {
     char unk114[0x11C - 0x114];
     unsigned int flags;                 /* 0x11C */
     cObjLink *link;                     /* 0x120 0 when none */
-    char unk124[0x188 - 0x124];
+    float vel[3];                       /* 0x124 vel, accel, rotSpeed, effKind and effNo
+                                         * are EspAnim's (espSys.h) */
+    char unk130[4];
+    float accel[3];                     /* 0x134 */
+    char unk140[0x178 - 0x140];
+    float rotSpeed[3];                  /* 0x178 */
+    char unk184[4];
     float color[4];                     /* 0x188 copied to the motion node's tint */
     char unk198[0x238 - 0x198];
     short life;                         /* 0x238 in frames, EspAnim.life (0x2FD0BC) */
-    char unk23A[0x24C - 0x23A];
+    short effKind;                      /* 0x23A */
+    unsigned short effNo;               /* 0x23C */
+    char unk23E[0x24C - 0x23E];
     unsigned char fadeLen;              /* 0x24C */
     unsigned char fadePos;              /* 0x24D */
     char unk24E[0x2B0 - 0x24E];
@@ -67,6 +75,8 @@ typedef struct cObjGround {
 
 #define COBJGROUND_OFS(f) ((int)&((cObjGround *)0)->f)
 typedef char cObjGround_chk_link[COBJGROUND_OFS(link) == 0x120 ? 1 : -1];
+typedef char cObjGround_chk_rotSpeed[COBJGROUND_OFS(rotSpeed) == 0x178 ? 1 : -1];
+typedef char cObjGround_chk_effNo[COBJGROUND_OFS(effNo) == 0x23C ? 1 : -1];
 typedef char cObjGround_chk_mot[COBJGROUND_OFS(mot) == 0x2B0 ? 1 : -1];
 typedef char cObjGround_chk_ofs[COBJGROUND_OFS(ofs) == 0x2C0 ? 1 : -1];
 typedef char cObjGround_chk_ground[COBJGROUND_OFS(ground) == 0x2DC ? 1 : -1];
@@ -83,5 +93,7 @@ extern char D_0044E518[];
 
 /* Create and set up the motion node's model; 0 on failure (002e63c0.c). */
 int func_002E63C0(cObjGround *self);
+/* groundMode 2: bounce off what the object moves into (002e7098.cc). */
+void func_002E7098(cObjGround *self);
 
 #endif /* GODHAND_COBJGROUND_H */

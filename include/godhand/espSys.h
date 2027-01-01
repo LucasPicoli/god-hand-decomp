@@ -620,6 +620,8 @@ typedef struct Esp02Node {
 
 /* Its start method (002e25b0.c), and the messages it prints. */
 int func_002E25B0(Esp02Node *self);
+/* unk2C4 2: bounce off what the node moves into (002e2e00.cc). */
+void func_002E2E00(Esp02Node *self);
 extern char D_0044E138[];               /* "esp02:GND EFF_NO[%d:%d] invalid " */
 extern char D_0044E160[];
 extern char D_0044E198[];

@@ -297,7 +297,7 @@ typedef struct cEm00 {
     struct cObj *unk754[2];                 /* 0x754 objects cEm00_Release releases */
     float unk75C;                           /* 0x75C */
     float unk760;                           /* 0x760 */
-    char unk764[0x4];
+    float unk764;                           /* 0x764 compared with 0.0 (0x2126D4) */
     float unk768;                           /* 0x768 angle tested against pi/4 before the attack */
     float unk76C;                           /* 0x76C scale on the damage the enemy's catch moves deal the player (func_0012C0F8) */
     float unk770;                           /* 0x770 */
@@ -541,7 +541,7 @@ void cEm00_drawHudBar(cEm00 *self);
 void func_0028F108(cEm00 *self, cVec *pos);
 void func_0028F5B0(cEm00 *self, cVec *pos);
 void func_0026B600(cEm00 *self);
-void func_0026BEF0(cEm00 *self, int kind, int arg);
+void func_0026BEF0(cEm00 *self, int kind, unsigned int arg);
 /* 1 when it switched the enemy to another action, else 0. */
 int func_00262AA8(cEm00 *self);
 /* Clears the 0x5B4 counter and sets unk17CC once it reaches 200; 0 before that. */
@@ -578,6 +578,14 @@ void cEm00_armAttackGive(cEm00 *self, unsigned int kind);
 
 /* Lets go of held object no and throws it forward, faster the farther away the player is. */
 void func_0026A838(cEm00 *self, int no);
+
+/* Child part i, or 0. (cOmBase *): the fields read are cOmBase's. */
+static __inline__ cParts *cEm00_getPart(cEm00 *self, int i)
+{
+    int frame[3];
+
+    return cOmBase_childAt((cOmBase *)self, frame, i);
+}
 
 /* The given mode, phase and step argument, at step 0. */
 static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int stepArg)
@@ -714,6 +722,9 @@ char *func_0028D048(char *a0, int a1);
 int func_0024BDA0(cEm00 *self);
 /* Tested before func_0024BDA0 at the end of a move; the callers leave when it is not 0. */
 int func_0024BB68(cEm00 *self);
+/* Called for enemy 0x211 before func_0024BB68 (func_00211C08), and by func_00262AA8; the callers
+ * leave when it is not 0. */
+int func_0026E7D8(cEm00 *self);
 /* 1 when the player is at most 0.1 away in height from self; 0 also for enemies 0x20B, 0x221
  * and 0x242. */
 int func_00270D00(cEm00 *self);

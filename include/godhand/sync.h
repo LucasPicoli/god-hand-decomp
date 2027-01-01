@@ -98,6 +98,41 @@
                          ".set reorder"                                        \
                          : "=r"(v))
 
+/* `mtc0 $12` — write the COP0 Status register, GH_MFC0_STATUS's other half. */
+#define GH_MTC0_STATUS(v)                                                      \
+    __asm__ __volatile__(".set noreorder\n\t"                                  \
+                         "mtc0 %0, $12\n\t"                                    \
+                         ".set reorder"                                        \
+                         : : "r"(v))
+
+/* `di`, `sync.p`, `mfc0 $12` as ONE statement: the body of a DI() retry loop.
+ * Three instructions, because retail's padding counts them as one. cc1 takes an
+ * asm statement as one instruction and pads a short loop to five. SetT2's loop
+ * (0x3B69A8) has this, one `and` and three nops before its branch. With GH_DI,
+ * GH_SYNC_P and GH_MFC0_STATUS apart, cc1 adds one nop and the function is 26
+ * for 28 instructions. sbrk's loop (0x3B03C0) has no nops and uses the three. */
+#define GH_DI_MFC0_STATUS(v)                                                   \
+    __asm__ __volatile__(".set noreorder\n\t"                                  \
+                         "di\n\t"                                              \
+                         "sync.p\n\t"                                          \
+                         "mfc0 %0, $12\n\t"                                    \
+                         ".set reorder"                                        \
+                         : "=r"(v) : : "memory")
+
+/* `mtc0 $31, $30` — put the return address in COP0 ErrorEPC, where `eret` goes
+ * while Status.ERL is set. */
+#define GH_MTC0_ERROREPC_RA()                                                  \
+    __asm__ __volatile__(".set noreorder\n\t"                                  \
+                         "mtc0 $31, $30\n\t"                                   \
+                         ".set reorder")
+
+/* `eret` — return from an exception. */
+#define GH_ERET()                                                              \
+    __asm__ __volatile__(".set noreorder\n\t"                                  \
+                         "eret\n\t"                                            \
+                         ".set reorder"                                        \
+                         : : : "memory")
+
 /* `cache <op>, <off>($base)` — the EE cache-maintenance instruction.  Same
  * bucket-1 ground as the barriers above: no C construct emits it and the
  * 28-binary probe of D-032 finds no builtin that reaches it.  `op` and `off`

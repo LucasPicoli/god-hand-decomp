@@ -6,13 +6,6 @@
 #include "godhand/cCamera.h"
 #include "godhand/player.h"
 
-static inline cParts *getPart(cEm00 *self, int i)
-{
-    int frame[3];
-
-    return cOmBase_childAt((cOmBase *)self, frame, i);
-}
-
 /* The neck move: turns neckYaw toward the player (when emFlags 0x400 is set),
  * holds it at 0 while CEM00_FLAG2_NECK_OFF is set, then copies it into the
  * parts' extraYaw with CPARTS_EXTRA_YAW:
@@ -35,7 +28,7 @@ void func_00269B50(cEm00 *self)
     CVEC_ASSIGN(target, self->pos);
     rate = 0.19634955f;
     if (self->emNo == 0x26A) {
-        child = getPart(self, 16);
+        child = cEm00_getPart(self, 16);
         if (child != 0) {
             CVEC_ASSIGN(target, child->pos);
         }
@@ -54,48 +47,48 @@ void func_00269B50(cEm00 *self)
 
     switch (self->emNo) {
     default:
-        child = getPart(self, 3);
+        child = cEm00_getPart(self, 3);
         if (child != 0) {
             child->partFlags |= CPARTS_EXTRA_YAW;
             child->extraYaw = self->neckYaw * 0.5f;
         }
-        child = getPart(self, 4);
+        child = cEm00_getPart(self, 4);
         if (child != 0) {
             child->partFlags |= CPARTS_EXTRA_YAW;
             child->extraYaw = self->neckYaw * 0.5f;
         }
-        child = getPart(self, 26);
+        child = cEm00_getPart(self, 26);
         if (child != 0) {
             child->extraYaw = 0.0f;
             child->partFlags |= CPARTS_EXTRA_YAW;
         }
         if (self->emNo == 0x256 || self->emNo == 0x27E) {
-            child = getPart(self, 29);
+            child = cEm00_getPart(self, 29);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
             }
-            child = getPart(self, 30);
+            child = cEm00_getPart(self, 30);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
             }
-            child = getPart(self, 31);
+            child = cEm00_getPart(self, 31);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
             }
-            child = getPart(self, 32);
+            child = cEm00_getPart(self, 32);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
             }
-            child = getPart(self, 33);
+            child = cEm00_getPart(self, 33);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
             }
-            child = getPart(self, 34);
+            child = cEm00_getPart(self, 34);
             if (child != 0) {
                 child->extraYaw = 0.0f;
                 child->partFlags |= CPARTS_EXTRA_YAW;
@@ -103,19 +96,19 @@ void func_00269B50(cEm00 *self)
         }
         break;
     case 0x223:
-        child = getPart(self, 5);
+        child = cEm00_getPart(self, 5);
         if (child != 0) {
             child->partFlags |= CPARTS_EXTRA_YAW;
             child->extraYaw = self->neckYaw * 0.5f;
         }
-        child = getPart(self, 6);
+        child = cEm00_getPart(self, 6);
         if (child != 0) {
             child->partFlags |= CPARTS_EXTRA_YAW;
             child->extraYaw = self->neckYaw * 0.5f;
         }
         break;
     case 0x26A:
-        child = getPart(self, 16);
+        child = cEm00_getPart(self, 16);
         if (child != 0) {
             child->partFlags |= CPARTS_EXTRA_YAW;
             child->extraYaw = self->neckYaw;

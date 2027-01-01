@@ -97,10 +97,26 @@ typedef struct cFxTrail {
     char *wideB;                        /* 0x2D0 */
     float width;                        /* 0x2D4 */
     float vOfs;                         /* 0x2D8 */
-    char unk2DC[4];
+    float vStep;                        /* 0x2DC added to vOfs each frame (0x2EC34C) */
     unsigned int flags2;                /* 0x2E0 */
     int life;                           /* 0x2E4 */
 } cFxTrail;
+
+/* A trail bound to a part of its owner. cFxPartTrail_setup (0x2F62F8) and
+ * cFxPartTrail_setupWide (0x2F7240) fill it. */
+typedef struct cFxPartTrail {
+    cFxTrail base;                      /* 0x000 */
+    char unk2E8[8];
+    cVec offset;                        /* 0x2F0 from FxPartTrailParam.offset, in metres */
+    float rate;                         /* 0x300 part of the way a point moves per frame (0x2F7A0C);
+                                         * 1 - FxPartTrailParam.fadeIn */
+    int part;                           /* 0x304 nonzero: follow a part of the owner */
+    int partIdx;                        /* 0x308 */
+} cFxPartTrail;
+typedef char cFxPartTrail_chk_offset[((int)&((cFxPartTrail *)0)->offset == 0x2F0) ? 1 : -1];
+typedef char cFxPartTrail_chk_partIdx[((int)&((cFxPartTrail *)0)->partIdx == 0x308) ? 1 : -1];
+
+#define FXTRAIL_FAR_Z        65520.0f   /* z of a point not projected through the camera */
 
 /* The record a child's link points into. */
 typedef struct FxPartLink { char unk[0x220]; } FxPartLink;
@@ -123,5 +139,15 @@ typedef char cFxTrail_chk_frame[((int)&((cFxTrail *)0)->frame == 0x244) ? 1 : -1
 typedef char cFxTrail_chk_lift[((int)&((cFxTrail *)0)->lift == 0x254) ? 1 : -1];
 typedef char cFxTrail_chk_life[((int)&((cFxTrail *)0)->life == 0x2E4) ? 1 : -1];
 typedef char cFxTrailOwner_chk_fadeC[((int)&((FxTrailOwner *)0)->fadeC == 0x2BC) ? 1 : -1];
+
+/* Calls func_002FBED0, then advances vOfs by vStep, wrapped to 0..1 (0x2EC310). */
+void ScrollObj_advanceScroll(cFxTrail *self);
+/* *out = the node's world position with *add added to its local translation; returns out. Two
+ * copies of the same function. */
+void *func_002F6258(void *out, void *node, void *add);
+void *func_002F71A0(void *out, void *node, void *add);
+/* The per-frame updates of a part-bound trail (002f6740.cc, 002f7918.cc). */
+void func_002F6740(cFxPartTrail *self);
+void func_002F7918(cFxPartTrail *self);
 
 #endif

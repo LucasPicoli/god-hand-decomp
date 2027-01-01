@@ -3049,6 +3049,7 @@
 !src/cod/003b3f08.c
 !src/cod/003b3f50.c
 !src/cod/003b3128.c
+!src/cod/003b6990.c
 !src/cod/003b6a30.c
 !src/cod/0035d800.c
 !src/cod/00340318.c
@@ -3232,6 +3233,7 @@
 !src/cod/00236c60.c
 !src/cod/0010fe18.c
 !src/cod/002112f0.c
+!src/cod/00211c08.c
 !src/cod/00120bc0.c
 !src/cod/002236e8.c
 !src/cod/00224a28.c
@@ -4701,6 +4703,7 @@
 !src/cod/0026b4e8.c
 !src/cod/0026b600.c
 !src/cod/0026bdd0.c
+!src/cod/0026bef0.cc
 !src/cod/0026db00.cc
 !src/cod/00273c38.c
 !src/cod/00275888.c
@@ -4716,7 +4719,11 @@
 !src/cod/002988a8.c
 !src/cod/002a6ca8.c
 !src/cod/002a6da8.c
+!src/cod/002e2e00.cc
 !src/cod/002e6868.c
+!src/cod/002e7098.cc
+!src/cod/002f6740.cc
+!src/cod/002f7918.cc
 !src/cod/00305c20.c
 !src/cod/00305e88.c
 !src/cod/00306528.c

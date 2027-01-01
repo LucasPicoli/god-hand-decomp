@@ -85,7 +85,6 @@ extern s32 func_00293C40(void *self, s32 a1);
 extern s32 func_002937C0(void *self, void *a1);
 extern s32 func_00293138(void *self);
 extern int func_00272588(void *a0);
-extern s32 func_0026E7D8(void *a0);
 extern s32 func_0026E588(void *a0);
 extern s32 func_00268408(void *a0);
 extern s32 cOmBase_countGroupsInAction211(void *a0);
