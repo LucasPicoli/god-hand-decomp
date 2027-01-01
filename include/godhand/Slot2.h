@@ -28,7 +28,13 @@ typedef struct Slot2Reel {
     int sym[3];                     /* 0xA8 symbol on the top, middle, bottom row */
     char unkB4[0xC];
     unsigned int doneFlag;          /* 0xC0 bit 0 set once the reel stopped */
-    char unkC4[0x24];
+    int target;                     /* 0xC4 line to stop on (0x1E5638 sw) */
+    unsigned char stopMode;         /* 0xC8 (0x1E5644 sb) */
+    char unkC9[3];
+    int exclude[3];                 /* 0xCC the last reel's copy of the middle reel's result
+                                     * (0x1E5800 to 0x1E5808) */
+    int result[3];                  /* 0xD8 (0x1E578C, 0x1E57F8, 0x1E57FC) */
+    char unkE4[4];
 } Slot2Reel;                        /* 0xE8 */
 
 typedef struct Slot2Panel {         /* the prize board at +0x310; Slot1 has one at +0x370 */
@@ -55,7 +61,8 @@ typedef struct Slot2 {
     Slot2Panel panel;               /* 0x310 */
     int betCost;                    /* 0x368 gold per bet level */
     int unk36C[6];                  /* 0x36C prize per line */
-    char unk384[0x1C];
+    int drawOdds[4];                /* 0x384 one in this many, per prize line (0x1E5490) */
+    char unk394[0xC];
     int layerId[10];                /* 0x3A0 scroll layer ids; D_0042BAF0 lists the marks.
                                      * Slot2_hideLayerIds runs on over lineLayer and 0x3CC */
     int lineLayer;                  /* 0x3C8 layer shown for the line marks */
@@ -83,6 +90,21 @@ typedef char Slot2_endFlag_check[(int)&((Slot2 *)0)->endFlag == 0x54 ? 1 : -1];
 typedef char Slot2_layer_check[(int)&((Slot2 *)0)->layer == 0x400 ? 1 : -1];
 typedef char Slot2_seId_check[(int)&((Slot2 *)0)->seId == 0x3EC ? 1 : -1];
 typedef char Slot2_menuSel_check[(int)&((Slot2 *)0)->menuSel == 0xA80 ? 1 : -1];
+
+typedef struct Slot2DrawOdds {
+    int odds[4];
+} Slot2DrawOdds;
+
+/* The prize lines: one each for the first three odds, then four to draw from (0x1E5558,
+ * 0x1E5578). */
+typedef struct Slot2LineTbl {
+    int line[7];
+} Slot2LineTbl;
+
+extern const Slot2LineTbl D_0042B938;
+
+/* Draw the prize line and the reel pattern, then stop the reels a second apart (0x1E5448). */
+void Slot2_StopReels(Slot2 *self);
 
 /* Clear a prize board's first 0x54 bytes and store a1 in its first word. */
 void InitClearStructAndSet_1E79A8(int *a0, int a1);
