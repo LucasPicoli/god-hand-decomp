@@ -42,7 +42,7 @@ typedef struct classFADE {
     unsigned int otMin;                 /* 0x20 ordering table range, first */
     unsigned int otMax;                 /* 0x24 and last */
 #ifdef __cplusplus
-    /* The methods (classFADE.cc). C code calls them through the prototypes below. */
+    /* The methods (00307208.cc). C code calls them through the prototypes below. */
     void start(unsigned int kind, unsigned int state, unsigned int type, unsigned int col,
                unsigned int col2, unsigned int time) __asm__("classFADE_start");
     void kill() __asm__("classFADE_kill");
