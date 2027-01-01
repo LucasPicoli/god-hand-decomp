@@ -18,10 +18,10 @@ extern "C" {
 #include "godhand/mtx.h"
 #include "godhand/vu0.h"
 
-/* Retail loads ofs[1] after the other stores (0x11D750). With ofs[1], 4 words differ (of 351). */
-static __inline__ float ofs_y(float *v)
+/* Retail loads ofs.y after the other stores (0x11D750). With ofs.y, 4 words differ (of 351). */
+static __inline__ float ofs_y(cVec *v)
 {
-    return v[1];
+    return v->y;
 }
 
 /* Reached through slot 0x3BD3A4 of the player step table; no jal.
@@ -106,14 +106,13 @@ void pl00_stepHeld(pl00 *s1)
             s0->rot.y = s1->base.rot.y + 3.1415927f;
             s0->rot.y = Adjust_theta(s0->rot.y);
         } else {
-            float ofs[4];
+            cVec ofs;
 
-            ofs[1] = 0.0f;
-            ofs[0] = -0.605f;
-            ofs[2] = -0.0731f;
-            ofs[3] = 1.0f;
-            /* (cGameObj *): pl00 and cEm00 start with cGameObj. (cVec *): ofs is four floats. */
-            func_001299F0((cGameObj *)s1, (cGameObj *)s0, (cVec *)ofs, 0, ofs_y(ofs));
+            ofs.y = 0.0f;
+            ofs.x = -0.605f;
+            ofs.z = -0.0731f;
+            ofs.w = 1.0f;
+            func_001299F0(&s1->base, s0, &ofs, 0, ofs_y(&ofs));
         }
         if (em2 != 0) {
             float mtx[16];

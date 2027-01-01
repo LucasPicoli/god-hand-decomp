@@ -44,35 +44,35 @@ __attribute__((section(".text.func_001212D0")))
 void func_001212D0(void *a0)
 {
     cGameObj *s0 = a0;
-    char *s1;
-    char *p;
-    char *q;
+    cEm00 *s1;
+    cVec *p;
+    cVec *q;
 
     s0->hitFlash = 5.0f;
     s0->objFlags |= 0x10000;
-    s1 = *(char **)((char *)s0 + 0x694);
+    s1 = *(cEm00 **)((char *)s0 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
         CallWithAndClearField698_12AC28(s0);
         func_0012B928(s0);
-        buf[1] = 0.0f;
-        z = buf[1];
-        buf[0] = -0.2378f;
-        buf[2] = 1.5403f;
-        buf[3] = 1.0f;
-        func_001299F0(s0, s1, buf, 0, z);
+        buf.y = 0.0f;
+        z = buf.y;
+        buf.x = -0.2378f;
+        buf.z = 1.5403f;
+        buf.w = 1.0f;
+        func_001299F0(s0, s1, &buf, 0, z);
         cEm00_GetPlMotion(s1, 0x2C, z, z);
         *(int *)((char *)s0 + 0x15B0) = 1;
         *(int *)((char *)s0 + 0x15B4) = 1;
         *(short *)((char *)s0 + 0x56E) = 0xF;
         if (s1 != 0) {
-            func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 15.0f));
+            func_0012C0F8(s0, (int)(s1->unk76C * 15.0f));
         }
         func_0012C348(s0, 2);
         cCoreSave_addGameLevelPoint(&D_00569B70, -0x140);
@@ -85,9 +85,9 @@ void func_001212D0(void *a0)
         if (*(short *)((char *)s0 + 0x56E) == 0 || s1 == 0)
             goto join;
         (*(short *)((char *)s0 + 0x56E))--;
-        p = *(char **)((char *)s0 + 0xF0);
+        p = s0->pos;
     
-        q = s1 + 0x550;
+        q = &s1->vel;
         VU0_VADD_XYZ_IP(p, 0, q);
     join:
         func_00124EC0(s0);
@@ -108,7 +108,7 @@ void func_001212D0(void *a0)
             if (*(int *)((char *)s0 + 0x15B0) != 0) {
                 *(int *)((char *)s0 + 0x15B0) = 0;
                 if (s1 != 0) {
-                    func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 15.0f));
+                    func_0012C0F8(s0, (int)(s1->unk76C * 15.0f));
                 }
                 func_0012C348(s0, 2);
             }
@@ -119,7 +119,7 @@ void func_001212D0(void *a0)
             if (*(int *)((char *)s0 + 0x15B4) != 0) {
                 *(int *)((char *)s0 + 0x15B4) = 0;
                 if (s1 != 0) {
-                    func_0012C0F8(s0, (int)(*(float *)(s1 + 0x76C) * 20.0f));
+                    func_0012C0F8(s0, (int)(s1->unk76C * 20.0f));
                 }
                 if (s0->hp <= 0) {
                     s0->hp = 0;

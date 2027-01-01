@@ -91,31 +91,31 @@ __attribute__((section(".text.func_001228D8")))
 void func_001228D8(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s2;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s2;
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->hitFlash = 5.0f;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
     case 0:
-        buf[0] = 0.5174f;
-        buf[1] = 0.0f;
-        buf[2] = 0.5303f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s2, buf, 0, v);
+        buf.x = 0.5174f;
+        buf.y = 0.0f;
+        buf.z = 0.5303f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(s1, s2, &buf, 0, v);
         cEma2_startPlayerMotion(s2, 0, v, v);
         *(short *)((char *)s1 + 0x56E) = 0xF;
         s1->step = s1->step + 1;
     case 1:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s2 != 0) {
-            char *d;
-            char *e = s2 + 0x550;
+            cVec *d;
+            cVec *e = &s2->vel;
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            d = *(char **)((char *)s1 + 0xF0);
+            d = s1->pos;
             VU0_VADD_XYZ_IP(d, 0, e);
         }
         func_00124EC0(s1);
@@ -182,13 +182,13 @@ __attribute__((section(".text.func_0011F0D0")))
 void func_0011F0D0(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
-    float buf[4] __attribute__((aligned(16)));
+    cEm00 *s0;
+    cVec buf __attribute__((aligned(16)));
     float v;
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
 
@@ -196,12 +196,12 @@ void func_0011F0D0(void *a0)
     case 0:
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[0] = 0.0969f;
-        buf[1] = 0.0f;
-        buf[2] = 0.6003f;
-        buf[3] = 1.0f;
-        v = buf[1];
-        func_001299F0(s1, s0, buf, 0, v);
+        buf.x = 0.0969f;
+        buf.y = 0.0f;
+        buf.z = 0.6003f;
+        buf.w = 1.0f;
+        v = buf.y;
+        func_001299F0(s1, s0, &buf, 0, v);
         cEm00_GetPlMotion(s0, 0x1C, v, v);
         *(int *)((char *)s1 + 0x15B0) = 1;
         *(int *)((char *)s1 + 0x15B4) = 1;
@@ -226,7 +226,7 @@ void func_0011F0D0(void *a0)
         if ((s1->seqFlags & 1) != 0 && *(int *)((char *)s1 + 0x15B4) != 0) {
             *(int *)((char *)s1 + 0x15B4) = 0;
             if (s0 != 0) {
-                func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 3.0f));
+                func_0012C0F8(s1, (int)(s0->unk76C * 3.0f));
             }
             func_0012C348(s1, 2);
         } else {
@@ -235,7 +235,7 @@ void func_0011F0D0(void *a0)
         if ((s1->seqFlags & 2) != 0 && *(int *)((char *)s1 + 0x15B0) != 0) {
             *(int *)((char *)s1 + 0x15B0) = 0;
             if (s0 != 0) {
-                func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 8.0f));
+                func_0012C0F8(s1, (int)(s0->unk76C * 8.0f));
             }
             if (s1->hp <= 0) {
                 s1->hp = 1;
