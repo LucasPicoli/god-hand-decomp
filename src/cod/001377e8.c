@@ -7,8 +7,8 @@
 
 /* Tests the segment start..end against the sphere at center. On a hit it returns 1 and,
  * when hit is given, stores the first point of contact there. */
-__attribute__((section(".text.func_001377E8")))
-int func_001377E8(cVec *start, cVec *end, cVec *center, float radius, cVec *hit)
+__attribute__((section(".text.cCollisionSolid_segmentHitsSphere")))
+int cCollisionSolid_segmentHitsSphere(cVec *start, cVec *end, cVec *center, float radius, cVec *hit)
 {
     cVec toStart;
     cVec u;
