@@ -79,10 +79,13 @@ typedef char cEma5_chk_15f4[EMA5_OFFSET(unk15F4) == 0x15F4 ? 1 : -1];
 typedef char cEma5_chk_size[sizeof(cEma5) == 0x1600 ? 1 : -1];
 
 /* The hit reaction func_00289E38 runs each frame (0028a2e8.c), and the step it runs after building
- * the parts and IK (assembly). */
+ * the parts and IK, which turns the head toward aim (0028ae18.c). */
 void func_0028A2E8(cEma5 *self);
 void func_0028AE18(cEma5 *self);
 
+/* {0.015, 0}: [0] is how far in front of the head func_0028AE18 puts aim. An array because retail
+ * loads it after two stores to a local vector (0x28B04C). */
+extern float D_003C0488[2];
 extern EmPhaseTable D_003C0468;         /* the per-mode handlers */
 
 #endif /* GODHAND_CEMA5_H */

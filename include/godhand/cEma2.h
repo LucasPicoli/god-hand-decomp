@@ -112,7 +112,7 @@ typedef char cEma2_chk_size[sizeof(cEma2) == 0x1610 ? 1 : -1];
 int func_00288DA8(cEma2 *self);
 /* The hit reaction func_002856C0 runs each frame. */
 void func_00285C58(cEma2 *self);
-/* func_002856C0 runs it after building the parts and IK (assembly). */
+/* func_002856C0 runs it after building the parts and IK: turns the head toward aim (002890a0.c). */
 void func_002890A0(cEma2 *self);
 /* 00289328.c */
 int cEma2_ckLineToPlayer(cEma2 *self);
@@ -125,6 +125,9 @@ int cEma2_startHitCooldown(cEma2 *self);
  * 0x2961F8). */
 extern char D_0044A7A8[];
 
+/* {0.015, 0}: [0] is how far in front of the head func_002890A0 puts aim. An array because retail
+ * loads it after two stores to a local vector (0x2892D4). */
+extern float D_003C0460[2];
 extern EmPhaseTable D_003C03E0;         /* the per-mode handlers, three entries */
 
 #endif /* GODHAND_CEMA2_H */
