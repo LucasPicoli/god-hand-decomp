@@ -18,4 +18,7 @@ void func_002A74E0(cGameObj *self, const cVec *goal, int unused);
 /* Put the next point of self's way in out; returns a flag. */
 unsigned char func_002A7CA0(cGameObj *self, cVec *out);
 
+/* Nonzero when something blocks the line from self's eye to dist ahead of it. */
+int func_00275888(cGameObj *self, float dist);
+
 #endif /* GODHAND_CGAMEOBJFN_H */

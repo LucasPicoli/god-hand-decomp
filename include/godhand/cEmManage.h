@@ -152,7 +152,8 @@ typedef struct cEmManage {
     cEmActor *unk560[5];            /* 0x560 */
     cEmActor *specialEm[EM_SPECIAL_NUM];  /* 0x574 emNo 0x274, then 0x270..0x273 */
     cEmActor *unk588[4];            /* 0x588 */
-    char unk598[8];
+    char unk598[4];
+    float unk59C;                   /* 0x59C yaw of the pair's attack (0x22CA5C, 0x22D4B8) */
     unsigned char unk5A0;           /* 0x5A0 Main: unk5A3 == 3 */
     unsigned char unk5A1;           /* 0x5A1 Main: unk5A4 == 3 */
     unsigned char unk5A2;           /* 0x5A2 Main: unk5A5 != 0 */
