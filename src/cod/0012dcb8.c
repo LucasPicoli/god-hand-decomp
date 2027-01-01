@@ -30,7 +30,8 @@ void cCollisionScrollSolid_updateBox(cCollisionScrollSolid *self)
     }
     for (i = 0; i < 8; i++) {
         c = &self->u.box.corner[i];   /* indexed at each use: 145 for 131 instructions */
-        /* No vec3_set: retail stores x before it loads y (0x12DD84, 0x12DD88). */
+        /* Three stores: retail stores x before it loads y (0x12DD84, 0x12DD88). With vec3_set,
+         * 14 words differ (of 131). */
         c->x = D_00462F40[i].x * self->u.box.extent.x;
         c->y = D_00462F40[i].y * self->u.box.extent.y;
         c->z = D_00462F40[i].z * self->u.box.extent.z;
