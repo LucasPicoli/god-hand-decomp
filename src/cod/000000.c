@@ -951,7 +951,7 @@ void func_003951C0(void) {
 }
 
 __attribute__((section(".text.func_003951D0")))
-void func_003951D0(void) {
+int func_003951D0(void) {   /* int as its caller sees it (iopModStop.h); it sets no result */
     __asm__ volatile("nop; nop");
 }
 
