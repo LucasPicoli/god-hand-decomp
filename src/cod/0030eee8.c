@@ -43,7 +43,7 @@ void Move(void)
     func_002B9D58(&D_005E8040);
     D_00752CFC -= T1_COUNT;
     ListOwner_updateFollowFocus(&D_005CAE50);
-    func_002D9BE0(D_0061A990);
+    func_002D9BE0(&D_0061A990);
     func_00296530(&D_00586AF0);
     cScenario_moveFrame(D_003C2F84);
     func_00138F98(&D_00463050);

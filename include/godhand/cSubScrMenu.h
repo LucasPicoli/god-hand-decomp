@@ -82,10 +82,16 @@ extern cSubScrMenuPhoto D_0041F718[SUBSCR_MENU_PHOTO_NUM];
 /* "idsubscrmenu": the name of the menu's id resource. */
 extern char D_0041F6A0[];
 
+/* The cursor's y on each row. */
+extern short D_003BD9D8[SUBSCR_MENU_ROWS];
+
 /* Free the kept file, read `name` into it again and wait for the read. */
 void FileHolder_reload(cSubScrMenu *self, const char *name);
 
 /* Draw the level progress arc and the three displays (001661d8.cc). */
 void func_001661D8(cSubScrMenu *self);
+
+/* Run cIDBase_move on the status, item and level displays (001661a0.c). */
+void func_001661A0(cSubScrMenu *self);
 
 #endif

@@ -115,8 +115,7 @@ void cCollisionSolid_updateBounds(cCollisionSolidObj *self)
 __attribute__((section(".text.Casino_randRange")))
 int Casino_randRange(void *self, int lo, int hi)
 {
-    /* (int *): roomStart.h has this block as char; the counter is its first word */
-    unsigned int seed = *(int *)D_0061A990;
+    unsigned int seed = D_0061A990.globalTime;
     int gold = cCoreSave_getGold(&D_00569B70);
     int r = irand();
     int base = lo - 1;

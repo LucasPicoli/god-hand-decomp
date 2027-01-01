@@ -15,7 +15,6 @@
 #include "godhand/player.h"
 
 extern float *cRoomJump_getRecord(cRoomJump *self, unsigned short id, unsigned char kind);
-extern void cWorldTime_getGlobalHMS(void *clock, int a, unsigned int *out, int b);
 extern void cScenario_debugPrint(void *printer, char *fmt, int value);
 extern void cE3_setEnding(cE3 *self, int kind);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
@@ -68,13 +67,12 @@ void cE3_stepMenuClock(cE3 *self) {
     }
     if (w->unk58C < 0) return;
     if ((signed char)self->cursor > 0) {
-        cWorldTime_getGlobalHMS(D_0061A990, 0, hms, 0);
+        cWorldTime_getGlobalHMS(&D_0061A990, 0, hms, 0);
         if (hms[0] >= (signed char)self->cursor) {
             cE3_setEnding(self, 1);
         }
-        /* (int *): the clock's first word is read as an int */
         cScenario_debugPrint(D_003C2F84, D_0042C7D0,
-                             (signed char)self->cursor * 0x708 - *(int *)D_0061A990);
+                             (signed char)self->cursor * 0x708 - D_0061A990.globalTime);
     }
     cheat = D_00747A24;
     if (((cheat >> 3) & 1UL) == 1UL) {
