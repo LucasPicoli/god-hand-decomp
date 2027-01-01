@@ -5,7 +5,6 @@
 #include "godhand/CustomIDWork.h"
 
 extern int __builtin_delete();
-extern int cCamManager_setSubScrCamera();
 
 /* clone */
 

@@ -4831,6 +4831,7 @@
 !src/cod/00167908.c
 !src/cod/0016ae38.c
 !src/cod/0016b1f8.c
+!src/cod/0016c260.c
 !src/cod/001b76d8.c
 !src/cod/001b7c48.c
 !src/cod/001f0a28.c
@@ -4844,6 +4845,7 @@
 !include/godhand/cOmTwoVol.h
 !include/godhand/quat.h
 !include/godhand/cSubScrMap.h
+!include/godhand/cSubScrWaza.h
 !include/godhand/cSubScrMenu.h
 !include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h

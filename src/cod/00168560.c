@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cSubScrShopMain.h"
+#include "godhand/cCamManager.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cSubScr.h"
 #include "godhand/gameWork.h"
@@ -9,8 +10,6 @@
 #include "godhand/cVec.h"
 #include "godhand/globals.h"
 #include "godhand/cIDBase.h"
-
-extern void cCamManager_setSubScrCamera(char *a0, unsigned char a1);
 
 /* Opens the skill shop's main screen: loads its id resource the first time,
  * resets the three displays and their entries, takes the sub screen camera
@@ -77,8 +76,7 @@ void cSubScrShopMain_open(cSubScrShopMain *self)
     self->unk282 = 0;
     self->player = Getplayer();
     self->jacket = GetJacket();
-    /* char *: the parameter type in cod/camera/cCamManager.c; the cast changes no bytes. */
-    cCamManager_setSubScrCamera((char *)&D_00463050, 0);
+    cCamManager_setSubScrCamera(&D_00463050, 0);
     self->camera = &D_00463050.subScr;
     cVec_copy3(&self->savedRot, &self->player->rot);
     {

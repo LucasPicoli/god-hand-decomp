@@ -4,7 +4,6 @@
 #include "godhand/DogRace.h"
 #include "godhand/CustomIDPanel.h"
 
-extern int cCamManager_setSubScrCamera();
 extern int cIDBase_release();
 
 /* clone */
