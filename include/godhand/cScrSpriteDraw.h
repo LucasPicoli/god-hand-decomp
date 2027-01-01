@@ -136,6 +136,11 @@ void cScrSpriteDraw_drawRectLine(cScrSpriteDraw *self, float x, float y, float w
 void func_002C5EA8(cScrSpriteDraw *self, void *tex, float x, float y, float w, float h,
                    float angle, float u0, float v0, float u1, float v1, unsigned int color,
                    unsigned int mode, float scale);
+/* func_002C5EA8 with the colour table and the font as arguments, and color used as it is
+ * (002c78f0.c). */
+void func_002C78F0(void *tex, float x, float y, float w, float h, float angle, float u0, float v0,
+                   float u1, float v1, unsigned int color, unsigned int mode, float scale,
+                   int colorNo, int fontNo);
 /* Draw `value` in `digits` digits, `gap` apart, from texture texNo of resource slot `slot`;
  * fill keeps the leading zeros (002c70a8). */
 void func_002C70A8(cScrSpriteDraw *self, unsigned int digits, int value, float x, float y,
