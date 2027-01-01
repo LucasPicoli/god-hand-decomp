@@ -311,6 +311,7 @@
 !src/cod/0015f0b8.c
 !src/cod/0015fba8.c
 !src/cod/00164f30.c
+!src/cod/00165638.c
 !src/cod/001684d8.c
 !src/cod/00168560.c
 !src/cod/0016f3b0.c
@@ -4591,6 +4592,7 @@
 !src/cod/00394c18.c
 !src/cod/00394d00.c
 !src/cod/00394dd8.c
+!src/cod/00394f20.c
 !src/cod/0039eaa8.c
 !src/cod/003a7b48.c
 !src/cod/003a92e0.c
@@ -4830,6 +4832,7 @@
 !src/cod/00167908.c
 !src/cod/0016ae38.c
 !src/cod/0016b1f8.c
+!src/cod/0016c260.c
 !src/cod/001b76d8.c
 !src/cod/001b7c48.c
 !src/cod/001f0a28.c
@@ -4843,6 +4846,7 @@
 !include/godhand/cOmTwoVol.h
 !include/godhand/quat.h
 !include/godhand/cSubScrMap.h
+!include/godhand/cSubScrWaza.h
 !include/godhand/cSubScrMenu.h
 !include/godhand/obj1A6F00.h
 !include/godhand/cIDObj.h
@@ -4916,6 +4920,7 @@
 !src/cod/00305858.c
 !src/cod/003092e0.c
 !src/cod/0030b298.c
+!src/cod/0030b420.c
 !src/cod/0030da08.c
 !src/cod/0030dad8.c
 !src/cod/0030e660.c

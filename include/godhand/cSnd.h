@@ -470,6 +470,11 @@ int cSnd_FindSeSlotById(cSnd *self, cSeBuf *buf);
 /* Change the music to the current stage's (002cf310.c). */
 void cSnd_BgmStageChange(cSnd *self);
 
+/* Stop every voice and the music, then close the sound's heaps. */
+void func_002CA040(void *self);
+/* Set the sound's work up again. */
+void func_002C9F58(void *arg);
+
 /* 00145410.c; func_002CABE8 is assembly. A room start passes D_005FEE00 to both. */
 void func_002CA8C8(void *a0);
 void func_002CABE8(cSnd *self);

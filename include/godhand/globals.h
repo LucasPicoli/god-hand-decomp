@@ -590,6 +590,7 @@ extern char D_0041FC60[];
 extern int D_0041FCA0;
 extern char D_0041FCD0[];
 extern char D_0041FDF8[];
+extern char D_0041FEA0[];              /* "idsubscrwaza" */
 extern int D_0041FE38;
 extern float D_0041FE60[];
 extern float D_0041FE78[];
@@ -1304,6 +1305,8 @@ extern int D_00450080;
 extern int D_00450098;
 extern int D_004501D0[];
 extern char D_004504D8[];
+extern char D_004504F0[];
+extern char D_00450508[];
 extern char D_00450518[];
 extern char D_00450530[];
 extern char D_00450540[];

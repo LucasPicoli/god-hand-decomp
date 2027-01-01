@@ -51,6 +51,8 @@ extern int func_00201788(cDvd *self);                    /* next job id */
 extern void func_00201228(cDvd *self, cDvdJob *job);     /* give a job back */
 extern void func_00201290(cDvd *self);                   /* sort the jobs, start the first */
 void cDvd_startJobHeap(cDvd *self, cDvdJob *job);
+/* Empty the queue and clear the record. */
+void cDvd_init(cDvd *self);
 /* Drop the running job and give every queued job back. */
 void cDvd_cancelAll(cDvd *self);
 extern void func_00324008(void *adxf);                   /* run when a running job is dropped */

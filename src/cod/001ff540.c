@@ -5,7 +5,6 @@
 #include "godhand/heapArena.h"
 #include "godhand/pathTable.h"
 
-extern int D_00580D40;
 
 __attribute__((section(".text.IsSlotArrayValid_1FF540")))
 int IsSlotArrayValid_1FF540(int *a0) {

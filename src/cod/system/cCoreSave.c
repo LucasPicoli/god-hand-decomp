@@ -188,7 +188,7 @@ void cCoreSave_stageInit(cCoreSave *self) {
     cCoreSave_clearKillNpcNum(self);
     cCoreSave_initContinueNum(self);
     cCoreSave_initItem(self);
-    func_002D9D48(D_0061A990, 0);
+    func_002D9D48(&D_0061A990, 0);
     if (D_00747A50 != 0x20) {
         cCoreSave_setVital(self, cCoreSave_getVitalMax(self));
     }

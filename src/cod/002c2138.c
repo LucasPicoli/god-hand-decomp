@@ -149,10 +149,10 @@ void ResetActorState_2C3440(void *a0) {
     *(int*)((char*)a0 + 0x48) = v0;
     if ((*(int*)(b + 0x590) & 1) == 0) {
         void (*f)(void);
-        func_002D9BD0(D_0061A990);
+        func_002D9BD0(&D_0061A990);
         f = *(void (**)(void))(*(char**)((char*)a0 + 0xD4) + 8);
         if (f != 0) f();
-        func_002D9BD8(D_0061A990);
+        func_002D9BD8(&D_0061A990);
     }
 }
 

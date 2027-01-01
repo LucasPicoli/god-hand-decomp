@@ -14,7 +14,6 @@ extern unsigned int D_00747A30;
 extern void cMc_Move(cMc *self);
 extern void cMc_Trans(cMc *self);
 
-extern void cMc_DllRelease(cMc *self);
 
 /* Load the memory card module from disc into a heap block and link it.
  * With `pump` set the frame keeps running (move and draw) while the read

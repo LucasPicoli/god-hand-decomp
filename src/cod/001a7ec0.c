@@ -5,6 +5,7 @@
 #include "godhand/cOm53.h"
 #include "godhand/cMc.h"
 #include "godhand/heapArena.h"
+#include "godhand/iopModStop.h"
 #include "godhand/padWork.h"
 #include "godhand/player.h"
 
@@ -13,7 +14,6 @@ extern void cE3_runDemo(cE3 *self);
 extern unsigned int D_00747A84;
 extern void func_0();
 extern char cEvent_nullStr00[];
-extern void snDllUnload(void *dll);
 
 /* 1 when no track holds a player. */
 __attribute__((section(".text.cMovie_isIdle")))

@@ -306,10 +306,9 @@ __attribute__((section(".text.cCoreSave_saveWorldTime")))
 /* Save the global world-time pair into the record. */
 void cCoreSave_saveWorldTime(cCoreSave *self) {
     int d0, d1;
-    /* the casts: roomStart.h has this block as char; the two times are its first words */
-    d0 = ((int *)D_0061A990)[0];
+    d0 = D_0061A990.globalTime;
     self->data->worldTime = d0;
-    d1 = ((int *)D_0061A990)[1]; /* (int *): as above */
+    d1 = D_0061A990.stageTime;
     self->data->worldTimeB = d1;
 }
 

@@ -6,7 +6,6 @@
 #include "godhand/CustomIDWork.h"
 #include "godhand/CustomIDPanel.h"
 
-extern int cCamManager_setSubScrCamera();
 
 /* clone */
 
