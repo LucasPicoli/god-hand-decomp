@@ -4,8 +4,8 @@
 
 /* Create a Sofdec handle in the work buffer: check the size, clear the work,
  * align the handle, copy the create record and start the sub-blocks. */
-__attribute__((section(".text.func_00358368")))
-SftimHn *func_00358368(SfdCrePrm *prm, int flag)
+__attribute__((section(".text.sfply_CreateHn")))
+SftimHn *sfply_CreateHn(SfdCrePrm *prm, int flag)
 {
     SftimHn *hn;
     void *work;
@@ -25,7 +25,7 @@ SftimHn *func_00358368(SfdCrePrm *prm, int flag)
     UTY_MemsetDword(work, 0, n);
     /* handle on the next 32-byte boundary (0x3583DC); the casts do the mask. */
     hn = (SftimHn *)(((unsigned int)work + 0x1F) & ~0x1F);
-    /* buf is a byte count here, aligned to 32 (0x3583E8). */
+    /* buf, the buffers' memory, moves to its next 32-byte boundary too (0x3583E8). */
     prm->buf = (void *)(((unsigned int)prm->buf + 0x1F) & ~0x1F);
     hn->phase = 0;
     hn->stat = 0;

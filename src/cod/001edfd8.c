@@ -266,5 +266,5 @@ int func_002BD6A8(void *a0, cVec *a1, void *a2, cVec *size)
         v7[2] = zz;
     }
 
-    return func_002BD4B0(a0, a1, a2, buf);
+    return cCollisionSolid_boxCornersOverlap(a0, a1, a2, buf);
 }

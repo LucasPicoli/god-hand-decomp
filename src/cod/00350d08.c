@@ -56,7 +56,8 @@ int sfmpv_GetActiveSize(SftimHn *h, int *dist, int *code, int *flag)
             e = cur.ptr1 + cur.len1;
         if (end != e) {
             end = e;
-            /* (MpvDelim *): sfmpv_BsearchDelim writes the delimiter bits there. */
+            /* (MpvDelim *): sfmpv_BsearchDelim writes the delimiter bits there. kind is int: the
+             * switch below compares it signed (slti, 0x350E8C). */
             pos = sfmpv_BsearchDelim(&cur,
                                      MPV_DLM_SEC | MPV_DLM_SHC | MPV_DLM_GSC | MPV_DLM_PSC,
                                      (MpvDelim *)&kind);

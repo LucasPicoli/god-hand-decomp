@@ -791,16 +791,19 @@ extern int func_00350528(SftimHn *hn, unsigned char *buf, int num, int size);
 extern void sfmpv_InitPicUsr(SfdUsrRec *usr);
 /* Clears the seek record: no seek object, and its sub-record set to 0, -3, 1. */
 extern void SFSEE_InitHn(SfseeRec *see);
-/* The 12-word movie-info view sfply_InitMvInf writes (0x358598). */
+/* The movie info as sfply_InitMvInf writes it: twelve words, after clearing 0x40 bytes
+ * (0x3585A0). SfdMvInf names only the first nine. */
 typedef struct MvInf {
     int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
 } MvInf;
+typedef char MvInf_size_check[(sizeof(MvInf) == 0x30) ? 1 : -1];
 
 typedef struct ChBlock {
     char body[0x20];
 } ChBlock;
+typedef char ChBlock_size_check[(sizeof(ChBlock) == 0x20) ? 1 : -1];
 
-/* The timer-info view sfply_InitTmrInf writes (0x358688). */
+/* The timer-info view sfply_InitTmrInf writes: it clears 0x38 words (0x358698). */
 typedef struct ChSet {
     ChBlock ch[5];
     ChBlock master;
@@ -810,11 +813,13 @@ typedef struct ChSet {
     int d8;
     int dc;
 } ChSet;
+typedef char ChSet_size_check[(sizeof(ChSet) == 0xE0) ? 1 : -1];
 
 typedef struct SfdRange {
     int pos;
     int len;
 } SfdRange;
+typedef char SfdRange_size_check[(sizeof(SfdRange) == 8) ? 1 : -1];
 
 /* The create-record view SFBUF_InitHn reads (0x34BA88). */
 typedef struct SfdRangeHdr {
@@ -822,8 +827,9 @@ typedef struct SfdRangeHdr {
     int size;
     SfdRange rng;
     char pad10[0x18];
-    int unit;
+    int unit;                           /* 0x28 (0x34BAC4) */
 } SfdRangeHdr;
+typedef char SfdRangeHdr_size_check[(sizeof(SfdRangeHdr) == 0x2C) ? 1 : -1];
 
 extern int D_003EE300;                  /* work size of the first handle, 0 before any (0x3583B4) */
 extern void SFHDS_InitFhd(void *a0);
@@ -833,10 +839,10 @@ extern void sfply_InitTmrInf(ChSet *s);
 extern void func_0034DD58(SfdErrSlot *slot);
 extern void SFTIM_InitHn(SftimHn *hn, SftimWork *tim);
 extern int SFBUF_InitHn(void *sfd, void *sfb, SfdRangeHdr *h);
-/* a3 is passed by func_00358368 (0x358544) and not read. */
+/* a3 is passed by sfply_CreateHn (0x358544) and not read. */
 extern int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3);
 extern int func_003587D0(SftimHn *hn);
-extern SftimHn *func_00358368(SfdCrePrm *prm, int flag);
+extern SftimHn *sfply_CreateHn(SfdCrePrm *prm, int flag);
 
 /* The picture count callbacks (conditions 0x24 and 0x25). */
 typedef void (*SfdPicCntFn)(SftimHn *hn, int picType, SfdErr *inf);

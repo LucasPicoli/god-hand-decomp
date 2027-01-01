@@ -133,7 +133,8 @@ int func_00136A88(const cCollisionSolidBoxWorld *a, const cCollisionSolidBoxWorl
 /* The point of box closest to p, into *out (assembly; the parameters as func_00134E18 passes them). */
 void func_00137670(const cVec *p, const cCollisionSolidBoxWorld *box, cVec *out);
 /* Segment vs sphere at center. 1 on a hit; hit, if given, gets first contact (0x2ADFD4). */
-int func_001377E8(cVec *start, cVec *end, cVec *center, float radius, cVec *hit);
+int cCollisionSolid_segmentHitsSphere(cVec *start, cVec *end, cVec *center, float radius,
+                                      cVec *hit);
 /* Nonzero when the boxes of full sizes sizeA and sizeB, standing on the origins of mtxA and
  * mtxB, overlap (func_00136A88). */
 int cCollisionSolid_boxesOverlap(void *mtxA, cVec *sizeA, void *mtxB, cVec *sizeB);
@@ -295,8 +296,9 @@ int func_002BD200(void *mtxA, float rA, float hA, void *mtxB, cVec *size);
 int func_002BD340(void *mtxA, float rA, float hA, void *mtxB, cVec *offset);
 /* Capsule against the point pt. */
 int Mtx_checkLineDistance(void *mtx, float r, float h, cVec *pt);
-/* Two boxes with eight corners each: 1 when a corner of one lies in the other. */
-int func_002BD4B0(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB);
+/* Two boxes with eight corners each: 1 when a corner of A lies in B or a corner of B lies in A
+ * (func_002BB868, 0x2BD618 and 0x2BD648), else 0. */
+int cCollisionSolid_boxCornersOverlap(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB);
 /* The box with eight corners against the box of size. */
 int func_002BD6A8(void *mtxA, cVec *corner, void *mtxB, cVec *size);
 /* A box with eight corners against a segment: always 0. */
