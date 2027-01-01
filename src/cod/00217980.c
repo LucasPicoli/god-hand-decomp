@@ -62,8 +62,8 @@ static __inline__ float Turn_split(float turn, float *sign)
  *    wait ends: returns if func_00262AA8 takes over; with the player within 5, counts unk56A down
  *    first. Then, after stepArg 1, it may dodge again or switch to phase 0x6B; else
  *    func_002705D8. */
-__attribute__((section(".text.func_00217980")))
-void func_00217980(cEm00 *self)
+__attribute__((section(".text.cEm00_stepVanish")))
+void cEm00_stepVanish(cEm00 *self)
 {
     float mtx[16];
     cVec v;
@@ -301,7 +301,7 @@ void func_00217980(cEm00 *self)
         switch (self->stepArg) {
         default:
         case 0:
-            if (!Em_isNo(self, 0x221)) {
+            if (!Em_isNo(self, EM_NO_TWIN_B)) {
                 sel = 0;
                 if (irand() & 1)
                     self->unk17C3 = 0;
@@ -316,7 +316,7 @@ void func_00217980(cEm00 *self)
             EM_MOTION_PAIR(self, motA, motB, 0x1BF0, 0x1BF4);
             break;
         case 1:
-            if (!Em_isNo(self, 0x221)) {
+            if (!Em_isNo(self, EM_NO_TWIN_B)) {
                 sel = 0;
                 if (irand() & 1)
                     self->unk17C3 = 0;
@@ -423,9 +423,11 @@ void func_00217980(cEm00 *self)
         self->step++;
     case 7:
         if ((self->emFlags & 0x200000) && dy < 1.0f)
-            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.19634955f);
+            cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos,
+                                self->speedRate * EM_TURN_RATE_FAST);
         else
-            cGameObj_SetTgtTurn((cGameObj *)self, &self->unk16A0, self->speedRate * 0.19634955f);
+            cGameObj_SetTgtTurn((cGameObj *)self, &self->unk16A0,
+                                self->speedRate * EM_TURN_RATE_FAST);
         moveMotion(self);
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
         cObjBase_addNullSpeed((cObjBase *)self, 1.0f);

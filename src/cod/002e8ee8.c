@@ -41,7 +41,7 @@ void func_002E8EE8(esp06 *self, int kind, int prio, int useSecond)
         tbp2 = 0;
     }
     alpha = self->anim.color.a * 128.0f;
-    p = (unsigned long *)PostInc_D_00566E10_0015B0F0_15B0F0(qwc << 4);
+    p = PostInc_D_00566E10_0015B0F0_15B0F0(qwc << 4);
     if (p == 0) {
         return;
     }
@@ -167,6 +167,7 @@ void func_002E8EE8(esp06 *self, int kind, int prio, int useSecond)
     *p++ = GS_ZBUF_1;
     *p++ = 0;
     *p++ = GS_TEXFLUSH;
+    /* (char *): the packet's length is taken in bytes, then in quadwords */
     tag->qwc = (((char *)p - (char *)tag) >> 4) - 1;
     func_0031A650(D_00754C80, kind, prio, tag, 0);
 }

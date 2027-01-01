@@ -4,8 +4,8 @@
 __attribute__((section(".text.PathFinding")))
 void *PathFinding(PathLineSet *a0)
 {
-    *(char *)((char *)a0 + 0x0) = 0;
-    *(int *)((char *)a0 + 0x4) = 0;
-    *(int *)((char *)a0 + 0xC) = 0;
+    a0->unk00[0] = 0;
+    a0->lines = 0;
+    a0->pts = 0;
     return a0;
 }

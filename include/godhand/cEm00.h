@@ -162,6 +162,7 @@ typedef struct cEm00Atk {
 
 /* An enemy's turn toward the player per frame at speed rate 1: pi/32. */
 #define EM_TURN_RATE         0.09817477f
+#define EM_TURN_RATE_FAST    0.19634955f /* pi / 16 per frame at full speed */
 
 /* The counter attack's phase in the enemy phase table D_003BF738. */
 #define CEM00_PHASE_COUNTER     0x14
@@ -456,11 +457,11 @@ typedef struct cEm00 {
     char unk186C[0x4];
     cEm00Atk atk[2];                        /* 0x1870 attack parameter sets, for func_00260B30 */
     char unk1898[0x8];
-    /* 0x18A0 the last positions of the four part pairs whose sway func_0026F478 computes */
+    /* 0x18A0 the last positions of the four part pairs whose sway cEm00_swayParts computes */
     cVec swayPos[8];
     float sway[8];              /* 0x1920 the sway angle of joint 0 to 7 (func_00270160) */
     /* 0x1940 set to -0.05 by a hit (func_0020A178), added to the sway by func_00270160, cleared by
-     * func_0026F478 */
+     * cEm00_swayParts */
     float unk1940;
     char unk1944[0x20];
     /* The companion objects func_002022D0 makes with CreateObj for five enemy
@@ -474,7 +475,7 @@ typedef struct cEm00 {
 } cEm00;
 
 /* The sway of enemies 0x250 and 0x251 (0026f478.cc). */
-void func_0026F478(cEm00 *self);
+void cEm00_swayParts(cEm00 *self);
 /* Adds the sway rx and ry to joint no (0 to 7) and poses its part. */
 void func_00270160(cEm00 *self, unsigned int no, float rx, float ry);
 /* Starts the hit volume of the current attack; the kind of the atk[] set in use picks the setup. */
@@ -616,11 +617,15 @@ typedef char cEm00_chk_give[((int)&((cEm00 *)0)->give == 0x670) ? 1 : -1];
 typedef char cEm00_chk_take[((int)&((cEm00 *)0)->take == 0x698) ? 1 : -1];
 typedef char cEm00_chk_sphereId[((int)&((cEm00 *)0)->sphereId == 0x69C) ? 1 : -1];
 typedef char cEm00_chk_foe[((int)&((cEm00 *)0)->foe == 0x6B4) ? 1 : -1];
+typedef char cEm00_chk_held[((int)&((cEm00 *)0)->held == 0x6E4) ? 1 : -1];
 typedef char cEm00_chk_unk73C[((int)&((cEm00 *)0)->unk73C == 0x73C) ? 1 : -1];
 typedef char cEm00_chk_subA[((int)&((cEm00 *)0)->subA == 0x740) ? 1 : -1];
 typedef char cEm00_chk_unk754[((int)&((cEm00 *)0)->unk754 == 0x754) ? 1 : -1];
 typedef char cEm00_chk_unk75C[((int)&((cEm00 *)0)->unk75C == 0x75C) ? 1 : -1];
 typedef char cEm00_chk_atk[((int)&((cEm00 *)0)->atk == 0x1870) ? 1 : -1];
+typedef char cEm00_chk_swayPos[((int)&((cEm00 *)0)->swayPos == 0x18A0) ? 1 : -1];
+typedef char cEm00_chk_sway[((int)&((cEm00 *)0)->sway == 0x1920) ? 1 : -1];
+typedef char cEm00_chk_unk1940[((int)&((cEm00 *)0)->unk1940 == 0x1940) ? 1 : -1];
 typedef char cEm00_chk_obj212[((int)&((cEm00 *)0)->obj212 == 0x1964) ? 1 : -1];
 typedef char cEm00_chk_obj27F[((int)&((cEm00 *)0)->obj27F == 0x1974) ? 1 : -1];
 typedef char cEm00_chk_clothPen[((int)&((cEm00 *)0)->clothPen == 0x1860) ? 1 : -1];

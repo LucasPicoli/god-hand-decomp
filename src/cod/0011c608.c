@@ -3,6 +3,7 @@
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
+#include "godhand/pl00.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cSnd.h"
@@ -43,7 +44,8 @@ void func_0011C608(void *a0)
 
     s0->objFlags |= 0x10000;
     s0->hitFlash = 5.0f;
-    s1 = *(cEm00 **)((char *)s0 + 0x694);
+    /* (pl00 *): s0 is the player, held here as a cGameObj */
+    s1 = ((pl00 *)s0)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {

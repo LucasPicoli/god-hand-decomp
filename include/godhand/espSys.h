@@ -91,7 +91,7 @@ extern void func_00306FC0(char *self, espMemNode *node);
  * the clock function func_002FA350, and runs its indexed update when the
  * frame index reaches the end. */
 #define ESP_DATA_PAUSE   0x2000         /* espSpawn.flags: nodes ignore ESP_ANIM_CLOCK (0x2FD1C0) */
-#define ESP_DATA_SWING   0x200000       /* espSpawn.flags: the node swings (func_002FD610) */
+#define ESP_DATA_SWING   0x200000       /* espSpawn.flags: the node swings (EspSwingNode_move) */
 #define ESP_DATA_SWING_KEEP 0x100000    /* offset and swing are not taken back first */
 #define SYSFLAG_SLOWMO   0x20000        /* bit of GameWork.flags5E4 */
 
@@ -221,7 +221,7 @@ typedef struct espSpawn {
                                          * (0x2E66C8) */
     char unk294[0x2A0 - 0x294];
     unsigned int eventId;               /* 0x2A0 packed id of the event object */
-    /* The swing of a node of a record with ESP_DATA_SWING (func_002FD610). */
+    /* The swing of a node of a record with ESP_DATA_SWING (EspSwingNode_move). */
     float swingSize[3];                 /* 0x2A4 reach on x, y and z */
     signed char swingSpin[3];           /* 0x2B0 times the angle speed: each angle's step */
     char unk2B3;
@@ -237,6 +237,9 @@ typedef char espSpawn_espNo_check[(int)&((espSpawn *)0)->espNo == 0x133 ? 1 : -1
 typedef char espSpawn_emit_check[(int)&((espSpawn *)0)->emit == 0x198 ? 1 : -1];
 typedef char espSpawn_unk28E_check[(int)&((espSpawn *)0)->unk28E == 0x28E ? 1 : -1];
 typedef char espSpawn_eventId_check[(int)&((espSpawn *)0)->eventId == 0x2A0 ? 1 : -1];
+typedef char espSpawn_sweep_check[(int)&((espSpawn *)0)->u.sweep.num == 0x18C ? 1 : -1];
+typedef char espSpawn_swingSize_check[(int)&((espSpawn *)0)->swingSize == 0x2A4 ? 1 : -1];
+typedef char espSpawn_swingAmpAdd_check[(int)&((espSpawn *)0)->swingAmpAdd == 0x2B6 ? 1 : -1];
 
 /* One keyframe of a node's scale. */
 typedef struct espScaleKey {
@@ -330,6 +333,7 @@ typedef struct EspAnim {
     float frame;                        /* 0x250 */
 } EspAnim;
 typedef char EspAnim_data_check[(int)&((EspAnim *)0)->data == 0x110 ? 1 : -1];
+typedef char EspAnim_unk103_check[(int)&((EspAnim *)0)->unk103 == 0x103 ? 1 : -1];
 typedef char EspAnim_flags_check[(int)&((EspAnim *)0)->u.flags == 0x11C ? 1 : -1];
 typedef char EspAnim_scaleMode_check[(int)&((EspAnim *)0)->scaleMode == 0x140 ? 1 : -1];
 typedef char EspAnim_accel_check[(int)&((EspAnim *)0)->accel == 0x134 ? 1 : -1];
@@ -361,7 +365,7 @@ int func_002F6CF8(EspJitterNode *self);
 void EspJitterNode_placeGrid(EspJitterNode *self);
 
 /* A node that swings: the sine of angle[0] and the cosines of angle[1] and angle[2], times
- * amp and data->swingSize, are its offset from its path (func_002FD610). The name is our
+ * amp and data->swingSize, are its offset from its path (EspSwingNode_move). The name is our
  * guess. */
 typedef struct EspSwingNode {
     EspAnim anim;                       /* 0x000 */
@@ -373,9 +377,14 @@ typedef struct EspSwingNode {
     cVec step;                          /* 0x280 the next step's offset less this one's */
     cVec offset;                        /* 0x290 what the clock added since the last step */
 } EspSwingNode;
+typedef char EspSwingNode_angle_check[(int)&((EspSwingNode *)0)->angle == 0x260 ? 1 : -1];
+typedef char EspSwingNode_amp_check[(int)&((EspSwingNode *)0)->amp == 0x26C ? 1 : -1];
+typedef char EspSwingNode_angleSpeed_check[(int)&((EspSwingNode *)0)->angleSpeed == 0x270 ? 1 : -1];
+typedef char EspSwingNode_step_check[(int)&((EspSwingNode *)0)->step == 0x280 ? 1 : -1];
+typedef char EspSwingNode_offset_check[(int)&((EspSwingNode *)0)->offset == 0x290 ? 1 : -1];
 
 /* Add the node's velocity to its position and, for a record with ESP_DATA_SWING, swing it. */
-void func_002FD610(EspSwingNode *self);
+void EspSwingNode_move(EspSwingNode *self);
 
 /* A node that spawns the records of another effect (002f12b8.cc). "esp19" is the name its
  * messages print. */
@@ -488,6 +497,9 @@ typedef struct espEmitVt {
     short pad52;
     void (*upd3)(void *self);
 } espEmitVt;
+typedef char espEmitVt_emitDelta_check[(int)&((espEmitVt *)0)->emitDelta == 0x18 ? 1 : -1];
+typedef char espEmitVt_addDelta_check[(int)&((espEmitVt *)0)->addDelta == 0x30 ? 1 : -1];
+typedef char espEmitVt_upd3_check[(int)&((espEmitVt *)0)->upd3 == 0x54 ? 1 : -1];
 
 /* Mark the emitter finished (0x40000000 at 0x114). */
 void func_00302918(espEmitter *self);

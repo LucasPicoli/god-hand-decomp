@@ -3921,6 +3921,7 @@
 !include/godhand/padWork.h
 !include/godhand/mwsfd.h
 !include/godhand/pack.h
+!include/godhand/partSway.h
 !include/godhand/player.h
 !include/godhand/seqNode.h
 !include/godhand/sftim.h

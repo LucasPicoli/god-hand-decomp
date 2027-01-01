@@ -26,7 +26,7 @@ void *Gp_draw_poly3(void *verts, unsigned int color, int screen, int kind, int p
     if (pkt == 0) {
         return 0;
     }
-    pkt->dmaTag = 0x10000009;
+    pkt->dmaTag = DMATAG_CNT | 9;
     pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x50000009;
     pkt->envTag[0] = 0x3000000000000001;

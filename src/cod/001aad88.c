@@ -104,16 +104,16 @@ void cOm59_setParent(void *a0, int a1, int a2, float *a3, float *t0) {
 
 __attribute__((section(".text.func_001B15C8")))
 void func_001B15C8(cOm60 *self, int parent, int part, float *ofs, float *rot) {
-    float *d1 = (float*)((char*)self + 0x610);
+    float *d1 = &self->ofs.x;
     float *d2;
-    *(int*)((char*)self + 0x600) = parent;
-    *(int*)((char*)self + 0x604) = part;
+    self->parent = parent;
+    self->part = part;
     if (d1 != ofs) {
         d1[0] = ofs[0];
         d1[1] = ofs[1];
         d1[2] = ofs[2];
     }
-    d2 = (float*)((char*)self + 0x620);
+    d2 = &self->ofsRot.x;
     if (d2 != rot) {
         d2[0] = rot[0];
         d2[1] = rot[1];

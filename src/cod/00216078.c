@@ -184,6 +184,7 @@ void cEm00_moveFallSlide(void *a0)
             *(int *)(s1 + 0x5F8) = 0;
             rv = func_0026AA30((cEm00 *)s1, 0x365);
             if (rv != 0) {
+                /* (cEm00 *): s1 is the enemy, held here as bytes (and below) */
                 cEm00_throwWeaponAtPlayer((cEm00 *)s1, rv, 0x365, 10);
             }
         }

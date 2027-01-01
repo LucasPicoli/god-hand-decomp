@@ -363,6 +363,7 @@ typedef struct cModel cModel;
 #endif
 
 typedef char cModel_size_check[(sizeof(struct cModel) == 0x2E4) ? 1 : -1];
+typedef char cModel_track_check[(int)&((struct cModel *)0)->track == 0x1B4 ? 1 : -1];
 
 /* The model's overall alpha: the tint alpha scaled by the three alpha bytes.
  * 1.0 means fully opaque, which lets a node sort with the opaque ones. */

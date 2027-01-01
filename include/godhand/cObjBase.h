@@ -172,6 +172,7 @@ void cObjBase_turnToward(struct cObjBase *self, float maxTurn, cVec *target);
 /* Byte offset of a cObjBase field, for the few bodies that must form the
  * address by hand to match retail. */
 #define COBJBASE_OFFSET(field) ((int)&((struct cObjBase *)0)->field)
+typedef char cObjBase_motScale_check[COBJBASE_OFFSET(motScale) == 0x370 ? 1 : -1];
 
 /* SetEffect's follow argument for an effect that follows its owner. */
 #define EFFECT_FOLLOW_OWNER ((cObj *)0xFFFFFFFF)

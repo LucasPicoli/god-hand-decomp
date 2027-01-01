@@ -80,9 +80,9 @@ void cEm00_drawHudBar(cEm00 *self)
         case 0x209:
             self->barAnim = &Cockpit->emBar.part[1].base;
             break;
-        case 0x220:
-        case 0x221:
-        case 0x222:
+        case EM_NO_TWIN_A:
+        case EM_NO_TWIN_B:
+        case EM_NO_TWIN_C:
             self->barAnim = &Cockpit->emBar.base;
             break;
         }

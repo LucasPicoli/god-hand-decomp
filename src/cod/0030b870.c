@@ -14,7 +14,8 @@
 /* Has both contexts of one buffer offset for the field, through the uncached accelerated segment
  * (0x30000000). The local is our guess: retail loads the constant before the buffer branch, into s1
  * (0x30B95C) and s0 (0x30C3E4); written into the ORs, 488 words differ (of 1163). The
- * (unsigned int) casts OR the segment bits into the address. */
+ * (unsigned int) casts OR the segment bits into the address, and the outer casts give the result
+ * back the type the callee takes. */
 #define SET_HALF_OFFSETS(odd, halfoff)                                                             \
 {                                                                                                  \
     unsigned int uncached = 0x30000000;                                                            \
@@ -106,6 +107,7 @@
 __attribute__((section(".text.func_0030B870")))
 void func_0030B870(int half)
 {
+    /* (unsigned long *): the packet, declared as bytes, is written in doublewords */
     unsigned long *p = (unsigned long *)D_00752D80;
 
     if (!half) {

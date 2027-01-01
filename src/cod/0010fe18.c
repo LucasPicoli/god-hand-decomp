@@ -96,7 +96,8 @@ void func_001228D8(void *a0)
     float v;
 
     s1->hitFlash = 5.0f;
-    s2 = *(cEm00 **)((char *)s1 + 0x694);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    s2 = ((pl00 *)s1)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
@@ -188,7 +189,8 @@ void func_0011F0D0(void *a0)
 
     s1->hitFlash = 5.0f;
     s1->objFlags = s1->objFlags | 0x10000;
-    s0 = *(cEm00 **)((char *)s1 + 0x694);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    s0 = ((pl00 *)s1)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
 

@@ -23,12 +23,17 @@ typedef struct cOm60 {
     cGameObj base;                      /* 0x000 */
     char unk5B0[0x600 - 0x5B0];
     int parent;                         /* 0x600 nonzero while held; setThrow clears it */
-    char unk604[0x2C];
+    int part;                           /* 0x604 the parent's child part it hangs on (0x1B15D4) */
+    char unk608[8];
+    cVec ofs;                           /* 0x610 its offset from that part (func_001B15C8) */
+    cVec ofsRot;                        /* 0x620 and its rotation */
     float flightTime;                   /* 0x630 counted down while it flies */
     char unk634[0xC];
     cVec throwDir;                      /* 0x640 */
     float pitch;                        /* 0x650 */
-    char unk654[0x12];
+    char unk654[0xC];
+    int unk660;                         /* 0x660 SetEntryParams_1B1928's on */
+    short unk664;                       /* 0x664 and its se */
     unsigned char hitFlag;              /* 0x666 */
     unsigned char started;              /* 0x667 1 once the throw effect has run */
     int seHandle;                       /* 0x668 */
@@ -37,11 +42,16 @@ typedef struct cOm60 {
 /* 0x66C of fields, padded to 8 by the longs in cGameObj. */
 typedef char cOm60_size_check[(sizeof(cOm60) == 0x670) ? 1 : -1];
 typedef char cOm60_end_check[((int)&((cOm60 *)0)->seHandle == 0x668) ? 1 : -1];
+typedef char cOm60_part_check[((int)&((cOm60 *)0)->part == 0x604) ? 1 : -1];
+typedef char cOm60_ofs_check[((int)&((cOm60 *)0)->ofs == 0x610) ? 1 : -1];
+typedef char cOm60_ofsRot_check[((int)&((cOm60 *)0)->ofsRot == 0x620) ? 1 : -1];
+typedef char cOm60_unk660_check[((int)&((cOm60 *)0)->unk660 == 0x660) ? 1 : -1];
+typedef char cOm60_unk664_check[((int)&((cOm60 *)0)->unk664 == 0x664) ? 1 : -1];
 
 /* Let go of the object with velocity dir; time above 0 sets the flight timer. */
 void cOm60_setThrow(cOm60 *self, cVec *dir, float time);
 
-/* Set the word at 0x660 to on and the one at 0x664 to se, and clear hitFlag (0x1B1928).
+/* Set unk660 to on and unk664 to se, and clear hitFlag (0x1B1928).
  * cEm00_createHeld passes 1 and GetSeqSEBase's value plus 0x11 (0x26A7C4, 0x26A7D0). */
 void SetEntryParams_1B1928(cOm60 *self, int on, short se);
 /* Attach the object to child part of parent, at offset ofs and rotation rot (0x1B15C8). parent is

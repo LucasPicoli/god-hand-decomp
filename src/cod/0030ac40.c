@@ -18,13 +18,14 @@
 #include "godhand/globals.h"
 #include "godhand/debugPrint.h"
 
-/* Sends the waiting packet once GIF is idle, as in 0030b148.c. */
-/* A macro: retail reads D_00753D80 and drops it (0x30AEB8). Without that read: 274 for 276. */
 /* Marks the packet as waiting, then runs the movie library until count reaches the frame's
- * length: frameWait as it is during a cutscene, otherwise unk569, which is copied to frameWait. */
-/* A macro: each counter is its own symbol (0x30AD7C, 0x30AE20). As a function: 274 for 276. */
-/* GameFlag_test: the mask is loaded early, at 0x30ACF4. With a plain &: 126 words differ. */
-/* flags5E4 not through g: its address is formed again (0x30AD58). Through g: 265 words differ. */
+ * length: frameWait as it is during a cutscene, otherwise unk569, which is copied to frameWait.
+ * - A macro: each counter is its own symbol (0x30AD7C, 0x30AE20). As a function, 274 for 276
+ *   instructions.
+ * - GameFlag_test: the mask is loaded early, at 0x30ACF4. With a plain &, 126 words differ (of
+ *   276).
+ * - flags5E4 is not read through g: retail forms its address again (0x30AD58). Through g, 265
+ *   words differ. */
 #define WAIT_TICKS(g, count)                                                    \
     {                                                                           \
         D_00753D84 = 1;                                                         \

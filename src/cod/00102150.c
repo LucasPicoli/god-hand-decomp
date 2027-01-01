@@ -478,7 +478,7 @@ void cEmManage_Main(cEmManage *self)
         self->unk5A2 = 0;
     }
     /* (pl00 *): the player object starts with cGameObj (pl00.h, base). */
-    func_00125F38((pl00 *)Getplayer());
+    pl00_runPromptCommand((pl00 *)Getplayer());
     slot = self->list.top;
     if (slot != 0) {
         GameWork *g = &D_007474A0;

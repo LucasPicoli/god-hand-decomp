@@ -25,7 +25,7 @@ void *Gp_draw_flatSprite(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *
     if (pkt == 0) {
         return 0;
     }
-    pkt->dmaTag = 0x10000008;
+    pkt->dmaTag = DMATAG_CNT | 8;
     pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x50000008;
     pkt->envTag[0] = 0x1000000000000001;

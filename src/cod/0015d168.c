@@ -54,16 +54,16 @@ void *Gp_draw_texSprite(cScrVtx *v, unsigned int color, int arg2, void *tex, uns
     case 3:
         return 0;
     }
-    pkt->dmaTag = 0x1000000D;
+    pkt->dmaTag = DMATAG_CNT | 0xD;
     pkt->vifFlush = VIF_FLUSH;
     pkt->vifDirect = 0x5000000D;
     pkt->envTag[0] = 0x1000000000000006;
     pkt->envTag[1] = 0xE;
     pkt->texflush.data = GS_TEXFLUSH_DATA;
     pkt->texflush.addr = GS_TEXFLUSH;
-    pkt->alpha.data = 0x8000000044;
+    pkt->alpha.data = GS_SET_ALPHA(0, 1, 0, 1, 0x80);
     pkt->alpha.addr = GS_ALPHA_1;
-    pkt->test.data = 0x5001D;
+    pkt->test.data = GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, GS_ZTST_GEQUAL);
     pkt->test.addr = GS_TEST_1;
     pkt->clamp.data = 0;
     pkt->clamp.addr = GS_CLAMP_1;

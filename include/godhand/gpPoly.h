@@ -88,6 +88,8 @@ typedef struct GpTexSpritePkt {
     unsigned int endVifNop;             /* 0x24C */
 } GpTexSpritePkt;                       /* 0x250 */
 typedef char GpTexSpritePkt_size_check[sizeof(GpTexSpritePkt) == 0x250 ? 1 : -1];
+typedef char GpTexSpritePkt_st0_check[(int)&((GpTexSpritePkt *)0)->st0 == 0x200 ? 1 : -1];
+typedef char GpTexSpritePkt_endTag_check[(int)&((GpTexSpritePkt *)0)->endTag == 0x240 ? 1 : -1];
 
 /* The triangle packet: the drawing environment and one GIF list of the
  * colour and three vertices. Retail allocates 0xA0 bytes (0x15B4F4). */
@@ -106,6 +108,7 @@ typedef struct GpPoly3Pkt {
     GsAd xyz2;                          /* 0x90 */
 } GpPoly3Pkt;                           /* 0xA0 */
 typedef char GpPoly3Pkt_size_check[sizeof(GpPoly3Pkt) == 0xA0 ? 1 : -1];
+typedef char GpPoly3Pkt_rgbaq_check[(int)&((GpPoly3Pkt *)0)->rgbaq == 0x60 ? 1 : -1];
 
 /* The flat sprite packet: the drawing environment and one GIF list of the
  * colour and the two corners with their texel positions. */
@@ -126,6 +129,8 @@ typedef struct GpFlatSpritePkt {
     unsigned int endVifNop;             /* 0x9C */
 } GpFlatSpritePkt;                      /* 0xA0 */
 typedef char GpFlatSpritePkt_size_check[sizeof(GpFlatSpritePkt) == 0xA0 ? 1 : -1];
+typedef char GpFlatSpritePkt_primTag_check[(int)&((GpFlatSpritePkt *)0)->primTag == 0x30 ? 1 : -1];
+typedef char GpFlatSpritePkt_endTag_check[(int)&((GpFlatSpritePkt *)0)->endTag == 0x90 ? 1 : -1];
 
 /* Assembly (0x15C410): builds and queues a textured fan of the n vertices v; s[i] and t[i] are
  * vertex i's ST data (0x15C6F4, 0x15C440, 0x15C7E0..0x15C80C). Returns the packet, or 0. The

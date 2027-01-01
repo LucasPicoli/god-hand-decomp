@@ -20,8 +20,8 @@
  *   angles advance. The new swing is added to the position. Unless ESP_DATA_PAUSE is set, step is
  *   also set to how far the swing will move on the following advance, worked out on copies.
  * The new position is written to the node in every case. */
-__attribute__((section(".text.func_002FD610")))
-void func_002FD610(EspSwingNode *self)
+__attribute__((section(".text.EspSwingNode_move")))
+void EspSwingNode_move(EspSwingNode *self)
 {
     cVec vel;
     cVec pos;

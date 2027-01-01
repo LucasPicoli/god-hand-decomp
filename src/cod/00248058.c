@@ -13,6 +13,8 @@
 #include "godhand/cObjBaseFn.h"
 #include "godhand/vu0.h"
 
+#define HOP_TURN 0.3926991f         /* pi/8, turn per frame of steps 3 and 5 at speed rate 1 */
+
 /* Reached through slot 0x3BF6AC of the enemy step table; no jal.
  * Steps 0 to 5 (sltiu 6, table D_0043D770 at 0x248088). Step 0 clears unk1864
  * (0x2480B0), starts the motion when stepArg is 0 (0x2480C0), sets timer 60
@@ -130,7 +132,7 @@ void cEm00_stepHop(cEm00 *self)
             self->step++;
         }
         /* (cGameObj *): cEm00 starts with cGameObj's fields. */
-        cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.3926991f);
+        cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * HOP_TURN);
         moveMotion(self);
         /* (cObjBase *): cEm00 starts with cObjBase's fields. */
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
@@ -178,7 +180,7 @@ void cEm00_stepHop(cEm00 *self)
         CVEC_ADD_TO(*self->pos, &ret_);
         CVEC_MUL_SCALAR(self->unk580, 1.0f - self->speedRate * 0.15f);
         /* (cGameObj *): cEm00 starts with cGameObj's fields. */
-        cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * 0.3926991f);
+        cGameObj_SetTgtTurn((cGameObj *)self, Getplayer()->pos, self->speedRate * HOP_TURN);
         moveMotion(self);
         /* (cObjBase *): cEm00 starts with cObjBase's fields. */
         cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);

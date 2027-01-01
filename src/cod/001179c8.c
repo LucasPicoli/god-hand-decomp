@@ -4,6 +4,7 @@ extern int D_007474A8;
 
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cEm00.h"
+#include "godhand/pl00.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/effectPos.h"
@@ -44,7 +45,8 @@ void func_001179C8(cGameObj *s1)
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
-    s2 = *(cEm00 **)((char *)s1 + 0x694);
+    /* (pl00 *): s1 is the player, held here as a cGameObj */
+    s2 = ((pl00 *)s1)->unk694;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     s0 = &D_005864F0;
     cEmManage_SetPlCatched(s0);
@@ -221,6 +223,7 @@ void func_001179C8(cGameObj *s1)
             unsigned char ok;
             char *e;
 
+            /* (int *): retail stores the count in buf's first word (0x117F14) */
             ok = ((*(int *)&buf = b = s1->partNum), (lo < b));
             if (ok) {
                 e = *(char **)(*(int *)((char *)s1 + 0x278) + 0x5C);

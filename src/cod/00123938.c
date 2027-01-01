@@ -27,7 +27,7 @@ static __inline__ int setAction(pl00 *self, int phase, int arg)
  *   seqFlags 0x70, or seqFlags has 0x8 or 0x4.
  * - mode 0, without bit 0x10 and with the gauge's mode 0: start effect 0x2E once (bit 0x20).
  * - cEm00_startRoomHitAim (mode 0 or seqFlags 0x40): 1 when it takes over.
- * - When mode is 0 or seqFlags has 0x40, and key input is stopped (D_00747A78 bit 0x2000000),
+ * - When mode is 0 or seqFlags has 0x40, and key input is stopped (GAMEFLAG_KEY_STOP),
  *   only stand. Otherwise:
  *   - (seqFlags 0x10) heat mode (phase 8), god item (0x2B), moves with the object in sub698
  *     (0x14, 0x15) or sub6A0 (0x16);
@@ -87,7 +87,7 @@ int func_00123938(void *a0, int mode)
             return 1;
         }
     }
-    if (!((mode == 0 || (self->base.seqFlags & 0x40)) && (D_00747A78 & 0x2000000))) {
+    if (!((mode == 0 || (self->base.seqFlags & 0x40)) && (D_00747A78 & GAMEFLAG_KEY_STOP))) {
         if (mode == 0 || (self->base.seqFlags & 0x10)) {
             self->unk15F4 |= 0x400;
             if ((D_007474A0.padBtn & 0x2) && D_005CB000.mode == 0
@@ -293,9 +293,9 @@ int func_00123938(void *a0, int mode)
                 }
             }
             if (self->sub6A0 == 0 && self->sub698 == 0) {
-                self->unk6A4 = func_0012B328(&self->base);
-                if (self->unk6A4 != 0) {
-                    func_002DC108(self->unk6A4->pos);
+                self->carryTarget = func_0012B328(&self->base);
+                if (self->carryTarget != 0) {
+                    func_002DC108(self->carryTarget->pos);
                 }
             }
             /* (char *): the callee is declared over bytes */

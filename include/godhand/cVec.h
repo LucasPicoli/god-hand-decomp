@@ -431,8 +431,9 @@
     }
 
 /* cVec r = *a - *b; as CVEC_INIT_SUB_SPLIT, with only b's address bound and r copied from t by one
- * load-and-store statement: in func_002F2A00 b's address is formed before the zero store (0x2F2A58)
- * and takes $a1 in the second ring (0x2F2C20). With CVEC_INIT_SUB_AT, 12 words differ (of 360). */
+ * load-and-store statement: in EspSweepNode_move b's address is formed before the zero store
+ * (0x2F2A58) and takes $a1 in the second ring (0x2F2C20). With CVEC_INIT_SUB_AT, 12 words differ
+ * (of 360). */
 #define CVEC_INIT_SUB_SPLIT_COPY(r, t, a, b)                    \
     {                                                           \
         cVec *b_ = (b);                                         \
@@ -443,8 +444,8 @@
     }
 
 /* cVec r(v += *b); (operator+= returns *this, which is copied through its address: the line loop
- * of func_002F2A00 forms &v ahead of b, 0x2F2F0C and 0x2F2F10. With CVEC_ADD_TO and CVEC_COPY in
- * that loop, 4 words differ (of 360).) */
+ * of EspSweepNode_move forms &v ahead of b, 0x2F2F0C and 0x2F2F10. With CVEC_ADD_TO and
+ * CVEC_COPY in that loop, 4 words differ (of 360).) */
 #define CVEC_INIT_ADD_ASSIGN(r, v, b)                           \
     {                                                           \
         cVec *v_ = &(v);                                        \
@@ -455,7 +456,7 @@
 
 /* cVec r = *a / s; (xyz; the product is built in t and read back through a pointer formed before
  * s is loaded (0x2F2E74, 0x2F2E78), and 1 / s is taken after the copy of *a (0x2F2EC4). With
- * CVEC_INIT_MUL_S_COPY and 1.0f / s, 20 words differ (of 360) in func_002F2A00.) */
+ * CVEC_INIT_MUL_S_COPY and 1.0f / s, 20 words differ (of 360) in EspSweepNode_move.) */
 #define CVEC_INIT_DIV_S(r, t, a, s)                             \
     {                                                           \
         cVec *t_ = &(t);                                        \
@@ -470,7 +471,8 @@
     }
 
 /* *d = *s; (all four components). A function is our guess: with it the two rings of
- * func_002F2A00 share their last copy (0x2F2DDC). With CVEC_COPY, 362 instructions for 360. */
+ * EspSweepNode_move share their last copy (0x2F2DDC). With CVEC_COPY, 362 instructions for
+ * 360. */
 static __inline__ void cVec_copy4(cVec *d, const cVec *s)
 {
     VU0_LQC2(4, s, 0);
@@ -536,7 +538,7 @@ static __inline__ void cVec_copy4(cVec *d, const cVec *s)
 
 /* d = *a - *b; as CVEC_SET_SUB_BOUND_VIA_T, with tmp_ zeroed in a statement of its own, a bound
  * to a local too, and the copy to ret_ one load-and-store statement through r_ (0x2FDAF4 to
- * 0x2FDB2C in func_002FD610). With CVEC_SET_SUB_BOUND_VIA_T, 6 words differ (of 448). */
+ * 0x2FDB2C in EspSwingNode_move). With CVEC_SET_SUB_BOUND_VIA_T, 6 words differ (of 448). */
 #define CVEC_SET_SUB_BOUND_COPY(d, a, b)                        \
     {                                                           \
         cVec *t_ = &tmp_;                                       \

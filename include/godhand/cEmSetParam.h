@@ -50,6 +50,7 @@ typedef struct cEmSetParam {
 #define EMSETPARAM_OFFSET(field) ((int)&((cEmSetParam *)0)->field)
 typedef char cEmSetParam_chk_file[EMSETPARAM_OFFSET(file) == 0x8 ? 1 : -1];
 typedef char cEmSetParam_chk_entry[EMSETPARAM_OFFSET(entry) == 0xC ? 1 : -1];
+typedef char cEmSetFile_chk_entry[(int)&((cEmSetFile *)0)->entry == 0xC ? 1 : -1];
 
 /* The room save (0x2BF8E0 passes it to cRoomSave_systemInit) and the one cEmSetParam object. */
 extern cRoomSave D_005E8658;

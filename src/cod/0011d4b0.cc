@@ -33,8 +33,8 @@ static __inline__ float ofs_y(cVec *v)
 __attribute__((section(".text.pl00_stepHeld")))
 void pl00_stepHeld(pl00 *s1)
 {
-    /* unk560 is cEmActor. stepArg is stored at 0x11D814; mode, phase and step
-     * at 0x11D818, 0x11D820 and 0x11D830. */
+    /* (cEm00 *): unk560's entries are declared as cEmActor, a partial view of an enemy. stepArg is
+     * stored at 0x11D814; mode, phase and step at 0x11D818, 0x11D820 and 0x11D830. */
     cEm00 *em2 = (cEm00 *)D_005864F0.unk560[0];
     cEm00 *s0 = s1->unk694;
 

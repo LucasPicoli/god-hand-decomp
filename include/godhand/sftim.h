@@ -830,6 +830,7 @@ typedef struct SfdRangeHdr {
     int unit;                           /* 0x28 (0x34BAC4) */
 } SfdRangeHdr;
 typedef char SfdRangeHdr_size_check[(sizeof(SfdRangeHdr) == 0x2C) ? 1 : -1];
+typedef char SfdRangeHdr_unit_check[((int)&((SfdRangeHdr *)0)->unit == 0x28) ? 1 : -1];
 
 extern int D_003EE300;                  /* work size of the first handle, 0 before any (0x3583B4) */
 extern void SFHDS_InitFhd(void *a0);

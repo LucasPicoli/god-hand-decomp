@@ -75,6 +75,7 @@ void cScrSpriteDraw_drawTex(cScrSpriteDraw *self, unsigned int tex,
     g = SCR_CHAN(color, 8, self->greenScale);
     r = SCR_CHAN(color, 0, self->redScale);
     color = (a << 24) | (b << 16) | (g << 8) | r;
+    /* (int *), (void *): tex is the texture's address, held as an unsigned int (and below) */
     if (*(int *)tex == SCR_TIM2_MAGIC)
         pkt = Gp_draw_tim2Sprite(v, color, 0, (void *)tex, D_003C11B0, 0x1CF0, &cfg,
                                  self->colorNo, self->fontNo);

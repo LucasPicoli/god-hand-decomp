@@ -143,6 +143,7 @@ typedef char GameWork_frameRate_check[(int)&((GameWork *)0)->frameRate == 0x568 
 typedef char GameWork_frameWait_check[(int)&((GameWork *)0)->frameWait == 0x570 ? 1 : -1];
 typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
 typedef char GameWork_frameRand_check[(int)&((GameWork *)0)->frameRand == 0x604 ? 1 : -1];
+typedef char GameWork_db_check[(int)&((GameWork *)0)->db == 0x220 ? 1 : -1];
 
 extern GameWork D_007474A0;
 extern unsigned short D_00747A50;       /* its room, under its own symbol */
@@ -255,6 +256,7 @@ extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 /* While set, func_0030B870 draws the opaque pass only, in a fixed colour (0x30BA6C,
  * 0x30C07C), and the PAL main loop skips func_0030DAD8 (0x30AFE4, 0x30AFE8). */
 #define GAMEFLAG_OPAQUE_ONLY    0x00008000
+#define GAMEFLAG_KEY_STOP       0x02000000  /* key input is stopped: KeyStop sets it (0x31AFB8) */
 #define GAMEFLAG_HOLD           0x08000000  /* set with the lock bits by SysFlags_saveAndFreeze, the sub screen, cutscenes and events */
 /* While set, SetEffect starts nothing (0x30656C), MoveEffect skips MoveEmitter and MoveEsp
  * (0x30F25C) and PartObj_refresh does nothing (0x2B886C). */

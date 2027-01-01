@@ -106,6 +106,7 @@ void func_0020F3C0(cEm00 *self)
             func_0026F328(self);
             if (self->slideTime > 0.0f) {
                 self->emFlags2 &= ~CEM00_FLAG2_STORED_WAIT;
+                /* (cGameObj *): cEm00 starts with cGameObj's fields (and below) */
                 func_002A74E0((cGameObj *)self, &self->unk16B0, 1);
                 if (func_002A7CA0((cGameObj *)self, &self->unk16A0))
                     self->emFlags2 |= CEM00_FLAG2_STORED_WAIT;

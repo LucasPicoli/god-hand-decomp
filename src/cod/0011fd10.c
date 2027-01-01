@@ -30,8 +30,10 @@ void func_0011FD10(void *a0)
 
     *(char *)((char *)s0 + 0x648) = 0x1E;
     s0->objFlags = s0->objFlags | 0x10000;
-    s1 = *(cEm00 **)((char *)s0 + 0x694);
-    *(cEm00 **)((char *)s0 + 0x640) = s1;
+    /* (pl00 *): s0 is the player, held here as a cGameObj */
+    s1 = ((pl00 *)s0)->unk694;
+    /* (cGameObj *): held takes any object, and cEm00 starts with cGameObj's fields */
+    ((pl00 *)s0)->held = (cGameObj *)s1;
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s0, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s0->step) {

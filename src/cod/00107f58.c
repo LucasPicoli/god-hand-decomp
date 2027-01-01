@@ -109,7 +109,8 @@ int func_00107F58(pl00 *self)
     }
     self->damage = cDamageManage_CreateDamageTake(&D_00574380, &self->base, 0);
     if (self->damage != 0) {
-        /* casts: the take's volumes are those of the cDamageUnit it starts with */
+        /* (cDamageUnit *): the take's volumes are those of the cDamageUnit it starts with.
+         * (const struct cMatrix *): mtx is declared as 16 floats. */
         part = cGameObj_childAt(&self->base, (int *)&ofs, 1);
         cVec_set4(&ofs, 0.0f, 0.0f, 0.0f, 1.0f);
         self->unk67C[0] = cDamageUnit_AddDamageCollSphere(
