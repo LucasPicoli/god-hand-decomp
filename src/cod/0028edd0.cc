@@ -13,23 +13,28 @@ extern "C" {
 #include "godhand/capVu0.h"
 #include "godhand/vu0.h"
 
-/* Place the HUD bar over the enemy, ease barPos toward that point, and draw it. */
-__attribute__((section(".text.func_0028EDD0")))
-void func_0028EDD0(cEm00 *self)
+/* Draw the shadow, then ease barPos toward a point over the enemy and draw the HUD bar there.
+ * No bar while the displays are hidden (0x28EDF4), while flags5E0 has FLAGS5E0_NO_ENEMY_BAR
+ * (0x28EE0C), while bit 0 of the core save's state is set (0x28EE1C), or for an enemy with unk615
+ * (0x28EE2C) or active (0x28EE38) set or no hpMax (0x28EE44). The first time, enemies 0x223, 0x209
+ * and 0x220 to 0x222 get one of the cockpit's three own bars. func_0028F5B0 draws the bar when
+ * unk614 is set, func_0028F108 otherwise. */
+__attribute__((section(".text.cEm00_drawHudBar")))
+void cEm00_drawHudBar(cEm00 *self)
 {
     unsigned long sys;
     cVec pos;
-    cVec t;
+    cVec ret_;                          /* the macros' return slot; also each matrix's position */
     float len;
 
     /* (cObjBase *): KageDraw takes the actor base. */
     cObjBase_KageDraw((cObjBase *)self);
-    sys = GAME_FLAGS_FROM_24.flags;
-    /* == 1: retail tests the bit with dsrl and andi (0x28EDF4). */
-    if (((sys >> 3) & 1) == 1) {
+    sys = GAMEWORK_AT(flags);
+    /* unsigned long and == 1: retail tests the bit with dsrl and andi (0x28EDF4). */
+    if (((sys >> GAMEWORK_HIDE_UI_BIT) & 1) == 1) {
         return;
     }
-    if (GAME_FLAGS_FROM_24.flags5E0 & 0x40000) {
+    if (GAMEWORK_AT(flags5E0) & FLAGS5E0_NO_ENEMY_BAR) {
         return;
     }
     if (cCoreSave_getStateBit0(&D_00569B70) != 0) {
@@ -47,8 +52,8 @@ void func_0028EDD0(cEm00 *self)
 
     /* x and z from the enemy, y from child 4. */
     CVEC_ZERO(pos);
-    cVec_set4(&t, self->mtx[12], self->mtx[13], self->mtx[14], 1.0f);
-    pos.x = t.x;
+    cVec_set4(&ret_, self->mtx[12], self->mtx[13], self->mtx[14], 1.0f);
+    pos.x = ret_.x;
     {
         /* The count's slot is reused by the step vector (0x28EE90, 0x28F040).
          * With one int, 204 for 205 instructions. */
@@ -56,14 +61,15 @@ void func_0028EDD0(cEm00 *self)
         /* (cGameObj *): childAt takes the game object. */
         cParts *child = cGameObj_childAt((cGameObj *)self, frame, 4);
 
-        cVec_set4(&t, child->mtx[12], child->mtx[13], child->mtx[14], 1.0f);
-        pos.y = t.y;
+        /* Retail reads child's matrix with no test for a missing child 4 (0x28EEAC). */
+        cVec_set4(&ret_, child->mtx[12], child->mtx[13], child->mtx[14], 1.0f);
+        pos.y = ret_.y;
     }
     cVec step;
-    cVec tmp;
+    cVec tmp_;                          /* the first subtraction's temporary (sp+0x30) */
 
-    cVec_set4(&t, self->mtx[12], self->mtx[13], self->mtx[14], 1.0f);
-    pos.z = t.z;
+    cVec_set4(&ret_, self->mtx[12], self->mtx[13], self->mtx[14], 1.0f);
+    pos.z = ret_.z;
 
     if ((self->unk62C & 1) == 0) {
         switch (self->emNo) {
@@ -84,10 +90,8 @@ void func_0028EDD0(cEm00 *self)
         self->unk62C |= 1;
     }
 
-    VU0_ZERO_VSUB_XYZ_MEM(&tmp, 0, &pos, &self->barPos);
-    VU0_LQC2(4, &tmp, 0);
-    VU0_SQC2_MEM(4, &t, 0);
-    len = capVu0Length(&t.x);
+    CVEC_SUB(&pos, &self->barPos);
+    len = capVu0Length(&ret_.x);
     if (!(self->unk62C & 2) && len > 0.1f) {
         self->unk62C |= 2;
     }
@@ -97,36 +101,12 @@ void func_0028EDD0(cEm00 *self)
 
         if (ease & 2) {
             cVec diff;
-            cVec tmp2;
-            /* &diff is formed before the subtract (0x28EFF0). Without it, 206 for 205. */
-            cVec *r_ = &diff;
+            cVec tmp_;                  /* this block's own temporary (sp+0x50) */
 
-            VU0_ZERO_VSUB_XYZ_MEM(&tmp2, 0, &pos, &self->barPos);
-            VU0_LQC2(4, &tmp2, 0);
-            VU0_SQC2_MEM(4, r_, 0);
-            {
-                /* 0.3 held across the scale (0x28F014). Without it, 5 words differ. */
-                float s_ = 0.3f;
-
-                VU0_LQC2(4, &diff, 0);
-                VU0_SQC2_MEM(4, &tmp2, 0);
-                VU0_VSCALE_XYZ_MEM(&tmp2, 0, s_);
-                VU0_LQC2(4, &tmp2, 0);
-                VU0_SQC2_MEM(4, &step, 0);
-            }
-            {
-                /* Both addresses bound before the add (0x28F044, 0x28F048).
-                 * Without them, 3 words differ. */
-                cVec *a_ = &self->barPos;
-                cVec *b_ = &step;
-
-                VU0_LQC2(4, a_, 0);
-                VU0_SQC2_MEM(4, &tmp2, 0);
-                VU0_VADD_XYZ_IP(&tmp2, 0, b_);
-                VU0_LQC2(4, &tmp2, 0);
-                VU0_SQC2_MEM(4, &t, 0);
-            }
-            cVec_copy3(&self->barPos, &t);
+            CVEC_INIT_SUB_AT(diff, &pos, &self->barPos);
+            CVEC_INIT_MUL_S(step, &diff, 0.3f);
+            CVEC_ADD(&self->barPos, &step);
+            cVec_copy3(&self->barPos, &ret_);
             if (len < 0.0001f) {
                 self->unk62C &= ~2;
             }
@@ -134,11 +114,11 @@ void func_0028EDD0(cEm00 *self)
     }
 
     if (self->unk614 != 0) {
-        CVEC_COPY(t, &self->barPos);
-        func_0028F5B0(self, &t);
+        CVEC_COPY(ret_, &self->barPos);
+        func_0028F5B0(self, &ret_);
     } else {
-        CVEC_COPY(t, &self->barPos);
-        func_0028F108(self, &t);
+        CVEC_COPY(ret_, &self->barPos);
+        func_0028F108(self, &ret_);
     }
 }
 

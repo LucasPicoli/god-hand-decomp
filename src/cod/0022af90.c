@@ -157,9 +157,9 @@ __attribute__((section(".text.func_0022AF90"))) void func_0022AF90(cEm00 *self)
             cObjBase_addNullSpeed((cObjBase *)s1, one);
             if (*(unsigned short *)(s1 + 0x3AC) & 1) {
                 if (*(unsigned char *)(s1 + 0x17C3) != 0) {
-                    func_0026A638(self, 1);
+                    cEm00_createHeld(self, 1);
                 } else {
-                    func_0026A638(self, 0);
+                    cEm00_createHeld(self, 0);
                 }
             }
             if (*(unsigned short *)(s1 + 0x3AC) & 2) {

@@ -62,7 +62,8 @@ void Slot2_Execute(Slot2 *self)
         func_001E7440(self->layer);
         cTaskWork_sleep(D_003C2F84->task.cur, 1);
     }
-    /* TestBit: endFlag & 1 is 2 words off (of 246); retail loads lwu (0x1E4BBC) */
+    /* TestBit: retail loads endFlag with lwu (0x1E4BBC); with endFlag & 1, 2 words differ
+     * (of 246) */
     while (!TestBit(&self->endFlag, SLOT2_END_OVER)) {
         Slot2_update(self);
         cTaskWork_sleep(D_003C2F84->task.cur, 1);

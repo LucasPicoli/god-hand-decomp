@@ -15,7 +15,7 @@
 #define SLOT2_REEL_NUM     3
 #define SLOT2_REEL_SIZE    0xE8
 #define SLOT2_BET_MAX      3         /* bet level 0..3 */
-#define SLOT2_END_OVER     0         /* endFlag bit: the game is over (0x1E4BA4) */
+#define SLOT2_END_OVER     0         /* endFlag bit: the game is over (0x1E4BBC, 0x1E4BDC) */
 
 /* Every part of the machine runs the same small state machine: a screen,
  * a step inside it and a phase inside the step. */
@@ -88,7 +88,7 @@ void InitClearStructAndSet_1E79A8(int *a0, int a1);
 
 /* The slot machine task (0x1E4970): fade in, run the game, fade back. */
 void Slot2_Execute(Slot2 *self);
-/* Per-frame update while the game runs (0x1E4920 calls it from Slot2_update). */
+/* Per-frame update: Slot2_Execute calls it (0x1E4BC0) until SLOT2_END_OVER is set. */
 void Slot2_update(Slot2 *self);
 /* Line marks: on shows the layer, lit sets the start-lit bit. */
 void Slot2_setLineMark(Slot2 *self, int on, int lit);
@@ -99,7 +99,7 @@ void func_001E6E10(Slot2 *self, int on, int lit);
 void Slot2_showMarkLayers(Slot2 *self, int all);
 /* Switch to the sub-screen camera and copy eye and at into it. */
 void func_001E6870(Slot2 *self, float *eye, float *at);
-/* Switch back to the player camera. Retail passes self (0x1E4CB4). */
+/* Switch back to the player camera. self is not read; Slot2_Execute passes it (0x1E4CB4). */
 void func_001E6910(Slot2 *self);
 
 #endif

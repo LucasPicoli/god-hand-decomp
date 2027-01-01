@@ -1,14 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-
-extern int func_001377E8(void *a0, void *a1, void *a2, float a3, void *a4);
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
-
-
+#include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/capVu0.h"
@@ -33,8 +24,9 @@ void func_002ADF50(char *self, void *a1, float a2)
                 continue;
             }
             VU0_SQC2_VF0(buf, 0x0);
-            if (func_001377E8(*(void **)(p + 0x0), *(void **)(p + 0x4), a1, a2,
-                              buf) == 0) {
+            /* (cVec *): buf is raw stack bytes; its first vector takes the point of contact. */
+            if (cCollisionSolid_segmentHitsSphere(*(void **)(p + 0x0), *(void **)(p + 0x4), a1, a2,
+                                                  (cVec *)buf) == 0) {
                 continue;
             }
             VU0_LQC2(4, buf, 0x0);

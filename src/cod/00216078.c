@@ -184,7 +184,7 @@ void cEm00_moveFallSlide(void *a0)
             *(int *)(s1 + 0x5F8) = 0;
             rv = func_0026AA30((cEm00 *)s1, 0x365);
             if (rv != 0) {
-                func_0026B240((cEm00 *)s1, rv, 0x365, 10);
+                cEm00_throwWeaponAtPlayer((cEm00 *)s1, rv, 0x365, 10);
             }
         }
     } else {
@@ -195,7 +195,7 @@ void cEm00_moveFallSlide(void *a0)
             *(int *)(s1 + 0x5FC) = 0;
             rv = func_0026AA30((cEm00 *)s1, 0x365);
             if (rv != 0) {
-                func_0026B240((cEm00 *)s1, rv, 0x365, 0x10);
+                cEm00_throwWeaponAtPlayer((cEm00 *)s1, rv, 0x365, 0x10);
             }
         }
     } else {

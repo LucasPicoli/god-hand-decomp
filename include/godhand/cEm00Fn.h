@@ -31,8 +31,9 @@ void func_0027DB20(cGameObj *obj, unsigned int mode);
 void func_00271298(cEm00 *self);
 /* Create an object of kind at self's position; 0 for a kind it doesn't make or on failure. */
 char *func_0026AA30(cEm00 *self, int kind);
-/* Hand obj, of kind id, to self (assembly). */
-void func_0026B240(cEm00 *self, void *obj, int id, int arg);
+/* Throw weapon obj at the player from the enemy's child idx. type, obj's CreateObj kind, isn't
+ * read. */
+void cEm00_throwWeaponAtPlayer(cEm00 *self, void *obj, int type, int idx);
 /* Set keepPos to pos. */
 void func_0026E7A8(cEm00 *self, const cVec *pos);
 

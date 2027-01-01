@@ -4752,6 +4752,7 @@
 !include/godhand/iopReq.h
 !include/godhand/libgraph.h
 !include/godhand/MpsDec.h
+!include/godhand/MpvDelim.h
 !include/godhand/MpvHandle.h
 !include/godhand/MpvPicAtr.h
 !include/godhand/criSjIf.h

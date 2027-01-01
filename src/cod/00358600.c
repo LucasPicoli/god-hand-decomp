@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sfdSys.h"
+#include "godhand/sftim.h"
 
 extern void sfply_InitFlowCnt(int *a0);
 

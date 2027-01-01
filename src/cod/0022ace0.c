@@ -69,9 +69,9 @@ __attribute__((section(".text.func_0022ACE0"))) void func_0022ACE0(cEm00 *self)
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (self->seqFlags & 1) {
                 if (self->unk17C3 != 0) {
-                    func_0026A638(self, 1);
+                    cEm00_createHeld(self, 1);
                 } else {
-                    func_0026A638(self, 0);
+                    cEm00_createHeld(self, 0);
                 }
             }
             if (self->seqFlags & 2) {

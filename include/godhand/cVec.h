@@ -225,7 +225,8 @@
     }
 
 
-/* d = the unit vector of *a, through tmp_ and ret_; needs sceVu0.h (cVec_unitOf; func_00275668) */
+/* d = the unit vector of *a, through tmp_ and ret_; needs sceVu0.h (cVec_unitOf;
+ * cEm00_lowerOnSlope) */
 #define CVEC_SET_UNIT(d, a)                                     \
     {                                                           \
         cVec *a_ = (a);                                         \

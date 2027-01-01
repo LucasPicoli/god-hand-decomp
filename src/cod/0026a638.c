@@ -20,7 +20,8 @@ static __inline__ long inRange(int v, int lo, int hi)
 }
 
 /* Child idx of b, or 0 when it is out of range. Retail stores the count and never
- * reads it back (0x26A6F8). The helper is our guess. */
+ * reads it back (0x26A6F8). The helper is our guess; cOmBase_childAtRangeFrame is the
+ * same one for C++ units. */
 static __inline__ cParts *childAtRange(cOmBase *b, int *frame, int idx)
 {
     int n = b->partNum;
@@ -33,12 +34,12 @@ static __inline__ cParts *childAtRange(cOmBase *b, int *frame, int idx)
 }
 
 /* Create the object held in hand slot no: slot 1 on part 16, slot 0 on part 10. */
-__attribute__((section(".text.func_0026A638")))
-void func_0026A638(cEm00 *self, int no)
+__attribute__((section(".text.cEm00_createHeld")))
+void cEm00_createHeld(cEm00 *self, int no)
 {
     cVec ofs;
     cVec rot;
-    int frame[3];
+    int frame[3];                       /* childAtRange's dead count store (0x26A6F8) */
     int part;
     cParts *hand;
     cOm60 *obj;
@@ -63,16 +64,11 @@ void func_0026A638(cEm00 *self, int no)
     switch (no) {
     default:
     case 0:
-        ofs.x = -0.1f;
-        /* y and z in both arms: with them after the switch, 11 words differ (of 127). */
-        ofs.y = -0.2f;
-        ofs.z = -0.05f;
+        vec3_set(&ofs.x, -0.1f, -0.2f, -0.05f);
         part = 10;
         break;
     case 1:
-        ofs.x = 0.1f;
-        ofs.y = -0.2f;
-        ofs.z = -0.05f;
+        vec3_set(&ofs.x, 0.1f, -0.2f, -0.05f);
         part = 16;
         break;
     }
@@ -90,15 +86,14 @@ void func_0026A638(cEm00 *self, int no)
     if (obj == 0) {
         return;
     }
+    /* (char *): initial is called on obj moved by initialDelta bytes (0x26A754, 0x26A758). */
     cGameObj_vt(&obj->base)->initial((char *)obj + cGameObj_vt(&obj->base)->initialDelta);
     cVec_copy3(obj->base.pos, hand->pos);
     cVec_copy3(&obj->base.posA, obj->base.pos);
     /* vec3_set: with the three field stores, 126 for 127 instructions. */
     vec3_set(&obj->base.rot.x, 0.0f, 0.0f, 0.0f);
     SetEntryParams_1B1928(obj, 1, GetSeqSEBase(self) + 0x11);
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
+    vec3_set(&rot.x, 0.0f, 0.0f, 0.0f);
     /* (int): func_001B15C8 takes the parent as int. */
     func_001B15C8(obj, (int)self, part, &ofs.x, &rot.x);
     self->unk1714 = 150.0f;

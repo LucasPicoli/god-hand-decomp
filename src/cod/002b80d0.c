@@ -11,11 +11,12 @@ __attribute__((section(".text.cObjSimple_SwingLimb")))
 void cObjSimple_SwingLimb(cObjSimple *self, unsigned int limb, float lean, float swing)
 {
     cVec ang;
-    int frame[3];
+    int frame[3];                       /* cOmBase_childAtIdx's dead count store (0x2B8128) */
 
     CVEC_ZERO(ang);
     if (limb < 8) {
-        /* cOmBase_childAtIdx takes a cOmBase *; it reads partNum and children */
+        /* (cOmBase *): the helper takes one. cObjSimple has partNum (0x2B4) and children (0x278)
+         * at the same offsets (0x2B8118, 0x2B813C). */
         cParts *part = cOmBase_childAtIdx((cOmBase *)self, frame, D_003C2560[limb]);
 
         if (part != 0) {

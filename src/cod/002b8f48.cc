@@ -380,8 +380,8 @@ void func_002B8F48(cCollisionManager *self)
                                             SHAPE_CALL(first, getHeight), colPos(second));
                 break;
             case 19:
-                hit = func_002BD4B0(colMtx(first), SHAPE_VEC(first), colMtx(second),
-                                    SHAPE_VEC(second));
+                hit = cCollisionSolid_boxCornersOverlap(colMtx(first), SHAPE_VEC(first),
+                                                        colMtx(second), SHAPE_VEC(second));
                 break;
             case 20:
                 hit = func_002BD6A8(colMtx(first), SHAPE_VEC(first), colMtx(second),
