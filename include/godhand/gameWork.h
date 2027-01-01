@@ -10,6 +10,14 @@
 #include "godhand/libgraph.h"
 
 #define GAMEWORK_HIDE_UI_BIT    3           /* flags: the displays draw nothing */
+#define GAMEWORK_RESET_HOLD     0x00004000  /* flags: set at boot (0x30B6B0) and while
+                                             * func_0030D5C8 runs (0x30D5DC, cleared at
+                                             * 0x30D898); the main loop skips the reset
+                                             * while it is set (0x30AF90) */
+#define GAMEWORK_SOFT_RESET     0x00008000  /* flags: cE3_runDemo sets it when the demo ends
+                                             * (0x201E64); the main loop restarts when it
+                                             * is set and GAMEWORK_RESET_HOLD is clear
+                                             * (0x30AF88, 0x30AF90) */
 #define GAMEWORK_PLAYER_READY   0x00010000  /* flags: the player object exists */
 #define GAMEWORK_SKIP_PKT_1_3   0x02000000  /* flags: packets 1-3 left out of the chain */
 #define GAMEWORK_IN_INTERRUPT   0x20000000  /* flags: flush with iFlushCache */
@@ -71,13 +79,14 @@ typedef struct GameWork {
     EffDataHdr *effData;        /* 0x550 effect data file */
     void *sysData;              /* 0x554 system data file */
     void *langData;             /* 0x558 language data file */
-    char pad55C[0x564 - 0x55C];
+    float frameStep;            /* 0x55C 1.0 at 30 FPS, 0.5 at 60 (0x30AEEC, 0x30AF14) */
+    int unk560;                 /* 0x560 4 at 30 FPS, 2 at 60 (0x30AEF0, 0x30AF18) */
     int frameShift;             /* 0x564 0 at 30 FPS, 1 at 60: frame counts shift left by it */
-    char pad568;
+    unsigned char frameRate;    /* 0x568 30 or 60 (0x30AEF4, 0x30AF10) */
     unsigned char unk569;       /* 0x569 */
     char pad56A[2];
     int language;               /* 0x56C */
-    char pad570[0x574 - 0x570];
+    int frameWait;              /* 0x570 ticks the main loop waits for before a frame (0x30AD80) */
     float timeScale;            /* 0x574 speed multiplier, 1.0 at boot */
     int mode;                   /* 0x578 1 = PAL */
     int unk57C;                 /* 0x57C */
@@ -121,12 +130,19 @@ typedef struct GameWork {
     int unk5F8;                 /* 0x5F8 */
     void *unk5FC;               /* 0x5FC the stage's "T3L" or "TM3" data, set by func_0031D1B0 */
     unsigned char pairNum;      /* 0x600 entries used in D_007558A8 */
-    char pad601[0x60C - 0x601];
+    char pad601[0x604 - 0x601];
+    float frameRand;            /* 0x604 a random float in [-1, 1), new each frame (0x30B020) */
+    char pad608[0x60C - 0x608];
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
     char pad610[0x620 - 0x610];
 } GameWork;                     /* 0x620 */
 typedef char GameWork_effData_check[(int)&((GameWork *)0)->effData == 0x550 ? 1 : -1];
+typedef char GameWork_frameStep_check[(int)&((GameWork *)0)->frameStep == 0x55C ? 1 : -1];
+typedef char GameWork_unk560_check[(int)&((GameWork *)0)->unk560 == 0x560 ? 1 : -1];
+typedef char GameWork_frameRate_check[(int)&((GameWork *)0)->frameRate == 0x568 ? 1 : -1];
+typedef char GameWork_frameWait_check[(int)&((GameWork *)0)->frameWait == 0x570 ? 1 : -1];
 typedef char GameWork_unk58C_check[(int)&((GameWork *)0)->unk58C == 0x58C ? 1 : -1];
+typedef char GameWork_frameRand_check[(int)&((GameWork *)0)->frameRand == 0x604 ? 1 : -1];
 
 extern GameWork D_007474A0;
 extern unsigned short D_00747A50;       /* its room, under its own symbol */
@@ -230,6 +246,9 @@ extern int D_00747A78;          /* GameWork.flags5D8 under its own symbol */
 #define SYS_NO_LINES    0x40000000
 
 /* Bits of flags5D8 (D_00747A78). */
+/* While set, func_0030B870 draws the opaque pass only, in a fixed colour (0x30BA6C,
+ * 0x30C07C), and the PAL main loop skips func_0030DAD8 (0x30AFE4, 0x30AFE8). */
+#define GAMEFLAG_OPAQUE_ONLY    0x00008000
 #define GAMEFLAG_HOLD           0x08000000  /* set with the lock bits by SysFlags_saveAndFreeze, the sub screen, cutscenes and events */
 /* While set, SetEffect starts nothing (0x30656C), MoveEffect skips MoveEmitter and MoveEsp
  * (0x30F25C) and PartObj_refresh does nothing (0x2B886C). */
@@ -244,6 +263,11 @@ typedef struct DmaPkt {
 typedef struct DmaPktSet {
     DmaPkt pkt[11][2];
 } DmaPktSet;
+
+/* Link this frame's packets into set (0031a300.c). */
+void func_0031A338(DmaPktSet *set);
+/* Flush the cache, wait for the GS path, and kick VIF1 from tbl (0031a300.c). */
+void func_0031A538(int *tbl);
 
 #include "godhand/cTaskWork.h"
 

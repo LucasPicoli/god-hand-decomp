@@ -23,7 +23,7 @@ void func_0030D5C8(void) {
 
     {
         int a = D_00747A24;
-        a |= 0x4000;
+        a |= GAMEWORK_RESET_HOLD;
         D_00747A24 = a;
         if ((a & 0x40000) == 0) {
             cSnd_LoadStartupBanks(&D_005FEE00);
@@ -97,7 +97,7 @@ void func_0030D5C8(void) {
     }
     v = D_00747A24;
     v |= 0x10400;
-    v &= ~0x4000;
+    v &= ~GAMEWORK_RESET_HOLD;
     D_00747A24 = v;
     cTaskWork_exit(D_00752C00.cur);
 }

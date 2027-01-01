@@ -42,5 +42,7 @@ extern void classFADE_start(classFADE *self, unsigned int kind, unsigned int sta
 extern void classFADE_kill(classFADE *self);
 extern int classFADE_status(classFADE *self);
 extern void classFADE_setOt(classFADE *self, int ot, int pri);
+/* Step the fade (0x307388). */
+void func_00307388(classFADE *self);
 
 #endif

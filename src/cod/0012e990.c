@@ -7,6 +7,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/newlibString.h"
 #include "godhand/debugPrint.h"
+#include "godhand/texBank.h"
 
 extern void func_002D9458(void *dst, void *src);
 extern void *sceSifAllocIopHeap(int size);

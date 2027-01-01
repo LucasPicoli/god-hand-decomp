@@ -160,6 +160,10 @@ int cMovie_isIdle(cMovie *self);
 void MoviePool_init(cMovie *self);
 /* Finish the movie library's effect pass (mwPlyFinishSfdFx). self is not read. */
 void func_002B4A30(cMovie *self);
+/* Run one movie-library pass while a track is busy (002b4bc0.c). */
+void func_002B4BC0(cMovie *self);
+/* Step every movie track (0x2B4A50). */
+void func_002B4A50(cMovie *self);
 
 /* Set to 1 when a movie starts (sw at 0x2B4CFC); the vblank handler, func_0030B148, reads and
  * clears it, so it is volatile. */

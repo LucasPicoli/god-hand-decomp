@@ -4,6 +4,9 @@
 
 extern char D_004664A0[];               /* the bank */
 
+/* Print the bank's debug counts (0012e990.c). */
+void func_00150AA8(char *self);
+
 /* One texture's TEX0 value, one copy for each half of the double buffers. */
 typedef struct TexBuf {
     long buf[2];

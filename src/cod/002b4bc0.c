@@ -1,8 +1,10 @@
+#include "godhand/cMovie.h"
+
 extern int Forward325F20_3466A8(void *);
 
 __attribute__((section(".text.func_002B4BC0")))
-void func_002B4BC0(unsigned char *object)
+void func_002B4BC0(cMovie *self)
 {
-    if (object[0x14] != 0)
-        Forward325F20_3466A8(object);
+    if (self->unk14 != 0)
+        Forward325F20_3466A8(self);
 }
