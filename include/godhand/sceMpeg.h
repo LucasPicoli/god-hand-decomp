@@ -268,6 +268,8 @@ typedef char MpegCbData_size_check[sizeof(MpegCbData) == 0x20 ? 1 : -1];
 
 /* Set up mp over size bytes at work; 0 when they are too few or misaligned. */
 int sceMpegCreate(sceMpeg *mp, unsigned char *work, int size);
+/* Call func with data for callback type cbid; returns the function it replaces. */
+MpegCbFunc sceMpegAddCallback(sceMpeg *mp, int cbid, MpegCbFunc func, void *data);
 /* Set pool up over size bytes at base. */
 void func_0039ADA8(MpegPool *pool, unsigned int base, unsigned int size);
 /* Set pool->start to pool->cur; returns it. */

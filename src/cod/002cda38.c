@@ -4,8 +4,6 @@
 #include "godhand/sftim.h"
 #include "godhand/sfbufCnt.h"
 
-extern int func_0034C2D0(void *, int, void *, int);
-
 __attribute__((section(".text.SFMPVP_IsSceMpegUsed")))
 int SFMPVP_IsSceMpegUsed(SftimHn *hn) {
     return hn->mpv.work->vid.ctl.state != 0;

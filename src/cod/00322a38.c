@@ -5,8 +5,6 @@
 #include "godhand/adxPly.h"
 #include "godhand/sfdSys.h"
 
-extern void UTY_MemcpyByte(int, int, int);
-extern char D_00766C28[];
 extern void func_0036D7E0(int);
 extern char D_003F2048[];
 extern void func_0032A6D0(int);
@@ -21,7 +19,10 @@ __attribute__((section(".text.func_0034B9E0")))
 void func_0034B9E0(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000a01); }
 
 __attribute__((section(".text.sfmpvp_RestoreMpvp")))
-void sfmpvp_RestoreMpvp(int a0, int a1, int a2) { UTY_MemcpyByte(((*(int *)((char *)a0 + 0x1fc0)) + 0x1150), D_00766C28, 0x48); }
+void sfmpvp_RestoreMpvp(SftimHn *hn)
+{
+    UTY_MemcpyByte(&hn->mpv.work->vid.mpeg, &D_00766C28, sizeof(sceMpeg));
+}
 
 __attribute__((section(".text.func_0034E048")))
 void func_0034E048(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000501); }
@@ -106,7 +107,10 @@ __attribute__((section(".text.func_0034E068")))
 void func_0034E068(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000501); }
 
 __attribute__((section(".text.sfmpvp_SaveMpvp")))
-void sfmpvp_SaveMpvp(int a0, int a1, int a2) { UTY_MemcpyByte(D_00766C28, ((*(int *)((char *)a0 + 0x1fc0)) + 0x1150), 0x48); }
+void sfmpvp_SaveMpvp(SftimHn *hn)
+{
+    UTY_MemcpyByte(&D_00766C28, &hn->mpv.work->vid.mpeg, sizeof(sceMpeg));
+}
 
 __attribute__((section(".text.func_00354DE8")))
 void func_00354DE8(int a0, int a1) { SFLIB_SetErr((SftimHn *)a0, 0xff000f0d); }

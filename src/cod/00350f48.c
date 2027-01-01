@@ -12,10 +12,10 @@
  * flags is also the search's out word: retail passes the address flags was saved at (0x350F6C,
  * 0x3510C8). */
 __attribute__((section(".text.sfmpv_NeedSafeDlmRefresh")))
-int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, char *ptr)
+int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, Sint8 *ptr)
 {
     unsigned char code[4];
-    char *found;
+    Sint8 *found;
     int n;
 
     if (ptr == 0)

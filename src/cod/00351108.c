@@ -3,7 +3,7 @@
 #include "godhand/Sfd.h"
 
 __attribute__((section(".text.sfmpv_CalcDistance")))
-int sfmpv_CalcDistance(SfdRbSpan *r, char *p)
+int sfmpv_CalcDistance(SfdRbSpan *r, Sint8 *p)
 {
     int d;
     if (p >= r->ptr0 && p < r->ptr0 + r->len0) {

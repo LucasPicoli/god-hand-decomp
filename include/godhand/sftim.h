@@ -111,7 +111,12 @@ typedef struct SftimWork {
     char unk28C[0x2A8 - 0x28C];
     int vsync;                  /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs */
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
-    char unk2B0[0x2D4 - 0x2B0];
+    char unk2B0[0x2CC - 0x2B0];
+    /* 0x2CC the time since take-off, in the units of vsync: below 0 until sftim_IsTakeOffExecTime
+     * first asks. Volatile, because the vblank handler adds to it (0x35A74C) and a reader loads it
+     * again for its second use (0x35B868, 0x35B888). */
+    volatile int takeOffTime;
+    char unk2D0[0x2D4 - 0x2D0];
     void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
     int lastPos;                /* 0x2D8 last position read, -5 before the first */
     int total;                  /* 0x2DC running total of positions read */
@@ -388,6 +393,21 @@ typedef char SfdVidBlock_mpeg_check[((int)&((SfdVidBlock *)0)->mpeg == 0x28) ? 1
 typedef char SfdVidBlock_vi_check[((int)&((SfdVidBlock *)0)->vi == 0x70) ? 1 : -1];
 typedef char SfdVidBlock_size_check[(sizeof(SfdVidBlock) == 0xD0) ? 1 : -1];
 
+/* libmpeg's callbacks, by the numbers func_003563B8 registers them under (0x3564CC to 0x35651C). */
+typedef enum SfdMpegCbType {
+    SFD_MPEG_CB_NONE = -1,
+    SFD_MPEG_CB_ERROR,          /* mpegError */
+    SFD_MPEG_CB_NODATA,         /* mpegNodata */
+    SFD_MPEG_CB_STOPDMA,        /* func_00356790 */
+    SFD_MPEG_CB_RESTARTDMA      /* func_003567B8 */
+} SfdMpegCbType;
+
+/* What mpegError was last called with: the first 8 bytes of the callback's data (0x356628). */
+typedef struct SfdMpegErr {
+    SfdMpegCbType type;         /* 0x0 SFD_MPEG_CB_NONE after setup (0x35657C) */
+    char *msg;                  /* 0x4 the error message, which func_003565D0 returns */
+} SfdMpegErr;
+
 typedef struct SfdWork {
     struct MpvHandle *dec;      /* 0x000 */
     SfdFrmCfg cfg;              /* 0x004 */
@@ -421,15 +441,12 @@ typedef struct SfdWork {
     char unk111C[0x1120 - 0x111C];
     long time;                  /* 0x1120 */
     SfdVidBlock vid;            /* 0x1128 */
-    /* 0x11F8 what mpegError was last called with (0x356628): the callback's number, which is 0 for
-     * an error (0x3564CC), or -1 after setup (0x35657C) */
-    int cbType;
-    char *errMsg;               /* 0x11FC the error message, which func_003565D0 returns */
+    SfdMpegErr err;             /* 0x11F8 */
 } SfdWork;
 /* The handle has it at 0x23A8 (0x354670, 0x354684), and its next member at 0x35A8 (0x34AC88). */
 typedef char SfdWork_size_check[(sizeof(SfdWork) == 0x1200) ? 1 : -1];
 typedef char SfdWork_vid_check[((int)&((SfdWork *)0)->vid == 0x1128) ? 1 : -1];
-typedef char SfdWork_cbType_check[((int)&((SfdWork *)0)->cbType == 0x11F8) ? 1 : -1];
+typedef char SfdWork_err_check[((int)&((SfdWork *)0)->err == 0x11F8) ? 1 : -1];
 
 /* The info SFMPV_GetRead gives for a picture. */
 typedef struct SfdFrmInf {
@@ -472,20 +489,22 @@ typedef struct SfdAdxtPara {
 } SfdAdxtPara;
 typedef char SfdAdxtPara_size_check[(sizeof(SfdAdxtPara) == 0x1C) ? 1 : -1];
 
-/* The callback table the ADXT side installs. */
+/* The callback table the ADXT side installs (SFADXT_Create, 0x34AD5C). The handles are void *, as
+ * are SfdAdxt.adxt, SfdAdxt.sj, SftimHn.cb and AdxPly.rna: retail loads rna (0x34AD64) only after
+ * the stores of the other three, so it took them for one type. */
 typedef struct SfCbTbl {
-    int id;                     /* 0x00 */
+    void *rna;                  /* 0x00 the ADXT handle's RNA output (0x34AD64) */
     void *fn04;                 /* 0x04 */
     void *fn08;                 /* 0x08 */
     void *fn0C;                 /* 0x0C */
     void *fn10;                 /* 0x10 */
-    void *fn14;                 /* 0x14 */
+    void (*setSpeed)(struct SftimHn *hn, int speed); /* 0x14 SFADXT_SetSpeed */
 } SfCbTbl;
 
 /* The ADXT side of the handle, its record at 0x35A8. */
 typedef struct SfdAdxt {
     void *adxt;                 /* 0x00 the ADXT handle */
-    SjObj *sj;                  /* 0x04 its stream joint */
+    void *sj;                   /* 0x04 its stream joint, an SjObj */
     SfdAdxtPara para;           /* 0x08 what it was created with */
     int f24;                    /* 0x24 */
     int f28;                    /* 0x28 */
@@ -599,7 +618,7 @@ typedef struct SftimHn {
     char unk2040[0x20D8 - 0x2040];
     int vomCh;                  /* 0x20D8 track the video output reads */
     char unk20DC[0x2114 - 0x20DC];
-    SfCbTbl *cb;                /* 0x2114 */
+    void *cb;                   /* 0x2114 the audio output's callbacks, an SfCbTbl */
     int unk2118;
     int aomCh;                  /* 0x211C track the audio output reads */
     char unk2120[0x2150 - 0x2120];
@@ -613,7 +632,7 @@ typedef struct SftimHn {
     void (*readCb)(void *obj, char *ptr, int len);  /* 0x37A0 */
     void *readCbObj;            /* 0x37A4 */
     int readPos;                /* 0x37A8 */
-    char *lastRead;             /* 0x37AC */
+    Sint8 *lastRead;            /* 0x37AC start of the last data offered to readCb (0x34E43C) */
 } SftimHn;
 typedef char SftimHn_dirty_check[((int)&((SftimHn *)0)->dirty == 0x44) ? 1 : -1];
 typedef char SftimHn_hdr_check[((int)&((SftimHn *)0)->hdr == 0x78) ? 1 : -1];
@@ -646,6 +665,18 @@ extern int SfdTrack_callIfIdle(SftimHn *hn, int trno, int arg1, int arg2);
 
 
 /* The ADXT stage (sfadxt_*). */
+/* Takes the handle's ADXT parameters into ax; 0, or an error when no buffer was given. */
+extern int sfadxt_InitInf(SftimHn *hn, SfdAdxt *ax);
+/* A new ADXT handle for these parameters, or 0. */
+extern void *sfadxt_CreateEx(SfdAdxtPara *para);
+extern void sfadxt_WaitStart(void *hn, int sw);
+extern void sfadxt_SetTimeFn(void *hn);
+/* What SFADXT_Create puts in SfCbTbl. */
+extern void func_00349BA8(int hn);
+extern void func_00349BC8(int hn);
+extern void func_00349BE8(int hn, int vol);
+extern void func_00349C08(int hn);
+extern void SFADXT_SetSpeed(SftimHn *hn, int speed);
 extern int sfadxt_RingGetRead(SftimHn *hn, Sint8 **data, Sint32 *len);
 extern int sfadxt_RingAddRead(SftimHn *hn, int len);
 extern void sfadxt_UpdateFlowCnt(SftimHn *hn);
@@ -713,6 +744,8 @@ extern void sfmpv_NextTc(SftimTc *src, SftimTc *dst);
  * 90000, or -1 while it is unset; stores the last PTS and result in D_003EE308
  * and D_003EE310 and never reads them back. */
 extern int SFTIM_GetAudioStartSample(SftimWork *tim, int sfreq);
+/* Whether the vblank handler should advance tim->takeOffTime. */
+extern int sftim_IsVbinStIncre(SftimHn *hn, SftimWork *tim);
 extern int GetArrayElemA0C_35A1C8(void *hn, int idx);      /* SFSET_GetCond */
 extern int SFLIB_SetErr(SftimHn *hn, int code);
 extern int SFHDS_GetMuxVerNum(void *hn);
@@ -770,6 +803,21 @@ extern void SFMPVP_Flush(SftimHn *hn, int arg);
 /* Searches the next len bytes of the video stream for picture start codes, which it counts, and
  * sequence end codes, which flush the video input buffer unless the handle skips them. */
 extern void SFMPVP_SearchPsc(SftimHn *hn, Sint8 *buf, int len);
+/* Set up the MPEG decoder and the video input buffer of hn's work area. */
+extern void func_003563B8(SftimHn *hn);
+/* The callbacks it registers with libmpeg. */
+extern int mpegError(void *mp, void *cb, SftimHn *hn);
+extern int mpegNodata(void *mp, MpegCbData *cb, SftimHn *hn);
+extern int func_00356790(int mp, int cb, SftimHn *hn);
+extern int func_003567B8(int mp, int cb, SftimHn *hn);
+/* Keep hn's decoder object in D_00766C28 (0x356878), and copy it back from there. */
+extern sceMpeg D_00766C28;
+extern void sfmpvp_SaveMpvp(SftimHn *hn);
+extern void sfmpvp_RestoreMpvp(SftimHn *hn);
+/* Set b up: nblk 2 KB blocks at base, its DMA tags at tagp, and nent entries at ent. */
+extern int viBufCreate(ViBuf *b, unsigned char *base, void *tagp, int nblk, void *ent, int nent);
+/* Stop the DMA that feeds b. */
+extern int viBufStopDMA(ViBuf *b);
 /* Queue b's whole 2 KB blocks for DMA; 0 when b isn't active, else 1. */
 extern int viBufAddDMA(ViBuf *b);
 /* Empty b and set its DMA tags up again. */

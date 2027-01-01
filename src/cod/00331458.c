@@ -2,7 +2,6 @@
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
 
-extern void func_003312B8(void);
 extern void srd_wait_dvd(IopReq *r);
 extern void srd_wait_hst(IopReq *r);
 

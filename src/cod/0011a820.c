@@ -113,13 +113,13 @@ int EspAnim_step(EspAnim *self) {
 
 /* Starts a clip on a free track: copies its name, loads it, looks the entry up and starts (or loops) the stream. Returns 1 on success. */
 __attribute__((section(".text.cMovieTrack_start")))
-int cMovieTrack_start(cMovieTrack *track, const char **clip) {
+int cMovieTrack_start(cMovieTrack *track, cMovieClip *clip) {
     char *name;
     int found;
 
     if (cMovieTrack_inUse(track) == 1) return 0;
     name = MOVIE_TRACK_NAME(track);
-    func_003A57C4(name, *clip);
+    func_003A57C4(name, clip->name);
     if (func_002D3C78(track, clip) == 0) {
         FreeResourceNode_2D3710(track);
         return 0;

@@ -61,11 +61,11 @@ void SFHDS_ReprocessHdr(SftimHn *hn) {
 }
 
 __attribute__((section(".text.mpegError")))
-int mpegError(int a0, void *a1, int a2) {
+int mpegError(void *mp, void *cb, SftimHn *hn) {
     D_00766C70 = 1;
-    memcpy(D_00766C78, a1, 8);
-    memcpy((void *)(*(int *)((char *)a2 + 0x1FC0) + 0x11F8), a1, 8);
-    SFLIB_SetErr((void *)a2, 0xFF000F40);
+    memcpy(D_00766C78, cb, sizeof(SfdMpegErr));
+    memcpy(&hn->mpv.work->err, cb, sizeof(SfdMpegErr));
+    SFLIB_SetErr(hn, 0xFF000F40);
     return 1;
 }
 

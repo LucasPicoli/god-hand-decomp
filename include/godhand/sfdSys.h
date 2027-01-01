@@ -36,6 +36,7 @@ typedef struct SfdSys {
 extern SfdSys D_003EE0C0;
 extern char D_00459760[];
 extern char D_003EE280[];
+extern void UTY_MemcpyByte(void *dst, const void *src, unsigned int n);
 extern void UTY_MemsetDword(void *dst, int val, unsigned int n);
 extern void *MEM_Copy(void *dst, const void *src, int n);
 extern void Obj34D8_Thunk_DD58(SfdErrSlot *slot);

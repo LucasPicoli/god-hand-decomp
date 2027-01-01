@@ -48,7 +48,10 @@ typedef struct cMovieTrack {
     char *cell18;                       /* 0x18 the pixels of the current frame */
     short w;                            /* 0x1C picture size */
     short h;                            /* 0x1E */
-    char unk20[8];
+    short unk20;                        /* 0x20 the clip's unk08 (0x2D3CA4) */
+    short unk22;                        /* 0x22 the clip's unk0A (0x2D3CAC) */
+    short scrW;                         /* 0x24 screen size (0x2D3CB4) */
+    short scrH;                         /* 0x26 (0x2D3CBC) */
     int f28;                            /* 0x28 0x31 enables the luminance effect */
     int f2C;                            /* 0x2C */
     int f30;                            /* 0x30 1 also needs an output image */
@@ -195,6 +198,11 @@ typedef struct cMovieClip {
 extern cMovieClip D_005E7BF0[];
 extern cMovieClip D_005E7D10[];
 
+/* Copy the clip's settings into the track and set its player up; 1, or 0 when that fails. */
+int func_002D3C78(cMovieTrack *track, cMovieClip *clip);
+/* Allocate the track's buffers and create its player; 0 when the player can't be made. */
+int func_002D3D88(cMovieTrack *track);
+
 /* Copy one 16x16 block of 32-bit pixels from src to dst, in an image width pixels wide. */
 void func_002D4C20(cMovieTrack *track, int dst, int src, int width);
 /* Wait for the DMA channel chosen in D_PCR; track is not read. */
@@ -204,8 +212,8 @@ void func_002D4DA0(cMovieTrack *track);
 int func_002B4F38(cMovie *self);
 /* The next movie handle from count (0x10), skipping 0. */
 int func_002B4F78(cMovie *self);
-/* Start the clip (its name is the first word) on track; 1 on success. */
-int cMovieTrack_start(cMovieTrack *track, const char **clip);
+/* Start the clip on track; 1 on success. */
+int cMovieTrack_start(cMovieTrack *track, cMovieClip *clip);
 
 typedef char cMovieTrack_size_check[(sizeof(cMovieTrack) == 0xAC) ? 1 : -1];
 typedef char cMovie_size_check[(sizeof(cMovie) == 0x21C) ? 1 : -1];

@@ -22,7 +22,6 @@ extern void func_00368E80(void);
 extern void func_0036CCF0(void);
 extern int func_0036CD18(int);
 extern void sfxalp_InitLibWork(void);
-extern int func_0034C2D0(void *a0, int a1, void *a2, int a3);
 extern void func_0036CD48(void *a0);
 extern void SFD_SetOutVol(SftimHn *hn, int a1);
 

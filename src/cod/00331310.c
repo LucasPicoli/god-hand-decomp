@@ -3,7 +3,6 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernelFn.h"
 extern int func_00331E70(int handle, int mode, int *busy);
-extern void func_003312B8(void);
 
 __attribute__((section(".text.srd_wait_hst")))
 void srd_wait_hst(IopReq *req)
