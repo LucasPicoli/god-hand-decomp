@@ -20,29 +20,29 @@ __attribute__((section(".text.func_0011D198")))
 void func_0011D198(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s0;
-    char *p;
-    char *q;
+    cEm00 *s0;
+    cVec *p;
+    cVec *q;
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
-    s0 = *(char **)((char *)s1 + 0x694);
+    s0 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
     case 0:
     {
-        float buf[4];
+        cVec buf;
         float z;
 
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        buf[1] = 0.0f;
-        z = buf[1];
-        buf[0] = -0.4165f;
-        buf[2] = 1.1225f;
-        buf[3] = 1.0f;
-        func_001299F0(s1, s0, buf, 0, z);
+        buf.y = 0.0f;
+        z = buf.y;
+        buf.x = -0.4165f;
+        buf.z = 1.1225f;
+        buf.w = 1.0f;
+        func_001299F0(s1, s0, &buf, 0, z);
         cEm00_GetPlMotion(s0, 0x10, z, z);
         *(short *)((char *)s1 + 0x56E) = 0xF;
         *(int *)((char *)s1 + 0x15B0) = 1;
@@ -57,9 +57,9 @@ void func_0011D198(void *a0)
         if (*(short *)((char *)s1 + 0x56E) == 0 || s0 == 0)
             goto join;
         (*(short *)((char *)s1 + 0x56E))--;
-        p = *(char **)((char *)s1 + 0xF0);
+        p = s1->pos;
     
-        q = s0 + 0x550;
+        q = &s0->vel;
         VU0_VADD_XYZ_IP(p, 0, q);
     join:
         func_00124EC0(s1);
@@ -80,7 +80,7 @@ void func_0011D198(void *a0)
             if (*(int *)((char *)s1 + 0x15B0) != 0) {
                 *(int *)((char *)s1 + 0x15B0) = 0;
                 if (s0 != 0) {
-                    func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 8.0f));
+                    func_0012C0F8(s1, (int)(s0->unk76C * 8.0f));
                 }
                 func_0012C348(s1, 0);
             }
@@ -91,7 +91,7 @@ void func_0011D198(void *a0)
             if (*(int *)((char *)s1 + 0x15B4) != 0) {
                 *(int *)((char *)s1 + 0x15B4) = 0;
                 if (s0 != 0) {
-                    func_0012C0F8(s1, (int)(*(float *)(s0 + 0x76C) * 16.0f));
+                    func_0012C0F8(s1, (int)(s0->unk76C * 16.0f));
                 }
                 if (s1->hp <= 0) {
                     cSnd *g = &D_005FEE00;
