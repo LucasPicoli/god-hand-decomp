@@ -41,7 +41,7 @@ void func_002C0840(char *self)
     cCoreSave_systemInit(&D_00569B70);
     cCoreSave_setGameDifficulty(&D_00569B70, *(char *)(tmp + 0x1F));
     cCoreSave_gameInit(&D_00569B70);
-    cWorldTime_gameInit(D_0061A990);
+    cWorldTime_gameInit(&D_0061A990);
     D_00569B70.data->unkB8C |= 1;
     cSaveManager_setCheckPoint(self, 0, 0, 0);
     cHeatSys_Initialize(&D_005CB000);

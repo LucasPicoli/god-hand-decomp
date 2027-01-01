@@ -126,7 +126,7 @@ void func_002A5EC0(cGame *self)
     }
     D_007474A0.playerObj = 0;
     D_007474A0.unk5F8 = 0;
-    func_002D9BC8(D_0061A990);
+    func_002D9BC8(&D_0061A990);
     func_002C32F0(D_003C2F84);
     /* (char *): ForwardVtableCall_138210 takes the camera as bytes */
     ForwardVtableCall_138210((char *)D_005CAFF0[0]);

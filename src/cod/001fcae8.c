@@ -40,7 +40,7 @@ int cOmBase_countGroupsInAction211(cOmBase *self)
 __attribute__((section(".text.GameInitObj_start")))
 void GameInitObj_start(cGame *self)
 {
-    cWorldTime_gameInit(D_0061A990);
+    cWorldTime_gameInit(&D_0061A990);
     D_00747A24 |= SYS_FLAG_NEW_GAME;
     cCamManager_setPlCamera(&D_00463050, 0);
     self->state = 1;
