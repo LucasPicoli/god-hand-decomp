@@ -791,6 +791,52 @@ extern int func_00350528(SftimHn *hn, unsigned char *buf, int num, int size);
 extern void sfmpv_InitPicUsr(SfdUsrRec *usr);
 /* Clears the seek record: no seek object, and its sub-record set to 0, -3, 1. */
 extern void SFSEE_InitHn(SfseeRec *see);
+/* The 12-word movie-info view sfply_InitMvInf writes (0x358598). */
+typedef struct MvInf {
+    int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
+} MvInf;
+
+typedef struct ChBlock {
+    char body[0x20];
+} ChBlock;
+
+/* The timer-info view sfply_InitTmrInf writes (0x358688). */
+typedef struct ChSet {
+    ChBlock ch[5];
+    ChBlock master;
+    long c0;
+    long c8;
+    long d0;
+    int d8;
+    int dc;
+} ChSet;
+
+typedef struct SfdRange {
+    int pos;
+    int len;
+} SfdRange;
+
+/* The create-record view SFBUF_InitHn reads (0x34BA88). */
+typedef struct SfdRangeHdr {
+    int unk0;
+    int size;
+    SfdRange rng;
+    char pad10[0x18];
+    int unit;
+} SfdRangeHdr;
+
+extern int D_003EE300;                  /* work size of the first handle, 0 before any (0x3583B4) */
+extern void SFHDS_InitFhd(void *a0);
+extern void sfply_InitMvInf(MvInf *mv);
+extern void sfply_InitPlyInf(int *a0);
+extern void sfply_InitTmrInf(ChSet *s);
+extern void func_0034DD58(SfdErrSlot *slot);
+extern void SFTIM_InitHn(SftimHn *hn, SftimWork *tim);
+extern int SFBUF_InitHn(void *sfd, void *sfb, SfdRangeHdr *h);
+/* a3 is passed by func_00358368 (0x358544) and not read. */
+extern int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3);
+extern int func_003587D0(SftimHn *hn);
+extern SftimHn *func_00358368(SfdCrePrm *prm, int flag);
 
 /* The picture count callbacks (conditions 0x24 and 0x25). */
 typedef void (*SfdPicCntFn)(SftimHn *hn, int picType, SfdErr *inf);

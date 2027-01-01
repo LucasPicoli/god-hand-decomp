@@ -1,9 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sfdSys.h"
-
-typedef struct MvInf {
-    int f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
-} MvInf;
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.sfply_InitMvInf")))
 void sfply_InitMvInf(MvInf *mv)

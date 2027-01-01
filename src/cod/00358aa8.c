@@ -24,7 +24,6 @@ extern void SFHDS_FinishFhd(void *fhd);
 extern void SFBUF_DestroySj(void *hn);
 extern int SFMPV_SaveCond(SftimHn *hn, int *buf, int nbytes);
 extern void SFMPV_RestoreCond(SftimHn *hn, int *buf, int nbytes);
-extern SftimHn *func_00358368(SfdCrePrm *prm, int flag);
 extern int SFD_SetErrFn(SftimHn *hn, void *cb, void *obj);
 extern int SFD_SetUsrTimeFn(SftimHn *hn, void *fn);
 extern int SFD_SetExtClockFn(SftimHn *hn, void *fn, int a2, int a3);
