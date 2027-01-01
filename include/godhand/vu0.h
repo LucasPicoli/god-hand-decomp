@@ -624,4 +624,65 @@ typedef struct { int w[4]; } vu0_q128_t;
         ".set pop\n"                                                   \
         : : : "$8")
 
+/* mfc1 $8 / mfc1 $9, three lqc2s of tbl, then qmtc2.ni $vf7 / $vf8.
+ * Retail capVu0Atan2 keeps that order at 0x1F824C to 0x1F8264, with |x| in
+ * $t0 and |y| in $t1. Split mfc1 / lqc2 / qmtc2 statements: 110 for 109
+ * instructions. VU0_LOAD_SCALAR pairs after the loads: 6 words differ (of 109).
+ * $8 is $t0 and $9 is $t1. One C-operand block: cc1 picks $a0 and $v1, 9 words
+ * differ (of 109). */
+#define VU0_MFC1_LQC2_QMTC2(tbl, f0, f1)                               \
+    __asm__ __volatile__(                                              \
+        ".set push\n.set noreorder\n"                                  \
+        "mfc1 $8, %1\n"                                                \
+        "mfc1 $9, %2\n"                                                \
+        "lqc2 $vf4, 0(%0)\n"                                           \
+        "lqc2 $vf5, 0x10(%0)\n"                                        \
+        "lqc2 $vf6, 0x20(%0)\n"                                        \
+        "qmtc2.ni $8, $vf7\n"                                          \
+        "qmtc2.ni $9, $vf8\n"                                          \
+        ".set pop\n"                                                   \
+        :                                                              \
+        : "r"(tbl), "f"(f0), "f"(f1)                                   \
+        : "$8", "$9", "memory")
+
+/* qmfc2.ni $8, $vf<reg> then mtc1 $8 into a float. Retail capVu0Atan2 reads
+ * the polynomial back that way at 0x1F82C0 and 0x1F82C4, through $t0. Split
+ * qmfc2 / mtc1 still matches. With a C GPR operand cc1 picks $v0: 2 words
+ * differ (of 109). */
+#define VU0_QMFC2_NI_MTC1(fout, reg)                                   \
+    __asm__ __volatile__("qmfc2.ni $8, $vf" #reg "\n\tmtc1 $8, %0"     \
+        : "=f"(fout) : : "$8")
+
+/* x-field arithmetic used by capVu0Atan2 (0x1F8268 to 0x1F82BC). */
+#define VU0_VADD_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vadd.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VSUB_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vsub.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VMUL_X(dst, s1, s2)                                        \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmul.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "\n.set pop\n")
+#define VU0_VDIV_X_X(num, den)                                         \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vdiv Q, $vf" #num "x, $vf" #den "x\n.set pop\n")
+#define VU0_VMULAX_X(s1, s2)                                           \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmulax.x ACC, $vf" #s1 ", $vf" #s2 "x\n.set pop\n")
+#define VU0_VMADDAX_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddax.x ACC, $vf" #s1 ", $vf" #s2 "x\n.set pop\n")
+#define VU0_VMADDAY_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmadday.x ACC, $vf" #s1 ", $vf" #s2 "y\n.set pop\n")
+#define VU0_VMADDAZ_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddaz.x ACC, $vf" #s1 ", $vf" #s2 "z\n.set pop\n")
+#define VU0_VMADDAW_X(s1, s2)                                          \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddaw.x ACC, $vf" #s1 ", $vf" #s2 "w\n.set pop\n")
+#define VU0_VMADDW_X(dst, s1, s2)                                      \
+    __asm__ __volatile__ (".set push\n.set noreorder\n"               \
+        "vmaddw.x $vf" #dst ", $vf" #s1 ", $vf" #s2 "w\n.set pop\n")
+
 #endif /* GODHAND_VU0_H */
