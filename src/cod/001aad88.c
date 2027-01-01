@@ -5,12 +5,12 @@
 #include "godhand/cGameObj.h"
 #include "godhand/newlibString.h"
 #include "godhand/sideCounter.h"
+#include "godhand/espSys.h"
 
 extern char D_0061B7C0[];
 extern char D_0071B7C0[];
 extern char D_0071B840[];
 extern char D_0071B8C0[];
-extern void func_00307060(char *a0);
 
 __attribute__((section(".text.setAlphaScrollLayer")))
 void setAlphaScrollLayer(int a0, float f12) {
@@ -194,5 +194,5 @@ void func_00306FF8(char *a0, struct Node_001aad88 *a1) {
         } while (1);
     }
 done:
-    func_00307060(a0);
+    func_00307060((espMemPool *)a0);    /* (espMemPool *): a0 is a char * here */
 }

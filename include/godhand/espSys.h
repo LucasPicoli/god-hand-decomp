@@ -86,6 +86,8 @@ extern void getEffTypeString(char *dst, int type);
  * (the extra arguments are not read). */
 extern void func_002D9F68(void *self, const char *msg, ...);
 extern void func_00306FC0(char *self, espMemNode *node);
+/* Join each free node to the one after it when their blocks touch. */
+extern void func_00307060(espMemPool *self);
 
 /* A frame-driven effect steps its frame timer each tick, by one or through
  * the clock function func_002FA350, and runs its indexed update when the
