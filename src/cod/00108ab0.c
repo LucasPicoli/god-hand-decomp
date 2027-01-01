@@ -265,7 +265,7 @@ void func_00108AB0(pl00 *self)
     if (!(self->unk15F4 & 0x80)) {
         y = self->base.pos->y;
         CVEC_ZERO(tmp_);
-        if (func_001329C0(&self->base, &tmp_, &self->base.unk480, &ground, 20.0f) != 0) {
+        if (func_001329C0(&self->base, 20.0f, &tmp_, &self->base.unk480, &ground) != 0) {
             y = tmp_.y;
             self->base.groundKind = ground->kind;
         } else {

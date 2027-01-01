@@ -570,6 +570,8 @@ void EmThrower_throwHeld(cEm00 *self, int no, int keepTime);
 
 /* Phase 4 of the enemy phase table D_003BF738: the knock-back hit reaction (002508d8.cc). */
 void cEm00_stepKnockBack(cEm00 *self);
+/* Phase 6 of it: turned from its attacker, then held in front of the player (00253048.cc). */
+void func_00253048(cEm00 *self);
 
 /* Arms give 4 for attack kind 0 to 4 (00262750.c). */
 void cEm00_armAttackGive(cEm00 *self, unsigned int kind);

@@ -326,7 +326,7 @@ void func_001B4068(void *a0)
         break;
     }
     VU0_SQC2_VF0(buf, 0x10);
-    if (func_001329C0(a0, (cVec *)(buf + 0x10), 0, 0, 10.0f) != 0)
+    if (func_001329C0(a0, 10.0f, (cVec *)(buf + 0x10), 0, 0) != 0)
         s0->pos->y = *(float *)(buf + 0x14);
     func_002A87E8((cGameObj *)s0, 0);
     func_001B76D8(s0);

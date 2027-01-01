@@ -36,7 +36,7 @@ void func_001B0540(RollObj *self)
         self->base.pos->z = hit.z;
     }
     cVec_zero(&hit);
-    if (func_001329C0((cGameObj *)self, &hit, 0, 0, 10.0f) != 0) {
+    if (func_001329C0((cGameObj *)self, 10.0f, &hit, 0, 0) != 0) {
         if (self->falling == 1) {
             if (self->base.pos->y < hit.y) {
                 self->vel.x *= 0.5f;

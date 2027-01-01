@@ -95,7 +95,7 @@ void func_002856C0(cEma2 *self)
         if (!(self->flags & 0x10000)) {
             floorY = self->base.pos->y;
             CVEC_ZERO(d);
-            if (func_001329C0(&self->base, &d, 0, &info2, 10.0f) != 0)
+            if (func_001329C0(&self->base, 10.0f, &d, 0, &info2) != 0)
                 floorY = d.y;
             self->unk15B8 -= self->unk15B4;
             self->base.pos->y += self->unk15B8;

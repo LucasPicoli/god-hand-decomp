@@ -69,7 +69,7 @@ void func_00277568(cEm00 *self)
         }
         floorY = self->pos->y;
         VU0_SQC2_VF0_MEM(&floor, 0);
-        if (func_001329C0((cGameObj *)self, &floor, 0, &info, EMFALL_FLOOR_RANGE) != 0) {
+        if (func_001329C0((cGameObj *)self, EMFALL_FLOOR_RANGE, &floor, 0, &info) != 0) {
             floorY = floor.y;
         }
         EMFALL(self)->fallVel -= EMFALL(self)->gravity;
