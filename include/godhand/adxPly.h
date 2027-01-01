@@ -63,7 +63,7 @@ typedef struct AdxPly {
     signed char maxnch;                 /* 0x03 most channels it plays (0x32C6C0) */
     AdxSjd *sjd;                        /* 0x04 decoder, released by ADXSJD_Destroy */
     ADXStm *stm;                        /* 0x08 stream */
-    struct RnaObj *rna;                 /* 0x0C RNA output, released by the tramp chain */
+    void *rna;                          /* 0x0C RNA output, an RnaObj; adxt_Destroy releases it */
     SjObj *sjf;                         /* 0x10 the input joint the stream fills */
     SjObj *sji;                         /* 0x14 the joint it plays from: sjf, or the caller's */
     SjObj *sjo[ADXPLY_CH_MAX];          /* 0x18 the decoder's output joints */

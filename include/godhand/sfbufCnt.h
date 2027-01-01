@@ -10,6 +10,10 @@
 
 extern int Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680(void *obj, int mode, int len);
 extern void sfbuf_ResetConti(void *buf);
+/* A new ring buffer joint over size bytes of buf, with extra bytes after them, or 0. */
+extern SjObj *func_003395A0(void *buf, int size, int extra);
+/* The data sj has in lane, in ck1, and after a wrap in ck2, left where it is; its length. */
+extern Sint32 sfbuf_PeekChunk(SjObj *sj, Sint32 lane, SjChunk *ck1, SjChunk *ck2);
 struct SftimHn;
 /* Track ch's waiting data, in span. */
 extern int SFBUF_RingGetRead(struct SftimHn *hn, int ch, SfdRbSpan *span);

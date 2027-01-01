@@ -10,11 +10,11 @@ int sfmpv_GoDdelim(SftimHn *hn, int unused, int mask)
 {
     SfdRbSpan r;
     int found;
-    char *p;
+    Sint8 *p;
     int n;
     int i;
     int nz;
-    char *q;
+    Sint8 *q;
 
     if (SFBUF_RingGetRead(hn, hn->mpv.ch, &r) != 0)
         return 0;
@@ -39,7 +39,7 @@ int sfmpv_GoDdelim(SftimHn *hn, int unused, int mask)
             q = r.ptr0 + i;
         else
             q = r.ptr1 + (i - r.len0);
-        if (*(signed char *)q != 0) {
+        if (*q != 0) {
             nz = 1;
             break;
         }
