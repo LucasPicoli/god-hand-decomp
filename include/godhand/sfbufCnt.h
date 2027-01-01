@@ -18,8 +18,8 @@ struct SftimHn;
 /* Track ch's waiting data, in span. */
 extern int SFBUF_RingGetRead(struct SftimHn *hn, int ch, SfdRbSpan *span);
 /* Read and set track ch's continuity record: the last delimiter and end searched for. */
-extern void SFBUF_RingGetDlm(struct SftimHn *hn, int ch, char **pos, char **end);
-extern void SFBUF_RingSetDlm(struct SftimHn *hn, int ch, char *pos, char *end);
+extern void SFBUF_RingGetDlm(struct SftimHn *hn, int ch, Sint8 **pos, Sint8 **end);
+extern void SFBUF_RingSetDlm(struct SftimHn *hn, int ch, Sint8 *pos, Sint8 *end);
 /* -1 when q has no SJ object; with f0 == 0, also -1 when buf is 0, size is not positive or f14 is
  * positive. Otherwise 0. */
 extern int sfbuf_ChkSupSj(SupInfo *q);

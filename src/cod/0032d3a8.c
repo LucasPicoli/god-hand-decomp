@@ -12,7 +12,6 @@ extern void sftim_GetVtimeTmr(void *, void *, int *, int *);
 extern void viBufDelete(void *a0);
 extern int ReturnK_003EE2BC_00358A38_358A38(void);
 extern void func_0039A998(void *a0);
-extern void sfmpvp_SaveMpvp(void *a0);
 extern unsigned char D_003F1AC8[];
 extern unsigned char *D_003F1ABC;
 extern void func_00368E68(int a0);

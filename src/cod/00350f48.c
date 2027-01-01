@@ -15,7 +15,7 @@ __attribute__((section(".text.sfmpv_NeedSafeDlmRefresh")))
 int sfmpv_NeedSafeDlmRefresh(SfdRbSpan *rb, int flags, Sint8 *ptr)
 {
     unsigned char code[4];
-    char *found;
+    Sint8 *found;
     int n;
 
     if (ptr == 0)

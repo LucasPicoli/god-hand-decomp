@@ -6,10 +6,10 @@
 /* The last delimiter in the ring's readable runs that mask selects: the run
  * after the wrap, then a start code straddling the wrap, then the run before it. */
 __attribute__((section(".text.sfmpv_BsearchDelim")))
-char *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found)
+Sint8 *sfmpv_BsearchDelim(SfdRbSpan *r, int mask, MpvDelim *found)
 {
     char buf[16];
-    char *p;
+    Sint8 *p;
     int n0, n1, lim, i, d;
     /* Retail copies mask to s5 once (0x351388). Without m: 88 for 89. */
     int m;
