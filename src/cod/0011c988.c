@@ -40,12 +40,12 @@ __attribute__((section(".text.func_0011C988")))
 void func_0011C988(void *a0)
 {
     cGameObj *s1 = a0;
-    char *s2;
-    float v[4] __attribute__((aligned(16)));
+    cEm00 *s2;
+    cVec v __attribute__((aligned(16)));
 
     s1->hitFlash = 5.0f;
     s1->objFlags |= 0x10000;
-    s2 = *(char **)((char *)s1 + 0x694);
+    s2 = *(cEm00 **)((char *)s1 + 0x694);
     cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)s1, 0);
     cEmManage_SetPlCatched(&D_005864F0);
     switch (s1->step) {
@@ -53,12 +53,12 @@ void func_0011C988(void *a0)
         float z;
         CallWithAndClearField698_12AC28(s1);
         func_0012B928(s1);
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = -0.0822f;
-        v[2] = 0.0009f;
-        v[3] = 1.0f;
-        func_001299F0(s1, s2, v, 0, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = -0.0822f;
+        v.z = 0.0009f;
+        v.w = 1.0f;
+        func_001299F0(s1, s2, &v, 0, z);
         cEm00_GetPlMotion(s2, 0xB, z, z);
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         default:
@@ -80,8 +80,8 @@ void func_0011C988(void *a0)
     }
     /* fallthrough */
     case 1: {
-        char *q = s2 + 0x550;
-        char *p = *(char **)((char *)s1 + 0xF0);
+        cVec *q = &s2->vel;
+        cVec *p = s1->pos;
         VU0_VADD_XYZ_IP(p, 0, q);
         func_00124EC0(s1);
         if (moveMotion(s1))
@@ -92,12 +92,12 @@ void func_0011C988(void *a0)
     }
     case 2: {
         float z;
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = -0.0822f;
-        v[2] = 0.0009f;
-        v[3] = 1.0f;
-        func_001299F0(s1, s2, v, 0, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = -0.0822f;
+        v.z = 0.0009f;
+        v.w = 1.0f;
+        func_001299F0(s1, s2, &v, 0, z);
         cEm00_GetPlMotion(s2, 0xC, z, z);
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         default:
@@ -119,12 +119,12 @@ void func_0011C988(void *a0)
     /* fallthrough */
     case 3:
         if (*(short *)((char *)s1 + 0x56E) != 0 && s2 != 0) {
-            char *p;
-            char *q;
+            cVec *p;
+            cVec *q;
             *(short *)((char *)s1 + 0x56E) = *(unsigned short *)((char *)s1 + 0x56E) - 1;
-            p = *(char **)((char *)s1 + 0xF0);
+            p = s1->pos;
              
-            q = s2 + 0x550;
+            q = &s2->vel;
             VU0_VADD_XYZ_IP(p, 0, q);
         }
         func_00124EC0(s1);
@@ -135,7 +135,7 @@ void func_0011C988(void *a0)
         } else {
             *(int *)((char *)s1 + 0x15B0) = 0xA;
             if (s2 != 0) {
-                float t = *(float *)(s2 + 0x76C);
+                float t = s2->unk76C;
                 func_0012C0F8(s1, (int)(t + t));
             }
             if (s1->hp <= 0)
@@ -147,12 +147,12 @@ void func_0011C988(void *a0)
         break;
     case 4: {
         float z;
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = 0.1133f;
-        v[2] = 0.7251f;
-        v[3] = 1.0f;
-        func_001299F0(s1, s2, v, 1, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = 0.1133f;
+        v.z = 0.7251f;
+        v.w = 1.0f;
+        func_001299F0(s1, s2, &v, 1, z);
         cEm00_GetPlMotion(s2, 0xD, 3.0f, z);
         s1->step = s1->step + 1;
     }
@@ -172,12 +172,12 @@ void func_0011C988(void *a0)
         break;
     case 6: {
         float z;
-        v[1] = 0.0f;
-        z = v[1];
-        v[0] = -0.1007f;
-        v[2] = 0.3456f;
-        v[3] = 1.0f;
-        func_001299F0(s1, s2, v, 1, z);
+        v.y = 0.0f;
+        z = v.y;
+        v.x = -0.1007f;
+        v.z = 0.3456f;
+        v.w = 1.0f;
+        func_001299F0(s1, s2, &v, 1, z);
         cEm00_GetPlMotion(s2, 0xE, 3.0f, z);
         s1->step = s1->step + 1;
     }

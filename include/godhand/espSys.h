@@ -345,7 +345,8 @@ typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
 typedef struct EspJitterNode {
     EspAnim anim;                       /* 0x000 */
     char unk254[0x2B0 - 0x254];
-    int atTarget;                       /* 0x2B0 data->u.jitter.atTarget */
+    unsigned int atTarget;              /* 0x2B0 data->u.jitter.atTarget; compared unsigned (sltu
+                                         * at 0x2F3450) */
     unsigned int seed;                  /* 0x2B4 */
     float range;                        /* 0x2B8 |data->ofsX| */
     float rangeY;                       /* 0x2BC |data->ofsY|; EspJitterNode_placeGrid reads it
@@ -487,7 +488,7 @@ typedef struct espEmitVt {
 } espEmitVt;
 
 /* Mark the emitter finished (0x40000000 at 0x114). */
-void func_00302918(int *a0);
+void func_00302918(espEmitter *self);
 /* How many particles the emitter should spawn this frame. */
 int func_003035D0(espEmitter *self);
 /* A ring emitter's frame (0x3041B8). */
