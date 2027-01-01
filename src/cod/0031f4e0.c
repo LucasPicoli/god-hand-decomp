@@ -20,7 +20,6 @@ extern void MPS_Finish(void);
 extern void MPV_Finish(void);
 extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
-extern int viBufStopDMA(ViBuf *b);
 extern void (*D_003D1418)(void);
 extern int D_00456900;
 extern int D_003EE07C;
