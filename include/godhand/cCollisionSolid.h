@@ -295,7 +295,7 @@ int func_002BD200(void *mtxA, float rA, float hA, void *mtxB, cVec *size);
 int func_002BD340(void *mtxA, float rA, float hA, void *mtxB, cVec *offset);
 /* Capsule against the point pt. */
 int Mtx_checkLineDistance(void *mtx, float r, float h, cVec *pt);
-/* Two boxes with eight corners each: 1 when a corner of one lies in the other (assembly). */
+/* Two boxes with eight corners each: 1 when a corner of one lies in the other. */
 int func_002BD4B0(void *mtxA, cVec *cornerA, void *mtxB, cVec *cornerB);
 /* The box with eight corners against the box of size. */
 int func_002BD6A8(void *mtxA, cVec *corner, void *mtxB, cVec *size);
