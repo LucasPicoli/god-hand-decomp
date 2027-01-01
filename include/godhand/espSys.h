@@ -332,7 +332,11 @@ typedef struct EspAnim {
     float rotSpeed[3];                  /* 0x178 func_002FD530 adds it to the node's rotation */
     char unk184[4];
     FxTrailColor color;                 /* 0x188 */
-    char unk198[0x220 - 0x198];
+    char unk198[0x210 - 0x198];
+    float width;                        /* 0x210 a quad's width over its height (0x2EADAC) */
+    float pivotX;                       /* 0x214 the quad point that is at the node, as a */
+    float pivotY;                       /* 0x218 part of its size (0x2EAD80, 0x2EAD8C) */
+    char unk21C[4];
     unsigned int seed;                  /* 0x220 */
     unsigned short frameIdx;            /* 0x224 */
     char unk226[2];

@@ -6,7 +6,6 @@
 #include "godhand/mtx.h"
 
 extern void sceVu0MulVector(void *a0, void *a1, void *a2);
-extern int func_002B6328(int a0);
 
 /* The particle's resource record: the phases of its life, as fractions of it. */
 typedef struct espPtclData {
@@ -89,7 +88,7 @@ void func_00302F68(espPtcl *self)
         self->vel[1] *= self->data->drag[1];
         self->vel[2] *= self->data->drag[2];
     }
-    MtxCopy(mtx, (void *)func_002B6328((int)self));
+    MtxCopy(mtx, func_002B6328(self));
     cVec_zero(&a);
     CopyVec3ToField30_147C40(mtx, &a);
     cVec_set4(&a, self->vel[0], self->vel[1], self->vel[2], 1.0f);
