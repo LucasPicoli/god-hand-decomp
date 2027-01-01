@@ -691,6 +691,8 @@ typedef struct SwingFrame {
 
 /* Throw a cOmbe from this enemy: side 0 toward the player, side 1 near him (0x27D670). */
 void cEm00_throwHeld(cEm00 *self, int side, int unused);
+/* Normalize unk480 and ease unk1758, then lower child 0's anchor by that amount (0x209AA4). */
+void func_00275668(cEm00 *self);
 /* Swing child part 0x1D of the hanging-accessory enemies. */
 void func_0028CB90(cEm00 *self);
 void func_0028CDD0(char *arg);
