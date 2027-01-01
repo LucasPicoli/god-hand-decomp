@@ -348,6 +348,9 @@ struct cCollisionScroll;
  * parameters as its callers pass them. */
 int ChkLine(void *a0, void *a1, void *a2, cVec *normal, int a4, int a5, struct AK_HIT_INFO **info,
             int a7, int a8, int a9, int a10, int a11, int a12);
+/* The height of the ground hit by a line from 0.5 above pos to 20 below it, else pos's own
+ * height (0012bb38.c; jal at 0x1BA0CC). */
+float Pos_getGroundY(cVec *pos);
 /* The segment search from `from` to `to` in the collision set self (D_005CAE50): 0 when data
  * is 0 (0x12EDB0) or the segment's box covers no cell (0x12EF60). Otherwise func_0012F4C8
  * clears the covered triangles' tested bit (0x12EF88), each covered cell that isn't empty
