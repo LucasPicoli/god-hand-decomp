@@ -15,6 +15,7 @@
 #define SLOT2_REEL_NUM     3
 #define SLOT2_REEL_SIZE    0xE8
 #define SLOT2_BET_MAX      3         /* bet level 0..3 */
+#define SLOT2_END_OVER     0         /* endFlag bit: the game is over (0x1E4BA4) */
 
 /* Every part of the machine runs the same small state machine: a screen,
  * a step inside it and a phase inside the step. */
@@ -49,7 +50,7 @@ typedef struct Slot2 {
     int coinUnit;                   /* 0x028 gold per paid coin */
     int coinNum;                    /* 0x02C coins still to pay */
     char unk30[0x24];
-    unsigned int endFlag;           /* 0x054 bit 0 = the game is over */
+    int endFlag;                    /* 0x054 SLOT2_END_OVER bit; read unsigned (0x1E4BBC lwu) */
     Slot2Reel reel[SLOT2_REEL_NUM]; /* 0x058 */
     Slot2Panel panel;               /* 0x310 */
     int betCost;                    /* 0x368 gold per bet level */
@@ -84,5 +85,21 @@ typedef char Slot2_menuSel_check[(int)&((Slot2 *)0)->menuSel == 0xA80 ? 1 : -1];
 
 /* Clear a prize board's first 0x54 bytes and store a1 in its first word. */
 void InitClearStructAndSet_1E79A8(int *a0, int a1);
+
+/* The slot machine task (0x1E4970): fade in, run the game, fade back. */
+void Slot2_Execute(Slot2 *self);
+/* Per-frame update while the game runs (0x1E4920 calls it from Slot2_update). */
+void Slot2_update(Slot2 *self);
+/* Line marks: on shows the layer, lit sets the start-lit bit. */
+void Slot2_setLineMark(Slot2 *self, int on, int lit);
+void func_001E6C80(Slot2 *self, int on, int lit);
+void func_001E6D48(Slot2 *self, int on, int lit);
+void func_001E6E10(Slot2 *self, int on, int lit);
+/* Show the payline mark layers; all 0 leaves only the middle one. */
+void Slot2_showMarkLayers(Slot2 *self, int all);
+/* Switch to the sub-screen camera and copy eye and at into it. */
+void func_001E6870(Slot2 *self, float *eye, float *at);
+/* Switch back to the player camera. Retail passes self (0x1E4CB4). */
+void func_001E6910(Slot2 *self);
 
 #endif
