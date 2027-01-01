@@ -20,7 +20,6 @@ extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
 extern void cOmBase_updateWithHitRecord(void *a0);
 extern void func_001B76D8(void *a0);
 extern unsigned short D_003F2060[];
-extern void func_001E8E48(void *a0, void *a1);
 
 /* Phase-machine tick: drop the pending entry at +0x15B0 (stop it if still running), then run the handler of the 0..1 state byte. */
 
