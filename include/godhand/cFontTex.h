@@ -50,4 +50,10 @@ typedef struct cFontTexSlot {
     unsigned short hE;                  /* 0x0E copy of info->b7 */
 } cFontTexSlot;                         /* 0x10 */
 
+/* One packed glyph word. The words start right after the 8-byte info header
+ * (lw 0x8 at 0x2A4B5C in func_002A4B20 and 0x2A4BD0 in func_002A4BA0). */
+typedef struct cFontGlyph {
+    unsigned int bits;
+} cFontGlyph;
+
 #endif
