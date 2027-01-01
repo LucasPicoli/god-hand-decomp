@@ -38,8 +38,7 @@ void *Gp_draw_flatSprite(cScrVtx *v, unsigned int color, void *tex, cScrTexCfg *
         xy[i - 1][1] += D_00586B80 << 4;
     }
     q.f = 1.0f;
-    /* cast: PRIM bits shifted as 64-bit (0x15DC9C). Hex constant: 1 word differs (of 173). */
-    pkt->primTag[0] = ((unsigned long)0x805A << 45) | 0x8005;
+    pkt->primTag[0] = 0x100B400000008005;
     pkt->primTag[1] = 0xE;
     pkt->rgbaq.data = GS_SET_RGBAQ(col & 0xFF, col >> 8 & 0xFF, col >> 16 & 0xFF,
                                    col >> 24 & 0xFF, q.u);
