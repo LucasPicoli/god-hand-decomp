@@ -14,13 +14,14 @@ typedef struct EspSprtNode {
 } EspSprtNode;
 typedef char EspSprtNode_farEnd_check[(int)&((EspSprtNode *)0)->farEnd == 0x276 ? 1 : -1];
 
-/* Flags of a textured quad or grid node (func_002EAAA8, func_002EAF70). The names are ours. */
-#define QUAD_WORLD         0x01000000   /* placed in the world; else on the screen */
+/* Flags of a textured quad or grid node (func_002EAAA8, func_002EAF70). The names are ours. Of the
+ * FXTRAIL_ flags, USE_CAMERA places it in the world, else on the screen, and FLIP_A and FLIP_B
+ * mirror it in x and y. */
 #define QUAD_FACE_CAMERA   0x80000000   /* with the next two: turned to the camera both ways */
 #define QUAD_FACE_YAW      0x40000000   /* alone: turned to it, but stays upright */
 #define QUAD_FACE_PITCH    0x20000000
-#define QUAD_FLIP_X        0x10000000
-#define QUAD_FLIP_Y        0x08000000
+
+#define QUAD_MARGIN        0x400        /* how far off the screen a point may be */
 
 /* A sprite node that also has a colour factor per corner (0x2E1A08). The name is our guess. */
 typedef struct EspShadeNode {
@@ -58,7 +59,7 @@ typedef union EspQ {
 } EspQ;
 
 extern EspQuadVtx D_0061B500[4];       /* func_002E1A08's corners */
-extern EspQuadVtx D_0061B6A0[4];
+extern EspQuadVtx D_0061B6A0[4];       /* func_002F34B0's corners */
 extern EspQuadVtx D_0061B760[4];       /* func_002FEC38's corners */
 extern EspQ D_0061B7A8[4];
 /* Null, or a GIF tag whose low bit is cleared before the next tag is written (0x2E2214). */
@@ -89,7 +90,8 @@ void func_002F34B0(EspSprtNode *self);
 
 /* One flag bit. Retail tests the three face bits one at a time (0x2EABBC, 0x2EABC4, 0x2EABD0).
  * The helper is our guess; with the tests written out, func_002EAAA8 is 300 for 306
- * instructions and func_002EAF70 784 for 792. */
+ * instructions and func_002EAF70 784 for 792. func_002EAF70 and func_002FEC38 also test
+ * FXTRAIL_NO_ZTEST with it: written out, 7 and 8 words differ. */
 static inline unsigned int quadFlag(const EspSprtNode *node, unsigned int bit)
 {
     return node->anim.u.flags & bit;

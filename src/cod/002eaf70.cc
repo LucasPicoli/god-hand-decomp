@@ -152,8 +152,7 @@ void func_002EAF70(EspTexGridNode *self)
 
         FxTrailColor col = colorScale(self->sprt.anim.color, 128.0f);
         clampColor(col, 0.0f, 255.0f);
-        /* byte[0]: retail loads only the low byte of the flags here (0x2EB580). */
-        if (self->sprt.anim.owner && !noOwnerAlpha(self->sprt.anim.u.byte[0])) {
+        if (self->sprt.anim.owner && !noOwnerAlpha(self->sprt.anim.u.flags)) {
             FxTrailOwner *o = self->sprt.anim.owner;
 
             col.a *= o->alpha * (o->fadeA / 255.0f) * (o->fadeB / 255.0f) * (o->fadeC / 255.0f);
@@ -170,6 +169,7 @@ void func_002EAF70(EspTexGridNode *self)
             int verts = n * (n - 1) * 2;     /* x 3 by shifts after the multiply (0x2EB630) */
             int num = verts * 3;
             unsigned int edge;
+            /* (PktQw *): the heap hands out untyped memory */
             PktQw *pk = (PktQw *)PostInc_D_00566E10_0015B0F0_15B0F0((num + 10) * 16);
 
             if (pk != 0) {
@@ -201,9 +201,7 @@ void func_002EAF70(EspTexGridNode *self)
                 gif[0].s.lo = ((((unsigned long)iip << 3) | 0x54) << 47) | (0x8002UL << 45) | 5;
                 gif[0].s.w8 = GS_AD;
                 gif[0].s.wC = 0;
-                gif[1].ad.data = 0;
-                gif[1].ad.addr = GS_CLAMP_1;
-                p = gif + 2;
+                p = pktAd(gif + 1, GS_CLAMP_1, 0);
                 if (self->sprt.anim.u.flags & FXTRAIL_ZTST_ALWAYS)
                     p = pktAd(p, GS_TEST_1, GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_ALWAYS));
                 else
@@ -214,7 +212,7 @@ void func_002EAF70(EspTexGridNode *self)
                 p++;
                 p = pktAd(p, GS_TEX0_1, func_00151368(D_004664A0, texId));
                 /* (unsigned int): num is widened without its sign */
-                p = pktTag(p, (unsigned int)num | (0x8000UL << 45) | GIFTAG_EOP, GS_AD);
+                p = pktTag(p, (unsigned int)num | GIFTAG_NREG1 | GIFTAG_EOP, GS_AD);
 
                 alpha = a;
                 for (i = 0; i < self->side - 1; i++) {
@@ -223,7 +221,7 @@ void func_002EAF70(EspTexGridNode *self)
                     for (j = 0; j < self->side; j++) {
                         for (k = i; k < i + 2; k++) {
                             float x, y, s, t;
-                            int xyz[4] __attribute__((aligned(16)));
+                            EspQuadVtx vtx;
                             EspQ q;
 
                             if (self->edgeFade) {
@@ -240,19 +238,19 @@ void func_002EAF70(EspTexGridNode *self)
                             y = (float)k / (self->side - 1);    /* (float): as above */
                             s = u0 + du * x * self->uScale + self->uOfs;
                             t = v0 + dv * y * self->vScale + self->vOfs;
-                            if (!func_002EAAA8(&self->sprt, x, y, (EspQuadVtx *)xyz, &q.f))
+                            if (!func_002EAAA8(&self->sprt, x, y, &vtx, &q.f))
                                 skip |= 1;
                             p = pktST(p, s * q.f, t * q.f);
                             p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(r, g, b, alpha & 0xFF, q.u));
                             if (skip & 7)
-                                p = pktAd(p, GS_XYZ3, GS_SET_XYZ(xyz[0], xyz[1], xyz[2] >> 4));
+                                p = pktAd(p, GS_XYZ3, GS_SET_XYZ(vtx.x, vtx.y, vtx.z >> 4));
                             else
-                                p = pktAd(p, GS_XYZ2, GS_SET_XYZ(xyz[0], xyz[1], xyz[2] >> 4));
+                                p = pktAd(p, GS_XYZ2, GS_SET_XYZ(vtx.x, vtx.y, vtx.z >> 4));
                             skip <<= 1;
                         }
                     }
                 }
-                p = pktTag(p, (0x8000UL << 45) | GIFTAG_EOP | 1, GS_AD);
+                p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 1, GS_AD);
                 p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0));
                 func_002FF748(&self->sprt.anim, depth, pk, 0);
             }

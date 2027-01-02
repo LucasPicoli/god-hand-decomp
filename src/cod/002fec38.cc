@@ -22,22 +22,23 @@ extern "C" {
 static inline PktQw *espPktAlpha(EspAnim *self, PktQw *p)
 {
     /* (unsigned char): the field is a char and retail loads it unsigned (lbu, 0x2FF35C) */
-    switch ((unsigned char)self->unk247[0]) {
-    case 0:  p->ad.data = 0x8000000044UL; break;
-    case 1:  p->ad.data = 0x8000000048UL; break;
-    case 2:  p->ad.data = 0x80000000A1UL; break;
-    case 3:  p->ad.data = 0x8000000041UL; break;
-    case 4:  p->ad.data = 0x8000000049UL; break;
-    case 5:  p->ad.data = 0x8000000068UL; break;
-    case 6:  p->ad.data = 0x8000000009UL; break;
-    case 7:  p->ad.data = 0x8000000046UL; break;
-    case 8:  p->ad.data = 0x80000000A4UL; break;
-    case 9:  p->ad.data = 0x8000000042UL; break;
-    case 10: p->ad.data = 0x8000000006UL; break;
+    unsigned int sel = (unsigned char)self->unk247[0];
+
+    switch (sel) {
+    case 0:  p->ad.data = GS_SET_ALPHA(0, 1, 0, 1, 0x80); break;
+    case 1:  p->ad.data = GS_SET_ALPHA(0, 2, 0, 1, 0x80); break;
+    case 2:  p->ad.data = GS_SET_ALPHA(1, 0, 2, 2, 0x80); break;
+    case 3:  p->ad.data = GS_SET_ALPHA(1, 0, 0, 1, 0x80); break;
+    case 4:  p->ad.data = GS_SET_ALPHA(1, 2, 0, 1, 0x80); break;
+    case 5:  p->ad.data = GS_SET_ALPHA(0, 2, 2, 1, 0x80); break;
+    case 6:  p->ad.data = GS_SET_ALPHA(1, 2, 0, 0, 0x80); break;
+    case 7:  p->ad.data = GS_SET_ALPHA(2, 1, 0, 1, 0x80); break;
+    case 8:  p->ad.data = GS_SET_ALPHA(0, 1, 2, 2, 0x80); break;
+    case 9:  p->ad.data = GS_SET_ALPHA(2, 0, 0, 1, 0x80); break;
+    case 10: p->ad.data = GS_SET_ALPHA(2, 1, 0, 0, 0x80); break;
     default:
         /* (unsigned char): as above (lbu, 0x2FF468) */
-        func_002D9F68(self, D_0044FA38, (unsigned char)self->unk102,
-                      (unsigned char)self->unk247[0]);
+        func_002D9F68(self, D_0044FA38, (unsigned char)self->unk102, sel);
         break;
     }
     p->ad.addr = GS_ALPHA_1;
@@ -141,8 +142,7 @@ void func_002FEC38(EspSprtNode *self)
     if (self->anim.owner) {
         FxTrailOwner *o = self->anim.owner;
 
-        /* byte[0]: retail loads only the low byte of the flags here (0x2FF154). */
-        if (!noOwnerAlpha(self->anim.u.byte[0])) {
+        if (!noOwnerAlpha(self->anim.u.flags)) {
             if (o->flags & 2)
                 col.a = 0.0f;
             else
@@ -185,7 +185,7 @@ void func_002FEC38(EspSprtNode *self)
         pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, zmsk));
         p = espPktAlpha(&self->anim, p + 1);
         p = pktAd(p, GS_TEX0_1, func_00151368(D_004664A0, texId));
-        p = pktTag(p, (0x8000UL << 45) | GIFTAG_EOP | 0xC, GS_AD);
+        p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 0xC, GS_AD);
         p = pktST(p, u0 * D_0061B7A8[0].f, v0 * D_0061B7A8[0].f);
         p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(cr, cg, cb, ca, D_0061B7A8[0].u));
         p = pktAd(p, GS_XYZ2, GS_SET_XYZ(D_0061B760[0].x, D_0061B760[0].y, D_0061B760[0].z >> 4));
@@ -198,9 +198,9 @@ void func_002FEC38(EspSprtNode *self)
         p = pktST(p, (u0 + du) * D_0061B7A8[3].f, (v0 + dv) * D_0061B7A8[3].f);
         p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(cr, cg, cb, ca, D_0061B7A8[3].u));
         p = pktAd(p, GS_XYZ2, GS_SET_XYZ(D_0061B760[3].x, D_0061B760[3].y, D_0061B760[3].z >> 4));
-        p = pktTag(p, (0x8000UL << 45) | GIFTAG_EOP | 2, GS_AD);
+        p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 2, GS_AD);
         p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0));
-        PktQw_setAd(p, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0), GS_FRAME_1);
+        pktAd(p, GS_FRAME_1, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0));
         func_002FF748(&self->anim, depth, pk, 0);
     }
 }

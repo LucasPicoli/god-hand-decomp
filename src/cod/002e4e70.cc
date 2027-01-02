@@ -33,20 +33,20 @@ static inline void partPoint(cVec *pos, cVec *v, cParts *part)
     pos->z = v->z;
 }
 
-/* Set bit in clip when the vertex is behind the camera or 0x400 past the drawing area. A macro:
- * as an inline function the result is materialised in a register. */
-#define SCREEN_CLIP(bit)                                                                \
-    if (xyz[2] < 0) {                                                                   \
-        clip |= (bit);                                                                  \
-    } else {                                                                            \
-        int x = xyz[0] >> 4;                                                            \
-        int y = xyz[1] >> 4;                                                            \
-                                                                                        \
-        if (x < GS_WINDOW_CENTER - D_003C1180 / 2 - 0x400                               \
-            || GS_WINDOW_CENTER - D_003C1180 / 2 + D_003C1180 + 0x400 < x)              \
-            clip |= (bit);                                                              \
-        else if (y < D_00586B80 - 0x400 || D_00586B80 + D_003C118C + 0x400 < y)         \
-            clip |= (bit);                                                              \
+/* Set bit in clip when the vertex is behind the camera or QUAD_MARGIN past the drawing area. A
+ * macro: as an inline function the result is materialised in a register. */
+#define SCREEN_CLIP(bit)                                                                    \
+    if (xyz[2] < 0) {                                                                       \
+        clip |= (bit);                                                                      \
+    } else {                                                                                \
+        int x = xyz[0] >> 4;                                                                \
+        int y = xyz[1] >> 4;                                                                \
+                                                                                            \
+        if (x < GS_WINDOW_CENTER - D_003C1180 / 2 - QUAD_MARGIN                             \
+            || GS_WINDOW_CENTER - D_003C1180 / 2 + D_003C1180 + QUAD_MARGIN < x)            \
+            clip |= (bit);                                                                  \
+        else if (y < D_00586B80 - QUAD_MARGIN || D_00586B80 + D_003C118C + QUAD_MARGIN < y) \
+            clip |= (bit);                                                                  \
     }
 
 /* Draw the node's two grids as one list of textured triangles, two per quad. Nothing is drawn when
@@ -123,6 +123,7 @@ void func_002E4E70(EspGridNode *self)
                                         GS_Q_ONE),
                     GS_RGBAQ);
         {
+            /* The bit in its own variable is our guess: tested in place, 15 words differ. */
             unsigned int noZ = self->anim.u.flags & FXTRAIL_NO_ZTEST;
             int zmsk = noZ == 0;
 
@@ -196,6 +197,8 @@ void func_002E4E70(EspGridNode *self)
             int clip;
 
             for (i = 0; i < self->rows1; i++) {
+                /* Rows start rowStep points apart, but the quad's lower corners are read a fixed
+                 * 9 points on, as in retail (0x90 bytes, 0x2E5734). */
                 row = i * self->rowStep;
 
                 for (j = 0; j < self->cols1; seg += 3, j++) {
