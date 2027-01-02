@@ -43,7 +43,7 @@ struct cOmWeapon;
 int cEm00_startRoomHitAim(struct cEm00 *self);
 void cEm00_startJumpSetup(struct cEm00 *self);
 int cGameObj_isDownedEnemy(cGameObj *self, cGameObj *target);
-void func_00129CC8(pl00 *self);
+int func_00129CC8(pl00 *self);
 void func_0012A108(pl00 *self);
 struct cOmWeapon *func_0012A610(cGameObj *self);
 cGameObj *func_0012B328(cGameObj *self);

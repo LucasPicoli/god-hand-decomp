@@ -1,8 +1,7 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
-extern long long func_0035BA58(void);
 extern void func_00357468(void *a0);
-extern void SFTMR_AddTsum(void *a0, long long a1);
 
 /* matched TU. */
 
@@ -36,5 +35,6 @@ void sfply_ExecOne(void *a0) {
     case 6: state = func_00357980(s1); break;
     }
     *(int *)(s1 + 0x48) = state;
-    SFTMR_AddTsum(s1 + 0x3760, func_0035BA58() - t2);
+    /* cast: the SfdPrf there is not a named member of SftimHn yet */
+    SFTMR_AddTsum((SfdPrf *)(s1 + 0x3760), func_0035BA58() - t2);
 }

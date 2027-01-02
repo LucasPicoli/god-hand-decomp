@@ -24,6 +24,8 @@ struct cVecCtor : public cVec {
     /* A copy goes through $vf4 (0x29559C, 0x2955B0 in cEmSetParam_getSetDataPos). */
     cVecCtor(const cVec &v) { VU0_LQC2_SQC2_MEM(4, this, &v); }
     cVecCtor(const cVecCtor &v) { VU0_LQC2_SQC2_MEM(4, this, &v); }
+    /* operator= copies x, y and z and skips a vector assigned to itself (0x26E894). */
+    cVecCtor &operator=(const cVecCtor &v) { cVec_copy3(this, &v); return *this; }
 };
 
 #endif /* GODHAND_CVECCTOR_H */

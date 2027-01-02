@@ -47,9 +47,13 @@ typedef struct SfdCrePrm {
 } SfdCrePrm;
 typedef char SfdCrePrm_size_check[(sizeof(SfdCrePrm) == 0x44) ? 1 : -1];
 
+/* A sum of time spans (SFTMR_AddTsum). */
 typedef struct SfdPrf {
-    char unk00[0x20];
-} SfdPrf;
+    long sum;                   /* 0x00 */
+    long min;                   /* 0x08 */
+    long max;                   /* 0x10 */
+    int n;                      /* 0x18 how many were added */
+} SfdPrf; /* 0x20 */
 
 /* A timecode: rate index, drop-frame flag, h:m:s:f and two half-field counts. */
 typedef struct SftimTc {
@@ -897,5 +901,24 @@ extern SftimHn *sfply_CreateHn(SfdCrePrm *prm, int flag);
 typedef void (*SfdPicCntFn)(SftimHn *hn, int picType, SfdErr *inf);
 extern void SFPLY_AddDecPic(SftimHn *hn, int n, int picType);
 extern void SFPLY_AddSkipPic(SftimHn *hn, int n, int picType);
+
+/* The steps of sfmpv_DecodeFrm (0x353928 to 0x353BD4), which decodes one picture from sj. */
+extern int sfmpv_DecodeFrm(SftimHn *hn, SjObj *sj);
+extern int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm);
+extern void sfmpv_ReadRefErrCnt(SftimHn *hn, SfdWork *work, int *x, int *y);
+extern void sfmpv_CopyPicUsrInf(SfdUsrBuf *dst, SfdUsrBuf *src);
+extern void sfmpv_SetStartTtu(SftimHn *hn);
+extern void sfmpv_SetFrmTime(SftimHn *hn, SfdFrm *ft);
+extern void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj);
+extern int SFMPVP_DecodeFrmSj(struct MpvHandle *dec, SjObj *sj, SfdOut *out, SftimHn *hn);
+/* Hand a decoded frame on, as a reference picture or not (0034bfa8.c). */
+extern void SFMPVF_RefStbyFrm(SfdFrm *frm);
+extern void SFMPVF_StbyFrm(SfdFrm *frm);
+extern void func_00355630(SfdFrm *frm);     /* give a frame back: clears its first word */
+extern void func_003554F8(void *hn, int a1);
+/* The timer, and adding a span of it to a record. long: its callers store or subtract the result
+ * as 64 bits with no widening (0x353A10); its own code matches only as int (0035ba58.c). */
+extern long func_0035BA58(void);
+extern void SFTMR_AddTsum(SfdPrf *prf, long t);
 
 #endif

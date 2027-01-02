@@ -5,7 +5,6 @@
 extern int Obj34D8_SetGlobalEE0B8_IfField48(void *a0);
 extern int SetFieldIfUnset_359218(void *self, int flag);
 extern int SFTRN_CallTrtTrif(void *self, int a, int b, int *c, int *d);
-extern long func_0035BA58(void);
 __attribute__((section(".text.SFD_GetIdFrm")))
 int SFD_GetIdFrm(char *self, int *slot, int *count)
 {

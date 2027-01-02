@@ -68,7 +68,9 @@ typedef struct MpvLibWork {
 typedef char MpvLibWork_size_check[(sizeof(MpvLibWork) == 0x5C) ? 1 : -1];
 
 typedef struct MpvHandle {
-    char unk000[0x188];
+    char unk000[0x78];
+    int cnt[8];                 /* 0x078 MPV_GetDctCnt reads the last two */
+    char unk098[0x188 - 0x98];
     int stat;                   /* 0x188 MPV_HN_* */
     int unk18C;                 /* 0x18C */
     int cond[16];               /* 0x190 MPV_SetCond values */
@@ -144,6 +146,9 @@ extern short D_0045A378[];
 /* mbNum: sfmpv_IsEmptyBpic passes SfdMvInf.f08 * f0C (0x3535A0). */
 extern int MPV_IsEmptyBpic(char *buf, int bufLen, int mbNum);
 extern int MPV_IsEmptyPpic(char *buf, int bufLen, int mbNum);
+
+/* The handle's two DCT counts. */
+extern void MPV_GetDctCnt(MpvHandle *dec, int *a, int *b);
 
 /* The header decoder. */
 extern int mpvhdec_GetCodec(MpvHandle *hn, SjChunk *ck);

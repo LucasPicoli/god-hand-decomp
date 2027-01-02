@@ -518,6 +518,7 @@
 !src/cod/0026af20.c
 !src/cod/0026b240.cc
 !src/cod/0026e7a0.c
+!src/cod/0026e7d8.cc
 !src/cod/0026ea28.c
 !src/cod/0026ec60.c
 !src/cod/0026f1d8.c
@@ -1584,6 +1585,7 @@
 !src/cod/001a9a30.cc
 !src/cod/001ae798.c
 !src/cod/0013e010.c
+!src/cod/0013e0b0.c
 !src/cod/0017f4e0.c
 !src/cod/001bd580.c
 !src/cod/001fdaf0.c
@@ -1995,6 +1997,7 @@
 !src/cod/002da7a8.c
 !src/cod/00135ec8.c
 !src/cod/00136030.c
+!src/cod/001361a0.cc
 !src/cod/00136458.c
 !src/cod/0032b340.c
 !src/cod/003a3b48.c
@@ -2133,6 +2136,7 @@
 !src/cod/001f8550.c
 !src/cod/001f85d0.c
 !src/cod/00148f50.c
+!src/cod/00149220.c
 !src/cod/0034bfa8.c
 !src/cod/00366918.c
 !src/cod/001fe1e0.c
@@ -2633,6 +2637,7 @@
 !src/cod/0038f3d8.c
 !src/cod/00392830.c
 !src/cod/0033ea98.c
+!src/cod/0033ebd0.c
 !src/cod/0033ee30.c
 !src/cod/0033dbd8.c
 !src/cod/0033dd78.c
@@ -3821,6 +3826,7 @@
 !src/cod/00144b50.c
 !src/cod/001bfb80.c
 !src/cod/00129ba0.c
+!src/cod/00129cc8.c
 !src/cod/0012a108.c
 !src/cod/00141628.c
 !src/cod/00141678.c
@@ -4188,6 +4194,7 @@
 !src/cod/00155ae8.c
 !src/cod/00155c68.c
 !src/cod/001573c8.c
+!src/cod/00157498.c
 !src/cod/001582a0.c
 !src/cod/00158328.c
 !src/cod/001594a0.c
@@ -4830,6 +4837,7 @@
 !src/cod/0012f750.cc
 !src/cod/0012fc20.cc
 !src/cod/001321d8.c
+!src/cod/001325a0.cc
 !src/cod/001399a0.c
 !src/cod/0013bd40.c
 !src/cod/0013ee58.c
@@ -4873,6 +4881,7 @@
 !src/cod/0026eb20.c
 !src/cod/0026f328.c
 !src/cod/0026f478.cc
+!src/cod/00270160.cc
 !src/cod/00275978.c
 !src/cod/00276228.c
 !src/cod/00276dc8.c
@@ -5137,6 +5146,7 @@
 !src/cod/00353348.c
 !src/cod/00148160.c
 !src/cod/001c7d50.c
+!src/cod/001c8288.cc
 !src/cod/001c86e8.c
 !src/cod/00274d18.c
 !src/cod/00274fe8.c
@@ -5242,3 +5252,4 @@
 !include/godhand/roomStart.h
 !include/godhand/typeFn.h
 !include/godhand/utyTmr.h
+!include/godhand/cIDTimedSet.h

@@ -6,13 +6,7 @@
 extern int func_00356C58(SftimHn *hn);
 extern int UTY_MulDiv(int a, int b, int c);
 extern void SFMPVF_EndRefFrm(SfdFrm *frm);
-extern void sfmpv_CopyPicUsrInf(SfdUsrBuf *dst, SfdUsrBuf *src);
 void sfmpv_PeekNextPicUd(SjObj *sj, int *type, Sint8 **ext, int *extLen);
-int sfmpv_SetFrmPara(SftimHn *hn, MpvPicAtr *pic, SfdOut *out, SfdFrm **pfrm);
-void sfmpv_ReadRefErrCnt(SftimHn *hn, SfdWork *work, int *x, int *y);
-void sfmpv_SetStartTtu(SftimHn *hn);
-void sfmpv_SetFrmTime(SftimHn *hn, SfdFrm *ft);
-void sfmpv_ChangePicUd(SftimHn *hn, SfdFrm *ft, SjObj *sj);
 extern int sfmpv_IsDefect(SftimHn *hn, int ptype);
 extern int sfmpv_IsPtypeSkip(SftimHn *hn, unsigned int ptype);
 

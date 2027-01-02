@@ -7,7 +7,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 
-extern void func_001325A0(void *self, cVec *pos);
 
 /* A body's method table; cCollisionScroll.h leaves it untyped. */
 #define BODY_VT(n)  ((const cVtEnt *)(n)->vt)

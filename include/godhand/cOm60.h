@@ -48,6 +48,11 @@ typedef char cOm60_ofsRot_check[((int)&((cOm60 *)0)->ofsRot == 0x620) ? 1 : -1];
 typedef char cOm60_unk660_check[((int)&((cOm60 *)0)->unk660 == 0x660) ? 1 : -1];
 typedef char cOm60_unk664_check[((int)&((cOm60 *)0)->unk664 == 0x664) ? 1 : -1];
 
+/* cGameObj.actorId of the bomb that can be kicked (0x129DA8). */
+#define COM60_ID_BOMB 0x364
+
+/* Nonzero while something holds the object (0013c618.c). */
+int cOm60_ckParent(cOm60 *self);
 /* Let go of the object with velocity dir; time above 0 sets the flight timer. */
 void cOm60_setThrow(cOm60 *self, cVec *dir, float time);
 

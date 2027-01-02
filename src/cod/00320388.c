@@ -8,6 +8,10 @@
 #include "godhand/adxbObj.h"
 #include "godhand/globals.h"
 #include "godhand/mwsfd.h"
+#include "godhand/newlibString.h"
+#include "godhand/pl2enc.h"
+#include "godhand/MpvHandle.h"
+#include "godhand/sftim.h"
 
 extern int D_007588C0[2];
 extern void (*D_007588C8[2])();
@@ -563,4 +567,126 @@ int func_00349480(void)
     if (busy != 1 && MWSFD_GetReqSvrBdrLib() != 1)
         mwsfsvr_ExecCbFnRestDecSvr();
     return busy;
+}
+
+/* Fill in a decoded frame, then hold it (to be decoded into again) or hand it on as ready.
+ * The name is a guess. */
+static __inline__ void sfmpv_CommitFrm(SftimHn *hn, SfdWork *work, MpvPicAtr *pic, SfdErr *err,
+                                       MpvHandle *dec, SfdFrm *f, SfdOut *out, int x, int y)
+{
+    int f38;
+
+    f->f48 = work->f88;
+    f38 = pic->f38;
+    f->x = out->f28 + x + work->xOfs;
+    f->y = out->f2C + y;
+    if (f38 != 3 && work->hold == 0)
+        work->hold = f;
+    else
+        work->hold = 0;
+    work->f16C = 0;
+    work->f170 = 0;
+    if (work->hold == 0) {
+        if (hn->prm.fmt == 3 && (pic->picType == 1 || pic->picType == 2))
+            SFMPVF_RefStbyFrm(f);
+        else
+            SFMPVF_StbyFrm(f);
+        MPV_GetDctCnt(dec, &err->f08, &err->f0C);
+        work->f84 = 0;
+    }
+    SFPLY_AddDecPic(hn, 1, pic->picType);
+}
+
+/* Decode one picture from sj into a frame. Returns the error sfmpv_ChkMpvErr reports, or 0
+ * (also when no frame is free). In this file, not with its neighbours in 00353928.c, because at
+ * the front of that one 2 words differ (of 171). */
+__attribute__((section(".text.sfmpv_DecodeFrm")))
+int sfmpv_DecodeFrm(SftimHn *hn, SjObj *sj)
+{
+    SfdErrSlot *cnt = &hn->errSlot;
+    SfdWork *work = hn->mpv.work;
+    SfdErr *err = &hn->errInf;
+    MpvHandle *dec = work->dec;
+    MpvPicAtr *pic = &work->pic;
+    SfdOut out;
+    SfdFrm *frm;
+    int x;
+    int y;
+    long t0;
+    int before;
+    int decRet;
+    int used;
+    int ret;
+
+    if (sfmpv_SetFrmPara(hn, pic, &out, &frm) != 0)
+        return 0;
+    sfmpv_ReadRefErrCnt(hn, work, &x, &y);
+    sfmpv_CopyPicUsrInf(frm->usr, &work->usrRec.buf[0]);
+    sfmpv_SetStartTtu(hn);
+    t0 = func_0035BA58();
+    before = SJRBF_GetFlowCnt(sj, 0, 1);
+    decRet = SFMPVP_DecodeFrmSj(dec, sj, &out, hn);
+    used = SJRBF_GetFlowCnt(sj, 0, 1) - before;
+    SFTMR_AddTsum(&hn->prf[pic->picType], func_0035BA58() - t0);
+    cnt->f0C += out.f28;
+    cnt->f10 += out.f2C;
+    ret = sfmpv_ChkMpvErr(hn, decRet, used, 0xFF000F06);
+    sfmpv_AddRtotSj(hn, used);
+    if (ret != 0) {
+        func_00355630(frm);
+        return ret;
+    }
+    if (used > 0) {
+        func_003554F8(hn, 0);
+        sfmpv_SetFrmTime(hn, frm);
+        sfmpv_ChangePicUd(hn, frm, sj);
+        sfmpv_CommitFrm(hn, work, pic, err, dec, frm, &out, x, y);
+    } else if (work->hold == 0) {
+        func_00355630(frm);
+    }
+    return 0;
+}
+
+/* Makes a Pro Logic II encoder at the first word boundary in buf, with its two tables after it.
+ * Each failure is reported to the error callback and returns 0: no buffer, fewer than 0x400
+ * bytes, or tables that end past the buffer.
+ * In this file because on its own 3 words differ (of 64). */
+__attribute__((section(".text.pl2enc_Create")))
+Pl2Enc *pl2enc_Create(char *buf, int size)
+{
+    Pl2Enc *enc;
+    char *p;
+    unsigned int rem;
+
+    /* The library's version text, read and thrown away as in func_003404B0 (0x3405B0). */
+    D_003EC420;
+    if (buf == 0) {
+        func_00340450((int)D_00456F18); /* cast: it takes the message's address as an int */
+        return 0;
+    }
+    if (size < 0x400) {
+        func_00340450((int)D_00456F40); /* cast: as above */
+        return 0;
+    }
+    /* Casts of the two addresses to unsigned int: to round them up to a word. */
+    rem = (unsigned int)buf & 3;
+    p = buf;
+    if (rem != 0)
+        p = buf - rem + 4;
+    enc = (Pl2Enc *)p; /* the encoder lies in the caller's bytes */
+    func_003A52F0(enc, 0, sizeof(Pl2Enc));
+    p = (char *)(enc + 1); /* the bytes after it */
+    enc->buf = buf;
+    enc->size = size;
+    rem = (unsigned int)p & 3; /* cast: as above */
+    if (rem != 0)
+        p = p - rem + 4;
+    enc->tab0 = (int *)p; /* the tables are words */
+    enc->tab1 = enc->tab0 + 96;
+    pl2enc_Reset(enc);
+    if (p + 2 * 96 * sizeof(int) > buf + size) { /* the end of the second table */
+        func_00340450((int)D_00456F68); /* cast: as above */
+        return 0;
+    }
+    return enc;
 }

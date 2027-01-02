@@ -476,8 +476,8 @@ typedef struct cEm00 {
 
 /* The sway of enemies 0x250 and 0x251 (0026f478.cc). */
 void cEm00_swayParts(cEm00 *self);
-/* Adds the sway rx and ry to joint no (0 to 7) and poses its part. */
-void func_00270160(cEm00 *self, unsigned int no, float rx, float ry);
+/* Pushes sway joint no (0 to 7) by a and then by b, and poses its part. */
+void func_00270160(cEm00 *self, unsigned int no, float a, float b);
 /* Starts the hit volume of the current attack; the kind of the atk[] set in use picks the setup. */
 void func_00260B30(cEm00 *self);
 /* When self is enemy 0x21F: enter another at its position; kind (0 to 4) picks the byte at 0x30 of

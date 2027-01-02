@@ -80,6 +80,9 @@ typedef struct cBox {
 #define CMODEL_MESH_FAR    0x01000000  /* the mesh draws in the back layer */
 #define CMODEL_MESH_SPECIAL 0x00200000  /* mesh draws in the special pass */
 
+/* Bits of cModelNode.tag (0x410). */
+#define CMODEL_NODE_TAG_NO_UV 0x80000000 /* func_00149220 leaves the node's uv as it is */
+
 /* cModel.drawKind: the draw-queue kind a model is sorted into. 0xA picks the
  * kind per node from the node's flags. */
 #define CMODEL_KIND_PER_NODE 0xA
@@ -410,5 +413,9 @@ extern cPmf D_003BFAC0[];
 
 /* Queue node's draw packet of this frame, by the kind its flags pick (0014b810.c). */
 void func_0014B810(cModel *self, cModelNode *node, short id);
+
+/* Scroll node's uv by its mesh's speed times rate, keeping only the fraction of each
+ * (00149220.c). */
+void func_00149220(cModelNode *node, float rate);
 
 #endif
