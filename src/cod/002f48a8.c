@@ -57,7 +57,7 @@ void cObjBlend_stepBlendAndSync(FxModelNode *self)
     }
     moveMotion(self->model);
     o = self->model;
-    StoreVecFromFieldB0_2B6160(&v, self);
+    v = StoreVecFromFieldB0_2B6160(self);
     cVec_copy3(o->pos, &v);
     CopyVec16From20_B62E0(&v, &self->base);
     v.z = v.x;

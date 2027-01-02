@@ -10,7 +10,6 @@ __attribute__((section(".text.cEmManage_GetSpeedRate")))
 float cEmManage_GetSpeedRate(cEmManage *self) {
     return self->speedRate * D_00747A14;
 }
-extern void cDataManager_loadSeWait(void *a0, int a1, int a2, int a3);
 
 /* Creates the actor a room's SET_EM_DATA names, links it into a free slot at
  * the end of the list and runs its entry setup. Returns the actor, or 0 when

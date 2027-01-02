@@ -80,12 +80,17 @@ typedef struct MpsDec {
     MpsSysHd sysHd;                     /* 0x28 */
     char unk48[0xA8 - 0x48];
     MpsPktHd pkt;                       /* 0xA8 */
-    char unkD0[0xE4 - 0xD0];
+    char unkD0[0xD4 - 0xD0];
+    /* 0xD4 what MPS_DecHd calls */
+    int (*decHd)(struct MpsDec *d, unsigned char *p, int len, int *hdrLen, int *kind);
+    char unkD8[0xE4 - 0xD8];
     void (*sysHdCb)(void *obj, MpsSysHdCbInfo *info);   /* 0xE4 */
     void *sysHdCbObj;                   /* 0xE8 */
-    char unkEC[0xF4 - 0xEC];
-    void (*pktCb)(int obj, int streamId, long pts);     /* 0xF4 */
-    int pktCbObj;                       /* 0xF8 */
+    /* 0xEC the two values of MPS_SetPsMapFn; ints, as the handle's conditions they come from */
+    int psMapFn;
+    int psMapObj;                       /* 0xF0 */
+    void (*pktCb)(void *obj, int streamId, long long pts);  /* 0xF4 */
+    void *pktCbObj;                     /* 0xF8 */
 } MpsDec;
 
 /* One MPS handle: f0 is 1 while the slot is free. */
@@ -102,6 +107,13 @@ typedef struct {
 } MPSLIB;
 
 extern int MPS_CheckDelim(const unsigned char *p);
+/* Store the program stream map function and its object (00323a00.c). */
+extern void MPS_SetPsMapFn(MpsDec *d, int fn, int obj);
+/* Set the function called for each packet header, or 0 for none (00325240.c). */
+extern void MPS_SetPesFn(MpsDec *d, void (*fn)(void *obj, int streamId, long long pts), void *obj);
+/* Decode the headers at p. *hdrLen: their bytes. *kind: the MPS_DELIM_* found; 0 or an error
+ * (0032d3a8.c). */
+extern int MPS_DecHd(MpsDec *d, unsigned char *p, int len, int *hdrLen, int *kind);
 extern int mpsdec_DecOneHd(MpsDec *d, unsigned char *p, int unused, int *len, int *kind);
 extern void mpsdec_DecPackHd(MpsDec *obj, unsigned char *buf, int *outLen);
 extern void mpsdec_DecSysHd(MpsDec *obj, unsigned char *buf, int *outLen);

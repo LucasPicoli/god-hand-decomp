@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/TexChan.h"
+#include "godhand/tim2.h"
 
 /* func_00150C10: place one bank header on the next free channels (mode 0 directly, mode 1 unless the
  * header is already loaded) and advance the cursor; returns the first channel, or -1 (sn-2.95.3-136) */
@@ -26,7 +27,6 @@ typedef struct BankCursor {
     int spu;                    /* 0x0C */
 } BankCursor;
 
-extern int func_0030A298(int a0);
 extern void func_003090F8(unsigned char ch, char *hdr, char *addr, unsigned int spu);
 extern short func_00150D78(void *a0, int id);
 extern void func_00309D88(int ch, char *hdr, char *addr, int spu, int flag);

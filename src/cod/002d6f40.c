@@ -6,8 +6,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/globals.h"
 
-extern int LightData_Load(cWorldLightBlob4 *data);
-
 /* Resets the stage lighting: loads the area tables and light presets from the room pack, or,
  * when the room has none, sets the default sky, fog and an empty light list and fills every
  * preset from it; then sets the three default light directions and colours. */
@@ -16,7 +14,7 @@ void func_002D6F40(cWorldLight *self)
 {
     cWorldLightTbl *areaTbl = 0;
     cWorldLightTbl *tbl = 0;
-    cWorldLightBlob4 *loaded = 0;
+    cWorldLightStage *loaded = 0;
     char *far = (char *)self + WORLDLIGHT_FAR_BASE;
     int i;
 
@@ -29,13 +27,13 @@ void func_002D6F40(cWorldLight *self)
             int j;
 
             for (j = 0; j < WORLDLIGHT_PRESET_NUM; j++) {
-                self->slot[j] = 0;
-                if (WORLDLIGHT_FAR_FIELD(far, cWorldLightRec *, preset[j].lights) != 0) {
-                    WORLDLIGHT_FAR_FIELD(far, cWorldLightRec *, preset[j].lights) = 0;
+                self->stage.slot[j] = 0;
+                if (WORLDLIGHT_FAR_FIELD(far, cWorldLightRec *, stage.preset[j].lights) != 0) {
+                    WORLDLIGHT_FAR_FIELD(far, cWorldLightRec *, stage.preset[j].lights) = 0;
                 }
             }
         }
-        loaded = LightData_Load(&self->lightDataHdr) != 0 ? &self->lightDataHdr : 0;
+        loaded = LightData_Load(&self->stage) != 0 ? &self->stage : 0;
     }
     if (areaTbl != 0) {
         self->areaTbl = areaTbl;
@@ -98,18 +96,18 @@ void func_002D6F40(cWorldLight *self)
             self->light[i].state = WORLDLIGHT_LIGHT_FREE;
         }
         for (i = 0; i < WORLDLIGHT_EXTRA_NUM; i++) {
-            self->extra[i].w[0] = 0;
-            self->extra[i].w[1] = 0;
-            self->extra[i].w[2] = 0;
-            self->extra[i].w[3] = 0;
-            self->extra[i].b[0] = 0;
-            self->extra[i].b[1] = 0;
-            self->extra[i].b[2] = 0;
+            self->extra[i].speedTo = 0.0f;
+            self->extra[i].speed = 0.0f;
+            self->extra[i].valueTo = 0.0f;
+            self->extra[i].value = 0.0f;
+            self->extra[i].phase = 0;
+            self->extra[i].unk11 = 0;
+            self->extra[i].timer = 0;
         }
         k = WORLDLIGHT_PRESET_NUM;
         do {
-            self->slot[k - 1] = 0;
-            cWorldLight_savePreset(self, &self->preset[k - 1], self);
+            self->stage.slot[k - 1] = 0;
+            cWorldLight_savePreset(self, &self->stage.preset[k - 1], self);
         } while (--k != 0);
     }
     cVec_set4((cVec *)self->lightDir[0], -0.5f, -0.5f, -0.5f, 0.0f);

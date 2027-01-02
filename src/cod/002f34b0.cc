@@ -18,11 +18,11 @@ extern "C" {
 /* The draw method of the effect sprite node: fades it by depth, age, link and owner, and queues
  * one GS triangle strip of four textured corners. */
 __attribute__((section(".text.func_002F34B0")))
-void func_002F34B0(EspSprtNode *self)
+void func_002F34B0(EspAnim *self)
 {
-    if (self->anim.u.flags & FXTRAIL_HIDDEN)
+    if (self->u.flags & FXTRAIL_HIDDEN)
         return;
-    if (self->anim.owner && (self->anim.owner->flags & 2) && !noOwnerAlpha(self->anim.u.flags))
+    if (self->owner && (self->owner->flags & 2) && !noOwnerAlpha(self->u.flags))
         return;
 
     int scaled = 0;
@@ -33,22 +33,22 @@ void func_002F34B0(EspSprtNode *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(&self->anim) == 1 && (self->anim.link->flags & LINK_SCALE)) {
+        if (linkOn(self) == 1 && (self->link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
-            CopyVec16From20_B62E0(&v, &self->anim.base);
+            CopyVec16From20_B62E0(&v, &self->base);
             CVEC_ASSIGN_VEC(scale, v);
             VU0_LQC2_SQC2_MEM(4, &v, &scale);
-            CVEC_MUL_SCALAR(v, self->anim.link->scale);
-            cNode_setLocalScale(&self->anim.base, &v);
+            CVEC_MUL_SCALAR(v, self->link->scale);
+            cNode_setLocalScale(&self->base, &v);
         }
-        if (!(self->anim.u.flags & FXTRAIL_USE_CAMERA))
+        if (!(self->u.flags & FXTRAIL_USE_CAMERA))
             depth = func_002FE8A0(self, D_0061B6A0);
         else
             depth = func_002FE0D8(self, D_0061B6A0);
         if (scaled == 1)
-            cNode_setLocalScale(&self->anim.base, &scale);
+            cNode_setLocalScale(&self->base, &scale);
     }
     if (depth < 0)
         return;
@@ -58,30 +58,30 @@ void func_002F34B0(EspSprtNode *self)
     fade = 1.0f;
     int end, start;
 
-    end = (self->anim.nearStart + self->anim.depthRange) * 2;
-    if (self->anim.nearStart) {
-        start = self->anim.nearStart * 2;
+    end = (self->nearStart + self->depthRange) * 2;
+    if (self->nearStart) {
+        start = self->nearStart * 2;
         if (depth < start)
             return;
         if (depth < end)
             /* (float): ints on both sides, and the ratio is a float */
-            fade = (float)(depth - start) / (self->anim.depthRange * 2);
+            fade = (float)(depth - start) / (self->depthRange * 2);
     }
-    start = (self->farEnd - self->anim.depthRange) * 2;
+    start = (self->farEnd - self->depthRange) * 2;
     if (self->farEnd) {
         end = self->farEnd * 2;
         if (end < depth)
             return;
         if (start < depth) {
             /* Retail takes abs.s in place, before it forms the divisor (0x2F36C8). */
-            fade = fpu_absInPlace(depth - end) / (self->anim.depthRange * 2);
+            fade = fpu_absInPlace(depth - end) / (self->depthRange * 2);
         }
     }
-    if (self->anim.frameNum)
+    if (self->frameNum)
         /* (float): both are integers here too */
-        fade *= (float)(self->anim.frameNum - self->anim.frameNo) / self->anim.frameNum;
-    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
-        fade *= self->anim.link->factor;
+        fade *= (float)(self->frameNum - self->frameNo) / self->frameNum;
+    if (linkOn(self) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
+        fade *= self->link->factor;
 
     PktQw *p = (PktQw *)PostInc_D_00566E10_0015B0F0_15B0F0(0x140);
     if (p != 0) {
@@ -100,40 +100,40 @@ void func_002F34B0(EspSprtNode *self)
         p->s.w8 = GS_AD;
         p->s.wC = 0;
         p++;
-        if (self->anim.u.flags & FXTRAIL_ZTST_ALWAYS)
+        if (self->u.flags & FXTRAIL_ZTST_ALWAYS)
             p->ad.data = GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_ALWAYS);
         else
             p->ad.data = GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_GEQUAL);
         p->ad.addr = GS_TEST_1;
         p++;
-        if (self->anim.u.flags & FXTRAIL_NO_ZTEST)
+        if (self->u.flags & FXTRAIL_NO_ZTEST)
             zmsk = 0;
         else
             zmsk = 1;
         p->ad.data = GS_SET_ZBUF(0xF8, GS_PSM_Z16S, zmsk);
         p->ad.addr = GS_ZBUF_1;
         p++;
-        func_003002B0(&self->anim, p);
+        func_003002B0(self, p);
         p++;
         p->ad.data = 0;
         p->ad.addr = GS_CLAMP_1;
         p++;
-        texId = func_00151398(D_004664A0, self->anim.texArg, (self->anim.lod >= 3) ? 2 : 1);
+        texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
         p->ad.data = func_00151368(D_004664A0, texId);
         p->ad.addr = GS_TEX0_1;
         p++;
 
         func_002D5080(&D_004A4128[texId].buf[D_007474A0.frame & 1], &texW, &texH);
         /* (float): ints on both sides again; the inner division stays one of ints */
-        du = (float)(texW / self->anim.cols) / texW;
-        dv = (float)(texH / self->anim.rows) / texH;
-        u0 = (self->anim.cell % self->anim.cols) * du;
-        v0 = (self->anim.cell / self->anim.cols) * dv;
-        if (self->anim.u.flags & FXTRAIL_FLIP_A) {
+        du = (float)(texW / self->cols) / texW;
+        dv = (float)(texH / self->rows) / texH;
+        u0 = (self->cell % self->cols) * du;
+        v0 = (self->cell / self->cols) * dv;
+        if (self->u.flags & FXTRAIL_FLIP_A) {
             u0 += du;
             du = -du;
         }
-        if (self->anim.u.flags & FXTRAIL_FLIP_B) {
+        if (self->u.flags & FXTRAIL_FLIP_B) {
             v0 += dv;
             dv = -dv;
         }
@@ -143,10 +143,10 @@ void func_002F34B0(EspSprtNode *self)
         p->ad.addr = GS_ST;
         p++;
 
-        FxTrailColor col = colorScale(self->anim.color, 128.0f);
+        FxTrailColor col = colorScale(self->color, 128.0f);
         clampColor(col, 0.0f, 255.0f);
-        if (self->anim.owner && !noOwnerAlpha(self->anim.u.flags)) {
-            FxTrailOwner *o = self->anim.owner;
+        if (self->owner && !noOwnerAlpha(self->u.flags)) {
+            FxTrailOwner *o = self->owner;
 
             col.a *= o->alpha * (o->fadeA / 255.0f) * (o->fadeB / 255.0f) * (o->fadeC / 255.0f);
         } else {
@@ -203,7 +203,7 @@ void func_002F34B0(EspSprtNode *self)
         p++;
         p->ad.data = GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0);
         p->ad.addr = GS_ZBUF_1;
-        func_002FF748(&self->anim, depth, head, 0);
+        func_002FF748(self, depth, head, 0);
     }
 }
 

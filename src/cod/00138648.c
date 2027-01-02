@@ -56,11 +56,10 @@ void cCamera_calcViewMatrix(struct cCamera *self) {
     sceVu0CameraMatrix(self->mtx[5], &f.p, &f.zd, &f.yd);
 }
 
-/* Coliseum: clear the nearest-enemy slot, take the player in unless the flag byte is set, then take in every regular enemy. */
+/* Coliseum: start over at the first damage give, take the player in unless the flag byte is set,
+ * then take in every regular enemy. */
 
 
-#define COLISEUM_NEAR_OFFSET  0xBC8     /* an int field the header leaves in unkBB0 */
-#define COLISEUM_NEAR(self)   (*(int *)((char *)(self) + COLISEUM_NEAR_OFFSET))
 
 
 
@@ -74,7 +73,7 @@ void ColiseumBattle_findNearEnemy(ColiseumBattle *self) {
     int k;
     int t;
 
-    COLISEUM_NEAR(self) = 0;
+    self->giveNext = 0;
     if (D_005CB010 == 0) {
         NamedHit_applyLevel(self, Getplayer());
     }

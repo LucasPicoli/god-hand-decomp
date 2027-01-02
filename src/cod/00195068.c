@@ -10,7 +10,6 @@
 #include "godhand/cOmBaseRetire.h"
 extern void func_00188798(void *a0);
 extern void func_00195620(void *a0);
-extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"

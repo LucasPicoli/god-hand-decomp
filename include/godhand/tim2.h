@@ -34,9 +34,10 @@ typedef struct Tim2PicHdr {
     unsigned int clutSize;      /* 0x04 */
     unsigned int imageSize;     /* 0x08 */
     unsigned short headerSize;  /* 0x0C */
-    char pad0E[0x11 - 0xE];
+    unsigned short clutColors;  /* 0x0E colours in the CLUT (0x3097E0) */
+    char pad10;
     unsigned char mipNum;       /* 0x11 images: the picture and its reduced copies (0x3092E0) */
-    char pad12;
+    unsigned char clutType;     /* 0x12 0: no CLUT; low 6 bits 1: 16-bit, 2: 24-bit (0x309598) */
     unsigned char imageType;    /* 0x13 */
     unsigned short width;       /* 0x14 */
     unsigned short height;      /* 0x16 */
@@ -48,10 +49,32 @@ typedef struct Tim2PicHdr {
     int mipOfs[1];              /* 0x40 bytes from each image to the next */
 } Tim2PicHdr;
 
-extern int D_0041ED80[];        /* GS pixel format of each TIM2 image type, from 1 (texture bank loads) */
+#define TIM2PACK_HEAD_SIZE  0x40    /* a picture's file and picture header (0x151FFC) */
+
+/* A pack of TIM2 pictures, each with its own CLUT, whose images are uploaded as one: the headers of
+ * every picture, then the image, then the CLUTs one after another. */
+typedef struct Tim2Pack {
+    int unk00;
+    unsigned int num;           /* 0x04 pictures (0x151FEC) */
+    int unk08;
+    unsigned int imageSize;     /* 0x0C bytes (0x151FF8) */
+    int ofs[1];                 /* 0x10 from the pack to each picture's file header (0x152078) */
+} Tim2Pack;
+
+/* GS pixel format of each TIM2 image type, from 1 (the texture bank's two TIM2 loaders). */
+extern const int D_0041ED68[];
+extern const int D_0041ED80[];
+extern const int D_0041ED98[];  /* the same for the pictures of a Tim2Pack (0x152098) */
 
 /* GS buffer width (in 64-pixel units) of a width-pixel image of format psm. */
 int Tim2CalcBufWidth(unsigned int psm, int width);
+
+/* GS block address of CLUT block n: four blocks each, from 0x1C00. */
+int func_0030A298(int n);
+
+/* Upload the CLUT of the picture pic from CLUT block n on and fill in the CLUT fields of its TEX0.
+ * Returns the block after it. */
+int func_00309568(Tim2PicHdr *pic, int n);
 
 /* Build the upload of the texture file tim (image at tbp, CLUT at cbp) into
  * work and its TEX0 register in out, one builder per file kind 0, 1, 2. */

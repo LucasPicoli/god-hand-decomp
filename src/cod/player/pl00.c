@@ -1,11 +1,11 @@
 /* TU: pl00 [player] - recovered C++ class. */
-extern void pl00_reset(void);
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
 #include "include_asm.h"
 
 #include "godhand/vu0.h"
 #include "godhand/pl00.h"
+#include "godhand/pl00Fn.h"
 
 extern void func_001C8D48(void *obj);
 
@@ -19,7 +19,7 @@ void pl00_CannonGameMode(pl00 *a0, int a1) {
         a0->base.step = 0;
         a0->base.stepArg = 0;
     } else {
-        pl00_reset();
+        pl00_reset(a0);
     }
 }
 

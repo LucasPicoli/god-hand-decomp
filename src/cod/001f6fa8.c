@@ -1,4 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cActionButton.h"
+#include "godhand/cWorldLight.h"
 #include "godhand/globals.h"
 
 extern long D_00747640;
@@ -24,20 +26,20 @@ char *FileNameFromObjId(char *out, int id) {
 }
 
 __attribute__((section(".text.func_001F6FA8")))
-int func_001F6FA8(char *p) {
+int func_001F6FA8(cActionButtonEnt *ent) {
     long f;
 
     f = D_00747640 & 0x77F00000000L;
-    if ((f & 0x800000000L) && *(int *)(p + 0x20) == 0) {
+    if ((f & 0x800000000L) && ent->unk20 == 0) {
         return 1;
     }
-    if ((f & 0x100000000L) && *(int *)(p + 0x20) == 1) {
+    if ((f & 0x100000000L) && ent->unk20 == 1) {
         return 1;
     }
-    if ((f & 0x200000000L) && *(int *)(p + 0x20) == 2) {
+    if ((f & 0x200000000L) && ent->unk20 == 2) {
         return 1;
     }
-    if ((f & 0x400000000L) && *(int *)(p + 0x20) == 3) {
+    if ((f & 0x400000000L) && ent->unk20 == 3) {
         return 1;
     }
     return 0;

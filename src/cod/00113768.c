@@ -15,7 +15,6 @@
 extern void Obj0000_Clear_Fields_640_648_124E58(void *a0);
 extern void func_00129578(void *a0);
 extern void func_00129630(void *a0);
-extern int func_002A53A8(void *a0, int a1, float f12, float f13, float f14);
 extern void func_002B1300(void *a0, float f12, float f13, float f14);
 
 __attribute__((section(".text.func_00113768")))

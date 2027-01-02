@@ -81,9 +81,9 @@ int sfply_ResetHn(SftimHn *hn)
 
     errCb = hn->errSlot.fn;
     errCbObj = hn->errSlot.obj;
-    usrCb = hn->usrCb;
+    usrCb = hn->tim.usrCb;
     seek = hn->see.seekObj;
-    usrTimeFn = hn->tim.usrTimeFn;
+    usrTimeFn = hn->tim.timeFn[4];
     extClockFn = hn->tim.extClockFn;
     extArg1 = hn->tim.extClockArg1;
     extArg2 = hn->tim.extClockArg2;
@@ -157,7 +157,7 @@ int sfply_ResetHn(SftimHn *hn)
         SFD_SetSpeed(hn, speed);
     }
     if (usrCb.fn != 0) {
-        hn->usrCb = usrCb;
+        hn->tim.usrCb = usrCb;
         if (D_003EE2F8 != 0) {
             D_003EE2F8(&usrCb);
         }

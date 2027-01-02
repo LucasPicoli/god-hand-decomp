@@ -99,8 +99,7 @@ cActionButtonEnt *func_00125048(pl00 *const self)
 
         if (ROOM_AREA(g->room) != 0
             || ((D_00569B70.data->flags & 0x4000000)
-                /* (const int *): TestBit takes the word's address */
-                && TestBit((const int *)&D_00568240.flags, 2))) {
+                && ArenaResult_testFlag(&D_00568240, 2))) {
             grp0[n0++].id = 15;
         }
     }

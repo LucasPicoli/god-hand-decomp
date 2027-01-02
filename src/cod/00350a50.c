@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/mwsfd.h"
+#include "godhand/sfmpvDec.h"
 #include "godhand/MpvHandle.h"
 #include "godhand/eeRegs.h"
 #include "godhand/eeKernel.h"
@@ -8,7 +9,6 @@ extern void setD3_CHCR(unsigned int chcr);
 
 /* cygnus-2.96 matched TU. */
 
-extern int sfmpv_GetTermSrc(void *hn);                    /* sfmpv_GetTermSrc */
 extern int Obj35C0_IsIndexedSet_1F3C_C380(void *hn, int f);   /* SFTRN_IsSetup */
 extern int SFBUF_GetRingBufSiz(void *hn, int f);             /* SFBUF_GetRingBufSiz */
 

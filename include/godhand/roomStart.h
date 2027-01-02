@@ -25,6 +25,8 @@ void func_002BF150(void *a0);
 void func_001FDF88(void *a0);
 void func_002993A0(void *a0);           /* assembly */
 void func_00299860(void *a0);           /* a0 is not read; retail passes it (0x2A633C) */
+/* Copies filter preset n (0 to 5) into the screen filter's values; a0 is not read. */
+void *func_002A2818(void *a0, int n);
 void func_0031CC48(void);
 void func_002A71B0(void);
 void func_0031D1B0(void);

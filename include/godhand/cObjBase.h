@@ -19,12 +19,24 @@
 #include "godhand/vu0.h"
 
 /* The sequence data of a motion (the game's SEQ_DATA_HEADER_1): starts with
- * "SEQ\0"; its effect block is an {ofs, num} pair at 0x14. */
+ * "SEQ\0"; its effect block is an {ofs, num} pair at 0x14.
+ * The field names are guesses from what Motion_seq_ctr does with them. */
 typedef struct SEQ_DATA_HEADER_1 {
     char magic[4];                      /* 0x00 "SEQ\0" */
-    char unk04[0x10];
+    char unk04[4];
+    unsigned short spdOfs;              /* 0x08 byte offset of the speed keys (0x2C8048) */
+    unsigned short spdNum;              /* 0x0A */
+    unsigned short seOfs;               /* 0x0C byte offset of the sound keys (0x2C8120) */
+    unsigned short seNum;               /* 0x0E */
+    unsigned short flagOfs;             /* 0x10 byte offset of the flag keys (0x2C8864) */
+    unsigned short flagNum;             /* 0x12 */
     unsigned short entryOfs;            /* 0x14 byte offset of the effect entries */
     unsigned short entryNum;            /* 0x16 */
+    char unk18;
+    unsigned char spdKind;              /* 0x19 1: the speed keys can be read (0x2C80A0) */
+    unsigned char seKind;               /* 0x1A the same for the sound keys (0x2C8140) */
+    unsigned char flagKind;             /* 0x1B the same for the flag keys (0x2C8878) */
+    unsigned char entryKind;            /* 0x1C the same for the effect entries (0x2C89A8) */
 } SEQ_DATA_HEADER_1;
 
 /* One effect the actor starts or stops each time its sequence step runs. */
@@ -112,12 +124,20 @@ static __inline__ void cEffectParam_init(cEffectParam *p)
     cVec motScale;                      /* 0x370 the motion's root scale (func_00158328) */ \
     char unk380[0x10]; \
     char unk390[0x10]; \
-    char unk3A0[0xC]; \
+    unsigned short seId;                /* 0x3A0 the last sound key's sound (0x2C81FC) */ \
+    unsigned short seBank;              /* 0x3A2 its bank byte (0x2C81E0) */ \
+    unsigned short seRand;              /* 0x3A4 its random range (0x2C81F4) */ \
+    char unk3A6[2]; \
+    float seqRate;                      /* 0x3A8 last frame's motionRate (0x2C8A8C) */ \
     unsigned short seqFlags;            /* 0x3AC Motion_seq_ctr clears it each frame, then ORs in every flag key covering the frame */ \
     unsigned short seqEffectNum;        /* 0x3AE entries in use */ \
     cSeqEffect seqEffect[8];            /* 0x3B0 */ \
-    char unk410[0x10];                  /* 0x410 Motion_seq_ctr's own state */ \
-    char unk420[0x8]; \
+    unsigned char seqEffectDone[8];     /* 0x410 bit 7: seqEffect entry filled (0x2C8A64) */ \
+    struct SpdData *seqSpd;             /* 0x418 the speed keys (0x2C8080) */ \
+    float seqFrame;                     /* 0x41C last frame's motionFrame (0x2C8A88) */ \
+    unsigned char seqEffectOff;         /* 0x420 bit 0: leave seqEffect alone (0x2C897C) */ \
+    char unk421[3]; \
+    int seqSEBase;                      /* 0x424 first of the enemy's own sounds (0x1595F4) */ \
     char *motion;                       /* 0x428 the motion to play */ \
     struct SEQ_DATA_HEADER_1 *seqData;  /* 0x42C the motion's sequence data ("SEQ\0") */ \
     float motionFrame;                  /* 0x430 current frame of the motion */ \

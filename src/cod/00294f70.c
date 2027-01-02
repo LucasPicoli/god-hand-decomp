@@ -6,7 +6,6 @@
 #include "godhand/cDataManager.h"
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
-extern void cDataManager_loadSeWait(cDataManager *mgr, int id, int se, int wait);
 
 /* Retail keeps the D_007474A0 base in a register; naming D_007474A0.room directly rebuilds it with lui on each read. */
 static inline GameWork *game(void)

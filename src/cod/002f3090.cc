@@ -119,8 +119,8 @@ void EspJitterNode_placeGrid(EspJitterNode *self)
             CVEC_COPY(a, rp);
             cNode_setLocalTranslation(&self->anim.base, &a);
         }
-        /* Draw is declared on EspSprtNode; both nodes start with EspAnim. */
-        func_002F34B0((EspSprtNode *)self);
+        /* Draw is declared on EspAnim; both nodes start with EspAnim. */
+        func_002F34B0((EspAnim *)self);
     }
     {
         cVec a;

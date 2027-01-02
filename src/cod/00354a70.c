@@ -2,7 +2,6 @@
  * buffer from buf[]. */
 #include "godhand/sftim.h"
 
-extern void SFTIM_InitTtu(void *p, int a);
 extern void sfmpv_InitPicAtr(void *p);
 
 __attribute__((section(".text.sfmpv_InitFrmObj")))

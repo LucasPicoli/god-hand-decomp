@@ -1,16 +1,17 @@
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/cFxBurst.h"
 #include "godhand/cNode.h"
+#include "godhand/espSys.h"
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/mtx.h"
 
-
-/* When the countdown has run out, turns the node's velocity (and its acceleration, when accelFlag
- * says so) by the parent's world matrix, then detaches the node from the parent. */
+/* When the node's key has reached unk103, turns its velocity and, in move mode 1, its acceleration
+ * by the parent's world matrix, then detaches the node from the parent with its world rotation, or
+ * its own with ESP_ANIM_KEEP_ROT. Nothing when unk103 is below 0 or there is no parent. When the
+ * velocity is in world space already, only unk103 is cleared. */
 __attribute__((section(".text.cFxBurst_releaseFromParent")))
-void cFxBurst_releaseFromParent(cFxBurst *self)
+void cFxBurst_releaseFromParent(EspAnim *self)
 {
     cVec p;
     cVec v;
@@ -24,21 +25,21 @@ void cFxBurst_releaseFromParent(cFxBurst *self)
 
     if (func_002B5E50(self) == 0)
         return;
-    if (self->count < 0)
+    if (self->unk103 < 0)
         return;
-    if (self->count - self->limit > 0)
+    if (self->unk103 - self->key > 0)
         return;
-    self->count = 0;
+    self->unk103 = 0;
     func_002B62F8(&p, (char *)self);
-    if (!(self->flags & FXBURST_F_SKIP)) {
-        if (self->flags & FXBURST_F_WORLD)
+    if (!(self->u.sflags & ESP_ANIM_KEEP_VEL)) {
+        if (self->u.sflags & ESP_ANIM_WORLD)
             return;
         pv = &v;
         pm = m;
         v.x = self->vel[0];
         v.y = self->vel[1];
         v.z = self->vel[2];
-        self->flags |= FXBURST_F_WORLD;
+        self->u.sflags |= ESP_ANIM_WORLD;
         pv->w = 1.0f;
         MtxCopy(pm, CallThenReturnPlusB0_002B6420_2B61B0((void *)func_002B5E50(self)));
         VU0_SQC2_VF0_MEM(&t, 0);
@@ -48,7 +49,7 @@ void cFxBurst_releaseFromParent(cFxBurst *self)
         self->vel[0] = v.x;
         self->vel[1] = v.y;
         self->vel[2] = v.z;
-        if (self->accelFlag == FXBURST_ACCEL_ON) {
+        if (self->moveMode == ESP_MOVE_ACCEL) {
             t.x = self->accel[0];
             t.y = self->accel[1];
             t.z = self->accel[2];
@@ -60,7 +61,7 @@ void cFxBurst_releaseFromParent(cFxBurst *self)
         }
     }
     if (func_002B5E50(self) != 0) {
-        if (!(self->flags & FXBURST_F_FROZEN)) {
+        if (!(self->u.sflags & ESP_ANIM_KEEP_ROT)) {
             func_002B60D0(&v, self);
             if (&p != &v) {
                 p.x = v.x;

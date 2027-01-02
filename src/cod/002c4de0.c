@@ -18,7 +18,7 @@ void cScenario_runExitFunc(cScenario *self) {
 
 __attribute__((section(".text.cScenario_isOmBreak_2C51E8")))
 /* isOmBreak for the object with this packed name. */
-int cScenario_isOmBreak_2C51E8(cScenario *self, long name) {
+long cScenario_isOmBreak_2C51E8(cScenario *self, long name) {
     /* (char *): &D_00754C58 is a PtrVecRef * here; cObjBaseArray_SearchOM takes a char * */
     return cScenario_isOmBreak(self, cObjBaseArray_SearchOM((char *)&D_00754C58, name));
 }

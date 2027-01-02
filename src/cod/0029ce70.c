@@ -5,8 +5,6 @@
 #include "godhand/gsPacket.h"
 #include "godhand/cFilterTag.h"
 
-extern void func_00299BA0(char *a0, int a1, int *pal, int mode);
-
 /* Which half of the double buffer the next strip reads; toggled after each pass. */
 #define BUF(ctx) (*(unsigned int *)((ctx) + 0x10018))
 

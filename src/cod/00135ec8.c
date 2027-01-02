@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/lineGeom.h"
 #include "godhand/sceVu0.h"
+#include "godhand/vu0.h"
 
 
 
@@ -64,80 +65,4 @@ int func_00135EC8(void *a0, void *a1, void *a2, void *a3, void *a4) {
         }
     }
     return 0;
-}
-
-#include "godhand/vu0.h"
-
-
-
-
-__attribute__((section(".text.func_00156BE8")))
-cVec *func_00156BE8(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *a4) {
-    char buf[0x40] __attribute__((aligned(16)));
-    char *s2 = (char *)a3;
-    char *p1;
-    char *p2;
-    char *p3;
-    float k;
-    float len;
-
-    VU0_SQC2_VF0(buf, 0x0);
-    k = func_00156AC0(a1, a2, a3);
-    p1 = buf + 0x10;
-    VU0_SQC2_VF0(buf, 0x20);
-    VU0_LQC2(4, a4, 0x0);
-    VU0_LQC2(5, s2, 0x0);
-    VU0_VSUB_XYZ(4, 4, 5);
-    VU0_SQC2(4, buf, 0x20);
-    p2 = buf + 0x20;
-    VU0_LQC2(4, p2, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    if ((char *)buf != p1) {
-        float x = *(float *)(buf + 0x10);
-        float y = *(float *)(buf + 0x14);
-        float z = *(float *)(buf + 0x18);
-
-        *(float *)(buf + 0x0) = x;
-        *(float *)(buf + 0x4) = y;
-        *(float *)(buf + 0x8) = z;
-    }
-
-    VU0_SQC2_VF0(buf, 0x30);
-    len = Tramp_001F7DF8_00101E28(buf);
-    if (len > 0.0f) {
-        float inv = 1.0f / len;
-
-        *(float *)(buf + 0x3C) = *(float *)(buf + 0xC);
-        *(float *)(buf + 0x30) = *(float *)(buf + 0x0) * inv;
-        *(float *)(buf + 0x34) = *(float *)(buf + 0x4) * inv;
-        *(float *)(buf + 0x38) = *(float *)(buf + 0x8) * inv;
-    }
-
-    p3 = buf + 0x30;
-    VU0_LQC2(4, p3, 0x0);
-    VU0_SQC2(4, buf, 0x20);
-    VU0_LQC2(4, p2, 0x0);
-    VU0_SQC2(4, buf, 0x30);
-    VU0_LQC2(4, buf, 0x30);
-    VU0_LOAD_SCALAR(5, k);
-    VU0_VMULX_XYZ(4, 4, 5);
-    VU0_SQC2(4, buf, 0x30);
-    VU0_LQC2(4, p3, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    if ((char *)buf != p1) {
-        float x = *(float *)(buf + 0x10);
-        float y = *(float *)(buf + 0x14);
-        float z = *(float *)(buf + 0x18);
-
-        *(float *)(buf + 0x0) = x;
-        *(float *)(buf + 0x4) = y;
-        *(float *)(buf + 0x8) = z;
-    }
-
-    VU0_LQC2(4, buf, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    VU0_VADD_XYZ_IP(buf, 0x10, s2);
-    VU0_LQC2(4, p1, 0x0);
-    VU0_SQC2(4, a0, 0x0);
-    return a0;
 }

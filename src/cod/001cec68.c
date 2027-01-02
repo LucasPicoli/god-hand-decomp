@@ -32,7 +32,7 @@ void cNode_lockOnScreen(LockNode *node) {
     cVec screen;
 
     orig = func_002B6310(&node->base);
-    StoreVecFromFieldB0_2B6160(&field, node);
+    field = StoreVecFromFieldB0_2B6160(node);
     cCamera_getScreenPos(&screen, D_005CAFF0[0], &field);
     if (0.0f < screen.z) {
         node->flags &= ~NODE_LOCKED;
@@ -86,7 +86,7 @@ void cOmBase_stepDrift(DriftObj *self) {
 /* Store x, and when there is a target set its direction to (x, 0, 0) and run func_0031A088 unless that direction is zero. */
 __attribute__((section(".text.cObj_setFloatAndVec")))
 void cObj_setFloatAndVec(TurnObj *self, float x) {
-    SteerTarget *target = self->target;
+    objScroll *target = self->target;
     cVec v;
 
     if (target == 0) {
@@ -97,7 +97,7 @@ void cObj_setFloatAndVec(TurnObj *self, float x) {
     v.x = x;
     v.y = 0.0f;
     v.z = 0.0f;
-    cVec_copy3(&target->dir, &v);
+    cVec_copy3(&target->startRot, &v);
     func_0031A0B8(target, 3);
     if (v.x != 0.0f || v.y != 0.0f || v.z != 0.0f) {
         func_0031A088((char *)target, 3); /* defined on char * */

@@ -19,7 +19,6 @@ extern void cScenario_debugPrint(void *printer, char *fmt, int value);
 extern void cE3_setEnding(cE3 *self, int kind);
 extern void Obj0000_Swap_Field_4_In_Scaled_A1_Entry_1F7800(cActionButton *self, int priority, cActionButtonEnt *ent);
 extern void cE3_exec(void *e3);
-extern void func_002A6FF8(cGame *self);
 extern void Move(void);
 extern void Trans(void);
 

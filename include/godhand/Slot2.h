@@ -14,27 +14,38 @@
 
 #define SLOT2_REEL_NUM     3
 #define SLOT2_REEL_SIZE    0xE8
+#define SLOT2_STRIP_NUM    21        /* symbols round a reel (0x1E8970) */
 #define SLOT2_BET_MAX      3         /* bet level 0..3 */
 #define SLOT2_END_OVER     0         /* endFlag bit: the game is over (0x1E4BBC, 0x1E4BDC) */
+
+struct cModel;
 
 /* Every part of the machine runs the same small state machine: a screen,
  * a step inside it and a phase inside the step. */
 typedef struct Slot2Reel {
-    int unk00;
+    struct cModel *model;           /* 0x00 the drum (0x1E8844, 0x1E8D58), TurnObj's
+                                     * target; only its cModel part is used here */
     int state;                      /* 0x04 */
     int step;                       /* 0x08 */
     int phase;                      /* 0x0C */
-    char unk10[0x98];
+    int timer;                      /* 0x10 frames the reel still gains speed (0x1E88D0) */
+    char unk14[0x40];
+    int strip[SLOT2_STRIP_NUM];     /* 0x54 the symbols round the drum (0x1E89D4) */
     int sym[3];                     /* 0xA8 symbol on the top, middle, bottom row */
-    char unkB4[0xC];
-    unsigned int doneFlag;          /* 0xC0 bit 0 set once the reel stopped */
-    int target;                     /* 0xC4 line to stop on (0x1E5638 sw) */
+    unsigned short num;             /* 0xB4 symbols in strip (Ring_pickByAngle 0x1E8ECC) */
+    char unkB6[2];
+    float angle;                    /* 0xB8 turn per frame in radians (0x1E8D04) */
+    float angleMax;                 /* 0xBC the most angle grows to (0x1E891C) */
+    unsigned int doneFlag;          /* 0xC0 bit 0 set, bit 1 cleared and set, bit 2 set by
+                                     * func_001E8830 (0x1E8898, 0x1E892C, 0x1E8904, 0x1E8D78) */
+    int target;                     /* 0xC4 symbol to stop on, 9 for none (0x1E5638 sw,
+                                     * 0x1E8974, 0x1E89D8) */
     unsigned char stopMode;         /* 0xC8 (0x1E5644 sb) */
     char unkC9[3];
     int exclude[3];                 /* 0xCC the last reel's copy of the middle reel's result
                                      * (0x1E5800 to 0x1E5808) */
     int result[3];                  /* 0xD8 (0x1E578C, 0x1E57F8, 0x1E57FC) */
-    char unkE4[4];
+    float stopDeg;                  /* 0xE4 the angle to stop at, in degrees (0x1E8C78) */
 } Slot2Reel;                        /* 0xE8 */
 
 typedef struct Slot2Panel {         /* the prize board at +0x310; Slot1 has one at +0x370 */
@@ -102,6 +113,11 @@ typedef struct Slot2LineTbl {
 } Slot2LineTbl;
 
 extern const Slot2LineTbl D_0042B938;
+
+/* One frame of a reel: spin, pick the stop, settle on it. */
+void func_001E8830(Slot2Reel *self);
+/* Store the symbol at the drum's angle and its two neighbours in sym. Slot1's reels use it too. */
+void Ring_pickByAngle(Slot2Reel *self);
 
 /* Draw the prize line and the reel pattern, then stop the reels a second apart (0x1E5448). */
 void Slot2_StopReels(Slot2 *self);

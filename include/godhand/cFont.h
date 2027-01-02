@@ -18,6 +18,15 @@
 #define CFONT_STATE_OFFSET  0x2A050     /* start of cFontState inside cFont */
 #define CFONT_SLOT_NUM      5           /* texture slots, at least: func_002A4970 fills slot 4 */
 
+/* cFontState.unk20: where a glyph lies from its position, read by func_002A53A8
+ * (0x2A55F4..0x2A5678). The names are ours. */
+#define CFONT_ALIGN_LEFT        0x01
+#define CFONT_ALIGN_CENTER_X    0x02
+#define CFONT_ALIGN_RIGHT       0x04
+#define CFONT_ALIGN_TOP         0x08
+#define CFONT_ALIGN_CENTER_Y    0x10
+#define CFONT_ALIGN_BOTTOM      0x20
+
 typedef struct cFontState {
     int kind;                           /* 0x00 (0x2A050) */
     char *cur;                          /* 0x04 next free byte of sprite memory */
@@ -27,7 +36,7 @@ typedef struct cFontState {
     int phaseArg;                       /* 0x14 */
     float unk18;                        /* 0x18 cMessDrawFont_draw: scale * charW * zoomX */
     float unk1C;                        /* 0x1C cMessDrawFont_draw: scale * charH * zoomY */
-    int unk20;                          /* 0x20 cMessDrawFont_draw stores 9 */
+    int unk20;                          /* 0x20 CFONT_ALIGN_*; cMessDrawFont_draw stores 9 */
     int colour;                         /* 0x24 packed RGBA, 0x80808080 is neutral */
     short layer;                        /* 0x28 */
     char unk2A[2];
@@ -66,6 +75,11 @@ void BuildGifPacket_2A5930(cFont *self);                    /* 00284a90.c */
 
 /* Take amt bytes of the sprite memory of the font at o; 0 when they don't fit (001fd6b8.c). */
 unsigned int func_002A4F30(char *o, unsigned int amt);
+
+/* Queue the upload of slot slotIdx's texture (002a4fd8.c). */
+void func_002A4FD8(cFont *self, int slotIdx);
+/* Queue the sprite of glyph id at (x, y, z) and return its width (002a53a8.c). */
+unsigned short func_002A53A8(cFont *self, unsigned short id, float x, float y, float z);
 
 /* Put a font texture and its info record in a slot (0012cae0.c). */
 void cFont_setTextureAddr(cFont *self, int idx, cFontTexRes *res, cFontTexInfo *info);

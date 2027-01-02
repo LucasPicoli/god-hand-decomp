@@ -26,6 +26,10 @@ struct cGameObj;
 #define SLOT1_MARK_ON      0x4000    /* markFlag, selFlag: shown */
 #define SLOT1_END_OVER     0         /* endFlag bit: the game is over (0x1E00A0) */
 #define SLOT1_END_SLOW     4         /* endFlag bit: the debug menu's SLOW_MODE (0x1E3484 dsra 4) */
+#define SLOT1_END_STOP0    5         /* endFlag bit: reel 0 was stopped (0x1E1278); 6 and 7 for
+                                      * reels 1 and 2 (0x1E173C, 0x1E1C50) */
+#define SLOT1_END_STOP1    6
+#define SLOT1_END_STOP2    7
 #define SLOT1_END_HALF     8         /* endFlag bit: a bonus comes once in n / 2 games, not n
                                       * (0x1E0944 dsra 8); the intro clears it */
 

@@ -8,7 +8,6 @@
 #include "godhand/cEmManage.h"
 extern void func_00188798(void *a0);
 extern void func_001A5D68(void *a0);
-extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 #include "godhand/objField.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cOmBase.h"

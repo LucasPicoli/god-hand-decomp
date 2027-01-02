@@ -51,11 +51,11 @@ static inline PktQw *espPktAlpha(EspAnim *self, PktQw *p)
  * its alpha is under 0.001; when the projection returns a negative depth; outside the depth range;
  * or when the packet heap is full. */
 __attribute__((section(".text.func_002FEC38")))
-void func_002FEC38(EspSprtNode *self)
+void func_002FEC38(EspAnim *self)
 {
-    if (self->anim.u.flags & FXTRAIL_HIDDEN)
+    if (self->u.flags & FXTRAIL_HIDDEN)
         return;
-    if (self->anim.color.a < 0.001f)
+    if (self->color.a < 0.001f)
         return;
 
     int scaled = 0;
@@ -66,22 +66,22 @@ void func_002FEC38(EspSprtNode *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(&self->anim) == 1 && (self->anim.link->flags & LINK_SCALE)) {
+        if (linkOn(self) == 1 && (self->link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
-            CopyVec16From20_B62E0(&v, &self->anim.base);
+            CopyVec16From20_B62E0(&v, &self->base);
             CVEC_ASSIGN_VEC(scale, v);
             VU0_LQC2_SQC2_MEM(4, &v, &scale);
-            CVEC_MUL_SCALAR(v, self->anim.link->scale);
-            cNode_setLocalScale(&self->anim.base, &v);
+            CVEC_MUL_SCALAR(v, self->link->scale);
+            cNode_setLocalScale(&self->base, &v);
         }
-        if (!(self->anim.u.flags & FXTRAIL_USE_CAMERA))
+        if (!(self->u.flags & FXTRAIL_USE_CAMERA))
             depth = func_002FE8A0(self, D_0061B760);
         else
             depth = func_002FE0D8(self, D_0061B760);
         if (scaled == 1)
-            cNode_setLocalScale(&self->anim.base, &scale);
+            cNode_setLocalScale(&self->base, &scale);
     }
     if (depth < 0)
         return;
@@ -91,58 +91,58 @@ void func_002FEC38(EspSprtNode *self)
     fade = 1.0f;
     int end, start;
 
-    end = (self->anim.nearStart + self->anim.depthRange) * 2;
-    if (self->anim.nearStart) {
-        start = self->anim.nearStart * 2;
+    end = (self->nearStart + self->depthRange) * 2;
+    if (self->nearStart) {
+        start = self->nearStart * 2;
         if (depth < start)
             return;
         if (depth < end)
             /* (float): ints on both sides, and the ratio is a float */
-            fade = (float)(depth - start) / (self->anim.depthRange * 2);
+            fade = (float)(depth - start) / (self->depthRange * 2);
     }
-    start = (self->farEnd - self->anim.depthRange) * 2;
+    start = (self->farEnd - self->depthRange) * 2;
     if (self->farEnd) {
         end = self->farEnd * 2;
         if (end < depth)
             return;
         if (start < depth) {
             /* Retail takes abs.s in place, before it forms the divisor (0x2FEE5C). */
-            fade = fpu_absInPlace(depth - end) / (self->anim.depthRange * 2);
+            fade = fpu_absInPlace(depth - end) / (self->depthRange * 2);
         }
     }
-    if (self->anim.frameNum)
+    if (self->frameNum)
         /* (float): both are integers here too */
-        fade *= (float)(self->anim.frameNum - self->anim.frameNo) / self->anim.frameNum;
-    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
-        fade *= self->anim.link->factor;
+        fade *= (float)(self->frameNum - self->frameNo) / self->frameNum;
+    if (linkOn(self) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
+        fade *= self->link->factor;
 
     int texW, texH;
     float du, dv, u0, v0;
-    int texId = func_00151398(D_004664A0, self->anim.texArg, (self->anim.lod >= 3) ? 2 : 1);
+    int texId = func_00151398(D_004664A0, self->texArg, (self->lod >= 3) ? 2 : 1);
 
     func_002D5080(&D_004A4128[texId].buf[D_007474A0.frame & 1], &texW, &texH);
     /* (float): the inner division stays one of ints, the outer is one of floats */
-    du = (float)(texW / self->anim.cols) / texW;
-    dv = (float)(texH / self->anim.rows) / texH;     /* (float): as above */
-    u0 = (self->anim.cell % self->anim.cols) * du;
-    v0 = (self->anim.cell / self->anim.cols) * dv;
-    if (self->anim.u.flags & FXTRAIL_FLIP_A) {
+    du = (float)(texW / self->cols) / texW;
+    dv = (float)(texH / self->rows) / texH;     /* (float): as above */
+    u0 = (self->cell % self->cols) * du;
+    v0 = (self->cell / self->cols) * dv;
+    if (self->u.flags & FXTRAIL_FLIP_A) {
         u0 += du;
         du = -du;
     }
-    if (self->anim.u.flags & FXTRAIL_FLIP_B) {
+    if (self->u.flags & FXTRAIL_FLIP_B) {
         v0 += dv;
         dv = -dv;
     }
 
-    FxTrailColor col = colorScale(self->anim.color, 128.0f);
+    FxTrailColor col = colorScale(self->color, 128.0f);
     clampColor(col, 0.0f, 255.0f);
     /* Two ifs, each with its own fade: retail loads 255.0f again for the owner's fades (0x2FF17C).
      * With the two tests in one if, it is shared with the clamp: 706 for 708 instructions. */
-    if (self->anim.owner) {
-        FxTrailOwner *o = self->anim.owner;
+    if (self->owner) {
+        FxTrailOwner *o = self->owner;
 
-        if (!noOwnerAlpha(self->anim.u.flags)) {
+        if (!noOwnerAlpha(self->u.flags)) {
             if (o->flags & 2)
                 col.a = 0.0f;
             else
@@ -171,19 +171,19 @@ void func_002FEC38(EspSprtNode *self)
         p->s.w8 = GS_AD;
         p->s.wC = 0;
         p++;
-        if (self->anim.data->flags & ESP_DATA_WRITE_ALPHA)
+        if (self->data->flags & ESP_DATA_WRITE_ALPHA)
             p = pktAd(p, GS_FRAME_1, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0));
         else
             p = pktAd(p, GS_FRAME_1, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0xFF000000));
         p = pktAd(p, GS_CLAMP_1, 0);
-        if ((self->anim.u.flags & FXTRAIL_ZTST_ALWAYS) || self->anim.lod == 4)
+        if ((self->u.flags & FXTRAIL_ZTST_ALWAYS) || self->lod == 4)
             p = pktAd(p, GS_TEST_1, GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_ALWAYS));
         else
             p = pktAd(p, GS_TEST_1, GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_GEQUAL));
         int zmsk = quadFlag(self, FXTRAIL_NO_ZTEST) == 0;
         /* p moves on with the blend write: retail forms p + 1 in another register (0x2FF368). */
         pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, zmsk));
-        p = espPktAlpha(&self->anim, p + 1);
+        p = espPktAlpha(self, p + 1);
         p = pktAd(p, GS_TEX0_1, func_00151368(D_004664A0, texId));
         p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 0xC, GS_AD);
         p = pktST(p, u0 * D_0061B7A8[0].f, v0 * D_0061B7A8[0].f);
@@ -201,7 +201,7 @@ void func_002FEC38(EspSprtNode *self)
         p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 2, GS_AD);
         p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0));
         pktAd(p, GS_FRAME_1, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0));
-        func_002FF748(&self->anim, depth, pk, 0);
+        func_002FF748(self, depth, pk, 0);
     }
 }
 

@@ -15,6 +15,7 @@ extern unsigned short D_003F2060[];
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cGameObjSort.h"
 #include "godhand/cEmManage.h"
 #include "godhand/motion.h"
 #include "godhand/gameWork.h"

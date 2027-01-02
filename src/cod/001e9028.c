@@ -2,8 +2,6 @@
 
 #include "godhand/turnObj.h"
 
-extern void cObj_setFloatAndVec(TurnObj *self, float angle);
-
 /* Advance the angle by step, clamp it against limit (above it for a positive limit, below it
  * otherwise), then apply it. */
 __attribute__((section(".text.TurnObj_addAngleClamped")))

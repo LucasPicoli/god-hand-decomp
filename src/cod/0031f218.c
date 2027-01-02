@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/MpvHandle.h"
+#include "godhand/sfmpsDec.h"
 
 extern unsigned char D_00450FD8[];
 
@@ -9,11 +10,8 @@ int func_00373A68(int *a0) {
 }
 
 __attribute__((section(".text.sfmps_Concat")))
-int sfmps_Concat(int *a0) {
-    int *p = *(int **)((char *)a0 + 0x1F7C);
-    int v = *(int *)((char *)p + 0x20) + 1;
-    *(int *)((char *)p + 0x20) = v;
-    return v;
+void sfmps_Concat(SftimHn *hn) {
+    ((SfdSjTbl *)hn->ch.sjTbl)->nConcat++;
 }
 
 __attribute__((section(".text.MPV_SetPicUsrBuf")))

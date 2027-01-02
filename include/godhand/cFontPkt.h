@@ -1,4 +1,5 @@
-/* include/godhand/cFontPkt.h - the packet func_002A4FD8 builds to upload a font texture.
+/* include/godhand/cFontPkt.h - the packets that upload a font texture (func_002A4FD8) and
+ * draw one glyph (func_002A53A8).
  *
  * SN units only: the quadwords are SN's 128-bit long long. Field names are ours. */
 #ifndef GODHAND_CFONTPKT_H
@@ -50,5 +51,21 @@ typedef struct FontTexPkt {
     GsAd tex1;                          /* 0x1B0 */
 } FontTexPkt;
 typedef char FontTexPkt_size_check[sizeof(FontTexPkt) == 0x1C0 ? 1 : -1];
+
+/* func_002A53A8's packet: the registers one glyph is drawn with, then its sprite. */
+typedef struct FontGlyphPkt {
+    unsigned long dmaTag;               /* 0x00 cnt, 8 qwords */
+    int vifFlush;                       /* 0x08 */
+    int vifDirect;                      /* 0x0C DIRECT 8 */
+    unsigned long envTag[2];            /* 0x10 A+D, 2 registers */
+    GsAd tex0;                          /* 0x20 */
+    GsAd tex1;                          /* 0x30 */
+    unsigned long primTag[2];           /* 0x40 A+D, 4 registers, with PRIM */
+    GsAd uv0;                           /* 0x50 */
+    GsAd xyz0;                          /* 0x60 */
+    GsAd uv1;                           /* 0x70 */
+    GsAd xyz1;                          /* 0x80 */
+} FontGlyphPkt;
+typedef char FontGlyphPkt_size_check[sizeof(FontGlyphPkt) == 0x90 ? 1 : -1];
 
 #endif

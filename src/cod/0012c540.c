@@ -7,7 +7,6 @@
 #include "godhand/motion.h"
 #include "godhand/pl00Fn.h"
 extern void FollowObj_snapToPlayer(void *a0, int a1);
-extern void pl00_reset(void *a0);
 __attribute__((section(".text.func_0012C540"))) void func_0012C540(void *a0, int a1)
 {
   char *s0 = (char *) a0;

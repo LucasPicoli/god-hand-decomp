@@ -8,6 +8,7 @@
 #include "godhand/cGameObj.h"
 
 /* Bits of cOm71.flags (0x600). */
+#define COM71_F_BIT2            0x4     /* set at the bet step (0x1EA32C); no known reader */
 #define COM71_F_NO_NULL_SPEED   0x80    /* func_001B1E30 skips cObjBase_addNullSpeed */
 
 typedef struct cOm71 {
@@ -16,6 +17,8 @@ typedef struct cOm71 {
     int flags;                          /* 0x600 COM71_F_* */
 } cOm71;
 
+/* Start motion table entry 0x10 (the wait motion). */
+void cOm71_SetMotionWait(void *a0);
 /* Start motion table entry 0x48 (the win motion on the result screen). */
 void cOm71_SetMotion100(void *a0);
 /* Start motion table entry 0x54 (the lose motion on the result screen). */

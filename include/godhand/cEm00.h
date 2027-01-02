@@ -167,6 +167,11 @@ typedef struct cEm00Atk {
 /* The counter attack's phase in the enemy phase table D_003BF738. */
 #define CEM00_PHASE_COUNTER     0x14
 
+/* The mode 0 phases of a counter attack on a hit, the second for enemies 0x220 to 0x222 (0x20D0A0
+ * and 0x20D0F4, 0x20D634 and 0x20D66C). */
+#define CEM00_PHASE_HIT_COUNTER  0x0A
+#define CEM00_PHASE_TWIN_COUNTER 0x12
+
 /* The jump's phase in the enemy phase table D_003BF1C8 (func_0023FA88). */
 #define CEM00_PHASE_JUMP        0x74
 
@@ -179,13 +184,20 @@ typedef struct cEm00Atk {
 #define CEM00_SEQ_FALL_FRAME    0x10    /* an enemy with no hp dies from here; in
                                          * cEm00_stepKnockBack the others may counter attack */
 
+/* No counter attack on a hit (0x20CD64 in func_0020CD00, 0x20D460 in func_0020D398). */
+#define CEM00_SEQ_NO_COUNTER    0x100
+
 /* Bits of emFlags2 (0x16D4). */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
 /* Set when func_00273960 sends the enemy along a clear line (0x273BE8); func_00262AA8 tests it
  * (first at 0x266528) and clears it (first at 0x266558). */
 #define CEM00_FLAG2_RAY_GOTO 0x800
+/* func_0020D398: counters from any side (0x20D3F8); func_0023E6B0 sets it. */
+#define CEM00_FLAG2_COUNTER_ALL 0x40000
 /* The enemy dies with the dark fade and its death effect (func_0025F1F0), without a fall first. */
 #define CEM00_FLAG2_DEATH_EFFECT 0x100000
+/* Counters while the heat gauge's mode is set too (0x20CD20, 0x20D528). */
+#define CEM00_FLAG2_ALWAYS_COUNTER 0x4000000
 /* Set when func_002A7CA0 returns a nonzero wait byte with the stored point, cleared otherwise
  * (func_0023F028, func_0023AAD0, func_0020F3C0, func_0020FBB8, func_002112F0, func_00244CF8). */
 #define CEM00_FLAG2_STORED_WAIT 0x08000000
@@ -411,8 +423,9 @@ typedef struct cEm00 {
     float unk1768;                          /* 0x1768 */
     char unk176C[0x4];
     float unk1770;                          /* 0x1770 set to 15.0 by two of enemy 0x25B's attacks (func_0021A538) */
-    struct cModelNode *unk1774[3];          /* 0x1774 meshes func_00268788 tints */
-    struct cModelNode *unk1780[3];          /* 0x1780 meshes func_00268788 tints */
+    struct cModelNode *unk1774[3];          /* 0x1774 the first hand's meshes for poses 0 to 2
+                                             * (func_00268DC8); func_00268788 tints them */
+    struct cModelNode *unk1780[3];          /* 0x1780 the second hand's */
     struct cModelNode *tintMesh[3];         /* 0x178C meshes func_00268788 tints */
     struct cModelNode *unk1798;             /* 0x1798 mesh func_00268788 tints */
     struct cModelNode *unk179C;             /* 0x179C mesh cEm00_setMeshHookDisplay uses */
@@ -579,6 +592,34 @@ void cEm00_armAttackGive(cEm00 *self, unsigned int kind);
 /* Lets go of held object no and throws it forward, faster the farther away the player is. */
 void func_0026A838(cEm00 *self, int no);
 
+/* Mesh names of enemy models, strings in the game's data (func_00268DC8). */
+extern char D_00445208[];
+extern char D_00445210[];
+extern char D_00445218[];
+extern char D_00445220[];
+extern char D_00445228[];
+extern char D_00445230[];
+extern char D_00445238[];
+extern char D_00445240[];
+extern char D_00445248[];
+extern char D_00445250[];
+extern char D_00445258[];
+extern char D_00445260[];
+extern char D_00445268[];
+extern char D_00445270[];
+extern char D_00445278[];
+extern char D_00445280[];
+extern char D_00445288[];
+extern char D_00445290[];
+extern char D_00445298[];
+extern char D_004452A0[];
+extern char D_004452A8[];
+extern char D_004452B0[];
+extern char D_004452B8[];
+extern char D_004452C0[];
+extern char D_004452C8[];
+extern char D_004452D0[];
+
 /* Child part i, or 0. (cOmBase *): the fields read are cOmBase's. */
 static __inline__ cParts *cEm00_getPart(cEm00 *self, int i)
 {
@@ -594,6 +635,20 @@ static __inline__ void cEm00_setState(cEm00 *self, int mode, int phase, int step
     self->phase = phase;
     self->step = 0;
     self->stepArg = stepArg;
+}
+
+/* The hit points a counter attack restores: the counter vital, capped at hpMax. The helper is our
+ * guess; func_0020CD00 and func_0020D398 have the same code twice and seven times (0x20D07C,
+ * 0x20D610). */
+static __inline__ void Em_restoreCounterVital(cEm00 *self)
+{
+    int cv = self->counterVital;
+
+    if (cv >= self->hpMax) {
+        self->hp = self->hpMax;
+    } else {
+        self->hp = cv;
+    }
 }
 
 /* Ends the flinch of an enemy with no hit points left, in the death mode (2, table

@@ -27,6 +27,7 @@
 #define COMBASE_F0_ACTIVE     0x01      /* set once the object is running */
 #define COMBASE_F0_GONE       0x02      /* removed: no drops, no hit checks */
 #define COMBASE_F0_DROPPED    0x10      /* the item drop already happened */
+#define COMBASE_F0_PLACED     0x20      /* an item put down by the room's object list (0x1C3DB8) */
 
 /* Bits of flags2 (0x5B8). */
 #define COMBASE_FLAG_HIDDEN   0x40      /* bit 6 */
@@ -46,6 +47,13 @@ typedef struct cOmBase {
 
 typedef char cOmBase_size_check[(sizeof(cOmBase) == 0x5E0) ? 1 : -1];
 
+struct cOmSetEntry;
+/* Method 19 of cOmBase's table (SetActorLink_1B7118 at 0x428ABC): keep the placement entry at
+ * 0x5E0, take the item to drop from it and run the initial method. */
+typedef int (*cOmBaseSetEntryFn)(void *self, const struct cOmSetEntry *entry);
+/* Methods 14 and 15: setPos and setRot. */
+typedef void (*cOmBaseVecFn)(void *self, const cVec *v);
+
 /* Move the object: copy newPos into posA and the live position, and set bit 4 of flags2. */
 void func_001B7E50(cOmBase *self, cVec *newPos);
 /* Turn the object: copy newRot into rot and set bit 4 of flags2. */
@@ -54,6 +62,8 @@ void func_001B7EA8(cOmBase *self, const cVec *newRot);
 void cOmBase_setMeshDispFromLayer(void *model, int layer, int show);
 /* Set the alpha of every mesh node on the given layer. */
 void cOmBase_setMeshAlphaFromLayer(void *model, int layer, float alpha);
+/* Turn the collision of the object's model (modelHandle) on or off (cOmBase.c). */
+void cOmBase_setScrSollEnable(cOmBase *self, int enable);
 /* 1 when the object drops an item: not gone, not marked no-drop (0x9C3), and
  * either an explicit item or one of the actor types that drop one by default. */
 long cOmBase_canItemDrop(cOmBase *self);
@@ -85,6 +95,8 @@ int func_001B6FB8(cOmBase *self);
  * from the table at 0x429C60, then func_002A87E8 (not for actor 0x381) and
  * func_001B76D8. Does nothing when ClearField5B4IfFlagUnset_1B76B0 returns 0. */
 void cOmBase_tickModeTableSkip381(cOmBase *self);
+/* 1 when obj is an item: its actor id is from 0x3C0 to 0x3FF (001b8030.c). */
+long func_001B8030(struct cGameObj *obj);
 /* Nonzero when the object can be picked up (0014ff00.c). */
 long func_001B79E0(cOmBase *self);
 

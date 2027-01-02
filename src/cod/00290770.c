@@ -9,7 +9,6 @@ extern void cGameObjSortEnt_makeHeap(cGameObjSortEnt *first, cGameObjSortEnt *la
 extern void cGameObjSortEnt_adjustHeap(cGameObjSortEnt *first, int holeIndex, int len, long val, void *tag);
 extern void cGameObjSortEnt_sortHeap(cGameObjSortEnt *first, cGameObjSortEnt *last, void *tag);
 extern int Obj0000_IsSet_Field_16D0_Bit_1_26ECC0(cGameObj *obj);
-extern void func_002956F0(cEmSetParam *setParam, cEmActor *em);
 extern void cEmSetParam_storeVital(cEmSetParam *setParam, cEmActor *em);
 
 /* STL __partial_sort: heap the first [first, middle) entries, then let every

@@ -44,10 +44,10 @@ typedef struct cFontTexInfo {
 typedef struct cFontTexSlot {
     cFontTexRes *res;                   /* 0x00 */
     cFontTexInfo *info;                 /* 0x04 */
-    unsigned short h8;                  /* 0x08 copy of info->h2 */
+    short h8;                           /* 0x08 copy of info->h2 */
     unsigned short hA;                  /* 0x0A copy of info->h4 */
-    unsigned short hC;                  /* 0x0C copy of info->b6 */
-    unsigned short hE;                  /* 0x0E copy of info->b7 */
+    short hC;                           /* 0x0C copy of info->b6 */
+    short hE;                           /* 0x0E copy of info->b7 */
 } cFontTexSlot;                         /* 0x10 */
 
 /* One packed glyph word. The words start right after the 8-byte info header

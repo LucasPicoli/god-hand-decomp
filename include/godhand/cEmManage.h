@@ -299,6 +299,10 @@ int func_00294A68(cEmManage *self);
 int func_00294A78(cEmManage *self);
 void func_00294A88(cEmManage *self);
 
+/* The sound bank for a stand-in enemy whose data is loaded, 0xFFFF when there is none. out, unless
+ * it is 0, receives its actor id and the bank (0014a910.c). */
+int cEmManage_pickStandInEm(cEmManage *self, SET_EM_DATA *out);
+
 /* cEmManage_reset (001b5160.c). */
 void func_00290230(cEmManage *self);
 

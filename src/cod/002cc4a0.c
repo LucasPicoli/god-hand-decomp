@@ -1,5 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/cSnd.h"
+#include "godhand/sfmpvDec.h"
 
 typedef struct {
   short f0;
@@ -15,18 +16,7 @@ void cSndSeRecent_Clear(cSndSeRecent *r) {
   r->key = 0;
 }
 
-typedef struct {
-  char pad[0x1fc0];
-  void *ptr;
-} OuterObj;
-
-typedef struct {
-  char pad[0x7c];
-  int field;
-} InnerObj;
-
 __attribute__((section(".text.SFMPVF_TermDec")))
-void SFMPVF_TermDec(OuterObj *o) {
-  InnerObj *inner = o->ptr;
-  inner->field = 1;
+void SFMPVF_TermDec(SftimHn *hn) {
+  hn->mpv.work->f7C = 1;
 }

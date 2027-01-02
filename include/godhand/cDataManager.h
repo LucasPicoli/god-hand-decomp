@@ -68,6 +68,10 @@ extern void cDataManager_resetKind(cDataManager *self, int kind, int arg);
 extern void *cDataManager_useDataAddress(cDataManager *self, int kind); /* load address of kind, one more use counted */
 extern void *cDataManager_loadWait(cDataManager *self, int kind, void *buf, int keep); /* load address of kind, loaded first if needed */
 
+/* Queue data id on the slot of kind, with its companions, and wait until it is ready. Bit 0 of
+ * flags picks the alternate id a few ids have (001feaa0.c). */
+extern void cDataManager_loadSeWait(cDataManager *self, int kind, int id, int flags);
+
 /* Step every slot; one that is then idle and lists CDATA_REF_FFFE has that entry emptied and its
  * kind taken out of the lists of the slots that hold data. A slot whose last entry that was has
  * its use count cleared and is reset. */

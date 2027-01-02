@@ -14,9 +14,11 @@
 #define GODHAND_CWORLDLIGHT_H
 
 #include "godhand/cVecType.h"
+#include "godhand/cArea.h"
 
 #define WORLDLIGHT_LIGHT_NUM   256
 #define WORLDLIGHT_LIGHT_FREE  0xFF      /* state of an unused slot */
+#define WORLDLIGHT_LIGHT_ANIM  0x100000  /* cWorldLightRec.flags: animated each frame (0x2D7CC0) */
 #define WORLDLIGHT_EXTRA_NUM   0x30
 #define WORLDLIGHT_PRESET_NUM  8
 
@@ -42,11 +44,11 @@ typedef struct cWorldLightRec {
     int owner[2];                       /* 0x4C WORLDLIGHT_OWNER_*; copied as one array member */
     int key;                            /* 0x54 owner key */
     unsigned int flags;                 /* 0x58 */
-    unsigned short f5C;
-    unsigned short f5E;
-    unsigned char f60;
-    unsigned char f61;
-    unsigned short f62;
+    unsigned short f5C;                 /* 0x5C half float: animation speed, degrees a frame */
+    unsigned short f5E;                 /* 0x5E animation value, in hundredths */
+    unsigned char f60;                  /* 0x60 1: speed and value vary at random */
+    unsigned char f61;                  /* 0x61 random range of f5E */
+    unsigned short f62;                 /* 0x62 half float: random range of f5C */
     int unk64[3];
 } __attribute__((aligned(16))) cWorldLightRec; /* 0x70 */
 
@@ -74,7 +76,8 @@ typedef struct cWorldLightTblEnt {
     unsigned char id;                   /* 0x02 */
     char unk03;
     float value;                        /* 0x04 */
-    char unk08[0x48];
+    char unk08[0x20 - 0x08];
+    cArea area;                         /* 0x20 */
 } cWorldLightTblEnt;                    /* 0x50 */
 
 typedef struct cWorldLightTbl {
@@ -102,15 +105,24 @@ typedef struct cWorldLightSlot {
 } cWorldLightSlot;
 typedef char cWorldLightSlot_ent_check[(int)&((cWorldLightSlot *)0)->ent == 0x04 ? 1 : -1];
 
+/* One animated light's own state, which cWorldLight_Move updates (0x2D7CE0 to 0x2D7DF8). */
 typedef struct cWorldLightExtra {
-    int w[4];
-    unsigned char b[4];                 /* 0x10 */
+    float speedTo;                      /* 0x00 speed moves 5% of the way here each frame */
+    float speed;                        /* 0x04 degrees a frame, added to phase */
+    float valueTo;                      /* 0x08 as speedTo, for value */
+    float value;                        /* 0x0C */
+    unsigned char phase;                /* 0x10 256 a turn */
+    unsigned char unk11;
+    unsigned char timer;                /* 0x12 frames until the next speedTo and valueTo */
+    unsigned char unk13;
 } cWorldLightExtra;                     /* 0x14 */
 
 /* One stage light preset (table D_0061A400, 0x80 bytes each). It holds the
  * same settings as the first 0x78 bytes of cWorldLight, packed differently,
- * plus a pointer to its own light array. */
-typedef struct cWorldLightPreset {
+ * plus a pointer to its own light array.
+ * It is aligned because retail adds the array's offset after the stage's address and i * 0x80
+ * (0x2D6B04, 0x2D6B08), and the compiler does that only for an aligned record. */
+typedef struct __attribute__((aligned(16))) cWorldLightPreset {
     float v30[3];                       /* 0x00 */
     float pad0C;
     float ambient[3];                   /* 0x10 */
@@ -129,6 +141,18 @@ typedef struct cWorldLightPreset {
     cWorldLightRec *lights;             /* 0x74 */
     char pad78[8];
 } cWorldLightPreset;                    /* 0x80 */
+
+#define WORLDLIGHT_SETTINGS_SIZE 0x70   /* bytes of cWorldLightPreset before lightNum */
+#define WORLDLIGHT_SLOT_ENT_NUM  16     /* entries of a slot table in the light file (0x2D6BE8) */
+
+/* The part of cWorldLight that the room pack's light file fills (LightData_Load): the file's tag,
+ * then its presets and the fog table of each. */
+typedef struct cWorldLightStage {
+    cWorldLightBlob4 tag;               /* 0x000 the file's first four bytes (0x2D6AC8) */
+    char unk004[0xC];
+    cWorldLightPreset preset[WORLDLIGHT_PRESET_NUM]; /* 0x010 (0x2D6B08) */
+    cWorldLightSlot *slot[WORLDLIGHT_PRESET_NUM]; /* 0x410 (0x2D6BE4) */
+} cWorldLightStage;                     /* 0x430 */
 
 typedef struct cWorldLight {
     cWorldLightHead head;               /* 0x00 */
@@ -151,10 +175,7 @@ typedef struct cWorldLight {
     char unk7444[0xE8A0 - 0x7444];
     char backup[0x7444];                /* 0xE8A0 copy of 0x00..0x7443 */
     char unk15CE4[0x15CF0 - 0x15CE4];
-    cWorldLightBlob4 lightDataHdr;      /* 0x15CF0 stage light data header; LightData_Load fills it and the presets */
-    char unk15CF4[0x15D00 - 0x15CF4];
-    cWorldLightPreset preset[WORLDLIGHT_PRESET_NUM]; /* 0x15D00 table D_0061A400 */
-    cWorldLightSlot *slot[8];           /* 0x16100 one per preset */
+    cWorldLightStage stage;             /* 0x15CF0 presets (D_0061A400) and their fog tables */
     cWorldLightTbl *areaTbl;            /* 0x16120 area check table */
     int areaId;                         /* 0x16124 */
     int areaIdPrev;                     /* 0x16128 */
@@ -263,6 +284,16 @@ cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self);
 /* Reset the world light: save the settings to the backup copy, clear all
  * lights, set the ambient colour and add one default light. */
 void func_002D9778(cWorldLight *self);
+/* The per-frame update: the player's and each object's light area, the fog, timed lights, the
+ * fade to another preset and the animated lights (002d7560.cc). */
+void cWorldLight_Move(cWorldLight *self);
+/* Nonzero when objects with this actor id get a light area (001f6fa8.c). */
+int func_002D74B8(int id);
+/* Move the world light a step t (0..1) of the way to preset slot (002d8c60.c). */
+void func_002D8C60(cWorldLight *self, int slot, float t);
+int cWorldLight_Get_LightNum(cWorldLight *self);
+cWorldLightRec *cWorldLight_Get_LightData(cWorldLight *self, int idx);
+cWorldLightExtra *cWorldLight_getExtra(cWorldLight *self, int idx);
 /* The fog colour, each channel 0 when negative, packed into *fogcol, and the fog level at
  * depth, 255 (no fog) at fogNear and 0 at fogFar, in lightMtx[1].w. lightMtx is the four rows
  * of a light matrix, the one func_002D8008 takes (002d8070.c). */
@@ -281,6 +312,8 @@ cWorldLightPreset *cWorldLight_loadPreset(cWorldLight *self, int slot);
 /* Fade to preset slot over frames frames; nothing while a fade is running (00201098.c). */
 void cWorldLight_startFade(cWorldLight *self, int slot, short frames);
 
+/* Fill stage from the room pack's light file; 1 when all presets are loaded (002d6a60.c). */
+int LightData_Load(cWorldLightStage *stage);
 /* Reset the lights (002d6f40.c). */
 void func_002D6F40(cWorldLight *self);
 

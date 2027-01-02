@@ -3,6 +3,7 @@
 #include "godhand/cEm00.h"
 #include "godhand/cEm00Fn.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cVec.h"
 #include "godhand/vu0.h"
 #include "godhand/cCockScroll.h"
 #include "godhand/globals.h"
@@ -131,25 +132,25 @@ void cCockScroll_reset(cCockScroll *self)
 __attribute__((section(".text.ReachObj_isWithinReach")))
 int ReachObj_isWithinReach(ReachObj *self)
 {
-    float buf[8];
+    cVec pos;
+    cVec eye;
 
-    StoreVecFromFieldB0_2B6160(buf, self);
-    VU0_LQC2(4, &D_005CAFF0[0]->eye, 0);
-    VU0_SQC2(4, buf, 0x10);
+    pos = StoreVecFromFieldB0_2B6160(self);
+    CVEC_COPY(eye, &D_005CAFF0[0]->eye);
     if (self->reach == 0.0f)
         return 1;
     {
         float k = 1000.0f;
 
-        buf[0] = buf[0] - buf[4];
-        buf[1] = buf[1] - buf[5];
-        buf[2] = buf[2] - buf[6];
-        VU0_LQC2(4, buf, 0);
+        pos.x = pos.x - eye.x;
+        pos.y = pos.y - eye.y;
+        pos.z = pos.z - eye.z;
+        VU0_LQC2(4, &pos, 0);
         VU0_LOAD_SCALAR(5, k);
         VU0_VMULX_XYZ(4, 4, 5);
-        VU0_SQC2(4, buf, 0);
+        VU0_SQC2(4, &pos, 0);
     }
-    if (self->reach < capVu0Length(buf))
+    if (self->reach < capVu0Length(&pos.x))
         return 0;
     return 1;
 }

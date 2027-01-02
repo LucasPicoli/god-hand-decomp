@@ -9,6 +9,7 @@
 #include "godhand/ps2rna.h"
 #include "godhand/criAix.h"
 #include "godhand/adxfObj.h"
+#include "godhand/MpsDec.h"
 
 extern void sfadxt_WtPause(void *, void *, int);
 extern int MPSLIB_CheckHn(void *);
@@ -16,8 +17,6 @@ extern void adxf_Close(AdxfObj *obj);
 extern int D_003DA5F8;
 extern void lsc_ExecHndl(int a0);
 extern void SFTIM_GetTimeOneFrmVideo(void *, int *, int *);
-extern void sftim_AddHnVbIn(void *, int, int);
-extern void sftim_AddExtClock(void *, int, int);
 extern int Obj0000_Set_D_003EE2BC_358A28(int a0);
 extern int MWSTM_IsFsStatErr(void *a0);
 extern int Obj35C0_GetIndexed_1F30_C338(void *a, int b);
@@ -64,10 +63,10 @@ void MPS_SetSystemFn(int *a0, int a1, int a2) {
 }
 
 __attribute__((section(".text.MPS_SetPsMapFn")))
-void MPS_SetPsMapFn(int *a0, int a1, int a2) {
-    if (!MPSLIB_CheckHn(a0)) {
-        *(int *)((char *)a0 + 0xEC) = a1;
-        *(int *)((char *)a0 + 0xF0) = a2;
+void MPS_SetPsMapFn(MpsDec *d, int fn, int obj) {
+    if (!MPSLIB_CheckHn(d)) {
+        d->psMapFn = fn;
+        d->psMapObj = obj;
     }
 }
 

@@ -13,6 +13,8 @@ struct cEm00;
 struct EmSlotObj;
 struct cActionButtonEnt;
 
+/* Put the player back to its first state (pl00_reset.c). */
+void pl00_reset(void *pl);
 /* Offer the player's random command list; returns the action button entry, or 0 when none is
  * free. */
 struct cActionButtonEnt *func_00125048(struct pl00 *self);

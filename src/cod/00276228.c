@@ -1,13 +1,13 @@
 /* sn-2.95.3-136: func_00276228, move the enemy to pos: set the transform and cached positions, recalc the
  * parts, IK and world parts, then update every attached effect and sub-object the same way. */
 #include "godhand/cOmWeapon.h"
+#include "godhand/cOmEntry.h"
 #include "godhand/cModel.h"
 #include "godhand/cEm00.h"
 #include "godhand/vecInline.h"
 #include "godhand/cModelFn.h"
 
 extern void func_001CF3A8(cOmWeapon *self);
-extern void func_001C2378(char *self);
 extern void func_0027D300(char *self);
 extern void func_0027E950(char *self);
 extern void func_00280DB8(char *self);

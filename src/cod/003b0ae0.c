@@ -6,7 +6,6 @@
 #include "godhand/globals.h"
 #include "godhand/eeKernel.h"
 
-extern int DeleteSema(int semid);
 extern unsigned int TimerUSec2BusClock(unsigned int sec, unsigned int usec);
 
 extern int _DelayThreadHandler(int a0, int a1, int a2, int semid);

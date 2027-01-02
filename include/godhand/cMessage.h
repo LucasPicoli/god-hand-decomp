@@ -119,6 +119,9 @@ extern void func_002B22E8(cMessageWin *win, cMessageWin *prev, cMessageWin *next
 /* One frame of the closing ease; 1 on the last one (002b4228.c). */
 int func_002B4228(cMessageWin *self);
 
+/* Delete the window showing message messNo; 1 if there was one (cMessage.c). */
+int cMessage_deleteMessNo(cMessage *self, unsigned short messNo);
+
 /* The number of open windows on a channel (0015fee0.c). */
 int func_002AEDC0(cMessage *self, unsigned char key);
 /* Look up the manager's two data words and reset 0xBDA and state (001efff8.c). */

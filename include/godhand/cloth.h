@@ -222,7 +222,7 @@ void PenClothMove(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen);
 
 /* Put the cloth back on its parts: each joint's pos and posOld become offset turned and moved by
  * its part's matrix (0x107D38 to 0x107D88), and speed is zeroed (0x107D8C). Nothing for a cloth
- * without joints (0x107CA8). Assembly. */
+ * without joints (0x107CA8) (00107c68.c). */
 void func_00107C68(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen);
 
 /* Retail types emNo as eObjId (EmClothInit__F6eObjIdP4cObjP8PEN_INFOP10CLOTH_INFO);

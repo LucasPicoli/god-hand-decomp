@@ -30,7 +30,7 @@ void func_003029C0(espEmitter *self)
         func_00302918(self);
     }
     if ((float)self->delay <= self->time) {
-        unsigned long alone = self->rec->flags0;
+        unsigned long alone = self->rec->opt.byte[0];
 
         if (alone >> 7) {
             ((espEmitVt *)self->base.vt)->upd2((char *)self + ((espEmitVt *)self->base.vt)->upd2Delta);

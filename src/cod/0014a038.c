@@ -16,7 +16,6 @@
 
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 extern void func_00156D70(cParts *dst, cParts *src, float *m, float blend);
-extern void cEmSetParam_resetRoom(cEmSetParam *self);
 extern void cEma2_setDamage(cEma2 *self);
 
 /* cEm00_stepCircleTargetTurn: an enemy that circles the player, turning its aim toward

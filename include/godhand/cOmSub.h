@@ -18,7 +18,10 @@
 #include "godhand/cVecType.h"
 
 #define COMSUB_PART_COUNT   8
+#define COMSUB_F_HOLD_ROT   0x1         /* flags: the entry and the parts don't turn (0x1C7564) */
+#define COMSUB_F_HOLD       0x2         /* flags: pos and the parts are not moved (0x1C6174) */
 #define COMSUB_F_VIBRATE    0x8         /* flags: the record shakes its object */
+#define COMSUB_F_LAND       0x10        /* flags: a type 2 move bounces at endPos.y (0x1C612C) */
 #define COMSUB_REVERSED     1           /* setReverse argument and state */
 
 struct cObj;
@@ -27,7 +30,7 @@ typedef struct cOmSub {
     unsigned char mode;                 /* 0x00 cleared by setReverse */
     unsigned char reverse;              /* 0x01 1 while the path runs backwards */
     unsigned char type;                 /* 0x02 index into the move table */
-    unsigned char flags;                /* 0x03 COMSUB_F_VIBRATE */
+    unsigned char flags;                /* 0x03 COMSUB_F_* */
     void *obj;                          /* 0x04 the object the record is bound to */
     void *ent;                          /* 0x08 the entry of obj it follows */
     void *part[COMSUB_PART_COUNT];      /* 0x0C model parts to recompute, 0 ends a slot */
@@ -37,7 +40,8 @@ typedef struct cOmSub {
     cVec *pos;                          /* 0x40 the position it moves: a child's anchor
                                          * (0x1C68F0), or obj's own pos (0x1C68F4) */
     char unk44[0x50 - 0x44];
-    cVec unk50;                         /* 0x50 type 2: initMove3_y's dir (SubRec_initCenter) */
+    cVec vel;                           /* 0x50 type 2: velocity, initMove3_y's dir at the start
+                                         * (SubRec_initCenter; 0x1C60E0) */
     char unk60[0x70 - 0x60];
     cVec basePos;                       /* 0x70 *pos at the start (initMove1_pos, 0x1C6910) */
     cVec baseRot;                       /* 0x80 ent's rot at the start (initMove1_pos, 0x1C6938) */
@@ -47,7 +51,8 @@ typedef struct cOmSub {
     cVec endRot;                        /* 0xC0 (0x1C7210, 0x1C72F4) */
     cVec startPos;                      /* 0xD0 the walk's start (0x1C7184, 0x1C723C) */
     cVec startRot;                      /* 0xE0 (0x1C71CC, 0x1C7264) */
-    cVec unkF0;                         /* 0xF0 type 2: y is initMove3_y's highY */
+    cVec accel;                         /* 0xF0 type 2: acceleration, y is initMove3_y's highY
+                                         * (0x1C6054) */
     char unk100[0x130 - 0x100];
     float curA;                         /* 0x130 current pair */
     float curB;                         /* 0x134 */
@@ -58,7 +63,8 @@ typedef struct cOmSub {
     float vibX;                         /* 0x148 strength in the first part (0x1C6F8C) */
     float vibY;                         /* 0x14C in the middle (0x1C7064) */
     float vibZ;                         /* 0x150 in the last part (0x1C7004) */
-    float unk154;                       /* 0x154 type 2: initMove3_y's extra */
+    float bounce;                       /* 0x154 type 2: share of vel.y kept, turned round, by
+                                         * a bounce; initMove3_y's extra (0x1C662C) */
     char unk158[0x160 - 0x158];
 } cOmSub;                               /* 0x160: the stride of cOmDoubleSwing's two records */
 
@@ -68,7 +74,8 @@ typedef struct cOmSub {
 int cOmSub_move(cOmSub *self);
 /* Pick the direction the path is walked; reverse is COMSUB_REVERSED or 0. */
 void cOmSub_setReverse(cOmSub *self, int reverse);
-/* Start the move from the record as set up (assembly; the init functions call it). */
+/* Put the object and the parts at the start of the walk, startPos and startRot; the init functions
+ * call it (001c7310.cc). */
 void func_001C7310(cOmSub *self);
 /* Bind the record to child idx of obj, or to obj itself when idx is negative (0x1C68A4), and start
  * a move of frames frames by travel. easeIn and easeOut are the shares of the frames spent
@@ -111,9 +118,9 @@ typedef char cOmSub_size_check[sizeof(cOmSub) == 0x160 ? 1 : -1];
 typedef char cOmSub_pos_check[(int)&((cOmSub *)0)->pos == 0x40 ? 1 : -1];
 typedef char cOmSub_basePos_check[(int)&((cOmSub *)0)->basePos == 0x70 ? 1 : -1];
 typedef char cOmSub_startRot_check[(int)&((cOmSub *)0)->startRot == 0xE0 ? 1 : -1];
-typedef char cOmSub_unk50_check[(int)&((cOmSub *)0)->unk50 == 0x50 ? 1 : -1];
-typedef char cOmSub_unkF0_check[(int)&((cOmSub *)0)->unkF0 == 0xF0 ? 1 : -1];
-typedef char cOmSub_unk154_check[(int)&((cOmSub *)0)->unk154 == 0x154 ? 1 : -1];
+typedef char cOmSub_vel_check[(int)&((cOmSub *)0)->vel == 0x50 ? 1 : -1];
+typedef char cOmSub_accel_check[(int)&((cOmSub *)0)->accel == 0xF0 ? 1 : -1];
+typedef char cOmSub_bounce_check[(int)&((cOmSub *)0)->bounce == 0x154 ? 1 : -1];
 typedef char cOmSub_curA_check[(int)&((cOmSub *)0)->curA == 0x130 ? 1 : -1];
 
 #endif

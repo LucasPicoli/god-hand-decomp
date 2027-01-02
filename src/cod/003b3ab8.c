@@ -22,9 +22,6 @@ typedef char sceFsReadData_size_check[sizeof(sceFsReadData) == 0x90 ? 1 : -1];
 #define SCEFS_CMD_GETSTAT  12
 
 extern int D_003FAED8;
-extern volatile int D_003FAE58[32];   /* semaphore slots, shared with the threads that
-                                       * wait on them; without volatile the body is 3
-                                       * instructions short (234 for 237) */
 
 /* The handler of SIF command 0x80000011 (sceFsInit registers it). Stores the
  * reply buffer's index in D_003FAED8 (the packet's opt when D_003FAEE0 is set,

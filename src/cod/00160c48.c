@@ -7,8 +7,8 @@
 #include "godhand/cCamManager.h"
 #include "godhand/espNodeFn.h"
 #include "godhand/cSubScr.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void StoreVecFromFieldB0_2B6160(void *dst, cNode *node);
 extern void *cCamera_getScreenPos(void *out, void *cam, void *vec);
 extern unsigned char D_0061B644;
 
@@ -79,12 +79,12 @@ typedef struct cScreenNode {
 /* Update the node, project its world position to the screen and store it, clamped inside the screen, in the node. */
 __attribute__((section(".text.cScreenNode_updateScreenPos")))
 void cScreenNode_updateScreenPos(cScreenNode *self) {
-    float world[4] __attribute__((aligned(16)));
+    cVec world;
     float scr[4] __attribute__((aligned(16)));
 
     func_002FBED0(&self->base);
-    StoreVecFromFieldB0_2B6160(world, &self->base);
-    cCamera_getScreenPos(scr, D_005CAFF0[0], world);
+    world = StoreVecFromFieldB0_2B6160(&self->base);
+    cCamera_getScreenPos(scr, D_005CAFF0[0], &world);
     D_0061B644 = 1;
     if (scr[0] <= 0.0f) {
         scr[0] = 1.0f;

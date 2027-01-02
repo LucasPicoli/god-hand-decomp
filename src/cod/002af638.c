@@ -2,6 +2,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/cScenario.h"
 #include "godhand/cRoomSave.h"
+#include "godhand/cSceAtManager.h"
+#include "godhand/tim2.h"
 
 __attribute__((section(".text.cMessDrawFont_setRubyData")))
 void cMessDrawFont_setRubyData(int *a0, int a1, int a2) {
@@ -58,13 +60,13 @@ void func_002BEDC8(cRoomSave *self, int num) {
 
 /* Number of enemy records in use on the current page. */
 __attribute__((section(".text.func_002BEDD8")))
-unsigned char func_002BEDD8(cRoomSave *self) {
+unsigned int func_002BEDD8(cRoomSave *self) {
     return self->data->emNum;
 }
 
 __attribute__((section(".text.func_002C0E68")))
-int func_002C0E68(void *a0) {
-    return *(unsigned char*)((char*)a0+0x34) & 1;
+int func_002C0E68(cSceAtUnit *unit) {
+    return unit->flags & SCEAT_FLAG_ENABLED;
 }
 
 __attribute__((section(".text.cScenario_SetExitFunc")))
@@ -86,8 +88,8 @@ int func_002D3210(void *a0) {
 }
 
 __attribute__((section(".text.func_0030A298")))
-int func_0030A298(int a0) {
-    return (a0 << 2) + 0x1C00;
+int func_0030A298(int n) {
+    return (n << 2) + 0x1C00;
 }
 
 __attribute__((section(".text.func_00328438")))

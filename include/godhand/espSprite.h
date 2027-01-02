@@ -4,16 +4,6 @@
 
 #include "godhand/espSys.h"
 
-/* The node: EspAnim and its own field. The name is our guess. */
-typedef struct EspSprtNode {
-    EspAnim anim;                       /* 0x000 */
-    float unk254;                       /* 0x254 not 0: func_002FDE60 works out a depth offset from
-                                         * it (0x2EACE0, 0x2EAD0C) */
-    char unk258[0x276 - 0x258];
-    unsigned short farEnd;              /* 0x276 the depth fade ends here, in units of 2 */
-} EspSprtNode;
-typedef char EspSprtNode_farEnd_check[(int)&((EspSprtNode *)0)->farEnd == 0x276 ? 1 : -1];
-
 /* Flags of a textured quad or grid node (func_002EAAA8, func_002EAF70). The names are ours. Of the
  * FXTRAIL_ flags, USE_CAMERA places it in the world, else on the screen, and FLIP_A and FLIP_B
  * mirror it in x and y. */
@@ -25,8 +15,7 @@ typedef char EspSprtNode_farEnd_check[(int)&((EspSprtNode *)0)->farEnd == 0x276 
 
 /* A sprite node that also has a colour factor per corner (0x2E1A08). The name is our guess. */
 typedef struct EspShadeNode {
-    EspSprtNode sprt;                   /* 0x000 */
-    char unk278[0x2B0 - sizeof(EspSprtNode)];
+    EspAnim anim;                       /* 0x000 */
     float shade[4];                     /* 0x2B0 one per corner (0x2E2028) */
     int shadeAlpha;                     /* 0x2C0 non-zero: shade scales alpha too (0x2E2030) */
 } EspShadeNode;
@@ -34,8 +23,7 @@ typedef char EspShadeNode_shadeAlpha_check[(int)&((EspShadeNode *)0)->shadeAlpha
 
 /* A node drawn as a textured grid of points (0x2EAF70). The name is our guess. */
 typedef struct EspTexGridNode {
-    EspSprtNode sprt;                   /* 0x000 */
-    char unk278[0x2B0 - sizeof(EspSprtNode)];
+    EspAnim anim;                       /* 0x000 */
     float uScale;                       /* 0x2B0 (0x2EB9E0) */
     float vScale;                       /* 0x2B4 */
     float uOfs;                         /* 0x2B8 */
@@ -61,23 +49,31 @@ typedef union EspQ {
 extern EspQuadVtx D_0061B500[4];       /* func_002E1A08's corners */
 extern EspQuadVtx D_0061B6A0[4];       /* func_002F34B0's corners */
 extern EspQuadVtx D_0061B760[4];       /* func_002FEC38's corners */
-extern EspQ D_0061B7A8[4];
+/* func_002FE0D8's work vectors for a node that spins on the screen: where the node's origin lands,
+ * the origin (0, 0, 0, 1) (0x2FE370 to 0x2FE398) and the corners (0x2FE3F0). */
+extern cVec D_0061B700;
+extern cVec D_0061B710;
+extern cVec D_0061B720[4];
+extern EspQ D_0061B7A8[4];              /* each corner's Q (0x2FE748) */
 /* Null, or a GIF tag whose low bit is cleared before the next tag is written (0x2E2214). */
 extern unsigned short *D_0061B7A0;
 
 /* Assembly. Project the node's four corners into vtx; the depth to queue it at, negative to
  * skip it. func_002FE0D8 is for FXTRAIL_USE_CAMERA nodes. */
-int func_002FE8A0(EspSprtNode *self, EspQuadVtx *vtx);
-int func_002FE0D8(EspSprtNode *self, EspQuadVtx *vtx);
+int func_002FE8A0(EspAnim *self, EspQuadVtx *vtx);
+int func_002FE0D8(EspAnim *self, EspQuadVtx *vtx);
 
 /* Project a point of the node's quad into vtx, and its Q into q (002eaaa8.cc). (sx, sy) says where
  * it is, 0 to 1 each way. Returns 0 when it is behind the camera or too far off the screen. */
-int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float *q);
+int func_002EAAA8(EspAnim *self, float sx, float sy, EspQuadVtx *vtx, float *q);
 /* Where the origin of mtx lands: its depth to *depth. 0, or -1 when it is off the screen
  * (002fdda8.c). */
 int func_002FDDA8(void *mtx, int *depth);
-/* Assembly. The same, with an offset for z to *zOfs, worked out from pos and dist. */
+/* The same, for the origin; *zOfs is how far z moves when the point goes from pos along the line
+ * away from the camera's eye by dist (002fde60.cc). */
 int func_002FDE60(void *mtx, cVec *pos, float dist, int *depth, float *zOfs);
+/* 1000000: the z a moved point behind the camera gets (0x2FE05C). */
+extern int D_003C3BBC;
 
 /* Write the ALPHA_1 register and its value for the node's blend mode (its byte 0x247) into the
  * qword at packet (003002b0.c). */
@@ -86,15 +82,15 @@ void func_003002B0(EspAnim *self, void *packet);
 void func_002FF748(EspAnim *self, int depth, void *start, void *end);
 
 /* Draw the effect sprite node (002f34b0.cc). */
-void func_002F34B0(EspSprtNode *self);
+void func_002F34B0(EspAnim *self);
 
 /* One flag bit. Retail tests the three face bits one at a time (0x2EABBC, 0x2EABC4, 0x2EABD0).
  * The helper is our guess; with the tests written out, func_002EAAA8 is 300 for 306
  * instructions and func_002EAF70 784 for 792. func_002EAF70 and func_002FEC38 also test
  * FXTRAIL_NO_ZTEST with it: written out, 7 and 8 words differ. */
-static inline unsigned int quadFlag(const EspSprtNode *node, unsigned int bit)
+static inline unsigned int quadFlag(const EspAnim *node, unsigned int bit)
 {
-    return node->anim.u.flags & bit;
+    return node->u.flags & bit;
 }
 
 #endif

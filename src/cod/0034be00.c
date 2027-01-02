@@ -63,7 +63,7 @@ int SFCON_WriteTotSmplQue(SftimHn *hn, int tot, int hz) {
 __attribute__((section(".text.SFTRN_InitHn")))
 int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3) {
     /* the first word of the create record is the transport table (0x35BCD8). */
-    int *s3 = (int *)prm->unk00;
+    int *s3 = (int *)prm->trif;
     int *q = s3;
     char *p = trn;
     int i;

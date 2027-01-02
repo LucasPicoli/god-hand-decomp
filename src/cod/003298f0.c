@@ -174,7 +174,7 @@ int sfmpv_InitInf(SftimHn *hn, SfdWork *w)
     w->f10C = -1;
     w->f110 = 0;
     w->f114 = 0x7FFFFFFF;
-    sfmpv_InitComplementPts(w->cmplPts);
+    sfmpv_InitComplementPts(&w->cmplPts);
     sfmpv_InitPicUsr(&w->usrRec);
     for (i = SFD_FRM_NUM - 1; i >= 0; i--) {
         w->frm[i].usr = &w->usrRec.buf[i + 2];

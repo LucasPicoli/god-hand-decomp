@@ -6,7 +6,6 @@
 
 extern void ADXT_SetSvrFreq(void *a0, int a1);
 extern void sfadxt_GetTime(void);
-extern void SFTIM_SetTimeFn(void *a0, int a1, int a2);
 extern void func_00335CD8(int a0);
 extern void func_003355C0(void *a0, int a1);
 extern void func_00335CE0(void);
@@ -30,7 +29,8 @@ void MWADX_StartSj(void *obj, SjObj *a1) {
 
 __attribute__((section(".text.sfadxt_SetTimeFn")))
 void sfadxt_SetTimeFn(void *obj) {
-    SFTIM_SetTimeFn(obj, (int)sfadxt_GetTime, 2);
+    /* cast: sfadxt_GetTime is declared without its arguments above */
+    SFTIM_SetTimeFn(obj, (SftimTimeFn)sfadxt_GetTime, 2);
     SFSET_SetCond(obj, 0xF, 2);
 }
 

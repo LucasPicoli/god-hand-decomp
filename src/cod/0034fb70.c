@@ -25,7 +25,7 @@ void sfmps_SetMpsHd(SftimHn *hn)
     long now;
 
     if (inf != 0) {
-        clk = hn->ch.sjTbl;
+        clk = (SfdSjTbl *)hn->ch.sjTbl;
         now = clk->now;
         if (now != 0x7FFFFFFFFFFFFFFFL) {
             mv = &hn->mv;

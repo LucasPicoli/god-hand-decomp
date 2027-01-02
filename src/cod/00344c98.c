@@ -5,18 +5,18 @@ extern int MWSFD_GetUsePicUsr(void);
 extern int SUD_AnalyTypeDivField(void *usr, int size);
 
 __attribute__((section(".text.func_00344C98")))
-int func_00344C98(void *sfd, MpvPicAtr *inf, void *usr, int size)
+int func_00344C98(void *sfd, SfdFrmInf *inf, void *usr, int size)
 {
     int mode = 0;
     int use;
     unsigned int picstr;
 
-    picstr = inf->picStruct;
+    picstr = inf->tail.picStruct;
     if (picstr < 3) {
         if (picstr == 0)
             goto error;
     } else if (picstr == 3) {
-        if (inf->progressive != 0)
+        if (inf->tail.progressive != 0)
             goto done;
     } else {
         goto error;

@@ -3,6 +3,7 @@
 #include "godhand/sftim.h"
 #include "godhand/SfdLibWork.h"
 #include "godhand/criAix.h"
+#include "godhand/MpsDec.h"
 
 extern int iReferThreadStatus(int, int *);
 extern void iWakeupThread_3B0A40(int);
@@ -22,10 +23,10 @@ void func_00325240(int a0) {
 }
 
 __attribute__((section(".text.MPS_SetPesFn")))
-void MPS_SetPesFn(int a0, int a1, int a2) {
-    if (MPSLIB_CheckHn(a0) == 0) {
-        *(int *)(a0 + 0xF4) = a1;
-        *(int *)(a0 + 0xF8) = a2;
+void MPS_SetPesFn(MpsDec *d, void (*fn)(void *obj, int streamId, long long pts), void *obj) {
+    if (MPSLIB_CheckHn((int)d) == 0) { /* (int): as declared above */
+        d->pktCb = fn;
+        d->pktCbObj = obj;
     }
 }
 

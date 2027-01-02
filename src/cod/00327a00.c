@@ -2,6 +2,8 @@
 #include "godhand/globals.h"
 #include "godhand/ADXStm.h"
 #include "godhand/adxsjd.h"
+#include "godhand/Sfd.h"
+#include "godhand/sfmpvDec.h"
 
 extern int GetVia4_Obj33C8_GetByte_D_327950(void *sj);
 extern void func_00332808(char *a, char *b);
@@ -151,15 +153,14 @@ int sfmps_GetHd(void *a0) {
 }
 
 __attribute__((section(".text.sfmpv_PeekChnk")))
-void sfmpv_PeekChnk(void *a0, int *a1) {
-    int *s0;
-    int buf[8];
-    s0 = a1;
-    if (SFBUF_RingGetRead(a0, *(int *)((char *)a0 + 0x1FC8), buf) != 0) {
-        s0[0] = 0;
-        s0[1] = 0;
+void sfmpv_PeekChnk(SftimHn *hn, SjChunk *ck) {
+    SfdRbSpan r;
+
+    if (SFBUF_RingGetRead(hn, hn->mpv.ch, &r) != 0) {
+        ck->data = 0;
+        ck->len = 0;
     } else {
-        s0[0] = buf[0];
-        s0[1] = buf[1];
+        ck->data = r.ptr0;
+        ck->len = r.len0;
     }
 }

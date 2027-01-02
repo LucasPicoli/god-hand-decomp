@@ -3,6 +3,7 @@
 #include "godhand/cNode.h"
 #include "godhand/cSnd.h"
 #include "godhand/effectPos.h"
+#include "godhand/cVec.h"
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
 #include "godhand/cOmWeapon.h"
@@ -18,6 +19,7 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/mwsfsvr.h"
 #include "godhand/StreamBuf.h"
+#include "godhand/cObjBaseFn.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
@@ -30,7 +32,6 @@ extern void func_002B48A0(void);
 extern void func_002B48C8(void);
 extern void func_002D34A8(StreamBuf *rec);
 extern int func_002D3210(StreamBuf *rec);
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 
 /* Once per weapon (waterHit): cast a line from posA to pos; when the hit
  * surface (flags at hit+4) has bit 0x400 (water), spawn effect 0x55 at the
@@ -220,29 +221,26 @@ again:
  * point, pass the point to cNode_setTranslationFromWorld, run the lock-on call, then pass
  * the base vector to cNode_setTranslationFromWorld. */
 
-typedef struct AimFrame {
+__attribute__((section(".text.LockOn_aimAtTarget")))
+void LockOn_aimAtTarget(void *self)
+{
     cVec base;                          /* sp+0x00 */
     cVec point;                         /* sp+0x10 */
     cVec offset;                        /* sp+0x20 */
     cVec third;                         /* sp+0x30 */
     cVec sum;                           /* sp+0x40 */
-} AimFrame;
+    cVec *sumAt;
 
-__attribute__((section(".text.LockOn_aimAtTarget")))
-void LockOn_aimAtTarget(void *self)
-{
-    AimFrame fr;
-    cVec *sum;
-    StoreVecFromFieldB0_2B6160(&fr.base, self);
-    LinkObj_halfSpan(&fr.offset, self);
-    StoreVecFromFieldB0_2B6160(&fr.third, self);
-    sum = &fr.sum;
-    VU0_LQC2(4, &fr.offset, 0);
-    VU0_SQC2(4, &fr, 0x40);
-    VU0_VADD_XYZ_IP(&fr.sum, 0, &fr.third);
-    VU0_LQC2(4, sum, 0);
-    VU0_SQC2(4, &fr, 0x10);
-    cNode_setTranslationFromWorld(self, &fr.point.x);
+    base = StoreVecFromFieldB0_2B6160(self);
+    LinkObj_halfSpan(&offset, self);
+    third = StoreVecFromFieldB0_2B6160(self);
+    /* point = offset + third; retail forms the sum's address first (0x2F54AC) and copies the sum
+     * through it (0x2F54C8). With CVEC_INIT_ADD, 12 words differ (of 40). */
+    sumAt = &sum;
+    CVEC_COPY(sum, &offset);
+    CVEC_ADD_TO(sum, &third);
+    CVEC_COPY(point, sumAt);
+    cNode_setTranslationFromWorld(self, &point.x);
     LinkObj_callLockOn(self);
-    cNode_setTranslationFromWorld(self, &fr.base.x);
+    cNode_setTranslationFromWorld(self, &base.x);
 }

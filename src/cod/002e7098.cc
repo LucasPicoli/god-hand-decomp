@@ -33,9 +33,8 @@ void func_002E7098(cObjGround *self)
     cVecOp hit;
     cVecOp prev;
     cVecOp normal;
-    cVec pos;
 
-    StoreVecFromFieldB0_2B6160(&pos, self);
+    cVec pos = StoreVecFromFieldB0_2B6160(self);
     cVecOp vel(self->vel[0], self->vel[1], self->vel[2]);
     prev = pos - vel;
     if (cVec_equal(pos, prev)) {
@@ -55,7 +54,6 @@ void func_002E7098(cObjGround *self)
         param.unk74 = 0;
         param.unk78 = 0;
         cVecOp rot;
-        cVec at;
 
         if (self->vel[0] == 0.0f && self->vel[2] == 0.0f) {
             rot.x = rot.y = rot.z = 0.0f;
@@ -63,7 +61,7 @@ void func_002E7098(cObjGround *self)
             rot.x = rot.z = 0.0f;
             rot.y = capVu0Atan2(self->vel[0], self->vel[2]);
         }
-        StoreVecFromFieldB0_2B6160(&at, self);
+        cVec at = StoreVecFromFieldB0_2B6160(self);
         cVec_copy3(&param.unk20, &at);
         cVec_copy3(&param.unk10, &rot);
         if (normal.y > 0.98f) {

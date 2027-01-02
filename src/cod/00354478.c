@@ -2,11 +2,12 @@
  * and count them as data when any of the first three is nonzero. */
 #include "godhand/sfbufCnt.h"
 #include "godhand/sftim.h"
+#include "godhand/sfmpvDec.h"
 
 extern void sfmpv_RingAddRead(SftimHn *hn, int n);
 
 __attribute__((section(".text.sfmpv_GoDdelim")))
-int sfmpv_GoDdelim(SftimHn *hn, int unused, int mask)
+int sfmpv_GoDdelim(SftimHn *hn, SjObj *sj, int mask)
 {
     SfdRbSpan r;
     int found;

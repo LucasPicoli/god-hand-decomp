@@ -18,7 +18,7 @@ void *func_002F6258(void *out, void *node, void *add)
     CVEC_ADD_TO(tmp_, add);
     CVEC_COPY(ret_, t_);
     cNode_setLocalTranslation(node, &ret_);
-    StoreVecFromFieldB0_2B6160(t_, node);
+    tmp_ = StoreVecFromFieldB0_2B6160(node);
     cNode_setLocalTranslation(node, &pos);
     VU0_LQC2_SQC2_MEM(4, out, t_);
     return out;

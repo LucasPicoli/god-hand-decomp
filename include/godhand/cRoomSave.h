@@ -96,11 +96,26 @@ typedef struct cRoomSave {
 typedef char cRoomSaveData_size_check[(sizeof(cRoomSaveData) == 0x1650) ? 1 : -1];
 typedef char cRoomSave_size_check[(sizeof(cRoomSave) == 0x1660) ? 1 : -1];
 
+/* Enemy record number idx of the current page, or 0 past the used count (00168080.c). */
+cRoomSaveEm *cRoomSave_getEm(cRoomSave *self, unsigned int idx);
+/* Number of enemy records in use on the current page (002af638.c). */
+unsigned int func_002BEDD8(cRoomSave *self);
+
 /* The record of the enemy with entry number id, or 0 (00168080.c). */
 cRoomSaveEm *cRoomSave_findEm(cRoomSave *self, unsigned int id);
 
 /* The row of D_003C26C0 for room, or 0; unused is not read. */
 cRoomSaveRow *func_002C5028(void *unused, unsigned short room);
+
+/* 1 when the one-shot slot named key is used, 0 when it isn't, key is 0 or no slot has that name
+ * (00151630.c). */
+long func_002BED08(cRoomSave *self, unsigned long key);
+/* The same in room's page; 0 when room is not in the current stage (002bb1f0.c). */
+long ForwardCheckedRequest_2BED60(cRoomSave *self, int room, unsigned long key);
+
+/* Put name, packed in a long, in the current page's first free one-shot slot (0x2BECC8 to
+ * 0x2BECE4); nothing for 0. */
+void func_002BECB0(cRoomSave *self, long name);
 
 /* Sets the current page's count of enemy records (002af638.c). */
 void func_002BEDC8(cRoomSave *self, int num);

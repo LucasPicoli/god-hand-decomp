@@ -1,9 +1,9 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cOmBase.h"
 #include "godhand/cOmDoor.h"
+#include "godhand/cOmScripted.h"
 
 extern int ClearField5B4IfFlagUnset_1B76B0(int a0);
-extern void func_001A6558(void *a0);
 extern void func_001B76D8(void *a0);
 extern struct Table_1A D_004273C0;
 extern struct Table_1B D_00429258;
@@ -37,7 +37,7 @@ void func_001A6188(void *a0)
     else
         arg = f0;
     fp((int)((char *)s0 + arg));
-    func_001A6558(s0);
+    func_001A6558((cOmScripted *)s0);   /* cast: this object is a cOmScripted */
     flags = (unsigned int)s0->flags0;
     if (((flags >> 1) & 1) == 0)
         func_002A87E8((cGameObj *)s0, 0);

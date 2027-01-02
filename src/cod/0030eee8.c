@@ -23,7 +23,6 @@ extern void func_002D9BE0(void *p);
 extern void func_00296530(void *p);
 extern void cScenario_moveFrame(void *p);
 extern void func_00138F98(void *p);
-extern void cWorldLight_Move(void *p);
 extern void MoveObj(void);
 extern void NoOp_1352F0(void *p);
 extern void func_002BF2D0(char *p);

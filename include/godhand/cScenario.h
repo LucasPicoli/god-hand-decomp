@@ -97,6 +97,13 @@ typedef char cScenario_chk_mess[SCENARIO_OFFSET(messNo) == 0x112 ? 1 : -1];
 
 /* The game's one scenario. */
 extern cScenario *D_003C2F84;
+/* D_003C2F84 read as a struct's member. In func_001F7360 and func_002000F8 retail keeps the
+ * pointer's load below a store to a struct's field (0x1F74C8 and 0x1F74D4, 0x200218 and 0x200220),
+ * as if the two could overlap; the load of the plain variable moves up. The struct is our guess. */
+typedef struct cScenarioRef {
+    cScenario *scenario;
+} cScenarioRef;
+#define SCENARIO_REF (*(cScenarioRef *)&D_003C2F84)
 
 /* Methods, in address order. */
 void cScenario_move(cScenario *self);
@@ -130,11 +137,11 @@ void cScenario_runRoomExitFunc(cScenario *self);
 int cScenario_checkEnd(cScenario *self);
 void cScenario_endTask(void);
 void cScenario_setOmSuspend(cScenario *self, int suspend);
-int cScenario_isOmBreak(cScenario *self, struct cOmBase *om);
-int cScenario_isOmBreak_2C5168(cScenario *self, const char *name);
-int cScenario_isOmBreak_2C51E8(cScenario *self, long name);
-int cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *name);
-int cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name);
+long cScenario_isOmBreak(cScenario *self, struct cOmBase *om);
+long cScenario_isOmBreak_2C5168(cScenario *self, const char *name);
+long cScenario_isOmBreak_2C51E8(cScenario *self, long name);
+long cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *name);
+long cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name);
 void cScenario_setOmBreak(cScenario *self, const char *name);
 void cScenario_setOmBreak_2C5318(cScenario *self, long name);
 

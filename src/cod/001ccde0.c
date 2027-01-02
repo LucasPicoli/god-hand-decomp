@@ -12,10 +12,6 @@
 #include "godhand/fpu.h"
 #include "godhand/effectPos.h"
 
-/* 0x658: the second hit volume; cOmWeapon.h names 0x658 unk658, the field goes in when the header
- * is next edited */
-#define COMWEAPON_GIVE2(self) (*(cDamageGive **)((char *)(self) + 0x658))
-
 #define SPIN_KIND_A        0x3B9
 #define SPIN_KIND_B        0x3BA
 
@@ -81,7 +77,7 @@ void cOmWeapon_moveSpinThrow(cOmWeapon *self)
         if (self->give != 0) {
             func_001FD988((cDamageUnit *)self->give, 1);
             switch (self->base.actorId) {
-            case 0x3B7:     /* no weapon has this id; the label gives retail's < 0x3BA test */
+            case 0x3B7:     /* the held torch; the label gives retail's < 0x3BA test */
             default:
                 self->give->kind = 0x37;
                 self->give->power = 0x3C;
@@ -104,19 +100,19 @@ void cOmWeapon_moveSpinThrow(cOmWeapon *self)
             }
             cDamageGive_SetDmgGiveHitVec(self->give, &self->vel);
         }
-        if (COMWEAPON_GIVE2(self) != 0) {
-            func_001FD988((cDamageUnit *)COMWEAPON_GIVE2(self), 0);
-            COMWEAPON_GIVE2(self)->kind = 0x2F;
-            COMWEAPON_GIVE2(self)->power = 0x64;
-            cDamageUnit_SetDamageCollActive((cDamageUnit *)COMWEAPON_GIVE2(self), 1);
-            cDamageUnit_SetDamageCollRadius((cDamageUnit *)COMWEAPON_GIVE2(self), self->giveNode,
+        if (self->give2 != 0) {
+            func_001FD988((cDamageUnit *)self->give2, 0);
+            self->give2->kind = 0x2F;
+            self->give2->power = 0x64;
+            cDamageUnit_SetDamageCollActive((cDamageUnit *)self->give2, 1);
+            cDamageUnit_SetDamageCollRadius((cDamageUnit *)self->give2, self->giveNode,
                                             0.5f);
             {
-                cDamageGive *give = COMWEAPON_GIVE2(self);
+                cDamageGive *give = self->give2;
                 give->unk40 = -1;
                 give->unk44 = 0;
             }
-            cDamageGive_SetDmgGiveHitVec(COMWEAPON_GIVE2(self), &self->vel);
+            cDamageGive_SetDmgGiveHitVec(self->give2, &self->vel);
         }
         func_00292F70(&D_005864F0, self->base.pos);
         self->life -= rate;

@@ -35,10 +35,9 @@ __attribute__((section(".text.sftst_DebInit")))
 void sftst_DebInit(void) {
     struct S35CB20 buf = *(struct S35CB20 *)D_00459990;
     if (D_003EE320 != 0) {
-        func_003A52F0((void *)D_003EE320, 0, D_003EE31C);
+        func_003A52F0(D_003EE320, 0, D_003EE31C);
         D_003EE328 = D_003EE320;
-        /* (char *): D_003EE320 holds the address as an int */
-        func_003A57C4((char *)D_003EE320, buf.b);
+        func_003A57C4(D_003EE320, buf.b);
         D_003EE328 = D_003EE328 + strlen(buf.b);
         D_003EE32C = D_003EE328;
     }

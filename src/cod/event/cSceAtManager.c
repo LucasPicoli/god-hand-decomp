@@ -1,9 +1,7 @@
 /* TU: cSceAtManager [event] - the attack/hit-box manager. */
 #include "godhand/cSceAtManager.h"
 
-extern int func_002C0E68(cSceAtUnit *unit);
 extern void cSceAtUnit_SetEnable(cSceAtUnit *unit, int arg);
-extern void cSceAtUnit_SetDisable(cSceAtUnit *unit, int arg);
 extern void cSceAtUnit_getCenterPos(cSceAtUnit *unit, int out);
 extern void *func_002C0ED0(cSceAtUnit *unit, void *arg);
 extern void cSceAtManager_unlinkUnit(cSceAtManager *self, unsigned int *list, cSceAtUnit *unit);

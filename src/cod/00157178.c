@@ -30,7 +30,8 @@ void GetPointCalcPointLine(float *p, float *q, float *r, float *out) {
 
 __attribute__((section(".text.func_002F6F48")))
 void func_002F6F48(char *p) {
-    char buf[0x20] __attribute__((aligned(16)));
+    cVec eye;
+    cVec pos;
     float hi;
     float lim;
     float save;
@@ -43,18 +44,18 @@ void func_002F6F48(char *p) {
     lim = hi - *(float *)(p + 0x2BC);
     save = *(float *)(p + 0x194);
 
-    VU0_SQC2_VF0(buf, 0x0);
+    VU0_SQC2_VF0_MEM(&eye, 0);
     src = &D_005CAFF0[0]->eye.x;
-    if ((float *)buf != src) {
-        *(float *)(buf + 0x0) = src[0];
-        *(float *)(buf + 0x4) = src[1];
-        *(float *)(buf + 0x8) = src[2];
+    if (&eye.x != src) {
+        eye.x = src[0];
+        eye.y = src[1];
+        eye.z = src[2];
     }
-    StoreVecFromFieldB0_2B6160(buf + 0x10, p);
+    pos = StoreVecFromFieldB0_2B6160(p);
 
     scale = 1.0f;
-    d = *(float *)(buf + 0x0);
-    b = *(float *)(buf + 0x10);
+    d = eye.x;
+    b = pos.x;
     d = d - b;
     d = __builtin_fabsf(d);
     if (lim < d) {
@@ -64,8 +65,8 @@ void func_002F6F48(char *p) {
             scale = 0.0f;
         }
     }
-    d = *(float *)(buf + 0x8);
-    b = *(float *)(buf + 0x18);
+    d = eye.z;
+    b = pos.z;
     d = d - b;
     d = __builtin_fabsf(d);
     if (lim < d) {

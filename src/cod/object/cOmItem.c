@@ -1,4 +1,5 @@
 /* TU: cOmItem [object] - recovered C++ class. */
+#include "godhand/cOmEntry.h"
 
 __attribute__((section(".text.cOmItem_setGetRangeLong")))
 void cOmItem_setGetRangeLong(void *a0, int a1) {
@@ -19,11 +20,8 @@ void cOmItem_setScrCheck(void *a0, int a1) {
 }
 
 __attribute__((section(".text.cOmItem_setFixPos")))
-void cOmItem_setFixPos(void *a0) {
-    int *vt = *(int **)((char *)a0 + 0x214);
-    short off = *(short *)((char *)vt + 0x70);
-    void (*fp)(void *) = *(void (**)(void *))((char *)vt + 0x74);
-    fp((char *)a0 + off);
-    *(unsigned char *)((char *)a0 + 0x676) =
-        *(unsigned char *)((char *)a0 + 0x676) | 2;
+void cOmItem_setFixPos(cOmEntry *self, const cVec *pos)
+{
+    CVCALL_FN(&self->base, 14, cOmBaseVecFn)(CVCALL_THIS(&self->base, 14), pos);
+    self->state |= 1 << OMENTRY_FIX_POS_BIT;
 }

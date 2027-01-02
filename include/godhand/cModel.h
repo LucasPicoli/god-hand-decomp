@@ -71,6 +71,12 @@ typedef struct cBox {
 #define CMODEL_NODE_ALPHA   0x20000000  /* node blends with the model alpha */
 #define CMODEL_NODE_SPECIAL 0x40000000  /* node uses the special draw path */
 #define CMODEL_NODE_SORTED  0x00004080  /* node picks draw kind 2 on a per-node model */
+/* What the node's draw packet sets the GS to (00155358.cc; 00154a90.cc has only BLEND). */
+#define CMODEL_NODE_BLEND   0x00000080  /* blends; alpha above 1 is drawn (0x155498), in 00154a90.cc
+                                         * above 0 (0x154BBC) */
+#define CMODEL_NODE_NO_ATEST 0x00000200 /* without BLEND: no alpha test (0x1554C4), where else only
+                                         * alpha above 0x7F is drawn (0x1554B4) */
+#define CMODEL_NODE_NO_ZTEST 0x00080000 /* the depth test always passes (0x155484) */
 
 /* Bits of cMeshInfo.flags (0x34). */
 #define CMODEL_MESH_TAG     0x00000008  /* sets bit 29 of the node's tag word (0x410) */
@@ -122,16 +128,40 @@ typedef struct cScrHeader {
     char unk00[4];
     int partOfs;                        /* 0x04 offset of the part table from the header */
     unsigned short partNum;             /* 0x08 the draw path switches on partNum >= 2 */
+    unsigned short recNum;              /* 0x0A records, one draw packet each; the setup keeps
+                                         * the low byte (0x15555C) */
+    char unk0C[0x14];
+    int recOfs[1];                      /* 0x20 offset of each record from the header */
 } cScrHeader;
+
+/* The four words at the head of a tail or part buffer. */
+typedef struct cModelPktTail {
+    int unk00;
+    int unk04;
+    int vif;                            /* 0x08 */
+    int unk0C;                          /* 0x0C unpack command word */
+} cModelPktTail;
+
+/* A node's constants for the vector unit in one frame parity, sent by the first DMA tag of its
+ * draw packet (13 quadwords, 0x155410). */
+typedef struct cModelNodeConst {
+    cModelPktTail head;                 /* 0x00 */
+    float mtx10[4][4];                  /* 0x10 a unit matrix at setup (0x1553E8) */
+    char unk50[0x40];
+    float mtx90[4][4];                  /* 0x90 a unit matrix at setup (0x1553F0) */
+} cModelNodeConst;                      /* 0xD0 */
+
+union PktQw;
 
 /* One mesh of the model's mesh list. A node holds two draw packets, one per
  * frame parity, then its state. */
 typedef struct cModelNode {
     char packet[2][0xB0];               /* 0x000 draw packet, index = frame parity */
-    char unk160[0x220];
+    cModelNodeConst vuConst[2];         /* 0x160 index = frame parity */
+    union PktQw *recPkt[2][16];         /* 0x300 packet of each record, by frame parity */
     unsigned int dispFlags;             /* 0x380 CMODEL_NODE_* */
-    unsigned char unk384;               /* 0x384 */
-    char unk385;
+    unsigned char texBank;              /* 0x384 first texture of the node's records */
+    unsigned char recNum;               /* 0x385 data->recNum at setup */
     unsigned char meshNum;              /* 0x386 data->partNum at setup */
     char unk387;
     struct cScrHeader *data;            /* 0x388 */
@@ -148,6 +178,15 @@ typedef struct cModelNode {
     unsigned int tag;                   /* 0x410 */
     cMeshInfo *info;                    /* 0x414 */
 } cModelNode;
+
+typedef char cModelNode_chk_recPkt[((int)&((cModelNode *)0)->recPkt == 0x300) ? 1 : -1];
+typedef char cModelNode_chk_dispFlags[((int)&((cModelNode *)0)->dispFlags == 0x380) ? 1 : -1];
+
+/* Set up node's constants, draw packets and, from q on, its records' packets, for data of two or
+ * more parts (00154a90.cc) and of one (00155358.cc). Both return the quadword after the last
+ * packet, or 0 when data has more than 16 records. unused is the caller's arena or 0. */
+union PktQw *func_00154A90(cModelNode *node, union PktQw *q, int unused);
+union PktQw *func_00155358(cModelNode *node, union PktQw *q, int unused);
 
 /* Hide a mesh node; node is 0 when the model has no mesh of that name. */
 static __inline__ void cModelNode_hide(cModelNode *node)
@@ -191,14 +230,6 @@ typedef struct cModelPktHead {
     int unk78;
     int unk7C;
 } cModelPktHead;                        /* 0x80 */
-
-/* The four words at the head of a tail or part buffer. */
-typedef struct cModelPktTail {
-    int unk00;
-    int unk04;
-    int vif;                            /* 0x08 */
-    int unk0C;                          /* 0x0C unpack command word */
-} cModelPktTail;
 
 /* One quadword of a display list or DMA chain: the low half as a tag or a
  * GIF register word, the high half as two words. */
@@ -247,15 +278,16 @@ typedef struct cPartEntry {
 } cPartEntry;                           /* 0x10 */
 
 #ifdef __cplusplus
-/* The part table of a model script. A class with an empty destructor, so SN keeps the object in
- * memory: retail stores its one pointer at sp+0 (0x1581CC) and reloads it every pass (0x1581E0),
- * and func_00149C20 does the same (0x149C4C, 0x149C90). The class is our guess. part() adds the
- * offset as an integer (addu at 0x1581F0). Without the destructor func_00158198 is 57 for 60
- * instructions. */
-struct ScrPartTable {
+/* A mesh's script header, held by a local. A class with an empty destructor, so SN keeps the
+ * object in memory: retail stores its one pointer on the stack, at sp+0 in func_00158198 (0x1581CC)
+ * and func_00149C20 (0x149C4C), and reloads it every pass (0x1581E0, 0x149C90); func_00154A90 and
+ * func_00155358 store it and read only the register (0x154C80, 0x155558). The class is our guess.
+ * part() adds the offset as an integer (addu at 0x1581F0). Without the destructor func_00158198 is
+ * 57 for 60 instructions. */
+struct ScrHeaderRef {
     cScrHeader *hdr;
-    ScrPartTable(cScrHeader *h) : hdr(h) {}
-    ~ScrPartTable() {}
+    ScrHeaderRef(cScrHeader *h) : hdr(h) {}
+    ~ScrHeaderRef() {}
     /* (int), (cPartEntry *): the offset is added as an integer, see above */
     cPartEntry *part(int i) const { return (cPartEntry *)(hdr->partOfs + (int)hdr) + i; }
 };

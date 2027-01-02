@@ -5,13 +5,12 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_002799B8(char *a0);
-
 #include "godhand/motion.h"
 #include "godhand/cDamageManage.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cEmManage.h"
 #include "godhand/cVec.h"
+#include "godhand/cObjBaseFn.h"
 
 __attribute__((section(".text.func_00278110")))
 int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
@@ -36,7 +35,7 @@ int func_00278110(char *a0, SET_EM_DATA *a1, void *a2)
     *(int *)((char *)s1 + 0x1580) = 0;
     *(int *)((char *)s1 + 0x1584) = 0;
     if (s1->emNo == 0x232) {
-        func_002799B8(s1);
+        func_002799B8((cObj *)s1); /* (cObj *): the record has the cObj fields */
     }
     v0 = *(int *)((char *)s1 + 0x304);
     func_002A8578(s1, *(int *)(v0 + 0xC) + v0, *(int *)(v0 + 0x10) + v0, 0, 0.0f, 0, 0);

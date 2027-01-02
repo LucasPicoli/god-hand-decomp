@@ -10,9 +10,16 @@
 #ifndef GODHAND_MWSFPLAY_H
 #define GODHAND_MWSFPLAY_H
 
-/* Seven 64-bit words the request carries through unchanged (a struct copy, so ld/sd runs). */
+/* What the request carries through unchanged (a struct copy, so ld/sd runs), filled by
+ * sfmpv_SetFrmInf from the frame and its picture attributes. */
 typedef struct MwsfTail {
-    long w[7];
+    int unk00;                  /* 0x00 1 or 2 (0x354FA0, 0x354FA8) */
+    char unk04[4];
+    long decTime;               /* 0x08 (0x354FB4) */
+    unsigned int picStruct;     /* 0x10 0 none, 1-2 field, 3 frame (0x344CB8) */
+    char unk14[0x24 - 0x14];
+    signed char progressive;    /* 0x24 (0x344CE4) */
+    char unk25[0x38 - 0x25];
 } MwsfTail;
 
 typedef struct MwsfPlayRec {

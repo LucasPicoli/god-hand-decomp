@@ -63,8 +63,8 @@ cWorldLightPreset *cWorldLight_loadPreset(cWorldLight *self, int slot)
     /* The one world light object; self gets only unk16288. Declared before preset: the other way
      * round 4 words differ. With D_00604700 written at both calls instead, 11 words differ. */
     cWorldLight *w = &D_00604700;
-    /* from the symbol: as &w->preset[slot], 94 words differ */
-    cWorldLightPreset *preset = &D_00604700.preset[slot];
+    /* from the symbol: as &w->stage.preset[slot], 94 words differ */
+    cWorldLightPreset *preset = &D_00604700.stage.preset[slot];
 
     if (preset == 0) {
         return 0;

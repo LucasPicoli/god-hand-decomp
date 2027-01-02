@@ -2,12 +2,9 @@
 #include "godhand/SfdYuv.h"
 #include "godhand/Sfd.h"
 #include "godhand/sfbufCnt.h"
-
-struct SftimHn;
+#include "godhand/sftim.h"
 
 extern int Obj34D8_SetGlobalEE0B8_IfField48(int *a0);
-extern void SFTIM_SetTimeFn(int *a0, int a1);
-extern void SFSET_SetCond(int *a0, int a1, int a2);
 extern void Obj35E8_SetField_68(int *a0, void *a1);
 extern void Obj35E8_SetField_6C(int *a0, void *a1);
 extern void Obj35E8_SetIndirect_30_18(int *a0, void *a1);
@@ -70,8 +67,9 @@ __attribute__((section(".text.SFD_SetUsrTimeFn")))
 int SFD_SetUsrTimeFn(int *a0, int a1)
 {
     if (Obj34D8_SetGlobalEE0B8_IfField48(a0) != 0)
-        return SFLIB_SetErr(0, 0xFF000123, 4);
-    SFTIM_SetTimeFn(a0, a1);
+        return SFLIB_SetErr(0, 0xFF000123);
+    /* casts: the handle is an int * here, and the function an int */
+    SFTIM_SetTimeFn((SftimHn *)a0, (SftimTimeFn)a1, 4);
     if (a1 != 0)
         SFSET_SetCond(a0, 0xF, 4);
     return 0;

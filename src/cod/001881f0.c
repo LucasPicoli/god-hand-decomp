@@ -11,7 +11,6 @@
 #include "godhand/rand.h"
 extern void func_00279C20(void *a0);
 extern void func_00188798(void *a0);
-extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, int a2);
 #include "godhand/objField.h"
 #include "godhand/cObj.h"
 
@@ -76,6 +75,7 @@ void func_00278C30(void *a0)
 #include "godhand/vu0.h"
 #include "godhand/cOmBase.h"
 #include "godhand/angle.h"
+#include "godhand/cDamageUnit.h"
 
 __attribute__((section(".text.func_001881F0")))
 void func_001881F0(void *a0)

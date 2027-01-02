@@ -2,10 +2,10 @@
 #include "godhand/cScenario.h"
 #include "godhand/cEmManage.h"
 #include "godhand/player.h"
+#include "godhand/pl00Fn.h"
 
 extern int D_00747A80;
 extern int D_00747A84;
-extern void pl00_reset(void *a0);
 extern void cEmManage_suspendRange(void *a0, int a1);
 extern void func_002FA470(int a0);
 

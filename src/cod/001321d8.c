@@ -21,8 +21,8 @@ static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *tri
  * blue otherwise. */
 __attribute__((section(".text.cCollisionScroll_searchBall")))
 int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVec *pos,
-                                cVec *outPos, int mask, int exclude, void *hitFaces, int room,
-                                float radius, unsigned int *outCount)
+                                float radius, cVec *outPos, int mask, int exclude, void *hitFaces,
+                                int room, unsigned int *outCount)
 {
     cVec lo;
     cVec hi;

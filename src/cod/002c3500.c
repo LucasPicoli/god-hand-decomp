@@ -11,8 +11,6 @@
 #include "godhand/cActionButton.h"
 #include "godhand/player.h"
 
-extern void func_001F7360(void *p);
-
 #define DROP_UP        1.0f
 #define DROP_DEFAULT   10.0f        /* probe depth when the data record gives none */
 
@@ -59,7 +57,7 @@ int ProbeNode_dropToGround(ProbeNode *self)
     vt = self->base.vt;
     /* cast: cVtEnt's pfn is untyped */
     ((void (*)(void *))vt[10].pfn)((char *)self + vt[10].delta);
-    StoreVecFromFieldB0_2B6160(&pos, self);
+    pos = StoreVecFromFieldB0_2B6160(self);
     VU0_LQC2(4, &pos, 0);
     VU0_SQC2(4, FRAME, 0x40);
     VU0_LQC2(4, &pos, 0);

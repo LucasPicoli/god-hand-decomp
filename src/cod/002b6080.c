@@ -6,7 +6,6 @@
  * vector of the node's world matrix into the stack buffer, copy it to a0, and
  * return a0.  sn-2.95.3-136. */
 
-extern void cNode_updateWorldMatrix(void *);
 
 __attribute__((section(".text.func_002B6080")))
 void *func_002B6080(void *a0, void *a1) {

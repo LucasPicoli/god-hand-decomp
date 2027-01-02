@@ -2,8 +2,8 @@
 #include "godhand/cObjSimple.h"
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
+#include "godhand/cModelFn.h"
 
-extern void cModel_setTextureExchange(void *self, void *tex, int tbl, int n);
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -80,7 +80,9 @@ void cObjSimple__SetTexChange(cObjSimple *self, int n) {
     if (m != 0) {
         if (val != 0) {
             self->texFlags = self->texFlags | CMODEL_TEX_EXCHANGE;
-            cModel_setTextureExchange(self, m, val, n);
+            /* (cModel *): cObjSimple starts with cModel's fields. (cTexTable *): val is the table's
+             * address as an int */
+            cModel_setTextureExchange((cModel *)self, m, (cTexTable *)val, n);
         }
     }
 }

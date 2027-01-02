@@ -3,8 +3,6 @@
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
 
-int func_002FC1A0(EspAnim *self);
-
 /* (cVtEnt *): cNode.vt is a void *; an effect node's table holds cVtEnt entries. */
 #define ESP_VT(self) ((cVtEnt *)(self)->base.vt)
 #define ESP_VCALL(self, n, type) \

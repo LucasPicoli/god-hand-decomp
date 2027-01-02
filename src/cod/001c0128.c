@@ -12,8 +12,8 @@ int func_001C0128(void *a0)
     cDamageGive *d;
     long bits;
     int h;
-    int r1;
-    int r2;
+    cVec *r1;
+    cVec *r2;
     char *vt;
     cCoreSave *lvl;
 
@@ -77,9 +77,9 @@ int func_001C0128(void *a0)
         vt = *(char **)(s3 + 0x214);
         lvl = &D_00569B70;
         h = *(unsigned short *)(s3 + 0x2FE);
-        r1 = ((int (*)(void *))*(void **)(vt + 0x84))(s3 + *(short *)(vt + 0x80));
+        r1 = ((cVec *(*)(void *))*(void **)(vt + 0x84))(s3 + *(short *)(vt + 0x80));
         vt = *(char **)(s3 + 0x214);
-        r2 = ((int (*)(void *))*(void **)(vt + 0x8C))(s3 + *(short *)(vt + 0x88));
+        r2 = ((cVec *(*)(void *))*(void **)(vt + 0x8C))(s3 + *(short *)(vt + 0x88));
         *(short *)(s3 + 0x662) = cCoreSave_addItem(lvl, h, r1, r2,
                                                *(int *)(s3 + 0x560), s3 + 0x676);
     }

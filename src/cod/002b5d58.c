@@ -14,7 +14,7 @@ void func_002B5D58(void *arg, void *parent) {
     if (parent == 0) {
         func_002B6080(&a, self);
         func_002B60D0(&b, self);
-        StoreVecFromFieldB0_2B6160(&c, self);
+        c = StoreVecFromFieldB0_2B6160(self);
         func_002B5EC0(arg);
         self->parent = 0;
         cNode_setLocalScale(self, &a);

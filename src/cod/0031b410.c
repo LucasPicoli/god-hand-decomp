@@ -1,7 +1,9 @@
 /* cygnus-2.96 matched TU. */
 
+#include "godhand/padWork.h"
+
 __attribute__((section(".text.func_0031B410")))
-void func_0031B410(int arg0, void *a1) {
+void func_0031B410(void *ctx, void *a1) {
     unsigned char *p = (unsigned char *)a1;
     int v = 0x80;
     *(long *)(p + 0x40) &= 0x000F00807FF00000L;

@@ -15,7 +15,6 @@
 #include "godhand/cActionButton.h"
 #include "godhand/cCollisionSolid.h"
 
-extern void func_0031B410(void *ctx, void *out);
 extern void cScenario_startSoftTask(void *self);
 
 /* libgcc2 runtime: the default terminate handler. */

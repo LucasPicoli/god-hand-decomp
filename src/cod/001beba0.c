@@ -17,7 +17,6 @@
 #include "godhand/rand.h"
 
 extern void cOme9_setSwell(int a0);
-extern int cMessage_deleteMessNo(cMessage *self, unsigned short messNo);
 extern const int D_004295C0[9];
 
 /* Counts the box timer down one frame; 1 once it has run out. unsigned char,

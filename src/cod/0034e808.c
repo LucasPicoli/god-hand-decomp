@@ -1,6 +1,5 @@
 /* cygnus-2.96 matched TU. */
-#include "godhand/MpsDec.h"
-#include "godhand/sftim.h"
+#include "godhand/sfmpsDec.h"
 
 extern int sfmps_IsZero(const unsigned char *p, int n);   /* sfmps_IsZero */
 extern int sfmps_IsEndOfRingBuf(SftimHn *mps, const unsigned char *p);

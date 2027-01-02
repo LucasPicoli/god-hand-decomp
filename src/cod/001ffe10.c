@@ -6,7 +6,6 @@
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_00747A84;
-extern void func_002000F8(cDoor *self);
 
 #define SYS_FLAG_DOOR_STEP  0x2000000   /* D_00747A84: the door step is running */
 

@@ -4,7 +4,6 @@
 #include "godhand/roomStart.h"
 
 extern void cWorldTime_setGlobalTime(void *wt, unsigned int t);
-extern void func_002D9D48(void *wt, int t);
 
 __attribute__((section(".text.cCoreSave_loadStageState")))
 void cCoreSave_loadStageState(cCoreSave *self, int flag)

@@ -1,7 +1,9 @@
 #include "godhand/cModel.h"
+#include "godhand/boxView.h"
 #include "godhand/globals.h"
 #include "godhand/newlibStdlib.h"
 #include "godhand/heapList.h"
+#include "godhand/mdlPkt.h"
 
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
 
@@ -26,7 +28,6 @@ void Forward149550_149580(void) {
     ForwardGlobalIfFlagSet_149550(1, 0xFFFF);
 }
 
-extern int func_001F8AD8(cBox *box, float *mtx);
 /* True when the model should be drawn: forced on by the render state or the
  * model, never when it is hidden, else whether its box is in view. */
 __attribute__((section(".text.cModel_isClip")))
@@ -46,18 +47,18 @@ int cModel_isClip(cModel *self) {
 }
 
 extern int func_00148BD8(cModelNode *node, int prio, int arg, int mode);
-extern int func_00148D30(cModelNode *node, int prio);
 /* Hand the node to the special-pass material when its mesh asks for it and the
  * pass is on; else to the plain one. */
 __attribute__((section(".text.ForwardAttackByMode_14B5D8")))
-int ForwardAttackByMode_14B5D8(cModel *self, cModelNode *node) {
+void ForwardAttackByMode_14B5D8(cModel *self, cModelNode *node) {
     if (node->info->flags & CMODEL_MESH_SPECIAL) {
         int pass = D_00747AA8;
         if (pass) {
-            return func_00148BD8(node, self->drawPrio, pass, 0);
+            func_00148BD8(node, self->drawPrio, pass, 0);
+            return;
         }
     }
-    return func_00148D30(node, self->drawPrio);
+    func_00148D30(node, self->drawPrio);
 }
 
 __attribute__((section(".text.cAreaCamManager_SetData")))

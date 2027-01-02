@@ -19,47 +19,43 @@
 
 
 
-typedef struct Frame {
-    cVec a;               /* 0x00 */
-    cVec b;               /* 0x10 */
-    cVec c;               /* 0x20 */
-    cEffectParam s;       /* 0x30 */
-    cVec d;               /* 0xB0 */
-} Frame;
-
 __attribute__((section(".text.func_002E28F0")))
 void func_002E28F0(void *arg, float thr) {
-    Frame fr;
+    cVec a;
+    cVec b;
+    cVec c;
+    cEffectParam s;
+    cVec d;
     char *self = (char *)arg;
     cEffectParam *e;
     float h;
     float t;
     int st;
 
-    VU0_SQC2_VF0(&fr, 0x00);
-    VU0_SQC2_VF0(&fr, 0x10);
-    StoreVecFromFieldB0_2B6160(&fr.c, self);
-    if ((void *)&fr.a != (void *)&fr.c) {
-        fr.a.x = fr.c.x;
-        fr.a.y = fr.c.y;
-        fr.a.z = fr.c.z;
+    VU0_SQC2_VF0_MEM(&a, 0);
+    VU0_SQC2_VF0_MEM(&b, 0);
+    c = StoreVecFromFieldB0_2B6160(self);
+    if (&a != &c) {
+        a.x = c.x;
+        a.y = c.y;
+        a.z = c.z;
     }
-    CopyVec16From20_B62E0(&fr.c, arg);
-    h = fr.c.y * 0.5f;
-    fr.b.x = fr.c.x;
-    fr.b.z = fr.c.z;
-    fr.b.y = fr.c.y;
-    if (fr.a.y - h < thr) {
+    CopyVec16From20_B62E0(&c, arg);
+    h = c.y * 0.5f;
+    b.x = c.x;
+    b.z = c.z;
+    b.y = c.y;
+    if (a.y - h < thr) {
         st = *(int *)(self + 0x2C8);
-        fr.a.y = thr + h;
+        a.y = thr + h;
         if (st == 1 || st == 2) {
-            e = &fr.s;
+            e = &s;
             e->color.x = 1.0f;
             e->color.y = 1.0f;
             e->color.z = 1.0f;
             e->color.w = 1.0f;
-            VU0_SQC2_VF0(&fr, 0x40);
-            VU0_SQC2_VF0(&fr, 0x50);
+            VU0_SQC2_VF0_MEM(&s.unk10, 0);
+            VU0_SQC2_VF0_MEM(&s.unk20, 0);
             {
                 float *q = &e->scale.x;
                 q[0] = 1.0f;
@@ -68,48 +64,48 @@ void func_002E28F0(void *arg, float thr) {
                 q[3] = 1.0f;
             }
             e->size = 1.0f;
-            fr.s.unk44 = 0;
-            fr.s.flags = 0;
+            s.unk44 = 0;
+            s.flags = 0;
             e->unk4C = -1;
-            fr.s.unk4D = 0;
-            fr.s.unk4E = 0;
+            s.unk4D = 0;
+            s.unk4E = 0;
             e->unk4F = 0xFF;
-            fr.s.unk50 = 0;
-            VU0_SQC2_VF0(&fr, 0x90);
-            fr.s.unk70 = 0;
-            fr.s.unk72 = 0;
-            fr.s.unk74 = 0;
-            fr.s.unk78 = 0;
-            VU0_SQC2_VF0(&fr, 0x20);
-            VU0_SQC2_VF0(&fr, 0xB0);
+            s.unk50 = 0;
+            VU0_SQC2_VF0_MEM(&s.unk60, 0);
+            s.unk70 = 0;
+            s.unk72 = 0;
+            s.unk74 = 0;
+            s.unk78 = 0;
+            VU0_SQC2_VF0_MEM(&c, 0);
+            VU0_SQC2_VF0_MEM(&d, 0);
             if (*(float *)(self + 0x124) == 0.0f &&
                 *(float *)(self + 0x12C) == 0.0f) {
-                fr.c.x = fr.c.y = fr.c.z = 0.0f;
+                c.x = c.y = c.z = 0.0f;
             } else {
-                fr.c.x = fr.c.z = 0.0f;
-                fr.c.y = capVu0Atan2(*(float *)(self + 0x124),
+                c.x = c.z = 0.0f;
+                c.y = capVu0Atan2(*(float *)(self + 0x124),
                                      *(float *)(self + 0x12C));
             }
-            if ((void *)&fr.d != (void *)&fr.a) {
-                fr.d.x = fr.a.x;
-                fr.d.y = fr.a.y;
-                fr.d.z = fr.a.z;
+            if (&d != &a) {
+                d.x = a.x;
+                d.y = a.y;
+                d.z = a.z;
             }
-            fr.d.y = thr + 0.65f;
-            fr.s.unk20.x = fr.d.x;
-            fr.s.unk20.y = fr.d.y;
-            fr.s.unk20.z = fr.d.z;
-            fr.s.unk10.x = fr.c.x;
-            fr.s.unk10.y = fr.c.y;
-            fr.s.unk10.z = fr.c.z;
+            d.y = thr + 0.65f;
+            s.unk20.x = d.x;
+            s.unk20.y = d.y;
+            s.unk20.z = d.z;
+            s.unk10.x = c.x;
+            s.unk10.y = c.y;
+            s.unk10.z = c.z;
             if (*(signed char *)(self + 0x2C0) != -1) {
                 SetEffect(*(signed char *)(self + 0x2C0),
-                          *(unsigned char *)(self + 0x2C1) + 1, 0, &fr.s, -1,
+                          *(unsigned char *)(self + 0x2C1) + 1, 0, &s, -1,
                           EFFECT_FOLLOW_OWNER);
             } else {
-                fr.s.unk74 = *(unsigned char *)(self + 0x2D6);
+                s.unk74 = *(unsigned char *)(self + 0x2D6);
                 SetEffect(*(short *)(self + 0x23A),
-                          *(unsigned short *)(self + 0x23C), 0, &fr.s, -1,
+                          *(unsigned short *)(self + 0x23C), 0, &s, -1,
                           EFFECT_FOLLOW_OWNER);
             }
             if (*(int *)(self + 0x2C8) != 2) {
@@ -122,7 +118,7 @@ void func_002E28F0(void *arg, float thr) {
             return;
         }
         {
-            cVec *pw = &fr.c;
+            cVec *pw = &c;
             float x = *(float *)(self + 0x124) * *(float *)(self + 0x2B0);
             float y = *(float *)(self + 0x128) * -*(float *)(self + 0x2B4);
             float z = *(float *)(self + 0x12C) * *(float *)(self + 0x2B0);
@@ -130,9 +126,9 @@ void func_002E28F0(void *arg, float thr) {
             *(float *)(self + 0x128) = y;
             *(float *)(self + 0x124) = x;
             *(float *)(self + 0x12C) = z;
-            fr.c.x = x;
-            fr.c.y = y;
-            fr.c.z = z;
+            c.x = x;
+            c.y = y;
+            c.z = z;
             pw->w = 1.0f;
             t = __builtin_sqrtf(capVu0LengthSq(pw));
         }
@@ -145,5 +141,5 @@ void func_002E28F0(void *arg, float thr) {
                             *(float *)(self + 0x12C) = 0.0f;
         }
     }
-    cNode_setTranslationFromWorld(self, &fr.a.x);
+    cNode_setTranslationFromWorld(self, &a.x);
 }

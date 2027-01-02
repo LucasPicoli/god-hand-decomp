@@ -1,15 +1,13 @@
 /* cygnus-2.96 matched TU. */
-#include "godhand/sftrnHn.h"
-
-extern void SFTIM_InitTcode(void *a0);
+#include "godhand/sftim.h"
 
 __attribute__((section(".text.SFTIM_InitTtu")))
-void SFTIM_InitTtu(int *a0, int a1)
+void SFTIM_InitTtu(SftimRec *rec, int time)
 {
-    a0[0] = 0;
-    SFTIM_InitTcode(a0 + 1);
-    a0[9] = a1;
-    a0[10] = 1;
+    rec->valid = 0;
+    SFTIM_InitTcode(&rec->tc);
+    rec->time = time;
+    rec->unit = 1;
 }
 
 __attribute__((section(".text.sftst_UpdateMovAve")))

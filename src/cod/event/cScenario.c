@@ -11,7 +11,6 @@ extern int func_002D5580(cTaskManager *task, void *entry, void *arg, int slot);
 extern int SearchCameraData(const char *name);
 
 extern int D_00747A84;
-extern int ForwardCheckedRequest_2BED60();
 
 __attribute__((section(".text.cScenario_waitEventStartOk")))
 /* Sleep the script task until an event may start. */
@@ -188,7 +187,7 @@ void cScenario_endKurohukuBattle(cScenario *target)
    loop, and no call intervenes. */
 __attribute__((section(".text.cScenario_isOmBreak_2C5168")))
 /* isOmBreak for the object with this name. */
-int cScenario_isOmBreak_2C5168(cScenario *self, const char *name)
+long cScenario_isOmBreak_2C5168(cScenario *self, const char *name)
 {
     /* (char *): cObjBaseArray_SearchOM takes the list as char * */
     char *arr = (char *)&D_00754C58;
@@ -207,7 +206,7 @@ int cScenario_isOmBreak_2C5168(cScenario *self, const char *name)
 
 __attribute__((section(".text.cScenario_isOmBreak_2C5220")))
 /* Break-list check of entry `no` under this name. */
-int cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *name)
+long cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *name)
 {
     cRoomSave *arr = &D_005E8658;
     long acc = 0;
@@ -225,7 +224,7 @@ int cScenario_isOmBreak_2C5220(cScenario *self, unsigned short no, const char *n
 
 __attribute__((section(".text.cScenario_isOmBreak_2C5288")))
 /* Break-list check of entry `no` under a packed name. */
-int cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name)
+long cScenario_isOmBreak_2C5288(cScenario *self, unsigned short no, long name)
 {
     return ForwardCheckedRequest_2BED60(&D_005E8658, no, name);
 }

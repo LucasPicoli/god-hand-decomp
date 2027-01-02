@@ -15,7 +15,7 @@ typedef struct {
 /* Is the one-shot slot named by `key` already used? Search the page's 256
  * slots for the key; 0 when the key is 0 or not found. */
 __attribute__((section(".text.func_002BED08")))
-int func_002BED08(cRoomSave *self, unsigned long key)
+long func_002BED08(cRoomSave *self, unsigned long key)
 {
     cRoomSaveData *base;
     cRoomSaveSlot *t;

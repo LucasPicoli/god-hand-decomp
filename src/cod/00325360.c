@@ -9,6 +9,7 @@
 #include "godhand/mwsfd.h"
 #include "godhand/adxmThread.h"
 #include "godhand/globals.h"
+#include "godhand/sfmpvDec.h"
 
 extern int sfset_IsCondValid();
 extern int isEffectiveVer();
@@ -37,7 +38,6 @@ extern void Forward33B658_325C60(void);
 extern void PL2ENC_Destroy(void *);
 extern void PL2ENC_Finish(void *);
 extern void Forward33B670_325C78(void);
-extern void SFBUF_RingGetSj(SftimHn *hn, int ch, int *sj);
 extern void SFTIM_GetTime(SftimHn *hn, int *time, int *unit);
 extern void sfsee_UpdateEByteRate(SftimHn *hn);
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *a0);
@@ -213,14 +213,15 @@ int mwPlyCalcWorkCompo(MwsfdCrePrm *prm) {
 
 __attribute__((section(".text.sfmpv_UpdateFlowCnt")))
 void sfmpv_UpdateFlowCnt(SftimHn *hn) {
-    int buf[3];
-    int sj;
+    SjObj *sj;
+    int cntA;
+    int cntB;
 
-    SFBUF_RingGetSj(hn, hn->mpv.ch, buf);
-    sj = buf[0];
+    SFBUF_RingGetSj(hn, hn->mpv.ch, &sj);
     if (sj != 0) {
-        SFBUF_GetFlowCnt(sj, &buf[1], &buf[2]);
-        hn->flowCnt = SFBUF_UpdateFlowCnt(hn->flowCnt, buf[1]);
+        /* (int): SFBUF_GetFlowCnt takes the joint as an int (00324040.c) */
+        SFBUF_GetFlowCnt((int)sj, &cntA, &cntB);
+        hn->flowCnt = SFBUF_UpdateFlowCnt(hn->flowCnt, cntA);
     }
 }
 
@@ -602,4 +603,31 @@ void m2v_GetLinkFlg(int *a0, int *a1, int *a2) {
     }
     *a1 = *(int *)(s0 + 0xD0);
     *a2 = *(int *)(s0 + 0xD4);
+}
+
+/* How long the audio of the stream that has just ended played: its samples, added to those of the
+ * streams before it (unk1F0), as time less f164. The next total and its rate come from the sample
+ * total queue; when the audio stage isn't the ADXT one there are no samples, and the rate is 44100.
+ * Returns the time, 0 when that is negative, or -1 when the queue is empty. */
+__attribute__((section(".text.sfmpv_CalcAudioTotTime")))
+int sfmpv_CalcAudioTotTime(SftimHn *hn)
+{
+    SftimWork *tim = &hn->tim;
+    int smpl;
+    int hz;
+    int unit;
+    int time;
+
+    /* 3: the audio decoding stage */
+    if (hn->prm.trif[3] != D_004593D8) {
+        smpl = 0;
+        hz = 44100;
+    } else if (SFCON_ReadTotSmplQue(hn, &smpl, &hz) == 0) {
+        return -1;
+    }
+    /* unit is read before the total is stored (0x351A70, 0x351A7C) */
+    unit = hn->tim.rec[0].unit;
+    tim->unk1F0 += smpl;
+    time = UTY_MulDiv(tim->unk1F0, unit, hz) - tim->f164;
+    return time < 0 ? 0 : time;
 }

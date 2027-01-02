@@ -35,9 +35,9 @@ int func_002F6CF8(EspJitterNode *self)
     } else {
         cVec_copy3(&pos, &D_005CAFF0[0]->eye);
     }
-    dx = func_0031D168(&self->seed, -self->range, self->range);
-    dy = func_0031D168(&self->seed, -self->range, self->range);
-    dz = func_0031D168(&self->seed, -self->range, self->range);
+    dx = func_0031D168(-self->range, self->range, &self->seed);
+    dy = func_0031D168(-self->range, self->range, &self->seed);
+    dz = func_0031D168(-self->range, self->range, &self->seed);
     pos.x += dx;
     pos.y += dy;
     pos.z += dz;

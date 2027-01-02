@@ -3,8 +3,8 @@
 #include "godhand/cEmManage.h"
 #include "godhand/cEvent.h"
 #include "godhand/player.h"
+#include "godhand/pl00Fn.h"
 
-extern void pl00_reset(void *p);
 extern int D_00586B30[];
 
 /* CLEAR stage: reset the player, release the enemies, then clear the data

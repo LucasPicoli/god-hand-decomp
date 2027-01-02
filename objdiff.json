@@ -167825,7 +167825,8 @@
         "progress_categories": [
           "engine",
           "engine.enemy"
-        ]
+        ],
+        "complete": true
       }
     },
     {

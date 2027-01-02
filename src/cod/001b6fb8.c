@@ -13,7 +13,6 @@
 #include "godhand/cModelFn.h"
 
 extern void cOmBase_setTexChange(void *a0, int a1);
-extern void cNode_updateWorldMatrix(void *a0);
 
 __attribute__((section(".text.func_001B6FB8")))
 int func_001B6FB8(cOmBase *self)

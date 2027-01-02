@@ -4,11 +4,11 @@
 #include "godhand/cEm00.h"
 #include "godhand/globals.h"
 #include "godhand/cIDManager.h"
+#include "godhand/cModelFn.h"
 #include "godhand/cModelSetup.h"
 
 extern int GetEm00CharIndex(int type, int sub);
 extern void Obj0000_Set_Field_424_1595E8(int *self, int v);
-extern void cModel_setTextureExchange(void *model, void *texSet, void *tex, int arg);
 
 __attribute__((section(".text.func_00288DA8")))
 int func_00288DA8(cEma2 *self)
@@ -57,7 +57,8 @@ int func_00288DA8(cEma2 *self)
     if (self->base.emNo == 0x2A7 && (self->setData.seNo & 1)) {
         self->base.texFlags |= CMODEL_TEX_EXCHANGE;
         pack = (char *)EM_RES(&self->base);
-        cModel_setTextureExchange(self, tex, (void *)EM_RES_REC((int)pack, 0x1C), 0);
+        /* (cModel *): cEma2 starts with a cGameObj, and that with cModel's fields */
+        cModel_setTextureExchange((cModel *)self, tex, (void *)EM_RES_REC((int)pack, 0x1C), 0);
     }
     if (tex != 0)
         return cModel_setupModel((cModel *)self, mdl, tex, 0, 0);

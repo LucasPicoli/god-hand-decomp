@@ -288,12 +288,20 @@ extern cVec D_00462F40[8];
 /* 1 << n for n = 0..31; the board debug draw copies it to the stack. */
 extern const int D_0041D2E0[32];
 
+/* The order of a board body's four corners around its face, and of a box body's for each of its
+ * six faces: indices into u.board.corner and u.box.corner (0x13131C; 0x12DF90, 0x131888). */
+extern const int D_0041D630[4];
+extern const int D_0041D640[6][4];
+
 /* Recompute a box body's eight corners and its axis-aligned bounds. The box table D_0041D558
  * holds it (word 0x41D574). */
 void cCollisionScrollSolid_updateBox(cCollisionScrollSolid *self);
 
 /* Debug draw of a board's outline, and with fill set its face filled. */
 void func_0012D3C8(cCollisionScrollSolid *self, int mode, int fill);
+
+/* Debug draw of a box body's six faces; mode and fill as for func_0012D3C8. */
+void func_0012DEF0(cCollisionScrollSolid *self, int mode, int fill);
 
 /* Debug draw of pts[0..2], or pts[0..3] when quad is set, filled in one colour. */
 void func_001334A8(cVec *pts, int quad, int color);
@@ -346,9 +354,11 @@ void cCollisionScroll_testBallTri(cCollisionScroll *self, int tri);
 void func_001311A0(cCollisionScroll *self, struct cGameObj *id);
 /* Assembly; reads a0..a3. */
 void func_00130700(cCollisionScroll *self, int *ids, unsigned int max, unsigned int *count);
+/* The radius follows pos: ChkCollScrWall sets $f12 right after $a1 (0x13315C). With it second from
+ * last, 3 words of ChkCollScrWall differ (of 261). */
 int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVec *pos,
-                                cVec *outPos, int mask, int exclude, void *hitFaces, int room,
-                                float radius, unsigned int *outCount);
+                                float radius, cVec *outPos, int mask, int exclude, void *hitFaces,
+                                int room, unsigned int *outCount);
 
 /* The run that starts n entries after list. The 16-bit count is our guess. With unsigned int, or
  * unsigned char like the cells' counts, 7 words differ (of 241) in cCollisionScroll_searchBall,

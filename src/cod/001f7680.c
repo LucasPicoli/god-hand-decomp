@@ -18,7 +18,7 @@ static __inline__ void cCockActButton_on(cCockActButton *self)
  * screen position (entries 0 to 3 and 16 to 18; any other as entry 0), and set its message
  * number. */
 __attribute__((section(".text.func_001F7680")))
-void func_001F7680(void *unused, cActionButtonEnt *ent)
+void func_001F7680(cActionButton *self, cActionButtonEnt *ent)
 {
     cCockActButton_on(&Cockpit->actButton);
     switch (ent->unk20) {

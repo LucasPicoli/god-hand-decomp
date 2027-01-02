@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cGameObj.h"
+#include "godhand/cGameObjSort.h"
 
 extern void cGameObjSortEnt_adjustHeap(cGameObjSortEnt *first, int holeIndex, int len, long val, void *tag);
 extern void cGameObjSortEnt_unguardedLinearInsert(cGameObjSortEnt *last, long val, void *tag);

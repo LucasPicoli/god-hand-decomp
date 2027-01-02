@@ -104,6 +104,18 @@ void func_002DBD40(cVec *pos);
 void func_002DBFB0(cVec *pos);
 void func_002DC108(cVec *pos);
 
+/* One frame of the prompts (001f7360.c), and its parts: take the prompt display off (000000.c),
+ * tick or clear the live entries (0013df70.c), show ent's prompt (001f7680.c; self is not used),
+ * 1 when the pad trigger for ent's button (unk20, 0 to 3) is set (001f6fa8.c), nonzero when the
+ * player can take ent's command now (001f7050.c), step a list entry's commands (001f50a0.c). */
+void func_001F7360(cActionButton *self);
+void Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0(cActionButton *self);
+void cActionButton_updateEntries(cActionButton *self);
+void func_001F7680(cActionButton *self, cActionButtonEnt *ent);
+int func_001F6FA8(cActionButtonEnt *ent);
+int func_001F7050(cActionButtonEnt *ent);
+int AnimNode_stepPlayback(cActionButtonEnt *self);
+
 /* Clear the manager's entries (001169d8.c). */
 void cActionButton_resetEntries(cActionButton *self);
 

@@ -32,42 +32,41 @@ void func_002EAF70(EspTexGridNode *self)
     int depth;
     float fade;
 
-    if (self->sprt.anim.u.flags & FXTRAIL_HIDDEN)
+    if (self->anim.u.flags & FXTRAIL_HIDDEN)
         return;
-    if (self->sprt.anim.owner && (self->sprt.anim.owner->flags & 2)
-        && !noOwnerAlpha(self->sprt.anim.u.flags))
+    if (self->anim.owner && (self->anim.owner->flags & 2)
+        && !noOwnerAlpha(self->anim.u.flags))
         return;
-    if (self->sprt.anim.u.flags & 0x200)    /* meaning unknown */
+    if (self->anim.u.flags & 0x200)    /* meaning unknown */
         return;
     depth = 0;
-    if (self->sprt.anim.u.flags & FXTRAIL_USE_CAMERA) {
+    if (self->anim.u.flags & FXTRAIL_USE_CAMERA) {
         float mtx[16] __attribute__((aligned(16)));
         float zofs;
 
         MtxCopy(mtx, D_005CAFF0[0]->mtx[4]);
-        if (quadFlag(&self->sprt, QUAD_FACE_CAMERA)
-            && quadFlag(&self->sprt, QUAD_FACE_YAW)
-            && quadFlag(&self->sprt, QUAD_FACE_PITCH)) {
+        if (quadFlag(&self->anim, QUAD_FACE_CAMERA)
+            && quadFlag(&self->anim, QUAD_FACE_YAW)
+            && quadFlag(&self->anim, QUAD_FACE_PITCH)) {
             float local[16] __attribute__((aligned(16)));
             float view[16] __attribute__((aligned(16)));
-            cVec pos __attribute__((aligned(16)));
 
             MtxCopy(view, D_005CAFF0[0]->mtx[5]);
-            StoreVecFromFieldB0_2B6160(&pos, self);
+            cVec pos __attribute__((aligned(16))) = StoreVecFromFieldB0_2B6160(self);
             sceVu0ApplyMatrix(&pos, view, &pos);
             MtxCopy(local, func_002B6328(self));
             CopyVec3ToField30_147C40(local, &pos);
             MtxMultiply(mtx, mtx, local);
-        } else if (self->sprt.anim.u.flags & QUAD_FACE_YAW) {
+        } else if (self->anim.u.flags & QUAD_FACE_YAW) {
             float local[16] __attribute__((aligned(16)));
             float base[16] __attribute__((aligned(16)));
-            cVec pos __attribute__((aligned(16)));
             float view[16] __attribute__((aligned(16)));
-            cVec rot __attribute__((aligned(16)));
 
             MtxCopy(view, D_005CAFF0[0]->mtx[5]);
-            StoreVecFromFieldB0_2B6160(&pos, self);
+            cVec pos __attribute__((aligned(16))) = StoreVecFromFieldB0_2B6160(self);
             sceVu0ApplyMatrix(&pos, view, &pos);
+            cVec rot __attribute__((aligned(16)));
+
             MtxCopy(base, func_002B6328(self));
             CVEC_COPY(rot, &D_005CAFF0[0]->rot);
             rot.y = 0.0f;
@@ -86,11 +85,9 @@ void func_002EAF70(EspTexGridNode *self)
             int clipped;
 
             zofs = 0.0f;
-            if (self->sprt.unk254 != 0.0f) {
-                cVec pos __attribute__((aligned(16)));
-
-                StoreVecFromFieldB0_2B6160(&pos, self);
-                clipped = func_002FDE60(mtx, &pos, self->sprt.unk254, &depth, &zofs);
+            if (self->anim.lift != 0.0f) {
+                cVec pos __attribute__((aligned(16))) = StoreVecFromFieldB0_2B6160(self);
+                clipped = func_002FDE60(mtx, &pos, self->anim.lift, &depth, &zofs);
             } else {
                 clipped = func_002FDDA8(mtx, &depth);
             }
@@ -103,57 +100,57 @@ void func_002EAF70(EspTexGridNode *self)
     {
         int end, start;
 
-        end = (self->sprt.anim.nearStart + self->sprt.anim.depthRange) * 2;
-        if (self->sprt.anim.nearStart) {
-            start = self->sprt.anim.nearStart * 2;
+        end = (self->anim.nearStart + self->anim.depthRange) * 2;
+        if (self->anim.nearStart) {
+            start = self->anim.nearStart * 2;
             if (depth < start)
                 return;
             if (depth < end)
                 /* (float): ints on both sides, and the ratio is a float */
-                fade = (float)(depth - start) / (self->sprt.anim.depthRange * 2);
+                fade = (float)(depth - start) / (self->anim.depthRange * 2);
         }
-        start = (self->sprt.farEnd - self->sprt.anim.depthRange) * 2;
-        if (self->sprt.farEnd) {
-            end = self->sprt.farEnd * 2;
+        start = (self->anim.farEnd - self->anim.depthRange) * 2;
+        if (self->anim.farEnd) {
+            end = self->anim.farEnd * 2;
             if (end < depth)
                 return;
             if (start < depth)
-                fade = fpu_absInPlace(depth - end) / (self->sprt.anim.depthRange * 2);
+                fade = fpu_absInPlace(depth - end) / (self->anim.depthRange * 2);
         }
     }
-    if (self->sprt.anim.frameNum)
+    if (self->anim.frameNum)
         /* (float): as above */
-        fade *= (float)(self->sprt.anim.frameNum - self->sprt.anim.frameNo)
-                / self->sprt.anim.frameNum;
-    if (linkOn(&self->sprt.anim) == 1 && ((self->sprt.anim.link->flags >> LINK_FADE_BIT) & 1))
-        fade *= self->sprt.anim.link->factor;
+        fade *= (float)(self->anim.frameNum - self->anim.frameNo)
+                / self->anim.frameNum;
+    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
+        fade *= self->anim.link->factor;
 
     {
         int texW, texH;
         int texId;
         float du, dv, u0, v0;
 
-        texId = func_00151398(D_004664A0, self->sprt.anim.texArg,
-                              (self->sprt.anim.lod >= 3) ? 2 : 1);
+        texId = func_00151398(D_004664A0, self->anim.texArg,
+                              (self->anim.lod >= 3) ? 2 : 1);
         func_002D5080(&D_004A4128[texId].buf[D_007474A0.frame & 1], &texW, &texH);
         /* (float): the inner division stays one of ints, the outer is one of floats */
-        du = (float)(texW / self->sprt.anim.cols) / texW;
-        dv = (float)(texH / self->sprt.anim.rows) / texH;     /* (float): as above */
-        u0 = (self->sprt.anim.cell % self->sprt.anim.cols) * du;
-        v0 = (self->sprt.anim.cell / self->sprt.anim.cols) * dv;
-        if (self->sprt.anim.u.flags & FXTRAIL_FLIP_A) {
+        du = (float)(texW / self->anim.cols) / texW;
+        dv = (float)(texH / self->anim.rows) / texH;     /* (float): as above */
+        u0 = (self->anim.cell % self->anim.cols) * du;
+        v0 = (self->anim.cell / self->anim.cols) * dv;
+        if (self->anim.u.flags & FXTRAIL_FLIP_A) {
             u0 += du;
             du = -du;
         }
-        if (self->sprt.anim.u.flags & FXTRAIL_FLIP_B) {
+        if (self->anim.u.flags & FXTRAIL_FLIP_B) {
             v0 += dv;
             dv = -dv;
         }
 
-        FxTrailColor col = colorScale(self->sprt.anim.color, 128.0f);
+        FxTrailColor col = colorScale(self->anim.color, 128.0f);
         clampColor(col, 0.0f, 255.0f);
-        if (self->sprt.anim.owner && !noOwnerAlpha(self->sprt.anim.u.flags)) {
-            FxTrailOwner *o = self->sprt.anim.owner;
+        if (self->anim.owner && !noOwnerAlpha(self->anim.u.flags)) {
+            FxTrailOwner *o = self->anim.owner;
 
             col.a *= o->alpha * (o->fadeA / 255.0f) * (o->fadeB / 255.0f) * (o->fadeC / 255.0f);
         } else {
@@ -202,13 +199,13 @@ void func_002EAF70(EspTexGridNode *self)
                 gif[0].s.w8 = GS_AD;
                 gif[0].s.wC = 0;
                 p = pktAd(gif + 1, GS_CLAMP_1, 0);
-                if (self->sprt.anim.u.flags & FXTRAIL_ZTST_ALWAYS)
+                if (self->anim.u.flags & FXTRAIL_ZTST_ALWAYS)
                     p = pktAd(p, GS_TEST_1, GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_ALWAYS));
                 else
                     p = pktAd(p, GS_TEST_1, GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, GS_ZTST_GEQUAL));
-                zmsk = quadFlag(&self->sprt, FXTRAIL_NO_ZTEST) == 0;
+                zmsk = quadFlag(&self->anim, FXTRAIL_NO_ZTEST) == 0;
                 p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, zmsk));
-                func_003002B0(&self->sprt.anim, p);
+                func_003002B0(&self->anim, p);
                 p++;
                 p = pktAd(p, GS_TEX0_1, func_00151368(D_004664A0, texId));
                 /* (unsigned int): num is widened without its sign */
@@ -238,7 +235,7 @@ void func_002EAF70(EspTexGridNode *self)
                             y = (float)k / (self->side - 1);    /* (float): as above */
                             s = u0 + du * x * self->uScale + self->uOfs;
                             t = v0 + dv * y * self->vScale + self->vOfs;
-                            if (!func_002EAAA8(&self->sprt, x, y, &vtx, &q.f))
+                            if (!func_002EAAA8(&self->anim, x, y, &vtx, &q.f))
                                 skip |= 1;
                             p = pktST(p, s * q.f, t * q.f);
                             p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(r, g, b, alpha & 0xFF, q.u));
@@ -252,7 +249,7 @@ void func_002EAF70(EspTexGridNode *self)
                 }
                 p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 1, GS_AD);
                 p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0));
-                func_002FF748(&self->sprt.anim, depth, pk, 0);
+                func_002FF748(&self->anim, depth, pk, 0);
             }
         }
     }

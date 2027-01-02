@@ -1,5 +1,6 @@
 #include "godhand/globals.h"
 #include "godhand/cEmManage.h"
+#include "godhand/cEmSetParam.h"
 #include "godhand/cScenario.h"
 
 __attribute__((section(".text.GetOrInitSingleton785848_171020")))
@@ -36,7 +37,9 @@ int UpdateSlotCurValues_295860(char *a0)
     s0 = a0 + 0x10;
     for (; s2 < 2; s2++, s0 += 0x18) {
         if (*(unsigned char *)(s0 + 0x13)) {
-            int v1b = func_002951B0(a0, s0);
+            /* the arguments: the record is a cRoomSaveEm, and func_002951B0 doesn't read self.
+             * (int): v1b holds the address as an int */
+            int v1b = (int)func_002951B0((cEmSetParam *)a0, (cRoomSaveEm *)s0);
             short cur = *(short *)(s0 + 0x16);
             if (cur >= *(short *)(v1b + 0x548)) {
                 *(short *)(v1b + 0x54A) = *(unsigned short *)(v1b + 0x548);

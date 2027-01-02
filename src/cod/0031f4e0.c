@@ -18,7 +18,6 @@ extern void SfdLib_init(void);
 extern void MwsfdSvr_leaveServer(void);
 extern void MPS_Finish(void);
 extern void MPV_Finish(void);
-extern void SFTIM_ChkRegularTime(void);
 extern int *GetD003EEA90_360D18(void);
 extern void (*D_003D1418)(void);
 extern int D_00456900;
@@ -108,8 +107,8 @@ int func_003506E0(void) {
 }
 
 __attribute__((section(".text.func_0035AD00")))
-int func_0035AD00(void) {
-    SFTIM_ChkRegularTime();
+int func_0035AD00(SftimHn *hn, int *time, int *unit) {
+    SFTIM_ChkRegularTime(hn, time, unit);
     return 0;
 }
 

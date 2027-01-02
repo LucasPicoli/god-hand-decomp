@@ -365,10 +365,11 @@ int func_0012ED60(struct cCollisionScroll *self, cVec *from, cVec *to, cVec *hit
                   unsigned int idMax, unsigned int *idCount, unsigned char single);
 
 /* Wall test of obj (its posA to pos) within radius; the hit point goes to hit
- * and the record of the wall hit to *info (assembly, typed from retail's
- * ChkCollScrWall__FR8cGameObjfP4cVecUiPP11AK_HIT_INFOUiPUi). */
-int ChkCollScrWall(struct cGameObj *obj, float radius, cVec *hit, unsigned int a2, struct AK_HIT_INFO **info,
-                   unsigned int a4, unsigned int *a5);
+ * and the record of the wall hit to *info (typed from retail's
+ * ChkCollScrWall__FR8cGameObjfP4cVecUiPP11AK_HIT_INFOUiPUi). exclude, room and count go on to
+ * cCollisionScroll_searchBall. */
+int ChkCollScrWall(struct cGameObj *obj, float radius, cVec *hit, unsigned int exclude,
+                   struct AK_HIT_INFO **info, unsigned int room, unsigned int *count);
 /* Vertical line test at self's position, from 1.0 above it to drop below it. When self moved 1.5
  * or more across the ground since posA, the line starts at another height: 1.0 above the last
  * floor found walking from posA in 1.5 steps (1.0 above posA when none). The hit point goes to

@@ -97,7 +97,7 @@ int func_002E64B0(cObjGround *self, cEffectParam *param)
         return 0;
     }
     self->flags &= ~0x40000000;
-    StoreVecFromFieldB0_2B6160(&v, self);
+    v = StoreVecFromFieldB0_2B6160(self);
     vec3_copy(&mot->pos->x, &v.x);
     CopyVec16From20_B62E0(&v, &self->base);
     v.z = v.x;

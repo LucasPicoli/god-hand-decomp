@@ -86,7 +86,7 @@ void func_002F2250(espModel *self)
         {
             cModel *model = self->model;
 
-            StoreVecFromFieldB0_2B6160(&v, self);
+            v = StoreVecFromFieldB0_2B6160(self);
             cVec_copy3(model->pos, &v);
         }
         func_002B60D0(&v, self);

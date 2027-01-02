@@ -5,8 +5,7 @@
 #include "godhand/ColiseumEmSelect.h"
 #include "godhand/CustomIDPanel.h"
 #include "godhand/cMessage.h"
-
-extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
+#include "godhand/cModelFn.h"
 
 extern void cMessageWin_close(cMessageWin *win);
 
@@ -44,7 +43,10 @@ void cEm00_stepTextureHide(cEm00 *self)
         } else {
             EM_FLAGS254(self) |= EM_FLAG254_TEXHIDE;
         }
-        cModel_setTextureExchange(self, EM_TEXSET(self), EM_RES_REC(EM_RES(self), 0x8C), 0);
+        /* (cModel *): cEm00 starts with cModel's fields. (void *), (cTexTable *): the
+         * texture set and the record's address are ints here */
+        cModel_setTextureExchange((cModel *)self, (void *)EM_TEXSET(self),
+                                  (cTexTable *)EM_RES_REC(EM_RES(self), 0x8C), 0);
     }
 }
 

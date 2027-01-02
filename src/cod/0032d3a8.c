@@ -5,6 +5,8 @@
 #include "godhand/sfpts.h"
 #include "godhand/newlibString.h"
 #include "godhand/sfdSys.h"
+#include "godhand/sfmpvDec.h"
+#include "godhand/MpsDec.h"
 
 extern int MPSLIB_CheckHn();
 extern int MPSLIB_SetErr();
@@ -24,7 +26,6 @@ extern void mpslib_InitSys(void *a);
 extern void mpslib_InitPket(void *a);
 extern void MPSDEC_DecHdMpeg1(void);
 extern void SFBUF_GetFlowCnt(SjObj *sj, int *a1, int *a2);
-extern void SFBUF_RingGetSj(SftimHn *hn, int ch, SjObj **sj);
 extern int Obj34D8_SetGlobalEE0B8_IfField48(SftimHn *hn, int vol);
 extern void sfadxt_GetFreeChunk(SjObj *sj, int size, SjChunk *ck);
 extern void sfadxt_PutDataChunk(SjObj *sj, int n, SjChunk *ck);
@@ -340,16 +341,12 @@ void sfadxt_UpdateFlowCnt(SftimHn *hn) {
 }
 
 __attribute__((section(".text.MPS_DecHd")))
-void MPS_DecHd(int *a0, int a1, int *a2, int *a3, int *a4) {
-    void (*fn)(int *, int);
-    *a3 = 0;
-    *a4 = 0;
-    if (MPSLIB_CheckHn(a0)) {
-        MPSLIB_SetErr(0, 0xFF020301, (int)a2, a3, a4);
-        return;
-    }
-    fn = (void (*)(int *, int))(*(int *)((char *)a0 + 0xD4));
-    fn(a0, a1);
+int MPS_DecHd(MpsDec *d, unsigned char *p, int len, int *hdrLen, int *kind) {
+    *hdrLen = 0;
+    *kind = 0;
+    if (MPSLIB_CheckHn(d))
+        return MPSLIB_SetErr(0, 0xFF020301);
+    return d->decHd(d, p, len, hdrLen, kind);
 }
 
 __attribute__((section(".text.sfmps_GetStmNum")))
@@ -365,7 +362,7 @@ void sfmps_GetStmNum(SftimHn *hn, int *out0, int *out4)
     i = 0;
     s1 = 0;
     s2 = 0;
-    mps = hn->ch.sjTbl;
+    mps = (SfdSjTbl *)hn->ch.sjTbl;
     h = mps->mps;
     do {
         MPS_GetSysHd(h, (char *)lbuf, i);
