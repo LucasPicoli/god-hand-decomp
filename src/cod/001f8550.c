@@ -35,10 +35,6 @@ ret:
     return r;
 }
 
-/* sn-2.95.3-136 matched TU.
- * compile_units: {"path": "src/cod/002abc30.c", "compiler": "sn-2.95.3-136",
- *                 "c_flags_add": ["-f=-ffast-math"], "fp_hazard_rules": "sqrt"} */
-
 /* func_002ABC30 — clear the 0xA2 counter, set or clear flag 0x2000 from the
  * two 0x6C/0x6E counts, then sum the 2D leg lengths of the point list at
  * p[0x0] into the float at p[0x9C].

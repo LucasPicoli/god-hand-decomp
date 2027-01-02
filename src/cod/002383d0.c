@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_002383D0, 996 B, sn-2.95.3-136. Wave 2026-08-31 V2 h2 + a block-local base pointer per if/else arm (pa1..pa4) so local-alloc takes the base first. */
+/* func_002383D0, 996 B, sn-2.95.3-136. A block-local base pointer per if/else arm (pa1..pa4)
+ * so local-alloc takes the base first. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -43,7 +44,7 @@ void func_002383D0(cEm00 *self)
         func_002A8578(s0, (int)s2, (int)s1, 0, 0.0f, t8, 0);
         StoreMotionParamsBoth_2609A8(self, 4, 0, 0x3D, -1, 0);
         s0->unk56A = 0;
-        *(short *)((char *)s0 + 0x56C) = 0;
+        s0->unk56C = 0;
         s0->unk568 = 0x3C;
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
         case 1: default: n = 0xF; break;
@@ -58,7 +59,7 @@ void func_002383D0(cEm00 *self)
             n = 0x23;
         }
         s0->timerA = 0xF;
-        *(short *)((char *)s0 + 0x56E) = n;
+        s0->unk56E = n;
         (s0->step)++;
     }
         /* fallthrough */
@@ -90,10 +91,10 @@ void func_002383D0(cEm00 *self)
             if ((short)t <= 0) {
                 *(char *)((char *)s0 + 0x2F6) = 2;
                 *(char *)((char *)s3 + 0x2F6) = 4;
-                if (s0->unk56A >= *(short *)((char *)s0 + 0x56E)) {
+                if (s0->unk56A >= s0->unk56E) {
                     *(short *)((char *)s3 + 0x56C) = 1;
                 } else {
-                    *(short *)((char *)s0 + 0x56C) = 1;
+                    s0->unk56C = 1;
                 }
             } else {
                 if (s3->hp > 0) {
@@ -142,7 +143,7 @@ void func_002383D0(cEm00 *self)
             p = *(char **)((char *)s0 + 0xF0);
             VU0_VADD_XYZ_IP(p, 0x0, q);
         }
-        if (*(short *)((char *)s0 + 0x56C) != 0) {
+        if (s0->unk56C != 0) {
             s0->hitFlash = 5.0f;
         }
         if (moveMotion(s0) != 0) {

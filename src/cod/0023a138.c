@@ -49,7 +49,7 @@ __attribute__((section(".text.func_0023A138"))) void func_0023A138(cEm00 *self)
             res = EM_RES(self);
             self->unk1864 = 0;
             func_002A8578(self, EM_RES_REC(res, 0x2CA4), EM_RES_REC(res, 0x2CA8), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step = self->step + 1;
         case 7:
             if (moveMotion(self) != 0) {

@@ -17,19 +17,6 @@ void SdeEfxOrderMake(void) {
     }
 }
 
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : terminate
- * TRUE ENTRY      : 0x00321208
- * head bytes      : 40 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_00321208 = 0x00321208; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 10 words.
- * Land it after the boundary moves. */
-
-
 typedef void (*vfp321208)(void);
 
 __attribute__((section(".text.func_00321208")))

@@ -82,7 +82,7 @@ int ColiseumBattle_CountLiveEnemies(ColiseumBattle *self)
                 if (!(ok & 0xFF)) {
                     /* ColiseumEm is this battle's view of the cEm00 */
                     if (cEmBase_checkDeadFlag((struct cEm00 *)em) != 1) {
-                        /* the read through a pointer gives retail's addu operand order (found by the permuter) */
+                        /* the read through a pointer gives retail's addu operand order */
                         {
                             int *count = &alive;
 

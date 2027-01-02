@@ -26,13 +26,13 @@ typedef struct {
     int f10;
     int f14;
     int f18;
-} P;
+} P_336A40;
 
 
 
 
 __attribute__((section(".text.mfCiSetSctLen")))
-void mfCiSetSctLen(P *p, int n) {
+void mfCiSetSctLen(P_336A40 *p, int n) {
     int a, u, t;
     if (p == 0) {
         func_00336330(p, &D_004551E8);

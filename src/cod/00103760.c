@@ -21,17 +21,17 @@
 
 #define POS_NUM  7                      /* positions per table */
 
-typedef struct { int w[POS_NUM]; } PosTbl;
+typedef struct { int w[POS_NUM]; } PosTbl_103760;
 
-extern PosTbl D_0042BFB0;               /* local Y of the first work entry per index */
-extern PosTbl D_0042BFD0;               /* local Y of the second work entry per index */
+extern PosTbl_103760 D_0042BFB0;               /* local Y of the first work entry per index */
+extern PosTbl_103760 D_0042BFD0;               /* local Y of the second work entry per index */
 
 /* Place the two work entries at the Y values of position `idx` (0..6) and set the visibility of ids 8 and 9. */
 __attribute__((section(".text.CustomIDWork_placeByIndex")))
 void CustomIDWork_placeByIndex(ColiseumEmDisp *self, unsigned short idx, int on)
 {
-    PosTbl a;
-    PosTbl b;
+    PosTbl_103760 a;
+    PosTbl_103760 b;
 
     if (idx < POS_NUM) {
         a = D_0042BFB0;
@@ -242,7 +242,6 @@ cCollisionUnit *cCollisionManager_checkNearCollision(cCollisionManager *self, in
     return 0;
 }
 
-#define OBJ_FLAG_HOLD    0x2            /* objFlags bit 1 */
 #define STATE_FLAG_ON    0x1            /* stateFlags bit 0 */
 #define PHASE_RELEASED   6
 #define PHASE_HELD       7
@@ -276,7 +275,7 @@ void FollowObj_snapToPlayer(SnapObj *self, int mode)
         self->timer = HELD_TIMER;
         self->base.objFlags &= 0xFFFFFFFD;
         self->stateFlags |= STATE_FLAG_ON;
-        /* phase is stored a second time: this order is what matches (found by the permuter) */
+        /* phase is stored a second time: this order is what matches */
         self->base.phase = PHASE_HELD;
         break;
     }

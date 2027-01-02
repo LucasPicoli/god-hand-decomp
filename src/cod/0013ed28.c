@@ -47,7 +47,6 @@ int WaveObj_initFromParam(WaveObj *self)
 }
 
 #define CSND_FLAG_QUIET      0xFF7FFFFF   /* mask that clears bit 0x800000 of flagsAC and flagsB0 */
-#define CSND_BGM_FLAG_FREE   0x100        /* node is to be released */
 #define CSND_BGM_FLAG_FADE   0x1FF00      /* any of these bits: node is faded in */
 #define CSND_BGM_FADE_CLEAR  0xFFFE00FF   /* the fade request bits are cleared once it starts */
 #define CSND_BGM_FADE_TIME   30.0f        /* frames */
@@ -163,20 +162,9 @@ void cOmBase_updatePhaseAndCalcParts(cOmBase *self)
     cVec_copy3(&self->posB, &self->rot);
 }
 
-#define POKER_OFFSET_UI     0x25B0    /* the table's UI record is not typed yet */
-#define POKER_UI(self)      ((char *)(self) + POKER_OFFSET_UI)
 #define POKER_BGM_EVENT     0x28
 #define POKER_WAIT_FRAMES   0x1E
 #define POKER_STATE_IDLE    0x14      /* state the table returns to */
-
-/* Counts the timer down; nonzero once it has reached 0. */
-static __inline__ unsigned char Poker_timerDone(Poker *self)
-{
-    if (self->timer == 0)
-        return 1;
-    self->timer--;
-    return 0;
-}
 
 /* Result screen: phase 0 starts the next wait, phase 1 waits then starts the
  * result music and the UI animation, phase 2 waits then resets the bet and
@@ -186,7 +174,7 @@ void Poker_updateResultWait(Poker *self)
 {
     switch (self->phase) {
     case 1:
-        if (!Poker_timerDone(self))
+        if (!Poker_tick(&self->timer))
             return;
         cSnd_BgmEventStart(&D_005FEE00, POKER_BGM_EVENT, 0, 0);
         func_001DF528(POKER_UI(self), 1, 4);
@@ -196,7 +184,7 @@ void Poker_updateResultWait(Poker *self)
         self->phase = self->phase + 1;
         break;
     case 2:
-        if (Poker_timerDone(self)) {
+        if (Poker_tick(&self->timer)) {
             char *ui = POKER_UI(self);
             self->bet = 0;
             func_001DEE40((PanelObj *)ui, 0);

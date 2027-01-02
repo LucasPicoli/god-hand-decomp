@@ -76,7 +76,7 @@ int SFHDS_GetMuxVerNum(void *hn) {
 }
 
 /* ── SFHDS_GetColType ──────────────────────────────────────────────────────────
- * The old "PERMANENT (bnel)" note is wrong.  cygnus-2.96 emits the bnel from
+ * cygnus-2.96 emits the bnel from
  * two plain early returns once the +0xD4 base sits in a local. */
 __attribute__((section(".text.SFHDS_GetColType")))
 int SFHDS_GetColType(char *p)

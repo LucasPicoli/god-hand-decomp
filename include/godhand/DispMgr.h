@@ -2,7 +2,7 @@
  *
  * The game's one DispMgr is at 0x464080; every reader reaches it through the
  * pointer Cockpit. A DispMgr holds eleven sub-records at fixed offsets, then a table of
- * registered objects at 0x22F0 (12 bytes per slot). func_00140BF0 registers
+ * registered objects at 0x22F0 (12 bytes per slot). DispMgr_registerSub registers
  * a sub-record in the first free slot and DispMgr_reset (src/cod/00140c88.c)
  * walks the table to call every object's reset method.
  *

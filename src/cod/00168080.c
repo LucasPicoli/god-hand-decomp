@@ -73,29 +73,6 @@ void InitTrailSpriteTableA(void *a0, int a1)
 }
 
 /* Fill the 11 trail-sprite records of the table at D_00585450: each is a 0x30-byte record holding two kind bytes, a position pair and two vectors with the same Y. */
-
-#define SET_ENT(e, a, b, x, y, vy)                  \
-    {                                               \
-        float *v;                                   \
-        float *w;                                   \
-                                                    \
-        func_003A52F0(e, 0, 0x30);                  \
-        *(unsigned char *)(e + 0x2) = a;            \
-        *(unsigned char *)(e + 0x3) = b;            \
-        *(float *)(e + 0x4) = x;                    \
-        *(float *)(e + 0x8) = y;                    \
-        v = (float *)(e + 0x10);                    \
-        *(int *)(e + 0x10) = 0;                     \
-        v[1] = vy;                                  \
-        v[2] = 0.0f;                                \
-        v[3] = 1.0f;                                \
-        w = (float *)(e + 0x20);                    \
-        *(int *)(e + 0x20) = 0;                     \
-        w[1] = vy;                                  \
-        w[2] = 0.0f;                                \
-        w[3] = 1.0f;                                \
-    }
-
 __attribute__((section(".text.InitTrailSpriteTableB")))
 void InitTrailSpriteTableB(void *a0, int a1)
 {

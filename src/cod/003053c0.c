@@ -36,7 +36,7 @@
 typedef struct { char b[8]; } T8;
 typedef struct { char b[9]; } T9;
 typedef struct { char b[10]; } T10;
-typedef struct { char b[12]; } T12;
+typedef struct { char b[12]; } T12_3053C0;
 
 __attribute__((section(".text.getEffTypeString")))
 void getEffTypeString(char *dst, int type) {
@@ -58,7 +58,7 @@ void getEffTypeString(char *dst, int type) {
             *(T10 *)dst = *(T10 *)D_0044FEE0;
             break;
         case 5:
-            *(T12 *)dst = *(T12 *)D_0044FEF0;
+            *(T12_3053C0 *)dst = *(T12_3053C0 *)D_0044FEF0;
             break;
         case 6:
             *(T10 *)dst = *(T10 *)D_0044FF00;

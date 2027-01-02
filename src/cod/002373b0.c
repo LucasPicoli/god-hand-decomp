@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_002373B0, 784 B, sn-2.95.3-136. Wave 2026-08-30 VU0P parked + nested Duff do{}while(0) before case 1 (label 0x002374E0, 0 mod 8; dispatch beq slot filled from before so no beql), case 3 store order 2F4 2F5 2F6 2F7. */
+/* func_002373B0, 784 B, sn-2.95.3-136. Nested Duff do{}while(0) before case 1 (label
+ * 0x002374E0, 0 mod 8; dispatch beq slot filled from before so no beql), case 3 store order
+ * 2F4 2F5 2F6 2F7. */
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/cCollisionSolid.h"

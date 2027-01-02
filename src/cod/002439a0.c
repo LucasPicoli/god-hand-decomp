@@ -28,7 +28,7 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
             int w = EM_RES(self);
             func_002A8578(self, EM_RES_REC(w, 0x2474), EM_RES_REC(w, 0x2478), 3, 0.0f, t, 0);
             self->timerA = 1;
-            *(float *)((char *)self + 0x60C) = 0.0f;
+            self->unk60C = 0.0f;
             self->step++;
         }
         /* fallthrough */
@@ -160,10 +160,10 @@ __attribute__((section(".text.func_002439A0"))) void func_002439A0(cEm00 *self)
         default:
             break;
     }
-    t20 = capVu0Sin(*(float *)((char *)self + 0x60C)) * 0.02f;
-    th = *(float *)((char *)self + 0x60C) + self->speedRate * 0.17453292f;
-    *(float *)((char *)self + 0x60C) = th;
-    *(float *)((char *)self + 0x60C) = Adjust_theta(th);
+    t20 = capVu0Sin(self->unk60C) * 0.02f;
+    th = self->unk60C + self->speedRate * 0.17453292f;
+    self->unk60C = th;
+    self->unk60C = Adjust_theta(th);
     p = (int)self->pos;
     *(float *)(p + 4) = *(float *)(p + 4) + t20 * self->speedRate;
 }

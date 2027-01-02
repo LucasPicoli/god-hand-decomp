@@ -21,11 +21,11 @@ __attribute__((section(".text.func_00239698"))) void func_00239698(cEm00 *self)
             self->unk1864 = 0;
             b = EM_RES(self);
             func_002A8578(self, EM_RES_REC(b, 0x1484), EM_RES_REC(b, 0x1488), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         case 1:
-            if (*(short *)((char *)self + 0x56E) != 0) {
-                (*(short *)((char *)self + 0x56E))--;
+            if (self->unk56E != 0) {
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 q = s1 + 0x550;
                 VU0_VADD_XYZ_IP(p, 0, q);
@@ -58,12 +58,12 @@ __attribute__((section(".text.func_00236C60"))) void func_00236C60(cEm00 *self)
             self->unk1864 = 0;
             b = EM_RES(self);
             func_002A8578(self, EM_RES_REC(b, 0x1D98), EM_RES_REC(b, 0x1D9C), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         case 1:
             self->objFlags = self->objFlags | 0x40000;
-            if (*(short *)((char *)self + 0x56E) != 0) {
-                (*(short *)((char *)self + 0x56E))--;
+            if (self->unk56E != 0) {
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 q = s1 + 0x550;
                 VU0_VADD_XYZ_IP(p, 0, q);

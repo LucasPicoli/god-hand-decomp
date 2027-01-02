@@ -59,10 +59,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-/* The tail vector is stored through the object base with its offset in the
- * instruction, as retail does; obj->tail as the base costs a register. */
-#define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
-
 /* Allocates and zeroes a 0x21C0-byte game object, runs the cGameObj
  * constructor, sets its method table and zeroes the vectors of its 44
  * records and its tail. 0 when the allocator is locked or full. */
@@ -105,10 +101,6 @@ none:
 }
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
-
-/* The tail vector is stored through the object base with its offset in the
- * instruction, as retail does; obj->tail as the base costs a register. */
-#define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
 
 /* Allocates and zeroes a 0x21C0-byte game object, runs the cGameObj
  * constructor, sets its method table and zeroes the vectors of its 44
@@ -153,10 +145,6 @@ none:
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
 
-/* The tail vector is stored through the object base with its offset in the
- * instruction, as retail does; obj->tail as the base costs a register. */
-#define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
-
 /* Allocates and zeroes a 0x21C0-byte game object, runs the cGameObj
  * constructor, sets its method table and zeroes the vectors of its 44
  * records and its tail. 0 when the allocator is locked or full. */
@@ -199,10 +187,6 @@ none:
 }
 
 /* sn-2.95.3-136, cloned from CreateObjectWithVtableA. */
-
-/* The tail vector is stored through the object base with its offset in the
- * instruction, as retail does; obj->tail as the base costs a register. */
-#define COBJ21C0_TAIL_OFS   ((int)&((cObj21C0 *)0)->tail)   /* 0x2190 */
 
 /* Allocates and zeroes a 0x21C0-byte game object, runs the cGameObj
  * constructor, sets its method table and zeroes the vectors of its 44

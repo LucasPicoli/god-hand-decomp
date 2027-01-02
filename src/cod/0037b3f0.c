@@ -20,10 +20,10 @@ void func_0037B3F0(void)
     if (st & 0x20) func_002E0DE8(0x18, 4, 0xA, D_0045BDE0);
 }
 
-typedef struct { char pad[8]; short a[5]; short b[5]; short c[5]; short d[5]; } S;
+typedef struct { char pad[8]; short a[5]; short b[5]; short c[5]; short d[5]; } S_37B3F0;
 
 __attribute__((section(".text.func_003849F8")))
-void func_003849F8(int a0, S *p, unsigned char idx)
+void func_003849F8(int a0, S_37B3F0 *p, unsigned char idx)
 {
     if (idx == 0) {
         func_002E0DE8(3, 0x15, 8, D_0045CCB0, p->a[0], p->b[0]);

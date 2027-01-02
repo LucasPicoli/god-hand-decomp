@@ -4,7 +4,7 @@
 #include "godhand/ColiseumEmDisp.h"
 #include "godhand/CustomIDPanel.h"
 
-extern struct T32 D_0042B5B0;
+extern struct T32_1DD258 D_0042B5B0;
 
 /* a0 is the poker table, which Poker.h types (Poker, with CustomIDWork elem[POKER_ELEM_NUM] at
  * 0x60). It stays char * because its callers hold the table as char *, void * or int. */
@@ -66,14 +66,14 @@ void SetCustomIDDispOneOrAll_1F4778(ColiseumEmDisp *self, int id, int on)
     }
 }
 
-struct T32 { int v[8]; };
+struct T32_1DD258 { int v[8]; };
 
 
 __attribute__((section(".text.SetCustomIDNumberIndexed_1DD648")))
 void SetCustomIDNumberIndexed_1DD648(int a0, unsigned int a1, int a2) {
     unsigned int i = a1 & 0xFFFF;
     if (i < 8) {
-        struct T32 buf;
+        struct T32_1DD258 buf;
         int t;
         buf = D_0042B5B0;
         t = buf.v[i] * 0x7C + 0x60;

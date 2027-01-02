@@ -1,4 +1,4 @@
-/* ee-2.9-991111 matched TU. */
+/* cygnus-2.96 matched TU. */
 #include "godhand/sceMpeg.h"
 
 __attribute__((section(".text.func_0039ADA8")))

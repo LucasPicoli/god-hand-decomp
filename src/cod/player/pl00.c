@@ -37,7 +37,7 @@ void pl00_setIgnition(pl00 *a0, float *a1, float f12) {
         v0[1] = a1[1];
         v0[2] = a1[2];
     }
-    *(float*)((char*)a0+0x670) = f12;
+    a0->jumpAngle = f12;
     a0->base.phase = 0x34;
     a0->base.mode = 0;
     a0->base.step = 0;

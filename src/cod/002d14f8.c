@@ -22,7 +22,7 @@ void cSnd_BgmFlaggedNodeKick(cSnd *self, float arg)
     }
 }
 
-/* fields cSnd.h does not name yet; see cSnd_fields.h */
+/* fields cSnd.h does not name yet */
 #define CSND_HIT(s) (*(cBgmHit **)((char *)(s) + 0x24))
 
 

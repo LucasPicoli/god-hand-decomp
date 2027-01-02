@@ -1,21 +1,6 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sfdSys.h"
 
-/* UTY_MemcpyByte -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
- * The declared span starts 56 B too early. The TRUE ENTRY is 0x003669B0.
- * This body is BYTE-EXACT over the TRUE span under cygnus-2.96
- * with no extra keys.
- * score_candidate against the DECLARED span reports a clean LEN miss of
- * 14 words with REG 0 / IMM 0 / OPC 0. That is what a CORRECT body
- * looks like in this class. Do not edit it.
- * Land it only after the boundary moves:
- *   config/symbol_addrs.txt  +  UTY_MemcpyByte = 0x003669B0; // type:func
- *   scripts/resplat.sh
- * The function then carries the name UTY_MemcpyByte. AFTER the resplat rename it:
- *   sed -i 's/UTY_MemcpyByte/UTY_MemcpyByte/g' <this file>
- * The name is left as UTY_MemcpyByte here so the body stays verifiable against
- * today's monolith.
- */
 __attribute__((section(".text.UTY_MemcpyByte")))
 void UTY_MemcpyByte(void *dst, const void *src, unsigned int n) {
     char *d = dst;
@@ -53,18 +38,6 @@ void UTY_MemcpyByte(void *dst, const void *src, unsigned int n) {
     } while (--n != 0);
 }
 
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : NoOp_1BF2E8
- * TRUE ENTRY      : 0x001BF2E8
- * head bytes      : 8 (dead words in front of the true entry)
- * compiler        : cygnus-2.96
- * extra keys      : none
- * symbol_addrs    : NoOp_1BF2E8 = 0x001BF2E8; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 2 words.
- * Land it after the boundary moves.
- */
 __attribute__((section(".text.NoOp_1BF2E8")))
 void NoOp_1BF2E8(void) {
 }

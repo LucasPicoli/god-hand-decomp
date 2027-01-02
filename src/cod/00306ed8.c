@@ -1,17 +1,13 @@
+#include "godhand/espSys.h"
 
+/* Add a reference to pool slot index. Returns the new count, or -1 when the slot is empty. */
 __attribute__((section(".text.func_00306ED8")))
-int func_00306ED8(char *self, int index)
+int func_00306ED8(espMemPool *self, int index)
 {
-    char *entry;
-    int value;
-    if (index < 0x20) {
-        entry = *(char **)(self + (index << 2) + 0x300);
-        if (entry != 0)
-            goto found;
+    espMemNode *entry;
+
+    if (index >= ESP_MEM_NODE_NUM || (entry = self->slots[index]) == 0) {
+        return -1;
     }
-    return -1;
-found:
-    value = *(unsigned short *)(entry + 0xA) + 1;
-    *(unsigned short *)(entry + 0xA) = value;
-    return (short)value;
+    return ++entry->refs;
 }

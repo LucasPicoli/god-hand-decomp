@@ -53,13 +53,13 @@ typedef union
       unsigned int sign:1 __attribute__ ((packed));
     }
   bits;
-} FLO_union_type;
+} FLO_union_type_31EB38;
 
 __attribute__((section(".text.__pack_f")))
 FLO_type
 __pack_f ( fp_number_type *  src)
 {
-  FLO_union_type dst;
+  FLO_union_type_31EB38 dst;
   fractype fraction = src->fraction.ll;	/* wasn't unsigned before? */
   int sign = src->sign;
   int exp = 0;

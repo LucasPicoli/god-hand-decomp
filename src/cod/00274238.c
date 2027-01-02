@@ -17,19 +17,19 @@ void func_00274238(cEm00 *self, unsigned char kind) {
     default:
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
             case 1: default:
-            *(float *)((char *)s1 + 0x173C) = 40.0f;
+            s1->unk173C = 40.0f;
             break;
             case 2:
-            *(float *)((char *)s1 + 0x173C) = 30.0f;
+            s1->unk173C = 30.0f;
             break;
             case 3:
-            *(float *)((char *)s1 + 0x173C) = 20.0f;
+            s1->unk173C = 20.0f;
             break;
             case 4:
-            *(float *)((char *)s1 + 0x173C) = 20.0f;
+            s1->unk173C = 20.0f;
             break;
             case 5:
-            *(float *)((char *)s1 + 0x173C) = 15.0f;
+            s1->unk173C = 15.0f;
             break;
         }
         break;
@@ -42,24 +42,24 @@ void func_00274238(cEm00 *self, unsigned char kind) {
     case 0x27E:
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
             case 2:
-            *(float *)((char *)s1 + 0x173C) = 8.0f;
+            s1->unk173C = 8.0f;
             break;
             case 3:
-            *(float *)((char *)s1 + 0x173C) = 6.0f;
+            s1->unk173C = 6.0f;
             break;
             case 4:
-            *(float *)((char *)s1 + 0x173C) = 6.0f;
+            s1->unk173C = 6.0f;
             break;
             case 5:
-            *(float *)((char *)s1 + 0x173C) = 5.0f;
+            s1->unk173C = 5.0f;
             break;
             case 1: default:
-            *(float *)((char *)s1 + 0x173C) = 10.0f;
+            s1->unk173C = 10.0f;
             break;
         }
         break;
     case 0x24F: case 0x278: case 0x279:
-        *(float *)((char *)s1 + 0x173C) = 0.0f;
+        s1->unk173C = 0.0f;
         goto tail;
     case 0x206: case 0x20C: case 0x20D: case 0x224: case 0x225: case 0x227:
     case 0x228: case 0x229: case 0x22A: case 0x22B: case 0x22C: case 0x22D:
@@ -67,25 +67,25 @@ void func_00274238(cEm00 *self, unsigned char kind) {
     case 0x25A:
         switch (cCoreSave_getGameLevel(&D_00569B70)) {
             case 1: default:
-            *(float *)((char *)s1 + 0x173C) = 15.0f;
+            s1->unk173C = 15.0f;
             break;
             case 2:
-            *(float *)((char *)s1 + 0x173C) = 13.0f;
+            s1->unk173C = 13.0f;
             break;
             case 3:
-            *(float *)((char *)s1 + 0x173C) = 12.0f;
+            s1->unk173C = 12.0f;
             break;
             case 4:
-            *(float *)((char *)s1 + 0x173C) = 12.0f;
+            s1->unk173C = 12.0f;
             break;
             case 5:
-            *(float *)((char *)s1 + 0x173C) = 10.0f;
+            s1->unk173C = 10.0f;
             break;
         }
         break;
     }
     if (cCoreSave_getGameLevel(&D_00569B70) < 5) {
-        *(float *)((char *)s1 + 0x173C) = *(float *)((char *)s1 + 0x173C) + fRand0_1() * 4.0f;
+        s1->unk173C = s1->unk173C + fRand0_1() * 4.0f;
     }
 tail:
     if (s1->emNo == 0x279) {

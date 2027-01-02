@@ -33,8 +33,6 @@ extern void func_003832C8(void *a0, void *a1, int a2);
 extern void func_0032DA28(int a0, int a1, int a2);
 extern void func_0032BB48(int a0, int a1, int a2);
 
-/* PARKED 100/118 exact, insn delta +1, sn-2.95.3-136 + -f=-fno-gcse (w/7f970_b3.c). Residue: retail's dead 'daddu $s1,$zero,$zero' is reproduced only when z feeds the two level-arm calls, which then emit 'move t0,s1'; level-arm base lands in v1 where retail ties it to a2; 0x568/0x5F0 share one 'li v1,1' in retail. 7 bodies. */
-
 __attribute__((section(".text.func_0027F970")))
 void func_0027F970(void *a0)
 {
@@ -207,8 +205,6 @@ __attribute__((section(".text.func_00124C30"))) void func_00124C30(char *s1, int
     Obj0000_Clear_Fields_640_648_124E58(s1);
   }
 }
-
-/* func_001E71B8 sn-2.95.3-136: EXACT 105/107, length-exact, REG 2 only: hi(D_00583F20) in v1 (retail) vs v0 (mine) plus the paired addiu; permuter 7 min, no improvement. 8 bodies + permuter. */
 
 __attribute__((section(".text.func_001E71B8")))
 void func_001E71B8(SlotUi *self, int a1)

@@ -56,14 +56,6 @@ void cOmBase_tickModeTableB(cOmBase *self) {
 
 /* sn-2.95.3-136 */
 /* Hand a weapon to its holder: pick the grip offset (x, y, z) and rotation (x, y, z) for this enemy kind (two kinds hold it differently) and for the left or right hand, then attach it. Does nothing without a weapon. */
-
-
-
-#define EM_KIND_LEFTY_A    0x225
-#define EM_KIND_LEFTY_B    0x24D
-#define GRIP_RIGHT         0xA
-#define GRIP_LEFT          0x10
-
 __attribute__((section(".text.cOmBase_attachWeaponGripB")))
 void cOmBase_attachWeaponGripB(cOmBase *self, void *weapon, int left)
 {

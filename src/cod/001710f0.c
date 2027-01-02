@@ -92,7 +92,6 @@ void VtObj_destroyDerived(VtObj *self, int flags) {
 /* Clears the three regions of the work area: header, body, tail. */
 #define WORK_HEAD_SIZE  0x14A0
 #define WORK_BODY_SIZE  0x9C30
-#define WORK_TAIL_OFF   0xB0D0
 #define WORK_TAIL_SIZE  0x20
 
 typedef struct WorkArea {

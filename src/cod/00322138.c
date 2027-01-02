@@ -27,8 +27,6 @@
 
 /* frame_state.saved[] values (frame.h). */
 #define REG_UNSAVED      0
-#define REG_SAVED_OFFSET 1
-#define REG_SAVED_REG    2
 
 union unaligned {
     void *p;

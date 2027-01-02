@@ -139,8 +139,8 @@ void func_001B55A0(HandleSet *self) {
 
 #define PHASE_NUM  1
 
-typedef struct { char b[0x8]; } PhaseTbl;
-extern PhaseTbl D_00448DF8;             /* the entry */
+typedef struct { char b[0x8]; } PhaseTbl_10A2C8;
+extern PhaseTbl_10A2C8 D_00448DF8;             /* the entry */
 
 __attribute__((section(".text.cEm00_tickPhaseDispatch1")))
 void cEm00_tickPhaseDispatch1(cEm00 *self) {
@@ -150,7 +150,7 @@ void cEm00_tickPhaseDispatch1(cEm00 *self) {
     int f0;
     int type; int arg; int (*fp)(int); long entry;
 
-    *(PhaseTbl *)tbl = D_00448DF8;
+    *(PhaseTbl_10A2C8 *)tbl = D_00448DF8;
     if (self->phase >= PHASE_NUM)
         self->phase = 0;
     i8 = self->phase * 8;

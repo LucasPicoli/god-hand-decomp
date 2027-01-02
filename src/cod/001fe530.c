@@ -73,22 +73,22 @@ __attribute__((section(".text.UpdateStateReady_1FF238")))
 int UpdateStateReady_1FF238(cDataSlot *a0) {
     int v1;
     int ret;
-    if ((*(int*)((char*)a0+8) & 1) == 0) goto common;
-    ret = cDvd_Check(&D_00583F20, *(int*)((char*)a0+0x1C));
+    if ((a0->flags & 1) == 0) goto common;
+    ret = cDvd_Check(&D_00583F20, a0->handle);
     if (ret == 1) return 0;
     if (ret == 0) goto zero;
     if (ret == 2) return 0;
-    v1 = *(int*)((char*)a0+0x20);
+    v1 = a0->kind;
     goto check;
 zero:
-    *(int*)((char*)a0+8) &= -2;
+    a0->flags &= -2;
 common:
-    v1 = *(int*)((char*)a0+0x20);
+    v1 = a0->kind;
 check:
     if (v1 != 0xFFFF) {
         if (IsSlotArrayValid_1FF540(a0) == 0) return 0;
     }
     v1 = 2;
-    *(int*)((char*)a0+0) = v1;
+    a0->state = v1;
     return 1;
 }

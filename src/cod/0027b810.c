@@ -6,7 +6,7 @@
 #include "godhand/player.h"
 #include "godhand/cModelFn.h"
 
-/* func_0027B810 - object/enemy Init.  MATCH (exact) under sn-2.95.3-136.
+/* func_0027B810 - object/enemy Init.
  *
  * Sets state 0x263, runs func_0027D150 (early-return 0 on failure), rebuilds
  * the model (func_0028EBF0 / func_002A8578 / moveMotion / cModel_calcParts /
@@ -15,9 +15,8 @@
  * its position from ours through the vtable slot at +0x40/+0x44, and parents it
  * as a weapon.
  *
- * Steering notes (all byte-verified by A/B on this function):
- *   - ONE 0x70-byte local rooted at sp+0 so every sqc2 $vf0 keeps an $sp base
- *     (levers: vu0-sqc2-sp-resident-base).
+ * Steering notes:
+ *   - ONE 0x70-byte local rooted at sp+0 so every sqc2 $vf0 keeps an $sp base.
  *   - `int one = 1; if (one < n)` is what produces retail's `li $v1,1` +
  *     `slt $v1,$v1,$a0`; the literal `n > 1` folds to `slti`.  The variable
  *     MUST be block-scoped after the call, or cse hoovers up every other

@@ -1,17 +1,19 @@
 /* cygnus-2.96 */
+#include "godhand/ADXStm.h"
 
 __attribute__((section(".text.adxstm_start_sub")))
-void adxstm_start_sub(char *self)
+void adxstm_start_sub(ADXStm *self)
 {
-    int state = *(int *)(self + 0x14);
-    *(int *)(self + 0x34) = 0;
-    *(int *)(self + 0x4C) = 0;
-    if (state == 0)
-        *(char *)(self + 1) = 3;
+    int nsct = self->nsct;
+
+    self->rdbytes = 0;
+    self->retry = 0;
+    if (nsct == 0)
+        self->stat = ADXSTM_STAT_EOF;
     else
-        *(char *)(self + 1) = 2;
-    self[2] = 0;
-    *(int *)(self + 0x24) = 0;
-    *(int *)(self + 0x28) = 0;
-    self[0x47] = 1;
+        self->stat = ADXSTM_STAT_BUSY;
+    self->reading = 0;
+    self->ck.data = 0;
+    self->ck.len = 0;
+    self->unk47 = 1;
 }

@@ -5,9 +5,6 @@
 /* -- Forward declarations for tail-call targets ----------------------------- */
 extern int Forward33C548_33D040(void *a0);
 
-/* -- 1 call_chain ----------------------------------------------------------- */
-/* func_003276A8: iterating loop with bnel, calls ADXSJD_ExecHndl — nonmatching */
-
 /* -- 16 accessor leaves ----------------------------------------------------- */
 
 /* jr $ra; lw $v0, 0x30($a0) */

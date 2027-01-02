@@ -1,12 +1,12 @@
 /* cygnus-2.96 matched TU. */
 
-typedef struct E { void (*fn)(void *arg, void *s); void *arg; int count; } E;
-extern E D_003EE340;
+typedef struct E_35FBD8 { void (*fn)(void *arg, void *s); void *arg; int count; } E_35FBD8;
+extern E_35FBD8 D_003EE340;
 
 __attribute__((section(".text.SFXLIB_Error")))
 void SFXLIB_Error(void *a, void *b, void *s)
 {
-    E *e;
+    E_35FBD8 *e;
     void (*fn)(void *arg, void *s);
     void *arg;
 

@@ -1,5 +1,5 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
-/* src/cod/001b66.c — single-function carve (sn-2.95.3-136).
+/* src/cod/001b6680.c — single-function carve (sn-2.95.3-136).
  *
  * cOmb5_setActive (0x001B6680, 36 B / 9 insns) — branched-leaf
  * mutator on an $a0 object.  Writes bit 0 (mask 0x1) of the u32 flags

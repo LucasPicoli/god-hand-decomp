@@ -115,10 +115,10 @@ __attribute__((section(".text.func_002258C0"))) void func_002258C0(cEm00 *self)
             v1 = *(char **)((char *)self + 0x304);
             func_002A8578(self, *(int *)(v1 + 0x207C) + (int)v1, *(int *)(v1 + 0x2080) + (int)v1, 3,
                           z, gb, 0);
-            *(int *)((char *)self + 0x70C) = 0;
+            self->unk70C = 0;
             if (s3 != 0) {
                 float buf[8];
-                *(int *)((char *)self + 0x70C) = (int)s3;
+                self->unk70C = (int)s3;
                 VU0_SQC2_VF0(buf, 0x0);
                 VU0_SQC2_VF0(buf, 0x10);
                 buf[0] = z;
@@ -157,7 +157,7 @@ __attribute__((section(".text.func_002258C0"))) void func_002258C0(cEm00 *self)
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             if (self->seqFlags & 2) {
-                if (*(int *)((char *)self + 0x70C) != 0) {
+                if (self->unk70C != 0) {
                     int nv = *(unsigned short *)((char *)self + 0x54A) + 0x12C;
                     *(unsigned short *)((char *)self + 0x54A) = (unsigned short)nv;
                     if (self->hpMax < (short)nv) {
@@ -165,7 +165,7 @@ __attribute__((section(".text.func_002258C0"))) void func_002258C0(cEm00 *self)
                             *(unsigned short *)((char *)self + 0x548);
                     }
                     cOmBase_dieCommon(*(void **)((char *)self + 0x70C));
-                    *(int *)((char *)self + 0x70C) = 0;
+                    self->unk70C = 0;
                 }
             }
             break;

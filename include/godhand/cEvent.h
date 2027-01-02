@@ -16,11 +16,11 @@
 #define GODHAND_CEVENT_H
 
 /* cEvent.state: which stage the player is in. func_00296530 dispatches on it. */
-#define CEVENT_STATE_START    0   /* fade out, hide models (func_002965F0) */
+#define CEVENT_STATE_START    0   /* fade out, hide models (cEvent_updateStart) */
 #define CEVENT_STATE_CLEAR    1   /* reset the map and the managers (func_00296818) */
 #define CEVENT_STATE_CREATE   2   /* load the data, create the work (func_00296958) */
 #define CEVENT_STATE_PLAY     3   /* move scene (UpdateSequenceState_296C28) */
-#define CEVENT_STATE_RELEASE  4   /* tear down (func_00297038) */
+#define CEVENT_STATE_RELEASE  4   /* tear down (cEvent_updateRelease) */
 
 /* cEvent.flags bits. */
 #define CEVENT_F_ACTIVE       0x1         /* a cutscene is running */

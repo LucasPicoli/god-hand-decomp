@@ -32,7 +32,10 @@ typedef struct Ac3CnvWork {
     int size;                           /* 0x0C of buf */
     char unk10[0x18 - 0x10];
     int state;                          /* 0x18 */
-    char unk1C[0x3C - 0x1C];
+    int unk1C;                          /* 0x1C AC3CNV_GetNumByteCnv's first value (0x3BA858) */
+    int unk20;                          /* 0x20 and its second (0x3BA868) */
+    int termSupply;                     /* 0x24 1 once AC3CNV_TermSupply is called (0x3BA0B0) */
+    char unk28[0x3C - 0x28];
 } Ac3CnvWork;
 typedef char Ac3CnvWork_size_check[sizeof(Ac3CnvWork) == 0x3C ? 1 : -1];
 

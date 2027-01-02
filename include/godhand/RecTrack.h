@@ -3,7 +3,7 @@
  * The cursor holds the kind of the record (1, 3 or 5), the position of the
  * current key in the blob, the key times that bracket the sampled time, and
  * the four floats of the cubic blend. RecDecode_readHeader fills it from a
- * record header; func_00159DA0 reads the key values once the cursor moved.
+ * record header; QuantBox_decodeBounds reads the key values once the cursor moved.
  *
  * Offsets are exact. A field nobody has named yet stays as unkNN padding.
  */

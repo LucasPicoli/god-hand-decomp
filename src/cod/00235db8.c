@@ -7,7 +7,8 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00235DB8, 980 B, sn-2.95.3-136. Wave 2026-08-31 V1 E + block-local base per if/else arm with the argument sums in the arms (x, y at function scope). */
+/* func_00235DB8, 980 B, sn-2.95.3-136. A block-local base per if/else arm with the argument
+ * sums in the arms (x, y at function scope). */
 /* sn-2.95.3-136 matched TU. */
 
 extern void func_002DB770(void);
@@ -69,18 +70,18 @@ __attribute__((section(".text.func_00235DB8"))) void func_00235DB8(cEm00 *self)
             if (*(short *)(s1 + 0x54A) < 2) {
                 self->unk568 = 0x3C;
             }
-            *(short *)((char *)self + 0x56E) = 0xF;
-            *(short *)((char *)self + 0x56A) = 0x1E;
+            self->unk56E = 0xF;
+            self->unk56A = 0x1E;
             self->step++;
         }
             /* fallthrough */
         case 1:
             cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 int p0;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 p0 = (int)self->pos;
 
                 q = s1 + 0x550;
@@ -92,10 +93,10 @@ __attribute__((section(".text.func_00235DB8"))) void func_00235DB8(cEm00 *self)
             }
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-            if (*(short *)((char *)self + 0x56A) > 0) {
+            if (self->unk56A > 0) {
                 GameWork *g;
 
-                (*(short *)((char *)self + 0x56A))--;
+                (self->unk56A)--;
                 func_002DB770();
                 g = &D_007474A0;
                 if ((g->padBtn & 0xF0) != 0) {

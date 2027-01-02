@@ -24,23 +24,23 @@ void cEm00__offSunglass(void *a0) {
     }
     *(int *)((char *)s0 + 0x174C) = 0;
     s0->emFlags2 |= 0x4000000;
-    *(float *)((char *)s0 + 0x1750) = 300.0f;
+    s0->unk1750 = 300.0f;
     switch (cCoreSave_getGameLevel(&D_00569B70)) {
     default:
     case 1:
-        *(float *)((char *)s0 + 0x1750) = 300.0f;
+        s0->unk1750 = 300.0f;
         break;
     case 2:
-        *(float *)((char *)s0 + 0x1750) = 450.0f;
+        s0->unk1750 = 450.0f;
         break;
     case 3:
-        *(float *)((char *)s0 + 0x1750) = 600.0f;
+        s0->unk1750 = 600.0f;
         break;
     case 4:
-        *(float *)((char *)s0 + 0x1750) = 600.0f;
+        s0->unk1750 = 600.0f;
         break;
     case 5:
-        *(float *)((char *)s0 + 0x1750) = 600.0f;
+        s0->unk1750 = 600.0f;
         break;
     }
     s0->phase = 0x8D;

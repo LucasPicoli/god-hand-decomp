@@ -16,7 +16,7 @@
  * **Empirically, for the load/store COP2 ops covered
  * here (`sqc2`, `lqc2`), ee-as does NOT auto-insert pipeline
  * nops in any tested mode (`.set noreorder`, `.set reorder`,
- * or default).**  Retail (`func_0027B768`) has 6 back-to-back
+ * or default).**  Retail (`InitObjVtable_27B768`) has 6 back-to-back
  * `sqc2 $vf0, off($s0)` with NO nops between them; a minimal
  * 3-sqc2 standalone .s file assembled with ee-as under each
  * `.set` mode also produces zero inter-op nops.  This
@@ -69,7 +69,7 @@
  *
  *   #include "godhand/vu0.h"
  *
- *   void func_0027B768(void *obj) {
+ *   void InitObjVtable_27B768(void *obj) {
  *       VU0_SQC2_VF0(obj, 0x00);
  *       VU0_SQC2_VF0(obj, 0x10);
  *       VU0_SQC2_VF0(obj, 0x20);

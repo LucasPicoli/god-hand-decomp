@@ -23,22 +23,22 @@ int sfmps_ReprocessHdr(void *hn, void **pp, void *ctx)
     return 0;
 }
 
-typedef struct Hd {
+typedef struct Hd_34FF98 {
     int f0;
     int pad4[5];
     long long f18;
     long long f20;
     int f28;
     int f2C;
-} Hd;
+} Hd_34FF98;
 
-typedef struct Sub {
+typedef struct Sub_34FF98 {
     int pad0[4];
     long long f10;
     int pad18[5];
     int f2C;
     int f30;
-} Sub;
+} Sub_34FF98;
 
 
 
@@ -48,15 +48,15 @@ typedef struct Sub {
 __attribute__((section(".text.SFMPS_Seek")))
 int SFMPS_Seek(void *hn)
 {
-    Hd *hd;
-    Sub *sub;
+    Hd_34FF98 *hd;
+    Sub_34FF98 *sub;
     char *tm;
     int err;
 
     hd = sfmps_GetHd(hn);
     if (hd == 0) return 0;
     if (hd->f0 == 0) return 0;
-    sub = *(Sub **)((char *)hn + 0x1F7C);
+    sub = *(Sub_34FF98 **)((char *)hn + 0x1F7C);
     SFHDS_ReprocessHdr(hn);
     func_00350040(hn);
     tm = (char *)hn + 0xD30;

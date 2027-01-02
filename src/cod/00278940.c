@@ -66,13 +66,13 @@ __attribute__((section(".text.func_00278940"))) void func_00278940(cEm00 *self)
             switch (m) {
                 default:
                 case 0:
-                    *(float *)((char *)self + 0x608) = 0.012271846644580364f;
+                    self->timer3 = 0.012271846644580364f;
                     break;
                 case 1:
-                    *(float *)((char *)self + 0x608) = 0.01602853462100029f;
+                    self->timer3 = 0.01602853462100029f;
                     break;
                 case 2:
-                    *(float *)((char *)self + 0x608) = 0.02094395086169243f;
+                    self->timer3 = 0.02094395086169243f;
                     break;
             }
             self->step++;
@@ -88,7 +88,7 @@ __attribute__((section(".text.func_00278940"))) void func_00278940(cEm00 *self)
                 cGameObj *o = Getplayer();
 
                 cGameObj_SetTgtTurn((cGameObj *)self, o->pos,
-                                    *(float *)((char *)self + 0x608) * self->speedRate);
+                                    self->timer3 * self->speedRate);
             }
             SetMotionStep(self, self->speedRate * self->timer);
             moveMotion(self);

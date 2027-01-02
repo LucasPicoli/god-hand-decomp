@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_002380D0, 764 B, sn-2.95.3-136. Wave 2026-09-15 L5 near body + nested Duff do{}while(0) opened before the case 0 tail stores (a real insn between LOOP_BEG and the case 1 label keeps reorg from predicting the dispatch beq taken). */
+/* func_002380D0, 764 B, sn-2.95.3-136. Nested Duff do{}while(0) opened before the case 0 tail
+ * stores (a real insn between LOOP_BEG and the case 1 label keeps reorg from predicting the
+ * dispatch beq taken). */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"
@@ -29,7 +31,7 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
             b = EM_RES(self);
             self->unk1864 = 0;
             func_002A8578(self, EM_RES_REC(b, 0x14A0), EM_RES_REC(b, 0x14A4), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             switch (cCoreSave_getGameLevel(&D_00569B70)) {
                 default:
                 case 1:
@@ -50,13 +52,13 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
                 self->unk568 = 0x19;
             }
 
-            *(short *)((char *)self + 0x56A) = 0;
+            self->unk56A = 0;
             self->step++;
             /* fallthrough */
         case 1:
-            if (*(short *)((char *)self + 0x56E) == 0)
+            if (self->unk56E == 0)
                 goto join;
-            (*(short *)((char *)self + 0x56E))--;
+            (self->unk56E)--;
             p = (char *)self->pos;
 
             q = s1 + 0x550;
@@ -71,8 +73,8 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
             }
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
-            if (*(short *)((char *)self + 0x56A) > 0) {
-                (*(short *)((char *)self + 0x56A))--;
+            if (self->unk56A > 0) {
+                (self->unk56A)--;
             } else {
                 GameWork *g;
 
@@ -88,7 +90,7 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
                     *(unsigned char *)(s1 + 0x2F6) = 2;
                     self->step = 2;
                 }
-                *(short *)((char *)self + 0x56A) = 0x3E7;
+                self->unk56A = 0x3E7;
             }
             break;
         case 2: {
@@ -96,16 +98,16 @@ __attribute__((section(".text.func_002380D0"))) void func_002380D0(cEm00 *self)
 
             self->unk1864 = 0;
             func_002A8578(self, EM_RES_REC(p, 0x14A8), EM_RES_REC(p, 0x14AC), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
         /* fallthrough */
         case 3:
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *v = (char *)self->pos;
                 char *w = s1 + 0x550;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 VU0_VADD_XYZ_IP(v, 0x0, w);
             }
             self->hitFlash = 3.0f;

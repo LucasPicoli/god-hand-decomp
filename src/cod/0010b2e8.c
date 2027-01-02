@@ -34,9 +34,9 @@
 
 /* 1 or 0 from the first of the five volumes that decides, else 0. */
 __attribute__((section(".text.func_0010B2E8")))
-int func_0010B2E8(void *a0, int flag)
+int func_0010B2E8(void *obj, int flag)
 {
-    pl00 *self = a0;
+    pl00 *self = obj;
     cGameObj *o;
 
     PL00_CHECK_HIT(self, 0, flag, o)

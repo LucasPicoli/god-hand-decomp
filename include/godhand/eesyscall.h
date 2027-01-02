@@ -73,8 +73,8 @@
 
 /* EE_SYSCALL_R(num, ret): the same trap, for a service that RETURNS a value.
  *
- * Added on demand under the scope rule above, not speculatively: wave 32 lane
- * L5 measured `iWakeupThread` (0x003B0A40, 148 B) byte-exact with it at body 1
+ * Added on demand under the scope rule above, not speculatively:
+ * `iWakeupThread` (0x003B0A40, 148 B) is byte-exact with it
  * and byte-blocked without it, because `EE_SYSCALL` has no output operand and
  * cannot express retail's third word:
  *

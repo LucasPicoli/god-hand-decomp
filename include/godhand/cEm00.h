@@ -226,7 +226,7 @@ struct cIDBase;                             /* cIDBaseObj (cIDBase.h) */
 /* Emits no code in the object. gcc reduces the pair to a byte load and a
  * store of the same value, which it deletes only after register allocation.
  * While it exists the byte holds a register, so the pointers of the next
- * vector copy move to other registers; func_0025AB70 needs a0 and v1 there
+ * vector copy move to other registers; cEm00_stepMotionThenTimedEnd needs a0 and v1 there
  * and no other spelling of the pointers gave them. Put it between two
  * statements and score. */
 #define CEM00_REGALLOC_NUDGE(self) (self)->phase++; (self)->phase--
@@ -441,7 +441,9 @@ typedef struct cEm00 {
     unsigned char unk17B1;                  /* 0x17B1 index passed to func_002948C8 */
     char unk17B2[0x2];
     int unk17B4;                            /* 0x17B4 the last hit's power (func_0020A178) */
-    unsigned char counterChance;            /* 0x17B8 on game level 2 and up; func_00253DE8: 1 counters half the time, 2 two times in three; func_0020DA18: 1 gives 1 in 6, 2 gives 1 in 4 */
+    /* 0x17B8 on game level 2 and up; func_00253DE8: 1 counters half the time, 2 two times in
+     * three; cEm00_rollCounterOnHit: 1 gives 1 in 6, 2 gives 1 in 4 */
+    unsigned char counterChance;
     unsigned char counterReady;             /* 0x17B9 nonzero lets the enemy start a counter attack */
     unsigned char unk17BA;                  /* 0x17BA 0, 2 or 3 by enemy number (func_002022D0) */
     unsigned char unk17BB;                  /* 0x17BB */

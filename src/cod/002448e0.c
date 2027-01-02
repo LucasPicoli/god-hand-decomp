@@ -56,7 +56,7 @@ __attribute__((section(".text.func_002448E0"))) void func_002448E0(cEm00 *self)
         case 2:
             self->timer = fRand0_1() * 45.0f + 90.0f;
             *(int *)((char *)self + 0x4A8) = *(int *)((char *)self + 0x4A8) | 0x80000000;
-            *(float *)((char *)self + 0x608) = 3.0f;
+            self->timer3 = 3.0f;
             self->step += 1;
             *(int *)((char *)self + 0x604) = 0;
             /* fallthrough */
@@ -93,9 +93,9 @@ __attribute__((section(".text.func_002448E0"))) void func_002448E0(cEm00 *self)
             if (*(int *)((char *)self + 0x474) != 1 && *(int *)((char *)self + 0x474) != 9) {
                 self->step = 4;
             }
-            *(float *)((char *)self + 0x608) = *(float *)((char *)self + 0x608) - self->speedRate;
-            if (*(float *)((char *)self + 0x608) <= 0.0f) {
-                *(float *)((char *)self + 0x608) = 15.0f;
+            self->timer3 = self->timer3 - self->speedRate;
+            if (self->timer3 <= 0.0f) {
+                self->timer3 = 15.0f;
                 cSnd_SeCall_2CBA48(&D_005FEE00, 2, 0xFB, (cObj *)self, 0, 0, 0, 0);
             }
             break;

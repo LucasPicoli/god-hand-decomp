@@ -2,8 +2,7 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-/* cGameObj_followTarget - per-frame parent/attach fix-up for a cModel-ish object.
- * Byte-matched with sn-2.95.3-136 (project c_flags, -f=-freorder-blocks on). */
+/* cGameObj_followTarget - per-frame parent/attach fix-up for a cModel-ish object. */
 
 extern void cPartner_moveHover(void *a0);
 

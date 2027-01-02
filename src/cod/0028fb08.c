@@ -8,7 +8,7 @@ __attribute__((section(".text.func_0028FB08")))
 void func_0028FB08(cEm00 *self)
 {
     unsigned short id;
-    id = *(unsigned short *)((char *)self + 0x640);
+    id = self->entryNo;
     if (id != 0xFF) {
         cRoomSave_setEmDeadFlag(&D_005E8658, id);
     }

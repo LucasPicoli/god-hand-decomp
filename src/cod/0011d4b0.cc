@@ -31,25 +31,25 @@ static __inline__ float ofs_y(cVec *v)
  * that pointer (0x11D4F0). Step 1 waits for the motion, then returns to play
  * or, when hp <= 0, starts the death path (0x11D890, 0x11D970). */
 __attribute__((section(".text.pl00_stepHeld")))
-void pl00_stepHeld(pl00 *s1)
+void pl00_stepHeld(pl00 *self)
 {
     /* (cEm00 *): unk560's entries are declared as cEmActor, a partial view of an enemy. stepArg is
      * stored at 0x11D814; mode, phase and step at 0x11D818, 0x11D820 and 0x11D830. */
     cEm00 *em2 = (cEm00 *)D_005864F0.unk560[0];
-    cEm00 *s0 = s1->unk694;
+    cEm00 *holder = self->unk694;
 
     if (em2 != 0 && em2->hp <= 0)
         em2 = 0;
-    s1->base.objFlags |= 0x10000;
-    s1->unk15F4 |= 0x2000;
-    s1->base.hitFlash = 5.0f;
-    cCollisionSolidManage_SetActive(&D_00462FC0, &s1->base, 0);
+    self->base.objFlags |= 0x10000;
+    self->unk15F4 |= 0x2000;
+    self->base.hitFlash = 5.0f;
+    cCollisionSolidManage_SetActive(&D_00462FC0, &self->base, 0);
     cEmManage_SetPlCatched(&D_005864F0);
-    switch (s1->base.step) {
+    switch (self->base.step) {
     case 0:
-        CallWithAndClearField698_12AC28(s1);
-        func_0012B928(s1);
-        if (s0 != 0) {
+        CallWithAndClearField698_12AC28(self);
+        func_0012B928(self);
+        if (holder != 0) {
             float mtx[16];
             cVec off;
             cVec add;
@@ -79,7 +79,7 @@ void pl00_stepHeld(pl00 *s1)
                 off.x = 0.0f;
                 off.y = 0.0f;
             }
-            MtxInitRotY(mtx, s1->base.rot.y);
+            MtxInitRotY(mtx, self->base.rot.y);
             /* Retail forms &t after the call (0x11D5E8). */
             tp = &t;
             CVEC_COPY(t, &off);
@@ -90,7 +90,7 @@ void pl00_stepHeld(pl00 *s1)
             CVEC_COPY(t, &rot);
             VU0_VADD_XYZ_IP(&t, 0, addp);
             CVEC_COPY(sum, &t);
-            CVEC_PUT(s1->base.pos, sum);
+            CVEC_PUT(self->base.pos, sum);
             off.x = -0.605f;
             off.y = 0.0f;
             off.z = -0.0731f;
@@ -98,13 +98,13 @@ void pl00_stepHeld(pl00 *s1)
             sceVu0ApplyMatrix(&t, mtx, &t);
             CVEC_COPY(rot, &t);
             /* Retail loads the player position before the copy of rot (0x11D6A0). */
-            ppos = s1->base.pos;
+            ppos = self->base.pos;
             CVEC_COPY(t, &rot);
             VU0_VADD_XYZ_IP(&t, 0, ppos);
             CVEC_COPY(sum, &t);
-            CVEC_PUT(s0->pos, sum);
-            s0->rot.y = s1->base.rot.y + 3.1415927f;
-            s0->rot.y = Adjust_theta(s0->rot.y);
+            CVEC_PUT(holder->pos, sum);
+            holder->rot.y = self->base.rot.y + 3.1415927f;
+            holder->rot.y = Adjust_theta(holder->rot.y);
         } else {
             cVec ofs;
 
@@ -112,7 +112,7 @@ void pl00_stepHeld(pl00 *s1)
             ofs.x = -0.605f;
             ofs.z = -0.0731f;
             ofs.w = 1.0f;
-            func_001299F0(&s1->base, s0, &ofs, 0, ofs_y(&ofs));
+            func_001299F0(&self->base, holder, &ofs, 0, ofs_y(&ofs));
         }
         if (em2 != 0) {
             float mtx[16];
@@ -123,7 +123,7 @@ void pl00_stepHeld(pl00 *s1)
             cVec *tp;
 
             CVEC_ZERO(v);
-            MtxInitRotY(mtx, s1->base.rot.y);
+            MtxInitRotY(mtx, self->base.rot.y);
             v.x = -2.1514f;
             v.y = 0.0f;
             v.z = -4.1014f;
@@ -131,65 +131,65 @@ void pl00_stepHeld(pl00 *s1)
             /* Retail forms &v and &t before the player position (0x11D7A0). */
             vp = &v;
             tp = &t;
-            CVEC_COPY(t, s1->base.pos);
+            CVEC_COPY(t, self->base.pos);
             VU0_VADD_XYZ_IP(&t, 0, vp);
             CVEC_COPY(sum, tp);
             CVEC_PUT(em2->pos, sum);
-            em2->rot.y = s1->base.rot.y + 1.5707964f;
+            em2->rot.y = self->base.rot.y + 1.5707964f;
             em2->stepArg = 0;
             em2->mode = 0;
             em2->step = 2;
             em2->phase = 0x52;
-            cEm00_GetPlMotion(s0, 0x11, 0.0f, 0.0f);
-            s1->base.stepArg = 1;
+            cEm00_GetPlMotion(holder, 0x11, 0.0f, 0.0f);
+            self->base.stepArg = 1;
         } else {
-            cEm00_GetPlMotion(s0, 0x12, 0.0f, 0.0f);
-            s1->base.stepArg = 0;
+            cEm00_GetPlMotion(holder, 0x12, 0.0f, 0.0f);
+            self->base.stepArg = 0;
         }
         cCoreSave_addGameLevelPoint(&D_00569B70, -0x140);
-        s1->unk15B0 = 1;
-        s1->base.step++;
+        self->unk15B0 = 1;
+        self->base.step++;
         /* fallthrough */
     case 1:
-        func_00124EC0(s1);
-        if (moveMotion(s1) != 0) {
-            if (s1->base.hp > 0) {
-                pl00_clearMotionCam(s1, 0, 0);
-                s1->base.mode = 1;
-                s1->base.phase = 4;
-                s1->base.step = 0;
-                s1->base.stepArg = 0;
+        func_00124EC0(self);
+        if (moveMotion(self) != 0) {
+            if (self->base.hp > 0) {
+                pl00_clearMotionCam(self, 0, 0);
+                self->base.mode = 1;
+                self->base.phase = 4;
+                self->base.step = 0;
+                self->base.stepArg = 0;
             } else {
                 D_00747A24 |= 8;
             }
         }
         /* cGameObj starts with cObjBase's fields. */
-        cObjBase_addNullSpeed_Rotation((cObjBase *)s1, 1.0f);
-        cObjBase_addNullSpeed((cObjBase *)s1, 1.0f);
-        if ((s1->base.seqFlags & 1) != 0 && s1->unk15B0 != 0) {
-            s1->unk15B0 = 0;
-            if (s0 != 0) {
-                if (s1->base.stepArg != 0)
+        cObjBase_addNullSpeed_Rotation((cObjBase *)self, 1.0f);
+        cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
+        if ((self->base.seqFlags & 1) != 0 && self->unk15B0 != 0) {
+            self->unk15B0 = 0;
+            if (holder != 0) {
+                if (self->base.stepArg != 0)
                     /* cvt.w.s of the scaled unk76C (0x11D934). */
-                    func_0012C0F8(s1, (int)(s0->unk76C * 40.0f));
+                    func_0012C0F8(self, (int)(holder->unk76C * 40.0f));
                 else
                     /* cvt.w.s of the scaled unk76C (0x11D95C). */
-                    func_0012C0F8(s1, (int)(s0->unk76C * 25.0f));
+                    func_0012C0F8(self, (int)(holder->unk76C * 25.0f));
             }
-            if (s1->base.hp <= 0) {
+            if (self->base.hp <= 0) {
                 cSnd *g = &D_005FEE00;
 
-                s1->base.hp = 0;
+                self->base.hp = 0;
                 /* cSnd_SeCall_2CBA48 takes a cObj. */
-                cSnd_SeCall_2CBA48(g, 0, 0xD6, (cObj *)s1, 0, 0, 0, 0);
+                cSnd_SeCall_2CBA48(g, 0, 0xD6, (cObj *)self, 0, 0, 0, 0);
                 cSnd_DieDemoStart(g);
                 cCoreSave_addGameLevelPoint(&D_00569B70, -0x3E8);
-                s1->base.motionFlags |= 8;
+                self->base.motionFlags |= 8;
             } else {
                 /* cSnd_SeCall_2CBA48 takes a cObj. */
-                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xD7, (cObj *)s1, 0, 0, 0, 0);
+                cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xD7, (cObj *)self, 0, 0, 0, 0);
             }
-            func_0012C348(s1, 2);
+            func_0012C348(self, 2);
         }
         break;
     }

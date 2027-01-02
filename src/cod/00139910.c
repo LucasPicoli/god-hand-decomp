@@ -135,17 +135,17 @@ int cOmBase_rollChance(ChanceObj *self, int level) {
     return Rnd() % tbl.w[level] == 0;
 }
 
-typedef struct { int w[5]; } PosTbl;
+typedef struct { int w[5]; } PosTbl_139910;
 
 /* Place both elements at the local Y of position idx (0..4). */
 __attribute__((section(".text.CustomID_placeByIndexB")))
 void CustomID_placeByIndexB(DogRaceResult *self, unsigned short idx) {
-    PosTbl a;
-    PosTbl b;
+    PosTbl_139910 a;
+    PosTbl_139910 b;
     if (idx < 5) {
-        a = *(PosTbl *)D_0042BD40;
+        a = *(PosTbl_139910 *)D_0042BD40;
         CustomIDWork_SetLocalPosY(&self->elem[0], a.w[idx]);
-        b = *(PosTbl *)D_0042BD58;
+        b = *(PosTbl_139910 *)D_0042BD58;
         CustomIDWork_SetLocalPosY(&self->elem[36], b.w[idx]);
     }
 }

@@ -55,8 +55,8 @@ __attribute__((section(".text.func_0022ACE0"))) void func_0022ACE0(cEm00 *self)
         }
         /* fallthrough */
         case 1:
-            *(int *)((char *)self + 0x16DC) = 0x64;
-            *(int *)((char *)self + 0x16E0) = 0x96;
+            self->unk16DC = 0x64;
+            self->unk16E0 = 0x96;
             if (self->timerA != 0) {
                 cGameObj *q;
                 self->timerA = self->timerA - 1;

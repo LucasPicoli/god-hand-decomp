@@ -80,8 +80,6 @@ void func_00187658(cOmBase *self)
 
 
 
-#define COMBASE_F0_BIT2   0x04          /* flags0 bit 2 */
-
 /* Start the knock step: aim the knock vector from the anchor body at the object, set mode 2 step 0, and flag the object active. */
 __attribute__((section(".text.cOmBase_startKnockStepC")))
 void cOmBase_startKnockStepC(cOmBase *self)
@@ -108,8 +106,6 @@ void cOmBase_startKnockStepC(cOmBase *self)
 
 
 
-#define COMBASE_F0_BIT2   0x04          /* flags0 bit 2 */
-
 /* Start the knock step: aim the knock vector from the anchor body at the object, set mode 2 step 0, and flag the object active. */
 __attribute__((section(".text.cOmBase_startKnockStepD")))
 void cOmBase_startKnockStepD(cOmBase *self)
@@ -135,8 +131,6 @@ void cOmBase_startKnockStepD(cOmBase *self)
 /* sn-2.95.3-136 */
 
 
-
-#define COMBASE_F0_BIT2   0x04          /* flags0 bit 2 */
 
 /* Start the knock step: aim the knock vector from the anchor body at the object, set mode 2 step 0, and flag the object active. */
 __attribute__((section(".text.cOmBase_startKnockStepE")))

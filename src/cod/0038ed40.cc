@@ -4,7 +4,7 @@
 
 /* ee-2.9-991111 matched TU. */
 
-/* wave 31 L1_libstdcxx: every inline member of filebuf is DECLARED, not defined, so the TU
+/* Every inline member of filebuf is DECLARED, not defined, so the TU
    emits no plain-.text global beside the carve (the class vtable lives here, which makes g++ 2.x
    export all of them as strong definitions). --- */
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */

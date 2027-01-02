@@ -65,7 +65,7 @@ int cDataSlot_releaseLoadedSe(cDataSlot *slot) {
     return ok;
 }
 
-/* cEm00.fadeTimer, see cEm00_fields.h in the lane directory (field not in cEm00.h yet). */
+/* cEm00's fade timer (the field is not in cEm00.h yet). */
 #define EM_FADETIMER(self) (*(float *)((char *)(self) + 0x1704))
 
 #define EM_FADETIMER_STEP  0.02f        /* timer decrease per call */
@@ -135,8 +135,6 @@ void GoldPanel_update(GoldPanel *self) {
     }
     cIDBase_move(&self->base);
 }
-
-#define CUT_CURRENT            0xFF             /* cut number meaning "the cut that is playing" */
 
 typedef struct CutCmdRec {
     char unk00[2];

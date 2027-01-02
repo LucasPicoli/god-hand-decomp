@@ -47,17 +47,17 @@ tick:
     }
 }
 
-typedef struct { int kind; int pad[3]; } Slot;
+typedef struct { int kind; int pad[3]; } Slot_1793D0;
 
 __attribute__((section(".text.func_00305908")))
 int func_00305908(void *a0, int a1, int a2)
 {
     char *e;
-    Slot *t;
+    Slot_1793D0 *t;
     int i;
 
     e = (char *)func_003058D8(a0, a1);
-    t = (Slot *)a0;
+    t = (Slot_1793D0 *)a0;
     if (e == 0) goto scan;
     *(int *)(e + 0xC) = *(int *)(e + 0xC) + 1;
     goto ok;

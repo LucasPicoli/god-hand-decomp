@@ -55,8 +55,8 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
                     self->unk568 = 0x32;
                     break;
             }
-            *(short *)((char *)self + 0x56A) = 4;
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56A = 4;
+            self->unk56E = 0xF;
             self->step++;
         }
         /* fallthrough */
@@ -87,10 +87,10 @@ __attribute__((section(".text.func_002367C0"))) void func_002367C0(cEm00 *self)
         /* fallthrough */
         case 3: {
             GameWork *g;
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *p;
                 char *q;
-                *(short *)((char *)self + 0x56E) = *(unsigned short *)((char *)self + 0x56E) - 1;
+                self->unk56E = *(unsigned short *)((char *)self + 0x56E) - 1;
                 p = (char *)self->pos;
 
                 q = s1 + 0x550;

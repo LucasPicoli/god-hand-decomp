@@ -93,7 +93,7 @@ __attribute__((section(".text.func_00249AB0"))) void func_00249AB0(cEm00 *self)
             self->unk1864 = 0;
             self->emFlags = self->emFlags & 0xFCFFFFFFU;
             Obj0000_Get_Byte_17C3_NZ_2_276468(self);
-            if (z < *(float *)((char *)self + 0x75C)) {
+            if (z < self->unk75C) {
                 self->unk568 = 0;
             } else {
                 self->unk568 = 1;

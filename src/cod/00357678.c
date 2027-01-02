@@ -21,11 +21,11 @@ int sfply_IsAnyoneTerm(void *p)
     return 0;
 }
 
-typedef struct Sub {
+typedef struct Sub_357678 {
     char pad0[0x14];
     int f14;
     int f18;
-} Sub;
+} Sub_357678;
 
 
 
@@ -34,9 +34,9 @@ typedef struct Sub {
 __attribute__((section(".text.sfply_FixAvPlay")))
 void sfply_FixAvPlay(char *p)
 {
-    Sub *s;
+    Sub_357678 *s;
 
-    s = (Sub *)(p + 0xA0C);
+    s = (Sub_357678 *)(p + 0xA0C);
     if (s->f14 == 1 && SFBUF_GetWTot(p, 1) == 0 && SFBUF_GetRTot(p, 1) == 0) {
         s->f14 = 0;
     }

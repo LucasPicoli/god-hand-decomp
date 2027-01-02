@@ -21,12 +21,12 @@ typedef struct PVec {
     Pair *eos;
 } PVec;
 
-typedef struct Sub {
+typedef struct Sub_37DC88 {
     StdString m0;
     StdString m4;
     StringVector v8;
     PVec v14;
-} Sub;
+} Sub_37DC88;
 
 
 extern void __builtin_delete(void *);              /* operator delete */
@@ -35,10 +35,10 @@ extern void __builtin_delete(void *);              /* operator delete */
 __attribute__((section(".text.func_0037DC88")))
 void func_0037DC88(char *self, int in_chrg)
 {
-    Sub *p;
+    Sub_37DC88 *p;
 
     InitObjectFull_3806D8(self);
-    p = *(Sub **)(self + 0x10);
+    p = *(Sub_37DC88 **)(self + 0x10);
     if (p != 0) {
         PVec *pv = &p->v14;
         StringVector *sv = &p->v8;

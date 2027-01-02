@@ -18,26 +18,6 @@ extern void DTX_Finish(void);
 extern void SJX_Finish(void);
 extern void SJRMT_Finish(void);
 
-/* SRD_SetLockHost -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
- * The declared span starts 8 B too early. The TRUE ENTRY is 0x00331CE0.
- * This body is BYTE-EXACT over the TRUE span under cygnus-2.96
- * with c_flags_drop: ["-freorder-blocks"].
- * score_candidate against the DECLARED span reports a clean LEN miss of
- * 2 words with REG 0 / IMM 0 / OPC 0. That is what a CORRECT body
- * looks like in this class. Do not edit it.
- * Land it only after the boundary moves:
- *   config/symbol_addrs.txt  +  SRD_SetLockHost = 0x00331CE0; // type:func
- *   scripts/resplat.sh
- * The function then carries the name SRD_SetLockHost. AFTER the resplat rename it:
- *   sed -i 's/SRD_SetLockHost/SRD_SetLockHost/g' <this file>
- * The name is left as SRD_SetLockHost here so the body stays verifiable against
- * today's monolith.
- */
-
-
-
-
-
 __attribute__((section(".text.SRD_SetLockHost")))
 void SRD_SetLockHost(int a0) {
     D_003D8454 = (char)a0;
@@ -46,28 +26,6 @@ void SRD_SetLockHost(int a0) {
         func_003B1F28(D_004540B8);
     }
 }
-
-/* SFH_Init -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
- * The declared span starts 8 B too early. The TRUE ENTRY is 0x0035D538.
- * This body is BYTE-EXACT over the TRUE span under cygnus-2.96
- * with c_flags_drop: ["-freorder-blocks"].
- * score_candidate against the DECLARED span reports a clean LEN miss of
- * 2 words with REG 0 / IMM 0 / OPC 0. That is what a CORRECT body
- * looks like in this class. Do not edit it.
- * Land it only after the boundary moves:
- *   config/symbol_addrs.txt  +  SFH_Init = 0x0035D538; // type:func
- *   scripts/resplat.sh
- * The function then carries the name SFH_Init. AFTER the resplat rename it:
- *   sed -i 's/SFH_Init/SFH_Init/g' <this file>
- * The name is left as SFH_Init here so the body stays verifiable against
- * today's monolith.
- */
-
-
-
-
-
-
 
 __attribute__((section(".text.SFH_Init")))
 void SFH_Init(int a0, int a1) {
@@ -80,25 +38,6 @@ void SFH_Init(int a0, int a1) {
     }
 }
 
-/* SUD_Init -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
- * The declared span starts 16 B too early. The TRUE ENTRY is 0x00360740.
- * This body is BYTE-EXACT over the TRUE span under cygnus-2.96
- * with c_flags_drop: ["-freorder-blocks"].
- * score_candidate against the DECLARED span reports a clean LEN miss of
- * 4 words with REG 0 / IMM 0 / OPC 0. That is what a CORRECT body
- * looks like in this class. Do not edit it.
- * Land it only after the boundary moves:
- *   config/symbol_addrs.txt  +  SUD_Init = 0x00360740; // type:func
- *   scripts/resplat.sh
- * The function then carries the name SUD_Init. AFTER the resplat rename it:
- *   sed -i 's/SUD_Init/SUD_Init/g' <this file>
- * The name is left as SUD_Init here so the body stays verifiable against
- * today's monolith.
- */
-
-
-
-
 __attribute__((section(".text.SUD_Init")))
 void SUD_Init(void) {
     if (D_003EEA6C <= 0) {
@@ -106,39 +45,6 @@ void SUD_Init(void) {
         D_003EEA6C = D_003EEA6C + 1;
     }
 }
-
-/* PS2RNA_Finish -- DEAD-HEAD BOUNDARY DEFECT (wave 18, lane K2).
- * The declared span starts 24 B too early. The TRUE ENTRY is 0x00337D20.
- * This body is BYTE-EXACT over the TRUE span under cygnus-2.96
- * with c_flags_drop: ["-freorder-blocks"].
- * score_candidate against the DECLARED span reports a clean LEN miss of
- * 6 words with REG 0 / IMM 0 / OPC 0. That is what a CORRECT body
- * looks like in this class. Do not edit it.
- * MERGE CASE. The declared span also ends EARLY: the real function runs to
- * 0x00337DDC, so it continues into the next declaration `func_00337D24`.
- * The orchestrator must ALSO REMOVE `func_00337D24` from config/symbol_addrs.txt,
- * or the two halves stay split and this body cannot land.
- * Land it only after the boundary moves:
- *   config/symbol_addrs.txt  +  PS2RNA_Finish = 0x00337D20; // type:func
- *   scripts/resplat.sh
- * The function then carries the name PS2RNA_Finish. AFTER the resplat rename it:
- *   sed -i 's/PS2RNA_Finish/PS2RNA_Finish/g' <this file>
- * The name is left as PS2RNA_Finish here so the body stays verifiable against
- * today's monolith.
- */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 __attribute__((section(".text.PS2RNA_Finish")))
 void PS2RNA_Finish(void) {

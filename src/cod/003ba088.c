@@ -10,5 +10,6 @@ void AC3CNV_TermSupply(char *self)
         func_003B9DE0(D_00460928);
         return;
     }
-    *(int *)(self + 0x24) = 1;
+    /* (Ac3CnvWork *): the prototype in CriServer.h takes a char * */
+    ((Ac3CnvWork *)self)->termSupply = 1;
 }

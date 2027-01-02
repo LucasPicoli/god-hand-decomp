@@ -10,7 +10,7 @@ typedef struct {
     short delta;
     short index;
     void *(*fn)(char *self, void *desired, int is_public, void *objptr, void *sub, void *subptr);
-} VtEntry;
+} VtEntry_31EFB0;
 
 typedef struct {
     char *base;                         /* 0x00 base type_info */
@@ -30,9 +30,10 @@ typedef struct {
 
 extern int type_info___eq(void *a, void *b);
 
-#define DCAST(obj, desired, pub, ptr, sub, subptr) \
-    ((VtEntry *)((obj)->vtbl + 0x10))->fn((char *)(obj) + ((VtEntry *)((obj)->vtbl + 0x10))->delta, \
-                                          desired, pub, ptr, sub, subptr)
+#define DCAST(obj, desired, pub, ptr, sub, subptr)                            \
+    ((VtEntry_31EFB0 *)((obj)->vtbl + 0x10))                                  \
+        ->fn((char *)(obj) + ((VtEntry_31EFB0 *)((obj)->vtbl + 0x10))->delta, \
+             desired, pub, ptr, sub, subptr)
 
 __attribute__((section(".text.__class_type_info_dcast")))
 void *__class_type_info_dcast(ClassTypeInfo *self, void *desired, int is_public, void *objptr,

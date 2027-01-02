@@ -8,10 +8,10 @@ typedef struct {
     int flags;                            /* +0x11C */
     unsigned char pad120[0x2CB - 0x120];
     unsigned char req;                    /* +0x2CB */
-} Obj;
+} Obj_2E7FA8;
 
 __attribute__((section(".text.func_002E7FA8")))
-void func_002E7FA8(Obj *p)
+void func_002E7FA8(Obj_2E7FA8 *p)
 {
     if (p->flags & 0x800000) return;
     if (p->req == 0) return;

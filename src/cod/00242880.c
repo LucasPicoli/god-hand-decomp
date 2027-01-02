@@ -73,19 +73,19 @@ __attribute__((section(".text.func_00242880"))) void func_00242880(cEm00 *self)
             switch (cCoreSave_getGameLevel(&D_00569B70)) {
                 default:
                 case 1:
-                    *(float *)((char *)self + 0x172C) = 450.0f;
+                    self->unk172C = 450.0f;
                     break;
                 case 2:
-                    *(float *)((char *)self + 0x172C) = 600.0f;
+                    self->unk172C = 600.0f;
                     break;
                 case 3:
-                    *(float *)((char *)self + 0x172C) = 750.0f;
+                    self->unk172C = 750.0f;
                     break;
                 case 4:
-                    *(float *)((char *)self + 0x172C) = 750.0f;
+                    self->unk172C = 750.0f;
                     break;
                 case 5:
-                    *(float *)((char *)self + 0x172C) = 900.0f;
+                    self->unk172C = 900.0f;
                     break;
             }
             Spawner_spawnChild(self);
@@ -108,7 +108,7 @@ __attribute__((section(".text.func_00242880"))) void func_00242880(cEm00 *self)
             if (moveMotion(self)) {
                 float fv = *(float *)((int)self->pos + 4);
                 self->phase = 0x7F;
-                *(float *)((char *)self + 0x1738) = fv;
+                self->unk1738 = fv;
                 self->mode = 0;
                 self->step = 0;
                 self->stepArg = 0;

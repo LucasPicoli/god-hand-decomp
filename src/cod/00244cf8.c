@@ -28,7 +28,7 @@ __attribute__((section(".text.func_00244CF8"))) void func_00244CF8(cEm00 *self)
             self->step++;
         case 1:
             self->hitFlash = 2.0f;
-            *(unsigned char *)((char *)self + 0x617) = 1;
+            self->unk617 = 1;
             *(char *)((char *)self + 0x531) = -1;
             if ((*(int *)((char *)self + 0x1644) & 0x10008000) == 0) {
                 if (self->emFlags & 0x200000) {
@@ -54,7 +54,7 @@ __attribute__((section(".text.func_00244CF8"))) void func_00244CF8(cEm00 *self)
             if (self->emFlags & 0x20000000) {
                 self->step = 2;
             }
-            if (0.0f < *(float *)((char *)self + 0x16C0)) {
+            if (0.0f < self->slideTime) {
                 self->step = 2;
             }
             break;

@@ -17,8 +17,6 @@
 
 /* ee-2.9-991111 matched TU.  fp_hazard_rules: "libm,cmpfull".
  * newlib libm ef_asin.c -- __ieee754_asinf.  Donor: sce_crt_libm/ef_asin.o.
- * MATCH (exact), 924 B.  Emitted symbol: __ieee754_asinf.
- * Callees: func_003A19D8 (fabsf), __ieee754_sqrtf -- both landed.
  */
 /* newlib libm ef_asin.c -- __ieee754_asinf */
 

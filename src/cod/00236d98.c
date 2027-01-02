@@ -23,16 +23,16 @@ __attribute__((section(".text.func_0023A010"))) void func_0023A010(cEm00 *self)
             self->unk1864 = 0;
             p = EM_RES(self);
             func_002A8578(self, EM_RES_REC(p, 0x1054), EM_RES_REC(p, 0x1058), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
         case 1:
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *p;
                 char *q;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 q = s1 + 0x550;
                 VU0_VADD_XYZ_IP(p, 0, q);
@@ -67,17 +67,17 @@ __attribute__((section(".text.func_00236D98"))) void func_00236D98(cEm00 *self)
             self->unk1864 = 0;
             p = EM_RES(self);
             func_002A8578(self, EM_RES_REC(p, 0x2EF8), EM_RES_REC(p, 0x2EFC), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
         case 1:
             self->objFlags |= 0x40000;
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *p;
                 char *q;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 q = s1 + 0x550;
                 VU0_VADD_XYZ_IP(p, 0, q);

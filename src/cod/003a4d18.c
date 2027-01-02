@@ -17,7 +17,6 @@
 
 /* ee-2.9-991111 matched TU.  fp_hazard_rules: "cmpfull"  (NOT "libm").
  * fdlibm sf_floor.c -- floorf.  Donor: sce_crt_libm/sf_floor.o :: floorf.
- * MATCH (exact), 228 B, verified by score_candidate.py from disk.
  */
 
 typedef union

@@ -1,9 +1,6 @@
 /* sn-2.95.3-136 */
 #include "godhand/BlackJack.h"
 
-#define BJ_ACE_EXTRA  10
-#define BJ_BUST       21
-
 /* Total of hand B: number cards count their value, faces 10 and aces 1, and
  * the last ace counts 11 when that doesn't go over 21. */
 __attribute__((section(".text.func_001D47E8")))

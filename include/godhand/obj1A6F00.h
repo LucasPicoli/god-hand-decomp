@@ -24,7 +24,7 @@ typedef char Obj1A6F00_chk_prevZ[((int)&((Obj1A6F00 *)0)->prevZ == 0x6C4) ? 1 : 
 typedef char Obj1A6F00_chk_unk748[((int)&((Obj1A6F00 *)0)->unk748 == 0x748) ? 1 : -1];
 typedef char Obj1A6F00_chk_unk768[((int)&((Obj1A6F00 *)0)->unk768 == 0x768) ? 1 : -1];
 
-/* For each of parts 1 to 31 that exists, move its anchor's z (see 001a6fb0.c). */
+/* For each of parts 1 to 31 that exists, move its anchor's z (see 001a6fb0.cc). */
 void func_001A6FB0(Obj1A6F00 *self);
 
 #endif /* GODHAND_OBJ1A6F00_H */

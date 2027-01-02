@@ -9,9 +9,6 @@ extern int cRoomSave_clearEmDeadFlag(void *a0, int a1);
 extern void cEmSetParam_setEm(void *a0, int a1);
 extern void cEmWrap_StartAction(cEmWrap *a0);
 
-/* Step 0 advances the phase through its address: as a field store, gcc schedules it
- * apart from the D_00568240 update and the code changes. */
-#define COLISEUM_PHASE(self)  (*(int *)((char *)(self) + 0xB94))
 
 static inline void spawnEm(ColiseumBattle *self, char *buf, int id)
 {
@@ -38,7 +35,7 @@ void func_001F20F8(ColiseumBattle *self)
         ColiseumBattle_DefeatAllEnemies(self);
         D_00568240.flags |= 6;
         self->phaseTimer = 45;
-        COLISEUM_PHASE(self) += 1;
+        self->phase += 1;
         break;
     case 1:
         if (self->downNum >= self->ring.unk0A)

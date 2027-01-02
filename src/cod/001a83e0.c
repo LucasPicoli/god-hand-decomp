@@ -4,11 +4,11 @@
 /* sn-2.95.3-136 matched TU. */
 
 
-typedef struct Blob {
+typedef struct Blob_1A83E0 {
     int w[24];
-} Blob;
+} Blob_1A83E0;
 
-extern Blob D_00427758;
+extern Blob_1A83E0 D_00427758;
 
 __attribute__((section(".text.func_001A83E0")))
 int func_001A83E0(void *a0)
@@ -43,7 +43,7 @@ int func_001A83E0(void *a0)
     f[13] = 0.0f;
     f[14] = 0.0f;
     pd[3] = 1.0f;
-    *(Blob *)&f[16] = D_00427758;
+    *(Blob_1A83E0 *)&f[16] = D_00427758;
     p80 = s0 + 0x80;
     r = func_0012EAD8(&D_005CAE50, s0, p80, &f[8], &f[12], &f[4], &f[16], &f[20],
                       &f[24], &f[28], &f[32], &f[36]);

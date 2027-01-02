@@ -4,7 +4,7 @@ typedef struct {
     short delta;
     short index;
     void *(*fn)(char *self, void *desired, int boff, void *objptr, void *subtype, void *subptr);
-} VtEntry;
+} VtEntry_31EF18;
 
 extern int type_info___eq(void *a, void *b);
 
@@ -12,11 +12,11 @@ __attribute__((section(".text.__si_type_info_dcast")))
 void *__si_type_info_dcast(char *self, void *desired, int boff, void *objptr, void *subtype, void *subptr)
 {
     char *base;
-    VtEntry *e;
+    VtEntry_31EF18 *e;
 
     if (type_info___eq(self, desired))
         return objptr;
     base = *(char **)(self + 8);
-    e = (VtEntry *)(*(char **)(base + 4) + 0x10);
+    e = (VtEntry_31EF18 *)(*(char **)(base + 4) + 0x10);
     return e->fn(base + e->delta, desired, boff, objptr, subtype, subptr);
 }

@@ -192,15 +192,6 @@ void func_00117F78(void *a0)
 
 
 
-static inline void cpy3(float *d, float *s)
-{
-    if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
-    }
-}
-
 /* Switch the camera to the normal zoom-out pose: take the pose in `src`, or
  * the player with the default offsets (two sets, picked by the stage state),
  * make it the current pose, restart the wait counters and place the camera. */

@@ -4,27 +4,6 @@
 
 extern int func_003B7400(int id, int time, void *handler, void *arg);   /* iSetTimerHandler */
 
-static __inline__ Alarm *AllocAlarm(void)
-{
-    Alarm *p;
-
-    p = D_00784040;
-    if (p != 0) {
-        D_00784040 = p->next;
-    }
-    return p;
-}
-
-static __inline__ void FreeAlarm(volatile Alarm *p)
-{
-    Alarm *old;
-
-    old = D_00784040;
-    D_00784040 = (Alarm *)p;
-    p->next = old;
-    p->id = 0;
-}
-
 __attribute__((section(".text.iSetTimerAlarm")))
 int iSetTimerAlarm(int time, void *fn, void *common)
 {

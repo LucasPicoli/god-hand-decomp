@@ -9,8 +9,6 @@
 
 #define SYS_FLAG_DOOR_STEP  0x2000000   /* D_00747A84: the door step is running */
 #define SYS_MODE_KEEP_MESS  0x100       /* D_00747A24: keep the open messages once */
-#define DOOR_FADE_WHITE     0x1
-#define DOOR_FADE_BLACK     0x2
 #define DOOR_FADE_TIME      30
 #define STAGE_NOPLAYER      0x20
 

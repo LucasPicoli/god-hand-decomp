@@ -13,10 +13,8 @@
  * ====================================================
  */
 
-/* LANE X1 repair, wave 18.
- * CAUSE: the literal FLT_MAX-as-double emits a TU-local .rodata copy;
- *          retail reads it from D_0045EA80 inside the split rodata blob.
- * REPAIR: LANDING KEY extern_double: ["D_0045EA80"]. The C is unchanged. */
+/* Retail reads FLT_MAX as a double from D_0045EA80 in its rodata; the unit's
+ * extern_double setting names it, so the TU emits no copy of its own. */
 #include "godhand/globals.h"
 #include "godhand/newlibMath.h"
 /* newlib fdlibm wf_exp.c -- expf */

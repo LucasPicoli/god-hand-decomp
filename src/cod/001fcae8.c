@@ -117,8 +117,8 @@ int cDamageNode_attachCylinder(cDamageNode *self, int group, const struct cMatri
 
 #define MODE_NUM  2
 
-typedef struct { char b[0x10]; } ModeTbl;
-extern ModeTbl D_00448C68;              /* the two entries */
+typedef struct { char b[0x10]; } ModeTbl_1FCAE8;
+extern ModeTbl_1FCAE8 D_00448C68;              /* the two entries */
 
 /* Phase tick: call the handler the current phase's table entry names (a method table entry, or an inline handler for a negative index), then run the shared post step. A phase of 2 or more resets to 0 first. */
 __attribute__((section(".text.cOmBase_tickPhaseTable288570")))
@@ -130,7 +130,7 @@ void cOmBase_tickPhaseTable288570(cOmBase *self)
     int f0;
     int type; int arg; int (*fp)(int); long entry;
 
-    *(ModeTbl *)tbl = D_00448C68;
+    *(ModeTbl_1FCAE8 *)tbl = D_00448C68;
     if (self->phase >= MODE_NUM) {
         self->phase = 0;
     }

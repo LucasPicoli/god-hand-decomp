@@ -1,14 +1,14 @@
 #include "godhand/cCoreSave.h"
 
-extern int func_003069A8(int a0, unsigned int a1, int *a2);
+extern int func_003069A8(int data, unsigned int index, int *out);
 
 __attribute__((section(".text.func_00306A08")))
-int func_00306A08(char *a0, unsigned int a1, int *a2)
+int func_00306A08(char *data, unsigned int index, int *out)
 {
-    *a2 = 0;
-    a0 = a0 + *(int *)(a0 + 0xC);
-    if (a1 >= *(unsigned int *)(a0 + 4))
+    *out = 0;
+    data = data + *(int *)(data + 0xC);
+    if (index >= *(unsigned int *)(data + 4))
         return 0;
-    a1 = func_003069A8((int)a0, a1, a2);
-    return a1;
+    index = func_003069A8((int)data, index, out);
+    return index;
 }

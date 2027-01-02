@@ -13,7 +13,7 @@
 __attribute__((section(".text.func_0026E588")))
 int func_0026E588(void *a0) {
     cEm00 *s0 = a0;
-    if (0.0f < *(float *)((char *)s0 + 0x16C0)) return 0;
+    if (0.0f < s0->slideTime) return 0;
     if (*(int *)((char *)s0 + 0x1644) & 0x40000000) return 0;
     switch (s0->emNo) {
     case 0x208: case 0x209: case 0x20B: case 0x20E: case 0x211:
@@ -25,15 +25,15 @@ int func_0026E588(void *a0) {
     case 0x278: case 0x279: case 0x27E:
         return 0;
     }
-    if (*(float *)((char *)s0 + 0x618) < 16.0f) return 0;
-    if (*(int *)((char *)s0 + 0x16EC) > 0) return 0;
+    if (s0->playerDist < 16.0f) return 0;
+    if (s0->unk16EC > 0) return 0;
     {
         cVec *vec = &s0->keepPos;
         cGameObj *r = Getplayer();
         float mag = capVu0MagnitudeSqXZ(&vec->x, &r->pos->x);
         float sq = s0->keepLength;
         if (mag < sq * sq) return 0;
-        *(int *)((char *)s0 + 0x16D0) &= 0xFFFFFFFD;
+        s0->emFlags &= 0xFFFFFFFD;
         cEm00_setGoto(s0, vec, 6, 0, 450.0f);
         *(char *)((char *)s0 + 0x2F7) = 0;
         *(char *)((char *)s0 + 0x2F4) = 0;

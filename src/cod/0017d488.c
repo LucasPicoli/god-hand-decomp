@@ -13,8 +13,6 @@ extern void cOmDoor_setObjCollision(void *self);
 
 /* func_001BBF68 stays undeclared on purpose: an implicit int declaration keeps retail's jal slot store. */
 
-#define DOOR_FLAG_BOX  0x2
-
 /* Set up a door object: 1 life (0x548, 0x54A), a 1.75 by 3.1 by 0.2 box kept
  * at 0x610, its collision object, a body at 0x650 and flag bit 1 in 0x5B8.
  * Returns 1. */

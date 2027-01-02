@@ -14,7 +14,6 @@ extern void func_002BF800(ScenarioStep *step);
 extern void Obj0000_Set_D_00747A80_Field_70_2BF780(ScenarioStep *step);
 extern int func_001FFF30(void *door, unsigned short room, float *pos, unsigned char a3, float angle, int t0, unsigned char t1);
 
-#define SYS_STEP_HOLD 0x40000000
 
 __attribute__((section(".text.ScenarioStep_runJumpKind")))
 void ScenarioStep_runJumpKind(ScenarioStep *step)

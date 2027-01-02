@@ -75,7 +75,7 @@ __attribute__((section(".text.func_00247320"))) void func_00247320(cEm00 *self)
             if ((self->emFlags & 0x20000000) != 0) {
                 self->step = 4;
             }
-            if (0.0f < *(float *)((char *)self + 0x16C0)) {
+            if (0.0f < self->slideTime) {
                 self->step = 4;
             }
             break;

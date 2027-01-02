@@ -13,19 +13,6 @@ extern int cGameObj_isClip();
 extern void func_0031EEC8(void *a, void *b);
 extern void SetField_0_4_8_31EEA8(void *a, void *b, void *c);
 
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : func_002BAE68
- * TRUE ENTRY      : 0x002BAE68
- * head bytes      : 8 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_002BAE68 = 0x002BAE68; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 2 words.
- * Land it after the boundary moves.
- */
-
 __attribute__((section(".text.func_002BAE68")))
 void func_002BAE68(void *a0, int a1) {
     *(unsigned char **)((char *)a0 + 0x18) = D_0044BAB0;
@@ -33,19 +20,6 @@ void func_002BAE68(void *a0, int a1) {
         __builtin_delete(a0);
     }
 }
-
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : func_002D9F30
- * TRUE ENTRY      : 0x002D9F30
- * head bytes      : 8 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_002D9F30 = 0x002D9F30; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 2 words.
- * Land it after the boundary moves.
- */
 
 __attribute__((section(".text.func_002D9F30")))
 void func_002D9F30(void *a0, int a1) {
@@ -69,19 +43,6 @@ void func_00143558(cCockPrintData *self) {
     cIDBase_initialize(&self->base2, 1, 0x18);
 }
 
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : func_001B80C0
- * TRUE ENTRY      : 0x001B80C0
- * head bytes      : 16 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_001B80C0 = 0x001B80C0; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 4 words.
- * Land it after the boundary moves.
- */
-
 __attribute__((section(".text.func_001B80C0")))
 int func_001B80C0(void *a0) {
     if (D_00747A80 & 0x20000000) {
@@ -100,19 +61,6 @@ void func_0013D048(cCockEmBar *self) {
     cIDBase_initialize(&self->part[1].base, 1, 0x1C);
 }
 
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : func_0013C220
- * TRUE ENTRY      : 0x0013C220
- * head bytes      : 8 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_0013C220 = 0x0013C220; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 2 words.
- * Land it after the boundary moves.
- */
-
 __attribute__((section(".text.func_0013C220")))
 void func_0013C220(cCockAlert *self) {
     unsigned short i;
@@ -124,19 +72,6 @@ void func_0013C220(cCockAlert *self) {
         i = i + 1;
     } while (i < COCKALERT_ENT_NUM);
 }
-
-/* LANE K3, wave 18 -- DEAD-HEAD boundary class.
- * declared symbol : func_001342B8
- * TRUE ENTRY      : 0x001342B8
- * head bytes      : 8 (dead words in front of the true entry)
- * compiler        : sn-2.95.3-136
- * extra keys      : none
- * symbol_addrs    : func_001342B8 = 0x001342B8; // type:func
- *
- * Byte-exact over the TRUE span only.  score_candidate compares the
- * DECLARED span and reports a clean length miss of 2 words.
- * Land it after the boundary moves.
- */
 
 __attribute__((section(".text.func_001342B8")))
 int *func_001342B8(void) {

@@ -4,7 +4,6 @@
 #include "godhand/cSnd.h"
 
 
-#define DEAL_FRAMES 20
 #define DEALER_HIT_MAX 0x10
 
 /* Deal the dealer's hand B one card at a time while its total stays under 17. */

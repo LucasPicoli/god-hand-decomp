@@ -5,7 +5,6 @@
 /* sn-2.95.3-136 */
 
 #define SPHERE_RADIUS    0.5f
-#define CHILD_FIRST      1
 #define CHILD_END        6          /* children below this index get their flags set */
 
 /* Set the object up: one hit point, a damage-take unit with a 0.5 sphere half a unit up, mesh layers 0 (shown) and

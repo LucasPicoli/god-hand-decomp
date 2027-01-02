@@ -40,7 +40,7 @@ __attribute__((section(".text.func_002426A0"))) void func_002426A0(cEm00 *self)
             moveMotion(self);
             cObjBase_addNullSpeed_Rotation((cObjBase *)self, one);
             cObjBase_addNullSpeed((cObjBase *)self, one);
-            if (0.0f < *(float *)((char *)self + 0x16C0)) {
+            if (0.0f < self->slideTime) {
                 func_002705D8(self);
             }
             if ((self->emFlags & 0x20000000) != 0) {
