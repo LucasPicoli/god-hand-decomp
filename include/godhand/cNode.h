@@ -48,6 +48,8 @@ typedef char cNode_vt_check[(int)&((cNode *)0)->vt == 0xF0 ? 1 : -1];
  * setLocalTranslation__5cNodeRC4cVec. */
 void cNode_setLocalScale(cNode *self, const cVec *v);
 void cNode_setLocalTranslation(cNode *self, const cVec *v);
+/* Brings the node's world matrix up to date, its parents' first (001de7c8.c). */
+void cNode_updateWorldMatrix(cNode *self);
 /* The node's local translation, all four components (002e7750.cc). */
 cVec func_002B6310(cNode *self);
 /* *out = the node's local scale, all four components. Returns out. */

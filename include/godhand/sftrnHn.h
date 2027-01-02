@@ -15,8 +15,9 @@
 
 typedef struct SftrnHn {
     int used;                           /* 0x000 */
-    int unk04;                          /* 0x004 1 stops the output */
-    int unk08;                          /* 0x008 set while the output is running */
+    /* unsigned: sftst_DebWrite reads both with lwu (0x35CD68, 0x35CD6C) */
+    unsigned int unk04;                 /* 0x004 1 stops the output */
+    unsigned int unk08;                         /* 0x008 set while the output is running */
     int one0C;                          /* 0x00C */
     int cnt10;                          /* 0x010 */
     int histPos;                        /* 0x014 */
@@ -56,7 +57,9 @@ extern void Obj35C0_SetField10_IfPositive_C528(SftrnHn *tst, int n);
 extern int sftst_UpdateMovAve(SftrnHn *hn, int diff);
 /* Take adj off the history. */
 extern void sftst_ModifyHist(SftrnHn *hn, int adj);
+/* Add a line with the handle's numbers to the debug log (0035cc80.c). */
 extern void sftst_DebWrite(SftrnHn *hn);
+extern char D_00459AA8[];              /* the line's format */
 /* Turn the stream stamp in and the clock stamp ref into the output stamp out. */
 extern void SFTST_Calc(SftrnHn *hn, SftimStamp *in, SftimStamp *ref, SftimStamp *out);
 

@@ -36,7 +36,8 @@ typedef struct cOmWeapon {
     cVec vel;                               /* 0x640 launch velocity */
     struct cDamageGive *give;               /* 0x650 the thrown weapon's hit volume */
     int giveNode;                           /* 0x654 its collision node id */
-    char unk658[0x8];
+    struct cDamageGive *give2;              /* 0x658 a second hit volume (0x1CD6CC) */
+    char unk65C[0x4];
     float life;                             /* 0x660 frames left before a dropped weapon breaks */
     unsigned char unk664;                   /* 0x664 */
     unsigned char unk665;                   /* 0x665 */

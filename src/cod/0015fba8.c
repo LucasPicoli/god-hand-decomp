@@ -13,7 +13,6 @@ extern void func_002C3818(int);
 extern void func_002AF028(int);
 extern void TransEsp(void);
 extern void func_00160B90(int);
-extern void func_002BECB0(void *, long);
 extern unsigned char D_0071B940[];
 extern unsigned char D_00741940[];
 extern unsigned char D_00741960[];

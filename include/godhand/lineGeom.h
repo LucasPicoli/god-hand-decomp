@@ -36,13 +36,18 @@ float LengthPositionToGivenLine(const cVec *a0, const cVec *a1, const cVec *a2,
 /* Which side of the line a-b the point c lies on in the x,y plane: 1 left,
  * -1 right, 0 on the line. */
 int chack_point_line(const cVec *a, const cVec *b, const cVec *c);
-/* *out = e1 x (e1 x e2), e1 = b - a, e2 = c - a: the in-plane direction across
- * the edge a-b of triangle a, b, c; returns out. */
-cVec *Triangle_edgePerp(cVec *out, cVec *a, cVec *b, cVec *c);
+/* e1 x (e1 x e2), e1 = b - a, e2 = c - a: the in-plane direction across the edge a-b of
+ * triangle a, b, c. This and func_00156BE8 return the vector by value: func_00156BE8 builds its
+ * sum on the stack, then copies it to the address in $a0 (0x156D2C to 0x156D34). With an out
+ * pointer, 9 words of func_002A74E0's 496 differ (0x2A7B60 to 0x2A7BA8). */
+cVec Triangle_edgePerp(cVec *a, cVec *b, cVec *c);
 /* The dot product of a0 - a2 with Triangle_edgePerp's direction, made unit. */
 float func_00156AC0(cVec *a0, cVec *a1, cVec *a2);
-/* *a0 = a3 + unit(a4 - a3) * func_00156AC0(a1, a2, a3); returns a0. */
-cVec *func_00156BE8(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *a4);
+/* a3 + unit(a4 - a3) * func_00156AC0(a1, a2, a3). */
+cVec func_00156BE8(cVec *a1, cVec *a2, cVec *a3, const cVec *a4);
+/* The nearest points of the segments a0-a1 and a2-a3, to *onA (0x1369D4) and *onB (0x136A34);
+ * func_002ADC70 takes their difference (0x2ADD5C). The names are our guess. */
+void func_00136640(cVec *a0, cVec *a1, cVec *a2, cVec *a3, cVec *onA, cVec *onB);
 /* The distance from the point a2 to the segment a0-a1; the nearest point goes to *out when out
  * is not 0 (00157220.c). */
 float GetDistCalcPointSegment(void *a0, void *a1, void *a2, float *out);

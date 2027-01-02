@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/motionSeq.h"
 #include "godhand/cRelSys.h"
 #include "godhand/cEmSetParam.h"
 #include "godhand/criStm.h"
@@ -20,24 +21,19 @@ extern void Slot2_hideLayerIds(Slot2 *self);
 extern void SetField214PtrThenInit_1B6F38(void *obj, void *arg);
 extern void func_002AEF98(void *pool);
 
-/* Room init of the placement list: unless the scenario is in its fixed mode, clear the 0x30 byte scratch area and reset the room number. */
+/* Room init of the placement list: unless the scenario is in its fixed mode, clear the two saved
+ * records and reset the actor id (0x295638 to 0x29564C). */
 
 #define SCENARIO_OFFSET_MODE   0x14     /* cScenario byte not yet named in the header */
 #define SYSFLAG_NO_ROOM_RESET  0x1000000
 
-/* The part of the placement object past cEmSetParam: a 0x30 byte scratch area. */
-typedef struct cEmSetParamRoom {
-    cEmSetParam head;
-    char scratch[0x30];                 /* 0x10 */
-} cEmSetParamRoom;
-
 __attribute__((section(".text.cEmSetParam_resetRoom")))
-void cEmSetParam_resetRoom(cEmSetParamRoom *self)
+void cEmSetParam_resetRoom(cEmSetParam *self)
 {
     if ((D_00747A24 & SYSFLAG_NO_ROOM_RESET) == 0) {
         if (*((unsigned char *)D_003C2F84 + SCENARIO_OFFSET_MODE) != 1) {
-            func_003A52F0(self->scratch, 0, sizeof(self->scratch));
-            self->head.unk04 = 0xFFFF;
+            func_003A52F0(self->saved, 0, sizeof(self->saved));
+            self->unk04 = 0xFFFF;
         }
     }
 }
@@ -59,10 +55,6 @@ void Slot2_showMarkLayers(Slot2 *self, int all)
 }
 
 /* Read a 12 byte sound effect record: zeroed unless `valid` is 1, in which case it is copied from `src`. Returned by value. */
-typedef struct MotionSeData {
-    char b[12];
-} MotionSeData;
-
 __attribute__((section(".text.Motion_seq_readSeData")))
 MotionSeData Motion_seq_readSeData(const void *src, unsigned char valid)
 {

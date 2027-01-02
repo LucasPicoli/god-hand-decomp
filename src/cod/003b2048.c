@@ -1,3 +1,12 @@
-/* func_003B2048 — auto-decoded leaf. sn-2.95.3-136. */
+/* sn-2.95.3-136 matched TU. */
+#include "godhand/sif.h"
+
+/* The handler of SIF command 0x80000000: pkt gives the IOP's command buffer. */
 __attribute__((section(".text.func_003B2048")))
-int func_003B2048(void*a0,void*a1){ int v0=*(int*)((char*)a0+0x10); *(int*)((char*)a1+0x8)=v0; return v0; }
+void func_003B2048(void *pkt, void *data)
+{
+    SifInitPkt *p = pkt;
+    SifCmdData *cmd = data;
+
+    cmd->iopbuf = p->buf;
+}

@@ -16,8 +16,8 @@ int func_00318540(cGameObj *a0) {
     *(char*)((char*)a0+0x2F5) = 0;
     *(char*)((char*)a0+0x2F6) = 0;
     *(char*)((char*)a0+0x2F7) = 0;
-    a0->unk4D0 = 0;
-    *(int*)((char*)a0+0x4D4) = 0;
+    a0->route[0] = 0;
+    a0->route[1] = 0;
     return 1;
 }
 

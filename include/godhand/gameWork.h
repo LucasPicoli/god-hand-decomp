@@ -93,7 +93,8 @@ typedef struct GameWork {
     int unk580;                 /* 0x580 */
     int flags;                  /* 0x584 GAMEWORK_* */
     int unk588;                 /* 0x588 bit 0x800000 makes a room start reload the player
-                                 * model (0x2A60A8) */
+                                 * model (0x2A60A8); items 0x3CA to 0x3CD set 0x08000000 to
+                                 * 0x01000000 (0x1C1820, 0x1C1870, 0x1C18C0, 0x1C1910) */
     int unk58C;                 /* 0x58C D_00747A2C, GameSys.unk00 */
     /* 0x590, also read as D_00747A30: 0x2 mutes cSnd_SeCallGlobal, 0x800 turns off
      * the big hit effects (cEmManage_setBigHitEff, func_00271810), and 0x400 is
@@ -134,7 +135,9 @@ typedef struct GameWork {
     float frameRand;            /* 0x604 a random float in [-1, 1), new each frame (0x30B020) */
     char pad608[0x60C - 0x608];
     int bgColor;                /* 0x60C background fill colour, r | g << 8 | b << 16 */
-    char pad610[0x620 - 0x610];
+    int unk610;                 /* 0x610 the actor id of the item being taken, or 0xFFFF, when
+                                 * another can be (0x1C0BEC, 0x1C1A68) */
+    char pad614[0x620 - 0x614];
 } GameWork;                     /* 0x620 */
 typedef char GameWork_effData_check[(int)&((GameWork *)0)->effData == 0x550 ? 1 : -1];
 typedef char GameWork_frameStep_check[(int)&((GameWork *)0)->frameStep == 0x55C ? 1 : -1];

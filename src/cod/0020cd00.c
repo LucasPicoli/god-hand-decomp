@@ -6,11 +6,7 @@
 #include "godhand/cEm00Fn.h"
 #include "godhand/rand.h"
 
-#define EMFLAG2_ALWAYS_COUNTER  0x4000000
-#define EMMOVE_NO_COUNTER       0x100
 #define COUNTER_TURN_MAX        2.3561945f
-#define PHASE_COUNTER           0x0A
-#define PHASE_TWIN_COUNTER      0x12
 
 static __inline__ int Em_rollCounter(cEm00 *self, int kind)
 {
@@ -102,7 +98,7 @@ static __inline__ int Em_rollCounter(cEm00 *self, int kind)
             }
             break;
         }
-        if (self->emFlags2 & EMFLAG2_ALWAYS_COUNTER) {
+        if (self->emFlags2 & CEM00_FLAG2_ALWAYS_COUNTER) {
             ok = 1;
         }
         break;
@@ -136,7 +132,7 @@ static __inline__ int Em_rollCounter(cEm00 *self, int kind)
             }
             break;
         }
-        if (self->emFlags2 & EMFLAG2_ALWAYS_COUNTER) {
+        if (self->emFlags2 & CEM00_FLAG2_ALWAYS_COUNTER) {
             ok = 1;
         }
         break;
@@ -153,16 +149,6 @@ static __inline__ int Em_rollCounter(cEm00 *self, int kind)
     return ok;
 }
 
-static __inline__ void Em_restoreCounterVital(cEm00 *self)
-{
-    int cv = self->counterVital;
-    if (cv >= self->hpMax) {
-        self->hp = self->hpMax;
-    } else {
-        self->hp = cv;
-    }
-}
-
 /* Check whether the enemy counters the current hit: returns 0 if blocked by
  * state, flags, the turn angle (unk760 above COUNTER_TURN_MAX) or a random
  * roll, otherwise restores counter HP, switches to the counter phase and
@@ -174,7 +160,7 @@ int func_0020CD00(cEm00 *self)
     cGameObj *player = Getplayer();
     unsigned short move;
 
-    if (!(self->emFlags2 & EMFLAG2_ALWAYS_COUNTER)) {
+    if (!(self->emFlags2 & CEM00_FLAG2_ALWAYS_COUNTER)) {
         if (D_005CB000.mode != 0) {
             return 0;
         }
@@ -186,7 +172,7 @@ int func_0020CD00(cEm00 *self)
         return 0;
     }
     move = self->seqFlags;
-    if (move & EMMOVE_NO_COUNTER) {
+    if (move & CEM00_SEQ_NO_COUNTER) {
         return 0;
     }
     if (self->counterVital <= 0) {
@@ -226,7 +212,7 @@ int func_0020CD00(cEm00 *self)
             self->hitSeSlot = -1;
             self->hitSeKey = 0;
             self->mode = 0;
-            self->phase = PHASE_COUNTER;
+            self->phase = CEM00_PHASE_HIT_COUNTER;
             self->step = 0;
             self->stepArg = 0;
             return 1;
@@ -240,7 +226,7 @@ int func_0020CD00(cEm00 *self)
             self->hitSeSlot = -1;
             self->hitSeKey = 0;
             self->mode = 0;
-            self->phase = PHASE_TWIN_COUNTER;
+            self->phase = CEM00_PHASE_TWIN_COUNTER;
             self->step = 0;
             self->stepArg = 1;
             return 1;

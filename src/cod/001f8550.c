@@ -48,7 +48,7 @@ ret:
 
 __attribute__((section(".text.func_002ABC30")))
 void func_002ABC30(cIDBaseObj *self, cIDBaseEnt *ent) {
-    /* (char *): read by offset; in cIDBaseEnt 0x9C is unnamed and 0xA2 is only jit[1] */
+    /* (char *): read by offset; 0x9C is cIDBaseEnt.pathLen and 0xA2 jit[1], 0x6E below pathNum */
     char *p = (char *)ent;
     char *q = *(char **)(p + 0x1C);
     int n0 = *(short *)(q + 0x6C);

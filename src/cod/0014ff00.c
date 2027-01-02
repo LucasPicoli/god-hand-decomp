@@ -15,7 +15,6 @@
 #include "godhand/cEmSetParam.h"
 #include "godhand/classFADE.h"
 
-extern void func_002BECB0();
 extern void cGameObjSortEnt_unguardedLinearInsert();
 
 __attribute__((section(".text.func_0014FF00")))
@@ -313,10 +312,10 @@ void func_002A9210(cGameObjSortEnt *a0, cGameObjSortEnt *a1, int a2, int a3) {
 __attribute__((section(".text.cScenario_isOmBreak")))
 /* 1 when the object counts as broken: missing, named in the break list,
  * or flagged gone. */
-int cScenario_isOmBreak(cScenario *self, cOmBase *om)
+long cScenario_isOmBreak(cScenario *self, cOmBase *om)
 {
     long v;
-    int r;
+    long r;
     if (om == 0) {
         return 1;
     }

@@ -2,8 +2,8 @@
 #include "godhand/cSnd.h"
 #include "godhand/cOmBase.h"
 #include "godhand/rand.h"
+#include "godhand/cDamageUnit.h"
 
-extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
 
 /* sn-2.95.3-136 matched TU. */
 

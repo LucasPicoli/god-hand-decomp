@@ -17,8 +17,11 @@ typedef struct FilterGradient {
 } FilterGradient;
 
 typedef struct CFILTER_TAG {
-    char unk00000[0x140DC];
-    FilterGradient gradient[3];         /* 0x140DC one per gradient pass */
+    char unk00000[0x10018];
+    unsigned int bufIndex;              /* 0x10018 cleared and toggled by the passes (0x29DAC4) */
+    char unk1001C[0x140DC - 0x1001C];
+    FilterGradient gradient[4];         /* 0x140DC one per gradient pass; func_0029DA70 takes the
+                                         * last, at 0x14208 (0x29DAD4) */
 } CFILTER_TAG;
 
 /* The filter's work buffer, in 64-word blocks; FRAME takes it in 2048-word pages. */
@@ -34,7 +37,10 @@ extern int D_005A0780[];                /* the palette the gradient passes build
 void cFILTER_gif_tag_start(char *ctx, int eop, long regs);
 void cFILTER_gif_tag_end(char *ctx);
 void func_00299A28(char *ctx, int tbp, int *pal);
-/* The gradient pass func_0029E2C0 draws. */
+/* The same with one colour channel of the palette, chosen by mode (001d1aa8.c). */
+void func_00299BA0(char *ctx, int tbp, int *pal, int mode);
+/* The gradient passes func_0029DA70 and func_0029E2C0 draw. */
+void func_0029DA70(char *ctx);
 void func_0029E2C0(char *ctx);
 /* With fill set, every eighth palette entry is color. */
 void func_002A2ED0(FilterGradient *grad, int *pal, int fill, unsigned int color);

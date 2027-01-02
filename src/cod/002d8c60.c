@@ -9,7 +9,7 @@ void func_002D8C60(cWorldLight *self, int slot, float t)
 {
     cWorldLightPreset *to;
 
-    to = &D_00604700.preset[slot];
+    to = &D_00604700.stage.preset[slot];
     D_00604700.v30[0] += (to->v30[0] - D_00604700.v30[0]) * t;
     D_00604700.v30[1] += (to->v30[1] - D_00604700.v30[1]) * t;
     D_00604700.v30[2] += (to->v30[2] - D_00604700.v30[2]) * t;

@@ -103,7 +103,7 @@ void Trail_pushPosition(TrailObj *self)
     ScrollObj_advanceScroll((cFxTrail *)self);  /* TrailObj is this unit's view of the trail */
     for (i = self->count - 1; i > 0; i--)
         cVec_copy3(&self->trail[i], &self->trail[i - 1]);
-    StoreVecFromFieldB0_2B6160(&head, self);
+    head = StoreVecFromFieldB0_2B6160(self);
     cVec_copy3(self->trail, &head);
     if ((self->flags & FXTRAIL_USE_CAMERA) == 0) {
         for (i = 0; i < self->count - 1; i++)

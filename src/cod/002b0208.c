@@ -7,8 +7,6 @@
 #include "godhand/cMessDrawFontCode.h"
 extern int Obj0000_Get_D_003C23A4_By_Short_A1p2_2B1270(cMessDrawFont *self, unsigned short *text);
 
-extern void func_002A53A8(void *d, int w, float x, float y, float z);
-
 
 __attribute__((section(".text.func_002B0208")))
 void func_002B0208(cMessDrawFont *self, cMessDrawFrame *frame)

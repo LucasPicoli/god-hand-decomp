@@ -126,6 +126,19 @@ typedef struct DmaTag {
 
 extern int D_003C1180;                  /* screen width */
 extern int D_003C118C;                  /* screen height */
+
+/* Where the left and right edges of a screen *width pixels wide are in the GS window. The two are
+ * our guess: with the width read through its address, func_0015C410 and func_002FE0D8 form 0x800
+ * before they halve it, as retail does (0x15C750 to 0x15C764, 0x2FE7C8 to 0x2FE7D4). */
+static __inline__ int windowLeft(const int *width)
+{
+    return GS_WINDOW_CENTER - *width / 2;
+}
+
+static __inline__ int windowRight(const int *width)
+{
+    return GS_WINDOW_CENTER - *width / 2 + *width;
+}
 extern unsigned int D_003C11AC;         /* frame buffer base address, in 64-word blocks */
 extern int D_003C11A4;                  /* the work buffer's width */
 extern int D_003C11A8;                  /* the work buffer's height */

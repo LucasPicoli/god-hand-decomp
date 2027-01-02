@@ -207,6 +207,8 @@ extern M2vLibWork D_0076A590;
 
 /* The header parsers' helpers. calcHvSize and calcPictureCodingExt are
  * defined on int * (0033d198.c, 00323a00.c). */
+/* Does nothing but count (0036dce8.c). */
+extern void M2VHDEC_Init(void);
 extern void calcHvSize(int *s);
 extern void calcNumberOfFrameCentreOffsets(M2vSeq *s);
 extern void calcPictureCodingExt(int *a0);

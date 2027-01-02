@@ -5,8 +5,8 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cOmSub.h"
 #include "godhand/rand.h"
+#include "godhand/cDamageUnit.h"
 
-extern void cDamageUnit_SetDamageCollFlashActive(void *a0, int a1, short a2);
 
 
 

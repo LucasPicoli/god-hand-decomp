@@ -4,7 +4,6 @@
 #include "godhand/criStm.h"
 
 extern int func_00356C58(SftimHn *hn);
-extern int UTY_MulDiv(int a, int b, int c);
 extern void SFMPVF_EndRefFrm(SfdFrm *frm);
 void sfmpv_PeekNextPicUd(SjObj *sj, int *type, Sint8 **ext, int *extLen);
 extern int sfmpv_IsDefect(SftimHn *hn, int ptype);

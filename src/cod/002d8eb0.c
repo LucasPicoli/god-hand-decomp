@@ -21,13 +21,13 @@ cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self)
     if (self->flags & WORLDLIGHT_FLAG_FADING) {
         idx = self->fadeSlot;
     }
-    if (self->slot[idx] == 0) {
+    if (self->stage.slot[idx] == 0) {
         return 0;
     }
     if (self->areaTbl == 0) {
         return 0;
     }
-    if (self->slot[idx]->num == 0) {
+    if (self->stage.slot[idx]->num == 0) {
         return 0;
     }
     if (self->areaId == 0) {
@@ -35,15 +35,15 @@ cWorldLightSlotEnt *cWorldLight_getAreaFog(cWorldLight *self)
         return 0;
     }
     if (self->areaIdPrev == self->areaId) {
-        return &self->slot[idx]->ent[self->areaIdx];
+        return &self->stage.slot[idx]->ent[self->areaIdx];
     }
     self->areaIdPrev = self->areaId;
     for (i = 0; i < self->areaTbl->num; i++) {
         if (self->areaId == self->areaTbl->ent[i].id) {
-            for (j = 0; j < self->slot[idx]->num; j++) {
-                if (self->areaTbl->ent[i].id == self->slot[idx]->ent[j].id) {
+            for (j = 0; j < self->stage.slot[idx]->num; j++) {
+                if (self->areaTbl->ent[i].id == self->stage.slot[idx]->ent[j].id) {
                     self->areaIdx = j;
-                    return &self->slot[idx]->ent[j];
+                    return &self->stage.slot[idx]->ent[j];
                 }
             }
         }

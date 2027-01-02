@@ -21,7 +21,6 @@ extern void Slot2_updateLineMark2(Slot2 *a0);
 extern void Slot2_updateLineMark3(Slot2 *a0);
 extern void Slot2_blinkMarkSet(Slot2 *a0);
 extern void func_001E79E8(void *a0);
-extern void func_001E8830(void *a0);
 extern void func_001E6938(Slot2 *a0);
 
 /* Slot2 action-button handler: reset the slot's entity state, then run the

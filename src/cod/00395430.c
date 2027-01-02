@@ -7,19 +7,6 @@
 #include "godhand/gsStoreImage.h"
 #include "godhand/eeKernelFn.h"
 
-typedef struct {
-    sceGifTag giftag;           /* 0x00 */
-    u_long    bitbltbuf;        /* 0x10 */
-    long      bitbltbufaddr;    /* 0x18 */
-    u_long    trxpos;           /* 0x20 */
-    long      trxposaddr;       /* 0x28 */
-    u_long    trxreg;           /* 0x30 */
-    long      trxregaddr;       /* 0x38 */
-    u_long    trxdir;           /* 0x40 */
-    long      trxdiraddr;       /* 0x48 */
-    sceGifTag giftag2;          /* 0x50 */
-} sceGsLoadImage;
-
 __attribute__((section(".text.sceGsSetDefLoadImage")))
 int sceGsSetDefLoadImage(sceGsLoadImage *di, short dbp, short dbw, short dpsm,
                   short dsax, short dsay, short rrw, short rrh)

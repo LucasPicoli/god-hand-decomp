@@ -81,7 +81,7 @@ int cFxPartTrail_setup(cFxTrail *self, void *arg)
     FXPT_OFFSET(self)[1] = pp->offset[1] * 0.01f;
     FXPT_OFFSET(self)[2] = pp->offset[2] * 0.01f;
     FXPT_FADE(self) = 1.0f - pp->fadeIn;
-    StoreVecFromFieldB0_2B6160(&start, self);
+    start = StoreVecFromFieldB0_2B6160(self);
     func_002F6258(&start2, self, FXPT_OFFSET(self));
     for (i = 0; i < self->segNum; i++) {
         cVec_copy3(self->pts + i, &start);

@@ -1,4 +1,12 @@
-/* SFTIM_SetTimeFn — accessor recovered by the symbolic decoder. */
+/* cygnus-2.96 matched TU. */
+#include "godhand/sftim.h"
 
+/* Set clock kind of hn. */
 __attribute__((section(".text.SFTIM_SetTimeFn")))
-void SFTIM_SetTimeFn(void *a0, int a1, int a2) { *(int *)(((char *)a0 + (a2 << 2)) + 3376) = a1; }
+void SFTIM_SetTimeFn(SftimHn *hn, SftimTimeFn fn, int kind)
+{
+    /* With hn->tim.timeFn[kind], 2 words differ (of 4). */
+    SftimWork *tim = &hn->tim;
+
+    tim->timeFn[kind] = fn;
+}

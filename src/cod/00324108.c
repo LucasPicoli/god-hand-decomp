@@ -8,7 +8,6 @@
 extern int D_00455920;
 extern int D_00455950;
 extern void SFCON_UpdateConcatTime(void *, int);
-extern void SFTIM_InitTtu(void *, int);
 extern int func_0036C448;
 extern int D_00766CE8;
 extern void SFBUF_GetUoch(int a0, int a1, int a2, void *a3);
@@ -68,7 +67,7 @@ int sjmem_IsGetChunk(int a0, int a1, int a2, int *a3) {
 __attribute__((section(".text.sfmpv_ConcatSub")))
 int sfmpv_ConcatSub(void *a0) {
     void *s0 = a0;
-    char *s1 = (char *)s0 + 0xD30;
+    SftimWork *s1 = &((SftimHn *)s0)->tim;  /* cast: the handle is a void * here */
     int *s2 = *(int **)((char *)s0 + 0x1FC0);
     int a1;
     if (GetArrayElemA0C_35A1C8(s0, 6) == 0) {
@@ -81,11 +80,11 @@ int sfmpv_ConcatSub(void *a0) {
         SFCON_UpdateConcatTime(s0, a1);
         *(int *)((char *)s2 + 0x88) = *(int *)((char *)s2 + 0x88) + 1;
         if (SFMPVP_IsSceMpegUsed(s0) != 0) {
-            *(int *)(s1 + 0x160) = func_00356C58(s0) + 1;
+            s1->f160 = func_00356C58(s0) + 1;
         }
     }
-    SFTIM_InitTtu(s1 + 0x3C, 0x7FFFFFFF);
-    SFTIM_InitTtu(s1 + 0x68, -1);
+    SFTIM_InitTtu(&s1->rec[0], 0x7FFFFFFF);
+    SFTIM_InitTtu(&s1->rec[1], -1);
     *(int *)((char *)s2 + 0x78) = 0xC0;
     return 0;
 }
@@ -141,20 +140,20 @@ void adxf_ExecOne(AdxfObj *s) {
 }
 
 __attribute__((section(".text.SFCON_ReadTotSmplQue")))
-int SFCON_ReadTotSmplQue(int base, int *out1, int *out2)
+int SFCON_ReadTotSmplQue(SftimHn *hn, int *smpl, int *hz)
 {
     int local[4];
-    int *s0 = (int *)(base + 0xD30);
+    SftimWork *tim = &hn->tim;
     int s4;
 
     Thunk_func_0033B658(local);
-    if (s0[0x7D] - s0[0x7E] <= 0) {
-        *out1 = -1;
+    if (tim->smplWr - tim->smplRd <= 0) {
+        *smpl = -1;
         s4 = 0;
     } else {
-        *out2 = s0[0x7B];
-        *out1 = ((int *)base)[0x3CB + (s0[0x7E] % 32)];
-        s0[0x7E] = s0[0x7E] + 1;
+        *hz = tim->smplHz;
+        *smpl = hn->tim.totSmpl[tim->smplRd % SFTIM_SMPL_NUM];
+        tim->smplRd = tim->smplRd + 1;
         s4 = 1;
     }
     Thunk_func_0033B670(local);

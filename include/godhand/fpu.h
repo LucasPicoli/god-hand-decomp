@@ -73,8 +73,12 @@ static __inline__ float fpu_absInPlace(float x)
 
 /* dst = (float)n, moved and converted in dst's own register as one step (0x295540 to 0x295548 in
  * cEmSetParam_getSetDataPos). There the three results are in $f3, $f2 and $f0; with a separate
- * mtc1 and FPU_CVT_S_W they are not, and 10 words differ (of 47). */
-#define FPU_FROM_INT(dst, n) __asm__ volatile("mtc1 %1, %0\n\tcvt.s.w %0, %0" : "=f"(dst) : "r"(n))
+ * mtc1 and FPU_CVT_S_W they are not, and 10 words differ (of 47). "memory": after a
+ * conversion func_002F5788 loads its record pointer again (0x2F58E8), though nothing between the
+ * two loads (0x2F587C) can change it, so retail's step is one the compiler takes to write memory;
+ * without it 2 words differ there. */
+#define FPU_FROM_INT(dst, n) \
+    __asm__ volatile("mtc1 %1, %0\n\tcvt.s.w %0, %0" : "=f"(dst) : "r"(n) : "memory")
 
 /* mfc1 dst, src: the raw bits of an FPU register into an integer register (0x2953C0 in
  * cEmSetParam_updateSetDataPos). */

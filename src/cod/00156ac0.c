@@ -1,59 +1,16 @@
 /* sn-2.95.3-136 matched TU. */
-
-/* sn-2.95.3-136 matched TU. */
-
-
-
-
 #include "godhand/lineGeom.h"
-#include "godhand/vu0.h"
+#include "godhand/cVec.h"
 #include "godhand/sceVu0.h"
 
 __attribute__((section(".text.func_00156AC0")))
-float func_00156AC0(cVec *a0, cVec *a1, cVec *a2) {
-    char buf[0x30] __attribute__((aligned(16)));
-    float len;
-    float dp;
-    float *s;
+float func_00156AC0(cVec *a0, cVec *a1, cVec *a2)
+{
+    cVec perp;
+    CVEC_TEMPS;
 
-    Triangle_edgePerp((cVec *)buf, a0, a1, a2);
-    s = (float *)(buf + 0x10);
-    VU0_SQC2_VF0(buf, 0x20);
-    len = Tramp_001F7DF8_00101E28(buf);
-    if (len > 0.0f) {
-        float inv = 1.0f / len;
-
-        *(float *)(buf + 0x2C) = *(float *)(buf + 0xC);
-        *(float *)(buf + 0x20) = *(float *)(buf + 0x0) * inv;
-        *(float *)(buf + 0x24) = *(float *)(buf + 0x4) * inv;
-        *(float *)(buf + 0x28) = *(float *)(buf + 0x8) * inv;
-    }
-    VU0_LQC2(4, buf + 0x20, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-    {
-        float *d = (float *)(buf + 0x0);
-
-        if (d != s) {
-            float x = *(float *)(buf + 0x10);
-            float y = *(float *)(buf + 0x14);
-            float z = *(float *)(buf + 0x18);
-
-            *(float *)(buf + 0x0) = x;
-            *(float *)(buf + 0x4) = y;
-            *(float *)(buf + 0x8) = z;
-        }
-    }
-
-    VU0_SQC2_VF0(buf, 0x20);
-    VU0_LQC2(4, a0, 0x0);
-    VU0_LQC2(5, a2, 0x0);
-    VU0_VSUB_XYZ(4, 4, 5);
-    VU0_SQC2(4, buf, 0x20);
-    VU0_LQC2(4, buf + 0x20, 0x0);
-    VU0_SQC2(4, buf, 0x10);
-
-    dp = *(float *)(buf + 0x0) * *(float *)(buf + 0x10)
-       + *(float *)(buf + 0x4) * *(float *)(buf + 0x14)
-       + *(float *)(buf + 0x8) * *(float *)(buf + 0x18);
-    return dp;
+    perp = Triangle_edgePerp(a0, a1, a2);
+    CVEC_SET_UNIT(perp, &perp);
+    CVEC_SUB(a0, a2);
+    return perp.x * ret_.x + perp.y * ret_.y + perp.z * ret_.z;
 }

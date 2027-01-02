@@ -397,6 +397,9 @@ void cDamageUnit_SetDamageCollActive(cDamageUnit *self, int active);
 
 /* Moves the hit volume of every node of the unit by offset. */
 void cDamageUnit_SetDamageCollOffset(cDamageUnit *self, const cVec *offset);
+/* Sets or clears bit 2 of each node's shape flags by active and stores val in the node
+ * (00151630.c). */
+void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
 /* Calls the method at offset 0x38 of the table at 0x100 of every node's shape
  * with arg (001fd530.c); cEm00_armAttackGive passes the volume's scale. */

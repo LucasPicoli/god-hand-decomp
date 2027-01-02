@@ -11,7 +11,6 @@
  * them from the spawn record. */
 typedef struct EspLight {
     EspAnim anim;                       /* 0x000 */
-    char unk254[0x2B0 - 0x254];
     unsigned short state;               /* 0x2B0 */
     unsigned short lightId;             /* 0x2B2 */
     int lightKey;                       /* 0x2B4 */

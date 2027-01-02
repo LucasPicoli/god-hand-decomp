@@ -6,8 +6,6 @@
 #include "godhand/roomStart.h"
 #include "godhand/cObj21C0.h"
 
-extern void func_002D9D48(void *a0, int a1);
-
 /* Game level 1..5 from the level points. Level 4 is never reported: a
  * player past the third threshold is shown as level 5. */
 __attribute__((section(".text.cCoreSave_getGameLevel")))

@@ -907,7 +907,7 @@ void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0(cIDObj *self) {
 }
 
 __attribute__((section(".text.Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0")))
-void Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0(void) {
+void Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0(cActionButton *self) {
     cCockActButton *rec = &Cockpit->actButton;
 
     rec->active = rec->active & 0xFE;

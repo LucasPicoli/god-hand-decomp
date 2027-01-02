@@ -62,6 +62,6 @@ int func_0028EBF0(cGameObj *self, SET_EM_DATA *data, void *parent)
     em->texFlags |= 0x08000000;
     em->effNo = -1;
     em->effArg = 2;
-    *(float *)&em->unk3A0[8] = 1.0f;
+    em->seqRate = 1.0f;
     return 1;
 }

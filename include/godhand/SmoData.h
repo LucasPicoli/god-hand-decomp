@@ -22,4 +22,7 @@ typedef struct SmoReader {
     unsigned int *body;                 /* 0x4 first word after the header */
 } SmoReader;
 
+/* Bind a data block to the reader: 1 when it is valid and not empty, else 0 (001c3c58.c). */
+int SmoReader_bind(SmoReader *rd, SmoHeader *hdr);
+
 #endif

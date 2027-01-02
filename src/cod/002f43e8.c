@@ -41,7 +41,7 @@ int cFxModel_setup(FxModelNode *self, cEffectParam *param)
     self->flags &= ~FXMODEL_F_BIT30;
     {
         FxModelObj *m = self->model;
-        StoreVecFromFieldB0_2B6160(&a, self);
+        a = StoreVecFromFieldB0_2B6160(self);
         cVec_copy3(m->pos, &a);
     }
     CopyVec16From20_B62E0(&a, &self->base);

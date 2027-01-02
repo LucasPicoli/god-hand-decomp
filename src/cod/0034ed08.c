@@ -15,7 +15,7 @@ int sfmps_CopyVideo(SftimHn *hn, int t, char *data, int len, long pts)
 
     if (GetArrayElemA0C_35A1C8(hn, 5) == 0) return 1;
     sub = &hn->ch;
-    mv = sub->sjTbl;
+    mv = (SfdSjTbl *)sub->sjTbl;
     if (mv->playVch == -1) {
         mv->playVch = sfmps_AutoVchPlay(hn, t);
     }

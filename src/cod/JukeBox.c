@@ -7,8 +7,8 @@
 #include "godhand/cScenario.h"
 #include "godhand/classFADE.h"
 #include "godhand/player.h"
+#include "godhand/pl00Fn.h"
 
-extern void pl00_reset(void *p);
 extern void func_001F6B78(void *p, int a);
 extern void func_001F6C40(void *p, int a);
 extern int JukeBox_Load(void *p);

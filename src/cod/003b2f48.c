@@ -3,8 +3,6 @@
 #include "godhand/eeKernel.h"
 #include "godhand/sif.h"
 
-extern int   DeleteSema(int id);
-
 __attribute__((section(".text.sceSifBindRpc")))
 int sceSifBindRpc(sceSifClientData *cd, unsigned int sid, unsigned int mode)
 {

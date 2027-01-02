@@ -2,6 +2,7 @@
 #include "godhand/cSnd.h"
 #include "godhand/FileLoadRec.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cEmSetParam.h"
 #include "godhand/globals.h"
 #include "godhand/espSys.h"
 #include "godhand/cRecordIndex.h"
@@ -57,19 +58,14 @@ __attribute__((section(".text.func_00283378")))
 void func_00283378(int a0,unsigned char a1){switch(a1){case 0:*(unsigned char*)(a0+0x2F4)=0;*(unsigned char*)(a0+0x2F5)=0xC;*(unsigned char*)(a0+0x2F6)=0;*(unsigned char*)(a0+0x2F7)=0;break;case 1:*(unsigned char*)(a0+0x2F4)=0;*(unsigned char*)(a0+0x2F5)=0xC;*(unsigned char*)(a0+0x2F6)=2;*(unsigned char*)(a0+0x2F7)=0;break;default:*(unsigned char*)(a0+0x2F4)=0;*(unsigned char*)(a0+0x2F5)=0xC;*(unsigned char*)(a0+0x2F6)=0;*(unsigned char*)(a0+0x2F7)=0;break;}}
 
 __attribute__((section(".text.func_00295660")))
-char *func_00295660(char *base) {
-    char *q = base + 0x10;
-    char *f = base + 0x23;
-    unsigned int i = 0;
+cRoomSaveEm *func_00295660(cEmSetParam *self) {
+    unsigned int i;
 
-    do {
-        if (*(unsigned char *)f == 0) {
-            return q;
+    for (i = 0; i < 2; i++) {
+        if (self->saved[i].entryNo == 0) {
+            return &self->saved[i];
         }
-        i++;
-        q += 0x18;
-        f += 0x18;
-    } while (i < 2);
+    }
     return 0;
 }
 

@@ -23,15 +23,14 @@ void UpdateObjWithVtableDispatch_2BB1F0(void *a0)
 }
 
 extern void func_002BEBC8(cRoomSave *self, unsigned short room);
-extern int func_002BED08(cRoomSave *self, unsigned long key);
 /* Look up a one-shot key in another room's page: only when the room's high
  * byte is the current stage, switch the page, test the key, and put the
  * original page back. */
 __attribute__((section(".text.ForwardCheckedRequest_2BED60")))
-int ForwardCheckedRequest_2BED60(cRoomSave *self, int room, int key)
+long ForwardCheckedRequest_2BED60(cRoomSave *self, int room, unsigned long key)
 {
     cRoomSaveData *saved;
-    int found;
+    long found;
 
     room = room & 0xFFFF;
     if (ROOM_AREA(D_00747A50) != ((unsigned int)room >> 8)) {

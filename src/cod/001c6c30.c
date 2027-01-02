@@ -20,17 +20,17 @@ void SubRec_initCenter(cOmSub *self, const cVec *center, float highY, float lowY
     self->movePos.x = 0.0f;
     lo->y = lowY;
     lo->z = 0.0f;
-    hi = &self->unkF0;
-    self->unkF0.x = 0.0f;
+    hi = &self->accel;
+    self->accel.x = 0.0f;
     hi->y = highY;
     hi->z = 0.0f;
-    dst = &self->unk50;
+    dst = &self->vel;
     if (dst != center) {
-        self->unk50.x = center->x;
+        self->vel.x = center->x;
         dst->y = center->y;
         dst->z = center->z;
     }
-    self->unk154 = extra;
+    self->bounce = extra;
     func_001C7138(self);
     func_001C7310(self);
 }

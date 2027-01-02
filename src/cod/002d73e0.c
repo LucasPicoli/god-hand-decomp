@@ -21,14 +21,14 @@ void func_002D73E0(cWorldLight *self)
 
     self->lightNum = 0;
 
-    slot = (int *)self->slot;
+    slot = (int *)self->stage.slot;
     far = (char *)self + WORLDLIGHT_FAR_BASE;
     for (i = 0; i < WORLDLIGHT_PRESET_NUM; i++) {
         /* preset[i].lights (cWorldLightRec *), read through the far base */
-        node = *(void **)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE));
+        node = *(void **)(far + (WORLDLIGHT_OFFSET(stage.preset[0].lights) - WORLDLIGHT_FAR_BASE));
         if (node != 0) {
             cHeap_free(&D_00754220, node);
-            *(void **)(far + (WORLDLIGHT_OFFSET(preset[0].lights) - WORLDLIGHT_FAR_BASE)) = 0;
+            *(void **)(far + (WORLDLIGHT_OFFSET(stage.preset[0].lights) - WORLDLIGHT_FAR_BASE)) = 0;
         }
         *slot = 0;
         far += sizeof(cWorldLightPreset);

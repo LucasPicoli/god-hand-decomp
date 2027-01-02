@@ -9,8 +9,8 @@
 #include "godhand/CustomIDPanel.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/espNodeFn.h"
+#include "godhand/cObjBaseFn.h"
 
-extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 
@@ -37,7 +37,7 @@ void cOmBase_dropTestB(cOmBase *self)
     cVec hit;                           /* sp+0x60 */
     cVec normal;                        /* sp+0x70 */
 
-    StoreVecFromFieldB0_2B6160(&pos, self);
+    pos = StoreVecFromFieldB0_2B6160(self);
     VU0_LQC2(4, &pos, 0);
     VU0_SQC2(4, FRAME, 0x40);
     VU0_LQC2(4, &pos, 0);

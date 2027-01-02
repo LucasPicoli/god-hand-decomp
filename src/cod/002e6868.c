@@ -73,7 +73,7 @@ void func_002E6868(cObjGround *self)
     }
     if (self->mot && func_002FB060((char *)self)) {
         o = self->mot;
-        StoreVecFromFieldB0_2B6160(&v, self);
+        v = StoreVecFromFieldB0_2B6160(self);
         cVec_copy3(o->pos, &v);
         CopyVec16From20_B62E0(&v, &self->base);
         v.z = v.x;

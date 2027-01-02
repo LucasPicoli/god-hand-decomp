@@ -253,6 +253,9 @@ extern int func_003472D8(MwsfdHn *mw);
  * others, whose sum func_00342E50 returns, and func_00342E80's file-name buffer. */
 extern void mwsfcre_CalcWorkStmBuf(MwsfdCrePrm *prm, int *sbuf, int *abuf, int *vbuf, int *wk1,
                                    int *wk2, int *wk3);
+/* The picture size prm asks for, and the size it is shown at: half of it, the width rounded up to a
+ * multiple of 32. */
+extern void mwsfcre_CalcFrmRes(MwsfdCrePrm *prm, int *w, int *h, int *dispW, int *dispH);
 extern void mwsfcre_CalcWorkFrmBuf(MwsfdCrePrm *prm, int *frm0, int *frm1);
 extern int func_00342E50(MwsfdCrePrm *prm, int *size0, int *size1, int *size2);
 extern int func_00342E80(void);

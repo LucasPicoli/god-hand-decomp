@@ -2,7 +2,6 @@
 
 #include "godhand/Sfd.h"
 #include "godhand/mwsfd.h"
-extern int SFCON_IsSystemEndcodeSkip(void *h);
 
 __attribute__((section(".text.MWSFTAG_IsUseAinfSj")))
 int MWSFTAG_IsUseAinfSj(MwsfdCrePrm *h)

@@ -8,6 +8,7 @@
 #define GODHAND_SFTIM_H
 
 #include "godhand/criSj.h"
+#include "godhand/sfpts.h"
 #include "godhand/Sfd.h"
 #include "godhand/MpvPicAtr.h"
 #include "godhand/sceMpeg.h"
@@ -23,7 +24,10 @@ typedef struct SfdErr {
     int f0C;                    /* 0x0C */
     int nEmptyB;                /* 0x10 empty B pictures (sfmpv_IsEmptyBpic, 0x3535BC) */
     int nEmptyP;                /* 0x14 empty P pictures (0x353604) */
-    char unk18[0x28 - 0x18];
+    char unk18[0x20 - 0x18];
+    int f20;                    /* 0x20 the time stands still while it is nonzero
+                                 * (sftim_IsTimeIncre) */
+    char unk24[0x28 - 0x24];
     int f28;                    /* 0x28 */
     int err;                    /* 0x2C */
 } SfdErr;
@@ -31,7 +35,7 @@ typedef char SfdErr_size_check[(sizeof(SfdErr) == 0x30) ? 1 : -1];
 
 /* What SFD_Create takes; the handle starts with a copy. */
 typedef struct SfdCrePrm {
-    int unk00;
+    void **trif;                /* 0x00 the interface table of each of the nine stages (0x35BCD8) */
     void *buf;                  /* 0x04 the buffers' memory */
     int prepSize;               /* 0x08 bytes to buffer before the start, if positive (0x34F8E4) */
     int f0C;                    /* 0x0C */
@@ -88,23 +92,31 @@ struct SftimHn;
 /* The timing work area of the Sofdec handle, at +0xD30. */
 #define SFTIM_SMPL_NUM  32
 
+/* A clock: gives the time and its unit, and returns 0 or an error. */
+typedef int (*SftimTimeFn)(struct SftimHn *hn, int *time, int *unit);
+/* The caller's own clock (SFD_SetExtClockFn): gives its position, which may wrap, and its unit
+ * (0x35AD7C). */
+typedef int (*SftimExtClockFn)(int obj, int *pos, int *unit);
+
 typedef struct SftimWork {
-    char unk000[0x10];
-    void *usrTimeFn;            /* 0x10 set by SFD_SetUsrTimeFn */
-    int unk14;
+    SftimTimeFn timeFn[6];      /* 0x00 the clocks SFTIM_GetNowTime chooses from: none, vsync, audio
+                                 * (0x34B008), func_0035AD00, the user's (0x35AF2C), the external
+                                 * clock */
     /* 0x18 the user's skip test, set by SFD_SetUsrIsSkipFn (hn+0xD48, 0x35AEB0); sfmpv_IsLate
      * returns its answer when it is set (0x353688) */
     int (*usrIsSkipFn)(struct SftimHn *hn, int picType, int time, int unit);
     SftimTc tc;                 /* 0x1C current timecode */
     SftimRec rec[6];            /* 0x3C start, 0x68 longest, 0x94, 0xC0 last, 0xEC, 0x118 */
-    char unk144[0x150 - 0x144];
+    int unk144;                 /* 0x144 SFTIM_InitHn zeroes this and the next (0x35A390) */
+    int unk148;
     long clockBase;             /* 0x150 the stream clock's offset, -1 until set */
     long audioPts;              /* 0x158 audio start PTS in 90 kHz ticks, < 0 until set */
     int f160;                   /* 0x160 */
     int f164;                   /* 0x164 */
-    char unk168[0x1EC - 0x168];
+    int unk168;
+    int unk16C[SFTIM_SMPL_NUM]; /* 0x16C SFTIM_InitHn zeroes it (0x35A3C0) */
     int smplHz;                 /* 0x1EC second argument of the last SFCON_WriteTotSmplQue */
-    int unk1F0;
+    int unk1F0;                 /* 0x1F0 the sample total sfmpv_CalcAudioTotTime adds up */
     int smplWr;                 /* 0x1F4 totals written to totSmpl */
     int smplRd;                 /* 0x1F8 and taken from it */
     int totSmpl[SFTIM_SMPL_NUM];    /* 0x1FC queue of sample totals */
@@ -112,26 +124,47 @@ typedef struct SftimWork {
     int frmUnit;                /* 0x280 its unit */
     int f284;                   /* 0x284 latest frame time */
     int f288;                   /* 0x288 its unit */
-    char unk28C[0x2A8 - 0x28C];
-    int vsync;                  /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs */
+    int unk28C;                 /* 0x28C to 0x2A4: SFTIM_InitHn's values (0x35A47C to 0x35A490) */
+    int unk290;
+    int unk294;
+    int unk298;
+    int unk29C;
+    int unk2A0;
+    int unk2A4;
+    /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs. Volatile, because SFTIM_InitHn reads it
+     * back right after clearing it (0x35A418, 0x35A430). */
+    volatile int vsync;
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
-    char unk2B0[0x2CC - 0x2B0];
+    int unk2B0;                 /* 0x2B0 to 0x2C8: SFTIM_InitHn's values (0x35A494 to 0x35A4A4) */
+    int unk2B4;
+    int unk2B8;
+    int unk2BC;
+    float unk2C0;               /* 0x2C0 set to -1.0f (swc1, 0x35A4A0) */
+    int unk2C4;
+    float unk2C8;               /* 0x2C8 set to -1.0f (swc1, 0x35A45C) */
     /* 0x2CC the time since take-off, in the units of vsync: below 0 until sftim_IsTakeOffExecTime
      * first asks. Volatile, because the vblank handler adds to it (0x35A74C) and a reader loads it
      * again for its second use (0x35B868, 0x35B888). */
     volatile int takeOffTime;
-    char unk2D0[0x2D4 - 0x2D0];
-    void *extClockFn;           /* 0x2D4 set by SFD_SetExtClockFn */
-    int lastPos;                /* 0x2D8 last position read, -5 before the first */
-    int total;                  /* 0x2DC running total of positions read */
-    int lastTick;               /* 0x2E0 */
-    int extClockArg1;           /* 0x2E4 */
-    int extClockArg2;           /* 0x2E8 */
+    int unk2D0;                 /* 0x2D0 the value of vsync at the init (0x35A460) */
+    SftimExtClockFn extClockFn; /* 0x2D4 set by SFD_SetExtClockFn */
+    /* The external clock's state. Volatile, because sftim_GetTimeExtClock reads lastPos twice
+     * (0x35AD98, 0x35ADA8), and sftim_GetVtimeTmr loads total and lastTick in the order of volatile
+     * reads (0x35A870, 0x35A880). For extClockArg1 only SFTIM_InitHn's order shows it: retail moves
+     * the store to lastTick ahead of plain ones (0x35A454), as it does when another volatile store
+     * comes after it, and that is this one (0x35A468). Without it, 5 words differ (of 135). */
+    volatile int lastPos;       /* 0x2D8 last position read, -5 before the first */
+    volatile int total;         /* 0x2DC running total of positions read */
+    volatile int lastTick;      /* 0x2E0 the unit last read with it */
+    volatile int extClockArg1;  /* 0x2E4 the position the clock wraps after (0x35ADB8) */
+    int extClockArg2;           /* 0x2E8 what extClockFn is called with */
     int unk2EC;
     SftrnHn tst;                /* 0x2F0 */
     SftimFld fld[64];           /* 0x4B0, by frame offset (0x3522F0 fills 64 slots) */
+    SfdUsrCb usrCb;             /* 0x5B0 the user data callback, cleared by SFTIM_InitHn
+                                 * (0x35A4B0) */
 } SftimWork;
-typedef char SftimWork_size_check[(sizeof(SftimWork) == 0x5B0) ? 1 : -1];
+typedef char SftimWork_size_check[(sizeof(SftimWork) == 0x5C0) ? 1 : -1];
 
 /* The movie info: picture size and rates from the first picture header. */
 typedef struct SfdMvInf {
@@ -166,7 +199,7 @@ typedef struct SfdSjTbl {
     int unk0C;
     long clock;                 /* 0x010 */
     long now;                   /* 0x018 the largest long until known */
-    int unk20;
+    int nConcat;                /* 0x020 streams joined on so far (sfmps_Concat) */
     int curVch;                 /* 0x024 video stream of the last piece (sfmps_CopyVideo) */
     int last;                   /* 0x028 audio: the last time mark (sfmps_CopyAudio) */
     int firstVch;               /* 0x02C the first one met, -1 before */
@@ -179,6 +212,8 @@ typedef struct SfdSjTbl {
     void *sj[0x44];             /* 0x040 */
     int unk150;                 /* 0x150 */
     int unk154;                 /* 0x154 */
+    int gap;                    /* 0x158 bytes passed since an end code that was skipped, negative
+                                 * once a packet has followed (sfmps_DecodeOneUnit) */
 } SfdSjTbl;
 
 /* Channel ids of the SFD ring buffer; SFD_CH_NONE when absent. That this is an enum is our guess,
@@ -188,7 +223,9 @@ typedef enum SfdCh { SFD_CH_NONE = 8 } SfdCh;
 typedef struct SfdChIds {
     int prep;                   /* 0x00 */
     int term;                   /* 0x04 */
-    SfdSjTbl *sjTbl;            /* 0x08 */
+    int sjTbl;                  /* 0x08 an SfdSjTbl *, kept as an int: retail's loads of it stay
+                                 * below int stores (0x34E4FC, 0x34E9FC), and a pointer's would
+                                 * move above them */
     void *trif;                 /* 0x0C */
     int sj;                     /* 0x10 the input channel, read at 0x34E3D0 */
     int video;                  /* 0x14 sfmps_CopyVideo writes to it (0x34EE64) */
@@ -412,6 +449,16 @@ typedef struct SfdMpegErr {
     char *msg;                  /* 0x4 the error message, which func_003565D0 returns */
 } SfdMpegErr;
 
+/* What sfmpv_ComplementPts keeps between pictures, to give a time stamp to pictures that repeat
+ * the last one. */
+typedef struct SfdCmplPts {
+    int ofs;                    /* 0x00 the frame offset (pic->ofs) of that picture */
+    int base;                   /* 0x04 frames counted before the current group */
+    int run;                    /* 0x08 the group's frame count so far */
+    SfptsItem last;             /* 0x10 the last stamp read (0x352190, 0x35219C) */
+} SfdCmplPts;
+typedef char SfdCmplPts_size_check[(sizeof(SfdCmplPts) == 0x20) ? 1 : -1];
+
 typedef struct SfdWork {
     struct MpvHandle *dec;      /* 0x000 */
     SfdFrmCfg cfg;              /* 0x004 */
@@ -428,7 +475,7 @@ typedef struct SfdWork {
     int f10C;                   /* 0x10C */
     int f110;                   /* 0x110 set when f10C changed */
     int f114;                   /* 0x114 */
-    char cmplPts[0x138 - 0x118];    /* 0x118 set up by sfmpv_InitComplementPts */
+    SfdCmplPts cmplPts;         /* 0x118 set up by sfmpv_InitComplementPts */
     int curIdx;                 /* 0x138 */
     int refIdx;                 /* 0x13C */
     SfdPlane plane[2];          /* 0x140 */
@@ -608,8 +655,7 @@ typedef struct SftimHn {
     int condSet[SFD_COND_NUM];  /* 0xB9C the conditions a reset puts back (sfply_ResetHn) */
     int unkD2C;
     SftimWork tim;              /* 0xD30 */
-    SfdUsrCb usrCb;             /* 0x12E0 */
-    char unk12EC[0x1310 - 0x12EC];
+    char unk12F0[0x1310 - 0x12F0];
     SfdTrack track[8];          /* 0x1310 one per track (ring buffer channel) */
     SfdVfrm vfrm[SFD_FRM_NUM];  /* 0x16B0 one per picture of the frame pool */
     char unk1F30[0x1F44 - 0x1F30];
@@ -644,7 +690,7 @@ typedef char SftimHn_mpsRead_check[((int)&((SftimHn *)0)->mpsRead == 0x990) ? 1 
 typedef char SftimHn_errSlot_check[((int)&((SftimHn *)0)->errSlot == 0x9F8) ? 1 : -1];
 typedef char SftimHn_cond_check[((int)&((SftimHn *)0)->cond == 0xA0C) ? 1 : -1];
 typedef char SftimHn_tim_check[((int)&((SftimHn *)0)->tim == 0xD30) ? 1 : -1];
-typedef char SftimHn_usrCb_check[((int)&((SftimHn *)0)->usrCb == 0x12E0) ? 1 : -1];
+typedef char SftimHn_usrCb_check[((int)&((SftimHn *)0)->tim.usrCb == 0x12E0) ? 1 : -1];
 typedef char SftimHn_vfrm_check[((int)&((SftimHn *)0)->vfrm == 0x16B0) ? 1 : -1];
 typedef char SftimHn_ch_check[((int)&((SftimHn *)0)->ch == 0x1F74) ? 1 : -1];
 typedef char SftimHn_mpv_check[((int)&((SftimHn *)0)->mpv == 0x1FB8) ? 1 : -1];
@@ -736,6 +782,9 @@ typedef struct SftimDf {
 } SftimDf;
 
 extern int D_00459920[];        /* frame rate * 1000 by rate index */
+extern long long sfmpv_Nfrm2Pts(int count, int rate);
+extern long sfmpv_ComplementPts(SftimWork *tim, SfdCmplPts *cmpl, MpvPicAtr *pic,
+                                const SfptsItem *item, int newGroup, long *pts);
 extern SftimDf D_004596F0;      /* 29.97 */
 extern SftimDf D_00459710;      /* 59.94 */
 extern long long UTY_MulDivRound64(long long a, long long b, long long c);    /* a * b / c */
@@ -891,6 +940,31 @@ extern void sfply_InitPlyInf(int *a0);
 extern void sfply_InitTmrInf(ChSet *s);
 extern void func_0034DD58(SfdErrSlot *slot);
 extern void SFTIM_InitHn(SftimHn *hn, SftimWork *tim);
+extern void SFTIM_SetTimeFn(SftimHn *hn, SftimTimeFn fn, int kind);
+/* The handle's time and its unit, from the clock chosen by condition 15; the clock's result. */
+extern int SFTIM_GetNowTime(SftimHn *hn, int *time, int *unit);
+/* 1 when the handle's state has a time; else 0, with -1 in *time and 1 in *unit (0035ae18.c). */
+extern int SFTIM_ChkRegularTime(SftimHn *hn, int *time, int *unit);
+/* 1 while the handle is in state 4, not paused, and errInf.f20 is 0 (00306fc0.c). */
+extern int sftim_IsTimeIncre(SftimHn *hn);
+extern void SFTIM_InitTcode(SftimTc *tc);
+extern void SFTIM_InitTtu(SftimRec *rec, int time);
+extern int sftim_GetTimeNone(SftimHn *hn, int *time, int *unit);
+extern int sftim_GetTimeVsync(SftimHn *hn, int *time, int *unit);
+extern int func_0035AD00(SftimHn *hn, int *time, int *unit);
+extern int sftim_GetTimeExtClock(SftimHn *hn, int *time, int *unit);
+/* Add a length of time to the vblank clock and to the external clock (0032f068.c, 00322c18.c). */
+extern void sftim_AddHnVbIn(SftimHn *hn, int time, int unit);
+extern void sftim_AddExtClock(SftimHn *hn, int time, int unit);
+/* a * b / c in 64 bits; the largest or smallest int when c is 0 (0036c920.c). */
+extern int UTY_MulDiv(int a, int b, int c);
+/* Take the next sample total and the rate off the queue; 0 when it is empty (00324108.c). */
+extern int SFCON_ReadTotSmplQue(SftimHn *hn, int *smpl, int *hz);
+/* How long the stream that has just ended played, from its pictures' time codes or its samples
+ * (00325360.c). */
+extern int sfmpv_CalcVideoTotTime(SftimHn *hn);
+extern int sfmpv_CalcAudioTotTime(SftimHn *hn);
+extern void *D_004593D8[];              /* the ADXT audio stage's interface table */
 extern int SFBUF_InitHn(void *sfd, void *sfb, SfdRangeHdr *h);
 /* a3 is passed by sfply_CreateHn (0x358544) and not read. */
 extern int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3);

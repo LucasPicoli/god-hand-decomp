@@ -1,12 +1,13 @@
 /* sn-2.95.3-136 matched TU. */
+#include "godhand/cActionButton.h"
 #include "godhand/player.h"
 
 extern int pl00_ckAtkActBtnEnable(int);
 
 __attribute__((section(".text.func_001F7050")))
-int func_001F7050(int *arg)
+int func_001F7050(cActionButtonEnt *ent)
 {
-    switch (arg[7]) {
+    switch (ent->life) {
     case 0x00: case 0x01: case 0x02: case 0x06: case 0x08: case 0x09:
     case 0x0A: case 0x0B: case 0x0E: case 0x15: case 0x17: case 0x18:
     case 0x19: case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20:

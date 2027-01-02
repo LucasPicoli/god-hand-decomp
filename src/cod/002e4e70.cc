@@ -33,22 +33,6 @@ static inline void partPoint(cVec *pos, cVec *v, cParts *part)
     pos->z = v->z;
 }
 
-/* Set bit in clip when the vertex is behind the camera or QUAD_MARGIN past the drawing area. A
- * macro: as an inline function the result is materialised in a register. */
-#define SCREEN_CLIP(bit)                                                                    \
-    if (xyz[2] < 0) {                                                                       \
-        clip |= (bit);                                                                      \
-    } else {                                                                                \
-        int x = xyz[0] >> 4;                                                                \
-        int y = xyz[1] >> 4;                                                                \
-                                                                                            \
-        if (x < GS_WINDOW_CENTER - D_003C1180 / 2 - QUAD_MARGIN                             \
-            || GS_WINDOW_CENTER - D_003C1180 / 2 + D_003C1180 + QUAD_MARGIN < x)            \
-            clip |= (bit);                                                                  \
-        else if (y < D_00586B80 - QUAD_MARGIN || D_00586B80 + D_003C118C + QUAD_MARGIN < y) \
-            clip |= (bit);                                                                  \
-    }
-
 /* Draw the node's two grids as one list of textured triangles, two per quad. Nothing is drawn when
  * the node is hidden, has no owner or its owner has flag 2. The colour's alpha is scaled by the
  * owner's alpha and fades, or, without that, by the node's age. The start point is part 8 (partSel
@@ -172,7 +156,7 @@ void func_002E4E70(EspGridNode *self)
                 partPoint(&pos, &v, cOmBase_childAt((cOmBase *)self->anim.owner, frame0, 8));
             else
                 partPoint(&pos, &v, cOmBase_childAt((cOmBase *)self->anim.owner, frame1, 16));
-            if (self->lift != 0.0f) {
+            if (self->anim.lift != 0.0f) {
                 cVec tmp_, unit, t2;
 
                 CVEC_INIT_SUB(v, &pos, &D_005CAFF0[0]->eye);
@@ -180,7 +164,7 @@ void func_002E4E70(EspGridNode *self)
 
                 cVec_unitOf(&t2, &v);
                 CVEC_COPY(unit, &t2);
-                CVEC_INIT_MUL_S_BOUND(tmp_, t2, u, self->lift);
+                CVEC_INIT_MUL_S_BOUND(tmp_, t2, u, self->anim.lift);
                 CVEC_ADD_TO(pos, &tmp_);
             }
         }

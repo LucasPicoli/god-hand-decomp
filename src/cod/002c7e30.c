@@ -1,12 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/criStm.h"
-
-typedef struct MotionQuad {
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-    unsigned short d;
-} MotionQuad;                           /* 8 bytes, returned in $v0 */
+#include "godhand/motionSeq.h"
 
 /* Return the 8-byte record at data when kind is 1, else a zero record. */
 __attribute__((section(".text.Motion_seq_readQuadData")))

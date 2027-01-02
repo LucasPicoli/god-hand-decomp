@@ -26,6 +26,7 @@ struct SET_EM_DATA;
 #define GAMEOBJ_SCR_CLIP     0x01       /* cut off by the screen frustum */
 #define GAMEOBJ_SCR_BEHIND   0x02       /* behind the camera */
 #define GAMEOBJ_SCR_NOSCRCOLL 0x04      /* screen collision off (cEmWrap::setScrCollEnable) */
+#define GAMEOBJ_SCR_NOSCRCOLL_BIT 2     /* bit number of GAMEOBJ_SCR_NOSCRCOLL (0x132DF8) */
 #define GAMEOBJ_SCR_SUSPEND  0x08       /* set by setSuspend(1) */
 
 /* Bits of cGameObj.seqFlags (0x3AC). These names are still under review:
@@ -114,8 +115,9 @@ struct cGameObj *cGameObj(struct cGameObj *self);
 #endif
 #define CGAMEOBJ_FIELDS \
     COBJBASE_FIELDS \
-    int unk4D0;                         /* 0x4D0 0xFFFF after construction */ \
-    char unk4D4[0x510 - 0x4D4]; \
+    int route[16];                      /* 0x4D0 numbers of the path points to walk to, which \
+                                         * func_0031BE88 fills, 16 of them (0x2A77EC, 0x2A77F0); \
+                                         * 0xFFFF ends it and is [0] after construction */ \
     float unk510;                       /* 0x510 0 after construction; cEm00 compares it with 8.0 */ \
     char unk514[0x520 - 0x514]; \
     cVec stored;                        /* 0x520 position remembered with storedWait (w is 1.0) */ \
@@ -141,7 +143,8 @@ struct cGameObj *cGameObj(struct cGameObj *self);
     cVec unk580;                        /* 0x580 */ \
     cVec unk590;                        /* 0x590 */ \
     int scrFlags;                       /* 0x5A0 GAMEOBJ_SCR_* */ \
-    char unk5A4[4]; \
+    short pathLine;                     /* 0x5A4 number of the nearest path line (0x2A7A0C) */ \
+    char unk5A6[2]; \
     float speedRate;                    /* 0x5A8 1.0 normal, copied from the manager every frame */
 
 struct cGameObj {
@@ -256,7 +259,8 @@ static __inline__ struct cParts *cGameObj_childAt(struct cGameObj *b, int *frame
     return 0;
 }
 
-/* One entry of the sorted target list: an id and the key it is ordered by. */
+/* One entry of a sorted list: an id and the key it is ordered by. In func_002A7CD0 id is the
+ * address of a path point and key its squared distance (0x2A7E04, 0x2A7E0C). */
 typedef struct cGameObjSortEnt {
     int id;                             /* 0x0 */
     float key;                          /* 0x4 */

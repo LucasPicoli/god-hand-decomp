@@ -71,6 +71,9 @@
 #define D4_QWC      (*(volatile u_int *)0x1000B420)
 #define D4_TADR     (*(volatile u_int *)0x1000B430)
 
+/* DMA channel 5: from the IOP */
+#define D5_CHCR     (*(volatile u_int *)0x1000C000)
+
 /* DMA channel 8: from SPR */
 #define D8_CHCR     (*(volatile u_int *)0x1000D000)
 #define D8_MADR     (*(volatile u_int *)0x1000D010)

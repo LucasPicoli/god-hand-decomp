@@ -61,7 +61,7 @@ int func_002F1D58(EffModelObj *o, char *src) {
         cGameObj *d = o->model;
         cVec *dst;
         *(int *)((char *)o + 0x11C) &= 0xBFFFFFFF;
-        StoreVecFromFieldB0_2B6160(&v, o);
+        v = StoreVecFromFieldB0_2B6160(o);
         dst = d->pos;
         cVec_copy3(dst, &v);
     }

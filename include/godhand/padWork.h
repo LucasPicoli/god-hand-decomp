@@ -28,6 +28,9 @@ int func_0031AF70(signed char raw);
 /* While bit 0x20 of D_00747A78 is set, overwrite port 0's data with the next recorded sample. */
 void func_0031BDC8(char *a0);
 
+/* Mask the button words of out and put its sticks at rest (0031b410.c); ctx is not used. */
+void func_0031B410(void *ctx, void *out);
+
 /* The pad work object. */
 extern unsigned char D_005E8140[];
 

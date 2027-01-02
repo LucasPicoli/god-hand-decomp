@@ -1,5 +1,6 @@
-/* include/godhand/gsStoreImage.h - libgraph's GIF tag and store-image packet, which reads an image
- * back from GS memory. sceGsSetDefStoreImage fills the packet in (00395618.c). */
+/* include/godhand/gsStoreImage.h - libgraph's GIF tag and its two image packets: one sends an image
+ * to GS memory (sceGsSetDefLoadImage fills it in, 00395430.c), the other reads one back
+ * (sceGsSetDefStoreImage, 00395618.c). */
 #ifndef GODHAND_GSSTOREIMAGE_H
 #define GODHAND_GSSTOREIMAGE_H
 
@@ -31,6 +32,20 @@ typedef struct sceGifTag {
     u_long REGS14:4;
     u_long REGS15:4;
 } sceGifTag;
+
+typedef struct sceGsLoadImage {
+    sceGifTag giftag;                   /* 0x00 A+D, 4 registers */
+    u_long    bitbltbuf;                /* 0x10 register values, each followed by its address */
+    long      bitbltbufaddr;            /* 0x18 */
+    u_long    trxpos;                   /* 0x20 */
+    long      trxposaddr;               /* 0x28 */
+    u_long    trxreg;                   /* 0x30 */
+    long      trxregaddr;               /* 0x38 */
+    u_long    trxdir;                   /* 0x40 */
+    long      trxdiraddr;               /* 0x48 */
+    sceGifTag giftag2;                  /* 0x50 IMAGE, NLOOP quadwords */
+} sceGsLoadImage;
+typedef char sceGsLoadImage_size_check[sizeof(sceGsLoadImage) == 0x60 ? 1 : -1];
 
 typedef struct sceGsStoreImage {
     u_int     vifcode[4];               /* 0x00 NOP, MSKPATH3, FLUSHA, DIRECT 6 */
@@ -65,6 +80,12 @@ typedef char sceGsStoreImage_size_check[sizeof(sceGsStoreImage) == 0x70 ? 1 : -1
 
 #define SCE_GS_SET_TRXREG(rrw, rrh) \
     ((u_long)(rrw) | ((u_long)(rrh) << 32))
+
+/* Fill the packet in for a rrw by rrh image of format dpsm; returns its size in quadwords. */
+int sceGsSetDefLoadImage(sceGsLoadImage *di, short dbp, short dbw, short dpsm, short dsax,
+                         short dsay, short rrw, short rrh);
+/* Send the packet, then the image at srcaddr; -1 on a timeout. */
+int sceGsExecLoadImage(sceGsLoadImage *lp, void *srcaddr);
 
 /* Fill the packet in for a rrw by rrh image of format spsm; returns its size in quadwords. */
 int sceGsSetDefStoreImage(sceGsStoreImage *sg, short sbp, short sbw, short spsm, short ssax,

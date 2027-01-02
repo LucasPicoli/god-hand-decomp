@@ -12,6 +12,8 @@
 #ifndef GODHAND_COLISEUMBATTLE_H
 #define GODHAND_COLISEUMBATTLE_H
 
+#include "godhand/bitWord.h"
+
 /* flags bits */
 #define COLISEUM_FLAG_ENTERED   0x01    /* result screen started */
 #define COLISEUM_FLAG_FADE      0x02    /* a screen fade is running */
@@ -83,6 +85,13 @@ typedef struct ArenaResult {
     ColiseumRing pick;                  /* 0x18 the ring picked */
 } ArenaResult;
 
+/* Bit number bit of flags. A helper is our guess; with TestBit in place in func_002C02E8, 8 words
+ * differ (of 177). */
+static __inline__ unsigned char ArenaResult_testFlag(const ArenaResult *self, int bit)
+{
+    return TestBit((const int *)&self->flags, bit); /* (const int *): TestBit takes the word so */
+}
+
 typedef struct ColiseumBattle {
     char unk00[4];
     int mode;                   /* 0x004 handed back to the caller when done */
@@ -104,7 +113,9 @@ typedef struct ColiseumBattle {
     int prizeLeft;              /* 0xBA4 bonus gold still to pay out */
     int prizeSteps;             /* 0xBA8 thousands of gold left to count up */
     unsigned int deadMask;      /* 0xBAC bit N: wave enemy N already counted as defeated */
-    char unkBB0[0x20];
+    struct cDamageGive *give[6]; /* 0xBB0 func_001EFED0's damage gives */
+    unsigned int giveNext;      /* 0xBC8 the next give to use, up to 6 */
+    char unkBCC[4];
     unsigned char vec[9][16];   /* 0xBD0 cleared by the constructor */
     int unkC60;
     union {                     /* 0xC64 cleared by Initialize */
@@ -122,8 +133,8 @@ extern ColiseumVtEnt D_003BE570[];
 extern ColiseumVtEnt D_003BE710[];
 
 struct cGameObj;
-/* Takes the next of six damage units in unkBB0, counted by the int at 0xBC8: when it is set, plays
- * an effect and two sounds at pos and arms it there with dir as its hit vector (0x1EFED0). */
+/* While giveNext is below 6, takes give[giveNext]: when it is set, plays an effect and two sounds
+ * at pos and arms it there with dir as its hit vector; either way giveNext goes up (0x1EFED0). */
 void func_001EFED0(ColiseumBattle *self, struct cVec *pos, struct cVec *dir);
 /* Line test from (0, 1, 0) towards obj; a hit within radius of it goes to func_001EFED0
  * (001f00e8.c). */

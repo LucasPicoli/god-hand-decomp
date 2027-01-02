@@ -6,6 +6,8 @@
 #ifndef GODHAND_MDLPKT_H
 #define GODHAND_MDLPKT_H
 
+#include "godhand/cModel.h"
+
 typedef union PktQw {
     long long all;              /* 128-bit in SN */
     struct {
@@ -43,11 +45,7 @@ static inline void PktQw_setAd(PktQw *p, unsigned long data, unsigned long reg)
 #define MDL_PKT_VTX_PER_BLOCK  24     /* vertices that share one packet block */
 #define MDL_PKT_HEADER         0x10   /* bytes in front of the first packet block */
 
-typedef struct MdlPack {
-    char pad00[0x20];
-    int ofs[1];                 /* 0x20 record offsets from the pack start */
-} MdlPack;
-
+/* One record of a mesh's data, at its cScrHeader.recOfs. */
 typedef struct MdlRec {
     int ofsVtx;                 /* 0x00 */
     int unk04;
@@ -55,26 +53,28 @@ typedef struct MdlRec {
     int ofsUv;                  /* 0x0C */
     int unk10;
     unsigned short nVtx;        /* 0x14 */
-    unsigned char texNo;        /* 0x16 texture of the record, within the object's bank */
+    unsigned char texNo;        /* 0x16 texture of the record, from cModelNode.texBank on */
 } MdlRec;
 
 typedef struct PackRef {
-    MdlPack *base;
+    cScrHeader *base;
     MdlRec *rec;
 } PackRef;
 
-/* Bits of MdlObj.flags that func_00155800 tests. */
+#ifdef __cplusplus
+/* A record held by a local, as ScrHeaderRef holds the header: retail stores the pointer on the
+ * stack (0x148DD4, 0x148E7C). The class is our guess. */
+struct MdlRecRef {
+    MdlRec *rec;
+    MdlRecRef(MdlRec *r) : rec(r) {}
+    ~MdlRecRef() {}
+};
+#endif
+
+/* Bits of cModelNode.dispFlags that the packet builders test. */
 #define MDLOBJ_F_NO_FOG  0x10       /* the vertex GIF tags leave PRIM's FGE clear (0x155904) */
 #define MDLOBJ_F_VTX16   0x1000000  /* positions are V4-16, not V4-32 (0x155964, 0x155A30) */
-
-typedef struct MdlObj {
-    char pad000[0x300];
-    PktQw *pkt[2][16];          /* 0x300 packet start per buffer and record */
-    int flags;                  /* 0x380 */
-    unsigned char texBank;      /* 0x384 first texture of the object */
-    char pad385[3];
-    MdlPack *pack;              /* 0x388 */
-} MdlObj;
+#define MDLOBJ_F_TEX_BY_NAME 0x2000000 /* func_00148D30 finds textures by entry name (0x148D74) */
 
 typedef struct GifTagEnt {
     unsigned int w0;
@@ -94,11 +94,17 @@ extern MdlPktBuf D_00747BB8[];  /* texture set-up packets, one per texture */
 
 /* The next two write record idx's vertex packet body at q, closed by an end tag, and return the
  * qword after it. Neither reads buf. */
-PktQw *func_00154E98(MdlObj *self, PktQw *q, int idx, int buf);
-PktQw *func_00155800(MdlObj *self, PktQw *q, int idx, int buf);
+PktQw *func_00154E98(cModelNode *self, PktQw *q, int idx, int buf);
+PktQw *func_00155800(cModelNode *self, PktQw *q, int idx, int buf);
+
+/* Put each record's texture TEX0 value into this frame's packets (00148d30.cc). */
+void func_00148D30(cModelNode *self, int type);
 
 /* Record idx's packet in packet buffer buf, built at q around func_00154E98's body; returns the
  * qword after it. q[3] is left for the tag the caller writes. */
-PktQw *func_00154DA0(MdlObj *self, PktQw *q, int idx, int buf);
+PktQw *func_00154DA0(cModelNode *self, PktQw *q, int idx, int buf);
+
+/* The same around func_00155800's body, which jumps back to q[3] (00155678.c). */
+PktQw *func_00155678(cModelNode *self, PktQw *q, int idx, int buf);
 
 #endif

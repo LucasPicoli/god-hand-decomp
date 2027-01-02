@@ -69,6 +69,16 @@ typedef struct cDoorTbl {
 
 typedef char cDoorPoint_size_check[(sizeof(cDoorPoint) == 0x18) ? 1 : -1];
 
+/* Run the door's jump once any fade has finished (002000f8.c), and its parts: 0 while the sub
+ * screen that picks the point is open (002006b8.c), stop the keys (001b5160.c), clear the locks
+ * again (001ff540.c). The last two don't use self. */
+void func_002000F8(cDoor *self);
+int func_002006B8(cDoor *self);
+void func_00200638(cDoor *self);
+void InitSlotParams_200658(cDoor *self);
+/* The low 16 bits of a jump point id (000000.c). */
+int Obj0000_Get_Low16_2006B0(int a0);
+
 extern void cRoomJump_setTblAddr(cRoomJump *self, int tbl);
 
 /* Set up a cRoomJump from the room's jump table (002af638.c). */

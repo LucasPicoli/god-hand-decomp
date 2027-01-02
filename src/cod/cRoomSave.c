@@ -2,9 +2,6 @@
 #include "include_asm.h"
 #include "godhand/cRoomSave.h"
 
-extern cRoomSaveEm *cRoomSave_getEm(cRoomSave *self, unsigned int idx);
-extern unsigned int func_002BEDD8(cRoomSave *self);
-
 /* Mark the enemy record with this id alive again. 1 when found. */
 __attribute__((section(".text.cRoomSave_clearEmDeadFlag")))
 int cRoomSave_clearEmDeadFlag(cRoomSave *self, int id) {

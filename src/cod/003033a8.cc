@@ -1,4 +1,7 @@
-/* sn-2.95.3-136 */
+/* sn-2.95.3-136 matched TU. */
+/* C++: func_00304A48 reuses the stack of its first matrix for the vectors after it (0x304AB4,
+ * 0x304AD4). As C, with the vectors as locals, it is 93 for 92 instructions. */
+extern "C" {
 #include "godhand/cNode.h"
 #include "godhand/capVu0.h"
 #include "godhand/vu0.h"
@@ -32,7 +35,7 @@ typedef struct cFxDrift {
     float vel[3];                       /* 0x134 */
     char unk140[0x30];
     float speed;                        /* 0x170 push away from the origin */
-    float spread;                       /* 0x174 scale on the position before the push, 0 for none */
+    float spread;                       /* 0x174 scales the position before the push, 0: none */
     float fall;                         /* 0x178 drop per step */
     char unk17C[0xE];
     short delay;                        /* 0x18A frames until release, counts down by 2 */
@@ -53,7 +56,6 @@ void func_003033A8(cFxDrift *self)
 {
     cVec p;
     cVec v;
-    cVec d;
 
     p.x = self->pos[0];
     p.y = self->pos[1];
@@ -66,10 +68,14 @@ void func_003033A8(cFxDrift *self)
     if (self->spread != 0.0f) {
         sceVu0ScaleVectorXYZ(&p, &p, self->spread);
     }
-    VU0_SQC2_VF0_MEM(&d, 0);
-    sceVu0Normalize(&d, &p);
-    sceVu0ScaleVectorXYZ(&d, &d, self->speed);
-    capVu0AddVectorXYZ(&p, &p, &d);
+    {
+        cVec d;
+
+        VU0_SQC2_VF0_MEM(&d, 0);
+        sceVu0Normalize(&d, &p);
+        sceVu0ScaleVectorXYZ(&d, &d, self->speed);
+        capVu0AddVectorXYZ(&p, &p, &d);
+    }
     p.y -= self->fall;
     VU0_VADD_XYZ_IP(&v, 0, &p);
     self->pos[0] = p.x;
@@ -79,7 +85,8 @@ void func_003033A8(cFxDrift *self)
     self->vel[0] = v.z;                 /* z into vel[0], as retail does at 0x303484 */
 }
 
-/* Count the release delay down; when it runs out, move the node into the anchor's frame and detach it. */
+/* Count the release delay down; when it runs out, move the node into the anchor's frame and
+ * detach it. */
 __attribute__((section(".text.func_003034A8")))
 void func_003034A8(cFxDrift *self)
 {
@@ -125,24 +132,28 @@ void func_00304940(cFxDrift *self)
 {
     cVec p;
     cVec v;
-    cVec d;
 
     p.x = self->pos[0];
     p.y = self->pos[1];
     p.z = self->pos[2];
     p.w = 1.0f;
     VU0_SQC2_VF0_MEM(&v, 0);
-    d = func_002B6310(&self->base);
-    v.x = d.x;
-    v.y = d.y;
-    v.z = d.z;
+    {
+        cVec at = func_002B6310(&self->base);
+
+        cVec_copy3(&v, &at);
+    }
     if (self->spread != 0.0f) {
         sceVu0ScaleVectorXYZ(&p, &p, self->spread);
     }
-    VU0_SQC2_VF0_MEM(&d, 0);
-    sceVu0Normalize(&d, &p);
-    sceVu0ScaleVectorXYZ(&d, &d, self->speed);
-    capVu0AddVectorXYZ(&p, &p, &d);
+    {
+        cVec d;
+
+        VU0_SQC2_VF0_MEM(&d, 0);
+        sceVu0Normalize(&d, &p);
+        sceVu0ScaleVectorXYZ(&d, &d, self->speed);
+        capVu0AddVectorXYZ(&p, &p, &d);
+    }
     p.y -= self->fall;
     VU0_VADD_XYZ_IP(&v, 0, &p);
     self->pos[0] = p.x;
@@ -151,13 +162,12 @@ void func_00304940(cFxDrift *self)
     cNode_setLocalTranslation(&self->base, &v);
 }
 
-/* Count the release delay down; when it runs out, take the node out of the holder's frame into its own. */
+/* Count the release delay down; when it runs out, take the node out of the holder's frame into its
+ * own. */
 __attribute__((section(".text.func_00304A48")))
 void func_00304A48(cFxDrift *self)
 {
     float m[4][4];
-    cVec work[4];
-    cVec z;
 
     if (self->holder == 0) {
         return;
@@ -172,24 +182,39 @@ void func_00304A48(cFxDrift *self)
     self->delay = 0;
     MtxCopy(m, CallThenReturnPlusB0_002B6420_2B61B0(self));
     if (self->holder != 0) {
-        MtxCopy(work, self->holder->mtx);
-        MtxMultiply(m[0], &work[0].x, m[0]);
+        float world[4][4];
+
+        MtxCopy(world, self->holder->mtx);
+        MtxMultiply(m[0], world[0], m[0]);
         func_002B6350(&self->base, m);
     }
-    func_002B6080(&work[0], self);
-    VU0_SQC2_VF0_MEM(&work[1], 0);
-    func_00147C88(&work[1], m, 0);
-    StoreVecFromFieldB0_2B6160(&work[2], self);
-    cNode_setLocalScale(&self->base, &work[0]);
-    func_002B6230((char *)self, (float *)&work[1]);
-    cNode_setLocalTranslation(&self->base, &work[2]);
-    vecSet(&work[3], self->pos[0], self->pos[1], self->pos[2]);
+    cVec scale;
+    cVec rot;
+
+    func_002B6080(&scale, self);
+    VU0_SQC2_VF0_MEM(&rot, 0);
+    func_00147C88(&rot, m, 0);
+
+    cVec trans = StoreVecFromFieldB0_2B6160(self);
+    cNode_setLocalScale(&self->base, &scale);
+    /* (char *): func_002B6230 takes the node as bytes. */
+    func_002B6230((char *)self, &rot.x);
+    cNode_setLocalTranslation(&self->base, &trans);
+
+    cVec pos;
+
+    vecSet(&pos, self->pos[0], self->pos[1], self->pos[2]);
+
+    cVec z;
+
     VU0_SQC2_VF0_MEM(&z, 0);
     CopyVec3ToField30_147C40(m[0], &z);
-    sceVu0ApplyMatrix(&work[3], m, &work[3]);
-    self->pos[0] = work[3].x;
-    self->pos[1] = work[3].y;
-    self->pos[2] = work[3].z;
+    sceVu0ApplyMatrix(&pos, m, &pos);
+    self->pos[0] = pos.x;
+    self->pos[1] = pos.y;
+    self->pos[2] = pos.z;
     func_002B5D58(self, 0);
     self->holder = 0;
+}
+
 }

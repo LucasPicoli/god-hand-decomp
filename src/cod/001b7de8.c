@@ -2,12 +2,12 @@
 #include "godhand/cOmThrow.h"
 #include "godhand/cSnd.h"
 #include "godhand/cDamageManage.h"
+#include "godhand/cModelFn.h"
 #include "godhand/globals.h"
 #include "godhand/newlibString.h"
 #include "godhand/cIDManager.h"
 #include "godhand/cMessDrawFontCode.h"
 
-extern void cModel_setTextureExchange(void *a0, int a1, void *a2, int a3);
 extern void cSndMemHeap_ResetFirstBlk(void *);
 extern void MessWin_closeIfNoEndCode(void *);
 extern void func_002B45E8(void *);
@@ -19,7 +19,8 @@ extern void SdeStrPlay(int);
 __attribute__((section(".text.cOmBase_setTexChange")))
 void cOmBase_setTexChange(cOmBase *self, int arg) {
     self->texFlags |= 0x10000000;
-    cModel_setTextureExchange(self, self->texSet,
+    /* (cModel *): a cOmBase starts with cModel's fields. (void *): cModel.h has texSet as an int */
+    cModel_setTextureExchange((cModel *)self, (void *)self->texSet,
         SearchData(self->pack, &D_00428A18, 0), arg);
 }
 

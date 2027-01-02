@@ -47,11 +47,11 @@ void SFMPS_Destroy(int a0) {
 }
 
 __attribute__((section(".text.sftim_AddExtClock")))
-void sftim_AddExtClock(char *a0) {
+void sftim_AddExtClock(SftimHn *hn, int time, int unit) {
     char local[0x10];
-    int *s0 = (int*)(a0 + 0xD30);
-    int s1 = UTY_MulDiv(s0[0x2E0/4]);
+    SftimWork *tim = &hn->tim;
+    int s1 = UTY_MulDiv(tim->lastTick, time, unit);
     Thunk_func_0033B658(local);
-    s0[0x2DC/4] = s0[0x2DC/4] + s1;
+    tim->total = tim->total + s1;
     Thunk_func_0033B670(local);
 }

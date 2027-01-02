@@ -7,15 +7,15 @@ extern int isEffectiveVer();
 extern int Obj0000_Set_D_0076A5D8_Check_Field_0_EQ_2(int *);
 
 __attribute__((section(".text.sftim_AddHnVbIn")))
-void sftim_AddHnVbIn(char *a0) {
+void sftim_AddHnVbIn(SftimHn *hn, int time, int unit) {
     char local[0x10];
-    volatile int *s0;
+    SftimWork *tim;
     int s1;
-    s0 = (volatile int *)(a0 + 0xD30);
-    s1 = UTY_MulDiv(D_003EE278);
+    tim = &hn->tim;
+    s1 = UTY_MulDiv(D_003EE278, time, unit);
     Thunk_func_0033B658(local);
-    s0[0x2A8/4] = s0[0x2A8/4] + s1;
-    s0[0x2CC/4] = s0[0x2CC/4] + s1;
+    tim->vsync = tim->vsync + s1;
+    tim->takeOffTime = tim->takeOffTime + s1;
     Thunk_func_0033B670(local);
 }
 

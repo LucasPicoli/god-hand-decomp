@@ -144,6 +144,10 @@ typedef char DogRace_chk_fileData[(int)&((DogRace *)0)->fileData == 0x2A0C ? 1 :
 int func_001EE780(DogRaceDog *dog, unsigned char n, DogRaceStats *stats);
 /* Roll the five dogs, rank them, load the race data and set up the screens and camera. */
 void DogRace_Load(DogRace *self);
+/* The bet step: pick a dog and stake gold on it, or go back (001ea1f8.c). */
+void func_001EA1F8(DogRace *self);
+/* On a pad press while the pay prompt is on, pay 1000 gold (00159fc8.c). */
+void cCoreSave_payGoldOnPress(DogRace *self);
 /* The run step: from the fade-in to the last dog's finish (001ea830.cc). */
 void func_001EA830(DogRace *self);
 /* The result step: the picked dog wins or loses, the payout is counted into the gold total, then the race fades back to the menu. */
@@ -207,6 +211,12 @@ void func_001EE730(DogRaceList *self, int enabled);
 void CustomIDWork_setSlotMessAndPosY(char *self, unsigned char msgSlot, unsigned char ySlot, int messNo);
 
 /* DogRaceResult methods; the char * ones are not typed yet. */
+/* Run the elements, then move the ID base (001ecbf0.c). */
+void func_001ECBF0(DogRaceResult *self);
+/* Draw the screen (0012cf70.c). */
+void func_001ECC48(char *self);
+/* Put elements 0 and 36 at row idx's local Y (below 5; 00139910.c). */
+void CustomID_placeByIndexB(DogRaceResult *self, unsigned short idx);
 /* Set slot 0..4's two number elements to n / 10 and n % 10 (n capped at 999). */
 void func_001ED050(char *self, unsigned short slot, int n);
 /* Hide every element, then show those of result layout mode (0 or 1). */

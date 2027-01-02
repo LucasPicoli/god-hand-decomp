@@ -133,16 +133,16 @@ void SFSET_GetTrHn(char *base, int i, int *out) {
 }
 
 __attribute__((section(".text.sftim_IsTimeIncre")))
-int sftim_IsTimeIncre(char *p) {
-    char *q = p + 0x950;
+int sftim_IsTimeIncre(SftimHn *hn) {
+    SfdErr *err = &hn->errInf;
 
-    if (*(int *)(p + 0x48) != 4) {
+    if (hn->stat != 4) {
         return 0;
     }
-    if (*(int *)(p + 0x50) != 0) {
+    if (hn->pauseSw != 0) {
         return 0;
     }
-    return *(int *)(q + 0x20) == 0;
+    return err->f20 == 0;
 }
 
 __attribute__((section(".text.SFTIM_GetTimeOneFrmVideo")))

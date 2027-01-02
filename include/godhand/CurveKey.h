@@ -34,6 +34,9 @@ typedef struct CurveTrack {
     int keyOfs;                         /* 0x8 byte offset of the first key from the base */
 } CurveTrack;
 
+/* The Catmull-Rom curve through p0 to p3, at t between p1 and p2 (001a4430.c). */
+float ESLib_ESCatMullRom(float t, float p0, float p1, float p2, float p3);
+
 typedef char CurveKey_chk_size[sizeof(CurveKey) == 0x10 ? 1 : -1];
 
 #endif

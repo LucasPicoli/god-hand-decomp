@@ -1,17 +1,15 @@
 /* cygnus-2.96: Sofdec end-code check: latch the end flag and offset on an end code, finish the stream
  * on an effective end code, and say whether more data is needed. */
-#include "godhand/MpsDec.h"
-#include "godhand/sftim.h"
+#include "godhand/sfmpsDec.h"
 
 extern int SFBUF_GetRTot(SftimHn *w, int arg);
 extern int sfmps_IsEffectiveEndcode(SftimHn *w, int code);
-extern void sfmps_ShortSupply(SftimHn *w, int *out);
 
 __attribute__((section(".text.sfmps_ChkSupply")))
 int sfmps_ChkSupply(SftimHn *w, unsigned char *buf, int len, int len2)
 {
     SfdChIds *s = &w->ch;
-    SfdSjTbl *c = s->sjTbl;
+    SfdSjTbl *c = (SfdSjTbl *)s->sjTbl;
     int arg = s->sj;
     int code;
     int r;

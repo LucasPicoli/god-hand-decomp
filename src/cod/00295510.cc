@@ -4,18 +4,7 @@
 #include "godhand/cEmSetPos.h"
 
 extern "C" {
-#include "godhand/cRoomSave.h"
-#include "godhand/fpu.h"
-
-/* A stored coordinate as a length. The helper is our guess. With "(float)n" in it 26 words differ
- * (of 47): all three shorts are loaded first. */
-static __inline__ float storedLen(int n)
-{
-    float f;
-
-    FPU_FROM_INT(f, n);
-    return f * EMSET_POS_SCALE;
-}
+#include "godhand/cEmSetParam.h"
 
 /* Returns the position of entry no in the room save, or D_00747B00 when there is no such entry. */
 __attribute__((section(".text.cEmSetParam_getSetDataPos")))

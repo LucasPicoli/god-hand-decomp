@@ -5,6 +5,7 @@
 #include "godhand/heapArena.h"
 #include "godhand/eeKernel.h"
 #include "godhand/cEvent.h"
+#include "godhand/cModelFn.h"
 #include "godhand/cutCmd.h"
 #include "godhand/cMessage.h"
 #include "godhand/CustomIDPanel.h"
@@ -15,7 +16,6 @@ extern void Pos_followGround(void *self);
 extern void cOmBase_dropTestB(void *self);
 extern void func_002D5768(void *entry, int src, int id, void *owner);
 extern void cEm00_swapTextureAndShowMesh(void *self);
-extern void cModel_setTextureExchange(void *model, int texSet, int tex, int arg);
 extern void func_00194558(void *self);
 extern unsigned int cEvent_getCutNo();
 
@@ -125,8 +125,10 @@ void TexObj_updateTexExchange(TexObj *self)
         cEm00_swapTextureAndShowMesh(self);
         return;
     }
-    cModel_setTextureExchange(self, self->base.texSet,
-        *(int *)((int)self->base.pack + 0x60) + (int)self->base.pack, 0);
+    /* (cModel *): a cOmBase starts with cModel's fields. (void *), (cTexTable *): cModel.h has
+     * texSet as an int, and the table's address is worked out as one */
+    cModel_setTextureExchange((cModel *)self, (void *)self->base.texSet,
+        (cTexTable *)(*(int *)((int)self->base.pack + 0x60) + (int)self->base.pack), 0);
     if (self->texMode != 0 && ((self->texMode & TEX_MODE_ODD) || self->texMode >= TEX_MODE_SMALL_MAX)) {
         self->base.texFlags |= TEX_EXCHANGE_ON;
     } else {

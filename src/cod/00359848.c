@@ -5,7 +5,6 @@
 extern int sfsee_IsAudioAnalyzing(int a0, int a1, int a2);
 extern int sfsee_IsVideoAnalyzing(void *a0, int *a1, int *a2);
 extern int sfsee_IsMpsStream(void *h);
-extern int UTY_MulDiv(int a, int b, int c);
 extern void sfsee_UpdateEByteRate(int a0);
 
 __attribute__((section(".text.sfsee_ExecHeadAnaly")))

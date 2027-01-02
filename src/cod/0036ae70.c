@@ -1,57 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/criAix.h"
 #include "godhand/MpvHandle.h"
-
-/* Load the next big-endian word of the stream into w. */
-#define MPV_LOADW(w)                    \
-    w = *p++;                           \
-    w <<= 8;                            \
-    w |= (unsigned char)*p++;           \
-    w <<= 8;                            \
-    w |= (unsigned char)*p++;           \
-    w <<= 8;                            \
-    w |= (unsigned char)*p++
-
-/* Start the bit reader: acc holds nxt less the n bits already used. The function and its name
- * are our guess. */
-static inline void mpvAlignP(unsigned int *d, unsigned int w, int n)
-{
-    if (n != 0)
-        *d = w << n;
-    else
-        *d = w;
-}
-
-/* v = the next n bits (n > 0). */
-#define MPV_GETBITS(v, n)                       \
-    if (bitpos >= 32 - (n)) {                   \
-        bitpos -= 32 - (n);                     \
-        if (bitpos != 0) {                      \
-            acc |= nxt >> ((n) - bitpos);       \
-            v = acc >> (32 - (n));              \
-            acc = nxt << bitpos;                \
-        } else {                                \
-            v = acc >> (32 - (n));              \
-            acc = nxt;                          \
-        }                                       \
-        MPV_LOADW(nxt);                         \
-    } else {                                    \
-        v = acc >> (32 - (n));                  \
-        acc <<= (n);                            \
-        bitpos += (n);                          \
-    }
-
-/* v = the next bit. */
-#define MPV_GETBIT(v)                           \
-    v = acc >> 31;                              \
-    if (bitpos == 31) {                         \
-        acc = nxt;                              \
-        bitpos = 0;                             \
-        MPV_LOADW(nxt);                         \
-    } else {                                    \
-        bitpos++;                               \
-        acc <<= 1;                              \
-    }
+#include "godhand/mpvBits.h"
 
 /* Decodes a group of pictures header: the time code and the closed GOP
  * and broken link flags. */

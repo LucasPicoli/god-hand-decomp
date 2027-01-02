@@ -106,8 +106,10 @@ extern void sflib_SetErrSub(SfdErrSlot *slot, int code);
 /* Pass len bytes of track ch to its supply object in mode and count them; 0, or SFLIB_SetErr's code
  * when the object takes less twice. */
 extern int sfbuf_RingAddSub(struct SftimHn *hn, int ch, int len, int mode);
-/* Nonzero when condition 0x31 is set; the video one also when 0x39 is. */
+/* Nonzero when condition 0x31 is set; the system one also when 0x38 is, the video one when 0x39
+ * is. */
 extern int SFCON_IsEndcodeSkip(void *h);
+extern int SFCON_IsSystemEndcodeSkip(void *h);
 extern int SFCON_IsVideoEndcodeSkip(void *h);
 /* func_00350528, or error 0xFF000185 when the handle check fails. */
 extern int SFD_SetPicUsrBuf(struct SftimHn *hn, unsigned char *buf, int num, int size);

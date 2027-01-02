@@ -8,8 +8,6 @@
 #include "godhand/vu0.h"
 #include "godhand/cCollisionScroll.h"
 
-extern void func_00154A90(cModelNode *node, void *buf, int c);
-extern void func_00155358(cModelNode *node, void *buf, int c);
 extern void func_00148F50(cModelNode *node, cScrHeader **data, void *box);
 extern void func_001490B0(cModelNode *node, cScrHeader **data, void *box);
 
@@ -63,7 +61,7 @@ int cModelNode_setupAlloc(cModelNode *node, cScrHeader *data, int b, int flags, 
     int big;
 
     node->unk400 = b;
-    node->unk384 = 0;
+    node->texBank = 0;
     node->dispFlags = flags;
     node->tag = 0;
     node->data = data;

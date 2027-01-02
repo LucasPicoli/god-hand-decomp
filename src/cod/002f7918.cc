@@ -44,9 +44,7 @@ void func_002F7918(cFxPartTrail *self)
         }
     }
     {
-        cVec at;
-
-        StoreVecFromFieldB0_2B6160(&at, self);
+        cVec at = StoreVecFromFieldB0_2B6160(self);
         cVec_copy3(self->base.pts, &at);
     }
     if (self->part == 0) {

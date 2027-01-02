@@ -67,6 +67,16 @@ typedef struct MpvLibWork {
 } MpvLibWork;
 typedef char MpvLibWork_size_check[(sizeof(MpvLibWork) == 0x5C) ? 1 : -1];
 
+/* One direction's motion vector coding, from the picture header (0x36B3C8 to 0x36B4BC). */
+typedef struct MpvMvCode {
+    int fullPel;                /* 0x00 full_pel_*_vector */
+    int rSize;                  /* 0x04 f_code - 1 */
+    int shift;                  /* 0x08 27 - rSize */
+    int f;                      /* 0x0C 1 << rSize */
+    char unk10[0x24 - 0x10];
+} MpvMvCode;
+typedef char MpvMvCode_size_check[(sizeof(MpvMvCode) == 0x24) ? 1 : -1];
+
 typedef struct MpvHandle {
     char unk000[0x78];
     int cnt[8];                 /* 0x078 MPV_GetDctCnt reads the last two */
@@ -76,14 +86,24 @@ typedef struct MpvHandle {
     int cond[16];               /* 0x190 MPV_SetCond values */
     MpvPicAtr picAtr;           /* 0x1D0 */
     MpvErr err;                 /* 0x250 */
-    char unk264[0x2A8 - 0x264];
+    char unk264[0x2A4 - 0x264];
+    int unk2A4;                 /* 0x2A4 aspect_ratio_information (0x36A9F4) */
     int bitRate;                /* 0x2A8 */
     int blocks;                 /* 0x2AC */
-    char unk2B0[4];
+    int unk2B0;                 /* 0x2B0 constrained_parameters_flag (0x36AC40) */
     int d;                      /* 0x2B4 */
     int e;                      /* 0x2B8 */
     int c;                      /* 0x2BC */
-    char unk2C0[0x35C - 0x2C0];
+    char unk2C0[0x2D4 - 0x2C0];
+    int unk2D4;                 /* 0x2D4 set from unk2DC for each picture (0x36B5D4) */
+    char unk2D8[4];
+    int unk2DC;                 /* 0x2DC */
+    char unk2E0[0x2F0 - 0x2E0];
+    MpvMvCode mvFwd;            /* 0x2F0 P and B pictures (0x36B3C4) */
+    MpvMvCode mvBwd;            /* 0x314 B pictures (0x36B4CC) */
+    char unk338[0x344 - 0x338];
+    int unk344;                 /* 0x344 macroblocks in a picture, less 1 (0x36ADF4) */
+    char unk348[0x35C - 0x348];
     int codec;                  /* 0x35C MPV_CODEC_* */
     int unk360;                 /* 0x360 */
     int unk364;                 /* 0x364 */
@@ -102,8 +122,9 @@ typedef struct MpvHandle {
     SfdSjCh ch[4];              /* 0x3BC user data channels */
     MpvPicUsr usr;              /* 0x3EC */
     char unk3F8[4];
-    int unk3FC;                 /* 0x3FC mpvhdec_DecGscSj clears it and the next */
-    int unk400;                 /* 0x400 */
+    /* I and P pictures since the group header (0x36B380); mpvhdec_DecGscSj clears it and unk400 */
+    int unk3FC;                 /* 0x3FC */
+    int unk400;                 /* 0x400 B pictures since the last I or P picture (0x36B3A0) */
     char unk404[4];
     int stopReq;                /* 0x408 */
     char unk40C[0x440 - 0x40C];

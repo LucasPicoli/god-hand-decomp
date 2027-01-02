@@ -10,10 +10,10 @@
     "total_functions": 10577,
     "matched_functions": 10248,
     "matched_functions_percent": 96.88948,
-    "complete_code": 2456692,
-    "complete_code_percent": 86.61632864317214,
+    "complete_code": 2457724,
+    "complete_code_percent": 86.65271417752474,
     "total_units": 14893,
-    "complete_units": 4604
+    "complete_units": 4605
   },
   "units": [
     {
@@ -656459,7 +656459,8 @@
           "engine",
           "engine.enemy"
         ],
-        "auto_generated": true
+        "auto_generated": true,
+        "complete": true
       }
     },
     {
@@ -661025,8 +661026,8 @@
         "total_functions": 9735,
         "matched_functions": 9434,
         "matched_functions_percent": 96.908066,
-        "complete_code": "2337836",
-        "complete_code_percent": 86.66445,
+        "complete_code": "2338868",
+        "complete_code_percent": 86.70271,
         "total_units": 14385,
         "complete_units": 4107
       }
@@ -661062,8 +661063,8 @@
         "total_functions": 32,
         "matched_functions": 31,
         "matched_functions_percent": 96.875,
-        "complete_code": "2100",
-        "complete_code_percent": 67.049805,
+        "complete_code": "3132",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 5,
         "complete_units": 4

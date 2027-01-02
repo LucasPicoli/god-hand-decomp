@@ -13,8 +13,6 @@ extern void func_001B76D8(void *self);
 extern void LayerScreen_hideLayers(Slot1 *self, int a1);
 extern void func_001E3E40(Slot1 *self, unsigned short a1, int a2, int a3);
 extern float Curve_sample(cIDBaseObj *obj, int frame, int recNo, int a3);
-extern int func_002AC6E0(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEnt *ent);
-extern int func_002AC878(cIDBaseObj *obj, float t, float *x, float *y, cIDBaseEnt *ent);
 
 /* Step 0 of the icon screen: grow the main entry's scale and spin each frame; when the scale reaches 1.0, snap both to
  * the source record's values, show the three child entries again, go to step 1 and move the display. */

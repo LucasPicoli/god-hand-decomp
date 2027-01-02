@@ -17,7 +17,6 @@ extern void cFILTER_drawOverlayStrips(char *ctx);
 extern void func_0029AC10(char *ctx);
 extern void func_0029BAB8(char *ctx);
 extern void cFILTER_remapChannels(char *ctx);
-extern void func_0029DA70(char *ctx);
 extern void func_0029E8E0(char *ctx);
 extern void func_002A39A8(char *ctx);
 extern void func_002A0C60(char *ctx);

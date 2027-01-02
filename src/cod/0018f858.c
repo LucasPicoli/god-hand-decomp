@@ -10,7 +10,6 @@
 #include "godhand/angle.h"
 #include "godhand/cOmBaseRetire.h"
 
-extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
 typedef struct cOmBreakSlide {
     cOmBase base;                       /* 0x000 */

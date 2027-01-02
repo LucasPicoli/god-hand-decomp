@@ -77,7 +77,9 @@ typedef struct cFxTrail {
     cObjLink *link;                     /* 0x120 its factor scales the alpha when flags has bit 1 */
     char unk124[0x64];
     FxTrailColor color;                 /* 0x188 1.0 is full */
-    char unk198[0xAC];
+    char unk198[0x220 - 0x198];
+    unsigned int seed;                  /* 0x220 EspAnim.seed (0x2F5818) */
+    char unk224[0x244 - 0x224];
     signed char frame;                  /* 0x244 current cell of the texture sheet */
     unsigned char cols;                 /* 0x245 cells per row */
     unsigned char rows;                 /* 0x246 */
@@ -116,6 +118,28 @@ typedef struct cFxPartTrail {
 typedef char cFxPartTrail_chk_offset[((int)&((cFxPartTrail *)0)->offset == 0x2F0) ? 1 : -1];
 typedef char cFxPartTrail_chk_partIdx[((int)&((cFxPartTrail *)0)->partIdx == 0x308) ? 1 : -1];
 
+/* A trail whose points move by themselves. func_002F5788 fills it. The type and its names are our
+ * guess. */
+typedef struct cFxRibbon {
+    cFxTrail base;                      /* 0x000 */
+    char unk2E8[8];
+    cVec *work;                         /* 0x2F0 one per segment (0x2F5804) */
+    char unk2F4[0x300 - 0x2F4];
+    float unk300[3];                    /* 0x300 espSpawn.unk144[1] to [3] (0x2F58AC) */
+    char unk30C[4];
+    float unk310;                       /* 0x310 espSpawn.ofsX (0x2F5890) */
+    float unk314;                       /* 0x314 espSpawn.ofsY (0x2F5898) */
+    float unk318;                       /* 0x318 1 - espSpawn.unk144[0] (0x2F58A4) */
+    float twist;                        /* 0x31C (0x2F58F0) */
+    float spread;                       /* 0x320 (0x2F5924) */
+    float angle[2];                     /* 0x324 (0x2F59B0, 0x2F59B8) */
+    unsigned char kind;                 /* 0x32C espSpawn's plus 2 (0x2F58C8) */
+    char unk32D[3];
+    float phase;                        /* 0x330 (0x2F5888) */
+} cFxRibbon;
+typedef char cFxRibbon_work_check[((int)&((cFxRibbon *)0)->work == 0x2F0) ? 1 : -1];
+typedef char cFxRibbon_phase_check[((int)&((cFxRibbon *)0)->phase == 0x330) ? 1 : -1];
+
 #define FXTRAIL_FAR_Z        65520.0f   /* z of a point not projected through the camera */
 
 /* The record a child's link points into. */
@@ -140,6 +164,11 @@ typedef char cFxTrail_chk_lift[((int)&((cFxTrail *)0)->lift == 0x254) ? 1 : -1];
 typedef char cFxTrail_chk_life[((int)&((cFxTrail *)0)->life == 0x2E4) ? 1 : -1];
 typedef char cFxTrailOwner_chk_fadeC[((int)&((FxTrailOwner *)0)->fadeC == 0x2BC) ? 1 : -1];
 
+/* Allocates a trail's buffers for num segments (001212d0.c): the point arrays, set to (0, 0, 0, 1),
+ * and the two record arrays. Returns 0 when an allocation fails. arg is not used. */
+int func_002EBD10(void *self, int arg, int num);
+/* Sets a ribbon up from its spawn record. Returns 0 when an allocation fails. */
+int func_002F5788(cFxRibbon *self, int arg);
 /* Calls func_002FBED0, then advances vOfs by vStep, wrapped to 0..1 (0x2EC310). */
 void ScrollObj_advanceScroll(cFxTrail *self);
 /* *out = the node's world position with *add added to its local translation; returns out. Two

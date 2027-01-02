@@ -10,10 +10,10 @@ void sfply_ChkCondDfl(void)
 }
 
 __attribute__((section(".text.sftim_GetTimeNone")))
-int sftim_GetTimeNone(void *p, int *tim, int *tunit)
+int sftim_GetTimeNone(SftimHn *hn, int *time, int *unit)
 {
-    if (SFTIM_ChkRegularTime(p) == 0) return 0;
-    *tim = -2;
-    *tunit = 1;
+    if (SFTIM_ChkRegularTime(hn, time, unit) == 0) return 0;
+    *time = -2;
+    *unit = 1;
     return 0;
 }

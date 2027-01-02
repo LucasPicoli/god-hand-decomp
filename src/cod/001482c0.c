@@ -9,8 +9,6 @@
 #include "godhand/cModelFn.h"
 #include "godhand/capVu0.h"
 
-extern void cModel_setTextureExchange(void *model, int set, int rec, int flag);
-
 #define EM_NO_TEX_SWAP      0x251
 #define EM_FLAGS2_SWAPPED   0x10
 #define EM_FLAG254_TEXHIDE  0x10000000
@@ -26,7 +24,10 @@ void cEm00_swapTextureAndShowMesh(cEm00 *self)
     if ((self->emNo ^ EM_NO_TEX_SWAP) == 0) {
         self->emFlags2 |= EM_FLAGS2_SWAPPED;
         self->texFlags |= EM_FLAG254_TEXHIDE;
-        cModel_setTextureExchange(self, self->texSet, EM_RES_REC(EM_RES(self), 0x60), 0);
+        /* (cModel *): cEm00 starts with cModel's fields. (void *), (cTexTable *): the
+         * texture set and the record's address are ints here */
+        cModel_setTextureExchange((cModel *)self, (void *)self->texSet,
+                                  (cTexTable *)EM_RES_REC(EM_RES(self), 0x60), 0);
         /* (cModel *): cEm00 starts with cModel's fields */
         mesh = cModel_getMeshPtr_14B730((cModel *)self, D_0042CAC8);
         if (mesh != 0)

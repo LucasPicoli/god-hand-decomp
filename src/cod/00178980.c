@@ -3,6 +3,7 @@
 #include "godhand/cGameObj.h"
 #include "godhand/cEm00.h"
 #include "godhand/cEm00Fn.h"
+#include "godhand/turnObj.h"
 
 /* Level 1 once cur reaches threshold, else 0. Stores and returns lv. */
 __attribute__((section(".text.cHeatSys_GetHeatLv")))
@@ -99,13 +100,13 @@ void func_00178980(char *a0) {
 }
 
 __attribute__((section(".text.func_001E9078")))
-float func_001E9078(int *a0) {
-    int p = a0[0];
+float func_001E9078(TurnObj *self) {
+    objScroll *target = self->target;
     float f;
-    if (p == 0) {
+    if (target == 0) {
         return 0.0f;
     }
-    f = *(float *)(p + 0x100) * 57.2957763671875f;
+    f = target->rot.x * 57.2957763671875f;
     if (f < 0.0f) {
         f = f + 360.0f;
     }

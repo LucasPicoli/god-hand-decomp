@@ -9,6 +9,7 @@ int DIntr(void);
 int EIntr(void);
 
 /* DMA controller interrupt handlers and channel interrupt masks. */
+int AddDmacHandler(int chan, int (*handler)(int), int next);
 int AddDmacHandler2(int chan, int (*handler)(int, void *), int next, void *arg);
 int RemoveDmacHandler(int chan, int hid);
 int func_003B0810(int cause);   /* EnableDmac */
@@ -52,6 +53,7 @@ int ChangeThreadPriority(int tid, int prio);
 
 /* The new semaphore's id, negative on failure. */
 int CreateSema(struct SemaParam *param);
+int DeleteSema(int sema);
 int WaitSema(int sema);
 int SignalSema(int sema);
 /* The requests iWakeupThread_3B0A40 leaves for topThread (0x3B0878), a ring of 512. */

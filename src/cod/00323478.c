@@ -3,6 +3,7 @@
 #include "godhand/IopXfer.h"
 #include "godhand/mwsfd.h"
 #include "godhand/adxfObj.h"
+#include "godhand/sfmpsDec.h"
 
 extern signed char D_003DED70[];
 
@@ -34,18 +35,16 @@ AdxfObj *adxf_AllocAdxFs(void) {
 }
 
 __attribute__((section(".text.sfmps_ShortSupply")))
-void sfmps_ShortSupply(void *a0, int *out)
+void sfmps_ShortSupply(SftimHn *hn, int *out)
 {
-    int *base;
-    int s1v;
+    SfdChIds *ch = &hn->ch;
+    SfdSjTbl *tbl = (SfdSjTbl *)ch->sjTbl;
     int r;
     int res;
 
-    base = (int *)((char *)a0 + 0x1F74);
-    s1v = base[2];
-    r = SFBUF_GetTermFlg(a0, base[4]);
+    r = SFBUF_GetTermFlg(hn, ch->sj);
     if (r == 1) {
-        sfmps_SetTermDst(a0, *(int *)(s1v + 0x3C));
+        sfmps_SetTermDst(hn, tbl->f3C);
         res = 1;
     } else {
         res = 0;

@@ -12,8 +12,8 @@
 #include "godhand/globals.h"
 #include "godhand/adxPly.h"
 #include "godhand/sfdSys.h"
+#include "godhand/sftim.h"
 
-extern void SFTIM_GetNowTime(int a0, int *out0, int *out1);
 extern void sftim_ResetVtimeTmr(int a0, int a1);
 extern int Obj35C0_GetIndexed_1F34_C368(int a0, int a1);
 extern int Obj35D0_ReturnOne_D048(int a0);
@@ -65,7 +65,7 @@ void sftim_UpdateTime(int a0) {
     int s1 = a0;
     int s0 = s1 + 0xD30;
     int v0, v1;
-    SFTIM_GetNowTime(s1, &tmp0, &tmp1);
+    SFTIM_GetNowTime((SftimHn *)s1, &tmp0, &tmp1);  /* cast: the handle is an int here */
     if (*(int *)(s0 + 0x28C) != tmp0 || *(int *)(s0 + 0x290) != tmp1) {
         sftim_ResetVtimeTmr(s1, s0);
         v0 = tmp0;

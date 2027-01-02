@@ -1,13 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/criStm.h"
-
-typedef struct SpdData {
-    int a;
-    int b;
-} SpdData;
-
-
-
+#include "godhand/motionSeq.h"
 
 /* Motion_seq_readSpdData (assembler: sn): return the 8-byte speed record at data when kind is 1, else a zero record. */
 __attribute__((section(".text.Motion_seq_readSpdData")))

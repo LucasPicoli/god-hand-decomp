@@ -45,6 +45,18 @@ void sceVu0MulMatrix(void *m0, const void *m1, const void *m2);
 /* dst = a * b, through sceVu0MulMatrix; dst may be a or b (001b5160.c). Retail's
  * MtxMultiply__FR7cMatrixRC7cMatrixT1. */
 void MtxMultiply(float *dst, const float *a, const float *b);
+/* out = mtx * vec, returning VU0's clip flags (002a38e8.c): six bits for this point, and above them
+ * those of the last three. mtx is untyped as MtxCopy's matrices are. */
+int katVu0ViewVolumeClip(void *out, const void *mtx, const cVec *vec);
+/* The same for a further point, with the matrix the last call left in VU0 (002a3930.c). */
+int func_002A3930(void *out, const cVec *vec);
+/* The clip flags with four points all beyond one side of the view (0x1F8D08 to 0x1F8D98). */
+#define CLIP4_POS_X 0x041041
+#define CLIP4_NEG_X 0x082082
+#define CLIP4_POS_Y 0x104104
+#define CLIP4_NEG_Y 0x208208
+#define CLIP4_POS_Z 0x410410
+#define CLIP4_NEG_Z 0x820820
 /* dst = src * the translation by trans (MtxInitTransVec). */
 void MtxMulTransVec(float *dst, const float *src, const float *trans);
 

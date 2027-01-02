@@ -23,7 +23,7 @@ int sfmpv_SkipFrm(SftimHn *hn, SjObj *sj)
     ret = sfmpv_ChkMpvErr(hn, r, dt, 0xFF000F07);
     sfmpv_AddRtotSj(hn, dt);
     if (ret == 0) {
-        if ((signed char)pic->picStruct == 0) {
+        if (pic->unk58 == 0) {
             w->f16C = 1;
         }
         SFPLY_AddSkipPic(hn, 1, pic->picType);

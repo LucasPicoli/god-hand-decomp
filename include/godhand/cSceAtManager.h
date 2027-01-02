@@ -29,6 +29,14 @@ typedef struct cSceAtFlagCmd {
     unsigned short bit;                 /* 0x02 0..63 */
 } cSceAtFlagCmd;
 
+/* What a type 6 unit keeps there: the action button's handler and its argument (0x2C1910,
+ * 0x2C1918). */
+typedef struct cSceAtButtonCmd {
+    void (*handler)();                  /* 0x00 */
+    char unk04[4];
+    int arg;                            /* 0x08 */
+} cSceAtButtonCmd;
+
 typedef struct cSceAtUnit {
     unsigned int link;                  /* 0x00 tagged link to the next unit, see SCEAT_LINK_* */
     cArea area;                         /* 0x04 shape and centre */
@@ -60,6 +68,7 @@ typedef struct cSceAtUnit {
     union {
         float pos[3];                   /* 0x5C world position */
         cSceAtFlagCmd flagCmd;          /* 0x5C type 3 (addiu at 0x2C21BC) */
+        cSceAtButtonCmd buttonCmd;      /* 0x5C type 6 */
     };
     char unk68[0x11];
     unsigned char spawnIdx;             /* 0x79 index into the spawn table */
@@ -75,7 +84,9 @@ typedef char cSceAtUnit_chk_typeData[((int)&((cSceAtUnit *)0)->typeData == 0x7C)
 
 typedef struct cSceAtTypeEnt {
     int (*handler)(cSceAtUnit *unit, int arg);    /* 0x0 result unused by callers */
-    int unk4;                           /* 0x4 */
+    unsigned char repeat;               /* 0x4 1: runs even when a unit's handler has already
+                                         * returned 1 (0x2C1980) */
+    char unk5[3];
 } cSceAtTypeEnt;
 
 typedef struct cSceAtManager {
@@ -101,18 +112,35 @@ typedef char cSceAtManager_chk_type8Pos[((int)&((cSceAtManager *)0)->type8Pos ==
 /* cSceAtUnit.flags */
 #define SCEAT_FLAG_ENABLED  0x1
 #define SCEAT_FLAGS_INIT    0x3         /* enabled plus one more bit */
+#define SCEAT_FLAG_NO_TURN  0x10        /* the area doesn't turn with obj (0x2C1E7C) */
+#define SCEAT_FLAG_ANG_OFS  0x20        /* it turns to obj's yaw plus angOfs (0x2C1E94) */
 
-/* cSceAtUnit.frameFlags, set by func_002C1618 (still asm) as it checks the
+/* cSceAtUnit.frameFlags, set by func_002C1618 as it checks the
  * player against each unit's area. Once a frame func_002C1540 copies
- * SCEAT_FRAME_NOW into SCEAT_FRAME_PREV and clears it and the three bits
- * below. */
+ * SCEAT_FRAME_NOW into SCEAT_FRAME_PREV and clears it, SCEAT_FRAME_TRG,
+ * SCEAT_FRAME_HANDLED and SCEAT_FRAME_UNK26. */
 #define SCEAT_FRAME_NOW       0x80000000  /* the player is inside the unit's area */
 #define SCEAT_FRAME_PREV      0x40000000  /* the player was inside it the frame before */
+#define SCEAT_FRAME_ENTER     0x20000000  /* inside it now and not the frame before */
+#define SCEAT_FRAME_LEAVE     0x10000000  /* inside it the frame before and not now */
 #define SCEAT_FRAME_TRG       0x08000000  /* inside it when pad trigger bit 0 (trg) fired */
 #define SCEAT_FRAME_HANDLED   0x02000000  /* the unit's type handler ran */
 /* func_002C1618 adds 0x40 to the handler's event bits when this is set; nothing
  * found sets it, so what it means isn't known yet. */
 #define SCEAT_FRAME_UNK26     0x04000000
+
+/* Event bits func_002C1618 hands a unit's handler; cSceAtUnit.hitKind says which of them the unit
+ * answers to. */
+#define SCEAT_EV_ALWAYS   0x01
+#define SCEAT_EV_TRG      0x02          /* pad trigger bit 0 (GameWork.trg) */
+#define SCEAT_EV_UNK04    0x04          /* bit 0 of GameWork.unk178 */
+#define SCEAT_EV_ENTER    0x10          /* SCEAT_FRAME_ENTER */
+#define SCEAT_EV_LEAVE    0x20          /* SCEAT_FRAME_LEAVE */
+#define SCEAT_EV_UNK40    0x40          /* SCEAT_FRAME_UNK26 */
+/* The other two bits of hitKind: the unit sets the action button (0x2C18DC), and it is turned off
+ * once its handler has run (0x2C19B8). */
+#define SCEAT_HIT_BUTTON  0x08
+#define SCEAT_HIT_ONCE    0x80
 
 /* A unit-list word is a tagged link: SCEAT_LIST_END ends the list, the low
  * 31 bits give the address of the next unit, and SCEAT_LINK_UNIT is set on a
@@ -139,8 +167,17 @@ int cSceAtManager_SetDisableById(cSceAtManager *self, int id);
 void cSceAtManager_AtDataReset(cSceAtManager *self, cSceAtUnit *unit);
 
 /* Runs the type handler of each unit the player is in or has just left; a unit with hitKind bit 0x8
- * sets the action button instead (still asm). */
-void func_002C1618(cSceAtManager *self);
+ * sets the action button instead. 1 when a handler returned 1, else 0 (002c1618.c). */
+int func_002C1618(cSceAtManager *self);
+
+/* 1 when the unit is on. */
+int func_002C0E68(cSceAtUnit *unit);
+/* Turn the unit off; func_002C1618 and cSceAtManager_SetDisable pass 0 as arg, which isn't read
+ * (csceatunit_setdisable.c). */
+void cSceAtUnit_SetDisable(cSceAtUnit *unit, int arg);
+/* 0 while key input is stopped, else 1. Neither parameter is read; func_002C1618 passes them
+ * (0x2C18E4, 0x2C18EC). */
+int func_002C1CC8(cSceAtManager *self, cSceAtUnit *unit);
 
 /* Clear type5Unit to type8Pos, then run func_002C1618; nothing
  * while bit 0x100000 of D_00747A78 is set. */
@@ -162,7 +199,7 @@ float func_002C31D0(cSceAtManager *self, float ang);
  * (002c1ae0.c). */
 int func_002C1AE0(cSceAtManager *self, cSceAtUnit *unit, float *areaA, float *areaB);
 
-/* out = the area of unit e. */
+/* out = the area of unit e, moved with its object or part (002c1d68.cc). */
 void func_002C1D68(cSceAtManager *self, cArea *out, cSceAtUnit *e);
 
 /* The landing point and heading of the jump point unit whose area holds pos; 1 if found. */

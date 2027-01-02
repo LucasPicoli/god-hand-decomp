@@ -10,7 +10,6 @@ extern int sfply_IsAnyoneTerm(char *);
 extern int sfply_EnoughViData(char *);
 extern int sfply_EnoughAiData(char *);
 extern int SFTIM_GetTime(char *, int *, int *);
-extern int UTY_MulDiv(int, int, int);
 extern int func_0035AEC8(int, int, int, int);
 
 __attribute__((section(".text.sfply_IsBpaOff")))

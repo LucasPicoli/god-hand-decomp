@@ -2,12 +2,13 @@
 #include "godhand/globals.h"
 #include "godhand/eeRegs.h"
 #include "godhand/eeKernelFn.h"
+#include "godhand/gsStoreImage.h"
 
 
 
 
 __attribute__((section(".text.sceGsExecLoadImage")))
-int sceGsExecLoadImage(void *lp, void *srcaddr)
+int sceGsExecLoadImage(sceGsLoadImage *lp, void *srcaddr)
 {
     u_int i;
 
@@ -31,7 +32,7 @@ int sceGsExecLoadImage(void *lp, void *srcaddr)
             return -1;
         }
     }
-    D2_QWC = (int)(*(u_long *)((char *)lp + 0x50) & 0x7FFF);
+    D2_QWC = lp->giftag2.NLOOP;
     if (((u_int)srcaddr & 0x70000000) == 0x70000000) {
         D2_MADR = ((u_int)srcaddr & 0xFFFFFFF) | 0x80000000;
     } else {

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cRelSys.h"
+#include "godhand/cDoor.h"
 #include "godhand/cSnd.h"
 #include "godhand/cEvent.h"
 #include "godhand/cCoreSave.h"
@@ -78,7 +79,7 @@ __attribute__((section(".text.func_001FDF88")))
 void func_001FDF88(void *a0) { func_001FDEA8(a0); }
 
 __attribute__((section(".text.func_00200638")))
-void func_00200638(void)
+void func_00200638(cDoor *self)
 {
 	KeyStop();
 }

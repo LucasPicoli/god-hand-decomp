@@ -19,13 +19,13 @@
 #include "godhand/cDamageGive.h"
 #include "godhand/cCollisionScroll.h"
 
-#define PATH_REVERSE 0x1                /* pathFlags: walking the nodes backward */
-#define PATH_LOOP    0x2                /* pathFlags: turn around at either end */
+#define PATH_REVERSE 0                  /* pathFlags bit: walking the nodes backward */
+#define PATH_LOOP    1                  /* pathFlags bit: turn around at either end */
 
 typedef struct cOmb3 {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x600 - 0x5E0];
-    unsigned int pathFlags;             /* 0x600 PATH_* (lwu at 0x1B5354) */
+    int pathFlags;                      /* 0x600 bits PATH_* (and with -2 at 0x1B5398) */
     cVec *nodes;                        /* 0x604 */
     unsigned short nodeNum;             /* 0x608 */
     unsigned short node;                /* 0x60A the node it walks to */

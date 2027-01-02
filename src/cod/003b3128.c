@@ -6,8 +6,6 @@
 #include "godhand/eeKernel.h"
 #include "godhand/sif.h"
 
-extern int   DeleteSema(int id);
-
 __attribute__((section(".text.sceSifCallRpc")))
 int sceSifCallRpc(sceSifClientData *cd, unsigned int fno, unsigned int mode, void *send, int ssize,
                   void *recv, int rsize, void (*efunc)(void *), void *epara)

@@ -7,6 +7,7 @@
 #include "godhand/newlibStdlib.h"
 #include "godhand/menuCtl.h"
 #include "godhand/seqNode.h"
+#include "godhand/texBank.h"
 
 extern const char D_0045C210[] __attribute__((aligned(8)));
 extern char D_0077BE80[] __attribute__((aligned(8)));
@@ -14,10 +15,6 @@ extern const char D_0045C208[];
 extern void func_0032D9B8(void *, char *, int);
 extern char D_0076B340[];
 extern void func_00379838(char *);
-extern void func_00151990(char *w, unsigned int name, char *pa, char *pb, int type);
-extern void func_00151CC0(char *w, unsigned int name, char *pa, char *pb, int type);
-extern void func_00151688(char *w, unsigned int name, char *pa, char *pb, int type);
-extern void func_00151FA0(char *w, unsigned int name, char *pa, char *pb, int type);
 
 typedef char achar __attribute__((aligned(8)));
 
@@ -284,71 +281,61 @@ void func_003794D0(char *self)
     func_00379910((MenuActObj *)self);
 }
 
-typedef struct {
-    unsigned int name;
-    int b;
-    int c;
-    int v;
-} Ent;
-
-
-
-
-
-
 
 __attribute__((section(".text.func_00151398")))
 int func_00151398(char *w, unsigned int name, int type)
 {
-    Ent *e = (Ent *)(w + 0x3C990);
-    char *pa;
-    char *pb;
+    TexBankData *bank = (TexBankData *)w;   /* the cast: texBank.h passes the bank as char * */
+    TexBankEnt *e = &bank->name[0][TEXBANK_NAME_MAX - 1];
+    unsigned int *pa;
+    unsigned int *pb;
     int v;
 
     if (type == 2) {
-        e = (Ent *)(w + 0x3D2F0);
+        e = &bank->name[1][TEXBANK_NAME_MAX - 1];
         while (e->name != 0xFFFFFFFF) {
-            if (e->name == name) return e->v;
+            if (e->name == name) return e->index;
             e--;
         }
-        if (e == (Ent *)(w + 0x3C9A0)) return 0;
-        pa = w + 0x3DC6C;
-        pb = w + 0x3DC70;
+        if (e == &bank->name[1][0]) return 0;
+        pa = &bank->mem[1].tbp;
+        pb = &bank->mem[1].cbp;
     } else if (type == 1) {
-        e = (Ent *)(w + 0x3DC50);
+        e = &bank->name[2][TEXBANK_NAME_MAX - 1];
         while (e->name != 0xFFFFFFFF) {
-            if (e->name == name) return e->v;
+            if (e->name == name) return e->index;
             e--;
         }
-        if (e == (Ent *)(w + 0x3D300)) return 0;
-        pa = w + 0x3DC78;
-        pb = w + 0x3DC7C;
+        if (e == &bank->name[2][0]) return 0;
+        pa = &bank->mem[2].tbp;
+        pb = &bank->mem[2].cbp;
     } else {
         while (e->name != 0xFFFFFFFF) {
-            if (e->name == name) return e->v;
+            if (e->name == name) return e->index;
             e--;
         }
-        if (e == (Ent *)(w + 0x3C040)) return 0;
-        pa = w + 0x3DC60;
-        pb = w + 0x3DC64;
+        if (e == &bank->name[0][0]) return 0;
+        pa = &bank->mem[0].tbp;
+        pb = &bank->mem[0].cbp;
     }
-    v = *(unsigned short *)(w + 0x3F8A8);
+    v = bank->tex0Num;
     e->name = name;
-    e->b = *(int *)pa;
-    e->c = *(int *)pb;
-    e->v = *(unsigned short *)(w + 0x3F8A8);
+    e->tbp = *pa;
+    e->cbp = *pb;
+    e->index = bank->tex0Num;
+    /* the casts on name: a file is looked up by its address */
     switch (func_00151630(name)) {
     case 0:
-        func_00151990(w, name, pa, pb, type);
+        func_00151990(bank, (Tim2FileHdr *)name, pa, pb, type);
         break;
     case 1:
-        func_00151CC0(w, name, pa, pb, type);
+        func_00151CC0(bank, (Tim2FileHdr *)name, pa, pb, type);
         break;
     case 2:
-        func_00151688(w, name, pa, pb, type);
+        func_00151688(bank, (TexUpFile *)name, pa, pb, type);
         break;
     case 3:
-        func_00151FA0(w, name, pa, pb, type);
+        func_00151FA0(bank, (Tim2Pack *)name, pa, pb, type);
         break;
     }
     return v;

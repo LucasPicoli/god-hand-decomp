@@ -10,6 +10,7 @@
 #include "godhand/cCockBossBar.h"
 #include "godhand/cIDBase.h"
 #include "godhand/cGameObj.h"
+#include "godhand/cOmBase.h"
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
 #include "godhand/unkObj.h"
@@ -17,7 +18,6 @@
 
 extern void func_001F7820(void *mgr, void *ent);
 extern void cNode_clearActiveRecursive(void *self);
-extern long func_001B8030(void *obj);
 
 /* Draw the boss bar when it has its data and a boss whose hpMax is set, is ready, neither game
  * flag stops the displays and the save state's bit 0 is clear. */
@@ -154,7 +154,7 @@ int getItemNumInRoom(void)
     for (p = (char **)D_00754C58.v->begin; p != (char **)D_00754C58.v->end; p++) {
         k = *(unsigned short *)(*p + 0x2FE);
         if (inrange(k, ACTOR_ITEM_FIRST, ACTOR_ITEM_END) & 0xFF) {
-            if (func_001B8030(*p) == 1) {
+            if (func_001B8030((cGameObj *)*p) == 1) {   /* the entry as an object */
                 n++;
             }
         }

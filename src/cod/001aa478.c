@@ -2,15 +2,14 @@
 
 #include "godhand/cObj.h"
 #include "godhand/cOmBase.h"
+#include "godhand/cOmEntry.h"
 #include "godhand/cDvd.h"
 #include "godhand/globals.h"
 #include "godhand/cModelFn.h"
 #include "godhand/player.h"
 #include "godhand/cSnd.h"
 
-extern void func_001C2378(void *self);
 extern void cOmBase_setMeshColorFromLayer(void *self, int layer, float r, float g, float b);
-extern void func_001C24E8(void *self);
 extern void func_002011B0(cDvd *self);
 
 /* An actor with an aim record past cObj: two ints at 0x630/0x634 and two vectors at 0x640/0x650. */
@@ -32,7 +31,8 @@ void cObj_setupAimStep2(AimObj *self, int a, int b, cVec *from, cVec *to) {
     cVec_copy3(&self->from, from);
     cVec_copy3(&self->to, to);
     self->step = 2;
-    func_001C2378(self);
+    /* (char *): func_001C2378 takes the object as bytes */
+    func_001C2378((char *)self);
     /* (cModel *): AimObj is this file's own type; the object starts with cModel's fields */
     cModel_calcParts((cModel *)self);
 }
@@ -101,7 +101,8 @@ void cPlayer_tryTrigger(cOmBase *self) {
                 if (self != 0) {
                     if (self->objFlags >= 0) {
                         if (func_003A5678(D_0044D420, COMBASE_UNK4AC(self)) == 0) {
-                            func_001C24E8(self);
+                            /* (cGameObj *): cOmBase starts with cGameObj */
+                            func_001C24E8((cGameObj *)self);
                         }
                     }
                 }

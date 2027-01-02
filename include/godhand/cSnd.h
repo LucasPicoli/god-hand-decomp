@@ -456,6 +456,8 @@ int cSnd_getEmSeGroupOwner(cSnd *self, int id);
 /* Which of the 12 enemy slots listed at D_0044CE48 holds the bank of enemy objId's group
  * and has not failed to load, or -1. */
 int cSnd_EmSeFind(cSnd *self, int objId);
+/* As cSnd_EmSeFind, for a bank that is alive: the slot to start the enemy's own sound from. */
+int cSnd_EmSeCheck(cSnd *self, int objId);
 /* First of the 12 enemy slots listed at D_0044CE48 with no owner, or -1. */
 int cSnd_FindFreeSe(cSnd *self);
 /* Load the bank of enemy id's group into a free enemy slot. Returns the slot, or

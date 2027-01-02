@@ -49,7 +49,7 @@ int sfmps_CopyDstBuft(SftimHn *hn, int ch, char *src, int len, long pts)
         if (D_003EE2FC != 0) {
             usr.pts = pts;
             usr.len = len;
-            if (D_003EE2FC(&hn->usrCb, &usr) == -1) {
+            if (D_003EE2FC(&hn->tim.usrCb, &usr) == -1) {
                 return 0;
             }
         }

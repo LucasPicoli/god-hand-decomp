@@ -79,7 +79,7 @@ struct cObjBase *cObjBase(struct cObjBase *self) {
     self->unk4B0 = 0;
     self->unk4A4 = 0;
     self->shadowData = 0;
-    self->unk420[0] = 0;
+    self->seqEffectOff = 0;
     return self;
 }
 

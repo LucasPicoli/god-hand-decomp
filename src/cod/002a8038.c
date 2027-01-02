@@ -23,25 +23,6 @@ static __inline__ PathLine *PathLineSet_line(PathLineSet *set, int i)
     return &set->lines[i];
 }
 
-/* Point i of the set, or 0 when i is outside 0..ptNum (0x2A8134). The helper is our guess.
- * i > -1: retail tests the index with slti (0x2A811C). With i >= 0: 277 for 283.
- * long in and (in & 0xFF): retail andi 0xFF at 0x2A8134. With int: 279 for 283.
- * With a plain test: 277 for 283. */
-static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
-{
-    long in = 0;
-
-    if (i > -1) {
-        int below = i < set->ptNum;
-
-        in = below;
-    }
-    if ((in & 0xFF) == 0) {
-        return 0;
-    }
-    return &set->pts[i];
-}
-
 /* Called from func_002A74E0 (jal at 0x2A79D4) with check 1.
  * Nearest path line to pos. Keeps the four nearest. When check is 0, the ChkLine
  * pass is skipped (beqz $s4 at 0x2A821C). When check is set, drops any ChkLine
@@ -120,7 +101,7 @@ PathLine *PathLine_findNearest(cVec *pos, int check)
                     continue;
                 }
             } else {
-                Triangle_edgePerp(&foot, &a->pos, &b->pos, pos);
+                foot = Triangle_edgePerp(&a->pos, &b->pos, pos);
                 /* Retail stores &sum at 0x2A8238 and reloads it at 0x2A8384.
                  * Without the pointer: 281 for 283. Set before the second loop: 8 words differ. */
                 sump = &sum;
@@ -129,7 +110,7 @@ PathLine *PathLine_findNearest(cVec *pos, int check)
                 VU0_VADD_XYZ_IP(&sum, 0, &foot);
                 VU0_LQC2(4, sump, 0);
                 VU0_SQC2_MEM(4, &dir, 0);
-                func_00156BE8(&ret, &a->pos, &b->pos, pos, &dir);
+                ret = func_00156BE8(&a->pos, &b->pos, pos, &dir);
                 cVec_copy3(&foot, &ret);
                 if (ChkLine(pos, &foot, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, 1) == 0) {
                     continue;

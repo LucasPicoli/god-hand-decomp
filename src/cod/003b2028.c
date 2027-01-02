@@ -2,7 +2,13 @@
 #include "godhand/sif.h"
 
 __attribute__((section(".text.func_003B2028")))
-void func_003B2028(int *a0, int *a1){ ((int *)a1[7])[a0[4]] = a0[5]; }
+void func_003B2028(void *pkt, void *data)
+{
+    SifSregPkt *p = pkt;
+    SifCmdData *cmd = data;
+
+    cmd->sregs[p->reg] = p->val;
+}
 
 __attribute__((section(".text.func_003B2B70")))
 void func_003B2B70(sceSifRpcPkt *pkt){ pkt->pid = 0; pkt->rec &= ~1u; }

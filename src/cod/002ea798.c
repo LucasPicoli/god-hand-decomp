@@ -1,10 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 
+#include "godhand/cVec.h"
 #include "godhand/vu0.h"
 #include "godhand/capVu0.h"
 #include "godhand/cCamManager.h"
+#include "godhand/cObjBaseFn.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -15,22 +16,22 @@ extern void StoreVecFromFieldB0_2B6160(void *dst, void *self);
 __attribute__((section(".text.func_002EA798")))
 float func_002EA798(void *arg) {
     char *s0 = (char *)arg;
-    float buf[8];
+    cVec pos;
+    cVec eye;
     float r;
 
-    StoreVecFromFieldB0_2B6160(buf, s0);
-    VU0_LQC2(4, &D_005CAFF0[0]->eye, 0);
-    VU0_SQC2(4, buf, 0x10);
+    pos = StoreVecFromFieldB0_2B6160(s0);
+    CVEC_COPY(eye, &D_005CAFF0[0]->eye);
     if (*(float *)(s0 + 0x2C8) != 0.0f) {
         float k = 1000.0f;
-        buf[0] = buf[0] - buf[4];
-        buf[1] = buf[1] - buf[5];
-        buf[2] = buf[2] - buf[6];
-        VU0_LQC2(4, buf, 0);
+        pos.x = pos.x - eye.x;
+        pos.y = pos.y - eye.y;
+        pos.z = pos.z - eye.z;
+        VU0_LQC2(4, &pos, 0);
         VU0_LOAD_SCALAR(5, k);
         VU0_VMULX_XYZ(4, 4, 5);
-        VU0_SQC2(4, buf, 0);
-        r = capVu0Length(buf) / *(float *)(s0 + 0x2C8);
+        VU0_SQC2(4, &pos, 0);
+        r = capVu0Length(&pos.x) / *(float *)(s0 + 0x2C8);
         if (1.0f < r) {
             r = 1.0f;
         }

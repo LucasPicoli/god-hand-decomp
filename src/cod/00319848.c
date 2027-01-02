@@ -1,5 +1,6 @@
 #include "godhand/sideCounter.h"
 #include "godhand/gameWork.h"
+#include "godhand/boxView.h"
 typedef struct { char pad[0x34]; int flags; } SideCheckSub;
 typedef struct {
     char pad0[0x250];
@@ -12,7 +13,6 @@ typedef struct {
 typedef struct { unsigned int lo : 7; unsigned int hi : 1; } HiBitByte;
 
 extern int D_00747A80;
-extern int func_001F8AD8(void *a0, void *a1);
 
 __attribute__((section(".text.func_00319848")))
 int func_00319848(SideCheckObj *p)
@@ -31,7 +31,8 @@ int func_00319848(SideCheckObj *p)
         }
         if (p->st & 2) return 1;
         if (p->st & 0x10000) return 0;
-        if (func_001F8AD8((char *)p + 0x260, (char *)p + 0x80) != 0)
+        /* cast: p is a model, as its box and matrix show (0x319920, 0x31992C) */
+        if (func_001F8AD8(&((cModel *)p)->box, ((cModel *)p)->mtx) != 0)
             return (D_00747A2C.unk00 & 0x04000000) > 0;
     }
     return 1;

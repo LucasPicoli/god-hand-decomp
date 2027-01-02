@@ -16,7 +16,7 @@ void func_00158198(cModel *self)
         const cMeshInfo *mesh = (const cMeshInfo *)(((cModelScript *)self->script)->meshOfs[0]
                                                     + (int)self->script);
         /* (cScrHeader *), (int): the integer sum above, as an address */
-        ScrPartTable table((cScrHeader *)(mesh->dataOfs + (int)mesh));
+        ScrHeaderRef table((cScrHeader *)(mesh->dataOfs + (int)mesh));
 
         i = 0;
         for (part = self->next; part != 0; part = part->next, i++) {

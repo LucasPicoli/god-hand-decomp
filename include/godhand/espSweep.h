@@ -8,7 +8,6 @@
 /* Field names are ours. */
 typedef struct EspSweepNode {
     EspAnim anim;                       /* 0x000 */
-    char unk254[0x2B0 - 0x254];
     int shape;                          /* 0x2B0 0: a ring, else a line */
     int axis;                           /* 0x2B4 a ring turns about y (0) or z (1) */
     unsigned int num;                   /* 0x2B8 steps */

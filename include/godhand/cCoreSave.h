@@ -187,8 +187,11 @@ void cCoreSave_dropLevelPoint(cCoreSave *self);
 int cCoreSave_findFreeReelSlot(cCoreSave *self);
 int cCoreSave_findNextStage(cCoreSave *self);
 void cCoreSave_freeItem(cCoreSave *self, unsigned short id);
-/* Store position, yaw, extra and *flag in the used item record with serial (001fb1c0.c). */
 struct cVec;
+/* Remember an item for the current room; returns its serial (001faff0.c). */
+unsigned short cCoreSave_addItem(cCoreSave *self, int kind, struct cVec *pos, struct cVec *rot,
+                                 int extra, unsigned char *flag);
+/* Store position, yaw, extra and *flag in the used item record with serial (001fb1c0.c). */
 void func_001FB1C0(cCoreSave *self, unsigned short serial, struct cVec *pos, struct cVec *rot,
                    int extra, unsigned char *flag);
 void cCoreSave_gameInit(cCoreSave *self);

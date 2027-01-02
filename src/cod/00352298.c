@@ -1,5 +1,58 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftim.h"
+#include "godhand/newlibString.h"
+
+/* The time of picture pic on the stream's clock, in 90 kHz ticks, 0 or more. The first time stamp
+ * gives the clock's offset (tim->clockBase). A stamp that differs from the last one is used as it
+ * is, and given back in *pts; pictures that repeat it (only the low words are compared, 4 bytes,
+ * 0x352170) are placed by counting frames from the picture that had it. newGroup starts the frame
+ * offsets again from 0. */
+__attribute__((section(".text.sfmpv_ComplementPts")))
+long sfmpv_ComplementPts(SftimWork *tim, SfdCmplPts *cmpl, MpvPicAtr *pic, const SfptsItem *item,
+                         int newGroup, long *pts)
+{
+    int rate = D_00459920[pic->rate];
+    int ofs = pic->ofs;
+    long base = tim->clockBase;
+    long time;
+    int n;
+
+    if (base < 0) {
+        base = item->pts - sfmpv_Nfrm2Pts(ofs, rate);
+        if (base < 0)
+            base = 0;
+        tim->clockBase = base;
+    }
+    time = item->pts - base;
+    if (time < 0)
+        time = 0;
+    if (func_003A50B4(&cmpl->last, item, 4) != 0) {
+        /* Retail reads it before it stores the copy (0x35218C, 0x352190). Read in the if, 93 for 95
+         * instructions. */
+        int picType = pic->picType;
+
+        cmpl->last = *item;
+        cmpl->ofs = ofs;
+        cmpl->base = 0;
+        if (picType == MPEG_B_TYPE)
+            cmpl->run = 1;
+        else
+            cmpl->run = 0;
+        *pts = item->pts;
+    } else {
+        if (newGroup != 0) {
+            cmpl->base = cmpl->base + cmpl->run + 1;
+            cmpl->ofs = 0;
+            cmpl->run = 0;
+        }
+        n = ofs - cmpl->ofs;
+        cmpl->run = (n < cmpl->run) ? cmpl->run : n;
+        time += sfmpv_Nfrm2Pts(cmpl->base + n, rate);
+        if (time < 0)
+            time = 0;
+    }
+    return time;
+}
 
 /* Keep each picture's repeat-field counts, by frame offset % 64: unk0 is the picture's own count
  * (its time code's fieldA; -1 marks a slot with no picture) and fieldB the running total before it.

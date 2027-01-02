@@ -113,7 +113,7 @@ void sfxzmv_MakeCnvZTbl(int a0, int a1, int a2, char *a3) {
 
 __attribute__((section(".text.sfmps_AdjustAvPlay")))
 void sfmps_AdjustAvPlay(SftimHn *hn) {
-    SfdSjTbl *mps = hn->ch.sjTbl;
+    SfdSjTbl *mps = (SfdSjTbl *)hn->ch.sjTbl;
 
     if (GetArrayElemA0C_35A1C8(hn, 6) && GetArrayElemA0C_35A1C8(hn, 0x50)
         && !SFBUF_GetWTot(hn, 2) && mps->f08 == 0
@@ -135,8 +135,7 @@ int sfmpv_IsSkip(SftimHn *hn, SjChunk *ck) {
 
     if (GetArrayElemA0C_35A1C8(hn, 0x2F) == 1) return 1;
     if (GetArrayElemA0C_35A1C8(hn, 0x27) == 1) return 0;
-    /* (signed char *): retail tests only the low byte (0x353400) */
-    if (*(signed char *)&pic->picStruct != 0) return w->f16C;
+    if (pic->unk58 != 0) return w->f16C;
     picType = pic->picType;
     if (sfmpv_IsSeekSkip(hn) != 0) r = 1;
     else if (sfmpv_IsPtypeSkip(hn, picType) != 0) r = 1;

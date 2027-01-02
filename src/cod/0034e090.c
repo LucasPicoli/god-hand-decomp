@@ -12,7 +12,7 @@ int SFD_SetElementOutSj(SftimHn *hn, int id, void *sj, int a, int b)
         return SFLIB_SetErr(0, 0xFF000171);
     }
     if ((unsigned int)(id - 0xBC) < 0x44) {
-        tbl = hn->ch.sjTbl;
+        tbl = (SfdSjTbl *)hn->ch.sjTbl;
         tbl->unk154 = b;
         tbl->sj[id - 0xBC] = sj;
         tbl->unk150 = a;

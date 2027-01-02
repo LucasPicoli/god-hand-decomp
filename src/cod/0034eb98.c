@@ -13,7 +13,7 @@ int sfmps_CopyAudio(SftimHn *s, int t, char *src, int len, long pts)
         return 1;
     }
     ch = &s->ch;
-    tm = ch->sjTbl;
+    tm = (SfdSjTbl *)ch->sjTbl;
     if (tm->mark == -1) {
         tm->mark = t;
     }

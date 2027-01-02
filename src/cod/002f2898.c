@@ -3,8 +3,7 @@
 #include "godhand/espSweep.h"
 #include "godhand/globals.h"
 #include "godhand/cObjBaseFn.h"
-
-extern int func_0031D098(void *work);
+#include "godhand/rand.h"
 
 static inline void setVec4(cVec *d, float x, float y, float z)
 {
@@ -40,7 +39,7 @@ int func_002F2898(EspSweepNode *a)
     if (a->anim.unk103 == -1)
         v = func_002B6310(&a->anim.base);
     else
-        StoreVecFromFieldB0_2B6160(&v, a);
+        v = StoreVecFromFieldB0_2B6160(a);
     cVec_copy3(&a->center, &v);
 
     if (a->random)

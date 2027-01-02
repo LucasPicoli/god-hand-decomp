@@ -5,7 +5,6 @@
 
 extern int D_0041DCC8[];
 extern void __builtin_delete(void);
-extern void pl00_reset(void);
 
 __attribute__((section(".text.InitPtrField80AndForward_144AD0")))
 void InitPtrField80AndForward_144AD0(void *a0, int a1) {

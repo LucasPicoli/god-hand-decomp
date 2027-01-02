@@ -127,7 +127,7 @@ __attribute__((section(".text.WrapObj_wrapIntoBox")))
 void WrapObj_wrapIntoBox(WrapObj *self)
 {
     float center[4] __attribute__((aligned(16)));
-    float pos[4] __attribute__((aligned(16)));
+    cVec pos;
     float out[4] __attribute__((aligned(16)));
     float *src;
     float *dst;
@@ -139,15 +139,15 @@ void WrapObj_wrapIntoBox(WrapObj *self)
         center[1] = src[1];
         center[2] = src[2];
     }
-    StoreVecFromFieldB0_2B6160(pos, self);
-    if (pos[0] < center[0] - self->radius) pos[0] = center[0] + self->radius;
-    else if (center[0] + self->radius < pos[0]) pos[0] = center[0] - self->radius;
-    if (pos[1] < center[1] - self->radius) pos[1] = center[1] + self->radius;
-    else if (center[1] + self->radius < pos[1]) pos[1] = center[1] - self->radius;
-    if (pos[2] < center[2] - self->radius) pos[2] = center[2] + self->radius;
-    else if (center[2] + self->radius < pos[2]) pos[2] = center[2] - self->radius;
+    pos = StoreVecFromFieldB0_2B6160(self);
+    if (pos.x < center[0] - self->radius) pos.x = center[0] + self->radius;
+    else if (center[0] + self->radius < pos.x) pos.x = center[0] - self->radius;
+    if (pos.y < center[1] - self->radius) pos.y = center[1] + self->radius;
+    else if (center[1] + self->radius < pos.y) pos.y = center[1] - self->radius;
+    if (pos.z < center[2] - self->radius) pos.z = center[2] + self->radius;
+    else if (center[2] + self->radius < pos.z) pos.z = center[2] - self->radius;
     dst = out;
-    VU0_LQC2(4, pos, 0);
+    VU0_LQC2(4, &pos, 0);
     VU0_SQC2(4, center, 0x20);
     cNode_setTranslationFromWorld(self, dst);
     func_002FBED0(self);

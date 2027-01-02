@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 */
 
-#include "godhand/cGameObj.h"
+#include "godhand/cOmBase.h"
 
 /* Whether obj is an item: its actor id lies in [0x3C0, 0x400). */
 __attribute__((section(".text.func_001B8030")))

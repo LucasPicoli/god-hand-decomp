@@ -26,10 +26,11 @@ int cFxTrail_setup(cFxTrail *self, void *arg)
     if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
         self->segNum = FXTRAIL_SEG_DEF;
     }
-    if (func_002EBD10(self, arg, self->segNum) == 0) {
+    /* (int): func_002EBD10 doesn't use its second argument. */
+    if (func_002EBD10(self, (int)arg, self->segNum) == 0) {
         return 0;
     }
-    StoreVecFromFieldB0_2B6160(&start, self);
+    start = StoreVecFromFieldB0_2B6160(self);
     for (i = 0; i < self->segNum; i++) {
         cVec_copy3(self->pts + i, &start);
         ((FxTrailSeg *)self->segA)->k60 = FXTRAIL_K60;

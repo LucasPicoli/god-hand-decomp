@@ -23,6 +23,18 @@ typedef struct GsAdSt {
     unsigned long addr;
 } GsAdSt;
 
+/* A textured vertex: its texel position, then its GS position. */
+typedef struct GpPolyVtx {
+    GsAdSt st;                          /* 0x00 */
+    GsAd xyz;                           /* 0x10 XYZ3 for the first vertex of a strip, else XYZ2 */
+} GpPolyVtx;
+
+/* The end of a draw packet: its DMA end tag and two VIF words. */
+typedef struct GpEndTag {
+    unsigned long tag;                  /* 0x00 */
+    unsigned int vif[2];                /* 0x08 */
+} GpEndTag;
+
 /* The textured quad packet: the texture upload, the drawing environment and
  * one GIF list of four textured vertices. */
 typedef struct GpPolyFT4Pkt {
@@ -39,10 +51,7 @@ typedef struct GpPolyFT4Pkt {
     GsAd tex1;                          /* 0x1D0 */
     unsigned long primTag[2];           /* 0x1E0 */
     GsAd rgbaq;                         /* 0x1F0 */
-    struct {
-        GsAdSt st;
-        GsAd xyz;
-    } vtx[4];                           /* 0x200 */
+    GpPolyVtx vtx[4];                   /* 0x200 */
     unsigned long endTag;               /* 0x280 */
     unsigned int endVif[2];             /* 0x288 */
 } GpPolyFT4Pkt;                         /* 0x290 */
@@ -132,12 +141,11 @@ typedef char GpFlatSpritePkt_size_check[sizeof(GpFlatSpritePkt) == 0xA0 ? 1 : -1
 typedef char GpFlatSpritePkt_primTag_check[(int)&((GpFlatSpritePkt *)0)->primTag == 0x30 ? 1 : -1];
 typedef char GpFlatSpritePkt_endTag_check[(int)&((GpFlatSpritePkt *)0)->endTag == 0x90 ? 1 : -1];
 
-/* Assembly (0x15C410): builds and queues a textured fan of the n vertices v; s[i] and t[i] are
- * vertex i's ST data (0x15C6F4, 0x15C440, 0x15C7E0..0x15C80C). Returns the packet, or 0. The
- * parameters are as func_00146328 passes them. */
-GpPolyFT4Pkt *func_0015C410(cVec *v, float *s, float *t, int n, unsigned int color, int arg5,
-                            void *tex, int drawMode, int arg8, struct cScrTexCfg *cfg,
-                            int colorNo, int fontNo);
+/* Queues a textured triangle strip of the n vertices v, with the texel positions s[i], t[i]
+ * (0015c410.c). Returns the packet, which has a vertex for each of v, or 0. */
+GpPolyFT4Pkt *func_0015C410(cVec *v, float *s, float *t, unsigned int n, unsigned int color,
+                            int screen, void *tex, unsigned int tbp, int cbp,
+                            struct cScrTexCfg *cfg, int kind, int prio);
 
 /* The two helpers: with the libvu0 calls written in the builders' loops, the compiler walks a
  * pointer through the output array where retail adds i * 16 to a kept base (0x15BF3C and 0x15BF90,

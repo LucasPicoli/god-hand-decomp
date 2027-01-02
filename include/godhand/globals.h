@@ -382,10 +382,10 @@ extern int D_003EE310;                  /* its sample offset */
 extern int D_003EE314;
 extern int D_003EE318;
 extern int D_003EE31C;
-extern int D_003EE320;
+extern char *D_003EE320;
 extern int D_003EE324;
-extern int D_003EE328;
-extern int D_003EE32C;
+extern char *D_003EE328;
+extern char *D_003EE32C;
 extern int D_003EE330;
 extern int D_003EE334;
 extern int D_003EE804;
@@ -1183,6 +1183,9 @@ extern char D_0044D1E8[]; /* the class's method table */
 extern int D_0044D200;
 extern int D_0044D210;
 extern int D_0044D220;
+extern char D_0044D248[];
+extern char D_0044D250[];
+extern char D_0044D258[];
 extern char D_0044D260[];
 extern char D_0044D268[];
 extern int D_0044D3A0;

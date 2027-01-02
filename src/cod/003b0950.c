@@ -4,7 +4,6 @@
 
 /* ee-2.9-991111 */
 
-extern int DeleteSema(int id);
 extern void topThread(ThreadReqRing *r);
 
 __attribute__((section(".text.InitThread")))

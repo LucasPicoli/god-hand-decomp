@@ -20,7 +20,7 @@ extern "C" {
 /* Project the point (sx, sy) of the node's quad into vtx and write its Q. Returns 0 when it is
  * behind the camera or more than QUAD_MARGIN off the screen. */
 __attribute__((section(".text.func_002EAAA8")))
-int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float *q)
+int func_002EAAA8(EspAnim *self, float sx, float sy, EspQuadVtx *vtx, float *q)
 {
     int x, y;
     float mtx[16];
@@ -28,7 +28,7 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
     float zOfs = 0.0f;
     float px, py;
 
-    if ((self->anim.u.flags & FXTRAIL_USE_CAMERA) == 0) {
+    if ((self->u.flags & FXTRAIL_USE_CAMERA) == 0) {
         MtxCopy(mtx, CallThenReturnPlusB0_002B6420_2B61B0(self));
         mtx[0] *= -0.1f;
         mtx[5] *= -0.1f;
@@ -45,24 +45,22 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
             && quadFlag(self, QUAD_FACE_PITCH)) {
             float local[16];
             float view[16];
-            cVec pos;
 
             MtxCopy(view, D_005CAFF0[0]->mtx[5]);
-            StoreVecFromFieldB0_2B6160(&pos, self);
+            cVec pos = StoreVecFromFieldB0_2B6160(self);
             sceVu0ApplyMatrix(&pos, view, &pos);
             MtxCopy(local, func_002B6328(self));
             CopyVec3ToField30_147C40(local, &pos);
             MtxMultiply(mtx, mtx, local);
-        } else if (self->anim.u.flags & QUAD_FACE_YAW) {
+        } else if (self->u.flags & QUAD_FACE_YAW) {
             float local[16];
             float base[16];
-            cVec pos;
             float view[16];
-            cVec rot;
 
             MtxCopy(view, D_005CAFF0[0]->mtx[5]);
-            StoreVecFromFieldB0_2B6160(&pos, self);
+            cVec pos = StoreVecFromFieldB0_2B6160(self);
             sceVu0ApplyMatrix(&pos, view, &pos);
+            cVec rot;
             MtxCopy(base, func_002B6328(self));
             CVEC_COPY(rot, &D_005CAFF0[0]->rot);
             rot.y = 0.0f;
@@ -77,11 +75,9 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
             MtxCopy(view, D_005CAFF0[0]->mtx[0]);
             MtxMultiply(mtx, view, local);
         }
-        if (self->unk254 != 0.0f) {
-            cVec pos;
-
-            StoreVecFromFieldB0_2B6160(&pos, self);
-            hidden = func_002FDE60(mtx, &pos, self->unk254, &depth, &zOfs);
+        if (self->lift != 0.0f) {
+            cVec pos = StoreVecFromFieldB0_2B6160(self);
+            hidden = func_002FDE60(mtx, &pos, self->lift, &depth, &zOfs);
         } else {
             hidden = func_002FDDA8(mtx, &depth);
         }
@@ -90,12 +86,12 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
         }
     }
 
-    px = self->anim.pivotX;
-    py = self->anim.pivotY;
-    if (self->anim.u.flags & FXTRAIL_FLIP_A) {
+    px = self->pivotX;
+    py = self->pivotY;
+    if (self->u.flags & FXTRAIL_FLIP_A) {
         px = 1.0f - px;
     }
-    if (self->anim.u.flags & FXTRAIL_FLIP_B) {
+    if (self->u.flags & FXTRAIL_FLIP_B) {
         py = 1.0f - py;
     }
 
@@ -104,7 +100,7 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
         cVec point;
         cVec screen;
 
-        cVec_set4(&size, self->anim.width * QUAD_HEIGHT, QUAD_HEIGHT, 0.0f, 1.0f);
+        cVec_set4(&size, self->width * QUAD_HEIGHT, QUAD_HEIGHT, 0.0f, 1.0f);
         point.w = 1.0f;
         point.z = 0.0f;
         point.x = size.x * px + (-size.x * (1.0f - px) - size.x * px) * sx;
@@ -115,7 +111,7 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
         sceVu0FTOI4Vector(vtx, &screen);
     }
 
-    if (self->unk254 != 0.0f) {
+    if (self->lift != 0.0f) {
         /* (int): retail converts zOfs to an int and adds it to z (cvt.w.s 0x2EAE9C). */
         vtx->z += (int)zOfs;
     }

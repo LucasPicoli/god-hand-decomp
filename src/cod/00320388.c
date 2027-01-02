@@ -574,13 +574,13 @@ int func_00349480(void)
 static __inline__ void sfmpv_CommitFrm(SftimHn *hn, SfdWork *work, MpvPicAtr *pic, SfdErr *err,
                                        MpvHandle *dec, SfdFrm *f, SfdOut *out, int x, int y)
 {
-    int f38;
+    int picStruct;
 
     f->f48 = work->f88;
-    f38 = pic->f38;
+    picStruct = pic->picStruct;
     f->x = out->f28 + x + work->xOfs;
     f->y = out->f2C + y;
-    if (f38 != 3 && work->hold == 0)
+    if (picStruct != 3 && work->hold == 0)
         work->hold = f;
     else
         work->hold = 0;

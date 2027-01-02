@@ -7,7 +7,6 @@
 #include "godhand/cEmSetParam.h"
 
 extern int D_00747A84;
-extern void func_002BECB0(void *a0, long a1);
 extern void func_001B7BB8(void *a0);
 extern void cIDBase_clear(int a0);
 

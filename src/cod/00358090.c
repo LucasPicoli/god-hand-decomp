@@ -2,7 +2,6 @@
 #include "godhand/globals.h"
 #include "godhand/sftim.h"
 
-extern int sftim_GetTimeNone(int a0, int a1, int a2);
 extern int SFTIM_IsStagnant(void *hn);
 
 /* cygnus-2.96 candidate: SFTIM_GetVideoStartSample */
@@ -67,7 +66,6 @@ int SFTIM_GetTimeSub(int a0, int *tp, int *unit)
 
 /* cygnus-2.96 candidate: SFTIM_GetNowTime */
 
-typedef int (*GetTimeFn)(int a0, int a1, int a2);
 
 
 
@@ -75,20 +73,20 @@ typedef int (*GetTimeFn)(int a0, int a1, int a2);
 
 
 __attribute__((section(".text.SFTIM_GetNowTime")))
-int SFTIM_GetNowTime(int a0, int a1, int a2)
+int SFTIM_GetNowTime(SftimHn *hn, int *time, int *unit)
 {
     int cs[4];
-    GetTimeFn *tbl;
-    GetTimeFn fn;
+    SftimTimeFn *tbl;
+    SftimTimeFn fn;
     int r;
     Thunk_func_0033B658(cs);
-    tbl = (GetTimeFn *)(a0 + 0xD30);
-    tbl += GetArrayElemA0C_35A1C8((void *)a0, 0xF);
+    tbl = hn->tim.timeFn;
+    tbl += GetArrayElemA0C_35A1C8(hn, 0xF);
     fn = *tbl;
     if (fn == 0) {
         fn = sftim_GetTimeNone;
     }
-    r = fn(a0, a1, a2);
+    r = fn(hn, time, unit);
     Thunk_func_0033B670(cs);
     return r;
 }

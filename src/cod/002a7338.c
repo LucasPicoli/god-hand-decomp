@@ -21,7 +21,7 @@ struct cGameObj *cGameObj(struct cGameObj *self)
     VU0_SQC2_VF0_AT(self->unk590);
     self->kindName = D_0044ADF0;
     self->speedRate = 1.0f;
-    self->unk4D0 = 0xFFFF;
+    self->route[0] = 0xFFFF;
     self->unk531 = -1;
     self->unk510 = 0;
     self->name = 0;

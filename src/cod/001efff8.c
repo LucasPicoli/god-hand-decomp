@@ -14,11 +14,11 @@
 #include "godhand/cModelFn.h"
 #include "godhand/cMessDrawFontCode.h"
 #include "godhand/cCollisionSolid.h"
+#include "godhand/cObjBaseFn.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
 extern void func_001582A0(void *self, void *link, float f12, float f13, int a2, int a3, int t0);
-extern void StoreVecFromFieldB0_2B6160(cVec *dst, void *obj);
 extern void func_002E28F0(void *obj, float y);
 extern char D_005E6900[];
 extern void FileLoader_readWholeFile(void *self);
@@ -175,7 +175,7 @@ void Pos_followGround(char *self)
     cVec normal;                        /* sp+0x70 */
 
     if ((*(unsigned int *)(self + 0x2CC) & GROUNDED) == 0) {
-        StoreVecFromFieldB0_2B6160(&pos, self);
+        pos = StoreVecFromFieldB0_2B6160(self);
         VU0_LQC2(4, &pos, 0);
         VU0_SQC2(4, FRAME, 0x40);
         VU0_LQC2(4, &pos, 0);

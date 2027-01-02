@@ -69,4 +69,60 @@ typedef char ImageUpList_slot_check[(int)&((ImageUpList *)0)->slot == 0x40 ? 1 :
  * is set and mode is not negative; else 0. */
 int ImageUpList_addBlock(ImageUpList *list, TexUpBlock *blk, int dbp, int mode, int kind);
 
+/* One texture the bank has loaded (func_00151398). */
+typedef struct TexBankEnt {
+    unsigned int name;                  /* 0x00 the texture file, as looked up; -1: free */
+    unsigned int tbp;                   /* 0x04 where its images went in GS memory */
+    unsigned int cbp;                   /* 0x08 where its CLUTs went */
+    int index;                          /* 0x0C its first TEX0 in the table */
+} TexBankEnt;
+
+/* GS memory the bank fills: the next free addresses, in blocks of 256 bytes. */
+typedef struct TexBankMem {
+    unsigned int tbp;                   /* 0x00 images */
+    unsigned int cbp;                   /* 0x04 CLUTs */
+    int unk08;
+} TexBankMem;
+
+#define TEXBANK_NAME_MAX    150
+#define TEXBANK_TEX0_MAX    450         /* printed as the limit (0x150ACC) */
+
+/* The texture bank. The names and addresses are by kind: the type func_00151398 takes is 0 for
+ * the first, 2 for the second and 1 for the third. */
+typedef struct TexBankData {
+    ImageUpList images;                         /* 0x00000 */
+    TexBankEnt name[3][TEXBANK_NAME_MAX];       /* 0x3C040 */
+    TexBankMem mem[3];                          /* 0x3DC60 */
+    int unk3DC84;
+    GsTex0 tex0[TEXBANK_TEX0_MAX][2];           /* 0x3DC88 one copy for each half of the double
+                                                 * buffers (0x151B70); TexBuf reads the same */
+    unsigned short tex0Num;                     /* 0x3F8A8 */
+    unsigned char imageNum;                     /* 0x3F8AA image uploads (0x151BA8) */
+    unsigned char clutNum;                      /* 0x3F8AB CLUT uploads (0x151C4C) */
+} TexBankData;
+
+typedef char TexBank_tex0_check[(int)&((TexBankData *)0)->tex0 == 0x3DC88 ? 1 : -1];
+typedef char TexBank_tex0Num_check[(int)&((TexBankData *)0)->tex0Num == 0x3F8A8 ? 1 : -1];
+
+/* Queue the upload of width x height pixels of format psm at src to block dbp of GS memory, whose
+ * buffer is dbw wide (in 64-pixel units). kind picks the draw list. -1 when the list is full, or
+ * when SYS_NO_IMAGEUP is set and mode is not negative; else 0. func_00151168 uploads at half the
+ * width and does not read dbw. */
+int func_00150F68(ImageUpList *list, int src, int psm, int dbp, int dbw, int width, int height,
+                  int mode, int kind);
+int func_00151168(ImageUpList *list, int src, int psm, int dbp, int dbw, int width, int height,
+                  int mode, int kind);
+
+/* Load a TIM2 file into the bank: every picture, or the one picture of a half-width file
+ * (00151990.c). *tbpp and *cbpp are the next free GS blocks and move past what is queued. */
+void func_00151990(TexBankData *const bank, Tim2FileHdr *tim, unsigned int *tbpp,
+                   unsigned int *cbpp, int type);
+void func_00151CC0(TexBankData *bank, Tim2FileHdr *tim, unsigned int *tbpp, unsigned int *cbpp,
+                   int type);
+/* The same for a texture upload file (still asm) and for a pack of TIM2 pictures (00151fa0.c). */
+void func_00151688(TexBankData *bank, TexUpFile *file, unsigned int *tbpp, unsigned int *cbpp,
+                   int type);
+void func_00151FA0(TexBankData *bank, Tim2Pack *pack, unsigned int *tbpp, unsigned int *cbpp,
+                   int type);
+
 #endif

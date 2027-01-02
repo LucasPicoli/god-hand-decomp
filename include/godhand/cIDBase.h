@@ -45,6 +45,10 @@
 #define IDENT_FLAG_ACTIVE    0x80000000  /* entry is in use */
 #define IDENT_FLAG_SCL_PAR   0x40000000  /* draw scale is multiplied by the parent's */
 
+/* cIDBaseSrc.flags */
+#define IDSRC_FLAG_UV_ANIM   0x02000000  /* the texture shows a sheet of cells in turn (0x2ABDC4) */
+#define IDSRC_FLAG_UV_LOOP   0x00100000  /* and starts over after the last cell (0x2ABEB8) */
+
 /* cIDBaseEnt.kind: which draw routine trans() calls */
 #define IDENT_KIND_SPRITE    1
 #define IDENT_KIND_TEXT      2
@@ -61,6 +65,12 @@ struct cScrSpriteDraw;
 
 typedef struct cIDBaseEnt cIDBaseEnt;
 typedef struct cIDBaseSrc cIDBaseSrc;
+
+/* A point of an entry's movement path (0x2AC8D0, 0x2AC8D8). */
+typedef struct cIDPathPt {
+    float x;                    /* 0x0 */
+    float y;                    /* 0x4 */
+} cIDPathPt;                    /* 0x8 */
 
 /* One source record, 0x2E0 bytes. Offsets that the methods read are named. */
 struct cIDBaseSrc {
@@ -101,9 +111,10 @@ struct cIDBaseSrc {
     unsigned char uvRate;       /* 0x69 frames per cell */
     unsigned char uvCols;       /* 0x6A */
     unsigned char uvRows;       /* 0x6B */
-    char unk6C[4];
+    char unk6C[2];
+    short pathNum;              /* 0x6E points in partA in use (lh at 0x2AC8A4) */
     char partB[0xC0];           /* 0x70 */
-    char partA[0x80];           /* 0x130 */
+    cIDPathPt partA[16];        /* 0x130 the path, read through part[0] (0x2AC8C0) */
     short framesA;              /* 0x1B0 */
     char unk1B2[2];
     char partC[0x60];           /* 0x1B4 */
@@ -157,7 +168,8 @@ struct cIDBaseEnt {
     char unk92[2];
     float rotX;                 /* 0x94 */
     float rotY;                 /* 0x98 */
-    char unk9C[4];
+    float pathLen;              /* 0x9C length of the path from its second point to the last
+                                 * but one (swc1 at 0x2ABCDC, lwc1 at 0x2AC8B8) */
     unsigned short jit[5];      /* 0xA0 random jitter (resetAnim); read unsigned, lhu at 0x13DA3C */
     char unkAA[2];
 };                              /* 0xAC */
@@ -236,6 +248,12 @@ void cIDBase_stepMoveAnim(cIDBaseObj *self, cIDBaseEnt *ent);
 void func_002AC1C0(cIDBaseObj *self, cIDBaseEnt *ent);
 void IdEnt_stepCurveRotation(cIDBaseObj *self, cIDBaseEnt *ent);
 void func_002AC378(cIDBaseObj *self, cIDBaseEnt *ent);
+
+/* The point of ent's path at t, 0.0 to 1.0 of pathLen, in *x and *y: func_002AC6E0 along a
+ * Catmull-Rom curve through the points, func_002AC878 along straight lines. 0 when t is over 1.0 or
+ * the path has fewer than four points, 1 otherwise (002ac6e0.c). */
+int func_002AC6E0(cIDBaseObj *self, float t, float *x, float *y, cIDBaseEnt *ent);
+int func_002AC878(cIDBaseObj *self, float t, float *x, float *y, cIDBaseEnt *ent);
 
 /* Restart entry `ent`: clear the display's frame counter, b1D and b1E, then
  * return if `ent` is 0. Otherwise clear the entry's jitter, step each of its

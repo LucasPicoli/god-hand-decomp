@@ -9,7 +9,6 @@
 #include "godhand/angle.h"
 #include "godhand/cOmBaseRetire.h"
 
-extern void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val);
 
 /* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
  * Adjust_theta_vec is 2 words off. */

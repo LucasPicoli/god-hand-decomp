@@ -1,12 +1,10 @@
 #include "godhand/espSys.h"
 #include "godhand/rand.h"
 
-extern int func_0031D098(void *p);
-
 __attribute__((section(".text.func_00300E30")))
 void func_00300E30(espEmitter *self, EspAnim *node)
 {
-    int rnd;
+    unsigned int rnd;
     unsigned int span;
     unsigned short whole;
 

@@ -180,33 +180,29 @@ typedef struct cEffEmitter {
     float sizeScale;            /* 0x2C4 */
 } cEffEmitter;
 
-typedef struct Frame {
-    cEffectParam e;     /* 0x30 */
-    cVec a;             /* 0xB0 */
-    cVec b;             /* 0xC0 */
-    cVec d;             /* 0xD0 */
-    float m[16];        /* 0xE0 */
-} Frame;
-
 /* Every period-th tick, start the emitter's effect at its position, its screen
  * position or the floor below it, then run the object's per-tick update. */
 __attribute__((section(".text.cEffEmitter_spawnEffect")))
 void cEffEmitter_spawnEffect(cEffEmitter *self)
 {
-    Frame f;
+    cEffectParam param;
+    cVec a;
+    cVec b;
+    cVec d;
+    float m[16];
     cEffectParam *e;
     cVec *pos;
 
     if (self->period == 0
         || self->tick % self->period == 0) {
-        e = &f.e;
+        e = &param;
         e->color.x = 1.0f;
         e->color.y = 1.0f;
         e->color.z = 1.0f;
         e->color.w = 1.0f;
-        VU0_SQC2_VF0_MEM(&f.e.unk10, 0);
-        pos = &f.e.unk20;
-        VU0_SQC2_VF0_MEM(&f.e.unk20, 0);
+        VU0_SQC2_VF0_MEM(&param.unk10, 0);
+        pos = &param.unk20;
+        VU0_SQC2_VF0_MEM(&param.unk20, 0);
         {
             float *q = &e->scale.x;
 
@@ -223,66 +219,66 @@ void cEffEmitter_spawnEffect(cEffEmitter *self)
         e->unk4D = 0;
         e->unk4E = 0;
         e->unk50 = 0;
-        VU0_SQC2_VF0_MEM(&f.e.unk60, 0);
+        VU0_SQC2_VF0_MEM(&param.unk60, 0);
         e->unk70 = 0;
         e->unk72 = 0;
         e->unk74 = 0;
         e->unk78 = 0;
         if (self->onScreen == 1) {
-            *(Blob16 *)&f.e.scale = self->scale;
-            StoreVecFromFieldB0_2B6160(&f.a, self);
-            cCamera_getScreenPos(&f.b, D_005CAFF0[0], &f.a);
-            f.e.unk20.x = f.b.x;
-            f.e.unk20.y = f.b.y;
-            f.e.unk20.z = 0.0f;
+            *(Blob16 *)&param.scale = self->scale;
+            a = StoreVecFromFieldB0_2B6160(self);
+            cCamera_getScreenPos(&b, D_005CAFF0[0], &a);
+            param.unk20.x = b.x;
+            param.unk20.y = b.y;
+            param.unk20.z = 0.0f;
         } else {
-            StoreVecFromFieldB0_2B6160(&f.a, self);
-            f.e.unk20.x = f.a.x;
-            f.e.unk20.y = f.a.y;
-            f.e.unk20.z = f.a.z;
-            *(Blob16 *)&f.e.scale = self->scale;
+            a = StoreVecFromFieldB0_2B6160(self);
+            param.unk20.x = a.x;
+            param.unk20.y = a.y;
+            param.unk20.z = a.z;
+            *(Blob16 *)&param.scale = self->scale;
             if (self->toFloor == 1) {
                 cVec *from;
                 cVec *to;
                 cVec *hit;
 
                 /* the line from 1 above the point to 11 below it */
-                VU0_LQC2_SQC2_MEM(4, &f.a, pos);
-                to = &f.b;
-                VU0_LQC2_SQC2_MEM(4, &f.b, pos);
-                VU0_SQC2_VF0_MEM(&f.d, 0);
-                from = &f.a;
-                hit = &f.d;
-                f.a.y += 1.0f;
-                f.b.y -= 11.0f;
+                VU0_LQC2_SQC2_MEM(4, &a, pos);
+                to = &b;
+                VU0_LQC2_SQC2_MEM(4, &b, pos);
+                VU0_SQC2_VF0_MEM(&d, 0);
+                from = &a;
+                hit = &d;
+                a.y += 1.0f;
+                b.y -= 11.0f;
                 ChkLine(from, to, hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1);
-                f.e.unk20.x = f.d.x;
-                f.e.unk20.y = f.d.y;
-                f.e.unk20.z = f.d.z;
+                param.unk20.x = d.x;
+                param.unk20.y = d.y;
+                param.unk20.z = d.z;
             }
-            MtxCopy(f.m, (void *)CallThenReturnPlusB0_002B6420_2B61B0((int)self));
-            VU0_SQC2_VF0_MEM(&f.a, 0);
-            func_00147C88(&f.a, f.m, 0);
+            MtxCopy(m, (void *)CallThenReturnPlusB0_002B6420_2B61B0((int)self));
+            VU0_SQC2_VF0_MEM(&a, 0);
+            func_00147C88(&a, m, 0);
             if (*(signed char *)(self->owner + 0x197) == 0) {
-                f.e.unk10.x = f.a.x;
-                f.e.unk10.y = f.a.y;
-                f.e.unk10.z = f.a.z;
+                param.unk10.x = a.x;
+                param.unk10.y = a.y;
+                param.unk10.z = a.z;
             }
         }
-        f.e.flags = self->effFlags;
-        f.e.unk70 = self->arg;
-        CopyVec16From20_B62E0(&f.a, self);
+        param.flags = self->effFlags;
+        param.unk70 = self->arg;
+        CopyVec16From20_B62E0(&a, self);
         if (self->fixedSize == 0) {
-            f.e.size = self->sizeScale * f.a.x;
+            param.size = self->sizeScale * a.x;
         }
         if (self->effKind == -1) {
             if (self->effId != 0) {
-                f.e.unk74 = self->effId;
-                SetEffect(self->kind, self->id, 0, &f.e, -1,
+                param.unk74 = self->effId;
+                SetEffect(self->kind, self->id, 0, &param, -1,
                           EFFECT_FOLLOW_OWNER);
             }
         } else {
-            SetEffect(self->effKind, self->effId + 1, 0, &f.e, -1,
+            SetEffect(self->effKind, self->effId + 1, 0, &param, -1,
                       EFFECT_FOLLOW_OWNER);
         }
     }

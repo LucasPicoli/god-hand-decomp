@@ -67,9 +67,8 @@ void func_001410A8(DispMgr *self)
                     self->overWait = 30;
                     self->overState = 10;
                 } else {
-                    /* (const int *): TestBit takes the word as an int; bit 3 is set while the
-                     * Kurohuku battle is running */
-                    if (TestBit((const int *)&D_00568240.flags, 3)) {
+                    /* bit 3 is set while the Kurohuku battle is running */
+                    if (ArenaResult_testFlag(&D_00568240, 3)) {
                         classFADE_start(&D_00747470, 0, 10, 0, 0, 0xFF000000, 30);
                         self->overWait = 30;
                         self->overState = 20;

@@ -54,22 +54,36 @@ typedef char SpringLink_damping_check[(int)&((SpringLink *)0)->damping == 0x0C ?
 typedef char SpringLink_rest_check[(int)&((SpringLink *)0)->rest == 0x10 ? 1 : -1];
 typedef char SpringLink_unk14_check[(int)&((SpringLink *)0)->unk14 == 0x14 ? 1 : -1];
 
+#define SPRINGMESH_HIT_MAX 0x80         /* 0x2ADCBC, 0x2ADD94 */
+
+/* A point to push, and by how much. Aligned to 16: retail adds the field offset in the
+ * store (sw 0x20 at 0x2ADE7C and 0x2ADEC0), not to the array. */
+typedef struct SpringHit {
+    SpringNode *node;                   /* 0x00 (sw at 0x2ADE7C) */
+    char unk04[0xC];
+    cVec push;                          /* 0x10 (0x2ADE9C) */
+} __attribute__((aligned(16))) SpringHit;
+
+typedef char SpringHit_size_check[sizeof(SpringHit) == 0x20 ? 1 : -1];
+
 /* The mesh: (cols + 1) by (rows + 1) points, row by row. */
 typedef struct SpringMesh {
     int cols;                           /* 0x00 */
     int rows;                           /* 0x04 */
     int linkNum;                        /* 0x08 springs the step walks (0x2AD99C) */
-    int unk0C;                          /* 0x0C cleared by func_002AD238 */
+    int hitNum;                         /* 0x0C entries of hits in use (0x2ADCB8); cleared by
+                                         * func_002AD238 */
     SpringNode *nodes;                  /* 0x10 */
     SpringLink *links;                  /* 0x14 */
-    char unk18[0x1018];                 /* 0x18 func_002AD238 zeroes 128 quadwords in it,
-                                         * 0x20 apart from 0x30 (0x2AD250) */
+    char unk18[0x8];
+    SpringHit hits[SPRINGMESH_HIT_MAX]; /* 0x20 func_002AD238 zeroes each push (0x2AD250) */
+    char unk1020[0x10];
 } SpringMesh;
 
 typedef char SpringMesh_size_check[sizeof(SpringMesh) == 0x1030 ? 1 : -1];
 typedef char SpringMesh_rows_check[(int)&((SpringMesh *)0)->rows == 0x04 ? 1 : -1];
-typedef char SpringMesh_unk0C_check[(int)&((SpringMesh *)0)->unk0C == 0x0C ? 1 : -1];
-typedef char SpringMesh_unk18_check[(int)&((SpringMesh *)0)->unk18 == 0x18 ? 1 : -1];
+typedef char SpringMesh_hitNum_check[(int)&((SpringMesh *)0)->hitNum == 0x0C ? 1 : -1];
+typedef char SpringMesh_hits_check[(int)&((SpringMesh *)0)->hits == 0x20 ? 1 : -1];
 typedef char SpringMesh_linkNum_check[(int)&((SpringMesh *)0)->linkNum == 0x08 ? 1 : -1];
 typedef char SpringMesh_nodes_check[(int)&((SpringMesh *)0)->nodes == 0x10 ? 1 : -1];
 typedef char SpringMesh_links_check[(int)&((SpringMesh *)0)->links == 0x14 ? 1 : -1];
@@ -140,5 +154,9 @@ static __inline__ int SpringMesh_isUnder(const int &c, int n)
  * the length it has now. weightSum is the sum of the weights. */
 void func_002AD2B8(SpringMesh *self, unsigned int weightSum, SpringNodeDef *nodeDefs,
                    int nodeCount, SpringLinkDef *linkDefs, int linkCount, float totalMass);
+
+/* Lists in self->hits the points of every spring with unk14 set that comes within radius of the
+ * line from pos to height above it, each with the way out (002adc70.cc). */
+void func_002ADC70(SpringMesh *self, cVec *pos, float radius, float height);
 
 #endif /* GODHAND_SPRINGMESH_H */

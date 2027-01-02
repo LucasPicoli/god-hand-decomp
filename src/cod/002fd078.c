@@ -10,7 +10,7 @@
  * (dsrl 7, 0x2FD140): as unsigned int, or tested with & 0x80, 3 words differ (of 301). */
 static __inline__ unsigned long espSpawn_uniform(const espSpawn *rec)
 {
-    unsigned long bits = rec->flags1;
+    unsigned long bits = rec->opt.byte[1];
 
     return bits >> 7;
 }

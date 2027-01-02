@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 
+#include "godhand/motionSeq.h"
 #include "godhand/vu0.h"
 #include "godhand/cIDManager.h"
 #include "godhand/criStm.h"
@@ -78,10 +79,6 @@ void Slot1_updateMarkAt4C0(Slot1 *self) {
 /* sn-2.95.3-136 */
 
 /* Read a 12 byte effect record: zeroed unless `valid` is 1, in which case it is copied from `src`. Returned by value. */
-typedef struct MotionEffectData {
-    int w[3];
-} MotionEffectData;
-
 __attribute__((section(".text.Motion_seq_readEffectData")))
 MotionEffectData Motion_seq_readEffectData(const void *src, unsigned char valid)
 {

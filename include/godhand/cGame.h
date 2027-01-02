@@ -23,6 +23,9 @@ typedef struct PathLinePt {
     char unk10[0x10];
 } PathLinePt;                           /* 0x20 */
 
+#define PATHLINE_NO_POINT    0xFFFF     /* PathLine.a, b: no point (0x2A7094, 0x2A70A0) */
+#define PATHLINE_BLOCKED_BIT 31         /* PathLine.flags: the line is blocked (0x2A7158) */
+
 /* One line between two path points. Bit 30 keeps the line on; bit 31 alone turns it off
  * (0x2A8104, 0x2A8110). */
 typedef struct PathLine {
@@ -43,7 +46,8 @@ typedef struct PathLineSet {
     int ptNum;                          /* 0x10 (lw at 0x2A8128) */
     char unk14[4];                      /* 0x14 loader p14 (func_0031C238) */
     int n18;                            /* 0x18 loader n18; zeroed at 0x31BE78 */
-    char unk1C[4];
+    unsigned int nextLine;              /* 0x1C line func_002A6FF8 tests next (lw at 0x2A7050);
+                                         * unsigned: divu at 0x2A7174 */
 } PathLineSet;                          /* 0x20 */
 
 typedef char PathLine_flags_check[(int)&((PathLine *)0)->flags == 0x8 ? 1 : -1];
@@ -55,6 +59,25 @@ typedef char PathLineSet_lineNum_check[(int)&((PathLineSet *)0)->lineNum == 0x8 
 typedef char PathLineSet_ptNum_check[(int)&((PathLineSet *)0)->ptNum == 0x10 ? 1 : -1];
 typedef char PathLineSet_n18_check[(int)&((PathLineSet *)0)->n18 == 0x18 ? 1 : -1];
 typedef char PathLineSet_size_check[sizeof(PathLineSet) == 0x20 ? 1 : -1];
+
+/* Point i of the set, or 0 when i is outside 0..ptNum. The helper is our guess. i > -1: retail
+ * tests an unsigned short index with slti (0x2A7A14, 0x2A811C), which i >= 0 loses. in is long and
+ * masked where it is used (andi 0xFF at 0x2A78BC, 0x2A7D80, 0x2A8134), and below is copied to it
+ * (0x2A7A28). In func_002A74E0: 493 for 496 instructions with i >= 0, 494 with int in. */
+static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
+{
+    long in = 0;
+
+    if (i > -1) {
+        int below = i < set->ptNum;
+
+        in = below;
+    }
+    if ((in & 0xFF) == 0) {
+        return 0;
+    }
+    return &set->pts[i];
+}
 
 typedef struct cGame {
     unsigned char state;                /* 0x000 the game state func_002A5998 switches on
@@ -93,8 +116,20 @@ extern const float D_0044AE20;
 /* Nearest path line to pos. func_002A74E0 calls it with check 1 (jal at 0x2A79D4).
  * When check is set, drop a line ChkLine finds blocked. Returns 0 when none is left. */
 PathLine *PathLine_findNearest(cVec *pos, int check);
+/* Nearest path point to pos, or 0; check drops points ChkLine finds blocked (002a7cd0.c). */
+PathLinePt *func_002A7CD0(cVec *pos, int check);
+/* Searches the lines for a way from point from to point to, at most depth points long, and puts the
+ * numbers of its points in route, from first, with PATHLINE_NO_POINT after the last; max is the
+ * room in route (16 at 0x2A77EC). Returns the way's length (0x31C048), or D_00450E7C when there is
+ * none (0x31C190); route is left alone then. max and depth are compared unsigned (0x31BF3C,
+ * 0x31C140). The names are our guess. */
+float func_0031BE88(PathLineSet *set, int *route, unsigned int max, unsigned short from, int to,
+                    unsigned int depth);
 /* Clear 0x0, 0x4 and 0xC of the path block and return it (0x31BE5C, 0x31BE60, 0x31BE68). */
 void *PathFinding(PathLineSet *set);
+
+/* Tests two lines of self->path a frame and marks those that are blocked (002a6ff8.c). */
+void func_002A6FF8(cGame *self);
 
 /* func_002A5998's loop on D_005CAC90: func_002A5B00 once before it,
  * func_002A6CA8 and func_002A6DA8 every frame before the switch, then the

@@ -1,5 +1,5 @@
 /* cygnus-2.96 matched TU. */
-#include "godhand/sftim.h"
+#include "godhand/sfmpsDec.h"
 
 struct buf { unsigned char b; char _p[7]; long long v8; long long v10; };
 __attribute__((section(".text.sfmps_pesfn")))

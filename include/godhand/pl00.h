@@ -253,6 +253,8 @@ unsigned long Obj0000_Get_Byte_15F4_Bit7_12CEF0(pl00 *self);
 void StoreVec3Field_12CDF0(pl00 *self, const cVec *carry);
 /* 1 when bit 0x1000 of the flag word at 0x15F4 is set, else 0. */
 int Obj0000_IsSet_Field_15F4_Bit_1000_12C530(pl00 *self);
+/* Start the player's 600-frame timer at 0x5FC and effect 0x4E on him (0012c708.c). */
+void func_0012C708(char *self);
 /* 1 when bit 0x100000 of the flag word at 0x15F4 is set, else 0. */
 int Obj0000_IsSet_Field_15F4_Bit_100000_12CA48(pl00 *self);
 /* 1 when bit 0x1000000 of the flag word at 0x15F4 is set, else 0. */

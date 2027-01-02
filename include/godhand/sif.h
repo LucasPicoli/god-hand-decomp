@@ -163,7 +163,7 @@ typedef struct sceSifRpcState {
 
 /* One command handler slot. */
 typedef struct SifCmdHandlerData {
-    void *func;                         /* 0x0 */
+    void (*func)(void *pkt, void *data);    /* 0x0 */
     void *data;                         /* 0x4 */
     void *gp;                           /* 0x8 */
 } SifCmdHandlerData;
@@ -181,7 +181,25 @@ typedef struct SifCmdData {
 } SifCmdData;
 typedef char SifCmdData_size_check[sizeof(SifCmdData) == 0x20 ? 1 : -1];
 
+/* The packet that gives the other side a command buffer's address: commands 0x80000000 and
+ * 0x80000002, 0x14 bytes (0x3B2398, 0x3B2428). */
+typedef struct SifInitPkt {
+    sceSifCmdHdr hdr;                   /* 0x00 */
+    void *buf;                          /* 0x10 */
+} SifInitPkt;
+
+/* The packet of command 0x80000001: set a software register. */
+typedef struct SifSregPkt {
+    sceSifCmdHdr hdr;                   /* 0x00 */
+    int reg;                            /* 0x10 */
+    int val;                            /* 0x14 */
+} SifSregPkt;
+
 extern SifCmdData D_0077E518;
+extern char D_0077E440[0x80];           /* packets from the IOP arrive here */
+extern char D_0077E4C0[0x40];
+extern SifInitPkt D_0077E500;           /* what sceSifInitCmd sends */
+extern SifCmdHandlerData D_0077E540[32];    /* the system command handlers */
 extern char D_00460040[];               /* the 16-byte packet func_003B2080 sends */
 extern int D_003FAE54;                  /* nonzero once sceSifInitRpc has run */
 extern char D_0077E740[SIF_RPC_TABLE_LEN * 64];    /* RPC packet table */
@@ -195,9 +213,14 @@ unsigned int func_003B2080(sceSifDmaData *list, int n, int intr);
 unsigned int SifSetDma(sceSifDmaData *dma, int count);
 unsigned int isceSifSetDma(sceSifDmaData *dma, int count);
 unsigned int SifGetReg(unsigned int reg);
-void SifSetReg(unsigned int reg, unsigned int val);
+int SifSetReg(unsigned int reg, unsigned int val);
 void func_003B2850(void *p, int size);  /* sceSifWriteBackDCache */
 void sceSifInitCmd(void);
+void SifSetDChain(void);                /* start the DMA channel that receives from the IOP */
+int _sceSifCmdIntrHdlr(int chan);       /* that channel's interrupt handler (0x3B2708) */
+/* System command handlers 0 (take the IOP's buffer address) and 1 (set a software register). */
+void func_003B2048(void *pkt, void *data);
+void func_003B2028(void *pkt, void *data);
 int func_003B2058(int reg);             /* sceSifGetSreg */
 void sceSifAddCmdHandler(unsigned int fid, void *func, void *data);
 /* RPC command handlers, as sceSifAddCmdHandler calls them: the packet, then the handler's data. */

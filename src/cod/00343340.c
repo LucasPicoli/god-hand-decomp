@@ -27,7 +27,6 @@ extern char D_004572C8[];
 extern int mwsfcre_MallocRfb(MwsfdHn *hn, MwsfdCrePrm *prm, int *rfb);
 extern int mwsfcre_IsPlayAudio(int ftype);
 extern void mwsfcre_AllFree(void *a0);
-extern void mwsfcre_CalcFrmRes(MwsfdCrePrm *prm, int *w, int *h, int *dw, int *dh);
 extern void Obj0000_Set_D_003EE2F4_356348(int v);
 extern void *SFD_Create(SfdCrePrm *prm, int a1);
 extern int SFD_SetErrFn(void *sfd, void (*cb)(int, int), MwsfdHn *hn);

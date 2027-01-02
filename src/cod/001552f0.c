@@ -6,13 +6,13 @@
 /* Packet size for record idx of the model pack: one BLOCK_BYTES block per
    24 vertices, rounded up, plus the packet header. */
 __attribute__((section(".text.MdlObj_calcPktSize70")))
-int MdlObj_calcPktSize70(MdlObj *self, int idx) {
+int MdlObj_calcPktSize70(cModelNode *self, int idx) {
     PackRef ref;
     int nVtx;
     int size;
 
-    ref.base = self->pack;
-    ref.rec = (MdlRec *)(ref.base->ofs[idx] + (int)ref.base);
+    ref.base = self->data;
+    ref.rec = (MdlRec *)(ref.base->recOfs[idx] + (int)ref.base);
     nVtx = ref.rec->nVtx;
     if (nVtx % MDL_PKT_VTX_PER_BLOCK) {
         size = nVtx / MDL_PKT_VTX_PER_BLOCK + 1;

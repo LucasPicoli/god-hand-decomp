@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/globals.h"
 #include "godhand/criCbTbl.h"
+#include "godhand/M2vHn.h"
 
 extern void SVM_CallErr(char *fmt, ...);
 extern void func_0036D7C0(void);
-extern void M2VHDEC_Init(void);
 extern void m2vlib_InitObjTbl(void);
 extern void func_00366D18(void);
 extern void func_00368AA0(void);

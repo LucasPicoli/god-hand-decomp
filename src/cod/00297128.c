@@ -20,7 +20,6 @@ extern int D_00586B30[];
 extern void cEvent_releaseWork(cEvent *);
 extern void func_0();
 extern void ClearDisplayText_2974F0(cEvent *);
-extern void cEmSetParam_setEmAll(cEmSetParam *);
 
 /* Start reading the cutscene's display text; mark the record once the data
  * pointer has been filled in. */

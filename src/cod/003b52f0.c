@@ -6,8 +6,6 @@
 
 /* ee-2.9-991111 */
 
-extern int SignalSema_3B3EF8(void);
-
 __attribute__((section(".text.sceDopen")))
 int sceDopen(const char *name)
 {

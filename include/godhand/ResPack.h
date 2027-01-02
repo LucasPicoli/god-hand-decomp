@@ -11,4 +11,10 @@ typedef struct ResPack {
     unsigned int offs[1];               /* 0x4 n offsets, then n names */
 } ResPack;
 
+extern unsigned int D_0041EA50[];       /* the entry name "T32" */
+extern unsigned int D_0041EA58[];       /* the entry name "TM2" */
+
+/* Entry nth among those named *nameA or *nameB, or 0 (0031cdc0.c). */
+int SearchDataByTwoNames(ResPack *pack, unsigned int *nameA, unsigned int *nameB, int nth);
+
 #endif

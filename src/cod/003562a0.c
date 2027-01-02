@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/eeKernel.h"
 #include "godhand/eeRegs.h"
 
 #include "godhand/sftim.h"
 
-extern int DeleteSema(int sid);
 extern void func_00355880(unsigned int chcr);   /* setD4_CHCR */
 
 __attribute__((section(".text.viBufDelete")))

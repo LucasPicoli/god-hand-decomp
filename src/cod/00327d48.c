@@ -1,7 +1,7 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/ADXStm.h"
+#include "godhand/sfmpsDec.h"
 
-extern void sfmps_ShortSupply(void *hn, int *out);
 extern int (*D_00459680[])(void *hn, int a1, void *dst, int n, long long first);
 
 /* sfmps_CopyPketData cygnus-2.96 drop-freorder: 90/94 length-exact, only prologue save/copy order
@@ -19,7 +19,7 @@ typedef struct StreamInfo {
 
 /* Reads one block of the stream into dst; *outLen gets the length read, *outStatus the reader's status. */
 __attribute__((section(".text.sfmps_CopyPketData")))
-int sfmps_CopyPketData(char *hn, void *dst, int max, int *outLen, int *outStatus)
+int sfmps_CopyPketData(SftimHn *hn, unsigned char *dst, int max, int *outLen, int *outStatus)
 {
     StreamInfo info;
     int *tbl;
@@ -33,8 +33,7 @@ int sfmps_CopyPketData(char *hn, void *dst, int max, int *outLen, int *outStatus
 
     *outLen = 0;
     *outStatus = 0;
-    /* read as int, not int *: same alias set as the two status stores above, so the load stays below them */
-    tbl = (int *)*(int *)(hn + 0x1F7C);
+    tbl = (int *)hn->ch.sjTbl;
     if (MPS_GetPketHd(tbl[0], &info) != 0)
         ret = SFLIB_SetErr(hn, 0xFF000D06);
     n = info.length;
