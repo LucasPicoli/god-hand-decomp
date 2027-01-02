@@ -1,5 +1,6 @@
-/* sn-2.95.3-136 matched TU. C++, as plain C gives the block locals of sibling cases stack slots of
- * their own: 26 words differ (of 1684). */
+/* sn-2.95.3-136 matched TU. */
+/* C++: as plain C, the block locals of sibling cases get stack slots of their own and 26 words
+ * differ (of 1684). */
 extern "C" {
 
 #include "godhand/cOmEntry.h"
@@ -27,9 +28,6 @@ extern "C" {
 #include "godhand/pl00.h"
 #include "godhand/player.h"
 #include "godhand/rand.h"
-
-/* setPos (vtable entry 14) as cVtEnt has it: its pointer is a void *. */
-typedef void (*SetPosFn)(void *self, cVec *pos);
 
 /* The helpers here are our guess; each comment gives what shows it. */
 
@@ -82,12 +80,6 @@ static __inline__ void item_getSe(cGameObj *player, int se)
     }
 }
 
-/* Bit bit of state. 64-bit and signed, as retail's dsra has it (0x1C0770, 0x1C0A78). */
-static __inline__ long item_stateBit(long state, int bit)
-{
-    return (state >> bit) & 1;
-}
-
 /* Set bit no of the flag words that start at GameWork.flags; 32 to 63 are in the second word,
  * unk588, which retail reaches from flags' address (0x1C1824, 0x1C182C). */
 static __inline__ void item_setGameFlag(int no)
@@ -114,31 +106,22 @@ static __inline__ void item_fadeOut(cOmEntry *self)
     }
 }
 
-/* The item's state machine (step, 0x2F6). First, for the items of IsSpecialAnim_1C24A0, snap x
- * and z onto the scene's hit node. Steps:
- * 0 starts the drop, but an item fixed in place goes to 2;
- * 1 drops it, stopping it on floor and ceiling, and under -900 starts it again at the player
- *   (the snapping items) or ends it (mode 1);
+/* The item's state machine (step, 0x2F6). The items of IsSpecialAnim_1C24A0 first snap x and z onto
+ * the scene's hit node. Steps:
+ * 0 and 1 drop it; under -900 it starts again at the player (the snapping items) or ends;
  * 2 waits until its block object is broken;
- * 3 keeps it on the floor and spins it, unless it is fixed in place. While the player lives and no
- *   other item is being taken, it reacts to him in range: an entry with a prompt of its own offers
- *   it, and once it is pressed turns to him, leaves its parent, drops out of the save's item table
- *   or joins the room's used objects, and goes to 10 when it holds a drop; without one it has
- *   ENTRY_NO_PROMPT from then on. An entry with that is taken at once (func_001C24E8, step 4) for
- *   thirteen actor ids, and offers button prompt 6 for the others. A sparkle every 60 frames;
- * 4 gives what the item holds, by actor id, with its sound, and goes on to
- * 5, which raises, spins and fades it out;
+ * 3 lies on the floor until the player takes it: with its own prompt, with button prompt 6, or at
+ *   once for thirteen actor ids (func_001C24E8, step 4). One with its own prompt goes to 10 when it
+ *   holds a drop;
+ * 4 gives what the item holds, by actor id; 5 raises, spins and fades it out;
  * 6 sets a new sparkle count and goes to 7;
  * 10 opens the lid (child 1);
- * 11 creates the box's drop, by dropItem: below 0x900 that item, for a god reel (0x900) or a skill
- *   (0xA00) gold when it is owned and else on to 20, 3000 gold for 0x9C2 and nothing for the rest
- *   below 0xA00. From 0xB00 up it stays in this step. The new item gets the box's pick-up bits;
+ * 11 creates the box's drop, by dropItem: a god reel (0x900) or a skill (0xA00) the player owns
+ *   turns into gold, else it goes on to 20. From 0xB00 up it stays in this step;
  * 12 fades the box out, ending the item;
- * 20 makes the reel or skill object over it, 21 raises that and after 30 frames gives the reel or
- *   skill with its message, 22 fades the box out, 23 waits 120 frames, releases the object, ends
- *   the box and closes message 0x30F0.
- * Any other step only follows the parent, as all steps do at the end; the two returns (fallen out
- * in 1, the player dead in 3) skip that. */
+ * 20 to 23 show the reel or skill over the box, give it with its message (0x30F0) and end the box.
+ * Any other step only follows the parent, as all steps do at the end, except when it returns early:
+ * fallen out in 1, the player dead in 3. */
 __attribute__((section(".text.func_001C0678")))
 void func_001C0678(cOmEntry *self)
 {
@@ -147,19 +130,19 @@ void func_001C0678(cOmEntry *self)
      * 0x1C1120). With locals of their own in each case, 18 words differ (of 1684). */
     int add;
     float amount;
-    cVec from __attribute__((aligned(16)));
-    cVec to __attribute__((aligned(16)));
+    cVec from;
+    cVec to;
     /* (cGameObj *): the item is a cGameObj through cOmBase. */
     cGameObj *obj = (cGameObj *)self;
 
     CVEC_ZERO(from);
     CVEC_ZERO(to);
     if (IsSpecialAnim_1C24A0(self) == 1) {
-        cVec hit __attribute__((aligned(16)));
+        cVec hit;
 
         CVEC_ZERO(hit);
         if (FindNodeByHit_2C2490(&D_005FEA60, cGameObj_vLockOn(obj), &hit) == 1) {
-            cVec p __attribute__((aligned(16)));
+            cVec p;
 
             CVEC_COPY(p, cGameObj_vLockOn(obj));
             p.x = hit.x;
@@ -172,7 +155,7 @@ void func_001C0678(cOmEntry *self)
     default:
         break;
     case 0:
-        if (item_stateBit(self->state, OMENTRY_FIX_POS_BIT) == 1) {
+        if (TestBitLong(self->state, OMENTRY_FIX_POS_BIT) == 1) {
             self->base.step = 2;
             break;
         }
@@ -186,7 +169,7 @@ void func_001C0678(cOmEntry *self)
         cVec_copy3(&to, self->base.pos);
         self->fall.y -= self->gravity;
         if (self->fall.y < 0.0f && self->base.pos->y <= self->startY) {
-            cVec hit __attribute__((aligned(16)));
+            cVec hit;
 
             CVEC_ZERO(hit);
             from.y += 0.5f;
@@ -198,7 +181,7 @@ void func_001C0678(cOmEntry *self)
                 }
             }
         } else {
-            cVec hit __attribute__((aligned(16)));
+            cVec hit;
 
             CVEC_ZERO(hit);
             from.y -= 0.5f;
@@ -218,9 +201,10 @@ void func_001C0678(cOmEntry *self)
                      * 1682 instructions for 1684. */
                     cVtEnt *set = &obj->vtable[14];
 
-                    /* (SetPosFn): the entry's pointer is a void *; (char *): delta is in
+                    /* (cOmBaseVecFn): the entry's pointer is a void *; (char *): delta is in
                      * bytes. */
-                    ((SetPosFn)set->pfn)((char *)obj + set->delta, cGameObj_vLockOn(Getplayer()));
+                    ((cOmBaseVecFn)set->pfn)((char *)obj + set->delta,
+                                             cGameObj_vLockOn(Getplayer()));
                 }
                 self->base.step = 0;
             } else {
@@ -238,14 +222,14 @@ void func_001C0678(cOmEntry *self)
         self->fall.y = -self->gravity;
         break;
     case 3:
-        if (!item_stateBit(self->state, OMENTRY_FIX_POS_BIT)) {
+        if (!TestBitLong(self->state, OMENTRY_FIX_POS_BIT)) {
             if (self->parent == 0) {
                 cVec_copy3(&from, self->base.pos);
                 CVEC_ADD_TO(*self->base.pos, &self->fall);
                 cVec_copy3(&to, self->base.pos);
                 self->fall.y -= self->gravity;
                 if (self->fall.y <= 0.0f) {
-                    cVec hit __attribute__((aligned(16)));
+                    cVec hit;
 
                     CVEC_ZERO(hit);
                     from.y += 0.5f;
@@ -305,7 +289,7 @@ void func_001C0678(cOmEntry *self)
                     /* (struct cObj *): the item is the sound's object; it starts with cObj. */
                     cSnd_SeCall_2CBA48(&D_005FEE00, 0, 0xFB, (struct cObj *)self, 0, 0, 0, 0);
                     self->parent = 0;
-                    if (!TestBit(&self->base.flags0, 5)) {
+                    if (!TestBit(&self->base.flags0, 5)) {     /* COMBASE_F0_PLACED */
                         cCoreSave_freeItem(&D_00569B70, self->entryId);
                     } else {
                         func_002BECB0(&D_005E8658, self->base.name);
@@ -480,8 +464,8 @@ void func_001C0678(cOmEntry *self)
             break;
         case 0x3ED:
             if (self->give != 0) {
-                /* (char *): it takes the hit volume as bytes */
-                cDamageUnit_SetDamageCollFlashActive((char *)self->give, 1, 3);
+                /* (cDamageUnit *): a give starts with the unit's fields */
+                cDamageUnit_SetDamageCollFlashActive((cDamageUnit *)self->give, 1, 3);
             }
             SetEffectPos(0, 0x12, 0, cGameObj_vLockOn(obj), 1.0f, -1);
             /* (struct cObj *): the item is the sound's object; it starts with cObj. */
@@ -553,12 +537,12 @@ void func_001C0678(cOmEntry *self)
             /* (cOmEntry *): CreateItem makes an item object, returned as its cGameObj. */
             cOmEntry *made = (cOmEntry *)item;
 
-            if (item_stateBit(self->state, 0) == 1) {
+            if (TestBitLong(self->state, 0) == 1) {
                 made->state |= OMENTRY_SCR_CHECK;
             } else {
                 made->state &= ~OMENTRY_SCR_CHECK;
             }
-            if (item_stateBit(self->state, 2) == 1) {
+            if (TestBitLong(self->state, 2) == 1) {
                 made->state |= OMENTRY_RANGE_LONG;
             } else {
                 made->state &= ~OMENTRY_RANGE_LONG;
@@ -591,8 +575,8 @@ void func_001C0678(cOmEntry *self)
             {
                 cVtEnt *set = &self->reel->vtable[14];      /* as in step 1 (0x1C1E70) */
 
-                /* (SetPosFn), (char *): as in step 1 */
-                ((SetPosFn)set->pfn)((char *)self->reel + set->delta, cGameObj_vLockOn(obj));
+                /* (cOmBaseVecFn), (char *): as in step 1 */
+                ((cOmBaseVecFn)set->pfn)((char *)self->reel + set->delta, cGameObj_vLockOn(obj));
             }
             if (self->base.dropItem < 0x940) {
                 self->reel->rot.x = 0.7853982f;
@@ -653,8 +637,7 @@ void func_001C0678(cOmEntry *self)
         }
         break;
     }
-    /* (char *): func_001C2378 takes the item as bytes. */
-    func_001C2378((char *)self);
+    func_001C2378(self);
 }
 
 }

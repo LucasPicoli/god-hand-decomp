@@ -13,6 +13,8 @@
 #ifndef GODHAND_CCORESAVE_H
 #define GODHAND_CCORESAVE_H
 
+#include "godhand/fpu.h"
+
 #define CORESAVE_GOLD_MAX      999999
 #define CORESAVE_KEY_MAX       9       /* key cards, keys, casino tickets */
 #define CORESAVE_CLEAR_MAX     99
@@ -142,6 +144,81 @@ typedef struct cCoreSave {
     cCoreSaveData *data;
 } cCoreSave;
 
+
+/* Accessors of an item record. They are our guess: retail adds the record's offset to the data
+ * pointer, in that order (0x1FB04C, 0x1FB3E8). In cCoreSave_addItem, with the two calls of
+ * cCoreSaveItem_setStage written in place, 2 words differ (of 116), and with that of setSerial,
+ * setKind, setExtra or setFlag 1. In cCoreSave_spawnItems, with the stage read in place, 103 words
+ * differ (of 106), and with the kind, serial, extra or flag 1. */
+static __inline__ unsigned short cCoreSaveItem_stage(const cCoreSaveItem *item)
+{
+    return item->stage;
+}
+
+static __inline__ unsigned short cCoreSaveItem_kind(const cCoreSaveItem *item)
+{
+    return item->kind;
+}
+
+static __inline__ unsigned short cCoreSaveItem_serial(const cCoreSaveItem *item)
+{
+    return item->serial;
+}
+
+static __inline__ unsigned short cCoreSaveItem_extra(const cCoreSaveItem *item)
+{
+    return item->extra;
+}
+
+static __inline__ unsigned char cCoreSaveItem_flag(const cCoreSaveItem *item)
+{
+    return item->flag;
+}
+
+static __inline__ void cCoreSaveItem_setSerial(cCoreSaveItem *item, int serial)
+{
+    item->serial = serial;
+}
+
+static __inline__ void cCoreSaveItem_setStage(cCoreSaveItem *item, int stage)
+{
+    item->stage = stage;
+}
+
+static __inline__ void cCoreSaveItem_setKind(cCoreSaveItem *item, int kind)
+{
+    item->kind = kind;
+}
+
+/* Store coordinate k of item's position from v, in tenths of a unit. */
+static __inline__ void cCoreSaveItem_setPos(cCoreSaveItem *item, int k, float v)
+{
+    float f = v * 10.0f;
+    int n;
+
+    FPU_TO_INT(n, f);
+    item->pos[k] = n;
+}
+
+/* Store the heading from an angle in radians: its degrees halved, so one step is 2 degrees. */
+static __inline__ void cCoreSaveItem_setYaw(cCoreSaveItem *item, float rad)
+{
+    float f = rad * 57.2957764f * 0.5f;
+    int n;
+
+    FPU_TO_INT(n, f);
+    item->yaw = n;
+}
+
+static __inline__ void cCoreSaveItem_setExtra(cCoreSaveItem *item, int extra)
+{
+    item->extra = extra;
+}
+
+static __inline__ void cCoreSaveItem_setFlag(cCoreSaveItem *item, unsigned char flag)
+{
+    item->flag = flag;
+}
 
 /* The game's one save record object. */
 extern cCoreSave D_00569B70;

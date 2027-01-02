@@ -28,21 +28,6 @@ static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
     v->z = z;
 }
 
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
-{
-    cVec scale;
-
-    Obj0000_Set_Byte_54(rec, 1);
-    Obj0000_Set_Field_50_173998(rec, mtx);
-    ForwardVec3At30_147C60(rec, mtx);
-    func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &vel->x);
-    CopyVec3ToField30_173938((char *)rec, &spin->x);
-    cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
-    CopyVec3ToField40_173968((char *)rec, &scale.x);
-    rec->gravity = gravity;
-}
-
 /* Single-part breakable object phase machine (phases 0..5): break the hit part,
  * return to mode 0 if no broken bit is set; otherwise launch unbroken part and
  * core as debris, trigger break effect/sound, wait 18 frames (phase 1), break each part
@@ -100,7 +85,7 @@ void func_001969D8(cOmBreakOne *self)
                         int idx = D_00424ED0[3].first + i;
                         cParts *p = cOmBase_childAtRange(&self->base, idx, 0);
 
-                        debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
+                        cOmBreakDebris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
                     }
                 }
             }
@@ -114,7 +99,7 @@ void func_001969D8(cOmBreakOne *self)
                     CPARTS_NO_PARENT;
                 idx = D_00424ED0[1].first;
                 p = cOmBase_childAtRange(&self->base, idx, 0);
-                debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
+                cOmBreakDebris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
         }
         if (self->fxId != 0) {

@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/sceVu0.h"
+#include "godhand/cOmEntry.h"
 
 __attribute__((section(".text.cOl22_setOpenFix")))
 void cOl22_setOpenFix(unsigned char *p)
@@ -286,8 +287,9 @@ void func_001B1938(unsigned char *p)
 }
 
 __attribute__((section(".text.func_001C2378")))
-void func_001C2378(char *p)
+void func_001C2378(cOmEntry *self)
 {
+    char *p = (char *)self; /* read as bytes below */
     char hold[16];
     char *obj;
     char *e;

@@ -143,6 +143,22 @@ static __inline__ cParts *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
     return 0;
 }
 
+/* The same with the test as a helper of its own, whose byte result is masked at the test (slt and
+ * andi 0xFF at 0x2F6354 and 0x2F6358, 0x283734 and 0x283738). The split and the comma are our
+ * guess: with the store as a statement, cFxPartTrail_setup is 270 for 273 instructions, and with
+ * cOmBase_childAtIdx 81 words differ (of 273). */
+static __inline__ unsigned char cOmBase_hasChild(cOmBase *b, int *frame, int idx)
+{
+    int n;
+
+    return (*frame = n = b->partNum, idx >= 0 && idx < n);
+}
+
+static __inline__ cParts *cOmBase_childAtByTest(cOmBase *b, int *frame, int idx)
+{
+    return cOmBase_hasChild(b, frame, idx) ? b->children[idx] : 0;
+}
+
 /* One group of consecutive parts of the model; objects keep a table of them. */
 typedef struct cOmPartGroup {
     unsigned char first;                /* 0x00 first part */

@@ -36,13 +36,7 @@ typedef struct EspGridNode {
 typedef char EspGridNode_pts_check[(int)&((EspGridNode *)0)->pts == 0x2BC ? 1 : -1];
 typedef char EspGridNode_pktEven_check[(int)&((EspGridNode *)0)->pktEven == 0x334 ? 1 : -1];
 
-/* Two vertices of the triangle list, each ST then XYZ; three records make the two triangles of one
- * quad. The names are ours. */
-typedef struct EspTriRec {
-    PktQw st0, xyz0, st1, xyz1;
-} EspTriRec;
-
-/* The list's GIF tag and its records. */
+/* The triangle list's GIF tag and its records; three make the two triangles of one quad. */
 typedef struct EspTriBody {
     PktQw tag;
     EspTriRec rec[1];

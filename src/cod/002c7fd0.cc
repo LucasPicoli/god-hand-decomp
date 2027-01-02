@@ -181,6 +181,7 @@ void Motion_seq_ctr(cGameObj *self, SEQ_DATA_HEADER_1 *seq)
                             break;
                         }
                     }
+                    /* & 0xFF: retail masks the result (0x2C8418) */
                     if (cGameObj_idInRange(self, 0x200, 0x300) & 0xFF) {
                         switch (se) {
                         case 0xAA:

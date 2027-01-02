@@ -8,6 +8,7 @@
 #ifndef GODHAND_CLOTH_H
 #define GODHAND_CLOTH_H
 
+#include "godhand/cOmBase.h"
 #include "godhand/cVec.h"
 #include "godhand/criStm.h"          /* memset (func_003A52F0) */
 #include "godhand/newlibString.h"
@@ -219,6 +220,26 @@ extern cVec D_004615F0;
 
 /* Step the cloth once and turn self's parts to follow (00104010.cc). */
 void PenClothMove(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen);
+
+/* The part of joint *no: from cloth's own table when it has one, else self's child. By pointer,
+ * so the joint number is read in each arm (0x107CC8 and 0x107CCC, 0x1049D4 and 0x1049F4). The
+ * helper is our guess. The child lookup that fits PenClothMove takes references, so C has the other
+ * one. */
+static __inline__ cParts *CLOTH_INFO_part(struct cObj *self, CLOTH_INFO *cloth, int *frame,
+                                          const unsigned char *no)
+{
+    if (cloth->pPtbl != 0) {
+        return cloth->pPtbl[*no];
+    }
+    /* (cOmBase *): the object's children are reached through cOmBase */
+#ifdef __cplusplus
+    /* (cOmBase *): as above */
+    return cOmBase_childAtRangeFrame((cOmBase *)self, frame, *no, 0);
+#else
+    /* (cOmBase *): as above */
+    return cOmBase_childAtIdx((cOmBase *)self, frame, *no);
+#endif
+}
 
 /* Put the cloth back on its parts: each joint's pos and posOld become offset turned and moved by
  * its part's matrix (0x107D38 to 0x107D88), and speed is zeroed (0x107D8C). Nothing for a cloth

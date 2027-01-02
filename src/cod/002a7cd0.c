@@ -9,13 +9,6 @@
 
 /* The helpers in this file are our guess. */
 
-/* The number of points. Retail reads it again for the range check (0x2A7D58, 0x2A7D78); with
- * set->ptNum in the loop's test 57 words differ (of 217). */
-static __inline__ int PathLineSet_ptNum(PathLineSet *set)
-{
-    return set->ptNum;
-}
-
 /* The point of an entry. (PathLinePt *): the sort's entry type holds it as an int. */
 static __inline__ PathLinePt *near_pt(const cGameObjSortEnt *e)
 {

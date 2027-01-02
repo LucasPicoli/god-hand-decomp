@@ -9,15 +9,14 @@
 #include "godhand/mtx.h"
 #include "godhand/pl00Fn.h"
 #include "godhand/player.h"
+#include "godhand/vecInline.h"
 
 #define DOOR_ID_SAME_ROOM 0xFFFF /* the jump stays in this room */
 #define DOOR_WAIT 5
 #define DOOR_FADE_WHITE 0x1
 #define DOOR_FADE_BLACK 0x2
 #define DOOR_FADE_TIME 15
-#define FADE_DONE_BIT 2 /* of classFADE.state */
 #define GAME_STATE_ROOM_JUMP 5
-#define SYSFLAG_DOOR_STEP 0x2000000 /* of flags5E4: the door step is running */
 
 /* Fade back in, as the jump point asks. Retail has this code twice (0x200238 to 0x2002A8, 0x20042C
  * to 0x20049C); the helper is our guess. */
@@ -39,15 +38,6 @@ static __inline__ void cDoor_startFade(cDoor *self)
     }
 }
 
-/* Retail loads x, z and y before it stores them, y and z through the array's own address
- * (0x20031C, 0x200354 to 0x200374). The helper is our guess. */
-static __inline__ void setStartPos(float *pos, float x, float y, float z)
-{
-    pos[0] = x;
-    pos[1] = y;
-    pos[2] = z;
-}
-
 /* Run the door's jump once any fade has finished. A jump inside the room puts the player and the
  * camera at the point, fades back in and, on the next call, clears the locks. A jump to another
  * room puts the game in state 5, stores the room and the start point, clears the stage clock for
@@ -59,7 +49,7 @@ void func_002000F8(cDoor *self)
 {
     cGameObj *pl;
 
-    if (D_00747470.state != 0 && ((D_00747470.state >> FADE_DONE_BIT) & 1) == 0) {
+    if (D_00747470.state != 0 && ((D_00747470.state >> FADE_STATE_DONE_BIT) & 1) == 0) {
         return;
     }
     GAMEWORK_AT(flags5D8) |= 0x10000;
@@ -101,8 +91,8 @@ void func_002000F8(cDoor *self)
     D_005CAC90.unk001[2] = 0;
     D_007474A0.nextRoom = Obj0000_Get_Low16_2006B0(self->point[0].id);
     D_007474A0.nextArg = self->point[0].arg;
-    setStartPos(D_007474A0.startPos, self->point[0].pos[0], self->point[0].pos[1],
-                self->point[0].pos[2]);
+    vec3_set(D_007474A0.startPos, self->point[0].pos[0], self->point[0].pos[1],
+             self->point[0].pos[2]);
     D_007474A0.startAngle = self->point[0].angle;
     D_007474A0.kindB = self->point[0].kind;
     GAMEWORK_AT(flags5E4) |= 0x8000;

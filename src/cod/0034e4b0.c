@@ -4,17 +4,10 @@
 
 /* Decode one unit of the system stream at buf: a header, a packet's data, or the bytes before the
  * next start code. len is the bytes up to the end of the ring buffer, room those with the ones at
- * its start. *used gets the bytes to take out, *skip those of them that were passed over.
- * Both are 0 when sfmps_ChkSupply says there isn't enough. Else the functions that take a program
- * stream map and a packet header are set from the handle's conditions, the headers decoded and a
- * system header handed to sfmps_SetMpsRaw.
- * An end code that the conditions say to skip takes 0x800 bytes, and sfmps_Concat counts it when
- * condition 0x31 is set. With no start code at buf the bytes up to the next one are passed over;
- * they don't count in *skip while they are within the prm.f28 bytes after a skipped end code. With
- * no packet header found it takes the headers' bytes, at least one, if the input hasn't ended and
- * len is over prm.f28. Otherwise the packet's data is copied out, and once that is done the
- * headers and the data are taken.
- * Returns sfmps_CopyPketData's result after a packet, else 0 or the error for MPS_DecHd's. */
+ * its start. *used gets the bytes to take out, *skip those of them that were passed over; both are
+ * 0 when sfmps_ChkSupply says there isn't enough. An end code that the conditions say to skip takes
+ * 0x800 bytes. Returns sfmps_CopyPketData's result after a packet, else 0 or the error for
+ * MPS_DecHd's. */
 __attribute__((section(".text.sfmps_DecodeOneUnit")))
 int sfmps_DecodeOneUnit(SftimHn *hn, unsigned char *buf, int len, int *used, int *skip, int room)
 {

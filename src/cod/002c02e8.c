@@ -6,6 +6,7 @@
 #include "godhand/player.h"
 #include "godhand/DispMgr.h"
 #include "godhand/cVec.h"
+#include "godhand/bitWord.h"
 
 /* Reloads the last checkpoint but keeps the combos, skills, reel slots, sound mode, world state,
  * stateBits and the player's position, posA and rotation. paper is set to whether the player
@@ -24,6 +25,7 @@ void func_002C02E8(cSaveSlot *self)
     int soundOut;
     int worldActive;
     int paper;
+    int flags;
     pl00 *player;
 
     /* the block casts here and after the reload copy each array as one value */
@@ -34,11 +36,10 @@ void func_002C02E8(cSaveSlot *self)
     worldActive = D_00569B70.data->worldActive;
     stateBits = D_00569B70.data->stateBits;
     player = (pl00 *)Getplayer(); /* (pl00 *): it returns the base class; sub6A8 is pl00's */
-    /* as in func_002BF948; with `paper = player->sub6A8 != 0`, 8 words differ (of 177) */
+    /* With paper = player->sub6A8 != 0, 8 words differ (of 177). */
+    paper = 0;
     if (player->sub6A8 != 0)
         paper = 1;
-    else
-        paper = 0;
     VU0_LQC2_SQC2_MEM(4, &pos, player->base.pos);
     VU0_LQC2_SQC2_MEM(4, &posA, &player->base.posA);
     VU0_LQC2_SQC2_MEM(4, &rot, &player->base.rot);
@@ -52,7 +53,11 @@ void func_002C02E8(cSaveSlot *self)
     D_00569B70.data->worldActive = worldActive;
     D_00569B70.data->paper = paper;
     D_00569B70.data->stateBits = stateBits;
-    if (!ArenaResult_testFlag(&D_00568240, 4)) {
+    /* TestBit takes an int by address and the field is unsigned, so the word is copied first. The
+     * copy is our guess: with the field's address cast to int * instead, 8 words differ (of
+     * 177). */
+    flags = D_00568240.flags;
+    if (!TestBit(&flags, 4)) {
         cCoreSave_setVital(&D_00569B70, 1);
     }
     cGameObj_setHpClamped(Getplayer(), cCoreSave_getVital(&D_00569B70));

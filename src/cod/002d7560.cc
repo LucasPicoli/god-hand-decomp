@@ -12,23 +12,8 @@ extern "C" {
 #include "godhand/rand.h"
 #include "godhand/roomStart.h"
 #include "godhand/cVec.h"
-}
-
-/* The bits of value that are in mask. Retail loads the mask once, before the loop (0x2D7C84), as
- * for an argument; with & written in place it is loaded inside: 574 for 572 instructions. */
-static __inline__ int getBits(unsigned int value, unsigned int mask)
-{
-    return value & mask;
-}
-
-/* A point: x, y and z, with w 1. Retail loads the 1.0 inside the object loop (0x2D78CC); with
- * cVec_set4 and 1.0f passed in, 34 words differ. */
-static __inline__ void setPoint(cVec *v, float x, float y, float z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    v->w = 1.0f;
+#include "godhand/vecInline.h"
+#include "godhand/bitWord.h"
 }
 
 extern "C" {
@@ -58,7 +43,7 @@ void cWorldLight_Move(cWorldLight *self)
         cVec point;
 
         CVEC_ZERO(pos);
-        setPoint(&point, player->mtx[12], player->mtx[13], player->mtx[14]);
+        vec4_set_point(&point.x, player->mtx[12], player->mtx[13], player->mtx[14]);
         cVec_copy3(&pos, &point);
         pos.y += 0.5f;
         for (i = 0; i < self->areaTbl->num; i++) {
@@ -122,7 +107,7 @@ void cWorldLight_Move(cWorldLight *self)
             if (!func_002C3190((char *)&D_005FEA60, (*it)->unk2FD)) {
                 continue;
             }
-            setPoint(&point, (*it)->mtx[12], (*it)->mtx[13], (*it)->mtx[14]);
+            vec4_set_point(&point.x, (*it)->mtx[12], (*it)->mtx[13], (*it)->mtx[14]);
             cVec_copy3(&pos, &point);
             pos.y += 0.5f;
             (*it)->lightOwner = 0;
@@ -189,7 +174,7 @@ void cWorldLight_Move(cWorldLight *self)
         cWorldLightRec *light = cWorldLight_Get_LightData(self, k);
         cWorldLightExtra *fx = cWorldLight_getExtra(self, k);
 
-        if (!getBits(light->flags, WORLDLIGHT_LIGHT_ANIM)) {
+        if (!MaskBits(light->flags, WORLDLIGHT_LIGHT_ANIM)) {
             continue;
         }
         switch (light->f60) {

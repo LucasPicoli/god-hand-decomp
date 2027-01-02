@@ -1,6 +1,7 @@
 /* sn-2.95.3-136 matched TU. */
 
 #include "godhand/Slot2.h"
+#include "godhand/angle.h"
 #include "godhand/cCamera.h"
 #include "godhand/cModel.h"
 #include "godhand/cModelFn.h"
@@ -10,11 +11,6 @@
 #define REEL_SYM_ANY   9                            /* no symbol asked for, or none banned */
 #define REEL_UNIT      (360.0f / SLOT2_STRIP_NUM)   /* degrees per symbol */
 #define REEL_RUN_TIME  30                           /* frames the reel gains speed */
-#define DEG2RAD        0.017453292f
-#define RAD2DEG        57.295776f
-#define REEL_READY     0x1                          /* doneFlag bits */
-#define REEL_SPUN      0x2
-#define REEL_STOPPED   0x4
 
 /* The helpers are our guess. */
 
@@ -25,23 +21,26 @@ static __inline__ TurnObj *Slot2Reel_turn(Slot2Reel *self)
     return (TurnObj *)self;
 }
 
-/* i taken back into the strip once it has passed the end. */
-static __inline__ int reelWrap(int i)
+/* The place n after i, taken back into the strip when it is past the end. */
+static __inline__ int reelAdd(int i, int n)
 {
+    i += n;
     if (i >= SLOT2_STRIP_NUM) {
         i -= SLOT2_STRIP_NUM;
     }
     return i;
 }
 
-/* The place after i. As reelWrap(i + 1), 26 words differ (of 349). */
+/* i taken back into the strip when it is past the end. */
+static __inline__ int reelWrap(int i)
+{
+    return reelAdd(i, 0);
+}
+
+/* The place after i. */
 static __inline__ int reelNext(int i)
 {
-    i++;
-    if (i >= SLOT2_STRIP_NUM) {
-        i -= SLOT2_STRIP_NUM;
-    }
-    return i;
+    return reelAdd(i, 1);
 }
 
 /* The place before i. */
@@ -119,7 +118,7 @@ void func_001E8830(Slot2Reel *self)
         self->result[0] = REEL_SYM_ANY;
         self->result[1] = REEL_SYM_ANY;
         self->result[2] = REEL_SYM_ANY;
-        self->doneFlag |= REEL_READY;
+        self->doneFlag |= SLOT2_REEL_READY;
         self->timer = REEL_RUN_TIME;
         self->state = 1;
         self->step = 0;
@@ -130,11 +129,11 @@ void func_001E8830(Slot2Reel *self)
     case 2:
         if (Slot2Reel_wait(self)) {
             self->state = 3;
-            self->doneFlag |= REEL_SPUN;
+            self->doneFlag |= SLOT2_REEL_SPUN;
             self->step = 0;
             self->phase = 0;
         } else {
-            TurnObj_addAngleClamped(Slot2Reel_turn(self), DEG2RAD / 2.0f, self->angleMax);
+            TurnObj_addAngleClamped(Slot2Reel_turn(self), DEG_TO_RAD / 2.0f, self->angleMax);
         }
         break;
     case 3:
@@ -142,7 +141,7 @@ void func_001E8830(Slot2Reel *self)
     case 4:
         /* (int): retail loads -3 with one addiu (0x1E892C); unsigned it takes lui and ori, and the
          * function 352 instructions for 349. */
-        self->doneFlag = (int)self->doneFlag & ~REEL_SPUN;
+        self->doneFlag = (int)self->doneFlag & ~SLOT2_REEL_SPUN;
         /* (int): the place the angle falls in (cvt.w.s at 0x1E8960) */
         n = reelNext((int)(func_001E9078(Slot2Reel_turn(self)) / REEL_UNIT));
         if (self->target != REEL_SYM_ANY) {
@@ -190,13 +189,13 @@ void func_001E8830(Slot2Reel *self)
         } else {
             left = self->stopDeg + 360.0f - cur;
         }
-        if (left <= self->angle * RAD2DEG) {
+        if (left <= self->angle * RAD_TO_DEG) {
             cObj_setFloatAndVec(Slot2Reel_turn(self), 0.0f);
-            self->model->rot.x = Adjust_theta(self->stopDeg * DEG2RAD);
+            self->model->rot.x = Adjust_theta(self->stopDeg * DEG_TO_RAD);
             cParts_setRotationOrder(self->model, 4);
             cModel_calcParts(self->model);
             self->state = 6;
-            self->doneFlag |= REEL_STOPPED;
+            self->doneFlag |= SLOT2_REEL_STOPPED;
             self->step = 0;
             self->phase = 0;
         }

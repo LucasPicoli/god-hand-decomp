@@ -10,13 +10,6 @@
 #define GROUND_RISE     1.0f    /* how far above a floor hit the line starts */
 
 
-/* Length of v. Writing __builtin_sqrtf(capVu0LengthSq(...)) inline gives 248 for 247
- * instructions. */
-static __inline__ float cVec_length(cVec *v)
-{
-    return __builtin_sqrtf(capVu0LengthSq(v));
-}
-
 /* Test the vertical line at the object's position, from 1.0 above it to drop below it. When the
  * object moved 1.5 or more across the ground since posA, the line's top comes from a floor walk
  * from posA toward pos in 1.5 steps: it starts 1.0 above posA, and each floor func_0012ED60

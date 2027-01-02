@@ -17,48 +17,6 @@ typedef struct cOmBreakEight {
 
 extern void func_001BE740(char *p);
 
-static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
-{
-    cVec tmp __attribute__((aligned(16)));
-
-    VU0_LQC2_SQC2_MEM(4, &tmp, in);
-    VU0_VSCALE_XYZ_MEM(&tmp, 0, s);
-    VU0_LQC2_SQC2_MEM(4, out, &tmp);
-}
-
-static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
-{
-    VU0_VADD_XYZ_IP(dst, 0, rhs);
-}
-
-static __inline__ void debris_update(cOmBreakDebris *rec)
-{
-    if (GetField_54_173900((unsigned char *)rec) == 1) {
-        float rate = cEmManage_GetSpeedRate(&D_005864F0);
-        cVec step __attribute__((aligned(16)));
-
-        vec_scale_to(&step, &rec->vel, rate);
-        vec_add_ip(&rec->pos, &step);
-
-        vec_scale_to(&step, &rec->spin, rate);
-        vec_add_ip(&rec->rot, &step);
-
-        Adjust_theta_vec(&rec->rot.x);
-        {
-            float mtx[16] __attribute__((aligned(16)));
-
-            MtxInitRotVec(mtx, &rec->rot, 0);
-            CopyVec3ToField30_147C40(mtx, &rec->pos);
-            MtxMulScaleVec(mtx, mtx, &rec->scale);
-            MtxCopy(rec->mtx, mtx);
-        }
-        rec->vel.y += rec->gravity * rate;
-        if (rec->vel.y < -1000.0f) {
-            Obj0000_Set_Byte_54(rec, 0);
-        }
-    }
-}
-
 /* Breakable object phase machine (phases 0..3) and debris update (parts 1..7):
  * play break sound and effect 0x241/1, scatter parts, wait 30 frames (phase 1),
  * fade tint.w over 15 frames (phase 2), enter mode 3 (phase 3), and step active
@@ -105,6 +63,6 @@ void func_001BE198(cOmBreakEight *self)
     }
 
     for (i = 1; i < 8 && self->base.partNum != i; i++) {
-        debris_update(&self->debris[i]);
+        cOmBreakDebris_update(&self->debris[i], -1000.0f);
     }
 }

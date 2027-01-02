@@ -16,62 +16,12 @@ extern "C" {
 #include "godhand/cCollisionScroll.h"
 #include "godhand/cOmBaseRetire.h"
 
-
-/* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
- * Adjust_theta_vec is 2 words off. */
-#define DEBRIS_ROT_OFF ((int)&((cOmBreakDebris *)0)->rot)
-
 /* long f2 from an unsigned read: int f2 = self->flags2 is 2 words off. */
 static __inline__ long omBase_flag2Bit(cOmBase *self, int bit)
 {
     long f2 = (unsigned int)self->flags2;
 
     return (f2 >> bit) & 1;
-}
-
-static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
-{
-    cVec tmp __attribute__((aligned(16)));
-
-    VU0_LQC2_SQC2_MEM(4, &tmp, in);
-    VU0_VSCALE_XYZ_MEM(&tmp, 0, s);
-    VU0_LQC2_SQC2_MEM(4, out, &tmp);
-}
-
-static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
-{
-    VU0_VADD_XYZ_IP(dst, 0, rhs);
-}
-
-static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
-{
-    if (GetField_54_173900(rec) == 1) {
-        float rate = cEmManage_GetSpeedRate(&D_005864F0);
-        cVec step __attribute__((aligned(16)));
-
-        vec_scale_to(&step, &rec->vel, rate);
-        vec_add_ip(&rec->pos, &step);
-
-        vec_scale_to(&step, &rec->spin, rate);
-        {
-            cVec *rot = &rec->rot;
-
-            VU0_VADD_XYZ_IP(rec, DEBRIS_ROT_OFF, &step);
-            Adjust_theta_vec(&rot->x);
-        }
-        {
-            float mtx[16] __attribute__((aligned(16)));
-
-            MtxInitRotVec(mtx, &rec->rot, 0);
-            CopyVec3ToField30_147C40(mtx, &rec->pos);
-            MtxMulScaleVec(mtx, mtx, &rec->scale);
-            MtxCopy(rec->mtx, mtx);
-        }
-        rec->vel.y += rec->gravity * rate;
-        if (rec->vel.y < minVelY) {
-            Obj0000_Set_Byte_54(rec, 0);
-        }
-    }
 }
 
 /* cOmPartsBox break phase machine (phases 0..3) and debris update (parts
@@ -146,7 +96,7 @@ void func_001BC748(cOmPartsBox *self)
     }
 
     for (i = 1; i < self->partCount && self->base.partNum != i; i++) {
-        debris_update(&self->debris[i], -1000.0f);
+        cOmBreakDebris_updateByRec(&self->debris[i], -1000.0f);
     }
 }
 

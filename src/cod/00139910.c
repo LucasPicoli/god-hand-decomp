@@ -8,6 +8,7 @@
 #include "godhand/CustomIDPanel.h"
 #include "godhand/DogRace.h"
 #include "godhand/unkObj.h"
+#include "godhand/vecInline.h"
 
 extern void *sceSifAllocIopHeap(int size);
 extern int Tramp_sceSifFreeSysMemory_3B5A50(void *p);
@@ -64,13 +65,6 @@ unsigned char cDvd_stepState(cDvd *self) {
     return self->state;
 }
 
-static __inline__ void vecSet(cVec *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-    d->w = 1.0f;
-}
-
 /* An object whose position (+0xB0..+0xB8) another object exposes. */
 typedef struct PosSource {
     char unk000[0xB0];
@@ -94,10 +88,10 @@ void cOmBase_copyTargetPositions(TrackObj *self) {
     if (a != 0 && self->srcSecond != 0) {
         cVec v;
         PosSource *b;
-        vecSet(&v, a->x, a->y, a->z);
+        vec4_set_point(&v.x, a->x, a->y, a->z);
         cVec_copy3(&self->first, &v);
         b = self->srcSecond;
-        vecSet(&v, b->x, b->y, b->z);
+        vec4_set_point(&v.x, b->x, b->y, b->z);
         cVec_copy3(&self->second, &v);
     }
 }

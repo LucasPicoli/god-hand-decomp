@@ -9,14 +9,7 @@
 static __inline__ void TexBank_addTex0(TexBankData *bank, GsTex0 *t, unsigned int tbp, int bw,
                                        unsigned int cbp)
 {
-    t->TBP0 = tbp;
-    t->TBW = bw;
-    t->TCC = 1;
-    t->CPSM = GS_PSM_CT32;
-    t->CSM = 0;
-    t->CSA = 0;
-    t->CLD = 1;
-    t->CBP = cbp;
+    TexBank_setTex0(t, tbp, bw, cbp);
     bank->tex0[bank->tex0Num][D_007474A0.frame & 1] = *t;
     bank->tex0Num++;
 }
@@ -36,9 +29,9 @@ static __inline__ void TexBank_addClut(TexBankData *bank, int clut, int cbp, uns
 
 /* Loads every picture of the TIM2 file tim into the texture bank: adds its TEX0 to the table with
  * the image at *tbpp and the CLUT at *cbpp, queues the uploads of both, and moves *tbpp and *cbpp
- * past them. bank is const as a C++ member function's this would be: retail's order at 0x151B90
- * takes the reload of bank for a read that no store can change. Without it: "2 words differ (of
- * 203)". */
+ * past them. The const of bank is our guess, as for the this of a C++ member function: retail's
+ * order at 0x151B90 takes the reload of bank for a read that no store can change. Without it, 2
+ * words differ (of 203). */
 __attribute__((section(".text.func_00151990")))
 void func_00151990(TexBankData *const bank, Tim2FileHdr *tim, unsigned int *tbpp,
                    unsigned int *cbpp, int type)

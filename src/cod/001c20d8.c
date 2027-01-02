@@ -5,6 +5,7 @@
 #include "godhand/cVec.h"
 #include "godhand/capVu0.h"
 #include "godhand/player.h"
+#include "godhand/bitWord.h"
 
 /* Bits of cOmEntry.state: cOmItem::setScrCheck and setGetRangeLong set them. */
 #define GET_SCR_CHECK         0x01    /* also needs a clear line to the player */
@@ -14,13 +15,6 @@
 #define GET_LONG_SQ           16.0f
 #define GET_SMALL_SQ          1.0f
 #define GET_EYE_HEIGHT        0.5f
-
-/* Bit number bit of flags. Retail shifts and masks the byte as a 64-bit value and compares the
- * result with 1 (0x1C2184..0x1C21A0); the helper is our guess. */
-static __inline__ long flagBit(long flags, int bit)
-{
-    return flags >> bit & 1;
-}
 
 /* True when the player is within the item's pickup range and, if the item asks for the check,
  * nothing blocks the line between them. */
@@ -50,7 +44,7 @@ int func_001C20D8(cOmEntry *self)
     CVEC_INIT_SUB(ret_, &me, &pl);
     cVec_copy3(&d, &ret_);
     range = GET_NEAR_SQ;
-    if (flagBit(self->state, GET_RANGE_LONG_BIT) == 1) {
+    if (TestBitLong(self->state, GET_RANGE_LONG_BIT) == 1) {
         range = GET_LONG_SQ;
     }
     /* two arms: retail compares both ids; with one shared arm 4 words differ (of 98) */

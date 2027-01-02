@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++ for the vector operators and the vectors returned by value; C has neither. */
+/* C++ for cVec's operators. As C, with helpers for them, 160 for 157 instructions. */
 extern "C" {
 
 #include "godhand/sceVu0.h"
@@ -11,10 +11,10 @@ extern "C" {
 }
 #include "godhand/cVecOps.h"
 
-/* *dst = m * src. The helper is our guess: retail forms its address for this call (0x2FDE94)
- * and forms it again for the next vector in that stack slot (0x2FDF48). With the call in place,
+/* *dst = m * src, in one call. The helper is our guess: retail forms dst's address for this call
+ * (0x2FDE94) and again for the next vector in that stack slot (0x2FDF48). With the call in place,
  * 59 words differ (of 157). */
-static inline void cVec_transform(cVec *dst, void *m, float *src)
+static inline void cVec_setApplied(cVec *dst, void *m, float *src)
 {
     sceVu0ApplyMatrix(dst, m, src);
 }
@@ -36,7 +36,7 @@ int func_002FDE60(void *m, cVec *pos, float dist, int *depth, float *zOfs)
         EspQuadVtx screen;
         int x, y;
 
-        cVec_transform(&v, m, origin);
+        cVec_setApplied(&v, m, origin);
         sceVu0DivVector(&v, &v, v.w);
         sceVu0FTOI4Vector(&screen, &v);
         z = (float)screen.z;            /* (float): the depth is a whole number (cvt.s.w) */

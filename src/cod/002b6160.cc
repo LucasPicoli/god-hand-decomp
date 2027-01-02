@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: StoreVecFromFieldB0_2B6160 returns a cVec by value. */
+/* C++ for the named return value. As C, 26 for 20 instructions. */
 extern "C" {
 #include "godhand/cNode.h"
 #include "godhand/cObjBaseFn.h"

@@ -17,46 +17,6 @@ extern "C" {
 
 /* The helpers in this file are our guess. */
 
-static __inline__ PathLinePt *PathLineSet_ptAt(PathLineSet *set, int i)
-{
-    return &set->pts[i];
-}
-
-static __inline__ PathLine *PathLineSet_lineAt(PathLineSet *set, int i)
-{
-    return &set->lines[i];
-}
-
-/* The first point, or 0 when there is none. Without PathLineSet_ptAt, 495 for 496 instructions. */
-static __inline__ PathLinePt *PathLineSet_pts(PathLineSet *set)
-{
-    if (set->ptNum <= 0) {
-        return 0;
-    }
-    return PathLineSet_ptAt(set, 0);
-}
-
-/* The first line, or 0 when there is none. Without PathLineSet_lineAt, 4 words differ (of 496). */
-static __inline__ PathLine *PathLineSet_lines(PathLineSet *set)
-{
-    if (set->lineNum <= 0) {
-        return 0;
-    }
-    return PathLineSet_lineAt(set, 0);
-}
-
-/* PathLineSet_pts of the game's path. Retail reads the count through the game (lw 0x19C at
- * 0x2A777C) and the points through the path; with PathLineSet_pts, 495 for 496 instructions. */
-static __inline__ PathLinePt *cGame_pts(cGame *game)
-{
-    PathLineSet *set = &game->path;
-
-    if (game->path.ptNum <= 0) {
-        return 0;
-    }
-    return PathLineSet_ptAt(set, 0);
-}
-
 /* func_00156BE8 for a point q that is a temporary: p moved towards q onto the line a-b. */
 static __inline__ cVec footTowards(cVec &a, cVec &b, cVec &p, const cVec &q)
 {

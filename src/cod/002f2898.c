@@ -4,14 +4,7 @@
 #include "godhand/globals.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/rand.h"
-
-static inline void setVec4(cVec *d, float x, float y, float z)
-{
-    d->x = x;
-    d->y = y;
-    d->z = z;
-    d->w = 1.0f;
-}
+#include "godhand/vecInline.h"
 
 __attribute__((section(".text.func_002F2898")))
 int func_002F2898(EspSweepNode *a)
@@ -33,8 +26,8 @@ int func_002F2898(EspSweepNode *a)
         a->num = p->u.sweep.num;
 
     a->random = a->anim.data->u.sweep.random != 0;
-    setVec4(&a->extent, a->anim.data->unk144[1], a->anim.data->unk144[2],
-            a->anim.data->unk144[3]);
+    vec4_set_point(&a->extent.x, a->anim.data->unk144[1], a->anim.data->unk144[2],
+                   a->anim.data->unk144[3]);
 
     if (a->anim.unk103 == -1)
         v = func_002B6310(&a->anim.base);

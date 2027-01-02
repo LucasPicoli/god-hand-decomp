@@ -354,8 +354,9 @@ void cCollisionScroll_testBallTri(cCollisionScroll *self, int tri);
 void func_001311A0(cCollisionScroll *self, struct cGameObj *id);
 /* Assembly; reads a0..a3. */
 void func_00130700(cCollisionScroll *self, int *ids, unsigned int max, unsigned int *count);
-/* The radius follows pos: ChkCollScrWall sets $f12 right after $a1 (0x13315C). With it second from
- * last, 3 words of ChkCollScrWall differ (of 261). */
+/* Where radius stands among the arguments is our guess: retail only shows it before exclude
+ * (ChkCollScrWall sets $f12 at 0x13315C, $t1 at 0x133160). With it second from last, 3 words of
+ * ChkCollScrWall differ (of 261). */
 int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVec *pos,
                                 float radius, cVec *outPos, int mask, int exclude, void *hitFaces,
                                 int room, unsigned int *outCount);

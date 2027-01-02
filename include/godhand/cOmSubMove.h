@@ -41,19 +41,19 @@ static __inline__ void cOmSub_moveBy(cOmSub *self, const cVec &d)
         cVec_moveBy(*(cVecOp *)self->pos, d);
 
         unsigned int i = 0;
-        /* Odd: a local for the 1. Retail sets it between i and the address of the parts (0x1C6510
-         * to 0x1C6518, 0x1C73F0 to 0x1C73F8). With == 1 below, the compiler sets it after both, and
-         * 4 words of func_001C5F48's 595 and 2 of func_001C7310's 306 differ. */
+        /* A local for the 1 is our guess. Retail sets it before the loop, between i and the address
+         * of the parts (0x1C6510 to 0x1C6518, 0x1C73F4), while cOmSub_turnBy's loop has the same
+         * test with the 1 set in place (0x1C7774). With == 1 below, 4 words of func_001C5F48's 595
+         * and 2 of func_001C7310's 306 differ. */
         int yes = 1;
         for (; i < COMSUB_PART_COUNT; i++) {
-            /* (cGameObj *), here and below: cOmSub.h keeps the parts as void *. */
-            cGameObj *part = (cGameObj *)self->part[i];
+            cGameObj *part = self->part[i];
 
             if (part != 0) {
                 /* (cVecOp *): as above, the part's position through its operator class. */
                 cVec_moveBy(*(cVecOp *)part->pos, d);
-                if (cGameObj_isActor((cGameObj *)self->part[i]) == yes) {
-                    cGameObj *obj = (cGameObj *)self->part[i];
+                if (cGameObj_isActor(self->part[i]) == yes) {
+                    cGameObj *obj = self->part[i];
 
                     /* (char *): the delta is in bytes. */
                     cGameObj_vt(obj)->setPos((char *)obj + cGameObj_vt(obj)->setPosDelta, obj->pos);

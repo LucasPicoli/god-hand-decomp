@@ -18,7 +18,7 @@ void func_002B5D58(void *arg, void *parent) {
         func_002B5EC0(arg);
         self->parent = 0;
         cNode_setLocalScale(self, &a);
-        func_002B6230((char *)self, &b.x);
+        func_002B6230(self, &b);
         cNode_setLocalTranslation(self, &c);
     } else if (func_002B5E50(self) == 0) {
         self->parent = to;

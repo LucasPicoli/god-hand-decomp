@@ -604,30 +604,3 @@ void m2v_GetLinkFlg(int *a0, int *a1, int *a2) {
     *a1 = *(int *)(s0 + 0xD0);
     *a2 = *(int *)(s0 + 0xD4);
 }
-
-/* How long the audio of the stream that has just ended played: its samples, added to those of the
- * streams before it (unk1F0), as time less f164. The next total and its rate come from the sample
- * total queue; when the audio stage isn't the ADXT one there are no samples, and the rate is 44100.
- * Returns the time, 0 when that is negative, or -1 when the queue is empty. */
-__attribute__((section(".text.sfmpv_CalcAudioTotTime")))
-int sfmpv_CalcAudioTotTime(SftimHn *hn)
-{
-    SftimWork *tim = &hn->tim;
-    int smpl;
-    int hz;
-    int unit;
-    int time;
-
-    /* 3: the audio decoding stage */
-    if (hn->prm.trif[3] != D_004593D8) {
-        smpl = 0;
-        hz = 44100;
-    } else if (SFCON_ReadTotSmplQue(hn, &smpl, &hz) == 0) {
-        return -1;
-    }
-    /* unit is read before the total is stored (0x351A70, 0x351A7C) */
-    unit = hn->tim.rec[0].unit;
-    tim->unk1F0 += smpl;
-    time = UTY_MulDiv(tim->unk1F0, unit, hz) - tim->f164;
-    return time < 0 ? 0 : time;
-}

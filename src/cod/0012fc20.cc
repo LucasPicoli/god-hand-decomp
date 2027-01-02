@@ -13,15 +13,6 @@ extern "C" {
 #include "godhand/sceVu0.h"
 #include "godhand/vu0.h"
 
-/* *d = *s with x, y and z only, and no test for d being s: the store to hitPos has none
- * (0x130674..0x130688). With cVec_copy3, 697 for 696 instructions. */
-static __inline__ void cVec_copyXYZ(cVec *d, const cVec *s)
-{
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
-}
-
 /* cVec e = *a - vtx[0]; a local macro, as inline functions change the stack frame. Retail forms
  * the addresses of the temporary, of a and of e before the temporary is zeroed
  * (0x12FF70..0x12FF7C). The closest macro in cVec.h, CVEC_INIT_SUB_SPLIT_BOUND, reads the

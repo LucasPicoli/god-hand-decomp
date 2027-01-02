@@ -31,7 +31,8 @@ unsigned int func_0031D098(unsigned int *seed);
 float func_0031D0C0(unsigned int *seed);
 float func_0031D108(unsigned int *seed);
 
-/* A value from minimum to maximum, stepping *seed. */
+/* A value from minimum to maximum, stepping *seed. seed is last: func_00300EF8 sets $f12 and
+ * $f13 before $a0 (0x301AD0 to 0x301ADC). With it first, 6 words differ there (of 1574). */
 float func_0031D168(float minimum, float maximum, unsigned int *seed);
 
 #endif /* GODHAND_RAND_H */

@@ -202,9 +202,12 @@ static __inline__ void CopyVec3(float *d, float *s)
     d[2] = s[2];
 }
 
+#include "godhand/DogRace.h"
+
 __attribute__((section(".text.func_001ECC48")))
-void func_001ECC48(char *self)
+void func_001ECC48(DogRaceResult *result)
 {
+    char *self = (char *)result; /* read as bytes below */
     cScrTexCfg cfg;
     float v[4][4];
     float ta[4];

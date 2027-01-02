@@ -188,6 +188,10 @@ typedef struct cEm00Atk {
 #define CEM00_SEQ_NO_COUNTER    0x100
 
 /* Bits of emFlags2 (0x16D4). */
+#define CEM00_FLAG2_SWAPPED 0x10    /* the textures were swapped (cEm00_swapTextureAndShowMesh) */
+#define CEM00_FLAG2_HAND2_OFF 0x200 /* the second hand's pose is not shown (func_00268DC8) */
+#define CEM00_FLAG2_SWAP_FX 0x800000    /* the texture swap's effect is running (func_00268DC8) */
+#define CEM00_FLAG2_TEX_SWAP 0x4400000  /* either bit turns the texture swap on (func_00268DC8) */
 #define CEM00_FLAG2_ATTACKING 0x400 /* set while an attack runs (func_00224A28, func_002269F0, func_0021FD50) */
 /* Set when func_00273960 sends the enemy along a clear line (0x273BE8); func_00262AA8 tests it
  * (first at 0x266528) and clears it (first at 0x266558). */

@@ -25,15 +25,16 @@
 #define COMSUB_REVERSED     1           /* setReverse argument and state */
 
 struct cObj;
+struct cGameObj;
 
 typedef struct cOmSub {
     unsigned char mode;                 /* 0x00 cleared by setReverse */
     unsigned char reverse;              /* 0x01 1 while the path runs backwards */
     unsigned char type;                 /* 0x02 index into the move table */
     unsigned char flags;                /* 0x03 COMSUB_F_* */
-    void *obj;                          /* 0x04 the object the record is bound to */
-    void *ent;                          /* 0x08 the entry of obj it follows */
-    void *part[COMSUB_PART_COUNT];      /* 0x0C model parts to recompute, 0 ends a slot */
+    struct cObj *obj;                   /* 0x04 the object the record is bound to */
+    struct cGameObj *ent;               /* 0x08 the entry of obj it follows */
+    struct cGameObj *part[COMSUB_PART_COUNT]; /* 0x0C model parts to recompute, 0 ends a slot */
     float time;                         /* 0x2C time into the move */
     float length;                       /* 0x30 length of the move */
     char unk34[0x40 - 0x34];

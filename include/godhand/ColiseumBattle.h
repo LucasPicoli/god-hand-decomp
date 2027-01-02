@@ -12,8 +12,6 @@
 #ifndef GODHAND_COLISEUMBATTLE_H
 #define GODHAND_COLISEUMBATTLE_H
 
-#include "godhand/bitWord.h"
-
 /* flags bits */
 #define COLISEUM_FLAG_ENTERED   0x01    /* result screen started */
 #define COLISEUM_FLAG_FADE      0x02    /* a screen fade is running */
@@ -85,12 +83,7 @@ typedef struct ArenaResult {
     ColiseumRing pick;                  /* 0x18 the ring picked */
 } ArenaResult;
 
-/* Bit number bit of flags. A helper is our guess; with TestBit in place in func_002C02E8, 8 words
- * differ (of 177). */
-static __inline__ unsigned char ArenaResult_testFlag(const ArenaResult *self, int bit)
-{
-    return TestBit((const int *)&self->flags, bit); /* (const int *): TestBit takes the word so */
-}
+#define COLISEUM_GIVE_NUM   6
 
 typedef struct ColiseumBattle {
     char unk00[4];
@@ -113,7 +106,7 @@ typedef struct ColiseumBattle {
     int prizeLeft;              /* 0xBA4 bonus gold still to pay out */
     int prizeSteps;             /* 0xBA8 thousands of gold left to count up */
     unsigned int deadMask;      /* 0xBAC bit N: wave enemy N already counted as defeated */
-    struct cDamageGive *give[6]; /* 0xBB0 func_001EFED0's damage gives */
+    struct cDamageGive *give[COLISEUM_GIVE_NUM]; /* 0xBB0 func_001EFED0's damage gives */
     unsigned int giveNext;      /* 0xBC8 the next give to use, up to 6 */
     char unkBCC[4];
     unsigned char vec[9][16];   /* 0xBD0 cleared by the constructor */

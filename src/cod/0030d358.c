@@ -13,13 +13,6 @@ extern void cMc_taskBody(void);
 extern void func_002A5998(void);
 extern void func_0030D5C8(void);
 
-/* For the two fields passed by address. Written out as &D_007474A0.<field>, sysData alone makes
- * the function 156 for 155 instructions, langData alone 147; a local pointer for both, 147. */
-static __inline__ GameWork *game(void)
-{
-    return &D_007474A0;
-}
-
 /* Boot step: set flags 0x44000 (0x30D378) and load sound banks 0 and 3 and the first BGM
  * (0x30D3A8). Read the system data file (0x30D3D8), wait for it, then read the data file for
  * language (0x30D4C0) and wait again; a language outside 0 to 6 reads nothing (0x30D3F8) and the
@@ -36,38 +29,46 @@ void func_0030D358(void)
     /* A plain D_007474A0.flags is 148 for 155 instructions, D_00747A24 149. */
     GAMEWORK_AT(flags) |= 0x44000;
     cSnd_LoadStartupBanks(&D_005FEE00);
-    handle = cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[2], &game()->sysData, &D_00754200, 0, 0, 0, 0);
+    handle = cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[2], &GameWork_get()->sysData,
+                            &D_00754200, 0, 0, 0, 0);
     cDvd_CheckWaitFrame(&D_00583F20, handle);
     /* Retail takes names 7, 6, 9 and 8 for languages 3 to 6 (0x30D468, 0x30D47C, 0x30D490,
      * 0x30D4A0). */
     switch (D_007474A0.language) {
     case 0:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[3], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[3], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 1:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[4], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[4], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 2:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[5], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[5], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 3:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[7], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[7], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 4:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[6], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[6], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 5:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[9], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[9], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     case 6:
         handle =
-            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[8], &game()->langData, &D_00754200, 0, 0, 0, 0);
+            cDvd_ReadAlloc(&D_00583F20, D_003C3BC8[8], &GameWork_get()->langData,
+                           &D_00754200, 0, 0, 0, 0);
         break;
     }
     cDvd_CheckWaitFrame(&D_00583F20, handle);

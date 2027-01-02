@@ -64,14 +64,6 @@ extern void cSaveManager_setCheckPoint(cSaveSlot *dst, int a1, int a2, int a3);
 /* cGameObj method 0x88, called right after the lock-on position: the player's rotation vector. */
 #define GAMEOBJ_VT_GETROT(vt)       (((cVtEnt *)(vt))[0x88 / 8])
 
-/* The player's lock-on position and its rotation vector, through its method table. */
-static __inline__ cVec *Player_lockOnPos(cGameObj *pl)
-{
-    cGameObjVt *vt = cGameObj_vt(pl);
-    /* the method takes the object, offset by getPosDelta */
-    return vt->getPos((char *)pl + vt->getPosDelta);
-}
-
 static __inline__ cVec *Player_rotVec(cGameObj *pl)
 {
     cGameObjVt *vt = cGameObj_vt(pl);
@@ -89,7 +81,7 @@ void cScenario_beginCasinoBattle(void)
 
     flags = (int *)&D_00569B70.data->flags;
     *flags = *flags | 0x04000000;
-    v = Player_lockOnPos(Getplayer());
+    v = cGameObj_vLockOn(Getplayer());
     VU0_LQC2(4, v, 0);
     VU0_SQC2(4, saved, 0x0);
     v = Player_rotVec(Getplayer());

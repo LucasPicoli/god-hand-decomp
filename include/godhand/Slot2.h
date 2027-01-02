@@ -20,6 +20,11 @@
 
 struct cModel;
 
+/* Bits of Slot2Reel.doneFlag, set by func_001E8830. */
+#define SLOT2_REEL_READY        0x1         /* 0x1E8898 */
+#define SLOT2_REEL_SPUN         0x2         /* 0x1E8904 */
+#define SLOT2_REEL_STOPPED      0x4         /* 0x1E8D78 */
+
 /* Every part of the machine runs the same small state machine: a screen,
  * a step inside it and a phase inside the step. */
 typedef struct Slot2Reel {
@@ -36,8 +41,7 @@ typedef struct Slot2Reel {
     char unkB6[2];
     float angle;                    /* 0xB8 turn per frame in radians (0x1E8D04) */
     float angleMax;                 /* 0xBC the most angle grows to (0x1E891C) */
-    unsigned int doneFlag;          /* 0xC0 bit 0 set, bit 1 cleared and set, bit 2 set by
-                                     * func_001E8830 (0x1E8898, 0x1E892C, 0x1E8904, 0x1E8D78) */
+    unsigned int doneFlag;          /* 0xC0 SLOT2_REEL_* */
     int target;                     /* 0xC4 symbol to stop on, 9 for none (0x1E5638 sw,
                                      * 0x1E8974, 0x1E89D8) */
     unsigned char stopMode;         /* 0xC8 (0x1E5644 sb) */

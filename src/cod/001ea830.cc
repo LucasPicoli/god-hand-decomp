@@ -18,26 +18,9 @@ extern unsigned int D_00747A80;
  * minus 10 (0x1EAFA0). */
 extern float D_003BE198;
 
-/* Phase 0's three accesses through one pointer to the dog: retail strength-reduces them to one
- * register ($s0, 0x1EA92C..0x1EA990) and indexes the last two (0x1EA998). Written on
- * self->dog[i] instead, the function is 509 for 512 instructions. */
-static __inline__ void DogRaceDog_setPos(DogRaceDog *d, cVec *v)
-{
-    if (d->obj != 0) {
-        cVec_copy3(d->obj->base.pos, v);
-    }
-}
-
-static __inline__ void DogRaceDog_setRot(DogRaceDog *d, cVec *v)
-{
-    if (d->obj != 0) {
-        cVec_copy3(&d->obj->base.rot, v);
-    }
-}
-
 static __inline__ void DogRaceDog_clearShown(DogRaceDog *d)
 {
-    /* 2 is CMODEL_F_SHOWN (cModel.h:49), written unsigned as 001eb030.c:19 does: the signed
+    /* 2 is CMODEL_F_SHOWN (cModel.h), written unsigned as 001eb030.c does: the signed
      * ~CMODEL_F_SHOWN isn't kept in a register across phase 0's loop, and the function is 510 for
      * 512 instructions. */
     if (d->obj != 0) {

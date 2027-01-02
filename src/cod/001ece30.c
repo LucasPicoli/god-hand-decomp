@@ -1,5 +1,6 @@
 /* sn-2.95.3-136: CustomID panel helpers at 0x1ECE30 (works are 0x7C bytes from +0x60). */
 #include "godhand/CustomIDPanel.h"
+#include "godhand/DogRace.h"
 
 __attribute__((section(".text.func_001ED050")))
 void func_001ED050(char *self, unsigned short slot, int n)
@@ -21,8 +22,9 @@ extern void func_001ED4B0(char *self, int on);
 extern void CustomIDOwner_setBob(char *self, int on);
 
 __attribute__((section(".text.func_001ED178")))
-void func_001ED178(char *self, unsigned char mode)
+void func_001ED178(DogRaceResult *result, unsigned char mode)
 {
+    char *self = (char *)result; /* read as bytes below */
     int i;
 
     CustomIDWork_setDispAllButEight(self, 0x2D, 0);

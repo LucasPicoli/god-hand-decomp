@@ -7,15 +7,6 @@
 #include "godhand/lineGeom.h"
 #include "godhand/cModelFn.h"
 
-/* The copy of D_003BD890 goes through an inline, as the cVec copy does in retail; three
- * assignments in place give 223 for 224 instructions. */
-static __inline__ void objScroll_copyVec3(cVec *dst, const cVec *src)
-{
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 /* The flag tests below are inline functions because retail shifts or masks each bit in its
  * own temporary. In place, the draw-mode test gives 1 word differing, the bit-4 test 223 for
  * 224 instructions, and the bit-26/25/5 test 216 for 224 (count_diff on objScroll_init).
@@ -108,7 +99,7 @@ int objScroll_init(objScroll *self)
     if (rot.x != 0.0f || rot.y != 0.0f || rot.z != 0.0f)
         func_0031A088((char *)self, 3); /* defined on char * */
     /* globals.h declares D_003BD890 as float[]; it is read here as one vector. */
-    objScroll_copyVec3(&self->unk310, (const cVec *)D_003BD890);
+    cVec_copyXYZ(&self->unk310, (const cVec *)D_003BD890);
     if (cMeshInfo_isHidden(self->set->flags))
         cModel_getMeshPtr((cModel *)self, 0)->dispFlags |= CMODEL_NODE_HIDE; /* upcast, as above */
     {

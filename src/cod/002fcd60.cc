@@ -64,15 +64,14 @@ void func_002FCD60(EspAnim *self)
 
     cVec rot;
 
-    /* (char *): as cNode.h declares the node. */
-    func_002B62F8(&rot, (char *)self);
+    func_002B62F8(&rot, &self->base);
     if (func_002B5E50(self) != 0 && !(self->u.flags & ESP_ANIM_KEEP_ROT)) {
         cVec world;
 
         func_002B60D0(&world, self);
         cVec_copy3(&rot, &world);
     }
-    func_002B6230((char *)self, (float *)&rot);     /* as cNode.h declares both */
+    func_002B6230(&self->base, &rot);
 
     cVec pos = StoreVecFromFieldB0_2B6160(self);
 

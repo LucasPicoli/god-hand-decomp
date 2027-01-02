@@ -36,7 +36,7 @@ void func_002E1A08(EspShadeNode *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(&self->anim) == 1 && (self->anim.link->flags & LINK_SCALE)) {
+        if (cObjLink_isOn(&self->anim.link) == 1 && (self->anim.link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
@@ -86,7 +86,7 @@ void func_002E1A08(EspShadeNode *self)
         /* (float): both sides are integers, and the ratio is a float */
         fade *= (float)(self->anim.frameNum - self->anim.frameNo)
                 / self->anim.frameNum;
-    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
+    if (cObjLink_isOn(&self->anim.link) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
         fade *= self->anim.link->factor;
 
     {

@@ -12,19 +12,20 @@
 __attribute__((section(".text.func_001EFED0")))
 void func_001EFED0(ColiseumBattle *self, cVec *pos, cVec *dir)
 {
-    if (self->giveNext < 6) {
+    if (self->giveNext < COLISEUM_GIVE_NUM) {
         if (self->give[self->giveNext] != 0) {
             cVec at;
 
             SetEffectPos(0, 0x57, 0, pos, 1.0f, -1);
-            VU0_LQC2_SQC2_MEM(4, &at, pos); /* with CVEC_COPY, 11 words differ (of 74) */
+            /* One load and one store of $vf4 (0x1EFF38, 0x1EFF3C). With CVEC_COPY, which takes two
+             * statements, 75 for 74 instructions. */
+            VU0_LQC2_SQC2_MEM(4, &at, pos);
             cSnd_SeCall(&D_005FEE00, 2, 0xD2, &at.x, 0, 0);
             cSnd_SeCall(&D_005FEE00, 2, 0xD3, &at.x, 0, 0);
-            /* (cDamageUnit *): a give starts with the unit's fields. */
+            /* (cDamageUnit *), here and below: a give starts with the unit's fields. */
             cDamageUnit_SetDamageCollOffset((cDamageUnit *)self->give[self->giveNext], pos);
             cDamageGive_SetDmgGiveHitVec(self->give[self->giveNext], dir);
-            /* (char *): the definition takes the unit so. */
-            cDamageUnit_SetDamageCollFlashActive((char *)self->give[self->giveNext], 1, 1);
+            cDamageUnit_SetDamageCollFlashActive((cDamageUnit *)self->give[self->giveNext], 1, 1);
         }
         self->giveNext++;
     }

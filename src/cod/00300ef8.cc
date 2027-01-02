@@ -1,6 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++ for the vector operators and the helpers that take references or return by value; C has
- * neither. */
+/* C++ for cVec's operators and the colour helpers that take references. As C, with pointers and
+ * helpers for them, 1566 for 1574 instructions. */
 extern "C" {
 
 #include "godhand/espSys.h"
@@ -12,40 +12,12 @@ extern "C" {
 #include "godhand/vu0.h"
 #include "godhand/sceVu0.h"
 #include "godhand/rand.h"
+#include "godhand/bitWord.h"
+#include "godhand/gameWork.h"
+#include "godhand/espDraw.h"
 
 }
 #include "godhand/cVecOps.h"
-
-/* The colour c times s, and a plus b. The helpers are our guess: retail's stack temporaries of
- * mode 0's mix (0x3022D8 to 0x30244C) come out with both taking references. */
-static inline FxTrailColor espColor_scale(const FxTrailColor &c, float s)
-{
-    FxTrailColor r = c;
-
-    r.r *= s;
-    r.g *= s;
-    r.b *= s;
-    r.a *= s;
-    return r;
-}
-
-static inline FxTrailColor espColor_add(const FxTrailColor &a, const FxTrailColor &b)
-{
-    FxTrailColor r = a;
-
-    r.r += b.r;
-    r.g += b.g;
-    r.b += b.b;
-    r.a += b.a;
-    return r;
-}
-
-/* Bit n of a word, in 64 bits: retail shifts with dsrl (0x301178, 0x3018D8). The helper is our
- * guess; with the shift written in place, 8 words differ (of 1574). */
-static inline unsigned long bitOf(unsigned long word, int n)
-{
-    return word >> n & 1;
-}
 
 /* Sets all four parts. The helper is our guess: retail stores the 1.0f colour through its address
  * (0x302164 to 0x30216C). With the stores in place, 1568 for 1574 instructions. */
@@ -55,14 +27,6 @@ static inline void setColor(FxTrailColor &c, float r, float g, float b, float a)
     c.g = g;
     c.b = b;
     c.a = a;
-}
-
-/* 1 when any bit of mask is set in flags. The helper is our guess: retail keeps andi and sltu
- * (0x3012D0 to 0x3012E8, 0x301324 to 0x30133C) where the test in place folds to a shift.
- * With it in place at those two, 6 words differ (of 1574). */
-static inline int espFlagOn(unsigned int flags, unsigned int mask)
-{
-    return (flags & mask) != 0;
 }
 
 /* The texture sheet's size, and the pivot. The helpers are our guess: retail loads both values
@@ -87,10 +51,10 @@ extern "C" {
  *   self to emitter (0x300F68..0x300F88).
  * - Textures: texArg is (t32Kind, modelNo), or (0, 0xFF) when that is missing (0x300FC0); texArg2
  *   is (t32Kind, t32IdxB) when rec->flags has 0x8000000, else the same (0x300FEC).
- * - Owner: rec->opt.bits 0x200 or rec->lock -4 clears self->u.sflags 0x800000 and 0x1000000 and
+ * - Owner: rec->opt.bits 0x200 or rec->lock -4 clears self->u.flags 0x800000 and 0x1000000 and
  *   drops the owner (0x301060); otherwise rec->opt.bits 0x80000, 0x40000 and 0x20000 set or
- *   clear self->u.sflags bits 31..29, and self->u.sflags gets 0x1000000 (0x301084).
- * - self->u.sflags bits from the record (0x3010C4..0x301370); 0x10000000 and 0x8000000 are a
+ *   clear self->u.flags bits 31..29, and self->u.flags gets 0x1000000 (0x301084).
+ * - self->u.flags bits from the record (0x301140..0x301370); 0x10000000 and 0x8000000 are a
  *   random bit when rec->opt.bits has 0x800000 or 0x400000 (0x3012C4, 0x301318).
  * - Frame: random below cols * rows when rec->opt.bits has 0x1000, else rec->frame when it is
  *   0..cols * rows - 1, else 0 (0x301404); frame count rec->cellNum, or cols * rows when that
@@ -155,78 +119,78 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
     EspAnim_setPivot(self, rec->pivotX, rec->pivotY);
     /* The clearing arm first, as retail lays it out (0x301060; the other arm 0x301084). */
     if ((rec->opt.bits & 0x200) || rec->lock == -4) {
-        self->u.sflags &= ~0x800000;
-        self->u.sflags &= ~0x1000000;
+        self->u.flags &= ~0x800000;
+        self->u.flags &= ~0x1000000;
         self->owner = 0;
     } else {
         self->width = rec->width;
         if (rec->opt.bits & 0x80000)
-            self->u.sflags |= 0x80000000;
+            self->u.flags |= 0x80000000;
         else
-            self->u.sflags &= ~0x80000000;
+            self->u.flags &= ~0x80000000;
         if (rec->opt.bits & 0x40000)
-            self->u.sflags |= 0x40000000;
+            self->u.flags |= 0x40000000;
         else
-            self->u.sflags &= ~0x40000000;
+            self->u.flags &= ~0x40000000;
         if (rec->opt.bits & 0x20000)
-            self->u.sflags |= 0x20000000;
+            self->u.flags |= 0x20000000;
         else
-            self->u.sflags &= ~0x20000000;
-        self->u.sflags |= 0x1000000;
+            self->u.flags &= ~0x20000000;
+        self->u.flags |= 0x1000000;
     }
     /* Byte 1: retail reads bit 8 with lbu 0x1 (0x301140). */
     if (rec->opt.byte[1] & 1)
-        self->u.sflags |= 0x100000;
+        self->u.flags |= 0x100000;
     else
-        self->u.sflags &= ~0x100000;
-    if (bitOf(rec->opt.bits, 3))
-        self->u.sflags |= 0x80000;
+        self->u.flags &= ~0x100000;
+    if (TestBitOf(rec->opt.bits, 3))
+        self->u.flags |= 0x80000;
     else
-        self->u.sflags &= ~0x80000;
+        self->u.flags &= ~0x80000;
     if (rec->opt.bits & 0x1)
-        self->u.sflags |= 0x1000;
+        self->u.flags |= 0x1000;
     else
-        self->u.sflags &= ~0x1000;
+        self->u.flags &= ~0x1000;
     if (rec->flags & 0x4000000)
-        self->u.sflags |= 0x800;
+        self->u.flags |= 0x800;
     else
-        self->u.sflags &= ~0x800;
+        self->u.flags &= ~0x800;
     if (rec->flags & 0x2000000)
-        self->u.sflags |= 0x400;
+        self->u.flags |= 0x400;
     else
-        self->u.sflags &= ~0x400;
+        self->u.flags &= ~0x400;
     if (rec->flags & 0x1000000)
-        self->u.sflags |= 0x200;
+        self->u.flags |= 0x200;
     else
-        self->u.sflags &= ~0x200;
+        self->u.flags &= ~0x200;
     if (!(rec->flags & ESP_DATA_PAUSE)) {
         if (emitFlags & 0x1000000)
-            self->u.sflags |= ESP_ANIM_CLOCK;
+            self->u.flags |= ESP_ANIM_CLOCK;
         else
-            self->u.sflags &= ~ESP_ANIM_CLOCK;
+            self->u.flags &= ~ESP_ANIM_CLOCK;
     }
     if (req->flags & 0x40)
-        self->u.sflags &= ~ESP_ANIM_CLOCK;
+        self->u.flags &= ~ESP_ANIM_CLOCK;
     if (rec->flags & 0x80000)
-        self->u.sflags |= 0x80;
+        self->u.flags |= 0x80;
     else
-        self->u.sflags &= ~0x80;
+        self->u.flags &= ~0x80;
     if (rec->opt.bits & 0x800000)
         on = func_0031D098(&self->seed) & 1;
     else
-        on = espFlagOn(rec->opt.bits, 0x4000);
+        on = GameFlag_test(rec->opt.bits, 0x4000);
     if (on)
-        self->u.sflags |= 0x10000000;
+        self->u.flags |= 0x10000000;
     else
-        self->u.sflags &= ~0x10000000;
+        self->u.flags &= ~0x10000000;
     if (rec->opt.bits & 0x400000)
         on = func_0031D098(&self->seed) & 1;
     else
-        on = espFlagOn(rec->opt.bits, 0x2000);
+        on = GameFlag_test(rec->opt.bits, 0x2000);
     if (on)
-        self->u.sflags |= 0x8000000;
+        self->u.flags |= 0x8000000;
     else
-        self->u.sflags &= ~0x8000000;
+        self->u.flags &= ~0x8000000;
     {
         /* A signed local: retail loads the byte with lb (0x30136C). */
         signed char b = rec->unk0BF;
@@ -234,13 +198,13 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
         self->unk103 = b;
     }
     if (rec->opt.bits & 0x200000)
-        self->u.sflags |= 0x4000000;
+        self->u.flags |= 0x4000000;
     else
-        self->u.sflags &= ~0x4000000;
+        self->u.flags &= ~0x4000000;
     if (rec->opt.bits & 0x100000)
-        self->u.sflags |= 0x2000000;
+        self->u.flags |= 0x2000000;
     else
-        self->u.sflags &= ~0x2000000;
+        self->u.flags &= ~0x2000000;
     {
         unsigned char b = rec->unk130;
 
@@ -290,7 +254,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
                 self->scale.wave.ampX = (short)(self->scale.wave.ampX * req->size);
                 self->scale.wave.ampY = (short)(self->scale.wave.ampY * req->size); /* as ampX */
             }
-            if (bitOf(rec->opt.byte[1], 7))
+            if (TestBitOf(rec->opt.byte[1], 7))
                 self->scale.wave.y = self->scale.wave.x;
             cVec_set4(&v, self->scale.wave.x, self->scale.wave.y, 1.0f, 1.0f);
             if (v.x == 0.0f && v.y == 0.0f) {
@@ -305,7 +269,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
 
                 v.x = v.x * f;
                 v.y = v.y * f;
-                if (bitOf(rec->opt.byte[1], 7))
+                if (TestBitOf(rec->opt.byte[1], 7))
                     v.y = v.x;
             } else {
                 float vx;
@@ -317,7 +281,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
                 vx = rec->sa * v.x;
                 maxX = rec->s.speed.maxX * v.x;
                 v.x = v.x * func_0031D168(rec->s.speed.loX, rec->s.speed.hiX, &self->seed);
-                if (bitOf(rec->opt.byte[1], 7)) {
+                if (TestBitOf(rec->opt.byte[1], 7)) {
                     vy = vx;
                     maxY = vx;  /* not maxX: mov.s at 0x301700 */
                     v.y = v.x;
@@ -342,7 +306,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
                 float ry;
                 float x;
 
-                self->u.sflags |= ESP_ANIM_KEYSCALE;
+                self->u.flags |= ESP_ANIM_KEYSCALE;
                 self->scale.keys.key[0] = rec->s.key[0];
                 self->scale.keys.key[1] = rec->s.key[1];
                 self->scale.keys.key[2] = rec->s.key[2];
@@ -352,7 +316,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
                 x = (rec->sx + rx) * req->size;
                 self->scale.keys.x = x;
                 self->scale.keys.y = (rec->sy + ry) * req->size;
-                if (bitOf(rec->opt.byte[1], 7))
+                if (TestBitOf(rec->opt.byte[1], 7))
                     self->scale.keys.y = x;
             }
         }
@@ -368,11 +332,11 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
         if (mode == 0) {
             float r = func_0031D168(rec->posRand[0], rec->posRand[1], &self->seed);
 
-            if (bitOf(rec->opt.bits, 6))
+            if (TestBitOf(rec->opt.bits, 6))
                 v.x += r;
-            if (bitOf(rec->opt.bits, 5))
+            if (TestBitOf(rec->opt.bits, 5))
                 v.y += r;
-            if (bitOf(rec->opt.bits, 4))
+            if (TestBitOf(rec->opt.bits, 4))
                 v.z += r;
             if (!mirror) {
                 cVec_set4(&w, rec->trans[0], rec->trans[1], rec->trans[2], 1.0f);
@@ -405,7 +369,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
             v.y = -v.y;
             v.z = -v.z;
         }
-        func_002B6230((char *)&self->base, &v.x); /* casts: it takes the node as bytes */
+        func_002B6230(&self->base, &v);
         cVec_set4(&w, rec->unk07C[0], rec->unk07C[1], rec->unk07C[2], 1.0f);
         mode = rec->rotMode;
         if (mode == 0) {
@@ -433,7 +397,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
         }
         /* == 1: retail sets $s6 to 1 beside this test (0x301C30) and next reads it at the moveMode
          * test (0x302060). With a plain flag test, 122 words differ (of 1574). */
-        if (espFlagOn(rec->flags, ESP_DATA_SWING) == 1) {
+        if (GameFlag_test(rec->flags, ESP_DATA_SWING) == 1) {
             float a = (rec->swingAngle + rec->swingAngleRand * func_0031D108(&self->seed))
                 * 0.03141593f;
             float s;
@@ -551,7 +515,7 @@ void func_00300EF8(EspAnim *self, struct espEmitter *emitter, espSpawn *rec, cEf
             FxTrailColor rnd;
 
             setColor(rnd, red, green, blue, c.a);
-            c = espColor_add(espColor_scale(rnd, t), espColor_scale(c, 1.0f - t));
+            c = colorAdd(colorScale(rnd, t), colorScale(c, 1.0f - t));
             self->colorT = t;
             self->color2 = c;
             self->color = c;

@@ -12,9 +12,6 @@
 #include "godhand/fpu.h"
 #include "godhand/effectPos.h"
 
-#define SPIN_KIND_A        0x3B9
-#define SPIN_KIND_B        0x3BA
-
 /* Spinning thrown weapon. 0: face along vel, life 150, play the throw sound.
  * 1: spin part 0 by rate * 50 degrees, move by vel; a wall hit breaks it
  * with a sound and an effect. Arm both hit volumes (the first by actor kind),

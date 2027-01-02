@@ -121,25 +121,26 @@ void cNode_setTranslationFromParent(void *self, cVec *pos)
         CVEC_FROM_RET(parentPos);
     }
     CVEC_SUB(pos, &parentPos);
-    func_002B6230(self, &ret_.x);
+    func_002B6230(self, &ret_);
 }
 
 #define ACTOR_ITEM_FIRST  0x300         /* item actor ids are 0x300..0x4FF */
 #define ACTOR_ITEM_END    0x500
 
-/* 1 when lo <= k < hi. The long result is what splits the compare from its zero extension. */
-/* 1 when lo <= k < hi. Testing k >= lo into its own int first is what gives retail's xori + beqz. */
-static __inline__ long inrange(unsigned short k, int lo, int hi)
+/* 1 when lo <= k < hi. k >= lo goes into an int of its own, tested with xori and beqz (0x2DDE38,
+ * 0x2DDE3C); the inrange of 0012cf70.c and others tests it in place. The result is long: masked
+ * with 0xFF where it is used (0x2DDE4C). */
+static __inline__ long itemInRange(unsigned short k, int lo, int hi)
 {
-    long c;
-    int t;
-    c = 0;
-    t = (k >= lo);
-    if (t) {
-        t = (k < hi);
-        c = t;
+    long in = 0;
+    int ok = k >= lo;
+
+    if (ok) {
+        int below = k < hi;
+
+        in = below;
     }
-    return c;
+    return in;
 }
 
 /* Count the item objects in the room for which func_001B8030 answers 1. */
@@ -153,7 +154,7 @@ int getItemNumInRoom(void)
     /* (char **): the list entries are objects, read here by raw offsets */
     for (p = (char **)D_00754C58.v->begin; p != (char **)D_00754C58.v->end; p++) {
         k = *(unsigned short *)(*p + 0x2FE);
-        if (inrange(k, ACTOR_ITEM_FIRST, ACTOR_ITEM_END) & 0xFF) {
+        if (itemInRange(k, ACTOR_ITEM_FIRST, ACTOR_ITEM_END) & 0xFF) {
             if (func_001B8030((cGameObj *)*p) == 1) {   /* the entry as an object */
                 n++;
             }

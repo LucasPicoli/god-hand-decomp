@@ -4,58 +4,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/fpu.h"
 
-/* Item accessors, as in 001fb1c0.c and 001fb330.c. Retail adds the record's offset to the data
- * pointer, in that order (0x1FB04C), so each member is set through a helper. With the two calls of
- * cCoreSaveItem_setStage written in place 2 words differ (of 116), with that of setSerial, setKind,
- * setExtra or setFlag 1. The helpers are our guess. */
-static __inline__ unsigned short itemStage(const cCoreSaveItem *item) { return item->stage; }
-static __inline__ unsigned short itemSerial(const cCoreSaveItem *item) { return item->serial; }
-
-static __inline__ void cCoreSaveItem_setSerial(cCoreSaveItem *item, int serial)
-{
-    item->serial = serial;
-}
-
-static __inline__ void cCoreSaveItem_setStage(cCoreSaveItem *item, int stage)
-{
-    item->stage = stage;
-}
-
-static __inline__ void cCoreSaveItem_setKind(cCoreSaveItem *item, int kind)
-{
-    item->kind = kind;
-}
-
-/* Store coordinate k of item's position from v, in tenths of a unit. */
-static __inline__ void cCoreSaveItem_setPos(cCoreSaveItem *item, int k, float v)
-{
-    float f = v * 10.0f;
-    int n;
-
-    FPU_TO_INT(n, f);
-    item->pos[k] = n;
-}
-
-/* Store the heading from an angle in radians: its degrees halved, so one step is 2 degrees. */
-static __inline__ void cCoreSaveItem_setYaw(cCoreSaveItem *item, float rad)
-{
-    float f = rad * 57.2957764f * 0.5f;
-    int n;
-
-    FPU_TO_INT(n, f);
-    item->yaw = n;
-}
-
-static __inline__ void cCoreSaveItem_setExtra(cCoreSaveItem *item, int extra)
-{
-    item->extra = extra;
-}
-
-static __inline__ void cCoreSaveItem_setFlag(cCoreSaveItem *item, unsigned char flag)
-{
-    item->flag = flag;
-}
-
 /* Remember an item for the current room in the first free slot and return its serial, the
  * record's item count before this one. With no slot free, the item with the lowest serial below
  * that count is freed (the first slot's, if none is) and the call is made again. Returns 0 when
@@ -72,7 +20,7 @@ unsigned short cCoreSave_addItem(cCoreSave *self, int kind, cVec *pos, cVec *rot
     if (self->data == 0) return 0;
     if (gameWork_roomArea(&D_007474A0) == 0) return 0;
     for (i = 0; i < CORESAVE_ITEM_NUM; i++) {
-        if (itemStage(&self->data->item[i]) == 0xFFFF) {
+        if (cCoreSaveItem_stage(&self->data->item[i]) == 0xFFFF) {
             serial = self->data->itemNum++;
             cCoreSaveItem_setSerial(&self->data->item[i], serial);
             cCoreSaveItem_setStage(&self->data->item[i], D_007474A0.room);
@@ -89,8 +37,8 @@ unsigned short cCoreSave_addItem(cCoreSave *self, int kind, cVec *pos, cVec *rot
     least = self->data->itemNum;
     oldest = 0;
     for (j = 0; j < CORESAVE_ITEM_NUM; j++) {
-        if (itemSerial(&self->data->item[j]) < least) {
-            least = itemSerial(&self->data->item[j]);
+        if (cCoreSaveItem_serial(&self->data->item[j]) < least) {
+            least = cCoreSaveItem_serial(&self->data->item[j]);
             oldest = j;
         }
     }

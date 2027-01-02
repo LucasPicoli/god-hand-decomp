@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: Triangle_edgePerp returns a cVec by value. */
+/* C++: the returned cVec is built at the address in $a0. As C, 81 for 72 instructions. */
 extern "C" {
 #include "godhand/lineGeom.h"
 #include "godhand/cVec.h"

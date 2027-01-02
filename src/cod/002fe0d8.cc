@@ -135,7 +135,7 @@ int func_002FE0D8(EspAnim *self, EspQuadVtx *vtx)
             D_0061B720[3].y = -(-scl.y * (1.0f - py));
             D_0061B720[3].z = 0.0f;
             D_0061B720[3].w = 1.0f;
-            func_002B62F8(&rot, (char *)self);      /* the cast: declared char * */
+            func_002B62F8(&rot, &self->base);
             MtxInitRotVec(turn, &rot, 0);
             sceVu0ApplyMatrix(&D_0061B720[0], turn, &D_0061B720[0]);
             sceVu0ApplyMatrix(&D_0061B720[1], turn, &D_0061B720[1]);
@@ -210,7 +210,8 @@ int func_002FE0D8(EspAnim *self, EspQuadVtx *vtx)
             corner[3].y = -size.y * (1.0f - py);
             corner[3].z = 0.0f;
             corner[3].w = 1.0f;
-            /* retail has 0 in $f23 before the loop (0x2FE6AC) for the test at 0x2FE75C */
+            /* A local for the 0 is our guess: retail loads it before the loop (0x2FE6AC) and tests
+             * it at 0x2FE75C. With 0.0f in the test, 497 for 498 instructions. */
             none = 0.0f;
             for (i = 0; i < 4; i++) {
                 cVec screen;

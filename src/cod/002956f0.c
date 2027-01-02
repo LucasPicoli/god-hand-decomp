@@ -32,7 +32,8 @@ void func_002956F0(cEmSetParam *self, cEmActor *actor)
     if (D_003C2F84->extraGame == 1 || em == 0) {
         return;
     }
-    /* (cGameObj *): cEm00 starts with cGameObj's fields */
+    /* (cGameObj *): cEm00 starts with cGameObj's fields. & 0xFF: retail masks the result
+     * (0x29573C); without it, 91 for 92 instructions */
     if (!(cGameObj_idInRange((cGameObj *)em, 0x200, 0x300) & 0xFF)) {
         return;
     }

@@ -33,7 +33,7 @@ void func_002F34B0(EspAnim *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(self) == 1 && (self->link->flags & LINK_SCALE)) {
+        if (cObjLink_isOn(&self->link) == 1 && (self->link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
@@ -80,7 +80,7 @@ void func_002F34B0(EspAnim *self)
     if (self->frameNum)
         /* (float): both are integers here too */
         fade *= (float)(self->frameNum - self->frameNo) / self->frameNum;
-    if (linkOn(self) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
+    if (cObjLink_isOn(&self->link) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
         fade *= self->link->factor;
 
     PktQw *p = (PktQw *)PostInc_D_00566E10_0015B0F0_15B0F0(0x140);

@@ -10,8 +10,8 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/espNodeFn.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/espSys.h"
 
-extern void func_002E28F0(void *obj, float y);
 extern void SetFlagOnEntries7C_1D51B8(void *self, int entry, int on);
 
 /* sn-2.95.3-136 */
@@ -47,7 +47,7 @@ void cOmBase_dropTestB(cOmBase *self)
     from.y += DROP_UP;
     to.y -= DROP_DOWN;
     if (ChkLine(&from, &to, &hit, &normal, 2, 0, 0, 0, 0, 0, 0, 0, 1) != 0)
-        func_002E28F0(self, hit.y);
+        func_002E28F0((Esp02Node *)self, hit.y);   /* self has the fields it reads */
 }
 
 /* sn-2.95.3-136 */

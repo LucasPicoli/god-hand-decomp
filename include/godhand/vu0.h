@@ -288,21 +288,6 @@ typedef struct { int w[4]; } vu0_q128_t;
         : "m"(*(vu0_q128_t *)((char *)(v) + (off))), "r"((void *)(b))  \
         : "memory")
 
-/* VU0_VSUB_XYZ_IP with (v+off) named as an output operand too, as VU0_VADD_XYZ_IP_TO names its
- * own. ChkCollScrWall needs this one. */
-#define VU0_VSUB_XYZ_IP_TO(v, off, b)                                  \
-    __asm__ __volatile__ (                                             \
-        ".set push\n"                                                  \
-        ".set noreorder\n"                                             \
-        "lqc2  $vf4, %0\n"                                             \
-        "lqc2  $vf5, 0(%2)\n"                                          \
-        "vsub.xyz $vf4, $vf4, $vf5\n"                                  \
-        "sqc2  $vf4, %0\n"                                             \
-        ".set pop\n" /* casts: the quadword at v+off, and b's address */ \
-        : "=m"(*(vu0_q128_t *)((char *)(v) + (off))) /* casts: as above */ \
-        : "m"(*(vu0_q128_t *)((char *)(v) + (off))), "r"((void *)(b))  \
-        : "memory")
-
 /* VU0_LQC2_SQC2_MEM(reg, dst, src): copy the quadword at src to dst through
  * $vf<reg> in one statement. src is a register-addressed pointer; dst is a
  * memory operand, so a stack local is stored at its sp offset. VU0_LQC2 then

@@ -27,60 +27,6 @@ static __inline__ void omBreak_setVec3(cVec *v, float x, float y, float z)
     v->z = z;
 }
 
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
-{
-    cVec scale;
-
-    Obj0000_Set_Byte_54(rec, 1);
-    Obj0000_Set_Field_50_173998(rec, mtx);
-    ForwardVec3At30_147C60(rec, mtx);
-    func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &vel->x);
-    CopyVec3ToField30_173938((char *)rec, &spin->x);
-    cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
-    CopyVec3ToField40_173968((char *)rec, &scale.x);
-    rec->gravity = gravity;
-}
-
-static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
-{
-    cVec tmp __attribute__((aligned(16)));
-
-    VU0_LQC2_SQC2_MEM(4, &tmp, in);
-    VU0_VSCALE_XYZ_MEM(&tmp, 0, s);
-    VU0_LQC2_SQC2_MEM(4, out, &tmp);
-}
-
-static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
-{
-    VU0_VADD_XYZ_IP(dst, 0, rhs);
-}
-
-static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
-{
-    if (GetField_54_173900(rec) == 1) {
-        float rate = cEmManage_GetSpeedRate(&D_005864F0);
-        cVec step __attribute__((aligned(16)));
-
-        vec_scale_to(&step, &rec->vel, rate);
-        vec_add_ip(&rec->pos, &step);
-
-        vec_scale_to(&step, &rec->spin, rate);
-        vec_add_ip(&rec->rot, &step);
-
-        Adjust_theta_vec(&rec->rot.x);
-        float mtx[16] __attribute__((aligned(16)));
-        MtxInitRotVec(mtx, &rec->rot, 0);
-        CopyVec3ToField30_147C40(mtx, &rec->pos);
-        MtxMulScaleVec(mtx, mtx, &rec->scale);
-        MtxCopy(rec->mtx, mtx);
-        rec->vel.y += rec->gravity * rate;
-        if (rec->vel.y < minVelY) {
-            Obj0000_Set_Byte_54(rec, 0);
-        }
-    }
-}
-
 /* Breakable two-part object phase machine (phases 0..5) and 18-slot debris
  * update: break the hit side and launch the opposite side plus core as debris,
  * wait 18 frames (phase 1), break the opposite side and core (phase 2), wait
@@ -115,7 +61,7 @@ void func_00189818(cOmBreakTwo *self)
                     CPARTS_NO_PARENT;
                 idx = D_004236C0[1].first;
                 p = cOmBase_childAtRange(&self->base, idx, 0);
-                debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
+                cOmBreakDebris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             } else {
                 int idx;
                 cParts *p;
@@ -127,7 +73,7 @@ void func_00189818(cOmBreakTwo *self)
                     CPARTS_NO_PARENT;
                 idx = D_004236C0[0].first;
                 p = cOmBase_childAtRange(&self->base, idx, 0);
-                debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
+                cOmBreakDebris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
             {
                 int idx;
@@ -139,7 +85,7 @@ void func_00189818(cOmBreakTwo *self)
                     CPARTS_NO_PARENT;
                 idx = D_004236C0[2].first;
                 p = cOmBase_childAtRange(&self->base, idx, 0);
-                debris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
+                cOmBreakDebris_launch(&self->debris[idx], p->mtx, &vel, &spin, -0.02f);
             }
         }
         func_0018A3B8((char *)self, self->lastPart);
@@ -211,7 +157,7 @@ void func_00189818(cOmBreakTwo *self)
     }
 
     for (i = 0; i < 18 && self->base.partNum != i; i++) {
-        debris_update(&self->debris[i], -1000.0f);
+        cOmBreakDebris_update(&self->debris[i], -1000.0f);
     }
 }
 

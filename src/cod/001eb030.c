@@ -20,13 +20,6 @@ static __inline__ void DogRaceDog_show(DogRaceDog *d)
     }
 }
 
-static __inline__ void DogRaceDog_setFlag4(DogRaceDog *d)
-{
-    if (d->obj != 0) {
-        d->obj->flags |= 4;
-    }
-}
-
 /* The result step: show the picked dog winning or losing, play the result music, count the payout into the gold total, then fade back to the menu. */
 __attribute__((section(".text.func_001EB030")))
 void func_001EB030(DogRace *self)

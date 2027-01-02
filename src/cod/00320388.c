@@ -598,8 +598,11 @@ static __inline__ void sfmpv_CommitFrm(SftimHn *hn, SfdWork *work, MpvPicAtr *pi
 }
 
 /* Decode one picture from sj into a frame. Returns the error sfmpv_ChkMpvErr reports, or 0
- * (also when no frame is free). In this file, not with its neighbours in 00353928.c, because at
- * the front of that one 2 words differ (of 171). */
+ * (also when no frame is free). The match depends on what stands ahead of it: this file and the
+ * declarations in the headers, used here or not. Retail loads y (0x353ACC) as if the store to f48
+ * (0x353AC8) could not touch it, and the compiler sees that only when memory left over from
+ * earlier code is not zero. With the unkNNN char arrays of SftimWork (sftim.h) split into int and
+ * float fields, 7 words differ (of 171); in a file of its own, 2. */
 __attribute__((section(".text.sfmpv_DecodeFrm")))
 int sfmpv_DecodeFrm(SftimHn *hn, SjObj *sj)
 {

@@ -50,14 +50,14 @@ PktQw *func_00155800(cModelNode *self, PktQw *q, int idx, int buf)
         /* Each tag is stored, then stored again under the flag, as retail (0x1558FC, 0x15591C);
          * written as two ternaries, 172 for 167. */
         q->s.lo = GIF_TAG(n | 0x8000, 0xC0F9); /* 3 registers, PRIM 0x7C: triangle strip */
-        if (self->dispFlags & MDLOBJ_F_NO_FOG) {
+        if (self->dispFlags & CMODEL_NODE_NO_FOG) {
             q->s.lo = GIF_TAG(n | 0x8000, 0xC0B9); /* PRIM 0x5C */
         }
         q->s.w8 = 0x412;                    /* REGS: ST, RGBAQ, XYZF2 */
         q->s.wC = 0;
         q++;
         q->s.lo = GIF_TAG(n | 0x8000, 0xC0FB); /* PRIM 0x7D: triangle fan */
-        if (self->dispFlags & MDLOBJ_F_NO_FOG) {
+        if (self->dispFlags & CMODEL_NODE_NO_FOG) {
             q->s.lo = GIF_TAG(n | 0x8000, 0xC0BB); /* PRIM 0x5D */
         }
         q->s.w8 = 0x412;
@@ -68,7 +68,7 @@ PktQw *func_00155800(cModelNode *self, PktQw *q, int idx, int buf)
         n >>= 3;
         /* DMA ref tags (0x30000000 | qwords), each with an UNPACK. The two arms leave one store of
          * w8 in retail (0x1559C4); written once after the if, 38 words differ. */
-        if (!(self->dispFlags & MDLOBJ_F_VTX16)) {
+        if (!(self->dispFlags & CMODEL_NODE_VTX16)) {
             MDL_REF(q, n * 8, vtx, (n * 8 << 16) | 0x6C008002);     /* V4-32 to TOPS + 2 */
         } else {
             MDL_REF(q, n * 4, vtx, (n * 8 << 16) | 0x6D008002);     /* V4-16 to TOPS + 2 */
@@ -83,7 +83,7 @@ PktQw *func_00155800(cModelNode *self, PktQw *q, int idx, int buf)
         q->s.wC = 0x01000404;           /* VIF STCYCL 4, 4 */
         q++;
         cnt -= 36;
-        if (!(self->dispFlags & MDLOBJ_F_VTX16)) {
+        if (!(self->dispFlags & CMODEL_NODE_VTX16)) {
             vtx += 36 * 16;
         } else {
             vtx += 36 * 8;

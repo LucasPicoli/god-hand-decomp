@@ -4,36 +4,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/fpu.h"
 
-/* Store coordinate k of item's position from v, in tenths of a unit. */
-static __inline__ void cCoreSaveItem_setPos(cCoreSaveItem *item, int k, float v)
-{
-    float f = v * 10.0f;
-    int n;
-
-    FPU_TO_INT(n, f);
-    item->pos[k] = n;
-}
-
-/* Store the heading from an angle in radians: its degrees halved, so one step is 2 degrees. */
-static __inline__ void cCoreSaveItem_setYaw(cCoreSaveItem *item, float rad)
-{
-    float f = rad * 57.2957764f * 0.5f;
-    int n;
-
-    FPU_TO_INT(n, f);
-    item->yaw = n;
-}
-
-static __inline__ void cCoreSaveItem_setExtra(cCoreSaveItem *item, int extra)
-{
-    item->extra = extra;
-}
-
-static __inline__ void cCoreSaveItem_setFlag(cCoreSaveItem *item, unsigned char flag)
-{
-    item->flag = flag;
-}
-
 /* For the first used slot with serial `serial`: store the position, the yaw (from rot->y), extra
  * and *flag. Does nothing when the room id's area byte is 0, there is no record, or no used slot
  * matches. */

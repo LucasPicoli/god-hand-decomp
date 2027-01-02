@@ -30,16 +30,16 @@ void cFxBurst_releaseFromParent(EspAnim *self)
     if (self->unk103 - self->key > 0)
         return;
     self->unk103 = 0;
-    func_002B62F8(&p, (char *)self);
-    if (!(self->u.sflags & ESP_ANIM_KEEP_VEL)) {
-        if (self->u.sflags & ESP_ANIM_WORLD)
+    func_002B62F8(&p, &self->base);
+    if (!(self->u.flags & ESP_ANIM_KEEP_VEL)) {
+        if (self->u.flags & ESP_ANIM_WORLD)
             return;
         pv = &v;
         pm = m;
         v.x = self->vel[0];
         v.y = self->vel[1];
         v.z = self->vel[2];
-        self->u.sflags |= ESP_ANIM_WORLD;
+        self->u.flags |= ESP_ANIM_WORLD;
         pv->w = 1.0f;
         MtxCopy(pm, CallThenReturnPlusB0_002B6420_2B61B0((void *)func_002B5E50(self)));
         VU0_SQC2_VF0_MEM(&t, 0);
@@ -61,7 +61,7 @@ void cFxBurst_releaseFromParent(EspAnim *self)
         }
     }
     if (func_002B5E50(self) != 0) {
-        if (!(self->u.sflags & ESP_ANIM_KEEP_ROT)) {
+        if (!(self->u.flags & ESP_ANIM_KEEP_ROT)) {
             func_002B60D0(&v, self);
             if (&p != &v) {
                 p.x = v.x;
@@ -71,5 +71,5 @@ void cFxBurst_releaseFromParent(EspAnim *self)
         }
     }
     func_002B5D58(self, 0);
-    func_002B6230((char *)self, (float *)&p);
+    func_002B6230(&self->base, &p);
 }

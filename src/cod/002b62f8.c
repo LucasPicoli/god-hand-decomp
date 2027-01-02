@@ -136,10 +136,11 @@ void AIXP_SetTrackVol(AixpHn *hn, int trno, int level) {
     Obj33F8_NoOp_FCA8();
 }
 
+#include "godhand/cNode.h"
 #include "godhand/vu0.h"
 __attribute__((section(".text.func_002B62F8")))
-void *func_002B62F8(void *a0, char *a1) {
-    VU0_LQC2(4, a1 + 0x30, 0);
-    VU0_SQC2(4, a0, 0);
-    return a0;
+cVec *func_002B62F8(cVec *out, cNode *self) {
+    VU0_LQC2(4, &self->rot, 0);
+    VU0_SQC2(4, out, 0);
+    return out;
 }

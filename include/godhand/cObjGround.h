@@ -30,6 +30,23 @@ typedef struct cObjLink {
 /* Assembly. Callers that find the link's owner alive use the link only when this returns 1. */
 int func_00307118(void *link);
 
+/* 1 when a node has a link to use; a link whose owner is gone is dropped. link is the address of
+ * the node's own pointer. The helper is our guess. */
+static __inline__ int cObjLink_isOn(cObjLink **link)
+{
+    cObjLink *q = *link;
+
+    if (q) {
+        if (q->owner->objFlags >= 0) {
+            if (func_00307118(q) == 1)
+                return 1;
+        } else {
+            *link = 0;
+        }
+    }
+    return 0;
+}
+
 /* The object: an effect node (EspAnim, espSys.h, has the shared fields). */
 typedef struct cObjGround {
     cNode base;                         /* 0x000 */
@@ -93,6 +110,9 @@ extern char D_0044E518[];
 
 /* Create and set up the motion node's model; 0 on failure (002e63c0.c). */
 int func_002E63C0(cObjGround *self);
+/* The object has reached height y: lift it clear, start its ground effect, then end it or turn its
+ * fall round, by the word at 0x2D8 (002e6b88.c). */
+void func_002E6B88(cObjGround *self, float y);
 /* groundMode 2: bounce off what the object moves into (002e7098.cc). */
 void func_002E7098(cObjGround *self);
 

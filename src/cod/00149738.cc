@@ -47,10 +47,9 @@ int cModel_setupModel(cModel *self, cModelScript *script, char *tex, int arg, in
     if (script == 0)
         return 0;
     mode = (kind == 1) ? 0x2000000 : 0;
-    /* (char *) and (int): cModel.h has script as char * and texSet as an int */
+    /* (char *): cModel.h has script as char * */
     self->script = (char *)script;
-    /* (int): cModel.h has texSet as an int */
-    self->texSet = (int)tex;
+    self->texSet = tex;
     /* the casts in the loop: the script's offsets are ints from the script and from each info;
      * (cModelTexHead *): tex is read as bytes elsewhere */
     if (mode == 0 && tex[0] == 'T' && tex[2] == '3')

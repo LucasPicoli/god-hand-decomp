@@ -23,6 +23,10 @@ typedef struct cOmWeaponPiece {
     float unk1C;
 } cOmWeaponPiece;
 
+/* Ids of thrown weapons with a stronger hit than the rest (func_001CCDE0, func_001CD1A0). */
+#define SPIN_KIND_A             0x3B9
+#define SPIN_KIND_B             0x3BA
+
 typedef struct cOmWeapon {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x20];
@@ -36,7 +40,7 @@ typedef struct cOmWeapon {
     cVec vel;                               /* 0x640 launch velocity */
     struct cDamageGive *give;               /* 0x650 the thrown weapon's hit volume */
     int giveNode;                           /* 0x654 its collision node id */
-    struct cDamageGive *give2;              /* 0x658 a second hit volume (0x1CD6CC) */
+    struct cDamageGive *give2;              /* 0x658 a second hit volume (0x1CD6C4) */
     char unk65C[0x4];
     float life;                             /* 0x660 frames left before a dropped weapon breaks */
     unsigned char unk664;                   /* 0x664 */

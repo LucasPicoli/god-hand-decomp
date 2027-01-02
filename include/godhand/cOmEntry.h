@@ -59,7 +59,7 @@ int func_001C20D8(cOmEntry *self);
 /* 1 for the items that snap to the scene's hit node: actors 0x3BC, 0x3D9 and 0x3E3. */
 int IsSpecialAnim_1C24A0(void *a0);
 /* Follow the parent's child (00155138.c). */
-void func_001C2378(char *p);
+void func_001C2378(cOmEntry *self);
 /* Pay out gold at the object (001c2408.c). */
 void func_001C2408(struct cGameObj *self, int gold);
 /* Take the item: step 4, and free its entry (0014ff00.c). */

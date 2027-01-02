@@ -20,14 +20,7 @@ static __inline__ float fpu_fromInt(int n)
 
 #define DEG_TO_RAD  0.017453292f
 
-/* Item getters: retail adds the record's offset first (0x1FB3E8). With one getter's member read at
- * the call instead: stage 103 words differ (of 106), pos 3; kind, serial, extra, flag or yaw 1
- * each. */
-static __inline__ unsigned short itemStage(const cCoreSaveItem *item) { return item->stage; }
-static __inline__ unsigned short itemKind(const cCoreSaveItem *item) { return item->kind; }
-static __inline__ unsigned short itemSerial(const cCoreSaveItem *item) { return item->serial; }
-static __inline__ unsigned short itemExtra(const cCoreSaveItem *item) { return item->extra; }
-static __inline__ unsigned char itemFlag(const cCoreSaveItem *item) { return item->flag; }
+/* As the accessors in cCoreSave.h. With pos read in place, 3 words differ (of 106), with yaw 1. */
 static __inline__ float itemPos(const cCoreSaveItem *item, int k)
 {
     return fpu_fromInt(item->pos[k]) * 0.1f;
@@ -55,21 +48,22 @@ void cCoreSave_spawnItems(cCoreSave *self)
     if (self->data == 0)
         return;
     for (i = 0; i < CORESAVE_ITEM_NUM; i++) {
-        if (itemStage(&self->data->item[i]) != D_007474A0.room)
+        if (cCoreSaveItem_stage(&self->data->item[i]) != D_007474A0.room)
             continue;
-        obj = (cOmEntry *)CreateObj(itemKind(&self->data->item[i]), 0xFFFF);
+        /* (cOmEntry *): CreateObj returns the base class; the item's fields are cOmEntry's. */
+        obj = (cOmEntry *)CreateObj(cCoreSaveItem_kind(&self->data->item[i]), 0xFFFF);
         if (obj == 0)
             continue;
-        obj->entryId = itemSerial(&self->data->item[i]);
+        obj->entryId = cCoreSaveItem_serial(&self->data->item[i]);
         /* (cGameObj *): upcast; (char *): the virtual call's delta is in bytes */
         cGameObj_vt((cGameObj *)obj)->initial(
             /* (char *), (cGameObj *): as above */
             (char *)obj + cGameObj_vt((cGameObj *)obj)->initialDelta);
-        obj->base.dropItem = itemExtra(&self->data->item[i]);
+        obj->base.dropItem = cCoreSaveItem_extra(&self->data->item[i]);
         obj->base.pos->x = itemPos(&self->data->item[i], 0);
         obj->base.pos->y = itemPos(&self->data->item[i], 1);
         obj->base.pos->z = itemPos(&self->data->item[i], 2);
         obj->base.rot.y = itemYaw(&self->data->item[i]);
-        obj->state = itemFlag(&self->data->item[i]);
+        obj->state = cCoreSaveItem_flag(&self->data->item[i]);
     }
 }

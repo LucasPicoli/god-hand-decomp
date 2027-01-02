@@ -31,8 +31,8 @@ void cObj_setupAimStep2(AimObj *self, int a, int b, cVec *from, cVec *to) {
     cVec_copy3(&self->from, from);
     cVec_copy3(&self->to, to);
     self->step = 2;
-    /* (char *): func_001C2378 takes the object as bytes */
-    func_001C2378((char *)self);
+    /* (cOmEntry *): the object has the parent, parentIdx and parentOfs func_001C2378 reads */
+    func_001C2378((cOmEntry *)self);
     /* (cModel *): AimObj is this file's own type; the object starts with cModel's fields */
     cModel_calcParts((cModel *)self);
 }

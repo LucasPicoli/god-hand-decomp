@@ -9,11 +9,6 @@
 #include "godhand/angle.h"
 #include "godhand/cOmBaseRetire.h"
 
-
-/* rot through an offset and a separate cVec *: vec_add_ip(&rec->rot, ...) then
- * Adjust_theta_vec is 2 words off. */
-#define DEBRIS_ROT_OFF ((int)&((cOmBreakDebris *)0)->rot)
-
 typedef struct cOmBreakDyn {
     cOmBase base;                       /* 0x000 */
     char unk5E0[0x24];
@@ -23,51 +18,6 @@ typedef struct cOmBreakDyn {
     char unk60D;
     short timer;                        /* 0x60E */
 } cOmBreakDyn;
-
-static __inline__ void vec_scale_to(cVec *out, const cVec *in, float s)
-{
-    cVec tmp __attribute__((aligned(16)));
-
-    VU0_LQC2_SQC2_MEM(4, &tmp, in);
-    VU0_VSCALE_XYZ_MEM(&tmp, 0, s);
-    VU0_LQC2_SQC2_MEM(4, out, &tmp);
-}
-
-static __inline__ void vec_add_ip(cVec *dst, const cVec *rhs)
-{
-    VU0_VADD_XYZ_IP(dst, 0, rhs);
-}
-
-static __inline__ void debris_update(cOmBreakDebris *rec, float minVelY)
-{
-    if (GetField_54_173900((unsigned char *)rec) == 1) {
-        float rate = cEmManage_GetSpeedRate(&D_005864F0);
-        cVec step __attribute__((aligned(16)));
-
-        vec_scale_to(&step, &rec->vel, rate);
-        vec_add_ip(&rec->pos, &step);
-
-        vec_scale_to(&step, &rec->spin, rate);
-        {
-            cVec *rot = &rec->rot;
-
-            VU0_VADD_XYZ_IP(rec, DEBRIS_ROT_OFF, &step);
-            Adjust_theta_vec(&rot->x);
-        }
-        {
-            float mtx[16] __attribute__((aligned(16)));
-
-            MtxInitRotVec(mtx, &rec->rot, 0);
-            CopyVec3ToField30_147C40(mtx, &rec->pos);
-            MtxMulScaleVec(mtx, mtx, &rec->scale);
-            MtxCopy(rec->mtx, mtx);
-        }
-        rec->vel.y += rec->gravity * rate;
-        if (rec->vel.y < minVelY) {
-            Obj0000_Set_Byte_54(rec, 0);
-        }
-    }
-}
 
 /* Breakable object phase machine (phases 0..3) and dynamic debris update: call
  * vtable break hooks 22 and 24, scatter parts, flash bodyHit, wait 30 frames
@@ -85,7 +35,7 @@ void func_001C2DA0(cOmBreakDyn *self)
         func_001C3540((cOmHitVolume *)self);
         SetField5B0Bit2ClearBit8_1B7908(&self->base);
         if (self->bodyHit != 0) {
-            cDamageUnit_SetDamageCollFlashActive((char *)self->bodyHit, 1, 4);
+            cDamageUnit_SetDamageCollFlashActive(self->bodyHit, 1, 4);
         }
         self->base.phase = 1;
         self->timer = 30;
@@ -118,6 +68,6 @@ void func_001C2DA0(cOmBreakDyn *self)
     }
 
     for (i = 0; i < self->debrisCount && i < self->base.partNum; i++) {
-        debris_update(&self->debris[i], -1000.0f);
+        cOmBreakDebris_updateByRec(&self->debris[i], -1000.0f);
     }
 }

@@ -21,20 +21,8 @@ extern "C" {
 extern float D_003BC7C8;                /* the most windSin steps by, 1.2 */
 extern const char D_0041B7E8[];         /* "pl00" */
 
-/* The part of joint no: from cloth's own table when it has one, else self's child. no is a
- * reference, so the joint number is read again in each arm (0x1049D4, 0x1049F4); by value, 2156
+/* p = the part of joint no, for a number already in a local. As a call to CLOTH_INFO_part, 2206
  * for 2175 instructions. */
-static __inline__ cParts *partAt(cObj *self, CLOTH_INFO *cloth, int *frame,
-                                  const unsigned char &no)
-{
-    if (cloth->pPtbl != 0) {
-        return cloth->pPtbl[no];
-    }
-    return cOmBase_childAtRangeFrame((cOmBase *)self, frame, no, 0);
-}
-
-/* p = the part of joint no, for a number already in a local. As a call to partAt, 2206 for 2175
- * instructions. */
 #define PART_AT(p, no)                                          \
     if (cloth->pPtbl != 0) {                                    \
         p = cloth->pPtbl[no];                                   \
@@ -326,9 +314,9 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
     }
     joint = cloth->joint;
     for (i = 0; i < cloth->numJoints; i++, joint++) {
-        parts = partAt(self, cloth, &f.count, *joint);  /* nothing reads it, here or in the swing's
-                                                         * loop: without either, 2159 for 2175
-                                                         * instructions */
+        /* nothing reads it, here or in the swing's loop: without either, 2159 for 2175
+         * instructions */
+        parts = CLOTH_INFO_part(self, cloth, &f.count, joint);
         w = &pen[*joint];
         w->atCk = 0;
     }
@@ -358,7 +346,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
         }
         joint = cloth->joint;
         for (i = 0; i < cloth->numJoints; i++, joint++) {
-            parts = partAt(self, cloth, &f.count, *joint);
+            parts = CLOTH_INFO_part(self, cloth, &f.count, joint);
             w = &pen[*joint];
             /* &w->pos taken before the add: after it, 15 words differ (of 2175) */
             {
@@ -432,7 +420,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
     if (!(cloth->flag & CLOTH_F_NO_MAX) && cloth->pMax != 0) {
         joint = cloth->joint;
         for (i = 0; i < cloth->numJoints; i++, joint++) {
-            parts = partAt(self, cloth, &f.count, *joint);
+            parts = CLOTH_INFO_part(self, cloth, &f.count, joint);
             w = &pen[*joint];
             if (w->flag & 1) {
                 continue;
@@ -491,7 +479,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
         for (k = 0; k < cloth->bundleNum; k++) {
             joint = cloth->joint;
             for (i = 0; i < cloth->numJoints; i++, joint++) {
-                parts = partAt(self, cloth, &f.count, *joint);
+                parts = CLOTH_INFO_part(self, cloth, &f.count, joint);
                 w = &pen[*joint];
                 if (!(cloth->flag & CLOTH_F_NO_SIDE)) {
                     SIDE_STEP(pUpLeft, )
@@ -530,7 +518,7 @@ void PenClothMove(cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
     }
     joint = cloth->joint;
     for (i = 0; i < cloth->numJoints; i++, joint++) {
-        parts = partAt(self, cloth, &f.count, *joint);
+        parts = CLOTH_INFO_part(self, cloth, &f.count, joint);
         w = &pen[*joint];
         no = cloth->parent[i];
         q = 0;

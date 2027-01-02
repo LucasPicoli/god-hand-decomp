@@ -62,7 +62,8 @@ void func_00276228(cEm00 *self, float *pos)
         cModel_calcParts((void *)self->weapon36D);
     }
     if (self->unk70C != 0) {
-        func_001C2378((void *)self->unk70C);
+        /* (cOmEntry *): unk70C has the parent, parentIdx and parentOfs func_001C2378 reads */
+        func_001C2378((cOmEntry *)self->unk70C);
         cModel_calcParts((void *)self->unk70C);
     }
     if (self->subA != 0) {

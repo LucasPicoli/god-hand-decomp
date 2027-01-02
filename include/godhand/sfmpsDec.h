@@ -26,4 +26,12 @@ void sfmps_ShortSupply(SftimHn *hn, int *out);
  * once copied (00327d48.c). */
 int sfmps_CopyPketData(SftimHn *hn, unsigned char *dst, int max, int *outLen, int *outStatus);
 
+/* The stream's next chunk: *ptr, its *len bytes, and whether it is the last in *end
+ * (0034e3a0.c). */
+int sfmps_RingGetRead(SftimHn *hn, char **ptr, int *len, int unused, int *end);
+/* Take n bytes out of the stream (00347310.c). */
+int sfmps_RingAddRead(SftimHn *hn, int n);
+/* Update the stream's flow count (003492a0.c). */
+void sfmps_UpdateFlowCnt(SftimHn *hn);
+
 #endif /* GODHAND_SFMPSDEC_H */
