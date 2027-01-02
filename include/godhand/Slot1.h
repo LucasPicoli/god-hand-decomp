@@ -144,6 +144,22 @@ typedef struct Slot1BonusTbl {
 
 extern const Slot1BonusTbl D_0042B718;
 
+/* Bit b of a flag word; retail loads the word with lwu and shifts it with dsra (0x1E0940, 0x1E0944,
+ * 0x1E0D78, 0x1E0D7C). The helper is our guess; with unsigned char as the return type, 9 words
+ * differ in func_001E0840 (of 282). */
+static __inline__ long Slot1_ckFlag(unsigned int flag, int b)
+{
+    return ((long)flag >> b) & 1; /* (long): the 64-bit shift */
+}
+
+/* Start a state of the reel from its first step. The helper is our guess. */
+static __inline__ void Slot1Reel_setState(Slot1Reel *reel, int state)
+{
+    reel->state = state;
+    reel->step = 0;
+    reel->phase = 0;
+}
+
 /* 0 when the reel's first word is set (0x1E8E4C); else copies three floats to pos and returns 1. */
 int func_001E8E48(void *reel, void *pos);
 

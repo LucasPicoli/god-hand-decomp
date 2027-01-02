@@ -12,7 +12,7 @@ void func_002FD530(EspAnim *self)
     cVec rot;
     cVec speed;
 
-    func_002B62F8(&rot, (char *)self);
+    func_002B62F8(&rot, &self->base);
     cVec_set4(&speed, self->rotSpeed[0], self->rotSpeed[1], self->rotSpeed[2], 1.0f);
     if ((!(self->data->flags & ESP_DATA_PAUSE) && (self->u.byte[1] & ESP_ANIM_CLOCK_B1))
         || (GAMEWORK_AT(flags5E4) & 0x20000)) {
@@ -20,5 +20,5 @@ void func_002FD530(EspAnim *self)
     }
     capVu0AddVectorXYZ(&rot, &rot, &speed);
     Adjust_theta_vec(&rot.x);
-    func_002B6230((char *)self, &rot.x);
+    func_002B6230(&self->base, &rot);
 }

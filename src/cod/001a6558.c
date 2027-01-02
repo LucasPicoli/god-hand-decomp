@@ -10,24 +10,7 @@
 #include "godhand/mtx.h"
 #include "godhand/player.h"
 
-/* Start the piece moving from mtx, with the scale reset to 1. This helper and the others here are
- * our guess at how the code was split. */
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin,
-                                     float gravity)
-{
-    cVec scale;
-
-    Obj0000_Set_Byte_54(rec, 1);
-    Obj0000_Set_Field_50_173998(rec, mtx);
-    ForwardVec3At30_147C60(rec, mtx);
-    func_00147C88(&rec->rot, mtx, 0);
-    /* (char *): the three take the record as bytes (objField.h) */
-    CopyVec3ToField20_173908((char *)rec, &vel->x);
-    CopyVec3ToField30_173938((char *)rec, &spin->x);
-    cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
-    CopyVec3ToField40_173968((char *)rec, &scale.x); /* (char *): as above */
-    rec->gravity = gravity;
-}
+/* The helpers are our guess at how the code was split. */
 
 /* Build the matrix the piece is drawn with from its rotation, position and scale. */
 static __inline__ void debris_buildMtx(cOmBreakDebris *rec)
@@ -59,7 +42,7 @@ static __inline__ void debris_turn(cOmScripted *self, const cVec *step)
 
 /* One step of the fall: move and turn the piece at the frame's speed rate, rebuild its matrix, add
  * gravity, and switch it off once it falls faster than 1000. */
-static __inline__ void debris_update(cOmScripted *self, cOmBreakDebris *rec, float rate)
+static __inline__ void debris_fall(cOmScripted *self, cOmBreakDebris *rec, float rate)
 {
     cVec step;
     cVec tmp;
@@ -123,8 +106,8 @@ void func_001A6558(cOmScripted *self)
             cOmBase_childAt(&self->base, frame, 1)->partFlags |= CPARTS_NO_PARENT;
             cVec_set4(&vel, 0.0f, 0.0f, 0.02f, 1.0f);
             cVec_set4(&spin, 0.017453292f, 0.0f, 0.0f, 1.0f);
-            debris_launch(&self->debris, cOmBase_childAt(&self->base, frame, 1)->mtx, &vel, &spin,
-                          -0.02f);
+            cOmBreakDebris_launch(&self->debris, cOmBase_childAt(&self->base, frame, 1)->mtx, &vel,
+                                  &spin, -0.02f);
         }
     }
         self->seqState = 2;
@@ -133,7 +116,7 @@ void func_001A6558(cOmScripted *self)
         if (GetField_54_173900(&self->debris) == 1) {
             float rate = cEmManage_GetSpeedRate(&D_005864F0);
 
-            debris_update(self, &self->debris, rate);
+            debris_fall(self, &self->debris, rate);
         }
         {
             /* (cGameObj *), here and below: a cOmBase starts with cGameObj's fields */

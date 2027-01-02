@@ -1,5 +1,6 @@
-/* sn-2.95.3-136 matched TU. C++: the position and the rotation matrix share the stack slot at
- * sp+0x50 (0x303780, 0x30380C); with the same code as C, 260 for 262 instructions. */
+/* sn-2.95.3-136 matched TU. */
+/* C++: the position and the rotation matrix share the stack slot at sp+0x50 (0x303780, 0x30380C);
+ * with the same code as C, 260 for 262 instructions. */
 extern "C" {
 #include "godhand/cGameObj.h"
 #include "godhand/cNode.h"
@@ -89,7 +90,7 @@ int func_003035D0(espEmitter *self)
             }
             cVec_zero(&v);
             func_00147C88(&v, m, 0);
-            func_002B6230((char *)self, &v.x); /* it takes the node as bytes */
+            func_002B6230(&self->base, &v);
             {
                 cVec pos;
 

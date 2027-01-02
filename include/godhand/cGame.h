@@ -62,7 +62,7 @@ typedef char PathLineSet_size_check[sizeof(PathLineSet) == 0x20 ? 1 : -1];
 
 /* Point i of the set, or 0 when i is outside 0..ptNum. The helper is our guess. i > -1: retail
  * tests an unsigned short index with slti (0x2A7A14, 0x2A811C), which i >= 0 loses. in is long and
- * masked where it is used (andi 0xFF at 0x2A78BC, 0x2A7D80, 0x2A8134), and below is copied to it
+ * masked where it is used (andi 0xFF at 0x2A78B8, 0x2A7D80, 0x2A8134), and below is copied to it
  * (0x2A7A28). In func_002A74E0: 493 for 496 instructions with i >= 0, 494 with int in. */
 static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
 {
@@ -77,6 +77,44 @@ static __inline__ PathLinePt *PathLineSet_point(PathLineSet *set, int i)
         return 0;
     }
     return &set->pts[i];
+}
+
+/* The number of points. Retail reads it again for the range check (0x2A7D58, 0x2A7D78); with
+ * set->ptNum in the loop's test 57 words differ in func_002A7CD0 (of 217). */
+static __inline__ int PathLineSet_ptNum(PathLineSet *set)
+{
+    return set->ptNum;
+}
+
+/* Point and line i of the set, without a range check. These helpers are our guess too. */
+static __inline__ PathLinePt *PathLineSet_ptAt(PathLineSet *set, int i)
+{
+    return &set->pts[i];
+}
+
+static __inline__ PathLine *PathLineSet_lineAt(PathLineSet *set, int i)
+{
+    return &set->lines[i];
+}
+
+/* The first point, or 0 when there is none. Without PathLineSet_ptAt, func_002A74E0 is 495
+ * for 496 instructions. */
+static __inline__ PathLinePt *PathLineSet_pts(PathLineSet *set)
+{
+    if (set->ptNum <= 0) {
+        return 0;
+    }
+    return PathLineSet_ptAt(set, 0);
+}
+
+/* The first line, or 0 when there is none. Without PathLineSet_lineAt, 4 words differ in
+ * func_002A74E0 (of 496). */
+static __inline__ PathLine *PathLineSet_lines(PathLineSet *set)
+{
+    if (set->lineNum <= 0) {
+        return 0;
+    }
+    return PathLineSet_lineAt(set, 0);
 }
 
 typedef struct cGame {
@@ -104,6 +142,69 @@ typedef struct cGame {
 typedef char cGame_path_check[(int)&((cGame *)0)->path == 0x18C ? 1 : -1];
 typedef char cGame_rate_check[(int)&((cGame *)0)->rate == 0x1AC ? 1 : -1];
 typedef char cGame_size_check[sizeof(cGame) == 0x1B4 ? 1 : -1];
+
+/* PathLineSet_pts of the game's path. Retail reads the count through the game (lw 0x19C at
+ * 0x2A777C) and the points through the path; with PathLineSet_pts, func_002A74E0 is
+ * 495 for 496 instructions. */
+static __inline__ PathLinePt *cGame_pts(cGame *game)
+{
+    PathLineSet *set = &game->path;
+
+    if (game->path.ptNum <= 0) {
+        return 0;
+    }
+    return PathLineSet_ptAt(set, 0);
+}
+
+/* Whether i is a line of the path. The helpers here are our guess. i is long: retail tests a copy
+ * of the number (0x2A7054) and indexes with the number itself (0x2A7080); as int, func_002A6FF8 is
+ * 109 for 110 instructions. The result is masked where it is used (andi 0xFF at 0x2A7068). */
+static __inline__ long cGame_hasLine(cGame *self, long i)
+{
+    long in = 0;
+
+    if (i >= 0) {
+        in = i < self->path.lineNum;
+    }
+    return in;
+}
+
+/* Line i of the path, or 0 when there is none. */
+static __inline__ PathLine *cGame_line(cGame *self, int i)
+{
+    PathLineSet *set = &self->path;
+
+    if ((cGame_hasLine(self, i) & 0xFF) == 0)
+        return 0;
+    return &set->lines[i];
+}
+
+/* PathLineSet_point of the path, with the count read through the game (0x2A70B8) and the points
+ * through the path (0x2A70CC). With PathLineSet_point, 17 words of func_002A6FF8 differ (of
+ * 110). */
+static __inline__ PathLinePt *cGame_point(cGame *self, int i)
+{
+    PathLineSet *set = &self->path;
+    long in = 0;
+
+    if (i > -1) {
+        int below = i < self->path.ptNum;
+
+        in = below;
+    }
+    if ((in & 0xFF) == 0)
+        return 0;
+    return &set->pts[i];
+}
+
+/* Moves nextLine on by one, and from the last line to the first. The count is read through
+ * the path (0x2A716C); read through self, 1 word differs in func_002A6FF8 (of 110). */
+static __inline__ void cGame_stepLine(cGame *self)
+{
+    PathLineSet *set = &self->path;
+
+    self->path.nextLine = (self->path.nextLine + 1) % set->lineNum;
+}
 
 /* The game object; func_002A5998 runs its state machine. */
 extern cGame D_005CAC90;

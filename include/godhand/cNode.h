@@ -55,10 +55,10 @@ cVec func_002B6310(cNode *self);
 /* *out = the node's local scale, all four components. Returns out. */
 cVec *CopyVec16From20_B62E0(cVec *out, cNode *self);
 
-/* *a0 = node a1's local rotation, all four components (002b62f8.c); returns a0. */
-void *func_002B62F8(void *a0, char *a1);
-/* Set node a0's local rotation to a1's x, y and z, after func_002B6400 (001c8f30.c). */
-void func_002B6230(char *a0, float *a1);
+/* *out = the node's local rotation, all four components (002b62f8.c). Returns out. */
+cVec *func_002B62F8(cVec *out, cNode *self);
+/* Set the node's local rotation to v's x, y and z, after func_002B6400 (001c8f30.c). */
+void func_002B6230(cNode *self, const cVec *v);
 /* Sets the node's local translation to pos minus its parent's world position. */
 void cNode_setTranslationFromParent(void *self, cVec *pos);
 

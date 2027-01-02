@@ -26,23 +26,6 @@ static __inline__ void omPartBreak_setVec3(cVec *v, float x, float y, float z)
     v->z = z;
 }
 
-/* Launches one debris slot from a child matrix with initial linear/angular
- * velocity and gravity. */
-static __inline__ void debris_launch(cOmBreakDebris *rec, float *mtx, cVec *vel, cVec *spin, float gravity)
-{
-    cVec scale;
-
-    Obj0000_Set_Byte_54(rec, 1);
-    Obj0000_Set_Field_50_173998(rec, mtx);
-    ForwardVec3At30_147C60(rec, mtx);
-    func_00147C88(&rec->rot, mtx, 0);
-    CopyVec3ToField20_173908((char *)rec, &vel->x);
-    CopyVec3ToField30_173938((char *)rec, &spin->x);
-    cVec_set4(&scale, 1.0f, 1.0f, 1.0f, 1.0f);
-    CopyVec3ToField40_173968((char *)rec, &scale.x);
-    rec->gravity = gravity;
-}
-
 /* Break sequence state machine (phases 0..5): breaks the hit part and returns
  * to mode 0 if no parts are marked broken; otherwise launches the body child as
  * debris with random spin, plays its effect and sound, waits 10 frames, breaks
@@ -101,7 +84,7 @@ void func_001A2E88(cOmPartBreak *self)
             int idx = D_00427040[2].first;
             cParts *p = cOmBase_childAtRange(&self->base, idx, 0);
 
-            debris_launch(&self->debris[idx], p->mtx, &pos, &spin, -0.02f);
+            cOmBreakDebris_launch(&self->debris[idx], p->mtx, &pos, &spin, -0.02f);
         }
         if (self->effectId != 0) {
             VU0_SQC2_VF0_MEM(&pos, 0);

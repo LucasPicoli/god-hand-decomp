@@ -10,21 +10,70 @@
 #include "godhand/gsPacket.h"
 #include "godhand/mdlPkt.h"
 
-/* c with every component times k. */
-static inline FxTrailColor colorScale(FxTrailColor c, float k)
+#ifdef __cplusplus
+/* The colour c times k, and a plus b. By reference is our guess: retail keeps
+ * the temporaries on the stack (0x3022D8 to 0x30244C). By value, func_00300EF8 is 1566 for 1574
+ * instructions. */
+static inline FxTrailColor colorScale(const FxTrailColor &c, float k)
 {
-    c.r *= k;
-    c.g *= k;
-    c.b *= k;
-    c.a *= k;
-    return c;
+    FxTrailColor r = c;
+
+    r.r *= k;
+    r.g *= k;
+    r.b *= k;
+    r.a *= k;
+    return r;
 }
+
+static inline FxTrailColor colorAdd(const FxTrailColor &a, const FxTrailColor &b)
+{
+    FxTrailColor r = a;
+
+    r.r += b.r;
+    r.g += b.g;
+    r.b += b.b;
+    r.a += b.a;
+    return r;
+}
+
+/* The colour as a class, for the key colours of func_002FC1A0: with FxTrailColor and a maker
+ * function that is 538 for 514 instructions. Its scale and sum are colorScale's and colorAdd's, but
+ * give an Rgba; with those two it is 538 as well. The class is our guess. */
+struct Rgba : FxTrailColor {
+    Rgba(const FxTrailColor &c) : FxTrailColor(c) {}
+    Rgba(float r_, float g_, float b_, float a_) { r = r_; g = g_; b = b_; a = a_; }
+};
+
+static inline Rgba Rgba_scale(const Rgba &c, float k)
+{
+    Rgba r = c;
+
+    r.r *= k;
+    r.g *= k;
+    r.b *= k;
+    r.a *= k;
+    return r;
+}
+
+static inline Rgba Rgba_add(const Rgba &a, const Rgba &b)
+{
+    Rgba r = a;
+
+    r.r += b.r;
+    r.g += b.g;
+    r.b += b.b;
+    r.a += b.a;
+    return r;
+}
+#endif
 
 /* Flags bit 7: the owner's alpha is not applied. 64-bit because retail shifts the flags with dsrl
  * in all five draw methods that test it (0x2E1A78, 0x2E519C, 0x2EAFE4, 0x2F3508, 0x2FF158). */
-static inline unsigned long noOwnerAlpha(unsigned long flags)
+static inline unsigned long noOwnerAlpha(unsigned int flags)
 {
-    return (flags >> 7) & 1;
+    unsigned long wide = flags;
+
+    return (wide >> 7) & 1;
 }
 
 #ifdef __cplusplus
@@ -41,22 +90,6 @@ static inline void clampColor(FxTrailColor &c, float lo, float hi)
     if (c.a > hi) c.a = hi;
 }
 #endif
-
-/* 1 when the node has a link to use; a link whose owner is gone is dropped. */
-static inline int linkOn(EspAnim *self)
-{
-    cObjLink *link = self->link;
-
-    if (link) {
-        if (link->owner->objFlags >= 0) {
-            if (func_00307118(link) == 1)
-                return 1;
-        } else {
-            self->link = 0;
-        }
-    }
-    return 0;
-}
 
 /* Write one ST qword and return the next qword. */
 static inline PktQw *pktST(PktQw *p, float s, float t)

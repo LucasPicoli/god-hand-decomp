@@ -107,16 +107,14 @@ typedef struct SftimWork {
     int (*usrIsSkipFn)(struct SftimHn *hn, int picType, int time, int unit);
     SftimTc tc;                 /* 0x1C current timecode */
     SftimRec rec[6];            /* 0x3C start, 0x68 longest, 0x94, 0xC0 last, 0xEC, 0x118 */
-    int unk144;                 /* 0x144 SFTIM_InitHn zeroes this and the next (0x35A390) */
-    int unk148;
+    char unk144[0x150 - 0x144];
     long clockBase;             /* 0x150 the stream clock's offset, -1 until set */
     long audioPts;              /* 0x158 audio start PTS in 90 kHz ticks, < 0 until set */
     int f160;                   /* 0x160 */
     int f164;                   /* 0x164 */
-    int unk168;
-    int unk16C[SFTIM_SMPL_NUM]; /* 0x16C SFTIM_InitHn zeroes it (0x35A3C0) */
+    char unk168[0x1EC - 0x168];
     int smplHz;                 /* 0x1EC second argument of the last SFCON_WriteTotSmplQue */
-    int unk1F0;                 /* 0x1F0 the sample total sfmpv_CalcAudioTotTime adds up */
+    int unk1F0;                 /* 0x1F0 sfmpv_CalcAudioTotTime adds the samples up (0x351A7C) */
     int smplWr;                 /* 0x1F4 totals written to totSmpl */
     int smplRd;                 /* 0x1F8 and taken from it */
     int totSmpl[SFTIM_SMPL_NUM];    /* 0x1FC queue of sample totals */
@@ -124,39 +122,25 @@ typedef struct SftimWork {
     int frmUnit;                /* 0x280 its unit */
     int f284;                   /* 0x284 latest frame time */
     int f288;                   /* 0x288 its unit */
-    int unk28C;                 /* 0x28C to 0x2A4: SFTIM_InitHn's values (0x35A47C to 0x35A490) */
-    int unk290;
-    int unk294;
-    int unk298;
-    int unk29C;
-    int unk2A0;
-    int unk2A4;
-    /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs. Volatile, because SFTIM_InitHn reads it
-     * back right after clearing it (0x35A418, 0x35A430). */
+    char unk28C[0x2A8 - 0x28C];
+    /* 0x2A8 the time sftim_GetTimeVsync gives, in vsyncs. Volatile, because the vblank handler adds
+     * to it (0x35A72C), and SFTIM_InitHn clears it and loads it again (0x35A418, 0x35A430).
+     * sftim_AddHnVbIn finishes its own addition (0x35B530 to 0x35B53C) before it
+     * loads takeOffTime (0x35B540); with a plain field the two mix, and 7 words differ (of 25). */
     volatile int vsync;
     int speed;                  /* 0x2AC 1000 is normal (SFD_SetSpeed) */
-    int unk2B0;                 /* 0x2B0 to 0x2C8: SFTIM_InitHn's values (0x35A494 to 0x35A4A4) */
-    int unk2B4;
-    int unk2B8;
-    int unk2BC;
-    float unk2C0;               /* 0x2C0 set to -1.0f (swc1, 0x35A4A0) */
-    int unk2C4;
-    float unk2C8;               /* 0x2C8 set to -1.0f (swc1, 0x35A45C) */
+    char unk2B0[0x2CC - 0x2B0];
     /* 0x2CC the time since take-off, in the units of vsync: below 0 until sftim_IsTakeOffExecTime
      * first asks. Volatile, because the vblank handler adds to it (0x35A74C) and a reader loads it
      * again for its second use (0x35B868, 0x35B888). */
     volatile int takeOffTime;
-    int unk2D0;                 /* 0x2D0 the value of vsync at the init (0x35A460) */
+    char unk2D0[0x2D4 - 0x2D0];
     SftimExtClockFn extClockFn; /* 0x2D4 set by SFD_SetExtClockFn */
-    /* The external clock's state. Volatile, because sftim_GetTimeExtClock reads lastPos twice
-     * (0x35AD98, 0x35ADA8), and sftim_GetVtimeTmr loads total and lastTick in the order of volatile
-     * reads (0x35A870, 0x35A880). For extClockArg1 only SFTIM_InitHn's order shows it: retail moves
-     * the store to lastTick ahead of plain ones (0x35A454), as it does when another volatile store
-     * comes after it, and that is this one (0x35A468). Without it, 5 words differ (of 135). */
-    volatile int lastPos;       /* 0x2D8 last position read, -5 before the first */
-    volatile int total;         /* 0x2DC running total of positions read */
-    volatile int lastTick;      /* 0x2E0 the unit last read with it */
-    volatile int extClockArg1;  /* 0x2E4 the position the clock wraps after (0x35ADB8) */
+    /* The external clock's state. */
+    int lastPos;                /* 0x2D8 last position read, -5 before the first */
+    int total;                  /* 0x2DC running total of positions read */
+    int lastTick;               /* 0x2E0 the unit last read with it */
+    int extClockArg1;           /* 0x2E4 the position the clock wraps after (0x35ADB8) */
     int extClockArg2;           /* 0x2E8 what extClockFn is called with */
     int unk2EC;
     SftrnHn tst;                /* 0x2F0 */
@@ -952,19 +936,15 @@ extern void SFTIM_InitTtu(SftimRec *rec, int time);
 extern int sftim_GetTimeNone(SftimHn *hn, int *time, int *unit);
 extern int sftim_GetTimeVsync(SftimHn *hn, int *time, int *unit);
 extern int func_0035AD00(SftimHn *hn, int *time, int *unit);
-extern int sftim_GetTimeExtClock(SftimHn *hn, int *time, int *unit);
 /* Add a length of time to the vblank clock and to the external clock (0032f068.c, 00322c18.c). */
 extern void sftim_AddHnVbIn(SftimHn *hn, int time, int unit);
 extern void sftim_AddExtClock(SftimHn *hn, int time, int unit);
 /* a * b / c in 64 bits; the largest or smallest int when c is 0 (0036c920.c). */
 extern int UTY_MulDiv(int a, int b, int c);
-/* Take the next sample total and the rate off the queue; 0 when it is empty (00324108.c). */
-extern int SFCON_ReadTotSmplQue(SftimHn *hn, int *smpl, int *hz);
-/* How long the stream that has just ended played, from its pictures' time codes or its samples
- * (00325360.c). */
+/* How long the stream that has just ended played, from its pictures' time codes (00325360.c) or
+ * its samples (assembly). */
 extern int sfmpv_CalcVideoTotTime(SftimHn *hn);
 extern int sfmpv_CalcAudioTotTime(SftimHn *hn);
-extern void *D_004593D8[];              /* the ADXT audio stage's interface table */
 extern int SFBUF_InitHn(void *sfd, void *sfb, SfdRangeHdr *h);
 /* a3 is passed by sfply_CreateHn (0x358544) and not read. */
 extern int SFTRN_InitHn(SftimHn *hn, void *trn, SfdCrePrm *prm, int a3);

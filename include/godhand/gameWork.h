@@ -30,6 +30,7 @@
 
 /* Bits of flags5E4 (D_00747A84, the system flags). */
 #define SYSFLAG_SOFT_EVENT4     0x00080000  /* a type-4 soft event is running (cScenario_startSoftEvent) */
+#define SYSFLAG_DOOR_STEP       0x02000000  /* the door step is running (func_002000F8) */
 #define SYSFLAG_SUBSCR_ON       0x08000000  /* the sub screen is open: set at 0x160194, 0x16028C;
                                              * cleared at 0x15FFD4, 0x160880 */
 #define SYSFLAG_EVENT_RUNNING   0x20000000  /* a cutscene is running (cEvent sets it) */
@@ -245,6 +246,14 @@ extern GameSys D_00747A2C;
 /* The GameWork that sys, a GameSys pointer, lies in: some code forms D_007474A0 and D_00747A24
  * from D_00747A2C's address. */
 #define GAMESYS_WORK(sys) ((GameWork *)((char *)(sys) - (int)&((GameWork *)0)->unk58C))
+
+/* The game work, for code that keeps its address in a register where naming D_007474A0.room or
+ * &D_007474A0.sysData builds it again at each use: func_0030D358 is then 147 to 156 for 155
+ * instructions. The helper is our guess. */
+static __inline__ GameWork *GameWork_get(void)
+{
+    return &D_007474A0;
+}
 
 /* Nonzero when flags has any bit of mask. The byte result is retail's: it turns the masked word
  * into 0 or 1 (sltu 0x140E94, 0x141534). The name is ours. */

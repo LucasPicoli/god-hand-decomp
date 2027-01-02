@@ -214,13 +214,13 @@ void CustomIDWork_setSlotMessAndPosY(char *self, unsigned char msgSlot, unsigned
 /* Run the elements, then move the ID base (001ecbf0.c). */
 void func_001ECBF0(DogRaceResult *self);
 /* Draw the screen (0012cf70.c). */
-void func_001ECC48(char *self);
+void func_001ECC48(DogRaceResult *self);
 /* Put elements 0 and 36 at row idx's local Y (below 5; 00139910.c). */
 void CustomID_placeByIndexB(DogRaceResult *self, unsigned short idx);
 /* Set slot 0..4's two number elements to n / 10 and n % 10 (n capped at 999). */
 void func_001ED050(char *self, unsigned short slot, int n);
 /* Hide every element, then show those of result layout mode (0 or 1). */
-void func_001ED178(char *self, unsigned char mode);
+void func_001ED178(DogRaceResult *self, unsigned char mode);
 /* Set element 37's number. */
 void func_001ED490(DogRaceResult *self, int number);
 /* Set message messNo on elements 9+slot and 38+slot (slot below 5). */
@@ -251,6 +251,29 @@ static __inline__ void DogRaceDog_getPos(DogRaceDog *dog, cVec *pos)
     } else {
         cVec_set4(&origin, 0.0f, 0.0f, 0.0f, 1.0f);
         cVec_copy3(pos, &origin);
+    }
+}
+
+/* Setters for the dog's object, if it has one. The helpers are our guess: each tests the object
+ * itself (0x1EA27C, 0x1EA2B0, 0x1EA2D8, 0x1EA2F4 and 0x1EA320). */
+static __inline__ void DogRaceDog_setPos(DogRaceDog *dog, const cVec *pos)
+{
+    if (dog->obj != 0) {
+        cVec_copy3(dog->obj->base.pos, pos);
+    }
+}
+
+static __inline__ void DogRaceDog_setRot(DogRaceDog *dog, const cVec *rot)
+{
+    if (dog->obj != 0) {
+        cVec_copy3(&dog->obj->base.rot, rot);
+    }
+}
+
+static __inline__ void DogRaceDog_setFlag4(DogRaceDog *dog)
+{
+    if (dog->obj != 0) {
+        dog->obj->flags |= COM71_F_BIT2;
     }
 }
 

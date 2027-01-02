@@ -125,9 +125,9 @@ void TexObj_updateTexExchange(TexObj *self)
         cEm00_swapTextureAndShowMesh(self);
         return;
     }
-    /* (cModel *): a cOmBase starts with cModel's fields. (void *), (cTexTable *): cModel.h has
-     * texSet as an int, and the table's address is worked out as one */
-    cModel_setTextureExchange((cModel *)self, (void *)self->base.texSet,
+    /* (cModel *): a cOmBase starts with cModel's fields. (cTexTable *):
+     * the table's address is worked out as an int */
+    cModel_setTextureExchange((cModel *)self, self->base.texSet,
         (cTexTable *)(*(int *)((int)self->base.pack + 0x60) + (int)self->base.pack), 0);
     if (self->texMode != 0 && ((self->texMode & TEX_MODE_ODD) || self->texMode >= TEX_MODE_SMALL_MAX)) {
         self->base.texFlags |= TEX_EXCHANGE_ON;

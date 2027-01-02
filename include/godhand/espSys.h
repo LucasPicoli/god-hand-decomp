@@ -305,16 +305,6 @@ typedef struct espSpawn {
             unsigned char segNum;           /* 0x18D */
             signed char fixedLife;          /* 0x18E */
         } trail;
-        struct {                            /* cFxRibbon's settings (func_002F5788); the
-                                             * names are our guess */
-            char unk16C[0x18D - 0x16C];
-            unsigned char segNum;           /* 0x18D */
-            unsigned char kind;             /* 0x18E (0x2F58C0) */
-            signed char twist;              /* 0x18F in 0.03 steps (0x2F58CC) */
-            signed char spread;             /* 0x190 in hundredths (0x2F58F4) */
-            signed char angle[2];           /* 0x191 in 128ths of pi (0x2F5934, 0x2F5974) */
-            signed char angleRand[2];       /* 0x193 random share of each (0x2F5930, 0x2F5970) */
-        } ribbon;
         struct {
             char unk16C[0x18C - 0x16C];
             unsigned char atTarget;         /* 0x18C EspJitterNode: at the camera's target,
@@ -446,8 +436,7 @@ typedef struct EspAnim {
     struct FxTrailOwner *owner;         /* 0x114 the node a draw follows, 0 for none */
     int texArg;                         /* 0x118 the texture's name for func_00151398 */
     union {
-        unsigned int flags;             /* ESP_ANIM_* (0x2FD0A4) */
-        int sflags;                     /* the same word as func_00300EF8 masks it: retail loads
+        int flags;                      /* ESP_ANIM_* (0x2FD0A4). Signed: func_00300EF8 loads
                                          * the small masks sign extended (0x3011C4) */
         unsigned char byte[4];          /* EspAnim_step and func_002FBFB0 load byte 1 */
     } u;                                /* 0x11C */
@@ -532,6 +521,8 @@ typedef char EspAnim_nearStart_check[(int)&((EspAnim *)0)->nearStart == 0x24A ? 
 typedef char EspAnim_life_check[(int)&((EspAnim *)0)->life == 0x238 ? 1 : -1];
 typedef char EspAnim_frame_check[(int)&((EspAnim *)0)->frame == 0x250 ? 1 : -1];
 typedef char EspAnim_swingAngle_check[(int)&((EspAnim *)0)->swingAngle == 0x260 ? 1 : -1];
+typedef char EspAnim_swingAmp_check[(int)&((EspAnim *)0)->swingAmp == 0x26C ? 1 : -1];
+typedef char EspAnim_swingSpeed_check[(int)&((EspAnim *)0)->swingSpeed == 0x270 ? 1 : -1];
 typedef char EspAnim_farEnd_check[(int)&((EspAnim *)0)->farEnd == 0x276 ? 1 : -1];
 typedef char EspAnim_swingStep_check[(int)&((EspAnim *)0)->swingStep == 0x280 ? 1 : -1];
 typedef char EspAnim_cellNum_check[(int)&((EspAnim *)0)->cellNum == 0x2A0 ? 1 : -1];
@@ -610,11 +601,12 @@ typedef struct espEmitter {
     unsigned int flags2;                /* 0x118 */
     float vel[3];                       /* 0x11C emit.dir at length emit.speed */
     float unk128[3];                    /* 0x128 emit.unk1C */
-    char unk134[0x14C - 0x134];
+    float unk134[3];                    /* 0x134 func_003033A8 sets [0] and [1] (0x303484) */
+    char unk140[0x14C - 0x140];
     float unk14C[3];                    /* 0x14C emit.unk3C */
     float unk158[3];                    /* 0x158 emit.unk4C */
     float unk164[3];                    /* 0x164 emit.unk7C */
-    char unk170[0x174 - 0x170];
+    float unk170;                       /* 0x170 length added to vel each step (func_003033A8) */
     float unk174;                       /* 0x174 emit.unkA8 */
     float unk178;                       /* 0x178 -emit.unkAC */
     float emitWait;                     /* 0x17C frames left to the next emit (0x30390C) */
@@ -769,6 +761,9 @@ typedef struct Esp02Node {
 
 /* Its start method (002e25b0.c), and the messages it prints. */
 int func_002E25B0(Esp02Node *self);
+/* The node has reached height y: lift it clear, start its ground effect, then end it or turn its
+ * fall round, by unk2C8 (002e28f0.c). */
+void func_002E28F0(Esp02Node *self, float y);
 /* unk2C4 2: bounce off what the node moves into (002e2e00.cc). */
 void func_002E2E00(Esp02Node *self);
 extern char D_0044E138[];               /* "esp02:GND EFF_NO[%d:%d] invalid " */

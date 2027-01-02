@@ -28,6 +28,11 @@ typedef union PktQw {
     } rgbaq;
 } PktQw;
 
+/* Two vertices of an effect's list, each ST then XYZ. The names are ours. */
+typedef struct EspTriRec {
+    PktQw st0, xyz0, st1, xyz1;
+} EspTriRec;
+
 /* Write one A+D qword: data, then the GS register address. It stores through a 64-bit pointer, so
  * the compiler keeps a later load of a global after the store (0x2E2210 and 0x2E2214 in
  * func_002E1A08). The name is ours. */
@@ -70,11 +75,6 @@ struct MdlRecRef {
     ~MdlRecRef() {}
 };
 #endif
-
-/* Bits of cModelNode.dispFlags that the packet builders test. */
-#define MDLOBJ_F_NO_FOG  0x10       /* the vertex GIF tags leave PRIM's FGE clear (0x155904) */
-#define MDLOBJ_F_VTX16   0x1000000  /* positions are V4-16, not V4-32 (0x155964, 0x155A30) */
-#define MDLOBJ_F_TEX_BY_NAME 0x2000000 /* func_00148D30 finds textures by entry name (0x148D74) */
 
 typedef struct GifTagEnt {
     unsigned int w0;

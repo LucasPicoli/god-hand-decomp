@@ -48,17 +48,17 @@ void sceSifInitCmd(void)
     D_0077E514 = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
     func_003B0810(5);
     /* cast: a SIF register holds an address as a plain number */
-    D_0077E518.iopbuf = (void *)SifGetReg(0x80000000);
+    D_0077E518.iopbuf = (void *)SifGetReg(SIF_SYSREG_SUBADDR);
     if (D_0077E518.iopbuf) {
         D_0077E500.buf = D_0077E440;
-        sceSifSendCmd(0x80000000, &D_0077E500, sizeof(D_0077E500), 0, 0, 0);
+        sceSifSendCmd(SIF_CMD_CHANGE_SADDR, &D_0077E500, sizeof(D_0077E500), 0, 0, 0);
         return;
     }
-    while (!(SifGetReg(4) & 0x20000))
+    while (!(SifGetReg(SIF_REG_SMFLAG) & SIF_STAT_CMDINIT))
         ;
-    D_0077E518.iopbuf = (void *)SifGetReg(2);                   /* cast: as above */
-    SifSetReg(0x80000000, (unsigned int)D_0077E518.iopbuf);     /* cast: as above */
-    SifSetReg(0x80000001, (unsigned int)&D_0077E518);           /* cast: as above */
+    D_0077E518.iopbuf = (void *)SifGetReg(SIF_REG_SUBADDR);     /* cast: as above */
+    SifSetReg(SIF_SYSREG_SUBADDR, (unsigned int)D_0077E518.iopbuf); /* cast: as above */
+    SifSetReg(SIF_SYSREG_MAINADDR, (unsigned int)&D_0077E518); /* cast: as above */
     D_0077E500.buf = D_0077E440;
     D_0077E500.hdr.opt = 0;
     sceSifSendCmd(SIF_CMD_INIT_CMD, &D_0077E500, sizeof(D_0077E500), 0, 0, 0);

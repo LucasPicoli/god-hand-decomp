@@ -235,7 +235,8 @@ void LockOn_aimAtTarget(void *self)
     LinkObj_halfSpan(&offset, self);
     third = StoreVecFromFieldB0_2B6160(self);
     /* point = offset + third; retail forms the sum's address first (0x2F54AC) and copies the sum
-     * through it (0x2F54C8). With CVEC_INIT_ADD, 12 words differ (of 40). */
+     * through it (0x2F54C8). The pointer is our guess: with CVEC_INIT_ADD, 12 words differ (of
+     * 40). */
     sumAt = &sum;
     CVEC_COPY(sum, &offset);
     CVEC_ADD_TO(sum, &third);

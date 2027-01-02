@@ -1,32 +1,20 @@
 /* sn-2.95.3-136 matched TU. */
 
-
-/* sn-2.95.3-136 matched TU. */
-
 #include "godhand/vu0.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/cObjBase.h"
 #include "godhand/cNode.h"
 #include "godhand/capVu0.h"
 #include "godhand/espNodeFn.h"
-
-
-
-
-
-
-
-
-
+#include "godhand/cObjGround.h"
 
 __attribute__((section(".text.func_002E6B88")))
-void func_002E6B88(void *arg, float thr) {
+void func_002E6B88(cObjGround *self, float thr) {
     cVec a;
     cVec b;
     cVec c;
     cEffectParam s;
     cVec d;
-    char *self = (char *)arg;
     cEffectParam *e;
     float h;
     float t;
@@ -40,13 +28,13 @@ void func_002E6B88(void *arg, float thr) {
         a.y = c.y;
         a.z = c.z;
     }
-    CopyVec16From20_B62E0(&c, arg);
+    CopyVec16From20_B62E0(&c, &self->base);
     h = c.y * 0.5f;
     b.x = c.x;
     b.z = c.z;
     b.y = c.y;
     if (a.y - h < thr) {
-        st = *(int *)(self + 0x2D8);
+        st = self->wallMode;
         a.y = thr + h;
         if (st == 1 || st == 2) {
             e = &s;
@@ -78,13 +66,13 @@ void func_002E6B88(void *arg, float thr) {
             s.unk78 = 0;
             VU0_SQC2_VF0_MEM(&c, 0);
             VU0_SQC2_VF0_MEM(&d, 0);
-            if (*(float *)(self + 0x124) == 0.0f &&
-                *(float *)(self + 0x12C) == 0.0f) {
+            if (self->vel[0] == 0.0f &&
+                self->vel[2] == 0.0f) {
                 c.x = c.y = c.z = 0.0f;
             } else {
                 c.x = c.z = 0.0f;
-                c.y = capVu0Atan2(*(float *)(self + 0x124),
-                                     *(float *)(self + 0x12C));
+                c.y = capVu0Atan2(self->vel[0],
+                                     self->vel[2]);
             }
             if (&d != &a) {
                 d.x = a.x;
@@ -98,34 +86,34 @@ void func_002E6B88(void *arg, float thr) {
             s.unk10.x = c.x;
             s.unk10.y = c.y;
             s.unk10.z = c.z;
-            if (*(signed char *)(self + 0x2D0) != -1) {
-                SetEffect(*(signed char *)(self + 0x2D0),
-                          *(unsigned char *)(self + 0x2D1) + 1, 0, &s, -1,
+            if (self->gndKind != -1) {
+                SetEffect(self->gndKind,
+                          self->gndNo + 1, 0, &s, -1,
                           EFFECT_FOLLOW_OWNER);
             } else {
-                s.unk74 = *(unsigned char *)(self + 0x2E6);
-                SetEffect(*(short *)(self + 0x23A),
-                          *(unsigned short *)(self + 0x23C), 0, &s, -1,
+                s.unk74 = self->c5;
+                SetEffect(self->effKind,
+                          self->effNo, 0, &s, -1,
                           EFFECT_FOLLOW_OWNER);
             }
-            if (*(int *)(self + 0x2D8) != 2) {
+            if (self->wallMode != 2) {
                 UpdateObjByIndexedOp_2FBE50(self);
                 return;
             }
         }
-        if (*(int *)(self + 0x2D8) == 3) {
+        if (self->wallMode == 3) {
             UpdateObjByIndexedOp_2FBE50(self);
             return;
         }
         {
             cVec *pw = &c;
-            float x = *(float *)(self + 0x124) * *(float *)(self + 0x2C0);
-            float y = *(float *)(self + 0x128) * -*(float *)(self + 0x2C4);
-            float z = *(float *)(self + 0x12C) * *(float *)(self + 0x2C0);
+            float x = self->vel[0] * self->ofs.x;
+            float y = self->vel[1] * -self->ofs.y;
+            float z = self->vel[2] * self->ofs.x;
 
-            *(float *)(self + 0x128) = y;
-            *(float *)(self + 0x124) = x;
-            *(float *)(self + 0x12C) = z;
+            self->vel[1] = y;
+            self->vel[0] = x;
+            self->vel[2] = z;
             c.x = x;
             c.y = y;
             c.z = z;
@@ -133,12 +121,12 @@ void func_002E6B88(void *arg, float thr) {
             t = __builtin_sqrtf(capVu0LengthSq(pw));
         }
         if (t < 0.1f) {
-            *(int *)(self + 0x2DC) |= 1;
-            *(float *)(self + 0x178) = *(float *)(self + 0x17C) =
-                *(float *)(self + 0x180) = *(float *)(self + 0x134) =
-                    *(float *)(self + 0x138) = *(float *)(self + 0x13C) =
-                        *(float *)(self + 0x124) = *(float *)(self + 0x128) =
-                            *(float *)(self + 0x12C) = 0.0f;
+            self->ground |= 1;
+            self->rotSpeed[0] = self->rotSpeed[1] =
+                self->rotSpeed[2] = self->accel[0] =
+                    self->accel[1] = self->accel[2] =
+                        self->vel[0] = self->vel[1] =
+                            self->vel[2] = 0.0f;
         }
     }
     cNode_setTranslationFromWorld(self, &a.x);

@@ -14,11 +14,11 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/ColiseumBattle.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cObjGround.h"
 
 extern void cEmSetParam_setEm(cEmSetParam *param, int entry);
 extern void cEmWrap_StartAction(void *wrap);
 extern void func_001DEE60(void *self, int sel, int on);
-extern void func_002E6B88(void *obj, float y);
 extern int ClearField5B4IfFlagUnset_1B76B0(int self);
 extern void func_001B76D8(void *self);
 
@@ -175,7 +175,7 @@ void Pos_followGroundB(char *self)
         }
     }
     if ((GROUND_FLAGS(self) & GROUNDED) != 0)
-        func_002E6B88(self, GROUND_Y(self));
+        func_002E6B88((cObjGround *)self, GROUND_Y(self));   /* self has the fields it reads */
 }
 
 /* Run the state handler of the object: the state byte (0x2F4) indexes a copy

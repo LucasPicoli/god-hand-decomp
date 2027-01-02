@@ -17,14 +17,16 @@ struct cVecOp : cVec {
      * 25 in func_002E7098. */
     cVecOp(const cVec &s) { VU0_LQC2_SQC2_MEM(4, this, &s); }
     cVecOp(const cVecOp &s) { VU0_LQC2_SQC2_MEM(4, this, &s); }
+    /* a - b. The zero and the difference are one statement: with two, func_002E7098 is 386
+     * instructions for 385. */
+    cVecOp(const cVec &a, const cVec &b) { VU0_ZERO_VSUB_XYZ_TO(this, 0, &a, &b); }
     cVecOp &operator=(const cVecOp &s) { cVec_copy3(this, &s); return *this; }
-    /* *=, += and -= name this vector as an output operand too: with VU0_VSCALE_XYZ_MEM 25 words of
+    /* *= and += name this vector as an output operand too: with VU0_VSCALE_XYZ_MEM 25 words of
      * func_002E7098's 385 differ, with CVEC_ADD_TO 14 of func_002F7918's 220. */
     cVecOp &operator*=(float k) { VU0_VSCALE_XYZ_TO(this, 0, k); return *this; }
     /* By the matrix m. (void *): sceVu0.h's helper only reads it. */
     cVecOp &operator*=(const float *m) { cVec_applyMatrix(this, (void *)m); return *this; }
     cVecOp &operator+=(const cVec &b) { VU0_VADD_XYZ_IP_TO(this, 0, &b); return *this; }
-    cVecOp &operator-=(const cVec &b) { VU0_VSUB_XYZ_IP_TO(this, 0, &b); return *this; }
 };
 
 /* Returns what *= returns: retail forms the temporary's address before it fills it (0x1647CC,
@@ -47,19 +49,17 @@ static __inline__ cVecOp operator+(const cVec &a, const cVec &b)
     return cVecOp(a) += b;
 }
 
-/* a - b, from a plain local. The zero and the difference are one statement: with two,
- * func_002E7098 is 386 instructions for 385. */
 static __inline__ cVecOp operator-(const cVec &a, const cVec &b)
 {
-    cVec r;
+    cVecOp r(a, b);
 
-    VU0_ZERO_VSUB_XYZ_TO(&r, 0, &a, &b);
     return r;
 }
 
-/* a - b, from a local of the class. The helper is our guess: retail forms the local's address after
- * the subtraction (0x1B5204, 0x2FDF48), and operator- before it. With operator-, 8 words of
- * func_001B51B0's 159, 8 of func_002FDE60's 157 and 4 of func_001C5F48's 595 differ. */
+/* a - b, zeroed and subtracted in two statements, where operator- has one, as cVec.h's
+ * CVEC_SUB_SPLIT and CVEC_SUB. Retail zeroes, subtracts, then forms the local's address (0x1B51F0
+ * to 0x1B5204, 0x2FDF48). The helper is our guess. With operator-, 8 words of func_001B51B0's 159,
+ * 8 of func_002FDE60's 157 and 4 of func_001C5F48's 595 differ. */
 static __inline__ cVecOp cVec_diff(const cVec &a, const cVec &b)
 {
     cVecOp r;

@@ -108,7 +108,9 @@ cRoomSaveEm *cRoomSave_findEm(cRoomSave *self, unsigned int id);
 cRoomSaveRow *func_002C5028(void *unused, unsigned short room);
 
 /* 1 when the one-shot slot named key is used, 0 when it isn't, key is 0 or no slot has that name
- * (00151630.c). */
+ * (00151630.c). long: cOmSetParam_setOmData compares this answer and func_001B8030's, which
+ * is a long, with one register that holds 1 ($s6: 0x1C3D08, 0x1C3D44, 0x1C3DA4). As int, 160 for
+ * 159 instructions. */
 long func_002BED08(cRoomSave *self, unsigned long key);
 /* The same in room's page; 0 when room is not in the current stage (002bb1f0.c). */
 long ForwardCheckedRequest_2BED60(cRoomSave *self, int room, unsigned long key);

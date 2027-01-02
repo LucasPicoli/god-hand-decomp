@@ -19,8 +19,8 @@ extern void SdeStrPlay(int);
 __attribute__((section(".text.cOmBase_setTexChange")))
 void cOmBase_setTexChange(cOmBase *self, int arg) {
     self->texFlags |= 0x10000000;
-    /* (cModel *): a cOmBase starts with cModel's fields. (void *): cModel.h has texSet as an int */
-    cModel_setTextureExchange((cModel *)self, (void *)self->texSet,
+    /* (cModel *): a cOmBase starts with cModel's fields. */
+    cModel_setTextureExchange((cModel *)self, self->texSet,
         SearchData(self->pack, &D_00428A18, 0), arg);
 }
 

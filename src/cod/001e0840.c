@@ -26,24 +26,10 @@ static __inline__ unsigned char Slot1_wait(Slot1 *self)
     return 1;
 }
 
-/* Bit b of a flag word; retail loads the word with lwu and shifts it with dsra (0x1E0940,
- * 0x1E0944). With unsigned char as the return type, 9 words differ (of 282). */
-static __inline__ long ckFlag(unsigned int flag, int b)
-{
-    return ((long)flag >> b) & 1;
-}
-
 /* 0 once in n times. With the remainder taken in place, 9 words differ (of 282). */
 static __inline__ unsigned int drawOdds(unsigned int n)
 {
     return irand() % n;
-}
-
-static __inline__ void Slot1Reel_setState(Slot1Reel *reel, int state)
-{
-    reel->state = state;
-    reel->step = 0;
-    reel->phase = 0;
 }
 
 static __inline__ void Slot1_setSlip(Slot1 *self, int slip)
@@ -69,7 +55,7 @@ void func_001E0840(Slot1 *self)
             for (i = 0; i < SLOT1_BONUS_NUM; i++) {
                 int n = odds[i];
 
-                if (ckFlag(self->endFlag, SLOT1_END_HALF)) {
+                if (Slot1_ckFlag(self->endFlag, SLOT1_END_HALF)) {
                     n /= 2;
                 }
                 if (drawOdds(n) == 0) {
@@ -122,7 +108,7 @@ void func_001E0840(Slot1 *self)
         /* fall through */
     }
     case 1:
-        if (ckFlag(self->panel.doneFlag, 0)) {
+        if (Slot1_ckFlag(self->panel.doneFlag, 0)) {
             cVec pos;
             Slot1Reel *reel;
 
@@ -132,7 +118,7 @@ void func_001E0840(Slot1 *self)
             reel = &self->reel[0];
             func_001E8E48(reel, &pos);
             self->spinSeId = cSnd_SeCall(&D_005FEE00, 2, 1, &pos.x, 0, 0);
-            if (ckFlag(self->reel[0].doneFlag, 0)) {
+            if (Slot1_ckFlag(self->reel[0].doneFlag, 0)) {
                 Slot1Reel_setState(reel, SLOT1_STATE_RUN);
             }
             self->timer = SLOT1_REEL_GAP;
@@ -143,7 +129,7 @@ void func_001E0840(Slot1 *self)
         if (Slot1_wait(self)) {
             Slot1Reel *reel = &self->reel[1];
 
-            if (ckFlag(self->reel[1].doneFlag, 0)) {
+            if (Slot1_ckFlag(self->reel[1].doneFlag, 0)) {
                 Slot1Reel_setState(reel, SLOT1_STATE_RUN);
             }
             self->timer = SLOT1_REEL_GAP;
@@ -154,15 +140,15 @@ void func_001E0840(Slot1 *self)
         if (Slot1_wait(self)) {
             Slot1Reel *reel = &self->reel[2];
 
-            if (ckFlag(self->reel[2].doneFlag, 0)) {
+            if (Slot1_ckFlag(self->reel[2].doneFlag, 0)) {
                 Slot1Reel_setState(reel, SLOT1_STATE_RUN);
             }
             self->step++;
         }
         break;
     case 4:
-        if (ckFlag(self->reel[0].doneFlag, 1) && ckFlag(self->reel[1].doneFlag, 1)
-            && ckFlag(self->reel[2].doneFlag, 1)) {
+        if (Slot1_ckFlag(self->reel[0].doneFlag, 1) && Slot1_ckFlag(self->reel[1].doneFlag, 1)
+            && Slot1_ckFlag(self->reel[2].doneFlag, 1)) {
             self->state = SLOT1_STATE_RUN;
             self->step = 0;
             self->phase = 0;

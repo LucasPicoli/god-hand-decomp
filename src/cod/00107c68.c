@@ -3,18 +3,6 @@
 #include "godhand/cloth.h"
 #include "godhand/sceVu0.h"
 
-/* The part of joint *no: from cloth's own table when it has one, else self's child. By pointer,
- * so the joint number is read in each arm (0x107CCC, 0x107CE0). */
-static __inline__ cParts *partAt(struct cObj *self, CLOTH_INFO *cloth, int *frame,
-                                 const unsigned char *no)
-{
-    if (cloth->pPtbl != 0) {
-        return cloth->pPtbl[*no];
-    }
-    /* (cOmBase *): the object's children are reached through cOmBase */
-    return cOmBase_childAtIdx((cOmBase *)self, frame, *no);
-}
-
 static __inline__ void cVec_zero3(cVec *v)
 {
     v->x = 0.0f;
@@ -33,7 +21,7 @@ void func_00107C68(struct cObj *self, CLOTH_INFO *cloth, PEN_INFO *pen)
     unsigned char *no = cloth->joint;
 
     for (i = 0; i < cloth->numJoints; i++, no++) {
-        cParts *part = partAt(self, cloth, frame, no);
+        cParts *part = CLOTH_INFO_part(self, cloth, frame, no);
         PEN_INFO *p = &pen[*no];
 
         CVEC_APPLY(part->mtx, &p->offset);

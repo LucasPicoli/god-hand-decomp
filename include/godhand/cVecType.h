@@ -17,6 +17,15 @@ static __inline__ void cVec_copy3(cVec *d, const cVec *s) {
     }
 }
 
+/* The same without the test for d being s: retail has none at 0x130674 to 0x130688. With
+ * cVec_copy3, func_001311A0 is 799 for 795 instructions and cCollisionScroll_testBallTri 697 for
+ * 696. */
+static __inline__ void cVec_copyXYZ(cVec *d, const cVec *s) {
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
 /* Set all four components. */
 static __inline__ void cVec_set4(cVec *v, float x, float y, float z, float w) {
     v->x = x;

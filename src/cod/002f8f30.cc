@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: clampColor takes a reference, and pos is built in place from a returned cVec (0x2F94D4). */
+/* C++: clampColor takes a reference, and pos is built in place from a returned cVec (0x2F94D4). As
+ * C, with a pointer for the reference, 876 for 874 instructions. */
 
 extern "C" {
 
@@ -136,7 +137,10 @@ void func_002F8F30(EspRingNode *self)
             cVec *d = &v;
 
             CVEC_INIT_SUB(*d, &pos, &D_005CAFF0[0]->eye);
-            cVec *u = &unit;    /* our guess: with &unit below, 27 words differ */
+            /* Retail forms unit's address before the call in cVec_unitOf, keeps it over the call
+             * and reads unit through it (0x2F951C, 0x2F9588). With &unit below, 27 words differ
+             * (of 874). */
+            cVec *u = &unit;
             cVec_unitOf(&t2, &v);
             CVEC_COPY(unit, &t2);
             CVEC_INIT_MUL_S_BOUND(tmp_, t2, u, self->anim.lift);

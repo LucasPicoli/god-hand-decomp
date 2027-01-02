@@ -25,6 +25,14 @@ static __inline__ float distSqXZ(const cVec *a, const cVec *b)
 float capVu0Length(const float *v);
 /* Squared length of v (x, y and z). */
 float capVu0LengthSq(void *v);
+/* Length of v, with the root taken in place. The helper is our guess: func_001CD1A0 forms the
+ * vector's address again for each use (0x1CD358, 0x1CD3C0, 0x1CD448); with the expression written
+ * at the calls, 65 words differ (of 386). */
+static __inline__ float cVec_length(cVec *v)
+{
+    return __builtin_sqrtf(capVu0LengthSq(v));
+}
+
 /* a0.xyz = a1.xyz + a2.xyz; a0.w = a1.w (001f7ed8.c). */
 void capVu0AddVectorXYZ(void *a0, void *a1, void *a2);
 /* Distance between the points a0 and a1 (x, y and z). */

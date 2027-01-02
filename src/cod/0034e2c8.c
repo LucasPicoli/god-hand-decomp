@@ -1,10 +1,6 @@
 #include "godhand/mwsfd.h"
 #include "godhand/sfmpsDec.h"
 
-extern int sfmps_RingGetRead(SftimHn *o, char **a, int *b, int c, int *d);
-extern int sfmps_RingAddRead(SftimHn *o, int n);
-extern void sfmps_UpdateFlowCnt(SftimHn *o);
-
 __attribute__((section(".text.sfmps_DecodeSomeUnit")))
 int sfmps_DecodeSomeUnit(SftimHn *o)
 {

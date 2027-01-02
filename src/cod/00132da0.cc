@@ -38,17 +38,32 @@ int ChkCollScrWall(cGameObj *obj, float radius, cVec *hit, unsigned int exclude,
     from.y += up;
     cVec_copy3(&to, obj->pos);
     to.y += up;
-    dir = to - from;
+    {
+        CVEC_TEMPS;
+
+        /* retail forms tmp_'s address, then ret_'s, before the difference (0x132E90, 0x132E94);
+         * with operator- here and below, 2 words differ (of 261) */
+        CVEC_SET_SUB_BOUND_VIA_T(dir, &to, &from);
+    }
     unit = cVec_unit(dir);
 
     float half = radius * 0.5f;
 
-    from -= unit * half;
+    {
+        /* in a block of its own: the next product uses the same slot (0x132F80, 0x132FB4) */
+        cVecOp ext = unit * half;
+
+        VU0_VSUB_XYZ_IP(&from, 0, &ext);
+    }
     to += unit * half;
     if (ChkLine(&from, &to, &wall, 0, 1, exclude, 0, 0, 0, 0, 0, 0, 1) != 0) {
         cVecOp back;
 
-        back = from - wall;
+        {
+            CVEC_TEMPS;
+
+            CVEC_SET_SUB_BOUND_VIA_T(back, &from, &wall);
+        }
         back = cVec_unit(back);
         sceVu0ScaleVector(&back, &back, half);
         pos = wall + back;

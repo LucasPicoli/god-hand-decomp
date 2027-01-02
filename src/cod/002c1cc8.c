@@ -1,12 +1,11 @@
 /* sn-2.95.3-136 matched TU. */
 
-#include "godhand/cSceAtManager.h"
 #include "godhand/vu0.h"
 #include "godhand/gameWork.h"
 #include "godhand/player.h"
 
 __attribute__((section(".text.func_002C1CC8")))
-int func_002C1CC8(cSceAtManager *self, cSceAtUnit *unit) {
+int func_002C1CC8(void) {
     cVec v[2];
     cGameObj *obj;
     cVec *src;

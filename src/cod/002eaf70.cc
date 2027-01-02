@@ -122,7 +122,7 @@ void func_002EAF70(EspTexGridNode *self)
         /* (float): as above */
         fade *= (float)(self->anim.frameNum - self->anim.frameNo)
                 / self->anim.frameNum;
-    if (linkOn(&self->anim) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
+    if (cObjLink_isOn(&self->anim.link) == 1 && ((self->anim.link->flags >> LINK_FADE_BIT) & 1))
         fade *= self->anim.link->factor;
 
     {

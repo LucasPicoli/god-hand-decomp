@@ -33,6 +33,20 @@ static __inline__ unsigned char TestFlagBit(unsigned int flags, int b)
     return (flags >> b) & 1;
 }
 
+/* The bits of w that are in mask. The helper is our guess: retail loads a mask before the loop that
+ * tests it (0x2D7C84), as for an argument. */
+static __inline__ unsigned int MaskBits(unsigned int w, unsigned int mask)
+{
+    return w & mask;
+}
+
+/* Bit b of a signed word, as a 64-bit result: retail shifts with dsra and compares the result with
+ * 1 (0x1C0770, 0x1C0A78, 0x1C2184 to 0x1C21A0). The helper is our guess. */
+static __inline__ long TestBitLong(long w, int b)
+{
+    return (w >> b) & 1;
+}
+
 static __inline__ void SetBit(int *w, int b)
 {
     if ((unsigned int)b < 0x20) { /* (unsigned int): as in TestBit */

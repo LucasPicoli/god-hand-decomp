@@ -135,14 +135,6 @@ typedef struct cOmBoxObj {
 
 extern cCollBoxFaces D_00422630;
 
-static __inline__ void ombox_vec(cVec *v, float x, float y, float z, float w)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    v->w = w;
-}
-
 /* Sets the object up: a sphere take on the first child, 297 hit points and
  * the collision box. */
 __attribute__((section(".text.cOmBoxObj_setup")))
@@ -156,14 +148,13 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     cVec zero;
     cCollBoxFaces faces;
     float *mtx;
-    /* Steering found by the permuter: a copy of self, a second pointer for
-     * the mtx read and one store through (*&box). The plain spelling builds
-     * the same code with the face-argument registers rotated (164/177). */
+    /* Our guess, odd: a copy of self, a second pointer for the mtx read and one store through
+     * (*&box). With self throughout, 13 words differ (of 177). */
     cOmBoxObj *box = self;
 
     func_001B6FB8(&box->base);
-    ombox_vec(&size, 2.0f, 3.5f, 1.6f, 1.0f);
-    ombox_vec(&center, 0.0f, 1.5f, 0.5f, 1.0f);
+    cVec_set4(&size, 2.0f, 3.5f, 1.6f, 1.0f);
+    cVec_set4(&center, 0.0f, 1.5f, 0.5f, 1.0f);
     box->take = cDamageManage_CreateDamageTake(&D_00574380, (cGameObj *)box, 1);
     owner = box;
     if (box->take != 0) {
@@ -175,10 +166,10 @@ int cOmBoxObj_setup(cOmBoxObj *self)
     }
     box->base.hpMax = 0x129;
     box->base.hp = 0x129;
-    ombox_vec(&center, size.x, size.y, size.z, 1.0f);
+    cVec_set4(&center, size.x, size.y, size.z, 1.0f);
     VU0_VADDX_XYZ_MEM(&center, 0, 0.1f);
-    ombox_vec(&half, 0.0f, size.y * 0.5f, 0.0f, 1.0f);
-    ombox_vec(&zero, 0.0f, 0.0f, 0.0f, 1.0f);
+    cVec_set4(&half, 0.0f, size.y * 0.5f, 0.0f, 1.0f);
+    cVec_set4(&zero, 0.0f, 0.0f, 0.0f, 1.0f);
     faces = D_00422630;
     mtx = owner->base.mtx;
     func_0012EAD8(&D_005CAE50, box, mtx, &half, &zero, &center,

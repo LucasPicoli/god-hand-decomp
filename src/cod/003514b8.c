@@ -8,17 +8,9 @@
 
 /* Decode one unit of the video stream: the bytes up to the next delimiter (size, delim and found
  * are sfmpv_GetActiveSize's). *more is 1 when there may be another, and 0 when the step failed, a
- * picture was decoded, nothing could be done, or the stream ended.
- * While the sceMpeg decoder holds too few pictures it ends an ended stream, or else sets
- * errInf.f28 and checks the buffer size. Until a header has been decoded (w->f170), or while
- * w->f78 asks for certain headers only, a slice counts as no start code. With no joint, or an
- * error for it, it returns 0. Before a sequence or group header or a sequence end it calls
- * func_003554F8 with 1.
- * At a sequence end it fills in the seek's first picture, then may go on with the next stream or
- * drop the end codes. When found is 0 it ends the stream at an end code or its last few bytes, and
- * sets errInf.f28 when under 5 bytes are there. Otherwise a header is decoded, a picture is
- * decoded or skipped, and other data before the next header or sequence end is passed over.
- * Returns 0 or the step's error. */
+ * picture was decoded, nothing could be done, or the stream ended. Until a header has been decoded
+ * (w->f170), or while w->f78 asks for certain headers only, a slice counts as no start code. At a
+ * sequence end it may go on with the next stream. Returns 0 or the step's error. */
 __attribute__((section(".text.sfmpv_DecodeOneUnit")))
 int sfmpv_DecodeOneUnit(SftimHn *hn, int size, int delim, int found, int *more)
 {
@@ -33,7 +25,7 @@ int sfmpv_DecodeOneUnit(SftimHn *hn, int size, int delim, int found, int *more)
     int n;
 
     *more = 0;
-    /* *(int *)&: work read as an int, as SfdAdxtStg keeps the same field of the audio stage.
+    /* *(int *)&: our guess: work read as an int, as SfdAdxtStg keeps the audio stage's field.
      * Retail's store to f28, an int, stays behind this load (0x351504, 0x35150C); read as a
      * pointer, which an int store can't change, the store moves above it and 11 words differ (of
      * 178). */

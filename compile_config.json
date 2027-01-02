@@ -2882,10 +2882,6 @@
       "compiler": "cygnus-2.96"
     },
     {
-      "path": "src/cod/0035a2b0.c",
-      "compiler": "cygnus-2.96"
-    },
-    {
       "path": "src/cod/0035cf70.c",
       "compiler": "cygnus-2.96"
     },
@@ -4449,10 +4445,7 @@
     },
     {
       "path": "src/cod/00325360.c",
-      "compiler": "cygnus-2.96",
-      "c_flags_drop": [
-        "-f=-freorder-blocks"
-      ]
+      "compiler": "cygnus-2.96"
     },
     {
       "path": "src/cod/003253c0.c",
@@ -7778,8 +7771,11 @@
       ]
     },
     {
-      "path": "src/cod/001e0ca8.c",
-      "compiler": "sn-2.95.3-136"
+      "path": "src/cod/001e0ca8.cc",
+      "compiler": "sn-2.95.3-136",
+      "c_flags_add": [
+        "-f=-fno-exceptions"
+      ]
     },
     {
       "path": "src/cod/00380280.c",
@@ -19665,10 +19661,6 @@
       "compiler": "sn-2.95.3-136"
     },
     {
-      "path": "src/cod/002c1618.c",
-      "compiler": "sn-2.95.3-136"
-    },
-    {
       "path": "src/cod/002c1ae0.c",
       "compiler": "sn-2.95.3-136",
       "as": "sn"
@@ -21328,11 +21320,6 @@
     {
       "path": "src/cod/002f5588.c",
       "compiler": "sn-2.95.3-136"
-    },
-    {
-      "path": "src/cod/002f5788.c",
-      "compiler": "sn-2.95.3-136",
-      "as": "sn"
     },
     {
       "path": "src/cod/0013ed28.c",
@@ -23772,13 +23759,6 @@
     {
       "path": "src/cod/0035a968.c",
       "compiler": "cygnus-2.96"
-    },
-    {
-      "path": "src/cod/0035ad20.c",
-      "compiler": "cygnus-2.96",
-      "c_flags_drop": [
-        "-f=-freorder-blocks"
-      ]
     },
     {
       "path": "src/cod/002bbdb8.c",
@@ -51106,13 +51086,6 @@
       "tu": "src/cod/0035a2a8.c"
     },
     {
-      "name": "SFTIM_InitHn",
-      "unit": "asm/cod/000000",
-      "vaddr": "0x0035A2B0",
-      "size": 540,
-      "tu": "src/cod/0035a2b0.c"
-    },
-    {
       "name": "func_0035CF70",
       "unit": "asm/cod/000000",
       "vaddr": "0x0035CF70",
@@ -54767,13 +54740,6 @@
       "tu": "src/cod/0031f4e0.c"
     },
     {
-      "name": "sftim_GetTimeExtClock",
-      "unit": "asm/cod/000000",
-      "vaddr": "0x0035AD20",
-      "size": 248,
-      "tu": "src/cod/0035ad20.c"
-    },
-    {
       "name": "func_00360D50",
       "unit": "asm/cod/000000",
       "vaddr": "0x00360D50",
@@ -57025,13 +56991,6 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x003519A8",
       "size": 92,
-      "tu": "src/cod/00325360.c"
-    },
-    {
-      "name": "sfmpv_CalcAudioTotTime",
-      "unit": "asm/cod/000000",
-      "vaddr": "0x00351A08",
-      "size": 164,
       "tu": "src/cod/00325360.c"
     },
     {
@@ -67728,7 +67687,7 @@
       "unit": "asm/cod/000000",
       "vaddr": "0x001E0CA8",
       "size": 4132,
-      "tu": "src/cod/001e0ca8.c"
+      "tu": "src/cod/001e0ca8.cc"
     },
     {
       "name": "func_00380280",
@@ -90944,13 +90903,6 @@
       "tu": "src/cod/00171a08.c"
     },
     {
-      "name": "func_002F5788",
-      "unit": "asm/cod/000000",
-      "vaddr": "0x002F5788",
-      "size": 1132,
-      "tu": "src/cod/002f5788.c"
-    },
-    {
       "name": "func_00318468",
       "unit": "asm/cod/000000",
       "vaddr": "0x00318468",
@@ -92903,13 +92855,6 @@
       "vaddr": "0x002C1540",
       "size": 216,
       "tu": "src/cod/002c1540.c"
-    },
-    {
-      "name": "func_002C1618",
-      "unit": "asm/cod/000000",
-      "vaddr": "0x002C1618",
-      "size": 1220,
-      "tu": "src/cod/002c1618.c"
     },
     {
       "name": "func_002C1AE0",

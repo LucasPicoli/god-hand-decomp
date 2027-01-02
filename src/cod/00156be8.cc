@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++: func_00156BE8 returns a cVec by value. */
+/* C++ for cVec's operators and the named return value. As C, with helpers for the operators, 87 for
+ * 93 instructions. */
 extern "C" {
 #include "godhand/lineGeom.h"
 }

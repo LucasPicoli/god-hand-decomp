@@ -3,35 +3,10 @@
  * value. Plain C gives 546 for 514 instructions. */
 extern "C" {
 
+#include "godhand/espDraw.h"
 #include "godhand/espNodeFn.h"
 #include "godhand/espSys.h"
 #include "godhand/gameWork.h"
-
-/* func_002FC1A0's own colour class: with FxTrailColor and a maker function, 538 for 514
- * instructions. The class and the helpers are our guess. */
-struct Rgba : FxTrailColor {
-    Rgba(const FxTrailColor &c) : FxTrailColor(c) {}
-    Rgba(float r_, float g_, float b_, float a_) { r = r_; g = g_; b = b_; a = a_; }
-};
-
-/* The colour c times k, and a plus b. */
-static inline Rgba Rgba_scale(Rgba c, float k)
-{
-    c.r *= k;
-    c.g *= k;
-    c.b *= k;
-    c.a *= k;
-    return c;
-}
-
-static inline Rgba Rgba_add(Rgba a, const Rgba &b)
-{
-    a.r += b.r;
-    a.g += b.g;
-    a.b += b.b;
-    a.a += b.a;
-    return a;
-}
 
 /* The life, as a short result: retail keeps the sll and sra of the conversion to int at 0x2FC1CC
  * and 0x2FC4BC. With the field read in place, 508 for 514 instructions. */

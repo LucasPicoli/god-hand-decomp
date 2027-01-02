@@ -1,5 +1,6 @@
 #include "godhand/cRoomSave.h"
 #include "godhand/seqNode.h"
+#include "godhand/cDamageUnit.h"
 
 /* sn-2.95.3-136 matched TU. */
 
@@ -48,12 +49,12 @@ SeqLink *func_0037D0A8(int slotId)
 }
 
 __attribute__((section(".text.cDamageUnit_SetDamageCollFlashActive")))
-void cDamageUnit_SetDamageCollFlashActive(char *self, int active, short val)
+void cDamageUnit_SetDamageCollFlashActive(cDamageUnit *self, int active, short val)
 {
     char *p;
     char *c;
 
-    p = *(char **)(self + 0x3C);
+    p = (char *)self->nodes; /* (char *): val is stored past the fields cDamageNode has */
     while (p != 0) {
         c = *(char **)(p + 0x28);
         if (active == 1) {

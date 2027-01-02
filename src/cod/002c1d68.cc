@@ -6,13 +6,12 @@
 
 extern "C" {
 
+#include "godhand/angle.h"
 #include "godhand/cArea.h"
 #include "godhand/cGameObj.h"
 #include "godhand/cModel.h"
 #include "godhand/cSceAtManager.h"
 #include "godhand/mtx.h"
-
-#define DEG_TO_RAD  0.017453292f
 
 /* out = e's area. When e has an object, the area is taken as relative to it, or to its part, and
  * moved into the world: with its whole matrix, or with its position only and no turn

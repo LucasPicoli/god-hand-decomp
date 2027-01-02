@@ -67,11 +67,11 @@ GpPolyFT4Pkt *func_0015C410(cVec *v, float *s, float *t, unsigned int n, unsigne
     case 3:
         return 0;
     }
-    pkt->dmaTag = (size / 16 + 9) | 0x10000000;
+    pkt->dmaTag = (size / 16 + 9) | DMATAG_CNT;
     pkt->vifFlush = 0x11000000;
     pkt->vifDirect = (size / 16 + 9) | 0x50000000;
-    pkt->envTag[0] = 0x1000000000000006;
-    pkt->envTag[1] = 0xE;
+    pkt->envTag[0] = GIFTAG_NREG1 | 6;
+    pkt->envTag[1] = GS_AD;
     pkt->texflush.data = GS_TEXFLUSH_DATA;
     pkt->texflush.addr = GS_TEXFLUSH;
     pkt->alpha.data = GS_SET_ALPHA(0, 1, 0, 1, 0x80);
@@ -86,7 +86,7 @@ GpPolyFT4Pkt *func_0015C410(cVec *v, float *s, float *t, unsigned int n, unsigne
     pkt->tex1.addr = GS_TEX1_1;
     /* the colour and two A+D entries a vertex; PRIM is a textured, alpha-blended triangle strip */
     pkt->primTag[0] = (size / 16 | 0x8001) | 0x102AC00000000000;
-    pkt->primTag[1] = 0xE;
+    pkt->primTag[1] = GS_AD;
     q.f = 1.0f;
     pkt->rgbaq.data = GS_SET_RGBAQ(color & 0xFF, color >> 8 & 0xFF, color >> 16 & 0xFF,
                                    color >> 24 & 0xFF, q.u);

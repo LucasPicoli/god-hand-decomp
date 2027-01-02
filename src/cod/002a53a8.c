@@ -49,10 +49,10 @@ unsigned short func_002A53A8(cFont *self, unsigned short id, float x, float y, f
     /* (cFontGlyph *): the glyph words follow the info record */
     glyph = &((cFontGlyph *)(self->slot[bank].info + 1))[no];
 
-    pkt->dmaTag = 0x10000008;
+    pkt->dmaTag = DMATAG_CNT | 8;
     pkt->vifFlush = 0x11000000;
     pkt->vifDirect = 0x50000008;
-    pkt->envTag[0] = 0x1000000000000002;
+    pkt->envTag[0] = GIFTAG_NREG1 | 2;
     pkt->envTag[1] = GS_AD;
     /* (unsigned long *): the register's 64 bits; copied as a GsTex0, 13 words differ (of 318) */
     pkt->tex0.data = *(unsigned long *)&tex0;

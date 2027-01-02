@@ -1,8 +1,8 @@
 /* include/godhand/cFxTrail.h - cFxTrail, an effect node that draws a ribbon behind a moving point (sn code at 0x2EBF98).
  *
  * A trail keeps one point per segment (up to 0x78, 16 by default) and two
- * arrays of 0x40-byte segment records that carry the ribbon's width and
- * end weights. The setup fills every segment with the start point and a
+ * packets with a record per segment that carry the ribbon's width and end
+ * weights. The setup fills every segment with the start point and a
  * width that fades along the trail, and picks the ribbon's two end weights
  * from the direction flags.
  *
@@ -14,6 +14,7 @@
 #include "godhand/cNode.h"
 #include "godhand/cObjGround.h"
 #include "godhand/espSys.h"
+#include "godhand/mdlPkt.h"
 
 #define FXTRAIL_SEG_MAX      0x78
 #define FXTRAIL_SEG_DEF      0x10
@@ -26,6 +27,8 @@
                                            * not GEQUAL (0x2EC550, 0x2F37CC); the name is ours */
 #define FXTRAIL_NO_ZTEST     0x00080000   /* flags: write depth (ZMSK 0; 0x2EC854, 0x2F3820);
                                            * despite the name, the test is FXTRAIL_ZTST_ALWAYS's */
+#define FXTRAIL_EFF_LINKED   0x80         /* effFlags: follow the part that the owner's part
+                                           * links to (0x2F7450); the name is ours */
 #define FXTRAIL_TWO_ROWS     0x4          /* flags2: the second edge comes from pts2 */
 #define FXTRAIL_TEXTURED     0x1          /* flags2: write texture coordinates */
 #define FXTRAIL_WIDE         0x8          /* flags2: 0x60-byte vertex records (wideA, wideB) */
@@ -49,27 +52,50 @@ typedef struct FxTrailFlagBits {
     unsigned int pad : 24;
 } FxTrailFlagBits;
 
-/* One segment record. */
-typedef struct FxTrailSeg {
-    char unk00[0x60];
-    long k60;                           /* 0x60 */
-    long k68;                           /* 0x68 */
-    char unk70[0x30];
-    int a0;                             /* 0xA0 */
-    float fade;                         /* 0xA4 width fade of this segment */
-    long k0A8;                          /* 0xA8 */
-    char unkB0[0x10];
-    float end0;                           /* 0xC0 end weight */
-    float end1;                           /* 0xC4 */
-    long kC8;                           /* 0xC8 */
-    char unkD0[0x10];
-} FxTrailSeg;                           /* 0x40 apart, see segStride */
+/* What comes before the records of a trail's packet. func_002EC398 fills it each frame; the setups
+ * write rgbaq (0x2F5A28, 0x2F7694). Each A+D quadword has the name of the register it writes. */
+typedef struct FxTrailHead {
+    PktQw dma;                          /* 0x00 */
+    PktQw tag;                          /* 0x10 */
+    PktQw test;                         /* 0x20 */
+    PktQw alpha;                        /* 0x30 */
+    PktQw clamp;                        /* 0x40 */
+    PktQw tex0;                         /* 0x50 */
+    PktQw rgbaq;                        /* 0x60 */
+    PktQw zbuf;                         /* 0x70 */
+    PktQw frame;                        /* 0x80 */
+    PktQw listTag;                      /* 0x90 */
+} FxTrailHead;                          /* 0xA0 */
+
+/* A trail's packet, with one record of two vertices for each segment: num << 6, plus 0xF0, bytes
+ * (0x2EBD8C, 0x2EBD94). st0 is at 0xA0 and st1 at 0xC0 of the first (0x2F5A8C, 0x2F5AD4). */
+typedef struct FxTrailPkt {
+    FxTrailHead head;
+    EspTriRec rec[1];
+} FxTrailPkt;
+
+/* Two vertices, each ST, RGBAQ, then XYZ. */
+typedef struct FxTrailWideRec {
+    PktQw st0, rgbaq0, xyz0, st1, rgbaq1, xyz1;
+} FxTrailWideRec;
+
+/* The same packet with FXTRAIL_WIDE: num * 0x60, plus 0xF0, bytes (0x2EBD48, 0x2EBD5C). In the
+ * first record st0 is at 0xA0, rgbaq0 0xB0, st1 0xD0 and rgbaq1 0xE0 (0x2F771C, 0x2F7814, 0x2F7778,
+ * 0x2F7830). */
+typedef struct FxTrailWidePkt {
+    FxTrailHead head;
+    FxTrailWideRec rec[1];
+} FxTrailWidePkt;
+typedef char FxTrailPkt_chk_rec[((int)&((FxTrailPkt *)0)->rec[1] == 0xE0) ? 1 : -1];
+typedef char FxTrailWidePkt_chk_rec[((int)&((FxTrailWidePkt *)0)->rec[1] == 0x100) ? 1 : -1];
 
 typedef struct cFxTrail {
     cNode base;                         /* 0x000 */
     char unkF4[0xD];
     signed char lod;                    /* 0x101 */
-    char unk102[0xE];
+    char unk102[2];
+    int effFlags;                       /* 0x104 as EspAnim's; FXTRAIL_EFF_LINKED */
+    char unk108[8];
     espSpawn *param;                    /* 0x110 the record the trail was spawned from */
     FxTrailOwner *owner;                /* 0x114 */
     int texArg;                         /* 0x118 texture request passed to func_00151398 */
@@ -77,9 +103,7 @@ typedef struct cFxTrail {
     cObjLink *link;                     /* 0x120 its factor scales the alpha when flags has bit 1 */
     char unk124[0x64];
     FxTrailColor color;                 /* 0x188 1.0 is full */
-    char unk198[0x220 - 0x198];
-    unsigned int seed;                  /* 0x220 EspAnim.seed (0x2F5818) */
-    char unk224[0x244 - 0x224];
+    char unk198[0xAC];
     signed char frame;                  /* 0x244 current cell of the texture sheet */
     unsigned char cols;                 /* 0x245 cells per row */
     unsigned char rows;                 /* 0x246 */
@@ -93,10 +117,10 @@ typedef struct cFxTrail {
     char unk258[0x64];
     cVec *pts;                          /* 0x2BC one point per segment */
     cVec *pts2;                         /* 0x2C0 second edge, with FXTRAIL_TWO_ROWS */
-    char *segA;                         /* 0x2C4 first segment array, 0x40 apart */
-    char *segB;                         /* 0x2C8 second segment array */
-    char *wideA;                        /* 0x2CC first array of 0x60-byte records */
-    char *wideB;                        /* 0x2D0 */
+    FxTrailPkt *segA;                   /* 0x2C4 the packet of odd frames */
+    FxTrailPkt *segB;                   /* 0x2C8 the packet of even frames */
+    FxTrailWidePkt *wideA;              /* 0x2CC the same two with FXTRAIL_WIDE */
+    FxTrailWidePkt *wideB;              /* 0x2D0 */
     float width;                        /* 0x2D4 */
     float vOfs;                         /* 0x2D8 */
     float vStep;                        /* 0x2DC added to vOfs each frame (0x2EC34C) */
@@ -117,28 +141,6 @@ typedef struct cFxPartTrail {
 } cFxPartTrail;
 typedef char cFxPartTrail_chk_offset[((int)&((cFxPartTrail *)0)->offset == 0x2F0) ? 1 : -1];
 typedef char cFxPartTrail_chk_partIdx[((int)&((cFxPartTrail *)0)->partIdx == 0x308) ? 1 : -1];
-
-/* A trail whose points move by themselves. func_002F5788 fills it. The type and its names are our
- * guess. */
-typedef struct cFxRibbon {
-    cFxTrail base;                      /* 0x000 */
-    char unk2E8[8];
-    cVec *work;                         /* 0x2F0 one per segment (0x2F5804) */
-    char unk2F4[0x300 - 0x2F4];
-    float unk300[3];                    /* 0x300 espSpawn.unk144[1] to [3] (0x2F58AC) */
-    char unk30C[4];
-    float unk310;                       /* 0x310 espSpawn.ofsX (0x2F5890) */
-    float unk314;                       /* 0x314 espSpawn.ofsY (0x2F5898) */
-    float unk318;                       /* 0x318 1 - espSpawn.unk144[0] (0x2F58A4) */
-    float twist;                        /* 0x31C (0x2F58F0) */
-    float spread;                       /* 0x320 (0x2F5924) */
-    float angle[2];                     /* 0x324 (0x2F59B0, 0x2F59B8) */
-    unsigned char kind;                 /* 0x32C espSpawn's plus 2 (0x2F58C8) */
-    char unk32D[3];
-    float phase;                        /* 0x330 (0x2F5888) */
-} cFxRibbon;
-typedef char cFxRibbon_work_check[((int)&((cFxRibbon *)0)->work == 0x2F0) ? 1 : -1];
-typedef char cFxRibbon_phase_check[((int)&((cFxRibbon *)0)->phase == 0x330) ? 1 : -1];
 
 #define FXTRAIL_FAR_Z        65520.0f   /* z of a point not projected through the camera */
 
@@ -167,8 +169,6 @@ typedef char cFxTrailOwner_chk_fadeC[((int)&((FxTrailOwner *)0)->fadeC == 0x2BC)
 /* Allocates a trail's buffers for num segments (001212d0.c): the point arrays, set to (0, 0, 0, 1),
  * and the two record arrays. Returns 0 when an allocation fails. arg is not used. */
 int func_002EBD10(void *self, int arg, int num);
-/* Sets a ribbon up from its spawn record. Returns 0 when an allocation fails. */
-int func_002F5788(cFxRibbon *self, int arg);
 /* Calls func_002FBED0, then advances vOfs by vStep, wrapped to 0..1 (0x2EC310). */
 void ScrollObj_advanceScroll(cFxTrail *self);
 /* *out = the node's world position with *add added to its local translation; returns out. Two

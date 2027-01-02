@@ -161,7 +161,7 @@ void DogRace_Load(DogRace *self)
     SetField_162C_1ED488((char *)&self->result, self->odds);
     CustomID_setArrowDisp(&self->result, 0);
     func_001ED490(&self->result, cCoreSave_getGold(&D_00569B70));
-    func_001ED178((char *)&self->result, 0);
+    func_001ED178(&self->result, 0);
     CustomIDWork_setSlotMessNo((char *)&self->result, 0, DogRaceDog_msgNo(&self->dog[0]));
     CustomIDWork_setSlotMessNo((char *)&self->result, 1, DogRaceDog_msgNo(&self->dog[1]));
     CustomIDWork_setSlotMessNo((char *)&self->result, 2, DogRaceDog_msgNo(&self->dog[2]));

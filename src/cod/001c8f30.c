@@ -1,5 +1,6 @@
 /* sn-2.95.3-136 matched TU. */
 #include "godhand/cIDManager.h"
+#include "godhand/cNode.h"
 #include "godhand/globals.h"
 #include "godhand/drawQueue.h"
 
@@ -36,15 +37,9 @@ void func_0031A600(void *queue, int kind, int prio, void *packet) {
 }
 
 __attribute__((section(".text.func_002B6230")))
-void func_002B6230(char *a0, float *a1) {
-    float *v0;
-    func_002B6400(a0);
-    v0 = (float *)(a0 + 0x30);
-    if (v0 != a1) {
-        *(float *)(a0 + 0x30) = a1[0];
-        v0[1] = a1[1];
-        v0[2] = a1[2];
-    }
+void func_002B6230(cNode *self, const cVec *v) {
+    func_002B6400(self);
+    cVec_copy3(&self->rot, v);
 }
 
 __attribute__((section(".text.func_001C8F30")))

@@ -84,8 +84,8 @@ void func_0012DEF0(cCollisionScrollSolid *self, int mode, int fill)
              * 0x12E2F4 and 0x12E378), though 0 and 6..9 have the default's colour. That each has
              * a line of its own, and the white outline goes through lineColor, is our guess: the
              * corners' addresses get their stack slots (0x12DF50 to 0x12DF60) by the function's
-             * size. With 0 and 6..9 at default, or with the white passed to Draw_Line2 directly,
-             * 437 for 438 instructions. */
+             * size. With 0 and 6..9 as labels beside default, or with the white passed to
+             * Draw_Line2 directly, 437 for 438 instructions. */
             if (fill == 0) {
                 switch (self->u.box.face[f].colorClass) {
                 case 0: lineColor = 0x800000FF; break;
@@ -102,6 +102,7 @@ void func_0012DEF0(cCollisionScrollSolid *self, int mode, int fill)
                 }
                 Draw_Line2(line, 5, lineColor, 1);
             } else if (fill == 1) {
+                lineColor = 0x80FFFFFF;
                 switch (self->u.box.face[f].colorClass) {
                 case 0: fillColor = 0x200000FF; break;
                 case 1: fillColor = 0x2000FFFF; break;
@@ -115,7 +116,6 @@ void func_0012DEF0(cCollisionScrollSolid *self, int mode, int fill)
                 case 9: fillColor = 0x200000FF; break;
                 default: fillColor = 0x200000FF; break;
                 }
-                lineColor = 0x80FFFFFF;
                 Draw_Line2(line, 5, lineColor, 1);
                 func_001334A8(strip, 1, fillColor);
             }

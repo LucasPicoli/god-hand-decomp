@@ -1,58 +1,39 @@
 /* sn-2.95.3-136 matched TU. */
 /* C++: its blocks reuse one stack slot, 0x10($sp): a colour (0x2F72B0), a part count (0x2F741C)
  * and a position (0x2F7560). As C, with the three in a union, it is 446 for 438 instructions. */
-/* cFxPartTrail_setupWide: cFxPartTrail setup for the two-row wide trail: colour, part lookup,
- * segment buffers and per-segment weights. */
 extern "C" {
 #include "godhand/cNode.h"
 #include "godhand/cFxTrail.h"
+#include "godhand/gsPacket.h"
 #include "godhand/cOmBase.h"
 #include "godhand/vu0.h"
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
 
-#define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
-#define FXTRAIL_K68   1L
-#define FXTRAIL_K0A8  2L
-#define FXTRAIL_Q1    0x3F80000000000000L   /* q = 1.0 in a GS RGBAQ word */
+/* (cOmBase *): the owner is a game object, of which FxTrailOwner names only what the draw reads. */
+static inline cOmBase *trailOwner(cFxPartTrail *self)
+{
+    /* (cOmBase *): the owner starts with a cOmBase */
+    return (cOmBase *)self->base.owner;
+}
 
-/* One 0x60-apart record of the wide arrays (wideA, wideB), seen from its base. */
-typedef struct FxTrailWideSeg {
-    char unk00[0x60];
-    long k60;                           /* 0x60 */
-    long k68;                           /* 0x68 */
-    char unk70[0x30];
-    int a0;                             /* 0xA0 */
-    float fade;                         /* 0xA4 */
-    long k0A8;                          /* 0xA8 */
-    long rgbaq0;                        /* 0xB0 */
-    long kB8;                           /* 0xB8 */
-    char unkC0[0x10];
-    float end0;                         /* 0xD0 */
-    float end1;                         /* 0xD4 */
-    long kD8;                           /* 0xD8 */
-    long rgbaq1;                        /* 0xE0 */
-    long kE8;                           /* 0xE8 */
-} FxTrailWideSeg;
+/* -1 when bit of the flags is set, else 1. The helper is our guess: with the test written out, 4
+ * words differ (of 438). */
+static inline float cFxTrail_flipSign(cFxTrail *self, unsigned int bit)
+{
+    float sign = 1.0f;
 
-#define WSEG(base, i)  ((FxTrailWideSeg *)((base) + off))
-
-#define FXPT_NODE_FLAGS(t)  (*(unsigned int *)((char *)(t) + 0x104))
-#define FXPT_NODE_LINKED    0x80
-#define FXPT_OWNER(t)       (*(cOmBase **)((char *)(t) + 0x114))
-#define FXPT_PTS2(t)        (*(cVec **)((char *)(t) + 0x2C0))
-#define FXPT_OFFSET(t)      ((float *)((char *)(t) + 0x2F0))
-#define FXPT_FADE(t)        (*(float *)((char *)(t) + 0x300))
-#define FXPT_PART(t)        (*(int *)((char *)(t) + 0x304))
-#define FXPT_PART_IDX(t)    (*(int *)((char *)(t) + 0x308))
-#define CHILD_LINK(c)       (*(FxPartLink **)((char *)(c) + 0x14C))
+    if (self->flags & bit)
+        sign = -1.0f;
+    return sign;
+}
 
 /* Set a coloured, part-following wide trail up: take the trail colour as
    0..255 channels, copy the part binding from the parameters and resolve it on
    the owner, then build the wide segments with two point rows, fading the
    alpha to 0 along the trail, and set the life. */
 __attribute__((section(".text.cFxPartTrail_setupWide")))
-int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
+int cFxPartTrail_setupWide(cFxPartTrail *self, void *arg)
 {
     FxTrailColor cl;
     int i;
@@ -70,11 +51,11 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
     float lo = 0.0f;
     float hi = 255.0f;
 
-    self->flags2 |= FXTRAIL_TWO_ROWS | FXTRAIL_WIDE;
+    self->base.flags2 |= FXTRAIL_TWO_ROWS | FXTRAIL_WIDE;
     {
         FxTrailColor c;
 
-        c = self->color;
+        c = self->base.color;
         c.r *= k;
         c.g *= k;
         c.b *= k;
@@ -93,101 +74,91 @@ int cFxPartTrail_setupWide(cFxTrail *self, void *arg)
         b = (int)cl.b;
         a = (int)cl.a;
     }
-    FXPT_PART(self) = ((FxPartTrailParam *)self->param)->part;
-    FXPT_PART_IDX(self) = ((FxPartTrailParam *)self->param)->partIdx;
-    if (FXPT_PART(self) != 0) {
+    /* (FxPartTrailParam *), here and below: the record's fields as a part-bound trail uses them. */
+    self->part = ((FxPartTrailParam *)self->base.param)->part;
+    self->partIdx = ((FxPartTrailParam *)self->base.param)->partIdx;
+    if (self->part != 0) {
         int frame[3];   /* the part count is stored there (0x2F741C) */
 
-        owner = FXPT_OWNER(self);
+        owner = trailOwner(self);
         if (owner == 0) goto fail;
-        if (cOmBase_childAtIdx(owner, frame, FXPT_PART_IDX(self)) == 0) return 0;
-        if (FXPT_NODE_FLAGS(self) & FXPT_NODE_LINKED) {
-            if (CHILD_LINK(cOmBase_childAtIdx(FXPT_OWNER(self), frame, FXPT_PART_IDX(self)))
-                != 0) {
-                FxPartLink *link =
-                    CHILD_LINK(cOmBase_childAtIdx(FXPT_OWNER(self), frame, FXPT_PART_IDX(self)));
-                /* (FxPartLink *): the link points into the array of parts. */
-                FXPT_PART_IDX(self) =
-                    link - (FxPartLink *)cOmBase_childAt(FXPT_OWNER(self), frame, 0);
+        if (cOmBase_childAtIdx(owner, frame, self->partIdx) == 0) return 0;
+        if (self->base.effFlags & FXTRAIL_EFF_LINKED) {
+            if (cOmBase_childAtIdx(trailOwner(self), frame, self->partIdx)->link != 0) {
+                cParts *link = cOmBase_childAtIdx(trailOwner(self), frame, self->partIdx)->link;
+
+                /* The link points into the model's array of parts. */
+                self->partIdx = link - cOmBase_childAt(trailOwner(self), frame, 0);
             }
         }
     }
-    self->segNum = self->param->u.trail.segNum;
-    if (!(self->segNum < FXTRAIL_SEG_MAX + 1 && self->segNum != 0)) {
-        self->segNum = FXTRAIL_SEG_DEF;
+    self->base.segNum = self->base.param->u.trail.segNum;
+    if (!(self->base.segNum < FXTRAIL_SEG_MAX + 1 && self->base.segNum != 0)) {
+        self->base.segNum = FXTRAIL_SEG_DEF;
     }
-    if (func_002EBD10(self, (int)arg, self->segNum) == 0) {
+    if (func_002EBD10(self, (int)arg, self->base.segNum) == 0) {
     fail: /* the owner test shares this return */
         return 0;
     }
-    pp = (FxPartTrailParam *)self->param;
-    FXPT_OFFSET(self)[0] = pp->offset[0] * 0.01f;
-    FXPT_OFFSET(self)[1] = pp->offset[1] * 0.01f;
-    FXPT_OFFSET(self)[2] = pp->offset[2] * 0.01f;
-    FXPT_FADE(self) = 1.0f - pp->fadeIn;
+    pp = (FxPartTrailParam *)self->base.param;
+    self->offset.x = pp->offset[0] * 0.01f;
+    self->offset.y = pp->offset[1] * 0.01f;
+    self->offset.z = pp->offset[2] * 0.01f;
+    self->rate = 1.0f - pp->fadeIn;
 
     cVec start = StoreVecFromFieldB0_2B6160(self);
     cVec start2;
     float m[16];
     cVec zero;
 
-    func_002F71A0(&start2, self, FXPT_OFFSET(self));
+    func_002F71A0(&start2, self, &self->offset);
     mp = m;
     zp = &zero;
-    inv = 1.0f / (float)self->segNum;
-    last = self->segNum - 1;
-    for (i = 0; i < self->segNum; i++) {
+    inv = 1.0f / (float)self->base.segNum;
+    last = self->base.segNum - 1;
+    for (i = 0; i < self->base.segNum; i++) {
         float alpha;
-        int off;
 
-        cVec_copy3(self->pts + i, &start);
-        cVec_copy3(FXPT_PTS2(self) + i, &start2);
-        ((FxTrailWideSeg *)self->wideA)->k60 = FXTRAIL_K60;
-        ((FxTrailWideSeg *)self->wideA)->k68 = FXTRAIL_K68;
-        ((FxTrailWideSeg *)self->wideB)->k60 = FXTRAIL_K60;
-        ((FxTrailWideSeg *)self->wideB)->k68 = FXTRAIL_K68;
-        {
-            int flipA =
-                FXTRAIL_FLIP_A; /* in a local: the inline mask ties the and result to a0 */
-            wA = 1.0f;
-            if (self->flags & flipA) {
-                wA = -1.0f;
-            }
-        }
+        cVec_copy3(self->base.pts + i, &start);
+        cVec_copy3(self->base.pts2 + i, &start2);
+        self->base.wideA->head.rgbaq.ad.data = GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, GS_Q_ONE);
+        self->base.wideA->head.rgbaq.ad.addr = GS_RGBAQ;
+        self->base.wideB->head.rgbaq.ad.data = GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, GS_Q_ONE);
+        self->base.wideB->head.rgbaq.ad.addr = GS_RGBAQ;
+        wA = cFxTrail_flipSign(&self->base, FXTRAIL_FLIP_A);
         wB = 1.0f;
-        if ((self->flags & FXTRAIL_FLIP_B) == 0) {
+        if ((self->base.flags & FXTRAIL_FLIP_B) == 0) {
             wB = -1.0f;
         }
-        off = i * 0x60;
         alpha = (float)a * (inv * (float)(last - i));
-        WSEG(self->wideA, i)->a0 = 0;
-        WSEG(self->wideA, i)->fade = wB * (float)i / (float)(self->segNum - 1) * self->width;
-        WSEG(self->wideA, i)->k0A8 = FXTRAIL_K0A8;
-        WSEG(self->wideA, i)->end0 = wA;
-        WSEG(self->wideA, i)->end1 = WSEG(self->wideA, i)->fade;
-        WSEG(self->wideA, i)->kD8 = FXTRAIL_K0A8;
-        WSEG(self->wideB, i)->a0 = 0;
-        WSEG(self->wideB, i)->fade = WSEG(self->wideA, i)->fade;
-        WSEG(self->wideB, i)->k0A8 = FXTRAIL_K0A8;
-        WSEG(self->wideB, i)->end0 = wA;
-        WSEG(self->wideB, i)->end1 = WSEG(self->wideA, i)->fade;
-        WSEG(self->wideB, i)->kD8 = FXTRAIL_K0A8;
-        WSEG(self->wideA, i)->rgbaq0 = (long)r | ((long)g << 8) | ((long)b << 16)
-                                     | ((unsigned long)alpha << 24) | FXTRAIL_Q1;
-        WSEG(self->wideA, i)->kB8 = FXTRAIL_K68;
-        WSEG(self->wideA, i)->rgbaq1 = WSEG(self->wideA, i)->rgbaq0;
-        WSEG(self->wideA, i)->kE8 = FXTRAIL_K68;
-        WSEG(self->wideB, i)->rgbaq0 = (long)r | ((long)g << 8) | ((long)b << 16)
-                                     | ((unsigned long)alpha << 24) | FXTRAIL_Q1;
-        WSEG(self->wideB, i)->kB8 = FXTRAIL_K68;
-        WSEG(self->wideB, i)->rgbaq1 = WSEG(self->wideB, i)->rgbaq0;
-        WSEG(self->wideB, i)->kE8 = FXTRAIL_K68;
+        self->base.wideA->rec[i].st0.st.s = 0.0f;
+        self->base.wideA->rec[i].st0.st.t =
+            /* (float): the segment's share of the length */
+            wB * (float)i / (float)(self->base.segNum - 1) * self->base.width;
+        self->base.wideA->rec[i].st0.ad.addr = GS_ST;
+        self->base.wideA->rec[i].st1.st.s = wA;
+        self->base.wideA->rec[i].st1.st.t = self->base.wideA->rec[i].st0.st.t;
+        self->base.wideA->rec[i].st1.ad.addr = GS_ST;
+        self->base.wideB->rec[i].st0.st.s = 0.0f;
+        self->base.wideB->rec[i].st0.st.t = self->base.wideA->rec[i].st0.st.t;
+        self->base.wideB->rec[i].st0.ad.addr = GS_ST;
+        self->base.wideB->rec[i].st1.st.s = wA;
+        self->base.wideB->rec[i].st1.st.t = self->base.wideA->rec[i].st0.st.t;
+        self->base.wideB->rec[i].st1.ad.addr = GS_ST;
+        self->base.wideA->rec[i].rgbaq0.ad.data = GS_SET_RGBAQ(r, g, b, alpha, GS_Q_ONE);
+        self->base.wideA->rec[i].rgbaq0.ad.addr = GS_RGBAQ;
+        self->base.wideA->rec[i].rgbaq1.ad.data = self->base.wideA->rec[i].rgbaq0.ad.data;
+        self->base.wideA->rec[i].rgbaq1.ad.addr = GS_RGBAQ;
+        self->base.wideB->rec[i].rgbaq0.ad.data = GS_SET_RGBAQ(r, g, b, alpha, GS_Q_ONE);
+        self->base.wideB->rec[i].rgbaq0.ad.addr = GS_RGBAQ;
+        self->base.wideB->rec[i].rgbaq1.ad.data = self->base.wideB->rec[i].rgbaq0.ad.data;
+        self->base.wideB->rec[i].rgbaq1.ad.addr = GS_RGBAQ;
     }
     MtxCopy(mp, CallThenReturnPlusB0_002B6420_2B61B0(self));
     VU0_SQC2_VF0_MEM(&zero, 0);
     CopyVec3ToField30_147C40(mp, zp);
-    self->life = self->param->u.trail.life + 1;
-    if (FXPT_PART(self) != 0 && FXPT_OWNER(self) == 0) {
+    self->base.life = self->base.param->u.trail.life + 1;
+    if (self->part != 0 && trailOwner(self) == 0) {
         return 0;
     }
     return 1;

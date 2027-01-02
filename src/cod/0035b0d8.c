@@ -5,7 +5,7 @@
 __attribute__((section(".text.SFTIM_SetTimeFn")))
 void SFTIM_SetTimeFn(SftimHn *hn, SftimTimeFn fn, int kind)
 {
-    /* With hn->tim.timeFn[kind], 2 words differ (of 4). */
+    /* The local is our guess: with hn->tim.timeFn[kind], 2 words differ (of 4). */
     SftimWork *tim = &hn->tim;
 
     tim->timeFn[kind] = fn;

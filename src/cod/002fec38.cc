@@ -66,7 +66,7 @@ void func_002FEC38(EspAnim *self)
         cVec scale;
 
         CVEC_ZERO(scale);
-        if (linkOn(self) == 1 && (self->link->flags & LINK_SCALE)) {
+        if (cObjLink_isOn(&self->link) == 1 && (self->link->flags & LINK_SCALE)) {
             cVec v;
 
             scaled = 1;
@@ -113,7 +113,7 @@ void func_002FEC38(EspAnim *self)
     if (self->frameNum)
         /* (float): both are integers here too */
         fade *= (float)(self->frameNum - self->frameNo) / self->frameNum;
-    if (linkOn(self) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
+    if (cObjLink_isOn(&self->link) == 1 && ((self->link->flags >> LINK_FADE_BIT) & 1))
         fade *= self->link->factor;
 
     int texW, texH;

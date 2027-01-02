@@ -111,7 +111,7 @@ struct cIDBaseSrc {
     unsigned char uvRate;       /* 0x69 frames per cell */
     unsigned char uvCols;       /* 0x6A */
     unsigned char uvRows;       /* 0x6B */
-    char unk6C[2];
+    short unk6C;                /* 0x6C a count, as pathNum (func_002ABC30) */
     short pathNum;              /* 0x6E points in partA in use (lh at 0x2AC8A4) */
     char partB[0xC0];           /* 0x70 */
     cIDPathPt partA[16];        /* 0x130 the path, read through part[0] (0x2AC8C0) */

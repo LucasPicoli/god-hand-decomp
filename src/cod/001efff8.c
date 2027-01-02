@@ -15,11 +15,11 @@
 #include "godhand/cMessDrawFontCode.h"
 #include "godhand/cCollisionSolid.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/espSys.h"
 
 extern unsigned int D_00747A84;
 extern void func_0028E858(void);
 extern void func_001582A0(void *self, void *link, float f12, float f13, int a2, int a3, int t0);
-extern void func_002E28F0(void *obj, float y);
 extern char D_005E6900[];
 extern void FileLoader_readWholeFile(void *self);
 extern void sceDmaReset(int a0);
@@ -190,7 +190,8 @@ void Pos_followGround(char *self)
         }
     }
     if ((*(unsigned int *)(self + 0x2CC) & GROUNDED) != 0)
-        func_002E28F0(self, *(float *)(self + 0x2D0));
+        /* (Esp02Node *): self has the fields it reads */
+        func_002E28F0((Esp02Node *)self, *(float *)(self + 0x2D0));
 }
 
 /* System bring-up from the boot argument `arg`: read the boot file, load the

@@ -23,7 +23,6 @@ void func_002E7E10(EspLight *p)
     cVec sum;
     cVec *sumAt;
     cWorldLightRec *l;
-    char *q;
 
     func_002FBED0(p);
     if (p->follow != 0) {
@@ -34,11 +33,10 @@ void func_002E7E10(EspLight *p)
         p->rot.y = Adjust_theta(p->rot.y + (float)p->turnY * 0.0174532924f);
         MtxInitRotVec(p->mtx[0], &p->rot, 0);
         sceVu0ApplyMatrix(&pos, p->mtx[0], &pos);
-        q = (char *)p->parent;          /* read by bytes below */
-        cVec_set4(&parentPos, *(float *)(q + 0xB0), *(float *)(q + 0xB4), *(float *)(q + 0xB8),
-                  1.0f);
+        cVec_set4(&parentPos, p->parent->mtx[12], p->parent->mtx[13], p->parent->mtx[14], 1.0f);
         /* lightPos = parentPos + pos; retail copies the sum through an address it forms before
-         * the addition (0x2E7EC0, 0x2E7EF8). With CVEC_INIT_ADD, 103 for 102 instructions. */
+         * the addition (0x2E7EC0, 0x2E7EF8). The pointer is our guess: with CVEC_INIT_ADD, 103 for
+         * 102 instructions. */
         sumAt = &sum;
         CVEC_COPY(sum, &parentPos);
         CVEC_ADD_TO(sum, &pos);

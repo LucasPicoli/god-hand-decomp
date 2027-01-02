@@ -103,14 +103,14 @@ int func_00303A30(espEmitter *self, espSpawn *rec, cObj *obj, cObj *follow, cEff
     self->unk18A = emit.unk04 * 2;
     if (!mirror) {
         cVec_setXYZ(&v, emit.rot[0], emit.rot[1], emit.rot[2]);
-        func_002B6230((char *)self, &v.x); /* it takes the node as bytes */
+        func_002B6230(&self->base, &v);
         cVec_setXYZ(&v, emit.unk1C[0], emit.unk1C[1], emit.unk1C[2]);
         self->unk128[0] = v.x;
         self->unk128[1] = v.y;
         self->unk128[2] = v.z;
     } else {
         cVec_setXYZ(&v, emit.rot[0], -emit.rot[1], -emit.rot[2]);
-        func_002B6230((char *)self, &v.x); /* it takes the node as bytes */
+        func_002B6230(&self->base, &v);
         cVec_setXYZ(&v, emit.unk1C[0], -emit.unk1C[1], -emit.unk1C[2]);
         self->unk128[0] = v.x;
         self->unk128[1] = v.y;
@@ -195,7 +195,7 @@ int func_00303A30(espEmitter *self, espSpawn *rec, cObj *obj, cObj *follow, cEff
         MtxMultiply(m[0], m[0], rm[0]);
         cVec_zero(&rot);
         func_00147C88(&rot, m, 0);
-        func_002B6230((char *)self, &rot.x); /* as bytes */
+        func_002B6230(&self->base, &rot);
         cVec_zero(&trans);
         ForwardVec3At30_147C60(&trans, m[0]);
         cNode_setLocalTranslation(&self->base, &trans);

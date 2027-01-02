@@ -25,14 +25,6 @@ static __inline__ void dirTo(cVec *out, const cVec &to, const cVec &from)
     cVec_copy3(out, &dir);
 }
 
-/* cVec_copy3 without its test for d == s: with cVec_copy3, 799 instructions for 795. */
-static __inline__ void setXYZ(cVec *d, const cVec *s)
-{
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
-}
-
 /* Entry k of a body's ids. Retail keeps the array's address over the box's faces (0x131834);
  * with body->ids[k] written in place, 789 instructions for 795. */
 static __inline__ struct cGameObj *&idAt(struct cGameObj **ids, unsigned int k)
@@ -156,7 +148,7 @@ void func_001311A0(cCollisionScroll *self, struct cGameObj *id)
             FPU_SQRT_S(len, len);
             sceVu0DivVector(&push, &push, len);
             sceVu0SubVector(&push, &hit, &push);
-            setXYZ(&self->hitPos, &push);
+            cVec_copyXYZ(&self->hitPos, &push);
             recordHit(self, body, id, face);
             break;
         }
@@ -208,7 +200,7 @@ void func_001311A0(cCollisionScroll *self, struct cGameObj *id)
                 FPU_SQRT_S(len, len);
                 sceVu0DivVector(&push, &push, len);
                 sceVu0SubVector(&push, &hit, &push);
-                setXYZ(&self->hitPos, &push);
+                cVec_copyXYZ(&self->hitPos, &push);
                 recordHit(self, body, id, face);
             }
             break;

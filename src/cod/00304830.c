@@ -13,7 +13,8 @@ void cGameObj_dampAndWrapRotation(char *s)
     float *q;
     char *p;
 
-    func_002B62F8(v, s);
+    /* the casts: this body keeps the node and its vectors as bytes and floats */
+    func_002B62F8((cVec *)v, (cNode *)s);
     p = *(char **)(s + 0x100);
     *(float *)(s + 0x128) = *(float *)(s + 0x128) * *(float *)(p + 0x1C0);
     *(float *)(s + 0x12C) = *(float *)(s + 0x12C) * *(float *)(p + 0x1C0);
@@ -30,5 +31,6 @@ void cGameObj_dampAndWrapRotation(char *s)
     q[3] = 1.0f;
     capVu0AddVectorXYZ(v, v, q);
     Adjust_theta_vec(v);
-    func_002B6230(s, v);
+    /* casts: s is the node and v its vector, both held as raw pointers here */
+    func_002B6230((cNode *)s, (cVec *)v);
 }

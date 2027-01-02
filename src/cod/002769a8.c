@@ -22,18 +22,6 @@ extern void func_00276DC8(cEmLinked *self);
     (*(int *)((char *)(s) + 0x21B4)) /* which child of the link it rides on */
 #define EMLINK_VCALL_HELD   11
 
-static __inline__ unsigned char childOk(cOmBase *b, int *frame, int idx)
-{
-    int n;
-    return (*frame = n = b->partNum, idx >= 0 && idx < n);
-}
-
-/* Child idx of b, or 0 when idx is out of range; the count goes to *frame. */
-static __inline__ cParts *partAt(cOmBase *b, int *frame, int idx)
-{
-    return childOk(b, frame, idx) ? b->children[idx] : 0;
-}
-
 /* Per-frame follow step of an enemy that rides a linked object. While no event
  * holds the game it runs the held-state method, then either carries its parts
  * by the offset between its first part and the link's part, or copies the
@@ -68,8 +56,10 @@ void func_002769A8(cEmLinked *self)
     if (EMLINK_FLAGS(self) & EMLINK_F_ATTACHED) {
         if (self->link != 0) {
             VU0_SQC2_VF0(fr.d, 0);
-            a = partAt((cOmBase *)self, &fr.n[0], 0);
-            b = partAt((cOmBase *)self->link, &fr.n[0], EMLINK_PART_IDX(self));
+            /* (cOmBase *), here and below: both objects start with cOmBase's fields. (int *): the
+             * count is written over fr.d. */
+            a = cOmBase_childAtByTest((cOmBase *)self, &fr.n[0], 0);
+            b = cOmBase_childAtByTest((cOmBase *)self->link, &fr.n[0], EMLINK_PART_IDX(self));
             if (a != 0) {
                 if (b != 0) {
                     {
@@ -104,10 +94,11 @@ void func_002769A8(cEmLinked *self)
         }
     }
     if (self->link != 0) {
-        b = partAt((cOmBase *)self->link, (int *)&fr.d[0], EMLINK_PART_IDX(self));
+        b = cOmBase_childAtByTest((cOmBase *)self->link, (int *)&fr.d[0], EMLINK_PART_IDX(self));
         cVec_copy3(((cParts *)self)->pos, ((cParts *)self->link)->pos);
         if (b != 0) {
-            a = partAt((cOmBase *)self, (int *)&fr.d[0], 0);
+            /* casts: the enemy starts with a cOmBase, and the frame is read as its first words */
+            a = cOmBase_childAtByTest((cOmBase *)self, (int *)&fr.d[0], 0);
             cVec_copy3(a->pos, b->pos);
         }
         cVec_copy3(&((cParts *)self)->rot, &b->rot);

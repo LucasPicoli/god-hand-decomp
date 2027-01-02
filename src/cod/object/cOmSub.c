@@ -38,7 +38,7 @@ void cOmSub_initMove1_pos(cOmSub *self, struct cObj *obj, int idx, unsigned int 
         }
         if (ent != 0) {
             self->obj = obj;
-            self->ent = ent;
+            self->ent = (cGameObj *)ent; /* a child, or obj itself */
             if (idx >= 0)
                 self->pos = ent->anchor;
             else
@@ -72,7 +72,7 @@ void cOmSub_initMove1_ang(cOmSub *self, struct cObj *obj, int idx, unsigned int 
         }
         if (ent != 0) {
             self->obj = obj;
-            self->ent = ent;
+            self->ent = (cGameObj *)ent; /* a child, or obj itself */
             if (idx >= 0)
                 self->pos = ent->anchor;
             else
@@ -93,7 +93,7 @@ INCLUDE_ASM("nonmatching", cOmSub_setEndPos);
 __attribute__((section(".text.cOmSub_setReverse")))
 void cOmSub_setReverse(cOmSub *self, int reverse) {
     unsigned int i;
-    void **part;
+    cGameObj **part;
     if (reverse == COMSUB_REVERSED)
         self->reverse = reverse;
     else
@@ -109,11 +109,13 @@ void cOmSub_setReverse(cOmSub *self, int reverse) {
     func_001C7138(self);
     func_001C7310(self);
     if (self->obj != 0) {
-        cModel_calcParts(self->obj);
+        /* (cModel *), here and below: objects start with cModel's fields */
+        cModel_calcParts((cModel *)self->obj);
         part = self->part;
         for (i = 0; i < COMSUB_PART_COUNT; i++, part++) {
             if (*part != 0)
-                cModel_calcParts(*part);
+                /* (cModel *): as above */
+                cModel_calcParts((cModel *)*part);
         }
     }
 }

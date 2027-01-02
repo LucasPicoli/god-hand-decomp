@@ -10,23 +10,12 @@
 #define COUNTER_TURN_MAX        1.5707964f  /* pi / 2 */
 #define COUNTER_FLASH           2.0f
 #define PHASE_STRIKE_BACK       0x70        /* func_0023E6B0 */
-#define STATE_MASK              0xFFFF00000000L     /* mode (0x2F4) and phase (0x2F5) */
-#define STATE_STRIKE_BACK       0x700000000000L     /* mode 0, PHASE_STRIKE_BACK */
 
-/* Whether the enemy strikes back at the hit it just took. No while unk1740 is above 0, the player's
- * field 0x5FC is set, func_0026F1D8 is nonzero, there is no counter vital, seqFlags has 0x4, 0x8 or
- * 0x20, or EMFLAG_RUSH is set. Unless CEM00_FLAG2_COUNTER_ALL is set, also no while enemy 0x256 or
- * 0x27E strikes back already, when the turn is above COUNTER_TURN_MAX, and with
- * CEM00_SEQ_NO_COUNTER. The kind of the hit has to fit unk17BA, and the heat gauge's mode has to be
- * 0 unless CEM00_FLAG2_ALWAYS_COUNTER is set. Then, by unk17BA:
- * - 1 and 2, from game level 2 on: one time in 4 the strike back. For kind 0x2D first one time in 5
- *   the counter phase, when counterReady is 1 to 3; else another one in 4 (1), or always (2), the
- *   strike back.
- * - 3: one time in 4 the strike back, and always for kind 0x2D or with one of the two flags, but
- *   for each of these first a small chance of CEM00_PHASE_HIT_COUNTER with hp left alone.
- * - others, from game level 2 on: with counterReady 2 and up, one time in 5 the counter phase.
- * The counter phase is CEM00_PHASE_TWIN_COUNTER for enemies 0x220 to 0x222. It and the strike back
- * restore hp from the counter vital. Returns 1 on a counter, else 0. */
+/* Whether the enemy strikes back at the hit it just took: 1 on a counter, else 0. Once the checks
+ * that rule it out have passed, unk17BA picks the odds; all but 3 need game level 2. A counter is
+ * the strike back or the counter phase (CEM00_PHASE_TWIN_COUNTER for enemies 0x220 to 0x222, else
+ * CEM00_PHASE_HIT_COUNTER), and restores hp from the counter vital, except for 3's counter
+ * phase. */
 __attribute__((section(".text.func_0020D398")))
 int func_0020D398(cEm00 *self)
 {
@@ -43,8 +32,7 @@ int func_0020D398(cEm00 *self)
     }
     if (!(self->emFlags2 & CEM00_FLAG2_COUNTER_ALL)) {
         if (self->emNo == 0x256 || self->emNo == 0x27E) {
-            /* (long *): mode and phase are tested as one doubleword (ld 0x20D418) */
-            if ((*(long *)&self->unk2F0 & STATE_MASK) == STATE_STRIKE_BACK) {
+            if (self->mode == 0 && self->phase == PHASE_STRIKE_BACK) {
                 return 0;
             }
         }

@@ -15,7 +15,8 @@ void func_00302E48(char *s)
     float *q;
     int n;
 
-    func_002B62F8(v, s);
+    /* the casts: this body keeps the node and its vectors as bytes and floats */
+    func_002B62F8((cVec *)v, (cNode *)s);
     p = *(char **)(s + 0x100);
     n = *(int *)(p + 0x1A0);
     if (n != 0) {
@@ -40,5 +41,6 @@ void func_00302E48(char *s)
         capVu0AddVectorXYZ(v, v, q);
         Adjust_theta_vec(v);
     }
-    func_002B6230(s, v);
+    /* casts: s is the node and v its vector, both held as raw pointers here */
+    func_002B6230((cNode *)s, (cVec *)v);
 }

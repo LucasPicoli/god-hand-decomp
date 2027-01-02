@@ -10,9 +10,9 @@
 #include "godhand/cCollisionSolid.h"
 #include "godhand/StreamBuf.h"
 #include "godhand/cObjBaseFn.h"
+#include "godhand/cObjGround.h"
 
 extern int cSnd_SeFadeOut(void *snd, int handle, short fade);
-extern void func_002E6B88(void *obj, float y);
 
 /* Per-frame check of one scripted sound emitter: stop its sound when it is switched off or the sound system is busy, otherwise let it run (or start it when it has no mode set). */
 typedef struct SeEmitter {
@@ -225,5 +225,5 @@ void cOmBase_dropTest(cOmBase *self)
     from.y += DROP_UP;
     to.y -= DROP_DOWN;
     if (ChkLine(&from, &to, &hit, &normal, 2, 0, 0, 0, 0, 0, 0, 0, 1) != 0)
-        func_002E6B88(self, hit.y);
+        func_002E6B88((cObjGround *)self, hit.y);   /* self has the fields it reads */
 }

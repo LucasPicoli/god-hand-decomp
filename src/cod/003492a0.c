@@ -1,4 +1,5 @@
 /* cygnus-2.96 matched TU. */
+#include "godhand/sfmpsDec.h"
 #include "godhand/sftim.h"
 
 extern int Forward349480_349468(int a0);
@@ -21,12 +22,13 @@ int func_003492A0(int a0) {
 
 
 __attribute__((section(".text.sfmps_UpdateFlowCnt")))
-void sfmps_UpdateFlowCnt(int *a0) {
+void sfmps_UpdateFlowCnt(SftimHn *hn) {
     int buf[2];
-    int v0 = *(int *)((char *)a0 + 0x1324);
+    int v0 = *(int *)((char *)hn + 0x1324);
     if (v0 != 0) {
         SFBUF_GetFlowCnt(v0, &buf[0], &buf[1]);
-        *(long long *)((char *)a0 + 0x988) = SFBUF_UpdateFlowCnt(*(long long *)((char *)a0 + 0x988), buf[0]);
+        *(long long *)((char *)hn + 0x988) =
+            SFBUF_UpdateFlowCnt(*(long long *)((char *)hn + 0x988), buf[0]);
     }
 }
 

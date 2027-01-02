@@ -1,5 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
-/* C++ for the vector operators, the return by value and mid-block declarations; C has none. */
+/* C++ for cVec's operators. As C, with helpers for them, 745 for 763 instructions. */
 /* 0x2E4280, slot 2 of the grid node's method table D_0044E300: builds the node's band. The start
  * and end points are two parts of the owner (7 and 8, or 13 and 14 when partSel is 1). The first
  * row of the ring profile, its second half moved out to the distance between them, is turned to
@@ -21,6 +21,17 @@ extern "C" {
 
 }
 #include "godhand/cVecOps.h"
+
+/* Part n of the owner, or 0. Our guess: cOmBase_childAtRange with its two returns as one. Retail
+ * has the result in $v0 and copies it to $v1 (0x2E42FC to 0x2E4304); with that helper, 755 for 763
+ * instructions. */
+static inline cParts *espGrid_part(const EspGridNode *self, int n)
+{
+    /* (cOmBase *): the owner is a model with parts here (partNum, children: 0x2E42E0, 0x2E42F4) */
+    cOmBase *b = (cOmBase *)self->anim.owner;
+
+    return (cOmBase_inRange(n, 0, b->partNum) & 0xFF) ? b->children[n] : 0;
+}
 
 /* A part's world position. */
 static inline cVecOp espGrid_partPos(cParts *c)
@@ -58,38 +69,30 @@ void func_002E4280(EspGridNode *self)
     cVecOp to;
     float m[4][4];
     cVecOp off;
-    /* The part a position is read from: looked up into part, then copied to c, each time. Retail
-     * copies $v0 to $v1 after every lookup (0x2E4304, 0x2E4374, 0x2E4434). With c alone, 759 for
-     * 763 instructions. (cOmBase *), here and below: the owner is a model with parts here (partNum
-     * at 0x2B4, children at 0x278: 0x2E42E0, 0x2E42F4). */
-    cParts *part;
     cParts *c;
 
     switch (self->partSel) {
     case 0:
     default:
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 7, 0);
-        c = part;
+        c = espGrid_part(self, 7);
         from = espGrid_partPos(c);
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 8, 0);
-        c = part;
+        c = espGrid_part(self, 8);
         to = espGrid_partPos(c);
         break;
     case 1:
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 13, 0);
-        c = part;
+        c = espGrid_part(self, 13);
         from = espGrid_partPos(c);
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 14, 0);
-        c = part;
+        c = espGrid_part(self, 14);
         to = espGrid_partPos(c);
         break;
     }
 
     cVec d;
     {
-        /* to - from, with the temporary's address in a pointer: retail forms it before to's
-         * (0x2E4468, 0x2E446C) and reads the difference back through it (0x2E4484), though it
-         * stores through $sp (0x2E4470, 0x2E4480). With operator-, 2 words differ (of 763). */
+        /* to - from. The pointer to the temporary is our guess: retail forms its address before
+         * to's (0x2E4468, 0x2E446C) and reads the difference back through it (0x2E4484), though
+         * it stores through $sp (0x2E4470, 0x2E4480). Without the pointer, 9 words differ (of
+         * 763). */
         cVec t;
         cVec *tp = &t;
 
@@ -119,23 +122,21 @@ void func_002E4280(EspGridNode *self)
         switch (self->partSel) {
         case 0:
         default:
-            part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 8, 0);
-            c = part;
+            c = espGrid_part(self, 8);
             from = espGrid_partPos(c);
             off.x = -0.05f;
             off.y = 0.0f;
             off.z = 0.0f;
-            cVec_applyMatrix(&off, cOmBase_childAtRange((cOmBase *)self->anim.owner, 10, 0)->mtx);
+            cVec_applyMatrix(&off, espGrid_part(self, 10)->mtx);
             to = off;
             break;
         case 1:
-            part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 14, 0);
-            c = part;
+            c = espGrid_part(self, 14);
             from = espGrid_partPos(c);
             off.x = 0.05f;
             off.y = 0.0f;
             off.z = 0.0f;
-            cVec_applyMatrix(&off, cOmBase_childAtRange((cOmBase *)self->anim.owner, 16, 0)->mtx);
+            cVec_applyMatrix(&off, espGrid_part(self, 16)->mtx);
             to = off;
             break;
         }
@@ -163,29 +164,25 @@ void func_002E4280(EspGridNode *self)
     switch (self->partSel) {
     case 0:
     default:
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 7, 0);
-        c = part;
+        c = espGrid_part(self, 7);
         vecAssign(self->ring[36], espGrid_partPos(c));
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 8, 0);
-        c = part;
+        c = espGrid_part(self, 8);
         vecAssign(self->ring[37], espGrid_partPos(c));
         off.x = -0.05f;
         off.y = 0.0f;
         off.z = 0.0f;
-        cVec_applyMatrix(&off, cOmBase_childAtRange((cOmBase *)self->anim.owner, 10, 0)->mtx);
+        cVec_applyMatrix(&off, espGrid_part(self, 10)->mtx);
         vecAssign(self->ring[38], off);
         break;
     case 1:
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 13, 0);
-        c = part;
+        c = espGrid_part(self, 13);
         vecAssign(self->ring[36], espGrid_partPos(c));
-        part = cOmBase_childAtRange((cOmBase *)self->anim.owner, 14, 0);
-        c = part;
+        c = espGrid_part(self, 14);
         vecAssign(self->ring[37], espGrid_partPos(c));
         off.x = 0.05f;
         off.y = 0.0f;
         off.z = 0.0f;
-        cVec_applyMatrix(&off, cOmBase_childAtRange((cOmBase *)self->anim.owner, 16, 0)->mtx);
+        cVec_applyMatrix(&off, espGrid_part(self, 16)->mtx);
         vecAssign(self->ring[38], off);
         break;
     }

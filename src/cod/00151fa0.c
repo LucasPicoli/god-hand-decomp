@@ -4,20 +4,6 @@
 #include "godhand/texBank.h"
 #include "godhand/tim2.h"
 
-/* Point the TEX0 value t at an image at tbp, bw wide, and a CLUT at cbp. The helper is our guess:
- * the same steps are in func_00151990. */
-static __inline__ void setTex0(GsTex0 *t, unsigned int tbp, int bw, unsigned int cbp)
-{
-    t->TBP0 = tbp;
-    t->TBW = bw;
-    t->TCC = 1;
-    t->CPSM = GS_PSM_CT32;
-    t->CSM = 0;
-    t->CSA = 0;
-    t->CLD = 1;
-    t->CBP = cbp;
-}
-
 /* Loads the pack's pictures into the texture bank: queues the upload of their one image to *tbpp,
  * then adds each picture's TEX0 to the table and queues the upload of its CLUT, 16x16 for an
  * 8-bit picture and 8x8 for the others. Moves *tbpp and *cbpp past what is queued. The format in
@@ -60,7 +46,7 @@ void func_00151FA0(TexBankData *bank, Tim2Pack *pack, unsigned int *tbpp, unsign
         t = pic->tex0;
         t.PSM = psm;
         pic->tex0 = t;
-        setTex0(&t, tbp, Tim2CalcBufWidth(psm, pic->width), cbp);
+        TexBank_setTex0(&t, tbp, Tim2CalcBufWidth(psm, pic->width), cbp);
         clut = next;
         next += pic->clutSize;
         if (pic->imageType == 5) {

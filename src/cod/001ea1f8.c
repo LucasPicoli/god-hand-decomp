@@ -8,35 +8,20 @@
 
 #define DOGRACE_BET_STEP    500     /* gold per bet step (0x1EA5BC to 0x1EA648) */
 
-/* The helpers are our guess. Each tests the dog's object itself (0x1EA27C, 0x1EA2B0, 0x1EA2D8,
- * 0x1EA2F4 and 0x1EA320). */
+/* The helpers are our guess. */
 
-static __inline__ void DogRaceDog_setPos(DogRaceDog *dog, const cVec *pos)
+/* Whether the cursor is on dog i. With the test in place, 2 words differ (of 398): the mask of
+ * cOm71_clearShown is then set before the second address (0x1EA268, 0x1EA26C). */
+static __inline__ unsigned char DogRace_isSel(const DogRace *self, int i)
 {
-    if (dog->obj != 0) {
-        cVec_copy3(dog->obj->base.pos, pos);
-    }
-}
-
-static __inline__ void DogRaceDog_setRot(DogRaceDog *dog, const cVec *rot)
-{
-    if (dog->obj != 0) {
-        cVec_copy3(&dog->obj->base.rot, rot);
-    }
-}
-
-static __inline__ void DogRaceDog_setFlag4(DogRaceDog *dog)
-{
-    if (dog->obj != 0) {
-        dog->obj->flags |= COM71_F_BIT2;
-    }
+    return i == self->sel;
 }
 
 static __inline__ void cOm71_clearShown(cOm71 *obj)
 {
     if (obj != 0) {
-        /* unsigned: retail builds the mask with lui and ori (0x1EA254, 0x1EA26C). */
-        /* (unsigned int), here and below: without it 14 words differ (of 398) */
+        /* (unsigned int): retail builds the mask with lui and ori (0x1EA254, 0x1EA26C). Without it
+         * 14 words differ (of 398). */
         obj->base.objFlags &= ~(unsigned int)CMODEL_F_SHOWN;
     }
 }
@@ -69,7 +54,6 @@ void func_001EA1F8(DogRace *self)
     const cVec *org;
     const cVec *rot0;
     DogRaceDog *dog;
-    DogRaceDog *q;
     GameSys *sys;
     GameWork *gw;
 
@@ -80,28 +64,25 @@ void func_001EA1F8(DogRace *self)
          * copies, 3 words differ */
         org = &D_005681E0;
         rot0 = &D_005681F0;
-        /* Odd: a second pointer over the dogs, for the last line. Retail sets it from the first one
-         * before the mask (0x1EA268, 0x1EA26C) and steps both (0x1EA33C, 0x1EA340). With
-         * self->dog[i] in the last line and dog set before i, 2 words differ. */
-        for (i = 0, q = dog = self->dog; i < DOGRACE_DOG_NUM; i++, q++, dog++) {
+        for (dog = self->dog, i = 0; i < DOGRACE_DOG_NUM; i++, dog++) {
             CVEC_COPY(v, org);
             DogRaceDog_setPos(dog, &v);
             CVEC_COPY(v, rot0);
             DogRaceDog_setRot(dog, &v);
             cOm71_waitMotion(dog->obj);
-            if (i == self->sel) {
+            if (DogRace_isSel(self, i)) {
                 cOm71_clearShown(dog->obj);
             } else {
                 cOm71_setShown(dog->obj);
             }
             DogRaceDog_setFlag4(dog);
-            q->obj->flags |= COM71_F_NO_NULL_SPEED;
+            self->dog[i].obj->flags |= COM71_F_NO_NULL_SPEED;
         }
         classFADE_start(&D_00747470, 0, 10, 0, 0xFF000000, 0, 15);
         self->phase++;
         break;
     case 1:
-        if ((D_00747470.state >> 2) & 1) {
+        if ((D_00747470.state >> FADE_STATE_DONE_BIT) & 1) {
             self->phase++;
         }
         break;
@@ -138,8 +119,7 @@ void func_001EA1F8(DogRace *self)
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_MOVE, -1, -1, 0, 0);
         } else {
             if (gw->trg & MENU_KEY_OK) {
-                /* (char *), here and below: as DogRace.h declares the methods. */
-                func_001ED178((char *)&self->result, 1);
+                func_001ED178(&self->result, 1);
                 cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_OK, -1, -1, 0, 0);
                 self->phase += 2;
             } else if (gw->trg & MENU_KEY_BACK) {
@@ -150,7 +130,7 @@ void func_001EA1F8(DogRace *self)
         }
         break;
     case 3:
-        if ((D_00747470.state >> 2) & 1) {
+        if ((D_00747470.state >> FADE_STATE_DONE_BIT) & 1) {
             self->phase = 0;
             self->step = 3;
             self->unk0C = 0;
@@ -188,12 +168,12 @@ void func_001EA1F8(DogRace *self)
             CustomID_setArrowDisp(&self->result, 0);
             func_001ED490(&self->result, cCoreSave_getGold(&D_00569B70));
             cSnd_SeCall_2CB8A0(&D_005FEE00, 0, MENU_SE_BACK, -1, -1, 0, 0);
-            func_001ED178((char *)&self->result, 0);    /* it takes bytes */
+            func_001ED178(&self->result, 0);
             self->phase -= 2;
         }
         break;
     case 5:
-        if ((D_00747470.state >> 2) & 1) {
+        if ((D_00747470.state >> FADE_STATE_DONE_BIT) & 1) {
             self->phase = 0;
             self->step = 1;
             self->unk0C = 0;
@@ -201,5 +181,5 @@ void func_001EA1F8(DogRace *self)
         break;
     }
     func_001ECBF0(&self->result);
-    func_001ECC48((char *)&self->result);   /* it takes bytes */
+    func_001ECC48(&self->result);
 }

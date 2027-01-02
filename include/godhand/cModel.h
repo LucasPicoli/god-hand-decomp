@@ -67,7 +67,12 @@ typedef struct cBox {
 
 /* Bits of cModelNode.dispFlags (0x380). */
 #define CMODEL_NODE_HIDE    0x00000001  /* node is not drawn */
+#define CMODEL_NODE_NO_FOG  0x00000010  /* the vertex GIF tags leave PRIM's FGE clear (0x155904) */
 #define CMODEL_NODE_BACK    0x01000000  /* node draws in the back layer */
+#define CMODEL_NODE_VTX16   0x01000000  /* the same bit in func_00155800: positions are V4-16, not
+                                         * V4-32 (0x155964, 0x155A30) */
+#define CMODEL_NODE_TEX_BY_NAME 0x02000000 /* func_00148D30 finds textures by entry name
+                                         * (0x148D74) */
 #define CMODEL_NODE_ALPHA   0x20000000  /* node blends with the model alpha */
 #define CMODEL_NODE_SPECIAL 0x40000000  /* node uses the special draw path */
 #define CMODEL_NODE_SORTED  0x00004080  /* node picks draw kind 2 on a per-node model */
@@ -153,12 +158,14 @@ typedef struct cModelNodeConst {
 
 union PktQw;
 
+#define CMODEL_NODE_REC_MAX 16          /* records a node has room for (0x154C8C, 0x155564) */
+
 /* One mesh of the model's mesh list. A node holds two draw packets, one per
  * frame parity, then its state. */
 typedef struct cModelNode {
     char packet[2][0xB0];               /* 0x000 draw packet, index = frame parity */
     cModelNodeConst vuConst[2];         /* 0x160 index = frame parity */
-    union PktQw *recPkt[2][16];         /* 0x300 packet of each record, by frame parity */
+    union PktQw *recPkt[2][CMODEL_NODE_REC_MAX]; /* 0x300 packet of each record, by frame parity */
     unsigned int dispFlags;             /* 0x380 CMODEL_NODE_* */
     unsigned char texBank;              /* 0x384 first texture of the node's records */
     unsigned char recNum;               /* 0x385 data->recNum at setup */
@@ -359,7 +366,7 @@ static __inline__ int cParts_has(cParts *p, int mask)
     struct cParts **children;           /* 0x278 */ \
     float blend;                        /* 0x27C */ \
     char *script;                       /* 0x280 the model script header */ \
-    int texSet;                         /* 0x284 */ \
+    void *texSet;                       /* 0x284 */ \
     int unk288; \
     char *extraPacket[2][2];            /* 0x28C [kind][frame parity] */ \
     char *extraPacketB[2][2];           /* 0x29C [kind][frame parity] */ \

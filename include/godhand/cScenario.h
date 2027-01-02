@@ -137,6 +137,7 @@ void cScenario_runRoomExitFunc(cScenario *self);
 int cScenario_checkEnd(cScenario *self);
 void cScenario_endTask(void);
 void cScenario_setOmSuspend(cScenario *self, int suspend);
+/* long, as the answer of func_002BED08 (cRoomSave.h), which they ask. */
 long cScenario_isOmBreak(cScenario *self, struct cOmBase *om);
 long cScenario_isOmBreak_2C5168(cScenario *self, const char *name);
 long cScenario_isOmBreak_2C51E8(cScenario *self, long name);

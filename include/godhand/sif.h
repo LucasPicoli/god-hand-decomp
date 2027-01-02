@@ -40,12 +40,19 @@ typedef struct sceSifCmdHdr {
 #define SIF_CMD_M_WBDC  0x04            /* write the data back from the data cache first */
 
 /* System command numbers. */
+#define SIF_CMD_CHANGE_SADDR 0x80000000 /* tell the IOP where the EE's buffer is */
 #define SIF_CMD_INIT_CMD   0x80000002
 #define SIF_CMD_RPC_END    0x80000008
 #define SIF_CMD_RPC_BIND   0x80000009
 #define SIF_CMD_RPC_CALL   0x8000000A
 #define SIF_CMD_RPC_RDATA  0x8000000C
 
+/* Registers of SifGetReg and SifSetReg: two hardware ones, then the kernel's own. */
+#define SIF_REG_SUBADDR     2           /* the IOP's command buffer, until the EE has stored it */
+#define SIF_REG_SMFLAG      4           /* the IOP's status bits */
+#define SIF_STAT_CMDINIT    0x20000     /* of SIF_REG_SMFLAG: the IOP side can take commands */
+#define SIF_SYSREG_SUBADDR  0x80000000  /* the IOP's command buffer */
+#define SIF_SYSREG_MAINADDR 0x80000001  /* the EE's command data */
 #define SIF_SYSREG_RPCINIT 0x80000002   /* set once the IOP side of the RPC is up */
 
 #define SIF_RPC_TABLE_LEN  32           /* entries in each RPC packet table */

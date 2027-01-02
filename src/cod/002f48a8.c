@@ -14,20 +14,6 @@
 extern int setMotionInfo(void *self, void *motion, char *motionEnd, unsigned int start,
                          float rate, float blend, int flags);
 
-static inline int linkOn(FxModelNode *self)
-{
-    cObjLink *q = self->link;
-    if (q) {
-        if (q->owner->objFlags >= 0) {
-            if (func_00307118(q) == 1)
-                return 1;
-        } else {
-            self->link = 0;
-        }
-    }
-    return 0;
-}
-
 __attribute__((section(".text.cObjBlend_stepBlendAndSync")))
 void cObjBlend_stepBlendAndSync(FxModelNode *self)
 {
@@ -74,7 +60,7 @@ void cObjBlend_stepBlendAndSync(FxModelNode *self)
         int a = self->fadeLen;
         scale = (float)(a - self->fadePos) / (float)a;
     }
-    if (linkOn(self) == 1) {
+    if (cObjLink_isOn(&self->link) == 1) {
         q = self->link;
         if ((q->flags >> LINK_FADE_BIT) & 1)
             scale *= q->factor;

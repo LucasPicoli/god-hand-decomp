@@ -48,38 +48,36 @@ ret:
 
 __attribute__((section(".text.func_002ABC30")))
 void func_002ABC30(cIDBaseObj *self, cIDBaseEnt *ent) {
-    /* (char *): read by offset; 0x9C is cIDBaseEnt.pathLen and 0xA2 jit[1], 0x6E below pathNum */
-    char *p = (char *)ent;
-    char *q = *(char **)(p + 0x1C);
-    int n0 = *(short *)(q + 0x6C);
-    int n2 = *(short *)(q + 0x6E);
+    cIDBaseSrc *src = ent->src;
+    int n0 = src->unk6C;
+    int n2 = src->pathNum;
     int cnt;
     float *v;
-    *(short *)(p + 0xA2) = 0;
-    if (*(signed char *)(q + 0x5D) == 0) {
+    ent->jit[1] = 0;
+    if (src->unk5D == 0) {
         int ok = (n0 >= 2 && n2 >= 2);
         int bad = ok ^ 1;
         if (bad)
-            *(int *)(p + 0x2C) = *(int *)(p + 0x2C) | 0x2000;
+            ent->flags = ent->flags | 0x2000;
         else
-            *(int *)(p + 0x2C) = *(int *)(p + 0x2C) & ~0x2000;
+            ent->flags = ent->flags & ~0x2000;
     }
     cnt = n2 - 3;
-    *(float *)(p + 0x9C) = 0.0f;
+    ent->pathLen = 0.0f;
     if (cnt > 0) {
-        v = *(float **)p;
+        v = (float *)ent->part[0]; /* read as plain floats below */
         do {
             float dx = __builtin_fabsf(v[2] - v[4]);
             float dy = __builtin_fabsf(v[3] - v[5]);
             float t;
             float s = __builtin_sqrtf(dx * dx + dy * dy);
             do { } while (0);
-            t = *(float *)(p + 0x9C);
+            t = ent->pathLen;
             do { } while (0);
             v += 2;
             cnt--;
             do { } while (0);
-            *(float *)(p + 0x9C) = t + s;
+            ent->pathLen = t + s;
         } while (cnt != 0);
     }
 }

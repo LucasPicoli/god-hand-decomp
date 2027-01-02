@@ -5,8 +5,10 @@
 #include "godhand/drawPrim.h"
 #include "godhand/gameWork.h"
 
-/* Test the n triangles listed from tri on. */
-static __inline__ void cGrid_testRun(cCollisionScroll *self, unsigned short *tri, unsigned int n)
+/* Test the n triangles listed from tri on with the ball (jal at 0x1324D8); cGrid_testRun in
+ * 0012ed60.cc calls func_0012F750 instead. */
+static __inline__ void cGrid_testBallRun(cCollisionScroll *self, unsigned short *tri,
+                                         unsigned int n)
 {
     while (n-- != 0) {
         cCollisionScroll_testBallTri(self, *tri++);
@@ -72,16 +74,16 @@ int cCollisionScroll_searchBall(cCollisionScroll *self, struct cGameObj *id, cVe
                     }
                     list = &self->index[cell->first];
                     if (self->mask & 1) {
-                        cGrid_testRun(self, list, cell->count[0]);
+                        cGrid_testBallRun(self, list, cell->count[0]);
                     }
                     if (self->mask & 2) {
-                        cGrid_testRun(self, cGrid_runAt(list, cell->count[0]), cell->count[1]);
+                        cGrid_testBallRun(self, cGrid_runAt(list, cell->count[0]), cell->count[1]);
                     }
                     if (self->mask & 4) {
-                        cGrid_testRun(self,
-                                      cGrid_runAt(cGrid_runAt(list, cell->count[0]),
-                                                  cell->count[1]),
-                                      cell->count[2]);
+                        cGrid_testBallRun(self,
+                                          cGrid_runAt(cGrid_runAt(list, cell->count[0]),
+                                                      cell->count[1]),
+                                          cell->count[2]);
                     }
                 }
             }

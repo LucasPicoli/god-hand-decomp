@@ -49,12 +49,6 @@
 
 extern void func_002EDF70(cFxTrail *self);
 
-/* Retail keeps the D_007474A0 base in a register. */
-static inline GameWork *game(void)
-{
-    return &D_007474A0;
-}
-
 /* sceVu0UnitMatrix, inlined: m = the identity. */
 static inline void unitMatrix(float (*m)[4])
 {
@@ -68,27 +62,13 @@ static inline void unitMatrix(float (*m)[4])
     VU0_SQC2(7, m, 0x0);
 }
 
-static inline FxTrailColor colorScale(FxTrailColor c, float k)
+static inline FxTrailColor colorScaled(FxTrailColor c, float k)
 {
     c.r *= k;
     c.g *= k;
     c.b *= k;
     c.a *= k;
     return c;
-}
-
-static inline int linkOn(cFxTrail *self)
-{
-    cObjLink *q = self->link;
-    if (q) {
-        if (q->owner->objFlags >= 0) {
-            if (func_00307118(q) == 1)
-                return 1;
-        } else {
-            self->link = 0;
-        }
-    }
-    return 0;
 }
 
 static inline void drawA(cFxTrail *self, float fade)
@@ -103,10 +83,12 @@ static inline void drawA(cFxTrail *self, float fade)
     n = self->segNum * 0x60;
     sz1 = n + 0x30;
     sz0 = n + 0xC0;
-    if (game()->frame & 1)
-        pk = self->wideA;
+    /* (char *): the packet is written by byte offset below. */
+    if (GameWork_get()->frame & 1)
+        pk = (char *)self->wideA;
     else
-        pk = self->wideB;
+        /* (char *): pk steps through either packet in bytes */
+        pk = (char *)self->wideB;
     {
         unsigned int qw = ((unsigned int)sz0 >> 4) - 1;
         PK32(pk, 8) = 0;
@@ -134,7 +116,7 @@ static inline void drawA(cFxTrail *self, float fade)
     else
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | (0xFF00L << 48) | 0x70;
     PK64(g, 0x78) = 0x4C;
-    col = colorScale(self->color, 128.0f);
+    col = colorScaled(self->color, 128.0f);
     lo = 0.0f;
     hi = 255.0f;
     if (col.r < lo) col.r = lo;
@@ -358,7 +340,7 @@ static inline void drawA(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080(&D_004A4128[texId].buf[GameWork_get()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;
@@ -408,10 +390,12 @@ static inline void drawB(cFxTrail *self, float fade)
     n = self->segNum << 6;
     sz1 = n + 0x30;
     sz0 = n + 0xC0;
-    if (game()->frame & 1)
-        pk = self->segA;
+    /* (char *): the packet is written by byte offset below. */
+    if (GameWork_get()->frame & 1)
+        pk = (char *)self->segA;
     else
-        pk = self->segB;
+        /* (char *): pk steps through either packet in bytes */
+        pk = (char *)self->segB;
     {
         unsigned int qw = ((unsigned int)sz0 >> 4) - 1;
         PK32(pk, 8) = 0;
@@ -439,7 +423,7 @@ static inline void drawB(cFxTrail *self, float fade)
     else
         PK64(g, 0x70) = ((long)(D_003C1180 / 64) << 16) | (0xFF00L << 48) | 0x70;
     PK64(g, 0x78) = 0x4C;
-    col = colorScale(self->color, 128.0f);
+    col = colorScaled(self->color, 128.0f);
     lo = 0.0f;
     hi = 255.0f;
     if (col.r < lo) col.r = lo;
@@ -666,7 +650,7 @@ static inline void drawB(cFxTrail *self, float fade)
         unsigned int fl;
         int k;
         char *t;
-        func_002D5080(&D_004A4128[texId].buf[game()->frame & 1], &texW, &texH);
+        func_002D5080(&D_004A4128[texId].buf[GameWork_get()->frame & 1], &texW, &texH);
         du = (float)(texW / self->cols) / (float)texW;
         fl = self->flags;
         dv = (float)(texH / self->rows) / (float)texH;
@@ -721,7 +705,7 @@ void func_002EC398(cFxTrail *self)
         int a = self->fadeLen;
         fade = (float)(a - self->fadePos) / (float)a;
     }
-    if (linkOn(self) == 1) {
+    if (cObjLink_isOn(&self->link) == 1) {
         q = self->link;
         if ((q->flags >> LINK_FADE_BIT) & 1)
             fade *= q->factor;

@@ -7,12 +7,6 @@
 #include "godhand/gameWork.h"
 #include "godhand/rand.h"
 
-/* Retail keeps the D_007474A0 base in a register; naming D_007474A0.room directly rebuilds it with lui on each read. */
-static inline GameWork *game(void)
-{
-    return &D_007474A0;
-}
-
 static inline void load_se(int id)
 {
     cDataManager_loadWait(&D_005864E0, id, &D_00754220, 1);
@@ -22,7 +16,7 @@ static inline void load_se(int id)
 __attribute__((section(".text.func_00294F70")))
 void func_00294F70(char *p)
 {
-    if (game()->room == 0x506)
+    if (GameWork_get()->room == 0x506)
         return;
     switch (*(int *)(p + 4)) {
     case 0x209:
@@ -35,7 +29,7 @@ void func_00294F70(char *p)
         load_se(0x223);
         return;
     }
-    switch (game()->room) {
+    switch (GameWork_get()->room) {
     case 0x801:
         load_se(0x220);
         break;
@@ -49,7 +43,9 @@ void func_00294F70(char *p)
         load_se(0x223);
         break;
     default:
-        if (((unsigned char *)&game()->room)[1] >= 5 && (Rnd() & 3) == 0 && cCoreSave_getGameLevel(&D_00569B70) >= 3)
+        /* (unsigned char *): the high byte of the room id */
+        if (((unsigned char *)&GameWork_get()->room)[1] >= 5 && (Rnd() & 3) == 0
+            && cCoreSave_getGameLevel(&D_00569B70) >= 3)
             load_se(0x223);
         else
             load_se(0x220);

@@ -63,7 +63,7 @@ void func_003029C0(espEmitter *self)
             }
             VU0_SQC2_VF0_MEM(&v, 0);
             func_00147C88(&v, m, 0);
-            func_002B6230((char *)self, &v.x);
+            func_002B6230(&self->base, &v);
             VU0_SQC2_VF0_MEM(rm, 0);
             ForwardVec3At30_147C60(rm, m[0]);
             cNode_setLocalTranslation(&self->base, rm);

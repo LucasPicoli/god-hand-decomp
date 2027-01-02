@@ -25,15 +25,6 @@ static __inline__ void cVec_setDiff(cVecOp &v, const cVec &a, const cVec &b)
     v = cVec_diff(a, b);
 }
 
-/* v through the matrix m, worked out in a copy of v (0x1C76A8 to 0x1C76C0). */
-static __inline__ cVecOp cVec_applied(const cVec &v, const float *m)
-{
-    cVecOp r(v);
-
-    sceVu0ApplyMatrix(&r, m, &r);
-    return r;
-}
-
 /* Unless COMSUB_F_HOLD_ROT is set, turn the entry by d, work out the object's matrices again, put
  * each part's offset from the entry through the entry's new matrix, which gives its new position,
  * and pass each actor among the parts that. */
@@ -47,28 +38,27 @@ static __inline__ void cOmSub_turnBy(cOmSub *self, const cVec &d)
         cVecOp rot;
         cVecOp cur;
 
-        /* (cGameObj *), here and below: cOmSub.h keeps the entry and the parts as void *. */
-        cVec_copy3(&cur, &((cGameObj *)self->ent)->rot);
+        cVec_copy3(&cur, &self->ent->rot);
         cVec_setSum(rot, cur, d);
         Adjust_theta_vec(&rot.x);
-        cVec_copy3(&((cGameObj *)self->ent)->rot, &rot);
-        /* (cModel *): cOmSub.h keeps the object as void *. */
+        cVec_copy3(&self->ent->rot, &rot);
+        /* (cModel *): a cObj starts with cModel's fields. */
         cModel_calcParts((cModel *)self->obj);
 
         cVecOp center;
 
-        ForwardVec3At30_147C60(&center, ((cGameObj *)self->ent)->mtx);
+        ForwardVec3At30_147C60(&center, self->ent->mtx);
         for (unsigned int i = 0; i < COMSUB_PART_COUNT; i++) {
-            cGameObj *part = (cGameObj *)self->part[i];
+            cGameObj *part = self->part[i];
 
             if (part != 0) {
                 cVecOp rel;
 
                 cVec_setDiff(rel, *part->pos, center);
                 /* (cVecOp *): a cVec written through its operator class. */
-                *(cVecOp *)part->pos = cVec_applied(rel, ((cGameObj *)self->ent)->mtx);
-                if (cGameObj_isActor((cGameObj *)self->part[i]) == 1) {
-                    cGameObj *obj = (cGameObj *)self->part[i];
+                *(cVecOp *)part->pos = cVec_applied(self->ent->mtx, rel);
+                if (cGameObj_isActor(self->part[i]) == 1) {
+                    cGameObj *obj = self->part[i];
 
                     /* (char *): the delta is in bytes. */
                     cGameObj_vt(obj)->setPos((char *)obj + cGameObj_vt(obj)->setPosDelta, obj->pos);
@@ -96,7 +86,7 @@ static __inline__ void cOmSub_turnTo(cOmSub *self, const cVec &r)
     if (self->ent != 0) {
         cVecOp d;
 
-        cVec_setDiff(d, r, ((cGameObj *)self->ent)->rot);
+        cVec_setDiff(d, r, self->ent->rot);
         cOmSub_turnBy(self, d);
     }
 }

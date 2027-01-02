@@ -2,6 +2,7 @@
 #ifndef GODHAND_TEXBANK_H
 #define GODHAND_TEXBANK_H
 
+#include "godhand/GsImageObj.h"
 #include "godhand/tim2.h"
 
 extern char D_004664A0[];               /* the bank */
@@ -113,9 +114,23 @@ int func_00150F68(ImageUpList *list, int src, int psm, int dbp, int dbw, int wid
 int func_00151168(ImageUpList *list, int src, int psm, int dbp, int dbw, int width, int height,
                   int mode, int kind);
 
+/* Point the TEX0 value t at an image at tbp, bw wide, and a CLUT at cbp. The helper is our guess:
+ * func_00151990 and func_00151FA0 take the same steps. */
+static __inline__ void TexBank_setTex0(GsTex0 *t, unsigned int tbp, int bw, unsigned int cbp)
+{
+    t->TBP0 = tbp;
+    t->TBW = bw;
+    t->TCC = 1;
+    t->CPSM = GS_PSM_CT32;
+    t->CSM = 0;
+    t->CSA = 0;
+    t->CLD = 1;
+    t->CBP = cbp;
+}
+
 /* Load a TIM2 file into the bank: every picture, or the one picture of a half-width file
  * (00151990.c). *tbpp and *cbpp are the next free GS blocks and move past what is queued. */
-void func_00151990(TexBankData *const bank, Tim2FileHdr *tim, unsigned int *tbpp,
+void func_00151990(TexBankData *bank, Tim2FileHdr *tim, unsigned int *tbpp,
                    unsigned int *cbpp, int type);
 void func_00151CC0(TexBankData *bank, Tim2FileHdr *tim, unsigned int *tbpp, unsigned int *cbpp,
                    int type);

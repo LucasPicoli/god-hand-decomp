@@ -31,7 +31,7 @@ int func_00319848(SideCheckObj *p)
         }
         if (p->st & 2) return 1;
         if (p->st & 0x10000) return 0;
-        /* cast: p is a model, as its box and matrix show (0x319920, 0x31992C) */
+        /* cast: p is a model, as its box and matrix show (0x319924, 0x31992C) */
         if (func_001F8AD8(&((cModel *)p)->box, ((cModel *)p)->mtx) != 0)
             return (D_00747A2C.unk00 & 0x04000000) > 0;
     }

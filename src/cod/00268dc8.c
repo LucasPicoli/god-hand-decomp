@@ -5,10 +5,6 @@
 #include "godhand/cObjBase.h"
 #include "godhand/effectPos.h"
 
-#define EM_FLAGS2_TEX_SWAP  0x04400000  /* emFlags2: either bit turns the texture exchange on */
-#define EM_FLAGS2_SWAP_FX   0x00800000  /* emFlags2: the swap effect is running */
-#define EM_FLAGS2_HAND2_OFF 0x00000200  /* emFlags2: the second hand's pose is not shown */
-
 /* Hide or show the mesh of a name, if the model has it. mesh is the function's variable. Macros: as
  * inline functions, 84 words differ (of 830). (cModel *): cEm00 starts with a cModel. */
 #define EM_MESH_HIDE(self, name)                                                    \
@@ -26,22 +22,11 @@
 #define EM_HAND_B_LO    0x40
 #define EM_HAND_B_HI    0x4000
 
-/* Show the meshes that go with the enemy's number and state.
- * - Numbers 0x20B, 0x260, 0x264, 0x265 and 0x26A: nothing.
- * - 0x256 and 0x27E: with a TEX_SWAP bit of emFlags2 set, the texture exchange, and once effect
- *   0xAE, 1 (0x256) or 0, 0x72 (0x27E); otherwise the exchange is off and KillEffect(1, 2) is
- *   called once.
- * - The six hand meshes (unk1774, unk1780) are hidden.
- * - 0x276 hides D_00445228 and goes on as 0x275: eleven meshes are hidden, then shown by
- *   emFlags2 (0x200; 0x80, else 0x100 with unk1869 counting up to four, else by 0x10000),
- *   and D_00445278 and D_00445280 are always shown.
- * - 0x223 sets eight meshes and returns; 0x242 to 0x244 show unk1774[1] and unk1780[1] and
- *   return.
- * - 0x252 hides four meshes; 0x256 and 0x27E hide D_004452C8 and D_004452D0.
- * - Then one mesh per hand is shown for its pose: the first hand unless emFlags2 has 0x80,
- *   0x100 or 0x10000, the second unless it has 0x200. unk17C3 picks which pair of seqFlags
- *   bits drives which hand. 0x252 also shows one mesh per pose (first hand: poses 0 and 1;
- *   second hand: 0 and 1). */
+/* Show the meshes that go with the enemy's number and state. Numbers 0x20B, 0x260, 0x264, 0x265 and
+ * 0x26A: nothing. 0x256 and 0x27E also run the texture swap and its effect by emFlags2. 0x223 and
+ * 0x242 to 0x244 return after their own meshes; the others then show one mesh per hand for its
+ * pose, the first hand unless emFlags2 has 0x80, 0x100 or 0x10000, the second unless it has
+ * CEM00_FLAG2_HAND2_OFF. unk17C3 picks which pair of seqFlags bits drives which hand. */
 __attribute__((section(".text.func_00268DC8")))
 void func_00268DC8(cEm00 *self)
 {
@@ -68,39 +53,39 @@ void func_00268DC8(cEm00 *self)
 
     switch (self->emNo) {
     case 0x256:
-        if (self->emFlags2 & EM_FLAGS2_TEX_SWAP) {
+        if (self->emFlags2 & CEM00_FLAG2_TEX_SWAP) {
             self->texFlags |= CMODEL_TEX_EXCHANGE;
-            /* (cModel *): cEm00 starts with cModel's fields. (void *), (cTexTable *): the
-             * texture set and the record's address are ints here */
-            cModel_setTextureExchange((cModel *)self, (void *)self->texSet,
+            /* (cModel *): cEm00 starts with cModel's fields. (cTexTable *): the
+             * record's address is an int here */
+            cModel_setTextureExchange((cModel *)self, self->texSet,
                                       (cTexTable *)EM_RES_REC(EM_RES(self), 0x84), 0);
-            if (!(self->emFlags2 & EM_FLAGS2_SWAP_FX)) {
-                self->emFlags2 |= EM_FLAGS2_SWAP_FX;
+            if (!(self->emFlags2 & CEM00_FLAG2_SWAP_FX)) {
+                self->emFlags2 |= CEM00_FLAG2_SWAP_FX;
                 /* (cObj *), here and below: cEm00 starts with a cObj */
                 SetEffect(0xAE, 1, (cObj *)self, &param, 1, EFFECT_FOLLOW_OWNER);
             }
         } else {
             self->texFlags &= ~CMODEL_TEX_EXCHANGE;
-            if (self->emFlags2 & EM_FLAGS2_SWAP_FX) {
-                self->emFlags2 &= ~EM_FLAGS2_SWAP_FX;
+            if (self->emFlags2 & CEM00_FLAG2_SWAP_FX) {
+                self->emFlags2 &= ~CEM00_FLAG2_SWAP_FX;
                 KillEffect(self, 1, 2);
             }
         }
         break;
     case 0x27E:
-        if (self->emFlags2 & EM_FLAGS2_TEX_SWAP) {
+        if (self->emFlags2 & CEM00_FLAG2_TEX_SWAP) {
             self->texFlags |= CMODEL_TEX_EXCHANGE;
-            /* (cModel *), (void *), (cTexTable *): as for 0x256 */
-            cModel_setTextureExchange((cModel *)self, (void *)self->texSet,
+            /* (cModel *), (cTexTable *): as for 0x256 */
+            cModel_setTextureExchange((cModel *)self, self->texSet,
                                       (cTexTable *)EM_RES_REC(EM_RES(self), 0x90), 0);
-            if (!(self->emFlags2 & EM_FLAGS2_SWAP_FX)) {
-                self->emFlags2 |= EM_FLAGS2_SWAP_FX;
+            if (!(self->emFlags2 & CEM00_FLAG2_SWAP_FX)) {
+                self->emFlags2 |= CEM00_FLAG2_SWAP_FX;
                 SetEffect(0, 0x72, (cObj *)self, &param, 1, EFFECT_FOLLOW_OWNER);
             }
         } else {
             self->texFlags &= ~CMODEL_TEX_EXCHANGE;
-            if (self->emFlags2 & EM_FLAGS2_SWAP_FX) {
-                self->emFlags2 &= ~EM_FLAGS2_SWAP_FX;
+            if (self->emFlags2 & CEM00_FLAG2_SWAP_FX) {
+                self->emFlags2 &= ~CEM00_FLAG2_SWAP_FX;
                 KillEffect(self, 1, 2);
             }
         }
@@ -136,7 +121,7 @@ void func_00268DC8(cEm00 *self)
         EM_MESH_HIDE(self, D_00445270);
         EM_MESH_HIDE(self, D_00445278);
         EM_MESH_HIDE(self, D_00445280);
-        if (self->emFlags2 & 0x200) {
+        if (self->emFlags2 & CEM00_FLAG2_HAND2_OFF) {
             EM_MESH_SHOW(self, D_00445228);
             EM_MESH_SHOW(self, D_00445268);
             EM_MESH_SHOW(self, D_00445270);
@@ -267,7 +252,7 @@ void func_00268DC8(cEm00 *self)
     }
 
     shown = 1;
-    if (self->emFlags2 & EM_FLAGS2_HAND2_OFF)
+    if (self->emFlags2 & CEM00_FLAG2_HAND2_OFF)
         shown = 0;
     if (shown) {
         pose = 0;

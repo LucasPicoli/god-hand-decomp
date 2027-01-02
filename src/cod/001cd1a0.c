@@ -12,17 +12,6 @@
 #include "godhand/player.h"
 #include "godhand/sceVu0.h"
 
-/* weapon ids with a stronger hit */
-#define SPIN_KIND_A        0x3B9
-#define SPIN_KIND_B        0x3BA
-
-/* Length of v. The helper is our guess, as in 001329c0.c: with the expression written at the call,
- * 65 words differ (of 386); retail forms &dir again for each use (0x1CD358, 0x1CD3C0, 0x1CD448). */
-static __inline__ float cVec_length(cVec *v)
-{
-    return __builtin_sqrtf(capVu0LengthSq(v));
-}
-
 /* A thrown weapon that rises while it closes in on the player, then falls. Step 0 turns it along
  * vel and sets 500 frames of life and 180 of rising. Step 1 spins child 0 by rate * 50 degrees and
  * moves the weapon toward the player's x and z, rate * 0.5 a frame, or puts it there when it is

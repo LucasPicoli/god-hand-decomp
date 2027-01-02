@@ -8,11 +8,10 @@ extern "C" {
 #include "godhand/mdlPkt.h"
 #include "godhand/sceVu0.h"
 
-#define REC_MAX  16         /* entries of a row of cModelNode.recPkt (0x154C8C) */
-
 /* Set node up for data of two or more parts: its constants to their defaults, and for each frame
  * parity the draw packet and, from q on, one packet per record (func_00154DA0), each one leading to
- * the next. Returns the quadword after the last, or 0 when there are more than REC_MAX records. */
+ * the next. Returns the quadword after the last, or 0 when there are more than
+ * CMODEL_NODE_REC_MAX records. */
 __attribute__((section(".text.func_00154A90")))
 PktQw *func_00154A90(cModelNode *node, PktQw *q, int unused)
 {
@@ -46,10 +45,10 @@ PktQw *func_00154A90(cModelNode *node, PktQw *q, int unused)
         vu->head.unk0C = 0x6C0C00C8;        /* UNPACK V4-32, 12 quadwords to 0xC8 */
 
         /* DMA cnt and VIF DIRECT of five quadwords: a GIF tag and four GS registers */
-        pk[1].s.lo = 0x10000005;
+        pk[1].s.lo = DMATAG_CNT | 5;
         pk[1].s.w8 = 0;
         pk[1].s.wC = 0x50000005;
-        pk[2].s.lo = 0x1000000000008004L;
+        pk[2].s.lo = GIFTAG_NREG1 | GIFTAG_EOP | 4;
         pk[2].s.w8 = GS_AD;
         pk[2].s.wC = 0;
         if (node->dispFlags & CMODEL_NODE_BLEND)
@@ -67,10 +66,10 @@ PktQw *func_00154A90(cModelNode *node, PktQw *q, int unused)
         pk[6].ad.data = 0;
         pk[6].ad.addr = GS_CLAMP_1;
 
-        pk[7].s.lo = 0x10000000;            /* two empty DMA cnt tags */
+        pk[7].s.lo = DMATAG_CNT;            /* two empty DMA cnt tags */
         pk[7].s.w8 = 0;
         pk[7].s.wC = 0;
-        pk[8].s.lo = 0x10000000;
+        pk[8].s.lo = DMATAG_CNT;
         pk[8].s.w8 = 0;
         pk[8].s.wC = 0;
         pk[9].s.lo = DMA_ADDR(q) | 0x50000000;  /* DMA call of the first record's packet */
@@ -82,7 +81,7 @@ PktQw *func_00154A90(cModelNode *node, PktQw *q, int unused)
         num = data.hdr->recNum;
         n = num & 0xFF;
         node->recNum = num;
-        if (n > REC_MAX)
+        if (n > CMODEL_NODE_REC_MAX)
             return 0;
         i = 0;
         do {

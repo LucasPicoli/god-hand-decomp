@@ -2,6 +2,9 @@
 #ifndef GODHAND_ANGLE_H
 #define GODHAND_ANGLE_H
 
+#define DEG_TO_RAD  0.017453292f
+#define RAD_TO_DEG  57.295776f
+
 /* Magnitude of a signed angle. The result goes through the local r: the
  * in-place `if (x < 0) x = -x` and the ternary load 0.0 and negate in other
  * registers (func_00115310). */
