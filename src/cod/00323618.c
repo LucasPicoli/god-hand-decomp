@@ -5,6 +5,7 @@
 #include "godhand/criCbTbl.h"
 #include "godhand/adxPly.h"
 #include "godhand/adxm.h"
+#include "godhand/pl2enc.h"
 
 extern int NoOp_33E6A8();
 extern int NoOp_33E6B0();
@@ -160,8 +161,6 @@ int func_0033A5D0(SjUni *sj, int id) {
     return r;
 }
 
-void *pl2enc_Create();
-
 __attribute__((section(".text.func_00340538")))
 void *func_00340538(int buf, int size) {
     int s0, s1;
@@ -169,7 +168,7 @@ void *func_00340538(int buf, int size) {
     s0 = buf;
     s1 = size;
     Forward33B658_3403C8();
-    r = pl2enc_Create(s0, s1);
+    r = pl2enc_Create((char *)s0, s1); /* buf arrives as an int */
     Forward33B670_3403E0();
     return r;
 }

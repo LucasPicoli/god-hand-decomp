@@ -7,8 +7,6 @@
 #include "godhand/cModel.h"
 #include "godhand/cEmManage.h"
 
-extern void LineObjB_checkWaterHit(cOmThrow *self);
-
 /* Flight phase. Step 0 faces the object along vel and gives it 90 frames. Step
  * 1 spins child 0, moves by vel and falls; on a hit it sits 0.3 above the hit
  * point and is handed to func_001C8DD8 (release its give, then die or call

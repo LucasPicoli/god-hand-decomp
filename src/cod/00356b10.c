@@ -63,7 +63,7 @@ int MPSDEC_DecHdMpeg1(char *hdr, char *buf, int len, int *nread, unsigned int *f
 
 /* Decodes the next picture into out->buf, sized from the frame setup in macroblocks. */
 __attribute__((section(".text.SFMPVP_DecodeFrmSj")))
-int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOut *out, SftimHn *hn)
+int SFMPVP_DecodeFrmSj(struct MpvHandle *dec, SjObj *sj, SfdOut *out, SftimHn *hn)
 {
     SfdWork *w;
     SfdVidBlock *vid;
@@ -75,7 +75,7 @@ int SFMPVP_DecodeFrmSj(void *obj, void *a1, SfdOut *out, SftimHn *hn)
     if (SFMPVP_IsSceMpegUsed(hn) == 0)
         return ReturnK_Neg1_369FB0();
     w = hn->mpv.work;
-    r = (int)func_00369FB8(obj, a1, out);
+    r = (int)func_00369FB8(dec, sj, out);
     vid = &w->vid;
     cfg = &w->cfg;
     viBufRestartDMA(&vid->vi);

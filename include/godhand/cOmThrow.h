@@ -21,7 +21,10 @@ typedef struct cOmThrow {
     char unk608[0x610 - 0x608];
     cVec vel;                           /* 0x610 x, y, z: throw velocity; (0, 0.065, 0) to fall */
     float life;                         /* 0x620 frames left: 90 or 15 */
-    char unk624[0x630 - 0x624];
+    char unk624[0x628 - 0x624];
+    float unk628;                       /* 0x628 frames before the flight starts to fall
+                                         * (func_001C8288, 0x1C8388) */
+    char unk62C[0x630 - 0x62C];
     cVec bodyAnchor;                    /* 0x630 x, y, z copied to the body's anchor */
     unsigned char unk640;               /* 0x640 1 once LineObjB_checkWaterHit finds water;
                                          * cleared by SetParent and SetThrow */
@@ -45,5 +48,8 @@ void cOmThrow_SetThrow(cOmThrow *self, const cVec *v);
  * die through cOmBase_dieCommon when unk640 is set, or call vtable entry 20 otherwise.
  * cOmThrow's own table holds the pure-virtual stub func_0031DE70 there. */
 void func_001C8DD8(cOmThrow *self);
+
+/* Notes in unk640 that the object is over water (0017d488.c). */
+void LineObjB_checkWaterHit(cOmThrow *self);
 
 #endif /* GODHAND_COMTHROW_H */

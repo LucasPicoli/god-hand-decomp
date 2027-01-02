@@ -95,6 +95,8 @@ void func_002DC5E0(void *arg);
 /* Offer the stamp on the enemy target while the player is up, free and not caught: button 0xA,
  * handler func_002DBCA0 (002dba00.c). */
 void SetActionStamp(struct cGameObj *target);
+/* Offer the bomb kick (002dba00.c). */
+void SetActionKickBomb(void);
 /* Offer what lies at pos while the player is up, free and not caught: button 7, or 8 when
  * func_002DB7E0(pos) is nonzero (002dba88.c). The handler is func_002DBE08 (func_002DBD40),
  * func_002DC078 (func_002DBFB0) or func_002DC1D0 (func_002DC108). */

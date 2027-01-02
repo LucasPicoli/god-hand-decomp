@@ -12,7 +12,6 @@
 #include "godhand/cEmManage.h"
 
 extern int func_002D3210(StreamBuf *rec);
-extern int func_001361A0(void *a0, void *hit);
 
 #define SE_BUS_VOICE 2
 #define SE_NO_GRUNT  0x13
@@ -130,7 +129,8 @@ int HitProbe_probeHitPoint(void *a0, void *a1, void *shape, void *a3, float *out
     VU0_SQC2_VF0(hit, 0);
     if (func_00135EC8(a0, a1, a3, shape, hit) == 0)
         return 0;
-    if (func_001361A0(shape, hit) == 0)
+    /* cast: hit is a vector held as four floats */
+    if (func_001361A0(shape, (cVec *)hit) == 0)
         return 0;
     if (out != 0 && out != hit) {
         out[0] = hit[0];

@@ -1,5 +1,6 @@
 /* include/godhand/fpu.h - single FPU instructions that have to stay where retail has them, and
- * fpu_truncNonNeg, built from two of them. */
+ * fpu_truncNonNeg, built from two of them. FPU_TRUNC and FPU_FRAC are two and three
+ * instructions, for the register retail fixes in them. */
 #ifndef GODHAND_FPU_H
 #define GODHAND_FPU_H
 
@@ -36,6 +37,21 @@ static __inline__ float fpu_absInPlace(float x)
  * (int)f converts into a second register. Move the bits out with FPU_MFC1. */
 #define FPU_CVT_W_S(dst, src) __asm__ volatile("cvt.w.s %0, %1" : "=f"(dst) : "f"(src))
 
+/* dst = src with its fraction cut off, converted there and back in the FPU with $f0 holding the
+ * int bits. Retail has cvt.w.s $f0, src then cvt.s.w dst, $f0 with dst the register src was in
+ * (0x14927C and 0x149280 in func_00149220); (float)(int) moves the bits through a GPR. $f0 in the
+ * text is retail's fixed register, as $f4 is in FPU_FROM_INT_F4. "memory": retail reads the field
+ * again after the conversion (0x149284). */
+#define FPU_TRUNC(dst, src) \
+    __asm__ volatile("cvt.w.s $f0, %1\n\tcvt.s.w %0, $f0" : "=f"(dst) : "f"(src) : "$f0", "memory")
+
+/* dst = src less its FPU_TRUNC, the truncated value left in $f0 (0x1574AC to 0x1574B4 in
+ * RoundFloat). The sub.s is in the asm because FPU_TRUNC cannot return in $f0, the register it
+ * clobbers: with FPU_TRUNC and a C subtraction, 2 words of RoundFloat differ (of 21). */
+#define FPU_FRAC(dst, src)                                                               \
+    __asm__ volatile("cvt.w.s $f0, %1\n\tcvt.s.w $f0, $f0\n\tsub.s %0, %1, $f0" : "=f"(dst) \
+                     : "f"(src) : "$f0")
+
 /* dst (int) = f, converted in its own register and then moved out, as one step: retail's pairs
  * cvt.w.s $f0, $f0; mfc1 in func_001FB1C0 (0x1FB228, 0x1FB22C and three more). f is changed. */
 #define FPU_TO_INT(dst, f) \
@@ -70,6 +86,15 @@ static __inline__ float fpu_absInPlace(float x)
 #define FPU_INC_IF_NE_S(n, a, b)                                                      \
     __asm__ volatile(".set push\n.set noreorder\nc.eq.s %1, %2\nnop\nbc1tl 1f\nnop\n" \
                      "addiu %0, %0, 1\n1:\n.set pop" : "+r"(n) : "f"(a), "f"(b))
+
+/* f with its fraction cut off, as a value (FPU_TRUNC). The helper is our guess. */
+static __inline__ float fpu_trunc(float f)
+{
+    float r;
+
+    FPU_TRUNC(r, f);
+    return r;
+}
 
 /* f truncated to an integer, 0 when f is negative. Retail converts in place, then moves the bits
  * out (cvt.w.s $f1, $f1 at 0x2D8094 in func_002D8070, then mfc1). Each caller's comment gives

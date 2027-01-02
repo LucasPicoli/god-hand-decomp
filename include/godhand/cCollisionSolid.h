@@ -237,6 +237,8 @@ int func_00135EC8(void *a0, void *a1, void *a2, void *a3, void *a4);
 /* func_00136458: 1 when the segment p0..p1 crosses triangle tri against its normal; the crossing
  * point goes to out when given. */
 int func_00136458(cVec *p0, cVec *p1, cVec *tri, cVec *out);
+/* 1 when p is inside the quad q[0..3], seen along its normal (001361a0.cc). */
+int func_001361A0(cVec *q, cVec *p);
 /* func_00135EC8 then func_001361A0: 1 when the segment a0..a1 crosses the quad shape, whose
  * normal is a3; the crossing point goes to out when given (001365b8.c). */
 int HitProbe_probeHitPoint(void *a0, void *a1, void *shape, void *a3, float *out);

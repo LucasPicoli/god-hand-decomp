@@ -46,10 +46,11 @@ __attribute__((section(".text.SJRBF_GetFlowCnt")))
 int SJRBF_GetFlowCnt(SjObj *sj, int lane, int kind){ SjRbf *rbf = (SjRbf *)sj; return rbf->flow[lane][kind]; }
 
 __attribute__((section(".text.MPV_GetDctCnt")))
-void MPV_GetDctCnt(char *a0, int *a1, int *a2){
-  int *p = (int *)(a0 + 0x78);
-  *a1 = p[6];
-  *a2 = p[7];
+void MPV_GetDctCnt(MpvHandle *dec, int *a, int *b) {
+    int *cnt = dec->cnt;
+
+    *a = cnt[6];
+    *b = cnt[7];
 }
 
 __attribute__((section(".text.adxb_DefAddWr")))

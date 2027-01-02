@@ -3,8 +3,6 @@
 
 /* sn-2.95.3-136 matched TU. */
 
-extern void func_00149220(cModelNode *node, float f);
-
 /* Scroll the texture of every mesh node by f. */
 __attribute__((section(".text.cModel_ScrollTexture")))
 void cModel_ScrollTexture(cModel *self, float f) {

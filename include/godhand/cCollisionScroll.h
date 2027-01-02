@@ -320,6 +320,9 @@ cCollisionScrollSolid *func_0012CF70(cCollisionScrollSolid *self, struct cGameOb
  * focus or the player's position, then method 2 of every body. */
 void ListOwner_updateFollowFocus(cCollisionScroll *self);
 
+/* Debug draw of the faces of the grid cell that holds pos (001325a0.cc). */
+void func_001325A0(cCollisionScroll *self, cVec *pos);
+
 extern void func_00133948(void *self, void *boxMin, void *boxMax);
 /* Nonzero when the bounds amin..amax and bmin..bmax overlap; self isn't read. */
 int func_00133408(cCollisionScroll *self, float *amin, float *amax, float *bmin, float *bmax);
