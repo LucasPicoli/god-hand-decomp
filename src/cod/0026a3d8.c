@@ -3,13 +3,6 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cModel.h"
 
-static inline cParts *getPart(cEm00 *self, int i)
-{
-    int frame[3];
-
-    return cOmBase_childAt((cOmBase *)self, frame, i);
-}
-
 /* Copies unk16FC to child parts 1 and 2 (their extraYaw, with CPARTS_EXTRA_YAW
  * set while it is nonzero), then scales it by 0.6 (by -0.6 for enemies 0x223,
  * 0x275 and 0x276) and clears it once it is within one degree of 0. */
@@ -19,7 +12,7 @@ void func_0026A3D8(cEm00 *self)
     cParts *child;
     float d;
 
-    child = getPart(self, 1);
+    child = cEm00_getPart(self, 1);
     if (child != 0) {
         if (self->unk16FC != 0.0f) {
             child->partFlags |= CPARTS_EXTRA_YAW;
@@ -29,7 +22,7 @@ void func_0026A3D8(cEm00 *self)
             child->partFlags &= ~CPARTS_EXTRA_YAW;
         }
     }
-    child = getPart(self, 2);
+    child = cEm00_getPart(self, 2);
     if (child != 0) {
         if (self->unk16FC != 0.0f) {
             child->partFlags |= CPARTS_EXTRA_YAW;

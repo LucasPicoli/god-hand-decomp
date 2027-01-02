@@ -7,6 +7,7 @@
 #include "godhand/cTaskWork.h"
 #include "godhand/cObjBaseFn.h"
 #include "godhand/gameWork.h"
+#include "godhand/cFxTrail.h"
 
 extern unsigned int D_00747A84[];
 extern void func_0();
@@ -14,7 +15,6 @@ extern void cMc_DllLoad(cMc *self, int pump);
 extern void func_002D5958(void *task, void *fn);
 extern void func_0030DA08(void);
 extern void cCamera__calcRotation(cVec *out, void *self, void *a, void *b);
-extern void ScrollObj_advanceScroll(void *self);
 
 /* Memory card task body: flag the system as busy (bit 31), load the card
  * module, run its stripped log hook, release it, clear the busy bit, hand the
@@ -95,21 +95,18 @@ typedef struct TrailObj {
     cVec *trail;                        /* 0x2BC */
 } TrailObj;
 
-#define TRAIL_HIDE_FLAG  0x1000000
-#define TRAIL_FAR        65520.0f
-
 __attribute__((section(".text.Trail_pushPosition")))
 void Trail_pushPosition(TrailObj *self)
 {
     cVec head;
     int i;
-    ScrollObj_advanceScroll(self);
+    ScrollObj_advanceScroll((cFxTrail *)self);  /* TrailObj is this unit's view of the trail */
     for (i = self->count - 1; i > 0; i--)
         cVec_copy3(&self->trail[i], &self->trail[i - 1]);
     StoreVecFromFieldB0_2B6160(&head, self);
     cVec_copy3(self->trail, &head);
-    if ((self->flags & TRAIL_HIDE_FLAG) == 0) {
+    if ((self->flags & FXTRAIL_USE_CAMERA) == 0) {
         for (i = 0; i < self->count - 1; i++)
-            self->trail[i].z = TRAIL_FAR;
+            self->trail[i].z = FXTRAIL_FAR_Z;
     }
 }

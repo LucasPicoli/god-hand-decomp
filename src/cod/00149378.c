@@ -12,6 +12,7 @@
 #include "godhand/cDamageUnit.h"
 #include "godhand/cModelFn.h"
 #include "godhand/espNodeFn.h"
+#include "godhand/cFxTrail.h"
 
 extern cBgmData *cSnd_GetBgmData(cSnd *self, int i);
 extern void cSeData_Update(void *se);
@@ -79,26 +80,20 @@ void EffObj_startEffectAtPos(cOmHitVolume *self)
     SetEffectPos(1, self->unk5EC, 0, &pos, 1.0f, -1);
 }
 
-typedef struct ScrollObj {
-    char unk000[0x2D8];
-    float scroll;                       /* 0x2D8 scroll position, wrapped into 0..1 */
-    float speed;                        /* 0x2DC scroll step per call */
-} ScrollObj;
-
 /* Run the base update, then advance the scroll position by its speed and wrap it into 0..1. */
 __attribute__((section(".text.ScrollObj_advanceScroll")))
-void ScrollObj_advanceScroll(ScrollObj *self)
+void ScrollObj_advanceScroll(cFxTrail *self)
 {
     float speed;
     func_002FBED0(self);
-    speed = self->speed;
+    speed = self->vStep;
     if (speed != 0.0f) {
-        self->scroll += speed;
-        if (self->scroll > 1.0f) {
-            self->scroll -= 1.0f;
+        self->vOfs += speed;
+        if (self->vOfs > 1.0f) {
+            self->vOfs -= 1.0f;
         }
-        if (self->scroll < 0.0f) {
-            self->scroll += 1.0f;
+        if (self->vOfs < 0.0f) {
+            self->vOfs += 1.0f;
         }
     }
 }

@@ -120,7 +120,7 @@ static __inline__ cParts *cOmBase_childAtIdx(cOmBase *b, int *frame, int idx)
     long in = 0;
 
     *frame = n = b->partNum;
-    if (idx >= 0) {
+    if (idx > -1) {   /* not >= 0: func_0026BEF0 is then 1792 for 1796 instructions */
         int below = idx < n;
 
         in = below;

@@ -18,7 +18,6 @@ typedef struct ObjFlags {
 
 extern void Pos_followGroundB(char *self);
 extern void cOmBase_dropTest(void *self);
-extern void func_002E7098(void *self);
 extern int func_002FB060(char *self);
 
 static inline int notGround(cObjGround *self)
