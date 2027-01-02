@@ -5,6 +5,7 @@
 extern "C" {
 
 #include "godhand/espSprite.h"
+#include "godhand/cFxTrail.h"
 #include "godhand/cCamManager.h"
 #include "godhand/cCamera.h"
 #include "godhand/cNode.h"
@@ -15,7 +16,6 @@ extern "C" {
 #include "godhand/sceVu0.h"
 
 #define QUAD_HEIGHT        10.0f
-#define QUAD_MARGIN        0x400        /* how far off the screen a point may be */
 
 /* Project the point (sx, sy) of the node's quad into vtx and write its Q. Returns 0 when it is
  * behind the camera or more than QUAD_MARGIN off the screen. */
@@ -28,7 +28,7 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
     float zOfs = 0.0f;
     float px, py;
 
-    if ((self->anim.u.flags & QUAD_WORLD) == 0) {
+    if ((self->anim.u.flags & FXTRAIL_USE_CAMERA) == 0) {
         MtxCopy(mtx, CallThenReturnPlusB0_002B6420_2B61B0(self));
         mtx[0] *= -0.1f;
         mtx[5] *= -0.1f;
@@ -92,10 +92,10 @@ int func_002EAAA8(EspSprtNode *self, float sx, float sy, EspQuadVtx *vtx, float 
 
     px = self->anim.pivotX;
     py = self->anim.pivotY;
-    if (self->anim.u.flags & QUAD_FLIP_X) {
+    if (self->anim.u.flags & FXTRAIL_FLIP_A) {
         px = 1.0f - px;
     }
-    if (self->anim.u.flags & QUAD_FLIP_Y) {
+    if (self->anim.u.flags & FXTRAIL_FLIP_B) {
         py = 1.0f - py;
     }
 

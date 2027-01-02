@@ -130,11 +130,11 @@ void func_002E1A08(EspShadeNode *self)
             int i;
 
             for (i = 0; i < 4; i++) {
-                r[i] = (cr * self->shade[i]);
-                g[i] = (cg * self->shade[i]);
-                b[i] = (cb * self->shade[i]);
+                r[i] = cr * self->shade[i];
+                g[i] = cg * self->shade[i];
+                b[i] = cb * self->shade[i];
                 if (self->shadeAlpha)
-                    a[i] = (ca * self->shade[i]);
+                    a[i] = ca * self->shade[i];
                 else
                     a[i] = ca;
             }
@@ -176,7 +176,7 @@ void func_002E1A08(EspShadeNode *self)
                 func_003002B0(&self->sprt.anim, p);
                 p++;
                 p = pktAd(p, GS_TEX0_1, func_00151368(D_004664A0, texId));
-                p = pktTag(p, (0x8000UL << 45) | GIFTAG_EOP | 0xC, GS_AD);
+                p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 0xC, GS_AD);
                 p = pktST(p, u0 * D_0061B7A8[0].f, v0 * D_0061B7A8[0].f);
                 p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(r[0], g[0], b[0], a[0], D_0061B7A8[0].u));
                 p = pktAd(p, GS_XYZ2,
@@ -193,7 +193,7 @@ void func_002E1A08(EspShadeNode *self)
                 p = pktAd(p, GS_RGBAQ, GS_SET_RGBAQ(r[3], g[3], b[3], a[3], D_0061B7A8[3].u));
                 p = pktAd(p, GS_XYZ2,
                           GS_SET_XYZ(D_0061B500[3].x, D_0061B500[3].y, D_0061B500[3].z >> 4));
-                p = pktTag(p, (0x8000UL << 45) | GIFTAG_EOP | 2, GS_AD);
+                p = pktTag(p, GIFTAG_NREG1 | GIFTAG_EOP | 2, GS_AD);
                 p = pktAd(p, GS_ZBUF_1, GS_SET_ZBUF(0xF8, GS_PSM_Z16S, 0));
                 pktAd(p, GS_FRAME_1, GS_SET_FRAME(0x70, D_003C1180 / 64, 0, 0));
                 func_002FF748(&self->sprt.anim, depth, pk, 0);

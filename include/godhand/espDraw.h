@@ -20,8 +20,8 @@ static inline FxTrailColor colorScale(FxTrailColor c, float k)
     return c;
 }
 
-/* Flags bit 7: the owner's alpha is not applied. Retail shifts the flags as a 64-bit value in both
- * tests (dsrl, 0x2F3508 and 0x2F3AE4). */
+/* Flags bit 7: the owner's alpha is not applied. 64-bit because retail shifts the flags with dsrl
+ * in all five draw methods that test it (0x2E1A78, 0x2E519C, 0x2EAFE4, 0x2F3508, 0x2FF158). */
 static inline unsigned long noOwnerAlpha(unsigned long flags)
 {
     return (flags >> 7) & 1;
