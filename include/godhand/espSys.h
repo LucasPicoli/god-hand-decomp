@@ -92,6 +92,7 @@ extern void func_00307060(espMemPool *self);
 /* A frame-driven effect steps its frame timer each tick, by one or through
  * the clock function func_002FA350, and runs its indexed update when the
  * frame index reaches the end. */
+#define ESP_DATA_WRITE_ALPHA 0x1000     /* espSpawn.flags: the draw writes alpha too (0x2FF280) */
 #define ESP_DATA_PAUSE   0x2000         /* espSpawn.flags: nodes ignore ESP_ANIM_CLOCK (0x2FD1C0) */
 #define ESP_DATA_SWING   0x200000       /* espSpawn.flags: the node swings (EspSwingNode_move) */
 #define ESP_DATA_SWING_KEEP 0x100000    /* offset and swing are not taken back first */

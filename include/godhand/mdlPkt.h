@@ -26,6 +26,17 @@ typedef union PktQw {
     } rgbaq;
 } PktQw;
 
+/* Write one A+D qword: data, then the GS register address. It stores through a 64-bit pointer, so
+ * the compiler keeps a later load of a global after the store (0x2E2210 and 0x2E2214 in
+ * func_002E1A08). The name is ours. */
+static inline void PktQw_setAd(PktQw *p, unsigned long data, unsigned long reg)
+{
+    unsigned long *d = &p->ad.data;
+
+    d[0] = data;
+    d[1] = reg;
+}
+
 /* A DMA tag's ADDR field (its upper word): the physical address of p. */
 #define DMA_ADDR(p)  ((unsigned long)((unsigned int)(p) & 0x0FFFFFFF) << 32)
 

@@ -14,23 +14,8 @@ extern "C" {
 #include "godhand/mtx.h"
 #include "godhand/sceVu0.h"
 
-/* Bits of the node's flags read here. The names are ours. */
-#define QUAD_WORLD         0x01000000   /* placed in the world; else on the screen */
-#define QUAD_FACE_CAMERA   0x80000000   /* with the next two: turned to the camera both ways */
-#define QUAD_FACE_YAW      0x40000000   /* alone: turned to it, but stays upright */
-#define QUAD_FACE_PITCH    0x20000000
-#define QUAD_FLIP_X        0x10000000
-#define QUAD_FLIP_Y        0x08000000
-
 #define QUAD_HEIGHT        10.0f
 #define QUAD_MARGIN        0x400        /* how far off the screen a point may be */
-
-/* One flag bit. Retail tests the three face bits one at a time (0x2EABBC, 0x2EABC4, 0x2EABD0).
- * The helper is our guess; with the tests written out, 300 for 306 instructions. */
-static inline unsigned int quadFlag(const EspSprtNode *node, unsigned int bit)
-{
-    return node->anim.u.flags & bit;
-}
 
 /* Project the point (sx, sy) of the node's quad into vtx and write its Q. Returns 0 when it is
  * behind the camera or more than QUAD_MARGIN off the screen. */

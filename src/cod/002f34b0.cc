@@ -3,6 +3,7 @@
 extern "C" {
 
 #include "godhand/espSprite.h"
+#include "godhand/espDraw.h"
 #include "godhand/cFxTrail.h"
 #include "godhand/cObjGround.h"
 #include "godhand/cVec.h"
@@ -13,53 +14,6 @@ extern "C" {
 #include "godhand/mdlPkt.h"
 #include "godhand/drawQueue.h"
 #include "godhand/texBank.h"
-
-/* c with every component times k. The name is our guess. */
-static inline FxTrailColor colorScale(FxTrailColor c, float k)
-{
-    c.r *= k;
-    c.g *= k;
-    c.b *= k;
-    c.a *= k;
-    return c;
-}
-
-/* Flags bit 7: the owner's alpha is not applied. Retail shifts the flags as a 64-bit value in both
- * tests (dsrl, 0x2F3508 and 0x2F3AE4). The helper is our guess. */
-static inline unsigned long noOwnerAlpha(unsigned long flags)
-{
-    return (flags >> 7) & 1;
-}
-
-/* Holds every component of c in [lo, hi]. The name is our guess. */
-static inline void clampColor(FxTrailColor &c, float lo, float hi)
-{
-    if (c.r < lo) c.r = lo;
-    if (c.g < lo) c.g = lo;
-    if (c.b < lo) c.b = lo;
-    if (c.a < lo) c.a = lo;
-    if (c.r > hi) c.r = hi;
-    if (c.g > hi) c.g = hi;
-    if (c.b > hi) c.b = hi;
-    if (c.a > hi) c.a = hi;
-}
-
-/* 1 when the node has a link to use; a link whose owner is gone is dropped. The name is our
- * guess. */
-static inline int linkOn(EspAnim *self)
-{
-    cObjLink *link = self->link;
-
-    if (link) {
-        if (link->owner->objFlags >= 0) {
-            if (func_00307118(link) == 1)
-                return 1;
-        } else {
-            self->link = 0;
-        }
-    }
-    return 0;
-}
 
 /* The draw method of the effect sprite node: fades it by depth, age, link and owner, and queues
  * one GS triangle strip of four textured corners. */

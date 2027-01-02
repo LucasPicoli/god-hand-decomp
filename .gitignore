@@ -89,6 +89,8 @@
 !/flake.nix
 !include/.gitkeep
 !include/godhand/cCoreSave.h
+!include/godhand/espDraw.h
+!include/godhand/espGrid.h
 !include/godhand/espSprite.h
 !include/godhand/texBank.h
 !include/godhand/cFilterTag.h
@@ -4721,9 +4723,13 @@
 !src/cod/002a6da8.c
 !src/cod/002e2e00.cc
 !src/cod/002e6868.c
+!src/cod/002e1a08.cc
+!src/cod/002e4e70.cc
+!src/cod/002eaf70.cc
 !src/cod/002e7098.cc
 !src/cod/002f6740.cc
 !src/cod/002f7918.cc
+!src/cod/002fec38.cc
 !src/cod/00305c20.c
 !src/cod/00305e88.c
 !src/cod/00306528.c
