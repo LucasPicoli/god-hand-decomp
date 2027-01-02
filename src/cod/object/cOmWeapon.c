@@ -7,15 +7,6 @@
 
 extern void func_001CF3A8(void *a0);
 
-static inline void cpy3(float *d, float *s)
-{
-    if (d != s) {
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = s[2];
-    }
-}
-
 /* Attach the weapon to slot idx of a fighter: pin its collision body to the fighter's body part, copy the hold offsets and start the held state. */
 __attribute__((section(".text.cOmWeapon_setParent")))
 void cOmWeapon_setParent(cOmWeapon *self, cGameObj *par, unsigned int idx, const cVec *heldPos, const cVec *heldRot)

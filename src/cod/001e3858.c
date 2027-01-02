@@ -44,7 +44,6 @@ void StreamBuf_startRead(StreamBuf *self, int slot)
     self->flags |= 2;
 }
 
-/* parked, 6 variants: 79/81 words (97.5%), insn delta 0, REG 2, VERDICT register-colouring-only. Residue: the level < 3 test lands in v0, retail uses v1 (the actor id register). Wrapper block, unsigned copy of level, inverted rate test and swapped arm order left it at 79/81 or worse. Signature is (model, unused int, level, float rate): level rides a2 because the float takes f12. */
 /* Show the right meshes of a boss model for its damage level: actors 0x625 and 0x627 hide their base mesh and from level 3 swap two meshes (by `rate` at level 3 exactly, always above); actor 0x626 swaps two meshes from level 2. */
 
 

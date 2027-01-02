@@ -14,14 +14,6 @@ extern void ClearActiveSlot_147188(void *);
 /* Set up a door object: 1 life (0x548, 0x54A), a 2.5 by 3.7 by 0.2 box kept
  * at 0x610, its collision object, a body at 0x650 and flag bit 1 in 0x5B8.
  * Returns 1. */
-
-
-
-
-
-
-#define DOOR_FLAG_BOX  0x2
-
 __attribute__((section(".text.DoorObj_construct")))
 int DoorObj_construct(DoorObj *self) {
     float f[8];

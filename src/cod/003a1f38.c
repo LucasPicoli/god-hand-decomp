@@ -17,30 +17,7 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMath.h"
 
-/* MATCH (exact), 1288 B.  Wave 23 lane G, 2026-09-07.
- * newlib libm wf_pow.c -- powf.  Donor: sce_crt_libm/wf_pow.o.
- *
- *   compiler:         ee-2.9-991111
- *   assembler:        ee (default)
- *   fp_hazard_rules:  "libm-mtc1"
- *
- *   python3 .private/scripts/score_candidate.py func_003A1F38 <this file> \
- *           --compiler ee-2.9-991111 --fp-hazard-rules libm-mtc1
- *   -> MATCH (exact)
- *
- * TWO changes from worker D3's parked body.
- *  1. The wrapper.  `_libm_compare_slot_is_empty` now reads the slot state
- *     ee-as produces, so `libm`'s empty-slot half fires at retail insn 62
- *     (0x003A202C) where retail leaves the compare unpadded, and still keeps
- *     the pad at insn 64 where the slot holds work.  One body, both shapes.
- *     That alone took 97.8% / +1 word to LENGTH EXACT, 99.7%, IMM 1.
- *  2. The SOURCE.  The last word was a branch target one insn late.  Upstream
- *     newlib writes ONE test -- `if (_LIB_VERSION == _IEEE_ || isnanf(y))
- *     return z;` -- and D3's body split it into two `if`s with two `return z;`
- *     statements.  Two exit sites let gcc thread the first branch past the
- *     `mov.s $f0,$f21` at 0x003A2410; one `||` and one `return z;` do not.
- * `libm` and `libm-mtc1` both match here: the object has no FTOI->mfc1 pair.
- */
+/* newlib libm wf_pow.c -- powf.  Donor: sce_crt_libm/wf_pow.o. */
 extern float func_003A2ED8(float x, float y);		/* __ieee754_powf */
 extern int isnanf(float x);			/* isnanf */
 extern int finitef(float x);			/* finitef */

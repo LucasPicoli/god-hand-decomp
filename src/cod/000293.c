@@ -43,8 +43,6 @@ int cEmManage_CkPlSorry(cEmManage *self) { return self->plSorry != 0; }
 __attribute__((section(".text.cEmManage_getTop")))
 cEmSlot *cEmManage_getTop(cEmManage *self) { return self->list.top; }
 
-/* func_00293138 (fp+bnel, 376 insn) stays in monolithic — PERMANENT. */
-
 /* Sets bits in unk5A3; Main sets unk5A0 once it reads 3. */
 __attribute__((section(".text.Obj293_OrByte_5A3")))
 void Obj293_OrByte_5A3(cEmManage *self, unsigned int bits) {

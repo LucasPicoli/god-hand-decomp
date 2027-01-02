@@ -43,7 +43,7 @@ __attribute__((section(".text.SFMEM_GetWrite")))
 void SFMEM_GetWrite(struct SftimHn *hn, SfdRbSpan *span)
 {
     /* (int *), (char *): the track number at 0x1F44 has no name yet */
-    func_0034C2A0(hn, *(int *)((char *)hn + 0x1f44), span);
+    func_0034C2A0(hn, hn->memCh, span);
 }
 
 __attribute__((section(".text.func_0034BA40")))

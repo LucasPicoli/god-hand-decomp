@@ -55,6 +55,9 @@ static __inline__ cHeap *cHeap_ownerOf(void *p)
     return ((cHeapBlk *)p - 1)->heap;
 }
 
+/* Free p to the heap it came from, when it is set. */
+#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
+
 /* Build the object pools for the current room (001bfb80.c). Neither argument is read; retail
  * passes both (0x2A6220, 0x2A6228). */
 void System_initPools(void *self, int room);

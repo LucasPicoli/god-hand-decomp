@@ -116,8 +116,6 @@ typedef struct BufOwner {
     void *buf33C;                       /* 0x33C */
 } BufOwner;
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
-
 __attribute__((section(".text.BufOwner_deletingDtor")))
 void BufOwner_deletingDtor(BufOwner *self, int flags) {
     self->vt = D_0044E300;

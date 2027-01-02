@@ -11,7 +11,7 @@
 #include "godhand/cOmFadeProp.h"
 
 __attribute__((section(".text.func_001AC980")))
-void func_001AC980(cGameObj *self)
+void func_001AC980(cOmFadeProp *self)
 {
     cDamageTake *hit;
     int n;
@@ -19,49 +19,48 @@ void func_001AC980(cGameObj *self)
     int c;
     unsigned long t;
 
-    EM_PHASE_RUN(&D_003BDC40, self, self->phase);
+    EM_PHASE_RUN(&D_003BDC40, self, self->base.phase);
 
-    c = --*(signed char *)((char *)self + 0x621);
+    c = --self->regenWait;
     if (c <= 0) {
-        *(signed char *)((char *)self + 0x621) = 5;
-        n = self->hp + 1;
-        if (n >= self->hpMax)
-            self->hp = self->hpMax;
+        self->regenWait = 5;
+        n = self->base.hp + 1;
+        if (n >= self->base.hpMax)
+            self->base.hp = self->base.hpMax;
         else
-            self->hp = n;
+            self->base.hp = n;
     }
-    if (*(unsigned char *)((char *)self + 0x60D) == 0) {
-        hit = *(cDamageTake **)((char *)self + 0x624);
+    if (self->triggered == 0) {
+        hit = self->take;
         if (hit != 0) {
             t = hit->hitFlags;
             t &= 1;
             if (t != 0) {
             int d = hit->power;
 
-            m = self->hp;
+            m = self->base.hp;
             m -= d;
-            self->hitFlash = 3.0f;
-            if (m >= self->hpMax)
-                self->hp = self->hpMax;
+            self->base.hitFlash = 3.0f;
+            if (m >= self->base.hpMax)
+                self->base.hp = self->base.hpMax;
             else
-                self->hp = m;
-            *(int *)((char *)self + 0x618) += d;
-            if (self->hp <= 0) {
-                self->mode = 1;
-                self->phase = 0;
-                self->step = 0;
-                self->stepArg = 0;
+                self->base.hp = m;
+            self->damageTaken += d;
+            if (self->base.hp <= 0) {
+                self->base.mode = 1;
+                self->base.phase = 0;
+                self->base.step = 0;
+                self->base.stepArg = 0;
             } else {
-                *(short *)((char *)self + 0x610) = 8;
-                *(float *)((char *)self + 0x614) = (*(float **)((char *)self + 0xF0))[1];
+                self->unk610 = 8;
+                self->unk614 = self->base.pos->y;
             }
             cSnd_SeCall_2CBA48(&D_005FEE00, 0, 10, (cObj *)self, 0, 0, 0, 0);
             }
         }
     }
-    /* (cOmFadeProp *): the phase table hands this update a cGameObj * */
-    func_001AC370((cOmFadeProp *)self);
-    if (*(unsigned char *)((char *)self + 0x60C) == 1)
+    func_001AC370(self);
+    if (self->active == 1)
         func_001B7EE0(self, 2.0f);
 }
 

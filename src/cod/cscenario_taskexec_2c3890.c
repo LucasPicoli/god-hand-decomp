@@ -1,5 +1,5 @@
 /* sn-2.95.3-136. The do-while(0) block boundary pins the s0/s1 allocation
- * to retail (found via decomp-permuter). */
+ * to retail. */
 #include "godhand/cScenario.h"
 #include "godhand/cTaskManager.h"
 

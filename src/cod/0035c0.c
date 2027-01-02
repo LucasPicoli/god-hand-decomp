@@ -9,7 +9,7 @@ void sftrn_ConnTrnBuf(char *a0, int a1, int a2, int a3);
 void sftrn_ConnBufTrn(char *a0, int a1, int a2);
 void Obj35C0_Set_a1_0_a2_C140(char *a0, int a1, int a2);
 
-/* ── INCLUDE_ASM: call-chain / loop-leaf / medium-leaf (nonmatching) ───────── */
+/* ── call-chain / loop-leaf / medium-leaf ───────── */
 __attribute__((section(".text.sftrn_BuildAudio")))
 void sftrn_BuildAudio(char *h, char *s)
 {
@@ -75,8 +75,6 @@ void sftrn_ConnBufTrn(char *a0, int a1, int a2) {
     *(int *)(a0 + o2 + 0x1F40) = a1;
     *(int *)(a0 + o1 + 0x1360) = a2;
 }
-
-/* ── INCLUDE_ASM: permanent (beql/bnel, never matchable in C) ────────────── */
 
 /* ════════════════════════════════════════════════════════════════════════════ */
 /* Accessor thunks — set constant args then tail-call deeper function          */

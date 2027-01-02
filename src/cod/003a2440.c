@@ -17,11 +17,6 @@
 #include "godhand/globals.h"
 #include "godhand/newlibMath.h"
 
-/* LANE X1 repair, wave 18.
- * CAUSE 1: the merged TU holds three fdlibm wrappers that each define
- *          `struct exception`, which is a REDEFINITION and gives cc1 exit 33.
- * REPAIR 1: the tag carries a per-function suffix. No byte changes.
- * sqrtf emits no .rodata; the tag rename is its whole repair. */
 /* ee-2.9-991111 matched TU. */
 
 extern float __ieee754_sqrtf(float);

@@ -43,8 +43,6 @@ void DamageObj_disableDamage(DamageObj *self)
     self->base.objFlags |= OBJ_FLAG_NO_DAMAGE;
 }
 
-#define CSND_BGM_DATA_NUM  2     /* BGM data slots, not named in cSnd.h */
-
 /* Per-frame load update of every sound-effect slot and every BGM data slot. */
 __attribute__((section(".text.cSnd_updateLoads")))
 void cSnd_updateLoads(cSnd *self)

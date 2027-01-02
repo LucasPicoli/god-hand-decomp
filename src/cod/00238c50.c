@@ -43,17 +43,17 @@ __attribute__((section(".text.func_00238C50"))) void func_00238C50(cEm00 *self)
             if (*(void **)((char *)self + 0x740) != 0) {
                 Obj0000_Set_Bytes_2F4_2F5_2F6_2F7_27DCE8(*(char **)((char *)self + 0x740));
             }
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
         case 1:
             self->hitFlash = 3.0f;
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 int p0;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 q = s1 + 0x550;
                 p0 = (int)self->pos;
                 VU0_VADD_XYZ_IP(p0, 0, q);
@@ -73,35 +73,35 @@ __attribute__((section(".text.func_00238C50"))) void func_00238C50(cEm00 *self)
             self->unk1864 = 0;
             p = EM_RES(self);
             func_002A8578(self, EM_RES_REC(p, 0x33D4), EM_RES_REC(p, 0x33D8), 0, 0.0f, 0, 0);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->hitFlash = 5.0f;
             switch (cCoreSave_getGameLevel(&D_00569B70)) {
                 default:
                 case 1:
-                    *(float *)((char *)self + 0x16E4) = 180.0f;
+                    self->idleTimer = 180.0f;
                     break;
                 case 2:
-                    *(float *)((char *)self + 0x16E4) = 150.0f;
+                    self->idleTimer = 150.0f;
                     break;
                 case 3:
-                    *(float *)((char *)self + 0x16E4) = 120.0f;
+                    self->idleTimer = 120.0f;
                     break;
                 case 4:
-                    *(float *)((char *)self + 0x16E4) = 120.0f;
+                    self->idleTimer = 120.0f;
                     break;
                 case 5:
-                    *(float *)((char *)self + 0x16E4) = 90.0f;
+                    self->idleTimer = 90.0f;
                     break;
             }
             self->step++;
         }
             /* fallthrough */
         case 3:
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 int p0;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 q = s1 + 0x550;
                 p0 = (int)self->pos;
                 VU0_VADD_XYZ_IP(p0, 0, q);

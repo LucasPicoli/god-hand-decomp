@@ -166,47 +166,6 @@ typedef struct World {
     Light light[256];
 } World;
 
-static __inline__ void VecCopy(Vec *d, Vec *s)
-{
-    if (d != s) {
-        d->x = s->x;
-        d->y = s->y;
-        d->z = s->z;
-    }
-}
-
-static __inline__ void LightCopy(Light *d, Light *s)
-{
-    int *dp;
-    int *sp;
-    int n;
-
-    d->state = s->state;
-    d->id = s->id;
-    d->f04 = s->f04;
-    VecCopy(&d->v10, &s->v10);
-    VecCopy(&d->v20, &s->v20);
-    VecCopy(&d->v30, &s->v30);
-    d->f40 = s->f40;
-    d->f44 = s->f44;
-    d->f48 = s->f48;
-    dp = d->f4C;
-    n = 1;
-    sp = s->f4C;
-    do {
-        *dp = *sp;
-        sp++;
-        dp++;
-    } while (--n != -1);
-    d->f54 = s->f54;
-    d->f58 = s->f58;
-    d->f5C = s->f5C;
-    d->f5E = s->f5E;
-    d->f60 = s->f60;
-    d->f61 = s->f61;
-    d->f62 = s->f62;
-}
-
 /* Frees every light with this id and owner key, then closes the gap in the
  * array. row is the object shifted by i lights: retail adds i * 0x70 to self
  * before the 0x80 field offset, so light[0] is read through it. */

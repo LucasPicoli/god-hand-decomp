@@ -27,8 +27,10 @@ typedef struct cVec cVecQuad __attribute__((aligned(16)));
 #define CSND_VOICE_NUM        0x40   /* voices in the pool */
 #define CSND_BGM_NODE_NUM     0x10   /* nodes in the BGM pool */
 #define CSND_SE_ENTRY_NUM     0x34   /* sound-effect slots */
+#define CSND_BGM_DATA_NUM     2      /* BGM data records */
 
 /* Flags on a BGM node (cSndBgmNode.flags). */
+#define CSND_BGM_FLAG_FREE    0x100  /* node is to be released */
 #define CSND_BGM_FLAG_SUSPEND 0x800
 #define CSND_BGM_FLAG_PAUSE   0x1000
 /* As func_002D0EA0 uses them; the names are ours. */

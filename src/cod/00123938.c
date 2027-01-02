@@ -19,7 +19,7 @@ static __inline__ int setAction(pl00 *self, int phase, int arg)
     return 1;
 }
 
-/* Choose the player's (a0) next action from the pad and switch to it; 1 when it switched or
+/* Choose the player's (pl) next action from the pad and switch to it; 1 when it switched or
  * cEm00_startRoomHitAim took over, else 0. With mode 0 every input is read; with mode set, each
  * group of inputs needs its bit of seqFlags.
  * - unk15F4 bit 0x10, once the heat gauge has drained to its floor: end heat mode (phase 9),
@@ -50,9 +50,9 @@ static __inline__ int setAction(pl00 *self, int phase, int arg)
  * Phases 4 and 0xA, and stand (phase 0) to 3, give 0 when the player is already in that phase;
  * phases 0 to 3 start the jump setup first (cEm00_startJumpSetup). */
 __attribute__((section(".text.func_00123938")))
-int func_00123938(void *a0, int mode)
+int func_00123938(void *pl, int mode)
 {
-    pl00 *self = a0;
+    pl00 *self = pl;
 
     if (self->unk15F4 & 0x10) {
         /* Set by two tests, as retail builds it (sltiu and movn, 0x12397C, 0x123984):

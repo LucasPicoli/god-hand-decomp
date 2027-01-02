@@ -5,14 +5,6 @@
 #include "godhand/cOmWeapon.h"
 #include "include_asm.h"
 
-/* ── PERMANENT (6) — fp-heavy / bnel — stay in monolithic asm/cod/000000 ── */
-/* func_001D0090 (fp-heavy+bnel, 0x78 B) — PERMANENT */
-/* func_001D0108 (fp-heavy, 0x38 B) — PERMANENT */
-/* func_001D0140 (fp-heavy+bnel, 0x100 B) — PERMANENT */
-/* func_001D0240 (fp-heavy+bnel, 0x100 B) — PERMANENT */
-/* func_001D0340 (fp-heavy+bnel, 0xC8 B) — PERMANENT */
-/* func_001D0408 (fp-heavy+bnel, 0xC8 B) — PERMANENT */
-
 /* ── Group A: 6-insn, a0[2F7]=0, a0[2F6]=0 (5 functions) ────────────────── */
 /* C order: 2F4, 2F5=V, 2F6, 2F7 → ASM: li; sb 2F7; sb v0·2F5; sb 2F4; jr; delay:2F6 */
 

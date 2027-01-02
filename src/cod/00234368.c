@@ -36,7 +36,7 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             t = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
             w = EM_RES(self);
             func_002A8578(self, EM_RES_REC(w, 0x2F24), EM_RES_REC(w, 0x2F28), 0xA, 0.0f, t, 0);
-            p = *(int *)((char *)self + 0x708);
+            p = self->fx6;
             if (p != 0)
                 Obj1D00_SetState_7_2(p);
             self->timerB = 1;
@@ -65,7 +65,7 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
                 default:
                 case 0: {
                     int w = EM_RES(self);
-                    int p = *(int *)((char *)self + 0x708);
+                    int p = self->fx6;
                     lo = EM_RES_REC(w, 0x2F4C);
                     hi = EM_RES_REC(w, 0x2F50);
                     if (p != 0)
@@ -77,13 +77,13 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
                     lo = EM_RES_REC(w, 0x2F54);
                     hi = EM_RES_REC(w, 0x2F58);
                     if (cCoreSave_getGameLevel(&D_00569B70) == 5) {
-                        int p = *(int *)((char *)self + 0x708);
+                        int p = self->fx6;
                         int w2 = EM_RES(self);
                         hi = EM_RES_REC(w2, 0x2F5C);
                         if (p != 0)
                             Obj1D00_SetState_7_A_a1(p, 1);
                     } else {
-                        int p = *(int *)((char *)self + 0x708);
+                        int p = self->fx6;
                         if (p != 0)
                             Obj1D00_SetState_7_A_a1(p, 0);
                     }
@@ -132,7 +132,7 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             t = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
             w = EM_RES(self);
             func_002A8578(self, EM_RES_REC(w, 0x2F2C), EM_RES_REC(w, 0x2F30), 3, 0.0f, t, 0);
-            p = *(int *)((char *)self + 0x708);
+            p = self->fx6;
             if (p != 0)
                 Obj1D00_SetState_7_4(p);
             self->step++;
@@ -161,7 +161,7 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             t = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
             w = EM_RES(self);
             func_002A8578(self, EM_RES_REC(w, 0x2F9C), EM_RES_REC(w, 0x2FA0), 3, 0.0f, t, 0);
-            p = *(int *)((char *)self + 0x708);
+            p = self->fx6;
             if (p != 0)
                 Obj1D00_SetState_7_8(p);
             self->timerA = 1;
@@ -187,7 +187,7 @@ __attribute__((section(".text.func_00234368"))) void func_00234368(cEm00 *self)
             t = Obj0000_Get_Byte_17C3_NZ_2_276468(self) & 0xFFFF;
             w = EM_RES(self);
             func_002A8578(self, EM_RES_REC(w, 0x2F40), EM_RES_REC(w, 0x2F44), 0xA, 0.0f, t, 0);
-            p = *(int *)((char *)self + 0x708);
+            p = self->fx6;
             if (p != 0)
                 Obj1D00_SetState_7_18(p);
             self->timerB = 1;

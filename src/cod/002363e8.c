@@ -45,8 +45,8 @@ __attribute__((section(".text.func_002363E8"))) void func_002363E8(cEm00 *self)
                     self->unk568 = 0x32;
                     break;
             }
-            *(short *)((char *)self + 0x56A) = 4;
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56A = 4;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
@@ -54,11 +54,11 @@ __attribute__((section(".text.func_002363E8"))) void func_002363E8(cEm00 *self)
             GameWork *g;
 
             func_002DB770();
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 int p0;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 q = s1 + 0x550;
                 p0 = (int)self->pos;
                 VU0_VADD_XYZ_IP(p0, 0, q);
@@ -104,8 +104,8 @@ __attribute__((section(".text.func_002363E8"))) void func_002363E8(cEm00 *self)
                     self->step = 6;
                     *(unsigned char *)(s1 + 0x2F6) = 6;
                 }
-                (*(short *)((char *)self + 0x56A))--;
-                if (*(short *)((char *)self + 0x56A) <= 0) {
+                (self->unk56A)--;
+                if (self->unk56A <= 0) {
                     self->step = 6;
                     *(unsigned char *)(s1 + 0x2F6) = 6;
                 }

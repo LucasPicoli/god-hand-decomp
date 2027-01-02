@@ -76,7 +76,6 @@ int DamagedObj_setupHitCylinder(DamagedObj *self) {
 
 
 
-#define THROW_SLOT_OFFSET  0x6E4        /* object handles the enemy holds */
 #define THROW_UP_BASE      0.2f
 
 

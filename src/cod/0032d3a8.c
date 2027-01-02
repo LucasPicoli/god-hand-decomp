@@ -245,7 +245,7 @@ typedef void (*vtfnv)(void *);
 
 typedef struct Obj_s {
     vtfn *vtable;
-} Obj;
+} Obj_32D3A8;
 
 
 
@@ -255,7 +255,7 @@ typedef struct Obj_s {
 __attribute__((section(".text.sfbuf_InitSjUuid")))
 void sfbuf_InitSjUuid(void) {
     char buf[8];
-    Obj *s0;
+    Obj_32D3A8 *s0;
 
     s0 = func_003395A0(buf, 8, 0);
     D_00760DB0 = s0->vtable[4](s0);

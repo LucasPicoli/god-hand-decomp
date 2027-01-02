@@ -11,7 +11,7 @@ extern int sfhds_CallN(void *h, int (*f)());
 extern void SFTRN_CallTrtTrif(void *h, int a, int b, int c, int d);
 extern void *Obj35C0_IsIndexedSet_1F3C_C380(void *h, int n);
 
-typedef struct R { int f0; int f4; int f8; int fC; int f10; int f14; int f18; } R;
+typedef struct R_34D6F0 { int f0; int f4; int f8; int fC; int f10; int f14; int f18; } R_34D6F0;
 
 
 
@@ -23,7 +23,7 @@ typedef struct R { int f0; int f4; int f8; int fC; int f10; int f14; int f18; } 
 
 
 __attribute__((section(".text.sfhds_AnlySys")))
-void sfhds_AnlySys(void *h, R *r)
+void sfhds_AnlySys(void *h, R_34D6F0 *r)
 {
     r->f0 = sfhds_CallN(h, SFH_AnlyNumElemTot);
     r->f4 = sfhds_CallN(h, SFH_AnlyNumElemAud);

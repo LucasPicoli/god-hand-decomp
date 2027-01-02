@@ -3,8 +3,6 @@
 #include "godhand/BlackJack.h"
 #include "godhand/cSnd.h"
 
-#define DEAL_FRAMES 20
-
 /* Deal one card to the player: wait, slide it onto the table, then pick the next state. */
 __attribute__((section(".text.BlackJack_UpdateDealPlayer")))
 void BlackJack_UpdateDealPlayer(BlackJack *self)
@@ -57,8 +55,6 @@ void BlackJack_UpdateDealPlayer(BlackJack *self)
         break;
     }
 }
-
-#define DEAL_FRAMES 20
 
 /* Deal one card to the dealer: wait, slide it onto the table, then pick the next state. */
 __attribute__((section(".text.BlackJack_UpdateDealDealer")))

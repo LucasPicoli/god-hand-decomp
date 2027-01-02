@@ -6,10 +6,6 @@
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
 
-#define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
-#define FXTRAIL_K68   1L
-#define FXTRAIL_K0A8  2L
-
 /* Set the trail up: take the segment count from the parameters (16 when it is zero or too large), build the segment records with a fading width and end weights from the direction flags, and set the life. */
 __attribute__((section(".text.cFxTrail_setup")))
 int cFxTrail_setup(cFxTrail *self, void *arg)

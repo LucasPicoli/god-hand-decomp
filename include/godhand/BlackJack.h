@@ -36,6 +36,12 @@ enum {
     BLACKJACK_STATE_DEAL = 2
 };
 
+#define DEAL_FRAMES   20    /* timer of each step of a deal */
+
+/* Hand totals: the last ace counts 10 more when that doesn't go over 21. */
+#define BJ_ACE_EXTRA  10
+#define BJ_BUST       21
+
 /* One g++ 2.x virtual table entry: `this` adjust, then the function. */
 typedef struct BlackJackVtEnt {
     short delta;

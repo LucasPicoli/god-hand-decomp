@@ -92,11 +92,6 @@ void Slot2_updateLineMark2(Slot2 *self) {
 /* sn-2.95.3-136 */
 
 /* Slot2 line mark 3, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
-#define MARK_BLINK   0x8000     /* markFlag: start lit, counting */
-#define MARK_ON      0x4000     /* markFlag: line shown */
-#define MARK_COUNT   0x3FFF     /* markFlag: frames since the last flip */
-#define MARK_PERIOD  8
-
 __attribute__((section(".text.Slot2_updateLineMark3")))
 void Slot2_updateLineMark3(Slot2 *self) {
     unsigned int flag = self->markFlag[3];
@@ -117,11 +112,6 @@ void Slot2_updateLineMark3(Slot2 *self) {
 }
 
 /* sn-2.95.3-136 */
-
-#define MARK_BLINK   0x8000     /* markFlag: start lit, counting */
-#define MARK_ON      0x4000     /* markFlag: line shown */
-#define MARK_COUNT   0x3FFF     /* markFlag: frames since the last flip */
-#define MARK_PERIOD  8
 
 /* Mark at 0x4A8, once a frame: while lit (bit 15), count 8 frames, then flip the shown bit (14) and update the layer. */
 __attribute__((section(".text.Slot1_updateMarkAt4A8")))

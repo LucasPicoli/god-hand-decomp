@@ -37,18 +37,18 @@ void cMc_taskBody(void) {
  * tables: delta, index, delta2 or function), then compute the view rotation
  * into a vector and copy it to 0x220. */
 
-typedef struct StateTable {
+typedef struct StateTable_139C88 {
     cPmf e[2];
-} StateTable;
+} StateTable_139C88;
 
 #define SYS_NO_CAMERA  0x800000
 
-extern StateTable D_0041D970;
+extern StateTable_139C88 D_0041D970;
 
 __attribute__((section(".text.cCamera_stepState")))
 void cCamera_stepState(char *s1)
 {
-    StateTable tbl;
+    StateTable_139C88 tbl;
     cVec rot;
     char *e;
     int i8;

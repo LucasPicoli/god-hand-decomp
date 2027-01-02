@@ -6,7 +6,7 @@ typedef struct {
   short f0;
   short f2;
   int f4;
-} Obj;
+} Obj_2CC4A0;
 
 /* Marks a recent-call ring entry as empty. */
 __attribute__((section(".text.cSndSeRecent_Clear")))

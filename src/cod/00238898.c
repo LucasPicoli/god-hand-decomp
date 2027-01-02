@@ -57,17 +57,17 @@ __attribute__((section(".text.func_00238898"))) void func_00238898(cEm00 *self)
                     self->unk568 = 0x2D;
                     break;
             }
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
         case 1:
             cCollisionSolidManage_SetActive(&D_00462FC0, (cGameObj *)self, 0);
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 int p0;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 q = s1 + 0x550;
                 p0 = (int)self->pos;
                 VU0_VADD_XYZ_IP(p0, 0, q);

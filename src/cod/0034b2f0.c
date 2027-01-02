@@ -1,11 +1,11 @@
 /* cygnus-2.96 matched TU. */
 #include "godhand/sftimTrk.h"
 
-typedef struct Obj {
+typedef struct Obj_34B2F0 {
     void *f0;
     char pad4[0x2C];
     int f30;
-} Obj;
+} Obj_34B2F0;
 
 extern void sfadxt_DoPause(void *hn, int sw);
 extern int sfadxt_IsEndDecinfo(void *ax);
@@ -19,13 +19,13 @@ int SFADXT_Pause(void *hn, unsigned int sw)
 {
     SftimStamp t2;
     int tm;
-    Obj *p;
+    Obj_34B2F0 *p;
     void *ax;
     int n;
     int sfreq;
     int r;
 
-    p = *(Obj **)((char *)hn + 0x2004);
+    p = *(Obj_34B2F0 **)((char *)hn + 0x2004);
     ax = p->f0;
     switch (sw) {
     case 0:

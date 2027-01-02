@@ -144,7 +144,6 @@ void Slot1_introStage(Slot1 *self)
 #define IDSRC_F_MOVE      0x1000000     /* source flag: the entry has a position animation */
 #define IDSRC_F_LOOP      0x80000       /* source flag: the animation loops */
 #define ENT_F_MOVE_DONE   0x2000        /* entry flag: the animation finished */
-#define ENT_F_PAUSED      0x20          /* entry flag: hold the frame counter */
 #define SCREEN_HALF_W     256.0f
 #define SCREEN_HALF_H     224.0f
 

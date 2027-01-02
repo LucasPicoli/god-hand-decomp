@@ -1,6 +1,6 @@
 /* cygnus-2.96 matched TU. */
 
-typedef struct R { char pad0[0x10]; int f10; int f14; int f18; int f1C; } R;
+typedef struct R_34D660 { char pad0[0x10]; int f10; int f14; int f18; int f1C; } R_34D660;
 
 extern int D_0035DC10();
 extern int SFH_AnlyPackType();
@@ -9,7 +9,7 @@ extern int SFH_AnlyPackSiz();
 extern int sfhds_CallN(void *h, int (*f)());
 
 __attribute__((section(".text.sfhds_AnlyHead")))
-void sfhds_AnlyHead(void *h, R *r)
+void sfhds_AnlyHead(void *h, R_34D660 *r)
 {
     int v;
 

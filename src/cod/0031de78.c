@@ -27,7 +27,7 @@ typedef union {
         unsigned int exp : 11 __attribute__ ((packed));
         unsigned int sign : 1 __attribute__ ((packed));
     } bits;
-} FLO_union_type;
+} FLO_union_type_31DE78;
 
 static __inline__ int isnan(fp_number_type *x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
 static __inline__ int isinf(fp_number_type *x) { return x->class == CLASS_INFINITY; }
@@ -35,7 +35,7 @@ static __inline__ int iszero(fp_number_type *x) { return x->class == CLASS_ZERO;
 
 __attribute__((section(".text.__pack_d")))
 double __pack_d(fp_number_type *src) {
-    FLO_union_type dst;
+    FLO_union_type_31DE78 dst;
     fractype fraction = src->fraction.ll;
     int sign = src->sign;
     int exp = 0;

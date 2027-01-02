@@ -18,19 +18,8 @@
 
 /* newlib fdlibm ef_log.c -- __ieee754_logf
  *
- * LANE X1 repair, wave 18.
- * CAUSE 1: `typedef union {...} ieee_float_shape_type;` collides with the same
- *          typedef in func_003A1648 when _rehome merges both into one TU
- *          ("conflicting types for `ieee_float_shape_type'", cc1 exit 33).
- * REPAIR 1: the typedef and both macros carry a per-function suffix.
- * CAUSE 2: the `static const float` objects emitted a 0x2C B TU-local .rodata
- *          that NOTHING references -- retail folds every one of them into a
- *          `lui`+`mtc1` immediate. A carved TU must emit an EMPTY .rodata;
- *          the dead pool shifts every later section and the ELF sha256 gate
- *          fails. score_candidate compares .text.<name> ONLY, so the pool was
- *          INVISIBLE to it.
- * REPAIR 2: every constant becomes a macro, so cc1 emits no object at all.
- *          The TU now emits NO .rodata. */
+ * Every constant is a macro, as retail folds each into a lui and mtc1 immediate,
+ * so the TU emits no .rodata. */
 
 
 

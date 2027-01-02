@@ -87,7 +87,7 @@ cObj *func_00312B00(int id, int dataId)
     if (obj) {
         /* i steps twice per pass, so only the even meshes get the flag. Retail does the same. */
         for (i = 0; i < cModel_getMeshNum((cModel *)obj); i++)
-            *(int *)((char *)cModel_getMeshPtr((cModel *)obj, i++) + 0x380) |= 0x2000;
+            cModel_getMeshPtr((cModel *)obj, i++)->dispFlags |= 0x2000;
         obj->objFlags |= CMODEL_F_HIDDEN;
     }
     return obj;

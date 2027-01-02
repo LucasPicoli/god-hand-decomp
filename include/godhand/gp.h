@@ -51,7 +51,6 @@
  *     Error: absolute expression required `daddu'
  *
  * Only `$28` and `$0` assemble.  The vendor writes `$28` for the same reason.
- * Two wave-24 lanes read the whole route as a dead end on that trap alone.
  */
 #ifndef GODHAND_GP_H
 #define GODHAND_GP_H
@@ -126,10 +125,8 @@ extern __inline__ void *SetModuleGp(void)
  * picks that register by itself and picks retail's.  D-019's allowlist stays
  * empty and `scripts/check_forced_regs.py` has nothing to refuse.
  *
- * Measured by wave 31 lane L4 and re-verified from disk by wave 32 lane L5:
  * `_sceCd_Poff_Intr` (84 B) is byte-exact with these and byte-blocked without
- * them, `[reloc-check] OK` on 8 symbol references.  Asked for by five
- * consecutive waves before it shipped. */
+ * them. */
 
 /* Save `$gp` into `old`, then load the new one DIRECTLY from `sym`. */
 #define GH_SWAPGP_MEM(old, sym)                                                \

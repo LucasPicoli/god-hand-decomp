@@ -106,11 +106,6 @@ void cSnd_BgmEventSet(cSnd *self, int reqNo, int wordA, int wordB)
 
 
 
-static __inline__ int nodeActive(cSndBgmNode *n)
-{
-    return (n->flags & 1) == 1;
-}
-
 /* Start bgm request reqNo: reuse its live node or claim a free one, then fade the rest. */
 __attribute__((section(".text.cSnd_BgmEventStart")))
 void cSnd_BgmEventStart(cSnd *self, int reqNo, int a2, int a3)
@@ -290,8 +285,6 @@ void cSnd_BgmEvAllSignal(cSnd *self, float time)
     }
 }
 
-
-/* fields cSnd.h does not name yet; see cSnd_fields.h */
 
 extern cBgmData *cSnd_GetBgmData(cSnd *, int);
 extern int cBgmData_IsReady(cBgmData *);

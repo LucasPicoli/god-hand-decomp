@@ -5,12 +5,12 @@
 #include "godhand/globals.h"
 
 extern void *getElemInfPtr(int a0, int a1);
-typedef struct Elem {
+typedef struct Elem_35E8 {
     char pad0[0x20];
     unsigned char codec;
-} Elem;
+} Elem_35E8;
 extern int chkStmId(unsigned int id);
-extern int isEnableVidFtr(int a0, Elem *a1);
+extern int isEnableVidFtr(int a0, Elem_35E8 *a1);
 
 __attribute__((section(".text.SFH_AnlyFtrFxType")))
 int SFH_AnlyFtrFxType(int a0, int a1, int *a2)
@@ -36,7 +36,7 @@ int SFH_AnlyFtrFxType(int a0, int a1, int *a2)
 /* getPicRate stays in the monolith: rodata D_00459C50 refers to its jump-table labels. */
 
 __attribute__((section(".text.isEnableAudFtr")))
-int isEnableAudFtr(int id, Elem *e)
+int isEnableAudFtr(int id, Elem_35E8 *e)
 {
     int nz;
     int lt;
@@ -48,7 +48,7 @@ int isEnableAudFtr(int id, Elem *e)
 }
 
 __attribute__((section(".text.isEnableVidFtr")))
-int isEnableVidFtr(int id, Elem *e)
+int isEnableVidFtr(int id, Elem_35E8 *e)
 {
     int nz;
     int lt;

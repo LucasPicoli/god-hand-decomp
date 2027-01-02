@@ -22,7 +22,6 @@
 #define EM_UNK1710_OFFSET 0x1710    /* int, cleared when the step starts */
 #define EM_FLAGS1644_OFFSET 0x1644  /* int flag word, bit 0x800000 keeps the body down */
 #define EM_SUBA_OFFSET 0x740        /* child object started with a variant number */
-#define EM_VEC(self, off) ((cVec *)((char *)(self) + (off)))
 
 
 /* The stack frame as the base of the quadword moves: vecA sits at $sp+0x30. */

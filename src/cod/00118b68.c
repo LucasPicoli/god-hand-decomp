@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00118B68, 1588 B, sn-2.95.3-136. Wave 2026-09-01 JB best + nested Duff do{}while(0) before case 4 and case 6 (0-mod-8 jtbl labels), per-site p/q locals, do{}while(0) on site-2 q, cross-block f15 for the 0xF stores. */
+/* func_00118B68, 1588 B, sn-2.95.3-136. Nested Duff do{}while(0) before case 4 and case 6
+ * (0-mod-8 jtbl labels), per-site p/q locals, do{}while(0) on site-2 q, cross-block f15 for
+ * the 0xF stores. */
 /* sn-2.95.3-136 matched TU. */
 
 extern int D_007474A8;

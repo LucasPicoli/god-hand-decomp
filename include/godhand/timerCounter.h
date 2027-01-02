@@ -71,6 +71,31 @@ typedef struct Alarm {
 extern Alarm D_00783C40[64];
 extern Alarm *volatile D_00784040;  /* the free list */
 
+/* Take an alarm off the free list; 0 when it is empty. */
+static __inline__ Alarm *AllocAlarm(void)
+{
+    Alarm *p;
+
+    p = D_00784040;
+    if (p != 0) {
+        D_00784040 = p->next;
+    }
+    return p;
+}
+
+/* Put p back on the free list and clear its id.
+ * (volatile Alarm *): with a plain pointer, 74 for 75 instructions in SetTimerAlarm and 59 for
+ * 60 in iSetTimerAlarm. */
+static __inline__ void FreeAlarm(volatile Alarm *p)
+{
+    Alarm *old;
+
+    old = D_00784040;
+    D_00784040 = (Alarm *)p;
+    p->next = old;
+    p->id = 0;
+}
+
 /* The handler of an alarm's timer counter: run a->fn, and free a when it returns 0. */
 unsigned long AlarmHandler(int id, unsigned long schedule, unsigned long actual, Alarm *a);
 

@@ -108,9 +108,6 @@ extern char D_0044B528[];               /* method table of this class */
 
 
 #define COBJ30E0_NO_NEW     0x100000    /* D_00747A34 bit: this allocator is locked */
-/* Vectors stored through the object base with the offset in the
- * instruction, as retail does. */
-#define OFS(f)              ((int)&((cObj30E0 *)0)->f)
 
 /* Allocates and zeroes a 0x30E0-byte object, runs the cObjBase constructor,
  * sets its method table, zeroes the vectors of its 44 records, its grid and

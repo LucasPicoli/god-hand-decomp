@@ -144,6 +144,12 @@ typedef char cFxPartTrail_chk_partIdx[((int)&((cFxPartTrail *)0)->partIdx == 0x3
 
 #define FXTRAIL_FAR_Z        65520.0f   /* z of a point not projected through the camera */
 
+/* Packet words a trail segment is set up with: the RGBAQ value at 0x60 and the register numbers
+ * of RGBAQ (0x68) and ST (0xA8). */
+#define FXTRAIL_K60   0x3F80000080808080L
+#define FXTRAIL_K68   1L
+#define FXTRAIL_K0A8  2L
+
 /* The record a child's link points into. */
 typedef struct FxPartLink { char unk[0x220]; } FxPartLink;
 

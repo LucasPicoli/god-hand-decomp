@@ -1,10 +1,10 @@
 /* cygnus-2.96 matched TU. */
 
-typedef struct Obj { int f0; void *tbl; } Obj;
-extern int isEffectiveVer(Obj *o);
+typedef struct Obj_35D918 { int f0; void *tbl; } Obj_35D918;
+extern int isEffectiveVer(Obj_35D918 *o);
 extern void *searchStmId(void *tbl, int id);
 __attribute__((section(".text.SFH_IsExistStmId")))
-int SFH_IsExistStmId(Obj *o, unsigned char id, int *out)
+int SFH_IsExistStmId(Obj_35D918 *o, unsigned char id, int *out)
 {
     void *tbl;
 

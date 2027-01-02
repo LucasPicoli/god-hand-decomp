@@ -1,9 +1,9 @@
 /* cygnus-2.96 matched TU. */
 
-typedef struct Obj { int stat; } Obj;
+typedef struct Obj_35D800 { int stat; } Obj_35D800;
 
 __attribute__((section(".text.isEffectiveObj")))
-int isEffectiveObj(Obj *o)
+int isEffectiveObj(Obj_35D800 *o)
 {
     int lo;
     int r;

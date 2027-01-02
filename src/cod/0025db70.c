@@ -31,7 +31,7 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
             if (*(void **)((char *)self + 0x740) != 0)
                 func_0027DC50(*(void **)((char *)self + 0x740), 0);
             self->unk16EC = 0;
-            *(short *)((char *)self + 0x56A) = 0;
+            self->unk56A = 0;
             self->step++;
             goto tail13;
         }
@@ -58,16 +58,16 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
         case 4:
             if (*(void **)((char *)self + 0x740) != 0)
                 func_0027DC50(*(void **)((char *)self + 0x740), 2);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
             /* fallthrough */
         case 5:
             self->hitFlash = 3.0f;
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 char *p;
 
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 q = s1 + 0x550;
                 VU0_VADD_XYZ_IP(p, 0, q);
@@ -96,17 +96,17 @@ __attribute__((section(".text.func_0025DB70"))) void func_0025DB70(cEm00 *self)
             func_002A8578(self, EM_RES_REC(p, 0x3390), EM_RES_REC(p, 0x3394), 3, 0.0f, 0, 0);
             if (*(void **)((char *)self + 0x740) != 0)
                 func_0027DC50(*(void **)((char *)self + 0x740), 3);
-            *(short *)((char *)self + 0x56E) = 0xF;
+            self->unk56E = 0xF;
             self->step++;
         }
             /* fallthrough */
         case 7:
-            if (*(short *)((char *)self + 0x56E) != 0) {
+            if (self->unk56E != 0) {
                 char *q;
                 char *p;
 
                 q = s1 + 0x550;
-                (*(short *)((char *)self + 0x56E))--;
+                (self->unk56E)--;
                 p = (char *)self->pos;
                 do {
                     VU0_VADD_XYZ_IP(p, 0, q);

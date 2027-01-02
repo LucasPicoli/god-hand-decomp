@@ -36,7 +36,7 @@ void Obj2810_SetState_2_a1(char *a0, int a1) {
     a0[0x2F4] = 0;
 }
 
-/* ── Branched_leaf: cGameObj_startPhase3 (0x74 B) — INCLUDE_ASM nonmatching ── */
+/* ── Branched_leaf: cGameObj_startPhase3 (0x74 B) ── */
 
 /* ee-2.9-991111 (the owner TU src/cod/002810.c key; sn-2.95.3-136 also matches): the same body as its twin func_002831C8 in src/cod/002831c8.c. */
 
@@ -214,7 +214,7 @@ void Obj2810_SetState_D_a1(char *a0, int a1) {
     a0[0x2F4] = 0;
 }
 
-/* ── Branched_leaf: func_00281500, func_00281560 (0x5C B each) — nonmatching ── */
+/* ── Branched_leaf: func_00281500, func_00281560 (0x5C B each) ── */
 
 __attribute__((section(".text.func_00281500")))
 void func_00281500(unsigned char *p, int mode) {
@@ -263,8 +263,5 @@ int func_002815D0(char *a0) {
     return (*(int *)(a0 + 0x1560) & 2) > 0;
 }
 
-/* ── Call-chain (INCLUDE_ASM nonmatching — T1 will match) ── */
-
 /* GetClassDescB_2815E8 moved to src/cod/merged_orphans_b.c (matched, SN pin). */
 
-/* ── PERMANENT: func_002816E0 (0x260 B) — complex init — stays in asm ── */

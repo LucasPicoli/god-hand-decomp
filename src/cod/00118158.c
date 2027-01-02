@@ -1,6 +1,8 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* func_00118158, 1336 B, sn-2.95.3-136. Wave 2026-08-31 V2 b3 + nested Duff do{}while(0) opened inside case 3 before the state++ (label 0x00118508, 0 mod 8), case 3/1 tails as goto tail3, plain barrier at case 7 (next label 0x00118620, 0 mod 8), cross-block short f15. */
+/* func_00118158, 1336 B, sn-2.95.3-136. Nested Duff do{}while(0) opened inside case 3 before
+ * the state++ (label 0x00118508, 0 mod 8), case 3/1 tails as goto tail3, plain barrier at
+ * case 7 (next label 0x00118620, 0 mod 8), cross-block short f15. */
 #include "godhand/cCollisionSolid.h"
 #include "godhand/vu0.h"
 #include "godhand/cCoreSave.h"

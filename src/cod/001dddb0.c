@@ -70,14 +70,14 @@ void ColiseumBattle_Initialize(ColiseumBattle *self)
 
 /* sn-2.95.3-136 */
 
-typedef struct { int w[10]; } Blob;
+typedef struct { int w[10]; } Blob_1DDDB0;
 
-extern Blob D_0042B600;
+extern Blob_1DDDB0 D_0042B600;
 
 __attribute__((section(".text.func_001DDDB0")))
 void func_001DDDB0(char *a0, unsigned char a1, unsigned char a2)
 {
-    Blob b;
+    Blob_1DDDB0 b;
 
     if (a1 >= 5) {
         return;

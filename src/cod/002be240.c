@@ -28,11 +28,11 @@ extern char *func_003A93A8(char *s, int c);
 extern void *sceSifAllocIopHeap(int size);
 extern unsigned int func_003B2148(sceSifDmaData *req, int n);
 extern int SifDmaStat(unsigned int id);
-extern int func_003B5E50(void *iop, int a1, int a2);
-extern int sceSifLoadModule(const char *path, int a1, int a2);
+extern int func_003B5E50(void *iop, int argLen, int args);
+extern int sceSifLoadModule(const char *path, int argLen, int args);
 
 __attribute__((section(".text.func_002BE240")))
-int func_002BE240(ArchiveOwner *self, char *path, int a2, int a3)
+int func_002BE240(ArchiveOwner *self, char *path, int argLen, int args)
 {
     sceSifDmaData req;
     char *name;
@@ -68,9 +68,9 @@ int func_002BE240(ArchiveOwner *self, char *path, int a2, int a3)
                 id = func_003B2148(&req, 1);
                 while (SifDmaStat(id) < 0)
                     ;
-                return func_003B5E50(buf, a2, a3);
+                return func_003B5E50(buf, argLen, args);
             }
         }
     }
-    return sceSifLoadModule(path, a2, a3);
+    return sceSifLoadModule(path, argLen, args);
 }

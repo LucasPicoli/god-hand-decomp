@@ -55,12 +55,6 @@ extern int D_0071B840[];                /* bit set: slot paused */
 extern int D_0071B8C0[];                /* bit set: slot hidden */
 extern unsigned char D_0061B7C0[];      /* the 0x400 effect slots, 0x400 bytes each */
 
-#define ESP_SLOT_NUM     0x400
-#define ESP_SLOT_SIZE    0x400
-#define ESP_SLOT_FLAGS   0x104          /* offset of the slot's flag word */
-#define ESP_SLOT_GROUP   0x23A          /* offset of the slot's group number (short) */
-#define ESP_SLOT_SUBGRP  0x23C          /* offset of the slot's sub group number (unsigned short) */
-
 /* Run the kill handler of every effect slot that is in use, neither paused nor hidden, and whose group and sub group numbers match. */
 __attribute__((section(".text.Esp_killByGroupPair")))
 void Esp_killByGroupPair(int group, int subGroup) {

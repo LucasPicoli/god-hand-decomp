@@ -79,12 +79,6 @@ void PhaseDispatch_callRowB(void *a0) {
 /* sn-2.95.3-136 */
 
 
-#define PHASE_OFFSET      0x2F5         /* row number, a byte of the object */
-#define ROW_ADJUST        0
-#define ROW_SLOT          2
-#define ROW_TBL_OFS       4
-#define ROW_FN            4
-
 /* Call the function of the dispatch row selected by the phase byte, with this adjusted by the row and by the table entry. */
 __attribute__((section(".text.PhaseDispatch_callRowC")))
 void PhaseDispatch_callRowC(void *a0) {

@@ -51,6 +51,8 @@ typedef struct cOmDoor {
                                                               * once released */
 } cOmDoor;
 
+#define DOOR_FLAG_BOX  0x2              /* DoorObj.flags: set by the DoorObj_construct* functions */
+
 /* A door object: the fields the DoorObj_construct* functions set. */
 typedef struct DoorObj {
     char unk000[0x548];

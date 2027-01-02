@@ -36,13 +36,13 @@ __attribute__((section(".text.func_002457D0"))) void func_002457D0(cEm00 *self)
             int flags;
             func_002A8578(self, EM_RES_REC((int)v0, 0x23E0), EM_RES_REC((int)v0, 0x23E4), 0, 0.0f,
                           0, 0);
-            *(unsigned char *)((char *)self + 0x17BE) =
-                *(unsigned char *)((char *)self + 0x17BE) + 1;
+            self->unk17BE =
+                self->unk17BE + 1;
             flags = self->emFlags2 & 0xFFFEFC7F;
             self->emFlags2 = flags;
-            *(unsigned char *)((char *)self + 0x17BE) =
-                (unsigned int)*(unsigned char *)((char *)self + 0x17BE) % 3;
-            switch (*(unsigned char *)((char *)self + 0x17BE)) {
+            self->unk17BE =
+                (unsigned int)self->unk17BE % 3;
+            switch (self->unk17BE) {
                 case 0:
                     break;
                 case 1:
@@ -59,7 +59,7 @@ __attribute__((section(".text.func_002457D0"))) void func_002457D0(cEm00 *self)
                     break;
             }
             self->unk1869 = 4;
-            *(int *)((char *)self + 0x17A8) = 0;
+            self->unk17A8 = 0;
             self->step += 1;
         }
             /* fallthrough */

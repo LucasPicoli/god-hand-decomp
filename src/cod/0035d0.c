@@ -377,7 +377,6 @@ char *Obj35D0_GetStringPtr_D00459BF0(void)
 
 /* ════════════════════════════════════════════════════════════════════════ */
 /* 0x0035D5C8 — branched-leaf: INCLUDE_ASM(nonmatching)                    */
-/* -freorder-blocks inverts bgtz→blez; can't byte-match with current flags  */
 /* ════════════════════════════════════════════════════════════════════════ */
 __attribute__((section(".text.SFH_Finish")))
 void SFH_Finish(void)

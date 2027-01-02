@@ -3,7 +3,7 @@
 
 __attribute__((section(".text.pl00_setJump")))
 void pl00_setJump(pl00 *a0, float f12) {
-    *(float*)((char*)a0+0x670) = f12;
+    a0->jumpAngle = f12;
     a0->base.phase = 0x33;
     a0->base.mode = 0;
     a0->base.step = 0;

@@ -7,8 +7,6 @@
 
 extern int D_00747A84;
 
-#define SYS_FLAG_DOOR_STEP  0x2000000   /* D_00747A84: the door step is running */
-
 extern void cSaveManager_setCheckPoint(void *a0, int a1, int a2, int a3);
 
 #define SYS_MODE_NO_SAVE    0x8000000
@@ -31,7 +29,7 @@ void func_001FFE10(cDoor *self) {
     if (self->wait != 0) {
         self->wait = (unsigned short)self->wait - 1;
     }
-    if ((D_00747A84 & SYS_FLAG_DOOR_STEP) != 0) {
+    if ((D_00747A84 & SYSFLAG_DOOR_STEP) != 0) {
         func_002000F8(self);
     }
 }

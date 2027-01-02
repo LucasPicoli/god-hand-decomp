@@ -22,10 +22,14 @@ typedef struct cOmFadeProp {
     unsigned char active;               /* 0x60C */
     unsigned char triggered;            /* 0x60D 1 once opened, cleared when func_001AD5C8 ends */
     unsigned char moving;               /* 0x60E 1 while a move runs */
-    char unk60F[0x618 - 0x60F];
+    char unk60F[0x610 - 0x60F];
+    short unk610;                       /* 0x610 set to 8 by a hit that leaves HP (0x1ACAE4) */
+    float unk614;                       /* 0x614 pos->y at that hit (0x1ACAEC) */
     int damageTaken;                    /* 0x618 func_001AC980 adds each hit's power */
     short timer;                        /* 0x61C frames left in a phase of func_001AD0D0 */
-    char unk61E[0x624 - 0x61E];
+    char unk61E[0x621 - 0x61E];
+    signed char regenWait;              /* 0x621 frames until 1 HP comes back (0x1ACA14) */
+    char unk622[0x624 - 0x622];
     cDamageTake *take;                  /* 0x624 the take func_001AC980 reads hits from */
     char unk628[0x630 - 0x628];
     cOmSub move;                        /* 0x630 */

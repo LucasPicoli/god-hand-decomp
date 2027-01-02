@@ -1,6 +1,5 @@
 /* sn-2.95.3-136 matched TU. */
 
-/* cEm00_stepSetGrabPrompt parked, sn-2.95.3-136 --fp-hazard-rules mtc1: EXACT 137/143, insn delta -1, ONE missing nop: retail has 'mtc1 $at,$f1 ; L: nop ; c.lt.s $f0,$f1' (nop AFTER the branch-target label). cc1 emits no #nop hint across a label, so no source or listed rule reaches it. Tool ask: an mtc1 rule that pads a label-separated mtc1 -> c.<cond>.s. */
 #include "godhand/cEm00.h"
 #include "godhand/motion.h"
 #include "godhand/cObjBaseFn.h"

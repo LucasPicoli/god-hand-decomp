@@ -3,12 +3,6 @@
 #include "godhand/CustomIDPanel.h"
 #include "godhand/ColiseumBattle.h"
 
-/* -- PERMANENT (bnel/beql) — stay in monolithic asm/cod/000000 ------------ */
-/* func_001F20F8 (beql+bnel, 0x324 B) stays in monolithic — PERMANENT.      */
-/* func_001F2428 (bnel, 0x110 B) stays in monolithic — PERMANENT.           */
-/* ArenaEm_stepBossIntro (beql+bnel, 0x108 B) stays in monolithic — PERMANENT.      */
-/* func_001F2650 (bnel, 0x40 B) stays in monolithic — PERMANENT.            */
-
 /* -- Accessor C bodies (5) — jr $ra; nop empty functions ------------------ */
 
 /* jr $ra; nop */
@@ -31,7 +25,7 @@ void Obj1F20_NoOp_2648(void) {}
 __attribute__((section(".text.Obj1F20_NoOp_2690")))
 void Obj1F20_NoOp_2690(void) {}
 
-/* -- Call-chain (nonmatching) --------------------------------------------- */
+/* -- Call-chain --------------------------------------------- */
 extern void ColiseumBattle_DefeatAllEnemies(ColiseumBattle *self);
 
 __attribute__((section(".text.ArenaEm_stepIntro")))

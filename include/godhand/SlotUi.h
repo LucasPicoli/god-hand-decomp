@@ -4,7 +4,7 @@
  * (0x7C bytes each): ten at 0x50 (the reel and line marks) and two at 0x580
  * (the bet marks). A second cIDBase sits at 0x530. The panel owns a heap node
  * at 0x678. Slot1 and Slot2 call func_001E73C0 to build it and
- * func_001E7368 to release it.
+ * SlotUi_release to release it.
  *
  * Field names are ours, taken from the functions that read and write them.
  * Offsets are exact. A field we can't name yet stays as unkNNN padding.

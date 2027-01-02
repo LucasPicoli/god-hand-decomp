@@ -2,7 +2,7 @@
  *
  * cObjSimple is a game object that owns a model (cModel parts) and, for
  * some props, a cloth pendulum and breast/ring physics. Each frame its
- * Update (func_002B6930) steps the model, the pendulum and the physics.
+ * Update (cObjSimple_Update) steps the model, the pendulum and the physics.
  * Its type info (cObjSimple_GetTypeInfo) builds on cObjBase__tf, so the
  * record starts with cObjBase's fields (COBJBASE_FIELDS, 0x000..0x4D0) and
  * its own fields follow. The class is a very large record: only the fields
@@ -31,7 +31,7 @@ struct cObjSimple {
     unsigned char oneBodyFlag;      /* 0x4D8 */
     char unk4D9[3];
     int kageObj;                    /* 0x4DC nonzero: draw the shadow */
-    unsigned char parentOn;         /* 0x4E0 nonzero: follow the parent (func_002B6FE8) */
+    unsigned char parentOn;         /* 0x4E0 nonzero: follow parent (cObjSimple_FollowParent) */
     char unk4E1[0x1390 - 0x4E1];
     unsigned char pendulumOn;       /* 0x1390 */
     char unk1391[3];
@@ -53,7 +53,7 @@ struct cObjSimple {
     char unk3040[0x3080 - 0x3040];
     float swing[8];                 /* 0x3080 per-limb swing offset, indexed like the child table */
     float swingAccum;               /* 0x30A0 time-scaled input shared by all limbs */
-    int followSel;                  /* 0x30A4 which set of children func_002B6FE8 resets (0 to 5) */
+    int followSel;                  /* 0x30A4 child set cObjSimple_FollowParent resets (0 to 5) */
     char unk30A8[0x30B0 - 0x30A8];
     struct cObjSimple *parentObj;   /* 0x30B0 object (and child of it) this prop is attached to (cParts.parent is the part parent) */
     int parentIdx;                  /* 0x30B4 index into parentObj->children[], or -1 for the parent itself */

@@ -19,7 +19,6 @@ extern void cEm00_swapTextureAndShowMesh(void *self);
 extern void func_00194558(void *self);
 extern unsigned int cEvent_getCutNo();
 
-#define MODE_FLAG_PAUSED   0x1          /* modeFlags: the state machine is held */
 #define MODE_FLAG_SET_RATE 0x4          /* modeFlags: copy rateByte into animRate once */
 #define RATE_DEFAULT       0x1E
 
@@ -138,8 +137,8 @@ void TexObj_updateTexExchange(TexObj *self)
 
 #define MODE_NUM  3
 
-typedef struct { char b[0x18]; } ModeTbl;
-extern ModeTbl D_00424B30;              /* the three entries */
+typedef struct { char b[0x18]; } ModeTbl_1946E0;
+extern ModeTbl_1946E0 D_00424B30;              /* the three entries */
 
 /* Phase tick: call the handler the current phase's table entry names (a method table entry, or an inline handler for a negative index), then run the shared post step. */
 __attribute__((section(".text.cOmBase_tickPhaseTable194558")))
@@ -151,7 +150,7 @@ void cOmBase_tickPhaseTable194558(cOmBase *self)
     int f0;
     int type; int arg; int (*fp)(int); long entry;
 
-    *(ModeTbl *)tbl = D_00424B30;
+    *(ModeTbl_1946E0 *)tbl = D_00424B30;
     i8 = self->phase * 8;
     e = (char *)tbl + i8;
     type = *(short *)(e + 2);

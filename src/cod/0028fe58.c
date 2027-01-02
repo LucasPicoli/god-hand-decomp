@@ -9,20 +9,6 @@ extern cBgmData *cSnd_GetBgmData(cSnd *self, int idx);
 extern void cBgmData_Reset(cBgmData *data);
 
 /* Reset the whole sound manager: drop the playing-voice list and re-init all 0x40 voices, release all 0x34 sound-effect slots, drop the BGM node list and re-init all 0x10 nodes, and reset both BGM data records. */
-
-
-
-#define CSND_BGM_DATA_NUM  2
-
-
-
-
-
-
-
-
-
-
 __attribute__((section(".text.cSnd_resetAll")))
 void cSnd_resetAll(cSnd *self)
 {

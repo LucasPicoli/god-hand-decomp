@@ -89,8 +89,6 @@ typedef struct BufOwner2 {
     void *buf370;                       /* 0x370 */
 } BufOwner2;
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
-
 /* Deleting destructor: reset the vtable, free the five buffers held at 0x364,
  * 0x368, 0x36C, 0x370 and 0x360, then run the base destructor. */
 __attribute__((section(".text.BufOwner2_deletingDtor")))

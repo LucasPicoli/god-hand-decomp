@@ -16,20 +16,10 @@
 
 /* newlib fdlibm sf_atan.c -- atanf
  *
- * LANE X1 repair, wave 18.
- * CAUSE 1: `typedef union {...} ieee_float_shape_type;` collides with the same
- *          typedef in __ieee754_logf when _rehome merges both into one TU
- *          ("conflicting types for `ieee_float_shape_type'", cc1 exit 33).
- * REPAIR 1: the typedef and its macro carry a per-function suffix.
- * CAUSE 2: the `static const float` tables emitted a 0x54 B TU-local .rodata.
- *          A carved TU must emit an EMPTY .rodata; a stray pool shifts every
- *          later section and the ELF sha256 gate fails. score_candidate
- *          compares .text.<name> ONLY, so the pool was INVISIBLE to it.
- * REPAIR 2: the tables are read from the split rodata blob at the addresses
- *          retail itself uses -- D_0045EA08 (atanhi), D_0045EA18 (atanlo),
- *          D_0045EA28 (aT). `one` and `huge` are lui immediates in retail, so
- *          they become plain literals. The TU now emits NO .rodata and every
- *          relocation is comparable against retail. */
+ * The tables are read from retail's rodata at the addresses retail itself uses:
+ * D_0045EA08 (atanhi), D_0045EA18 (atanlo), D_0045EA28 (aT), so the TU emits no
+ * .rodata of its own. `one` and `huge` are lui immediates in retail, so they are
+ * plain literals. */
 #include "godhand/globals.h"
 
 extern float func_003A19D8(float x);		/* fabsf */

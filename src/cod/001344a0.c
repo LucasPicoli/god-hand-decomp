@@ -20,7 +20,7 @@ extern void Forward2AAC28_13F070(void *screen);
 #define OM_OFFSET_MODE  0x2F4           /* mode byte, read through the raw offset as retail does */
 #define OM_MODE(s)      (*(unsigned char *)((s) + OM_OFFSET_MODE))
 
-typedef struct { char b[8]; } PhaseTbl;
+typedef struct { char b[8]; } PhaseTbl_1344A0;
 
 typedef struct cOmHitHolder {
     cOmBase base;
@@ -28,7 +28,7 @@ typedef struct cOmHitHolder {
     cDamageTake *take;                  /* 0x600 */
 } cOmHitHolder;
 
-extern PhaseTbl D_00429DD0;
+extern PhaseTbl_1344A0 D_00429DD0;
 
 __attribute__((section(".text.cOmBase_updateWithHitRecord")))
 void cOmBase_updateWithHitRecord(cOmHitHolder *self)
@@ -47,7 +47,7 @@ void cOmBase_updateWithHitRecord(cOmHitHolder *self)
         self->take->power = 0;
         cDamageUnit_SetDamageCollActive((cDamageUnit *)self->take, 0);
     }
-    *(PhaseTbl *)tbl = D_00429DD0;
+    *(PhaseTbl_1344A0 *)tbl = D_00429DD0;
     i8 = OM_MODE(s0) * 8;
     e = (char *)tbl + i8;
     type = *(short *)(e + 2);

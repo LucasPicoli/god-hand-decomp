@@ -66,7 +66,7 @@ int DTX_CallUrpc(int cmd, int *in, int nin, int *out, int nout)
     return D_007562C0[0];
 }
 
-struct S {
+struct S_326B98 {
     int f0;
     int f4;
     int f8;
@@ -79,7 +79,7 @@ struct S {
 };
 
 __attribute__((section(".text.adxsjd_get_wr")))
-int adxsjd_get_wr(struct S *p, int *o1, int *o2, int *o3)
+int adxsjd_get_wr(struct S_326B98 *p, int *o1, int *o2, int *o3)
 {
     int i = 0;
     SjObj *sj0 = p->fC[0];

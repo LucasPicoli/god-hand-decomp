@@ -5,11 +5,6 @@
 #include "godhand/cOmBase.h"
 #include "godhand/cOmWeapon.h"
 
-#define EM_KIND_LEFTY_A    0x225
-#define EM_KIND_LEFTY_B    0x24D
-#define GRIP_RIGHT         0xA
-#define GRIP_LEFT          0x10
-
 __attribute__((section(".text.cOmBase_attachWeaponGrip")))
 void cOmBase_attachWeaponGrip(cOmBase *self, void *weapon, int left)
 {

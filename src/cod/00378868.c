@@ -5,12 +5,12 @@
 extern void func_0031C950();
 extern void func_0031CB80();
 extern void func_0031CA88();
-typedef struct { short s[8]; } R;
+typedef struct { short s[8]; } R_378868;
 
 __attribute__((section(".text.func_00378868")))
 void func_00378868(unsigned char *a0)
 {
-    R r = *(R *)D_0045B1B8;
+    R_378868 r = *(R_378868 *)D_0045B1B8;
     short y;
     int t;
 

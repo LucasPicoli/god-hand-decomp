@@ -7,7 +7,7 @@
 typedef struct {
     unsigned long k;
     unsigned long f8;
-} Slot;
+} Slot_151630;
 
 /* slot[0].used. The member form picks other registers; only the raw sum matches. */
 

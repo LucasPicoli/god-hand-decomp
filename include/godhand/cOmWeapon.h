@@ -23,9 +23,17 @@ typedef struct cOmWeaponPiece {
     float unk1C;
 } cOmWeaponPiece;
 
-/* Ids of thrown weapons with a stronger hit than the rest (func_001CCDE0, func_001CD1A0). */
+/* Ids of thrown weapons with a stronger hit than the rest (cOmWeapon_moveSpinThrow,
+ * func_001CD1A0). */
 #define SPIN_KIND_A             0x3B9
 #define SPIN_KIND_B             0x3BA
+
+/* The two enemy kinds that hold a weapon their own way, and the holder's part numbers for the
+ * right and the left hand (cOmBase_attachWeaponGrip, cOmBase_attachWeaponGripB). */
+#define EM_KIND_LEFTY_A    0x225
+#define EM_KIND_LEFTY_B    0x24D
+#define GRIP_RIGHT         0xA
+#define GRIP_LEFT          0x10
 
 typedef struct cOmWeapon {
     cOmBase base;                       /* 0x000 */

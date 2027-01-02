@@ -2,8 +2,8 @@
 
 /* ee-2.9-991111 matched TU. */
 
-/* wave 31 L9_clones: ostream::~ostream() declared in-class and defined below; every other inline
-   member of ostream is DECLARED, not defined (L1 declare-not-define lever), so the TU emits no
+/* ostream::~ostream() declared in-class and defined below; every other inline
+   member of ostream is DECLARED, not defined, so the TU emits no
    plain-.text global beside the carve. --- */
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */
 /* LANE LB2 — a stand-in for the generated _G_config.h.

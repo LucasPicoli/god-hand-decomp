@@ -20,6 +20,10 @@
 #define CDOOR_PI        3.1415927f
 #define CDOOR_DEG2RAD   0.017453292f
 
+/* Bits of cDoorPoint.arg2: the fade a jump goes out and comes back with. */
+#define DOOR_FADE_WHITE 0x1
+#define DOOR_FADE_BLACK 0x2
+
 /* The cursor into the room's jump table (function cRoomJump). */
 typedef struct cRoomJump {
     int tbl;                            /* 0x00 table address, from D_00747A44 */

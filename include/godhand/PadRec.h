@@ -1,6 +1,6 @@
 /* include/godhand/PadRec.h - the pad record the input layer builds each frame.
  *
- * func_0031AFE0 turns one raw controller sample (PadSample) into a PadRec:
+ * PadRec_update turns one raw controller sample (PadSample) into a PadRec:
  * it keeps the previous frame's bit sets, maps the raw button words through
  * a 64 entry mask table into 64 bit sets, sets the stick direction bits and
  * derives the pressed and released edges.
@@ -62,8 +62,9 @@ typedef struct PadRec {
     float camAngle;                     /* 0x80 copy of PadSample.camAngle */
 } PadRec;                              /* 0x84 used, rounded to 8 */
 
-/* Byte offset of a PadRec or PadSample field, for the bodies that only match with a raw cast: a typed
- * member access lets the scheduler move loads across the plain int globals around it (func_0031AFE0). */
+/* Byte offset of a PadRec or PadSample field, for the bodies that only match with a raw cast: a
+ * typed member access lets the scheduler move loads across the plain int globals around it
+ * (PadRec_update). */
 #define PADREC_OFFSET(field)    ((int)&((PadRec *)0)->field)
 #define PADSAMPLE_OFFSET(field) ((int)&((PadSample *)0)->field)
 

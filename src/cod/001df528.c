@@ -13,18 +13,18 @@ extern void func_001DEE60(void *a0, int a1, int a2);
 
 
 
-typedef struct { int w[3]; } T12;
+typedef struct { int w[3]; } T12_1DF528;
 
 
 __attribute__((section(".text.func_001DF528")))
 void func_001DF528(char *s3, unsigned char idx, unsigned short mode) {
-    T12 arr;
+    T12_1DF528 arr;
     unsigned int i;
     int c6;
     int c7;
 
     if (idx < 3) {
-        arr = *(T12 *)D_0042B6B8;
+        arr = *(T12_1DF528 *)D_0042B6B8;
         for (i = 0; i < 3; i++) {
             func_001DEE60(s3, arr.w[i], 0);
         }

@@ -8,10 +8,6 @@
 #include "godhand/mtx.h"
 #include "godhand/cObjBaseFn.h"
 
-#define FXTRAIL_K60   0x3F80000080808080L   /* segment constant at 0x60 */
-#define FXTRAIL_K68   1L
-#define FXTRAIL_K0A8  2L
-
 /* A trail bound to a part of its owner object. Fields past cFxTrail are this TU's. */
 #define FXPT_NODE_FLAGS(t)  (*(unsigned int *)((char *)(t) + 0x104))  /* in cNode */
 #define FXPT_NODE_LINKED    0x80

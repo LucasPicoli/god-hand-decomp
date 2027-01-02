@@ -5,7 +5,6 @@
 #include "godhand/cSnd.h"
 #include "godhand/vecInline.h"
 
-#define DEAL_FRAMES 20
 #define CARD_DEPTH_STEP 0.001f          /* z step between the card slots of a row */
 
 /* The four helpers below are our guess. Where a card starts: 1.0 to the right of its slot. */

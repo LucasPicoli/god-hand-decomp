@@ -5,13 +5,13 @@
 
 __attribute__((section(".text.func_0026F120")))
 int func_0026F120(cEm00 *self) {
-    if (*(int *)((char *)self + 0x5B4) < 200)
+    if (self->unk5B4 < 200)
         return 0;
-    *(int *)((char *)self + 0x5B4) = 0;
-    *(float *)((char *)self + 0x17CC) = 150.0f;
+    self->unk5B4 = 0;
+    self->unk17CC = 150.0f;
     cSnd_SeCall_2CBA48(&D_005FEE00, 0, 140, (cObj *)self, 0, 0, 0, 0);
     *(char *)((char *)self + 0x621) = 0;
-    switch (*(int *)((char *)self + 0x564)) {
+    switch (self->emNo) {
         case 0x227: case 0x228: case 0x229: case 0x22a: case 0x22b:
         case 0x23a: case 0x243: case 0x24a: case 0x24b:
             if (irand() & 1)

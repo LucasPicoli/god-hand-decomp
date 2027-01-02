@@ -21,7 +21,6 @@ extern void cSndSeVoice_Stop(cSndSeVoice *voice);
 extern void CustomIDWork_SetLocalPosXY(CustomIDWork *work, int x, int y);
 
 #define ROOM_ARENA        0x501       /* D_00747A50 value of the room where this applies */
-#define EM_FLAG_16D8_ANY  0           /* unk16D8 must be nonzero */
 #define EM_SET_FLAG_ARMED    0x10000
 #define FIND_RADIUS       10.0f
 #define GOTO_MODE         0x10
@@ -102,7 +101,6 @@ void *PullEsp(int a0)
 #define CSND_BGM_NODE_START_RAW 0x5F      /* two node bytes that mark a started node; unnamed in cSnd.h */
 #define CSND_BGM_NODE_START2    0x61
 #define CSND_BGM_FADE_BIT   0x10000
-#define CSND_BGM_FLAG_FREE  0x100
 #define CSND_BGM_FADE_TIME  20.0f
 #define CSND_F128_RESET     (-2)
 #define CSND_BGM_BYTE(node, off)  (*(unsigned char *)((char *)(node) + (off)))

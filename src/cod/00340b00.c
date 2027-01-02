@@ -64,10 +64,8 @@ void *AU_GetInfo(void *hdr, Sint32 hdrlen, Sint32 *sfreq, Sint32 *nch,
 
 
 #define RD16(p) ((p)[0] | ((p)[1] << 8))
-#define RD32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
 #define SWP16(x) ((((x) >> 8) & 0xFF) | (((x) << 8) & 0xFF00))
 #define SWP16W(x) ((((x) >> 8) & 0xFF) | (((x) << 8) & ~0xFF))
-#define SWP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 __attribute__((section(".text.AIFF_GetInfo")))
 void *AIFF_GetInfo(void *hdr, Sint32 *sfreq, Sint32 *nch, Sint32 *bps, Sint32 *nsmpl)

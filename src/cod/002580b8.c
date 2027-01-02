@@ -201,8 +201,8 @@ __attribute__((section(".text.func_002580B8"))) void func_002580B8(cEm00 *self)
                     int b = EM_RES(self);
                     s2 = EM_RES_REC(b, 0x3380);
                     s1 = EM_RES_REC(b, 0x3384);
-                    if (*(int *)((char *)self + 0x740) != 0) {
-                        func_0027DBF8(*(int *)((char *)self + 0x740), 0);
+                    if (self->subA != 0) {
+                        func_0027DBF8(self->subA, 0);
                     }
                     self->timer = 30.0f;
                 } break;
@@ -274,8 +274,8 @@ __attribute__((section(".text.func_002580B8"))) void func_002580B8(cEm00 *self)
                     int b = EM_RES(self);
                     s2 = EM_RES_REC(b, 0x3388);
                     s1 = EM_RES_REC(b, 0x338C);
-                    if (*(int *)((char *)self + 0x740) != 0) {
-                        func_0027DBF8(*(int *)((char *)self + 0x740), 1);
+                    if (self->subA != 0) {
+                        func_0027DBF8(self->subA, 1);
                     }
                 } break;
                 case 0x241: {
@@ -336,8 +336,8 @@ __attribute__((section(".text.func_002580B8"))) void func_002580B8(cEm00 *self)
                     int b = EM_RES(self);
                     s2 = EM_RES_REC(b, 0x3390);
                     s1 = EM_RES_REC(b, 0x3394);
-                    if (*(int *)((char *)self + 0x740) != 0) {
-                        func_0027DBF8(*(int *)((char *)self + 0x740), 2);
+                    if (self->subA != 0) {
+                        func_0027DBF8(self->subA, 2);
                     }
                 } break;
                 case 0x241: {
@@ -613,7 +613,7 @@ __attribute__((section(".text.func_002580B8"))) void func_002580B8(cEm00 *self)
             cObjBase_addNullSpeed((cObjBase *)self, 1.0f);
             break;
     }
-    if (func_00274150(self) != 0 || 0.0f < *(float *)((char *)self + 0x1734)) {
+    if (func_00274150(self) != 0 || 0.0f < self->unk1734) {
         self->mode = 0;
         self->phase = 0x89;
         self->step = 0;

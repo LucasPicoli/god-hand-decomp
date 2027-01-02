@@ -2,7 +2,7 @@
 
 /* ee-2.9-991111 matched TU. */
 
-/* wave 31 L1_libstdcxx: every inline member of istdiostream is DECLARED, not defined, so the TU
+/* Every inline member of istdiostream is DECLARED, not defined, so the TU
    emits no plain-.text global beside the carve (the class vtable lives here, which made g++ 2.x
    export all of them and the full-ELF link reported multiple definitions). --- */
 /* --- LANE LB2 prelude: gcc-2.95.2 libio headers, inlined --- */

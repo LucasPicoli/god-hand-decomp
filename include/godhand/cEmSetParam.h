@@ -46,7 +46,7 @@ typedef struct cEmSetParam {
     unsigned char stopFlag;         /* 0x00 EMSET_STOP: skip the next setEmAll */
     char unk01[3];
     int unk04;                      /* 0x04 actor id whose sounds func_00294F70 loads (0x294FA0) */
-    cEmSetFile *file;               /* 0x08 the file validated by func_00294B98 */
+    cEmSetFile *file;               /* 0x08 the file validated by cEmSetParam_loadSetFile */
     cRoomSaveSrc *entry;            /* 0x0C its entry array */
     cRoomSaveEm saved[2];           /* 0x10 enemies func_002956F0 keeps (0x295664 to 0x295690) */
 } cEmSetParam;

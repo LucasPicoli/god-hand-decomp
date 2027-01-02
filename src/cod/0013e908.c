@@ -14,7 +14,7 @@ extern void cOm53_setDownPos(cOm53 *self, float x);
 extern void MtxInitCoord(float *mtx, cVec *pos, cVec *rot, cVec *scale, int order);
 
 /* Offsets the cOm53 and cOmBase headers leave as padding. */
-#define COM53_SCRFLAGS(self) (*(int *)((char *)(self) + 0x5A0))
+#define COM53_SCRFLAGS(self) (self->base.scrFlags)
 #define COM53_UNK613(self)   (*(unsigned char *)((char *)(self) + 0x613))
 #define COM53_RISE_WAIT      0x1C2
 

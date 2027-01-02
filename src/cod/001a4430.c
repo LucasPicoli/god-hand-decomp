@@ -108,8 +108,6 @@ void Slot1_selectMark(Slot1 *self, unsigned int sel, int showAll, int armFlag)
     }
 }
 
-#define FREE_BUF(p) if ((p) != 0) cHeap_free(cHeap_ownerOf(p), (p))
-
 #define RES_SIZE        0xAC            /* bytes cleared at the end */
 #define RES_NONE        (-1)
 

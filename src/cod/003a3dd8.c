@@ -16,29 +16,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 
-/* MATCH (exact), 2380 B.  Wave 23 lane G, 2026-09-07.
- * newlib libm kf_rem_pio2.c -- __kernel_rem_pio2f.  Donor: sce_crt_libm/kf_rem_pio2.o.
- *
- *   compiler:         ee-2.9-991111
- *   assembler:        ee (default)
- *   fp_hazard_rules:  "libm-mtc1,cmppad"
- *
- *   python3 .private/scripts/score_candidate.py __kernel_rem_pio2f <this file> \
- *           --compiler ee-2.9-991111 --fp-hazard-rules libm-mtc1,cmppad
- *   -> MATCH (exact)
- *
- * The BODY is worker D3's, unchanged.  Only the wrapper moved.
- *   `libm-mtc1` = `libm` without its `mfc1`-after-convert pad, which this
- *   object does not carry (retail pads that pair at 3 of 419 sites in the
- *   binary and at none of this object's three).  It closes 8 of the 12 words.
- *   `cmppad` supplies the nop retail has at 0x003A4238.  cc1 emits NO `#nop`
- *   hint there because a LABEL ($L183) sits between the compare and the
- *   branch, so `_materialize_hazard_nops` had nothing to uncomment.
- *
- * D3 parked this as "one nop on the wrong side of one compare".  That reading
- * was wrong in kind: retail pads BOTH the mtc1 site and the compare site
- * nowhere -- it pads the compare only, and the hint for it never existed.
- */
+/* newlib libm kf_rem_pio2.c -- __kernel_rem_pio2f.  Donor: sce_crt_libm/kf_rem_pio2.o. */
 /* newlib libm kf_rem_pio2.c -- __kernel_rem_pio2f */
 
 extern float scalbnf(float, int);

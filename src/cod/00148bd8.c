@@ -52,7 +52,7 @@ void func_002A52E8(cFont *self, unsigned int col)
 
 
 
-typedef struct { char b[0x20]; } T32;
+typedef struct { char b[0x20]; } T32_148BD8;
 
 /* Slot2 menu cursor: move it up or down with the d-pad, wrapping at 0..7,
  * and draw the entry it points at. */
@@ -74,7 +74,7 @@ void func_001E6938(Slot2 *self)
             self->menuSel = 0;
         }
     }
-    *(T32 *)tbl = *(T32 *)D_0042BAC0;
+    *(T32_148BD8 *)tbl = *(T32_148BD8 *)D_0042BAC0;
     printf_2E0D60(8, 0x10, 0x20, 0x20, 0, 0, D_0042BAE0,
                   tbl[(short)self->menuSel]);
 }

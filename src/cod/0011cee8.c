@@ -11,7 +11,7 @@
 #include "godhand/cEmManage.h"
 #include "godhand/gameWork.h"
 
-/* func_0011CEE8, 688 B, sn-2.95.3-136. Body: wave 21 V1 (exact with -malign-loops=2) + L1 w34 nested Duff do{}while(0). */
+/* func_0011CEE8, 688 B, sn-2.95.3-136. Nested Duff do{}while(0). */
 
 
 

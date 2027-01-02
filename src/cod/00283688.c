@@ -142,9 +142,9 @@ void cEmLinked_followLink(cEmLinked *self)
 
 
 
-typedef struct Blob16 {
+typedef struct Blob16_283688 {
     char b[16];
-} Blob16;
+} Blob16_283688;
 
 /* The object that starts an effect every period-th tick (field names are ours). */
 typedef struct cEffEmitter {
@@ -153,7 +153,7 @@ typedef struct cEffEmitter {
     char unk108[8];
     char *owner;                /* 0x110 */
     char unk114[0x74];
-    Blob16 scale;               /* 0x188 unaligned */
+    Blob16_283688 scale;               /* 0x188 unaligned */
     char unk198[0x8C];
     unsigned short tick;        /* 0x224 */
     char unk226[0x14];
@@ -216,7 +216,7 @@ void cEffEmitter_spawnEffect(cEffEmitter *self)
         e->unk74 = 0;
         e->unk78 = 0;
         if (self->onScreen == 1) {
-            *(Blob16 *)&param.scale = self->scale;
+            *(Blob16_283688 *)&param.scale = self->scale;
             a = StoreVecFromFieldB0_2B6160(self);
             cCamera_getScreenPos(&b, D_005CAFF0[0], &a);
             param.unk20.x = b.x;
@@ -227,7 +227,7 @@ void cEffEmitter_spawnEffect(cEffEmitter *self)
             param.unk20.x = a.x;
             param.unk20.y = a.y;
             param.unk20.z = a.z;
-            *(Blob16 *)&param.scale = self->scale;
+            *(Blob16_283688 *)&param.scale = self->scale;
             if (self->toFloor == 1) {
                 cVec *from;
                 cVec *to;

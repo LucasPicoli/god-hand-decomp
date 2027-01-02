@@ -1,5 +1,5 @@
 /* SN ProDG ee-gcc 2.95.3 matched TU. */
-/* src/cod/0026af.c — SetOrientByType_26AF20: 11-way effect-parameter loader.
+/* src/cod/0026af20.c — SetOrientByType_26AF20: 11-way effect-parameter loader.
  *
  * switch(a2) over a small set (0..10, case 0 == default) fills a 7-word stack
  * buffer (2x sqc2 $vf0 zero at 0x0/0x10) with per-case float literals (decoded

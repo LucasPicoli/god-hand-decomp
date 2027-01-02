@@ -14,7 +14,7 @@ typedef struct cOl1c {
 
 typedef char cOl1c_size_check[sizeof(cOl1c) == 0x1DB0 ? 1 : -1];
 
-/* Move to pos and rot and rebuild the spring mesh on the object's parts (0017c028.c). */
+/* Move to pos and rot and rebuild the spring mesh on the object's parts (0017c028.cc). */
 void func_0017C028(cOl1c *self, cVec *pos, cVec *rot);
 
 #endif /* GODHAND_COL1C_H */

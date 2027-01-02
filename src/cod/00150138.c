@@ -141,8 +141,6 @@ next: ;
     }
 }
 
-/* cEm00_stepDropToFloor: 190/194 exact (97.9%), insn delta 0, REG 4: in case 2 the vector-sub block, retail holds the *(F0) pointer in a0 and the s0+0x6D0 pointer in v1, ours v1 and v0. Bodies 3 (see w/), permuter run ~9k iters no better. */
-
 #define FRAME ((char *)va - 0x30)
 __attribute__((section(".text.cEm00_stepDropToFloor")))
 void cEm00_stepDropToFloor(cEm00 *self)

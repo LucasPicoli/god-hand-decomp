@@ -85,7 +85,6 @@ int cOmHitVolume_setupCylinderH3(cOmHitVolume *self)
 
 
 #define CYL_HEIGHT  4.0f
-#define CYL_RADIUS  0.8f
 
 /* Set up a hit-volume object: a damage-take unit with a cylinder at its matrix, a hit point of 1, cleared state words and a eight entry table. */
 __attribute__((section(".text.cOmHitVolume_setupCylinderH4")))

@@ -20,7 +20,7 @@ void Obj30E0_NoOp_E550(void) {}
 __attribute__((section(".text.Obj30E0_NoOp_E558")))
 void Obj30E0_NoOp_E558(void) {}
 
-/* ── 2 × call_chain (nonmatching — T1 will match) ────────────────────────── */
+/* ── 2 × call_chain ────────────────────────── */
 
 __attribute__((section(".text.func_0030E568")))
 void func_0030E568(int a0, int a1) {
@@ -46,5 +46,3 @@ void Set_bg_mode(int mode, unsigned char r, unsigned char g, unsigned char b)
     }
 }
 
-/* ── PERMANENT: func_0030E660 (0x698 B) stays in monolithic ──────────────── */
-/* func_0030E660 — jump-table dispatcher, mult, dsrl32, complex — PERMANENT */

@@ -4,9 +4,6 @@
 
 extern int (*D_00459680[])(void *hn, int a1, void *dst, int n, long long first);
 
-/* sfmps_CopyPketData cygnus-2.96 drop-freorder: 90/94 length-exact, only prologue save/copy order
- * differs (s3,s4,s2 first in retail). permuter 400s: no gain */
-
 typedef struct StreamInfo {
     long long unk00;
     char pad08[8];

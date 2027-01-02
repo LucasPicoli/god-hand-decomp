@@ -25,7 +25,7 @@ int cEm00_startIdleApproach(cEm00 *self)
     if (func_00291FD8(&D_005864F0) == 0) {
         return 0;
     }
-    if (0.0f < *(float *)((char *)self + 0x16C0)) {
+    if (0.0f < self->slideTime) {
         return 0;
     }
     g = &D_005864F0.unk520;

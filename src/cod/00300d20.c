@@ -17,19 +17,12 @@ void func_00300D20(int type, unsigned int id)
     for (i = 0; i < 0x100; i++) {
         w = (unsigned int)i >> 5;
         mask = 0x80000000u >> (i & 0x1F);
-        if ((D_00741940[w] & mask) == 0)
-            goto next;
-        if ((D_00741960[w] & mask) != 0)
-            goto next;
-        if ((D_00741980[w] & mask) != 0)
-            goto next;
-        p = &D_0071B940[i];
-        if (p->unk18C != type)
-            goto next;
-        if (p->unk18E != id)
-            goto next;
-        func_00302918(p);
-next:
-        ;
+        if ((D_00741940[w] & mask) != 0 && (D_00741960[w] & mask) == 0
+            && (D_00741980[w] & mask) == 0) {
+            p = &D_0071B940[i];
+            if (p->unk18C == type && p->unk18E == id) {
+                func_00302918(p);
+            }
+        }
     }
 }

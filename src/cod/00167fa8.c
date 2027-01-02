@@ -84,7 +84,6 @@ void IdDispObj16_construct(cSubScrShopEntrance *self)
 #define MOVE_SRC_HAS_CURVE   0x400000   /* src.flags: entry follows a curve */
 #define MOVE_SRC_LOOP        0x20000    /* src.flags: restart the curve at the end */
 #define MOVE_ENT_DONE        0x800      /* ent.flags: curve finished */
-#define MOVE_ENT_HOLD        0x20       /* ent.flags: do not advance the frame */
 #define MOVE_DEG_FULL        360.0f
 
 typedef struct MoveCurveKey {

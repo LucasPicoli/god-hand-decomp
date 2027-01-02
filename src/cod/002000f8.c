@@ -13,8 +13,6 @@
 
 #define DOOR_ID_SAME_ROOM 0xFFFF /* the jump stays in this room */
 #define DOOR_WAIT 5
-#define DOOR_FADE_WHITE 0x1
-#define DOOR_FADE_BLACK 0x2
 #define DOOR_FADE_TIME 15
 #define GAME_STATE_ROOM_JUMP 5
 

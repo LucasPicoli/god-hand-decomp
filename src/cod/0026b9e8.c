@@ -31,7 +31,7 @@ void Spawner_spawnChild(char *self)
         short off = *(short *)(vt + 0x40);
         fn(obj + off);
     }
-    /* the odd local chains below (copy, src as p100, linked) are what the permuter found; each one changes the bytes */
+    /* the odd local chains below (copy, src as p100, linked) each change the bytes */
     copy = *(float **)(obj + 0xF0);
     dst = copy;
     src = *(float **)(self + 0xF0);

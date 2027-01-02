@@ -16,28 +16,7 @@
 /* ee-2.9-991111 matched TU. */
 #include "godhand/globals.h"
 
-/* MATCH (exact), 692 B.  Wave 23 lane G, 2026-09-07.
- * newlib libm ef_exp.c -- __ieee754_expf.  Donor: sce_crt_libm/ef_exp.o.
- *
- *   compiler:         ee-2.9-991111
- *   assembler:        ee (default)
- *   fp_hazard_rules:  "libm-mtc1,fpfence"
- *
- *   python3 .private/scripts/score_candidate.py func_003A28F8 <this file> \
- *           --compiler ee-2.9-991111 --fp-hazard-rules libm-mtc1,fpfence
- *   -> MATCH (exact)
- *
- * The BODY is worker D3's, unchanged.  Only the wrapper moved.
- *   `libm-mtc1` drops the FTOI->mfc1 pad this object does not carry.
- *   `fpfence` closes D3's second residual, which D3 called the scheduler wall.
- *   IT IS NOT ONE.  Retail ends `mtc1 $v1,$f1 / mul.s $f0,$f1,$f0 / jr ra /
- *   nop` at 0x003A2B9C; ee-as hoists the `mul.s` into the `jr` delay slot and
- *   the body comes out ONE WORD SHORT.  A `.set noreorder` fence around the
- *   `mul.s` -- the same fence the `fdiv` pad already uses -- stops the hoist.
- *   Measured directly on the tracked ee-as 2.10 before any rule was written.
- *   ee-as does NOT hoist an `mtc1` the same way (retail 0x003A2B84 reproduces
- *   with no fence), which is why the rule names the FP arithmetic class only.
- */
+/* newlib libm ef_exp.c -- __ieee754_expf.  Donor: sce_crt_libm/ef_exp.o. */
 /* newlib libm ef_exp.c -- __ieee754_expf */
 
 #define halF  D_0045EAD0

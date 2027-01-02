@@ -46,9 +46,7 @@ extern char *func_001F0498(void *owner, int obj, cVec *pos, float angle);     /*
 
 #define RING_NUM      6
 #define RING_STEP     60.0f             /* degrees between two pieces */
-#define RING_RADIUS   8.0f
 #define RING_OBJ      0x3EC
-#define DEG_TO_RAD    0.017453292f
 
 /* Place six pieces (object 0x3EC) evenly on a circle of radius 8 around the origin and keep them in the owner. */
 __attribute__((section(".text.Ring_spawnSixPieces")))

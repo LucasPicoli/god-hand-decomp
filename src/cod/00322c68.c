@@ -12,7 +12,8 @@ extern void func_003A5DA0(char *, char *, int);
 extern int adxf_ReadNw(int, int, int);
 
 __attribute__((section(".text.func_00322C68")))
-int func_00322C68(int id, int a1, int a2, int a3, int a4, int a5, int a6, AdxfPtInfo *w, int a8, int a9, int a10)
+int func_00322C68(int id, int pt, int index, int fname, int dir, int ofst, int unk6, AdxfPtInfo *w,
+                  int buf, int size, int type)
 {
     int x4, x8, xC;
     int r;
@@ -28,12 +29,12 @@ int func_00322C68(int id, int a1, int a2, int a3, int a4, int a5, int a6, AdxfPt
     }
     D_003EB83C = -1;
     D_003EB840 = 1;
-    if (a8 == 0) {
+    if (buf == 0) {
         func_0033F130(D_00451438);
         D_003EB840 = 4;
         return -3;
     }
-    if (a9 <= 0) {
+    if (size <= 0) {
         func_0033F130(D_00451468);
         D_003EB840 = 4;
         return -3;
@@ -55,36 +56,36 @@ int func_00322C68(int id, int a1, int a2, int a3, int a4, int a5, int a6, AdxfPt
     /* An int-typed store keeps retail's order: typed, the scheduler floats the next store above it. */
     ((unsigned int *)D_003EB308)[id] = (unsigned int)w;
     w->unk00 = 0;
-    if (a3 == 0) {
-        D_003EB838 = func_00323960(a1, a2);
+    if (fname == 0) {
+        D_003EB838 = func_00323960(pt, index);
         if (D_003EB838 == 0) {
             func_0033F130(D_004514C0);
             D_003EB840 = 4;
             return -1;
         }
-        r = adxf_GetFnameRangeEx(a1, a2, w->fname, (void **)&a4, &x4, &x8, &xC);
+        r = adxf_GetFnameRangeEx(pt, index, w->fname, (void **)&dir, &x4, &x8, &xC);
         if (r < 0) {
             D_003EB840 = 4;
             return r;
         }
         w->ofst = x4;
     } else {
-        D_003EB838 = adxf_OpenRange(a3, a4, a5, a6);
+        D_003EB838 = adxf_OpenRange(fname, dir, ofst, unk6);
         if (D_003EB838 == 0) {
             func_0033F130(D_004514C0);
             D_003EB840 = 4;
             return -1;
         }
-        func_003A5DA0(w->fname, (char *)a3, 0x100);
-        w->ofst = a5;
+        func_003A5DA0(w->fname, (char *)fname, 0x100);
+        w->ofst = ofst;
     }
     w->unk0C[2] = 0;
-    w->type = a10;
-    n = a9 / 2048;
-    w->dir = (void *)a4;
-    D_003C5298 = a8;
+    w->type = type;
+    n = size / 2048;
+    w->dir = (void *)dir;
+    D_003C5298 = buf;
     D_003C529C = n;
-    r = adxf_ReadNw(D_003EB838, n, a8);
+    r = adxf_ReadNw(D_003EB838, n, buf);
     if (r < 0) {
         adxf_Close(D_003EB838);
         D_003EB840 = 4;

@@ -74,22 +74,11 @@ void cOmOffsetObj_updateWorldOffset(cOmOffsetObj *self)
     func_001B76D8(self);
 }
 
-#define POKER_OFFSET_UI     0x25B0    /* the table's UI record is not typed yet */
-#define POKER_UI(self)      ((char *)(self) + POKER_OFFSET_UI)
 #define POKER_WAIT_A        0x3C      /* frames before the first UI animation */
 #define POKER_WAIT_B        0x78
 #define POKER_WAIT_C        0x1E
 #define POKER_PAD_SKIP      0x30000000  /* pad bits that skip the wait */
 #define POKER_STATE_NEXT    0xB
-
-/* Counts the timer down; nonzero once it has reached 0. */
-static __inline__ unsigned char Poker_timerDone(Poker *self)
-{
-    if (self->timer == 0)
-        return 1;
-    self->timer--;
-    return 0;
-}
 
 /* Intro of the table: phase 0 waits 60 frames, phase 1 starts the UI
  * animation and waits 120, phase 2 waits (or a pad press skips) and starts
@@ -104,7 +93,7 @@ void Poker_updateIntro(Poker *self)
         self->phase = self->phase + 1;
         break;
     case 1:
-        if (!Poker_timerDone(self))
+        if (!Poker_tick(&self->timer))
             return;
         func_001DF528(POKER_UI(self), 1, 4);
         self->timer = POKER_WAIT_B;
@@ -112,7 +101,7 @@ void Poker_updateIntro(Poker *self)
         break;
     case 2:
         if ((D_00747640 & POKER_PAD_SKIP) == 0) {
-            if (!Poker_timerDone(self))
+            if (!Poker_tick(&self->timer))
                 return;
         }
         func_001DF528(POKER_UI(self), 1, 3);
@@ -120,7 +109,7 @@ void Poker_updateIntro(Poker *self)
         self->phase = self->phase + 1;
         break;
     case 3:
-        if (Poker_timerDone(self)) {
+        if (Poker_tick(&self->timer)) {
             cSnd_SetBgmState(&D_005FEE00, 0);
             self->phase = 0;
             self->state = POKER_STATE_NEXT;

@@ -294,17 +294,6 @@ void cOmWeapon_setThrowPL(cOmWeapon *self, const cVec *v)
     }
 }
 
-static inline int GetLayerObj(char *a0, int *frame, int idx)
-{
-    int b;
-
-    *frame = b = *(unsigned char *)(a0 + 0x2B4);
-    if (idx >= 0 && idx < b) {
-        return *(int *)(*(int *)(a0 + 0x278) + idx * 4);
-    }
-    return 0;
-}
-
 /* Throw variant that also zeroes the body's anchor vector: velocity vel, keeps the thrower, state 4. */
 __attribute__((section(".text.func_001CFB28")))
 void func_001CFB28(cOmWeapon *self, const cVec *vel, cGameObj *thrower)
